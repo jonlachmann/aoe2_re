@@ -27,12 +27,7 @@ struct T6205D0Tile {              // 28 bytes
     C_vt6205D0** objs_14;         // +0x14
     char pad_18[0x1c - 0x18];
 };
-struct T6205D0World {
-    char pad_00[0x34];
-    T6205D0Map* map_34;           // +0x34
-    char pad_38[0x4c - 0x38];
-    struct T6205D0Player** players_4c; // +0x4C
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 struct T6205D0Master {
     char pad_00[0x18];
     int sprite_18;                // +0x18
@@ -46,7 +41,7 @@ struct T6205D0Player {
     int master_count_70;          // +0x70
     T6205D0Master** masters_74;   // +0x74
     char pad_78[0x8c - 0x78];
-    T6205D0World* world_8c;       // +0x8C
+    C_vt62D238* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
     char pad_a0[0x124 - 0xa0];
@@ -541,11 +536,11 @@ void C_vt6205D0::Relink_45D580()
         int pl = -1 - (int)target_a8;
         target_a8 = 0;
         group_c8 = -1;
-        civ_ac = owner_0c->world_8c->players_4c[pl]->civ_158;
+        civ_ac = ((T6205D0Player**)owner_0c->world_8c->players_4c)[pl]->civ_158;
     }
     int m = (int)type_b0;
     if (m >= 0) {
-        T6205D0Player* p = owner_0c->world_8c->players_4c[owner_b4];
+        T6205D0Player* p = ((T6205D0Player**)owner_0c->world_8c->players_4c)[owner_b4];
         if (m < p->master_count_70) {
             type_b0 = (C_vt62B0A8*)p->masters_74[m];
             return;
@@ -581,9 +576,9 @@ char C_vt6205D0::Update_45D630()
     if (radius > 0) {
         int x = (int)x_38;
         int y = (int)y_3c;
-        for (int i = 1; i <= owner_0c->world_8c->map_34->los_8edc[radius_c6 - 1]->count_00; i++)
-            vis |= g_77227C[owner_0c->world_8c->map_34->los_8edc[radius_c6 - 1]->cell_08[i - 1].dy + y]
-                           [owner_0c->world_8c->map_34->los_8edc[radius_c6 - 1]->cell_08[i - 1].dx + x];
+        for (int i = 1; i <= ((T6205D0Map*)owner_0c->world_8c->map_34)->los_8edc[radius_c6 - 1]->count_00; i++)
+            vis |= g_77227C[((T6205D0Map*)owner_0c->world_8c->map_34)->los_8edc[radius_c6 - 1]->cell_08[i - 1].dy + y]
+                           [((T6205D0Map*)owner_0c->world_8c->map_34)->los_8edc[radius_c6 - 1]->cell_08[i - 1].dx + x];
     }
     if (vis != seen_bc) {
         int mask = owner_0c->explored_124;
@@ -613,7 +608,7 @@ char C_vt6205D0::Update_45D630()
 MATCH_FUNC(0x45D880)
 void C_vt6205D0::Meet_45D880()
 {
-    T6205D0Tile* t = &owner_0c->world_8c->map_34->rows_8e8c[(int)y_3c][(int)x_38];
+    T6205D0Tile* t = &((T6205D0Map*)owner_0c->world_8c->map_34)->rows_8e8c[(int)y_3c][(int)x_38];
     int count = t->obj_count_0d;
     if (count == 0)
         return;

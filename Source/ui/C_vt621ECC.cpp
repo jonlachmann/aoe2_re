@@ -229,7 +229,7 @@ TArrItem* C_vt621ECC::NearestReachable_49A6F0(int type1, int type2, float x, flo
         if (zone > -1 && ref->Zone_52BDB0((int)u->x_38, (int)u->y_3c) != zone)
             continue;
         if (ref) {
-            TArrPathMap* map = ((TArrWorld*)ref->player_c->world_8c)->res_74->Map_487370(ref->info_8);
+            TArrPathMap* map = ((TArrPathRes*)ref->player_c->world_8c->obj_74)->Map_487370(ref->info_8);
             if (map) {
                 TArrPath path(-1);
                 int r = map->FindPath_483F00(&path, ref->x_38, ref->y_3c, u->x_38, u->y_3c,

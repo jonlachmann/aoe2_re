@@ -220,13 +220,13 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     if (player) {
         s->player_814 = player;
         if (civ < 0) {
-            s->tech_80c = t = (C_cluster_5942E0*)((C_TribeWorld*)W())->Copy29C_5CF620(player->civ_155);
+            s->tech_80c = t = (C_cluster_5942E0*)((C_vt62C9CC*)W())->Copy29C_5CF620(player->civ_155);
             if (!t) {
                 s->error_dc = 1;
                 goto fail_2;
             }
         } else {
-            s->tech_80c = t = (C_cluster_5942E0*)((C_TribeWorld*)W())->Copy29C_5CF620(player->civ_155);
+            s->tech_80c = t = (C_cluster_5942E0*)((C_vt62C9CC*)W())->Copy29C_5CF620(player->civ_155);
             if (!t) {
                 s->error_dc = 1;
                 goto fail_3;
@@ -240,13 +240,13 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
                 s->error_dc = 1;
                 goto fail_4;
             }
-            s->tech_80c = t = (C_cluster_5942E0*)((C_TribeWorld*)W())->Copy29C_5CF620(1);
+            s->tech_80c = t = (C_cluster_5942E0*)((C_vt62C9CC*)W())->Copy29C_5CF620(1);
             if (!t) {
                 s->error_dc = 1;
                 goto fail_5;
             }
         } else {
-            s->tech_80c = t = (C_cluster_5942E0*)((C_TribeWorld*)W())->Copy29C_5CF620(civ);
+            s->tech_80c = t = (C_cluster_5942E0*)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
             if (!t) {
                 s->error_dc = 1;
                 goto fail_6;
@@ -1111,7 +1111,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
             if (player_814) {
                 int pc = player_814->civ_155;
                 if (pc == civ) {
-                    f810 = (int)((C_TribeWorld*)W())->Copy29C_5CF620(pc);
+                    f810 = (int)((C_vt62C9CC*)W())->Copy29C_5CF620(pc);
                     if (f810) {
                         if (tech_80c) {
                             t = tech_80c;
@@ -1125,7 +1125,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
                         f810 = 0;
                     }
                 } else {
-                    f810 = (int)((C_TribeWorld*)W())->Copy29C_5CF620(civ);
+                    f810 = (int)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
                     if (f810) {
                         if (tech_80c) {
                             t = tech_80c;
@@ -1140,7 +1140,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
                     }
                 }
             } else {
-                f810 = (int)((C_TribeWorld*)W())->Copy29C_5CF620(civ);
+                f810 = (int)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
                 if (f810) {
                     if (tech_80c) {
                         t = tech_80c;
@@ -2130,7 +2130,7 @@ int C_TribeTechHelpScreen::M_453FC0()
                                    TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->name_8);
                     }
                 } else if (rows_804[r].cell[g][k].kind_204 == 4) {
-                    tbl = (C_cluster_58F260*)((C_TribeWorld*)g_6645c4->world_41C)->obj_1f4;
+                    tbl = (C_cluster_58F260*)((C_vt62C9CC*)g_6645c4->world_41C)->obj_1f4;
                     recs = tbl->recs_0;
                     buf[0] = 0;
                     if (rows_804[r].cell[g][k].id_8 >= 0 && rows_804[r].cell[g][k].id_8 < tbl->count_4) {

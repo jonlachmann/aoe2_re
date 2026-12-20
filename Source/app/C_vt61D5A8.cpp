@@ -214,7 +214,7 @@ int C_vt61D5A8::Count_410E10(int player)
 {
     int n = 0;
     for (int i = 0; i < ids.count; i++) {
-        C_vt61CE24* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
+        C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (o && o->AI_52BDA0() && ((C_vt61D5A8_Player*)o->AI_52BDA0())->Id_5BF820() == player)
             n++;
     }
@@ -225,7 +225,7 @@ int C_vt61D5A8::Count_410E10(int player)
 MATCH_FUNC(0x410F20)
 C_vt61CE24* C_vt61D5A8::Get_410F20(int id)
 {
-    return world_f0->objects_8c->Get_5EA420(id);
+    return world_f0->objects_8c->GetObject_5EA420(id);
 }
 
 // First listed object matching every filter that isn't -1 (arg 8 unused).
@@ -234,7 +234,7 @@ C_vt61CE24* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v,
                                         int g2, int unused, int b48, int f44)
 {
     for (int i = 0; i < ids.count; i++) {
-        C_vt61CE24* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
+        C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (!o || !o->AI_52BDA0()) continue;
         if (id != -1 && o->id_04 != id) continue;
         if (t10 != -1 && ((C_vt61D5A8_Type*)o->master_08)->f10 != t10) continue;
@@ -259,7 +259,7 @@ C_vt61CE24* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
     C_vt61CE24* best = 0;
     int bestScore = 0;
     for (int i = 0; i < ids.count; i++) {
-        C_vt61CE24* o = world_f0->objects_8c->Get_5EA420(ids.At(i));
+        C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (!o || !o->AI_52BDA0() || !o->object_state_48) continue;
         if (o->type_4e == 0x50 && ((C_vt627428*)o)->field_1c4) o = ((C_vt627428*)o)->field_1c4;
         if (!all && o->Get_52BC80()) continue;

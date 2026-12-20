@@ -16,7 +16,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // (0x43A440), no cached target (+0x14/+0x18 = -1).
 extern char g_vt_61E8A0;
 MATCH_FUNC(0x43A380)
-C_vt61E8A0* C_vt61E8A0::Init_43A380(TCmdWorld* world, TCmdComm* comm)
+C_vt61E8A0* C_vt61E8A0::Init_43A380(C_vt62D238* world, TCmdComm* comm)
 {
     world_04 = world;
     comm_25c0 = comm;
@@ -314,22 +314,7 @@ struct TCmdMap {                  // world map (+0x34): tile width/height
     int w_08;                     // +0x08
     int h_0c;                     // +0x0C
 };
-class TCmdWorld {                 // the game world at +0x04
-public:
-    TCmdObj* Get_5EA420(int id);
-    int FindGroup_5EB290(int* ids, int n);
-    TCmdGroup* Group_5EB0F0(int id);
-    TCmdGroup* NewGroup_5EB120(int a);
-    int DeleteEffect_5EB210(int id);
-    char pad_00[0x34];
-    TCmdMap* map_34;              // +0x34
-    char pad_38[0x48 - 0x38];
-    short nplayers_48;            // +0x48
-    char pad_4a[2];
-    TCmdPlayer** players_4c;      // +0x4C
-    char pad_50[0x94 - 0x50];
-    short player_94;              // +0x94 local player
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 class TCmdSnd {
 public:
     void Play_5E2760(int id, float x, float y, int a4, int a5, int a6);
@@ -452,7 +437,7 @@ void* C_vt61E8A0::Get_43A700(int id)
 {
     if (id == -1)
         return 0;
-    return world_04->Get_5EA420(id);
+    return world_04->GetObject_5EA420(id);
 }
 
 // 0x43A720 — hand every received command to slot +0x0C.
@@ -607,7 +592,7 @@ MATCH_FUNC(0x43D180)
 void C_vt61E8A0::Cmd_43D180(unsigned char* cmd)
 {
     world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
-    if ((short)cmd[1] == world_04->player_94 && g_6645c4->field_149c)
+    if ((short)cmd[1] == world_04->curr_player_94 && g_6645c4->field_149c)
         ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 
@@ -615,7 +600,7 @@ void C_vt61E8A0::Cmd_43D180(unsigned char* cmd)
 MATCH_FUNC(0x43D1C0)
 void C_vt61E8A0::Cmd_43D1C0(unsigned char* cmd)
 {
-    TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
+    TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(*(int*)(cmd + 4)));
     if (g)
         g->DropTarget_46E620((float)*(int*)(cmd + 8) * 0.017453292f);
 }
@@ -624,7 +609,7 @@ void C_vt61E8A0::Cmd_43D1C0(unsigned char* cmd)
 MATCH_FUNC(0x43D1F0)
 void C_vt61E8A0::Cmd_43D1F0(unsigned char* cmd)
 {
-    TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
+    TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(*(int*)(cmd + 4)));
     if (g)
         g->Regroup_46E470();
 }
@@ -646,11 +631,11 @@ struct TCmdPlayerSet {            // player settings command (0x43D210)
 MATCH_FUNC(0x43D210)
 void C_vt61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
 {
-    if ((short)cmd->player_01 >= world_04->nplayers_48)
+    if ((short)cmd->player_01 >= world_04->player_count_48)
         return;
-    world_04->players_4c[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
+    ((TCmdPlayer**)world_04->players_4c)[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
         cmd->a_10, cmd->f_14, cmd->b_18);
-    if ((short)cmd->player_01 == world_04->player_94 && g_6645c4->field_149c)
+    if ((short)cmd->player_01 == world_04->curr_player_94 && g_6645c4->field_149c)
         ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 
@@ -658,15 +643,15 @@ void C_vt61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
 MATCH_FUNC(0x43D2A0)
 void C_vt61E8A0::Cmd_43D2A0(unsigned char* cmd)
 {
-    if ((short)cmd[1] < world_04->nplayers_48)
-        world_04->players_4c[cmd[1]]->f34 = *(int*)(cmd + 4);
+    if ((short)cmd[1] < world_04->player_count_48)
+        ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->f34 = *(int*)(cmd + 4);
 }
 
 // 0x43D2D0 — group *(cmd+4) of player cmd[1]: 0x46C910(*(cmd+8)).
 MATCH_FUNC(0x43D2D0)
 void C_vt61E8A0::Cmd_43D2D0(unsigned char* cmd)
 {
-    TCmdGroup* g = world_04->Group_5EB0F0(*(int*)(cmd + 4));
+    TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(*(int*)(cmd + 4)));
     if (g && g->field_c8 == cmd[1])
         g->AdoptStance_46C910(*(int*)(cmd + 8));
 }
@@ -920,15 +905,15 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
         if (gid != -1) {
-            g = world_04->Group_5EB0F0(gid);
+            g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid));
             if (g == 0)
                 continue;
             if (g->count_d0 != gcnt)
-                g = world_04->NewGroup_5EB120(1);
+                g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         } else
-            g = world_04->NewGroup_5EB120(1);
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -949,7 +934,7 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
     }
     for (i = 0; i < g_6670ac.count; i++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
@@ -964,12 +949,12 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
         int cnt = 0;
         for (i = 0; i < g_665660.unitCount_04; i++)
         {
-            TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+            TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
             if (u == 0)
                 continue;
             if (u->group_78 != -1)
             {
-                TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+                TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
                 if (g)
                     g->Remove_46BE70(u->id_04);
             }
@@ -994,12 +979,12 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
             }
             for (i = 0; i < g_665660.unitCount_04; i++)
             {
-                TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+                TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
                 if (u == 0)
                     continue;
                 if (u->group_78 != -1)
                 {
-                    TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+                    TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
                     if (g)
                         g->Remove_46BE70(u->id_04);
                 }
@@ -1020,14 +1005,14 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
                 if (x < 0.0)
                     x = 1.0f;
                 else {
-                    float w = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->w_08;
+                    float w = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->w_08;
                     if (x >= w)
                         x = w - 1.0f;
                 }
                 if (y < 0.0)
                     y = 1.0f;
                 else {
-                    float h = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->h_0c;
+                    float h = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->h_0c;
                     if (y >= h)
                         y = h - 1.0f;
                 }
@@ -1038,12 +1023,12 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
     }
     for (i = 0; i < g_665660.unitCount_04; i++)
     {
-        TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
         if (u == 0)
             continue;
         if (u->group_78 != -1)
         {
-            TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+            TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
             if (g)
                 g->Remove_46BE70(u->id_04);
         }
@@ -1073,7 +1058,7 @@ void C_vt61E8A0::DoStop_43B150(unsigned char* cmd)
     int n = cmd[1];
     if (n > 1)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(world_04->FindGroup_5EB290(ids, n));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(world_04->CommonGroup_5EB290(ids, n)));
         if (g && g->count_d0 == n)
         {
             g->Reset_46E290();
@@ -1087,7 +1072,7 @@ void C_vt61E8A0::DoStop_43B150(unsigned char* cmd)
         {
             if (o->group_78 != -1)
             {
-                TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+                TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(o->group_78));
                 if (g)
                     g->Remove_46BE70(o->id_04);
             }
@@ -1120,9 +1105,9 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
-        if (gid == -1 || (g = world_04->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt)
-            g = world_04->NewGroup_5EB120(1);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
+        if (gid == -1 || (g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid))) != 0 && g->count_d0 != gcnt)
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -1143,19 +1128,19 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
     }
     for (i = 0; i < g_6670ac.count; i++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
     for (int j = 0; j < g_665660.unitCount_04; j++)
     {
-        TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(j));
+        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(j)));
         if (u == 0)
             continue;
         if (u->group_78 != -1)
         {
-            TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+            TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
             if (g)
                 g->Remove_46BE70(u->id_04);
         }
@@ -1207,15 +1192,15 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
         if (gid != -1) {
-            g = world_04->Group_5EB0F0(gid);
+            g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid));
             if (g == 0)
                 continue;
             if (g->count_d0 != gcnt)
-                g = world_04->NewGroup_5EB120(1);
+                g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         } else
-            g = world_04->NewGroup_5EB120(1);
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -1236,7 +1221,7 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
     }
     for (i = 0; i < g_6670ac.count; i++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
@@ -1251,12 +1236,12 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
         int cnt = 0;
         for (i = 0; i < g_665660.unitCount_04; i++)
         {
-            TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+            TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
             if (u == 0)
                 continue;
             if (u->group_78 != -1)
             {
-                TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+                TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
                 if (g)
                     g->Remove_46BE70(u->id_04);
             }
@@ -1281,12 +1266,12 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
             }
             for (i = 0; i < g_665660.unitCount_04; i++)
             {
-                TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+                TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
                 if (u == 0)
                     continue;
                 if (u->group_78 != -1)
                 {
-                    TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+                    TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
                     if (g)
                         g->Remove_46BE70(u->id_04);
                 }
@@ -1304,14 +1289,14 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                 if (x < 0.0)
                     x = 1.0f;
                 else {
-                    float w = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->w_08;
+                    float w = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->w_08;
                     if (x >= w)
                         x = w - 1.0f;
                 }
                 if (y < 0.0)
                     y = 1.0f;
                 else {
-                    float h = (float)((TCmdWorld*)u->owner_0c->world_8c)->map_34->h_0c;
+                    float h = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->h_0c;
                     if (y >= h)
                         y = h - 1.0f;
                 }
@@ -1333,12 +1318,12 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
     }
     for (i = 0; i < g_665660.unitCount_04; i++)
     {
-        TCmdObj* u = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
         if (u == 0)
             continue;
         if (u->group_78 != -1)
         {
-            TCmdGroup* g = world_04->Group_5EB0F0(u->group_78);
+            TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(u->group_78));
             if (g)
                 g->Remove_46BE70(u->id_04);
         }
@@ -1384,7 +1369,7 @@ void C_vt61E8A0::Exec_43BDF0(TCmdBatchEntry* cmd)
             id = cmd->unit_04;
         else
             id = ids[i];
-        TCmdObj* o = world_04->Get_5EA420(id);
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(id));
         if (o == 0)
             continue;
         if (cmd->w08 == 0x2bc || cmd->w08 == 0x2d9)
@@ -1401,7 +1386,7 @@ void C_vt61E8A0::Exec_43BDF0(TCmdBatchEntry* cmd)
             }
         }
         o->M_52C120();
-        world_04->players_4c[cmd->b02]->Order_34(cmd->b03, cmd->unit_04, cmd->w08, cmd->i0c,
+        ((TCmdPlayer**)world_04->players_4c)[cmd->b02]->Order_34(cmd->b03, cmd->unit_04, cmd->w08, cmd->i0c,
             cmd->b10, cmd->f14, cmd->f18, cmd->f1c, cmd->f20, cmd->b24, cmd->b25, cmd->b0a);
     }
 }
@@ -1432,15 +1417,15 @@ MATCH_FUNC(0x43BC60)
 void C_vt61E8A0::Cmd_43BC60(unsigned char* cmd)
 {
     TCmd43BC60* c = (TCmd43BC60*)cmd;
-    ((TPl43BC60*)world_04->players_4c[c->player_04])->Slot_A4(c->w_02, c->a_08, c->a_0c, c->a_10, 1);
+    ((TPl43BC60*)((TCmdPlayer**)world_04->players_4c)[c->player_04])->Slot_A4(c->w_02, c->a_08, c->a_0c, c->a_10, 1);
 }
 
 MATCH_FUNC(0x43BCA0)
 void C_vt61E8A0::DoAddAttribute_43BCA0(unsigned char* cmd)
 {
-    if (((S48F970Get*)world_04->players_4c[cmd[1]])->Get_48F970()
+    if (((S48F970Get*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Get_48F970()
         || g_6645c4->Get9AE_421800() || g_6645c4->Get9B4_421850())
-        world_04->players_4c[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
+        ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
 }
 
 // 0x43BD10 — tribute: when player cmd[1] has amount *(cmd+4) of resource
@@ -1471,12 +1456,12 @@ MATCH_FUNC(0x43BD10)
 void C_vt61E8A0::Cmd_43BD10(unsigned char* cmd)
 {
     TCmd43BD10* c = (TCmd43BD10*)cmd;
-    TPl43BD10* from = (TPl43BD10*)world_04->players_4c[c->from_01];
+    TPl43BD10* from = (TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->from_01];
     if (from->attr_a8[c->res_03] >= c->amount_04) {
         from->Add_78(c->res_03, -c->amount_04, 0);
-        ((TPl43BD10*)world_04->players_4c[c->to_02])->Add_78(c->res_03, c->amount_04, 0);
+        ((TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->to_02])->Add_78(c->res_03, c->amount_04, 0);
         g_6645c4->Notify_40(7, c->from_01, c->to_02, c->res_03, (int)c->amount_04);
-        ((TPl43BD10*)world_04->players_4c[c->to_02])->Notify_11C(c->from_01, c->to_02, 0x20a, c->res_03, (int)c->amount_04, 0);
+        ((TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->to_02])->Notify_11C(c->from_01, c->to_02, 0x20a, c->res_03, (int)c->amount_04, 0);
     }
 }
 
@@ -1528,7 +1513,7 @@ void C_vt61E8A0::Cmd_43BF40(TCmdOrder* cmd)
             else
                 z = o->z_40;
             o->M_52C120();
-            world_04->players_4c[cmd->player_01]->Order_34(cmd->b02, o->id_04, cmd->order_04,
+            ((TCmdPlayer**)world_04->players_4c)[cmd->player_01]->Order_34(cmd->b02, o->id_04, cmd->order_04,
                 cmd->target_08, cmd->b0c, x, y, z, cmd->f1c, cmd->b20, cmd->b21, cmd->b06);
         }
     }
@@ -1565,7 +1550,7 @@ void C_vt61E8A0::DoResign_43C050(unsigned char* cmd)
         }
     }
     if (total == ready)
-        ((TPl43C050*)world_04->players_4c[cmd[1]])->Slot_08(cmd[3]);
+        ((TPl43C050*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Slot_08(cmd[3]);
     else
         g_6645c4->Notify_40(9, cmd[1], cmd[3], cmd[2], 0);
 }
@@ -1580,8 +1565,8 @@ class TPl43C160 { public: virtual void V00(); virtual void V04(); virtual void V
 MATCH_FUNC(0x43C160)
 void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 {
-    if (world_04->Get_5EA420(*(int*)(cmd + 4)))
-        ((TPl43C160*)world_04->players_4c[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
+    if (world_04->GetObject_5EA420(*(int*)(cmd + 4)))
+        ((TPl43C160*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
 }
 
 // 0x43C1A0 — single-waypoint group order: regroup the player cmd[1] unit
@@ -1608,15 +1593,15 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
         if (gid != -1) {
-            g = world_04->Group_5EB0F0(gid);
+            g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid));
             if (g == 0)
                 continue;
             if (g->count_d0 != gcnt)
-                g = world_04->NewGroup_5EB120(1);
+                g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         } else
-            g = world_04->NewGroup_5EB120(1);
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -1637,7 +1622,7 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
     }
     for (i = 0; i < g_6670ac.count; i++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
@@ -1645,12 +1630,12 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
     for (i = 0; i < g_665660.unitCount_04; i++)
     {
         unsigned char pt[3];
-        TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(i));
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
         if (o == 0)
             continue;
         if (o->group_78 != -1)
         {
-            TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+            TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(o->group_78));
             if (g)
                 g->Remove_46BE70(o->id_04);
         }
@@ -1694,9 +1679,9 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
-        if (gid == -1 || (g = world_04->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt)
-            g = world_04->NewGroup_5EB120(1);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
+        if (gid == -1 || (g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid))) != 0 && g->count_d0 != gcnt)
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -1718,7 +1703,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
     }
     for (int l = 0; l < g_6670ac.count; l++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[l]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[l]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
@@ -1726,12 +1711,12 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
     for (int u = 0; u < g_665660.unitCount_04; u++)
     {
         unsigned char pt[3];
-        TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(u)));
         if (o == 0)
             continue;
         if (o->group_78 != -1)
         {
-            TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+            TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(o->group_78));
             if (g)
                 g->Remove_46BE70(o->id_04);
         }
@@ -1759,7 +1744,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
     int* ids = (int*)(cmd + 3);
     if (n > 1)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(world_04->FindGroup_5EB290(ids, n));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(world_04->CommonGroup_5EB290(ids, n)));
         if (g && g->field_f4 == 1)
             g->SetStance_46AE50(cmd[2]);
     }
@@ -1773,7 +1758,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
                 && (o->type_08->cls_16 == 0x36 || o->type_08->cls_16 == 0x33))
                 continue;
             o->Act_52BDA0()->SetStance_4174A0(cmd[2]);
-            if (o->owner_0c->player_id == world_04->player_94 && o->b36)
+            if (o->owner_0c->player_id == world_04->curr_player_94 && o->b36)
                 changed = 1;
         }
     }
@@ -1786,7 +1771,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
 MATCH_FUNC(0x43C7E0)
 void C_vt61E8A0::DoGuard_43C7E0(unsigned char* cmd)
 {
-    TCmdObj* t = world_04->Get_5EA420(*(int*)(cmd + 4));
+    TCmdObj* t = ((TCmdObj*)world_04->GetObject_5EA420(*(int*)(cmd + 4)));
     int n = cmd[1];
     int* ids = (int*)(cmd + 8);
     for (int i = 0; i < n; i++)
@@ -1809,7 +1794,7 @@ void C_vt61E8A0::DoGuard_43C7E0(unsigned char* cmd)
 MATCH_FUNC(0x43C8C0)
 void C_vt61E8A0::DoFollow_43C8C0(unsigned char* cmd)
 {
-    TCmdObj* t = world_04->Get_5EA420(*(int*)(cmd + 4));
+    TCmdObj* t = ((TCmdObj*)world_04->GetObject_5EA420(*(int*)(cmd + 4)));
     int n = cmd[1];
     int* ids = (int*)(cmd + 8);
     for (int i = 0; i < n; i++)
@@ -1858,15 +1843,15 @@ void C_vt61E8A0::DoPatrol_43C9B0(unsigned char* cmd)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
         if (gid != -1) {
-            g = world_04->Group_5EB0F0(gid);
+            g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid));
             if (g == 0)
                 continue;
             if (g->count_d0 != gcnt)
-                g = world_04->NewGroup_5EB120(1);
+                g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         } else
-            g = world_04->NewGroup_5EB120(1);
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -1910,19 +1895,19 @@ void C_vt61E8A0::DoPatrol_43C9B0(unsigned char* cmd)
     }
     for (int l = 0; l < g_6670ac.count; l++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[l]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[l]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
     for (int u = 0; u < g_665660.unitCount_04; u++)
     {
-        TCmdObj* o = world_04->Get_5EA420(g_665660.Unit_43EBB0(u));
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(u)));
         if (o == 0)
             continue;
         if (o->group_78 != -1)
         {
-            TCmdGroup* g = world_04->Group_5EB0F0(o->group_78);
+            TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(o->group_78));
             if (g)
                 g->Remove_46BE70(o->id_04);
         }
@@ -2038,9 +2023,9 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
-        int gid = world_04->FindGroup_5EB290(gids, gcnt);
-        if (gid == -1 || (g = world_04->Group_5EB0F0(gid)) != 0 && g->count_d0 != gcnt)
-            g = world_04->NewGroup_5EB120(1);
+        int gid = world_04->CommonGroup_5EB290(gids, gcnt);
+        if (gid == -1 || (g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(gid))) != 0 && g->count_d0 != gcnt)
+            g = ((TCmdGroup*)world_04->NewEffect_5EB120(1));
         if (g == 0)
             continue;
         if (g->Reset_94(1) == 1)
@@ -2049,7 +2034,7 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
             for (int k = 0; k < gcnt; k++)
             {
                 g->Add_46BCE0(gids[k], -1);
-                TCmdObj* o = world_04->Get_5EA420(gids[i]);   // sic: outer index
+                TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(gids[i]));   // sic: outer index
                 if (o && o->Act_52BDA0())
                 {
                     int ord = o->Act_52BDA0()->Order_412BD0();
@@ -2074,12 +2059,12 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
     }
     for (i = 0; i < g_6670ac.count; i++)
     {
-        TCmdGroup* g = world_04->Group_5EB0F0(g_6670ac.ids[i]);
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
         if (g)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    if ((short)cmd[2] == world_04->player_94 && g_6645c4->field_149c)
+    if ((short)cmd[2] == world_04->curr_player_94 && g_6645c4->field_149c)
         ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
 }
 #endif
@@ -2617,7 +2602,7 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
     else
     {
         if (id != target_14 && timeGetTime() - time_20 < 400
-            && comm_25c0->cmdLog_1610->field_534 != world_04->player_94)
+            && comm_25c0->cmdLog_1610->field_534 != world_04->curr_player_94)
             return;
         time_20 = timeGetTime();
         if (id != -1)
@@ -2631,12 +2616,12 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
     }
     if (id < 0)
         return;
-    TCmdObj* o = world_04->Get_5EA420(id);
+    TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(id));
     if (o == 0)
         return;
-    if (o->owner_0c->player_id != world_04->player_94)
+    if (o->owner_0c->player_id != world_04->curr_player_94)
         return;
-    TCmdPlayer* p = world_04->players_4c[world_04->player_94];
+    TCmdPlayer* p = ((TCmdPlayer**)world_04->players_4c)[world_04->curr_player_94];
     p->ClearSel_4AD800();
     p->AddSel_4AD5A0(o, changed);
     if (x >= 0.0f && y >= 0.0f)
@@ -2651,12 +2636,12 @@ void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
         if (snd)
             snd->Ping_5D3AA0(id2, 0x5dc, 2, 2);
     }
-    if (comm_25c0->cmdLog_1610->field_534 == world_04->player_94)
+    if (comm_25c0->cmdLog_1610->field_534 == world_04->curr_player_94)
         return;
     if (x < 0.0f || y < 0.0f)
     {
-        if (id2 > -1 && world_04->Get_5EA420(id2) != 0)
-            o = world_04->Get_5EA420(id2);
+        if (id2 > -1 && ((TCmdObj*)world_04->GetObject_5EA420(id2)) != 0)
+            o = ((TCmdObj*)world_04->GetObject_5EA420(id2));
         y = o->y_3c;
         x = (o->x_38);
     }

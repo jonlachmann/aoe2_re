@@ -2321,8 +2321,7 @@ public:
     C_vt621200* type_8;          // +0x8
     int Owner_52BDA0();
 };
-class T577D20Objects { public: T577D20Obj* Get_5EA420(int id); };
-struct T577D20World { char pad_00[0x8c]; T577D20Objects* objects_8c; };
+struct T577D20World { char pad_00[0x8c]; C_vt62D238* objects_8c; };
 struct T577D20Site { int f0; short s4; };
 class T577D20Sites { public: T577D20Site* Find_5671F0(int id); };
 struct T577D20Player {
@@ -2339,7 +2338,7 @@ void C_vt629C5C::Scan_577D20()
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < list_118.count; i++) {
-        T577D20Obj* o = ((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->Get_5EA420(list_118.At(i));
+        T577D20Obj* o = ((T577D20Obj*)((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->GetObject_5EA420(list_118.At(i)));
         if (o && o->Owner_52BDA0() && o->type_8->cls_16 == 0x12 && M_581510(o->id_4)
             && !FindGroup_5800B0(o->id_4)) {
             int id = o->id_4;
@@ -2371,7 +2370,7 @@ void C_vt629C5C::Scan_577E20()
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < list_118.count; i++) {
-        T577D20Obj* o = ((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->Get_5EA420(list_118.At(i));
+        T577D20Obj* o = ((T577D20Obj*)((T577D20Player*)(C_vt629C5C_Owner*)player_f4)->world_5278->objects_8c->GetObject_5EA420(list_118.At(i)));
         if (o && o->Owner_52BDA0() && o->type_8->cls_16 == 0x2b && M_581510(o->id_4)
             && !FindGroup_5800B0(o->id_4)) {
             int id = o->id_4;
@@ -3661,8 +3660,7 @@ struct S57BAC0Obj {
     unsigned char Side_52BEA0();
 };
 #undef S57BAC0_V4
-struct S57BAC0World { S57BAC0Obj* Get_5EA420(int id); };
-struct S57BAC0Game { char pad_00[0x8c]; S57BAC0World* world_8c; };
+struct S57BAC0Game { char pad_00[0x8c]; C_vt62D238* world_8c; };
 struct S57BAC0Player { char pad_00[0xf0]; S57BAC0Game* game_f0; S57BAC0Obj* Get_410F20(int id); };
 struct S57BAC0Pt { int x; int y; };
 struct S57BAC0Node {
@@ -3872,7 +3870,7 @@ int S57BAC0::Try_57C0D0(int id, unsigned long t0)
             break;
     if (i >= a14)
         return 0;
-    S57BAC0Obj* o = player_f4->game_f0->world_8c->Get_5EA420(id);
+    S57BAC0Obj* o = ((S57BAC0Obj*)player_f4->game_f0->world_8c->GetObject_5EA420(id));
     ents[i].f14 = timeGetTime();
     if (!o || !o->Order_52BDA0())
         return 0;

@@ -280,19 +280,16 @@ struct T408A00Unit {
     char pad_00[0x33c];
     int field_33c;
 };
-class T408A00World {
-public:
-    T408A00Unit* Find_5EB0F0(int id);
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 struct T408A00Owner {
     char pad_00[0x8c];
-    T408A00World* world_8c;
+    C_vt62D238* world_8c;
 };
 MATCH_FUNC(0x408A00)
 bool C_vt61CE24::IsIdle_408A00()
 {
     if (group_id_78 != -1) {
-        T408A00Unit* u = ((T408A00Owner*)owner_int_0c)->world_8c->Find_5EB0F0(group_id_78);
+        T408A00Unit* u = ((T408A00Unit*)((T408A00Owner*)owner_int_0c)->world_8c->FindEffect_5EB0F0(group_id_78));
         if (u)
             return u->field_33c == -1 ? true : false;
     }
@@ -1352,8 +1349,7 @@ float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
 // step; float/double step locals spill d to memory. Park.
 struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
 struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
-struct T48CC70World { char pad_00[0x10]; unsigned int time_10; };
-struct T48CC70Owner { char pad_00[0x8c]; T48CC70World* world_8c; };
+struct T48CC70Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 extern float g_61c588;
 extern float g_61c5a4;
 extern float g_61e158;
@@ -1385,7 +1381,7 @@ bool C_vt61CE24::Turn_48CC70(C_vt61CE24* t, float x, float y)
         SyncFacing_48CE80();
         return 1;
     }
-    float now = (float)((T48CC70Owner*)owner_int_0c)->world_8c->time_10 * 0.001f;
+    float now = (float)((T48CC70Owner*)owner_int_0c)->world_8c->world_time_10 * 0.001f;
     if (now - turnTime_BC < type->rate_d0)
         return 0;
     if (d < 0.0f)
@@ -1635,11 +1631,7 @@ struct T48D580Type {
     char pad_38[0x6e - 0x38];
     short color_6e;               // +0x6E
 };
-struct T48D580Tab {
-    char pad_00[0x60]; void** tab_60;
-    C_vt61CE24* Find_5EA420(int id);  // 0x5EA420 (0x48D820..0x48DA30)
-};
-struct T48D580Owner { char pad_00[0x8c]; T48D580Tab* f8c; };
+struct T48D580Owner { char pad_00[0x8c]; C_vt62D238* f8c; };
 extern int g_66dfd4;
 extern int g_66e3f4;
 extern void* g_66e380[];
@@ -1651,8 +1643,8 @@ int C_vt61CE24::CanStand_48D580(float x, float y)
     int iy = (int)y;
     if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
         return 0;
-    T48D580Tab* pl = ((T48D580Owner*)owner_int_0c)->f8c;
-    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)master_08)->color_6e]);
+    C_vt62D238* pl = ((T48D580Owner*)owner_int_0c)->f8c;
+    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[((T48D580Type*)master_08)->color_6e]);
     if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
     g_66db74->Set_49C2F0(1, ((T48D580Type*)master_08)->radius_34);
@@ -1676,8 +1668,8 @@ int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
     int iy = (int)y;
     if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
         return 0;
-    T48D580Tab* pl = ((T48D580Owner*)owner_int_0c)->f8c;
-    int c = g_66db74->Color_49C070(pl->tab_60[((T48D580Type*)master_08)->color_6e]);
+    C_vt62D238* pl = ((T48D580Owner*)owner_int_0c)->f8c;
+    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[((T48D580Type*)master_08)->color_6e]);
     if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
     g_66db74->Set_49C2F0(1, ((T48D580Type*)master_08)->radius_34);
@@ -1710,8 +1702,7 @@ int C_vt61CE24::Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, in
 #ifndef MATCHED_NATIVE
 struct TPt48DCD0 { float x, y, z; };
 struct T48D4MapDims { char pad_00[8]; int w_08; int h_0c; };
-struct T48DC00World { char pad_00[0x34]; T48D4MapDims* map_34; };
-struct T48DC00Owner { char pad_00[0x8c]; T48DC00World* world_8c; };
+struct T48DC00Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
 // position through the cdecl pathfinder 0x4A7900.
 MATCH_FUNC(0x48D820)
@@ -1719,7 +1710,7 @@ int C_vt61CE24::Path_48D820(int id, float a2, int a3, int a4, int a5, int a6)
 {
     if (id == -1)
         return 0;
-    C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(id);
+    C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->GetObject_5EA420(id);
     if (!u)
         return 0;
     return Path_4A7900(this, id, position_E4, u->Position_407CB0(), a2, a3, a4, a5, 1, 0, a6);
@@ -1746,7 +1737,7 @@ public:
 };
 struct T48D8D0Owner {
     char pad_00[0x8c];
-    T48D580Tab* f8c;              // +0x8C
+    C_vt62D238* f8c;              // +0x8C
     char pad_90[0x9c - 0x90];
     int f9c;                      // +0x9C
 };
@@ -1759,12 +1750,12 @@ static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 MATCH_FUNC(0x48D8D0)
 int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
 {
-    C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(id);
+    C_vt61CE24* u = ((T48D580Owner*)owner_int_0c)->f8c->GetObject_5EA420(id);
     if (!u)
         return 0;
     T48D8D0Pts pts(-1);
     g_66dfc0 = id;
-    int c = g_66db74->Color_49C070(((T48D580Owner*)owner_int_0c)->f8c->tab_60[((T48D580Type*)master_08)->color_6e]);
+    int c = g_66db74->Color_49C070(((void**)((T48D580Owner*)owner_int_0c)->f8c->tbl_60)[((T48D580Type*)master_08)->color_6e]);
     g_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
     int r = g_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, ((T48D580Type*)master_08)->radius_34,
                                              u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
@@ -1789,15 +1780,7 @@ public:
     T48DA30Zone* Get_5EC6E0(int id);
 };
 struct T48DA30Map { char pad_00[0x8eec]; T48DA30Zones* zones_8eec; };
-struct T48DA30World {
-    char pad_00[0x34];
-    T48DA30Map* map_34;           // +0x34
-    char pad_38[0x5e - 0x38];
-    short f5e;                    // +0x5E
-    void** tab_60;                // +0x60
-    C_vt61CE24* Find_5EA420(int id);
-};
-struct T48DA30Owner { char pad_00[0x8c]; T48DA30World* world_8c; };
+struct T48DA30Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 struct T48DA30Out { int f0; int f4; };
 class T4A83B0Finder {
 public:
@@ -1814,17 +1797,17 @@ int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
 {
     int p0[2];
     int p1[2];
-    C_vt61CE24* u = ((T48DA30Owner*)owner_int_0c)->world_8c->Find_5EA420(id);
+    C_vt61CE24* u = ((T48DA30Owner*)owner_int_0c)->world_8c->GetObject_5EA420(id);
     if (!u)
         return 0;
     int* zid = (int*)((char*)this + 0x70);
     if (*zid == -1) {
-        T48DA30World* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
-        void* t = w->tab_60[((T48D580Type*)master_08)->color_6e];
-        int f = w->f5e;
-        w->map_34->zones_8eec->Make_5EC5D0(t, f, zid);
+        C_vt62D238* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
+        void* t = ((void**)w->tbl_60)[((T48D580Type*)master_08)->color_6e];
+        int f = w->tbl_cols_5e;
+        ((T48DA30Map*)w->map_34)->zones_8eec->Make_5EC5D0(t, f, zid);
     }
-    T48DA30Zone* z = ((T48DA30Owner*)owner_int_0c)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
+    T48DA30Zone* z = ((T48DA30Map*)((T48DA30Owner*)owner_int_0c)->world_8c->map_34)->zones_8eec->Get_5EC6E0(*zid);
     if (!z)
         return 0;
     int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
@@ -1855,7 +1838,7 @@ int C_vt61CE24::Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int 
 {
     if (a1 < 0 || a2 < 0)
         return 0;
-    T48D4MapDims* m = ((T48DC00Owner*)owner_int_0c)->world_8c->map_34;
+    T48D4MapDims* m = ((T48D4MapDims*)((T48DC00Owner*)owner_int_0c)->world_8c->map_34);
     if (a1 >= m->w_08 || a2 >= m->h_0c || !a12)
         return 0;
     g_73e28c = a7;
@@ -1995,8 +1978,7 @@ class T48E120Map {
 public:
     unsigned char Terrain_481740(int x, int y);
 };
-struct T48E120World { char pad_00[0x34]; T48E120Map* map_34; };
-struct T48E120Owner { char pad_00[0x8c]; T48E120World* world_8c; };
+struct T48E120Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 MATCH_FUNC(0x48E120)
 int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6)
 {
@@ -2017,7 +1999,7 @@ int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6
     int ly = -999;
     float fx = (float)x0;
     float fy = (float)y0;
-    T48E120Map* map = ((T48E120Owner*)owner_int_0c)->world_8c->map_34;
+    T48E120Map* map = ((T48E120Map*)((T48E120Owner*)owner_int_0c)->world_8c->map_34);
     for (int i = 0; i < n; i++) {
         fx += sx;
         fy += sy;
@@ -2151,10 +2133,6 @@ class T48E6A0Pts {
 public:
     float Dist_4A71D0(Vector3 p);
 };
-class T48E6A0World {
-public:
-    T48E6A0Pts* Find_5EACB0(int id);
-};
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
 struct T48E5C0Node {
@@ -2178,8 +2156,8 @@ void* C_vt61CE24::CopyPath_48E5C0(int* out)
         return 0;
     T48E5C0Pts* p = (T48E5C0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        T48E6A0World* w = (T48E6A0World*)g_6645c4->world_41C;
-        p = (T48E5C0Pts*)w->Find_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
+        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        p = (T48E5C0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
         if (!p)
             return 0;
     }
@@ -2205,8 +2183,8 @@ float C_vt61CE24::PathDist_48E6A0()
         return g_61C584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        T48E6A0World* w = (T48E6A0World*)g_6645c4->world_41C;
-        p = w->Find_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
+        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
             return g_61C584;
     }
@@ -2224,8 +2202,8 @@ float C_vt61CE24::PathDist_48E710(float x, float y, float z)
         return g_61C584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        T48E6A0World* w = (T48E6A0World*)g_6645c4->world_41C;
-        p = w->Find_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
+        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
             return g_61C584;
     }
@@ -2246,12 +2224,12 @@ void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
 #ifndef MATCHED_NATIVE
     int* zid = (int*)((char*)this + 0x70);
     if (*zid == -1) {
-        T48DA30World* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
-        void* t = w->tab_60[((T48D580Type*)master_08)->color_6e];
-        int f = w->f5e;
-        w->map_34->zones_8eec->Make_5EC5D0(t, f, zid);
+        C_vt62D238* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
+        void* t = ((void**)w->tbl_60)[((T48D580Type*)master_08)->color_6e];
+        int f = w->tbl_cols_5e;
+        ((T48DA30Map*)w->map_34)->zones_8eec->Make_5EC5D0(t, f, zid);
     }
-    T48DA30Zone* z = ((T48DA30Owner*)owner_int_0c)->world_8c->map_34->zones_8eec->Get_5EC6E0(*zid);
+    T48DA30Zone* z = ((T48DA30Map*)((T48DA30Owner*)owner_int_0c)->world_8c->map_34)->zones_8eec->Get_5EC6E0(*zid);
     int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
     if (z->Get_5EC090(pt[0], pt[1]) != za) {
         int x0 = (int)world_x_38;
@@ -2304,11 +2282,7 @@ public:
     int count_0c;                 // +0x0C
     Vector3 GetAt_4A6EE0(int i);
 };
-class T48E9F0World {
-public:
-    T48E9F0Pts* Find_5EACB0(int id);
-};
-struct T48E9F0Owner { char pad_00[0x8c]; T48E9F0World* world_8c; };
+struct T48E9F0Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 MATCH_FUNC(0x48E9F0)
 int C_vt61CE24::PathTime_48E9F0()
 {
@@ -2318,7 +2292,7 @@ int C_vt61CE24::PathTime_48E9F0()
     for (T48E9F0Node* n = (T48E9F0Node*)path_108; n; n = n->next_04) {
         T48E9F0Pts* p = n->pts_10;
         if (!p) {
-            p = ((T48E9F0Owner*)owner_int_0c)->world_8c->Find_5EACB0(n->id_14);
+            p = ((T48E9F0Pts*)((T48E9F0Owner*)owner_int_0c)->world_8c->FindPath_5EACB0(n->id_14));
             if (!p)
                 continue;
         }
@@ -2744,7 +2718,7 @@ MATCH_FUNC(0x48F860)
 float C_vt61CE24::Range_48F860(float a1, float a2, float a3, int a4)
 {
     a2 = a2 * a3 + a1;
-    T48F860Target* t = ((T48F860Owner*)owner_int_0c)->world_8c->Find_5EB0F0(group_id_78);
+    T48F860Target* t = ((T48F860Target*)((T48F860Owner*)owner_int_0c)->world_8c->FindEffect_5EB0F0(group_id_78));
     if (t)
     {
         if (t->Kind_78() == 1 || !t->M_46C0E0(id_04))
@@ -3501,7 +3475,7 @@ int C_vt61CE24::Avoid_4915B0(Vector3* pos)
         T4915B0Node* n = h->node_08;
         if (n == 0)
             continue;
-        C_vt61CE24* o = (C_vt61CE24*)sub_48BF10((int)((T48D580Owner*)owner_int_0c)->f8c->Find_5EA420(n->id_04));
+        C_vt61CE24* o = (C_vt61CE24*)sub_48BF10((int)((T48D580Owner*)owner_int_0c)->f8c->GetObject_5EA420(n->id_04));
         if (o == 0)
             continue;
         if (o->Get_48E2D0() > g_61c584)
@@ -3693,13 +3667,13 @@ public:
 MATCH_FUNC(0x491CF0)
 int C_vt61CE24::UpdateSpeed_491CF0(Vector3* target, int atEnd, int mode)
 {
-    float lo = ((T491CF0Unit*)master_08)->MinSpeed(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
-    float hi = ((T491CF0Unit*)master_08)->MaxSpeed(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    float lo = ((T491CF0Unit*)master_08)->MinSpeed(((TMap492040*)((TOwner492040*)owner_int_0c)->world->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    float hi = ((T491CF0Unit*)master_08)->MaxSpeed(((TMap492040*)((TOwner492040*)owner_int_0c)->world->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
     if (mover_110 == 0) {
         SetSpeed_48F540(lo);
         return 1;
     }
-    float h = Get_4919A0(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    float h = Get_4919A0(((TMap492040*)((TOwner492040*)owner_int_0c)->world->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
     Vector3 d;
     d = *target - position_E4;
     Vector3 dir = d;
@@ -3745,7 +3719,7 @@ Vector3 C_vt61CE24::Project_492040(Vector3* dir, float t)
         return position_E4;
     Vector3 p;
     p = ((TPath492040*)mover_110)->pos + t * ((TPath492040*)mover_110)->vel;
-    float h = Get_4919A0(((TOwner492040*)owner_int_0c)->world->map->rows[(int)position_E4.z][(int)position_E4.x].f5);
+    float h = Get_4919A0(((TMap492040*)((TOwner492040*)owner_int_0c)->world->map_34)->rows[(int)position_E4.z][(int)position_E4.x].f5);
     if (p.z > h || p.z <= 0.0f)
         p.z = h;
     Vector3 r;
@@ -3813,8 +3787,7 @@ void C_vt61CE24::Goto_492350(int x0, int y0, int x1, int y1)
 // Distance from the unit to a point (0x52B510) and the map size behind the
 // owner (+0x0C -> +0x8C world -> +0x34 map).
 struct T4926B0Map { char pad_00[8]; int w_08; int h_0c; };
-struct T4926B0World { char pad_00[0x34]; T4926B0Map* map_34; };
-struct T4926B0Owner { char pad_00[0x8c]; T4926B0World* world_8c; };
+struct T4926B0Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 class T4926B0Proto {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -3965,9 +3938,9 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
 MATCH_FUNC(0x4926B0)
 char C_vt61CE24::CanReach_4926B0(int x, int y)
 {
-    if (x < 0 && x >= ((T4926B0Owner*)owner_int_0c)->world_8c->map_34->w_08)
+    if (x < 0 && x >= ((T4926B0Map*)((T4926B0Owner*)owner_int_0c)->world_8c->map_34)->w_08)
         return 0;
-    if (y < 0 && y >= ((T4926B0Owner*)owner_int_0c)->world_8c->map_34->h_0c)
+    if (y < 0 && y >= ((T4926B0Map*)((T4926B0Owner*)owner_int_0c)->world_8c->map_34)->h_0c)
         return 0;
     float fy = (float)y + 0.5f;
     float fx = (float)x + 0.5f;

@@ -2,7 +2,7 @@
 #pragma once
 #include "ui/S4ACC84.hpp"
 
-class S4ACC60World;
+class C_vt62D238;
 class S4ACC60 {
 public:
     virtual void V0();
@@ -10,7 +10,7 @@ public:
     char pad_04[0x84 - 4];
     S4ACC84* field_84;
     char pad_88[0x8c - 0x88];
-    S4ACC60World* world_8c;       // +0x8C world (player_count/players_4c)
+    C_vt62D238* world_8c;       // +0x8C world (player_count/players_4c)
     char pad_90[0x9c - 0x90];
     int player_id;                // +0x9C owner player slot
     char pad_a0[0xa2 - 0xa0];

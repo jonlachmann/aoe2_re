@@ -145,7 +145,7 @@ struct T4C56B0Blk { int v[0x131]; };
 class N_4C25B0 { public: N_4C25B0(void* map, C_vt6239A8* owner, void* src); char b[0xfb8]; };
 class N_4C9980 { public: N_4C9980(void* map, C_vt6239A8* owner, void* src); char b[0x22b90]; };
 class N_4CAE20 { public: N_4CAE20(void* map, C_vt6239A8* owner, void* src); char b[0x1778]; };
-class N_4C3A50 { public: N_4C3A50(void* map, C_vt6239A8* owner, RmsWorld6239A8* w, void* src, int a5); char b[0x1c4c]; };
+class N_4C3A50 { public: N_4C3A50(void* map, C_vt6239A8* owner, C_vt62D238* w, void* src, int a5); char b[0x1c4c]; };
 class N_4C02F0 { public: N_4C02F0(void* map, C_vt6239A8* owner, T4C56B0Blk data); char b[0x514]; };
 class N_4C3030 { public: N_4C3030(void* map, C_vt6239A8* owner, void* src); char b[0x1470]; };
 class T4C56B0VT {
@@ -163,7 +163,7 @@ char C_vt6239A8::Generate_4C56B0()
 {
     if (!buf_38[0])
         return 0;
-    world_140 = (RmsWorld6239A8*)g_6645c4->world_41C;
+    world_140 = (C_vt62D238*)g_6645c4->world_41C;
     if (!world_140)
         return 0;
     if (Log_4C56B0())
@@ -304,7 +304,7 @@ void C_vt6239A8::PrepareLands_4C5AF0()
     for (i = 1; i < world_140->player_count_48; i++)
     {
         for (j = 1; j < i; j++)
-            if (world_140->players_4c[i]->IsAlly_1C(j))
+            if (((RmsPlayer6239A8**)world_140->players_4c)[i]->IsAlly_1C(j))
                 break;
         if (j == i)
             team[i] = ++nteams;
@@ -1504,7 +1504,7 @@ char C_vt6239A8::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             int n = i - land_first_2f2b4 + 1;
             int k;
             for (k = 1; k < n; k++)
-                if (world_140->players_4c[k]->IsAlly_1C(n))
+                if (((RmsPlayer6239A8**)world_140->players_4c)[k]->IsAlly_1C(n))
                     break;
             land_27414[i].zone_18 = (unsigned char)k + 1;
         }

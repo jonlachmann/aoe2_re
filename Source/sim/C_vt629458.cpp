@@ -134,11 +134,10 @@ public:
     char pad_49[0x21d - 0x49];
     char b21d;                    // +0x21D
 };
-class W54D120 { public: char pad_00[0xa8]; float dt_a8; };
 class P54D120 {
 public:
     char pad_00[0x8c];
-    W54D120* world_8c;            // +0x8C
+    C_vt62D238* world_8c;            // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
     char pad_a0[0xa2 - 0xa0];
@@ -159,7 +158,7 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
                 ((U54CFB0*)actor_08)->Vis_F0(players[i], 0, -1, 0);
             }
         }
-        if (!((C_TribeWorld*)g_6645c4->world_41C)->field_200)
+        if (!((C_vt62C9CC*)g_6645c4->world_41C)->field_200)
             g_6645c4->SetBound_422260(((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40);
         g_6645c4->Notify_40(0x6d, ((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40,
                             ((U54CFB0*)actor_08)->field_04, 0);
@@ -193,10 +192,10 @@ char C_vt629458::Update_54D120()
     case 7:
         if (timer_2C > 0.0f) {
             U54CFB0* v = (U54CFB0*)actor_08;
-            timer_2C = timer_2C - ((P54D120*)v->owner_0c)->world_8c->dt_a8 * 2.0f;
+            timer_2C = timer_2C - ((P54D120*)v->owner_0c)->world_8c->delta_sec_a8 * 2.0f;
             if (timer_2C < 0.0f)
                 timer_2C = 0.0f;
-            if (((C_TribeWorld*)g_6645c4->world_41C)->field_200)
+            if (((C_vt62C9CC*)g_6645c4->world_41C)->field_200)
                 break;
             g_6645c4->SetBound_422260(((P54D120*)v->owner_0c)->id_9c, (int)timer_2C);
             if (timer_2C == 0.0f) {
@@ -275,7 +274,7 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
             for (i = 1; i < n; i++)
                 if (i != ((U54CFB0*)unit_08)->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
-            if (!((C_TribeWorld*)g_6645c4->world_41C)->field_200) {
+            if (!((C_vt62C9CC*)g_6645c4->world_41C)->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
                 P54CDE0* pl = (P54CDE0*)((U54CFB0*)u)->owner_0c;
                 int found = 0;

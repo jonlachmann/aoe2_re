@@ -90,10 +90,6 @@ struct TObMap {
     char pad_10[0x8E8C - 0x10];
     TObTile** rows_8E8C;                  // +0x8E8C
 };
-struct TObWorld {
-    char pad_00[0x34];
-    TObMap* map_34;                       // +0x34
-};
 
 struct TObUnit;
 struct TObNode {                          // pooled obstruction node
@@ -418,11 +414,11 @@ void C_cluster_49B030::Reset_49B060()
 // quadtree levels (cell size 0x1000 halved to fit 2*max(w,h), down to 8) and
 // the xor-to-level table, the helper and four spare nodes.
 MATCH_FUNC(0x49B1D0)
-char C_cluster_49B030::Init_49B1D0(TObWorld* w)
+char C_cluster_49B030::Init_49B1D0(C_vt62D238* w)
 {
     world_4 = w;
-    width_8 = w->map_34->width_8;
-    height_C = w->map_34->height_C;
+    width_8 = ((TObMap*)w->map_34)->width_8;
+    height_C = ((TObMap*)w->map_34)->height_C;
     fwidth_10 = (float)width_8;
     fheight_14 = (float)height_C;
     tiles_18 = (int*)sub_5F8F60(height_C * width_8 * 4);
@@ -537,7 +533,7 @@ char C_cluster_49B030::Free_49B4D0()
 MATCH_FUNC(0x49B5E0)
 char C_cluster_49B030::Terrain_49B5E0()
 {
-    TObMap* map = world_4->map_34;
+    TObMap* map = ((TObMap*)world_4->map_34);
     for (int y = 0; y < height_C; y++) {
         TObTile* t = map->rows_8E8C[y];
         int* row = rows_1C[y];

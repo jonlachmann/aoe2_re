@@ -271,7 +271,7 @@ void S538660::Update_538F90()
 {
     int on = 0;
     f18++;
-    int n = ((C_TribeWorld*)g_6645c4->world_41C)->file_26c[0];
+    int n = ((C_vt62C9CC*)g_6645c4->world_41C)->file_26c[0];
     if (f18 < n)
         return;
     f18 -= n;

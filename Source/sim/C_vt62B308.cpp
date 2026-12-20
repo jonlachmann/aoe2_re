@@ -125,7 +125,7 @@ void C_vt62B308::Init_5995B0()
 // 0x2F98C-byte RMS generator (0x4CBD40, string id by map style 9..24) runs
 // with the player count optionally overridden.
 #include "sim/C_vt62C1E0.hpp"
-struct T5995D0World { char pad_00[0x29]; char mode_29; char pad_2a[0x48 - 0x2a]; short players_48; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 struct T5995D0Game { char pad_00[0x48]; int seed_48; int pad_4c; int seed_50; };
 class T5995D0Rms {
 public:
@@ -136,12 +136,12 @@ public:
 };
 class T5995D0Self {
 public:
-    void New_47C210(int a1, T5995D0World* w, int a3, int width, int height);
+    void New_47C210(int a1, C_vt62D238* w, int a3, int width, int height);
     char pad_00[8];
     int w_08;                     // +0x08
     int h_0c;                     // +0x0C
     char pad_10[0x8ee8 - 0x10];
-    T5995D0World* world_8ee8;     // +0x8EE8
+    C_vt62D238* world_8ee8;     // +0x8EE8
 };
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
@@ -155,8 +155,8 @@ void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
     T5995D0Self* self = (T5995D0Self*)this;
     char mode;
     char buf[260];
-    mode = self->world_8ee8->mode_29;
-    self->world_8ee8->mode_29 = 3;
+    mode = self->world_8ee8->game_state_29;
+    self->world_8ee8->game_state_29 = 3;
     int seed = ((T5995D0Game*)g_6645c4)->seed_48;
     if (seed == -1)
         seed = rand_5FCA45();
@@ -191,16 +191,16 @@ void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
     case 23: id = 0xd3ca; break;
     }
     T5995D0Rms* r = new T5995D0Rms(buf, id);
-    int old = self->world_8ee8->players_48;
+    int old = self->world_8ee8->player_count_48;
     if (players > 0)
-        self->world_8ee8->players_48 = (short)players;
+        self->world_8ee8->player_count_48 = (short)players;
     r->Run_04();
     if (players > 0)
-        self->world_8ee8->players_48 = (short)old;
+        self->world_8ee8->player_count_48 = (short)old;
     if (r)
         delete r;
     sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
-    self->world_8ee8->mode_29 = mode;
+    self->world_8ee8->game_state_29 = mode;
 }
 #endif
 
@@ -365,7 +365,7 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
     int miny = y0;
     int maxx = x0;
     int maxy = y0;
-    void* player = ((C_TribeWorld*)m->world_8ee8)->players_4c[((C_TribeWorld*)m->world_8ee8)->curr_player_94];
+    void* player = ((C_vt62C9CC*)m->world_8ee8)->players_4c[((C_vt62C9CC*)m->world_8ee8)->curr_player_94];
     if (x0 < 0)
         x0 = 0;
     if (x1 >= m->width)
@@ -401,7 +401,7 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
         maxx = m->width - 1;
     if (maxy >= m->height)
         maxy = m->height - 1;
-    if (((C_TribeWorld*)m->world_8ee8)->game_state_29 != 3) {
+    if (((C_vt62C9CC*)m->world_8ee8)->game_state_29 != 3) {
         for (int j = miny; j <= maxy; j++)
             for (int i = minx; i <= maxx; i++)
                 ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(i, j);
@@ -534,7 +534,7 @@ int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
     }
     if (x >= 0)
     {
-#define W59A0 ((C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8)
+#define W59A0 ((C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8)
     int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     int c = -1;
     int v2 = (int)f2;
@@ -615,7 +615,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
     {
         for (int j = -1; j < 2; j++)
         {
-            C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+            C_vt62C9CC* world = (C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
@@ -667,7 +667,7 @@ int C_vt62B308::M_59A3D0(int x, int y, int dir, int val, int keep)
         {
             for (int j = -1; j < 2; j++)
             {
-                C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+                C_vt62C9CC* world = (C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8;
                 S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
                 ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                     (int)found->f_38 + i, (int)found->f_3c + j);
@@ -869,7 +869,7 @@ void C_vt62B308::RemoveItem_59A8C0(int x, int y)
     {
         for (int j = -1; j < 2; j++)
         {
-            C_TribeWorld* world = (C_TribeWorld*)((C_vt6213C0*)this)->world_8ee8;
+            C_vt62C9CC* world = (C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);

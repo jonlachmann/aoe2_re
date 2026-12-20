@@ -22,25 +22,25 @@ MATCH_FUNC(0x4ACA30)
 void C_vt622368::SetPos_4ACA30(float x, float y, int force)
 {
     C_cluster_423AC0* s = g_664520->cmdLog_1610;
-    if (s->playing_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->b_29 == 0)
+    if (s->playing_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->game_state_29 == 0)
         return;
     view_x_168 = x;
     view_y_16c = y;
     if (x < 0.0f)
         view_x_168 = 0.0f;
-    else if (x > (float)(world_8c->map_34->w_08 - 1))
-        view_x_168 = (float)(world_8c->map_34->w_08 - 1);
+    else if (x > (float)(((S622368Map34*)world_8c->map_34)->w_08 - 1))
+        view_x_168 = (float)(((S622368Map34*)world_8c->map_34)->w_08 - 1);
     if (y < 0.0f)
         view_y_16c = 0.0f;
-    else if (y > (float)(world_8c->map_34->h_0c - 1))
-        view_y_16c = (float)(world_8c->map_34->h_0c - 1);
+    else if (y > (float)(((S622368Map34*)world_8c->map_34)->h_0c - 1))
+        view_y_16c = (float)(((S622368Map34*)world_8c->map_34)->h_0c - 1);
 }
 
 // 0x4ACB40 — +0x158 = owner table +0x7C entry i.
 MATCH_FUNC(0x4ACB40)
 void C_vt622368::SetTab_4ACB40(unsigned char i)
 {
-    field_158 = world_8c->tab_7c[i];
+    field_158 = world_8c->colors_7c[i];
 }
 
 // 0x4ACB60 — owner link id: +0x158 entry's +0x04, or -1.
@@ -83,7 +83,7 @@ void C_vt622368::Step_4AEE80()
         }
         float k = r / scroll_time_18c;
         k = k * 3.0f + 0.5f;
-        scroll_elapsed_190 += k * (world_8c->rate_a8 * scroll_time_18c);
+        scroll_elapsed_190 += k * (world_8c->delta_sec_a8 * scroll_time_18c);
         float f = scroll_elapsed_190 / scroll_time_18c;
         float x = f * scroll_dx_174 + scroll_start_x_184;
         view_x_168 = x;

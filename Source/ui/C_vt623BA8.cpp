@@ -108,7 +108,7 @@ char C_vt623BA8::PlaceLands_4CBFC0()
     int m;
     for (i = 1; i < world_140->player_count_48; i++) {
         for (k = 1; k < i; k++) {
-            if (world_140->players_4c[i]->IsAlly_1C(k))
+            if (((RmsPlayer6239A8**)world_140->players_4c)[i]->IsAlly_1C(k))
                 break;
         }
     }
@@ -164,10 +164,10 @@ char C_vt623BA8::PlaceLands_4CBFC0()
     for (k = 0; k < 8; k++) {
         int team = order[k];
         for (m = 0; m < 8; m++) {
-            RmsWorld6239A8* wd = world_140;
+            C_vt62D238* wd = world_140;
             int p = order[m];
             if (p < wd->player_count_48
-                && (wd->players_4c[p]->IsAlly_1C(team) || p == team)) {
+                && (((RmsPlayer6239A8**)wd->players_4c)[p]->IsAlly_1C(team) || p == team)) {
                 for (i = 0; i < land_count_28830; i++) {
                     if (!used[i] && pos_2691c[i].player_0c > 0 && pos_2691c[i].player_0c == p) {
                         used[i] = 1;

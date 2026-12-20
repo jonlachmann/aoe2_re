@@ -1151,8 +1151,8 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern char g_659370[];
 extern char g_659384[];
 struct Map55D4E0 { char pad_00[8]; int width_8; int height_c; };
-struct World55D4E0 { char pad_00[0x34]; Map55D4E0* map_34; };
-struct Res55D4E0 { char pad_00[0x8c]; World55D4E0* world_8c; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
+struct Res55D4E0 { char pad_00[0x8c]; C_vt62D238* world_8c; };
 struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
 #pragma intrinsic(strcpy)
 #endif
@@ -1160,7 +1160,7 @@ MATCH_FUNC(0x55D4E0)
 int C_cluster_55FA40::Init_55D4E0()
 {
 #ifndef MATCHED_NATIVE
-    Map55D4E0* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
+    Map55D4E0* m = ((Map55D4E0*)((Player55D4E0*)player_100)->res_f0->world_8c->map_34);
     width_2ac = m->width_8;
     height_2b0 = m->height_c;
     T464FD0* prof = (T464FD0*)g_6645c4->playerProfile_1C;
@@ -1201,26 +1201,19 @@ struct Tile55D580 {
 };
 struct MapSize55D580 { int Get_47D9F0(); int GetX_47DA00(); };
 struct Map55D580 { char pad_00[0x8e8c]; Tile55D580** rows_8e8c; };
-struct World55D580 { char pad_00[0x34]; Map55D580* map_34; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 struct Own55D580 {
     char pad_00[0x88];
     Zone55D580* zones_88;       // +88
-    World55D580* world_8c;      // +8C
+    C_vt62D238* world_8c;      // +8C
     char pad_90[0x9c - 0x90];
     int id_9c;                  // +9C
     char pad_a0[0xac - 0xa0];
     Seen55D580 seen_ac;         // +AC
 };
 struct Player55D580 { char pad_00[0xf0]; Own55D580* own_f0; };
-struct GWorld55D580 {
-    Obj55D580* Find_5EA420(int id);
-    char pad_00[0x10];
-    unsigned int time_10;       // +10
-    char pad_14[0x34 - 0x14];
-    MapSize55D580* map_34;      // +34
-};
 #ifndef MATCHED_NATIVE
-static inline GWorld55D580* W55D580() { return (GWorld55D580*)g_6645c4->world_41C; }
+static inline C_vt62D238* W55D580() { return (C_vt62D238*)g_6645c4->world_41C; }
 #endif
 class V55D580 : public C_cluster_55FA40 {
 public:
@@ -1247,7 +1240,7 @@ int V55D580::Update_55D580(int a1)
     pl->own_f0->seen_ac.Get_4AF0B0(&tiles, &n);
     int k = ((Player55D580*)player_100)->own_f0->seen_ac.Count_4AF0D0();
     Zone55D580* zones = ((Player55D580*)player_100)->own_f0->zones_88;
-    Map55D580* map = ((Player55D580*)player_100)->own_f0->world_8c->map_34;
+    Map55D580* map = ((Map55D580*)((Player55D580*)player_100)->own_f0->world_8c->map_34);
     if (k > 0) {
         for (int i = n - k; i < n; i++) {
             int x = tiles->x;
@@ -1283,16 +1276,16 @@ int V55D580::Update_55D580(int a1)
         Rec18_55FA40* r = &recs_114c[0][j];
         if (recs_114c[0][j].b_d == 1 || recs_114c[0][j].b_c)
             continue;
-        if (r->f14 != -1 && W55D580()->time_10 - r->f14 < 60000)
+        if (r->f14 != -1 && W55D580()->world_time_10 - r->f14 < 60000)
             continue;
-        Obj55D580* o = W55D580()->Find_5EA420(r->id_0);
+        Obj55D580* o = ((Obj55D580*)W55D580()->GetObject_5EA420(r->id_0));
         if (!o)
             continue;
         short cls = o->type_8->cls_16;
         if ((cls == 0x3a || cls == 7) && recs_114c[0][j].f_e <= 8)
             f1320 = 0;
     }
-    unsigned int t = W55D580()->time_10;
+    unsigned int t = W55D580()->world_time_10;
     if (t - f1334 > 300000) {
         if (t < 1200000)
             Rebuild_567A50(((Player55D580*)player_100)->own_f0->id_9c, 0);
@@ -1306,8 +1299,8 @@ int V55D580::Update_55D580(int a1)
     }
     if (t - f2058 > 120000) {
         if (Explored_567BF0() < 0.05f) {
-            GWorld55D580* w = W55D580();
-            Mark_55E640(0, 0, w->map_34->Get_47D9F0(), w->map_34->GetX_47DA00());
+            C_vt62D238* w = W55D580();
+            Mark_55E640(0, 0, ((MapSize55D580*)w->map_34)->Get_47D9F0(), ((MapSize55D580*)w->map_34)->GetX_47DA00());
         }
         f2058 = t;
     }
@@ -2009,11 +2002,9 @@ struct ZMap55F200 {
     int w_14;                   // +14
     int h_18;                   // +18
 };
-struct World55F200 { char pad_00[0x34]; Map55F200* map_34; };
-struct Ctx55F200 { char pad_00[0x88]; ZMap55F200* zmap_88; World55F200* world_8c; };
+struct Ctx55F200 { char pad_00[0x88]; ZMap55F200* zmap_88; C_vt62D238* world_8c; };
 struct Type55F200 { char pad_00[0x6e]; short f6e; };
-struct World2_55F200 { char pad_00[0x5e]; short n_5e; int* tbl_60; };
-struct Own55F200 { char pad_00[0x74]; Type55F200** types_74; char pad_78[0x8c - 0x78]; World2_55F200* world_8c; };
+struct Own55F200 { char pad_00[0x74]; Type55F200** types_74; char pad_78[0x8c - 0x78]; C_vt62D238* world_8c; };
 struct Block55F200 { int Blocked_40C980(float x, float y); };
 struct Player55F200 {
     char pad_00[0xf0];
@@ -2046,7 +2037,7 @@ WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
     ZMap55F200* zmap = ((Player55F200*)player_100)->ctx_5278->zmap_88;
-    Map55F200* map = ((Player55F200*)player_100)->ctx_5278->world_8c->map_34;
+    Map55F200* map = ((Map55F200*)((Player55F200*)player_100)->ctx_5278->world_8c->map_34);
     unsigned char seen[256];
     memset(seen, 0xff, sizeof(seen));
     int bestX = -1;
@@ -2059,8 +2050,8 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     int tmp;
     int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->f6e;
     Water55F200* water = map->bodies_8eec->Build_5EC5D0(
-        ((Player55F200*)player_100)->own_f0->world_8c->tbl_60[ft],
-        ((Player55F200*)player_100)->own_f0->world_8c->n_5e, &tmp);
+        ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft],
+        ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e, &tmp);
     int r = sub_5FCA45() % 50;
     for (int i = 1; i < zmap->w_14 - 1 - 1; ++i) {
         for (int j = 1; j < zmap->h_18 - 1 - 1; j++) {
@@ -2172,14 +2163,13 @@ int C_cluster_55FA40::Nearest_55F700(int x, int y)
 // 0x55F850 — whether one of the 8 tiles around (x, y) has terrain byte +5 == v.
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[0x1c - 6]; };
 struct Map55F850 { char pad_00[8]; int w_8; int h_c; char pad_10[0x8e8c - 0x10]; Tile55F850** rows_8e8c; };
-struct World55F850 { char pad_00[0x34]; Map55F850* map_34; };
-struct Ctx55F850 { char pad_00[0x8c]; World55F850* world_8c; };
+struct Ctx55F850 { char pad_00[0x8c]; C_vt62D238* world_8c; };
 struct Player55F850 { char pad_00[0x5278]; Ctx55F850* ctx_5278; };
 MATCH_FUNC(0x55F850)
 int C_cluster_55FA40::Near_55F850(int x, int y, int v)
 {
 #ifndef MATCHED_NATIVE
-    Map55F850* m = ((Player55F850*)player_100)->ctx_5278->world_8c->map_34;
+    Map55F850* m = ((Map55F850*)((Player55F850*)player_100)->ctx_5278->world_8c->map_34);
     int cx = x;
     int cy = y;
     for (int i = 0; i < 8; i++) {
@@ -5224,14 +5214,10 @@ class Map5671F0 {
 public:
     char Test_5DDB50(int x, int y);
 };
-class World5671F0 {
-public:
-    Obj5671F0* Find_5EA420(int id);
-};
 struct Player5671F0 {
     char pad_00[0x88];
     Map5671F0* map_88;
-    World5671F0* world_8c;
+    C_vt62D238* world_8c;
 };
 #include "sim/C_vt629C5C.hpp"
 #endif
@@ -5239,7 +5225,7 @@ MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
 #ifndef MATCHED_NATIVE
-    Obj5671F0* t = ((Player5671F0*)player_100->f0f0)->world_8c->Find_5EA420(id);
+    Obj5671F0* t = ((Obj5671F0*)((Player5671F0*)player_100->f0f0)->world_8c->GetObject_5EA420(id));
     if (!t)
         return 0;
     Rec55FA40* best = 0;

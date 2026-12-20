@@ -79,7 +79,7 @@ void C_vt622368::SetState_4AACE0(char a1)
             }
         }
     }
-    if (!g_6645c4->Get9A9_4217B0() && world_8c->time_10 <= 0xea60)
+    if (!g_6645c4->Get9A9_4217B0() && world_8c->world_time_10 <= 0xea60)
         goto done;
     if (!list_78)
         goto done;
@@ -88,7 +88,7 @@ void C_vt622368::SetState_4AACE0(char a1)
         if (!o)
             continue;
         if (o->linked_78 != -1) {
-            T4AACE0Group* grp = world_8c->M_5EB0F0(o->linked_78);
+            T4AACE0Group* grp = ((T4AACE0Group*)world_8c->FindEffect_5EB0F0(o->linked_78));
             if (grp)
                 grp->Remove_46BE70(o->id_4);
         }
@@ -683,9 +683,9 @@ unsigned char C_vt622368::State_4ACD30()
         valid = b154;
         lost = 0;
         if (valid != 0) {
-            for (i = 1; i < world_8c->player_count; i++) {
+            for (i = 1; i < world_8c->player_count_48; i++) {
                 if (i == player_id || diplomacy[i] == 0) {
-                    if (!((S4ACC60*)world_8c->players_4c[i])->M_4ACC80(&v)) {
+                    if (!((S4ACC60*)((C_vt622368**)world_8c->players_4c)[i])->M_4ACC80(&v)) {
                         lost = 1;
                         break;
                     }
@@ -695,16 +695,16 @@ unsigned char C_vt622368::State_4ACD30()
         if (b154 != 0) {
             if (lost != 0)
                 break;
-            for (i = 1; i < world_8c->player_count; i++) {
+            for (i = 1; i < world_8c->player_count_48; i++) {
                 if (diplomacy[i] == 0) {
-                    if (!((S4ACC60*)world_8c->players_4c[i])->Check_4ACC60())
+                    if (!((S4ACC60*)((C_vt622368**)world_8c->players_4c)[i])->Check_4ACC60())
                         goto end;
                 }
             }
         } else if (lost != 0)
             break;
         ((C_vt622368_VT*)this)->Del_04(1);
-        world_8c->b_2a = 2;
+        world_8c->game_over_2a = 2;
     } while (0);
 end:
     return b_a2;
@@ -1371,13 +1371,13 @@ void C_vt622368::ScrollTo_4AED80(float x, float y)
     scroll_end_x_17c = x;
     if (x < 0.0f)
         scroll_end_x_17c = 0;
-    if ((float)world_8c->map_34->w_08 <= scroll_end_x_17c)
-        scroll_end_x_17c = (float)world_8c->map_34->w_08 - 1.0f;
+    if ((float)((S622368Map34*)world_8c->map_34)->w_08 <= scroll_end_x_17c)
+        scroll_end_x_17c = (float)((S622368Map34*)world_8c->map_34)->w_08 - 1.0f;
     scroll_end_y_180 = y;
     if (y < 0.0f)
         scroll_end_y_180 = 0;
-    if ((float)world_8c->map_34->h_0c <= scroll_end_y_180)
-        scroll_end_y_180 = (float)world_8c->map_34->h_0c - 1.0f;
+    if ((float)((S622368Map34*)world_8c->map_34)->h_0c <= scroll_end_y_180)
+        scroll_end_y_180 = (float)((S622368Map34*)world_8c->map_34)->h_0c - 1.0f;
     scroll_elapsed_190 = 0;
     float dx = scroll_dx_174 = scroll_end_x_17c - view_x_168;
     float dy = scroll_dy_178 = scroll_end_y_180 - view_y_16c;
@@ -1456,7 +1456,7 @@ void C_vt622368::M_4AAE60(int a1)
 MATCH_FUNC(0x4AAEA0)
 int C_vt622368::IsEnemy_4AAEA0(int p)
 {
-    if (p != player_id && p > 0 && p < world_8c->player_count && diplomacy[p] == 3)
+    if (p != player_id && p > 0 && p < world_8c->player_count_48 && diplomacy[p] == 3)
         return 1;
     return 0;
 }
@@ -1466,7 +1466,7 @@ int C_vt622368::IsSelf_4AAEE0(int p)
 {
     if (p == player_id)
         return 1;
-    if (p > 0 && p < world_8c->player_count && diplomacy[p] == 0)
+    if (p > 0 && p < world_8c->player_count_48 && diplomacy[p] == 0)
         return 1;
     return 0;
 }
@@ -1474,7 +1474,7 @@ int C_vt622368::IsSelf_4AAEE0(int p)
 MATCH_FUNC(0x4AAF30)
 int C_vt622368::IsAlly_4AAF30(int p)
 {
-    if (p != player_id && p > 0 && p < world_8c->player_count && diplomacy[p] == 1)
+    if (p != player_id && p > 0 && p < world_8c->player_count_48 && diplomacy[p] == 1)
         return 1;
     return 0;
 }
@@ -1482,7 +1482,7 @@ int C_vt622368::IsAlly_4AAF30(int p)
 MATCH_FUNC(0x4AAF70)
 int C_vt622368::AllAllied_4AAF70()
 {
-    for (int i = 1; i < world_8c->player_count; i++) {
+    for (int i = 1; i < world_8c->player_count_48; i++) {
         if (i != player_id && !((C_vt622368_VT*)this)->IsAlly_20(i))
             return 0;
     }
@@ -1493,14 +1493,14 @@ MATCH_FUNC(0x4AAFD0)
 int C_vt622368::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
                                int a7, int a8, int a9, int a10, int a11, int a12)
 {
-    return world_8c->sub_68->Queue_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+    return ((S622368WorldSub*)world_8c->sim_68)->Queue_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
 MATCH_FUNC(0x4AB020)
 void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6,
                                 float a7, float a8, float a9, int a10, int a11, int a12)
 {
-    C_vt627094* o = world_8c->Get_5EA420(a2);
+    C_vt627094* o = world_8c->GetObject_5EA420(a2);
     if (o && o->GetAI_52BDA0() && ((S622368Owner*)o->owner_0c)->player_id == player_id)
         ((S622368Act*)o->GetAI_52BDA0())->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
@@ -1511,14 +1511,14 @@ MATCH_FUNC(0x4AB0B0)
 void C_vt622368::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
 {
     int t = a1;
-    ((S622368WorldSub*)world_8c->sub_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
+    ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
 }
 
 // 0x4AB0E0 — relay (player, a1, a2, a3) to the world sub-object's 0x43DC80.
 MATCH_FUNC(0x4AB0E0)
 void C_vt622368::Cmd0C_4AB0E0(int a1, int a2, int a3)
 {
-    ((S622368WorldSub*)world_8c->sub_68)->Send0C_43DC80(player_id, a1, a2, a3);
+    ((S622368WorldSub*)world_8c->sim_68)->Send0C_43DC80(player_id, a1, a2, a3);
 }
 
 // 0x4AB110 — resolve an id through the world's Get_5EA420 and, for each of `n`
@@ -1527,7 +1527,7 @@ void C_vt622368::Cmd0C_4AB0E0(int a1, int a2, int a3)
 MATCH_FUNC(0x4AB110)
 void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
 {
-    C_vt627094* o = (C_vt627094*)world_8c->Get_5EA420(id);
+    C_vt627094* o = (C_vt627094*)world_8c->GetObject_5EA420(id);
     if (!o || n <= 0)
         return;
     unsigned char* q = p + 1;
@@ -1663,7 +1663,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
         sub_4BE980(fd, &v, 1);
         if (flag != 0)
             continue;
-        if (pl[k] >= world_8c->player_count)
+        if (pl[k] >= world_8c->player_count_48)
             continue;
         if (pl[k] < 0)
             continue;
@@ -1711,7 +1711,7 @@ void C_vt622368::LoadState_4AB560(int stream)
     sub_4BEBD0(stream, &view_172, 2);
     sub_4BEBD0(stream, &b154, 1);
     sub_4BEBD0(stream, (char*)world_8c + 0x48, 2);
-    sub_4BEBD0(stream, diplomacy, world_8c->player_count);
+    sub_4BEBD0(stream, diplomacy, world_8c->player_count_48);
     sub_4BEBD0(stream, &stance_d8, 0x24);
     int v = ((S4ACB60*)this)->Get_4ACB60();
     sub_4BEBD0(stream, &v, 4);
@@ -1802,7 +1802,7 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
             id = (short)((int*)players)[i];
         else
             id = i;
-        if (id >= world_8c->player_count)
+        if (id >= world_8c->player_count_48)
             continue;
         if (id < 0)
             continue;
@@ -1867,12 +1867,7 @@ public:
     void Load_49A1A0(int fd, void* w);
     char pad_00[0x18];
 };
-struct T4AB9A0World {
-    char pad_00[0x3c];
-    int f_3c;                     // +0x3C
-    char pad_40[4];
-    int f_44;                     // +0x44
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 MATCH_FUNC(0x4AB9A0)
 void C_vt622368::LoadObjs_4AB9A0(int fd)
 {
@@ -1884,8 +1879,8 @@ void C_vt622368::LoadObjs_4AB9A0(int fd)
         for (short i = 0; i < obj_count; i++) {
             if (masters_74[i]) {
                 sub_4BE980(fd, (char*)&kind, 1);
-                LoadRec_4ABBD0(fd, i, kind, ((T4AB9A0World*)world_8c)->f_44,
-                               ((T4AB9A0World*)world_8c)->f_3c);
+                LoadRec_4ABBD0(fd, i, kind, ((int)world_8c->sprites_44),
+                               ((int)world_8c->sounds_3c));
             }
         }
     } else {
@@ -1927,32 +1922,31 @@ class N_474D90 { public: N_474D90(int fd, int a, int b, int f); char pad_00[0x16
 class N_476770 { public: N_476770(int fd, int a, int b, int f); char pad_00[0xc8]; };
 extern float g_6611fc;            // save-file version
 struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
-struct T4ABBD0World { char pad_00[0x54]; T4ABBD0Civ** civs_54; };
 MATCH_FUNC(0x4ABBD0)
 void C_vt622368::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
 {
     if (g_6611fc >= 10.8f) {
         switch (kind) {
         case 10:
-            masters_74[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         case 20:
-            masters_74[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474930(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         case 30:
-            masters_74[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_477420(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         case 60:
-            masters_74[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476CA0(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         case 40:
-            masters_74[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_473DC0(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         case 50:
-            masters_74[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_474E80(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         case 25:
-            masters_74[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0World*)world_8c)->civs_54[b155]->set_1c, a, b, 1);
+            masters_74[i] = (S622368Obj*)new N_476860(fd, ((T4ABBD0Civ**)world_8c->entries_54)[b155]->set_1c, a, b, 1);
             break;
         }
     } else {
@@ -2077,7 +2071,7 @@ void C_vt622368::Save_4AC4E0(int stream)
 {
     sub_4BEBD0(stream, (char*)this + 0xA0, 1);
     sub_4BEBD0(stream, &g_6536d4, 1);
-    sub_4BEBD0(stream, diplomacy, world_8c->player_count);
+    sub_4BEBD0(stream, diplomacy, world_8c->player_count_48);
     sub_4BEBD0(stream, (char*)this + 0xD8, 0x24);
     sub_4BEBD0(stream, (char*)this + 0x150, 4);
     sub_4BEBD0(stream, (char*)this + 0x154, 1);
@@ -2418,7 +2412,7 @@ bool C_vt622368::CmdMove_4ADFB0(int a1, int a2, int a3)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V47();
-        ((S622368WorldSub*)world_8c->sub_68)->SendMove_43D830(l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sim_68)->SendMove_43D830(l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2437,7 +2431,7 @@ bool C_vt622368::CmdWork_4AE030(int a1, int a2, int a3)
         S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
         if (e)
             ((S622368Act2*)e)->V30(this);
-        ((S622368WorldSub*)world_8c->sub_68)->Send02_43D6D0(l0, l1, (void*)a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sim_68)->Send02_43D6D0(l0, l1, (void*)a1, a2, a3);
         if (a1) {
             for (int i = 0; i < (short)l1; i++) {
                 int* p = ((int**)l0)[i];
@@ -2464,7 +2458,7 @@ bool C_vt622368::CmdOrder_4AE130(int a1, int a2, int a3)
         S622368Act2* e = ((C_vt622368_VT*)*(void**)l0)->V50(a1, a2, a3, 0);
         if (e)
             ((S622368Act2*)e)->V30(this);
-        ((S622368WorldSub*)world_8c->sub_68)->SendOrder_43D500((int*)l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500((int*)l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2475,7 +2469,7 @@ MATCH_FUNC(0x4AE1C0)
 bool C_vt622368::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
 {
     int t = a1;
-    ((S622368WorldSub*)world_8c->sub_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
+    ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
     return true;
 }
 
@@ -2488,7 +2482,7 @@ bool C_vt622368::CmdStop_4AE200()
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 3, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendStop_43D620(l0, l1);
+        ((S622368WorldSub*)world_8c->sim_68)->SendStop_43D620(l0, l1);
         return true;
     }
     return false;
@@ -2502,7 +2496,7 @@ bool C_vt622368::CmdCreate_4AE260(int a1, int a2, int a3, int a4)
     short id = (short)a1;
     if (id != -1) {
         if (masters_74[id]) {
-            ((S622368WorldSub*)world_8c->sub_68)->Send04_43D950(a1, (short)player_id, a2, a3, a4);
+            ((S622368WorldSub*)world_8c->sim_68)->Send04_43D950(a1, (short)player_id, a2, a3, a4);
             return true;
         }
     }
@@ -2515,7 +2509,7 @@ MATCH_FUNC(0x4AE2B0)
 bool C_vt622368::CmdAddAttr_4AE2B0(int id, float v)
 {
     if (id != -1 && v != 0.0f) {
-        ((S622368WorldSub*)world_8c->sub_68)->SendAddAttribute_43D9A0(player_id, id, v);
+        ((S622368WorldSub*)world_8c->sim_68)->SendAddAttribute_43D9A0(player_id, id, v);
         return true;
     }
     return false;
@@ -2528,7 +2522,7 @@ MATCH_FUNC(0x4AE2F0)
 bool C_vt622368::M_4AE2F0(int a1, int a2, float a3)
 {
     if (a2 != -1 && a3 != 0.0f && a3 <= attrs[a2]) {
-        ((S622368SubVT*)world_8c->sub_68)->V10(player_id, a1, a2, a3);
+        ((S622368SubVT*)world_8c->sim_68)->V10(player_id, a1, a2, a3);
         return true;
     }
     return false;
@@ -2540,7 +2534,7 @@ MATCH_FUNC(0x4AE350)
 bool C_vt622368::CmdResign_4AE350(int a, int b)
 {
     if (b_a2 == 0) {
-        ((S622368WorldSub*)world_8c->sub_68)->SendResign_43DC40(player_id, a, b);
+        ((S622368WorldSub*)world_8c->sim_68)->SendResign_43DC40(player_id, a, b);
         return true;
     }
     return false;
@@ -2556,7 +2550,7 @@ bool C_vt622368::Cmd10_4AE390(float a1, float a2, int a3)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, -1, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendWaypoint_43DCF0(l0, l1, (int)a1, (int)a2);
+        ((S622368WorldSub*)world_8c->sim_68)->SendWaypoint_43DCF0(l0, l1, (int)a1, (int)a2);
         return true;
     }
     return false;
@@ -2571,7 +2565,7 @@ bool C_vt622368::CmdStance_4AE410(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, 4, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendStance_43DEC0(l0, l1, a1);
+        ((S622368WorldSub*)world_8c->sim_68)->SendStance_43DEC0(l0, l1, a1);
         return true;
     }
     return false;
@@ -2586,7 +2580,7 @@ bool C_vt622368::CmdGuard_4AE480(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 2)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendGuard_43DF60(l0, l1, a1);
+        ((S622368WorldSub*)world_8c->sim_68)->SendGuard_43DF60(l0, l1, a1);
         return true;
     }
     return false;
@@ -2600,7 +2594,7 @@ bool C_vt622368::CmdFollow_4AE4F0(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 2)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendFollow_43E010(l0, l1, a1);
+        ((S622368WorldSub*)world_8c->sim_68)->SendFollow_43E010(l0, l1, a1);
         return true;
     }
     return false;
@@ -2615,7 +2609,7 @@ bool C_vt622368::CmdPatrol_4AE560(int a1, int a2, int a3)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendPatrol_43E0C0(l0, l1, a1, a2, a3);
+        ((S622368WorldSub*)world_8c->sim_68)->SendPatrol_43E0C0(l0, l1, a1, a2, a3);
         return true;
     }
     return false;
@@ -2629,7 +2623,7 @@ bool C_vt622368::Cmd16_4AE5E0(int a1, int a2)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 0)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->Send16_43E1A0(l0, l1, a1, a2);
+        ((S622368WorldSub*)world_8c->sim_68)->Send16_43E1A0(l0, l1, a1, a2);
         return true;
     }
     return false;
@@ -2643,7 +2637,7 @@ bool C_vt622368::CmdFormation_4AE650(int a1)
     int l1;
     if (((C_vt622368_VT*)this)->GetSelected_A8(&l0, &l1, 4, -1, -1, -1, 0, 1)) {
         ((C_vt622368_VT*)*(void**)l0)->V46();
-        ((S622368WorldSub*)world_8c->sub_68)->SendFormation_43E240(l0, l1, (char)player_id, a1);
+        ((S622368WorldSub*)world_8c->sim_68)->SendFormation_43E240(l0, l1, (char)player_id, a1);
         return true;
     }
     return false;
@@ -2668,14 +2662,14 @@ bool C_vt622368::Cmd18_4AE6C0(int a1)
             }
         }
     }
-    ((S622368WorldSub*)world_8c->sub_68)->Send18_43E2E0((char)player_id, a1);
+    ((S622368WorldSub*)world_8c->sim_68)->Send18_43E2E0((char)player_id, a1);
     return true;
 }
 
 MATCH_FUNC(0x4AE730)
 bool C_vt622368::Cmd19_4AE730(int a, int b)
 {
-    ((S622368WorldSub*)world_8c->sub_68)->Send19_43E320((char)player_id, a, b);
+    ((S622368WorldSub*)world_8c->sim_68)->Send19_43E320((char)player_id, a, b);
     return true;
 }
 
@@ -2683,7 +2677,7 @@ bool C_vt622368::Cmd19_4AE730(int a, int b)
 MATCH_FUNC(0x4AE760)
 bool C_vt622368::Cmd1E_4AE760(int a, int b)
 {
-    ((S622368WorldSub*)world_8c->sub_68)->Send1E_43E440((char)player_id, a, b);
+    ((S622368WorldSub*)world_8c->sim_68)->Send1E_43E440((char)player_id, a, b);
     return true;
 }
 
@@ -2691,7 +2685,7 @@ bool C_vt622368::Cmd1E_4AE760(int a, int b)
 MATCH_FUNC(0x4AE790)
 bool C_vt622368::Cmd1A_4AE790(int a)
 {
-    ((S622368WorldSub*)world_8c->sub_68)->Send1A_43E360((char)player_id, a);
+    ((S622368WorldSub*)world_8c->sim_68)->Send1A_43E360((char)player_id, a);
     return true;
 }
 
@@ -2699,7 +2693,7 @@ bool C_vt622368::Cmd1A_4AE790(int a)
 MATCH_FUNC(0x4AE7B0)
 bool C_vt622368::Cmd1C_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    ((S622368WorldSub*)world_8c->sub_68)->Send1C_43E3A0((char)player_id, a1, a2, a3, a4, a5, a6);
+    ((S622368WorldSub*)world_8c->sim_68)->Send1C_43E3A0((char)player_id, a1, a2, a3, a4, a5, a6);
     return true;
 }
 
@@ -2707,7 +2701,7 @@ bool C_vt622368::Cmd1C_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6)
 MATCH_FUNC(0x4AE7F0)
 bool C_vt622368::Cmd1D_4AE7F0(int a)
 {
-    ((S622368WorldSub*)world_8c->sub_68)->Send1D_43E400((char)player_id, a);
+    ((S622368WorldSub*)world_8c->sim_68)->Send1D_43E400((char)player_id, a);
     return true;
 }
 

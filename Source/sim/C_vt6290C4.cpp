@@ -128,9 +128,9 @@ char C_vt6290C4::Update_54ADE0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = ((T6290C4Unit*)actor_08)->owner_0c->world_8c->dt_a8 * ((T6290C4Unit*)actor_08)->master_08->work_rate_104;
+            rate = ((T6290C4Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((T6290C4Unit*)actor_08)->master_08->work_rate_104;
             if (((T6290C4Unit*)actor_08)->owner_0c->IsHuman_48F970()) {
-                int d = ((T6290C4Unit*)actor_08)->owner_0c->world_8c->Difficulty_5EA3A0();
+                int d = ((T6290C4Unit*)actor_08)->owner_0c->world_8c->Get194_5EA3A0();
                 if (d == 3)
                     rate *= 0.75f;
                 else if (d == 4)

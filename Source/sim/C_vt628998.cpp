@@ -116,7 +116,6 @@ void C_vt628998::SetState_544E70(unsigned char v)
 // the cheat flag); when done, load the unit with resource 4 (+5), notify it
 // (slot +0x360), give the owner attribute 4 (+5), stop, and tell the game
 // (0x4222C0(0x13)) when the owner is the viewed player. State 13 stops (3).
-class U544EA0World { public: char pad_00[0x94]; short viewed_94; char pad_96[0xa8 - 0x96]; float dt_a8; };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class U544EA0Master { public: char pad_00[0x2a]; short hp_2a; char pad_2c[0x104 - 0x2c]; float rate_104; };
 #include "app/C_vt61CE24.hpp"   // folded: U544EA0Unit
@@ -133,7 +132,7 @@ char C_vt628998::Update_544EA0()
             rate = 1000.0f;
         else {
             C_vt61CE24* u = (C_vt61CE24*)actor_08;
-            rate = ((U544EA0World*)u->owner_0c->world_8c)->dt_a8 * ((U544EA0Master*)u->master_08)->rate_104;
+            rate = u->owner_0c->world_8c->delta_sec_a8 * ((U544EA0Master*)u->master_08)->rate_104;
             float hp = ((U544EA0Master*)u->master_08)->hp_2a;
             if (hp > u->hp_30) {
                 float r = u->hp_30 / hp;
@@ -153,7 +152,7 @@ char C_vt628998::Update_544EA0()
             actor_08->owner_0c->AddAttr_4AC310(4, 5.0f, 0);
             SetState_4015F0(1);
             C_vt622368* p = actor_08->owner_0c;
-            if (p->player_id == ((U544EA0World*)p->world_8c)->viewed_94)
+            if (p->player_id == p->world_8c->curr_player_94)
                 g_6645c4->PlaySound_4222C0(0x13, 0, 0);
             return 1;
         }

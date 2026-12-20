@@ -162,7 +162,7 @@ public:
     G4D70Pnl* f_100;              // +0x100 its list
 };
 class G4D70Snd { public: int AddId_524690(int id, int a2, int a3, int a4, int a5, int a6, int a7); };
-struct G4D70World { char pad_00[0x70]; G4D70Snd* f_70; char pad_74[0x214 - 0x74]; char b_214; char b_215; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 struct G4D70Player { char pad_00[0x9c]; int f_9c; };
 
 class A4D70 {                     // the game object g_6645c4 as seen here
@@ -179,7 +179,7 @@ public:
     char pad_28[0x6c - 0x28];
     int f_6c;                     // +0x6C
     char pad_70[0x41c - 0x70];
-    G4D70World* f_41c;            // +0x41C
+    C_vt62D238* f_41c;            // +0x41C
     char pad_420[0x914 - 0x420];
     int f_914;                    // +0x914
     char pad_918[0xb48 - 0x918];
@@ -302,7 +302,7 @@ public:
     G4D70Msg* f_11b0[15];
     char pad_11ec[0x11f4 - 0x11ec];
     G4D70Msg* f_11f4[3];
-    G4D70World* f_1200;
+    C_vt62D238* f_1200;
     int f_1204;
     unsigned long f_1208;
     int f_120c;
@@ -458,7 +458,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     int hk;
     int i;
     int v;
-    G4D70World* world;
+    C_vt62D238* world;
     int mode;
 
     f_12e4 = 0;
@@ -784,7 +784,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     { G4D70Btn* b = f_1074[19]; b->f_2e8 = 0; }
     f_1074[19]->Set_5A6790();
     f_1074[19]->SetShape_4AF4D0(0, (int)f_1048, 6);
-    if (!f_1200->b_214)
+    if (!((C_vt62C9CC*)f_1200)->field_214)
     {
         SetButton_4DFDB0(f_1074[19], 0, 0x18, 0, APP4D70->GetString_20(0x1014), 0);
         f_1074[19]->SetE8_4A21B0(0x1334, -1);
@@ -1177,7 +1177,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
         f_113c[i]->SetPlayer_5AC660(0, 0);
     }
     FillScores_4E0110();
-    if (f_1200->b_215)
+    if (((C_vt62C9CC*)f_1200)->field_215)
         SetPanelMode_4E84C0(1);
     f_180c = 0;
     f_180d = 0;
@@ -1197,7 +1197,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     }
     f_180e = f_180d + f_180c;
     APP4D70->Set9D0_421B60(0);
-    g_740680 = f_1200->f_70->AddId_524690(0xb92, 0, 0, 0, 0, 0x13, 0);
+    g_740680 = ((G4D70Snd*)f_1200->obj_70)->AddId_524690(0xb92, 0, 0, 0, 0, 0x13, 0);
     M_4E8570();
     return;
 fail:
@@ -4528,7 +4528,7 @@ SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
 {
     int idx = 0;
     SGPly_4E7840* p = (SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840();
-    void* hit = ((C_cluster_5EA420*)game_1200)->Get_5EA420(id);
+    void* hit = ((C_vt62D238*)game_1200)->GetObject_5EA420(id);
     SGUnit_4E7A80** objs = p->list_78->objs_4;
     int n = p->list_78->count_8;
     int i;
@@ -4636,7 +4636,7 @@ SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
 {
     int idx = 0;
     SGPly_4E7840* p = (SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840();
-    void* hit = ((C_cluster_5EA420*)game_1200)->Get_5EA420(id);
+    void* hit = ((C_vt62D238*)game_1200)->GetObject_5EA420(id);
     SGUnit_4E7A80** objs = p->list_78->objs_4;
     int n = p->list_78->count_8;
     int i;
@@ -6407,7 +6407,7 @@ public:
     void Flash_5D3AA0(int id, int ms, int a, int b);
 };
 struct SGHit_4E43A0 { int f0; int f4; };
-class SGGame_4E43A0 { public: SGHit_4E43A0* GetObject_5EA420(int id); };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 class SGPly_4E43A0 { public: char CommonClass_4ADCB0(); };
 MATCH_FUNC(0x4E43A0)
 void C_scr_game::M_4E43A0()
@@ -6421,7 +6421,7 @@ void C_scr_game::M_4E43A0()
             if (t == 10 || t == 2) {
                 SGSelObj* s = (SGSelObj*)player_1214;
                 if (s->f1fc && s->f20c != -1) {
-                    SGHit_4E43A0* h = ((SGGame_4E43A0*)game_1200)->GetObject_5EA420(s->f20c);
+                    SGHit_4E43A0* h = ((SGHit_4E43A0*)((C_vt62D238*)game_1200)->GetObject_5EA420(s->f20c));
                     if (h)
                         ((SGView_4E43A0*)view_1064)->Flash_5D3AA0(h->f4, 0x5dc, 2, 2);
                 }
@@ -7227,7 +7227,7 @@ void C_scr_game::Flash_4E6480()
 {
 #ifndef MATCHED_NATIVE
     C_cluster_4AF360* b;
-    if (((C_TribeWorld*)g_6645c4->world_41C)->obj_298->flag_4) {
+    if (((C_vt62C9CC*)g_6645c4->world_41C)->obj_298->flag_4) {
         unsigned now = timeGetTime();
         if (now - flash_17c0 >= 1000) {
             flash_17c0 = now;

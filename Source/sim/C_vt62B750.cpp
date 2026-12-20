@@ -266,7 +266,7 @@ void C_vt62B750::Save_5A4530(int fd)
 MATCH_FUNC(0x5A46A0)
 void C_vt62B750::Update_5A46A0()
 {
-    time_1C34 = ((C_vt62D238*)world_8c)->delta_sec_a8 + time_1C34;
+    time_1C34 = world_8c->delta_sec_a8 + time_1C34;
     ((C_vt622368*)this)->C_vt622368::M_4AC440();
 }
 

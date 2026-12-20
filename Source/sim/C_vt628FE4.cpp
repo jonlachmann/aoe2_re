@@ -290,9 +290,9 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 WIP_FUNC(0x549B20)
 char C_vt628FE4::Update_549B20()
 {
-    if (targetId_18 != -1 && !((T628FE4Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18))
+    if (targetId_18 != -1 && !((T628FE4Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((T628FE4Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((T628FE4Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((T628FE4Obj*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -303,7 +303,7 @@ char C_vt628FE4::Update_549B20()
     switch (state_0c) {
     case 3:
         if (timer_2C < 0.0) {
-            timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->step_a8;
+            timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
                 actor_08->M_407BF0(((T628FE4Obj*)actor_08)->id_04, ((T628FE4Obj*)actor_08)->id_04, 0x202, 0x278,
@@ -431,7 +431,7 @@ char C_vt628FE4::Update_549B20()
         if (g_6645c4->field_9DC)
             amt = t->f44;
         else
-            amt = pl->world_8c->step_a8 * u->master_08->work_rate_104 * task_30->workValue1_1c;
+            amt = pl->world_8c->delta_sec_a8 * u->master_08->work_rate_104 * task_30->workValue1_1c;
         if (amt > t->f44)
             amt = t->f44;
         float cap;
@@ -460,7 +460,7 @@ char C_vt628FE4::Update_549B20()
     }
     case 8:
         if (timer_2C < 0.0) {
-            timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->step_a8;
+            timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(8);
@@ -659,7 +659,7 @@ void C_vt628FE4::Scan_54A7B0()
     int x1 = (int)(m->line_of_sight_2c + u->x_38);
     int y0 = (int)(u->y_3c - m->line_of_sight_2c);
     int y1 = (int)(m->line_of_sight_2c + u->y_3c);
-    T628FE4Map* map = u->owner_0c->world_8c->map_34;
+    T628FE4Map* map = ((T628FE4Map*)u->owner_0c->world_8c->map_34);
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
@@ -691,7 +691,7 @@ void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
     int x1 = (int)(m->line_of_sight_2c + o->x_38);
     int y0 = (int)(o->y_3c - m->line_of_sight_2c);
     int y1 = (int)(m->line_of_sight_2c + o->y_3c);
-    T628FE4Map* map = ((T628FE4Obj*)actor_08)->owner_0c->world_8c->map_34;
+    T628FE4Map* map = ((T628FE4Map*)((T628FE4Obj*)actor_08)->owner_0c->world_8c->map_34);
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)

@@ -54,29 +54,7 @@ struct T627094Map {
 };
 
 class T627094Player;
-class T627094Proto {
-public:
-    char pad_00[0x10];
-    int field_10;                 // +0x10 world time (0x52BCA0)
-    char pad_14[0x29 - 0x14];
-    unsigned char field_29;       // +0x29 game mode (0x52AA10)
-    char pad_2a[0x34 - 0x2a];
-    struct T627094Map* field_34;  // +0x34
-    char pad_38[0x44 - 0x38];
-    class C_cluster_525610** field_44; // +0x44 sprite records (0x526FD0)
-    char pad_48[0x4c - 0x48];
-    T627094Player** field_4c;     // +0x4c players (0x52AA10)
-    char pad_50[0x5e - 0x50];
-    short field_5e;               // +0x5e
-    int* field_60;                // +0x60
-    char pad_64[0x94 - 0x64];
-    short field_94;               // +0x94
-    char pad_96[0xa8 - 0x96];
-    float field_a8;               // +0xa8
-    int NewId_5EA470();
-    char M_5EA770(unsigned char type, C_vt627094* o);
-    int NewId_5EA4D0();
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: TB5World, T627094Proto
 
 struct T627094DamageGfx {
     int field_00;                 // +0x00 graphic
@@ -88,17 +66,7 @@ struct T627094DamageGfx {
 // engine: RGE_Master_Static_Object (the +0x08 master; +0x10 id indexes the owner's +0x74 master table)
 #include "ui/C_vt621200.hpp"   // folded: T627094Unit, TObType
 
-class T627094Target {
-public:
-    char pad_00[0x60];
-    short field_60;               // +0x60
-    char pad_62[0x70 - 0x62];
-    unsigned char field_70;       // +0x70
-    void Draw_525D20(int a, int b, int c, int d, int e, int f, int g, int h, int i);
-    void Draw_525E50(int f, int a, int x, int y, struct T627094Color* c, int a1);
-    void Draw_525F50(int f, int a, int x, int y, struct T627094Color* c, int a1, int a4);
-    int Small_5267D0();
-};
+#include "sim/C_cluster_525610.hpp"   // folded: T627094Target
 
 class T627094Sprite {
 public:
@@ -106,8 +74,8 @@ public:
     virtual short Frame_04(int g);                                               // +0x04 (0x52AE00)
     virtual void s02();
     virtual void Draw(short a, short b, short c, short d, short e, int f, int g); // +0x0c
-    virtual void Draw10(short f, short x, short y, struct T627094Color* c, int a1);         // +0x10
-    virtual void Draw14(short f, short x, short y, struct T627094Color* c, int a1, int a4); // +0x14
+    virtual void Draw10(short f, short x, short y, class C_vt61E15C* c, int a1);         // +0x10
+    virtual void Draw14(short f, short x, short y, class C_vt61E15C* c, int a1, int a4); // +0x14
     virtual void s06();
     virtual void Set_1C(int g, int v);                                           // +0x1c (0x52ADE0)
     virtual void SetFacing(short facing, int x, int y);                          // +0x20
@@ -125,7 +93,7 @@ struct T627094Shape {             // obstruction shape record (0x49EAE0 switches
     char pad_05[0x28 - 5];
     float field_28;               // +0x28 radius
 };
-struct T627094Color { char pad_00[0x10]; int field_10; };
+#include "game/C_vt61E15C.hpp"   // folded: T627094Color
 
 class T627094Vis {
 public:
@@ -340,8 +308,8 @@ public:
         int owner_int_0c;             //       (C_vt61CE24 spelling)
         class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
     };
-    T627094Target* sprite_10;      // +0x10 graphic
-    T627094Target* old_sprite_14;      // +0x14 previous graphic
+    C_cluster_525610* sprite_10;      // +0x10 graphic
+    C_cluster_525610* old_sprite_14;      // +0x14 previous graphic
     T627094Sprite* sprite_list_18;      // +0x18
     union {
         T627094Tile* tile_1c;    // +0x1c current map tile

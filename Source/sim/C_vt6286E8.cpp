@@ -202,7 +202,7 @@ public:
     virtual void p06c(); virtual void p070(); virtual void p074();
     virtual void Add_78(short res, float v, int z);  // +0x78
     char pad_04[0x8c - 0x04];
-    C_cluster_5EA420* world_8c;       // +0x8C
+    C_vt62D238* world_8c;       // +0x8C
     char pad_90[0xa8 - 0x90];
     float* res_a8;                // +0xA8
     int M_48F970();
@@ -450,9 +450,9 @@ extern int __cdecl rand_5FCA45();
 WIP_FUNC(0x541A80)
 char C_vt6286E8::Update_541A80()
 {
-    if (targetId_18 != -1 && !((T5429A0Unit*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18))
+    if (targetId_18 != -1 && !((T5429A0Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((T5429A0Unit*)actor_08)->owner_0c->world_8c->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((T5429A0Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((T5429A0Unit*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -463,7 +463,7 @@ char C_vt6286E8::Update_541A80()
     switch (state_0c) {
     case 3:
         if (timer_2C < 0.0) {
-            timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->dt_a8;
+            timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
                 ((T5429A0Unit*)actor_08)->Note_170(((T5429A0Unit*)actor_08)->id_04, ((T5429A0Unit*)actor_08)->id_04, 0x202, 0x261, target_id_40, 0);
@@ -556,7 +556,7 @@ char C_vt6286E8::Update_541A80()
                 ((T5429A0Unit*)actor_08)->M_435830();
                 ((T5429A0Unit*)actor_08)->Hit_338((T5429A0Unit*)target_10, (T5429A0Unit*)actor_08);
             }
-            timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->dt_a8;
+            timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C >= 0.0f) {
                 T5429A0Unit* t = (T5429A0Unit*)target_10;
                 C_vt62B0A8* m = t->master_08;
@@ -664,7 +664,7 @@ char C_vt6286E8::Update_541A80()
     }
     case 8:
         if (timer_2C < 0.0) {
-            timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->dt_a8;
+            timer_2C += ((T5429A0Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(8);

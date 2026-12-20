@@ -23,7 +23,7 @@ public:
 // base-world methods, declared in C_vt62D238).
 #include "C_vt62D238.hpp"
 
-class C_TribeWorld : public C_vt62D238 {
+class C_vt62C9CC : public C_vt62D238 {
 public:
     // +0x1F4..+0x2A3: C_TribeWorld's own fields (the base world C_vt62D238 is 0x1F4 bytes: infer.py size sites)
     class T5C8FF0Obj* obj_1f4;                // +0x1F4 (0x5C8FF0: 0xC-byte object, 0x58F260)
@@ -37,7 +37,7 @@ public:
     int field_210;                            // +0x210
     char field_214;                           // +0x214
     char field_215;                           // +0x215
-    char field_216;                           // +0x216 (0x5CA7E0: 0xFF)
+    unsigned char field_216;                  // +0x216 (0x5CA7E0: 0xFF; 0x5A0640 zero-extends it)
     char pad_217;
     float rate_218[8];                        // +0x218..+0x234 (rdata 0x62C984.. constants)
     int field_238[9];                         // +0x238..+0x258
@@ -104,7 +104,7 @@ public:
     void Save_5C92D0(int fd, int a2);                    // slot +0x70
     char Update_5CC990();                                // 0x5CC990 victory countdowns, then 0x5E68E0
 
-    C_TribeWorld* D_5C8770(int flags);                  // 0x5C8770 scalar deleting dtor
+    C_vt62C9CC* D_5C8770(int flags);                  // 0x5C8770 scalar deleting dtor
     int Set_5CF950(int x, int y);                        // 0x5CF950 team byte of player x (+0x28A + x)
     int Get_5CF980(int index);                           // 0x5CF980
 

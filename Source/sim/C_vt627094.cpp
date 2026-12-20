@@ -11,7 +11,7 @@ public:
     void Remove_482760(T627094Tile* t, C_vt627094* o);
     void Add_482860(T627094Tile* t, C_vt627094* o);
 };
-struct T627094World { char pad_00[0x34]; T627094Grid* field_34; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class T49B660 {
 public:
@@ -139,7 +139,6 @@ extern float g_61c588;              // 0.5f
 // (+0x78, world 0x5EB0F0 -> 0x46BE70), free +0x6c and the +0x5c buffer.
 // The destructor symbol carries the address in its class name.
 class T627094Group { public: char pad_00[0xf4]; int field_f4; void Remove_46BE70(int id); };
-class T627094GroupWorld { public: T627094Group* M_5EB0F0(int id); };
 class C_vt627094_526980 {
 public:
     virtual void v00(int flags);
@@ -167,7 +166,7 @@ C_vt627094_526980::~C_vt627094_526980()
         t->owner_0c = 0;
     }
     if (t->tile_1c && !t->tile_1c->field_0f) {
-        ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(t->tile_1c, t);
+        ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(t->tile_1c, t);
         t->tile_1c = 0;
     }
     if (t->master_08 && t->master_08->height_3c > g_61c584 && !t->field_7c)
@@ -185,8 +184,8 @@ C_vt627094_526980::~C_vt627094_526980()
         t->objects_24 = 0;
     }
     if (t->group_id_78 != -1) {
-        T627094GroupWorld* w = (T627094GroupWorld*)g_6645c4->world_41C;
-        T627094Group* g = w->M_5EB0F0(t->group_id_78);
+        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
+        T627094Group* g = ((T627094Group*)w->FindEffect_5EB0F0(t->group_id_78));
         if (g)
             g->Remove_46BE70(t->id_04);
     }
@@ -244,15 +243,15 @@ void C_vt627094::Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, f
     world_z_40 = z;
     SetGraphic_52A380(((int)(C_cluster_525610*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
-    if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
-        facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
-        if (facet_35 >= sprite_10->field_60)
-            facet_35 = sprite_10->field_60 - 1;
+    if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
+        facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
+        if (facet_35 >= sprite_10->count_60)
+            facet_35 = sprite_10->count_60 - 1;
     }
     SetLocation_48CF00(x, y, z);
     owner_node_58 = owner_0c->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
     Set_52C120();
-    if (!g_664544 && master_08->train_sound_44 && owner_0c->player_id == ((T627094Proto*)owner_0c->world_8c)->field_94)
+    if (!g_664544 && master_08->train_sound_44 && owner_0c->player_id == owner_0c->world_8c->curr_player_94)
         ((T51FF10*)(void*)master_08->train_sound_44)->Play_51FF10(1, 0, 0, -1, -1);
 }
 
@@ -260,7 +259,7 @@ void C_vt627094::Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, f
 MATCH_FUNC(0x526CA0)
 void C_vt627094::Destroy_526CA0()
 {
-    if (master_08->recyclable_b0 && ((T627094Proto*)owner_0c->world_8c)->M_5EA770(master_08->type_04, this)) {
+    if (master_08->recyclable_b0 && owner_0c->world_8c->PushList_5EA770(master_08->type_04, (int)this)) {
         if (object_state_48 < 3)
             TakeMode2Attrs_527680();
         if (object_state_48 < 7)
@@ -274,7 +273,7 @@ void C_vt627094::Destroy_526CA0()
             owner_0c = 0;
         }
         if (tile_1c && !tile_1c->field_0f) {
-            ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(tile_1c, this);
+            ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
             tile_1c = 0;
         }
         if (inside_obj_20) {
@@ -335,23 +334,23 @@ int C_vt627094::Init_526E10(C_vt621200* u, C_vt622368* o, float x, float y, floa
     InitCarried_527560();
     GiveAttrs_5275B0();
     if (master_08->recyclable_b0)
-        id_04 = ((T627094Proto*)owner_0c->world_8c)->NewId_5EA4D0();
+        id_04 = owner_0c->world_8c->NextNegId_5EA4D0();
     else
-        id_04 = ((T627094Proto*)owner_0c->world_8c)->NewId_5EA470();
+        id_04 = owner_0c->world_8c->NextId_5EA470();
     sprite_list_18 = 0;
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
     SetGraphic_52A380(((int)(C_cluster_525610*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
-    if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
-        facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
-        if (facet_35 >= sprite_10->field_60)
-            facet_35 = sprite_10->field_60 - 1;
+    if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
+        facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
+        if (facet_35 >= sprite_10->count_60)
+            facet_35 = sprite_10->count_60 - 1;
     }
     SetLocation_48CF00(x, y, z);
     owner_node_58 = owner_0c->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
-    if (!g_664544 && master_08->train_sound_44 && owner_0c->player_id == ((T627094Proto*)owner_0c->world_8c)->field_94)
+    if (!g_664544 && master_08->train_sound_44 && owner_0c->player_id == owner_0c->world_8c->curr_player_94)
         ((T51FF10*)(void*)master_08->train_sound_44)->Play_51FF10(1, 0, 0, -1, -1);
     Set_52C120();
     return 1;
@@ -377,7 +376,7 @@ MATCH_FUNC(0x526FD0)
 int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
 {
 #ifndef MATCHED_NATIVE
-    T627094Proto* w = (T627094Proto*)o;
+    C_vt62D238* w = (C_vt62D238*)o;
     unsigned char player;
     short id;
     int sub;
@@ -385,12 +384,12 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
     int t1, t2, t3;
     type_4e = 10;
     sub_4BE980(fd, &player, 1);
-    owner_0c = (C_vt622368*)w->field_4c[player];
+    owner_0c = (C_vt622368*)((T627094Player**)w->players_4c)[player];
     sub_4BE980(fd, &id, 2);
     master_08 = (C_vt621200*)((T627094Gfx**)owner_0c->masters_74)[id];
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
-        sprite_10 = (T627094Target*)w->field_44[id];
+        sprite_10 = (C_cluster_525610*)w->sprites_44[id];
     else
         sprite_10 = 0;
     old_sprite_14 = 0;
@@ -468,13 +467,13 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
         sub_4BE980(fd, &has, 1);
         if (has) {
             sprite_list_18 = NewSprite_238();
-            sprite_list_18->Load_41A480(fd, w->field_44);
+            sprite_list_18->Load_41A480(fd, w->sprites_44);
         } else {
             sprite_list_18 = 0;
         }
     } else {
         sprite_list_18 = NewSprite_238();
-        sprite_list_18->Load_41A480(fd, w->field_44);
+        sprite_list_18->Load_41A480(fd, w->sprites_44);
     }
     if (!owner_0c->player_id) {
         owner_0c->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
@@ -501,9 +500,9 @@ void C_vt627094::Reid_527430()
 {
     owner_0c->Removed_4AE880(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
     if (master_08->recyclable_b0)
-        id_04 = ((T627094Proto*)owner_0c->world_8c)->NewId_5EA4D0();
+        id_04 = owner_0c->world_8c->NextNegId_5EA4D0();
     else
-        id_04 = ((T627094Proto*)owner_0c->world_8c)->NewId_5EA470();
+        id_04 = owner_0c->world_8c->NextId_5EA470();
     owner_node_58 = owner_0c->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
 }
 
@@ -579,16 +578,16 @@ void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
     g_7407a8 = id_04;
     if (master_08->occlusion_mode_a0 & 1) {
         g_772214 = 1;
-        g_772218 = owner_0c->field_158->field_10;
+        g_772218 = owner_0c->field_158->f_10;
     }
     if ((master_08->occlusion_mode_a0 & 4) && object_state_48 < 2) {
         g_772214 = 1;
-        g_772218 = owner_0c->field_158->field_10;
+        g_772218 = owner_0c->field_158->f_10;
     }
     if (master_08->occlusion_mode_a0 & 2)
         g_772215 = 1;
     if (type_4e == 0x19) {
-        if (((T5276E0Ext*)this)->field_c0 & (1 << ((T627094Proto*)owner_0c->world_8c)->field_94))
+        if (((T5276E0Ext*)this)->field_c0 & (1 << owner_0c->world_8c->curr_player_94))
             goto done;
         if (((T5276E0Ext*)this)->field_a8)
             g_7407a8 = ((T5276E0Ext*)this)->field_a8->field_04;
@@ -603,7 +602,7 @@ void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
         if (sprite_list_18)
             sprite_list_18->Draw(facet_35, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, d, area);
         else if (sprite_10)
-            sprite_10->Draw_525D20(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, d, area, 0);
+            sprite_10->Draw_525D20(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, (C_vt61E15C*)d, (TDrawArea*)area, 0);
     }
 done:
     g_7407a8 = -1;
@@ -624,7 +623,7 @@ void C_vt627094::Draw_5278A0(int a1, short x, short y, int a4)
         return;
     }
     if (sprite_10)
-        sprite_10->Draw_525F50(facet_35, 0, shadow_x_offset_2c + x, shadow_y_offset_2e + y, owner_0c->field_158, a1, a4);
+        sprite_10->Draw_525F50(facet_35, 0, shadow_x_offset_2c + x, shadow_y_offset_2e + y, owner_0c->field_158, (TDrawArea*)a1, a4);
 }
 
 // 0x527940 — vtable +0x14: draw pass at +0x28/+0x2A, bracketed by vtable
@@ -645,7 +644,7 @@ void C_vt627094::Draw_527940(int a1, short x, short y)
     if (sprite_list_18)
         sprite_list_18->Draw10(facet_35, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->field_158, a1);
     else if (sprite_10)
-        sprite_10->Draw_525E50(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->field_158, a1);
+        sprite_10->Draw_525E50(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, owner_0c->field_158, (TDrawArea*)a1);
     if (hl)
         DrawPost_18(a1, x, y);
 }
@@ -735,7 +734,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     short bx, by;
     int digits[6];
     int id, n;
-    T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+    T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     if (id_04 == g_655bc0)
 #ifndef MATCHED_NATIVE
         __asm int 3
@@ -812,7 +811,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         g_7407b0->Add_5DC8F0(1, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0xb, color, g_7407a8);
     }
     if ((selected_36 & 1) && !(selected_36 & 8) && sel_group_37 > 0 && sel_group_37 < 10
-        && owner_0c->player_id == ((T627094Proto*)owner_0c->world_8c)->field_94)
+        && owner_0c->player_id == owner_0c->world_8c->curr_player_94)
     {
         T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->Shape_41F6C0(0);
         if (sh)
@@ -950,7 +949,7 @@ MATCH_FUNC(0x5283B0)
 void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
-    T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+    T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
     C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
@@ -1005,7 +1004,7 @@ WIP_FUNC(0x528570)
 void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 {
     short sy0, sx0, sy1, sx1;
-    T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+    T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
     float z = master_08->height_3c;
@@ -1055,7 +1054,7 @@ MATCH_FUNC(0x5287F0)
 void C_vt627094::DrawFrame3DBack_5287F0(TField20Obj* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
-    T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+    T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
     float z = master_08->outline_z_c0;
@@ -1110,7 +1109,7 @@ MATCH_FUNC(0x528BB0)
 void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
-    T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+    T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
     float z = master_08->outline_z_c0;
@@ -1228,7 +1227,7 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
         frame = ((T5294D0Sprite*)sprite_list_18)->SetFacing((C_cluster_525610*)sprite_10, facet_35);
     } else {
         frame = 0;
-        ((C_cluster_525610*)sprite_10)->Frame_525A40(facet_35, 0, &frame);
+        sprite_10->Frame_525A40(facet_35, 0, &frame);
     }
     short x0, y0, y1, x1;
     if (!((T5294D0Box*)this)->Box_52AD70(&x0, &y0, &x1, &y1))
@@ -1276,14 +1275,14 @@ char C_vt627094::Update_529640()
             if (hp_30 < 1.0f) {
                 SetState_52AC50(3);
                 SetGraphic_52A380(((int)(void*)master_08->dying_graphic_20));
-                if (sprite_list_18 == 0 && sprite_10 && (sprite_10->field_70 & 4) && sprite_10->field_60 > 0) {
-                    facet_35 = rand_5FCA45() * sprite_10->field_60 / 32767;
-                    if (facet_35 >= sprite_10->field_60)
-                        facet_35 = sprite_10->field_60 - 1;
+                if (sprite_list_18 == 0 && sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
+                    facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
+                    if (facet_35 >= sprite_10->count_60)
+                        facet_35 = sprite_10->count_60 - 1;
                 }
                 if (master_08->dying_sound_48) {
                     int seed = rand_5FCA45();
-                    if (owner_0c->player_id == ((T627094Proto*)owner_0c->world_8c)->field_94)
+                    if (owner_0c->player_id == owner_0c->world_8c->curr_player_94)
                         ((T51FF10*)(void*)master_08->dying_sound_48)->Play_51FF10(1, 0, 0, -1, -1);
                     srand_5FCA3B(seed);
                 }
@@ -1293,7 +1292,7 @@ char C_vt627094::Update_529640()
         case 5:
             if (attribute_type_held_4c != -1 && attribute_amount_held_44 > 0.0f) {
                 if (master_08->resource_decay_88 > 0.0f) {
-                    attribute_amount_held_44 -= ((T627094Proto*)owner_0c->world_8c)->field_a8 * master_08->resource_decay_88;
+                    attribute_amount_held_44 -= owner_0c->world_8c->delta_sec_a8 * master_08->resource_decay_88;
                     if (attribute_amount_held_44 < 0.0f)
                         attribute_amount_held_44 = 0;
                 }
@@ -1355,7 +1354,7 @@ void C_vt627094::UpdateDamage_529870()
                                         + (world_x_38 - (short)world_x_38);
                                     float ay = rand_5FCA45() * master_08->radius_y_38 * (2.0f / 32767.0f) - master_08->radius_y_38
                                         + (world_y_3c - (short)world_y_3c);
-                                    ((T627094Proto*)owner_0c->world_8c)->field_34->ToScreen_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
+                                    ((T627094Map*)owner_0c->world_8c->map_34)->ToScreen_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
                                     sprite_list_18->Add_41A760(((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_00, 0x5a, sx, sy, 0);
                                 }
                                 break;
@@ -1526,7 +1525,7 @@ void C_vt627094::Unplace_529DB0()
         g_66db74->Remove_49BBB0(this);
     if (field_54)
         g_66db74->UnlinkAll_49C1D0(this);
-    ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(tile_1c, this);
+    ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
     Unexplore_F4(owner_0c, 0, -1, 0);
     tile_1c = 0;
     world_x_38 = -1.0f;
@@ -1540,7 +1539,7 @@ MATCH_FUNC(0x529E50)
 float C_vt627094::SetLocation_529E50(float x, float y, float z)
 {
     float dz = 0.0f;
-    T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+    T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     if (inside_obj_20)
         return 0.0f;
     if (x < 0.0f)
@@ -1566,8 +1565,8 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
     T627094Tile* tile = &map->field_8e8c[iy][ix];
     if (tile != tile_1c) {
         if (tile_1c)
-            ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(tile_1c, this);
-        ((T627094World*)g_6645c4->world_41C)->field_34->Add_482860(tile, this);
+            ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
+        ((T627094Grid*)g_6645c4->world_41C->map_34)->Add_482860(tile, this);
         if (tile_1c)
             Unexplore_F4(owner_0c, 0, -1, 0);
         world_x_38 = x;
@@ -1699,10 +1698,10 @@ void C_vt627094::SetGraphic_52A380(int g)
             sprite_list_18->Remove_41A820((int)sprite_10);
         else if (sprite_10 && sprite_10->Small_5267D0())
             Set_52C130();
-        sprite_10 = (T627094Target*)g;
+        sprite_10 = (C_cluster_525610*)g;
         if (sprite_list_18)
             sprite_list_18->Add_41A760(g, 0x3c, 0, 0, facet_35);
-        else if (g && ((T627094Target*)g)->Small_5267D0())
+        else if (g && ((C_cluster_525610*)g)->Small_5267D0())
             Set_52C130();
         facet_35 = 0;
     }
@@ -1975,7 +1974,7 @@ void C_vt627094::NotifyVis_52AA10()
     int res[9];
     if (id_04 < 0 || !owner_0c || !master_08)
         return;
-    unsigned char mode = ((T627094Proto*)owner_0c->world_8c)->field_29;
+    unsigned char mode = owner_0c->world_8c->game_state_29;
     if (mode != 0 && mode != 3)
         return;
     if (!master_08->doppelganger_b2 && !master_08->auto_gather_b1)
@@ -1986,9 +1985,9 @@ void C_vt627094::NotifyVis_52AA10()
     for (int i = 0; hi > 0; i++, v >>= 1, hi >>= 1) {
         if ((hi & 1) == 1) {
             if (master_08->auto_gather_b1)
-                res[i] = ((T627094Proto*)owner_0c->world_8c)->field_4c[i]->field_164->Remove_5DD6E0(id_04, master_08->gather_group_b3);
+                res[i] = ((T627094Player**)owner_0c->world_8c->players_4c)[i]->field_164->Remove_5DD6E0(id_04, master_08->gather_group_b3);
             if (master_08->doppelganger_b2 == 1 && !(v & 1) && i > 0) {
-                T627094Player* p = ((T627094Proto*)owner_0c->world_8c)->field_4c[i];
+                T627094Player* p = ((T627094Player**)owner_0c->world_8c->players_4c)[i];
                 p->field_74->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
             }
         }
@@ -2022,7 +2021,7 @@ void C_vt627094::TrackVis_52AB60()
         int b = hi & 1;
         char l = (char)lo;
         if ((char)b == 1 && !((char)b & l) && i > 0) {
-            T627094Player* p = ((T627094Proto*)owner_0c->world_8c)->field_4c[i];
+            T627094Player* p = ((T627094Player**)owner_0c->world_8c->players_4c)[i];
             p->field_74->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
         }
     }
@@ -2102,14 +2101,14 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
         inside_obj_20->M_52AF30();
     if (tile_1c) {
         Unexplore_F4(owner_0c, 0, -1, 0);
-        ((T627094World*)g_6645c4->world_41C)->field_34->Remove_482760(tile_1c, this);
+        ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
         tile_1c = 0;
     }
     g_66db74->Remove_49BBB0(this);
     if (field_54)
         g_66db74->UnlinkAll_49C1D0(this);
     if (group_id_78 != -1) {
-        T627094Group* g = ((T627094GroupWorld*)owner_0c->world_8c)->M_5EB0F0(group_id_78);
+        T627094Group* g = ((T627094Group*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
         if (g)
             g->Remove_46BE70(id_04);
         this->Halt_48F170();
@@ -2174,7 +2173,7 @@ int C_vt627094::Explore_52AFE0(C_vt622368* o, char area, int r, int d)
             r = (int)u->line_of_sight_2c;
         if (r > 0) {
             T627094Vis* vis = ((T627094Vis*)o->visible_88);
-            int me = o->player_id == ((T627094Proto*)o->world_8c)->field_94;
+            int me = o->player_id == o->world_8c->curr_player_94;
             if (!area)
                 return vis->Explore_5DDD40((int)world_x_38, (int)world_y_3c, r, d, me, id_04, field_80);
             if (u->radius_x_34 > 0.0f && u->radius_y_38 > 0.0f) {
@@ -2215,7 +2214,7 @@ void C_vt627094::Unexplore_52B110(C_vt622368* o, char area, int r, int d)
             r = (int)u->line_of_sight_2c;
         if (r > 0) {
             T627094Vis* vis = ((T627094Vis*)o->visible_88);
-            int me = o->player_id == ((T627094Proto*)o->world_8c)->field_94;
+            int me = o->player_id == o->world_8c->curr_player_94;
             if (!area)
                 vis->Unexplore_5DE000((int)world_x_38, (int)world_y_3c, r, d, me, id_04, field_80);
             else if (u->radius_x_34 > 0.0f && u->radius_y_38 > 0.0f)
@@ -2266,7 +2265,7 @@ float C_vt627094::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
 MATCH_FUNC(0x52B300)
 void C_vt627094::Turn_52B300(int d)
 {
-    int n = sprite_10->field_60;
+    int n = sprite_10->count_60;
     int f = facet_35 + d;
     while (f < 0)
         f += n;
@@ -2387,12 +2386,12 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
             frame = 0;
         short dx = x - screen_x_offset_28 - ox;
         short dy = y - screen_y_offset_2a - oy;
-        if (((C_cluster_525610*)sprite_10)->Hit_526470(dx, dy, facet_35, frame))
+        if (sprite_10->Hit_526470(dx, dy, facet_35, frame))
             return 1;
         if (r) {
             for (short i = -r; i < r; i++) {
                 for (short j = -r; j < r; j++) {
-                    if (((C_cluster_525610*)sprite_10)->Hit_526470(dx + i, dy + j, facet_35, frame))
+                    if (sprite_10->Hit_526470(dx + i, dy + j, facet_35, frame))
                         return 1;
                 }
             }
@@ -2421,7 +2420,7 @@ char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short
             ((T627094bSprite*)sprite_list_18)->SetFacing((C_cluster_525610*)sprite_10, facet_35);
         } else {
             int frame = 0;
-            ((C_cluster_525610*)sprite_10)->Frame_525A40(facet_35, 0, &frame);
+            sprite_10->Frame_525A40(facet_35, 0, &frame);
         }
         int x0, y0, x1, y1;
         if (Box_52AD70(&x0, &y0, &x1, &y1)) {
@@ -2563,7 +2562,7 @@ char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, T
         }
         if (*px < 0.0f || *py < 0.0f)
             continue;
-        T627094Map* map = ((T627094Proto*)owner_0c->world_8c)->field_34;
+        T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
         if (!(map->field_08 > *px) || !(map->field_0c > *py))
             continue;
         if (zone != -1) {
@@ -2642,11 +2641,11 @@ void C_vt627094::Log_52BCA0(char* fmt, ...)
         g_7408e4 = sub_5FCE01("c:\\aoeunit.txt", "w");
         if (!g_7408e4)
             return;
-        ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "WORLD TIME: %ld\n", ((T627094Proto*)owner_0c->world_8c)->field_10);
+        ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "WORLD TIME: %ld\n", owner_0c->world_8c->world_time_10);
     }
     sub_5FD11E(buf, fmt, (char*)&fmt + 4);
     if (strlen(buf) != 0 && owner_0c && owner_0c->world_8c)
-        ((Fn627094Printf5)sub_5FD58E)(g_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, ((T627094Proto*)owner_0c->world_8c)->field_10, buf);
+        ((Fn627094Printf5)sub_5FD58E)(g_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
     else
         ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "UNIT #%5d\n", id_04);
 #endif
@@ -2676,11 +2675,11 @@ char C_vt627094::Sound_52BDB0(int a, int b)
         return 0;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((T627094Proto*)owner_0c->world_8c)->field_60[master_08->terrain_table_6E];
-        int n = ((T627094Proto*)owner_0c->world_8c)->field_5e;
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
+        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        int n = owner_0c->world_8c->tbl_cols_5e;
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC6E0(sound_id_70);
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
         return e->M_5EC090(a, b);
     return 0;
@@ -2693,11 +2692,11 @@ char C_vt627094::M_52BE30(char z, int zone)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((T627094Proto*)owner_0c->world_8c)->field_60[master_08->terrain_table_6E];
-        int n = ((T627094Proto*)owner_0c->world_8c)->field_5e;
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
+        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        int n = owner_0c->world_8c->tbl_cols_5e;
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC6E0(sound_id_70);
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
         return e->M_5EB8B0(z, zone);
     return 0;
@@ -2710,11 +2709,11 @@ char C_vt627094::Sound_52BEA0()
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((T627094Proto*)owner_0c->world_8c)->field_60[master_08->terrain_table_6E];
-        int n = ((T627094Proto*)owner_0c->world_8c)->field_5e;
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
+        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        int n = owner_0c->world_8c->tbl_cols_5e;
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC6E0(sound_id_70);
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
         return e->M_5EC090((int)world_x_38, (int)world_y_3c);
     return 0;
@@ -2729,11 +2728,11 @@ int C_vt627094::Sound_52BF20(int a, int b)
     int y = (int)world_y_3c;
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((T627094Proto*)owner_0c->world_8c)->field_60[master_08->terrain_table_6E];
-        int n = ((T627094Proto*)owner_0c->world_8c)->field_5e;
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
+        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        int n = owner_0c->world_8c->tbl_cols_5e;
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC6E0(sound_id_70);
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
         return e->Find_5EC0F0(a, x, y, b, 0);
     return 0;
@@ -2744,11 +2743,11 @@ int C_vt627094::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
-        int entry = ((T627094Proto*)owner_0c->world_8c)->field_60[master_08->terrain_table_6E];
-        int n = ((T627094Proto*)owner_0c->world_8c)->field_5e;
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
+        int entry = ((int*)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E];
+        int n = owner_0c->world_8c->tbl_cols_5e;
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC5D0(entry, n, &sound_id_70);
     } else
-        e = ((T627094Proto*)owner_0c->world_8c)->field_34->field_8eec->M_5EC6E0(sound_id_70);
+        e = ((T627094Map*)owner_0c->world_8c->map_34)->field_8eec->M_5EC6E0(sound_id_70);
     if (e)
         return e->Nearest_5EC270(a, b, c, d, f, g);
     return 0;
@@ -2788,7 +2787,7 @@ int C_vt627094::HasGroup_52C040()
 {
     int r = 0;
     if (group_id_78 != -1) {
-        T627094Group* g = ((T627094GroupWorld*)owner_0c->world_8c)->M_5EB0F0(group_id_78);
+        T627094Group* g = ((T627094Group*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
         if (g && g->field_f4)
             r = 1;
     }
@@ -2801,7 +2800,7 @@ MATCH_FUNC(0x52C130)
 void C_vt627094::Set_52C130()
 {
     C_vt621200* u = master_08;
-    ((T627094Proto*)owner_0c->world_8c)->field_34->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
+    ((T627094Map*)owner_0c->world_8c->map_34)->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
         (int)(world_y_3c - u->radius_y_38) - (int)u->height_3c - 1,
         (int)(u->radius_x_34 + world_x_38), (int)(u->radius_y_38 + world_y_3c), 0);
 }
@@ -2829,7 +2828,6 @@ extern float g_626f8c;
 #include "engine-late/C_visgrid.hpp"
 struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
 struct Map52C240 { char pad_00[8]; int w_08; int h_0c; char pad_10[0x8ecd - 0x10]; char explored_8ecd; char all_8ece; };
-struct World52C240 { char pad_00[0x34]; Map52C240* map_34; char pad_38[0xa0 - 0x38]; float scale_a0; };
 struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
 // Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
 // merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
@@ -2855,16 +2853,16 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
         return 0;
     }
     char vis = 0;
-    if (tx < ((World52C240*)owner_0c->world_8c)->map_34->w_08 &&
-        ty < ((World52C240*)owner_0c->world_8c)->map_34->h_0c) {
+    if (tx < ((Map52C240*)owner_0c->world_8c->map_34)->w_08 &&
+        ty < ((Map52C240*)owner_0c->world_8c->map_34)->h_0c) {
         unsigned char c = p->vis_88->Get_5DDB50(tx, ty);
         if (c == 0xf)
             vis = 1;
         else if (c == 0x80) {
-            if (!((World52C240*)owner_0c->world_8c)->map_34->all_8ece)
+            if (!((Map52C240*)owner_0c->world_8c->map_34)->all_8ece)
                 vis = 1;
         } else if (c == 0) {
-            Map52C240* m = ((World52C240*)owner_0c->world_8c)->map_34;
+            Map52C240* m = ((Map52C240*)owner_0c->world_8c->map_34);
             if (m->explored_8ecd && !m->all_8ece)
                 vis = 1;
         }
@@ -2878,9 +2876,9 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
     float dx = world_x_38 - px;
     float py = p->y_16c;
     float dy = world_y_3c - py;
-    *x = (int)((dy + dx) * ((World52C240*)owner_0c->world_8c)->scale_a0);
+    *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
     int d = (int)(screen_y_offset_2a * g_626f8c / ((Cfg52C240*)g_6645c4->drawSystem_68)->tile_div_2c +
-                  (dy - dx) * ((World52C240*)owner_0c->world_8c)->scale_a0);
+                  (dy - dx) * owner_0c->world_8c->tile_scale_a0);
     if (d > 0)
         *y = 1000 - d;
     else

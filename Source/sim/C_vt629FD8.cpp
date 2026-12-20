@@ -92,7 +92,7 @@ int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
 {
     switch (m->kind_8) {
     case 0x1fc: {
-        void* t = ((C_cluster_5EA420*)((Unit584AC0*)unit_04)->info_c->world_8c)->Get_5EA420(target_34);
+        void* t = ((Unit584AC0*)unit_04)->info_c->world_8c->GetObject_5EA420(target_34);
         if (t && ((Unit584AC0*)unit_04)->Dist_52B460(t) <= ((Unit584AC0*)unit_04)->type_8->line_of_sight_2c) {
             V_58(target_34, 1);
             return 3;

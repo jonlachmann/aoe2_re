@@ -3,6 +3,7 @@
 // deleting destructor 0x58EE40, moved out of sim/free_sim.cpp; the real
 // destructor 0x58EE60 is still lifted.
 #include "Function.hpp"
+#include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "C_vt62AC80.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "sim/C_cluster_520CE0.hpp"
@@ -54,7 +55,7 @@ public:
     void SetFont_4BB990(int* a1, int a2, int a3);
 };
 class T58EA60Obj6C { public: char* GetStr_4CFA00(int which); };
-struct T58EA60World { char pad_00[0x6c]; T58EA60Obj6C* obj_6c; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 class B58EA60_4B0F30 {
 public:
     B58EA60_4B0F30(char* name);   // 0x4B0F30
@@ -148,7 +149,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
     p_810->SetRadioGroup_4AF400(&p_810, 2);
     p_814->SetRadioGroup_4AF400(&p_810, 2);
     p_810->SelectRadio_4AF870();
-    if (!((T58EA60World*)g_6645c4->world_41C)->obj_6c->GetStr_4CFA00(1)) {
+    if (!((T58EA60Obj6C*)g_6645c4->world_41C->obj_6c)->GetStr_4CFA00(1)) {
         p_810->Show_14(0);
         p_814->Show_14(0);
     }
@@ -251,10 +252,10 @@ public:
     int Hook_4BA810(void* text, void* style, int a3);
 };
 class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
-struct T58EF30World { char pad_00[0x6c]; T58EF30Hist* hist_6c; char pad_70[0x298 - 0x70]; S5BFCC0* trig_298; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 // The trigger loop is a do/while (no rotation, `any` kept in bl); the two
 // GetStr chains go through an inline world getter (cross-jump point).
-static inline T58EF30World* W_58EF30() { return (T58EF30World*)g_6645c4->world_41C; }
+static inline C_vt62D238* W_58EF30() { return (C_vt62D238*)g_6645c4->world_41C; }
 MATCH_FUNC(0x58EF30)
 void C_vt62AC80::M_58EF30(int mode)
 {
@@ -264,13 +265,13 @@ void C_vt62AC80::M_58EF30(int mode)
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
         ((T58EF30Txt*)p_804)->WordWrapAppendId_4BA7C0(0x2a9f, 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(W_58EF30()->hist_6c->GetStr_4CFA00(1), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30Hist*)W_58EF30()->obj_6c)->GetStr_4CFA00(1), 0, 0);
     } else {
         ((T58EF30Txt*)p_800)->SetTitle_F8(0x2a9e);
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         char any = 0;
         char is2;
-        S5BFCC0* tr = ((T58EF30World*)g_6645c4->world_41C)->trig_298;
+        S5BFCC0* tr = ((S5BFCC0*)((C_vt62C9CC*)g_6645c4->world_41C)->obj_298);
         if (tr) {
             tr->flag_04 = 0;
             tr->Restart_5C0840();
@@ -292,7 +293,7 @@ void C_vt62AC80::M_58EF30(int mode)
                 return;
         }
         ((T58EF30Txt*)p_804)->Hook_4BA810(" ", 0, 0);
-        ((T58EF30Txt*)p_804)->Hook_4BA810(W_58EF30()->hist_6c->GetStr_4CFA00(0), 0, 0);
+        ((T58EF30Txt*)p_804)->Hook_4BA810(((T58EF30Hist*)W_58EF30()->obj_6c)->GetStr_4CFA00(0), 0, 0);
     }
 #endif
 }

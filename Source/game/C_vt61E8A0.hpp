@@ -7,7 +7,7 @@
 #include "Function.hpp"
 
 class TCmdComm;   // game/C_vt61E8A0.cpp
-class TCmdWorld;   // game/C_vt61E8A0.cpp
+class C_vt62D238;   // game/C_vt61E8A0.cpp
 struct TCmd02;   // game/C_vt61E8A0.cpp
 struct TCmdObj;   // game/C_vt61E8A0.cpp
 struct TCmdOrder;   // game/C_vt61E8A0.cpp
@@ -44,7 +44,7 @@ public:
     virtual void V_04();
     virtual void V_08();
     virtual void Handle_0C(int cmd);  // 0x43A750
-    TCmdWorld* world_04;          // +0x04
+    C_vt62D238* world_04;          // +0x04
     unsigned char* last_08;       // +0x08 last command sent
     int last_size_0c;             // +0x0C
     int last_time_10;             // +0x10
@@ -129,7 +129,7 @@ public:
                       unsigned char a6, float f14, float f18, float f1c, float f20,
                       unsigned char a11, unsigned char a12, unsigned char a13);
     C_vt61E8A0* D_43A3D0(int flags);   // 0x43A3D0 scalar deleting dtor (slot 0)
-    C_vt61E8A0* Init_43A380(TCmdWorld* world, TCmdComm* comm); // 0x43A380 ctor body
+    C_vt61E8A0* Init_43A380(C_vt62D238* world, TCmdComm* comm); // 0x43A380 ctor body
     void Dtor_43A3F0();                // 0x43A3F0 dtor body
     int Init_43A420();                 // 0x43A420 clear +0x28/+0x2C/+0xD0
     void ResetBatch_43A440();          // 0x43A440 batch_count_25bc = 0

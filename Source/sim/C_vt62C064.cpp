@@ -1289,7 +1289,7 @@ int C_vt62C064::MarkerLabels_5AF760(S5B0870* mk)
         sub_5FCE14(m->text_40, "%ld", m->value_18);
         m->len_3c = strlen(m->text_40);
         int h = 0;
-        int t = ((C_TribeWorld*)g_6645c4->world_41C)->file_26c[0] * m->time_04;
+        int t = ((C_vt62C9CC*)g_6645c4->world_41C)->file_26c[0] * m->time_04;
         int mn = 0;
         if (t > 59) {
             mn = t / 60;

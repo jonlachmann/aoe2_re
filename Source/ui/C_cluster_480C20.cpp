@@ -114,12 +114,6 @@ struct T47C270Player {
     T49AC40Map* f7c;            // +0x7C
     T49AC40Map* f80;            // +0x80
 };
-struct T47C270World {
-    char pad_00[0x48];
-    short nPlayers;             // +0x48
-    char pad_4a[2];
-    T47C270Player** players;    // +0x4C
-};
 class T47C270Tobj { public: void Dtor_51EAE0(); };
 class T5EC440 {
 public:
@@ -173,7 +167,7 @@ struct S47C270Map {
     char pad_8ecc[0x8ee0 - 0x8ecc];
     T49AFB0* obst;              // +0x8EE0
     char pad_8ee4[4];
-    T47C270World* world;        // +0x8EE8
+    C_vt62D238* world;        // +0x8EE8
     T5EC440* s8eec;             // +0x8EEC
     T5DE630* s8ef0;             // +0x8EF0
     T5DCC40* s8ef4;             // +0x8EF4
@@ -201,12 +195,12 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
     if (w > 0 && h > 0) {
         if (m->tiles) {
             if (m->world) {
-                int n = m->world->nPlayers;
+                int n = m->world->player_count_48;
                 for (i = 0; i < n; i++) {
-                    if (m->world->players && m->world->players[i]) {
-                        m->world->players[i]->f78->Clear_49AC40();
-                        m->world->players[i]->f7c->Clear_49AC40();
-                        m->world->players[i]->f80->Clear_49AC40();
+                    if (m->world->players_4c && ((T47C270Player**)m->world->players_4c)[i]) {
+                        ((T47C270Player**)m->world->players_4c)[i]->f78->Clear_49AC40();
+                        ((T47C270Player**)m->world->players_4c)[i]->f7c->Clear_49AC40();
+                        ((T47C270Player**)m->world->players_4c)[i]->f80->Clear_49AC40();
                     }
                 }
             }
@@ -281,7 +275,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
                 sub_5F90B0(m->s8ef4);
             }
         }
-        m->s8ef4 = new T5DCC40(m->world->nPlayers, 0x40);
+        m->s8ef4 = new T5DCC40(m->world->player_count_48, 0x40);
         {
             if (m->obst) {
                 m->obst->Dtor_49B030();

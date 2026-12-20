@@ -110,19 +110,19 @@ void C_vt628448::SetState_540820(unsigned char s)
 // copies as in the original.
 #ifndef MATCHED_NATIVE
 #include "types/engine-late/C_cluster_5EA420.h"
-class T5409A0Player { public: char pad_00[0x8c]; C_cluster_5EA420* world_8c; };
+class T5409A0Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
 class T5409A0Obj { public: char pad_00[0x0c]; T5409A0Player* owner_0c; char pad_10[0x48 - 0x10]; unsigned char state_48; };
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()
 {
-    if (targetId_18 != -1 && !((T5409A0Obj*)actor_08)->owner_0c->world_8c->Get_5EA420(targetId_18))
+    if (targetId_18 != -1 && !((T5409A0Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
     if (target_10 && ((T5409A0Obj*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
     switch (state_0c) {
     case 4:
         if (timer_2C < 0.0) {
-            timer_2C += ((T5409A0Obj*)actor_08)->owner_0c->world_8c->dt_a8;
+            timer_2C += ((T5409A0Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 if (target_10)
@@ -149,7 +149,7 @@ char C_vt628448::Update_5409A0()
         break;
     case 100:
         if (timer_2C < 0.0) {
-            timer_2C += ((T5409A0Obj*)actor_08)->owner_0c->world_8c->dt_a8;
+            timer_2C += ((T5409A0Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 if (target_10)

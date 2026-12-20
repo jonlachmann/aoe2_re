@@ -188,7 +188,7 @@ MATCH_FUNC(0x407650)
 char C_vt61CD2C::Update_407650()
 {
     if ((((T407650Obj*)target_10) != 0 && ((T407650Obj*)target_10)->state_48 >= 7) ||
-        (targetId_18 != -1 && ((T407650World*)((T407650Unit*)actor_08)->owner_0c->world_8c)->Get_5EA420(targetId_18) == 0))
+        (targetId_18 != -1 && ((T407650Obj*)((T407650Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18)) == 0))
     {
         SetTarget_402960(0);
         if (field_3c == 1)
@@ -196,7 +196,7 @@ char C_vt61CD2C::Update_407650()
         ((T407650Unit*)actor_08)->Notify_170(((T407650Unit*)actor_08)->id_04, ((T407650Unit*)actor_08)->id_04, 0x1fb, 0x262, targetId_18, 0);
         return 4;
     }
-    if (target2Id_1C != -1 && ((T407650World*)((T407650Unit*)actor_08)->owner_0c->world_8c)->Get_5EA420(target2Id_1C) == 0)
+    if (target2Id_1C != -1 && ((T407650Obj*)((T407650Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C)) == 0)
         SetTarget2_409B50(0);
 
     switch (state_0c)

@@ -177,7 +177,6 @@ public:
 };
 class T505C60Scn { public: void M_4CE380(char* name); int M_4CEDC0(int i); };
 class T505C60MapGen { public: void SetByte_47C1F0(int a); void SetByte_47C200(int a); };
-struct T505C60World { char pad_00[0x34]; T505C60MapGen* map_34; char pad_38[0x6c - 0x38]; T505C60Scn* scn_6c; };
 class C_scr_sed_505C60 : public B505C60 {
 public:
     virtual void vslot_00(int a1);
@@ -245,7 +244,7 @@ public:
     char pad_adc[0xb24 - 0xadc];
     void* field_b24;              // +0xB24
     char pad_b28[0xeb4 - 0xb28];
-    T505C60World* field_eb4;      // +0xEB4
+    C_vt62D238* field_eb4;      // +0xEB4
     unsigned field_eb8;           // +0xEB8
     unsigned field_ebc;           // +0xEBC
     unsigned field_ec0;           // +0xEC0
@@ -376,10 +375,10 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     Setup_50E2C0();
     if (name && *name)
     {
-        field_eb4->scn_6c->M_4CE380(name);
+        ((T505C60Scn*)field_eb4->obj_6c)->M_4CE380(name);
         int i;
         for (i = 0; i < 8; i++)
-            if (!field_eb4->scn_6c->M_4CEDC0(i))
+            if (!((T505C60Scn*)field_eb4->obj_6c)->M_4CEDC0(i))
                 break;
         field_a2c->SelectByValue_4B2810(i - 1);
     }
@@ -402,8 +401,8 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     M_50A190(1, 0);
     M_507F10(1);
     M_50A060(-1);
-    field_eb4->map_34->SetByte_47C1F0(1);
-    field_eb4->map_34->SetByte_47C200(0);
+    ((T505C60MapGen*)field_eb4->map_34)->SetByte_47C1F0(1);
+    ((T505C60MapGen*)field_eb4->map_34)->SetByte_47C200(0);
 }
 #undef G505C60
 #endif
@@ -707,7 +706,7 @@ int C_scr_sed::M_506450(C_vt621F6C* parent, void* out, const char* text,
 #include "sim/C_cluster_58F260.hpp"
 extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix); // _itoa
 typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char* b);
-#define SEDTECH ((C_cluster_58F260*)((C_TribeWorld*)g_6645c4->world_41C)->obj_1f4)
+#define SEDTECH ((C_cluster_58F260*)((C_vt62C9CC*)g_6645c4->world_41C)->obj_1f4)
 // WIP: same size (3140 of 3143 B); 2 diffs, both tail-merge/rotation: (1) the
 // original cross-jumps the two c08 FillFiles calls (c08[3] arm = 5 pushes +
 // jmp into the c08[0..2] block's `mov edx,[esi]; mov ecx,edi; push edx; call`);
@@ -1035,19 +1034,6 @@ public:
     char pad_04[0x904 - 4];
 };
 class T507160Obj { public: virtual ~T507160Obj(); };
-class T507160World {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
-    virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44();
-    virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74();
-    virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4();
-    virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual void vc0(); virtual void vc4(); virtual void vc8();
-    virtual void vcc();           // +0xCC
-};
 class C_scr_sed_507160 : public B507160 {
 public:
     virtual void vslot_00(int a1);
@@ -1298,7 +1284,7 @@ public:
     void* field_ea8;              // +0xEA8
     void* field_eac;              // +0xEAC
     void* field_eb0;              // +0xEB0
-    T507160World* field_eb4;      // +0xEB4
+    C_vt62D238* field_eb4;      // +0xEB4
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x507160)
@@ -1596,7 +1582,7 @@ C_scr_sed_507160::~C_scr_sed_507160()
         field_904 = 0;
     }
     if (field_eb4)
-        field_eb4->vcc();
+        field_eb4->Shutdown_0cc();
 }
 #endif
 
@@ -2675,12 +2661,6 @@ struct T50A060Master {
 };
 struct T50A060Unit { char pad_00[0x18]; T50A060Master* master_18; };
 struct T50A060Player { char pad_00[0x70]; int count_70; T50A060Unit** units_74; };
-struct T50A060World {
-    char pad_00[0x4c];
-    T50A060Player** players_4c;   // +0x4C
-    char pad_50[0x94 - 0x50];
-    short cur_94;                 // +0x94
-};
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
@@ -2703,8 +2683,8 @@ void C_scr_sed::M_50A060(short sel)
         short id = (*pp)[sel].id_64;
         if (id >= 0)
         {
-            T50A060World* w = (T50A060World*)field_eb4;
-            T50A060Player* p = w->players_4c[w->cur_94];
+            C_vt62D238* w = (C_vt62D238*)field_eb4;
+            T50A060Player* p = ((T50A060Player**)w->players_4c)[w->curr_player_94];
             if (id < p->count_70)
             {
                 T50A060Unit* u = p->units_74[id];
@@ -6309,26 +6289,6 @@ void C_scr_sed::Quit_513E50()
 // "Save As" 0x514140), optionally closing the scenario menu first; then by
 // `mode`: 1 reopen the editor, 2 the "Scenario Editor Open" screen, 3 load.
 #ifndef MATCHED_NATIVE
-class T513EE0World {              // local view kept: the editor world's slot +0xFC (save)
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void v1c(); virtual void v1d(); virtual void v1e(); virtual void v1f();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v2a(); virtual void v2b();
-    virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
-    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37();
-    virtual void v38(); virtual void v39(); virtual void v3a(); virtual void v3b();
-    virtual void v3c(); virtual void v3d(); virtual void v3e();
-    virtual char Save_0fc(char* name);                              // +0xFC
-};
 class T513EE0Open {               // local view kept: real ctor (0x51BB40) for the new-expression EH state
 public:
     T513EE0Open();                // 0x51BB40 (C_vt626614)
@@ -6360,7 +6320,7 @@ void C_scr_sed::M_513EE0(int close, int mode)
     g_6645c4->M_5B44D0(0x450, 0, -1, 0);
     if ((char)close)
         g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
-    if (!((T513EE0World*)field_eb4)->Save_0fc(name)) {
+    if (!((C_vt62D238*)field_eb4)->Save_0fc(name)) {
         g_6645c4->M_5B4520();
         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return;
@@ -6466,7 +6426,7 @@ char* C_scr_sed::SaveDefault_5142F0()
     }
     g_6645c4->M_5B44D0(0x450, 0, -1, 0);
     ((Sprintf1_513EE0)sub_5FCE14)(g_740698, "default%d.scn", ((T513EE0Game*)g_6645c4)->M_409A10());
-    if (!((T513EE0World*)field_eb4)->Save_0fc(g_740698)) {
+    if (!((C_vt62D238*)field_eb4)->Save_0fc(g_740698)) {
         g_6645c4->M_5B4520();
         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return 0;
@@ -6687,7 +6647,6 @@ struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[0x155 - 0x78]
                    T514980Lists* lists_16c0; };
 struct T514980Master { char pad_00[8]; char* name_8; short str_c; };
 struct T514980Civ { char pad_00[0x1c]; T514980Master** masters_1c; };
-struct T514980World { char pad_00[0x54]; T514980Civ** civs_54; };
 class T514980Scn {
 public:
     int Disabled3_5C1850(int player, int i);
@@ -6749,8 +6708,8 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                T514980World* world = (T514980World*)g_6645c4->world_41C;
-                civ = world->civs_54[PL514980->civ_155];
+                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6766,8 +6725,8 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                T514980World* world = (T514980World*)g_6645c4->world_41C;
-                civ = world->civs_54[PL514980->civ_155];
+                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6785,8 +6744,8 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                T514980World* world = (T514980World*)g_6645c4->world_41C;
-                civ = world->civs_54[PL514980->civ_155];
+                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -6802,8 +6761,8 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             if (id >= 0)
             {
                 g_6645c4->CurrentPlayer_41F840();
-                T514980World* world = (T514980World*)g_6645c4->world_41C;
-                civ = world->civs_54[PL514980->civ_155];
+                C_vt62D238* world = (C_vt62D238*)g_6645c4->world_41C;
+                civ = ((T514980Civ**)world->entries_54)[PL514980->civ_155];
                 if (civ && civ->masters_1c[id])
                 {
                     Hook_4A2140(civ->masters_1c[id]->str_c, buf, 0x32);
@@ -7354,7 +7313,7 @@ void C_scr_sed::M_516540(int sel)
 {
 #ifndef MATCHED_NATIVE
     field_e5c->Clear_4B2AD0();
-    C_TribeWorld* w = (C_TribeWorld*)g_6645c4->world_41C;
+    C_vt62C9CC* w = (C_vt62C9CC*)g_6645c4->world_41C;
     if (w->obj_298)
     {
         int n = ((S5C05A0*)w->obj_298)->Get_5C05A0();
@@ -7365,7 +7324,7 @@ void C_scr_sed::M_516540(int sel)
             int i;
             for (i = 0; i < n; i++)
             {
-                C_TribeWorld* w2 = (C_TribeWorld*)g_6645c4->world_41C;
+                C_vt62C9CC* w2 = (C_vt62C9CC*)g_6645c4->world_41C;
                 S5BFBB0* e = (S5BFBB0*)((S5C06B0*)w2->obj_298)->Get_5C06B0(i);
                 if (e)
                 {

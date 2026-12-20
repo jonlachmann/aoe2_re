@@ -6,7 +6,7 @@
 #include "Function.hpp"
 
 class C_vt62B5A0;   // sim/C_vt62C47C.cpp
-class T5C2100World;   // sim/C_vt62C47C.cpp
+class C_vt62D238;   // sim/C_vt62C47C.cpp
 
 // 0x3C-byte custom victory condition (12 per player at +0x1B8C), turned into
 // score nodes by 0x5C1C30.
@@ -31,7 +31,7 @@ struct VictoryCond5C1C30 {
 class C_vt62C47C {
 public:
     char pad_0000[8];
-    T5C2100World* world_08;       // +0x08
+    C_vt62D238* world_08;       // +0x08
     unsigned char f_c;  // +0xC
     char pad_D[0x18E3];
     int kind_18f0[16];            // +0x18F0

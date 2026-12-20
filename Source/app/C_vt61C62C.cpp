@@ -82,7 +82,7 @@ MATCH_FUNC(0x402AF0)
 char C_vt61C62C::Update_402AF0()
 {
     if (timer_2C > 0.0)
-        timer_2C -= ((T402AF0Unit*)actor_08)->owner_0c->world_8c->dt_a8;
+        timer_2C -= ((T402AF0Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8;
 
     switch (state_0c)
     {
@@ -109,7 +109,7 @@ char C_vt61C62C::Update_402AF0()
         break;
     case 3:
     {
-        T402AF0Map* map = ((T402AF0Unit*)actor_08)->owner_0c->world_8c->map_34;
+        T402AF0Map* map = ((T402AF0Map*)((T402AF0Unit*)actor_08)->owner_0c->world_8c->map_34);
         targetX_20 = (float)(rand_5FCA45() * map->w_08 / 32767);
         targetY_24 = (float)(rand_5FCA45() * map->h_0c / 32767);
         targetZ_28 = ((T402AF0Unit*)actor_08)->z_40;
@@ -160,7 +160,7 @@ void C_vt61C62C::M_409AD0(T402AF0Unit* t)
 {
     if (target_10 && ((T402AF0Unit*)target_10) != t)
     {
-        T402AF0Ref* found = ((T402AF0Unit*)actor_08)->owner_0c->world_8c->Find_5EA420(targetId_18);
+        T402AF0Ref* found = ((T402AF0Ref*)((T402AF0Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18));
         if (found)
             ((T409AD0Target*)found)->Td0(((T402AF0Unit*)actor_08));
     }

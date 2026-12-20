@@ -3,7 +3,7 @@
 // 3 conflicts (docs/type_layouts.md)
 #pragma once
 
-class C_cluster_5EA420;
+class C_vt62D238;
 class C_vt61CE24;
 class C_vt629C5C;
 class T523B10Pal;
@@ -30,7 +30,7 @@ public:
     void *f_78;  // +0x78 (O5AADList *) aka f78
     char pad_7c[0xC];
     C_vt629C5C *map_88;  // +0x88 aka f88
-    C_cluster_5EA420 *f_8c;  // +0x8C aka f8c
+    C_vt62D238 *f_8c;  // +0x8C aka f8c
     char pad_90[0x8];
     char *f_98;  // +0x98 aka f98
     int id_9c;  // +0x9C aka f9c, w9c

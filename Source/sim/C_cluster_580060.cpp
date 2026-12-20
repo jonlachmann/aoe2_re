@@ -1459,8 +1459,7 @@ public:
     int f180;                     // +0x180
 };
 class T583930Cmd { public: void Order_58E5E0(T583930Obj** objs, int n, float x, float y, int kind, int target); };
-struct T583930World { char pad_00[0x68]; T583930Cmd* cmd_68; T583930Obj* Get_5EA420(int id); };
-struct T583930InfoW { char pad_00[0x8c]; T583930World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct T583930InfoW { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 #endif
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 MATCH_FUNC(0x583930)
@@ -1470,14 +1469,14 @@ void C_vt629C5C::Garrison_583930()
     int n = player_f4->list_1990.count;
     for (int i = 0; i < n; i++) {
         int id = player_f4->list_1990.AtG(i);
-        T583930Obj* b = ((T583930InfoW*)player_f4->info_f0)->world_8c->Get_5EA420(id);
+        T583930Obj* b = ((T583930Obj*)((T583930InfoW*)player_f4->info_f0)->world_8c->GetObject_5EA420(id));
         if (!b || b->state_48 > 2 || !b->units_24 || b->units_24->count < 1 || b->Busy_104())
             continue;
         int m = player_f4->list_36d8.count;
         int found = 0;
         for (int j = 0; j < m; j++) {
             int eid = player_f4->list_36d8.AtG(j);
-            T583930Obj* e = ((T583930InfoW*)player_f4->info_f0)->world_8c->Get_5EA420(eid);
+            T583930Obj* e = ((T583930Obj*)((T583930InfoW*)player_f4->info_f0)->world_8c->GetObject_5EA420(eid));
             if (!e || e->state_48 > 2)
                 continue;
             char s = e->Sees_FC(player_f4->info_f0);
@@ -1501,7 +1500,7 @@ void C_vt629C5C::Garrison_583930()
                 && u->owner_0c->player_id == ((T583930InfoW*)player_f4->info_f0)->id_9c
                 && u->type_08->cls_16 != 0x3b) {
                 T583930InfoW* info = (T583930InfoW*)player_f4->info_f0;
-                info->world_8c->cmd_68->Order_58E5E0(&b, 1, -1.0f, -1.0f, 3, u->id_04);
+                ((T583930Cmd*)info->world_8c->sim_68)->Order_58E5E0(&b, 1, -1.0f, -1.0f, 3, u->id_04);
             }
         }
     }

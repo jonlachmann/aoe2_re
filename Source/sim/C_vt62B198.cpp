@@ -505,7 +505,7 @@ MATCH_FUNC(0x598B10)
 char C_vt62B198::Check_598B10(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
                               char a8, char a9, char a10, C_vt61CE24* skip, char mode)
 {
-    SMap98* map = ((SWorld98*)player->world_8c)->map_34;
+    SMap98* map = ((SMap98*)player->world_8c->map_34);
     char res = ((T47A080*)this)->Check_47A080(player, x, y, out, a5, a6, a7, a8, a9, 0, skip, 0);
     if (a10) {
         float w, h;
@@ -571,7 +571,7 @@ char C_vt62B198::Check_598B10(C_vt622368* player, float x, float y, int* out, in
                                 if (out)
                                     *out = obj->id_04;
                                 if (g_6645c4->gameMode_1D8 == 7) {
-                                    SObjB98* o = ((SObjList98*)g_6645c4->world_41C)->Find_5EA420(obj->id_04);
+                                    SObjB98* o = ((SObjB98*)g_6645c4->world_41C->GetObject_5EA420(obj->id_04));
                                     int idx = g_6645c4->field_424;
                                     if (idx != -1 && o->type_8->kind_4 >= 0x46
                                         && o->CanUse_537330(g_6645c4->CurrentPlayer_41F840(), idx, 0) == 1)

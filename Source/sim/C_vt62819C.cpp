@@ -219,7 +219,7 @@ void C_vt62819C::Slot_53DA90(char a1)
 class T53DAC0Obj;
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T53DAC0Player;
-class T53DAC0World { public: int Find_5EA2C0(int player, int type, int x, int y, int* out, int a6); };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 class T53DAC0Player {
 public:
     virtual void p000(); virtual void p004(); virtual void p008(); virtual void p00c(); virtual void p010(); virtual void p014();
@@ -239,7 +239,7 @@ public:
     virtual void p150(); virtual void p154(); virtual void p158(); virtual void p15c();
     virtual void Event_160(int type, int a2, int a3, float x, float y, int a6, int unit);   // +0x160
     char pad_04[0x8c - 0x04];
-    T53DAC0World* world_8c;       // +0x8C
+    C_vt62D238* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
@@ -427,8 +427,8 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
                 ax = ux - 1;
                 by = uy + 1;
             }
-            if (((T53DAC0Obj*)actor_08)->player_0c->world_8c->Find_5EA2C0(((T53DAC0Obj*)actor_08)->player_0c->id_9c, 0x1b, ax, ay, &out, 1) != -1
-                && ((T53DAC0Obj*)actor_08)->player_0c->world_8c->Find_5EA2C0(((T53DAC0Obj*)actor_08)->player_0c->id_9c, 0x1b, bx, by, &out, 1) != -1) {
+            if (((T53DAC0Obj*)actor_08)->player_0c->world_8c->FindObj_5EA2C0(((T53DAC0Obj*)actor_08)->player_0c->id_9c, 0x1b, ax, ay, &out, 1) != -1
+                && ((T53DAC0Obj*)actor_08)->player_0c->world_8c->FindObj_5EA2C0(((T53DAC0Obj*)actor_08)->player_0c->id_9c, 0x1b, bx, by, &out, 1) != -1) {
                 SetState_4015F0(2);
                 break;
             }
@@ -471,7 +471,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
 // +0x2C (-> 7); 2 -> 0xD; 13 reports 0x1F9/0x25A, state 2, ret 3.
 #ifndef MATCHED_NATIVE
 class C_vt627428;
-class T53E1C0World { public: char pad_00[0xa8]; float dt_a8; C_vt627428* Get_5EA420(int id); };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 #include "ui/C_vt622368.hpp"   // folded: T53E1C0Player, T53FB30Player, T53FE60Player
 class T53E1C0Master {
 public:
@@ -487,14 +487,14 @@ class T53E1C0Lvl { public: char pad_00[0x194]; unsigned char workers_194; };
 MATCH_FUNC(0x53E1C0)
 char C_vt62819C::Update_53E1C0()
 {
-    if (targetId_18 != -1 && !((T53E1C0World*)((C_vt627428*)actor_08)->owner_0c->world_8c)->Get_5EA420(targetId_18)) {
+    if (targetId_18 != -1 && !((C_vt627428*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18)) {
         SetTarget_402960(0);
         if (state_0c != 2) {
             SetState_4015F0(3);
             return 0;
         }
     }
-    if (target2Id_1C != -1 && !((T53E1C0World*)((C_vt627428*)actor_08)->owner_0c->world_8c)->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((C_vt627428*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((C_vt627428*)target_10)->object_state_48 && timer_2C == 0.0f) {
         if (((C_vt627428*)target_10)->hp_30 > 1.0f && ((T53E1C0Master*)((C_vt627428*)target_10)->master_08)->hp_2a > ((C_vt627428*)target_10)->hp_30) {
@@ -565,7 +565,7 @@ char C_vt62819C::Update_53E1C0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = ((T53E1C0World*)((C_vt627428*)actor_08)->owner_0c->world_8c)->dt_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * task_30->workValue1_1c;
+            rate = ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * task_30->workValue1_1c;
             if (target_10) {
                 float n = ((T53E1C0Lvl*)((C_vt62819C*)this)->Target_53E790())->workers_194;
                 if (n > 1.0f)
@@ -585,7 +585,7 @@ char C_vt62819C::Update_53E1C0()
         SetState_4015F0(0xd);
         break;
     case 222:
-        timer_2C -= ((T53E1C0World*)((C_vt627428*)actor_08)->owner_0c->world_8c)->dt_a8;
+        timer_2C -= ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8;
         if (!(timer_2C > 0.0f)) {
             timer_2C = 0;
             SetState_4015F0(7);
@@ -648,14 +648,14 @@ public:
     char pad_195[0x1c4 - 0x195];
     T53E790Obj* parent_1c4;       // +0x1C4
 };
-class T53E790Objs { public: T53E790Obj* Find_5EA420(int id); };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 MATCH_FUNC(0x53E790)
 T53E790Obj* C_vt62819C::Target_53E790()
 {
     if (*(T53E790Obj* volatile*)&target_10) {
-        T53E790Objs* w = (T53E790Objs*)g_6645c4->world_41C;
+        C_vt62D238* w = (C_vt62D238*)g_6645c4->world_41C;
         T53E790Obj* t = (T53E790Obj*)target_10;
-        if (w->Find_5EA420(targetId_18) == t) {
+        if (((T53E790Obj*)w->GetObject_5EA420(targetId_18)) == t) {
             if (t->master_08->type_04 != 0x50)
                 return t;
             if (!t->parent_1c4)

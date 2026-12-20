@@ -7,7 +7,7 @@
 
 class DiamMapSel;   // gfx/C_diam_map_rge.cpp
 class TField20Obj;
-struct DiamMapGameWorld;   // gfx/C_diam_map_rge.cpp
+class C_vt62D238;   // gfx/C_diam_map_rge.cpp
 struct DiamMapLine;   // gfx/C_diam_map_rge.cpp
 struct DiamMapPlayer;   // gfx/C_diam_map_rge.cpp
 struct DiamMapSpan;   // gfx/C_diam_map_rge.cpp
@@ -24,7 +24,7 @@ public:
     virtual void Mark_104(short x, short y, unsigned char color, short shape, void* obj); // +0x104 (0x4450E0)
     virtual void DrawView_108();       // +0x108 (0x445270)
 
-    DiamMapGameWorld* world_f8;   // +0xF8
+    C_vt62D238* world_f8;   // +0xF8
     DiamMapPlayer* player_fc;     // +0xFC
     DiamMapWorld* map_100;        // +0x100
     int pad_104;
@@ -65,7 +65,7 @@ public:
     C_diam_map_rge* Delete_443A50(int flags);
     void Dtor_443A70();
     int LoadMask_443B50(char* name, int id);
-    void SetWorld_443D90(DiamMapGameWorld* world);
+    void SetWorld_443D90(C_vt62D238* world);
     void SetPlayer_4441C0(DiamMapPlayer* p);
     void SetRedraw_4441E0(int v);
     void ReleaseArea_444210();

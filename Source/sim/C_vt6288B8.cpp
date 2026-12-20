@@ -302,7 +302,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             }
             C_vt61CE24* o;
             if (f48 != -1)
-                o = (C_vt61CE24*)((T6288B8Player*)actor_08->owner_0c)->world_8c->Find_5EA420(f48);
+                o = (C_vt61CE24*)((T6288B8Player*)actor_08->owner_0c)->world_8c->GetObject_5EA420(f48);
             else
                 o = ((T6288B8Player*)t->owner_0c)->arr_78->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
             if (!o) {
@@ -368,9 +368,9 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         C_vt61CE24* u = actor_08;
         short id = ((T6288B8Master*)u->master_08)->id_10;
         if (id == 0x250)
-            u->SetGraphic_52A380(((T6288B8Player*)u->owner_0c)->world_8c->gfx_44->f35bc);
+            u->SetGraphic_52A380(((T6288B8Gfx*)((T6288B8Player*)u->owner_0c)->world_8c->sprites_44)->f35bc);
         else if (id == 0x24e)
-            u->SetGraphic_52A380(((T6288B8Player*)u->owner_0c)->world_8c->gfx_44->f35b4);
+            u->SetGraphic_52A380(((T6288B8Gfx*)((T6288B8Player*)u->owner_0c)->world_8c->sprites_44)->f35b4);
         timer_2C = -1.0f;
         break;
     }
@@ -452,12 +452,7 @@ extern C_vt62C1E0* g_6645c4;
 #define T543ED0_P16(p) T543ED0_P4(p##a) T543ED0_P4(p##b) T543ED0_P4(p##c) T543ED0_P4(p##d)
 class T543ED0Unit;
 class T543ED0Arr { public: T543ED0Unit* Find_49A6F0(int type1, int type2, float x, float y, int a5, int a6, T543ED0Unit* ref); };
-class T543ED0World {
-public:
-    char pad_00[0xa8];
-    float dt_a8;                  // +0xA8
-    T543ED0Unit* Find_5EA420(int id);
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 class T543ED0Player {
 public:
     T543ED0_P16(a)
@@ -469,7 +464,7 @@ public:
     char pad_04[0x78 - 4];
     T543ED0Arr* arr_78;           // +0x78
     char pad_7c[0x8c - 0x7c];
-    T543ED0World* world_8c;       // +0x8C
+    C_vt62D238* world_8c;       // +0x8C
     char pad_90[0xa8 - 0x90];
     float* attr_a8;               // +0xA8
     int M_48F970();
@@ -608,9 +603,9 @@ public:
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
-    if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->Find_5EA420(target_id_18))
+    if (target_id_18 != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18))
         SetTarget_54(0);
-    if (target2_id_1c != -1 && !unit_08->owner_0c->world_8c->Find_5EA420(target2_id_1c))
+    if (target2_id_1c != -1 && !unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c))
         SetTarget2_58(0);
     if (target_10 && target_10->state_48 >= 7)
         SetTarget_54(0);
@@ -620,7 +615,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
     case 3:
         if (timer_2c < 0.0) {
             T543ED0Unit* u = unit_08;
-            timer_2c += u->owner_0c->world_8c->dt_a8;
+            timer_2c += u->owner_0c->world_8c->delta_sec_a8;
             if (timer_2c > 0.0) {
                 timer_2c = -10.0f;
                 if (target2_14)
@@ -671,7 +666,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         break;
     case 4:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += unit_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2c > 0.0f) {
                 timer_2c = 0;
                 if (f40 == 10)
@@ -748,7 +743,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             SetState_5C(0xc);
             break;
         }
-        timer_2c = timer_2c + unit_08->owner_0c->world_8c->dt_a8;
+        timer_2c = timer_2c + unit_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2c < 0.0f)
             break;
         t = target_10;
@@ -780,7 +775,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         if (*(int*)((char*)g_6645c4 + 0x9dc))
             rate = t->work_44;
         else
-            rate = unit_08->owner_0c->world_8c->dt_a8 * unit_08->master_08->work_rate_104 * type_30->workValue1_1c;
+            rate = unit_08->owner_0c->world_8c->delta_sec_a8 * unit_08->master_08->work_rate_104 * type_30->workValue1_1c;
         if (rate > t->work_44)
             rate = t->work_44;
         float mult;
@@ -814,7 +809,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
     }
     case 8:
         if (timer_2c < 0.0) {
-            timer_2c += unit_08->owner_0c->world_8c->dt_a8;
+            timer_2c += unit_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2c > 0.0) {
                 timer_2c = 0;
                 SetTarget2_58(0);
@@ -880,7 +875,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                             id = unit_08->Group_52BDA0()->Pick_40(r, -1, -1, 0);
                     }
                     if (id != -1) {
-                        T543ED0Unit* o = unit_08->owner_0c->world_8c->Find_5EA420(id);
+                        T543ED0Unit* o = ((T543ED0Unit*)unit_08->owner_0c->world_8c->GetObject_5EA420(id));
                         if (o)
                             Move_34(o, o->x_38, o->y_3c, o->z_40);
                         break;
@@ -1010,7 +1005,7 @@ struct T544AE0Map {
     char pad_10[0x8e8c - 0x10];
     T544AE0Tile** rows_8e8c;      // +0x8E8C
 };
-struct T544AE0World { char pad_00[0x34]; T544AE0Map* map_34; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 class T544AE0Vis { public: char Get_5DDB50(int x, int y); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T544AE0Unit {
@@ -1062,7 +1057,7 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
     int y = (int)u->y_3c;
     int y0 = y - 3;
     int y1 = y + 3;
-    T544AE0Map* map = ((T544AE0World*)u->owner_0c->world_8c)->map_34;
+    T544AE0Map* map = ((T544AE0Map*)u->owner_0c->world_8c->map_34);
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)

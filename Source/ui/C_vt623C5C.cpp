@@ -335,7 +335,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
                 if (u->sprite_list_18)
                     level = ((C_vt61DDB0*)u->sprite_list_18)->Min_41ABD0();
                 else if (u->sprite_10)
-                    level = ((C_cluster_525610*)u->sprite_10)->MinType_526430();
+                    level = u->sprite_10->MinType_526430();
                 else
                     level = 20;
                 u->Kill_408030();

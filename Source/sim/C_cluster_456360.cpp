@@ -1947,7 +1947,7 @@ int Fact_556CC0(int op, int x)
 // version at 0x741F9C.
 #include "../app/C_cluster_40F0C0.hpp"
 extern float g_ej_ver_741f9c;
-class C_TribeWorld;
+class C_vt62C9CC;
 int __cdecl False_409A10();          // COMDAT-folded `return 0` body
 extern "C" bool __cdecl sub_555010(int v); // sim/C_cluster_551480.cpp
 
@@ -1970,7 +1970,12 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
 enum SymPad_556D50 {
-    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2
+    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7,
+    kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15,
+    kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19, kSymPad556D50_20, kSymPad556D50_21, kSymPad556D50_22, kSymPad556D50_23,
+    kSymPad556D50_24, kSymPad556D50_25, kSymPad556D50_26, kSymPad556D50_27, kSymPad556D50_28, kSymPad556D50_29, kSymPad556D50_30, kSymPad556D50_31,
+    kSymPad556D50_32, kSymPad556D50_33, kSymPad556D50_34, kSymPad556D50_35, kSymPad556D50_36, kSymPad556D50_37, kSymPad556D50_38, kSymPad556D50_39,
+    kSymPad556D50_40, kSymPad556D50_41, kSymPad556D50_42, kSymPad556D50_43, kSymPad556D50_44, kSymPad556D50_45
 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
@@ -2322,7 +2327,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TEAMS-LOCKED");
 }
 MATCH_FUNC(0x5575D0)
-void __cdecl Vocab_5575D0(C_TribeWorld* w, C_cluster_40F0C0* s)
+void __cdecl Vocab_5575D0(C_vt62C9CC* w, C_cluster_40F0C0* s)
 {
 #ifndef MATCHED_NATIVE
     s->AddWord_40EBA0("not", 0);
@@ -3070,15 +3075,15 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
 struct EJ_Type55A010;
 struct EJ_Types55A010 { char pad_00[0x74]; EJ_Type55A010** types_74; };
 class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
-struct EJ_World55A010 { char pad_00[0x4c]; EJ_Types55A010** players_4c; char pad_50[0x74 - 0x50]; EJ_Res55A010* res_74; };
+#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
 #endif
 
 MATCH_FUNC(0x55A010)
 void Init_55A010()
 {
 #ifndef MATCHED_NATIVE
-    EJ_World55A010* w = (EJ_World55A010*)g_ej_741f70;
-    EJ_Map559* r = w->res_74->GetQuadtree_487370(w->players_4c[0]->types_74[83]);
+    C_vt62D238* w = (C_vt62D238*)g_ej_741f70;
+    EJ_Map559* r = ((EJ_Res55A010*)w->obj_74)->GetQuadtree_487370(((EJ_Types55A010**)w->players_4c)[0]->types_74[83]);
     Add_559DE0(r, 0, 10, 20, 2, 2);
     Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
 #endif

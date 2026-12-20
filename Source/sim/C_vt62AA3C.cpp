@@ -125,7 +125,7 @@ S589AF0* C_vt62AA3C::Find_58A3C0(S62AUnit* who, int a2, S62AUnit* obj, float x, 
     if (x != -1.0f && y != -1.0f) {
         short tx = (short)x;
         short ty = (short)y;
-        S62ATerrain* map = who->owner_0c->world_8c->map_34;
+        S62ATerrain* map = ((S62ATerrain*)who->owner_0c->world_8c->map_34);
         if (tx >= 0 && tx < map->w_8 && ty >= 0 && ty < map->h_c) {
             short t = map->Terrain_481740(tx, ty);
             for (int i = 0; i < count_08; i++) {

@@ -1,4 +1,6 @@
 #include "C_cluster_525610.hpp"
+#include "ui/C_cluster_51FB60.hpp"
+#include "game/C_vt61E15C.hpp"
 
 void __cdecl sub_4BE980(int fd, char* buf, int n);   // read n bytes from fd
 void* __cdecl sub_5F8FF0(int n, int size);            // calloc
@@ -28,7 +30,7 @@ C_cluster_525610* C_cluster_525610::Init_525010(short id)
     count_36 = 0;
     field_14 = 0;
     entry_1c = 0;
-    pal_3c = 0;
+    sound_3c = 0;
     field_74 = 0;
     field_28 = 0;
     field_29 = 0;
@@ -44,7 +46,7 @@ C_cluster_525610* C_cluster_525610::Init_525010(short id)
 // 0x525080 — load the record from the data file (constructor body; the caller
 // does new(0x78)). The +0x75 byte exists from data version 10.72 on.
 MATCH_FUNC(0x525080)
-C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal** table)
+C_cluster_525610* C_cluster_525610::Init_525080(int fd, C_cluster_51FB60** sounds, C_vt61E15C** table)
 {
     short idx;
     table_18 = table;
@@ -77,7 +79,7 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal*
         sub_4BE980(fd, (char*)&field_75, 1);
     else
         field_75 = 0;
-    pal_3c = (idx >= 0) ? pals[idx] : 0;
+    sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
         data_38 = sub_5F8FF0(count_36, 0x10);
         sub_4BE980(fd, (char*)data_38, count_36 * 16);
@@ -91,7 +93,7 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal*
                 short k;
                 sub_4BE980(fd, (char*)&ents_44[i].val[j], 2);
                 sub_4BE980(fd, (char*)&k, 2);
-                ents_44[i].pal[j] = (k >= 0) ? pals[k] : 0;
+                ents_44[i].sound[j] = (k >= 0) ? sounds[k] : 0;
             }
         }
     } else {
@@ -105,7 +107,7 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, T525Pal** pals, T525Pal*
 // with cue sounds, "%hd %hd %hd" facing/frame/sound lines (up to 3 per facing).
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 MATCH_FUNC(0x525300)
-C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, T525Pal** pals)
+C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, C_cluster_51FB60** sounds)
 {
     short mir, type, layer, flag2, flag4, sel, flag1, flag8, cnt_sound, sound;
     short pal_idx, ncues;
@@ -122,7 +124,7 @@ C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, T525Pal** pal
         return this;
     field_14 = 0;
     entry_1c = 0;
-    pal_3c = (pal_idx >= 0) ? pals[pal_idx] : 0;
+    sound_3c = (pal_idx >= 0) ? sounds[pal_idx] : 0;
     if (mir > 0)
         field_74 = (count_60 >> 2) + (count_60 >> 1);
     else
@@ -165,7 +167,7 @@ C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, T525Pal** pal
             prev = facing;
         }
         if (facing >= 0 && facing < count_60 && n < 3) {
-            ents_44[facing].pal[n] = pals[snd];
+            ents_44[facing].sound[n] = sounds[snd];
             ents_44[facing].val[n] = frame;
         }
     }
@@ -225,8 +227,8 @@ MATCH_FUNC(0x525670)
 void C_cluster_525610::Save_525670(int fd)
 {
     int idx = -1;
-    if (pal_3c)
-        idx = *(short*)&pal_3c->color_c;
+    if (sound_3c)
+        idx = sound_3c->id_0c;
     sub_4BEBD0(fd, name_48, 0x15);
     sub_4BEBD0(fd, name_00, 0xd);
     sub_4BEBD0(fd, &field_10, 4);
@@ -257,8 +259,8 @@ void C_cluster_525610::Save_525670(int fd)
         for (int i = 0; i < count_60; i++) {
             for (int j = 0; j < 3; j++) {
                 int k;
-                if (ents_44[i].pal[j])
-                    k = *(short*)&ents_44[i].pal[j]->color_c;
+                if (ents_44[i].sound[j])
+                    k = ents_44[i].sound[j]->id_0c;
                 else
                     k = -1;
                 sub_4BEBD0(fd, &ents_44[i].val[j], 2);
@@ -288,12 +290,12 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, C_vt6270
         facing = 0;
     if (from == to)
         return;
-    if (pal_3c && (from == 0 || (to < from && to != 0))) {
+    if (sound_3c && (from == 0 || (to < from && to != 0))) {
         if (u) {
             if (u->SoundPos_52C240(&pan, &vol))
-                ((C_cluster_51FB60*)pal_3c)->Play_51FF10(2, pan, vol, -1, -1);
+                sound_3c->Play_51FF10(2, pan, vol, -1, -1);
         } else
-            ((C_cluster_51FB60*)pal_3c)->Play_51FF10(2, pan, vol, -1, -1);
+            sound_3c->Play_51FF10(2, pan, vol, -1, -1);
     }
     if (!field_40)
         return;
@@ -305,9 +307,9 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, C_vt6270
             if (v >= from && v < to) {
                 if (u) {
                     if (u->SoundPos_52C240(&pan, &vol))
-                        ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
+                        ents_44[facing].sound[i]->Play_51FF10(2, pan, vol, -1, -1);
                 } else
-                    ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, 0, 0, -1, -1);
+                    ents_44[facing].sound[i]->Play_51FF10(2, 0, 0, -1, -1);
             }
         }
     } else {
@@ -318,9 +320,9 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, C_vt6270
             if (v >= from || v < to) {
                 if (u) {
                     if (u->SoundPos_52C240(&pan, &vol))
-                        ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
+                        ents_44[facing].sound[i]->Play_51FF10(2, pan, vol, -1, -1);
                 } else
-                    ((C_cluster_51FB60*)ents_44[facing].pal[i])->Play_51FF10(2, pan, vol, -1, -1);
+                    ents_44[facing].sound[i]->Play_51FF10(2, pan, vol, -1, -1);
             }
         }
     }
@@ -366,7 +368,7 @@ extern S7407B0* g_7407b0;
 // slot 0xB), set the shared draw globals, pick the colour from table_18 or the
 // caller's palette, then draw via the plain or mirrored shape blitter.
 MATCH_FUNC(0x525B00)
-void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char a7)
+void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char a7)
 {
 #ifndef MATCHED_NATIVE
     char* name = 0;
@@ -395,21 +397,21 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
     if (Frame_525A40(a1, a2, &frame)) {
         if (field_2a < 0) {
             if (pal)
-                sub_619860(pal->color_c);
+                sub_619860(pal->f_0C);
             entry_1c->Draw_51F1A0(area, x, y, frame, 0);
         } else {
             if (table_18[field_2a])
-                sub_619860(table_18[field_2a]->color_c);
+                sub_619860(table_18[field_2a]->f_0C);
             entry_1c->Draw_51F1A0(area, x, y, frame, 0);
         }
     } else {
         if (field_2a < 0) {
             if (pal)
-                sub_619860(pal->color_c);
+                sub_619860(pal->f_0C);
             entry_1c->Draw_51EFF0(area, x, y, frame, 0);
         } else {
             if (table_18[field_2a])
-                sub_619860(table_18[field_2a]->color_c);
+                sub_619860(table_18[field_2a]->f_0C);
             entry_1c->Draw_51EFF0(area, x, y, frame, 0);
         }
     }
@@ -436,7 +438,7 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, T525Pal* pal, T
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 13 (baseline), no drop.
 // Tried truthy pointer guard data_38 without != 0 (13), ternary frame reset frame >= count_60 ? 0 : frame (74).
 WIP_FUNC(0x525D20)
-int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, T525Pal* pal, TDrawArea* area, unsigned char a9)
+int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, C_vt61E15C* pal, TDrawArea* area, unsigned char a9)
 {
     if (frame >= count_60)
         frame = 0;
@@ -465,7 +467,7 @@ int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int
 // 0x525E50 — draw only the type-0x14 parts (children with +0x29 == 20, or
 // this record). The delta-list path returns the loop count (one shared i).
 MATCH_FUNC(0x525E50)
-char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area)
+char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area)
 {
     int i;
     if (frame >= count_60)
@@ -493,7 +495,7 @@ char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, T525Pal* pal
 // an explicit off+=16 induction variable: no change (or worse).
 // W7-6: SymPad scan 0..63: no change (SIB order is not the symbol counter).
 MATCH_FUNC(0x525F50)
-char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, T525Pal* pal, TDrawArea* area, unsigned char skip)
+char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char skip)
 {
     int i;
     void** pp = &data_38;

@@ -115,8 +115,8 @@ C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd
         *link = n;
         link = &n->next_30;
         if (o24 >= 0) {
-            for (int j = 0; j < owner_C->world->num_players; j++) {
-                n->obj_24 = owner_C->world->players[j]->objects->Find_49AA90(o24);
+            for (int j = 0; j < owner_C->world->player_count_48; j++) {
+                n->obj_24 = ((ScorePlayer5C30C0**)owner_C->world->players_4c)[j]->objects->Find_49AA90(o24);
                 if (n->obj_24)
                     break;
             }
@@ -129,7 +129,7 @@ C_cluster_5C30C0* C_cluster_5C30C0::Load_5CFFB0(ScorePlayer5C30C0* owner, int fd
             if (remap)
                 pid = remap[pid];
             if (pid >= 0) {
-                n->player = owner_C->world->players[pid];
+                n->player = ((ScorePlayer5C30C0**)owner_C->world->players_4c)[pid];
                 if (n->player && !n->obj_28 && o28 >= 0)
                     n->obj_28 = n->player->objects->Find_49AA90(o28);
             } else
@@ -461,9 +461,9 @@ void C_cluster_5C30C0::Count_5D09A0(ScoreNode5C30C0* n)
             cnt++;
     }
     if (n->allied_2d && me->allied_victory) {
-        ScoreWorld5C30C0* w = me->world;
-        ScorePlayer5C30C0** pl = w->players;
-        int np = w->num_players;
+        C_vt62D238* w = me->world;
+        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)w->players_4c);
+        int np = w->player_count_48;
         for (int i = 1; i < np; i++) {
             if (me->diplomacy[i] == 0) {
                 ScorePlayer5C30C0* p = pl[i];
@@ -503,9 +503,9 @@ void C_cluster_5C30C0::CountArea_5D0AC0(ScoreNode5C30C0* n)
             cnt++;
     }
     if (n->allied_2d && me->allied_victory) {
-        ScoreWorld5C30C0* w = me->world;
-        ScorePlayer5C30C0** pl = w->players;
-        int np = w->num_players;
+        C_vt62D238* w = me->world;
+        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)w->players_4c);
+        int np = w->player_count_48;
         for (int i = 1; i < np; i++) {
             if (me->diplomacy[i] == 0) {
                 ScorePlayer5C30C0* p = pl[i];
@@ -565,8 +565,8 @@ void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
                 n->amount_20++;
         }
     } else {
-        ScorePlayer5C30C0** pl = owner_C->world->players;
-        for (int i = 0; i < owner_C->world->num_players; i++) {
+        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
+        for (int i = 0; i < owner_C->world->player_count_48; i++) {
             if (owner_C->diplomacy[i]) {
                 l = pl[i]->objects;
                 objs = l->objs;
@@ -605,9 +605,9 @@ void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
         return;
     }
     ScorePlayer5C30C0* me = owner_C;
-    ScoreWorld5C30C0* w = me->world;
-    ScorePlayer5C30C0** pl = w->players;
-    int np = w->num_players;
+    C_vt62D238* w = me->world;
+    ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)w->players_4c);
+    int np = w->player_count_48;
     for (int i = 0; i < np; i++) {
         if (me->diplomacy[i] != 0 && i != me->id) {
             l = pl[i]->objects;
@@ -697,8 +697,8 @@ void C_cluster_5C30C0::Attr_5D0FD0(ScoreNode5C30C0* n)
         return;
     float v = me->attributes[n->amount_1c];
     if (n->allied_2d && me->allied_victory) {
-        ScorePlayer5C30C0** pl = me->world->players;
-        for (int i = me->world->num_players - 1; i >= 0; i--) {
+        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)me->world->players_4c);
+        for (int i = me->world->player_count_48 - 1; i >= 0; i--) {
             if (me->diplomacy[i] == 0 && pl[i]->diplomacy[me->id] == 0
                 && i != me->id && pl[i]->allied_victory)
                 v += pl[i]->attributes[n->amount_1c];
@@ -720,8 +720,8 @@ void C_cluster_5C30C0::Explored_5D1080(ScoreNode5C30C0* n)
     if (owner_C == 0)
         return;
     if (n->allied_2d && owner_C->allied_victory) {
-        ScorePlayer5C30C0** pl = owner_C->world->players;
-        for (int i = owner_C->world->num_players - 1; i >= 0; i--) {
+        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
+        for (int i = owner_C->world->player_count_48 - 1; i >= 0; i--) {
             if ((owner_C->diplomacy[i] == 0 && pl[i]->diplomacy[owner_C->id] == 0
                  && pl[i]->allied_victory)
                 || i == owner_C->id) {
@@ -746,8 +746,8 @@ void C_cluster_5C30C0::Score_5D1170(ScoreNode5C30C0* n)
     int total = total_1C;
     int cnt = 1;
     if (n->allied_2d && owner_C->allied_victory) {
-        ScorePlayer5C30C0** pl = owner_C->world->players;
-        for (int i = owner_C->world->num_players - 1; i >= 0; i--) {
+        ScorePlayer5C30C0** pl = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
+        for (int i = owner_C->world->player_count_48 - 1; i >= 0; i--) {
             if (owner_C->diplomacy[i] == 0 && pl[i]->diplomacy[owner_C->id] == 0
                 && i != owner_C->id && pl[i]->allied_victory) {
                 total += pl[i]->score->Get_4A2060();
@@ -1226,12 +1226,12 @@ void C_cluster_5C30C0::UpdateCat1_5D1AC0(ScoreItem5C30C0* it)
         int off = it->attr * 4;
         int v = (int)*(float*)((char*)o->attributes + off);
         int pts = it->points;
-        ScorePlayer5C30C0** players = o->world->players;
+        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)o->world->players_4c);
         it->best = (float)v;
         int thr = it->divisor;
         if (v < thr)
             return;
-        for (int i = 0; i < owner_C->world->num_players; i++) {
+        for (int i = 0; i < owner_C->world->player_count_48; i++) {
             if (i != owner_C->id && (float)thr <= *(float*)((char*)players[i]->attributes + off)) {
                 it->disabled = 1;
                 return;
@@ -1268,11 +1268,11 @@ void C_cluster_5C30C0::UpdateCat2_5D1B90(ScoreItem5C30C0* it)
         float f = (float)v;
         int s = it->points;
         it->best = f;
-        ScorePlayer5C30C0** players = owner_C->world->players;
+        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
         if (v < it->divisor)
             s = 0;
         else {
-            int n = owner_C->world->num_players;
+            int n = owner_C->world->player_count_48;
             for (int i = 1; i < n; i++) {
                 if (i != owner_C->id) {
                     float* q = (float*)((char*)players[i]->attributes + off);
@@ -1306,11 +1306,11 @@ void C_cluster_5C30C0::UpdateCat3_5D1C80(ScoreItem5C30C0* it)
         float f = (float)v;
         int s = it->points;
         it->best = f;
-        ScorePlayer5C30C0** players = owner_C->world->players;
+        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
         if (v < it->divisor)
             s = 0;
         else {
-            int n = owner_C->world->num_players;
+            int n = owner_C->world->player_count_48;
             for (int i = 1; i < n; i++) {
                 if (i != owner_C->id) {
                     float* q = (float*)((char*)players[i]->attributes + off);
@@ -1348,8 +1348,8 @@ void C_cluster_5C30C0::UpdateMost_5D1D70(ScoreItem5C30C0* it)
         float f = (float)v;
         if (f > it->best)
             it->best = f;
-        ScorePlayer5C30C0** players = owner_C->world->players;
-        for (int i = 1; i < owner_C->world->num_players; i++) {
+        ScorePlayer5C30C0** players = ((ScorePlayer5C30C0**)owner_C->world->players_4c);
+        for (int i = 1; i < owner_C->world->player_count_48; i++) {
             if (i != owner_C->id) {
                 float* q = &players[i]->attributes[a];
                 if ((float)it->divisor <= *q)

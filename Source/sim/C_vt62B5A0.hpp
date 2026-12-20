@@ -205,43 +205,7 @@ public:
     void Send127_58E9D0(TB5Obj* o, char c);
     void Send128_58EA20(TB5Obj* o);
 };
-class TB5World {
-public:
-    char pad_00[0x10];
-    unsigned int time_10;         // +0x10 game time (ms)
-    char pad_14[0x29 - 0x14];
-    unsigned char b_29;           // +0x29
-    char pad_2a[0x34 - 0x2a];
-    TB5Map* map_34;               // +0x34
-    char pad_38[4];
-    int f_3c;                     // +0x3C
-    char pad_40[4];
-    int f_44;                     // +0x44
-    short count_48;               // +0x48
-    char pad_4a[2];
-    TB5Player** players_4c;       // +0x4C
-    char pad_50[0x68 - 0x50];
-    TB5World68* f_68;             // +0x68
-    TB5Scen* scen_6c;             // +0x6C
-    char pad_70[0x94 - 0x70];
-    short curPlayer_94;           // +0x94 local player index
-    char pad_96[0xa8 - 0x96];
-    float step_a8;                // +0xA8 seconds per tick
-    char pad_ac[0x11c - 0xac];
-    int player_11c;               // +0x11C current player index
-    char pad_120[0x1f4 - 0x120];
-    C_cluster_58F260* techs_1f4;  // +0x1F4 tech source records (0x59E740)
-    char pad_1f8[0x216 - 0x1f8];
-    unsigned char b_216;          // +0x216 controlled computer player (0x5A0640)
-    void NextPlayer_5EA1F0(int id);
-    void ClearFootprint_5C9E10(short player, int a1, int a2, int a3, int a4);
-    void UpdateAllies_5EA9D0();
-    TB5Obj* Get_5EA420(int id);
-    class TB5FormGroup* Find_5EB0F0(int id);
-    void GetRate_5CE1C0(unsigned char kind, float* out);
-    void RateUp_5CE280(unsigned char kind);
-    void RateDown_5CE3F0(unsigned char kind);
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: TB5World, T627094Proto
 // The +0x44-byte tech-record write view used by the output-table setters is
 // C_cluster_58F260_Rec (Source/sim/C_cluster_58F260.hpp); no duplicate view.
 class TB5Tech {                   // tech tree (+0x102C)
@@ -570,12 +534,12 @@ public:
     double Sum_5A5AD0(int a2);    // negated type-4 costs of master a2
     int DiploMessage_5A4840(short player, unsigned char seq, char a, unsigned char b, unsigned char c,
                  unsigned char d, char e, short f, char* text);
-    TB5Obj* Base_4AD4F0(int a1, int a2, int a3, int a4, int a5);
+    TB5Obj* Base_4AD4F0(int a1, float a2, float a3, float a4, int a5);
 
     void GetCost_59E300(short id, int* name, short* k0, short* a0, short* k1, short* a1,
                         short* k2, short* a2, float mult);
     TB5Obj* NextOfType_59E570(short type, TB5Obj* after);
-    TB5Obj* Make_59E600(int a1, int a2, int a3, int a4, int a5);
+    TB5Obj* Make_59E600(int a1, float a2, float a3, float a4, int a5);
     void Tech_59FAD0(int a1, char flag);
     void Res_59FCF0();
     int GetSN_5A0EB0(int a);

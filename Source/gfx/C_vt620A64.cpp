@@ -4438,7 +4438,7 @@ int C_vt620A64::M_488930(int a, int b)
                 }
 
                 np->ComputeLength_4A70C0();
-                np->field_1c = ((T627094Proto*)player->world_8c)->field_10;
+                np->field_1c = player->world_8c->world_time_10;
                 if (res != 3 && res != 4 && np->length_18 > 1e-7f) {
                     ok = 1;
                     goto check;
@@ -4477,7 +4477,7 @@ int C_vt620A64::M_488930(int a, int b)
                                           (int)path->At_4A6EE0(ORD->field_18).x,
                                           (int)path->At_4A6EE0(ORD->field_18).z, nearest_B8,
                                           ORD->range_20, ORD->target_24, 0, -1, -1, np, 0);
-                np->field_1c = ((T627094Proto*)player->world_8c)->field_10;
+                np->field_1c = player->world_8c->world_time_10;
                 np->ComputeLength_4A70C0();
                 if (np->length_18 < 1e-7f)
                     ok = 0;

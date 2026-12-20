@@ -507,14 +507,14 @@ public:
 MATCH_FUNC(0x403250)
 char C_vt61C71C::Update_403250()
 {
-    if ((targetId_18 != -1 && !((C_cluster_5EA420*)((Un403250*)actor_08)->owner_0c->world_8c)->Get_5EA420(targetId_18)) ||
+    if ((targetId_18 != -1 && !((Un403250*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18)) ||
         (target_10 && ((Tg403250*)target_10)->field_48 >= 3) ||
         (target_10 && !((Un403250*)actor_08)->owner_0c->IsSelf_4AAEE0(((Tg403250*)target_10)->owner_0c->player_id) &&
          ((Tg403250*)target_10)->owner_0c->player_id != 0)) {
         SetTarget_402960(0);
         SetState_4015F0(0xb);
     }
-    if (target2Id_1C != -1 && !((C_cluster_5EA420*)((Un403250*)actor_08)->owner_0c->world_8c)->Get_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((Un403250*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((Tg403250*)target_10)->field_24 &&
         ((Tg403250*)target_10)->master_08->garrison_capacity_30 <= ((Tg403250*)target_10)->field_24->count_4) {
@@ -565,7 +565,7 @@ char C_vt61C71C::Update_403250()
         }
         break;
     case 2:
-        timer_2C -= ((C_cluster_5EA420*)((Un403250*)actor_08)->owner_0c->world_8c)->dt_a8;
+        timer_2C -= ((Un403250*)actor_08)->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C > 0.0f)
             break;
         SetState_4015F0(4);
@@ -1909,7 +1909,7 @@ void C_vt61D2C0::SetTarget2_409B50(C_vt627094* t)
 {
     if (this->target2_14 != 0 && this->target2_14 != t)
     {
-        C_vt61CE24* u = ((W61C524*)this->actor_08->owner_0c->world_8c)->Get_5EA420(this->target2Id_1C);
+        C_vt61CE24* u = this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->target2Id_1C);
         if (u != 0)
             u->Dec_41A410(this->actor_08);
     }
@@ -2038,7 +2038,7 @@ MATCH_FUNC(0x409E20)
 C_vt627094* C_vt61D2C0::Target_409E20()
 {
     if (this->targetId_18 >= 0)
-        return ((W61C524*)this->actor_08->owner_0c->world_8c)->Get_5EA420(this->targetId_18);
+        return this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->targetId_18);
     return 0;
 }
 
@@ -2047,7 +2047,7 @@ MATCH_FUNC(0x409E40)
 C_vt627094* C_vt61D2C0::Target2_409E40()
 {
     if (this->target2Id_1C >= 0)
-        return ((W61C524*)this->actor_08->owner_0c->world_8c)->Get_5EA420(this->target2Id_1C);
+        return this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->target2Id_1C);
     return 0;
 }
 

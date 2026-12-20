@@ -27,7 +27,7 @@ void C_vt61D890::F_416D50(int id, float x, float y, float z)
     tx_3c = x;
     ty_40 = y;
     tz_44 = z;
-    O416D50* o = ((W416D50*)((U416D50*)unit_04)->owner_0c->world_8c)->Get_5EA420(id);
+    O416D50* o = ((O416D50*)((U416D50*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
     if (o != 0)
         targetType_38 = o->master_08->field_16;
 }
@@ -222,7 +222,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1fc: {
-        S62AObj* o = ((S62AUnit*)field_04)->owner_0c->world_8c->Get_5EA420(field_34);
+        S62AObj* o = ((S62AObj*)((S62AUnit*)field_04)->owner_0c->world_8c->GetObject_5EA420(field_34));
         if (o != 0) {
             int x = (int)o->x_38;
             if (((S62AUnit*)field_04)->owner_0c->map_88->Get_5DDB50(x, (int)o->y_3c) == 0xf)
@@ -288,7 +288,7 @@ int C_vt62A628::M_588830(int)
     if (r == -1) {
         return 5;
     }
-    O416D50* o = ((W416D50*)((VtU588830*)field_04)->owner_0c->world_8c)->Get_5EA420(r);
+    O416D50* o = ((O416D50*)((VtU588830*)field_04)->owner_0c->world_8c->GetObject_5EA420(r));
     if (o != 0 && ((VtU588830*)field_04)->owner_0c != o->field_0c) {
         ((VtU588830*)field_04)->uvslot_4C(o->field_0c);
         return 6;

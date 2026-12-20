@@ -182,7 +182,7 @@ public:
     class TWorldPath* AddPath_5EACE0();          // 0x5EACE0
     int RemovePath_5EAD90(class TWorldPath* p);  // 0x5EAD90
     void ClearPaths_5EADE0();                    // 0x5EADE0
-    char PushList_5EA770(int which, int v);      // 0x5EA770
+    char PushList_5EA770(unsigned char which, int v);      // 0x5EA770
     class TWorldPath* FindPath_5EACB0(int id);   // 0x5EACB0
     void SaveEffects_5EAE40(int fd);             // 0x5EAE40
     void LoadEffects_5EAEA0(int fd);             // 0x5EAEA0
@@ -237,7 +237,7 @@ public:
     class T5E5CF0Obj74* obj_74;               // +0x74 (0x5E4660: 0x487300)
     short color_count_78;                     // +0x78
     short pad_07a;
-    class TWorldColor** colors_7c;            // +0x7C
+    class C_vt61E15C** colors_7c;             // +0x7C colour tables (game/C_vt61E15C.hpp)
     int next_id_80;                             // +0x80 next free id >= 0 (0x5EA470; 0x5E3090)
     int next_neg_id_84;                             // +0x84 next negative id, counts down (0x5EA4D0; 0x5E4660: -2)
     int fixed_id_88;                          // +0x88 id handed out while +0x8C is set

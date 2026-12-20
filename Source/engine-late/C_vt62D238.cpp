@@ -669,6 +669,7 @@ extern int g_669558;
 class TWorldColor;
 #include "sim/C_cluster_525610.hpp"   // the sprite record (0x78)
 #include "ui/C_cluster_51FB60.hpp"   // the sound record (0x10)
+#include "game/C_vt61E15C.hpp"   // the colour table (0x38)
 // Constructor views of the world's sound and sprite records (operator new + the C++ ctors these MATCH
 // bodies call); the records themselves are C_cluster_51FB60 (sound, 0x10) and C_cluster_525610 (sprite, 0x78).
 class TWorldSoundNew {
@@ -679,11 +680,12 @@ public:
 };
 class TWorldSpriteNew {
 public:
-    TWorldSpriteNew(int fd, C_cluster_51FB60** sounds, TWorldColor** colors); // 0x525080
+    TWorldSpriteNew(int fd, C_cluster_51FB60** sounds, C_vt61E15C** colors); // 0x525080
     TWorldSpriteNew(short id);                   // 0x525010
     TWorldSpriteNew(void* f, short id, C_cluster_51FB60** sounds); // 0x525300
     char pad_00[0x78];                        // sizeof == 0x78
 };
+// ctor-only view of the colour table C_vt61E15C (its ctors are Init_ methods there)
 class TWorldColor {
 public:
     TWorldColor(int fd);                      // 0x423260
@@ -792,11 +794,11 @@ char C_vt62D238::LoadColorsText_5E3470(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &color_count_78, &n) != -1) {
-            colors_7c = (TWorldColor**)calloc_5F8FF0(color_count_78, 4);
+            colors_7c = (C_vt61E15C**)calloc_5F8FF0(color_count_78, 4);
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    colors_7c[id] = new TWorldColor(f, id);
+                    colors_7c[id] = (C_vt61E15C*)new TWorldColor(f, id);
             }
         } else {
             color_count_78 = 0;
@@ -1065,9 +1067,9 @@ void C_vt62D238::LoadColors_5E3FD0(int fd)
     rge_read_4BE980(fd, &color_count_78, 2);
     if (color_count_78 > 0)
     {
-        colors_7c = (TWorldColor**)calloc_5F8FF0(color_count_78, 4);
+        colors_7c = (C_vt61E15C**)calloc_5F8FF0(color_count_78, 4);
         for (int i = 0; i < color_count_78; i++)
-            colors_7c[i] = new TWorldColor(fd);
+            colors_7c[i] = (C_vt61E15C*)new TWorldColor(fd);
     }
 }
 
@@ -4362,9 +4364,9 @@ int C_vt62D238::MapNotify_5EA740()
 // 0x5EA770 — push a value onto list 10/20/30/40/50/60/25 (+0xF8..+0x110);
 // 0 for any other list id.
 MATCH_FUNC(0x5EA770)
-char C_vt62D238::PushList_5EA770(int which, int v)
+char C_vt62D238::PushList_5EA770(unsigned char which, int v)
 {
-    switch ((unsigned char)which)
+    switch (which)
     {
     case 10: lists_f8[0]->Add_499D90(v); return 1;
     case 20: lists_f8[1]->Add_499D90(v); return 1;

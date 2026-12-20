@@ -13,7 +13,7 @@ struct TObPoint;   // ui/C_cluster_49B030.cpp
 struct TObPoolNode;
 struct TObRect;   // ui/C_cluster_49B030.cpp
 struct TObUnit;   // ui/C_cluster_49B030.cpp
-struct TObWorld;   // ui/C_cluster_49B030.cpp
+class C_vt62D238;   // ui/C_cluster_49B030.cpp
 
 static inline int ObMin(int a, int b) { return a < b ? a : b; }
 struct TObRect {                          // integer tile rect (inclusive)
@@ -31,7 +31,7 @@ class C_cluster_49B030 {
 public:
     unsigned char inited_0;               // +0x00
     char pad_01[3];
-    TObWorld* world_4;                    // +0x04
+    C_vt62D238* world_4;                    // +0x04
     int width_8;                          // +0x08
     int height_C;                         // +0x0C
     float fwidth_10;                      // +0x10
@@ -76,7 +76,7 @@ public:
     C_cluster_49B030* Ctor_49AFB0();
     void Dtor_49B030();
     void Reset_49B060();
-    char Init_49B1D0(TObWorld* w);
+    char Init_49B1D0(C_vt62D238* w);
     char Free_49B4D0();
     char Terrain_49B5E0();
     char Add_49B660(TObUnit* u);
