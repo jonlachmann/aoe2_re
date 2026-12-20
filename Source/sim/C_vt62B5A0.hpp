@@ -584,4 +584,9 @@ public:
     void LoadObjs_59DB40(int fd);
     void LoadMaster_59DF30(int fd, short i, char kind, int a, int b);
     TB5Obj* Create_59CD30(float x, float y, float z, short id, unsigned char state, float hp);
+    void SetStance_5A47A0(short p, char v);   // moved from C_vt622368 (rename.py)
+    char Can_59F980(int id, float f, int b);   // moved from C_vt622368 (rename.py)
+    char Can_59FA60(int id, int a, int b, int c);   // moved from C_vt622368 (rename.py)
+    int ViewX_5A5B10();   // moved from C_vt622368 (rename.py)
+    int ViewY_5A5B50();   // moved from C_vt622368 (rename.py)
 };

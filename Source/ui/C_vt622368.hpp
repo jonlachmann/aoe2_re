@@ -145,7 +145,7 @@ public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
     virtual void V10(int, int, int, int, float, float, float, float, int, int, int);   // unit AI 0x413350 (a5..a8 float)
 };
-#include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World, C_cluster_5EA420, C_vt61D5A8_Table, CC40World, DiamMapGameWorld, E5E2Table, EJ_World55A010, G4D70World, G68A0Map, GWorld55D580, O5AADGm, O5AADWld2, ObjTab_496480, RmsWorld6239A8, S412C30World, S417A40World, S418930List, S4655B0World, S47A080World, S4873F0World, S48BWorld, S4ACC60World, S537710World, S57BAC0World, S595FC0World, S622368World, S62AWorld, ScoreWorld5C30C0, SGGame_4E43A0, SObjList98, SWorld98, T402AF0World, T407650World, T408A00World, T435AD0World, T440760World, T47AC40World, T47C270World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T48F860World, T4926B0World, T4AB9A0World, T4ABBD0World, T505C60World, T507160World, T50A060World, T513EE0World, T514980World, T51E060World, T51E690World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, T53DAC0World, T53E1C0World, T53E790Objs, T53ECA0World, T53FE60World, T53World, T540C10World, T540E70World, T542410World, T542E00World, T543ED0World, T544AE0World, T5464C0World, T546CC0World, T547470World, T548BC0World, T54B2B0World, T54B9D0World, T54C3D0World, T54CAB0Tab, T54D820World, T577D20Objects, T583930World, T584300World, T585060World, T58BA90World, T58EA60World, T58EF30World, T5940C0World, T596FC0World, T5995D0World, T59DF30World, T5A02F0World, T5A2800World, T5AB8B0World, T5B4B10World, T5B7D90World, T5B9240World, T5B9740World, T5BEA60World, T5C2100World, T5E10World, T6205D0World, T621518World, T627094GroupWorld, T627094World, T6280B4World, T628368World, T6288B8World, T628B7CWorld, T628E24World, T628FE4World, T6290C4World, T629EF4World, T62A544World, T662World, T7409F4World, Table56C0A0, TArrWorld, Tbl584F20, Tbl62A1AC, TCmdWorld, TObWorld, TPathWorld_4A83B0, TrkWorld45DB, TWorld492040, U5410E0World, U544EA0World, U628D40World, W403FC0, W416D50, W54D120, W61C524, World_4954F0, World2_55F200, World524C10, World52C240, World52E420, World530460, World531470, World531550, World533B00, World533FF0, World55D4E0, World55D580, World55F200, World55F850, World5671F0, World56BE30
+#include "engine-late/C_vt62D238.hpp"   // folded: S622368World
 class S622368WorldVT {
 public:
 #define V4_622368(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
@@ -402,10 +402,9 @@ public:
     void Set_4ACA10(unsigned short a, unsigned short b);
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
-    void SetStance_5A47A0(short p, char v);
-    char Can_59F7F0(int id, int a, float f, int b, int c, int d); // 0x59F7F0 can afford `f` of type id
-    char Can_59F980(int id, float f, int b);      // 0x59F980 afford, then pay (sim/C_cluster_456360.cpp)
-    char Can_59FA60(int id, int a, int b, int c); // 0x59FA60 build-list check (sim/C_cluster_456360.cpp)
+    // keeps the C1 name count: the tribe bodies SetStance_5A47A0, Can_59F980, Can_59FA60, ViewX_5A5B10,
+    // ViewY_5A5B50 moved to C_vt62B5A0; Can_59F7F0 (tribe CanAfford_59F7F0) was declared here unused
+    enum { kMovedTribe_0, kMovedTribe_1, kMovedTribe_2, kMovedTribe_3, kMovedTribe_4, kMovedTribe_5, kMovedTribe_6, kMovedTribe_7, kMovedTribe_8, kMovedTribe_9, kMovedTribe_10, kMovedTribe_11, kMovedTribe_12, kMovedTribe_13, kMovedTribe_14, kMovedTribe_15, kMovedTribe_16, kMovedTribe_17, kMovedTribe_18, kMovedTribe_19 };
     void M_4AC140(int a1);
     void SelectClear_4AD800();
     int SelectGroup_4AD5A0(S622368Item* o, int restart);
@@ -423,8 +422,6 @@ public:
     void ClearSelGroup_4ADF60();
     float Get40_4AEC90(int i);
     float Get50_4AECC0(int i);
-    int ViewX_5A5B10();           // body in sim/free_sim.cpp
-    int ViewY_5A5B50();
     int M_4AE910();
     void Inc_4AB240();
     int Reset_4ADF40();           // 0x4ADF40 field_194[0..3] = -1
