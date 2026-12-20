@@ -39,7 +39,7 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         state_f8 = state;
         memset(text_fc, 0, sizeof(text_fc));
         Hook_5FCB40(text_fc, text, 0x1ff);
-        ((C_vt621F6C*)this)->field_e4++;
+        this->field_e4++;
         hasText_2fc = 1;
         timerStart_300 = timeGetTime();
         if (a8 > 0)
@@ -49,10 +49,10 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         shadow_315 = shadow;
         if (drawArea_334)
             RenderToImageBuffer_4B7850();
-        ((C_vt621F6C*)this)->SetActive_14(1);
-        ((C_vt621F6C*)this)->SetRedraw_20(1);
-        if (((C_vt621F6C*)this)->parent_40)
-            ((C_vt621F6C*)this)->parent_40->SetRedraw_20(1);
+        this->SetActive_14(1);
+        this->SetRedraw_20(1);
+        if (this->parent_40)
+            this->parent_40->SetRedraw_20(1);
         if (a10 > -1)
             g_6645c4->PlaySound_4222C0(a10, 0, 0);
         if (!a9)
@@ -130,17 +130,17 @@ void C_cluster_4B7720::ShowMessage_4B6F80(int state, char* text, int color, int 
     memset(text_fc, 0, sizeof(text_fc));
     Hook_5FCB40(text_fc, text, 0x1ff);
     hasText_2fc = 1;
-    ((C_vt621F6C*)this)->field_e4++;
+    this->field_e4++;
     timerStart_300 = timeGetTime();
     playerColors_318 = 0;
     textColor_31c = color;
     shadowColor_320 = shadow;
     if (drawArea_334)
         RenderToImageBuffer_4B7850();
-    ((C_vt621F6C*)this)->SetActive_14(1);
-    ((C_vt621F6C*)this)->SetRedraw_20(1);
-    if (((C_vt621F6C*)this)->parent_40)
-        ((C_vt621F6C*)this)->parent_40->SetRedraw_20(1);
+    this->SetActive_14(1);
+    this->SetRedraw_20(1);
+    if (this->parent_40)
+        this->parent_40->SetRedraw_20(1);
 }
 #pragma function(memset)
 
@@ -154,10 +154,10 @@ void C_cluster_4B7720::Hide_4B70F0()
     {
         hasText_2fc = 0;
         timerStart_300 = 0;
-        ((C_vt621F6C*)this)->SetActive_14(0);
-        ((C_vt621F6C*)this)->SetRedraw_20(1);
-        if (((C_vt621F6C*)this)->parent_40)
-            ((C_vt621F6C*)this)->parent_40->SetRedraw_20(1);
+        this->SetActive_14(0);
+        this->SetRedraw_20(1);
+        if (this->parent_40)
+            this->parent_40->SetRedraw_20(1);
     }
     field_370 = 0;
     if (soundId_384 != -1)
@@ -302,7 +302,7 @@ void C_cluster_4B7720::Draw_4B7170()
 MATCH_FUNC(0x4B7650)
 int C_cluster_4B7720::Tick_4B7650()
 {
-    if (field_6c != 0 && hasText_2fc != 0 && soundId_384 == -1)
+    if (active_6c != 0 && hasText_2fc != 0 && soundId_384 == -1)
     {
         int s = state_f8;
         if (s == 1 || s == 3 || s == 4)

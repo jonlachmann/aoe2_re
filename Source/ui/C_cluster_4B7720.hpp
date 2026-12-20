@@ -21,11 +21,9 @@ struct T4B77B0Msg {
     T4B77B0Msg* next_240;          // +0x240
 };
 
-class C_cluster_4B7720 {
+#include "ui/C_vt621F6C.hpp"   // folded: C_cluster_4B7720_Base
+class C_cluster_4B7720 : public C_vt621F6C {
 public:
-    char pad_000[0x6c];
-    int field_6c;
-    char pad_070[0xf8 - 0x70];
     int state_f8;                  // +0xF8 message state (1..5)
     char text_fc[0x200];           // +0xFC message text
     int hasText_2fc;                 // +0x2FC shown

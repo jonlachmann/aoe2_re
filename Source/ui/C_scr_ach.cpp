@@ -1053,7 +1053,7 @@ void C_scr_ach::ShowPage_4D0D60(int page)
             }
         }
     }
-    ((C_vt621F6C*)this)->SetRedraw_20(2);
+    this->SetRedraw_20(2);
 }
 #pragma function(memset)
 
@@ -1084,7 +1084,7 @@ void C_scr_ach::Draw_4D2900()
     TAchDrawPl* pl;
 
     Draw_4B9B90();
-    ((C_vt621F6C*)this)->slot_10(0);
+    this->slot_10(0);
     n = g_6645c4->world_41C->player_count_48;
     if (ACH_AREA()->Lock_45FD90("scr_ach::draw", 1))
     {
@@ -1185,7 +1185,7 @@ void C_scr_ach::Draw_4D2900()
         }
         ACH_AREA()->Unlock_45FE10("scr_ach::draw");
     }
-    ((C_vt621F6C*)this)->slot_11();
+    this->slot_11();
 }
 
 class T4D2DB0Snd {

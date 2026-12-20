@@ -9,11 +9,10 @@
 
 class T51E7F0Entry;
 
-class C_scr_ach {
+#include "ui/C_vt622060.hpp"   // folded: C_scr_ach_Base
+class C_scr_ach : public C_vt622060 {
 public:
-    char pad_00[0x78];
-    int have_focus_78;                 // +0x78
-    char pad_7c[0x7E4 - 0x7C];
+    char pad_484[0x7E4 - 0x484];
     int end_mode_7e4;                // +0x7E4 scenario-end mode
     int page_7e8;                // +0x7E8 current page (0x4D0D60)
     int exit_kind_7ec;                // +0x7EC exit kind (0x4D2EF0 switch 1..5)

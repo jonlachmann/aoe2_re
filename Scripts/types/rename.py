@@ -3398,6 +3398,36 @@ def op_split_base(ws, a):
         if c.kind == "FieldDecl":
             fi = C.field_info(c) or {}
             nm = fi.get("name")
+            if not nm:
+                # an anonymous union/struct member: the offsets of its own fields decide
+                sib = rec.children[:rec.children.index(c)]
+                ar = [x for x in sib if x.kind == "CXXRecordDecl"]
+                names = []
+                def walkf(r):
+                    for x in r.children:
+                        if x.kind == "FieldDecl":
+                            n2 = (C.field_info(x) or {}).get("name")
+                            if n2:
+                                names.append(n2)
+                        elif x.kind == "CXXRecordDecl":
+                            walkf(x)
+                if ar:
+                    walkf(ar[-1])
+                aoff = {m["name"]: m["off"] for m in lay0[cls]["members"] if m["kind"] == "field" and m.get("name")}
+                os_ = [aoff[n2] for n2 in names if n2 in aoff]
+                if not os_:
+                    raise Fail("%s: anonymous member without layout offsets" % cls)
+                if min(os_) < nbytes <= max(os_):
+                    raise Fail("%s: an anonymous member straddles 0x%X" % (cls, nbytes))
+                k = "base" if max(os_) < nbytes else "derived"
+                e = (c.e[1] - 1) if c.e and C.src_file(c.e, t.root) == hdr else ln
+                for i in range(ln, e + 1):
+                    part[i] = k
+                if ar and ar[-1].b:
+                    for i in range(ar[-1].b[1] - 1, e + 1):
+                        part[i] = k
+                prev_line = e
+                continue
             if nm not in offs:
                 raise Fail("%s::%s has no layout offset" % (cls, nm))
             o = offs[nm]
