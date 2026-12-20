@@ -1799,79 +1799,49 @@ char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
 // bool return, 1u/short store, literal -1, single-exit: no change.
 // WIP: 51 instructions differ (was 55; permute: swapped independent field stores at +0x2F64C/+0x23C30 and +0x15D8/+0x13F8).
 // blk-near 2026-12-18: 9 tries + guided_search baseline no gain (blk 52); store/decl/loop-form/neg-type/float-store/row-order edits no change, dropped.
+// 2026-12-20 (52 -> 44): typed connect_10dc[cur] fields (size/variance/replace/cost), the
+// original's store order (cost first), `cur = count++`. Left: only the constant 1. The
+// `return 1` exits give #1 an own eax preference and the loop's `size = 1` makes it a
+// neighbour of i, so i (nb eax+1) takes edx; with any other size constant (diagnostic:
+// 7) the body matches except that immediate (blk 1). Tried 1u/1L/true/(char)1/!0, int/char/bool
+// return locals, bool return, i reused for the row count: all propagate to the same #1.
 WIP_FUNC(0x4C94B0)
 char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {
-    if (in_brace_28864 == 0)
-    {
-        if (a1->id_68 < 0x3f || a1->id_68 > 0x42)
-        {
+    if (in_brace_28864 == 0) {
+        if (a1->id_68 < 0x3f || a1->id_68 > 0x42) {
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
             return 1;
         }
-        int row = this->connect_count_23c30;
-        this->connect_count_23c30 = row + 1;
-        this->connect_cur_2f64c = row;
-        int i;
-        int neg = -1;
-        for (i = 0; i < 0x28; i++)
-        {
-            *(int*)((char*)this + 0x13f8 +
-                (this->connect_cur_2f64c * 359 + i) * 4) = 1;
-            *(int*)((char*)this + 0x15d8 +
-                (this->connect_cur_2f64c * 359 + i) * 4) = 0x3f800000;
-            *(int*)((char*)this + 0x1498 +
-                (this->connect_cur_2f64c * 359 + i) * 4) = 0;
-            *(int*)((char*)this + 0x1538 +
-                (this->connect_cur_2f64c * 359 + i) * 4) = neg;
+        connect_cur_2f64c = connect_count_23c30++;
+        for (int i = 0; i < 40; i++) {
+            connect_10dc[connect_cur_2f64c].cost_4fc[i] = 1.0f;
+            connect_10dc[connect_cur_2f64c].size_31c[i] = 1;
+            connect_10dc[connect_cur_2f64c].variance_3bc[i] = 0;
+            connect_10dc[connect_cur_2f64c].replace_45c[i] = -1;
         }
-        *(int*)((char*)this + 0x2f650 +
-            this->connect_cur_2f64c * 4) = a1->id_68;
+        connect_kind_2f650[connect_cur_2f64c] = a1->id_68;
         return 1;
     }
-
-    int row = this->connect_cur_2f64c;
-    if (row < 0)
-    {
+    if (connect_cur_2f64c < 0) {
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
         return 1;
     }
-    switch (a1->id_68 - 0x52)
-    {
-    case 0:
-    {
-        int j;
-        for (j = 0; j < 0x28; j++)
-        {
-            *(int*)((char*)this + 0x1538 +
-                (this->connect_cur_2f64c * 359 + j) * 4) =
-                ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68;
-        }
+    switch (a1->id_68 - 0x52) {
+    case 0: {
+        for (int j = 0; j < 40; j++)
+            connect_10dc[connect_cur_2f64c].replace_45c[j] = arg_cmd_2f97c[0]->id_68;
         return 1;
     }
     case 1:
-        *(int*)((char*)this + 0x1538 +
-            (row * 359 +
-             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
-            ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[1]))->id_68;
+        connect_10dc[connect_cur_2f64c].replace_45c[arg_cmd_2f97c[0]->id_68] = arg_cmd_2f97c[1]->id_68;
         return 1;
     case 2:
-        *(float*)((char*)this + 0x15d8 +
-            (row * 359 +
-             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
-            (float)this->arg_int_2f7dc[1];
+        connect_10dc[connect_cur_2f64c].cost_4fc[arg_cmd_2f97c[0]->id_68] = (float)arg_int_2f7dc[1];
         return 1;
     case 3:
-        *(int*)((char*)this + 0x13f8 +
-            (row * 359 +
-             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
-            this->arg_int_2f7dc[1];
-        *(int*)((char*)this + 0x1498 +
-            (this->connect_cur_2f64c * 359 +
-             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
-            this->arg_int_2f7dc[2];
-        break;
-    default:
+        connect_10dc[connect_cur_2f64c].size_31c[arg_cmd_2f97c[0]->id_68] = arg_int_2f7dc[1];
+        connect_10dc[connect_cur_2f64c].variance_3bc[arg_cmd_2f97c[0]->id_68] = arg_int_2f7dc[2];
         break;
     }
     return 1;
