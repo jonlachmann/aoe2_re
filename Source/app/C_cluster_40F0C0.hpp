@@ -114,13 +114,40 @@ public:
     char* Reset_411940();         // 0x411940 clear header + 16 nodes; returns the end pointer
 };
 
+// 16-byte rule set (+0x20 array): +0 enabled, +0xA rule count, +0xC rules.
+struct C_cluster_40E1C0_Set {
+    int used_0;                  // +0x0 (0x40E6E0 tests it)
+    int index_4;                  // +0x4
+    short capacity_8;                // +0x8
+    short count_0a;               // +0xA
+    C_cluster_40F0C0_RuleNodes* rules_0c; // +0xC, 0x190-byte rules
+};
+
+// Result of 0x40E530: rules in the set, rules that fired.
+struct C_cluster_40E1C0_Result {
+    short total;
+    short fired;
+};
+
+// The rule engine (the 0x40E1C0..0x40E830 rule-set runner and the 0x40F0C0..
+// parser are one object; instance [0x7409F0], the expert-system context).
 class C_cluster_40F0C0 {
 public:
-    char pad_00[0x10];
+    char pad_00[0x6];
+    short count_6;                // +0x06
+    char** items_8;               // +0x08
+    char pad_c[0x2];
+    short nops_0e;                // +0x0E operator count
     C_cluster_40F0C0_Op* ops;     // +0x10
     int pad_14;
     C_cluster_40F0C0_Op2* ops2;   // +0x18
-    char pad_1c[0x34 - 0x1c];
+    short nsets_1C;               // +0x1C
+    char pad_1E[0x20 - 0x1E];
+    C_cluster_40E1C0_Set* sets_20; // +0x20, stride 16 bytes
+    int (*idtabs_24)[2];          // +0x24, stride 8 bytes
+    C_cluster_40F0C0_RuleNodes* cur_28; // +0x28 rule being fired
+    C_cluster_40E1C0_Set* cur_2c; // +0x2C set being run
+    int* cur_30;                  // +0x30
     C_cluster_40F0C0_SymTab syms; // +0x34
     char pad_35[0x3c - 0x35];
     C_cluster_40F0C0_SymTab** symtabs; // +0x3c per-context name tables (index ctx_1D8)
@@ -152,7 +179,15 @@ public:
     int Word_40F1B0();
     int String_40DFE0(const char* s);
     int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
-    int Get_40E2A0();             // 0x40E2A0 (body: C_cluster_40E1C0::M_40E2A0, the same object)
+    int Get_40E2A0();             // 0x40E2A0 id of the rule being fired (-1 none)
+    int AddId_40E1C0(int i);      // 0x40E1C0
+    int AddSet_40E2E0(short n);   // 0x40E2E0 claim a free rule set
+    int Reset_40E400(int i);      // 0x40E400
+    int RunSet_40E530(int i, C_cluster_40E1C0_Result* out);
+    int IsSetUsed_40E6E0(int i);
+    int Disable_40E620(int idx);  // 0x40E620
+    int Enable_40E680(int idx);   // 0x40E680
+    char* Item_40E270(int index);
     int Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx);
     int Fire_40E830(C_cluster_40F0C0_RuleNodes* r);
     int AddWord_40EBA0(const char* name, short id);

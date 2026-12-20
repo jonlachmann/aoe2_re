@@ -332,7 +332,7 @@ MATCH_FUNC(0x40ED90)
 int C_cluster_40F0C0::AddCtx_40ED90(short n)
 {
 #ifndef MATCHED_NATIVE
-    int r = ((C_cluster_40E1C0*)this)->AddSet_40E2E0(n);
+    int r = this->AddSet_40E2E0(n);
     if (r != -1)
         symtabs[r] = (C_cluster_40F0C0_SymTab*)new T40ED90Tab(0xd3);
     return r;
@@ -356,7 +356,7 @@ MATCH_FUNC(0x40EE00)
 int C_cluster_40F0C0::ResetCtx_40EE00(int idx)
 {
 #ifndef MATCHED_NATIVE
-    if (!((C_cluster_40E1C0*)this)->Reset_40E400(idx))
+    if (!this->Reset_40E400(idx))
         return 0;
     T40EE00Tab* t = (T40EE00Tab*)symtabs[idx];
     if (t)
@@ -454,7 +454,7 @@ short C_cluster_40F0C0::Intern_40F0C0(const char* name)
     C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, 4);
     if (s)
         return s->id;
-    int id = ((C_cluster_40E1C0*)this)->AddId_40E1C0(ctx_1D8);
+    int id = this->AddId_40E1C0(ctx_1D8);
     if (id != -1) {
         C_cluster_40F0C0_SymVal v;
         v.kind = 4;

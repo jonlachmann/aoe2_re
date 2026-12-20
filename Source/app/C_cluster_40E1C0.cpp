@@ -10,7 +10,7 @@ struct T40E2E0Tbl {
 // 0x40E1C0 — append an id slot to set i's id table (grown by 100 up to 2000,
 // new slots -1); returns the slot index, -1 when i is unused or full.
 MATCH_FUNC(0x40E1C0)
-int C_cluster_40E1C0::AddId_40E1C0(int i)
+int C_cluster_40F0C0::AddId_40E1C0(int i)
 {
     if (!IsSetUsed_40E6E0(i))
         return -1;
@@ -38,7 +38,7 @@ int C_cluster_40E1C0::AddId_40E1C0(int i)
 extern char g_662BE4;
 
 MATCH_FUNC(0x40E270)
-char* C_cluster_40E1C0::Item_40E270(int index)
+char* C_cluster_40F0C0::Item_40E270(int index)
 {
     if (index < 0 || index >= count_6)
         return &g_662BE4;
@@ -49,7 +49,7 @@ char* C_cluster_40E1C0::Item_40E270(int index)
 // [+0x28]->+8, or -1 when the +0x28 pointer is null.
 
 MATCH_FUNC(0x40E2A0)
-int C_cluster_40E1C0::M_40E2A0()
+int C_cluster_40F0C0::Get_40E2A0()
 {
     char* p = ((char *)this->cur_28);
     if (p == 0)
@@ -69,7 +69,7 @@ public:
 };
 #endif
 MATCH_FUNC(0x40E2E0)
-int C_cluster_40E1C0::AddSet_40E2E0(short n)
+int C_cluster_40F0C0::AddSet_40E2E0(short n)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < nsets_1C; i++) {
@@ -96,7 +96,7 @@ int C_cluster_40E1C0::AddSet_40E2E0(short n)
 // 0x40E400 — reset set i: fresh rules (new[] of its +8 count) and a fresh
 // 100-entry -1 id table.
 MATCH_FUNC(0x40E400)
-int C_cluster_40E1C0::Reset_40E400(int i)
+int C_cluster_40F0C0::Reset_40E400(int i)
 {
 #ifndef MATCHED_NATIVE
     if (!IsSetUsed_40E6E0(i))
@@ -123,14 +123,14 @@ int C_cluster_40E1C0::Reset_40E400(int i)
 // {rule count, fired count} through out, then clear the current pointers.
 // The result is a 4-byte struct local (VC6 parks it in i's stack slot).
 MATCH_FUNC(0x40E530)
-int C_cluster_40E1C0::RunSet_40E530(int i, C_cluster_40E1C0_Result* out)
+int C_cluster_40F0C0::RunSet_40E530(int i, C_cluster_40E1C0_Result* out)
 {
     if (!IsSetUsed_40E6E0(i))
         return 0;
     cur_2c = &sets_20[i];
     cur_30 = idtabs_24[i];
     for (int j = 0; j < nops_0e; j++)
-        ops_10[j].Reset_410700();
+        ops[j].Reset_410700();
     C_cluster_40E1C0_Result r;
     r.fired = 0;
     r.total = cur_2c->count_0a;
@@ -138,7 +138,7 @@ int C_cluster_40E1C0::RunSet_40E530(int i, C_cluster_40E1C0_Result* out)
         C_cluster_40F0C0_RuleNodes* rule = &cur_2c->rules_0c[k];
         if (rule->active_4) {
             cur_28 = rule;
-            if (((C_cluster_40F0C0*)this)->Fire_40E830(rule))
+            if (this->Fire_40E830(rule))
                 r.fired++;
         }
     }
@@ -172,7 +172,7 @@ int T40E600::Other_40E600()
 // for each access.
 struct R40E620 { int field_0; int active_4; short field_8; short next_0a; char rest_[0x190 - 0xc]; };
 MATCH_FUNC(0x40E620)
-int C_cluster_40E1C0::Disable_40E620(int idx)
+int C_cluster_40F0C0::Disable_40E620(int idx)
 {
     T40E2E0Tbl* t = (T40E2E0Tbl*)cur_30;
     if (!t || idx < 0 || idx >= t->count)
@@ -188,7 +188,7 @@ int C_cluster_40E1C0::Disable_40E620(int idx)
     return 1;
 }
 MATCH_FUNC(0x40E680)
-int C_cluster_40E1C0::Enable_40E680(int idx)
+int C_cluster_40F0C0::Enable_40E680(int idx)
 {
     T40E2E0Tbl* t = (T40E2E0Tbl*)cur_30;
     if (!t || idx < 0 || idx >= t->count)
@@ -206,7 +206,7 @@ int C_cluster_40E1C0::Enable_40E680(int idx)
 #endif
 
 MATCH_FUNC(0x40E6E0)
-int C_cluster_40E1C0::IsSetUsed_40E6E0(int i)
+int C_cluster_40F0C0::IsSetUsed_40E6E0(int i)
 {
     if (i < 0 || i >= nsets_1C)
         return 0;

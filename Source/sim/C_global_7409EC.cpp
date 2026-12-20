@@ -14,7 +14,8 @@
 extern char* g_7409E4;
 extern char* g_7409EC;
 extern char* g_7409E0;
-extern char* g_7409F0;
+class C_cluster_40F0C0;
+extern C_cluster_40F0C0* g_7409F0;   // the rule engine (app/C_cluster_40F0C0.hpp)
 extern char* g_664524;
 extern char* g_7409E8;
 extern int g_740AF8;
@@ -234,7 +235,7 @@ MATCH_FUNC(0x54E2B0)
 void __cdecl sub_54E2B0(int id)
 {
 #ifndef MATCHED_NATIVE
-    ((T422A80Chat*)g_664524)->Chat_422A80(*(int*)(g_7409EC + 0x98), ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id), -1, 0);
+    ((T422A80Chat*)g_664524)->Chat_422A80(*(int*)(g_7409EC + 0x98), g_7409F0->Item_40E270(id), -1, 0);
 #endif
 }
 
@@ -291,7 +292,7 @@ void __cdecl sub_54E3C0(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_7409F0->Item_40E270(id));
 #endif
 }
 
@@ -331,7 +332,7 @@ void __cdecl sub_54E4B0(int id)
                 to[i] = 'Y';
         }
     }
-    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_7409F0->Item_40E270(id));
 #endif
 }
 
@@ -381,7 +382,7 @@ void __cdecl sub_54E680(int id)
                 to[i] = 'Y';
         }
     }
-    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_7409F0->Item_40E270(id));
 #endif
 }
 
@@ -467,7 +468,7 @@ void __cdecl sub_54EBD0(int id, int kind)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != g_7409F0->Get_40E2A0())
             id = -1;
         else
             id = g_740B00[i].value;
@@ -520,7 +521,7 @@ void __cdecl sub_54DE00(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != g_7409F0->Get_40E2A0())
             return;
         id = g_740B00[i].value;
         if (id == -1)
@@ -558,7 +559,7 @@ void __cdecl sub_54E850(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != g_7409F0->Get_40E2A0())
             return;
         id = g_740B00[i].value;
         if (id == -1)
@@ -572,7 +573,7 @@ void __cdecl sub_54E850(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(v));
+    ((C_cluster_42A6A0*)g_664520)->Send_42A6E0(me, to, g_7409F0->Item_40E270(v));
 #endif
 }
 
@@ -600,7 +601,7 @@ void __cdecl sub_54E9D0(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != g_7409F0->Get_40E2A0())
             return;
         id = g_740B00[i].value;
         if (id == -1)
@@ -723,13 +724,13 @@ void __cdecl sub_54EE00(int id)
 }
 
 // 0x54EF20 — AI rule action: disable the rule chain a (0x40E620 on the rule engine).
-extern char* g_7409F0;
+extern C_cluster_40F0C0* g_7409F0;   // the rule engine
 #include "app/C_cluster_40E1C0.hpp"
 MATCH_FUNC(0x54EF20)
 void __cdecl sub_54EF20(int a)
 {
 #ifndef MATCHED_NATIVE
-    ((C_cluster_40E1C0*)g_7409F0)->Disable_40E620(a);
+    g_7409F0->Disable_40E620(a);
 #endif
 }
 
@@ -757,7 +758,7 @@ MATCH_FUNC(0x54EF70)
 void __cdecl sub_54EF70(int a)
 {
 #ifndef MATCHED_NATIVE
-    ((C_cluster_40E1C0*)g_7409F0)->Enable_40E680(a);
+    g_7409F0->Enable_40E680(a);
 #endif
 }
 
@@ -799,7 +800,7 @@ MATCH_FUNC(0x54F000)
 void __cdecl sub_54F000(int id)
 {
 #ifndef MATCHED_NATIVE
-    sub_4108A0(g_7409DC, "%s", ((C_cluster_40E1C0*)g_7409F0)->Item_40E270(id));
+    sub_4108A0(g_7409DC, "%s", g_7409F0->Item_40E270(id));
 #endif
 }
 
@@ -967,7 +968,7 @@ void __cdecl sub_54F200(int id, int v)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != g_7409F0->Get_40E2A0())
             id = -1;
         else
             id = g_740B00[i].value;
@@ -1103,7 +1104,7 @@ void __cdecl sub_54F4D0(int id, int kind, int amount)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != ((C_cluster_40E1C0*)g_7409F0)->M_40E2A0())
+        if (g_740B00[i].key == -1 || g_740B00[i].key != g_7409F0->Get_40E2A0())
             id = -1;
         else
             id = g_740B00[i].value;
@@ -1148,7 +1149,7 @@ MATCH_FUNC(0x54F640)
 void __cdecl sub_54F640(C_vt62C9CC* w, T40E8D0* parser)
 {
     g_7409F4 = (char*)w;
-    g_7409F0 = (char*)parser;
+    g_7409F0 = (C_cluster_40F0C0*)parser;
     if (!LOG_54F640)
         LOG_54F640 = new T54F640Log;
     LOG_54F640->Open_440D40("AILog", 1);
