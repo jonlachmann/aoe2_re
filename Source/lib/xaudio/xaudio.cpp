@@ -3816,6 +3816,11 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
 // WIP: SIB operand order [edi+esi] vs ours [esi+edi] on the sample stores, and the alloc index loaded into ecx before the qword spill (ours eax after).
 // blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 44 (baseline), no drop.
 // Tried scoped int bits0 local for first sample in case 0/2 (78); guided_search 44 -> 44.
+// 2026-12-20 (44 -> 29): the sample read as `unsigned u` converted in the expression puts the
+// table-index load (ecx) right after the call, before the qword conversion store, like the
+// original. Left: the original keeps the converted value on the x87 stack (fld table; fadd
+// st(1); ... fstp st(0)), ours adds it directly; `float f = u` / function-scope f / f + table:
+// 34-35; plus the [edi+esi] SIB order.
 WIP_FUNC(0x5F8B00)
 void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
 {
@@ -3828,13 +3833,13 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
             sb = s->sb;
             for (i = 0; i < 32; i++, sb++) {
                 if (sb->bits_0[0]) {
-                    float f = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + f) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
+                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
                 } else
                     sb->smp_10[0][j] = 0;
                 if (sb->bits_0[1]) {
-                    float f = sub_5F32C0(b, sb->bits_0[1] + 1);
-                    sb->smp_10[1][j] = (g_631990[sb->bits_0[1]] + f) * g_631950[sb->bits_0[1]] * sb->scf_8[1];
+                    unsigned u = sub_5F32C0(b, sb->bits_0[1] + 1);
+                    sb->smp_10[1][j] = (g_631990[sb->bits_0[1]] + (float)u) * g_631950[sb->bits_0[1]] * sb->scf_8[1];
                 } else
                     sb->smp_10[1][j] = 0;
             }
@@ -3845,21 +3850,21 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
             sb = s->sb;
             for (i = 0; i < s->jsbound_30; i++, sb++) {
                 if (sb->bits_0[0]) {
-                    float f = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + f) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
+                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
                 } else
                     sb->smp_10[0][j] = 0;
                 if (sb->bits_0[1]) {
-                    float f = sub_5F32C0(b, sb->bits_0[1] + 1);
-                    sb->smp_10[1][j] = (g_631990[sb->bits_0[1]] + f) * g_631950[sb->bits_0[1]] * sb->scf_8[1];
+                    unsigned u = sub_5F32C0(b, sb->bits_0[1] + 1);
+                    sb->smp_10[1][j] = (g_631990[sb->bits_0[1]] + (float)u) * g_631950[sb->bits_0[1]] * sb->scf_8[1];
                 } else
                     sb->smp_10[1][j] = 0;
             }
             for (i = s->jsbound_30; i < 32; i++, sb++) {
                 if (sb->bits_0[0]) {
-                    float f = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + f) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
-                    sb->smp_10[1][j] = (g_631990[sb->bits_0[0]] + f) * g_631950[sb->bits_0[0]] * sb->scf_8[1];
+                    unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
+                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    sb->smp_10[1][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[1];
                 } else {
                     sb->smp_10[1][j] = 0;
                     sb->smp_10[0][j] = 0;
@@ -3872,8 +3877,8 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
             sb = s->sb;
             for (i = 0; i < 32; i++, sb++) {
                 if (sb->bits_0[0]) {
-                    float f = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + f) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
+                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
                 } else
                     sb->smp_10[0][j] = 0;
             }
