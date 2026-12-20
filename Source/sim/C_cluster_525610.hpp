@@ -46,7 +46,7 @@ public:
     short field_2e;               // +0x2E
     short field_30, field_32, field_34;  // +0x30..+0x34
     short count_36;               // +0x36 16-byte records at +0x38
-    void* data_38;                // +0x38
+    T525Delta* data_38;           // +0x38 deltas (16 bytes each)
     C_cluster_51FB60* sound_3c;   // +0x3C
     unsigned char field_40;       // +0x40 has +0x44 table
     char pad_41[3];

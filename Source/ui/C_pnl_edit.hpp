@@ -12,7 +12,7 @@ public:
     void* hwnd_f8;               // +0xF8
     short maxLen_fc;               // +0xFC
     char pad_fe[0x100 - 0xfe];
-    int text_100;                // +0x100
+    char* text_100;              // +0x100 text buffer
     int textLen_104;                // +0x104 text length
     int field_108;                // +0x108
     int field_10C;                // +0x10C

@@ -6,6 +6,7 @@
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_cluster_4CED80.hpp"
 class C_pnl_lst;                  // ui/C_pnl_lst.hpp
+class C_pnl_scbr;                 // ui/C_pnl_scbr.hpp
 
 // Load-percentage bar (tpnl_per, vtable 0x62BD70, ctor 0x5AC0F0).
 class T6258Per : public C_vt621F6C {
@@ -63,10 +64,10 @@ public:
     int M_4B29F0();
     int M_4B2AB0(int a);
 
-    void* text_f8;               // +0xF8 text panel node
-    void* button_fc;               // +0xFC drop button table owner
-    void* list_100;              // +0x100 row-owner pointer (list)
-    void* scrollbar_104;              // +0x104 shape owner (scroll bar)
+    C_pnl_txt* text_f8;          // +0xF8 text panel
+    C_pnl_btn* button_fc;        // +0xFC drop button
+    C_pnl_lst* list_100;         // +0x100 the list
+    C_pnl_scbr* scrollbar_104;   // +0x104 its scroll bar
     int drop_state_108;                // +0x108 drop state (1 closed, 2 open)
     short row_base_10c;              // +0x10C
     char pad_10e[0x110 - 0x10e];

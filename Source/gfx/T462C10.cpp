@@ -36,18 +36,18 @@ T462C10* T462C10::Init_462C10(int fd, int a2, int a3)
     campaign_110 = 0;
     for (int i = 0; i < a3; i++) {
         if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
-            campaign_110 = (int)list[i];
-            if (scenario_count_104 != ((C_cluster_422460*)campaign_110)->Count_5AC760()) {
-                if (scenario_count_104 > ((C_cluster_422460*)campaign_110)->Count_5AC760()) {
-                    char* nb = (char*)sub_5F8FF0(((C_cluster_422460*)campaign_110)->Count_5AC760(), 1);
-                    if (scenario_count_104 < ((C_cluster_422460*)campaign_110)->Count_5AC760())
+            campaign_110 = list[i];
+            if (scenario_count_104 != campaign_110->Count_5AC760()) {
+                if (scenario_count_104 > campaign_110->Count_5AC760()) {
+                    char* nb = (char*)sub_5F8FF0(campaign_110->Count_5AC760(), 1);
+                    if (scenario_count_104 < campaign_110->Count_5AC760())
                         memcpy(nb, flags_108, scenario_count_104);
                     else
-                        memcpy(nb, flags_108, ((C_cluster_422460*)campaign_110)->Count_5AC760());
+                        memcpy(nb, flags_108, campaign_110->Count_5AC760());
                     sub_5F90B0(flags_108);
                     flags_108 = nb;
                 }
-                scenario_count_104 = ((C_cluster_422460*)campaign_110)->Count_5AC760();
+                scenario_count_104 = campaign_110->Count_5AC760();
                 if (unlocked_10c >= scenario_count_104)
                     unlocked_10c = scenario_count_104 - 1;
                 if (selected_100 > unlocked_10c)
@@ -73,9 +73,9 @@ T462C10* T462C10::Init_462E00(C_cluster_422460* t)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     if (t != 0) {
-        campaign_110 = (int)t;
+        campaign_110 = t;
         strcpy(name_00, t->Name_4228E0());
-        scenario_count_104 = ((C_cluster_422460*)campaign_110)->Count_5AC760();
+        scenario_count_104 = campaign_110->Count_5AC760();
         if (scenario_count_104 > 0) {
             field_114 = 1;
             selected_100 = 0;
@@ -142,17 +142,17 @@ void T462C10::Rebind_462FD0(int a1, int a2)
     campaign_110 = 0;
     for (int i = 0; i < a2; i++) {
         if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
-            campaign_110 = (int)list[i];
-            if (scenario_count_104 != ((C_cluster_422460*)campaign_110)->Count_5AC760()) {
-                char* nb = (char*)sub_5F8FF0(((C_cluster_422460*)campaign_110)->Count_5AC760(), 1);
-                if (scenario_count_104 < ((C_cluster_422460*)campaign_110)->Count_5AC760())
+            campaign_110 = list[i];
+            if (scenario_count_104 != campaign_110->Count_5AC760()) {
+                char* nb = (char*)sub_5F8FF0(campaign_110->Count_5AC760(), 1);
+                if (scenario_count_104 < campaign_110->Count_5AC760())
                     memcpy(nb, flags_108, scenario_count_104);
                 else
-                    memcpy(nb, flags_108, ((C_cluster_422460*)campaign_110)->Count_5AC760());
+                    memcpy(nb, flags_108, campaign_110->Count_5AC760());
                 sub_5F90B0(flags_108);
                 flags_108 = nb;
             }
-            scenario_count_104 = ((C_cluster_422460*)campaign_110)->Count_5AC760();
+            scenario_count_104 = campaign_110->Count_5AC760();
             if (unlocked_10c >= scenario_count_104)
                 unlocked_10c = scenario_count_104 - 1;
             if (selected_100 > unlocked_10c)
@@ -215,7 +215,7 @@ int T462C10::ScenarioNames_4631D0(int a1, int a2)
         *(int*)a1 = (int)sub_5F8FF0(unlocked_10c + 1, 4);
         for (int i = 0; i <= unlocked_10c; i++)
         {
-            char* p = ((C_cluster_422460*)campaign_110)->EntryName_422960(i);
+            char* p = campaign_110->EntryName_422960(i);
             sub_499C40(&(*(int**)a1)[i], p);
         }
         *(int*)a2 = selected_100;
@@ -271,6 +271,6 @@ int T462C10::OpenSelected_463300()
 {
     int i = selected_100;
     if (i > -1)
-        return ((C_cluster_422460*)campaign_110)->OpenEntry_422860(i);
+        return campaign_110->OpenEntry_422860(i);
     return -1;
 }

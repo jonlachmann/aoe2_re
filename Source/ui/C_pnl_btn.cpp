@@ -759,11 +759,7 @@ int C_pnl_btn::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
     return 0;
 }
 
-struct S520A80 {
-    int IsPlaying_520C40();
-    void Stop_520BA0();
-    void Play_520A80(int a1);
-};
+#include "sim/C_cluster_520720.hpp"   // the +0x154 sound
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
@@ -776,9 +772,9 @@ int C_pnl_btn::LeftDown_4B0430(int a1, int a2, int a3, int a4)
         return 0;
     if (sound_154 != 0)
     {
-        if (((S520A80*)sound_154)->IsPlaying_520C40())
-            ((S520A80*)sound_154)->Stop_520BA0();
-        ((S520A80*)sound_154)->Play_520A80(1);
+        if (((C_cluster_520720*)sound_154)->IsPlaying_520C40())
+            ((C_cluster_520720*)sound_154)->Stop_520BA0();
+        ((C_cluster_520720*)sound_154)->Play_520A80(1);
     }
     CaptureMouse_4A1C70();
     isDown_204 = 1;
@@ -845,9 +841,9 @@ int C_pnl_btn::RightDown_4B0620(int a1, int a2, int a3, int a4)
     {
         if (sound_154 != 0)
         {
-            if (((S520A80*)sound_154)->IsPlaying_520C40())
-                ((S520A80*)sound_154)->Stop_520BA0();
-            ((S520A80*)sound_154)->Play_520A80(1);
+            if (((C_cluster_520720*)sound_154)->IsPlaying_520C40())
+                ((C_cluster_520720*)sound_154)->Stop_520BA0();
+            ((C_cluster_520720*)sound_154)->Play_520A80(1);
         }
         CaptureMouse_4A1C70();
         isDown_204 = 1;
@@ -918,9 +914,9 @@ int C_pnl_btn::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
             parent_40->SetCurrChild_4A1DD0(this);
         if (sound_154 != 0)
         {
-            if (((S520A80*)sound_154)->IsPlaying_520C40())
-                ((S520A80*)sound_154)->Stop_520BA0();
-            ((S520A80*)sound_154)->Play_520A80(1);
+            if (((C_cluster_520720*)sound_154)->IsPlaying_520C40())
+                ((C_cluster_520720*)sound_154)->Stop_520BA0();
+            ((C_cluster_520720*)sound_154)->Play_520A80(1);
         }
         pressKey_2c4 = a1;
         isDown_204 = 1;
@@ -967,9 +963,9 @@ int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
             return 0;
         if (sound_154 != 0)
         {
-            if (((S520A80*)sound_154)->IsPlaying_520C40())
-                ((S520A80*)sound_154)->Stop_520BA0();
-            ((S520A80*)sound_154)->Play_520A80(1);
+            if (((C_cluster_520720*)sound_154)->IsPlaying_520C40())
+                ((C_cluster_520720*)sound_154)->Stop_520BA0();
+            ((C_cluster_520720*)sound_154)->Play_520A80(1);
         }
         pressKey_2c4 = key;
         isDown_204 = 1;

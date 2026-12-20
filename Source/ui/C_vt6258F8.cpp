@@ -1342,7 +1342,7 @@ int C_vt6258F8::LaunchCheck_4F8000(int a)
             if (st == 2 || st == 4) {
                 g_6645c4->SetInt_5BAFD0(i, field_9e0[0]->M_4B2AB0(k));
                 k++;
-                if (k >= ((C_pnl_lst*)field_9e0[0]->list_100)->GetLineCount_4BCE40())
+                if (k >= field_9e0[0]->list_100->GetLineCount_4BCE40())
                     k = 0;
             }
         }

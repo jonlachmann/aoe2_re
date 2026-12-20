@@ -21,7 +21,7 @@ public:
     int buttonType_148;                // +0x148 state
     int drawMode_14c;                // +0x14C display mode
     int field_150;                // +0x150
-    int sound_154;                // +0x154
+    int sound_154;                // +0x154 click sound (C_cluster_520720)
     T51E7F0Entry* shapes_158[9];   // +0x158 per-state shapes
     short shapeFrames_17c[9];           // +0x17C per-state shape frame
     char pad_18e[0x190 - 0x18e];

@@ -1188,12 +1188,7 @@ void C_scr_ach::Draw_4D2900()
     this->slot_11();
 }
 
-class T4D2DB0Snd {
-public:
-    void Play_520A80(int a1);
-    void Stop_520BA0();
-    int IsPlaying_520C40();
-};
+#include "sim/C_cluster_520720.hpp"   // the +0xC7C sound
 
 // 0x4D2DB0 — slot +0x48 input dispatcher: on a click, find the page tab under
 // the pointer, open that page (0x4D0D60) and play the click sound.
@@ -1215,9 +1210,9 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
             ShowPage_4D0D60(1);
         if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
-                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
+            if (sound_C7C->IsPlaying_520C40())
+                sound_C7C->Stop_520BA0();
+            sound_C7C->Play_520A80(1);
         }
         }
         else if (tabs_ab0[1]->Contains_CC(a2, a3))
@@ -1225,9 +1220,9 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
             ShowPage_4D0D60(2);
         if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
-                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
+            if (sound_C7C->IsPlaying_520C40())
+                sound_C7C->Stop_520BA0();
+            sound_C7C->Play_520A80(1);
         }
         }
         else if (tabs_ab0[2]->Contains_CC(a2, a3))
@@ -1235,9 +1230,9 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
             ShowPage_4D0D60(3);
         if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
-                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
+            if (sound_C7C->IsPlaying_520C40())
+                sound_C7C->Stop_520BA0();
+            sound_C7C->Play_520A80(1);
         }
         }
         else if (tabs_ab0[3]->Contains_CC(a2, a3))
@@ -1245,9 +1240,9 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
             ShowPage_4D0D60(4);
         if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
-                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
+            if (sound_C7C->IsPlaying_520C40())
+                sound_C7C->Stop_520BA0();
+            sound_C7C->Play_520A80(1);
         }
         }
         else if (tabs_ab0[4]->Contains_CC(a2, a3))
@@ -1255,9 +1250,9 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
             ShowPage_4D0D60(5);
         if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
-                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
+            if (sound_C7C->IsPlaying_520C40())
+                sound_C7C->Stop_520BA0();
+            sound_C7C->Play_520A80(1);
         }
         }
         else if (tabs_ab0[5]->Contains_CC(a2, a3))
@@ -1265,9 +1260,9 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
             ShowPage_4D0D60(6);
         if (sound_C7C)
         {
-            if (((T4D2DB0Snd*)sound_C7C)->IsPlaying_520C40())
-                ((T4D2DB0Snd*)sound_C7C)->Stop_520BA0();
-            ((T4D2DB0Snd*)sound_C7C)->Play_520A80(1);
+            if (sound_C7C->IsPlaying_520C40())
+                sound_C7C->Stop_520BA0();
+            sound_C7C->Play_520A80(1);
         }
         }
     }
@@ -1706,6 +1701,6 @@ MATCH_FUNC(0x4D3C30)
 int C_scr_ach::M_4D3C30()
 {
     if (sound_id_c80 != -1)
-        sound_C7C = g_6645c4->Sound_41F6E0(sound_id_c80);
+        sound_C7C = (C_cluster_520720*)g_6645c4->Sound_41F6E0(sound_id_c80);
     return Sub_4A22A0();
 }

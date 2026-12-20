@@ -480,10 +480,10 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     ((S4A1E50*)*pc)->M_4A1E50(1, 1);
     ((C_pnl_txt*)(*pc)->list_100)->SetTextColors_4BBA80(0, 0);
     ((C_pnl_txt*)(*pc)->list_100)->M_4BBA40(0);
-    ((C_pnl_txt*)(*pc)->text_f8)->SetTextColors_4BBA80(0, 0);
-    ((C_pnl_txt*)(*pc)->text_f8)->M_4BBA40(0);
+    (*pc)->text_f8->SetTextColors_4BBA80(0, 0);
+    (*pc)->text_f8->M_4BBA40(0);
     ((C_pnl_txt*)(*pc)->list_100)->SetBackground_4BBAC0(1, 0x83);
-    ((C_pnl_txt*)(*pc)->text_f8)->SetBackground_4BBAC0(1, 0x83);
+    (*pc)->text_f8->SetBackground_4BBAC0(1, 0x83);
     p104 = (C_vt621F6C*)(*pc)->scrollbar_104;
     p104->fill_bg_f4 = 0xff;
     for (i = 1; i < W()->entry_count_50; i++) {
@@ -638,7 +638,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->shp_1c64 = 0;
     }
     if (s->shp_1c64 && s->shp_1c64->valid_14 == 1) {
-        ((C_pnl_lst*)(*pc)->list_100)->SetBackgroundShape_4BBAE0((int)"tech_tile.slp", 0xc4a7);
+        (*pc)->list_100->SetBackgroundShape_4BBAE0((int)"tech_tile.slp", 0xc4a7);
         ((C_pnl_lst*)(*pc)->text_f8)->SetBackgroundShape_4BBAE0((int)"tech_tile.slp", 0xc4a7);
         ((C_vt621F6C*)(*pc)->scrollbar_104)->fill_bg_f4 = 0xff;
     }

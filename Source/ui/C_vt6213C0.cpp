@@ -271,12 +271,12 @@ void C_vt6213C0::Dtor_47BC70()
         g_66db74 = 0;
     }
     if (field_9150) {
-        if (((M6213Copy*)field_9150)->objs)
-            sub_5F90B0(((M6213Copy*)field_9150)->objs);
-        if (((M6213Copy*)field_9150)->terrain)
-            sub_5F90B0(((M6213Copy*)field_9150)->terrain);
-        if (((M6213Copy*)field_9150)->elev)
-            sub_5F90B0(((M6213Copy*)field_9150)->elev);
+        if (field_9150->objs)
+            sub_5F90B0(field_9150->objs);
+        if (field_9150->terrain)
+            sub_5F90B0(field_9150->terrain);
+        if (field_9150->elev)
+            sub_5F90B0(field_9150->elev);
         sub_5F90B0(field_9150);
     }
     FreePools_482410();
@@ -1268,10 +1268,10 @@ void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned cha
 MATCH_FUNC(0x47F770)
 char C_vt6213C0::Get_47F770(int* a2, int* a3)
 {
-    int* v3 = this->field_9150;
+    M6213Copy* v3 = this->field_9150;
     if (v3) {
-        *a2 = *(int*)((char*)v3 + 4);
-        *a3 = *(this->field_9150 + 2);
+        *a2 = v3->w;
+        *a3 = this->field_9150->h;
         return 1;
     }
     return 0;
@@ -1282,7 +1282,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 // 0x47F7A0 — rotate the copied block (+0x8EF8) by 90 degrees (cw or ccw):
 // object positions and angles, then the terrain/elevation bytes into fresh
 // buffers; w and h swap.
-#define COPY_8EF8 ((M6213Copy*)field_9150)
+#define COPY_8EF8 field_9150
 MATCH_FUNC(0x47F7A0)
 char C_vt6213C0::Rotate_47F7A0(char cw)
 {
@@ -1399,7 +1399,7 @@ static inline char Flip47F9F0(C_vt6213C0* self, M6213Copy* c, char horiz)
 MATCH_FUNC(0x47F9F0)
 char C_vt6213C0::Flip_47F9F0(char horiz)
 {
-    M6213Copy* c = (M6213Copy*)field_9150;
+    M6213Copy* c = field_9150;
     if (!c)
         return 0;
     return Flip47F9F0(this, c, horiz);
@@ -1687,7 +1687,7 @@ struct M6213CopyWorld {
     void Make(int i, float x, float y, M6213CopyObj* o) { players[i]->Make_5c(x, y, 0.0f, o->id, 2, o->angle); }
 };
 extern float g_61c584;   // 0.0f
-#define COPY_8EF8 ((M6213Copy*)field_9150)
+#define COPY_8EF8 field_9150
 MATCH_FUNC(0x47F030)
 char C_vt6213C0::Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy)
 {
@@ -1778,7 +1778,7 @@ bool C_vt6213C0::BrushLine_47F260(int x0, int y0, int x1, int y1)
 // clipped) into a fresh copied block (+0x8EF8): the objects of every tile
 // (type id, owner index, position relative to (x0, y0), angle for type class
 // > 30), then the terrain and elevation bytes row by row.
-#define COPY_8EF8 ((M6213Copy*)field_9150)
+#define COPY_8EF8 field_9150
 #define TLIST(y, x) ((M6213List*)&rows[y][x])
 MATCH_FUNC(0x47F3F0)
 char C_vt6213C0::Copy_47F3F0(int x0, int y0, int x1, int y1)
@@ -1814,7 +1814,7 @@ char C_vt6213C0::Copy_47F3F0(int x0, int y0, int x1, int y1)
     int h = y1 - y0 + 1;
     if (w <= 0 || h <= 0)
         return 0;
-    field_9150 = (int*)sub_5F8FF0(1, 0x18);
+    field_9150 = (M6213Copy*)sub_5F8FF0(1, 0x18);
     COPY_8EF8->w = w;
     COPY_8EF8->h = h;
     COPY_8EF8->nObj = 0;

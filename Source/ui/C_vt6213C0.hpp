@@ -255,7 +255,7 @@ public:
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
     char pad_8ef4[0x4];
-    int* field_9150;              // self[9150]
+    M6213Copy* field_9150;        // +0x9150 saved copy
     int poolsInit_8efc;         // +0x8EFC pools built (0x4822E0)
     unsigned char* cls_8f00;    // +0x8F00 list length -> pool size class
     int thr_8f04[4];            // +0x8F04 largest list length per size class

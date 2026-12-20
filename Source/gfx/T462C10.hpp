@@ -15,7 +15,7 @@ public:
     int scenario_count_104;              // +0x104
     char* flags_108;            // +0x108 allocated at scenario_count_104 bytes
     int unlocked_10c;              // +0x10C cursor
-    int campaign_110;              // +0x110
+    C_cluster_422460* campaign_110; // +0x110
     int field_114;              // +0x114
     int field_118;              // +0x118
 

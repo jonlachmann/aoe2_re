@@ -172,12 +172,12 @@ void C_pnl_edit::ReadWindowText_4B3220()
     int start;
     if (hwnd_f8)
     {
-        g_61C280(hwnd_f8, text_100, maxLen_fc + 1);
-        textLen_104 = strlen((char*)text_100);
-        ((char*)text_100)[maxLen_fc - 1] = 0;
+        g_61C280(hwnd_f8, (int)text_100, maxLen_fc + 1);
+        textLen_104 = strlen(text_100);
+        text_100[maxLen_fc - 1] = 0;
         if (textLen_104 > maxLen_fc - 1)
         {
-            g_61C318((int)hwnd_f8, (char*)text_100);
+            g_61C318((int)hwnd_f8, text_100);
             MessageBeep(0xffffffff);
         }
         start = 0;
@@ -311,7 +311,7 @@ char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
     char buf[256];
     ReadWindowText_4B3220();
     memset(buf, 0, sizeof(buf));
-    strcpy(buf, (char*)text_100);
+    strcpy(buf, text_100);
     memset(out, 0, n);
     char* p = buf;
     char* q = out;
@@ -519,10 +519,10 @@ int C_pnl_edit::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
     SetWindowLongA(hwnd_f8, -21, (long)this);
     field_114[0] = GetWindowLongA(hwnd_f8, -4);
     SetWindowLongA(hwnd_f8, -4, (long)WndProc_4B3120);
-    text_100 = (int)sub_5F8FF0(maxLen_fc + 2, 1);
+    text_100 = (char*)sub_5F8FF0(maxLen_fc + 2, 1);
     if (text_100 == 0)
         return 0;
-    *(char*)text_100 = 0;
+    *text_100 = 0;
     textLen_104 = 0;
     if (text != 0 && *text != 0)
         SetText_4B3160(text);
@@ -817,7 +817,7 @@ int C_pnl_edit::FilterChar_4B3DB0(int ch)
             return 1;
         if (textLen_104 != 2 || ch != '0')
             break;
-        if (Mbscmp_5FF55F(s_10_653700, (char*)text_100) == 0)
+        if (Mbscmp_5FF55F(s_10_653700, text_100) == 0)
             return 1;
         MessageBeep(0xffffffff);
         return 0;
@@ -829,7 +829,7 @@ int C_pnl_edit::FilterChar_4B3DB0(int ch)
             return 1;
         if (ch == '-')
         {
-            if (*(char*)text_100 != 0)
+            if (*text_100 != 0)
                 break;
             if (editStyle_12c != 3)
                 return 1;
@@ -838,7 +838,7 @@ int C_pnl_edit::FilterChar_4B3DB0(int ch)
         }
         if (ch != '.')
             break;
-        if (!Mbschr_5FF4EC((char*)text_100, ch))
+        if (!Mbschr_5FF4EC(text_100, ch))
             break;
         if (editStyle_12c == 1)
             return 1;
@@ -851,7 +851,7 @@ int C_pnl_edit::FilterChar_4B3DB0(int ch)
         {
             if (editStyle_12c != 4)
                 break;
-            if (!Mbschr_5FF4EC((char*)text_100, ch))
+            if (!Mbschr_5FF4EC(text_100, ch))
                 return 1;
             MessageBeep(0xffffffff);
             return 0;
@@ -994,9 +994,9 @@ void C_pnl_edit::Draw_4B4030()
                 r.t = field_13c + 1;
                 r.r = field_140 - 1;
                 r.b = field_144 + 1;
-                DrawTextExA(dc, (char*)text_100, -1, &r, formatFlags_148, 0);
+                DrawTextExA(dc, text_100, -1, &r, formatFlags_148, 0);
                 SetTextColor(dc, field_114[1]);
-                DrawTextExA(dc, (char*)text_100, -1, (T4B4030Rect*)&field_138, formatFlags_148, 0);
+                DrawTextExA(dc, text_100, -1, (T4B4030Rect*)&field_138, formatFlags_148, 0);
                 SelectObject(dc, old);
                 SelectClipRgn(dc, 0);
                 render_area_20->ReleaseDC_45FEA0(0x653704);

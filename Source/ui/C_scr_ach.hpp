@@ -4,6 +4,7 @@
 #pragma once
 
 #include "Function.hpp"
+class C_cluster_520720;           // sim/C_cluster_520720.hpp
 #include "ui/C_pnl_txt.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -53,7 +54,7 @@ public:
     T51E7F0Entry* tab_shape_c70;      // +0xC70 page tab shape
     T51E7F0Entry* team_shape_c74;      // +0xC74 team shape
     T51E7F0Entry* field_c78;      // +0xC78
-    int sound_C7C;                // +0xC7C sound (0x520A80 class)
+    C_cluster_520720* sound_C7C;  // +0xC7C sound
     int sound_id_c80;                // +0xC80 sound id (-1 none)
     C_cluster_520CE0* sound_mgr_c84;  // +0xC84 sound manager (0x4D3970)
     int f_c88;  // +0xC88 aka field_c88

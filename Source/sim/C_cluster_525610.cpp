@@ -81,7 +81,7 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, C_cluster_51FB60** sound
         field_75 = 0;
     sound_3c = (idx >= 0) ? sounds[idx] : 0;
     if (count_36 > 0) {
-        data_38 = sub_5F8FF0(count_36, 0x10);
+        data_38 = (T525Delta*)sub_5F8FF0(count_36, 0x10);
         sub_4BE980(fd, data_38, count_36 * 16);
     } else {
         data_38 = 0;
@@ -142,10 +142,10 @@ C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, C_cluster_51F
     if (flag8)
         field_70 += 8;
     if (count_36 > 0) {
-        data_38 = sub_5F8FF0(count_36, 0x10);
+        data_38 = (T525Delta*)sub_5F8FF0(count_36, 0x10);
         for (short i = 0; i < count_36; i++) {
-            fscanf_5FE1FC(f, " %hd %hd %hd %hd", &((T525Delta*)data_38)[i].id_00, &((T525Delta*)data_38)[i].x_08,
-                &((T525Delta*)data_38)[i].y_0a, &((T525Delta*)data_38)[i].frame_0c);
+            fscanf_5FE1FC(f, " %hd %hd %hd %hd", &data_38[i].id_00, &data_38[i].x_08,
+                &data_38[i].y_0a, &data_38[i].frame_0c);
         }
     } else {
         data_38 = 0;
@@ -210,7 +210,7 @@ void C_cluster_525610::Link_525610(C_cluster_525610** sprites)
 {
     if (count_36 > 0 && data_38 != 0) {
         for (short i = 0; i < count_36; i++) {
-            T525Delta* d = &((T525Delta*)data_38)[i];
+            T525Delta* d = &data_38[i];
             if (d->id_00 == -1)
                 d->sprite_04 = this;
             else
@@ -445,7 +445,7 @@ int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int
     short n = count_36;
     if (n > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
-            T525Delta* d = &((T525Delta*)data_38)[i];
+            T525Delta* d = &data_38[i];
             if (d->frame_0c < 0 || d->frame_0c == frame) {
                 C_cluster_525610* c = d->sprite_04;
                 int sf = c->count_60 * frame / count_60;
@@ -474,8 +474,8 @@ char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, C_vt61E15C* 
         frame = 0;
     if (count_36 > 0 && data_38 != 0) {
         for (i = 0; i < count_36; i++) {
-            C_cluster_525610* c = ((T525Delta*)data_38)[i].sprite_04;
-            T525Delta* d = &((T525Delta*)data_38)[i];
+            C_cluster_525610* c = data_38[i].sprite_04;
+            T525Delta* d = &data_38[i];
             if (c->field_29 == 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
                 c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
         }
@@ -498,7 +498,7 @@ MATCH_FUNC(0x525F50)
 char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char skip)
 {
     int i;
-    void** pp = &data_38;
+    void** pp = (void**)&data_38;
     if (frame >= count_60)
         frame = 0;
     if (count_36 > 0 && data_38 != 0) {
@@ -575,9 +575,9 @@ int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* m
     if (count_36 > 0 && data_38) {
         for (int i = 0; i < count_36; i++) {
             if (field_2c > 0) {
-                ((T525Delta*)data_38)[i].sprite_04->Bounds_526350(minx, miny, maxx, maxy,
-                    ((T525Delta*)data_38)[i].sprite_04->count_60 * a1 / count_60, a2,
-                    ((T525Delta*)data_38)[i].x_08, ((T525Delta*)data_38)[i].y_0a);
+                data_38[i].sprite_04->Bounds_526350(minx, miny, maxx, maxy,
+                    data_38[i].sprite_04->count_60 * a1 / count_60, a2,
+                    data_38[i].x_08, data_38[i].y_0a);
             }
         }
     } else {
@@ -686,7 +686,7 @@ unsigned char C_cluster_525610::MinType_526430()
         return field_29;
     unsigned char m = 0x14;
     for (short i = 0; i < count_36; i++) {
-        unsigned char t = ((T525Delta*)data_38)[i].sprite_04->field_29;
+        unsigned char t = data_38[i].sprite_04->field_29;
         if (t < m)
             m = t;
     }
@@ -709,8 +709,8 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
     }
     if (count_36 > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
-            C_cluster_525610* c = ((T525Delta*)data_38)[i].sprite_04;
-            T525Delta* d = &((T525Delta*)data_38)[i];
+            C_cluster_525610* c = data_38[i].sprite_04;
+            T525Delta* d = &data_38[i];
             int sf = c->count_60 * frame / count_60;
             if (c->Hit_526550(x - d->x_08, y - d->y_0a, sf, a4))
                 return 1;
@@ -811,7 +811,7 @@ int C_cluster_525610::Small_5267D0()
 {
     if (count_36 > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
-            if (((T525Delta*)data_38)[i].sprite_04->field_29 <= 5)
+            if (data_38[i].sprite_04->field_29 <= 5)
                 return 1;
         }
     } else if (field_29 <= 5) {

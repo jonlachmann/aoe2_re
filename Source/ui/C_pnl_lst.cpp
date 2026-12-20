@@ -175,31 +175,31 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
     *(int*)&field_13c = a9;
     Setup_4A0460(a1, a2, a10, a11, a12, a13, 0);
     T4B1390Txt* txt = new T4B1390Txt;
-    text_f8 = txt;
+    text_f8 = (C_pnl_txt*)txt;
     if (txt == 0)
         return 0;
     if (!txt->Setup_4BA310(a1, this, 0, 0, text_w_110, text_h_114, a3, a4, a5, 0,
                            a6, a7, a8, a9, a14, a21[row_base_10c]))
         return 0;
-    ((T4B1390Txt*)text_f8)->SetAlign_4BB9E0(0, 1);
+    text_f8->SetAlign_4BB9E0(0, 1);
     T4B1390Btn* btn = new T4B1390Btn(this);
-    button_fc = btn;
+    button_fc = (C_pnl_btn*)btn;
     if (btn == 0)
         return 0;
     if (!btn->Setup_4AF2E0(a1, this, 0, 0, btn_w_118, btn_h_11c, 6, 0, 1, 0))
         return 0;
     T4B1390Lst* lst = new T4B1390Lst;
-    list_100 = lst;
+    list_100 = (C_pnl_lst*)lst;
     if (lst == 0)
         return 0;
     if (!lst->Setup_4BA390(a1, this, 0, 0, list_w_120, list_h_124, a3, a4, a5, 0,
                            a6, a7, a8, a9, a14, a21, a22))
         return 0;
     ((T4B1390Lst*)list_100)->SetInt_4B5A00(1);
-    ((T4B1390Lst*)list_100)->slot_05(0);
+    list_100->SetActive_14(0);
     ((T4B1390Lst*)list_100)->M_4BCE70(row_base_10c);
     T4B1390Scb* scb = new T4B1390Scb;
-    scrollbar_104 = scb;
+    scrollbar_104 = (C_pnl_scbr*)scb;
     if (scb == 0)
         return 0;
     if (!scb->Setup_4B88B0(render_area_20, this, 0, 0, scroll_w_128, list_h_124, g_662be0,
@@ -231,18 +231,18 @@ void C_vt622744::Redraw_4B1710()
     if (render_area_20 && visible_70 && active_6c)
     {
         int fit = ((C_pnl_txt*)list_100)->GetVisibleLines_4BCE50();
-        if (((C_pnl_txt*)list_100)->GetLineCount_4BCE40() > fit)
-            ((C_vt621F6C*)scrollbar_104)->SetActive_14(1);
+        if (list_100->GetLineCount_4BCE40() > fit)
+            scrollbar_104->SetActive_14(1);
         else
-            ((C_vt621F6C*)scrollbar_104)->SetActive_14(0);
-        ((C_vt621F6C*)text_f8)->need_redraw_38 = 1;
-        ((C_vt621F6C*)button_fc)->need_redraw_38 = 1;
-        ((C_vt621F6C*)list_100)->need_redraw_38 = 1;
-        ((C_vt621F6C*)scrollbar_104)->need_redraw_38 = 1;
-        ((C_vt621F6C*)text_f8)->Draw_30();
-        ((C_pnl_btn*)button_fc)->DrawSelf_4AFAA0();
-        ((C_vt621F6C*)list_100)->Draw_30();
-        ((C_pnl_scbr*)scrollbar_104)->Draw_4B9470();
+            scrollbar_104->SetActive_14(0);
+        text_f8->need_redraw_38 = 1;
+        button_fc->need_redraw_38 = 1;
+        list_100->need_redraw_38 = 1;
+        scrollbar_104->need_redraw_38 = 1;
+        text_f8->Draw_30();
+        button_fc->DrawSelf_4AFAA0();
+        list_100->Draw_30();
+        scrollbar_104->Draw_4B9470();
     }
 }
 
@@ -257,10 +257,10 @@ int C_vt622744::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
         parent_40->SetCurrChild_4A1DD0(this);
     if (drop_state_108 == 2)
     {
-        int in_list = ((C_vt621F6C*)list_100)->Contains_CC(x, y);
+        int in_list = list_100->Contains_CC(x, y);
         int in_scb;
         if (scrollbar_104)
-            in_scb = ((C_vt621F6C*)scrollbar_104)->Contains_CC(x, y);
+            in_scb = scrollbar_104->Contains_CC(x, y);
         else
             in_scb = 0;
         if (!in_list && !in_scb)
@@ -297,7 +297,7 @@ int C_vt622744::Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift)
     }
     int r = Key_4A1500(key, a5, alt, ctrl, shift);
     if (drop_state_108 == 2 && have_focus_78 == 0) {
-        ((C_pnl_lst*)text_f8)->SetTextLines_FC(((C_pnl_lst*)list_100)->GetCurLineValue_4BD490(), 0);
+        ((C_pnl_lst*)text_f8)->SetTextLines_FC(list_100->GetCurLineValue_4BD490(), 0);
         SetDropState_4B1E60(1);
         if (parent_40)
             parent_40->Notify_C4(this, 0, 0, 0);
@@ -318,7 +318,7 @@ int C_vt622744::Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2)
         if (code == 3 || (code == 2 && id2 == 1)) {
             row_base_10c = (short)id1;
             ((C_pnl_lst*)text_f8)->SetTextLines_FC(
-                (int)((C_pnl_lst*)list_100)->GetLineText_11C(row_base_10c), 0);
+                (int)list_100->GetLineText_11C(row_base_10c), 0);
             SetDropState_4B1E60(1);
             if (parent_40)
                 parent_40->Notify_C4(this, 0, 0, 0);
@@ -358,7 +358,7 @@ void C_vt622744::M_4B1AE0(int v)
     if (text_f8 != 0)
     {
         if (highlight_148 == 0)
-            ((S4BBA00*)text_f8)->M_4BBA40(v);
+            text_f8->M_4BBA40(v);
     }
 }
 
@@ -368,7 +368,7 @@ void C_vt622744::SetTextColors_4B1AB0(int a1, int a2)
     field_158 = a1;
     field_15c = a2;
     if (text_f8 != 0)
-        ((S4BBA00*)text_f8)->SetTextColors_4BBA80(a1, a2);
+        text_f8->SetTextColors_4BBA80(a1, a2);
 }
 
 MATCH_FUNC(0x4B1E00)
@@ -403,7 +403,7 @@ void C_vt622744::M_4B1B40(int v)
     field_144 = v;
     if (text_f8 != 0)
     {
-        ((C_pnl_lst*)text_f8)->SetFrame_4BBBD0(v, field_13c);
+        text_f8->SetFrame_4BBBD0(v, field_13c);
         this->SetRedraw_20(1);
     }
 }
@@ -552,7 +552,7 @@ void C_vt622744::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
         case 4: scheme_14c = 4; break;
         default: scheme_14c = 0; break;
         }
-        ((T4B1B80Btn*)button_fc)->SetColors_4AF930(scheme_14c, a2, a3, a4, a5, a6, a7);
+        button_fc->SetBevel_4AF930(scheme_14c, a2, a3, a4, a5, a6, a7);
     }
 }
 
@@ -694,7 +694,7 @@ void C_vt622744::SetDropState_4B1E60(int v)
                 clip_rect_24[3] > ph + py - 1)
                 ((T4B1E60Pnl*)parent_40)->field_40->slot_08(2);
         }
-        ((T4B1E60Pnl*)list_100)->slot_05(0);
+        list_100->SetActive_14(0);
         ((T4B1E60Pnl*)scrollbar_104)->slot_05(0);
         if (field_140 == 1)
         {
@@ -727,7 +727,7 @@ void C_vt622744::SetDropState_4B1E60(int v)
             ((T4B1E60Pnl*)parent_40)->slot_08(1);
         else
             ((T4B1E60Pnl*)this)->slot_08(1);
-        ((T4B1E60Pnl*)this)->SetCurrChild_4A1DD0(text_f8);
+        this->SetCurrChild_4A1DD0(text_f8);
         if (old == 2)
         {
             if (g_66EA48.FocusChild_49F910() == 0)
@@ -739,21 +739,21 @@ void C_vt622744::SetDropState_4B1E60(int v)
     }
     else if (v == 2)
     {
-        ((T4B1E60Pnl*)list_100)->slot_05(1);
-        int gap = ((T4B1E60Pnl*)list_100)->field_19c;
+        list_100->SetActive_14(1);
+        int gap = list_100->field_19c;
         if (gap == 0)
         {
-            int brd = ((T4B1E60Pnl*)list_100)->field_198;
-            list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE40() * (row_h_138 + 2) + brd * 2;
+            int brd = list_100->borderWidth_198;
+            list_h_124 = list_100->GetLineCount_4BCE40() * (row_h_138 + 2) + brd * 2;
         }
         else
         {
-            int brd = ((T4B1E60Pnl*)list_100)->field_198;
-            list_h_124 = ((T4B1E60Pnl*)list_100)->M_4BCE40() * (row_h_138 + gap * 2 + 1) + brd * 2;
+            int brd = list_100->borderWidth_198;
+            list_h_124 = list_100->GetLineCount_4BCE40() * (row_h_138 + gap * 2 + 1) + brd * 2;
         }
-        ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
+        list_100->slot_07(0, 0, list_w_120, list_h_124);
         int vis = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50();
-        if (((T4B1E60Pnl*)list_100)->M_4BCE40() > vis)
+        if (list_100->GetLineCount_4BCE40() > vis)
             ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
         else
             ((T4B1E60Pnl*)scrollbar_104)->slot_05(0);
@@ -779,36 +779,36 @@ void C_vt622744::SetDropState_4B1E60(int v)
         clip_to_parent_f5 = 0;
         int w = list_w_120;
         ((T4B1E60Pnl*)this)->slot_07(x_0c - px, y_10 - py, w, h);
-        if (((T4B1E60Pnl*)list_100)->GetH_5C05A0() + ((T4B1E60Pnl*)list_100)->GetY_49F620() >
+        if (list_100->GetHeight_5C05A0() + list_100->GetY_49F620() >
             render_area_20->height_1c - 4)
         {
-            int over = ((T4B1E60Pnl*)list_100)->GetH_5C05A0() +
-                       ((T4B1E60Pnl*)list_100)->GetY_49F620() -
+            int over = list_100->GetHeight_5C05A0() +
+                       list_100->GetY_49F620() -
                        render_area_20->height_1c + 4;
-            int room = ((T4B1E60Pnl*)list_100)->GetH_5C05A0() - y_10 + 4;
+            int room = list_100->GetHeight_5C05A0() - y_10 + 4;
             if (room < over)
             {
                 if (room > 0)
                 {
                     list_h_124 -= room;
-                    ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
-                    int gap = ((T4B1E60Pnl*)list_100)->field_19c;
+                    list_100->slot_07(0, 0, list_w_120, list_h_124);
+                    int gap = list_100->field_19c;
                     if (gap == 0)
                     {
-                        int brd = ((T4B1E60Pnl*)list_100)->field_198;
+                        int brd = list_100->borderWidth_198;
                         list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + 2) + brd * 2;
                     }
                     else
                     {
-                        int brd = ((T4B1E60Pnl*)list_100)->field_198;
+                        int brd = list_100->borderWidth_198;
                         list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + gap * 2 + 1) + brd * 2;
                     }
                     h = list_h_124 + text_h_114 + 1;
-                    if (((T4B1E60Pnl*)scrollbar_104)->field_6c == 0)
+                    if (scrollbar_104->active_6c == 0)
                     {
-                        ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
+                        list_100->slot_07(0, 0, list_w_120, list_h_124);
                         int vis2 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50();
-                        if (((T4B1E60Pnl*)list_100)->M_4BCE40() > vis2)
+                        if (list_100->GetLineCount_4BCE40() > vis2)
                             ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
                     }
                 }
@@ -836,23 +836,23 @@ void C_vt622744::SetDropState_4B1E60(int v)
             else
             {
                 list_h_124 -= over;
-                ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
-                int gap = ((T4B1E60Pnl*)list_100)->field_19c;
+                list_100->slot_07(0, 0, list_w_120, list_h_124);
+                int gap = list_100->field_19c;
                 if (gap == 0)
                 {
-                    int brd = ((T4B1E60Pnl*)list_100)->field_198;
+                    int brd = list_100->borderWidth_198;
                     list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + 2) + brd * 2;
                 }
                 else
                 {
-                    int brd = ((T4B1E60Pnl*)list_100)->field_198;
+                    int brd = list_100->borderWidth_198;
                     list_h_124 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50() * (row_h_138 + gap * 2 + 1) + brd * 2;
                 }
                 int h2 = list_h_124 + text_h_114 + 1;
-                if (((T4B1E60Pnl*)scrollbar_104)->field_6c == 0)
+                if (scrollbar_104->active_6c == 0)
                 {
-                    ((T4B1E60Pnl*)list_100)->slot_07(0, 0, list_w_120, list_h_124);
-                    if (((T4B1E60Pnl*)list_100)->M_4BCE40() > +((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50())
+                    list_100->slot_07(0, 0, list_w_120, list_h_124);
+                    if (list_100->GetLineCount_4BCE40() > +((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50())
                         ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
                     ((T4B1E60Pnl*)list_100)->slot_06(8, 0, 1, 1, 0, 0, 0, 0, 0, 0, text_f8,
                                                       scrollbar_104, 0);
@@ -862,7 +862,7 @@ void C_vt622744::SetDropState_4B1E60(int v)
         }
         ((T4B1E60Pnl*)this)->slot_08(1);
         ((T4B1E60Pnl*)this)->M_4A1E50(1, 0);
-        ((T4B1E60Pnl*)this)->SetCurrChild_4A1DD0(list_100);
+        this->SetCurrChild_4A1DD0(list_100);
         g_66EA48.SetFocusPanel_49F850((int)this);
         if (parent_40 != 0)
             ((T4B1E60Pnl*)parent_40)->slot_49(this, 1, 0, 0);
@@ -874,7 +874,7 @@ MATCH_FUNC(0x4B2910)
 int C_vt622744::AddText_4B2910(char* a1, int a2)
 {
     if (list_100 != 0)
-        ((C_cluster_4BAE20*)list_100)->AddLine_4BCF90((int)a1, a2, 0);
+        list_100->AddLine_4BCF90((int)a1, a2, 0);
     else
         return 0;
 }
@@ -896,7 +896,7 @@ MATCH_FUNC(0x4B26F0)
 int C_vt622744::M_4B26F0()
 {
     if (this->list_100)
-        return ((S4BCE40*)this->list_100)->GetLineCount_4BCE40();
+        return this->list_100->GetLineCount_4BCE40();
     return 0;
 }
 
@@ -905,7 +905,7 @@ MATCH_FUNC(0x4B2710)
 int C_vt622744::M_4B2710()
 {
     if (list_100 != 0)
-        return ((C_pnl_lst*)list_100)->GetCurLine_4BCE60();
+        return list_100->GetCurLine_4BCE60();
     return 0;
 }
 
@@ -918,12 +918,12 @@ void C_vt622744::M_4B2740(int a1)
 {
     if (list_100 != 0)
     {
-        ((C_pnl_lst*)list_100)->HasValue_4B6840(a1);
-        short v = (short)((C_pnl_lst*)list_100)->GetSelection_4BD3E0();
+        list_100->HasValue_4B6840(a1);
+        short v = (short)list_100->GetSelection_4BD3E0();
         row_base_10c = v;
         if (text_f8 != 0)
             ((C_pnl_lst*)text_f8)->SetTextLines_FC(
-                (int)((C_pnl_lst*)list_100)->GetLineText_11C(v), 0);
+                (int)list_100->GetLineText_11C(v), 0);
     }
 }
 
@@ -932,7 +932,7 @@ MATCH_FUNC(0x4B27A0)
 int C_vt622744::M_4B27A0()
 {
     if (list_100 != 0)
-        return ((C_pnl_txt*)list_100)->GetCurLineValueThunk_4BCE80();
+        return list_100->GetCurLineValueThunk_4BCE80();
     return 0;
 }
 
@@ -944,10 +944,10 @@ void C_vt622744::SelectByText_4B2860(char* a1)
 {
     if (list_100 != 0)
     {
-        ((C_pnl_lst*)list_100)->SelectByText_4BCED0((int)a1);
+        list_100->SelectByText_4BCED0((int)a1);
         if (text_f8 != 0)
             ((C_pnl_lst*)text_f8)->SetTextLines_FC(
-                ((C_pnl_lst*)list_100)->GetCurLineValue_4BD490(), 0);
+                list_100->GetCurLineValue_4BD490(), 0);
     }
 }
 
@@ -957,7 +957,7 @@ MATCH_FUNC(0x4B2970)
 int C_vt622744::M_4B2970(int a1, int a2, int a3)
 {
     if (list_100 != 0)
-        return ((C_pnl_lst*)list_100)->InsertLineText_4BD000(a1, a2, a3, 0);
+        return list_100->InsertLineText_4BD000(a1, a2, a3, 0);
     return 0;
 }
 
@@ -967,7 +967,7 @@ MATCH_FUNC(0x4B29A0)
 int C_vt622744::M_4B29A0(int a1, int a2, int a3)
 {
     if (list_100 != 0)
-        return ((C_pnl_lst*)list_100)->InsertLineId_4BD260(a1, a2, a3, 0);
+        return list_100->InsertLineId_4BD260(a1, a2, a3, 0);
     return 0;
 }
 
@@ -976,7 +976,7 @@ MATCH_FUNC(0x4B2A70)
 int C_vt622744::M_4B2A70(int a1)
 {
     if (list_100 != 0)
-        return (int)((C_pnl_lst*)list_100)->GetLineText_11C(a1);
+        return (int)list_100->GetLineText_11C(a1);
     return 0;
 }
 
@@ -988,7 +988,7 @@ void C_vt622744::SetTabLinks_4B27C0(C_vt621F6C* prev, C_vt621F6C* next)
 {
     SetTabLinks_4A2040((int)prev, (int)next);
     if (text_f8 != 0)
-        ((C_vt621F6C*)text_f8)->SetTabLinks_D4(0, 0);
+        text_f8->SetTabLinks_D4(0, 0);
 }
 
 class S4B27F0Node {
@@ -1002,7 +1002,7 @@ MATCH_FUNC(0x4B27F0)
 void C_vt622744::M_4B27F0(int v)
 {
     if (list_100 != 0)
-        ((S4B27F0Node*)list_100)->field_174 = v;
+        list_100->bulkAdd_174 = v;
 }
 
 // 0x4B2810 — store the row base word at +0x10C, then when the +0x100 owner is
@@ -1015,10 +1015,10 @@ void C_vt622744::SelectByValue_4B2810(int v)
     this->row_base_10c = (short)v;
     if (list_100 != 0)
     {
-        ((C_pnl_lst*)list_100)->SetCurLine_4BCEB0((short)v);
+        list_100->SetCurLine_4BCEB0((short)v);
         if (text_f8 != 0)
             ((C_pnl_lst*)text_f8)->SetTextLines_FC(
-                (int)((C_pnl_lst*)list_100)->GetLineText_11C(v), 0);
+                (int)list_100->GetLineText_11C(v), 0);
     }
 }
 
@@ -1027,7 +1027,7 @@ MATCH_FUNC(0x4B2AB0)
 int C_vt622744::M_4B2AB0(int a1)
 {
     if (this->list_100)
-        return ((C_cluster_4BD5A0*)this->list_100)->GetLineValue_4BD5B0(a1);
+        return this->list_100->GetLineValue_4BD5B0(a1);
     return 0;
 }
 
@@ -1037,7 +1037,7 @@ MATCH_FUNC(0x4B2AD0)
 void C_vt622744::Clear_4B2AD0()
 {
     if (list_100 != 0)
-        ((S4BD5E0*)list_100)->Clear_4BD5E0();
+        list_100->Clear_4BD5E0();
     SelectByValue_4B2810(0);
 }
 
@@ -1054,27 +1054,27 @@ void C_vt622744::SetHighlight_4B2AF0(int v)
     highlight_148 = (void*)v;
     if (v)
     {
-        ((C_vt621F6C*)button_fc)->SetActive_14(0);
-        ((C_pnl_txt*)text_f8)->SetFrame_4BBBD0(1, scheme_colors_150[5]);
-        ((C_pnl_txt*)text_f8)->slot_68(1);
-        ((C_pnl_txt*)text_f8)->SetTextColors_4BBA80(field_160, field_164);
-        ((C_pnl_txt*)text_f8)->M_4BBA40(field_16c);
-        ((C_pnl_txt*)text_f8)->slot_07(0, 0, text_w_110 + btn_w_118 + 1, text_h_114);
+        button_fc->SetActive_14(0);
+        text_f8->SetFrame_4BBBD0(1, scheme_colors_150[5]);
+        text_f8->slot_68(1);
+        text_f8->SetTextColors_4BBA80(field_160, field_164);
+        text_f8->M_4BBA40(field_16c);
+        text_f8->slot_07(0, 0, text_w_110 + btn_w_118 + 1, text_h_114);
     }
     else
     {
-        ((C_vt621F6C*)button_fc)->SetActive_14(1);
-        ((C_pnl_txt*)text_f8)->slot_68(scheme_14c);
-        ((C_pnl_txt*)text_f8)->SetTextColors_4BBA80(field_158, field_15c);
-        ((C_pnl_txt*)text_f8)->M_4BBA40(field_168);
-        ((C_pnl_txt*)text_f8)->slot_07(0, 0, text_w_110, text_h_114);
+        button_fc->SetActive_14(1);
+        text_f8->slot_68(scheme_14c);
+        text_f8->SetTextColors_4BBA80(field_158, field_15c);
+        text_f8->M_4BBA40(field_168);
+        text_f8->slot_07(0, 0, text_w_110, text_h_114);
     }
 }
 
 MATCH_FUNC(0x4B2A90)
 int C_vt622744::M_4B2A90()
 {
-    return list_100 ? ((S4BD5A0*)list_100)->GetSelectedValue_4BD5A0() : 0;
+    return list_100 ? list_100->GetSelectedValue_4BD5A0() : 0;
 }
 
 // 0x4B29D0 — one-argument call on the field at +0x100, zero when null.
@@ -1086,7 +1086,7 @@ MATCH_FUNC(0x4B29D0)
 int C_vt622744::M_4B29D0(int a1)
 {
     if (this->list_100)
-        return ((Tc4BD310*)this->list_100)->RemoveLine_4BD310(a1);
+        return this->list_100->RemoveLine_4BD310(a1);
     return 0;
 }
 
@@ -1094,7 +1094,7 @@ MATCH_FUNC(0x4B29F0)
 int C_vt622744::M_4B29F0()
 {
     if (this->list_100)
-        return ((C_pnl_lst*)this->list_100)->GetSelection_4BD3E0();
+        return this->list_100->GetSelection_4BD3E0();
     return 0;
 }
 
@@ -1103,7 +1103,7 @@ MATCH_FUNC(0x4B2A10)
 int C_vt622744::M_4B2A10(int a1)
 {
     if (this->list_100)
-        return ((Tc4BD400*)this->list_100)->Other_4BD400(a1);
+        return this->list_100->FindValue_4BD400(a1);
     return 0;
 }
 
@@ -1122,7 +1122,7 @@ int C_vt622744::M_4B2A30(int a1)
 MATCH_FUNC(0x4B2A50)
 char* C_vt622744::GetSelectedText_4B2A50()
 {
-    return list_100 ? (char*)((C_pnl_lst*)list_100)->GetCurLineValue_4BD490() : 0;
+    return list_100 ? (char*)list_100->GetCurLineValue_4BD490() : 0;
 }
 
 // 0x4B6330 — draw (slot +0x30): background (0x4BC360), the visible rows
