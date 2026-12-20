@@ -1524,7 +1524,7 @@ void C_vt622368::Cmd0C_4AB0E0(int a1, int a2, int a3)
 MATCH_FUNC(0x4AB110)
 void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
 {
-    C_vt627094* o = (C_vt627094*)world_8c->GetObject_5EA420(id);
+    C_vt627094* o = world_8c->GetObject_5EA420(id);
     if (!o || n <= 0)
         return;
     unsigned char* q = p + 1;

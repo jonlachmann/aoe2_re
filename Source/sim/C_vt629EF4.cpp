@@ -388,10 +388,10 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
     case 0x20f: {
         if (!unit_04->owner_0c->F_48F970())
             break;
-        C_vt627094* obj = ((C_vt627094*)unit_04->owner_0c->world_8c->GetObject_5EA420(n->caller_0));
+        C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(n->caller_0);
         if (!obj)
             break;
-        short c = ((C_vt62B198*)obj->master_08)->cls_16;
+        short c = obj->master_08->cls_16;
         if (c != 0xd && c != 0x36)
             break;
         if (field_30 == -1)
@@ -471,7 +471,7 @@ int C_vt62A544::Update_588090(int a1)
                             || unit_04->owner_0c->f1028) && field_28 != 0x2bd) {
                     int tgt = V_3C(-1, 3, -1, -1, -1, 0);
                     if (tgt != -1) {
-                        C_vt627094* obj = ((C_vt627094*)unit_04->owner_0c->world_8c->GetObject_5EA420(tgt));
+                        C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(tgt);
                         if (obj) {
                             float r = (float)unit_04->Get_118() * 3.0f;
                             float dx = obj->world_x_38 - unit_04->x_38;

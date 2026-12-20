@@ -1815,7 +1815,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
     if (code == 1)
     {
         for (i = 0; i < 9; i++)
-            if ((T6251Panel*)field_80c[i] == from)
+            if (field_80c[i] == from)
             {
                 SetMode_4EFD70(p1);
                 return 1;

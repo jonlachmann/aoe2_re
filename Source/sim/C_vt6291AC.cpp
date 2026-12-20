@@ -240,9 +240,9 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             SetState_4015F0(8);
             return;
         }
-        targetX_20 = ((C_vt61CE24*)target_10)->world_x_38;
+        targetX_20 = target_10->world_x_38;
         targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
-        targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
+        targetZ_28 = target_10->world_z_40;
         T54B2B0Move* a = new T54B2B0Move(actor_08, (C_vt61CE24*)target_10, task_30->workRange_24, Get_54BDB0());
         if (!a) {
             SetState_4015F0(0xd);
@@ -261,7 +261,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
         SetState_4015F0(8);
         return;
     case 100:
-        field_40 = ((C_vt61CE24*)target_10)->world_x_38;
+        field_40 = target_10->world_x_38;
         field_44 = ((C_vt61CE24*)target_10)->world_y_3c;
         actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
@@ -272,12 +272,12 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
         return;
     case 8: {
         float x, y;
-        if (!target2_14 || ((C_vt620C7C*)((C_vt61CE24*)target2_14)->master_08)->id_10 != ((C_vt620C7C*)actor_08->master_08)->drop_site_108
+        if (!target2_14 || target2_14->master_08->id_10 != ((C_vt620C7C*)actor_08->master_08)->drop_site_108
             || ((C_vt61CE24*)target2_14)->owner_0c != actor_08->owner_0c) {
             C_vt61CE24* u = actor_08;
             short d = ((C_vt620C7C*)u->master_08)->drop_site_108;
             if (d != -1)
-                SetTarget2_409B50((C_vt61CE24*)((T54B2B0Map*)u->owner_0c->list_78)->NearestReachable_49A6F0(d, ((C_vt620C7C*)u->master_08)->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u));
+                SetTarget2_409B50(((T54B2B0Map*)u->owner_0c->list_78)->NearestReachable_49A6F0(d, ((C_vt620C7C*)u->master_08)->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u));
             else
                 SetTarget2_409B50(0);
         }
@@ -291,7 +291,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             a->SetByte_409E10(1);
             if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
                 field_44 = ((C_vt61CE24*)target_10)->world_y_3c;
-                field_40 = ((C_vt61CE24*)target_10)->world_x_38;
+                field_40 = target_10->world_x_38;
             }
             y = field_44;
             if (!(y < 0.0f)) {
@@ -318,7 +318,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             return;
         if (target_10 && (field_44 < 0.0f || field_40 < 0.0f)) {
             field_44 = ((C_vt61CE24*)target_10)->world_y_3c;
-            field_40 = ((C_vt61CE24*)target_10)->world_x_38;
+            field_40 = target_10->world_x_38;
         }
         if (field_44 >= 0.0f && field_40 >= 0.0f) {
             C_vt61CE24* t = (C_vt61CE24*)target2_14;
@@ -328,8 +328,8 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
                 dx = -dx;
             if (dy < 0.0f)
                 dy = -dy;
-            dx = dx - ((C_vt620C7C*)t->master_08)->radius_x_34 * 2.0f;
-            dy = dy - ((C_vt620C7C*)t->master_08)->radius_y_38 * 2.0f;
+            dx = dx - t->master_08->radius_x_34 * 2.0f;
+            dy = dy - t->master_08->radius_y_38 * 2.0f;
             if (dx < 0.0f)
                 dx = 0.0f;
             if (dy < 0.0f)
@@ -406,12 +406,12 @@ WIP_FUNC(0x54B9D0)
 unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 {
     if (target_id_18 != -1) {
-        C_vt627094* o = ((C_vt627094*)unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18));
+        C_vt627094* o = unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18);
         if (!o)
             SetTarget_54(o);
     }
     if (target2_id_1c != -1) {
-        C_vt627094* o = ((C_vt627094*)unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c));
+        C_vt627094* o = unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c);
         if (!o)
             SetTarget2_58(o);
     }

@@ -1317,7 +1317,7 @@ void C_vt629C5C::Add_575660(T629C5CUnit* u)
         short t = u->master_08->id_10;
         if (t == 0x6d) {
             C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-            if (tc == (C_vt627094*)u || !tc)
+            if (tc == u || !tc)
                 *(Vector3*)&x_1078 = u->Position_407CB0();
         } else if (t == 0x57 || t == 0xc || t == 0x52 || t == 0x68 || t == 0x31 || t == 0x65) {
             C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
@@ -1998,10 +1998,10 @@ fail:
                 int y = (int)g->f108;
                 zone = o->Sound_52BDB0(x, y);
             }
-            if (o->inside_obj_20 && ((C_vt61CE24*)o->inside_obj_20)->id_04 == t->id_04
+            if (o->inside_obj_20 && o->inside_obj_20->id_04 == t->id_04
                 && o->Get_52BDA0()->Id_5BF820() != -1)
                 Order_57BE80(o->id_04, 100);
-            else if (o->inside_obj_20 && ((C_vt61CE24*)o->inside_obj_20)->id_04 != t->id_04)
+            else if (o->inside_obj_20 && o->inside_obj_20->id_04 != t->id_04)
                 g->Remove_5707E0(o->id_04);
             else if (!o->inside_obj_20) {
                 ready = 0;
@@ -2908,17 +2908,17 @@ void C_vt629C5C::Prune_579070()
     }
     for (i = 0; i < list_f8.count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
-        if (!o || ((C_vt627094*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
+        if (!o || o->hp_30 < 1.0f || !o->Get_52BDA0())
             Drop_575C20(list_f8.At(i));
     }
     for (i = 0; i < list_118.count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(i));
-        if (!o || ((C_vt627094*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
+        if (!o || o->hp_30 < 1.0f || !o->Get_52BDA0())
             Drop_575C20(list_118.At(i));
     }
     for (i = 0; i < list_138.count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_138.At(i));
-        if (!o || ((C_vt627094*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
+        if (!o || o->hp_30 < 1.0f || !o->Get_52BDA0())
             Drop_575C20(list_138.At(i));
     }
     for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
@@ -2945,7 +2945,7 @@ void C_vt629C5C::Prune_579070()
         if (!u || u->ActionState_408B90() != 2 || h->sub_f8 != 0xe)
             continue;
         C_vt61CE24* l = (C_vt61CE24*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
-        if (l && ((C_vt627094*)l)->objects_24 && ((C_vt627094*)l)->objects_24->count_4 > 0)
+        if (l && l->objects_24 && l->objects_24->count_4 > 0)
             h->sub_f8 = 0xd;
     }
 }
@@ -3822,7 +3822,7 @@ int C_vt629C5C::Hit_57BF70(int id, int flag)
         return 0;
     if (Busy_57BF70(o))
         return 1;
-    if (*(float*)&o->attribute_amount_held_44 > 0.0f)
+    if (o->attribute_amount_held_44 > 0.0f)
         return 0;
     if (o->Get_52BDA0()->Id_412BD0() == 0x2c6 && o->Get_52BDA0()->M_5BFA50() == 100)
         return 0;

@@ -234,7 +234,7 @@ void __fastcall sub_5F9EF0(int* p)
     unsigned char idx = *(unsigned char*)((char*)p - 1);
     int base = (int)p & 0xffff0000;
     int* slot = (int*)(*(int*)base + idx * 4 + 0x64);
-    *(int*)p = *slot;
+    *p = *slot;
     *slot = (int)p;
     --*(short*)((char*)base + 0xc);
 }

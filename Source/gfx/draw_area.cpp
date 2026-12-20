@@ -474,7 +474,7 @@ void TDrawArea::Fill_460180(int* a1, int a2)
     if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1) {
         if (Bits == 0)
             return;
-        int* r = (int*)a1;
+        int* r = a1;
         if (r == 0) {
             memset(Bits, a2, Pitch * Height);
             return;

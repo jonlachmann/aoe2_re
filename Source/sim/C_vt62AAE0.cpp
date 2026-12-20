@@ -781,7 +781,7 @@ void C_vt62AAE0::Do105_58B360(T58B360Cmd* c)
         count = 0;
     } else if (count > 0) {
         for (int i = 0; i < count; i++) {
-            C_vt627094* o = (C_vt627094*)Find_43A700(ids[i]);
+            C_vt627094* o = Find_43A700(ids[i]);
             if (o && !o->HasGroup_52C040())
                 goto found;
         }
@@ -808,7 +808,7 @@ found:
     }
     if (count > 0 && out) {
         for (int k = 0; k < count; k++) {
-            C_vt627094* o = (C_vt627094*)Find_43A700(ids[k]);
+            C_vt627094* o = Find_43A700(ids[k]);
             if (o && !o->HasGroup_52C040()) {
                 o->Set_52C120();
                 o->OrderTask_408060(out, out->world_x_38, out->world_y_3c, 0);

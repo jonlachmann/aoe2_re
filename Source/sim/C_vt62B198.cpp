@@ -362,7 +362,7 @@ void C_vt62B198::Add_5985E0(float v, int id)
         {
             short* p = (short*)((char*)this + 0x16e);
             for (int i = 3; i != 0; i--) {
-                if (*(char*)((char*)p + 2)) {
+                if (*((char*)p + 2)) {
                     if (sel == -1 || *(short*)((char*)p - 2) == sel) {
                         *p = (short)(*p + (short)(int)v);
                     }
@@ -420,7 +420,7 @@ void C_vt62B198::Mul_598700(float v, int id)
         {
             short* p = (short*)((char*)this + 0x16e);
             for (int i = 3; i != 0; i--) {
-                if (*(char*)((char*)p + 2)) {
+                if (*((char*)p + 2)) {
                     if (sel == -1 || *(short*)((char*)p - 2) == sel) {
                         *p = (short)(*p * v + g_61c588);
                     }

@@ -21,7 +21,7 @@ TLoad62B224_598F10::TLoad62B224_598F10(C_vt621200* src, int copy)
     *(int*)this = 0x62b224;
     if (copy) {
         ((C_vt621200*)this)->Copy_477EA0(src);
-        *(char*)((char*)this + 4) = 0xf;
+        *((char*)this + 4) = 0xf;
     }
 }
 
@@ -47,7 +47,7 @@ TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, C_cluster_525610** tbl2, C_cluste
     *(int*)this = 0x62b224;
     if (load) {
         ((C_vt621200*)this)->Load_4781E0(fd, tbl2, tbl3);
-        *(char*)((char*)this + 4) = 0xf;
+        *((char*)this + 4) = 0xf;
     }
 }
 
@@ -91,7 +91,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
     *(int*)this = 0x62b224;
     if (rd) {
         ((C_vt621200*)this)->Read_4788C0(f, a2, a3, a4);
-        *(char*)((char*)this + 4) = 0xf;
+        *((char*)this + 4) = 0xf;
     }
 }
 
@@ -116,7 +116,7 @@ TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld)
     *(int*)this = 0x62b224;
     if (ld) {
         ((C_vt621200*)this)->Load_478DD0(fd, tbl, a3, a4);
-        *(char*)((char*)this + 4) = 0xf;
+        *((char*)this + 4) = 0xf;
     }
 }
 

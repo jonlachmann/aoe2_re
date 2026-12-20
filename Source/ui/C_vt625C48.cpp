@@ -273,19 +273,19 @@ int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
             }
             return 1;
         }
-        if (who == (C_vt621F6C*)delete_btn_7fc && code == 1 && *(char*)game_list_7ec->GetCurLineValueThunk_4BCE80())
+        if (who == delete_btn_7fc && code == 1 && *(char*)game_list_7ec->GetCurLineValueThunk_4BCE80())
         {
             Hook_4A2140(0x24ca, buf, 0x100);
             ((Sprintf1_500410)sub_5FCE14)(msg, buf, (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
             YesNoBox_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
         }
-        if (who == (C_vt621F6C*)game_list_7ec && code == 1)
+        if (who == game_list_7ec && code == 1)
         {
             EDIT500410->Set_4B3160((char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
             return code;
         }
-        if ((who == (C_vt621F6C*)save_btn_7f4 && code == 1) || (who == name_edit_7e8 && code == 0) ||
-            (who == (C_vt621F6C*)game_list_7ec && code == 3))
+        if ((who == save_btn_7f4 && code == 1) || (who == name_edit_7e8 && code == 0) ||
+            (who == game_list_7ec && code == 3))
         {
             char* nm = name_904;
             EDIT500410->GetTrimmed_4B4400(nm, 0x104);
@@ -313,7 +313,7 @@ int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
             }
             return 1;
         }
-        if ((who == (C_vt621F6C*)cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
+        if ((who == cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
         {
             if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
                 g_6645c4->Hook_41F730(0, 0);

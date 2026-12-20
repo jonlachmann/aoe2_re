@@ -121,7 +121,7 @@ void C_vt628A9C::SetState_5463D0(unsigned char s)
     ((TActList*)subActions_34)->Clear_4058C0();
     state_0c = s;
     if (s == 4) {
-        if (target_10 && ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->id_10 == 0x68) {
+        if (target_10 && target_10->master_08->id_10 == 0x68) {
             T5463D0Move* a = new T5463D0Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_5477D0());
             if (!a) {
                 SetState_4015F0(0xd);
@@ -182,7 +182,7 @@ char C_vt628A9C::Update_5464C0()
         SetTarget2_409B50(0);
     switch (state_0c) {
     case 4:
-        if (!target_10 || ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->id_10 != 0x68) {
+        if (!target_10 || target_10->master_08->id_10 != 0x68) {
             SetState_4015F0(0xd);
             break;
         }
@@ -211,11 +211,11 @@ char C_vt628A9C::Update_5464C0()
         break;
     case 6:
         if (target_10) {
-            C_vt627094* u = (C_vt627094*)actor_08;
+            C_vt627094* u = actor_08;
             T5464C0Fx* fx = (*((T5464C0Fx**)u->owner_0c->world_8c->players_4c))->Spawn_A4(0x11d, u->world_x_38, u->world_y_3c, u->world_z_40, 0);
             fx->Attach_E0(target_10, 0);
             int x, y;
-            if (((C_vt627094*)actor_08)->SoundPos_52C240(&x, &y)) {
+            if (actor_08->SoundPos_52C240(&x, &y)) {
                 C_cluster_51FB60* s = ((T5464C0Map*)((C_vt627094*)actor_08)->owner_0c->world_8c->sounds_3c)->snd_660;
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
@@ -226,7 +226,7 @@ char C_vt628A9C::Update_5464C0()
     case 1:
         return 1;
     case 13:
-        ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x1f9, 0x267, 0, 0);
+        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

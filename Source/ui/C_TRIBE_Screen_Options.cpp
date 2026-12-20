@@ -3937,7 +3937,7 @@ int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, in
             SetRedraw_20(1);
             return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
         }
-    } else if (code == 2 && who == (C_vt621F6C*)groupList_81c) {
+    } else if (code == 2 && who == groupList_81c) {
         group_838 = groupList_81c->GetSelection_4BD3E0();
         FillKeys_504560(group_838);
         return M_4A6360((class T4A6360Panel*)who, code, id1, id2);

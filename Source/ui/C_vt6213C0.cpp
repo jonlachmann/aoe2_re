@@ -270,7 +270,7 @@ void C_vt6213C0::Dtor_47BC70()
         sub_5F90B0(ob);
         g_66db74 = 0;
     }
-    if ((M6213Copy*)field_9150) {
+    if (field_9150) {
         if (((M6213Copy*)field_9150)->objs)
             sub_5F90B0(((M6213Copy*)field_9150)->objs);
         if (((M6213Copy*)field_9150)->terrain)
@@ -1271,7 +1271,7 @@ char C_vt6213C0::Get_47F770(int* a2, int* a3)
     int* v3 = this->field_9150;
     if (v3) {
         *a2 = *(int*)((char*)v3 + 4);
-        *a3 = *(int*)(this->field_9150 + 2);
+        *a3 = *(this->field_9150 + 2);
         return 1;
     }
     return 0;

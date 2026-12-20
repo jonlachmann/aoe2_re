@@ -2846,7 +2846,7 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
     }
     TPtList_4A6ED0 list(-1);
     C_vt62D238* w = World();
-    C_cluster_483790* pf = ((TUGObj74_46FE80*)w->obj_74)->Find_487370(((C_vt627094*)nearest_B8)->master_08);
+    C_cluster_483790* pf = ((TUGObj74_46FE80*)w->obj_74)->Find_487370(nearest_B8->master_08);
     if (pf)
         pf->FindPath_483F00((C_cluster_483790_Path*)&list, NB46FE80(this)->world_x_38, NB46FE80(this)->world_y_3c, x, z,
                             NB46FE80(this)->master_08->radius_x_34 + target_radius_364, flag, NB46FE80(this)->owner_int_0c, 0, 0);
@@ -3897,7 +3897,7 @@ void C_vt620A64::M_472970(int a)
     int i;
     g_66d4bc = 0;
     for (i = 0; i < count_D0; i++) {
-        C_vt627094* u = (C_vt627094*)World()->GetObject_5EA420(ids_D8[i]);
+        C_vt627094* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->master_08->cls_16 == 13 &&
             (u->master_08->id_10 == 0x23 || u->master_08->id_10 == 0x1a6 || u->master_08->id_10 == 0x224))
             g_66d4c0[g_66d4bc++] = u->id_04;
@@ -4056,11 +4056,11 @@ MATCH_FUNC(0x488850)
 int C_vt620A64::Tick_488850(int a, int b)
 {
     M_488930(a, b);
-    *(float*)&field_64.c = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(*(float*)&field_64.c, *(float*)&field_70.c,
+    field_64.c = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(field_64.c, field_70.c,
                                             World()->DeltaSec_5EB2F0(), (int)pos_04);
-    ((C_cluster_489C60*)this)->Move_489EF0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.c);
-    ((C_cluster_489C60*)this)->Move_489FB0(World()->DeltaSec_5EB2F0() * *(float*)&field_64.a);
-    ((C_cluster_489C60*)this)->Move_489F50(World()->DeltaSec_5EB2F0() * *(float*)&field_64.b);
+    ((C_cluster_489C60*)this)->Move_489EF0(World()->DeltaSec_5EB2F0() * field_64.c);
+    ((C_cluster_489C60*)this)->Move_489FB0(World()->DeltaSec_5EB2F0() * field_64.a);
+    ((C_cluster_489C60*)this)->Move_489F50(World()->DeltaSec_5EB2F0() * field_64.b);
     *(TUG30*)pos_04 = *(TUG30*)&pos_34;
     return 1;
 }

@@ -595,7 +595,7 @@ void C_vt62C064::Set_5AE500(int a, unsigned char b)
 MATCH_FUNC(0x5AE520)
 void C_vt62C064::DrawBorder_5AE520()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     if (frameMode_180 == 0)
         return;
     if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_frame", 1))
@@ -646,7 +646,7 @@ void C_vt62C064::DrawBorder_5AE520()
 MATCH_FUNC(0x5AE710)
 void C_vt62C064::Draw_5AE710()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     b->Draw_4A0A50();
     b->need_redraw_38 = 0;
     if (!b->render_area_20 || !b->visible_70 || !b->active_6c)
@@ -684,7 +684,7 @@ struct T5AE770Fields {
 MATCH_FUNC(0x5AE770)
 void C_vt62C064::DrawAxis_5AE770()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     T5AE770View* v = (T5AE770View*)this;
     T5AE770Fields* f = (T5AE770Fields*)this;
     char buf[100];
@@ -742,7 +742,7 @@ void C_vt62C064::DrawAxis_5AE770()
 WIP_FUNC(0x5AEAA0)
 void C_vt62C064::DrawBackground_5AEAA0()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     if (shape_154 != 0) {
         if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_background_shape", 1))
             return;
@@ -814,7 +814,7 @@ public:
 MATCH_FUNC(0x5AEC30)
 void C_vt62C064::M_5AEC30()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     T5AEC30View* v = (T5AEC30View*)this;
     if (shape_15c == 0 || shape_15c->count_18 == 0)
         return;
@@ -857,7 +857,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     int fill;
     int edge;
     unsigned int r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), 0xffffff);
@@ -1542,7 +1542,7 @@ WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack
 // W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
 void C_vt62C064::DrawTimeline_5AFE40()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     if (!enabled_1c0)
         return;
     if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_timeline", 1))
@@ -1647,7 +1647,7 @@ extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, 
 MATCH_FUNC(0x5B0220)
 void C_vt62C064::DrawSpecialEvent_5B0220()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     if (!enabled_1c0)
         return;
     if (b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_special_event", 1)) {
@@ -1746,7 +1746,7 @@ extern void* __cdecl sub_5F8F60(int size);        // operator new
 MATCH_FUNC(0x5B0530)
 void C_vt62C064::Rebuild_5B0530()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     if (items_1e0) {
         for (int i = 0; i < count_1dc; i++) {
             S5B0910* p = items_1e0[i];
@@ -2012,7 +2012,7 @@ int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, i
             } else
                 fonts[i] = 0;
         }
-        if ((*out)->Setup16_4BA190(((C_vt621F6C*)this)->render_area_20, a1, x, y, w, h, fonts, m4, m8,
+        if ((*out)->Setup16_4BA190(this->render_area_20, a1, x, y, w, h, fonts, m4, m8,
                              0, 0, 0, 0, 0, 0, 0)) {
             if (a9) {
                 if (a10)
@@ -2040,7 +2040,7 @@ int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, i
 MATCH_FUNC(0x5B0C30)
 void C_vt62C064::PlaceNames_5B0C30()
 {
-    C_vt621F6C* b = (C_vt621F6C*)this;
+    C_vt621F6C* b = this;
     int x = b->GetX_47DA00() + 6;
     for (int i = 1; i < lastPlayer_1c8; i++) {
         char civ[128];

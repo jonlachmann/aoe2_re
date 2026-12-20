@@ -25,7 +25,7 @@ MATCH_FUNC(0x408F00)
 C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)((S589AF0*)a2);
+    this->task_30 = (S589AF0*)a2;
     *(void**)this = &g_vt_61D1D8f;
     this->actionType_04 = 0xc;
     this->targetX_20 = a3;
@@ -82,7 +82,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
         if (task_30)
             a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)task_30->moveGfx_34));
         else
-            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)((C_vt627094*)actor_08)->master_08->standing_graphic_18));
+            a = new N408F90(actor_08, targetX_20, targetY_24, targetZ_28, 0.3f, ((int)actor_08->master_08->standing_graphic_18));
         if (a == 0) {
             SetState_4015F0(2);
             return;
@@ -92,7 +92,7 @@ void C_vt61D1D8::SetState_408F90(unsigned char st)
         return;
     }
     case 2:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)((C_vt627094*)actor_08)->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         return;
     }
 }

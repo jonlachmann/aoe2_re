@@ -404,7 +404,7 @@ void C_vt622744::M_4B1B40(int v)
     if (text_f8 != 0)
     {
         ((C_pnl_lst*)text_f8)->SetFrame_4BBBD0(v, field_13c);
-        ((C_vt621F6C*)this)->SetRedraw_20(1);
+        this->SetRedraw_20(1);
     }
 }
 
@@ -1970,7 +1970,7 @@ __int16 C_pnl_lst::RowAt_4B5DD0(int a2, int a3)
         v4 = this->field_158 + 2 * v3 - 1;
     int v5 = this->topLine_100
         + (a3 - this->borderWidth_198 - this->y_10 - v3) / v4;
-    if (*(unsigned char*)GetLineText_11C(v5) == 0)
+    if (*GetLineText_11C(v5) == 0)
         return -1;
     return (__int16)v5;
 }

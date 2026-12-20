@@ -227,7 +227,7 @@ void C_global_66451C::M_426110()
     CloseSession_42F820();
     ReleaseComm_42F8E0();
     FreeHostOptions_42FB90();
-    delete (V426110*)(char*)closeDlg_206c;
+    delete (V426110*)closeDlg_206c;
     ClearReceivingFile_430A70();
     delete (V426110*)log_160c;
     if (cmdLog_1610) {
@@ -1423,7 +1423,7 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
         if (data[0xc] && !closeDlg_206c && turn_10c8 > 7) {
             void* scr;
             if (!g_75ff38 && (me = GetMe_42D470(), !g_6645c4->array_1095[me]) && g_6645c4->world_41C
-                && !g_6645c4->world_41C->game_state_29 && (scr = (void*)g_6645c4->field_149c) != 0
+                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->field_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
                 g_6645c4->UnregisterPanels_5B1560(0);
@@ -1546,7 +1546,7 @@ MATCH_FUNC(0x428AA0)
 void C_global_66451C::SetStopTurn_428AA0(int player, int turn)
 {
     if (closeDlg_206c)
-        ((C_vt6203EC*)(char*)closeDlg_206c)->SetVote_45C2F0(player, 4);
+        ((C_vt6203EC*)closeDlg_206c)->SetVote_45C2F0(player, 4);
     stopTurn_13bc[player] = turn;
 }
 
@@ -4065,7 +4065,7 @@ void C_global_66451C::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
     *(int*)((char*)this + a1 * 4 + 0x1f8c) = 0;
     *(int*)((char*)this + a1 * 4 + 0x1d70) = 0;
     *(int*)((char*)this + a1 * 4 + 0x2014) = 0xe;
-    *(char*)((char*)this + a1 + 0x1fdc) = 0;
+    *((char*)this + a1 + 0x1fdc) = 0;
     *(int*)((char*)this + a1 * 4 + 0x203c) = 0;
     *(int*)((char*)this + a1 * 4 + 0x1fb4) = 0;
     dpId_1e44[a1] = a2;
@@ -6309,7 +6309,7 @@ void C_global_66451C::M_431F50(char* name, int checksum)
     for (int i = 1; i < 9; i++)
         M_433500(i, 4);
     if (closeDlg_206c)
-        ((C_dlg_45C880*)(char*)closeDlg_206c)->Close_45C880();
+        ((C_dlg_45C880*)closeDlg_206c)->Close_45C880();
     if (IsHost_42D490())
         M_4256A0(0);
     M_4329F0(0, PlayerName_42DB70(me_10e0));

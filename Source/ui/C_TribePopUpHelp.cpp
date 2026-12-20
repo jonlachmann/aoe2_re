@@ -293,7 +293,7 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
         int y = yb;
         if (y > h - b - 10)
             y = 0;
-        ((C_vt621F6C*)txt_188)->slot_07(x, y, tw, h - (yb + yb));
+        txt_188->slot_07(x, y, tw, h - (yb + yb));
     }
 }
 #endif
@@ -360,7 +360,7 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
         int th = h - rows * 40 - border_198;
         if (th < ty)
             th = h;
-        ((C_vt621F6C*)txt_188)->M_4A0890(tx, ty, width_184, th);
+        txt_188->M_4A0890(tx, ty, width_184, th);
         return;
     }
     field_fc = 0;

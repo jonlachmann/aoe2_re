@@ -66,7 +66,7 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     }
     int i;
     for (i = 0; i < count_18; i++)
-        items_10[i] = (T5BF470*)new Trig_5BEF80(fd, this);
+        items_10[i] = new Trig_5BEF80(fd, this);
     if (g_65dcf8 >= 1.4) {
         for (i = 0; i < count_18; i++)
             sub_4BE980(fd, &order_14[i], 4);

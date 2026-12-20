@@ -1073,7 +1073,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
-            cur = Cost_582960(((C_vt627094*)t)->master_08->id_10);
+            cur = Cost_582960(t->master_08->id_10);
         }
     } else if (u->type_08->cls_16 != 4 && u->Get_52BDA0()->Id_5BF820() != -1
                && u->Get_52BDA0()->Id_5BF820() != 0x262) {
@@ -1088,7 +1088,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
     int tid = player_f4->sites_1658.Pick_56A0A0(u);
     if (tid < 0)
         return 0;
-    C_vt627094* t = (C_vt627094*)player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
+    C_vt627094* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
     if (!t)
         return 0;
     if (Cost_582960(t->master_08->id_10) <= cur)

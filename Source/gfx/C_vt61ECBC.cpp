@@ -129,9 +129,9 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
     if (have_824[9])
         edit_804->SetText_4B3160(buf_858[9]);
     C_vt621F6C* ring[3];
-    ring[0] = (C_vt621F6C*)edit_804;
-    ring[1] = (C_vt621F6C*)ok_818;
-    ring[2] = (C_vt621F6C*)cancel_81c;
+    ring[0] = edit_804;
+    ring[1] = ok_818;
+    ring[2] = cancel_81c;
     slot54_4A1FF0(ring, 3);
     SetCurrChild_4A1DD0(edit_804);
 }

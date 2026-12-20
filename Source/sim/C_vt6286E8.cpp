@@ -319,13 +319,13 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             SetState_4015F0(2);
             return;
         }
-        ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x202, 0x261, target_id_40, 0);
+        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x261, target_id_40, 0);
         timer_2C = -10.0f;
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Idle_542680());
+        actor_08->SetGraphic_52A380(Idle_542680());
         break;
     case 2:
         timer_2C = 0;
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Idle_542680());
+        actor_08->SetGraphic_52A380(Idle_542680());
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -350,9 +350,9 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             SetState_4015F0(0xd);
             return;
         }
-        targetX_20 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_x_38;
+        targetX_20 = (target_10)->world_x_38;
         targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
-        targetZ_28 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_z_40;
+        targetZ_28 = (target_10)->world_z_40;
         T5415A0Move* a = new T5415A0Move(actor_08, ((C_vt61CE24*)target_10), task_30->workRange_24, Task_542660());
         if (!a) {
             SetState_4015F0(0xd);
@@ -364,7 +364,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
     }
     case 6:
         timer_2C = 0;
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Task_542660());
+        actor_08->SetGraphic_52A380(Task_542660());
         break;
     case 7:
         if (task_30->gatherType_30 == 1)
@@ -373,12 +373,12 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             timer_2C = 0;
         this->Release_5429A0(0);
         if (task_30->gatherType_30 == 1)
-            ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)task_30->procGfx_38));
+            actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         break;
     case 8: {
-        C_vt627094* u = (C_vt627094*)actor_08;
+        C_vt627094* u = actor_08;
         if (u->attribute_amount_held_44 > 0.0f) {
             int site = -1;
             switch (u->attribute_type_held_4c) {
@@ -405,11 +405,11 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
                 a->SetByte_409E10(1);
                 return;
             }
-            ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x203, 0x261, 0, 0);
+            ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x261, 0, 0);
             SetState_4015F0(2);
             return;
         }
-        if (target_10 && ((C_vt627094*)((C_vt61CE24*)target_10))->attribute_amount_held_44 <= 0.0f && !u->M_407BC0(((C_vt621200*)((C_vt627094*)((C_vt61CE24*)target_10))->master_08)->id_10))
+        if (target_10 && ((C_vt627094*)((C_vt61CE24*)target_10))->attribute_amount_held_44 <= 0.0f && !u->M_407BC0((target_10)->master_08->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
         break;
@@ -418,7 +418,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
     case 13:
     case 14:
         timer_2C = 0;
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Idle_542680());
+        actor_08->SetGraphic_52A380(Idle_542680());
         break;
     }
 }

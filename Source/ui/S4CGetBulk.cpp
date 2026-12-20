@@ -312,7 +312,7 @@ float Get_4CEAD0()
 MATCH_FUNC(0x4CEAE0)
 char S4CGetBulk::Get_4CEAE0(int index)
 {
-    return *(char*)((char*)this + 0x13dc + index);
+    return *((char*)this + 0x13dc + index);
 }
 
 // 0x4CECF0 — player's +0x18F0 type 1..5, 0 for anything else.

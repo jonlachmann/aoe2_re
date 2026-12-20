@@ -177,7 +177,7 @@ void C_vt628B7C::SetState_546B40(unsigned char s)
     case 6: {
         C_vt61CE24* u = actor_08;
         T628B7CType* t = ((T628B7CPlayer*)u->owner_0c)->types_74[type_40];
-        if (t == 0 || u->object_state_48 != 2 || t->w180 != ((C_vt620C7C*)u->master_08)->id_10)
+        if (t == 0 || u->object_state_48 != 2 || t->w180 != u->master_08->id_10)
             SetState_4015F0(1);
         break;
     }

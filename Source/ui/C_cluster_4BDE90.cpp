@@ -87,7 +87,7 @@ void* S4BE010::ReadString_4BE010(int a1, int a2)
 {
     int b = 1;
     int a = 0xff;
-    void* self = (void*)((char*)this + 0x10);
+    void* self = ((char*)this + 0x10);
     int rc;
     if (a1)
         rc = g_61C004(hkcu_04, a2, 0, &b, self, &a);

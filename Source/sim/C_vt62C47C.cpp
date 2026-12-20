@@ -531,7 +531,7 @@ void C_vt62C47C::Apply_5C1A50()
                 ((C_vt62B5A0**)world_08->players_4c)[p]->SetStance_5A47A0(j, s);
             }
         }
-        ((C_vt622368*)((C_vt62B5A0**)world_08->players_4c)[p])->ResetStance_4AD420((char)f4c8c[p - 1]);
+        ((C_vt62B5A0**)world_08->players_4c)[p]->ResetStance_4AD420((char)f4c8c[p - 1]);
     }
 }
 

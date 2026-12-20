@@ -602,14 +602,14 @@ int C_vt620E50::Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
     sub_4BE980(fd, &attack_count_128, 2);
     if (attack_count_128 > 0) {
         attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
-        sub_4BE980(fd, (char*)(void*)attacks_12c, attack_count_128 * 4);
+        sub_4BE980(fd, attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     sub_4BE980(fd, &armor_count_122, 2);
     if (armor_count_122 > 0) {
         armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
-        sub_4BE980(fd, (char*)(void*)armors_124, armor_count_122 * 4);
+        sub_4BE980(fd, armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
     }
@@ -783,14 +783,14 @@ int C_vt620E50::Load_475720(int fd, void** tbl, int a3, int a4)
     sub_4BE980(fd, &attack_count_128, 2);
     if (attack_count_128 > 0) {
         attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
-        sub_4BE980(fd, (char*)(void*)attacks_12c, attack_count_128 * 4);
+        sub_4BE980(fd, attacks_12c, attack_count_128 * 4);
     } else {
         attacks_12c = 0;
     }
     sub_4BE980(fd, &armor_count_122, 2);
     if (armor_count_122 > 0) {
         armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
-        sub_4BE980(fd, (char*)(void*)armors_124, armor_count_122 * 4);
+        sub_4BE980(fd, armors_124, armor_count_122 * 4);
     } else {
         armors_124 = 0;
     }
@@ -2136,7 +2136,7 @@ int C_vt621200::Load_4781E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
     dying_sound_48 = s3_1 >= 0 ? tbl3[s3_1] : 0;
     train_sound_44 = s3_2 >= 0 ? tbl3[s3_2] : 0;
     damage_sound_4c = s3_3 >= 0 ? tbl3[s3_3] : 0;
-    standing_graphic_18 = (C_cluster_525610*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
+    standing_graphic_18 = (s2_0 >= 0 ? tbl2[s2_0] : 0);
     standing_graphic2_1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
     dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
     undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
@@ -2178,11 +2178,11 @@ int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
     type = 10;
     id_10 = (short)a4;
     ((TMasterScan53)sub_5FE1FC)(f, (char*)ADDR(0x652e68), name, &lang_name_0c, &lang_creation_0e, &cls_16,
-        &s2_0, &s2_1, &s2_2, &s2_3, &b28, &hit_points_2a, &line_of_sight_2c, &b30, &radius_x_34, &radius_y_38, (float*)&height_3c,
+        &s2_0, &s2_1, &s2_2, &s2_3, &b28, &hit_points_2a, &line_of_sight_2c, &b30, &radius_x_34, &radius_y_38, &height_3c,
         &dead_unit_id_50, &b52, &b53, &icon_id_54, &b56, &portrait_58, &b5a, &border_terrain_a_5C, &border_terrain_b_5E, &foundation_a_60, &foundation_b_62,
-        (float*)&alt_radius_x_64, (float*)&alt_radius_y_68, &b6c, &b6d, &b6e, &s3_2, &b70, &resource_capacity_84,
-        (float*)&multiple_attribute_mode_8c, (float*)&resource_decay_88, &b93, &b94, &b95, &b96, &b97, &b98,
-        &lang_help_a4, &lang_hotkey_text_a8, &hotkey_ac, &bb1, &bb2, &bb3, &bb4, &bb5, &outline_x_b8, &outline_y_bc, (float*)&outline_z_c0);
+        &alt_radius_x_64, &alt_radius_y_68, &b6c, &b6d, &b6e, &s3_2, &b70, &resource_capacity_84,
+        &multiple_attribute_mode_8c, &resource_decay_88, &b93, &b94, &b95, &b96, &b97, &b98,
+        &lang_help_a4, &lang_hotkey_text_a8, &hotkey_ac, &bb1, &bb2, &bb3, &bb4, &bb5, &outline_x_b8, &outline_y_bc, &outline_z_c0);
     for (i = 0; i < 3; i++) {
         ((TMasterScan3m)sub_5FE1FC)(f, (char*)ADDR(0x652e5c), &resource_type_72[i], &resource_amount_78[i], &t90);
         resource_mode_90[i] = (char)t90;
@@ -2209,7 +2209,7 @@ int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
     occlusion_mode_a0 = (char)ba0;
     obstruction_type_a1 = (char)ba1;
     obstruction_class_a2 = (char)ba2;
-    standing_graphic_18 = (C_cluster_525610*)(s2_0 >= 0 ? tbl2[s2_0] : 0);
+    standing_graphic_18 = (s2_0 >= 0 ? tbl2[s2_0] : 0);
     standing_graphic2_1c = s2_1 >= 0 ? tbl2[s2_1] : 0;
     dying_graphic_20 = s2_2 >= 0 ? tbl2[s2_2] : 0;
     undead_graphic_24 = s2_3 >= 0 ? tbl2[s2_3] : 0;
@@ -2240,7 +2240,7 @@ int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
         outline_x_b8 = radius_x_34;
     if (outline_y_bc == 0.0f)
         outline_y_bc = radius_y_38;
-    if (*(float*)&outline_z_c0 == 0.0f)
+    if (outline_z_c0 == 0.0f)
         outline_z_c0 = height_3c;
     copy_id_12 = id_10;
     base_id_14 = id_10;

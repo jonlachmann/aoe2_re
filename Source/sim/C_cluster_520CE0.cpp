@@ -1252,7 +1252,7 @@ void C_cluster_520CE0::M_5204C0()
 {
     for (int i = 0; i < *(int*)((char*)this + 0x79c); i++)
         ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Play_520A80(
-            *(char*)((char*)this + i + 0x69c));
+            *((char*)this + i + 0x69c));
 }
 
 // 0x521500 — sweep the +0x598 entries through Find_5219E0; for each hit,

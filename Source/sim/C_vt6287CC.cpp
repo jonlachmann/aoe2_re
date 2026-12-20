@@ -73,7 +73,7 @@ MATCH_FUNC(0x542B40)
 void C_vt6287CC::Activate_542B40(char a)
 {
     if (target_10) {
-        short c = ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->cls_16;
+        short c = target_10->master_08->cls_16;
         if (c != 0x15 && c != 2 && c != 0x14 && c != 0x16 && c != 0x35)
             SetState_4015F0(4);
     } else
@@ -111,9 +111,9 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x202, 0x25b, 0, 0);
+        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
     case 2:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((T542B80Master*)((C_vt627094*)actor_08)->master_08)->task_18);
+        actor_08->SetGraphic_52A380(((T542B80Master*)actor_08->master_08)->task_18);
         return;
     case 11: {
         T542B80Move3* a = new T542B80Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
@@ -126,9 +126,9 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
         return;
     }
     case 4: {
-        targetX_20 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_x_38;
+        targetX_20 = (target_10)->world_x_38;
         targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
-        targetZ_28 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_z_40;
+        targetZ_28 = (target_10)->world_z_40;
         float range = 0.1f;
         T542B80Res* r = ((T542B80Player*)((C_vt627094*)actor_08)->owner_0c)->res_a8;
         if (r->range_168 != 0.0f)
@@ -143,13 +143,13 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
         return;
     }
     case 6:
-        targetX_20 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_x_38;
+        targetX_20 = (target_10)->world_x_38;
         targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
-        targetZ_28 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_z_40;
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)task_30->moveGfx_34));
+        targetZ_28 = (target_10)->world_z_40;
+        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
         return;
     case 7:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
@@ -182,7 +182,7 @@ char C_vt6287CC::Update_542E00()
     }
     if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && (((C_vt61CE24*)target_10)->object_state_48 != 2 || ((C_vt61CE24*)target_10)->hp_30 < 0.5f)) {
+    if (target_10 && (((C_vt61CE24*)target_10)->object_state_48 != 2 || target_10->hp_30 < 0.5f)) {
         SetTarget_402960(0);
         SetState_4015F0(3);
         return 0;
@@ -248,16 +248,16 @@ char C_vt6287CC::Update_542E00()
                 SetState_4015F0(3);
                 break;
             }
-            targetX_20 = ((C_vt61CE24*)target_10)->world_x_38;
+            targetX_20 = target_10->world_x_38;
             targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
-            targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
+            targetZ_28 = target_10->world_z_40;
             actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0);
         }
         float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
         float m = ((T542E00Res*)actor_08->owner_0c->attrs)->rate_164;
         if (m > 0.0f)
             amount *= m;
-        char r = ((C_vt61CE24*)target_10)->Heal_94(amount);
+        char r = target_10->Heal_94(amount);
         if (r == 1) {
             SetState_4015F0(3);
             break;

@@ -172,7 +172,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
         break;
     }
     case 6:
-        if (!((T5BD640Obj*)obj1))
+        if (!obj1)
             r = 1;
         break;
     case 7:
@@ -206,7 +206,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
     case 14: {
         T5BD640Obj* c = ((T5BD640ObjV*)obj1)->Container_d8();
         if (c) {
-            if (((T5BD640Obj*)obj2) && ((T5BD640Obj*)obj2) == c)
+            if (obj2 && ((T5BD640Obj*)obj2) == c)
                 r = 1;
             else if (field_0c[4] >= 0 && c->type_8->id_10 == field_0c[4])
                 r = 1;
@@ -220,12 +220,12 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
         break;
     }
     case 15:
-        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && ((T5BD640Obj*)obj1)
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && obj1
             && APP_5BD640->View_2c()->Visible_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
             r = 1;
         break;
     case 16:
-        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && ((T5BD640Obj*)obj1)
+        if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && obj1
             && !APP_5BD640->View_2c()->Visible_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
             r = 1;
         break;

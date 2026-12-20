@@ -123,7 +123,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         targetX_20 = target_10->world_x_38;
         targetY_24 = target_10->world_y_3c;
         targetZ_28 = target_10->world_z_40;
-        if (((C_vt627094*)actor_08)->master_08->id_10 == 0x252 && target_10->master_08->type_04 == 0x50)
+        if (actor_08->master_08->id_10 == 0x252 && target_10->master_08->type_04 == 0x50)
             range = 1.0f;
         T53CD90Action5* a = new T53CD90Action5(((C_vt627094*)actor_08), target_10, range, ((int)task_30->moveGfx_34));
         if (a)
@@ -226,7 +226,7 @@ extern float g_628114;
 MATCH_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
-    C_vt627094* u = ((C_vt627094*)actor_08);
+    C_vt627094* u = actor_08;
     short x0 = (short)u->world_x_38 - 3;
     short cy = (short)u->world_y_3c;
     short y0 = cy - 3;
@@ -267,7 +267,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                     continue;
                 if (o->object_state_48 != 2)
                     continue;
-                C_vt627094* self = ((C_vt627094*)actor_08);
+                C_vt627094* self = actor_08;
                 int sp = 0;
                 if (self->master_08->id_10 == 0x252 && ((T6280B4Res*)op->attrs)->f184 > 0.0f)
                     sp = 1;

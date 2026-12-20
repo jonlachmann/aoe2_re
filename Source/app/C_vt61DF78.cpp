@@ -2076,7 +2076,7 @@ int C_vt61DF78::RegisterWindowClass_41D5D0()
     wc.hInst = (void*)(size_t)CfgI(0x410);
     wc.cls = (char*)"AOE matched menu";
     wc.icon = (void*)(size_t)Native_LoadIcon(
-        (int)(size_t)CfgI(0x410), (char*)(Cfg() != 0 ? Cfg() + 0x61c : 0));
+        (int)(size_t)CfgI(0x410), (Cfg() != 0 ? Cfg() + 0x61c : 0));
     int ok = Native_RegisterClass(&wc);
     return ok != 0;
 #else
@@ -2166,7 +2166,7 @@ int C_vt61DF78::CreateMainWindow_41D6A0()
     *(int*)((char*)this + 0x28) = hwnd;
     *(int*)((char*)this + 0x2c) = 1;
     cv_win_handle = hwnd;
-    *(int*)&g_664528 = hwnd;
+    g_664528 = hwnd;
     return 1;
 #else
     TRect41D6A0 wr;
@@ -2752,7 +2752,7 @@ int C_vt61DF78::SetupSound_41E070()
 #endif
             if (((C_cluster_5200F0*)s1)->Get_520400() != 0)
             {
-                *(int*)&g_664518 = (int)(size_t)s1;
+                g_664518 = (int)(size_t)s1;
                 int r = Regctx()->ReadInt_4BE080(
                     1, (int)(size_t)ADDR(0x64d844));
                 int v = -1;
@@ -4300,7 +4300,7 @@ int C_vt61DF78::Setup_41BC80()
         {
             obj->Init_462B50();
             *(void**)((char*)this + 0x1b0) = obj;
-            *(int*)&g_664514 = (int)(size_t)obj;
+            g_664514 = (int)(size_t)obj;
         }
         else
             return 0;
@@ -4385,7 +4385,7 @@ int C_vt61DF78::Idle_420450()
             (int)hwnd_28, 0x113, 0, 0);
         g_6645c4->Add_41C800(0xf, tick() - t);
         int t2 = tick();
-        if (((void *)this->soundManager_90) != 0)
+        if (this->soundManager_90 != 0)
             ((C_cluster_520CE0*)(((void *)this->soundManager_90)))->M_5214E0();
         g_6645c4->Add_41C800(0x10, tick() - t2);
     }
@@ -4684,7 +4684,7 @@ int C_vt61DF78::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     }
     if (*(int*)ADDR(0x6645ac))
     {
-        if (((void *)this->mousePtr_1E8))
+        if (this->mousePtr_1E8)
         {
             (((T4208F0Ptr *)this->mousePtr_1E8))->Reattach_48A670(this->drawArea_6C);
             if (this->field_1f4)

@@ -546,7 +546,7 @@ int C_vt61CE24::Init_407E80(int a1, int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x408060)
 void C_vt61CE24::OrderTask_408060(void* a1, float a2, float a3, float a4)
 {
-    if (a1 != (void*)this)
+    if (a1 != this)
     {
         Order_408370(a1, a2, a3, a4, 0, -1);
         this->orders_134++;
@@ -603,7 +603,7 @@ char C_vt61CE24::MoveTo_408200(C_vt61CE24* target, float x, float y, float z)
 MATCH_FUNC(0x408330)
 void C_vt61CE24::OrderTaskMode1_408330(void* a1, float a2, float a3, float a4)
 {
-    if (a1 != (void*)this)
+    if (a1 != this)
     {
         Order_408370(a1, a2, a3, a4, 1, -1);
         this->orders_134++;
@@ -720,7 +720,7 @@ MATCH_FUNC(0x4080A0)
 int C_vt61CE24::TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5)
 {
     *a5 = 0;
-    if (a1 != (void*)this) {
+    if (a1 != this) {
         T4080A0Task* task = (T4080A0Task*)((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
         if (!task && ((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
@@ -755,7 +755,7 @@ int C_vt61CE24::TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a
 MATCH_FUNC(0x408680)
 void* C_vt61CE24::TaskMaster_408680(void* a1, float a2, float a3, float a4)
 {
-    if (a1 != (void*)this && ((T408370Master*)master_08)->b_10c) {
+    if (a1 != this && ((T408370Master*)master_08)->b_10c) {
         if (((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
             return master_08;
         if (((T408370Master*)master_08)->b_10c) {

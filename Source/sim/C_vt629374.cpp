@@ -121,7 +121,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        SetTarget_402960((C_vt61CE24*)((T54C850Map*)((C_vt627094*)actor_08)->owner_0c->list_78)->M_49A920(0x6d, ((C_vt627094*)actor_08)->world_x_38, ((C_vt627094*)actor_08)->world_y_3c, 1, 2, ((C_vt627094*)actor_08)));
+        SetTarget_402960((C_vt61CE24*)((T54C850Map*)((C_vt627094*)actor_08)->owner_0c->list_78)->M_49A920(0x6d, actor_08->world_x_38, ((C_vt627094*)actor_08)->world_y_3c, 1, 2, actor_08));
         if (target_10) {
             SetState_4015F0(4);
             return;
@@ -129,7 +129,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
         SetState_4015F0(2);
         return;
     case 2:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)((C_vt627094*)actor_08)->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -148,9 +148,9 @@ void C_vt629374::SetState_54C850(unsigned char s)
     }
     case 4: {
         if (target_10) {
-            targetX_20 = ((C_vt61CE24*)target_10)->world_x_38;
+            targetX_20 = target_10->world_x_38;
             targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
-            targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
+            targetZ_28 = target_10->world_z_40;
         }
         T54C850Move* a = new T54C850Move(((C_vt627094*)actor_08), target_10, 0, 0);
         if (!a) {
@@ -163,7 +163,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     }
     case 1:
     case 13:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(((int)((C_vt627094*)actor_08)->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         return;
     }
 }
@@ -227,7 +227,7 @@ char C_vt629374::Update_54CAB0()
 {
     A54CAB0* self = (A54CAB0*)this;
     if (self->target_id_18 != -1) {
-        C_vt627094* u = ((C_vt627094*)self->unit_08->owner_0c->world_8c->GetObject_5EA420(self->target_id_18));
+        C_vt627094* u = self->unit_08->owner_0c->world_8c->GetObject_5EA420(self->target_id_18);
         if (u == 0) {
             self->V_54((int)u);
             if (self->state_0c != 2) {

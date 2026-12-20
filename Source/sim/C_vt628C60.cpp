@@ -122,7 +122,7 @@ void C_vt628C60::SetState_547380(unsigned char s)
     ((TActList*)subActions_34)->Clear_4058C0();
     state_0c = s;
     if (s == 4) {
-        if (target_10 && ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->cls_16 == 0x2a) {
+        if (target_10 && target_10->master_08->cls_16 == 0x2a) {
             T547380Move* a = new T547380Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_5477D0());
             if (!a) {
                 SetState_4015F0(0xd);

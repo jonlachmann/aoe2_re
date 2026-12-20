@@ -96,6 +96,6 @@ unsigned char C_vt622368::Valid_4AD430()
 MATCH_FUNC(0x4AD440)
 char C_vt622368::Stance_4AD440(int index)
 {
-    char* base = (char*)diplomacy;
+    char* base = diplomacy;
     return base[index];
 }

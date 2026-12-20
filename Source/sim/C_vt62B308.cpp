@@ -337,12 +337,12 @@ bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char 
 MATCH_FUNC(0x599B40)
 bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
 {
-    C_vt6213C0* m = (C_vt6213C0*)this;
+    C_vt6213C0* m = this;
     int minx = x0;
     int miny = y0;
     int maxx = x0;
     int maxy = y0;
-    void* player = ((C_vt62C9CC*)m->world_8ee8)->players_4c[((C_vt62C9CC*)m->world_8ee8)->curr_player_94];
+    void* player = m->world_8ee8->players_4c[m->world_8ee8->curr_player_94];
     if (x0 < 0)
         x0 = 0;
     if (x1 >= m->width)
@@ -358,14 +358,14 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
     dy = dy / n;
     double fx = x0;
     double fy = y0;
-    ((C_vt6213C0*)this)->Paste_024(x0, y0, &minx, &miny, &maxx, &maxy);
+    this->Paste_024(x0, y0, &minx, &miny, &maxx, &maxy);
     for (int k = 0; k < n; k++) {
         fx += dx;
         fy += dy;
-        ((C_vt6213C0*)this)->Paste_024((int)fx, (int)fy, &minx, &miny, &maxx, &maxy);
+        this->Paste_024((int)fx, (int)fy, &minx, &miny, &maxx, &maxy);
     }
     if (x1 != fx || y1 != fy)
-        ((C_vt6213C0*)this)->Paste_024(x1, y1, &minx, &miny, &maxx, &maxy);
+        this->Paste_024(x1, y1, &minx, &miny, &maxx, &maxy);
     minx--;
     miny--;
     maxx++;
@@ -378,7 +378,7 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
         maxx = m->width - 1;
     if (maxy >= m->height)
         maxy = m->height - 1;
-    if (((C_vt62C9CC*)m->world_8ee8)->game_state_29 != 3) {
+    if (m->world_8ee8->game_state_29 != 3) {
         for (int j = miny; j <= maxy; j++)
             for (int i = minx; i <= maxx; i++)
                 ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(i, j);
@@ -592,7 +592,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
     {
         for (int j = -1; j < 2; j++)
         {
-            C_vt62C9CC* world = (C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8;
+            C_vt62C9CC* world = (C_vt62C9CC*)this->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
@@ -644,7 +644,7 @@ int C_vt62B308::M_59A3D0(int x, int y, int dir, int val, int keep)
         {
             for (int j = -1; j < 2; j++)
             {
-                C_vt62C9CC* world = (C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8;
+                C_vt62C9CC* world = (C_vt62C9CC*)this->world_8ee8;
                 S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
                 ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                     (int)found->f_38 + i, (int)found->f_3c + j);
@@ -846,7 +846,7 @@ void C_vt62B308::RemoveItem_59A8C0(int x, int y)
     {
         for (int j = -1; j < 2; j++)
         {
-            C_vt62C9CC* world = (C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8;
+            C_vt62C9CC* world = (C_vt62C9CC*)this->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
@@ -979,7 +979,7 @@ char __stdcall sub_59ABF0(char a1)
 MATCH_FUNC(0x59AC20)
 void C_vt62B308::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
 {
-    C_vt6213C0* map = (C_vt6213C0*)this;
+    C_vt6213C0* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     int hmax = map->height - 1;
     int wmax = map->width - 1;
@@ -1055,7 +1055,7 @@ struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
 MATCH_FUNC(0x59AF30)
 bool C_vt62B308::Free_59AF30(int x, int y)
 {
-    C_vt6213C0* map = (C_vt6213C0*)this;
+    C_vt6213C0* map = this;
     T59AF30Tile* t = ((T59AF30Tile**)map->rows)[y] + x;
     if (x > 0 && t[-1].f04)
         return false;
@@ -1087,7 +1087,7 @@ bool C_vt62B308::Free_59AF30(int x, int y)
 MATCH_FUNC(0x59B020)
 void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
 {
-    C_vt6213C0* map = (C_vt6213C0*)this;
+    C_vt6213C0* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     if (x0 < 0)
         x0 = 0;
@@ -1130,7 +1130,7 @@ WIP_FUNC(0x59B0E0)
 void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
 #ifndef MATCHED_NATIVE
-    C_vt6213C0* map = (C_vt6213C0*)this;
+    C_vt6213C0* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     short wd = (short)map->width;
     short o_nw = -1 - wd;
@@ -1242,7 +1242,7 @@ struct S59B730VT {
 MATCH_FUNC(0x59B730)
 bool C_vt62B308::M_59B730(int x0, int y0, int x1, int y1, int a5)
 {
-    C_vt6213C0* map = (C_vt6213C0*)this;
+    C_vt6213C0* map = this;
     if (x0 < 0)
         x0 = 0;
     if (x1 >= map->width)
@@ -1282,7 +1282,7 @@ bool C_vt62B308::M_59B780(int x0, int y0, int x1, int y1, char kind)
     int n = 0;
     for (int x = x0; x <= x1; x++) {
         for (int y = y0; y <= y1; y++) {
-            S59B780Tile* t = &((S59B780Tile**)((C_vt6213C0*)this)->rows)[y][x];
+            S59B780Tile* t = &((S59B780Tile**)this->rows)[y][x];
             for (int i = 0; i < t->count_d; i++) {
                 S59B780Obj* o = t->objs_14[i];
                 if (o->type_8->type == kind)
@@ -1306,7 +1306,7 @@ public:
 MATCH_FUNC(0x599820)
 void C_vt62B308::Vt_599820(int a1)
 {
-    this->zone_8ee4 = (void*)new TNew599820(a1);
+    this->zone_8ee4 = new TNew599820(a1);
 }
 
 // 0x599880 — build the 0x5720-byte C_vt4C9FA0 object (ctor 4C9FA0 with the
@@ -1319,6 +1319,6 @@ public:
 MATCH_FUNC(0x599880)
 void C_vt62B308::Vt_599880(int p1, int p2, int p3, int p4)
 {
-    this->zone_8ee4 = (void*)new TNew599880(p2, p3, p4, p1);
+    this->zone_8ee4 = new TNew599880(p2, p3, p4, p1);
 }
 #endif

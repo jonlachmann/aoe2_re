@@ -265,7 +265,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
             units[i]->Built_70();
         return 1;
     case 16:
-        ((C_vt622368*)p1)->ScrollTo_4AED80((float)locX_44, (float)locY_48);
+        p1->ScrollTo_4AED80((float)locX_44, (float)locY_48);
         return 1;
     case 17:
         for (i = 0; i < count; i++) {

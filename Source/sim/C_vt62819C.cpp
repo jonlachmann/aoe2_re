@@ -483,8 +483,8 @@ char C_vt62819C::Update_53E1C0()
     if (target2Id_1C != -1 && !((C_vt627428*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((C_vt627428*)target_10)->object_state_48 && timer_2C == 0.0f) {
-        if (((C_vt627428*)target_10)->hp_30 > 1.0f && ((C_vt621200*)((C_vt627428*)target_10)->master_08)->hit_points_2a > ((C_vt627428*)target_10)->hp_30) {
-            ((C_vt627428*)actor_08)->Set_52C120();
+        if (target_10->hp_30 > 1.0f && target_10->master_08->hit_points_2a > target_10->hp_30) {
+            actor_08->Set_52C120();
             C_vt627428* u = (C_vt627428*)actor_08;
             C_vt627428* t = (C_vt627428*)target_10;
             u->owner_0c->Forward_4AB020(u->owner_0c->player_id, u->id_04, 0x2ce, t->id_04, t->owner_0c->player_id,
@@ -531,19 +531,19 @@ char C_vt62819C::Update_53E1C0()
         }
         break;
     case 6:
-        if (((C_vt627428*)actor_08)->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0))
+        if (actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0))
             SetState_4015F0(7);
         break;
     case 7: {
         if (timer_2C < 0.0) {
             C_vt627428* t = (C_vt627428*)target_10;
             if (t && t->object_state_48 == 2 && (t->attribute_type_held_4c == 0x10 || t->attribute_type_held_4c == 0x11) && t->attribute_amount_held_44 > 0.0f) {
-                ((C_vt627428*)actor_08)->Set_52C120();
-                ((C_vt627428*)actor_08)->SetByte_48E330(1);
+                actor_08->Set_52C120();
+                actor_08->SetByte_48E330(1);
                 C_vt627428* o = (C_vt627428*)target_10;
                 SetTarget_402960(0);
                 SetState_4015F0(1);
-                ((C_vt627428*)actor_08)->OrderTask_408060(o, o->world_x_38, o->world_y_3c, 0);
+                actor_08->OrderTask_408060(o, o->world_x_38, o->world_y_3c, 0);
                 return 0;
             }
         }
@@ -551,7 +551,7 @@ char C_vt62819C::Update_53E1C0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)((C_vt627428*)actor_08)->master_08)->work_rate_104 * task_30->workValue1_1c;
+            rate = ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
             if (target_10) {
                 float n = ((T53E1C0Lvl*)this->Target_53E790())->workers_194;
                 if (n > 1.0f)
@@ -560,7 +560,7 @@ char C_vt62819C::Update_53E1C0()
         }
         if (target_10 && !((C_vt627428*)target_10)->M_52F5D0(rate))
             break;
-        if (target_10 && (((C_vt621200*)((C_vt627428*)target_10)->master_08)->id_10 == 0x32 || ((C_vt621200*)((C_vt627428*)target_10)->master_08)->id_10 == 0xc7)) {
+        if (target_10 && (target_10->master_08->id_10 == 0x32 || target_10->master_08->id_10 == 0xc7)) {
             timer_2C = -1.0f;
             break;
         }
@@ -580,7 +580,7 @@ char C_vt62819C::Update_53E1C0()
     case 1:
         return 1;
     case 13:
-        ((C_vt627428*)actor_08)->M_407BF0(((C_vt627428*)actor_08)->id_04, ((C_vt627428*)actor_08)->id_04, 0x1f9, 0x25a, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x25a, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

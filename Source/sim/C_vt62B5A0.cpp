@@ -272,7 +272,7 @@ char TB5Tech::M_590793(short idx, float v)
     {
         *(float*)((char*)table_00 + (idx << 4)) += v;
         mul = (float)src_08->recs_0[idx].w26;
-        x = *(float*)((char*)(((char *)field_0c->attrs)) + 0x158);
+        x = *(float*)(((char *)field_0c->attrs) + 0x158);
         if (x > g_61c584)
             mul *= x;
         if (!(*(float*)((char*)table_00 + (idx << 4)) < (float)((short*)((char*)table_00 + (idx << 4)))[6] + mul)) {
@@ -339,13 +339,13 @@ char TB5Tech::Research_5904DD(short idx)
             {
                 if (src_08->recs_0[idx].b2e > 0)
                 {
-                    ((C_vt622368*)field_0c)->AddAttr_4AC310(0x15, 1.0f, 0);
+                    field_0c->AddAttr_4AC310(0x15, 1.0f, 0);
                     struct T5904DDCosts { int a1, k2, k1, k0, a0, a2; };
                     T5904DDCosts c;
                     Costs_59088F(idx, (short*)&c.k0, (short*)&c.a0, (short*)&c.k1,
                                  (short*)&c.a1, (short*)&c.k2, (short*)&c.a2);
                     total = (short)c.a0 + (short)c.a1 + (short)c.a2;
-                    ((C_vt622368*)field_0c)->AddAttr_4AC310(0x63, (float)total, 0);
+                    field_0c->AddAttr_4AC310(0x63, (float)total, 0);
                 }
             }
         }
@@ -361,10 +361,10 @@ char TB5Tech::Research_5904DD(short idx)
             {
                 if (g_6645c4->Get9BE_4219E0() == 0)
                 {
-                    ((C_vt622368*)field_0c)->AddAttr_4AC310(0 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
-                    ((C_vt622368*)field_0c)->AddAttr_4AC310(1 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
-                    ((C_vt622368*)field_0c)->AddAttr_4AC310(3 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
-                    ((C_vt622368*)field_0c)->AddAttr_4AC310(2 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    field_0c->AddAttr_4AC310(0 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    field_0c->AddAttr_4AC310(1 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    field_0c->AddAttr_4AC310(3 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
+                    field_0c->AddAttr_4AC310(2 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
                 }
             }
         }
@@ -1517,7 +1517,7 @@ MATCH_FUNC(0x59CE70)
 void C_vt62B5A0::Save_59CE70(int fd)
 {
 #ifndef MATCHED_NATIVE
-    ((C_vt622368*)this)->C_vt622368::Save_4AC4E0(fd);
+    this->C_vt622368::Save_4AC4E0(fd);
     sub_4BEBD0(fd, &g_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0xa0), 1);
     sub_4BEBD0(fd, P59CE70(0x1034), 4);
@@ -3649,13 +3649,13 @@ void C_vt62B5A0::AddSN_5A2310(int a1, int a2, int a3)
 MATCH_FUNC(0x5A2340)
 void C_vt62B5A0::New84_5A2340(int a1, int a2, int a3)
 {
-    score_84 = (void*)(new TB5Obj84(this, a1, a2, a3));
+    score_84 = (new TB5Obj84(this, a1, a2, a3));
 }
 
 MATCH_FUNC(0x5A23B0)
 void C_vt62B5A0::New84_5A23B0()
 {
-    score_84 = (void*)(new TB5Obj84(this));
+    score_84 = (new TB5Obj84(this));
 }
 
 // 0x5A2410 — set attribute (base 0x4AC250); attr 0x32 / 0xB7 refresh the world.
@@ -4776,7 +4776,7 @@ void C_vt62B5A0::Reveal_5A3F60()
             o = o->parent_20;
         for (int j = 1; j < world_8c->player_count_48; j++) {
             if (this->IsSelf_4AAEE0(j)) {
-                ((TB5Obj*)((C_vt62B5A0*)world_8c->players_4c[j])->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
+                ((TB5Obj*)world_8c->players_4c[j]->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
                 if (j == world_8c->curr_player_94)
                     g_6645c4->PlaySound_4222C0(0x11, 0, 0);
                 TB5Map30* m = (TB5Map30*)g_6645c4->slot_012();
@@ -5452,7 +5452,7 @@ int C_vt62B5A0::M_5A5B90()
     for (int i = 1; i < world_8c->player_count_48; i++) {
         if (i != player_id && !world_8c->players_4c[i]->b_a2) {
             if (!this->IsSelf_4AAEE0(i)
-                || !((C_vt62B5A0*)world_8c->players_4c[i])->IsSelf_4AAEE0(player_id))
+                || !world_8c->players_4c[i]->IsSelf_4AAEE0(player_id))
                 total += (int)world_8c->players_4c[i]->attrs[0x25];
         }
     }

@@ -79,9 +79,9 @@ void C_vt628280::Activate_53E8E0(char ok)
             SetState_4015F0(0xd);
             return;
         }
-        if (((C_vt627094*)actor_08)->GetAI_52BDA0()) {
-            ((T628280Sound*)((C_vt627094*)actor_08)->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
-            ((T628280Sound*)((C_vt627094*)actor_08)->GetAI_52BDA0())->SetAction_412BF0(0x277);
+        if (actor_08->GetAI_52BDA0()) {
+            ((T628280Sound*)actor_08->GetAI_52BDA0())->SetOrder_412BE0(0x2db);
+            ((T628280Sound*)actor_08->GetAI_52BDA0())->SetAction_412BF0(0x277);
         }
         C_vt61CE24* o = (C_vt61CE24*)target_10;
         C_vt61CE24* p = o;
@@ -124,9 +124,9 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     switch (s) {
     case 4:
         if (target_10) {
-            targetX_20 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_x_38;
+            targetX_20 = (target_10)->world_x_38;
             targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
-            targetZ_28 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_z_40;
+            targetZ_28 = (target_10)->world_z_40;
             T53E9B0Move* a = new T53E9B0Move(actor_08, ((C_vt61CE24*)target_10), 0.2f, this->M_53F020());
             if (a) {
                 ((TActList*)subActions_34)->Prepend_405F00(a);
@@ -134,20 +134,20 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
                 return;
             }
         }
-        if (((C_vt627094*)actor_08)->GetAI_52BDA0())
-            ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x1f9, 0x277, 0, 0);
+        if (actor_08->GetAI_52BDA0())
+            ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
         SetState_4015F0(0xd);
         break;
     case 6:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(this->M_53F020());
+        actor_08->SetGraphic_52A380(this->M_53F020());
         break;
     case 7:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(this->Get_53F060());
+        actor_08->SetGraphic_52A380(this->Get_53F060());
         break;
     case 8:
         SetTarget_402960(0);
         if (((C_vt627094*)actor_08)->attribute_type_held_4c == 0x39) {
-            SetTarget2_409B50((C_vt61CE24*)((T53E9B0Player*)((C_vt627094*)actor_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, ((C_vt627094*)actor_08)->world_x_38, ((C_vt627094*)actor_08)->world_y_3c, 1, 2, 0));
+            SetTarget2_409B50((C_vt61CE24*)((T53E9B0Player*)((C_vt627094*)actor_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, actor_08->world_x_38, ((C_vt627094*)actor_08)->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(actor_08, target2_14, 0.2f, this->M_53F020());
                 if (a) {
@@ -172,14 +172,14 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
     }
     case 2:
         if (((C_vt627094*)actor_08)->attribute_type_held_4c == 0x39)
-            ((C_vt627094*)actor_08)->SetGraphic_52A380(this->M_53F040());
+            actor_08->SetGraphic_52A380(this->M_53F040());
         else
             SetState_4015F0(0xd);
         break;
     case 1:
     case 13:
     case 14:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(this->M_53F040());
+        actor_08->SetGraphic_52A380(this->M_53F040());
         break;
     }
 }
@@ -465,8 +465,8 @@ int C_vt628280::M_53F040()
 MATCH_FUNC(0x53F070)
 int C_vt628280::Stop_53F070()
 {
-    if (((C_vt627094*)actor_08)->GetAI_52BDA0())
-        ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x1f9, 0x277, 0, 0);
+    if (actor_08->GetAI_52BDA0())
+        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
     SetState_4015F0(1);
     return 1;
 }

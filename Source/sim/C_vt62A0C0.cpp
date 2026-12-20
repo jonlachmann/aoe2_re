@@ -84,7 +84,7 @@ MATCH_FUNC(0x584F20)
 int C_vt62A0C0::Order_584F20(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* o = ((C_vt627094*)unit_04->info_c->world_8c->GetObject_5EA420(id));
+    C_vt627094* o = unit_04->info_c->world_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
     int c = o->master_08->cls_16;
@@ -614,7 +614,7 @@ int C_vt62A0C0::Take_585BB0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
     if ((a2 != 0 || task_30 != 0x278) && unit_04->M_537DE0(id, a2) == 1) {
-        C_vt627094* o = ((C_vt627094*)unit_04->info_c->world_8c->GetObject_5EA420(id));
+        C_vt627094* o = unit_04->info_c->world_8c->GetObject_5EA420(id);
         SetTask_412BF0(0x278);
         if (!o)
             Note_416DA0(id, -1, 0.0f, 0.0f, 0.0f);

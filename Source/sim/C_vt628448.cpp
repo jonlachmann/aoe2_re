@@ -86,7 +86,7 @@ void C_vt628448::SetState_540820(unsigned char s)
     case 6:
         ((C_vt627844*)actor_08)->Slot_338(target_10, actor_08);
         SetState_4015F0(1);
-        actor_08->OrderTaskMode1_408330(target_10, ((C_vt61CE24*)target_10)->world_x_38, ((C_vt61CE24*)target_10)->world_y_3c, ((C_vt61CE24*)target_10)->world_z_40);
+        actor_08->OrderTaskMode1_408330(target_10, target_10->world_x_38, ((C_vt61CE24*)target_10)->world_y_3c, target_10->world_z_40);
         break;
     case 100: {
         T540820Move* a = new T540820Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_540BE0());

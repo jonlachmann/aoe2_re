@@ -1465,7 +1465,7 @@ void* T4A5C10::Other_4A5C10(int a2)
             int v3 = ((int)g_6645c4->mousePtr_1E8);
             if (v3 != 0)
                 ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
-                    (char*)(self + 0x214), *(int*)(self + 0x318), 0);
+                    (self + 0x214), *(int*)(self + 0x318), 0);
         }
         if (*(int**)(self + 0x20) != 0 && **(int**)(self + 0x20) != 0)
         {

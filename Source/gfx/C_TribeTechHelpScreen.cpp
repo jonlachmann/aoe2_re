@@ -1045,14 +1045,14 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
         return 1;
     }
     if (code == 1) {
-        if (who == (C_vt621F6C*)btn_1c6c) {
+        if (who == btn_1c6c) {
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
             g_66EA48.SetCurrentPanel_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
             return 1;
         }
-        if (who == (C_vt621F6C*)btn_1c70) {
+        if (who == btn_1c70) {
             int step = (int)(fdf8 * 16.0f);
             if (step > 0x200)
                 step = 0x200;
@@ -1078,7 +1078,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
             SetRedraw_20(2);
             return 1;
         }
-        if (who == (C_vt621F6C*)btn_1c74) {
+        if (who == btn_1c74) {
             int step = (int)(fdf8 * 16.0f);
             if (step > 0x200)
                 step = 0x200;
@@ -1437,7 +1437,7 @@ int C_TribeTechHelpScreen::SelectCiv_451DE0()
         return 0;
     M_459E20(1);
     fddc = 0;
-    ((C_vt621F6C*)this)->SetRedraw_20(2);
+    this->SetRedraw_20(2);
     return 1;
 }
 

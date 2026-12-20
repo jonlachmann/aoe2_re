@@ -1848,6 +1848,268 @@ def scan_uncast(t, op, out):
 SCAN["uncast"] = scan_uncast
 
 
+# ---- uncast --all: every pointer cast the expression does not need (any target type)
+
+IMPL_KIND = re.compile(r"<(\w+)")
+POSTFIX_KINDS = ("DeclRefExpr", "CXXThisExpr", "MemberExpr", "CXXMemberCallExpr", "CallExpr", "ArraySubscriptExpr",
+                 "ParenExpr")
+
+
+def rec_bases(t, name):
+    out = []
+    for r in t.records.get(name, []):
+        for c in r.children:
+            if c.kind in ("public", "private", "protected"):
+                m = re.search(r"'([^']*)'", c.rest)
+                if m:
+                    out.append(ntype(m.group(1)))
+        if out:
+            break
+    return out
+
+
+def rec_chain(t, name, depth=0):
+    out = [name]
+    if depth > 16:
+        return out
+    for b in rec_bases(t, name):
+        out += rec_chain(t, b, depth + 1)
+    return out
+
+
+def rec_declares(t, name, member):
+    for r in t.records.get(name, []):
+        for c in r.children:
+            if c.kind in ("FieldDecl", "CXXMethodDecl", "VarDecl", "CXXConversionDecl") and name_of(c) == member:
+                return True
+    return False
+
+
+def pointee(ty):
+    ty = ntype(ty)
+    return ty[:-1].strip() if ty.endswith("*") and not ty.endswith("**") else None
+
+
+def member_reachable(t, src_ptr, owner, member):
+    """`x->member` (x: src_ptr) binds to owner::member: owner is in src's chain and no class between them
+    declares the same name."""
+    s = pointee(src_ptr)
+    if not s or owner is None or s not in t.records:
+        return False
+    ch = rec_chain(t, s)
+    if owner not in ch:
+        return False
+    for c in ch[:ch.index(owner)]:
+        if rec_declares(t, c, member):
+            return False
+    return True
+
+
+def overloaded(t, callee):
+    """A call whose callee name has more than one declared signature in the TU (an argument's type may pick
+    another overload when its cast goes)."""
+    if callee is None:
+        return True
+    nm = name_of(callee)
+    if not nm:
+        return True
+    idx = getattr(t, "_ovl", None)
+    if idx is None:
+        idx = {}
+        for n in t.top.walk():
+            if n.kind in ("FunctionDecl", "CXXMethodDecl", "CXXConstructorDecl"):
+                k = name_of(n)
+                if k:
+                    idx.setdefault(k, set()).add(decl_type(n)[0])
+        t._ovl = idx
+    return len(idx.get(nm, ())) > 1
+
+
+def callee_decl(t, call):
+    c0 = call.children[0] if call.children else None
+    if c0 is None:
+        return None
+    n = strip(c0)
+    if n.kind == "MemberExpr":
+        m = ADDR_TAIL.search(n.rest)
+        return t.by_addr.get(m.group(2)) if m else None
+    if n.kind == "DeclRefExpr":
+        m = DREF.search(n.rest)
+        return t.by_addr.get(m.group(1)) if m else None
+    return None
+
+
+def qtype(t):
+    """ntype that keeps const/volatile."""
+    t = re.sub(r"\b(struct|class|union|enum)\s+", "", (t or "").strip())
+    return re.sub(r"\s+", " ", t).replace(" *", "*").strip()
+
+
+def uncast_reason(t, n):
+    """Why the cast node n can go (None: it stays)."""
+    to = ntype(decl_type(n)[0] or "")
+    if not to.endswith("*") or "(" in to:
+        return None
+    kinds = [IMPL_KIND.search(n.rest).group(1) if IMPL_KIND.search(n.rest) else "?"]
+    c = n.children[0]
+    while c.kind == "ImplicitCastExpr" and c.children:
+        km = IMPL_KIND.search(c.rest)
+        kinds.append(km.group(1) if km else "?")
+        c = c.children[0]
+    if any(k in ("UserDefinedConversion", "ConstructorConversion") for k in kinds) or \
+            any("UserDefinedConversion" in x.rest or "ConstructorConversion" in x.rest for x in n.children[0].walk()):
+        return None
+    sub = strip(n.children[0])
+    st = ntype(decl_type(sub)[0] or "")
+    if not st.endswith("*") or "(" in st:
+        return None
+    kinds = [k for k in kinds if k not in ("LValueToRValue", "NoOp", "ArrayToPointerDecay")]
+    if qtype(decl_type(sub)[0]) != st and ("const" in qtype(decl_type(sub)[0]) or "volatile" in qtype(decl_type(sub)[0])):
+        return None                          # a cast that drops a qualifier
+    if "volatile" in qtype(decl_type(n)[0]):
+        return None
+    if st == to:
+        return "same"
+    # the context the cast's value goes into
+    p = n.parent
+    while p is not None and p.kind == "ParenExpr":
+        p = p.parent
+    if p is None:
+        return None
+    impl = None
+    if p.kind == "ImplicitCastExpr":
+        km = IMPL_KIND.search(p.rest)
+        impl = km.group(1) if km else "?"
+        q = p.parent
+        while q is not None and q.kind == "ParenExpr":
+            q = q.parent
+        ctx = q
+    else:
+        ctx = p
+    if ctx is None:
+        return None
+    upcast = kinds and all(k in ("DerivedToBase", "UncheckedDerivedToBase") for k in kinds)
+    if ctx.kind == "MemberExpr" and "->" in ctx.rest and impl in (None, "UncheckedDerivedToBase", "DerivedToBase"):
+        m = ADDR_TAIL.search(ctx.rest)
+        if not m:
+            return None
+        md = t.by_addr.get(m.group(2))
+        if md is None:
+            return None
+        own = owner_rec(t, md)
+        if member_reachable(t, st, own, m.group(1)):
+            return "member"
+        return None
+    if impl == "PointerToBoolean":
+        return "bool"
+    if impl is not None and not (impl in ("BitCast", "NoOp") and ntype(decl_type(p)[0] or "") in ("void*", "const void*")):
+        return None
+    tgt = to if impl is None else ntype(decl_type(p)[0] or "")
+    voidtgt = tgt in ("void*", "const void*")
+    if not (upcast or voidtgt):
+        return None
+    if voidtgt and (st.startswith("const ") and tgt == "void*"):
+        return None
+    if ctx.kind in ("CallExpr", "CXXMemberCallExpr", "CXXConstructExpr"):
+        if ctx.kind != "CXXConstructExpr" and ctx.children and (p if impl is None else p) is ctx.children[0]:
+            return None
+        if ctx.kind == "CXXConstructExpr":
+            return None
+        if overloaded(t, callee_decl(t, ctx)):
+            return None
+        if "..." in (decl_type(callee_decl(t, ctx))[0] or "..."):
+            return None                      # variadic: the argument is not converted
+        return "arg"
+    if ctx.kind == "VarDecl":
+        if ntype((C.field_info(ctx) or {}).get("type") or decl_type(ctx)[0] or "") == tgt:
+            return "init"
+        return None
+    if ctx.kind == "BinaryOperator":
+        op_m = re.search(r"'([^']*)'\s*$", ctx.rest)
+        op_ = op_m.group(1) if op_m else ""
+        if len(ctx.children) != 2:
+            return None
+        me = n if impl is None else p
+        other = ctx.children[0] if ctx.children[1] is me or strip(ctx.children[1]) is strip(me) else ctx.children[1]
+        if op_ == "=" and other is ctx.children[0] and ntype(decl_type(other)[0] or "") == tgt:
+            return "assign"
+        o2 = other
+        while o2.kind in ("ParenExpr", "ImplicitCastExpr") and o2.children:
+            o2 = o2.children[0]
+        if o2.kind == "CStyleCastExpr":
+            return None                      # `(T*)a == (T*)b`: one of them stays
+        if op_ in ("==", "!=") and impl is None and (ntype(decl_type(strip(other))[0] or "") == tgt or (
+                strip(other).kind == "IntegerLiteral" and strip(other).rest.rstrip().endswith(" 0"))):
+            return "compare"
+        return None
+    return None
+
+
+def scan_uncast_all(t, op, out):
+    for n in t.top.walk():
+        if n.kind != "CStyleCastExpr" or not n.children:
+            continue
+        to = ntype(decl_type(n)[0] or "")
+        if not to.endswith("*"):
+            continue
+        vs = node_span(t, n)
+        why = uncast_reason(t, n)
+        if why is None:
+            if vs:
+                out["notes"].append("UNCAST-VETO %s %d" % (vs[0], vs[1]))
+            continue
+        par = n.parent
+        wrapped = par is not None and par.kind == "ParenExpr"
+        sp = node_span(t, par if wrapped else n)
+        si = node_span(t, n.children[0])
+        if not sp or not si or sp[0] != si[0]:
+            if vs:
+                out["notes"].append("UNCAST-VETO %s %d" % (vs[0], vs[1]))
+            continue
+        f = sp[0]
+        txt = _SRC[f].orig[sp[1]:sp[2]]
+        pre = r"^\(\s*\(\s*(?:const\s+)?(?:class\s+|struct\s+|unsigned\s+)?[\w:]+(?:\s+\w+)?\s*\*+\s*\)\s*" if wrapped \
+            else r"^\(\s*(?:const\s+)?(?:class\s+|struct\s+|unsigned\s+)?[\w:]+(?:\s+\w+)?\s*\*+\s*\)\s*"
+        m = re.match(pre, txt)
+        if not m or _SRC[f].line_of(sp[1]) in _SRC[f].macro_lines():
+            continue
+        if sp[1] + m.end() != si[1] or _SRC[f].orig[si[2]:sp[2]].strip() != (")" if wrapped else ""):
+            continue
+        inner = _SRC[f].orig[si[1]:si[2]]
+        subn = strip(n.children[0])
+        sk = subn.kind
+        # `*(T*)&x` with x a T: the whole dereference becomes x
+        dp = par.parent if wrapped else par
+        while dp is not None and dp.kind == "ParenExpr":
+            dp = dp.parent
+        if why == "same" and sk == "UnaryOperator" and "prefix '&'" in subn.rest and dp is not None and \
+                dp.kind == "UnaryOperator" and "prefix '*'" in dp.rest and subn.children:
+            ds = node_span(t, dp)
+            xs = node_span(t, subn.children[0])
+            if ds and xs and ds[0] == f and xs[0] == f and ds[1] < sp[1] and \
+                    _SRC[f].orig[ds[1]:sp[1]].strip() in ("*", "*(") and _SRC[f].line_of(ds[1]) not in _SRC[f].macro_lines():
+                x = _SRC[f].orig[xs[1]:xs[2]]
+                if strip(subn.children[0]).kind not in POSTFIX_KINDS:
+                    x = "(" + x + ")"
+                tail = _SRC[f].orig[sp[2]:ds[2]]
+                if tail.strip() == "" and _SRC[f].orig[ds[1]:sp[1]].strip() == "*":
+                    E(out, f, ds[1], ds[2], x, "uncast:deref:%d" % (vs[1] if vs else -1))
+                    continue
+        if wrapped and sk not in POSTFIX_KINDS:
+            inner = "(" + inner + ")"
+        else:
+            d0 = n.children[0]
+            while d0.kind == "ImplicitCastExpr" and d0.children:
+                d0 = d0.children[0]
+            if not wrapped and d0.kind == "ParenExpr" and d0.children and inner.startswith("(") and \
+                    inner.endswith(")") and d0.children[0].kind in POSTFIX_KINDS + ("CStyleCastExpr", "UnaryOperator"):
+                inner = inner[1:-1].strip()
+        E(out, f, sp[1], sp[2], inner, "uncast:%s:%d" % (why, vs[1] if vs else -1))
+
+
+SCAN["uncast_all"] = scan_uncast_all
+
+
 def scan_slotcalls(t, op, out):
     """split-base --slot-bodies: unqualified member references (calls) bound to CLASS::Name -> placeholder."""
     cls, ren = op["cls"], op["ren"]
@@ -1881,6 +2143,38 @@ SCAN["slotcalls"] = scan_slotcalls
 
 
 def op_uncast(ws, a):
+    if a.all:
+        tus = ws.tus()
+        if a.tus:
+            tus = [x for x in tus if any(s in x for s in a.tus.split(","))]
+        res = run_scans(ws, tus, {"op": "uncast_all"})
+        edits, fails, notes = merge_edits(res)
+        veto = {}
+        for nt in notes:
+            if nt.startswith("UNCAST-VETO "):
+                f, off = nt.split(" ")[1:3]
+                veto.setdefault(f, set()).add(int(off))
+        notes = [nt for nt in notes if not nt.startswith("UNCAST-VETO ")]
+        # a parse that saw the cast and kept it vetoes it; conflicting texts (the parses disagree) too
+        bad = set()
+        for x in fails:
+            m = re.match(r"conflicting edits at (\S+)\+(\d+):", x)
+            if m:
+                bad.add((m.group(1), int(m.group(2))))
+        keep = {}
+        for k, v in sorted(edits.items(), key=lambda kv: kv[0][2] - kv[0][1]):
+            f, s, e = k
+            if int(v[1].split(":")[2]) in veto.get(f, ()) or (f, s) in bad:
+                continue
+            if any(kf == f and not (e <= ks or s >= ke) for (kf, ks, ke) in keep):
+                continue                          # nested: the inner one this round, the outer next round
+            keep[k] = v
+        why = {}
+        for k, v in keep.items():
+            r = v[1].split(":")[1]
+            why[r] = why.get(r, 0) + 1
+        notes.append("uncast --all: %d casts dropped %s" % (len(keep), why))
+        return apply_to_texts(ws, keep), [], notes
     tus = set()
     for c in a.classes:
         tus |= set(ws.mentioning(c)[0])
@@ -2827,7 +3121,12 @@ def main():
     p.add_argument("--slot-bodies", action="store_true",
                    help="also move slots CLASS defines (placeholder in the base, plain method in CLASS)")
     p = sp.add_parser("uncast", help="drop no-op casts ((C*)p where p already is a C*), e.g. left by fold")
-    p.add_argument("classes", nargs="+")
+    p.add_argument("classes", nargs="*")
+    p.add_argument("--all", action="store_true",
+                   help="any pointer type: same-type casts, upcasts into an implicit conversion (argument, "
+                        "initializer, assignment, ==/!=), casts in front of `->m` where m is reachable from the "
+                        "operand's own type, object pointers passed or assigned to void*")
+    p.add_argument("--tus", help="--all: only TUs whose path contains one of these (comma list)")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not a.dry and is_main_checkout(root) and os.environ.get("TYPES_ALLOW_REPO") != "1":

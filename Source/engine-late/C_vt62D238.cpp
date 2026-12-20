@@ -147,7 +147,7 @@ TWorld_5E28B0::TWorld_5E28B0()
     sim_68 = 0;
     curr_player_94 = 1;
     {
-        void** p = (void**)&obj_6c;
+        void** p = &obj_6c;
         *p = 0;
     }
     field_58 = 0;

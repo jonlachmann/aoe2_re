@@ -1589,7 +1589,7 @@ void C_pnl_inp::SetText_4B3160(char* a2)
         }
         else
         {
-            *(char*)field_100 = 0;
+            *field_100 = 0;
             field_104 = 0;
         }
         g_61C318((int)lines_f8, field_100);

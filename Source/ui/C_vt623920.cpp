@@ -68,7 +68,7 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
     map_38 = map;
     if (src != 0)
     {
-        memcpy((void*)((char*)this + 0x3c), src, 0x1be0);
+        memcpy(((char*)this + 0x3c), src, 0x1be0);
     }
     else
     {

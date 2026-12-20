@@ -458,7 +458,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     float ns = -s;
     float px = ns * t->f14c + c * t->f150 + x_38;
     float py = c * t->f14c + s * t->f150 + y_3c;
-    float pz = t->f154 + *(float*)&field_40;
+    float pz = t->f154 + field_40;
     float h = t->f38;
     float w = t->f34;
     float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
@@ -1023,7 +1023,7 @@ int C_vt61E328::M_436500(int id, int a2)
         field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
         return 1;
     }
-    int r = V_320(target, target->x_38, target->y_3c, *(float*)&target->field_40, -1);
+    int r = V_320(target, target->x_38, target->y_3c, target->field_40, -1);
     if (!r)
         return 0;
     T403DE0Task* task = new T403DE0Task(this, r, target);
@@ -1073,7 +1073,7 @@ int C_vt61E328::M_4367C0(int id, int a2)
         (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 3)
         return 1;
-    int r = V_320(target, target->x_38, target->y_3c, *(float*)&target->field_40, -1);
+    int r = V_320(target, target->x_38, target->y_3c, target->field_40, -1);
     if (!r)
         return 0;
     T402E10Task* task = new T402E10Task(this, r, target);

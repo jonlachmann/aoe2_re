@@ -302,7 +302,7 @@ void C_cluster_4BF6B0::GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF
 MATCH_FUNC(0x4BF6B0)
 void C_cluster_4BF6B0::InitNode_4BF6B0(int* out)
 {
-    *(int*)out = -1;
+    *out = -1;
     *(int*)((char*)out + 4) = -1;
     int zero = 0;
     *(int*)((char*)out + 0x10) = zero;

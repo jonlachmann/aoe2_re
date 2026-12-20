@@ -187,7 +187,7 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
         return;
     do {
         Cand751A28* c = &cands_18[i];
-        C_vt627094* o = (C_vt627094*)W()->GetObject_5EA420(c->id_0);
+        C_vt627094* o = W()->GetObject_5EA420(c->id_0);
         if (!o) {
             *(int*)&c->total_30 = (int)o;
             goto next;

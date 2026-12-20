@@ -1279,7 +1279,7 @@ int V55D580::Update_55D580(int a1)
             continue;
         if (r->f14 != -1 && W55D580()->world_time_10 - r->f14 < 60000)
             continue;
-        C_vt627094* o = ((C_vt627094*)W55D580()->GetObject_5EA420(r->id_0));
+        C_vt627094* o = W55D580()->GetObject_5EA420(r->id_0);
         if (!o)
             continue;
         short cls = o->master_08->cls_16;
@@ -5198,7 +5198,7 @@ MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* t = ((C_vt627094*)((C_vt622368*)player_100->f0f0)->world_8c->GetObject_5EA420(id));
+    C_vt627094* t = ((C_vt622368*)player_100->f0f0)->world_8c->GetObject_5EA420(id);
     if (!t)
         return 0;
     Rec55FA40* best = 0;
@@ -5207,7 +5207,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
     for (int i = 0; i < count_2b8; i++) {
         if (recs_2bc[i].f6 != 0x2a)
             continue;
-        C_vt627094* o = (C_vt627094*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
+        C_vt627094* o = ((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
         if (o->object_state_48 > 2)

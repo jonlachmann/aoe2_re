@@ -41,7 +41,7 @@ MATCH_FUNC(0x40E270)
 char* C_cluster_40E1C0::Item_40E270(int index)
 {
     if (index < 0 || index >= count_6)
-        return (char*)&g_662BE4;
+        return &g_662BE4;
     return items_8[index];
 }
 

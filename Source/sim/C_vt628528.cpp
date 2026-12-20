@@ -145,11 +145,11 @@ char C_vt628528::Update_540E10()
 MATCH_FUNC(0x540E70)
 void C_vt628528::Reveal_540E70()
 {
-    C_vt627094* u = ((C_vt627094*)actor_08);
+    C_vt627094* u = actor_08;
     C_vt621200* m = u->master_08;
     short x0 = (short)(int)(u->world_x_38 - 1.0f - m->radius_x_34);
     short y0 = (short)(int)(u->world_y_3c - 1.0f - m->radius_y_38);
-    short x1 = (short)(int)(((C_vt627094*)actor_08)->world_x_38 + m->radius_x_34 + 1.0f);
+    short x1 = (short)(int)(actor_08->world_x_38 + m->radius_x_34 + 1.0f);
     short y1 = (short)(int)(m->radius_y_38 + u->world_y_3c + 1.0f);
     C_vt6213C0* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)

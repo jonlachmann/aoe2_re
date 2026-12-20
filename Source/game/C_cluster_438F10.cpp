@@ -291,7 +291,7 @@ int C_cluster_438F10::FindText_439530(char* text, int v, char* out)
 MATCH_FUNC(0x439610)
 char* C_cluster_438F10::Dir_439610()
 {
-    return (char*)((char*)*(int**)(((char*)ADDR(g_6645c4)) + 0x24) + 0xc3f);
+    return ((char*)*(int**)(((char*)ADDR(g_6645c4)) + 0x24) + 0xc3f);
 }
 
 extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);    // _lseek

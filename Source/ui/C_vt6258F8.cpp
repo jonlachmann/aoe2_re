@@ -2684,14 +2684,14 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         game_type_lbl_ae8->SetAlign_4BB9E0(0, 2);
         if (!CreateDropDown_134(this, &game_type_aec, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520((C_vt621F6C*)game_type_aec, 0x7641, -1);
+        M_4A6520(game_type_aec, 0x7641, -1);
         y += 0x1d;
         info_text_a14->slot_07(0x1fe, y, 0x10f, 0x30);
-        M_4A6520((C_vt621F6C*)info_text_a14, 0x7642, -1);
+        M_4A6520(info_text_a14, 0x7642, -1);
     } else {
         if (g_6645c4->Get928_421760()) {
             info_text_a14->slot_07(0x1fe, y, 0x10f, 0x30);
-            M_4A6520((C_vt621F6C*)info_text_a14, 0x7642, -1);
+            M_4A6520(info_text_a14, 0x7642, -1);
             y += 0x3a;
         }
         if (!slot_72(this, &difficulty_lbl_b00, 0x34c9, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2699,7 +2699,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         difficulty_lbl_b00->SetAlign_4BB9E0(0, 2);
         if (!CreateDropDown_134(this, &difficulty_b04, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520((C_vt621F6C*)difficulty_b04, 0x763d, -1);
+        M_4A6520(difficulty_b04, 0x763d, -1);
         y += 0x1d;
         if (g_6645c4->IsZero928_421770()) {
             if (!slot_72(this, &other_players_lbl_abc, 0x34e5, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
@@ -2707,7 +2707,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
             other_players_lbl_abc->SetAlign_4BB9E0(0, 2);
             if (!CreateDropDown_134(this, &other_players_ac0, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
                 return;
-            M_4A6520((C_vt621F6C*)other_players_ac0, 0x7600, -1);
+            M_4A6520(other_players_ac0, 0x7600, -1);
             y += 0x1d;
         }
     }
@@ -2717,14 +2717,14 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         map_type_lbl_af0->SetAlign_4BB9E0(0, 2);
         if (!CreateDropDown_134(this, &map_type_af4, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520((C_vt621F6C*)map_type_af4, 0x762b, -1);
+        M_4A6520(map_type_af4, 0x762b, -1);
         y += 0x1d;
         if (!slot_72(this, &map_size_lbl_af8, 0x34c8, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
             return;
         map_size_lbl_af8->SetAlign_4BB9E0(0, 2);
         if (!CreateDropDown_134(this, &map_size_afc, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520((C_vt621F6C*)map_size_afc, 0x762a, -1);
+        M_4A6520(map_size_afc, 0x762a, -1);
         y += 0x1d;
     }
     if (g_6645c4->Get9AA_4217C0()) {
@@ -2733,7 +2733,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         difficulty_lbl_b00->SetAlign_4BB9E0(0, 2);
         if (!CreateDropDown_134(this, &difficulty_b04, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520((C_vt621F6C*)difficulty_b04, 0x763d, -1);
+        M_4A6520(difficulty_b04, 0x763d, -1);
         y += 0x1d;
     }
     if (!slot_72(this, &resources_lbl_b08, 0x34ca, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2741,14 +2741,14 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
     resources_lbl_b08->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &resources_b0c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)resources_b0c, 0x7632, -1);
+    M_4A6520(resources_b0c, 0x7632, -1);
     y += 0x1d;
     if (!slot_72(this, &population_lbl_b18, 0x34cc, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     population_lbl_b18->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &population_b1c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)population_b1c, 0x763f, -1);
+    M_4A6520(population_b1c, 0x763f, -1);
     y += 0x1d;
     if (g_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &game_speed_lbl_b60, 0x34cd, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2756,7 +2756,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         game_speed_lbl_b60->SetAlign_4BB9E0(0, 2);
         if (!CreateDropDown_134(this, &game_speed_b64, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
             return;
-        M_4A6520((C_vt621F6C*)game_speed_b64, 0x7643, -1);
+        M_4A6520(game_speed_b64, 0x7643, -1);
         y += 0x1d;
     }
     if (!slot_72(this, &reveal_map_lbl_b68, 0x34d2, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2764,28 +2764,28 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
     reveal_map_lbl_b68->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &reveal_map_b6c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)reveal_map_b6c, 0x7634, -1);
+    M_4A6520(reveal_map_b6c, 0x7634, -1);
     y += 0x1d;
     if (!slot_72(this, &start_age_lbl_b10, 0x34cb, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     start_age_lbl_b10->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &start_age_b14, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)start_age_b14, 0x7631, -1);
+    M_4A6520(start_age_b14, 0x7631, -1);
     y += 0x1d;
     if (!slot_72(this, &victory_lbl_b20, 0x34ce, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     victory_lbl_b20->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &victory_b24, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)victory_b24, 0x762c, -1);
+    M_4A6520(victory_b24, 0x762c, -1);
     y += 0x1d;
     if (!slot_72(this, &time_lbl_b30, 0x34cf, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
         return;
     time_lbl_b30->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &time_b34, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)time_b34, 0x763b, -1);
+    M_4A6520(time_b34, 0x763b, -1);
     time_lbl_b30->SetActive_14(0);
     time_b34->SetActive_14(0);
     if (!slot_72(this, &score_lbl_b28, 0x34d0, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
@@ -2793,7 +2793,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
     score_lbl_b28->SetAlign_4BB9E0(0, 2);
     if (!CreateDropDown_134(this, &score_b2c, 0xa8, 0x64, 0x265, y, 0xa8, 0x18, 0xb))
         return;
-    M_4A6520((C_vt621F6C*)score_b2c, 0x763c, -1);
+    M_4A6520(score_b2c, 0x763c, -1);
     score_lbl_b28->SetActive_14(0);
     score_b2c->SetActive_14(0);
     y += 0x1d;
@@ -2804,14 +2804,14 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
     if (!slot_67(this, &team_together_b3c, 0x265, y - 2, 0x18, 0x1c, 0, 0))
         return;
     team_together_b3c->SetFont_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520((C_vt621F6C*)team_together_b3c, 0x7633, -1);
+    M_4A6520(team_together_b3c, 0x7633, -1);
     if (!slot_72(this, &lock_teams_lbl_b78, 0x34d3, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
         return;
     lock_teams_lbl_b78->SetAlign_4BB9E0(0, 2);
     if (!slot_67(this, &lock_teams_b7c, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
         return;
     lock_teams_b7c->SetFont_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520((C_vt621F6C*)lock_teams_b7c, 0x7644, -1);
+    M_4A6520(lock_teams_b7c, 0x7644, -1);
     y += 0x1d;
     if (!slot_72(this, &all_techs_lbl_b58, 0x34d4, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
         return;
@@ -2819,7 +2819,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
     if (!slot_67(this, &all_techs_b44, 0x265, y - 2, 0x18, 0x1c, 0, 0))
         return;
     all_techs_b44->SetFont_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520((C_vt621F6C*)all_techs_b44, 0x7637, -1);
+    M_4A6520(all_techs_b44, 0x7637, -1);
     if (g_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &lock_speed_lbl_b70, 0x34d5, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
             return;
@@ -2827,7 +2827,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         if (!slot_67(this, &lock_speed_b74, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
             return;
         lock_speed_b74->SetFont_4AF7D0(color[0], color[1], color[2]);
-        M_4A6520((C_vt621F6C*)lock_speed_b74, 0x7645, -1);
+        M_4A6520(lock_speed_b74, 0x7645, -1);
         y += 0x1d;
         if (!slot_72(this, &allow_cheats_lbl_b5c, 0x34d6, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
             return;
@@ -2835,7 +2835,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
         if (!slot_67(this, &allow_cheats_b48, 0x265, y - 2, 0x18, 0x1c, 0, 0))
             return;
         allow_cheats_b48->SetFont_4AF7D0(color[0], color[1], color[2]);
-        M_4A6520((C_vt621F6C*)allow_cheats_b48, 0x7638, -1);
+        M_4A6520(allow_cheats_b48, 0x7638, -1);
     }
     if (!slot_72(this, &record_lbl_b80, 0x34e6, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
         return;
@@ -2843,7 +2843,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
     if (!slot_67(this, &record_b84, 0x2e4, y - 2, 0x18, 0x1c, 0, 0))
         return;
     record_b84->SetFont_4AF7D0(color[0], color[1], color[2]);
-    M_4A6520((C_vt621F6C*)record_b84, 0x7646, -1);
+    M_4A6520(record_b84, 0x7646, -1);
     for (int i = 0; i < 20; i++) {
         if (summary_a1c[i])
             summary_a1c[i]->SetActive_14(0);

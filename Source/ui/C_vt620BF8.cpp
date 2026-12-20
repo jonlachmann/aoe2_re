@@ -124,7 +124,7 @@ int C_vt620BF8::Set_4736C0(int a1, int a2, char a3)
     int y = a2 - this->origin_y_10;
     if (x < 0 || y < 0 || x >= this->row_width_4 || y >= this->rows_8)
         return 0;
-    *(char*)(this->row_ptrs_18[y] + x) = a3;
+    *(this->row_ptrs_18[y] + x) = a3;
     return 1;
 }
 

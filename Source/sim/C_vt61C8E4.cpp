@@ -820,7 +820,7 @@ int C_vt61C8E4::M_4053A0()
     unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
-        C_vt627094* data = (C_vt627094*)this->actor_08;
+        C_vt627094* data = this->actor_08;
         if (data->attribute_type_u_4c == id)
         {
             int value = (int)data->attribute_amount_held_44;

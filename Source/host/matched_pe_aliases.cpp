@@ -283,7 +283,7 @@ unsigned char T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
 
 float C_vt627428::Sub_48E2D0()
-{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48E2D0(); }
+{ return this->C_vt61CE24::Get_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)
 { return ((S4BD400*)this)->FindValue_4BD400(a1); }

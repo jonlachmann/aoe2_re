@@ -273,13 +273,13 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
         }
         return 1;
     }
-    if (who == (C_vt621F6C*)delete_btn_7fc && code == 1 && *(char*)list_7ec->GetCurLineValueThunk_4BCE80() != 0)
+    if (who == delete_btn_7fc && code == 1 && *(char*)list_7ec->GetCurLineValueThunk_4BCE80() != 0)
     {
         Hook_4A2140(0x24ca, path, 0x100);
         sub_5FCE14(msg, path, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
         YesNoBox_4A5EA0(msg, "Cancel Dialog", 0x1c2, 0x64);
     }
-    if (who == (C_vt621F6C*)list_7ec)
+    if (who == list_7ec)
     {
         if (code == 3)
         {
@@ -287,7 +287,7 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
             return 1;
         }
     }
-    else if (who == (C_vt621F6C*)load_btn_7f4)
+    else if (who == load_btn_7f4)
     {
         if (code == 1)
         {
@@ -307,7 +307,7 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
             return 1;
         }
     }
-    else if (who == (C_vt621F6C*)cancel_btn_7f8 && code == 1)
+    else if (who == cancel_btn_7f8 && code == 1)
     {
         if (g_66EA48.FindPanel_49F630("Game Screen"))
         {

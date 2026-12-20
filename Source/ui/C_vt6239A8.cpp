@@ -171,7 +171,7 @@ char C_vt6239A8::Generate_4C56B0()
     Log_4C56B0() = new T4C56B0Log();
     Log_4C56B0()->Open_440D40("aoe_rmap", 0);
     sub_4378C0_2(g_73fe44, "Initiating random map Script generation.");
-    SetMap_4BF610(((void *)world_140->map_34));
+    SetMap_4BF610(world_140->map_34);
     Clear_4BF590();
     InitGrid_4BF4B0();
     ((T4C56B0VT*)this)->Slot_2C();

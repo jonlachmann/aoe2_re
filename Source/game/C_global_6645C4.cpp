@@ -116,7 +116,7 @@ bool C_global_6645C4::SetCellId_4730D0(int x, int y, int v)
         return false;
     if (y >= rowCap_10[x])
         return false;
-    ((int*)rows_c[x])[y * 3 + 1] = v;
+    rows_c[x][y * 3 + 1] = v;
     return true;
 }
 

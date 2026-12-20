@@ -126,11 +126,11 @@ void C_vt628D40::SetState_547980(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x202, 0x267, 0, 0);
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Value_547F20());
+        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
+        actor_08->SetGraphic_52A380(Value_547F20());
         return;
     case 2:
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Value_547F20());
+        actor_08->SetGraphic_52A380(Value_547F20());
         SetTarget_402960(0);
         SetTarget2_409B50(0);
         targetX_20 = -1.0f;
@@ -166,7 +166,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
             SetState_4015F0(8);
             return;
         }
-        ((C_vt627094*)actor_08)->SetGraphic_52A380(Value_547EF0());
+        actor_08->SetGraphic_52A380(Value_547EF0());
         if (f40 < 0) {
             f44 = ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Find_5A5400(actor_08);
             if (f44 < 0) {
@@ -178,10 +178,10 @@ void C_vt628D40::SetState_547980(unsigned char s)
             timer_2C = j + timer_2C;
         } else
             timer_2C = (float)((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Time_5A54A0(f40);
-        targetX_20 = ((C_vt627094*)actor_08)->world_x_38;
+        targetX_20 = actor_08->world_x_38;
         targetY_24 = ((C_vt627094*)actor_08)->world_y_3c;
-        targetZ_28 = ((C_vt627094*)actor_08)->world_z_40;
-        ((C_vt627094*)actor_08)->Unplace_34();
+        targetZ_28 = actor_08->world_z_40;
+        actor_08->Unplace_34();
         return;
     case 100:
         if (f40 < 0)
@@ -192,8 +192,8 @@ void C_vt628D40::SetState_547980(unsigned char s)
         SetState_4015F0(8);
         return;
     case 8: {
-        if (!target2_14 || target2_14->master_08->id_10 != ((C_vt620C7C*)((C_vt627094*)actor_08)->master_08)->drop_site_108) {
-            C_vt627094* u = (C_vt627094*)actor_08;
+        if (!target2_14 || target2_14->master_08->id_10 != ((C_vt620C7C*)actor_08->master_08)->drop_site_108) {
+            C_vt627094* u = actor_08;
             short d = ((C_vt620C7C*)u->master_08)->drop_site_108;
             if (d != -1)
                 SetTarget2_409B50((C_vt61CE24*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((C_vt620C7C*)u->master_08)->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u));
@@ -210,7 +210,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
             a->SetByte_409E10(1);
             return;
         }
-        ((C_vt627094*)actor_08)->M_407BF0(((C_vt627094*)actor_08)->id_04, ((C_vt627094*)actor_08)->id_04, 0x203, 0x267, 0, 0);
+        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
         SetState_4015F0(2);
         return;
     }
@@ -240,7 +240,7 @@ int C_vt628D40::Value_547F20()
     S589AF0* t = task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == ((C_vt627094*)actor_08)->attribute_type_held_4c && (int)((C_vt627094*)actor_08)->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
-    return ((int)(C_cluster_525610*)((C_vt627094*)actor_08)->master_08->standing_graphic_18);
+    return ((int)(C_cluster_525610*)actor_08->master_08->standing_graphic_18);
 }
 
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's

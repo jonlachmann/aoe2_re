@@ -496,7 +496,7 @@ void S5BFBB0::Get_5BFBB0(int* out)
 MATCH_FUNC(0x5BFBC0)
 char T5BF470::Get_5BFBC0()
 {
-    return *(char*)((char*)this + 0x5);
+    return *((char*)this + 0x5);
 }
 
 // 0x5BFBD0 — the +0x0C description text and +0x10 string id.
@@ -516,7 +516,7 @@ int S5BFBF0::Get_5BFBF0()
 MATCH_FUNC(0x5BFC00)
 char T5BF470::Get_5BFC00()
 {
-    return *(char*)((char*)this + 0x4);
+    return *((char*)this + 0x4);
 }
 
 // 0x5BFC10 — a trigger was removed: fix the effects' trigger indices.

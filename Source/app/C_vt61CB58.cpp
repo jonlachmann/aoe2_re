@@ -42,8 +42,8 @@ C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
     Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;
     this->actionType_04 = 0x15;
-    this->task_30 = (S589AF0*)((S589AF0*)a2);
-    *(float*)&this->field_40 = 120.0f;
+    this->task_30 = (S589AF0*)a2;
+    this->field_40 = 120.0f;
     return this;
 }
 
@@ -119,11 +119,11 @@ struct D406380 {
 MATCH_FUNC(0x406380)
 char C_vt61CB58::Update_406380()
 {
-    switch ((*(unsigned char*)&state_0c)) {
+    switch ((state_0c)) {
     case 1:
         return 1;
     case 6:
-        if ((*(float*)&timer_2C) <= 0.0 && (*(float*)&field_40) > 0.0) {
+        if ((timer_2C) <= 0.0 && (field_40) > 0.0) {
             if ((*(U406380 **)&actor_08)->field_44 > 0.0)
                 break;
             (*(U406380 **)&actor_08)->V_74();
@@ -138,7 +138,7 @@ char C_vt61CB58::Update_406380()
                 u->owner_0c->V_78(d->field_14, rate, 0);
             else
                 u->V_8C(rate, 1, 1);
-            (*(float*)&timer_2C) -= (*(U406380 **)&actor_08)->field_44 - before;
+            (timer_2C) -= (*(U406380 **)&actor_08)->field_44 - before;
         }
         break;
     }

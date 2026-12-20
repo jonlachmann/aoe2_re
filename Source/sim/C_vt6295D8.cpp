@@ -225,7 +225,7 @@ T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
         }
         sub_5FCB40((char*)this + 0x3aa, node->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
-        sub_5FCB40((char*)this + 0x4ab, ((T54FED0Node*)node->next_6c)->Name_40A0D0(), 0x3f);
+        sub_5FCB40((char*)this + 0x4ab, node->next_6c->Name_40A0D0(), 0x3f);
         id_5ac = node->Id_47DA00();
         MoveToFront_40B370(node);
         return node;

@@ -32,11 +32,11 @@ MATCH_FUNC(0x541080)
 void C_vt628608::Activate_541080(char a)
 {
     SetState_4015F0(100);
-    C_vt627094* u = ((C_vt627094*)actor_08);
+    C_vt627094* u = actor_08;
     if (u->selected_36 & 1)
     {
         u->owner_0c->SelectRemove_4AD860((S622368Item*)u);
-        ((C_vt627094*)actor_08)->sel_group_37 = 0;
+        actor_08->sel_group_37 = 0;
     }
 }
 #endif

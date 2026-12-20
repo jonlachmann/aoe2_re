@@ -740,28 +740,28 @@ done:
 inline int C_vt6203EC::VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2)
 {
     int r = 1;
-    if (who == (C_vt621F6C*)btnAbstain_870) {
+    if (who == btnAbstain_870) {
         if (a2 == r) {
             SendVote_45BF80(0);
             SetVote_45C2F0(g_664520->GetMe_42D470(), 0);
         }
         return r;
     }
-    if (who == (C_vt621F6C*)btnDrop_87c) {
+    if (who == btnDrop_87c) {
         if (a2 == r) {
             g_664520->M_433500(g_664520->GetMe_42D470(), 2);
             g_6645c4->QuitGame_5B8800();
         }
         return r;
     }
-    if (who == (C_vt621F6C*)btnYes_874) {
+    if (who == btnYes_874) {
         if (a2 == r) {
             SendVote_45BF80(2);
             SetVote_45C2F0(g_664520->GetMe_42D470(), 2);
         }
         return r;
     }
-    if (who == (C_vt621F6C*)btnNo_878) {
+    if (who == btnNo_878) {
         if (a2 == r) {
             SendVote_45BF80(3);
             SetVote_45C2F0(g_664520->GetMe_42D470(), 3);
@@ -775,7 +775,7 @@ MATCH_FUNC(0x45CBA0)
 int C_vt6203EC::Notify_45CBA0(C_vt621F6C* who, int a2, int a3, int a4)
 {
     if (who) {
-        if (who == (C_vt621F6C*)chatEdit_884)
+        if (who == chatEdit_884)
             return ChatEdit_Inline_45CBA0(a2);
         return VoteButtons_Inline_45CBA0(who, a2);
     }
