@@ -2,6 +2,7 @@
 // out of free_sim.cpp. Layout and notes: sim/S5BDBD0.hpp.
 #include "Function.hpp"
 #include "sim/S5BDBD0.hpp"
+#include "app/C_vt61CE24.hpp"
 
 extern double g_65dcf8;                                   // scenario file version
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
@@ -134,16 +135,16 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
         goto invalid;
     switch (field_4) {
     case 1: {
-        int x = (int)((T5BD640Obj*)obj1)->x_38;
+        int x = (int)obj1->world_x_38;
         int y = (int)((T5BD640Obj*)obj1)->y_3c;
         if (x >= field_0c[9] && y >= field_0c[10] && x <= field_0c[11] && y <= field_0c[12])
             r = 1;
         break;
     }
     case 2: {
-        int dx = (int)(((T5BD640Obj*)obj1)->x_38 - ((T5BD640Obj*)obj2)->x_38);
+        int dx = (int)(obj1->world_x_38 - obj2->world_x_38);
         int dy = (int)(((T5BD640Obj*)obj1)->y_3c - ((T5BD640Obj*)obj2)->y_3c);
-        int d = (int)(((T5BD640Obj*)obj1)->type_8->radius_x_34 + ((T5BD640Obj*)obj2)->type_8->radius_x_34) + 2;
+        int d = (int)(obj1->master_08->radius_x_34 + obj2->master_08->radius_x_34) + 2;
         if (dx >= -d && dy >= -d && dx <= d && dy <= d)
             r = 1;
         break;
@@ -180,7 +181,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
             r = 1;
         break;
     case 8:
-        if (field_0c[0] <= ((T5BD640Player*)player)->attrs_a8[field_0c[1]])
+        if (field_0c[0] <= player->attrs[field_0c[1]])
             r = 1;
         break;
     case 9:
@@ -221,12 +222,12 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
     }
     case 15:
         if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && obj1
-            && APP_5BD640->View_2c()->Visible_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
+            && APP_5BD640->View_2c()->Visible_5DB240(obj1->id_04, 0))
             r = 1;
         break;
     case 16:
         if (!APP_5BD640->Get9AA_4217C0() && APP_5BD640->View_2c() && obj1
-            && !APP_5BD640->View_2c()->Visible_5DB240(((T5BD640Obj*)obj1)->id_4, 0))
+            && !APP_5BD640->View_2c()->Visible_5DB240(obj1->id_04, 0))
             r = 1;
         break;
     case 17:

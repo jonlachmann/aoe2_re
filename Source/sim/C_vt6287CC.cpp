@@ -2,6 +2,7 @@
 #include "C_vt6287CC.hpp"
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 // 0x542A50 — three-argument constructor wrapper with type word 0x69.
 extern char g_vt_6287CC;
 MATCH_FUNC(0x542A50)
@@ -107,7 +108,7 @@ public:
 MATCH_FUNC(0x542B80)
 void C_vt6287CC::SetState_542B80(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

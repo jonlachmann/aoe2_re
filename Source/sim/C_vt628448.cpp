@@ -2,6 +2,7 @@
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 // 0x540750 — three-argument constructor wrapper with type word 0x85.
 extern char g_vt_628448;
 MATCH_FUNC(0x540750)
@@ -70,7 +71,7 @@ public:
 MATCH_FUNC(0x540820)
 void C_vt628448::SetState_540820(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 4: {

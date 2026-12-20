@@ -4,6 +4,7 @@
 
 // 0x53CC60 — three-argument constructor wrapper with type word 0x6B.
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 extern char g_vt_6280B4;
 MATCH_FUNC(0x53CC60)
 C_vt6280B4* C_vt6280B4::Init_53CC60(int a1, int a2)
@@ -102,7 +103,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
     {
     case 4:
     {
-        ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
+        subActions_34->Clear_4058C0();
         T53CD90Action4* a = new T53CD90Action4(((C_vt627094*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         if (a)
         {
@@ -118,7 +119,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
     }
     case 5:
     {
-        ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
+        subActions_34->Clear_4058C0();
         float range = 0.0f;
         targetX_20 = target_10->world_x_38;
         targetY_24 = target_10->world_y_3c;
@@ -162,7 +163,7 @@ unsigned char C_vt6280B4::Update_53CF70()
         unsigned char r = ((T6280B4ActionList*)subActions_34)->Status_10();
         if (r > 0 && r <= 5)
         {
-            ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
+            subActions_34->Clear_4058C0();
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
@@ -184,7 +185,7 @@ unsigned char C_vt6280B4::Update_53CF70()
         int t = PickEnemy_53D0E0();
         if (t)
         {
-            ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
+            subActions_34->Clear_4058C0();
             M_53D4A0(t);
             return 0;
         }
@@ -340,7 +341,7 @@ int C_vt6280B4::Stop_53D750()
 {
     if (((T6280B4ActionList*)subActions_34)->Check_4060A0())
     {
-        ((T6280B4ActionList*)subActions_34)->Clear_4058C0();
+        subActions_34->Clear_4058C0();
         targetX_20 = -1.0f;
         targetY_24 = -1.0f;
         targetZ_28 = -1.0f;

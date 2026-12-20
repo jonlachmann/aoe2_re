@@ -1,6 +1,7 @@
 // C_vt628FE4 — see C_vt628FE4.hpp.
 #include "C_vt628FE4.hpp"
 #include "../app/C_vt61CE24.hpp"   // natively too: SetTarget2_409B50 takes the C_vt627094 base
+#include "app/C_vt61CAB4.hpp"
 
 // 0x5492A0 / 0x549350 — ctors (saved game / unit, target, target object):
 // base action 0x4095A0 / 0x409600, vptr 0x628FE4, code 0x95; tell the unit's
@@ -164,7 +165,7 @@ void C_vt628FE4::Activate_549480(char ok)
 MATCH_FUNC(0x5495B0)
 void C_vt628FE4::SetState_5495B0(unsigned char s)
 {
-    ((T628FE4Sub*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

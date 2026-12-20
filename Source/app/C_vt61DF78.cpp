@@ -58,6 +58,7 @@ extern "C" int cv_cfg_sound = 0;
 // Constructors/methods the menu-screen bodies call (mangled owner symbols).
 #include "game/S47C4Screen.hpp"   // native path of 0x41DE50 calls Init_425750
 #include "game/C_cluster_423AC0.hpp"
+#include "ui/C_mouseptr.hpp"
 #include "game/C_cluster_424BC0.hpp"   // S424BC0
 #include "game/C_global_66451C.hpp"   // comm object (+0x1B0)
 // 0x408650 is an empty ret-4 stub (COMDAT-folded; also C_vt61CE24 slot +0xB4);
@@ -5865,7 +5866,7 @@ void C_vt61DF78::M_41F8B0()
     if (field_1f4 != 0)
         return;
     if (customMouse_74 != 0 && field_1f8 == 0)
-        ((T41F8B0Obj48B4F0*)mousePtr_1E8)->Enable_48B4F0();
+        mousePtr_1E8->Enable_48B4F0();
     else
     {
         g_61C284(field_1fc);

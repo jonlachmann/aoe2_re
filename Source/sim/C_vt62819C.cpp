@@ -55,6 +55,7 @@ C_vt62819C* C_vt62819C::D_53D8E0(int flags)
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt627094.hpp"   // folded: T53D900Unit
+#include "app/C_vt61CAB4.hpp"
 // Two distinct declared names for the same +0x5C slot keep the two code-3
 // call sites separate (VC6 merges identical indirect calls otherwise).
 #define DECL24(p) virtual void p##00(); virtual void p##01(); virtual void p##02(); virtual void p##03(); \
@@ -300,7 +301,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
             c->workers_194--;
         f40 = 0;
     }
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

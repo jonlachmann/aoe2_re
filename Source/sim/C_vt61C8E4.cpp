@@ -15,6 +15,7 @@ extern float g_6611fc;
 #endif
 #ifndef MATCHED_NATIVE
 #include "types/game/M401930.h"
+#include "app/C_vt61CAB4.hpp"
 struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
 struct O403DE0 {                  // target object
     char pad_00[8];
@@ -313,7 +314,7 @@ extern float g_61c584;
 MATCH_FUNC(0x4040D0)
 void C_vt61C8E4::SetState_4040D0(unsigned char st)
 {
-    ((V403FC0*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = st;
     switch (st) {
     case 3: {

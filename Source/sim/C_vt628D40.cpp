@@ -48,6 +48,7 @@ C_vt628D40* C_vt628D40::Init_5478B0(int a1, S589AF0* a2, float a3, float a4, flo
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
+#include "app/C_vt61CAB4.hpp"
 // 0x547900 — helper then two subobject appends at +0x40 and +0x44.
 MATCH_FUNC(0x547900)
 void C_vt628D40::Save_547900(int a1)
@@ -122,7 +123,7 @@ public:
 MATCH_FUNC(0x547980)
 void C_vt628D40::SetState_547980(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

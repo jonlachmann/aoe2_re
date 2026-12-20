@@ -3,6 +3,8 @@
 #include "Function.hpp"
 #include "C_vt61CC40.hpp"
 #include "matched_mem.h"
+#include "app/C_vt61CE24.hpp"
+#include "sim/C_vt627094.hpp"
 
 
 // Scalar deleting destructor wrappers.
@@ -515,16 +517,16 @@ char C_vt61CC40::Update_406B70()
     float dz = 0.0f;
     float t = ((CC40Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
     float step = t * ((CC40Obj*)actor_08)->master_08->speed_c4;
-    float ox = ((CC40Obj*)actor_08)->x_38;
+    float ox = actor_08->world_x_38;
     float oy = ((CC40Obj*)actor_08)->y_3c;
-    float oz = ((CC40Obj*)actor_08)->z_40;
+    float oz = actor_08->world_z_40;
     if (targetId_18 != -1 && !((CC40Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
     if (target2Id_1C != -1 && !((CC40Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && ((CC40Obj*)target_10)->M_52AD50())
+    if (target_10 && target_10->M_52AD50())
         SetTarget_402960(0);
-    if (target2_14 && ((CC40Obj*)target2_14)->M_52AD50()) {
+    if (target2_14 && target2_14->M_52AD50()) {
         ((CC40Obj*)actor_08)->MakePrivateMaster_488030(((CC40Obj*)target2_14));
         SetTarget2_409B50(0);
     }
@@ -569,9 +571,9 @@ char C_vt61CC40::Update_406B70()
         if (arc2 > 2) {
             if (arc2 == 3) {
             if (target2_14)
-                ((CC40Obj*)target2_14)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                ((CC40Obj*)target2_14)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)target2_14), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, 1.0f);
             else
-                ((CC40Obj*)actor_08)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                ((CC40Obj*)actor_08)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)actor_08), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, 1.0f);
             SetState_4015F0(1);
             }
         } else {
@@ -589,16 +591,16 @@ char C_vt61CC40::Update_406B70()
                             if (n->obj == ((CC40Obj*)target2_14))
                                 break;
                             if (n->obj->owner_0c != ((CC40Obj*)actor_08)->owner_0c && n->obj->owner_0c->id_9c)
-                                ((CC40Obj*)target2_14)->V_33C(n->obj, ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                                ((CC40Obj*)target2_14)->V_33C(n->obj, ((CC40Obj*)target2_14), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, 1.0f);
                             else
-                                ((CC40Obj*)target2_14)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)target2_14), 0, 0);
+                                ((CC40Obj*)target2_14)->V_330(actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)target2_14), 0, 0);
                             if (!((CC40Obj*)actor_08)->master_08->b16f)
                                 SetState_4015F0(1);
                         } else {
                             if (n->obj->owner_0c != ((CC40Obj*)actor_08)->owner_0c && n->obj->owner_0c->id_9c)
-                                ((CC40Obj*)actor_08)->V_33C(n->obj, ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                                ((CC40Obj*)actor_08)->V_33C(n->obj, ((CC40Obj*)actor_08), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, 1.0f);
                             else
-                                ((CC40Obj*)actor_08)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)actor_08), 0, 0);
+                                ((CC40Obj*)actor_08)->V_330(actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)actor_08), 0, 0);
                             if (!((CC40Obj*)actor_08)->master_08->b16f)
                                 SetState_4015F0(1);
                         }
@@ -621,16 +623,16 @@ char C_vt61CC40::Update_406B70()
                         else
                             k = 0.5f;
                         if (target2_14)
-                            ((CC40Obj*)target2_14)->V_33C(n->obj, ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, k);
+                            ((CC40Obj*)target2_14)->V_33C(n->obj, ((CC40Obj*)target2_14), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, k);
                         else
-                            ((CC40Obj*)actor_08)->V_33C(n->obj, ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, k);
+                            ((CC40Obj*)actor_08)->V_33C(n->obj, ((CC40Obj*)actor_08), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, k);
                         if (!((CC40Obj*)actor_08)->master_08->b16f) {
                             SetState_4015F0(1);
                             break;
                         }
                         if (((CC40Obj*)actor_08)->master_08->sprite_20)
                             ((C_cluster_524420*)((CC40Obj*)actor_08)->owner_0c->world_8c->obj_70)->Add_524420(((CC40Obj*)actor_08)->master_08->sprite_20,
-                                ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)actor_08)->player_35, 0, -1);
+                                actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)actor_08)->player_35, 0, -1);
                         if (n->obj == ((CC40Obj*)target_10) && ((CC40Obj*)actor_08)->master_08->b13c > n->obj->master_08->b93)
                             SetState_4015F0(1);
                         break;
@@ -638,9 +640,9 @@ char C_vt61CC40::Update_406B70()
                     case 0:
                         if (n->obj == ((CC40Obj*)target_10)) {
                             if (target2_14)
-                                ((CC40Obj*)target2_14)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)target2_14), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                                ((CC40Obj*)target2_14)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)target2_14), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, 1.0f);
                             else
-                                ((CC40Obj*)actor_08)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)actor_08), ((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                                ((CC40Obj*)actor_08)->V_33C(((CC40Obj*)target_10), ((CC40Obj*)actor_08), actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, 1.0f);
                             if (!((CC40Obj*)actor_08)->master_08->b16f)
                                 SetState_4015F0(1);
                         }
@@ -664,7 +666,7 @@ char C_vt61CC40::Update_406B70()
                 if (!found) {
                     unsigned char m = ((CC40Obj*)actor_08)->master_08->b16e;
                     if (m == 0 || m == 2 || (m == 1 && ((CC40Obj*)actor_08)->owner_0c != tg->owner_0c)) {
-                        float ux = ((CC40Obj*)actor_08)->x_38;
+                        float ux = actor_08->world_x_38;
                         float uy = ((CC40Obj*)actor_08)->y_3c;
                         float ddx = ux - tg->x_38;
                         float ddy = uy - tg->y_3c;
@@ -675,9 +677,9 @@ char C_vt61CC40::Update_406B70()
                         if (ddx < tg->master_08->f34 + ((CC40Obj*)actor_08)->master_08->f34 &&
                             ddy < tg->master_08->f38 + ((CC40Obj*)actor_08)->master_08->f38) {
                             if (target2_14)
-                                ((CC40Obj*)target2_14)->V_33C(tg, ((CC40Obj*)target2_14), ux, uy, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                                ((CC40Obj*)target2_14)->V_33C(tg, ((CC40Obj*)target2_14), ux, uy, actor_08->world_z_40, 1.0f);
                             else
-                                ((CC40Obj*)actor_08)->V_33C(tg, ((CC40Obj*)actor_08), ux, uy, ((CC40Obj*)actor_08)->z_40, 1.0f);
+                                ((CC40Obj*)actor_08)->V_33C(tg, ((CC40Obj*)actor_08), ux, uy, actor_08->world_z_40, 1.0f);
                             SetState_4015F0(1);
                         }
                     }
@@ -685,9 +687,9 @@ char C_vt61CC40::Update_406B70()
             }
             if (state_0c != 1) {
                 if (target2_14)
-                    ((CC40Obj*)target2_14)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)target2_14), 0, 0);
+                    ((CC40Obj*)target2_14)->V_330(actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)target2_14), 0, 0);
                 else
-                    ((CC40Obj*)actor_08)->V_330(((CC40Obj*)actor_08)->x_38, ((CC40Obj*)actor_08)->y_3c, ((CC40Obj*)actor_08)->z_40, ((CC40Obj*)actor_08), 0, 0);
+                    ((CC40Obj*)actor_08)->V_330(actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)actor_08), 0, 0);
                 SetState_4015F0(1);
                 ((CC40Obj*)actor_08)->V_70();
             }

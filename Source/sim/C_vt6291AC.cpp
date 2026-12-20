@@ -5,6 +5,7 @@
 extern void __cdecl sub_5F90B0(void* p);
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 
 // 0x54B1A0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6291ACf;
@@ -210,7 +211,7 @@ public:
 MATCH_FUNC(0x54B2B0)
 void C_vt6291AC::SetState_54B2B0(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

@@ -1,5 +1,6 @@
 #include "C_vt61C800.hpp"
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 
 // 0x4039B0 — two-argument constructor wrapper with type word 4.
 extern char g_vt_61C800f;
@@ -75,7 +76,7 @@ WIP_FUNC(0x403A40)
 void C_vt61C800::SetState_403A40(unsigned char s)
 {
 #ifndef MATCHED_NATIVE
-    ((T61C800List*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

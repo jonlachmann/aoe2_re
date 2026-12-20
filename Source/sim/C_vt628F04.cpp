@@ -30,6 +30,7 @@ class T5485A0Act { public: float X_409DE0(); float Y_409DF0(); };
 class T5485A0Link { public: T5485A0Act* CurrentAction_406170(); };
 class T5485A0List { public: int pad_00; T5485A0Obj** items_04; int count_08; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
+#include "app/C_vt61CAB4.hpp"
 class T5485A0Obj {
 public:
     T5485A0_P4(a0) T5485A0_P4(a1) T5485A0_P4(a2) T5485A0_P4(a3) T5485A0_P4(a4) T5485A0_P4(a5) T5485A0_P4(a6)
@@ -259,7 +260,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
             r->users_194--;
         f44 = 0;
     }
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

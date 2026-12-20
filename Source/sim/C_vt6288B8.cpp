@@ -6,6 +6,7 @@
 // vptr 0x6288B8, code 0x6E; aims at a live target's position.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T543310Master
+#include "app/C_vt61CAB4.hpp"
 class T543310Target {
 public:
     char pad_00[8];
@@ -209,7 +210,7 @@ WIP_FUNC(0x543560)
 void C_vt6288B8::SetState_543560(unsigned char s)
 {
     T6288B8MoveObj* mv;
-    ((T6288B8List*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 3:

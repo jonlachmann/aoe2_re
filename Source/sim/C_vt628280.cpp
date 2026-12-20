@@ -3,6 +3,7 @@
 
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 // 0x53E820 — three-argument constructor wrapper with type word 0x87.
 extern char g_vt_628280;
 MATCH_FUNC(0x53E820)
@@ -119,7 +120,7 @@ public:
 MATCH_FUNC(0x53E9B0)
 void C_vt628280::SetState_53E9B0(unsigned char s)
 {
-    ((TActList*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = s;
     switch (s) {
     case 4:

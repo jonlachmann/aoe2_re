@@ -3,6 +3,7 @@
 // 0x402990 — three-argument constructor wrapper with type word 0xa.
 extern char g_vt_61C62C;
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
 MATCH_FUNC(0x402990)
 C_vt61C62C* C_vt61C62C::Init_402990(int a1, int a2)
 {
@@ -71,7 +72,7 @@ void C_vt61C62C::M_402A40(unsigned char state)
             ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
         break;
     default:
-        ((T402AF0List*)subActions_34)->Clear_4058C0();
+        subActions_34->Clear_4058C0();
         return;
     }
 }
