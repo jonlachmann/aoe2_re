@@ -13,5 +13,4 @@ public:
     int Get_4A3D10();
     char* Get_4A3D20();
     int Get_4A3D30();
-    unsigned char Get_4AD430();
 };

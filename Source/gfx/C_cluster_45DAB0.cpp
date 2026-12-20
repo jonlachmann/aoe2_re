@@ -38,14 +38,7 @@ public:
     char pad_00[0x3cc];
     TrkView45DB* view_3cc;
 };
-class TrkPlayer45DB {
-public:
-    virtual void P00(); virtual void P01(); virtual void P02(); virtual void P03(); virtual void P04(); virtual void P05(); virtual void P06(); virtual void P07(); virtual void P08(); virtual void P09(); virtual void P0a(); virtual void P0b(); virtual void P0c(); virtual void P0d(); virtual void P0e(); virtual void P0f(); virtual void P10(); virtual void P11(); virtual void P12(); virtual void P13(); virtual void P14(); virtual void P15(); virtual void P16(); virtual void P17(); virtual void P18(); virtual void P19(); virtual void P1a(); virtual void P1b(); virtual void P1c(); virtual void P1d(); virtual void P1e(); virtual void P1f(); virtual void P20(); virtual void P21(); virtual void P22(); virtual void P23(); virtual void P24(); virtual void P25(); virtual void P26(); virtual void P27(); virtual void P28(); virtual void P29(); virtual void P2a(); virtual void P2b(); virtual void P2c(); virtual void P2d(); virtual void P2e(); virtual void P2f(); virtual void P30(); virtual void P31(); virtual void P32(); virtual void P33(); virtual void P34(); virtual void P35(); virtual void P36(); virtual void P37(); virtual void P38(); virtual void P39(); virtual void P3a(); virtual void P3b(); virtual void P3c(); virtual void P3d(); virtual void P3e(); virtual void P3f(); virtual void P40(); virtual void P41(); virtual void P42(); virtual void P43(); virtual void P44(); virtual void P45(); virtual void P46();
-    virtual void Send_11c(int a, int b, int c, int d, int e, int f);
-    char pad_04[0x74 - 0x04];
-    TrkPlayerInfo45DB* info_74;
-    int Get_48F970();
-};
+#include "ui/C_vt622368.hpp"   // folded: TrkPlayer45DB
 #include "engine-late/C_vt62D238.hpp"   // folded: TrkWorld45DB
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
@@ -148,10 +141,10 @@ void C_cluster_45DAB0::Update_45DB50()
             unsigned int bits = ((prev_14[i] ^ cur) >> 1) & (prev_14[i] >> 1) & 0x7fff;
             while (bits) {
                 if ((bits & 1) == 1 && p != game_00->player_id) {
-                    TrkPlayer45DB* pl = ((TrkPlayer45DB**)game_00->world_8c->players_4c)[p];
-                    pl->info_74->view_3cc->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
-                    if (((TrkPlayer45DB**)game_00->world_8c->players_4c)[p]->Get_48F970())
-                        ((TrkPlayer45DB**)game_00->world_8c->players_4c)[p]->Send_11c(-1, p, 0x20d, objs_0c[i]->id_04, 0, 0);
+                    C_vt622368* pl = game_00->world_8c->players_4c[p];
+                    ((TrkPlayerInfo45DB*)pl->masters_74)->view_3cc->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
+                    if (game_00->world_8c->players_4c[p]->Get_48F970())
+                        game_00->world_8c->players_4c[p]->M_4AE900(-1, p, 0x20d, objs_0c[i]->id_04, 0, 0);
                 }
                 p++;
                 bits >>= 1;

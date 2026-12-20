@@ -561,7 +561,7 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
 // with if (dist[i] > 0) before the loop (118); both reshuffled frame slots across the function.
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
-#include "ui/S4ACC60.hpp"
+#include "ui/C_vt622368.hpp"
 // W12: permute.py 15 rounds from the current form: flat (12).
 WIP_FUNC(0x4C1910)
 void C_vt6237E0::InitLands_4C1910(int a1)
@@ -662,7 +662,7 @@ void C_vt6237E0::InitLands_4C1910(int a1)
             pos[i] = nteams;
             dist[nteams] = 1;
             for (k = 0; k < land_count_1460; k++) {
-                if (!((S4ACC60*)((C_vt62D238*)world_38)->players_4c[i + 1])->Stance_4AD440(k + 1)) {
+                if (!((C_vt62D238*)world_38)->players_4c[i + 1]->Stance_4AD440(k + 1)) {
                     pos[k] = nteams;
                     dist[nteams]++;
                 }

@@ -2463,12 +2463,12 @@ public:
     char* Ai_4CEAF0(int p, int a);
     char AiMode_4CEAE0(int p);
 };
-class T5099A0Pl { public: char pad_00[0xa8]; float* res_a8; };
+#include "ui/C_vt622368.hpp"   // folded: T5099A0Pl, T50A060Player, T50DB40Player
 class T5099A0Tab { public: int M_4ACB60(); };
 typedef int (__cdecl *Sprintf1_5099A0)(char* dst, const char* fmt, int v);
 typedef int (__cdecl *Sprintf0_5099A0)(char* dst, const char* fmt);
 #define SCN5099A0 ((T5099A0Scn*)field_eb4->scn_6c)
-#define PL5099A0 ((T5099A0Pl*)field_eb4->players_4c[player_sel_8f8])
+#define PL5099A0 ((C_vt622368*)field_eb4->players_4c[player_sel_8f8])
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5099A0)
@@ -2487,16 +2487,16 @@ void C_scr_sed::PlayersTab_5099A0(short player, char save, char load)
     {
         v = sub_5FD067(SEDCTL(field_a54[0])->Get_4B32E0());
         SCN5099A0->SetRes0_5C1550(old, v);
-        PL5099A0->res_a8[0] = (float)v;
+        PL5099A0->attrs[0] = (float)v;
         v = sub_5FD067(SEDCTL(field_a54[1])->Get_4B32E0());
         SCN5099A0->SetRes1_5C1530(old, v);
-        PL5099A0->res_a8[1] = (float)v;
+        PL5099A0->attrs[1] = (float)v;
         v = sub_5FD067(SEDCTL(field_a54[2])->Get_4B32E0());
         SCN5099A0->SetRes2_5C1570(old, v);
-        PL5099A0->res_a8[2] = (float)v;
+        PL5099A0->attrs[2] = (float)v;
         v = sub_5FD067(SEDCTL(field_a54[3])->Get_4B32E0());
         SCN5099A0->SetRes3_5C1510(old, v);
-        PL5099A0->res_a8[3] = (float)v;
+        PL5099A0->attrs[3] = (float)v;
         SCN5099A0->SetName_4CE5B0(old, SEDCTL(field_a74)->Get_4B32E0());
         strcpy(buf, SEDCTL(field_a98)->Get_4B32E0());
         int n;
@@ -2660,7 +2660,6 @@ struct T50A060Master {
     unsigned char flags_70;       // +0x70
 };
 struct T50A060Unit { char pad_00[0x18]; T50A060Master* master_18; };
-struct T50A060Player { char pad_00[0x70]; int count_70; T50A060Unit** units_74; };
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
@@ -2684,10 +2683,10 @@ void C_scr_sed::M_50A060(short sel)
         if (id >= 0)
         {
             C_vt62D238* w = (C_vt62D238*)field_eb4;
-            T50A060Player* p = ((T50A060Player**)w->players_4c)[w->curr_player_94];
-            if (id < p->count_70)
+            C_vt622368* p = w->players_4c[w->curr_player_94];
+            if (id < p->obj_count)
             {
-                T50A060Unit* u = p->units_74[id];
+                T50A060Unit* u = ((T50A060Unit**)p->masters_74)[id];
                 if (u && u->master_18 && (u->master_18->flags_70 & 4))
                 {
                     T50A060Master** masterp = &u->master_18;
@@ -4410,10 +4409,6 @@ public:
     void SetAllied_5C1610(int player, int v);
     int GetAllied_5C1A20(int player);
 };
-class T50DB40Player {
-public:
-    void SetAllied_4AD420(int v);
-};
 MATCH_FUNC(0x50DB40)
 void C_scr_sed::M_50DB40(int player)
 {
@@ -4430,7 +4425,7 @@ void C_scr_sed::M_50DB40(int player)
         }
         int v = SEDCTL(field_d2c[player])->Get_4AF9F0();
         ((T50DB40Scn*)field_eb4->scn_6c)->SetAllied_5C1610(player, v);
-        ((T50DB40Player*)field_eb4->players_4c[player + 1])->SetAllied_4AD420(v);
+        ((C_vt622368*)field_eb4->players_4c[player + 1])->ResetStance_4AD420(v);
     }
 }
 

@@ -34,7 +34,7 @@ public:
     int field_208;                            // +0x208
     char field_20c;                           // +0x20C
     char pad_20d[3];
-    int field_210;                            // +0x210
+    float field_210;                          // +0x210 (x87: 0x5CC990, 0x5C8B90)
     char field_214;                           // +0x214
     char field_215;                           // +0x215
     unsigned char field_216;                  // +0x216 (0x5CA7E0: 0xFF; 0x5A0640 zero-extends it)

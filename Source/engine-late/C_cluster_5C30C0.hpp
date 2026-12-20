@@ -93,7 +93,7 @@ struct ScorePlayer5C30C0 {
     char pad_90[0x9C - 0x90];
     int id;                       // +0x9C
     char pad_a0[0xA2 - 0xA0];
-    unsigned char state_a2;       // +0xA2 2 = resigned/defeated
+    char state_a2;                // +0xA2 2 = resigned/defeated
     char pad_a3;
     int num_attributes;           // +0xA4
     float* attributes;            // +0xA8

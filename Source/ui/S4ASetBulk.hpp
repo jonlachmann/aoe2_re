@@ -7,5 +7,4 @@ class S4ASetBulk {
 public:
     void SetInt_4A6500(int v);
     void SetInt_4A6510(int v);
-    void SetByte_4AD420(unsigned char v);
 };

@@ -5609,12 +5609,7 @@ struct Map531470 {
     unsigned char f8ece;       // +0x8ECE
 };
 #include "engine-late/C_visgrid.hpp"
-class Player531470 {
-public:
-    char pad_00[0x88];
-    VisGrid* vis_88;         // +0x88
-    C_vt62D238* world_8c;     // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: T530770Player, Player531470
 // W7-6: goto store/change labels with the store last, split e/v tests: 15.
 // W10: `if (e) goto defer; call; return;` / `if (e || v != 0x80) goto defer;
 // change: call; return; defer: store;` (call before store in source): VC6
@@ -5625,14 +5620,14 @@ void C_vt627428::M_531470(char terrain)
     if (g_6645c4->gameMode_1D8 == 7 && ((Master627428*)master_08)->f10 != 0x32)
         return;
     C_vt62D238* w = (C_vt62D238*)owner_0C->map_8c;
-    Player531470* p = ((Player531470**)w->players_4c)[w->curr_player_94];
-    if (terrain == 8 && p != (Player531470*)owner_0C)
+    C_vt622368* p = w->players_4c[w->curr_player_94];
+    if (terrain == 8 && p != (C_vt622368*)owner_0C)
         terrain = 0x1b;
     unsigned char v;
     Map531470* m;
     unsigned char e;
-    if (p == (Player531470*)owner_0C || terrain == 1 || terrain == 0x1c || terrain == 0xe
-        || (v = p->vis_88->Get_5DDB50((int)world_x_38, (int)world_y_3c)) == 0xf)
+    if (p == (C_vt622368*)owner_0C || terrain == 1 || terrain == 0x1c || terrain == 0xe
+        || (v = ((VisGrid*)p->visible_88)->Get_5DDB50((int)world_x_38, (int)world_y_3c)) == 0xf)
         goto change;
     m = ((Map531470*)p->world_8c->map_34);
     e = m->f8ece;
@@ -6228,11 +6223,10 @@ public:
     VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4) VS627428(a5) VS627428(a6)
     virtual C_vt61CE24* Make_1c(void* owner, float x, float y, float z);  // +0x1C
 };
-struct T530770Player { char pad_00[0x74]; T530770Type** types_74; };
 struct T530770Game { char pad_00[0x41c]; C_vt62D238* world_41c; };
 extern C_vt61CE24* g_74098c;
 class T538140Call { public: void M_538140(); };
-static inline T530770Type* Type530770(C_vt62D238* w, short id) { return ((T530770Player**)w->players_4c)[0]->types_74[id]; }
+static inline T530770Type* Type530770(C_vt62D238* w, short id) { return ((T530770Type**)w->players_4c[0]->masters_74)[id]; }
 // W10: typed cost[i] with .type read twice (no r local) gives the original
 // loop shape; computing t directly from g_6645c4 while keeping the local w for
 // Make_1c's first arg stops the list_4c[0] CSE and gives the original reload.
@@ -6242,9 +6236,9 @@ void C_vt627428::M_530770()
     short id = *(short*)((char*)master_08 + 0x20c);
     if (id != -1 && !field_1A4) {
         C_vt62D238* w = ((T530770Game*)g_6645c4)->world_41c;
-        T530770Type* t = ((T530770Player**)((T530770Game*)g_6645c4)->world_41c->players_4c)[0]->types_74[id];
+        T530770Type* t = ((T530770Type**)((T530770Game*)g_6645c4)->world_41c->players_4c[0]->masters_74)[id];
         if (t) {
-            g_74098c = t->Make_1c(((T530770Player**)w->players_4c)[0], world_x_38, world_y_3c, world_z_40);
+            g_74098c = t->Make_1c(w->players_4c[0], world_x_38, world_y_3c, world_z_40);
             if (g_74098c) {
                 short total = 0;
                 for (int i = 0; i < 3; i++) {

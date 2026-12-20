@@ -11,15 +11,9 @@
 // matching one (players 1..count-1 of the world at g_7409F4; stance is the
 // AI player's 0x4AD440 diplomacy byte: 0 ally, 1 neutral, 3 enemy).
 #ifndef MATCHED_NATIVE
-class T54D820Player {
-public:
-    int Get_48F970();
-    char Stance_4AD440(int player);
-    char pad_00[0x9c];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: T54D820Player
 #include "engine-late/C_vt62D238.hpp"   // folded: T54D820World
-extern T54D820Player* g_7409EC;
+extern C_vt622368* g_7409EC;
 extern C_vt62D238* g_7409F4;
 typedef void (__cdecl* T54D2C0Fn)(int player, int a);
 // 0x54D2C0 — two-argument twin of 0x54D820 below: fn(player, a) for the
@@ -33,7 +27,7 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
     switch (group) {
     case -101:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0) {
+            if (g_7409EC->player_id != i && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a);
                 return;
             }
@@ -43,14 +37,14 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -102:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()) {
+            if (g_7409F4->players_4c[i]->Get_48F970()) {
                 fn(i, a);
                 return;
             }
         break;
     case -103:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (g_7409EC->id_9c != i && ((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()
+            if (g_7409EC->player_id != i && g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a);
                 return;
@@ -61,7 +55,7 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -104:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
+            if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a);
                 return;
             }
@@ -71,7 +65,7 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -105:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
+            if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a);
                 return;
             }
@@ -88,14 +82,14 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -107:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()) {
+            if (!g_7409F4->players_4c[i]->Get_48F970()) {
                 fn(i, a);
                 return;
             }
         break;
     case -108:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (g_7409EC->id_9c != i && !((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()
+            if (g_7409EC->player_id != i && !g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a);
                 return;
@@ -106,7 +100,7 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -109:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
+            if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a);
                 return;
             }
@@ -116,7 +110,7 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -110:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
+            if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a);
                 return;
             }
@@ -133,12 +127,12 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -201:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0)
+            if (g_7409EC->player_id != i && g_7409EC->Stance_4AD440(i) == 0)
                 fn(i, a);
         break;
     case -202:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970())
+            if (g_7409F4->players_4c[i]->Get_48F970())
                 fn(i, a);
         break;
     case -203:
@@ -148,7 +142,7 @@ void __cdecl sub_54D2C0(int group, T54D2C0Fn fn, int a)
         break;
     case -204:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970())
+            if (!g_7409F4->players_4c[i]->Get_48F970())
                 fn(i, a);
         break;
     case -205:
@@ -171,7 +165,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
     switch (group) {
     case -101:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0) {
+            if (g_7409EC->player_id != i && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a, b);
                 return;
             }
@@ -181,14 +175,14 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -102:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()) {
+            if (g_7409F4->players_4c[i]->Get_48F970()) {
                 fn(i, a, b);
                 return;
             }
         break;
     case -103:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (g_7409EC->id_9c != i && ((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()
+            if (g_7409EC->player_id != i && g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a, b);
                 return;
@@ -199,7 +193,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -104:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
+            if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a, b);
                 return;
             }
@@ -209,7 +203,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -105:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
+            if (g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a, b);
                 return;
             }
@@ -226,14 +220,14 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -107:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()) {
+            if (!g_7409F4->players_4c[i]->Get_48F970()) {
                 fn(i, a, b);
                 return;
             }
         break;
     case -108:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (g_7409EC->id_9c != i && !((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970()
+            if (g_7409EC->player_id != i && !g_7409F4->players_4c[i]->Get_48F970()
                 && g_7409EC->Stance_4AD440(i) == 0) {
                 fn(i, a, b);
                 return;
@@ -244,7 +238,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -109:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
+            if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 3) {
                 fn(i, a, b);
                 return;
             }
@@ -254,7 +248,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -110:
         for (i = 1; i < g_7409F4->player_count_48; ) {
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
+            if (!g_7409F4->players_4c[i]->Get_48F970() && g_7409EC->Stance_4AD440(i) == 1) {
                 fn(i, a, b);
                 return;
             }
@@ -271,12 +265,12 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -201:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (g_7409EC->id_9c != i && g_7409EC->Stance_4AD440(i) == 0)
+            if (g_7409EC->player_id != i && g_7409EC->Stance_4AD440(i) == 0)
                 fn(i, a, b);
         break;
     case -202:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970())
+            if (g_7409F4->players_4c[i]->Get_48F970())
                 fn(i, a, b);
         break;
     case -203:
@@ -286,7 +280,7 @@ void __cdecl sub_54D820(int group, T54D820Fn fn, int a, int b)
         break;
     case -204:
         for (i = 1; i < g_7409F4->player_count_48; i++)
-            if (!((T54D820Player**)g_7409F4->players_4c)[i]->Get_48F970())
+            if (!g_7409F4->players_4c[i]->Get_48F970())
                 fn(i, a, b);
         break;
     case -205:

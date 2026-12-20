@@ -2,6 +2,7 @@
 // the record helpers 0x5B0800..0x5B08F0, moved out of free_sim.cpp. Layout and
 // notes: sim/C_vt62C064.hpp.
 #include "Function.hpp"
+#include "sim/C_vt62B5A0.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
 #include "C_vt62C064.hpp"
 #include "sim/C_vt62C064.hpp"
@@ -847,7 +848,8 @@ void C_vt62C064::SetInt_5AED60(int v)
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
-struct T5AED70Player { char pad_00[0x158]; struct { int pad_0; int color_4; }* civ_158; };   // local view kept: player +0x158 record only
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
+#include "game/C_vt61E15C.hpp"
 #endif
 MATCH_FUNC(0x5AED70)
 unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
@@ -860,9 +862,9 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
     int edge;
     unsigned int r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
-        T5AED70Player* p = (T5AED70Player*)g_6645c4->world_41C->players_4c[player];
+        C_vt622368* p = (C_vt622368*)g_6645c4->world_41C->players_4c[player];
         if (p) {
-            Colors_5B0DB0(p->civ_158->color_4, &fill, &edge);
+            Colors_5B0DB0(p->field_158->type_04, &fill, &edge);
             int c;
             switch (which) {
             case 0:
@@ -891,7 +893,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 // markers (0x5AF540).
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
-struct T5AEE00Player { char pad_00[0x1674]; S5398D0* res_1674; };
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 static inline C_vt62D238* T5AEE00W() { return g_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
 WIP_FUNC(0x5AEE00)   // 625/625 (wave 8: `first = 1; sub = 0;` order fixes the immediate-0 store and size): left: const 1 web 1 colours ecx after wait0 web 2 (prio 24) takes eax; original wait0 ecx / const eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, `lastPlayer_1c8 > p`, permute 6x60)
@@ -931,7 +933,7 @@ void C_vt62C064::FillColumns_5AEE00()
             break;
         int any = 0;
         for (int p = 1; p < lastPlayer_1c8; p++) {
-            if (((T5AEE00Player*)T5AEE00W()->players_4c[p])->res_1674->Find_5398D0(i, &out))
+            if (((S5398D0*)((C_vt62B5A0*)T5AEE00W()->players_4c[p])->res_1674)->Find_5398D0(i, &out))
                 any = 1;
         }
         if (skipping == 1 && any != 1 && skipped < skip_1d0 && cnt >= wait) {
@@ -990,7 +992,6 @@ public:
     T5AF080Ev();                   // 0x5B0800
     ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
 };
-struct T5AF080Player { char pad_00[0x1674]; S538660* res_1674; };
 static inline C_vt62D238* T5AF080W() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5AF080)
 void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
@@ -1001,7 +1002,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
     int total = 0;
     int p;
     for (p = 1; p < lastPlayer_1c8; p++) {
-        ((T5AF080Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
+        ((C_vt62B5A0*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
         total += (int)(a + b);
     }
     if (total > field_1b4) {
@@ -1011,7 +1012,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
     for (p = 1; p < lastPlayer_1c8; p++) {
         int ix = (p - 1) * cols_1d8 + col;
         S5B0910* r = items_1e0[ix];
-        ((T5AF080Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
+        ((C_vt62B5A0*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
         int v = (int)(a + b);
         r->key_00 = entry;
         r->key_04 = col;
@@ -1021,7 +1022,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
         r->field_18 = (int)a;
         r->field_1c = (int)b;
         r->key_10 = p;
-        T5AF080Player* pl = (T5AF080Player*)T5AF080W()->players_4c[p];
+        C_vt62B5A0* pl = (C_vt62B5A0*)T5AF080W()->players_4c[p];
         if (pl != 0) {
             int start;
             unsigned char n;
@@ -1163,7 +1164,7 @@ public:
     char pad_1c[0xb0 - 0x1c];
     T5AF540Marker();               // 0x5B0870
 };
-struct T5AF540Player { char pad_00[0x155]; unsigned char color_155; };
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 MATCH_FUNC(0x5AF540)
 int C_vt62C064::BuildLegend_5AF540()
 {
@@ -1186,7 +1187,7 @@ int C_vt62C064::BuildLegend_5AF540()
     for (c = 0; c < cols_1d8; c++) {
         for (int p = 1; p < lastPlayer_1c8; p++) {
             S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
-            T5AF540Player* pl = (T5AF540Player*)T5AF080W()->players_4c[p];
+            C_vt622368* pl = (C_vt622368*)T5AF080W()->players_4c[p];
             for (int k = 0; k < r->count_28; k++) {
                 S5B0800* e = r->items_2c[k];
                 if (e != 0) {
@@ -1195,7 +1196,7 @@ int C_vt62C064::BuildLegend_5AF540()
                     m->x_08 = r->rec_20->field_0;
                     m->y_0c = r->rec_20->field_4;
                     m->len_10 = r->rec_20->field_8;
-                    m->color_14 = pl->color_155;
+                    m->color_14 = pl->b155;
                     m->player_15 = (unsigned char)p;
                     m->value_18 = r->field_08;
                     m->rec_00 = e;
@@ -1738,7 +1739,8 @@ void C_vt62C064::DrawSpecialEvent_5B0220()
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 extern void* __cdecl sub_5F8F60(int size);        // operator new
-struct T5B0530Player { char pad_00[0x1674]; S538660* res_1674; };   // local view kept: TRIBE player +0x1674 only
+#include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
+// local view kept: TRIBE player +0x1674 only
 // The array frees are `delete items` (the delete temp takes a copy-hint pick)
 // and both world reads go through the T5AEE00W() getter.
 MATCH_FUNC(0x5B0530)
@@ -1781,7 +1783,7 @@ void C_vt62C064::Rebuild_5B0530()
     right_194 = field_19c - 6;
     max_1b0 = 0;
     for (int k = 1; k < lastPlayer_1c8; k++) {
-        int n = ((C_vt621F6C*)((T5B0530Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
+        int n = ((C_vt621F6C*)((C_vt62B5A0*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
         if (max_1b0 < n)
             max_1b0 = n;
     }

@@ -53,7 +53,7 @@ struct T627094Map {
     void Fill_47C740(int x0, int y0, int x1, int y1, int a);
 };
 
-class T627094Player;
+class C_vt622368;
 #include "engine-late/C_vt62D238.hpp"   // folded: TB5World, T627094Proto
 
 struct T627094DamageGfx {

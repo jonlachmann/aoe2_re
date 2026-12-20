@@ -1,7 +1,7 @@
 #include "C_vt622368.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/S4ACC84.hpp"
-#include "ui/S4ACC60.hpp"
+#include "ui/S4ACC84.hpp"
 #include "sim/C_vt627094.hpp"
 #include "sim/C_cluster_48F830.hpp"
 #include "game/C_global_66451C.hpp"
@@ -657,7 +657,7 @@ void C_vt622368::FreeVisible_4AE920()
 }
 
 MATCH_FUNC(0x4AAFC0)
-void C_vt622368::M_4AAFC0(int a, int b, int c, int d, int e)
+void C_vt622368::M_4AAFC0(char* a, char* b, char* c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
 }
@@ -685,7 +685,7 @@ unsigned char C_vt622368::State_4ACD30()
         if (valid != 0) {
             for (i = 1; i < world_8c->player_count_48; i++) {
                 if (i == player_id || diplomacy[i] == 0) {
-                    if (!((S4ACC60*)((C_vt622368**)world_8c->players_4c)[i])->M_4ACC80(&v)) {
+                    if (!world_8c->players_4c[i]->M_4ACC80(&v)) {
                         lost = 1;
                         break;
                     }
@@ -697,7 +697,7 @@ unsigned char C_vt622368::State_4ACD30()
                 break;
             for (i = 1; i < world_8c->player_count_48; i++) {
                 if (diplomacy[i] == 0) {
-                    if (!((S4ACC60*)((C_vt622368**)world_8c->players_4c)[i])->Check_4ACC60())
+                    if (!world_8c->players_4c[i]->Check_4ACC60())
                         goto end;
                 }
             }

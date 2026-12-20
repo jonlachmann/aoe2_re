@@ -134,7 +134,6 @@ void S5BE940::Save_5BDFB0(int fd)
 #include "game/S422D50.hpp"
 #include "game/C_vt61E8A0.hpp"
 #include "ui/C_vt622368.hpp"
-#include "ui/S4ACC60.hpp"
 #include "ui/C_scr_game.hpp"
 #include "app/C_vt61CE24.hpp"
 extern S422D50* g_664524;
@@ -170,7 +169,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
     int i;
     float x, y, fx, fy;
     if (!Valid_5BEC70(world, (C_vt61CE24**)units, &count, (C_vt61CE24**)&obj,
-                      (T5E5CF0Player**)&p1, (T5E5CF0Player**)&p2))
+                      (C_vt622368**)&p1, (C_vt622368**)&p2))
         return 1;
     switch (type_4) {
     case 1:
@@ -255,7 +254,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
                 units[i]->Task_A0(obj, (float)locX_44, (float)locY_48, 0.0f);
         return 1;
     case 13:
-        ((S4ACC60*)p1)->SetOne_4ACB80();
+        p1->SetOne_4ACB80();
         return 1;
     case 14:
         for (i = 0; i < count; i++)
@@ -581,11 +580,11 @@ class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cl
 // void* ok (61), ok=0 at declaration (34), swapped comparison operands (34); guided_search 34 -> 34.
 WIP_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
-                           T5E5CF0Player** player1, T5E5CF0Player** player2)
+                           C_vt622368** player1, C_vt622368** player2)
 {
     C_vt61CE24* o = 0;
-    T5E5CF0Player* p1 = 0;
-    T5E5CF0Player* p2 = 0;
+    C_vt622368* p1 = 0;
+    C_vt622368* p2 = 0;
     char optional = 0;
     int set = 0;
     int n = 0;

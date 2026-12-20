@@ -1971,12 +1971,7 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
 enum SymPad_556D50 {
-    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7,
-    kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15,
-    kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19, kSymPad556D50_20, kSymPad556D50_21, kSymPad556D50_22, kSymPad556D50_23,
-    kSymPad556D50_24, kSymPad556D50_25, kSymPad556D50_26, kSymPad556D50_27, kSymPad556D50_28, kSymPad556D50_29, kSymPad556D50_30, kSymPad556D50_31,
-    kSymPad556D50_32, kSymPad556D50_33, kSymPad556D50_34, kSymPad556D50_35, kSymPad556D50_36, kSymPad556D50_37, kSymPad556D50_38, kSymPad556D50_39,
-    kSymPad556D50_40, kSymPad556D50_41, kSymPad556D50_42, kSymPad556D50_43, kSymPad556D50_44, kSymPad556D50_45
+    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4
 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
@@ -3074,7 +3069,6 @@ void __cdecl Add_559DE0(EJ_Map559* m, int id, int x0, int y0, int d1, int d2)
 
 #ifndef MATCHED_NATIVE
 struct EJ_Type55A010;
-struct EJ_Types55A010 { char pad_00[0x74]; EJ_Type55A010** types_74; };
 class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
 #endif
@@ -3084,7 +3078,7 @@ void Init_55A010()
 {
 #ifndef MATCHED_NATIVE
     C_vt62D238* w = (C_vt62D238*)g_ej_741f70;
-    EJ_Map559* r = ((EJ_Res55A010*)w->obj_74)->GetQuadtree_487370(((EJ_Types55A010**)w->players_4c)[0]->types_74[83]);
+    EJ_Map559* r = ((EJ_Res55A010*)w->obj_74)->GetQuadtree_487370(((EJ_Type55A010**)w->players_4c[0]->masters_74)[83]);
     Add_559DE0(r, 0, 10, 20, 2, 2);
     Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
 #endif

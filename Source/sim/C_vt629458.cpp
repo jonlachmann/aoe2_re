@@ -150,7 +150,7 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
     state_0c = st;
     switch (st) {
     case 7: {
-        T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
+        C_vt622368** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
             if (i != ((U54CFB0*)actor_08)->owner_0c->player_id) {
@@ -165,7 +165,7 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
         break;
     }
     case 6: {
-        T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
+        C_vt622368** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
             if (i != ((U54CFB0*)actor_08)->owner_0c->player_id)
@@ -262,7 +262,7 @@ WIP_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
     if (!g_6645c4->world_41C->game_state_29) {
-        T5E5CF0Player** players = g_6645c4->world_41C->players_4c;
+        C_vt622368** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         int i;
         if (state_0c == 6) {

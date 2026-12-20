@@ -1677,7 +1677,7 @@ void C_vt62B5A0::Update_59D370()
                             sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x2912d));
                         else
                             sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x29128),
-                                           ((TB5Player**)world_8c->players_4c)[(*pp)->player_08]->name_98);
+                                           world_8c->players_4c[(*pp)->player_08]->str_98);
                         g_664524->AddLine_422A80(0, buf, (*pp)->player_08, 1);
                     }
                 }
@@ -1962,7 +1962,7 @@ void C_vt62B5A0::SetState_59E1F0(char st)
     if (b_a2 == 2 && old != 2) {
         Resign_5A5890();
         if (ally_1bac > 0 && !world_8c->game_state_29) {
-            C_vt62B5A0* heir = (C_vt62B5A0*)((TB5Player**)world_8c->players_4c)[ally_1bac];
+            C_vt62B5A0* heir = (C_vt62B5A0*)world_8c->players_4c[ally_1bac];
             for (int k = 0; k < 6; k++) {
                 int r = 0;
                 switch (k) {
@@ -2104,8 +2104,8 @@ TB5Obj* C_vt62B5A0::Make_59E600(int a1, float a2, float a3, float a4, int a5)
         int x = (int)obj->x_38;
         int y = (int)obj->y_3c;
         for (int i = 0; i < world_8c->player_count_48; i++) {
-            if (((TB5Player**)world_8c->players_4c)[i]->vis_88->Get_5DDB50(x, y))
-                ((TB5Player**)world_8c->players_4c)[i]->exp_164->Add_5DD5F0(obj->id_04, obj->proto_08->b_b3);
+            if (((TB5Visible*)world_8c->players_4c[i]->visible_88)->Get_5DDB50(x, y))
+                ((C_objlists*)world_8c->players_4c[i]->map_164)->Add_5DD5F0(obj->id_04, obj->proto_08->b_b3);
         }
     }
     return obj;
@@ -3086,8 +3086,8 @@ WIP_FUNC(0x5A0640)
 char* C_vt62B5A0::Status_5A0640(int line)
 {
     if (view_1068 == 0) {
-        if (world_8c->player_index_11c != -1 && ((TB5Player**)world_8c->players_4c)[world_8c->player_index_11c] != 0) {
-            TB5View* ai = ((TB5Player**)world_8c->players_4c)[world_8c->player_index_11c]->view_1068;
+        if (world_8c->player_index_11c != -1 && world_8c->players_4c[world_8c->player_index_11c] != 0) {
+            TB5View* ai = ((C_vt62B5A0*)world_8c->players_4c[world_8c->player_index_11c])->view_1068;
             if (ai != 0) {
                 int last = ai->lastMs_5004;
                 int ave = ai->aveMs_5008;
@@ -3103,7 +3103,7 @@ char* C_vt62B5A0::Status_5A0640(int line)
     }
     if (line == 1) {
         if (view_1068->group_41d4 == 0 && world_8c->player_index_11c != -1) {
-            TB5View* ai = ((TB5Player**)world_8c->players_4c)[world_8c->player_index_11c]->view_1068;
+            TB5View* ai = ((C_vt62B5A0*)world_8c->players_4c[world_8c->player_index_11c])->view_1068;
             int last = ai->lastMs_5004;
             int ave = ai->aveMs_5008;
             sprintf_5FCE14(lines_106c[0], "No selected AI group:  CurCP=%d, AveUAms=%3d, LastUAms=%3d, UA=%s.",
@@ -4787,14 +4787,14 @@ void C_vt62B5A0::Reveal_5A3F60()
     for (int i = 1; i < world_8c->player_count_48; i++) {
         if (this->IsSelf_4AAEE0(i))
             continue;
-        TB5Obj* o = ((TB5Player**)world_8c->players_4c)[i]->list_78->Find_49A920(0x1b2, -1.0f, -1.0f, 0, 0, 0);
+        TB5Obj* o = ((TB5ObjList*)world_8c->players_4c[i]->list_78)->Find_49A920(0x1b2, -1.0f, -1.0f, 0, 0, 0);
         if (!o)
             continue;
         if (o->parent_20)
             o = o->parent_20;
         for (int j = 1; j < world_8c->player_count_48; j++) {
             if (this->IsSelf_4AAEE0(j)) {
-                ((TB5Obj*)((C_vt62B5A0*)((TB5Player**)world_8c->players_4c)[j])->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
+                ((TB5Obj*)((C_vt62B5A0*)world_8c->players_4c[j])->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
                 if (j == world_8c->curr_player_94)
                     g_6645c4->PlaySound_4222C0(0x11, 0, 0);
                 TB5Map30* m = (TB5Map30*)g_6645c4->slot_012();
@@ -4852,7 +4852,7 @@ int C_vt62B5A0::DiploMessage_5A4840(short player, unsigned char seq, char a, uns
     TB5Slot* s = &slots_16e4[player];
     if (seq != slots_16e4[player].b_00)
         return 0;
-    C_vt62B5A0* other = (C_vt62B5A0*)((TB5Player**)world_8c->players_4c)[player];
+    C_vt62B5A0* other = (C_vt62B5A0*)world_8c->players_4c[player];
     slots_16e4[player].b_01 = (char)player_id;
     slots_16e4[player].tick_04 = timeGetTime();
     slots_16e4[player].time_08 = world_8c->world_time_10;
@@ -5144,7 +5144,7 @@ char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rat
     float fee = 0;
     if (to < 0 || to > world_8c->player_count_48)
         return 0;
-    TB5Player* p = ((TB5Player**)world_8c->players_4c)[to];
+    C_vt622368* p = world_8c->players_4c[to];
     if (!p)
         return 0;
     float r = rate == 1.0f ? attrs[46] : rate;
@@ -5153,7 +5153,7 @@ char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rat
         fee = r * amount;
     if (fee + amount > attrs[res])
         give = attrs[res] - fee;
-    ((C_vt622368*)p)->AddAttr_4AC310(res, give, 0);
+    p->AddAttr_4AC310(res, give, 0);
     amount = give + fee;
     AddAttr_4AC310(res, -amount, 0);
     AddAttr_4AC310(0x35, give, 0);
@@ -5184,36 +5184,36 @@ char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rat
         AddAttr_4AC310(0x6d, give, 0);
         break;
     }
-    ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0xab, give, 0);
+    world_8c->players_4c[to]->AddAttr_4AC310(0xab, give, 0);
     switch (player_id) {
     case 1:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0x9c, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0x9c, give, 0);
         break;
     case 2:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0x9d, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0x9d, give, 0);
         break;
     case 3:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0x9e, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0x9e, give, 0);
         break;
     case 4:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0x9f, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0x9f, give, 0);
         break;
     case 5:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0xa0, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0xa0, give, 0);
         break;
     case 6:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0xa1, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0xa1, give, 0);
         break;
     case 7:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0xa2, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0xa2, give, 0);
         break;
     case 8:
-        ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->AddAttr_4AC310(0xa3, give, 0);
+        world_8c->players_4c[to]->AddAttr_4AC310(0xa3, give, 0);
         break;
     }
     int n = (int)give;
     g_6645c4->Notify_40(7, player_id, to, res, n);
-    ((C_vt622368*)((TB5Player**)world_8c->players_4c)[to])->M_4AE900(player_id, to, 0x20a, res, n, 0);
+    world_8c->players_4c[to]->M_4AE900(player_id, to, 0x20a, res, n, 0);
     return 1;
 }
 
@@ -5380,7 +5380,7 @@ int C_vt62B5A0::Resign_5A5890()
     if (b_a2 != 2 || b_a3 == 1 || player_id <= 0)
         return 0;
     for (int i = 0; i < world_8c->player_count_48; i++) {
-        C_vt62B5A0* p = (C_vt62B5A0*)((TB5Player**)world_8c->players_4c)[i];
+        C_vt62B5A0* p = (C_vt62B5A0*)world_8c->players_4c[i];
         if (p->player_id == 0 || p->player_id == player_id)
             continue;
         switch (p->player_id) {
@@ -5468,10 +5468,10 @@ int C_vt62B5A0::M_5A5B90()
     int total = 0;
 #ifndef MATCHED_NATIVE
     for (int i = 1; i < world_8c->player_count_48; i++) {
-        if (i != player_id && !((TB5Player**)world_8c->players_4c)[i]->b_a2) {
+        if (i != player_id && !world_8c->players_4c[i]->b_a2) {
             if (!this->IsSelf_4AAEE0(i)
-                || !((C_vt62B5A0*)((TB5Player**)world_8c->players_4c)[i])->IsSelf_4AAEE0(player_id))
-                total += (int)((TB5Player**)world_8c->players_4c)[i]->attr_a8[0x25];
+                || !((C_vt62B5A0*)world_8c->players_4c[i])->IsSelf_4AAEE0(player_id))
+                total += (int)world_8c->players_4c[i]->attrs[0x25];
         }
     }
 #endif

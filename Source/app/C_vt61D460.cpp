@@ -348,12 +348,7 @@ int C_vt61D460::M_40D2D0(int p)
 
 // 0x40D320 — player record p (1..count-1) answers its slot +0x1C for this
 // player's number.
-class V40D320Rec {
-public:
-    virtual void r_0(); virtual void r_1(); virtual void r_2(); virtual void r_3();
-    virtual void r_4(); virtual void r_5(); virtual void r_6();
-    virtual int V_1C(int player);  // +0x1C
-};
+#include "ui/C_vt622368.hpp"   // folded: V40D320Rec
 MATCH_FUNC(0x40D320)
 int C_vt61D460::M_40D320(int p)
 {
@@ -362,8 +357,8 @@ int C_vt61D460::M_40D320(int p)
         W61D460* w = this->player_f0->world_f0;
         if (p < w->scen_8c->count_48)
         {
-            V40D320Rec* r = (V40D320Rec*)w->scen_8c->players_4c[p];
-            if (r && r->V_1C(w->field_9c))
+            C_vt622368* r = (C_vt622368*)w->scen_8c->players_4c[p];
+            if (r && r->IsSelf_4AAEE0(w->field_9c))
                 return 1;
         }
     }

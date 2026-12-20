@@ -827,7 +827,7 @@ public:
     void M_408050(int p, int v);
 };
 class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, int a5, int a6); };
-class Pl56BE30 { public: int Get_48F970(); };
+#include "ui/C_vt622368.hpp"   // folded: Pl56BE30
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
 struct Player56BE30 { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
@@ -920,7 +920,7 @@ int C_vt6299CC::Notify_56BE30(int a1, int kind, int a3, int a4, int a5)
             d->Set_40CE70(a3, 2, 0x64);
             d->M_408050(a3, 0);
             if (g_6645c4->Get9BE_4219E0() == 4) {
-                if (((Pl56BE30**)self->player_f0->world_8c->players_4c)[a3]->Get_48F970() == 0) {
+                if (self->player_f0->world_8c->players_4c[a3]->Get_48F970() == 0) {
                     Player56BE30* p = self->player_f0;
                     ((Dip2_56BE30*)p->world_8c->sim_68)->Send103Sub5_58DE30((short)p->id_9c, 1);
                 } else {

@@ -827,8 +827,8 @@ unsigned char C_vt61E328::M_435AD0()
                         break;
                     }
                 }
-                if (found >= 0 && !((C_vt622368**)w->players_4c)[found]->Get_48F970()) {
-                    C_vt622368* pl = ((C_vt622368**)owner_0c->world_8c->players_4c)[found];
+                if (found >= 0 && !w->players_4c[found]->Get_48F970()) {
+                    C_vt622368* pl = owner_0c->world_8c->players_4c[found];
                     SetOwner_4c(pl);
                     if (pl == (C_vt622368*)g_6645c4->CurrentPlayer_41F840()) {
                         if (((T435AD0Type*)master_08)->kind_4 != 0x50 || field_1c4 == 0) {

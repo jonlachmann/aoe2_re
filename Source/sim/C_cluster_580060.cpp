@@ -350,16 +350,7 @@ int C_vt629C5C::M_580BA0()
 
 // A player of the world (the AI's info +0xF0 is one): slot +0x1C ally test,
 // +0x4C message.
-class T580BF0Player {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14(); virtual void v18();
-    virtual int Ally_1C(int id);                                      // +0x1C
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2C(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3C(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void Message_4C(int from, int kind, int a, int b, int c); // +0x4C
-    int Active_48F970();
-    char pad_04[0x9c - 0x04];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: T580BF0Player
 // The game world seen through info +0x8C: players and the elected leader.
 // 0x580BF0 — when sn[196] is 1, every sn[197] seconds: elect a leader among
 // the active players (the only one, else a random one), then send message
@@ -380,7 +371,7 @@ void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
     if (((C_vt62C9CC*)w)->field_216 == 0xff) {
         int k = 0;
         for (i = 1; i < w->player_count_48; i++) {
-            if (((T580BF0Player**)w->players_4c)[i]->Active_48F970() == 1)
+            if (w->players_4c[i]->Get_48F970() == 1)
                 k++;
         }
         if (k == 1) {
@@ -388,26 +379,26 @@ void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
         } else {
             int r = rand() % k + 1;
             for (i = 1; i < w->player_count_48; i++) {
-                T580BF0Player* q = ((T580BF0Player**)w->players_4c)[i];
-                if (q->Active_48F970() == 1 && --r == 0)
-                    ((C_vt62C9CC*)w)->field_216 = (unsigned char)q->id_9c;
+                C_vt622368* q = w->players_4c[i];
+                if (q->Get_48F970() == 1 && --r == 0)
+                    ((C_vt62C9CC*)w)->field_216 = (unsigned char)q->player_id;
             }
         }
     }
     for (i = 1; i < w->player_count_48; i++) {
-        T580BF0Player* q = ((T580BF0Player**)w->players_4c)[i];
-        if (q->id_9c == player_f4->info_f0->id_9c)
+        C_vt622368* q = w->players_4c[i];
+        if (q->player_id == player_f4->info_f0->id_9c)
             continue;
-        if (!q->Active_48F970())
+        if (!q->Get_48F970())
             continue;
-        if (!((T580BF0Player*)(C_vt629C5C_World*)player_f4->info_f0)->Ally_1C(i))
+        if (!((C_vt622368*)(C_vt629C5C_World*)player_f4->info_f0)->IsSelf_4AAEE0(i))
             continue;
-        if (!q->Ally_1C(player_f4->info_f0->id_9c))
+        if (!q->IsSelf_4AAEE0(player_f4->info_f0->id_9c))
             continue;
         int me = player_f4->info_f0->id_9c;
-        int pid = q->id_9c;
+        int pid = q->player_id;
         if ((me < pid && pid != ((C_vt62C9CC*)w)->field_216) || me == ((C_vt62C9CC*)w)->field_216)
-            q->Message_4C(me, 2, a, b, c);
+            q->Slot_04C(me, 2, a, b, c);
     }
 }
 

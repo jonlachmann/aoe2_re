@@ -1785,7 +1785,7 @@ struct TUGA8_46DEF0 {
     void Reset_4A6990();
     void Add_4A6AC0(TUGPath46DEF0* p, float r, int target);
 };
-struct TUGPlayer46DEF0 { char pad_00[0x2c]; int count_2c; };
+#include "ui/C_vt622368.hpp"   // folded: TUGPlayer46DEF0
 extern unsigned int g_620978;
 struct TUGGoal46DEF0 {
     float x, y, z;
@@ -1847,7 +1847,7 @@ int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
     pos_354[2] = z;
     if (pending_F4 == 0) {
         if (!Check_94(1)) {
-            if (!(Dist46DEF0(p) > ((TUGPlayer46DEF0*)World()->players_4c[player_C8])->count_2c))
+            if (!(Dist46DEF0(p) > World()->players_4c[player_C8]->field_2c))
                 M_46C980(2);
             else
                 M_46C980(1);

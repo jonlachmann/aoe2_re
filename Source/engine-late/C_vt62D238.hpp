@@ -222,7 +222,7 @@ public:
     class C_cluster_525610** sprites_44;          // +0x44
     short player_count_48;                    // +0x48
     short pad_04a;
-    class T5E5CF0Player** players_4c;         // +0x4C
+    class C_vt622368** players_4c;         // +0x4C
     short entry_count_50;                     // +0x50
     short pad_052;
     class TWorldEntry** entries_54;           // +0x54 (filled by slot +0x30)

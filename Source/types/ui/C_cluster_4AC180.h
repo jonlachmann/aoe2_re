@@ -2,7 +2,4 @@
 // Regenerate instead of editing; field comments list the other names views used.
 #pragma once
 
-class C_cluster_4AC180 {
-public:
-    unsigned char Totals_4AC180(int *, int *, int *);
-};
+#include "ui/C_vt622368.hpp"   // folded: C_cluster_4AC180

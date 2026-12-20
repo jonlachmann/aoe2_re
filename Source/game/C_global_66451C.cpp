@@ -6492,19 +6492,12 @@ void C_global_66451C::M_432430()
 class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
 class T422D70 { public: int GetChatTo_422D70(int i); };
 // Player object as seen through world->players_4c (0x48F970 is a folded getter).
-class T432470Player {
-public:
-    int M_48F970();               // 0x48F970
-    char pad_0[0x98];
-    char* name_98;                // +0x98
-    char pad_9c[0x155 - 0x9c];
-    unsigned char field_155;      // +0x155
-};
+#include "ui/C_vt622368.hpp"   // folded: T432470Player
 
-static inline T432470Player* Player_432470(int i)
+static inline C_vt622368* Player_432470(int i)
 {
     C_vt62D238* w = g_6645c4->world_41C;
-    return (T432470Player*)w->players_4c[g_6645c4->Get_422210(i)];
+    return (C_vt622368*)w->players_4c[g_6645c4->Get_422210(i)];
 }
 
 // 0x432470 — fill the multiplayer save header: own name/checksum, one 0xA0
@@ -6538,19 +6531,19 @@ int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
         {
             rec->field_0 = 1;
             if ((PlayerState_42D580(i) != 2 && PlayerState_42D580(i) != 4 || g_6645c4->array_1095[i])
-                && (PlayerState_42D580(i) == 2 || PlayerState_42D580(i) == 4 || Player_432470(i)->M_48F970()
+                && (PlayerState_42D580(i) == 2 || PlayerState_42D580(i) == 4 || Player_432470(i)->Get_48F970()
                     || g_6645c4->array_1095[i]))
-                rec->field_4 = Player_432470(i)->M_48F970() ? 4 : 2;
+                rec->field_4 = Player_432470(i)->Get_48F970() ? 4 : 2;
             else
-                rec->field_4 = Player_432470(i)->M_48F970() ? 3 : 1;
+                rec->field_4 = Player_432470(i)->Get_48F970() ? 3 : 1;
             rec->field_8 = i;
             rec->field_c = g_6645c4->Get_422210(i);
             if (rec->field_4 == 3)
-                strcpy(rec->name_10, Player_432470(i)->name_98);
+                strcpy(rec->name_10, Player_432470(i)->str_98);
             else
                 strcpy(rec->name_10, (char*)PlayerName_42DB70(i));
             rec->field_94 = g_6645c4->Get_5BAFF0(i - 1);
-            rec->field_98 = Player_432470(i)->field_155;
+            rec->field_98 = Player_432470(i)->b155;
             rec->field_9c = g_6645c4->GetIndexed9C0_421A00(i - 1);
         }
         hdr->array_59c[i] = ((T422D70*)g_664524)->GetChatTo_422D70(i);

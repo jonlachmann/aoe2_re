@@ -304,7 +304,7 @@ void C_vt6239A8::PrepareLands_4C5AF0()
     for (i = 1; i < world_140->player_count_48; i++)
     {
         for (j = 1; j < i; j++)
-            if (((RmsPlayer6239A8**)world_140->players_4c)[i]->IsAlly_1C(j))
+            if (world_140->players_4c[i]->IsSelf_4AAEE0(j))
                 break;
         if (j == i)
             team[i] = ++nteams;
@@ -1504,7 +1504,7 @@ char C_vt6239A8::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             int n = i - land_first_2f2b4 + 1;
             int k;
             for (k = 1; k < n; k++)
-                if (((RmsPlayer6239A8**)world_140->players_4c)[k]->IsAlly_1C(n))
+                if (world_140->players_4c[k]->IsSelf_4AAEE0(n))
                     break;
             land_27414[i].zone_18 = (unsigned char)k + 1;
         }

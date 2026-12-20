@@ -377,10 +377,10 @@ public:
     int WriteTurn_424560(unsigned a, unsigned b, unsigned c);
     void CloseRecord_4241B0();
     int M_424110(char* name);     // open for recording
-    int M_424A60(int x, int y, int player);
+    int M_424A60(float x, float y, int player);   // writes the raw 4 bytes
     int ReadTurn_424620(unsigned* now, unsigned* old, unsigned* delta);
     void ClosePlayback_4242F0();
-    int M_424AF0(int* x, int* y, int* z);
+    int M_424AF0(float* x, float* y, int* z);
 
     int field_0;                 // +0x000
     int field_4;                 // +0x004
@@ -455,118 +455,7 @@ class T5E5CF0Obj7DB { public: void Poll_48B5B0(); };
 
 #include "app/C_vt61CE24.hpp"   // Vector3
 
-class T5E5CF0Player {
-public:
-    virtual ~T5E5CF0Player();
-    virtual void slot_004();
-    virtual void slot_008();
-    virtual void slot_00c();
-    virtual void slot_010();
-    virtual void slot_014();
-    virtual void slot_018();
-    virtual int IsAllied_01c(int other);
-    virtual void slot_020();
-    virtual void slot_024();
-    virtual void slot_028();
-    virtual void SetAi_02c(char* ai, char* city, char* rules, int type, int a5);
-    virtual void slot_030();
-    virtual void slot_034();
-    virtual void slot_038();
-    virtual void slot_03c();
-    virtual void slot_040();
-    virtual void slot_044();
-    virtual void slot_048();
-    virtual void slot_04c();
-    virtual void slot_050();
-    virtual void slot_054();
-    virtual void slot_058();
-    virtual void Load_05c(int a1, int a2, int a3, short a4, char a5, int a6);
-    virtual void slot_060();
-    virtual void LoadA_064(int fd, int* map, float version);
-    virtual void slot_068();
-    virtual void LoadB_06c(int fd, int* map, float version);
-    virtual void Load_070(int fd);
-    virtual void slot_074();
-    virtual void slot_078();
-    virtual void Update_07c();
-    virtual void slot_080();
-    virtual void Save_084(int fd);
-    virtual void Save_088(int fd);
-    virtual void Save_08c(int fd);
-    virtual void slot_090();
-    virtual void slot_094();
-    virtual void slot_098();
-    virtual void slot_09c();
-    virtual void slot_0a0();
-    virtual void slot_0a4();
-    virtual void slot_0a8();
-    virtual void slot_0ac();
-    virtual void slot_0b0();
-    virtual void slot_0b4();
-    virtual void slot_0b8();
-    virtual void slot_0bc();
-    virtual void slot_0c0();
-    virtual void slot_0c4();
-    virtual void slot_0c8();
-    virtual void slot_0cc();
-    virtual void slot_0d0();
-    virtual void slot_0d4();
-    virtual void slot_0d8();
-    virtual void slot_0dc();
-    virtual void slot_0e0();
-    virtual void slot_0e4();
-    virtual void slot_0e8();
-    virtual void slot_0ec();
-    virtual void slot_0f0();
-    virtual void slot_0f4();
-    virtual void slot_0f8();
-    virtual void slot_0fc();
-    virtual void slot_100();
-    virtual void slot_104();
-    virtual void slot_108();
-    virtual void slot_10c();
-    virtual void slot_110();
-    virtual void slot_114();
-    virtual void slot_118();
-    virtual void slot_11c();
-    virtual void slot_120();
-    virtual void slot_124();
-    virtual void WriteStatus_128(void* f, int full);
-    virtual void slot_12c();
-    virtual void slot_130();
-    virtual void EnterTurn_134(int who);
-    virtual void LeaveTurn_138(int who);
-
-    void SetPos_4ACA30(int x, int y, int a3);
-    void SetTab_4ACB40(char color);   // 0x4ACB40
-    void FreeVisible_4AE920();             // 0x4AE920
-    void M_4ACB10();             // 0x4ACB10
-    void M_4AE910();             // 0x4AE910
-    void SetOne_4ACB80();             // 0x4ACB80
-    void SetTwo_4ACBA0();             // 0x4ACBA0
-    unsigned char State_4ACD30(); // 0x4ACD30 0 playing, 1 won, 2 lost
-    char IsAlly_4AD440(int index); // 0x4AD440
-
-    char pad_004[0x38];
-    int field_3c;                // +0x3C
-    char pad_040[0x40];
-    C_global_66DB7C* obj_80;        // +0x80
-    char pad_084[0xc];
-    C_cluster_45DAB0* obj_90;        // +0x90
-    C_global_772278* obj_94;        // +0x94
-    char pad_098[0x4];
-    int id_9c;                   // +0x9C
-    unsigned char index_a0;      // +0xA0
-    char pad_0a1;
-    char won_a2;                 // +0xA2
-    char pad_0a3[0x9];
-    T5E5CF0ObjAC obj_ac;         // +0xAC
-    char pad_0ad[0x154 - 0xad];
-    unsigned char field_154;     // +0x154 (0x5E68E0)
-    char pad_155[0x168 - 0x155];
-    float view_x_168;            // +0x168
-    float view_y_16c;            // +0x16C
-};
+#include "ui/C_vt622368.hpp"   // folded: T5E5CF0Player, T5E9990Player
 
 class T5E5CF0Effect {
 public:
@@ -1273,7 +1162,7 @@ void C_vt62D238::Shutdown_5E4660()
     if (player_count_48 > 0 && players_4c) {
         for (i = 0; i < player_count_48; i++) {
             if (players_4c[i]) {
-                delete players_4c[i];
+                players_4c[i]->D_4AA5E0(1);
                 players_4c[i] = 0;
             }
         }
@@ -1312,8 +1201,8 @@ MATCH_FUNC(0x5E4830)
 void C_vt62D238::LoadPlayer_5E4830(int fd, char type, short id)
 {
     if (type == 0) {
-        players_4c[id] = (T5E5CF0Player*)new TWorldPlayerNew(fd, this, id);
-        players_4c[id]->Load_070(fd);
+        players_4c[id] = (C_vt622368*)new TWorldPlayerNew(fd, this, id);
+        players_4c[id]->LoadObjs_4AB9A0(fd);
     }
 }
 
@@ -1331,7 +1220,6 @@ struct T5E48C0Map { char pad_0000[0x8ef0]; class VisBits* upd_8ef0; void Load_47
 #include "types/ui/VisBits.h"
 class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "types/engine-late/C_cluster_524360.h"
-class T5E48C0Player { public: void M_4AC140(int fd); };
 class T5E48C0Sim { public: void Load_43A4E0(int fd); };
 #include "types/gfx/PList_4A7900.h"
 #include "types/game/C_cluster_42E2F0.h"
@@ -1409,7 +1297,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
     MapNotify_5EA740();
     player_index_11c = -1;
     if (player_count_48 > 0) {
-        players_4c = (T5E5CF0Player**)calloc_5F8FF0(player_count_48, 4);
+        players_4c = (C_vt622368**)calloc_5F8FF0(player_count_48, 4);
         for (i = 0; i < player_count_48; i++) {
             rge_read_4BE980(fd, &type, 1);
             LoadPlayer_038(fd, type, i);
@@ -1418,7 +1306,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
     UpdateAllies_5EA9D0();
     ((T5E48C0Map*)map_34)->upd_8ef0->Hold_5DE800(1);
     for (i = 0; i < player_count_48; i++)
-        ((T5E48C0Player*)players_4c[i])->M_4AC140(fd);
+        players_4c[i]->M_4AC140(fd);
     ((T5E48C0Map*)map_34)->upd_8ef0->Hold_5DE800(0);
     Init6C_110(fd, this);
     if (g_6611fc >= 7.16f) {
@@ -1589,7 +1477,7 @@ void C_vt62D238::SetSpeed_5E5160(int v)
 MATCH_FUNC(0x5E5170)
 void C_vt62D238::InitGaia_5E5170()
 {
-    players_4c[0] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[0], 0, "GAIA", 0, 1);
+    players_4c[0] = (C_vt622368*)new TWorldPlayerNew(this, entries_54[0], 0, "GAIA", 0, 1);
 }
 
 // 0x5E5200 — slot +0x68: players 1..n from the setup block (skipping type
@@ -1599,7 +1487,7 @@ void C_vt62D238::InitPlayers_5E5200(TWorldScen* setup)
 {
     for (short i = 1; i < player_count_48; i++) {
         if (setup->types[i - 1] != -1)
-            players_4c[i] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[setup->civs[i - 1]], i,
+            players_4c[i] = (C_vt622368*)new TWorldPlayerNew(this, entries_54[setup->civs[i - 1]], i,
                                                                 setup->names[i - 1], setup->civs[i - 1], 1);
     }
 }
@@ -1719,7 +1607,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_new_map (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
-    players_4c = (T5E5CF0Player**)calloc_5F8FF0(player_count_48, 4);
+    players_4c = (C_vt622368**)calloc_5F8FF0(player_count_48, 4);
     InitGaia_060();
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_gaia (rand=%d)", random_seed_90);
@@ -1743,8 +1631,8 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
                                 a = g_6645c4->Get_422210(i);
                                 b = g_6645c4->Get_422210(j);
                                 if (a != b && a > 0 && b > 0) {
-                                    ((C_cluster_4AD450*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
-                                    ((C_cluster_4AD450*)players_4c[a])->SetByte_4AD420(1);
+                                    players_4c[a]->SetDiplomacy_4AD450(b, 0);
+                                    players_4c[a]->ResetStance_4AD420(1);
                                 }
                             }
                         }
@@ -1761,8 +1649,8 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
                         b = g_6645c4->Get_422210(j);
                         if ((st == 4 || st == 2) && a != b && a > 0 && b > 0 && st == 4 &&
                             g_6645c4->GetIndexed9C0_421A00(j - 1) <= 1) {
-                            ((C_cluster_4AD450*)players_4c[a])->SetDiplomacy_4AD450(b, 0);
-                            ((C_cluster_4AD450*)players_4c[a])->SetByte_4AD420(1);
+                            players_4c[a]->SetDiplomacy_4AD450(b, 0);
+                            players_4c[a]->ResetStance_4AD420(1);
                         }
                     }
                 }
@@ -1792,7 +1680,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
     MapNotify_5EA740();
     for (i = 0; i < player_count_48; i++) {
         if (players_4c[i])
-            players_4c[i]->slot_090();
+            players_4c[i]->Slot_090();
     }
     if (r)
         game_state_29 = 0;
@@ -1802,7 +1690,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
     if (gen == 1) {
         for (i = 1; i < player_count_48; i++) {
             if (players_4c[i])
-                players_4c[i]->SetAi_02c(ai, ai, ai, 0, setup->ai_2a0);
+                players_4c[i]->M_4AAFC0(ai, ai, ai, 0, setup->ai_2a0);
         }
     }
     time_5FD3A5(&t);
@@ -1840,7 +1728,7 @@ char C_vt62D238::Start_5E5A00(int a1, int a2)
     srand_5FCA3B(random_seed_90);
     map_34->Resize_47C270(setup->width_2a2, setup->height_2a4);
     map_34->Init_47C6B0(*setup->map_29c, 1);
-    players_4c = (T5E5CF0Player**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
+    players_4c = (C_vt622368**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
     InitGaia_060();
     InitPlayers_068(setup);
     world_time_10 = 0;
@@ -1891,8 +1779,8 @@ char C_vt62D238::Init_5E5B30(TWorldScen* scen)
         {
             if (players_4c[i])
             {
-                players_4c[i]->Update_07c();
-                players_4c[i]->obj_ac.Reset_4AF020();
+                players_4c[i]->M_4AC440();
+                ((T5E5CF0ObjAC*)players_4c[i]->member_ac)->Reset_4AF020();
             }
         }
     }
@@ -2017,7 +1905,7 @@ char C_vt62D238::Update_5E5CF0()
         }
         T5E5CF0Comm* comm = game_0c->comm_1610;
         i = curr_player_94;
-        if (comm->M_424A60(*(int*)&players_4c[i]->view_x_168, *(int*)&players_4c[i]->view_y_16c, i) != 1)
+        if (comm->M_424A60(players_4c[i]->view_x_168, players_4c[i]->view_y_16c, i) != 1)
         {
             C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
             if (chat)
@@ -2101,7 +1989,8 @@ char C_vt62D238::Update_5E5CF0()
                 return 4;
             }
         }
-        int x, y, z;
+        float x, y;
+        int z;
         sim_68->Target_43E480(-1, -1, -1.0f, -1.0f);
         T5E5CF0Comm* comm_t = game_0c->comm_1610;
         res = comm_t->M_424AF0(&y, &x, &z);
@@ -2139,7 +2028,7 @@ char C_vt62D238::Update_5E5CF0()
     obj_70->Tick_5248F0();
     if (world_time_delta_18 > 0 || forced)
     {
-        T5E5CF0Player** cur = &players_4c[curr_player_94];
+        C_vt622368** cur = &players_4c[curr_player_94];
         view_x_98 = (*cur)->view_x_168;
         view_y_9c = (*cur)->view_y_16c;
         tile_scale_a0 = (float)map_34->tile_size_8eb4 * 2000.0f / ((T5E5CF0Cfg*)g_6645c4->drawSystem_68)->tile_div_2c;
@@ -2162,9 +2051,9 @@ char C_vt62D238::Update_5E5CF0()
                 {
                     if (flags[j] == 0)
                     {
-                        if (j == i || (players_4c[i]->IsAllied_01c(j) && players_4c[j]->IsAllied_01c(i)))
+                        if (j == i || (players_4c[i]->IsSelf_4AAEE0(j) && players_4c[j]->IsSelf_4AAEE0(i)))
                         {
-                            players_4c[j]->EnterTurn_134(i);
+                            players_4c[j]->Slot_134(i);
                             flags[j] = 1;
                         }
                     }
@@ -2188,24 +2077,24 @@ char C_vt62D238::Update_5E5CF0()
                 }
                 e = next;
             }
-            players_4c[i]->Update_07c();
+            players_4c[i]->M_4AC440();
             if (i != 0)
             {
                 for (j = 1; j < player_count_48; j++)
                 {
                     if (flags[j])
                     {
-                        if (i == player_count_48 - 1 || !players_4c[i + 1]->IsAllied_01c(j)
-                            || !players_4c[j]->IsAllied_01c(i + 1))
+                        if (i == player_count_48 - 1 || !players_4c[i + 1]->IsSelf_4AAEE0(j)
+                            || !players_4c[j]->IsSelf_4AAEE0(i + 1))
                         {
-                            players_4c[j]->LeaveTurn_138(i);
+                            players_4c[j]->Slot_138(i);
                             flags[j] = 0;
                         }
                     }
                 }
             }
             sim_68->Flush_43DAD0();
-            players_4c[i]->obj_ac.Reset_4AF020();
+            ((T5E5CF0ObjAC*)players_4c[i]->member_ac)->Reset_4AF020();
         }
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
@@ -2215,10 +2104,10 @@ char C_vt62D238::Update_5E5CF0()
         int seed = rand_5FCA45();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                players_4c[i]->obj_80->SweepDead_49A6A0();
+                ((C_global_66DB7C*)players_4c[i]->list_80)->SweepDead_49A6A0();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                players_4c[i]->obj_90->Update_45DB50();
+                ((C_cluster_45DAB0*)players_4c[i]->field_90)->Update_45DB50();
         srand_5FCA3B(seed);
         player_time_d4[turn_player_d0] = 0;
         turn_player_d0++;
@@ -2265,9 +2154,9 @@ char C_vt62D238::Update_5E5CF0()
                 if (players_4c[j])
                 {
                     if (g_7726c0 == 0)
-                        players_4c[j]->WriteStatus_128(g_7726bc, 1);
+                        players_4c[j]->Slot_128(g_7726bc, 1);
                     else
-                        players_4c[j]->WriteStatus_128(g_7726bc, 0);
+                        players_4c[j]->Slot_128(g_7726bc, 0);
                 }
             }
             g_7726c0 = world_time_10 + 1;
@@ -2280,7 +2169,7 @@ char C_vt62D238::Update_5E5CF0()
         {
             if (players_4c[j])
             {
-                if (players_4c[j]->won_a2 == 1)
+                if (players_4c[j]->b_a2 == 1)
                     fprintf_5FD58E(g_7726bc, "  Player #%d Won.\n", j);
                 else
                     fprintf_5FD58E(g_7726bc, "  Player #%d Lost.\n", j);
@@ -2342,8 +2231,8 @@ char C_vt62D238::CheckGameOver_5E68E0()
         case 0:
             playing++;
             if (last > 0 && allied) {
-                if (!players_4c[i]->field_154 || players_4c[last]->IsAlly_4AD440(i)
-                    || players_4c[i]->IsAlly_4AD440(last))
+                if (!players_4c[i]->b154 || players_4c[last]->Stance_4AD440(i)
+                    || players_4c[i]->Stance_4AD440(last))
                     allied = -1;
             } else {
                 last = i;
@@ -2372,7 +2261,7 @@ char C_vt62D238::CheckGameOver_5E68E0()
     }
     if (game_state_29 == 1 && field_c4 >= 0) {
         if (g_6645c4->SelectProfiles_41CF10(field_c4, field_c8, field_cc)) {
-            if (players_4c[curr_player_94]->won_a2 == 1) {
+            if (players_4c[curr_player_94]->b_a2 == 1) {
                 g_6645c4->M_41CF60();
                 return game_state_29;
             }
@@ -2439,11 +2328,11 @@ void C_vt62D238::Save_5E6A70(int fd, int a2)
     int magic = 0x274c;
     sub_4BEBD0(fd, &magic, 4);
     for (i = 0; i < player_count_48; i++) {
-        players_4c[i]->Save_084(fd);
-        players_4c[i]->Save_088(fd);
+        players_4c[i]->Save_4AC4E0(fd);
+        players_4c[i]->LoadObjTable_4AC890(fd);
     }
     for (i = 0; i < player_count_48; i++)
-        players_4c[i]->Save_08c(fd);
+        players_4c[i]->Call_4AC9F0(fd);
     obj_6c->Save_00c(fd);
     if (field_194 == -1)
         field_194 = g_6645c4->Get9BE_4219E0();
@@ -2968,7 +2857,7 @@ MATCH_FUNC(0x5E7C20)
 void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* name)
 {
     if (type == 0)
-        players_4c[id] = (T5E5CF0Player*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
+        players_4c[id] = (C_vt622368*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
                                                             name, civ, 1);
 }
 
@@ -2983,9 +2872,9 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 MATCH_FUNC(0x5E7CD0)
 void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
 {
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3007,7 +2896,7 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 0; i < count; i++) {
@@ -3028,18 +2917,18 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
             if (k < player_count_48 && map[k] >= 0 && players_4c[k] != 0) {
                 fixed_8c = 1;
                 fixed_id_88 = id;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.0f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.0f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.0f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.0f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3047,7 +2936,7 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j])
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3060,9 +2949,9 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
 MATCH_FUNC(0x5E7FA0)
 void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
 {
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3085,7 +2974,7 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 0; i < count; i++) {
@@ -3106,18 +2995,18 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_8c = 1;
                 fixed_id_88 = id;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.03f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.03f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.03f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.03f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3125,7 +3014,7 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3138,9 +3027,9 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
 MATCH_FUNC(0x5E8290)
 void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
 {
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3174,7 +3063,7 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 0; i < count; i++) {
@@ -3195,18 +3084,18 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_8c = 1;
                 fixed_id_88 = id;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.04f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.04f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.04f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.04f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3214,7 +3103,7 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3228,9 +3117,9 @@ MATCH_FUNC(0x5E85D0)
 void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3260,15 +3149,15 @@ void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.04f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.04f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.04f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.04f);
     }
     next_id_80 = v80;
     for (int k = 0; k < count; k++) {
@@ -3284,7 +3173,7 @@ void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
@@ -3295,7 +3184,7 @@ void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3318,9 +3207,9 @@ MATCH_FUNC(0x5E88C0)
 void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3350,15 +3239,15 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.06f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.06f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.06f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.06f);
     }
     next_id_80 = v80;
     for (int k = 0; k < count; k++) {
@@ -3374,18 +3263,18 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, 1.06f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), 1.06f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.06f);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.06f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3393,7 +3282,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3406,9 +3295,9 @@ MATCH_FUNC(0x5E8C20)
 void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3438,15 +3327,15 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.07f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.07f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.07f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.07f);
     }
     next_id_80 = v80;
     for (int k = 0; k < count; k++) {
@@ -3462,18 +3351,18 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, 1.07f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), 1.07f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.07f);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.07f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3481,7 +3370,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3494,9 +3383,9 @@ MATCH_FUNC(0x5E8F80)
 void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3526,15 +3415,15 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.08f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.08f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.08f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.08f);
     }
     next_id_80 = v80;
     for (int k = 0; k < count; k++) {
@@ -3550,18 +3439,18 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, 1.08f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), 1.08f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.08f);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.08f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3569,7 +3458,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3582,9 +3471,9 @@ MATCH_FUNC(0x5E92E0)
 void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3614,15 +3503,15 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.11f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.11f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.11f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.11f);
     }
     next_id_80 = v80;
     for (int k = 0; k < count; k++) {
@@ -3638,18 +3527,18 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, 1.11f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), 1.11f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.11f);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.11f);
     }
     sub_4BE860(fd);
     for (int j = 1; j < player_count_48; j++) {
@@ -3657,7 +3546,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3671,9 +3560,9 @@ MATCH_FUNC(0x5E9640)
 void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3701,15 +3590,15 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.12f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.12f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.12f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.12f);
     }
     next_id_80 = v80;
     for (int k = 0; k < count; k++) {
@@ -3725,18 +3614,18 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                ((T5E5CF0Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20);
                 fixed_8c = 0;
             }
         }
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, 1.12f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), 1.12f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.12f);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.12f);
     }
     slot_064();
     sub_4BE860(fd);
@@ -3745,7 +3634,7 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3767,27 +3656,13 @@ public:
     virtual void Fixup_02c();
 };
 struct T5E9990List { int field_0; T5E9990Unit** items_4; int count_8; };
-class T5E9990Player {
-public:
-    virtual void slot_000(); virtual void slot_004(); virtual void slot_008();
-    virtual void slot_00c(); virtual void slot_010(); virtual void slot_014();
-    virtual void slot_018(); virtual void slot_01c(); virtual void slot_020();
-    virtual void slot_024(); virtual void slot_028(); virtual void slot_02c();
-    virtual void slot_030(); virtual void slot_034(); virtual void slot_038();
-    virtual void slot_03c(); virtual void slot_040(); virtual void slot_044();
-    virtual void slot_048(); virtual void slot_04c(); virtual void slot_050();
-    virtual void slot_054(); virtual void slot_058();
-    virtual T5E9990Obj* Load_05c(int a1, int a2, int a3, short a4, char a5, int a6);
-    char pad_004[0x74];
-    T5E9990List* list_78;        // +0x78
-};
 MATCH_FUNC(0x5E9990)
 void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
 {
     int skip;
-    int a;
-    int b;
-    int c;
+    float a;
+    float b;
+    float c;
     int id;
     int f20;
     char f24;
@@ -3817,15 +3692,15 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.12f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.12f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.12f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.12f);
     }
     next_id_80 = v80;
     for (k = 0; k < count; k++) {
@@ -3842,7 +3717,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                T5E9990Obj* o = ((T5E9990Player*)players_4c[map[k]])->Load_05c(a, b, c, f28, f24, f20);
+                T5E9990Obj* o = ((T5E9990Obj*)players_4c[map[k]]->M_4AB250(a, b, c, f28, f24, f20));
                 fixed_8c = 0;
                 if (extra > 0)
                     o->field_20 = extra;
@@ -3851,15 +3726,15 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, 1.12f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), 1.12f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, 1.12f);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), 1.12f);
     }
     for (k = 0; k < count; k++) {
         if (k < player_count_48 && map[k] > -1 && players_4c[map[k]] != 0) {
-            T5E9990List* l = ((T5E9990Player*)players_4c[map[k]])->list_78;
+            T5E9990List* l = ((T5E9990List*)players_4c[map[k]]->list_78);
             T5E9990Unit** items = l->items_4;
             int n = l->count_8;
             for (int u = 0; u < n; u++)
@@ -3873,7 +3748,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -3953,15 +3828,15 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
     for (i = 0; i < player_count_48; i++)
         map[((int*)((char*)setup + 0x270))[i]] = i;
     for (i = 0; i < player_count_48; i++)
-        ((T5E5CF0Player*)players_4c[i])->FreeVisible_4AE920();
+        players_4c[i]->FreeVisible_4AE920();
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadA_064(fd, map, 1.12f);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->Load_4AB2C0(fd, map, 1.12f);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadA_064(fd, map, 1.12f);
+            players_4c[0]->Load_4AB2C0(fd, map, 1.12f);
     }
     next_id_80 = v80;
     for (k = 0; k < count; k++) {
@@ -4006,15 +3881,15 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
         vb = 1.12f;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        T5E5CF0Player* p;
-        if (i < player_count_48 && map[i] > -1 && (p = (T5E5CF0Player*)players_4c[map[i]]) != 0)
-            p->LoadB_06c(fd, map, vb);
+        C_vt622368* p;
+        if (i < player_count_48 && map[i] > -1 && (p = (C_vt622368*)players_4c[map[i]]) != 0)
+            p->LoadGated_4AB660(fd, (short*)(map), vb);
         else
-            ((T5E5CF0Player*)players_4c[0])->LoadB_06c(fd, map, vb);
+            players_4c[0]->LoadGated_4AB660(fd, (short*)(map), vb);
     }
     for (k = 0; k < count; k++) {
         if (k < player_count_48 && map[k] > -1 && players_4c[map[k]] != 0) {
-            T5E9990List* l = ((T5E9990Player*)players_4c[map[k]])->list_78;
+            T5E9990List* l = ((T5E9990List*)players_4c[map[k]]->list_78);
             T5E9990Unit** items = l->items_4;
             int n = l->count_8;
             for (int u = 0; u < n; u++)
@@ -4027,7 +3902,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
         if (j >= count)
             break;
         if (players_4c[j] && map[j] > -1)
-            ((T5E5CF0Player*)players_4c[map[j]])->SetAi_02c(
+            players_4c[map[j]]->M_4AAFC0(
                 ((S4CGetBulk*)obj_6c)->AiFile_4CE6E0(q, 1),
                 ((S4CGetBulk*)obj_6c)->CityFile_4CE8D0(q, 1),
                 ((S4CGetBulk*)obj_6c)->RulesFile_4CEAF0(q, 1),
@@ -4043,7 +3918,7 @@ void C_vt62D238::NextPlayer_5EA1F0(int id)
     int cur = player_index_11c;
     if (cur == -1) {
         for (int i = 0; i < player_count_48; i++) {
-            if (players_4c[i]->index_a0 == id) {
+            if (players_4c[i]->f_a0 == id) {
                 player_index_11c = i;
                 return;
             }
@@ -4054,7 +3929,7 @@ void C_vt62D238::NextPlayer_5EA1F0(int id)
     int i = player_index_11c;
     int k = 0;
     while (i < n && k < n) {
-        if (players_4c[i]->index_a0 == id && i != player_index_11c) {
+        if (players_4c[i]->f_a0 == id && i != player_index_11c) {
             player_index_11c = i;
             return;
         }
@@ -4068,7 +3943,7 @@ struct TWorldTileObj {
     int field_0;
     int id_4;                                 // +0x04
     TWorldTileMaster* master_8;               // +0x08
-    T5E5CF0Player* owner_c;                   // +0x0C
+    C_vt622368* owner_c;                   // +0x0C
 };
 struct TWorldTile {                           // 0x1C bytes
     char pad_00[0xd];
@@ -4162,9 +4037,9 @@ int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, i
             if (o == 0)
                 return -1;
             if (player != -1) {
-                if (o->owner_c->id_9c != player && flag == 0)
+                if (o->owner_c->player_id != player && flag == 0)
                     continue;
-                if (o->owner_c->id_9c == player && flag != 0)
+                if (o->owner_c->player_id == player && flag != 0)
                     continue;
             }
             if (o->master_8->id_16 == type)

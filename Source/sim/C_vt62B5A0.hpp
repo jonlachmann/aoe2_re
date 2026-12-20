@@ -163,22 +163,7 @@ struct TB5Scen {                  // world +0x6C scenario
 };
 class TB5Visible { public: char Get_5DDB50(int x, int y); };
 class C_objlists;                 // per-player visible-object lists (engine-late/C_objlists.hpp)
-struct TB5Player {
-    char pad_00[0x78];
-    struct TB5ObjList* list_78;   // +0x78 (0x5A3F60)
-    char pad_7c[0x88 - 0x7c];
-    TB5Visible* vis_88;           // +0x88
-    char pad_8c[0x98 - 0x8c];
-    char* name_98;                // +0x98
-    char pad_9c[0xa2 - 0x9c];
-    char b_a2;                    // +0xA2
-    char pad_a3[0xa8 - 0xa3];
-    float* attr_a8;               // +0xA8
-    char pad_ac[0x164 - 0xac];
-    C_objlists* exp_164;          // +0x164
-    char pad_168[0x1068 - 0x168];
-    TB5View* view_1068;           // +0x1068 AI player (0x5A0640)
-};
+#include "ui/C_vt622368.hpp"   // folded: TB5Player
 class TB5World68 {
 public:
     void Send100_58D8D0(int id, int a2, int a1, int a3);

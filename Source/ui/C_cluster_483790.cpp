@@ -1160,8 +1160,8 @@ C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag
     }
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bit = 1 << (p - 1);
-        int cx = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewY_5A5B50();
+        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
         Flood_485C00(cx - r2, cy - r2, cx - r1, cy + r2, p, 2, bit);
         Flood_485C00(cx + r1, cy - r2, cx + r2, cy + r2, p, 4, bit);
         Flood_485C00(cx - r2, cy - r2, cx + r2, cy - r1, p, 1, bit);
@@ -1556,8 +1556,8 @@ void C_cluster_483790::Pass_486210(char flag)
         memset(mark[i], 0, height);
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bit = 1 << (p - 1);
-        int cx = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewY_5A5B50();
+        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
         Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
         mark[cx][cy] += bit;
         while (open.next) {
@@ -1631,11 +1631,11 @@ void C_cluster_483790::Pass_4866B0(char flag)
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bits = 0;
         for (int q = 1; q < world->player_count_48; q++) {
-            if (!((C_vt622368**)world->players_4c)[p]->IsSelf_4AAEE0(q))
+            if (!world->players_4c[p]->IsSelf_4AAEE0(q))
                 bits += 1 << (q - 1);
         }
-        int cx = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewY_5A5B50();
+        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
         if ((mark[cx][cy] & bits) != bits) {
             Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
             mark[cx][cy] |= bits;
@@ -1702,8 +1702,8 @@ void C_cluster_483790::Pass_486BC0()
         memset(mark[i], 0, height);
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bit = 1 << (p - 1);
-        int cx = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(((C_vt622368**)world->players_4c)[p]))->ViewY_5A5B50();
+        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
         Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
         mark[cx][cy] += bit;
         while (open.next) {

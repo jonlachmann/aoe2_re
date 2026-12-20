@@ -40,11 +40,7 @@ public:
     char pad_00[0x14c];
     int field_14c;               // +0x14C
 };
-class S4C3Player143 {
-public:
-    char pad_00[0x74];
-    S4C3TypeTable* tab_74;       // +0x74
-};
+#include "ui/C_vt622368.hpp"   // folded: PlyQ_4C3FD0, S4C3Player143
 
 class C_vt623920_4C3A50 : public B4C3A50 {
 public:
@@ -84,8 +80,8 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
     byte_1c3c = paint;
     S4C3Owner* obj = new S4C3Owner(map_38);
     obj_1c44 = obj;
-    S4C3Player143* pl = *(S4C3Player143**)map_38->players_4c;
-    int arg = *(int*)((char*)pl->tab_74 + 0x14c);
+    C_vt622368* pl = *(C_vt622368**)map_38->players_4c;
+    int arg = *(int*)((char*)pl->masters_74 + 0x14c);
     obj->Init_4873F0(arg);
     array_1c48 = 0;
 }
@@ -273,7 +269,6 @@ char C_vt623920::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
 // strength-reduces the test into a stack cursor; the found arm re-indexes);
 // `farr = 0` right before the loop shares the zero register with i; the
 // definition order x0, y0, y1, m, x1 (brute force) fixes the arg-slot homes.
-struct PlyQ_4C3FD0 { char pad_00[0x74]; int* tab_74; };
 MATCH_FUNC(0x4C3FD0)
 void C_vt623920::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
 {
@@ -286,9 +281,9 @@ void C_vt623920::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, i
     float* farr = 0;
     for (int i = 0; i < n; i++)
     {
-        if (((PlyQ_4C3FD0**)m->players_4c)[i]->tab_74[pi] != 0)
+        if (((int*)((C_vt622368**)m->players_4c)[i]->masters_74)[pi] != 0)
         {
-            farr = (float*)((int*)m->terrain_tables_60)[*(short*)(((PlyQ_4C3FD0**)m->players_4c)[i]->tab_74[pi] + 0x6e)];
+            farr = (float*)((int*)m->terrain_tables_60)[*(short*)(((int*)((C_vt622368**)m->players_4c)[i]->masters_74)[pi] + 0x6e)];
             break;
         }
     }

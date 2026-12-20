@@ -384,7 +384,7 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
     int t1, t2, t3;
     type_4e = 10;
     sub_4BE980(fd, &player, 1);
-    owner_0c = (C_vt622368*)((T627094Player**)w->players_4c)[player];
+    owner_0c = (C_vt622368*)w->players_4c[player];
     sub_4BE980(fd, &id, 2);
     master_08 = (C_vt621200*)((T627094Gfx**)owner_0c->masters_74)[id];
     sub_4BE980(fd, &id, 2);
@@ -1954,16 +1954,9 @@ public:
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18();
-    virtual void V64(T627094Player* p, float x, float y, float z, C_vt627094* o);  // +0x64
+    virtual void V64(C_vt622368* p, float x, float y, float z, C_vt627094* o);  // +0x64
 };
 struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
-class T627094Player {
-public:
-    char pad_00[0x74];
-    T627094PlayerSub* field_74;   // +0x74
-    char pad_78[0x164 - 0x78];
-    C_objlists* field_164;        // +0x164
-};
 class T627094Notify { public: void Remove_45DAB0(C_vt627094* o); int Add_45DA00(C_vt627094* o, unsigned int* cell); };
 extern unsigned int* g_77227c[];
 // v is reused as the low half (`v &= 0xffff`) and the bit test is
@@ -1985,10 +1978,10 @@ void C_vt627094::NotifyVis_52AA10()
     for (int i = 0; hi > 0; i++, v >>= 1, hi >>= 1) {
         if ((hi & 1) == 1) {
             if (master_08->auto_gather_b1)
-                res[i] = ((T627094Player**)owner_0c->world_8c->players_4c)[i]->field_164->Remove_5DD6E0(id_04, master_08->gather_group_b3);
+                res[i] = ((C_objlists*)owner_0c->world_8c->players_4c[i]->map_164)->Remove_5DD6E0(id_04, master_08->gather_group_b3);
             if (master_08->doppelganger_b2 == 1 && !(v & 1) && i > 0) {
-                T627094Player* p = ((T627094Player**)owner_0c->world_8c->players_4c)[i];
-                p->field_74->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
+                C_vt622368* p = owner_0c->world_8c->players_4c[i];
+                ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
             }
         }
     }
@@ -2021,8 +2014,8 @@ void C_vt627094::TrackVis_52AB60()
         int b = hi & 1;
         char l = (char)lo;
         if ((char)b == 1 && !((char)b & l) && i > 0) {
-            T627094Player* p = ((T627094Player**)owner_0c->world_8c->players_4c)[i];
-            p->field_74->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
+            C_vt622368* p = owner_0c->world_8c->players_4c[i];
+            ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
         }
     }
     ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_77227c[(int)world_y_3c][(int)world_x_38]);

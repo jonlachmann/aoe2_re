@@ -22,12 +22,7 @@ struct RmsCmd_4C7900 {
 // View of the game world at +0x140 (C_vt62D238 player_count_48/players_4c) and
 // of its players (C_vt622368: slot +0x1C is 0x4AAEE0, which that header
 // declares non-virtual). local view kept: the call needs the vtable slot.
-class RmsPlayer6239A8 {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18();
-    virtual int IsAlly_1C(int p);  // +0x1C 0x4AAEE0
-};
+#include "ui/C_vt622368.hpp"   // folded: RmsPlayer6239A8
 #include "engine-late/C_vt62D238.hpp"   // folded: RmsWorld6239A8
 
 // One land of the current RMS (create_land / create_player_lands), 0x34 bytes,

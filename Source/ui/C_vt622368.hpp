@@ -219,7 +219,7 @@ public:
     virtual int IsAlly_4AAF30(int p);                                                // +0x020
     virtual int AllAllied_4AAF70();                                                  // +0x024
     virtual void Slot_028(int a1, int a2);                                           // +0x028 408050 M_408050 (C_pnl_inp::M_408050); TRIBE 5A1370 M_5A1370
-    virtual void M_4AAFC0(int a, int b, int c, int d, int e);                        // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
+    virtual void M_4AAFC0(char* ai, char* plan, char* rules, int d, int e);                     // +0x02C (TRIBE 5A13A0 InitAI_5A13A0)
     virtual int Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12); // +0x030
     virtual void Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6, float a7, float a8, float a9, int a10, int a11, int a12); // +0x034
     virtual void Slot_038(int unused);                                               // +0x038 407C50 M_407C50 (shared stub)
@@ -320,10 +320,10 @@ public:
     T5DDB90* visible_88;            // +0x88 owned 0x38 object (4AE910/4AE920)
     C_vt62D238* world_8c;       // +0x8C
     S45DB50* field_90;            // +0x90 owner object (0x45DB50 Update_45DB50)
-    char pad_94[0x98 - 0x94];
+    class C_global_772278* obj_94; // +0x94 (world 0x5E5CF0 calls its Refresh_437030)
     GPTR(char) str_98;            // +0x98 name string read by 4AB560
     int player_id;                // +0x9C
-    char f_a0;  // +0xA0 aka b_a0
+    unsigned char f_a0;  // +0xA0 aka b_a0 (0x5EA1F0 compares it with an int id: unsigned)
     char f_a1;  // +0xA1 aka b_a1
     char b_a2;                    // +0xA2 (paused gate of 0x4AE350)
     char b_a3;                    // +0xA3 reset guard of 0x4AAE60
@@ -427,6 +427,13 @@ public:
     int Reset_4ADF40();           // 0x4ADF40 field_194[0..3] = -1
     int Select_4AD970(int id);    // 0x4AD970 assign a control group
     void LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b);
+    // 0x4ACB80..0x4AD440 (bodies in ui/S4ACC60.cpp, was the S4ACC60 view)
+    void SetOne_4ACB80();
+    void M_4ACBC0();              // defeat check / per-player slot reset
+    bool Check_4ACC60();
+    char M_4ACC80(int* out);
+    unsigned char Valid_4AD430(); // +0x154
+    char Stance_4AD440(int index);
 };
 
 // Own-vtable view for the slot calls (no real vptr in the layout).

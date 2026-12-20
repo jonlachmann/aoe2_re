@@ -947,7 +947,7 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
     case 5: {
         C_vt62D238* w = (C_vt62D238*)(T62AAE0World*)world_4;
         if (w->field_198 == 0) {
-            ((C_vt622368**)w->players_4c)[c->a]->ResetStance_4AD420((char)c->b);
+            w->players_4c[c->a]->ResetStance_4AD420((char)c->b);
             ((C_vt62C9CC*)(T62AAE0World*)world_4)->AutoTeams_5CF810();
         }
         break;
@@ -969,7 +969,7 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
             default:
                 goto done;
             }
-            C_vt622368* p = ((C_vt622368**)w->players_4c)[c->a];
+            C_vt622368* p = w->players_4c[c->a];
             if ((char)((C_vt62B5A0*)p)->stance_16c6[c->b] != st) {
                 ((C_vt62B5A0*)(p))->SetStance_5A47A0(c->b, st);
                 g_6645c4X->Notify_40(8, c->a, c->b, c->c, 0);
@@ -995,12 +995,12 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         sub_5FCE14(buf, "syncerr%d.gam", g_664520->GetMe_42D470());
         g_6645c4->Save_5B5860(buf, 0);
         C_vt62D238* w = (C_vt62D238*)(T62AAE0World*)world_4;
-        ((C_vt622368**)w->players_4c)[w->curr_player_94]->SetTwo_4ACBA0();
+        w->players_4c[w->curr_player_94]->SetTwo_4ACBA0();
         g_6645c4->QuitGame_5B8800();
         break;
     }
     case 2:
-        ((C_vt622368_VT*)((C_vt622368**)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c)[c->a])->V78(c->b, c->i8, 0);
+        ((C_vt622368_VT*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->V78(c->b, c->i8, 0);
         break;
     case 4:
         if (g_6645c4->Get9AE_421800())
@@ -1010,8 +1010,8 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         ((C_vt62C9CC*)(T62AAE0World*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
         break;
     case 9: {
-        ((C_vt62B5A0*)((C_vt622368**)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c)[c->a])->f_1bfc = (char)c->b;
-        S622368List* l = ((C_vt622368**)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c)[c->a]->list_78;
+        ((C_vt62B5A0*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->f_1bfc = (char)c->b;
+        S622368List* l = ((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a]->list_78;
         for (int i = 0; i < l->count; i++) {
             S622368Item* u = l->items[i];
             if (u->type_8->type == 0x50 && u->notify_1ee != -1) {
@@ -1022,11 +1022,11 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         break;
     }
     case 10:
-        ((C_vt62B5A0*)((C_vt622368**)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c)[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
-        ((C_vt62B5A0*)((C_vt622368**)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c)[c->a])->Reveal_5A3F60();
+        ((C_vt62B5A0*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
+        ((C_vt62B5A0*)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a])->Reveal_5A3F60();
         break;
     case 11: {
-        C_vt622368* p = ((C_vt622368**)((C_vt62D238*)(T62AAE0World*)world_4)->players_4c)[c->a];
+        C_vt622368* p = ((C_vt62D238*)(T62AAE0World*)world_4)->players_4c[c->a];
         switch (c->b) {
         case 1:
             ((C_vt62B5A0*)p)->f_16c4 = (char)c->c;

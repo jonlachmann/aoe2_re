@@ -11,7 +11,7 @@
 
 class C_vt62D238;
 class C_vt61CE24;
-class T5E5CF0Player;
+class C_vt622368;
 
 class S5BEItem {
 public:
@@ -80,5 +80,5 @@ public:
     bool SetText2_5BE9F0(char* s, int v);
     void Clear_5BEA30();
     char Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
-                      T5E5CF0Player** player1, T5E5CF0Player** player2); // 0x5BEC70
+                      C_vt622368** player1, C_vt622368** player2); // 0x5BEC70
 };

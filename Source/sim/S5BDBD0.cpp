@@ -129,7 +129,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
     unsigned char r = 0;
     C_vt61CE24* obj1;
     C_vt61CE24* obj2;
-    T5E5CF0Player* player;
+    C_vt622368* player;
     if (!Valid_5BDC20(world, &obj1, &obj2, &player))
         goto invalid;
     switch (field_4) {
@@ -280,11 +280,11 @@ char S5BDBD0::Set_5BDBF0(int a2, int a3)
 #include "engine-late/T5E5CF0Map.hpp"
 MATCH_FUNC(0x5BDC20)
 char S5BDBD0::Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** obj2,
-                           T5E5CF0Player** player)
+                           C_vt622368** player)
 {
     C_vt61CE24* a = 0;
     C_vt61CE24* b = 0;
-    T5E5CF0Player* p = 0;
+    C_vt622368* p = 0;
     char optional = 0;
     int set = 0;
     if (field_4 == 0)

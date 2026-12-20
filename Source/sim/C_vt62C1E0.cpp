@@ -187,7 +187,7 @@ unsigned char C_vt61DF78::SumPlayers_421DB0(int* a1, int* a2, int* a3)
     *a3 = 0;
     if (world_41C) {
         for (int i = 0; i < world_41C->player_count_48; i++) {
-            ((C_cluster_4AC180*)world_41C->players_4c[i])->Totals_4AC180(&x, &y, &z);
+            world_41C->players_4c[i]->Totals_4AC180(&x, &y, &z);
             *a1 += x;
             *a2 += y;
             *a3 += z;
@@ -2254,14 +2254,11 @@ int C_vt62C1E0::M_5BC320()
 // 0x5BC350 — string 0x47E (current player resigned, +0xA2 == 1) or 0x47F
 // into the shared 0x75FCC4 buffer.
 extern char g_75fcc4[0x100];
-struct T5BC350Player {
-    char pad_00[0xa2];
-    char state_a2;                // +0xA2
-};
+#include "ui/C_vt622368.hpp"   // folded: T5B7D90Player, T5BC350Player, T5B9DF0Player
 MATCH_FUNC(0x5BC350)
 char* C_vt62C1E0::Title_5BC350()
 {
-    if (((T5BC350Player*)world_41C->players_4c[world_41C->curr_player_94])->state_a2 == 1) {
+    if (world_41C->players_4c[world_41C->curr_player_94]->b_a2 == 1) {
         GetString_41C920(0x47e, g_75fcc4, 0x100);
         return g_75fcc4;
     }
@@ -4936,17 +4933,6 @@ fail:
 // the first free one (named after the player; AI players flagged in +0x1095).
 // Starts through 0x5B9430. Failure goes back to the previous screen.
 #ifndef MATCHED_NATIVE
-class T5B7D90Player {
-public:
-    virtual void v00();
-    virtual void v04();
-    virtual void v08(int a);
-    char pad_04[0x98 - 0x04];
-    char* name_98;                 // +0x98
-    char pad_9c[0xa2 - 0x9c];
-    unsigned char flag_a2;         // +0xA2
-    int Get_48F970();
-};
 class T5B7D90Comm {
 public:
     int M_42D580(int slot);
@@ -5047,16 +5033,16 @@ fail:
             if (Get_422210(j) == p)
                 goto next;
         }
-        if (((T5B7D90Player**)world_41C->players_4c)[p] == 0)
+        if (world_41C->players_4c[p] == 0)
             continue;
         for (j = 1; j < 9; j++) {
             if (Get_422210(j) <= 0) {
                 Set_422220(j, p);
-                ((T5B7D90Comm*)comm_1B0)->SetName_42E360(j, ((T5B7D90Player**)world_41C->players_4c)[p]->name_98);
-                if (!((T5B7D90Player**)world_41C->players_4c)[p]->Get_48F970()) {
+                ((T5B7D90Comm*)comm_1B0)->SetName_42E360(j, world_41C->players_4c[p]->str_98);
+                if (!world_41C->players_4c[p]->Get_48F970()) {
                     array_1095[j] = 1;
                     ((T5B7D90Comm*)comm_1B0)->SetPlayerState_42D5B0(j, 3);
-                } else if (((T5B7D90Player**)world_41C->players_4c)[p]->flag_a2) {
+                } else if (world_41C->players_4c[p]->b_a2) {
                     ((T5B7D90Comm*)comm_1B0)->SetPlayerState_42D5B0(j, 3);
                     array_1095[j] = 1;
                 } else {
@@ -5065,8 +5051,8 @@ fail:
                 break;
             }
         }
-        if (!((T5B7D90Player**)world_41C->players_4c)[p]->Get_48F970())
-            ((T5B7D90Player**)world_41C->players_4c)[p]->v08(1);
+        if (!world_41C->players_4c[p]->Get_48F970())
+            world_41C->players_4c[p]->M_4AAE60(1);
     next:;
     }
     SelectPlayer_014(((T5B7D90Comm*)comm_1B0)->Get2C44_432060());
@@ -6130,24 +6116,6 @@ public:
     int M_42D580(unsigned int player);
     int Get1E31_432100();
 };
-class T5B9DF0Player {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
-    virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
-    virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
-    virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
-    virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
-    virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c();
-    virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac();
-    virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc();
-    virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc();
-    virtual void vd0(); virtual void vd4();
-    virtual void SetAI_D8(int player, int on); // +0xD8
-};
 #define CFG_5B9DF0 ((T5B9DF0Cfg*)g_664520)
 #define CHAT_5B9DF0 ((S422D50*)g_664524)
 MATCH_FUNC(0x5B9DF0)
@@ -6191,7 +6159,7 @@ void C_vt62C1E0::M_5B9DF0()
             if (CFG_5B9DF0->M_42D580(i) == 3 || CFG_5B9DF0->M_42D580(i) == 0) {
                 int p = Get_422210(i);
                 if (p > 0 && p < world_41C->player_count_48)
-                    ((T5B9DF0Player*)world_41C->players_4c[p])->SetAI_D8(i, 1);
+                    world_41C->players_4c[p]->CmdResign_4AE350(i, 1);
             }
         }
     }

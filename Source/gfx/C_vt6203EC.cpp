@@ -463,14 +463,7 @@ void C_vt6203EC::Tick_45C100()
 // the host, when somebody voted 2); 0 while any player is 0/5/3; otherwise
 // log, and unless two players still voting 2 are not mutual allies (slot
 // +0x1C, +0x154 flag), clear the game screen flag (0x4E8610).
-class P45C4E0 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual int Ally_1C(int player);   // +0x1C
-    char pad_04[0x154 - 4];
-    char flag_154;                // +0x154
-};
+#include "ui/C_vt622368.hpp"   // folded: P45C4E0, P45C8B0
 MATCH_FUNC(0x45C4E0)
 int C_vt6203EC::CanContinue_45C4E0()
 {
@@ -503,7 +496,7 @@ int C_vt6203EC::CanContinue_45C4E0()
             int a = g_6645c4->Get_422210(i);
             if (a <= 0 || a >= g_6645c4->world_41C->player_count_48)
                 continue;
-            P45C4E0* pa = (P45C4E0*)g_6645c4->world_41C->players_4c[a];
+            C_vt622368* pa = (C_vt622368*)g_6645c4->world_41C->players_4c[a];
             if (!pa)
                 continue;
             for (int j = 1; j < 9; j++) {
@@ -512,10 +505,10 @@ int C_vt6203EC::CanContinue_45C4E0()
                 int b = g_6645c4->Get_422210(j);
                 if (b <= 0 || a == b || b >= g_6645c4->world_41C->player_count_48)
                     continue;
-                P45C4E0* pb = (P45C4E0*)g_6645c4->world_41C->players_4c[b];
+                C_vt622368* pb = (C_vt622368*)g_6645c4->world_41C->players_4c[b];
                 if (!pb)
                     continue;
-                if (!pa->Ally_1C(b) || !pb->Ally_1C(a) || !pa->flag_154 || !pb->flag_154)
+                if (!pa->IsSelf_4AAEE0(b) || !pb->IsSelf_4AAEE0(a) || !pa->b154 || !pb->b154)
                     bad = 1;
             }
         }
@@ -594,14 +587,6 @@ int C_vt6203EC::IsHostOrCandidate_45C790()
 // slot in the original order (0x4A2120), delete the +0x898 entry (0x51EAE0 +
 // 0x5F90B0), then the 0x4B11A0 base dtor (panel_ez = C_vt6225E0).
 // local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class P45C8B0 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06();
-    virtual int IsAlly_1C(int player);      // +0x1C
-    char pad_04[0x154 - 4];
-    unsigned char byte_154;                 // +0x154
-};
 class B45C8B0_4B11A0 {
 public:
     virtual void vslot_00();
@@ -654,7 +639,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             C_vt62D238* world = g_6645c4->world_41C;
             if (idx >= world->player_count_48)
                 continue;
-            P45C8B0* rec = (P45C8B0*)world->players_4c[idx];
+            C_vt622368* rec = (C_vt622368*)world->players_4c[idx];
             if (!rec)
                 continue;
             for (int j = 1; j < 9; j++) {
@@ -666,11 +651,11 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
                 C_vt62D238* w2 = g_6645c4->world_41C;
                 if (other >= w2->player_count_48)
                     continue;
-                P45C8B0* rec2 = (P45C8B0*)w2->players_4c[other];
+                C_vt622368* rec2 = (C_vt622368*)w2->players_4c[other];
                 if (!rec2)
                     continue;
-                if (!rec->IsAlly_1C(other) || !rec2->IsAlly_1C(idx)
-                    || !rec->byte_154 || !rec2->byte_154)
+                if (!rec->IsSelf_4AAEE0(other) || !rec2->IsSelf_4AAEE0(idx)
+                    || !rec->b154 || !rec2->b154)
                     found = 1;
             }
         }

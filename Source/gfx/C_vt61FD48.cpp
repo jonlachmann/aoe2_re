@@ -168,7 +168,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
             continue;
         players_8d0[row] = i;
         int color;
-        if (((C_vt622368*)w->players_4c[p])->b_a2 == 2)
+        if (w->players_4c[p]->b_a2 == 2)
             goto eight;
         if (!g_6645c4->Get9AA_4217C0() || g_664520->PlayerState_42D580(i) == 2
             || g_664520->PlayerState_42D580(i) == 4)
@@ -181,11 +181,11 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
                              0x1e, color, 0, 1, 0))
                 return;
         } else {
-            if (!Text_4A4830(this, &col_804[row], ((C_vt622368*)w->players_4c[p])->str_98, 0x4e,
+            if (!Text_4A4830(this, &col_804[row], w->players_4c[p]->str_98, 0x4e,
                              y, 0xbe, 0x1e, color, 0, 1, 0))
                 return;
         }
-        g_6645c4->GetMessageText_028(0x69, ((C_vt622368*)w->players_4c[p])->b155, 0, (int)civ, 100);
+        g_6645c4->GetMessageText_028(0x69, w->players_4c[p]->b155, 0, (int)civ, 100);
         if (!Text_4A4830(this, &col_824[row], civ, 0x120, y, 0x78, 0x1e, 0xb, 0, 1, 0))
             return;
         if (i != g_664520->GetMe_42D470()
@@ -391,15 +391,7 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 #include "ui/C_cluster_49F630.hpp"
 extern int g_66bda8;
 extern char g_662be0[];
-class T44E450Player {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05();
-    virtual int IsEnemy_18(int player);  // +0x18
-    virtual int IsAlly_1C(int player);   // +0x1C
-    char pad_04[0x9c - 4];
-    int player_id_9c;             // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: T44E450Player
 // WIP: 1504/1504 B, layout, calls and frame exact; two instructions differ
 // twice: the &buf argument of the chat-command call (game slot +0x5C, both
 // the Enter and the Send path) is `lea esi,[esp+0x10]; push esi` in the
@@ -500,11 +492,11 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             to_884[2]->SetState_F4(0);
             to_884[3]->SetState_F4(1);
         } else if (who == to_884[0]) {
-            T44E450Player* me = (T44E450Player*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            C_vt622368* me = (C_vt622368*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
-                    if (id == me->player_id_9c || me->IsAlly_1C(id))
+                    if (id == me->player_id || me->IsSelf_4AAEE0(id))
                         checkA_844[i]->SetState_F4(1);
                     else
                         checkA_844[i]->SetState_F4(0);
@@ -513,11 +505,11 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             Apply_44EB40();
             return 1;
         } else if (who == to_884[1]) {
-            T44E450Player* me = (T44E450Player*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            C_vt622368* me = (C_vt622368*)g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
-                    if (id != me->player_id_9c && me->IsEnemy_18(id))
+                    if (id != me->player_id && me->IsEnemy_4AAEA0(id))
                         checkA_844[i]->SetState_F4(1);
                     else
                         checkA_844[i]->SetState_F4(0);
