@@ -108,7 +108,7 @@ int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
     }
     SetInt_4A3900(1);
     if (parent_40) {
-        prev_focus_7e8 = (C_vt621F6C*)parent_40->curr_child_3c;
+        prev_focus_7e8 = parent_40->curr_child_3c;
         parent_40->SetCurrChild_4A1DD0(this);
     }
     ((S4A1E50*)this)->M_4A1E50(1, 0);
@@ -136,11 +136,11 @@ int C_vt6225E0::Setup_4B10C0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
         error_dc = 1;
         return 0;
     }
-    slot_04(a5);
+    slot_04(*(unsigned char*)&a5);
     ((S4A1E50*)this)->M_4A1E50(1, 0);
     g_66EA48.SetFocusPanel_49F850((int)this);
     if (parent_40) {
-        prev_focus_7e8 = (C_vt621F6C*)parent_40->curr_child_3c;
+        prev_focus_7e8 = parent_40->curr_child_3c;
         parent_40->SetCurrChild_4A1DD0(this);
     }
     return 1;

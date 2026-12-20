@@ -31,13 +31,7 @@ struct E5DF_Area {
     void Fill_460180(E5E0_Rect* r, int color);
 };
 #include "ui/C_vt621F6C.hpp"     // +0x8B0 child panel (slot 8 redraw)
-struct E5E2Map {
-    char pad_00[8];
-    int width_8;                  // +0x08
-    int height_c;                 // +0x0C
-    char pad_10[0x8ecd - 0x10];
-    unsigned char b8ecd;          // +0x8ECD (0x5DFF50: skip the visibility test)
-};
+#include "ui/C_vt6213C0.hpp"   // folded: E5E2Map
 struct E5E2Type {
     char pad_00[0x72];
     short id_72;                  // +0x72
@@ -695,12 +689,12 @@ void C_vt62D080::Clamp_5E2690(float* p)
 {
     if (p[0] < 0.0f)
         p[0] = 0.0f;
-    else if (map_110->width_8 <= p[0])
-        p[0] = map_110->width_8 - 1.0f;
+    else if (map_110->width <= p[0])
+        p[0] = map_110->width - 1.0f;
     if (p[1] < 0.0f)
         p[1] = 0.0f;
-    else if (map_110->height_c <= p[1])
-        p[1] = map_110->height_c - 1.0f;
+    else if (map_110->height <= p[1])
+        p[1] = map_110->height - 1.0f;
 }
 
 // 0x5E2710 — every type-1 +0x36C entry with +0x10 == v: +0x08 -= +0x0C.
@@ -1250,7 +1244,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 }
                 if (pick.obj->kind_8->b95 < 2)
                     break;
-                if (!map_110->b8ecd &&
+                if (!map_110->all_visible_8ecd &&
                     player_10c->map_88->Vis_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
                     return 1;
                 player_10c->Unsel_4AD800();
@@ -1262,7 +1256,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             }
             if (pick.obj->kind_8->b95 < 2)
                 return 1;
-            if (!map_110->b8ecd &&
+            if (!map_110->all_visible_8ecd &&
                 player_10c->map_88->Vis_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
                 return 1;
             player_10c->Unsel_4AD800();

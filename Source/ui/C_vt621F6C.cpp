@@ -136,72 +136,67 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
 // it is either end, relink its neighbours, clear the +0x3C owner slot when it
 // matches, then zero the node's own links.
-class T4A05D0Node {
-public:
-    int owner_00;                 // +0x00 owning registration
-    T4A05D0Node* prev_04;         // +0x04
-    T4A05D0Node* next_08;         // +0x08
-};
+#include "ui/C_vt621F6C.hpp"   // folded: T4A05D0Node, T4A1440Node
 
 // 0x4A0530 — link a node: append at the +0x5C tail when no anchor, otherwise
 // insert after/before the anchor by the mode, then fix head/tail when the new
 // node is either end.
 MATCH_FUNC(0x4A0530)
-void C_vt621F6C::M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3)
+void C_vt621F6C::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
 {
     if (a2 == 0)
     {
-        if ((*(T4A05D0Node **)&first_child_58) == 0)
+        if ((first_child_58) == 0)
         {
-            a1->prev_04 = 0;
-            a1->next_08 = 0;
+            a1->field_4 = 0;
+            a1->field_8 = 0;
         }
         else
         {
-            T4A05D0Node* node = (*(T4A05D0Node **)&first_child_58);
-            while (node->next_08)
-                node = node->next_08;
-            node->next_08 = a1;
-            a1->prev_04 = node;
-            a1->next_08 = 0;
+            T4A2280Node* node = (first_child_58);
+            while (node->field_8)
+                node = node->field_8;
+            node->field_8 = a1;
+            a1->field_4 = node;
+            a1->field_8 = 0;
         }
     }
     else if (a3 != 0)
     {
-        a1->prev_04 = a2;
-        a1->next_08 = a2->next_08;
-        a2->next_08 = a1;
-        if (a1->next_08)
-            a1->next_08->prev_04 = a1;
+        a1->field_4 = a2;
+        a1->field_8 = a2->field_8;
+        a2->field_8 = a1;
+        if (a1->field_8)
+            a1->field_8->field_4 = a1;
     }
     else
     {
-        a1->prev_04 = a2->prev_04;
-        a1->next_08 = a2;
-        a2->prev_04 = a1;
-        if (a1->prev_04)
-            a1->prev_04->next_08 = a1;
+        a1->field_4 = a2->field_4;
+        a1->field_8 = a2;
+        a2->field_4 = a1;
+        if (a1->field_4)
+            a1->field_4->field_8 = a1;
     }
-    if (a1->prev_04 == 0)
-        (*(T4A05D0Node **)&first_child_58) = a1;
-    if (a1->next_08 == 0)
-        (*(T4A05D0Node **)&last_child_5c) = a1;
+    if (a1->field_4 == 0)
+        (first_child_58) = a1;
+    if (a1->field_8 == 0)
+        (last_child_5c) = a1;
 }
 
 MATCH_FUNC(0x4A05D0)
-void C_vt621F6C::M_4A05D0(T4A05D0Node* node)
+void C_vt621F6C::M_4A05D0(T4A2280Node* node)
 {
-    if (node == (*(T4A05D0Node **)&first_child_58))
-        (*(T4A05D0Node **)&first_child_58) = node->next_08;
-    if (node == (*(T4A05D0Node **)&last_child_5c))
-        (*(T4A05D0Node **)&last_child_5c) = node->prev_04;
-    if (node->prev_04)
-        node->prev_04->next_08 = node->next_08;
-    if (node->next_08)
-        node->next_08->prev_04 = node->prev_04;
-    node->prev_04 = 0;
-    node->next_08 = 0;
-    if (curr_child_3c == node->owner_00)
+    if (node == (first_child_58))
+        (first_child_58) = node->field_8;
+    if (node == (last_child_5c))
+        (last_child_5c) = node->field_4;
+    if (node->field_4)
+        node->field_4->field_8 = node->field_8;
+    if (node->field_8)
+        node->field_8->field_4 = node->field_4;
+    node->field_4 = 0;
+    node->field_8 = 0;
+    if (curr_child_3c == node->field_0)
         curr_child_3c = 0;
 }
 
@@ -1124,7 +1119,7 @@ extern int (__stdcall *g_61C040)(int a1);
 MATCH_FUNC(0x4A3710)
 void C_vt622060::M_4A3710(int a1, int a2)
 {
-    this->slot_04(a1);
+    this->slot_04(*(unsigned char*)&a1);
     fill_color_468 = a1;
     fill_color_alt_469 = a2;
     edit_color_478 = g_61C040(4);

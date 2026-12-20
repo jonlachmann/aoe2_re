@@ -36,7 +36,7 @@ struct TPanelRect {
 // implementation address where it is known; derived overrides are written as
 // plain address-named members (match.py finds bodies by the _ADDR suffix), so
 // virtual calls go through these base names.
-class T4A05D0Node;   // TU-local view in ui/C_vt621F6C.cpp
+class T4A2280Node;   // TU-local view in ui/C_vt621F6C.cpp
 // engine: TPanel (field roles from 0x4A00E0/0x4A0630/0x4A1C70/0x4A1DD0/0x4A2040)
 class C_vt621F6C {
 public:
@@ -44,7 +44,7 @@ public:
     virtual void slot_01();
     virtual void slot02_4A0750(TPanelRect r);                        // +0x08 set rect (l,t,r,b)
     virtual void SetPosSize_0C(int x, int y, int w, int h);                // +0x0C set position/size
-    virtual void slot_04(int a1);
+    virtual void slot_04(unsigned char a1);
     virtual void SetActive_14(int active);                                // +0x14 set active (0x4A07A0)
     virtual void SetPositioning_18(int z0, int a1, int a2, int z1, int z2, int a3, int a3b, int a4, int a4b, int z3, int z4, int z5, int z6);
     virtual void slot_07(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
@@ -113,7 +113,7 @@ public:
     int clip_rect_24[4];              // +0x24 panel rect, swapped by 0x4A0AB0
     int position_mode_34;                 // +0x34
     int need_redraw_38;                 // +0x38 redraw state (2 = full)
-    int curr_child_3c;                 // +0x3C suspended by 0x4A1EA0
+    C_vt621F6C* curr_child_3c;               // +0x3C suspended by 0x4A1EA0
     C_vt621F6C* parent_40;         // +0x40 parent panel
     int left_border_44;                 // +0x44
     int top_border_48;                 // +0x48
@@ -223,8 +223,8 @@ public:
     void Get_4A22F0(int* out);
     int M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
     C_vt621F6C* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
-    void M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3);
-    void M_4A05D0(T4A05D0Node* node);
+    void M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3);
+    void M_4A05D0(T4A2280Node* node);
     int Get_4A2060();   // moved from S4A2060 (rename.py)
 };
 
@@ -242,7 +242,7 @@ public:
     char pad_24[0x34 - 0x24];
     int position_mode_34;                  // +0x34
     int need_redraw_38;                  // +0x38 default 2
-    int curr_child_3c;                  // +0x3C
+    C_vt621F6C* curr_child_3c;                // +0x3C
     int parent_40;                  // +0x40
     int left_border_44;                  // +0x44
     int top_border_48;                  // +0x48

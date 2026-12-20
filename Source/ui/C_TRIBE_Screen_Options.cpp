@@ -2090,7 +2090,7 @@ int C_vt621F6C::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
         Resize_50(p20->Width, p20->Height);
     else
         Resize_50(0, 0);
-    slot_04(a7);
+    slot_04(*(unsigned char*)&a7);
     T4A2280Node* existing = node_54;
     mouse_captured_68 = 0;
     if (existing == 0)
@@ -2852,7 +2852,7 @@ void C_vt621F6C::SetChildOrder_4A1EA0(C_vt621F6C* child,
         child->z_order_e0 = pos;
         break;
     }
-    int saved = curr_child_3c;
+    C_vt621F6C* saved = curr_child_3c;
     curr_child_3c = 0;
     for (n = first_child_58; n; n = n->field_8)
         if (n->field_0 == child)
@@ -3546,11 +3546,11 @@ int C_vt621F6C::Contains_4A1D10(int x, int y)
 MATCH_FUNC(0x4A1DD0)
 void C_vt621F6C::SetCurrChild_4A1DD0(C_vt621F6C* child)
 {
-    if (child == (C_vt621F6C*)curr_child_3c)
+    if (child == curr_child_3c)
         return;
     if (curr_child_3c && have_focus_78)
-        ((C_vt621F6C*)curr_child_3c)->SetFocus_D0(0);
-    curr_child_3c = (int)child;
+        curr_child_3c->SetFocus_D0(0);
+    curr_child_3c = child;
     if (child && have_focus_78)
         child->SetFocus_D0(1);
 }

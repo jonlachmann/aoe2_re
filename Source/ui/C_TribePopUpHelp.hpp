@@ -70,11 +70,7 @@ public:
 
 // Node reached through the chain at +0x58: object pointer at +0x00, next node
 // at +0x08. The object dispatches one-argument slot +0x20 and plain slot +0x54.
-struct T4A1440Node {
-    void* obj_0;                  // +0x00
-    char pad_4[4];                // +0x04..+0x08
-    T4A1440Node* field_8;         // +0x08 next node
-};
+#include "ui/C_vt621F6C.hpp"   // folded: T4A05D0Node, T4A1440Node
 
 class T4A1440Obj {
 public:
@@ -189,7 +185,7 @@ public:
     void *f_4c;  // +0x4C
     void *f_50;  // +0x50
     void *f_54;  // +0x54
-    T4A1440Node* first_child_58;        // +0x58 node chain head
+    T4A2280Node* first_child_58;        // +0x58 node chain head
     char pad_5c[0x6c - 0x5c];
     int active_6c;                 // +0x6C
     int visible_70;                 // +0x70

@@ -729,16 +729,16 @@ int C_TribePopUpHelp::M_4A1440()
         return 0;
     if (need_redraw_38 != 0)
     {
-        for (T4A1440Node* n = first_child_58; n; n = n->field_8)
-            ((T4A1440Obj*)n->obj_0)->Vt_08(need_redraw_38);
+        for (T4A2280Node* n = first_child_58; n; n = n->field_8)
+            ((T4A1440Obj*)n->field_0)->Vt_08(need_redraw_38);
         if (parent_40 != 0 && ((T4A1440Field40*)parent_40)->field_7c != 0)
             ((T4A1440Field40*)parent_40)->Vt_09((int)this, (int)this, need_redraw_38);
         this->slot_12();
         need_redraw_38 = 0;
         just_drawn_84 = 1;
     }
-    for (T4A1440Node* n = first_child_58; n; n = n->field_8)
-        ((T4A1440Obj*)n->obj_0)->Vt_21();
+    for (T4A2280Node* n = first_child_58; n; n = n->field_8)
+        n->field_0->slot_21();
     just_drawn_84 = 0;
     return 0;
 }

@@ -515,7 +515,7 @@ void C_vt6267F0::Tabs_51CF50()
     ring[n++] = ok_btn_838;
     ring[n++] = cancel_btn_83c;
     slot54_4A1FF0(ring, n);
-    if (!curr_child_3c || !((C_vt621F6C*)curr_child_3c)->active_6c)
+    if (!curr_child_3c || !curr_child_3c->active_6c)
         SetCurrChild_4A1DD0(ok_btn_838);
 }
 

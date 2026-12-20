@@ -1291,8 +1291,8 @@ int C_TribeTechHelpScreen::Scroll_451BA0()
         fde4 = 0;
         return 0;
     }
-    if (curr_child_3c && ((C_vt621F6C*)curr_child_3c)->Get_4A2060()
-        && !strcmp((char*)((C_vt621F6C*)curr_child_3c)->Get_4A2060(), "CloseProgramDialog")) {
+    if (curr_child_3c && curr_child_3c->Get_4A2060()
+        && !strcmp((char*)curr_child_3c->Get_4A2060(), "CloseProgramDialog")) {
         fde4 = 0;
         return 0;
     }
@@ -3958,8 +3958,8 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
         || g_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
         || (g_66EA48.GetCapturePanel_48F970() && g_66EA48.GetCapturePanel_48F970() != (int)this)
         || fde4
-        || (curr_child_3c && ((C_vt621F6C*)curr_child_3c)->Get_4A2060()
-            && !strcmp((char*)((C_vt621F6C*)curr_child_3c)->Get_4A2060(), "CloseProgramDialog"))) {
+        || (curr_child_3c && curr_child_3c->Get_4A2060()
+            && !strcmp((char*)curr_child_3c->Get_4A2060(), "CloseProgramDialog"))) {
         fdf0 = 0;
         return 0;
     }

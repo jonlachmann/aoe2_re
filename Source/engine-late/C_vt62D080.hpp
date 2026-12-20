@@ -12,7 +12,7 @@ struct E5DF_Area;                 // +0x20 draw area (hwnd at +4)
 class E5DFOwner40;                // +0x40 owner panel
 class C_vt62D238;                 // +0x108 object table (world)
 class E5E2Player;                 // +0x10C current player
-struct E5E2Map;                   // +0x110 map
+class C_vt6213C0;                   // +0x110 map
 struct E5E2Obj;                   // game object
 struct E5E2Entry;                 // +0x36C 0x14-byte entries
 struct E5E2Pick;                  // 0x5E1A50 pick result
@@ -80,7 +80,7 @@ public:
     char pad_f4[0x108 - 0xf4];
     C_vt62D238* table_108;         // +0x108
     E5E2Player* player_10c;       // +0x10C
-    E5E2Map* map_110;             // +0x110
+    C_vt6213C0* map_110;             // +0x110
     char pad_114_2[0x28];
     float f_13c;  // +0x13C
     float f_140;  // +0x140
