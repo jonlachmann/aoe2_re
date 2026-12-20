@@ -745,7 +745,7 @@ int C_vt6299CC::IsGroup_56BC00(int id, int a)
 {
 #ifndef MATCHED_NATIVE
     C_vt61CE24* o = ((C_vt61D5A8*)this)->Get_410F20(id);
-    if (o && ((C_vt61D5A8_Type*)o->master_08)->f16 == ((V56BC00*)this)->V4C(a))
+    if (o && o->master_08->cls_16 == ((V56BC00*)this)->V4C(a))
         return 1;
 #endif
     return 0;
@@ -770,7 +770,7 @@ int C_vt6299CC::IsMilitary_56BC60(int id)
     C_vt61CE24* o = ((C_vt61D5A8*)this)->Get_410F20(id);
     if (!o)
         return 0;
-    short c = ((C_vt61D5A8_Type*)o->master_08)->f16;
+    short c = o->master_08->cls_16;
     if (c == 3 || c == 0x1b || c == 0x1e || c == 0x1f || c == 5 || c == 0x21 || c == 7
         || c == 8 || c == 0x20 || c == 0x10 || c == 0xe || c == 0xf)
         return 0;
@@ -787,7 +787,7 @@ void C_vt6299CC::Refresh_56BCD0()
         C_vt61CE24* o = self->Get_410F20(self->ids.At(i));
         if (o) {
             ((T550560*)((char*)this + 0x104))->UnitCreated_5502B0(o, 0);
-            if (((C_vt61D5A8_Type*)o->master_08)->f10 == 0x6d) {
+            if (o->master_08->id_10 == 0x6d) {
                 C_vt6213C0* map = self->world_f0->objects_8c->map_34;
                 ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width, map->height,
                     *(int*)((char*)o + 0x38), *(int*)((char*)o + 0x3c), *(int*)((char*)o + 0x40));

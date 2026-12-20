@@ -430,7 +430,7 @@ public:
     char HitRect_52B670(int ox, int oy, short l, short t, short r, short b);
     void SetPos_52B820(float x, float y, float z);
     char Scatter_52B840(int zone);
-    char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class T52B9C0Obj* t,
+    char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class C_vt627094* t,
                       float ox, float oy, float w, float h);
     struct T52BDA0Pos* GetAI_52BDA0();
     void Draw_5278A0(int a1, short x, short y, int a4);  // vtable +0x10

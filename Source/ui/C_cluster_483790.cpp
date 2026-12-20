@@ -1418,7 +1418,7 @@ char C_cluster_483790::HasWallOrGate_485ED0(int x, int y)
         C_cluster_483790_Tile* t = &rows[y][x];
         if (t->objCount) {
             for (int i = 0; i < t->objCount; i++) {
-                short type = t->objs[i]->master->type;
+                short type = t->objs[i]->master->cls_16;
                 if (type == 8 || type == 0x20)
                     return 1;
             }

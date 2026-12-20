@@ -11,12 +11,12 @@
 // the fact table, compare a player/AI value against an operand with op 0..5).
 
 // The player (world players[] and the current player at 0x741F68).
-struct EJ_Type559;
+class C_vt621200;
 class EJ_Obj84 { public: int Get_4A2060(); };
 class EJ_Player552 {
 public:
     char pad_00[0x74];
-    struct EJ_Type559** types_74; // +0x74 type-object pointer array
+    class C_vt621200** types_74; // +0x74 type-object pointer array
     char pad_78[0x84 - 0x78];
     EJ_Obj84* obj_84;        // +0x84
     char pad_88[0x9c - 0x88];
@@ -1971,7 +1971,7 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
 enum SymPad_556D50 {
-    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15, kSymPad556D50_16, kSymPad556D50_17, kSymPad556D50_18, kSymPad556D50_19
+    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8
 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
@@ -3265,10 +3265,7 @@ struct EJ_Cost559 {
     unsigned char flag;
     char pad;
 };
-struct EJ_Type559 {
-    char pad_00[0x16c];
-    EJ_Cost559 cost[3];
-};
+#include "ui/C_vt621200.hpp"   // folded: EJ_Type559
 
 MATCH_FUNC(0x59F980)
 char C_vt62B5A0::Can_59F980(int id, float f, int b)
@@ -3276,7 +3273,7 @@ char C_vt62B5A0::Can_59F980(int id, float f, int b)
 #ifndef MATCHED_NATIVE
     if (CanAfford_59F7F0(id, 0, f, b, 0, 0))
     {
-        EJ_Type559* t = (EJ_Type559*)masters_74[(short)id];
+        C_vt621200* t = (C_vt621200*)masters_74[(short)id];
         char* c = (char*)t + 0x170;
         int n = 3;
         do

@@ -69,7 +69,7 @@ void C_cluster_436E30::Add_436F10(C_vt61E328* o)
     ents_c[count_8].y = (int)o->y_3c;
     ents_c[count_8].bits = o->vis_15c;
     int big;
-    if (((S436E30Type*)o->master_08)->size_34 >= g_61c598)
+    if (((C_vt621200*)o->master_08)->radius_x_34 >= g_61c598)
         big = 1;
     else
         big = 0;
@@ -118,7 +118,7 @@ void C_cluster_436E30::Refresh_437030()
         if (bits != e->bits) {
             C_vt61E328* o = e->obj;
             g_772278->Update_5DCEF0(o->id_04, ((T436E30Owner*)o->owner_0c)->id_9c, e->x, e->y,
-                               o->field_161, ((S436E30Type*)o->master_08)->w_16,
+                               o->field_161, ((C_vt621200*)o->master_08)->cls_16,
                                e->bits, bits, o->field_138);
             e->bits = bits;
             o->vis_15c = bits;

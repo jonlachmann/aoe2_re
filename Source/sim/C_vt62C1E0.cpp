@@ -1,4 +1,5 @@
 #include "C_vt62C1E0.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
 #include "app/C_vt61DF78.hpp"
 #include <new>
@@ -233,11 +234,11 @@ void C_vt62C1E0::Set_5B2CC0(int a, int b)
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
-class T5B2D00Master { public: char pad_00[4]; unsigned char type_4; };
+#include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 class T5B2D00Unit {
 public:
     char pad_00[8];
-    T5B2D00Master* master_8;       // +0x08
+    C_vt621200* master_8;       // +0x08
     char pad_0c[0x1ee - 0xc];
     short id_1ee;                  // +0x1EE
 };
@@ -262,7 +263,7 @@ void C_vt62C1E0::SetViewPlayer_5B2D00(short player)
     if (p->list_78) {
         for (int j = 0; j < p->list_78->count_8; j++) {
             T5B2D00Unit* u = p->list_78->items_4[j];
-            if (u->master_8->type_4 == 0x50) {
+            if (u->master_8->type_04 == 0x50) {
                 int k;
                 switch (u->id_1ee) {
                 case 4: k = 0; break;
@@ -1172,25 +1173,11 @@ char* C_vt62C1E0::Name_5B5CB0(int i)
 #define V4_5B5D00(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T5B5D00Player;
-class T5B5D00Obj {
-public:
-    V4_5B5D00(a) V4_5B5D00(b) V4_5B5D00(c) V4_5B5D00(d) V4_5B5D00(e) V4_5B5D00(f) V4_5B5D00(g)
-    virtual void v70();
-    virtual void Remove_74();     // +0x74
-    int id_04;                    // +0x04
-    C_vt621200* master_08;     // +0x08
-    T5B5D00Player* owner_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad_44[0x1f0 - 0x44];
-    int f1f0;                     // +0x1F0
-};
+#include "sim/C_vt627094.hpp"   // folded: T5B5D00Obj
 class T5B5D00List {
 public:
     char pad_00[4];
-    T5B5D00Obj** items_4;         // +0x04
+    C_vt627094** items_4;         // +0x04
     int count_8;                  // +0x08
 };
 class T5B5D00Player {
@@ -1219,7 +1206,7 @@ public:
     char M_4AD440(int id);
 };
 #undef V4_5B5D00
-class T5B5D00Map { public: void AddPing_5C3260(T5B5D00Obj* o, int notify); };
+class T5B5D00Map { public: void AddPing_5C3260(C_vt627094* o, int notify); };
 class T5B5D00Scr {
 public:
     char pad_00[0x1068];
@@ -1256,7 +1243,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     char buf[0x100];
     T5B5D00Player* p;
     T5B5D00Player* cur;
-    T5B5D00Obj* o;
+    C_vt627094* o;
     T5B5D00Map* m;
     int i;
 
@@ -1282,7 +1269,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
                 sub_5FCE14(buf, fmt, Title_5B5C70(a3));
                 LOG_5B5D00->AddLine_422A80(0, buf, -1, 1);
             }
-            o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+            o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         }
@@ -1292,7 +1279,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
     case 105:
         if (player != world_41C->curr_player_94 || field_149c == 0)
             break;
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (o && o->master_08->cls_16 != 0x32 && o->master_08->cls_16 != 0x1b
             && PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2) {
             if (msg == 0x69) {
@@ -1327,7 +1314,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->TrackSelected_4DF6B0();
         return;
     case 136:
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (player == world_41C->curr_player_94 && field_149c != 0) {
             PlaySound_4222C0(3, 0, 0);
             GetMessageText_028(0x67, 0x6e, a3, (int)buf, 0x100);
@@ -1335,10 +1322,10 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         }
-        PL_5B5D00(o->owner_0c->id_9c)->Notify_11C(o->owner_0c->id_9c, o->owner_0c->id_9c, msg, o->id_04, 0, 0);
+        PL_5B5D00(((T5B5D00Player*)o->owner_0c)->id_9c)->Notify_11C(((T5B5D00Player*)o->owner_0c)->id_9c, ((T5B5D00Player*)o->owner_0c)->id_9c, msg, o->id_04, 0, 0);
         return;
     case 104:
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (player == world_41C->curr_player_94 && field_149c != 0) {
             PlaySound_4222C0(3, 0, 0);
             GetMessageText_028(0x67, 0x3e8, a3, (int)buf, 0x100);
@@ -1346,7 +1333,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         }
-        PL_5B5D00(o->owner_0c->id_9c)->Notify_11C(o->owner_0c->id_9c, o->owner_0c->id_9c, msg, o->id_04, 0, 0);
+        PL_5B5D00(((T5B5D00Player*)o->owner_0c)->id_9c)->Notify_11C(((T5B5D00Player*)o->owner_0c)->id_9c, ((T5B5D00Player*)o->owner_0c)->id_9c, msg, o->id_04, 0, 0);
         return;
     case 107:
         slot_017(0xbca, player);
@@ -1474,7 +1461,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             sub_5FCE14(buf, fmt, p->name_98);
             SCR_5B5D00->Sound_4DCB10(buf, 1);
         }
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (!o)
             break;
         if (PL_5B5D00(world_41C->curr_player_94)->state_a2 != 2 && SCR_5B5D00->map_1068)
@@ -1482,7 +1469,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (((C_vt62C9CC*)world_41C)->field_200)
             break;
         for (i = 1; i < world_41C->player_count_48; i++)
-            PL_5B5D00(i)->Notify_11C(o->owner_0c->id_9c, i, 0x6c, o->id_04, 0, 0);
+            PL_5B5D00(i)->Notify_11C(((T5B5D00Player*)o->owner_0c)->id_9c, i, 0x6c, o->id_04, 0, 0);
         return;
     case 109:
         if (field_149c == 0)
@@ -1520,7 +1507,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->FillScores_4E0110();
         if (PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
@@ -1545,7 +1532,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         SCR_5B5D00->FillScores_4E0110();
         if (PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
@@ -1596,12 +1583,12 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         {
             for (int pl = 1; pl < world_41C->player_count_48; pl++) {
                 T5B5D00List* l = PL_5B5D00(pl)->list_78;
-                T5B5D00Obj** items = l->items_4;
+                C_vt627094** items = l->items_4;
                 int n = l->count_8;
                 for (int k = 0; k < n; k++) {
-                    if (items[k]->master_08->id_10 == 0x68 && items[k]->f1f0 > 0)
+                    if (items[k]->master_08->id_10 == 0x68 && ((C_vt627428*)items[k])->field_1F0 > 0)
                         for (int j = 1; j < world_41C->player_count_48; j++)
-                            PL_5B5D00(j)->M_A4(0xc9, items[k]->x_38, items[k]->y_3c, items[k]->z_40, 0);
+                            PL_5B5D00(j)->M_A4(0xc9, items[k]->world_x_38, items[k]->world_y_3c, items[k]->world_z_40, 0);
                 }
             }
         }
@@ -1618,17 +1605,17 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             PL_5B5D00(i)->Notify_11C(p->id_9c, i, 0x73, 0, 0, 0);
         for (i = 1; i < world_41C->player_count_48; i++) {
             T5B5D00List* l = PL_5B5D00(i)->list_78;
-            T5B5D00Obj** items = l->items_4;
+            C_vt627094** items = l->items_4;
             int n = l->count_8;
             int k;
             for (k = 0; k < n; k++)
                 if (items[k]->master_08->id_10 == 0xc9)
-                    items[k]->Remove_74();
+                    items[k]->ZeroHp_74();
             l = PL_5B5D00(i)->list_7c;
             items = l->items_4;
             for (k = l->count_8 - 1; k >= 0; k--)
                 if (items[k]->master_08->id_10 == 0xc9)
-                    items[k]->Remove_74();
+                    items[k]->ZeroHp_74();
         }
         return;
     case 116:
@@ -1693,7 +1680,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (field_149c == 0 || player == world_41C->curr_player_94 || a3 != world_41C->curr_player_94)
             break;
         PlaySound_4222C0(0xe, 0, 0);
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (!o || PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
         m = (T5B5D00Map*)slot_012();
@@ -1705,7 +1692,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (field_149c == 0 || a3 != world_41C->curr_player_94)
             break;
         PlaySound_4222C0(0xd, 0, 0);
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a4);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a4);
         if (!o || PL_5B5D00(world_41C->curr_player_94)->state_a2 == 2)
             break;
         m = (T5B5D00Map*)slot_012();
@@ -1810,7 +1797,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         PlaySound_4222C0(0x2e, 0, 0);
         if (helpMode_B48)
             LOG_5B5D00->AddLine_422A80(0, GetStringStatic_020(0x2912c), -1, 1);
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a3);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a3);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;
@@ -1822,7 +1809,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             break;
         if (helpMode_B48)
             LOG_5B5D00->AddLine_422A80(0, GetStringStatic_020(0x290a4), -1, 1);
-        o = (T5B5D00Obj*)world_41C->GetObject_5EA420(a3);
+        o = (C_vt627094*)world_41C->GetObject_5EA420(a3);
         if (o && SCR_5B5D00->map_1068)
             SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         return;

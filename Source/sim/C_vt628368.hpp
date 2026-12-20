@@ -9,7 +9,7 @@
 
 #define T628368_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 
-class T628368Master { public: char pad_00[0x2c]; float range_2c; };
+#include "ui/C_vt621200.hpp"   // folded: T628368Master
 class T628368Vis { public: char M_416E20(int a1, int x, int y); };
 class C_vt627094;
 #include "engine-late/C_vt62D238.hpp"   // folded: T628368World

@@ -5,13 +5,13 @@
 #include "Function.hpp"
 
 class Unit62A1AC;   // sim/C_vt62A1AC.cpp
-struct Obj62A1AC;   // sim/C_vt62A1AC.cpp
+class C_vt627094;   // sim/C_vt62A1AC.cpp
 struct S62A1ACNotify { char pad_00[8]; int type_8; };
-struct S62A1ACType { char pad_00[0x10]; short id_10; char pad_12[0x2a - 0x12]; short s2a; };
+#include "ui/C_vt621200.hpp"   // folded: S62A1ACType
 struct S62A1ACObj {
     char pad_00[4];
     int id_4;                     // +0x04
-    S62A1ACType* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     char pad_0c[0x38 - 0xc];
     float x_38, y_3c;             // +0x38
     char pad_40[0x48 - 0x40];
@@ -69,7 +69,7 @@ public:
     void* events_19C;               // +0x19C (C_vt61D890 S413Ent*); sizeof 0x1A0: new(0x1A0) before the ctor in the 0x535EE0 unit-AI factory
 
     int Order_586000(int id, int a2);
-    int Handles_586300(Obj62A1AC* o);
+    int Handles_586300(C_vt627094* o);
     int Repair_586330(int a, float* r);   // slot 57 (+0xE4)
     int Update_5869D0();
     int Order_418930();

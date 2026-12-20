@@ -5,7 +5,8 @@
 #include "ui/C_cluster_494560.hpp"
 
 #ifndef MATCHED_NATIVE
-struct T62A7F0Type { char pad_00[0x16]; short class_16; };   // +0x16 unit class
+#include "ui/C_vt621200.hpp"   // folded: T62A7F0Type
+// +0x16 unit class
 class T62A7F0Unit {               // the +0x04 unit
 public:
 #define V62A7F0(n) virtual void V_##n();
@@ -19,7 +20,7 @@ public:
 #undef V62A7F0
     virtual int Busy_D8();        // +0xD8
     int f04;                      // +0x04
-    T62A7F0Type* type_08;         // +0x08
+    C_vt621200* type_08;         // +0x08
 };
 
 
@@ -162,7 +163,7 @@ int C_vt62A7F0::Accepts_589290(int a)
 MATCH_FUNC(0x5892D0)
 int C_vt62A7F0::Act_5892D0(int a)
 {
-    if (!((T62A7F0Unit*)unit_04)->Busy_D8() && ((T62A7F0Unit*)unit_04)->type_08->class_16 != 0x36)
+    if (!((T62A7F0Unit*)unit_04)->Busy_D8() && ((T62A7F0Unit*)unit_04)->type_08->cls_16 != 0x36)
         return Flee_416610(a, -1);
     return 0;
 }

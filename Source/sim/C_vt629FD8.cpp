@@ -44,14 +44,14 @@ C_vt629FD8_584870::C_vt629FD8_584870(int a, int b) : C_cluster_411D20(a, b)
 
 // 0x5849E0 / 0x584A60 — slots 19 / 20: does this expert handle the object's
 // unit class / the given unit class?
-struct T5849E0Type { char pad_00[0x16]; short f16; };
-struct T5849E0Obj { char pad_00[8]; T5849E0Type* type_8; };
+#include "ui/C_vt621200.hpp"   // folded: T584B90Type, T5849E0Type
+struct T5849E0Obj { char pad_00[8]; C_vt621200* type_8; };
 MATCH_FUNC(0x5849E0)
 int C_vt629FD8::Handles_5849E0(T5849E0Obj* o)
 {
     if (!o)
         return 0;
-    switch (o->type_8->f16) {
+    switch (o->type_8->cls_16) {
     case 0: case 4: case 6: case 9: case 0xc: case 0x17: case 0x18: case 0x19: case 0x1a:
     case 0x1c: case 0x23: case 0x24: case 0x2c: case 0x2d: case 0x2e: case 0x2f: case 0x32:
     case 0x38: case 0x39:
@@ -123,7 +123,6 @@ int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-struct T584B90Type { char pad_00[0x2c]; float f2c; };
 MATCH_FUNC(0x584B90)
 int C_vt629FD8::Update_584B90(int a1)
 {
@@ -134,15 +133,15 @@ int C_vt629FD8::Update_584B90(int a1)
     int id = V_3C(4, 2, 2, -1, -1, 0);
     switch (g_6645c4->Get9BE_4219E0()) {
     case 4:
-        range = ((T584B90Type*)unit_04->master_08)->f2c * 0.33333334f;
+        range = unit_04->master_08->line_of_sight_2c * 0.33333334f;
         break;
     case 3:
-        range = ((T584B90Type*)unit_04->master_08)->f2c * 0.5f;
+        range = unit_04->master_08->line_of_sight_2c * 0.5f;
         break;
     }
     if (id < 0) {
         id = V_3C(-1, 2, 2, -1, -1, 0);
-        range = ((T584B90Type*)unit_04->master_08)->f2c * 0.33333334f;
+        range = unit_04->master_08->line_of_sight_2c * 0.33333334f;
     }
     void* obj = Lookup_419790(id);
     if (id != -1 && obj) {

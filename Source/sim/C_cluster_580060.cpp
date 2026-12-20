@@ -872,7 +872,7 @@ void C_vt629C5C::FreeNodes_582100()
 // 0x582160 — tracked record i is idle (+0x04 0/-1), its unit's action target
 // is not a dead (state 2) class-0x30 object, the unit is not in list +0xCC8,
 // and it is within 10 tiles of target.
-struct T582160Type { char pad_00[0x10]; short class_10; };
+#include "ui/C_vt621200.hpp"   // folded: T582160Type, T582250Type
 MATCH_FUNC(0x582160)
 int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
 {
@@ -887,7 +887,7 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
         return 0;
     C_vt62D238* w = g_6645c4->world_41C;
     C_vt61CE24* o = w->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
-    if (o && ((T582160Type*)o->master_08)->class_10 == 0x30 && o->state_48 == 2)
+    if (o && o->master_08->id_10 == 0x30 && o->state_48 == 2)
         return 0;
     int id = u->id_04;
     if (list_cc8.Contains(id))
@@ -903,7 +903,6 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
 // retargets ungrouped candidates (+0x118); phase 3 the +0xF8 units when
 // nothing was retargeted. +0x1084 phase, +0x1088 resume index.
 struct T582250Pt { float x; float z; float y; };
-struct T582250Type { char pad_00[0x10]; short class_10; };
 
 static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
 {
@@ -948,7 +947,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                                 if (t) {
                                     if (!player_f4->sites_1658.M_5605B0(t))
                                         goto next;
-                                    cur = Cost_582960(((T582250Type*)t->master_08)->class_10);
+                                    cur = Cost_582960(t->master_08->id_10);
                                 }
                             }
                             C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(g->NthUnit_570AA0(0));
@@ -960,13 +959,13 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                             C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
                             if (!t)
                                 goto next;
-                            int c = Cost_582960(((T582250Type*)t->master_08)->class_10);
+                            int c = Cost_582960(t->master_08->id_10);
                             if (c < cur || c <= Cost_582960(0x46))
                                 goto next;
                             if (!((C_vt627094*)u)->Path_48D820(tid, ((C_vt627094*)u)->F_474800(), 0, -1, -1, 0))
                                 goto next;
                             g->f_fc = tid;
-                            g->f100 = ((T582250Type*)t->master_08)->class_10;
+                            g->f100 = t->master_08->id_10;
                             SetTarget_582250(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                             g->sub_f8 = 2;
                             g->Task_570BF0(this, player_f4, 2, 0);
@@ -1137,7 +1136,7 @@ void C_vt629C5C::Dropsite_582B90(C_vt61CE24* o)
 {
 #ifndef MATCHED_NATIVE
     if (o) {
-        switch (((T582160Type*)o->master_08)->class_10) {
+        switch (o->master_08->id_10) {
         case 0x6d:
             Reassign_582C10(2);
             Reassign_582C10(3);
@@ -1532,8 +1531,8 @@ void C_vt629C5C::Scatter_583DD0(int id)
     C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
-    T629C5CList* list = ((T582160Type*)o->master_08)->class_10 == 0x2d ? &list_148 : &list_118;
-    float d = ((T582160Type*)o->master_08)->class_10 == 0x2d ? g_629d88 : g_629d84;
+    T629C5CList* list = o->master_08->id_10 == 0x2d ? &list_148 : &list_118;
+    float d = o->master_08->id_10 == 0x2d ? g_629d88 : g_629d84;
     Scatter_583C40(o, list, g_629d80, d);
 }
 

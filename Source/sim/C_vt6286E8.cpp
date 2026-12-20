@@ -19,11 +19,11 @@ class T541250Unit {
 public:
     T541250Sound* Get_52BDA0();
 };
-class T541250Master { public: char pad_00[0x10]; short id_10; };
+#include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
 class T541250Target {
 public:
     char pad_00[8];
-    T541250Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     char pad_0c[0x38 - 0x0c];
     float x_38, y_3c, z_40;       // +0x38
 };
@@ -299,7 +299,7 @@ void C_vt6286E8::Activate_541440(char a)
 class C_vt627094;
 class T5415A0Sites { public: C_vt627094* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T5415A0Player { public: char pad_00[0x78]; T5415A0Sites* sites_78; };
-class T5415A0Master { public: char pad_00[0x10]; short id_10; };
+#include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
 #include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
 class T5415A0Move {
 public:
@@ -409,7 +409,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             SetState_4015F0(2);
             return;
         }
-        if (target_10 && ((C_vt627094*)((C_vt61CE24*)target_10))->attribute_amount_held_44 <= 0.0f && !u->M_407BC0(((T5415A0Master*)((C_vt627094*)((C_vt61CE24*)target_10))->master_08)->id_10))
+        if (target_10 && ((C_vt627094*)((C_vt61CE24*)target_10))->attribute_amount_held_44 <= 0.0f && !u->M_407BC0(((C_vt621200*)((C_vt627094*)((C_vt61CE24*)target_10))->master_08)->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
         break;

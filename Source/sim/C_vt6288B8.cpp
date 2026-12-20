@@ -5,11 +5,11 @@
 // 0x543310 — ctor (unit, type, target): base action 0x409600(unit, 1),
 // vptr 0x6288B8, code 0x6E; aims at a live target's position.
 #ifndef MATCHED_NATIVE
-class T543310Master { public: char pad_00[0x16]; short w16; };
+#include "ui/C_vt621200.hpp"   // folded: T543310Master
 class T543310Target {
 public:
     char pad_00[8];
-    T543310Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     char pad_0c[0x38 - 0x0c];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[4];
@@ -107,7 +107,7 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
         x_20 = target->x_38;
         y_24 = target->y_3c;
         z_28 = target->z_40;
-        f40 = target->master_08->w16;
+        f40 = target->master_08->cls_16;
     }
 }
 #endif
@@ -302,7 +302,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             }
             C_vt61CE24* o;
             if (f48 != -1)
-                o = (C_vt61CE24*)((T6288B8Player*)actor_08->owner_0c)->world_8c->GetObject_5EA420(f48);
+                o = ((T6288B8Player*)actor_08->owner_0c)->world_8c->GetObject_5EA420(f48);
             else
                 o = ((T6288B8Player*)t->owner_0c)->arr_78->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
             if (!o) {

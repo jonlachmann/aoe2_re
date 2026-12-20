@@ -35,14 +35,11 @@ struct C_cluster_483790_Tile {               // 0x1C bytes (map tile)
     unsigned char pad_18[4];
 };
 
-struct C_cluster_483790_Master {
-    char pad_00[0x16];
-    short type;                              // +0x16
-};
+#include "ui/C_vt621200.hpp"   // folded: C_cluster_483790_Master
 
 struct C_cluster_483790_Obj {
     char pad_00[8];
-    C_cluster_483790_Master* master;         // +0x08
+    C_vt621200* master;         // +0x08
 };
 
 #include "ui/C_vt6213C0.hpp"   // folded: C_cluster_483790_Map

@@ -5047,7 +5047,7 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
         if (g_771f08[i].id >= 0) {
             obj = this->table_108->objs[g_771f08[i].id];
             if (obj != 0 && obj->f8->type_04 == 0x50 && obj->f1c4 != 0)
-                g_771f08[i].id = obj->f1c4->f4;
+                g_771f08[i].id = obj->f1c4->id_04;
         }
     }
 

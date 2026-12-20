@@ -699,7 +699,7 @@ int C_vt628368::Update_540580()
 {
     if (state_0c != 6 && state_0c != 7 && !target_10) {
         C_vt627094* o = ((T628368Owner*)actor_08->owner_0c)->world_8c->GetObject_5EA420(target_id_5c);
-        if (o && actor_08->Dist_52B460(o) < ((T628368Master*)actor_08->master_08)->range_2c) {
+        if (o && actor_08->Dist_52B460(o) < actor_08->master_08->line_of_sight_2c) {
             Work_34(o, o->world_x_38, o->world_y_3c, o->world_z_40);
             return 1;
         }
@@ -723,7 +723,7 @@ int C_vt628368::Update_540580()
         float dx = seen_x_54 - target_10->world_x_38;
         float dy = seen_y_58 - target_10->world_y_3c;
         d = (float)sqrt(dy * dy + dx * dx);
-        if (d > ((T628368Master*)actor_08->master_08)->range_2c) {
+        if (d > actor_08->master_08->line_of_sight_2c) {
             targetX_20 = seen_x_54;
             targetY_24 = seen_y_58;
             target_id_5c = target_10->id_04;
@@ -732,7 +732,7 @@ int C_vt628368::Update_540580()
             return 3;
         }
     }
-    if (d > ((T628368Master*)actor_08->master_08)->range_2c) {
+    if (d > actor_08->master_08->line_of_sight_2c) {
         SetState_4015F0(4);
         return 4;
     }

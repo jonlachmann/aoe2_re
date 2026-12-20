@@ -208,10 +208,7 @@ int C_cluster_469D80::Grow_46A100(int n)
 // shared 0x66CDA0 types / 0x66CE68 counts tables, then copy them in.
 extern int g_66CDA0[50];
 extern int g_66CE68[50];
-struct T46A190Proto {
-    char pad_00[0x10];
-    short type_10;
-};
+#include "ui/C_vt621200.hpp"   // folded: T46A190Proto
 #pragma intrinsic(memset, memcpy)
 MATCH_FUNC(0x46A190)
 void C_cluster_469D80::CountTypes_46A190()
@@ -223,11 +220,11 @@ void C_cluster_469D80::CountTypes_46A190()
         if (u) {
             int j;
             for (j = 0; j < n; j++) {
-                if (g_66CDA0[j] == ((T46A190Proto*)u->master_08)->type_10)
+                if (g_66CDA0[j] == u->master_08->id_10)
                     break;
             }
             if (j >= n) {
-                g_66CDA0[n] = ((T46A190Proto*)u->master_08)->type_10;
+                g_66CDA0[n] = u->master_08->id_10;
                 g_66CE68[n] = 1;
                 n++;
                 if (n > 50)

@@ -60,14 +60,14 @@ void C_vt628D40::Save_547900(int a1)
 // 0x547930 — vtable +0x1C: put the unit on task 9 (unless 9 or 3), then
 // code 8 (with a +0x14 object) / 2 when a, else 3.
 #include "sim/TActionView.hpp"
-struct U547930 { char pad_00[0x44]; int f44; char pad_48[0x4c - 0x48]; short task_4c; };
+#include "sim/C_vt627094.hpp"   // folded: U547930
 MATCH_FUNC(0x547930)
 void C_vt628D40::Activate_547930(char a)
 {
-    short t = ((U547930*)actor_08)->task_4c;
+    short t = ((C_vt627094*)actor_08)->attribute_type_held_4c;
     if (t != 9 && t != 3) {
-        ((U547930*)actor_08)->task_4c = 9;
-        ((U547930*)actor_08)->f44 = 0;
+        ((C_vt627094*)actor_08)->attribute_type_held_4c = 9;
+        ((C_vt627094*)actor_08)->attribute_amount_bits_44 = 0;
     }
     if (a) {
         if (((int)this->target2_14))
@@ -105,14 +105,7 @@ public:
     void M_5A5490(C_vt61CE24* u, int id);
     void Apply_5A56C0(int id, C_vt61CE24* u);
 };
-class T547980Master {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x108 - 0x12];
-    short drop_108;               // +0x108
-    short f10a;                   // +0x10A
-};
+#include "ui/C_vt621200.hpp"   // folded: T547980Master
 #include "sim/C_vt627094.hpp"   // folded: T547980Obj
 class T547980Move {
 public:
@@ -199,11 +192,11 @@ void C_vt628D40::SetState_547980(unsigned char s)
         SetState_4015F0(8);
         return;
     case 8: {
-        if (!target2_14 || ((T547980Master*)target2_14->master_08)->id_10 != ((T547980Master*)((C_vt627094*)actor_08)->master_08)->drop_108) {
+        if (!target2_14 || target2_14->master_08->id_10 != ((C_vt620C7C*)((C_vt627094*)actor_08)->master_08)->drop_site_108) {
             C_vt627094* u = (C_vt627094*)actor_08;
-            short d = ((T547980Master*)u->master_08)->drop_108;
+            short d = ((C_vt620C7C*)u->master_08)->drop_site_108;
             if (d != -1)
-                SetTarget2_409B50((C_vt61CE24*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((T547980Master*)u->master_08)->f10a, u->world_x_38, u->world_y_3c, 1, 2, u));
+                SetTarget2_409B50((C_vt61CE24*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((C_vt620C7C*)u->master_08)->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u));
             else
                 SetTarget2_409B50(0);
         }
@@ -236,7 +229,7 @@ MATCH_FUNC(0x547EF0)
 int C_vt628D40::Value_547EF0()
 {
     S589AF0* t = task_30;
-    if (t->resIn_14 != -1 && ((T628D40Unit*)actor_08)->kind_4c == t->resIn_14 && (int)((T628D40Unit*)actor_08)->amount_44 > 0 && ((int)t->carryGfx_40))
+    if (t->resIn_14 != -1 && ((C_vt627094*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)((C_vt627094*)actor_08)->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
     return ((int)t->moveGfx_34);
 }
@@ -245,9 +238,9 @@ MATCH_FUNC(0x547F20)
 int C_vt628D40::Value_547F20()
 {
     S589AF0* t = task_30;
-    if (t->resIn_14 != -1 && t->resIn_14 == ((T628D40Unit*)actor_08)->kind_4c && (int)((T628D40Unit*)actor_08)->amount_44 > 0 && ((int)t->carryGfx_40))
+    if (t->resIn_14 != -1 && t->resIn_14 == ((C_vt627094*)actor_08)->attribute_type_held_4c && (int)((C_vt627094*)actor_08)->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
-    return ((int)(C_cluster_525610*)((T628D40Unit*)actor_08)->master_08->standing_graphic_18);
+    return ((int)(C_cluster_525610*)((C_vt627094*)actor_08)->master_08->standing_graphic_18);
 }
 
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's

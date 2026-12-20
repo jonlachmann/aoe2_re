@@ -97,7 +97,7 @@ public:
     float hp_44;                  // +0x44
 };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-struct Obj62A1AC { char pad_00[4]; int id_4; };
+#include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
 
 // 0x586000 — slot 22: order object id. Already tracked (slot +0xC0): slot
 // +0x68; else, idle and the player active: slot +0x90 with the unit's range.
@@ -199,10 +199,10 @@ int C_vt62A1AC::Accepts_586090(int id, int force)
 // 0x586300 — slot 19: whether the player's +0x9C flag is set and the object
 // passes slot +0xC0.
 MATCH_FUNC(0x586300)
-int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
+int C_vt62A1AC::Handles_586300(C_vt627094* o)
 {
     if (unit_04->info_c->player_id && o)
-        return V_C0(o->id_4, 0);
+        return V_C0(o->id_04, 0);
     return 0;
 }
 
@@ -215,11 +215,11 @@ int C_vt62A1AC::Handles_586300(Obj62A1AC* o)
 extern int g_772250[5];
 #include "sim/T586330Row.hpp"
 extern T586330Row* g_772264[5];
-struct T586330Type { char pad_00[0x16]; short class_16; char pad_18[0x2a - 0x18]; short s2a; };
+#include "ui/C_vt621200.hpp"   // folded: T586330Type
 struct T586330Obj {
     char pad_00[4];
     int id_4;                     // +0x04
-    T586330Type* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     char pad_0c[0x30 - 0xc];
     float hp_30;                  // +0x30
     char pad_34[0x48 - 0x34];
@@ -246,17 +246,17 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
         bands = 4;
     for (int lvl = 1; lvl <= bands; lvl++) {
         for (int i = 0; i < g_772250[lvl - 1]; i++) {
-            if (g_772264[lvl - 1][i].id == ((Obj62A1AC*)unit_04)->id_4)
+            if (g_772264[lvl - 1][i].id == ((C_vt627094*)unit_04)->id_04)
                 continue;
             T586330Obj* o = (T586330Obj*)Lookup_419790(g_772264[lvl - 1][i].id);
             if (!o)
                 continue;
-            switch (o->type_8->class_16) {
+            switch (o->type_8->cls_16) {
             case 2: case 3: case 13: case 20: case 21: case 22: case 27: case 39:
             case 49: case 51: case 52: case 53: case 54: case 55:
                 continue;
             }
-            if ((float)o->type_8->s2a <= o->hp_30)
+            if ((float)o->type_8->hit_points_2a <= o->hp_30)
                 continue;
             if (o->state_48 >= 3)
                 continue;
@@ -269,7 +269,7 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
                 continue;
             if (!unit_04->CanReach_1bc(g_772264[lvl - 1][i].id, 0, 0, -1, -1, 0))
                 continue;
-            float v = (float)o->type_8->s2a - o->hp_30 / (float)g_772264[lvl - 1][i].n;
+            float v = (float)o->type_8->hit_points_2a - o->hp_30 / (float)g_772264[lvl - 1][i].n;
             if (best == -1 || v < bestv) {
                 bestv = v;
                 best = o->id_4;
@@ -305,7 +305,7 @@ int C_vt62A1AC::Best_586570(float* out)
         float n = (float)((unsigned char*)&g_772270[i * 2])[4];
         if (n < 1.0f)
             n = 1.0f;
-        float hp = (float)o->type_8->s2a;
+        float hp = (float)o->type_8->hit_points_2a;
         float v = hp / n;
         if (o->type_8->id_10 == 0x1c0 || o->type_8->id_10 == 0x222)
             v = hp / (n + 4.0f);
@@ -383,17 +383,7 @@ done2:
 // range (slot +0x98). 6 when an order was given, 5 otherwise.
 extern "C" int __cdecl rand_5FCA45();
 // local view (Unit62A1AC's +0x128 now also takes no argument; kept as is).
-class T586820Unit {
-public:
-#define S586820(n) virtual void s##n();
-#define S586820x8(n) S586820(n##0) S586820(n##1) S586820(n##2) S586820(n##3) S586820(n##4) \
-    S586820(n##5) S586820(n##6) S586820(n##7)
-    S586820x8(a) S586820x8(b) S586820x8(c) S586820x8(d) S586820x8(e) S586820x8(f) S586820x8(g)
-    S586820x8(h) S586820x8(i) S586820(j0) S586820(j1)
-#undef S586820x8
-#undef S586820
-    virtual float Range_128();   // +0x128
-};
+#include "sim/C_vt627094.hpp"   // folded: Obj62A1AC, T586820Unit
 // W5: logic checked against the asm (complete, correct). Remaining: after
 // `Base_418880(1) == 6` the original returns eax through its own epilogue (no
 // mov eax,6); VC6 here jumps to the final `return 6` block. Tried `k = Base;
@@ -442,7 +432,7 @@ int C_vt62A1AC::Update_586820(int a)
     dx = o->x_38 - unit_04->x_38;
     dy = o->y_3c - unit_04->y_3c;
     d = (float)sqrt(dy * dy + (dx * dx));
-    m = ((T586820Unit*)unit_04)->Range_128() - d;
+    m = ((C_vt627094*)unit_04)->F_474800() - d;
     if (!(m > 0.0f)) {
     fail:
         return 5;

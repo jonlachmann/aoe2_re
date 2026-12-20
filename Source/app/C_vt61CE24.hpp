@@ -123,11 +123,7 @@ public:
     int field_4;
 };
 
-class S52AE20B {
-public:
-    char pad_00[0x30];
-    unsigned char field_30;
-};
+#include "ui/C_vt621200.hpp"   // folded: S52AE20B, T48F860Proto
 
 class C_vt61CE24;
 
@@ -329,10 +325,6 @@ public:
 struct T48F860Owner {
     char pad_00[0x8c];
     C_vt62D238* world_8c;       // +0x8C
-};
-struct T48F860Proto {             // [this+0x08]
-    char pad_00[0xc4];
-    float range_c4;               // +0xC4
 };
 struct T48F860Sub {               // [this+0x10]
     char pad_00[0x64];

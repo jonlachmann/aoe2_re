@@ -237,8 +237,8 @@ C_vt61CE24* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v,
         C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (!o || !o->AI_52BDA0()) continue;
         if (id != -1 && o->id_04 != id) continue;
-        if (t10 != -1 && ((C_vt61D5A8_Type*)o->master_08)->f10 != t10) continue;
-        if (t16 != -1 && ((C_vt61D5A8_Type*)o->master_08)->f16 != t16) continue;
+        if (t10 != -1 && o->master_08->id_10 != t10) continue;
+        if (t16 != -1 && o->master_08->cls_16 != t16) continue;
         if (player != -1 && ((C_vt61D5A8_Player*)o->AI_52BDA0())->Id_5BF820() != player) continue;
         // The block-scoped copy of v loads it before the inlined At(); a
         // direct `V50(ids.At(i), v)` swaps the SIB base/index of the load.
@@ -263,12 +263,12 @@ C_vt61CE24* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
         if (!o || !o->AI_52BDA0() || !o->object_state_48) continue;
         if (o->type_4e == 0x50 && ((C_vt627428*)o)->field_1c4) o = ((C_vt627428*)o)->field_1c4;
         if (!all && o->Get_52BC80()) continue;
-        if (((C_vt61D5A8_Type*)o->master_08)->f16 != t16) continue;
-        if (!((float)((C_vt61D5A8_Type*)o->master_08)->hp_2a > o->hp_30)) continue;
+        if (o->master_08->cls_16 != t16) continue;
+        if (!((float)o->master_08->hit_points_2a > o->hp_30)) continue;
         if (o->M_407B40() != 1) continue;
-        if (t10 != -1 && t10 != ((C_vt61D5A8_Type*)o->master_08)->f10) continue;
+        if (t10 != -1 && t10 != o->master_08->id_10) continue;
         if (o->field_68) continue;
-        int hp = ((C_vt61D5A8_Type*)o->master_08)->hp_2a;
+        int hp = o->master_08->hit_points_2a;
         int score = (int)(hp - o->hp_30) * 100 / hp;
         if (score > bestScore) { best = o; bestScore = score; }
     }

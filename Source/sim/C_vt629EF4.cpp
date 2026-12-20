@@ -38,8 +38,8 @@ C_vt629EF4_584580::C_vt629EF4_584580(C_vt61CE24* unit, int b) : C_cluster_411D20
 }
 
 struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct T629EF4Type { char pad_00[0x16]; short class_16; };
-struct T629EF4Obj { char pad_00[8]; T629EF4Type* type_08; };
+#include "ui/C_vt621200.hpp"   // folded: T629EF4Type
+struct T629EF4Obj { char pad_00[8]; C_vt621200* type_08; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
 struct T629EF4Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 extern "C" int __cdecl rand_5FCA45();
@@ -63,7 +63,7 @@ int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
         int id = V_38(0);
         T629EF4Obj* obj = ((T629EF4Obj*)((T629EF4Owner*)unit_04->owner_int_0c)->world_8c->GetObject_5EA420(id));
         if (!obj) return 3;
-        short c = obj->type_08->class_16;
+        short c = obj->type_08->cls_16;
         if (c == 3 || c == 0x34 || c == 0xd || c == 0x36) return 3;
         if (field_30 != 0x258) {
             V_58(id, 1);
@@ -180,7 +180,7 @@ C_vt62A544_5876D0::C_vt62A544_5876D0(T62A544Unit* unit, int b) : C_cluster_411D2
 }
 
 struct S62A544Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
-struct T62A544Obj { char pad_00[8]; C_vt62B198* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
+#include "sim/C_vt627094.hpp"   // folded: T62A544Obj
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
 class T62A544Owner {
 public:
@@ -388,10 +388,10 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
     case 0x20f: {
         if (!unit_04->owner_0c->F_48F970())
             break;
-        T62A544Obj* obj = ((T62A544Obj*)unit_04->owner_0c->world_8c->GetObject_5EA420(n->caller_0));
+        C_vt627094* obj = ((C_vt627094*)unit_04->owner_0c->world_8c->GetObject_5EA420(n->caller_0));
         if (!obj)
             break;
-        short c = obj->type_08->cls_16;
+        short c = ((C_vt62B198*)obj->master_08)->cls_16;
         if (c != 0xd && c != 0x36)
             break;
         if (field_30 == -1)
@@ -471,11 +471,11 @@ int C_vt62A544::Update_588090(int a1)
                             || unit_04->owner_0c->f1028) && field_28 != 0x2bd) {
                     int tgt = V_3C(-1, 3, -1, -1, -1, 0);
                     if (tgt != -1) {
-                        T62A544Obj* obj = ((T62A544Obj*)unit_04->owner_0c->world_8c->GetObject_5EA420(tgt));
+                        C_vt627094* obj = ((C_vt627094*)unit_04->owner_0c->world_8c->GetObject_5EA420(tgt));
                         if (obj) {
                             float r = (float)unit_04->Get_118() * 3.0f;
-                            float dx = obj->x_38 - unit_04->x_38;
-                            float dy = obj->y_3c - unit_04->y_3c;
+                            float dx = obj->world_x_38 - unit_04->x_38;
+                            float dy = obj->world_y_3c - unit_04->y_3c;
                             float len = (float)sqrt(dy * dy + dx * dx);
                             float sx = -(dx / len * r);   // a named step keeps fchs; fadd
                             float sy = -(dy / len * r);

@@ -27,11 +27,11 @@ public:
     int r2288, r228c;             // +0x2288
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T542410World
-class T542410Master { public: char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
+#include "ui/C_vt621200.hpp"   // folded: T542410Master
 class T542410Unit {
 public:
     char pad_00[8];
-    T542410Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     char pad_0c[0x44 - 0x0c];
     float carry_44;               // +0x44
     char pad_48[0x4c - 0x48];
@@ -42,7 +42,7 @@ MATCH_FUNC(0x542410)
 int C_cluster_542410::Rate_542410()
 {
     T542410Unit* u = unit_08;
-    if (u->carry_44 > 0.0f && u->master_08->class_16 == 4) {
+    if (u->carry_44 > 0.0f && u->master_08->cls_16 == 4) {
         short id = u->master_08->id_10;
         if (id != 0x53 && id != 0x7b && id != 0x7c && id != 0x7a && id != 0x103 && id != 0x78
             && id != 0x38 && id != 0x243 && id != 0x250 && id != 0x76 && id != 0x9c) {

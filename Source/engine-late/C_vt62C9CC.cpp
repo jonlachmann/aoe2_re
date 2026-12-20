@@ -1099,8 +1099,8 @@ extern S422D50* g_664524;
 extern char g_662be0[];
 class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
-struct T5CA7E0Proto { char pad_00[0x10]; short id_10; };
-struct T5CA7E0Item { char pad_00[8]; T5CA7E0Proto* proto_8; };
+#include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
+struct T5CA7E0Item { char pad_00[8]; C_vt621200* proto_8; };
 class T5CA7E0List {
 public:
     char pad_00[4];
@@ -1980,7 +1980,7 @@ int C_vt62C9CC::SimQuery_5CD1A0(int a1)
 
 // 0x5CD1C0 — cheat codes for a player (sim command 0x58BA90 path), code 100..124:
 // kill units, spawn a unit at the town centre, resources, reveal map, etc.
-class T5CD1C0Proto { public: char pad_00[0x16]; short type_16; };
+#include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
 #include "sim/C_vt627428.hpp"   // folded: T5CD1C0Unit
 struct T5CD1C0List {
     char pad_00[4];
@@ -2018,7 +2018,7 @@ static inline void KillAll_5CD1C0(T5CD1C0List* l)
     for (int k = 0; k < n; k++) {
         C_vt627428* u = items[k];
         if (u->object_state_48 < 3) {
-            short t = ((T5CD1C0Proto*)u->master_08)->type_16;
+            short t = u->master_08->cls_16;
             if (t != 1 && t != 0x2a)
                 u->ZeroHp_74();
         }

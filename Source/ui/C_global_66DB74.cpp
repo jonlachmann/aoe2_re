@@ -17,10 +17,10 @@ public:
     void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
                      S48BHit** hits, int max, int p9, int p10, int p11);
 };
-struct S48BType { char pad[0x34]; float f34; char pad38[0x6e - 0x38]; short s6e; };
+#include "ui/C_vt621200.hpp"   // folded: S48BType
 struct S48BTab { char pad[0x60]; void** tab; };
 struct S48BOwn { char pad[0x8c]; S48BTab* f8c; };
-struct S48BObj { int pad0; int f4; S48BType* type; S48BOwn* owner; };
+struct S48BObj { int pad0; int f4; C_vt621200* type; S48BOwn* owner; };
 #include "ui/C_vt6213C0.hpp"   // folded: S48BMap
 #include "engine-late/C_vt62D238.hpp"   // folded: S48BWorld
 extern C_global_66DB74* g_66db74;
@@ -74,7 +74,7 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         g_66e1e4 = obj->f4;
         g_66db74->Set_49C270(1, &g_66e1e4, 1);
     }
-    g_66db74->Set_49C2F0(1, scale * obj->type->f34);
+    g_66db74->Set_49C2F0(1, scale * obj->type->radius_x_34);
     C_vt6213C0* map = g_6645c4->world_41C->map_34;
     float x0, y0, x1, y1;
     if (p0[0] < 0.0f)
@@ -101,7 +101,7 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         y1 = map->height - g_61c59c;
     else
         y1 = p1[2];
-    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->s6e]);
+    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
     if (draw == 1)
         g_66db74->Line_49BF00(x0, y0, x1, y1, color);
     g_66db74->Scan_49CF60(x0, y0, x1, y1, 0x10, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
@@ -168,8 +168,8 @@ void Smooth_48BD90(S48BObj* obj, S48BPath* path)
         return;
     g_66dfdc = obj->f4;
     g_66db74->Set_49C270(1, &g_66dfdc, 1);
-    g_66db74->Set_49C2F0(1, obj->type->f34);
-    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->s6e]);
+    g_66db74->Set_49C2F0(1, obj->type->radius_x_34);
+    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
     int i = 1;
     while (i + 1 < path->count_0c) {
         g_66db74->Line_49BF00(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,

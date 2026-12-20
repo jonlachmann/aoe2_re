@@ -372,21 +372,7 @@ public:
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
-struct T54B9D0Unit {
-public:
-    V8(a, 0) V8(a, 1) V8(a, 2) V8(a, 3) V8(a, 4) V8(a, 5) V8(a, 6) V8(a, 7) V8(a, 8) V8(a, 9) V8(a, 10)
-    virtual void a11_0(); virtual void a11_1(); virtual void a11_2(); virtual void a11_3();
-    virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
-    V8(b, 0) V8(b, 1) V8(b, 2) V8(b, 3) V8(b, 4) V8(b, 5) V8(b, 6) V8(b, 7) V8(b, 8)
-    virtual void b9_0(); virtual void b9_1(); virtual void b9_2();
-    V8(c, 0) V8(c, 1) virtual void c2_0(); virtual void c2_1(); virtual void c2_2(); virtual void c2_3();
-    virtual char CanWork_2F0(T54B9D0Unit* t, float a2, float a3);   // +0x2F0
-    int id_04;                    // +0x04
-    char pad_08[4];
-    C_vt622368* owner_0c;      // +0x0C
-    char pad_10[0x48 - 0x10];
-    unsigned char state_48;       // +0x48
-};
+#include "sim/C_vt627094.hpp"   // folded: T54B9D0Unit
 #undef V8
 class C_vt6291AC_54B9D0 {
 public:
@@ -396,16 +382,16 @@ public:
     virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
     virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20();
-    virtual void SetTarget_54(T54B9D0Unit* t);                // +0x54
-    virtual void SetTarget2_58(T54B9D0Unit* t);               // +0x58
+    virtual void SetTarget_54(C_vt627094* t);                // +0x54
+    virtual void SetTarget2_58(C_vt627094* t);               // +0x58
     virtual void SetState_5C(unsigned char s);                // +0x5C
     short code_04;
     short pad_06;
-    T54B9D0Unit* unit_08;         // +0x08
+    C_vt627094* unit_08;         // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    T54B9D0Unit* target_10;       // +0x10
-    T54B9D0Unit* target2_14;      // +0x14
+    C_vt627094* target_10;       // +0x10
+    C_vt627094* target2_14;      // +0x14
     int target_id_18;             // +0x18
     int target2_id_1c;            // +0x1C
     char pad_20[0x2c - 0x20];
@@ -420,26 +406,26 @@ WIP_FUNC(0x54B9D0)
 unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
 {
     if (target_id_18 != -1) {
-        T54B9D0Unit* o = ((T54B9D0Unit*)unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18));
+        C_vt627094* o = ((C_vt627094*)unit_08->owner_0c->world_8c->GetObject_5EA420(target_id_18));
         if (!o)
             SetTarget_54(o);
     }
     if (target2_id_1c != -1) {
-        T54B9D0Unit* o = ((T54B9D0Unit*)unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c));
+        C_vt627094* o = ((C_vt627094*)unit_08->owner_0c->world_8c->GetObject_5EA420(target2_id_1c));
         if (!o)
             SetTarget2_58(o);
     }
-    if (target_10 && target_10->state_48 >= 7)
+    if (target_10 && target_10->object_state_48 >= 7)
         SetTarget_54(0);
-    if (target2_14 && target2_14->state_48 >= 7)
+    if (target2_14 && target2_14->object_state_48 >= 7)
         SetTarget2_58(0);
-    T54B9D0Unit* t = target_10;
+    C_vt627094* t = target_10;
     if (t && unit_08->owner_0c->player_id == t->owner_0c->player_id) {
         SetTarget_54(0);
         SetTarget2_58(0);
         SetState_5C(1);
         if (!quiet_3c)
-            unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1fb, 0x267, target_id_18, 0);
+            unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x267, target_id_18, 0);
         return 4;
     }
     switch (state_0c) {
@@ -503,7 +489,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
             SetState_5C(8);
             return 0;
         }
-        if (unit_08->CanWork_2F0(t, 0, 0))
+        if (((C_vt61CE24*)unit_08)->Turn_48CC70((C_vt61CE24*)(t), 0, 0))
             SetState_5C(0x64);
         return 0;
     case 8:
@@ -542,7 +528,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
     case 1:
         return 1;
     case 13:
-        unit_08->Sound_170(unit_08->id_04, unit_08->id_04, 0x1f9, 0x267, 0, 0);
+        unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_5C(2);
         return 3;
     }

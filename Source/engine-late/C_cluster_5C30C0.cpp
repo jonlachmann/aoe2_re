@@ -457,7 +457,7 @@ void C_cluster_5C30C0::Count_5D09A0(ScoreNode5C30C0* n)
     int j;
     for (j = 0; j < count; j++) {
         C_vt627094* o = objs[j];
-        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2)
+        if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 2)
             cnt++;
     }
     if (n->allied_2d && me->allied_victory) {
@@ -473,7 +473,7 @@ void C_cluster_5C30C0::Count_5D09A0(ScoreNode5C30C0* n)
                     count = l->count;
                     for (j = 0; j < count; j++) {
                         C_vt627094* o = objs[j];
-                        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2)
+                        if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 2)
                             cnt++;
                     }
                 }
@@ -498,7 +498,7 @@ void C_cluster_5C30C0::CountArea_5D0AC0(ScoreNode5C30C0* n)
     int j;
     for (j = 0; j < count; j++) {
         C_vt627094* o = objs[j];
-        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2
+        if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 2
             && o->world_x_38 >= n->x0 && o->world_x_38 <= n->x1 && o->world_y_3c >= n->y0 && o->world_y_3c <= n->y1)
             cnt++;
     }
@@ -515,7 +515,7 @@ void C_cluster_5C30C0::CountArea_5D0AC0(ScoreNode5C30C0* n)
                     count = l->count;
                     for (j = 0; j < count; j++) {
                         C_vt627094* o = objs[j];
-                        if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 2
+                        if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 2
                             && o->world_x_38 >= n->x0 && o->world_x_38 <= n->x1 && o->world_y_3c >= n->y0 && o->world_y_3c <= n->y1)
                             cnt++;
                     }
@@ -561,7 +561,7 @@ void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
         count = l->count;
         for (j = 0; j < count; j++) {
             C_vt627094* o = objs[j];
-            if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 7)
+            if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 7)
                 n->amount_20++;
         }
     } else {
@@ -573,7 +573,7 @@ void C_cluster_5C30C0::Lost_5D0C80(ScoreNode5C30C0* n)
                 count = l->count;
                 for (j = 0; j < count; j++) {
                     C_vt627094* o = objs[j];
-                    if (((ScoreMaster5C30C0*)o->master_08)->id == n->obj_type && o->object_state_48 == 7)
+                    if (o->master_08->copy_id_12 == n->obj_type && o->object_state_48 == 7)
                         n->amount_20++;
                 }
             }
@@ -596,7 +596,7 @@ void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
         objs = l->objs;
         count = l->count;
         for (j = 0; j < count; j++) {
-            if (((ScoreMaster5C30C0*)objs[j]->master_08)->id == n->obj_type) {
+            if (objs[j]->master_08->copy_id_12 == n->obj_type) {
                 n->kind_2e = 0;
                 return;
             }
@@ -614,7 +614,7 @@ void C_cluster_5C30C0::NoneLeft_5D0D60(ScoreNode5C30C0* n)
             objs = l->objs;
             count = l->count;
             for (j = 0; j < count; j++) {
-                if (((ScoreMaster5C30C0*)objs[j]->master_08)->id == n->obj_type) {
+                if (objs[j]->master_08->copy_id_12 == n->obj_type) {
                     n->kind_2e = 0;
                     return;
                 }
@@ -681,8 +681,8 @@ void C_cluster_5C30C0::Near_5D0F00(ScoreNode5C30C0* n)
         dx = -dx;
     if (dy < 0.0f)
         dy = -dy;
-    if (dx <= ((ScoreMaster5C30C0*)a->master_08)->radius_x + ((ScoreMaster5C30C0*)b->master_08)->radius_x + 1.0f
-        && dy <= ((ScoreMaster5C30C0*)a->master_08)->radius_y + ((ScoreMaster5C30C0*)b->master_08)->radius_y + 1.0f)
+    if (dx <= a->master_08->radius_x_34 + b->master_08->radius_x_34 + 1.0f
+        && dy <= a->master_08->radius_y_38 + b->master_08->radius_y_38 + 1.0f)
         n->kind_2e = 2;
     else
         n->kind_2e = 0;
@@ -1000,33 +1000,33 @@ char* C_cluster_5C30C0::Describe_5D15A0(ScoreNode5C30C0* n)
     char buf[200];
     switch (n->type) {
     case 0:
-        sprintf(buf, "Capture %s", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8);
+        sprintf(buf, "Capture %s", ((char*)(void*)n->obj_24->master_08->name_08));
         break;
     case 1:
-        sprintf(buf, "Create %d %s", n->amount_1c, n->player->masters_74[n->obj_type]->name_8);
+        sprintf(buf, "Create %d %s", n->amount_1c, ((char*)(void*)n->player->masters_74[n->obj_type]->name_08));
         break;
     case 8:
         sprintf(buf, "Create %d %s in area (%f, %f) - (%f, %f)", n->amount_1c,
-                n->player->masters_74[n->obj_type]->name_8, (double)n->x0, (double)n->y0,
+                ((char*)(void*)n->player->masters_74[n->obj_type]->name_08), (double)n->x0, (double)n->y0,
                 (double)n->x1, (double)n->y1);
         break;
     case 2:
-        sprintf(buf, "Destroy %s", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8);
+        sprintf(buf, "Destroy %s", ((char*)(void*)n->obj_24->master_08->name_08));
         break;
     case 3:
         sprintf(buf, "Destroy %d %s of player %d", n->amount_1c,
-                n->player->masters_74[n->obj_type]->name_8, n->player->id);
+                ((char*)(void*)n->player->masters_74[n->obj_type]->name_08), n->player->id);
         break;
     case 9:
-        sprintf(buf, "Destroy all %s of player %d", n->player->masters_74[n->obj_type]->name_8,
+        sprintf(buf, "Destroy all %s of player %d", ((char*)(void*)n->player->masters_74[n->obj_type]->name_08),
                 n->player->id);
         break;
     case 4:
-        sprintf(buf, "Bring %s to area (%f, %f) - (%f, %f)", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8,
+        sprintf(buf, "Bring %s to area (%f, %f) - (%f, %f)", ((char*)(void*)n->obj_24->master_08->name_08),
                 (double)n->x0, (double)n->y0, (double)n->x1, (double)n->y1);
         break;
     case 5:
-        sprintf(buf, "Bring %s to %s", ((ScoreMaster5C30C0*)n->obj_24->master_08)->name_8, ((ScoreMaster5C30C0*)n->obj_28->master_08)->name_8);
+        sprintf(buf, "Bring %s to %s", ((char*)(void*)n->obj_24->master_08->name_08), ((char*)(void*)n->obj_28->master_08->name_08));
         break;
     case 6:
         sprintf(buf, "aqquire %d of attribute %d", n->amount_20, n->amount_1c);

@@ -9,13 +9,12 @@
 
 #include "Function.hpp"
 
-struct T5502B0Type { char pad_00[0x10]; short id_10; };
-struct T5502B0UType { int f0; char kind_4; };
+#include "ui/C_vt621200.hpp"   // folded: T5502B0Type, T5502B0UType
 // The unit object handed to the lists (type +0x08, tile position +0x38/+0x3C).
 struct T5502B0Unit {
     int f0;
     int id_4;                     // +0x04
-    T5502B0Type* type_8;          // +0x08
+    C_vt621200* type_8;          // +0x08
     char pad_0c[0x38 - 0x0c];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -54,7 +53,7 @@ public:
     V5502B0(00) V5502B0(01) V5502B0(02) V5502B0(03) V5502B0(04) V5502B0(05) V5502B0(06)
     virtual int Ally_1c(int player);              // +0x1C
     char pad_04[0x74 - 4];
-    struct T5502B0UType** types_74;               // +0x74 unit types (kind byte +4)
+    class C_vt621200** types_74;               // +0x74 unit types (kind byte +4)
     char pad_78[0x9c - 0x78];
     int id_9c;                                    // +0x9C
 };

@@ -133,41 +133,7 @@ bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 #define V83(n) virtual void v##n();
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-class TPathUnit_4A83B0 {
-public:
-    V83(00) V83(01) V83(02) V83(03) V83(04) V83(05) V83(06) V83(07) V83(08) V83(09) V83(0a) V83(0b)
-    V83(0c) V83(0d) V83(0e) V83(0f) V83(10) V83(11) V83(12) V83(13) V83(14) V83(15) V83(16) V83(17)
-    V83(18) V83(19) V83(1a) V83(1b) V83(1c) V83(1d) V83(1e) V83(1f) V83(20) V83(21) V83(22) V83(23)
-    V83(24) V83(25) V83(26) V83(27) V83(28) V83(29) V83(2a) V83(2b) V83(2c) V83(2d) V83(2e) V83(2f)
-    V83(30) V83(31) V83(32) V83(33) V83(34) V83(35) V83(36) V83(37) V83(38) V83(39) V83(3a) V83(3b)
-    V83(3c) V83(3d) V83(3e) V83(3f) V83(40) V83(41) V83(42) V83(43) V83(44) V83(45)
-    virtual float V_118();        // +0x118 speed
-    V83(47) V83(48) V83(49) V83(4a) V83(4b) V83(4c) V83(4d) V83(4e) V83(4f) V83(50) V83(51) V83(52)
-    virtual unsigned char V_14c(); // +0x14C
-    V83(54) V83(55) V83(56) V83(57) V83(58) V83(59) V83(5a) V83(5b) V83(5c) V83(5d) V83(5e) V83(5f)
-    V83(60) V83(61) V83(62) V83(63) V83(64) V83(65) V83(66) V83(67) V83(68) V83(69) V83(6a) V83(6b)
-    V83(6c) V83(6d) V83(6e) V83(6f) V83(70) V83(71) V83(72) V83(73) V83(74) V83(75) V83(76) V83(77)
-    V83(78) V83(79) V83(7a) V83(7b) V83(7c) V83(7d) V83(7e) V83(7f) V83(80) V83(81) V83(82) V83(83)
-    V83(84) V83(85) V83(86) V83(87) V83(88) V83(89) V83(8a) V83(8b) V83(8c) V83(8d) V83(8e) V83(8f)
-    V83(90) V83(91) V83(92) V83(93) V83(94) V83(95) V83(96) V83(97) V83(98) V83(99) V83(9a) V83(9b)
-    V83(9c) V83(9d) V83(9e) V83(9f) V83(a0) V83(a1) V83(a2)
-    virtual int V_28c();          // +0x28C
-    V83(a4) V83(a5) V83(a6) V83(a7) V83(a8) V83(a9) V83(aa) V83(ab) V83(ac) V83(ad) V83(ae) V83(af)
-    V83(b0) V83(b1) V83(b2) V83(b3) V83(b4) V83(b5) V83(b6) V83(b7)
-    virtual int V_2e0(int a);     // +0x2E0
-    int id_04;                    // +0x04
-    C_vt621200* master_08; // +0x08
-    C_vt622368* owner_0c;  // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x5c - 0x40];
-    int* list_5c;                 // +0x5C
-    int count_60;                 // +0x60
-    char pad_64[0x78 - 0x64];
-    int group_78;                 // +0x78
-    float Dist_52B460(TPathUnit_4A83B0* o);
-};
+#include "sim/C_vt627094.hpp"   // folded: TPathUnit_4A83B0
 #undef V83
 struct TPathTile_4A83B0 {         // 0x1C-byte map tile
     char pad_00[5];
@@ -177,7 +143,7 @@ struct TPathTile_4A83B0 {         // 0x1C-byte map tile
     char pad_0c;
     unsigned char count_0d;       // +0x0D
     char pad_0e[0x14 - 0xe];
-    TPathUnit_4A83B0** units_14;  // +0x14
+    C_vt627094** units_14;  // +0x14
     char pad_18[4];
 };
 class TPathMap_4A83B0 {
@@ -210,7 +176,7 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // immediate before the sqrt (iter never in a register; ours gets an ebx piece at
 // prio -7, `int iter = 0` before d: 449). The missing dword not found yet.
 WIP_FUNC(0x4A83B0)
-unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_4A83B0* u, float r,
+unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
                                       int target, float* len, int a9, int a10,
                                       TPtList_4A6E60* path, char a12)
 {
@@ -226,9 +192,9 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         goto fail;
     {
     C_vt621200** fp1 = &u->master_08;
-    TPathUnit_4A83B0* tobj = 0;
+    C_vt627094* tobj = 0;
     if (target != -1)
-        tobj = ((TPathUnit_4A83B0*)((C_vt62D238*)field_10)->GetObject_5EA420(target));
+        tobj = ((C_vt627094*)((C_vt62D238*)field_10)->GetObject_5EA420(target));
     int goalX = gx;
     int xhi = gx;
     int goalY = gy;
@@ -243,13 +209,13 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                 path->count_0c = 0;
             return 1;
         }
-        goalX = (int)tobj->x_38;
-        goalY = (int)tobj->y_3c;
+        goalX = (int)tobj->world_x_38;
+        goalY = (int)tobj->world_y_3c;
         C_vt621200* m = tobj->master_08;
-        xlo = (int)(tobj->x_38 - m->radius_x_34);
-        ylo = (int)(tobj->y_3c - m->radius_y_38);
-        xhi = (int)(tobj->x_38 + tobj->master_08->radius_x_34 - 0.01f);
-        yhi = (int)(m->radius_y_38 + tobj->y_3c - 0.01f);
+        xlo = (int)(tobj->world_x_38 - m->radius_x_34);
+        ylo = (int)(tobj->world_y_3c - m->radius_y_38);
+        xhi = (int)(tobj->world_x_38 + tobj->master_08->radius_x_34 - 0.01f);
+        yhi = (int)(m->radius_y_38 + tobj->world_y_3c - 0.01f);
     }
     if (r > 1.0f && !tobj) {
         int dx = gx - sx;
@@ -262,7 +228,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
             return 1;
         }
     }
-    if (u->V_118() == 0.0f && (*fp1)->id_10 != 0x2a) {
+    if (u->Get_48E2D0() == 0.0f && (*fp1)->id_10 != 0x2a) {
         if (len)
             *(int*)len = 0;
         if (path)
@@ -280,17 +246,17 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
         nids = 2;
     }
     int i;
-    if (u->group_78 == -1) {
-        for (i = 0; i < u->count_60 && nids < 0xff; i++) {
-            TPathUnit_4A83B0* o = ((TPathUnit_4A83B0*)((C_vt62D238*)field_10)->GetObject_5EA420(u->list_5c[i]));
-            if (o && o->id_04 != u->id_04 && (o->V_14c() == 1 || o->V_28c() == 1)) {
+    if (u->group_id_78 == -1) {
+        for (i = 0; i < u->id_list_count_60 && nids < 0xff; i++) {
+            C_vt627094* o = ((C_vt627094*)((C_vt62D238*)field_10)->GetObject_5EA420(u->id_list_5c[i]));
+            if (o && o->id_04 != u->id_04 && (o->M_48E300() == 1 || o->Moving_48F7F0() == 1)) {
                 ids[nids] = o->id_04;
                 nids++;
             }
         }
     }
-    if (u->group_78 != -1) {
-        TPathGroup_4A83B0* grp = ((TPathGroup_4A83B0*)((C_vt62D238*)field_10)->FindEffect_5EB0F0(u->group_78));
+    if (u->group_id_78 != -1) {
+        TPathGroup_4A83B0* grp = ((TPathGroup_4A83B0*)((C_vt62D238*)field_10)->FindEffect_5EB0F0(u->group_id_78));
         if (grp) {
             int* gids = grp->ids_d8;
             for (i = 0; i < grp->count_d0 && nids < 0xff; i++, gids++) {
@@ -473,7 +439,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                     TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[oy][ox];
                     int q;
                     int cnt = tile->count_0d;
-                    TPathUnit_4A83B0* gate;
+                    C_vt627094* gate;
                     for (q = 0; q < cnt; q++) {
                         gate = tile->units_14[q];
                         if (gate->master_08->cls_16 == 0x27)
@@ -481,7 +447,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_
                     }
                     { blk = 0xfe; goto checked; }
                 gateFound:
-                    if (gate->V_2e0(u->owner_0c->player_id) != 1)
+                    if (gate->Slot_2E0(u->owner_0c->player_id) != 1)
                         { blk = 0xfe; goto checked; }
                 } else {
                     if (!atGoal)

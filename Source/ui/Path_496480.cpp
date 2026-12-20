@@ -87,7 +87,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
             AddIgnore_494BF0(ids[i]);
         for (int j = 0; j < n; j++) {
             C_vt627094* u = ((C_vt627094*)g_app_6645c4->World()->GetObject_5EA420(ids[j]));
-            if (u && u->master_08 && ((UnitInfo_4954F0*)u->master_08)->radius_x_34 == 0.5f && ((UnitInfo_4954F0*)u->master_08)->radius_y_38 == 0.5f) {
+            if (u && u->master_08 && u->master_08->radius_x_34 == 0.5f && u->master_08->radius_y_38 == 0.5f) {
                 if ((float)fmod(u->world_x_38, 1.0) == g_61c588 && (float)fmod(u->world_y_3c, 1.0) == g_61c588) {
                     int x = (int)floor(u->world_x_38);
                     int y = (int)floor(u->world_y_3c);
@@ -533,7 +533,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
         return;
     for (int n = 0; n < t->count; n++) {
         C_vt627094* u = t->units[n];
-        if (((UnitInfo_4954F0*)u->master_08)->height_3c > g_61c584) {
+        if (u->master_08->height_3c > g_61c584) {
             if (u->Slot_2E0(a9) == 0) {
                 int i;
                 for (i = 0; i < ignore_count_8c; i++)
@@ -546,14 +546,14 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
                 if ((i >= ignore_count_8c && u->Moving_48F7F0() == 0) || j < cnt) {
                     Box_4954F0 b;
                     b.id = u->id_04;
-                    float rx = ((UnitInfo_4954F0*)u->master_08)->radius_x_34;
-                    float ry = ((UnitInfo_4954F0*)u->master_08)->radius_y_38;
+                    float rx = u->master_08->radius_x_34;
+                    float ry = u->master_08->radius_y_38;
                     b.x0 = u->world_x_38 - rx - r;
                     b.y0 = u->world_y_3c - ry - r;
                     b.x1 = rx + u->world_x_38 + r;
                     b.y1 = ry + u->world_y_3c + r;
                     int k;
-                    if (idx != 0 && ((UnitInfo_4954F0*)u->master_08)->radius_x_34 <= g_61c588 && ((UnitInfo_4954F0*)u->master_08)->radius_y_38 <= g_61c588)
+                    if (idx != 0 && u->master_08->radius_x_34 <= g_61c588 && u->master_08->radius_y_38 <= g_61c588)
                         k = *idx;
                     else
                         k = FindObs_495880(&b.x0, &b.x1);

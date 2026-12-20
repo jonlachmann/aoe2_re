@@ -151,7 +151,7 @@ public:
     class C_vt61CE24* GetObject_5EA420(int id);      // 0x5EA420
     int NextId_5EA470();                             // 0x5EA470
     int NextNegId_5EA4D0();                          // 0x5EA4D0
-    int Add_5EA510(struct TWorldSlotObj* o);         // 0x5EA510 (slot +0x114)
+    int Add_5EA510(class C_vt627094* o);         // 0x5EA510 (slot +0x114)
     char Update_5E5CF0();
     char CheckGameOver_5E68E0();      // 0x5E68E0
     void Load_5E3EE0(int fd);          // 0x5E3EE0 (slot +0x40)

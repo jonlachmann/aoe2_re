@@ -23,11 +23,7 @@ public:
 
 // --- 0x406330: mode write + node/data derived value pair.
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
-class T406330Data {
-public:
-    char pad_00[0xc];
-    void* field_0c;               // +0x0C
-};
+#include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
@@ -823,7 +819,7 @@ class S406170P { public: S409DE0P* CurrentAction_406170(); };
 #include "ui/C_vt6213C0.hpp"   // folded: Map403740
 struct W403740 { char pad_00[0x34]; C_vt6213C0* map_34; };
 struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
-struct M403740 { char pad_00[0x30]; unsigned char byte_30; };
+#include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
 MATCH_FUNC(0x403740)
 int C_vt61C71C::TargetPoint_403740(float* x, float* y)
@@ -834,7 +830,7 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
     if (((C_vt61CE24*)target_10) != 0)
     {
         if (((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24) != 0 &&
-            ((M403740*)((C_vt61CE24*)target_10)->master_08)->byte_30 <= ((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24)->count_4)
+            ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->garrison_capacity_30 <= ((T5836B0Units*)((C_vt61CE24*)target_10)->objects_24)->count_4)
         {
             *x = ((C_vt61CE24*)target_10)->world_x_38;
             *y = ((C_vt61CE24*)target_10)->world_y_3c;
@@ -894,9 +890,9 @@ void C_vt61CB58::M_406330(char a1)
         // Both branches store field_2c directly; field_40 then copies it
         // (VC6 forwards the store through edx).
         if (this->task_30->resIn_14 == 0x10)
-            this->timer_2C = *(float*)(*(char**)((char*)((T406330Data*)this->actor_08)->field_0c + 0xa8) + 0x90);
+            this->timer_2C = *(float*)(*(char**)((char*)((C_vt627094*)this->actor_08)->owner_0c + 0xa8) + 0x90);
         else
-            this->timer_2C = *(float*)(*(char**)((char*)((T406330Data*)this->actor_08)->field_0c + 0xa8) + 0x160);
+            this->timer_2C = *(float*)(*(char**)((char*)((C_vt627094*)this->actor_08)->owner_0c + 0xa8) + 0x160);
         this->field_40 = this->timer_2C;
     }
 }
@@ -1420,18 +1416,13 @@ char C_vt61C524::Update_401930()
 // when the actor has +0x138 range): accept if already moving to it, else when
 // in work range (0x52BDA0 slot +0xC8) or within the +0x4C range (+0.5 when
 // slot +0x128 <= 0.1): set the target, store its point, state 4.
-struct M_402110v {
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[0x138 - 5];
-    float field_138;              // +0x138
-};
+#include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 MATCH_FUNC(0x402110)
 int C_vt61C524::Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4)
 {
     if (t != 0)
     {
-        if (((M_402110v*)actor_08->master_08)->field_138 > 0.0f && ((M_402110v*)t->master_08)->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
+        if (((C_vt620E50*)actor_08->master_08)->blast_width_138 > 0.0f && t->master_08->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
             t = ((C_vt627428*)t)->field_1c4;
         if (t == (C_vt61CE24*)target_10)
         {
@@ -1954,16 +1945,6 @@ struct O_409BD0 {
     char pad_00[0xf8];
     L_409BD0* list_f8;            // +0xF8
 };
-class U_409BD0 {
-public:
-    virtual void u0(); virtual void u1(); virtual void u2(); virtual void u3();
-    virtual void u4(); virtual void u5(); virtual void u6(); virtual void u7();
-    virtual void u8(); virtual void u9(); virtual void u10(); virtual void u11();
-    virtual void u12(); virtual void u13(); virtual void u14(); virtual void u15();
-    virtual void V_40(int v);
-    char pad_04[0x10 - 4];
-    int field_10;                 // +0x10
-};
 class Q_409BD0 {
 public:
     virtual void q0(); virtual void q1(); virtual void q2(); virtual void q3();
@@ -1985,10 +1966,10 @@ void C_vt61D2C0::M_409BD0(O_409BD0* o)
         if (i < 0)
             return;
         E_409BD0* e = items[i];
-        U_409BD0* u = (U_409BD0*)actor_08;
-        int v = e->Match(u->field_10);
+        C_vt627094* u = (C_vt627094*)actor_08;
+        int v = e->Match(((int)u->sprite_10));
         if (v)
-            u->V_40(v);
+            u->SetGraphic_52A380(v);
         V_44(o, (E_409BD0*)task_30, items[i]);
         ((Q_409BD0*)subActions_34)->V_1C(o, (E_409BD0*)task_30, items[i]);
         task_30 = (S589AF0*)items[i];

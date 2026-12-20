@@ -257,13 +257,7 @@ extern float g_61c584;            // 0.0f (rdata)
 extern int g_669158[];            // id scratch list for 0x43E7F0
 extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
 extern int g_66d9cc[];            //   ids
-struct T43FAC0Master {            // unit master: class +0x16, half size +0x34/+0x38
-    char pad_00[0x16];
-    short class_16;
-    char pad_18[0x34 - 0x18];
-    float sizeX_34;
-    float sizeY_38;
-};
+#include "ui/C_vt621200.hpp"   // folded: T43FAC0Master
 static inline C_vt62D238* W43FAC0() { return g_6645c4->world_41C; }
 static inline float Spacing43FAC0(C_vt620A64* g) { return g->spacing_118; }
 // Through a local: the copy goes fld/fstp (0x4400F0's step), not mov.
@@ -305,22 +299,22 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
         return;
     float ratio = g_61c584 / (float)n;
     out->Empty_43F9B0();
-    T43FAC0Master* m = (T43FAC0Master*)t->master_08;
-    float z0 = t->world_y_alias_3c - m->sizeY_38;
+    C_vt621200* m = t->master_08;
+    float z0 = t->world_y_alias_3c - m->radius_y_38;
     P43E7F0 lo;
-    lo.x = t->world_x_38 - ((T43FAC0Master*)t->master_08)->sizeX_34;
+    lo.x = t->world_x_38 - t->master_08->radius_x_34;
     lo.y = 0;
     lo.z = z0;
-    float z1 = t->world_y_alias_3c + ((T43FAC0Master*)t->master_08)->sizeY_38;
+    float z1 = t->world_y_alias_3c + t->master_08->radius_y_38;
     P43E7F0 hi;
-    hi.x = t->world_x_38 + m->sizeX_34;
+    hi.x = t->world_x_38 + m->radius_x_34;
     hi.y = 0;
     hi.z = z1;
-    if (m->class_16 == 0x27) {
-        if (m->sizeX_34 != 0.5f) {
+    if (m->cls_16 == 0x27) {
+        if (m->radius_x_34 != 0.5f) {
             lo.x -= 1.0f;
             hi.x += 1.0f;
-            if (m->sizeY_38 != 0.5f) {
+            if (m->radius_y_38 != 0.5f) {
                 lo.z = z0 - 1.0f;
                 hi.z = z1 + 1.0f;
             }
@@ -371,7 +365,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     memcpy(g_669158, ids, n * 4);
     g_669158[n] = t->id_04;
     int cnt = n + 1;
-    if (((T43FAC0Master*)t->master_08)->class_16 == 0x27) {
+    if (t->master_08->cls_16 == 0x27) {
         if (t->M_407C60(0) != -1)
             g_669158[cnt++] = t->M_407C60(0);
         if (t->M_407C60(1) != -1)

@@ -42,14 +42,7 @@ public:
     int TargetType_412C10();
 };
 
-struct C_vt61D5A8_Type {
-    char pad_00[0x10];
-    short f10;                    // +0x10
-    char pad_12[0x16 - 0x12];
-    short f16;                    // +0x16
-    char pad_18[0x2a - 0x18];
-    short hp_2a;                  // +0x2a max hit points
-};
+#include "ui/C_vt621200.hpp"   // folded: C_vt61D5A8_Type
 
 #include "app/C_vt61CE24.hpp"   // folded: C_vt61D5A8_Obj
 

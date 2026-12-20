@@ -288,11 +288,11 @@ int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, in
         C_vt61CE24* u = (C_vt61CE24*)data_0[i];
         if (player >= 0 && u->state_48 != player)
             continue;
-        if (id >= 0 && ((TCollectMaster*)u->master_08)->id_10 != id)
+        if (id >= 0 && u->master_08->id_10 != id)
             continue;
-        if (id < 0 && type >= 0 && ((TCollectMaster*)u->master_08)->type_16 != type)
+        if (id < 0 && type >= 0 && u->master_08->cls_16 != type)
             continue;
-        if (id < 0 && type < 0 && cls >= 0 && ((TCollectMaster*)u->master_08)->cls_94 != cls)
+        if (id < 0 && type < 0 && cls >= 0 && u->master_08->combat_level_94 != cls)
             continue;
         if (x0 >= 0) {
             int x = (int)u->world_x_38;

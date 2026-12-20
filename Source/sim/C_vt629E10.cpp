@@ -18,7 +18,7 @@ int IsClass_583F60(char* p)
 }
 
 #ifndef MATCHED_NATIVE
-struct T583FA0Type { char pad_00[0x16]; short class_16; };
+#include "ui/C_vt621200.hpp"   // folded: T584300Type, T583FA0Type
 class C_vt629E10_583FA0 : public C_cluster_411D20 {
 public:
     C_vt629E10_583FA0(C_vt61CE24* unit, int b);
@@ -69,7 +69,7 @@ C_vt629E10_583FA0::C_vt629E10_583FA0(C_vt61CE24* unit, int b) : C_cluster_411D20
     *(float*)&f1a0 = unit->world_x_38;
     home_y_1a4 = unit->world_y_alias_3c;
     home_z_1a8 = unit->world_z_40;
-    if (((T583FA0Type*)unit->master_08)->class_16 == 0x3b)
+    if (unit->master_08->cls_16 == 0x3b)
         f169 = 0;
 }
 
@@ -105,11 +105,11 @@ int C_vt629E10::Notify_5841C0(S629E10Notify* n, unsigned long t)
 // back toward the home point (+0x1A0) or jitter around it (slot +0x8C).
 // The step-away offset goes through named locals (sx/sy): inline -(a) + u
 // folds into fsubr, the original keeps fchs; fadd.
-struct T584300Found { char pad_00[0x38]; float x_38, y_3c, z_40; };
+#include "sim/C_vt627094.hpp"   // folded: T584300Found
 class T584300Finder {
 public:
-    T584300Found* Find_49A920(int kind, float x, float y, int a, int b, int c);
-    T584300Found* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
+    C_vt627094* Find_49A920(int kind, float x, float y, int a, int b, int c);
+    C_vt627094* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
 class T584300Owner {
@@ -126,16 +126,15 @@ public:
     char pad_a50[0xfb8 - 0xa50];
     short count_fb8;                 // +0xFB8
 };
-struct T584300Type { char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
 extern "C" int __cdecl rand_5FCA45();
 MATCH_FUNC(0x584300)
 int C_vt629E10::Update_584300(int a1)
 {
-    if (((T584300Type*)unit_04->master_08)->class_16 == 0x3b) {
-        if (((T584300Type*)unit_04->master_08)->id_10 != 0x2c0 && !unit_04->inside_obj_20 && field_28 == -1
+    if (unit_04->master_08->cls_16 == 0x3b) {
+        if (unit_04->master_08->id_10 != 0x2c0 && !unit_04->inside_obj_20 && field_28 == -1
             && ((T584300Owner*)unit_04->owner_int_0c)->F_48F970()) {
             T584300Owner* o = (T584300Owner*)unit_04->owner_int_0c;
-            T584300Found* r;
+            C_vt627094* r;
             if (o->count_a18 > 0)
                 r = o->finder_78->Find_49A920(0x52, unit_04->world_x_38, unit_04->world_y_alias_3c, 1, 2, 0);
             else if (o->count_a4e > 0)
@@ -145,16 +144,16 @@ int C_vt629E10::Update_584300(int a1)
             else
                 return 5;
             if (r)
-                unit_04->Order_408370(r, r->x_38, r->y_3c, r->z_40, 0, 3);
+                unit_04->Order_408370(r, r->world_x_38, r->world_y_3c, r->world_z_40, 0, 3);
         }
     } else {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            T584300Found* obj = ((T584300Found*)((T584300Owner*)unit_04->owner_int_0c)->world_8c->GetObject_5EA420(id));
+            C_vt627094* obj = ((C_vt627094*)((T584300Owner*)unit_04->owner_int_0c)->world_8c->GetObject_5EA420(id));
             if (obj) {
                 float r = (float)unit_04->Get_48E2D0() * 3.0f;
-                float dx = obj->x_38 - unit_04->world_x_38;
-                float dy = obj->y_3c - unit_04->world_y_alias_3c;
+                float dx = obj->world_x_38 - unit_04->world_x_38;
+                float dy = obj->world_y_3c - unit_04->world_y_alias_3c;
                 float len = (float)sqrt(dy * dy + dx * dx);
                 float sx = -(dx / len * r);   // a named step keeps fchs; fadd
                 float sy = -(dy / len * r);

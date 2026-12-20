@@ -2,6 +2,7 @@
 #include "ui/C_vt6213C0.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt6289FC.hpp"
+#include "ui/C_vt620E50.hpp"
 #include <math.h>
 #include <stdlib.h>
 
@@ -138,12 +139,7 @@ public:
     void DrawFrameBack_5283B0(int a1, int a2, int a3);
     void DrawFrame3DBack_5287F0(int a1, int a2, int a3);
 };
-class Vt527A10Slots {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void V_20(int a1, int a2, int a3);                  // +0x20
-};
+#include "sim/C_vt627094.hpp"   // folded: B52AF50, T537510Call, T537590Call, Vt527A10Slots
 
 MATCH_FUNC(0x527A10)
 void C_vt627428::DrawFrame_527A10(int a1, int a2, int a3)
@@ -154,7 +150,7 @@ void C_vt627428::DrawFrame_527A10(int a1, int a2, int a3)
     }
     switch ((unsigned char)g_6645c4->field_70) {
     case 0:
-        ((Vt527A10Slots*)this)->V_20(a1, a2, a3);
+        ((C_vt627094*)this)->DrawBox_20(a1, a2, a3);
         return;
     case 1:
         ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
@@ -1235,11 +1231,10 @@ void C_vt627428::Ungarrison_535480()
 // 0x530360 — count a1: class-4 adds +0x1C0, kind-0x46 with +0x180 adds
 // +0x1F8, class-0x2A with the owner busy flag adds +0x1F0 and +1.0 to the
 // resource's +0x1C float.
-class T537510Call { public: void Attach_537510(C_vt627428* a1); };
 MATCH_FUNC(0x530360)
 void C_vt627428::M_530360(C_vt627428* a1)
 {
-    ((T537510Call*)this)->Attach_537510(a1);
+    this->Attach_537510(a1);
     if (((Master627428*)a1->master_08)->class_16 == 4)
         field_1C0++;
     if (((Master627428*)a1->master_08)->kind_4 == 0x46 && a1->field_180 != 0)
@@ -1287,11 +1282,10 @@ short C_vt627428::CarriedType_530F40(int a1)
 }
 
 // 0x5303E0 — the subtract counterpart of 0x530360.
-class T537590Call { public: void Detach_537590(C_vt627428* a1); };
 MATCH_FUNC(0x5303E0)
 void C_vt627428::M_5303E0(C_vt627428* a1)
 {
-    ((T537590Call*)this)->Detach_537590(a1);
+    this->Detach_537590(a1);
     if (((Master627428*)a1->master_08)->class_16 == 4)
         field_1C0--;
     if (((Master627428*)a1->master_08)->kind_4 == 0x46 && a1->field_180 != 0)
@@ -2202,7 +2196,7 @@ float C_vt627428::TravelFactor_534700(C_vt627428* a1)
 }
 
 // Helpers for 0x534940.
-struct S534940Gfx { char pad_00[0x3c]; float f3c; };
+#include "ui/C_vt621200.hpp"   // folded: Unit627428, GarMaster52E420, Item537510Master, S534940Gfx, S537150Master, S537C90Kind, Master537610
 struct S534940Obj { char pad_00[0x44]; float f44; };
 
 class T434FB0Obj {
@@ -2368,8 +2362,8 @@ gate:
                                        - ((Master627428*)master_08)->f19c * g_61c588);
                     float fb = (float)((float)r2 * ((Master627428*)master_08)->f1a0 * g_61cca0
                                        - (((Master627428*)master_08)->f1a0) * g_61c588);
-                    S534940Gfx* g = (S534940Gfx*)tg->master_08;
-                    float f3 = (g->f3c) * g_61c588 + tg->world_z_40;
+                    C_vt621200* g = tg->master_08;
+                    float f3 = (g->height_3c) * g_61c588 + tg->world_z_40;
                     sub_534C10(tg->world_x_38, tg->world_y_3c, f3, a2, fa, fb, 0, tg);
                     k--;
                 } while (k != 0);
@@ -3783,16 +3777,6 @@ void C_vt627428::M_533A30(float a1, char a2)
 
 // ---- batch 17: further 0x627428 slots ----
 extern unsigned char g_740960;
-struct Unit627428 {
-    char pad_00[0x34];
-    float x_34;                   // +0x34
-    float y_38;                   // +0x38
-    char pad_3c[0x72 - 0x3c];
-    short f72[3];                 // +0x72
-    float f78[3];                 // +0x78
-    char pad_84[0x90 - 0x84];
-    unsigned char f90[3];         // +0x90
-};
 struct AttachList627428 {
     void** array_0;               // +0x00
     int count_4;                  // +0x04
@@ -4124,7 +4108,6 @@ void C_vt627428::Vt_52E380()
 // +0x68 counter, the type-0x68 trickle, the garrison timers and healing.
 // Returns the 0x5336C0 base result; dead objects clear their action lists.
 class C_vt61CE24;
-struct GarMaster52E420 { char pad_00[4]; unsigned char kind_4; char pad_05[0x2a - 5]; short hp_2a; };
 struct GarList52E420 { C_vt61CE24** array_0; int count_4; };
 class Spr52E420 {
 public:
@@ -4235,7 +4218,7 @@ char C_vt627428::Vt_52E420()
         int k;
         if (M52E420->hp_2a * 0.2f >= hp_30 && objects_24) {
             for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--)
-                M_530460((C_vt61CE24*)((GarList52E420*)objects_24)->array_0[k], -1.0f, -1.0f);
+                M_530460(((GarList52E420*)objects_24)->array_0[k], -1.0f, -1.0f);
             for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--) {
                 C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[k];
                 u->M_52AF30();
@@ -4254,7 +4237,7 @@ char C_vt627428::Vt_52E420()
             }
             for (k = Cnt52E420((GarList52E420*)objects_24) - 1; k >= 0; k--) {
                 C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[k];
-                if (((GarMaster52E420*)u->master_08)->kind_4 == 0x46 && ((C_vt627844*)u)->field_180 > 0) {
+                if (u->master_08->type_04 == 0x46 && ((C_vt627844*)u)->field_180 > 0) {
                     if (((C_vt627844*)u)->field_180 <= 1) {
                         if (u->AI_52BDA0())
                             ((AI530460*)u->AI_52BDA0())->Vt_54(1);
@@ -4268,7 +4251,7 @@ char C_vt627428::Vt_52E420()
                 int heal = M52E420->heal_204 > 0.0f ? 1 : 0;
                 for (int j = 0; j < ((GarList52E420*)objects_24)->count_4; j++) {
                     C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[j];
-                    if (heal && ((GarMaster52E420*)u->master_08)->hp_2a > u->hp_30)
+                    if (heal && u->master_08->hit_points_2a > u->hp_30)
                         u->Heal_94(M52E420->heal_204);
                 }
             }
@@ -5121,13 +5104,9 @@ AFTER:
 // 0x537C90 — refresh field_08 from the owner's +0x74 type table indexed by the
 // current type's +0x10 short, clear +0x195, and notify the old type vtable
 // slot 0 with 1 when it was non-null.
-struct S537C90Kind {
-    char pad_00[0x10];
-    short f10;                    // +0x10
-};
 struct S537C90Owner {
     char pad_00[0x74];
-    S537C90Kind** types_74;       // +0x74
+    C_vt621200** types_74;       // +0x74
 };
 class S537C90Vt {
 public:
@@ -5138,10 +5117,10 @@ void C_vt627428::M_537C90()
 {
 #ifndef MATCHED_NATIVE
     if (field_195) {
-        S537C90Kind* k = (S537C90Kind*)master_08;
+        C_vt621200* k = master_08;
         S537C90Owner* o = (S537C90Owner*)owner_0C;
-        int i = k->f10;
-        master_08 = (C_vt621200*)o->types_74[i];
+        int i = k->id_10;
+        master_08 = o->types_74[i];
         field_195 = 0;
         if (k)
             ((S537C90Vt*)k)->Vt_00(1);
@@ -5244,10 +5223,6 @@ void C_vt627428::Resume_538200()
 // +0x60 count and changed.
 extern float g_627c08;
 extern float g_627c04;
-struct S537150Master {
-    char pad_00[0x16];
-    short class_16;               // +0x16
-};
 struct S537150Target {
     char pad_00[0x60];
     short count_60;               // +0x60
@@ -5255,7 +5230,7 @@ struct S537150Target {
 MATCH_FUNC(0x537150)
 void C_vt627428::M_537150()
 {
-    if (((S537150Master*)master_08)->class_16 != 0x28)
+    if (master_08->cls_16 != 0x28)
         return;
     unsigned char v;
     if (attribute_amount_held_44 < g_627c08)
@@ -5447,8 +5422,8 @@ MATCH_FUNC(0x52EA20)
 void C_vt627428::Reveal_52EA20(void* p, char area, int a3, int a4)
 {
     if (field_251) {
-        Unit627428* u = (Unit627428*)master_08;
-        int x = !((int)(u->y_38 + u->x_34) & 1) ? 1 : a4;
+        C_vt621200* u = master_08;
+        int x = !((int)(u->radius_y_38 + u->radius_x_34) & 1) ? 1 : a4;
         if (g_740960)
             x = 0;
         ((T52ExploreCall*)this)->Explore_52AFE0(p, area, a3, x);
@@ -5463,8 +5438,8 @@ void C_vt627428::Unreveal_52EA90(void* p, char area, int a3, int a4)
 {
     int x;
     if (field_251) {
-        Unit627428* u = (Unit627428*)master_08;
-        x = !((int)(u->y_38 + u->x_34) & 1) ? 1 : a4;
+        C_vt621200* u = master_08;
+        x = !((int)(u->radius_y_38 + u->radius_x_34) & 1) ? 1 : a4;
         if (g_740960)
             x = 0;
     } else {
@@ -5660,13 +5635,13 @@ struct Map531960 {
 MATCH_FUNC(0x531960)
 void C_vt627428::M_531960()
 {
-    Unit627428* m = (Unit627428*)master_08;
-    int x0 = (int)(world_x_38 - m->x_34) - 5;
-    int y0 = (int)(world_y_3c - m->y_38) - 5;
-    float fx = m->x_34;
+    C_vt621200* m = master_08;
+    int x0 = (int)(world_x_38 - m->radius_x_34) - 5;
+    int y0 = (int)(world_y_3c - m->radius_y_38) - 5;
+    float fx = m->radius_x_34;
     fx += world_x_38;
     int x1 = (int)fx + 5;
-    int y1 = (int)(m->y_38 + world_y_3c) + 5;
+    int y1 = (int)(m->radius_y_38 + world_y_3c) + 5;
     Map531960* map = (Map531960*)((C_vt62D238*)owner_0C->map_8c)->map_34;
     int w = map->width_8;
     int h = map->height_c;
@@ -5692,8 +5667,8 @@ void C_vt627428::M_531960()
                         dx = -dx;
                     if (dy < g_61C584)
                         dy = -dy;
-                    float r = ((Unit627428*)master_08)->x_34;
-                    r += ((Unit627428*)um)->x_34;
+                    float r = master_08->radius_x_34;
+                    r += ((C_vt621200*)um)->radius_x_34;
                     if (dx < r && dy < r)
                         u->Cancel_52F320();
                 }
@@ -5805,11 +5780,10 @@ void __cdecl sub_532F10(C_vt627428* u, float f)
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
 // attached object of kind 0x46 through 0x5372E0 / 0x537290.
 struct List537610 { C_vt627428** arr; int count; };
-struct Master537610 { char pad_00[0x140]; float f140; };
 MATCH_FUNC(0x537610)
 void C_vt627428::M_537610()
 {
-    if (objects_24 && ((Master537610*)master_08)->f140 > g_61C584) {
+    if (objects_24 && ((C_vt620E50*)master_08)->reload_time_140 > g_61C584) {
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
@@ -5824,7 +5798,7 @@ void C_vt627428::M_537610()
 MATCH_FUNC(0x537690)
 void C_vt627428::M_537690()
 {
-    if (objects_24 && ((Master537610*)master_08)->f140 > g_61C584) {
+    if (objects_24 && ((C_vt620E50*)master_08)->reload_time_140 > g_61C584) {
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
@@ -5858,8 +5832,6 @@ public:
 struct List533A80 { void* arr; int count; };
 #include "app/C_vt61D890.hpp"   // unit AI (stance 0x4174A0)
 class B435DF0 { public: void SetType_435DF0(M533A80* t); };
-class Item537510Master { public: char pad_00[4]; unsigned char kind_04; };
-class B52AF50 { public: void Attach_52AF50(C_vt627428* o); void Detach_52AF90(C_vt627428* o); };
 MATCH_FUNC(0x533A80)
 void C_vt627428::SetType_533A80(M533A80* t)
 {
@@ -6137,11 +6109,11 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
 MATCH_FUNC(0x537510)
 void C_vt627428::Attach_537510(C_vt627428* o)
 {
-    if (((Item537510Master*)o->master_08)->kind_04 == 0x46) {
+    if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
         o->AddRate_537290(&field_198, v);
     }
-    ((B52AF50*)this)->Attach_52AF50(o);
+    ((C_vt627094*)this)->Attach_52AF50(o);
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && ((List533A80*)objects_24)->count == 1) {
         ((Spr533A80*)sprite_list_18)->Stop_41A820(snd);
@@ -6152,14 +6124,14 @@ void C_vt627428::Attach_537510(C_vt627428* o)
 MATCH_FUNC(0x537590)
 void C_vt627428::Detach_537590(C_vt627428* o)
 {
-    if (((Item537510Master*)o->master_08)->kind_04 == 0x46) {
+    if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
         o->SubRate_5372E0(&field_198, v);
     }
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && ((List533A80*)objects_24)->count == 1)
         ((Spr533A80*)sprite_list_18)->Stop_41A820(snd);
-    ((B52AF50*)this)->Detach_52AF90(o);
+    ((C_vt627094*)this)->Detach_52AF90(o);
     if (!objects_24 || !((List533A80*)objects_24)->count)
         *(int*)&field_198 = ((M533A80*)master_08)->rate_194;
 }

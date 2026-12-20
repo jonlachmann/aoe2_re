@@ -197,14 +197,11 @@ void C_vt61CE24::Attach_408770(short id)
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
 // id itself as the class key.
-class T4087D0Types {
-public:
-    void* Find_474430(int id);
-};
+#include "ui/C_vt621200.hpp"   // folded: T48D580Type, T48CB20Proto, T48F990Master, T4087D0Types
 MATCH_FUNC(0x4087D0)
 void C_vt61CE24::AttachById_4087D0(int a1)
 {
-    void* t = ((T4087D0Types*)master_08)->Find_474430(a1);
+    void* t = ((C_vt620C7C*)master_08)->FindAct_474430(a1);
     if (t && !actions_130->Find_4060B0(a1)) {
         T61CE24Action* e = actions_130->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
         if (e)
@@ -1261,15 +1258,11 @@ void C_vt61CE24::SetGraphic_48CAE0(void* p)
 
 // 0x48CB20 — vtable +0xC4: base 0x529AB0; a resulting unit of type class
 // >= 30 gets this unit's +0xB8 through its slot +0xC0.
-struct T48CB20Proto {
-    char pad_00[4];
-    unsigned char type_04;
-};
 MATCH_FUNC(0x48CB20)
 void* C_vt61CE24::Corpse_48CB20()
 {
     C_vt61CE24* u = (C_vt61CE24*)C_vt627094::Corpse_529AB0();
-    if (u && ((T48CB20Proto*)u->master_08)->type_04 >= 30)
+    if (u && u->master_08->type_04 >= 30)
         u->SetAngle_48D470(*(void**)&angle_B8);
     return u;
 }
@@ -1625,12 +1618,6 @@ void C_vt61CE24::Post_48D550()
 // W8 sched.sh: table chain prio 72 > index chain 70 (one load longer), so any
 // source shape with the same IL loads the chain first; inline TabAt(idx, owner)
 // is worse. Recommend park.
-struct T48D580Type {
-    char pad_00[0x34];
-    float radius_34;              // +0x34
-    char pad_38[0x6e - 0x38];
-    short color_6e;               // +0x6E
-};
 struct T48D580Owner { char pad_00[0x8c]; C_vt62D238* f8c; };
 extern int g_66dfd4;
 extern int g_66e3f4;
@@ -1644,10 +1631,10 @@ int C_vt61CE24::CanStand_48D580(float x, float y)
     if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
         return 0;
     C_vt62D238* pl = ((T48D580Owner*)owner_int_0c)->f8c;
-    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[((T48D580Type*)master_08)->color_6e]);
+    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
     if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
-    g_66db74->Set_49C2F0(1, ((T48D580Type*)master_08)->radius_34);
+    g_66db74->Set_49C2F0(1, master_08->radius_x_34);
     g_66dfd4 = id_04;
     g_66db74->Set_49C270(1, &g_66dfd4, 1);
     g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
@@ -1669,10 +1656,10 @@ int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
     if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
         return 0;
     C_vt62D238* pl = ((T48D580Owner*)owner_int_0c)->f8c;
-    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[((T48D580Type*)master_08)->color_6e]);
+    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
     if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
-    g_66db74->Set_49C2F0(1, ((T48D580Type*)master_08)->radius_34);
+    g_66db74->Set_49C2F0(1, master_08->radius_x_34);
     if (ids && n > 0) {
         g_66db74->Set_49C270(1, ids, n);
     } else {
@@ -1755,9 +1742,9 @@ int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
         return 0;
     T48D8D0Pts pts(-1);
     g_66dfc0 = id;
-    int c = g_66db74->Color_49C070(((void**)((T48D580Owner*)owner_int_0c)->f8c->tbl_60)[((T48D580Type*)master_08)->color_6e]);
+    int c = g_66db74->Color_49C070(((void**)((T48D580Owner*)owner_int_0c)->f8c->tbl_60)[master_08->terrain_table_6E]);
     g_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
-    int r = g_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, ((T48D580Type*)master_08)->radius_34,
+    int r = g_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
                                              u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
                                              ((T48D8D0Owner*)owner_int_0c)->f9c, 0, 0, 1);
     if (r != 0 && r != 1)
@@ -1803,7 +1790,7 @@ int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
     int* zid = (&this->sound_id_70);
     if (*zid == -1) {
         C_vt62D238* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
-        void* t = ((void**)w->tbl_60)[((T48D580Type*)master_08)->color_6e];
+        void* t = ((void**)w->tbl_60)[master_08->terrain_table_6E];
         int f = w->tbl_cols_5e;
         ((T48DA30Map*)w->map_34)->zones_8eec->Make_5EC5D0(t, f, zid);
     }
@@ -2222,7 +2209,7 @@ void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
     int* zid = (&this->sound_id_70);
     if (*zid == -1) {
         C_vt62D238* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
-        void* t = ((void**)w->tbl_60)[((T48D580Type*)master_08)->color_6e];
+        void* t = ((void**)w->tbl_60)[master_08->terrain_table_6E];
         int f = w->tbl_cols_5e;
         ((T48DA30Map*)w->map_34)->zones_8eec->Make_5EC5D0(t, f, zid);
     }
@@ -2731,9 +2718,9 @@ float C_vt61CE24::Range_48F860(float a1, float a2, float a3, int a4)
     float range;
     T48F860Sub* sub = (T48F860Sub*)sprite_10;
     if (sub && sub->scale_64 > 0.0)
-        range = ((T48F860Proto*)master_08)->range_c4 * sub->scale_64;
+        range = ((C_vt620D6C*)master_08)->speed * sub->scale_64;
     else
-        range = ((T48F860Proto*)master_08)->range_c4;
+        range = ((C_vt620D6C*)master_08)->speed;
     if (a2 > range)
         return range;
     if (a2 < g_61c584)
@@ -2795,14 +2782,10 @@ int C_vt61CE24::Follow_48F980()
 // declaration orders, switch vs if-chain, a shared loop counter, permute.py
 // (12 rounds, no gain), per-function pragmas.
 #include "engine-late/T5E5CF0Map.hpp"
-struct T48F990Master {            // unit master view: +0x16 class
-    char pad_00[0x16];
-    short class_16;               // +0x16
-};
 struct T48F990Obj {               // object found by the obstruction scan
     char pad_00[4];
     int id_04;                    // +0x04
-    T48F990Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
 };
 struct T48F990Hit { char pad_00[8]; T48F990Obj* obj_08; };
 class T48F990Quad {
@@ -2842,7 +2825,7 @@ int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, flo
 int __cdecl sub_48BF10(int a1);
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((C_vt62D238*)owner_0c->world_8c)
-#define CLS48(o) (((T48F990Master*)(o)->master_08)->class_16)
+#define CLS48(o) (((C_vt621200*)(o)->master_08)->cls_16)
 static inline C_vt62D238* W48() { return g_6645c4->world_41C; }
 static inline Vector3* Last48(T48EAE0Pts* p)
 {
@@ -3338,7 +3321,7 @@ int C_vt61CE24::FollowPath_48F990()
                         if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
                             hitTarget = 1;
                         if (grp && !grp->M_46C690(id_04)) {
-                            short c = ((T48F990Hit*)g_66e380[i])->obj_08->master_08->class_16;
+                            short c = ((T48F990Hit*)g_66e380[i])->obj_08->master_08->cls_16;
                             if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
                                 continue;
                         }
@@ -4235,7 +4218,7 @@ void* C_vt61CE24::Make_5274A0()
 MATCH_FUNC(0x52AE20)
 bool C_vt61CE24::Less_52AE20()
 {
-    if (Value() < ((S52AE20B*)master_08)->field_30)
+    if (Value() < master_08->garrison_capacity_30)
         return true;
     return false;
 }

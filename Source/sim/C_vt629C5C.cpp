@@ -760,14 +760,11 @@ struct S574CA0Game {
     char pad_00[0x8c];
     C_vt62D238* world_8c;
 };
-struct S574CA0Type {
-    char pad_00[0x16];
-    short kind_16;
-};
+#include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
 struct S574CA0Obj {
     char pad_00[4];
     int id_4;
-    S574CA0Type* type_8;
+    C_vt621200* type_8;
     char pad_0c[0x38 - 0x0c];
     float x_38;
     float y_3c;
@@ -1133,7 +1130,7 @@ int S574CA0::Update_574CA0()
                     S574CA0Obj* obj = ((S574CA0Obj*)player_f4->game_f0->world_8c->GetObject_5EA420(player_f4->ids_1990.At(k - 1)));
                     if (obj && obj->state_48 == 0) {
                         int busy = player_f4->Find_410F40(-1, -1, -1, 0x25a, -1, obj->id_4, -1, -1, -1, -1);
-                        bool wall = obj->type_8->kind_16 == 0x1b;
+                        bool wall = obj->type_8->cls_16 == 0x1b;
                         if (!busy && (!wall || n < 2)) {
                             S574CA0Pt pt;
                             pt.x = (int)obj->x_38;
@@ -1286,39 +1283,38 @@ int C_vt629C5C::MoveBeside_5754B0(int id, float x0, float y0, float x1, float y1
 // (2/0x14/0x15/0x16/0x35, also sorted into +0x148..+0x178); a class-3
 // building records its position at +0x1078 when it is the AI's first town
 // center (0x6D) or a dock/etc. within sn[74] of it.
-struct T575660Type { char pad_00[0x10]; short id_10; char pad_12[4]; short class_16; };
 MATCH_FUNC(0x575660)
 void C_vt629C5C::Add_575660(T629C5CUnit* u)
 {
-    if (((T575660Type*)u->master_08)->class_16 == 4) {
+    if (u->master_08->cls_16 == 4) {
         list_f8.AddUniqueR(u->id_04);
         return;
     }
-    if (((T575660Type*)u->master_08)->class_16 == 0 || ((T575660Type*)u->master_08)->class_16 == 0x18 || ((T575660Type*)u->master_08)->class_16 == 6 || ((T575660Type*)u->master_08)->class_16 == 0x19 || ((T575660Type*)u->master_08)->class_16 == 0x1a || ((T575660Type*)u->master_08)->class_16 == 0xc || ((T575660Type*)u->master_08)->class_16 == 0x23
-        || ((T575660Type*)u->master_08)->class_16 == 0x17 || ((T575660Type*)u->master_08)->class_16 == 0x24 || ((T575660Type*)u->master_08)->class_16 == 0x1c || ((T575660Type*)u->master_08)->class_16 == 0x12 || ((T575660Type*)u->master_08)->class_16 == 0xd || ((T575660Type*)u->master_08)->class_16 == 0x2c
-        || ((T575660Type*)u->master_08)->class_16 == 0x2e || ((T575660Type*)u->master_08)->class_16 == 0x2d || ((T575660Type*)u->master_08)->class_16 == 0x2f || ((T575660Type*)u->master_08)->class_16 == 0x32 || ((T575660Type*)u->master_08)->class_16 == 0x33 || ((T575660Type*)u->master_08)->class_16 == 0x36
-        || ((T575660Type*)u->master_08)->class_16 == 0x37 || ((T575660Type*)u->master_08)->class_16 == 0x39 || ((T575660Type*)u->master_08)->class_16 == 0x38 || ((T575660Type*)u->master_08)->class_16 == 0x2b) {
+    if (u->master_08->cls_16 == 0 || u->master_08->cls_16 == 0x18 || u->master_08->cls_16 == 6 || u->master_08->cls_16 == 0x19 || u->master_08->cls_16 == 0x1a || u->master_08->cls_16 == 0xc || u->master_08->cls_16 == 0x23
+        || u->master_08->cls_16 == 0x17 || u->master_08->cls_16 == 0x24 || u->master_08->cls_16 == 0x1c || u->master_08->cls_16 == 0x12 || u->master_08->cls_16 == 0xd || u->master_08->cls_16 == 0x2c
+        || u->master_08->cls_16 == 0x2e || u->master_08->cls_16 == 0x2d || u->master_08->cls_16 == 0x2f || u->master_08->cls_16 == 0x32 || u->master_08->cls_16 == 0x33 || u->master_08->cls_16 == 0x36
+        || u->master_08->cls_16 == 0x37 || u->master_08->cls_16 == 0x39 || u->master_08->cls_16 == 0x38 || u->master_08->cls_16 == 0x2b) {
         list_118.AddUniqueR(u->id_04);
         return;
     }
-    if (((T575660Type*)u->master_08)->class_16 == 0x13) {
+    if (u->master_08->cls_16 == 0x13) {
         list_198.AddUniqueR(u->id_04);
         return;
     }
-    if (((T575660Type*)u->master_08)->class_16 == 2 || ((T575660Type*)u->master_08)->class_16 == 0x14 || ((T575660Type*)u->master_08)->class_16 == 0x16 || ((T575660Type*)u->master_08)->class_16 == 0x15 || ((T575660Type*)u->master_08)->class_16 == 0x35) {
+    if (u->master_08->cls_16 == 2 || u->master_08->cls_16 == 0x14 || u->master_08->cls_16 == 0x16 || u->master_08->cls_16 == 0x15 || u->master_08->cls_16 == 0x35) {
         list_138.AddUniqueR(u->id_04);
-        if (((T575660Type*)u->master_08)->class_16 == 2)
+        if (u->master_08->cls_16 == 2)
             list_168.AddUniqueR(u->id_04);
-        if (((T575660Type*)u->master_08)->class_16 == 0x14)
+        if (u->master_08->cls_16 == 0x14)
             list_178.AddUnique(u->id_04);
-        if (((T575660Type*)u->master_08)->class_16 == 0x16 || ((T575660Type*)u->master_08)->class_16 == 0x35)
+        if (u->master_08->cls_16 == 0x16 || u->master_08->cls_16 == 0x35)
             list_148.AddUniqueR(u->id_04);
-        if (((T575660Type*)u->master_08)->class_16 == 0x15)
+        if (u->master_08->cls_16 == 0x15)
             list_158.AddUnique(u->id_04);
         return;
     }
-    if (((T575660Type*)u->master_08)->class_16 == 3) {
-        short t = ((T575660Type*)u->master_08)->id_10;
+    if (u->master_08->cls_16 == 3) {
+        short t = u->master_08->id_10;
         if (t == 0x6d) {
             C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (tc == (C_vt627094*)u || !tc)
@@ -2883,9 +2879,8 @@ static inline int ContainsRef(T629C5CList& l, const int& v)
 // units leave +0xF8/+0x118/+0x138 (0x575C20). Groups 0x68 in task 10 reset
 // when their partner group is gone, else promote the partner from 0xE to
 // 0xD once its leader holds units.
-struct T579070F { char pad_00[0x30]; float hp_30; char pad_34[0x44 - 0x34]; float f44; };
+#include "sim/C_vt627094.hpp"   // folded: T579070F, T579070U
 #include "ui/T49AD80List.hpp"
-struct T579070U { char pad_00[0x24]; T49AD80List* held_24; };
 MATCH_FUNC(0x579070)
 void C_vt629C5C::Prune_579070()
 {
@@ -2896,7 +2891,7 @@ void C_vt629C5C::Prune_579070()
             continue;
         if (ContainsRef(list_cc8, list_f8.At(i)))
             continue;
-        if (o->Get_407C70() == 0.0 && ((T579070F*)o)->f44 > 0.0f && !o->M_48E300() && o->ActionState_408B90() <= 2) {
+        if (o->Get_407C70() == 0.0 && ((C_vt627094*)o)->attribute_amount_held_44 > 0.0f && !o->M_48E300() && o->ActionState_408B90() <= 2) {
             C_vt627094* s = player_f4->sites_1658.Site_566C80(o);
             if (s) {
                 C_vt629C5C_World* w = player_f4->info_f0;
@@ -2913,17 +2908,17 @@ void C_vt629C5C::Prune_579070()
     }
     for (i = 0; i < list_f8.count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.At(i));
-        if (!o || ((T579070F*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
+        if (!o || ((C_vt627094*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
             Drop_575C20(list_f8.At(i));
     }
     for (i = 0; i < list_118.count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(i));
-        if (!o || ((T579070F*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
+        if (!o || ((C_vt627094*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
             Drop_575C20(list_118.At(i));
     }
     for (i = 0; i < list_138.count; i++) {
         T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(list_138.At(i));
-        if (!o || ((T579070F*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
+        if (!o || ((C_vt627094*)o)->hp_30 < 1.0f || !o->Get_52BDA0())
             Drop_575C20(list_138.At(i));
     }
     for (T629C5CGroup* g = groups_a1c.next_38; g != &groups_a1c; g = g->next_38) {
@@ -2950,7 +2945,7 @@ void C_vt629C5C::Prune_579070()
         if (!u || u->ActionState_408B90() != 2 || h->sub_f8 != 0xe)
             continue;
         C_vt61CE24* l = (C_vt61CE24*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
-        if (l && ((T579070U*)l)->held_24 && ((T579070U*)l)->held_24->count_4 > 0)
+        if (l && ((C_vt627094*)l)->objects_24 && ((C_vt627094*)l)->objects_24->count_4 > 0)
             h->sub_f8 = 0xd;
     }
 }
@@ -3388,7 +3383,7 @@ int C_vt629C5C::Collect_57A910(int v, int cmp, int reset, int chk)
             any = 1;
         else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
             C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Target_412C00());
-            if (!q || ((T575660Type*)q->master_08)->class_16 == 0x1b)
+            if (!q || q->master_08->cls_16 == 0x1b)
                 any = 1;
         }
         if (cmp < 0) {
@@ -3431,7 +3426,7 @@ int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
             any = 1;
         else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
             C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Target_412C00());
-            if (!q || ((T575660Type*)q->master_08)->class_16 == 0x1b)
+            if (!q || q->master_08->cls_16 == 0x1b)
                 any = 1;
         }
         if (cmp < 0) {
@@ -3458,7 +3453,7 @@ int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
             continue;
         if (ContainsRef(list_cc8, list_118.At(i)))
             continue;
-        short c = ((T575660Type*)o->master_08)->class_16;
+        short c = o->master_08->cls_16;
         if (c != 0x12 && c != 0xd && c != 0x36)
             continue;
         char any = 0;
@@ -3466,7 +3461,7 @@ int C_vt629C5C::Collect_57ABE0(int v, int cmp, int chk)
             any = 1;
         else if (chk && o->Get_52BDA0()->Id_5BF820() == 0x258) {
             C_vt61CE24* q = player_f4->info_f0->clock_8c->GetObject_5EA420(o->Get_52BDA0()->Target_412C00());
-            if (!q || ((T575660Type*)q->master_08)->class_16 == 0x1b)
+            if (!q || q->master_08->cls_16 == 0x1b)
                 any = 1;
         }
         if (cmp < 0) {
@@ -4038,7 +4033,7 @@ int C_vt629C5C::Order_57C830(int id, T629C5CUnit* t)
         if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, -1, 0, -1, -1, 0))
             return 0;
     } else if (!sub_4A7CC0(o, t, o->Position_407CB0(), t->Position_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0)) {
-        if (((T575660Type*)t->master_08)->id_10 != 0x114 && ((T575660Type*)t->master_08)->class_16 != 0x1b)
+        if (t->master_08->id_10 != 0x114 && t->master_08->cls_16 != 0x1b)
             Retaskable_580B60(t->id_04);
         return 0;
     }

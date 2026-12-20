@@ -1270,14 +1270,14 @@ bool C_vt62B308::M_59B730(int x0, int y0, int x1, int y1, int a5)
 // 0x59B780 — for every object of kind `kind` on the tiles of the rect, call
 // its slot +0x70.
 #ifndef MATCHED_NATIVE
-struct S59B780Type { char pad_00[4]; char kind_4; };
+#include "ui/C_vt621200.hpp"   // folded: S59B780Type
 struct S59B780Obj {
 #define S59BVT4(n) virtual void p##n##0(); virtual void p##n##1(); virtual void p##n##2(); virtual void p##n##3();
     S59BVT4(0) S59BVT4(4) S59BVT4(8) S59BVT4(12) S59BVT4(16) S59BVT4(20) S59BVT4(24)
 #undef S59BVT4
     virtual void V70();     // +0x70
     char pad_04[4];
-    S59B780Type* type_8;    // +0x08
+    C_vt621200* type_8;    // +0x08
 };
 struct S59B780Tile {        // 0x1C bytes
     char pad_00[0xd];
@@ -1297,7 +1297,7 @@ bool C_vt62B308::M_59B780(int x0, int y0, int x1, int y1, char kind)
             S59B780Tile* t = &((S59B780Tile**)((C_vt6213C0*)this)->rows)[y][x];
             for (int i = 0; i < t->count_d; i++) {
                 S59B780Obj* o = t->objs_14[i];
-                if (o->type_8->kind_4 == kind)
+                if (o->type_8->type == kind)
                     o->V70();
                 n++;
             }

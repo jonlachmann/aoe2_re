@@ -27,16 +27,7 @@ struct ScorePlayer5C30C0;
 class C_cluster_5C30C0;
 
 // Unit master (type record) fields the victory checks read.
-struct ScoreMaster5C30C0 {
-    char pad_00[8];
-    char* name_8;                 // +0x08 type name (0x5D15A0)
-    char pad_0c[0x10 - 0x0c];
-    short f10;                    // +0x10 (0x56E5E0)
-    short id;                     // +0x12 unit type id
-    char pad_14[0x34 - 0x14];
-    float radius_x;               // +0x34
-    float radius_y;               // +0x38
-};
+#include "ui/C_vt621200.hpp"   // folded: ScoreMaster5C30C0
 
 // Game object fields the victory checks read.
 #include "sim/C_vt627094.hpp"   // folded: ScoreObj5C30C0
@@ -84,7 +75,7 @@ struct ScoreNode5C30C0 {
 // Player fields the score code reads.
 struct ScorePlayer5C30C0 {
     char pad_00[0x74];
-    ScoreMaster5C30C0** masters_74; // +0x74 unit type table (0x5D15A0)
+    C_vt621200** masters_74; // +0x74 unit type table (0x5D15A0)
     ScoreObjList5C30C0* objects;  // +0x78
     char pad_7c[0x84 - 0x7c];
     C_cluster_5C30C0* score;      // +0x84

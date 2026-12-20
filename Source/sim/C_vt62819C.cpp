@@ -54,13 +54,7 @@ C_vt62819C* C_vt62819C::D_53D8E0(int flags)
 // ---- batch 18 (u1): 0x62819C action (type 0x65) ----
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class T53D900Unit {
-public:
-    char pad_00[0x0c];
-    C_vt622368* owner_0c;       // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c, z_40;       // +0x38
-};
+#include "sim/C_vt627094.hpp"   // folded: T53D900Unit
 // Two distinct declared names for the same +0x5C slot keep the two code-3
 // call sites separate (VC6 merges identical indirect calls otherwise).
 #define DECL24(p) virtual void p##00(); virtual void p##01(); virtual void p##02(); virtual void p##03(); \
@@ -112,16 +106,16 @@ public:
     void* type_30;                // +0x30
     char pad_34[0x40 - 0x34];
     int f40;                      // +0x40
-    void M_409AD0(T53D900Unit* t);
+    void M_409AD0(C_vt627094* t);
 };
 // 0x53D900 — ctor (unit, type, target): base action 0x409600(unit, 1),
 // vptr 0x62819C, code 0x65; aims at a same-owner target's position.
 class C_vt62819C_53D900 : public B53D900Action {
 public:
-    C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit* target);
+    C_vt62819C_53D900(C_vt627094* unit, void* type, C_vt627094* target);
 };
 MATCH_FUNC(0x53D900)
-C_vt62819C_53D900::C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit* target)
+C_vt62819C_53D900::C_vt62819C_53D900(C_vt627094* unit, void* type, C_vt627094* target)
     : B53D900Action(unit, 1)
 {
     code_04 = 0x65;
@@ -129,9 +123,9 @@ C_vt62819C_53D900::C_vt62819C_53D900(T53D900Unit* unit, void* type, T53D900Unit*
     f40 = 0;
     if (target && unit->owner_0c->player_id == target->owner_0c->player_id) {
         ((C_vt62819C*)this)->SetTarget_53E7E0((C_vt61CE24*)target);
-        x_20 = target->x_38;
-        y_24 = target->y_3c;
-        z_28 = target->z_40;
+        x_20 = target->world_x_38;
+        y_24 = target->world_y_3c;
+        z_28 = target->world_z_40;
     }
 }
 
@@ -473,15 +467,7 @@ void C_vt62819C::SetState_53DAC0(unsigned char s)
 class C_vt627428;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53DAC0World, T53E1C0World, T53E790Objs
 #include "ui/C_vt622368.hpp"   // folded: T53E1C0Player, T53FB30Player, T53FE60Player
-class T53E1C0Master {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x2a - 0x12];
-    short hp_2a;                  // +0x2A
-    char pad_2c[0x104 - 0x2c];
-    float rate_104;               // +0x104
-};
+#include "ui/C_vt621200.hpp"   // folded: T53E1C0Master
 #include "sim/C_vt627428.hpp"   // folded: T53E1C0Obj
 class T53E1C0Lvl { public: char pad_00[0x194]; unsigned char workers_194; };
 MATCH_FUNC(0x53E1C0)
@@ -497,7 +483,7 @@ char C_vt62819C::Update_53E1C0()
     if (target2Id_1C != -1 && !((C_vt627428*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((C_vt627428*)target_10)->object_state_48 && timer_2C == 0.0f) {
-        if (((C_vt627428*)target_10)->hp_30 > 1.0f && ((T53E1C0Master*)((C_vt627428*)target_10)->master_08)->hp_2a > ((C_vt627428*)target_10)->hp_30) {
+        if (((C_vt627428*)target_10)->hp_30 > 1.0f && ((C_vt621200*)((C_vt627428*)target_10)->master_08)->hit_points_2a > ((C_vt627428*)target_10)->hp_30) {
             ((C_vt627428*)actor_08)->Set_52C120();
             C_vt627428* u = (C_vt627428*)actor_08;
             C_vt627428* t = (C_vt627428*)target_10;
@@ -565,7 +551,7 @@ char C_vt62819C::Update_53E1C0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((T53E1C0Master*)((C_vt627428*)actor_08)->master_08)->rate_104 * task_30->workValue1_1c;
+            rate = ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)((C_vt627428*)actor_08)->master_08)->work_rate_104 * task_30->workValue1_1c;
             if (target_10) {
                 float n = ((T53E1C0Lvl*)this->Target_53E790())->workers_194;
                 if (n > 1.0f)
@@ -574,7 +560,7 @@ char C_vt62819C::Update_53E1C0()
         }
         if (target_10 && !((C_vt627428*)target_10)->M_52F5D0(rate))
             break;
-        if (target_10 && (((T53E1C0Master*)((C_vt627428*)target_10)->master_08)->id_10 == 0x32 || ((T53E1C0Master*)((C_vt627428*)target_10)->master_08)->id_10 == 0xc7)) {
+        if (target_10 && (((C_vt621200*)((C_vt627428*)target_10)->master_08)->id_10 == 0x32 || ((C_vt621200*)((C_vt627428*)target_10)->master_08)->id_10 == 0xc7)) {
             timer_2C = -1.0f;
             break;
         }

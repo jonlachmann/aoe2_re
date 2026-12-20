@@ -27,23 +27,16 @@ C_vt628608* C_vt628608::Init_541050(int a1, int a2)
 // 0x541080 — vtable +0x1C: code 100, and deselect a selected unit.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"
-class U541080 {
-public:
-    char pad_00[0x0c];
-    C_vt622368* owner_0c;         // +0x0C
-    char pad_10[0x36 - 0x10];
-    unsigned char sel_36;         // +0x36
-    unsigned char sel_37;         // +0x37
-};
+#include "sim/C_vt627094.hpp"   // folded: U541080
 MATCH_FUNC(0x541080)
 void C_vt628608::Activate_541080(char a)
 {
     SetState_4015F0(100);
-    U541080* u = ((U541080*)actor_08);
-    if (u->sel_36 & 1)
+    C_vt627094* u = ((C_vt627094*)actor_08);
+    if (u->selected_36 & 1)
     {
         u->owner_0c->SelectRemove_4AD860((S622368Item*)u);
-        ((U541080*)actor_08)->sel_37 = 0;
+        ((C_vt627094*)actor_08)->sel_group_37 = 0;
     }
 }
 #endif

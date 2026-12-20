@@ -73,7 +73,7 @@ MATCH_FUNC(0x542B40)
 void C_vt6287CC::Activate_542B40(char a)
 {
     if (target_10) {
-        short c = ((TActMaster*)((C_vt61CE24*)target_10)->master_08)->class_16;
+        short c = ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->cls_16;
         if (c != 0x15 && c != 2 && c != 0x14 && c != 0x16 && c != 0x35)
             SetState_4015F0(4);
     } else
@@ -170,7 +170,7 @@ class C_vt61CE24;
 #include "engine-late/C_vt62D238.hpp"   // folded: T542E00World
 class T542E00Res { public: char pad_000[0x164]; float rate_164; float range_168; };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-class T542E00Master { public: char pad_00[0x104]; float rate_104; };
+#include "ui/C_vt621200.hpp"   // folded: T542E00Master
 #include "app/C_vt61CE24.hpp"   // folded: T542E00Obj
 MATCH_FUNC(0x542E00)
 char C_vt6287CC::Update_542E00()
@@ -253,7 +253,7 @@ char C_vt6287CC::Update_542E00()
             targetZ_28 = ((C_vt61CE24*)target_10)->world_z_40;
             actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0);
         }
-        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T542E00Master*)actor_08->master_08)->rate_104 * task_30->workValue1_1c;
+        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
         float m = ((T542E00Res*)actor_08->owner_0c->attrs)->rate_164;
         if (m > 0.0f)
             amount *= m;

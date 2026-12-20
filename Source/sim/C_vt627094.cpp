@@ -1459,7 +1459,7 @@ int C_vt627094::Get_529B60(__int16 a2)
 // fields, the +0x5C id list and the sprite record (0x41A630).
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 struct Target529B90 { char pad_00[0x72]; short id_72; };
-struct Link529B90 { char pad_00[4]; int id_04; };
+#include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
 #include "app/C_vt61DDB0.hpp"
 MATCH_FUNC(0x529B90)
 void C_vt627094::Save_529B90(int fd)
@@ -1477,7 +1477,7 @@ void C_vt627094::Save_529B90(int fd)
     if (!inside_obj_20)
         link = -1;
     else
-        link = ((Link529B90*)inside_obj_20)->id_04;
+        link = inside_obj_20->id_04;
     sub_4BEBD0(fd, &link, 4);
     sub_4BEBD0(fd, &hp_30, 4);
     sub_4BEBD0(fd, &object_state_48, 1);
@@ -1725,13 +1725,6 @@ void C_vt627094::SpriteGraphic_52A410(int g, int a)
 // of the type, then report it through vtable +0x170 (event 0x20B).
 #define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-class T52A460Self {
-public:
-    T52A460_PAD10(a) T52A460_PAD10(b) T52A460_PAD10(c) T52A460_PAD10(d) T52A460_PAD10(e)
-    T52A460_PAD10(f) T52A460_PAD10(g) T52A460_PAD10(h) T52A460_PAD10(i)
-    virtual void j0(); virtual void j1();
-    virtual void Notify_170(int a, int b, int ev, int player, int c, int d);  // +0x170
-};
 static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
 {
     if (cur == ((int)(C_cluster_525610*)from->standing_graphic_18))
@@ -1778,7 +1771,7 @@ void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
     if (object_state_48 == 2)
         Explore_F0(o, 0, -1, 0);
     GiveAttrs_5275B0();
-    ((T52A460Self*)this)->Notify_170(id_04, id_04, 0x20b, o->player_id, 0, 0);
+    this->M_407BF0(id_04, id_04, 0x20b, o->player_id, 0, 0);
 }
 
 // 0x52A5A0 — vtable +0x50: set attribute mode to v: 0 = maximum hit points
@@ -2460,11 +2453,6 @@ public:
     float f34;                    // +0x34 half width
     float f38;                    // +0x38 half height
 };
-class T52B9C0Obj {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c();
-    virtual int Fit(float x, float y);                              // +0x134
-};
 struct T52BDA0Pos {
     char pad_00[0x16c];
     float x_16c;                  // +0x16C
@@ -2494,7 +2482,7 @@ char C_vt627094::Scatter_52B840(int zone)
     for (int i = objects_24->count_4 - 1; i >= 0; i--) {
         C_vt627094* t = (C_vt627094*)objects_24->data_0[i];
         while (k > 0) {
-            if (Place_52B9C0(zone, &px, &py, (T52B9C0Type*)t->master_08, (T52B9C0Obj*)t, x[k], y[k], w[k], h[k])) {
+            if (Place_52B9C0(zone, &px, &py, (T52B9C0Type*)t->master_08, t, x[k], y[k], w[k], h[k])) {
                 t->SetPos_52B820(world_x_38, world_y_3c, world_z_40);
                 t->M_52AF30();
                 t->SetLocation_48CF00(px, py, world_z_40);
@@ -2523,7 +2511,7 @@ char C_vt627094::Scatter_52B840(int zone)
 // and accepted by the object (+0x134). Cases 0/1 differ in source shape only
 // (the original does not tail-merge them).
 MATCH_FUNC(0x52B9C0)
-char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, T52B9C0Obj* t, float ox, float oy, float w, float h)
+char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, C_vt627094* t, float ox, float oy, float w, float h)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -2565,7 +2553,7 @@ char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, T
         }
         if (tt->CanPlace(owner_0c, *px, *py, 0, 1, 1, 1, 0, 1, 1, 0, 0))
             continue;
-        if (t->Fit(*px, *py) == 1)
+        if (t->CanStand_48D580(*px, *py) == 1)
             return 1;
     }
     return 0;

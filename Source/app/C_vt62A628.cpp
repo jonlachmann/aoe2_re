@@ -27,7 +27,7 @@ void C_vt61D890::F_416D50(int id, float x, float y, float z)
     tx_3c = x;
     ty_40 = y;
     tz_44 = z;
-    O416D50* o = ((O416D50*)((U416D50*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
+    O416D50* o = ((O416D50*)((C_vt627094*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
     if (o != 0)
         targetType_38 = o->master_08->field_16;
 }

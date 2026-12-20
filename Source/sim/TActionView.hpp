@@ -7,14 +7,7 @@
 struct TActRes {                  // player +0xA8 attribute floats
     float f[0x2b4 / 4];
 };
-struct TActMaster {               // unit +0x08 (unit type)
-    char pad_00[4];
-    unsigned char kind_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-};
+#include "ui/C_vt621200.hpp"   // folded: TActMaster
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "app/C_vt61CE24.hpp"   // folded: TActUnit
 

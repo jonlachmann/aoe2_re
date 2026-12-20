@@ -3845,7 +3845,7 @@ void C_scr_game::ShowScores_4E03B0()
 // class/id into 13 buckets, show the three resource rows (+0x11E8/+0x11E4/
 // +0x11E0, strings 0x5014..0x5016) when the player has +0xA1C, then one row
 // per non-empty bucket (strings 0x5017..0x5022, 0x502B) and hide the rest.
-struct SGMaster_4E0A40 { char pad[0x10]; short id_10; char pad_12[4]; short type_16; };
+#include "ui/C_vt621200.hpp"   // folded: SGMaster_4E0A40, SGMaster_4E2CD0, SGMaster_4E3AB0, SGMaster_4E3D00, SGMaster_4E7A80, T4E4510Master
 class SGUnit_4E0A40 {
 public:
     VS4(t0) VS4(t1) VS4(t2) VS4(t3) VS4(t4) VS4(t5) VS4(t6) VS4(t7) VS4(t8) VS4(t9) VS4(t10)
@@ -3853,7 +3853,7 @@ public:
     VS4(t21) virtual void t22();
     virtual char V_164();
     int f4;
-    SGMaster_4E0A40* master_8;
+    C_vt621200* master_8;
 };
 struct SGObjList { int f0; SGUnit_4E0A40** objs_4; int count_8; };
 typedef int (__cdecl* Sprintf3_4E0A40)(char* dst, char* fmt, int a);
@@ -3878,7 +3878,7 @@ void C_scr_game::M_4E0A40()
     int n = player->list_78->count_8;
     for (int i = 0; i < n; i++) {
         SGUnit_4E0A40* u = pp[i];
-        switch (u->master_8->type_16) {
+        switch (u->master_8->cls_16) {
         case 4:
             if (u->V_164()) {
                 counts[9]++;
@@ -4408,7 +4408,6 @@ void C_scr_game::M_4E6C30()
 
 // Idle-unit cycling (0x4E7840 / 0x4E7930): units of the player's +0x78 list,
 // +0x20 is the unit this one is attached to (garrison/transport).
-struct SGMaster_4E7A80 { char pad[0x16]; short type_16; };
 class SGUnit_4E7A80 {
 public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9)
@@ -4416,7 +4415,7 @@ public:
     VS4(s20) VS4(s21) virtual void s58();
     virtual char V_164();
     int id_4;                     // +0x04
-    SGMaster_4E7A80* master_8;    // +0x08
+    C_vt621200* master_8;    // +0x08
     char pad_0c[0x20 - 0xc];
     SGUnit_4E7A80* owner_20;      // +0x20
     char pad_24[0x38 - 0x24];
@@ -4446,7 +4445,7 @@ void C_scr_game::NextIdleVillager_4E7840()
     SGUnit_4E7A80* o;
     SGUnit_4E7A80* s = ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
     if (s) {
-        int t = s->master_8->type_16;
+        int t = s->master_8->cls_16;
         if (t == 4 || t == 0x15 || t == 0x13 || t == 2)
             o = FindIdleVillager_4E7A80(s->id_4);
         else
@@ -4466,7 +4465,7 @@ void C_scr_game::NextIdleVillager_4E7840()
 
 static inline int IsMilitary_4E7930(SGUnit_4E7A80* u)
 {
-    int t = u->master_8->type_16;
+    int t = u->master_8->cls_16;
     if (u->b48 == 2 && (t == 0 || t == 6 || t == 0xc || t == 0xd || t == 0x12 || t == 0x16
                         || t == 0x17 || t == 0x18 || t == 0x1a || t == 0x1c || t == 0x23
                         || t == 0x24 || t == 0x2c || t == 0x2d || t == 0x2e || t == 0x2f
@@ -4493,7 +4492,7 @@ void C_scr_game::NextIdleMilitary_4E7930()
     SGUnit_4E7A80* o;
     SGUnit_4E7A80* s = ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
     if (s) {
-        int t = s->master_8->type_16;
+        int t = s->master_8->cls_16;
         if (s->b48 == 2 && (t == 0 || t == 6 || t == 0xc || t == 0xd || t == 0x12 || t == 0x16
                             || t == 0x17 || t == 0x18 || t == 0x1a || t == 0x1c || t == 0x23
                             || t == 0x24 || t == 0x2c || t == 0x2d || t == 0x2e || t == 0x2f
@@ -4548,7 +4547,7 @@ SGUnit_4E7A80* C_scr_game::FindIdleVillager_4E7A80(int id)
             HistoryReset_4E7C60(0);
         }
         SGUnit_4E7A80* o = objs[idx_s1];
-        int t = o->master_8->type_16;
+        int t = o->master_8->cls_16;
         if ((t == 4 || t == 0x15 || t == 0x13 || t == 2) && o->V_164()) {
             if (o->owner_20) {
                 if (!HistoryHas_4E7C10(o->owner_20->id_4, 0)) {
@@ -4655,7 +4654,7 @@ SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
             HistoryReset_4E7C60(1);
         }
         SGUnit_4E7A80* o = objs[idx];
-        int t = o->master_8->type_16;
+        int t = o->master_8->cls_16;
         if (o->b48 == 2 && (t == 0 || t == 6 || t == 0xc || t == 0xd || t == 0x12 || t == 0x16
                             || t == 0x17 || t == 0x18 || t == 0x1a || t == 0x1c || t == 0x23
                             || t == 0x24 || t == 0x2c || t == 0x2d || t == 0x2e || t == 0x2f
@@ -5620,8 +5619,7 @@ void C_scr_game::MenuKey_4E2C00()
 // that is owned by the player (or by a mutually allied type-2 player) and is
 // not of master type 0x3A/0x2A/1, through the world's +0x68 manager.
 class SGPly_4E2CD0;
-struct SGMaster_4E2CD0 { char pad[0x16]; short type_16; };
-struct SGSel_4E2CD0 { void* vptr; int f4; SGMaster_4E2CD0* master_8; SGPly_4E2CD0* owner_c; };
+struct SGSel_4E2CD0 { void* vptr; int f4; C_vt621200* master_8; SGPly_4E2CD0* owner_c; };
 class SGPly_4E2CD0 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -5654,7 +5652,7 @@ void C_scr_game::M_4E2CD0()
             if (!p->Ally_1C(o->owner_c->id_9c))
                 continue;
         }
-        short t = o->master_8->type_16;
+        short t = o->master_8->cls_16;
         if (t == 0x3a || t == 0x2a || t == 1)
             continue;
         game_1200->mgr_68->Select_58E080(o);
@@ -6103,8 +6101,7 @@ void C_scr_game::M_4E39D0(int id)
 
 // 0x4E3AB0 — go to the next of the player's objects of type idx (15 unit
 // kinds; town centre 0x6D falls back to 0x1BC): select it, centre the view.
-struct SGMaster_4E3AB0 { char pad[0x10]; short id_10; };
-struct SGObj_4E3AB0 { char pad[8]; SGMaster_4E3AB0* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
+struct SGObj_4E3AB0 { char pad[8]; C_vt621200* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
 class SGPly_4E3AB0 {
 public:
     SGObj_4E3AB0* NextOfType_59E570(int id, SGObj_4E3AB0* after);
@@ -6195,8 +6192,7 @@ void C_scr_game::M_4E3CD0()
 // selected building (+0x1214, master type 0x50): full queue posts 0xC10;
 // otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
 // afford" text when n was not; then latch the id and queue (0x58E590).
-struct SGMaster_4E3D00 { char pad[4]; char type_4; };
-struct SGObj_4E3D00 { char pad[8]; SGMaster_4E3D00* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
+struct SGObj_4E3D00 { char pad[8]; C_vt621200* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
 class SGPly_4E3D00 {
 public:
     char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
@@ -6213,7 +6209,7 @@ void C_scr_game::M_4E3D00(int id, short n)
     if (pnl_1070->Get_5A7940() == 3)
         pnl_1070->SetMode_5A7920(1);
     SGObj_4E3D00* obj = (SGObj_4E3D00*)player_1214;
-    if (obj == 0 || obj->master_8->type_4 != 0x50)
+    if (obj == 0 || obj->master_8->type != 0x50)
         return;
     short q = obj->queue_1e4;
     if (q >= 15) {
@@ -6453,7 +6449,6 @@ void C_scr_game::M_4E4490()
 // whose slot +0x164 test fails? Walks the 40-entry +0x1A8 object table.
 // The `cmp i,40; jge exit; jmp top` latch is an explicit `if (++i >= 40)
 // break;` inside while (1).
-class T4E4510Master { public: char pad_00[4]; unsigned char type_4; };
 class T4E4510Obj {
 public:
     VS4(s0) VS4(s1) VS4(s2) VS4(s3) VS4(s4) VS4(s5) VS4(s6) VS4(s7) VS4(s8) VS4(s9) VS4(s10) VS4(s11)
@@ -6461,7 +6456,7 @@ public:
     virtual void s160();
     virtual char V_164();         // +0x164
     char pad_04[8 - 4];
-    T4E4510Master* master_8;      // +0x08
+    C_vt621200* master_8;      // +0x08
 };
 class T4E4510Player {
 public:
@@ -6483,7 +6478,7 @@ int C_scr_game::M_4E4510()
         T4E4510Obj* o = p->obj_1a8[i];
         if (o)
         {
-            unsigned char t = o->master_8->type_4;
+            unsigned char t = o->master_8->type_04;
             if (t >= 0x28 && t <= 0x50 && !o->V_164())
                 return 1;
             n++;

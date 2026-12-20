@@ -117,7 +117,7 @@ void C_vt628998::SetState_544E70(unsigned char v)
 // (slot +0x360), give the owner attribute 4 (+5), stop, and tell the game
 // (0x4222C0(0x13)) when the owner is the viewed player. State 13 stops (3).
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-class U544EA0Master { public: char pad_00[0x2a]; short hp_2a; char pad_2c[0x104 - 0x2c]; float rate_104; };
+#include "ui/C_vt621200.hpp"   // folded: U544EA0Master
 #include "app/C_vt61CE24.hpp"   // folded: U544EA0Unit
 MATCH_FUNC(0x544EA0)
 char C_vt628998::Update_544EA0()
@@ -132,8 +132,8 @@ char C_vt628998::Update_544EA0()
             rate = 1000.0f;
         else {
             C_vt61CE24* u = actor_08;
-            rate = u->owner_0c->world_8c->delta_sec_a8 * ((U544EA0Master*)u->master_08)->rate_104;
-            float hp = ((U544EA0Master*)u->master_08)->hp_2a;
+            rate = u->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)u->master_08)->work_rate_104;
+            float hp = u->master_08->hit_points_2a;
             if (hp > u->hp_30) {
                 float r = u->hp_30 / hp;
                 if (r < 0.5f)
@@ -168,7 +168,7 @@ MATCH_FUNC(0x544FD0)
 int C_vt628998::Stop_544FD0()
 {
     SetState_4015F0(1);
-    C544FD0* c = ((C544FD0*)((A544FD0*)actor_08)->field_c->attrs);
+    C544FD0* c = ((C544FD0*)((C_vt627094*)actor_08)->owner_0c->attrs);
     float t = c->field_4;
     t += g_6289F8;
     c->field_4 = t;

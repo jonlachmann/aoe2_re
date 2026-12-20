@@ -54,15 +54,15 @@ struct TPathNode_4A83B0 {
     short pad_02;
     int cost;                     // +0x04
 };
-class TPathUnit_4A83B0;          // unit view (ui/C_vt6222D4.cpp)
+class C_vt627094;          // unit view (ui/C_vt6222D4.cpp)
 class TPtList_4A6E60;
 
 class C_vt6222D4 {
 public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, TPathUnit_4A83B0* u, float r,
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
                               int target, float* len, int a9, int a10,
                               TPtList_4A6E60* path, char a12);   // A* tile search
-    bool Trace_4A9710(TPathUnit_4A83B0* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
+    bool Trace_4A9710(C_vt627094* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
     bool Init_4A8320(int a1, int a2, int a3, int a4);
     C_vt6222D4* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);

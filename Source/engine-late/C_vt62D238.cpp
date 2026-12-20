@@ -2525,13 +2525,13 @@ char C_vt62D238::SaveFile_5E7290(char* name)
 // +0x78 and +0x7C lists (type 0x19 and placed type-0x50 ones skipped):
 // position, id, master id, +0x48, hit points, the master's attribute and
 // the +0x20 link, then the players' second blocks (slot +0x68).
-struct T5E7330Master { char pad_00[4]; unsigned char type_4; char pad_05[0xb]; short id_10; };
+#include "ui/C_vt621200.hpp"   // folded: S599Type, T5E7330Master, TWorldTileMaster
 class T5E7330Attr { public: virtual void v00(); virtual short Get_004(int a); };
 struct T5E7330Link { int field_0; int id_4; };
 struct T5E7330Obj {
     char pad_00[4];
     int id_4;                    // +0x04
-    T5E7330Master* master_8;     // +0x08
+    C_vt621200* master_8;     // +0x08
     char pad_0c[4];
     int attr_arg_10;             // +0x10
     char pad_14[4];
@@ -2605,7 +2605,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
         num = l->count_8;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
-            unsigned char t = o->master_8->type_4;
+            unsigned char t = o->master_8->type_04;
             if (t != 0x19 && (t != 0x50 || o->placed_1c4 == 0))
                 cnt++;
         }
@@ -2614,7 +2614,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
         num = l->count_8;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
-            unsigned char t = o->master_8->type_4;
+            unsigned char t = o->master_8->type_04;
             if (t != 0x19 && (t != 0x50 || o->placed_1c4 == 0))
                 cnt++;
         }
@@ -2624,8 +2624,8 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
         num = l->count_8;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
-            T5E7330Master* m = o->master_8;
-            if (m->type_4 != 0x19 && (m->type_4 != 0x50 || o->placed_1c4 == 0)) {
+            C_vt621200* m = o->master_8;
+            if (m->type_04 != 0x19 && (m->type_04 != 0x50 || o->placed_1c4 == 0)) {
                 short attr;
                 int none;
                 sub_4BEBD0(fd, &o->x_38, 4);
@@ -2634,7 +2634,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
                 sub_4BEBD0(fd, &o->id_4, 4);
                 sub_4BEBD0(fd, &o->master_8->id_10, 2);
                 sub_4BEBD0(fd, &o->field_48, 1);
-                if (o->master_8->type_4 > 0x1e)
+                if (o->master_8->type_04 > 0x1e)
                     hp = o->hp_b8;
                 else
                     hp = (float)o->hp_35;
@@ -2655,8 +2655,8 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
         num = l->count_8;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
-            T5E7330Master* m = o->master_8;
-            if (m->type_4 != 0x19 && (m->type_4 != 0x50 || o->placed_1c4 == 0)) {
+            C_vt621200* m = o->master_8;
+            if (m->type_04 != 0x19 && (m->type_04 != 0x50 || o->placed_1c4 == 0)) {
                 short attr;
                 int none;
                 sub_4BEBD0(fd, &o->x_38, 4);
@@ -2665,7 +2665,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
                 sub_4BEBD0(fd, &o->id_4, 4);
                 sub_4BEBD0(fd, &o->master_8->id_10, 2);
                 sub_4BEBD0(fd, &o->field_48, 1);
-                if (o->master_8->type_4 > 0x1e)
+                if (o->master_8->type_04 > 0x1e)
                     hp = o->hp_b8;
                 else
                     hp = (float)o->hp_35;
@@ -3937,11 +3937,10 @@ void C_vt62D238::NextPlayer_5EA1F0(int id)
     }
 }
 
-struct TWorldTileMaster { char pad_00[0x16]; short id_16; };
 struct TWorldTileObj {
     int field_0;
     int id_4;                                 // +0x04
-    TWorldTileMaster* master_8;               // +0x08
+    C_vt621200* master_8;               // +0x08
     C_vt622368* owner_c;                   // +0x0C
 };
 struct TWorldTile {                           // 0x1C bytes
@@ -3955,11 +3954,10 @@ struct TWorldTile {                           // 0x1C bytes
 #include "sim/C_vt62B308.hpp"
 // 0x599E60 — first object on the (a1,a2) cell whose type id is in the
 // 0x108..0x111 range; 0 when the cell is out of bounds or empty.
-struct S599Type { char pad_00[0x10]; short id_10; };
 struct S599Obj {
     char pad_00[4];
     int id_4;
-    S599Type* type_8;                         // +0x08
+    C_vt621200* type_8;                         // +0x08
 };
 // WIP (25 diff lines, was 195): tiles indexed as c0[row] / rr[col1][row];
 // only the prologue registers differ: the original keeps col in esi and row1
@@ -4042,7 +4040,7 @@ int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, i
                 if (o->owner_c->player_id == player && flag != 0)
                     continue;
             }
-            if (o->master_8->id_16 == type)
+            if (o->master_8->cls_16 == type)
                 return o->id_4;
         }
         return -1;
@@ -4136,17 +4134,13 @@ int C_vt62D238::NextNegId_5EA4D0()
 // +0xB8[-id]; each table grows to max(2*cap, 1.1*id) via new/copy/
 // zero-fill/delete. Replacing an existing id-slot with +0x8C set clears it and
 // calls the old object's 0x527430. Returns 0 only when the allocation fails.
-struct TWorldSlotObj {
-    char pad_00[4];
-    int index;                    // +0x04
-    void Sub_527430();
-};
+#include "sim/C_vt627094.hpp"   // folded: TWorldSlotObj
 extern void* __cdecl sub_5F8F60(int n);
 MATCH_FUNC(0x5EA510)
-int C_vt62D238::Add_5EA510(TWorldSlotObj* o)
+int C_vt62D238::Add_5EA510(C_vt627094* o)
 {
 #ifndef MATCHED_NATIVE
-    int idx = o->index;
+    int idx = o->id_04;
     if (idx >= 0) {
         if (id_count_b4 - 1 < idx) {
             int n = id_count_b4 * 2;
@@ -4165,12 +4159,12 @@ int C_vt62D238::Add_5EA510(TWorldSlotObj* o)
             g_772274 = (int)p;
             id_count_b4 = n;
         }
-        TWorldSlotObj* old = (TWorldSlotObj*)ids_ac[o->index];
-        ids_ac[o->index] = (int)o;
+        C_vt627094* old = (C_vt627094*)ids_ac[o->id_04];
+        ids_ac[o->id_04] = (int)o;
         id_used_b0++;
         if (old && fixed_8c) {
             fixed_8c = 0;
-            old->Sub_527430();
+            old->Reid_527430();
         }
     } else {
         idx = -idx;

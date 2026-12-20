@@ -1190,14 +1190,14 @@ struct Seen55D580 {
 };
 struct Zone55D580 { char Zone_5DDB50(int x, int y); };
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-struct Obj55D580 { int f0; int id_4; C_vt621200* type_8; };
+#include "sim/C_vt627094.hpp"   // folded: Obj55D580, Obj569F40, Obj5671F0
 struct Tile55D580 {
     char pad_00[5];
     unsigned char terrain_5;    // +5
     char pad_06[0xd - 6];
     unsigned char count_d;      // +D
     char pad_0e[0x14 - 0xe];
-    Obj55D580** objs_14;        // +14
+    C_vt627094** objs_14;        // +14
     char pad_18[0x1c - 0x18];
 };
 struct MapSize55D580 { int Get_47D9F0(); int GetX_47DA00(); };
@@ -1256,10 +1256,10 @@ int V55D580::Update_55D580(int a1)
             Tile55D580* t = &map->rows_8e8c[y][x];
             int c = 0;
             for (int j = 0; j < t->count_d; j++) {
-                Obj55D580* o = t->objs_14[j];
-                if (zone == (char)0x80 && !o->type_8->fog_visibility_6d)
+                C_vt627094* o = t->objs_14[j];
+                if (zone == (char)0x80 && !o->master_08->fog_visibility_6d)
                     continue;
-                int type = o->type_8->cls_16;
+                int type = o->master_08->cls_16;
                 if (IsType_5603F0(type) == 1)
                     NoteObject_55FF90((Obj55FA40*)o, 0);
                 if (type == 0xf)
@@ -1279,10 +1279,10 @@ int V55D580::Update_55D580(int a1)
             continue;
         if (r->f14 != -1 && W55D580()->world_time_10 - r->f14 < 60000)
             continue;
-        Obj55D580* o = ((Obj55D580*)W55D580()->GetObject_5EA420(r->id_0));
+        C_vt627094* o = ((C_vt627094*)W55D580()->GetObject_5EA420(r->id_0));
         if (!o)
             continue;
-        short cls = o->type_8->cls_16;
+        short cls = o->master_08->cls_16;
         if ((cls == 0x3a || cls == 7) && recs_114c[0][j].f_e <= 8)
             f1320 = 0;
     }
@@ -2004,8 +2004,7 @@ struct ZMap55F200 {
     int h_18;                   // +18
 };
 struct Ctx55F200 { char pad_00[0x88]; ZMap55F200* zmap_88; C_vt62D238* world_8c; };
-struct Type55F200 { char pad_00[0x6e]; short f6e; };
-struct Own55F200 { char pad_00[0x74]; Type55F200** types_74; char pad_78[0x8c - 0x78]; C_vt62D238* world_8c; };
+struct Own55F200 { char pad_00[0x74]; C_vt621200** types_74; char pad_78[0x8c - 0x78]; C_vt62D238* world_8c; };
 struct Block55F200 { int Blocked_40C980(float x, float y); };
 struct Player55F200 {
     char pad_00[0xf0];
@@ -2049,7 +2048,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     float bestD = -1.0f;
     float fbD = 3.402823466e+38f;
     int tmp;
-    int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->f6e;
+    int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->terrain_table_6E;
     Water55F200* water = map->bodies_8eec->Build_5EC5D0(
         ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft],
         ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e, &tmp);
@@ -5195,22 +5194,6 @@ void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out
 // object is idle, accepted by the player's +0x88 map test, in the unit's map
 // zone and not excluded by 0x583670, with the smallest distance * (crowding+1).
 #ifndef MATCHED_NATIVE
-class Obj5671F0 {
-public:
-    float Dist_52B460(Obj5671F0* o);
-    char Zone_52BEA0();
-    char ZoneAt_52BDB0(int x, int y);
-    int f0;
-    int id_4;
-    char pad_08[0x20 - 0x8];
-    int f20;
-    char pad_24[0x38 - 0x24];
-    float x_38;
-    float y_3c;
-    float z_40;
-    char pad_44[0x48 - 0x44];
-    unsigned char state_48;
-};
 class Map5671F0 {
 public:
     char Test_5DDB50(int x, int y);
@@ -5226,7 +5209,7 @@ MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
 #ifndef MATCHED_NATIVE
-    Obj5671F0* t = ((Obj5671F0*)((Player5671F0*)player_100->f0f0)->world_8c->GetObject_5EA420(id));
+    C_vt627094* t = ((C_vt627094*)((Player5671F0*)player_100->f0f0)->world_8c->GetObject_5EA420(id));
     if (!t)
         return 0;
     Rec55FA40* best = 0;
@@ -5235,28 +5218,28 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
     for (int i = 0; i < count_2b8; i++) {
         if (recs_2bc[i].f6 != 0x2a)
             continue;
-        Obj5671F0* o = (Obj5671F0*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
+        C_vt627094* o = (C_vt627094*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
-        if (o->state_48 > 2)
+        if (o->object_state_48 > 2)
             continue;
-        int x = (int)o->x_38;
-        int y = (int)o->y_3c;
+        int x = (int)o->world_x_38;
+        int y = (int)o->world_y_3c;
         if (!map->Test_5DDB50(x, y))
             continue;
-        if (o->f20)
+        if (((int)o->inside_obj_20))
             continue;
-        recs_2bc[i].x_8 = (unsigned char)(int)o->x_38;
-        recs_2bc[i].y_9 = (unsigned char)(int)o->y_3c;
-        recs_2bc[i].z_a = (unsigned char)(int)o->z_40;
+        recs_2bc[i].x_8 = (unsigned char)(int)o->world_x_38;
+        recs_2bc[i].y_9 = (unsigned char)(int)o->world_y_3c;
+        recs_2bc[i].z_a = (unsigned char)(int)o->world_z_40;
         int n = CountNear_565D70(-1, x, y, 5) + 1;
         int d = (int)t->Dist_52B460(o) * n;
         if (best && d >= bestd)
             continue;
-        char zone = t->Zone_52BEA0();
-        if (zone != t->ZoneAt_52BDB0((int)o->x_38, (int)o->y_3c))
+        char zone = t->Sound_52BEA0();
+        if (zone != t->Sound_52BDB0((int)o->world_x_38, (int)o->world_y_3c))
             continue;
-        if (((C_vt629C5C*)&player_100->attrs)->Contains_583670(o->id_4))
+        if (((C_vt629C5C*)&player_100->attrs)->Contains_583670(o->id_04))
             continue;
         best = &recs_2bc[i];
         bestd = d;
@@ -6279,15 +6262,6 @@ void C_cluster_55FA40::Track_569DD0(int id, int targetId)
 
 // 0x569F40 — the nearest listed (+0x338) class-0x68 object to (x, y) whose
 // hit points (+0x30) exceed a fifth of its type's maximum (+0x2A); -1 if none.
-class Obj569F40 {
-public:
-    int f0;                     // +0
-    int id_4;                   // +4
-    C_vt621200* type_8;         // +8
-    char pad_0c[0x30 - 0xc];
-    float hp_30;                // +30
-    float Dist_52B510(float x, float y, float z);
-};
 MATCH_FUNC(0x569F40)
 int C_cluster_55FA40::Nearest_569F40(float x, float y)
 {
@@ -6295,12 +6269,12 @@ int C_cluster_55FA40::Nearest_569F40(float x, float y)
     float bestD = 3.402823466e+38f;
     int best = -1;
     for (int i = 0; i < list_338.count; i++) {
-        Obj569F40* o = (Obj569F40*)player_100->f0f0->world_8c->Find_5EA420(list_338.Ref(i));
-        if (o && o->type_8->id_10 == 0x68 && o->type_8->hit_points_2a * 0.2f < o->hp_30) {
+        C_vt627094* o = (C_vt627094*)player_100->f0f0->world_8c->Find_5EA420(list_338.Ref(i));
+        if (o && o->master_08->id_10 == 0x68 && o->master_08->hit_points_2a * 0.2f < o->hp_30) {
             float d = o->Dist_52B510(x, y, 0);
             if (best == -1 || d < bestD) {
                 bestD = d;
-                best = o->id_4;
+                best = o->id_04;
             }
         }
     }

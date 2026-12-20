@@ -963,10 +963,7 @@ void C_vt622368::ResetSelection_4AD530()
 // Queue-side view of a unit (0x4AD5A0/0x4AD680): +0x36 queued flags, +0x37
 // group byte, +0x48 state, +0x78 formation key, 0x52C040 "can group".
 #include "ui/C_cluster_51FB60.hpp"
-struct S622368QRec {
-    char pad_00[0x40];
-    C_cluster_51FB60* snd_40;           // +0x40 selection sound
-};
+#include "ui/C_vt621200.hpp"   // folded: S622368QRec
 struct S622368QOwner {
     char pad_00[0x9c];
     int player_id;                // +0x9C
@@ -1024,10 +1021,10 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
         if (o->selected_36 & 1) {
             if (o->selected_36 & 8) {
                 o->selected_36 = 1;
-                if (restart && o->object_state_48 <= 2 && ((S622368QRec*)o->master_08)->snd_40) {
+                if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
                     S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
                     if ((C_vt622368*)own == this || own->player_id == 0)
-                        ((S622368QRec*)o->master_08)->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                        o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
                 }
             }
             return 1;
@@ -1037,10 +1034,10 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
             selected_1a4 = (int)o;
             sel_count_24c++;
             o->selected_36 = 1;
-            if (restart && o->object_state_48 <= 2 && ((S622368QRec*)o->master_08)->snd_40) {
+            if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
                 S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
                 if ((C_vt622368*)own == this || own->player_id == 0)
-                    ((S622368QRec*)o->master_08)->snd_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
+                    o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
             }
             if (o->HasGroup_52C040()) {
                 int key = o->group_id_78;

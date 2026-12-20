@@ -175,10 +175,10 @@ public:
     int GetA_412C10();            // 0x412C10
     int GetB_412C20();            // 0x412C20
 };
-struct R403FC0 { char pad_00[4]; int id_04; };
+#include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 class N403FC0 {                   // owner +0x78 (0x49A6F0 nearest drop site)
 public:
-    R403FC0* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
+    C_vt627094* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
                                      unsigned char owner, U403FC0* ref);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: W403FC0
@@ -328,7 +328,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                 u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
                 timer_2C = -10.0f;
             } else {
-                R403FC0* r = u->owner_0c->field_78->NearestReachable_49A6F0(
+                C_vt627094* r = u->owner_0c->field_78->NearestReachable_49A6F0(
                     id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
                 u = ((U403FC0*)actor_08);
                 if (r) {
@@ -523,7 +523,7 @@ char C_vt61C8E4::Update_404850()
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
                     return 0;
                 }
-                R403FC0* r = u->owner_0c->field_78->NearestReachable_49A6F0(
+                C_vt627094* r = u->owner_0c->field_78->NearestReachable_49A6F0(
                     id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
                 u = ((U403FC0*)actor_08);
                 if (r) {
@@ -810,13 +810,7 @@ extern float g_61c584;
 // Node at [this+0x30] used by the 0x4053A0/0x4053F0 guards.
 #include "sim/S589AF0.hpp"   // folded: T4053A0Node (native: the include above is guest-only)
 // Data at [this+0x08] used by the same guards.
-class T4053A0Data {
-public:
-    char pad_00[0x44];
-    float field_44;               // +0x44
-    char pad_48[4];
-    unsigned short field_4c;      // +0x4C
-};
+#include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 
 // 0x4053A0 — guard on the +0x30 node id, then float threshold lookup.
 MATCH_FUNC(0x4053A0)
@@ -826,10 +820,10 @@ int C_vt61C8E4::M_4053A0()
     unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
-        T4053A0Data* data = (T4053A0Data*)this->actor_08;
-        if (data->field_4c == id)
+        C_vt627094* data = (C_vt627094*)this->actor_08;
+        if (data->attribute_type_u_4c == id)
         {
-            int value = (int)data->field_44;
+            int value = (int)data->attribute_amount_held_44;
             if (value > g_61c584)
             {
                 if (((int)node->carryGfx_40) != 0)

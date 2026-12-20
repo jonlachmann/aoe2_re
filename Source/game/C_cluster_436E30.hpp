@@ -19,12 +19,7 @@ struct S437030Ent {
 
 // The object's type record as read here: visibility byte +0x16 and the size
 // float +0x34 that decides 1x1 vs 2x2 visibility blocks.
-struct S436E30Type {
-    char pad_00[0x16];
-    short w_16;                   // +0x16
-    char pad_18[0x34 - 0x18];
-    float size_34;                // +0x34
-};
+#include "ui/C_vt621200.hpp"   // folded: S436E30Type
 
 // Owner node offset used by the refresh call (real owner type pending).
 struct T436E30Owner {

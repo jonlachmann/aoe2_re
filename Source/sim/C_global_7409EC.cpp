@@ -621,8 +621,8 @@ void __cdecl sub_54E9D0(int id, int v)
 
 // 0x54ED50 — AI rule action: when the player owns at least one id, select a
 // unit of type id (or of its 0x5606C0/0x560BE0 upgrade) via 0x59EF50.
-class T54ED50Master { public: char pad_00[0x10]; short id_10; };
-class T54ED50Unit { public: char pad_00[8]; T54ED50Master* master_08; };
+#include "ui/C_vt621200.hpp"   // folded: T54ED50Master, T54EE00Master
+class T54ED50Unit { public: char pad_00[8]; C_vt621200* master_08; };
 class T54ED50List { public: char pad_00[4]; T54ED50Unit** items_04; int count_08; };
 MATCH_FUNC(0x54ED50)
 void __cdecl sub_54ED50(int id)
@@ -668,9 +668,8 @@ public:
     virtual void i5(); virtual void i6(); virtual void i7(); virtual void i8();
     virtual char Idle_164();                                  // +0x164
     char pad_04[8 - 4];
-    class T54EE00Master* master_08;                           // +0x08
+    class C_vt621200* master_08;                           // +0x08
 };
-class T54EE00Master { public: char pad_00[0x16]; short class_16; };
 MATCH_FUNC(0x54EE00)
 void __cdecl sub_54EE00(int id)
 {
@@ -685,7 +684,7 @@ void __cdecl sub_54EE00(int id)
         T54EE00Unit* last = 0;
         for (i = 0; i < count; i++) {
             T54EE00Unit* u = (T54EE00Unit*)items[i];
-            if (u->master_08->class_16 == 4) {
+            if (u->master_08->cls_16 == 4) {
                 if (u->Idle_164()) {
                     ((T7409ECPlayer*)g_7409EC)->Select_59EF50((T54ED50Unit*)u);
                     return;

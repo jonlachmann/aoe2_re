@@ -3776,18 +3776,6 @@ void C_vt62B5A0::Flags_5A2640()
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 
-struct T5A2800Master {
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[0x10 - 5];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short class_16;               // +0x16
-    char pad_18[0x2A - 0x18];
-    short hp_2A;                  // +0x2A
-    char pad_2C[0x30 - 0x2C];
-    unsigned char b_30;           // +0x30
-};
 
 struct T5A2800Player {
     char pad_00[0x9C];
@@ -3803,7 +3791,7 @@ struct T5A2800Attr {
 
 struct T5A2800Obj {
     char pad_00[8];
-    T5A2800Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     T5A2800Player* player_0C;     // +0x0C
     char pad_10[0x30 - 0x10];
     float amount_30;              // +0x30
@@ -3814,7 +3802,7 @@ struct T5A2800Obj {
     char pad_4F[0xA8 - 0x4F];
     T5A2800Attr* attr_A8;         // +0xA8
     char pad_AC[0xB0 - 0xAC];
-    T5A2800Master* master_B0;     // +0xB0
+    C_vt621200* master_B0;     // +0xB0
     int owner_B4;                 // +0xB4
     char pad_B8[0x1C4 - 0xB8];
     T5A2800Obj* inner_1C4;        // +0x1C4
@@ -3991,24 +3979,24 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
         T5A2800Attr* at = obj->attr_A8;
         if (at == 0)
             return 0;
-        T5A2800Master* m = obj->master_B0;
+        C_vt621200* m = obj->master_B0;
         if (m == 0)
             return 0;
-        cls = m->class_16;
+        cls = m->cls_16;
         id = m->id_10;
         owner = obj->owner_B4;
-        maxHp = m->hp_2A;
+        maxHp = m->hit_points_2a;
         civ = at->b_48;
-        extra = m->b_30;
+        extra = m->garrison_capacity_30;
         amount = at->amount_30;
     } else {
-        T5A2800Master* m = obj->master_08;
+        C_vt621200* m = obj->master_08;
         owner = obj->player_0C->id_9C;
-        maxHp = m->hp_2A;
-        cls = m->class_16;
+        maxHp = m->hit_points_2a;
+        cls = m->cls_16;
         id = m->id_10;
         civ = obj->b_48;
-        extra = m->b_30;
+        extra = m->garrison_capacity_30;
         amount = obj->amount_30;
     }
     if (owner < 0 || owner >= self->world_8C->player_count_48)
@@ -4062,19 +4050,19 @@ int C_vt62B5A0::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* curs
         if (obj != 0) {
             int fl = self->flags_248;
             if (fl & 0x20) {
-                T5A2800Master* m = obj->master_08;
-                if ((float)m->hp_2A > obj->amount_30) {
-                    if (m->class_16 == 2) {
+                C_vt621200* m = obj->master_08;
+                if ((float)m->hit_points_2a > obj->amount_30) {
+                    if (m->cls_16 == 2) {
                         *cursor = 3;
                         *help = base + 0xE95;
                         return 1;
                     }
-                    if (m->class_16 == 0x14 && !(fl & 2)) {
+                    if (m->cls_16 == 0x14 && !(fl & 2)) {
                         *cursor = 3;
                         *help = base + 0xE95;
                         return 1;
                     }
-                    if (m->class_16 == 0x15 || m->class_16 == 0x16 || m->class_16 == 0xD || m->class_16 == 0x33 || 0x36 == m->class_16 || m->class_16 == 0x37) {
+                    if (m->cls_16 == 0x15 || m->cls_16 == 0x16 || m->cls_16 == 0xD || m->cls_16 == 0x33 || 0x36 == m->cls_16 || m->cls_16 == 0x37) {
                         *cursor = 3;
                         *help = base + 0xE95;
                         return 1;

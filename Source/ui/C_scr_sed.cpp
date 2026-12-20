@@ -2652,14 +2652,8 @@ void C_scr_sed::M_509F70(int player)
 // `u->master_18->frames_60 == 1` gives the in-memory +0x60 compare (55 -> 45
 // diff lines). Tried (sel + tbl), tbl[sel], n * rand(), m assigned in the
 // condition, no m at all, permute.py (6x60, no gain).
-struct T50A060Master {
-    char pad_00[0x5e];
-    short frames_5e;              // +0x5E
-    short frames_60;              // +0x60
-    char pad_62[0x70 - 0x62];
-    unsigned char flags_70;       // +0x70
-};
-struct T50A060Unit { char pad_00[0x18]; T50A060Master* master_18; };
+#include "ui/C_vt621200.hpp"   // folded: T50A060Master
+struct T50A060Unit { char pad_00[0x18]; C_vt621200* master_18; };
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
@@ -2687,21 +2681,21 @@ void C_scr_sed::M_50A060(short sel)
             if (id < p->obj_count)
             {
                 T50A060Unit* u = ((T50A060Unit**)p->masters_74)[id];
-                if (u && u->master_18 && (u->master_18->flags_70 & 4))
+                if (u && u->master_18 && (u->master_18->fly_mode_70 & 4))
                 {
-                    T50A060Master** masterp = &u->master_18;
+                    C_vt621200** masterp = &u->master_18;
                     short n;
-                    T50A060Master* m = (*masterp);
-                    if ((*masterp)->frames_60 == 1)
+                    C_vt621200* m = (*masterp);
+                    if ((*masterp)->foundation_a_60 == 1)
                     {
-                        n = m->frames_5e;
+                        n = m->border_terrain_b_5E;
                         v = sub_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
                     }
                     else
                     {
-                        n = m->frames_60;
+                        n = m->foundation_a_60;
                         v = sub_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
@@ -9220,7 +9214,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27, kSymPad51A2E0_28, kSymPad51A2E0_29, kSymPad51A2E0_30 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

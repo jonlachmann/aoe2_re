@@ -1399,7 +1399,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
 // is 0). Result 9 on screen 8: the new unit (+0xA4) targets the clicked unit
 // (+0x1C4 of a 0x50-class one) and returns 9.
 #ifndef MATCHED_NATIVE
-class T5E10Type { public: char pad_00[0x5e]; short w5e; short w60; char pad_62[0x70 - 0x62]; unsigned char b70; };
+#include "ui/C_vt621200.hpp"   // folded: T5E10Type
 class T5E10Attr18 {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -1443,7 +1443,7 @@ public:
                                  int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
     virtual void Prep_28(float* x, float* y, void* table, int flag);                  // +0x28
     char pad_04[0x18 - 4];
-    T5E10Type* type_18;           // +0x18
+    C_vt621200* type_18;           // +0x18
     char pad_1c[0x6c - 0x1c];
     char b6c;                     // +0x6C
 };
@@ -1531,21 +1531,21 @@ unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
             u = GAME_5E1070->Make_a4(pl, pick.x, pick.y, 0, 1);
             if (!u)
                 return 0;
-            if (ctl && ctl->type_18 && (ctl->type_18->b70 & 4)) {
+            if (ctl && ctl->type_18 && (ctl->type_18->fly_mode_70 & 4)) {
                 short v = g_6645c4->field_426;
                 short n;
-                if (ctl->type_18->w60 == 1) {
+                if (ctl->type_18->foundation_a_60 == 1) {
                     if (u->attr_18)
                         u->attr_18->Set_1c(u->attr_10, (unsigned char)v);
                     if (u->kind_8->kind_4 == 0x50)
                         u->b21c = (unsigned char)v;
-                    short m = ctl->type_18->w5e;
+                    short m = ctl->type_18->border_terrain_b_5E;
                     n = (short)(rand_5FCA45() * m / 0x7fff);
                     if (n >= m)
                         n = m - 1;
                 } else {
                     u->SetFacing_52C200((char)v);
-                    short m = ctl->type_18->w60;
+                    short m = ctl->type_18->foundation_a_60;
                     n = (short)(rand_5FCA45() * m / 0x7fff);
                     if (n >= m)
                         n = m - 1;

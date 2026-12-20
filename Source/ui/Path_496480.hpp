@@ -101,13 +101,7 @@ public:
     }
 };
 
-class UnitInfo_4954F0 {
-public:
-    char pad0[0x34];
-    float radius_x_34;           // +0x34
-    float radius_y_38;           // +0x38
-    float height_3c;          // +0x3c
-};
+#include "ui/C_vt621200.hpp"   // folded: UnitInfo_4954F0
 
 #include "sim/C_vt627094.hpp"   // folded: Unit_4954F0
 

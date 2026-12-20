@@ -122,7 +122,7 @@ void C_vt628C60::SetState_547380(unsigned char s)
     ((TActList*)subActions_34)->Clear_4058C0();
     state_0c = s;
     if (s == 4) {
-        if (target_10 && ((TActMaster*)((C_vt61CE24*)target_10)->master_08)->class_16 == 0x2a) {
+        if (target_10 && ((C_vt621200*)((C_vt61CE24*)target_10)->master_08)->cls_16 == 0x2a) {
             T547380Move* a = new T547380Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_5477D0());
             if (!a) {
                 SetState_4015F0(0xd);
@@ -153,13 +153,7 @@ public:
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
-class T547470Master {
-public:
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[4];
-    short class_16;               // +0x16
-};
+#include "ui/C_vt621200.hpp"   // folded: T547470Master
 struct T547470Unit {
 public:
     virtual void a00(); virtual void a01(); virtual void a02(); virtual void a03();
@@ -189,7 +183,7 @@ public:
     virtual void b89(); virtual void b90(); virtual void b91();
     virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
     int id_04;                    // +0x04
-    T547470Master* master_08;     // +0x08
+    C_vt621200* master_08;     // +0x08
     T547470Player* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48
@@ -213,7 +207,7 @@ unsigned char C_vt628C60::Update_547470()
         SetTarget2_409B50(0);
     switch (state_0c) {
     case 4:
-        if (!target_10 || ((T547470Unit*)target_10)->master_08->class_16 != 0x2a)
+        if (!target_10 || ((T547470Unit*)target_10)->master_08->cls_16 != 0x2a)
         {
             SetState_4015F0(0xd);
             return 0;
@@ -287,7 +281,7 @@ int C_vt628C60::Get_5477D0()
 MATCH_FUNC(0x5477E0)
 int C_vt628C60::Work_5477E0(C_vt61CE24* t, float x, float y, float z)
 {
-    if (t && ((TActMaster*)t->master_08)->class_16 == 0x2a) {
+    if (t && t->master_08->cls_16 == 0x2a) {
         if (t != ((C_vt61CE24*)target_10)) {
             SetTarget_402960(t);
             SetState_4015F0(4);

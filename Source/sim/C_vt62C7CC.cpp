@@ -597,31 +597,22 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 // id (or, for class 3, the same +0x97 class) that is visible (0x5DB240), then
 // on app mode 5 notify the parent panel and reset the app screen.
 // pick.obj is re-read (no cached local) and the list count/array are cached.
-struct G66F0Type {
-    char pad0[0x10];
-    short id_10;                  // +0x10
-    char pad12[0x16 - 0x12];
-    short f16;                    // +0x16 type class
-    char pad18[0x95 - 0x18];
-    unsigned char f95;            // +0x95
-    char pad96;
-    unsigned char f97;            // +0x97
-};
-struct G66F0Obj { char pad0[4]; int id_4; G66F0Type* type_8; void* owner_c; };
+#include "ui/C_vt621200.hpp"   // folded: G66F0Type, G73C0Master, G7AB0Type
+struct G66F0Obj { char pad0[4]; int id_4; C_vt621200* type_8; void* owner_c; };
 struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
 MATCH_FUNC(0x5C66F0)
 int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
 {
     G62C7CCPick pick;
     if (g_6645c4->field_1DC == 0 && Pick_5E1A50(0x29, 1, x, y, &pick, 0, 1) == 0x34) {
-        unsigned char k = ((G66F0Obj*)pick.obj)->type_8->f95;
+        unsigned char k = ((G66F0Obj*)pick.obj)->type_8->interaction_mode_95;
         if ((k == 4 || k == 3) && ((G66F0Obj*)pick.obj)->owner_c == world_10c
-            && ((G66F0Obj*)pick.obj)->type_8->f16 != 0x1b) {
+            && ((G66F0Obj*)pick.obj)->type_8->cls_16 != 0x1b) {
             if (!ctrl && !shift)
                 world_10c->SelectClear_4AD800();
             world_10c->Add_4AD680((G66F0Obj*)pick.obj, 0);
-            G66F0Type* t = ((G66F0Obj*)pick.obj)->type_8;
-            unsigned char cls = t->f97;
+            C_vt621200* t = ((G66F0Obj*)pick.obj)->type_8;
+            unsigned char cls = t->interface_kind_97;
             short id = t->id_10;
             if (cls != 3)
                 cls = 0xff;
@@ -630,7 +621,7 @@ int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
             int n = l->count_8;
             for (int i = 0; i < n; i++) {
                 G66F0Obj* e = p[i];
-                if (e->type_8->id_10 == id || e->type_8->f97 == cls) {
+                if (e->type_8->id_10 == id || e->type_8->interface_kind_97 == cls) {
                     if (Visible_5DB240(e->id_4, 0))
                         world_10c->Add_4AD680(e, 0);
                 }
@@ -944,12 +935,6 @@ int C_vt62C7CC::Ghost_5C7220(int tx, int ty, G68A0Type* t, int frame)
 // (g, pick.y, pick.x, frame); that alone fixed every later register role.
 extern "C" int __cdecl rand(void);
 extern int g_6542c0;
-struct G73C0Master {
-    char pad0[0x5e];
-    short frames_5e;              // +0x5E
-    char pad60[0x70 - 0x60];
-    unsigned char flags_70;       // +0x70
-};
 class G73C0Type {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -961,7 +946,7 @@ public:
     char pad4[0x10 - 4];
     short id_10;                  // +0x10
     char pad12[0x18 - 0x12];
-    G73C0Master* master_18;       // +0x18
+    C_vt621200* master_18;       // +0x18
     char pad1c[0x6c - 0x1c];
     unsigned char f6c;            // +0x6C
 };
@@ -995,10 +980,10 @@ char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
                         if (world_10c->Place_59ED30(id, px, py, fr)) {
                             if (g_6645c4->field_1DC) {
                                 short frame = 0;
-                                if (o->master_18->flags_70 & 4) {
-                                    frame = (short)(rand() * o->master_18->frames_5e / 32767);
-                                    if (frame >= o->master_18->frames_5e)
-                                        frame = o->master_18->frames_5e - 1;
+                                if (o->master_18->fly_mode_70 & 4) {
+                                    frame = (short)(rand() * o->master_18->border_terrain_b_5E / 32767);
+                                    if (frame >= o->master_18->border_terrain_b_5E)
+                                        frame = o->master_18->border_terrain_b_5E - 1;
                                 }
                                 SetPlaceSel_5C73C0(g_6645c4, (short)id, g_6645c4->field_428, frame);
                             }
@@ -1133,11 +1118,10 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
 
 // 0x5C7A00 — C_vt62C7CC (main view) hit list: the C_view hits (0x5D9B00) plus,
 // when room is left, the object near (x, y) (0x5C7AB0) at level 4 prio 10.
-struct G7AB0Type { char pad0[0x10]; short id_10; };
 struct G7AB0Obj {
     int f0;
     int id_4;               // +0x04
-    G7AB0Type* type_8;      // +0x08
+    C_vt621200* type_8;      // +0x08
     char padc[0x38 - 0xc];
     float x_38;             // +0x38
     float y_3c;             // +0x3c

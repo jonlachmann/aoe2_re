@@ -14,7 +14,7 @@ struct T6280B4Tile {              // 28-byte map tile
     char pad_00[0xd];
     unsigned char count_d;        // +0x0D objects on the tile
     char pad_0e[0x14 - 0xe];
-    struct T6280B4Unit** objs_14; // +0x14
+    class C_vt627094** objs_14; // +0x14
     char pad_18[0x1c - 0x18];
 };
 struct T6280B4Map {               // world +0x34
@@ -26,25 +26,7 @@ struct T6280B4Map {               // world +0x34
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6280B4World
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-struct T6280B4Unit {              // +0x08
-    char pad_00[8];
-    C_vt621200* proto_08;       // +0x08
-    C_vt622368* player_0c;     // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    char pad_40[0x48 - 0x40];
-    unsigned char state_48;       // +0x48
-    float Dist_52B460(T6280B4Unit* o);
-};
-struct T6280B4Target {            // +0x10
-    char pad_00[8];
-    C_vt621200* proto_08; // +0x08
-    char pad_0c[0x38 - 0x0c];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-};
+#include "sim/C_vt627094.hpp"   // folded: T6280B4Target, T6280B4Unit
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T6280B4ActionList {         // +0x34
 public:
@@ -110,12 +92,12 @@ public:
 class T53CD90Action5 {
 public:
     char pad_00[0x44];
-    T53CD90Action5(T6280B4Unit* unit, T6280B4Target* target, float range, int a4);
+    T53CD90Action5(C_vt627094* unit, C_vt627094* target, float range, int a4);
 };
 class T53CD90Action4 {
 public:
     char pad_00[0x44];
-    T53CD90Action4(T6280B4Unit* unit, float x, float y, float z, int a5, int a6);
+    T53CD90Action4(C_vt627094* unit, float x, float y, float z, int a5, int a6);
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6280B4_Base
@@ -124,8 +106,8 @@ public:
     void Activate_53CD50(unsigned char on); // +0x1C   // slot body (the slot is the base's)
     unsigned char Update_53CF70();        // +0x28   // slot body (the slot is the base's)
     int Stop_53D750();                   // +0x2C   // slot body (the slot is the base's)
-    int MoveTo_53D790(T6280B4Target* t, float x, float y, float z); // +0x30   // slot body (the slot is the base's)
-    int Work_53D7F0(T6280B4Target* t, float x, float y, float z); // +0x34   // slot body (the slot is the base's)
+    int MoveTo_53D790(C_vt627094* t, float x, float y, float z); // +0x30   // slot body (the slot is the base's)
+    int Work_53D7F0(C_vt627094* t, float x, float y, float z); // +0x34   // slot body (the slot is the base's)
     void SetState_53CD90(unsigned char s); // +0x5C   // slot body (the slot is the base's)
 
     int PickEnemy_53D0E0();               // find the next target (948 bytes)

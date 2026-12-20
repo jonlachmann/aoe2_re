@@ -186,7 +186,7 @@ MATCH_FUNC(0x550870)
 int T5502B0List::Add_550870(int type, int arg)
 {
 #ifndef MATCHED_NATIVE
-    if (ai_5c0->diplo_f0->types_74[type]->kind_4 != 0x50)
+    if (ai_5c0->diplo_f0->types_74[type]->type != 0x50)
         return 0;
     if (counts_5c4[type] > 0)
         return 0;

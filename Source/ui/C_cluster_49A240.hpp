@@ -6,14 +6,7 @@
 #include "app/C_vt61CE24.hpp"
 
 // Master object fields the unit collectors test (0x49AC80 / 0x49AEB0).
-struct TCollectMaster {
-    char pad_00[0x10];
-    short id_10;                  // +0x10
-    char pad_12[0x16 - 0x12];
-    short type_16;                // +0x16
-    char pad_18[0x94 - 0x18];
-    unsigned char cls_94;         // +0x94
-};
+#include "ui/C_vt621200.hpp"   // folded: TCollectMaster
 
 #ifndef MATCHED_NATIVE
 class C_cluster_49A240 {

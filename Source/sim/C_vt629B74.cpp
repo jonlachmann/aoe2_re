@@ -288,11 +288,11 @@ int C_vt629B74::Update_56E5E0(int a1)
             kind = n->type;
             if (n->obj_28) {
                 this->f2fc[0] = n->obj_28->id_04;
-                this->f2fc[1] = ((ScoreMaster5C30C0*)n->obj_28->master_08)->f10;
+                this->f2fc[1] = n->obj_28->master_08->id_10;
             }
             if (n->obj_24) {
                 this->f2fc[2] = n->obj_24->id_04;
-                this->f2fc[3] = ((ScoreMaster5C30C0*)n->obj_24->master_08)->f10;
+                this->f2fc[3] = n->obj_24->master_08->id_10;
             }
             this->f30c[0] = n->x0;
             this->f30c[1] = n->y0;

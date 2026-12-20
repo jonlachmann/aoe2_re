@@ -143,10 +143,7 @@ struct ViewWorld {
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 
-struct ViewObjRef {
-    int f0;
-    int f4;                       // +0x04 id
-};
+#include "sim/C_vt627094.hpp"   // folded: ViewObjRef
 
 struct ViewObject {
     char pad_00[4];
@@ -166,7 +163,7 @@ struct ViewObject {
     char pad_40[0x48 - 0x40];
     unsigned char f48;            // +0x48
     char pad_49[0x1c4 - 0x49];
-    ViewObjRef* f1c4;             // +0x1C4
+    C_vt627094* f1c4;             // +0x1C4
 
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);
     char Hit_52B590(short sx, short sy, short px, short py, int slop);
