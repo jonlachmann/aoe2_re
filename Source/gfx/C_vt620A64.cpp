@@ -3367,6 +3367,12 @@ int C_vt620A64::Step_470EA0(int* done)
 // WIP: 48 instructions differ, blk 46 (was 49 instr/blk 47; blk-near: swapped t/e declaration order). Left: register/scheduling differences.
 // blk-near 2026-12-18: 1 try + guided_search improved base (46 -> 46), kept improvement, no drop.
 // Tried swap t and e declaration order (47 -> 46 blk, 48 instr); guided_search improved base 46 -> 46.
+// 2026-12-20 (46 -> 29): LOGIC FIX: the walk arm reads range_360 before Reset_471BE0 (which zeroes it;
+// the original loads +0x360 first and pushes the saved copy), so `float r = range_360;` first. With it the
+// `lost:` goto form went to 63; a plain `if (count <= 0) {walk} else {clear}` + one tail gives 29. Left: the
+// original lays out clear / tail / walk-jmp-back (ours walk first: `jg clear`); `count > 0` first (63),
+// full tails in both arms (49), goto walk (30). Then the e store/copy order after FindEffect, the
+// test/or operand order on the 0x620964 flags, and rr picks.
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3382,22 +3388,22 @@ int C_vt620A64::AttackStep_4712D0(int* done)
     if (field_350 == 2)
         e = (C_vt620A64*)World()->FindEffect_5EB0F0(target_34C);
     if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
-        if (target_count_480 > 0) {
+        if (target_count_480 <= 0) {
+            float r = range_360;
+            Vector3 p = *(Vector3*)pos_354;
+            Reset_471BE0();
+            M_46DEF0(0, p.x, p.z, r, 0);
+        } else {
             if (form_F0) {
                 TFormSlot* sl = form_F0->slots_0c;
                 for (int i = 0; i < form_F0->count_04; i++)
                     sl[i].kind_2c = 0;
             }
             Reset_471BE0();
-        lost:
-            M_46C980(active_stance_F8);
-            *done = 0;
-            return 0;
         }
-        Vector3 p = *(Vector3*)pos_354;
-        Reset_471BE0();
-        M_46DEF0(0, p.x, p.z, range_360, 0);
-        goto lost;
+        M_46C980(active_stance_F8);
+        *done = 0;
+        return 0;
     }
     float dist = 3.4028235e38f;
     if (t && field_350 == 1) {
