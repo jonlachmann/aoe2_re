@@ -2885,6 +2885,10 @@ typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
 // Tried goto fail placed after tag body with QueueGtd fallthrough (39), explicit goto tag from failure/non-GTD arms (12),
 // moving gtd failure out to separate if (hr && gtdEnabled) before tag strcpy (28).
+// 2026-12-20: blk 12 -> 7: non-GTD arm as `if (live) {..send..} else goto none;` (and the ok/done
+// gotos as an `if (!hr)` re-test, same bytes). Left: the join (strcpy/"TX") is laid out after the
+// non-GTD send (its textual predecessor) instead of after QueueGtd; A-POST-B (join label inside the
+// !hr arm), all-goto layout order (26), non-GTD first (17), join copied per arm (no cross-jump, 37-64).
 WIP_FUNC(0x42BAF0)
 long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
 {
@@ -2967,28 +2971,28 @@ long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int u
             errors_1604->ReportError_424C20(hr, "TX RGTGTD");
         }
     } else {
-        if (!live)
+        if (live) {
+            if (!g_665348)
+                return 0x80004005;
+            hr = Send_427510(g_665348, to, 0, buf, total);
+        } else
             goto none;
-        if (!g_665348)
-            return 0x80004005;
-        hr = Send_427510(g_665348, to, 0, buf, total);
     }
     if (gtdEnabled_1dcc)
         strcpy(tag, "GTD");
     else
         strcpy(tag, "!GTD");
-    if (hr) {
+    if (hr)
         errors_1604->ReportError_424C20(hr, "TX");
-        goto done;
-    }
-    goto ok;
+    goto tail;
 none:
     hr = 0;
-ok:
-    field_1338++;
-    if (c == '>')
-        QueueCommand_4263E0(turn, data, len, me_10e0, hdr->count, 0, -1);
-done:
+tail:
+    if (!hr) {
+        field_1338++;
+        if (c == '>')
+            QueueCommand_4263E0(turn, data, len, me_10e0, hdr->count, 0, -1);
+    }
     sub_5F90B0(hdr);
     sub_5F90B0(buf);
     return hr;
@@ -6135,6 +6139,12 @@ public:
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 25 (baseline), no drop.
 // Tried splitting p=1 declaration before for (25), moving p=1 before announce computation (27),
 // changing p unsigned int -> int (25); guided_search 25 -> 25 (22 -> 22).
+// 2026-12-20: blk 25 -> 11. The all-done scan uses a `done` flag (done = 0 on break, `if (done)`):
+// VC6 threads the flag away, giving the original's `ja all-done; jmp top` loop tails and the shared
+// return-1 epilogue (the `j > count` re-test was never threaded). pkt.size_19c stored before the two
+// array stores fixes the sendSize load slot. Left (the "Left" lines above are stale): the loop init,
+// original `mov eax,1; cmp word [count],ax; mov edi,eax` (#1 constant web in eax, copied to p); ours
+// colours #1 edi from p's copy hint. `int p` / `count >= p` break another MATCH in this TU (C1 counter).
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {
@@ -6169,9 +6179,9 @@ int C66451C_431960::FileTransferTick_431960()
             pkt.type_0 = 0x23;
             pkt.sub_1 = 1;
             strcpy(pkt.name_2, text_18c0);
+            pkt.size_19c = sendSize_1a54;
             array_1ab4[p] = 5;
             array_1a8c[p] = 0;
-            pkt.size_19c = sendSize_1a54;
             time_1a58 = now;
             if (pkt.kind_194 == 1) {
                 ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
@@ -6196,10 +6206,13 @@ int C66451C_431960::FileTransferTick_431960()
             array_1c40[p]++;
         }
         unsigned int j;
+        int done = 1;
         for (j = 1; j <= count_12d8; j++)
-            if (array_1ab4[j] != 4 && array_1c40[j] <= 10)
+            if (array_1ab4[j] != 4 && array_1c40[j] <= 10) {
+                done = 0;
                 break;
-        if (j > count_12d8) {
+            }
+        if (done) {
             AbortSend_431710();
             ((Log3Fn_431960)sub_4378C0)(log_160c, 3, "All done sending file.");
             PostToWindow_428470(0x17aa, -1);
