@@ -890,9 +890,9 @@ void C_vt61CB58::M_406330(char a1)
         // Both branches store field_2c directly; field_40 then copies it
         // (VC6 forwards the store through edx).
         if (this->task_30->resIn_14 == 0x10)
-            this->timer_2C = *(float*)(*(char**)((char*)((C_vt627094*)this->actor_08)->owner_0c + 0xa8) + 0x90);
+            this->timer_2C = *(float*)(((char *)(((C_vt627094*)this->actor_08)->owner_0c)->attrs) + 0x90);
         else
-            this->timer_2C = *(float*)(*(char**)((char*)((C_vt627094*)this->actor_08)->owner_0c + 0xa8) + 0x160);
+            this->timer_2C = *(float*)(((char *)(((C_vt627094*)this->actor_08)->owner_0c)->attrs) + 0x160);
         this->field_40 = this->timer_2C;
     }
 }
