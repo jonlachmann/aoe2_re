@@ -2140,3 +2140,23 @@ force over which variable each loop uses or the order of independent increments.
   (`mov edi,[..]; test; mov ecx,edi; call dtor; push edi; call free`) but its blocks reference fewer
   ranges than the uncached spelling: the `sub N` live-through terms of other constants change (prio.sh:
   N = number of ranges a block references), which flipped the #1/#-1 register choice in 0x47C270.
+- **Check the WIP's tests against the binary before tuning registers (0x51A120, agent C).** The WIP tested
+  `Name_4CE680() == 0`; the original reads the first byte (`mov cl,[eax]; cmp cl,bl`), i.e.
+  `*Name_4CE680() == 0`. The logic fix moved blk by one only, so the number hides such bugs. The same body
+  also had a `name = 0` store at the top in the original (`mov [esp+0x10],ebx` before the first call) that
+  an earlier blk-driven edit had removed: keep stores the binary shows even when blk goes up.
+- **A per-arm temp can block head merging (0x4F6610, blk 25 -> 17).** With `snd = sm;` at the end of each
+  arm the identical `IsPlaying(b9c)` heads of the changed/same arms were not hoisted above the `je`; with
+  no snd local (the shared tail reads `g->sm->LoadEx` itself) C2 hoisted them and compared ba0 from a
+  register like the original. When the original hoists a call setup above a branch and ours doesn't,
+  look for a local that differs between the arms.
+- **Two named locals fix a store's load order (0x4D70C0, blk 23 -> 15).** `vv = f_1064; m = f_1068;
+  m->f_154 = vv;` (and `m = f_1128; w = f_1064; w->f_364 = m;`) reproduced the original's register picks
+  where the direct store, a field-pointer local or one local did not; `v = g->f_b48; if (v)` reproduced
+  `mov eax,[..]; cmp eax,ebx` (load then compare) where `if (g->f_b48)` folds to `cmp [..],ebx`. Brute-force
+  the 2-4 spellings with a small script; they cost ~1 s per compile.
+- **Frame-slot quicksort simulator (0x4F4920).** For frames over 0x80 a ~20-line K&R quicksort over the
+  slot table (key `refs*1000/size`, sizes from slotlog, dword slots after sharing from the listing's
+  `_x$ = -N` offsets) reproduced our layout; searching all ref counts for the four dword slots found no
+  table that puts spec[260] below num[256] like the original, so the arrays' own ref counts differ there
+  (spec 3 or num 1), not the scalars. Use it to rule out whole families of edits before compiling.
