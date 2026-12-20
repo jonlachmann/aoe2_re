@@ -85,6 +85,19 @@ extern P43E7F0 g_667958_43E7F0[0x200];
 // W12 (76 -> 36): edge 1 bound `i < 0x200` (original's jl); guided on 36 no gain. Left:
 // hi/&pts[i] esi/edi swap from the prologue on, `mov edi,1` hoisted above the remove
 // loop's guard, inc edi/add esi order.
+// 2026-12-20 (36 -> 35): logic fix, the left edge stops on `pts[k-1].z - half - step < lo->z -
+// margin` (the original subtracts step, [esp+0x2c], not margin). ralog: the loop-1 &pts[i] temp
+// (prio 115) is coloured before hi (84) and takes esi; the original gives hi esi.
+// Then 35 -> 26: C2 strength-reduces pts[i] and pts[i - 1] (after the i++) into two pointer
+// temps, and the original stores each edge's two fields through different ones: edge 1 and 3
+// store .x before the increment and .z as pts[i - 1].z after it, edge 2 stores .z first and .x
+// after (that also gives hi esi); the remove loop is 0-based (`k < count`, m = k + 1; VC6
+// strength-reduces it to the original's k - 1 < count). Then 26 -> 12: edge 2 on its own
+// counter `n` (stops the edge-1 i>=0x200 exit being threaded past edge 2's guard, with edge 1
+// back on `i < 0x200` = the original's jl), .x/.z stored before n++. Left (12): edge 2 stores
+// .x through the post-increment temp ([ecx-8]) and .z through a pre-increment temp anchored on
+// .z (edi = &pts[i].z), and keeps its counter in edx (j copies it to edi); ours keeps one temp
+// for both and n in edi. Tried 18 orders of the two stores around n++ and pointer forms.
 WIP_FUNC(0x43E7F0)
 void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E7F0* obj,
                         int a6, int a7, R43E7F0* rot, P43E7F0 d, int mode)
@@ -99,27 +112,28 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
     int i = 1;
     do {
         pts[i].x = step + pts[i - 1].x;
-        pts[i].z = lo->z - half - margin;
         i++;
+        pts[i - 1].z = lo->z - half - margin;
     } while (half + pts[i - 1].x <= margin + hi->x && i < 0x200);
-    for (; i < 0x200; ) {
-        pts[i].x = half + hi->x + margin;
-        pts[i].z = step + pts[i - 1].z;
-        i++;
-        if (half + pts[i - 1].z + margin > margin + hi->z)
+    int n = i;
+    for (; n < 0x200; ) {
+        pts[n].x = half + hi->x + margin;
+        pts[n].z = step + pts[n - 1].z;
+        n++;
+        if (half + pts[n - 1].z + margin > margin + hi->z)
             break;
     }
-    int j = i;
+    int j = n;
     for (; j < 0x200; ) {
         pts[j].x = pts[j - 1].x - step;
-        pts[j].z = half + hi->z + margin;
         j++;
+        pts[j - 1].z = half + hi->z + margin;
         if (pts[j - 1].x - half < lo->x - margin)
             break;
     }
     int k = j;
     for (; k < 0x200; k++) {
-        if (pts[k - 1].z - half - margin < lo->z - margin)
+        if (pts[k - 1].z - half - step < lo->z - margin)
             break;
         pts[k].x = lo->x - half - margin;
         pts[k].z = pts[k - 1].z - step;
@@ -134,10 +148,10 @@ void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E
         }
     }
     if (obj) {
-        for (int k = 1; k - 1 < g_667150; ) {
-            float* pz = &pts[k - 1].z;
+        for (int k = 0; k < g_667150; ) {
+            float* pz = &pts[k].z;
             if (!obj->Test_130(pz[-2], *pz, a6, a7)) {
-                for (int m = k; m < g_667150; m++)
+                for (int m = k + 1; m < g_667150; m++)
                     g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
                 g_667150--;
             } else {
