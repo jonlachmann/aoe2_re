@@ -1,4 +1,5 @@
 #include "C_vt6256F8.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "globals.hpp"
 #include "C_pnl_btn.hpp"
 
@@ -762,7 +763,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
         g_6645c4->Set9D8_421AC0(0);
         g_6645c4->Set928_421A60(0);
         g_6645c4->M_421A80(g_662be0);
-        ((T4F5AB0Prof*)g_6645c4->playerProfile_1C)->Apply_465140();
+        g_6645c4->playerProfile_1C->Apply_465140();
         g_6645c4->SetInt_5BAF20(1);
         g_6645c4->SetInt_5BAF40(1);
         g_6645c4->Set9B3_421B90(8);
@@ -795,7 +796,7 @@ void C_vt6256F8::ResetFields_4F5AB0()
         }
     } else {
         sub_5FCA3B(timeGetTime());
-        ((T4F5AB0Prof*)g_6645c4->playerProfile_1C)->ApplySetup_465110();
+        g_6645c4->playerProfile_1C->ApplySetup_465110();
         g_6645c4->Set9D4_421AB0(0);
         g_6645c4->Set9D8_421AC0(0);
         g_6645c4->SetInt_5BAF20(1);

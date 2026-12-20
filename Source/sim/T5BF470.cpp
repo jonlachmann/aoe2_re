@@ -80,32 +80,32 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     rge_read_4BE980(fd, &count_30, 4);
     if (count_30 > 0) {
         array_28 = (int*)operator new(count_30 * 4);
-        effOrder_2c = (int)operator new(count_30 * 4);
+        effOrder_2c = (int*)operator new(count_30 * 4);
     }
     field_34 = count_30;
     for (i = 0; i < count_30; i++)
         array_28[i] = (int)new T5BDDF0Eff(fd, ((S5BFCC0*)owner_3c)->Names0C_47DA00(), i);
     if (g_65dcf8 >= 1.3) {
         for (i = 0; i < count_30; i++)
-            rge_read_4BE980(fd, &((int*)effOrder_2c)[i], 4);
+            rge_read_4BE980(fd, &effOrder_2c[i], 4);
     } else {
         for (i = 0; i < count_30; i++)
-            ((int*)effOrder_2c)[i] = i;
+            effOrder_2c[i] = i;
     }
     rge_read_4BE980(fd, &count_20, 4);
     if (count_20 > 0) {
         array_18 = (int*)operator new(count_20 * 4);
-        condOrder_1c = (int)operator new(count_20 * 4);
+        condOrder_1c = (int*)operator new(count_20 * 4);
     }
     field_24 = count_20;
     for (i = 0; i < count_20; i++)
         array_18[i] = (int)new T5BD550Cond(fd, ((S5BFCC0*)owner_3c)->Names08_47D9F0(), i);
     if (g_65dcf8 >= 1.3) {
         for (i = 0; i < count_20; i++)
-            rge_read_4BE980(fd, &((int*)condOrder_1c)[i], 4);
+            rge_read_4BE980(fd, &condOrder_1c[i], 4);
     } else {
         for (i = 0; i < count_20; i++)
-            ((int*)condOrder_1c)[i] = i;
+            condOrder_1c[i] = i;
     }
 }
 #endif
@@ -148,13 +148,13 @@ void T5BF470::Free_5BF270()
         Remove_5BF990(0);
     if (field_34 > 0) {
         sub_5F90B0(array_28);
-        sub_5F90B0((void*)effOrder_2c);
+        sub_5F90B0(effOrder_2c);
     }
     while (count_20 > 0)
         Remove_5BF6D0(0);
     if (field_24 > 0) {
         sub_5F90B0(array_18);
-        sub_5F90B0((void*)condOrder_1c);
+        sub_5F90B0(condOrder_1c);
     }
 }
 
@@ -189,12 +189,12 @@ void T5BF470::Save_5BF300(int fd)
     for (i = 0; i < count_30; i++)
         EFF_5BF470(i)->Save_5BDFB0(fd);
     for (i = 0; i < count_30; i++)
-        sub_4BEBD0(fd, &((int*)effOrder_2c)[i], 4);
+        sub_4BEBD0(fd, &effOrder_2c[i], 4);
     sub_4BEBD0(fd, &count_20, 4);
     for (i = 0; i < count_20; i++)
         COND_5BF470(i)->Save_5BD600(fd);
     for (i = 0; i < count_20; i++)
-        sub_4BEBD0(fd, &((int*)condOrder_1c)[i], 4);
+        sub_4BEBD0(fd, &condOrder_1c[i], 4);
 }
 
 // 0x5BF470 — tick an armed trigger (state 1) by n: every condition must hold
@@ -253,16 +253,16 @@ void* T5BF470::AddCond_5BF570(int a1)
             int* no = (int*)operator new((field_24 + 10) * 4);
             if (field_24 > 0) {
                 memcpy(ni, array_18, field_24 * sizeof(int*));
-                memcpy(no, (int*)condOrder_1c, field_24 * 4);
+                memcpy(no, condOrder_1c, field_24 * 4);
                 sub_5F90B0(array_18);
-                sub_5F90B0((void*)condOrder_1c);
+                sub_5F90B0(condOrder_1c);
             }
-            condOrder_1c = (int)no;
+            condOrder_1c = no;
             array_18 = ni;
             field_24 += 10;
         }
         array_18[count_20] = (int)c;
-        ((int*)condOrder_1c)[count_20] = count_20;
+        condOrder_1c[count_20] = count_20;
         count_20++;
     }
     return c;
@@ -295,17 +295,17 @@ bool T5BF470::Remove_5BF6D0(int index)
         array_18[i] = array_18[i + 1];
     int pos = count_20;
     for (i = 0; i < count_20; i++) {
-        if (((int*)condOrder_1c)[i] == index) {
+        if (condOrder_1c[i] == index) {
             pos = i;
             break;
         }
     }
     for (i = pos; i < count_20; i++)
-        ((int*)condOrder_1c)[i] = ((int*)condOrder_1c)[i + 1];
+        condOrder_1c[i] = condOrder_1c[i + 1];
     count_20--;
     for (i = 0; i < count_20; i++) {
-        if (((int*)condOrder_1c)[i] >= index)
-            ((int*)condOrder_1c)[i]--;
+        if (condOrder_1c[i] >= index)
+            condOrder_1c[i]--;
     }
     return true;
 }
@@ -318,17 +318,17 @@ int T5BF470::Move_5BF790(int from, int to)
         return 0;
     int i;
     if (to < from) {
-        int v = ((int*)condOrder_1c)[from];
+        int v = condOrder_1c[from];
         for (i = from; i > to; i--)
-            ((int*)condOrder_1c)[i] = ((int*)condOrder_1c)[i - 1];
-        ((int*)condOrder_1c)[to] = v;
+            condOrder_1c[i] = condOrder_1c[i - 1];
+        condOrder_1c[to] = v;
         return 1;
     }
     if (to > from) {
-        int v = ((int*)condOrder_1c)[from];
+        int v = condOrder_1c[from];
         for (i = from; i < to; i++)
-            ((int*)condOrder_1c)[i] = ((int*)condOrder_1c)[i + 1];
-        ((int*)condOrder_1c)[to] = v;
+            condOrder_1c[i] = condOrder_1c[i + 1];
+        condOrder_1c[to] = v;
         return 1;
     }
     return 0;
@@ -352,16 +352,16 @@ void* T5BF470::AddEff_5BF830(int a1)
             int* no = (int*)operator new((field_34 + 10) * 4);
             if (field_34 > 0) {
                 memcpy(ni, array_28, field_34 * sizeof(int*));
-                memcpy(no, (int*)effOrder_2c, field_34 * 4);
+                memcpy(no, effOrder_2c, field_34 * 4);
                 sub_5F90B0(array_28);
-                sub_5F90B0((void*)effOrder_2c);
+                sub_5F90B0(effOrder_2c);
             }
-            effOrder_2c = (int)no;
+            effOrder_2c = no;
             array_28 = ni;
             field_34 += 10;
         }
         array_28[count_30] = (int)e;
-        ((int*)effOrder_2c)[count_30] = count_30;
+        effOrder_2c[count_30] = count_30;
         count_30++;
     }
     return e;
@@ -392,24 +392,24 @@ bool T5BF470::Remove_5BF990(int index)
         array_28[i] = array_28[i + 1];
     int pos = count_30;
     for (i = 0; i < count_30; i++) {
-        if (((int*)effOrder_2c)[i] == index) {
+        if (effOrder_2c[i] == index) {
             pos = i;
             break;
         }
     }
     for (i = pos; i < count_30; i++)
-        ((int*)effOrder_2c)[i] = ((int*)effOrder_2c)[i + 1];
+        effOrder_2c[i] = effOrder_2c[i + 1];
     count_30--;
     for (i = 0; i < count_30; i++) {
-        if (((int*)effOrder_2c)[i] >= index)
-            ((int*)effOrder_2c)[i]--;
+        if (effOrder_2c[i] >= index)
+            effOrder_2c[i]--;
     }
     return true;
 }
 #endif
 
 MATCH_FUNC(0x5BFA50)
-int T5BF470::Get_5BFA50()
+int* T5BF470::Get_5BFA50()
 {
     return this->effOrder_2c;
 }
@@ -422,17 +422,17 @@ int T5BF470::Move_5BFA60(int from, int to)
         return 0;
     int i;
     if (to < from) {
-        int v = ((int*)effOrder_2c)[from];
+        int v = effOrder_2c[from];
         for (i = from; i > to; i--)
-            ((int*)effOrder_2c)[i] = ((int*)effOrder_2c)[i - 1];
-        ((int*)effOrder_2c)[to] = v;
+            effOrder_2c[i] = effOrder_2c[i - 1];
+        effOrder_2c[to] = v;
         return 1;
     }
     if (to > from) {
-        int v = ((int*)effOrder_2c)[from];
+        int v = effOrder_2c[from];
         for (i = from; i < to; i++)
-            ((int*)effOrder_2c)[i] = ((int*)effOrder_2c)[i + 1];
-        ((int*)effOrder_2c)[to] = v;
+            effOrder_2c[i] = effOrder_2c[i + 1];
+        effOrder_2c[to] = v;
         return 1;
     }
     return 0;

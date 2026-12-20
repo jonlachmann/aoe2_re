@@ -1,4 +1,5 @@
 #include "C_vt62D238.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "game/T43A410.hpp"   // sim (+0x68) setter 0x43A410
 
 
@@ -2126,7 +2127,7 @@ char C_vt62D238::Update_5E5CF0()
             if (f == 0)
             {
                 char path[500];
-                sprintf_5FCE14(path, "AILog\\%s.log", ((T5E5CF0Path1C*)g_6645c4->playerProfile_1C)->M_464FD0());
+                sprintf_5FCE14(path, "AILog\\%s.log", g_6645c4->playerProfile_1C->Other_464FD0());
                 f = fopen_5FCE01(path, "a");
                 g_7726bc = f;
                 if (f == 0)

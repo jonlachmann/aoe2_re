@@ -871,7 +871,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
         if (who == start_btn_ac8 && code == 1) {
             if (g_6645c4->Get9AA_4217C0()) {
                 if (g_664520->IsHost_42D490())
-                    ((T464FD0*)g_6645c4->playerProfile_1C)->ReadSetup2_465120();
+                    g_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else {
                 C_cluster_520CE0* snd = g_6645c4->soundManager_90;
                 void* mus = g_6645c4->soundSystem_80;
@@ -890,7 +890,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                     }
                 }
                 if (!g_6645c4->Get928_421760())
-                    ((T464FD0*)g_6645c4->playerProfile_1C)->ReadSetup_465100();
+                    g_6645c4->playerProfile_1C->ReadSetup_465100();
             }
             music_pending_7e4 = 0;
             if (!LaunchCheck_4F8000(1) && g_664520->IsHost_42D490())
@@ -984,9 +984,9 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
         if (who == close_btn_ae0 && code == 1) {
             if (g_6645c4->Get9AA_4217C0()) {
                 if (g_664520->IsHost_42D490())
-                    ((T464FD0*)g_6645c4->playerProfile_1C)->ReadSetup2_465120();
+                    g_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else if (!g_6645c4->Get928_421760()) {
-                ((T464FD0*)g_6645c4->playerProfile_1C)->ReadSetup_465100();
+                g_6645c4->playerProfile_1C->ReadSetup_465100();
             }
             if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
                 g_6645c4->soundManager_90->Stop_521720(sound_b9c);
@@ -999,9 +999,9 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
         if (who == cancel_btn_ad4 && code == 1) {
             if (g_6645c4->Get9AA_4217C0()) {
                 if (g_664520->IsHost_42D490())
-                    ((T464FD0*)g_6645c4->playerProfile_1C)->ReadSetup2_465120();
+                    g_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else if (!g_6645c4->Get928_421760()) {
-                ((T464FD0*)g_6645c4->playerProfile_1C)->ReadSetup_465100();
+                g_6645c4->playerProfile_1C->ReadSetup_465100();
             }
             if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
                 g_6645c4->soundManager_90->Stop_521720(sound_b9c);

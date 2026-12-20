@@ -9,6 +9,7 @@
 #include "ui/C_vt621F6C.hpp"   // panel base (sizeof 0xF8)
 
 struct C_tpnl_tim_Player;          // defined below
+class TDrawArea;                   // gfx/TDrawArea.hpp
 struct T5AC660Color {
     char pad_00[4];
     int field_4;                   // +0x04 color selector
@@ -58,7 +59,7 @@ public:
     unsigned draw_value_12c;       // +0x12C value to draw (rounded to 5 unless icon state 1)
     unsigned shown_draw_130;       // +0x130 value last rendered (default -1)
     int old_draw_134;                 // +0x134 old draw handle (released via 0x61C098)
-    int draw_area_138;                 // +0x138 owned 0x208 draw area
+    TDrawArea* draw_area_138;      // +0x138 owned 0x208 draw area
     int rect_x_13c;                 // +0x13C rect x
     int rect_y_140;                 // +0x140 rect y
     int rect_w_144;                 // +0x144 rect w

@@ -705,7 +705,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* c = sub_5F8F60(0x1168);
     void* o1168 = 0;
     if (c != 0)
-        o1168 = ((S438120*)c)->Init_438120((int)(size_t)self);
+        o1168 = ((S438120*)c)->Init_438120((C_global_66451C*)self);
     *(int*)(self + 0x15f8) = (int)(size_t)o1168;
 #ifdef MATCHED_NATIVE
     cv_s47_15f8 = o1168;

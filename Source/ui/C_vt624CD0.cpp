@@ -276,9 +276,9 @@ void C_vt624CD0::StartScenario_4E98A0()
 {
     int i;
     int n;
-    T464FD0* list = (T464FD0*)g_6645c4->playerProfile_1C;
+    T464FD0* list = g_6645c4->playerProfile_1C;
     list->SelectScenario_464DE0(g_6645c4->Get_5B4580() - 1, 1);
-    ((T464FD0*)g_6645c4->playerProfile_1C)->GetScenario_464F50();
+    g_6645c4->playerProfile_1C->GetScenario_464F50();
     g_6645c4->Set928_421A60(1);
     g_6645c4->Set9D4_421AB0(1);
     g_6645c4->Set9D8_421AC0(0);
@@ -409,7 +409,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
     char** names;
     int sel;
     int i;
-    T464FD0* list = (T464FD0*)g_6645c4->playerProfile_1C;
+    T464FD0* list = g_6645c4->playerProfile_1C;
     int camp = g_6645c4->Get_5B4560();
     int n = Missions_4E9C20(list, &names, &sel);
     int count = n;
@@ -421,7 +421,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
     int* font = (int*)g_6645c4->Font_41F6A0(6);
     int pal = g_6645c4->Sound_41F6E0(0);
     int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
-    ((T464FD0*)g_6645c4->playerProfile_1C)->GetScenario_464F50();
+    g_6645c4->playerProfile_1C->GetScenario_464F50();
     int frame = 2;
     for (i = 0; i < count; i++, frame += 4)
     {
@@ -429,7 +429,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
                                               font[2], shape);
         if (camp == 8)
         {
-            if (((T464FD0*)g_6645c4->playerProfile_1C)->IsScenarioDone_465040(i))
+            if (g_6645c4->playerProfile_1C->IsScenarioDone_465040(i))
             {
                 f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
                 ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
@@ -517,7 +517,7 @@ void C_vt624CD0::ReadButtonTable_4E9F80()
     char sp[2] = " ";
     path[0] = 0;
     buf = 0;
-    int camp = ((T464FD0*)g_6645c4->playerProfile_1C)->ScenarioCount_464F90();
+    int camp = g_6645c4->playerProfile_1C->ScenarioCount_464F90();
     if (!sub_4BE550(0x62696e61, camp + 0xc4a8, path, &tmp))
         goto fail;
     sub_5FCD00(tmp);

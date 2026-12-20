@@ -16,6 +16,7 @@
 class C_cluster_520CE0;           // sound manager (sim/C_cluster_520CE0.hpp)
 class C_vt62D238;                 // game world (engine-late/C_vt62D238.hpp)
 class C_mouseptr;                 // mouse pointer (ui/C_mouseptr.hpp)
+class T464FD0;                    // player-profile list (gfx/T464FD0.hpp)
 
 class T42FAE0 {
 public:
@@ -167,7 +168,7 @@ public:
     int victoryMusic_10;                 // +0x10 victory music stream (-1 = not loaded; 0x4D3970)
     int defeatMusic_14;                 // +0x14 defeat music stream (-1 = not loaded)
     char pad_18[0x1C - 0x18];
-    void* playerProfile_1C;               // +0x1C player-profile object (0x41CE50 family)
+    T464FD0* playerProfile_1C;    // +0x1C player-profile list (gfx/T464FD0.hpp)
     char pad_20[0x24 - 0x20];
     GPTR(ProgInfo) progInfo_24;   // +0x24 program-information record (app/ProgInfo.hpp)
     void* hwnd_28;               // +0x28 window handle (HWND)

@@ -1164,7 +1164,7 @@ int C_cluster_55FA40::Init_55D4E0()
     C_vt6213C0* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
     width_2ac = m->width;
     height_2b0 = m->height;
-    T464FD0* prof = (T464FD0*)g_6645c4->playerProfile_1C;
+    T464FD0* prof = g_6645c4->playerProfile_1C;
     if (prof->Other_464FD0()) {
         sub_5FCE14(name_120c, g_659384, prof->Other_464FD0());
         return 1;
@@ -4480,7 +4480,7 @@ void C_cluster_55FA40::Learn_565670(char* name)
     if (!name)
         sub_5FCE14(name_f84, g_6593A0, player_100->f0f0->id_9c);
     else {
-        T464FD0* prof = (T464FD0*)g_6645c4->playerProfile_1C;
+        T464FD0* prof = g_6645c4->playerProfile_1C;
         sub_5FCE14(name_f84, g_659390, name, prof->Other_464FD0(), player_100->f0f0->id_9c);
     }
     int i;

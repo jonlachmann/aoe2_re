@@ -1,4 +1,5 @@
 #include "C_vt6244B8.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "sim/C_vt62C1E0.hpp"
 #include "game/C_global_66451C.hpp"   // g_664520
 #include "ui/C_cluster_49F630.hpp"

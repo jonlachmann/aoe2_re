@@ -569,14 +569,14 @@ int C_vt61DF78::M_41CE60()
 {
     if (playerProfile_1C == 0)
         return 0;
-    return (int)(size_t)((T464FD0*)playerProfile_1C)->Other_464FD0();
+    return (int)(size_t)playerProfile_1C->Other_464FD0();
 }
 
 MATCH_FUNC(0x41CE70)
 void C_vt61DF78::M_41CE70(int v)
 {
     if (playerProfile_1C != 0)
-        ((T464D90*)playerProfile_1C)->Other_464D90(v);
+        playerProfile_1C->Set_464D90(v);
 }
 
 // 0x41CE90 / 0x41CED0 / 0x41CF10 — more +0x1C profile-list wrappers: set the
@@ -588,23 +588,23 @@ void C_vt61DF78::SetProfileName_41CE90(int idx, char* name)
     if (playerProfile_1C)
     {
         int old = ((T5BFBF0*)playerProfile_1C)->Other_5BFBF0();
-        ((T464FD0*)playerProfile_1C)->Set_464D90(idx);
-        ((T464FD0*)playerProfile_1C)->SetName_464D70(name);
-        ((T464FD0*)playerProfile_1C)->Set_464D90(old);
+        playerProfile_1C->Set_464D90(idx);
+        playerProfile_1C->SetName_464D70(name);
+        playerProfile_1C->Set_464D90(old);
     }
 }
 MATCH_FUNC(0x41CED0)
 void C_vt61DF78::GetProfileIndices_41CED0(int* a, int* b, int* c)
 {
-    *a = ((T464FD0*)playerProfile_1C)->CampaignIndex_464F70();
+    *a = playerProfile_1C->CampaignIndex_464F70();
     *b = ((T5BFBF0*)playerProfile_1C)->Other_5BFBF0();
-    *c = ((T464FD0*)playerProfile_1C)->GetScenario_464F50();
+    *c = playerProfile_1C->GetScenario_464F50();
 }
 MATCH_FUNC(0x41CF10)
 char C_vt61DF78::SelectProfiles_41CF10(int a1, int a2, int a3)
 {
-    if (((T464FD0*)playerProfile_1C)->SelectCampaign_464DB0(a1) && ((T464FD0*)playerProfile_1C)->Set_464D90(a2) &&
-        ((T464FD0*)playerProfile_1C)->SelectScenario_464DE0(a3, 1))
+    if (playerProfile_1C->SelectCampaign_464DB0(a1) && playerProfile_1C->Set_464D90(a2) &&
+        playerProfile_1C->SelectScenario_464DE0(a3, 1))
         return 1;
     return 0;
 }
@@ -5664,7 +5664,7 @@ void C_vt61DF78::Inc_41C850()
 MATCH_FUNC(0x41CF60)
 void C_vt61DF78::M_41CF60()
 {
-    ((T464FD0*)playerProfile_1C)->CompleteScenario_465010();
+    playerProfile_1C->CompleteScenario_465010();
 }
 
 // 0x41EEE0 — dialog font options parser: read the first text field (0x100) via

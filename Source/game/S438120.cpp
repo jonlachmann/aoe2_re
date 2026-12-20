@@ -19,25 +19,13 @@ extern "C" int __cdecl abs(int);
 
 // The +0x108 field points at the comm object (C_global_66451C); 0x42AAF0 is its
 // pending-entry check.
-class C66451CComm {
-public:
-    char pad_00[0x10c8];
-    int field_10c8;               // +0x10C8
-    char pad_10cc[0x1e70 - 0x10cc];
-    unsigned char field_1e70;     // +0x1E70
-    int AllReachedTurn_42AAF0();
-    int IsHost_42D490();
-    int IsHumanPlayer_42D610(int player);
-    int M_42F620();
-    int M_42A930(int a1, int a2, int a3);
-};
 
 // 0x438120 — constructor of the 0x1168 object: seeds the +0x108 parent pointer
 // and the +0x118..+0x240 counters, fills the five 10-entry per-slot arrays and
 // the 10x20 +0x244 table (0x1E), then `new`s two 0x2BC 0x4BEF50 panels into
 // +0x104/+0x100 (EH states 0/1 -> the 0x4BEF50 call is an out-of-line ctor).
 MATCH_FUNC(0x438120)
-S438120* S438120::Init_438120(int a1)
+S438120* S438120::Init_438120(C_global_66451C* a1)
 {
     comm_108 = a1;
     buf_11c = 10;
@@ -166,7 +154,7 @@ void S438120::SetLatency_438590(unsigned int player, unsigned int a2)
 {
     if (player < 1 || player > 9)
         return;
-    if (((C66451CComm*)comm_108)->M_42F620()) {
+    if (comm_108->Cmp_42F620()) {
         if (a2 < 0x1e)
             a2 = 0x1e;
     }
@@ -201,7 +189,7 @@ MATCH_FUNC(0x438640)
 int S438120::M_438640()
 {
     field_23c = 1;
-    if (((C66451CComm*)comm_108)->M_42F620()
+    if (comm_108->Cmp_42F620()
         && (unsigned int)gran_12c < 0x1e)
         gran_12c = 0x1e;
     return gran_12c;
@@ -233,7 +221,7 @@ void S438120::ApplyScheduledSpeed_4386A0()
     if (pendingTurn_140 == 0)
         return;
     field_224 = 0;
-    unsigned int x = ((C66451CComm*)comm_108)->field_10c8;
+    unsigned int x = comm_108->turn_10c8;
     if (x < (unsigned int)pendingTurn_140)
         return;
     pendingTurn_140 = 0;
@@ -277,7 +265,7 @@ int S438120::M_438730(unsigned int a1)
         return 0;
     }
     field_228 = turnTimer_100->Elapsed_4BF020();
-    if (((C66451CComm*)comm_108)->AllReachedTurn_42AAF0())
+    if (comm_108->AllReachedTurn_42AAF0())
         field_220 += bufLeft_124;
     int budget = bufLeft_124;
     int span = buf_11c;
@@ -326,7 +314,7 @@ int S438120::M_438880()
 {
     unsigned int best = 0;
     for (unsigned int i = 1; i <= 9; i++) {
-        if (((C66451CComm*)comm_108)->IsHumanPlayer_42D610(i)) {
+        if (comm_108->IsHumanPlayer_42D610(i)) {
             unsigned int v = latency_144[i];
             if (best <= v)
                 best = v;
@@ -358,7 +346,7 @@ int S438120::Latency_438910(unsigned int player)
 {
     if (player < 1 || player > 9)
         return -1;
-    if (!((C66451CComm*)comm_108)->IsHumanPlayer_42D610(player))
+    if (!comm_108->IsHumanPlayer_42D610(player))
         return -1;
     return latency_144[player];
 }
@@ -407,7 +395,7 @@ S438120* S438120::LatencyText_438950()
     int* p = &latency_144[1];
     unsigned int i = 1;
     do {
-        if (((C66451CComm*)comm_108)->IsHumanPlayer_42D610(i)) {
+        if (comm_108->IsHumanPlayer_42D610(i)) {
             char buf[24];
             sub_5FCE14_4(buf, (char*)ADDR(0x650fe4), i, *p);
             strcat((char*)this, buf);
@@ -429,7 +417,7 @@ char* S438120::PlrSpeedText_438AA0()
     int i = 1;
     int* p = &playerFrame_1bc[1];
     do {
-        if (((C66451CComm*)comm_108)->IsHumanPlayer_42D610(i)) {
+        if (comm_108->IsHumanPlayer_42D610(i)) {
             char buf[24];
             if (*p == 0) {
                 sub_5FCE14_2(buf, (char*)ADDR(0x651080));
@@ -454,7 +442,7 @@ int S438120::OptimalBuf_438B80()
     unsigned int best = 0;
     int* p = &latency_144[1];
     for (int i = 1; i <= 9; i++, p++) {
-        if (((C66451CComm*)comm_108)->IsHumanPlayer_42D610(i)) {
+        if (comm_108->IsHumanPlayer_42D610(i)) {
             unsigned int v = *p;
             if (best <= v)
                 best = v;
@@ -506,12 +494,12 @@ int S438120::OptimalGran_438C10()
 MATCH_FUNC(0x438C50)
 int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 {
-    if (!((C66451CComm*)comm_108)->IsHost_42D490())
+    if (!comm_108->IsHost_42D490())
         return 0;
     if (pendingTurn_140 != 0)
         return 0;
-    C66451CComm* comm = (C66451CComm*)comm_108;
-    unsigned int sum = comm->field_1e70 + comm->field_10c8;
+    C_global_66451C* comm = comm_108;
+    unsigned int sum = comm->cmdTurnOffset_1e70 + comm->turn_10c8;
     if (sum < 0x14)
         return 0;
     unsigned int c = ++field_224;
@@ -522,7 +510,7 @@ int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
     unsigned int high = 0x1e;
     int* p = &playerLatency_1e4[1];
     for (; i <= 9; i++, p++) {
-        if (((C66451CComm*)comm_108)->IsHumanPlayer_42D610(i)) {
+        if (comm_108->IsHumanPlayer_42D610(i)) {
             unsigned int vlo = *(p - 10);
             if (low <= vlo)
                 low = vlo;
@@ -580,7 +568,7 @@ int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
     *a2 = v1;
     if (a3 != 0 && field_118 != 0) {
         ScheduleSpeed_4385F0(v1, (int)span, sum);
-        ((C66451CComm*)comm_108)->M_42A930(v1, (int)span, 0);
+        comm_108->M_42A930(v1, (int)span, 0);
     }
     return 1;
 }

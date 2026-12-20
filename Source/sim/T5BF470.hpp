@@ -23,11 +23,11 @@ public:
     int textId_10;               // +0x10 description string id
     int name_14;               // +0x14 name string
     GPTR(int) array_18;         // +0x18 conditions
-    int condOrder_1c;               // +0x1C condition order
+    GPTR(int) condOrder_1c;     // +0x1C condition order
     int count_20;               // +0x20 condition count
     int field_24;               // +0x24
     GPTR(int) array_28;         // +0x28 effects
-    int effOrder_2c;               // +0x2C effect order
+    GPTR(int) effOrder_2c;      // +0x2C effect order
     int count_30;               // +0x30 effect count
     int field_34;               // +0x34
     int timer_38;               // +0x38
@@ -41,7 +41,7 @@ public:
     int Get_5BF820();                        // +0x30 (code-folded)
     void* AddEff_5BF830(int a1);             // 0x5BF830 append a new effect
     int Get_5BF970(int index);               // effect by index
-    int Get_5BFA50();                        // +0x2C (code-folded)
+    int* Get_5BFA50();                       // +0x2C effect order (code-folded)
     void SetName_5BFAF0(int a1);                   // assign the +0x14 name
     void SetByte_5BFB10(unsigned char v);    // +0x05
     void SetInt_5BFB20(int v);               // +0x08 (code-folded)

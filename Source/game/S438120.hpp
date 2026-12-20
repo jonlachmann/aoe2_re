@@ -5,13 +5,14 @@
 #include "Function.hpp"
 
 class S4BEF50;
+class C_global_66451C;
 
 class S438120 {
 public:
     char pad_00[0x100];
     S4BEF50* turnTimer_100;           // +0x100
     S4BEF50* frameTimer_104;           // +0x104
-    int comm_108;                // +0x108
+    C_global_66451C* comm_108;   // +0x108 the comm object
     char pad_10c[0x118 - 0x10c];
     int field_118;                // +0x118 set by 0x438620
     int buf_11c;                // +0x11C
@@ -48,7 +49,7 @@ public:
     char text_564[0xd64 - 0x564]; // +0x564 settings summary (0x4382F0)
     char tmp_d64[0x1168 - 0xd64]; // +0xD64 sprintf scratch (0x4382F0)
 
-    S438120* Init_438120(int a1);
+    S438120* Init_438120(C_global_66451C* a1);
     void Destroy_4382B0();
     char* Summary_4382F0();
     void SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsigned char a3);

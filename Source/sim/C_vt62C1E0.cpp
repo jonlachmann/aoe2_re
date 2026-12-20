@@ -1,4 +1,5 @@
 #include "C_vt62C1E0.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
 #include "app/C_vt61DF78.hpp"
@@ -841,7 +842,7 @@ void C_vt62C1E0::GameOver_5B5360()
         SetRecord_5BB080(i, 0);
     if (Get9A9_4217B0() == 1 && world_41C != 0 && world_41C->field_c4 > -1
         && ((T5B5360Prof*)playerProfile_1C)->M_464D90(world_41C->field_c8)
-        && ((T5B5360Prof*)playerProfile_1C)->SelectCampaign_464DB0(world_41C->field_c4)) {
+        && playerProfile_1C->SelectCampaign_464DB0(world_41C->field_c4)) {
         won = 1;
         if (CurrentPlayer_41F840() != 0 && CurrentPlayer_41F840()->field_a2 == 1) {
             int n = ((T5B5360Prof*)playerProfile_1C)->ScenarioNames_464F00(&names, &cur);
@@ -2624,7 +2625,7 @@ char C_vt62C1E0::Set_5BCA60(int a1, unsigned char a2, unsigned char a3)
     SetInt_5B4530(a1);
     SetByte_5B4550(a2);
     SetByte_5B4570(a3);
-    ((T5BCA60Prof*)playerProfile_1C)->M_464FB0(a2);
+    playerProfile_1C->M_464FB0(a2);
     return 1;
 }
 #endif

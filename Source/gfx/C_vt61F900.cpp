@@ -202,7 +202,7 @@ int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
         if (mode_800 == 0) {
             if (who == ok_818) {
                 if (delete_index_804 != -1) {
-                    ((T464FD0*)g_6645c4->playerProfile_1C)->Remove_465090(delete_index_804);
+                    g_6645c4->playerProfile_1C->Remove_465090(delete_index_804);
                     g_6645c4->M_5B1CD0();
                 }
                 parent_808->FillNameList_4EF0D0();
@@ -226,11 +226,11 @@ int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
             }
             switch (mode_800) {
             case 1:
-                ((T464FD0*)g_6645c4->playerProfile_1C)->Add_464CA0(name);
+                g_6645c4->playerProfile_1C->Add_464CA0(name);
                 g_6645c4->M_5B1CD0();
                 break;
             case 2:
-                ((T464FD0*)g_6645c4->playerProfile_1C)->SetName_464D70(name);
+                g_6645c4->playerProfile_1C->SetName_464D70(name);
                 break;
             }
             parent_808->FillNameList_4EF0D0();

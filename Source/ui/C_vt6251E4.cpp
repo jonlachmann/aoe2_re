@@ -1940,7 +1940,7 @@ void C_vt6251E4::FillNameList_4EF0D0()
     list_988->Clear_4BD5E0();
     int sel;
     char** names;
-    T464FD0* prof = (T464FD0*)g_6645c4->playerProfile_1C;
+    T464FD0* prof = g_6645c4->playerProfile_1C;
     names = 0;
     int n = prof->Names_464E10(&names, &sel);
     if (!n) {
@@ -3056,7 +3056,6 @@ struct Alias_4F1440 {
 // big-WIP 2026-12-17 (no change, 116): the original does copy the Guid to the stack
 // (`T6251Guid cur = NET480->field_12dc; if (cur == g_62e3b8)` with the if/else call:
 // right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
-enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15, kSymPad4F1440_16, kSymPad4F1440_17, kSymPad4F1440_18, kSymPad4F1440_19 };
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::JoinSession_4F1440()
 {

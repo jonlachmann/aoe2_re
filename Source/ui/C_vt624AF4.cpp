@@ -261,8 +261,8 @@ int C_vt624AF4::Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2)
         }
         if ((code == 1 || code == 7) && (unsigned)id1 >= 1 && (unsigned)id1 <= 8) {
             int idx = id1 - 1;
-            ((T464FD0*)g_6645c4->playerProfile_1C)->SelectCampaign_464DB0(scen_8b0[idx]);
-            ((T464FD0*)g_6645c4->playerProfile_1C)->M_464FB0(idx + 1);
+            g_6645c4->playerProfile_1C->SelectCampaign_464DB0(scen_8b0[idx]);
+            g_6645c4->playerProfile_1C->M_464FB0(idx + 1);
             g_6645c4->SetByte_5B4550((unsigned char)(idx + 1));
             SetRedraw_20(1);
             g_6645c4->M_41F8A0();
@@ -377,7 +377,7 @@ void C_vt624AF4::M_4E8EA0()
     int cur;
     int i, j;
     char buf[8];
-    int n = ((T464FD0*)g_6645c4->playerProfile_1C)->GetTables(&names, &cur);
+    int n = g_6645c4->playerProfile_1C->GetTables(&names, &cur);
     if (!n)
         return;
     for (i = 0; i < n; i++)

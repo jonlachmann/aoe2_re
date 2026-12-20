@@ -174,14 +174,14 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
         g_61C098((void*)old_draw_134);
         old_draw_134 = 0;
     }
-    old = draw_area_138;
+    old = (int)draw_area_138;
     if (old != 0) {
         ((S5AC4Draw*)old)->Destroy_45FA20();
         sub_5F90B0((void*)old);
         draw_area_138 = 0;
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
-    draw_area_138 = (int)p;
+    draw_area_138 = (TDrawArea*)p;
     ((S5AC4Effect*)p)->M_45FB60(render_area_20->field_00, width_14, height_18, 0, 0);
     edge_x_170 = width_14;
     edge_y_174 = height_18;
@@ -291,10 +291,10 @@ void C_tpnl_tim::Draw_5AC770()
     }
     if (cached_16c && draw_area_138)
     {
-        ((TDrawArea*)draw_area_138)->SetMode_460EC0(1, 1);
-        ((TDrawArea*)draw_area_138)->Blt_460880((TDrawArea*)render_area_20, rect_15c.x, rect_15c.y,
+        draw_area_138->SetMode_460EC0(1, 1);
+        draw_area_138->Blt_460880((TDrawArea*)render_area_20, rect_15c.x, rect_15c.y,
                                                 rect_14c, 1);
-        ((TDrawArea*)draw_area_138)->SetMode_460EC0(0, 1);
+        draw_area_138->SetMode_460EC0(0, 1);
         goto done;
     }
     if (g_6645c4->world_41C->game_speed_24 == 1.5)
@@ -463,13 +463,13 @@ int C_tpnl_tim::Render_5ACDD0()
     if (!draw_area_138)
         return 0;
     id = 0;
-    ((TDrawArea*)draw_area_138)->Fill_460360(&rect_x_13c, 1);
-    if (!((TDrawArea*)draw_area_138)->GetDC_45FE50((int)"tpnl_tim::render_to_image_buffer"))
+    draw_area_138->Fill_460360(&rect_x_13c, 1);
+    if (!draw_area_138->GetDC_45FE50((int)"tpnl_tim::render_to_image_buffer"))
         return 0;
-    ((TDrawArea*)draw_area_138)->SetClipRect_460660(&rect_x_13c);
-    SelectClipRgn((void*)((TDrawArea*)draw_area_138)->DC_38, (void*)old_draw_134);
-    oldFont = SelectObject((void*)((TDrawArea*)draw_area_138)->DC_38, (void*)font_f8);
-    SetBkMode((void*)((TDrawArea*)draw_area_138)->DC_38, 1);
+    draw_area_138->SetClipRect_460660(&rect_x_13c);
+    SelectClipRgn((void*)draw_area_138->DC_38, (void*)old_draw_134);
+    oldFont = SelectObject((void*)draw_area_138->DC_38, (void*)font_f8);
+    SetBkMode((void*)draw_area_138->DC_38, 1);
     if (icon_state_10c == 1)
     {
         int s = cur_value_124;
@@ -526,25 +526,25 @@ int C_tpnl_tim::Render_5ACDD0()
         }
         fmt = 0x22;
     }
-    SetTextColor((void*)((TDrawArea*)draw_area_138)->DC_38, shade_100);
+    SetTextColor((void*)draw_area_138->DC_38, shade_100);
     int l = 1;
     int t = 1;
     int w = width_14 - 2;
     int h = height_18 - 2;
     SetRect(rc, l - 1, t - 1, l + w - 2, t + h - 2);
-    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
     SetRect(rc, l - 1, t + 1, l + w - 2, t + h);
-    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
     SetRect(rc, l + 1, t - 1, l + w, t + h - 2);
-    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
+    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
     SetRect(rc, l + 1, t + 1, l + w, t + h);
-    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
-    SetTextColor((void*)((TDrawArea*)draw_area_138)->DC_38, color_fc);
+    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
+    SetTextColor((void*)draw_area_138->DC_38, color_fc);
     SetRect(rc, l, t, l + w - 1, t + h - 1);
-    DrawTextA((void*)((TDrawArea*)draw_area_138)->DC_38, buf, -1, rc, fmt);
-    SelectObject((void*)((TDrawArea*)draw_area_138)->DC_38, oldFont);
-    SelectClipRgn((void*)((TDrawArea*)draw_area_138)->DC_38, 0);
-    ((TDrawArea*)draw_area_138)->ReleaseDC_45FEA0((int)"tpnl_tim::render_to_image_buffer");
+    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
+    SelectObject((void*)draw_area_138->DC_38, oldFont);
+    SelectClipRgn((void*)draw_area_138->DC_38, 0);
+    draw_area_138->ReleaseDC_45FEA0((int)"tpnl_tim::render_to_image_buffer");
     rect_14c[0] = 0;
     rect_14c[1] = 0;
     rect_14c[2] = width_14 - 1;
