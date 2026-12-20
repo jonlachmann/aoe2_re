@@ -28,7 +28,7 @@ C_vt620BF8* C_vt620BF8::Init_473410(int a1, int a2, int a3)
     int pad0 = 0, pad1 = 0;  // symbol-id padding: bp gets id 8
     char** bp = &buffer_14;
     *bp = (char*)Hook_5F8F60(size);
-    memset((void*)*bp, a3 & 0xff, size);
+    memset(*bp, a3 & 0xff, size);
     row_ptrs_18 = (char**)Hook_5F8F60(rows_8 * 4);
     if (row_ptrs_18 != 0)
     {

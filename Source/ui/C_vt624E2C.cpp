@@ -144,8 +144,8 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         ((C_cluster_4B8B20*)f_7f4)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
         ((S4B8C30*)f_7f4)->SetFrames_4B8C30((int)shape, 5, 1, 3, 6);
     }
-    SetCurrChild_4A1DD0((C_vt621F6C*)f_7f0);
-    Notify_4EA870((C_vt621F6C*)f_7e4, 2, 0, 0);
+    SetCurrChild_4A1DD0(f_7f0);
+    Notify_4EA870(f_7e4, 2, 0, 0);
 }
 #endif
 

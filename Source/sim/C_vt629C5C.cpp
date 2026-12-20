@@ -1325,7 +1325,7 @@ void C_vt629C5C::Add_575660(T629C5CUnit* u)
                 *(Vector3*)&x_1078 = u->Position_407CB0();
         } else if (t == 0x57 || t == 0xc || t == 0x52 || t == 0x68 || t == 0x31 || t == 0x65) {
             C_vt627094* tc = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-            if (tc && u->Dist_52B460((C_vt61CE24*)tc) < (float)f2d0)
+            if (tc && u->Dist_52B460(tc) < (float)f2d0)
                 *(Vector3*)&x_1078 = u->Position_407CB0();
         }
     }

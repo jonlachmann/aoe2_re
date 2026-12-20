@@ -277,7 +277,7 @@ void C_vt6213C0::Dtor_47BC70()
             sub_5F90B0(((M6213Copy*)field_9150)->terrain);
         if (((M6213Copy*)field_9150)->elev)
             sub_5F90B0(((M6213Copy*)field_9150)->elev);
-        sub_5F90B0((M6213Copy*)field_9150);
+        sub_5F90B0(field_9150);
     }
     FreePools_482410();
 }
@@ -1445,7 +1445,7 @@ void C_vt6213C0::RandomMap_47FC30(int w, int h, int a3, int a4)
     if (h < 0)
         h = height;
     sub_5FCA3B(seed);
-    this->New_47C210(0, (C_vt62D238*)world_8ee8, 0, w, h);
+    this->New_47C210(0, world_8ee8, 0, w, h);
     sub_5FCA3B(seed);
     TGen47FC30* g = new TGen47FC30(a3, -1);
     g->Run_04();

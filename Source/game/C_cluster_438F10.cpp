@@ -26,7 +26,7 @@ void C_cluster_438F10::M_438F10()
                 Free_5F90B0((void*)p);
             records_E54[i].fileName_0 = 0;
         }
-        Free_5F90B0((void*)records_E54);
+        Free_5F90B0(records_E54);
         records_E54 = 0;
         count_E58 = 0;
     }

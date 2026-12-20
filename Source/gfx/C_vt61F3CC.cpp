@@ -143,20 +143,20 @@ int C_vt61F3CC::Notify_44BC70(void* who, int code, int a3, int a4)
                 picked_814 = list_804->GetCurLine_4BCE60();
                 picked_data_818 = list_804->GetCurLineValueThunk_4BCE80();
                 if (parent_40)
-                    parent_40->Notify_C4((C_vt621F6C*)this, 1, 0, 0);
+                    parent_40->Notify_C4(this, 1, 0, 0);
                 return 1;
             }
         } else if (who == cancel_810) {
             if (code == 1) {
                 if (parent_40)
-                    parent_40->Notify_C4((C_vt621F6C*)this, 2, 0, 0);
+                    parent_40->Notify_C4(this, 2, 0, 0);
                 return 1;
             }
         } else if (who == list_804 && code == 3) {
             picked_814 = list_804->GetCurLine_4BCE60();
             picked_data_818 = list_804->GetCurLineValueThunk_4BCE80();
             if (parent_40)
-                parent_40->Notify_C4((C_vt621F6C*)this, 1, 0, 0);
+                parent_40->Notify_C4(this, 1, 0, 0);
             return 1;
         }
     }

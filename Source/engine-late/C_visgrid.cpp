@@ -552,7 +552,7 @@ void VisBits::Load_5DE690(int fd)
     if (h_4 > 0 && w_0 > 0) {
         if (ow != w_0 || oh != h_4) {
             if (bits_8)
-                sub_5F90B0((void*)bits_8);
+                sub_5F90B0(bits_8);
             bits_8 = (int*)sub_5F8FF0(h_4 * w_0, 4);
         }
         sub_4BE980(fd, bits_8, h_4 * w_0 * 4);
@@ -570,7 +570,7 @@ void VisBits::Free_5DE730()
     h_4 = 0;
     Clear_5DE7B0();
     if (bits_8)
-        sub_5F90B0((void*)bits_8);
+        sub_5F90B0(bits_8);
 }
 
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);

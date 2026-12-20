@@ -176,15 +176,15 @@ int C_vt61F71C::Notify_44CB40(void* who, int code, int a3, int a4)
 {
     if (parent_40 && code == 1) {
         if (who == buttons_808[0]) {
-            parent_40->Notify_C4((C_vt621F6C*)this, 0, 0, 0);
+            parent_40->Notify_C4(this, 0, 0, 0);
             return 1;
         }
         if (who == buttons_808[1]) {
-            parent_40->Notify_C4((C_vt621F6C*)this, 1, 0, 0);
+            parent_40->Notify_C4(this, 1, 0, 0);
             return 1;
         }
         if (who == buttons_808[2]) {
-            parent_40->Notify_C4((C_vt621F6C*)this, 2, 0, 0);
+            parent_40->Notify_C4(this, 2, 0, 0);
             return 1;
         }
     }

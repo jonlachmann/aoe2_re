@@ -506,7 +506,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
         int work = sub_5ED915();
         g_73fe24 = (int)sub_5F8FF0(work, 1);
         g_73fe38 = (int)sub_5F8FF0(g_73fe3c, 1);
-        sub_5FDADE(fd, (void*)g_73fe38, g_73fe3c);
+        sub_5FDADE(fd, g_73fe38, g_73fe3c);
         srclen = g_73fe3c;
         g_73fe20 = 0;
         dstlen = 0x10000;

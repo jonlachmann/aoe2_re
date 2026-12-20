@@ -147,13 +147,13 @@ void T5BF470::Free_5BF270()
     while (count_30 > 0)
         Remove_5BF990(0);
     if (field_34 > 0) {
-        sub_5F90B0((int*)array_28);
+        sub_5F90B0(array_28);
         sub_5F90B0((void*)effOrder_2c);
     }
     while (count_20 > 0)
         Remove_5BF6D0(0);
     if (field_24 > 0) {
-        sub_5F90B0((int*)array_18);
+        sub_5F90B0(array_18);
         sub_5F90B0((void*)condOrder_1c);
     }
 }
@@ -252,9 +252,9 @@ void* T5BF470::AddCond_5BF570(int a1)
             int* ni = (int*)operator new((field_24 + 10) * 4);
             int* no = (int*)operator new((field_24 + 10) * 4);
             if (field_24 > 0) {
-                memcpy(ni, (int*)array_18, field_24 * sizeof(int*));
+                memcpy(ni, array_18, field_24 * sizeof(int*));
                 memcpy(no, (int*)condOrder_1c, field_24 * 4);
-                sub_5F90B0((int*)array_18);
+                sub_5F90B0(array_18);
                 sub_5F90B0((void*)condOrder_1c);
             }
             condOrder_1c = (int)no;
@@ -351,9 +351,9 @@ void* T5BF470::AddEff_5BF830(int a1)
             int* ni = (int*)operator new((field_34 + 10) * 4);
             int* no = (int*)operator new((field_34 + 10) * 4);
             if (field_34 > 0) {
-                memcpy(ni, (int*)array_28, field_34 * sizeof(int*));
+                memcpy(ni, array_28, field_34 * sizeof(int*));
                 memcpy(no, (int*)effOrder_2c, field_34 * 4);
-                sub_5F90B0((int*)array_28);
+                sub_5F90B0(array_28);
                 sub_5F90B0((void*)effOrder_2c);
             }
             effOrder_2c = (int)no;

@@ -199,7 +199,7 @@ int TPtList_4A6E60::SetIndex_4A7270(int* src, int count)
     index_30 = (int*)sub_5F8F60(n);
     if (!index_30)
         return 0;
-    memcpy(index_30, (void*)src, n);
+    memcpy(index_30, src, n);
     indexCount_2c = count;
     return 1;
 }

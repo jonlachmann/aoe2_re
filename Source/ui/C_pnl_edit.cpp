@@ -368,7 +368,7 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 {
     if (a3 == 0xF029)
     {
-        g_61C314((void*)a1, 0xF029);
+        g_61C314(a1, 0xF029);
         sub_4B2F30(a1, 1);
     }
 }

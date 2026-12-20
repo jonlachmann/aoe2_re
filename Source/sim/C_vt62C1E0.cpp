@@ -3892,7 +3892,7 @@ int C_vt62C1E0::Idle_5BB2D0()
             {
                 if (Hook_42F640(*(void**)(self + 0x1b0)) != 0)
                 {
-                    Hook_5B9DF0((void*)this);
+                    Hook_5B9DF0(this);
                 }
                 else if ((int)cv_61c3c8() - *(int*)ADDR(0x75ff50) >= 0x1f4)
                 {
@@ -4841,7 +4841,7 @@ int C_vt62C1E0::OpenEditor_5B50D0(int a1)
         delete s;
         return 0;
     }
-    PANELS_5B50D0->SetCurrentPanel_49F770((const char*)s->M_4A2060(), 0);
+    PANELS_5B50D0->SetCurrentPanel_49F770(s->M_4A2060(), 0);
     SetGameMode_00C(2);
     if (g_664538 != 0)
     {

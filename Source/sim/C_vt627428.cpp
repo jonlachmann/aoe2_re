@@ -3233,11 +3233,11 @@ void C_vt627428::MakeAI_535EE0()
             break;
         case 9:
         case 0x3b:
-            ai_int_6c = (int)new C_vt629E10_583FA0((C_vt61CE24*)this, 10);
+            ai_int_6c = (int)new C_vt629E10_583FA0(this, 10);
             break;
         case 0xa:
             if (m->f10 == 0x30)
-                ai_int_6c = (int)new C_vt629EF4_584580((C_vt61CE24*)this, 10);
+                ai_int_6c = (int)new C_vt629EF4_584580(this, 10);
             else
                 ai_int_6c = (int)new C_vt629FD8_584870((int)this, 10);
             break;

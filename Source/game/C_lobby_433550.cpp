@@ -393,7 +393,7 @@ unsigned char C_lobby_433550::Connect_433890(void* dp_out)
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Calling enumeration of players.");
     ((Log2Fn_433550)sub_4378C0)(g_669558, "Calling enumeration of players.");
-    ((IDP433890*)*dp)->EnumPlayers(0, (void*)EnumPlayer_433800, this, 0);
+    ((IDP433890*)*dp)->EnumPlayers(0, EnumPlayer_433800, this, 0);
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post ENUMP");
     ((Log2Fn_433550)sub_4378C0)(g_669558, "Post ENUMP");
     field_17c = *(int*)(connSettings_14[2] + 0x40) != 1;

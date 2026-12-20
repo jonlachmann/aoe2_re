@@ -254,7 +254,7 @@ MATCH_FUNC(0x4B17C0)
 int C_vt622744::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
 {
     if (tab_stop_74 && parent_40)
-        parent_40->SetCurrChild_4A1DD0((C_vt621F6C*)this);
+        parent_40->SetCurrChild_4A1DD0(this);
     if (drop_state_108 == 2)
     {
         int in_list = ((C_vt621F6C*)list_100)->Contains_CC(x, y);

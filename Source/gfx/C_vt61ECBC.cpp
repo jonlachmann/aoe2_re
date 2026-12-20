@@ -133,7 +133,7 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
     ring[1] = (C_vt621F6C*)ok_818;
     ring[2] = (C_vt621F6C*)cancel_81c;
     slot54_4A1FF0(ring, 3);
-    SetCurrChild_4A1DD0((C_vt621F6C*)edit_804);
+    SetCurrChild_4A1DD0(edit_804);
 }
 #endif
 

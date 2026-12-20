@@ -283,7 +283,7 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
     {
         if (code == 3)
         {
-            Notify_C4((C_vt621F6C*)load_btn_7f4, 1, 0, 0);
+            Notify_C4(load_btn_7f4, 1, 0, 0);
             return 1;
         }
     }

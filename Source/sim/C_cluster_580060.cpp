@@ -753,7 +753,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
     C_vt627094* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     float sd = 3.4028235e38f;
     if (site)
-        sd = u->Dist_52B460((C_vt61CE24*)site);
+        sd = u->Dist_52B460(site);
     // Both arms are identical in the original too (kept apart, not merged).
     int mode;
     if (sd <= (float)f2d0) {
