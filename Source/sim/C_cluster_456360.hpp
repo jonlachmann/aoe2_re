@@ -5,13 +5,13 @@
 
 #include "Function.hpp"
 
-class EJ_Ctx552;   // TU-local view in sim/C_cluster_456360.cpp
+class C_cluster_40F0C0;   // the expert-system context (app/C_cluster_40F0C0.hpp)
 class EJ_World552;   // TU-local view in sim/C_cluster_456360.cpp
 class C_cluster_456360 {
 public:
     static int Get_5532F0();
-    C_cluster_456360* Init_55A110(EJ_World552* w, EJ_Ctx552* ctx);
-    C_cluster_456360* Load_55A1D0(int fd, EJ_World552* w, EJ_Ctx552* ctx);
+    C_cluster_456360* Init_55A110(EJ_World552* w, C_cluster_40F0C0* ctx);
+    C_cluster_456360* Load_55A1D0(int fd, EJ_World552* w, C_cluster_40F0C0* ctx);
     void Free_55A440();
     int Save_55A460(int fd);
 };

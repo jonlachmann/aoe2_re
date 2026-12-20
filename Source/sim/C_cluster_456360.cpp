@@ -1,6 +1,7 @@
 #include "C_cluster_456360.hpp"
 #include "ui/C_vt622368.hpp"
 #include "sim/C_vt62B5A0.hpp"
+#include "app/C_cluster_40F0C0.hpp"
 
 // 0x551B90 / 0x552300 / 0x552AE0: cdecl free functions (AI rule engine) that expand a
 // player wildcard (-101..-111 "any-*" -> remember the first player whose
@@ -75,14 +76,10 @@ public:
         return 0;
     }
 };
-class EJ_Ctx552 {
-public:
-    int Get_40E2A0();
-};
 struct EJ_Match552 { int player; int value; };
 
 extern EJ_Me552* g_ej_741f68;
-extern EJ_Ctx552* g_ej_741f6c;
+extern C_cluster_40F0C0* g_ej_741f6c;   // the expert-system context (0x40F0C0 cluster)
 extern EJ_World552* g_ej_741f70;
 extern EJ_Match552 g_ej_740b00[11];
 
@@ -1971,7 +1968,7 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
 enum SymPad_556D50 {
-    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8
+    kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10
 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
@@ -2007,8 +2004,8 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
                 continue;
             val = *(int*)(p->ai_1068 + 0x3f48);
         }
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-player-number", (short)p->id);
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-civ", p->b155);
+        g_ej_741f6c->AddConst_40EC20(val, "my-player-number", (short)p->id);
+        g_ej_741f6c->AddConst_40EC20(val, "my-civ", p->b155);
         int a = 0, b = 0, c = 0, d = 0;
         switch (p->b155) {
             case 1:
@@ -2090,15 +2087,15 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
                 d = -283;
                 break;
         }
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-unique-unit", a);
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-unique-unit-upgrade", b);
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-elite-unique-unit", c);
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddConst_40EC20(val, "my-unique-unit-line", d);
+        g_ej_741f6c->AddConst_40EC20(val, "my-unique-unit", a);
+        g_ej_741f6c->AddConst_40EC20(val, "my-unique-unit-upgrade", b);
+        g_ej_741f6c->AddConst_40EC20(val, "my-elite-unique-unit", c);
+        g_ej_741f6c->AddConst_40EC20(val, "my-unique-unit-line", d);
     }
     if (g_741f78)
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DEATH-MATCH");
+        g_ej_741f6c->AddFlag_40EC60("DEATH-MATCH");
     if (g_741f7c)
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("REGICIDE");
+        g_ej_741f6c->AddFlag_40EC60("REGICIDE");
     for (i = 1; i < g_ej_741f70->numPlayers; i++) {
         EJ_Player552* p = g_ej_741f70->players[i];
         if (!p)
@@ -2116,211 +2113,211 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         }
         switch (p->b155) {
         case 0:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "GAIA");
+            g_ej_741f6c->AddFlag_40EBE0(val, "GAIA");
             break;
         case 1:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "BRITON-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "BRITON-CIV");
             break;
         case 7:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "BYZANTINE-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "BYZANTINE-CIV");
             break;
         case 13:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "CELTIC-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "CELTIC-CIV");
             break;
         case 6:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "CHINESE-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "CHINESE-CIV");
             break;
         case 2:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "FRANKISH-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "FRANKISH-CIV");
             break;
         case 3:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "GOTHIC-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "GOTHIC-CIV");
             break;
         case 5:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "JAPANESE-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "JAPANESE-CIV");
             break;
         case 12:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "MONGOL-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "MONGOL-CIV");
             break;
         case 8:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "PERSIAN-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "PERSIAN-CIV");
             break;
         case 9:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "SARACEN-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "SARACEN-CIV");
             break;
         case 4:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "TEUTONIC-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "TEUTONIC-CIV");
             break;
         case 10:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "TURKISH-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "TURKISH-CIV");
             break;
         case 11:
-            ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EBE0(val, "VIKING-CIV");
+            g_ej_741f6c->AddFlag_40EBE0(val, "VIKING-CIV");
             break;
         }
     }
     switch (g_741f80) {
     case 0:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TINY-MAP");
+        g_ej_741f6c->AddFlag_40EC60("TINY-MAP");
         break;
     case 1:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("SMALL-MAP");
+        g_ej_741f6c->AddFlag_40EC60("SMALL-MAP");
         break;
     case 2:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MEDIUM-MAP");
+        g_ej_741f6c->AddFlag_40EC60("MEDIUM-MAP");
         break;
     case 3:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("NORMAL-MAP");
+        g_ej_741f6c->AddFlag_40EC60("NORMAL-MAP");
         break;
     case 4:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("LARGE-MAP");
+        g_ej_741f6c->AddFlag_40EC60("LARGE-MAP");
         break;
     case 5:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("GIANT-MAP");
+        g_ej_741f6c->AddFlag_40EC60("GIANT-MAP");
         break;
     }
     switch (g_741f84) {
     case 9:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("ARABIA-MAP");
+        g_ej_741f6c->AddFlag_40EC60("ARABIA-MAP");
         break;
     case 10:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("ARCHIPELAGO-MAP");
+        g_ej_741f6c->AddFlag_40EC60("ARCHIPELAGO-MAP");
         break;
     case 11:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("BALTIC-MAP");
+        g_ej_741f6c->AddFlag_40EC60("BALTIC-MAP");
         break;
     case 12:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("BLACK-FOREST-MAP");
+        g_ej_741f6c->AddFlag_40EC60("BLACK-FOREST-MAP");
         break;
     case 13:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("COASTAL-MAP");
+        g_ej_741f6c->AddFlag_40EC60("COASTAL-MAP");
         break;
     case 14:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("CONTINENTAL-MAP");
+        g_ej_741f6c->AddFlag_40EC60("CONTINENTAL-MAP");
         break;
     case 15:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("CRATER-LAKE-MAP");
+        g_ej_741f6c->AddFlag_40EC60("CRATER-LAKE-MAP");
         break;
     case 16:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("FORTRESS-MAP");
+        g_ej_741f6c->AddFlag_40EC60("FORTRESS-MAP");
         break;
     case 17:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("GOLD-RUSH-MAP");
+        g_ej_741f6c->AddFlag_40EC60("GOLD-RUSH-MAP");
         break;
     case 18:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("HIGHLAND-MAP");
+        g_ej_741f6c->AddFlag_40EC60("HIGHLAND-MAP");
         break;
     case 19:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("ISLANDS-MAP");
+        g_ej_741f6c->AddFlag_40EC60("ISLANDS-MAP");
         break;
     case 20:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MEDITERRANEAN-MAP");
+        g_ej_741f6c->AddFlag_40EC60("MEDITERRANEAN-MAP");
         break;
     case 21:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MIGRATION-MAP");
+        g_ej_741f6c->AddFlag_40EC60("MIGRATION-MAP");
         break;
     case 22:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("RIVERS-MAP");
+        g_ej_741f6c->AddFlag_40EC60("RIVERS-MAP");
         break;
     case 23:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TEAM-ISLANDS-MAP");
+        g_ej_741f6c->AddFlag_40EC60("TEAM-ISLANDS-MAP");
         break;
     default:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("SCENARIO-MAP");
+        g_ej_741f6c->AddFlag_40EC60("SCENARIO-MAP");
         break;
     }
     switch (g_ej_741f70->f200) {
     case 0:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-STANDARD");
+        g_ej_741f6c->AddFlag_40EC60("VICTORY-STANDARD");
         break;
     case 1:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-CONQUEST");
+        g_ej_741f6c->AddFlag_40EC60("VICTORY-CONQUEST");
         break;
     case 2:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-TIME-LIMIT");
+        g_ej_741f6c->AddFlag_40EC60("VICTORY-TIME-LIMIT");
         break;
     case 3:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-SCORE");
+        g_ej_741f6c->AddFlag_40EC60("VICTORY-SCORE");
         break;
     case 4:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("VICTORY-CUSTOM");
+        g_ej_741f6c->AddFlag_40EC60("VICTORY-CUSTOM");
         break;
     }
     switch (g_741f8c) {
     case 2:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DARK-AGE-START");
+        g_ej_741f6c->AddFlag_40EC60("DARK-AGE-START");
         break;
     case 3:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("FEUDAL-AGE-START");
+        g_ej_741f6c->AddFlag_40EC60("FEUDAL-AGE-START");
         break;
     case 4:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("CASTLE-AGE-START");
+        g_ej_741f6c->AddFlag_40EC60("CASTLE-AGE-START");
         break;
     case 5:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("IMPERIAL-AGE-START");
+        g_ej_741f6c->AddFlag_40EC60("IMPERIAL-AGE-START");
         break;
     case 6:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POST-IMPERIAL-AGE-START");
+        g_ej_741f6c->AddFlag_40EC60("POST-IMPERIAL-AGE-START");
         break;
     }
     switch (g_741f94) {
     case 4:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-EASIEST");
+        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-EASIEST");
         break;
     case 3:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-EASY");
+        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-EASY");
         break;
     case 2:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-MODERATE");
+        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-MODERATE");
         break;
     case 1:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-HARD");
+        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-HARD");
         break;
     case 0:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("DIFFICULTY-HARDEST");
+        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-HARDEST");
         break;
     }
     switch (g_6645c4->Get_5BB160()) {
     case 25:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-25");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-25");
         break;
     case 50:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-50");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-50");
         break;
     case 75:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-75");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-75");
         break;
     case 100:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-100");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-100");
         break;
     case 125:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-125");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-125");
         break;
     case 150:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-150");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-150");
         break;
     case 175:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-175");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-175");
         break;
     case 200:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("POPULATION-CAP-200");
+        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-200");
         break;
     }
     switch (g_741f88) {
     case 3:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("HIGH-RESOURCES-START");
+        g_ej_741f6c->AddFlag_40EC60("HIGH-RESOURCES-START");
         break;
     case 2:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("MEDIUM-RESOURCES-START");
+        g_ej_741f6c->AddFlag_40EC60("MEDIUM-RESOURCES-START");
         break;
     case 1:
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("LOW-RESOURCES-START");
+        g_ej_741f6c->AddFlag_40EC60("LOW-RESOURCES-START");
         break;
     }
     if (g_6645c4->GetC9_421D50())
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("GAME-SPEED-LOCKED");
+        g_ej_741f6c->AddFlag_40EC60("GAME-SPEED-LOCKED");
     if (g_6645c4->GetCA_421D60())
-        ((C_cluster_40F0C0*)g_ej_741f6c)->AddFlag_40EC60("TEAMS-LOCKED");
+        g_ej_741f6c->AddFlag_40EC60("TEAMS-LOCKED");
 }
 MATCH_FUNC(0x5575D0)
 void __cdecl Vocab_5575D0(C_vt62C9CC* w, C_cluster_40F0C0* s)
@@ -3124,7 +3121,7 @@ public:
     char pad_00[0x144];
 };
 MATCH_FUNC(0x55A110)
-C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, EJ_Ctx552* ctx)
+C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, C_cluster_40F0C0* ctx)
 {
 #ifndef MATCHED_NATIVE
     g_ej_741f9c = g_ej_62977c;
@@ -3146,7 +3143,7 @@ extern float g_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 MATCH_FUNC(0x55A1D0)
-C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, EJ_Ctx552* ctx)
+C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, C_cluster_40F0C0* ctx)
 {
 #ifndef MATCHED_NATIVE
     if (g_6611fc >= 10.82f) {

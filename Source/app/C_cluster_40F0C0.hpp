@@ -152,6 +152,7 @@ public:
     int Word_40F1B0();
     int String_40DFE0(const char* s);
     int AddRule_40E100(int a, int b, C_cluster_40F0C0_Rule* r);
+    int Get_40E2A0();             // 0x40E2A0 (body: C_cluster_40E1C0::M_40E2A0, the same object)
     int Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx);
     int Fire_40E830(C_cluster_40F0C0_RuleNodes* r);
     int AddWord_40EBA0(const char* name, short id);
