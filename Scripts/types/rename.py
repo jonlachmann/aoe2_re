@@ -1798,32 +1798,49 @@ def op_fold(ws, a):
 
 def scan_uncast(t, op, out):
     classes = set(op["classes"])
+
+    def veto(n):
+        # this parse keeps the cast (natively a GPTR(T) field is GuestPtr32<T>, converted by an operator;
+        # the guest parse sees a plain T*): veto the edit another parse would make at this cast
+        vs = node_span(t, n)
+        if vs:
+            out["notes"].append("UNCAST-VETO %s %d" % (vs[0], vs[1]))
+
     for n in t.top.walk():
-        if n.kind != "CStyleCastExpr" or "<NoOp>" not in n.rest or not n.children:
+        if n.kind != "CStyleCastExpr" or not n.children:
             continue
         to = ntype(decl_type(n)[0] or "")
         if not to.endswith("*") or to.rstrip("* ") not in classes:   # C* and C** (pointer arrays)
             continue
+        if "<NoOp>" not in n.rest or any("UserDefinedConversion" in x.rest or "ConstructorConversion" in x.rest
+                                         for x in n.children[0].walk()):
+            veto(n)
+            continue
         sub = strip(n.children[0])
         if ntype(decl_type(sub)[0] or "") != to:
+            veto(n)
             continue
         if sub.kind not in ("DeclRefExpr", "CXXThisExpr", "MemberExpr", "CXXMemberCallExpr", "CallExpr",
                             "ArraySubscriptExpr", "ParenExpr"):
+            veto(n)
             continue
         par = n.parent
-        if par is None or par.kind != "ParenExpr":
-            continue
-        sp = node_span(t, par)
+        wrapped = par is not None and par.kind == "ParenExpr"
+        # ((C*)x) -> x; a bare (C*)x -> x too (x is a postfix expression, so dropping the
+        # cast cannot change how the surrounding expression parses)
+        sp = node_span(t, par if wrapped else n)
         si = node_span(t, n.children[0])
         if not sp or not si or sp[0] != si[0]:
             continue
         f = sp[0]
         txt = _SRC[f].orig[sp[1]:sp[2]]
-        m = re.match(r"^\(\s*\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*+\s*\)\s*", txt)
+        pat = r"^\(\s*\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*+\s*\)\s*" if wrapped else \
+            r"^\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*+\s*\)\s*"
+        m = re.match(pat, txt)
         if not m or m.group(1) not in classes or _SRC[f].line_of(sp[1]) in _SRC[f].macro_lines():
             continue
         inner = _SRC[f].orig[si[1]:si[2]]
-        if sp[1] + m.end() != si[1] or _SRC[f].orig[si[2]:sp[2]].strip() != ")":
+        if sp[1] + m.end() != si[1] or _SRC[f].orig[si[2]:sp[2]].strip() != (")" if wrapped else ""):
             continue
         E(out, f, sp[1], sp[2], inner, "uncast")
 
@@ -1871,7 +1888,14 @@ def op_uncast(ws, a):
     edits, fails, notes = merge_edits(res)
     if fails:
         raise Fail("\n".join(fails))
-    notes.append("uncast: %d no-op casts to %s dropped" % (len(edits), ", ".join(a.classes)))
+    veto = {}
+    for nt in notes:
+        if nt.startswith("UNCAST-VETO "):
+            f, off = nt.split(" ")[1:3]
+            veto.setdefault(f, []).append(int(off))
+    notes = [nt for nt in notes if not nt.startswith("UNCAST-VETO ")]
+    edits = {k: v for k, v in edits.items() if not any(k[1] <= o < k[2] for o in veto.get(k[0], []))}
+    notes.append("uncast: %d no-op casts to %s dropped" % (len(edits), ", ".join(a.classes[:20])))
     return apply_to_texts(ws, edits), [], notes
 
 
