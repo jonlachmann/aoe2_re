@@ -305,6 +305,11 @@ Operations (each atomic: every file or none; `--dry` prints the diff):
 | `param 0xADDR\|CLASS::M IDX[,IDX] TYPE [--then T:IDX ...] [--force]` | every declaration of the function (name suffix `_ADDR`, or the body under its marker, for ctors; or a class method and its overrides) gets TYPE; in the body `*(OLD*)&f = p` -> `f = p` and `*(TYPE*)&p` -> `p`; at call sites `*(OLD*)&x` -> `x`, `(OLD*)&x` -> `&x` for pointer params, int literals holding float bits -> float literals (`0x3fc00000` -> `1.5f`), other OLD lvalues -> `*(TYPE*)&x`. A TYPE value that used to be converted, or another use of the param in the body, stops it (semantics change) unless `--force`. `--then` applies further targets on top (one gate) |
 | `base CLASS NEWBASE` | single inheritance only: CLASS's own fields below sizeof(NEWBASE) must exist in NEWBASE (same offset/type), old-base members used through CLASS or its subclasses must exist in NEWBASE or lie past its sizeof (then they become CLASS fields); uses are renamed to NEWBASE's names |
 | `check [--save]` | gate the uncommitted Source/ edits against the saved baseline (for hand edits) |
+| `uncast --all [--remap] [--tus A,B] [--exclude X,FILE:LINE,@FILE]` | (batch 9) every pointer cast the expression does not need, any target type; `--remap` also rewrites `((View*)x)->m` onto x's own class (see "Cleanup batch 9") |
+| `bofix [--tus] [--exclude]` | (batch 9) `*(T*)((char*)X + N)` -> `X->f` where X's class declares f at +N |
+
+`fold`, `split-base` and `uncast CLASS...` are described under batches 2, 3 and 7. The fold planner is
+`Scripts/types/foldplan.py CLASS V1,V2,... [--noop REGEX] [--down ...]` (dry `fold` per view, net pointer casts).
 
 References come from clang's AST (`Scripts/types/clangast.py`), parsed twice per TU (guest flags, and
 `-DMATCHED_NATIVE` with host flags, so both sides of `#ifdef MATCHED_NATIVE` are seen) plus the host
@@ -1211,3 +1216,127 @@ pass -2.
 - The batch 7 list (sim_68, the sprite API, the remaining player/world views) and the 22 unit slot disagreements.
 - High disagreements still open: C_vt627428 / C_vt627844 +0x1A8 (`regenCarryI_1A8` int, x87 in 0x532FB0) and the
   `attribute_amount_bits_44` int view of +0x44 (x87): both look deliberate spellings, not retyped.
+
+## Cleanup batch 9: casts the expressions do not need, views remapped onto the operand's class (2026-12-20, branch types-clean9)
+
+Goal: pointer casts down (16410 -> 14370, -2040). Twelve gated Source groups (`rename.py check` per group: full
+match.py [6723/6723], no WIP worse, check_calls 0 MATCH mismatches, native compile of the changed TUs and
+includers, build_matched 389/389), iterated with full match.py (~25 s) and a TU-level loop; the scripted ops ran
+`--no-gate`. Most of the dent came from two new `rename.py` modes that work per use, without folding a view:
+a cast either is not needed by the expression, or the member it reaches has a counterpart in the operand's own
+class.
+
+### rename.py uncast --all (any pointer type)
+
+`uncast CLASS...` (batch 7) only dropped `(C*)p` where p already is a `C*`. `uncast --all` walks every C-style
+pointer cast of every TU (guest and native parse; a parse that keeps a cast vetoes the edit, so GPTR fields
+and `#ifdef MATCHED_NATIVE` spellings stay) and drops it when:
+
+- same type (qualifiers kept: a cast adding `volatile`/dropping `const` stays; `*(T*)&x` of a T becomes `x`);
+- an upcast whose value goes into an implicit conversion to the same type: argument (callee not overloaded, not
+  variadic), initializer, assignment, `==`/`!=` (not both sides cast), pointer-to-bool;
+- `((V*)x)->m` where m is reachable from x's own static type (m's class in x's chain, no class between declares
+  the name);
+- an object pointer passed or assigned to `void*`.
+
+Nested casts go innermost first (run it until it reports 0). 428 casts in the first group (`same` 55, `deref` 33,
+`member` 186, `init` 44, `compare` 33, `assign` 20, `bool` 6, `arg` 29, then 25 in two more rounds).
+
+### uncast --all --remap: `((View*)x)->m` onto x's class
+
+The batch 8 histogram's biggest bucket was `((View*)x)->m` (5544 member accesses through a BitCast). `--remap`
+rewrites such an access to `x->n` (the cast goes) when x's class (complete at the use: VC6 rejects a class
+defined later in the TU) has:
+
+- a field n at m's offset (clang record layout of the TU, through bases and embedded records) with m's type
+  (pads and bitfields excluded, exactly one reachable candidate);
+- for a non-virtual method m_ADDR: the method of x's chain with the same `_ADDR` suffix and type, not
+  overloaded (TField20Obj overloads HLine_461370 by colour type; overload resolution picked the other one);
+- for a slot call: the slot at the same vftable index (clang `-fdump-vtable-layouts`) with the same return and
+  parameters;
+- (later group) a signature that differs only where the call does not care: pointer parameters the arguments
+  convert to, identical arithmetic parameters (a `char` vs `int` parameter changes the push), another return
+  type when the result is discarded and neither returns float (x87 pop);
+- (later group) one pointer link: `((V*)x)->a->b` -> `x->a'->b'` when a' (same offset in x's class) points to a
+  record where b resolves (reachable or remapped).
+
+This covers what batch 8's `thiscall.py` did (`this` is just one operand), so it has no op of its own. Groups:
+777 (fields and methods), 128 (slots), 95 (pointer link), 40 (compatible signatures). Lines that moved a MATCH
+or a WIP stay listed for `--exclude` (a FILE[:LINE] list): xaudio's XaOutState member (moves 0x5F6D60 through
+the C1 symbol count), Draw_503FE0's two HLine calls, two lines each in WIP 0x4F1440 and 0x561340.
+
+### rename.py bofix (was the batch 8 scratch helper)
+
+`*(T*)((char*)X + N)` -> `X->f` where X's class declares f at +N (bases, embedded records, array elements);
+exact type: no cast; an int store/read into an int field (signedness kept with a value cast) or a 0 store: no
+pointer cast; other same-size accesses keep one reinterpreting cast (`*(T*)&X->f`, which is why `*(int*)&`
+went 112 -> 141); `(char*)X + N` passed as `void*`: `&X->f`. Natively GPTR fields are left (no value cast of a
+GuestPtr32). 136 byte offsets (203 pointer casts).
+
+### Other groups
+
+- Headers included where the class was only forward-declared (C_vt61CE24 / C_vt627094 in C_vt61CC40.cpp and
+  S5BDBD0.cpp, C_vt61CAB4 in 14 action TUs, T49AD80List, C_mouseptr; each TU's MATCH/WIP results unchanged),
+  then remap: 60.
+- Unit union spellings: `(T*)u->owner_int_0c` / `->owner_0C` / `->ai_int_6c` read through the typed member of
+  the same union (owner_0c, unit_ai_6c; the same bits) so remap can follow: 73.
+- Screens without bases (item 1): `split-base` (now handles anonymous unions) + `fold`: C_cluster_4B7720 (the
+  message panel: own fields from +0xF8) : C_vt621F6C, C_scr_ach : C_vt622060: 17. Not rebased, each a decision:
+  C_scr_game (its base-part fields disagree with the panel/screen classes: +0x20/+0x3C/+0x40/+0x58 types, fields
+  inside C_vt622060's name buffers at +0x154/+0x390), C_TribePopUpHelp (curr_child_3c is a pointer there, int in
+  C_vt621F6C; slot +0x10 parameter `unsigned char` vs `int`), C_vt62C7CC / C_diam_map (need C_view rebased on
+  C_vt621F6C first, 136 slots).
+- The expert-system context: g_ej_741f6c and the ctx parameter of 0x55A110 / 0x55A1D0 are C_cluster_40F0C0 (all
+  72 uses cast it there); its 0x40E2A0 getter declared on the class (body C_cluster_40E1C0::M_40E2A0: the two
+  clusters are one object, both with the op table at +0x10; merging them is left): 72.
+- Pointer fields every use cast to one type, retyped: TB5Tech::table_00 `char*` (16-byte records read by byte
+  offset), XaDecoder::f4 XaInState*, ::f10 XaPos*, C_TRIBE_Screen_Options::keyList_828 C_pnl_lst*: 150.
+- Not done: `move-method` of view-hosted bodies into C_vt621F6C (S4A2060::Get_4A2060, 39 call sites, S4A1E50):
+  one more declaration in the panel header moves MATCH 0x501120 (C_vt625DA4 ctor) through the C1 symbol count,
+  with or without `--keep-count`; S4A1E50's body needs parent_40 typed as the panel (void* in the view).
+
+### Symbol-counter pads
+
+SymPad 0x51A2E0 31 -> 25 enumerators (25, 26, 29, 30, 33, 34, 37..39 give 91 instructions), SymPad_556D50 9 -> 11
+(0, 1, 10..13, 17..20 match), new pad before WIP 0x5F8DC0 in xaudio.cpp (8; 6..11 keep 39 instructions).
+
+### Tooling
+
+`Scripts/types/rename.py`: `uncast --all [--remap] [--tus] [--exclude]`, `bofix`, split-base with anonymous
+unions. `Scripts/types/foldplan.py` (the batch 8 planner): dry `fold` per view, net pointer casts. Re-rated after
+the remap groups, no remaining player / world / panel view folds with net < 0 (player 21 rated, all > 0, 32
+refused; world 3 rated, one at 0, 25 refused; panel 1 rated at 0, 60 refused): a fold adds casts on the operands that are
+not of the class, and remap already took the accesses the fold would have typed.
+
+### Numbers (before = main 466dfc70, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 4966 / 2467 | 4965 / 2472 |
+| byte-offset casts (collect.py) | 1264 | 1156 |
+| pointer casts (token scan) | 16410 | 14370 (-2040) |
+| `*(int*)&` | 112 | 141 (bofix's one-cast reinterpretations) |
+| `(Class*)this` casts (token scan, class types) | 1099 | 986 |
+| header disagreements high / medium / low / info | 6 / 160 / 758 / 1503 | 6 / 160 / 768 / 1461 |
+| native function stubs (build_matched) | 2569 | 2537 |
+
+Pointer casts per group: uncast --all -425, remap -777, slots -128, bofix -203, includes -60, pointer link -95,
+union spellings -73, screens -17, compatible signatures -40, expert-system context -72, field retypes -140,
+keyList -10.
+
+### Left, and what needs a decision
+
+- What remap cannot reach (5438 member casts before the last groups): the method is not declared on x's class
+  (1370; the body lives on a view or a derived class: move-method, which needs the C1 count compensated in the
+  includers of the panel header), slot signatures that differ (641; the 22 unit slot disagreements and the
+  player/panel slots), x typed `void*` / `char*` / `int` (about 1500: fields and globals kept int or void*, e.g.
+  C_vt61DF78::field_24 the config record, 159 casts, kept int for the host layout), reads past x's class (326:
+  C_vt621200 master_08 read as the building master, needs that class), field types that disagree (ptr vs ptr
+  304 left after the link rule, ptr vs scalar 40).
+- int -> pointer field retypes (T5BF470 condOrder_1c / effOrder_2c, C_tpnl_tim::draw_area_138,
+  C_scr_game::player_1214, S438120::comm_108, ...): the native build keeps these 4 bytes; a GPTR would change
+  native reads (ADDR translation), so each needs the native side looked at.
+- C_vt61E328::master_08 (`void*`, 37 casts to the T435AD0Type view): C_vt61E328 is the merged unit header;
+  needs the unit / master chain decided (C_vt620E50 or the building master).
+- C_cluster_40E1C0 / C_cluster_40F0C0 are one object (merge), C_scr_game / C_TribePopUpHelp / C_view bases (see
+  above), and the batch 8 list (sim_68, sprite API, unit slot disagreements).
