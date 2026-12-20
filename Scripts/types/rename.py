@@ -1802,7 +1802,7 @@ def scan_uncast(t, op, out):
         if n.kind != "CStyleCastExpr" or "<NoOp>" not in n.rest or not n.children:
             continue
         to = ntype(decl_type(n)[0] or "")
-        if not to.endswith("*") or to[:-1] not in classes:
+        if not to.endswith("*") or to.rstrip("* ") not in classes:   # C* and C** (pointer arrays)
             continue
         sub = strip(n.children[0])
         if ntype(decl_type(sub)[0] or "") != to:
@@ -1819,7 +1819,7 @@ def scan_uncast(t, op, out):
             continue
         f = sp[0]
         txt = _SRC[f].orig[sp[1]:sp[2]]
-        m = re.match(r"^\(\s*\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*\s*\)\s*", txt)
+        m = re.match(r"^\(\s*\(\s*(?:class\s+|struct\s+)?(\w+)\s*\*+\s*\)\s*", txt)
         if not m or m.group(1) not in classes or _SRC[f].line_of(sp[1]) in _SRC[f].macro_lines():
             continue
         inner = _SRC[f].orig[si[1]:si[2]]
