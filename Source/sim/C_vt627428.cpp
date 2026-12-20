@@ -2075,48 +2075,39 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
 // up to that many (minus the +0x19C pending count) through 0x534C10, each at
 // a random offset in the master's +0x19C/+0x1A0 box; the first spawn of a
 // batch (or no batch) then goes through base 0x435170.
-// WIP: logic/branches match; blk 32 (was 49), bytes/frame 0xC match. Split
-// a4 into local p = a4 at SPAWN used by loop+Fire, and reuse int max for n
-// (max = v - field_19C): max/n and p share ebx, a4 stays stack.
-// Left: max is int so load does xor/test ebx/jle instead of original
-// unsigned-char mov bl/test bl/jbe/and ebx,0xff; k<n branch is inverted
-// (jge vs jl/jmp); loop/Fire arg scheduling keeps p in ebx vs stack reload.
-// logic-check 2026-12-16: imms 0/1, call pushes = codegen: 0x534C10 (8 args)
-// and 0x435170 (4 args) argument order checked equal.
-WIP_FUNC(0x534770)
+// 2026-12-20 cleaned-types wave: MATCH. The batch size is the master's
+// unsigned char +0x198 read twice (no int local: mov bl/test bl/jbe), the
+// count lives in one variable with the random k (no k local), and the
+// "no random step" block sits between the two tests (class 0xD jumps into it).
+MATCH_FUNC(0x534770)
 char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
 {
     char first = 0;
-    int p;
     Master627428* m = (Master627428*)master_08;
     if (m->f144 < 0 && (m->f1a8 < 0 || m->f1a8 >= owner_0C->f70))
         return 0;
-    int max = m->f198;
-    if (max > 0) {
+    if (m->f198 > 0) {
         int v = (int)field_198;
         if (!field_19C)
             first = 1;
-        if (v > max)
-            v = max;
-        max = v - (unsigned char)field_19C;
+        if (v > m->f198)
+            v = m->f198;
+        int n = v - (unsigned char)field_19C;
         int count;
-        int k;
-        if (m->class_16 != 0xd) {
-            if (m->f19c <= 0.0f && m->f1a0 <= 0.0f)
-                k = 1;
-            else
-                k = rand() * 2 / 0x7fff + 1;
-            if (k < max) {
-                field_168 = 0.05f;
-                field_19C += k;
-                count = k;
-                goto SPAWN;
-            }
+        if (m->class_16 == 0xd)
+            goto ELSE;
+        if (m->f19c <= 0.0f && m->f1a0 <= 0.0f)
+            count = 1;
+        else
+            count = rand() * 2 / 0x7fff + 1;
+        if (count >= n) {
+        ELSE:
+            count = n;
+            field_19C = 0;
+        } else {
+            field_168 = 0.05f;
+            field_19C += count;
         }
-        count = max;
-        field_19C = 0;
-    SPAWN:
-        p = a4;
         if (first)
             count--;
         for (int i = 0; i < count; i++) {
@@ -2124,13 +2115,13 @@ char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
             float dx = rand() * m->f19c * 3.0518509e-05f - m->f19c * 0.5f;
             m = (Master627428*)master_08;
             float dy = rand() * m->f1a0 * 3.0518509e-05f - m->f1a0 * 0.5f;
-            sub_534C10(x, y, z, p, dx, dy, 0, 0);
+            sub_534C10(x, y, z, a4, dx, dy, 0, 0);
         }
         if (!first)
             return 0;
     }
     if (((Master627428*)master_08)->f144 >= 0)
-        return Fire_435170(x, y, z, p);
+        return Fire_435170(x, y, z, a4);
     return 0;
 }
 
