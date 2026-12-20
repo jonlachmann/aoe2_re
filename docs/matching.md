@@ -2098,3 +2098,28 @@ force over which variable each loop uses or the order of independent increments.
   pushes in the same region (ralog: our `#0` constant web takes edi). Moving `i = 0`, block-scoping,
   reusing i for later loops (16 combos) and loop shapes left the frame unchanged; a pointer local for
   the four btn_1074[3] stores, which the old note said hurt, helped once i = 0 moved (240 -> 175).
+
+## Lessons from the cleaned-types wave (2026-12-20)
+- **A width hint in an old WIP note is a type bug, not an allocation problem (0x534770, 32 -> MATCH).**
+  The note said "max is int, the original does `mov bl / test bl,bl / jbe / and ebx,0xff`": the
+  master's +0x198 batch size is an `unsigned char`, and the original never held it in an int local
+  (it reads `m->f198` twice; an `unsigned char max` local scored 49, no local 18). Then the random
+  step and the count share one variable (`count = 1` / `count = rand()..`, no `k`), and the
+  "no step" block that the class-0xD test and the `count >= n` test both reach is written once with a
+  `goto` into the `if (count >= n) { ELSE: ... }` arm: that put it between the two tests like the
+  original (goto-into-else-arm moved the block where goto-to-a-label-after did not).
+- **A load the original does before a store through another pointer = a local read first**
+  (0x562620, 27 -> 23): `int fl = nd->open_4 == 0;` before the `e->f4/count_8` stores and one
+  `int len = nd->len_0` for three uses reproduced the original's single load and early compare
+  (C2 does not move a read of `nd->...` above a store through `e->...`).
+- **One spelling per use of a CSE value (0x5A9040, 48 -> 39).** `SetRect(.., y + off, .., ty + 0xe)`
+  with `TextOut(.., ty, ..)` scored better than `ty` everywhere; when every frame-correct form ties
+  (here 24 combinations at 55), the colour order in ralog (temps/ty at 240 ahead of off at 176) is
+  the real blocker, not the spelling.
+- Corner/rect locals filled through `&x0..&y1` take ascending homes in the original's declaration
+  order of their first *use* (0x52B670: left,top,right,bottom gives the original's slots), even when
+  that order scores worse on blk because the register colours still differ.
+- `(g->f104)` parentheses around a float call argument changed codegen (fld/fstp vs mov/push, 0x5774F0):
+  permuter-added parens are not always neutral; check them against the binary.
+- `Scripts/guided_search.py` (even with explicit addresses) always rewrites docs/guided_search.md at the
+  end (no flag turns it off): when another session owns that file, save a copy first and put it back.
