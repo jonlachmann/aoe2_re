@@ -483,7 +483,7 @@ void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
                 break;
             }
             ((C_global_66451C*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
-            C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+            C_scr_game* scr = g_6645c4->field_149c;
             if (scr)
                 scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
         } else
@@ -575,7 +575,7 @@ void C_vt61E8A0::Cmd_43D180(unsigned char* cmd)
 {
     world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
     if ((short)cmd[1] == world_04->curr_player_94 && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
+        g_6645c4->field_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43D1C0 — group *(cmd+4) takes the angle *(cmd+8) degrees (0x46E620).
@@ -618,7 +618,7 @@ void C_vt61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
     ((TCmdPlayer**)world_04->players_4c)[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
         cmd->a_10, cmd->f_14, cmd->b_18);
     if ((short)cmd->player_01 == world_04->curr_player_94 && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
+        g_6645c4->field_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43D2A0 — player cmd[1] +0x34 = *(cmd+4).
@@ -1745,7 +1745,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
         }
     }
     if (changed && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
+        g_6645c4->field_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
@@ -2047,7 +2047,7 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
     }
     g_669554++;
     if ((short)cmd[2] == world_04->curr_player_94 && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->TrackSelected_4DF6B0();
+        g_6645c4->field_149c->TrackSelected_4DF6B0();
 }
 #endif
 

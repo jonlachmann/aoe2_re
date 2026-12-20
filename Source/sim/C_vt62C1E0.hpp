@@ -14,6 +14,7 @@
 #include "app/C_vt61DF78.hpp"
 
 // Subobject at [this+0x149c] used by 0x5B5C50.
+class C_scr_game;                 // ui/C_scr_game.hpp
 class T4DF8F0 {
 public:
     char pad_0000[0x1064];
@@ -79,7 +80,7 @@ public:
     char pad_1490[4];             // +0x1490
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
     int debugInfo_1498;               // +0x1498 debug info display (0x5A7950)
-    void* field_149c;             // +0x149C
+    C_scr_game* field_149c;       // +0x149C the game screen (while one is up)
     unsigned char f_14a0;  // +0x14A0
     char pad_14A1[0x103];
     unsigned char f_15a4;  // +0x15A4

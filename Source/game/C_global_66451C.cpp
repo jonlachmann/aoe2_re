@@ -6323,7 +6323,7 @@ void C_global_66451C::M_431F50(char* name, int checksum)
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+    C_scr_game* scr = g_6645c4->field_149c;
     if (scr)
         scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
     PostNotify_428460(0x17c8);

@@ -5891,7 +5891,7 @@ int C_vt62C1E0::M_5B9430()
         ((int*)((char*)this + 0x1c70))[i] = 0;
     }
     g_66bda4 = 0;
-    field_149c = new T5B9430Game;
+    field_149c = (C_scr_game*)new T5B9430Game;
     if (field_149c == 0 || GAME_5B9430->field_dc != 0) {
         if (field_149c != 0) {
             delete GAME_5B9430;

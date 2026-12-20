@@ -516,7 +516,7 @@ int C_vt6203EC::CanContinue_45C4E0()
             return 1;
     }
     if (g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->SetInt_4E8610(0);
+        g_6645c4->field_149c->SetInt_4E8610(0);
     return 1;
 }
 
@@ -661,7 +661,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
         }
     }
     if (!found && g_6645c4->field_149c)
-        ((C_scr_game*)g_6645c4->field_149c)->SetInt_4E8610(0);
+        g_6645c4->field_149c->SetInt_4E8610(0);
     if (g_664520)
         g_664520->Clear206C_431D90();
     Destroy_4A2120(&child_800);

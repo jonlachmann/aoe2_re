@@ -551,7 +551,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fe14 = s->player_814->f16c;
     }
 
-    game = (C_scr_game*)g_6645c4->field_149c;
+    game = g_6645c4->field_149c;
     if (!game) {
         shp = new T51E7F0Entry("btntech.shp", 0xc629);
         s->shp_1c4c = shp;

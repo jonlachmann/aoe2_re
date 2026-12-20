@@ -308,7 +308,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         return 1;
     }
     case 20: {
-        C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+        C_scr_game* scr = g_6645c4->field_149c;
         if (!scr)
             return 1;
         char* text = stringId_34 >= 0 ? g_6645c4->GetStringStatic_020(stringId_34) : (char*)field_6c;
@@ -319,7 +319,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         return 1;
     }
     case 21: {
-        C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+        C_scr_game* scr = g_6645c4->field_149c;
         if (!scr)
             return 1;
         int line = 0;
@@ -338,7 +338,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
     case 23:
         g_6645c4->field_1C8C = 1;
         if (g_6645c4->field_149c)
-            ((C_scr_game*)g_6645c4->field_149c)->M_4E8570();
+            g_6645c4->field_149c->M_4E8570();
         return 1;
     }
     return 1;

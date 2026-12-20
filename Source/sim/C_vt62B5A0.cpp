@@ -4876,7 +4876,7 @@ int C_vt62B5A0::DiploMessage_5A4840(short player, unsigned char seq, char a, uns
     if (a == 0) {
         other->slots_16e4[player_id].flag_7c = 2;
         if (world_8c->curr_player_94 == player) {
-            C_scr_game* scr = (C_scr_game*)g_6645c4->field_149c;
+            C_scr_game* scr = g_6645c4->field_149c;
             if (scr) {
                 g_6645c4->PlaySound_4222C0(4, 0, 0);
                 scr->M_4E63F0(1);
