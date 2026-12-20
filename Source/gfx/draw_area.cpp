@@ -1035,6 +1035,9 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
 // frame (-4) and reuses dead param homes src/dst/xoff/dy for step/srcRow/dstRow/
 // rowtab; ours gives rows src's home and step/srcRow/dstRow xoff/yoff/dst.
 // Declaration order/position, unsigned rows, statement order: no change.
+// 2026-12-20: slotlog refs: rows 9 (each asm operand counts 2, `dec rows` 4 per block), step/srcRow/dstRow 7,
+// so rows sorts first and takes src's dead home; the original needs rows after step and dstRow. Statement
+// order (96 scripted combinations of the setup) leaves every count and the blk (35) unchanged.
 WIP_FUNC(0x460D40)
 void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff)
 {

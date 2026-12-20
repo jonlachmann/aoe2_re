@@ -2449,6 +2449,10 @@ void C_TribeTechHelpScreen::M_455930()
 // copy of k hints at a separate guard variable.
 // blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 23 (baseline), no drop.
 // Tried moving int i declaration before h/group (23), split int h declaration/assignment (23); guided_search 23 -> 23 (20 -> 20).
+// 2026-12-20: `top = -1; bot = -1;` (top first) in the t < 0 arm keeps both -1 blocks like the original
+// (ours had cross-jumped it into the found arm's top store) but blk stays 23: the zero-trip and id-mismatch
+// exits still go to the !ok copy (orig: to the t < 0 copy; jumps.sh: the two 13-byte -1 blocks are under the
+// cross-jump cost, so the original routes them there in the source). goto none/found shapes 28-34, while 102.
 WIP_FUNC(0x455D00)
 void C_TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -3206,6 +3210,8 @@ tail:
 // recursive call loads row late (ours early); goto/break/return shapes all compile alike.
 // blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 24 (baseline), no drop.
 // Tried splitting q && q->field_0 == *parent into nested if q / if field_0 (24); guided_search 24 -> 24.
+// 2026-12-20: found code inside the loop (break / return result), continue form, i == count test after a
+// break, `if (count >= 1) {loop}`, do-while: 24..32, the zero-trip jbe still targets the final return.
 WIP_FUNC(0x457460)
 int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595470Rec* rec)

@@ -745,6 +745,9 @@ extern void __cdecl sub_5F90B0(void* p);
 // blk-near 2026-12-18: 6 tries + cached guided_search (no improvement), best blk 34 (baseline), no drop.
 // Tried remove fp1 direct stores (34), move width before malloc (36), move width before malloc + any=0 after failure (35),
 // expand else-if any nested (34), declare any top + assign after failure (39), rewrite row loop as while (34); guided_search 34 -> 34.
+// 2026-12-20: scripted 2^5 (width before/after malloc, any = 0 before/after, store order, fp1, ternary):
+// best 34 (this form); `empty = 0; first = x;` (the original's order) 47..52. ralog: first/empty tie at prio
+// 52 and last (46) comes after them; the original needs last coloured first (edx).
 WIP_FUNC(0x446090)
 int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
 {

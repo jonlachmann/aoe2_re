@@ -277,6 +277,8 @@ int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 // helper), ternary arg: 19..59, never better. Recommend park.
 // Parked 2026-12-16: 19 diff, yb(prio46)->eax before y(prio28) need y first; 9 local/expr forms + permute climb 10 tried.
 #ifndef MATCHED_NATIVE
+// 2026-12-20: scripted 6 y/yb forms x 4 tw positions x 3 arg spellings, with and without a `b` local
+// (border_198 re-read): all 18.
 WIP_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 {
