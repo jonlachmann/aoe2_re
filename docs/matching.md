@@ -2180,3 +2180,24 @@ force over which variable each loop uses or the order of independent increments.
   goto shape, and a plain if/else then gave 28).
 - Scratch copies of a TU outside Source/<module> must rewrite `#include "X.hpp"` to `#include "<module>/X.hpp"`
   (symlinked headers get included twice under two paths: C2011 redefinitions).
+- **A post-loop re-test the original threads away = a flag (0x431960, blk 25 -> 11).** The original's scan
+  `for (j..) if (busy(j)) break; if (j > count) {all done}` had no re-test at all: the loop exit jumped straight
+  to the all-done block and the break straight to the next iteration (`ja out; jmp top` loop tails). Written
+  with `int done = 1; ... { done = 0; break; } if (done) {...}`, VC6 threads the constant flag on both edges
+  and the re-test disappears; `j > count` is never threaded. Same family as the `busy` flag note above.
+- **Count the calls in a rotated loop (0x5F3380, MATCH).** The original's resync had 2 find calls and 1 check
+  (ours 2 + 2): `r = find(); while (r == 0) { if (check()) goto found; r = find(); } return r;` gives exactly
+  that rotation. The same edit alone broke a later MATCH in the VC5 TU; writing the preceding `if (x == 0)
+  goto find; ...` as `if (x != 0) {...} else goto find;` kept everything green.
+- **Two strength-reduced temps for one array element (0x43E7F0, blk 36 -> 12).** C2 makes one pointer temp per
+  index form, so `pts[i]` before `i++` and `pts[i - 1]` after it are different temps. When the original stores
+  two fields of one element through different registers, move the `i++` between the two stores (the
+  post-increment store is written with `i - 1`). The register colours (hi esi vs the temp) followed.
+- **Bound spelling stops jump threading between loops (0x43E7F0).** VC6 threaded loop 1's `i < 0x200` exit
+  past loop 2's identical guard; giving loop 2 its own counter (`int n = i;`) kept the guard like the original
+  and let loop 1 keep `i < 0x200` (jl). `i <= 0x1ff` also blocks the threading but turns jl into jle.
+- Read the push offsets of every fsub/fadd against the parameters even in a "registers only" WIP: 0x43E7F0's
+  left edge subtracted margin where the original subtracts step (`[esp+0x2c]`).
+- `unsigned u = read(); ... (table[n] + (float)u)` instead of `float f = read();` moved the table-index load
+  before the qword conversion store (0x5F8B00, 44 -> 29); the original still keeps the converted value on the
+  x87 stack, which no spelling reproduced yet.
