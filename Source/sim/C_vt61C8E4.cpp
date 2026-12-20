@@ -271,9 +271,9 @@ public:
 MATCH_FUNC(0x403FC0)
 void C_vt61C8E4::Restart_403FC0(char a1)
 {
-    if (((U403FC0*)actor_08)->field_4c != task_30->resIn_14)
+    if (actor_08->attribute_type_held_4c != task_30->resIn_14)
         ((U403FC0*)actor_08)->V_88(task_30->resIn_14, 0);
-    if (field_40 == 0x31 && target_10 && ((U403FC0*)target_10)->field_4f > 1) {
+    if (field_40 == 0x31 && target_10 && target_10->worker_num_4f > 1) {
         SetTarget_402960(0);
         SetState_4015F0(1);
         return;
@@ -319,7 +319,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
     case 3: {
         U403FC0* u = ((U403FC0*)actor_08);
         if (target2_14) {
-            u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, ((U403FC0*)target2_14)->field_04);
+            u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, target2_14->id_04);
             timer_2C = -10.0f;
         } else {
             C_vt620C7C* m = u->master_08;
@@ -416,7 +416,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         timer_2C = 0;
         {
             short id = task_30->resIn_14;
-            if (((U403FC0*)actor_08)->field_4c != id)
+            if (actor_08->attribute_type_held_4c != id)
                 ((U403FC0*)actor_08)->V_88(id, 0);
         }
         ((U403FC0*)actor_08)->V_40(((int)task_30->procGfx_38));
@@ -425,7 +425,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         return;
     case 8:
         field_45 = 0;
-        if (((U403FC0*)actor_08)->field_44 > g_61c584) {
+        if (actor_08->attribute_amount_held_44 > g_61c584) {
             if (!target2_14) {
                 if (((U403FC0*)actor_08)->master_08->drop_site_108 != -1) {
                     if (((U403FC0*)actor_08)->V_15C() == 1) {
@@ -453,11 +453,11 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                 a->SetByte_409E10(1);
                 return;
             }
-            ((U403FC0*)actor_08)->V_170(((U403FC0*)actor_08)->field_04, ((U403FC0*)actor_08)->field_04, 0x203, 0x261, 0, 0);
+            ((U403FC0*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x203, 0x261, 0, 0);
             SetState_4015F0(0xd);
             return;
         }
-        if (target_10 && ((U403FC0*)target_10)->field_44 <= g_61c584 &&
+        if (target_10 && target_10->attribute_amount_held_44 <= g_61c584 &&
             !((U403FC0*)actor_08)->V_154(((U403FC0*)target_10)->master_08->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
@@ -514,7 +514,7 @@ char C_vt61C8E4::Update_404850()
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
                 if (target2_14) {
-                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, ((U403FC0*)target2_14)->field_04);
+                    u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, target2_14->id_04);
                     return 0;
                 }
                 C_vt620C7C* m = u->master_08;
@@ -551,7 +551,7 @@ char C_vt61C8E4::Update_404850()
             return 0;
         case 3:
             if (state_0c == 0xf2)
-                g_6645c4->Notify_40(0x7f, ((U403FC0*)actor_08)->owner_0c->player_id_9c, ((U403FC0*)actor_08)->field_04, 0, 0);
+                g_6645c4->Notify_40(0x7f, ((U403FC0*)actor_08)->owner_0c->player_id_9c, actor_08->id_04, 0, 0);
             if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(0xd);
                 return 0;
@@ -564,7 +564,7 @@ char C_vt61C8E4::Update_404850()
             return 0;
         case 1: case 2: case 5:
             if (state_0c == 0xf2)
-                g_6645c4->Notify_40(0x7f, ((U403FC0*)actor_08)->owner_0c->player_id_9c, ((U403FC0*)actor_08)->field_04, 0, 0);
+                g_6645c4->Notify_40(0x7f, ((U403FC0*)actor_08)->owner_0c->player_id_9c, actor_08->id_04, 0, 0);
             if (state_0c == 0xb) {
                 SetState_4015F0(3);
                 return 0;
@@ -655,7 +655,7 @@ char C_vt61C8E4::Update_404850()
         }
         t = ((U403FC0*)target_10);
         if (!t) {
-            if (((U403FC0*)actor_08)->field_44 > 0.0f) {
+            if (actor_08->attribute_amount_held_44 > 0.0f) {
                 SetState_4015F0(8);
                 return 0;
             }
@@ -675,7 +675,7 @@ char C_vt61C8E4::Update_404850()
             scale = 1.0f;
         cap = ((U403FC0*)actor_08)->master_08->resource_capacity_84 * scale;
         gain = scale * amount;
-        total = gain + ((U403FC0*)actor_08)->field_44;
+        total = gain + actor_08->attribute_amount_held_44;
         if (total > cap) {
             float over = total - cap;
             gain = gain - over;
@@ -737,8 +737,8 @@ char C_vt61C8E4::Update_404850()
                 task_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
             id = task_30->resOut_18;
             if (id == -1)
-                id = ((U403FC0*)actor_08)->field_4c;
-            ((U403FC0*)actor_08)->owner_0c->V_78(id, ((U403FC0*)actor_08)->field_44, 1);
+                id = actor_08->attribute_type_held_4c;
+            ((U403FC0*)actor_08)->owner_0c->V_78(id, actor_08->attribute_amount_held_44, 1);
             u = ((U403FC0*)actor_08);
             u->owner_0c->V_58(u->field_04, id, (int)u->field_44);
             ((U403FC0*)actor_08)->V_88(-1, 0);
@@ -758,7 +758,7 @@ char C_vt61C8E4::Update_404850()
                 if (r != -1) {
                     int found;
                     if (target2_14)
-                        found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, ((U403FC0*)target2_14)->field_04, -1, 0);
+                        found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, target2_14->id_04, -1, 0);
                     else
                         found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, -1, -1, 0);
                     if (found != -1) {
@@ -791,7 +791,7 @@ char C_vt61C8E4::Update_404850()
     case 1:
         return 1;
     case 0xd:
-        ((U403FC0*)actor_08)->V_170(((U403FC0*)actor_08)->field_04, ((U403FC0*)actor_08)->field_04, 0x1f9, 0x261, 0, 0);
+        ((U403FC0*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x261, 0, 0);
         if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
             SetState_4015F0(1);
             return 3;

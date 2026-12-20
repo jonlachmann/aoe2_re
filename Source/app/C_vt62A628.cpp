@@ -288,8 +288,8 @@ int C_vt62A628::M_588830(int)
     if (r == -1) {
         return 5;
     }
-    O416D50* o = ((O416D50*)((VtU588830*)field_04)->owner_0c->world_8c->GetObject_5EA420(r));
-    if (o != 0 && ((VtU588830*)field_04)->owner_0c != o->field_0c) {
+    O416D50* o = ((O416D50*)field_04->owner_0c->world_8c->GetObject_5EA420(r));
+    if (o != 0 && field_04->owner_0c != o->field_0c) {
         ((VtU588830*)field_04)->uvslot_4C(o->field_0c);
         return 6;
     }

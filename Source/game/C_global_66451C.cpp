@@ -1234,7 +1234,7 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
                 if (field_20f4 == 0)
-                    ((T426740Q*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
+                    turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_772a80 = timeGetTime();
             pkt.type = 0x44;
@@ -1299,7 +1299,7 @@ int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int fro
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
                 if (field_20f4 == 0)
-                    ((T426740Q*)turnTiming_15f8)->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
+                    turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_772a80 = timeGetTime();
             pkt.type = 0x44;
@@ -2372,7 +2372,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     if (!multiplayer_10e4) {
         if (g_6645c4->CurrentPlayer_41F840()
             && msg.flags[((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
-            ((T42A6E0Log*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
+            chatLog_18->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;
         }
@@ -2380,7 +2380,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
             return 0;
     }
     if (msg.flags[me_10e0] == 'Y') {
-        ((T42A6E0Log*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
+        chatLog_18->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
         ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat add: %s", text);
     }
     msg.len = strlen(text) > 0xff ? 0xff : strlen(text);
@@ -6415,10 +6415,10 @@ void C_global_66451C::M_4321B0()
     int oos = syncCheck_15fc->field_30;
     ((Log8Fn_4321B0)sub_4378C0)(log_160c, 7,
         "SaveGameChecksum: %ld, Me: %ld, oosWorldTime: %d, IsPlayerOutOfSync: %d, world_time %ld",
-        saveChecksum_20f8, me_10e0, oos, ((T43A0C0*)syncCheck_15fc)->Compare_43A0C0(me_10e0, oos), w->world_time_10);
+        saveChecksum_20f8, me_10e0, oos, syncCheck_15fc->Compare_43A0C0(me_10e0, oos), w->world_time_10);
     oos = syncCheck_15fc->field_30;
     w = g_6645c4->world_41C;
-    saveChecksum_20f8 += ((T43A0C0*)syncCheck_15fc)->Compare_43A0C0(me_10e0, oos) + w->world_time_10;
+    saveChecksum_20f8 += syncCheck_15fc->Compare_43A0C0(me_10e0, oos) + w->world_time_10;
     MakeSaveName_426F50(path, g_6645c4->GetStringStatic_020(0x26e3), 1);
     if (g_6645c4->world_41C->Save_0f0(path, 2, 0))
     {

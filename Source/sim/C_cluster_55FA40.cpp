@@ -2064,7 +2064,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
                 continue;
             unsigned char body = water->Get_5EC090(i, j);
             int n = water->Count_5EC1F0(body);
-            if (n < ((Player55F200*)player_100)->attrs.Get_579640(0x70))
+            if (n < player_100->attrs.Get_579640(0x70))
                 continue;
             if (!Near_55F850(i, j, 2))
                 continue;
@@ -6375,7 +6375,7 @@ void C_cluster_55FA40::Refresh_56A3B0()
         for (int i = 0; i < count_2b8; i++) {
             int id = recs_2bc[i].id_0;
             if (id != -1) {
-                Obj55FA40* o = ((Ctx55FA40*)player_100->f0f0)->world_8c->Find_5EA420(id);
+                Obj55FA40* o = player_100->f0f0->world_8c->Find_5EA420(id);
                 if (o)
                     FilterCandidate_56A470(o);
             }

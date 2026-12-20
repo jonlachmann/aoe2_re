@@ -1167,7 +1167,7 @@ int C_vt622368::Select_4AD970(int id)
             for (i = 1; i < 0x7f; i++)
                 field_250[i] = 0;
             for (int k = 0; k < list_78->count; k++) {
-                grp = ((C_vt627094*)list_78->items[k])->sel_group_37;
+                grp = list_78->items[k]->b37;
                 if (grp && !field_250[grp])
                     field_250[grp] = 1;
             }
@@ -1498,7 +1498,7 @@ void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6
                                 float a7, float a8, float a9, int a10, int a11, int a12)
 {
     C_vt627094* o = world_8c->GetObject_5EA420(a2);
-    if (o && o->GetAI_52BDA0() && ((S622368Owner*)o->owner_0c)->player_id == player_id)
+    if (o && o->GetAI_52BDA0() && o->owner_0c->player_id == player_id)
         ((S622368Act*)o->GetAI_52BDA0())->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
@@ -2093,7 +2093,7 @@ void C_vt622368::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &g_6536d4, 1);
     unsigned char owner;
     if (field_158)
-        owner = (unsigned char)((S4ACB60Node*)field_158)->owner_4;
+        owner = (unsigned char)field_158->type_04;
     else
         owner = 0;
     sub_4BEBD0(stream, &owner, 1);

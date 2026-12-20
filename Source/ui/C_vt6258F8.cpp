@@ -303,7 +303,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     field_db8 = 0;
     M_4F5AB0();
     g_664520->cmdLog_1610->Reset_423AC0();
-    ((C_cluster_422A40*)g_664524)->ClearLines_422D00();
+    g_664524->ClearLines_422D00();
     for (i = 1; i < 9; i++)
         g_664524->SetChatTo_422D50(i, 1);
     int dd = g_6645c4->drawArea_6C;

@@ -2021,7 +2021,7 @@ struct T4EF220CtlState {
 
 static inline int Usable_4EF220(T6251Ctl* c)
 {
-    return ((T4EF220CtlState*)c)->field_6c && !((T4EF220CtlState*)c)->field_2c8;
+    return c->active_6c && !c->f_2c8;
 }
 
 MATCH_FUNC(0x4EF220)
@@ -2034,8 +2034,8 @@ int C_vt6251E4::Setup_4EF220()
     long r;
     int n;
 
-    ((T4EF220App*)g_6645c4)->M_421AF0(0);
-    ((T4EF220App*)g_6645c4)->SetInt_5B4530(0);
+    g_6645c4->M_421AF0(0);
+    g_6645c4->SetInt_5B4530(0);
     title_8fc->SetTextId_F8(0x251c);
     title_8fc->SetActive_14(1);
     submenu_854[0]->SetRect_1C(0x1dc, 0x58, 0x104, 0x28);
@@ -2740,7 +2740,7 @@ void C_vt6251E4::FillServiceList_4F0D70()
     int sel;
     int count;
     char name[0x400];
-    ((T4F0D70List*)service_list_9e8)->Clear_4BD5E0();
+    service_list_9e8->ClearSelection_4BD5E0();
     count = ((T4F0D70Svc*)services_9f8)->Count_437950();
     sel = -1;
     if ((*(T4F0D70Reg**)ADDR(0x66451c))->ReadString_4BE010(1, (char*)ADDR(0x654668)))

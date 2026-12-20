@@ -151,29 +151,29 @@ char C_vt61D1D8::Update_4090D0()
         if (zone == -1 || ((U4090D0*)actor_08)->M_52BF20(zone, 2.0f)) {
             if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0) {
                 if (Reached_4093F0()) {
-                    if (((U4090D0*)actor_08)->M_52B840(M_409560())) {
+                    if (actor_08->Scatter_52B840(M_409560())) {
                         if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0)
-                            ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x206, 0x266, 0, 0);
+                            actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x206, 0x266, 0, 0);
                     } else
-                        ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+                        actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    C_vt6213C0* map = ((U4090D0*)actor_08)->owner_0c->world_8c->map_34;
+                    C_vt6213C0* map = actor_08->owner_0c->world_8c->map_34;
                     if (targetX_20 == -1.0f ||
                         (map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 1 &&
                          map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
                          map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x17))
-                        ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+                        actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
                 }
             }
         } else
-            ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
+            actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
         SetState_4015F0(2);
         return 0;
     }
     case 1:
         return 1;
     case 13:
-        ((U4090D0*)actor_08)->Notify_170(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x1f9, 0x266, 0, 0);
+        ((U4090D0*)actor_08)->Notify_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x266, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

@@ -102,8 +102,8 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
         return;
     if (!M_4A3D40(this, &field_7f8, 0xfa2, 0, 0x231, 0x21a, 0x8c, 0x2c, 0, 0, 0))
         return;
-    ((T504EB0Ctl*)field_7f4)->SetE8_4A21B0(0x7531, -1);
-    ((T504EB0Ctl*)field_7f8)->SetE8_4A21B0(0x7532, -1);
+    field_7f4->SetHelp_4A21B0(0x7531, -1);
+    field_7f8->SetHelp_4A21B0(0x7532, -1);
     C_pnl_btn* b = field_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;

@@ -922,9 +922,9 @@ void C_vt62C064::FillColumns_5AEE00()
     float frac2 = scale_1a4 - sc;
     float acc2 = 0.0f;
     if (steps_1ac < 12)
-        ((T5AEE00Groups*)this)->groups_1a8 = 1;
+        this->groups_1a8 = 1;
     else
-        ((T5AEE00Groups*)this)->groups_1a8 = (int)((steps_1ac - 1) * 0.083333336f);
+        this->groups_1a8 = (int)((steps_1ac - 1) * 0.083333336f);
     int first = 1;
     int i = 0;
     int col = 0;
@@ -959,7 +959,7 @@ void C_vt62C064::FillColumns_5AEE00()
             x += w;
             first = 0;
             sub++;
-            if (sub >= ((T5AEE00Groups*)this)->groups_1a8) {
+            if (sub >= this->groups_1a8) {
                 first = 1;
                 sub = 0;
             }

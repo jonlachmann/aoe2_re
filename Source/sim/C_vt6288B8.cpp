@@ -164,12 +164,12 @@ void C_vt6288B8::Done_543480(unsigned char ok)
         C_vt61CE24* t = ((C_vt61CE24*)target_10);
         if (t) {
             C_vt61CE24* r = t;
-            if (((T6288B8Master*)t->master_08)->kind_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
+            if (t->master_08->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
                 r = ((C_vt627428*)t)->field_1c4;
             C_vt61CE24* u = actor_08;
             if (t->owner_0c == u->owner_0c
-                && (((T6288B8Master*)r->master_08)->id_10 == ((T6288B8Master*)u->master_08)->work_id_108
-                    || ((T6288B8Master*)r->master_08)->id_10 == ((T6288B8Master*)u->master_08)->work_id_10a)
+                && (r->master_08->id_10 == ((T6288B8Master*)u->master_08)->work_id_108
+                    || r->master_08->id_10 == ((T6288B8Master*)u->master_08)->work_id_10a)
                 && u->attribute_amount_held_44 > 0.0f) {
                 SetTarget2_409B50(t);
                 SetTarget_402960(0);
@@ -270,7 +270,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         float range;
         range = (task_30->workRange_24);
         if (t->object_state_48 <= 2) {
-            if (((T6288B8Master*)t->master_08)->id_10 != 0x252 || actor_08->owner_0c != t->owner_0c) {
+            if (t->master_08->id_10 != 0x252 || actor_08->owner_0c != t->owner_0c) {
                 SetState_4015F0(0xc);
                 return;
             }
@@ -295,7 +295,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     }
     case 6: {
         C_vt61CE24* t = ((C_vt61CE24*)target_10);
-        if (t && ((T6288B8Master*)t->master_08)->id_10 == 0x252 && t->object_state_48 <= 2) {
+        if (t && t->master_08->id_10 == 0x252 && t->object_state_48 <= 2) {
             if (t->owner_0c != actor_08->owner_0c) {
                 SetState_4015F0(0xc);
                 break;
@@ -336,7 +336,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             return;
         }
         t = ((C_vt61CE24*)target_10);
-        if (t && ((T6288B8Master*)t->master_08)->id_10 == 0x252) {
+        if (t && t->master_08->id_10 == 0x252) {
             C_vt61CE24* u = actor_08;
             float dx = u->world_x_38 - t->world_x_38;
             float dy = u->world_y_3c - t->world_y_3c;
@@ -344,8 +344,8 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 dx = -dx;
             if (dy < 0.0f)
                 dy = -dy;
-            dx = dx - ((((T6288B8Master*)t->master_08)->size_34) + ((T6288B8Master*)u->master_08)->size_34);
-            dy = dy - ((((T6288B8Master*)t->master_08)->size_38) + ((T6288B8Master*)u->master_08)->size_38);
+            dx = dx - ((t->master_08->radius_x_34) + u->master_08->radius_x_34);
+            dy = dy - ((t->master_08->radius_y_38) + u->master_08->radius_y_38);
             if (dx < 0.0f)
                 dx = 0.0f;
             if (dy < 0.0f)
@@ -366,7 +366,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         f54 = t->world_y_3c;
         actor_08->Turn_48CC70(t, 0, 0);
         C_vt61CE24* u = actor_08;
-        short id = ((T6288B8Master*)u->master_08)->id_10;
+        short id = u->master_08->id_10;
         if (id == 0x250)
             u->SetGraphic_52A380(((T6288B8Gfx*)u->owner_0c->world_8c->sprites_44)->f35bc);
         else if (id == 0x24e)

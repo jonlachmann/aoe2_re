@@ -853,12 +853,12 @@ void C_vt62C9CC::ClearFootprint_5C9E10(short player, short type, float x, float 
     short y1 = (short)(y + 4.0f);
     if (x0 < 0)
         x0 = 0;
-    if (x1 >= ((T5C9E10Map*)map_34)->width)
-        x1 = ((T5C9E10Map*)map_34)->width - 1;
+    if (x1 >= map_34->width)
+        x1 = map_34->width - 1;
     if (y0 < 0)
         y0 = 0;
-    if (y1 >= ((T5C9E10Map*)map_34)->height)
-        y1 = ((T5C9E10Map*)map_34)->height - 1;
+    if (y1 >= map_34->height)
+        y1 = map_34->height - 1;
     for (short yy = y0; yy <= y1; yy++) {
         T5C9E10Tile* tile = &((T5C9E10Map*)map_34)->rows[yy][x0];
         for (short xx = x0; xx <= x1; xx++, tile++) {
@@ -1047,8 +1047,8 @@ char C_vt62C9CC::LoadGame_5CA230(int fd, int full)
         sub_4BE980(fd, &w, 4);
         ((T5CA230App*)g_6645c4)->Set9B1_421B70(w);
     } else {
-        g_6645c4->SetInt_5BAD60(((T5CA230Map*)map_34)->b8ecd);
-        ((T5CA230App*)g_6645c4)->Set9B1_421B70(((T5CA230Map*)map_34)->b8ece);
+        g_6645c4->SetInt_5BAD60(map_34->all_visible_8ecd);
+        ((T5CA230App*)g_6645c4)->Set9B1_421B70(map_34->no_fog_8ece);
     }
     if (g_6611fc >= 11.47f) {
         int v;
@@ -2095,7 +2095,7 @@ void C_vt62C9CC::Cheat_5CD1C0(short player, short code)
         break;
     case 118:
         if (g_6645c4->Get9A9_4217B0()) {
-            ((T5CD1C0App*)g_6645c4)->M_421C90(0);
+            g_6645c4->M_421C90(0);
             ((T5CD1C0Obj*)g_6645c4->slot_011())->Refresh_20(2);
         }
         break;
@@ -2736,7 +2736,7 @@ MATCH_FUNC(0x5CED00)
 char C_vt62C9CC::Load_5CED00(int a1, int a2)
 {
     char r = C_vt62D238::Load_5E7710(a1, a2);
-    switch (((T5C9E10Map*)map_34)->width) {
+    switch (map_34->width) {
     case 120: g_6645c4->M_5BAD80(0); break;
     case 144: g_6645c4->M_5BAD80(1); break;
     case 168: g_6645c4->M_5BAD80(2); break;
@@ -2754,7 +2754,7 @@ MATCH_FUNC(0x5CEE60)
 char C_vt62C9CC::Load_5CEE60(int a1)
 {
     char r = C_vt62D238::Load_5E7A00(a1);
-    switch (((T5C9E10Map*)map_34)->width) {
+    switch (map_34->width) {
     case 120: g_6645c4->M_5BAD80(0); break;
     case 144: g_6645c4->M_5BAD80(1); break;
     case 168: g_6645c4->M_5BAD80(2); break;
@@ -2870,8 +2870,8 @@ void C_vt62C9CC::SaveExplore_5CF1F0(char* name)
     void* f = fopen_5FCE01(path, "wb");
     if (!f)
         return;
-    fwrite_5FFC19(&((T5C9E10Map*)map_34)->height, 4, 1, f);
-    fwrite_5FFC19(&((T5C9E10Map*)map_34)->width, 4, 1, f);
+    fwrite_5FFC19(&map_34->height, 4, 1, f);
+    fwrite_5FFC19(&map_34->width, 4, 1, f);
     ver = 0x20;
     fwrite_5FFC19(&ver, 4, 1, f);
     int i;
@@ -2887,20 +2887,20 @@ void C_vt62C9CC::SaveExplore_5CF1F0(char* name)
         }
     }
     int y, x;
-    for (y = 0; y < ((T5C9E10Map*)map_34)->height; y++)
-        for (x = 0; x < ((T5C9E10Map*)map_34)->width; x++) {
+    for (y = 0; y < map_34->height; y++)
+        for (x = 0; x < map_34->width; x++) {
             char c = ((T5C9E10Map*)map_34)->rows[y][x].terrain_05;
             fwrite_5FFC19(&c, 1, 1, f);
         }
-    for (y = 0; y < ((T5C9E10Map*)map_34)->height; y++) {
-        for (x = 0; x < ((T5C9E10Map*)map_34)->width; x++) {
+    for (y = 0; y < map_34->height; y++) {
+        for (x = 0; x < map_34->width; x++) {
             e = ((T5C9E10Map*)map_34)->rows[y][x].elev_06;
             fwrite_5FFC19(&e, 1, 1, f);
         }
         fwrite_5FFC19(&e, 1, 1, f);
     }
-    for (x = 0; x < ((T5C9E10Map*)map_34)->width; x++) {
-        e = ((T5C9E10Map*)map_34)->rows[((T5C9E10Map*)map_34)->height - 1][x].elev_06;
+    for (x = 0; x < map_34->width; x++) {
+        e = ((T5C9E10Map*)map_34)->rows[map_34->height - 1][x].elev_06;
         fwrite_5FFC19(&e, 1, 1, f);
     }
     fwrite_5FFC19(&e, 1, 1, f);

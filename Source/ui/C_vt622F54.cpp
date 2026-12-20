@@ -17,7 +17,7 @@ public:
 MATCH_FUNC(0x4B9B10)
 C_vt622F54* C_vt622F54::D_4B9B10(int flags)
 {
-    ((Td4b9b50*)this)->Other_4b9b50();
+    this->Dtor_4B9B50();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

@@ -1945,6 +1945,89 @@ def qtype(t):
     return re.sub(r"\s+", " ", t).replace(" *", "*").strip()
 
 
+REMAP = [False]
+PADNAME = re.compile(r"^(pad|_pad|f_pad|gap|unk|_unk)")
+
+
+def tu_layout(t):
+    lay = getattr(t, "_lay", None)
+    if lay is None:
+        try:
+            lay = layouts_of(t.root, t.tu)
+        except Exception:
+            lay = {}
+        t._lay = lay
+    return lay
+
+
+def remap_member(t, cast, st, md, own, name):
+    """`((V*)x)->m`: the member of x's own class at the same offset with the same type (a field), or the
+    non-virtual method with the same _ADDR suffix and the same type; None if there is none (or two)."""
+    s = pointee(st)
+    if not s or s not in t.records or own is None:
+        return None
+    if md.kind == "FieldDecl":
+        lay = tu_layout(t)
+        to = pointee(ntype(decl_type(cast)[0] or ""))
+        if not to or to not in lay or s not in lay:
+            return None
+        mine = [(o, ty) for o, n, ty, rec in flat_layout(lay, to) if n == name and rec == own]
+        if len(mine) != 1:
+            return None
+        off, ty = mine[0]
+        if "(" in ty:
+            return None
+        for mm in lay[own]["members"]:
+            if mm.get("name") == name and mm.get("bits"):
+                return None
+        hits = [(n, rec) for o, n, ty2, rec in flat_layout(lay, s)
+                if o == off and ntype(ty2) == ntype(ty) and not PADNAME.match(n)]
+        hits = [h for h in hits if member_reachable(t, st, h[1], h[0])]
+        if len(hits) != 1:
+            return None
+        for mm in lay[hits[0][1]]["members"]:
+            if mm.get("name") == hits[0][0] and mm.get("bits"):
+                return None
+        return hits[0][0]
+    if md.kind == "CXXMethodDecl":
+        mi = C.meth_info(md) or {}
+        if "virtual" in (mi.get("tail") or "") or "static" in (mi.get("tail") or ""):
+            return None
+        sm = SUFFIX.search(name)
+        if not sm:
+            return None
+        ty = decl_type(md)[0]
+        hits = []
+        for X in rec_chain(t, s):
+            for r in t.records.get(X, [])[:1]:
+                for c in r.children:
+                    if c.kind != "CXXMethodDecl":
+                        continue
+                    cn = name_of(c) or ""
+                    cm = SUFFIX.search(cn)
+                    if not cm or cm.group(1).upper() != sm.group(1).upper():
+                        continue
+                    ci = C.meth_info(c) or {}
+                    if "virtual" in (ci.get("tail") or "") or "static" in (ci.get("tail") or ""):
+                        continue
+                    if decl_type(c)[0] == ty and (cn, X) not in hits:
+                        hits.append((cn, X))
+        hits = [h for h in hits if member_reachable(t, st, h[1], h[0])]
+        names = set(h[0] for h in hits)
+        if len(names) != 1:
+            return None
+        tys = set()
+        for X in rec_chain(t, s):
+            for r in t.records.get(X, [])[:1]:
+                for c in r.children:
+                    if c.kind == "CXXMethodDecl" and name_of(c) == hits[0][0]:
+                        tys.add(decl_type(c)[0])
+        if len(tys) != 1:
+            return None                      # overloaded: the call may pick another one
+        return hits[0][0]
+    return None
+
+
 def uncast_reason(t, n):
     """Why the cast node n can go (None: it stays)."""
     to = ntype(decl_type(n)[0] or "")
@@ -1999,6 +2082,10 @@ def uncast_reason(t, n):
         own = owner_rec(t, md)
         if member_reachable(t, st, own, m.group(1)):
             return "member"
+        if REMAP[0]:
+            nn = remap_member(t, n, st, md, own, m.group(1))
+            if nn:
+                return "remap=" + nn
         return None
     if impl == "PointerToBoolean":
         return "bool"
@@ -2046,6 +2133,7 @@ def uncast_reason(t, n):
 
 
 def scan_uncast_all(t, op, out):
+    REMAP[0] = bool(op.get("remap"))
     for n in t.top.walk():
         if n.kind != "CStyleCastExpr" or not n.children:
             continue
@@ -2095,6 +2183,24 @@ def scan_uncast_all(t, op, out):
                 if tail.strip() == "" and _SRC[f].orig[ds[1]:sp[1]].strip() == "*":
                     E(out, f, ds[1], ds[2], x, "uncast:deref:%d" % (vs[1] if vs else -1))
                     continue
+        if why.startswith("remap="):
+            nn = why.split("=", 1)[1]
+            me = dp
+            while me is not None and me.kind in ("ParenExpr", "ImplicitCastExpr"):
+                me = me.parent
+            ma = ADDR_TAIL.search(me.rest) if me is not None and me.kind == "MemberExpr" else None
+            if not ma:
+                continue
+            L = t.loc(me.e or me.b, ma.group(1))
+            if not L or L[0] != f or L[1] < sp[2]:
+                continue
+            gap = _SRC[f].orig[sp[2]:L[1]]
+            if gap.strip() != "->" or not wrapped:
+                continue
+            if sk not in POSTFIX_KINDS:
+                inner = "(" + inner + ")"
+            E(out, f, sp[1], L[1] + len(ma.group(1)), inner + gap + nn, "uncast:remap:%d" % (vs[1] if vs else -1))
+            continue
         if wrapped and sk not in POSTFIX_KINDS:
             inner = "(" + inner + ")"
         else:
@@ -2147,7 +2253,7 @@ def op_uncast(ws, a):
         tus = ws.tus()
         if a.tus:
             tus = [x for x in tus if any(s in x for s in a.tus.split(","))]
-        res = run_scans(ws, tus, {"op": "uncast_all"})
+        res = run_scans(ws, tus, {"op": "uncast_all", "remap": a.remap})
         edits, fails, notes = merge_edits(res)
         veto = {}
         for nt in notes:
@@ -3127,6 +3233,9 @@ def main():
                         "initializer, assignment, ==/!=), casts in front of `->m` where m is reachable from the "
                         "operand's own type, object pointers passed or assigned to void*")
     p.add_argument("--tus", help="--all: only TUs whose path contains one of these (comma list)")
+    p.add_argument("--remap", action="store_true",
+                   help="--all: `((V*)x)->m` -> `x->n` where x's own class has n at m's offset with m's type (a "
+                        "field), or a non-virtual method with m's _ADDR suffix and type")
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if not a.dry and is_main_checkout(root) and os.environ.get("TYPES_ALLOW_REPO") != "1":

@@ -896,7 +896,7 @@ int C_pnl_txt::GetTextRect_4BD6A0(int a1)
         int saved = fn(found, font_108);
         MeasureRow_4BCBC0((int)found, 0, 0, (void*)a1, 0, 0);
         fn(found, saved);
-        ((T4BD6A0Registry*)render_area_20)->ReleaseDC_45FEA0(0x6538d4);
+        render_area_20->ReleaseDC_45FEA0(0x6538d4);
         return 1;
     }
     return 0;
@@ -1639,9 +1639,9 @@ void C_pnl_inp::SetPosition_4BA410(int a1, int a2, int a3, int a4)
         if (parent_40 != 0)
         {
             d0c = this->x_0c -
-                  ((C_cluster_47DA00*)parent_40)->GetX_47DA00();
+                  parent_40->GetX_47DA00();
             d10 = this->y_10 -
-                  ((TPnlInpParent49F620*)parent_40)->GetY_49F620();
+                  parent_40->GetY_49F620();
         }
         else
         {

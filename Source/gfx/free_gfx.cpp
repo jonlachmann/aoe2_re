@@ -1032,13 +1032,13 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
     float sumA = 0.0f;
     float hpB = 0.0f;
     for (i = 0; i < nB; i++) {
-        C_vt62D238* wi = ((T440760Game*)g_6645c4)->world_41c;
+        C_vt62D238* wi = g_6645c4->world_41C;
         T440760Unit* b = ((T440760Unit*)wi->GetObject_5EA420(idsB[i]));
         if (b == 0)
             continue;
         hpB += b->field_30;
         for (j = 0; j < nA; j++) {
-            C_vt62D238* wj = ((T440760Game*)g_6645c4)->world_41c;
+            C_vt62D238* wj = g_6645c4->world_41C;
             T440760Unit* a = ((T440760Unit*)wj->GetObject_5EA420(idsA[j]));
             if (a == 0 || a->AI_52BDA0() == 0)
                 continue;
@@ -1057,13 +1057,13 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
     float sumB = 0.0f;
     float hpA = 0.0f;
     for (i = 0; i < nA; i++) {
-        C_vt62D238* wi = ((T440760Game*)g_6645c4)->world_41c;
+        C_vt62D238* wi = g_6645c4->world_41C;
         T440760Unit* b = ((T440760Unit*)wi->GetObject_5EA420(idsA[i]));
         if (b == 0)
             continue;
         hpA += b->field_30;
         for (j = 0; j < nB; j++) {
-            C_vt62D238* wj = ((T440760Game*)g_6645c4)->world_41c;
+            C_vt62D238* wj = g_6645c4->world_41C;
             T440760Unit* a = ((T440760Unit*)wj->GetObject_5EA420(idsB[j]));
             if (a == 0 || a->AI_52BDA0() == 0)
                 continue;

@@ -673,16 +673,16 @@ void C_vt622744::SetDropState_4B1E60(int v)
     if (parent != 0)
     {
         px = parent->GetX_47DA00();
-        py = ((T4B1E60Pnl*)parent_40)->GetY_49F620();
-        pw = ((T4B1E60Pnl*)parent_40)->GetW_5C07A0();
-        ph = ((T4B1E60Pnl*)parent_40)->GetH_5C05A0();
+        py = parent_40->GetY_49F620();
+        pw = parent_40->GetWidth_5C07A0();
+        ph = parent_40->GetHeight_5C05A0();
     }
     else
     {
         px = 0;
         py = 0;
-        pw = ((T4B1E60Area*)render_area_20)->field_18;
-        ph = ((T4B1E60Area*)render_area_20)->field_1c;
+        pw = render_area_20->width_18;
+        ph = render_area_20->height_1c;
     }
     int old = drop_state_108;
     drop_state_108 = 0;
@@ -780,11 +780,11 @@ void C_vt622744::SetDropState_4B1E60(int v)
         int w = list_w_120;
         ((T4B1E60Pnl*)this)->slot_07(x_0c - px, y_10 - py, w, h);
         if (((T4B1E60Pnl*)list_100)->GetH_5C05A0() + ((T4B1E60Pnl*)list_100)->GetY_49F620() >
-            ((T4B1E60Area*)render_area_20)->field_1c - 4)
+            render_area_20->height_1c - 4)
         {
             int over = ((T4B1E60Pnl*)list_100)->GetH_5C05A0() +
                        ((T4B1E60Pnl*)list_100)->GetY_49F620() -
-                       ((T4B1E60Area*)render_area_20)->field_1c + 4;
+                       render_area_20->height_1c + 4;
             int room = ((T4B1E60Pnl*)list_100)->GetH_5C05A0() - y_10 + 4;
             if (room < over)
             {

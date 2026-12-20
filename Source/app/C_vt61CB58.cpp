@@ -65,7 +65,7 @@ void C_vt61CB58::Start_406300(char a1)
 {
     SetState_4015F0(6);
     short id = task_30->resIn_14;
-    if (id >= 0 && ((V406300Unit*)actor_08)->id_4c != id)
+    if (id >= 0 && actor_08->attribute_type_held_4c != id)
         ((V406300Unit*)actor_08)->SetId_88(id, 0);
 }
 

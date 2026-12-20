@@ -246,7 +246,7 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
                 *(int*)((char*)ListNode_AC + 4) = (int)n;
             }
         }
-        if (((TDrawSysList*)DrawSystem_0)->field_3c == 1)
+        if (DrawSystem_0->type_3C == 1)
             return 0;
     }
     SetSize_45FED0(a2, a3, a4);

@@ -478,7 +478,7 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
     if (y1 >= h_18 - border - 1)
         y1 = h_18 - border - 2;
     int i, j, x, y;
-    switch (((T4C1560Rec*)rec)->kind_11) {
+    switch (rec->b_11) {
     case 2:
         ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point3) ");
         for (i = first; i < first + count; i++) {
@@ -515,8 +515,8 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
     case 1:
         ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point2) ");
         for (i = first; i < first + count; i++) {
-            land_44[i].x_08 = ((T4C1560Rec*)rec)->x_14;
-            land_44[i].y_0c = ((T4C1560Rec*)rec)->y_18;
+            land_44[i].x_08 = rec->f_14;
+            land_44[i].y_0c = rec->f_18;
         }
         break;
     case 0:

@@ -234,7 +234,7 @@ void C_cluster_5C30C0::Save_5D03F0(int fd)
             o24 = -1;
         if (n->obj_28) {
             o28 = n->obj_28->id_04;
-            pid = ((ScorePlayer5C30C0*)n->obj_28->owner_0c)->id;
+            pid = n->obj_28->owner_0c->player_id;
         } else
             o28 = -1;
         sub_4BEBD0(fd, &n->type, 1);
@@ -433,13 +433,13 @@ void C_cluster_5C30C0::Destroy_5D08E0(ScoreNode5C30C0* n)
     if (n->kind_2e == 0) {
         if (((ScorePlayer5C30C0*)o->owner_0c) == owner_C
             || (n->allied_2d && owner_C->allied_victory
-                && owner_C->diplomacy[((ScorePlayer5C30C0*)o->owner_0c)->id] == 0
+                && owner_C->diplomacy[o->owner_0c->player_id] == 0
                 && ((ScorePlayer5C30C0*)o->owner_0c)->diplomacy[owner_C->id] == 0
-                && ((ScorePlayer5C30C0*)o->owner_0c)->allied_victory))
+                && o->owner_0c->b154))
             n->kind_2e = 2;
     } else if (n->kind_2e == 2) {
         if (((ScorePlayer5C30C0*)o->owner_0c) != owner_C
-            && (!n->allied_2d || owner_C->diplomacy[((ScorePlayer5C30C0*)o->owner_0c)->id] != 0))
+            && (!n->allied_2d || owner_C->diplomacy[o->owner_0c->player_id] != 0))
             n->kind_2e = 0;
     }
 }

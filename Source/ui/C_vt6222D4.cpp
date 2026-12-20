@@ -290,7 +290,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
     int d = (int)sqrt((double)(dy * dy + dx * dx));
     int iter = 0;
     int budget = d * g_64d4c8 / 100;
-    if (((S48F970Get*)u->owner_0c)->Get_48F970() == 1)
+    if (u->owner_0c->Get_48F970() == 1)
         budget = d * 2500 / 100;
     int cx, cy;
     if (heap_count_ce62c > 0) do {

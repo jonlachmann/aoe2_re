@@ -188,7 +188,7 @@ MATCH_FUNC(0x408770)
 void C_vt61CE24::Attach_408770(short id)
 {
     T408770Type* t = ((T408770Types*)master_08)->Find_474400(id);
-    if (t && !((T408770List*)actions_130)->Find_4060B0(t->field_06)) {
+    if (t && !actions_130->Find_4060B0(t->field_06)) {
         void* e = ((T408770List*)actions_130)->Add_08(t, 0, -1.0f, -1.0f, -1.0f);
         if (e)
             SetAction_408850(e);
@@ -257,7 +257,7 @@ void C_vt61CE24::Retype_408990(int a1)
 MATCH_FUNC(0x4089C0)
 bool C_vt61CE24::HasAction_4089C0()
 {
-    return ((T4060A0*)this->actions_130)->Other_4060A0() ? true : false;
+    return this->actions_130->State_4060A0() ? true : false;
 }
 
 // 0x4089E0 — vtable +0x1E4: the current action's type, -1 when none.
@@ -334,7 +334,7 @@ struct T408B90Entry {
 MATCH_FUNC(0x408B90)
 unsigned char C_vt61CE24::ActionState_408B90()
 {
-    if (((T4060A0*)actions_130)->Other_4060A0() == 1)
+    if (actions_130->State_4060A0() == 1)
         return ((T408B90Entry*)((T408A90List*)actions_130)->CurrentAction_406170())->byte_0c;
     return 0;
 }
@@ -368,7 +368,7 @@ MATCH_FUNC(0x408C20)
 int C_vt61CE24::HasActionType_408C20(int a1)
 {
     if (this->actions_130)
-        return ((Tc4060B0*)this->actions_130)->HasActionType_4060B0(a1);
+        return this->actions_130->Find_4060B0(a1);
     return 0;
 }
 
@@ -654,7 +654,7 @@ void C_vt61CE24::Order_408370(void* a1, float a2, float a3, float a4, int a5, in
         if (((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
                 T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
-                if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
                     if (task && (!first || first->type_06 != task->type_06)) {
@@ -725,7 +725,7 @@ int C_vt61CE24::TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a
         if (!task && ((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
                 T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
-                if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = (T4080A0Task*)o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                     if (task)
@@ -735,7 +735,7 @@ int C_vt61CE24::TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a
         }
         if (task) {
             if (task->type_06 == 0x68) {
-                short c = ((T408370Master*)((C_vt61CE24*)a1)->master_08)->id_16;
+                short c = ((C_vt61CE24*)a1)->master_08->cls_16;
                 if ((c == 3 || c == 0x34) && ((T4080A0Owner*)owner_int_0c)->f_a8->f70 <= g_61c598) {
                     *a5 = 1.0f;
                     return task->type_06;
@@ -761,7 +761,7 @@ void* C_vt61CE24::TaskMaster_408680(void* a1, float a2, float a3, float a4)
         if (((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
                 T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
-                if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+                if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     if (o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
                         return o;
@@ -781,7 +781,7 @@ void* C_vt61CE24::MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5
     if (!task && ((T408370Master*)master_08)->b_10c) {
         for (int i = 0; i < ((T408370Owner*)owner_int_0c)->count_70; i++) {
             T408370Master* o = ((T408370Owner*)owner_int_0c)->types_74[i];
-            if (o && o->id_16 == ((T408370Master*)master_08)->id_16 && o->b_04 == ((T408370Master*)master_08)->b_04
+            if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                 && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                 task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                 if (task) {
@@ -1059,7 +1059,7 @@ int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     byte_4e = 0x1e;
     T48C330Gfx* g = (T48C330Gfx*)sprite_10;
     if (g && (g->field_70 & 2) && g->field_60 > 1) {
-        angle_B8 = (float)((rand_5FCA45() * ((T48C330Gfx*)sprite_10)->field_60 / 0x7fff) * (g_621d30 / ((T48C330Gfx*)sprite_10)->field_60));
+        angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_621d30 / sprite_10->count_60));
         if (angle_B8 < g_61C584)
             angle_B8 += g_62117c;
         else if (angle_B8 > g_62117c)
@@ -1295,13 +1295,13 @@ float C_vt61CE24::Diff_48CBC0(C_vt61CE24* t, float x, float y)
     float a;
     if (sprite_10 != 0)
     {
-        n = ((T48C330Gfx*)sprite_10)->field_60;
+        n = sprite_10->count_60;
         if (n < 8)
             n = 8;
     }
     else
         n = 8;
-    if (sprite_10 == 0 || ((T48C330Gfx*)sprite_10)->field_60 <= 0)
+    if (sprite_10 == 0 || sprite_10->count_60 <= 0)
         return 0.0f;
     if (t != 0)
     {
@@ -1353,7 +1353,7 @@ WIP_FUNC(0x48CC70)
 bool C_vt61CE24::Turn_48CC70(C_vt61CE24* t, float x, float y)
 {
     int n;
-    if (!sprite_10 || (n = ((T48CC70Gfx*)sprite_10)->field_60) < 8)
+    if (!sprite_10 || (n = sprite_10->count_60) < 8)
         n = 8;
     float d = Diff_48CBC0(t, x, y);
     if (d <= 0.5f && d >= -0.5f)
@@ -2233,7 +2233,7 @@ MATCH_FUNC(0x48E940)
 void C_vt61CE24::Turn_48E940(int steps)
 {
     int n;
-    if (!sprite_10 || (n = ((T48F6A0Sub*)sprite_10)->f60) < 8)
+    if (!sprite_10 || (n = sprite_10->count_60) < 8)
         n = 8;
     float a = (float)(steps * 6.2831853 / n + angle_B8);
     if (a < 0.0f) {
@@ -3931,7 +3931,7 @@ MATCH_FUNC(0x52A440)
 void C_vt61CE24::M_52A440(int v)
 {
     if (sprite_list_18 != 0)
-        ((T41A820*)sprite_list_18)->Remove_41A820(v);
+        sprite_list_18->Remove_41A820(v);
 }
 
 
@@ -4115,17 +4115,17 @@ unsigned char C_vt627844::Update_5336C0()
         if (ai_6c && ((T5336C0Check4175B0*)ai_6c)->Check_4175B0() && !((T5336C0Check4060A0*)actions_130)->Check_4060A0()) {
             if (!overlayShown_19D) {
                 int id = ((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac];
-                ((T5336C0Sprites*)sprite_list_18)->Add_41A760(id, 0x3c, 0, 0, facet_35);
+                sprite_list_18->Add_41A760(id, 0x3c, 0, 0, facet_35);
                 ((T5336C0Sprites*)sprite_list_18)->Set_41AC00(id, 2);
                 overlayShown_19D = 1;
             }
         } else if (overlayShown_19D) {
-            ((T5336C0Sprites*)sprite_list_18)->Remove_41A820(((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac]);
+            sprite_list_18->Remove_41A820(((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac]);
             overlayShown_19D = 0;
         }
     }
     if (hp_30 < 1.0f && object_state_48 == 2) {
-        short id = ((T5336C0Master*)master_08)->field_10;
+        short id = master_08->id_10;
         if (id == 0x20f || id == 0x210 || id == 0x2c2)
             ((T5336C0Vt*)this)->V330(world_x_38, world_y_3c, world_z_40, this, 0, 0);
     }

@@ -57,7 +57,7 @@ MATCH_FUNC(0x405710)
 void C_vt61C9D4::M_405710(char a1)
 {
     if (a1 && ((A405710*)actor_08)->Get_52BDA0() && target_10)
-        ((A405710*)actor_08)->Get_52BDA0()->V_10(((A405710*)actor_08)->owner_0c->player_id, 0x2bd,
+        ((A405710*)actor_08)->Get_52BDA0()->V_10(actor_08->owner_0c->player_id, 0x2bd,
             target_10->id_04, target_10->owner_0c->player_id,
             target_10->world_x_38, target_10->world_y_3c,
             target_10->world_z_40, 2.0f, 0, 0, 100);

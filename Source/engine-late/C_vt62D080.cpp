@@ -915,18 +915,18 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
     }
     case 15:
         if (Pick_5E1A50(0x29, 0, a, b, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34
-            && ((T5DF7Kind*)pick.obj->kind_8)->w16 != 0x22) {
+            && pick.obj->kind_8->id_16 != 0x22) {
             unsigned char lv = Level_5DF7F0(pick.obj);
             f8cc = (E5E2Obj*)g_6645c4->CurrentPlayer_41F840();
             g_6645c4->SelectPlayer_014(((T5DF7Owner*)pick.obj->owner_c)->w9c);
-            ((T5DF7Sel*)g_6645c4)->Set(((T5DF7Kind*)pick.obj->kind_8)->w10, 0, 0);
+            ((T5DF7Sel*)g_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
             preview_178 = pick.obj;
             pick.obj->b48 = 7;
             E5E2Obj** out = f17c;
             for (int i = 0; i < 4; i++)
                 f17c[i] = 0;
             if (preview_178->kind_8->kind_4 == 0x50) {
-                ((T5DF7Sel*)g_6645c4)->Set(((T5DF7Kind*)pick.obj->kind_8)->w10, 0, 0);
+                ((T5DF7Sel*)g_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
                 E5E2Obj** src = preview_178->sub_1c8;
                 for (int k = 0; k < 4; k++, src++, out++) {
                     E5E2Obj* u = *src;

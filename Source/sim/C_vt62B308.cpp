@@ -157,10 +157,10 @@ void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
     char buf[260];
     mode = self->world_8ee8->game_state_29;
     self->world_8ee8->game_state_29 = 3;
-    int seed = ((T5995D0Game*)g_6645c4)->seed_48;
+    int seed = g_6645c4->seed_48;
     if (seed == -1)
         seed = rand_5FCA45();
-    ((T5995D0Game*)g_6645c4)->seed_50 = seed;
+    g_6645c4->seed_50 = seed;
     sub_4378C0(g_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = self->w_08;

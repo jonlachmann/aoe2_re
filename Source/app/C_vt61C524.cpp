@@ -503,17 +503,17 @@ public:
 MATCH_FUNC(0x403250)
 char C_vt61C71C::Update_403250()
 {
-    if ((targetId_18 != -1 && !((Un403250*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18)) ||
+    if ((targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) ||
         (target_10 && ((Tg403250*)target_10)->field_48 >= 3) ||
-        (target_10 && !((Un403250*)actor_08)->owner_0c->IsSelf_4AAEE0(((Tg403250*)target_10)->owner_0c->player_id) &&
-         ((Tg403250*)target_10)->owner_0c->player_id != 0)) {
+        (target_10 && !actor_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) &&
+         target_10->owner_0c->player_id != 0)) {
         SetTarget_402960(0);
         SetState_4015F0(0xb);
     }
-    if (target2Id_1C != -1 && !((Un403250*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((Tg403250*)target_10)->field_24 &&
-        ((Tg403250*)target_10)->master_08->garrison_capacity_30 <= ((Tg403250*)target_10)->field_24->count_4) {
+        target_10->master_08->garrison_capacity_30 <= ((Tg403250*)target_10)->field_24->count_4) {
         SetTarget_402960(0);
         SetState_4015F0(0xb);
     }
@@ -561,7 +561,7 @@ char C_vt61C71C::Update_403250()
         }
         break;
     case 2:
-        timer_2C -= ((Un403250*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+        timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C > 0.0f)
             break;
         SetState_4015F0(4);
@@ -569,7 +569,7 @@ char C_vt61C71C::Update_403250()
     case 1:
         return 1;
     case 13:
-        ((Un403250*)actor_08)->Notify_170(((Un403250*)actor_08)->id_04, ((Un403250*)actor_08)->id_04, 0x1f9, 0x269, 0, 0);
+        ((Un403250*)actor_08)->Notify_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         return 3;
     }
     return 0;
@@ -752,7 +752,7 @@ int C_vt61C71C::Complete_403490()
     U403490* u = ((U403490*)actor_08);
     if (u->master_08->cls_16 == 4)
     {
-        C_vt621200* m = ((O403490*)target_10)->master_08;
+        C_vt621200* m = target_10->master_08;
         if (m->cls_16 != 0x34 && m->id_10 != 0x52 && u->field_44 > 0.0f &&
             m->type_04 == 0x50)
         {
@@ -762,7 +762,7 @@ int C_vt61C71C::Complete_403490()
             if (type == 0 || type == 1 || type == 2 || type == 3 || type == 0x38)
             {
             u->field_44 = (float)(int)(u->field_44 + 0.5f);
-            ((U403490*)actor_08)->owner_0c->AddAttr_4AC310(type, ((U403490*)actor_08)->field_44, 1);
+            actor_08->owner_0c->AddAttr_4AC310(type, actor_08->attribute_amount_held_44, 1);
             u = ((U403490*)actor_08);
             u->owner_0c->M_4AA5D0(u->id_04, type, (int)u->field_44);
             ((U403490*)actor_08)->V_88(-1, 0);
@@ -772,24 +772,24 @@ int C_vt61C71C::Complete_403490()
     O403490* t = ((O403490*)target_10);
     if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->field_30)
     {
-        g_6645c4->V_44(0xbeb, ((U403490*)actor_08)->owner_0c->player_id);
+        g_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
         if (!field_3c)
-            ((U403490*)actor_08)->V_170(((U403490*)actor_08)->id_04, ((U403490*)actor_08)->id_04, 0x1f9, 0x269, 0, 0);
+            ((U403490*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         SetState_4015F0(0xd);
         return 0;
     }
-    unsigned char flags = ((U403490*)actor_08)->byte_36;
+    unsigned char flags = actor_08->selected_36;
     ((U403490*)actor_08)->V_E0(t, 0);
     if (((U403490*)actor_08)->field_20 != 0)
     {
         int x, y;
-        if (((O403490*)target_10)->master_08->type_04 == 0x50 && ((U403490*)actor_08)->M_52C240(&y, &x) &&
-            ((Z403490*)((U403490*)actor_08)->owner_0c->world_8c->sounds_3c)->field_660 != 0)
-            ((Z403490*)((U403490*)actor_08)->owner_0c->world_8c->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
-        if (((O403490*)target_10)->owner_0c->player_id == 0)
-            ((O403490*)target_10)->V_4C(((U403490*)actor_08)->owner_0c);
+        if (target_10->master_08->type_04 == 0x50 && actor_08->SoundPos_52C240(&y, &x) &&
+            ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660 != 0)
+            ((Z403490*)actor_08->owner_0c->world_8c->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
+        if (target_10->owner_0c->player_id == 0)
+            ((O403490*)target_10)->V_4C(actor_08->owner_0c);
         if (!field_3c)
-            ((U403490*)actor_08)->V_170(((U403490*)actor_08)->id_04, ((U403490*)actor_08)->id_04, 0x1fa, 0x269, 0, 0);
+            ((U403490*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
         SetState_4015F0(1);
         if (flags & 1)
         {
@@ -799,10 +799,10 @@ int C_vt61C71C::Complete_403490()
         }
         return 1;
     }
-    if (((O403490*)target_10)->master_08->type_04 == 0x50)
-        g_6645c4->V_44(0xbf9, ((U403490*)actor_08)->owner_0c->player_id);
+    if (target_10->master_08->type_04 == 0x50)
+        g_6645c4->V_44(0xbf9, actor_08->owner_0c->player_id);
     else
-        g_6645c4->V_44(0xbfa, ((U403490*)actor_08)->owner_0c->player_id);
+        g_6645c4->V_44(0xbfa, actor_08->owner_0c->player_id);
     SetTarget_402960(0);
     SetState_4015F0(0xd);
     return 0;
@@ -1857,7 +1857,7 @@ void C_vt61D2C0::Save_4098D0(int fd)
     sub_4BEBD0(fd, &sid, 2);
     sub_4BEBD0(fd, &field_3c, 1);
     subActions_34->Save_405880(fd);
-    if (sprite_38 == 0) sid = -1; else sid = ((Id72_4098D0*)sprite_38)->id_72;
+    if (sprite_38 == 0) sid = -1; else sid = sprite_38->field_72;
     sub_4BEBD0(fd, &sid, 2);
 }
 
@@ -1960,7 +1960,7 @@ void C_vt61D2C0::M_409BD0(O_409BD0* o)
         int i;
         for (i = o->list_f8->count_08 - 1; i >= 0; i--)
         {
-            if (items[i]->id_06 == ((E_409BD0*)task_30)->id_06)
+            if (items[i]->id_06 == task_30->id_06)
                 break;
         }
         if (i < 0)
@@ -2044,7 +2044,7 @@ MATCH_FUNC(0x4015F0)
 void C_vt61C524::SetState_4015F0(unsigned char st)
 {
 #ifndef MATCHED_NATIVE
-    ((Q4015F0*)subActions_34)->Clear_4058C0();
+    subActions_34->Clear_4058C0();
     state_0c = st;
     switch (st)
     {
@@ -2078,7 +2078,7 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
             return;
         }
         a->SetByte_409E10(1);
-        ((Q4015F0*)subActions_34)->Prepend_405F00((int)a);
+        subActions_34->Prepend_405F00((int)a);
         a->field_3d = field_3d;
         timer_2C = 0;
         return;

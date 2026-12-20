@@ -474,18 +474,18 @@ char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, in
                     continue;
                 if (obj->object_state_48 >= 7)
                     continue;
-                if (id_10 == 0x32 && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
+                if (id_10 == 0x32 && obj->master_08->type_04 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
-                if (cls_16 == 0x27 && ((SObjType98*)obj->master_08)->class_16 == 0x1b && obj->owner_0c == player)
+                if (cls_16 == 0x27 && obj->master_08->cls_16 == 0x1b && obj->owner_0c == player)
                     continue;
-                if (((SObjType98*)obj->master_08)->kind_4 == 0x50 && ((SObjType98*)obj->master_08)->class_16 != 0x33
-                    && ((SObjType98*)obj->master_08)->class_16 != 0x36 && ((C_vt627428*)obj)->field_21D) {
+                if (obj->master_08->type_04 == 0x50 && obj->master_08->cls_16 != 0x33
+                    && obj->master_08->cls_16 != 0x36 && ((C_vt627428*)obj)->field_21D) {
                     if (!player->IsSelf_4AAEE0(obj->owner_0c->player_id))
                         continue;
                     if (!obj->owner_0c->IsSelf_4AAEE0(player->player_id))
                         continue;
                 }
-                if (((SObjType98*)obj->master_08)->kind_4 >= 0x1e && obj->object_state_48 == 2 && ((SObjType98*)obj->master_08)->fc4 > 0.0f) {
+                if (obj->master_08->type_04 >= 0x1e && obj->object_state_48 == 2 && ((SObjType98*)obj->master_08)->fc4 > 0.0f) {
                     if (player->IsSelf_4AAEE0(obj->owner_0c->player_id) && obj->owner_0c->IsSelf_4AAEE0(player->player_id))
                         continue;
                     if (obj->owner_0c->player_id == 0)
@@ -694,9 +694,9 @@ char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* 
                     continue;
                 if (obj->object_state_48 >= 7)
                     continue;
-                if (id_10 == 0x32 && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
+                if (id_10 == 0x32 && obj->master_08->type_04 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
-                if (((SObjType98*)obj->master_08)->kind_4 == 0x50 && ((C_vt627428*)obj)->field_21D) {
+                if (obj->master_08->type_04 == 0x50 && ((C_vt627428*)obj)->field_21D) {
                     if (!player->IsSelf_4AAEE0(obj->owner_0c->player_id))
                         continue;
                     if (!obj->owner_0c->IsSelf_4AAEE0(player->player_id))
@@ -716,7 +716,7 @@ char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* 
                 if (dx < 0.0f)
                     dx = -dx;
                 if (dx < w && dy < h) {
-                    if (((C_vt61CE24*)obj->ActionTarget_408A90()) != self && ((SObjType98*)obj->master_08)->kind_4 >= 0x1e
+                    if (((C_vt61CE24*)obj->ActionTarget_408A90()) != self && obj->master_08->type_04 >= 0x1e
                         && obj->object_state_48 == 2)
                         obj->Goto_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
                                                         (int)(w + x + 1.0f), (int)(h + y + 1.0f));

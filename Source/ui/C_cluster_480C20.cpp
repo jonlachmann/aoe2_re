@@ -344,7 +344,7 @@ void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
     if (n > 0) {
         for (int i = 0; i < n; i++) {
             C_vt627094* obj = objs[i];
-            if (pl == ((S480C20Player*)obj->owner_0c) && (((S480C20Master*)obj->master_08)->id < keepMin || ((S480C20Master*)obj->master_08)->id > keepMax)) {
+            if (pl == ((S480C20Player*)obj->owner_0c) && (obj->master_08->id_10 < keepMin || obj->master_08->id_10 > keepMax)) {
                 if (only < 0) {
                     if (remove) {
                         RemoveAt_482670((M6213List*)tile, i);
@@ -356,7 +356,7 @@ void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
                 } else {
                     short k;
                     for (k = trec[only].nObj_19c; k >= 0; k--) {
-                        if (trec[only].objId_106[k] == ((S480C20Master*)obj->master_08)->id)
+                        if (trec[only].objId_106[k] == obj->master_08->id_10)
                             break;
                     }
                     if (k >= 0) {
@@ -425,7 +425,7 @@ int C_vt6213C0::F_480F50(C_vt62D238* src, short y, short x, short only, int remo
     if (n > 0) {
         for (int i = 0; i < n; i++) {
             C_vt627094* obj = objs[i];
-            if (((S480C20Master*)obj->master_08)->id < keepMin || ((S480C20Master*)obj->master_08)->id > keepMax) {
+            if (obj->master_08->id_10 < keepMin || obj->master_08->id_10 > keepMax) {
                 if (only < 0) {
                     if (remove) {
                         RemoveAt_482670((M6213List*)tile, i);
@@ -435,7 +435,7 @@ int C_vt6213C0::F_480F50(C_vt62D238* src, short y, short x, short only, int remo
                         obj->Kill_408030();
                     }
                 } else {
-                    ret = ((S480C20Master*)obj->master_08)->id;
+                    ret = obj->master_08->id_10;
                     short k;
                     for (k = trec[only].nObj_19c; k >= 0; k--) {
                         if (trec[only].objId_106[k] == ret)

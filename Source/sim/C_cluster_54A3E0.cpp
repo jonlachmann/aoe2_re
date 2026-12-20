@@ -46,7 +46,7 @@ int C_cluster_54A3E0::M_54A430()
     int r = Other_54A3E0();
     if (r)
         return r;
-    return ((Cc53F020*)((Bb53F020*)this->field_08)->field_08)->field_c8;
+    return ((Cc53F020*)this->field_08->field_08)->field_c8;
 }
 MATCH_FUNC(0x54A450)
 int C_cluster_54A3E0::M_54A450()
@@ -54,5 +54,5 @@ int C_cluster_54A3E0::M_54A450()
     int r = Other_54A3E0();
     if (r)
         return r;
-    return ((Cb53F040*)((Bb53F040*)this->field_08)->field_08)->field_18;
+    return ((Cb53F040*)this->field_08->field_08)->field_18;
 }

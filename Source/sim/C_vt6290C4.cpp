@@ -78,8 +78,8 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
         if (!w->game_state_29) {
             ((T6290C4Unit*)self->actor_08)->owner_0c->tech_102c->Cancel_5910EE(self->type_40, 1);
             g_6645c4->Notify_40(0x65, ((T6290C4Unit*)self->actor_08)->owner_0c->id_9c, self->type_40, 0, 0);
-            ((T6290C4Unit*)self->actor_08)->owner_0c->Done_178(self->type_40, ((T6290C4Unit*)self->actor_08)->id_04, -1, self->f44);
-            ((T6290C4Unit*)self->actor_08)->Sound_170(((T6290C4Unit*)self->actor_08)->id_04, ((T6290C4Unit*)self->actor_08)->id_04, 0x1f9, 0x26c, 0, 0);
+            ((T6290C4Unit*)self->actor_08)->owner_0c->Done_178(self->type_40, self->actor_08->id_04, -1, self->f44);
+            ((T6290C4Unit*)self->actor_08)->Sound_170(self->actor_08->id_04, self->actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         }
     }
 }
@@ -108,8 +108,8 @@ void C_vt6290C4::Start_54AD30(char ok)
             SetState_4015F0(6);
             return;
         }
-        ((T6290C4Unit*)actor_08)->owner_0c->Done_178(cost, type_40, ((T6290C4Unit*)actor_08)->id_04, f44);
-        ((T6290C4Unit*)actor_08)->Sound_170(((T6290C4Unit*)actor_08)->id_04, ((T6290C4Unit*)actor_08)->id_04, 0x1f9, 0x26c, 0, 0);
+        ((T6290C4Unit*)actor_08)->owner_0c->Done_178(cost, type_40, actor_08->id_04, f44);
+        ((T6290C4Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         SetState_4015F0(1);
     }
 }
@@ -139,9 +139,9 @@ char C_vt6290C4::Update_54ADE0()
         }
         if (!((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Research_590793(type_40, rate)) {
             SetState_4015F0(1);
-            g_6645c4->Notify_40(0x64, ((T6290C4Unit*)actor_08)->owner_0c->id_9c, type_40, ((T6290C4Unit*)actor_08)->id_04, 0);
-            ((T6290C4Unit*)actor_08)->owner_0c->Done_17C(type_40, ((T6290C4Unit*)actor_08)->id_04, f44);
-            ((T6290C4Unit*)actor_08)->Sound_170(((T6290C4Unit*)actor_08)->id_04, ((T6290C4Unit*)actor_08)->id_04, 0x1fa, 0x26c, 0, 0);
+            g_6645c4->Notify_40(0x64, ((T6290C4Unit*)actor_08)->owner_0c->id_9c, type_40, actor_08->id_04, 0);
+            ((T6290C4Unit*)actor_08)->owner_0c->Done_17C(type_40, actor_08->id_04, f44);
+            ((T6290C4Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26c, 0, 0);
             return 1;
         }
         break;
@@ -158,8 +158,8 @@ int C_vt6290C4::Cancel_54AF10()
     SetState_4015F0(1);
     ((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Cancel_5910EE(type_40, 1);
     g_6645c4->Notify_40(0x65, ((T6290C4Unit*)actor_08)->owner_0c->id_9c, type_40, 0, 0);
-    ((T6290C4Unit*)actor_08)->owner_0c->Done_178(type_40, ((T6290C4Unit*)actor_08)->id_04, -1, f44);
-    ((T6290C4Unit*)actor_08)->Sound_170(((T6290C4Unit*)actor_08)->id_04, ((T6290C4Unit*)actor_08)->id_04, 0x1f9, 0x26c, 0, 0);
+    ((T6290C4Unit*)actor_08)->owner_0c->Done_178(type_40, actor_08->id_04, -1, f44);
+    ((T6290C4Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
     return 1;
 }
 #endif

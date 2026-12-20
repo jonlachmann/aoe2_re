@@ -270,13 +270,13 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
         if (order_28 == 0x2bc)
             break;
         if (order_28 == 0x2c9 && c == 0xc && b && b->master_08->cls_16 == 0xa
-            && !((T585060Owner*)a->owner_0c)->id_9c)
+            && !a->owner_0c->player_id)
             break;
         if (order_28 == 0x2ce)
             break;
         if (order_28 == 0x2c9 && c == 0xf)
             break;
-        if (!((T585060Owner*)a->owner_0c)->id_9c) {
+        if (!a->owner_0c->player_id) {
             if (order_28 != -1 && a->id_04 != target_34) {
                 V_10(U_585060->id_4, order_28, target_34, -1, f3c, f40, f44, f48, 0, 0, f2c);
                 order_28 = 0x2bc;
@@ -652,8 +652,8 @@ MATCH_FUNC(0x585C50)
 int C_vt62A0C0::Board_585C50(int a)
 {
 #ifndef MATCHED_NATIVE
-    if (((T585C50Owner*)((C_vt61CE24*)unit_04)->owner_0c)->M_48F970()) {
-        if ((f169 == 2 || f169 == 3) && ((T585C50Owner*)((C_vt61CE24*)unit_04)->owner_0c)->id_9c != 0)
+    if (((C_vt61CE24*)unit_04)->owner_0c->Get_48F970()) {
+        if ((f169 == 2 || f169 == 3) && ((C_vt61CE24*)unit_04)->owner_0c->player_id != 0)
             return 0;
         if (a == 0 && task_30 != -1)
             return 0;

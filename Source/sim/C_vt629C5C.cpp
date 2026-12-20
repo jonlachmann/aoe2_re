@@ -2703,7 +2703,7 @@ void C_vt629C5C::Groups_5787C0()
                     continue;
                 }
                 g->f_fc = best;
-                g->f100 = ((T577D20Obj*)t)->type_8->id_10;
+                g->f100 = t->master_08->id_10;
                 SetGroupTile(g, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
                 g->f44 = 1;
             } else if (type == 0x6a) {

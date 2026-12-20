@@ -701,7 +701,7 @@ int C_vt620A64::Update_46B270()
 MATCH_FUNC(0x46BB90)
 int C_vt620A64::M_46BB90()
 {
-    return ((T48F970*)g_6645c4->world_41C->players_4c[player_C8])->Other_48F970();
+    return g_6645c4->world_41C->players_4c[player_C8]->Get_48F970();
 }
 
 #ifndef MATCHED_NATIVE
@@ -1326,7 +1326,7 @@ void C_vt620A64::Refresh_46CE10(char force)
         if (u && u->AI_52BDA0() && !(u->hp_30 < 1.0f)
             && u->owner_0c->player_id == player_C8) {
             ((C_vt61D890*)u->AI_52BDA0())->CollectTargets_417040(-1, targets_3B8, &target_count_480, 0x32);
-            if ((force == 1 || !((S48F970Get*)u->owner_0c)->Get_48F970()) && form_F0) {
+            if ((force == 1 || !u->owner_0c->Get_48F970()) && form_F0) {
                 int s = form_F0->Find_465BB0(ids_D8[i]);
                 if (s != -1) {
                     Vector3 d;
@@ -1543,7 +1543,7 @@ void C_vt620A64::M_46D7B0(float k)
         return;
     }
     char horiz = 1;
-    if (fabs(((Vector3*)&dir_10)->x) < fabs(((Vector3*)&dir_10)->z))
+    if (fabs((&dir_10)->a) < fabs((&dir_10)->c))
         horiz = 0;
     int bestId = -1;
     float best = 3.4028235e38f;

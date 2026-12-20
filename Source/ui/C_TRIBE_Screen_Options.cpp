@@ -375,7 +375,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(C_vt621F6C* parent) : B446EA0_4B0F30("About
     Text_4A4830(this, &back_828, g_662be0, 0xc, 0xc, 0x22c, 0x1aa, 4, 0, 0, 0);
     back_828->SetBackground_4BBAC0(1, 0);
     Label_4A4570(this, &title_800, 0x2419, 0x14, 0x14, 0x21c, 0x32, 4, 0, 0, 0);
-    sprintf(line, GetString_4A2180(0x241a), ((C_cluster_421880*)g_6645c4)->M_4218A0(g_64d4ac));
+    sprintf(line, GetString_4A2180(0x241a), g_6645c4->M_4218A0(g_64d4ac));
     Text_4A4830(this, &version_804, line, 0x14, 0x46, 0x21c, 0x14, 0xb, 0, 0, 0);
     Pic_4A5920(this, &logos_838, "2logos.slp", 0xcf14, 0x15f, 0xc, 0xd9, 0x57, 0, -1, 0, 2, 0);
     GetString_4A2140(0x2424, text, 0x200);

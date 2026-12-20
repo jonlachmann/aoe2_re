@@ -728,7 +728,7 @@ inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
         parent->Sound_4DCB10((int)buf, 0);
     }
 done:
-    ((C_pnl_inp*)chatEdit_884)->SetText_4B3160(g_662be0);
+    chatEdit_884->SetText_4B3160(g_662be0);
     return 1;
 }
 

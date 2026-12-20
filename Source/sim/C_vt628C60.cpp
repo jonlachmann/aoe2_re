@@ -207,7 +207,7 @@ unsigned char C_vt628C60::Update_547470()
         SetTarget2_409B50(0);
     switch (state_0c) {
     case 4:
-        if (!target_10 || ((T547470Unit*)target_10)->master_08->cls_16 != 0x2a)
+        if (!target_10 || target_10->master_08->cls_16 != 0x2a)
         {
             SetState_4015F0(0xd);
             return 0;
@@ -242,7 +242,7 @@ unsigned char C_vt628C60::Update_547470()
         int id = t->master_08->id_10;
         t->Die_70();
         SetTarget_402960(0);
-        g_6645c4->Notify_40(0x8c, ((T547470Unit*)actor_08)->owner_0c->id_9c, ((T547470Unit*)actor_08)->id_04, 0, 0);
+        g_6645c4->Notify_40(0x8c, ((T547470Unit*)actor_08)->owner_0c->id_9c, actor_08->id_04, 0, 0);
         switch (id) {
         case 0x11d: ((T547470Unit*)actor_08)->SetType_5C(((T547470Unit*)actor_08)->owner_0c->types_74[0x11e]); return 1;
         case 0x11f: ((T547470Unit*)actor_08)->SetType_5C(((T547470Unit*)actor_08)->owner_0c->types_74[0x12c]); return 1;
@@ -259,7 +259,7 @@ unsigned char C_vt628C60::Update_547470()
         break;
     }
     case 13:
-        ((T547470Unit*)actor_08)->Sound_170(((T547470Unit*)actor_08)->id_04, ((T547470Unit*)actor_08)->id_04, 0x1f9, 0x267, 0, 0);
+        ((T547470Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_4015F0(2);
         return 3;
     case 1:

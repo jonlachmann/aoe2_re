@@ -378,7 +378,7 @@ MATCH_FUNC(0x43A580)
 int C_vt61E8A0::Remember_43A580(TCmdObj** units, short n, unsigned char* count)
 {
     int i;
-    if (*count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970()) {
+    if (*count > 0 && units[0] && units[0]->owner_0c->Get_48F970()) {
         *count = (unsigned char)n;
         return n * 4;
     }
@@ -789,7 +789,7 @@ void C_vt61E8A0::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, int
         c->a_04 = -1;
     c->kind_00 = 0;
     c->own_01 = (unsigned char)comm_25c0->GetMe_42D470();
-    if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
+    if (count > 0 && units[0] && units[0]->owner_0c->Get_48F970())
         c->own_01 = 0;
     c->count_08 = count;
     c->a_0c = a4;
@@ -2165,7 +2165,7 @@ void C_vt61E8A0::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int 
         c->a_04 = -1;
     c->kind_00 = 3;
     c->own_01 = (unsigned char)comm_25c0->GetMe_42D470();
-    if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
+    if (count > 0 && units[0] && units[0]->owner_0c->Get_48F970())
         c->own_01 = 0;
     c->count_08 = count;
     c->a_0c = a4;
@@ -2295,7 +2295,7 @@ void C_vt61E8A0::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3,
     }
     c[0] = 0x10;
     c[1] = (unsigned char)comm_25c0->GetMe_42D470();
-    if (count > 0 && units[0] && ((S48F970Get*)units[0]->owner_0c)->Get_48F970())
+    if (count > 0 && units[0] && units[0]->owner_0c->Get_48F970())
         c[1] = 0;
     c[2] = count;
     c[3] = a3;

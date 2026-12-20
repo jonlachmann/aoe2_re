@@ -174,7 +174,7 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     if (!s->Text_4A4570(s, &s->text_800[6], 0x267f, 0x1d8, 0x6f, 0x46, 0x14, 0xb, 1, 1, 0))
         return;
     ((TSprintf449290s)sub_5FCE14)(buf, s->GetString_4A2180(0x2680),
-                                  (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46] * 100.0f));
+                                  (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[46] * 100.0f));
     if (!s->Text_4A4830(s, &s->text_800[7], buf, 0x214, 0x88, 0xb4, 0x1e, 0xb, 0, 1, 0))
         return;
     if (!s->Text_4A4570(s, &s->text_800[8], 0x2681, 0x184, 0x182, 0x12c, 0x1e, 0xb, 0, 1, 0))
@@ -213,16 +213,16 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
         c11:
             color = 0xb;
         cd:
-            if (!s->Text_4A4830(s, &s->name_82c[i - 1], ((T449290Player*)w->players_4c[i])->name_98,
+            if (!s->Text_4A4830(s, &s->name_82c[i - 1], w->players_4c[i]->str_98,
                                 0x25, y, 0x82, 0x1e, color, 0, 1, 0))
                 return;
-            g_6645c4->GetMessageText_028(0x69, ((T449290Player*)w->players_4c[i])->civ_155, 0, (int)buf, 100);
+            g_6645c4->GetMessageText_028(0x69, w->players_4c[i]->b155, 0, (int)buf, 100);
             if (!s->Text_4A4830(s, &s->civ_86c[i - 1], buf, 0xa9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
             if (!s->Text_4A4570(s, &s->stance_88c[i - 1], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
             if (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c != i) {
-                st = ((T449290Player*)g_6645c4->world_41C->players_4c[i])->M_4AD440(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c);
+                st = g_6645c4->world_41C->players_4c[i]->Stance_4AD440(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->id_9c);
                 if (i != w->curr_player_94 && st) {
                     if (st == 1)
                         s->stance_88c[i - 1]->SetTextId_F8(0x267e);
@@ -315,16 +315,16 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     b->hotkeyAlt_2b4 = 0;
     if (!s->Button_4A3D40(s, &s->btn_9a0, 0xfa9, 0, 0x2b4, 0x17f, 0x1e, 0x1e, 0, 0, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[1] - s->time_9b0));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - s->time_9b0));
     if (!s->Text_4A4830(s, &s->text_9c4, buf, 0x218, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[0] - s->time_9ac));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - s->time_9ac));
     if (!s->Text_4A4830(s, &s->text_9bc, buf, 0x249, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[3] - s->time_9b4));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - s->time_9b4));
     if (!s->Text_4A4830(s, &s->text_9c0, buf, 0x27a, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
-    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[2] - s->time_9b8));
+    ((TSprintf449290)sub_5FCE14)(buf, "%ld", (long)(g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - s->time_9b8));
     if (!s->Text_4A4830(s, &s->text_9c8, buf, 0x2ab, s->selected_a4c * 0x1e + 0x88, 0x31, 0x1e, 0xb, 0, 1, 0))
         return;
     if (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->obj_78->M_49A920(0x54, -1.0f, -1.0f, 1, 2, 0)) {
@@ -505,16 +505,16 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
                                           (unsigned char)st);
                         if (arr_9cc[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],
-                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
+                                (g_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
                         if (arr_a2c[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 1, arr_a2c[i - 1],
-                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
+                                (g_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
                         if (arr_9ec[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 0, arr_9ec[i - 1],
-                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
+                                (g_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
                         if (arr_a0c[i - 1] > 0.0f)
                             ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 2, arr_a0c[i - 1],
-                                (((T449290Player*)g_6645c4->CurrentPlayer_41F840())->attrs_a8[46]));
+                                (g_6645c4->CurrentPlayer_41F840()->attrs_a8[46]));
                     }
                 }
                 k += 3;

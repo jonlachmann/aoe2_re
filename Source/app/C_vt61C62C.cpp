@@ -112,7 +112,7 @@ char C_vt61C62C::Update_402AF0()
         C_vt6213C0* map = ((T402AF0Unit*)actor_08)->owner_0c->world_8c->map_34;
         targetX_20 = (float)(rand_5FCA45() * map->width / 32767);
         targetY_24 = (float)(rand_5FCA45() * map->height / 32767);
-        targetZ_28 = ((T402AF0Unit*)actor_08)->z_40;
+        targetZ_28 = actor_08->world_z_40;
         if (targetX_20 <= 0.0f)
             targetX_20 = 1.0f;
         if (targetX_20 > (float)(map->width - 1))

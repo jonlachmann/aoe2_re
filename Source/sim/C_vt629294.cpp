@@ -312,7 +312,7 @@ unsigned char C_vt629294::Update_54C3D0()
     if (target_10 && targetId_18 == -1)
         target_10 = 0;
     if (targetId_18 != -1) {
-        if (!((T54C3D0Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18)
+        if (!actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)
             || (target_10 && ((T54C3D0Unit*)target_10)->state_48 >= 3))
             SetTarget_402960(0);
     }
@@ -335,7 +335,7 @@ unsigned char C_vt629294::Update_54C3D0()
                     SetState_4015F0(6);
                     return 0;
                 }
-            } else if (r == 3 || ((T54C3D0Unit*)actor_08)->Dist_52B510(targetX_20, targetY_24, 0) <= range_48) {
+            } else if (r == 3 || actor_08->Dist_52B510(targetX_20, targetY_24, 0) <= range_48) {
                 SetState_4015F0(6);
                 return 0;
             }
@@ -350,7 +350,7 @@ unsigned char C_vt629294::Update_54C3D0()
         if (g_6645c4->field_9DC)
             d = 1000.0f;
         else
-            d = ((T54C3D0Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;
+            d = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;
         timer_2C += d;
         if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
             break;
@@ -363,7 +363,7 @@ unsigned char C_vt629294::Update_54C3D0()
                     u->x_38 + m->f1d8[i], m->f1e8[i] + u->y_3c, u->z_40);
                 if (((T54C3D0Unit*)actor_08)->subs_1c8[i]) {
                     ((T54C3D0Unit*)actor_08)->subs_1c8[i]->parent_1c4 = ((T54C3D0Unit*)actor_08);
-                    ((T54C3D0Unit*)actor_08)->subs_1c8[i]->f30 = ((T54C3D0Unit*)actor_08)->f30;
+                    ((T54C3D0Unit*)actor_08)->subs_1c8[i]->f30 = actor_08->hp_30;
                 }
             }
         }
@@ -371,8 +371,8 @@ unsigned char C_vt629294::Update_54C3D0()
         SetState_4015F0(1);
         if (target_10) {
             T54C3D0Snd* snd = ((T54C3D0Unit*)actor_08)->Get_52BDA0();
-            snd->Play_10(((T54C3D0Unit*)actor_08)->owner_0c->player_id, 0x2bc, ((T54C3D0Unit*)target_10)->id_04, ((T54C3D0Unit*)target_10)->owner_0c->player_id,
-                         ((T54C3D0Unit*)target_10)->x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)actor_08)->Vol_128(), 0, 0, 0x32);
+            snd->Play_10(actor_08->owner_0c->player_id, 0x2bc, target_10->id_04, target_10->owner_0c->player_id,
+                         target_10->world_x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)actor_08)->Vol_128(), 0, 0, 0x32);
         }
         return 1;
     }

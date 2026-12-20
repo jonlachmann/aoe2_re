@@ -1489,7 +1489,7 @@ TB5Obj* C_vt62B5A0::Create_59CD30(float x, float y, float z, short id, unsigned 
             o->SetHp_C0(hp);
         else
             o->b_35 = (unsigned char)hp;
-        if (((T59CD30Proto*)((TB5Proto**)masters_74)[id])->type_04 == 0x50 && state == 2)
+        if (((TB5Proto**)masters_74)[id]->type_04 == 0x50 && state == 2)
             o->M_52F5D0(10000.0f);
     }
     return o;
@@ -1867,7 +1867,7 @@ void C_vt62B5A0::LoadObjs_59DB40(int fd)
     ((T59DB40List*)list_7c)->Load_49A1A0(fd, world_8c);
     B5_MARK(fd);
     ((T59DB40List*)list_80)->Load_49A1A0(fd, world_8c);
-    for (int k = 0; k < ((TB5ObjList*)list_78)->count_08; k++) {
+    for (int k = 0; k < list_78->count; k++) {
         TB5Obj* o = ((TB5ObjList*)list_78)->items_04[k];
         if (o->proto_08->type_04 == 0x50 && o->proto_08->field_1fa >= 0)
             set_1c00->Add_499D90(o);
@@ -1977,7 +1977,7 @@ void C_vt62B5A0::SetState_59E1F0(char st)
                 attrs[r] = 0;
             }
             TB5Obj** objs = ((TB5ObjList*)list_78)->items_04;
-            for (int i = 0; i < ((TB5ObjList*)list_78)->count_08; i++) {
+            for (int i = 0; i < list_78->count; i++) {
                 if (objs[i]->proto_08->b_97 >= 2)
                     objs[i]->Give_4C(heir);
             }
@@ -2057,7 +2057,7 @@ MATCH_FUNC(0x59E570)
 TB5Obj* C_vt62B5A0::NextOfType_59E570(short type, TB5Obj* after)
 {
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
-    int n = ((TB5ObjList*)list_78)->count_08;
+    int n = list_78->count;
     int i;
     if (after) {
         int found = 0;
@@ -2205,7 +2205,7 @@ void C_vt62B5A0::List_59E910(T59E740Item** out, short* count, short kind)
     if (kind == 0x76 && attrs[0x30] == g_61c584 && !P59E910(0x26d)->b_5b &&
         obj_count > 0x26d && P59E910(0x26d) && !P59E910(0x26d)->b_5a) {
         flag = 1;
-        for (int k = 0; k < ((TB5ObjList*)list_78)->count_08; k++) {
+        for (int k = 0; k < list_78->count; k++) {
             short id = ((TB5ObjList*)list_78)->items_04[k]->proto_08->id_10;
             if (id == 0x26d || id == 0x6d)
                 flag = 0;
@@ -2814,7 +2814,7 @@ public:
 MATCH_FUNC(0x59FD70)
 void C_vt62B5A0::Start_59FD70()
 {
-    if (((TB5ObjList*)list_78)->count_08 == 0) {
+    if (list_78->count == 0) {
         int idx = 0x6d;
         if (!Get_48F970() && attrs[0x148 / 4] > 0.0f)
             idx = 0x1bc;
@@ -3464,7 +3464,7 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", (char*)g_6645c4->field_24 + 0x156c, "RandomGame");
             ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, "RandomGame");
         }
-        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", ((T5A13A0Game*)g_6645c4)->Get9BE_4219E0());
+        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", g_6645c4->Get9BE_4219E0());
         ((C_vt6299CC*)view_1068)->Refresh_56BCD0();
         int i;
         for (i = 1; i < world_8c->player_count_48; i++) {
@@ -4298,7 +4298,7 @@ garrison:
 MATCH_FUNC(0x5A3400)
 void C_vt62B5A0::M_5A3400(int a1, int a2, int a3, int a4)
 {
-    int n = ((TB5ObjList*)list_78)->count_08;
+    int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
     int i;
     for (i = 0; i < n; i++)
@@ -4313,7 +4313,7 @@ void C_vt62B5A0::M_5A3400(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x5A3480)
 void C_vt62B5A0::M_5A3480(int a1, int a2, int a3, int a4)
 {
-    int n = ((TB5ObjList*)list_78)->count_08;
+    int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
     int i;
     for (i = 0; i < n; i++)
@@ -4328,7 +4328,7 @@ void C_vt62B5A0::M_5A3480(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x5A3500)
 void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
 {
-    int n = ((TB5ObjList*)list_78)->count_08;
+    int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
     int i;
     for (i = 0; i < n; i++)
@@ -4344,7 +4344,7 @@ void C_vt62B5A0::M_5A3500(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x5A3580)
 void C_vt62B5A0::M_5A3580(int a1, int a2)
 {
-    int n = ((TB5ObjList*)list_78)->count_08;
+    int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
     int i;
     for (i = 0; i < n; i++)

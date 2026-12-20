@@ -71,15 +71,15 @@ S498DC0* S498DC0::Init_498700(char mode, int a2, int a3, int a4, int a5)
     case 1:
         break;
     case 2:
-        sub_5FCE14(pad_00, (char*)ADDR(0x653314), ((T498700App*)g_6645c4)->field_210,
+        sub_5FCE14(pad_00, (char*)ADDR(0x653314), g_6645c4->installDir_210,
                    ((T498700App*)g_6645c4)->field_24 + 0xf4e);
         break;
     case 3:
-        sub_5FCE14(pad_00, (char*)ADDR(0x64d854), ((T498700App*)g_6645c4)->field_210,
+        sub_5FCE14(pad_00, (char*)ADDR(0x64d854), g_6645c4->installDir_210,
                    ((T498700App*)g_6645c4)->field_24 + 0x1362);
         break;
     case 4:
-        sub_5FCE14(pad_00, (char*)ADDR(0x64d854), ((T498700App*)g_6645c4)->field_210,
+        sub_5FCE14(pad_00, (char*)ADDR(0x64d854), g_6645c4->installDir_210,
                    ((T498700App*)g_6645c4)->field_24 + 0x1362);
         break;
     default:

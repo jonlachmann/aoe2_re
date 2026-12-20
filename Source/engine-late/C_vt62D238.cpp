@@ -848,7 +848,7 @@ void C_vt62D238::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5
                                 C_cluster_51FB60** sounds, char* a9)
 {
     map_34 = (C_vt6213C0*)new TWorldMapNew(a1, a3, a4, a5, a6, a7, sounds);
-    ((TWorldMapNew*)map_34)->LoadTerrainObjects_480AD0(a9);
+    map_34->LoadTerrainObjects_480AD0(a9);
 }
 
 // 0x5E3C00 — slot +0x00: init from a text file: seventeen names and three
@@ -2104,10 +2104,10 @@ char C_vt62D238::Update_5E5CF0()
         int seed = rand_5FCA45();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                ((C_global_66DB7C*)players_4c[i]->list_80)->SweepDead_49A6A0();
+                players_4c[i]->list_80->SweepDead_49A6A0();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
-                ((C_cluster_45DAB0*)players_4c[i]->field_90)->Update_45DB50();
+                players_4c[i]->field_90->Update_45DB50();
         srand_5FCA3B(seed);
         player_time_d4[turn_player_d0] = 0;
         turn_player_d0++;
@@ -2826,7 +2826,7 @@ char C_vt62D238::Load_5E7A00(int a1)
             Load_0ac(fd, a1, ver);
         else
             goto fail;
-        ((T5E7A00Game*)g_6645c4)->GetProfileIndices_41CED0(&field_c4, &field_c8, &field_cc);
+        g_6645c4->GetProfileIndices_41CED0(&field_c4, &field_c8, &field_cc);
         return 1;
     fail:
         sub_4BE860(fd);

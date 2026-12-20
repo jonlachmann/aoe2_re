@@ -4726,34 +4726,34 @@ void C_scr_sed::Setup_50E2C0()
     int i;
     if (!MakeButton_506290(this, field_918, 0x271a, 1))
         return;
-    ((S4A2100*)field_918[0])->SetE8_4A21B0(0x7724, -1);
+    field_918[0]->SetHelp_4A21B0(0x7724, -1);
     if (!MakeButton_506290(this, &field_918[1], 0x271b, 1))
         return;
-    ((S4A2100*)field_918[1])->SetE8_4A21B0(0x7725, -1);
+    field_918[1]->SetHelp_4A21B0(0x7725, -1);
     if (!MakeButton_506290(this, &field_918[2], 0x271c, 1))
         return;
-    ((S4A2100*)field_918[2])->SetE8_4A21B0(0x7726, -1);
+    field_918[2]->SetHelp_4A21B0(0x7726, -1);
     if (!MakeButton_506290(this, &field_918[3], 0x271d, 1))
         return;
-    ((S4A2100*)field_918[3])->SetE8_4A21B0(0x7727, -1);
+    field_918[3]->SetHelp_4A21B0(0x7727, -1);
     if (!MakeButton_506290(this, &field_918[4], 0x2722, 1))
         return;
-    ((S4A2100*)field_918[4])->SetE8_4A21B0(0x772c, -1);
+    field_918[4]->SetHelp_4A21B0(0x772c, -1);
     if (!MakeButton_506290(this, &field_918[5], 0x2723, 1))
         return;
-    ((S4A2100*)field_918[5])->SetE8_4A21B0(0x772d, -1);
+    field_918[5]->SetHelp_4A21B0(0x772d, -1);
     if (!MakeButton_506290(this, &field_918[6], 0x2721, 1))
         return;
-    ((S4A2100*)field_918[6])->SetE8_4A21B0(0x772b, -1);
+    field_918[6]->SetHelp_4A21B0(0x772b, -1);
     if (!MakeButton_506290(this, &field_918[7], 0x271f, 1))
         return;
-    ((S4A2100*)field_918[7])->SetE8_4A21B0(0x7729, -1);
+    field_918[7]->SetHelp_4A21B0(0x7729, -1);
     if (!MakeButton_506290(this, &field_918[8], 0x2720, 1))
         return;
-    ((S4A2100*)field_918[8])->SetE8_4A21B0(0x772a, -1);
+    field_918[8]->SetHelp_4A21B0(0x772a, -1);
     if (!MakeButton_506290(this, &field_918[9], 0x2725, 1))
         return;
-    ((S4A2100*)field_918[9])->SetE8_4A21B0(0x772e, -1);
+    field_918[9]->SetHelp_4A21B0(0x772e, -1);
     for (i = 0; i < 10; i++)
     {
         ((S4AF400*)field_918[i])->SetRadioGroup_4AF400((int*)field_918, 10);
@@ -4761,7 +4761,7 @@ void C_scr_sed::Setup_50E2C0()
     }
     if (!MakeButton_506290(this, &field_940, 0x2724, 0))
         return;
-    ((S4A2100*)field_940)->SetE8_4A21B0(0x77b0, -1);
+    field_940->SetHelp_4A21B0(0x77b0, -1);
     field_940->SetActive_14(1);
     if (!MakeButton_506290(this, &field_944, 0xfa9, 0))
         return;
@@ -4770,13 +4770,13 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_948))
         return;
-    ((S4A2100*)field_948[0])->SetE8_4A21B0(0x7733, -1);
+    field_948[0]->SetHelp_4A21B0(0x7733, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_948[1]))
         return;
-    ((S4A2100*)field_948[1])->SetE8_4A21B0(0x7734, -1);
+    field_948[1]->SetHelp_4A21B0(0x7734, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_948[2]))
         return;
-    ((S4A2100*)field_948[2])->SetE8_4A21B0(0x7735, -1);
+    field_948[2]->SetHelp_4A21B0(0x7735, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_954, 0x299c))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_958, 0x299d))
@@ -4787,7 +4787,7 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_968))
         return;
-    ((S4A2100*)field_968)->SetE8_4A21B0(0x773a, -1);
+    field_968->SetHelp_4A21B0(0x773a, -1);
     if (!((S4A4570*)this)->M_4A4570(field_908, &field_990, 0x29a5, 0, 0,
                   GetWidth_5C07A0(),
                   GetHeight_5C05A0() - 200, 1, 1, 1, 0))
@@ -4797,50 +4797,50 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_970))
         return;
-    ((S4A2100*)field_970)->SetE8_4A21B0(0x7736, -1);
+    field_970->SetHelp_4A21B0(0x7736, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_974, 0x29a1))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_978))
         return;
-    ((S4A2100*)field_978)->SetE8_4A21B0(0x7737, -1);
+    field_978->SetHelp_4A21B0(0x7737, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_97c, 0x29a2))
         return;
     if (!M_506450(ctl_parent_914, &field_980, "0", 5, 3, 0, 0))
         return;
-    ((S4A2100*)field_980)->SetE8_4A21B0(0x7738, -1);
+    field_980->SetHelp_4A21B0(0x7738, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_984, 0x29a3))
         return;
     if (!MakeText_506400(ctl_parent_914, &field_988, "0"))
         return;
     if (!MakeButton_506290(ctl_parent_914, &field_98c, 0x29a4, 0))
         return;
-    ((S4A2100*)field_98c)->SetE8_4A21B0(0x7739, -1);
+    field_98c->SetHelp_4A21B0(0x7739, -1);
     for (i = 0; i < 3; i++)
         ((S4AF400*)field_948[i])->SetRadioGroup_4AF400((int*)field_948, 3);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a1c, 0x29a7))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a20))
         return;
-    ((S4A2100*)field_a20)->SetE8_4A21B0(0x773b, -1);
+    field_a20->SetHelp_4A21B0(0x773b, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_994, 0x29af))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_9ec, 0x29bc))
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_998))
         return;
-    ((S4A2100*)field_998[0])->SetE8_4A21B0(0x773d, -1);
+    field_998[0]->SetHelp_4A21B0(0x773d, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[1]))
         return;
-    ((S4A2100*)field_998[1])->SetE8_4A21B0(0x773e, -1);
+    field_998[1]->SetHelp_4A21B0(0x773e, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[2]))
         return;
-    ((S4A2100*)field_998[2])->SetE8_4A21B0(0x773f, -1);
+    field_998[2]->SetHelp_4A21B0(0x773f, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[3]))
         return;
-    ((S4A2100*)field_998[3])->SetE8_4A21B0(0x7740, -1);
+    field_998[3]->SetHelp_4A21B0(0x7740, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_998[4]))
         return;
-    ((S4A2100*)field_998[4])->SetE8_4A21B0(0x7741, -1);
+    field_998[4]->SetHelp_4A21B0(0x7741, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_9ac, 0x29b0))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_9b0, 0x29b1))
@@ -4855,19 +4855,19 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_9c4))
         return;
-    ((S4A2100*)field_9c4[0])->SetE8_4A21B0(0x7742, -1);
+    field_9c4[0]->SetHelp_4A21B0(0x7742, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[1]))
         return;
-    ((S4A2100*)field_9c4[1])->SetE8_4A21B0(0x7743, -1);
+    field_9c4[1]->SetHelp_4A21B0(0x7743, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[2]))
         return;
-    ((S4A2100*)field_9c4[2])->SetE8_4A21B0(0x7744, -1);
+    field_9c4[2]->SetHelp_4A21B0(0x7744, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[3]))
         return;
-    ((S4A2100*)field_9c4[3])->SetE8_4A21B0(0x7747, -1);
+    field_9c4[3]->SetHelp_4A21B0(0x7747, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_9c4[4]))
         return;
-    ((S4A2100*)field_9c4[4])->SetE8_4A21B0(0x7748, -1);
+    field_9c4[4]->SetHelp_4A21B0(0x7748, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_9d8, 0x271a))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_9dc, 0x2987))
@@ -4880,56 +4880,56 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeList_507100(ctl_parent_914, &list_9f0, &list_scroll_9f4))
         return;
-    ((S4A2100*)list_9f0)->SetE8_4A21B0(0x7745, -1);
+    list_9f0->SetHelp_4A21B0(0x7745, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_9f8, 0x29bb, 0))
         return;
-    ((S4A2100*)field_9f8)->SetE8_4A21B0(0x77dd, -1);
+    field_9f8->SetHelp_4A21B0(0x77dd, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_9fc, 0x29c4, 0))
         return;
-    ((S4A2100*)field_9fc)->SetE8_4A21B0(0x77df, -1);
+    field_9fc->SetHelp_4A21B0(0x77df, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_a00, 0x29c5, 0))
         return;
-    ((S4A2100*)field_a00)->SetE8_4A21B0(0x77de, -1);
+    field_a00->SetHelp_4A21B0(0x77de, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_a04, 0x29c6, 0))
         return;
-    ((S4A2100*)field_a04)->SetE8_4A21B0(0x77e0, -1);
+    field_a04->SetHelp_4A21B0(0x77e0, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_a08, 0x29c7, 0))
         return;
-    ((S4A2100*)field_a08)->SetE8_4A21B0(0x77e1, -1);
+    field_a08->SetHelp_4A21B0(0x77e1, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a0c, 0x29c8))
         return;
     if (!MakeButton_506290(ctl_parent_914, &field_a10, 0x29cc, 0))
         return;
-    ((S4A2100*)field_a10)->SetE8_4A21B0(0x77e2, -1);
+    field_a10->SetHelp_4A21B0(0x77e2, -1);
     ((S48SetBulk*)field_a10)->SetHotRectActive_48A850(3);
     field_a10->SetMultiState_4AF490(2);
-    ((S4AF720*)field_a10)->SetTextId_4AF720_4AF720(0, 0x29cc);
-    ((S4AF720*)field_a10)->SetTextId_4AF720_4AF720(1, 0x29ca);
+    field_a10->SetTextId_4AF720(0, 0x29cc);
+    field_a10->SetTextId_4AF720(1, 0x29ca);
     field_a10->SetState_F4(0);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a18, 0x29cb))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a14))
         return;
-    ((S4A2100*)field_a14)->SetE8_4A21B0(0x77e3, -1);
+    field_a14->SetHelp_4A21B0(0x77e3, -1);
     for (i = 0; i < 5; i++)
         ((S4AF400*)field_998[i])->SetRadioGroup_4AF400((int*)field_998, 5);
     for (i = 0; i < 5; i++)
         ((S4AF400*)field_9c4[i])->SetRadioGroup_4AF400((int*)field_9c4, 5);
     if (!MakeToggleButton_513A00(ctl_parent_914, field_aa8))
         return;
-    ((S4A2100*)field_aa8[0])->SetE8_4A21B0(0x775c, -1);
+    field_aa8[0]->SetHelp_4A21B0(0x775c, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[1]))
         return;
-    ((S4A2100*)field_aa8[1])->SetE8_4A21B0(0x775b, -1);
+    field_aa8[1]->SetHelp_4A21B0(0x775b, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[2]))
         return;
-    ((S4A2100*)field_aa8[2])->SetE8_4A21B0(0x775d, -1);
+    field_aa8[2]->SetHelp_4A21B0(0x775d, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[3]))
         return;
-    ((S4A2100*)field_aa8[3])->SetE8_4A21B0(0x775e, -1);
+    field_aa8[3]->SetHelp_4A21B0(0x775e, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_aa8[4]))
         return;
-    ((S4A2100*)field_aa8[4])->SetE8_4A21B0(0x775a, -1);
+    field_aa8[4]->SetHelp_4A21B0(0x775a, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_abc, 0x2777))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_ac0, 0x2778))
@@ -4945,11 +4945,11 @@ void C_scr_sed::Setup_50E2C0()
     field_aa8[0]->SelectRadio_4AF870();
     if (!MakeList_507100(this, &field_ad0, &field_ad4))
         return;
-    ((S4A2100*)field_ad0)->SetE8_4A21B0(0x775f, -1);
+    field_ad0->SetHelp_4A21B0(0x775f, -1);
     ((S4A1E50*)field_ad0)->M_4A1E50(1, 0);
     if (!MakeList_507100(ctl_parent_914, &field_ae0, &field_aec))
         return;
-    ((S4A2100*)field_ae0)->SetE8_4A21B0(0x775f, -1);
+    field_ae0->SetHelp_4A21B0(0x775f, -1);
     ((S4A1E50*)field_ae0)->M_4A1E50(2, 0);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_adc, 0x277d))
         return;
@@ -4964,30 +4964,30 @@ void C_scr_sed::Setup_50E2C0()
     }
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_aa4))
         return;
-    ((S4A2100*)field_aa4)->SetE8_4A21B0(0x7760, -1);
+    field_aa4->SetHelp_4A21B0(0x7760, -1);
     color = (int*)g_6645c4->Font_41F6A0(10);
     if (!MakeToggleButton_513A00(this, field_b14))
         return;
-    ((S4A2100*)field_b14[0])->SetE8_4A21B0(0x7761, -1);
-    ((S4AF720*)field_b14[0])->SetTextId_4AF720_4AF720(0, 0x277f);
+    field_b14[0]->SetHelp_4A21B0(0x7761, -1);
+    field_b14[0]->SetTextId_4AF720(0, 0x277f);
     field_b14[0]->SetInt_5AED50(3);
     field_b14[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(this, &field_b14[1]))
         return;
-    ((S4A2100*)field_b14[1])->SetE8_4A21B0(0x7762, -1);
-    ((S4AF720*)field_b14[1])->SetTextId_4AF720_4AF720(0, 0x2780);
+    field_b14[1]->SetHelp_4A21B0(0x7762, -1);
+    field_b14[1]->SetTextId_4AF720(0, 0x2780);
     field_b14[1]->SetInt_5AED50(3);
     field_b14[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(this, &field_b14[2]))
         return;
-    ((S4A2100*)field_b14[2])->SetE8_4A21B0(0x7763, -1);
-    ((S4AF720*)field_b14[2])->SetTextId_4AF720_4AF720(0, 0x2782);
+    field_b14[2]->SetHelp_4A21B0(0x7763, -1);
+    field_b14[2]->SetTextId_4AF720(0, 0x2782);
     field_b14[2]->SetInt_5AED50(3);
     field_b14[2]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(this, &field_b14[3]))
         return;
-    ((S4A2100*)field_b14[3])->SetE8_4A21B0(0x7764, -1);
-    ((S4AF720*)field_b14[3])->SetTextId_4AF720_4AF720(0, 0x2781);
+    field_b14[3]->SetHelp_4A21B0(0x7764, -1);
+    field_b14[3]->SetTextId_4AF720(0, 0x2781);
     field_b14[3]->SetInt_5AED50(3);
     field_b14[3]->SetFont_4AF7D0(color[0], color[1], color[2]);
     ((S4AF400*)field_b14[0])->SetRadioGroup_4AF400((int*)field_b14, 4);
@@ -5031,15 +5031,15 @@ void C_scr_sed::Setup_50E2C0()
     ((S4A1E50*)field_a80)->M_4A1E50(1, 0);
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a30))
         return;
-    ((S4A2100*)field_a30)->SetE8_4A21B0(0x7756, -1);
+    field_a30->SetHelp_4A21B0(0x7756, -1);
     M_513700(0);
     ((S4A1E50*)field_a30)->M_4A1E50(1, 0);
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a28))
         return;
-    ((S4A2100*)field_a28)->SetE8_4A21B0(0x774a, -1);
+    field_a28->SetHelp_4A21B0(0x774a, -1);
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a2c))
         return;
-    ((S4A2100*)field_a2c)->SetE8_4A21B0(0x774b, -1);
+    field_a2c->SetHelp_4A21B0(0x774b, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, field_a38, 0x280b))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a38[1], 0x280c))
@@ -5053,20 +5053,20 @@ void C_scr_sed::Setup_50E2C0()
         if (!M_506450(ctl_parent_914, &field_a54[i], "0", 5, 3, 0, 0))
             return;
     }
-    ((S4A2100*)field_a54[0])->SetE8_4A21B0(0x774c, 1);
-    ((S4A2100*)field_a54[1])->SetE8_4A21B0(0x774d, 1);
-    ((S4A2100*)field_a54[2])->SetE8_4A21B0(0x774f, 1);
-    ((S4A2100*)field_a54[3])->SetE8_4A21B0(0x774e, 1);
+    field_a54[0]->SetHelp_4A21B0(0x774c, 1);
+    field_a54[1]->SetHelp_4A21B0(0x774d, 1);
+    field_a54[2]->SetHelp_4A21B0(0x774f, 1);
+    field_a54[3]->SetHelp_4A21B0(0x774e, 1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a70, 0x280a))
         return;
     if (!M_506450(ctl_parent_914, &field_a74, "", 0x1c, 0, 1, 1))
         return;
-    ((S4A2100*)field_a74)->SetE8_4A21B0(0x7750, 1);
+    field_a74->SetHelp_4A21B0(0x7750, 1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a94, 0x2a3a))
         return;
     if (!M_506450(ctl_parent_914, &field_a98, "", 0xa, 3, 0, 0))
         return;
-    ((S4A2100*)field_a98)->SetE8_4A21B0(0x77e6, -1);
+    field_a98->SetHelp_4A21B0(0x77e6, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, field_a78, 0x2810))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a78[1], 0x2811))
@@ -5076,14 +5076,14 @@ void C_scr_sed::Setup_50E2C0()
         if (!MakeDropDown_5064B0(ctl_parent_914, &field_a84[i]))
             return;
     }
-    ((S4A2100*)field_a84[0])->SetE8_4A21B0(0x7751, -1);
-    ((S4A2100*)field_a84[1])->SetE8_4A21B0(0x7752, -1);
+    field_a84[0]->SetHelp_4A21B0(0x7751, -1);
+    field_a84[1]->SetHelp_4A21B0(0x7752, -1);
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a8c))
         return;
-    ((S4A2100*)field_a8c)->SetE8_4A21B0(0x7755, -1);
+    field_a8c->SetHelp_4A21B0(0x7755, -1);
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_a9c))
         return;
-    ((S4A2100*)field_a9c)->SetE8_4A21B0(0x77e5, -1);
+    field_a9c->SetHelp_4A21B0(0x77e5, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_a90, 0x2812))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_aa0, 0x2818))
@@ -5097,19 +5097,19 @@ void C_scr_sed::Setup_50E2C0()
     slot54_4A1FF0(tab, 6);
     if (!MakeCheckButton_513970(ctl_parent_914, &field_b48))
         return;
-    ((S4A2100*)field_b48)->SetE8_4A21B0(0x7768, -1);
+    field_b48->SetHelp_4A21B0(0x7768, -1);
     if (!MakeCheckButton_513970(ctl_parent_914, &field_b4c))
         return;
-    ((S4A2100*)field_b4c)->SetE8_4A21B0(0x776a, -1);
+    field_b4c->SetHelp_4A21B0(0x776a, -1);
     if (!MakeCheckButton_513970(ctl_parent_914, &field_b50))
         return;
-    ((S4A2100*)field_b50)->SetE8_4A21B0(0x776c, -1);
+    field_b50->SetHelp_4A21B0(0x776c, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, field_b54))
         return;
-    ((S4A2100*)field_b54[0])->SetE8_4A21B0(0x7765, -1);
+    field_b54[0]->SetHelp_4A21B0(0x7765, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_b54[1]))
         return;
-    ((S4A2100*)field_b54[1])->SetE8_4A21B0(0x7767, -1);
+    field_b54[1]->SetHelp_4A21B0(0x7767, -1);
     for (i = 0; i < 2; i++)
         ((S4AF400*)field_b54[i])->SetRadioGroup_4AF400((int*)field_b54, 2);
     field_b54[0]->SelectRadio_4AF870();
@@ -5133,10 +5133,10 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!M_506450(ctl_parent_914, &field_b80, " ", 3, 3, 0, 0))
         return;
-    ((S4A2100*)field_b80)->SetE8_4A21B0(0x776f, -1);
+    field_b80->SetHelp_4A21B0(0x776f, -1);
     if (!M_506450(ctl_parent_914, &field_b84, " ", 2, 3, 0, 0))
         return;
-    ((S4A2100*)field_b84)->SetE8_4A21B0(0x776e, -1);
+    field_b84->SetHelp_4A21B0(0x776e, -1);
     tab[0] = field_b80;
     tab[1] = field_b84;
     slot54_4A1FF0(tab, 2);
@@ -5152,19 +5152,19 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_b9c))
         return;
-    ((S4A2100*)field_b9c[0])->SetE8_4A21B0(0x77ba, -1);
+    field_b9c[0]->SetHelp_4A21B0(0x77ba, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[1]))
         return;
-    ((S4A2100*)field_b9c[1])->SetE8_4A21B0(0x77bb, -1);
+    field_b9c[1]->SetHelp_4A21B0(0x77bb, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[2]))
         return;
-    ((S4A2100*)field_b9c[2])->SetE8_4A21B0(0x77bc, -1);
+    field_b9c[2]->SetHelp_4A21B0(0x77bc, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[3]))
         return;
-    ((S4A2100*)field_b9c[3])->SetE8_4A21B0(0x77bd, -1);
+    field_b9c[3]->SetHelp_4A21B0(0x77bd, -1);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_b9c[4]))
         return;
-    ((S4A2100*)field_b9c[4])->SetE8_4A21B0(0x77be, -1);
+    field_b9c[4]->SetHelp_4A21B0(0x77be, -1);
     for (i = 0; i < 5; i++)
         ((S4AF400*)field_b9c[i])->SetRadioGroup_4AF400((int*)field_b9c, 5);
     field_b9c[1]->SelectRadio_4AF870();
@@ -5172,7 +5172,7 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_bb4))
         return;
-    ((S4A2100*)field_bb4)->SetE8_4A21B0(0x77bf, -1);
+    field_bb4->SetHelp_4A21B0(0x77bf, -1);
     field_bb4->Clear_4B2AD0();
     field_bb4->AddText_4B2910("14000", 0x36b0);
     field_bb4->AddText_4B2910("13000", 0x32c8);
@@ -5189,7 +5189,7 @@ void C_scr_sed::Setup_50E2C0()
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_bbc))
         return;
-    ((S4A2100*)field_bbc)->SetE8_4A21B0(0x77c0, -1);
+    field_bbc->SetHelp_4A21B0(0x77c0, -1);
     field_bbc->Clear_4B2AD0();
     field_bbc->AddString_4B2940(0x2634, 0x3a98);
     field_bbc->AddString_4B2940(0x2635, 0x32c8);
@@ -5204,19 +5204,19 @@ void C_scr_sed::Setup_50E2C0()
             return;
     }
     field_bf4 = 0;
-    ((S4A2100*)field_bc4[0])->SetE8_4A21B0(0x7780, -1);
-    ((S4A2100*)field_bc4[1])->SetE8_4A21B0(0x7781, -1);
-    ((S4A2100*)field_bc4[2])->SetE8_4A21B0(0x7782, -1);
-    ((S4A2100*)field_bc4[3])->SetE8_4A21B0(0x7783, -1);
-    ((S4A2100*)field_bc4[4])->SetE8_4A21B0(0x7784, -1);
+    field_bc4[0]->SetHelp_4A21B0(0x7780, -1);
+    field_bc4[1]->SetHelp_4A21B0(0x7781, -1);
+    field_bc4[2]->SetHelp_4A21B0(0x7782, -1);
+    field_bc4[3]->SetHelp_4A21B0(0x7783, -1);
+    field_bc4[4]->SetHelp_4A21B0(0x7784, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_bec, 0x2a3a))
         return;
     if (!M_506450(ctl_parent_914, &field_bf0, "", 6, 3, 0, 0))
         return;
-    ((S4A2100*)field_bf0)->SetE8_4A21B0(0x7786, -1);
+    field_bf0->SetHelp_4A21B0(0x7786, -1);
     if (!M_506450(ctl_parent_914, &field_bc0, "", 0xfff, 7, 1, 1))
         return;
-    ((S4A2100*)field_bc0)->SetE8_4A21B0(-1, -1);
+    field_bc0->SetHelp_4A21B0(-1, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[0], 0x2a36))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_bd8[1], 0x2a37))
@@ -5245,20 +5245,20 @@ void C_scr_sed::Setup_50E2C0()
         if (!MakeDropDown_5064B0(ctl_parent_914, &field_c08[i]))
             return;
     }
-    ((S4A2100*)field_c08[0])->SetE8_4A21B0(0x7788, -1);
-    ((S4A2100*)field_c08[1])->SetE8_4A21B0(0x7789, -1);
-    ((S4A2100*)field_c08[2])->SetE8_4A21B0(0x778a, -1);
-    ((S4A2100*)field_c08[3])->SetE8_4A21B0(0x778b, -1);
+    field_c08[0]->SetHelp_4A21B0(0x7788, -1);
+    field_c08[1]->SetHelp_4A21B0(0x7789, -1);
+    field_c08[2]->SetHelp_4A21B0(0x778a, -1);
+    field_c08[3]->SetHelp_4A21B0(0x778b, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_c18, 0x2604))
         return;
     if (!MakeCheckButton_513970(ctl_parent_914, &field_c1c))
         return;
-    ((S4A2100*)field_c1c)->SetE8_4A21B0(0x778d, -1);
+    field_c1c->SetHelp_4A21B0(0x778d, -1);
     if (!MakeText_506400(ctl_parent_914, &field_c44, ""))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_c20))
         return;
-    ((S4A2100*)field_c20)->SetE8_4A21B0(0x778f, -1);
+    field_c20->SetHelp_4A21B0(0x778f, -1);
     for (i = 0; i < 3; i++)
     {
         if (!MakeToggleButton_513A00(ctl_parent_914, &field_c2c[i]))
@@ -5268,14 +5268,14 @@ void C_scr_sed::Setup_50E2C0()
     }
     for (i = 0; i < 3; i++)
         ((S4AF400*)field_c2c[i])->SetRadioGroup_4AF400((int*)field_c2c, 3);
-    ((S4A2100*)field_c2c[0])->SetE8_4A21B0(0x77f0, -1);
-    ((S4A2100*)field_c2c[1])->SetE8_4A21B0(0x77f1, -1);
-    ((S4A2100*)field_c2c[2])->SetE8_4A21B0(0x77f2, -1);
+    field_c2c[0]->SetHelp_4A21B0(0x77f0, -1);
+    field_c2c[1]->SetHelp_4A21B0(0x77f1, -1);
+    field_c2c[2]->SetHelp_4A21B0(0x77f2, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_c24, 0x32da))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_c28))
         return;
-    ((S4A2100*)field_c28)->SetE8_4A21B0(0x77ed, -1);
+    field_c28->SetHelp_4A21B0(0x77ed, -1);
     field_c28->AddString_4B2940(0x2bd4, 4);
     field_c28->AddString_4B2940(0x2bd3, 3);
     field_c28->AddString_4B2940(0x2bd2, 2);
@@ -5291,25 +5291,25 @@ void C_scr_sed::Setup_50E2C0()
     ((S4A2100*)field_c50)->SetE8_4A21B0(0x77e8, -1);
     if (!MakeList_507100(ctl_parent_914, &field_c58, &field_c5c))
         return;
-    ((S4A2100*)field_c58)->SetE8_4A21B0(0x77e7, -1);
+    field_c58->SetHelp_4A21B0(0x77e7, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_c60, 0x32e0, 0))
         return;
-    ((S4A2100*)field_c60)->SetE8_4A21B0(0x77eb, -1);
+    field_c60->SetHelp_4A21B0(0x77eb, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_c64, 0x32e1, 0))
         return;
-    ((S4A2100*)field_c64)->SetE8_4A21B0(0x77ec, -1);
+    field_c64->SetHelp_4A21B0(0x77ec, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_c68, 0x32e2, 0))
         return;
-    ((S4A2100*)field_c68)->SetE8_4A21B0(0x77e9, -1);
+    field_c68->SetHelp_4A21B0(0x77e9, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_c6c, 0x32e3, 0))
         return;
-    ((S4A2100*)field_c6c)->SetE8_4A21B0(0x77ea, -1);
+    field_c6c->SetHelp_4A21B0(0x77ea, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_c70, 0x32e6, 0))
         return;
-    ((S4A2100*)field_c70)->SetE8_4A21B0(0x77ee, -1);
+    field_c70->SetHelp_4A21B0(0x77ee, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_c74, 0x32e7, 0))
         return;
-    ((S4A2100*)field_c74)->SetE8_4A21B0(0x77ef, -1);
+    field_c74->SetHelp_4A21B0(0x77ef, -1);
     for (i = 0; i < 8; i++)
     {
         sub_5FCE14(num, "%d", i + 1);
@@ -5318,25 +5318,25 @@ void C_scr_sed::Setup_50E2C0()
     }
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_cb8))
         return;
-    ((S4A2100*)field_cb8)->SetE8_4A21B0(0x77a1, -1);
+    field_cb8->SetHelp_4A21B0(0x77a1, -1);
     for (i = 0; i < 8; i++)
     {
         if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][0]))
             return;
-        ((S4A2100*)field_ccc[i][0])->SetE8_4A21B0(0x77a3, -1);
+        field_ccc[i][0]->SetHelp_4A21B0(0x77a3, -1);
         if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][1]))
             return;
-        ((S4A2100*)field_ccc[i][1])->SetE8_4A21B0(0x77a4, -1);
+        field_ccc[i][1]->SetHelp_4A21B0(0x77a4, -1);
         if (!MakeToggleButton_513A00(ctl_parent_914, &field_ccc[i][2]))
             return;
-        ((S4A2100*)field_ccc[i][2])->SetE8_4A21B0(0x77a5, -1);
+        field_ccc[i][2]->SetHelp_4A21B0(0x77a5, -1);
         ((S4AF400*)field_ccc[i][0])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
         ((S4AF400*)field_ccc[i][1])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
         ((S4AF400*)field_ccc[i][2])->SetRadioGroup_4AF400((int*)field_ccc[i], 3);
         field_ccc[i][1]->SelectRadio_4AF870();
         if (!MakeCheckButton_513970(ctl_parent_914, &field_d2c[i]))
             return;
-        ((S4A2100*)field_d2c[i])->SetE8_4A21B0(0x77a2, -1);
+        field_d2c[i]->SetHelp_4A21B0(0x77a2, -1);
     }
     if (!MakeLabel_5063B0(ctl_parent_914, &field_cbc, 0x29cd))
         return;
@@ -5351,256 +5351,256 @@ void C_scr_sed::Setup_50E2C0()
     ((S4BB9E0*)field_d54)->SetAlign_4BB9E0(0, 0);
     if (!MakeList_507100(this, &field_d4c, &field_d50))
         return;
-    ((S4A2100*)field_d4c)->SetE8_4A21B0(0x77f6, -1);
+    field_d4c->SetHelp_4A21B0(0x77f6, -1);
     ((S4A1E50*)field_d4c)->M_4A1E50(1, 0);
     if (!MakeButton_506290(this, &field_d58, 0x29d5, 0))
         return;
-    ((S4A2100*)field_d58)->SetE8_4A21B0(0x77f7, -1);
+    field_d58->SetHelp_4A21B0(0x77f7, -1);
     if (!MakeButton_506290(this, &field_d5c, 0x29d6, 0))
         return;
-    ((S4A2100*)field_d5c)->SetE8_4A21B0(0x77f8, -1);
+    field_d5c->SetHelp_4A21B0(0x77f8, -1);
     if (!MakeButton_506290(this, &field_d60, 0x29d7, 0))
         return;
-    ((S4A2100*)field_d60)->SetE8_4A21B0(0x77f9, -1);
+    field_d60->SetHelp_4A21B0(0x77f9, -1);
     if (!M_5062E0(this, &field_d64, "^", 0, 0, 0))
         return;
-    ((S4A2100*)field_d64)->SetE8_4A21B0(0x77fa, -1);
+    field_d64->SetHelp_4A21B0(0x77fa, -1);
     if (!M_5062E0(this, &field_d68, "v", 0, 0, 0))
         return;
-    ((S4A2100*)field_d68)->SetE8_4A21B0(0x77fb, -1);
+    field_d68->SetHelp_4A21B0(0x77fb, -1);
     if (!MakeLabel_5063B0(this, &field_d74, 0x29dc))
         return;
     ((S4BB9E0*)field_d74)->SetAlign_4BB9E0(0, 0);
     ((S4BB9E0*)field_d74)->SetAlign_4BB9E0(0, 0);
     if (!MakeList_507100(this, &field_d6c, &field_d70))
         return;
-    ((S4A2100*)field_d6c)->SetE8_4A21B0(0x77fc, -1);
+    field_d6c->SetHelp_4A21B0(0x77fc, -1);
     ((S4A1E50*)field_d6c)->M_4A1E50(1, 0);
     if (!M_5062E0(this, &field_d78, "^", 0, 0, 0))
         return;
-    ((S4A2100*)field_d78)->SetE8_4A21B0(0x77fd, -1);
+    field_d78->SetHelp_4A21B0(0x77fd, -1);
     if (!M_5062E0(this, &field_d7c, "v", 0, 0, 0))
         return;
-    ((S4A2100*)field_d7c)->SetE8_4A21B0(0x77fe, -1);
+    field_d7c->SetHelp_4A21B0(0x77fe, -1);
     if (!MakeButton_506290(this, &field_d80, 0x29d8, 0))
         return;
-    ((S4A2100*)field_d80)->SetE8_4A21B0(0x77ff, -1);
+    field_d80->SetHelp_4A21B0(0x77ff, -1);
     if (!MakeButton_506290(this, &field_d84, 0x29d9, 0))
         return;
-    ((S4A2100*)field_d84)->SetE8_4A21B0(0x7800, -1);
+    field_d84->SetHelp_4A21B0(0x7800, -1);
     if (!MakeButton_506290(this, &field_d88, 0x29da, 0))
         return;
-    ((S4A2100*)field_d88)->SetE8_4A21B0(0x7801, -1);
+    field_d88->SetHelp_4A21B0(0x7801, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_d8c, 0x29f7))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_d90))
         return;
-    ((S4A2100*)field_d90)->SetE8_4A21B0(0x7802, -1);
+    field_d90->SetHelp_4A21B0(0x7802, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_d94, 0x29df))
         return;
     if (!M_506450(ctl_parent_914, &field_d98, "", 0xfff, 7, 1, 1))
         return;
-    ((S4A2100*)field_d98)->SetE8_4A21B0(0x7803, -1);
+    field_d98->SetHelp_4A21B0(0x7803, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_d9c, 0x29e0))
         return;
     if (!M_506450(ctl_parent_914, &field_da0, "", 0x14, 3, 0, 0))
         return;
-    ((S4A2100*)field_da0)->SetE8_4A21B0(0x7804, -1);
+    field_da0->SetHelp_4A21B0(0x7804, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_da4, 0x29de))
         return;
     if (!M_506450(ctl_parent_914, &field_da8, "", 0xfff, 0, 1, 1))
         return;
-    ((S4A2100*)field_da8)->SetE8_4A21B0(0x7805, -1);
+    field_da8->SetHelp_4A21B0(0x7805, -1);
     color = (int*)g_6645c4->Font_41F6A0(10);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_dac, 0x29fe))
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_db0))
         return;
-    ((S4A2100*)field_db0[0])->SetE8_4A21B0(0x7806, -1);
-    ((S4AF720*)field_db0[0])->SetTextId_4AF720_4AF720(0, 0x29ff);
+    field_db0[0]->SetHelp_4A21B0(0x7806, -1);
+    field_db0[0]->SetTextId_4AF720(0, 0x29ff);
     field_db0[0]->SetInt_5AED50(3);
     field_db0[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_db0[1]))
         return;
-    ((S4A2100*)field_db0[1])->SetE8_4A21B0(0x7807, -1);
-    ((S4AF720*)field_db0[1])->SetTextId_4AF720_4AF720(0, 0x2a00);
+    field_db0[1]->SetHelp_4A21B0(0x7807, -1);
+    field_db0[1]->SetTextId_4AF720(0, 0x2a00);
     field_db0[1]->SetInt_5AED50(3);
     field_db0[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_db8, 0x2a01))
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_dbc))
         return;
-    ((S4A2100*)field_dbc[0])->SetE8_4A21B0(0x7808, -1);
-    ((S4AF720*)field_dbc[0])->SetTextId_4AF720_4AF720(0, 0x2a02);
+    field_dbc[0]->SetHelp_4A21B0(0x7808, -1);
+    field_dbc[0]->SetTextId_4AF720(0, 0x2a02);
     field_dbc[0]->SetInt_5AED50(3);
     field_dbc[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_dbc[1]))
         return;
-    ((S4A2100*)field_dbc[1])->SetE8_4A21B0(0x7809, -1);
-    ((S4AF720*)field_dbc[1])->SetTextId_4AF720_4AF720(0, 0x2a03);
+    field_dbc[1]->SetHelp_4A21B0(0x7809, -1);
+    field_dbc[1]->SetTextId_4AF720(0, 0x2a03);
     field_dbc[1]->SetInt_5AED50(3);
     field_dbc[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_dc8, 0x2a12))
         return;
     if (!M_506450(ctl_parent_914, &field_dc4, "", 0xfff, 3, 0, 0))
         return;
-    ((S4A2100*)field_dc4)->SetE8_4A21B0(0x780a, -1);
+    field_dc4->SetHelp_4A21B0(0x780a, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_dcc, 0x2a11))
         return;
     if (!MakeToggleButton_513A00(ctl_parent_914, field_dd0))
         return;
-    ((S4A2100*)field_dd0[0])->SetE8_4A21B0(0x780b, -1);
-    ((S4AF720*)field_dd0[0])->SetTextId_4AF720_4AF720(0, 0x2a02);
+    field_dd0[0]->SetHelp_4A21B0(0x780b, -1);
+    field_dd0[0]->SetTextId_4AF720(0, 0x2a02);
     field_dd0[0]->SetInt_5AED50(3);
     field_dd0[0]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeToggleButton_513A00(ctl_parent_914, &field_dd0[1]))
         return;
-    ((S4A2100*)field_dd0[1])->SetE8_4A21B0(0x780c, -1);
-    ((S4AF720*)field_dd0[1])->SetTextId_4AF720_4AF720(0, 0x2a03);
+    field_dd0[1]->SetHelp_4A21B0(0x780c, -1);
+    field_dd0[1]->SetTextId_4AF720(0, 0x2a03);
     field_dd0[1]->SetInt_5AED50(3);
     field_dd0[1]->SetFont_4AF7D0(color[0], color[1], color[2]);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_dd8, 0x29e1))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_ddc))
         return;
-    ((S4A2100*)field_ddc)->SetE8_4A21B0(0x780d, -1);
+    field_ddc->SetHelp_4A21B0(0x780d, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_de0, 0x29e2))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_de4))
         return;
-    ((S4A2100*)field_de4)->SetE8_4A21B0(0x780e, -1);
+    field_de4->SetHelp_4A21B0(0x780e, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_de8, 0x29e3))
         return;
     if (!M_506450(ctl_parent_914, &field_dec, "", 0xa, 3, 0, 0))
         return;
-    ((S4A2100*)field_dec)->SetE8_4A21B0(0x780f, -1);
+    field_dec->SetHelp_4A21B0(0x780f, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_df0, 0x29e4, 0))
         return;
-    ((S4A2100*)field_df0)->SetE8_4A21B0(0x7810, -1);
+    field_df0->SetHelp_4A21B0(0x7810, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_df4, 0x29e5, 0))
         return;
-    ((S4A2100*)field_df4)->SetE8_4A21B0(0x7811, -1);
+    field_df4->SetHelp_4A21B0(0x7811, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_df8, 0x29fc, 0))
         return;
-    ((S4A2100*)field_df8)->SetE8_4A21B0(0x7812, -1);
+    field_df8->SetHelp_4A21B0(0x7812, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_dfc, 0x29fd, 0))
         return;
-    ((S4A2100*)field_dfc)->SetE8_4A21B0(0x7813, -1);
+    field_dfc->SetHelp_4A21B0(0x7813, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_e00, 0x29e6, 0))
         return;
-    ((S4A2100*)field_e00)->SetE8_4A21B0(0x7814, -1);
+    field_e00->SetHelp_4A21B0(0x7814, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_e04, 0x29e7, 0))
         return;
-    ((S4A2100*)field_e04)->SetE8_4A21B0(0x7815, -1);
+    field_e04->SetHelp_4A21B0(0x7815, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_e08, 0x2a06, 0))
         return;
-    ((S4A2100*)field_e08)->SetE8_4A21B0(0x7818, -1);
+    field_e08->SetHelp_4A21B0(0x7818, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_e0c, 0x2a07, 0))
         return;
-    ((S4A2100*)field_e0c)->SetE8_4A21B0(0x7819, -1);
+    field_e0c->SetHelp_4A21B0(0x7819, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_e10, 0x29e8, 0))
         return;
-    ((S4A2100*)field_e10)->SetE8_4A21B0(0x7816, -1);
+    field_e10->SetHelp_4A21B0(0x7816, -1);
     if (!MakeButton_506290(ctl_parent_914, &field_e14, 0x29e9, 0))
         return;
-    ((S4A2100*)field_e14)->SetE8_4A21B0(0x7817, -1);
+    field_e14->SetHelp_4A21B0(0x7817, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e18, 0x2a0c))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e1c))
         return;
-    ((S4A2100*)field_e1c)->SetE8_4A21B0(0x781a, -1);
+    field_e1c->SetHelp_4A21B0(0x781a, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e20, 0x29ea))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e24))
         return;
-    ((S4A2100*)field_e24)->SetE8_4A21B0(0x781b, -1);
+    field_e24->SetHelp_4A21B0(0x781b, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e48, 0x29ee))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e4c))
         return;
-    ((S4A2100*)field_e4c)->SetE8_4A21B0(0x781f, -1);
+    field_e4c->SetHelp_4A21B0(0x781f, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e50, 0x29f8))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e54))
         return;
-    ((S4A2100*)field_e54)->SetE8_4A21B0(0x7820, -1);
+    field_e54->SetHelp_4A21B0(0x7820, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e28, 0x29eb))
         return;
     if (!M_506450(ctl_parent_914, &field_e2c, "", 0xa, 3, 0, 0))
         return;
-    ((S4A2100*)field_e2c)->SetE8_4A21B0(0x781c, -1);
+    field_e2c->SetHelp_4A21B0(0x781c, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e30, 0x2a13))
         return;
     if (!M_506450(ctl_parent_914, &field_e34, "", 1, 3, 0, 0))
         return;
-    ((S4A2100*)field_e34)->SetE8_4A21B0(0x782a, -1);
+    field_e34->SetHelp_4A21B0(0x782a, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e38, 0x29ec))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e3c))
         return;
-    ((S4A2100*)field_e3c)->SetE8_4A21B0(0x781d, -1);
+    field_e3c->SetHelp_4A21B0(0x781d, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e40, 0x29ed))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e44))
         return;
-    ((S4A2100*)field_e44)->SetE8_4A21B0(0x781e, -1);
+    field_e44->SetHelp_4A21B0(0x781e, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e58, 0x29f6))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e5c))
         return;
-    ((S4A2100*)field_e5c)->SetE8_4A21B0(0x7821, -1);
+    field_e5c->SetHelp_4A21B0(0x7821, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e60, 0x29f0))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e64))
         return;
-    ((S4A2100*)field_e64)->SetE8_4A21B0(0x7822, -1);
+    field_e64->SetHelp_4A21B0(0x7822, -1);
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e68))
         return;
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e6c, 0x29fb))
         return;
     if (!M_506450(ctl_parent_914, &field_e70, "", 0xa, 3, 0, 0))
         return;
-    ((S4A2100*)field_e70)->SetE8_4A21B0(0x7823, -1);
+    field_e70->SetHelp_4A21B0(0x7823, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e74, 0x29f1))
         return;
     if (!M_506450(ctl_parent_914, &field_e78, "", 0x32, 7, 1, 1))
         return;
-    ((S4A2100*)field_e78)->SetE8_4A21B0(0x7824, -1);
+    field_e78->SetHelp_4A21B0(0x7824, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e7c, 0x29e0))
         return;
     if (!M_506450(ctl_parent_914, &field_e80, "", 0x14, 3, 0, 0))
         return;
-    ((S4A2100*)field_e80)->SetE8_4A21B0(0x7825, -1);
+    field_e80->SetHelp_4A21B0(0x7825, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e84, 0x29f2))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e88))
         return;
-    ((S4A2100*)field_e88)->SetE8_4A21B0(0x7826, -1);
+    field_e88->SetHelp_4A21B0(0x7826, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e8c, 0x29f3))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e90))
         return;
-    ((S4A2100*)field_e90)->SetE8_4A21B0(0x7827, -1);
+    field_e90->SetHelp_4A21B0(0x7827, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e94, 0x2a14))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_e98))
         return;
-    ((S4A2100*)field_e98)->SetE8_4A21B0(0x782b, -1);
+    field_e98->SetHelp_4A21B0(0x782b, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_e9c, 0x2a04))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_ea0))
         return;
-    ((S4A2100*)field_ea0)->SetE8_4A21B0(0x7828, -1);
+    field_ea0->SetHelp_4A21B0(0x7828, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_ea4, 0x2a05))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_ea8))
         return;
-    ((S4A2100*)field_ea8)->SetE8_4A21B0(0x7829, -1);
+    field_ea8->SetHelp_4A21B0(0x7829, -1);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_eac, 0x2a16))
         return;
     if (!MakeDropDown_5064B0(ctl_parent_914, &field_eb0))
         return;
-    ((S4A2100*)field_eb0)->SetE8_4A21B0(0x782c, -1);
+    field_eb0->SetHelp_4A21B0(0x782c, -1);
     field_e64->M_4B27F0(1);
     FillFiles_5135E0(field_e64, (char*)(g_6645c4->field_24 + 0x125d), ".mp3", 1, 0, 0);
     field_e68->M_4B27F0(1);
@@ -6048,7 +6048,7 @@ void C_scr_sed::M_513790()
     field_cb8->Clear_4B2AD0();
     field_a28->Clear_4B2AD0();
     field_aa4->Clear_4B2AD0();
-    ((S4BD5E0*)field_ae0)->Clear_4BD5E0();
+    field_ae0->Clear_4BD5E0();
     field_d90->Clear_4B2AD0();
     field_e44->Clear_4B2AD0();
     field_aa4->AddString_4B2940(0x2776, 0);
@@ -6211,7 +6211,7 @@ int C_scr_sed::Setup_513A90(int load, int unused, int mode, int w, int h, int pr
         }
         else
         {
-            SetCiv_5145C0(i, ((TSedPlayer*)g_6645c4->world_41C->players_4c[i])->civ_155);
+            SetCiv_5145C0(i, g_6645c4->world_41C->players_4c[i]->b155);
             SetAge_514730(i, 3);
         }
     }
@@ -6377,14 +6377,14 @@ MATCH_FUNC(0x514260)
 char* C_scr_sed::Name_514260()
 {
     char buf[0x104];
-    char* n = ((T514260Scn*)field_eb4->scn_6c)->Name_4CE680();
+    char* n = field_eb4->scn_6c->Name_4CE680();
     if (!n || !*n)
     {
         ((Sprintf1_514260)sub_5FCE14)(buf, "default%d.scn",
                                       ((T514260Game*)g_6645c4)->M_409A10());
         ((T514260Scn*)field_eb4->scn_6c)->SetName_4CE380(buf);
     }
-    return ((T514260Scn*)field_eb4->scn_6c)->Name_4CE680();
+    return field_eb4->scn_6c->Name_4CE680();
 }
 #endif
 
@@ -6811,7 +6811,7 @@ void C_scr_sed::M_515120()
     char text[128];
     int n;
     int i;
-    ((S4BD5E0*)field_ae0)->Clear_4BD5E0();
+    field_ae0->Clear_4BD5E0();
     if (field_b24)
     {
         if (field_b24->list_24 == 0)
@@ -6876,7 +6876,7 @@ int C_scr_sed::M_5152D0()
     char** rows;
     int sel;
     int i;
-    ((S4BD5E0*)field_ad0)->Clear_4BD5E0();
+    field_ad0->Clear_4BD5E0();
     p = g_6645c4->CurrentPlayer_41F840();
     if (p == 0)
         return 0;
@@ -7125,8 +7125,8 @@ void C_scr_sed::FillList_515F40(int mode)
     char name[50];
     char text[60];
     int i;
-    ((S4BD5E0*)list_9f0)->Clear_4BD5E0();
-    ((S4A2100*)list_9f0)->SetE8_4A21B0(0x7745, -1);
+    list_9f0->Clear_4BD5E0();
+    list_9f0->SetHelp_4A21B0(0x7745, -1);
     switch (mode)
     {
     case 1:
@@ -7172,7 +7172,7 @@ void C_scr_sed::FillList_515F40(int mode)
         ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x29d1, 0x46);
         ((C_cluster_4BAE20*)list_9f0)->AppendLineId_4BCFE0(0x29d2, 0x50);
         list_9f0->SetCurLine_4BCEB0(0);
-        ((S4A2100*)list_9f0)->SetE8_4A21B0(0x7749, -1);
+        list_9f0->SetHelp_4A21B0(0x7749, -1);
         break;
     }
 #endif
@@ -7227,10 +7227,10 @@ int C_scr_sed::M_5162E0(int sel)
     int vis;
     int cnt;
     int idx;
-    ((S4BD5E0*)field_d4c)->Clear_4BD5E0();
+    field_d4c->Clear_4BD5E0();
     if (!W5162E0()->trig_298)
         return 0;
-    n = ((S5C05A0*)W5162E0()->trig_298)->Get_5C05A0();
+    n = W5162E0()->trig_298->Count_5C05A0();
     if (n < 1)
         ((C_cluster_4BAE20*)field_d4c)->AppendLineId_4BCFE0(0x2775, -1);
     else
@@ -7249,15 +7249,15 @@ int C_scr_sed::M_5162E0(int sel)
                 e->Get_5BFBB0(&name);
                 field_d4c->AddLine_4BCF90(name, id, 0);
                 if (((T516Entry*)e)->Check_5BFC40() == 1)
-                    ((T516List*)field_d4c)->SetColors_4BD710(i, field_8b4, field_8b8, field_8bc, field_8c0);
+                    field_d4c->SetLineColors_4BD710(i, field_8b4, field_8b8, field_8bc, field_8c0);
                 else
-                    ((T516List*)field_d4c)->SetColors_4BD710(i, field_8c4, field_8c8, field_8cc, field_8d0);
+                    field_d4c->SetLineColors_4BD710(i, field_8c4, field_8c8, field_8cc, field_8d0);
             }
         }
     }
     vis = ((S4BCE50*)field_d4c)->GetVisibleLines_4BCE50();
-    cnt = ((S4BCE40*)field_d4c)->GetLineCount_4BCE40();
-    idx = ((S4BD400*)field_d4c)->FindValue_4BD400(sel);
+    cnt = field_d4c->GetLineCount_4BCE40();
+    idx = field_d4c->FindValue_4BD400(sel);
     if (idx >= 0)
     {
         if (cnt > vis)
@@ -7288,7 +7288,7 @@ int C_scr_sed::M_5162E0(int sel)
     }
     else
         field_d4c->SetCurLine_4BCEB0(0);
-    ShowTrigger_516600(((C_cluster_4BD5A0*)field_d4c)->GetLineValue_4BD5B0(field_d4c->GetSelection_4BD3E0()));
+    ShowTrigger_516600(field_d4c->GetLineValue_4BD5B0(field_d4c->GetSelection_4BD3E0()));
     return 1;
 #else
     return 0;
@@ -8100,7 +8100,7 @@ int C_scr_sed::M_518110()
     if (!W518110()->trig_298)
         return -1;
     T518110Trig* t = ((T518110Trigs*)W518110()->trig_298)->Add_5C05B0();
-    int n = ((T518110Trigs*)W518110()->trig_298)->Count_5C05A0() - 1;
+    int n = W518110()->trig_298->Count_5C05A0() - 1;
     Hook_4A2140(0x29ef, fmt, 0x80);
     sub_6087FE(n, num, 10);
     ((Sprintf2_518110)sub_5FCE14)(name, "%s %s", fmt, num);
@@ -8356,7 +8356,7 @@ int C_scr_sed::M_518730(int t, int sel)
 {
     if (!W518110()->trig_298)
         return 0;
-    if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
+    if (W518110()->trig_298->Count_5C05A0() > 0)
     {
         T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
         if (!tr)
@@ -8693,7 +8693,7 @@ int C_scr_sed::M_5194A0()
     int t;
     if (!W518110()->trig_298)
         return 0;
-    if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
+    if (W518110()->trig_298->Count_5C05A0() > 0)
     {
         t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->GetSelection_4BD3E0());
         T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
@@ -8737,7 +8737,7 @@ int C_scr_sed::M_5195E0()
     int t;
     if (!W518110()->trig_298)
         return 0;
-    if (((T518730Trigs*)W518110()->trig_298)->Count_5C05A0() > 0)
+    if (W518110()->trig_298->Count_5C05A0() > 0)
     {
         t = SEDCTL(field_d4c)->M_4BD5B0(field_d4c->GetSelection_4BD3E0());
         T518730Trig* tr = ((T518730Trigs*)W518110()->trig_298)->Get_5C06B0(t);
@@ -8786,7 +8786,7 @@ int C_scr_sed::M_519720()
 {
     if (!W519720()->trig_298)
         return 0;
-    if (((T519720Trigs*)W519720()->trig_298)->Count_5C05A0() > 0)
+    if (W519720()->trig_298->Count_5C05A0() > 0)
     {
         int sel = field_d4c->GetSelection_4BD3E0();
         if (sel < 0)
@@ -8810,7 +8810,7 @@ int C_scr_sed::M_5197D0()
 {
     if (!W519720()->trig_298)
         return 0;
-    int n = ((T519720Trigs*)W519720()->trig_298)->Count_5C05A0();
+    int n = W519720()->trig_298->Count_5C05A0();
     if (n > 0)
     {
         int sel = field_d4c->GetSelection_4BD3E0();
@@ -9214,7 +9214,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27, kSymPad51A2E0_28, kSymPad51A2E0_29, kSymPad51A2E0_30 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

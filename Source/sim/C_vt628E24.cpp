@@ -250,7 +250,7 @@ char C_vt628E24::Update_548490()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = ((T628E24Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((T628E24Unit*)actor_08)->master_08->work_rate_104;
+            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T628E24Unit*)actor_08)->master_08->work_rate_104;
         timer_2C += rate;
         if (timer_2C >= ((T628E24Unit*)actor_08)->master_08->f17e) {
             SetState_4015F0(1);

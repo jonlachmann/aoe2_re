@@ -134,7 +134,7 @@ void C_vt628FE4::Activate_549480(char ok)
             int id = ((T628FE4Obj*)actor_08)->DropId();
             if (t->owner_0c == ((T628FE4Obj*)actor_08)->owner_0c) {
                 int tid = t->master_08->id_10;
-                if ((tid == 0x6d || tid == id) && ((T628FE4Obj*)actor_08)->f44 > 0.0f) {
+                if ((tid == 0x6d || tid == id) && actor_08->attribute_amount_held_44 > 0.0f) {
                     SetTarget2_409B50((C_vt61CE24*)(t));
                     SetTarget_402960(0);
                     targetX_20 = -1.0f;
@@ -244,7 +244,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
                 a->SetByte_409E10(1);
                 return;
             }
-            actor_08->M_407BF0(((T628FE4Obj*)actor_08)->id_04, ((T628FE4Obj*)actor_08)->id_04, 0x203, 0x278, 0, 0);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x278, 0, 0);
             SetState_4015F0(2);
             return;
         }
@@ -306,7 +306,7 @@ char C_vt628FE4::Update_549B20()
             timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
-                actor_08->M_407BF0(((T628FE4Obj*)actor_08)->id_04, ((T628FE4Obj*)actor_08)->id_04, 0x202, 0x278,
+                actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x278,
                                                  task_30->type_0a, 0);
                 return 0;
             }
@@ -382,7 +382,7 @@ char C_vt628FE4::Update_549B20()
         }
         if (!actor_08->Turn_48CC70((C_vt61CE24*)target_10, 0, 0))
             break;
-        if (((T628FE4Obj*)target_10)->f44 <= 0.0f
+        if (target_10->attribute_amount_held_44 <= 0.0f
             && !actor_08->M_407BC0(((T628FE4Obj*)target_10)->master_08->id_10)) {
             SetTarget_402960(0);
             SetState_4015F0(3);
@@ -392,7 +392,7 @@ char C_vt628FE4::Update_549B20()
         return 0;
     case 0xca:
         if (!target_10) {
-            if (((T628FE4Obj*)actor_08)->f44 > 0.0f) {
+            if (actor_08->attribute_amount_held_44 > 0.0f) {
                 SetState_4015F0(8);
                 break;
             }
@@ -408,7 +408,7 @@ char C_vt628FE4::Update_549B20()
     case 7: {
         T628FE4Obj* t = ((T628FE4Obj*)target_10);
         if (!t) {
-            if (((T628FE4Obj*)actor_08)->f44 > 0.0f) {
+            if (actor_08->attribute_amount_held_44 > 0.0f) {
                 SetState_4015F0(8);
                 break;
             }
@@ -448,12 +448,12 @@ char C_vt628FE4::Update_549B20()
             amt -= over / cap;
         }
         t->AddAttr_8C(-amt, 1, 0);
-        ((T628FE4Obj*)actor_08)->res_4c = ((T628FE4Obj*)target_10)->res_4c;
-        if (((T628FE4Obj*)target_10)->f44 <= 0.0f)
+        actor_08->attribute_type_held_4c = target_10->attribute_type_held_4c;
+        if (target_10->attribute_amount_held_44 <= 0.0f)
             ((T628FE4Obj*)target_10)->V_74();
         ((T628FE4Obj*)actor_08)->AddAttr_8C(gain, 1, 0);
-        if (fabs(((T628FE4Obj*)actor_08)->f44 - lim) < 0.5
-            || (((T628FE4Obj*)target_10)->f44 <= 0.0f
+        if (fabs(actor_08->attribute_amount_held_44 - lim) < 0.5
+            || (target_10->attribute_amount_held_44 <= 0.0f
                 && !actor_08->M_407BC0(((T628FE4Obj*)target_10)->master_08->id_10)))
             SetState_4015F0(8);
         return 0;
@@ -485,9 +485,9 @@ char C_vt628FE4::Update_549B20()
             }
             if (task_30->depositSnd_48)
                 ((T51FF10*)task_30->depositSnd_48)->Play_51FF10(1, 0, 0, -1, -1);
-            ((T628FE4Obj*)actor_08)->f44 = (float)(int)(((T628FE4Obj*)actor_08)->f44 + 0.5f);
-            ((T628FE4Obj*)actor_08)->owner_0c->AddAttr_78(((T628FE4Obj*)actor_08)->res_4c, ((T628FE4Obj*)actor_08)->f44, 1);
-            ((T628FE4Obj*)actor_08)->owner_0c->Notify_58(((T628FE4Obj*)actor_08)->id_04, ((T628FE4Obj*)actor_08)->res_4c, (int)((T628FE4Obj*)actor_08)->f44);
+            actor_08->attribute_amount_held_44 = (float)(int)(actor_08->attribute_amount_held_44 + 0.5f);
+            ((T628FE4Obj*)actor_08)->owner_0c->AddAttr_78(actor_08->attribute_type_held_4c, actor_08->attribute_amount_held_44, 1);
+            ((T628FE4Obj*)actor_08)->owner_0c->Notify_58(actor_08->id_04, actor_08->attribute_type_held_4c, (int)actor_08->attribute_amount_held_44);
             ((T628FE4Obj*)actor_08)->Set_88(-1, 0);
             if (target_10) {
                 SetTarget2_409B50(0);
@@ -512,7 +512,7 @@ char C_vt628FE4::Update_549B20()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(((T628FE4Obj*)actor_08)->id_04, ((T628FE4Obj*)actor_08)->id_04, 0x1f9, 0x278, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x278, 0, 0);
         if (((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970() == 1) {
             SetState_4015F0(1);
             return 3;
@@ -533,7 +533,7 @@ MATCH_FUNC(0x54A470)
 int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
 {
     int id = -1;
-    switch (((T628FE4Obj*)actor_08)->res_4c) {
+    switch (actor_08->attribute_type_held_4c) {
     case 2:
         id = 0x248;
         break;
@@ -742,5 +742,5 @@ void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
         SetTarget2_409B50((C_vt61CE24*)(u->owner_0c->objects_78->Find_49A6F0(0x6d, id, u->x_38, u->y_3c, 1, 2, 0)));
     }
     if (target2_14)
-        o->Notify_A8(((T628FE4Obj*)target2_14), ((T628FE4Obj*)target2_14)->x_38, ((T628FE4Obj*)target2_14)->y_3c, ((T628FE4Obj*)target2_14)->z_40);
+        o->Notify_A8(((T628FE4Obj*)target2_14), target2_14->world_x_38, ((T628FE4Obj*)target2_14)->y_3c, target2_14->world_z_40);
 }

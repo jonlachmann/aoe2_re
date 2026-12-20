@@ -34,7 +34,7 @@ public:
 MATCH_FUNC(0x523AA0)
 C_vt626E04* C_vt626E04::D_523AA0(int flags)
 {
-    ((Td523ac0*)this)->Other_523ac0();
+    this->Dtor_523AC0();
     if (flags & 1)
         sub_5F90B0(this);
     return this;
@@ -1914,12 +1914,12 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
     float step = 41.0f;
     int skip = 0;
     int rows = 3;
-    if (((T5AA870Obj*)obj_854)->fc != player_850) {
+    if (obj_854->owner_0c != player_850) {
         n = 0;
         T5AA870List* l = ((T5AA870Obj*)obj_854)->f24;
         int c = !l ? 0 : l->count;
         for (int i = 0; i < c; i++) {
-            if (((T5AA870Obj*)l->items[i])->fc == player_850)
+            if (l->items[i]->owner_0c == player_850)
                 n++;
         }
     }
@@ -2007,7 +2007,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
         O5AADObj* o = ((T5AA870Obj*)obj_854)->f24->items[i];
         if (!o)
             continue;
-        if (((T5AA870Obj*)obj_854)->fc != player_850 && ((T5AA870Obj*)o)->fc != player_850)
+        if (obj_854->owner_0c != player_850 && o->owner_0c != player_850)
             continue;
         C_vt62B0A8* t = o->master_08;
         if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)

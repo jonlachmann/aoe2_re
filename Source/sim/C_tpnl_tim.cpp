@@ -168,7 +168,7 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     int old;
     S5AC4Area208* p;
     if (width_14 <= edge_x_170 && height_18 <= edge_y_174 &&
-        edge_x_170 + a1 < ((S5AC4Area20*)render_area_20)->field_18)
+        edge_x_170 + a1 < render_area_20->width_18)
         goto tail;
     if (old_draw_134 != 0) {
         g_61C098((void*)old_draw_134);
@@ -182,7 +182,7 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
     draw_area_138 = (int)p;
-    ((S5AC4Effect*)p)->M_45FB60(((S5AC4Area20*)render_area_20)->field_00, width_14, height_18, 0, 0);
+    ((S5AC4Effect*)p)->M_45FB60(render_area_20->field_00, width_14, height_18, 0, 0);
     edge_x_170 = width_14;
     edge_y_174 = height_18;
     rect_x_13c = 0;

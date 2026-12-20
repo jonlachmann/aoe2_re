@@ -526,7 +526,7 @@ char C_vt628368_53FE60::Update_53FE60()
     if (target_10 && unit_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) == 1) {
         unsigned char s = state_0c;
         if (s == 7 || s == 6 || s == 4) {
-            if (((T53FE60Master*)unit_08->master_08)->class_16 != 0x35 || engaged_4c)
+            if (unit_08->master_08->cls_16 != 0x35 || engaged_4c)
                 unit_08->Set_52B330(0x22, 0);
         }
         SetState_5C(1);
@@ -583,7 +583,7 @@ char C_vt628368_53FE60::Update_53FE60()
             g_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
                                 (int)(time_48 * 100.0f));
             C_vt61CE24* t = target_10;
-            t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, ((T53FE60Master*)t->master_08)->maxhp_2a);
+            t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
             T53FE60Ping* p = ((T53FE60Ui*)g_6645c4->field_149c)->ping_1068;
             if (p)
                 p->AddPing_5C3260(unit_08, 1);
@@ -595,7 +595,7 @@ char C_vt628368_53FE60::Update_53FE60()
             SetState_5C(3);
             return 0;
         }
-        t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, ((T53FE60Master*)t->master_08)->maxhp_2a);
+        t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
         time_48 += unit_08->owner_0c->world_8c->delta_sec_a8;
         timer_2c -= unit_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2c > 0.0f)
@@ -605,7 +605,7 @@ char C_vt628368_53FE60::Update_53FE60()
         int roll = rand_5FCA45() * 100 / 0x7fff;
         C_vt61CE24* u = unit_08;
         float bonus = 0;
-        if (((T53FE60Master*)u->master_08)->class_16 != 0x35) {
+        if (u->master_08->cls_16 != 0x35) {
             T53FE60Master* m = ((T53FE60Master*)target_10->master_08);
             if (m->id_10 == 0x1c0 || m->id_10 == 0x222 || m->class_16 == 2 || m->class_16 == 0x14
                 || m->class_16 == 0x15 || m->class_16 == 0x16 || m->class_16 == 0x35 || m->b97 == 2 || m->b97 == 0xa)
@@ -621,7 +621,7 @@ char C_vt628368_53FE60::Update_53FE60()
         float maxt;
         float mint;
         int thresh;
-        if (((T53FE60Master*)tt->master_08)->class_16 == 3 || ((T53FE60Master*)tt->master_08)->class_16 == 0x34) {
+        if (tt->master_08->cls_16 == 3 || tt->master_08->cls_16 == 0x34) {
             T53FE60Res* ur = ((T53FE60Res*)u->owner_0c->attrs);
             thresh = (int)ur->f[0x2d8 / 4];
             mint = ur->f[0x2d0 / 4];

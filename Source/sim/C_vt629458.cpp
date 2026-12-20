@@ -144,25 +144,25 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
         C_vt622368** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
-            if (i != ((U54CFB0*)actor_08)->owner_0c->player_id) {
+            if (i != actor_08->owner_0c->player_id) {
                 ((U54CFB0*)actor_08)->Unvis_F4(players[i], 1, -1, 0);
                 ((U54CFB0*)actor_08)->Vis_F0(players[i], 0, -1, 0);
             }
         }
         if (!((C_vt62C9CC*)g_6645c4->world_41C)->field_200)
-            g_6645c4->SetBound_422260(((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40);
-        g_6645c4->Notify_40(0x6d, ((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40,
-                            ((U54CFB0*)actor_08)->field_04, 0);
+            g_6645c4->SetBound_422260(actor_08->owner_0c->player_id, (int)f40);
+        g_6645c4->Notify_40(0x6d, actor_08->owner_0c->player_id, (int)f40,
+                            actor_08->id_04, 0);
         break;
     }
     case 6: {
         C_vt622368** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
-            if (i != ((U54CFB0*)actor_08)->owner_0c->player_id)
+            if (i != actor_08->owner_0c->player_id)
                 ((U54CFB0*)actor_08)->Vis_F0(players[i], 1, -1, 0);
-        g_6645c4->Notify_40(0x6c, ((U54CFB0*)actor_08)->owner_0c->player_id, (int)f40,
-                            ((U54CFB0*)actor_08)->field_04, 0);
+        g_6645c4->Notify_40(0x6c, actor_08->owner_0c->player_id, (int)f40,
+                            actor_08->id_04, 0);
         break;
     }
     }
@@ -190,19 +190,19 @@ char C_vt629458::Update_54D120()
                 break;
             g_6645c4->SetBound_422260(v->owner_0c->player_id, (int)timer_2C);
             if (timer_2C == 0.0f) {
-                ((U54CFB0*)actor_08)->owner_0c->M_4ACBC0();
+                actor_08->owner_0c->M_4ACBC0();
                 g_6645c4->world_41C->game_over_2a = 100;
                 return 0;
             }
             int t = (int)timer_2C;
             if (t < 1000 && !b44) {
-                g_6645c4->Notify_40(0x82, ((U54CFB0*)actor_08)->owner_0c->player_id, 1000,
-                                    ((U54CFB0*)actor_08)->field_04, 0);
+                g_6645c4->Notify_40(0x82, actor_08->owner_0c->player_id, 1000,
+                                    actor_08->id_04, 0);
                 b44 = 1;
             }
             if (t < 500 && !b45) {
-                g_6645c4->Notify_40(0x83, ((U54CFB0*)actor_08)->owner_0c->player_id, 500,
-                                    ((U54CFB0*)actor_08)->field_04, 0);
+                g_6645c4->Notify_40(0x83, actor_08->owner_0c->player_id, 500,
+                                    actor_08->id_04, 0);
                 b45 = 1;
             }
         }
@@ -258,12 +258,12 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
         int i;
         if (state_0c == 6) {
             for (i = 1; i < n; i++)
-                if (i != ((U54CFB0*)unit_08)->owner_0c->player_id)
+                if (i != unit_08->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
         }
         if (state_0c == 7) {
             for (i = 1; i < n; i++)
-                if (i != ((U54CFB0*)unit_08)->owner_0c->player_id)
+                if (i != unit_08->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
             if (!((C_vt62C9CC*)g_6645c4->world_41C)->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
@@ -280,10 +280,10 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
                 }
                 g_6645c4->Clear_422240(pl->id_9c);
                 if (found)
-                    g_6645c4->SetBound_422260(((U54CFB0*)unit_08)->owner_0c->player_id, (int)f40);
+                    g_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
             }
         }
-        g_6645c4->Notify_40(0x6e, ((U54CFB0*)unit_08)->owner_0c->player_id, 0,
+        g_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
                             ((U54CFB0*)unit_08)->field_04, 0);
     }
 }

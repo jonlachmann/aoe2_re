@@ -253,7 +253,7 @@ int C_vt622838::MouseMove_4B2C50(int x, int y, int ctrl, int shift)
         {
             MouseUp_78(1, x, y, ctrl, shift);
             x = owner_2d4->field_100->GetWidth_5C07A0();
-            x = x + ((C_cluster_47DA00*)owner_2d4->field_100)->GetX_47DA00() - 1;
+            x = x + owner_2d4->field_100->GetX_47DA00() - 1;
             return owner_2d4->field_100->MouseDown_70(1, x, y, ctrl, shift);
         }
     }

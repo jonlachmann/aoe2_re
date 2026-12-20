@@ -113,7 +113,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
     if (self->state_0c == 6 || self->state_0c == 10) {
         C_vt62D238* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
-        ((T628B7CPlayer*)self->actor_08->owner_0c)->Count_4AEA70(self->type_40, -1);
+        self->actor_08->owner_0c->Count_4AEA70(self->type_40, -1);
         ((T628B7CPlayer*)self->actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)self->actor_08->owner_0c)->Attr_5A5AD0(self->type_40, 0));
         if (!self->field_3c)
             ((T628B7CPlayer*)self->actor_08->owner_0c)->Release_59FA00(self->type_40);
@@ -154,7 +154,7 @@ void C_vt628B7C::Done_546A30(unsigned char ok)
         return;
     }
     if (field_3c == 1 || ((T628B7CPlayer*)actor_08->owner_0c)->CanMake_59F980(id, 1.0f, 1)) {
-        ((T628B7CPlayer*)actor_08->owner_0c)->Count_4AEA70(type_40, 1);
+        actor_08->owner_0c->Count_4AEA70(type_40, 1);
         ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, ((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
         SetState_4015F0(6);
         return;
@@ -191,7 +191,7 @@ char C_vt628B7C::Update_546BA0()
 {
     switch (state_0c) {
     case 10:
-        timer_2C -= ((T628B7CPlayer*)actor_08->owner_0c)->world_8c->delta_sec_a8;
+        timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C <= 0.0f && Finish_546CC0())
             return 1;
         break;
@@ -202,9 +202,9 @@ char C_vt628B7C::Update_546BA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = ((T628B7CPlayer*)actor_08->owner_0c)->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104;
-        if (((T628B7CPlayer*)actor_08->owner_0c)->IsHuman_48F970()) {
-            int d = ((T628B7CPlayer*)actor_08->owner_0c)->world_8c->Get194_5EA3A0();
+            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104;
+        if (actor_08->owner_0c->Get_48F970()) {
+            int d = actor_08->owner_0c->world_8c->Get194_5EA3A0();
             if (d == 3)
                 rate *= 0.75f;
             else if (d == 4)
@@ -303,13 +303,13 @@ char C_vt628B7C::Finish_546CC0()
     T546CC0Obj* obj;
     if (!Make_546FF0((int*)&obj)) {
         SetState_4015F0(10);
-        g_6645c4->Notify_40(0x68, ((T628B7CPlayer*)actor_08->owner_0c)->id_9c, type_40, actor_08->id_04, 0);
+        g_6645c4->Notify_40(0x68, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
         return 0;
     }
-    ((T628B7CPlayer*)actor_08->owner_0c)->Count_4AEA70(type_40, -1);
+    actor_08->owner_0c->Count_4AEA70(type_40, -1);
     ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
     SetState_4015F0(1);
-    g_6645c4->Notify_40(0x66, ((T628B7CPlayer*)actor_08->owner_0c)->id_9c, type_40, actor_08->id_04, 0);
+    g_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
     ((C_vt62B5A0*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
     T546CC0Obj* u = (T546CC0Obj*)actor_08;
@@ -402,12 +402,12 @@ char C_vt628B7C::Make_546FF0(int* out)
 MATCH_FUNC(0x547080)
 int C_vt628B7C::Cancel_547080()
 {
-    ((T628B7CPlayer*)actor_08->owner_0c)->Count_4AEA70(type_40, -1);
+    actor_08->owner_0c->Count_4AEA70(type_40, -1);
     ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
     SetState_4015F0(1);
     if (!field_3c)
         ((T628B7CPlayer*)actor_08->owner_0c)->Release_59FA00(type_40);
-    g_6645c4->Notify_40(0x67, ((T628B7CPlayer*)actor_08->owner_0c)->id_9c, type_40, 0, 0);
+    g_6645c4->Notify_40(0x67, actor_08->owner_0c->player_id, type_40, 0, 0);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26b, 0, 0);
     return 1;
 }

@@ -1369,7 +1369,7 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
     if (!b || !threat)
         return;
     T5836B0Obj* m;
-    if (((T5836B0Obj*)b)->type_08->cls_16 == 0x6d)
+    if (b->master_08->cls_16 == 0x6d)
         m = (T5836B0Obj*)b;
     else
         m = (T5836B0Obj*)player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
@@ -1480,7 +1480,7 @@ void C_vt629C5C::Garrison_583930()
         for (int k = 0; k < b->units_24->count; k++) {
             T583930Obj* u = b->units_24->data[k];
             if (u && u->f180 <= 0
-                && u->owner_0c->player_id == ((T583930InfoW*)player_f4->info_f0)->id_9c
+                && u->owner_0c->player_id == player_f4->info_f0->id_9c
                 && u->type_08->cls_16 != 0x3b) {
                 T583930InfoW* info = (T583930InfoW*)player_f4->info_f0;
                 ((T583930Cmd*)info->world_8c->sim_68)->Order_58E5E0(&b, 1, -1.0f, -1.0f, 3, u->id_04);

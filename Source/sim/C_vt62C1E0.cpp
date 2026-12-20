@@ -1322,7 +1322,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         }
-        PL_5B5D00(((T5B5D00Player*)o->owner_0c)->id_9c)->Notify_11C(((T5B5D00Player*)o->owner_0c)->id_9c, ((T5B5D00Player*)o->owner_0c)->id_9c, msg, o->id_04, 0, 0);
+        PL_5B5D00(o->owner_0c->player_id)->Notify_11C(o->owner_0c->player_id, o->owner_0c->player_id, msg, o->id_04, 0, 0);
         return;
     case 104:
         o = world_41C->GetObject_5EA420(a4);
@@ -1333,7 +1333,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
             if (o && SCR_5B5D00->map_1068)
                 SCR_5B5D00->map_1068->AddPing_5C3260(o, 1);
         }
-        PL_5B5D00(((T5B5D00Player*)o->owner_0c)->id_9c)->Notify_11C(((T5B5D00Player*)o->owner_0c)->id_9c, ((T5B5D00Player*)o->owner_0c)->id_9c, msg, o->id_04, 0, 0);
+        PL_5B5D00(o->owner_0c->player_id)->Notify_11C(o->owner_0c->player_id, o->owner_0c->player_id, msg, o->id_04, 0, 0);
         return;
     case 107:
         slot_017(0xbca, player);
@@ -1469,7 +1469,7 @@ void C_vt62C1E0::Notify_5B5D00(int msg, int player, int a3, int a4, int a5)
         if (((C_vt62C9CC*)world_41C)->field_200)
             break;
         for (i = 1; i < world_41C->player_count_48; i++)
-            PL_5B5D00(i)->Notify_11C(((T5B5D00Player*)o->owner_0c)->id_9c, i, 0x6c, o->id_04, 0, 0);
+            PL_5B5D00(i)->Notify_11C(o->owner_0c->player_id, i, 0x6c, o->id_04, 0, 0);
         return;
     case 109:
         if (field_149c == 0)

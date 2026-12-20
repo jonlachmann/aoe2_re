@@ -247,11 +247,11 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                 if (list[j] == -1 || list[j] == a->id_04)
                     continue;
                 C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
-                short ca = ((S622368Obj*)a->master_08)->s16;
-                if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->master_08)->s16 != 4 && ((S622368Obj*)b->master_08)->s16 != 0x3a)
+                short ca = a->master_08->cls_16;
+                if ((ca == 4 || ca == 0x3a) && b->master_08->cls_16 != 4 && b->master_08->cls_16 != 0x3a)
                     continue;
                 if (ca != 4 && ca != 0x3a) {
-                    short cb = ((S622368Obj*)b->master_08)->s16;
+                    short cb = b->master_08->cls_16;
                     if (cb == 4 || cb == 0x3a)
                         continue;
                 }
@@ -283,11 +283,11 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             if (list[j] == -1 || list[j] == bestId)
                 continue;
             C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
-            short ca = ((S622368Obj*)a->master_08)->s16;
-            if ((ca == 4 || ca == 0x3a) && ((S622368Obj*)b->master_08)->s16 != 4 && ((S622368Obj*)b->master_08)->s16 != 0x3a)
+            short ca = a->master_08->cls_16;
+            if ((ca == 4 || ca == 0x3a) && b->master_08->cls_16 != 4 && b->master_08->cls_16 != 0x3a)
                 continue;
             if (ca != 4 && ca != 0x3a) {
-                short cb = ((S622368Obj*)b->master_08)->s16;
+                short cb = b->master_08->cls_16;
                 if (cb == 4 || cb == 0x3a)
                     continue;
             }

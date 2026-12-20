@@ -1471,7 +1471,7 @@ void C_vt627094::Save_529B90(int fd)
     if (!sprite_10)
         target = -1;
     else
-        target = ((Target529B90*)sprite_10)->id_72;
+        target = sprite_10->field_72;
     sub_4BEBD0(fd, &target, 2);
     int link;
     if (!inside_obj_20)
