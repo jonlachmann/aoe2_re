@@ -47,7 +47,7 @@ C_TribePopUpHelp* C_TribePopUpHelp::D_45A5C0(int flags)
 MATCH_FUNC(0x45A510)
 C_TribePopUpHelp* C_TribePopUpHelp::Init_45A510()
 {
-    ((C_vt621F6C*)this)->Hook_4A0270();
+    this->Hook_4A0270();
     field_180 = 0xc;
     field_f8 = 0;
     field_fc = 0;
@@ -124,7 +124,7 @@ int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h,
                                     int a14)
 {
     int fonts[4];
-    ((C_vt621F6C*)this)->Setup_4A0460(a1, a2, a3, a4, w, h, 0);
+    this->Setup_4A0460(a1, a2, a3, a4, w, h, 0);
     SetStyle_F4(0, 0, 0, 0, 0, 0, 0);
     ((S45SetBulk*)this)->SetByte_45AF60(0);
     txt_188 = (C_pnl_txt*)new C_pnl_txt_4B9F70;
@@ -191,7 +191,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
     T45A820Metrics tm;
     *o = new T45A820Pop;
     if (!*o || *(int*)((char*)*o + 0xdc)) {
-        ((T45A820Err*)this)->err_dc = 1;
+        this->error_dc = 1;
         return 0;
     }
     buf[0] = 0;
@@ -236,7 +236,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
     }
     if (!(*o)->Setup_45A670((int)((C_vt621F6C*)parent)->GetRenderArea_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
                             0, 0, 0, 0, 0)) {
-        ((T45A820Err*)this)->err_dc = 1;
+        this->error_dc = 1;
         return 0;
     }
     (*o)->field_150 = a8;
@@ -282,7 +282,7 @@ int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 WIP_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 {
-    ((C_vt621F6C*)this)->M_4A0890(a1, a2, w, h);
+    this->M_4A0890(a1, a2, w, h);
     field_f8 = 0;
     if (txt_188)
     {
@@ -323,7 +323,7 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
     field_f8 = 0;
     if (icons && icons->count > 0)
     {
-        ((C_vt621F6C*)this)->SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
+        this->SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0, 0, 0, 0);
         int per = (w - (border_198 + 0x1e) * 2) / 64;
         int col = 1;
         int rows = icons->count / per;
@@ -366,7 +366,7 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
         return;
     }
     field_fc = 0;
-    ((C_vt621F6C*)this)->slot_07(x, y, w, h);
+    this->slot_07(x, y, w, h);
 }
 #endif
 
@@ -707,7 +707,7 @@ void C_TribePopUpHelp::SetFocus_4A1E20(int v)
     have_focus_78 = v;
     SetRedraw_20(1);
     if (curr_child_3c) {
-        T4A1E20Sub* sub = curr_child_3c;
+        T4A1E20Sub* sub = ((T4A1E20Sub*)curr_child_3c);
         sub->Vat_d0(have_focus_78);
     }
 }
@@ -731,9 +731,9 @@ int C_TribePopUpHelp::M_4A1440()
     {
         for (T4A2280Node* n = first_child_58; n; n = n->field_8)
             ((T4A1440Obj*)n->field_0)->Vt_08(need_redraw_38);
-        if (parent_40 != 0 && ((T4A1440Field40*)parent_40)->field_7c != 0)
+        if (((int)parent_40) != 0 && parent_40->overlap_children_7c != 0)
             ((T4A1440Field40*)parent_40)->Vt_09((int)this, (int)this, need_redraw_38);
-        this->slot_12();
+        this->Draw_30();
         need_redraw_38 = 0;
         just_drawn_84 = 1;
     }

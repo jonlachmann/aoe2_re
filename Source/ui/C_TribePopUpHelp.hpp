@@ -130,75 +130,13 @@ struct HelpIcons_45ABD0 {
     int c[5];                     // +0x2C
 };
 
-class C_TribePopUpHelp {
+class C_TribePopUpHelp : public C_vt621F6C {
 public:
     // 0x407C20/0x407C40: shared return-0 bodies (merged from the old gfx/ view)
     int Nop_407C20(int a, int b, int c);
     int Nop_407C40(int a, int b, int c, int d, int e);
-    virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04(unsigned char color);   // +0x10
-    virtual void SetActive_14(int active);   // +0x14 set active
-    virtual void slot_06();
-    virtual void slot_07();
-    virtual void SetRedraw_20(int v);  // +0x20
-    virtual void slot_09(int a1, int a2, int a3); // +0x24
-    virtual void slot_10();       // +0x28
-    virtual void slot_11();       // +0x2C
-    virtual void slot_12();       // +0x30
-    virtual void slot_13();       // +0x34
-    virtual void slot_14();       // +0x38
-    virtual void slot_15();       // +0x3C
-    virtual void slot_16();       // +0x40
-    virtual void slot_17();       // +0x44
-    virtual void slot_18();       // +0x48
-    virtual void slot_19();       // +0x4C
-    virtual void slot_20();       // +0x50
-    virtual void slot_21();       // +0x54
-    virtual void slot_22(); virtual void slot_23(); virtual void slot_24(); virtual void slot_25();
-    virtual void slot_26(); virtual void slot_27(); virtual void slot_28(); virtual void slot_29();
-    virtual void slot_30(); virtual void slot_31(); virtual void slot_32(); virtual void slot_33();
-    virtual void slot_34(); virtual void slot_35(); virtual void slot_36(); virtual void slot_37();
-    virtual void slot_38(); virtual void slot_39(); virtual void slot_40(); virtual void slot_41();
-    virtual void slot_42(); virtual void slot_43(); virtual void slot_44(); virtual void slot_45();
-    virtual void slot_46(); virtual void slot_47(); virtual void slot_48(); virtual void slot_49();
-    virtual void slot_50(); virtual void slot_51(); virtual void slot_52(); virtual void slot_53();
-    virtual void slot_54(); virtual void slot_55(); virtual void slot_56(); virtual void slot_57();
-    virtual void slot_58(); virtual void slot_59(); virtual void slot_60();
     virtual void SetStyle_F4(int style, int c0, int c1, int c2, int c3, int c4, int c5); // +0xF4 (slot 61)
 
-    char pad_04[0x0c - 4];
-    int x_0c;                 // +0x0C x
-    int y_10;                 // +0x10 y
-    int width_14;                 // +0x14 width
-    int height_18;                 // +0x18 height
-    char pad_1c[0x20 - 0x1c];
-    class TDrawArea* render_area_20;  // +0x20 draw area (0x4A1440 gates on its +0x04)
-    char pad_24[0x38 - 0x24];
-    int need_redraw_38;                 // +0x38 active data
-    T4A1E20Sub* curr_child_3c;         // +0x3C
-    int parent_40;                 // +0x40 gate object
-    void *f_44;  // +0x44
-    void *f_48;  // +0x48
-    void *f_4c;  // +0x4C
-    void *f_50;  // +0x50
-    void *f_54;  // +0x54
-    T4A2280Node* first_child_58;        // +0x58 node chain head
-    char pad_5c[0x6c - 0x5c];
-    int active_6c;                 // +0x6C
-    int visible_70;                 // +0x70
-    char pad_74[0x78 - 0x74];
-    int have_focus_78;                 // +0x78
-    char pad_7c[0x84 - 0x7c];
-    int just_drawn_84;                 // +0x84
-    char pad_88_2[0x4];
-    int f_8c;  // +0x8C aka field_8c
-    char pad_90[0x63];
-    unsigned char f_f3;  // +0xF3 aka field_f3
-    unsigned char fill_bg_f4;       // +0xF4
-    char pad_f5[0xf8 - 0xf5];
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC
     struct Spot { int a, b, c, d, e; } spot_100[4];   // +0x100 hot spots
