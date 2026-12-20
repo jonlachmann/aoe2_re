@@ -272,7 +272,7 @@ char TB5Tech::M_590793(short idx, float v)
     {
         *(float*)((char*)table_00 + (idx << 4)) += v;
         mul = (float)src_08->recs_0[idx].w26;
-        x = *(float*)((char*)(*(char**)((char*)field_0c + 0xa8)) + 0x158);
+        x = *(float*)((char*)(((char *)field_0c->attrs)) + 0x158);
         if (x > g_61c584)
             mul *= x;
         if (!(*(float*)((char*)table_00 + (idx << 4)) < (float)((short*)((char*)table_00 + (idx << 4)))[6] + mul)) {
@@ -3566,7 +3566,7 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         TB5Obj* r = ((TB5Obj*)world_8c->GetObject_5EA420(a4));
         if (!r)
             return;
-        int id = *(int*)(*(char**)((char*)r + 0xc) + 0x9c);
+        int id = *(int*)(((char *)r->owner_0c) + 0x9c);
         ((TB5View1348*)((char*)view_1068 + 0x1348))->Add_40CD50(id, 0, 0xa);
         return;
     }

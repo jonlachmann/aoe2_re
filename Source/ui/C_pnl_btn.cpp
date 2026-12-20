@@ -28,12 +28,12 @@ void C_pnl_btn::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
                           unsigned char g)
 {
     this->bevelStyle_2b8 = a;
-    *(unsigned char*)((char*)this + 0x2bc) = b;
-    *(unsigned char*)((char*)this + 0x2bd) = c;
-    *(unsigned char*)((char*)this + 0x2be) = d;
-    *(unsigned char*)((char*)this + 0x2bf) = e;
-    *(unsigned char*)((char*)this + 0x2c0) = f;
-    *(unsigned char*)((char*)this + 0x2c1) = g;
+    this->bevelColors_2bc[0] = b;
+    this->bevelColors_2bc[1] = c;
+    this->bevelColors_2bc[2] = d;
+    this->bevelColors_2bc[3] = e;
+    this->bevelColors_2bc[4] = f;
+    this->bevelColors_2bc[5] = g;
 }
 
 MATCH_FUNC(0x4AF9F0)

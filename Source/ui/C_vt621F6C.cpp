@@ -228,7 +228,7 @@ void C_vt621F6C::Hook_4A08C0(int a1)
     int* p = (int*)render_area_20;
     if (g_61c30c(*(int*)((char*)p + 4)) == 0)
         return;
-    g_61c278(*(int*)((char*)render_area_20 + 4), (int)((char*)this + 0x24), 0);
+    g_61c278(((int)render_area_20->hwnd_4), (int)((char*)this + 0x24), 0);
 }
 
 // 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
@@ -517,7 +517,7 @@ MATCH_FUNC(0x4A2370)
 C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
     : C_vt621F6C_4A00E0(a1)
 {
-    *(int*)((char*)this + 0) = 0x622060;
+    this->field_00 = 0x622060;
     ((C_vt622060*)this)->Init_4A2AC0();
 }
 
@@ -912,10 +912,10 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
     {
         SetInt_4A38F0(1);
         SetInt_4A3900(0);
-        if (*(int*)(*(int*)((char*)this + 0x20) + 0x18) >= 0x400 &&
+        if (*(int*)(((int)this->render_area_20) + 0x18) >= 0x400 &&
             sub_5FF460(bg2Pic, "none") != 0)
         {
-            if (*(int*)(*(int*)((char*)this + 0x20) + 0x18) < 0x500)
+            if (*(int*)(((int)this->render_area_20) + 0x18) < 0x500)
             {
                 M_4A3430(bg2Pic, bg2PicId);
                 M_4A35A0(bg2Pal, bg2PalId);
@@ -974,12 +974,12 @@ void C_vt622060::Init_4A2AC0()
     this->bg_mode_31C = 0;
     this->draw_fill_320 = 0;
     this->draw_bevel_324 = 0;
-    *(unsigned char*)((char*)this + 0x328) = 0;
-    *(unsigned char*)((char*)this + 0x329) = 0;
-    *(unsigned char*)((char*)this + 0x32a) = 0;
-    *(unsigned char*)((char*)this + 0x32b) = 0;
-    *(unsigned char*)((char*)this + 0x32c) = 0;
-    *(unsigned char*)((char*)this + 0x32d) = 0;
+    this->bevel_colors_328[0] = 0;
+    this->bevel_colors_328[1] = 0;
+    this->bevel_colors_328[2] = 0;
+    this->bevel_colors_328[3] = 0;
+    this->bevel_colors_328[4] = 0;
+    this->bevel_colors_328[5] = 0;
     this->btn_color0_330 = 0xffffff;
     this->btn_color0b_334 = 0;
     this->btn_color1_338 = 0xffff;
@@ -1078,7 +1078,7 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
         delete this->bg_pic_208;
         *(void**)((char*)this + 0x208) = 0;
     }
-    return *(int*)((char*)this + 0x208) != 0;
+    return ((int)this->bg_pic_208) != 0;
 }
 
 // 0x4A35A0 — sibling of 0x4A3430 for the +0x20C entry. Same release/load/build/
@@ -1114,7 +1114,7 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
         delete this->bg_pic_alt_20C;
         *(void**)((char*)this + 0x20c) = 0;
     }
-    return *(int*)((char*)this + 0x20c) != 0;
+    return ((int)this->bg_pic_alt_20C) != 0;
 }
 
 // 0x4A3710 — record the two selector bytes and publish a counter from the
@@ -1165,7 +1165,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
         if (cv_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
         {
             T4233E0_4233E0* obj =
-                new T4233E0_4233E0(*(int*)((char*)this + 0x20),
+                new T4233E0_4233E0(((int)this->render_area_20),
                                    *(int*)((char*)this + 0x464), 0,
                                    (char*)pPalEntries);
             *(void**)((char*)this + 0x460) = obj;
@@ -1462,7 +1462,7 @@ void* T4A5C10::Other_4A5C10(int a2)
         if (*(unsigned char*)(self + 0x214) != 0
             || *(int*)(self + 0x318) >= 0)
         {
-            int v3 = *(int*)((char*)g_6645c4 + 0x1e8);
+            int v3 = ((int)g_6645c4->mousePtr_1E8);
             if (v3 != 0)
                 ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
                     (char*)(self + 0x214), *(int*)(self + 0x318), 0);

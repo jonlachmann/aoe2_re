@@ -474,7 +474,7 @@ int C_vt628280::Stop_53F070()
 MATCH_FUNC(0x53F060)
 int C_vt628280::Get_53F060()
 {
-    int* p = *(int**)((char*)actor_08 + 8);
+    int* p = ((int *)actor_08->master_08);
     return *(int*)((char*)p + 0x11c);
 }
 

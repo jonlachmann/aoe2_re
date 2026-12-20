@@ -809,7 +809,7 @@ public:
 };
 class C_vt6286E8_5426A0 : public C_vt61D2C0 {
 public:
-    S589AF0* Type() { return *(S589AF0**)((char*)this + 0x30); }
+    S589AF0* Type() { return this->task_30; }
     U6286E8* Unit() { return (U6286E8*)actor_08; }
     int DropId() {
         int id = -1;

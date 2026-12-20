@@ -4837,7 +4837,7 @@ char C_scr_game::Check_4E8230(int a2)
 MATCH_FUNC(0x4E8270)
 int C_scr_game::Get_4E8270(int index)
 {
-    int* p = *(int**)((char*)game_1200 + 0x4c);
+    int* p = ((int *)game_1200->objs_4c);
     return *(short*)((char*)p[index] + 0x4f8);
 }
 

@@ -448,7 +448,7 @@ int C_cluster_5942E0::Links_594790(S595380Rec* row)
         S595470Rec* r = Find_595470(id);
         if (r)
         {
-            *(int*)((char*)r + 8) = 4;
+            r->f8 = 4;
             Root_594930(r);
         }
     }

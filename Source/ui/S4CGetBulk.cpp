@@ -263,14 +263,14 @@ char* S4CGetBulk::RulesFile_4CEAF0(int index, int build_list)
 MATCH_FUNC(0x4CE680)
 int S4CGetBulk::Get_4CE680()
 {
-    return *(int*)((char*)this + 0x1050);
+    return ((int)this->str_1050);
 }
 
 // 0x4CE690 — the second +0x1054 owned-string pointer.
 MATCH_FUNC(0x4CE690)
 int S4CGetBulk::Get_4CE690()
 {
-    return *(int*)((char*)this + 0x1054);
+    return ((int)this->str_1054);
 }
 
 // 0x4CE6A0 — the first inline path buffer at +0x156c.
@@ -341,7 +341,7 @@ int S4CGetBulk::Type_4CECF0(int player)
 MATCH_FUNC(0x4CF6F0)
 char S4CGetBulk::Get_4CF6F0()
 {
-    return *(char*)((char*)this + 0xc);
+    return this->name_00[12];
 }
 
 // 0x4CF700 — set the +0x1054 owned string: an existing value is appended to,

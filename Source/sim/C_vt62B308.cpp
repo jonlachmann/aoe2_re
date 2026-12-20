@@ -225,12 +225,12 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
 
     if (x0 < 0)
         x0 = 0;
-    if (x1 >= *(int*)((char*)this + 8))
-        x1 = *(int*)((char*)this + 8) - 1;
+    if (x1 >= this->width)
+        x1 = this->width - 1;
     if (y0 < 0)
         y0 = 0;
-    if (y1 >= *(int*)((char*)this + 0xc))
-        y1 = *(int*)((char*)this + 0xc) - 1;
+    if (y1 >= this->height)
+        y1 = this->height - 1;
 
     if (((T59ABF0*)this)->M_59ABF0(a4))
     {
@@ -239,7 +239,7 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
             for (int xx = x0; xx <= x1; xx++)
             {
                 if (((T59AF30*)this)->Free_59AF30(xx, yy))
-                    ((T481AA0*)this)->SetTerrain_481AA0(*(void**)((char*)this + 0x8ee8), xx, yy, a4, 0, 0);
+                    ((T481AA0*)this)->SetTerrain_481AA0(((void *)this->world_8ee8), xx, yy, a4, 0, 0);
             }
         }
     }
@@ -248,7 +248,7 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
         for (int yy = y0; yy <= y1; yy++)
         {
             for (int xx = x0; xx <= x1; xx++)
-                ((T481AA0*)this)->SetTerrain_481AA0(*(void**)((char*)this + 0x8ee8), xx, yy, a4, 0, 0);
+                ((T481AA0*)this)->SetTerrain_481AA0(((void *)this->world_8ee8), xx, yy, a4, 0, 0);
         }
     }
     return true;
@@ -573,7 +573,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
     switch (dir)
     {
     case 0:
-        if (++x >= *(int*)((char*)this + 8))
+        if (++x >= this->width)
             return;
         break;
     case 1:
@@ -587,7 +587,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
         --y;
         break;
     case 3:
-        if (++y >= *(int*)((char*)this + 0xc))
+        if (++y >= this->height)
             return;
         break;
     default:
@@ -890,8 +890,8 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     *(int*)((char*)this + 0x9174) = qx;
     *(int*)((char*)this + 0x9178) = qy;
     if ((oldx == qx && *(int*)((char*)this + 0x9170) == qy) ||
-        qx * 3 + 2 >= *(int*)((char*)this + 8) ||
-        qy * 3 + 2 >= *(int*)((char*)this + 0xc) || qx < 0 || qy < 0)
+        qx * 3 + 2 >= this->width ||
+        qy * 3 + 2 >= this->height || qx < 0 || qy < 0)
         return 0;
     if (oldx != -1)
     {
@@ -1318,7 +1318,7 @@ public:
 MATCH_FUNC(0x599820)
 void C_vt62B308::Vt_599820(int a1)
 {
-    *(void**)((char*)this + 0x8ee4) = (void*)new TNew599820(a1);
+    this->zone_8ee4 = (void*)new TNew599820(a1);
 }
 
 // 0x599880 — build the 0x5720-byte C_vt4C9FA0 object (ctor 4C9FA0 with the
@@ -1331,6 +1331,6 @@ public:
 MATCH_FUNC(0x599880)
 void C_vt62B308::Vt_599880(int p1, int p2, int p3, int p4)
 {
-    *(void**)((char*)this + 0x8ee4) = (void*)new TNew599880(p2, p3, p4, p1);
+    this->zone_8ee4 = (void*)new TNew599880(p2, p3, p4, p1);
 }
 #endif

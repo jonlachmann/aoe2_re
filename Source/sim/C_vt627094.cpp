@@ -1448,7 +1448,7 @@ MATCH_FUNC(0x529B60)
 int C_vt627094::Get_529B60(__int16 a2)
 {
     if (a2 >= 0) {
-        int* v2 = *(int**)((char*)this->owner_0c + 140);
+        int* v2 = ((int *)this->owner_0c->world_8c);
         if (a2 < *(__int16*)((char*)v2 + 64))
             return *(int*)((char*)*(int*)((char*)v2 + 68) + 4 * a2);
     }

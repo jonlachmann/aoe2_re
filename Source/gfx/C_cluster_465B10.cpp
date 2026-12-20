@@ -17,17 +17,17 @@ C_cluster_465B10* C_cluster_465B10::Init_465B10()
 {
     int zero = 0;
     *(int*)((char*)this) = zero;
-    *(int*)((char*)this + 4) = zero;
-    *(int*)((char*)this + 8) = zero;
+    this->count_04 = zero;
+    this->cap_08 = zero;
     *(int*)((char*)this + 0xc) = zero;
-    *(int*)((char*)this + 0x10) = zero;
-    *(int*)((char*)this + 0x14) = zero;
-    *(int*)((char*)this + 0x18) = zero;
-    *(int*)((char*)this + 0x1c) = zero;
-    *(int*)((char*)this + 0x20) = zero;
-    *(int*)((char*)this + 0x24) = zero;
+    this->total_10 = zero;
+    this->cols_14 = zero;
+    this->rows_18 = zero;
+    this->field_1c = zero;
+    this->field_20 = zero;
+    this->field_24 = zero;
     *(int*)((char*)this + 0x28) = zero;
-    *(int*)((char*)this + 0x2c) = zero;
+    this->field_2c = zero;
     *(int*)((char*)this + 0x30) = 0x3f800000;
     *(int*)((char*)this + 0x34) = zero;
     *(int*)((char*)this + 0x38) = zero;
@@ -81,7 +81,7 @@ extern void __cdecl sub_4656D0(int n, int* rows, int* cols);
 extern int g_66d3e4[50];
 extern const float g_6209f0;   // 5.0
 extern const float g_6209f4;   // 3.0
-#define RankW(p) (*(float*)((char*)(p) + 0x20))
+#define RankW(p) ((p)->speed_20)
 static inline void VZero3(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 static inline void VSub(Vector3& a, const Vector3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; }
 #pragma intrinsic(memset)

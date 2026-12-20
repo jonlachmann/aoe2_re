@@ -315,12 +315,12 @@ void C_cluster_4A6990::ReleaseEntry_4A6DD0()
         return;
     if (!entry_10)
         return;
-    if (*(char*)((char*)*(T4A6World**)((char*)g_6645c4 + 0x41c) + 0x29))
+    if (*(char*)((char*)((T4A6World *)g_6645c4->world_41C) + 0x29))
         return;
     entry_10->field_28--;
     if (entry_10->field_28 > 0)
         return;
-    (*(T4A6World**)((char*)g_6645c4 + 0x41c))->RemovePath_5EAD90(entry_10);
+    (((T4A6World *)g_6645c4->world_41C))->RemovePath_5EAD90(entry_10);
     entry_10 = 0;
     entryId_14 = -1;
 }

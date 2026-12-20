@@ -229,7 +229,7 @@ void S520410::M_520410(int a1, int a2)
         return;
     unsigned int scaled = (unsigned int)(field_254 - field_250) * (unsigned int)(a1 + 0x2710) / 0x2710u;
     field_298 = scaled;
-    field_14 = g_61C3D4(field_128, (int*)((char*)this + 0x280), 0);
+    field_14 = g_61C3D4(field_128, (&this->field_280), 0);
 }
 
 // 0x520470 — queue a sound (and its byte arg) unless the queue is full or

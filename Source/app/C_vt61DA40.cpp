@@ -54,7 +54,7 @@ MATCH_FUNC(0x41A060)
 int C_vt61DA40::Get_41A060(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    return *(int*)((char*)this + 0x8);
+    return ((int)this->field_08);
 }
 
 MATCH_FUNC(0x41A070)

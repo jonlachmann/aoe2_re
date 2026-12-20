@@ -171,7 +171,7 @@ char C_vt6239A8::Generate_4C56B0()
     Log_4C56B0() = new T4C56B0Log();
     Log_4C56B0()->Open_440D40("aoe_rmap", 0);
     sub_4378C0_2(g_73fe44, "Initiating random map Script generation.");
-    SetMap_4BF610(*(void**)((char*)world_140 + 0x34));
+    SetMap_4BF610(((void *)world_140->map_34));
     Clear_4BF590();
     InitGrid_4BF4B0();
     ((T4C56B0VT*)this)->Slot_2C();
@@ -1378,7 +1378,7 @@ MATCH_FUNC(0x4C8E20)
 char C_vt6239A8::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68 + -0x23;
-    int* b = (int*)((char*)this + 0x2f7dc);
+    int* b = (&this->arg_int_2f7dc[0]);
     switch (v)
     {
     case 0: this->cliff_min_count_26f50 = b[0]; return 1;
@@ -1845,31 +1845,31 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
         {
             *(int*)((char*)this + 0x1538 +
                 (this->connect_cur_2f64c * 359 + j) * 4) =
-                ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
+                ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68;
         }
         return 1;
     }
     case 1:
         *(int*)((char*)this + 0x1538 +
             (row * 359 +
-             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
-            ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f980))->id_68;
+             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
+            ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[1]))->id_68;
         return 1;
     case 2:
         *(float*)((char*)this + 0x15d8 +
             (row * 359 +
-             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
-            (float)*(int*)((char*)this + 0x2f7e0);
+             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
+            (float)this->arg_int_2f7dc[1];
         return 1;
     case 3:
         *(int*)((char*)this + 0x13f8 +
             (row * 359 +
-             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
-            *(int*)((char*)this + 0x2f7e0);
+             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
+            this->arg_int_2f7dc[1];
         *(int*)((char*)this + 0x1498 +
             (this->connect_cur_2f64c * 359 +
-             ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68) * 4) =
-            *(int*)((char*)this + 0x2f7e4);
+             ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68) * 4) =
+            this->arg_int_2f7dc[2];
         break;
     default:
         break;
@@ -1901,7 +1901,7 @@ char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         if (a1->id_68 != 0x50)
             return 1;
         i = this->elev_count_aa4;
-        int end = *(int*)((char*)this + 0x2f7dc) + i;
+        int end = this->arg_int_2f7dc[0] + i;
         this->elev_first_2f4b4 = i;
         this->elev_count_aa4 = end;
         this->elev_last_2f4b8 = end;
@@ -1925,11 +1925,11 @@ char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         {
         case 62:
         {
-            if (*(int*)((char*)this + 0x2f7dc) > 0)
+            if (this->arg_int_2f7dc[0] > 0)
             {
                     for (i = this->elev_first_2f4b4 + 1; i < this->elev_last_2f4b8; i++)
                     *(int*)((char*)this + i * 0x18 + 0x168) =
-                        *(int*)((char*)this + 0x2f7dc);
+                        this->arg_int_2f7dc[0];
             }
             return 1;
         }
@@ -1937,21 +1937,21 @@ char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 0x18 + 0x170) =
-                    ((RmsCmd_4C7900*)*(void**)((char*)this + 0x2f97c))->id_68;
+                    ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68;
             return 1;
         }
         case 26:
         {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 0x18 + 0x164) =
-                    *(int*)((char*)this + 0x2f7dc);
+                    this->arg_int_2f7dc[0];
             return 1;
         }
         case 55:
         {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
                 *(int*)((char*)this + i * 0x18 + 0x15c) =
-                    *(int*)((char*)this + 0x2f7dc);
+                    this->arg_int_2f7dc[0];
             return 1;
         }
         case 56:

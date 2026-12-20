@@ -2013,7 +2013,7 @@ void C_global_66451C::DropPlayer_429770(int slot, int id)
 // 0x429930 — send a chat line as message '{' (text at +0x11, length +0x0C,
 // at most 0xFF) to the host; in a lobby-less game (+0x1C) just print it
 // through the app's +0x1CC log.
-#define APP_LOG_429930 (*(int*)((char*)g_6645c4 + 0x1cc))
+#define APP_LOG_429930 (((int)g_6645c4->field_1CC))
 struct Msg429930 {
     char type;                    // +0x00 '{'
     char pad_1[0xb];
@@ -2880,7 +2880,7 @@ struct Hdr42BAF0 {
 typedef void (__cdecl *Log5Fn_42BAF0)(int h, const char* s, int a, int b, int c);
 typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
 #define Flags42BAF0 ((int*)((char*)this + 0x1da4))
-#define TxBytes42BAF0 (*(unsigned int*)((char*)this + 0x4710))
+#define TxBytes42BAF0 (this->f_4710)
 // guided search 2026-12-17: blk 17 -> 12 via L2970: ternary `gtdEnabled_1dcc ? "GTD" : "!GTD"` -> if/else of two statements
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
 // Tried goto fail placed after tag body with QueueGtd fallthrough (39), explicit goto tag from failure/non-GTD arms (12),
@@ -4035,7 +4035,7 @@ void C_global_66451C::InitPlayerList_42DE50()
     ((Log2Fn_42DE50)sub_4378C0)(g_669558, "Initialize Player List");
     for (int i = 1; i <= count_12d8; i++)
         InitPlayer_42DEC0(i, 0, (int)&g_64DB20, (int)&g_64DB20);
-    int* p = (int*)((char*)this + 0x46c0);
+    int* p = (&this->array_46bc[1]);
     sharedDirty_1e30 = 0;
     *(int*)((char*)this + 0x1e34) = 0;
     for (int j = 8; j; j--)
@@ -4384,7 +4384,7 @@ long C_global_66451C::HostSession_42E730(int a1, int a2, int a3)
     this->field_3528 = 0;
     this->field_3524 = 1;
     ((T42E730Fmt*)g_66450c)->M_438FA0(block_1ff0, a1);
-    *(int*)((char*)this + 0x2000) = a2;
+    this->block_1ff0[4] = a2;
     for (int i = 0; i < 10; i++)
         savedPos_2014[i] = 0xe;
     multiplayer_10e4 = 1;

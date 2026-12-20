@@ -864,7 +864,7 @@ int C_vt61C8E4::M_4053F0()
             }
         }
     }
-    return ((T4053F0Inner*)*(int*)((char*)this->actor_08 + 8))->field_18;
+    return ((T4053F0Inner*)((int)this->actor_08->master_08))->field_18;
 }
 
 #ifndef MATCHED_NATIVE

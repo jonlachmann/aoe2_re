@@ -48,7 +48,7 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
     this->cap_9040 = 0;
     this->n_9044 = 0;
     this->preload_9038 = 0;
-    int* t = (int*)((char*)this + 0x9048);
+    int* t = (&this->tab_9048[0]);
     for (int i = 0; i < 0x11; i++) {
         t[0x33] = 0;
         t[0] = 0;
@@ -346,13 +346,13 @@ void C_vt6213C0::Make_47C180(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x47C1F0)
 void C_vt6213C0::SetByte_47C1F0(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x8ecd) = v;
+    this->all_visible_8ecd = v;
 }
 
 MATCH_FUNC(0x47C200)
 void C_vt6213C0::SetByte_47C200(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x8ece) = v;
+    this->no_fog_8ece = v;
 }
 
 // 0x47C6B0 — initialise every tile to the given terrain/elevation with all

@@ -597,13 +597,13 @@ void S589AF0::Save_589F20(int fd)
     sub_4BEBD0(fd, &kind_10, 1);
     sub_4BEBD0(fd, &live_11, 1);
     sub_4BEBD0(fd, &pickForBuild_12, 1);
-    id = (moveGfx_34 == 0) ? -1 : *(short*)((char*)moveGfx_34 + 0x72);
+    id = (moveGfx_34 == 0) ? -1 : moveGfx_34->field_72;
     sub_4BEBD0(fd, &id, 2);
-    id = (procGfx_38 == 0) ? -1 : *(short*)((char*)procGfx_38 + 0x72);
+    id = (procGfx_38 == 0) ? -1 : procGfx_38->field_72;
     sub_4BEBD0(fd, &id, 2);
-    id = (workGfx_3c == 0) ? -1 : *(short*)((char*)workGfx_3c + 0x72);
+    id = (workGfx_3c == 0) ? -1 : workGfx_3c->field_72;
     sub_4BEBD0(fd, &id, 2);
-    id = (carryGfx_40 == 0) ? -1 : *(short*)((char*)carryGfx_40 + 0x72);
+    id = (carryGfx_40 == 0) ? -1 : carryGfx_40->field_72;
     sub_4BEBD0(fd, &id, 2);
     id = (gatherSnd_44 == 0) ? -1 : *(short*)((char*)gatherSnd_44 + 0xc);
     sub_4BEBD0(fd, &id, 2);

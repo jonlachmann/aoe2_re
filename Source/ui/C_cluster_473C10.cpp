@@ -268,7 +268,7 @@ int C_vt620C7C::Load_473EE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
             sub_5F90B0(p);
         }
     }
-    actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
     return 1;
 #else
     return 1;
@@ -292,7 +292,7 @@ int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
     run_pattern_118 = (char)c118;
     attack_sound_110 = a >= 0 ? tbl3[a] : 0;
     move_sound_114 = b >= 0 ? tbl3[b] : 0;
-    actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
     default_task_FC = -1;
     for (int i = 0; i < actions_F8->count; i++) {
         if (actions_F8->items[i]->isDefault_04) {
@@ -328,7 +328,7 @@ int C_vt620C7C::Load_474160(int fd, void** tbl, int a3, int a4)
     // world (app +0x41C) action-list table +0x18C, 4-byte guest pointers
     actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(*(unsigned int*)((char*)g_6645c4 + 0x41c)) + 0x18c)))[id_10];
 #else
-    actions_F8 = ((TMasterActList**)*(char**)(*(char**)((char*)g_6645c4 + 0x41c) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
 #endif
     sub_4BE980(fd, &search_radius_100, 4);
     sub_4BE980(fd, &work_rate_104, 4);

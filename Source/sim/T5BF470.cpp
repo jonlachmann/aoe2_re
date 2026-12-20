@@ -338,7 +338,7 @@ int T5BF470::Move_5BF790(int from, int to)
 MATCH_FUNC(0x5BF820)
 int T5BF470::Get_5BF820()
 {
-    return *(int*)((char*)this + 0x30);
+    return this->count_30;
 }
 
 #ifndef MATCHED_NATIVE   // guest array_28 store; VC6-only like its neighbours
@@ -411,7 +411,7 @@ bool T5BF470::Remove_5BF990(int index)
 MATCH_FUNC(0x5BFA50)
 int T5BF470::Get_5BFA50()
 {
-    return *(int*)((char*)this + 0x2c);
+    return this->effOrder_2c;
 }
 
 #ifndef MATCHED_NATIVE
@@ -449,13 +449,13 @@ void T5BF470::SetName_5BFAF0(int a1)
 MATCH_FUNC(0x5BFB10)
 void T5BF470::SetByte_5BFB10(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x5) = v;
+    this->active_5 = v;
 }
 
 MATCH_FUNC(0x5BFB20)
 void T5BF470::SetInt_5BFB20(int v)
 {
-    *(int*)((char*)this + 0x8) = v;
+    this->order_8 = v;
 }
 
 // 0x5BFB30 — description text (0x499C40 assign) and string id.
@@ -484,13 +484,13 @@ void T5BF470::SetState_5BFB50(int state)
 MATCH_FUNC(0x5BFBA0)
 void T5BF470::SetByte_5BFBA0(unsigned char v)
 {
-    *(unsigned char*)((char*)this + 0x4) = v;
+    this->loop_4 = v;
 }
 
 MATCH_FUNC(0x5BFBB0)
 void S5BFBB0::Get_5BFBB0(int* out)
 {
-    *out = *(int*)((char*)this + 0x14);
+    *out = this->field_14;
 }
 
 MATCH_FUNC(0x5BFBC0)

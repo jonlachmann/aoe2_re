@@ -39,7 +39,7 @@ C_vt6225E0_4B0F30::C_vt6225E0_4B0F30(char* a1)
     field_7f4 = 11;
     field_7f8 = 11;
     field_7fc = 0;
-    *(int*)((char*)this + 0) = 0x6225E0;
+    this->field_00 = 0x6225E0;
 }
 
 // 0x4B11A0 — destructor body: reinstall the 0x6225E0 vtable, clear the panel

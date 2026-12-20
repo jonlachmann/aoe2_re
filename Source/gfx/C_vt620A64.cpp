@@ -48,7 +48,7 @@ void C_vt620A64::Copy_46A980(Three46* src)
 MATCH_FUNC(0x46A9A0)
 float C_vt620A64::Get_46A9A0()
 {
-    return *(float*)((char*)this + 0x6c);
+    return this->field_64.c;
 }
 
 MATCH_FUNC(0x46A9B0)
@@ -66,7 +66,7 @@ void C_vt620A64::SetInt_46A9C0(int v)
 MATCH_FUNC(0x46A9D0)
 float C_vt620A64::Get_46A9D0()
 {
-    return *(float*)((char*)this + 0x68);
+    return this->field_64.b;
 }
 
 MATCH_FUNC(0x46A9E0)
@@ -78,7 +78,7 @@ void C_vt620A64::SetInt_46A9E0(int v)
 MATCH_FUNC(0x46A9F0)
 float C_vt620A64::Get_46A9F0()
 {
-    return *(float*)((char*)this + 0x64);
+    return this->field_64.a;
 }
 
 MATCH_FUNC(0x46AA00)
@@ -102,7 +102,7 @@ void C_vt620A64::Copy_46AA20(Three46* src)
 MATCH_FUNC(0x46AA40)
 float C_vt620A64::Get_46AA40()
 {
-    return *(float*)((char*)this + 0x78);
+    return this->field_70.c;
 }
 
 MATCH_FUNC(0x46AA50)
@@ -114,7 +114,7 @@ void C_vt620A64::SetInt_46AA50(int v)
 MATCH_FUNC(0x46AA60)
 float C_vt620A64::Get_46AA60()
 {
-    return *(float*)((char*)this + 0x74);
+    return this->field_70.b;
 }
 
 MATCH_FUNC(0x46AA70)
@@ -126,7 +126,7 @@ void C_vt620A64::SetInt_46AA70(int v)
 MATCH_FUNC(0x46AA80)
 float C_vt620A64::Get_46AA80()
 {
-    return *(float*)((char*)this + 0x70);
+    return this->field_70.a;
 }
 
 MATCH_FUNC(0x46AA90)

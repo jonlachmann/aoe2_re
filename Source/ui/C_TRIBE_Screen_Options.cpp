@@ -2172,7 +2172,7 @@ int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x205: case 0x206: case 0x207: case 0x208: case 0x209:
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
-        if (a2 != *(int*)((char*)render_area_20 + 4)
+        if (a2 != ((int)render_area_20->hwnd_4)
             || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         int pt[2];
@@ -2204,7 +2204,7 @@ int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     }
     case 0x100: case 0x102: case 0x104:
     {
-        if (a2 != *(int*)((char*)render_area_20 + 4)
+        if (a2 != ((int)render_area_20->hwnd_4)
             || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
@@ -3538,7 +3538,7 @@ int C_vt621F6C::CaptureMouse_4A1C70()
         return 0;
     if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() == (int)this)
         return 1;
-    SetCapture(*(void**)((char*)render_area_20 + 4));
+    SetCapture(render_area_20->hwnd_4);
     ((C_cluster_49F630*)ADDR(0x66ea48))->SetCapturePanel_5BE8D0((int)this);
     mouse_captured_68 = 1;
     return 1;

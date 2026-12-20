@@ -40,7 +40,7 @@ void S498DC0::SetVolume_498E00(int a1, int a2)
         unsigned int scaled = (unsigned int)(vol_max_3ac - vol_min_3a8) *
                               (unsigned int)(a1 + 0x2710) / 0x2710u;
         level_3f0 = scaled;
-        g_61C3D4(hmixer_280, (int*)((char*)this + 0x3d8), 0);
+        g_61C3D4(hmixer_280, (&this->details_cb_3d8), 0);
         return;
     }
     case 3:

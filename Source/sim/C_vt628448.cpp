@@ -186,7 +186,7 @@ char C_vt628448::Update_5409A0()
 MATCH_FUNC(0x540BD0)
 int C_vt628448::Get_540BD0()
 {
-    int* p = *(int**)((char*)actor_08 + 8);
+    int* p = ((int *)actor_08->master_08);
     return *(int*)((char*)p + 0xc8);
 }
 

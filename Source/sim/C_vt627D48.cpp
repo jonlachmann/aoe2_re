@@ -24,7 +24,7 @@ MATCH_FUNC(0x539A60)
 C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 {
     *(int*)((char*)this) = 0x627d48;
-    int v = *(int*)((char*)g_6645c4 + 0x41c);
+    int v = ((int)g_6645c4->world_41C);
     InitHotkeys_539B00(v);
     ((C_cluster_472AA0*)this)->LoadPlayer_472B20(0, 0);
 }

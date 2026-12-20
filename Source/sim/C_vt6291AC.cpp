@@ -135,10 +135,10 @@ C_vt6291AC* C_vt6291AC::Init_54B1A0(int a1, int a2, float a3, float a4, float a5
 MATCH_FUNC(0x54B1F0)
 void C_vt6291AC::Init_54B1F0()
 {
-    int* p = *(int**)((char*)this + 8);
+    int* p = ((int *)this->actor_08);
     *(int*)((char*)this) = 0x6291ac;
     *(int*)((char*)p + 0x44) = 0;
-    *(short*)((char*)(*(void**)((char*)this + 8)) + 0x4c) = -1;
+    *(short*)((char*)(((void *)this->actor_08)) + 0x4c) = -1;
     ((T409630*)this)->Init_409630();
 }
 
@@ -166,7 +166,7 @@ void C_vt6291AC::Activate_54B270(char a)
     if (a) {
         if (target_10)
             SetState_4015F0(4);
-        else if (*(int*)((char*)this + 0x14))
+        else if (((int)this->target2_14))
             SetState_4015F0(8);
         else
             SetState_4015F0(2);
@@ -555,11 +555,11 @@ MATCH_FUNC(0x54BDB0)
 int C_vt6291AC::Get_54BDB0()
 {
     if (*(float*)((char*)((int*)this->actor_08) + 68) > 0.0f) {
-        int result = *(int*)((char*)*(int**)((char*)this + 48) + 64);
+        int result = *(int*)((char*)((int *)this->task_30) + 64);
         if (result)
             return result;
     }
-    return *(int*)((char*)*(int**)((char*)this + 48) + 52);
+    return *(int*)((char*)((int *)this->task_30) + 52);
 }
 
 // 0x54BDE0 — same value choice through the object's own member.

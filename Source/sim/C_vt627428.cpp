@@ -5287,7 +5287,7 @@ MATCH_FUNC(0x537710)
 void C_vt627428::M_537710(int a1)
 {
 #ifndef MATCHED_NATIVE
-    if (*(int*)((char*)this + 0x10) == a1)
+    if (((int)this->sprite_10) == a1)
         return;
     if (overlayShown_19D) {
         int idx = ((S537710Master*)master_08)->f1ac;
@@ -6321,12 +6321,12 @@ void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float 
     self->unit_ai_6c->SetB_412BF0(b);
     if (target)
         self->unit_ai_6c->Set_416DA0(target->id_04,
-            *(short*)((char*)target->master_08 + 0x16), x, y, z);
+            target->master_08->cls_16, x, y, z);
     else
         self->unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
     if (target) {
         self->unit_ai_6c->Set_416DA0(target->id_04,
-            *(short*)((char*)target->master_08 + 0x16), x, y, z);
+            target->master_08->cls_16, x, y, z);
         self->unit_ai_6c->Notify_4199C0(a, b, self->Position_407CB0(),
             target->id_04, target->Position_407CB0());
     } else {

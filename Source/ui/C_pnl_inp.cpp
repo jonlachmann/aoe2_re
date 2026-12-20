@@ -65,7 +65,7 @@ C_pnl_inp_4B4570::C_pnl_inp_4B4570()
     field_1cc = 0;
     field_1ce = 0;
     field_1d4 = 0;
-    *(int*)((char*)this + 0) = 0x622A28;
+    this->field_00 = 0x622A28;
     panel_type_f2 = 7;
     field_124 = 5;
 }
@@ -1653,7 +1653,7 @@ void C_pnl_inp::SetPosition_4BA410(int a1, int a2, int a3, int a4)
                           this->height_18);
     }
     UpdateScroll_4BBD30(1);
-    if (*(int*)((char*)this + 0x178) != 0)
+    if (this->array_158[8] != 0)
     {
         if (this->field_194 != 0)
         {
@@ -1663,9 +1663,9 @@ void C_pnl_inp::SetPosition_4BA410(int a1, int a2, int a3, int a4)
         if (this->visible_70 != 0)
         {
             R4BA410 r = *(R4BA410*)((char*)this + 0x24);
-            r.r = this->rect_l_90 + *(int*)((char*)this + 0x178) - 0xa;
-            if (r.r > *(int*)((char*)this + 0x2c))
-                r.r = *(int*)((char*)this + 0x2c);
+            r.r = this->rect_l_90 + this->array_158[8] - 0xa;
+            if (r.r > this->clip_rect_24[2])
+                r.r = this->clip_rect_24[2];
             this->field_194 = g_61C088(r.l, r.t, r.r, r.b);
         }
     }

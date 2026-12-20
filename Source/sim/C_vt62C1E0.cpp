@@ -1120,7 +1120,7 @@ MATCH_FUNC(0x5B5C50)
 void C_vt62C1E0::Wrap_5B5C50()
 {
     if (this->field_149c)
-        (*(T4DF8F0**)((char*)this + 0x149c))->SetChatText_4DF8F0(
+        (((T4DF8F0 *)this->field_149c))->SetChatText_4DF8F0(
             (char*)this + 0x430, (char*)this + 0x19b8);
 }
 
@@ -2553,7 +2553,7 @@ void C_vt62C1E0::LeaveSession_5BC8A0()
 MATCH_FUNC(0x5BC9B0)
 int C_vt62C1E0::Get_5BC9B0()
 {
-    return *(int*)((char*)this + 0x10a4);
+    return ((int)this->hotkeys_10A4);
 }
 
 // 0x5BC9C0 — slot +0x68 override: ask the slot +0x2C object (0x5DB240(a1, 0)).
@@ -2621,7 +2621,7 @@ void C_vt62C1E0::M_5BCA10(int a1, int a2)
     Hook_421FC0(a1, a2);
     if (a1 != b || a2 != c)
     {
-        int o = *(int*)((char*)this + 0x149c);
+        int o = ((int)this->field_149c);
         if (o != 0)
             ((T5BCA10Sub*)o)->slot_020(a1, a2);
     }
@@ -3183,7 +3183,7 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 #define CV_REGCTX() ((S4BE080*)cv_regctx)
 #else
 #define CV_CFG() (*(char**)((char*)this + 0x24))
-#define CV_REGCTX() (*(S4BE080**)((char*)this + 0x1d4))
+#define CV_REGCTX() (((S4BE080 *)this->registry_1D4))
 #endif
 
 // Callees of 0x41B760/0x5B0EC0/0x5B17D0 that are byte-verified members of
@@ -4325,7 +4325,7 @@ int __cdecl sub_5B1EA0()
 }
 
 #define SND_5B1EB0(slot, name, id) \
-    { T5B1EB0Sound* p = new T5B1EB0Sound(*(int*)((char*)this + 0x80), name, id); \
+    { T5B1EB0Sound* p = new T5B1EB0Sound(((int)this->soundSystem_80), name, id); \
       ((int*)(size_t)sounds_8C)[slot] = (int)(size_t)p; }
 
 MATCH_FUNC(0x5B1EB0)
@@ -4454,7 +4454,7 @@ public:
 class T5B4590Reg { public: char* M_4BE010(int a1, char* name); };   // [this+0x1D4]
 class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1); };   // [this+0x68]
 #define PANELS_5B4590 ((C_cluster_49F630*)ADDR(0x66ea48))
-#define VIEW_5B4590 (*(T5B4590View**)((char*)this + 0x68))
+#define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
 
 MATCH_FUNC(0x5B4590)
 int C_vt62C1E0::StartMovie_5B4590(int id, char* name)
@@ -4625,12 +4625,12 @@ void C_vt62C1E0::Hook_5B4B10(int a1)
             SendMessageA(videoWnd_1460, 0x808, 0, 0);
         SendMessageA(videoWnd_1460, 0x10, 0, 0);
         videoWnd_1460 = 0;
-        (*(T5B4B10View**)((char*)this + 0x68))->Clear_45E8F0();
-        (*(T5B4B10View**)((char*)this + 0x68))->SetPalette_45F5C0(CV_I32(0x34));
+        (((T5B4B10View *)this->drawSystem_68))->Clear_45E8F0();
+        (((T5B4B10View *)this->drawSystem_68))->SetPalette_45F5C0(CV_I32(0x34));
         Mark_422420();
         InvalidateRect(hwnd_28, 0, 1);
         SendMessageA(hwnd_28, 0xf, 0, 0);
-        (*(T5B4B10View**)((char*)this + 0x68))->Clear_45E8F0();
+        (((T5B4B10View *)this->drawSystem_68))->Clear_45E8F0();
     }
     if (Get_5B4540() != 0)
     {
@@ -4920,7 +4920,7 @@ fail:
     SetName_5B2EE0(0);
     if (a1 != 0)
         return M_5B9430();
-    StartMovie_5B4590(3, (char*)(*(int*)((char*)world_41C + 0x6c) + 0x156c));
+    StartMovie_5B4590(3, (char*)(((int)world_41C->obj_6c) + 0x156c));
     return 1;
 }
 #pragma function(strcpy)
@@ -5328,9 +5328,9 @@ void C_vt62C1E0::QuitGame_5B8800()
             g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
             M_421F40();
             if (CurrentPlayer_41F840()->field_a2 == 1)
-                StartMovie_5B4590(4, (char*)(*(int*)((char*)world_41C + 0x6c) + 0x164c));
+                StartMovie_5B4590(4, (char*)(((int)world_41C->obj_6c) + 0x164c));
             else
-                StartMovie_5B4590(4, (char*)(*(int*)((char*)world_41C + 0x6c) + 0x172c));
+                StartMovie_5B4590(4, (char*)(((int)world_41C->obj_6c) + 0x172c));
         }
     }
 }

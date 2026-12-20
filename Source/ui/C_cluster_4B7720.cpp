@@ -336,7 +336,7 @@ int C_cluster_4B7720::Tick_4B7650()
 MATCH_FUNC(0x4B7720)
 int C_cluster_4B7720::GetQueueTime_4B7720()
 {
-    char* p = *(char**)((char*)this + 0x38c);
+    char* p = ((char *)this->queue_38c);
     if (p != 0)
         return *(int*)p;
     return 0;

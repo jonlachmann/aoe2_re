@@ -562,7 +562,7 @@ void S5BE940::Adjust_5BEC40(int limit)
 extern void __cdecl sub_5F90B0(void* p);
 // local view kept: the player's +0x78 / +0x7C unit lists (T5E5CF0Player is TU-local in engine-late)
 class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cluster_49A240* list_7c; };
-#define F_5BEC70(i) (((int*)((char*)this + 0xc))[i])
+#define F_5BEC70(i) (((&this->aiGoal_0c))[i])
 // WIP: structure matches; VC6 rotates the registers (ours ebx=0/ebp=n/edi=i, original
 // edi=0/ebx=n/ebp=i), so the frame slots shift, and it moves the i==11 test of
 // the v==-1 branch out of line. Tried ternary / nested-if / goto forms.

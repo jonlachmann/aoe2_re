@@ -2109,7 +2109,7 @@ public:
 // when the row changed and is valid, the +0x40 owner's slot +0xC4, whose eax is
 // returned on that path; otherwise the new row (`ret 0xc`). Matched with the
 // 4/5 store duplicated in both arms and +0x40 read in the condition, not hoisted.
-#define Owner40() (*(T4B60B0Owner**)((char*)this + 0x40))
+#define Owner40() (((T4B60B0Owner *)this->parent_40))
 MATCH_FUNC(0x4B60B0)
 __int16 C_pnl_lst::MoveSelection_4B60B0(int a1, short a2, int a3)
 {

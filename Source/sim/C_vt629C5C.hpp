@@ -405,7 +405,7 @@ public:
     unsigned int time_1098;       // +0x1098 0x583E60 throttle
     unsigned int time_109c;       // +0x109C 0x583DD0 throttle
 
-    int& Sn(int i) { return ((int*)((char*)this + 0x1a8))[i]; } // strategic number i
+    int& Sn(int i) { return ((&this->f_1a8))[i]; } // strategic number i
 
     void Log_4378C0();            // folded empty debug hook
     void __cdecl Log_4378C0(int group, const char* fmt, ...);  // same hook, group debug log

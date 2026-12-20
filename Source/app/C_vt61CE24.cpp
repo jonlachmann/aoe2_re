@@ -401,7 +401,7 @@ void C_vt61CE24::NotifyAI_408C40(int kind, C_vt61CE24* target, float x, float y,
     unit_ai_6c->SetA_412BE0(a);
     unit_ai_6c->SetB_412BF0(b);
     if (target) {
-        unit_ai_6c->Set_416DA0(target->id_04, *(short*)((char*)target->master_08 + 0x16), x, y, z);
+        unit_ai_6c->Set_416DA0(target->id_04, target->master_08->cls_16, x, y, z);
         unit_ai_6c->Notify_4199C0(a, b, Position_407CB0(), target->id_04, target->Position_407CB0());
     } else {
         unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
@@ -590,7 +590,7 @@ char C_vt61CE24::MoveTo_408200(C_vt61CE24* target, float x, float y, float z)
             unit_ai_6c->SetA_412BE0(0x2c6);
             unit_ai_6c->SetB_412BF0(0x262);
             if (target)
-                unit_ai_6c->Set_416DA0(target->id_04, *(short*)((char*)target->master_08 + 0x16), x, y, z);
+                unit_ai_6c->Set_416DA0(target->id_04, target->master_08->cls_16, x, y, z);
             else
                 unit_ai_6c->Set_416DA0(-1, -1, x, y, z);
         }
@@ -1800,7 +1800,7 @@ int C_vt61CE24::Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6)
     C_vt61CE24* u = ((T48DA30Owner*)owner_int_0c)->world_8c->GetObject_5EA420(id);
     if (!u)
         return 0;
-    int* zid = (int*)((char*)this + 0x70);
+    int* zid = (&this->sound_id_70);
     if (*zid == -1) {
         C_vt62D238* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
         void* t = ((void**)w->tbl_60)[((T48D580Type*)master_08)->color_6e];
@@ -2219,7 +2219,7 @@ MATCH_FUNC(0x48E790)
 void* C_vt61CE24::PathTo_48E790(int* pt, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
-    int* zid = (int*)((char*)this + 0x70);
+    int* zid = (&this->sound_id_70);
     if (*zid == -1) {
         C_vt62D238* w = ((T48DA30Owner*)owner_int_0c)->world_8c;
         void* t = ((void**)w->tbl_60)[((T48D580Type*)master_08)->color_6e];

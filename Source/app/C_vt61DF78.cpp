@@ -1371,7 +1371,7 @@ public:
 MATCH_FUNC(0x421CC0)
 void C_vt61DF78::M_421CC0()
 {
-    ((T465070*)*(char**)((char*)this + 0x1c))->OpenScenario_465070();
+    ((T465070*)((char *)this->playerProfile_1C))->OpenScenario_465070();
 }
 
 MATCH_FUNC(0x421CD0)
@@ -1574,7 +1574,7 @@ void C_vt61DF78::Mark_422420()
 MATCH_FUNC(0x422440)
 int C_vt61DF78::M_422440()
 {
-    char* p = *(char**)((char*)this + 0x1b0);
+    char* p = ((char *)this->comm_1B0);
     if (p == 0)
         return -1;
     return *(int*)(p + 0x10e0);
@@ -2263,23 +2263,23 @@ int C_vt61DF78::SetupDrawSystem_41D7F0()
     if (draw == 0)
         return 0;
     ((C_cluster_45DF20*)draw)->EnumModes_45DF20(*(int*)(this->field_24 + 0x894));
-    if (!(*(T41D7F0Draw**)((char*)this + 0x68))->M_45E2C0(
+    if (!(((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(
             *(int*)(this->field_24 + 0x8e4), 0, 8))
     {
         if (*(int*)(this->field_24 + 0x8e4) != 0x320
-            && (*(T41D7F0Draw**)((char*)this + 0x68))->M_45E2C0(0x320, 0, 8))
+            && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x320, 0, 8))
         {
             *(int*)(this->field_24 + 0x8e4) = 0x320;
             *(int*)(this->field_24 + 0x8e8) = 0x258;
         }
         else if (*(int*)(this->field_24 + 0x8e4) != 0x400
-            && (*(T41D7F0Draw**)((char*)this + 0x68))->M_45E2C0(0x400, 0, 8))
+            && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x400, 0, 8))
         {
             *(int*)(this->field_24 + 0x8e4) = 0x400;
             *(int*)(this->field_24 + 0x8e8) = 0x300;
         }
         else if (*(int*)(this->field_24 + 0x8e4) != 0x500
-            && (*(T41D7F0Draw**)((char*)this + 0x68))->M_45E2C0(0x400, 0, 8))
+            && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x400, 0, 8))
         {
             *(int*)(this->field_24 + 0x8e4) = 0x500;
             *(int*)(this->field_24 + 0x8e8) = 0x400;
@@ -2288,16 +2288,16 @@ int C_vt61DF78::SetupDrawSystem_41D7F0()
             return 0;
     }
     cfg = this->field_24;
-    if (!(*(T41D7F0Draw**)((char*)this + 0x68))->Open_45E4C0(
-            *(int*)(cfg + 0x410), *(int*)((char*)this + 0x28), palette_34,
+    if (!(((T41D7F0Draw *)this->drawSystem_68))->Open_45E4C0(
+            *(int*)(cfg + 0x410), ((int)this->hwnd_28), palette_34,
             m1, m2, *(int*)(cfg + 0x8e4), *(int*)(cfg + 0x8e8), f))
         return 0;
     ((C_cluster_49F630*)ADDR(0x66ea48))->ReleasePalette_49FE00(palette_34);
     palette_34 = ((C_cluster_49F630*)ADDR(0x66ea48))->GetPalette_49FB60(
         (char*)(this->field_24 + 0x66e), 0xc544, 1);
-    *(void**)((char*)this + 0x6c) = (*(T41D7F0Draw**)((char*)this + 0x68))->field_0c;
+    *(void**)((char*)this + 0x6c) = (((T41D7F0Draw *)this->drawSystem_68))->field_0c;
     (*(TDrawArea**)((char*)this + 0x6c))->Fill_460180(0, 0);
-    ((S45EA60*)*(T41D7F0Draw**)((char*)this + 0x68))->Present_45EF10(0);
+    ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
     ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FF20();
     return 1;
 #endif
@@ -2348,7 +2348,7 @@ int C_vt61DF78::SetupMouse_41DAA0()
 #ifdef MATCHED_NATIVE
     result = RegGet(arg0, (int)(size_t)ADDR(0x64d818));
 #else
-    result = (*(S4BE080**)((char*)this + 0x1d4))
+    result = (((S4BE080 *)this->registry_1D4))
                  ->ReadInt_4BE080(arg0, (int)(size_t)ADDR(0x64d818));
 #endif
     if (result == -1)
@@ -2356,7 +2356,7 @@ int C_vt61DF78::SetupMouse_41DAA0()
 #ifdef MATCHED_NATIVE
         RegSet(arg0, (int)(size_t)ADDR(0x64d818), 0);
 #else
-        (*(S4BDF50**)((char*)this + 0x1d4))
+        (((S4BDF50 *)this->registry_1D4))
             ->WriteInt_4BDF50(arg0, (int)(size_t)ADDR(0x64d818), 0);
 #endif
         arg0 = 0;
@@ -2414,7 +2414,7 @@ void __cdecl Hook_422980Init(void* p, int a1)
 MATCH_FUNC(0x41DBA0)
 int C_vt61DF78::slot38_41DBA0()
 {
-    T422980* p = new T422980(*(int*)((char*)this + 0x28));
+    T422980* p = new T422980(((int)this->hwnd_28));
     *(int*)ADDR(0x664524) = (int)(size_t)p;
     return p != 0;
 }
@@ -2998,24 +2998,24 @@ int C_vt61DF78::LoadShapes_41E4A0()
 #else
     *(short*)((char*)this + 0x78) = 3;
     *(int*)((char*)this + 0x7c) = (int)(size_t)sub_5F8FF0(3, 4);
-    if (*(int*)((char*)this + 0x7c) == 0)
+    if (((int)this->shapes_7C) == 0)
         return 0;
     {
         int i = 0;
         for (; i < *(short*)((char*)this + 0x78); i++)
-            *(int*)((char*)(size_t)*(int*)((char*)this + 0x7c) + i * 4) = 0;
+            *(int*)((char*)(size_t)((int)this->shapes_7C) + i * 4) = 0;
     }
     {
         T51E7F0* a = new T51E7F0((char*)ADDR(0x64d888), 0xc4e3);
-        *(int*)((char*)(size_t)*(int*)((char*)this + 0x7c)) = (int)(size_t)a;
+        *(int*)((char*)(size_t)((int)this->shapes_7C)) = (int)(size_t)a;
     }
     {
         T51E7F0* b = new T51E7F0((char*)ADDR(0x64d878), 0xc4e4);
-        *(int*)((char*)(size_t)*(int*)((char*)this + 0x7c) + 4) = (int)(size_t)b;
+        *(int*)((char*)(size_t)((int)this->shapes_7C) + 4) = (int)(size_t)b;
     }
     {
         T51E7F0* c = new T51E7F0((char*)ADDR(0x64d86c), 0xc4e5);
-        *(int*)((char*)(size_t)*(int*)((char*)this + 0x7c) + 8) = (int)(size_t)c;
+        *(int*)((char*)(size_t)((int)this->shapes_7C) + 8) = (int)(size_t)c;
     }
     return 1;
 #endif
@@ -3097,17 +3097,17 @@ int C_vt61DF78::LoadSounds_41E5D0()
             *(int*)((char*)(size_t)this->sounds_8C + i * 4) = 0;
     }
     {
-        T41E5D0Entry* a = new T41E5D0Entry(*(int*)((char*)this + 0x80),
+        T41E5D0Entry* a = new T41E5D0Entry(((int)this->soundSystem_80),
                                            (char*)ADDR(0x64d8b4), 0xc47c);
         *(int*)((char*)(size_t)this->sounds_8C) = (int)(size_t)a;
     }
     {
-        T41E5D0Entry* b = new T41E5D0Entry(*(int*)((char*)this + 0x80),
+        T41E5D0Entry* b = new T41E5D0Entry(((int)this->soundSystem_80),
                                            (char*)ADDR(0x64d8a8), 0xc47d);
         *(int*)((char*)(size_t)this->sounds_8C + 4) = (int)(size_t)b;
     }
     {
-        T41E5D0Entry* c = new T41E5D0Entry(*(int*)((char*)this + 0x80),
+        T41E5D0Entry* c = new T41E5D0Entry(((int)this->soundSystem_80),
                                            (char*)ADDR(0x64d898), 0xc47e);
         *(int*)((char*)(size_t)this->sounds_8C + 8) = (int)(size_t)c;
     }
@@ -3177,7 +3177,7 @@ int C_vt61DF78::SetupBlankScreen_41EA60()
 #else
     ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d694), 0);
     Mark_422420();
-    g_61C2F4(*(int*)((char*)this + 0x28), 0xf, 0, 0);
+    g_61C2F4(((int)this->hwnd_28), 0xf, 0, 0);
 #endif
     return 1;
 }
@@ -3299,11 +3299,11 @@ int C_vt61DF78::OnSize_420D10(int a1, int a2, int a3, int a4)
 {
     if (a3 == 1)
         return 1;
-    S45EDE0* dev = *(S45EDE0**)((char*)this + 0x68);
+    S45EDE0* dev = ((S45EDE0 *)this->drawSystem_68);
     if (dev != 0)
     {
         dev->Resize_45EDE0(a1, a2, a3, a4);
-        dev = *(S45EDE0**)((char*)this + 0x68);
+        dev = ((S45EDE0 *)this->drawSystem_68);
         if (dev != 0)
         {
             int a = dev->width_2c;
@@ -3311,7 +3311,7 @@ int C_vt61DF78::OnSize_420D10(int a1, int a2, int a3, int a4)
             {
                 *(int*)(this->field_24 + 0x8e4) = a;
                 *(int*)(this->field_24 + 0x8e8) =
-                    (*(S45EDE0**)((char*)this + 0x68))->height_30;
+                    (((S45EDE0 *)this->drawSystem_68))->height_30;
             }
         }
         if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
@@ -3587,7 +3587,7 @@ int C_vt61DF78::SetupMapSaveArea_422340()
     *(int*)((char*)this + 0x10a0) = (int)(size_t)p;
     if (p == 0)
         return 0;
-    if (!p->M_45FB60(*(int*)((char*)this + 0x68), 0x18a, 0xc6, 0, 0))
+    if (!p->M_45FB60(((int)this->drawSystem_68), 0x18a, 0xc6, 0, 0))
     {
         T422340Screen* old = (T422340Screen*)(size_t)*(int*)((char*)this + 0x10a0);
         if (old != 0)
@@ -3760,7 +3760,7 @@ int C_vt61DF78::CheckCD_41F0C0(int a1)
         int n = 0;
         for (int i = 0; i < 9; i++)
         {
-            if ((*(S42D580**)((char*)this + 0x1b0))->M_42D580(i + 1) == 2
+            if ((((S42D580 *)this->comm_1B0))->M_42D580(i + 1) == 2
                 && M_421860(i))
                 n++;
         }
@@ -3768,7 +3768,7 @@ int C_vt61DF78::CheckCD_41F0C0(int a1)
     }
     if (*(int*)ADDR(0x66456c) != 0)
         return 1;
-    char* root = (char*)(*(S4BE010**)((char*)this + 0x1d4))
+    char* root = (char*)(((S4BE010 *)this->registry_1D4))
                      ->ReadString_4BE010(0, (int)(size_t)ADDR(0x64d83c));
     if (root == 0)
         return 0;
@@ -4385,8 +4385,8 @@ int C_vt61DF78::Idle_420450()
             (int)hwnd_28, 0x113, 0, 0);
         g_6645c4->Add_41C800(0xf, tick() - t);
         int t2 = tick();
-        if (*(void**)((char*)this + 0x90) != 0)
-            ((C_cluster_520CE0*)(*(void**)((char*)this + 0x90)))->M_5214E0();
+        if (((void *)this->soundManager_90) != 0)
+            ((C_cluster_520CE0*)(((void *)this->soundManager_90)))->M_5214E0();
         g_6645c4->Add_41C800(0x10, tick() - t2);
     }
     T49F620Result* res = (T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
@@ -4474,10 +4474,10 @@ int C_vt61DF78::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
     {
         if (this->customMouse_74 && !this->field_1f8)
         {
-            if ((*(C_cluster_48ACF0**)((char*)this + 0x1e8))->Both_48A870())
-                (*(C_cluster_48ACF0**)((char*)this + 0x1e8))->Poll_48B5B0();
+            if ((((C_cluster_48ACF0 *)this->mousePtr_1E8))->Both_48A870())
+                (((C_cluster_48ACF0 *)this->mousePtr_1E8))->Poll_48B5B0();
             else
-                (*(C_cluster_48ACF0**)((char*)this + 0x1e8))->Draw_48B000(0);
+                (((C_cluster_48ACF0 *)this->mousePtr_1E8))->Draw_48B000(0);
         }
         TMousePt41F780 pt;
         int left, right, ctrl, shift;
@@ -4611,15 +4611,15 @@ int C_vt61DF78::OnPaint_4208F0(int a1, int a2, int a3, int a4)
         return 0;
     int st = gameMode_1D8;
     if ((st == 4 || st == 6 || st == 7)
-        && (*(TDraw4208F0**)((char*)this + 0x68))->flag_3c != 1
+        && (((TDraw4208F0 *)this->drawSystem_68))->flag_3c != 1
         && this->customMouse_74 != 0
         && *(int*)((char*)this + 0x1f0) != 0)
     {
-        long hr = (*(TDraw4208F0**)((char*)this + 0x68))->surf->GetBltStatus(1);
+        long hr = (((TDraw4208F0 *)this->drawSystem_68))->surf->GetBltStatus(1);
         unsigned long deadline = timeGetTime() + 100;
         while (hr == (long)0x8876021c)
         {
-            hr = (*(TDraw4208F0**)((char*)this + 0x68))->surf->GetBltStatus(1);
+            hr = (((TDraw4208F0 *)this->drawSystem_68))->surf->GetBltStatus(1);
             if (timeGetTime() > deadline)
             {
                 *(int*)((char*)this + 0x1f0) = 0;
@@ -4639,7 +4639,7 @@ int C_vt61DF78::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     if (*(int*)((char*)this + 0x1ec))
     {
         if (this->redrawPending_420 == 0 && this->customMouse_74 != 0)
-            (*(T4208F0Ptr**)((char*)this + 0x1e8))->Erase_48B300();
+            (((T4208F0Ptr *)this->mousePtr_1E8))->Erase_48B300();
         *(int*)((char*)this + 0x1ec) = 0;
     }
     unsigned long d = timeGetTime() - t3;
@@ -4664,7 +4664,7 @@ int C_vt61DF78::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     t = timeGetTime();
     if (this->customMouse_74 && this->field_1f8 == 0)
     {
-        (*(T4208F0Ptr**)((char*)this + 0x1e8))->Draw_48B000(1);
+        (((T4208F0Ptr *)this->mousePtr_1E8))->Draw_48B000(1);
         *(int*)((char*)this + 0x1ec) = 1;
     }
     unsigned long e = timeGetTime() - t;   // a temp, not one expression: keeps d in ebx
@@ -4684,15 +4684,15 @@ int C_vt61DF78::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     }
     if (*(int*)ADDR(0x6645ac))
     {
-        if (*(void**)((char*)this + 0x1e8))
+        if (((void *)this->mousePtr_1E8))
         {
-            (*(T4208F0Ptr**)((char*)this + 0x1e8))->Reattach_48A670(this->drawArea_6C);
+            (((T4208F0Ptr *)this->mousePtr_1E8))->Reattach_48A670(this->drawArea_6C);
             if (this->field_1f4)
             {
                 if (this->customMouse_74 && this->field_1f8 == 0)
                 {
-                    (*(T4208F0Ptr**)((char*)this + 0x1e8))->Enable_48B4F0();
-                    (*(T4208F0Ptr**)((char*)this + 0x1e8))->Draw_48B000(1);
+                    (((T4208F0Ptr *)this->mousePtr_1E8))->Enable_48B4F0();
+                    (((T4208F0Ptr *)this->mousePtr_1E8))->Draw_48B000(1);
                 }
                 else
                 {
@@ -5779,7 +5779,7 @@ extern void (__stdcall *g_61C2F4)(int, int, int, int);
 MATCH_FUNC(0x41F5F0)
 void C_vt61DF78::M_41F5F0()
 {
-    g_61C2F4(*(int*)((char*)this + 0x28), 0x10, 0, 0);
+    g_61C2F4(((int)this->hwnd_28), 0x10, 0, 0);
 }
 
 // 0x41F6A0 — 12-byte record table lookup.
@@ -5817,7 +5817,7 @@ int C_vt61DF78::Sound_41F6E0(int i)
 MATCH_FUNC(0x41F840)
 T41F840Player* C_vt61DF78::CurrentPlayer_41F840()
 {
-    int v1 = *(int*)((char*)this + 0x41c);
+    int v1 = ((int)this->world_41C);
     if (v1) {
         short count = *(short*)(v1 + 0x48);
         if (count >= 1) {

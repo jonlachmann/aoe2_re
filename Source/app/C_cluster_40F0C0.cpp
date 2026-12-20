@@ -59,14 +59,14 @@ C_cluster_40F0C0_Op* C_cluster_40F0C0_Op::Init_410680()
 {
     int zero = 0;
     *(int*)((char*)this) = zero;
-    *(int*)((char*)this + 4) = zero;
-    *(int*)((char*)this + 8) = zero;
-    *(unsigned char*)((char*)this + 0xc) = zero;
+    this->valid_04 = zero;
+    this->value_08 = zero;
+    this->argc_0c = zero;
     *(int*)((char*)this + 0x10) = zero;
-    *(unsigned char*)((char*)this + 0x14) = zero;
-    *(unsigned char*)((char*)this + 0x15) = zero;
-    *(unsigned char*)((char*)this + 0x16) = zero;
-    *(unsigned char*)((char*)this + 0x17) = zero;
+    this->t_14 = zero;
+    this->t_15 = zero;
+    this->t_16 = zero;
+    this->t_17 = zero;
     return this;
 }
 
@@ -149,7 +149,7 @@ int C_cluster_40F0C0_Op::Call_410710(int a, int b, int c, int d)
 MATCH_FUNC(0x4107E0)
 int C_cluster_40F0C0_Op::Argc_4107E0()
 {
-    return *(unsigned char*)((char*)this + 0xc);
+    return this->argc_0c;
 }
 
 // 0x409E60 / 0x409E80 / 0x409E90 — 12-byte action descriptor: default ctor,
@@ -178,10 +178,10 @@ void C_cluster_40F0C0_Op2::Init_409E90(unsigned char a, int b, unsigned char c,
 {
     *(unsigned char*)((char*)this) = a;
     *(int*)((char*)this + 4) = b;
-    *(unsigned char*)((char*)this + 8) = c;
-    *(unsigned char*)((char*)this + 9) = d;
-    *(unsigned char*)((char*)this + 0xa) = e;
-    *(unsigned char*)((char*)this + 0xb) = f;
+    this->t_08 = c;
+    this->t_09 = d;
+    this->t_0a = e;
+    this->t_0b = f;
 }
 
 // Call a 12-byte action descriptor with its declared number of arguments.
@@ -215,7 +215,7 @@ void C_cluster_40F0C0_Op2::Call_409EC0(int a, int b, int c, int d)
 MATCH_FUNC(0x409F40)
 int C_cluster_40F0C0_Op2::Argc_409F40()
 {
-    return *(unsigned char*)((char*)this + 0x0);
+    return this->argc_00;
 }
 
 // Name registration helpers: insert {kind, id} under `name` and report

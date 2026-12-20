@@ -195,7 +195,7 @@ C_vt62B750_5A4350::C_vt62B750_5A4350(int a1, int a2, int a3, int a4, int a5)
     field_1C94 = 1000;
     field_1C98 = (rand() * 360 / 32767 + 0x528) * 1000;
     field_1C9C = g_62B570;
-    float* p = (float*)((char*)this + 0x1cc4);
+    float* p = (&this->arr_1CA0[9]);
     int n = 9;
     do
     {

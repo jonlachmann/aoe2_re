@@ -51,7 +51,7 @@ char* C_cluster_40E1C0::Item_40E270(int index)
 MATCH_FUNC(0x40E2A0)
 int C_cluster_40E1C0::M_40E2A0()
 {
-    char* p = *(char**)((char*)this + 0x28);
+    char* p = ((char *)this->cur_28);
     if (p == 0)
         return -1;
     return (int)*(short*)(p + 8);

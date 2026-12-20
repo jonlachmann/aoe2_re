@@ -284,7 +284,7 @@ int C_vt61CAB4::CurrentAction_406170()
 MATCH_FUNC(0x4061B0)
 int C_vt61CAB4::CurrentTask_4061B0()
 {
-    char* obj = *(char**)((char*)this + 8);
+    char* obj = ((char *)this->head_08);
     if (obj != 0)
         return *(int*)(*(char**)obj + 0x30);
     return 0;

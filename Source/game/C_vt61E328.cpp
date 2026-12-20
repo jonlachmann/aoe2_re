@@ -453,8 +453,8 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     T435170Type* t = (T435170Type*)master_08;
     short k = t->w_144;
     if (k >= 0) {
-    float c = (float)cos(*(float*)((char*)this + 0xb8));
-    float s = (float)sin(*(float*)((char*)this + 0xb8));
+    float c = (float)cos(this->f_b8);
+    float s = (float)sin(this->f_b8);
     float ns = -s;
     float px = ns * t->f14c + c * t->f150 + x_38;
     float py = c * t->f14c + s * t->f150 + y_3c;
@@ -667,7 +667,7 @@ unsigned char C_vt61E328::M_435810()
 MATCH_FUNC(0x435830)
 void C_vt61E328::M_435830()
 {
-    float* src = *(float**)((char*)this + 8);
+    float* src = ((float *)this->master_08);
     float t = *(float*)((char*)src + 0x140);
     this->field_168 = t;
 }

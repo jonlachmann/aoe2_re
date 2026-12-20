@@ -198,7 +198,7 @@ void S48SetBulk::SetHotRectActive_48A850(int v)
 MATCH_FUNC(0x48A860)
 int C_mouseptr::GetHotRect_48A860()
 {
-    return *(int*)((char*)this + 0x148);
+    return this->hotRectActive_148;
 }
 
 // 0x48A870 — both +0x144 and +0x148 set.
@@ -213,10 +213,10 @@ int C_mouseptr::Both_48A870()
 MATCH_FUNC(0x48A890)
 void C_mouseptr::SetHotRect_48A890(int a, int b, int c, int d)
 {
-    *(int*)((char*)this + 0x118) = a;
-    *(int*)((char*)this + 0x11c) = b;
-    *(int*)((char*)this + 0x120) = c;
-    *(int*)((char*)this + 0x124) = d;
+    this->rect_118.left = a;
+    this->rect_118.top = b;
+    this->rect_118.right = c;
+    this->rect_118.bottom = d;
 }
 
 // 0x48A8C0 — mouseptr::LoadCursors. Unless `keep` is set and the shape id is
@@ -607,8 +607,8 @@ MATCH_FUNC(0x48B530)
 void C_mouseptr::Reset_48B530()
 {
     int zero = 0;
-    *(int*)((char*)this + 0xc4) = zero;
-    *(int*)((char*)this + 0x138) = zero;
+    this->drawn_c4 = zero;
+    this->field_138 = zero;
 }
 
 // 0x48B540 — centre the system cursor on the window (windowed) or screen.

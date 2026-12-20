@@ -70,7 +70,7 @@ void C_vt628D40::Activate_547930(char a)
         ((U547930*)actor_08)->f44 = 0;
     }
     if (a) {
-        if (*(int*)((char*)this + 0x14))
+        if (((int)this->target2_14))
             SetState_4015F0(8);
         else
             SetState_4015F0(2);

@@ -11,7 +11,7 @@ C_vt6295D8* C_vt6295D8::Ctor_54FD40(int a1, int a2)
     this->f_5c0 = 0;
     *(int*)this = 0x6295d8;
     for (int i = 0; i < 0x258; i++)
-        ((int*)((char*)this + 0x5c4))[i] = 0;
+        ((&this->tbl_5c4[0]))[i] = 0;
     this->f24 = 0;
     this->f28 = 0;
 #endif

@@ -817,7 +817,7 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
         return ((C_cluster_525610*)u->attr_10)->MinType_526430();
     return 0x14;
 }
-#define CTLS_5DF7F0(p) (*(T5DF7Ctl***)((char*)(p) + 0x74))
+#define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
 // WIP (full size, 3 local diffs): (1) case 15's Pick argument loads rotate
 // (orig player in edx / pick in ecx, ours ecx / eax); (2) the `out` (+0x17C)
 // spill store lands at its definition, the orig stores it in the 0x50 arm

@@ -60,7 +60,7 @@ void C_vt61C62C::M_402A40(unsigned char state)
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(*(int*)((char*)actor_08 + 8) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
         break;
     case 4:
         timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
@@ -68,7 +68,7 @@ void C_vt61C62C::M_402A40(unsigned char state)
         if (v)
             ((T402AUnitVt*)actor_08)->U_40(v);
         else
-            ((T402AUnitVt*)actor_08)->U_40(*(int*)(*(int*)((char*)actor_08 + 8) + 0x18));
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
         break;
     default:
         ((T402AF0List*)subActions_34)->Clear_4058C0();
@@ -169,7 +169,7 @@ void C_vt61C62C::M_409AD0(T402AF0Unit* t)
         target_10 = (C_vt627094*)(t);
         if (t)
         {
-            targetId_18 = *(int*)((char*)t + 4);
+            targetId_18 = t->id_04;
             ((T409AD0Target*)t)->Tcc(((T402AF0Unit*)actor_08), this->actionType_04, 0);
         }
         else

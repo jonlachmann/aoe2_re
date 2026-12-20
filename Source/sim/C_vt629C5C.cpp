@@ -1070,7 +1070,7 @@ int S574CA0::Update_574CA0()
                 Plan_575F30();
             break;
         case 2:
-            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 > 5000) {
+            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 > 5000) {
                 Update_576120(start, slice);
                 if (fea0 != -1)
                     advance = 0;
@@ -1122,7 +1122,7 @@ int S574CA0::Update_574CA0()
             Gatherers_5767F0();
             break;
         case 11:
-            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 >= 90000 || M_580BA0()) {
                 int n;
                 int have = CountTraders_583510(&n);
                 int count = player_f4->ids_1990.count;
@@ -1151,7 +1151,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 12:
-            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     S574CA0Obj* obj;
                     if (fd34 != 1 || (obj = player_f4->Find_4111E0(3, 0x114, 1)) == 0) {
@@ -1174,7 +1174,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 13:
-            if ((*(S574CA0Clock**)((char*)g_6645c4 + 0x41c))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     if (!fd30) {
                         int r = player_f4->sub_104.Next_54FED0(0);
@@ -2959,13 +2959,13 @@ void C_vt629C5C::Prune_579070()
 MATCH_FUNC(0x579580)
 int C_vt629C5C::Get_579580()
 {
-    return *(int*)((char*)this + 0xfc);
+    return this->list_f8.count;
 }
 
 MATCH_FUNC(0x579590)
 int C_vt629C5C::Get_579590()
 {
-    return *(int*)((char*)this + 0x10c);
+    return this->list_108.count;
 }
 
 MATCH_FUNC(0x5795A0)
@@ -2977,7 +2977,7 @@ int C_vt629C5C::Get_5795A0()
 MATCH_FUNC(0x5795B0)
 int C_vt629C5C::Get_5795B0()
 {
-    return *(int*)((char*)this + 0x110);
+    return this->list_108.limit;
 }
 
 MATCH_FUNC(0x5795C0)
@@ -2989,13 +2989,13 @@ int C_vt629C5C::Get_5795C0()
 MATCH_FUNC(0x5795D0)
 int C_vt629C5C::Get_5795D0()
 {
-    return *(int*)((char*)this + 0x11c);
+    return this->list_118.count;
 }
 
 MATCH_FUNC(0x5795F0)
 int C_vt629C5C::Get_5795F0()
 {
-    return *(int*)((char*)this + 0x14c);
+    return this->list_148.count;
 }
 
 // 0x579600 — take a unit off its task: forget it and order it idle (0x64).
@@ -4188,7 +4188,7 @@ found:
     if (a3 == 1)
         v = 10;
     else {
-        if (((int*)((char*)this + 0x1a8))[203] == 1) {
+        if (((&this->f_1a8))[203] == 1) {
             short k = o->type_8->id_10;
             if (k == 0x32)
                 v = 0x32;
@@ -4200,10 +4200,10 @@ found:
                 v = 0x32;
             else if (slot == 2)
                 v = 0x32;
-        } else if (v < ((int*)((char*)this + 0x1a8))[148])
-            v = ((int*)((char*)this + 0x1a8))[148];
-        else if (v > ((int*)((char*)this + 0x1a8))[149])
-            v = ((int*)((char*)this + 0x1a8))[149];
+        } else if (v < ((&this->f_1a8))[148])
+            v = ((&this->f_1a8))[148];
+        else if (v > ((&this->f_1a8))[149])
+            v = ((&this->f_1a8))[149];
         if (fec8 == 1)
             v = 0x14;
     }
@@ -4211,7 +4211,7 @@ found:
     rec->fc = 0;
     ((T57CCA0Retask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_c->id_9c, a, b);
     if (o->type_8->id_10 == 0x30)
-        Send_580E70(id, ((int*)((char*)this + 0x1a8))[204] - 1, target);
+        Send_580E70(id, ((&this->f_1a8))[204] - 1, target);
     if (o->type_8->id_10 == 0x32)
         ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_4);
 #endif

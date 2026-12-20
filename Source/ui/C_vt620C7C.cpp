@@ -461,7 +461,7 @@ char C_vt621110::Snap_47A930(float* px, float* py, S47A930Arg* arg, char flag)
     float dy = *py - radius_y_38;
     float top_x = *px + radius_x_34;
     float top_y = radius_y_38 + *py;
-    S47A930Grid* q = *(S47A930Grid**)((char*)arg + 0x34);
+    S47A930Grid* q = arg->grid_34;
     float bound_x = (float)q->f8 - g_62128c;
     float bound_y = (float)q->fc - g_62128c;
     if (dx < g_61c584) {
