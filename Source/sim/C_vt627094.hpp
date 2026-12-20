@@ -403,10 +403,10 @@ public:
     void Draw_5276E0(int area, short x, short y, int d);
     void DrawOutline_527AE0(int area, short x, short y);
     void DrawSel_527B60(int area, short x, short y); // selection box, hp bar, id digits
-    void DrawFrameBack_5283B0(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_back
-    void DrawFrameFront_528570(class TField20Obj* area, short x, short y); // stat_obj::draw_frame_3d_square_front
-    void DrawFrame3DBack_5287F0(class TField20Obj* area, short x, short y); // back corner ticks of the 3D box
-    void DrawFrame3D_528BB0(class TField20Obj* area, short x, short y); // 3D footprint box outline
+    void DrawFrameBack_5283B0(class TDrawArea* area, short x, short y); // stat_obj::draw_frame_3d_square_back
+    void DrawFrameFront_528570(class TDrawArea* area, short x, short y); // stat_obj::draw_frame_3d_square_front
+    void DrawFrame3DBack_5287F0(class TDrawArea* area, short x, short y); // back corner ticks of the 3D box
+    void DrawFrame3D_528BB0(class TDrawArea* area, short x, short y); // 3D footprint box outline
     void DrawBox_5294D0(int area, short x, short y); // selection frame + hp bar (vtable slot)
     char Update_529640();
     void UpdateDamage_529870();

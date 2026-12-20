@@ -12,7 +12,7 @@ struct G62C7CCPick;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCMap;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCWorld;   // TU-local view in sim/C_vt62C7CC.cpp
 struct G62C7CCObj;   // TU-local view in sim/C_vt62C7CC.cpp
-class C_cluster_460660;
+class TDrawArea;
 class C_vt62C7CC {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -45,7 +45,7 @@ public:
     virtual G62C7CCObj* Find_130(int x, int y, int* out, int a4, int a5, void* type, void* sel,
                                  int a8);                                   // +0x130
     char pad_4[0x1c];
-    C_cluster_460660* area_20;                // +0x20
+    TDrawArea* area_20;                // +0x20
     char pad_24[0x40 - 0x24];
     C_vt62C7CC* parent_40;        // +0x40 parent panel
     char pad_44[0x78 - 0x44];

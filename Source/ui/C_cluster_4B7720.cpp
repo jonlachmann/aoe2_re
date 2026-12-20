@@ -225,8 +225,8 @@ void C_cluster_4B7720::Draw_4B7170()
         char* text = text_fc;
         if (*text && P4B7170->render_area_20->GetDC_45FE50("pnl_msg::draw"))
         {
-            SelectClipRgn(P4B7170->render_area_20->dc_38, P4B7170->clip_rgn_8c);
-            int oldFont = SelectObject(P4B7170->render_area_20->dc_38, font_308);
+            SelectClipRgn(P4B7170->render_area_20->DC_38, P4B7170->clip_rgn_8c);
+            int oldFont = SelectObject(P4B7170->render_area_20->DC_38, font_308);
             unsigned long color;
             unsigned long shadow;
             if (playerColors_318)
@@ -243,16 +243,16 @@ void C_cluster_4B7720::Draw_4B7170()
             }
             if (state_f8 == 2)
             {
-                SetBkColor(P4B7170->render_area_20->dc_38, 0);
-                SetBkMode(P4B7170->render_area_20->dc_38, 2);
+                SetBkColor(P4B7170->render_area_20->DC_38, 0);
+                SetBkMode(P4B7170->render_area_20->DC_38, 2);
             }
             else
-                SetBkMode(P4B7170->render_area_20->dc_38, 1);
+                SetBkMode(P4B7170->render_area_20->DC_38, 1);
             int x = P4B7170->rect_l_90 + 1;
             int y = P4B7170->rect_t_94 + 1;
             int w = P4B7170->width_14 - 2;
             int h = P4B7170->height_18 - 2;
-            GetTextExtentPoint32A(P4B7170->render_area_20->dc_38, text, strlen(text), size);
+            GetTextExtentPoint32A(P4B7170->render_area_20->DC_38, text, strlen(text), size);
             unsigned int fmt;
             if (state_f8 == 1)
                 fmt = 0x21;
@@ -260,7 +260,7 @@ void C_cluster_4B7720::Draw_4B7170()
                 fmt = 0x22;
             else
             {
-                GetTextExtentPoint32A(P4B7170->render_area_20->dc_38, text, strlen(text), size);
+                GetTextExtentPoint32A(P4B7170->render_area_20->DC_38, text, strlen(text), size);
                 if (wordBreak_32c && size[0] > w)
                     fmt = 0x10;
                 else
@@ -274,20 +274,20 @@ void C_cluster_4B7720::Draw_4B7170()
                 else if (vAlign_328 == 1)
                     fmt |= 8;
             }
-            SetTextColor(P4B7170->render_area_20->dc_38, shadow);
+            SetTextColor(P4B7170->render_area_20->DC_38, shadow);
             SetRect(rc, x - 1, y - 1, (x + w) - 2, (y + h) - 2);
-            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
+            DrawTextA(P4B7170->render_area_20->DC_38, text, -1, rc, fmt);
             SetRect(rc, x - 1, y + 1, (x + w) - 2, (y + h));
-            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
+            DrawTextA(P4B7170->render_area_20->DC_38, text, -1, rc, fmt);
             SetRect(rc, x + 1, y - 1, (x + w), (y + h) - 2);
-            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
+            DrawTextA(P4B7170->render_area_20->DC_38, text, -1, rc, fmt);
             SetRect(rc, x + 1, y + 1, (x + w), (y + h));
-            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
-            SetTextColor(P4B7170->render_area_20->dc_38, color);
+            DrawTextA(P4B7170->render_area_20->DC_38, text, -1, rc, fmt);
+            SetTextColor(P4B7170->render_area_20->DC_38, color);
             SetRect(rc, x, y, (x + w) - 1, (y + h) - 1);
-            DrawTextA(P4B7170->render_area_20->dc_38, text, -1, rc, fmt);
-            SelectObject(P4B7170->render_area_20->dc_38, oldFont);
-            SelectClipRgn(P4B7170->render_area_20->dc_38, 0);
+            DrawTextA(P4B7170->render_area_20->DC_38, text, -1, rc, fmt);
+            SelectObject(P4B7170->render_area_20->DC_38, oldFont);
+            SelectClipRgn(P4B7170->render_area_20->DC_38, 0);
             P4B7170->render_area_20->ReleaseDC_45FEA0("pnl_msg::draw");
         }
     }

@@ -363,13 +363,13 @@ void C_vt626E04::DrawLine_524130(int row, int icon, int mode, int a, int b)
     }
     if (text[0] && render_area_20->GetDC_45FE50(0))
     {
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0xffffff);
-        SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
-        void* old = SelectObject(render_area_20->dc_38, font_f8);
-        TextOutA(render_area_20->dc_38, x_0c + 0x64, y_10 + row * 18 + 0x20, text, strlen(text));
-        SelectObject(render_area_20->dc_38, old);
-        SelectClipRgn(render_area_20->dc_38, 0);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0xffffff);
+        SelectClipRgn(render_area_20->DC_38, (void*)clip_rgn_8c);
+        void* old = SelectObject(render_area_20->DC_38, font_f8);
+        TextOutA(render_area_20->DC_38, x_0c + 0x64, y_10 + row * 18 + 0x20, text, strlen(text));
+        SelectObject(render_area_20->DC_38, old);
+        SelectClipRgn(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0(0);
     }
 #endif
@@ -847,10 +847,10 @@ void C_tpnl_obj::Draw_5A7950()
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw")) {
         char name[100];
         char text[200];
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0);
-        SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
-        void* font = SelectObject(render_area_20->dc_38, font_f8);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0);
+        SelectClipRgn(render_area_20->DC_38, (void*)clip_rgn_8c);
+        void* font = SelectObject(render_area_20->DC_38, font_f8);
         short sid = obj_854->master_08->lang_name_0c;
         if (sid > 0)
             g_6645c4->GetString_41C920(sid, name, 100);
@@ -863,37 +863,37 @@ void C_tpnl_obj::Draw_5A7950()
             ((Sprintf5A7950b)sub_5FCE14)(text, "%d-%s", obj_854->id_04, name);
         else
             ((Sprintf5A7950a)sub_5FCE14)(text, "%s", name);
-        TextOutA(render_area_20->dc_38, x_0c + 0xf, y_10 + 4, text, strlen(text));
+        TextOutA(render_area_20->DC_38, x_0c + 0xf, y_10 + 4, text, strlen(text));
         C_vt62C1E0* g = g_6645c4;
         if (!g->debugInfo_1498 && obj_854->owner_0c->f9c && !stack) {
             O5AADPlr* owner = obj_854->owner_0c;
             if (owner != player_850 || (!busy && !idle)) {
                 g->GetMessageText_028(0x69, owner->b155, 0, (int)name, 100);
-                TextOutA(render_area_20->dc_38, x_0c + 0x96, y_10 + 0x22, name, strlen(name));
+                TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x22, name, strlen(name));
                 ((Sprintf5A7950a)sub_5FCE14)(name, "%s", obj_854->owner_0c->f98);
-                TextOutA(render_area_20->dc_38, x_0c + 0x96, y_10 + 0x36, name, strlen(name));
+                TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x36, name, strlen(name));
                 if (obj_854->owner_0c != player_850) {
                     if (((O5AADPlrVt*)player_850)->IsAlly_1c(obj_854->owner_0c->f9c)) {
                         Hook_4A2140(0x267d, name, 100);
-                        TextOutA(render_area_20->dc_38, x_0c + 0x96, y_10 + 0x4a, name, strlen(name));
+                        TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x4a, name, strlen(name));
                     } else {
                         int enemy = ((O5AADPlrVt*)player_850)->IsEnemy_20(obj_854->owner_0c->f9c);
                         Hook_4A2140(enemy ? 0x267e : 0x267f, name, 100);
-                        TextOutA(render_area_20->dc_38, x_0c + 0x95, y_10 + 0x4b, name, strlen(name));
-                        SetTextColor(render_area_20->dc_38, 0xff);
-                        TextOutA(render_area_20->dc_38, x_0c + 0x96, y_10 + 0x4a, name, strlen(name));
-                        SetTextColor(render_area_20->dc_38, 0);
+                        TextOutA(render_area_20->DC_38, x_0c + 0x95, y_10 + 0x4b, name, strlen(name));
+                        SetTextColor(render_area_20->DC_38, 0xff);
+                        TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + 0x4a, name, strlen(name));
+                        SetTextColor(render_area_20->DC_38, 0);
                     }
                 }
             }
         }
         if (obj_854->hp_30 > 0.0f) {
-            SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(6));
+            SelectObject(render_area_20->DC_38, *(void**)g_6645c4->Font_41F6A0(6));
             ((Sprintf5A7950c)sub_5FCE14)(name, "%d/%d", (int)obj_854->hp_30, obj_854->master_08->hit_points_2a);
-            TextOutA(render_area_20->dc_38, x_0c + 0x39, y_10 + 0x38, name, strlen(name));
+            TextOutA(render_area_20->DC_38, x_0c + 0x39, y_10 + 0x38, name, strlen(name));
         }
-        SelectObject(render_area_20->dc_38, font);
-        SelectClipRgn(render_area_20->dc_38, 0);
+        SelectObject(render_area_20->DC_38, font);
+        SelectClipRgn(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw");
     }
 
@@ -1290,9 +1290,9 @@ void C_tpnl_obj::DrawScore_5A9040()
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_score")) {
         char name[100];
         int rect[4];
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0);
-        void* font = SelectObject(render_area_20->dc_38, font_f8);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0);
+        void* font = SelectObject(render_area_20->DC_38, font_f8);
         short x1 = x_0c + 3;
         short x2 = x_0c + 0x5a;
         short y = y_10 - 1;
@@ -1314,16 +1314,16 @@ void C_tpnl_obj::DrawScore_5A9040()
             case 7: color = 0xadad00; break;
             default: color = 0xffffff; break;
             }
-            SetTextColor(render_area_20->dc_38, color);
+            SetTextColor(render_area_20->DC_38, color);
             strcpy(name, g_5A9040_664520->Name_42DB70(i));
             int ty = y + off;
-            TextOutA(render_area_20->dc_38, x1, ty, name, strlen(name));
+            TextOutA(render_area_20->DC_38, x1, ty, name, strlen(name));
             ((Sprintf524130a)sub_5FCE14)(name, "%d", pl->f84->Get_4A2060());
             SetRect(rect, x2, y + off, width_14 + x_0c - 3, ty + 0xe);
-            DrawTextA(render_area_20->dc_38, name, -1, rect, 0x22);
+            DrawTextA(render_area_20->DC_38, name, -1, rect, 0x22);
             off += 0xe;
         }
-        SelectObject(render_area_20->dc_38, font);
+        SelectObject(render_area_20->DC_38, font);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_score");
     }
     slot_11();
@@ -1394,11 +1394,11 @@ void C_tpnl_obj::AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c,
     }
     if (text[0] && render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
         void** font = (void**)g_6645c4->Font_41F6A0(6);
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0);
-        void* old = SelectObject(render_area_20->dc_38, *font);
-        TextOutA(render_area_20->dc_38, x_0c + 0x39, y_10 + row * 20 + 0x4a, text, strlen(text));
-        SelectObject(render_area_20->dc_38, old);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0);
+        void* old = SelectObject(render_area_20->DC_38, *font);
+        TextOutA(render_area_20->DC_38, x_0c + 0x39, y_10 + row * 20 + 0x4a, text, strlen(text));
+        SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
     }
 done:
@@ -1419,13 +1419,13 @@ void C_tpnl_obj::DrawStatRow_5A9580(int row, char* label, float v)
         return;
     ((Sprintf5A9580)sub_5FCE14)(text, "%6.2f", v);
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0);
-        void* old = SelectObject(render_area_20->dc_38, font_f8);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0);
+        void* old = SelectObject(render_area_20->DC_38, font_f8);
         int y = row * 13 + 0x1a;
-        TextOutA(render_area_20->dc_38, x_0c + 0x7c, y_10 + y, label, strlen(label));
-        TextOutA(render_area_20->dc_38, x_0c + 0x96, y_10 + y, text, strlen(text));
-        SelectObject(render_area_20->dc_38, old);
+        TextOutA(render_area_20->DC_38, x_0c + 0x7c, y_10 + y, label, strlen(label));
+        TextOutA(render_area_20->DC_38, x_0c + 0x96, y_10 + y, text, strlen(text));
+        SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
     }
 #endif
@@ -1443,11 +1443,11 @@ void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
         return;
     sub_5FD11E(text, fmt, (char*)&fmt + 4);
     if (p->render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
-        SetBkMode(p->render_area_20->dc_38, 1);
-        SetTextColor(p->render_area_20->dc_38, 0);
-        void* old = SelectObject(p->render_area_20->dc_38, p->font_f8);
-        TextOutA(p->render_area_20->dc_38, p->x_0c + 0x7c, p->y_10 + row * 13 + 0x1a, text, strlen(text));
-        SelectObject(p->render_area_20->dc_38, old);
+        SetBkMode(p->render_area_20->DC_38, 1);
+        SetTextColor(p->render_area_20->DC_38, 0);
+        void* old = SelectObject(p->render_area_20->DC_38, p->font_f8);
+        TextOutA(p->render_area_20->DC_38, p->x_0c + 0x7c, p->y_10 + row * 13 + 0x1a, text, strlen(text));
+        SelectObject(p->render_area_20->DC_38, old);
         p->render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
     }
 #endif
@@ -1516,7 +1516,7 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
     if (shape && frame != -1 && render_area_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
         AddCell_5ABB40(0, 0x7a, yoff + 0x30, 0x28, 0x28, (T51E7F0Entry*)shape, frame, 0,
                        act == 0x65 ? 0xa7 : 5, 0, str, -1);
-        render_area_20->SetClipRect_460660((int)clip_rect_24);
+        render_area_20->SetClipRect_460660(clip_rect_24);
         render_area_20->Unlock_45FE10("tpnl_obj::draw_research");
     }
     if (sundial_shp_118 && render_area_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
@@ -1531,14 +1531,14 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
         void* font = font_f8;
         if (width_14 < 0x136)
             font = *(void**)g_6645c4->Font_41F6A0(10);
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0);
-        void* old = SelectObject(render_area_20->dc_38, font);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0);
+        void* old = SelectObject(render_area_20->DC_38, font);
         ((Sprintf5A9780)sub_5FCE14)(text, "%s - %d%%", verb, y);
-        TextOutA(render_area_20->dc_38, x_0c + 0xa6, y_10 + yoff + 0x2e, text, strlen(text));
+        TextOutA(render_area_20->DC_38, x_0c + 0xa6, y_10 + yoff + 0x2e, text, strlen(text));
         if (name[0])
-            TextOutA(render_area_20->dc_38, x_0c + 0xa6, y_10 + yoff + 0x3c, name, strlen(name));
-        SelectObject(render_area_20->dc_38, old);
+            TextOutA(render_area_20->DC_38, x_0c + 0xa6, y_10 + yoff + 0x3c, name, strlen(name));
+        SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
     }
 #endif
@@ -1653,9 +1653,9 @@ have:
             render_area_20->Unlock_45FE10("tpnl_obj::draw_research2");
             if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
                 void** f = (void**)g_6645c4->Font_41F6A0(6);
-                SetBkMode(render_area_20->dc_38, 1);
-                void* old = SelectObject(render_area_20->dc_38, *f);
-                SetTextColor(render_area_20->dc_38, 0xffffff);
+                SetBkMode(render_area_20->DC_38, 1);
+                void* old = SelectObject(render_area_20->DC_38, *f);
+                SetTextColor(render_area_20->DC_38, 0xffffff);
                 ((Sprintf5A9C40d)sub_5FCE14)(text, "%d", i + 1);
                 int sel = (i == pressed_82c && hover_found_830) ? 1 : 0;
                 off = i < 2 ? 0.0f : (float)(i - 1) * step;
@@ -1665,14 +1665,14 @@ have:
                 rect[2] = x + 0x25;
                 rect[1] = ty;
                 rect[3] = ty + 0x14;
-                DrawTextA(render_area_20->dc_38, text, -1, rect, 0x22);
-                SelectObject(render_area_20->dc_38, old);
+                DrawTextA(render_area_20->DC_38, text, -1, rect, 0x22);
+                SelectObject(render_area_20->DC_38, old);
                 render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
             }
             if (!render_area_20->Lock_45FD90("tpnl_obj::draw_research3", 1))
                 break;
         }
-        render_area_20->SetClipRect_460660((int)clip_rect_24);
+        render_area_20->SetClipRect_460660(clip_rect_24);
         render_area_20->Unlock_45FE10("tpnl_obj::draw_research");
     }
     busy = 0;
@@ -1696,9 +1696,9 @@ have:
     int* py = &y_10;
     int* px = &x_0c;
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
-        SetBkMode(render_area_20->dc_38, 1);
-        SetTextColor(render_area_20->dc_38, 0);
-        void* old = SelectObject(render_area_20->dc_38, font_f8);
+        SetBkMode(render_area_20->DC_38, 1);
+        SetTextColor(render_area_20->DC_38, 0);
+        void* old = SelectObject(render_area_20->DC_38, font_f8);
         if (busy) {
             text[0] = 0;
             if (obj->field_1EE == 4)
@@ -1709,26 +1709,26 @@ have:
             rect[1] = *py + yoff + 0x36;
             rect[2] = rect[0] + 0x80;
             rect[3] = rect[1] + 0x1e;
-            DrawTextA(render_area_20->dc_38, text, -1, rect, 0x10);
-            SetTextColor(render_area_20->dc_38, 0xff);
+            DrawTextA(render_area_20->DC_38, text, -1, rect, 0x10);
+            SetTextColor(render_area_20->DC_38, 0xff);
             rect[0]++;
             rect[1]--;
             rect[2]++;
             rect[3]--;
-            DrawTextA(render_area_20->dc_38, text, -1, rect, 0x10);
-            SetTextColor(render_area_20->dc_38, 0);
+            DrawTextA(render_area_20->DC_38, text, -1, rect, 0x10);
+            SetTextColor(render_area_20->DC_38, 0);
         } else {
             if (obj->field_1EE != -1)
                 ((Sprintf5A9C40b)sub_5FCE14)(text, "%s - 0%%", buf);
             else
                 ((Sprintf5A9C40c)sub_5FCE14)(text, "%s - %d%%", buf, y);
-            TextOutA(render_area_20->dc_38, *px + 0xa6, *py + yoff + 0x30, text, strlen(text));
+            TextOutA(render_area_20->DC_38, *px + 0xa6, *py + yoff + 0x30, text, strlen(text));
             if (name[0])
-                TextOutA(render_area_20->dc_38, *px + 0xa6, *py + yoff + 0x3e, name, strlen(name));
+                TextOutA(render_area_20->DC_38, *px + 0xa6, *py + yoff + 0x3e, name, strlen(name));
         }
         if (!wrap) {
-            SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(6));
-            SetTextColor(render_area_20->dc_38, 0xffffff);
+            SelectObject(render_area_20->DC_38, *(void**)g_6645c4->Font_41F6A0(6));
+            SetTextColor(render_area_20->DC_38, 0xffffff);
             int last = obj->carriedTotal_1E4 - 1;
             i = max - 1;
             if (i >= last)
@@ -1743,10 +1743,10 @@ have:
                 rect[2] = x + 0x25;
                 rect[1] = ty;
                 rect[3] = ty + 0x14;
-                DrawTextA(render_area_20->dc_38, text, -1, rect, 0x22);
+                DrawTextA(render_area_20->DC_38, text, -1, rect, 0x22);
             }
         }
-        SelectObject(render_area_20->dc_38, old);
+        SelectObject(render_area_20->DC_38, old);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_research");
     }
 #endif
@@ -1854,7 +1854,7 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
             int hp = (int)o->hp_30;
             int maxhp = t->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
-                render_area_20->SetClipRect_460660((int)clip_rect_24);
+                render_area_20->SetClipRect_460660(clip_rect_24);
                 int w = (int)step - 2;
                 if (w >= 0x24)
                     w = 0x24;
@@ -1875,7 +1875,7 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
         } else
             col--;
     }
-    render_area_20->SetClipRect_460660((int)clip_rect_24);
+    render_area_20->SetClipRect_460660(clip_rect_24);
     render_area_20->Unlock_45FE10("tpnl_obj::draw_group");
 #endif
 }
@@ -2024,7 +2024,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             int hp = (int)o->hp_30;
             int maxhp = t->hit_points_2a;
             if (hp > 0 && maxhp > 0) {
-                render_area_20->SetClipRect_460660((int)clip_rect_24);
+                render_area_20->SetClipRect_460660(clip_rect_24);
                 int w = (int)step - 2;
                 if (w >= 0x24)
                     w = 0x24;
@@ -2048,7 +2048,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             break;
     }
     }
-    render_area_20->SetClipRect_460660((int)clip_rect_24);
+    render_area_20->SetClipRect_460660(clip_rect_24);
     render_area_20->Unlock_45FE10("tpnl_obj::draw_garrison");
     return 1;
 #endif
@@ -2662,5 +2662,5 @@ void C_tpnl_obj::DrawCell_5AC070(T51E7F0Entry* shape, short frame, int x, int y,
         render_area_20->FillRect_461490(x, y, x1, y1, 0);
     if (shape && frame != -1)
         shape->Draw_51EFF0(render_area_20, x, y, frame, 0);
-    render_area_20->SetClipRect_460660((int)clip_rect_24);
+    render_area_20->SetClipRect_460660(clip_rect_24);
 }

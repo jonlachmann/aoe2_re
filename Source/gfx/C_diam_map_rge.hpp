@@ -6,7 +6,7 @@
 #include "ui/C_vt621F6C.hpp"
 
 class DiamMapSel;   // gfx/C_diam_map_rge.cpp
-class TField20Obj;
+class TDrawArea;
 class C_vt62D238;   // gfx/C_diam_map_rge.cpp
 struct DiamMapLine;   // gfx/C_diam_map_rge.cpp
 struct DiamMapPlayer;   // gfx/C_diam_map_rge.cpp
@@ -59,7 +59,7 @@ public:
     int f_160;                    // +0x160
     int mask_164;                 // +0x164 1 << current player
     int restored_168;             // +0x168 image created (resize it on layout)
-    TField20Obj* area_16c;        // +0x16C offscreen image
+    TDrawArea* area_16c;        // +0x16C offscreen image
 
     C_diam_map_rge* Init_443970();
     C_diam_map_rge* Delete_443A50(int flags);

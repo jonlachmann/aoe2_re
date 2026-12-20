@@ -946,7 +946,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
 extern "C" __declspec(dllimport) int __stdcall MoveToEx(void* dc, int x, int y, void* pt);
 extern "C" __declspec(dllimport) int __stdcall LineTo(void* dc, int x, int y);
 MATCH_FUNC(0x5283B0)
-void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
+void C_vt627094::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -958,19 +958,19 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
     area->Unlock_45FE10("stat_obj::draw_frame_3d_square_back");
     if (area->GetDC_45FE50("stat_obj::draw_frame_3d_square_back"))
     {
-        SelectClipRgn(area->dc_38, (void*)view->clip_rgn_8c);
-        SelectObject(area->dc_38, GetStockObject(6));
+        SelectClipRgn(area->DC_38, (void*)view->clip_rgn_8c);
+        SelectObject(area->DC_38, GetStockObject(6));
         x += screen_x_offset_28;
         y += screen_y_offset_2a;
         map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, -h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
-        SelectClipRgn(area->dc_38, 0);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
+        SelectClipRgn(area->DC_38, 0);
         area->ReleaseDC_45FEA0("stat_obj::draw_frame_3d_square_back");
     }
     area->Lock_45FD90("stat_obj::draw_frame_3d_square_back", 1);
@@ -1001,7 +1001,7 @@ void C_vt627094::DrawFrameBack_5283B0(TField20Obj* area, short x, short y)
 // original loads sy0 into eax and `lea ecx,[eax-1]`, ours `movsx ecx; dec`).
 // by2/block-scoped/function-scope by, half in bar 2, operand orders: no change.
 WIP_FUNC(0x528570)
-void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
+void C_vt627094::DrawFrameFront_528570(TDrawArea* area, short x, short y)
 {
     short sy0, sx0, sy1, sx1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -1016,18 +1016,18 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
     y += screen_y_offset_2a;
     if (area->GetDC_45FE50("stat_obj::draw_frame_3d_square_front"))
     {
-        SelectClipRgn(area->dc_38, (void*)view->clip_rgn_8c);
-        SelectObject(area->dc_38, GetStockObject(6));
+        SelectClipRgn(area->DC_38, (void*)view->clip_rgn_8c);
+        SelectObject(area->DC_38, GetStockObject(6));
         float nw = -w;
         map->ToScreen_482270(&sx0, &sy0, nw, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, nw, h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
-        SelectClipRgn(area->dc_38, 0);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
+        SelectClipRgn(area->DC_38, 0);
         area->ReleaseDC_45FEA0("stat_obj::draw_frame_3d_square_front");
     }
     area->Lock_45FD90("stat_obj::draw_frame_3d_square_front", 1);
@@ -1051,7 +1051,7 @@ void C_vt627094::DrawFrameFront_528570(TField20Obj* area, short x, short y)
 // the front): with the main view panel, short white ticks at the
 // back corners (at heights 0, 1/4, 3/4 and full) through GDI.
 MATCH_FUNC(0x5287F0)
-void C_vt627094::DrawFrame3DBack_5287F0(TField20Obj* area, short x, short y)
+void C_vt627094::DrawFrame3DBack_5287F0(TDrawArea* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -1068,35 +1068,35 @@ void C_vt627094::DrawFrame3DBack_5287F0(TField20Obj* area, short x, short y)
     area->Unlock_45FE10(0);
     if (area->GetDC_45FE50(0))
     {
-        SelectClipRgn(area->dc_38, (void*)view->clip_rgn_8c);
-        SelectObject(area->dc_38, GetStockObject(6));
+        SelectClipRgn(area->DC_38, (void*)view->clip_rgn_8c);
+        SelectObject(area->DC_38, GetStockObject(6));
         x += screen_x_offset_28;
         y += screen_y_offset_2a;
         map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, -h, zk, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, -h, zk2, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, -h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, wk, -h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -wk, -h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, -hk, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, hk, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
-        SelectClipRgn(area->dc_38, 0);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
+        SelectClipRgn(area->DC_38, 0);
         area->ReleaseDC_45FEA0(0);
     }
     area->Lock_45FD90(0, 1);
@@ -1106,7 +1106,7 @@ void C_vt627094::DrawFrame3DBack_5287F0(TField20Obj* area, short x, short y)
 // panel, draw 18 short white edge/corner ticks of the +0xB8/+0xBC/+0xC0
 // (half-width, half-depth, height) box through GDI, clipped to the view.
 MATCH_FUNC(0x528BB0)
-void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
+void C_vt627094::DrawFrame3D_528BB0(TDrawArea* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -1123,83 +1123,83 @@ void C_vt627094::DrawFrame3D_528BB0(TField20Obj* area, short x, short y)
     area->Unlock_45FE10(0);
     if (area->GetDC_45FE50(0))
     {
-        SelectClipRgn(area->dc_38, (void*)view->clip_rgn_8c);
-        SelectObject(area->dc_38, GetStockObject(6));
+        SelectClipRgn(area->DC_38, (void*)view->clip_rgn_8c);
+        SelectObject(area->DC_38, GetStockObject(6));
         x += screen_x_offset_28;
         y += screen_y_offset_2a - 16;
         map->ToScreen_482270(&sx0, &sy0, w, -h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, wk, -h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, -h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, -wk, -h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, wk, h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, -wk, h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, hk, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, -h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, -hk, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, hk, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, -h, z, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, -hk, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, -hk, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, hk, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, wk, h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -wk, h, 0.0f, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, h, zk, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, h, zk2, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, -h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, -h, zk, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, -w, -h, zk2, x, y);
         map->ToScreen_482270(&sx1, &sy1, -w, -h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, h, zk, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
         map->ToScreen_482270(&sx0, &sy0, w, h, zk2, x, y);
         map->ToScreen_482270(&sx1, &sy1, w, h, z, x, y);
-        MoveToEx(area->dc_38, sx0, sy0, 0);
-        LineTo(area->dc_38, sx1, sy1);
-        SelectClipRgn(area->dc_38, 0);
+        MoveToEx(area->DC_38, sx0, sy0, 0);
+        LineTo(area->DC_38, sx1, sy1);
+        SelectClipRgn(area->DC_38, 0);
         area->ReleaseDC_45FEA0(0);
     }
     area->Lock_45FD90(0, 1);
@@ -1234,7 +1234,7 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
         return;
     int left = x0 + x + screen_x_offset_28 - 1;
     int top = y0 + y + screen_y_offset_2a - 1;
-    ((C_cluster_461130*)area)->FrameRect_461130(left, top, x1 + x + screen_x_offset_28 + 1,
+    ((TDrawArea*)area)->FrameRect_461130(left, top, x1 + x + screen_x_offset_28 + 1,
         y1 + y + screen_y_offset_2a + 1, g_65e3c4);
     if (object_state_48 <= 2) {
         int hp = (int)hp_30;
@@ -1245,11 +1245,11 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
             top -= 6;
             int right = left + 0x1a;
             int bottom = top + 5;
-            ((C_cluster_461130*)area)->FrameRect_461130(left, top, right, bottom, g_65e3c4);
+            ((TDrawArea*)area)->FrameRect_461130(left, top, right, bottom, g_65e3c4);
             int bx = left + 1;
             int by = top + 1;
-            ((C_cluster_461130*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_65e3c7);
-            ((C_cluster_461130*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_65e3c8);
+            ((TDrawArea*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_65e3c7);
+            ((TDrawArea*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_65e3c8);
         }
     }
 }

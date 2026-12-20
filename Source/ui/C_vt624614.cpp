@@ -244,7 +244,7 @@ int C_vt624614::Idle_4D64B0()
     if (field_7f8 == 1) {
         if (field_7f0) {
             if (timeGetTime() - field_7f0 >= 10000) {
-                T4D6730Dd* dd = (T4D6730Dd*)render_area_20->field_00;
+                T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
                 if (dd->field_3d == 2 || dd->field_3c == 1) {
                     field_7f8 = 2;
                     rgb_bfc[0] = 0;
@@ -268,7 +268,7 @@ int C_vt624614::Idle_4D64B0()
             field_7f4 = 0;
             SetRedraw_20(1);
             slot_21();
-            ((C_cluster_45DF20*)render_area_20->field_00)->Present_45EF10(0);
+            ((C_cluster_45DF20*)render_area_20->DrawSystem_0)->Present_45EF10(0);
         }
     } else if (field_7f8 == 4) {
         if (!field_7f4) {
@@ -281,8 +281,8 @@ int C_vt624614::Idle_4D64B0()
             bg_pic_208 = pics_c00[field_7ec - 1];
             SetRedraw_20(1);
             slot_21();
-            ((C_cluster_45DF20*)render_area_20->field_00)->Present_45EF10(0);
-            T4D6730Dd* dd = (T4D6730Dd*)render_area_20->field_00;
+            ((C_cluster_45DF20*)render_area_20->DrawSystem_0)->Present_45EF10(0);
+            T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
             if (dd->field_3d == 2 || dd->field_3c == 1) {
                 FadeStart_4D6D40((S4D6D40Area*)render_area_20, *(int*)rgb_bfc, 0.5f, 2,
                                  (PalEntry422FF0*)pal_7fc, 0xff, -1);
@@ -313,7 +313,7 @@ void C_vt624614::Draw_4D6730()
 {
     if (field_7f8 == 4)
     {
-        T4D6730Dd* dd = (T4D6730Dd*)render_area_20->field_00;
+        T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
         if (dd->field_3d == 2 || dd->field_3c == 1)
         {
             render_area_20->Fill_460180(clip_rect_24, 0);

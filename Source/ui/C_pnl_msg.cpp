@@ -21,7 +21,7 @@ public:
     int field_14;                 // +0x14 width
     int field_18;                 // +0x18 height
     int field_1c;                 // +0x1C name pointer
-    TField20Obj* field_20;        // +0x20 draw area
+    TDrawArea* field_20;        // +0x20 draw area
     char pad_24[0x80 - 0x24];
     int field_80;                 // +0x80
     char pad_84[0xf7 - 0x84];
@@ -220,7 +220,7 @@ void C_pnl_msg::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     int old;
     S4B6AAArea208* p;
     if (width_14 <= areaWidth_368 && height_18 <= areaHeight_36c &&
-        areaWidth_368 + a1 < render_area_20->width_18)
+        areaWidth_368 + a1 < render_area_20->Width)
         goto tail;
     if (gdiObject_330 != 0) {
         g_61C098((void*)gdiObject_330);
@@ -234,7 +234,7 @@ void C_pnl_msg::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     }
     p = new S4B6AAArea208((char*)0x653750, 0);
     drawArea_334 = (int)p;
-    ((S4B6AAEffect*)p)->M_45FB60(render_area_20->field_00, width_14, height_18, 0, 0);
+    ((S4B6AAEffect*)p)->M_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     areaWidth_368 = width_14;
     areaHeight_36c = height_18;
     field_338 = 0;

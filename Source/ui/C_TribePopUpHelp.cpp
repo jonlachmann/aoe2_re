@@ -205,7 +205,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
         (*o)->field_180 = font;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -215,14 +215,14 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
                     ext = 1;
                 (*o)->field_17c = ext + h;
             }
-            ((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
+            ((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
         }
     } else {
         f = (int*)g_6645c4->Font_41F6A0(10);
         (*o)->field_180 = 10;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -231,7 +231,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
                     ext = 1;
                 (*o)->field_17c = ext + tm.tmHeight;
             }
-            ((TField20Obj*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
+            ((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
         }
     }
     if (!(*o)->Setup_45A670((int)((C_vt621F6C*)parent)->GetRenderArea_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
@@ -505,7 +505,7 @@ public:
     int field_14;                 // +0x14 width
     int field_18;                 // +0x18 height
     char pad_1c[4];
-    TField20Obj* field_20;        // +0x20 draw area
+    TDrawArea* field_20;        // +0x20 draw area
     char pad_24[0x6c - 0x24];
     int field_6c;                 // +0x6C
     int field_70;                 // +0x70
@@ -618,14 +618,14 @@ void TPopDraw_45AFE0::Draw_45AFE0()
                 if (!sp.cell)
                     continue;
                 int* font = (int*)g_6645c4->Font_41F6A0(font_180);
-                SetBkMode(field_20->dc_38, 1);
-                void* old = SelectObject(field_20->dc_38, (void*)*font);
-                SetTextColor(field_20->dc_38, 0xffffff);
-                TextOutA(field_20->dc_38, sp.x + 2, ty + sp.y + 0x21,
+                SetBkMode(field_20->DC_38, 1);
+                void* old = SelectObject(field_20->DC_38, (void*)*font);
+                SetTextColor(field_20->DC_38, 0xffffff);
+                TextOutA(field_20->DC_38, sp.x + 2, ty + sp.y + 0x21,
                          sp.cell->line1_104, strlen(sp.cell->line1_104));
-                TextOutA(field_20->dc_38, sp.x + 2, lineh_17c + ty + sp.y + 0x1d,
+                TextOutA(field_20->DC_38, sp.x + 2, lineh_17c + ty + sp.y + 0x1d,
                          sp.cell->line2_17c, strlen(sp.cell->line2_17c));
-                SelectObject(field_20->dc_38, old);
+                SelectObject(field_20->DC_38, old);
             }
         }
         field_20->ReleaseDC_45FEA0("TribePopUpHelp::draw_node");
@@ -656,7 +656,7 @@ void C_TribePopUpHelp::DrawBorder_45B330()
             render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 3:
-            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[4], col_190[1], col_190[0]);
+            render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[5], col_190[4], col_190[1], col_190[0]);
             render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 4:
@@ -667,7 +667,7 @@ void C_TribePopUpHelp::DrawBorder_45B330()
             render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 6:
-            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[1], col_190[4], col_190[5]);
+            render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, col_190[0], col_190[1], col_190[4], col_190[5]);
             render_area_20->Unlock_45FE10("TribePopUpHelp::draw_border");
             return;
         case 7:

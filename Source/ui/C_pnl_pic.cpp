@@ -511,7 +511,7 @@ void C_pnl_pic::M_4B84F0(int v)
 class T4B8580Sprite {
 public:
     int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, int pal,
-                    TField20Obj* area, int a9);
+                    TDrawArea* area, int a9);
 };
 MATCH_FUNC(0x4B8580)
 void C_pnl_pic::Draw_4B8580()

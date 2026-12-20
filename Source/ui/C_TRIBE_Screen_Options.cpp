@@ -532,7 +532,7 @@ public:
     B447E00_4B0F30(char* name);   // 0x4B0F30
     ~B447E00_4B0F30();            // 0x4B11A0
     char pad_00[0x20];
-    TField20Obj* field_20;        // +0x20 draw area
+    TDrawArea* field_20;        // +0x20 draw area
     char pad_24[0x800 - 0x24];
 };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
@@ -769,11 +769,11 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
         size_884[2]->SelectRadio_4AF870();
         break;
     }
-    if (!((C_cluster_45DF20*)field_20->field_00)->HasMode_45E2C0(0x320, 0, 8))
+    if (!((C_cluster_45DF20*)field_20->DrawSystem_0)->HasMode_45E2C0(0x320, 0, 8))
         size_884[0]->SetDisabled_4AF980(1);
-    if (!((C_cluster_45DF20*)field_20->field_00)->HasMode_45E2C0(0x400, 0, 8))
+    if (!((C_cluster_45DF20*)field_20->DrawSystem_0)->HasMode_45E2C0(0x400, 0, 8))
         size_884[1]->SetDisabled_4AF980(1);
-    if (!((C_cluster_45DF20*)field_20->field_00)->HasMode_45E2C0(0x500, 0, 8))
+    if (!((C_cluster_45DF20*)field_20->DrawSystem_0)->HasMode_45E2C0(0x500, 0, 8))
         size_884[2]->SetDisabled_4AF980(1);
     if (!Label_4A4570(this, &text_894[0], 0x24ea, 0xdc, 0xdc, 0xd2, 0x1e, 0xb, 0, 1, 0))
         return;
@@ -1394,10 +1394,10 @@ void C_vt621F6C::SetActive_4A07A0(int v)
 MATCH_FUNC(0x4A0C60)
 void C_vt621F6C::M_4A0C60()
 {
-    TField20Obj* sub = render_area_20;
+    TDrawArea* sub = render_area_20;
     need_redraw_38 = 0;
-    if (sub->dc_38)
-        g_61C06C(sub->dc_38, 0);
+    if (sub->DC_38)
+        g_61C06C(sub->DC_38, 0);
     render_area_20->SetClipRect_460660(0);
     need_restore_f7 = 0;
 }
@@ -1487,8 +1487,8 @@ void C_vt621F6C::Present_4A0C90()
 {
 #ifndef MATCHED_NATIVE
     if (render_area_20 && visible_70 && active_6c) {
-        ((T4A0C90Surface*)render_area_20->field_00)->Present_45EF10(clip_rect_24);
-        ValidateRect(render_area_20->hwnd_4, clip_rect_24);
+        ((T4A0C90Surface*)render_area_20->DrawSystem_0)->Present_45EF10(clip_rect_24);
+        ValidateRect(render_area_20->Wnd_4, clip_rect_24);
     }
 #endif
 }
@@ -1876,7 +1876,7 @@ void C_vt621F6C::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
     right_border_4c = a12;
     bottom_border_50 = a13;
     if (render_area_20 != 0)
-        Resize_50(render_area_20->width_18, render_area_20->height_1c);
+        Resize_50(render_area_20->Width, render_area_20->Height);
     else
         Resize_50(0, 0);
     if (active_6c != 0)
@@ -1921,10 +1921,10 @@ void C_vt621F6C::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
         clip_rect_24[0] = 0;
     if (clip_rect_24[1] < 0)
         clip_rect_24[1] = 0;
-    if (render_area_20 != 0 && clip_rect_24[2] >= render_area_20->width_18)
-        clip_rect_24[2] = render_area_20->width_18 - 1;
-    if (render_area_20 != 0 && clip_rect_24[3] >= render_area_20->height_1c)
-        clip_rect_24[3] = render_area_20->height_1c - 1;
+    if (render_area_20 != 0 && clip_rect_24[2] >= render_area_20->Width)
+        clip_rect_24[2] = render_area_20->Width - 1;
+    if (render_area_20 != 0 && clip_rect_24[3] >= render_area_20->Height)
+        clip_rect_24[3] = render_area_20->Height - 1;
     if (clip_rgn_8c != 0)
     {
         g_61C098((void*)clip_rgn_8c);
@@ -2073,7 +2073,7 @@ int C_vt621F6C::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
                                      int a6, int a7)
 {
     parent_40 = (C_vt621F6C*)a2;
-    render_area_20 = (TField20Obj*)a1;
+    render_area_20 = (TDrawArea*)a1;
     if (position_mode_34 == 0)
     {
         field_a0 = a3;
@@ -2085,9 +2085,9 @@ int C_vt621F6C::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
         field_b8 = a6;
         field_bc = a6;
     }
-    TField20Obj* p20 = (TField20Obj*)a1;
+    TDrawArea* p20 = (TDrawArea*)a1;
     if (p20 != 0)
-        Resize_50(p20->width_18, p20->height_1c);
+        Resize_50(p20->Width, p20->Height);
     else
         Resize_50(0, 0);
     slot_04(a7);
@@ -2159,7 +2159,7 @@ int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x205: case 0x206: case 0x207: case 0x208: case 0x209:
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
-        if (a2 != ((int)render_area_20->hwnd_4)
+        if (a2 != ((int)render_area_20->Wnd_4)
             || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         int pt[2];
@@ -2191,7 +2191,7 @@ int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     }
     case 0x100: case 0x102: case 0x104:
     {
-        if (a2 != ((int)render_area_20->hwnd_4)
+        if (a2 != ((int)render_area_20->Wnd_4)
             || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
@@ -3525,7 +3525,7 @@ int C_vt621F6C::CaptureMouse_4A1C70()
         return 0;
     if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() == (int)this)
         return 1;
-    SetCapture(render_area_20->hwnd_4);
+    SetCapture(render_area_20->Wnd_4);
     ((C_cluster_49F630*)ADDR(0x66ea48))->SetCapturePanel_5BE8D0((int)this);
     mouse_captured_68 = 1;
     return 1;

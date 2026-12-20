@@ -539,7 +539,7 @@ void C_pnl_scbr::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1
             render_area_20->Bevel2_461590(x0, y0, x1, y1, bevelColor5_1c5, bevelColor0_1c0);
             return;
         case 3:
-            render_area_20->Bevel3_461640(x0, y0, x1, y1, bevelColor5_1c5, bevelColor4_1c4, bevelColor1_1c1, bevelColor0_1c0);
+            render_area_20->Bevel4_461640(x0, y0, x1, y1, bevelColor5_1c5, bevelColor4_1c4, bevelColor1_1c1, bevelColor0_1c0);
             return;
         case 4:
             render_area_20->Bevel6_461760(x0, y0, x1, y1, bevelColor5_1c5, bevelColor4_1c4, bevelColor3_1c3,
@@ -564,7 +564,7 @@ void C_pnl_scbr::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1
         render_area_20->Bevel2_461590(x0, y0, x1, y1, bevelColor0_1c0, bevelColor5_1c5);
         return;
     case 3:
-        render_area_20->Bevel3_461640(x0, y0, x1, y1, bevelColor0_1c0, bevelColor1_1c1, bevelColor4_1c4, bevelColor5_1c5);
+        render_area_20->Bevel4_461640(x0, y0, x1, y1, bevelColor0_1c0, bevelColor1_1c1, bevelColor4_1c4, bevelColor5_1c5);
         return;
     case 4:
         render_area_20->Bevel6_461760(x0, y0, x1, y1, bevelColor0_1c0, bevelColor1_1c1, bevelColor2_1c2,
@@ -601,7 +601,7 @@ void C_pnl_scbr::DrawArrow_4B9A20(int id, int pressed, int* rect)
         parent_40->DrawBackground_3C(rect);
         return;
     }
-    render_area_20->SetClipRect_460660((int)rect);
+    render_area_20->SetClipRect_460660(rect);
     shape_10c->FrameRect_51EB90(&x0, &y0, &x1, &y1, id);
     int x = (rect[2] - rect[0] + 1) / 2 - (x1 - x0 + 1) / 2 - x0 + rect[0];
     int y = (rect[3] - rect[1] + 1) / 2 - (y1 - y0 + 1) / 2 - y0 + rect[1];

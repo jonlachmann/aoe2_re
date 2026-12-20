@@ -1669,8 +1669,8 @@ def op_fold(ws, a):
     classes = db["classes"]
     c = classes.get(cls) or {}
     auth = c.get("authoritative")
-    if not auth:
-        raise Fail("%s has no authoritative header" % cls)
+    if not auth and not getattr(a, "header", None):
+        raise Fail("%s has no authoritative header (pass --header FILE)" % cls)
     chainc = ["C_vt627094", "C_vt61CE24", "C_vt627844", "C_vt627428"]
     downs = chainc[chainc.index(cls) + 1:] if cls in chainc else []
     if a.down is not None:
@@ -1678,6 +1678,9 @@ def op_fold(ws, a):
     hdrs = []
     for x in [cls] + downs:
         ax = (classes.get(x) or {}).get("authoritative")
+        if x == cls and getattr(a, "header", None):
+            hdrs.append(a.header)
+            continue
         if not ax:
             raise Fail("%s has no authoritative header" % x)
         hdrs.append(db["views"][ax["key"]]["file"])
@@ -3868,6 +3871,8 @@ def main():
     p.add_argument("cls")
     p.add_argument("views", nargs="+")
     p.add_argument("--down", default=None, help="derived classes for downcasts (default: the unit chain below CLASS)")
+    p.add_argument("--header", default=None,
+                   help="CLASS's definition file when layouts.json names the class differently (a cluster label)")
     p = sp.add_parser("split-base", help="move a standalone class's leading slots/fields into a new base class "
                                          "(then `fold` that base onto the canonical one)")
     p.add_argument("cls")

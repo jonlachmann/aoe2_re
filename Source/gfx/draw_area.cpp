@@ -225,7 +225,7 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
     UsePrimary_F0 = a5;
     if (DrawSystem_0 != 0)
     {
-        Wnd_4 = *(int*)((char*)DrawSystem_0 + 4);
+        Wnd_4 = *(void**)((char*)DrawSystem_0 + 4);
         if (ListNode_AC == 0)
         {
             void* p = sub_5F8FF0(1, 0xc);
@@ -302,9 +302,9 @@ char TDrawArea::Restore_45FC30()
 // DDSURFACEDESC at +0x40 (its lpSurface at +0x64 becomes Bits). Then the
 // pitch/row pointers are refreshed.
 MATCH_FUNC(0x45FD90)
-int TDrawArea::Lock_45FD90(int unused, int flags)
+int TDrawArea::Lock_45FD90(const char* who, int flags)
 {
-    (void)unused;
+    (void)who;
     if (!(DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1)) {
         if (Surface_3C == 0)
             return 0;
@@ -334,9 +334,9 @@ int TDrawArea::Lock_45FD90(int unused, int flags)
 // vtable slot +0x80) and clears Bits. The type-1 GDI path and a lockless area
 // do nothing.
 MATCH_FUNC(0x45FE10)
-void TDrawArea::Unlock_45FE10(int unused)
+void TDrawArea::Unlock_45FE10(const char* who)
 {
-    (void)unused;
+    (void)who;
     if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
         if (Surface_3C != 0 && Bits != 0) {
             Surface_3C->lpVtbl->fn_80(Surface_3C, Bits);
@@ -348,12 +348,12 @@ void TDrawArea::Unlock_45FE10(int unused)
 // Releases the HDC a GetDC call left at +0x38 (secondary-surface vtable slot
 // +0x68 = ReleaseDC). The type-1 GDI path and a no-DC area do nothing.
 MATCH_FUNC(0x45FEA0)
-void TDrawArea::ReleaseDC_45FEA0(int unused)
+void TDrawArea::ReleaseDC_45FEA0(const char* who)
 {
-    (void)unused;
+    (void)who;
     if (DrawSystem_0 == 0 || DrawSystem_0->type_3C != 1) {
         if (Surface_3C != 0 && DC_38 != 0) {
-            Surface_3C->lpVtbl->fn_68(Surface_3C, DC_38);
+            Surface_3C->lpVtbl->fn_68(Surface_3C, (int)DC_38);
             DC_38 = 0;
         }
     }
@@ -364,20 +364,20 @@ void TDrawArea::ReleaseDC_45FEA0(int unused)
 // the secondary surface (field_3C) gets the DC through its vtable slot +0x44.
 // A locked pixel buffer (Bits) means software drawing, so no HDC (0).
 MATCH_FUNC(0x45FE50)
-int TDrawArea::GetDC_45FE50(int unused)
+int TDrawArea::GetDC_45FE50(const char* who)
 {
-    (void)unused;
+    (void)who;
     if (DrawSystem_0 != 0 && DrawSystem_0->type_3C == 1)
-        return DC_38;
+        return (int)DC_38;
     if (Surface_3C == 0)
         return 0;
     if (DC_38 == 0) {
         if (Bits != 0)
             return 0;
-        Surface_3C->lpVtbl->fn_44(Surface_3C, &DC_38);
-        return DC_38;
+        Surface_3C->lpVtbl->fn_44(Surface_3C, (int*)&DC_38);
+        return (int)DC_38;
     }
-    return DC_38;
+    return (int)DC_38;
 }
 
 // Resizes the draw area: rebuilds the offscreen DirectDraw surface (or adopts
@@ -568,7 +568,7 @@ void TDrawArea::Fill_460360(int* rect, int color)
     int h = b - t + 1;
     int w = r - l + 1;
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2) {
-        if (!Lock_45FD90((int)"PtrClear", 1))
+        if (!Lock_45FD90("PtrClear", 1))
             return;
     }
     int* rows = CurRowPtrs_C0;
@@ -613,7 +613,7 @@ void TDrawArea::Fill_460360(int* rect, int color)
     }
 #endif
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2)
-        Unlock_45FE10((int)"PtrClear");
+        Unlock_45FE10("PtrClear");
 }
 
 // Stores one dword at +0xC8 (a mode/index setter). No calls.
@@ -1139,7 +1139,7 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
 
 // Writes one clipped pixel. Returns void.
 MATCH_FUNC(0x460F20)
-void TDrawArea::SetPixel_460F20(int x, int y, int color)
+void TDrawArea::SetPixel_460F20(int x, int y, unsigned char color)
 {
     if (!Bits)
         return;
@@ -1238,7 +1238,7 @@ void TDrawArea::Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color)
 // Strokes the outline of the rectangle (x0,y0)-(x1,y1) inclusive; the corner
 // coordinates are swapped so x0/y0 are the top-left. Returns void.
 MATCH_FUNC(0x461130)
-void TDrawArea::FrameRect_461130(int x0, int y0, int x1, int y1, int color)
+void TDrawArea::FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color)
 {
     if (x0 > x1) {
         int t = x0;
@@ -1328,7 +1328,7 @@ void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, int color)
 // [ClipLeft,ClipRight]x[ClipTop,ClipBottom]. Returns void: the eax the original
 // leaves behind is memset's result or clip-test garbage.
 MATCH_FUNC(0x461370)
-void TDrawArea::HLine_461370(int x, int y, int len, int color)
+void TDrawArea::HLine_461370(int x, int y, int len, unsigned char color)
 {
     if (!Bits)
         return;
@@ -1355,7 +1355,7 @@ void TDrawArea::HLine_461370(int x, int y, int len, int color)
 // Fills `len` pixels of `color` down column x from row y, clipped to
 // [ClipLeft,ClipRight]x[ClipTop,ClipBottom]. Returns void.
 MATCH_FUNC(0x461400)
-void TDrawArea::VLine_461400(int x, int y, int len, int color)
+void TDrawArea::VLine_461400(int x, int y, int len, unsigned char color)
 {
     if (!Bits)
         return;
@@ -1407,8 +1407,8 @@ void TDrawArea::VLine_461400(int x, int y, int len, int color)
 // 0x461640 — four-colour bevel: Bevel6_461760 with two bands (c0/c1 on the
 // far sides, c3/c2 on the near sides).
 MATCH_FUNC(0x461640)
-void TDrawArea::Bevel4_461640(int x0, int y0, int x1, int y1, int c0, int c1,
-                              int c2, int c3)
+void TDrawArea::Bevel4_461640(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                              unsigned char c2, unsigned char c3)
 {
     if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
     if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
@@ -1437,8 +1437,8 @@ void TDrawArea::Bevel4_461640(int x0, int y0, int x1, int y1, int c0, int c1,
 // CSEs those itself (x0+1/x0+2 into the two locals, y0+1/y0+2 into the dead
 // y0/c0 arg slots).
 MATCH_FUNC(0x461760)
-void TDrawArea::Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
-                              int c2, int c3, int c4, int c5)
+void TDrawArea::Bevel6_461760(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                              unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5)
 {
     if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
     if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
@@ -1462,8 +1462,8 @@ void TDrawArea::Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
 
 // 0x461900 — two-band bevel (c0/c1 far sides, c3 near sides; c2 unused).
 MATCH_FUNC(0x461900)
-void TDrawArea::Bevel3_461900(int x0, int y0, int x1, int y1, int c0, int c1,
-                              int c2, int c3)
+void TDrawArea::Bevel3_461900(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                              unsigned char c2, unsigned char c3)
 {
     if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
     if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
@@ -1482,8 +1482,8 @@ void TDrawArea::Bevel3_461900(int x0, int y0, int x1, int y1, int c0, int c1,
 // 0x4619E0 — three-band bevel (c0/c1/c2 far sides, c5/c4 near sides; c3
 // unused).
 MATCH_FUNC(0x4619E0)
-void TDrawArea::Bevel5_4619E0(int x0, int y0, int x1, int y1, int c0, int c1,
-                              int c2, int c3, int c4, int c5)
+void TDrawArea::Bevel5_4619E0(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                              unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5)
 {
     if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
     if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
@@ -1504,7 +1504,7 @@ void TDrawArea::Bevel5_4619E0(int x0, int y0, int x1, int y1, int c0, int c1,
 }
 
 MATCH_FUNC(0x461490)
-void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, int color)
+void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color)
 {    if (!Bits)
         return;
     if (x0 > x1) {
@@ -1552,7 +1552,7 @@ void TDrawArea::FillRect_461490(int x0, int y0, int x1, int y1, int color)
 // 0x461590 — two-colour frame: c0 on the top and right edges, c1 on the
 // bottom and left edges.
 MATCH_FUNC(0x461590)
-void TDrawArea::Bevel2_461590(int x0, int y0, int x1, int y1, int c0, int c1)
+void TDrawArea::Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1)
 {
     if (x0 > x1) { int t = x0; x0 = x1; x1 = t; }
     if (y0 > y1) { int t = y0; y0 = y1; y1 = t; }
@@ -1697,14 +1697,14 @@ void TDrawArea::Snapshot_461CE0(char* fmt, int* counter)
                 sub_5FE04F(fd, &bfh, 0xe);
                 sub_5FE04F(fd, &bih, 0x28);
                 sub_5FE04F(fd, rgb, 0x400);
-                if (Lock_45FD90((int)"take_snapshot", 1)) {
+                if (Lock_45FD90("take_snapshot", 1)) {
                     for (int y = h - 1; y >= 0; y--) {
                         unsigned char* src = (unsigned char*)CurRowPtrs_C0[y];
                         for (int x = 0; x < Width; x++, src++)
                             buf[x] = *src;
                         sub_5FE04F(fd, buf, rowbytes);
                     }
-                    Unlock_45FE10((int)"take_snapshot");
+                    Unlock_45FE10("take_snapshot");
                 }
                 sub_5FDA2B(fd);
             }

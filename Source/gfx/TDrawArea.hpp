@@ -14,7 +14,7 @@ struct DANode;
 class TDrawArea {
 public:
     DDObj* DrawSystem_0;           // 0x00  draw system / display object (type tag at [obj+0x3c])
-    int Wnd_4;              // 0x04  copy of the draw system's +0x04
+    void* Wnd_4;            // 0x04  copy of the draw system's +0x04
     unsigned char* Bits;      // 0x08
     int* BitmapInfo_C;             // 0x0C  descriptor block ([blk+4] gets the pitch)
     int Bitmap_10;             // 0x10
@@ -27,7 +27,7 @@ public:
     int ClipTop;              // 0x2C
     int ClipRight;            // 0x30
     int ClipBottom;           // 0x34
-    int DC_38;             // 0x38  cached DC, for a GDI draw area (type 1)
+    void* DC_38;             // 0x38  cached DC, for a GDI draw area (type 1)
     DDObj* Surface_3C;          // 0x3C  DirectDraw surface (back buffer)
     char SurfDesc_40[0x50 - 0x40];  // 0x40  DDSURFACEDESC (0x6C bytes) filled by Lock
     int DescPitch_50;             // 0x50  desc lpPitch
@@ -75,11 +75,16 @@ public:
     void SetClipRect_460660(const int* rect);
     void SetClipBounds_460740(int left, int top, int right, int bottom);
     void Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff);
-    int Lock_45FD90(int unused, int flags);
+    // `who` is the caller's debug tag (a string literal); the int overloads take its guest address
+    int Lock_45FD90(const char* who, int flags);
+    int Lock_45FD90(int who, int flags);
     void CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpan** spans);
-    int GetDC_45FE50(int unused);
-    void Unlock_45FE10(int unused);
-    void ReleaseDC_45FEA0(int unused);
+    int GetDC_45FE50(const char* who);
+    int GetDC_45FE50(int who);
+    void Unlock_45FE10(const char* who);
+    void Unlock_45FE10(int who);
+    void ReleaseDC_45FEA0(const char* who);
+    void ReleaseDC_45FEA0(int who);
     void Set_461B40(int v);
     void CopyPalette_461C70(int* dest);
     void SetPalette_461CA0(char* pal);
@@ -87,23 +92,23 @@ public:
     void RotateRowPtrs_460570(int dx, int dy);
     void UpdatePitch_460620();
     int GetPitch_460650();
-    void SetPixel_460F20(int x, int y, int color);
+    void SetPixel_460F20(int x, int y, unsigned char color);
     unsigned char* GetPixelPtr_460F80(int x, int y);
-    void FrameRect_461130(int x0, int y0, int x1, int y1, int color);
+    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
     void SpanLine_4611D0(int x0, int y0, int x1, int y1, int color);
-    void HLine_461370(int x, int y, int len, int color);
-    void VLine_461400(int x, int y, int len, int color);
-    void FillRect_461490(int x0, int y0, int x1, int y1, int color);
+    void HLine_461370(int x, int y, int len, unsigned char color);
+    void VLine_461400(int x, int y, int len, unsigned char color);
+    void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);
     void RemapRect_461B50(int left, int top, int right, int bottom);
     void Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans);
-    void Bevel4_461640(int x0, int y0, int x1, int y1, int c0, int c1, int c2, int c3);
-    void Bevel6_461760(int x0, int y0, int x1, int y1, int c0, int c1,
-                       int c2, int c3, int c4, int c5);
+    void Bevel4_461640(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1, unsigned char c2, unsigned char c3);
+    void Bevel6_461760(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                       unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5);
     void Line_460FC0(int x0, int y0, int x1, int y1, unsigned char color);
-    void Bevel2_461590(int x0, int y0, int x1, int y1, int c0, int c1);
-    void Bevel3_461900(int x0, int y0, int x1, int y1, int c0, int c1, int c2, int c3);
-    void Bevel5_4619E0(int x0, int y0, int x1, int y1, int c0, int c1,
-                       int c2, int c3, int c4, int c5);
+    void Bevel2_461590(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1);
+    void Bevel3_461900(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1, unsigned char c2, unsigned char c3);
+    void Bevel5_4619E0(int x0, int y0, int x1, int y1, unsigned char c0, unsigned char c1,
+                       unsigned char c2, unsigned char c3, unsigned char c4, unsigned char c5);
     void Snapshot_461CE0(char* fmt, int* counter);
     void BuildTables_461F00();
     void SaveTables_462090(char* name);

@@ -2,8 +2,4 @@
 // Regenerate instead of editing; field comments list the other names views used.
 #pragma once
 
-class C_cluster_460660 {
-public:
-    void Fill_460180(void *, int);
-    void SetClipRect_460660(const int *);  // aka SetClip_460660
-};
+#include "gfx/TDrawArea.hpp"   // folded: TField20Obj, ViewDrawArea, C_cluster_461130, C_cluster_460660

@@ -1459,16 +1459,16 @@ int C_view::Sub_5D3CF0()
     if (this->pnl_wid == 0 && this->pnl_hgt == 0)
         return 1;
     if (this->back == 0) {
-        this->back = (ViewDrawArea*)new TDrawArea("Terrain Buffer", 0);
+        this->back = (TDrawArea*)new TDrawArea("Terrain Buffer", 0);
         if (this->back)
-            ((TDrawArea*)this->back)->Attach_45FB60((int)this->render_area->sys, this->pnl_wid,
+            ((TDrawArea*)this->back)->Attach_45FB60((int)this->render_area->DrawSystem_0, this->pnl_wid,
                                                this->pnl_hgt, 1, 0);
     }
     if (this->back && this->pnl_hgt > 0) {
         ((TDrawArea*)this->back)->SetSize_45FED0(this->pnl_wid, this->pnl_hgt, 1);
         this->buf_x = 0;
         this->buf_y = 0;
-        this->back->SetOrigin_460570(0, 0);
+        this->back->RotateRowPtrs_460570(0, 0);
         delete this->overlay_348;
         delete this->overlay_34c;
         int h = this->pnl_hgt + 0x1c2;
@@ -1729,7 +1729,7 @@ void C_view::Sub_5D45E0(int force)
 {
     if (!f2ec)
         return;
-    if (!force && render_area->surf_3c->vt->GetBltStatus(render_area->surf_3c, 1))
+    if (!force && ((ViewSurface*)render_area->Surface_3C)->vt->GetBltStatus(((ViewSurface*)render_area->Surface_3C), 1))
         return;
     int i = ++cur_scroll_2fc;
     if (scrolls_2f0 && i >= 0 && i < num_scrolls_2f4) {
@@ -1742,7 +1742,7 @@ void C_view::Sub_5D45E0(int force)
         int x = s->dst.left + scroll_ox_300;
         int y = s->dst.top + scroll_oy_304;
         volatile long hr;
-        hr = render_area->surf_3c->vt->BltFast(render_area->surf_3c, x, y, render_area->surf_3c,
+        hr = ((ViewSurface*)render_area->Surface_3C)->vt->BltFast(((ViewSurface*)render_area->Surface_3C), x, y, ((ViewSurface*)render_area->Surface_3C),
                                                 &rc, 0x10);
         if (cur_scroll_2fc + 1 < num_scrolls_2f4)
             return;
@@ -1779,7 +1779,7 @@ void C_view::Draw_5D46C0()
     g_77222c = 0;
     if (this->table_108 == 0) {
         this->BeginDraw_28(0);
-        this->render_area->Fill_460180(&this->render_rect, this->bg_color);
+        this->render_area->Fill_460180((int*)&this->render_rect, this->bg_color);
         this->EndDraw_2c();
         return;
     }
@@ -1865,48 +1865,48 @@ void C_view::Draw_5D46C0()
                     src.bottom = src.top + h - 1;
                 }
 
-                if (this->render_area->sys->f3c != 1 && this->render_area->fe8 != 0) {
+                if (((ViewDrawSys*)this->render_area->DrawSystem_0)->f3c != 1 && this->render_area->InVideoMem_E8 != 0) {
                     this->Sub_5D42B0(&dst, &src, dx, dy);
                     if (g_66db7c != 0)
                         g_66db7c->Sub_48B5B0();
                     if (this->f2ec != 0)
                         this->Sub_5D45E0(0);
                 } else {
-                    this->render_area->Scroll_460D40(&dst, &src, dx, dy,
+                    this->render_area->Scroll_460D40((int*)&dst, (int*)&src, dx, dy,
                                                      this->clip_left, this->clip_top);
                     this->f2ec = 0;
                 }
                 this->overlay_348->Scroll_5DCA40(dx, dy);
 
                 this->buf_x += dx;
-                if (this->buf_x >= this->back->width) {
+                if (this->buf_x >= this->back->Width) {
                     if (this->back->Lock_45FD90("view::draw", 1)) {
-                        memcpy(this->back->rows[0],
-                               this->back->rows[this->back->height - 1] + this->back->width,
+                        memcpy(((unsigned char**)this->back->RowPtrs_BC)[0],
+                               ((unsigned char**)this->back->RowPtrs_BC)[this->back->Height - 1] + this->back->Width,
                                this->buf_x - dx);
-                        this->buf_x -= this->back->width;
+                        this->buf_x -= this->back->Width;
                         this->buf_y++;
-                        if (this->buf_y >= this->back->height)
+                        if (this->buf_y >= this->back->Height)
                             this->buf_y = 0;
                         this->back->Unlock_45FE10("view::draw");
                     }
                 } else if (this->buf_x < 0) {
                     if (this->back->Lock_45FD90("view::draw2", 1)) {
-                        this->buf_x += this->back->width;
+                        this->buf_x += this->back->Width;
                         this->buf_y--;
                         if (this->buf_y < 0)
-                            this->buf_y = this->back->height - 1;
-                        memcpy(this->back->rows[this->back->height - 1] + this->back->width,
-                               this->back->rows[0], this->buf_x);
+                            this->buf_y = this->back->Height - 1;
+                        memcpy(((unsigned char**)this->back->RowPtrs_BC)[this->back->Height - 1] + this->back->Width,
+                               ((unsigned char**)this->back->RowPtrs_BC)[0], this->buf_x);
                         this->back->Unlock_45FE10("view::draw3");
                     }
                 }
                 this->buf_y += dy;
                 if (this->buf_y < 0)
-                    this->buf_y += this->back->height;
-                if (this->buf_y >= this->back->height)
-                    this->buf_y -= this->back->height;
-                this->back->SetOrigin_460570(this->buf_x, this->buf_y);
+                    this->buf_y += this->back->Height;
+                if (this->buf_y >= this->back->Height)
+                    this->buf_y -= this->back->Height;
+                this->back->RotateRowPtrs_460570(this->buf_x, this->buf_y);
 
                 if (src.left == 0) {
                     if (src.right == this->pnl_wid - 1) {
@@ -1969,12 +1969,12 @@ void C_view::Draw_5D46C0()
                     }
                 }
                 if (r1.left != -1) {
-                    this->back->Fill_460360(&r1, 0);
+                    this->back->Fill_460360((int*)&r1, 0);
                     this->dirty1 = 1;
                     this->dirty1_rect = r1;
                 }
                 if (r2.left != -1) {
-                    this->back->Fill_460360(&r2, 0);
+                    this->back->Fill_460360((int*)&r2, 0);
                     if (r1.left != -1) {
                         this->dirty2 = 1;
                         this->dirty2_rect = r2;
@@ -2002,8 +2002,8 @@ void C_view::Draw_5D46C0()
     if (this->scroll_cache_ok_146 == 0) {
         this->buf_x = 0;
         this->buf_y = 0;
-        this->back->SetOrigin_460570(this->buf_x, this->buf_y);
-        this->back->Fill_460360(&this->back->rect_28, 0);
+        this->back->RotateRowPtrs_460570(this->buf_x, this->buf_y);
+        this->back->Fill_460360(&this->back->ClipLeft, 0);
     }
     this->DrawView_5D5050(10, this->back);
     this->scroll_cache_ok_146 = 1;
@@ -2088,7 +2088,7 @@ void C_view::Sub_5D4DC0()
 // cached back buffer (+0x338) the clip rect, start point and origin are shifted
 // to the buffer origin for the call and restored afterwards.
 MATCH_FUNC(0x5D5050)
-void C_view::DrawView_5D5050(unsigned char fn, ViewDrawArea* area)
+void C_view::DrawView_5D5050(unsigned char fn, TDrawArea* area)
 {
     ViewRect r;
     if (area)
@@ -2753,18 +2753,18 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
                 if (vis == 0xf || vis == 0x80) {
                     if (this->mode == 0x1e || this->mode == 0x1f || this->mode == 0x20 || this->mode == 0x15) {
                         if (this->mode == 0x1e) {
-                            this->area_100->fd0 = this->f190;
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->f190);
                             g_74079c = 1;
-                            this->area_100->fd0 = this->clip_18c;
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
                             g_74079c = 0;
-                            this->area_100->fd0 = this->area_100->fcc;
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x1f) {
-                            this->area_100->fd0 = this->f190;
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->f190);
                             g_74079c = 1;
-                            this->area_100->fd0 = this->clip_18c;
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
                             g_74079c = 0;
-                            this->area_100->fd0 = this->area_100->fcc;
+                            this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x20 || this->mode == 0x15)
                             g_74079c = 0;
@@ -2880,11 +2880,11 @@ MATCH_FUNC(0x5D8280)
 void C_view::Post_5D8280()
 {
 #ifndef MATCHED_NATIVE
-    if (this->row_bits_33c == this->render_area->bits_08
+    if (this->row_bits_33c == ((int)this->render_area->Bits)
         && this->num_rows_344 == this->clip_bottom - this->clip_top + 1)
         return;
     int n = this->clip_bottom - this->clip_top + 1;
-    if (n <= 0 || !this->render_area->bits_08)
+    if (n <= 0 || !((int)this->render_area->Bits))
         return;
     if (n != this->num_rows_344 || !this->rows_340) {
         if (this->rows_340)
@@ -2893,7 +2893,7 @@ void C_view::Post_5D8280()
         this->num_rows_344 = n;
     }
     for (int i = 0; i < n; i++)
-        this->rows_340[i] = this->render_area->rows[this->clip_top + i] + this->clip_left;
+        this->rows_340[i] = ((unsigned char**)this->render_area->RowPtrs_BC)[this->clip_top + i] + this->clip_left;
 #endif
 }
 
@@ -3314,7 +3314,7 @@ void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsi
             if (map->f8ece && vis == 0x80)
                 g_74079c = 1;
             if (lit) {
-                area_100->fd0 = f190;
+                area_100->CurClipSpans_D0 = (TClipSpan*)(f190);
                 g_74079c = 1;
                 shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
                 g_74079c = 0;
@@ -3322,10 +3322,10 @@ void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsi
             if (flags & 0xa0)
                 g_74079c = 1;
             if (fog) {
-                area_100->fd0 = clip_18c;
+                area_100->CurClipSpans_D0 = (TClipSpan*)(clip_18c);
                 shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
             }
-            area_100->fd0 = area_100->fcc;
+            area_100->CurClipSpans_D0 = (TClipSpan*)(((int)area_100->ClipSpans_CC));
             sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             g_74079c = 0;
             return;
@@ -3343,8 +3343,8 @@ MATCH_FUNC(0x5D95E0)
 int C_view::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
 {
     GetCursorPos(pt);
-    if (render_area->sys->windowed_3d == 1) {
-        ScreenToClient(render_area->hwnd_04, pt);
+    if (((ViewDrawSys*)render_area->DrawSystem_0)->windowed_3d == 1) {
+        ScreenToClient(render_area->Wnd_4, pt);
         if (pt->x > 0x7fff)
             pt->x -= 0x10000;
         if (pt->y > 0x7fff)
@@ -4118,7 +4118,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         if (!(abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8)) {
             pt.y = mouse_y_cc;
             pt.x = mouse_x_c8;
-            ClientToScreen(render_area->hwnd_04, &pt);
+            ClientToScreen(render_area->Wnd_4, &pt);
             SetCursorPos(pt.x, pt.y);
             drag_x_170 = mouse_x_c8;
             drag_y_174 = mouse_y_cc;
@@ -4147,7 +4147,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         } else {
             pt.y = mouse_y_cc;
             pt.x = mouse_x_c8;
-            ClientToScreen(render_area->hwnd_04, &pt);
+            ClientToScreen(render_area->Wnd_4, &pt);
             SetCursorPos(pt.x, pt.y);
             drag_x_170 = mouse_x_c8;
             drag_y_174 = mouse_y_cc;
@@ -4184,7 +4184,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             if (abs(y - mouse_y_cc) > 8 || abs(x - mouse_x_c8) > 8) {
                 pt.y = mouse_y_cc;
                 pt.x = mouse_x_c8;
-                ClientToScreen(render_area->hwnd_04, &pt);
+                ClientToScreen(render_area->Wnd_4, &pt);
                 SetCursorPos(pt.x, pt.y);
                 drag_y_174 = mouse_y_cc;
                 drag_x_170 = mouse_x_c8;
@@ -4267,7 +4267,7 @@ void C_view::MouseUp_5DAE90()
         ViewPOINT pt;
         pt.x = mouse_x_c8;
         pt.y = mouse_y_cc;
-        ClientToScreen(render_area->hwnd_04, &pt);
+        ClientToScreen(render_area->Wnd_4, &pt);
         SetCursorPos(pt.x, pt.y);
         break;
     }

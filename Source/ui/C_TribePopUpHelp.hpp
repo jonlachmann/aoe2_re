@@ -179,7 +179,7 @@ public:
     int width_14;                 // +0x14 width
     int height_18;                 // +0x18 height
     char pad_1c[0x20 - 0x1c];
-    class TField20Obj* render_area_20;  // +0x20 draw area (0x4A1440 gates on its +0x04)
+    class TDrawArea* render_area_20;  // +0x20 draw area (0x4A1440 gates on its +0x04)
     char pad_24[0x38 - 0x24];
     int need_redraw_38;                 // +0x38 active data
     T4A1E20Sub* curr_child_3c;         // +0x3C

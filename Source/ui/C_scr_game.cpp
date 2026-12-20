@@ -5111,7 +5111,7 @@ void C_scr_game::Draw_4E1AC0()
             self->render_area_20->Unlock_45FE10("scr_game::draw");
             if (self->clip_rect_24[1] < r.bottom)
                 self->clip_rect_24[1] = r.bottom;
-            self->render_area_20->SetClipRect_460660((int)self->clip_rect_24);
+            self->render_area_20->SetClipRect_460660(self->clip_rect_24);
         }
         if (shape_1008 && self->render_area_20->Lock_45FD90("scr_game::draw2", 1)) {
             shape_1008->Draw_51EFF0(self->render_area_20, 0, 0, 0, 0);
@@ -5119,7 +5119,7 @@ void C_scr_game::Draw_4E1AC0()
         }
         self->slot_11();
         *(TPanelRect*)self->clip_rect_24 = saved;
-        self->render_area_20->SetClipRect_460660((int)self->clip_rect_24);
+        self->render_area_20->SetClipRect_460660(self->clip_rect_24);
         return;
     }
     int full;

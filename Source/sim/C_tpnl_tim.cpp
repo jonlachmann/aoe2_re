@@ -168,7 +168,7 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     int old;
     S5AC4Area208* p;
     if (width_14 <= edge_x_170 && height_18 <= edge_y_174 &&
-        edge_x_170 + a1 < render_area_20->width_18)
+        edge_x_170 + a1 < render_area_20->Width)
         goto tail;
     if (old_draw_134 != 0) {
         g_61C098((void*)old_draw_134);
@@ -182,7 +182,7 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
     draw_area_138 = (TDrawArea*)p;
-    ((S5AC4Effect*)p)->M_45FB60(render_area_20->field_00, width_14, height_18, 0, 0);
+    ((S5AC4Effect*)p)->M_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     edge_x_170 = width_14;
     edge_y_174 = height_18;
     rect_x_13c = 0;
@@ -305,9 +305,9 @@ void C_tpnl_tim::Draw_5AC770()
     {
         char buf[256];
         unsigned fmt;
-        SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
-        void* oldFont = SelectObject(render_area_20->dc_38, (void*)font_f8);
-        SetBkMode(render_area_20->dc_38, 1);
+        SelectClipRgn(render_area_20->DC_38, (void*)clip_rgn_8c);
+        void* oldFont = SelectObject(render_area_20->DC_38, (void*)font_f8);
+        SetBkMode(render_area_20->DC_38, 1);
         if (icon_state_10c == 1)
         {
             int s = cur_value_124;
@@ -347,25 +347,25 @@ void C_tpnl_tim::Draw_5AC770()
             }
             fmt = 0x22;
         }
-        SetTextColor(render_area_20->dc_38, shade_100);
+        SetTextColor(render_area_20->DC_38, shade_100);
         int rc[4];
         int l = rect_l_90 + 1;
         int t = rect_t_94 + 1;
         int w = width_14 - 2;
         int h = height_18 - 2;
         SetRect(rc, l - 1, t - 1, l + w - 2, t + h - 2);
-        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        DrawTextA(render_area_20->DC_38, buf, -1, rc, fmt);
         SetRect(rc, l - 1, t + 1, l + w - 2, t + h);
-        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        DrawTextA(render_area_20->DC_38, buf, -1, rc, fmt);
         SetRect(rc, l + 1, t - 1, l + w, t + h - 2);
-        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
+        DrawTextA(render_area_20->DC_38, buf, -1, rc, fmt);
         SetRect(rc, l + 1, t + 1, l + w, t + h);
-        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
-        SetTextColor(render_area_20->dc_38, color_fc);
+        DrawTextA(render_area_20->DC_38, buf, -1, rc, fmt);
+        SetTextColor(render_area_20->DC_38, color_fc);
         SetRect(rc, l, t, l + w - 1, t + h - 1);
-        DrawTextA(render_area_20->dc_38, buf, -1, rc, fmt);
-        SelectObject(render_area_20->dc_38, oldFont);
-        SelectClipRgn(render_area_20->dc_38, 0);
+        DrawTextA(render_area_20->DC_38, buf, -1, rc, fmt);
+        SelectObject(render_area_20->DC_38, oldFont);
+        SelectClipRgn(render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_tim::draw");
     }
 done:

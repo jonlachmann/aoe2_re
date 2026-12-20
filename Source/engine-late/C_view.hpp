@@ -207,32 +207,7 @@ struct ViewDrawSys {
 };
 
 // TDrawArea subset used by view::draw.
-struct ViewDrawArea {
-    ViewDrawSys* sys;             // +0x00
-    void* hwnd_04;                // +0x04
-    int bits_08;                  // +0x08 surface bits (0x5D8280)
-    char pad_0c[0x18 - 0x0c];
-    int width;                    // +0x18
-    int height;                   // +0x1C
-    char pad_20[0x28 - 0x20];
-    ViewRect rect_28;             // +0x28
-    char pad_38[0x3c - 0x38];
-    struct ViewSurface* surf_3c;  // +0x3C DirectDraw surface
-    char pad_40[0xbc - 0x40];
-    unsigned char** rows;         // +0xBC
-    char pad_c0[0xcc - 0xc0];
-    int fcc;                      // +0xCC clip span object (TClipSpan*)
-    int fd0;                      // +0xD0 current clip span object
-    char pad_d4[0xe8 - 0xd4];
-    int fe8;                      // +0xE8
-
-    int Lock_45FD90(const char* who, int flags);
-    void Unlock_45FE10(const char* who);
-    void Fill_460180(ViewRect* rect, int color);
-    void Fill_460360(ViewRect* rect, int color);
-    void SetOrigin_460570(int x, int y);
-    void Scroll_460D40(ViewRect* dst, ViewRect* src, int dx, int dy, int cx, int cy);
-};
+#include "gfx/TDrawArea.hpp"   // folded: TField20Obj, ViewDrawArea, C_cluster_461130, C_cluster_460660
 
 struct ViewList {
     void Sub_523060();
@@ -448,7 +423,7 @@ public:
     int pnl_wid;                  // +0x14
     int pnl_hgt;                  // +0x18
     char pad_1c[4];
-    ViewDrawArea* render_area;    // +0x20
+    TDrawArea* render_area;    // +0x20
     ViewRect render_rect;         // +0x24
     char pad_34_2[0xC];
     C_cluster_47DA00 *f_40;  // +0x40
@@ -475,7 +450,7 @@ public:
     char pad_f4[4];
     int scroll_x;                 // +0xF8
     int scroll_y;                 // +0xFC
-    ViewDrawArea* area_100;       // +0x100 area of the running view function (0x5D5050)
+    TDrawArea* area_100;       // +0x100 area of the running view function (0x5D5050)
     int f104;                     // +0x104
     ViewObjTable* table_108;           // +0x108
     ViewWorld* world;             // +0x10C
@@ -546,7 +521,7 @@ public:
     int drag_ty_30c;              // +0x30C
     ViewHit* hit_pool[5];         // +0x310 per-level hit pools (64 each, 1..4)
     int hit_used[5];              // +0x324
-    ViewDrawArea* back;           // +0x338 cached back buffer
+    TDrawArea* back;           // +0x338 cached back buffer
     int row_bits_33c;                     // +0x33C bits the row table was built for (never stored)
     unsigned char** rows_340;     // +0x340 clip-rect row pointers (0x5D8280)
     int num_rows_344;             // +0x344
@@ -610,7 +585,7 @@ public:
     void Sub_5D42B0(ViewRect* dst, ViewRect* src, int dx, int dy);
     void Sub_5D45E0(int a);
     void Sub_5D4DC0();
-    void DrawView_5D5050(unsigned char fn, ViewDrawArea* area);
+    void DrawView_5D5050(unsigned char fn, TDrawArea* area);
     int DrawTerrain_5D6B70(unsigned char flag, ViewRect r);   // C_cluster_5D3A00.cpp
     void Preview_5D5210();       // 0x5D5210 placement preview
     void Sub_5D5AB0();

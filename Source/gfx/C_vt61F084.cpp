@@ -145,7 +145,7 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     s->time_9ac = 0;
     s->time_9b4 = 0;
     s->field_a50 = 0;
-    if (!((C_vt6225E0*)s)->Setup_4B0FA0((TField20Obj*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
+    if (!((C_vt6225E0*)s)->Setup_4B0FA0((TDrawArea*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
                                          "dlg_dip", 0xc35e, 1))
         return;
     s->M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);

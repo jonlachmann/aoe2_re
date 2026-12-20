@@ -681,8 +681,8 @@ void C_vt622744::SetDropState_4B1E60(int v)
     {
         px = 0;
         py = 0;
-        pw = render_area_20->width_18;
-        ph = render_area_20->height_1c;
+        pw = render_area_20->Width;
+        ph = render_area_20->Height;
     }
     int old = drop_state_108;
     drop_state_108 = 0;
@@ -780,11 +780,11 @@ void C_vt622744::SetDropState_4B1E60(int v)
         int w = list_w_120;
         ((T4B1E60Pnl*)this)->slot_07(x_0c - px, y_10 - py, w, h);
         if (list_100->GetHeight_5C05A0() + list_100->GetY_49F620() >
-            render_area_20->height_1c - 4)
+            render_area_20->Height - 4)
         {
             int over = list_100->GetHeight_5C05A0() +
                        list_100->GetY_49F620() -
-                       render_area_20->height_1c + 4;
+                       render_area_20->Height + 4;
             int room = list_100->GetHeight_5C05A0() - y_10 + 4;
             if (room < over)
             {
@@ -1232,7 +1232,7 @@ void C_pnl_lst::DrawHighlightBar_4B6560()
                     render_area_20->Bevel2_461590(x0, y0, x1, y1, bevelColor5_191, bevelColor0_18c);
                     break;
                 case 6:
-                    render_area_20->Bevel3_461640(x0, y0, x1, y1, bevelColor5_191, bevelColor4_190, bevelColor1_18d, bevelColor0_18c);
+                    render_area_20->Bevel4_461640(x0, y0, x1, y1, bevelColor5_191, bevelColor4_190, bevelColor1_18d, bevelColor0_18c);
                     break;
                 case 7:
                     render_area_20->Bevel6_461760(x0, y0, x1, y1, bevelColor5_191, bevelColor4_190, bevelColor3_18f, bevelColor2_18e,
@@ -1242,7 +1242,7 @@ void C_pnl_lst::DrawHighlightBar_4B6560()
                     render_area_20->Bevel2_461590(x0, y0, x1, y1, bevelColor0_18c, bevelColor5_191);
                     break;
                 case 3:
-                    render_area_20->Bevel3_461640(x0, y0, x1, y1, bevelColor0_18c, bevelColor1_18d, bevelColor4_190, bevelColor5_191);
+                    render_area_20->Bevel4_461640(x0, y0, x1, y1, bevelColor0_18c, bevelColor1_18d, bevelColor4_190, bevelColor5_191);
                     break;
                 case 4:
                     render_area_20->Bevel6_461760(x0, y0, x1, y1, bevelColor0_18c, bevelColor1_18d, bevelColor2_18e, bevelColor3_18f,

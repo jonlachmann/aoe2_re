@@ -191,7 +191,7 @@ C_scr_vc_51E520::~C_scr_vc_51E520()
 // fill, then draw the picture clipped to (x+0x90, y+0x61)..(x+0x2B3, y+0x180).
 class T51E5D0Pic {
 public:
-    void Draw_4A9F30(TField20Obj* area, int x, int y, int a4, int a5);
+    void Draw_4A9F30(TDrawArea* area, int x, int y, int a4, int a5);
 };
 MATCH_FUNC(0x51E5D0)
 void C_scr_vc::Draw_51E5D0()
@@ -207,7 +207,7 @@ void C_scr_vc::Draw_51E5D0()
             render_area_20->SetClipBounds_460740(x_0c + 0x90, y_10 + 0x61,
                                            x_0c + 0x2b3, y_10 + 0x180);
             picture_804->Draw_4A9F30(render_area_20, x_0c + 0x90, y_10 + 0x61, 0, 0);
-            render_area_20->SetClipRect_460660((int)clip_rect_24);
+            render_area_20->SetClipRect_460660(clip_rect_24);
             render_area_20->Unlock_45FE10("scr_vc::draw");
         }
         slot_11();

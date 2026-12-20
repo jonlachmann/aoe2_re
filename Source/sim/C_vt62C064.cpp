@@ -259,9 +259,9 @@ int C_vt62C064::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, i
     frameColor_178 = (unsigned char)z17;
     if (z16)
         frameMode_180 = 1;
-    line_140 = GetNearestPaletteIndex(*(void**)(render_area_20->field_00 + 8), 0);
-    line_141 = GetNearestPaletteIndex(*(void**)(render_area_20->field_00 + 8), 0xffffff);
-    line_142 = GetNearestPaletteIndex(*(void**)(render_area_20->field_00 + 8), 0x646464);
+    line_140 = GetNearestPaletteIndex(*(void**)(((int)render_area_20->DrawSystem_0) + 8), 0);
+    line_141 = GetNearestPaletteIndex(*(void**)(((int)render_area_20->DrawSystem_0) + 8), 0xffffff);
+    line_142 = GetNearestPaletteIndex(*(void**)(((int)render_area_20->DrawSystem_0) + 8), 0x646464);
     line_140 = 0;
     line_141 = 0xff;
     SetFont1_5AE440((void*)((int*)c7)[0], ((int*)c7)[1], ((int*)c7)[2]);
@@ -610,7 +610,7 @@ void C_vt62C064::DrawBorder_5AE520()
         b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 3:
-        b->render_area_20->Bevel3_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_188, bevel_185, bevel_184);
+        b->render_area_20->Bevel4_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_189, bevel_188, bevel_185, bevel_184);
         b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 4:
@@ -623,7 +623,7 @@ void C_vt62C064::DrawBorder_5AE520()
         b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 6:
-        b->render_area_20->Bevel3_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_185, bevel_188, bevel_189);
+        b->render_area_20->Bevel4_461640(b->x_0c, b->y_10, b->x_0c + b->width_14 - 1, b->y_10 + b->height_18 - 1, bevel_184, bevel_185, bevel_188, bevel_189);
         b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_frame");
         return;
     case 7:
@@ -702,27 +702,27 @@ void C_vt62C064::DrawAxis_5AE770()
         b->render_area_20->Unlock_45FE10("tpnl_tml::draw_axis");
     }
     if (b->render_area_20->GetDC_45FE50("tpnl_tml::draw_axis")) {
-        SetBkMode(b->render_area_20->dc_38, 1);
-        void* old = SelectObject(b->render_area_20->dc_38, f->font_100);
+        SetBkMode(b->render_area_20->DC_38, 1);
+        void* old = SelectObject(b->render_area_20->DC_38, f->font_100);
         if (Hook_4A2140(0x2c57, buf, 100)) {
             int x = v->GetX_47DA00() + 8;
             int y = v->GetCurrentPanel_49F620() + field_1a0 + 0x1d;
-            SetTextColor(b->render_area_20->dc_38, text_color_144);
-            TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
+            SetTextColor(b->render_area_20->DC_38, text_color_144);
+            TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c56, buf, 100)) {
             int x = v->GetX_47DA00() + 8;
             int y = v->GetCurrentPanel_49F620() + field_1a0 + 0x2c;
-            SetTextColor(b->render_area_20->dc_38, text_color_144);
-            TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
+            SetTextColor(b->render_area_20->DC_38, text_color_144);
+            TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c64, buf, 100)) {
             int x = v->GetX_47DA00() + 0xa;
             int y = v->GetCurrentPanel_49F620() + 6;
-            SetTextColor(b->render_area_20->dc_38, text_color_144);
-            TextOutA(b->render_area_20->dc_38, x, y, buf, strlen(buf));
+            SetTextColor(b->render_area_20->DC_38, text_color_144);
+            TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
-        SelectObject(b->render_area_20->dc_38, old);
+        SelectObject(b->render_area_20->DC_38, old);
         b->render_area_20->ReleaseDC_45FEA0("tpnl_tml::draw_axis");
     }
 }
@@ -860,7 +860,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
     C_vt621F6C* b = this;
     int fill;
     int edge;
-    unsigned int r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), 0xffffff);
+    unsigned int r = GetNearestPaletteIndex(*(void**)(((int)b->render_area_20->DrawSystem_0) + 8), 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
         C_vt622368* p = g_6645c4->world_41C->players_4c[player];
         if (p) {
@@ -877,7 +877,7 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
                 c = fill;
                 break;
             }
-            r = GetNearestPaletteIndex(*(void**)(b->render_area_20->field_00 + 8), c);
+            r = GetNearestPaletteIndex(*(void**)(((int)b->render_area_20->DrawSystem_0) + 8), c);
         }
     }
     return r;
@@ -1709,23 +1709,23 @@ void C_vt62C064::DrawSpecialEvent_5B0220()
         b->render_area_20->Unlock_45FE10("tpnl_tml::new_draw_special_event");
     }
     if (b->render_area_20->GetDC_45FE50("tpnl_tml::new_draw_special_event")) {
-        SetBkMode(b->render_area_20->dc_38, 1);
-        void* old = SelectObject(b->render_area_20->dc_38, font_10c);
+        SetBkMode(b->render_area_20->DC_38, 1);
+        void* old = SelectObject(b->render_area_20->DC_38, font_10c);
         for (int j = 0; j < count_1e4; j++) {
             S5B0870* m = items_1e8[j];
             if (m && m->rec_00->key_00 == 3) {
                 int dy = m->rec_00->f08 ? -2 : 5;
-                SetTextColor(b->render_area_20->dc_38, text_color_144);
+                SetTextColor(b->render_area_20->DC_38, text_color_144);
                 int x = m->x_08 - strlen(m->text_40) / 2 * line_h_104 + dy;
                 int y = b->GetY_49F620() + field_1a0 + 0x1d;
                 if (x > 0xb0) {
-                    TextOutA(b->render_area_20->dc_38, x, y, m->text_40, strlen(m->text_40));
+                    TextOutA(b->render_area_20->DC_38, x, y, m->text_40, strlen(m->text_40));
                     int y2 = b->GetY_49F620() + field_1a0 + 0x2c;
-                    TextOutA(b->render_area_20->dc_38, x, y2, m->text_78, strlen(m->text_78));
+                    TextOutA(b->render_area_20->DC_38, x, y2, m->text_78, strlen(m->text_78));
                 }
             }
         }
-        SelectObject(b->render_area_20->dc_38, old);
+        SelectObject(b->render_area_20->DC_38, old);
         b->render_area_20->ReleaseDC_45FEA0("tpnl_tml::new_draw_special_event");
     }
 }

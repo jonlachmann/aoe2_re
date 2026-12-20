@@ -289,10 +289,10 @@ void C_pnl_txt::DrawBackground_4BC360()
 {
     if (bgShape_15c != 0)
     {
-        int c0 = render_area_20->clip_28;
-        int c1 = render_area_20->clip_2c;
-        int c2 = render_area_20->clip_30;
-        int c3 = render_area_20->clip_34;
+        int c0 = render_area_20->ClipLeft;
+        int c1 = render_area_20->ClipTop;
+        int c2 = render_area_20->ClipRight;
+        int c3 = render_area_20->ClipBottom;
         render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1);
         if (render_area_20->Lock_45FD90(0x6538a0, 1))
         {
@@ -319,10 +319,10 @@ void C_pnl_txt::DrawBackground_4BC360()
                     bgShape_15c->Draw_51EFF0(render_area_20, x_0c + bgTileW_160 * c, y_10 + bgTileH_162 * r, 0, 0);
             render_area_20->Unlock_45FE10(0x6538a0);
         }
-        render_area_20->clip_28 = c0;
-        render_area_20->clip_2c = c1;
-        render_area_20->clip_30 = c2;
-        render_area_20->clip_34 = c3;
+        render_area_20->ClipLeft = c0;
+        render_area_20->ClipTop = c1;
+        render_area_20->ClipRight = c2;
+        render_area_20->ClipBottom = c3;
     }
     else if (bgMode_164 == 1)
     {
@@ -367,7 +367,7 @@ void C_pnl_txt::DrawBorder_4BC560()
             render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 3:
-            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor4_190, bevelColor1_18d, bevelColor0_18c);
+            render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor4_190, bevelColor1_18d, bevelColor0_18c);
             render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 4:
@@ -378,7 +378,7 @@ void C_pnl_txt::DrawBorder_4BC560()
             render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 6:
-            render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor1_18d, bevelColor4_190, bevelColor5_191);
+            render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor1_18d, bevelColor4_190, bevelColor5_191);
             render_area_20->Unlock_45FE10(0x6538bc);
             return;
         case 7:

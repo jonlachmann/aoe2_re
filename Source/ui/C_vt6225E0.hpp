@@ -19,9 +19,9 @@ public:
     int field_7fc;                // +0x7FC
 
     C_vt6225E0* D_4B0F80(int flags);   // 0x4B0F80 scalar deleting dtor (slot 0)
-    int Setup_4B0FA0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+    int Setup_4B0FA0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
                      char* pic, int picId, int a7);    // slot +0x160
-    int Setup_4B10C0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+    int Setup_4B10C0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
                      int a5, int a6);                  // slot +0x15C
     void* M_4B1220(int a2);
 };

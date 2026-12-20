@@ -16,7 +16,7 @@ public:
     char pad_00[0x18];
     int field_18;                 // +0x18 width
     int field_1c;                 // +0x1C height
-    void Blt_460880(TField20Obj* area, int x, int y, int a4, int a5);
+    void Blt_460880(TDrawArea* area, int x, int y, int a4, int a5);
 };
 
 // Button object created by 0x4A3DE0: 0x2D4 bytes, ctor 0x4AF0E0.
@@ -26,7 +26,7 @@ public:
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x2d4 - 0xe0];
     T4A3DE0Button();              // 0x4AF0E0
-    int M_4AF2E0(TField20Obj* area, int parent, int x, int y, int w, int h,
+    int M_4AF2E0(TDrawArea* area, int parent, int x, int y, int w, int h,
                  int a7, int font, int a9, int id);
     void M_4B0EA0(int sound);
     void Setup_4AF3A0(int text, int c0, int c1, int c2, int a5, int a6);

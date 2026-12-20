@@ -246,16 +246,7 @@ typedef int (__cdecl *SpS_501120)(char*, const char*, char*);
 // C1 symbol-counter pad (docs/matching.md "0x556D50 and the C1 symbol
 // counter"): 29 enumerators put this body in the middle of its 16..42 match
 // window (otherwise the cd/name spill reloads after the CD strcpy swap).
-enum SymPad_501120 {
-    kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3,
-    kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7,
-    kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11,
-    kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15,
-    kSymPad501120_16, kSymPad501120_17, kSymPad501120_18, kSymPad501120_19,
-    kSymPad501120_20, kSymPad501120_21, kSymPad501120_22, kSymPad501120_23,
-    kSymPad501120_24, kSymPad501120_25, kSymPad501120_26, kSymPad501120_27,
-    kSymPad501120_28
-};
+enum SymPad_501120 { kSymPad501120_0, kSymPad501120_1, kSymPad501120_2, kSymPad501120_3, kSymPad501120_4, kSymPad501120_5, kSymPad501120_6, kSymPad501120_7, kSymPad501120_8, kSymPad501120_9, kSymPad501120_10, kSymPad501120_11, kSymPad501120_12, kSymPad501120_13, kSymPad501120_14, kSymPad501120_15, kSymPad501120_16, kSymPad501120_17, kSymPad501120_18, kSymPad501120_19, kSymPad501120_20, kSymPad501120_21, kSymPad501120_22, kSymPad501120_23, kSymPad501120_24, kSymPad501120_25, kSymPad501120_26, kSymPad501120_27, kSymPad501120_28, kSymPad501120_29, kSymPad501120_30, kSymPad501120_31, kSymPad501120_32, kSymPad501120_33, kSymPad501120_34, kSymPad501120_35, kSymPad501120_36, kSymPad501120_37, kSymPad501120_38, kSymPad501120_39, kSymPad501120_40, kSymPad501120_41, kSymPad501120_42 };
 MATCH_FUNC(0x501120)
 C_vt625DA4_501120::C_vt625DA4_501120(char* name)
     : B500940("Custom Multimedia Screen")
@@ -800,8 +791,8 @@ void C_vt625DA4::DrawSequence_501F70()
             if (d && d->kind_04 == 0) {
                 if (d->field_08 == 2 || d->field_08 == 1) {
                     if (d->text_28 && render_area_20->GetDC_45FE50("scr_multim::pe")) {
-                        SetBkMode(render_area_20->dc_38, 1);
-                        SetTextColor(render_area_20->dc_38, d->color_2c);
+                        SetBkMode(render_area_20->DC_38, 1);
+                        SetTextColor(render_area_20->DC_38, d->color_2c);
                         int font;
                         switch (d->frame_24) {
                         case 1: font = 0x10; break;
@@ -811,10 +802,10 @@ void C_vt625DA4::DrawSequence_501F70()
                         case 0: font = 0xf; break;
                         default: font = 0xf; break;
                         }
-                        void* old = SelectObject(render_area_20->dc_38, *(void**)g_6645c4->Font_41F6A0(font));
+                        void* old = SelectObject(render_area_20->DC_38, *(void**)g_6645c4->Font_41F6A0(font));
                         SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
-                        DrawTextA(render_area_20->dc_38, (const char*)d->text_28, -1, r, 0x10);
-                        SelectObject(render_area_20->dc_38, old);
+                        DrawTextA(render_area_20->DC_38, (const char*)d->text_28, -1, r, 0x10);
+                        SelectObject(render_area_20->DC_38, old);
                         render_area_20->ReleaseDC_45FEA0("scr_multim::pe");
                     }
                     d->field_08 = 2;

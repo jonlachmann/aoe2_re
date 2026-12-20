@@ -228,7 +228,7 @@ void C_vt621F6C::Hook_4A08C0(int a1)
     int* p = (int*)render_area_20;
     if (g_61c30c(*(int*)((char*)p + 4)) == 0)
         return;
-    g_61c278(((int)render_area_20->hwnd_4), (int)((char*)this + 0x24), 0);
+    g_61c278(((int)render_area_20->Wnd_4), (int)((char*)this + 0x24), 0);
 }
 
 // 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
@@ -650,9 +650,9 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
         return;
     if (bg_pic_208 == 0 || bg_remap_460 == 0)
         return;
-    int saved = *(volatile int*)&((T4A2D50Sys*)render_area_20->field_00)->flags_28;
+    int saved = *(volatile int*)&((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28;
     if (bg_shape_480 == 0) {
-        ((T4A2D50Sys*)render_area_20->field_00)->flags_28 &= 1;
+        ((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28 &= 1;
         ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (int)name_1c);
         bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
     }
@@ -665,7 +665,7 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
             w = width_14;
         if (h > height_18)
             h = height_18;
-        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(render_area_20->field_00, w, h, 0, 0) != 0) {
+        if (((TDrawArea*)bg_shape_480)->Attach_45FB60(((int)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
             ((TDrawArea*)bg_shape_480)->Fill_460180(0, fill_color_468);
             if (((TDrawArea*)bg_shape_480)->Lock_45FD90((int)"panel_ez::setup_shadow_area", 1) != 0) {
                 bg_pic_208->Draw_51EFF0((TDrawArea*)bg_shape_480, 0, 0, 0, 0);
@@ -675,7 +675,7 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
             }
         }
     }
-    ((T4A2D50Sys*)render_area_20->field_00)->flags_28 = saved;
+    ((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28 = saved;
 #endif
 }
 

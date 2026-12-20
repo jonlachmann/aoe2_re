@@ -605,7 +605,7 @@ public:
 // ctor 0x523A40 over the 0x5A7420 base).
 class T523A40Panel : public C_vt621F6C {
 public:
-    T523A40Panel(TField20Obj* area, C_vt621F6C* parent, int c0, int c1, int c2,
+    T523A40Panel(TDrawArea* area, C_vt621F6C* parent, int c0, int c1, int c2,
                  T51E7F0Entry* shape, T51E7F0Entry** icons, int a8);
     void Set_523AD0(T516Unit* unit, TSedPlayer* p);
     char pad_f8[0x970 - 0xf8];

@@ -691,7 +691,7 @@ void C_pnl_btn::draw_4AFAC0()
                         bevelColors_2bc[5], bevelColors_2bc[4], bevelColors_2bc[1], bevelColors_2bc[0]);
                     break;
                 case 4:
-                    render_area_20->Bevel6_4619E0(x_0c, y_10,
+                    render_area_20->Bevel5_4619E0(x_0c, y_10,
                         width_14 + x_0c - 1, height_18 + y_10 - 1,
                         bevelColors_2bc[5], bevelColors_2bc[4], bevelColors_2bc[3], bevelColors_2bc[2],
                         bevelColors_2bc[1], bevelColors_2bc[0]);
@@ -716,7 +716,7 @@ void C_pnl_btn::draw_4AFAC0()
                         bevelColors_2bc[0], bevelColors_2bc[5]);
                     break;
                 case 3:
-                    render_area_20->Bevel3_461640(x_0c, y_10,
+                    render_area_20->Bevel4_461640(x_0c, y_10,
                         width_14 + x_0c - 1, height_18 + y_10 - 1,
                         bevelColors_2bc[0], bevelColors_2bc[1], bevelColors_2bc[4], bevelColors_2bc[5]);
                     break;

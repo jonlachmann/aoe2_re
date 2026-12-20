@@ -5,7 +5,7 @@
 #include "Function.hpp"
 
 class C_vt621F6C;
-class TField20Obj;
+class TDrawArea;
 struct C_tpnl_inv_Player;   // sim/C_tpnl_inv.cpp
 
 // engine: tpnl_inv ("tpnl_inv::draw" / "draw2" in 0x5A6B60)
@@ -67,7 +67,7 @@ public:
     int x_0c;                  // +0x0C x
     int y_10;                  // +0x10 y
     char pad_14[0x20 - 0x14];
-    TField20Obj* render_area_20;         // +0x20 draw area
+    TDrawArea* render_area_20;         // +0x20 draw area
     int rect_24[4];                // +0x24 panel rect
     char pad_34[0x38 - 0x34];
     int need_redraw_38;                  // +0x38 redraw state

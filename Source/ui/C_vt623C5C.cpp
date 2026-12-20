@@ -17,7 +17,7 @@ public:
     ~SdBase4CC540();               // 0x4A03B0
     int Setup_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     char pad_04[0x20 - 4];
-    TField20Obj* render_area_20;  // +0x20
+    TDrawArea* render_area_20;  // +0x20
     char pad_24[0xdc - 0x24];
     int error_dc;                 // +0xDC
     char pad_e0[0xf8 - 0xe0];
@@ -31,7 +31,7 @@ public:
     virtual void Vt_10();
     virtual void SetActive_14(int active);
     Btn4CC540();                   // 0x4AF0E0
-    int Setup_4AF2E0(TField20Obj* area, void* parent, int x, int y, int w, int h,
+    int Setup_4AF2E0(TDrawArea* area, void* parent, int x, int y, int w, int h,
                      int a7, int font, int a9, int a10);
     void Setup_4AF3A0(const char* text, int c0, int c1, int c2, int a5, int a6);
     int SetText_4AF510(short index, const char* text);
@@ -53,12 +53,12 @@ public:
     Btn4CC540* obj_11c;           // +0x11C Cmd
     C_vt6234C8* dialog_120;       // +0x120
     virtual void Vt_00();
-    C_vt623C5C_4CC540(TField20Obj* area, C_vt621F6C* parent, int x, int y, int w, int h,
+    C_vt623C5C_4CC540(TDrawArea* area, C_vt621F6C* parent, int x, int y, int w, int h,
                       int c0, int c1, int c2, int font, int owner, S5D40F0View* view,
                       C_vt621F6C* panel);
 };
 MATCH_FUNC(0x4CC540)
-C_vt623C5C_4CC540::C_vt623C5C_4CC540(TField20Obj* area, C_vt621F6C* parent, int x, int y,
+C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, C_vt621F6C* parent, int x, int y,
                                      int w, int h, int c0, int c1, int c2, int font,
                                      int owner, S5D40F0View* view, C_vt621F6C* panel)
     : field_f8(owner), view_fc(view), panel_100(panel)

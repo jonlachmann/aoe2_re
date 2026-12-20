@@ -472,12 +472,12 @@ void C_pnl_edit::Focus_4B3330(int on)
                 g_61C304(hwnd_f8, 0xF029, 1, (void*)sub_4B3550);
                 sub_5ED9F4(field_164, 0x15, 4, 0);
             }
-        } else if (f == hwnd_f8 && f != render_area_20->hwnd_4) {
+        } else if (f == hwnd_f8 && f != render_area_20->Wnd_4) {
             if (field_164 && field_168) {
                 sub_5ED9F4(field_164, 0x15, 4, 0);
                 sub_4B2F30(hwnd_f8, 0);
             }
-            g_61C300(render_area_20->hwnd_4);
+            g_61C300(render_area_20->Wnd_4);
         }
     }
     if (had && !have_focus_78) {
@@ -513,7 +513,7 @@ int C_pnl_edit::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
         return 0;
     unsigned long ws = (editStyle_12c == 7) ? 0x40200044 : 0x40000080;
     hwnd_f8 = CreateWindowExA(0, s_edit_6536F8, 0, ws, x + 1, y + 1, w - 2, h - 2,
-        ((TField20Obj*)area)->hwnd_4, (void*)1, **(void***)render_area_20, 0);
+        ((TDrawArea*)area)->Wnd_4, (void*)1, **(void***)render_area_20, 0);
     if (hwnd_f8 == 0)
         return 0;
     SetWindowLongA(hwnd_f8, -21, (long)this);
@@ -698,8 +698,8 @@ int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         case 0x104:
             if (field_164 == 0 || field_168 == 0)
             {
-                g_61C300(render_area_20->hwnd_4);
-                g_61C32C(render_area_20->hwnd_4, 0x104, wparam, lparam);
+                g_61C300(render_area_20->Wnd_4);
+                g_61C32C(render_area_20->Wnd_4, 0x104, wparam, lparam);
             }
             return 0;
         case 0x200:
@@ -748,7 +748,7 @@ int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         int x = (unsigned short)lparam + x_0c;
         int y = (unsigned short)(lparam >> 16) + y_10;
         C_vt621F6C* t = (C_vt621F6C*)g_66EA48.GetCurrentPanel_49F620();
-        r = t->M_4A0CD0((int)render_area_20->hwnd_4, msg, wparam,
+        r = t->M_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
     return r;
@@ -910,7 +910,7 @@ void C_pnl_edit::Draw_4B4030()
     if (field_10C && active_6c && have_focus_78)
     {
         unsigned char c = (unsigned char)GetNearestPaletteIndex(
-            ((int*)render_area_20->field_00)[2], field_114[5]);
+            ((int*)render_area_20->DrawSystem_0)[2], field_114[5]);
         render_area_20->Fill_460180(clip_rect_24, c);
     }
     else if (parent_40)
@@ -937,7 +937,7 @@ void C_pnl_edit::Draw_4B4030()
                                         y_10 + height_18 - 1, array_158[5], array_158[0]);
                 break;
             case 3:
-                render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1,
+                render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1,
                                         y_10 + height_18 - 1, array_158[5], array_158[4],
                                         array_158[1], array_158[0]);
                 break;
@@ -951,7 +951,7 @@ void C_pnl_edit::Draw_4B4030()
                                         y_10 + height_18 - 1, array_158[0], array_158[5]);
                 break;
             case 6:
-                render_area_20->Bevel3_461640(x_0c, y_10, x_0c + width_14 - 1,
+                render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1,
                                         y_10 + height_18 - 1, array_158[0], array_158[1],
                                         array_158[4], array_158[5]);
                 break;

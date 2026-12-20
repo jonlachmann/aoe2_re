@@ -717,7 +717,7 @@ int C_pnl_inp::Paste_4B54D0()
     buf[0] = 0;
     if (!IsClipboardFormatAvailable(1))
         return 0;
-    if (!OpenClipboard(render_area_20->hwnd_4))
+    if (!OpenClipboard(render_area_20->Wnd_4))
         return 0;
     void* h = GetClipboardData(1);
     if (h)
@@ -1885,7 +1885,7 @@ int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
     }
     int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
     char ownDC = 0;
-    int hdc = ((TField20Obj*)I32(0x20))->GetDC_45FE50(0x6537e0);
+    int hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50(0x6537e0);
     if (hdc == 0)
     {
         hdc = (int)g_61C2B0(0);
@@ -2084,7 +2084,7 @@ copy:
     if (ownDC)
         g_61C2B4(0, (void*)hdc);
     else
-        ((TField20Obj*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
+        ((TDrawArea*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
     g_73F35C = (int)timeGetTime() - t0;
     return 1;
 }

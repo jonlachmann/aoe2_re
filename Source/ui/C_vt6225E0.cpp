@@ -84,7 +84,7 @@ C_vt6225E0* C_vt6225E0::D_4B0F80(int flags)
 // +0x7E8) and become the system's +0x0C panel. A failed setup flags +0xDC.
 #include "ui/C_vt6258F8.hpp"   // C_vt622744 drop-down
 MATCH_FUNC(0x4B0FA0)
-int C_vt6225E0::Setup_4B0FA0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
                              char* pic, int picId, int a7)
 {
     C_vt622744* drop = (C_vt622744*)g_66EA48.GetFocusPanel_47DA00();
@@ -98,8 +98,8 @@ int C_vt6225E0::Setup_4B0FA0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
         owner->GetX_47DA00();
         owner->GetY_49F620();
     } else {
-        ow = area->width_18;
-        oh = area->height_1c;
+        ow = area->Width;
+        oh = area->Height;
     }
     if (!M_4A23E0((int)area, (int)owner, pic, picId, 0, ow / 2 - w / 2,
                   oh / 2 - h / 2, w, h, a7)) {
@@ -119,7 +119,7 @@ int C_vt6225E0::Setup_4B0FA0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
 // 0x4B10C0 — slot +0x15C: the same centred setup without a picture, then
 // slot +0x10 with a5 before the focus hand-over.
 MATCH_FUNC(0x4B10C0)
-int C_vt6225E0::Setup_4B10C0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
+int C_vt6225E0::Setup_4B10C0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
                              int a5, int a6)
 {
     owner_7ec = owner;
@@ -128,8 +128,8 @@ int C_vt6225E0::Setup_4B10C0(TField20Obj* area, C_vt621F6C* owner, int w, int h,
         ow = owner->GetWidth_5C07A0();
         oh = owner->GetHeight_5C05A0();
     } else {
-        ow = area->width_18;
-        oh = area->height_1c;
+        ow = area->Width;
+        oh = area->Height;
     }
     if (!M_4A23E0((int)area, (int)owner, 0, -1, 0, ow / 2 - w / 2,
                   oh / 2 - h / 2, w, h, a6)) {

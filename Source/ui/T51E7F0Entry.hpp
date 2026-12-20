@@ -9,7 +9,6 @@
 #include "Function.hpp"
 
 class TDrawArea;
-class TField20Obj;
 struct TShapeSrc51E9E0;   // 0x51E9E0 source image (ui/T51E7F0Entry.cpp)
 
 // One 0x20-byte shape frame row of the +0x10 table (row 0 is the file header).
@@ -46,7 +45,6 @@ public:
     bool FrameRect_51EB90(int* x0, int* y0, int* x1, int* y1, int index);
     char Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel);
     char Draw_51EFF0(TDrawArea* area, int x, int y, int frame, int color);
-    char Draw_51EFF0(TField20Obj* area, int x, int y, int frame, int color); // panel view of the same area
     char Draw_51F1A0(TDrawArea* area, int x, int y, int frame, int color);  // mirrored variant
     void* Cache_51F360(int index);           // frame span cache (built on demand)
     char BuildCache_51F3D0(int index);       // decode frame index's SLP rows into spans

@@ -279,34 +279,34 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->txt_1cd8[i] = 0;
     for (i = 0; i < 2; ++i)
         s->txt_1ce8[i] = 0;
-    s->color_1cf0[0] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xde9c84);
-    s->color_1cf0[1] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xefceb5);
-    s->color_1cf0[2] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x8c8cff);
-    s->color_1cf0[3] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xc0cce3);
-    s->color_1cf0[4] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x6badff);
-    s->color_1cf0[5] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xbde79c);
-    s->color_1cf0[6] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xff6beb);
-    s->color_1cf0[8] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xff73ce);
-    s->color_1cf0[9] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x6badff);
-    s->color_1cf0[10] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x1acc);
-    s->color_1cf0[11] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xe7e7);
-    s->color_1cf0[12] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x8000);
-    s->color_1cf0[15] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0);
-    s->color_1cf0[13] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xffffff);
-    s->color_1cf0[14] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xf0fbff);
-    s->color_1cf0[16] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x1baff);
-    s->color_1cf0[17] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xcfcfcf);
-    s->color_1cf0[18] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xb9b9b9);
-    s->color_1cf0[19] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0xa3a3a3);
-    s->color_1cf0[20] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x8c8c8c);
-    s->color_1cf0[21] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x767676);
-    s->color_1cf0[22] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x606060);
-    s->color_1cf0[23] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x7b94ac);
-    s->color_1cf0[24] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x6b8299);
-    s->color_1cf0[25] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x607b95);
-    s->color_1cf0[26] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x55708e);
-    s->color_1cf0[27] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x485c73);
-    s->color_1cf0[28] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->field_00)->pal_08, 0x444c5c);
+    s->color_1cf0[0] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xde9c84);
+    s->color_1cf0[1] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xefceb5);
+    s->color_1cf0[2] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x8c8cff);
+    s->color_1cf0[3] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xc0cce3);
+    s->color_1cf0[4] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x6badff);
+    s->color_1cf0[5] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xbde79c);
+    s->color_1cf0[6] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xff6beb);
+    s->color_1cf0[8] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xff73ce);
+    s->color_1cf0[9] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x6badff);
+    s->color_1cf0[10] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x1acc);
+    s->color_1cf0[11] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xe7e7);
+    s->color_1cf0[12] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x8000);
+    s->color_1cf0[15] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0);
+    s->color_1cf0[13] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xffffff);
+    s->color_1cf0[14] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xf0fbff);
+    s->color_1cf0[16] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x1baff);
+    s->color_1cf0[17] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xcfcfcf);
+    s->color_1cf0[18] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xb9b9b9);
+    s->color_1cf0[19] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0xa3a3a3);
+    s->color_1cf0[20] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x8c8c8c);
+    s->color_1cf0[21] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x767676);
+    s->color_1cf0[22] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x606060);
+    s->color_1cf0[23] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x7b94ac);
+    s->color_1cf0[24] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x6b8299);
+    s->color_1cf0[25] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x607b95);
+    s->color_1cf0[26] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x55708e);
+    s->color_1cf0[27] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x485c73);
+    s->color_1cf0[28] = GetNearestPaletteIndex(((TTechPal*)s->render_area_20->DrawSystem_0)->pal_08, 0x444c5c);
     s->color_1d64[0] = s->color_1cf0[10];
     s->color_1d64[1] = s->color_1cf0[18];
     s->color_1d64[3] = s->color_1cf0[11];
@@ -852,7 +852,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
         s->fdd8 = 2.0f;
     else
         s->fdd8 = 1.0f;
-    SelectClipRgn(s->render_area_20->dc_38, (void*)s->clip_rgn_8c);
+    SelectClipRgn(s->render_area_20->DC_38, (void*)s->clip_rgn_8c);
     s->fdf4 = 32.0f;
     s->fdf8 = 32.0f;
     s->fdfc = 27.0f;
@@ -1287,7 +1287,7 @@ int C_TribeTechHelpScreen::Scroll_451BA0()
     unsigned char keys[256];
     short dir;
     int moved;
-    if (GetForegroundWindow() != render_area_20->hwnd_4 || !have_focus_78) {
+    if (GetForegroundWindow() != render_area_20->Wnd_4 || !have_focus_78) {
         fde4 = 0;
         return 0;
     }
@@ -3383,9 +3383,9 @@ void C_TribeTechHelpScreen::Draw_457760()
             if (!render_area_20->GetDC_45FE50("TribeTechHelpScreen::draw_node_text"))
                 continue;
             int* font = (int*)g_6645c4->Font_41F6A0(font_1c48);
-            SetBkMode(render_area_20->dc_38, 1);
-            oldFont = SelectObject(render_area_20->dc_38, (void*)*font);
-            SetTextColor(render_area_20->dc_38, 0xffffff);
+            SetBkMode(render_area_20->DC_38, 1);
+            oldFont = SelectObject(render_area_20->DC_38, (void*)*font);
+            SetTextColor(render_area_20->DC_38, 0xffffff);
         }
         int i;
         for (i = 0; i < colCount_7f8; i++) {
@@ -3418,7 +3418,7 @@ void C_TribeTechHelpScreen::Draw_457760()
         if (pass == 1) {
             render_area_20->Unlock_45FE10("TribeTechHelpScreen::draw_node_pic");
         } else if (pass == 2) {
-            SelectObject(render_area_20->dc_38, oldFont);
+            SelectObject(render_area_20->DC_38, oldFont);
             render_area_20->ReleaseDC_45FEA0("TribeTechHelpScreen::draw_node_text");
         }
     }
@@ -3435,11 +3435,11 @@ void C_TribeTechHelpScreen::Draw_457760()
     }
     render_area_20->SetClipBounds_460740(fdc0, fdc4, fdb8 + fdc0, fdbc + fdc4);
     r = *(TPanelRect*)btn_1c6c->clip_rect_24;
-    render_area_20->Blt_460880((TField20Obj*)area_82c, 0, 0, &r.left, 0);
+    render_area_20->Blt_460880((TDrawArea*)area_82c, 0, 0, &r.left, 0);
     r = *(TPanelRect*)btn_1c70->clip_rect_24;
-    render_area_20->Blt_460880((TField20Obj*)area_830, 0, 0, &r.left, 0);
+    render_area_20->Blt_460880((TDrawArea*)area_830, 0, 0, &r.left, 0);
     r = *(TPanelRect*)btn_1c74->clip_rect_24;
-    render_area_20->Blt_460880((TField20Obj*)area_834, 0, 0, &r.left, 0);
+    render_area_20->Blt_460880((TDrawArea*)area_834, 0, 0, &r.left, 0);
     civs_1cd4->Redraw_4B1710();
     btn_1c6c->DrawSelf_4AFAA0();
     btn_1c70->DrawSelf_4AFAA0();
@@ -3930,8 +3930,8 @@ void C_TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
     if (x0 + w + cell.f280 < 0 || x >= width_14)
         return;
     h -= 2;
-    TextOutA(render_area_20->dc_38, x + 2, y + h + 0x21, cell.line1_104, strlen(cell.line1_104));
-    TextOutA(render_area_20->dc_38, x + 2, y + f1c44 + h + 0x21, cell.line2_17c, strlen(cell.line2_17c));
+    TextOutA(render_area_20->DC_38, x + 2, y + h + 0x21, cell.line1_104, strlen(cell.line1_104));
+    TextOutA(render_area_20->DC_38, x + 2, y + f1c44 + h + 0x21, cell.line2_17c, strlen(cell.line2_17c));
 }
 #endif
 
@@ -3954,7 +3954,7 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
     short dir = 0;
     T451A60Point pt;
     int rc[4];
-    if (GetForegroundWindow() != render_area_20->hwnd_4
+    if (GetForegroundWindow() != render_area_20->Wnd_4
         || g_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
         || (g_66EA48.GetCapturePanel_48F970() && g_66EA48.GetCapturePanel_48F970() != (int)this)
         || fde4
@@ -3963,7 +3963,7 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
         fdf0 = 0;
         return 0;
     }
-    GetWindowRect(render_area_20->hwnd_4, rc);
+    GetWindowRect(render_area_20->Wnd_4, rc);
     GetCursorPos(&pt);
     ProgInfo* cfg = g_6645c4->progInfo_24;
     if (GetAsyncKeyState(1) < 0 || GetAsyncKeyState(2) < 0)

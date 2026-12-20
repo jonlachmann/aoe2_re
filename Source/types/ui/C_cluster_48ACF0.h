@@ -3,15 +3,15 @@
 // 4 conflicts (docs/type_layouts.md)
 #pragma once
 
-class C_cluster_461130;
+class TDrawArea;
 class C_cluster_51F8B0;
 
 class C_cluster_48ACF0 {
 public:
     int initialised_0;  // +0x0
     void *sys_4;  // +0x4 (TMousePtrSys *)
-    C_cluster_461130 *surf_8;  // +0x8
-    C_cluster_461130 *primaryArea_c;  // +0xC
+    TDrawArea *surf_8;  // +0x8
+    TDrawArea *primaryArea_c;  // +0xC
     int count_10;  // +0x10
     int count_14;  // +0x14
     char surf_18[76];  // +0x18 (TDrawArea *[19])

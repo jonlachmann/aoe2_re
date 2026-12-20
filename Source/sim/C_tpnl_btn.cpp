@@ -57,10 +57,10 @@ struct S5A6030Player {
 extern int g_74079c;
 // GDI calls are real dllimports: VC6 caches the IAT slots of SelectObject and
 // TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
-extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
-extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(int dc, int x, int y, char* s, int n);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(int dc, unsigned long color);
+extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
+extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
+extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, char* s, int n);
+extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 #define SelectObject_61C06C SelectObject
 #define SetBkMode_61C074 SetBkMode
 #define TextOutA_61C078 TextOutA

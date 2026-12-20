@@ -419,10 +419,10 @@ MATCH_FUNC(0x444260)
 int C_diam_map_rge::CreateImage_444260()
 {
     if (area_16c == 0) {
-        area_16c = (TField20Obj*)new TDrawArea((char*)"Diamond map (restored)", 0);
+        area_16c = (TDrawArea*)new TDrawArea((char*)"Diamond map (restored)", 0);
         if (area_16c == 0)
             return 0;
-        if (!((TDrawArea*)area_16c)->Attach_45FB60(render_area_20->field_00, width_14, height_18, 0, 0)) {
+        if (!((TDrawArea*)area_16c)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0)) {
             delete (TDrawArea*)area_16c;
             area_16c = 0;
             return 0;
