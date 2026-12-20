@@ -9,7 +9,7 @@
 class S480C20Player;   // ui/C_cluster_480C20.cpp
 struct S480C20Tile;   // ui/C_cluster_480C20.cpp
 struct S481AA0Src;   // ui/C_cluster_480C20.cpp
-struct S481AA0World;   // ui/C_cluster_480C20.cpp
+class C_vt62D238;   // ui/C_cluster_480C20.cpp
 
 struct S480C20Terrain {         // 0x1A0 bytes, array at map +0x8C
     unsigned char enabled;      // +0x00
@@ -41,7 +41,7 @@ public:
     short halfTileX_8eb4;                // +0x8EB4 x half-tile
     short elevScale_8eb6;                // +0x8EB6 elevation scale
     char pad_8eb8[0x8ee8 - 0x8eb8];
-    S481AA0World* world;        // +0x8EE8
+    C_vt62D238* world;        // +0x8EE8
     void Redraw_47C740(int x0, int y0, int x1, int y1, int flags);
     int F_480F50(S481AA0Src* src, short y, short x, short only, int remove, int keepMin,
                  int keepMax);

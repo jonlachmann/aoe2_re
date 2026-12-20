@@ -69,14 +69,7 @@ struct S481AA0Player {
     S481AA0Sub fc0;             // +0xC0
 };
 
-struct S481AA0World {
-    char pad_00[0x29];
-    unsigned char kind;         // +0x29
-    char pad_2a[0x4c - 0x2a];
-    S481AA0Player** players;    // +0x4C
-    char pad_50[0x94 - 0x50];
-    short cur;                  // +0x94
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 
 struct S481AA0Src {
     char pad_00[0x29];
@@ -687,8 +680,8 @@ void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, un
 {
     short x, y;
     S481AA0Player* pl = 0;
-    if (world->players)
-        pl = world->players[world->cur];
+    if (world->players_4c)
+        pl = ((S481AA0Player**)world->players_4c)[world->curr_player_94];
     if (!ClipRect_5CFA40(&x0, &y0, &x1, &y1, 0, 0, width - 1, height - 1))
         return;
     if (apply) {
@@ -744,7 +737,7 @@ void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, un
                     o->SetLocation_48CF00(o->world_x_38, o->world_y_3c, 0);
                 }
             }
-            if (world->kind != 3 && pl)
+            if (world->game_state_29 != 3 && pl)
                 pl->fc0.Touch_4AEF90(x, y);
         }
     }
@@ -760,7 +753,7 @@ void C_cluster_480C20::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsi
                                    int a5, int a6)
 {
     int v = *src->list;
-    S481AA0Player* pl = world->players[world->cur];
+    S481AA0Player* pl = ((S481AA0Player**)world->players_4c)[world->curr_player_94];
     S480C20Tile* tile = &rows[y][x];
     short old = tile->terrain;
     if (old != (short)terr) {

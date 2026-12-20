@@ -756,18 +756,9 @@ struct S574CA0Clock {
     unsigned int ticks_10;
 };
 
-struct S574CA0World {
-    char pad_00[0x10];
-    int time_10;
-    char pad_14[0x118 - 0x14];
-    unsigned long slice_118;
-    struct S574CA0Obj* Get_5EA420(int id);
-    void Report_5EA290(unsigned long ms);
-    void Set_5EA1F0(int v);
-};
 struct S574CA0Game {
     char pad_00[0x8c];
-    S574CA0World* world_8c;
+    C_vt62D238* world_8c;
 };
 struct S574CA0Type {
     char pad_00[0x16];
@@ -1064,7 +1055,7 @@ int S574CA0::Update_574CA0()
 #ifdef MATCHED_NATIVE
     return 1;
 #else
-    unsigned long slice = player_f4->game_f0->world_8c->slice_118;
+    unsigned long slice = player_f4->game_f0->world_8c->scaled_ms_118;
     unsigned long start = timeGetTime();
     unsigned long now = start;
     while (now - start < slice) {
@@ -1139,7 +1130,7 @@ int S574CA0::Update_574CA0()
                     int k = i + 1;
                     if (have >= limit_1b8)
                         break;
-                    S574CA0Obj* obj = player_f4->game_f0->world_8c->Get_5EA420(player_f4->ids_1990.At(k - 1));
+                    S574CA0Obj* obj = ((S574CA0Obj*)player_f4->game_f0->world_8c->GetObject_5EA420(player_f4->ids_1990.At(k - 1)));
                     if (obj && obj->state_48 == 0) {
                         int busy = player_f4->Find_410F40(-1, -1, -1, 0x25a, -1, obj->id_4, -1, -1, -1, -1);
                         bool wall = obj->type_8->kind_16 == 0x1b;
@@ -1149,7 +1140,7 @@ int S574CA0::Update_574CA0()
                             pt.y = (int)obj->y_3c;
                             int idx = Nearest_57B7B0(&pt);
                             if (idx != -1 && M_57C830(idx, obj) == 1) {
-                                time_eb4 = player_f4->game_f0->world_8c->time_10;
+                                time_eb4 = player_f4->game_f0->world_8c->world_time_10;
                                 if (wall)
                                     n++;
                                 break;
@@ -1188,7 +1179,7 @@ int S574CA0::Update_574CA0()
                     if (!fd30) {
                         int r = player_f4->sub_104.Next_54FED0(0);
                         if (r && Build_57C4D0(-1, r, 0, start) == 1)
-                            time_eb4 = player_f4->game_f0->world_8c->time_10;
+                            time_eb4 = player_f4->game_f0->world_8c->world_time_10;
                     }
                 }
             }
@@ -1197,7 +1188,7 @@ int S574CA0::Update_574CA0()
             if (fe44 == 1) {
                 int r = player_f4->sub_1030.M_550C70(fe5c, fe40, d38, start, 0);
                 if (r && Build_57C4D0(fe40, fe5c, r, start) == 1)
-                    time_eb4 = player_f4->game_f0->world_8c->time_10;
+                    time_eb4 = player_f4->game_f0->world_8c->world_time_10;
                 if (fe44 == 1)
                     advance = 0;
             }
@@ -1220,7 +1211,7 @@ int S574CA0::Update_574CA0()
             break;
         case 19: {
             unsigned long t = timeGetTime();
-            player_f4->game_f0->world_8c->Report_5EA290(t - start);
+            player_f4->game_f0->world_8c->SubMs_5EA290(t - start);
             last_f20 = t - t0;
             sum_f2c += last_f20;
             if (++n_f28 >= 20) {
@@ -1229,7 +1220,7 @@ int S574CA0::Update_574CA0()
                 n_f28 = 0;
             }
             step_d0c = 0;
-            player_f4->game_f0->world_8c->Set_5EA1F0(3);
+            player_f4->game_f0->world_8c->NextPlayer_5EA1F0(3);
             return 1;
         }
         }
@@ -1244,7 +1235,7 @@ int S574CA0::Update_574CA0()
         if (advance)
             step_d0c++;
     }
-    player_f4->game_f0->world_8c->Report_5EA290(timeGetTime() - start);
+    player_f4->game_f0->world_8c->SubMs_5EA290(timeGetTime() - start);
     return 1;
 #endif
 }

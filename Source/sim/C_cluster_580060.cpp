@@ -1,6 +1,7 @@
 // C_cluster_580060 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -360,14 +361,6 @@ public:
     int id_9c;                    // +0x9C
 };
 // The game world seen through info +0x8C: players and the elected leader.
-struct T580BF0World {
-    char pad_00[0x48];
-    short count_48;               // +0x48
-    char pad_4a[0x4c - 0x4a];
-    T580BF0Player** players_4c;   // +0x4C
-    char pad_50[0x216 - 0x50];
-    unsigned char leader_216;     // +0x216 0xFF until elected
-};
 // 0x580BF0 — when sn[196] is 1, every sn[197] seconds: elect a leader among
 // the active players (the only one, else a random one), then send message
 // (kind 2, a, b, c) to each active mutual ally when we lead, or when the
@@ -382,27 +375,27 @@ void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
     if ((int)(now - time_ec4) / 1000 < f4bc)
         return;
     time_ec4 = now;
-    T580BF0World* w = (T580BF0World*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
+    C_vt62D238* w = (C_vt62D238*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
     int i;
-    if (w->leader_216 == 0xff) {
+    if (((C_vt62C9CC*)w)->field_216 == 0xff) {
         int k = 0;
-        for (i = 1; i < w->count_48; i++) {
-            if (w->players_4c[i]->Active_48F970() == 1)
+        for (i = 1; i < w->player_count_48; i++) {
+            if (((T580BF0Player**)w->players_4c)[i]->Active_48F970() == 1)
                 k++;
         }
         if (k == 1) {
-            w->leader_216 = (unsigned char)((C_vt629C5C_World*)player_f4->info_f0)->id_9c;
+            ((C_vt62C9CC*)w)->field_216 = (unsigned char)((C_vt629C5C_World*)player_f4->info_f0)->id_9c;
         } else {
             int r = rand() % k + 1;
-            for (i = 1; i < w->count_48; i++) {
-                T580BF0Player* q = w->players_4c[i];
+            for (i = 1; i < w->player_count_48; i++) {
+                T580BF0Player* q = ((T580BF0Player**)w->players_4c)[i];
                 if (q->Active_48F970() == 1 && --r == 0)
-                    w->leader_216 = (unsigned char)q->id_9c;
+                    ((C_vt62C9CC*)w)->field_216 = (unsigned char)q->id_9c;
             }
         }
     }
-    for (i = 1; i < w->count_48; i++) {
-        T580BF0Player* q = w->players_4c[i];
+    for (i = 1; i < w->player_count_48; i++) {
+        T580BF0Player* q = ((T580BF0Player**)w->players_4c)[i];
         if (q->id_9c == player_f4->info_f0->id_9c)
             continue;
         if (!q->Active_48F970())
@@ -413,7 +406,7 @@ void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
             continue;
         int me = player_f4->info_f0->id_9c;
         int pid = q->id_9c;
-        if ((me < pid && pid != w->leader_216) || me == w->leader_216)
+        if ((me < pid && pid != ((C_vt62C9CC*)w)->field_216) || me == ((C_vt62C9CC*)w)->field_216)
             q->Message_4C(me, 2, a, b, c);
     }
 }

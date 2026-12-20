@@ -1,4 +1,5 @@
 #include "C_diam_map.hpp"
+#include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 #include "game/C_vt61E8A0.hpp"
 #include "ui/C_vt622368.hpp"
@@ -74,7 +75,7 @@ void C_diam_map::AddPing_5C3260(DmObj* obj, int notify)
     if (!obj)
         return;
     if (notify)
-        world_f8->cmd_68->Target_43E480(obj->id_04, -1, -1.0f, -1.0f);
+        ((C_vt61E8A0*)world_f8->sim_68)->Target_43E480(obj->id_04, -1, -1.0f, -1.0f);
     if (f_1ac != -1 && ping_on_1b0[f_1ac] == 1 && pad_1c4[f_1ac] == obj->id_04) {
         ping_time_1d8[f_1ac] = timeGetTime();
         ping_x_1ec[f_1ac] = obj->x_38;
@@ -219,7 +220,7 @@ void C_diam_map::DrawObjects_5C3730()
     if (!area_20->Lock_45FD90("diam_map::draw_objects", 1))
         return;
 
-    DmList* list = world_f8->players_4c[0]->objects_78;
+    DmList* list = ((DmPlayer**)world_f8->players_4c)[0]->objects_78;
     DmObj** items = list->items_04;
     int count = list->count_08;
     pass_160 = 1;
@@ -279,18 +280,18 @@ void C_diam_map::DrawObjects_5C3730()
     DrawPings_5C3420();
     pass_160 = 2;
     short p;
-    for (p = 1; p <= world_f8->num_players_48; p++) {
+    for (p = 1; p <= world_f8->player_count_48; p++) {
         short idx = p;
-        short cur = world_f8->cur_player_94;
+        short cur = world_f8->curr_player_94;
         if (cur == p)
             continue;
-        if (world_f8->num_players_48 == p) {
+        if (world_f8->player_count_48 == p) {
             if (cur == 0)
                 continue;
-            player = world_f8->players_4c[cur];
+            player = ((DmPlayer**)world_f8->players_4c)[cur];
             idx = cur;
         } else {
-            player = world_f8->players_4c[p];
+            player = ((DmPlayer**)world_f8->players_4c)[p];
         }
         int pidx = idx;
         int r18 = player_fc->V18(pidx);
@@ -352,7 +353,7 @@ void C_diam_map::DrawObjects_5C3730()
             if (mode_170 == 0) {
                 DrawObj_5C4880(obj, colorB, colorA, 0);
             } else if (mode_170 == 2) {
-                if (world_f8->players_4c[pidx]->team_9c == player_fc->team_9c) {
+                if (((DmPlayer**)world_f8->players_4c)[pidx]->team_9c == player_fc->team_9c) {
                     switch (id) {
                     case 0x80: case 0xcc:
                         if (obj->V164() && blink_17c)
@@ -378,7 +379,7 @@ void C_diam_map::DrawObjects_5C3730()
             } else if (mode_170 == 1) {
                 if (id == 0xfa || id == 0x215)
                     DrawGatherer_5C47E0(obj, colorB, colB, colC);
-                if (world_f8->players_4c[pidx]->team_9c == player_fc->team_9c) {
+                if (((DmPlayer**)world_f8->players_4c)[pidx]->team_9c == player_fc->team_9c) {
                     if (obj->master_08->id_10 == 0x7d)
                         DrawGatherer_5C47E0(obj, colorB, colB, colC);
                     C_vt62B0A8* m = obj->master_08;
@@ -470,7 +471,7 @@ void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape,
     }
     if (pass_160 == 4) {
         if (blink_17c)
-            color = world_f8->players_4c[obj->owner_0c->team_9c]->color_158->color_1c;
+            color = ((DmPlayer**)world_f8->players_4c)[obj->owner_0c->team_9c]->color_158->color_1c;
         else
             color = g_65DD04;
     } else if (pass_160 == 100) {
@@ -483,7 +484,7 @@ void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape,
     short sh = 4;
     if (id != 0x114)
         sh = shape;
-    if (world_f8->b28a && id == 0x68 && obj->garrison_1f0 > 0)
+    if (((C_vt62C9CC*)world_f8)->field_28a && id == 0x68 && obj->garrison_1f0 > 0)
         sh = 4;
     Mark_4450E0(x, y, color, sh, obj);
 #endif
@@ -692,7 +693,7 @@ void C_diam_map::DrawGatherer_5C47E0(DmObj* obj, unsigned char color, int c2, in
             return;
         }
     } else if (obj->group_78 != -1) {
-        DmGroup* g = obj->owner_0c->world_8c->Find_5EB0F0(obj->group_78);
+        DmGroup* g = ((DmGroup*)obj->owner_0c->world_8c->FindEffect_5EB0F0(obj->group_78));
         if (g) {
             if (g->kind_33c != 9)
                 return;
@@ -765,7 +766,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
         }
     } else {
         kind = obj->master_08->minimap_mode_96;
-        color = kind == 3 && !flag ? world_f8->players_4c[obj->owner_0c->team_9c]->color_158->color_1c_i : c1;
+        color = kind == 3 && !flag ? ((DmPlayer**)world_f8->players_4c)[obj->owner_0c->team_9c]->color_158->color_1c_i : c1;
     }
     switch (kind) {
     case 1:
@@ -846,15 +847,15 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             return 0;
         int r = 0;
         if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 3, -1, -1, 0, 0)) {
-            world_f8->fx_70->Show_5247E0(g_740680, 0);
-            ((C_vt62AAE0*)world_f8->cmd_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
+            ((C_vt62AAE0*)world_f8->sim_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
         }
         if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, 0x34, -1, -1, 0, 0)) {
-            world_f8->fx_70->Show_5247E0(g_740680, 0);
-            ((C_vt62AAE0*)world_f8->cmd_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
+            ((C_vt62AAE0*)world_f8->sim_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
             r = 1;
@@ -866,8 +867,8 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
         if (!((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
             return 0;
         if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
-            world_f8->fx_70->Show_5247E0(g_740680, 0);
-            ((C_vt62AAE0*)world_f8->cmd_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
+            ((C_cluster_524360*)world_f8->obj_70)->Show_5247E0(g_740680, 0);
+            ((C_vt62AAE0*)world_f8->sim_68)->Send120_58E7D0_alias((T62AAE0XObj**)objs, (short)n, -1,
                 (float)col, (float)row);
             g_6645c4->PlaySound_4222C0(0x1a, 0, 0);
         }
@@ -900,10 +901,10 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             int cnt;
             if (((C_vt622368_VT*)g_6645c4->CurrentPlayer_41F840())->GetSelected_A8(&sel, &cnt, -1, -1, -1, -1, mode == 0x83, 0)) {
                 if (mode == 0x83)
-                    ((C_vt62AAE0*)world_f8->cmd_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                    ((C_vt62AAE0*)world_f8->sim_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
                         (float)col + 0.5f, (float)row + 0.5f, 1, g_6645c4->field_1E0);
                 else
-                    ((C_vt62AAE0*)world_f8->cmd_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
+                    ((C_vt62AAE0*)world_f8->sim_68)->Send111_58E5E0_alias((T62AAE0XObj**)sel, (short)cnt,
                         (float)col + 0.5f, (float)row + 0.5f, 0, -1);
             } else
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -925,7 +926,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
             case 0x86: kind = 5; break;
             case 0x87: kind = 6; break;
             }
-            ((C_vt62AAE0*)world_f8->cmd_68)->Send111_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
+            ((C_vt62AAE0*)world_f8->sim_68)->Send111_58E5E0_alias((T62AAE0XObj**)&player_fc->sel_1a4, 1,
                 (float)col + 0.5f, (float)row + 0.5f, kind, g_6645c4->field_1E0);
         } else
             g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -935,7 +936,7 @@ int C_diam_map::Click_5C4C00(int left, int a1, int a2, int a3, int a4)
     case 0x88: {
         ((C_diam_map_rge*)this)->Hook_4A1CD0();
         if (((C_diam_map_rge*)this)->Pick_445560(a1, a2, &col, &row, &tile))
-            ((C_vt62AAE0*)world_f8->cmd_68)->Send115_58E700_alias((short)player_fc->team_9c,
+            ((C_vt62AAE0*)world_f8->sim_68)->Send115_58E700_alias((short)player_fc->team_9c,
                 (unsigned char)g_664520->GetMe_42D470(), -1, (float)col + 0.5f, (float)row + 0.5f);
         else
             g_6645c4->PlaySound_4222C0(3, 0, 0);

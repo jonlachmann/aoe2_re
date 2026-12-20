@@ -7,7 +7,7 @@
 #include "Function.hpp"
 
 class C_vt61E8A0;   // game/C_vt61E8A0.hpp (world +0x68 command issuer)
-struct DmWorld;
+class C_vt62D238;
 
 class T443A70 {
 public:
@@ -188,7 +188,7 @@ public:
     DmList* list_80;              // +0x80
     char pad_84[0x88 - 0x84];
     int fog_88;                   // +0x88 (0 = everything visible)
-    DmWorld* world_8c;            // +0x8C
+    C_vt62D238* world_8c;            // +0x8C
     char pad_90[0x9c - 0x90];
     int team_9c;                  // +0x9C
     char pad_a0[0xfc - 0xa0];
@@ -204,21 +204,7 @@ public:
     int sel_count_24c;            // +0x24C
 };
 
-struct DmWorld {
-    char pad_00[0x48];
-    short num_players_48;         // +0x48
-    char pad_4a[0x4c - 0x4a];
-    DmPlayer** players_4c;        // +0x4C
-    char pad_50[0x68 - 0x50];
-    C_vt61E8A0* cmd_68;           // +0x68 command issuer (0x43E480 targets)
-    char pad_6c[0x70 - 0x6c];
-    class C_cluster_524360* fx_70; // +0x70 sprite effects (0x5247E0)
-    char pad_74[0x94 - 0x74];
-    short cur_player_94;          // +0x94
-    char pad_96[0x28a - 0x96];
-    unsigned char b28a;           // +0x28A
-    struct DmGroup* Find_5EB0F0(int id);
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 
 class DmArea {
 public:
@@ -295,7 +281,7 @@ public:
     int active_6c;                // +0x6C
     int visible_70;               // +0x70
     char pad_074[0xf8 - 0x74];
-    DmWorld* world_f8;            // +0xF8
+    C_vt62D238* world_f8;            // +0xF8
     DmPlayer* player_fc;          // +0xFC (viewing player)
     DmMap* map_100;               // +0x100
     char pad_104_2[0x4];

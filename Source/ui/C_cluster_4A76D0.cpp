@@ -45,14 +45,10 @@ extern float g_61c584;
 #include "sim/C_vt627094.hpp"   // folded: PUnit_4A7720
 struct PMap_4A7720 { char pad[8]; int w; int h; };
 struct PQuads_4A8010;
-struct PWorld_4A7720 {
-    char pad[0x10]; int time_10; char pad14[0x34 - 0x14]; PMap_4A7720* map_34;
-    char pad38[0x74 - 0x38]; PQuads_4A8010* quads_74;
-    C_vt627094* GetObject_5EA420(int id);
-};
-struct PGame_4A7720 { char pad[0x41c]; PWorld_4A7720* world_41c; };
+#include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
+struct PGame_4A7720 { char pad[0x41c]; C_vt62D238* world_41c; };
 extern PGame_4A7720* g_6645c4;
-static inline PWorld_4A7720* World_4A7720() { return g_6645c4->world_41c; }
+static inline C_vt62D238* World_4A7720() { return g_6645c4->world_41c; }
 struct PObs_4A7720 {
     char pad[0x1b8]; Path_496480_Sys* sys_1b8;
     int Mask_49C070(float* w);
@@ -66,7 +62,7 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
                        char keepBounds, int a12)
 {
     C_vt627094* t;
-    if (targetId != -1 && (t = World_4A7720()->GetObject_5EA420(targetId)) != 0
+    if (targetId != -1 && (t = ((C_vt627094*)World_4A7720()->GetObject_5EA420(targetId))) != 0
         && t->Dist_52B510(from->x, from->z, from->y) - radius <= range)
     {
         if (path)
@@ -80,8 +76,8 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
         return 4;
     if (a8 > 0 && !a7)
         return 4;
-    PWorld_4A7720* world = g_6645c4->world_41c;
-    PMap_4A7720* map = world->map_34;
+    C_vt62D238* world = g_6645c4->world_41c;
+    PMap_4A7720* map = ((PMap_4A7720*)world->map_34);
     if (!map)
         return 4;
     if (from->x < 0.0f || from->z < 0.0f)
@@ -98,7 +94,7 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
         return 4;
     if (!(to->z < h))
         return 4;
-    path->field_1c = world->time_10;
+    path->field_1c = world->world_time_10;
     int mask = g_66db74->Mask_49C070(weights);
     g_66db74->sys_1b8->Ignore_494A80(1, ids, nids, mask);
     return g_66db74->sys_1b8->Find_496480(from->x, from->z, radius, to->x, to->z, targetId, range,
@@ -150,7 +146,7 @@ MATCH_FUNC(0x4A7900)
 int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, float range,
                        float* len, int a7, int a8, char quick, int a9, char keepBounds)
 {
-    PMap_4A7720* map = World_4A7720()->map_34;
+    PMap_4A7720* map = ((PMap_4A7720*)World_4A7720()->map_34);
     if (from.x < 0.0f || from.z < 0.0)
         return 0;
     float w = (float)map->w;
@@ -173,7 +169,7 @@ int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, 
     int big = 0;
     if (t && (t->proto_08->id_10 == 0x2d || t->proto_08->cls_16 == 0x21))
         big = 1;
-    PQuad_4A7900* q = ((PQuads_4A7900*)World_4A7720()->quads_74)->GetQuadtree_487370(u->proto_08);
+    PQuad_4A7900* q = ((PQuads_4A7900*)World_4A7720()->obj_74)->GetQuadtree_487370(u->proto_08);
     if (quick == 1 && q)
     {
         float r = 0.0f;
@@ -262,7 +258,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
                        float x1, float z1, float y1, float range, float* len, int a11, int a12,
                        int nblk, int* blk, PList_4A7CC0* path)
 {
-    PMap_4A7720* map = World_4A7720()->map_34;
+    PMap_4A7720* map = ((PMap_4A7720*)World_4A7720()->map_34);
     if (x0 < 0.0f || y0 < 0.0f)
         return 0;
     float w = (float)map->w;
@@ -281,7 +277,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
         PList_4A7CC0(-1);
     if (t && t->proto_08->class_16 == 0x21)
         range = 0.0f;
-    PQuad_4A7CC0* q = ((PQuads_4A7CC0*)World_4A7720()->quads_74)->GetQuadtree_487370(u->proto_08);
+    PQuad_4A7CC0* q = ((PQuads_4A7CC0*)World_4A7720()->obj_74)->GetQuadtree_487370(u->proto_08);
     if (q)
     {
         float r = 0.0f;
@@ -351,7 +347,7 @@ MATCH_FUNC(0x4A8010)
 int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, float r,
                        float* len, int a7, int a8, char quick)
 {
-    PMap_4A7720* map = World_4A7720()->map_34;
+    PMap_4A7720* map = ((PMap_4A7720*)World_4A7720()->map_34);
     if (x0 < 0.0f || y0 < 0.0f)
         return 0;
     float w = (float)map->w;
@@ -367,7 +363,7 @@ int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, 
     if (!(y1 < h))
         return 0;
     PList_4A8010 list(-1);
-    PQuad_4A8010* q = World_4A7720()->quads_74->GetQuadtree_487370(u->proto_08);
+    PQuad_4A8010* q = ((PQuads_4A8010*)World_4A7720()->obj_74)->GetQuadtree_487370(u->proto_08);
     if (quick == 1 && q)
     {
         int res = q->FindPath_483F00(&list, x0, y0, x1, y1, u->proto_08->radius_34, r, 0, 0, 0);

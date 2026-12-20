@@ -695,10 +695,7 @@ bool C_vt6222D4::Blocked_4A9680(int x, int y, int* ids, int n)
 // the point local: a 16-byte point type reproduces it; `? true : false` gives
 // the test/setne return.
 struct P3_9710 { float x, y, z; };
-struct World_9710 {
-    char pad[0x10]; int field_10;
-    int FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag);
-};
+#include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 struct Obj_9710 { char pad[0x40]; float f40; };
 struct Pos_9710 { unsigned char x, y; };
 struct P4_9710 { float x, y, z, w; };
@@ -709,7 +706,7 @@ public:
     int field_04;
     int field_08;
     int field_0c;
-    World_9710* field_10;
+    C_vt62D238* field_10;
     unsigned char region_14[0xfe04];
     char region_fe18[0x3f804];
     char pad_4f61c[8];
@@ -728,7 +725,7 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
     if (!path)
         return false;
     path->count_0c = 0;
-    path->field_1c = field_10->field_10;
+    path->field_1c = field_10->world_time_10;
     Pos_9710 pos;
     pos.x = cur_4f624.x;
     pos.y = cur_4f624.y;

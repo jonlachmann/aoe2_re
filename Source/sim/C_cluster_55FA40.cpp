@@ -1,4 +1,5 @@
 #include "C_cluster_55FA40.hpp"
+#include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 
 // This object is the AI player's +0x1658 sub-object (vtable 0x62983C, ctor
 // 0x55B520); 0x55A087 stores its address in the global 0x741F60.
@@ -968,8 +969,8 @@ struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-
         cap = 0;
     }
 };
-struct World_55CD10 { char pad_00[0x216]; unsigned char human_216; };
-struct Res_55CD10 { char pad_00[0x8c]; World_55CD10* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+#include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
+struct Res_55CD10 { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 struct Player_55CD10 { char pad_00[0xf0]; Res_55CD10* res_f0; };
 class T_55CD10 : public B_55B520 {
 public:
@@ -1118,7 +1119,7 @@ T_55CD10::~T_55CD10()
         }
     }
     Res_55CD10* r = player_100->res_f0;
-    if (r->world_8c->human_216 == r->id_9c || r->world_8c->human_216 == 0xff) {
+    if (((C_vt62C9CC*)r->world_8c)->field_216 == r->id_9c || ((C_vt62C9CC*)r->world_8c)->field_216 == 0xff) {
         int fd2 = sub_4BE7E0((int)name_120c, 0x8301, 0x180);
         if (fd2 != -1) {
             sub_4BEBD0(fd2, a11e0, 0x2c);
@@ -2332,7 +2333,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
             free = i;
     }
     if (o) {
-        int human = ((Player_55CD10*)player_100)->res_f0->world_8c->human_216;
+        int human = ((C_vt62C9CC*)((Player_55CD10*)player_100)->res_f0->world_8c)->field_216;
         if (player_100->attrs.Get_579640(0xc9) == 1
             && (human == player_100->f0f0->id_9c || human == 0xff)
             && o->owner_c->id_9c > 0 && !o->owner_c->Active_48F970()
@@ -5383,15 +5384,8 @@ public:
     char state_48;              // +48
 };
 struct Sim5677B0 { void Note_58E080(Obj5677B0* o); };
-struct World5677B0 {
-    Obj5677B0* Find_5EA420(int id);
-    char pad_00[0x10];
-    int time_10;                // +10
-    char pad_14[0x68 - 0x14];
-    Sim5677B0* sim_68;          // +68
-};
 #ifndef MATCHED_NATIVE
-static inline World5677B0* W5677B0() { return (World5677B0*)g_6645c4->world_41C; }
+static inline C_vt62D238* W5677B0() { return (C_vt62D238*)g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, int other)
@@ -5399,17 +5393,17 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
 #ifndef MATCHED_NATIVE
     if (id < 0)
         return;
-    Obj5677B0* o = W5677B0()->Find_5EA420(id);
+    Obj5677B0* o = ((Obj5677B0*)W5677B0()->GetObject_5EA420(id));
     if (!o)
         return;
     if (!o->Act_52BDA0())
         return;
-    Obj5677B0* t = W5677B0()->Find_5EA420(other);
+    Obj5677B0* t = ((Obj5677B0*)W5677B0()->GetObject_5EA420(other));
     if (o->Act_52BDA0()->Type_5BF820() == 0x25a && t && t->info_c->player_id) {
         Obj5677B0* u = (Obj5677B0*)player_100->f0f0->world_8c->Find_5EA420(o->Act_52BDA0()->Target_412C00());
         if (u && u->state_48 == 0 && u->type_8->id_10 != 0x114 && u->type_8->cls_16 != 0x1b
             && u->type_8->cls_16 != 0x27)
-            W5677B0()->sim_68->Note_58E080(u);
+            ((Sim5677B0*)W5677B0()->sim_68)->Note_58E080(u);
     }
     int x = (int)o->x_38;
     int y = (int)o->y_3c;
@@ -5423,7 +5417,7 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
             int dx = x - recs_114c[k][i].x_4;
             int dy = y - recs_114c[k][i].y_5;
             if (dy * dy + dx * dx <= 36)
-                recs_114c[k][i].f14 = W5677B0()->time_10;
+                recs_114c[k][i].f14 = W5677B0()->world_time_10;
         }
     }
 #endif
@@ -6247,18 +6241,13 @@ public:
     void* type_8;                 // +0x08
     C_vt622368* info_c;           // +0x0C
 };
-struct World569DD0 {
-    char pad_00[0x10];
-    int time_10;                  // +0x10
-    Unit569DD0* Find_5EA420(int id);
-};
 extern "C" long __cdecl _ftol(float);
 MATCH_FUNC(0x569DD0)
 void C_cluster_55FA40::Track_569DD0(int id, int targetId)
 {
 #ifndef MATCHED_NATIVE
-    Unit569DD0* o = ((World569DD0*)World_567BF0())->Find_5EA420(id);
-    Unit569DD0* t = ((World569DD0*)World_567BF0())->Find_5EA420(targetId);
+    Unit569DD0* o = ((Unit569DD0*)World_567BF0()->GetObject_5EA420(id));
+    Unit569DD0* t = ((Unit569DD0*)World_567BF0()->GetObject_5EA420(targetId));
     if (!o)
         return;
     void* p = sub_5F8F60(sizeof(Node569DD0));
@@ -6280,7 +6269,7 @@ void C_cluster_55FA40::Track_569DD0(int id, int targetId)
         n->size_18 = 5;
         n->pos_1c = o->Pos_23C();
     }
-    n->time_28 = ((World569DD0*)World_567BF0())->time_10;
+    n->time_28 = World_567BF0()->world_time_10;
     n->next_2c = (Node569DD0*)&this->tracks_2094;
     n->prev_30 = ((Node569DD0*)&this->tracks_2094)->prev_30;
     ((Node569DD0*)&this->tracks_2094)->prev_30->next_2c = n;
