@@ -217,6 +217,13 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // guided_search baseline 40 -> 40; guided_search improved base 29 -> 29.
 // logic-check 2026-12-16: imms 0/2 = codegen: +0x50505/+0x5050505 are our switch byte-index table disassembled past the body end (original catalog size excludes its tables); case mapping unchanged
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 61 -> 40: the y coordinate converted inline in the Get_5DDB50 call (no `y` local).
+// 2026-12-20: the original's condition blocks read as `(f28 != -1 && f30 + 100 == f28) || (f28 == -1
+// && f30 == p1)` (A: f28==-1 -> D; B: f30+100==f28 -> reset; C: re-test -1; D: f30 == p1), the
+// three cases cross-jumped (1FA's tail into 1F9's, 1FB's B inverted falling into the one reset
+// copy). A `goto reset` form (reset label after 1FB's `if (!C) break;`, default keeps its own copy)
+// reproduces those blocks exactly but merges default into reset (both pick eax/edx; the original's
+// reset needs the rr cursor one pick earlier, edx/eax) and swaps o/n (edi/ebx): 63. Explicit copies
+// with this spelling: 48; `(f28 == -1 && ..) || (f28 != -1 && ..)`: 28; 48 inversion combos same.
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
