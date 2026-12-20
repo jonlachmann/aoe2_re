@@ -1813,7 +1813,9 @@ void TDrawArea::FreeTables_4621F0()
 // blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 41 (baseline), no drop.
 // Tried reorder pointer declarations a,b,o matching src/src2/tmp call order (43), declare o,a,b then assign a,b,o (43),
 // hoist row declaration before for loop (41), rewrite row loop as while with row++ (41); guided_search 41 -> 41.
-WIP_FUNC(0x462250)
+// 2026-12-20 MATCH: a, b, o in src/src2/tmp order plus separate a++/b++/o++ statements after the store
+// (scripted 3! orders x 3 body spellings; only this pair is 0, the order alone was 43).
+MATCH_FUNC(0x462250)
 void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
                                 TDrawArea* src2, TDrawArea* tmp, int level)
 {
@@ -1866,10 +1868,14 @@ void TDrawArea::BlendBlt_462250(int x, int y, int* rect, TDrawArea* src,
     if (src->Bits && src2->Bits && tmp->Bits) {
         for (int row = rect[1]; row <= rect[3]; row++) {
             unsigned char* a = src->GetPixelPtr_460F80(rect[0], row);
-            unsigned char* o = tmp->GetPixelPtr_460F80(rect[0], row);
             unsigned char* b = src2->GetPixelPtr_460F80(rect[0], row);
-            for (int col = rect[0]; col <= rect[2]; ++col)
-                *o++ = table[*a++][*b++];
+            unsigned char* o = tmp->GetPixelPtr_460F80(rect[0], row);
+            for (int col = rect[0]; col <= rect[2]; ++col) {
+                *o = table[*a][*b];
+                a++;
+                b++;
+                o++;
+            }
         }
         src->Unlock_45FE10(0);
         src2->Unlock_45FE10(0);
