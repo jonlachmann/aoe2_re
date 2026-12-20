@@ -111,7 +111,7 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 WIP_FUNC(0x48C240)
 void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 {
-    ((C_vt621A28_Calls*)this)->Reset_492210();
+    Reset_492210();
     Init_41A1D0(a1, a2, a3, a4, a5);
     if (sprite_10 && (sprite_10->flags_70 & 2) && sprite_10->facets_60 > 1) {
         float a = RandFacing_48C240(sprite_10);

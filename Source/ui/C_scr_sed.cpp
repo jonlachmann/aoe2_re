@@ -961,7 +961,7 @@ int C_scr_sed::MakeList_507100(C_vt621F6C* parent, void* out, void* scroll)
         return 0;
     (*o)->SetActive_14(0);
     (*o)->Clear_4BD5E0();
-    return ((C_vt622060*)this)->M_4A55F0(scroll, *o, 0x14) != 0;
+    return M_4A55F0(scroll, *o, 0x14) != 0;
 }
 
 // Control view used by slot_49: the panel_ez control methods the editor
@@ -4789,8 +4789,8 @@ void C_scr_sed::Setup_50E2C0()
         return;
     ((S4A2100*)field_968)->SetE8_4A21B0(0x773a, -1);
     if (!((S4A4570*)this)->M_4A4570(field_908, &field_990, 0x29a5, 0, 0,
-                  ((S5C07A0*)this)->Get_5C07A0(),
-                  ((S5C05A0*)this)->Get_5C05A0() - 200, 1, 1, 1, 0))
+                  GetWidth_5C07A0(),
+                  GetHeight_5C05A0() - 200, 1, 1, 1, 0))
         return;
     field_990->SetActive_14(0);
     if (!MakeLabel_5063B0(ctl_parent_914, &field_96c, 0x29a0))
@@ -6261,7 +6261,7 @@ void C_scr_sed::Quit_513E50()
     g_6645c4->Set9BE_421C20(edit_player_8fa);
     if (g_6645c4->Get9A9_4217B0())
         g_6645c4->Set_422330(edit_player_8fa);
-    if (((C_cluster_4A6040*)this)->Get_514400())
+    if (Modified_514400())
     {
         YesNoCancelId_4A6040(0x2447, "QuitSaveDialog", 0x1c2, 100);
         return;

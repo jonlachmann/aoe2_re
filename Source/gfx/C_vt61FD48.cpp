@@ -597,10 +597,7 @@ struct T44EBB0Civ {
     char pad_00[0x0c];
     int field_0c;                 // +0x0C
 };
-struct T44EBB0Player {
-    char pad_00[0x158];
-    T44EBB0Civ* civ_158;          // +0x158
-};
+#include "ui/C_vt622368.hpp"   // folded: T44EBB0Player
 
 // 0x44EBB0 — draw: the panel_ez body, then the civ icon of each row's
 // player at x + 0x50, y + +0x8F0 + row * 0x1E.
@@ -617,8 +614,8 @@ void C_vt61FD48::Draw_44EBB0()
     for (int i = 0, y = 0; y < 0xf0; i++, y += 0x1e) {
         if (players_8d0[i] > 0) {
             int idx = g_6645c4->Get_422210(players_8d0[i]);
-            if (((T44EBB0Player*)w->players_4c[idx])->civ_158) {
-                sub_619860(((T44EBB0Player*)w->players_4c[idx])->civ_158->field_0c);
+            if (w->players_4c[idx]->field_158) {
+                sub_619860(((T44EBB0Civ*)w->players_4c[idx]->field_158)->field_0c);
                 shape_8c8->Draw_51EFF0(render_area_20, x_0c + 0x50, row_y_8f0 + y_10 + y, 0, 0);
             }
         }

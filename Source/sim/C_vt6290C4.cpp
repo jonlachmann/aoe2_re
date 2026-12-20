@@ -51,7 +51,7 @@ extern char g_vt_6290C4f;
 MATCH_FUNC(0x54ABE0)
 C_vt6290C4* C_vt6290C4::Init_54ABE0(int a1, int a2, int a3)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->f44 = a3;
     *(void**)this = &g_vt_6290C4f;
     this->actionType_04 = 0x67;
@@ -91,7 +91,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x54AD00)
 void C_vt6290C4::Save_54AD00(int a1)
 {
-    ((Ta4098D0*)this)->Save_4098D0(a1);
+    Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 2);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }

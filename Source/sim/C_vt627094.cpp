@@ -675,7 +675,7 @@ void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
         break;
     case 2:
     case 3:
-        ((S527AE0Hooks*)this)->Draw_527B60(area, x, y);
+        DrawSel_527B60(area, x, y);
         break;
     }
 }

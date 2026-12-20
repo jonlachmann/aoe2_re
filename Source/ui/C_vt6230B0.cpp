@@ -73,7 +73,7 @@ void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
         field_128 = v22 + 1;
         field_130 = v21 - v16 + 4;
     }
-    ((C_pnl_pic*)this)->UpdateGeometry_4B8A80();
+    FixPictureRects_4B8A80();
 }
 
 MATCH_FUNC(0x4B9D20)

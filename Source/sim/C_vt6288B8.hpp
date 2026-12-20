@@ -30,14 +30,7 @@ class C_vt61CE24;
 class T6288B8Arr { public: C_vt61CE24* Find_49A6F0(int type1, int type2, float x, float y, int a5, int a6, C_vt61CE24* ref); };
 struct T6288B8Gfx { char pad_00[0x35b4]; int f35b4; char pad_35b8[4]; int f35bc; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6288B8World
-class T6288B8Player {             // unit +0x0C
-public:
-    char pad_00[0x78];
-    T6288B8Arr* arr_78;           // +0x78
-    char pad_7c[0x8c - 0x7c];
-    C_vt62D238* world_8c;       // +0x8C
-    int M_48F970();
-};
+#include "ui/C_vt622368.hpp"   // folded: T6288B8Player
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 class T6288B8List { public: void Clear_4058C0(); void Prepend_405F00(void* a); };
 #define T6288B8_PAD4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();

@@ -120,7 +120,7 @@ C_vt6291AC_54B0F0::C_vt6291AC_54B0F0(T54AFE0Unit* unit, int target, T54AFE0Obj* 
 MATCH_FUNC(0x54B1A0)
 C_vt6291AC* C_vt6291AC::Init_54B1A0(int a1, int a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = (S589AF0*)a2;
     *(void**)this = &g_vt_6291ACf;
     this->actionType_04 = 0x6f;
@@ -139,7 +139,7 @@ void C_vt6291AC::Init_54B1F0()
     *(int*)((char*)this) = 0x6291ac;
     *(int*)((char*)p + 0x44) = 0;
     *(short*)((char*)(((void *)this->actor_08)) + 0x4c) = -1;
-    ((T409630*)this)->Init_409630();
+    Dtor_409630();
 }
 
 // 0x54B210 — vtable +0x14 save: base 0x4098D0, then +0x48 (1) / +0x4C /
@@ -152,7 +152,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x54B210)
 void C_vt6291AC::Save_54B210(int file)
 {
-    ((Ta4098D0*)this)->Save_4098D0(file);
+    Save_4098D0(file);
     sub_4BEBD0(file, &b48, 1);
     sub_4BEBD0(file, &f4c, 4);
     sub_4BEBD0(file, &f50, 4);

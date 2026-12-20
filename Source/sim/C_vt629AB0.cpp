@@ -58,7 +58,7 @@ MATCH_FUNC(0x56C4F0)
 void C_vt629AB0::Init_56C4F0()
 {
     *(int*)((char*)this) = 0x629ab0;
-    ((T4114F0*)this)->Init_4114F0();
+    Dtor_4114F0();
 }
 
 // 0x56C500 — save the resource count +0xF4 as one 4-byte field and return 1.

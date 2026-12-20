@@ -8,7 +8,7 @@ extern char g_vt_6280B4;
 MATCH_FUNC(0x53CC60)
 C_vt6280B4* C_vt6280B4::Init_53CC60(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6280B4;
     this->actionType_04 = 0x6b;
     return this;
@@ -46,7 +46,7 @@ extern char g_vt_6280B4f;
 MATCH_FUNC(0x53CD00)
 C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = (a2);
     *(void**)this = &g_vt_6280B4f;
     this->actionType_04 = 0x6b;
@@ -64,7 +64,7 @@ public:
 MATCH_FUNC(0x53CD40)
 void C_vt628448::Save_53CD40(int a1)
 {
-    ((T4098D0*)this)->Save_4098D0(a1);
+    Save_4098D0(a1);
 }
 
 // 0x53CD50 — vtable +0x1C: on a set flag re-enter state 5 (target held),

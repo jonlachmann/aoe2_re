@@ -1722,12 +1722,7 @@ public:
     int Find_496480(float x0, float y0, float r, float x1, float y1, int id, int a2, int c,
                     T48D8D0Pts* pts, int z0, int a10, int z1, int z2, int one);
 };
-struct T48D8D0Owner {
-    char pad_00[0x8c];
-    C_vt62D238* f8c;              // +0x8C
-    char pad_90[0x9c - 0x90];
-    int f9c;                      // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
 extern int g_66dfc0;
 static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 // 0x48D8D0 — vtable +0x1C4: can the unit reach object id (obstruction path
@@ -1746,7 +1741,7 @@ int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
     g_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
     int r = g_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
                                              u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
-                                             ((T48D8D0Owner*)owner_int_0c)->f9c, 0, 0, 1);
+                                             ((C_vt622368*)owner_int_0c)->player_id, 0, 0, 1);
     if (r != 0 && r != 1)
         return 0;
     if (out) {
@@ -3833,7 +3828,7 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
     if (CanReach_4926B0(xs[0], ys[0])) {
         *outX = xs[0];
         *outY = ys[0];
-        best = ((C_vt627094*)this)->Dist_52B510((float)*outX + 0.5f, (float)ys[0] + 0.5f, 0);
+        best = Dist_52B510((float)*outX + 0.5f, (float)ys[0] + 0.5f, 0);
         found = 1;
     }
     xs[1] = xs[0];
@@ -3897,7 +3892,7 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
         ty = ys[s];
         tx = xs[s];
         if (CanReach_4926B0(tx, ty)) {
-            float d = ((C_vt627094*)this)->Dist_52B510((float)tx + 0.5f, (float)ty + 0.5f, 0);
+            float d = Dist_52B510((float)tx + 0.5f, (float)ty + 0.5f, 0);
             if (d < best) {
                 best = d;
                 *outX = tx;

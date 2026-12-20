@@ -9,10 +9,7 @@ struct T44B330Civ {
     char pad_00[0x0c];
     int field_0c;                 // +0x0C
 };
-struct T44B330Player {
-    char pad_00[0x158];
-    T44B330Civ* civ_158;          // +0x158
-};
+#include "ui/C_vt622368.hpp"   // folded: T44B330Player
 
 #include "ui/C_vt6225E0.hpp"
 #include "game/C_global_66451C.hpp"
@@ -804,8 +801,8 @@ void C_vt61F084::Draw_44B330()
     C_vt62D238* w = g_6645c4->world_41C;
     slot_10(0);
     for (int i = 0; i < w->player_count_48 - 1; i++) {
-        if (((T44B330Player*)w->players_4c[i + 1])->civ_158) {
-            sub_619860(((T44B330Player*)w->players_4c[i + 1])->civ_158->field_0c);
+        if (w->players_4c[i + 1]->field_158) {
+            sub_619860(((T44B330Civ*)w->players_4c[i + 1]->field_158)->field_0c);
             shape_9a8->Draw_51EFF0(render_area_20, x_0c + 0x2a, y_10 + i * 0x1e + 0x88, 0, 0);
         }
     }

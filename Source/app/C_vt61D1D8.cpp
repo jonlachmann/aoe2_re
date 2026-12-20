@@ -12,7 +12,7 @@ extern char g_vt_61D1D8;
 MATCH_FUNC(0x408ED0)
 C_vt61D1D8* C_vt61D1D8::Init_408ED0(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61D1D8;
     this->actionType_04 = 0xc;
     return this;
@@ -24,7 +24,7 @@ extern char g_vt_61D1D8f;
 MATCH_FUNC(0x408F00)
 C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = (S589AF0*)((S589AF0*)a2);
     *(void**)this = &g_vt_61D1D8f;
     this->actionType_04 = 0xc;
@@ -157,7 +157,7 @@ char C_vt61D1D8::Update_4090D0()
                     } else
                         ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    C_vt6213C0* map = ((C_vt62D238*)((U4090D0*)actor_08)->owner_0c->world_8c)->map_34;
+                    C_vt6213C0* map = ((U4090D0*)actor_08)->owner_0c->world_8c->map_34;
                     if (targetX_20 == -1.0f ||
                         (map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 1 &&
                          map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x16 &&

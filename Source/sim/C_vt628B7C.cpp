@@ -131,7 +131,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x5469F0)
 void C_vt628B7C::Save_5469F0(int file)
 {
-    ((Ta4098D0*)this)->Save_4098D0(file);
+    Save_4098D0(file);
     sub_4BEBD0(file, &type_40, 2);
     sub_4BEBD0(file, &progress_44, 4);
     sub_4BEBD0(file, &f48, 4);

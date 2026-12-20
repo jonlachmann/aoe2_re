@@ -22,10 +22,7 @@ struct S437030Ent {
 #include "ui/C_vt621200.hpp"   // folded: S436E30Type
 
 // Owner node offset used by the refresh call (real owner type pending).
-struct T436E30Owner {
-    char pad_00[0x9c];
-    int id_9c;                    // +0x9C
-};
+#include "ui/C_vt622368.hpp"   // folded: T436E30Owner
 
 extern unsigned int* g_77227c[];
 extern float g_61c598;

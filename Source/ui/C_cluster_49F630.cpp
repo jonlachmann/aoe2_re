@@ -318,15 +318,15 @@ public:
 
 void T49F650Key::SetIndex_5BE8D0(int index)
 {
-    ((S5BE940*)this)->SetIndex_5BE8D0(index);
+    SetIndex_5BE8D0(index);
 }
 void T49FB00Obj::SetIndex_5BE8D0(int index)
 {
-    ((S5BE940*)this)->SetIndex_5BE8D0(index);
+    SetIndex_5BE8D0(index);
 }
 void C_cluster_49F630::SetCapturePanel_5BE8D0(int index)
 {
-    ((S5BE940*)this)->SetIndex_5BE8D0(index);
+    SetCapturePanel_5BE8D0(index);
 }
 
 MATCH_FUNC(0x49FA50)

@@ -268,7 +268,7 @@ void C_vt62B0A8::M_596C30(int a1, int a2)
 MATCH_FUNC(0x596C50)
 void C_vt62B0A8::M_596C50(int a1)
 {
-    ((C_vt62B198*)this)->Write_598850(a1);
+    Write_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
 }
 
@@ -414,7 +414,7 @@ MATCH_FUNC(0x596A60)
 void C_vt62B0A8::Init_596A60()
 {
     *(int*)((char*)this) = 0x62b0a8;
-    ((C_vt62B198*)this)->Init_598350();
+    Init_598350();
 }
 
 // 0x597210 — forward three args plus the constant 1 to 0x47A930 on the same

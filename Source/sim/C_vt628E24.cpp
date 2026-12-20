@@ -212,7 +212,7 @@ public:
 MATCH_FUNC(0x548400)
 void C_vt628E24::Save_548400(int file)
 {
-    ((Ta4098D0*)this)->Save_4098D0(file);
+    Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &b44, 1);
     sub_4BEBD0(file, (char*)this + 0x2c, 4);

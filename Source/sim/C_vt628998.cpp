@@ -55,7 +55,7 @@ C_vt628998* C_vt628998::D_544D60(int flags)
 MATCH_FUNC(0x544D80)
 C_vt628998* C_vt628998::Init_544D80(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     *(void**)this = &g_vt_628998f;
     this->field_40 = a2;
     this->actionType_04 = 0x7b;

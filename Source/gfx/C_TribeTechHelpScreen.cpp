@@ -3962,9 +3962,9 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
     T459400Cfg* cfg = (T459400Cfg*)g_6645c4->field_24;
     if (GetAsyncKeyState(1) < 0 || GetAsyncKeyState(2) < 0)
         goto done;
-    if (pt.x < ((C_vt621F6C*)this)->GetX_47DA00() + cfg->edge_8c8)
+    if (pt.x < GetX_47DA00() + cfg->edge_8c8)
         dir = -1;
-    else if (pt.x > ((C_vt621F6C*)this)->GetWidth_5C07A0() - cfg->edge_8c8 + ((C_vt621F6C*)this)->GetX_47DA00())
+    else if (pt.x > GetWidth_5C07A0() - cfg->edge_8c8 + GetX_47DA00())
         dir = 1;
     else
         goto done;

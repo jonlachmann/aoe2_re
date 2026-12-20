@@ -7,7 +7,7 @@ extern char g_vt_628448;
 MATCH_FUNC(0x540750)
 C_vt628448* C_vt628448::Init_540750(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628448;
     this->actionType_04 = 0x85;
     return this;

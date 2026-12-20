@@ -7,7 +7,7 @@ extern char g_vt_6287CC;
 MATCH_FUNC(0x542A50)
 C_vt6287CC* C_vt6287CC::Init_542A50(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6287CC;
     this->actionType_04 = 0x69;
     return this;
@@ -56,7 +56,7 @@ extern char g_vt_6287CCf;
 MATCH_FUNC(0x542B00)
 C_vt6287CC* C_vt6287CC::Init_542B00(int a1, int a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = (S589AF0*)a2;
     *(void**)this = &g_vt_6287CCf;
     this->actionType_04 = 0x69;

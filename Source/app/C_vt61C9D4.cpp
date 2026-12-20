@@ -11,7 +11,7 @@ extern char g_vt_61C9D4;
 MATCH_FUNC(0x405680)
 C_vt61C9D4* C_vt61C9D4::Init_405680(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_61C9D4;
     this->actionType_04 = 0xd;
     return this;

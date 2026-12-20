@@ -8,7 +8,7 @@ extern char g_vt_628280;
 MATCH_FUNC(0x53E820)
 C_vt628280* C_vt628280::Init_53E820(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628280;
     this->actionType_04 = 0x87;
     return this;
@@ -54,7 +54,7 @@ MATCH_FUNC(0x53E8D0)
 void C_vt628280::Init_53E8D0()
 {
     *(int*)((char*)this) = 0x628280;
-    ((T409630*)this)->Init_409630();
+    Dtor_409630();
 }
 
 // 0x53E8E0 / 0x53F0B0 / 0x53F150 — slot overrides of the 0x628280 action

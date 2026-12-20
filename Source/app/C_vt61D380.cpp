@@ -62,7 +62,7 @@ void C_vt61D380::Init_40B5E0()
     *(int*)((char*)this) = 0x61d380;
     *(void**)((char*)this + 0x6c) = 0;
     *(void**)((char*)this + 0x70) = 0;
-    ((C_vt61D320*)this)->SetVt_40A0C0();
+    SetVt_40A0C0();
 }
 
 // 0x40B630..0x40B6A0 — accessors of the +0x74/+0x78/+0x7C fields (+0x7C is a

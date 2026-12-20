@@ -129,7 +129,7 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
 MATCH_FUNC(0x5486D0)
 C_vt628F04* C_vt628F04::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = (S589AF0*)a2;
     *(void**)this = &g_vt_628F04f;
     this->actionType_04 = 0x6a;
@@ -182,7 +182,7 @@ int C_vt628F04::Load_548790(int file, int unit)
 MATCH_FUNC(0x548810)
 void C_vt628F04::Save_548810(int a1)
 {
-    ((Ta4098D0*)this)->Save_4098D0(a1);
+    Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 1);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }

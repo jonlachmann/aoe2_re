@@ -2552,22 +2552,6 @@ struct T5E7330Obj {
     int placed_1c4;              // +0x1C4
 };
 struct T5E7330List { int field_0; T5E7330Obj** items_4; int count_8; };
-class T5E7330Player {
-public:
-    virtual void slot_000(); virtual void slot_004(); virtual void slot_008();
-    virtual void slot_00c(); virtual void slot_010(); virtual void slot_014();
-    virtual void slot_018(); virtual void slot_01c(); virtual void slot_020();
-    virtual void slot_024(); virtual void slot_028(); virtual void slot_02c();
-    virtual void slot_030(); virtual void slot_034(); virtual void slot_038();
-    virtual void slot_03c(); virtual void slot_040(); virtual void slot_044();
-    virtual void slot_048(); virtual void slot_04c(); virtual void slot_050();
-    virtual void slot_054(); virtual void slot_058(); virtual void slot_05c();
-    virtual void SaveA_060(int fd); virtual void slot_064();
-    virtual void SaveB_068(int fd);
-    char pad_004[0x74];
-    T5E7330List* list_78;        // +0x78
-    T5E7330List* list_7c;        // +0x7C
-};
 extern void __cdecl sub_4BE950(int fd, void* buf, int size);     // raw write
 extern int g_661450;                                             // "1.18"
 // WIP: full size, frame and flow match; left: the two write loops load the
@@ -2594,13 +2578,13 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
     map_34->SaveTiles_47D7E0(fd);
     sub_4BEBD0(fd, &n, 4);
     for (i = 1; i < player_count_48; i++)
-        ((T5E7330Player*)players_4c[i])->SaveA_060(fd);
+        players_4c[i]->Slot_060(fd);
     for (int p = 0; p < player_count_48; p++) {
         int cnt = 0;
         int k;
         T5E7330Obj** items;
         int num;
-        T5E7330List* l = ((T5E7330Player*)players_4c[p])->list_78;
+        T5E7330List* l = ((T5E7330List*)players_4c[p]->list_78);
         items = l->items_4;
         num = l->count_8;
         for (k = 0; k < num; k++) {
@@ -2609,7 +2593,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
             if (t != 0x19 && (t != 0x50 || o->placed_1c4 == 0))
                 cnt++;
         }
-        l = ((T5E7330Player*)players_4c[p])->list_7c;
+        l = ((T5E7330List*)players_4c[p]->list_7c);
         items = l->items_4;
         num = l->count_8;
         for (k = 0; k < num; k++) {
@@ -2619,7 +2603,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
                 cnt++;
         }
         sub_4BEBD0(fd, &cnt, 4);
-        l = ((T5E7330Player*)players_4c[p])->list_78;
+        l = ((T5E7330List*)players_4c[p]->list_78);
         items = l->items_4;
         num = l->count_8;
         for (k = 0; k < num; k++) {
@@ -2650,7 +2634,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
                     sub_4BEBD0(fd, &none, 4);
             }
         }
-        l = ((T5E7330Player*)players_4c[p])->list_7c;
+        l = ((T5E7330List*)players_4c[p]->list_7c);
         items = l->items_4;
         num = l->count_8;
         for (k = 0; k < num; k++) {
@@ -2684,7 +2668,7 @@ void C_vt62D238::Save_5E7330(int fd, char* name)
     }
     sub_4BEBD0(fd, &n, 4);
     for (i = 1; i < n; i++)
-        ((T5E7330Player*)players_4c[i])->SaveB_068(fd);
+        players_4c[i]->LoadState_4AB560(fd);
 }
 
 // 0x5E7710 — slot +0x80: load the scenario file <scenario dir><name>:

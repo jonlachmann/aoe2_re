@@ -45,7 +45,7 @@ public:
 MATCH_FUNC(0x4B1230)
 C_vt622744* C_vt622744::Ctor_4B1230()
 {
-    ((C_vt621F6C*)this)->Hook_4A0270();
+    Hook_4A0270();
     *(int*)this = 0x622744;
     text_f8 = 0;
     button_fc = 0;
@@ -173,7 +173,7 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
     field_130 = a29;
     row_h_138 = a5;
     *(int*)&field_13c = a9;
-    ((C_vt621F6C*)this)->Setup_4A0460(a1, a2, a10, a11, a12, a13, 0);
+    Setup_4A0460(a1, a2, a10, a11, a12, a13, 0);
     T4B1390Txt* txt = new T4B1390Txt;
     text_f8 = txt;
     if (txt == 0)
@@ -270,14 +270,14 @@ int C_vt622744::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
             return 1;
         }
     }
-    return ((C_vt621F6C*)this)->MouseDown_4A16C0(button, x, y, ctrl, shift);
+    return MouseDown_4A16C0(button, x, y, ctrl, shift);
 }
 
 // 0x4B1870 — mouse-move override: forwards to the base 0x4A1830.
 MATCH_FUNC(0x4B1870)
 int C_vt622744::MouseMove_4B1870(int x, int y, int ctrl, int shift)
 {
-    return ((C_vt621F6C*)this)->MouseMove_4A1830(x, y, ctrl, shift);
+    return MouseMove_4A1830(x, y, ctrl, shift);
 }
 
 // 0x4B1890 — slot +0x58 key: with the focus flag (+0x78) up/down opens the
@@ -334,7 +334,7 @@ int C_vt622744::Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2)
 MATCH_FUNC(0x4B1A20)
 void C_vt622744::Resize_4B1A20(int a1, int a2, int a3, int a4)
 {
-    ((C_vt621F6C*)this)->SetPosSize_4A0630(a1, a2, a3, a4);
+    SetPosSize_4A0630(a1, a2, a3, a4);
     if (drop_state_108 == 1)
     {
         text_w_110 = width_14 - btn_w_118 - 1;
@@ -986,7 +986,7 @@ int C_vt622744::M_4B2A70(int a1)
 MATCH_FUNC(0x4B27C0)
 void C_vt622744::SetTabLinks_4B27C0(C_vt621F6C* prev, C_vt621F6C* next)
 {
-    ((C_vt621F6C*)this)->SetTabLinks_4A2040((int)prev, (int)next);
+    SetTabLinks_4A2040((int)prev, (int)next);
     if (text_f8 != 0)
         ((C_vt621F6C*)text_f8)->SetTabLinks_D4(0, 0);
 }

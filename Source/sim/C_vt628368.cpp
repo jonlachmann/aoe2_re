@@ -117,7 +117,7 @@ extern char g_vt_628368f;
 MATCH_FUNC(0x53F520)
 C_vt628368* C_vt628368::Init_53F520(int a1, int a2, int a3, int a4, int a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).
     (*(char*)&this->engaged_4c) = 0;
     this->task_30 = (S589AF0*)a2;
@@ -163,7 +163,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x53F5E0)
 void C_vt628368::Save_53F5E0(int file)
 {
-    ((Ta4098D0*)this)->Save_4098D0(file);
+    Save_4098D0(file);
     sub_4BEBD0(file, &byte_40, 1);
     sub_4BEBD0(file, &range_44, 4);
     sub_4BEBD0(file, &field_48, 4);
@@ -698,7 +698,7 @@ MATCH_FUNC(0x540580)
 int C_vt628368::Update_540580()
 {
     if (state_0c != 6 && state_0c != 7 && !target_10) {
-        C_vt627094* o = ((T628368Owner*)actor_08->owner_0c)->world_8c->GetObject_5EA420(target_id_5c);
+        C_vt627094* o = actor_08->owner_0c->world_8c->GetObject_5EA420(target_id_5c);
         if (o && actor_08->Dist_52B460(o) < actor_08->master_08->line_of_sight_2c) {
             Work_34(o, o->world_x_38, o->world_y_3c, o->world_z_40);
             return 1;
@@ -710,7 +710,7 @@ int C_vt628368::Update_540580()
     if (actor_08->GetAI_52BDA0()) {
         C_vt627094* t = target_10;
         C_vt627094* u = actor_08;
-        vis = ((T628368Vis*)u->GetAI_52BDA0())->M_416E20(((T628368Owner*)u->owner_0c)->f88, (int)t->world_x_38, (int)t->world_y_3c);
+        vis = ((T628368Vis*)u->GetAI_52BDA0())->M_416E20(((int)u->owner_0c->visible_88), (int)t->world_x_38, (int)t->world_y_3c);
         if (vis == 0xf) {
             seen_x_54 = target_10->world_x_38;
             seen_y_58 = target_10->world_y_3c;

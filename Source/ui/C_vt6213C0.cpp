@@ -1432,7 +1432,7 @@ public:
 MATCH_FUNC(0x47FC30)
 void C_vt6213C0::RandomMap_47FC30(int w, int h, int a3, int a4)
 {
-    C_vt62D238* wd = (C_vt62D238*)world_8ee8;
+    C_vt62D238* wd = world_8ee8;
     char old = wd->game_state_29;
     wd->game_state_29 = 3;
     int seed = g_6645c4->seed_48;
@@ -1452,7 +1452,7 @@ void C_vt6213C0::RandomMap_47FC30(int w, int h, int a3, int a4)
     if (g)
         delete g;
     sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
-    ((C_vt62D238*)world_8ee8)->game_state_29 = old;
+    world_8ee8->game_state_29 = old;
 }
 
 // Guest vtable of the +0x8EE4 land generator (C_vt6237E0 has no C++ vptr).
@@ -1474,7 +1474,7 @@ public:
 MATCH_FUNC(0x47FD50)
 void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
 {
-    C_vt62D238* wd = (C_vt62D238*)world_8ee8;
+    C_vt62D238* wd = world_8ee8;
     char old = wd->game_state_29;
     wd->game_state_29 = 3;
     int seed = g_6645c4->seed_48;
@@ -1494,7 +1494,7 @@ void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     ((TGenVt47FD50*)zone_8ee4)->Run_04();
     ((TGenVt47FD50*)zone_8ee4)->Finish_1c();
     sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
-    ((C_vt62D238*)world_8ee8)->game_state_29 = old;
+    world_8ee8->game_state_29 = old;
 }
 #endif
 

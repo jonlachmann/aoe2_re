@@ -177,7 +177,7 @@ void S498DC0::Close_498AD0()
 {
     if (active_114 == 0)
         return;
-    ((C_cluster_498AD0*)this)->Forget_499660();
+    Forget_499660();
     C_vt62C1E0* gt = g_6645c4;
     C_cluster_520CE0* child = gt->soundManager_90;
     switch ((unsigned char)mode_104)

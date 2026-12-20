@@ -13,12 +13,7 @@
 class T628368Vis { public: char M_416E20(int a1, int x, int y); };
 class C_vt627094;
 #include "engine-late/C_vt62D238.hpp"   // folded: T628368World
-class T628368Owner {
-public:
-    char pad_00[0x88];
-    int f88;                      // +0x88
-    C_vt62D238* world_8c;       // +0x8C
-};
+#include "ui/C_vt622368.hpp"   // folded: T628368Owner
 #include "sim/C_vt627094.hpp"   // folded: T628368Obj
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628368_Base

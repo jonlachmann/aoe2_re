@@ -39,7 +39,7 @@ extern char g_vt_61CB58f;
 MATCH_FUNC(0x4062D0)
 C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     *(void**)this = &g_vt_61CB58f;
     this->actionType_04 = 0x15;
     this->task_30 = (S589AF0*)((S589AF0*)a2);

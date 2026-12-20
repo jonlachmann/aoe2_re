@@ -620,7 +620,7 @@ void C_vt627428::Reset_52D170()
     field_240 = 1;
     field_244 = 0;
     field_248 = (char)0xff;
-    ((C_vt61CE24*)this)->Destroy_407E30();
+    Destroy_407E30();
 }
 #endif
 
@@ -678,12 +678,7 @@ struct World52D2E0 {
     int ClearFootprint_5C9E10(short player, short type, float x, float y, int a5);
 };
 struct Cells52D2E0 { void Remove_45DAB0(void* u); };
-struct Own52D2E0 {
-    char pad_00[0x8c];
-    World52D2E0* world_8c;      // +0x8C
-    Cells52D2E0* cells_90;      // +0x90
-    void Count_4AEB80(int type, int a2);
-};
+#include "ui/C_vt622368.hpp"   // folded: Own52D2E0, T538150Own, Own5371A0, S537710Owner
 class Base52D2E0 { public: int Setup_532FB0(Master52D2E0* m, Owner531120* o, float x, float y, float z); };
 class Found52D2E0 { public: void Found_52F480(); };
 MATCH_FUNC(0x52D2E0)
@@ -696,7 +691,7 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
     byte_4e = 0x50;
     object_state_48 = 0;
     ((C_vt61CE24*)this)->SetState_52AC50(0);
-    ((Own52D2E0*)owner_0C)->Count_4AEB80(((Master52D2E0*)master_08)->f10, -1);
+    ((C_vt622368*)owner_0C)->Count_4AEB80(((Master52D2E0*)master_08)->f10, -1);
     if (((Master52D2E0*)master_08)->class_16 != 0x33 && ((Master52D2E0*)master_08)->f10 != 0x165
         && ((Master52D2E0*)master_08)->f1f8 == -1) {
         if (((Master52D2E0*)master_08)->build_17e > 0) {
@@ -726,9 +721,9 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
     for (i = 0; i < 4; i++)
         table[i] = 0;
     ((Ext52D2E0*)this)->f1d8 = 0;
-    ((Own52D2E0*)owner_0C)->world_8c->ClearFootprint_5C9E10((short)owner_0C->id_9c,
+    ((World52D2E0*)((C_vt622368*)owner_0C)->world_8c)->ClearFootprint_5C9E10((short)owner_0C->id_9c,
                                                ((Master52D2E0*)master_08)->f10, world_x_38, world_y_3c, 0);
-    ((Own52D2E0*)owner_0C)->world_8c->f8c = 0;
+    ((World52D2E0*)((C_vt622368*)owner_0C)->world_8c)->f8c = 0;
     for (i = 0; i < 4; i++) {
         if (m->annex_1d0[i] != -1) {
             Annex52D2E0* a = ((Type52D2E0*)o->types_74[m->annex_1d0[i]])
@@ -737,7 +732,7 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
             if (a) {
                 a->host_1c4 = this;
                 if (((Master52D2E0*)master_08)->class_16 != 0x27)
-                    ((Own52D2E0*)owner_0C)->cells_90->Remove_45DAB0(table[i]);
+                    ((Cells52D2E0*)((C_vt622368*)owner_0C)->field_90)->Remove_45DAB0(table[i]);
             }
         }
     }
@@ -745,7 +740,7 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
     field_1BC = (T406170*)((C_vt61CE24*)this)->Make_407F50();
     acts_1E8 = (Acts531120*)((C_vt61CE24*)this)->Make_407F50();
     if (((Master52D2E0*)master_08)->f10 == 0x114) {
-        Group52D2E0* g = ((Own52D2E0*)owner_0C)->world_8c->group_2a0;
+        Group52D2E0* g = ((World52D2E0*)((C_vt622368*)owner_0C)->world_8c)->group_2a0;
         if (g)
             group_214 = g->AddHead_499D90(this);
     }
@@ -759,7 +754,7 @@ int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, f
     field_23C = 0;
     field_240 = 1;
     field_244 = 0;
-    if (owner_0C->id_9c && ((Own52D2E0*)owner_0C)->world_8c->f29 == 3
+    if (owner_0C->id_9c && ((World52D2E0*)((C_vt622368*)owner_0C)->world_8c)->f29 == 3
         && g_6645c4->Get928_421760() && g_6645c4->Get9A9_4217B0() && g_6645c4->gameMode_1D8 != 7) {
         int t = ((Master52D2E0*)master_08)->f10;
         if (t == 0x75 || t == 0x9b || t == 0x46)
@@ -853,7 +848,7 @@ int C_vt627428::Load_52D630(int fd, int a2)
     sub_4BE980(fd, &field_1E6, 1);
     ((List52D630*)acts_1E8)->Load_4057F0(fd);
     if (((Master52D2E0*)master_08)->f10 == 0x114) {
-        Group52D2E0* g = ((Own52D2E0*)owner_0C)->world_8c->group_2a0;
+        Group52D2E0* g = ((World52D2E0*)((C_vt622368*)owner_0C)->world_8c)->group_2a0;
         if (g)
             group_214 = g->AddHead_499D90(this);
     }
@@ -1395,7 +1390,7 @@ void C_vt627428::M_5306A0()
 {
     int volume;
     int pan;
-    if (((C_vt627094*)this)->SoundPos_52C240(&pan, &volume)) {
+    if (SoundPos_52C240(&pan, &volume)) {
         T5306A0Outer* o = ((T5306A0Outer*)((C_vt62D238*)owner_0C->map_8c)->sounds_3c);
         C_cluster_51FB60* s = o->snd_65C;
         if (s != 0)
@@ -1572,7 +1567,7 @@ void C_vt627428::M_537DB0()
         return;
     if (cls == 0x3a && attribute_amount_held_44 > g_61C584)
         return;
-    ((C_vt627094*)this)->ZeroHp_52A9E0();
+    ZeroHp_52A9E0();
 }
 
 MATCH_FUNC(0x52C190)
@@ -1714,15 +1709,15 @@ void C_vt627428::Connect_52F210(int recurse)
     if (((Master627428*)master_08)->class_16 != 0x27) {
         ((C_vt61CE24*)this)->SyncFacing_48CE80();
         if (n[0] && n[1] && !n[2] && !n[3])
-            ((C_vt627094*)this)->SetFacing_52C200(1);
+            SetFacing_52C200(1);
         else if (n[2] && n[3] && !n[0] && !n[1])
-            ((C_vt627094*)this)->SetFacing_52C200(0);
+            SetFacing_52C200(0);
         else if (n[4] && n[7] && !n[5] && !n[6])
-            ((C_vt627094*)this)->SetFacing_52C200(3);
+            SetFacing_52C200(3);
         else if (n[5] && n[6] && !n[4] && !n[7])
-            ((C_vt627094*)this)->SetFacing_52C200(4);
+            SetFacing_52C200(4);
         else
-            ((C_vt627094*)this)->SetFacing_52C200(2);
+            SetFacing_52C200(2);
     }
     if (recurse) {
         for (int i = 0; i < 8; i++)
@@ -2560,7 +2555,7 @@ void C_vt627428::M_5350A0()
         fy = world_y_3c;
     }
 place:
-    ((C_vt627094*)this)->SetPos_52B820(fx, fy, world_z_40);
+    SetPos_52B820(fx, fy, world_z_40);
     if (inside_obj_20)
         ((C_vt627094*)this)->M_52AF30();
     ((C_vt627094*)this)->SetLocation_48CF00(fx, fy, world_z_40);
@@ -2674,7 +2669,7 @@ void C_vt627428::M_531860(int a1, int a2, int a3, int a4)
     if (object_state_48 || field_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
             && ((Owner531120*)g_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
-        ((C_vt627094*)this)->Draw_5278A0(a1, a2, a3, a4);
+        Draw_5278A0(a1, a2, a3, a4);
 }
 
 MATCH_FUNC(0x5318E0)
@@ -2683,7 +2678,7 @@ void C_vt627428::M_5318E0(int a1, int a2, int a3)
     if (object_state_48 || field_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
             && ((Owner531120*)g_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
-        ((C_vt627094*)this)->Draw_527940(a1, a2, a3);
+        Draw_527940(a1, a2, a3);
 }
 
 MATCH_FUNC(0x531B20)
@@ -3951,9 +3946,9 @@ void C_vt627428::SetState_52DD40(unsigned char st)
         if (table[i])
             ((C_vt61CE24*)table[i])->SetState_52AC50(st);
     if (object_state_48 == 0 && st >= 2)
-        ((Own52D2E0*)owner_0C)->Count_4AEB80(M52DD40->f10, 1);
+        ((C_vt622368*)owner_0C)->Count_4AEB80(M52DD40->f10, 1);
     if (object_state_48 == 0 && st > 0)
-        ((C_vt627428_52F480*)this)->Unfound_52F510();
+        Unfound_52F510();
     if (st == 0 && M52DD40->b1c0)
         Connect_52F210(1);
     if (object_state_48 == 0 && st == 2) {
@@ -4082,13 +4077,13 @@ void C_vt627428::Vt_52E380()
     if (g_6645c4->Get9D8_421790()) {
         if (field_1c4) {
             int id = (int)field_1c4 - 1;
-            field_1c4 = (C_vt627428*)((C_vt627094*)this)->GetObject_529B40(id);
+            field_1c4 = (C_vt627428*)GetObject_529B40(id);
             if (((Kind52F480*)master_08)->f16 != 0x27)
                 ((Map52F480*)((C_vt622368*)owner_0C)->field_90)->Remove_45DAB0(this);
         }
         for (int i = 0; i < 4; i++) {
             if (table[i])
-                table[i] = (int*)((C_vt627094*)this)->GetObject_529B40((int)table[i] - 1);
+                table[i] = (int*)GetObject_529B40((int)table[i] - 1);
         }
     }
     ((T4058C0Target*)actions_1B8)->Clear_405860();
@@ -4501,7 +4496,7 @@ void C_vt627428::Retype_52F7F0(void* src)
     }
     ((T533A80Call*)this)->SetType_533A80(src);
     if (((Master627428*)master_08)->field_1c0)
-        ((C_cluster_52F030*)this)->Connect_52F210(1);
+        Connect_52F210(1);
 }
 
 // 0x52F850 — vtable +0x80: type id 0x46 with a target cycles the target's
@@ -4852,10 +4847,10 @@ char C_vt627428::Repair_536B20(float amount)
         if (amount + hp_30 > fhp)
             amount = fhp - hp_30;
         if (((Own536B20*)owner_0C)->CanMake_59F980(m->id_10, amount / (hp + hp), 1))
-            return ((C_vt627094*)this)->Heal_52B3A0(amount);
+            return Heal_52B3A0(amount);
         return 2;
     }
-    return ((C_vt627094*)this)->Heal_52B3A0(amount);
+    return Heal_52B3A0(amount);
 }
 
 MATCH_FUNC(0x536BE0)
@@ -4870,10 +4865,10 @@ char C_vt627428::Repair_536BE0(float amount, Own536B20* payer, int a3)
         if (amount + hp_30 > fhp)
             amount = fhp - hp_30;
         if (payer->CanMake_59F980(m->id_10, amount / (hp + hp), 1))
-            return ((C_vt627094*)this)->Heal_52B3A0(amount);
+            return Heal_52B3A0(amount);
         return 2;
     }
-    return ((C_vt627094*)this)->Heal_52B3A0(amount);
+    return Heal_52B3A0(amount);
 }
 
 // 0x536CA0 — can the owner afford repairing the missing hit points (half
@@ -4931,7 +4926,6 @@ int C_vt627428::GroupIdInv_537090(int a1)
 // 0x5371A0 — gather rate: the carried-resource amounts (kind 3; any kind for
 // class 4) of the +0x1A8 master (own master for class 4 / no link: kinds 4
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
-struct Own5371A0 { char pad_00[0x70]; int count_70; Master627428** kinds_74; };
 extern float g_627c0c;  // 2.5f
 MATCH_FUNC(0x5371A0)
 float C_vt627428::GatherRate_5371A0()
@@ -4940,8 +4934,8 @@ float C_vt627428::GatherRate_5371A0()
     Master627428* m = (Master627428*)master_08;
     if ((m->f140 > g_61C584 && m->field_134 > g_61c598) || m->class_16 == 4) {
         int id = m->f1a8;
-        if (id >= 0 && id < ((Own5371A0*)owner_0C)->count_70 && m->class_16 != 4) {
-            Master627428* k = ((Own5371A0*)owner_0C)->kinds_74[id];
+        if (id >= 0 && id < ((C_vt622368*)owner_0C)->obj_count && m->class_16 != 4) {
+            Master627428* k = ((Master627428**)((C_vt622368*)owner_0C)->masters_74)[id];
             R534FB0* p = (R534FB0*)k->field_12c;
             if (p) {
                 int n = k->field_128;
@@ -5173,7 +5167,6 @@ void C_vt627428::M_537CD0(int a1)
 // else the AI's 0x419F60 object) or the unit's own position at +0x188..
 // +0x190 under priority +0x184; resume: go back to it (slot +0x308).
 class T538150Obj { public: char pad_00[4]; int id_04; char pad_08[0x38 - 8]; float field_38, field_3c; };
-class T538150Own { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
 class T538150AI { public: int M_419F60(); };
 MATCH_FUNC(0x538150)
 char C_vt627428::Alert_538150(unsigned char prio)
@@ -5185,8 +5178,8 @@ char C_vt627428::Alert_538150(unsigned char prio)
     }
     field_184 = prio;
     T538150Obj* t = ((T538150Obj*)((C_vt61CE24*)this)->ActionTarget_408A90());
-    if (!t && (!((C_vt61CE24*)this)->AI_52BDA0()
-            || !(t = ((T538150Obj*)((T538150Own*)owner_0C)->world_8c->GetObject_5EA420(((T538150AI*)((C_vt61CE24*)this)->AI_52BDA0())->M_419F60()))))) {
+    if (!t && (!AI_52BDA0()
+            || !(t = ((T538150Obj*)((C_vt622368*)owner_0C)->world_8c->GetObject_5EA420(((T538150AI*)AI_52BDA0())->M_419F60()))))) {
         field_188 = -1;
         field_18C = world_x_38;
         field_190 = world_y_3c;
@@ -5205,7 +5198,7 @@ void C_vt627428::Resume_538200()
         int id = field_188;
         field_184 = 0;
         if (id >= 0) {
-            T538150Obj* t = ((T538150Obj*)((T538150Own*)owner_0C)->world_8c->GetObject_5EA420(id));
+            T538150Obj* t = ((T538150Obj*)((C_vt622368*)owner_0C)->world_8c->GetObject_5EA420(id));
             ((C_vt61CE24*)this)->Order_408370(t, field_18C, field_190, 0, 1, -1);
             return;
         }
@@ -5252,10 +5245,6 @@ struct S537710Master {
     char pad_00[0x1ac];
     int f1ac;                     // +0x1AC
 };
-struct S537710Owner {
-    char pad_00[0x8c];
-    C_vt62D238* world_8c;       // +0x8C
-};
 class T41A820Call { public: void Remove_41A820(void* p); };
 class T48CAE0Call { public: void SetGraphic_48CAE0(int a1); };
 MATCH_FUNC(0x537710)
@@ -5266,7 +5255,7 @@ void C_vt627428::M_537710(int a1)
         return;
     if (overlayShown_19D) {
         int idx = ((S537710Master*)master_08)->f1ac;
-        S537710Owner* o = (S537710Owner*)owner_0C;
+        C_vt622368* o = (C_vt622368*)owner_0C;
         void* p = ((void**)o->world_8c->sprites_44)[idx];
         ((T41A820Call*)sprite_list_18)->Remove_41A820(p);
         overlayShown_19D = 0;

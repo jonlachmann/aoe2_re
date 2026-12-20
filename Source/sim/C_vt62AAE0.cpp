@@ -259,21 +259,14 @@ void C_vt62AAE0::Dispatch_58AAA0(void* c)
 // +0x70 == 1 forces range 9; then the player's slot +0xA4.
 struct T62AAE0Cmd04 { char kind; char pad1; short id; unsigned char player; char pad5[3]; float x, y, r; };
 struct T58ACE0Tech { char pad_00[0x70]; char b70; };
-class T58ACE0Player {
-public:
-    VD10(a) VD10(b) VD10(c) VD10(d)
-    virtual void vA0();
-    virtual void Order_A4(int id, float x, float y, float r, int f);   // +0xA4
-    char pad_04[0x74 - 4];
-    T58ACE0Tech** techs_74;       // +0x74
-};
+#include "ui/C_vt622368.hpp"   // folded: T58ACE0Player
 MATCH_FUNC(0x58ACE0)
 void C_vt62AAE0::Do04_58ACE0(T62AAE0Cmd04* c)
 {
 #ifndef MATCHED_NATIVE
-    if (((T58ACE0Player*)world_4->players_4c[c->player])->techs_74[c->id]->b70 == 1)
+    if (((T58ACE0Tech**)((C_vt622368*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
         c->r = 9.0f;
-    ((T58ACE0Player*)world_4->players_4c[c->player])->Order_A4(c->id, c->x, c->y, c->r, 1);
+    ((C_vt622368*)world_4->players_4c[c->player])->M_4AD4F0(c->id, c->x, c->y, c->r, 1);
 #endif
 }
 

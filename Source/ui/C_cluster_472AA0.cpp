@@ -64,7 +64,7 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     v9 = sub_4BE760((int)FileName, 0x8000);
     if (v9 > -1)
     {
-        ((T472C10*)this)->Load_472C10(v9);
+        Load_472C10(v9);
         sub_4BE860(v9);
         return 1;
     }

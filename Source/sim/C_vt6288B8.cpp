@@ -120,7 +120,7 @@ C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, S589AF0* a2, float a3, float a4, flo
 {
     // Store order found by hill-climbing over all 12 stores (VC6's scheduler
     // reorders `this` stores freely; source order only steers it).
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->f44 = 0;
     this->task_30 = (a2);
     *(void**)this = &g_vt_6288B8f;
@@ -144,7 +144,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x543420)
 void C_vt6288B8::Save_543420(int file)
 {
-    ((Ta4098D0*)this)->Save_4098D0(file);
+    Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
     sub_4BEBD0(file, &f44, 4);
     sub_4BEBD0(file, &w4c, 2);
@@ -214,7 +214,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     switch (s) {
     case 3:
         if (f40 == 10) {
-            if (!((T6288B8Player*)actor_08->owner_0c)->M_48F970()) {
+            if (!actor_08->owner_0c->Get_48F970()) {
                 SetState_4015F0(2);
                 return;
             }
@@ -226,7 +226,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         else if (((T6288B8Master*)actor_08->master_08)->work_id_108 == -1)
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, -1);
         else {
-            C_vt61CE24* o = ((T6288B8Player*)actor_08->owner_0c)->arr_78->Find_49A6F0(
+            C_vt61CE24* o = ((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
                 ((T6288B8Master*)actor_08->master_08)->work_id_108, ((T6288B8Master*)actor_08->master_08)->work_id_10a,
                 actor_08->world_x_38, actor_08->world_y_3c, 1, 2, actor_08);
             o ? actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, o->id_04) : actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, 0);
@@ -302,9 +302,9 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             }
             C_vt61CE24* o;
             if (f48 != -1)
-                o = ((T6288B8Player*)actor_08->owner_0c)->world_8c->GetObject_5EA420(f48);
+                o = actor_08->owner_0c->world_8c->GetObject_5EA420(f48);
             else
-                o = ((T6288B8Player*)t->owner_0c)->arr_78->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
+                o = ((T6288B8Arr*)t->owner_0c->list_78)->Find_49A6F0(0x6d, 0x44, t->world_x_38, t->world_y_3c, 1, 2, 0);
             if (!o) {
                 SetState_4015F0(0xc);
                 return;
@@ -368,9 +368,9 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         C_vt61CE24* u = actor_08;
         short id = ((T6288B8Master*)u->master_08)->id_10;
         if (id == 0x250)
-            u->SetGraphic_52A380(((T6288B8Gfx*)((T6288B8Player*)u->owner_0c)->world_8c->sprites_44)->f35bc);
+            u->SetGraphic_52A380(((T6288B8Gfx*)u->owner_0c->world_8c->sprites_44)->f35bc);
         else if (id == 0x24e)
-            u->SetGraphic_52A380(((T6288B8Gfx*)((T6288B8Player*)u->owner_0c)->world_8c->sprites_44)->f35b4);
+            u->SetGraphic_52A380(((T6288B8Gfx*)u->owner_0c->world_8c->sprites_44)->f35b4);
         timer_2C = -1.0f;
         break;
     }
@@ -388,10 +388,10 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         if (u->attribute_amount_held_44 > 0.0f) {
             if (!target2_14) {
                 if (((T6288B8Master*)u->master_08)->work_id_108 != -1) {
-                    SetTarget2_409B50(((T6288B8Player*)u->owner_0c)->arr_78->Find_49A6F0(
+                    SetTarget2_409B50(((T6288B8Arr*)u->owner_0c->list_78)->Find_49A6F0(
                         ((T6288B8Master*)u->master_08)->work_id_108, ((T6288B8Master*)u->master_08)->work_id_10a, u->world_x_38, u->world_y_3c, 1, 2, u));
                     if (!target2_14)
-                        SetTarget2_409B50(((T6288B8Player*)actor_08->owner_0c)->arr_78->Find_49A6F0(
+                        SetTarget2_409B50(((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
                             ((T6288B8Master*)actor_08->master_08)->work_id_108, ((T6288B8Master*)actor_08->master_08)->work_id_10a,
                             actor_08->world_x_38, actor_08->world_y_3c, 1, 2, 0));
                 } else
@@ -410,7 +410,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
                 return;
             }
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x265, 0, 0);
-            if (!((T6288B8Player*)actor_08->owner_0c)->M_48F970()) {
+            if (!actor_08->owner_0c->Get_48F970()) {
                 SetState_4015F0(2);
                 return;
             }
@@ -924,7 +924,7 @@ int C_vt6288B8::M_544960()
 MATCH_FUNC(0x544990)
 int C_vt6288B8::Stop_544990()
 {
-    if (!((T6288B8Player*)actor_08->owner_0c)->M_48F970()) {
+    if (!actor_08->owner_0c->Get_48F970()) {
         SetState_4015F0(2);
         return 1;
     }

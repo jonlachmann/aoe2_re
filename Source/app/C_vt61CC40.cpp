@@ -309,7 +309,7 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         break;
     case 3: {
         float x, y, z;
-        ((C_vt61CC40*)this)->GetAim_4066B0(&x, &y, &z);
+        GetAim_4066B0(&x, &y, &z);
         U406830* u = (U406830*)actor_08;
         float dx = x - u->x_38;
         float dy = y - u->y_3c;

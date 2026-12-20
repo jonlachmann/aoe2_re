@@ -2340,7 +2340,7 @@ struct Msg42A6E0 {
     unsigned char team;           // +0x10 (+0x1E38 == 3)
     char text[0x100];             // +0x11
 };
-struct P42A6E0 { char pad[0x9c]; int id_9c; };
+#include "ui/C_vt622368.hpp"   // folded: P42A6E0
 class T42A6E0Log { public: void AddLine_422A80(char* from, char* text, int a3, int a4); };
 extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
@@ -2371,7 +2371,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     }
     if (!multiplayer_10e4) {
         if (g_6645c4->CurrentPlayer_41F840()
-            && msg.flags[((P42A6E0*)g_6645c4->CurrentPlayer_41F840())->id_9c] == 'Y') {
+            && msg.flags[((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
             ((T42A6E0Log*)chatLog_18)->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;

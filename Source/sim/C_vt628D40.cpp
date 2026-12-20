@@ -35,7 +35,7 @@ extern char g_vt_628D40f;
 MATCH_FUNC(0x5478B0)
 C_vt628D40* C_vt628D40::Init_5478B0(int a1, S589AF0* a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = a2;
     *(void**)this = &g_vt_628D40f;
     this->actionType_04 = 0x83;
@@ -52,7 +52,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x547900)
 void C_vt628D40::Save_547900(int a1)
 {
-    ((Ta4098D0*)this)->Save_4098D0(a1);
+    Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 4);
     sub_4BEBD0(a1, (char*)this + 0x44, 4);
 }

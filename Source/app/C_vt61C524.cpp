@@ -271,7 +271,7 @@ MATCH_FUNC(0x4013F0)
 void C_vt61C524::Save_4013F0(int fd)
 {
     short id;
-    ((Ta4098D0_4013F0*)this)->Save_4098D0(fd);
+    Save_4098D0(fd);
     sub_4BEBD0(fd, &field_4c, 4);
     sub_4BEBD0(fd, &field_50, 4);
     sub_4BEBD0(fd, &field_54, 2);
@@ -784,8 +784,8 @@ int C_vt61C71C::Complete_403490()
     {
         int x, y;
         if (((O403490*)target_10)->master_08->type_04 == 0x50 && ((U403490*)actor_08)->M_52C240(&y, &x) &&
-            ((Z403490*)((C_vt62D238*)((U403490*)actor_08)->owner_0c->world_8c)->sounds_3c)->field_660 != 0)
-            ((Z403490*)((C_vt62D238*)((U403490*)actor_08)->owner_0c->world_8c)->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
+            ((Z403490*)((U403490*)actor_08)->owner_0c->world_8c->sounds_3c)->field_660 != 0)
+            ((Z403490*)((U403490*)actor_08)->owner_0c->world_8c->sounds_3c)->field_660->Play_51FF10(1, y, x, -1, -1);
         if (((O403490*)target_10)->owner_0c->player_id == 0)
             ((O403490*)target_10)->V_4C(((U403490*)actor_08)->owner_0c);
         if (!field_3c)
@@ -899,7 +899,7 @@ void C_vt61CB58::M_406330(char a1)
 MATCH_FUNC(0x4095E0)
 C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
 {
-    ((Td409630*)this)->Dtor_409630();
+    Dtor_409630();
     if (flags & 1)
         sub_5F90B0(this);
     return this;

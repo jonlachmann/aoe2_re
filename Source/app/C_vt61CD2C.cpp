@@ -58,7 +58,7 @@ C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
 MATCH_FUNC(0x4073F0)
 C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->targetX_20 = a2;
     *(void**)this = &g_vt_61CD2Cf;
     this->actionType_04 = 1;

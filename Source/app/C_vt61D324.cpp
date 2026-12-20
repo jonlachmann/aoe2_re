@@ -73,7 +73,7 @@ void C_vt61D324::Init_40A2F0()
     *(int*)((char*)this) = 0x61d324;
     *(void**)((char*)this + 0x6c) = 0;
     *(void**)((char*)this + 0x70) = 0;
-    ((C_vt61D320*)this)->SetVt_40A0C0();
+    SetVt_40A0C0();
 }
 
 // 0x40A310..0x40A470 — field accessors: +0x74, +0x80..+0x90, the +0x94/+0x98

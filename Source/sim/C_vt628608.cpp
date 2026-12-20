@@ -6,7 +6,7 @@ extern char g_vt_628608;
 MATCH_FUNC(0x541020)
 C_vt628608* C_vt628608::Init_541020(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_4095A0(a1, a2, 1);
+    Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_628608;
     this->actionType_04 = 0x79;
     return this;
@@ -17,7 +17,7 @@ extern char g_vt_628608f;
 MATCH_FUNC(0x541050)
 C_vt628608* C_vt628608::Init_541050(int a1, int a2)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;
     this->actionType_04 = 0x79;
     this->task_30 = (S589AF0*)a2;
@@ -58,7 +58,7 @@ void C_vt628608::SetState_5410B0(unsigned char v)
 // 102/103 wait until it is free again, then 0x531470(7) / state 0x67 (from
 // 102) or the unit's slot +0x74 and state 1.
 #include "engine-late/C_vt62D238.hpp"   // folded: U5410E0World
-class U5410E0Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
+#include "ui/C_vt622368.hpp"   // folded: U5410E0Player
 #include "sim/C_vt627428.hpp"   // folded: U5410E0
 MATCH_FUNC(0x5410E0)
 char C_vt628608::Update_5410E0()
@@ -73,7 +73,7 @@ char C_vt628608::Update_5410E0()
         }
         u->SetAttr_52B350(1000.0f, 0, 0);
         if (state_0c == 100) {
-            timer_2C -= ((U5410E0Player*)((C_vt627428*)actor_08)->owner_0c)->world_8c->delta_sec_a8;
+            timer_2C -= ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C <= 0.0f) {
                 ((C_vt627428*)actor_08)->M_531470(8);
                 SetState_4015F0(0x65);
@@ -88,7 +88,7 @@ char C_vt628608::Update_5410E0()
             SetState_4015F0(0x64);
             break;
         }
-        timer_2C -= ((U5410E0Player*)u->owner_0c)->world_8c->delta_sec_a8;
+        timer_2C -= u->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C <= 0.0f) {
             if (state_0c == 0x66) {
                 u->M_531470(7);

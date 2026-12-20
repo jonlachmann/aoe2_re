@@ -173,7 +173,7 @@ void C_vt6213C0::Resize_47C270(int w, int h)
                     }
                 }
             }
-            ((C_cluster_482F10*)this)->FreeShapes_483010();
+            FreeShapes_483010();
             for (y = 0; y < m->height; y++) {
                 for (x = 0; x < m->width; x++) {
                     M6213Tile* t = &m->rows[y][x];
@@ -187,7 +187,7 @@ void C_vt6213C0::Resize_47C270(int w, int h)
                 }
             }
             sub_5F90B0(m->tiles);
-            ((C_cluster_482F10*)this)->FreePools_482410();
+            FreePools_482410();
         }
         if (m->shade)
             sub_5F90B0(m->shade);
@@ -254,7 +254,7 @@ void C_vt6213C0::Resize_47C270(int w, int h)
         m->obst = new T49AFB0();
         g_66db74 = (int)m->obst;
         m->obst->Init_49B1D0(m->world);
-        ((C_cluster_482F10*)this)->InitPools_4822E0();
+        InitPools_4822E0();
     }
 }
 #endif

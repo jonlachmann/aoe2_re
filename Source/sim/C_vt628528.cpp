@@ -59,7 +59,7 @@ extern int __cdecl sub_5F8FF0(int a1, int a2);
 MATCH_FUNC(0x540D30)
 C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
-    ((C_vt61C524*)this)->Init_409600(a1, 1);
+    Init_409600(a1, 1);
     this->task_30 = (S589AF0*)a2;
     this->targetX_20 = a3;
     *(void**)this = &g_vt_628528f;
@@ -77,7 +77,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x540D90)
 void C_vt628528::Save_540D90(int file)
 {
-    ((Ta4098D0*)this)->Save_4098D0(file);
+    Save_4098D0(file);
     sub_4BEBD0(file, seen_40, (*(T540C10Unit **)&actor_08)->owner_0c->world_8c->player_count_48);
 }
 #endif

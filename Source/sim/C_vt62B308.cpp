@@ -108,14 +108,14 @@ C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int
 MATCH_FUNC(0x5995C0)
 void C_vt62B308::M_5995C0()
 {
-    ((C_vt6213C0*)this)->InitOffsets_47BED0();
+    InitOffsets_47BED0();
 }
 
 MATCH_FUNC(0x5995B0)
 void C_vt62B308::Init_5995B0()
 {
     *(int*)((char*)this) = 0x62b308;
-    ((C_vt6213C0*)this)->Dtor_47BC70();
+    Dtor_47BC70();
 }
 
 #ifndef MATCHED_NATIVE
@@ -238,7 +238,7 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
         {
             for (int xx = x0; xx <= x1; xx++)
             {
-                if (((T59AF30*)this)->Free_59AF30(xx, yy))
+                if (Free_59AF30(xx, yy))
                     ((T481AA0*)this)->SetTerrain_481AA0(((void *)this->world_8ee8), xx, yy, a4, 0, 0);
             }
         }
@@ -263,7 +263,7 @@ public:
 MATCH_FUNC(0x5999F0)
 bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    ((C_vt6213C0*)this)->Line_47EB50(a1, a2, a3, a4, a5, a6);
+    Line_47EB50(a1, a2, a3, a4, a5, a6);
 
     if (a1 < a3)
     {
@@ -291,7 +291,7 @@ bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
         a4 = t + a5;
     }
 
-    ((T59B0E0*)this)->Paint_59B0E0(a1 - 2, a2 - 2, a3 + 2, a4 + 2, 1, a6);
+    Paint_59B0E0(a1 - 2, a2 - 2, a3 + 2, a4 + 2, 1, a6);
     return true;
 }
 
@@ -336,8 +336,8 @@ bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char 
     a2 -= 2;
     a3 += 2;
     a4 += 2;
-    ((T47ED40*)this)->Dry_59B020(a1, a2, a3, a4);
-    ((T59B0E0*)this)->Paint_59B0E0(a1, a2, a3, a4, 1, 0);
+    Dry_59B020(a1, a2, a3, a4);
+    Paint_59B0E0(a1, a2, a3, a4, 1, 0);
     return true;
 }
 
@@ -398,7 +398,7 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
     m->Settle_47E0D0(minx, miny, maxx, maxy, 8);
     m->Settle_47E0D0(minx, miny, maxx, maxy, 0);
     Dry_59B020(minx, miny, maxx, maxy);
-    ((T59B0E0*)this)->Paint_59B0E0(minx, miny, maxx, maxy, 1, 0);
+    Paint_59B0E0(minx, miny, maxx, maxy, 1, 0);
     return true;
 }
 
@@ -878,7 +878,7 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
 {
     int qx = a1 / 3;
     int qy = a2 / 3;
-    if (((C_vt6213C0*)this)->M_47EED0(a1, a2, a3, a4))
+    if (M_47EED0(a1, a2, a3, a4))
         return 1;
     int oldx = *(int*)((char*)this + 0x916c);
     int oldy;
@@ -964,7 +964,7 @@ bool C_vt62B308::Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
         *(int*)((char*)this + 0x9178) = -1;
         *(int*)((char*)this + 0x917c) = -1;
     }
-    ((C_vt6213C0*)this)->Line_47EEE0(a1, a2, a3, a4, a5, a6);
+    Line_47EEE0(a1, a2, a3, a4, a5, a6);
     return 1;
 }
 
@@ -1111,7 +1111,7 @@ void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
         y1 = map->height - 1;
     for (int y = y0; y <= y1; y++) {
         for (int x = x0; x <= x1; x++) {
-            if (w->IsWater_59ABF0(map->rows[y][x].terrain) && !((T59AF30*)this)->Free_59AF30(x, y))
+            if (w->IsWater_59ABF0(map->rows[y][x].terrain) && !Free_59AF30(x, y))
                 ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y, 0, 0, 0);
         }
     }
@@ -1212,7 +1212,7 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
                             continue;
                     }
                     if (w->IsWater_59ABF0((char)terrain)) {
-                        if (!((T59AF30*)this)->Free_59AF30(x, y))
+                        if (!Free_59AF30(x, y))
                             continue;
                         ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
                     } else {

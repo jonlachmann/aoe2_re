@@ -140,7 +140,7 @@ public:
 MATCH_FUNC(0x433750)
 void C_lobby_433550::Destroy_433750()
 {
-    ((Tr433780*)this)->Release_433780();
+    Release_433780();
     Tr4378C0* p = (*(Tr4378C0 **)&this->errors_1c);
     if (p) {
         p->Other_4378C0();

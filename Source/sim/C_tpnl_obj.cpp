@@ -2343,7 +2343,7 @@ int C_tpnl_obj::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
             snd->Stop_520BA0();
         snd->Play_520A80(1);
     }
-    ((C_vt621F6C*)this)->CaptureMouse_4A1C70();
+    CaptureMouse_4A1C70();
     return 1;
 }
 
@@ -2357,7 +2357,7 @@ void C_tpnl_obj::M_5ABD60()
     if (rec[pressed_82c].b28)
         return;
     pressed_82c = -1;
-    ((C_vt621F6C*)this)->Hook_4A1CD0();
+    Hook_4A1CD0();
 }
 
 // 0x5ABD90 — C_tpnl_obj: scan the 0x29 +0x120 records backwards for the
@@ -2374,7 +2374,7 @@ int C_tpnl_obj::HitRecord_5ABD90(int a1, int a2)
             rect[1] = y_10 + rec[i].f4;
             rect[2] = rec[i].f8 + rect[0] - 1;
             rect[3] = rec[i].fc + rect[1] - 1;
-            if (((C_vt621F6C*)this)->M_4A1D50(a1, a2, rect))
+            if (M_4A1D50(a1, a2, rect))
                 return i;
         }
     }
@@ -2436,7 +2436,7 @@ WIP_FUNC(0x5AB8B0)
 int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
-    ((C_vt621F6C*)this)->Hook_4A1CD0();
+    Hook_4A1CD0();
     T5AB8B0Game* g = g_5AB8B0_6645C4;
     int mode = g->f1d8;
     if (mode != 4 && mode != 6 && mode != 7)
@@ -2572,19 +2572,19 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
         rect[1] = y_10 + 0x15;
         rect[2] = rect[0] + 0x28;
         rect[3] = rect[1] + 0x28;
-        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+        if (M_4A1D50(aa1, aa2, rect))
             return 0xa424 + (a3 ? 0x3e8 : 0);
         rect[0] = x_0c + 0xf;
         rect[1] = y_10 + 0x3d;
         rect[2] = rect[0] + 0x27;
         rect[3] = rect[1] + 4;
-        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+        if (M_4A1D50(aa1, aa2, rect))
             return 0xa425 + (a3 ? 0x3e8 : 0);
         rect[0] = x_0c + 0x39;
         rect[1] = y_10 + 0x38;
         rect[2] = rect[0] + 0x37;
         rect[3] = rect[1] + 0xb;
-        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, rect))
+        if (M_4A1D50(aa1, aa2, rect))
             return 0xa425 + (a3 ? 0x3e8 : 0);
     }
     int r = HitRecord_5ABD90(aa1, aa2);
@@ -2607,7 +2607,7 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
         rect[1] = y_10 + off_s1 + 0x48;
         rect[3] = rect[1] + 0x12;
         int* pr = rect;
-        if (((C_vt621F6C*)this)->M_4A1D50(aa1, aa2, pr))
+        if (M_4A1D50(aa1, aa2, pr))
         {
             if (a3)
                 return rows_838[i] + 0x3e8;

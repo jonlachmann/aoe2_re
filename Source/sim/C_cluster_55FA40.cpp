@@ -3445,14 +3445,7 @@ class List563200 {
 public:
     C_vt627094* Find_49A920(int type, float x, float y, int c, int d, Obj563200* o);
 };
-class Player563200 {
-public:
-    char At_4AD440(int player);
-    char pad_00[0x78];
-    List563200* list_78;
-    char pad_7c[0x9c - 0x7c];
-    int id_9c;
-};
+#include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
 #endif
 // W8: ralog: dx (prio 180) coalesces with the x byte held across _ftol and takes edi, so this
 // drops to ebx; the original keeps the bytes in ebx and dx in ecx. A shared byte local `c`
@@ -3472,17 +3465,17 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         if (recs_2bc[i].id_0 == -1)
             continue;
         int owner = recs_2bc[i].b_b;
-        Player563200* pl = (Player563200*)player_100->f0f0;
-        if (owner == pl->id_9c)
+        C_vt622368* pl = (C_vt622368*)player_100->f0f0;
+        if (owner == pl->player_id)
             continue;
-        if (pl->At_4AD440(owner) == 3)
+        if (pl->Stance_4AD440(owner) == 3)
             continue;
         if (recs_2bc[i].cls_4 != want)
             continue;
         Obj563200* o = (Obj563200*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
-        C_vt627094* m = ((Player563200*)player_100->f0f0)->list_78->Find_49A920(
+        C_vt627094* m = ((List563200*)((C_vt622368*)player_100->f0f0)->list_78)->Find_49A920(
             o->type_8->id_10, o->x_38, o->y_3c, 1, 2, o);
         if (!m)
             continue;
@@ -5198,23 +5191,19 @@ class Map5671F0 {
 public:
     char Test_5DDB50(int x, int y);
 };
-struct Player5671F0 {
-    char pad_00[0x88];
-    Map5671F0* map_88;
-    C_vt62D238* world_8c;
-};
+#include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
 #include "sim/C_vt629C5C.hpp"
 #endif
 MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* t = ((C_vt627094*)((Player5671F0*)player_100->f0f0)->world_8c->GetObject_5EA420(id));
+    C_vt627094* t = ((C_vt627094*)((C_vt622368*)player_100->f0f0)->world_8c->GetObject_5EA420(id));
     if (!t)
         return 0;
     Rec55FA40* best = 0;
     int bestd = -1;
-    Map5671F0* map = ((Player5671F0*)player_100->f0f0)->map_88;
+    Map5671F0* map = ((Map5671F0*)((C_vt622368*)player_100->f0f0)->visible_88);
     for (int i = 0; i < count_2b8; i++) {
         if (recs_2bc[i].f6 != 0x2a)
             continue;
@@ -5748,12 +5737,6 @@ public:
     AI568DA0* AI_52BDA0();
 };
 // The +0x5278 game player: slot +0x1C (allied with player p).
-class Owner5278_568DA0 {
-public:
-    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c(); virtual void s10(); virtual void s14();
-    virtual void s18();
-    virtual int Ally_1C(int p);   // +0x1C
-};
 // 0x567070 takes the position by value.
 class Ai568DA0 { public: void Collect_567070(Vec568DA0 pos, List55FA40* out); };
 // Id list of the transport branch (dtor = the 0x569C40 free).
@@ -5859,7 +5842,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 continue;
             if (o->info_c->b_a2 == 2)
                 continue;
-            if (((Owner5278_568DA0*)player_100->ctx_5278)->Ally_1C(o->info_c->player_id) == 1)
+            if (((C_vt622368*)player_100->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
                 continue;
             if (o->f48 > 2)
                 continue;
