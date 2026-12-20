@@ -448,6 +448,13 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // Tried replace fp1/vv with direct assignment (44), swap vv/fp1 decl order (25), keep vv remove fp1 direct store (39),
 // split vv decl/assign (25), split fp1 decl/assign (25), direct store with split vv (39), keep fp1 remove vv (43);
 // guided_search 23 -> 23.
+// cleaned-types wave 2026-12-20 (blk 23 -> 15): the f_154 store as `vv = f_1064; m = f_1068;
+// m->f_154 = vv` (the original loads the map into ecx, the view into eax; the fp1 pointer form is
+// gone), `v = APP4D70->f_b48; if (v)` (the original loads +0xB48 into eax before the compare) and
+// `m = f_1128; w = f_1064; w->f_364 = m` (rr pick). Left: the f_1134 Show_14 load (original reuses
+// edi, the dying &f_1134), the f_113c loop pointer through eax (`lea eax; mov ebp,eax`; a p walk
+// and p[i] compile the same), the f_116c->f_dc re-tests (ours threads them; one || chain is the
+// same code), the dropped 0x42D580 dead store (a block-scoped int and hk: still dropped).
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -705,9 +712,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     }
     f_1068->SetWorld_443D90(f_1200);
     f_1068->SetPlayer_4441C0(APP4D70->CurrentPlayer_41F840());
-    { G4D70View** fp1 = &f_1068->f_154;
-      G4D70View* vv = f_1064;
-      (*fp1) = vv; }
+    { G4D70View* vv = f_1064; G4D70Map* m = f_1068; m->f_154 = vv; }
     pal = (int*)APP4D70->Entry_41F6A0(0xb);
     f_106c = new G4D70P68(f_20, this, pal[0], APP4D70->CurrentPlayer_41F840());
     if (!f_106c || f_106c->f_dc)
@@ -856,7 +861,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1074[26]->SetShape_4AF4D0(0, (int)f_1048, 14);
     SetButton_4DFDB0(f_1074[26], 0, 0x32, 0, APP4D70->GetString_20(0x102c), 0);
 
-    if (APP4D70->f_b48)
+    v = APP4D70->f_b48;
+    if (v)
     {
         f_1074[18]->Set_4AF4B0(0, 0xa2, 0);
         f_1074[18]->SetTextId_5A5D90(0x9cae);
@@ -903,7 +909,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     if (!f_1128->Setup_04(f_20, f_1064, 0, 0, 0, 0, 0))
         goto fail;
     f_1128->M_4B6C30(2, 1, 1);
-    f_1064->f_364 = f_1128;
+    { G4D70Msg* m = f_1128; G4D70View* w = f_1064; w->f_364 = m; }
     pal = (int*)APP4D70->Entry_41F6A0(0x16);
     for (i = 0; i < 3; i++)
     {

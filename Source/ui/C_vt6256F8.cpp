@@ -834,6 +834,12 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // blk-near 2026-12-18: 4 tries + cached guided_search (no improvement), best blk 25 (baseline), no drop.
 // Tried reorder -1 arm first flattened (32), invert outer condition preserving nested inner if (32),
 // combined condition shared tail (53), explicit set_music goto label (28); guided_search 25 -> 25.
+// cleaned-types wave 2026-12-20 (blk 25 -> 17): -1 / changed / same arms as one if-else chain, no
+// snd local (the load reads g->soundManager_90 itself): the IsPlaying setup is hoisted above the je
+// and ba0 is compared from a register like the original. Left: the original loads the manager in the
+// -1 block and in the same-civ arm (eax) before the shared LoadEx and the changed arm cross-jumps into
+// the -1 block's `ba0 = M()`; with a per-arm `snd = sm` (flat, 29) the hoist is lost; three LoadEx
+// copies (31), gotos into the -1 block (22..31) tried.
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {
@@ -863,27 +869,19 @@ int C_vt6256F8::PlayCivMusic_4F6610()
     case 30: sub_5FCE14(buf, "stream\\random.mp3"); break;
     default: return 0;
     }
-    C_cluster_520CE0* snd;
-    if (!(field_ba0 == -1)) {
-        if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
-        C_cluster_520CE0* tmp3 = g_6645c4->soundManager_90;
+    if (field_ba0 == -1) {
+        field_ba0 = civ_drop_9c0[p]->M_4B2A90();
+    } else if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
         if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
             g_6645c4->soundManager_90->Stop_521720(sound_b9c);
             g_6645c4->soundManager_90->Release_521470(sound_b9c);
         }
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
-        snd = tmp3;
     } else {
-        C_cluster_520CE0* tmp2 = g_6645c4->soundManager_90;
         if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c))
             return 0;
-        snd = tmp2;
     }
-    } else {
-        field_ba0 = civ_drop_9c0[p]->M_4B2A90();
-        snd = g_6645c4->soundManager_90;
-    }
-    sound_b9c = snd->LoadEx_521090((int)buf, 1, 0, 6);
+    sound_b9c = g_6645c4->soundManager_90->LoadEx_521090((int)buf, 1, 0, 6);
     g_6645c4->soundManager_90->Play_5215F0(sound_b9c);
     return 0;
 }

@@ -9120,17 +9120,23 @@ typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
 // keeping this in esi) and dropped the initial name=0 before the loop;
 // guided_search --force on blk 57 no gain.
 // WIP: 64 instructions differ (blk 57; was blk 65; permute: cleaned pad1). Left: register/scheduling differences.
+// cleaned-types wave 2026-12-20: logic fix, the arm test is `*Name_4CE680() == 0` (an empty scenario
+// name; the original reads the first byte, `cmp cl,bl`), blk 57 -> 56; `name = 0` at the top is in the
+// original too (`mov [esp+0x10],ebx` before the first call) and is kept although it scores 62: it
+// brings the zero constant into a register early like the original (ours ebp, the original ebx for
+// the whole body with f in edi + its spill slot, i in ebp pushed late; ralog: our #0 web is split,
+// prio -13, f -12, i -4). guided_search on it: no gain.
 WIP_FUNC(0x51A120)
 int C_scr_sed::DumpTriggers_51A120()
 {
     void* f;
-    char* name;
+    char* name = 0;
     char text[256];
     if (g_6645c4->Get9B4_421850() != 1)
         return 0;
     if (!((T514World*)g_6645c4->world_41C)->trig_298)
         return 0;
-    if (field_eb4->scn_6c->Name_4CE680() == 0)
+    if (*field_eb4->scn_6c->Name_4CE680() == 0)
     {
         f = sub_5FCE01("trigger_info.txt", "w");
         if (!f)
