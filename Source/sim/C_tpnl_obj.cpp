@@ -2564,6 +2564,9 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 18 (baseline), no drop.
 // Tried moving int off = 0 declaration before aa1/aa2 (18), using off in first rect[0] expression (18),
 // removing int* pr = rect alias and passing rect directly in loop (18); guided_search 18 -> 18.
+// 2026-12-20: a clean rewrite (no aa1/aa2/off_s1, rec[r].f1c/f18) scores 29; typed rec[r]
+// in this form is still 18 (kept the cast-free reads). The original's ebp = off from the entry
+// (xor ebp,ebp before the f84c compare) is never reproduced: ours sinks off to the loop.
 WIP_FUNC(0x5ABEA0)
 int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 {

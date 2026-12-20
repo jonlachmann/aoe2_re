@@ -2398,6 +2398,11 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
 // WIP: blk 58 -> 48 via guided_search L2440 comm swap `right <= r` -> `r >= right`;
 // guided on blk 48 no gain. Flat 52 instructions differ (was 49; blk 58).
 // WIP: permute: swapped left/right declaration statements; cleaned neutral right paren. Left: register/scheduling differences.
+// 2026-12-20: the frame slots differ too: the original has x0,y0,x1,y1 at ascending homes
+// (0x14..0x20, frame temp at 0x10); declaring the corners left,top,right,bottom gives those slots
+// exactly but scores 50 (corner registers: ralog colours left (prio 104) eax first; the
+// original gives left edi, top ebx, right ecx, bottom eax and keeps ox/oy in ecx/edx). All 24
+// orders, 9 add spellings (canonicalised), int[4]/struct box: 47..61.
 WIP_FUNC(0x52B670)
 char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {

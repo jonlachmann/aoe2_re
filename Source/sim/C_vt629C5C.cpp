@@ -2074,6 +2074,9 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 // WIP: 37 instructions differ (was 50; permute: field pointer fp1 = &g->f10, parens cleanup, removed redundant && parens; rejected tmp1 = g->f128 before null guard).
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 37 (baseline), no drop.
 // Tried swap owner/info equality operands (38), reorder ashore/aboard before id decl (37), nested if for owner equality (37); guided_search 37 -> 37.
+// 2026-12-20: the original's Order_57D850 re-reads g->f_fc and pushes f104 with mov/push; without
+// the (g->f104) parens ours is structurally like the original but 47 (rr phase break at the owner
+// compare, pickdiff: one pick fewer between Find_57FDA0 and the compare); `id` there: 35-44.
 WIP_FUNC(0x5774F0)
 void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
 {

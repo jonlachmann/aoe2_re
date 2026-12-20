@@ -180,6 +180,9 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // blk-near removing xoff_s1 split regressed to 106; guided on blk 57 no gain.
 // WIP: 64 instructions differ (blk 57; was blk 59; permute: split reassigned xoff into xoff_s1 in loop, comm swaps additions/!=, duplicated merged case 0 body; cleaned tmp1). Left: register/scheduling differences.
 // logic-check 2026-12-16: fields 0/2 = codegen: ours walks two pointers (base and base+0xE7, hence -0x134/-0x9A), the original one (ebp +0xE7/0/-0x4D/+0x9A/+0x4D); same five row offsets per case
+// 2026-12-20: the original's loop is `xoff += 0x98` once, then `xoff -= 0x43` per drawn row
+// with case 0/1 sharing one body (jump table 0,0,1,2,3,4); written that way (no xoff_s1, fall-
+// through case 0) it is 105-113: C2 still strength-reduces xoff+0xE7 into a second IV.
 WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {

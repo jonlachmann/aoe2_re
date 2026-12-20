@@ -3458,6 +3458,8 @@ public:
 // drops to ebx; the original keeps the bytes in ebx and dx in ecx. A shared byte local `c`
 // and an inline Sq() helper: no change. W9: shared `int t` for both bytes,
 // `t -= ftol` as dx: no change; pad scan 0..63: flat (not symbol-sensitive).
+// 2026-12-20: `int x = r->x_8;` / `int y` locals, `d = dx*dx; d += dy*dy`, squaring in place:
+// all 46 (the x byte still coalesces with dx across the ftol call).
 WIP_FUNC(0x563200)
 Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 {

@@ -5565,6 +5565,9 @@ struct Map531470 {
 // W10: `if (e) goto defer; call; return;` / `if (e || v != 0x80) goto defer;
 // change: call; return; defer: store;` (call before store in source): VC6
 // still inverts the 0x80 test so the store falls through (18).
+// 2026-12-20: the original lays out [f8ecd call+ret][0x80 test][change call+ret][store] with
+// the store falling into the exit shared with the first return; goto store/change orderings,
+// `? :` condition, explicit returns: 17 (or 21); if/else arms with three calls: 16 (other layout).
 WIP_FUNC(0x531470)
 void C_vt627428::M_531470(char terrain)
 {
