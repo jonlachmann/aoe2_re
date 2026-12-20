@@ -61,7 +61,11 @@ struct RmsElev6239A8 {            // +0x15C, 0x18 bytes
 struct RmsArea6239A8 {            // +0x10DC, 0x59C bytes
     RmsPt6239A8 pts[99];          // +0x000
     int count_318;                // +0x318
-    char pad_31c[0x59c - 0x31c];
+    // create_connect_* attributes (0x4C94B0), indexed by terrain:
+    int size_31c[40];             // +0x31C terrain_size: size (default 1)
+    int variance_3bc[40];         // +0x3BC terrain_size: variance (default 0)
+    int replace_45c[40];          // +0x45C replace_terrain / default_terrain_replacement (-1: none)
+    float cost_4fc[40];           // +0x4FC terrain_cost (fild/fstp; default 1.0)
 };
 struct RmsTerr6239A8 {            // +0x23C34, 0x2C bytes (create_terrain)
     int amount_00;                // +0x00 land_percent / number_of_tiles (>0: per 10000 of the map, <0: per -100)
