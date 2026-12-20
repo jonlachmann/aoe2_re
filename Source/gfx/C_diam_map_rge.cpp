@@ -442,7 +442,7 @@ void C_diam_map_rge::Draw_444370()
         return;
     }
     if (map_100 && player_fc && spans_12c && lines_130) {
-        slot_10(0);
+        BeginDraw_28(0);
         mask_164 = 1 << world_f8->curr_player_94;
         if (full_108) {
             if (parent_40) {
@@ -463,11 +463,11 @@ void C_diam_map_rge::Draw_444370()
             DrawView_108();
             render_area_20->Unlock_45FE10("diam_map::draw");
         }
-        slot_11();
+        EndDraw_2C();
         player_fc->vis_c0.Reset_4AF020();
         return;
     }
-    slot_10(0);
+    BeginDraw_28(0);
     if (spans_12c) {
         ClearImage_444540();
         BlitImage_444690();
@@ -475,7 +475,7 @@ void C_diam_map_rge::Draw_444370()
         parent_40->DrawBackground_34(clip_rect_24);
     else
         render_area_20->Fill_460180(clip_rect_24, color_f3);
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x444540 — "diam_map::clear_image": fill the diamond's rows of the image

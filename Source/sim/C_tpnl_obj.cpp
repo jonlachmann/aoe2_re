@@ -768,10 +768,10 @@ void C_tpnl_obj::Draw_5A7950()
         M_5ABD60();
         return;
     }
-    slot_10(0);
+    BeginDraw_28(0);
     if (player_850->f24c > 1) {
         DrawGroup_5AA4C0();
-        slot_11();
+        EndDraw_2C();
         M_5ABD60();
         return;
     }
@@ -930,7 +930,7 @@ void C_tpnl_obj::Draw_5A7950()
             obj_854->v_34c(&f20, &f2c);
             DrawStatRow_5A9580(4, "aspd", f20);
             DrawStatRow_5A9580(5, "los", obj_854->master_08->line_of_sight_2c);
-            slot_11();
+            EndDraw_2C();
             M_5ABD60();
             return;
         } else if (t->type_04 >= 0x46) {
@@ -956,7 +956,7 @@ void C_tpnl_obj::Draw_5A7950()
             DrawStatRow_5A9580(row, "pier", (float)icon);
             row++;
             DrawStatRow_5A9580(row, "los", obj_854->master_08->line_of_sight_2c);
-            slot_11();
+            EndDraw_2C();
             M_5ABD60();
             return;
         }
@@ -1003,7 +1003,7 @@ void C_tpnl_obj::Draw_5A7950()
             k = pt->interface_kind_97;
             if (k == 7) {
                 AddRow_f8(row, 4, 2, p->Get_52C6A0(), pt->garrison_capacity_30, 0, 0, 0xa42c);
-                slot_11();
+                EndDraw_2C();
                 M_5ABD60();
                 return;
             }
@@ -1013,7 +1013,7 @@ void C_tpnl_obj::Draw_5A7950()
                 else
                     icon = 0;
                 AddRow_f8(row, 2, 0, icon, 0, 0, 0, 0xa42d);
-                slot_11();
+                EndDraw_2C();
                 M_5ABD60();
                 return;
             }
@@ -1050,12 +1050,12 @@ void C_tpnl_obj::Draw_5A7950()
                     }
                 }
                 if (icon == -1) {
-                    slot_11();
+                    EndDraw_2C();
                     M_5ABD60();
                     return;
                 }
                 AddRow_f8(row, icon, 0, (int)(p->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
-                slot_11();
+                EndDraw_2C();
                 M_5ABD60();
                 return;
             }
@@ -1096,7 +1096,7 @@ void C_tpnl_obj::Draw_5A7950()
                     AddRow_f8(row, icon, 0, (int)(p->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
             }
         }
-        slot_11();
+        EndDraw_2C();
         M_5ABD60();
         return;
     }
@@ -1122,7 +1122,7 @@ void C_tpnl_obj::Draw_5A7950()
                     row++;
                 }
             }
-            slot_11();
+            EndDraw_2C();
             M_5ABD60();
             return;
         }
@@ -1155,12 +1155,12 @@ void C_tpnl_obj::Draw_5A7950()
             break;
         }
         if (icon == -1) {
-            slot_11();
+            EndDraw_2C();
             M_5ABD60();
             return;
         }
         AddRow_f8(row, icon, 0, (int)(o->attribute_amount_held_44 + 0.5f), 0, 0, 0, str);
-        slot_11();
+        EndDraw_2C();
         M_5ABD60();
         return;
     }
@@ -1240,13 +1240,13 @@ void C_tpnl_obj::Draw_5A7950()
             if (obj_854->owner_0c != player_850 && (obj_854->master_08->id_10 == 0x2d || obj_854->master_08->id_10 == 0x54)) {
                 int cost = ((C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
                 AddRow_f8(row, 3, 0, cost, 0, 0, 0, 0xa438);
-                slot_11();
+                EndDraw_2C();
                 M_5ABD60();
                 return;
             }
         }
     }
-    slot_11();
+    EndDraw_2C();
     M_5ABD60();
 #endif
 }
@@ -1285,7 +1285,7 @@ void C_tpnl_obj::DrawScore_5A9040()
         need_redraw_38 = 0;
         return;
     }
-    slot_10(0);
+    BeginDraw_28(0);
     render_area_20->Fill_460180(clip_rect_24, 0);
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_score")) {
         char name[100];
@@ -1326,7 +1326,7 @@ void C_tpnl_obj::DrawScore_5A9040()
         SelectObject(render_area_20->DC_38, font);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_score");
     }
-    slot_11();
+    EndDraw_2C();
 #endif
 }
 

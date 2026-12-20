@@ -424,8 +424,8 @@ MATCH_FUNC(0x4CD220)
 void C_vt623C5C::Draw_4CD220()
 {
     if (render_area_20 && visible_70 && active_6c) {
-        slot_10(0);
+        BeginDraw_28(0);
         render_area_20->Fill_460180(clip_rect_24, 0);
-        slot_11();
+        EndDraw_2C();
     }
 }

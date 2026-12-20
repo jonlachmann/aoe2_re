@@ -201,7 +201,7 @@ void C_cluster_4B7720::Draw_4B7170()
         P4B7170->need_redraw_38 = 0;
         return;
     }
-    P4B7170->slot_10(0);
+    P4B7170->BeginDraw_28(0);
     if (field_370 && drawArea_334)
     {
         if (P4B7170->need_restore_f7)
@@ -291,7 +291,7 @@ void C_cluster_4B7720::Draw_4B7170()
             P4B7170->render_area_20->ReleaseDC_45FEA0("pnl_msg::draw");
         }
     }
-    P4B7170->slot_11();
+    P4B7170->EndDraw_2C();
 }
 
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is

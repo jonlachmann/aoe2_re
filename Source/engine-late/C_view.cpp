@@ -368,7 +368,7 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     char path[260];
     int i;
 
-    ((C_vt621F6C*)this)->Setup_4A0460(a1, a2, a3, a4, a5, a6, a7);
+    this->Setup_4A0460(a1, a2, a3, a4, a5, a6, a7);
     this->area_100 = 0;
     this->f104 = a8;
     this->start_x = 0;
@@ -396,9 +396,9 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
 MATCH_FUNC(0x5D2590)
 void C_view::Focus_5D2590(int on)
 {
-    ((C_vt621F6C*)this)->Focus_4A1E20(on);
+    this->Focus_4A1E20(on);
     if (g_66db7c)
-        g_66db7c->SetHotRectActive_48A850(this->f78);
+        g_66db7c->SetHotRectActive_48A850(this->have_focus_78);
 }
 
 // 0x5D25C0 — load DATA\TILEEDGE.DAT (+0x198: 17 tables of 47 {rows, f4}
@@ -1423,7 +1423,7 @@ void C_view::Flash_5D3AA0(int id, int ms, int kind, int clear)
 MATCH_FUNC(0x5D3B30)
 void C_view::SetPos_5D3B30(int x, int y, int w, int h)
 {
-    ((C_vt621F6C*)this)->SetPosSize_4A0630(x, y, w, h);
+    this->SetPosSize_4A0630(x, y, w, h);
     this->Sub_5D3F00();
     this->Sub_5D3CF0();
     this->last_x = -9999.0f;
@@ -1456,26 +1456,26 @@ void C_view::FreeBack_5D3CC0()
 MATCH_FUNC(0x5D3CF0)
 int C_view::Sub_5D3CF0()
 {
-    if (this->pnl_wid == 0 && this->pnl_hgt == 0)
+    if (this->width_14 == 0 && this->height_18 == 0)
         return 1;
     if (this->back == 0) {
         this->back = new TDrawArea("Terrain Buffer", 0);
         if (this->back)
-            this->back->Attach_45FB60((int)this->render_area->DrawSystem_0, this->pnl_wid,
-                                               this->pnl_hgt, 1, 0);
+            this->back->Attach_45FB60((int)this->render_area_20->DrawSystem_0, this->width_14,
+                                               this->height_18, 1, 0);
     }
-    if (this->back && this->pnl_hgt > 0) {
-        this->back->SetSize_45FED0(this->pnl_wid, this->pnl_hgt, 1);
+    if (this->back && this->height_18 > 0) {
+        this->back->SetSize_45FED0(this->width_14, this->height_18, 1);
         this->buf_x = 0;
         this->buf_y = 0;
         this->back->RotateRowPtrs_460570(0, 0);
         delete this->overlay_348;
         delete this->overlay_34c;
-        int h = this->pnl_hgt + 0x1c2;
-        this->overlay_348 = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
-        this->overlay_34c = new ViewOverlay(h * 2, h, 0x50, -200, this->pnl_hgt + 0xf9, 0x28);
-        this->overlay_348->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
-        this->overlay_34c->SetClip_5DC6A0(0, 0, this->pnl_wid - 1, this->pnl_hgt - 1);
+        int h = this->height_18 + 0x1c2;
+        this->overlay_348 = new ViewOverlay(h * 2, h, 0x50, -200, this->height_18 + 0xf9, 0x28);
+        this->overlay_34c = new ViewOverlay(h * 2, h, 0x50, -200, this->height_18 + 0xf9, 0x28);
+        this->overlay_348->SetClip_5DC6A0(0, 0, this->width_14 - 1, this->height_18 - 1);
+        this->overlay_34c->SetClip_5DC6A0(0, 0, this->width_14 - 1, this->height_18 - 1);
     }
     return this->back != 0;
 }
@@ -1497,18 +1497,18 @@ void C_view::Sub_5D3F00()
         this->centre_sy = 0;
         return;
     }
-    this->cols = this->pnl_wid / this->tile_w;
-    this->rows = this->pnl_hgt / this->tile_h;
+    this->cols = this->width_14 / this->tile_w;
+    this->rows = this->height_18 / this->tile_h;
     this->centre_sx = 0;
     this->centre_sy = 0;
-    this->org_x = this->pnl_wid / 2 - this->half_w + this->clip_left;
-    this->org_y = this->pnl_hgt / 2 - this->half_h + this->clip_top;
+    this->org_x = this->width_14 / 2 - this->half_w + this->rect_l_90;
+    this->org_y = this->height_18 / 2 - this->half_h + this->rect_t_94;
 }
 
 MATCH_FUNC(0x5D3FE0)
 void C_view::slot08_5D3FE0(int a)
 {
-    ((C_pnl_edit*)this)->Hook_4A08C0(a);
+    this->Hook_4A08C0(a);
     if (a == 2)
         scroll_cache_ok_146 = 0;
 }
@@ -1694,8 +1694,8 @@ void C_view::Sub_5D42B0(ViewRect* area, ViewRect* old, int dx, int dy)
     f2ec = 1;
     num_scrolls_2f4 = n;
     cur_scroll_2fc = -1;
-    scroll_ox_300 = clip_left;
-    scroll_oy_304 = clip_top;
+    scroll_ox_300 = rect_l_90;
+    scroll_oy_304 = rect_t_94;
 }
 
 // 0x5D45E0 — run the next queued scroll blit (0x5D42B0) on the render
@@ -1729,7 +1729,7 @@ void C_view::Sub_5D45E0(int force)
 {
     if (!f2ec)
         return;
-    if (!force && ((ViewSurface*)render_area->Surface_3C)->vt->GetBltStatus(((ViewSurface*)render_area->Surface_3C), 1))
+    if (!force && ((ViewSurface*)render_area_20->Surface_3C)->vt->GetBltStatus(((ViewSurface*)render_area_20->Surface_3C), 1))
         return;
     int i = ++cur_scroll_2fc;
     if (scrolls_2f0 && i >= 0 && i < num_scrolls_2f4) {
@@ -1742,7 +1742,7 @@ void C_view::Sub_5D45E0(int force)
         int x = s->dst.left + scroll_ox_300;
         int y = s->dst.top + scroll_oy_304;
         volatile long hr;
-        hr = ((ViewSurface*)render_area->Surface_3C)->vt->BltFast(((ViewSurface*)render_area->Surface_3C), x, y, ((ViewSurface*)render_area->Surface_3C),
+        hr = ((ViewSurface*)render_area_20->Surface_3C)->vt->BltFast(((ViewSurface*)render_area_20->Surface_3C), x, y, ((ViewSurface*)render_area_20->Surface_3C),
                                                 &rc, 0x10);
         if (cur_scroll_2fc + 1 < num_scrolls_2f4)
             return;
@@ -1779,8 +1779,8 @@ void C_view::Draw_5D46C0()
     g_77222c = 0;
     if (this->table_108 == 0) {
         this->BeginDraw_28(0);
-        this->render_area->Fill_460180((int*)&this->render_rect, this->bg_color);
-        this->EndDraw_2c();
+        this->render_area_20->Fill_460180(this->clip_rect_24, this->color_f3);
+        this->EndDraw_2C();
         return;
     }
 
@@ -1806,9 +1806,9 @@ void C_view::Draw_5D46C0()
         if (dx != 0 || dy != 0) {
             ViewRect src;
             dst.left = 0;
-            dst.right = this->pnl_wid - 1;
+            dst.right = this->width_14 - 1;
             dst.top = 0;
-            dst.bottom = this->pnl_hgt - 1;
+            dst.bottom = this->height_18 - 1;
             src.right = dst.right + dx;
             src.left = dst.left + dx;
             src.top = dst.top + dy;
@@ -1841,39 +1841,39 @@ void C_view::Draw_5D46C0()
                 if (dx >= 0) {
                     src.left = 0;
                     dst.left = dx;
-                    w = this->pnl_wid - dx;
+                    w = this->width_14 - dx;
                     dst.right = dst.left + w - 1;
                     src.right = src.left + w - 1;
                 } else {
                     dst.left = 0;
                     src.left = -dx;
-                    w = this->pnl_wid + dx;
+                    w = this->width_14 + dx;
                     dst.right = dst.left + w - 1;
                     src.right = src.left + w - 1;
                 }
                 if (dy >= 0) {
                     src.top = 0;
                     dst.top = dy;
-                    h = this->pnl_hgt - dy;
+                    h = this->height_18 - dy;
                     dst.bottom = dst.top + h - 1;
                     src.bottom = src.top + h - 1;
                 } else {
                     dst.top = 0;
                     src.top = -dy;
-                    h = this->pnl_hgt + dy;
+                    h = this->height_18 + dy;
                     dst.bottom = dst.top + h - 1;
                     src.bottom = src.top + h - 1;
                 }
 
-                if (((ViewDrawSys*)this->render_area->DrawSystem_0)->f3c != 1 && this->render_area->InVideoMem_E8 != 0) {
+                if (((ViewDrawSys*)this->render_area_20->DrawSystem_0)->f3c != 1 && this->render_area_20->InVideoMem_E8 != 0) {
                     this->Sub_5D42B0(&dst, &src, dx, dy);
                     if (g_66db7c != 0)
                         g_66db7c->Sub_48B5B0();
                     if (this->f2ec != 0)
                         this->Sub_5D45E0(0);
                 } else {
-                    this->render_area->Scroll_460D40((int*)&dst, (int*)&src, dx, dy,
-                                                     this->clip_left, this->clip_top);
+                    this->render_area_20->Scroll_460D40((int*)&dst, (int*)&src, dx, dy,
+                                                     this->rect_l_90, this->rect_t_94);
                     this->f2ec = 0;
                 }
                 this->overlay_348->Scroll_5DCA40(dx, dy);
@@ -1909,36 +1909,36 @@ void C_view::Draw_5D46C0()
                 this->back->RotateRowPtrs_460570(this->buf_x, this->buf_y);
 
                 if (src.left == 0) {
-                    if (src.right == this->pnl_wid - 1) {
+                    if (src.right == this->width_14 - 1) {
                         r1.left = -1;
                         if (src.top == 0) {
-                            if (src.bottom == this->pnl_hgt - 1) {
+                            if (src.bottom == this->height_18 - 1) {
                                 r2.left = -1;
                             } else {
                                 r2.left = 0;
                                 r2.top = src.bottom + 1;
-                                r2.right = this->pnl_wid - 1;
-                                r2.bottom = this->pnl_hgt - 1;
+                                r2.right = this->width_14 - 1;
+                                r2.bottom = this->height_18 - 1;
                             }
                         } else {
                             r2.left = 0;
                             r2.top = 0;
-                            r2.right = this->pnl_wid - 1;
+                            r2.right = this->width_14 - 1;
                             r2.bottom = src.top - 1;
                         }
                     } else {
                         r1.left = src.right + 1;
                         r1.top = 0;
-                        r1.right = this->pnl_wid - 1;
-                        r1.bottom = this->pnl_hgt - 1;
+                        r1.right = this->width_14 - 1;
+                        r1.bottom = this->height_18 - 1;
                         if (src.top == 0) {
-                            if (src.bottom == this->pnl_hgt - 1) {
+                            if (src.bottom == this->height_18 - 1) {
                                 r2.left = -1;
                             } else {
                                 r2.left = 0;
                                 r2.top = src.bottom + 1;
                                 r2.right = src.right;
-                                r2.bottom = this->pnl_hgt - 1;
+                                r2.bottom = this->height_18 - 1;
                             }
                         } else {
                             r2.left = 0;
@@ -1951,20 +1951,20 @@ void C_view::Draw_5D46C0()
                     r1.left = 0;
                     r1.top = 0;
                     r1.right = src.left - 1;
-                    r1.bottom = this->pnl_hgt - 1;
+                    r1.bottom = this->height_18 - 1;
                     if (src.top == 0) {
-                        if (src.bottom == this->pnl_hgt - 1) {
+                        if (src.bottom == this->height_18 - 1) {
                             r2.left = -1;
                         } else {
                             r2.left = src.left;
                             r2.top = src.bottom + 1;
-                            r2.right = this->pnl_wid - 1;
-                            r2.bottom = this->pnl_hgt - 1;
+                            r2.right = this->width_14 - 1;
+                            r2.bottom = this->height_18 - 1;
                         }
                     } else {
                         r2.left = src.left;
                         r2.top = 0;
-                        r2.right = this->pnl_wid - 1;
+                        r2.right = this->width_14 - 1;
                         r2.bottom = src.top - 1;
                     }
                 }
@@ -2007,7 +2007,7 @@ void C_view::Draw_5D46C0()
     }
     this->DrawView_5D5050(10, this->back);
     this->scroll_cache_ok_146 = 1;
-    this->EndDraw_2c();
+    this->EndDraw_2C();
     g_772228++;
 }
 
@@ -2054,8 +2054,8 @@ void C_view::Sub_5D4DC0()
     this->last_y = w->view_y;
     fx *= 0.5f;
     fy *= 0.5f;
-    this->org_x = this->pnl_wid / 2 + this->clip_left - this->half_w;
-    this->org_y = this->pnl_hgt / 2 + this->clip_top - this->half_h;
+    this->org_x = this->width_14 / 2 + this->rect_l_90 - this->half_w;
+    this->org_y = this->height_18 / 2 + this->rect_t_94 - this->half_h;
     float a1 = this->tile_w * fy;
     float a2 = this->tile_w * fx;
     short ox = -(short)(a1 + a2);
@@ -2094,18 +2094,18 @@ void C_view::DrawView_5D5050(unsigned char fn, TDrawArea* area)
     if (area)
         this->area_100 = area;
     else
-        this->area_100 = this->render_area;
+        this->area_100 = this->render_area_20;
     if (this->area_100 == this->back) {
-        r.left = this->clip_left;
-        r.top = this->clip_top;
-        r.right = this->clip_right;
-        r.bottom = this->clip_bottom;
+        r.left = this->rect_l_90;
+        r.top = this->rect_t_94;
+        r.right = this->rect_r_98;
+        r.bottom = this->rect_b_9c;
         this->start_x -= r.left;
         this->start_y -= r.top;
-        this->clip_left -= r.left;
-        this->clip_top -= r.top;
-        this->clip_bottom -= r.top;
-        this->clip_right -= r.left;
+        this->rect_l_90 -= r.left;
+        this->rect_t_94 -= r.top;
+        this->rect_b_9c -= r.top;
+        this->rect_r_98 -= r.left;
         this->scroll_x += r.left;
         this->scroll_y += r.top;
         g_77221c = this->scroll_x;
@@ -2119,10 +2119,10 @@ void C_view::DrawView_5D5050(unsigned char fn, TDrawArea* area)
         this->area_100->Unlock_45FE10("view::draw_view");
     }
     if (this->area_100 == this->back) {
-        this->clip_left += r.left;
-        this->clip_top += r.top;
-        this->clip_right += r.left;
-        this->clip_bottom += r.top;
+        this->rect_l_90 += r.left;
+        this->rect_t_94 += r.top;
+        this->rect_r_98 += r.left;
+        this->rect_b_9c += r.top;
         this->start_x += r.left;
         this->start_y += r.top;
         this->scroll_x -= r.left;
@@ -2169,10 +2169,10 @@ void C_view::Preview_5D5210()
         return;
     TMousePt41F780 pt;
     g_6645c4->M_41F7F0(&pt);
-    if (pt.x < clip_left || pt.x > clip_right || pt.y < clip_top || pt.y > clip_bottom)
+    if (pt.x < rect_l_90 || pt.x > rect_r_98 || pt.y < rect_t_94 || pt.y > rect_b_9c)
         return;
     ViewPick pk;
-    if (Pick_5D5BD0(0x28, 0, pt.x - clip_left, pt.y - clip_top, &pk, 0) != 0x33)
+    if (Pick_5D5BD0(0x28, 0, pt.x - rect_l_90, pt.y - rect_t_94, &pk, 0) != 0x33)
         return;
     short x, y, x0, y0, x1, y1, fg, fh;
     int k;
@@ -2364,7 +2364,7 @@ place:
         if (res)
             col = g_65E3C7;
         if (g_6645c4->field_1DC == 8 && g_6645c4->field_1E0 == 1 && preview_178) {
-            ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy, preview_178->owner_0c->f158, preview_178->f35,
+            ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy, preview_178->owner_0c->f158, preview_178->f35,
                                             0, fl, col);
         } else {
             int a6 = 0;
@@ -2375,7 +2375,7 @@ place:
                 else
                     a5 = g_6645c4->field_426;
             }
-            ((C_vt621110_VT*)m)->Outline_38(render_area, sx, sy,
+            ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy,
                                             ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->f158, a5, a6,
                                             fl, col);
         }
@@ -2395,7 +2395,7 @@ void C_view::Sub_5D5AB0()
     ViewPick pk;
     SetRect_5D40F0(-1, -1, -1, -1);
     g_6645c4->M_41F7F0(&pt);
-    if (pt.x >= clip_left && pt.x <= clip_right && pt.y >= clip_top && pt.y <= clip_bottom &&
+    if (pt.x >= rect_l_90 && pt.x <= rect_r_98 && pt.y >= rect_t_94 && pt.y <= rect_b_9c &&
         Pick_5D5BD0(0x28, 0, pt.x, pt.y, &pk, 0) == 0x33) {
         short size;
         if (g_6645c4->field_1DC == 0x13) {
@@ -2729,9 +2729,9 @@ int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt
                 break;
             }
             int clipped;
-            if (sx > this->clip_right || tsy > this->clip_bottom ||
-                sx + this->map->tile_sizes[terr].w <= this->clip_left ||
-                tsy + this->map->tile_sizes[terr].h <= this->clip_top ||
+            if (sx > this->rect_r_98 || tsy > this->rect_b_9c ||
+                sx + this->map->tile_sizes[terr].w <= this->rect_l_90 ||
+                tsy + this->map->tile_sizes[terr].h <= this->rect_t_94 ||
                 (this->mode == 0xe && (tx < min_x || tx > max_x || ty < min_y || ty > max_y)))
                 clipped = 1;
             else
@@ -2880,11 +2880,11 @@ MATCH_FUNC(0x5D8280)
 void C_view::Post_5D8280()
 {
 #ifndef MATCHED_NATIVE
-    if (this->row_bits_33c == ((int)this->render_area->Bits)
-        && this->num_rows_344 == this->clip_bottom - this->clip_top + 1)
+    if (this->row_bits_33c == ((int)this->render_area_20->Bits)
+        && this->num_rows_344 == this->rect_b_9c - this->rect_t_94 + 1)
         return;
-    int n = this->clip_bottom - this->clip_top + 1;
-    if (n <= 0 || !((int)this->render_area->Bits))
+    int n = this->rect_b_9c - this->rect_t_94 + 1;
+    if (n <= 0 || !((int)this->render_area_20->Bits))
         return;
     if (n != this->num_rows_344 || !this->rows_340) {
         if (this->rows_340)
@@ -2893,7 +2893,7 @@ void C_view::Post_5D8280()
         this->num_rows_344 = n;
     }
     for (int i = 0; i < n; i++)
-        this->rows_340[i] = ((unsigned char**)this->render_area->RowPtrs_BC)[this->clip_top + i] + this->clip_left;
+        this->rows_340[i] = ((unsigned char**)this->render_area_20->RowPtrs_BC)[this->rect_t_94 + i] + this->rect_l_90;
 #endif
 }
 
@@ -3343,8 +3343,8 @@ MATCH_FUNC(0x5D95E0)
 int C_view::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
 {
     GetCursorPos(pt);
-    if (((ViewDrawSys*)render_area->DrawSystem_0)->windowed_3d == 1) {
-        ScreenToClient(render_area->Wnd_4, pt);
+    if (((ViewDrawSys*)render_area_20->DrawSystem_0)->windowed_3d == 1) {
+        ScreenToClient(render_area_20->Wnd_4, pt);
         if (pt->x > 0x7fff)
             pt->x -= 0x10000;
         if (pt->y > 0x7fff)
@@ -3352,7 +3352,7 @@ int C_view::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
     }
     pt->x += dx;
     pt->y += dy;
-    if (pt->x >= clip_left && pt->x <= clip_right && pt->y >= clip_top && pt->y <= clip_bottom)
+    if (pt->x >= rect_l_90 && pt->x <= rect_r_98 && pt->y >= rect_t_94 && pt->y <= rect_b_9c)
         return 1;
     return 0;
 }
@@ -3373,10 +3373,10 @@ int C_view::Tile_5D9680(int x, int y, int* out_c, int* out_r)
     int x0 = 0;
     *out_c = -1;
     *out_r = -1;
-    int px = scroll_x - clip_left + x;
+    int px = scroll_x - rect_l_90 + x;
     int y0 = 0;
     int idx = 0;
-    int py = scroll_y - half_h - clip_top + y;
+    int py = scroll_y - half_h - rect_t_94 + y;
     int x1, y1, off;
     if (px < 0 || px >= tile_w * w)
         return 0;
@@ -3544,7 +3544,7 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
     int k;
     if (slop < 0 || hi < lo)
         return 0;
-    if (x < clip_left || x > clip_right || y < clip_top || y > clip_bottom)
+    if (x < rect_l_90 || x > rect_r_98 || y < rect_t_94 || y > rect_b_9c)
         return 0;
     if (lo > 40 || hi < 0)
         return 0;
@@ -3552,7 +3552,7 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
         lo = 0;
     if (hi > 40)
         hi = 40;
-    y -= clip_top;
+    y -= rect_t_94;
     spare[1] = 0;
     tail[1] = 0;
     spare[2] = 0;
@@ -3569,7 +3569,7 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
     hit_used[3] = 0;
     head[4] = 0;
     hit_used[4] = 0;
-    x -= clip_left;
+    x -= rect_l_90;
     for (int i = hi; i >= lo; i--)
     {
         for (ViewHitObj* o = overlay_348->layers[i]; o; o = o->next)
@@ -3736,7 +3736,7 @@ int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int p
 {
 #ifndef MATCHED_NATIVE
     int count = 0;
-    if (x1 < clip_left || x0 > clip_right || y1 < clip_top || y0 > clip_bottom)
+    if (x1 < rect_l_90 || x0 > rect_r_98 || y1 < rect_t_94 || y0 > rect_b_9c)
         return 0;
     if (lo > 40 || hi < 0)
         return 0;
@@ -3744,10 +3744,10 @@ int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int p
         lo = 0;
     if (hi > 40)
         hi = 40;
-    x0 -= clip_left;
-    x1 -= clip_left;
-    y0 -= clip_top;
-    y1 -= clip_top;
+    x0 -= rect_l_90;
+    x1 -= rect_l_90;
+    y0 -= rect_t_94;
+    y1 -= rect_t_94;
     for (int i = hi; i >= lo; i--) {
         for (ViewHitObj* o = overlay_348->layers[i]; o; o = o->next) {
             if (o->hidden)
@@ -3801,7 +3801,7 @@ int C_view::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out)
     *out = 0;
     if (hi < lo)
         return 0;
-    if (x < clip_left || x > clip_right || y < clip_top || y > clip_bottom)
+    if (x < rect_l_90 || x > rect_r_98 || y < rect_t_94 || y > rect_b_9c)
         return 0;
     if (lo > 40 || hi < 0)
         return 0;
@@ -3995,9 +3995,9 @@ int C_view::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
     int result = 0;
     drag_16c = action;
     drag_x_170 = x;
-    mouse_x_c8 = x;
+    down_x_c8 = x;
     drag_y_174 = y;
-    mouse_y_cc = y;
+    down_y_cc = y;
     CaptureMouse_4A1C70();
     unsigned char m = drag_16c;
     if (m == 1 || m == 2 || m == 6 || m == 7 || m == 8)
@@ -4096,7 +4096,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         this->SetRedraw_20(1);
         return 0;
     case 6:
-        if (this->Contains_cc(x, y) &&
+        if (this->Contains_CC(x, y) &&
             Pick_5D5BD0(0x28, 0, x, y, &pick, 0) == 0x33)
             world->SetPos_4ACA30(pick.x + 0.5f, pick.y + 0.5f, 0);
         drag_x_170 = x;
@@ -4115,13 +4115,13 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             ((ViewWorldScroll*)world)->s172 += s;
             ((ViewWorldScroll*)world)->s170 += s;
         }
-        if (!(abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8)) {
-            pt.y = mouse_y_cc;
-            pt.x = mouse_x_c8;
-            ClientToScreen(render_area->Wnd_4, &pt);
+        if (!(abs(y - down_y_cc) <= 8 && abs(x - down_x_c8) <= 8)) {
+            pt.y = down_y_cc;
+            pt.x = down_x_c8;
+            ClientToScreen(render_area_20->Wnd_4, &pt);
             SetCursorPos(pt.x, pt.y);
-            drag_x_170 = mouse_x_c8;
-            drag_y_174 = mouse_y_cc;
+            drag_x_170 = down_x_c8;
+            drag_y_174 = down_y_cc;
             this->SetRedraw_20(1);
             return 1;
         } else {
@@ -4141,26 +4141,26 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
             float s = (float)(int)(d * 0.5f);
             world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
         }
-        if (abs(y - mouse_y_cc) <= 8 && abs(x - mouse_x_c8) <= 8) {
+        if (abs(y - down_y_cc) <= 8 && abs(x - down_x_c8) <= 8) {
             drag_x_170 = x;
             drag_y_174 = y;
         } else {
-            pt.y = mouse_y_cc;
-            pt.x = mouse_x_c8;
-            ClientToScreen(render_area->Wnd_4, &pt);
+            pt.y = down_y_cc;
+            pt.x = down_x_c8;
+            ClientToScreen(render_area_20->Wnd_4, &pt);
             SetCursorPos(pt.x, pt.y);
-            drag_x_170 = mouse_x_c8;
-            drag_y_174 = mouse_y_cc;
+            drag_x_170 = down_x_c8;
+            drag_y_174 = down_y_cc;
         }
         break;
     default: {
         unsigned char m = drag_16c;
         int edge;
         if (m == 3 || m == 4 || m == 9) {
-            if ((x < render_rect.left + tile_w && x < drag_x_170) ||
-                (x > render_rect.right - tile_w && x > drag_x_170) ||
-                y < render_rect.top + tile_h && y < drag_y_174 ||
-                (y > render_rect.bottom - tile_h && y > drag_y_174))
+            if ((x < clip_rect_24[0] + tile_w && x < drag_x_170) ||
+                (x > clip_rect_24[2] - tile_w && x > drag_x_170) ||
+                y < clip_rect_24[1] + tile_h && y < drag_y_174 ||
+                (y > clip_rect_24[3] - tile_h && y > drag_y_174))
                 edge = 1;
             else
                 edge = 0;
@@ -4181,17 +4181,17 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         drag_x_170 = x;
         drag_y_174 = y;
         if (edge) {
-            if (abs(y - mouse_y_cc) > 8 || abs(x - mouse_x_c8) > 8) {
-                pt.y = mouse_y_cc;
-                pt.x = mouse_x_c8;
-                ClientToScreen(render_area->Wnd_4, &pt);
+            if (abs(y - down_y_cc) > 8 || abs(x - down_x_c8) > 8) {
+                pt.y = down_y_cc;
+                pt.x = down_x_c8;
+                ClientToScreen(render_area_20->Wnd_4, &pt);
                 SetCursorPos(pt.x, pt.y);
-                drag_y_174 = mouse_y_cc;
-                drag_x_170 = mouse_x_c8;
+                drag_y_174 = down_y_cc;
+                drag_x_170 = down_x_c8;
             }
         } else {
-            mouse_x_c8 = x;
-            mouse_y_cc = y;
+            down_x_c8 = x;
+            down_y_cc = y;
         }
         m = drag_16c;
         if (m == 3) {
@@ -4242,18 +4242,18 @@ void C_view::MouseUp_5DAE90()
     switch (drag_16c) {
     case 2: {
         int x0, x1, y0, y1;
-        if (mouse_x_c8 > drag_x_170) {
+        if (down_x_c8 > drag_x_170) {
             x0 = drag_x_170;
-            x1 = mouse_x_c8;
+            x1 = down_x_c8;
         } else {
-            x0 = mouse_x_c8;
+            x0 = down_x_c8;
             x1 = drag_x_170;
         }
-        if (mouse_y_cc > drag_y_174) {
+        if (down_y_cc > drag_y_174) {
             y0 = drag_y_174;
-            y1 = mouse_y_cc;
+            y1 = down_y_cc;
         } else {
-            y0 = mouse_y_cc;
+            y0 = down_y_cc;
             y1 = drag_y_174;
         }
         Select_5D5C70(4, x0, y0, x1, y1);
@@ -4265,14 +4265,14 @@ void C_view::MouseUp_5DAE90()
     case 7:
     case 8: {
         ViewPOINT pt;
-        pt.x = mouse_x_c8;
-        pt.y = mouse_y_cc;
-        ClientToScreen(render_area->Wnd_4, &pt);
+        pt.x = down_x_c8;
+        pt.y = down_y_cc;
+        ClientToScreen(render_area_20->Wnd_4, &pt);
         SetCursorPos(pt.x, pt.y);
         break;
     }
     case 9:
-        this->Click_108(mouse_x_c8, mouse_y_cc, mouse_x_c8, mouse_y_cc, 0);
+        this->Click_108(down_x_c8, down_y_cc, down_x_c8, down_y_cc, 0);
         this->SetRedraw_20(1);
         break;
     }
@@ -4329,7 +4329,7 @@ int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
 MATCH_FUNC(0x5DB170)
 int C_view::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8)
 {
-    if (!this->Contains_cc(x, y))
+    if (!this->Contains_CC(x, y))
         return 0;
     if (this->f360) {
         *a3 = this->highlight_id_354;
@@ -5081,8 +5081,8 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
                     int s = this->Score_f8(obj, list[i].level);
                     scores[i] = s;
                     if (s > best_score) {
-                        bx = list[i].s8 + this->clip_left;
-                        by = list[i].sa + this->clip_top;
+                        bx = list[i].s8 + this->rect_l_90;
+                        by = list[i].sa + this->rect_t_94;
                         best = obj;
                         best_score = s;
                     }
@@ -5111,21 +5111,21 @@ char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, 
                         found = 1;
                     } else if (found) {
                         best = obj;
-                        bx = list[i].s8 + this->clip_left;
-                        by = list[i].sa + this->clip_top;
+                        bx = list[i].s8 + this->rect_l_90;
+                        by = list[i].sa + this->rect_t_94;
                         break;
                     } else if (best == 0) {
                         best = obj;
-                        bx = list[i].s8 + this->clip_left;
-                        by = list[i].sa + this->clip_top;
+                        bx = list[i].s8 + this->rect_l_90;
+                        by = list[i].sa + this->rect_t_94;
                     }
                 }
             }
         }
         if (found && best == 0) {
             best = sel;
-            bx = list[i].s8 + this->clip_left;
-            by = list[i].sa + this->clip_top;
+            bx = list[i].s8 + this->rect_l_90;
+            by = list[i].sa + this->rect_t_94;
         }
         if (best != 0) {
             out->obj = best;

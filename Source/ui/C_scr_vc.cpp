@@ -199,7 +199,7 @@ void C_scr_vc::Draw_51E5D0()
     Draw_4B9B90();
     if (picture_804)
     {
-        slot_10(0);
+        BeginDraw_28(0);
         if (need_redraw_38 == 2)
             render_area_20->Fill_460180(clip_rect_24, fill_color_468);
         if (render_area_20->Lock_45FD90("scr_vc::draw", 1))
@@ -210,7 +210,7 @@ void C_scr_vc::Draw_51E5D0()
             render_area_20->SetClipRect_460660(clip_rect_24);
             render_area_20->Unlock_45FE10("scr_vc::draw");
         }
-        slot_11();
+        EndDraw_2C();
     }
 }
 

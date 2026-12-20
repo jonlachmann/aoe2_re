@@ -115,7 +115,7 @@ void C_scr_cred::Draw_4D6B20()
     if (render_area_20 && visible_70 && active_6c)
     {
         parent_40->DrawBackground_34(clip_rect_24);
-        slot_10(0);
+        BeginDraw_28(0);
         dc = (void*)render_area_20->GetDC_45FE50("scr_cred::draw");
         if (dc)
         {
@@ -128,7 +128,7 @@ void C_scr_cred::Draw_4D6B20()
             SelectClipRgn(dc, 0);
             render_area_20->ReleaseDC_45FEA0("scr_cred::draw");
         }
-        slot_11();
+        EndDraw_2C();
     }
 }
 

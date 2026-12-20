@@ -210,6 +210,7 @@ struct ViewDrawSys {
 #include "gfx/TDrawArea.hpp"   // folded: TField20Obj, ViewDrawArea, C_cluster_461130, C_cluster_460660
 
 #include "sim/C_cluster_522EB0.hpp"   // folded: ViewList
+#include "ui/C_vt621F6C.hpp"
 
 struct ViewHitObj;
 struct ViewOverlay {              // the 0x7407B0 draw list
@@ -275,74 +276,6 @@ struct ViewMousePtr {
     void SetHotRect_48A890(int x0, int y0, int x1, int y1);
 };
 
-// Virtual slots of the view (vtable 0x62CC3C) reached through a cast.
-struct ViewVt {
-    virtual void Destroy_00(); virtual void slot_04(); virtual void SetRect_08(); virtual void SetPos_0c();
-    virtual void slot_10(); virtual void SetActive_14(); virtual void slot_18(); virtual void slot_1c();
-    virtual void SetRedraw_20(int a); virtual void slot_24();
-    virtual void BeginDraw_28(int a);
-    virtual void EndDraw_2c();
-    virtual void Draw_30();
-    virtual void DrawBackground_34();
-    virtual void DrawOffset_38();
-    virtual void DrawBackground2_3c();
-    virtual void slot_40();
-    virtual void slot_44();
-    virtual void Input_48();
-    virtual void slot_4c();
-    virtual void Resize_50();
-    virtual void slot_54();
-    virtual void Key_58();
-    virtual void Char_5c();
-    virtual void Command_60();
-    virtual void User_64();
-    virtual void Timer_68();
-    virtual void slot_6c();
-    virtual void MouseDown_70();
-    virtual void MouseMove_74();
-    virtual void MouseUp_78();
-    virtual void DoubleClick_7c();
-    virtual void Wheel_80();
-    virtual void slot_84();
-    virtual void slot_88();
-    virtual void slot_8c();
-    virtual void slot_90();
-    virtual void slot_94();
-    virtual void slot_98();
-    virtual void slot_9c();
-    virtual void slot_a0();
-    virtual void LeftDoubleClick_a4();
-    virtual void slot_a8();
-    virtual void slot_ac();
-    virtual void slot_b0();
-    virtual void slot_b4();
-    virtual void RightDoubleClick_b8();
-    virtual void OwnKey_bc();
-    virtual void OwnChar_c0();
-    virtual void Notify_c4();
-    virtual void slot_c8();
-    virtual int Contains_cc(int x, int y);
-    virtual void Focus_d0();
-    virtual void TabLinks_d4();
-    virtual void LinkTabRing_d8();
-    virtual void HelpText_dc();
-    virtual void slot_e0();
-    virtual void ChildrenOk_e4();
-    virtual void slot_e8();
-    virtual void slot_ec();
-    virtual void slot_f0();
-    virtual int IsLocal_f4(ViewObject* obj);
-    virtual int Score_f8(ViewObject* obj, int a);
-    virtual void slot_fc();
-    virtual void slot_100();
-    virtual void slot_104();
-    virtual int Click_108(int x0, int y0, int x1, int y1, int a5);  // +0x108 (0x5DAE90)
-    virtual void slot_10c();
-    virtual void slot_110();
-    virtual int Collect_114(int x, int y, int a3, int a4, int a5, int a6, int a7);
-    virtual int Collect_118(int x0, int y0, int x1, int y1, int a5, int a6, int a7, int a8,
-                            int a9);
-};
 
 struct ViewObjVt {
     virtual void slot_00();
@@ -413,39 +346,20 @@ struct ViewObjVt {
 
 
 class C_cluster_47DA00;
-class C_view : public ViewVt {     // the 0x62CC3C slots (ViewVt above)
+class C_view : public C_vt621F6C {     // vtable 0x62CC3C: the panel base (0x621F6C) plus the view slots below
 public:
-    char pad_4[0x8];
-    int f_c;  // +0xC
-    char pad_10[0x4];
-    int pnl_wid;                  // +0x14
-    int pnl_hgt;                  // +0x18
-    char pad_1c[4];
-    TDrawArea* render_area;    // +0x20
-    ViewRect render_rect;         // +0x24
-    char pad_34_2[0xC];
-    C_cluster_47DA00 *f_40;  // +0x40
-    void *f_44;  // +0x44
-    void *f_48;  // +0x48
-    void *f_4c;  // +0x4C
-    void *f_50;  // +0x50
-    void *f_54;  // +0x54
-    void *f_58;  // +0x58
-    char pad_5C[0x14];
-    int visible_70;                      // +0x70 visible
-    char pad_74[4];
-    int f78;                      // +0x78
-    char pad_7c[0x90 - 0x7c];
-    int clip_left;                // +0x90
-    int clip_top;                 // +0x94
-    int clip_right;               // +0x98
-    int clip_bottom;              // +0x9C
-    char pad_a0[0xc8 - 0xa0];
-    int mouse_x_c8;               // +0xC8 last mouse position
-    int mouse_y_cc;               // +0xCC
-    char pad_d0[0xf3 - 0xd0];
-    unsigned char bg_color;       // +0xF3
-    char pad_f4[4];
+    // the view's own slots after the panel base's 61
+    virtual int IsLocal_f4(ViewObject* obj);
+    virtual int Score_f8(ViewObject* obj, int a);
+    virtual void slot_fc();
+    virtual void slot_100();
+    virtual void slot_104();
+    virtual int Click_108(int x0, int y0, int x1, int y1, int a5);  // +0x108 (0x5DAE90)
+    virtual void slot_10c();
+    virtual void slot_110();
+    virtual int Collect_114(int x, int y, int a3, int a4, int a5, int a6, int a7);
+    virtual int Collect_118(int x0, int y0, int x1, int y1, int a5, int a6, int a7, int a8,
+                            int a9);
     int scroll_x;                 // +0xF8
     int scroll_y;                 // +0xFC
     TDrawArea* area_100;       // +0x100 area of the running view function (0x5D5050)

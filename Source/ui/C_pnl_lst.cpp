@@ -1140,7 +1140,7 @@ void C_pnl_lst::Draw_4B6330()
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return;
     ((C_pnl_txt*)this)->DrawBackground_4BC360();
-    slot_10(i);
+    BeginDraw_28(i);
     int dc = render_area_20->GetDC_45FE50(0x653724);
     if (dc != 0)
     {
@@ -1193,7 +1193,7 @@ void C_pnl_lst::Draw_4B6330()
 done:
     ((C_pnl_txt*)this)->DrawBorder_4BC560();
     DrawHighlightBar_4B6560();
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x4B6560 — pnl_lst::draw_highlight: when enabled (+0x1BC) and the current

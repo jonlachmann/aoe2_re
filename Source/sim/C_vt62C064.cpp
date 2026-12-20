@@ -651,14 +651,14 @@ void C_vt62C064::Draw_5AE710()
     b->need_redraw_38 = 0;
     if (!b->render_area_20 || !b->visible_70 || !b->active_6c)
         return;
-    b->slot_10(0);
+    b->BeginDraw_28(0);
     DrawBackground_5AEAA0();
     DrawBorder_5AE520();
     DrawAxis_5AE770();
     DrawTimeline_5AFE40();
     DrawSpecialEvent_5B0220();
     M_5AEC30();
-    b->slot_11();
+    b->EndDraw_2C();
 }
 
 // 0x5AE770 — draw the graph axes: five filled bars (colours +0x140/+0x141)

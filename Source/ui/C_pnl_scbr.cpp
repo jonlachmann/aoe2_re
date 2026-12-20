@@ -398,7 +398,7 @@ void C_pnl_scbr::Draw_4B9470()
     need_redraw_38 = 0;
     if (render_area_20 && visible_70 && active_6c)
     {
-        slot_10(0);
+        BeginDraw_28(0);
         if (render_area_20->Lock_45FD90(0x6537d0, 1))
         {
             DrawFrame_4B99C0();
@@ -417,7 +417,7 @@ void C_pnl_scbr::Draw_4B9470()
             BevelRect_4B9780(1, 0, R188);
             render_area_20->Unlock_45FE10(0x6537d0);
         }
-        slot_11();
+        EndDraw_2C();
     }
 }
 
@@ -488,7 +488,7 @@ void C_pnl_scbr::DrawAll_4B9600()
 {
     if (parent_40)
         parent_40->DrawBackground_3C(clip_rect_24);
-    slot_10(0);
+    BeginDraw_28(0);
     if (render_area_20->Lock_45FD90(0x6537d0, 1))
     {
         DrawFrame_4B99C0();
@@ -507,7 +507,7 @@ void C_pnl_scbr::DrawAll_4B9600()
         BevelRect_4B9780(1, 0, R188);
         render_area_20->Unlock_45FE10(0x6537d0);
     }
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x4B9780 — bevel a rect: 0x4B97B0 with its four corners.

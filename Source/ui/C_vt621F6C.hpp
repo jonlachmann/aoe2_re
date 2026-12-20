@@ -50,8 +50,8 @@ public:
     virtual void slot_07(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
     virtual void slot_09();
-    virtual void slot_10(int a1);                                    // +0x28 pre-draw
-    virtual void slot_11();                                          // +0x2C post-draw
+    virtual void BeginDraw_28(int a1);                                    // +0x28 pre-draw
+    virtual void EndDraw_2C();                                          // +0x2C post-draw
     virtual void Draw_30();                                          // +0x30 draw
     virtual void DrawBackground_34(int* rect);                       // +0x34
     virtual void DrawOffset_38(int dx, int dy, int* rect);                 // +0x38 draw offset into rect (0x4A0B10)

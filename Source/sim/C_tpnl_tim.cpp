@@ -267,7 +267,7 @@ void C_tpnl_tim::Draw_5AC770()
     if (!render_area_20 || !visible_70 || !active_6c)
         return;
     field_e4++;
-    slot_10(0);
+    BeginDraw_28(0);
     if (icon_state_10c == 1)
         draw_value_12c = cur_value_124;
     else
@@ -362,7 +362,7 @@ void C_tpnl_tim::Draw_5AC770()
         render_area_20->ReleaseDC_45FEA0("tpnl_tim::draw");
     }
 done:
-    slot_11();
+    EndDraw_2C();
 }
 #endif
 

@@ -937,7 +937,7 @@ void C_vt6203EC::DrawRows_45CD80()
     if (entry_898 == 0)
         return;
     C_vt62D238* world = g_6645c4->world_41C;
-    slot_10(0);
+    BeginDraw_28(0);
     int y = 0;
     int* p = voter_8bc;
     for (; y < 0xf0; y += 0x1e, p++) {
@@ -951,7 +951,7 @@ void C_vt6203EC::DrawRows_45CD80()
         sub_619860(pal->field_c);
         entry_898->Draw_51EFF0(render_area_20, x_0c + 0x32, y_10 + y + 0x43, 0, 0);
     }
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x45CE10 — while the in-game chat overlay is absent, append player a1's

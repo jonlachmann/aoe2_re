@@ -906,7 +906,7 @@ void C_pnl_edit::Draw_4B4030()
     need_redraw_38 = 0;
     if (!visible_70)
         return;
-    slot_10(0);
+    BeginDraw_28(0);
     if (field_10C && active_6c && have_focus_78)
     {
         unsigned char c = (unsigned char)GetNearestPaletteIndex(
@@ -1003,6 +1003,6 @@ void C_pnl_edit::Draw_4B4030()
             }
         }
     }
-    slot_11();
+    EndDraw_2C();
 }
 #endif  // MATCHED_NATIVE

@@ -608,7 +608,7 @@ void C_vt61FD48::Draw_44EBB0()
     if (!shape_8c8)
         return;
     C_vt62D238* w = g_6645c4->world_41C;
-    slot_10(0);
+    BeginDraw_28(0);
     if (no_icons_89c)
         return;
     for (int i = 0, y = 0; y < 0xf0; i++, y += 0x1e) {
@@ -620,7 +620,7 @@ void C_vt61FD48::Draw_44EBB0()
             }
         }
     }
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x44EC60 — chat line from a player: outside 0x4217B0 mode, drop the

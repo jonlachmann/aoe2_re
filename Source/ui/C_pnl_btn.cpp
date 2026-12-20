@@ -532,7 +532,7 @@ void C_pnl_btn::draw_4AFAC0()
         else if (parent_40->just_drawn_84 == 0)
             parent_40->DrawBackground_34(clip_rect_24);
     }
-    slot_10(0);
+    BeginDraw_28(0);
 
     if (drawMode_14c == 2 || drawMode_14c == 7 || drawMode_14c == 4 || drawMode_14c == 6 ||
         drawMode_14c == 9 || drawMode_14c == 8 || drawMode_14c == 10)
@@ -731,7 +731,7 @@ void C_pnl_btn::draw_4AFAC0()
             render_area_20->Unlock_45FE10(0x6536d8);
         }
     }
-    slot_11();
+    EndDraw_2C();
 }
 #pragma function(strlen)
 

@@ -1625,7 +1625,7 @@ void C_vt622060::DrawBackground_4A2F90(int alt)
     int x;
     int y;
 
-    slot_10(0);
+    BeginDraw_28(0);
     if (alt && bg_shape_480)
     {
         if (need_redraw_38 == 2 && draw_fill_320)
@@ -1716,7 +1716,7 @@ void C_vt622060::DrawBackground_4A2F90(int alt)
                                 bevel_colors_328[4], bevel_colors_328[5]);
         render_area_20->Unlock_45FE10("panel_ez::draw_background2");
     }
-    slot_11();
+    EndDraw_2C();
 }
 
 MATCH_FUNC(0x4A3410)
@@ -3867,7 +3867,7 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
     Draw_4B9B90();
     if (render_area_20 && visible_70 && active_6c && waitingForKey_7e8 == 1 && caretOn_840)
     {
-        slot_10(0);
+        BeginDraw_28(0);
         int dc = render_area_20->GetDC_45FE50(0x6553b0);
         if (dc)
         {
@@ -3886,7 +3886,7 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
                 render_area_20->Unlock_45FE10(0x6553b0);
             }
         }
-        slot_11();
+        EndDraw_2C();
     }
 }
 

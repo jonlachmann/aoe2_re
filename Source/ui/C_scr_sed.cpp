@@ -4198,7 +4198,7 @@ void C_scr_sed::Draw_50D4C0()
     if (draw_fill_320 && field_908 && rect_l_90 == clip_rect_24[0] && rect_t_94 == clip_rect_24[1]
         && rect_r_98 == clip_rect_24[2] && rect_b_9c == clip_rect_24[3])
     {
-        slot_10(0);
+        BeginDraw_28(0);
         if (render_area_20->Lock_45FD90("scr_sed::draw", 1))
         {
             TPanelRect r = *(TPanelRect*)&field_908->rect_l_90;
@@ -4210,7 +4210,7 @@ void C_scr_sed::Draw_50D4C0()
                                     bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
             render_area_20->Unlock_45FE10("scr_sed::draw");
         }
-        slot_11();
+        EndDraw_2C();
     }
 }
 

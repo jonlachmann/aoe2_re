@@ -518,7 +518,7 @@ void C_pnl_pic::Draw_4B8580()
 {
     if (render_area_20 && visible_70 && active_6c)
     {
-        slot_10(0);
+        BeginDraw_28(0);
         if (ownsPicture_208 && !field_204)
             LoadPicture_4B81C0();
         if (render_area_20->Lock_45FD90(0x6537c0, 1))
@@ -558,7 +558,7 @@ void C_pnl_pic::Draw_4B8580()
         }
         if (ownsPicture_208 && !field_204)
             FreePicture_4B83D0();
-        slot_11();
+        EndDraw_2C();
     }
 }
 

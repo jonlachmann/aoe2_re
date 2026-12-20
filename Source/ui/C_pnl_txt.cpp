@@ -211,7 +211,7 @@ void C_pnl_txt::ForceDraw_4BC170()
         return;
     if (visible_70 == 0)
         return;
-    slot_10(i);
+    BeginDraw_28(i);
     int dc = render_area_20->GetDC_45FE50(0x653860);
     if (dc != 0)
     {
@@ -232,7 +232,7 @@ void C_pnl_txt::ForceDraw_4BC170()
         cv_61c06c(dc, 0);
         render_area_20->ReleaseDC_45FEA0(0x653860);
     }
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x4BC260 — slot 12 (pnl_txt::draw). Zero the +0x38 result; return when the
@@ -253,7 +253,7 @@ void C_pnl_txt::draw_4BC260()
         return;
     if (active_6c == 0)
         return;
-    slot_10(i);
+    BeginDraw_28(i);
     DrawBackground_4BC360();
     int dc = render_area_20->GetDC_45FE50(0x653874);
     if (dc != 0)
@@ -276,7 +276,7 @@ void C_pnl_txt::draw_4BC260()
         render_area_20->ReleaseDC_45FEA0(0x653874);
     }
     DrawBorder_4BC560();
-    slot_11();
+    EndDraw_2C();
 }
 
 // 0x4BC360 — draw the panel background. With a +0x15C shape: save the draw

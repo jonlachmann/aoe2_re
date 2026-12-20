@@ -536,7 +536,7 @@ void C_pnl_inp::Draw_4B5040()
     if (render_area_20 && visible_70 && active_6c && have_focus_78 && edited_1b4
         && caretLine_104 >= topLine_100 && caretLine_104 <= bottomLine_102)
     {
-        slot_10(0);
+        BeginDraw_28(0);
         int dc = render_area_20->GetDC_45FE50(0x653714);
         if (dc)
         {
@@ -558,7 +558,7 @@ void C_pnl_inp::Draw_4B5040()
                 render_area_20->Unlock_45FE10(0x653714);
             }
         }
-        slot_11();
+        EndDraw_2C();
     }
 }
 

@@ -77,7 +77,7 @@ void C_tpnl_per::Draw_5AC230()
 {
     if (!render_area_20 || !visible_70 || !active_6c)
         return;
-    slot_10(0);
+    BeginDraw_28(0);
     if (pct_f8 && render_area_20->Lock_45FD90(0x65d2a0, 1)) {
         render_area_20->FillRect_461490(x_0c + 2, y_10 + 2, full_width_fc + x_0c - 1,
                                   height_18 + y_10 - 1, 0);
@@ -85,5 +85,5 @@ void C_tpnl_per::Draw_5AC230()
                                   height_18 + y_10 - 3, color_f3);
         render_area_20->Unlock_45FE10(0x65d2a0);
     }
-    slot_11();
+    EndDraw_2C();
 }

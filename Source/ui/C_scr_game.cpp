@@ -5104,7 +5104,7 @@ void C_scr_game::Draw_4E1AC0()
     C_vt621F6C* self = (C_vt621F6C*)this;
     if (g_6645D8) {
         TPanelRect saved = *(TPanelRect*)self->clip_rect_24;
-        self->slot_10(0);
+        self->BeginDraw_28(0);
         if (pnl_106c && self->render_area_20->Lock_45FD90("scr_game::draw", 1)) {
             TPanelRect r = *(TPanelRect*)((char*)pnl_106c + 0x90);
             self->render_area_20->FillRect_461490(r.left, r.top, r.right, r.bottom, 0x74);
@@ -5117,7 +5117,7 @@ void C_scr_game::Draw_4E1AC0()
             shape_1008->Draw_51EFF0(self->render_area_20, 0, 0, 0, 0);
             self->render_area_20->Unlock_45FE10("scr_game::draw2");
         }
-        self->slot_11();
+        self->EndDraw_2C();
         *(TPanelRect*)self->clip_rect_24 = saved;
         self->render_area_20->SetClipRect_460660(self->clip_rect_24);
         return;
@@ -5127,7 +5127,7 @@ void C_scr_game::Draw_4E1AC0()
         full = 1;
     else
         full = 0;
-    self->slot_10(full);
+    self->BeginDraw_28(full);
     if (shape_1008 && shape_1008->valid_14) {
         if (self->render_area_20->Lock_45FD90("scr_game::draw3", 1)) {
             shape_1008->Draw_51EFF0(self->render_area_20, 0, 0, 0, 0);
@@ -5157,7 +5157,7 @@ void C_scr_game::Draw_4E1AC0()
         self->render_area_20->FillRect_461490(0x142, 8, 0x187, 0x14, 0);
         self->render_area_20->Unlock_45FE10("scr_game::draw4");
     }
-    self->slot_11();
+    self->EndDraw_2C();
 #endif
 }
 

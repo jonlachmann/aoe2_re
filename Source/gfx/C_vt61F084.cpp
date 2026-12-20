@@ -799,12 +799,12 @@ void C_vt61F084::Draw_44B330()
     if (!shape_9a8)
         return;
     C_vt62D238* w = g_6645c4->world_41C;
-    slot_10(0);
+    BeginDraw_28(0);
     for (int i = 0; i < w->player_count_48 - 1; i++) {
         if (w->players_4c[i + 1]->field_158) {
             sub_619860(((T44B330Civ*)w->players_4c[i + 1]->field_158)->field_0c);
             shape_9a8->Draw_51EFF0(render_area_20, x_0c + 0x2a, y_10 + i * 0x1e + 0x88, 0, 0);
         }
     }
-    slot_11();
+    EndDraw_2C();
 }
