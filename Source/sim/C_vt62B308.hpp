@@ -17,10 +17,8 @@ struct S59A0Rect {
 
 #include "ui/C_vt6213C0.hpp"
 
-#include "ui/C_vt6213C0.hpp"
-
 // engine: TRIBE_Map
-class C_vt62B308 {
+class C_vt62B308 : public C_vt6213C0 {
 public:
     void M_5995C0();
     void Init_5995B0();

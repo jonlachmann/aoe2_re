@@ -439,7 +439,7 @@ MATCH_FUNC(0x597230)
 char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
                             char a8, char a9, char a10, C_vt61CE24* skip, char mode)
 {
-    SMap98* map = ((SMap98*)player->world_8c->map_34);
+    C_vt6213C0* map = player->world_8c->map_34;
     if (cls_16 == 0x36 || cls_16 == 0x33)
         return Check_598B10(player, x, y, out, a5, a6, a7, a8, a9, a10, skip, mode);
     char res = Check_598B10(player, x, y, out, a5, a6, a7, a8, 0, mode, skip, 0);
@@ -459,14 +459,14 @@ char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, in
     short y1 = (short)(y + 8.0f);
     if (x0 < 0)
         x0 = 0;
-    if (x1 >= map->w_8)
-        x1 = map->w_8 - 1;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
     if (y0 < 0)
         y0 = 0;
-    if (y1 >= map->h_c)
-        y1 = map->h_c - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
     for (short ty = y0; ty <= y1; ty++) {
-        STile98* tile = &map->rows_8e8c[ty][x0];
+        STile98* tile = &((STile98**)map->rows)[ty][x0];
         for (short tx = x0; tx <= x1; tile++, tx++) {
             for (int i = 0; i < tile->count_d; i++) {
                 C_vt61CE24* obj = tile->objs_14[i];
@@ -669,7 +669,7 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
 MATCH_FUNC(0x597680)
 char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip)
 {
-    SMap98* map = ((SMap98*)player->world_8c->map_34);
+    C_vt6213C0* map = player->world_8c->map_34;
     char hit = 0;
     float w = radius_x_34;
     float h = radius_y_38;
@@ -679,14 +679,14 @@ char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* 
     short y1 = (short)(y + 8.0f);
     if (x0 < 0)
         x0 = 0;
-    if (x1 >= map->w_8)
-        x1 = map->w_8 - 1;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
     if (y0 < 0)
         y0 = 0;
-    if (y1 >= map->h_c)
-        y1 = map->h_c - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
     for (short ty = y0; ty <= y1; ty++) {
-        STile98* tile = &map->rows_8e8c[ty][x0];
+        STile98* tile = &((STile98**)map->rows)[ty][x0];
         for (short tx = x0; tx <= x1; tile++, tx++) {
             for (int i = 0; i < tile->count_d; i++) {
                 C_vt61CE24* obj = tile->objs_14[i];

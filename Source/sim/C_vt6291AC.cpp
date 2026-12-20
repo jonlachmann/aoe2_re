@@ -187,7 +187,7 @@ void C_vt6291AC::Activate_54B270(char a)
 #define T54B2B0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 class C_vt61CE24;
 class T54B2B0Map { public: C_vt61CE24* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, C_vt61CE24* u); };
-class T54B2B0Res { public: char pad_00[8]; int n_08; };
+#include "ui/C_vt6213C0.hpp"   // folded: T54B2B0Res
 #include "engine-late/C_vt62D238.hpp"   // folded: T54B2B0World, T54B9D0World
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
@@ -337,7 +337,7 @@ void C_vt6291AC::SetState_54B2B0(unsigned char s)
             float d = (float)sqrt(dy * dy + dx * dx);
             if (d < 0.1f)
                 d = 0.1f;
-            float v = (d / ((T54B2B0Res*)u->owner_0c->world_8c->map_34)->n_08 + 0.3f) * ((C_vt620C7C*)u->master_08)->work_rate_104 * d * 2.0f / ((C_vt620C7C*)u->master_08)->speed;
+            float v = (d / u->owner_0c->world_8c->map_34->width + 0.3f) * ((C_vt620C7C*)u->master_08)->work_rate_104 * d * 2.0f / ((C_vt620C7C*)u->master_08)->speed;
             f50 = v;
             u->owner_0c->AddAttr_4AC310(3, v, 1);
             actor_08->owner_0c->AddAttr_4AC310(0x65, f50, 0);

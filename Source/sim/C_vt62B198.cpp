@@ -505,7 +505,7 @@ MATCH_FUNC(0x598B10)
 char C_vt62B198::Check_598B10(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
                               char a8, char a9, char a10, C_vt61CE24* skip, char mode)
 {
-    SMap98* map = ((SMap98*)player->world_8c->map_34);
+    C_vt6213C0* map = player->world_8c->map_34;
     char res = ((T47A080*)this)->Check_47A080(player, x, y, out, a5, a6, a7, a8, a9, 0, skip, 0);
     if (a10) {
         float w, h;
@@ -524,17 +524,17 @@ char C_vt62B198::Check_598B10(C_vt622368* player, float x, float y, int* out, in
         short y1 = (short)(y + 8.0f);
         if (x0 < 0)
             x0 = 0;
-        if (x1 >= map->w_8)
-            x1 = map->w_8 - 1;
+        if (x1 >= map->width)
+            x1 = map->width - 1;
         if (y0 < 0)
             y0 = 0;
-        if (y1 >= map->h_c)
-            y1 = map->h_c - 1;
+        if (y1 >= map->height)
+            y1 = map->height - 1;
         if (id_10 == 0x3b)
             height_3c = 1.0f;
         if (a9 || height_3c > 0.0f) {
             for (short ty = y0; ty <= y1; ty++) {
-                STile98* tile = &map->rows_8e8c[ty][x0];
+                STile98* tile = &((STile98**)map->rows)[ty][x0];
                 for (short tx = x0; tx <= x1; tile++, tx++) {
                     for (int i = 0; i < tile->count_d; i++) {
                         C_vt61CE24* obj = tile->objs_14[i];

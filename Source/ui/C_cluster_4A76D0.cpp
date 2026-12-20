@@ -43,7 +43,7 @@ void __cdecl sub_4A7710()
 // the planar pair. Matched once the world came through an inline accessor.
 extern float g_61c584;
 #include "sim/C_vt627094.hpp"   // folded: PUnit_4A7720
-struct PMap_4A7720 { char pad[8]; int w; int h; };
+#include "ui/C_vt6213C0.hpp"   // folded: PMap_4A7720
 struct PQuads_4A8010;
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 struct PGame_4A7720 { char pad[0x41c]; C_vt62D238* world_41c; };
@@ -77,15 +77,15 @@ int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float ran
     if (a8 > 0 && !a7)
         return 4;
     C_vt62D238* world = g_6645c4->world_41c;
-    PMap_4A7720* map = ((PMap_4A7720*)world->map_34);
+    C_vt6213C0* map = world->map_34;
     if (!map)
         return 4;
     if (from->x < 0.0f || from->z < 0.0f)
         return 4;
-    float w = (float)map->w;
+    float w = (float)map->width;
     if (!(from->x < w))
         return 4;
-    float h = (float)map->h;
+    float h = (float)map->height;
     if (!(from->z < h))
         return 4;
     if (to->x < 0.0f || to->z < 0.0f)
@@ -145,13 +145,13 @@ MATCH_FUNC(0x4A7900)
 int __cdecl sub_4A7900(PUnit_4A7900* u, int id, Pt3_496480 from, Pt3_496480 to, float range,
                        float* len, int a7, int a8, char quick, int a9, char keepBounds)
 {
-    PMap_4A7720* map = ((PMap_4A7720*)World_4A7720()->map_34);
+    C_vt6213C0* map = World_4A7720()->map_34;
     if (from.x < 0.0f || from.z < 0.0)
         return 0;
-    float w = (float)map->w;
+    float w = (float)map->width;
     if (!(from.x < w))
         return 0;
-    float h = (float)map->h;
+    float h = (float)map->height;
     if (!(from.z < h))
         return 0;
     if (to.x < 0.0f || to.z < 0.0)
@@ -257,13 +257,13 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
                        float x1, float z1, float y1, float range, float* len, int a11, int a12,
                        int nblk, int* blk, PList_4A7CC0* path)
 {
-    PMap_4A7720* map = ((PMap_4A7720*)World_4A7720()->map_34);
+    C_vt6213C0* map = World_4A7720()->map_34;
     if (x0 < 0.0f || y0 < 0.0f)
         return 0;
-    float w = (float)map->w;
+    float w = (float)map->width;
     if (!(x0 < w))
         return 0;
-    float h = (float)map->h;
+    float h = (float)map->height;
     if (!(y0 < h))
         return 0;
     if (x1 < 0.0f || y1 < 0.0f)
@@ -346,13 +346,13 @@ MATCH_FUNC(0x4A8010)
 int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, float r,
                        float* len, int a7, int a8, char quick)
 {
-    PMap_4A7720* map = ((PMap_4A7720*)World_4A7720()->map_34);
+    C_vt6213C0* map = World_4A7720()->map_34;
     if (x0 < 0.0f || y0 < 0.0f)
         return 0;
-    float w = (float)map->w;
+    float w = (float)map->width;
     if (!(x0 < w))
         return 0;
-    float h = (float)map->h;
+    float h = (float)map->height;
     if (!(y0 < h))
         return 0;
     if (x1 < 0.0f || y1 < 0.0f)

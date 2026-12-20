@@ -1550,7 +1550,7 @@ void C_vt629C5C::ScatterFrom_583E60(int id)
     C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
-    if (player_f4->info_f0->clock_8c->map_34->M_481740((int)o->world_x_38, (int)o->world_y_alias_3c) != 2)
+    if (player_f4->info_f0->clock_8c->map_34->TerrainAt_481740((int)o->world_x_38, (int)o->world_y_alias_3c) != 2)
         return;
     player_f4->info_f0->clock_8c->cmd_68->Order_58E5E0(&o, 1, o->world_x_38, o->world_y_alias_3c, 0, -1);
     Scatter_583C40(o, &list_118, 2.0f, 5.0f);

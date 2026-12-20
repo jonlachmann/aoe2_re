@@ -651,11 +651,11 @@ char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_
                     p2 = world->players_4c[v];
                     break;
                 case 14:
-                    if (v >= world->map_34->width_8)
+                    if (v >= world->map_34->width)
                         return 0;
                     break;
                 case 15:
-                    if (v >= world->map_34->height_c)
+                    if (v >= world->map_34->height)
                         return 0;
                     break;
                 }

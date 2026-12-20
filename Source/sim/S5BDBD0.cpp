@@ -322,12 +322,12 @@ char S5BDBD0::Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** ob
                         break;
                     case 9:
                     case 11:
-                        if (v >= world->map_34->width_8)
+                        if (v >= world->map_34->width)
                             return 0;
                         break;
                     case 10:
                     case 12:
-                        if (v >= world->map_34->height_c)
+                        if (v >= world->map_34->height)
                             return 0;
                         break;
                     }

@@ -88,14 +88,7 @@ struct T53Tile {
     char pad_18[0x1c - 0x18];     // tile size 28
 };
 
-class T53Map {
-public:
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-    char pad_10[0x8e8c - 0x10];
-    T53Tile** rows_8e8c;          // +0x8E8C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T53Map
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T53World
 
@@ -157,19 +150,19 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
         int x0 = (int)a1->f38 - 3;
         int y0 = (int)a1->f3c - 3;
         int y1 = (int)a1->f3c + 3;
-        T53Map* map = ((T53Map*)a1->owner_c->world_8c->map_34);
+        C_vt6213C0* map = a1->owner_c->world_8c->map_34;
         if (x0 < 0)
             x0 = 0;
         if (y0 < 0)
             y0 = 0;
-        if (x1 >= map->w_08)
-            x1 = map->w_08 - 1;
-        if (y1 >= map->h_0c)
-            y1 = map->h_0c - 1;
+        if (x1 >= map->width)
+            x1 = map->width - 1;
+        if (y1 >= map->height)
+            y1 = map->height - 1;
         for (int x = x0; x <= x1; x++) {
             for (int y = y0; y <= y1; y++) {
                 if (((VisGrid*)a1->owner_c->visible_88)->Get_5DDB50(x, y) == 0xf) {
-                    T53Tile* cell = &map->rows_8e8c[y][x];
+                    T53Tile* cell = &((T53Tile**)map->rows)[y][x];
                     for (int k = 0; k < cell->count_d; k++) {
                         T53Obj* obj = cell->objs_14[k];
                         if (obj->type_8->id_10 != 0x252)

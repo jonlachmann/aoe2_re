@@ -1,7 +1,7 @@
 // C_cluster_480C20 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
-#include "C_cluster_480C20.hpp"
+#include "ui/C_vt6213C0.hpp"
 #include "matched_mem.h"
 
 
@@ -45,19 +45,7 @@ public:
     S480C20Master** masters;    // +0x74
 };
 
-struct S480C20Tile {            // 0x1C bytes
-    short f0;                   // +0x00 (0x47C870 projected x+y coordinate)
-    short f2;                   // +0x02 elevation-adjusted coordinate
-    unsigned char shade;        // +0x04 (0x481DA0)
-    unsigned char terrain;      // +0x05
-    unsigned char elev;         // +0x06 0..8
-    unsigned char pad_07[0xd - 7];
-    unsigned char objCount;     // +0x0D
-    unsigned char pad_0E[0x10 - 0xe];
-    int f10;                    // +0x10
-    C_vt627094** objs;          // +0x14
-    unsigned char pad_18[4];
-};
+#include "ui/C_vt6213C0.hpp"
 
 
 struct S481AA0Sub {             // player +0xC0
@@ -71,13 +59,6 @@ struct S481AA0Player {
 
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 
-struct S481AA0Src {
-    char pad_00[0x29];
-    unsigned char kind;         // +0x29
-    char pad_2a[0x4c - 0x2a];
-    int* list;                  // +0x4C
-};
-
 // The map (same object as C_vt6213C0: tile rows at +0x8E8C).
 
 // 0x47C210 — new map: resize to w x h (0x47C270), then paint all of it with
@@ -85,7 +66,7 @@ struct S481AA0Src {
 // player init.
 #include "engine-late/C_vt62D238.hpp"
 MATCH_FUNC(0x47C210)
-void C_cluster_480C20::New_47C210(S480C20Player* pl, C_vt62D238* world, unsigned char terr, int w,
+void C_vt6213C0::New_47C210(S480C20Player* pl, C_vt62D238* world, unsigned char terr, int w,
                                   int h)
 {
     Resize_47C270(w, h);
@@ -133,13 +114,13 @@ void __cdecl sub_5F90B0(void* p);
 extern int g_66db74;
 struct S47C270Map {
     int vt_00;
-    S480C20Tile* tiles;         // +0x04
+    M6213Tile* tiles;         // +0x04
     int width;                  // +0x08
     int height;                 // +0x0C
     int pixW;                   // +0x10
     int pixH;                   // +0x14
     char pad_18[0x8e8c - 0x18];
-    S480C20Tile** rows;         // +0x8E8C
+    M6213Tile** rows;         // +0x8E8C
     int f8e90;                  // +0x8E90
     int f8e94;                  // +0x8E94
     float fw;                   // +0x8E98
@@ -176,7 +157,7 @@ struct S47C270Map {
 extern float g_61c598;            // 1.0f
 // WIP: 38 instructions differ (was 40; permute: field pointer f10p = &t->f10 for the zero store). Left: delete-block cached pointers and shade alloc load order.
 WIP_FUNC(0x47C270)
-void C_cluster_480C20::Resize_47C270(int w, int h)
+void C_vt6213C0::Resize_47C270(int w, int h)
 {
     S47C270Map* m = (S47C270Map*)this;
     int i, y, x;
@@ -195,7 +176,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
             ((C_cluster_482F10*)this)->FreeShapes_483010();
             for (y = 0; y < m->height; y++) {
                 for (x = 0; x < m->width; x++) {
-                    S480C20Tile* t = &m->rows[y][x];
+                    M6213Tile* t = &m->rows[y][x];
                     T47C270Tobj* o = (T47C270Tobj*)t->f10;
                     if (o) {
                         int* f10p = &t->f10;
@@ -224,9 +205,9 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
         m->f8e94 = 0;
         m->pixW = m->tileW * w;
         m->pixH = m->tileH * h;
-        m->tiles = (S480C20Tile*)sub_5F8FF0(w * h, 0x1c);
+        m->tiles = (M6213Tile*)sub_5F8FF0(w * h, 0x1c);
         m->shade = (unsigned char*)sub_5F8FF0(m->width * m->height, 1);
-        m->rows = (S480C20Tile**)sub_5F8FF0(m->height + 1, 4);
+        m->rows = (M6213Tile**)sub_5F8FF0(m->height + 1, 4);
         m->shadeRows = (unsigned char**)sub_5F8FF0(m->height + 1, 4);
         for (y = 0; y < m->height; y++) {
             m->rows[y] = &m->tiles[y * m->width];
@@ -237,7 +218,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
         for (y = 0; y < m->height; y++)
             for (x = 0; x < m->width; x++)
             {
-                S480C20Tile* t = &m->rows[y][x];
+                M6213Tile* t = &m->rows[y][x];
                 t->elev = 1;
             }
         Refresh_47C870(0, 0, m->width - 1, m->height - 1);
@@ -281,7 +262,7 @@ void C_cluster_480C20::Resize_47C270(int w, int h)
 
 // 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
 MATCH_FUNC(0x47C850)
-void C_cluster_480C20::RefreshAll_47C850()
+void C_vt6213C0::RefreshAll_47C850()
 {
     Refresh_47C870(0, 0, width - 1, height - 1);
 }
@@ -292,7 +273,7 @@ void C_cluster_480C20::RefreshAll_47C850()
 // elevation step. The original assigns the clamped values back into the a1/a4
 // parameter homes (re-read for each row), while a2/a3 stay in registers.
 MATCH_FUNC(0x47C870)
-void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
+void C_vt6213C0::Refresh_47C870(int a1, int a2, int a3, int a4)
 {
     if (a1 < 0)
         a1 = 0;
@@ -314,17 +295,17 @@ void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
         return;
     for (int y = a2; y <= a4; y++)
     {
-        S480C20Tile* tile = &rows[y][a1];
+        M6213Tile* tile = &rows[y][a1];
         for (int x = a1; x <= a3; tile++, x++)
         {
-            tile->f0 = (short)((y + x) * halfTileX_8eb4);
+            tile->f00 = (short)((y + x) * halfTileX_8eb4);
             short a = (short)((y - x) * halfTileY_8eb2);
             short b = (short)(tile->elev * elevScale_8eb6);
-            tile->f2 = a - b;
+            tile->f02 = a - b;
             switch (tile->shade)
             {
             case 2: case 6: case 8: case 10: case 14: case 15: case 16:
-                tile->f2 -= elevScale_8eb6;
+                tile->f02 -= elevScale_8eb6;
                 break;
             case 3: case 4: case 5: case 7: case 9: case 11: case 12: case 13:
                 break;
@@ -347,17 +328,17 @@ void C_cluster_480C20::Refresh_47C870(int a1, int a2, int a3, int a4)
 // W11-2: fx/fy both before TerrainAt: 137, fy first: 136 (134 as is).
 // WIP: 96 instructions differ (was 99; permute: reordered fy/fx/unused declarations, comm swap pl == obj->owner, swapped fx/fy initialization). Left: remaining register/scheduling differences.
 WIP_FUNC(0x480C20)
-void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
+void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
     float fy = 0.0f;
     (void)unused;
     float fx = 0.0f;
     short t = TerrainAt_481740(x, y);
-    short cnt = terrains[t].unitCount;
+    short cnt = trec[t].nObj_19c;
     if (cnt <= 0)
         return;
-    S480C20Tile* tile = &rows[y][x];
+    M6213Tile* tile = &rows[y][x];
     int n = tile->objCount;
     C_vt627094** objs = tile->objs;
     if (n > 0) {
@@ -366,7 +347,7 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
             if (pl == ((S480C20Player*)obj->owner_0c) && (((S480C20Master*)obj->master_08)->id < keepMin || ((S480C20Master*)obj->master_08)->id > keepMax)) {
                 if (only < 0) {
                     if (remove) {
-                        RemoveObj_482670(tile, i);
+                        RemoveAt_482670((M6213List*)tile, i);
                         i--;
                         n--;
                     } else {
@@ -374,13 +355,13 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
                     }
                 } else {
                     short k;
-                    for (k = terrains[only].unitCount; k >= 0; k--) {
-                        if (terrains[only].unitId[k] == ((S480C20Master*)obj->master_08)->id)
+                    for (k = trec[only].nObj_19c; k >= 0; k--) {
+                        if (trec[only].objId_106[k] == ((S480C20Master*)obj->master_08)->id)
                             break;
                     }
                     if (k >= 0) {
                         if (remove) {
-                            RemoveObj_482670(tile, i);
+                            RemoveAt_482670((M6213List*)tile, i);
                             i--;
                             n--;
                         } else {
@@ -392,12 +373,12 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
         }
     }
     for (short j = 0; j < cnt; j++) {
-        short type = terrains[t].unitId[j];
+        short type = trec[t].objId_106[j];
         if (type == -1)
             continue;
-        short d = terrains[t].density[j];
+        short d = trec[t].objDens_142[j];
         S480C20Master* m = pl->masters[type];
-        unsigned char c = terrains[t].central[j];
+        unsigned char c = trec[t].objPlace_17e[j];
         if (m == 0)
             continue;
         for (; d > 0; d -= 1000) {
@@ -432,13 +413,13 @@ void C_cluster_480C20::PlaceUnits_480C20(S480C20Player* pl, int unused, short y,
 // Matched: no `id` local -- the master id is re-read (CSE temp in ax/dx), the
 // result takes it, and the unit list is compared against the result.
 MATCH_FUNC(0x480F50)
-int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, int remove,
+int C_vt6213C0::F_480F50(C_vt62D238* src, short y, short x, short only, int remove,
                          int keepMin, int keepMax)
 {
     (void)src;
     short ret = -1;
     TerrainAt_481740(x, y);
-    S480C20Tile* tile = &rows[y][x];
+    M6213Tile* tile = &rows[y][x];
     int n = tile->objCount;
     C_vt627094** objs = tile->objs;
     if (n > 0) {
@@ -447,7 +428,7 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
             if (((S480C20Master*)obj->master_08)->id < keepMin || ((S480C20Master*)obj->master_08)->id > keepMax) {
                 if (only < 0) {
                     if (remove) {
-                        RemoveObj_482670(tile, i);
+                        RemoveAt_482670((M6213List*)tile, i);
                         i--;
                         n--;
                     } else {
@@ -456,13 +437,13 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
                 } else {
                     ret = ((S480C20Master*)obj->master_08)->id;
                     short k;
-                    for (k = terrains[only].unitCount; k >= 0; k--) {
-                        if (terrains[only].unitId[k] == ret)
+                    for (k = trec[only].nObj_19c; k >= 0; k--) {
+                        if (trec[only].objId_106[k] == ret)
                             break;
                     }
                     if (k >= 0) {
                         if (remove) {
-                            RemoveObj_482670(tile, i);
+                            RemoveAt_482670((M6213List*)tile, i);
                             i--;
                             n--;
                         } else {
@@ -471,7 +452,7 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
                     } else if (((S480C20Master*)obj->master_08)->CheckPlacement_24(((S480C20Player*)obj->owner_0c), obj->world_x_38, obj->world_y_3c, 0, 0,
                                                               1, 1, 1, 0, 0, 0, 0)) {
                         if (remove) {
-                            RemoveObj_482670(tile, i);
+                            RemoveAt_482670((M6213List*)tile, i);
                             i--;
                             n--;
                         } else {
@@ -491,20 +472,20 @@ int C_cluster_480C20::F_480F50(S481AA0Src* src, short y, short x, short only, in
 // The placement test is an `ok` flag (setl + test in the original), not a
 // `||` condition; with `||` the whole loop's register allocation shifted.
 MATCH_FUNC(0x481100)
-void C_cluster_480C20::F_481100(int v, S481AA0Src* src, short y, short x, int r, int mode)
+void C_vt6213C0::F_481100(int v, C_vt62D238* src, short y, short x, int r, int mode)
 {
     (void)src;
     (void)r;
     int t = TerrainAt_481740(x, y);
-    int cnt = terrains[t].unitCount;
+    int cnt = trec[t].nObj_19c;
     for (int j = 0; j < cnt; j++) {
-        int type = terrains[t].unitId[j];
+        int type = trec[t].objId_106[j];
         if (type == -1)
             continue;
         S480C20Player* pl = (S480C20Player*)v;
         S480C20Master* m = pl->masters[type];
-        short d = terrains[t].density[j];
-        unsigned char c = terrains[t].central[j];
+        short d = trec[t].objDens_142[j];
+        unsigned char c = trec[t].objPlace_17e[j];
         if (m == 0)
             continue;
         float fx, fy;
@@ -552,11 +533,11 @@ struct S481410Tile {
 
 
 MATCH_FUNC(0x481410)
-void C_cluster_480C20::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
+void C_vt6213C0::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
 {
-    double x = (double)px / (double)tileW;
+    double x = (double)px / (double)tileW_8eae;
     double yp = py;
-    double y = yp / (double)tileH;
+    double y = yp / (double)tileH_8eb0;
     double h = 0.0;
     switch (tile->shape) {
     case 0:
@@ -650,11 +631,11 @@ void C_cluster_480C20::Project_481410(short px, short py, S481410Tile* tile, flo
 
 // 0x481740 — terrain id of tile (x, y); 0 when above 0x20 or disabled with no alias.
 MATCH_FUNC(0x481740)
-unsigned char C_cluster_480C20::TerrainAt_481740(short x, short y)
+unsigned char C_vt6213C0::TerrainAt_481740(short x, short y)
 {
     unsigned char t = rows[y][x].terrain;
     if (t <= 0x20) {
-        if (terrains[t].enabled || terrains[t].alias >= 0)
+        if (trec[t].h.enabled || trec[t].replacement_c0 >= 0)
             return t;
     }
     return 0;
@@ -670,20 +651,20 @@ unsigned char C_cluster_480C20::TerrainAt_481740(short x, short y)
 // keeps the reload), and x/y are function-scope so every loop shares one
 // spill home per counter.
 MATCH_FUNC(0x4817A0)
-void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
+void C_vt6213C0::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
                                 short delta, char apply)
 {
     short x, y;
     S481AA0Player* pl = 0;
-    if (world->players_4c)
-        pl = ((S481AA0Player**)world->players_4c)[world->curr_player_94];
+    if (world_8ee8->players_4c)
+        pl = ((S481AA0Player**)world_8ee8->players_4c)[world_8ee8->curr_player_94];
     if (!ClipRect_5CFA40(&x0, &y0, &x1, &y1, 0, 0, width - 1, height - 1))
         return;
     if (apply) {
         if (delta != 0) {
             for (y = y0; y <= y1; y++) {
                 for (x = x0; x <= x1; x++) {
-                    S480C20Tile* tile = &rows[y][x];
+                    M6213Tile* tile = &rows[y][x];
                     if (tile->f10)
                         Touch_483470(tile);
                     int v = tile->elev + delta;
@@ -704,7 +685,7 @@ void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, un
                 h = hi;
             for (y = y0; y <= y1; y++) {
                 for (x = x0; x <= x1; x++) {
-                    S480C20Tile* tile = &rows[y][x];
+                    M6213Tile* tile = &rows[y][x];
                     if (tile->f10)
                         Touch_483470(tile);
                     tile->elev = h;
@@ -722,7 +703,7 @@ void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, un
         x1++;
     for (y = y0; y <= y1; y++) {
         for (x = x0; x <= x1; x++) {
-            S480C20Tile* tile = &rows[y][x];
+            M6213Tile* tile = &rows[y][x];
             if (tile->f10)
                 Touch_483470(tile);
             tile->shade = Slope_481DA0(x, y);
@@ -732,32 +713,32 @@ void C_cluster_480C20::Elevate_4817A0(short x0, short y0, short x1, short y1, un
                     o->SetLocation_48CF00(o->world_x_38, o->world_y_3c, 0);
                 }
             }
-            if (world->game_state_29 != 3 && pl)
+            if (world_8ee8->game_state_29 != 3 && pl)
                 pl->fc0.Touch_4AEF90(x, y);
         }
     }
     Refresh_47C870(x0, y0, x1, y1);
-    Redraw_47C740(x0, y0, x1, y1, 0);
+    Fill_47C740(x0, y0, x1, y1, 0);
 }
 
 // 0x481AA0 — change tile (x, y) to terrain terr; when the source has a unit
 // list, redraw the tile, notify the current player's view and re-place units.
 // Neighbour edge flags are refreshed either way.
 MATCH_FUNC(0x481AA0)
-void C_cluster_480C20::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsigned char terr,
+void C_vt6213C0::SetTerrain_481AA0(C_vt62D238* src, short x, short y, unsigned char terr,
                                    int a5, int a6)
 {
-    int v = *src->list;
-    S481AA0Player* pl = ((S481AA0Player**)world->players_4c)[world->curr_player_94];
-    S480C20Tile* tile = &rows[y][x];
+    int v = (int)*src->players_4c;
+    S481AA0Player* pl = ((S481AA0Player**)world_8ee8->players_4c)[world_8ee8->curr_player_94];
+    M6213Tile* tile = &rows[y][x];
     short old = tile->terrain;
     if (old != (short)terr) {
         tile->terrain = terr;
         if (tile->f10)
             Touch_483470(tile);
         if (v) {
-            Redraw_47C740(x, y, x, y, 0);
-            if (src->kind != 3)
+            Fill_47C740(x, y, x, y, 0);
+            if (src->game_state_29 != 3)
                 pl->fc0.Touch_4AEF90(x, y);
             int r = F_480F50(src, y, x, old, 1, a5, a6);
             F_481100(v, src, y, x, r, 0);
@@ -774,23 +755,23 @@ void C_cluster_480C20::SetTerrain_481AA0(S481AA0Src* src, short x, short y, unsi
 // stack slot (`mov word ptr [esp+6], cx`); a plain short local is stored as a
 // dword at [esp+4]. The two-short struct reproduces the slot.
 MATCH_FUNC(0x481BA0)
-void C_cluster_480C20::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
+void C_vt6213C0::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
                               short y1, unsigned char terr, char replace, int remove)
 {
     struct { short lo; short hi; } tv;
     tv.hi = terr;
-    if (tv.hi >= terrCount)
+    if (tv.hi >= nTerr_8ea8)
         return;
-    if (!terrains[terr].enabled) {
-        if (terrains[terr].alias <= -1)
+    if (!trec[terr].h.enabled) {
+        if (trec[terr].replacement_c0 <= -1)
             return;
-        if (terrains[terrains[terr].alias].enabled != 1)
+        if (trec[trec[terr].replacement_c0].h.enabled != 1)
             return;
     }
     ClipRect_5CFA40(&x0, &y0, &x1, &y1, 0, 0, width - 1, height - 1);
     if (replace || pl) {
         for (short y = y0; y <= y1; y++) {
-            S480C20Tile* tile = &rows[y][x0];
+            M6213Tile* tile = &rows[y][x0];
             for (short x = x0; x <= x1; x++, tile++) {
                 short old = tile->terrain;
                 if (old != tv.hi && replace)
@@ -810,13 +791,13 @@ void C_cluster_480C20::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y
         x1++;
     for (short yy = y0; yy <= y1; yy++) {
         for (short xx = x0; xx <= x1; xx++) {
-            S480C20Tile* tile = &rows[yy][xx];
+            M6213Tile* tile = &rows[yy][xx];
             if (tile->f10)
                 Touch_483470(tile);
             Edge_482080(xx, yy);
         }
     }
-    Redraw_47C740(x0, y0, x1, y1, 0);
+    Fill_47C740(x0, y0, x1, y1, 0);
 }
 
 // 0x481DA0 — map tile slope shape from the 8 neighbours' elevation: 0 = flat,
@@ -830,7 +811,7 @@ struct S481DA0Tile {            // 0x1C bytes
 
 
 MATCH_FUNC(0x481DA0)
-char C_cluster_480C20::Slope_481DA0(short x, short y)
+char C_vt6213C0::Slope_481DA0(short x, short y)
 {
     if (x < 0 || x >= width || y < 0 || y >= height)
         return 0;

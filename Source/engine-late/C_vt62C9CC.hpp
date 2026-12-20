@@ -9,12 +9,7 @@
 
 // Subobject at [this+0x34] used by 0x5E3BE0. It dispatches slot +0x08 (index 2)
 // with the four outer arguments.
-class T5E3BE0Sub {
-public:
-    virtual void Vt_0();
-    virtual void Vt_1();
-    virtual void Vt_2(int a, int b, int c, int d);
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T5E3BE0Sub
 
 
 // The real 0x62C9CC class is the derived (tribe) game world: its vtable

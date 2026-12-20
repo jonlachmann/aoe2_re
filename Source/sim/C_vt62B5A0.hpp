@@ -151,7 +151,8 @@ struct TB5ObjList {
     int Find_49AC80(int type, int cls, int a3, int x0, int y0, int x1, int y1, int a8,
                     TB5Obj** out);
 };
-struct TB5Map { char pad_00[8]; int w_08; int h_0c; };   // world +0x34
+#include "ui/C_vt6213C0.hpp"   // folded: TB5Map
+// world +0x34
 struct TB5Scen {                  // world +0x6C scenario
     char pad_00[0x1050];
     char* aiFile_1050;            // +0x1050 AI script name

@@ -13,7 +13,7 @@ struct S62ANote { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; in
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 // +0x16 unit class
 struct S62AObj { char pad_00[8]; C_vt621200* type_08; char pad_0c[0x38 - 0xc]; float x_38, y_3c, z_40; };
-class S62ATerrain { public: unsigned char Terrain_481740(short x, short y); char pad_00[8]; int w_8; int h_c; };
+#include "ui/C_vt6213C0.hpp"   // folded: S62ATerrain
 #include "engine-late/C_vt62D238.hpp"   // folded: S62AWorld
 class S62AMap { public: char Get_5DDB50(int x, int y); };   // terrain map
 class S62APlayer {

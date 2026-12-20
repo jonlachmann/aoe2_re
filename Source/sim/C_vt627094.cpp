@@ -2820,7 +2820,7 @@ void C_vt627094::SetFacing_52C200(unsigned char facing)
 extern float g_626f8c;
 #include "engine-late/C_visgrid.hpp"
 struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
-struct Map52C240 { char pad_00[8]; int w_08; int h_0c; char pad_10[0x8ecd - 0x10]; char explored_8ecd; char all_8ece; };
+#include "ui/C_vt6213C0.hpp"   // folded: Map52C240
 struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
 // Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
 // merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
@@ -2846,17 +2846,17 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
         return 0;
     }
     char vis = 0;
-    if (tx < ((Map52C240*)owner_0c->world_8c->map_34)->w_08 &&
-        ty < ((Map52C240*)owner_0c->world_8c->map_34)->h_0c) {
+    if (tx < owner_0c->world_8c->map_34->width &&
+        ty < owner_0c->world_8c->map_34->height) {
         unsigned char c = p->vis_88->Get_5DDB50(tx, ty);
         if (c == 0xf)
             vis = 1;
         else if (c == 0x80) {
-            if (!((Map52C240*)owner_0c->world_8c->map_34)->all_8ece)
+            if (!owner_0c->world_8c->map_34->f8ece)
                 vis = 1;
         } else if (c == 0) {
-            Map52C240* m = ((Map52C240*)owner_0c->world_8c->map_34);
-            if (m->explored_8ecd && !m->all_8ece)
+            C_vt6213C0* m = owner_0c->world_8c->map_34;
+            if (m->f8ecd && !m->f8ece)
                 vis = 1;
         }
     }

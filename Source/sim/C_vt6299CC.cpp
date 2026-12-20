@@ -689,11 +689,7 @@ class T40C530 {
 public:
     void Shift_40C530(int w, int h, int x, int y, int z);
 };
-struct TMap6299 {
-    char pad_00[8];
-    int width_8;                  // +0x08
-    int height_C;                 // +0x0C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: TMap6299
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
 // 0x56BB10 — register an object with the +0x40E4 and +0x1658 subsystems and
@@ -792,8 +788,8 @@ void C_vt6299CC::Refresh_56BCD0()
         if (o) {
             ((T550560*)((char*)this + 0x104))->UnitCreated_5502B0(o, 0);
             if (((C_vt61D5A8_Type*)o->master_08)->f10 == 0x6d) {
-                TMap6299* map = ((TMap6299*)self->world_f0->objects_8c->map_34);
-                ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width_8, map->height_C,
+                C_vt6213C0* map = self->world_f0->objects_8c->map_34;
+                ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width, map->height,
                     *(int*)((char*)o + 0x38), *(int*)((char*)o + 0x3c), *(int*)((char*)o + 0x40));
             }
         }

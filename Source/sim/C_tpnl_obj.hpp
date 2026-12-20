@@ -13,7 +13,7 @@ class O5AADSub130 { public: O5AADHit* CurrentAction_406170(); };
 class O5AADOrd { public: char pad_0[0x169]; char b169; };
 #include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Type, DmMaster, O5AADType, T541A80Master, TlMaster62B214
 #include "engine-late/C_visgrid.hpp"
-class O5AADWld { public: char pad_0[0x8ece]; char b8ece; };
+#include "ui/C_vt6213C0.hpp"   // folded: O5AADWld
 class O5AADObj;
 #include "engine-late/C_vt62D238.hpp"   // folded: O5AADGm, O5AADWld2
 class O5AADGrp { public: char pad_0[0xc4]; int fc4; };

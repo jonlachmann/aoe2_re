@@ -8,7 +8,7 @@ extern int __cdecl Rand_5FCA45();   // rand
 
 // Helper views used by 0x435AD0 (visibility/conversion tick).
 struct T435AD0Tbl { int count; int pad; int xy[1]; };
-struct T435AD0Map { char pad[0x8edc]; T435AD0Tbl** tbl_8edc; };
+#include "ui/C_vt6213C0.hpp"   // folded: T435170Map, T435AD0Map
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "engine-late/C_vt62D238.hpp"   // folded: T435AD0World
 struct T435EB0Tech { char pad[0x14c]; int a_14c; char pad_150[0x494 - 0x150]; int a_494; };
@@ -433,10 +433,6 @@ struct T435170Type {
 };
 struct T435170Tile { char pad_00[6]; unsigned char h_06; char pad_07[0xd - 7]; unsigned char n_0d;
                      char pad_0e[6]; C_vt61E328** objs_14; char pad_18[4]; };
-struct T435170Map {
-    char pad_00[8]; int w_08; int h_0c;
-    char pad_10[0x8e8c - 0x10]; T435170Tile** rows_8e8c;
-};
 class T435170Proj { public: void TargetPoint_487D10(int a4, float x, float y, float z, float r, int a6, int a7); };
 class T435170Proto {
 public:
@@ -467,9 +463,9 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     float w = t->f34;
     float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
     T435170Proj* p = ((T435170Owner*)owner_0c)->protos_74[k]->Make_1C(owner_0c, px, py, pz);
-    T435170Map* map = (T435170Map*)owner_0c->world_8c->map_34;
-    if (y >= 0.0f && x >= 0.0f && map->w_08 > x && map->h_0c > y)
-        z = map->rows_8e8c[(int)y][(int)x].h_06;
+    C_vt6213C0* map = owner_0c->world_8c->map_34;
+    if (y >= 0.0f && x >= 0.0f && map->width > x && map->height > y)
+        z = ((T435170Tile**)map->rows)[(int)y][(int)x].h_06;
     p->TargetPoint_487D10(a4, x, y, z, r, field_164, 0);
     t = (T435170Type*)master_08;
     if (t->f134 > 1.0f && t->f138 > 0.0f) {
@@ -479,16 +475,16 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
         short y1 = (short)((int)(y + t->f138) + 2);
         if (x0 < 0)
             x0 = 0;
-        T435170Map* m = (T435170Map*)owner_0c->world_8c->map_34;
-        if (x1 > m->w_08 + 1)
-            x1 = m->w_08 + 1;
+        C_vt6213C0* m = owner_0c->world_8c->map_34;
+        if (x1 > m->width + 1)
+            x1 = m->width + 1;
         if (y0 < 0)
             y0 = 0;
-        if (y1 > m->h_0c + 1)
-            y1 = m->h_0c + 1;
+        if (y1 > m->height + 1)
+            y1 = m->height + 1;
         for (int j = y0; j < y1; j++) {
             for (int i = x0; i < x1; i++) {
-                T435170Tile* tile = &((T435170Map*)owner_0c->world_8c->map_34)->rows_8e8c[j][i];
+                T435170Tile* tile = &((T435170Tile**)owner_0c->world_8c->map_34->rows)[j][i];
                 if (tile->n_0d == 0)
                     continue;
                 for (int n = 0; n < tile->n_0d; n++) {
@@ -786,7 +782,7 @@ unsigned char C_vt61E328::M_435AD0()
             old = vis_15c;
             vis_15c = g_77227c[y][x];
             if (p->radius_160 > 0) {
-                T435AD0Tbl* t = ((T435AD0Map*)owner_0c->world_8c->map_34)->tbl_8edc[p->radius_160 - 1];
+                T435AD0Tbl* t = ((T435AD0Tbl**)owner_0c->world_8c->map_34->pairs_8edc)[p->radius_160 - 1];
                 int n = t->count;
                 if (n >= 1) {
                     int* q = t->xy;
@@ -802,7 +798,7 @@ unsigned char C_vt61E328::M_435AD0()
             old = vis_15c;
             vis_15c = g_77227c[y][x];
             if (radius_160 > 0) {
-                T435AD0Tbl* t = ((T435AD0Map*)owner_0c->world_8c->map_34)->tbl_8edc[radius_160 - 1];
+                T435AD0Tbl* t = ((T435AD0Tbl**)owner_0c->world_8c->map_34->pairs_8edc)[radius_160 - 1];
                 int n = t->count;
                 if (n >= 1) {
                     int* q = t->xy;

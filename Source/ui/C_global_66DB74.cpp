@@ -21,7 +21,7 @@ struct S48BType { char pad[0x34]; float f34; char pad38[0x6e - 0x38]; short s6e;
 struct S48BTab { char pad[0x60]; void** tab; };
 struct S48BOwn { char pad[0x8c]; S48BTab* f8c; };
 struct S48BObj { int pad0; int f4; S48BType* type; S48BOwn* owner; };
-struct S48BMap { char pad[8]; int w; int h; };
+#include "ui/C_vt6213C0.hpp"   // folded: S48BMap
 #include "engine-late/C_vt62D238.hpp"   // folded: S48BWorld
 extern C_global_66DB74* g_66db74;
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
@@ -75,30 +75,30 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         g_66db74->Set_49C270(1, &g_66e1e4, 1);
     }
     g_66db74->Set_49C2F0(1, scale * obj->type->f34);
-    S48BMap* map = ((S48BMap*)g_6645c4->world_41C->map_34);
+    C_vt6213C0* map = g_6645c4->world_41C->map_34;
     float x0, y0, x1, y1;
     if (p0[0] < 0.0f)
         x0 = 0.0f;
-    else if (map->w <= p0[0])
-        x0 = map->w - g_61c59c;
+    else if (map->width <= p0[0])
+        x0 = map->width - g_61c59c;
     else
         x0 = p0[0];
     if (p0[2] < 0.0f)
         y0 = 0.0f;
-    else if (map->h <= p0[2])
-        y0 = map->h - g_61c59c;
+    else if (map->height <= p0[2])
+        y0 = map->height - g_61c59c;
     else
         y0 = p0[2];
     if (p1[0] < 0.0f)
         x1 = 0.0f;
-    else if (map->w <= p1[0])
-        x1 = map->w - g_61c59c;
+    else if (map->width <= p1[0])
+        x1 = map->width - g_61c59c;
     else
         x1 = p1[0];
     if (p1[2] < 0.0f)
         y1 = 0.0f;
-    else if (map->h <= p1[2])
-        y1 = map->h - g_61c59c;
+    else if (map->height <= p1[2])
+        y1 = map->height - g_61c59c;
     else
         y1 = p1[2];
     int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->s6e]);

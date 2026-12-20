@@ -33,13 +33,7 @@ struct STile98 {            // 28 bytes
     C_vt61CE24** objs_14;       // +0x14
     char pad18[4];
 };
-struct SMap98 {
-    char pad0[8];
-    int w_8;                // +0x08
-    int h_c;                // +0x0c
-    char pad10[0x8e8c - 0x10];
-    STile98** rows_8e8c;    // +0x8e8c
-};
+#include "ui/C_vt6213C0.hpp"   // folded: SMap98
 #include "engine-late/C_vt62D238.hpp"   // folded: SObjList98, SWorld98
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class SObjB98 {

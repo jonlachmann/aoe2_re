@@ -45,13 +45,7 @@ struct C_cluster_483790_Obj {
     C_cluster_483790_Master* master;         // +0x08
 };
 
-struct C_cluster_483790_Map {
-    char pad_00[8];
-    int width;                               // +0x08
-    int height;                              // +0x0C
-    char pad_10[0x8e8c - 0x10];
-    C_cluster_483790_Tile** rows;            // +0x8E8C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: C_cluster_483790_Map
 
 #include "engine-late/C_vt62D238.hpp"   // folded: C_cluster_483790_World
 

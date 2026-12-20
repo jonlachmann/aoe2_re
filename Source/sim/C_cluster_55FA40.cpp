@@ -1151,7 +1151,7 @@ T_55CD10::~T_55CD10()
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern char g_659370[];
 extern char g_659384[];
-struct Map55D4E0 { char pad_00[8]; int width_8; int height_c; };
+#include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 struct Res55D4E0 { char pad_00[0x8c]; C_vt62D238* world_8c; };
 struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
@@ -1161,9 +1161,9 @@ MATCH_FUNC(0x55D4E0)
 int C_cluster_55FA40::Init_55D4E0()
 {
 #ifndef MATCHED_NATIVE
-    Map55D4E0* m = ((Map55D4E0*)((Player55D4E0*)player_100)->res_f0->world_8c->map_34);
-    width_2ac = m->width_8;
-    height_2b0 = m->height_c;
+    C_vt6213C0* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
+    width_2ac = m->width;
+    height_2b0 = m->height;
     T464FD0* prof = (T464FD0*)g_6645c4->playerProfile_1C;
     if (prof->Other_464FD0()) {
         sub_5FCE14(name_120c, g_659384, prof->Other_464FD0());
@@ -5901,11 +5901,11 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 if (o->type_8->cls_16 != 0x1b)
                     continue;
                 char hit = 0;
-                T5E5CF0Map* map = W568DA0()->map_34;
+                C_vt6213C0* map = W568DA0()->map_34;
                 for (int x = (int)o->x_38 - 3; x <= (int)o->x_38 + 3 && !hit; x++) {
-                    if (x >= 0 && x < map->width_8) {
+                    if (x >= 0 && x < map->width) {
                         for (int y = (int)o->y_3c - 3; y <= (int)o->y_3c + 3; y++) {
-                            if (y >= 0 && y < map->height_c) {
+                            if (y >= 0 && y < map->height) {
                                 if (leader->ZoneAt_52BDB0(x, y) == leader->Zone_52BEA0()) {
                                     hit = 1;
                                     break;

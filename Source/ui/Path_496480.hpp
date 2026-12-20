@@ -122,15 +122,7 @@ public:
     char pad18[4];
 };
 
-class TileMap_4954F0 {
-public:
-    char pad0[8];
-    int w;                  // +0x08
-    int h;                  // +0x0c
-    char pad10[0x8e8c - 0x10];
-    Tile_4954F0** rows;     // +0x8e8c
-    bool Link_47CC40(int x, int y, int* ox, int* oy);
-};
+#include "ui/C_vt6213C0.hpp"   // folded: TileMap_4954F0
 class App_4954F0 { public: char pad0[0x41c]; C_vt62D238* world; C_vt62D238* World() { return world; } };
 extern App_4954F0* g_app_6645c4;  // 0x6645C4
 extern float g_61c588;

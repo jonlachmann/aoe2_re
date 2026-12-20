@@ -977,7 +977,7 @@ void C_vt61DF78::Set_41F610(int a, int b)
 #ifndef MATCHED_NATIVE
 // 0x41F630 — select world player a1 (when in range): +0x94, then the map's
 // 0x47C800 refresh.
-class T47C800_41F630 { public: void Reset_47C800(); };
+#include "ui/C_vt6213C0.hpp"   // folded: T47C800_41F630
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 MATCH_FUNC(0x41F630)
 void C_vt61DF78::SelectPlayer_41F630(short p)
@@ -985,7 +985,7 @@ void C_vt61DF78::SelectPlayer_41F630(short p)
     if (world_41C && p < world_41C->player_count_48)
     {
         world_41C->curr_player_94 = p;
-        ((T47C800_41F630*)world_41C->map_34)->Reset_47C800();
+        world_41C->map_34->Reset_47C800();
     }
 }
 

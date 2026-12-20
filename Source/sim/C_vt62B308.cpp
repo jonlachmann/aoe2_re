@@ -256,10 +256,6 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
 
 // 0x5999F0 — clamp helper call, then normalise the two diagonal point pairs
 // around the radius a5 and forward to the 0x59B0E0 drawer (this in ecx).
-class T47EB50 {
-public:
-    void Line_47EB50(int x0, int y0, int x1, int y1, int r, int a6);
-};
 class T59B0E0 {
 public:
     void Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int a6);
@@ -267,7 +263,7 @@ public:
 MATCH_FUNC(0x5999F0)
 bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    ((T47EB50*)this)->Line_47EB50(a1, a2, a3, a4, a5, a6);
+    ((C_vt6213C0*)this)->Line_47EB50(a1, a2, a3, a4, a5, a6);
 
     if (a1 < a3)
     {
@@ -350,13 +346,6 @@ bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char 
 // mark the grown rect on the local player's +0xC0 refresh list, settle it
 // (0x47E0D0 with 8, then 0), dry it (0x59B020) and redraw it (0x59B0E0).
 #include <math.h>
-class T599B40Vt {   // local view kept: C_vt6213C0 declares no vptr for slot +0x24
-public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
-    virtual void V20();
-    virtual void Paint_24(int x, int y, int* x0, int* y0, int* x1, int* y1);   // +0x24
-};
 MATCH_FUNC(0x599B40)
 bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
 {
@@ -381,14 +370,14 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
     dy = dy / n;
     double fx = x0;
     double fy = y0;
-    ((T599B40Vt*)this)->Paint_24(x0, y0, &minx, &miny, &maxx, &maxy);
+    ((C_vt6213C0*)this)->Paste_024(x0, y0, &minx, &miny, &maxx, &maxy);
     for (int k = 0; k < n; k++) {
         fx += dx;
         fy += dy;
-        ((T599B40Vt*)this)->Paint_24((int)fx, (int)fy, &minx, &miny, &maxx, &maxy);
+        ((C_vt6213C0*)this)->Paste_024((int)fx, (int)fy, &minx, &miny, &maxx, &maxy);
     }
     if (x1 != fx || y1 != fy)
-        ((T599B40Vt*)this)->Paint_24(x1, y1, &minx, &miny, &maxx, &maxy);
+        ((C_vt6213C0*)this)->Paste_024(x1, y1, &minx, &miny, &maxx, &maxy);
     minx--;
     miny--;
     maxx++;

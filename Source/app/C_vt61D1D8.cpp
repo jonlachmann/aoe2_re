@@ -117,7 +117,7 @@ public:
     virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3();
     virtual unsigned char Poll_10();      // +0x10
 };
-class Map4090D0 { public: char M_481740(int x, int y); };
+#include "ui/C_vt6213C0.hpp"   // folded: MapT4093F0, Map4090D0
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 struct G4090D0 { int field_0; int count_4; };
@@ -165,11 +165,11 @@ char C_vt61D1D8::Update_4090D0()
                     } else
                         ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    Map4090D0* map = ((Map4090D0*)((C_vt62D238*)((U4090D0*)actor_08)->owner_0c->world_8c)->map_34);
+                    C_vt6213C0* map = ((C_vt62D238*)((U4090D0*)actor_08)->owner_0c->world_8c)->map_34;
                     if (targetX_20 == -1.0f ||
-                        (map->M_481740((int)targetX_20, (int)targetY_24) != 1 &&
-                         map->M_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
-                         map->M_481740((int)targetX_20, (int)targetY_24) != 0x17))
+                        (map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 1 &&
+                         map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
+                         map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x17))
                         ((U4090D0*)actor_08)->owner_0c->M_4AE900(((U4090D0*)actor_08)->id_04, ((U4090D0*)actor_08)->id_04, 0x207, 0x266, 0, 0);
                 }
             }
@@ -233,12 +233,7 @@ int C_vt61D1D8::MoveTo_4092E0(void* unit, float x, float y, float z)
 // 0x4093F0 — slot: is the target reached? (no-target object done; else any
 // tile in the unit's footprint grown by 2.0 lies in the target zone, or with
 // no zone is terrain 2 or 4).
-struct MapT4093F0 {
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-    char M_481740(int x, int y);
-};
+#include "ui/C_vt6213C0.hpp"   // folded: MapT4093F0, Map4090D0
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class U4093F0 {
@@ -262,15 +257,15 @@ int C_vt61D1D8::Reached_4093F0()
     int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
     int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);
     int y1 = (int)(u->y_3c + m->radius_y_38 + 2.0f);
-    MapT4093F0* map = ((MapT4093F0*)u->owner_0c->world_8c->map_34);
+    C_vt6213C0* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
-    if (x1 >= map->w_08)
-        x1 = map->w_08 - 1;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
     if (y0 < 0)
         y0 = 0;
-    if (y1 >= map->h_0c)
-        y1 = map->h_0c - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
     int zone = M_409560();
     if (targetX_20 != -1.0f)
         zone = ((U4093F0*)actor_08)->Zone_52BDB0((int)targetX_20, (int)targetY_24);
@@ -280,9 +275,9 @@ int C_vt61D1D8::Reached_4093F0()
                 if (((U4093F0*)actor_08)->Zone_52BDB0(x, y) == zone)
                     return 1;
             } else {
-                if (map->M_481740(x, y) == 2)
+                if (map->TerrainAt_481740(x, y) == 2)
                     return 1;
-                if (map->M_481740(x, y) == 4)
+                if (map->TerrainAt_481740(x, y) == 4)
                     return 1;
             }
         }

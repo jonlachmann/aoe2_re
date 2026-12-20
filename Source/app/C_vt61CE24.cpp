@@ -1701,7 +1701,7 @@ int C_vt61CE24::Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, in
 
 #ifndef MATCHED_NATIVE
 struct TPt48DCD0 { float x, y, z; };
-struct T48D4MapDims { char pad_00[8]; int w_08; int h_0c; };
+#include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 struct T48DC00Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
 // position through the cdecl pathfinder 0x4A7900.
@@ -1838,8 +1838,8 @@ int C_vt61CE24::Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int 
 {
     if (a1 < 0 || a2 < 0)
         return 0;
-    T48D4MapDims* m = ((T48D4MapDims*)((T48DC00Owner*)owner_int_0c)->world_8c->map_34);
-    if (a1 >= m->w_08 || a2 >= m->h_0c || !a12)
+    C_vt6213C0* m = ((T48DC00Owner*)owner_int_0c)->world_8c->map_34;
+    if (a1 >= m->width || a2 >= m->height || !a12)
         return 0;
     g_73e28c = a7;
     g_73e290 = a8;
@@ -1974,10 +1974,7 @@ int C_vt61CE24::Clear_48DFC0(int x0, int y0, int x1, int y1, float range)
 
 // 0x48E120 — vtable +0x1DC: first tile on the line whose terrain is a4 or a5
 // and (a6 == 1) is standable -> out, 1; else 0.
-class T48E120Map {
-public:
-    unsigned char Terrain_481740(int x, int y);
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 struct T48E120Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 MATCH_FUNC(0x48E120)
 int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6)
@@ -1999,7 +1996,7 @@ int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6
     int ly = -999;
     float fx = (float)x0;
     float fy = (float)y0;
-    T48E120Map* map = ((T48E120Map*)((T48E120Owner*)owner_int_0c)->world_8c->map_34);
+    C_vt6213C0* map = ((T48E120Owner*)owner_int_0c)->world_8c->map_34;
     for (int i = 0; i < n; i++) {
         fx += sx;
         fy += sy;
@@ -2008,7 +2005,7 @@ int C_vt61CE24::Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6
         if (ix != lx || iy != ly) {
             lx = ix;
             ly = iy;
-            unsigned char t = map->Terrain_481740(ix, iy);
+            unsigned char t = map->TerrainAt_481740(ix, iy);
             if ((t == a4 || t == a5) && a6 == 1 && CanStand_48D580(fx, fy) == 1) {
                 out[0] = ix;
                 out[1] = iy;
@@ -2936,8 +2933,8 @@ int C_vt61CE24::FollowPath_48F990()
             if (P48->step_18 < pts->count_0c) {
                 if (pts->GetAt_4A6EE0(P48->step_18).x < master_08->radius_x_34
                     || pts->GetAt_4A6EE0(P48->step_18).z < master_08->radius_y_38
-                    || pts->GetAt_4A6EE0(P48->step_18).x > OW48->map_34->width_8 - master_08->radius_x_34
-                    || pts->GetAt_4A6EE0(P48->step_18).z > OW48->map_34->height_c - master_08->radius_y_38)
+                    || pts->GetAt_4A6EE0(P48->step_18).x > OW48->map_34->width - master_08->radius_x_34
+                    || pts->GetAt_4A6EE0(P48->step_18).z > OW48->map_34->height - master_08->radius_y_38)
                     P48->step_18++;
             }
             if (!((pts->flags_20.v & g_6219a8) > 0)) {
@@ -3134,8 +3131,8 @@ int C_vt61CE24::FollowPath_48F990()
                 Vector3 pt;
                 pt = pts->GetAt_4A6EE0(P48->step_18);
                 if (pt.x >= master_08->radius_x_34 && pt.z >= master_08->height_3c
-                    && pt.x <= OW48->map_34->width_8 - master_08->radius_x_34
-                    && pt.z <= OW48->map_34->height_c - master_08->radius_y_38) {
+                    && pt.x <= OW48->map_34->width - master_08->radius_x_34
+                    && pt.z <= OW48->map_34->height - master_08->radius_y_38) {
                     Clear_48BD10();
                     AddExclude_48BD20(this);
                     if (target)
@@ -3786,7 +3783,6 @@ void C_vt61CE24::Goto_492350(int x0, int y0, int x1, int y1)
 
 // Distance from the unit to a point (0x52B510) and the map size behind the
 // owner (+0x0C -> +0x8C world -> +0x34 map).
-struct T4926B0Map { char pad_00[8]; int w_08; int h_0c; };
 struct T4926B0Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 class T4926B0Proto {
 public:
@@ -3938,9 +3934,9 @@ char C_vt61CE24::Near_4923D0(int x0, int y0, int x1, int y1, int* outX, int* out
 MATCH_FUNC(0x4926B0)
 char C_vt61CE24::CanReach_4926B0(int x, int y)
 {
-    if (x < 0 && x >= ((T4926B0Map*)((T4926B0Owner*)owner_int_0c)->world_8c->map_34)->w_08)
+    if (x < 0 && x >= ((T4926B0Owner*)owner_int_0c)->world_8c->map_34->width)
         return 0;
-    if (y < 0 && y >= ((T4926B0Map*)((T4926B0Owner*)owner_int_0c)->world_8c->map_34)->h_0c)
+    if (y < 0 && y >= ((T4926B0Owner*)owner_int_0c)->world_8c->map_34->height)
         return 0;
     float fy = (float)y + 0.5f;
     float fx = (float)x + 0.5f;

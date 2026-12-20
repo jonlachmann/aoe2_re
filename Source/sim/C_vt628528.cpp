@@ -117,13 +117,7 @@ struct T540E70Tile {
     T628528Unit** list_14;        // +0x14
     char pad_18[0x1c - 0x18];
 };
-struct T540E70Map {
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-    char pad_10[0x8e8c - 0x10];
-    T540E70Tile** rows_8e8c;      // +0x8E8C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T540E70Map
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T628528Unit {
@@ -164,18 +158,18 @@ void C_vt628528::Reveal_540E70()
     short y0 = (short)(int)(u->y_3c - 1.0f - m->radius_y_38);
     short x1 = (short)(int)(((T628528Unit*)actor_08)->x_38 + m->radius_x_34 + 1.0f);
     short y1 = (short)(int)(m->radius_y_38 + u->y_3c + 1.0f);
-    T540E70Map* map = ((T540E70Map*)u->owner_0c->world_8c->map_34);
+    C_vt6213C0* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
         y0 = 0;
-    if (x1 >= map->w_08)
-        x1 = map->w_08 - 1;
-    if (y1 >= map->h_0c)
-        y1 = map->h_0c - 1;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
     for (short y = y0; y <= y1; y++) {
         for (short x = x0; x <= x1; x++) {
-            T540E70Tile* tile = &map->rows_8e8c[y][x];
+            T540E70Tile* tile = &((T540E70Tile**)map->rows)[y][x];
             for (int k = 0; k < tile->count_0d; k++) {
                 T628528Unit* o = tile->list_14[k];
                 if (o->owner_0c != ((T628528Unit*)actor_08)->owner_0c) {

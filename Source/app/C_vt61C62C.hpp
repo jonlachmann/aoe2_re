@@ -6,7 +6,7 @@
 #include "Function.hpp"
 
 // Views used by Update_402AF0 (slot +0x28).
-class T402AF0Map { public: char pad_00[8]; int w_08; int h_0c; };
+#include "ui/C_vt6213C0.hpp"   // folded: T402AF0Map
 class T402AF0Ref;
 #include "engine-late/C_vt62D238.hpp"   // folded: T402AF0World
 class T402AF0Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };

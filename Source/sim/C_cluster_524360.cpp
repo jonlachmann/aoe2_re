@@ -80,14 +80,14 @@ T524Node* C_cluster_524360::Add_524420(C_cluster_525610* sprite, float x, float 
     if (x < 0.0f)
         x = 0;
     else {
-        int w = world_100->map_34->width_8;
+        int w = world_100->map_34->width;
         if (w <= x)
             x = (float)(w - 1);
     }
     if (y < 0.0f)
         y = 0;
     else {
-        int h = world_100->map_34->height_c;
+        int h = world_100->map_34->height;
         if (h <= y)
             y = (float)(h - 1);
     }
@@ -392,13 +392,7 @@ struct Tile524C10 {
     T524Node* list_18;            // +0x18
     char pad_1c[0x1c - 0x1c];
 };
-struct Map524C10 {
-    char pad_0000[0x8e8c];
-    Tile524C10** rows_8e8c;       // +0x8E8C
-    char pad_8e90[0x8eb2 - 0x8e90];
-    short tile_h_8eb2;            // +0x8EB2
-    short tile_w_8eb4;            // +0x8EB4
-};
+#include "ui/C_vt6213C0.hpp"   // folded: Map524C10
 static inline float& Height524C10(T524Node* n) { return *(float*)&n->field_24; }
 MATCH_FUNC(0x524C10)
 void C_cluster_524360::Place_524C10(T524Node* n)
@@ -420,7 +414,7 @@ void C_cluster_524360::Place_524C10(T524Node* n)
             pp = &(*pp)->chain_3c;
         }
     }
-    Tile524C10* tile = &((Map524C10*)world_100->map_34)->rows_8e8c[iy][ix];
+    Tile524C10* tile = &((Tile524C10**)world_100->map_34->rows)[iy][ix];
     n->owner_2c = (T524Owner*)tile;
     n->chain_3c = tile->list_18;
     tile->list_18 = n;
@@ -491,10 +485,10 @@ void C_cluster_524360::Place_524C10(T524Node* n)
     float z = tile->elev_06 + dz;
     if (z > Height524C10(n))
         Height524C10(n) = z;
-    Map524C10* map = ((Map524C10*)world_100->map_34);
-    n->x_00 = (short)((fy + fx) * map->tile_w_8eb4);
+    C_vt6213C0* map = world_100->map_34;
+    n->x_00 = (short)((fy + fx) * map->halfTileX_8eb4);
     float a = v + fy + 1.0f - fx;
-    n->field_04 = (short)((a - Height524C10(n)) * ((Map524C10*)world_100->map_34)->tile_h_8eb2);
+    n->field_04 = (short)((a - Height524C10(n)) * world_100->map_34->halfTileY_8eb2);
 #endif
 }
 

@@ -213,7 +213,7 @@ public:
     char pad_02b;
     int sound_cycle_2c;                       // +0x2C (0x5E5C70)
     int sprite_cycle_30;                      // +0x30 (0x5E5CB0)
-    struct T5E5CF0Map* map_34;                // +0x34
+    class C_vt6213C0* map_34;                // +0x34
     short sound_count_38;                     // +0x38
     short pad_03a;
     class C_cluster_51FB60** sounds_3c;            // +0x3C

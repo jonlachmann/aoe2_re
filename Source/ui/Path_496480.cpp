@@ -357,9 +357,9 @@ void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, int p11, int p12)
     b0 = b0 < 0 ? 0 : b0;
     nObs = 0;
     b4 = b4 < 0 ? 0 : b4;
-    int w = ((TileMap_4954F0*)g_app_6645c4->World()->map_34)->w - 1;
+    int w = g_app_6645c4->World()->map_34->width - 1;
     b8 = w < b8 ? w : b8;
-    int h = ((TileMap_4954F0*)g_app_6645c4->World()->map_34)->h - 1;
+    int h = g_app_6645c4->World()->map_34->height - 1;
     bc = h < bc ? h : bc;
     for (int y = b4; y <= bc; y++) {
         int run = -1;
@@ -409,11 +409,11 @@ void Path_496480_Sys::Ring_495100(float r)
     int y1 = bc + 2;
     x0 = x0 < 0 ? 0 : x0;
     y0 = y0 < 0 ? 0 : y0;
-    TileMap_4954F0* m = ((TileMap_4954F0*)g_app_6645c4->World()->map_34);
-    if (m->w - 1 < x1)
-        x1 = m->w - 1;
-    if (m->h - 1 < y1)
-        y1 = m->h - 1;
+    C_vt6213C0* m = g_app_6645c4->World()->map_34;
+    if (m->width - 1 < x1)
+        x1 = m->width - 1;
+    if (m->height - 1 < y1)
+        y1 = m->height - 1;
     int x;
     int y;
     for (y = y0; y <= y1; y++) {
@@ -443,11 +443,11 @@ char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, int p1
     int y1 = bc + 2;
     x0 = x0 < 0 ? 0 : x0;
     y0 = y0 < 0 ? 0 : y0;
-    TileMap_4954F0* m = ((TileMap_4954F0*)g_app_6645c4->World()->map_34);
-    if (m->w - 1 < x1)
-        x1 = m->w - 1;
-    if (m->h - 1 < y1)
-        y1 = m->h - 1;
+    C_vt6213C0* m = g_app_6645c4->World()->map_34;
+    if (m->width - 1 < x1)
+        x1 = m->width - 1;
+    if (m->height - 1 < y1)
+        y1 = m->height - 1;
     if ((y1 - y0) * (x1 - x0) > 100)
         return 0;
     mask ^= 0xff;
@@ -502,14 +502,14 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
             obs[k]->AddBox_492EC0(&b, 1);
         }
     }
-    Tile_4954F0* t = &((TileMap_4954F0*)g_app_6645c4->world->map_34)->rows[y][x];
+    Tile_4954F0* t = &((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[y][x];
     BlockTile_495700(t, r, idx, a9, list, cnt);
     if (t->fb & 0x60) {
         int ox, oy;
         C_vt62D238* w = g_app_6645c4->world;
-        if (((TileMap_4954F0*)w->map_34)->Link_47CC40(x, y, &ox, &oy)) {
+        if (w->map_34->Root_47CC40(x, y, &ox, &oy)) {
             if (ox < x0 || ox > x1 || oy < y0 || oy > y1)
-                BlockTile_495700(&((TileMap_4954F0*)g_app_6645c4->world->map_34)->rows[oy][ox], r, idx, a9, list, cnt);
+                BlockTile_495700(&((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[oy][ox], r, idx, a9, list, cnt);
         }
     }
 }
@@ -520,7 +520,7 @@ MATCH_FUNC(0x4956A0)
 void Path_496480_Sys::BlockIf_4956A0(int x, int y, float r)
 {
     if ((map->rows[y][x] & 0x3f00) == 0x600)
-        BlockTile_495700(&((TileMap_4954F0*)g_app_6645c4->world->map_34)->rows[y][x], r, 0, -1, 0, 0);
+        BlockTile_495700(&((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[y][x], r, 0, -1, 0, 0);
 }
 
 // 0x495700 — add every solid unit on tile `t` (footprint grown by r) as an

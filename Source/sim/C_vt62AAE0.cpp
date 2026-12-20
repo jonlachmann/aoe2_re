@@ -660,7 +660,7 @@ public:
     void Work_536E80(T62AAE0XObj* t, char a);
     void M_537CD0(int a);
 };
-class T62AAE0XMap2 { public: char M_481740(int x, int y); };
+#include "ui/C_vt6213C0.hpp"   // folded: T62AAE0XMap2
 class T62AAE0XGroup;
 class T62AAE0XObst { public: T62AAE0XObj* NearestReachable_49A6F0(int a, int b, float x, float y, int c, int d, T62AAE0XObj* o); };
 class T62AAE0XWorld {
@@ -671,7 +671,7 @@ public:
     T62AAE0XGroup* NewGroup_5EB120(int a);
     int M_5EA2C0(int a, int b, int x, int y, int* p, int c);
     char pad_00[0x34];
-    T62AAE0XMap2* map_34;         // +0x34
+    C_vt6213C0* map_34;         // +0x34
     char pad_38[0x48 - 0x38];
     short nplayers_48;            // +0x48
     char pad_4a[2];
@@ -885,7 +885,7 @@ int C_vt62AAE0::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x
         if (!t->Can_24(p, fx, fy, 0, 1, t->b6c, 0, 1, 1, 1, 0, 0)) {
             x += dx;
             y += dy;
-            char k = world_4x->map_34->M_481740(x, y);
+            char k = world_4x->map_34->TerrainAt_481740(x, y);
             if (k == 1 || k == 2 || world_4x->M_5EA2C0(-1, 0x1b, x, y, &a7, 0) != -1
                 || world_4x->M_5EA2C0(-1, 0xf, x, y, &a7, 0) != -1) {
                 if (p->M_59F980(t->w10, 1.0f, 0)) {

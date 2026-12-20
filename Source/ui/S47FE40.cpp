@@ -1,7 +1,7 @@
 // S47FE40 — the game map's (C_vt6213C0) load-from-file body 0x47FE40, the
 // first function of its TU (see the note on the function).
 #include "C_vt6213C0.hpp"
-#include "ui/C_cluster_480C20.hpp"
+#include "ui/C_vt6213C0.hpp"
 
 extern void __cdecl sub_4BE980(int fd, char* buf, int n);
 
@@ -33,7 +33,7 @@ void C_vt6213C0::Load_47FE40(int fd)
     char b;
     sub_4BE980(fd, (char*)&w, 4);
     sub_4BE980(fd, (char*)&h, 4);
-    ((C_cluster_480C20*)this)->Resize_47C270(w, h);
+    this->Resize_47C270(w, h);
     delete (T8eec_47FE40*)sub_8eec;
     sub_8eec = (M6213Sub8eec*)new T8eec_47FE40(fd, this);
     sub_4BE980(fd, &f8ecd, 1);
@@ -45,14 +45,14 @@ void C_vt6213C0::Load_47FE40(int fd)
                 if (g_6611fc < 10.8f) {
                     sub_4BE980(fd, (char*)&t->f00, 2);
                     sub_4BE980(fd, (char*)&t->f02, 2);
-                    sub_4BE980(fd, (char*)&t->f04, 1);
+                    sub_4BE980(fd, (char*)&t->shade, 1);
                 }
                 sub_4BE980(fd, &b, 1);
                 t->terrain = b;
                 sub_4BE980(fd, &b, 1);
                 t->elev = b;
-                t->f00 = (short)((y + x) * tileW_8eb4);
-                t->f02 = (short)((y - x) * tileH_8eb2 - t->elev * this->f_8eb6);
+                t->f00 = (short)((y + x) * halfTileX_8eb4);
+                t->f02 = (short)((y - x) * halfTileY_8eb2 - t->elev * this->elevScale_8eb6);
                 if (g_6611fc < 10.65f) {
                     sub_4BE980(fd, &b, 1);
                     sub_4BE980(fd, &b, 1);
@@ -71,8 +71,8 @@ void C_vt6213C0::Load_47FE40(int fd)
                 t->f0e = 0xff;
                 t->f0f = 0;
                 t->f10 = 0;
-                t->pad_0d = 0;
-                *(int*)t->pad_14 = 0;
+                t->objCount = 0;
+                t->objs = 0;
                 t++;
             }
         }
@@ -80,8 +80,8 @@ void C_vt6213C0::Load_47FE40(int fd)
         sub_4BE980(fd, (char*)tiles_04, height * width * 0x1c);
         for (y = 0; y < height; y++) {
             for (x = 0; x < width; x++) {
-                rows[y][x].pad_0d = 0;
-                *(int*)rows[y][x].pad_14 = 0;
+                rows[y][x].objCount = 0;
+                rows[y][x].objs = 0;
             }
         }
     }
@@ -89,8 +89,8 @@ void C_vt6213C0::Load_47FE40(int fd)
         Load_47D2C0(fd);
     ((VisBits*)sub_8ef0)->Load_5DE690(fd);
     if (g_6611fc >= 10.8f) {
-        ((C_cluster_480C20*)this)->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
-        ((C_cluster_480C20*)this)->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
+        this->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
+        this->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
     }
 }
 

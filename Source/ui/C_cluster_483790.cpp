@@ -26,7 +26,7 @@ WIP_FUNC(0x4834F0)
 C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_vt62D238* w, float* costs, int n)
 {
     world = w;
-    rows = ((C_cluster_483790_Map*)w->map_34)->rows;
+    rows = ((C_cluster_483790_Tile**)w->map_34->rows);
     open.next = 0;
     *(int*)((char*)this + 0x54) = 0;
     freeNodes = 0;
@@ -38,8 +38,8 @@ C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_vt62D238* w, float* costs, int
         terrainCost = 0;
     }
     pad_04 = 8;
-    width = ((C_cluster_483790_Map*)world->map_34)->width;
-    height = ((C_cluster_483790_Map*)world->map_34)->height;
+    width = world->map_34->width;
+    height = world->map_34->height;
     maxX = width - 1;
     maxY = height - 1;
     int w8 = (width + 7) / 8 * 8;

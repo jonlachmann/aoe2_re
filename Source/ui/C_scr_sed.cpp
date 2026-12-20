@@ -176,7 +176,7 @@ public:
     int field_10a0;
 };
 class T505C60Scn { public: void M_4CE380(char* name); int M_4CEDC0(int i); };
-class T505C60MapGen { public: void SetByte_47C1F0(int a); void SetByte_47C200(int a); };
+#include "ui/C_vt6213C0.hpp"   // folded: T505C60MapGen
 class C_scr_sed_505C60 : public B505C60 {
 public:
     virtual void vslot_00(int a1);
@@ -401,8 +401,8 @@ C_scr_sed_505C60::C_scr_sed_505C60(char* name, int mode) : B505C60("Scenario Edi
     M_50A190(1, 0);
     M_507F10(1);
     M_50A060(-1);
-    ((T505C60MapGen*)field_eb4->map_34)->SetByte_47C1F0(1);
-    ((T505C60MapGen*)field_eb4->map_34)->SetByte_47C200(0);
+    field_eb4->map_34->SetByte_47C1F0(1);
+    field_eb4->map_34->SetByte_47C200(0);
 }
 #undef G505C60
 #endif
@@ -7197,7 +7197,7 @@ int C_scr_sed::M_516220(int player)
         {
             C_vt62D238* w = g_6645c4->world_41C;
             T516RecList* l;
-            if (w->map_34 && (l = w->map_34->list_8ef8) != 0)
+            if (w->map_34 && (l = ((T516RecList*)w->map_34->field_9150)) != 0)
             {
                 int i;
                 for (i = 0; i < l->count_0; i++)
@@ -7206,7 +7206,7 @@ int C_scr_sed::M_516220(int player)
                     if (u && (u->type_4 == 0x50 || u->type_4 == 0x46))
                         l->recs_c[i].owner_4 = player;
                     w = g_6645c4->world_41C;
-                    l = w->map_34->list_8ef8;
+                    l = ((T516RecList*)w->map_34->field_9150);
                 }
             }
             return 0;
@@ -9220,7 +9220,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20, kSymPad51A2E0_21, kSymPad51A2E0_22, kSymPad51A2E0_23, kSymPad51A2E0_24, kSymPad51A2E0_25, kSymPad51A2E0_26, kSymPad51A2E0_27 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions) after the type-cleanup header edits (batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

@@ -14,12 +14,7 @@ struct T6205D0LosOffsets {        // map +0x8EDC[radius - 1]
 };
 struct T6205D0Tile;
 class C_vt6205D0;
-struct T6205D0Map {
-    char pad_00[0x8e8c];
-    T6205D0Tile** rows_8e8c;      // +0x8E8C
-    char pad_8e90[0x8edc - 0x8e90];
-    T6205D0LosOffsets** los_8edc; // +0x8EDC
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T6205D0Map
 struct T6205D0Tile {              // 28 bytes
     char pad_00[0x0d];
     unsigned char obj_count_0d;   // +0x0D
@@ -576,9 +571,9 @@ char C_vt6205D0::Update_45D630()
     if (radius > 0) {
         int x = (int)x_38;
         int y = (int)y_3c;
-        for (int i = 1; i <= ((T6205D0Map*)owner_0c->world_8c->map_34)->los_8edc[radius_c6 - 1]->count_00; i++)
-            vis |= g_77227C[((T6205D0Map*)owner_0c->world_8c->map_34)->los_8edc[radius_c6 - 1]->cell_08[i - 1].dy + y]
-                           [((T6205D0Map*)owner_0c->world_8c->map_34)->los_8edc[radius_c6 - 1]->cell_08[i - 1].dx + x];
+        for (int i = 1; i <= ((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->count_00; i++)
+            vis |= g_77227C[((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dy + y]
+                           [((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dx + x];
     }
     if (vis != seen_bc) {
         int mask = owner_0c->explored_124;
@@ -608,7 +603,7 @@ char C_vt6205D0::Update_45D630()
 MATCH_FUNC(0x45D880)
 void C_vt6205D0::Meet_45D880()
 {
-    T6205D0Tile* t = &((T6205D0Map*)owner_0c->world_8c->map_34)->rows_8e8c[(int)y_3c][(int)x_38];
+    T6205D0Tile* t = &((T6205D0Tile**)owner_0c->world_8c->map_34->rows)[(int)y_3c][(int)x_38];
     int count = t->obj_count_0d;
     if (count == 0)
         return;

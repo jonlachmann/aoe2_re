@@ -83,13 +83,7 @@ struct TObTile {                          // 28-byte map tile record
     unsigned char terrain_05;             // +0x05
     char pad_06[0x1C - 6];
 };
-struct TObMap {
-    char pad_00[8];
-    int width_8;                          // +0x08
-    int height_C;                         // +0x0C
-    char pad_10[0x8E8C - 0x10];
-    TObTile** rows_8E8C;                  // +0x8E8C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: TObMap, TObProjMap
 
 struct TObUnit;
 struct TObNode {                          // pooled obstruction node
@@ -417,8 +411,8 @@ MATCH_FUNC(0x49B1D0)
 char C_cluster_49B030::Init_49B1D0(C_vt62D238* w)
 {
     world_4 = w;
-    width_8 = ((TObMap*)w->map_34)->width_8;
-    height_C = ((TObMap*)w->map_34)->height_C;
+    width_8 = w->map_34->width;
+    height_C = w->map_34->height;
     fwidth_10 = (float)width_8;
     fheight_14 = (float)height_C;
     tiles_18 = (int*)sub_5F8F60(height_C * width_8 * 4);
@@ -533,9 +527,9 @@ char C_cluster_49B030::Free_49B4D0()
 MATCH_FUNC(0x49B5E0)
 char C_cluster_49B030::Terrain_49B5E0()
 {
-    TObMap* map = ((TObMap*)world_4->map_34);
+    C_vt6213C0* map = world_4->map_34;
     for (int y = 0; y < height_C; y++) {
-        TObTile* t = map->rows_8E8C[y];
+        TObTile* t = ((TObTile**)map->rows)[y];
         int* row = rows_1C[y];
         for (int x = 0; x < width_8; x++)
             row[x] = (row[x] & 0xFFFFFF00) | g_653360[t[x].terrain_05];
@@ -1872,10 +1866,6 @@ char C_cluster_49B030::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** o
 // radius, else two 7-point kind-7 half outlines). 0 for other kinds or when
 // the draw list is full. Single-exit source (ret = 0; break) keeps ret in bl;
 // one shared d (0.7071r, then 0.5r) gives the original's frame slots.
-class TObProjMap {
-public:
-    void Project_47D410(float x, float y, int* sx, int* sy, int a5);
-};
 struct TObDrawNode {
     char pad_00[0x2D];
     unsigned char n_2D;                   // +0x2D last point index
@@ -1893,7 +1883,7 @@ MATCH_FUNC(0x49EAE0)
 char C_cluster_49B030::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
 {
 #ifndef MATCHED_NATIVE
-    TObProjMap* map = (TObProjMap*)world_4->map_34;
+    C_vt6213C0* map = world_4->map_34;
     char ret = 1;
     int x0, y0, x1, y1, x2, y2, x3, y3;
     switch (s->cls_4) {
@@ -2038,7 +2028,7 @@ WIP_FUNC(0x49F1C0)
 void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {
     int sx0, sy0, sx1, sy1;
-    ((C_vt6213C0*)g_66db74->world_4->map_34)->Project_47D410(x0, y0, &sx0, &sy0, 0);
-    ((C_vt6213C0*)g_66db74->world_4->map_34)->Project_47D410(x1, y1, &sx1, &sy1, 0);
+    g_66db74->world_4->map_34->Project_47D410(x0, y0, &sx0, &sy0, 0);
+    g_66db74->world_4->map_34->Project_47D410(x1, y1, &sx1, &sy1, 0);
     g_66db74->AddLine_49F150(sx0, sy0, sx1, sy1, color, list);
 }

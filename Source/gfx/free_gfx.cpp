@@ -93,11 +93,7 @@ int __cdecl sub_4654F0(C_vt627094** units, int n)
 
 // 0x4655B0 — clamp a world point (x at +0, y at +8) into the game map
 // (y is clamped against the map width too, as in the original).
-struct S4655B0Map {
-    char pad_00[8];
-    int width_8;                  // +0x08
-    int height_c;                 // +0x0C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: S4655B0Map
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
 struct S4655B0Game {
     char pad_000[0x41c];
@@ -108,17 +104,17 @@ extern C_vt62C1E0* g_6645c4;
 MATCH_FUNC(0x4655B0)
 void __cdecl sub_4655B0(float* p)
 {
-    S4655B0Map* m = ((S4655B0Map*)((S4655B0Game*)g_6645c4)->world_41c->map_34);
+    C_vt6213C0* m = ((S4655B0Game*)g_6645c4)->world_41c->map_34;
     if (!m)
         return;
     if (p[0] < 0.0f)
         p[0] = 0.0f;
     if (p[2] < 0.0f)
         p[2] = 0.0f;
-    if ((float)m->width_8 <= p[0])
-        p[0] = (float)m->width_8 - 0.1f;
-    if ((float)m->height_c <= p[2])
-        p[2] = (float)m->width_8 - 0.1f;
+    if ((float)m->width <= p[0])
+        p[0] = (float)m->width - 0.1f;
+    if ((float)m->height <= p[2])
+        p[2] = (float)m->width - 0.1f;
 }
 
 // 0x465630 — split `n` into a near-square grid: *cols from floor(sqrt(n)),

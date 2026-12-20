@@ -998,13 +998,7 @@ struct T544AE0Tile {
     T544AE0Unit** list_14;        // +0x14
     char pad_18[0x1c - 0x18];
 };
-struct T544AE0Map {
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-    char pad_10[0x8e8c - 0x10];
-    T544AE0Tile** rows_8e8c;      // +0x8E8C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T544AE0Map
 #include "engine-late/C_vt62D238.hpp"   // folded: T543ED0World, T544AE0World
 class T544AE0Vis { public: char Get_5DDB50(int x, int y); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -1057,20 +1051,20 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
     int y = (int)u->y_3c;
     int y0 = y - 3;
     int y1 = y + 3;
-    T544AE0Map* map = ((T544AE0Map*)u->owner_0c->world_8c->map_34);
+    C_vt6213C0* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
         y0 = 0;
-    if (x1 >= map->w_08)
-        x1 = map->w_08 - 1;
-    if (y1 >= map->h_0c)
-        y1 = map->h_0c - 1;
+    if (x1 >= map->width)
+        x1 = map->width - 1;
+    if (y1 >= map->height)
+        y1 = map->height - 1;
     for (int i = x0; i <= x1; i++) {
         for (int j = y0; j <= y1; j++) {
             if (((T544AE0Vis*)actor_08->owner_0c->visible_88)->Get_5DDB50(i, j) != 0xf)
                 continue;
-            T544AE0Tile* tile = &map->rows_8e8c[j][i];
+            T544AE0Tile* tile = &((T544AE0Tile**)map->rows)[j][i];
             for (int k = 0; k < tile->count_0d; k++) {
                 T544AE0Unit* o = tile->list_14[k];
                 if (o->master_08->id_10 == 0x252

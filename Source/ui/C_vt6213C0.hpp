@@ -9,7 +9,7 @@
 struct M6213Tile {              // 0x1C bytes
     short f00;                  // +0x00 projected x+y (0x47C870)
     short f02;                  // +0x02 elevation-adjusted coordinate
-    unsigned char f04;          // +0x04 shade
+    unsigned char shade;          // +0x04 shade
     unsigned char terrain;      // +0x05
     unsigned char elev;         // +0x06 elevation (0x47DA10)
     unsigned char f07;          // +0x07 (0xCC = dirty, set by 0x47C740)
@@ -18,11 +18,12 @@ struct M6213Tile {              // 0x1C bytes
     unsigned char f0a;          // +0x0A
     unsigned char flags;        // +0x0B bit0 = borders a higher terrain; 0x60 = link kind
     unsigned char link_0c;      // +0x0C (dy index << 4) | dx index into 0x6530C0
-    char pad_0d;
+    unsigned char objCount;     // +0x0D objects on the tile
     unsigned char f0e;          // +0x0E (0xFF after 0x47C800)
     unsigned char f0f;          // +0x0F
     int f10;                    // +0x10
-    char pad_14[8];
+    class C_vt627094** objs;    // +0x14
+    char pad_18[4];
 };
 
 struct M6213Terrain {           // 0x1A0 bytes, array at map+0xB4
@@ -185,7 +186,23 @@ struct M6213Copy {
 // engine: RGE_Map (terrain/border records follow the DAT terrain/border layout)
 class C_vt6213C0 {
 public:
-    int vt_00;
+    // vtable 0x6213C0 (15 slots; the bodies are the non-virtual _ADDR methods below, the tribe
+    // map C_vt62B308 overrides +0x00..+0x10, +0x18..+0x20, +0x28, +0x2C, +0x38 and adds +0x3C..+0x44)
+    virtual C_vt6213C0* Delete_000(int flags);                          // +0x00 0x47B820
+    virtual void Load_004(int fd);                                      // +0x04 0x47C120
+    virtual void Make_008(int a1, int a2, int a3, int a4);              // +0x08 0x47C180
+    virtual bool Brush_00c(int x, int y, int w, int v);                 // +0x0C 0x47EAC0
+    virtual bool Line_010(int x0, int y0, int x1, int y1, int w, int v); // +0x10 0x47EB50
+    virtual bool Elev_014(int x, int y, int w, int v);                  // +0x14 0x47ECA0
+    virtual bool ElevLine_018(int x0, int y0, int x1, int y1, int w, int v); // +0x18 0x47ED40
+    virtual bool Plot_01c(int x, int y, int w, int v);                  // +0x1C 0x47EED0
+    virtual bool Line_020(int x0, int y0, int x1, int y1, int w, int v); // +0x20 0x47EEE0
+    virtual char Paste_024(int x, int y, int* minx, int* miny, int* maxx, int* maxy); // +0x24 0x47F030
+    virtual bool BrushLine_028(int x0, int y0, int x1, int y1);         // +0x28 0x47F260
+    virtual void Generate_02c(int w, int h, char* info, int seed);      // +0x2C 0x47FC30 (tribe 0x5995D0)
+    virtual void RandomMap_030(void* world, int w, int h, int a4, int a5); // +0x30 0x47FD50
+    virtual void Save_034(int fd);                                      // +0x34 0x4802A0
+    virtual void InitOffsets_038();                                     // +0x38 0x47BED0
     M6213Tile* tiles_04;        // +0x04 tile block (rows point into it)
     int width;                  // +0x08
     int height;                 // +0x0C
@@ -213,11 +230,11 @@ public:
     short nTerr_8ea8;           // +0x8EA8 terrain table rows (0x480430)
     short nBord_8eaa;           // +0x8EAA border table rows (0x480820)
     short f_8eac;  // +0x8EAC
-    short f_8eae;  // +0x8EAE
-    short f_8eb0;  // +0x8EB0
-    short tileH_8eb2;           // +0x8EB2 (0x482270)
-    short tileW_8eb4;           // +0x8EB4
-    short f_8eb6;  // +0x8EB6
+    short tileW_8eae;  // +0x8EAE
+    short tileH_8eb0;  // +0x8EB0
+    short halfTileY_8eb2;           // +0x8EB2 (0x482270)
+    short halfTileX_8eb4;           // +0x8EB4
+    short elevScale_8eb6;  // +0x8EB6
     short f_8eb8;  // +0x8EB8
     short f_8eba;  // +0x8EBA
     short f_8ebc;  // +0x8EBC
@@ -234,7 +251,7 @@ public:
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
     char pad_8ee0[4];
     void* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (C_vt6237E0, 0x47C120)
-    void* world_8ee8;           // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
+    C_vt62D238* world_8ee8;     // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
     char pad_8ef4[0x4];
@@ -282,8 +299,23 @@ public:
     void Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h);
     void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h);
     void GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter);
-    void SetTerrain_481AA0(void* world, int x, int y, unsigned char ter, int a, int b);
-    void Refresh_4817A0(int x0, int y0, int x1, int y1, int a, int b, int c);
+    void SetTerrain_481AA0(C_vt62D238* src, short x, short y, unsigned char terr, int a5, int a6);
+    void Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h, short delta,
+                        char apply);
+    // 0x47C210..0x481DA0 (bodies: ui/C_cluster_480C20.cpp)
+    int F_480F50(C_vt62D238* src, short y, short x, short only, int remove, int keepMin,
+                 int keepMax);
+    void F_481100(int v, C_vt62D238* src, short y, short x, int r, int mode);
+    char Slope_481DA0(short x, short y);
+    void New_47C210(class S480C20Player* pl, C_vt62D238* world, unsigned char terr, int w, int h);
+    void Resize_47C270(int w, int h);
+    void RefreshAll_47C850();
+    void Paint_481BA0(class S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
+                      unsigned char terr, char replace, int remove);
+    unsigned char TerrainAt_481740(short x, short y);
+    void PlaceUnits_480C20(class S480C20Player* pl, int unused, short y, short x, short only,
+                           int remove, int keepMin, int keepMax);
+    void Project_481410(short px, short py, struct S481410Tile* tile, float* outX, float* outY);
     void Load_47C120(int fd);
     void Make_47C180(int a1, int a2, int a3, int a4);
     void Reset_47C800();

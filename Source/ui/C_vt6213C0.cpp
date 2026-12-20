@@ -88,8 +88,8 @@ C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, 
     world_8ee8 = g_6645c4->world_41C;
     S8(0x8eae) = w;
     S8(0x8eb0) = h;
-    tileW_8eb4 = w / 2;
-    tileH_8eb2 = h / 2;
+    halfTileX_8eb4 = w / 2;
+    halfTileY_8eb2 = h / 2;
     S8(0x8eb6) = elev;
     int e = elev / 2;
     width = 0;
@@ -121,8 +121,8 @@ C_vt6213C0* C_vt6213C0::Ctor_47B840(char* bordName, char* terrName, int unused, 
     SetOff_4813D0(14, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), e);
     SetOff_4813D0(15, S8(0x8eae), S8(0x8eb0), e);
     SetOff_4813D0(16, S8(0x8eae), S8(0x8eb0), e);
-    SetOff_4813D0(17, tileW_8eb4, S8(0x8eb0), 0);
-    SetOff_4813D0(18, tileW_8eb4, S8(0x8eb0), 0);
+    SetOff_4813D0(17, halfTileX_8eb4, S8(0x8eb0), 0);
+    SetOff_4813D0(18, halfTileX_8eb4, S8(0x8eb0), 0);
     S8(0x8eb8) = 0;
     S8(0x8eba) = 0;
     nTerr_8ea8 = 0;
@@ -292,8 +292,8 @@ void C_vt6213C0::InitOffsets_47BED0()
 {
     S8(0x8eae) = 0x40;
     S8(0x8eb0) = 0x20;
-    tileW_8eb4 = 0x20;
-    tileH_8eb2 = 0x10;
+    halfTileX_8eb4 = 0x20;
+    halfTileY_8eb2 = 0x10;
     S8(0x8eb6) = 0x10;
     SetOff_4813D0(0, S8(0x8eae), S8(0x8eb0), 0);
     SetOff_4813D0(1, S8(0x8eae), S8(0x8eb6), -8);
@@ -312,8 +312,8 @@ void C_vt6213C0::InitOffsets_47BED0()
     SetOff_4813D0(14, S8(0x8eae), S8(0x8eb0) + S8(0x8eb6), 8);
     SetOff_4813D0(15, S8(0x8eae), S8(0x8eb0), 8);
     SetOff_4813D0(16, S8(0x8eae), S8(0x8eb0), 8);
-    SetOff_4813D0(17, tileW_8eb4, S8(0x8eb0), 0);
-    SetOff_4813D0(18, tileW_8eb4, S8(0x8eb0), 0);
+    SetOff_4813D0(17, halfTileX_8eb4, S8(0x8eb0), 0);
+    SetOff_4813D0(18, halfTileX_8eb4, S8(0x8eb0), 0);
 }
 #undef S8
 
@@ -363,7 +363,7 @@ void C_vt6213C0::Init_47C6B0(unsigned char terrain, unsigned char elev)
     for (int y = 0; y < height; y++) {
         M6213Tile* p = rows[y];
         for (int x = 0; x < width; x++) {
-            p->f04 = 0;
+            p->shade = 0;
             p->terrain = terrain;
             p->elev = elev;
             p->f00 = 0;
@@ -842,7 +842,7 @@ char C_vt6213C0::Project_47D410(float x, float y, int* sx, int* sy, char rel)
     float fy = y - iy;
     M6213Tile* t = &rows[iy][ix];
     float flag = 0.0f;
-    switch (t->f04) {
+    switch (t->shade) {
     case 0: r = 0.0f; break;
     case 1: if (fy + fx < 1.0f) r = fy; else r = 1.0f - fx; break;
     case 2: if (fy + fx < 1.0f) r = fx; else r = 1.0f - fy; flag = 1.0f; break;
@@ -863,8 +863,8 @@ char C_vt6213C0::Project_47D410(float x, float y, int* sx, int* sy, char rel)
     }
     float z = r + t->elev;
     float yy = flag + fy + 1.0f - fx + t->elev;
-    *sx = (int)((fy + fx) * tileW_8eb4) + t->f00;
-    *sy = (int)((yy - z) * tileH_8eb2) + t->f02;
+    *sx = (int)((fy + fx) * halfTileX_8eb4) + t->f00;
+    *sy = (int)((yy - z) * halfTileY_8eb2) + t->f02;
     if (rel) {
         *sx -= g_77221c;
         *sy -= g_772220;
@@ -895,14 +895,14 @@ void C_vt6213C0::SaveTiles_47D7E0(int fd)
 // 0x47D8B0 — load what 0x47D7E0 saved: resize (0x47C270), read the tile
 // bytes, then re-derive the elevation shading (0x4817A0) and repaint
 // (0x481BA0) the whole map.
-#include "ui/C_cluster_480C20.hpp"
+#include "ui/C_vt6213C0.hpp"
 MATCH_FUNC(0x47D8B0)
 void C_vt6213C0::LoadTiles_47D8B0(int fd, int unused)
 {
     int w, h;
     sub_4BE980(fd, (char*)&w, 4);
     sub_4BE980(fd, (char*)&h, 4);
-    ((C_cluster_480C20*)this)->Resize_47C270(w, h);
+    this->Resize_47C270(w, h);
     for (short y = 0; y < height; y++) {
         for (short x = 0; x < height; x++) {
             char t;
@@ -914,8 +914,8 @@ void C_vt6213C0::LoadTiles_47D8B0(int fd, int unused)
             rows[y][x].elev = e[0];
         }
     }
-    ((C_cluster_480C20*)this)->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
-    ((C_cluster_480C20*)this)->Paint_481BA0(0, 0, 0, 0, width - 1, height - 1, 0, 0, 0);
+    this->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
+    this->Paint_481BA0(0, 0, 0, 0, width - 1, height - 1, 0, 0, 0);
 }
 
 // 0x47D9E0 — map tile rows (+0x8E8C).
@@ -1173,7 +1173,7 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
             }
         }
     } while (Smooth_47DA10(x0, y0, x1, y1, h) || changed);
-    Refresh_4817A0(x0, y0, x1, y1, 0, 0, 0);
+    Elevate_4817A0(x0, y0, x1, y1, 0, 0, 0);
 }
 
 // 0x47E630 — grow terrain `ter` over [x0..x1]x[y0..y1] (grown by one per
@@ -1408,7 +1408,7 @@ char C_vt6213C0::Flip_47F9F0(char horiz)
 
 #endif
 
-#include "ui/C_cluster_480C20.hpp"
+#include "ui/C_vt6213C0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "globals.hpp"
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
@@ -1445,7 +1445,7 @@ void C_vt6213C0::RandomMap_47FC30(int w, int h, int a3, int a4)
     if (h < 0)
         h = height;
     sub_5FCA3B(seed);
-    ((C_cluster_480C20*)this)->New_47C210(0, (C_vt62D238*)world_8ee8, 0, w, h);
+    this->New_47C210(0, (C_vt62D238*)world_8ee8, 0, w, h);
     sub_5FCA3B(seed);
     TGen47FC30* g = new TGen47FC30(a3, -1);
     g->Run_04();
@@ -1487,7 +1487,7 @@ void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     if (h < 0)
         h = height;
     sub_5FCA3B(seed);
-    ((C_cluster_480C20*)this)->New_47C210(0, (C_vt62D238*)world, 0, w, h);
+    this->New_47C210(0, (C_vt62D238*)world, 0, w, h);
     sub_5FCA3B(seed);
     ((TGenVt47FD50*)zone_8ee4)->Setup_18(this, world, a4, a5, 1);
     sub_5FCA3B(seed);
@@ -1525,17 +1525,6 @@ bool C_vt6213C0::Brush_47EAC0(int x, int y, int w, int v)
 
 #ifndef MATCHED_NATIVE
 // Guest vtable 0x6213C0 view (the class itself has no C++ vptr).
-class C_vt6213C0_Vt {
-public:
-    virtual void s00();
-    virtual void s01();
-    virtual void s02();
-    virtual bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
-    virtual void s04();
-    virtual bool Elev_47ECA0(int x, int y, int w, int v);    // slot +0x14
-    virtual void s06();
-    virtual bool Plot_47EED0(int x, int y, int w, int v);    // slot +0x1C
-};
 
 // 0x47EB50 (slot +0x10) — clip the end points to the map, then step along
 // the line in unit increments and apply the slot +0x0C brush (half width)
@@ -1555,14 +1544,14 @@ bool C_vt6213C0::Line_47EB50(int x0, int y0, int x1, int y1, int w, int v)
     dy /= n;
     double x = x0;
     double y = y0;
-    ((C_vt6213C0_Vt*)this)->Brush_47EAC0(x0, y0, w, v);
+    this->Brush_00c(x0, y0, w, v);
     for (int i = 0; i < n; i++) {
         x += dx;
         y += dy;
-        ((C_vt6213C0_Vt*)this)->Brush_47EAC0((int)x, (int)y, w, v);
+        this->Brush_00c((int)x, (int)y, w, v);
     }
     if (x1 != x || y1 != y)
-        ((C_vt6213C0_Vt*)this)->Brush_47EAC0(x1, y1, w, v);
+        this->Brush_00c(x1, y1, w, v);
     return true;
 }
 #endif
@@ -1590,14 +1579,14 @@ bool C_vt6213C0::Line_47EEE0(int x0, int y0, int x1, int y1, int w, int v)
     dy /= n;
     double x = x0;
     double y = y0;
-    ((C_vt6213C0_Vt*)this)->Plot_47EED0(x0, y0, w, v);
+    this->Plot_01c(x0, y0, w, v);
     for (int i = 0; i < n; i++) {
         x += dx;
         y += dy;
-        ((C_vt6213C0_Vt*)this)->Plot_47EED0((int)x, (int)y, w, v);
+        this->Plot_01c((int)x, (int)y, w, v);
     }
     if (x1 != x || y1 != y)
-        ((C_vt6213C0_Vt*)this)->Plot_47EED0(x1, y1, w, v);
+        this->Plot_01c(x1, y1, w, v);
     return true;
 }
 #endif
@@ -1647,14 +1636,14 @@ bool C_vt6213C0::ElevLine_47ED40(int x0, int y0, int x1, int y1, int w, int v)
     dy /= n;
     double x = x0;
     double y = y0;
-    ((C_vt6213C0_Vt*)this)->Elev_47ECA0(x0, y0, w, v);
+    this->Elev_014(x0, y0, w, v);
     for (int i = 0; i < n; i++) {
         x += dx;
         y += dy;
-        ((C_vt6213C0_Vt*)this)->Elev_47ECA0((int)x, (int)y, w, v);
+        this->Elev_014((int)x, (int)y, w, v);
     }
     if (x1 != x || y1 != y)
-        ((C_vt6213C0_Vt*)this)->Elev_47ECA0(x1, y1, w, v);
+        this->Elev_014(x1, y1, w, v);
     if (x0 < x1) {
         x0 -= w;
         x1 += w;
@@ -1752,13 +1741,6 @@ char C_vt6213C0::Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int
 // line in unit increments and apply the slot +0x24 brush (0x47F030) at every
 // step and the exact end point while it grows the touched rect, then settle
 // (0x47E0D0) that rect.
-class C_vt6213C0_Vt24 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void s08();
-    virtual char Brush_47F030(int x, int y, int* minx, int* miny, int* maxx, int* maxy);   // slot +0x24
-};
 
 MATCH_FUNC(0x47F260)
 bool C_vt6213C0::BrushLine_47F260(int x0, int y0, int x1, int y1)
@@ -1778,14 +1760,14 @@ bool C_vt6213C0::BrushLine_47F260(int x0, int y0, int x1, int y1)
     dy /= n;
     double x = x0;
     double y = y0;
-    ((C_vt6213C0_Vt24*)this)->Brush_47F030(x0, y0, &minx, &miny, &maxx, &maxy);
+    this->Paste_024(x0, y0, &minx, &miny, &maxx, &maxy);
     for (int i = 0; i < n; i++) {
         x += dx;
         y += dy;
-        ((C_vt6213C0_Vt24*)this)->Brush_47F030((int)x, (int)y, &minx, &miny, &maxx, &maxy);
+        this->Paste_024((int)x, (int)y, &minx, &miny, &maxx, &maxy);
     }
     if (x1 != x || y1 != y)
-        ((C_vt6213C0_Vt24*)this)->Brush_47F030(x1, y1, &minx, &miny, &maxx, &maxy);
+        this->Paste_024(x1, y1, &minx, &miny, &maxx, &maxy);
     Settle_47E0D0(minx, miny, maxx, maxy, 4);
     return true;
 }
@@ -1915,11 +1897,12 @@ void C_vt6213C0::Save_480180(int fd)
 extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 struct M6213Sound { char pad_00[0xc]; short id_0c; };
 #ifndef MATCHED_NATIVE
+struct M6213Raw { int d[0x9158 / 4]; };
 MATCH_FUNC(0x4802A0)
 void C_vt6213C0::SaveBlock_4802A0(int fd)
 {
     C_vt6213C0* c = (C_vt6213C0*)sub_5F8FF0(1, 0x9158);
-    *c = *this;
+    *(M6213Raw*)c = *(M6213Raw*)this;   // the whole block, vptr included
     int i;
     for (i = 0; i < 32; i++) {
         if (trec[i].h.enabled) {
@@ -2211,8 +2194,8 @@ void C_vt6213C0::Edge_482080(int x, int y)
 MATCH_FUNC(0x482270)
 void C_vt6213C0::ToScreen_482270(short* sx, short* sy, float x, float y, float z, int ox, int oy)
 {
-    *sx = (short)((int)((x + y) * tileW_8eb4) + ox);
-    *sy = (short)((int)((y + 1.0f - x - z) * tileH_8eb2) - tileH_8eb2 + oy);
+    *sx = (short)((int)((x + y) * halfTileX_8eb4) + ox);
+    *sy = (short)((int)((y + 1.0f - x - z) * halfTileY_8eb2) - halfTileY_8eb2 + oy);
 }
 
 // Object-list block pool (size classes at +0x8F24, class table at +0x8F00).

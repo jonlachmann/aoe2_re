@@ -820,8 +820,8 @@ extern "C" double __cdecl floor(double);
 #include "types/game/T5836B0Units.h"
 class S409DE0P { public: float TargetX_409DE0(); float Get_409DF0(); };
 class S406170P { public: S409DE0P* CurrentAction_406170(); };
-class Map403740 { public: char M_481740(int x, int y); };
-struct W403740 { char pad_00[0x34]; Map403740* map_34; };
+#include "ui/C_vt6213C0.hpp"   // folded: Map403740
+struct W403740 { char pad_00[0x34]; C_vt6213C0* map_34; };
 struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
 struct M403740 { char pad_00[0x30]; unsigned char byte_30; };
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
@@ -859,7 +859,7 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
                 return r;
             }
             u = actor_08;
-            if (((P403740*)u->owner_0c)->world_8c->map_34->M_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
+            if (((P403740*)u->owner_0c)->world_8c->map_34->TerrainAt_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
                 ((C_vt61CE24*)target_10)->ActionState_408B90() != 0xb && ((C_vt61CE24*)target_10)->ActionState_408B90() != 4 &&
                 ((C_vt61CE24*)target_10)->ActionState_408B90() != 3)
             {

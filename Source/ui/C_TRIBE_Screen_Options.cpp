@@ -984,7 +984,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                 else if (mouse_834[2]->GetState_4AF9F0())
                     g_6645c4->M_421F90(1);
                 if (g_6645c4->world_41C->map_34)
-                    ((C_vt6213C0*)g_6645c4->world_41C->map_34)->Flush_482F10();
+                    g_6645c4->world_41C->map_34->Flush_482F10();
                 if (g_6645c4->slot_011())
                     ((C_vt621F6C*)g_6645c4->slot_011())->SetRedraw_20(2);
                 if (sound_8e8 != sound_8d8) {

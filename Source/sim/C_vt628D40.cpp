@@ -253,7 +253,7 @@ int C_vt628D40::Value_547F20()
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's
 // player whose type matches the unit type's +0x108 (code 8 via slot +0x58),
 // else move to the point (code 0xB inside the map border) / work it (4).
-class U628D40Map { public: char pad_00[8]; int w_08; int h_0c; };
+#include "ui/C_vt6213C0.hpp"   // folded: U628D40Map
 #include "engine-late/C_vt62D238.hpp"   // folded: U628D40World
 class U628D40Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
 class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
@@ -281,8 +281,8 @@ int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
     targetZ_28 = z;
     SetTarget_402960(0);
     if (x > 2.0f && y > 2.0f) {
-        U628D40Map* m = ((U628D40Map*)((U628D40Obj*)actor_08)->player_0c->world_8c->map_34);
-        if (m->w_08 - 2.0f > x && m->h_0c - 2.0f > y) {
+        C_vt6213C0* m = ((U628D40Obj*)actor_08)->player_0c->world_8c->map_34;
+        if (m->width - 2.0f > x && m->height - 2.0f > y) {
             SetState_4015F0(0xb);
             return 1;
         }

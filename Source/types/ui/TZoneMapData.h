@@ -2,13 +2,13 @@
 // Regenerate instead of editing; field comments list the other names views used.
 #pragma once
 
-class C_cluster_480C20;
+class C_vt6213C0;
 
 class TZoneMapData {
 public:
     void *maps_0;  // +0x0 (TZoneMap **)
     int count_4;  // +0x4
-    C_cluster_480C20 *map_8;  // +0x8
+    C_vt6213C0 *map_8;  // +0x8
     unsigned char Get_5EC090(int, int);  // aka M_5EC090
     int Count_5EC1F0(unsigned char);
     // 0x5EC440 Init_5EC440: TZoneMapList *(TZoneWorldMap *) __attribute__((thiscall)) (types not canonical)

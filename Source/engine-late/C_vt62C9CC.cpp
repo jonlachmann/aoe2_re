@@ -291,7 +291,7 @@ MATCH_FUNC(0x5C8A90)
 void C_vt62C9CC::LoadMap_5C8A90(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9)
 {
 #ifndef MATCHED_NATIVE
-    map_34 = (T5E5CF0Map*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
+    map_34 = (C_vt6213C0*)new TTribeMap(a1, a2, a3, a4, a5, a6, a7, a8);
     ((TTribeMap*)map_34)->LoadTerrainObjects_480AD0(a9);
 #endif
 }
@@ -380,7 +380,7 @@ MATCH_FUNC(0x5C8E00)
 void C_vt62C9CC::LoadMap_5C8E00(int fd, int a2)
 {
 #ifndef MATCHED_NATIVE
-    map_34 = (T5E5CF0Map*)new TTribeMap(fd, sounds_3c, 1);
+    map_34 = (C_vt6213C0*)new TTribeMap(fd, sounds_3c, 1);
 #endif
 }
 
@@ -3100,22 +3100,12 @@ int C_vt62C9CC::Get_5CF980(int index)
 // sub_5E3100 (VA 0x5E3100, 20 bytes) - member: forwards the byte arg to the
 // pointer at +0x34 (a settings store). Null does nothing.
 class Tc5E3100;
-class T47C1F0 {
-public:
-    char pad_00[0x8ecd];
-    unsigned char field_8ecd;
-    void SetByte_47C1F0(int v);
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T47C1F0, T47C200
 
 #include "engine-late/Tc5E3100.hpp"
 
 // sub_5E3120 (VA 0x5E3120, 20 bytes) - member: forwards the arg to the pointer
 // at +0x34 (the companion of sub_5E3100, a different store slot).
-class T47C200 {
-public:
-    char pad_00[0x8ecd];
-    void SetByte_47C200(int v);
-};
 
 
 // 0x5E7CB0 — two-argument thiscall on the pointer field at +0x34.
@@ -3128,14 +3118,14 @@ MATCH_FUNC(0x5E3100)
 void Tc5E3100::Other_5E3100(int v)
 {
     if (map_34 != 0)
-        ((T47C1F0*)map_34)->SetByte_47C1F0(v);
+        ((C_vt6213C0*)map_34)->SetByte_47C1F0(v);
 }
 
 MATCH_FUNC(0x5E3120)
 void Tc5E3120::Other_5E3120(int v)
 {
     if (map_34 != 0)
-        ((T47C200*)map_34)->SetByte_47C200(v);
+        ((C_vt6213C0*)map_34)->SetByte_47C200(v);
 }
 MATCH_FUNC(0x5E7CB0)
 void C_vt62D238::M_5E7CB0(int a1)
@@ -3158,5 +3148,5 @@ void C_vt62D238::M_5E4380(int arg)
 MATCH_FUNC(0x5E3BE0)
 void C_vt62D238::M_5E3BE0(int a, int b, int c, int d)
 {
-    ((T5E3BE0Sub*)map_34)->Vt_2(a, b, c, d);
+    map_34->Make_008(a, b, c, d);
 }

@@ -309,11 +309,7 @@ public:
     void Scroll_4AED80(float x, float y);
     void Jump_4ACA30(float x, float y, int a3);
 };
-struct TCmdMap {                  // world map (+0x34): tile width/height
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: TCmdMap
 #include "engine-late/C_vt62D238.hpp"   // folded: TCmdWorld
 class TCmdSnd {
 public:
@@ -991,14 +987,14 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
                 if (x < 0.0)
                     x = 1.0f;
                 else {
-                    float w = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->w_08;
+                    float w = (float)u->owner_0c->world_8c->map_34->width;
                     if (x >= w)
                         x = w - 1.0f;
                 }
                 if (y < 0.0)
                     y = 1.0f;
                 else {
-                    float h = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->h_0c;
+                    float h = (float)u->owner_0c->world_8c->map_34->height;
                     if (y >= h)
                         y = h - 1.0f;
                 }
@@ -1275,14 +1271,14 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
                 if (x < 0.0)
                     x = 1.0f;
                 else {
-                    float w = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->w_08;
+                    float w = (float)u->owner_0c->world_8c->map_34->width;
                     if (x >= w)
                         x = w - 1.0f;
                 }
                 if (y < 0.0)
                     y = 1.0f;
                 else {
-                    float h = (float)((TCmdMap*)u->owner_0c->world_8c->map_34)->h_0c;
+                    float h = (float)u->owner_0c->world_8c->map_34->height;
                     if (y >= h)
                         y = h - 1.0f;
                 }

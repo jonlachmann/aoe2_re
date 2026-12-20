@@ -2821,14 +2821,14 @@ void C_vt62B5A0::Start_59FD70()
         T59FD70Master* m = (T59FD70Master*)((TB5Proto**)masters_74)[idx];
         float hx = (m->sx_34 - (short)m->sx_34 > 0.0f) ? 0.5f : 0.0f;
         float hy = (m->sy_38 - (short)m->sy_38 > 0.0f) ? 0.5f : 0.0f;
-        float y = (float)(rand_5FCA45() * (((TB5Map*)world_8c->map_34)->h_0c - 30) / 32767 + 15) + hy;
-        float x = (float)(rand_5FCA45() * (((TB5Map*)world_8c->map_34)->w_08 - 30) / 32767 + 15) + hx;
+        float y = (float)(rand_5FCA45() * (world_8c->map_34->height - 30) / 32767 + 15) + hy;
+        float x = (float)(rand_5FCA45() * (world_8c->map_34->width - 30) / 32767 + 15) + hx;
         int tries;
         for (tries = 1; tries < 5000; tries++) {
             if (!m->Blocked_24(this, x, y, 0, 0, 1, 1, 1, 1, 1, 0, 0))
                 break;
-            y = (float)(rand_5FCA45() * (((TB5Map*)world_8c->map_34)->h_0c - 30) / 32767 + 15) + hy;
-            x = (float)(rand_5FCA45() * (((TB5Map*)world_8c->map_34)->w_08 - 30) / 32767 + 15) + hx;
+            y = (float)(rand_5FCA45() * (world_8c->map_34->height - 30) / 32767 + 15) + hy;
+            x = (float)(rand_5FCA45() * (world_8c->map_34->width - 30) / 32767 + 15) + hx;
         }
         if (tries < 5000) {
             TB5Obj* tc = m->Make_1C(this, x, y, 0);
@@ -2846,8 +2846,8 @@ void C_vt62B5A0::Start_59FD70()
                     int dx = rand_5FCA45() * 6 / 32767 - 3;
                     py = rand_5FCA45() * 3.0518509e-05f + dy + y;
                     px = rand_5FCA45() * 3.0518509e-05f + dx + x;
-                } while (py < 0.0f || ((TB5Map*)world_8c->map_34)->h_0c <= py
-                         || px < 0.0f || ((TB5Map*)world_8c->map_34)->w_08 <= px
+                } while (py < 0.0f || world_8c->map_34->height <= py
+                         || px < 0.0f || world_8c->map_34->width <= px
                          || ((T59FD70Master*)((TB5Proto**)masters_74)[type])->Blocked_24(this, px, py, 0, 0, 1, 1, 1, 1, 1, 0, 0));
                 ((T59FD70Master*)((TB5Proto**)masters_74)[type])->Make_1C(this, px, py, 0);
             }
@@ -2932,13 +2932,7 @@ struct T5A02F0Tile {              // 0x1C bytes
     T5A02F0Obj** objs_14;         // +0x14
     char pad_18[4];
 };
-struct T5A02F0Map {
-    char pad_00[8];
-    int w_08;                     // +0x08
-    int h_0c;                     // +0x0C
-    char pad_10[0x8e8c - 0x10];
-    T5A02F0Tile** rows_8e8c;      // +0x8E8C
-};
+#include "ui/C_vt6213C0.hpp"   // folded: T5A02F0Map
 class T5A02F0Vis { public: char Get_5DDB50(int x, int y); };
 struct T5A02F0List {
     char pad_00[4];
@@ -3009,12 +3003,12 @@ void Cv_5A02F0::MakeAi_5A02F0()
             y = (int)tc->y_3c;
         }
     }
-    for (int row = 0; row < ((T5A02F0Map*)world_8c->map_34)->h_0c; row++) {
-        for (int col = 0; col < ((T5A02F0Map*)world_8c->map_34)->w_08; col++) {
+    for (int row = 0; row < world_8c->map_34->height; row++) {
+        for (int col = 0; col < world_8c->map_34->width; col++) {
             char vis = vis_88->Get_5DDB50(col, row);
             if (vis) {
                 ai_1068->know_1658.Clear_55EB20(col, row);
-                T5A02F0Tile* tile = &((T5A02F0Map*)world_8c->map_34)->rows_8e8c[row][col];
+                T5A02F0Tile* tile = &((T5A02F0Tile**)world_8c->map_34->rows)[row][col];
                 if (tile && tile->count_0d > 0) {
                     for (int k = 0; k < tile->count_0d; k++) {
                         T5A02F0Obj* o = tile->objs_14[k];
@@ -3434,14 +3428,14 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
         if (plan) {
             if (strcmp(plan, none) == 0) {
                 ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
-                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", ((TB5Map*)world_8c->map_34)->w_08, ((TB5Map*)world_8c->map_34)->h_0c, 0, 0, 0);
+                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
             } else {
                 ((FnLog5A13A0_3)log_411630)(view_1068, "Loading city plan=%s.", plan);
-                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40(plan, ((TB5Map*)world_8c->map_34)->w_08, ((TB5Map*)world_8c->map_34)->h_0c, 0, 0, 0);
+                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40(plan, world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
             }
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
-            ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", ((TB5Map*)world_8c->map_34)->w_08, ((TB5Map*)world_8c->map_34)->h_0c, 0, 0, 0);
+            ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
         }
         ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_55F910();
         ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_55F940();
@@ -4937,7 +4931,7 @@ int C_vt62B5A0::Cost_5A4A70(TB5Obj* o)
         if (dy < 0.0f)
             dy = 0.0f;
         float d = (float)sqrt(dx * dx + dy * dy);
-        cost = (int)((d / ((TB5Map*)world_8c->map_34)->w_08 + 0.3f) * d * 0.46f + 0.5f);
+        cost = (int)((d / world_8c->map_34->width + 0.3f) * d * 0.46f + 0.5f);
     }
     return cost;
 }

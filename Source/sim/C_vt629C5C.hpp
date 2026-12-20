@@ -18,7 +18,7 @@ public:
     float Ratio_5DDCF0();
 };
 // World map (+0x34) and unit commander (+0x68) of the game world.
-class T629C5CMap { public: char M_481740(int x, int y); };
+#include "ui/C_vt6213C0.hpp"   // folded: T629C5CMap
 class T629C5CCmd {
 public:
     void Order_58E4A0(C_vt61CE24** objs, int n, int kind, int a, C_vt61CE24* target, float x, float y, int b);
@@ -37,7 +37,7 @@ public:
     char pad_14[0x24 - 0x14];
     float f24;                    // +0x24 (0x579AF0: x10 = notify time budget)
     char pad_28[0x34 - 0x28];
-    T629C5CMap* map_34;           // +0x34
+    C_vt6213C0* map_34;           // +0x34
     char pad_38[0x48 - 0x38];
     short count_48;               // +0x48 player count
     char pad_4a[0x4c - 0x4a];

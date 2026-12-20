@@ -3,7 +3,7 @@
 // 5 conflicts (docs/type_layouts.md)
 #pragma once
 
-class C_cluster_480C20;
+class C_vt6213C0;
 class C_cluster_487370;
 class C_cluster_524420;
 class C_vt621EC8;
