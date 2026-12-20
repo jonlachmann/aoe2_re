@@ -463,7 +463,7 @@ void* T51E7F0Entry::Cache_51F360(int index)
     if (index < 0 || index >= count_18)
         return 0;
     if (!frame_buf_08) {
-        frame_buf_08 = sub_5F8F60(count_18 * 4);
+        frame_buf_08 = (TFrameCache51FA10**)sub_5F8F60(count_18 * 4);
         for (int i = 0; i < count_18; i++)
             ((void**)frame_buf_08)[i] = 0;
     }
@@ -718,12 +718,12 @@ struct TFrameCache51FA10 {
 MATCH_FUNC(0x51FA10)
 char T51E7F0Entry::FreeCache_51FA10(int index)
 {
-    if (!((TFrameCache51FA10**)frame_buf_08)[index])
+    if (!frame_buf_08[index])
         return 0;
-    if (((TFrameCache51FA10**)frame_buf_08)[index]->buf_0c)
-        sub_5F90B0(((TFrameCache51FA10**)frame_buf_08)[index]->buf_0c);
-    if (((TFrameCache51FA10**)frame_buf_08)[index]->buf_10)
-        sub_5F90B0(((TFrameCache51FA10**)frame_buf_08)[index]->buf_10);
-    sub_5F90B0(((TFrameCache51FA10**)frame_buf_08)[index]);
+    if (frame_buf_08[index]->buf_0c)
+        sub_5F90B0(frame_buf_08[index]->buf_0c);
+    if (frame_buf_08[index]->buf_10)
+        sub_5F90B0(frame_buf_08[index]->buf_10);
+    sub_5F90B0(frame_buf_08[index]);
     return 1;
 }

@@ -2593,7 +2593,7 @@ void C_vt6213C0::InitShapes_482D90(int* res)
         for (int k = 0; k < 17; k++)
             shapes_9114[k] = (T51E7F0Entry*)new M6213Shape(res_9034[0xe7 + k]);
     } else {
-        cache_903c = operator new(cap_9040 * 8);
+        cache_903c = (M6213CNode*)operator new(cap_9040 * 8);
         memset(cache_903c, 0, cap_9040 * 8);
         for (int k = 0; k < 17; k++)
             shapes_9114[k] = 0;
@@ -2701,14 +2701,14 @@ void C_vt6213C0::Flush_482F10()
         }
     }
     for (int i = 0; i < n_9044; i++) {
-        M6213CObj* o = ((M6213CNode*)cache_903c)[i].p;
+        M6213CObj* o = cache_903c[i].p;
         if (o) {
             T51E7F0Entry* s = o->shape;
             if (s) {
                 s->Dtor_51EAE0();
                 sub_5F90B0(s);
             }
-            ((M6213CNode*)cache_903c)[i].p->shape = 0;
+            cache_903c[i].p->shape = 0;
         }
     }
     for (k = 0; k < 17; k++) {
@@ -2783,7 +2783,7 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
     }
     if (n_9044 < cap_9040) {
         o->shape = (T51E7F0Entry*)new M6213Shape(((M6213View*)res_9034)->res_39c[k]);
-        n = &((M6213CNode*)cache_903c)[n_9044];
+        n = &cache_903c[n_9044];
         n->p = o;
         n->next = 0;
         if (!tab_9048[k])

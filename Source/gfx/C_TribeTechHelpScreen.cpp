@@ -1169,7 +1169,7 @@ int C_TribeTechHelpScreen::Mouse_451860(int a1, int x, int y, int a4, int a5)
     if (M_4598F0(x, y) == 1) {
         fe20 = 1;
         fe40 = 1;
-        fe44 = fe18;
+        fe44 = (TTechCell*)fe18;
         fe28 = 0;
         popup_1c7c->SetActive_14(1);
         fddc = 0;
@@ -1260,7 +1260,7 @@ int C_TribeTechHelpScreen::Idle_451A60()
         M_4598F0(x, y);
         fe20 = 1;
         fe40 = 1;
-        fe44 = fe18;
+        fe44 = (TTechCell*)fe18;
         fe28 = 0;
         fe34 = x;
         fe38 = y;
@@ -3660,11 +3660,11 @@ void C_TribeTechHelpScreen::DrawLines_458120()
 WIP_FUNC(0x458960)
 void C_TribeTechHelpScreen::DrawHighlight_458960()
 {
-    if (!fe40 || !fe44 || ((TTechCell*)fe44)->f284 < 0 || ((TTechCell*)fe44)->f280 < 0)
+    if (!fe40 || !fe44 || fe44->f284 < 0 || fe44->f280 < 0)
         return;
     if (!render_area_20->Lock_45FD90("TribeTechHelpScreen::draw_highlight", 1))
         return;
-    TTechCell* item = (TTechCell*)fe44;
+    TTechCell* item = fe44;
     int w;
     int h;
     if (item->kind_204 == 1) {
@@ -3734,7 +3734,7 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
             }
         }
     }
-    item = (TTechCell*)fe44;
+    item = fe44;
     if ((item->kind_204 == 3 || item->kind_204 == 4) && item->f25c == 0) {
         item = (TTechCell*)FindItem_459C90(item->fc, 1);
         while (item) {

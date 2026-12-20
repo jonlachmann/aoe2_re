@@ -298,7 +298,7 @@ public:
     int fe38;                     // +0xE38
     unsigned long fe3c;           // +0xE3C creation time
     int fe40;                     // +0xE40
-    int fe44;                     // +0xE44
+    TTechCell* fe44;                     // +0xE44
     int fe48;                     // +0xE48
     int fe4c;                     // +0xE4C
     int fe50;                     // +0xE50

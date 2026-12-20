@@ -10,6 +10,7 @@ class C_cluster_522EB0;                  // 0x68-byte clip-span builder
 typedef C_cluster_522EB0 TClipSpan;      // (sim/C_cluster_522EB0.hpp)
 struct TSpan;      // span list node (draw_area.cpp)
 
+struct DANode;
 class TDrawArea {
 public:
     DDObj* DrawSystem_0;           // 0x00  draw system / display object (type tag at [obj+0x3c])
@@ -34,7 +35,7 @@ public:
     unsigned char* DescSurface_64;  // 0x64  desc lpSurface (the locked pixel pointer)
     char pad_68[0xA8 - 0x68];
     unsigned long DescCaps_A8;   // 0xA8  status flags (bit 0x800 tested)
-    void* ListNode_AC;           // 0xAC  draw-system list node (built by 0x45FB60)
+    DANode* ListNode_AC;           // 0xAC  draw-system list node (built by 0x45FB60)
     char* Name;               // 0xB0  strdup'd name
     unsigned char* RowBase_B4;  // 0xB4  row-pointer base mirrored from Bits
     char pad_B8[0xBC - 0xB8];

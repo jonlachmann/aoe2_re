@@ -485,7 +485,7 @@ MATCH_FUNC(0x40B3E0)
 int C_vt61D328::Count_40B3E0(int a, int b)
 {
     int n = 0;
-    for (N40B3B0* p = (N40B3B0*)list_f0.field_6c; p != (N40B3B0*)&list_f0 && p; p = p->next_6c)
+    for (N40B3B0* p = list_f0.field_6c; p != (N40B3B0*)&list_f0 && p; p = p->next_6c)
         if (p->Get_48F970() == a && p->Get_40A310() == b
             && (p->Get_40A330() == 1 || p->Get_40A320() == 1))
             n++;
@@ -496,13 +496,13 @@ int C_vt61D328::Count_40B3E0(int a, int b)
 MATCH_FUNC(0x40B440)
 void C_vt61D328::Clear_40B440()
 {
-    N40B3B0* n = (N40B3B0*)list_f0.field_6c;
+    N40B3B0* n = list_f0.field_6c;
     while (n != (N40B3B0*)&list_f0 && n) {
         N40B3B0* next = n->next_6c;
         n->Delete(1);
         n = next;
     }
-    list_f0.field_6c = (int)&list_f0;
+    list_f0.field_6c = (N40B3B0*)(int)&list_f0;
     list_f0.field_70 = (int)&list_f0;
 }
 
@@ -510,7 +510,7 @@ void C_vt61D328::Clear_40B440()
 MATCH_FUNC(0x40B480)
 N40B3B0* C_vt61D328::Find_40B480(int id)
 {
-    for (N40B3B0* n = (N40B3B0*)list_f0.field_6c; n != (N40B3B0*)&list_f0 && n; n = n->next_6c)
+    for (N40B3B0* n = list_f0.field_6c; n != (N40B3B0*)&list_f0 && n; n = n->next_6c)
         if (n->Id_47DA00() == id)
             return n;
     return 0;

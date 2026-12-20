@@ -166,12 +166,12 @@ MATCH_FUNC(0x45FA20)
 void TDrawArea::Destroy_45FA20()
 {
     if (ListNode_AC != 0) {
-        if (DrawSystem_0 != 0 && (DANode*)ListNode_AC == DrawSystem_0->field_14)
-            DrawSystem_0->field_14 = ((DANode*)ListNode_AC)->next_8;
-        if (((DANode*)ListNode_AC)->prev_4 != 0)
-            ((DANode*)ListNode_AC)->prev_4->next_8 = ((DANode*)ListNode_AC)->next_8;
-        if (((DANode*)ListNode_AC)->next_8 != 0)
-            ((DANode*)ListNode_AC)->next_8->prev_4 = ((DANode*)ListNode_AC)->prev_4;
+        if (DrawSystem_0 != 0 && ListNode_AC == DrawSystem_0->field_14)
+            DrawSystem_0->field_14 = ListNode_AC->next_8;
+        if (ListNode_AC->prev_4 != 0)
+            ListNode_AC->prev_4->next_8 = ListNode_AC->next_8;
+        if (ListNode_AC->next_8 != 0)
+            ListNode_AC->next_8->prev_4 = ListNode_AC->prev_4;
         free(ListNode_AC);
         ListNode_AC = 0;
     }
@@ -229,7 +229,7 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
         if (ListNode_AC == 0)
         {
             void* p = sub_5F8FF0(1, 0xc);
-            ListNode_AC = p;
+            ListNode_AC = (DANode*)p;
             if (p == 0)
                 return 0;
             ((TDrawNode*)p)->field_0 = (int)this;

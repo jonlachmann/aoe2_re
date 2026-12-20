@@ -185,6 +185,7 @@ struct M6213Copy {
 
 // engine: RGE_Map (terrain/border records follow the DAT terrain/border layout)
 class TGenVt47FD50;
+struct M6213CNode;
 class C_vt6213C0 {
 public:
     // vtable 0x6213C0 (15 slots; the bodies are the non-virtual _ADDR methods below, the tribe
@@ -264,7 +265,7 @@ public:
     M6213Pool pools[4];         // +0x8F24
     int* res_9034;              // +0x9034 shape resource ids (+0x39C: 17 ids)
     int preload_9038;           // +0x9038 low memory: preload the 17 shapes
-    void* cache_903c;           // +0x903C shape cache (cap_9040 x 8 bytes)
+    M6213CNode* cache_903c;           // +0x903C shape cache (cap_9040 x 8 bytes)
     int cap_9040;               // +0x9040
     int n_9044;                 // +0x9044
     int tab_9048[17];           // +0x9048

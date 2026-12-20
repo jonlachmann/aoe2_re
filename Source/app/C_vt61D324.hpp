@@ -7,9 +7,10 @@
 #include "Function.hpp"
 #include "C_vt61D320.hpp"
 
+class N40B3B0;
 class C_vt61D324 : public C_vt61D320 {
 public:
-    int field_6c;                 // +0x6C
+    N40B3B0* field_6c;                 // +0x6C
     int field_70;                 // +0x70
     int field_74;                 // +0x74
     int field_78;                 // +0x78
