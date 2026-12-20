@@ -285,7 +285,7 @@ void C_tpnl_tim::Draw_5AC770()
     if (cached_16c && draw_area_138)
     {
         draw_area_138->SetMode_460EC0(1, 1);
-        draw_area_138->Blt_460880((TDrawArea*)render_area_20, rect_15c.x, rect_15c.y,
+        draw_area_138->Blt_460880(render_area_20, rect_15c.x, rect_15c.y,
                                                 rect_14c, 1);
         draw_area_138->SetMode_460EC0(0, 1);
         goto done;
@@ -460,9 +460,9 @@ int C_tpnl_tim::Render_5ACDD0()
     if (!draw_area_138->GetDC_45FE50("tpnl_tim::render_to_image_buffer"))
         return 0;
     draw_area_138->SetClipRect_460660(&rect_x_13c);
-    SelectClipRgn((void*)draw_area_138->DC_38, (void*)old_draw_134);
-    oldFont = SelectObject((void*)draw_area_138->DC_38, (void*)font_f8);
-    SetBkMode((void*)draw_area_138->DC_38, 1);
+    SelectClipRgn(draw_area_138->DC_38, (void*)old_draw_134);
+    oldFont = SelectObject(draw_area_138->DC_38, (void*)font_f8);
+    SetBkMode(draw_area_138->DC_38, 1);
     if (icon_state_10c == 1)
     {
         int s = cur_value_124;
@@ -519,24 +519,24 @@ int C_tpnl_tim::Render_5ACDD0()
         }
         fmt = 0x22;
     }
-    SetTextColor((void*)draw_area_138->DC_38, shade_100);
+    SetTextColor(draw_area_138->DC_38, shade_100);
     int l = 1;
     int t = 1;
     int w = width_14 - 2;
     int h = height_18 - 2;
     SetRect(rc, l - 1, t - 1, l + w - 2, t + h - 2);
-    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
+    DrawTextA(draw_area_138->DC_38, buf, -1, rc, fmt);
     SetRect(rc, l - 1, t + 1, l + w - 2, t + h);
-    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
+    DrawTextA(draw_area_138->DC_38, buf, -1, rc, fmt);
     SetRect(rc, l + 1, t - 1, l + w, t + h - 2);
-    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
+    DrawTextA(draw_area_138->DC_38, buf, -1, rc, fmt);
     SetRect(rc, l + 1, t + 1, l + w, t + h);
-    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
-    SetTextColor((void*)draw_area_138->DC_38, color_fc);
+    DrawTextA(draw_area_138->DC_38, buf, -1, rc, fmt);
+    SetTextColor(draw_area_138->DC_38, color_fc);
     SetRect(rc, l, t, l + w - 1, t + h - 1);
-    DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
-    SelectObject((void*)draw_area_138->DC_38, oldFont);
-    SelectClipRgn((void*)draw_area_138->DC_38, 0);
+    DrawTextA(draw_area_138->DC_38, buf, -1, rc, fmt);
+    SelectObject(draw_area_138->DC_38, oldFont);
+    SelectClipRgn(draw_area_138->DC_38, 0);
     draw_area_138->ReleaseDC_45FEA0("tpnl_tim::render_to_image_buffer");
     rect_14c[0] = 0;
     rect_14c[1] = 0;

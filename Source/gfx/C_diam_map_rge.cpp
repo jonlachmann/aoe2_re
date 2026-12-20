@@ -408,7 +408,7 @@ MATCH_FUNC(0x444210)
 void C_diam_map_rge::ReleaseArea_444210()
 {
     if (area_16c && restored_168) {
-        delete (TDrawArea*)area_16c;
+        delete area_16c;
         area_16c = 0;
         restored_168 = 0;
     }
@@ -419,17 +419,17 @@ MATCH_FUNC(0x444260)
 int C_diam_map_rge::CreateImage_444260()
 {
     if (area_16c == 0) {
-        area_16c = (TDrawArea*)new TDrawArea((char*)"Diamond map (restored)", 0);
+        area_16c = new TDrawArea((char*)"Diamond map (restored)", 0);
         if (area_16c == 0)
             return 0;
-        if (!((TDrawArea*)area_16c)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0)) {
-            delete (TDrawArea*)area_16c;
+        if (!area_16c->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0)) {
+            delete area_16c;
             area_16c = 0;
             return 0;
         }
         restored_168 = 1;
     } else if (restored_168)
-        ((TDrawArea*)area_16c)->SetSize_45FED0(width_14, height_18, 0);
+        area_16c->SetSize_45FED0(width_14, height_18, 0);
     return 1;
 }
 
@@ -485,7 +485,7 @@ void C_diam_map_rge::ClearImage_444540()
 {
     if (!area_16c->Lock_45FD90("diam_map::clear_image", 1))
         return;
-    TDrawArea* a = (TDrawArea*)area_16c;
+    TDrawArea* a = area_16c;
     short y0 = y0_138;
     unsigned char* row;
     short pitch;

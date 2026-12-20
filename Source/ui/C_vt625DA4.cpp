@@ -824,10 +824,10 @@ void C_vt625DA4::DrawSequence_501F70()
                     d->fade_34 = fade_mode_b70 > 1 ? 99 : 0;
                 SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                 if (d->fade_34 > 0) {
-                    ((TDrawArea*)render_area_20)->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
+                    render_area_20->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
                                                             blend_area_b80, d->fade_34);
                 } else {
-                    back_area_b78->Blt_460880((TDrawArea*)render_area_20, r[0], r[1], r, 0);
+                    back_area_b78->Blt_460880(render_area_20, r[0], r[1], r, 0);
                     back_area_b78->Blt_460880(pic_area_b7c, r[0], r[1], r, 0);
                     d->field_08 = 4;
                 }
@@ -860,8 +860,8 @@ void C_vt625DA4::DrawSequence_501F70()
             any = 1;
             if (d->fade_34 == 0) {
                 if (d->text_28 && pic_area_b7c->GetDC_45FE50("scr_multim::pe")) {
-                    SetBkMode((void*)pic_area_b7c->DC_38, 1);
-                    SetTextColor((void*)pic_area_b7c->DC_38, d->color_2c);
+                    SetBkMode(pic_area_b7c->DC_38, 1);
+                    SetTextColor(pic_area_b7c->DC_38, d->color_2c);
                     int font;
                     switch (d->frame_24) {
                     case 1: font = 0x10; break;
@@ -871,10 +871,10 @@ void C_vt625DA4::DrawSequence_501F70()
                     case 0: font = 0xf; break;
                     default: font = 0xf; break;
                     }
-                    void* old = SelectObject((void*)pic_area_b7c->DC_38, *(void**)g_6645c4->Font_41F6A0(font));
+                    void* old = SelectObject(pic_area_b7c->DC_38, *(void**)g_6645c4->Font_41F6A0(font));
                     SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
-                    DrawTextA((void*)pic_area_b7c->DC_38, (const char*)d->text_28, -1, r, 0x10);
-                    SelectObject((void*)pic_area_b7c->DC_38, old);
+                    DrawTextA(pic_area_b7c->DC_38, (const char*)d->text_28, -1, r, 0x10);
+                    SelectObject(pic_area_b7c->DC_38, old);
                     pic_area_b7c->ReleaseDC_45FEA0("scr_multim::pe");
                 }
                 d->fade_34 = fade_mode_b70 > 1 ? 1 : 100;
@@ -889,10 +889,10 @@ void C_vt625DA4::DrawSequence_501F70()
             if (d && d->field_08 == 1 && d->fade_34 > 1) {
                 SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                 if (d->fade_34 < 100) {
-                    ((TDrawArea*)render_area_20)->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
+                    render_area_20->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
                                                             blend_area_b80, d->fade_34);
                 } else {
-                    pic_area_b7c->Blt_460880((TDrawArea*)render_area_20, r[0], r[1], r, 1);
+                    pic_area_b7c->Blt_460880(render_area_20, r[0], r[1], r, 1);
                     d->field_08 = 2;
                 }
             }
@@ -924,12 +924,12 @@ void C_vt625DA4::DrawSequence_501F70()
     }
     if (level >= 100) {
         SetRect(r, field_b60[0], field_b60[1], field_b60[2], field_b60[3]);
-        pic_area_b7c->Blt_460880((TDrawArea*)render_area_20, r[0], r[1], r, 1);
+        pic_area_b7c->Blt_460880(render_area_20, r[0], r[1], r, 1);
         return;
     }
     if (level != -1) {
         SetRect(r, field_b60[0], field_b60[1], field_b60[2], field_b60[3]);
-        ((TDrawArea*)render_area_20)->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
+        render_area_20->BlendBlt_462250(r[0], r[1], r, pic_area_b7c, back_area_b78,
                                                 blend_area_b80, level);
     }
 }

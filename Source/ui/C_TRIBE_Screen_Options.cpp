@@ -3880,9 +3880,9 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
             {
                 int x = rect[2] - 6;
                 int y = rect[3] - 1;
-                ((TDrawArea*)render_area_20)->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
+                render_area_20->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
                 y++;
-                ((TDrawArea*)render_area_20)->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
+                render_area_20->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
                 render_area_20->Unlock_45FE10(0x6553b0);
             }
         }

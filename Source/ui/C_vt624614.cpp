@@ -251,7 +251,7 @@ int C_vt624614::Idle_4D64B0()
                     rgb_bfc[1] = 0;
                     rgb_bfc[2] = 0;
                     if (!palette_210)
-                        ((TDrawArea*)render_area_20)->CopyPalette_461C70(pal_7fc);
+                        render_area_20->CopyPalette_461C70(pal_7fc);
                     else
                         GetPaletteEntries((void*)palette_210, 0, 0x100, pal_7fc);
                     FadeStart_4D6D40((S4D6D40Area*)render_area_20, *(int*)rgb_bfc, 0.5f, 1, 0, 0xff, -1);

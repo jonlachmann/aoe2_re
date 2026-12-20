@@ -1446,7 +1446,7 @@ MATCH_FUNC(0x5D3CC0)
 void C_view::FreeBack_5D3CC0()
 {
     if (back) {
-        delete (TDrawArea*)back;
+        delete back;
         back = 0;
     }
 }
@@ -1459,13 +1459,13 @@ int C_view::Sub_5D3CF0()
     if (this->pnl_wid == 0 && this->pnl_hgt == 0)
         return 1;
     if (this->back == 0) {
-        this->back = (TDrawArea*)new TDrawArea("Terrain Buffer", 0);
+        this->back = new TDrawArea("Terrain Buffer", 0);
         if (this->back)
-            ((TDrawArea*)this->back)->Attach_45FB60((int)this->render_area->DrawSystem_0, this->pnl_wid,
+            this->back->Attach_45FB60((int)this->render_area->DrawSystem_0, this->pnl_wid,
                                                this->pnl_hgt, 1, 0);
     }
     if (this->back && this->pnl_hgt > 0) {
-        ((TDrawArea*)this->back)->SetSize_45FED0(this->pnl_wid, this->pnl_hgt, 1);
+        this->back->SetSize_45FED0(this->pnl_wid, this->pnl_hgt, 1);
         this->buf_x = 0;
         this->buf_y = 0;
         this->back->RotateRowPtrs_460570(0, 0);
@@ -3300,7 +3300,7 @@ void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsi
         if ((flags & 0x10) == 0x10) {
             g_74079c = 1;
             sub_619780(0xff00ff, 0x28002800, 0xff00ff00, 0x280028);
-            shape->Draw_51EFF0((TDrawArea*)area_100, dx, dy, frame, 0);
+            shape->Draw_51EFF0(area_100, dx, dy, frame, 0);
             sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             g_74079c = 0;
             return;
@@ -3316,14 +3316,14 @@ void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsi
             if (lit) {
                 area_100->CurClipSpans_D0 = (TClipSpan*)(f190);
                 g_74079c = 1;
-                shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+                shape->Draw_51EFF0(area_100, x, y, frame, 0);
                 g_74079c = 0;
             }
             if (flags & 0xa0)
                 g_74079c = 1;
             if (fog) {
                 area_100->CurClipSpans_D0 = (TClipSpan*)(clip_18c);
-                shape->Draw_51EFF0((TDrawArea*)area_100, x, y, frame, 0);
+                shape->Draw_51EFF0(area_100, x, y, frame, 0);
             }
             area_100->CurClipSpans_D0 = (TClipSpan*)(((int)area_100->ClipSpans_CC));
             sub_619780(0xff00ff, 0, 0xff00ff00, 0);

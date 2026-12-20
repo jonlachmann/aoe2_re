@@ -1353,7 +1353,7 @@ int C_vt62C7CC::KeyScroll_5C7E60()
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
-    if (GetForegroundWindow() != ((G7E60Wnd*)area_20)->hwnd_4 || !active_78)
+    if (GetForegroundWindow() != area_20->Wnd_4 || !active_78)
         goto fail;
     {
         unsigned char keys[256];
@@ -1455,7 +1455,7 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
-    if (GetForegroundWindow() != ((G7E60Wnd*)area_20)->hwnd_4 || !active_78)
+    if (GetForegroundWindow() != area_20->Wnd_4 || !active_78)
         goto fail;
     {
         G7E60World* world = g_G7E60_6645C4->world_24;

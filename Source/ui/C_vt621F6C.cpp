@@ -338,7 +338,7 @@ void S4A1E50::M_4A1E50(int a1, short a2)
 MATCH_FUNC(0x4A2060)
 int C_vt621F6C::Get_4A2060()
 {
-    return *(int*)((char*)this + 0x1c);
+    return ((int)this->name_1c);
 }
 
 MATCH_FUNC(0x4A21A0)

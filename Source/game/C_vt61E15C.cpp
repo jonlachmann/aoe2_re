@@ -75,7 +75,7 @@ void __cdecl FadePalette_422FF0(TDrawArea* area, int target, float duration, cha
     }
     if (src == 0)
     {
-        ((TDrawArea*)area)->CopyPalette_461C70((int*)from);
+        area->CopyPalette_461C70((int*)from);
     }
     else
     {

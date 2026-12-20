@@ -3323,11 +3323,11 @@ void C_TribeTechHelpScreen::Draw_457760()
     switch (fddc) {
     case 1: {
         r = *(TPanelRect*)btn_1c6c->clip_rect_24;
-        area_82c->Blt_460880((TDrawArea*)render_area_20, r.left, r.top, 0, 0);
+        area_82c->Blt_460880(render_area_20, r.left, r.top, 0, 0);
         r = *(TPanelRect*)btn_1c70->clip_rect_24;
-        area_830->Blt_460880((TDrawArea*)render_area_20, r.left, r.top, 0, 0);
+        area_830->Blt_460880(render_area_20, r.left, r.top, 0, 0);
         r = *(TPanelRect*)btn_1c74->clip_rect_24;
-        area_834->Blt_460880((TDrawArea*)render_area_20, r.left, r.top, 0, 0);
+        area_834->Blt_460880(render_area_20, r.left, r.top, 0, 0);
         TPanelRect s;
         if (fe08 == 2) {
             s.top = fdc4;
@@ -3435,11 +3435,11 @@ void C_TribeTechHelpScreen::Draw_457760()
     }
     render_area_20->SetClipBounds_460740(fdc0, fdc4, fdb8 + fdc0, fdbc + fdc4);
     r = *(TPanelRect*)btn_1c6c->clip_rect_24;
-    render_area_20->Blt_460880((TDrawArea*)area_82c, 0, 0, &r.left, 0);
+    render_area_20->Blt_460880(area_82c, 0, 0, &r.left, 0);
     r = *(TPanelRect*)btn_1c70->clip_rect_24;
-    render_area_20->Blt_460880((TDrawArea*)area_830, 0, 0, &r.left, 0);
+    render_area_20->Blt_460880(area_830, 0, 0, &r.left, 0);
     r = *(TPanelRect*)btn_1c74->clip_rect_24;
-    render_area_20->Blt_460880((TDrawArea*)area_834, 0, 0, &r.left, 0);
+    render_area_20->Blt_460880(area_834, 0, 0, &r.left, 0);
     civs_1cd4->Redraw_4B1710();
     btn_1c6c->DrawSelf_4AFAA0();
     btn_1c70->DrawSelf_4AFAA0();

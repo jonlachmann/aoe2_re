@@ -179,10 +179,10 @@ void TDrawArea::Destroy_45FA20()
         if (DC_38 != 0) {
             if (Bitmap_10 != 0) {
                 if (OldBitmap_14 != 0)
-                    SelectObject((void*)DC_38, (void*)OldBitmap_14);
+                    SelectObject(DC_38, (void*)OldBitmap_14);
                 DeleteObject((void*)Bitmap_10);
             }
-            DeleteDC((void*)DC_38);
+            DeleteDC(DC_38);
         }
     } else if (Surface_3C != 0 && UsePrimary_F0 == 0) {
         Surface_3C->lpVtbl->fn_08(Surface_3C);
@@ -233,8 +233,8 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
             if (p == 0)
                 return 0;
             ((TDrawNode*)p)->field_0 = (int)this;
-            *(int*)((char*)ListNode_AC + 4) = 0;
-            *(int*)((char*)ListNode_AC + 8) = 0;
+            ListNode_AC->prev_4 = 0;
+            ListNode_AC->next_8 = 0;
             if (((TDrawSysList*)DrawSystem_0)->field_14 == 0)
                 ((TDrawSysList*)DrawSystem_0)->field_14 = (TDrawNode*)ListNode_AC;
             else
@@ -243,7 +243,7 @@ int TDrawArea::Attach_45FB60(int a1, int a2, int a3, int a4, int a5)
                 while (n->field_8 != 0)
                     n = n->field_8;
                 n->field_8 = (TDrawNode*)ListNode_AC;
-                *(int*)((char*)ListNode_AC + 4) = (int)n;
+                *(int*)&ListNode_AC->prev_4 = (int)n;
             }
         }
         if (DrawSystem_0->type_3C == 1)
