@@ -908,3 +908,101 @@ the tribe now calls by their real symbols.
   move-method them into C_vt62B5A0 (SetStance_5A47A0 downcasts `this` for the stance bytes today).
 - The colour record and the sprite API (above); T627094Target -> C_cluster_525610.
 - Not attempted: the 22 unit slot disagreements, the C_vt61E328 split, the 12 master / 1 task leftover views.
+
+## Cleanup batch 6: one world class, one colour record, tribe methods (2026-12-20, branch types-clean6)
+
+Three gated groups (rename.py check: full match.py [6723/6723], no WIP worse, check_calls 0 MATCH mismatches,
+native compile of the changed TUs and includers, build_matched 389/389), iterated with TU-level match.py.
+The folds ran `--no-gate` in batches (one `fold` op with all views of a group, then `uncast`), one gate per group.
+
+### One world class
+
+- `C_TribeWorld` -> `C_vt62C9CC` (`class` op): collect.py names classes after class_map, so the tribe world had no
+  authoritative header and `fold --down` refused it. C_vt62C9CC derives from C_vt62D238 (RGE_Game_World, 0x1F4);
+  its own fields start at +0x1F4 (0x2A8 total), the base/tribe split the brief asked for already existed.
+- Candidates: every top-level view named `*World` or mapped to C_vt62D238 / C_cluster_5EA420 / C_cluster_5EAF70
+  (212); a dry `fold C_vt62D238 V --down C_vt62C9CC` per view (4 in parallel, ~12 s total) sorts them. 152 folded
+  in one op (T58BF30World skipped: 23 pointee casts for 23 uses), then TB5World + T627094Proto, then 10 more after
+  the signedness fixes below: 164 views, `uncast C_vt62D238 C_vt62C9CC` dropped 175 no-op casts (the batch-5
+  `((TB5World*)world_8c)` ones; 9 `((C_vt62C9CC*)world_8c)` downcasts stay: the player's +0x8C is the base world).
+- Decided from the binary before the folds: C_vt62C9CC +0x216 is `unsigned char` (0x5A0640 `xor edx,edx; mov dl,
+  [edi+0x216]`); PushList_5EA770 takes an `unsigned char` list id (the body switched on `(unsigned char)which`; the
+  0x527xxx caller passes `master->type_04`, the object as `(int)this`); Make_59E600 / Base_4AD4F0 take float x/y/z
+  (`param --force`, like the base slot +0xA4), so the TB5World view's ClearFootprint_5C9E10 gets the canonical
+  `(short, short, float, float, char)`; the world time +0x10 is `unsigned`, +0x29 / +0x28A `char`, +0x118 `int`
+  in the views that only copy or test them (TU match unchanged).
+- Not folded (48 left): S413World (39 pointee casts for 88 uses: Get_5EA420 returns the S413Obj unit view), views
+  that are really the map / player / sim (+0x8C pool, +0x58 civ, `Paint_481BA0`, `Scroll_4ACA30` methods), views
+  with ctors or bases (C_World5C85D0, T5B5360World), views needing a downcast and a pointee cast at once
+  (T514World, T52CF70World, T58AEC0World, T593D50World, T59C600World, World52D2E0, World629B74), macro uses
+  (T5B88C0World, T62AAE0XWorld, TAchWorld, World52DD40), slot signature clashes (C_vt629C5C_World,
+  T5B88C0WorldVt, S622368WorldVT +0x114/+0x118 past the tribe vtable).
+- Cost: the folded views typed the world's pointees with their own views, so reads of players_4c / sim_68 / map_34
+  / GetObject_5EA420 now cast to them (+612 pointee casts, net pointer casts +299). The world's own types are the
+  next lever: players_4c is `T5E5CF0Player**` (a polymorphic player view in C_vt62D238.cpp that does not fold:
+  ctor/dtor, int-vs-float slot +0x5C, `char*` +0x2C, SetPos int args), sim_68 `T5E5CF0Sim` (TCmdGroup /
+  S622368WorldSub views), GetObject_5EA420 returns `C_vt61CE24*` (the unit views cast it).
+- Tooling: `fold` misses the pointee cast of a method result assigned inside an expression
+  (`(t = w->GetObject_5EA420(id)) != 0`) and of a downcast field initialising a local of the view type; 3 hand
+  casts (C_vt62AC80.cpp, Path_496480.cpp, C_cluster_4A76D0.cpp). It also wrote every folded view of the op into
+  each `// folded:` include comment; a script trimmed them to the views each file defined.
+
+### One colour record; sprite record sounds
+
+- The colour table is C_vt61E15C (game/C_vt61E15C.hpp, 0x38, vtable 0x61E15C; +0x0C goes to 0x619860, +0x10 is the
+  occlusion colour 0x5276E0 reads). T627094Color folded (player +0x158 is a `C_vt61E15C*`); the world's +0x7C is
+  `C_vt61E15C**` (TWorldColor stays the ctor-only view for `new`, like TWorldSpriteNew).
+- T525Pal was two things: the sprite record's +0x3C and the +0x44 entries' three refs are sounds (0x525880 plays
+  them, Init_525080 / 525300 index the world's sound table, `*(short*)&p->color_c` was the sound id +0x0C), its
+  +0x18 table and the Draw_525B00 / D20 / E50 / F50 argument are colour tables. Now `C_cluster_51FB60* sound_3c`,
+  `sound[3]`, `C_vt61E15C** table_18`; T525Pal is gone.
+- T627094Target (C_vt627094::sprite_10 / old_sprite_14) folded onto C_cluster_525610 after its Draw declarations
+  took the canonical signatures (3 call sites cast the slot's int area / colour args).
+- Not done: the sprite API (SetGraphic_52A380 / SetTask_40 / the move-action ctors taking `C_cluster_525610*`).
+  `rename.py param 0x52A380 1 C_cluster_525610*` names 42 call sites passing int: 12 action-class getters returning
+  the graphic as int (Value_547F20, Idle_542680, Task_542660, M_544960, M_53F020/53F040/53F060, M_54A430/54A450,
+  Get_54BDB0/54BDE0, Value_547EF0; some via `M_409A10()` or byte-offset reads), the task's int-cast gfx fields and
+  the move-action ctor views that take the same getters. Needs those getters retyped first (one script: return type
+  + `return ((int)X)` -> `return X`), then the param op.
+
+### Tribe methods, T628B7CPlayer
+
+- move-method C_vt622368 -> C_vt62B5A0: SetStance_5A47A0 (its this-downcasts dropped), Can_59F980, Can_59FA60,
+  ViewX_5A5B10, ViewY_5A5B50 (bodies stay in their TUs). Can_59F7F0 was an unused base declaration of the tribe's
+  CanAfford_59F7F0 (Can_59F980 now calls that). The per-op `--keep-count auto` enums became one enum of 20
+  enumerators (21 names removed; auto leaves 0-parameter methods uncompensated). sim/C_cluster_456360.cpp includes
+  the tribe header at the top; 0x556D50 kept matching.
+- T628B7CPlayer stays a view, with a comment (2-argument slot +0x78 call).
+
+### Symbol-counter pads
+
+SymPad_556D50 3 -> 46 enumerators after the world group (`_a$` 55 mod 64 -> 34); unchanged by the later groups.
+C_scr_sed 0x51A2E0 not touched (gate: no WIP worse).
+
+### Numbers (before = main 6517a3e0, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5395 / 2681 | 5228 / 2601 |
+| views mapped to the world classes (C_vt62D238 / C_vt62C9CC / C_cluster_5EA420 / 5EAF70) | 130 | 50 |
+| `*World`-named or world-mapped candidates left | 212 | 48 |
+| colour views (T627094Color, T525Pal, TWorldColor, T4233E0) | 4 | 2 (ctor-only views) |
+| player views (mapped to C_vt622368 / C_vt62B5A0) | 34 | 33 |
+| unit-hierarchy views left (polymorphic) | 158 (90) | 158 (90) |
+| player / unit slot disagreements | 1 / 22 | 1 / 22 |
+| byte-offset casts (collect.py) | 1573 | 1577 |
+| pointer casts (token scan) | 18574 | 18873 |
+| `*(int*)&` | 114 | 114 |
+| header disagreements high / medium / low / info | 6 / 164 / 757 / 1543 | 7 / 163 / 758 / 1536 |
+| native function stubs (build_matched) | 2675 | 2629 |
+
+### Left, and what needs a decision
+
+- The world's pointee types (above): fold the player-array views (TB5Player, T54D820Player, TCmdPlayer,
+  ScorePlayer5C30C0, Fg5CCPlayer, ...: ~120 `((XPlayer**)w->players_4c)` casts) onto C_vt622368 / C_vt62B5A0, then
+  decide T5E5CF0Player (the world TU's own player view, 175 uses) so players_4c can be `C_vt622368**`.
+- The sprite API (above).
+- High disagreements 6 -> 7: C_vt62C9CC +0x210 (`int field_210`) is read by x87 in 0x5C8B90/0x5C8C0D; visible now
+  that the tribe world has an authoritative header (the rename). Retype to float with the gate.
+- Not attempted: the 22 unit slot disagreements, the C_vt61E328 split, the master/task leftover views, U403FC0,
+  TlUnit62B214.
