@@ -21,7 +21,7 @@ MATCH_FUNC(0x4BF1C0)
 C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
 {
     *(int*)((char*)this) = 0x62363c;
-    field_04 = a2;
+    field_04 = (C_cluster_4BF6B0*)a2;
     map = (void*)a1;
     if (a1)
     {
@@ -51,8 +51,8 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
     }
     else
     {
-        ((C_cluster_4BF6B0*)field_04)->AddChild_4BF410(this);
-        ((C_cluster_4BF6B0*)field_04)->GetPools_4BF670(&pool_28, (int**)&pool_2c, &cells_30, &rows);
+        field_04->AddChild_4BF410(this);
+        field_04->GetPools_4BF670(&pool_28, (int**)&pool_2c, &cells_30, &rows);
     }
     return this;
 }
@@ -91,7 +91,7 @@ void C_cluster_4BF6B0::D_4BF2A0()
         height = 0;
         return;
     }
-    ((C_cluster_4BF6B0*)field_04)->Remove_4BF450(this);
+    field_04->Remove_4BF450(this);
     pool_28 = 0;
     pool_2c = 0;
     cells_30 = 0;

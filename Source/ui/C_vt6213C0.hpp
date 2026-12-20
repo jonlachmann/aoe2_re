@@ -184,6 +184,7 @@ struct M6213Copy {
 };
 
 // engine: RGE_Map (terrain/border records follow the DAT terrain/border layout)
+class TGenVt47FD50;
 class C_vt6213C0 {
 public:
     // vtable 0x6213C0 (15 slots; the bodies are the non-virtual _ADDR methods below, the tribe
@@ -250,7 +251,7 @@ public:
     struct M6213Ext* ext_8ed8;  // +0x8ED8 1-based by tile +0x0C (kind 0x40)
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
     char pad_8ee0[4];
-    void* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (C_vt6237E0, 0x47C120)
+    TGenVt47FD50* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (C_vt6237E0, 0x47C120)
     C_vt62D238* world_8ee8;     // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0

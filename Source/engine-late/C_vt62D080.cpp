@@ -1801,7 +1801,7 @@ E5E2Obj* C_vt62D080::Find_5E1F30(int x, int y, int* out, short act, int score_on
     int back = n - 1;
     for (i = n - 1; i >= 0; i--) {
         E5E2Obj* o;
-        if (g_771f08[i].id >= 0 && (o = ((E5E2Obj**)table_108->ids_ac)[g_771f08[front].id]) != 0 &&
+        if (g_771f08[i].id >= 0 && (o = table_108->ids_ac[g_771f08[front].id]) != 0 &&
             o->kind_8->id_16 == 0xf)
             *(E5E1Hit20*)&recs[front++] = *(E5E1Hit20*)&g_771f08[i];
         else
@@ -1824,7 +1824,7 @@ E5E2Obj* C_vt62D080::Find_5E1F30(int x, int y, int* out, short act, int score_on
         for (int k = 0; k < n; k++) {
             if (recs[k].id < 0)
                 continue;
-            E5E2Obj* o = ((E5E2Obj**)table_108->ids_ac)[recs[k].id];
+            E5E2Obj* o = table_108->ids_ac[recs[k].id];
             if (!o || o->b48 >= 7)
                 continue;
             if (score_only) {
@@ -1869,7 +1869,7 @@ E5E2Obj* C_vt62D080::Find_5E1F30(int x, int y, int* out, short act, int score_on
     E5E2Obj* found = 0;
     for (i = 0; i < n; i++) {
         if (scores[i] > best) {
-            found = ((E5E2Obj**)table_108->ids_ac)[recs[i].id];
+            found = table_108->ids_ac[recs[i].id];
             if (out)
                 *out = flags[i];
             best = scores[i];

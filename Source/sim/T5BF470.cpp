@@ -57,7 +57,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     count_30 = 0;
     timer_38 = 0;
     textId_10 = -1;
-    owner_3c = (int)owner;
+    owner_3c = (S5BFCC0*)(int)owner;
     rge_read_4BE980(fd, &state_0, 4);
     rge_read_4BE980(fd, &loop_4, 1);
     rge_read_4BE980(fd, &textId_10, 4);
@@ -68,13 +68,13 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     int len;
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        text_c = (int)sub_5F8FF0(1, len);
-        rge_read_4BE980(fd, (void*)text_c, len);
+        text_c = (void*)(int)sub_5F8FF0(1, len);
+        rge_read_4BE980(fd, text_c, len);
     }
     rge_read_4BE980(fd, &len, 4);
     if (len > 0) {
-        name_14 = (int)sub_5F8FF0(1, len);
-        rge_read_4BE980(fd, (void*)name_14, len);
+        name_14 = (void*)(int)sub_5F8FF0(1, len);
+        rge_read_4BE980(fd, name_14, len);
     }
     int i;
     rge_read_4BE980(fd, &count_30, 4);
@@ -84,7 +84,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     }
     field_34 = count_30;
     for (i = 0; i < count_30; i++)
-        array_28[i] = (int)new T5BDDF0Eff(fd, ((S5BFCC0*)owner_3c)->Names0C_47DA00(), i);
+        array_28[i] = (int)new T5BDDF0Eff(fd, owner_3c->Names0C_47DA00(), i);
     if (g_65dcf8 >= 1.3) {
         for (i = 0; i < count_30; i++)
             rge_read_4BE980(fd, &effOrder_2c[i], 4);
@@ -99,7 +99,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     }
     field_24 = count_20;
     for (i = 0; i < count_20; i++)
-        array_18[i] = (int)new T5BD550Cond(fd, ((S5BFCC0*)owner_3c)->Names08_47D9F0(), i);
+        array_18[i] = (int)new T5BD550Cond(fd, owner_3c->Names08_47D9F0(), i);
     if (g_65dcf8 >= 1.3) {
         for (i = 0; i < count_20; i++)
             rge_read_4BE980(fd, &condOrder_1c[i], 4);
@@ -141,9 +141,9 @@ MATCH_FUNC(0x5BF270)
 void T5BF470::Free_5BF270()
 {
     if (text_c)
-        sub_5F90B0((void*)text_c);
+        sub_5F90B0(text_c);
     if (name_14)
-        sub_5F90B0((void*)name_14);
+        sub_5F90B0(name_14);
     while (count_30 > 0)
         Remove_5BF990(0);
     if (field_34 > 0) {
@@ -176,14 +176,14 @@ void T5BF470::Save_5BF300(int fd)
         n = 0;
     sub_4BEBD0(fd, &n, 4);
     if (n > 0)
-        sub_4BEBD0(fd, (void*)text_c, n);
+        sub_4BEBD0(fd, text_c, n);
     if (name_14)
         n = strlen((char*)name_14) + 1;
     else
         n = 0;
     sub_4BEBD0(fd, &n, 4);
     if (n > 0)
-        sub_4BEBD0(fd, (void*)name_14, n);
+        sub_4BEBD0(fd, name_14, n);
     sub_4BEBD0(fd, &count_30, 4);
     int i;
     for (i = 0; i < count_30; i++)

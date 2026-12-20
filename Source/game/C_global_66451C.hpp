@@ -340,7 +340,7 @@ public:
     char pad_46F0[0xC];
     short word_46fc;              // +0x46FC
     char pad_46fe[0x4700 - 0x46fe];
-    int gameScreen_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
+    char* gameScreen_4700;               // +0x4700 game screen (app +0x149C) after a settings check (0x426420)
     int field_4704;               // +0x4704
     int field_4708;               // +0x4708
     int dropRx_470c;               // +0x470C drop received game messages (0x427200)

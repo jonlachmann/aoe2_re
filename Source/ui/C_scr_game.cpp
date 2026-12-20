@@ -15,12 +15,12 @@ extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
 MATCH_FUNC(0x4B28B0)
 int SGPnl::M_4B28B0(int a)
 {
-    if (((C_pnl_lst*)field_100)->HasValue_4B6840(a))
+    if (field_100->HasValue_4B6840(a))
     {
         if (field_f8 != 0)
             ((C_pnl_lst*)field_f8)->SetTextLines_FC(
-                (int)((C_pnl_lst*)field_100)->GetLineText_11C(
-                    ((C_pnl_lst*)field_100)->GetCurLine_4BCE60()), 0);
+                (int)field_100->GetLineText_11C(
+                    field_100->GetCurLine_4BCE60()), 0);
         return 1;
     }
     return 0;

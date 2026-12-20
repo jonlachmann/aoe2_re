@@ -35,7 +35,7 @@ struct GridLink4BF6B0 {
 class C_cluster_4BF6B0 {
 public:
     int field_00;                // +0x00
-    int field_04;                // +0x04
+    C_cluster_4BF6B0* field_04;                // +0x04
     GridLink4BF6B0* children;    // +0x08
     void* map;                   // +0x0C
     MapTile4BF6B0** tiles;       // +0x10 map tile rows (map->Get_47D9E0())

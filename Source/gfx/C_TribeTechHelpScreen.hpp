@@ -236,6 +236,7 @@ struct TTechPlayer {
 };
 
 class C_cluster_5942E0;
+class S4A2060;
 class C_TribeTechHelpScreen : public C_vt622060 {
 public:
     char pad_484_2[0xC];
@@ -245,7 +246,7 @@ public:
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800
     TTechRow* rows_804;           // +0x804
-    int f808;                     // +0x808
+    S4A2060* f808;                     // +0x808
     C_cluster_5942E0* tech_80c;   // +0x80C tech tree data
     C_cluster_5942E0* f810;                     // +0x810
     TTechPlayer* player_814;      // +0x814

@@ -222,10 +222,10 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1fc: {
-        S62AObj* o = ((S62AObj*)((S62AUnit*)field_04)->owner_0c->world_8c->GetObject_5EA420(field_34));
+        S62AObj* o = ((S62AObj*)field_04->owner_0c->world_8c->GetObject_5EA420(field_34));
         if (o != 0) {
             int x = (int)o->x_38;
-            if (((S62AUnit*)field_04)->owner_0c->map_88->Get_5DDB50(x, (int)o->y_3c) == 0xf)
+            if (field_04->owner_0c->map_88->Get_5DDB50(x, (int)o->y_3c) == 0xf)
                 return 2;
         }
         ((C_vt61D890*)this)->F_416D20();
@@ -259,7 +259,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     case 0x258:
         ((C_vt61D890*)(void*)this)->AddUnique(n->caller_0);
-        ((S62AUnit*)field_04)->SetByte_108(1);
+        field_04->SetByte_108(1);
         return 2;
     case 0x1f4: case 0x1f6: case 0x1f7: case 0x1f8: case 0x1fd: case 0x1fe: case 0x1ff:
     case 0x200: case 0x202: case 0x203: case 0x20b: case 0x20f: case 0x259: case 0x25a:

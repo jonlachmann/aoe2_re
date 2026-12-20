@@ -210,7 +210,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     *(void**)this = &g_vt_620090;
     n = 0;
     name[0] = 0;
-    s->f808 = (int)parent;
+    s->f808 = (S4A2060*)(int)parent;
     pw = parent->GetWidth_5C07A0();
     ph = parent->GetHeight_5C05A0();
     if (!s->M_451DC0((int)parent->GetRenderArea_460650(), (int)parent, pw, ph, (int)"scr6", 0xc357, 1)) {
@@ -1048,7 +1048,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
         if (who == btn_1c6c) {
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+            g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
             return 1;
         }
@@ -1212,13 +1212,13 @@ int C_TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int sh
     if (cmd == 0x2b) {
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (key == 0x1b && cmd != 0x2b) {
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     return 0;
@@ -4333,7 +4333,7 @@ MATCH_FUNC(0x45B540)
 int C_TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
 {
     if (msg == 0x17d2) {
-        g_66EA48.SetCurrentPanel_49F770((char*)((S4A2060*)f808)->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (f808) {

@@ -4136,16 +4136,16 @@ int C_vt62D238::Add_5EA510(C_vt627094* o)
                 return 0;
             int i;
             for (i = 0; i < id_count_b4; i++)
-                p[i] = ids_ac[i];
+                p[i] = (int)ids_ac[i];
             for (; i < n; i++)
                 p[i] = 0;
             sub_5F90B0(ids_ac);
-            ids_ac = p;
+            ids_ac = (E5E2Obj**)p;
             g_772274 = (int)p;
             id_count_b4 = n;
         }
         C_vt627094* old = (C_vt627094*)ids_ac[o->id_04];
-        ids_ac[o->id_04] = (int)o;
+        ids_ac[o->id_04] = (E5E2Obj*)(int)o;
         id_used_b0++;
         if (old && fixed_8c) {
             fixed_8c = 0;

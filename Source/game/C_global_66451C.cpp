@@ -342,18 +342,18 @@ int C_global_66451C::CheckSettings_426420()
                 if (p)
                     p->MessageBoxId_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
                 cmdLog_1610->ClosePlayback_4242F0();
-                gameScreen_4700 = (int)g_6645c4->field_149c;
+                gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
                 if (gameScreen_4700)
-                    *(int*)((char*)gameScreen_4700 + 0x17a8) = 1;
+                    *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r == 0) {
-                gameScreen_4700 = (int)g_6645c4->field_149c;
+                gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
                 if (gameScreen_4700)
-                    *(int*)((char*)gameScreen_4700 + 0x17a8) = 1;
+                    *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r != 4) {
                 s->ClosePlayback_4242F0();
-                gameScreen_4700 = (int)g_6645c4->field_149c;
+                gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
                 if (gameScreen_4700)
-                    *(int*)((char*)gameScreen_4700 + 0x17a8) = 1;
+                    *(int*)(gameScreen_4700 + 0x17a8) = 1;
             }
         }
     } else if (programState_1e38 == 3) {
@@ -6633,7 +6633,7 @@ void C_global_66451C::M_4329F0(int a1, int a2)
 {
     if (g_6645c4->CurrentPlayer_41F840()->field_a2)
         return;
-    gameScreen_4700 = (int)g_6645c4->field_149c;
+    gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
     if (gameScreen_4700)
         ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, a2);
     if (a1)
@@ -6680,7 +6680,7 @@ void C_global_66451C::M_432B70(char kind, int player)
 {
     if (kind == 0x30 && !g_6645c4->CurrentPlayer_41F840()->field_a2)
     {
-        gameScreen_4700 = (int)g_6645c4->field_149c;
+        gameScreen_4700 = (char*)(int)g_6645c4->field_149c;
         if (gameScreen_4700)
             ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, PlayerName_42DB70(player));
     }

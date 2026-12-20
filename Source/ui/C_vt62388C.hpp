@@ -25,10 +25,11 @@ struct RmZone_62388C {
     char pad_31[3];
 };
 
+class T4C3090World;
 class C_vt62388C {
 public:
     char pad_00[0xC];
-    void* obj_0c;                 // +0x0C target object (callers set ecx to it)
+    T4C3090World* obj_0c;                 // +0x0C target object (callers set ecx to it)
     char pad_10[0x14 - 0x10];
     int width_14;                 // +0x14 (4C3090 passes it as short args)
     int height_18;                // +0x18

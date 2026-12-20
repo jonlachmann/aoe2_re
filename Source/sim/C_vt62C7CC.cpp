@@ -78,7 +78,7 @@ public:
     float x_168;                  // +0x168 view position
     float y_16c;                  // +0x16C
     char pad_170[0x1a4 - 0x170];
-    int f1a4;                     // +0x1A4 selected object
+    G62C7CCObj* f1a4;                     // +0x1A4 selected object
     G62C7CCObj* sel_1a8[40];      // +0x1A8
     int f248;                     // +0x248
     int count_24c;                // +0x24C
@@ -480,7 +480,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     case 0x6f:
         ((C_vt621F6C*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
-            G62C7CCObj* sel = (G62C7CCObj*)world_10c->f1a4;
+            G62C7CCObj* sel = world_10c->f1a4;
             if (sel) {
                 void* t;
                 void* alt1 = 0;
@@ -504,16 +504,16 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 }
                 obj = Find_130(x, y, &hit, -1, 0, t, sel, 1);
                 if (!obj && alt1)
-                    obj = Find_130(x, y, &hit, -1, 0, alt1, (void*)world_10c->f1a4, 1);
+                    obj = Find_130(x, y, &hit, -1, 0, alt1, world_10c->f1a4, 1);
                 if (!obj && alt2)
-                    obj = Find_130(x, y, &hit, -1, 0, alt2, (void*)world_10c->f1a4, 1);
+                    obj = Find_130(x, y, &hit, -1, 0, alt2, world_10c->f1a4, 1);
                 if (obj) {
                     if (obj->type_8->type_04 == 0x50 && obj->f1c4)
                         obj = obj->f1c4;
                 } else {
                     int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
                     if (cnt > 0) {
-                        int selId = ((G62C7CCObj*)world_10c->f1a4)->id_4;
+                        int selId = world_10c->f1a4->id_4;
                         for (int i = 0; i < cnt; i++) {
                             int id = g_771f08[i].id;
                             G62C7CCObj* o = ((G62C7CCObj*)map_108->GetObject_5EA420(id));
@@ -521,7 +521,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                                 id = o->f1c4->id_4;
                             if (id == selId) {
                                 if (g_771f08[i].level == 1 || g_771f08[i].level == 2)
-                                    obj = (G62C7CCObj*)world_10c->f1a4;
+                                    obj = world_10c->f1a4;
                                 break;
                             }
                         }
@@ -766,7 +766,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     G68A0Type* t = ((G68A0Player*)world_10c)->types_74[sel];
     if (!t)
         return;
-    ((C_cluster_460660*)area_20)->SetClipRect_460660((int*)((char*)this + 0x24));
+    area_20->SetClipRect_460660((int*)((char*)this + 0x24));
     int x1, x0, y1, y0;
     TMousePt41F780 pt;
     if (!GetRect_5D4190(&x0, &y0, &x1, &y1, 0)) {
@@ -791,7 +791,7 @@ void C_vt62C7CC::Wall_5C6BF0()
     int i, j;
     if (y0 == y1 && x0 == x1) {
         Ghost_5C7220(x0, y0, t, 2);
-        ((C_cluster_460660*)area_20)->SetClipRect_460660(0);
+        area_20->SetClipRect_460660(0);
         return;
     }
     int dx = abs(x1 - x0);
@@ -822,7 +822,7 @@ void C_vt62C7CC::Wall_5C6BF0()
                 Ghost_5C7220(x1, y1, t, 2);
             }
         }
-        ((C_cluster_460660*)area_20)->SetClipRect_460660(0);
+        area_20->SetClipRect_460660(0);
         return;
     }
     if (dy >= dx) {
@@ -886,7 +886,7 @@ void C_vt62C7CC::Wall_5C6BF0()
                     Ghost_5C7220(vcol, j, t, (j == y0 || j == y1) ? 2 : 1);
         }
     }
-    ((C_cluster_460660*)area_20)->SetClipRect_460660(0);
+    area_20->SetClipRect_460660(0);
 }
 
 // 0x5C7220 — draw the placement ghost of type `t` on tile (tx, ty): cursor
@@ -1100,7 +1100,7 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
         if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
             Snap_5E2690(&pick);
             o->Slot10(&pick.x, &pick.y, map_108, 0);
-            if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, world_10c->f1a4, 0)) {
+            if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, (int)world_10c->f1a4, 0)) {
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
                 void* obj;
                 int oid;

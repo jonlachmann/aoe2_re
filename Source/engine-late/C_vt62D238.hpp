@@ -24,6 +24,7 @@ struct TWorldScen {
     char campaign_2a8;                        // +0x2A8 load through slot +0x7C
 };
 
+struct E5E2Obj;
 class C_vt62D238 {
 public:
     virtual char Init_000(void* f);             // +0x00 0x5E3C00 init from a text file
@@ -251,7 +252,7 @@ public:
     float tile_scale_a0;                      // +0xA0
     int field_a4;                             // +0xA4
     float delta_sec_a8;                       // +0xA8
-    int* ids_ac;                              // +0xAC
+    E5E2Obj** ids_ac;                              // +0xAC
     int id_used_b0;                             // +0xB0 registered ids (0x5EA510)
     int id_count_b4;                          // +0xB4 capacity of ids_ac
     int* neg_ids_b8;                          // +0xB8

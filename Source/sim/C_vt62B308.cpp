@@ -1306,7 +1306,7 @@ public:
 MATCH_FUNC(0x599820)
 void C_vt62B308::Vt_599820(int a1)
 {
-    this->zone_8ee4 = new TNew599820(a1);
+    this->zone_8ee4 = (TGenVt47FD50*)new TNew599820(a1);
 }
 
 // 0x599880 — build the 0x5720-byte C_vt4C9FA0 object (ctor 4C9FA0 with the
@@ -1319,6 +1319,6 @@ public:
 MATCH_FUNC(0x599880)
 void C_vt62B308::Vt_599880(int p1, int p2, int p3, int p4)
 {
-    this->zone_8ee4 = new TNew599880(p2, p3, p4, p1);
+    this->zone_8ee4 = (TGenVt47FD50*)new TNew599880(p2, p3, p4, p1);
 }
 #endif

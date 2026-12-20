@@ -22,7 +22,7 @@ C_vt62B024* C_vt62B024::D_595DD0(int flags)
 MATCH_FUNC(0x595DF0)
 C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
 {
-    owner_4 = owner;
+    owner_4 = (C_vt62D238*)owner;
     vtbl_0 = 0x62b024;
     field_8 = 0;
     field_c = 0;
@@ -130,7 +130,7 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     sub_4BE980(fd, &field_c, 2);
     sub_4BE980(fd, &field_e, 2);
     sub_4BE980(fd, &field_10, 4);
-    owner_4 = owner;
+    owner_4 = (C_vt62D238*)owner;
     field_8 = 0;
     int* tail = &field_8;
     for (int i = 0; i < field_c; i++) {
@@ -148,11 +148,11 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
         sub_4BE980(fd, &r->s28, 2);
         sub_4BE980(fd, &p2, 2);
         if (p1 >= 0 && owner_4)
-            r->u1c = ((T595C20Player*)((S595FC0Player**)((C_vt62D238*)owner_4)->players_4c)[p1])->objs_78->Find_49AA90(r->s20);
+            r->u1c = ((T595C20Player*)((S595FC0Player**)owner_4->players_4c)[p1])->objs_78->Find_49AA90(r->s20);
         else
             r->u1c = 0;
         if (p2 >= 0 && owner_4)
-            r->u24 = ((T595C20Player*)((S595FC0Player**)((C_vt62D238*)owner_4)->players_4c)[p1])->objs_78->Find_49AA90(r->s28);
+            r->u24 = ((T595C20Player*)((S595FC0Player**)owner_4->players_4c)[p1])->objs_78->Find_49AA90(r->s28);
         else
             r->u24 = 0;
         int* t2 = (int*)&r->next_2c;
@@ -232,7 +232,7 @@ void C_vt62B024::Save_595E70(int fd)
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {
-    float t = (float)((unsigned __int64)((C_vt62D238*)owner_4)->world_time_10) * g_61e158;
+    float t = (float)((unsigned __int64)owner_4->world_time_10) * g_61e158;
     S595FC0Rec* r = (S595FC0Rec*)field_8;
     S595FC0Rec* pick = 0;
     if (r == 0)
@@ -265,7 +265,7 @@ scan:
         break;
     case 1:
     {
-        S595FC0Player* pl = ((S595FC0Player**)((C_vt62D238*)owner_4)->players_4c)[pick->player_8];
+        S595FC0Player* pl = ((S595FC0Player**)owner_4->players_4c)[pick->player_8];
         S595FC0Unit* unit = pl->units_74[pick->id_6];
         if (unit != 0)
         {

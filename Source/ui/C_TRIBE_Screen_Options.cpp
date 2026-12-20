@@ -2366,8 +2366,8 @@ int C_vt622060::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int
         if (btn_shape_45C)
         {
             (*out)->SetInt_5AED50(6);
-            (*out)->SetShape_4AF4D0(0, btn_shape_45C, 0);
-            (*out)->SetShape_4AF4D0(1, btn_shape_45C, 2);
+            (*out)->SetShape_4AF4D0(0, (int)btn_shape_45C, 0);
+            (*out)->SetShape_4AF4D0(1, (int)btn_shape_45C, 2);
         }
         if (draw_fill_320)
             (*out)->SetBevel_4AF930(4, bevel_colors_328[0], bevel_colors_328[1],
@@ -2408,8 +2408,8 @@ int C_vt622060::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int
         if (btn_shape_45C)
         {
             (*out)->SetInt_5AED50(6);
-            (*out)->SetShape_4AF4D0(0, btn_shape_45C, 4);
-            (*out)->SetShape_4AF4D0(1, btn_shape_45C, 6);
+            (*out)->SetShape_4AF4D0(0, (int)btn_shape_45C, 4);
+            (*out)->SetShape_4AF4D0(1, (int)btn_shape_45C, 6);
         }
         else
         {
@@ -2896,7 +2896,7 @@ MATCH_FUNC(0x4A3A50)
 void C_vt622060::LoadButtonShape_4A3A50(char* name, int id)
 {
     char buf[260];
-    T4A3A50Shape* old = (T4A3A50Shape*)btn_shape_45C;
+    T4A3A50Shape* old = btn_shape_45C;
     if (old != 0)
     {
         old->~T4A3A50Shape();
@@ -2909,15 +2909,15 @@ void C_vt622060::LoadButtonShape_4A3A50(char* name, int id)
             sub_5FCE14(buf, "%s.shp", name);
         else
             sub_5FCE14(buf, "%s", name);
-        btn_shape_45C = (int)new T4A3A50Shape(buf, id);
+        btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape(buf, id);
     }
     else if (id != -1)
     {
-        btn_shape_45C = (int)new T4A3A50Shape((char*)ADDR(0x662be0), id);
+        btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape((char*)ADDR(0x662be0), id);
     }
-    if (btn_shape_45C != 0 && ((T4A3A50Shape*)btn_shape_45C)->field_14 == 0)
+    if (btn_shape_45C != 0 && btn_shape_45C->field_14 == 0)
     {
-        delete (T4A3A50Shape*)btn_shape_45C;
+        delete btn_shape_45C;
         btn_shape_45C = 0;
     }
 }
@@ -3047,7 +3047,7 @@ int C_vt622060::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4,
                                      lw, lh, list, 1, ih, 0, 0, 0, 0, ih, ih))
             {
                 if (btn_shape_45C)
-                    (*out)->M_4B1E00(btn_shape_45C, 0xe, -1, 8, 10, 12);
+                    (*out)->M_4B1E00((int)btn_shape_45C, 0xe, -1, 8, 10, 12);
                 if (draw_fill_320)
                     (*out)->SetColorScheme_4B1B80(3, bevel_colors_328[0], bevel_colors_328[1],
                                      bevel_colors_328[2], bevel_colors_328[3],
@@ -3116,7 +3116,7 @@ int C_vt622060::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
     if (owner)
         owner->SetScrollbar_4BA530(*out, 0);
     if (btn_shape_45C)
-        (*out)->SetFrames_4B8C30(btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30((int)btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
         (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
@@ -3142,7 +3142,7 @@ int C_vt622060::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
                               a5, 1, 0))
         return 0;
     if (btn_shape_45C)
-        (*out)->SetFrames_4B8C30(btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30((int)btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
         (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
@@ -3168,7 +3168,7 @@ int C_vt622060::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int 
                               a5, 1, 0))
         return 0;
     if (btn_shape_45C)
-        (*out)->SetFrames_4B8C30(btn_shape_45C, -1, 8, 10, 12);
+        (*out)->SetFrames_4B8C30((int)btn_shape_45C, -1, 8, 10, 12);
     if (draw_fill_320)
         (*out)->SetBevel_4B8C70(3, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                          bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);

@@ -41,14 +41,14 @@ int C_cluster_437740::Add_437520(int a1, int a2, int a3, int a4, unsigned char a
         r->size_14 = 0;
         r->field_18 = 0;
         r->state_1c = -1;
-        if ((void*)r->data_c != 0)
-            operator delete((void*)r->data_c);
+        if (r->data_c != 0)
+            operator delete(r->data_c);
         r->data_c = 0;
     }
     R437490Row* r = &records[idx];
-    r->data_c = (int)operator new(a3 + 1);
-    if ((void*)r->data_c != 0)
-        memcpy((void*)r->data_c, (void*)a2, a3);
+    r->data_c = (void*)(int)operator new(a3 + 1);
+    if (r->data_c != 0)
+        memcpy(r->data_c, (void*)a2, a3);
     records[idx].size_14 = a3;
     records[idx].seq_8 = (unsigned char)a5;
     records[idx].turn_4 = a1;
@@ -112,7 +112,7 @@ int C_cluster_437740::NextPending_437760(int* a1)
     {
         if (records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            g_66536c = records[i].data_c;
+            g_66536c = (int)records[i].data_c;
             *a1 = records[i].size_14;
             MarkRecord_437740(i);
             return g_66536c;
@@ -150,7 +150,7 @@ int C_cluster_437740::NextForTurn_4377C0(unsigned int t, int* a2)
         return 0;
     if (*a2)
         *a2 = records[found].size_14;
-    g_665368 = records[found].data_c;
+    g_665368 = (int)records[found].data_c;
     MarkRecord_437740(found);
     return g_665368;
 }

@@ -10,7 +10,7 @@ struct R437490Row {
     int turn_4;                  // +0x04
     unsigned char seq_8;        // +0x08
     char pad_9[0x0c - 0x9];
-    int data_c;                  // +0x0C
+    void* data_c;                  // +0x0C
     int player_10;                 // +0x10 key
     unsigned size_14;            // +0x14 count
     int field_18;                 // +0x18

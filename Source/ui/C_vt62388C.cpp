@@ -49,10 +49,10 @@ char C_vt62388C::Generate_4C3090()
     ((C_cluster_4BF6B0*)this)->ClearLinks_4BF840();
     int n = width_14 * height_18;
     memset(buf_28, 0xfefefefe, n);
-    ((T4C3090World*)obj_0c)->Paint_481BA0(0, 0, 0, 0, width_14 - 1, height_18 - 1,
+    obj_0c->Paint_481BA0(0, 0, 0, 0, width_14 - 1, height_18 - 1,
                                       f1458, 1, 0);
     GrowLands_4C33C0();
-    ((T4C3090World*)obj_0c)->GrowTerrain_47E630(0, 0, width_14, height_18, f1458);
+    obj_0c->GrowTerrain_47E630(0, 0, width_14, height_18, f1458);
     return 1;
 }
 #pragma function(memset)
@@ -247,7 +247,7 @@ char C_vt62388C::GrowLands_4C33C0()
             x1 = g->width - 1;
         if (y1 >= g->height)
             y1 = g->height - 1;
-        ((T4C3090World*)obj_0c)->Paint_481BA0(0, 0, x0, y0, x1, y1, zones[i].terrain, 1, 0);
+        obj_0c->Paint_481BA0(0, 0, x0, y0, x1, y1, zones[i].terrain, 1, 0);
         unsigned char id = zones[i].id;
         counts[id] = (y1 - y0 + 1) * (x1 - x0 + 1);
         int yy, xx;

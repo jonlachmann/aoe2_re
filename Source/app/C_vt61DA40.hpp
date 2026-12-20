@@ -41,6 +41,7 @@ struct S52C470Spr {
 };
 
 struct C_vt61DA40_UpdOwner;
+class C_vt61DA40_UpdTgt;
 class C_vt61DA40 {
 public:
     void* f_0;  // +0x0 vptr (0x61DA40 family vtable: 265 vcalls through it)
@@ -49,7 +50,7 @@ public:
     void* field_0c;               // +0x0C owner player
     S52C470Spr* field_10;         // +0x10 current graphic (facing count at +0x60)
     char pad_14[4];
-    void* field_18;               // +0x18 sprite list (slot +0x238 result)
+    C_vt61DA40_UpdTgt* field_18;               // +0x18 sprite list (slot +0x238 result)
     char pad_1c[0x38 - 0x1c];
     float field_38;               // +0x38
     float field_3C;               // +0x3C

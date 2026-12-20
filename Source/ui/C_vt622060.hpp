@@ -46,6 +46,7 @@ class T4A5230Lst;
 
 
 // engine: "panel_ez" (scoped strings panel_ez::draw_background etc.)
+class T4A3A50Shape;
 class C_vt622060 : public C_vt621F6C {
 public:
     virtual void slot_61();
@@ -100,7 +101,7 @@ public:
     int text_style_350;                // +0x350 text style
     char name_354[0x104];         // +0x354 button shape name (0x4A39F0)
     int btn_shape_id_458;                // +0x458 button shape id
-    int btn_shape_45C;                // +0x45C button shape (0x4A4010/0x4A4270)
+    T4A3A50Shape* btn_shape_45C;                // +0x45C button shape (0x4A4010/0x4A4270)
     int bg_remap_460;                // +0x460 remap table for the background
     char pad_464[0x468 - 0x464];
     unsigned char fill_color_468;      // +0x468 fill colour (normal)

@@ -20,7 +20,8 @@ extern void __cdecl sub_5F90B0(void* p);
 #include "ui/S4AGetBulk.hpp"
 #include "ui/C_cluster_4BDE90.hpp"
 #include "ui/C_pnl_btn.hpp"
-extern void* g_66451c;
+class S4BE010;
+extern S4BE010* g_66451c;
 extern char g_662be0[];
 extern char g_6522f0[];
 extern char g_6522dc[];
@@ -115,13 +116,13 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
     for (i = 9; i >= 0; i--, p--) {
         have_824[i] = 0;
         ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522f0, i);
-        if (!((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key))
+        if (!g_66451c->ReadString_4BE010(1, (int)key))
             continue;
-        strcpy(*p, (char*)((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key));
+        strcpy(*p, (char*)g_66451c->ReadString_4BE010(1, (int)key));
         ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522dc, i);
-        if (!((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key))
+        if (!g_66451c->ReadString_4BE010(1, (int)key))
             continue;
-        strcpy(p[10], (char*)((S4BE010*)g_66451c)->ReadString_4BE010(1, (int)key));
+        strcpy(p[10], (char*)g_66451c->ReadString_4BE010(1, (int)key));
         ((Fn4477D0Sprintf2)sub_5FCE14)(key, g_6522d4, p[0], p[10]);
         list_814->AddLine_4BCF90((int)key, i, 0);
         have_824[i] = 1;

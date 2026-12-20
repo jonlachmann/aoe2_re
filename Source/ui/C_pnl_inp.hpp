@@ -21,7 +21,7 @@ public:
 
 class T4BD4B0Node {
 public:
-    void* field_0;                // +0x00 output A
+    char* field_0;                // +0x00 output A
     void* field_4;                // +0x04 output A2
     char pad_08[0xc - 8];
     void* field_c;                // +0x0C output B

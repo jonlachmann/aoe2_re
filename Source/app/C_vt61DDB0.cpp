@@ -11,7 +11,7 @@ C_vt61DDB0* C_vt61DDB0::Init_41A420(int v)
 {
     *(int*)this = 0x61ddb0;
     list_4 = 0;
-    field_8 = v;
+    field_8 = (C_vt627094*)v;
     return this;
 }
 
@@ -125,7 +125,7 @@ void C_vt61DDB0::Clear_41A690()
     while (n) {
         N41AAC0* next = n->next_8;
         if (n->obj_0->M_41B010() && field_8)
-            ((C_vt627094*)field_8)->Set_52C130();
+            field_8->Set_52C130();
         if (n->obj_0)
             n->obj_0->Delete_0(1);
         sub_5F90B0(n);
@@ -165,7 +165,7 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
     if (g == 0)
         return;
     if (g->Small_5267D0() && field_8)
-        ((C_vt627094*)field_8)->Set_52C130();
+        field_8->Set_52C130();
     N41AAC0** link = &list_4;
     N41AAC0* p;
     for (p = list_4; p; p = p->next_8) {
@@ -182,7 +182,7 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
         p = p->next_8;
     }
     N41AAC0* node = (N41AAC0*)sub_5F8FF0(0xc, 1);
-    node->obj_0 = g->Make_526710(field_8, a5);
+    node->obj_0 = g->Make_526710((int)field_8, a5);
     node->obj_0->Init_04(a3, a4);
     node->group_4 = group;
     node->next_8 = *link;
@@ -204,7 +204,7 @@ void C_vt61DDB0::Remove_41A820(int id)
             }
             *link = n->next_8;
             if (n->obj_0->M_41B010() && field_8)
-                ((C_vt627094*)field_8)->Set_52C130();
+                field_8->Set_52C130();
             if (n->obj_0)
                 n->obj_0->Delete_0(1);
             sub_5F90B0(n);
@@ -226,7 +226,7 @@ void C_vt61DDB0::Update_41A890(float dt, float speed)
             if (n->obj_0->Done_30()) {
                 *link = n->next_8;
                 if (n->obj_0->M_41B010() && field_8)
-                    ((C_vt627094*)field_8)->Set_52C130();
+                    field_8->Set_52C130();
                 if (n->obj_0)
                     n->obj_0->Delete_0(1);
                 sub_5F90B0(n);
@@ -249,7 +249,7 @@ void C_vt61DDB0::Draw_41A910(short facing, short x, short y, short a4, short a5,
                 continue;
             skip = 0;
         }
-        n->obj_0->Draw_10(facing, x, y, a4, a5, a6, a7, field_8);
+        n->obj_0->Draw_10(facing, x, y, a4, a5, a6, a7, (int)field_8);
         if ((n->flags_5 & 2) == 2) {
             skip = 1;
             group = n->group_4;
@@ -261,7 +261,7 @@ MATCH_FUNC(0x41A9A0)
 void C_vt61DDB0::M_41A9A0(int a1, short x, short y, int a4, int a5)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
-        n->obj_0->Vt_14(a1, x, y, a4, a5, field_8);
+        n->obj_0->Vt_14(a1, x, y, a4, a5, (int)field_8);
 }
 
 MATCH_FUNC(0x41A9F0)
@@ -302,7 +302,7 @@ void C_vt61DDB0::M_41AAC0(int arg, int unused1, int unused2)
 {
     (void)unused1; (void)unused2;
     for (N41AAC0* n = list_4; n; n = n->next_8)
-        n->obj_0->Vat_28(arg, field_8);
+        n->obj_0->Vat_28(arg, (int)field_8);
 }
 
 MATCH_FUNC(0x41AAF0)

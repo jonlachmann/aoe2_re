@@ -12,7 +12,7 @@ extern int g_740690;
 MATCH_FUNC(0x4EE210)
 void Free_4EE210()
 {
-    C_cluster_520CE0* sub = (C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90;
+    C_cluster_520CE0* sub = (((T4EE210Global*)ADDR(g_6645c4)))->field_90;
     if (sub == 0)
         return;
     if ((((T4EE210Global*)ADDR(g_6645c4)))->field_8 == -1)
@@ -26,9 +26,9 @@ void Free_4EE210()
         int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_6645c4)))->field_84)->field_254;
         if (v > -0x2328)
         {
-            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->SetVolume_521780(
+            (((T4EE210Global*)ADDR(g_6645c4)))->field_90->SetVolume_521780(
                 (((T4EE210Global*)ADDR(g_6645c4)))->field_8, v);
-            ((C_cluster_520CE0*)(((T4EE210Global*)ADDR(g_6645c4)))->field_90)->Play_5215F0(
+            (((T4EE210Global*)ADDR(g_6645c4)))->field_90->Play_5215F0(
                 (((T4EE210Global*)ADDR(g_6645c4)))->field_8);
         }
     }

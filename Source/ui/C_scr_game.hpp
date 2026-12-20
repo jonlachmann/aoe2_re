@@ -243,6 +243,7 @@ public:
     char f215;                    // +0x215 (0x4E84C0)
 };
 
+class C_pnl_lst;
 class SGPnl {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -307,7 +308,7 @@ public:
     char pad_70[0xf8 - 0x70];
     void* field_f8;               // +0xF8 child panel
     void* field_fc;               // +0xFC
-    void* field_100;              // +0x100 row owner
+    C_pnl_lst* field_100;              // +0x100 row owner
 };
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48

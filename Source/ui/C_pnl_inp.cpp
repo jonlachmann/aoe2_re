@@ -783,7 +783,7 @@ void C_pnl_inp::CaretFromLine_4B56F0()
     caret_1d4 = 0;
     for (short i = 0; n && i < caretLine_104; i++)
     {
-        caret_1d4 += Mbslen_5FF6C5((char*)n->field_0);
+        caret_1d4 += Mbslen_5FF6C5(n->field_0);
         n = n->next_24;
     }
     short col = caretColumn_106;
@@ -823,7 +823,7 @@ void C_pnl_inp::LineFromCaret_4B5810()
     T4BD4B0Node* n = lines_f8;
     while (n && caretLine_104 != field_fc - 1)
     {
-        short len = Mbslen_5FF6C5((char*)n->field_0);
+        short len = Mbslen_5FF6C5(n->field_0);
         if (len + total > caret_1d4)
             break;
         total += len;
@@ -951,7 +951,7 @@ char* C_pnl_inp::GetLineText_4BD4B0(int index)
     for (T4BD4B0Node* node = lines_f8; node; node = node->next_24)
     {
         if (i == index)
-            return (char*)node->field_0;
+            return node->field_0;
         i++;
     }
     g_73e355 = 0;

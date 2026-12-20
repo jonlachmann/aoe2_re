@@ -332,13 +332,13 @@ public:
 MATCH_FUNC(0x47C120)
 void C_vt6213C0::Load_47C120(int fd)
 {
-    zone_8ee4 = new TZoneNew_47C120(fd);
+    zone_8ee4 = (TGenVt47FD50*)new TZoneNew_47C120(fd);
 }
 
 MATCH_FUNC(0x47C180)
 void C_vt6213C0::Make_47C180(int a1, int a2, int a3, int a4)
 {
-    zone_8ee4 = new TZoneNew_47C120(a2, a3, a4, a1);
+    zone_8ee4 = (TGenVt47FD50*)new TZoneNew_47C120(a2, a3, a4, a1);
 }
 
 // 0x47C1F0/0x47C200 — map flag bytes +0x8ECD/+0x8ECE (local setter view).
@@ -1489,10 +1489,10 @@ void C_vt6213C0::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     sub_5FCA3B(seed);
     this->New_47C210(0, (C_vt62D238*)world, 0, w, h);
     sub_5FCA3B(seed);
-    ((TGenVt47FD50*)zone_8ee4)->Setup_18(this, world, a4, a5, 1);
+    zone_8ee4->Setup_18(this, world, a4, a5, 1);
     sub_5FCA3B(seed);
-    ((TGenVt47FD50*)zone_8ee4)->Run_04();
-    ((TGenVt47FD50*)zone_8ee4)->Finish_1c();
+    zone_8ee4->Run_04();
+    zone_8ee4->Finish_1c();
     sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     world_8ee8->game_state_29 = old;
 }

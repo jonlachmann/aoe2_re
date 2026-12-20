@@ -19,9 +19,9 @@ public:
     unsigned char active_5;      // +0x05 active
     char pad_06[2];
     int order_8;                // +0x08 objective order / time
-    int text_c;                // +0x0C description text
+    void* text_c;                // +0x0C description text
     int textId_10;               // +0x10 description string id
-    int name_14;               // +0x14 name string
+    void* name_14;               // +0x14 name string
     GPTR(int) array_18;         // +0x18 conditions
     GPTR(int) condOrder_1c;     // +0x1C condition order
     int count_20;               // +0x20 condition count
@@ -31,7 +31,7 @@ public:
     int count_30;               // +0x30 effect count
     int field_34;               // +0x34
     int timer_38;               // +0x38
-    int owner_3c;               // +0x3C owner (S5BFCC0)
+    S5BFCC0* owner_3c;               // +0x3C owner (S5BFCC0)
 
     void Tick_5BF470(int n);
     T5BF470* Init_5BEF30(S5BFCC0* owner);   // 0x5BEF30 (body: S5BEF30 view)
