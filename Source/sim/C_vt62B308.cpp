@@ -207,14 +207,6 @@ void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
 // 0x5998F0 — draw the clamped a3-wide box around (a1,a2); the lit path uses
 // a2 as the tile id, the unlit path uses a4.
 #include "types/sim/T59ABF0.h"
-class T59AF30 {
-public:
-    bool Free_59AF30(int x, int y);
-};
-class T481AA0 {
-public:
-    void SetTerrain_481AA0(void* p, int x, int y, int a4, int a5, int a6);
-};
 MATCH_FUNC(0x5998F0)
 bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
 {
@@ -239,7 +231,7 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
             for (int xx = x0; xx <= x1; xx++)
             {
                 if (Free_59AF30(xx, yy))
-                    ((T481AA0*)this)->SetTerrain_481AA0(((void *)this->world_8ee8), xx, yy, a4, 0, 0);
+                    SetTerrain_481AA0(world_8ee8, xx, yy, a4, 0, 0);
             }
         }
     }
@@ -248,7 +240,7 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
         for (int yy = y0; yy <= y1; yy++)
         {
             for (int xx = x0; xx <= x1; xx++)
-                ((T481AA0*)this)->SetTerrain_481AA0(((void *)this->world_8ee8), xx, yy, a4, 0, 0);
+                SetTerrain_481AA0(world_8ee8, xx, yy, a4, 0, 0);
         }
     }
     return true;
@@ -256,10 +248,6 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
 
 // 0x5999F0 — clamp helper call, then normalise the two diagonal point pairs
 // around the radius a5 and forward to the 0x59B0E0 drawer (this in ecx).
-class T59B0E0 {
-public:
-    void Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int a6);
-};
 MATCH_FUNC(0x5999F0)
 bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
@@ -523,7 +511,7 @@ int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
     }
     if (x >= 0)
     {
-#define W59A0 ((C_vt62C9CC*)((C_vt6213C0*)this)->world_8ee8)
+#define W59A0 ((C_vt62C9CC*)world_8ee8)
     int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     int c = -1;
     int v2 = (int)f2;
@@ -1027,7 +1015,7 @@ void C_vt62B308::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
                 }
                 if (wet == 1)
                     continue;
-                ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
+                SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
             } else {
                 if (w->IsWater_59ABF0(T59AC20(y, x)))
                     continue;
@@ -1050,7 +1038,7 @@ void C_vt62B308::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
                 if (wet != 1)
                     continue;
             shore:
-                ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y, 2, 0, 0);
+                SetTerrain_481AA0(map->world_8ee8, x, y, 2, 0, 0);
             }
         }
     }
@@ -1112,7 +1100,7 @@ void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
     for (int y = y0; y <= y1; y++) {
         for (int x = x0; x <= x1; x++) {
             if (w->IsWater_59ABF0(map->rows[y][x].terrain) && !Free_59AF30(x, y))
-                ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y, 0, 0, 0);
+                SetTerrain_481AA0(map->world_8ee8, x, y, 0, 0, 0);
         }
     }
 }
@@ -1214,24 +1202,24 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
                     if (w->IsWater_59ABF0((char)terrain)) {
                         if (!Free_59AF30(x, y))
                             continue;
-                        ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
+                        SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
                     } else {
                         if (nw)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
                         if (n)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
                         if (ne)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
                         if (e)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
                         if (se)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
                         if (s)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
                         if (sw)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
                         if (wt)
-                            ((T481AA0*)this)->SetTerrain_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
+                            SetTerrain_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
                     }
                     changed = 1;
                 }

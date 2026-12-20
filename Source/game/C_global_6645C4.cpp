@@ -547,279 +547,279 @@ void C_global_6645C4::M_53A1C0(int unused)
 // 0x53A960 — hotkey of a unit-command button id: map the id to its cell in
 // hotkey row 3 and return the cell's key (0x472E50; modifier flags dropped).
 MATCH_FUNC(0x53A960)
-int C_global_6645C4::Hotkey_53A960(int id)
+int C_cluster_472E50::Hotkey_53A960(int id)
 {
     unsigned char d = 0;
     switch (id) {
     case 0x3f00:
     case 0x3f01:
     case 0x3f02:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0xd, &d, &d, &d);
+        return this->GetKey_472E50(3, 0xd, &d, &d, &d);
     case 0x3f03:
     case 0x3f04:
     case 0x3f05:
     case 0x3f06:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x2, &d, &d, &d);
     case 0x3f07:
     case 0x3f08:
     case 0x3f09:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x4, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x4, &d, &d, &d);
     case 0x3f0a:
     case 0x3f0b:
     case 0x3f0c:
     case 0x3f0d:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0xf, &d, &d, &d);
+        return this->GetKey_472E50(3, 0xf, &d, &d, &d);
     case 0x3f0e:
     case 0x3f0f:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x14, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x14, &d, &d, &d);
     case 0x3f10:
     case 0x3f11:
     case 0x3f12:
     case 0x3f13:
     case 0x3f14:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x3, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x3, &d, &d, &d);
     case 0x3f15:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0xc, &d, &d, &d);
+        return this->GetKey_472E50(3, 0xc, &d, &d, &d);
     case 0x3f1c:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x9, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x9, &d, &d, &d);
     case 0x3f1d:
     case 0x3f1e:
     case 0x3f1f:
     case 0x3f20:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x1, &d, &d, &d);
     case 0x3f21:
     case 0x3f22:
     case 0x3f23:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x6, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x6, &d, &d, &d);
     case 0x3f24:
     case 0x3f25:
     case 0x3f26:
     case 0x3f27:
     case 0x3f28:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x10, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x10, &d, &d, &d);
     case 0x3f29:
     case 0x3f2a:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x11, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x11, &d, &d, &d);
     case 0x3f2b:
     case 0x3f2c:
     case 0x3f2d:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0xe, &d, &d, &d);
+        return this->GetKey_472E50(3, 0xe, &d, &d, &d);
     case 0x3f2e:
     case 0x3f2f:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x15, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x15, &d, &d, &d);
     case 0x3f1a:
     case 0x3f1b:
     case 0x3f32:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x8, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x8, &d, &d, &d);
     case 0x3f30:
     case 0x3f31:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x12, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x12, &d, &d, &d);
     case 0x3f36:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x13, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x13, &d, &d, &d);
     case 0x3f4a:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x5, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x5, &d, &d, &d);
     case 0x3f4b:
     case 0x3f4c:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x7, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x7, &d, &d, &d);
     case 0x3fb7:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x16, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x16, &d, &d, &d);
     case 0x3f37:
     case 0x3f38:
     case 0x3f39:
     case 0x401d:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0xa, &d, &d, &d);
+        return this->GetKey_472E50(3, 0xa, &d, &d, &d);
     case 0x3fd8:
     case 0x3fd9:
     case 0x3fda:
     case 0x3fdb:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x0, &d, &d, &d);
     case 0x4050:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x17, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x17, &d, &d, &d);
     case 0x4067:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x18, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x18, &d, &d, &d);
     case 0x406f:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x19, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x19, &d, &d, &d);
     case 0x4078:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x1a, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x1a, &d, &d, &d);
     }
     return 0;
 }
 
 // 0x53AE30 — hotkey of a building/unit-train button id (rows 0, 1, 3, 4, 12).
 MATCH_FUNC(0x53AE30)
-int C_global_6645C4::Hotkey_53AE30(int id)
+int C_cluster_472E50::Hotkey_53AE30(int id)
 {
     unsigned char d = 0;
     switch (id) {
     case 0x17:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0xe, &d, &d, &d);
+        return this->GetKey_472E50(0, 0xe, &d, &d, &d);
     case 0x74:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x0, &d, &d, &d);
     case 0x73:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x1, &d, &d, &d);
     case 0x1f:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x2, &d, &d, &d);
     case 0x5:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x5, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x5, &d, &d, &d);
     case 0x6e:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x7, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x7, &d, &d, &d);
     case 0x6f:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x8, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x8, &d, &d, &d);
     case 0x7:
     case 0x4e:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x6, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x6, &d, &d, &d);
     case 0xc:
     case 0xaa:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(3, 0x1b, &d, &d, &d);
+        return this->GetKey_472E50(3, 0x1b, &d, &d, &d);
     case 0x33:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0xd, &d, &d, &d);
+        return this->GetKey_472E50(0, 0xd, &d, &d, &d);
     case 0x1c:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0x9, &d, &d, &d);
+        return this->GetKey_472E50(0, 0x9, &d, &d, &d);
     case 0x1d:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0xa, &d, &d, &d);
+        return this->GetKey_472E50(0, 0xa, &d, &d, &d);
     case 0x7b:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0xb, &d, &d, &d);
+        return this->GetKey_472E50(0, 0xb, &d, &d, &d);
     case 0x31:
     case 0xa7:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(0, 0xc, &d, &d, &d);
+        return this->GetKey_472E50(0, 0xc, &d, &d, &d);
     case 0xa1:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x17, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x17, &d, &d, &d);
     case 0x32:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x30, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x30, &d, &d, &d);
     case 0x28:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x36, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x36, &d, &d, &d);
     case 0x29:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x34, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x34, &d, &d, &d);
     case 0x2a:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x35, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x35, &d, &d, &d);
     case 0x95:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x2b, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x2b, &d, &d, &d);
     case 0xe:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x39, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x39, &d, &d, &d);
     case 0x18:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x21, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x21, &d, &d, &d);
     case 0xa8:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x3b, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x3b, &d, &d, &d);
     case 0xd:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(1, 0x3c, &d, &d, &d);
+        return this->GetKey_472E50(1, 0x3c, &d, &d, &d);
     case 0xa:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x0, &d, &d, &d);
     case 0x54:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x1, &d, &d, &d);
     case 0x55:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x2, &d, &d, &d);
     case 0x56:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x3, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x3, &d, &d, &d);
     case 0x57:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x4, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x4, &d, &d, &d);
     case 0x26:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x5, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x5, &d, &d, &d);
     case 0x24:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x6, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x6, &d, &d, &d);
     case 0x25:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x7, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x7, &d, &d, &d);
     case 0x21:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x8, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x8, &d, &d, &d);
     case 0x22:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0x9, &d, &d, &d);
+        return this->GetKey_472E50(12, 0x9, &d, &d, &d);
     case 0x16:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0xa, &d, &d, &d);
+        return this->GetKey_472E50(12, 0xa, &d, &d, &d);
     case 0x23:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(12, 0xb, &d, &d, &d);
+        return this->GetKey_472E50(12, 0xb, &d, &d, &d);
     case 0xa3:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x6, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x6, &d, &d, &d);
     case 0xab:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x7, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x7, &d, &d, &d);
     }
     return 0;
 }
 
 // 0x53B3D0 — hotkey of a game-screen command id (rows 4-11, 13).
 MATCH_FUNC(0x53B3D0)
-int C_global_6645C4::Hotkey_53B3D0(int id)
+int C_cluster_472E50::Hotkey_53B3D0(int id)
 {
     unsigned char d = 0;
     switch (id) {
     case 0x3ed7:
     case 0x3ed8:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(7, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(7, 0x1, &d, &d, &d);
     case 0x3ed6:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(7, 0x3, &d, &d, &d);
+        return this->GetKey_472E50(7, 0x3, &d, &d, &d);
     case 0x3ee3:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(10, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(10, 0x0, &d, &d, &d);
     case 0x3ed9:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x1, &d, &d, &d);
     case 0x3eda:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x0, &d, &d, &d);
     case 0x3f9f:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x3, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x3, &d, &d, &d);
     case 0x3ee4:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(11, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(11, 0x0, &d, &d, &d);
     case 0x3edd:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(9, 0x3, &d, &d, &d);
+        return this->GetKey_472E50(9, 0x3, &d, &d, &d);
     case 0x3ef9:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x0, &d, &d, &d);
     case 0x3ed3:
     case 0x3ed4:
     case 0x4022:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(7, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(7, 0x0, &d, &d, &d);
     case 0x3ed5:
     case 0x401c:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(7, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(7, 0x2, &d, &d, &d);
     case 0x3ecf:
     case 0x3ed0:
     case 0x3ed1:
     case 0x401b:
     case 0x4055:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(6, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(6, 0x0, &d, &d, &d);
     case 0x3ece:
     case 0x4018:
     case 0x4019:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(6, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(6, 0x1, &d, &d, &d);
     case 0x402a:
     case 0x402d:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x4, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x4, &d, &d, &d);
     case 0x4028:
     case 0x4029:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x5, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x5, &d, &d, &d);
     case 0x3eea:
     case 0x4049:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x8, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x8, &d, &d, &d);
     case 0x3edb:
     case 0x3fb5:
     case 0x4034:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x2, &d, &d, &d);
     case 0x403b:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(5, 0x7, &d, &d, &d);
+        return this->GetKey_472E50(5, 0x7, &d, &d, &d);
     case 0x3ede:
     case 0x3fa1:
     case 0x403e:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(9, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(9, 0x0, &d, &d, &d);
     case 0x3ee0:
     case 0x4037:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(9, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(9, 0x1, &d, &d, &d);
     case 0x3edf:
     case 0x4040:
     case 0x406d:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(9, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(9, 0x2, &d, &d, &d);
     case 0x3ec4:
     case 0x3ec6:
     case 0x4057:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(8, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(8, 0x2, &d, &d, &d);
     case 0x4020:
     case 0x4021:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(8, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(8, 0x1, &d, &d, &d);
     case 0x3fc6:
     case 0x403c:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(8, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(8, 0x0, &d, &d, &d);
     case 0x405a:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x2, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x2, &d, &d, &d);
     case 0x405c:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x3, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x3, &d, &d, &d);
     case 0x405e:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x4, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x4, &d, &d, &d);
     case 0x4060:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(4, 0x5, &d, &d, &d);
+        return this->GetKey_472E50(4, 0x5, &d, &d, &d);
     case 0x3ee5:
     case 0x3ee6:
     case 0x3ee7:
@@ -833,9 +833,9 @@ int C_global_6645C4::Hotkey_53B3D0(int id)
     case 0x3ef0:
     case 0x3ef1:
     case 0x40be:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(13, 0x1, &d, &d, &d);
+        return this->GetKey_472E50(13, 0x1, &d, &d, &d);
     case 0x3ffd:
-        return ((C_cluster_472E50*)this)->GetKey_472E50(13, 0x0, &d, &d, &d);
+        return this->GetKey_472E50(13, 0x0, &d, &d, &d);
     }
     return 0;
 }

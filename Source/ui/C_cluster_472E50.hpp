@@ -23,4 +23,7 @@ public:
     int* rowCap_10;                 // +0x10 per-row count array
     int GetKey_472E50(int row, int col, unsigned char* f8, unsigned char* f9,
                    unsigned char* fa);
+    int Hotkey_53A960(int id);   // moved from C_global_6645C4 (rename.py)
+    int Hotkey_53B3D0(int id);   // moved from C_global_6645C4 (rename.py)
+    int Hotkey_53AE30(int id);   // moved from C_global_6645C4 (rename.py)
 };
