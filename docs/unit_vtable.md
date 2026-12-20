@@ -17,7 +17,7 @@ Hierarchy (binary vtable, slot count, role; the source folds 0x61DA40 and 0x621A
 | C_vt6205D0 | 190 | doppelganger (25) | - |
 | C_vt621518 | 214 | missile (60) | - |
 
-226 slots; canonical name from: base implementation 78, no descriptive name 55, override (C_vt621A28) 53, override (C_vt627844) 15, override (C_vt61CE24) 14, override (C_vt61E328) 6, override (C_vt627428) 4, header name 1. Header status: declared 118, rename 108. 144 views with a vftable are mapped to the hierarchy.
+226 slots; canonical name from: base implementation 78, no descriptive name 55, override (C_vt621A28) 53, override (C_vt627844) 15, override (C_vt61CE24) 14, override (C_vt61E328) 6, override (C_vt627428) 4, header name 1. Header status: declared 118, rename 108. 131 views with a vftable are mapped to the hierarchy.
 
 Rule: the MATCH/WIP body name of the introducing class's implementation (unless it is a shared stub such as 0x407C00 `return 0` or generic like `M_`/`Get_`), else the shallowest override with a descriptive name, else the header's descriptive name, else `Slot_<OFF>`. Overrides keep their own `_ADDR` names. `declared` = the canonical header already declares the slot under that name; `rename` = it uses another name; `missing` = no source class declares the slot yet.
 
@@ -39,7 +39,7 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 13 | 0x034 | 627094 | Unplace_529DB0 | base implementation | C_vt627094: Unplace_34 | 627094 529DB0 Unplace_529DB0 | Unplace_34 (3), z3b (1), s13_ (1), vpad00d (1) |
 | 14 | 0x038 | 627094 | SetLocation_529E50 | base implementation | C_vt627094: SetLocation_48CF00 | 627094 529E50 SetLocation_529E50; 621A28 48CF00 SetLocation_48CF00; 61E328 436D50 M_436D50; 627428 5308A0 M_5308A0 | SetLocation_48CF00 (3), Move_38 (1), z3c (1), SetLocation_38 (1), s14_ (1), vpad00e (1) |
 | 15 | 0x03C | 627094 | SetZ_52A340 | base implementation | C_vt627094: SetZ_52A340 | 627094 52A340 SetZ_52A340; 621A28 48D400 SetZ_48D400; 621518 488000 M_488000 | SetZ_52A340 (3), z3d (1), SetZ_3C (1), s15_ (1), o03c (1), vpad00f (1) |
-| 16 | 0x040 | 627094 | SetGraphic_52A380 | base implementation | C_vt627094: SetGraphic_52A380 | 627094 52A380 SetGraphic_52A380; 621A28 48CAE0 SetGraphic_48CAE0; 627844 537710 M_537710; 627428 532CC0 M_532CC0 | SetGraphic_52A380 (3), SetGraphic_40 (2), SetTask_40 (2), Target_40 (1), z4a (1), s16_ (1), Task_40 (1), Gfx_40 (1), vpad010 (1), SetSprite_40 (1) |
+| 16 | 0x040 | 627094 | SetGraphic_52A380 | base implementation | C_vt627094: SetGraphic_52A380 | 627094 52A380 SetGraphic_52A380; 621A28 48CAE0 SetGraphic_48CAE0; 627844 537710 M_537710; 627428 532CC0 M_532CC0 | SetGraphic_52A380 (3), SetGraphic_40 (2), Target_40 (1), z4a (1), s16_ (1), Task_40 (1), Gfx_40 (1), SetTask_40 (1), vpad010 (1), SetSprite_40 (1) |
 | 17 | 0x044 | 627094 | SpriteGraphic_52A410 | base implementation | C_vt627094: SpriteGraphic_44 | 627094 52A410 SpriteGraphic_52A410 | SpriteGraphic_44 (3), z4b (1), s17_ (1), vpad011 (1) |
 | 18 | 0x048 | 627094 | Slot_048 | no descriptive name | C_vt627094: M_52A440 | 627094 52A440 M_52A440 | z4c (1), s18_ (1), vpad012 (1) |
 | 19 | 0x04C | 627094 | ChangeOwner_52A460 | base implementation | C_vt627094: ChangeOwner_408960 | 627094 52A460 ChangeOwner_52A460; 61CE24 408960 ChangeOwner_408960; 627844 534580 SetOwner_534580; 627428 52EDA0 SetOwner_52EDA0 | z4d (1), SetOwner_4c (1), s19_ (1), Own_4C (1), o04c (1), SetOwner_4C (1), ChangeOwner_408960 (1), vpad013 (1), Give_4C (1) |
@@ -52,7 +52,7 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 26 | 0x068 | 627094 | NotifyVis_52AA10 | base implementation | C_vt627094: NotifyVis_68 | 627094 52AA10 NotifyVis_52AA10 | NotifyVis_68 (3), z6c (1), s26_ (1), vpad01a (1) |
 | 27 | 0x06C | 627094 | TrackVis_52AB60 | base implementation | C_vt627094: TrackVis_6C | 627094 52AB60 TrackVis_52AB60 | TrackVis_6C (3), z6d (1), s27_ (1), o06c (1), vpad01b (1) |
 | 28 | 0x070 | 627094 | Kill_52A990 | base implementation | C_vt627094: Kill_408030 | 627094 52A990 Kill_52A990; 61CE24 408030 Kill_408030; 627428 52DB60 M_52DB60 | z7a (1), s28_ (1), Remove_70 (1), Eject2_70 (1), Kill_408030 (1), vpad01c (1), Built_70 (1) |
-| 29 | 0x074 | 627094 | ZeroHp_52A9E0 | base implementation | C_vt627094: ZeroHp_74 | 627094 52A9E0 ZeroHp_52A9E0; 627844 537DB0 M_537DB0 | ZeroHp_74 (3), z7b (1), s29_ (1), Update_74 (1), vpad01d (1), Remove_74 (1) |
+| 29 | 0x074 | 627094 | ZeroHp_52A9E0 | base implementation | C_vt627094: ZeroHp_74 | 627094 52A9E0 ZeroHp_52A9E0; 627844 537DB0 M_537DB0 | ZeroHp_74 (3), z7b (1), s29_ (1), Update_74 (1), vpad01d (1) |
 | 30 | 0x078 | 627094 | Damage_52B220 | base implementation | C_vt627094: Damage_78 | 627094 52B220 Damage_52B220; 61E328 4355E0 Damage_4355E0; 627844 533FF0 Damage_533FF0; 627428 52F8A0 Damage_52F8A0 | Damage_78 (4), z7c (1), s30_ (1), vpad01e (1) |
 | 31 | 0x07C | 627094 | Sum_52B2C0 | base implementation | C_vt627094: Sum_7C | 627094 52B2C0 Sum_52B2C0; 61E328 4356F0 Armor_4356F0 | Sum_7C (3), z7d (1), s31_ (1), o07c (1), vpad01f (1) |
 | 32 | 0x080 | 627094 | Turn_52B300 | base implementation | C_vt627094: Turn_48E940 | 627094 52B300 Turn_52B300; 621A28 48E940 Turn_48E940; 627428 52F850 Turn_52F850 | Turn_48E940 (3), z8a (1), Turn_80 (1), s32_ (1), vpad020 (1) |
@@ -93,14 +93,14 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 67 | 0x10C | 627094 | TravelFactor_534700 | override (C_vt627844) | C_vt627094: Get_407B90 | 627094 407B90 Get_407B90; 61E328 434BE0 Get_434BE0; 627844 534700 TravelFactor_534700; 627428 531400 TravelFactor_531400 | z16d (1), o10c (1), vpad043 (1) |
 | 68 | 0x110 | 627094 | Slot_110 | no descriptive name | C_vt627094: Get_407C70 | 627094 474800 Get_474800 (stub); 61DA40 407C70 Get_407C70 | z17a (1), vpad044 (1) |
 | 69 | 0x114 | 627094 | Angle_407C80 | override (C_vt621A28) | C_vt627094: Angle_407C80 | 627094 474800 Get_474800 (stub); 621A28 407C80 Angle_407C80 | Angle_407C80 (3), z17b (1), vpad045 (1) |
-| 70 | 0x118 | 627094 | Slot_118 | no descriptive name | C_vt627094: Get_48E2D0 | 627094 474800 Get_474800 (stub); 621A28 48E2D0 Get_48E2D0; 627844 537D90 M_537D90 | Speed_118 (2), Range_118 (1), vpad046 (1) |
+| 70 | 0x118 | 627094 | Slot_118 | no descriptive name | C_vt627094: Get_48E2D0 | 627094 474800 Get_474800 (stub); 621A28 48E2D0 Get_48E2D0; 627844 537D90 M_537D90 | Speed_118 (1), Range_118 (1), vpad046 (1) |
 | 71 | 0x11C | 627094 | Slot_11C | no descriptive name | C_vt627094: Get_474800 | 627094 474800 Get_474800 (stub); 61E328 436B40 Get_436B40 | o11c (1), vpad047 (1) |
 | 72 | 0x120 | 627094 | Slot_120 | no descriptive name | C_vt627094: Get_4747F0 | 627094 4747F0 Get_4747F0 (stub); 61E328 436BA0 M_436BA0 | vpad048 (1) |
 | 73 | 0x124 | 627094 | Sum_436B50 | override (C_vt61E328) | C_vt627094: Sum_436B50 | 627094 474800 Get_474800 (stub); 61E328 436B50 Sum_436B50 | Sum_436B50 (1), vpad049 (1) |
-| 74 | 0x128 | 627094 | Slot_128 | no descriptive name | C_vt627094: F_474800 | 627094 474800 Get_474800 (stub); 61E328 436C50 Get_436C50 | Range_128 (8), GetF_128 (1), Radius_128 (1), Size_128 (1), Vol_128 (1), vpad04a (1) |
+| 74 | 0x128 | 627094 | Slot_128 | no descriptive name | C_vt627094: F_474800 | 627094 474800 Get_474800 (stub); 61E328 436C50 Get_436C50 | Range_128 (7), GetF_128 (1), Radius_128 (1), Size_128 (1), Vol_128 (1), vpad04a (1) |
 | 75 | 0x12C | 627094 | Slot_12C | no descriptive name | C_vt627094: Slot_12C | 627094 474800 Get_474800 (stub); 61E328 436C60 Get_436C60 | Range_12C (2), o12c (1), vpad04b (1) |
 | 76 | 0x130 | 627094 | CanStand_48D680 | override (C_vt621A28) | C_vt627094: CanStand_48D680 | 627094 407C10 Nop_407C10 (stub); 621A28 48D680 CanStand_48D680 | CanStand_48D680 (3), CanStand_130 (1), Test_130 (1), vpad04c (1) |
-| 77 | 0x134 | 627094 | CanStand_48D580 | override (C_vt621A28) | C_vt627094: CanStand_48D580 | 627094 407C00 Nop_407C00 (stub); 621A28 48D580 CanStand_48D580 | CanStand_48D580 (3), CanStand_134 (2), Fit (1), vpad04d (1) |
+| 77 | 0x134 | 627094 | CanStand_48D580 | override (C_vt621A28) | C_vt627094: CanStand_48D580 | 627094 407C00 Nop_407C00 (stub); 621A28 48D580 CanStand_48D580 | CanStand_48D580 (3), CanStand_134 (2), vpad04d (1) |
 | 78 | 0x138 | 627094 | TargetId_436C70 | override (C_vt61E328) | C_vt627094: M_407BA0 | 627094 407BA0 M_407BA0 (stub); 61E328 436C70 TargetId_436C70 | vpad04e (1) |
 | 79 | 0x13C | 627094 | Slot_13C | no descriptive name | C_vt627094: Get_407BB0 | 627094 407BB0 Get_407BB0 (stub); 61E328 436CC0 Get_436CC0 | Value_13C (2), o13c (1), vpad04f (1) |
 | 80 | 0x140 | 627094 | Slot_140 | no descriptive name | C_vt627094: Slot_140 | 627094 407BB0 Get_407BB0 (stub); 61E328 436CF0 Get_436CF0 | vpad050 (1) |
@@ -115,7 +115,7 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 89 | 0x164 | 627094 | IsIdle_408A00 | override (C_vt61CE24) | C_vt627094: IsIdle_408A00 | 627094 407B30 M_407B30 (stub); 61CE24 408A00 IsIdle_408A00 | IsIdle_408A00 (1), vpad059 (1) |
 | 90 | 0x168 | 627094 | Log_52BCA0 | base implementation | C_vt627094: Log_168 | 627094 52BCA0 Log_52BCA0 | Log_168 (3), vpad05a (1) |
 | 91 | 0x16C | 627094 | Slot_16C | no descriptive name | C_vt627094: slot_091 | 627094 4378C0 M_4378C0 | o16c (1), vpad05b (1) |
-| 92 | 0x170 | 627094 | Slot_170 | no descriptive name | C_vt627094: M_407BF0 | 627094 407BF0 M_407BF0; 61E328 435E30 M_435E30 | Notify_170 (8), Sound_170 (4), Note_170 (2), vpad05c (1) |
+| 92 | 0x170 | 627094 | Slot_170 | no descriptive name | C_vt627094: M_407BF0 | 627094 407BF0 M_407BF0; 61E328 435E30 M_435E30 | Notify_170 (7), Note_170 (2), Sound_170 (2), vpad05c (1) |
 | 93 | 0x174 | 627094 | MoveTo_4360A0 | override (C_vt61E328) | C_vt627094: MoveTo_4360A0 | 627094 407C10 Nop_407C10 (stub); 61E328 4360A0 MoveTo_4360A0 | MoveTo_4360A0 (1), vpad05d (1) |
 | 94 | 0x178 | 627094 | UseUnit_5382B0 | override (C_vt627844) | C_vt627094: Slot_178 | 627094 407C00 Nop_407C00 (stub); 61E328 435EB0 M_435EB0; 627844 5382B0 UseUnit_5382B0 | vpad05e (1) |
 | 95 | 0x17C | 627094 | AttackPoint_436370 | override (C_vt61E328) | C_vt627094: M_407C30 | 627094 407C30 M_407C30 (stub); 61E328 436370 AttackPoint_436370; 627844 538560 M_538560 | MoveTo_17C (1), o17c (1), SetGoal_17C (1), vpad05f (1) |
@@ -211,7 +211,7 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 185 | 0x2E4 | 627094 | Slot_2E4 | no descriptive name | C_vt627094: M_407C60 | 627094 407C60 M_407C60; 627428 531F00 Get_531F00 | o2e4 (1), vpad0b9 (1) |
 | 186 | 0x2E8 | 61DA40 | Init_41A210 | base implementation | C_vt61CE24: Init_2E8 | 61DA40 41A210 Init_41A210 | o2e8 (1), Init_2E8 (1), vpad0ba (1) |
 | 187 | 0x2EC | 621A28 | Slot_2EC | no descriptive name | C_vt61CE24: Set_48CBB0 | 621A28 48CBB0 Set_48CBB0; 6205D0 45D280 Reinit_45D280 | Retry_2EC (1), Stop_2EC (1), Idle_2EC (1), o2ec (1), vpad0bb (1) |
-| 188 | 0x2F0 | 621A28 | Turn_48CC70 | base implementation | C_vt61CE24: Turn_48CC70 | 621A28 48CC70 Turn_48CC70; 6205D0 45D880 Meet_45D880 | Turn_48CC70 (2), Reach_2F0 (2), Turn_2F0 (2), Meet_2F0 (1), o2f0 (1), CanWork_2F0 (1), vpad0bc (1) |
+| 188 | 0x2F0 | 621A28 | Turn_48CC70 | base implementation | C_vt61CE24: Turn_48CC70 | 621A28 48CC70 Turn_48CC70; 6205D0 45D880 Meet_45D880 | Turn_48CC70 (2), Reach_2F0 (2), Turn_2F0 (2), Meet_2F0 (1), o2f0 (1), vpad0bc (1) |
 | 189 | 0x2F4 | 621A28 | SyncFacing_48CE80 | base implementation | C_vt61CE24: SyncFacing_48CE80 | 621A28 48CE80 SyncFacing_48CE80; 627428 52F840 M_52F840; 6205D0 45D4B0 Init_45D4B0 | SyncFacing_48CE80 (2), o2f4 (1), vpad0bd (1), Sync_2F4 (1) |
 | 190 | 0x2F8 | 621A28 | Clear_48DFC0 | base implementation | C_vt61CE24: Clear_48DFC0 | 621A28 48DFC0 Clear_48DFC0 | Clear_48DFC0 (2), o2f8 (1), vpad0be (1) |
 | 191 | 0x2FC | 621A28 | Line_48DE30 | base implementation | C_vt61CE24: Line_48DE30 | 621A28 48DE30 Line_48DE30 | Line_48DE30 (2), o2fc (1), vpad0bf (1) |

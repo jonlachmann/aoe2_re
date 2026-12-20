@@ -1104,3 +1104,110 @@ the world folds -24, the global uncast -228 (net of the vetoed ones).
 - World views left (53): batch 6's list (ctor views, map views named World with fields past +0x8000, views of
   other objects at +0x8C, slot clashes past the base vtable) plus W403740 / W4D3C60W / W567EB0 (+1..+2).
 - Not attempted: the 22 unit slot disagreements, the C_vt61E328 split, the master/task leftover views.
+
+## Cleanup batch 8: the map class, I/O buffers, byte offsets onto fields, this-casts (2026-12-20, branch types-clean8)
+
+Goal: pointer casts down (18460 -> 16410, -2050). Seven gated Source groups (rename.py check: full match.py
+[6723/6723], no WIP worse, check_calls 0 MATCH mismatches, native compile of the changed TUs and includers,
+build_matched 389/389), iterated with TU-level and full match.py (~25 s) against a saved baseline log. Folds,
+uncasts and the scripted edits ran `--no-gate`. Scratch helpers (not committed): a cast histogram by target type,
+a dry-run fold planner (pointer casts added minus removed in the `--dry` diff, minus the casts that become no-ops),
+an edit/compile/restore loop (drop the casts, compile, put back the lines guest VC6 or the native clang pass
+rejects, from the error line numbers; the edits keep line numbers), and a SymPad enum scanner.
+
+### 1. The map class: C_vt6213C0 (RGE_Map, 0x9158), C_vt62B308 (TRIBE_Map) derives from it
+
+- C_vt6213C0 already had a class_map name (vtable 0x6213C0, ctors 0x47B730 / 0x47B840). It declared `int vt_00`;
+  it now declares the 15 slots of 0x6213C0 under slot names (`Delete_000` .. `InitOffsets_038`; the bodies stay the
+  non-virtual `_ADDR` methods, the tribe overrides are in the comment). The one body that copies the whole object
+  (SaveBlock_4802A0, `*c = *this`) copies a raw 0x9158-byte block (a polymorphic `operator=` skips the vptr).
+- C_cluster_480C20 (the 0x47C210..0x481DA0 bodies, the same object) is gone: its bodies are C_vt6213C0 methods
+  (hand merge; C_cluster_480C20.hpp only includes the map header). Its tile record is the map's M6213Tile
+  (`+0x0D objCount`, `+0x14 objs` added from it; S480C20Tile / S480C20Terrain / S481AA0Src gone: terrains are
+  `trec[]`, the 0x481AA0 source is the world). `world_8ee8` is `C_vt62D238*`. Decided from the bodies:
+  Elevate_4817A0 takes shorts (0x4817A0), SetTerrain_481AA0 `(C_vt62D238*, short, short, unsigned char, int, int)`,
+  +0x8ECD/+0x8ECE `unsigned char all_visible_8ecd / no_fog_8ece` (movzx in 0x5CA230), +0x8EA0/+0x8EA4 float
+  (x87 in 0x47B840). Placeholders renamed to the cluster's names (tileW_8eae, tileH_8eb0, halfTileY_8eb2,
+  halfTileX_8eb4, elevScale_8eb6).
+- `class C_vt62B308 : public C_vt6213C0` (no fields of its own declared yet); T5E5CF0Map::FindTileObj_599E60 (WIP) is
+  `C_vt62B308::FindTileObj_599E60`. 50 map views folded (net <= 0 by the planner, T5E5CF0Map +3 for the 171
+  `map_34` casts it removes); `C_vt62D238::map_34` is `C_vt6213C0*`; uncast. The tribe map calls its own
+  SetTerrain / Free / Paint / Dry bodies (three local views gone).
+- Not folded (refused, each a decision): ToScreen_482270's ox/oy (the body adds them as int, 4 views declare short;
+  `param` would read the raw bits at the callers), Add/Remove_482860/482760 (M6213List / M6213Unit are views of the
+  tile and of the unit), S47C270Map (+0x8EC4/+0x8EE0 fields), the tribe-map views in C_vt62B308.cpp (its own fields
+  past 0x9158 are undeclared: 24 byte-offset casts), Map531550 (one view used for both the world and the map),
+  TTribeMap / TWorldMapNew (ctor views), TSedMap / T5995D0Self (New_47C210 with other player/world views).
+
+### 2. Object lookups, unit / master / player views
+
+GetObject_5EA420 keeps returning `C_vt61CE24*`: the casts on its results go to views that do not fold (slot
+disagreements: TCmdObj int-vs-float move slots, TB5Obj, S62AUnit, T629C5CUnit has a base). Planner folds instead,
+all net <= 0: 45 unit views (onto C_vt627094 `--down C_vt61CE24,C_vt627844,C_vt627428`), 83 master-record views
+(onto C_vt621200 `--down C_vt620D6C,C_vt621110,C_vt620C7C,C_vt620E50`, -150 casts), 18 player views (net < 0;
+the 58 cast-neutral ones added 17 casts together and were left). Left out: TSedMaster, T515780Master,
+Cc53F020 / Bb53F020 / Bb53F040, T61C800Master, T532C10Proto, Master530460, W409600B, S492100Sub (int graphic or
+list fields where the canonical field is typed: the fold produced uncompilable reads), U4093F0, M6213Zone,
+TArrUnitRef, TArrZoneRef (MATCH codegen, as in batch 2), EJ_Player552 (macro uses), Master627428 (+0x16C.. is the
+building master, past C_vt620E50).
+
+### 3. Sprite API, 4. sim_68, 5. unit slot disagreements: not done
+
+`rename.py --dry param 0x52A380 1 C_cluster_525610*` still names ~30 int arguments (the 12 getters, `(int)p` locals,
+task gfx fields) plus 6 views with a 0-parameter slot +0x40 declaration; over the time rule, and worth ~20 casts.
+sim_68 and the 22 slot disagreements (docs/unit_vtable.md, second table) are unchanged decisions.
+
+### Casts that were not class casts
+
+- File helpers: sub_4BE980 (read) / sub_4BEBD0 (write) take `void*` and return `void` in every declaration (14
+  declarations said `int`; no caller uses a result); their buffer-argument casts dropped (1079).
+- Call arguments: every `(T*)x` argument with a unary/postfix operand dropped where it compiles (same type, upcast,
+  `void*`; variadic callees, macros and ADDR/GuestPtr arguments left alone): 35 after the restores (most argument
+  casts are view-to-view conversions).
+- Byte offsets onto declared fields: `*(T*)((char*)X + N)` -> `X->field` where the record X has as its TU sees it
+  (collect.py's harvested casts, clang spans) declares a field of type T at +N (bases, embedded records, array
+  elements); a pointer field read as another pointer or as int keeps one cast. 278 rewrites in the first pass
+  (122 exact, 156 keeping one cast); lvalue casts and GuestPtr32 fields (native) were restored. Byte-offset casts
+  1575 -> 1264.
+- `((View*)this)->M_ADDR(...)` -> `M_ADDR(...)` where the enclosing class declares the same non-virtual `_ADDR`
+  method with the same signature: 182 calls (one restored: WIP 0x4F1440 got worse). The hotkey lookups
+  Hotkey_53A960 / 53AE30 / 53B3D0 moved to C_cluster_472E50 (their `this` was cast to the hotkey table 94 times).
+
+### Symbol-counter pads
+
+SymPad_556D50 5 -> 9 enumerators (windows moved with every group: 18, 20, 9), 0x51A2E0 pad 24 -> 31 (91
+instructions at 25-26, 28-29, 30-32, 39-40).
+
+### Numbers (before = main 0beb9d31, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5168 / 2555 | 4966 / 2467 |
+| map views (mapped to C_vt6213C0 / C_vt62B308 / the map clusters or named *Map) | 137 | 91 |
+| player views (mapped to C_vt622368 / C_vt62B5A0 or named *Player/*Plr/*Owner) | 207 | 194 |
+| master views (mapped to C_vt621200..C_vt620E50 or named Master/Type/Proto) | 167 | 102 |
+| world views (mapped to the world classes or named *World) | 66 | 67 |
+| unit-hierarchy views left (polymorphic) | 158 (90) | 144 (85) |
+| player / unit slot disagreements | 1 / 22 | 1 / 22 |
+| byte-offset casts (collect.py) | 1575 | 1264 |
+| pointer casts (token scan) | 18460 | 16410 (-2050) |
+| `*(int*)&` | 112 | 112 |
+| header disagreements high / medium / low / info | 6 / 163 / 758 / 1530 | 6 / 160 / 758 / 1503 |
+| native function stubs (build_matched) | 2608 | 2569 |
+
+Pointer casts per group: map class -83, file helpers -1079, call arguments -35, byte offsets -400 (net of the
+restores), unit/master folds -147, player folds + this-calls -193, hotkeys + tribe map -111, second byte-offset
+pass -2.
+
+### Left, and what needs a decision
+
+- Byte offsets past a record's declared size (213; C_vt6299CC 39, S47C4Screen 24, C_vt62B308 24) and inside pads
+  (130; TB5View 33, C_vt61DF78 28, C_vt62C1E0 13): need fields declared (C_vt61DF78 / C_vt62C1E0 are symbol-counter
+  headers) or the derived class's own layout (C_vt62B308 past 0x9158).
+- `((View*)this)` casts (about 1050 left): classes that do not derive from their real base (C_vt62C7CC,
+  C_cluster_4B7720, the screens casting to C_vt621F6C / C_vt622060: `rename.py base` needs the no-base extension),
+  bodies declared in the view (249 call sites, `move-method` per method), and signature differences (86).
+- `(char*)ADDR(...)` (about 300) and `*(int*)this = vtable` stores are intentional.
+- The batch 7 list (sim_68, the sprite API, the remaining player/world views) and the 22 unit slot disagreements.
+- High disagreements still open: C_vt627428 / C_vt627844 +0x1A8 (`regenCarryI_1A8` int, x87 in 0x532FB0) and the
+  `attribute_amount_bits_44` int view of +0x44 (x87): both look deliberate spellings, not retyped.

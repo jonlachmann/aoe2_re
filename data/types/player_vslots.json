@@ -3,7 +3,7 @@
   "C_vt622368": 83,
   "C_vt62B5A0": 101
  },
- "views_with_slots": 14,
+ "views_with_slots": 13,
  "slots": [
   {
    "slot": 0,
@@ -47,9 +47,9 @@
     },
     {
      "name": "slot_000",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -127,9 +127,9 @@
     },
     {
      "name": "slot_004",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -206,9 +206,9 @@
     },
     {
      "name": "slot_008",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -278,9 +278,9 @@
     },
     {
      "name": "slot_00c",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -358,9 +358,9 @@
     },
     {
      "name": "slot_010",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -438,9 +438,9 @@
     },
     {
      "name": "slot_014",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -510,9 +510,9 @@
     },
     {
      "name": "slot_018",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -582,9 +582,9 @@
     },
     {
      "name": "slot_01c",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -654,9 +654,9 @@
     },
     {
      "name": "slot_020",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -733,9 +733,9 @@
     },
     {
      "name": "slot_024",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -820,9 +820,9 @@
     },
     {
      "name": "slot_028",
-     "views": 2,
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -899,17 +899,17 @@
    },
    "views": [
     {
-     "name": "slot_02c",
+     "name": "V2C",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V2C",
-     "views": 2,
+     "name": "slot_02c",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -985,17 +985,17 @@
    },
    "views": [
     {
-     "name": "slot_030",
+     "name": "V30",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V30",
-     "views": 2,
+     "name": "slot_030",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1064,17 +1064,17 @@
    },
    "views": [
     {
-     "name": "slot_034",
+     "name": "V34",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V34",
-     "views": 2,
+     "name": "slot_034",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1143,17 +1143,17 @@
    },
    "views": [
     {
-     "name": "slot_038",
+     "name": "V38",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V38",
-     "views": 2,
+     "name": "slot_038",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1230,17 +1230,17 @@
    },
    "views": [
     {
-     "name": "slot_03c",
+     "name": "V3C",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V3C",
-     "views": 2,
+     "name": "slot_03c",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1309,17 +1309,17 @@
    },
    "views": [
     {
-     "name": "slot_040",
+     "name": "V40",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V40",
-     "views": 2,
+     "name": "slot_040",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1388,17 +1388,17 @@
    },
    "views": [
     {
-     "name": "slot_044",
+     "name": "V44",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V44",
-     "views": 2,
+     "name": "slot_044",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1467,17 +1467,17 @@
    },
    "views": [
     {
-     "name": "slot_048",
+     "name": "V48",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V48",
-     "views": 2,
+     "name": "slot_048",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1554,17 +1554,17 @@
    },
    "views": [
     {
-     "name": "slot_04c",
+     "name": "V4C",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V4C",
-     "views": 2,
+     "name": "slot_04c",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1641,17 +1641,17 @@
    },
    "views": [
     {
-     "name": "slot_050",
+     "name": "V50",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V50",
-     "views": 2,
+     "name": "slot_050",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1728,17 +1728,17 @@
    },
    "views": [
     {
-     "name": "slot_054",
+     "name": "V54",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V54",
-     "views": 2,
+     "name": "slot_054",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1815,17 +1815,17 @@
    },
    "views": [
     {
-     "name": "slot_058",
+     "name": "V58",
      "views": 2,
      "sigs": {
       "void ()": 2
      }
     },
     {
-     "name": "V58",
-     "views": 2,
+     "name": "slot_058",
+     "views": 1,
      "sigs": {
-      "void ()": 2
+      "void ()": 1
      }
     },
     {
@@ -1906,13 +1906,6 @@
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "slot_05c",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
      }
     },
     {
@@ -2003,13 +1996,6 @@
      }
     },
     {
-     "name": "SaveA_060",
-     "views": 1,
-     "sigs": {
-      "void (int)": 1
-     }
-    },
-    {
      "name": "g0",
      "views": 1,
      "sigs": {
@@ -2090,13 +2076,6 @@
      }
     },
     {
-     "name": "slot_064",
-     "views": 1,
-     "sigs": {
-      "void ()": 1
-     }
-    },
-    {
      "name": "g1",
      "views": 1,
      "sigs": {
@@ -2166,13 +2145,6 @@
      "views": 2,
      "sigs": {
       "void ()": 2
-     }
-    },
-    {
-     "name": "SaveB_068",
-     "views": 1,
-     "sigs": {
-      "void (int)": 1
      }
     },
     {
