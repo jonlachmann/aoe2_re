@@ -2758,6 +2758,11 @@ void C_vt6213C0::FreeShapes_483010()
 // WIP: 63 instructions differ (was 95; permute: moved y0 decl later and reordered loop updates for gain; removed neutral fp1/tmp1 temps, restored n_9044 increment, and cleaned extra parens). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 62 -> 56 via L2862: `((M6213CObj*)n->p)` through a block-scoped M6213CObj*
 // blk-near 2026-12-18: guided_search baseline --force no gain (blk 56); no structural edit (register/arg-slot RA documented above).
+// 2026-12-20 (56 -> 3): window in the original's order (x0, y0, then v), the object's x/y read
+// into qx/qy before the four compares (both movsx first), shrink order x0, x1, y0, y1, and a
+// plain `n->p->shape = 0` in evict. Left: the original loads +0x9034 twice (eax for x0/y0,
+// esi for v); ours CSEs one load into esi (v first/last, a second view local, int-typed
+// loads, y0 before x0: same bytes).
 WIP_FUNC(0x483080)
 void C_vt6213C0::CacheShape_483080(M6213CObj* o)
 {
@@ -2795,13 +2800,14 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
         return;
     }
     int x0 = ((M6213View*)res_9034)->x_f8 - 0xc0;
+    int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
     M6213View* v = (M6213View*)res_9034;
     int x1 = v->W_5C07A0() + v->x_f8 + 0x60;
     int y1 = v->H_5C05A0() + ((M6213View*)res_9034)->y_fc + 0x30;
-    int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
     for (n = (M6213CNode*)tab_9048[k]; n; n = n->next) {
-        M6213CObj* q = n->p;
-        if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
+        int qx = n->p->x;
+        int qy = n->p->y;
+        if (qx < x0 || qx > x1 || qy < y0 || qy > y1)
             goto steal;
     }
     int i;
@@ -2816,15 +2822,16 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
                 continue;
             prev = 0;
             for (n = (M6213CNode*)tab_9048[i]; n; prev = n, n = n->next) {
-                M6213CObj* q = n->p;
-                if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
+                int qx = n->p->x;
+                int qy = n->p->y;
+                if (qx < x0 || qx > x1 || qy < y0 || qy > y1)
                     goto evict;
             }
         }
-        x1 -= 0x60;
-        y1 -= 0x30;
         x0 += 0x60;
+        x1 -= 0x60;
         y0 += 0x30;
+        y1 -= 0x30;
     }
 steal:
     o->shape = n->p->shape;
@@ -2848,7 +2855,7 @@ spare:
     return;
 evict:
     delete n->p->shape;
-    { M6213CObj* gp = n->p; gp->shape = 0; }
+    n->p->shape = 0;
     if (!prev)
         tab_9048[i] = (int)n->next;
     else
