@@ -225,8 +225,8 @@ public:
     int f_8e94;  // +0x8E94
     float mapW_8e98;            // +0x8E98 width as float (0x47D410)
     float mapH_8e9c;            // +0x8E9C height as float
-    int f_8ea0;  // +0x8EA0
-    int f_8ea4;  // +0x8EA4
+    float mapW1_8ea0;           // +0x8EA0 (x87 in 0x47B840; fw1 of the 0x47C270 view)
+    float mapH1_8ea4;           // +0x8EA4 (fh1)
     short nTerr_8ea8;           // +0x8EA8 terrain table rows (0x480430)
     short nBord_8eaa;           // +0x8EAA border table rows (0x480820)
     short f_8eac;  // +0x8EAC
