@@ -664,7 +664,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
         return;
     int n = 1;
     foes[0] = target;
-    u->Get_52BDA0()->Candidates_417040(((C_vt629C5C_World*)t->owner_int_0c)->id_9c, foes, &n, 50);
+    u->Get_52BDA0()->Candidates_417040(t->owner_0c->player_id, foes, &n, 50);
     int alive = 0;
     int ranged;
     if (t->F_474800() > 0.0f)
@@ -790,7 +790,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
                                                  -1.0f, -1.0f, -1.0f, -1.0f, 1, 0, 100);
             } else {
                 Order_57D850(o->id_04, t->world_x_38, t->world_y_alias_3c, t->id_04,
-                             ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, 0, 0, -1, 0, 100);
+                             t->owner_0c->player_id, 0, 0, -1, 0, 100);
             }
         }
         break;
@@ -805,7 +805,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
             if (o->Get_52BDA0()->Target_412C00() == t->id_04)
                 continue;
             Order_57D850(o->id_04, t->world_x_38, t->world_y_alias_3c, t->id_04,
-                         ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, 0, 0, -1, 0, 100);
+                         t->owner_0c->player_id, 0, 0, -1, 0, 100);
         }
         break;
     }

@@ -141,7 +141,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
     obj = W43ECC0()->GetObject_5EA420(ids[0]);
     if (!obj)
         return;
-    player = (C_vt622368*)obj->owner_int_0c;
+    player = obj->owner_0c;
     if (!player)
         return;
     field_00 = player->player_id;
@@ -339,7 +339,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
     a = W43ECC0()->GetObject_5EA420((int)units->data_00[0]);
     if (!a)
         return;
-    C_vt622368* player = (C_vt622368*)a->owner_int_0c;
+    C_vt622368* player = a->owner_0c;
     if (!player)
         return;
     field_00 = player->player_id;

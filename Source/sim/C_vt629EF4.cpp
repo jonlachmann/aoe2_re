@@ -61,7 +61,7 @@ int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
         AddUnique(n->caller_0);
         unit_04->SetByte_52BC90(1);
         int id = V_38(0);
-        T629EF4Obj* obj = ((T629EF4Obj*)((T629EF4Owner*)unit_04->owner_int_0c)->world_8c->GetObject_5EA420(id));
+        T629EF4Obj* obj = ((T629EF4Obj*)unit_04->owner_0c->world_8c->GetObject_5EA420(id));
         if (!obj) return 3;
         short c = obj->type_08->cls_16;
         if (c == 3 || c == 0x34 || c == 0xd || c == 0x36) return 3;

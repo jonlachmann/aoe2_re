@@ -2091,7 +2091,7 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
     }
     T629C5CUnit* t = (T629C5CUnit*)player_f4->Get_410F20(h->NthUnit_570AA0(0));
     if (t && t->Get_52BDA0()
-        && ((C_vt629C5C_World*)t->owner_int_0c)->id_9c == player_f4->info_f0->id_9c) {
+        && t->owner_0c->player_id == player_f4->info_f0->id_9c) {
         int id;
         int ashore = 1;
         int aboard = 1;
@@ -2168,7 +2168,7 @@ public:
 // The diplomacy test as an inline call (direct: eax/ecx rotation for player/info differs).
 static inline int Ally577890(C_vt629C5C_Owner* p, C_vt61CE24* o)
 {
-    return p->info_f0->Rel_1c(((C_vt629C5C_World*)o->owner_int_0c)->id_9c);
+    return p->info_f0->Rel_1c(o->owner_0c->player_id);
 }
 static inline float Hp577890(C_vt61CE24* o) { return o->hp_30; }
 static inline T577890Type* Type577890(C_vt61CE24* o) { return (T577890Type*)o->master_08; }
@@ -4337,7 +4337,7 @@ int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, in
                 if (o->Get_52BDA0())
                     act = o->Get_52BDA0()->Id_412BD0();
                 if ((!busy || !d) && act != 0x2db) {
-                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->id_04, ((C_vt629C5C_World*)t->owner_int_0c)->id_9c, t->world_x_38,
+                    player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->id_04, t->owner_0c->player_id, t->world_x_38,
                                 t->world_y_alias_3c, 1.0f, o->F_474800(), 1, 0, e);
                 }
             } else {

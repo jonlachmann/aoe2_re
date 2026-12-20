@@ -132,8 +132,8 @@ int C_vt629E10::Update_584300(int a1)
 {
     if (unit_04->master_08->cls_16 == 0x3b) {
         if (unit_04->master_08->id_10 != 0x2c0 && !unit_04->inside_obj_20 && field_28 == -1
-            && ((T584300Owner*)unit_04->owner_int_0c)->F_48F970()) {
-            T584300Owner* o = (T584300Owner*)unit_04->owner_int_0c;
+            && unit_04->owner_0c->Get_48F970()) {
+            T584300Owner* o = (T584300Owner*)unit_04->owner_0c;
             C_vt627094* r;
             if (o->count_a18 > 0)
                 r = o->finder_78->Find_49A920(0x52, unit_04->world_x_38, unit_04->world_y_alias_3c, 1, 2, 0);
@@ -149,7 +149,7 @@ int C_vt629E10::Update_584300(int a1)
     } else {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            C_vt627094* obj = ((T584300Owner*)unit_04->owner_int_0c)->world_8c->GetObject_5EA420(id);
+            C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
             if (obj) {
                 float r = (float)unit_04->Get_48E2D0() * 3.0f;
                 float dx = obj->world_x_38 - unit_04->world_x_38;
