@@ -697,7 +697,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     if (!Scroll_4A5640(this, &music_85c, 0x64, 0xa, 0x14, 0x140, 0x73, 0x14, 0x64))
         return;
     if (g_6645c4->soundSystem_80)
-        music_8dc = ((S4A2060*)g_6645c4->soundSystem_80)->Get_4A2060() / -100;
+        music_8dc = ((C_vt621F6C*)g_6645c4->soundSystem_80)->Get_4A2060() / -100;
     else
         music_8dc = dflt;
     music_85c->SetPos_4B8B20(music_8dc);
@@ -3928,7 +3928,7 @@ int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, in
         FillKeys_504560(group_838);
         return M_4A6360((class T4A6360Panel*)who, code, id1, id2);
     }
-    if (((S4A2060*)who)->Get_4A2060() && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "YesNoDialog")) {
+    if (who->Get_4A2060() && !strcmp((char*)who->Get_4A2060(), "YesNoDialog")) {
         if (code == 0) {
             hotkeys_83c->SetDefaultHotkeys_539C80();
             FillKeys_504560(group_838);

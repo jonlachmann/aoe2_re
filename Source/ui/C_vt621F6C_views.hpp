@@ -7,7 +7,6 @@
 class S4A2060 {
 public:
     char pad_00[0x1c];
-    int Get_4A2060();
 };
 class T4A5C10Panels {
 public:

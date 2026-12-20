@@ -277,7 +277,7 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
             return 1;
         }
         if (who == (C_vt621F6C*)dialog_120) {
-            if (strcmp((char*)((S4A2060*)dialog_120)->Get_4A2060(), "Object List Dialog") == 0) {
+            if (strcmp((char*)((C_vt621F6C*)dialog_120)->Get_4A2060(), "Object List Dialog") == 0) {
                 if (code == 1) {
                     int sel = dialog_120->SelectedId_164();
                     C_vt62C1E0* g = g_6645c4;
@@ -289,7 +289,7 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
                     ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
                     return code;
                 }
-            } else if (strcmp((char*)((S4A2060*)dialog_120)->Get_4A2060(), "Terrain List Dialog") == 0) {
+            } else if (strcmp((char*)((C_vt621F6C*)dialog_120)->Get_4A2060(), "Terrain List Dialog") == 0) {
                 if (code == 1) {
                     g_6645c4->editorTerrain_42A = dialog_120->SelectedId_164();
                     g_6645c4->Destroy_4A2120(&dialog_120);

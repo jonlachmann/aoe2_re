@@ -112,7 +112,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
     field_00 = 0x621f6c;
     p->Hook_4A1CD0();
     if (p->name_1c != 0 && g_66EA48.HasPanel_49F9C0((T49F650Key*)p) != 0)
-        g_66EA48.UnlinkPanel_49F6E0((const char*)((T49F650Key*)p)->Get_4A2060());
+        g_66EA48.UnlinkPanel_49F6E0((const char*)p->Get_4A2060());
     g_66EA48.ForgetPanel_49F730((int)p);
     if (p->node_54 != 0) {
         if (p->parent_40 != 0) {
@@ -336,7 +336,7 @@ void S4A1E50::M_4A1E50(int a1, short a2)
 // 0x4A2060 — panel name pointer (+0x1C).
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 / T4A5C10Panels
 MATCH_FUNC(0x4A2060)
-int S4A2060::Get_4A2060()
+int C_vt621F6C::Get_4A2060()
 {
     return *(int*)((char*)this + 0x1c);
 }

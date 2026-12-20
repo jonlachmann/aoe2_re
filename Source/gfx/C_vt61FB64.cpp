@@ -171,8 +171,8 @@ int C_vt61FB64::Notify_44D460(C_vt621F6C* who, int code, int a3, int a4)
     }
     if (!who)
         return 0;
-    if (((S4A2060*)who)->Get_4A2060()
-        && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "New Dialog")) {
+    if (who->Get_4A2060()
+        && !strcmp((char*)who->Get_4A2060(), "New Dialog")) {
         g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
         g_66EA48.DestroyPanel_49F960("New Dialog");
         g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
@@ -187,8 +187,8 @@ int C_vt61FB64::Notify_44D460(C_vt621F6C* who, int code, int a3, int a4)
             g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");
         return 1;
     }
-    if (((S4A2060*)who)->Get_4A2060()
-        && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Open Dialog")) {
+    if (who->Get_4A2060()
+        && !strcmp((char*)who->Get_4A2060(), "Open Dialog")) {
         g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
         g_66EA48.DestroyPanel_49F960("Open Dialog");
         g_66EA48.DestroyPanel_49F960("Scenario Menu Dialog");

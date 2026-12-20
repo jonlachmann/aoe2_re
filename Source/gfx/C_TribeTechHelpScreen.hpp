@@ -246,7 +246,7 @@ public:
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800
     TTechRow* rows_804;           // +0x804
-    S4A2060* f808;                     // +0x808
+    C_vt621F6C* f808;                  // +0x808 the panel to return to
     C_cluster_5942E0* tech_80c;   // +0x80C tech tree data
     C_cluster_5942E0* f810;                     // +0x810
     TTechPlayer* player_814;      // +0x814

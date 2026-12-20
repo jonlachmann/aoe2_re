@@ -307,7 +307,7 @@ MATCH_FUNC(0x58F080)
 int C_vt62AC80::Action_58F080(C_vt621F6C* p, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
-    if (((S4A2060*)p)->Get_4A2060() && !strcmp((char*)((S4A2060*)p)->Get_4A2060(), "CloseProgramDialog")) {
+    if (p->Get_4A2060() && !strcmp((char*)p->Get_4A2060(), "CloseProgramDialog")) {
         if (g_6645c4->soundManager_90)
             g_6645c4->soundManager_90->StopAll_520F10();
         if (!a2) {

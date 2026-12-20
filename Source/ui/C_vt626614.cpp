@@ -214,7 +214,7 @@ int C_vt626614::Notify_51BFB0(C_vt621F6C* who, int code, int a3, int a4)
 {
     char text[0x100];
     if (who) {
-        if (((S4A2060*)who)->Get_4A2060() && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Cancel Dialog")) {
+        if (who->Get_4A2060() && !strcmp((char*)who->Get_4A2060(), "Cancel Dialog")) {
             g_66EA48.DestroyPanel_49F960("Cancel Dialog");
             if (!code) {
                 char* dir = g_6645c4->progInfo_24->dir_d44;

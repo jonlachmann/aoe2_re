@@ -225,6 +225,7 @@ public:
     C_vt621F6C* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
     void M_4A0530(T4A05D0Node* a1, T4A05D0Node* a2, int a3);
     void M_4A05D0(T4A05D0Node* node);
+    int Get_4A2060();   // moved from S4A2060 (rename.py)
 };
 
 class C_vt621F6C_4A0270 {

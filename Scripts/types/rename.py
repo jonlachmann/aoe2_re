@@ -2673,6 +2673,11 @@ def scan_bofix(t, op, out):
             pp = c.parent
             while pp is not None and pp.kind == "ParenExpr":
                 pp = pp.parent
+            if exact and ntype(fty) == ntype(T0) and not ntype(fty).endswith("*") and \
+                    (t.mode == "guest" or not native_gptr(t, rec, path)):
+                # `(T*)((char*)X + N)` with X declaring a T at +N: the member's address (same value and type)
+                E(out, f, vs[1], vs[2], "(&" + acc + ")", "bofix:addr:%d" % vs[1])
+                continue
             if not exact or pp is None or pp.kind != "ImplicitCastExpr" or \
                     ntype(decl_type(pp)[0] or "") not in ("void*", "const void*"):
                 veto()

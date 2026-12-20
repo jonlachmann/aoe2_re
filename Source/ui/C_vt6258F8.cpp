@@ -862,8 +862,8 @@ MATCH_FUNC(0x4F6C50)
 int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
 {
     if (who) {
-        if (((S4A2060*)who)->Get_4A2060()
-            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "IPDialog")) {
+        if (who->Get_4A2060()
+            && !strcmp((char*)who->Get_4A2060(), "IPDialog")) {
             g_66EA48.DestroyPanel_49F960("IPDialog");
             RefreshPlayers_4FAB10();
             return 1;
@@ -878,7 +878,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                 if (snd || mus) {
                     int vol = -10000;
                     if (mus)
-                        vol = ((S4A2060*)mus)->Get_4A2060();
+                        vol = ((C_vt621F6C*)mus)->Get_4A2060();
                     if (!music_pending_7e4 && vol > -9000) {
                         notify_who_7e8 = who;
                         notify_code_7ec = 1;
@@ -1113,8 +1113,8 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
             UpdateSummary_4FB500();
             return 1;
         }
-        if (((S4A2060*)who)->Get_4A2060()
-            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Select Scenario Screen")) {
+        if (who->Get_4A2060()
+            && !strcmp((char*)who->Get_4A2060(), "Select Scenario Screen")) {
             if (code == 1) {
                 info_text_a14->SetTextLines_FC(g_6645c4->Ptr9A9_4217A0(), 0);
                 map_type_index_b94 = game_type_aec->M_4B2A90();
@@ -1140,14 +1140,14 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
         }
         if (code == 1 && who == record_b84)
             g_6645c4->Set9D0_421B60(record_b84->GetState_4AF9F0());
-        if (((S4A2060*)who)->Get_4A2060()
-            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "SessionCancelledOKDialog")) {
+        if (who->Get_4A2060()
+            && !strcmp((char*)who->Get_4A2060(), "SessionCancelledOKDialog")) {
             g_66EA48.DestroyPanel_49F960("SessionCancelledOKDialog");
             g_6645c4->M_41F5F0();
             return 1;
         }
-        if (((S4A2060*)who)->Get_4A2060()
-            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Game Settings Screen")) {
+        if (who->Get_4A2060()
+            && !strcmp((char*)who->Get_4A2060(), "Game Settings Screen")) {
             if (code) {
                 UpdateSummary_4FB500();
                 if (!g_6645c4->Get9A9_4217B0()) {
@@ -1158,8 +1158,8 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
             g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
             return 1;
         }
-        if (((S4A2060*)who)->Get_4A2060()
-            && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Kick Dialog")) {
+        if (who->Get_4A2060()
+            && !strcmp((char*)who->Get_4A2060(), "Kick Dialog")) {
             if (code == 0) {
                 int sel = player_drop_9a0[kick_player_ba4 - 1]->M_4B2A90();
                 g_664520->Kick_42F940(kick_player_ba4);

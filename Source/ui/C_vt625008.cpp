@@ -247,8 +247,8 @@ int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
     char msg[0x22c];
     if (!who)
         goto base;
-    if (((S4A2060*)who)->Get_4A2060()
-        && strcmp((char*)((S4A2060*)who)->Get_4A2060(), "Cancel Dialog") == 0)
+    if (who->Get_4A2060()
+        && strcmp((char*)who->Get_4A2060(), "Cancel Dialog") == 0)
     {
         g_66EA48.DestroyPanel_49F960("Cancel Dialog");
         if (code == 0)

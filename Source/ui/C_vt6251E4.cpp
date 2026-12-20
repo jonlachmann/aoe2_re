@@ -1867,7 +1867,7 @@ int C_vt6251E4::OptionsPanel_4EEC90()
     void* snd = g_6645c4->music_84;
     slider_904->SetPos_4B8B20(snd ? *(int*)((char*)snd + 0x254) / -100 : 99);
     void* mus = g_6645c4->soundSystem_80;
-    slider_900->SetPos_4B8B20(mus ? ((S4A2060*)mus)->Get_4A2060() / -100 : 99);
+    slider_900->SetPos_4B8B20(mus ? ((C_vt621F6C*)mus)->Get_4A2060() / -100 : 99);
     SetHelp_4A6520((T6251Btn*)list_988, 0x7972, -1);
     SetHelp_4A6520((T6251Btn*)add_name_btn_994, 0x7973, -1);
     SetHelp_4A6520((T6251Btn*)change_name_btn_998, 0x7974, -1);

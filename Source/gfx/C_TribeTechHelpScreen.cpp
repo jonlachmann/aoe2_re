@@ -210,7 +210,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(C_vt621F6C* parent, T
     *(void**)this = &g_vt_620090;
     n = 0;
     name[0] = 0;
-    s->f808 = (S4A2060*)(int)parent;
+    s->f808 = (C_vt621F6C*)(int)parent;
     pw = parent->GetWidth_5C07A0();
     ph = parent->GetHeight_5C05A0();
     if (!s->M_451DC0((int)parent->GetRenderArea_460650(), (int)parent, pw, ph, (int)"scr6", 0xc357, 1)) {
@@ -1029,8 +1029,8 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
 {
     if (!who)
         return Forward_4A1BE0(0, code, a3, a4);
-    if (((S4A2060*)who)->Get_4A2060()
-        && !strcmp((char*)((S4A2060*)who)->Get_4A2060(), "CloseProgramDialog")) {
+    if (who->Get_4A2060()
+        && !strcmp((char*)who->Get_4A2060(), "CloseProgramDialog")) {
         if (g_6645c4->soundManager_90)
             g_6645c4->soundManager_90->StopAll_520F10();
         g_66EA48.SetCurrentPanel_49F770("One Button Tech Tree Screen", 0);
@@ -1048,7 +1048,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
         if (who == btn_1c6c) {
             if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
                 g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
+            g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
             return 1;
         }
@@ -1212,13 +1212,13 @@ int C_TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int sh
     if (cmd == 0x2b) {
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (key == 0x1b && cmd != 0x2b) {
         if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
             g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     return 0;
@@ -1270,7 +1270,7 @@ int C_TribeTechHelpScreen::Idle_451A60()
     }
     int r = M_4A1160();
     if (f808)
-        ((C_vt621F6C*)f808)->slot_19();
+        f808->slot_19();
     return r;
 }
 
@@ -1291,8 +1291,8 @@ int C_TribeTechHelpScreen::Scroll_451BA0()
         fde4 = 0;
         return 0;
     }
-    if (curr_child_3c && ((S4A2060*)curr_child_3c)->Get_4A2060()
-        && !strcmp((char*)((S4A2060*)curr_child_3c)->Get_4A2060(), "CloseProgramDialog")) {
+    if (curr_child_3c && ((C_vt621F6C*)curr_child_3c)->Get_4A2060()
+        && !strcmp((char*)((C_vt621F6C*)curr_child_3c)->Get_4A2060(), "CloseProgramDialog")) {
         fde4 = 0;
         return 0;
     }
@@ -3952,8 +3952,8 @@ int C_TribeTechHelpScreen::EdgeScroll_459400()
         || g_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
         || (g_66EA48.GetCapturePanel_48F970() && g_66EA48.GetCapturePanel_48F970() != (int)this)
         || fde4
-        || (curr_child_3c && ((S4A2060*)curr_child_3c)->Get_4A2060()
-            && !strcmp((char*)((S4A2060*)curr_child_3c)->Get_4A2060(), "CloseProgramDialog"))) {
+        || (curr_child_3c && ((C_vt621F6C*)curr_child_3c)->Get_4A2060()
+            && !strcmp((char*)((C_vt621F6C*)curr_child_3c)->Get_4A2060(), "CloseProgramDialog"))) {
         fdf0 = 0;
         return 0;
     }
@@ -4333,11 +4333,11 @@ MATCH_FUNC(0x45B540)
 int C_TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
 {
     if (msg == 0x17d2) {
-        g_66EA48.SetCurrentPanel_49F770((char*)f808->Get_4A2060(), 0);
+        g_66EA48.SetCurrentPanel_49F770((char*)(f808)->Get_4A2060(), 0);
         g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (f808) {
-        int r = ((C_vt621F6C*)f808)->User_64(msg, a2);
+        int r = f808->User_64(msg, a2);
         if (r)
             return r;
     }
