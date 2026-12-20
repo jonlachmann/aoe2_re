@@ -333,14 +333,14 @@ char C_vt628B7C::Finish_546CC0()
         }
         if (id != -1 && !t) {
             int type = ((T546CC0Obj*)actor_08)->gather_type_210;
-            t = (*((T546CC0Lists**)((T546CC0Obj*)actor_08)->owner_0c->world_8c->players_4c))->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0Lists**)actor_08->owner_0c->world_8c->players_4c))->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;
                 if (dx >= -3.0f && dx <= 3.0f && dy >= -3.0f && dy <= 3.0f)
                     goto found;
             }
-            t = (*((T546CC0Lists**)((T546CC0Obj*)actor_08)->owner_0c->world_8c->players_4c))->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
+            t = (*((T546CC0Lists**)actor_08->owner_0c->world_8c->players_4c))->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
                 float dx = t->x_38 - x;
                 float dy = t->y_3c - y;

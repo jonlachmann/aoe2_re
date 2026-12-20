@@ -855,7 +855,7 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
                 return r;
             }
             u = actor_08;
-            if (((P403740*)u->owner_0c)->world_8c->map_34->TerrainAt_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
+            if (u->owner_0c->world_8c->map_34->TerrainAt_481740((int)u->world_x_38, (int)u->world_y_3c) == 2 &&
                 target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
                 target_10->ActionState_408B90() != 3)
             {

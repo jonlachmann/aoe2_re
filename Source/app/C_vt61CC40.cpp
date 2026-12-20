@@ -195,7 +195,7 @@ void C_vt61CC40::GetAim_4066B0(float* x, float* y, float* z)
         spread = u->master_08->field_168;
     }
     if (((U4066B0*)this->target2_14) != 0 && ((U4066B0*)this->target_10) != 0 &&
-        ((U4066B0*)this->target2_14)->master_08->field_16 == 0x36)
+        this->target2_14->master_08->cls_16 == 0x36)
     {
         M4066B0* m = ((U4066B0*)this->target_10)->master_08;
         if (m->field_34 < 1.0f)
@@ -515,14 +515,14 @@ char C_vt61CC40::Update_406B70()
     float dx = 0.0f;
     float dy = 0.0f;
     float dz = 0.0f;
-    float t = ((CC40Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+    float t = actor_08->owner_0c->world_8c->delta_sec_a8;
     float step = t * ((CC40Obj*)actor_08)->master_08->speed_c4;
     float ox = actor_08->world_x_38;
     float oy = ((CC40Obj*)actor_08)->y_3c;
     float oz = actor_08->world_z_40;
-    if (targetId_18 != -1 && !((CC40Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
+    if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((CC40Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && target_10->M_52AD50())
         SetTarget_402960(0);
@@ -631,7 +631,7 @@ char C_vt61CC40::Update_406B70()
                             break;
                         }
                         if (((CC40Obj*)actor_08)->master_08->sprite_20)
-                            ((C_cluster_524420*)((CC40Obj*)actor_08)->owner_0c->world_8c->obj_70)->Add_524420(((CC40Obj*)actor_08)->master_08->sprite_20,
+                            ((C_cluster_524420*)actor_08->owner_0c->world_8c->obj_70)->Add_524420(((CC40Obj*)actor_08)->master_08->sprite_20,
                                 actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)actor_08)->player_35, 0, -1);
                         if (n->obj == ((CC40Obj*)target_10) && ((CC40Obj*)actor_08)->master_08->b13c > n->obj->master_08->b93)
                             SetState_4015F0(1);
@@ -674,8 +674,8 @@ char C_vt61CC40::Update_406B70()
                             ddx = -ddx;
                         if (ddy < 0.0f)
                             ddy = -ddy;
-                        if (ddx < tg->master_08->f34 + ((CC40Obj*)actor_08)->master_08->f34 &&
-                            ddy < tg->master_08->f38 + ((CC40Obj*)actor_08)->master_08->f38) {
+                        if (ddx < tg->master_08->f34 + actor_08->master_08->radius_x_34 &&
+                            ddy < tg->master_08->f38 + actor_08->master_08->radius_y_38) {
                             if (target2_14)
                                 ((CC40Obj*)target2_14)->V_33C(tg, ((CC40Obj*)target2_14), ux, uy, actor_08->world_z_40, 1.0f);
                             else

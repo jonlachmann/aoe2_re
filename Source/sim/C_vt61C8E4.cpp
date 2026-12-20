@@ -459,7 +459,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             return;
         }
         if (target_10 && target_10->attribute_amount_held_44 <= g_61c584 &&
-            !((U403FC0*)actor_08)->V_154(((U403FC0*)target_10)->master_08->id_10))
+            !((U403FC0*)actor_08)->V_154(target_10->master_08->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
         return;
@@ -499,9 +499,9 @@ char C_vt61C8E4::Update_404850()
     U403FC0* u;
     U403FC0* t;
     short id;
-    if (targetId_18 != -1 && !((U403FC0*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
+    if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((U403FC0*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((U403FC0*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -552,8 +552,8 @@ char C_vt61C8E4::Update_404850()
             return 0;
         case 3:
             if (state_0c == 0xf2)
-                g_6645c4->Notify_40(0x7f, ((U403FC0*)actor_08)->owner_0c->player_id_9c, actor_08->id_04, 0, 0);
-            if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
+                g_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(0xd);
                 return 0;
             }
@@ -565,12 +565,12 @@ char C_vt61C8E4::Update_404850()
             return 0;
         case 1: case 2: case 5:
             if (state_0c == 0xf2)
-                g_6645c4->Notify_40(0x7f, ((U403FC0*)actor_08)->owner_0c->player_id_9c, actor_08->id_04, 0, 0);
+                g_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
             if (state_0c == 0xb) {
                 SetState_4015F0(3);
                 return 0;
             }
-            if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(1);
                 return 0;
             }
@@ -580,7 +580,7 @@ char C_vt61C8E4::Update_404850()
         return 0;
     case 4:
         if (timer_2C < 0.0) {
-            timer_2C += ((U403FC0*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0f) {
                 timer_2C = 0;
                 if (field_44 <= 1) {
@@ -598,7 +598,7 @@ char C_vt61C8E4::Update_404850()
             SetState_4015F0(0xb);
             return 0;
         case 3:
-            if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(0xd);
                 return 0;
             }
@@ -637,7 +637,7 @@ char C_vt61C8E4::Update_404850()
             return 0;
         }
         SetTarget_402960(0);
-        id = ((U403FC0*)actor_08)->master_08->id_10;
+        id = actor_08->master_08->id_10;
         if (id == 0x103 || id == 0xd6 || (id == 0xd && field_40 == 0x31)) {
             SetState_4015F0(0xf2);
             return 0;
@@ -647,7 +647,7 @@ char C_vt61C8E4::Update_404850()
     case 7: {
         float amount, scale, cap, gain, total, diff;
         if (field_44 > 1 && field_44 > field_45 + 1 && g_6645c4->field_9DC == 0) {
-            field_4c += ((U403FC0*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            field_4c += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (!(field_4c < field_48)) {
                 field_45++;
                 SetState_4015F0(4);
@@ -666,15 +666,15 @@ char C_vt61C8E4::Update_404850()
         if (g_6645c4->field_9DC)
             amount = t->field_44;
         else
-            amount = ((U403FC0*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((U403FC0*)actor_08)->master_08->work_rate_104 *
+            amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((U403FC0*)actor_08)->master_08->work_rate_104 *
                      task_30->workValue1_1c;
         if (amount > t->field_44)
             amount = t->field_44;
         if (task_30->resMult_16 != -1)
-            scale = ((U403FC0*)actor_08)->owner_0c->field_a8[task_30->resMult_16];
+            scale = actor_08->owner_0c->attrs[task_30->resMult_16];
         else
             scale = 1.0f;
-        cap = ((U403FC0*)actor_08)->master_08->resource_capacity_84 * scale;
+        cap = actor_08->master_08->resource_capacity_84 * scale;
         gain = scale * amount;
         total = gain + actor_08->attribute_amount_held_44;
         if (total > cap) {
@@ -708,7 +708,7 @@ char C_vt61C8E4::Update_404850()
     }
     case 8:
         if (timer_2C < 0.0) {
-            timer_2C += ((U403FC0*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(8);
@@ -763,7 +763,7 @@ char C_vt61C8E4::Update_404850()
                     else
                         found = ((U403FC0*)actor_08)->AI_52BDA0()->Find_40(r, -1, -1, 0);
                     if (found != -1) {
-                        U403FC0* o = ((U403FC0*)((U403FC0*)actor_08)->owner_0c->world_8c->GetObject_5EA420(found));
+                        U403FC0* o = ((U403FC0*)actor_08->owner_0c->world_8c->GetObject_5EA420(found));
                         if (!o)
                             return 0;
                         Work_34((C_vt627094*)(o), o->x_38, o->y_3c, o->z_40);
@@ -772,7 +772,7 @@ char C_vt61C8E4::Update_404850()
                 }
             }
             if (*(int*)&targetX_20 != (int)0xbf800000 && *(int*)&targetY_24 != (int)0xbf800000) {
-                id = ((U403FC0*)actor_08)->master_08->id_10;
+                id = actor_08->master_08->id_10;
                 if (id == 0x103 || id == 0xd6 || (id == 0xd && field_40 == 0x31)) {
                 set_f2a:
                     SetState_4015F0(0xf2);
@@ -781,7 +781,7 @@ char C_vt61C8E4::Update_404850()
                 SetState_4015F0(0xb);
                 return 0;
             }
-            if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(1);
                 return 0;
             }
@@ -793,7 +793,7 @@ char C_vt61C8E4::Update_404850()
         return 1;
     case 0xd:
         ((U403FC0*)actor_08)->V_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x261, 0, 0);
-        if (((U403FC0*)actor_08)->owner_0c->Get_48F970() == 1) {
+        if (actor_08->owner_0c->Get_48F970() == 1) {
             SetState_4015F0(1);
             return 3;
         }

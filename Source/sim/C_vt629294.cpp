@@ -354,7 +354,7 @@ unsigned char C_vt629294::Update_54C3D0()
         timer_2C += d;
         if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
             break;
-        actor_08->SetGraphic_52A380(((int)((T54C3D0Unit*)actor_08)->master_08->standing_graphic_18));
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         C_vt62B0A8* m = ((T54C3D0Unit*)actor_08)->master_08;
         for (int i = 0; i < 4; i++) {
             if (m->f1d0[i] != -1) {

@@ -4091,13 +4091,13 @@ unsigned char C_vt627844::Update_5336C0()
 {
     T5336C0Master* m = (T5336C0Master*)master_08;
     if (m->field_16 == 0x12 && object_state_48 == 2) {
-        attribute_amount_held_44 += ((T5336C0Player*)owner_0c)->field_8c->field_a8 * ((T5336C0Player*)owner_0c)->field_a8->field_8c;
+        attribute_amount_held_44 += owner_0c->world_8c->delta_sec_a8 * ((T5336C0Player*)owner_0c)->field_a8->field_8c;
         if (!(attribute_amount_held_44 < 100.0f))
             attribute_amount_held_44 = 100.0f;
         attribute_type_held_4c = 0x22;
     }
     if (m->field_16 == 0x35 && object_state_48 == 2) {
-        attribute_amount_held_44 += ((T5336C0Player*)owner_0c)->field_a8->field_14c * ((T5336C0Player*)owner_0c)->field_8c->field_a8;
+        attribute_amount_held_44 += ((T5336C0Player*)owner_0c)->field_a8->field_14c * owner_0c->world_8c->delta_sec_a8;
         if (!(attribute_amount_held_44 < 100.0f))
             attribute_amount_held_44 = 100.0f;
         attribute_type_held_4c = 0x22;

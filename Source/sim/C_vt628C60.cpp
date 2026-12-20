@@ -192,12 +192,12 @@ MATCH_FUNC(0x547470)
 unsigned char C_vt628C60::Update_547470()
 {
     if (targetId_18 != -1) {
-        T547470Unit* o = ((T547470Unit*)((T547470Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18));
+        T547470Unit* o = ((T547470Unit*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18));
         if (!o)
             SetTarget_402960((C_vt61CE24*)o);
     }
     if (target2Id_1C != -1) {
-        T547470Unit* o = ((T547470Unit*)((T547470Unit*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C));
+        T547470Unit* o = ((T547470Unit*)actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C));
         if (!o)
             SetTarget2_409B50((C_vt61CE24*)o);
     }
@@ -213,7 +213,7 @@ unsigned char C_vt628C60::Update_547470()
             return 0;
         }
         if (timer_2C < 0.0) {
-            timer_2C += ((T547470Unit*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(4);
@@ -242,7 +242,7 @@ unsigned char C_vt628C60::Update_547470()
         int id = t->master_08->id_10;
         t->Die_70();
         SetTarget_402960(0);
-        g_6645c4->Notify_40(0x8c, ((T547470Unit*)actor_08)->owner_0c->id_9c, actor_08->id_04, 0, 0);
+        g_6645c4->Notify_40(0x8c, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
         switch (id) {
         case 0x11d: ((T547470Unit*)actor_08)->SetType_5C(((T547470Unit*)actor_08)->owner_0c->types_74[0x11e]); return 1;
         case 0x11f: ((T547470Unit*)actor_08)->SetType_5C(((T547470Unit*)actor_08)->owner_0c->types_74[0x12c]); return 1;

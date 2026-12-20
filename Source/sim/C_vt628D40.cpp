@@ -275,7 +275,7 @@ int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
     targetZ_28 = z;
     SetTarget_402960(0);
     if (x > 2.0f && y > 2.0f) {
-        C_vt6213C0* m = ((U628D40Obj*)actor_08)->player_0c->world_8c->map_34;
+        C_vt6213C0* m = actor_08->owner_0c->world_8c->map_34;
         if (m->width - 2.0f > x && m->height - 2.0f > y) {
             SetState_4015F0(0xb);
             return 1;

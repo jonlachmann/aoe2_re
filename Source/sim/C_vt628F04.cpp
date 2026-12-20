@@ -399,20 +399,20 @@ public:
 MATCH_FUNC(0x548BC0)
 char C_vt628F04::Update_548BC0()
 {
-    if (targetId_18 != -1 && !((T548BC0Obj*)actor_08)->player_0c->world_8c->GetObject_5EA420(targetId_18)) {
+    if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) {
         SetTarget_402960(0);
         SetState_4015F0(1);
         return 0;
     }
-    if (target2Id_1C != -1 && !((T548BC0Obj*)actor_08)->player_0c->world_8c->GetObject_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && (((T548BC0Obj*)target_10)->state_48 != 2 || target_10->hp_30 < 0.5f)) {
         SetTarget_402960(0);
         SetState_4015F0(1);
         return 0;
     }
-    if (target_10 && !((T548BC0Obj*)actor_08)->player_0c->Ally_1C(((T548BC0Obj*)target_10)->player_0c->id_9c)
-        && ((T548BC0Obj*)target_10)->player_0c->id_9c) {
+    if (target_10 && !((T548BC0Obj*)actor_08)->player_0c->Ally_1C(target_10->owner_0c->player_id)
+        && target_10->owner_0c->player_id) {
         SetTarget_402960(0);
         SetState_4015F0(1);
         return 0;
@@ -476,7 +476,7 @@ char C_vt628F04::Update_548BC0()
             targetZ_28 = target_10->world_z_40;
             break;
         }
-        float amount = ((T548BC0Obj*)actor_08)->player_0c->world_8c->delta_sec_a8 * ((T548BC0Obj*)actor_08)->master_08->work_rate_104 * task_30->workValue1_1c;
+        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T548BC0Obj*)actor_08)->master_08->work_rate_104 * task_30->workValue1_1c;
         float n = Res_53E790()->users_194;
         if (n > 1.0f)
             amount = ((n - 1.0f) * 0.5f + 1.0f) / n * amount;
@@ -494,7 +494,7 @@ char C_vt628F04::Update_548BC0()
         }
         if (r == 2) {
             ((T548BC0Obj*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1fb, 0x26a, 0, 0);
-            g_6645c4->Notify_40(0x6b, ((T548BC0Obj*)actor_08)->player_0c->id_9c, target_10->id_04, 0, 0);
+            g_6645c4->Notify_40(0x6b, actor_08->owner_0c->player_id, target_10->id_04, 0, 0);
             SetState_4015F0(2);
         }
         break;
@@ -503,7 +503,7 @@ char C_vt628F04::Update_548BC0()
         T548BC0Obj* t = (T548BC0Obj*)target_10;
         if (!t)
             break;
-        timer_2C -= ((T548BC0Obj*)actor_08)->player_0c->world_8c->delta_sec_a8;
+        timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C > 0.0f)
             break;
         g_7409d8 = ((T548BC0Obj*)actor_08)->Dist_52B460(t) - 2.0f;

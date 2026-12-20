@@ -291,9 +291,9 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 WIP_FUNC(0x549B20)
 char C_vt628FE4::Update_549B20()
 {
-    if (targetId_18 != -1 && !((T628FE4Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
+    if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((T628FE4Obj*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && ((T628FE4Obj*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -304,7 +304,7 @@ char C_vt628FE4::Update_549B20()
     switch (state_0c) {
     case 3:
         if (timer_2C < 0.0) {
-            timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
                 actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x278,
@@ -325,7 +325,7 @@ char C_vt628FE4::Update_549B20()
             SetState_4015F0(15);
             return 0;
         case 3:
-            if (((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(13);
                 return 0;
             }
@@ -338,7 +338,7 @@ char C_vt628FE4::Update_549B20()
                 SetState_4015F0(3);
                 return 0;
             }
-            if (((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(1);
                 return 0;
             }
@@ -363,7 +363,7 @@ char C_vt628FE4::Update_549B20()
             SetState_4015F0(11);
             return 0;
         case 3:
-            if (((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(13);
                 return 0;
             }
@@ -384,7 +384,7 @@ char C_vt628FE4::Update_549B20()
         if (!actor_08->Turn_48CC70((C_vt61CE24*)target_10, 0, 0))
             break;
         if (target_10->attribute_amount_held_44 <= 0.0f
-            && !actor_08->M_407BC0(((T628FE4Obj*)target_10)->master_08->id_10)) {
+            && !actor_08->M_407BC0(target_10->master_08->id_10)) {
             SetTarget_402960(0);
             SetState_4015F0(3);
             return 0;
@@ -455,13 +455,13 @@ char C_vt628FE4::Update_549B20()
         ((T628FE4Obj*)actor_08)->AddAttr_8C(gain, 1, 0);
         if (fabs(actor_08->attribute_amount_held_44 - lim) < 0.5
             || (target_10->attribute_amount_held_44 <= 0.0f
-                && !actor_08->M_407BC0(((T628FE4Obj*)target_10)->master_08->id_10)))
+                && !actor_08->M_407BC0(target_10->master_08->id_10)))
             SetState_4015F0(8);
         return 0;
     }
     case 8:
         if (timer_2C < 0.0) {
-            timer_2C += ((T628FE4Obj*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(8);
@@ -499,7 +499,7 @@ char C_vt628FE4::Update_549B20()
                 SetState_4015F0(11);
                 return 0;
             }
-            if (((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970() == 1) {
+            if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(1);
                 return 0;
             }
@@ -514,7 +514,7 @@ char C_vt628FE4::Update_549B20()
         return 1;
     case 13:
         actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x278, 0, 0);
-        if (((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970() == 1) {
+        if (actor_08->owner_0c->Get_48F970() == 1) {
             SetState_4015F0(1);
             return 3;
         }
@@ -692,7 +692,7 @@ void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
     int x1 = (int)(m->line_of_sight_2c + o->x_38);
     int y0 = (int)(o->y_3c - m->line_of_sight_2c);
     int y1 = (int)(m->line_of_sight_2c + o->y_3c);
-    T628FE4Map* map = ((T628FE4Map*)((T628FE4Obj*)actor_08)->owner_0c->world_8c->map_34);
+    T628FE4Map* map = ((T628FE4Map*)actor_08->owner_0c->world_8c->map_34);
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
@@ -718,7 +718,7 @@ void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
         }
     }
     o->SetOwner_4C(((T628FE4Obj*)actor_08)->owner_0c);
-    if (!((T628FE4Obj*)actor_08)->owner_0c->IsHuman_48F970())
+    if (!actor_08->owner_0c->Get_48F970())
         return;
     if (!target2_14) {
         T628FE4Obj* u = ((T628FE4Obj*)actor_08);

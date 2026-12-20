@@ -1289,9 +1289,9 @@ int V55D580::Update_55D580(int a1)
     unsigned int t = W55D580()->world_time_10;
     if (t - f1334 > 300000) {
         if (t < 1200000)
-            Rebuild_567A50(((Player55D580*)player_100)->own_f0->id_9c, 0);
+            Rebuild_567A50(player_100->f0f0->id_9c, 0);
         else
-            Rebuild_567A50(((Player55D580*)player_100)->own_f0->id_9c, t - 1200000);
+            Rebuild_567A50(player_100->f0f0->id_9c, t - 1200000);
         f1334 = t;
     }
     if (t - f205c > 15000) {

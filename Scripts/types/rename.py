@@ -1984,7 +1984,7 @@ def complete_at(t, name, use):
     return False
 
 
-def remap_member(t, cast, st, md, own, name):
+def remap_member(t, cast, st, md, own, name, view=None):
     """`((V*)x)->m`: the member of x's own class at the same offset with the same type (a field), or the
     non-virtual method with the same _ADDR suffix and the same type; None if there is none (or two)."""
     s = pointee(st)
@@ -1992,7 +1992,7 @@ def remap_member(t, cast, st, md, own, name):
         return None
     if md.kind == "FieldDecl":
         lay = tu_layout(t)
-        to = pointee(ntype(decl_type(cast)[0] or ""))
+        to = view or pointee(ntype(decl_type(cast)[0] or ""))
         if not to or to not in lay or s not in lay:
             return None
         mine = [(o, ty) for o, n, ty, rec in flat_layout(lay, to) if n == name and rec == own]
@@ -2022,7 +2022,7 @@ def remap_member(t, cast, st, md, own, name):
             except Exception:
                 vt = {}
             t._vt = vt
-        V = pointee(ntype(decl_type(cast)[0] or ""))
+        V = view or pointee(ntype(decl_type(cast)[0] or ""))
         if V not in vt or s not in vt:
             return None
         idx = [e["slot"] for e in vt[V] if e["name"] == name]
@@ -2084,6 +2084,80 @@ def remap_member(t, cast, st, md, own, name):
     return None
 
 
+view_cast_node = [None]
+
+
+def remap_field_ptr(t, view, st, md, own, name):
+    """A field of the view whose counterpart in x's class sits at the same offset as a pointer to another
+    record: (counterpart name, its pointee) or None."""
+    s = pointee(st)
+    if not s or s not in t.records or md.kind != "FieldDecl":
+        return None
+    lay = tu_layout(t)
+    if view not in lay or s not in lay or not complete_at(t, s, view_cast_node[0]):
+        return None
+    mine = [(o, ty) for o, n, ty, rec in flat_layout(lay, view) if n == name and rec == own]
+    if len(mine) != 1:
+        return None
+    off, ty = mine[0]
+    if not pointee(ntype(ty)):
+        return None
+    hits = [(n, rec, ty2) for o, n, ty2, rec in flat_layout(lay, s)
+            if o == off and pointee(ntype(ty2)) and pointee(ntype(ty2)) in t.records and not PADNAME.match(n)]
+    hits = [h for h in hits if member_reachable(t, st, h[1], h[0])]
+    if len(hits) != 1:
+        return None
+    return hits[0][0], ntype(hits[0][2])
+
+
+def remap_chain(t, cast, st, me, depth=0):
+    """`((V*)x)->a->b`: a's counterpart in x's class is a pointer to another record R; b resolves from R
+    (reachable, or remapped, or a further link of the chain): the names along the chain, or None."""
+    if depth > 3 or me is None or me.kind != "MemberExpr" or "->" not in me.rest:
+        return None
+    m = ADDR_TAIL.search(me.rest)
+    md = t.by_addr.get(m.group(2)) if m else None
+    if md is None:
+        return None
+    view = pointee(ntype(decl_type(cast)[0] or "")) if depth == 0 else None
+    if depth == 0:
+        view_cast_node[0] = cast
+        r = remap_field_ptr(t, view, st, md, owner_rec(t, md), m.group(1))
+    else:
+        return None
+    if not r:
+        return None
+    nn, nty = r
+    # the next member access on the value
+    p = me.parent
+    while p is not None and p.kind in ("ParenExpr", "ImplicitCastExpr"):
+        if p.kind == "ImplicitCastExpr" and "<LValueToRValue>" not in p.rest and "<NoOp>" not in p.rest and \
+                "DerivedToBase" not in p.rest:
+            return None
+        p = p.parent
+    if p is None or p.kind != "MemberExpr" or "->" not in p.rest:
+        return None
+    m2 = ADDR_TAIL.search(p.rest)
+    md2 = t.by_addr.get(m2.group(2)) if m2 else None
+    if md2 is None or not complete_at(t, pointee(nty), cast):
+        return None
+    own2 = owner_rec(t, md2)
+    if member_reachable(t, nty, own2, m2.group(1)):
+        return [nn, m2.group(1)]
+    vty = ntype(decl_type(me)[0] or "")
+    if not vty.endswith("*"):
+        vty += "*"
+    n2 = remap_member_from(t, cast, vty, nty, md2, own2, m2.group(1))
+    if n2:
+        return [nn, n2]
+    return None
+
+
+def remap_member_from(t, cast, vptr, st, md, own, name):
+    """remap_member for a member of the record vptr points to, read from st."""
+    return remap_member(t, cast, st, md, own, name, view=pointee(vptr))
+
+
 def uncast_reason(t, n):
     """Why the cast node n can go (None: it stays)."""
     to = ntype(decl_type(n)[0] or "")
@@ -2142,6 +2216,9 @@ def uncast_reason(t, n):
             nn = remap_member(t, n, st, md, own, m.group(1))
             if nn:
                 return "remap=" + nn
+            ch = remap_chain(t, n, st, ctx)
+            if ch:
+                return "remap=" + ",".join(ch)
         return None
     if impl == "PointerToBoolean":
         return "bool"
@@ -2240,22 +2317,33 @@ def scan_uncast_all(t, op, out):
                     E(out, f, ds[1], ds[2], x, "uncast:deref:%d" % (vs[1] if vs else -1))
                     continue
         if why.startswith("remap="):
-            nn = why.split("=", 1)[1]
+            names = why.split("=", 1)[1].split(",")
             me = dp
-            while me is not None and me.kind in ("ParenExpr", "ImplicitCastExpr"):
+            txt2 = None
+            pos = sp[2]
+            parts = []
+            for i, nn in enumerate(names):
+                while me is not None and me.kind in ("ParenExpr", "ImplicitCastExpr"):
+                    me = me.parent
+                ma = ADDR_TAIL.search(me.rest) if me is not None and me.kind == "MemberExpr" else None
+                if not ma:
+                    break
+                L = t.loc(me.e or me.b, ma.group(1))
+                if not L or L[0] != f or L[1] < pos:
+                    break
+                gap = _SRC[f].orig[pos:L[1]]
+                if gap.strip() != "->":
+                    break
+                parts.append(gap + nn)
+                pos = L[1] + len(ma.group(1))
                 me = me.parent
-            ma = ADDR_TAIL.search(me.rest) if me is not None and me.kind == "MemberExpr" else None
-            if not ma:
-                continue
-            L = t.loc(me.e or me.b, ma.group(1))
-            if not L or L[0] != f or L[1] < sp[2]:
-                continue
-            gap = _SRC[f].orig[sp[2]:L[1]]
-            if gap.strip() != "->" or not wrapped:
+            else:
+                txt2 = "".join(parts)
+            if txt2 is None or not wrapped:
                 continue
             if sk not in POSTFIX_KINDS:
                 inner = "(" + inner + ")"
-            E(out, f, sp[1], L[1] + len(ma.group(1)), inner + gap + nn, "uncast:remap:%d" % (vs[1] if vs else -1))
+            E(out, f, sp[1], pos, inner + txt2, "uncast:remap:%d" % (vs[1] if vs else -1))
             continue
         if wrapped and sk not in POSTFIX_KINDS:
             inner = "(" + inner + ")"
