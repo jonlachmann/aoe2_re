@@ -2666,7 +2666,7 @@ struct M6213CObj {
     T51E7F0Entry* shape;        // +0x10
 };
 struct M6213CNode {
-    void* p;                    // +0x00 M6213CObj* (in use) / spare shape (free list)
+    M6213CObj* p;                    // +0x00 M6213CObj* (in use) / spare shape (free list)
     M6213CNode* next;           // +0x04
 };
 // The +0x9034 object (view): scroll origin and the shape resource ids.
@@ -2701,14 +2701,14 @@ void C_vt6213C0::Flush_482F10()
         }
     }
     for (int i = 0; i < n_9044; i++) {
-        M6213CObj* o = (M6213CObj*)((M6213CNode*)cache_903c)[i].p;
+        M6213CObj* o = ((M6213CNode*)cache_903c)[i].p;
         if (o) {
             T51E7F0Entry* s = o->shape;
             if (s) {
                 s->Dtor_51EAE0();
                 sub_5F90B0(s);
             }
-            ((M6213CObj*)((M6213CNode*)cache_903c)[i].p)->shape = 0;
+            ((M6213CNode*)cache_903c)[i].p->shape = 0;
         }
     }
     for (k = 0; k < 17; k++) {
@@ -2800,7 +2800,7 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
     int y1 = v->H_5C05A0() + ((M6213View*)res_9034)->y_fc + 0x30;
     int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
     for (n = (M6213CNode*)tab_9048[k]; n; n = n->next) {
-        M6213CObj* q = (M6213CObj*)n->p;
+        M6213CObj* q = n->p;
         if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
             goto steal;
     }
@@ -2816,7 +2816,7 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
                 continue;
             prev = 0;
             for (n = (M6213CNode*)tab_9048[i]; n; prev = n, n = n->next) {
-                M6213CObj* q = (M6213CObj*)n->p;
+                M6213CObj* q = n->p;
                 if (q->x < x0 || q->x > x1 || q->y < y0 || q->y > y1)
                     goto evict;
             }
@@ -2827,8 +2827,8 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
         y0 += 0x30;
     }
 steal:
-    o->shape = ((M6213CObj*)n->p)->shape;
-    ((M6213CObj*)n->p)->shape = 0;
+    o->shape = n->p->shape;
+    n->p->shape = 0;
     n->p = o;
     return;
 spare:
@@ -2847,8 +2847,8 @@ spare:
     }
     return;
 evict:
-    delete ((M6213CObj*)n->p)->shape;
-    { M6213CObj* gp = ((M6213CObj*)n->p); gp->shape = 0; }
+    delete n->p->shape;
+    { M6213CObj* gp = n->p; gp->shape = 0; }
     if (!prev)
         tab_9048[i] = (int)n->next;
     else
@@ -2884,7 +2884,7 @@ void C_vt6213C0::Touch_483470(M6213Tile* t)
             break;
     if (!n)
         __asm int 3
-    n->p = o->shape;
+    n->p = (M6213CObj*)o->shape;
     o->shape = 0;
     if (!prev)
         tab_9048[k] = (int)n->next;

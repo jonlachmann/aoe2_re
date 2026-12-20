@@ -2422,6 +2422,45 @@ def scan_uncast_all(t, op, out):
 SCAN["uncast_all"] = scan_uncast_all
 
 
+def scan_castrep(t, op, out):
+    """report: pointer casts whose operand is a field / variable: (decl key, operand type, target type, file:line)."""
+    for n in t.top.walk():
+        if n.kind != "CStyleCastExpr" or not n.children:
+            continue
+        to = ntype(decl_type(n)[0] or "")
+        if not to.endswith("*"):
+            continue
+        x = strip(n.children[0])
+        key = None
+        if x.kind == "MemberExpr":
+            m = ADDR_TAIL.search(x.rest)
+            if m and m.group(2) in t.by_addr:
+                d = t.by_addr[m.group(2)]
+                if d.kind == "FieldDecl":
+                    key = "%s::%s" % (owner_rec(t, d), m.group(1))
+                    L = t.loc(d.b) if d.b else None
+                    if L and L[0] != "?":
+                        key += "@%s:%d" % (L[0], _SRC[L[0]].line_of(L[1]))
+        elif x.kind == "DeclRefExpr":
+            m = DREF.search(x.rest)
+            if m and x.rest.find("Var ") >= 0 and m.group(1) in t.by_addr:
+                d = t.by_addr[m.group(1)]
+                if d.parent is not None and d.parent.kind in ("TranslationUnitDecl", "LinkageSpecDecl"):
+                    key = "::" + name_of(d)
+                    L = t.loc(d.b) if d.b else None
+                    if L and L[0] != "?":
+                        key += "@%s:%d" % (L[0], _SRC[L[0]].line_of(L[1]))
+        if not key:
+            continue
+        xt = ntype(decl_type(x)[0] or "")
+        vs = node_span(t, n)
+        where = "%s:%d" % (vs[0], _SRC[vs[0]].line_of(vs[1])) if vs else "?"
+        out["notes"].append("CASTREP\t%s\t%s\t%s\t%s\t%s" % (t.mode, key, xt, to, where))
+
+
+SCAN["castrep"] = scan_castrep
+
+
 # ---- bofix: byte offsets onto declared fields
 
 INTLIKE = {"int", "unsigned int", "long", "unsigned long", "unsigned"}

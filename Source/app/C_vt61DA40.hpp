@@ -40,11 +40,12 @@ struct S52C470Spr {
     short count_60;               // +0x60
 };
 
+struct C_vt61DA40_UpdOwner;
 class C_vt61DA40 {
 public:
     void* f_0;  // +0x0 vptr (0x61DA40 family vtable: 265 vcalls through it)
     float f_4;  // +0x4
-    void* field_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
+    C_vt61DA40_UpdOwner* field_08;               // +0x08 master object (generic pointer in 0x52C610/0x41A060)
     void* field_0c;               // +0x0C owner player
     S52C470Spr* field_10;         // +0x10 current graphic (facing count at +0x60)
     char pad_14[4];

@@ -57,6 +57,7 @@ struct TPathNode_4A83B0 {
 class C_vt627094;          // unit view (ui/C_vt6222D4.cpp)
 class TPtList_4A6E60;
 
+class C_vt62D238;
 class C_vt6222D4 {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
@@ -73,7 +74,7 @@ public:
     int field_04;
     int field_08;
     int field_0c;
-    int field_10;
+    C_vt62D238* field_10;
     union {
         char region_14[0xfe04];   // 0x14..0xfe18
         unsigned char dir_14[0xfe04];   // per tile (x*255+y): generation<<3 | arrival dir

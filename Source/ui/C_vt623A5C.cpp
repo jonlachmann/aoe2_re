@@ -130,7 +130,7 @@ void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
     node.prev = 0;
     int done = 0;
     for (;;) {
-        switch (((unsigned char**)pool_2c)[y][x]) {
+        switch (pool_2c[y][x]) {
         case 7: y--; break;
         case 6: y++; break;
         case 11: y--; x--; break;
@@ -162,7 +162,7 @@ void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
         for (int j = y0; j <= y1; j++)
             for (int i = x0; i <= x1; i++)
                 Push_4BF700(&node, i, j, 0, 0.0f);
-        ((unsigned char**)pool_2c)[cy][cx] = 0xff;
+        pool_2c[cy][cx] = 0xff;
         cx = x;
         cy = y;
     }

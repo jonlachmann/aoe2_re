@@ -374,7 +374,7 @@ int C_cluster_40F0C0::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* o
 #ifndef MATCHED_NATIVE
     int i;
     ctx_1D8 = ctx;
-    errorOut_3FC = a4;
+    errorOut_3FC = (E410570*)a4;
     fn_F70 = fn;
     field_1DC = 0;
     loadFlag_1E0 = 1;
@@ -1256,28 +1256,28 @@ void C_cluster_40F0C0::Error_410570(int code, const char* msg)
     if (errorOut_3FC == 0)
         return;
     if (name_3f4)
-        strcpy(((E410570*)errorOut_3FC)->file, name_3f4);
+        strcpy(errorOut_3FC->file, name_3f4);
     else
-        strcpy(((E410570*)errorOut_3FC)->file, (char*)0x662be0);
+        strcpy(errorOut_3FC->file, (char*)0x662be0);
     switch (code) {
     case 0: case 2: case 3: case 4: case 5: case 6: case 7: case 8: case 9:
     case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17:
     case 19: case 20: case 21: case 23: case 24: case 26:
-        ((E410570*)errorOut_3FC)->line_104 = line_no;
+        errorOut_3FC->line_104 = line_no;
         break;
     case 1: case 18:
-        ((E410570*)errorOut_3FC)->line_104 = -1;
+        errorOut_3FC->line_104 = -1;
         break;
     default:
         code = 0x16;
-        ((E410570*)errorOut_3FC)->line_104 = -1;
+        errorOut_3FC->line_104 = -1;
         break;
     }
     if (msg)
-        strcpy(((E410570*)errorOut_3FC)->msg, msg);
+        strcpy(errorOut_3FC->msg, msg);
     else
-        strcpy(((E410570*)errorOut_3FC)->msg, (char*)0x662be0);
-    ((E410570*)errorOut_3FC)->code_188 = code;
+        strcpy(errorOut_3FC->msg, (char*)0x662be0);
+    errorOut_3FC->code_188 = code;
 #endif
 }
 

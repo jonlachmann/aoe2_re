@@ -6,10 +6,11 @@
 
 #include "Function.hpp"
 
+class C_vt61DEB8_Drawer;
 class C_vt61DE70 {
 public:
     char pad_00[4];
-    int field_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
+    C_vt61DEB8_Drawer* field_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
     char pad_08[4];
     int field_0C;                 // +0x0C draw offset x
     int field_10;                 // +0x10 draw offset y

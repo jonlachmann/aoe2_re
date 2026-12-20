@@ -52,7 +52,7 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
     else
     {
         ((C_cluster_4BF6B0*)field_04)->AddChild_4BF410(this);
-        ((C_cluster_4BF6B0*)field_04)->GetPools_4BF670(&pool_28, &pool_2c, &cells_30, &rows);
+        ((C_cluster_4BF6B0*)field_04)->GetPools_4BF670(&pool_28, (int**)&pool_2c, &cells_30, &rows);
     }
     return this;
 }
@@ -221,9 +221,9 @@ void C_cluster_4BF6B0::InitGrid_4BF4B0()
     int i;
     int j;
     pool_28 = (int*)sub_5F8FF0(width * height, 1);
-    pool_2c = (int*)sub_5F8FF0(height, 4);
+    pool_2c = (unsigned char**)(int*)sub_5F8FF0(height, 4);
     for (i = 0; i < height; i++)
-        pool_2c[i] = (int)((char*)pool_28 + i * width);
+        pool_2c[i] = (unsigned char*)(int)((char*)pool_28 + i * width);
     cells_30 = (int*)sub_5F8FF0(width * height, 0x18);
     rows = (GridNode4BF6B0**)sub_5F8FF0(height, 4);
     for (i = 0; i < height; i++)
@@ -292,7 +292,7 @@ void C_cluster_4BF6B0::GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF
     if (a1)
         *a1 = pool_28;
     if (a2)
-        *a2 = pool_2c;
+        *a2 = (int*)pool_2c;
     if (a3)
         *a3 = cells_30;
     if (a4)
@@ -798,7 +798,7 @@ void C_cluster_4BF6B0::CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char t
         for (int x = 0; x < width; x++)
         {
             if (tiles[y][x].terrain == terrain && tiles[y][x].elevation == elevation
-                && ((unsigned char*)pool_2c[y])[x] == 0)
+                && pool_2c[y][x] == 0)
                 Insert_4BF7D0(head, &rows[y][x]);
         }
     }
@@ -955,7 +955,7 @@ void C_cluster_4BF6B0::CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int 
     {
         for (int x = x0; x <= x1; x++)
         {
-            if (((unsigned char*)pool_2c[y])[x] != 0)
+            if (pool_2c[y][x] != 0)
             {
                 GridNode4BF6B0* c = &rows[y][x];
                 Insert_4BF7D0(p, c);
@@ -972,7 +972,7 @@ void C_cluster_4BF6B0::CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int 
         {
             int rx = x0 + rand_5FCA45() * span_x / 32767;
             int ry = y0 + rand_5FCA45() * span_y / 32767;
-            if (((unsigned char*)pool_2c[ry])[rx] != 0)
+            if (pool_2c[ry][rx] != 0)
                 Insert_4BF7D0(head, &rows[ry][rx]);
         }
     }
@@ -1174,7 +1174,7 @@ void C_cluster_4BF6B0::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
         tile->V28(&fx, &fy, *(void**)((char*)this + 0x38), 1);
         obj->VA4(tgt->index_00, fx, fy, 0, 1);
         budget--;
-        ((unsigned char**)pool_2c)[y][x] = 0;
+        pool_2c[y][x] = 0;
         if (x > x0 && !tile->V24(obj, fx - 1.0f, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))
             Push_4BF700_alias(&node, x - 1, y, 0, (float)rand_5FCA45());
         if (x < x1 && !tile->V24(obj, fx + 1.0f, fy, 0, 0, 1, 1, 1, 0, 1, 0, 1))

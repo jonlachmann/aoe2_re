@@ -211,10 +211,10 @@ void C_cluster_4B7720::Draw_4B7170()
         }
         else
         {
-            ((TDrawArea*)drawArea_334)->SetMode_460EC0(1, 1);
-            ((TDrawArea*)drawArea_334)->Blt_460880((TDrawArea*)P4B7170->render_area_20, blitX_358, blitY_35c,
+            drawArea_334->SetMode_460EC0(1, 1);
+            drawArea_334->Blt_460880((TDrawArea*)P4B7170->render_area_20, blitX_358, blitY_35c,
                                                  savedRect_348, 1);
-            ((TDrawArea*)drawArea_334)->SetMode_460EC0(0, 1);
+            drawArea_334->SetMode_460EC0(0, 1);
         }
     }
     else

@@ -332,6 +332,7 @@ struct T48F860Sub {               // [this+0x10]
 };
 
 // engine: type-40 action object (RGE_Action_Object: master-object factories, type byte 0x28)
+class T48EAE0Path;
 class C_vt61CE24 : public C_vt627094 {
 public:
     // Vtable 0x61CE24 (204 slots). Slots 0..185 are inherited from C_vt627094
@@ -503,14 +504,14 @@ public:
     unsigned char byte_D4;        // +0xD4 (set by 0x48E330)
     char byte_D5;                 // +0xD5
     char pad_D6[0xD8 - 0xD6];
-    int* waypoints_D8;                 // +0xD8, 12-byte stride
+    Vector3* waypoints_D8;                 // +0xD8, 12-byte stride
     int waypointCount_DC;                    // +0xDC
     int waypointCapacity_E0;                 // +0xE0 (cleared by 0x48E4C0)
     S407CB0Vec3 position_E4;           // +0xE4
     S407CB0Vec3 forward_F0;           // +0xF0
     Vector3 side_FC;               // +0xFC
-    void* path_108;              // +0x108, generic subobject pointer
-    void* pendingPath_10C;              // +0x10C, pending path (0x48EAE0)
+    T48EAE0Path* path_108;              // +0x108, generic subobject pointer
+    T48EAE0Path* pendingPath_10C;              // +0x10C, pending path (0x48EAE0)
     void* mover_110;              // +0x110, generic subobject pointer
     int moveTime_114;                // +0x114
     int field_118;                // +0x118 (version >= 10.05, 0x48C430)

@@ -524,13 +524,13 @@ int C_vt625DA4::Tick_5019A0()
 {
     if (first_tick_b0c)
     {
-        if (!sub_5FF7F0((char*)name_1c, "Custom", 6))
+        if (!sub_5FF7F0(name_1c, "Custom", 6))
         {
             first_tick_b0c = 0;
             M_501AF0();
             first_tick_b0c = 0;
         }
-        else if (!sub_5FF7F0((char*)name_1c, "Multimedia", 10))
+        else if (!sub_5FF7F0(name_1c, "Multimedia", 10))
         {
             if (!custom_created_b88)
                 BuildCustom_501EB0();
@@ -550,7 +550,7 @@ int C_vt625DA4::Tick_5019A0()
         g_6645c4->Hook_421EC0();
     if (end_on_sound_b04 == 1 && sound_b24 && !sound_b24->IsPlaying_520C40())
         done_afc = 1;
-    if (done_afc == 1 && !sub_5FF7F0((char*)name_1c, "Custom", 6))
+    if (done_afc == 1 && !sub_5FF7F0(name_1c, "Custom", 6))
     {
         g_66EA48.SetCurrentPanel_49F770("Multimedia Screen", 0);
         if (custom_screen_b84)

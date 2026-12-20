@@ -366,7 +366,7 @@ void C_vt626E04::DrawLine_524130(int row, int icon, int mode, int a, int b)
         SetBkMode(render_area_20->dc_38, 1);
         SetTextColor(render_area_20->dc_38, 0xffffff);
         SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
-        void* old = SelectObject(render_area_20->dc_38, (void*)font_f8);
+        void* old = SelectObject(render_area_20->dc_38, font_f8);
         TextOutA(render_area_20->dc_38, x_0c + 0x64, y_10 + row * 18 + 0x20, text, strlen(text));
         SelectObject(render_area_20->dc_38, old);
         SelectClipRgn(render_area_20->dc_38, 0);
@@ -850,7 +850,7 @@ void C_tpnl_obj::Draw_5A7950()
         SetBkMode(render_area_20->dc_38, 1);
         SetTextColor(render_area_20->dc_38, 0);
         SelectClipRgn(render_area_20->dc_38, (void*)clip_rgn_8c);
-        void* font = SelectObject(render_area_20->dc_38, (void*)font_f8);
+        void* font = SelectObject(render_area_20->dc_38, font_f8);
         short sid = obj_854->master_08->lang_name_0c;
         if (sid > 0)
             g_6645c4->GetString_41C920(sid, name, 100);
@@ -1287,7 +1287,7 @@ void C_tpnl_obj::DrawScore_5A9040()
         int rect[4];
         SetBkMode(render_area_20->dc_38, 1);
         SetTextColor(render_area_20->dc_38, 0);
-        void* font = SelectObject(render_area_20->dc_38, (void*)font_f8);
+        void* font = SelectObject(render_area_20->dc_38, font_f8);
         short x1 = x_0c + 3;
         short x2 = x_0c + 0x5a;
         short y = y_10 - 1;
@@ -1416,7 +1416,7 @@ void C_tpnl_obj::DrawStatRow_5A9580(int row, char* label, float v)
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
         SetBkMode(render_area_20->dc_38, 1);
         SetTextColor(render_area_20->dc_38, 0);
-        void* old = SelectObject(render_area_20->dc_38, (void*)font_f8);
+        void* old = SelectObject(render_area_20->dc_38, font_f8);
         int y = row * 13 + 0x1a;
         TextOutA(render_area_20->dc_38, x_0c + 0x7c, y_10 + y, label, strlen(label));
         TextOutA(render_area_20->dc_38, x_0c + 0x96, y_10 + y, text, strlen(text));
@@ -1440,7 +1440,7 @@ void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
     if (p->render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
         SetBkMode(p->render_area_20->dc_38, 1);
         SetTextColor(p->render_area_20->dc_38, 0);
-        void* old = SelectObject(p->render_area_20->dc_38, (void*)p->font_f8);
+        void* old = SelectObject(p->render_area_20->dc_38, p->font_f8);
         TextOutA(p->render_area_20->dc_38, p->x_0c + 0x7c, p->y_10 + row * 13 + 0x1a, text, strlen(text));
         SelectObject(p->render_area_20->dc_38, old);
         p->render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_item");
@@ -1523,7 +1523,7 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
         render_area_20->Unlock_45FE10("tpnl_obj::draw_research");
     }
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
-        void* font = (void*)font_f8;
+        void* font = font_f8;
         if (width_14 < 0x136)
             font = *(void**)g_6645c4->Font_41F6A0(10);
         SetBkMode(render_area_20->dc_38, 1);
@@ -1693,7 +1693,7 @@ have:
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
         SetBkMode(render_area_20->dc_38, 1);
         SetTextColor(render_area_20->dc_38, 0);
-        void* old = SelectObject(render_area_20->dc_38, (void*)font_f8);
+        void* old = SelectObject(render_area_20->dc_38, font_f8);
         if (busy) {
             text[0] = 0;
             if (obj->field_1EE == 4)

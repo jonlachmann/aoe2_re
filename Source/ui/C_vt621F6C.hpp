@@ -108,7 +108,7 @@ public:
     int y_10;                 // +0x10 y
     int width_14;                 // +0x14 width
     int height_18;                 // +0x18 height
-    int name_1c;                 // +0x1C name pointer set by 0x4A2070
+    char* name_1c;                 // +0x1C name pointer set by 0x4A2070
     TField20Obj* render_area_20;        // +0x20 draw area
     int clip_rect_24[4];              // +0x24 panel rect, swapped by 0x4A0AB0
     int position_mode_34;                 // +0x34

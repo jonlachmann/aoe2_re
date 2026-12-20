@@ -3746,7 +3746,7 @@ void C_vt62C1E0::M_5B1CD0()
 {
     if (hotkeys_10A4 != 0)
         ((T5B1CD0Field*)hotkeys_10A4)->Vt_00(1);
-    hotkeys_10A4 = new C_539A60(0, 0);
+    hotkeys_10A4 = (SGNameTbl*)new C_539A60(0, 0);
 }
 
 // 0x5B1D40 — vtable slot +0x78 override of 0x41D070: upper-cases the command

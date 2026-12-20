@@ -12,10 +12,11 @@
 struct Res538660 { float f[0x2b4 / 4]; };
 struct Own538660 { char pad_00[0xa8]; Res538660* res_a8; };
 struct Pt538660 { short x; short y; };
+class S539870Node;
 class S538660 {
 public:
     Pt538660* pts_00;             // +0x00
-    int f04;                      // +0x04
+    S539870Node* f04;                      // +0x04
     Own538660* owner_08;          // +0x08
     int f0c;                      // +0x0C
     int count_10;                 // +0x10

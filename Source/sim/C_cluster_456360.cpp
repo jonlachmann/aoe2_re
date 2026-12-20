@@ -87,7 +87,8 @@ typedef int (*EJ_Cb2)(int, int);
 
 // The +0x40E4 attribute block of the current AI player (0x741F5C).
 #include "sim/C_vt629C5C.hpp"
-extern int g_ej_741f5c;
+class C_vt629C5C;
+extern C_vt629C5C* g_ej_741f5c;
 
 // 0x551480 — the same wildcard expansion with a one-argument callback.
 typedef int (*EJ_Cb1)(int);
@@ -733,14 +734,14 @@ int Fact_554040(int player, int op, int x);
 MATCH_FUNC(0x553300)
 int Fact_553300(int op, int x)
 {
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Sum_5812E0();
+    int v = g_ej_741f5c->Sum_5812E0();
     EJ_CMP(v, op, x)
 }
 
 MATCH_FUNC(0x553380)
 int Fact_553380(int op, int x)
 {
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Sum_581310();
+    int v = g_ej_741f5c->Sum_581310();
     EJ_CMP(v, op, x)
 }
 
@@ -1210,16 +1211,16 @@ int Get_5546C0()
 MATCH_FUNC(0x5546D0)
 int Fact_5546D0(int op, int x)
 {
-    int a = ((C_vt629C5C*)g_ej_741f5c)->Sum_5812E0();
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795D0() - a;
+    int a = g_ej_741f5c->Sum_5812E0();
+    int v = g_ej_741f5c->Get_5795D0() - a;
     EJ_CMP(v, op, x)
 }
 
 MATCH_FUNC(0x554770)
 int Fact_554770(int op, int x)
 {
-    int a = ((C_vt629C5C*)g_ej_741f5c)->Sum_581310();
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795F0() - a;
+    int a = g_ej_741f5c->Sum_581310();
+    int v = g_ej_741f5c->Get_5795F0() - a;
     EJ_CMP(v, op, x)
 }
 
@@ -1758,7 +1759,7 @@ int Get_5562D0()
 MATCH_FUNC(0x5562E0)
 int Fact_5562E0(int op, int x)
 {
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795D0();
+    int v = g_ej_741f5c->Get_5795D0();
     EJ_CMP(v, op, x)
 }
 
@@ -1802,7 +1803,7 @@ int Fact_556530(int op, int x)
 MATCH_FUNC(0x5565C0)
 int Fact_5565C0(int attr, int op, int x)
 {
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_579640(attr);
+    int v = g_ej_741f5c->Get_579640(attr);
     EJ_CMP(v, op, x)
 }
 
@@ -1926,7 +1927,7 @@ int Fact_556BB0(int index, int op, int x)
 MATCH_FUNC(0x556C40)
 int Fact_556C40(int op, int x)
 {
-    int v = ((C_vt629C5C*)g_ej_741f5c)->Get_5795F0();
+    int v = g_ej_741f5c->Get_5795F0();
     EJ_CMP(v, op, x)
 }
 
@@ -1967,7 +1968,7 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 // offsets give the original's. Every name declared above (here or in an
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
-enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7 };
+enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
 {
@@ -2981,7 +2982,7 @@ void __cdecl Vocab_5575D0(C_vt62C9CC* w, C_cluster_40F0C0* s)
 // info object (+0x1658) and +0x40E4 block; reset the wildcard matches.
 // 0x55A110 — rule-engine constructor: bind world/context, allocate the
 // 0x144-byte 0x411A40 object, clear the fact tables.
-extern int g_ej_741f5c;
+extern C_vt629C5C* g_ej_741f5c;
 extern int g_ej_741f58;
 extern int g_ej_741f98;
 extern int g_ej_741f9c;
@@ -3086,7 +3087,7 @@ void SetPlayer_55A060(EJ_Player552* p)
     g_ej_741f68 = p;
     g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
     g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
-    g_ej_741f5c = (int)(p->ai_1068 + 0x40e4);
+    g_ej_741f5c = (C_vt629C5C*)(int)(p->ai_1068 + 0x40e4);
     for (int i = 0; i < 11; i++) {
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;

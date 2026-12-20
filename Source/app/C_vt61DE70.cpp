@@ -28,7 +28,7 @@ C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shado
     C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)gfx;
     *(int*)this = 0x61de70;
     *((unsigned char*)this + 8) = 1;
-    field_04 = (int)g;
+    field_04 = (C_vt61DEB8_Drawer*)(int)g;
     field_0C = 0;
     field_10 = 0;
     field_14 = 0;
@@ -55,7 +55,7 @@ C_vt61DE70* C_vt61DE70::Load_41AD20(int fd, int* gfx_table)
     *((unsigned char*)this + 8) = 1;
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
-        field_04 = gfx_table[id];
+        field_04 = (C_vt61DEB8_Drawer*)gfx_table[id];
     else
         field_04 = 0;
     sub_4BE980(fd, &field_0C, 4);
@@ -115,10 +115,10 @@ void C_vt61DE70::Draw_41AE50(short facing, int x, int y, int a4, int a5,
 {
     if (field_16) {
         if (view && view->own_0c->id_9c == view->own_0c->plr_8c->id_94 && field_04)
-            ((C_vt61DEB8_Drawer*)field_04)->Draw_525D20(facing, (short)field_14,
+            field_04->Draw_525D20(facing, (short)field_14,
                 field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
     } else if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->Draw_525D20(facing, (short)field_14,
+        field_04->Draw_525D20(facing, (short)field_14,
             field_0C + x, field_10 + y, a4, a5, a6, a7, 0);
 }
 
@@ -127,7 +127,7 @@ void C_vt61DE70::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
 {
     (void)view;
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->Draw_525E50(a1, (short)field_14, field_0C + x,
+        field_04->Draw_525E50(a1, (short)field_14, field_0C + x,
             field_10 + y, a4, a5);
 }
 
@@ -135,7 +135,7 @@ MATCH_FUNC(0x41AF10)
 void C_vt61DE70::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
 {
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->Draw_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
+        field_04->Draw_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AF50)
@@ -148,7 +148,7 @@ MATCH_FUNC(0x41AF60)
 void C_vt61DE70::Shadow_41AF60(short facing, C_vt61DEB8_View* view)
 {
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->Shadow_525880(0, 1, facing, view, 0, 0);
+        field_04->Shadow_525880(0, 1, facing, view, 0, 0);
 }
 
 MATCH_FUNC(0x41AF90)
@@ -164,7 +164,7 @@ unsigned short C_vt61DE70::Get_41AFA0(short a1)
 {
     short r = 0;
     if (field_04)
-        ((C_vt61DEB8_Drawer*)field_04)->Frame_525A40(a1, 0, &r);
+        field_04->Frame_525A40(a1, 0, &r);
     return r;
 }
 
@@ -173,7 +173,7 @@ char C_vt61DE70::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
 {
     if (!field_04)
         return 0;
-    return ((C_vt61DEB8_Drawer*)field_04)->Box_526160(a1, a2, a3, a4, a5, 0);
+    return field_04->Box_526160(a1, a2, a3, a4, a5, 0);
 }
 
 MATCH_FUNC(0x41B5F0)

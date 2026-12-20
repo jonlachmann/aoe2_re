@@ -353,7 +353,7 @@ void C_vt61CAB4::RemapTasks_4061F0(int a1, int a2, int a3)
 MATCH_FUNC(0x405F00)
 void C_vt61CAB4::Prepend_405F00(int a1)
 {
-    if (*(unsigned char*)((char*)this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
             ((T4061C0*)a1)->Vt_0(1);
@@ -373,7 +373,7 @@ void C_vt61CAB4::Prepend_405F00(int a1)
 MATCH_FUNC(0x405F50)
 void C_vt61CAB4::Append_405F50(int a1)
 {
-    if (*(unsigned char*)((char*)this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
             ((T4061C0*)a1)->Vt_0(1);
@@ -409,7 +409,7 @@ void C_vt61CAB4::PopFront_405FD0()
             ((T4061C0*)node->obj_0)->Vt_0(1);
         sub_5F90B0(node);
         N4061C0* next = this->head_08;
-        if (next != 0 && *(unsigned char*)((char*)this->owner_04 + 0x48) < 3)
+        if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
             ((T4061C0*)next->obj_0)->Vt_7(0);
     }
 }
@@ -417,7 +417,7 @@ void C_vt61CAB4::PopFront_405FD0()
 MATCH_FUNC(0x406060)
 void C_vt61CAB4::M_406060(int a1)
 {
-    if (*(unsigned char*)((char*)this->owner_04 + 0x48) > 2)
+    if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
             ((T4061C0*)a1)->Vt_0(1);
@@ -442,7 +442,7 @@ void* C_vt61CAB4::M_406020()
         obj = node->obj_0;
         sub_5F90B0(node);
         N4061C0* next = this->head_08;
-        if (next != 0 && *(unsigned char*)((char*)this->owner_04 + 0x48) < 3)
+        if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
             ((T4061C0*)next->obj_0)->Vt_7(0);
     }
     return obj;

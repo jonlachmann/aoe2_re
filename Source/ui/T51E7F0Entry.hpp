@@ -29,7 +29,7 @@ public:
     int malloced_00;                 // +0x00 release mode (1 = malloc'd, 0 = resource)
     int size_04;                 // +0x04 transfer argument (resource size)
     void* frame_buf_08;               // +0x08 owned per-frame buffer
-    void* slp_0c;               // +0x0C SLP data
+    char* slp_0c;               // +0x0C SLP data
     TShapeRow* rows_10;           // +0x10 frame rows (+0x0C + 0x20)
     unsigned char valid_14;       // +0x14 loaded
     char pad_15[0x18 - 0x15];

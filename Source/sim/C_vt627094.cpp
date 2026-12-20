@@ -815,7 +815,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     {
         T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->Shape_41F6C0(0);
         if (sh)
-            g_7407b0->Add_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
+            g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
                                0, 0, 0, 0x1e, g_7407a8, 0, 0);
     }
     short tx = sx1;
@@ -896,7 +896,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         {
             sx1 += 7;
             if (digits[i])
-                g_7407b0->Add_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + digits[i] * 32, y, sx1, sy1,
+                g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + digits[i] * 32, y, sx1, sy1,
                                    0, 0, 0, 0x1e, g_7407a8, 0, 0);
             else
                 g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
@@ -928,7 +928,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
         {
             sx1 += 7;
             if (digits[i])
-                g_7407b0->Add_5DC6D0(sh->slp_0c, (char*)sh->slp_0c + digits[i] * 32, y, sx1, sy1,
+                g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + digits[i] * 32, y, sx1, sy1,
                                    0, 0, 0, 0x1e, g_7407a8, 0, 0);
             else
                 g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);

@@ -200,7 +200,7 @@ void C_cluster_5C30C0::Reset_5D03A0()
     while (head_4)
         Update_5D1540(head_4);
     while (items_14)
-        RemoveItem_5D1840((ScoreItem5C30C0*)items_14);
+        RemoveItem_5D1840(items_14);
     node_count_8 = 0;
     field_18 = 0;
     state_10 = 0;
@@ -256,7 +256,7 @@ void C_cluster_5C30C0::Save_5D03F0(int fd)
     sub_4BEBD0(fd, &field_18, 4);
     sub_4BEBD0(fd, &field_20, 4);
     sub_4BEBD0(fd, &field_24, 4);
-    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)items_14; it; it = it->next_24) {
+    for (ScoreItem5C30C0* it = items_14; it; it = it->next_24) {
         sub_4BEBD0(fd, &it->type, 1);
         sub_4BEBD0(fd, &it->disabled, 1);
         sub_4BEBD0(fd, &it->attr, 4);
@@ -351,7 +351,7 @@ unsigned char C_cluster_5C30C0::Refresh_5D0700()
 {
 #ifndef MATCHED_NATIVE
     ScoreItem5C30C0* it;
-    for (it = (ScoreItem5C30C0*)items_14; it; it = it->next_24)
+    for (it = items_14; it; it = it->next_24)
         if (it->disabled != 3 && it->disabled != 1)
             ((V5D0700*)this)->Item(it);
     ScoreNode5C30C0* n;
@@ -1084,10 +1084,10 @@ ScoreItem5C30C0* C_cluster_5C30C0::NewItem_5D17E0(unsigned char tag2, unsigned c
         it->value = 0;
         it->best = 0;
         it->best2 = 0;
-        it->next_24 = (ScoreItem5C30C0*)items_14;
+        it->next_24 = items_14;
         it->tag_2 = tag2;
         it->tag_4 = tag4;
-        items_14 = (int)it;
+        items_14 = (ScoreItem5C30C0*)(int)it;
         field_18++;
     }
     return it;
@@ -1099,9 +1099,9 @@ MATCH_FUNC(0x5D1840)
 void C_cluster_5C30C0::RemoveItem_5D1840(ScoreItem5C30C0* it)
 {
 #ifndef MATCHED_NATIVE
-    ScoreItem5C30C0** link = (ScoreItem5C30C0**)&items_14;
+    ScoreItem5C30C0** link = &items_14;
     ScoreItem5C30C0* p;
-    for (p = (ScoreItem5C30C0*)items_14; p; p = p->next_24) {
+    for (p = items_14; p; p = p->next_24) {
         if (p == it) {
             *link = p->next_24;
             Free_5F90B0(p);
@@ -1390,7 +1390,7 @@ MATCH_FUNC(0x5D1ED0)
 int C_cluster_5C30C0::Sum_5D1ED0(unsigned char tag)
 {
     int sum = 0;
-    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)items_14; it; it = it->next_24)
+    for (ScoreItem5C30C0* it = items_14; it; it = it->next_24)
         if (it->tag_4 == tag || tag == 0xff)
             sum += it->value;
     return sum;
@@ -1414,7 +1414,7 @@ MATCH_FUNC(0x5D1F20)
 int C_cluster_5C30C0::Best_5D1F20(unsigned char tag)
 {
     int r = 0;
-    for (ScoreItem5C30C0* it = (ScoreItem5C30C0*)items_14; it; it = it->next_24)
+    for (ScoreItem5C30C0* it = items_14; it; it = it->next_24)
         if (it->tag_2 == tag)
             r = (int)it->best;
     return r;

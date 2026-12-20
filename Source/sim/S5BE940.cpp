@@ -55,13 +55,13 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
     int len;
     sub_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_6c = (int)sub_5F8FF0(1, len);
-        sub_4BE980(fd, (void*)field_6c, len);
+        field_6c = (void*)(int)sub_5F8FF0(1, len);
+        sub_4BE980(fd, field_6c, len);
     }
     sub_4BE980(fd, &len, 4);
     if (len > 0) {
-        field_70 = (int)sub_5F8FF0(1, len);
-        sub_4BE980(fd, (void*)field_70, len);
+        field_70 = (void*)(int)sub_5F8FF0(1, len);
+        sub_4BE980(fd, field_70, len);
     }
     if (g_65dcf8 <= 1.1f) {
         if (numSelected_1c > -1) {
@@ -69,8 +69,8 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
             numSelected_1c = 1;
         }
     } else if (numSelected_1c > 0) {
-        field_68 = (int)sub_5F8F60(numSelected_1c * 4);
-        sub_4BE980(fd, (void*)field_68, numSelected_1c * 4);
+        field_68 = (void*)(int)sub_5F8F60(numSelected_1c * 4);
+        sub_4BE980(fd, field_68, numSelected_1c * 4);
     }
     return this;
 }
@@ -80,11 +80,11 @@ MATCH_FUNC(0x5BDF70)
 void S5BE940::Free_5BDF70()
 {
     if (field_70)
-        sub_5F90B0((void*)field_70);
+        sub_5F90B0(field_70);
     if (field_6c)
-        sub_5F90B0((void*)field_6c);
+        sub_5F90B0(field_6c);
     if (field_68)
-        sub_5F90B0((void*)field_68);
+        sub_5F90B0(field_68);
 }
 
 // 0x5BDFB0 — save: type, field count 23 + fields, the texts (length incl.
@@ -106,16 +106,16 @@ void S5BE940::Save_5BDFB0(int fd)
         n = 0;
     sub_4BEBD0(fd, &n, 4);
     if (n > 0)
-        sub_4BEBD0(fd, (void*)field_6c, n);
+        sub_4BEBD0(fd, field_6c, n);
     if (field_70)
         n = strlen((char*)field_70) + 1;
     else
         n = 0;
     sub_4BEBD0(fd, &n, 4);
     if (n > 0)
-        sub_4BEBD0(fd, (void*)field_70, n);
+        sub_4BEBD0(fd, field_70, n);
     if (field_68)
-        sub_4BEBD0(fd, (void*)field_68, numSelected_1c * 4);
+        sub_4BEBD0(fd, field_68, numSelected_1c * 4);
 }
 #endif
 
@@ -188,10 +188,10 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         C_cluster_520CE0* snd = g_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
-        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", field_70);
+        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
         int idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         if (idx == -1) {
-            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", field_70);
+            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", (int)field_70);
             idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         }
         if (idx > -1)
@@ -204,10 +204,10 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         C_cluster_520CE0* snd = g_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
-        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", field_70);
+        ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
         int idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         if (idx == -1) {
-            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", field_70);
+            ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.mp3", (int)field_70);
             idx = snd->LoadEx_521090((int)buf, 1, 0, 6);
         }
         if (idx > -1)
@@ -315,7 +315,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         int line = 0;
         if (panel_64 >= 0 && panel_64 <= 2)
             line = panel_64;
-        scr->SetMessage_4DCB30(text, field_70, displayTime_3c, line);
+        scr->SetMessage_4DCB30(text, (int)field_70, displayTime_3c, line);
         return 1;
     }
     case 21: {
@@ -353,11 +353,11 @@ void S5BE940::Reset_5BE880()
     for (int i = 0; i < 0x17; i++)
         ((int*)this)[3 + i] = -1;
     if (field_6c) {
-        sub_5F90B0((void*)field_6c);
+        sub_5F90B0(field_6c);
         field_6c = 0;
     }
     if (field_70) {
-        sub_5F90B0((void*)field_70);
+        sub_5F90B0(field_70);
         field_70 = 0;
     }
     Clear_5BEA30();
@@ -415,7 +415,7 @@ bool S5BE940::SetText_5BE9B0(char* s, int v)
     S5BEItem* item = array_0[type_4];
     if (item->flag_a == 0)
         return false;
-    sub_499C40((void**)&field_6c, s);
+    sub_499C40(&field_6c, s);
     stringId_34 = v;
     return true;
 }
@@ -426,7 +426,7 @@ bool S5BE940::SetText2_5BE9F0(char* s, int v)
     S5BEItem* item = array_0[type_4];
     if (item->flag_b == 0)
         return false;
-    sub_499C40((void**)&field_70, s);
+    sub_499C40(&field_70, s);
     field_38 = v;
     return true;
 }
@@ -436,7 +436,7 @@ MATCH_FUNC(0x5BEA30)
 void S5BE940::Clear_5BEA30()
 {
     if (field_68)
-        sub_5F90B0((void*)field_68);
+        sub_5F90B0(field_68);
     field_68 = 0;
     numSelected_1c = -1;
 }
@@ -460,12 +460,12 @@ char S5BE940::AddUnit_5BEA60(int id)
         n = numSelected_1c + 1;
     int* a = (int*)sub_5F8F60(n * 4);
     if (field_68) {
-        memcpy(a, (void*)field_68, numSelected_1c * 4);
-        sub_5F90B0((void*)field_68);
+        memcpy(a, field_68, numSelected_1c * 4);
+        sub_5F90B0(field_68);
     }
     a[n - 1] = id;
     numSelected_1c = n;
-    field_68 = (int)a;
+    field_68 = (void*)(int)a;
     return 1;
 }
 #endif
@@ -510,7 +510,7 @@ bool S5BE940::GetFlags_5BEBB0(int* a, int* b)
     S5BEItem* item = array_0[type_4];
     if (item->flag_a == 0)
         return false;
-    *a = field_6c;
+    *a = (int)field_6c;
     *b = stringId_34;
     return true;
 }
@@ -521,7 +521,7 @@ bool S5BE940::Get2_5BEBE0(int* a, int* b)
     S5BEItem* item = array_0[type_4];
     if (item->flag_b == 0)
         return false;
-    *a = field_70;
+    *a = (int)field_70;
     *b = field_38;
     return true;
 }
@@ -532,7 +532,7 @@ bool S5BE940::GetFlag4_5BEC10(int* a, int* b)
     S5BEItem* item = array_0[type_4];
     if (item->flag_4 == 0)
         return false;
-    *a = field_68;
+    *a = (int)field_68;
     *b = numSelected_1c;
     return true;
 }
@@ -664,12 +664,12 @@ char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_
             F_5BEC70(i) = -1;
             if (i == 10) {
                 if (field_6c) {
-                    sub_5F90B0((void*)field_6c);
+                    sub_5F90B0(field_6c);
                     field_6c = 0;
                 }
             } else if (i == 11) {
                 if (field_70) {
-                    sub_5F90B0((void*)field_70);
+                    sub_5F90B0(field_70);
                     field_70 = 0;
                 }
             }

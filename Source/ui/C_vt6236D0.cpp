@@ -175,14 +175,14 @@ void C_vt6236D0::PlaceCliff_4C0630()
     while (1)
     {
         Pop_4BF790(head, &x, &y, &c);
-        if (((unsigned char**)pool_2c)[y][x] != 0)
+        if (pool_2c[y][x] != 0)
             break;
         if (head_4fc.next == 0)
             return;
     }
-    int terr = ((unsigned char**)pool_2c)[y][x];
+    int terr = pool_2c[y][x];
     Push_4BF700(&node, x, y, 0, 0);
-    ((unsigned char**)pool_2c)[y][x] = 0;
+    pool_2c[y][x] = 0;
     int dir = sub_5FCA45() * 4 / 32767;
     for (int i = 0; i < len; i++)
     {
@@ -218,7 +218,7 @@ void C_vt6236D0::PlaceCliff_4C0630()
         if (stuck)
             break;
         Push_4BF700(&node, x, y, 0, 0);
-        ((unsigned char**)pool_2c)[y][x] = 0;
+        pool_2c[y][x] = 0;
     }
     while (node.next != 0)
     {
@@ -396,9 +396,9 @@ void C_vt623804::GradeGrid_4C2900()
                     sum += avoid_984[i].weight * rem;
             }
             if (sum > 0x64)
-                ((unsigned char*)pool_2c[y])[x] = 0x65;
+                pool_2c[y][x] = 0x65;
             else
-                ((unsigned char*)pool_2c[y])[x] = (unsigned char)sum;
+                pool_2c[y][x] = (unsigned char)sum;
         }
     }
 }
@@ -442,7 +442,7 @@ char C_vt623804::PlaceHill_4C2B50(S4C2610Rec r)
     {
         if (!Pop_4BF790(&head, &x, &y, &c))
             break;
-        if (((unsigned char**)pool_2c)[y][x] == 0
+        if (pool_2c[y][x] == 0
             && CheckBox_4C26C0(x, y, (unsigned char)r.v[5], (unsigned char)r.v[4], r.v[3]))
         {
             UnlinkSquare_4C2AD0(x, y, radius);
@@ -472,7 +472,7 @@ char C_vt623804::PlaceHill_4C2B50(S4C2610Rec r)
                 continue;
             done = 0;
             int yy = y;
-            unsigned char* cell = &((unsigned char**)pool_2c)[yy][x];
+            unsigned char* cell = &pool_2c[yy][x];
             if (*cell <= sub_5FCA45() * 100 / 32767)
             {
                 MapTile4BF6B0* t = &tiles[yy][x];

@@ -183,7 +183,7 @@ int C_cluster_520CE0::ListPlaying_520FB0(int max, char* names, int* pos)
     while (n) {
         T5210D0Node* next = n->next_4;
         if (n->rec_8 && n->rec_8->dsbuf_258
-            && ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->GetStatus((TDSoundBuf*)n->rec_8->dsbuf_258, &status) == 0
+            && n->rec_8->dsbuf_258->lpVtbl->GetStatus(n->rec_8->dsbuf_258, &status) == 0
             && (status & 5)) {
             strcpy(names + count * 0x104, n->rec_8->name_8);
             pos[count] = n->rec_8->pos_21c;
@@ -407,7 +407,7 @@ void C_cluster_520CE0::FreeSounds_521870()
                 if (n->rec_8->fh_214)
                     sub_5FDA2B(n->rec_8->fh_214);
                 if (n->rec_8->dsbuf_258) {
-                    ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->Release((TDSoundBuf*)n->rec_8->dsbuf_258);
+                    n->rec_8->dsbuf_258->lpVtbl->Release(n->rec_8->dsbuf_258);
                     n->rec_8->dsbuf_258 = 0;
                 }
                 if (n->rec_8->mp3_298) {
@@ -551,7 +551,7 @@ found:
     if (n->rec_8->fh_214)
         sub_5FDA2B(n->rec_8->fh_214);
     if (n->rec_8->dsbuf_258) {
-        ((TDSoundBuf*)n->rec_8->dsbuf_258)->lpVtbl->Release((TDSoundBuf*)n->rec_8->dsbuf_258);
+        n->rec_8->dsbuf_258->lpVtbl->Release(n->rec_8->dsbuf_258);
         n->rec_8->dsbuf_258 = 0;
     }
     if (n->rec_8->mp3_298) {
@@ -741,14 +741,14 @@ int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
-    if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half0Off_280, rec->half0Size_288, &p, &n, 0, 0, 0) != 0)
+    if (rec->dsbuf_258->lpVtbl->Lock(rec->dsbuf_258, rec->half0Off_280, rec->half0Size_288, &p, &n, 0, 0, 0) != 0)
         goto fail;
     Silence_522190(rec, p, n);
     if (n < (unsigned long)rec->half0Size_288)
         goto unlock;
     if (rec->eof_22c) {
     unlock:
-        ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+        rec->dsbuf_258->lpVtbl->Unlock(rec->dsbuf_258, p, n, 0, 0);
     fail:
         return 0;
     }
@@ -783,7 +783,7 @@ int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
                 r = 0;
             rec->read_228 += r;
     }
-    ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+    rec->dsbuf_258->lpVtbl->Unlock(rec->dsbuf_258, p, n, 0, 0);
     return 1;
 }
 
@@ -794,14 +794,14 @@ int C_cluster_520CE0::Refill1_521F30(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
-    if (((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Lock((TDSoundBuf*)rec->dsbuf_258, rec->half1Off_28c, rec->half1Size_294, &p, &n, 0, 0, 0) != 0)
+    if (rec->dsbuf_258->lpVtbl->Lock(rec->dsbuf_258, rec->half1Off_28c, rec->half1Size_294, &p, &n, 0, 0, 0) != 0)
         goto fail;
     Silence_522190(rec, p, n);
     if (n < (unsigned long)rec->half1Size_294)
         goto unlock;
     if (rec->eof_22c) {
     unlock:
-        ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+        rec->dsbuf_258->lpVtbl->Unlock(rec->dsbuf_258, p, n, 0, 0);
     fail:
         return 0;
     }
@@ -836,7 +836,7 @@ int C_cluster_520CE0::Refill1_521F30(T5210D0Rec* rec)
                 r = 0;
             rec->read_228 += r;
     }
-    ((TDSoundBuf*)rec->dsbuf_258)->lpVtbl->Unlock((TDSoundBuf*)rec->dsbuf_258, p, n, 0, 0);
+    rec->dsbuf_258->lpVtbl->Unlock(rec->dsbuf_258, p, n, 0, 0);
     return 1;
 }
 
@@ -999,7 +999,7 @@ int C_cluster_520CE0::OpenWav_5223E0(T5210D0Rec* rec)
     rec->reserved_250 = 0;
     while (rec->bufBytes_24c & 1)
         rec->bufBytes_24c++;
-    if (((T522920DS*)dsound_70)->vt->CreateSoundBuffer((T522920DS*)dsound_70, &rec->desc_244, &rec->dsbuf_258, 0) != 0)
+    if (((T522920DS*)dsound_70)->vt->CreateSoundBuffer((T522920DS*)dsound_70, &rec->desc_244, (void**)&rec->dsbuf_258, 0) != 0)
         return 0;
     rec->dataStart_220 = sub_5FDFA4(rec->fh_214);
     rec->dataSize_224 = hdr.dataSize_28;
@@ -1165,7 +1165,7 @@ int C_cluster_520CE0::OpenMp3_522920(T5210D0Rec* rec)
     }
     rec->flags_248 = 0x10188;
     T522920DS* ds = (T522920DS*)dsound_70;
-    long hr = ds->vt->CreateSoundBuffer(ds, &rec->desc_244, &rec->dsbuf_258, 0);
+    long hr = ds->vt->CreateSoundBuffer(ds, &rec->desc_244, (void**)&rec->dsbuf_258, 0);
     if (hr >= 0)
         return 1;
     switch (hr)

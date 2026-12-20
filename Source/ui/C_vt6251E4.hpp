@@ -126,6 +126,7 @@ public:
     T4E91A0_4E91A0(void* a1, int a2, int a3, int a4);
 };
 
+class T4EE340Svcs;
 class C_vt6251E4 {
 public:
     virtual void Delete_00();
@@ -225,7 +226,7 @@ public:
     T6251Ctl* service_list_9e8;          // +0x9E8
     char pad_9ec[0x9f4 - 0x9ec];
     class T6251Join9F4* join_list_9f4; // +0x9F4 join list (dtor 0x437BF0)
-    void* services_9f8;              // +0x9F8 multiplayer service list (0x437950..)
+    T4EE340Svcs* services_9f8;              // +0x9F8 multiplayer service list (0x437950..)
     int field_9fc;                // +0x9FC
     int session_list_active_a00;                // +0xA00 session list active
     int session_list_valid_a04;                // +0xA04 session list valid

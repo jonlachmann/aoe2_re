@@ -253,7 +253,7 @@ char C_vt62388C::GrowLands_4C33C0()
         int yy, xx;
         for (yy = y0; yy <= y1; yy++)
             for (xx = x0; xx <= x1; xx++)
-                ((unsigned char**)g->pool_2c)[yy][xx] = id;
+                g->pool_2c[yy][xx] = id;
         int k;
         if (x0 > 0)
             for (k = y0; k <= y1; k++)
@@ -285,27 +285,27 @@ char C_vt62388C::GrowLands_4C33C0()
                 MapTile4BF6B0* t = &g->tiles[y][x];
                 terr = zones[i].terrain;
                 int s = ((RmLand_4C3110*)this)->Check_4C3110(terr, i, x, y);
-                if (((unsigned char**)g->pool_2c)[y][x] == 0xfe && s > 0)
+                if (g->pool_2c[y][x] == 0xfe && s > 0)
                 {
                     t->terrain = terr;
-                    ((unsigned char**)g->pool_2c)[y][x] = zones[i].id;
-                    if (x > 0 && ((unsigned char**)g->pool_2c)[y][x - 1] == 0xfe)
+                    g->pool_2c[y][x] = zones[i].id;
+                    if (x > 0 && g->pool_2c[y][x - 1] == 0xfe)
                         g->Push_4BF700(&heads[i], x - 1, y, 0,
                             (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
-                    if (x < wm1 && ((unsigned char**)g->pool_2c)[y][x + 1] == 0xfe)
+                    if (x < wm1 && g->pool_2c[y][x + 1] == 0xfe)
                         g->Push_4BF700(&heads[i], x + 1, y, 0,
                             (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
-                    if (y > 0 && ((unsigned char**)g->pool_2c)[y - 1][x] == 0xfe)
+                    if (y > 0 && g->pool_2c[y - 1][x] == 0xfe)
                         g->Push_4BF700(&heads[i], x, y - 1, 0,
                             (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
-                    if (y < hm1 && ((unsigned char**)g->pool_2c)[y + 1][x] == 0xfe)
+                    if (y < hm1 && g->pool_2c[y + 1][x] == 0xfe)
                         g->Push_4BF700(&heads[i], x, y + 1, 0,
                             (float)(sub_5FCA45() * 100 / 32767 - zones[i].weight * s + 250));
                     counts[i]++;
                 }
             }
             else
-                ((unsigned char**)g->pool_2c)[y][x] = 0xff;
+                g->pool_2c[y][x] = 0xff;
         }
     } while (!done);
     for (i = 0; i < zone_count_1454; i++)
@@ -315,10 +315,10 @@ char C_vt62388C::GrowLands_4C33C0()
         while (g->Pop_4BF790(&heads[i], &x, &y, &c))
         {
             MapTile4BF6B0* t = &g->tiles[y][x];
-            if ((x >= 1 && ((unsigned char**)g->pool_2c)[y][x - 1] == id
-                    && x < wm1 && ((unsigned char**)g->pool_2c)[y][x + 1] == id)
-                || (y >= 1 && ((unsigned char**)g->pool_2c)[y - 1][x] == id
-                    && y < hm1 && ((unsigned char**)g->pool_2c)[y + 1][x] == id))
+            if ((x >= 1 && g->pool_2c[y][x - 1] == id
+                    && x < wm1 && g->pool_2c[y][x + 1] == id)
+                || (y >= 1 && g->pool_2c[y - 1][x] == id
+                    && y < hm1 && g->pool_2c[y + 1][x] == id))
                 t->terrain = terr;
         }
     }

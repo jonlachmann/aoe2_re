@@ -162,7 +162,7 @@ void S42AF60Row::Free_426090()
 #ifndef MATCHED_NATIVE
     field_0 = 0;
     if (field_8)
-        sub_5F90B0((void*)field_8);
+        sub_5F90B0(field_8);
     field_8 = 0;
     field_4 = 0;
     field_c = 0;
@@ -191,7 +191,7 @@ void R42AE50Row18::Free_4260E0()
 {
 #ifndef MATCHED_NATIVE
     if (field_0)
-        sub_5F90B0((void*)field_0);
+        sub_5F90B0(field_0);
     field_0 = 0;
     field_4 = 0;
     field_8 = 0;
@@ -2512,7 +2512,7 @@ typedef void (__cdecl *Log4Fn_42AC10)(int h, int lvl, const char* s, int v);
 static inline void ClearRow_42AC10(R42AE50Row18* e)
 {
     if (e->field_0 != 0)
-        sub_5F90B0((void*)e->field_0);
+        sub_5F90B0(e->field_0);
     e->field_0 = 0;
     e->field_4 = 0;
     e->field_8 = 0;
@@ -2612,7 +2612,7 @@ int C_global_66451C::M_42B300()
                 S42AF60Row* e = rows_1DD8 + i;
                 e->field_0 = 0;
                 if (e->field_8 != 0)
-                    sub_5F90B0((void*)e->field_8);
+                    sub_5F90B0(e->field_8);
                 e->field_8 = 0;
                 e->field_4 = 0;
                 e->field_c = 0;
@@ -2707,7 +2707,7 @@ int C_global_66451C::ResendOldest_42B3F0()
             if (!g_665348)
                 return 0;
             ((Log4Fn_42B3F0)sub_4378C0)(log_160c, 2, "Resending message to player %d", p);
-            long hr = Send_427510(g_665348, dpId_1e44[p], 0, (void*)rows_1DD8[oldest].field_8,
+            long hr = Send_427510(g_665348, dpId_1e44[p], 0, rows_1DD8[oldest].field_8,
                                   rows_1DD8[oldest].field_c);
             fastTxBytes_4718 += rows_1DD8[oldest].field_c;
             if (!hr) {
@@ -2776,7 +2776,7 @@ int C_global_66451C::ResendSerial_42B7B0(unsigned int ser, int player)
         rows_1DD8[r].slot_10[player]--;
         if (!g_665348)
             return 0;
-        long hr = Send_427510(g_665348, dpId_1e44[player], 0, (void*)rows_1DD8[r].field_8,
+        long hr = Send_427510(g_665348, dpId_1e44[player], 0, rows_1DD8[r].field_8,
                            rows_1DD8[r].field_c);
         fastTxBytes_4718 += rows_1DD8[r].field_c;
         if (!hr) {

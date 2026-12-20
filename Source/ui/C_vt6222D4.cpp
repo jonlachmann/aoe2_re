@@ -64,7 +64,7 @@ MATCH_FUNC(0x4A8320)
 bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 {
     field_0c = a3;
-    field_10 = a4;
+    field_10 = (C_vt62D238*)a4;
 
     int value;
     if (a3)
@@ -194,7 +194,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
     C_vt621200** fp1 = &u->master_08;
     C_vt627094* tobj = 0;
     if (target != -1)
-        tobj = ((C_vt627094*)((C_vt62D238*)field_10)->GetObject_5EA420(target));
+        tobj = ((C_vt627094*)field_10->GetObject_5EA420(target));
     int goalX = gx;
     int xhi = gx;
     int goalY = gy;
@@ -235,8 +235,8 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
             path->count_0c = 0;
         return 0;
     }
-    int mask1 = g_66db74->Mask_49C070(((float**)((C_vt62D238*)field_10)->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff;
-    int mask2 = (g_66db74->Mask_49C070(((float**)((C_vt62D238*)field_10)->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff) | 0x4000;
+    int mask1 = g_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff;
+    int mask2 = (g_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff) | 0x4000;
     id_count_ce638 = 0;
     int ids[255];
     ids[0] = u->id_04;
@@ -248,7 +248,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
     int i;
     if (u->group_id_78 == -1) {
         for (i = 0; i < u->id_list_count_60 && nids < 0xff; i++) {
-            C_vt627094* o = ((C_vt627094*)((C_vt62D238*)field_10)->GetObject_5EA420(u->id_list_5c[i]));
+            C_vt627094* o = ((C_vt627094*)field_10->GetObject_5EA420(u->id_list_5c[i]));
             if (o && o->id_04 != u->id_04 && (o->M_48E300() == 1 || o->Moving_48F7F0() == 1)) {
                 ids[nids] = o->id_04;
                 nids++;
@@ -256,7 +256,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
         }
     }
     if (u->group_id_78 != -1) {
-        TPathGroup_4A83B0* grp = ((TPathGroup_4A83B0*)((C_vt62D238*)field_10)->FindEffect_5EB0F0(u->group_id_78));
+        TPathGroup_4A83B0* grp = ((TPathGroup_4A83B0*)field_10->FindEffect_5EB0F0(u->group_id_78));
         if (grp) {
             int* gids = grp->ids_d8;
             for (i = 0; i < grp->count_d0 && nids < 0xff; i++, gids++) {
@@ -540,7 +540,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
                     int jhi = ny + 1;
                     for (int jj = jlo; jj <= jhi && jj < field_08 && !hit; jj++) {
                         int cnt = 0;
-                        int id = ((C_vt62D238*)field_10)->FindObj_5EA2C0(a9, a10, ii, jj, &cnt, 0);
+                        int id = field_10->FindObj_5EA2C0(a9, a10, ii, jj, &cnt, 0);
                         if (cnt > 0 && id == -1)
                             hit = 1;
                     }

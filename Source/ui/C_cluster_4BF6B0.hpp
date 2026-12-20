@@ -45,7 +45,7 @@ public:
     int height_m1;               // +0x20
     float field_24;              // +0x24 (derived ctors write 2.0f/2.1f)
     int* pool_28;                // +0x28
-    int* pool_2c;                // +0x2C
+    unsigned char** pool_2c;                // +0x2C
     int* cells_30;               // +0x30
     GridNode4BF6B0** rows;       // +0x34
 

@@ -1125,12 +1125,12 @@ int C_vt61CE24::Load_48C430(int fd, int a2)
         p->next_04 = prev;
         prev = p;
     }
-    path_108 = prev;
+    path_108 = (T48EAE0Path*)prev;
     if (g_6611fc >= 10.1f) {
         int has;
         sub_4BE980(fd, &has, 4);
         if (has == 1) {
-            pendingPath_10C = new T48C860Path();
+            pendingPath_10C = (T48EAE0Path*)new T48C860Path();
             if (!pendingPath_10C)
                 return 0;
             ((T48C860Path*)pendingPath_10C)->Load_4A6C90(fd);
@@ -2044,15 +2044,15 @@ int C_vt61CE24::AddWaypoint_48E370(float x, float y, float z)
         if (!GrowWaypoints_48E4F0(waypointCapacity_E0 * 2))
             return 0;
     }
-    ((Vector3*)waypoints_D8)[waypointCount_DC].x = x;
-    ((Vector3*)waypoints_D8)[waypointCount_DC].y = z;
-    ((Vector3*)waypoints_D8)[waypointCount_DC].z = y;
-    float fx = (float)floor(((Vector3*)waypoints_D8)[waypointCount_DC].x);
-    float fz = (float)floor(((Vector3*)waypoints_D8)[waypointCount_DC].z);
-    if (fabs(((Vector3*)waypoints_D8)[waypointCount_DC].x - fx) < 1.0000000116860974e-07)
-        ((Vector3*)waypoints_D8)[waypointCount_DC].x = fx + 0.5f;
-    if (fabs(((Vector3*)waypoints_D8)[waypointCount_DC].z - fz) < 1.0000000116860974e-07)
-        ((Vector3*)waypoints_D8)[waypointCount_DC].z = fz + 0.5f;
+    waypoints_D8[waypointCount_DC].x = x;
+    waypoints_D8[waypointCount_DC].y = z;
+    waypoints_D8[waypointCount_DC].z = y;
+    float fx = (float)floor(waypoints_D8[waypointCount_DC].x);
+    float fz = (float)floor(waypoints_D8[waypointCount_DC].z);
+    if (fabs(waypoints_D8[waypointCount_DC].x - fx) < 1.0000000116860974e-07)
+        waypoints_D8[waypointCount_DC].x = fx + 0.5f;
+    if (fabs(waypoints_D8[waypointCount_DC].z - fz) < 1.0000000116860974e-07)
+        waypoints_D8[waypointCount_DC].z = fz + 0.5f;
     waypointCount_DC++;
     return 1;
 }
@@ -2093,10 +2093,10 @@ int C_vt61CE24::GrowWaypoints_48E4F0(int n)
     }
     if (waypoints_D8) {
         for (int i = 0; i < waypointCount_DC; i++)
-            ((Vector3*)p)[i] = ((Vector3*)waypoints_D8)[i];
+            ((Vector3*)p)[i] = waypoints_D8[i];
         sub_5F90B0(waypoints_D8);
     }
-    waypoints_D8 = p;
+    waypoints_D8 = (Vector3*)p;
     waypointCapacity_E0 = n;
     return 1;
 }
@@ -2359,34 +2359,34 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
         if (!path_108)
             return 0;
     } else {
-        ((T48EAE0Path*)path_108)->Reset_4A6990();
+        path_108->Reset_4A6990();
     }
     T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->world_41C->AddPath_5EACE0();
     if (!p)
         return 0;
     p->time_1c = g_6645c4->world_41C->world_time_10;
-    if (pendingPath_10C && ((T48EAE0Path*)pendingPath_10C)->pts_10 && ((T48EAE0Path*)pendingPath_10C)->state_1c == 2) {
+    if (pendingPath_10C && pendingPath_10C->pts_10 && pendingPath_10C->state_1c == 2) {
         Vector3 d;
-        d = position_E4 - ((T48EAE0Path*)pendingPath_10C)->pts_10->GetAt_4A6EE0(0);
+        d = position_E4 - pendingPath_10C->pts_10->GetAt_4A6EE0(0);
         double dz = d.z;
         if ((float)sqrt(d.x * d.x + dz * dz) > 1.0000000e-7f)
             p->PushFront_4A6F50(position_E4);
-        for (int i = 0; i < ((T48EAE0Path*)pendingPath_10C)->pts_10->count_0c; i++)
-            p->Append_4A6FF0(((T48EAE0Path*)pendingPath_10C)->pts_10->GetAt_4A6EE0(i));
-        ((T48EAE0Path*)path_108)->mode_0c = ((T48EAE0Path*)pendingPath_10C)->mode_0c;
-        if (((T48EAE0Path*)pendingPath_10C)->mode_0c == 2) {
-            ((T48EAE0Path*)path_108)->Set_4A6AC0(p, a5, a1);
+        for (int i = 0; i < pendingPath_10C->pts_10->count_0c; i++)
+            p->Append_4A6FF0(pendingPath_10C->pts_10->GetAt_4A6EE0(i));
+        path_108->mode_0c = pendingPath_10C->mode_0c;
+        if (pendingPath_10C->mode_0c == 2) {
+            path_108->Set_4A6AC0(p, a5, a1);
         } else {
-            ((T48EAE0Path*)path_108)->Set_4A6B10(p);
-            ((T48EAE0Path*)path_108)->f20 = a5;
-            ((T48EAE0Path*)path_108)->f24 = a1;
+            path_108->Set_4A6B10(p);
+            path_108->f20 = a5;
+            path_108->f24 = a1;
         }
-        p->SetIndex_4A7270(((T48EAE0Path*)pendingPath_10C)->pts_10->f30, ((T48EAE0Path*)pendingPath_10C)->pts_10->f2c);
-        if (((T48EAE0Path*)pendingPath_10C)->f04) {
-            ((T48EAE0Path*)path_108)->M_4A6B50(((T48EAE0Path*)pendingPath_10C)->f04, ((T48EAE0Path*)pendingPath_10C)->f08);
-            ((T48EAE0Path*)pendingPath_10C)->f04 = 0;
+        p->SetIndex_4A7270(pendingPath_10C->pts_10->f30, pendingPath_10C->pts_10->f2c);
+        if (pendingPath_10C->f04) {
+            path_108->M_4A6B50(pendingPath_10C->f04, pendingPath_10C->f08);
+            pendingPath_10C->f04 = 0;
         }
-        ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
+        pendingPath_10C->Reset_4A6990();
         ResetWaypoints_407C90();
     } else {
         if (a8 == -1)
@@ -2395,7 +2395,7 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
             p->Append_4A6FF0(*(Vector3*)((char*)waypoints_D8 + i * 12));
         ResetWaypoints_407C90();
         if (pendingPath_10C)
-            ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
+            pendingPath_10C->Reset_4A6990();
         if (a8 == -1) {
             Vector3 goal;
             goal.x = x;
@@ -2407,10 +2407,10 @@ int C_vt61CE24::SetPath_48EAE0(int a1, float x, float y, float z, int a5, int a6
             if ((float)sqrt(Z_48EAE0(d) * Z_48EAE0(d) + d.x * d.x) > 1.0000000e-7f)
                 p->Append_4A6FF0(goal);
         }
-        ((T48EAE0Path*)path_108)->Set_4A6AC0(p, a5, a1);
-        ((T48EAE0Path*)path_108)->mode_0c = 2;
+        path_108->Set_4A6AC0(p, a5, a1);
+        path_108->mode_0c = 2;
         if (a8 != -1)
-            ((T48EAE0Path*)path_108)->f18 = a8;
+            path_108->f18 = a8;
     }
     if (a6 == 1)
         p->flags_20.Set(g_6219a8);
@@ -2433,21 +2433,21 @@ int C_vt61CE24::SetPath_48EEB0(void* pts, int a2, int a3, int mode)
     if (!pts)
         return 0;
     if (pendingPath_10C)
-        ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
+        pendingPath_10C->Reset_4A6990();
     if (!path_108) {
         path_108 = new T48EAE0Path;
         if (!path_108)
             return 0;
     } else {
-        ((T48EAE0Path*)path_108)->Reset_4A6990();
+        path_108->Reset_4A6990();
     }
-    ((T48EAE0Path*)path_108)->mode_0c = mode;
+    path_108->mode_0c = mode;
     if (mode == 0) {
-        ((T48EAE0Path*)path_108)->Set_4A6B10((T48EAE0Pts*)pts);
-        ((T48EAE0Path*)path_108)->f20 = a3;
-        ((T48EAE0Path*)path_108)->f24 = a2;
+        path_108->Set_4A6B10((T48EAE0Pts*)pts);
+        path_108->f20 = a3;
+        path_108->f24 = a2;
     } else {
-        ((T48EAE0Path*)path_108)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
+        path_108->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
     }
 #endif
     return 1;
@@ -2474,7 +2474,7 @@ int C_vt61CE24::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
         if (!pendingPath_10C)
             return 0;
     } else {
-        ((T48EAE0Path*)pendingPath_10C)->Reset_4A6990();
+        pendingPath_10C->Reset_4A6990();
     }
     if (mode != 2) {
         T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->world_41C->AddPath_5EACE0();
@@ -2493,10 +2493,10 @@ int C_vt61CE24::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
             }
         }
     }
-    ((T48EAE0Path*)pendingPath_10C)->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
-    ((T48EAE0Path*)pendingPath_10C)->mode_0c = mode;
+    pendingPath_10C->Set_4A6AC0((T48EAE0Pts*)pts, a3, a2);
+    pendingPath_10C->mode_0c = mode;
     if (np)
-        ((T48EAE0Path*)pendingPath_10C)->M_4A6B50((int)np, 1);
+        pendingPath_10C->M_4A6B50((int)np, 1);
 #endif
     return 1;
 }
@@ -2508,7 +2508,7 @@ void C_vt61CE24::Halt_48F170()
     Stop_48F830();
 #ifndef MATCHED_NATIVE
     if (path_108)
-        ((T48EAE0Path*)path_108)->Reset_4A6990();
+        path_108->Reset_4A6990();
 #endif
 }
 
@@ -2973,13 +2973,13 @@ int C_vt61CE24::FollowPath_48F990()
             if (kind == 1) {
                 P48->field_04 = 0;
                 delete P48;
-                path_108 = next;
+                path_108 = (T48EAE0Path*)next;
                 next->SetCategory_4A6B90(0, 1);
                 continue;
             } else if (kind == 2) {
                 P48->field_04 = 0;
                 delete P48;
-                path_108 = next;
+                path_108 = (T48EAE0Path*)next;
                 next->state_1c = 2;
                 if (P48->entry_10 && (((T48EAE0Pts*)P48->entry_10)->flags_20.v & g_6219a8) > 0)
                     P48->step_18 = ((T48EAE0Pts*)P48->entry_10)->M_4A7140(P48->step_18, 1);
@@ -2987,7 +2987,7 @@ int C_vt61CE24::FollowPath_48F990()
             } else if (kind == 3) {
                 P48->field_04 = 0;
                 delete P48;
-                path_108 = next;
+                path_108 = (T48EAE0Path*)next;
                 next->state_1c = 2;
                 continue;
             }
@@ -3204,7 +3204,7 @@ int C_vt61CE24::FollowPath_48F990()
                     np->field_0c = 1;
                     np->field_20 = P48->field_20;
                     np->field_24 = P48->field_24;
-                    path_108 = np;
+                    path_108 = (T48EAE0Path*)np;
                     pts = nl;
                     if (g_64d4dc == 1 || g_64d4e4 == 1)
                         continue;
@@ -3215,7 +3215,7 @@ int C_vt61CE24::FollowPath_48F990()
                     np->field_0c = 0;
                     np->field_20 = P48->field_20;
                     np->field_24 = P48->field_24;
-                    path_108 = np;
+                    path_108 = (T48EAE0Path*)np;
                 }
             } else {
                 delete np;
@@ -3355,7 +3355,7 @@ int C_vt61CE24::FollowPath_48F990()
                         nx->state_1c = 2;
                         P48->field_04 = 0;
                         delete P48;
-                        path_108 = nx;
+                        path_108 = (T48EAE0Path*)nx;
                         continue;
                     }
                 }
@@ -3707,8 +3707,8 @@ MATCH_FUNC(0x492180)
 int C_vt61CE24::PathFlag_492180()
 {
 #ifndef MATCHED_NATIVE
-    if (path_108 && ((T48EAE0Path*)path_108)->pts_10)
-        return 0u < (((T48EAE0Path*)path_108)->pts_10->flags_20.v & g_6219a8);
+    if (path_108 && path_108->pts_10)
+        return 0u < (path_108->pts_10->flags_20.v & g_6219a8);
 #endif
     return 0;
 }

@@ -26,10 +26,11 @@ public:
 };
 
 // engine: TRIBE_Game (game/application object g_6645C4)
+class SGNameTbl;
 class C_vt62C1E0 : public C_vt61DF78 {
 public:
     // +0x000..+0x10A4: C_vt61DF78 (basegame) subobject.
-    void* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
+    SGNameTbl* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
     char pad_10A8[0x11C0 - 0x10A8];  // +0x10A8..+0x11C0
     int field_11C0;               // +0x11C0
     int field_11C4;               // +0x11C4

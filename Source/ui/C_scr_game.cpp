@@ -2518,8 +2518,8 @@ int C_scr_game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
         for (int i = 0; i < count_122c; i++) {
             obj = ((SEntry68A0**)((SGPlayer*)g_6645c4->CurrentPlayer_41F840())->objs_74)[f1224[i].idx_4];
             if ((obj->type_97 == 2 && f17c4 == 4) || (obj->type_97 == 0xa && f17c4 == 3)) {
-                T473390Key* k = ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Key_473390(
-                    ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Map_53A960(obj->f_ac));
+                T473390Key* k = g_6645c4->hotkeys_10A4->Key_473390(
+                    g_6645c4->hotkeys_10A4->Map_53A960(obj->f_ac));
                 if (k->value == key && k->f8 == ctrl && !k->f9 && (k->fa == shift || shift)) {
                     SGSound* snd = (SGSound*)g_6645c4->Sound_41F6E0(1);
                     if (snd)
@@ -2536,8 +2536,8 @@ int C_scr_game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int shift)
             obj = ((SEntry68A0**)((SGPlayer*)g_6645c4->CurrentPlayer_41F840())->objs_74)[f1220[i].idx_4];
             int id = obj->id_182;
             if (id > -1 && id < 0xe6 && ((f17c4 == 10 && id < 0x14) || (f17c4 == 1 && id > 0x14))) {
-                T473390Key* k = ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Key_473390(
-                    ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Map_53B3D0(obj->f_ac));
+                T473390Key* k = g_6645c4->hotkeys_10A4->Key_473390(
+                    g_6645c4->hotkeys_10A4->Map_53B3D0(obj->f_ac));
                 if (k->value == key && k->f8 == ctrl && !k->f9 && (k->fa == shift || shift)) {
                     SGSound* snd = (SGSound*)g_6645c4->Sound_41F6E0(1);
                     if (snd)
@@ -3401,13 +3401,13 @@ int C_scr_game::TypeName_4DFCC0(int id, int type, char* out)
         switch (type)
         {
         case 0x12:
-            v = ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Map_53B3D0(id);
+            v = g_6645c4->hotkeys_10A4->Map_53B3D0(id);
             break;
         case 0x13:
-            v = ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Map_53A960(id);
+            v = g_6645c4->hotkeys_10A4->Map_53A960(id);
             break;
         default:
-            v = ((SGNameTbl*)g_6645c4->hotkeys_10A4)->Map_53AE30(type);
+            v = g_6645c4->hotkeys_10A4->Map_53AE30(type);
             break;
         }
     }

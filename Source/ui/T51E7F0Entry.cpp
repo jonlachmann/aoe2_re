@@ -65,7 +65,7 @@ T51E7F0Entry* T51E7F0Entry::Init_51E7F0(char* name, int id)
         {
             sub_5FDFB5(fd, 0, 2);
             int len = sub_5FDFA4(fd);
-            slp_0c = sub_5F8F80(len);
+            slp_0c = (char*)sub_5F8F80(len);
             sub_5FDFB5(fd, 0, 0);
             sub_5FDADE(fd, slp_0c, len);
             sub_5FDA2B(fd);
@@ -74,11 +74,11 @@ T51E7F0Entry* T51E7F0Entry::Init_51E7F0(char* name, int id)
         }
     }
     if (slp_0c == 0 && id >= 0)
-        slp_0c = (void*)sub_4BE490(0x736c7020, id, &malloced_00, &size_04);
+        slp_0c = (char*)(void*)sub_4BE490(0x736c7020, id, &malloced_00, &size_04);
     if (slp_0c)
     {
-        rows_10 = (TShapeRow*)((char*)slp_0c + 0x20);
-        count_18 = *(int*)((char*)slp_0c + 4);
+        rows_10 = (TShapeRow*)(slp_0c + 0x20);
+        count_18 = *(int*)(slp_0c + 4);
         valid_14 = 1;
     }
     return this;
@@ -114,7 +114,7 @@ T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
     size_04 = src->data_size_10 + hdr;
     ((int*)buf)[1] = 1;
     *(int*)slp_0c = g_655ad0;
-    *(TShapeComment51E*)((char*)slp_0c + 8) = g_655ad8;
+    *(TShapeComment51E*)(slp_0c + 8) = g_655ad8;
     rows_10->field_00 = src->height_04 * 4 + 0x40;
     rows_10->field_04 = 0x40;
     rows_10->field_08 = 0;
@@ -123,7 +123,7 @@ T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
     rows_10->height_14 = src->height_04;
     rows_10->hotspot_x_18 = src->hotspot_x_08;
     rows_10->hotspot_y_1c = src->hotspot_y_0c;
-    int* dst = (int*)((char*)slp_0c + 0x40);
+    int* dst = (int*)(slp_0c + 0x40);
     int* p = src->outline_14;
     for (int i = 0; i < src->height_04; i++)
         *dst++ = *p++;
@@ -382,7 +382,7 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     char restore = 0;
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
-    TShpRow51E* row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
+    TShpRow51E* row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
     if (g_7407AC)
     {
         g_7407B0->Add_5DC6D0(slp_0c, row, g_7407A0, x - row->hx18, y - row->hy1c, g_74079C, color,
@@ -406,7 +406,7 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
     sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
     if (color)
         sub_6199C0(color);
-    row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
+    row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
     sub_619BC0(slp_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079C & 3);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
@@ -422,7 +422,7 @@ char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, in
     char restore = 0;
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
-    TShpRow51E* row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
+    TShpRow51E* row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
     if (g_7407AC)
     {
         g_7407B0->Add_5DC6D0(slp_0c, row, g_7407A0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079C | 2,
@@ -446,7 +446,7 @@ char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, in
     sub_619820(area->fc0, s->f3c, s->f40, 0, 0, s->f5c, area->fcc->f50 < d ? area->fcc->f50 - 1 : d - 1);
     if (color)
         sub_6199C0(color);
-    row = (TShpRow51E*)((char*)slp_0c + (frame + 1) * 0x20);
+    row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
     sub_619BC0(slp_0c, row->hx18 - row->w10 + x, y - row->hy1c, row->w10, row->h14, row->f00, row->f04,
                (g_74079C & 1) | 2);
     if (restore)

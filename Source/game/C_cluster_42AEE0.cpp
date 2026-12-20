@@ -42,7 +42,7 @@ void C_global_66451C::M_42AE50()
     {
         R42AE50Row18* e = rows_1DDC + i;
         if (e->field_0 != 0)
-            Free_5F90B0((void*)e->field_0);
+            Free_5F90B0(e->field_0);
         e->field_0 = 0;
         e->field_4 = 0;
         e->field_8 = 0;
@@ -54,7 +54,7 @@ void C_global_66451C::M_42AE50()
         S42AF60Row* e = rows_1DD8 + i;
         e->field_0 = 0;
         if (e->field_8 != 0)
-            Free_5F90B0((void*)e->field_8);
+            Free_5F90B0(e->field_8);
         e->field_8 = 0;
         e->field_4 = 0;
         e->field_c = 0;
@@ -74,7 +74,7 @@ void C_global_66451C::FreeGtdFrom_42AEE0(int player)
         {
             R42AE50Row18* e = rows_1DDC + i;
             if (e->field_0 != 0)
-                Free_5F90B0((void*)e->field_0);
+                Free_5F90B0(e->field_0);
             e->field_0 = 0;
             e->field_4 = 0;
             e->field_8 = 0;
@@ -120,9 +120,9 @@ int C_global_66451C::StoreGtd_42AFB0(int id, void* data, unsigned int size, int 
         if (rows[i].field_8 == 0 && size) {
             rows[i].field_8 = size;
             R42AE50Row18* e = &rows_1DDC[i];
-            e->field_0 = (int)sub_5F8F60(e->field_8);
+            e->field_0 = (void*)(int)sub_5F8F60(e->field_8);
             if (e->field_0) {
-                memcpy((void*)e->field_0, data, e->field_8);
+                memcpy(e->field_0, data, e->field_8);
                 e->field_8 = size;
             }
             rows_1DDC[i].field_4 = id;
@@ -149,9 +149,9 @@ int C_global_66451C::QueueGtd_42B0B0(int id, void* data, unsigned int size, int*
                     rows_1DD8[i].field_c = size;
                     if (size) {
                         S42AF60Row* e = &rows_1DD8[i];
-                        e->field_8 = (int)sub_5F8F60(e->field_c);
+                        e->field_8 = (void*)(int)sub_5F8F60(e->field_c);
                         if (e->field_8) {
-                            memcpy((void*)e->field_8, data, e->field_c);
+                            memcpy(e->field_8, data, e->field_c);
                             e->field_c = size;
                         }
                     }

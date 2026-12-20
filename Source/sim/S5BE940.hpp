@@ -54,9 +54,9 @@ public:
     int unitGroup_5c;               // +0x5C object class (area collect)
     int unitType_60;               // +0x60 (area collect)
     int panel_64;               // +0x64 instruction line 0..2 (types 20/21)
-    int field_68;
-    int field_6c;
-    int field_70;
+    void* field_68;
+    void* field_6c;
+    void* field_70;
 
     void SetIndex_5BE8D0(int index);
     bool Set_5BE940(int a, int b);

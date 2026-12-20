@@ -819,9 +819,9 @@ char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
 {
     TShapeRow* fr = &dst->rows_10[df];
-    int* drow = (int*)((char*)dst->slp_0c + fr->field_00);
-    int* arow = (int*)((char*)a->slp_0c + a->rows_10[af].field_00);
-    int* brow = (int*)((char*)b->slp_0c + b->rows_10[bf].field_00);
+    int* drow = (int*)(dst->slp_0c + fr->field_00);
+    int* arow = (int*)(a->slp_0c + a->rows_10[af].field_00);
+    int* brow = (int*)(b->slp_0c + b->rows_10[bf].field_00);
     int* bits = blends_550[mode].bits;
     int mask = edge_mask_8a4[edge];
     if (shift > 0 && (mask & 0xffff))
@@ -876,9 +876,9 @@ char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
 #ifndef MATCHED_NATIVE
     unsigned char** icm = icm_378;
     TShapeRow* fr = &dst->rows_10[df];
-    int* drow = (int*)((char*)dst->slp_0c + fr->field_00);
-    int* arow = (int*)((char*)a->slp_0c + a->rows_10[af].field_00);
-    int* brow = (int*)((char*)b->slp_0c + b->rows_10[bf].field_00);
+    int* drow = (int*)(dst->slp_0c + fr->field_00);
+    int* arow = (int*)(a->slp_0c + a->rows_10[af].field_00);
+    int* brow = (int*)(b->slp_0c + b->rows_10[bf].field_00);
     int ids[4];
     unsigned char* alpha[4];
     int i;
@@ -1010,7 +1010,7 @@ char C_view::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* p
     int idx = t->height;
     map->Update_483080(t);
     T51E7F0Entry* pic = t->pic;
-    char* data = (char*)pic->slp_0c;
+    char* data = pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
     void* filt = filter_3e0[idx];
@@ -1166,7 +1166,7 @@ char C_view::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* p
     int idx = t->height;
     map->Update_483080(t);
     T51E7F0Entry* pic = t->pic;
-    char* data = (char*)pic->slp_0c;
+    char* data = pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
     void* filt = filter_3e0[idx];
@@ -1288,7 +1288,7 @@ char C_view::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
     int idx = t->height;
     map->Update_483080(t);
     T51E7F0Entry* pic = t->pic;
-    char* data = (char*)pic->slp_0c;
+    char* data = pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
     void* loq = loq_424[idx];
@@ -3200,7 +3200,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
         } else
             frame = 0;
         unsigned char* data = (unsigned char*)pic->slp_0c
-            + *(int*)((char*)pic->slp_0c + pic->rows_10[frame].field_00);
+            + *(int*)(pic->slp_0c + pic->rows_10[frame].field_00);
         int cnt = 0;
         if (g_65e3c0 >= 2) {
             if (tile->terrain) {

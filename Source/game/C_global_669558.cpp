@@ -36,7 +36,7 @@ extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
 MATCH_FUNC(0x439CB0)
 Sc439CB0* Sc439CB0::Init_439CB0(int a1)
 {
-    comm_0 = a1;
+    comm_0 = (C_global_66451C*)a1;
     field_4 = 0x3e8;
     nextCheck_8 = 0xa;
     Hook_439CB0_log(g_669558, 0x651134, 0xa);
@@ -138,7 +138,7 @@ int Sc439CB0::Compare_439E50(int a1, unsigned a2, unsigned a3, int a4, unsigned 
                  || r->field_18 != a8 || r->field_1c != a9 || r->field_20 != a4))
             || diff) {
             Nop_43A080(a1, a2, a3, a5, a6, a7, a8, a9, a4);
-            ((C_global_66451C*)comm_0)->PostToWindow_428470(0x17b9, a3);
+            comm_0->PostToWindow_428470(0x17b9, a3);
             field_30 = a3;
             field_1c = 0;
             return 0;

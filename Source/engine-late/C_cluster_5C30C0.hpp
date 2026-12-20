@@ -104,7 +104,7 @@ public:
     ScorePlayer5C30C0* owner_C;   // +0x0C
     unsigned char state_10;       // +0x10
     char pad_11[0x14 - 0x11];
-    int items_14;                 // +0x14
+    ScoreItem5C30C0* items_14;                 // +0x14
     int field_18;                 // +0x18
     int total_1C;                 // +0x1C
     int field_20;                 // +0x20

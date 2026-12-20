@@ -65,8 +65,8 @@ void S538660::Free_5387B0()
     if (pts_00)
         sub_5F90B0(pts_00);
     while (f04) {
-        S539870Node* n = (S539870Node*)f04;
-        f04 = (int)n->field_18;
+        S539870Node* n = f04;
+        f04 = (S539870Node*)(int)n->field_18;
         sub_5F90B0(n);
     }
 #endif
@@ -107,10 +107,10 @@ void S538660::Save_5387F0(int fd)
     }
     int n = 0;
     S539870Node* p;
-    for (p = (S539870Node*)f04; p; p = p->field_18)
+    for (p = f04; p; p = p->field_18)
         n++;
     sub_4BEBD0(fd, &n, 4);
-    for (p = (S539870Node*)f04; p; p = p->field_18) {
+    for (p = f04; p; p = p->field_18) {
         sub_4BEBD0(fd, &p->key_0, 1);
         sub_4BEBD0(fd, &p->id_04, 4);
         sub_4BEBD0(fd, &p->f0c, 4);
@@ -193,7 +193,7 @@ void S538660::Load_538B50(int fd)
             sub_4BE980(fd, &pts_00[i], 1);
     }
     int n;
-    S539870Node** pp = (S539870Node**)&f04;
+    S539870Node** pp = &f04;
     sub_4BE980(fd, &n, 4);
     for (; n > 0; n--) {
         S539870Node* p = (S539870Node*)sub_5F8FF0(1, 0x1c);
@@ -425,7 +425,7 @@ void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
 #ifndef MATCHED_NATIVE
     if (count_10 > 0) {
         S539870Node* n = (S539870Node*)sub_5F8FF0(1, 0x1c);
-        n->field_18 = (S539870Node*)f04;
+        n->field_18 = f04;
         n->id_04 = count_10;
         int t = g_6645c4->world_41C->world_time_10;
         n->f0c = a2;
@@ -433,7 +433,7 @@ void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
         n->time_08 = t;
         n->key_0 = mode;
         n->f14 = (float)a4;
-        f04 = (int)n;
+        f04 = (S539870Node*)(int)n;
         if (mode == 11)
             Trim_539980(n);
     }
@@ -498,7 +498,7 @@ char S538660::Count_539910(int id, int* first, char* count)
     int found = 0;
     int seen = 0;
     int idx = 1;
-    S539870Node* n = (S539870Node*)f04;
+    S539870Node* n = f04;
     while (n) {
         if (n->id_04 == id) {
             found = 1;
@@ -533,15 +533,15 @@ char S538660::Trim_539980(S539870Node* n)
     int cnt = 0;
     S539870Node* best = 0;
     S539870Node* p;
-    for (p = (S539870Node*)f04; p; p = p->field_18)
+    for (p = f04; p; p = p->field_18)
         if (p->key_0 == 11)
             cnt++;
     n->f14 = 1.0f;
     if (cnt <= 3)
         return 1;
-    S539870Node* prev = (S539870Node*)f04;
+    S539870Node* prev = f04;
     int k = 0;
-    p = (S539870Node*)f04;
+    p = f04;
     float bestD = (float)k;
     S539870Node* bestPrev = prev;
     while (p) {
@@ -567,7 +567,7 @@ char S538660::Trim_539980(S539870Node* n)
         sub_5F90B0(best);
         return 1;
     }
-    f04 = (int)n->field_18;
+    f04 = (S539870Node*)(int)n->field_18;
     sub_5F90B0(n);
 #endif
     return 0;

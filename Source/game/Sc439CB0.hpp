@@ -19,9 +19,10 @@ struct R439CB0Rec {
     int field_20;                 // +0x20
 };
 
+class C_global_66451C;
 class Sc439CB0 {
 public:
-    int comm_0;                  // +0x00 owner (the comm handler)
+    C_global_66451C* comm_0;                  // +0x00 owner (the comm handler)
     int field_4;                  // +0x04 = 1000
     int nextCheck_8;                  // +0x08 = 10
     int field_c;                  // +0x0C set by 0x43A090

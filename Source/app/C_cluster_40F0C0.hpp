@@ -131,6 +131,7 @@ struct C_cluster_40E1C0_Result {
 
 // The rule engine (the 0x40E1C0..0x40E830 rule-set runner and the 0x40F0C0..
 // parser are one object; instance [0x7409F0], the expert-system context).
+struct E410570;
 class C_cluster_40F0C0 {
 public:
     char pad_00[0x6];
@@ -166,7 +167,7 @@ public:
     char* cur;                    // +0x3f0
     const char* name_3f4;         // +0x3f4 current file name
     int line_no;                  // +0x3f8
-    int errorOut_3FC;                // +0x3fc
+    E410570* errorOut_3FC;                // +0x3fc
     int inc_depth;                // +0x400
     C_cluster_40F0C0_Inc inc[10]; // +0x404
     int field_EA4;                // +0xEA4 #load-if nesting depth (max 0x32)

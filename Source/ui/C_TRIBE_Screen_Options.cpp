@@ -1952,17 +1952,17 @@ void C_vt621F6C::SetName_4A2070(char* a1)
 {
     if (a1 != 0 && strlen(a1) != 0)
     {
-        if (name_1c == 0 || strlen((char*)name_1c) < strlen(a1))
+        if (name_1c == 0 || strlen(name_1c) < strlen(a1))
         {
             if (name_1c != 0)
-                Free_5F90B0((void*)name_1c);
-            name_1c = (int)sub_5F8F80((int)strlen(a1) + 1);
+                Free_5F90B0(name_1c);
+            name_1c = (char*)(int)sub_5F8F80((int)strlen(a1) + 1);
         }
-        strcpy((char*)name_1c, a1);
+        strcpy(name_1c, a1);
     }
     else if (name_1c != 0)
     {
-        Free_5F90B0((void*)name_1c);
+        Free_5F90B0(name_1c);
         name_1c = 0;
     }
 }

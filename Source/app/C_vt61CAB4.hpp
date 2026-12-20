@@ -93,7 +93,7 @@ class T4056B0 : public TObj405B70 { public: T4056B0(TGame405B70*, TSrc405B70*); 
 class C_vt61CAB4 {
 public:
     char pad_00[4];
-    void* owner_04;               // +0x04
+    char* owner_04;               // +0x04
     N4061C0* head_08;            // +0x08 list head
 
     void M_4061C0(int v);

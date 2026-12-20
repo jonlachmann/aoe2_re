@@ -2931,7 +2931,7 @@ void C_vt6251E4::HostService_4F1010()
     if (CTL340(service_list_9e8)->M_4BD5A0() == -1)
         return;
     if (CTL340(service_list_9e8)->M_4BD5A0() != -2
-        && ((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3b8)
+        && services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3b8)
     {
         new T4477D0_4477D0(this);
         return;
@@ -2945,22 +2945,22 @@ void C_vt6251E4::HostService_4F1010()
     if (CTL340(service_list_9e8)->M_4BD5A0() == -2)
     {
         field_c25 = 1;
-        g_664520->SetGuid_42F0B0(((T4EE340Svcs*)services_9f8)->M_4379E0(tcp_service_c18));
+        g_664520->SetGuid_42F0B0(services_9f8->M_4379E0(tcp_service_c18));
         g_664520->M_42EC50(1, 0);
     }
     else
     {
         if (CTL340(service_list_9e8)->M_4BD5A0() == -2)
             return;
-        if (((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3a8)
+        if (services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3a8)
         {
             field_c25 = 1;
             g_664520->SetGuid_42F0B0(
-                ((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
+                services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
         }
         else
             g_664520->SetGuid_42F0B0(
-                ((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
+                services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
         g_664520->M_42EC50(0, 0);
     }
     RefreshSessions_4EDD40();
@@ -2984,10 +2984,10 @@ void C_vt6251E4::JoinNamed_4F1280(char* name)
     g_6645c4->M_421AF0(1);
     g_6645c4->Hook_421E60();
     if (CTL340(service_list_9e8)->M_4BD5A0() == -2)
-        g_664520->SetGuid_42F0B0(((T4EE340Svcs*)services_9f8)->M_4379E0(tcp_service_c18));
+        g_664520->SetGuid_42F0B0(services_9f8->M_4379E0(tcp_service_c18));
     else
         g_664520->SetGuid_42F0B0(
-            ((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
+            services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
     g_664520->M_42EC50(0, (int)name);
     RefreshSessions_4EDD40();
 }
@@ -3005,10 +3005,10 @@ void C_vt6251E4::Join_4F1390(int a1)
     if (CTL340(service_list_9e8)->M_4BD5A0() != -1) {
         g_6645c4->M_421AF0(1);
         if (CTL340(service_list_9e8)->M_4BD5A0() == -2)
-            g_664520->SetGuid_42F0B0(((T4EE340Svcs*)services_9f8)->M_4379E0(tcp_service_c18));
+            g_664520->SetGuid_42F0B0(services_9f8->M_4379E0(tcp_service_c18));
         else
             g_664520->SetGuid_42F0B0(
-                ((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
+                services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()));
         g_6645c4->Hook_421E60();
         HostSavedGame_4F1C80(a1);
     }
@@ -3258,7 +3258,7 @@ int C_vt6251E4::HostSavedGame_4F1C80(int a1)
     g_664520->M_42DFB0((char*)&hdr + 0x120, &hdr, hdr.field_58c);
     int ok = NET480->HostSession_42E730((T6251Guid*)&hdr, hdr.field_58c,
         CTL340(service_list_9e8)->M_4BD5A0() >= 0
-        && ((T4EE340Svcs*)services_9f8)->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3d8);
+        && services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3d8);
     void* wnd = FindWindowA("closedpw", "closedpw");
     if (wnd)
         SendMessageA(wnd, 0x10, 0, 0);

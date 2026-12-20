@@ -22,6 +22,7 @@ struct T4B77B0Msg {
 };
 
 #include "ui/C_vt621F6C.hpp"   // folded: C_cluster_4B7720_Base
+class TDrawArea;
 class C_cluster_4B7720 : public C_vt621F6C {
 public:
     int state_f8;                  // +0xF8 message state (1..5)
@@ -42,7 +43,7 @@ public:
     int vAlign_328;                 // +0x328 vertical align (1 = bottom, 4 = centre)
     int wordBreak_32c;                 // +0x32C word-break when the text is too wide
     int field_330;                 // +0x330
-    int drawArea_334;                 // +0x334 draw area (redraw through 0x4B7850)
+    TDrawArea* drawArea_334;                 // +0x334 draw area (redraw through 0x4B7850)
     int imageRect_338[4];              // +0x338 image-buffer rect (0x4B7850 clip)
     int savedRect_348[4];              // +0x348 source rect for the cached blit
     int blitX_358;                 // +0x358 blit x

@@ -130,7 +130,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
     if (p->parent_40 != 0)
         p->parent_40->SetRedraw_20(2);
     if (p->name_1c != 0)
-        sub_5F90B0((void*)p->name_1c);
+        sub_5F90B0(p->name_1c);
 }
 
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
@@ -653,7 +653,7 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
     int saved = *(volatile int*)&((T4A2D50Sys*)render_area_20->field_00)->flags_28;
     if (bg_shape_480 == 0) {
         ((T4A2D50Sys*)render_area_20->field_00)->flags_28 &= 1;
-        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", name_1c);
+        ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (int)name_1c);
         bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
     }
     if (bg_shape_480 != 0) {
@@ -1539,7 +1539,7 @@ int C_vt622060::M_4A6290(char a1, int a2, int a3)
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {
             if (((T4A6290Vt*)this)->Vdc(&p, &n, a2, a3))
-                M_4A6160(this->name_1c, buf, n, a2, a3);
+                M_4A6160((int)this->name_1c, buf, n, a2, a3);
         }
         return 1;
     }

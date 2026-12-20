@@ -34,7 +34,7 @@ public:
 struct S42AF60Row {
     int field_0;                  // +0x00
     int field_4;                  // +0x04
-    int field_8;                  // +0x08 heap block
+    void* field_8;                  // +0x08 heap block
     int field_c;                  // +0x0C
     int slot_10[(0x38 - 0x10) / 4]; // +0x10..+0x38
     S42AF60Row* Init_426070();    // 0x426070 ctor: clear
@@ -43,7 +43,7 @@ struct S42AF60Row {
 
 // 0x18-byte row, 0x1F5 of them under +0x1DDC.
 struct R42AE50Row18 {
-    int field_0;                  // +0x00 heap block
+    void* field_0;                  // +0x00 heap block
     int field_4;                  // +0x04
     int field_8;                  // +0x08
     int field_c;                  // +0x0C

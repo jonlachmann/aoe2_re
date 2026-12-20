@@ -410,7 +410,7 @@ class C_tpnl_obj : public C_vt621F6C {
 public:
     // The panel base supplies the vptr, the 61 slots and fields through
     // +0xF7; derived bytes follow at +0xF8.
-    int font_f8;                 // +0xF8 text font
+    void* font_f8;                 // +0xF8 text font
     int field_fc;                 // +0xFC
     int field_100;                // +0x100
     class T51E7F0Entry* health_shp_104; // +0x104 "health.shp"

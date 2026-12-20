@@ -1111,7 +1111,7 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
             if (player_814) {
                 int pc = player_814->civ_155;
                 if (pc == civ) {
-                    f810 = (int)((C_vt62C9CC*)W())->Copy29C_5CF620(pc);
+                    f810 = (C_cluster_5942E0*)(int)((C_vt62C9CC*)W())->Copy29C_5CF620(pc);
                     if (f810) {
                         if (tech_80c) {
                             t = tech_80c;
@@ -1120,12 +1120,12 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
                             tech_80c = 0;
                         }
                         civ_818 = player_814->civ_155;
-                        tech_80c = (C_cluster_5942E0*)f810;
-                        ((C_cluster_5942E0*)f810)->Apply_5940C0(player_814);
+                        tech_80c = f810;
+                        f810->Apply_5940C0(player_814);
                         f810 = 0;
                     }
                 } else {
-                    f810 = (int)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
+                    f810 = (C_cluster_5942E0*)(int)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
                     if (f810) {
                         if (tech_80c) {
                             t = tech_80c;
@@ -1134,13 +1134,13 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
                             tech_80c = 0;
                         }
                         civ_818 = civ;
-                        tech_80c = (C_cluster_5942E0*)f810;
-                        ((C_cluster_5942E0*)f810)->SetAll_5946C0(5, 3);
+                        tech_80c = f810;
+                        f810->SetAll_5946C0(5, 3);
                         f810 = 0;
                     }
                 }
             } else {
-                f810 = (int)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
+                f810 = (C_cluster_5942E0*)(int)((C_vt62C9CC*)W())->Copy29C_5CF620(civ);
                 if (f810) {
                     if (tech_80c) {
                         t = tech_80c;
@@ -1149,8 +1149,8 @@ int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int 
                         tech_80c = 0;
                     }
                     civ_818 = civ;
-                    tech_80c = (C_cluster_5942E0*)f810;
-                    ((C_cluster_5942E0*)f810)->SetAll_5946C0(5, 3);
+                    tech_80c = f810;
+                    f810->SetAll_5946C0(5, 3);
                     f810 = 0;
                 }
             }

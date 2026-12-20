@@ -7,6 +7,7 @@
 // Sound record built by 0x5210D0 (0x2E4 bytes, zero-filled): id, flags, name,
 // path, then the DirectSound buffer description/handle and the mp3 decoder
 // state used by 0x522920.
+struct TDSoundBuf;
 struct T5210D0Rec {
     int id_0;                     // +0x000 id from 0x520F60
     int field_4;                  // +0x004 caller flags (a2)
@@ -31,7 +32,7 @@ struct T5210D0Rec {
     unsigned long bufBytes_24c;   // +0x24C DSBUFFERDESC.dwBufferBytes
     int reserved_250;             // +0x250 DSBUFFERDESC.dwReserved
     void* wfx_254;                // +0x254 DSBUFFERDESC.lpwfxFormat (= &tag_25c)
-    void* dsbuf_258;              // +0x258 IDirectSoundBuffer*
+    TDSoundBuf* dsbuf_258;              // +0x258 IDirectSoundBuffer*
     unsigned short tag_25c;       // +0x25C WAVEFORMATEX.wFormatTag
     unsigned short channels_25e;  // +0x25E nChannels
     unsigned long rate_260;       // +0x260 nSamplesPerSec

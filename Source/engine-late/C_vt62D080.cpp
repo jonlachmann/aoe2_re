@@ -142,7 +142,7 @@ public:
     float x_168;                  // +0x168 view centre
     float y_16c;                  // +0x16C
     char pad_170[0x1a4 - 0x170];
-    int sel_1a4;                  // +0x1A4 selection
+    E5E2Obj* sel_1a4;                  // +0x1A4 selection
     E5E2Obj* sels_1a8[(0x24c - 0x1a8) / 4];   // +0x1A8 (0x5E1470)
     int nsel_24c;                 // +0x24C
     void Scroll_4ACA30(float x, float y, int a3);
@@ -827,7 +827,7 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
     int screen = g_6645c4->field_1DC;
     switch (screen) {
     case 18:
-        if (Pick_5E1A50(0x29, 0, a, b, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34) {
+        if (Pick_5E1A50(0x29, 0, a, b, &pick, player_10c->sel_1a4, 1) == 0x34) {
             player_10c->Unsel_4AD800();
             player_10c->Add_4AD680(pick.obj, 1);
             Redraw_20(1);
@@ -900,7 +900,7 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
         return 1;
     }
     case 15:
-        if (Pick_5E1A50(0x29, 0, a, b, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34
+        if (Pick_5E1A50(0x29, 0, a, b, &pick, player_10c->sel_1a4, 1) == 0x34
             && pick.obj->kind_8->id_16 != 0x22) {
             unsigned char lv = Level_5DF7F0(pick.obj);
             f8cc = (E5E2Obj*)g_6645c4->CurrentPlayer_41F840();
@@ -1045,7 +1045,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 } else
                     player_10c->Toggle_4AD860(pick.obj);
             } else {
-                E5E2Obj* sel = (E5E2Obj*)player_10c->sel_1a4;
+                E5E2Obj* sel = player_10c->sel_1a4;
                 if (sel && (sel->owner_c != player_10c ||
                             player_10c->Level_4ADD10() != pick.obj->kind_8->b95))
                     player_10c->Unsel_4AD800();
@@ -1098,7 +1098,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
         }
         return 1;
     case 14: {
-        if (Pick_5E1A50(0x29, 0, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) != 0x34)
+        if (Pick_5E1A50(0x29, 0, x, y, &pick, player_10c->sel_1a4, 1) != 0x34)
             return 1;
         unsigned char lvl;
         if (pick.obj->attr_18)
@@ -1134,7 +1134,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
         return 1;
     }
     case 23: {
-        if (Pick_5E1A50(0x29, 0, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) != 0x34)
+        if (Pick_5E1A50(0x29, 0, x, y, &pick, player_10c->sel_1a4, 1) != 0x34)
             return 1;
         unsigned char lvl;
         if (pick.obj->attr_18)
@@ -1157,7 +1157,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
         }
         return 1;
     case 16:
-        if (Pick_5E1A50(0x29, 1, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) != 0x34)
+        if (Pick_5E1A50(0x29, 1, x, y, &pick, player_10c->sel_1a4, 1) != 0x34)
             return 1;
         if (owner_40) {
             owner_40->Notify_c4(this, 0x10, pick.obj, 0);
@@ -1169,7 +1169,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
     case 20:
         if (Pick_5E1A50(0x29, 0, x, y, &pick, 0, 1) != 0x34)
             return 1;
-        if ((E5E2Obj*)player_10c->sel_1a4 != pick.obj) {
+        if (player_10c->sel_1a4 != pick.obj) {
             player_10c->Unsel_4AD800();
             player_10c->Add_4AD680(pick.obj, 1);
         }
@@ -1182,7 +1182,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
         char r;
         if (g_6645c4->progInfo_24->mode_8e0 == 2) {
             if (x == last_x_8bc && y == last_y_8c0)
-                r = Pick_5E1A50(0x29, 2, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 0);
+                r = Pick_5E1A50(0x29, 2, x, y, &pick, player_10c->sel_1a4, 0);
             else
                 r = Pick_5E1A50(0x29, 2, x, y, &pick, 0, 0);
             last_x_8bc = -1;
@@ -1216,11 +1216,11 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             return 1;
         }
         if (x == last_x_8bc && y == last_y_8c0)
-            r = Pick_5E1A50(0x2a, 1, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 1);
+            r = Pick_5E1A50(0x2a, 1, x, y, &pick, player_10c->sel_1a4, 1);
         else
             r = Pick_5E1A50(0x2a, 1, x, y, &pick, 0, 1);
         if (r == 0x34 && x == last_x_8bc && y == last_y_8c0 &&
-            pick.obj != (E5E2Obj*)player_10c->sel_1a4) {
+            pick.obj != player_10c->sel_1a4) {
             player_10c->Unsel_4AD800();
             Redraw_20(1);
         }
@@ -1324,7 +1324,7 @@ int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
     }
     Hook_4A1CD0();
     if (screen == 0x14) {
-        if (Pick_5E1A50(0x29, 2, x, y, &pick, (E5E2Obj*)player_10c->sel_1a4, 1) == 0x34)
+        if (Pick_5E1A50(0x29, 2, x, y, &pick, player_10c->sel_1a4, 1) == 0x34)
             ((E5E0Obj*)pick.obj)->Act_80(-1);
         return 1;
     }
