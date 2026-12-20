@@ -1006,3 +1006,101 @@ C_scr_sed 0x51A2E0 not touched (gate: no WIP worse).
   that the tribe world has an authoritative header (the rename). Retype to float with the gate.
 - Not attempted: the 22 unit slot disagreements, the C_vt61E328 split, the master/task leftover views, U403FC0,
   TlUnit62B214.
+
+## Cleanup batch 7: typed player arrays, global uncast (2026-12-20, branch types-clean7)
+
+Goal: pointer casts down. Two gated Source groups (rename.py check: full match.py [6723/6723], no WIP worse,
+check_calls 0 MATCH mismatches, native compile of the changed TUs and includers (179), build_matched 389/389),
+iterated with TU-level match.py; folds and uncasts ran `--no-gate`, one gate per group (4 gate runs in all, ~30 s
+each for match + native; the failures are below). Fold candidates were ordered by a dry-run planner
+(scratch script: `rename.py --dry fold` per view, pointer casts added minus removed in the diff, minus the
+casts that become no-ops once `players_4c` is typed); only views with net <= 0 were folded.
+
+### The player arrays: C_vt62D238::players_4c is `C_vt622368**`
+
+- S4ACC60 (the player view with the 0x4ACB80..0x4AD440 bodies, ui/S4ACC60.cpp) is gone: SetOne_4ACB80,
+  SetTwo_4ACBA0, M_4ACBC0, Check_4ACC60, M_4ACC80, Stance_4AD440 and S4AGetBulk::Get_4AD430 /
+  S4ASetBulk::SetByte_4AD420 (now `Valid_4AD430` / the existing `ResetStance_4AD420`) are C_vt622368 methods
+  (3 by move-method, the rest by hand: the view's slot `V1` is +0x04 SetState_4AACE0, which move-method does
+  not map). The bodies stay in ui/S4ACC60.cpp. Views calling 0x4AD440 / 0x4ACB80 could fold after that.
+- T5E5CF0Player (the world TU's polymorphic player view, 175 uses) folded after these decisions from the binary:
+  the virtual dtor is slot 0 `D_4AA5E0(1)` (same `push 1; call [eax]`); slot +0x5C's x/y/z and the record-file
+  x/y of SetPos_4ACA30 / the comm view's M_424A60 / M_424AF0 are float (the loaders read the raw 4 bytes into
+  locals that only forward them: the locals are float now, same push); slot +0x2C M_4AAFC0 takes the three AI
+  file names as `char*` (the tribe InitAI_5A13A0 ignores its first one; the base body ignores all); +0xA0 is
+  `unsigned char` (0x5EA1F0 compares it with an int id); +0x94 is `C_global_772278* obj_94`; the +0xAC
+  subobject stays `char member_ac[0x28]` (two 0x14-byte S4AF060Vec: typing it would put C_cluster_4ACA10.hpp
+  into every player includer; 2 casts instead). `players_4c` became `C_vt622368**` with the fold.
+- 37 player-array views folded onto C_vt622368 (`--down C_vt62B5A0`), T5AF080Player onto C_vt62B5A0: TB5Player,
+  T54D820Player, T5CC840Player, T5B7D90Player, T47C270Player, RmsPlayer6239A8, T627094Player, T580BF0Player,
+  TrkPlayer45DB, Fg5CCPlayer, the generated C_cluster_4AD450 / 4ACB80 / 4AC180 player headers and 24 small
+  ones. Byte flags only tested for ==/!= were aligned to the canonical signedness first (ScorePlayer5C30C0 /
+  T5B7D90Player +0xA2 char, P45C4E0 / Fg5CCPlayer +0x154 unsigned char).
+- Hand fixes after the fold: T5AED70Player's anonymous +0x158 record became `field_158->type_04` (the colour
+  record), T5AEE00Player's +0x1674 is the tribe's S538660 (one cast to the S5398D0 view for Find_5398D0).
+- C_vt62C9CC +0x210 is `float` (x87 in 0x5CC990 / 0x5C8B90); the `*(float*)&field_210` uses are plain now.
+- SymPad_556D50 46 -> 5 enumerators (a 62..12 window; scan of the enum size with TU match).
+
+### World views, uncast everywhere
+
+- 19 more world views folded onto C_vt62D238 (`--down C_vt62C9CC`, net <= 0 by the planner): M6213PlayerInfo,
+  PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750,
+  TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630. The gate caught
+  MATCH 0x43A750 (TWorld43A750's slot +0xF0 returned `unsigned char`): the world's `Save_0f0` returns
+  `unsigned char` now (the other callers wrote `(unsigned char)` on its result).
+- `uncast` over all 2436 class names that appear as pointer-cast targets: 277 no-op casts in the first run.
+- 0x51A2E0 pad 27 -> 24 enumerators (20, 24, 25 or 32 give 91 instructions; 22, 23, 26, 27, 30, 36, 40 give 95).
+
+### Tooling (Scripts/types/rename.py uncast)
+
+- `((C**)x)` pointer-array casts are dropped too (they were skipped: 124 left after the first player uncast).
+- A bare `(C*)x` (initializers, assignments, returns, arguments) is dropped too, not only `((C*)x)`: x is a
+  postfix expression, so removing the cast cannot change the parse.
+- Veto: an edit is dropped when another parse of the TU keeps that cast (natively a `GPTR(T)` field is
+  `GuestPtr32<T>`, and `(T*)p->gptr` is an operator conversion, while the guest parse sees a no-op). Without it
+  the first global run broke 10 native TUs (`((int)(C_cluster_525610*)m->standing_graphic_18)` and the like);
+  guest-only regions (`#ifndef MATCHED_NATIVE`) are still uncast.
+
+### Numbers (before = main 01276b00, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 5228 / 2601 | 5168 / 2555 |
+| player views (mapped to the player classes or named *Player/*Plr/*Owner) | 244 | 217 |
+| of these mapped to C_vt622368 / C_vt62B5A0 (collect maps more now that players_4c is typed) | 33 | 50 |
+| world views (mapped to the world classes or named *World) | 70 | 53 |
+| casts on a `players_4c` (`(X*)w->players_4c[i]`, `((X**)w->players_4c)`) | 403 | 224 (44 to the player classes: through world views whose `players_4c` is `void*`, or downcasts to C_vt62B5A0) |
+| unit-hierarchy views left (polymorphic) | 158 (90) | 158 (90) |
+| player / unit slot disagreements | 1 / 22 | 1 / 22 |
+| byte-offset casts (collect.py) | 1577 | 1575 |
+| pointer casts (token scan) | 18873 | 18460 (-413) |
+| `*(int*)&` | 114 | 112 |
+| header disagreements high / medium / low / info | 7 / 163 / 758 / 1536 | 6 / 163 / 758 / 1530 |
+| native function stubs (build_matched) | 2629 | 2608 |
+
+Pointer casts per step: player arrays + T5E5CF0Player fold -37, `uncast C_vt622368 C_vt62B5A0` with `**` -124,
+the world folds -24, the global uncast -228 (net of the vetoed ones).
+
+### Left, and what needs a decision
+
+- The sprite API (step 3 of the brief): not done. The 12 getters are not a return-type script: most read the
+  graphic through master-record views by byte offset (`((Cc53F020*)((Bb53F020*)actor_08)->field_08)->field_c8`,
+  `*(int*)((char*)p + 0x11c)`, `M_409A10()`), so they need the master record's +0x18 / +0xC8 / +0x11C graphic
+  fields used through C_vt620C7C first; the move-action ctor views take the same int. Retyping them is
+  cast-neutral until SetGraphic_52A380 takes `C_cluster_525610*` (its body drops 2 casts).
+- The world's other fields: `sim_68` is the command object (C_vt61E8A0 RGE / C_vt62AAE0 TRIBE, both 0x25C4; the
+  tribe class does not derive from the base in the source): T5E5CF0Sim folds onto C_vt61E8A0 (+8 casts), but
+  TB5World68 / S622368WorldSub / G7840Cmd disagree on 20+ method signatures (int vs float, view pointer types)
+  and the tribe methods (0x58Dxxx) need C_vt62AAE0 : C_vt61E8A0 first. `map_34` (T5E5CF0Map, 171 view casts):
+  the map has no class_map name (C_cluster_47C210, cluster 0.6), so `fold` refuses it ("no authoritative
+  header"); give it one (`class` rename to the RGE_Map vtable class) and fold T627094Map / TB5Map / ...
+  `GetObject_5EA420` (190 casts) returns `C_vt61CE24*`: the casts are the unit views (unit-view work).
+- Player views not folded (net > 0 or refused): ScorePlayer5C30C0 (+21: its masters/lists are other views),
+  T5E7330Player, T5C9E10Player, T5C9790Player, T6205D0Player, Fg5CFPlayer (+4..+9), TCmdPlayer (inline body,
+  AddSel_4AD5A0 vs SelectGroup signature), DmPlayer / DiamMapPlayer (+0x1A4/+0x1A8 typed pointers vs the
+  canonical `int` selection the native side stores guest addresses in), S4C4Player / S4C52D0Player /
+  S59A0PlayerVT (slot +0xA4 return char/int vs `C_vt627094*`), TSedPlayer, TTechPlayer, T5CA7E0Player,
+  T5CD1C0Player, T5B5D00Player (uses through macros / downcast plus pointee cast).
+- World views left (53): batch 6's list (ctor views, map views named World with fields past +0x8000, views of
+  other objects at +0x8C, slot clashes past the base vtable) plus W403740 / W4D3C60W / W567EB0 (+1..+2).
+- Not attempted: the 22 unit slot disagreements, the C_vt61E328 split, the master/task leftover views.

@@ -9,7 +9,7 @@ Hierarchy (binary vtable, slot count, role):
 | C_vt622368 | 83 | RGE_Player (base player) | C_vt622368 |
 | C_vt62B5A0 | 101 | TRIBE_Player | C_vt62B5A0 |
 
-101 slots; canonical name from: base implementation 72, shared stub / other class 28, static body 1. Header status: declared 101. 11 views with a vftable are mapped to the hierarchy.
+101 slots; canonical name from: base implementation 72, shared stub / other class 28, static body 1. Header status: declared 101. 14 views with a vftable are mapped to the hierarchy.
 
 Rule: a slot whose entry in the introducing class's vtable is that class's own MATCH/WIP body is declared under the body's `_ADDR` name (the body is the virtual); shared stubs (one address in several slots or classes), other classes' bodies and the static `__stdcall` 0x4ADF90 are `Slot_<OFF>`. TRIBE_Player overrides keep their own `_ADDR` names (non-virtual bodies). `declared` = the canonical header declares the slot under that name.
 
@@ -38,10 +38,10 @@ Rule: a slot whose entry in the introducing class's vtable is that class's own M
 | 20 | 0x050 | 622368 | Slot_050 | shared stub / other class | C_vt622368: Slot_050 | 622368 5E2CC0 M_5E2CC0 (stub); 62B5A0 5A5C20 M_5A5C20 |  |
 | 21 | 0x054 | 622368 | Slot_054 | shared stub / other class | C_vt622368: Slot_054 | 622368 407C60 M_407C60 (stub); 62B5A0 5A0270 TotalCost_5A0270 |  |
 | 22 | 0x058 | 622368 | M_4AA5D0 | base implementation | C_vt622368: M_4AA5D0 | 622368 4AA5D0 M_4AA5D0; 62B5A0 5A2310 AddSN_5A2310 |  |
-| 23 | 0x05C | 622368 | M_4AB250 | base implementation | C_vt622368: M_4AB250 | 622368 4AB250 M_4AB250; 62B5A0 59CD30 Create_59CD30 |  |
-| 24 | 0x060 | 622368 | Slot_060 | shared stub / other class | C_vt622368: Slot_060 | 622368 408650 M_408650; 62B5A0 59D800 Save_59D800 |  |
+| 23 | 0x05C | 622368 | M_4AB250 | base implementation | C_vt622368: M_4AB250 | 622368 4AB250 M_4AB250; 62B5A0 59CD30 Create_59CD30 | Load_05c (1) |
+| 24 | 0x060 | 622368 | Slot_060 | shared stub / other class | C_vt622368: Slot_060 | 622368 408650 M_408650; 62B5A0 59D800 Save_59D800 | SaveA_060 (1) |
 | 25 | 0x064 | 622368 | Load_4AB2C0 | base implementation | C_vt622368: Load_4AB2C0 | 622368 4AB2C0 Load_4AB2C0; 62B5A0 59D890 Load_59D890 |  |
-| 26 | 0x068 | 622368 | LoadState_4AB560 | base implementation | C_vt622368: LoadState_4AB560 | 622368 4AB560 LoadState_4AB560 |  |
+| 26 | 0x068 | 622368 | LoadState_4AB560 | base implementation | C_vt622368: LoadState_4AB560 | 622368 4AB560 LoadState_4AB560 | SaveB_068 (1) |
 | 27 | 0x06C | 622368 | LoadGated_4AB660 | base implementation | C_vt622368: LoadGated_4AB660 | 622368 4AB660 LoadGated_4AB660; 62B5A0 59DAC0 M_59DAC0 |  |
 | 28 | 0x070 | 622368 | LoadObjs_4AB9A0 | base implementation | C_vt622368: LoadObjs_4AB9A0 | 622368 4AB9A0 LoadObjs_4AB9A0; 62B5A0 59DB40 LoadObjs_59DB40 |  |
 | 29 | 0x074 | 622368 | SetAttr_4AC250 | base implementation | C_vt622368: SetAttr_4AC250 | 622368 4AC250 SetAttr_4AC250; 62B5A0 5A2410 SetAttr_5A2410 | SetAttr_74 (1) |
