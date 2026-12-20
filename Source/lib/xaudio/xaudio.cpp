@@ -205,10 +205,10 @@ struct XaPriv {                   // 0x4EE0 bytes
 };
 struct XaDecoder {                // 0x3C bytes
     const char* name_0;           // +0x00 "XAUDIO"
-    void* f4;                     // +0x04
+    struct XaInState* f4;         // +0x04 input state (every use cast it there)
     XaIn8* f8;                    // +0x08
     int* modules_c;               // +0x0C module count
-    void* f10;                    // +0x10
+    struct XaPos* f10;            // +0x10 position state
     XaOut14* f14;                 // +0x14
     void* user_18;                // +0x18
     int f1c;                      // +0x1C
@@ -269,7 +269,7 @@ int __stdcall XaOpen_5EDA60(void** out_)
     *out = (XaDecoder*)sub_5F8F80(0x3c);
     if (*out == 0)
         return -100;
-    (*out)->f4 = calloc_5F8FF0(0x20, 1);
+    (*out)->f4 = (XaInState*)calloc_5F8FF0(0x20, 1);
     if ((*out)->f4 == 0)
         return -100;
     (*out)->f8 = (XaIn8*)calloc_5F8FF0(0x14, 1);
@@ -278,7 +278,7 @@ int __stdcall XaOpen_5EDA60(void** out_)
     (*out)->modules_c = (int*)calloc_5F8FF0(8, 1);
     if ((*out)->modules_c == 0)
         return -100;
-    (*out)->f10 = calloc_5F8FF0(0x30, 1);
+    (*out)->f10 = (XaPos*)calloc_5F8FF0(0x30, 1);
     if ((*out)->f10 == 0)
         return -100;
     (*out)->f14 = (XaOut14*)calloc_5F8FF0(0x1c, 1);
@@ -510,22 +510,22 @@ int __stdcall XaInputOpen_5EE200(XaDecoder* d, const char* name, int id)
     XaModule* m = sub_5EDEC0(d, id, name);
     if (m == 0)
         return id != -1 ? -507 : -508;
-    if (((XaInState*)d->f4)->h_14 != 0 && ((XaInState*)d->f4)->m_18 == &m->info
-        && ((XaInState*)d->f4)->name_1c != 0
-        && strcmp(((XaInState*)d->f4)->name_1c, name) == 0)
+    if (d->f4->h_14 != 0 && d->f4->m_18 == &m->info
+        && d->f4->name_1c != 0
+        && strcmp(d->f4->name_1c, name) == 0)
         return 0;
     sub_5EE2F0(d);
-    ((XaInState*)d->f4)->f0 = 0;
-    ((XaInState*)d->f4)->name_1c = sub_6087A9(name);
-    if (((XaInState*)d->f4)->name_1c == 0)
+    d->f4->f0 = 0;
+    d->f4->name_1c = sub_6087A9(name);
+    if (d->f4->name_1c == 0)
         return -100;
-    ((XaInState*)d->f4)->m_18 = &m->info;
-    int r = ((XaInNewFn)((XaInState*)d->f4)->m_18->new_8)(&((XaInState*)d->f4)->h_14, name, m, d);
+    d->f4->m_18 = &m->info;
+    int r = ((XaInNewFn)d->f4->m_18->new_8)(&d->f4->h_14, name, m, d);
     if (r != 0) {
-        ((XaInState*)d->f4)->h_14 = 0;
+        d->f4->h_14 = 0;
         return r;
     }
-    ((XaInState*)d->f4)->f4 = 0;
+    d->f4->f4 = 0;
     return 0;
 }
 
@@ -533,17 +533,17 @@ int __stdcall XaInputOpen_5EE200(XaDecoder* d, const char* name, int id)
 MATCH_FUNC(0x5EE2F0)
 int __stdcall XaInputFree_5EE2F0(XaDecoder* d)
 {
-    if (((XaInState*)d->f4)->name_1c != 0) {
-        sub_5F90B0(((XaInState*)d->f4)->name_1c);
-        ((XaInState*)d->f4)->name_1c = 0;
+    if (d->f4->name_1c != 0) {
+        sub_5F90B0(d->f4->name_1c);
+        d->f4->name_1c = 0;
     }
-    XaInState* in = (XaInState*)d->f4;
+    XaInState* in = d->f4;
     if (in->h_14 != 0) {
         if (in->m_18 != 0) {
             if (in->f0 == 1)
                 sub_5EE620(d);
-            ((XaInDelFn)((XaInState*)d->f4)->m_18->new_c)(((XaInState*)d->f4)->h_14);
-            ((XaInState*)d->f4)->h_14 = 0;
+            ((XaInDelFn)d->f4->m_18->new_c)(d->f4->h_14);
+            d->f4->h_14 = 0;
             return 0;
         }
         if (d->error_20)
@@ -562,21 +562,21 @@ int __stdcall XaInputStart_5EE380(XaDecoder* d)
     int r = ((XaInFn1)d->priv_38->input_4e08->fn_14[0])(d->priv_38->input_4e08);
     if (r != 0)
         return r;
-    ((XaInState*)d->f4)->pos_8 = 0;
-    if (((XaInState*)d->f4)->fc == 0)
-        ((XaInState*)d->f4)->fc = ((XaInFn1)d->priv_38->input_4e08->fn_14[5])(d->priv_38->input_4e08);
-    ((XaPos*)d->f10)->f8 = 0;
-    ((XaPos*)d->f10)->fc = 0;
-    ((XaPos*)d->f10)->f10 = 0;
-    ((XaPos*)d->f10)->f14 = 0;
-    ((XaPos*)d->f10)->f18 = 0;
-    ((XaPos*)d->f10)->f1c = 0;
+    d->f4->pos_8 = 0;
+    if (d->f4->fc == 0)
+        d->f4->fc = ((XaInFn1)d->priv_38->input_4e08->fn_14[5])(d->priv_38->input_4e08);
+    d->f10->f8 = 0;
+    d->f10->fc = 0;
+    d->f10->f10 = 0;
+    d->f10->f14 = 0;
+    d->f10->f18 = 0;
+    d->f10->f1c = 0;
     sub_5F31D0(d->priv_38->blk_8);
-    ((XaInState*)d->f4)->f0 = 1;
+    d->f4->f0 = 1;
     sub_5EE520(d);
     sub_5EE460(d->f10);
     d->priv_38->f_4e00 = 0;
-    ((XaInState*)d->f4)->f4 = ((XaInFn1)d->priv_38->input_4e08->fn_14[4])(d->priv_38->input_4e08);
+    d->f4->f4 = ((XaInFn1)d->priv_38->input_4e08->fn_14[4])(d->priv_38->input_4e08);
     sub_5EE480(d);
     return 0;
 }
@@ -604,12 +604,12 @@ void __cdecl XaInputProbe_5EE480(XaDecoder* d)
         sub_5F90B0(d->priv_38->buf_4e04);
         d->priv_38->buf_4e04 = 0;
     }
-    if (((XaInState*)d->f4)->f4 & 1) {
+    if (d->f4->f4 & 1) {
         if (sub_5EE6A0(d, buf, 0xc4) == 0) {
-            if (sub_5F38D0(((XaInState*)d->f4)->fc, buf, &((XaPos*)d->f10)->f8,
-                           &((XaInState*)d->f4)->f10, &d->priv_38->buf_4e04,
+            if (sub_5F38D0(d->f4->fc, buf, &d->f10->f8,
+                           &d->f4->f10, &d->priv_38->buf_4e04,
                            &d->priv_38->f_4e00))
-                ((XaPos*)d->f10)->f8 = 1;
+                d->f10->f8 = 1;
         }
         sub_5EE700(d, 0);
     }
@@ -639,7 +639,7 @@ static char s_ic_msg3[] = "input not closed";
 MATCH_FUNC(0x5EE570)
 int __cdecl XaInputCheck_5EE570(XaDecoder* d, int want)
 {
-    XaInState* in = (XaInState*)d->f4;
+    XaInState* in = d->f4;
     if (in->m_18 == 0) {
         if (d->error_20)
             d->error_20(d->user_18, 0, 0, s_ic_err0, s_ic_msg0);
@@ -669,10 +669,10 @@ int __stdcall XaInputClose_5EE620(XaDecoder* d)
     if (sub_5EE570(d, 1))
         return -102;
     sub_5F31D0(d->priv_38->blk_8);
-    ((XaInState*)d->f4)->f4 = 0;
-    ((XaInState*)d->f4)->fc = 0;
-    ((XaInState*)d->f4)->f10 = 0;
-    ((XaInState*)d->f4)->f0 = 0;
+    d->f4->f4 = 0;
+    d->f4->fc = 0;
+    d->f4->f10 = 0;
+    d->f4->f0 = 0;
     if (d->priv_38->buf_4e04 != 0) {
         sub_5F90B0(d->priv_38->buf_4e04);
         d->priv_38->buf_4e04 = 0;
@@ -689,7 +689,7 @@ int __stdcall XaInputRead_5EE6A0(XaDecoder* d, int a, int b)
         return -102;
     int n = ((XaInFn3)d->priv_38->input_4e08->fn_14[2])(d->priv_38->input_4e08, a, b);
     if (n > 0) {
-        ((XaInState*)d->f4)->pos_8 += n;
+        d->f4->pos_8 += n;
         return 0;
     }
     if (n == 0)
@@ -703,13 +703,13 @@ int __stdcall XaInputSeek_5EE700(XaDecoder* d, unsigned pos)
 {
     if (sub_5EE570(d, 1))
         return -102;
-    XaInState* in = (XaInState*)d->f4;
+    XaInState* in = d->f4;
     if ((in->f4 & 1) && in->fc != 0) {
         if (pos > in->fc)
             pos = in->fc;
         in->pos_8 = pos;
-        ((XaPos*)d->f10)->f4 = (float)pos / ((XaInState*)d->f4)->fc;
-        sub_5EE7E0(((XaInState*)d->f4)->f10 * ((XaPos*)d->f10)->f4, ((XaPos*)d->f10)->time_20);
+        d->f10->f4 = (float)pos / d->f4->fc;
+        sub_5EE7E0(d->f4->f10 * d->f10->f4, d->f10->time_20);
         sub_5F31D0(d->priv_38->blk_8);
         sub_5EE520(d);
         return ((XaInFn2)d->priv_38->input_4e08->fn_14[3])(d->priv_38->input_4e08, pos);
@@ -753,7 +753,7 @@ int __stdcall XaInputSeekFrac_5EE880(XaDecoder* d, float f)
         float a = toc[i];
         f = (a + (b - a) * (x - i)) * (1.0f / 256.0f);
     }
-    return sub_5EE700(d, (unsigned)(((XaInState*)d->f4)->fc * f));
+    return sub_5EE700(d, (unsigned)(d->f4->fc * f));
 }
 
 extern int __stdcall sub_5EE880(XaDecoder* d, float vol);
@@ -763,7 +763,7 @@ int __stdcall XaSetVolume_5EE950(XaDecoder* d, float vol)
 {
     if (vol < 0.0f)
         vol = 0;
-    unsigned n = ((XaInState*)d->f4)->f10;
+    unsigned n = d->f4->f10;
     if (n > 0)
         vol = vol / n;
     else
@@ -976,14 +976,14 @@ int __stdcall XaOutputClose_5EF2A0(XaDecoder* d)
     if (sub_5EF1F0(d, 1))
         return -102;
     ((XaOutState*)d->f8)->f4 = 0;
-    ((XaOutState*)d->f8)->state_0 = 0;
+    d->f8->f0 = 0;
     return ((XaOutFn1)d->priv_38->output_4e44->fn_14[1])(d->priv_38->output_4e44);
 }
 
 MATCH_FUNC(0x5EF2F0)
 int __stdcall XaOutputWrite_5EF2F0(XaDecoder* d, int a, int b, int c, int e, int f)
 {
-    if (((XaOutState*)d->f8)->state_0 != 1)
+    if (d->f8->f0 != 1)
         return -102;
     return ((XaOutFn6)d->priv_38->output_4e44->fn_14[2])(d->priv_38->output_4e44, a, b, c, e, f);
 }
@@ -1009,7 +1009,7 @@ int __stdcall XaDecodeFrame_5EF7A0(XaDecoder* d, int keep)
 {
     if (d == 0)
         return -101;
-    if (((XaInState*)d->f4)->f0 != 1) {
+    if (d->f4->f0 != 1) {
         if (d->error_20)
             d->error_20(d->user_18, 0, 0, "internal error", "input not open");
         return -102;
@@ -1048,39 +1048,39 @@ MATCH_FUNC(0x5EF8E0)
 void __cdecl XaFrameDone_5EF8E0(XaDecoder* d)
 {
     XaPos* pos;
-    ((XaPos*)d->f10)->f0++;
+    d->f10->f0++;
     if (d->priv_38->f_4e00 == 0) {
         XaFrameInfo fi;
         sub_5F3E20((char*)d->priv_38 + 0x64, &fi);
-        ((XaPos*)d->f10)->f8 = 0;
-        pos = (XaPos*)d->f10;
+        d->f10->f8 = 0;
+        pos = d->f10;
         if (fi.f4 != pos->fc || fi.f8 != pos->f10 || fi.rate_10 != pos->f18
             || fi.mode_14 != pos->f1c) {
             *(XaFrameInfo*)&pos->f8 = fi;
-            ((XaPos*)d->f10)->f8 = 1;
+            d->f10->f8 = 1;
         }
-        pos = (XaPos*)d->f10;
+        pos = d->f10;
         int old = pos->f14;
         if (old != fi.bitrate_c) {
             if (old == 0)
                 pos->f14 = fi.bitrate_c;
             else
                 pos->f14 = (old * 31 + fi.bitrate_c) / 32;
-            if (((XaPos*)d->f10)->f14 != old)
-                ((XaPos*)d->f10)->f8 = 1;
+            if (d->f10->f14 != old)
+                d->f10->f8 = 1;
         }
-        if (((XaPos*)d->f10)->f14 != 0)
-            ((XaInState*)d->f4)->f10 = ((XaInState*)d->f4)->fc / (((XaPos*)d->f10)->f14 * 1000 / 8);
+        if (d->f10->f14 != 0)
+            d->f4->f10 = d->f4->fc / (d->f10->f14 * 1000 / 8);
     } else
-        ((XaPos*)d->f10)->f8 = 0;
-    unsigned size = ((XaInState*)d->f4)->fc;
-    if (size == 0 && ((XaPos*)d->f10)->f14 != 0)
-        sub_5EE7E0((float)(((XaInState*)d->f4)->pos_8 * 8 / (((XaPos*)d->f10)->f14 * 1000)),
-                   ((XaPos*)d->f10)->time_20);
+        d->f10->f8 = 0;
+    unsigned size = d->f4->fc;
+    if (size == 0 && d->f10->f14 != 0)
+        sub_5EE7E0((float)(d->f4->pos_8 * 8 / (d->f10->f14 * 1000)),
+                   d->f10->time_20);
     else {
-        ((XaPos*)d->f10)->f4 = (float)((XaInState*)d->f4)->pos_8 / size;
-        sub_5EE7E0(((XaInState*)d->f4)->f10 * ((XaPos*)d->f10)->f4,
-                   ((XaPos*)d->f10)->time_20);
+        d->f10->f4 = (float)d->f4->pos_8 / size;
+        sub_5EE7E0(d->f4->f10 * d->f10->f4,
+                   d->f10->time_20);
     }
     if (((XaOutState*)d->f8)->h_8 != 0 && (((XaOutState*)d->f8)->f4 & 0x400000)) {
         int v;
@@ -1312,7 +1312,7 @@ typedef void (__cdecl* XaStageDtor)(XaDecoder* owner);
 MATCH_FUNC(0x5F0190)
 int __stdcall XaClose_5F0190(XaDecoder* d)
 {
-    if (((XaInState*)d->f4)->h_14)
+    if (d->f4->h_14)
         sub_5EE2F0(d);
     XaInput* in = d->priv_38->input_4e08;
     while (in && in->f0) {
@@ -3925,6 +3925,7 @@ extern void __cdecl sub_5F1ED0(XaSynth* s);
 // the pointer bases/register roles; still pointer + down counter vs orig byte IV
 // and n=32 scheduling/reload in the shift branch differ).
 // logic-check 2026-12-16: imms 0x10/0x40 vs 0x44/0x74, field +0x74 = codegen: the original indexes [s + k + 0x34] with k = 0x40..0x6c / 0x10..0x3c (cmp k, end), ours walks a pointer from s+0x74 / s+0x44 with a 12-count; same 12 slots per loop
+enum { kSymPad5F8DC0_0, kSymPad5F8DC0_1, kSymPad5F8DC0_2, kSymPad5F8DC0_3, kSymPad5F8DC0_4, kSymPad5F8DC0_5, kSymPad5F8DC0_6, kSymPad5F8DC0_7 };   // C1 symbol-number pad for 0x5F8DC0 (type-cleanup batch 9: 6..11 enumerators give 39 instructions; docs/type_consolidation.md)
 WIP_FUNC(0x5F8DC0)
 void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
 {

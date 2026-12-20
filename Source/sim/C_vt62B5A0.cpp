@@ -119,7 +119,7 @@ short TB5Tech::M_5903AB(short idx)
 {
     if (idx < 0 || idx >= count_04)
         return -1;
-    return ((short*)((char*)table_00 + (idx << 4)))[2];
+    return ((short*)(table_00 + (idx << 4)))[2];
 }
 #pragma optimize("g", on)
 
@@ -131,8 +131,8 @@ char TB5Tech::ClearStatus_5903E6(short idx)
 {
     if (idx < 0 || idx >= count_04)
         return 0;
-    if (((short*)((char*)table_00 + (idx << 4)))[2] >= 1) {
-        ((short*)((char*)table_00 + (idx << 4)))[2] = 0;
+    if (((short*)(table_00 + (idx << 4)))[2] >= 1) {
+        ((short*)(table_00 + (idx << 4)))[2] = 0;
         Sweep_591290();
         return 1;
     }
@@ -148,8 +148,8 @@ char TB5Tech::ClearStatusNoSweep_590445(short idx)
 {
     if (idx < 0 || idx >= count_04)
         return 0;
-    if (((short*)((char*)table_00 + (idx << 4)))[2] >= 1) {
-        ((short*)((char*)table_00 + (idx << 4)))[2] = 0;
+    if (((short*)(table_00 + (idx << 4)))[2] >= 1) {
+        ((short*)(table_00 + (idx << 4)))[2] = 0;
         return 1;
     }
     return 0;
@@ -173,27 +173,27 @@ TB5Tech* TB5Tech::Load_5900E6(int fd, C_cluster_58F260* src, C_vt62B5A0* player,
     field_0c = player;
     table_00 = 0;
     if (count_04 > 0) {
-        table_00 = sub_5F8FF0(0x10, count_04);
+        table_00 = (char*)sub_5F8FF0(0x10, count_04);
         for (i = 0; i < count_04; i++) {
             if (g_6611fc <= 7.03f)
-                sub_4BE980(fd, (char*)table_00 + (i << 4), 2);
+                sub_4BE980(fd, table_00 + (i << 4), 2);
             else
-                sub_4BE980(fd, (char*)table_00 + (i << 4), 4);
-            sub_4BE980(fd, (char*)table_00 + (i << 4) + 4, 2);
+                sub_4BE980(fd, table_00 + (i << 4), 4);
+            sub_4BE980(fd, table_00 + (i << 4) + 4, 2);
             if (g_6611fc >= 10.09f) {
                 for (j = 0; j < 3; j++)
-                    sub_4BE980(fd, &((short*)((char*)table_00 + (i << 4)))[j + 3], 2);
+                    sub_4BE980(fd, &((short*)(table_00 + (i << 4)))[j + 3], 2);
             } else {
                 for (k = 0; k < 3; k++)
-                    ((short*)((char*)table_00 + (i << 4)))[k + 3] = 0;
+                    ((short*)(table_00 + (i << 4)))[k + 3] = 0;
             }
             if (g_6611fc >= 10.45f)
-                sub_4BE980(fd, (char*)table_00 + (i << 4) + 0xc, 2);
+                sub_4BE980(fd, table_00 + (i << 4) + 0xc, 2);
         }
         if ((flag & 0xff) != 0) {
             for (i = 0; i < count_04; i++) {
-                if (((short*)((char*)table_00 + (i << 4)))[2] == 3) {
-                    ((short*)((char*)table_00 + (i << 4)))[2] = 1;
+                if (((short*)(table_00 + (i << 4)))[2] == 3) {
+                    ((short*)(table_00 + (i << 4)))[2] = 1;
                     Research_5904DD(i);
                 }
             }
@@ -216,7 +216,7 @@ TB5Tech* TB5Tech::Init_59030F(C_cluster_58F260* a1, C_vt62B5A0* player, int a3)
     field_0c = player;
     count_04 = a1->count_4;
     if (count_04 > 0)
-        table_00 = sub_5F8FF0(0x10, count_04);
+        table_00 = (char*)sub_5F8FF0(0x10, count_04);
     else
         table_00 = 0;
     if ((a3 & 0xff) != 0)
@@ -243,9 +243,9 @@ void TB5Tech::M_590D26(short a1, short a2, short a3, int a4)
         if (rec->a22[i] && rec->a16[i] == a2)
         {
             if ((a4 & 0xff) != 0)
-                ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3;
+                ((short*)(table_00 + (a1 << 4)))[i + 3] = a3;
             else
-                ((short*)((char*)table_00 + (a1 << 4)))[i + 3] = a3 - rec->a1c[i];
+                ((short*)(table_00 + (a1 << 4)))[i + 3] = a3 - rec->a1c[i];
             return;
         }
         continue;
@@ -268,14 +268,14 @@ char TB5Tech::M_590793(short idx, float v)
     float x;
     if (idx < 0 || idx >= count_04)
         return 0;
-    if (((short*)((char*)table_00 + (idx << 4)))[2] == 2)
+    if (((short*)(table_00 + (idx << 4)))[2] == 2)
     {
-        *(float*)((char*)table_00 + (idx << 4)) += v;
+        *(float*)(table_00 + (idx << 4)) += v;
         mul = (float)src_08->recs_0[idx].w26;
         x = *(float*)(((char *)field_0c->attrs) + 0x158);
         if (x > g_61c584)
             mul *= x;
-        if (!(*(float*)((char*)table_00 + (idx << 4)) < (float)((short*)((char*)table_00 + (idx << 4)))[6] + mul)) {
+        if (!(*(float*)(table_00 + (idx << 4)) < (float)((short*)(table_00 + (idx << 4)))[6] + mul)) {
             Research_5904DD(idx);
             return 0;
         }
@@ -295,9 +295,9 @@ void TB5Tech::M_590DF5(short a1, short a2, int a3)
         return;
     C_cluster_58F260_Rec* rec = &src_08->recs_0[a1];
     if ((a3 & 0xff) != 0)
-        ((short*)((char*)table_00 + (a1 << 4)))[6] = a2;
+        ((short*)(table_00 + (a1 << 4)))[6] = a2;
     else
-        ((short*)((char*)table_00 + (a1 << 4)))[6] = a2 - rec->w26;
+        ((short*)(table_00 + (a1 << 4)))[6] = a2 - rec->w26;
 }
 #pragma optimize("g", on)
 
@@ -307,7 +307,7 @@ MATCH_FUNC(0x59049C)
 char TB5Tech::Clear_59049C()
 {
     for (int i = 0; i < count_04; i++)
-        ((short*)((char*)table_00 + (i << 4)))[2] = 0;
+        ((short*)(table_00 + (i << 4)))[2] = 0;
     return 1;
 }
 #pragma optimize("", on)
@@ -327,10 +327,10 @@ char TB5Tech::Research_5904DD(short idx)
     int total = 0;
     if (idx < 0 || idx >= count_04)
         return 0;
-    if (((short*)((char*)table_00 + (idx << 4)))[2] < 3 &&
-        ((short*)((char*)table_00 + (idx << 4)))[2] > -1)
+    if (((short*)(table_00 + (idx << 4)))[2] < 3 &&
+        ((short*)(table_00 + (idx << 4)))[2] > -1)
     {
-        ((short*)((char*)table_00 + (idx << 4)))[2] = 3;
+        ((short*)(table_00 + (idx << 4)))[2] = 3;
         src_08->Forward_58FAA3(idx, (int)field_0c);
         Sweep_591290();
         if (idx < src_08->count_4)
@@ -411,7 +411,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
     if (r->a22[0]) {
         *k0 = r->a16[0];
         if (*k0 >= 0) {
-            *a0 = r->a1c[0] + ((short*)((char*)table_00 + (id << 4)))[3];
+            *a0 = r->a1c[0] + ((short*)(table_00 + (id << 4)))[3];
             if (f > g_61c584)
                 *a0 = (short)(*a0 * f);
         }
@@ -419,7 +419,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
     if (r->a22[1]) {
         *k1 = r->a16[1];
         if (*k1 >= 0) {
-            *a1 = r->a1c[1] + ((short*)((char*)table_00 + (id << 4)))[4];
+            *a1 = r->a1c[1] + ((short*)(table_00 + (id << 4)))[4];
             if (f > g_61c584)
                 *a1 = (short)(*a1 * f);
         }
@@ -427,7 +427,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
     if (r->a22[2]) {
         *k2 = r->a16[2];
         if (*k2 >= 0) {
-            *a2 = r->a1c[2] + ((short*)((char*)table_00 + (id << 4)))[5];
+            *a2 = r->a1c[2] + ((short*)(table_00 + (id << 4)))[5];
             if (f > g_61c584)
                 *a2 = (short)(*a2 * f);
         }
@@ -476,11 +476,11 @@ int TB5Tech::CanAfford_590AFF(short id, short* miss, int sub40, int sub50)
             ratio = 1.0f;
         ratio = n * ratio;
     }
-    if (((short*)((char*)table_00 + (id << 4)))[2] == 1) {
+    if (((short*)(table_00 + (id << 4)))[2] == 1) {
         for (kk = 0; kk < 3; kk++) {
             k = pr->a16[kk];
             if (k >= 0 && pr->a22[kk]) {
-                price = (float)(pr->a1c[kk] + ((short*)((char*)table_00 + (id << 4)))[kk + 3]);
+                price = (float)(pr->a1c[kk] + ((short*)(table_00 + (id << 4)))[kk + 3]);
                 if (ratio > g_61c584)
                     price = (short)(ratio * price);
                 avail = field_0c->attrs[k];
@@ -546,7 +546,7 @@ char TB5Tech::Start_590E73(short id, int pay, short* miss, int civ)
             for (kk = 0; kk < 3; kk++) {
                 k = pr->a16[kk];
                 if (k >= 0 && pr->a22[kk]) {
-                    price = (float)(pr->a1c[kk] + ((short*)((char*)table_00 + (id << 4)))[kk + 3]);
+                    price = (float)(pr->a1c[kk] + ((short*)(table_00 + (id << 4)))[kk + 3]);
                     if (ratio > g_61c584)
                         price = (short)(ratio * price);
                     if (field_0c->attrs[k] < price) {
@@ -557,7 +557,7 @@ char TB5Tech::Start_590E73(short id, int pay, short* miss, int civ)
                     }
                 }
             }
-            ((short*)((char*)table_00 + (id << 4)))[2] = 2;
+            ((short*)(table_00 + (id << 4)))[2] = 2;
         }
         return 1;
     }
@@ -583,19 +583,19 @@ char TB5Tech::Refund_5910EE(short id, int refund)
     ratio = field_0c->attrs[0x55];
     if (id >= 0x65 && id <= 0x67)
         ratio = 0;
-    if (((short*)((char*)table_00 + (id << 4)))[2] == 2) {
+    if (((short*)(table_00 + (id << 4)))[2] == 2) {
         if ((refund & 0xff) != 0) {
             for (kk = 0; kk < 3; kk++) {
                 if (pr->a16[kk] >= 0 && pr->a22[kk]) {
-                    price = (float)(pr->a1c[kk] + ((short*)((char*)table_00 + (id << 4)))[kk + 3]);
+                    price = (float)(pr->a1c[kk] + ((short*)(table_00 + (id << 4)))[kk + 3]);
                     if (ratio > g_61c584)
                         price = (short)(ratio * price);
                     field_0c->attrs[pr->a16[kk]] = price + field_0c->attrs[pr->a16[kk]];
                 }
             }
         }
-        ((short*)((char*)table_00 + (id << 4)))[2] = 1;
-        *(int*)((char*)table_00 + (id << 4)) = 0;
+        ((short*)(table_00 + (id << 4)))[2] = 1;
+        *(int*)(table_00 + (id << 4)) = 0;
         return 1;
     }
     return 0;
@@ -629,14 +629,14 @@ char TB5Tech::Sweep_591290()
     do {
         flag = 0;
         for (id = 0; id < count_04; id++) {
-            if (((short*)((char*)table_00 + (id << 4)))[2] < 2 && ((short*)((char*)table_00 + (id << 4)))[2] > -1) {
+            if (((short*)(table_00 + (id << 4)))[2] < 2 && ((short*)(table_00 + (id << 4)))[2] > -1) {
                 if (file[id].w12 > 0 && (file[id].w12 != ((unsigned char*)field_0c)[0x155]
                                          || (g_6645c4->Get_5BB100() && file[id].w14 == 0))) {
-                    ((short*)((char*)table_00 + (id << 4)))[2] = -1;
+                    ((short*)(table_00 + (id << 4)))[2] = -1;
                     continue;
                 }
                 if (id == 0x198 && (g_6645c4->Get_5BB150() || g_6645c4->Get_5BB140())) {
-                    ((short*)((char*)table_00 + (id << 4)))[2] = -1;
+                    ((short*)(table_00 + (id << 4)))[2] = -1;
                     continue;
                 }
                 total++;
@@ -645,24 +645,24 @@ char TB5Tech::Sweep_591290()
                 for (kk = 0; kk < 6; kk++) {
                     if (file[id].attr_4[kk] >= 0) {
                         cnt2++;
-                        if (((short*)((char*)table_00 + (file[id].attr_4[kk] << 4)))[2] == 3)
+                        if (((short*)(table_00 + (file[id].attr_4[kk] << 4)))[2] == 3)
                             num++;
                     }
                 }
                 if (num >= file[id].w10) {
-                    if ((float)(file[id].w26 + ((short*)((char*)table_00 + (id << 4)))[6]) <= *(float*)((char*)table_00 + (id << 4))) {
+                    if ((float)(file[id].w26 + ((short*)(table_00 + (id << 4)))[6]) <= *(float*)(table_00 + (id << 4))) {
                         Research_5904DD(id);
                         total--;
                     } else {
-                        if (((short*)((char*)table_00 + (id << 4)))[2] < 1)
-                            ((short*)((char*)table_00 + (id << 4)))[2] = 1;
+                        if (((short*)(table_00 + (id << 4)))[2] < 1)
+                            ((short*)(table_00 + (id << 4)))[2] = 1;
                     }
                 } else {
-                    if (((short*)((char*)table_00 + (id << 4)))[2] > 0)
-                        ((short*)((char*)table_00 + (id << 4)))[2] = 0;
+                    if (((short*)(table_00 + (id << 4)))[2] > 0)
+                        ((short*)(table_00 + (id << 4)))[2] = 0;
                 }
             } else {
-                if (((short*)((char*)table_00 + (id << 4)))[2] == 2)
+                if (((short*)(table_00 + (id << 4)))[2] == 2)
                     total++;
             }
         }
@@ -685,11 +685,11 @@ void TB5Tech::Save_591594(int fd)
     int j;
     sub_4BEBD0(fd, &count_04, 2);
     for (i = 0; i < count_04; i++) {
-        sub_4BEBD0(fd, (char*)table_00 + (i << 4), 4);
-        sub_4BEBD0(fd, (char*)table_00 + (i << 4) + 4, 2);
+        sub_4BEBD0(fd, table_00 + (i << 4), 4);
+        sub_4BEBD0(fd, table_00 + (i << 4) + 4, 2);
         for (j = 0; j < 3; j++)
-            sub_4BEBD0(fd, &((short*)((char*)table_00 + (i << 4)))[j + 3], 2);
-        sub_4BEBD0(fd, (char*)table_00 + (i << 4) + 0xc, 2);
+            sub_4BEBD0(fd, &((short*)(table_00 + (i << 4)))[j + 3], 2);
+        sub_4BEBD0(fd, table_00 + (i << 4) + 0xc, 2);
     }
 }
 #pragma optimize("", on)
@@ -703,11 +703,11 @@ short TB5Tech::Pct_59167D(short idx)
     short r;
     if (idx < 0 || idx >= count_04)
         return 0;
-    if (((short*)((char*)table_00 + (idx << 4)))[2] == 2
-        && src_08->recs_0[idx].w26 + ((short*)((char*)table_00 + (idx << 4)))[6] > 0)
-        r = (short)(*(float*)((char*)table_00 + (idx << 4)) * 100.0f
-                    / (src_08->recs_0[idx].w26 + ((short*)((char*)table_00 + (idx << 4)))[6]));
-    else if (((short*)((char*)table_00 + (idx << 4)))[2] == 3)
+    if (((short*)(table_00 + (idx << 4)))[2] == 2
+        && src_08->recs_0[idx].w26 + ((short*)(table_00 + (idx << 4)))[6] > 0)
+        r = (short)(*(float*)(table_00 + (idx << 4)) * 100.0f
+                    / (src_08->recs_0[idx].w26 + ((short*)(table_00 + (idx << 4)))[6]));
+    else if (((short*)(table_00 + (idx << 4)))[2] == 3)
         r = 100;
     else
         r = 0;
@@ -762,7 +762,7 @@ void TB5Tech::Grant_591855(short idx)
         return;
     for (j = 0; j < 6; j++) {
         p = src_08->recs_0[idx].attr_4[j];
-        if (p >= 0 && ((short*)((char*)table_00 + (p << 4)))[2] < 3 && ((short*)((char*)table_00 + (p << 4)))[2] >= 0)
+        if (p >= 0 && ((short*)(table_00 + (p << 4)))[2] < 3 && ((short*)(table_00 + (p << 4)))[2] >= 0)
             Grant_591855((short)p);
     }
     Research_5904DD(idx);
@@ -799,12 +799,12 @@ void TB5Tech::M_5919A5(short a1)
     if (a1 < 0)
     {
         for (int i = 0; i < count_04; i++)
-            if (((short*)((char*)table_00 + (i << 4)))[2] != 3)
-                ((short*)((char*)table_00 + (i << 4)))[2] = -1;
+            if (((short*)(table_00 + (i << 4)))[2] != 3)
+                ((short*)(table_00 + (i << 4)))[2] = -1;
     }
-    else if (a1 < count_04 && ((short*)((char*)table_00 + (a1 << 4)))[2] != 3)
+    else if (a1 < count_04 && ((short*)(table_00 + (a1 << 4)))[2] != 3)
     {
-        ((short*)((char*)table_00 + (a1 << 4)))[2] = -1;
+        ((short*)(table_00 + (a1 << 4)))[2] = -1;
     }
 }
 #pragma optimize("g", on)
@@ -818,12 +818,12 @@ void TB5Tech::M_591A3D(short a1)
     if (a1 < 0)
     {
         for (int i = 0; i < count_04; i++)
-            if (((short*)((char*)table_00 + (i << 4)))[2] == -1)
-                ((short*)((char*)table_00 + (i << 4)))[2] = 0;
+            if (((short*)(table_00 + (i << 4)))[2] == -1)
+                ((short*)(table_00 + (i << 4)))[2] = 0;
     }
-    else if (a1 < count_04 && ((short*)((char*)table_00 + (a1 << 4)))[2] == -1)
+    else if (a1 < count_04 && ((short*)(table_00 + (a1 << 4)))[2] == -1)
     {
-        ((short*)((char*)table_00 + (a1 << 4)))[2] = 0;
+        ((short*)(table_00 + (a1 << 4)))[2] = 0;
     }
 }
 #pragma optimize("g", on)
@@ -2141,7 +2141,7 @@ void C_vt62B5A0::List_59E740(T59E740Item** out, short* count, short kind)
     short i;
     short k0, a0, k1, a1, k2, a2;
     for (i = 0; i < tech_102c->count_04; i++) {
-        if (((short*)((char*)tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind)
+        if (((short*)(tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind)
             n++;
     }
     if (*out) {
@@ -2154,7 +2154,7 @@ void C_vt62B5A0::List_59E740(T59E740Item** out, short* count, short kind)
     *out = (T59E740Item*)sub_5F8FF0(n, 0x28);
     short j = 0;
     for (i = 0; i < tech_102c->count_04; i++) {
-        if (((short*)((char*)tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind) {
+        if (((short*)(tech_102c->table_00 + (i << 4)))[2] == 1 && recs[i].w30 == kind) {
             (*out)[j].idx_04 = i;
             (*out)[j].w_06 = recs[i].w2c;
             (*out)[j].id_00 = (int)recs[i].name_0;

@@ -196,7 +196,7 @@ public:
 // C_cluster_58F260_Rec (Source/sim/C_cluster_58F260.hpp); no duplicate view.
 class TB5Tech {                   // tech tree (+0x102C)
 public:
-    void* table_00;               // +0x00 count*0x10 entries
+    char* table_00;               // +0x00 count*0x10 entries (16-byte records, read by byte offset)
     short count_04;               // +0x04
     char pad_06[2];
     C_cluster_58F260* src_08;     // +0x08 source record table
