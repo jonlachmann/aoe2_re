@@ -2123,3 +2123,20 @@ force over which variable each loop uses or the order of independent increments.
   permuter-added parens are not always neutral; check them against the binary.
 - `Scripts/guided_search.py` (even with explicit addresses) always rewrites docs/guided_search.md at the
   end (no flag turns it off): when another session owns that file, save a copy first and put it back.
+- (agent B, ui map/panels) **Undo permuter reorderings against the binary first.** 0x483080 went 56 -> 3
+  only by restoring the original's statement order read off the target: the window computed x0, y0
+  before the view local (the permuter had moved y0 last), both object coordinates read into locals before
+  the four compares (`movsx` x and y first, then the compares), the shrink step in the order the `add/sub`
+  run, and a permuter `{ T* gp = n->p; gp->f = 0; }` block back to `n->p->f = 0`. Same in 0x4C94B0
+  (52 -> 44): the four default stores in binary order (cost first), not the permuter's.
+- **Typed record fields beat `*(int*)((char*)this + base + (row*N + i)*4)`** only when the pad is filled
+  in the shared header (0x4C94B0: four `[40]` arrays added into RmsArea6239A8's pad); same bytes for the
+  address math, but the rewrite made the real remaining miss visible.
+- **A constant that is both a `return 1` (char) and a stored dword 1 is one C2 range with an own eax
+  preference** (from the `mov al,1` exits); every range live with it gets `nb eax+1` and avoids eax
+  (0x4C94B0: i goes to edx). Diagnose by changing the stored constant (7 -> blk 1). 1u/1L/true/(char)1,
+  return locals and bool returns all fold to the same #1; still open.
+- `delete p` through a declared (unchecked) destructor gives the cached-pointer delete shape
+  (`mov edi,[..]; test; mov ecx,edi; call dtor; push edi; call free`) but its blocks reference fewer
+  ranges than the uncached spelling: the `sub N` live-through terms of other constants change (prio.sh:
+  N = number of ranges a block references), which flipped the #1/#-1 register choice in 0x47C270.
