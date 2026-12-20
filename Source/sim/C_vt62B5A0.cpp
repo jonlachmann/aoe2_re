@@ -3087,7 +3087,7 @@ char* C_vt62B5A0::Status_5A0640(int line)
                 int ave = ai->aveMs_5008;
                 sprintf_5FCE14(lines_106c[0], "ConCP=%d, CurCP=%d, AveUAms=%3d, LastUAms=%3d, UA=%s.",
                                ((C_vt62C9CC*)world_8c)->field_216, world_8c->player_index_11c, ave, last,
-                               ((TB5View40E4*)((char*)ai + 0x40E4))->StepName_573680());
+                               ai->tact_40e4.StepName_573680());
                 return lines_106c[0];
             }
             sprintf_5FCE14(lines_106c[0], "ConCP=%d, CurCP=%d.", ((C_vt62C9CC*)world_8c)->field_216, world_8c->player_index_11c);
@@ -3096,35 +3096,35 @@ char* C_vt62B5A0::Status_5A0640(int line)
         return "Invalid currentUpdateComputerPlayer...";
     }
     if (line == 1) {
-        if (view_1068->group_41d4 == 0 && world_8c->player_index_11c != -1) {
+        if (view_1068->tact_40e4.group_f0 == 0 && world_8c->player_index_11c != -1) {
             TB5View* ai = ((C_vt62B5A0*)world_8c->players_4c[world_8c->player_index_11c])->view_1068;
             int last = ai->lastMs_5004;
             int ave = ai->aveMs_5008;
             sprintf_5FCE14(lines_106c[0], "No selected AI group:  CurCP=%d, AveUAms=%3d, LastUAms=%3d, UA=%s.",
                            world_8c->player_index_11c, ave, last,
-                           ((TB5View40E4*)((char*)ai + 0x40E4))->StepName_573680());
+                           ai->tact_40e4.StepName_573680());
             goto done;
         }
-        if (view_1068->group_41d4 == 0) {
+        if (view_1068->tact_40e4.group_f0 == 0) {
             strcpy(lines_106c[0], "No selected AI group, curCP=-1.");
         done:
             return lines_106c[0];
         }
         char buf[0x100];
         TB5FormGroup* fg = 0;
-        TB5Obj* u = ((TB5Obj*)world_8c->GetObject_5EA420((*(C_vt629C38* volatile*)&view_1068->group_41d4)->NthUnit_570AA0(0)));
+        TB5Obj* u = ((TB5Obj*)world_8c->GetObject_5EA420((*(C_vt629C38* volatile*)&view_1068->tact_40e4.group_f0)->NthUnit_570AA0(0)));
         if (u != 0 && u->group_78 != -1)
             fg = ((TB5FormGroup*)world_8c->FindEffect_5EB0F0(u->group_78));
         TB5Obj* t = 0;
-        if (view_1068->group_41d4->f_fc != -1)
-            t = ((TB5Obj*)world_8c->GetObject_5EA420(view_1068->group_41d4->f_fc));
-        int id = view_1068->group_41d4->id_40;
-        int task = view_1068->group_41d4->sub_f8;
-        int units = view_1068->group_41d4->count_f0;
-        int type = view_1068->group_41d4->type_48;
+        if (view_1068->tact_40e4.group_f0->f_fc != -1)
+            t = ((TB5Obj*)world_8c->GetObject_5EA420(view_1068->tact_40e4.group_f0->f_fc));
+        int id = view_1068->tact_40e4.group_f0->id_40;
+        int task = view_1068->tact_40e4.group_f0->sub_f8;
+        int units = view_1068->tact_40e4.group_f0->count_f0;
+        int type = view_1068->tact_40e4.group_f0->type_48;
         sprintf_5FCE14(lines_106c[0], "AIGroup ID=%d: Type=%d (%s), %d Units, Action=%d (%s), ",
-                       id, type, view_1068->group_41d4->TypeName_570710(), units, task,
-                       view_1068->group_41d4->TaskName_570AF0());
+                       id, type, view_1068->tact_40e4.group_f0->TypeName_570710(), units, task,
+                       view_1068->tact_40e4.group_f0->TaskName_570AF0());
         if (t != 0)
             sprintf_5FCE14(buf, "Target=%d (%s, (%6.2f, %6.2f)), ", t->id_04,
                            (char*)t->proto_08->name_08, t->x_38, t->y_3c);
@@ -3143,14 +3143,14 @@ char* C_vt62B5A0::Status_5A0640(int line)
     }
     if (line == 2) {
         sprintf_5FCE14(lines_106c[1], "Gatherer percentage: Food %d%%, Wood %d%%, Gold %d%%, Stone %d%%",
-                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x75),
-                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x78),
-                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x76),
-                       ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(0x77));
+                       view_1068->tact_40e4.Get_579640(0x75),
+                       view_1068->tact_40e4.Get_579640(0x78),
+                       view_1068->tact_40e4.Get_579640(0x76),
+                       view_1068->tact_40e4.Get_579640(0x77));
         return lines_106c[1];
     }
     if (line == 3) {
-#define SN() ((TB5View40E4*)((char*)view_1068 + 0x40E4))
+#define SN() (&view_1068->tact_40e4)
 #define RES() ((C_vt629AB0*)((char*)view_1068 + 0x3720))
         sprintf_5FCE14(lines_106c[2], "Gatherer count: %s %d, %s %d, %s %d, %s %d.  Total civilians %d",
                        RES()->Name_56C5F0(0), SN()->Get_580E50(0), RES()->Name_56C5F0(1),
@@ -3194,7 +3194,7 @@ MATCH_FUNC(0x5A0EB0)
 int C_vt62B5A0::GetSN_5A0EB0(int a)
 {
     if (view_1068)
-        return ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579640(a);
+        return view_1068->tact_40e4.Get_579640(a);
     return -1;
 }
 
@@ -3388,18 +3388,6 @@ void C_vt62B5A0::M_5A1370(int a1, int a2)
 // per-player name, "RandomGameSpecialized" or "RandomGame", set diplomacy
 // stances (+0x1348) toward every player, the difficulty (+0x1498) and an
 // optional scenario AI file. The RNG state is preserved around it.
-class T5A13A0Plan {
-public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
-    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
-    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
-    virtual void Load_40(char* name, int w, int h, int a4, int a5, int a6);
-};
-class T5A13A0Build { public: void M_55F910(); void M_55F940(); void Learn_565670(char* file); };
-class T5A13A0Rules { public: void SetNames_56F350(char* name, char* path, char* base); };
-class T5A13A0Dipl { public: void M_40CE70(int player, int kind, int value); void Set_40CFB0(int player, int enemy); };
-class T5A13A0Diff { public: void SetPersonality_40D690(int level); };
 #include "sim/C_vt6299CC.hpp"
 class T5A13A0Game { public: int Get9BE_4219E0(); };
 extern char g_662be0[];
@@ -3428,24 +3416,24 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
         if (plan) {
             if (strcmp(plan, none) == 0) {
                 ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
-                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
+                view_1068->name_1030.Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
             } else {
                 ((FnLog5A13A0_3)log_411630)(view_1068, "Loading city plan=%s.", plan);
-                ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40(plan, world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
+                view_1068->name_1030.Load_40(plan, world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
             }
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Loading no city plan (influence placement will be used).");
-            ((T5A13A0Plan*)((char*)view_1068 + 0x1030))->Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
+            view_1068->name_1030.Load_40("NONE", world_8c->map_34->width, world_8c->map_34->height, 0, 0, 0);
         }
-        ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_55F910();
-        ((T5A13A0Build*)((char*)view_1068 + 0x1658))->M_55F940();
+        view_1068->obj_1658.M_55F910();
+        view_1068->obj_1658.M_55F940();
         strcpy(path, g_662be0);
         strcpy(rname, g_662be0);
         if (*g_6645c4->M_5BB060(player_id - 1)) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_6645c4->M_5BB060(player_id - 1));
             char* dir = g_6645c4->progInfo_24->dir_156c;
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", dir, g_6645c4->M_5BB060(player_id - 1));
-            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, g_6645c4->M_5BB060(player_id - 1));
+            view_1068->plan_3818.SetNames_56F350(0, path, g_6645c4->M_5BB060(player_id - 1));
         } else if (rules && strcmp(rules, none) != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", rules);
             TB5Scen* sc = ((TB5Scen*)g_6645c4->world_41C->obj_6c);
@@ -3454,41 +3442,41 @@ void C_vt62B5A0::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5)
                 ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, rname);
             }
             if (strcmp(rname, g_662be0) != 0)
-                ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(rules, path, rname);
+                view_1068->plan_3818.SetNames_56F350(rules, path, rname);
         } else if (strcmp(sel, "RandomGameSpecialized") != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading random game selected rule set=%s.", sel);
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, "RandomGame");
-            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(sel, path, "RandomGame");
+            view_1068->plan_3818.SetNames_56F350(sel, path, "RandomGame");
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Rule set has been initialized with code-controlled options.");
             ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, "RandomGame");
-            ((T5A13A0Rules*)((char*)view_1068 + 0x3818))->SetNames_56F350(0, path, "RandomGame");
+            view_1068->plan_3818.SetNames_56F350(0, path, "RandomGame");
         }
         ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", g_6645c4->Get9BE_4219E0());
         ((C_vt6299CC*)view_1068)->Refresh_56BCD0();
         int i;
         for (i = 1; i < world_8c->player_count_48; i++) {
             if (i == player_id) {
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0);
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x64);
+                view_1068->dipl_1348.M_40CE70(i, 0, 0);
+                view_1068->dipl_1348.M_40CE70(i, 2, 0x64);
             } else if (this->IsEnemy_4AAEA0(i)) {
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0x4a);
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x18);
+                view_1068->dipl_1348.M_40CE70(i, 0, 0x4a);
+                view_1068->dipl_1348.M_40CE70(i, 2, 0x18);
             } else if (this->IsSelf_4AAEE0(i)) {
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 0, 0x18);
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->M_40CE70(i, 2, 0x4a);
+                view_1068->dipl_1348.M_40CE70(i, 0, 0x18);
+                view_1068->dipl_1348.M_40CE70(i, 2, 0x4a);
             }
         }
         for (i = 1; i < world_8c->player_count_48; i++) {
             if (this->IsEnemy_4AAEA0(i) || this->IsSelf_4AAEE0(i))
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->Set_40CFB0(i, 0);
+                view_1068->dipl_1348.Set_40CFB0(i, 0);
             else
-                ((T5A13A0Dipl*)((char*)view_1068 + 0x1348))->Set_40CFB0(i, 1);
+                view_1068->dipl_1348.Set_40CFB0(i, 1);
         }
-        ((T5A13A0Diff*)((char*)view_1068 + 0x1498))->SetPersonality_40D690(a4);
+        view_1068->diff_1498.SetPersonality_40D690(a4);
         char* file = ((TB5Scen*)world_8c->obj_6c)->aiFile_1050;
         if (file && strlen(file))
-            ((T5A13A0Build*)((char*)view_1068 + 0x1658))->Learn_565670(file);
+            view_1068->obj_1658.Learn_565670(file);
     }
     srand_5FCA3B(seed);
 #endif
@@ -3501,7 +3489,7 @@ int C_vt62B5A0::M_5A1CD0(int a)
 {
     if (!view_1068)
         return 0;
-    return ((TB5View40E4*)((char*)view_1068 + 0x40E4))->M_580180(a);
+    return view_1068->tact_40e4.M_580180(a);
 }
 
 // 0x5A1CF0 — when the +0x1068 view exists, call the embedded +0x1658 object's
@@ -3534,10 +3522,10 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
     case 0x1f9: {
         if (a4 != 0x25d)
             return;
-        S5A1D30Res* r = (S5A1D30Res*)((TB5View40E4*)((char*)view_1068 + 0x40E4))->FindGroup_5800B0(a1);
+        S5A1D30Res* r = (S5A1D30Res*)view_1068->tact_40e4.FindGroup_5800B0(a1);
         if (!r || r->f48 != 0x69)
             return;
-        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Disband_57FCD0(r->f40);
+        view_1068->tact_40e4.Disband_57FCD0(r->f40);
         return;
     }
     case 0x68:
@@ -3550,16 +3538,16 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
     case 0x75:
     case 0x88:
     case 0x201:
-        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->V_40(a1, a2, a3, a4, a5, a6);
+        view_1068->tact_40e4.V_40(a1, a2, a3, a4, a5, a6);
         return;
     case 0x202:
         switch (a4) {
         case 0x25d:
         case 0x26f:
             if (view_1068->obj_1658.Spot_55E710(a1, o->x_38, o->y_3c, &a5, &a4) == 1)
-                ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Mark_57D3D0(a1, a5, a4);
+                view_1068->tact_40e4.Mark_57D3D0(a1, a5, a4);
             else
-                ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Detask_579600(a1);
+                view_1068->tact_40e4.Detask_579600(a1);
         }
         return;
     case 0x209: {
@@ -3567,7 +3555,7 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         if (!r)
             return;
         int id = r->owner_0c->player_id;
-        ((TB5View1348*)((char*)view_1068 + 0x1348))->Add_40CD50(id, 0, 0xa);
+        view_1068->dipl_1348.Add_40CD50(id, 0, 0xa);
         return;
     }
     case 0x20a:
@@ -3577,7 +3565,7 @@ void C_vt62B5A0::M_5A1D30(int a1, int a2, int a3, int a4, int a5, int a6)
         view_1068->obj_1658.M_5603C0(a4);
         return;
     case 0x207:
-        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->ScatterFrom_583E60(a1);
+        view_1068->tact_40e4.ScatterFrom_583E60(a1);
         return;
     default:
         return;
@@ -3630,9 +3618,9 @@ void C_vt62B5A0::Dump_5A1FC0(void* f, int detail)
     ((Fn5A1FC0P3)sub_5FD58E)(f, "  Exploration:     %d.\n", ((TB5Obj84*)score_84)->Best_5D1F20(7));
     if (view_1068) {
         ((Fn5A1FC0P7)sub_5FD58E)(f, "Civilians: Total=%d, Exp(%d/%d), Gat(%d/%d).\n",
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579580(), ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_579590(), ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_5795B0(),
-            ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_5795A0(), ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_5795C0());
-        ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", ((TB5View40E4*)((char*)view_1068 + 0x40E4))->Get_5795D0());
+            view_1068->tact_40e4.Get_579580(), view_1068->tact_40e4.Get_579590(), view_1068->tact_40e4.Get_5795B0(),
+            view_1068->tact_40e4.Get_5795A0(), view_1068->tact_40e4.Get_5795C0());
+        ((Fn5A1FC0P3)sub_5FD58E)(f, "Number Soldiers=%d.\n", view_1068->tact_40e4.Get_5795D0());
     }
 }
 
@@ -3642,7 +3630,7 @@ MATCH_FUNC(0x5A2310)
 void C_vt62B5A0::AddSN_5A2310(int a1, int a2, int a3)
 {
     if (view_1068)
-        ((TB5View40E4*)((char*)view_1068 + 0x40E4))->AddSN_580B30(a1, a2, a3);
+        view_1068->tact_40e4.AddSN_580B30(a1, a2, a3);
 }
 
 // 0x5A2340 — replace the +0x84 object (0x5C3090 ctor).
@@ -4358,17 +4346,13 @@ void C_vt62B5A0::M_5A3580(int a1, int a2)
 
 // 0x5A19A0 — when the +0x1068 view exists, tail-forward to the object embedded
 // at view+0x3818 (0x56F3B0).
-class T5A19A0View {
-public:
-    int Load_56F3B0();
-};
 MATCH_FUNC(0x5A19A0)
 int C_vt62B5A0::M_5A19A0()
 {
 #ifndef MATCHED_NATIVE
     if (view_1068 == 0)
         return 0;
-    return ((T5A19A0View*)((char*)view_1068 + 0x3818))->Load_56F3B0();
+    return view_1068->plan_3818.Load_56F3B0();
 #else
     return 0;
 #endif

@@ -247,6 +247,9 @@ public:
     void M_408650(int a1);
     // 0x55E710 — append a cmd; the two trailing pointers are out/param refs.
     int Spot_55E710(int a1, float a2, float a3, int* p4, int* p5);
+    void M_55F910();
+    void M_55F940();
+    void Learn_565670(char* file);
 };
 // Result object from the view's +0x40E4 command sink (fields +0x40/+0x48).
 struct S5A1D30Res { char pad_00[0x40]; int f40; char pad_44[4]; int f48; };
@@ -277,13 +280,35 @@ public:
     int Get_580E50(int i);        // gatherer count i (0x5A0640)
     int M_580180(int a1);
     void AddSN_580B30(int a1, int a2, int a3);
-    char pad_04[0x564 - 4];
+    char pad_04[0xf0 - 4];
+    C_vt629C38* group_f0;         // +0xF0 selected AI group
+    char pad_f4[0x564 - 0xf4];
     TB5Rec40E4 rec_564[0x32];   // +0x564
     TB5Rec40E4* FindSN_580920(int id);
 };
-class TB5View1348 { public: void Add_40CD50(int a1, int a2, int a3); };
-class TB5View1030 { public: char* Get_40C520(); };   // +0x1030 city plan name
-class TB5View3818 { public: char* Get_56F2D0(); };   // +0x3818 VC file name
+// The AI player's modules (embedded at the offsets TB5View names them).
+class TB5Plan1030 {               // +0x1030 build / city plan module
+public:
+    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
+    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
+    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
+    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
+    virtual void Load_40(char* name, int w, int h, int a4, int a5, int a6);
+    char* Get_40C520();           // city plan name
+};
+class TB5Dipl1348 {               // +0x1348 diplomacy module
+public:
+    void Add_40CD50(int a1, int a2, int a3);
+    void M_40CE70(int player, int kind, int value);
+    void Set_40CFB0(int player, int enemy);
+};
+class TB5Diff1498 { public: void SetPersonality_40D690(int level); };   // +0x1498 difficulty
+class TB5View3818 {               // +0x3818 rules / VC file module
+public:
+    char* Get_56F2D0();           // VC file name
+    void SetNames_56F350(char* name, char* path, char* base);
+    int Load_56F3B0();
+};
 class TB5View {
 public:
     virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
@@ -295,8 +320,12 @@ public:
     char pad_04[0x104 - 4];
     TB5List104 list_104;          // +0x104
     char pad_105[0x1030 - 0x105];
-    TB5View1030 name_1030;        // +0x1030
-    char pad_1031[0x1658 - 0x1031];
+    TB5Plan1030 name_1030;        // +0x1030
+    char pad_1034[0x1348 - 0x1034];
+    TB5Dipl1348 dipl_1348;        // +0x1348
+    char pad_1349[0x1498 - 0x1349];
+    TB5Diff1498 diff_1498;        // +0x1498
+    char pad_1499[0x1658 - 0x1499];
     TB5Obj1658 obj_1658;          // +0x1658
     char pad_1760[0x3818 - 0x1760];   // +0x3720 resource module (C_vt629AB0)
     TB5View3818 plan_3818;        // +0x3818
@@ -304,9 +333,9 @@ public:
     short rulesEval_3f4c;         // +0x3F4C rules evaluated per loop
     short rulesFired_3f4e;        // +0x3F4E rules fired per loop
     int loopMs_3f50;              // +0x3F50 ms per loop
-    char pad_3f54[0x41d4 - 0x3f54];   // +0x40E4 tactical module (TB5View40E4)
-    C_vt629C38* group_41d4;       // +0x41D4 (module +0xF0) selected AI group
-    char pad_41d8[0x5004 - 0x41d8];
+    char pad_3f54[0x40e4 - 0x3f54];
+    TB5View40E4 tact_40e4;        // +0x40E4 tactical module (+0xF0 its selected group)
+    char pad_4af8[0x5004 - 0x4af8];
     int lastMs_5004;              // +0x5004 last update ms
     int aveMs_5008;               // +0x5008 average update ms
     void M_56BC40(int arg);      // entry wrapper for the +0x40E4 sub-object

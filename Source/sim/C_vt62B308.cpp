@@ -17,12 +17,6 @@ public:
     virtual void vslot_00();
     char pad_04[0x916c - 4];
 };
-struct T599220Entry {
-    int tile[4];                  // +0x00
-    int dir[4];                   // +0x10
-    float f20;                    // +0x20
-    float f24;                    // +0x24
-};
 class C_vt62B308_599220 : public C_vt62B308_Base {
 public:
     C_vt62B308_599220(int fd, int* remap, char world);
@@ -868,22 +862,22 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     int qy = a2 / 3;
     if (M_47EED0(a1, a2, a3, a4))
         return 1;
-    int oldx = *(int*)((char*)this + 0x916c);
+    int oldx = this->cellX_916c;
     int oldy;
     int rx;
     int ry;
     int mode;
     int t1;
     int t2;
-    *(int*)((char*)this + 0x9174) = qx;
-    *(int*)((char*)this + 0x9178) = qy;
-    if ((oldx == qx && *(int*)((char*)this + 0x9170) == qy) ||
+    this->cellQx_9174 = qx;
+    this->cellQy_9178 = qy;
+    if ((oldx == qx && this->cellY_9170 == qy) ||
         qx * 3 + 2 >= this->width ||
         qy * 3 + 2 >= this->height || qx < 0 || qy < 0)
         return 0;
     if (oldx != -1)
     {
-        oldy = *(int*)((char*)this + 0x9170);
+        oldy = this->cellY_9170;
         if (oldy != -1)
         {
             rx = a1 - oldx * 3;
@@ -901,7 +895,7 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
             }
         }
     }
-    if (qx == *(int*)((char*)this + 0x916c) && qy == *(int*)((char*)this + 0x9170))
+    if (qx == this->cellX_916c && qy == this->cellY_9170)
         return 1;
     if ((unsigned char)a4 != 0)
     {
@@ -910,9 +904,9 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
     }
     if (oldx == -1)
     {
-        *(int*)((char*)this + 0x916c) = qx;
-        *(int*)((char*)this + 0x9170) = qy;
-        *(int*)((char*)this + 0x917c) = oldx;
+        this->cellX_916c = qx;
+        this->cellY_9170 = qy;
+        this->cellT_917c = oldx;
         return 1;
     }
     if (oldx < qx)
@@ -921,17 +915,17 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
         mode = 2;
     else
     {
-        oldy = *(int*)((char*)this + 0x9170);
+        oldy = this->cellY_9170;
         mode = 1;
         if (oldy >= qy)
             mode = 3;
     }
-    t1 = M_59A3D0(oldx, *(int*)((char*)this + 0x9170), mode, 0,
-                   *(int*)((char*)this + 0x917c));
+    t1 = M_59A3D0(oldx, this->cellY_9170, mode, 0,
+                   this->cellT_917c);
     t2 = Opposite_59A3B0(mode);   // 0x59A3B0 (own method; S59A3B0 in free_sim is its folded twin)
-    *(int*)((char*)this + 0x917c) = t2;
-    *(int*)((char*)this + 0x916c) = qx;
-    *(int*)((char*)this + 0x9170) = qy;
+    this->cellT_917c = t2;
+    this->cellX_916c = qx;
+    this->cellY_9170 = qy;
     M_59A3D0(qx, qy, t2, t1, -1);
     return 1;
 
@@ -943,14 +937,14 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
 MATCH_FUNC(0x59AB70)
 bool C_vt62B308::Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
 {
-    if (*(int*)((char*)this + 0x9174) != a1 / 3 ||
-        *(int*)((char*)this + 0x9178) != a2 / 3)
+    if (this->cellQx_9174 != a1 / 3 ||
+        this->cellQy_9178 != a2 / 3)
     {
-        *(int*)((char*)this + 0x916c) = -1;
-        *(int*)((char*)this + 0x9170) = -1;
-        *(int*)((char*)this + 0x9174) = -1;
-        *(int*)((char*)this + 0x9178) = -1;
-        *(int*)((char*)this + 0x917c) = -1;
+        this->cellX_916c = -1;
+        this->cellY_9170 = -1;
+        this->cellQx_9174 = -1;
+        this->cellQy_9178 = -1;
+        this->cellT_917c = -1;
     }
     Line_47EEE0(a1, a2, a3, a4, a5, a6);
     return 1;

@@ -17,9 +17,25 @@ struct S59A0Rect {
 
 #include "ui/C_vt6213C0.hpp"
 
+// One of the 256 +0x9180 transition entries (0x28 bytes).
+struct T599220Entry {
+    int tile[4];                  // +0x00
+    int dir[4];                   // +0x10
+    float f20;                    // +0x20
+    float f24;                    // +0x24
+};
+
 // engine: TRIBE_Map
 class C_vt62B308 : public C_vt6213C0 {
 public:
+    char pad_9158[0x916C - 0x9158];
+    int cellX_916c;               // +0x916C cell record (0x59AB70 refreshes it)
+    int cellY_9170;               // +0x9170
+    int cellQx_9174;              // +0x9174 x / 3
+    int cellQy_9178;              // +0x9178 y / 3
+    int cellT_917c;               // +0x917C
+    T599220Entry tab_9180[0x100]; // +0x9180 transition entries
+
     void M_5995C0();
     void Init_5995B0();
     void Vt_599820(int a1);
