@@ -95,7 +95,7 @@ public:
     void SetPixel_460F20(int x, int y, unsigned char color);
     unsigned char* GetPixelPtr_460F80(int x, int y);
     void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
-    void SpanLine_4611D0(int x0, int y0, int x1, int y1, int color);
+    void SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char color);
     void HLine_461370(int x, int y, int len, unsigned char color);
     void VLine_461400(int x, int y, int len, unsigned char color);
     void FillRect_461490(int x0, int y0, int x1, int y1, unsigned char color);

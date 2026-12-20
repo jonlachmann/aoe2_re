@@ -22,10 +22,12 @@ sys.path.insert(0, HERE)
 import measure as M  # noqa: E402
 
 
-def rate(cls, view, noop, down):
+def rate(cls, view, noop, down, header=None):
     cmd = [sys.executable, os.path.join(HERE, "rename.py"), "--root", ROOT, "--dry", "fold", cls, view]
     if down:
         cmd += ["--down", down]
+    if header:
+        cmd += ["--header", header]
     env = dict(os.environ, TYPES_ALLOW_REPO=os.environ.get("TYPES_ALLOW_REPO", "1"))
     p = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT, env=env)
     out = p.stdout + p.stderr
@@ -53,13 +55,14 @@ def main():
     ap.add_argument("views", help="comma list (or @FILE)")
     ap.add_argument("--noop", default="", help="regex: operands whose added (CLASS*) cast is a no-op")
     ap.add_argument("--down", default=None)
+    ap.add_argument("--header", default=None, help="CLASS's definition file (rename.py fold --header)")
     ap.add_argument("-j", type=int, default=3)
     a = ap.parse_args()
     views = open(a.views[1:]).read().replace("\n", ",") if a.views.startswith("@") else a.views
     views = [v.strip() for v in views.split(",") if v.strip()]
     noop = re.compile(a.noop) if a.noop else None
     with cf.ThreadPoolExecutor(a.j) as ex:
-        res = list(ex.map(lambda v: rate(a.cls, v, noop, a.down), views))
+        res = list(ex.map(lambda v: rate(a.cls, v, noop, a.down, a.header), views))
     res.sort(key=lambda r: (r[1] is None, r[1][0] if r[1] else 0))
     print("view net (added, removed, no-op, member uses)")
     for v, n, why in res:

@@ -11,10 +11,6 @@ extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int 
 // 0x422E20/0x422FF0 — palette blend and timed fade helpers (0x4233E0 below
 // blends through 0x422E20).
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-class S461CA0 {
-public:
-    void SetPalette_461CA0(char* a1);
-};
 
 // 0x422E20 — blend each palette entry toward the `target` colour (passed as a
 // packed r,g,b,f dword) by `percent`: sort r/g/b descending, lightness =
@@ -58,7 +54,7 @@ void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
 }
 
 MATCH_FUNC(0x422FF0)
-void __cdecl FadePalette_422FF0(S461CA0* area, int target, float duration, char fade_in,
+void __cdecl FadePalette_422FF0(TDrawArea* area, int target, float duration, char fade_in,
                                 PalEntry422FF0* src, int a5, int a6)
 {
     char done = 0;

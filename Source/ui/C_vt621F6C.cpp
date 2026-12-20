@@ -667,11 +667,11 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
             h = height_18;
         if (((TDrawArea*)bg_shape_480)->Attach_45FB60(((int)render_area_20->DrawSystem_0), w, h, 0, 0) != 0) {
             ((TDrawArea*)bg_shape_480)->Fill_460180(0, fill_color_468);
-            if (((TDrawArea*)bg_shape_480)->Lock_45FD90((int)"panel_ez::setup_shadow_area", 1) != 0) {
+            if (((TDrawArea*)bg_shape_480)->Lock_45FD90("panel_ez::setup_shadow_area", 1) != 0) {
                 bg_pic_208->Draw_51EFF0((TDrawArea*)bg_shape_480, 0, 0, 0, 0);
                 ((TDrawArea*)bg_shape_480)->Set_461B40(bg_remap_460);
                 ((TDrawArea*)bg_shape_480)->RemapRect_461B50(0, 0, w - 1, h - 1);
-                ((TDrawArea*)bg_shape_480)->Unlock_45FE10((int)"panel_ez::setup_shadow_area");
+                ((TDrawArea*)bg_shape_480)->Unlock_45FE10("panel_ez::setup_shadow_area");
             }
         }
     }
@@ -1429,10 +1429,6 @@ class T48A8C0Call {
 public:
     int LoadCursors_48A8C0(char* a2, int a3, int a4);
 };
-class T460180Call {
-public:
-    int Fill_460180(int* a2, int val);
-};
 class T45EF10Call {
 public:
     void Present_45EF10(long* a2);
@@ -1474,7 +1470,7 @@ void* T4A5C10::Other_4A5C10(int a2)
                 v5 = ((void*)g_6645c4->palette_34);
             if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
             {
-                (*(T460180Call**)(self + 0x20))->Fill_460180(0, 0);
+                (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
                 ((T45EF10Call*)**(int**)(self + 0x20))->Present_45EF10(0);
                 ((C_cluster_45F5C0*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
                 this->Vt_08(2);

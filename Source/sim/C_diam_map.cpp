@@ -533,8 +533,8 @@ void C_diam_map::DrawX_5C41F0(short sx16, short sy16, int color, short size)
     short span = l->line_00;
     short sx = cols_12c[span].x_02 + (short)org_x_0c + v;
     short sy = top_138 + (short)org_y_10 + span;
-    area_20->Line_4611D0((short)(sx - size), (short)(sy - size), (short)(sx + size), (short)(sy + size), color);
-    area_20->Line_4611D0((short)(sx + size), (short)(sy - size), (short)(sx - size), (short)(sy + size), color);
+    area_20->SpanLine_4611D0((short)(sx - size), (short)(sy - size), (short)(sx + size), (short)(sy + size), color);
+    area_20->SpanLine_4611D0((short)(sx + size), (short)(sy - size), (short)(sx - size), (short)(sy + size), color);
 }
 #endif
 

@@ -3586,10 +3586,7 @@ public:
     int GetFont() { return field_108; }
     void MeasureRow_4BCBC0(int dc, short a2, short a3, int* rect, int a5, int a6);
 };
-class T503FE0Area {
-public:
-    void HLine_461370(int x, int y, int len, unsigned char color);
-};
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 
 
 #ifndef MATCHED_NATIVE
@@ -3883,9 +3880,9 @@ void C_TRIBE_Screen_Options::Draw_503FE0()
             {
                 int x = rect[2] - 6;
                 int y = rect[3] - 1;
-                ((T503FE0Area*)render_area_20)->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
+                ((TDrawArea*)render_area_20)->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
                 y++;
-                ((T503FE0Area*)render_area_20)->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
+                ((TDrawArea*)render_area_20)->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
                 render_area_20->Unlock_45FE10(0x6553b0);
             }
         }

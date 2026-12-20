@@ -209,9 +209,7 @@ struct ViewDrawSys {
 // TDrawArea subset used by view::draw.
 #include "gfx/TDrawArea.hpp"   // folded: TField20Obj, ViewDrawArea, C_cluster_461130, C_cluster_460660
 
-struct ViewList {
-    void Sub_523060();
-};
+#include "sim/C_cluster_522EB0.hpp"   // folded: ViewList
 
 struct ViewHitObj;
 struct ViewOverlay {              // the 0x7407B0 draw list

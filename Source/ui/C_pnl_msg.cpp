@@ -133,10 +133,7 @@ public:
     C_cluster_520CE0* field_90;       // +0x90 sound manager
 };
 extern S4B69C0Game* g_6645c4;
-class S4B69C0Draw {
-public:
-    void Destroy_45FA20();
-};
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 extern int (__stdcall *g_61C098)(void* a1);
 class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
 public:
@@ -157,7 +154,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
         g_61C098((void*)field_330);
         field_330 = 0;
     }
-    S4B69C0Draw* d = (S4B69C0Draw*)field_334;
+    TDrawArea* d = (TDrawArea*)field_334;
     if (d != 0)
     {
         d->Destroy_45FA20();
@@ -184,18 +181,11 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
 // 0x4B6AA0 — vtable slot +0x0C: configure the message panel's rect, cull the
 // old draw area and create the 0x208 one, then copy the rect or clear the two
 // sentinels and notify slot +0x20.
-class S4B6AADraw {
-public:
-    void Destroy_45FA20();
-};
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 class S4B6AAArea208 {
 public:
     S4B6AAArea208(char* name, int a2);
     char pad_00[0x208];
-};
-class S4B6AAEffect {
-public:
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
 };
 struct S4B6AARect {
     int x_0;
@@ -228,13 +218,13 @@ void C_pnl_msg::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     }
     old = drawArea_334;
     if (old != 0) {
-        ((S4B6AADraw*)old)->Destroy_45FA20();
+        ((TDrawArea*)old)->Destroy_45FA20();
         sub_5F90B0((void*)old);
         drawArea_334 = 0;
     }
     p = new S4B6AAArea208((char*)0x653750, 0);
     drawArea_334 = (int)p;
-    ((S4B6AAEffect*)p)->M_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
+    ((TDrawArea*)p)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     areaWidth_368 = width_14;
     areaHeight_36c = height_18;
     field_338 = 0;

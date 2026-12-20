@@ -1788,9 +1788,9 @@ void C_view::Draw_5D46C0()
     short old_x = this->start_x;
     short old_y = this->start_y;
     short old_tx = this->start_tx;
-    ((ViewList*)this->clip_18c)->Sub_523060();
-    ((ViewList*)this->f190)->Sub_523060();
-    ((ViewList*)this->f194)->Sub_523060();
+    ((C_cluster_522EB0*)this->clip_18c)->Begin_523060();
+    ((C_cluster_522EB0*)this->f190)->Begin_523060();
+    ((C_cluster_522EB0*)this->f194)->Begin_523060();
     int old_sx = this->scroll_x;
     int old_sy = this->scroll_y;
     this->dirty2 = 0;

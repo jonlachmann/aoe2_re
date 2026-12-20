@@ -211,8 +211,8 @@ public:
     char pad_00[4];
     void* hwnd_04;                 // +0x04 pair source
     char pad_08[0x0c - 0x08];
-    T45EDE0Sub* back_area_0c;           // +0x0C receiver
-    T45EDE0Sub* primary_area_10;           // +0x10 optional receiver
+    TDrawArea* back_area_0c;           // +0x0C receiver
+    TDrawArea* primary_area_10;           // +0x10 optional receiver
     char pad_14[0x2c - 0x14];
     int width_2c;                   // +0x2C pair A
     int height_30;                   // +0x30 pair B

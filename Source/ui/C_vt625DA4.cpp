@@ -843,12 +843,12 @@ void C_vt625DA4::DrawSequence_501F70()
                 if (draw_mode_b74 == 2)
                     pic_area_b7c->Blt_460880(back_area_b78, 0, 0, 0, 1);
                 if (shape_b28 && shape_b28->valid_14
-                    && pic_area_b7c->Lock_45FD90((int)"scr_multim::pe", 1)) {
+                    && pic_area_b7c->Lock_45FD90("scr_multim::pe", 1)) {
                     if (draw_mode_b74 == 2 && bg_pic_208)
                         bg_pic_208->Draw_51EFF0(pic_area_b7c, 0, 0, 0, 0);
                     shape_b28->Size_51EB40(d->frame_24, &d->w_14, &d->h_18);
                     shape_b28->Draw_51EFF0(pic_area_b7c, d->x_0c, d->y_10, d->frame_24, 0);
-                    pic_area_b7c->Unlock_45FE10((int)"scr_multim::pe");
+                    pic_area_b7c->Unlock_45FE10("scr_multim::pe");
                 }
                 d->fade_34 = fade_mode_b70 > 1 ? 1 : 100;
             }
@@ -859,7 +859,7 @@ void C_vt625DA4::DrawSequence_501F70()
         if (d && d->field_08 == 1 && d->kind_04 == 0) {
             any = 1;
             if (d->fade_34 == 0) {
-                if (d->text_28 && pic_area_b7c->GetDC_45FE50((int)"scr_multim::pe")) {
+                if (d->text_28 && pic_area_b7c->GetDC_45FE50("scr_multim::pe")) {
                     SetBkMode((void*)pic_area_b7c->DC_38, 1);
                     SetTextColor((void*)pic_area_b7c->DC_38, d->color_2c);
                     int font;
@@ -875,7 +875,7 @@ void C_vt625DA4::DrawSequence_501F70()
                     SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                     DrawTextA((void*)pic_area_b7c->DC_38, (const char*)d->text_28, -1, r, 0x10);
                     SelectObject((void*)pic_area_b7c->DC_38, old);
-                    pic_area_b7c->ReleaseDC_45FEA0((int)"scr_multim::pe");
+                    pic_area_b7c->ReleaseDC_45FEA0("scr_multim::pe");
                 }
                 d->fade_34 = fade_mode_b70 > 1 ? 1 : 100;
             }

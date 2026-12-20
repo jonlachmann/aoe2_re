@@ -206,14 +206,7 @@ public:
 
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 
-class DmArea {
-public:
-    void FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char color);
-    void Line_4611D0(int x0, int y0, int x1, int y1, unsigned char color);
-    int Lock_45FD90(const char* who, int flags);
-    void Unlock_45FE10(const char* who);
-    void SetPixel_460F20(int x, int y, unsigned char color);
-};
+#include "gfx/TDrawArea.hpp"   // folded: DmArea, T460180Call
 
 // Shapes seen by draw_tile 0x5C42D0.
 struct DmTile {                   // 28 bytes
@@ -274,7 +267,7 @@ public:
     int org_x_0c;                 // +0x0C
     int org_y_10;                 // +0x10
     char pad_014[0x20 - 0x14];
-    DmArea* area_20;              // +0x20
+    TDrawArea* area_20;              // +0x20
     char pad_024[0x40 - 0x24];
     DmParent* parent_40;          // +0x40
     char pad_044[0x6c - 0x44];
@@ -316,7 +309,7 @@ public:
     int pass_160;                 // +0x160 draw pass (1,2,3,4,100)
     int mask_164;                 // +0x164
     char pad_168[0x16c - 0x168];
-    DmArea* area_16c;             // +0x16C
+    TDrawArea* area_16c;             // +0x16C
     int mode_170;                 // +0x170 map mode (0,1,2,3)
     unsigned char b_174;          // +0x174
     char pad_175[3];

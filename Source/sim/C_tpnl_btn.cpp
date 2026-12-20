@@ -285,7 +285,7 @@ void C_tpnl_btn::draw_5A6030()
     if (drawMode_14c != 7 && parent_40 != 0)
         parent_40->slot_13(&rect_left_24);
     slot_010(0);
-    if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90((int)"tpnl_btn::draw", 1))
+    if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90("tpnl_btn::draw", 1))
     {
         if (parent_40 == (C_tpnl_btn_parent*)g_6645c4->field_149c)
         {
@@ -293,12 +293,12 @@ void C_tpnl_btn::draw_5A6030()
             render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + 0x25, y_10 + 0x25);
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
             render_area_20->SetClipRect_460660(&rect_left_24);
-            render_area_20->Unlock_45FE10((int)"tpnl_btn::draw");
+            render_area_20->Unlock_45FE10("tpnl_btn::draw");
         }
         else
         {
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
-            render_area_20->Unlock_45FE10((int)"tpnl_btn::draw");
+            render_area_20->Unlock_45FE10("tpnl_btn::draw");
         }
     }
     else
@@ -310,7 +310,7 @@ void C_tpnl_btn::draw_5A6030()
         idx = curState_202;
     if (shapes_158 != 0 && shapeFrames_17c[idx] >= 0)
     {
-        if (render_area_20->Lock_45FD90((int)"tpnl_btn::draw3", 1))
+        if (render_area_20->Lock_45FD90("tpnl_btn::draw3", 1))
         {
             short frame = shapeFrames_17c[idx];
             int x;
@@ -343,10 +343,10 @@ void C_tpnl_btn::draw_5A6030()
             }
             if (disabled_2c8 != 0 || field_3f8 != 0)
                 g_74079c = 0;
-            render_area_20->Unlock_45FE10((int)"tpnl_btn::draw3");
+            render_area_20->Unlock_45FE10("tpnl_btn::draw3");
         }
     }
-    else if (text1_1a4[0] != 0 && *text1_1a4[0] != 0 && render_area_20->GetDC_45FE50((int)"tpnl_btn::draw"))
+    else if (text1_1a4[0] != 0 && *text1_1a4[0] != 0 && render_area_20->GetDC_45FE50("tpnl_btn::draw"))
     {
         SelectObject_61C06C(render_area_20->DC_38, field_8c);
         SetBkMode_61C074(render_area_20->DC_38, 1);
@@ -361,9 +361,9 @@ void C_tpnl_btn::draw_5A6030()
             TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 4, y_10 + (isDown_204 != 0) + 0xc, text1_1a4[0], strlen(text1_1a4[0]));
         }
         SelectObject_61C06C(render_area_20->DC_38, 0);
-        render_area_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw");
+        render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw");
     }
-    if (count_mode_2d8 != 0 && (count_2dc > 0 || count_mode_2d8 != 2) && render_area_20->GetDC_45FE50((int)"tpnl_btn::draw2"))
+    if (count_mode_2d8 != 0 && (count_2dc > 0 || count_mode_2d8 != 2) && render_area_20->GetDC_45FE50("tpnl_btn::draw2"))
     {
         char buf[12];
         SelectObject_61C06C(render_area_20->DC_38, field_8c);
@@ -377,7 +377,7 @@ void C_tpnl_btn::draw_5A6030()
         SetTextColor_61C07C(render_area_20->DC_38, 0xffffff);
         TextOutA_61C078(render_area_20->DC_38, x_0c + (isDown_204 != 0) + 3, y_10 + (isDown_204 != 0) + 2, buf, strlen(buf));
         SelectObject_61C06C(render_area_20->DC_38, 0);
-        render_area_20->ReleaseDC_45FEA0((int)"tpnl_inv::draw2");
+        render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw2");
     }
     slot_011();
 }

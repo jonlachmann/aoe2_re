@@ -1266,7 +1266,7 @@ void TDrawArea::FrameRect_461130(int x0, int y0, int x1, int y1, unsigned char c
 // both endpoints to the clip rect, order them top-down, and fill one run of
 // round(|dx|/dy) pixels per row, stepping the start column by dx/dy.
 MATCH_FUNC(0x4611D0)
-void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, int color)
+void TDrawArea::SpanLine_4611D0(int x0, int y0, int x1, int y1, unsigned char color)
 {
     if (x0 == x1) {
         VLine_461400(x0, y0, y1 - y0 + 1, color);

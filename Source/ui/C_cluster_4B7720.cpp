@@ -441,7 +441,7 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
         field_370 = 1;
         return 1;
     }
-    if (!A4B7850->GetDC_45FE50((int)"pnl_msg::render_to_image_buffer"))
+    if (!A4B7850->GetDC_45FE50("pnl_msg::render_to_image_buffer"))
         return 0;
     unsigned char pe[4];
     int size[2];
@@ -597,7 +597,7 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     }
     SelectObject(DC4B7850, oldFont);
     SelectClipRgn(DC4B7850, 0);
-    A4B7850->ReleaseDC_45FEA0((int)"pnl_msg::render_to_image_buffer");
+    A4B7850->ReleaseDC_45FEA0("pnl_msg::render_to_image_buffer");
     blitX_358 = P4B7170->rect_l_90 + savedRect_348[0];
     blitY_35c = savedRect_348[1] + P4B7170->rect_t_94;
     blitRight_360 = savedRect_348[2] + P4B7170->rect_l_90;

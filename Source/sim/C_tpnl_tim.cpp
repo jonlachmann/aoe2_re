@@ -20,18 +20,11 @@ struct S5AC4Area20 {
     char pad_04[0x14];
     int field_18;                  // +0x18 width
 };
-class S5AC4Draw {
-public:
-    void Destroy_45FA20();
-};
+#include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 class S5AC4Area208 {
 public:
     S5AC4Area208(char* name, int a2);
     char pad_00[0x208];
-};
-class S5AC4Effect {
-public:
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
 };
 struct S5AC4Rect {
     int x_0, y_4, w_8, h_c;
@@ -140,7 +133,7 @@ public:
     virtual void vslot_00();
     char pad_f8[0x134 - 0xf8];
     int field_134;                // +0x134
-    S5AC4Draw* field_138;         // +0x138
+    TDrawArea* field_138;         // +0x138
 };
 MATCH_FUNC(0x5AC410)
 C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
@@ -149,7 +142,7 @@ C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
         g_61C098((void*)field_134);
         field_134 = 0;
     }
-    S5AC4Draw* d = field_138;
+    TDrawArea* d = field_138;
     if (d) {
         d->Destroy_45FA20();
         sub_5F90B0(d);
@@ -176,13 +169,13 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     }
     old = (int)draw_area_138;
     if (old != 0) {
-        ((S5AC4Draw*)old)->Destroy_45FA20();
+        ((TDrawArea*)old)->Destroy_45FA20();
         sub_5F90B0((void*)old);
         draw_area_138 = 0;
     }
     p = new S5AC4Area208((char*)0x65D2B0, 0);
     draw_area_138 = (TDrawArea*)p;
-    ((S5AC4Effect*)p)->M_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
+    ((TDrawArea*)p)->Attach_45FB60(((int)render_area_20->DrawSystem_0), width_14, height_18, 0, 0);
     edge_x_170 = width_14;
     edge_y_174 = height_18;
     rect_x_13c = 0;
@@ -464,7 +457,7 @@ int C_tpnl_tim::Render_5ACDD0()
         return 0;
     id = 0;
     draw_area_138->Fill_460360(&rect_x_13c, 1);
-    if (!draw_area_138->GetDC_45FE50((int)"tpnl_tim::render_to_image_buffer"))
+    if (!draw_area_138->GetDC_45FE50("tpnl_tim::render_to_image_buffer"))
         return 0;
     draw_area_138->SetClipRect_460660(&rect_x_13c);
     SelectClipRgn((void*)draw_area_138->DC_38, (void*)old_draw_134);
@@ -544,7 +537,7 @@ int C_tpnl_tim::Render_5ACDD0()
     DrawTextA((void*)draw_area_138->DC_38, buf, -1, rc, fmt);
     SelectObject((void*)draw_area_138->DC_38, oldFont);
     SelectClipRgn((void*)draw_area_138->DC_38, 0);
-    draw_area_138->ReleaseDC_45FEA0((int)"tpnl_tim::render_to_image_buffer");
+    draw_area_138->ReleaseDC_45FEA0("tpnl_tim::render_to_image_buffer");
     rect_14c[0] = 0;
     rect_14c[1] = 0;
     rect_14c[2] = width_14 - 1;
