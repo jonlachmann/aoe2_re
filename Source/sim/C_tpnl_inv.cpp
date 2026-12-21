@@ -183,6 +183,10 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // 2026-12-20: the original's loop is `xoff += 0x98` once, then `xoff -= 0x43` per drawn row
 // with case 0/1 sharing one body (jump table 0,0,1,2,3,4); written that way (no xoff_s1, fall-
 // through case 0) it is 105-113: C2 still strength-reduces xoff+0xE7 into a second IV.
+// 2026-12-21 (wave 2): the cap is computed the original's way, `t = (int)(f10 + f2c); a = (int)f80;
+// if (a >= t) a = t;` (orig: ftol f80 into eax, cmp with the spilled sum, jl, mov eax,ecx): 57 -> 30.
+// Left: only the blink loop (ours a second SR temp for xoff_s1+0xE7, i in ebp; orig i ebx, xoff ebp);
+// merged case 0/1, xoff in place, a fresh x local: 40-76.
 WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {
@@ -224,9 +228,10 @@ void C_tpnl_inv::Draw_5A6B60()
                  (int)player_fc->field_a8->field_0c, 0);
         DrawRow_5A6E80(3, xoff + 0x132, idx + 4, 1,
                  (int)player_fc->field_a8->field_08, 0);
-        a = (int)(player_fc->field_a8->field_10 + player_fc->field_a8->field_2c);
-        if ((int)player_fc->field_a8->field_80 < a)
-            a = (int)player_fc->field_a8->field_80;
+        int t = (int)(player_fc->field_a8->field_10 + player_fc->field_a8->field_2c);
+        a = (int)player_fc->field_a8->field_80;
+        if (a >= t)
+            a = t;
         DrawRow_5A6E80(4, xoff + 0x17f, idx + 4, 2,
                  (int)player_fc->field_a8->field_2c, a);
         g_61C038(render_area_20->DC_38, oldFont);
