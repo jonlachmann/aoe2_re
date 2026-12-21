@@ -6689,6 +6689,11 @@ int __cdecl sub_4654F0(C_vt627094** units, int n);
 // 0x59E300/V_36C pack into other slots than the original's (v10/v12 at 0,
 // v1a at 0xA, v22 at 0x12, v2c/v2e at 0x1C).
 // logic-check 2026-12-16: imms 0x478 vs 0x47c = codegen: frame size; calls 99/100 = codegen: the byte switch (ours: jump table) keeps a separate case-3 `[esi+0x108C]->vcall +0xF4(1)` copy, the original's compare chain loads ecx and jumps into the shared call
+// wave 6 2026-12-21 (blk 175 -> 164): the two `switch (cur)` button selections are compare chains
+// in the original (`test al,al; cmp al,1; ..` on the byte, no jump table: jtcmp showed two tables
+// too many): `if (cur == 0 || cur == 1 || cur == 2) .. else if (cur == 3) ..` and a 4-arm else-if
+// chain. The frame is now the original's 0x478; left: the #0 constant web starts at the entry and
+// takes ebx for the whole function (original: ebx = 1, edi = 0 from the 0x4E4510 test on).
 WIP_FUNC(0x4E4CE0)
 void C_scr_game::M_4E4CE0()
 {
@@ -6925,12 +6930,8 @@ built:
                 btn_1074[6]->SetShape_4AF4D0(0, f101c, 0x32);
                 btn_1074[6]->SetShape_4AF4D0(1, f101c, 0x36);
                 if (ok) {
-                    switch (cur) {
-                    case 0: ((SGPnl*)btn_1074[5])->V_F4(1); break;
-                    case 1: ((SGPnl*)btn_1074[5])->V_F4(1); break;
-                    case 2: ((SGPnl*)btn_1074[5])->V_F4(1); break;
-                    case 3: ((SGPnl*)btn_1074[6])->V_F4(1); break;
-                    }
+                    if (cur == 0 || cur == 1 || cur == 2) ((SGPnl*)btn_1074[5])->V_F4(1);
+                    else if (cur == 3) ((SGPnl*)btn_1074[6])->V_F4(1);
                 }
             } else {
                 Button_4DFF50(f101c, 5, (ok && cur == 0) ? 0x35 : 9, 0x21, 0, 0x1345, -1, 0, 0, 0, 0, 0);
@@ -6951,12 +6952,10 @@ built:
                 btn_1074[8]->SetShape_4AF4D0(0, f101c, 0x32);
                 btn_1074[8]->SetShape_4AF4D0(1, f101c, 0x36);
                 if (ok) {
-                    switch (cur) {
-                    case 0: ((SGPnl*)btn_1074[5])->V_F4(1); break;
-                    case 1: ((SGPnl*)btn_1074[6])->V_F4(1); break;
-                    case 2: ((SGPnl*)btn_1074[7])->V_F4(1); break;
-                    case 3: ((SGPnl*)btn_1074[8])->V_F4(1); break;
-                    }
+                    if (cur == 0) ((SGPnl*)btn_1074[5])->V_F4(1);
+                    else if (cur == 1) ((SGPnl*)btn_1074[6])->V_F4(1);
+                    else if (cur == 2) ((SGPnl*)btn_1074[7])->V_F4(1);
+                    else if (cur == 3) ((SGPnl*)btn_1074[8])->V_F4(1);
                 }
             }
         }
