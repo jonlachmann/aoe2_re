@@ -666,7 +666,10 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 // W10: ternary f858 (worse, 13), parent local + named Contains_CC arg (no change).
 // pickwhatif 2026-12-17: only rr cursor -1 just before the SetRedraw_20 vptr (pick 5) matches: two hidden rr picks after the Contains_CC args (pure count).
 // WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 2 (baseline), no drop. Early-exit tail copies merge when registers match (f1d8==7 goto join, 2) but surviving SetRedraw stays edx not eax; two early exits get eax but leave an extra edx copy (9); other arm/full-tail/if-else copies 8-17, combo 33.
-WIP_FUNC(0x5A78A0)
+// 2026-12-21 (wave 2): MATCH with the two Contains_CC args read into named locals, y (+0x12DC)
+// before x (+0x12D8), inside an `if (f1d8 != 7)` block: the arg loads stop being rr picks
+// (x-then-y order is 4).
+MATCH_FUNC(0x5A78A0)
 void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 {
 #ifdef MATCHED_NATIVE
@@ -678,9 +681,12 @@ void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
     else
         f858 = -1;
     mode_864 = 1;
-    if (g_O5AAD_6645C4->f1d8 != 7
-        && Contains_CC(((O5AADScr*)parent_40)->f12d8, ((O5AADScr*)parent_40)->f12dc))
-        ((O5AADScr*)parent_40)->Redraw_4E00D0();
+    if (g_O5AAD_6645C4->f1d8 != 7) {
+        int y = ((O5AADScr*)parent_40)->f12dc;
+        int x = ((O5AADScr*)parent_40)->f12d8;
+        if (Contains_CC(x, y))
+            ((O5AADScr*)parent_40)->Redraw_4E00D0();
+    }
     Refresh_5AB490();
     SetRedraw_20(1);
     return;
