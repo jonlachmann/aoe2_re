@@ -609,6 +609,8 @@ extern int g_7407a0_596FC0;
 // block let n/save/i share their slots, frame home reused for the part offset
 // (153 -> 147). Left: f must outrank this (orig f ebx, this ebp split around the
 // part-loop call; ralog f 34 vs this 79); f-form variants, float w/h locals: no gain.
+// 2026-12-21 (wave 6, 147 -> 130): the Draw x written `p->dx_8 + sx` at both argument slots (no x local;
+// greedy unname sweep).
 WIP_FUNC(0x596FC0)
 void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
@@ -640,8 +642,7 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
                     continue;
                 g_7407a0_596FC0 = save + dy;
                 int y = dy + sy;
-                int x = p->dx_8 + sx;
-                p->sprite_4->Draw_525D20(f, a6, x, y, x, y, pal, area, 10);
+                p->sprite_4->Draw_525D20(f, a6, p->dx_8 + sx, y, p->dx_8 + sx, y, pal, area, 10);
             }
             g_7407a0_596FC0 = save;
         }
