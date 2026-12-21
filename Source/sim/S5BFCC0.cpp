@@ -44,6 +44,12 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // first) and `cap_1c = count_18` first in the count > 0 arm. Left: VC6 head-merges the two arms' cap
 // stores above the jle; the original stores cap once in the join block after the test (a single
 // store after the if gives that join but #0 then takes ebx: 29).
+// 2026-12-21 (wave 3): the single `cap_1c = count_18` after the if (as the binary
+// stores it, in the first loop's guard block) with `count_18 >= 1` gives every
+// register and store of the original (blk 2): the only diff left is `cmp eax,1; jl`
+// for the original's `test eax,eax; jle`. With `> 0` (any spelling: `0 <`, `!(<= 0)`,
+// `> 0L`, init-store orders) the compare's 0 joins the init stores' #0 web, which then
+// lives across Init_5C0000/sub_4BE980 and must take ebx from the &flag_04 temp (29).
 WIP_FUNC(0x5BFD10)
 S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
 {
@@ -61,13 +67,11 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     if (g_65dcf8 >= 1.5)
         sub_4BE980(fd, &flag_04, 1);
     sub_4BE980(fd, &count_18, 4);
-    if (count_18 > 0) {
-        cap_1c = count_18;
+    if (count_18 >= 1) {
         items_10 = (T5BF470**)operator new(count_18 * 4);
         order_14 = (int*)operator new(count_18 * 4);
-    } else {
-        cap_1c = count_18;
     }
+    cap_1c = count_18;
     int i;
     for (i = 0; i < count_18; i++)
         items_10[i] = new Trig_5BEF80(fd, this);
