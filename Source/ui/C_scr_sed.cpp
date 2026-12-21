@@ -2659,7 +2659,11 @@ struct T50A060Unit { char pad_00[0x18]; C_vt621200* master_18; };
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
 // Tried using m->frames_60 in condition (23), reordering m declaration before short n (20).
-WIP_FUNC(0x50A060)
+// wave 5 2026-12-21 (blk 20 -> MATCH): `g->field_424 = r;` before `g->field_428 = 0;` (adjacent-statement
+// swap sweep, 18), then the foundation test read through `u->master_18` and both n reads through
+// (*masterp) (3^3 cross product of m / (*masterp) / u->master_18; also: border via m). The four pads
+// (SIB recipe, docs/matching.md) are still needed: without them the two record loads key base-first (2).
+MATCH_FUNC(0x50A060)
 void C_scr_sed::M_50A060(short sel)
 {
     if (sel == -1)
@@ -2687,16 +2691,16 @@ void C_scr_sed::M_50A060(short sel)
                     C_vt621200** masterp = &u->master_18;
                     short n;
                     C_vt621200* m = (*masterp);
-                    if ((*masterp)->foundation_a_60 == 1)
+                    if (u->master_18->foundation_a_60 == 1)
                     {
-                        n = m->border_terrain_b_5E;
+                        n = (*masterp)->border_terrain_b_5E;
                         v = sub_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
                     }
                     else
                     {
-                        n = m->foundation_a_60;
+                        n = (*masterp)->foundation_a_60;
                         v = sub_5FCA45() * n / 0x7fff;
                         if (v >= n)
                             v = n - 1;
@@ -2706,8 +2710,8 @@ void C_scr_sed::M_50A060(short sel)
         }
         short r = (*pp)[sel].id_64;
         C_vt62C1E0* g = g_6645c4;
-        g->field_428 = 0;
         g->field_424 = r;
+        g->field_428 = 0;
         g->field_426 = v;
     }
     field_ad0->MoveSelection_4B60B0(1, sel, 1);
