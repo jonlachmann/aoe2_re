@@ -1519,6 +1519,9 @@ void C_vt621F6C::Present_4A0C90()
 // spilled). Same family as 0x4A15B0. Tried a post-loop a4 copy.
 // 2026-12-17 prio hits: this is split after pass 0 (piece 52 vs ctrl 50 in pass 1); 6 source forms (t both
 // arms, parent local, one r, inverted tab test, node local): no move.
+// 2026-12-21 wave 3: prio log: this 45 (the child-loop call block, N=9 bw=2, costs it -18 as
+// live-through) under a5 48 / a4 46; prioscan `_this$=50` is a MATCH. A parent local, if/else t,
+// an inverted early return, a callee local, while loop: no priority moves (all fold).
 WIP_FUNC(0x4A1500)
 int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 {

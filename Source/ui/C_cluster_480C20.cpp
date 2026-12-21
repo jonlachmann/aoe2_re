@@ -156,6 +156,10 @@ struct S47C270Map {
 // loads height before width (swapping the operands changes nothing).
 extern float g_61c598;            // 1.0f
 // WIP: 38 instructions differ (was 40; permute: field pointer f10p = &t->f10 for the zero store). Left: delete-block cached pointers and shade alloc load order.
+// 2026-12-21 wave 3: both last deletes cached (`T* p = m->s8ef4/obst`): 28 (orig shape for the
+// deletes, but #-1 -8 takes ebx over #1 -9: #1 is live through the rows/elev/Refresh blocks and
+// needs +2, or #-1 -1). Cross of cached x {h*w, w*h} x {Refresh locals, RefreshAll} x {elev store
+// forms} x {row-offset local, rows[height] local} x {s8ef0 new local}: 15..63, none below 15.
 WIP_FUNC(0x47C270)
 void C_vt6213C0::Resize_47C270(int w, int h)
 {

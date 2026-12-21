@@ -1744,6 +1744,13 @@ void C_vt622368::LoadState_4AB560(int stream)
 // ebx in the item loop and flag lives in memory; the original has flag in ebx (reloaded at the
 // latch) and reads players from its home. Tried: a gameMode local, players/flag test spellings,
 // the stance-loop id forms (S1/S3 53), sc forms: all 23. Needs flag +1 or the piece -1.
+// 2026-12-21 wave 3 (prio log per block): the flag piece lives blk0..the stance `flag == 0`
+// test, the players piece from the item loop to the end; both 20, players wins on tie 127/96.
+// `short k = 0;` before the stance test (or before the 0x24 read) puts k's def in the flag-test
+// block (N 3 -> 4: flag 22, players 19) and every register then matches, but VC6 hoists the
+// `xor eax,eax` above `test ebx,ebx` (blk 3); `flag == 0 && 0 < n` gives the same RA with an
+// explicit `cmp [n],bx` guard (blk 3). Named found-loop calls lower flag (18); named sc/v/players
+// copies, int* players, the found loop as for/break, score/final-call forms: no move.
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {

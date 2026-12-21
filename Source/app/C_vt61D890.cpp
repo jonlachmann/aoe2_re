@@ -3783,6 +3783,9 @@ int C_vt61D890::CurrentPath_419820()
 // n = count - 1, an inline Last(list, n) helper (worse). W8-6: reusing the
 // loop counter `i = count` for the last point: same 37.
 // WIP: 21 instructions differ (was 37; permute: parenthesised GetAt(n - 1).z). Left: original recomputes n - 1 for each GetAt call; VC6 CSEs it into one register.
+// 2026-12-21 wave 3: n - 1 spellings mixed per call (n - 1u, (unsigned)n - 1, n - (char)1,
+// ~0 + n, n - 1L), an inline Last(list, n) helper at 1..3 sites, without the z parens: 21..41.
+// The parens are against the binary (orig pushes z as an int copy) but score better (21 vs 37).
 WIP_FUNC(0x419850)
 int C_vt61D890::ReplayPath_419850()
 {
