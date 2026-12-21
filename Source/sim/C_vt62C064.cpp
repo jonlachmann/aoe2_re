@@ -1536,6 +1536,10 @@ float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
 // accessor, and the first also ra's (accessor sweep + 12-combination cross product); the e Lerp's ra
 // record through Rec_5AFE40 (greedy accessor search): 74 -> 72. Left: frame
 // slot numbering (start/w/acc and friends one slot off) and the rb/y register story above.
+// 2026-12-21 (wave 6, 72 -> 30): bc read right before the e Lerp, after `int ea = ..` (the e Lerp's
+// arguments as locals in left-to-right order) and the first Lerp's ra height as an `int ha` local
+// (declmove.py: each declaration moved through its block; argloc.py). Left: frame slot numbering of
+// p/k/hi and friends, the else arm's Lerp argument loads (ha/hb locals or plain chains: 39..49).
 static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
 static inline S5B08F0* Rec_5AFE40(S5B0910* r) { return r->rec_20; }
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
@@ -1593,10 +1597,10 @@ void C_vt62C064::DrawTimeline_5AFE40()
                         b->render_area_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_0,
                                                   ra->rec_20->field_8, fill);
                 } else if (mode_1c4 == 1) {
-                    float h = Lerp_5AFDB0(RecF8_5AFE40(ra), RecF8_5AFE40(rb), w, k);
+                    int ha = RecF8_5AFE40(ra);
+                    float h = Lerp_5AFDB0(ha, RecF8_5AFE40(rb), w, k);
                     int hi = (int)h;
                     acc += h - hi;
-                    int bc = rb->rec_20->field_c;
                     if (acc >= 1.0) {
                         acc -= 1.0f;
                         hi++;
@@ -1607,7 +1611,9 @@ void C_vt62C064::DrawTimeline_5AFE40()
                     if (p >= lastPlayer_1c8 - 1 && y + hi < lim)
                         hi = lim - y;
                     int x = start + k;
-                    int e = (int)Lerp_5AFDB0(Rec_5AFE40(ra)->field_c, bc, w, k);
+                    int ea = Rec_5AFE40(ra)->field_c;
+                    int bc = rb->rec_20->field_c;
+                    int e = (int)Lerp_5AFDB0(ea, bc, w, k);
                     if (e < 1 && bc > 0)
                         e = 1;
                     b->render_area_20->VLine_461400(x, y, e, fill);
