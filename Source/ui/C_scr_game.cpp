@@ -455,6 +455,9 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // edi, the dying &f_1134), the f_113c loop pointer through eax (`lea eax; mov ebp,eax`; a p walk
 // and p[i] compile the same), the f_116c->f_dc re-tests (ours threads them; one || chain is the
 // same code), the dropped 0x42D580 dead store (a block-scoped int and hk: still dropped).
+// wave 5 2026-12-21 (blk 15 -> 8): the first f_116c->f_dc test through an inline accessor
+// (accg sweep; all three sites also 8, the second or third alone 15).
+static inline int Dc116c_4D70C0(C_scr_game_4D70C0* t) { return t->f_116c->f_dc; }
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -979,7 +982,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
         f_dc = 1;
         return;
     }
-    if (!f_116c || f_116c->f_dc)
+    if (!f_116c || Dc116c_4D70C0(this))
     {
         f_dc = 1;
         return;

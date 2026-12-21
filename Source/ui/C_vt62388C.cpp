@@ -87,6 +87,9 @@ public:
 
 // Remaining: 3 instructions differ (inc ecx vs lea eax,[ecx+1] for j > ya+1);
 // tried operand orders, casts, parens, helpers, named ya1; park.
+// w5 (2026-12-21): `ya + 1 < j` (3 -> 2): the original's ya+1 then goes to a
+// second register (`lea eax,[ecx+1]`), ours `inc ecx`; the x arm's `i > xa + 1`
+// is `inc ecx` in both. Identity/pointer accessors on ya, `1 + ya`, `ya < j - 1`: 3..6.
 WIP_FUNC(0x4C3110)
 unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {
@@ -114,7 +117,7 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
     int i1 = x + d;
     for (int j = j0; j <= j1; j++) {
         if (j < 0) {
-            if (j - 1 > ya)
+            if (ya + 1 < j)
                 count += 3;
         } else if (j >= h) {
             if (j < yb - 1)
