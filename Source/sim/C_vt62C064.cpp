@@ -890,8 +890,10 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 #include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 static inline C_vt62D238* T5AEE00W() { return g_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
-WIP_FUNC(0x5AEE00)   // 625/625 (wave 8: `first = 1; sub = 0;` order fixes the immediate-0 store and size): left: const 1 web 1 colours ecx after wait0 web 2 (prio 24) takes eax; original wait0 ecx / const eax, so field_1c8/const/skip-test registers rotate; arithmetic, frame slots and x87 order match (tried: arg locals, decl orders, `lastPlayer_1c8 > p`, permute 6x60)
-// W9-5: ralog: #1 web 1 prio 12 < wait0 web 2 prio 24, so wait0 takes eax first; an inline AtLeast1() clamp (70) and `if (wait0 < 1)` (33, same) don't change it.
+// 2026-12-21 (wave 6): MATCH. No wait0 local (`wait = si - 1` written at both sites; unname.py, 24 -> 2:
+// the named local was the wait0 web that took eax), and the double-step decrement as
+// `acc2 = (float)(acc2 - 1.0)` (fstp before the w++ like the original; `-=` scheduled the inc between).
+MATCH_FUNC(0x5AEE00)
 void C_vt62C064::FillColumns_5AEE00()
 {
     int out;
@@ -904,8 +906,7 @@ void C_vt62C064::FillColumns_5AEE00()
     }
     int cnt = 0;
     int si = (int)skipf;
-    int wait0 = si - 1;
-    int wait = wait0;
+    int wait = si - 1;
     if (wait < 1)
         wait = 1;
     float frac1 = skipf - si;
@@ -931,7 +932,7 @@ void C_vt62C064::FillColumns_5AEE00()
                 any = 1;
         }
         if (skipping == 1 && any != 1 && skipped < skip_1d0 && cnt >= wait) {
-            wait = wait0;
+            wait = si - 1;
             if (wait < 1)
                 wait = 1;
             acc1 += frac1;
@@ -947,7 +948,7 @@ void C_vt62C064::FillColumns_5AEE00()
             int w = sc;
             acc2 += frac2;
             if (acc2 >= 1.0) {
-                acc2 -= 1.0;
+                acc2 = (float)(acc2 - 1.0);
                 w++;
             }
             x += w;
