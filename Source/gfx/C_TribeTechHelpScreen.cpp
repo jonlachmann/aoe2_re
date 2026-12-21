@@ -2896,6 +2896,10 @@ void C_TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // after the guard), `step + scale + y` in the loop (C2 hoists step + scale), `scale = (fdd8)` gives the
 // original's fld/fstp copy. Left: the guard loads the count byte into dl (orig `cmp byte [eax],0`) and
 // one rr pick in the row loop. Idx types/orders, endless-for/while exits, early-exit layouts: 5..60.
+// 2026-12-21 wave 6 (5 -> 2): the row argument as a local (`TTechRow* r = &rows_804[i];`, argloc) fixes
+// the row-loop pick. Left: Riscify splits the guard's `cmp byte [eax],0` into dl (busy eax/ecx/esi, edx
+// free); the original keeps the memory compare. for-init/while/do-while/top-exit, unsigned idx, an
+// `if (count)` wrapper (29), early returns (4..19): no change.
 WIP_FUNC(0x456840)
 void C_TribeTechHelpScreen::M_456840()
 {
@@ -2909,7 +2913,8 @@ void C_TribeTechHelpScreen::M_456840()
         int* rec = (int*)&tech_80c->arr_4[idx];
         float max = 0;
         for (int i = 0; i < rowCount_800; i++) {
-            float h = (unsigned short)RowHeight_456980(rec, &rows_804[i]);
+            TTechRow* r = &rows_804[i];
+            float h = (unsigned short)RowHeight_456980(rec, r);
             if (h > max)
                 max = h;
         }
