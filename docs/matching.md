@@ -2655,3 +2655,55 @@ force over which variable each loop uses or the order of independent increments.
 - Tool hygiene: a script that reads a TU as latin-1 must also write it as latin-1 (a UTF-8 write of the
   decoded text turns every em dash in the comments into mojibake; compile results do not change, so it
   goes unnoticed until the diff).
+
+## Lessons from wave 5 (2026-12-21)
+- (agent B, ui screens 0x4B..0x51) **Accessor sweep over bare `this` members at all sites (0x4B5320, parked 12
+  -> MATCH).** A pure colour-order WIP (src/s pointer locals swapped between ebx/ebp, "no natural lever" in
+  four waves) matched with every read of the short member `caret_1d4` through `static inline short
+  Caret(C_pnl_inp* p) { return p->caret_1d4; }`; any single site alone changed nothing. accx (C4/t/accx.py)
+  found it only because the body had few pointer chains: it truncates its candidate list (MAXC) and bare
+  members come last. Run the member pass on its own (`ONLYTHIS=1`, scratchpad/B5/tools/accx5.py).
+- **`self = this` plus ONE `self->` read fixes a SIB key order (0x4B1E60, parked 2 -> MATCH).** The last
+  miss was `lea ecx,[eax+ecx+1]` with +0x110/+0x118 loaded in the wrong order (C2's commutative-add key:
+  CSE address temp ids, the SIB section). `C_vt622744* self = this;` as the first statement and `int old =
+  self->drop_state_108;` matched; the accx `MODE=self` sweep found ~10 early single sites that all work,
+  while self at the faulty `cw` statement itself, or self for a whole block, did not. A named pointer with
+  one use is the non-padding way to shift the ids; try it on any SIB-order WIP before pads.
+- **Adjacent independent statements, swapped (scratchpad/B5/tools/swapadj.py).** Trying every swap of two
+  adjacent one-line statements found 0x50A060 (`g->field_424 = r;` before `g->field_428 = 0;`, 20 -> 18,
+  then MATCH, below) and 0x4F8000's `teams++` before the `used[] = 1` store. Source order is not asm order:
+  the binary stores +0x428 first. Most other hits swapped two calls or a call and a store and so changed
+  the original's call order (0x4F3B70 71 -> 60, 0x4C7900 97 -> 72, 0x501F70, 0x4F1440): reject those.
+  One kept on purpose (documented in its note): 0x4C0380 60 -> 23 calls Unlink before the store the
+  original does first; the reload after the call adds a `this` use and the whole first half then matches.
+- **Cross product of equivalent spellings of one pointer read (0x50A060, 18 -> MATCH).** The master
+  pointer was read as `m`, `(*masterp)` and `u->master_18`; trying each of the three spellings at the test
+  and the two `n =` reads (27 compiles) gave two exact matches (the test through `u->master_18`, the reads
+  through the slot pointer). The four SIB pads of an earlier wave are still needed there (without: 2).
+- **Undo the permuter's split loop counters (0x4F8000, 66 -> 5).** `int i_s1 = i; for (i_s1 = 0; ..) ..;
+  i = i_s1;` was a permuter artefact; the plain `for (i = 0; ..)` gave 7. Grep WIP bodies for
+  `_s1`/`tmpN`/`fpN`: most kept ones are real gains (0x4BAFB0 wood_s1/s2, 0x4E6C30 fp1: removing them costs
+  2..15), this one was not.
+- **A rep-stosd neighbour loop in index form: declare the counter early and copy through a named sum
+  (0x4F8710, parked 13 -> 4).** The original zeroes the counter (`xor edx,edx`) before two `rep stosd` fills
+  and runs `lea eax,[edx+1]; mov [esp+edx*4+0x1c],eax; mov edx,eax` (no strength reduction): `int c = 0;`
+  before the fills plus `while (c < 8) { int v = c + 1; colors[c] = v; c = v; }`. Every for/while/unsigned
+  counter form strength-reduces to a pointer.
+- **Fail arm as `if (!r) { fail(.., r, ..); return 0; }` (0x4F8710).** With `if (r) goto ok; fail(.., r,
+  ..); return 0; ok:` VC6 laid the fail block out last and pushed a propagated `0`; the guarded block is
+  inline after `jne` like the original and pushes `eax`.
+- **An index loop beats a pointer walk for register roles (0x511830, 30 -> 21)**, although C2 then rebuilds
+  the row base per outer iteration (the original walks one pointer across both loops).
+- Symbol-counter TU (C_scr_sed.cpp): two accessors and one removed local moved 0x51A2E0 4 -> 8; padscan
+  found SymPad 11 (and 19) for 4 again.
+- **A slot pointer to a spilled local (0x4C3110, 3 -> 2).** `int* pya = &ya; if (j > *pya + 1)` (ya lives in a
+  stack slot, the original reloads it there) is the only spelling that keeps the arm's block shape; `ya + 1
+  < j` costs 6. A local-slot sweep over the other WIPs (B5/tools/localslot.py) found nothing else; C2
+  copy-propagates `&count`-style pointers to register locals (0x4E9C20).
+- Re-measure the applied edit in the real file before the commit: rep2-style tools number the base 0 and
+  the alternatives from 1, and an off-by-one read of that list committed a 3 -> 6 edit here first.
+- Found nothing: a slot-pointer sweep (`T** pp = &E; (*pp)` per read site, B5/tools/slotx.py), `&param`
+  pointers (`RmsCmd** pc = &cmd`: byte-identical), accessors on `*(int*)((char*)this + K)` macro reads,
+  on struct fields of a local or an indexed member array, and on member arrays (all byte-identical: only
+  loads through a pointer or `this` change the IL), break/return flips that skip a shared `beep; return 0`
+  tail (retshape is semantics-blind: its 0x4B3DB0 "gain" dropped the beep).
