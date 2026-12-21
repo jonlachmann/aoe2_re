@@ -155,6 +155,9 @@ int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 // if (orientation != 1) arm order, compare spelling, permute.py (10 rounds).
 // 2026-12-17 prio hits: y vs x tie only (-21, tie 333/332 from the right-to-left pushes of M_4A1D50(x, y));
 // end store order and guided_search --prio (29 compiles) move neither. Note the volatile dead load above.
+// wave 3 2026-12-21 (blk 35 -> 8): without the x arm's volatile read (y arm keeps it) x/y get the
+// original's ebp/ebx; volatile in both arms 35, in neither 50, plain `if (d > 0) thumbMinX_13c;`,
+// `lim = thumbMinX_13c` forms are all dropped by C2 (8). Left: only the x arm's dead `mov ecx,[+0x13C]`.
 WIP_FUNC(0x4B8FA0)
 int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 {
@@ -240,8 +243,6 @@ int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
         if (orientation_1b8 == 1)
         {
             int d = x - lastX_150;
-            if (d > 0)
-                *(volatile int*)&thumbMinX_13c;   // the original's dead load (see WIP note)
             if (thumbX_138 == thumbMinX_13c && d > 0 && x < grabX_144 + thumbX_138)
                 break;
             if (thumbX_138 == thumbMaxX_140 && d < 0 && x >= grabX_144 + thumbX_138)
