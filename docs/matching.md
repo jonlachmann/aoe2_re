@@ -2220,6 +2220,32 @@ force over which variable each loop uses or the order of independent increments.
   table; fadd st(1); ... fstp st(0)`: the converted value stays on the FPU stack and is popped at the end),
   but its table-index load then lands in eax after the conversion store instead of ecx before it (34 vs 29);
   both halves together are still open.
+- (agent D, sim) **A named local for a sub-expression adds a range to its block, and N moves two priorities at
+  once (0x55D580, 22 -> MATCH).** prio.sh: a use in a block earns ~2*N*bw, a range only live through it loses
+  N*bw. `int cy = y * 4 / height_2b0;` before `cells[cx][cy].f0++` raised that block's N 7 -> 8: the x*0x1C
+  temp's live-through term went -14 -> -16 and x's use +28 -> +32, both 264, and x won the tie (esi) like the
+  original. When ralog shows two ranges a few points apart, look for a block where one is used and the
+  other only live through, and split an expression there into a local. (Same body: `i++, tiles++` in the
+  for increment fixed the loop-end load order i-before-tiles; `tiles++` as the last body statement loads
+  tiles first.)
+- **Float copies from the same object get interleaved; a source pointer keeps the loads first (0x5774F0,
+  37 -> 26).** `SetTarget(g, g->f104, g->f108, g->f10c)` storing to g->x_114.. was fld/fstp per field: C2
+  proves same-base fields apart. `float* sp = &g->f104; SetTarget(g, sp[0], sp[1], sp[2]);` gives the
+  original's fld z, fld y, fld x, then three fstp (same as when the source is another object).
+- **A record copy instead of scalar copies stops a CSE (0x562620, 23 -> 18).** The original re-read x1_10 in
+  both arms after `cmp x0,[x1]`; `e->x1 = nd->x1` scalar copies CSE'd x1 into a register (and that took ebp
+  from n). Copying the (x, y) pairs as one 8-byte record (`e->p0_18 = nd->p0_8`, anonymous-union views in
+  the header, no offset change) re-reads it and also brought back the `add [esi+0x14], edx` RMW.
+- **Old WIP notes can read the diff backwards.** 0x57D850's note said the original computes cap+32 in ecx and
+  copies it; left = original shows the opposite (`lea ebx,[ecx+0x20]`), and the matching shape was one
+  plain spelling away. 0x52B670's guided `r >= right` swap was against the binary (`cmp cx,[r]; jg` =
+  `right <= r`). Re-read the left column before trusting a note's "orig ..." claim.
+- Cross-jump/layout puzzles (0x549B20, 0x53ECA0, 0x53FE60, 0x404850, 0x543560): C1 normalises
+  return/break/goto/`if (0)` spellings of a tail to the same IL, so they rarely move FlowOpts; an inner
+  `break` threads to the same join as `return 0`. Don't spend more than a few compiles on spellings there.
+- Scratch dirs: keep helpers in a per-agent subdirectory; a crossf.py-style script (replace text in the whole
+  scratch TU, compile, print blk per combination) made the 2-4 spelling cross products cheap. Count a missing
+  `blk` as a compile error, not as 0 (`[N/N] MATCH_FUNCs OK` still prints when the target fails to build).
 - (agent E, sim 0x58..0x5C / engine-late) **Apply a split-call lever at every site at once (0x595060, 30 ->
   MATCH).** `int id = ...; Find_(id)` had been tried per loop (one site 39 -> 30, all four loops 123). A 2^5
   script over the five Find_ sites (four loops plus the two inline Back_ helpers) matched only with the local
