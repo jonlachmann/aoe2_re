@@ -1615,7 +1615,11 @@ typedef int (__cdecl *SedSprintf1)(char* dst, const char* fmt, int v);
 // close-WIP 2026-12-18: the scoped scn only trades the case-9 miss (orig keeps &c08[0] CSE in ebx, counter on
 // the stack; without scn: 14). tab is a split param range (ralog: pieces L1641 x2 + L2079): orig reloads it in the
 // latch, ours at the loop head + exit. do-while / while loop forms (7), `pass != 0` arm first (11), show = pass (299).
-WIP_FUNC(0x507F10)
+// wave 2 2026-12-21 (parked blk 7 -> MATCH): call results passed as call arguments are named
+// (`{ int res = ...; f(res); }`) in ten statements; any six of them flip the colour decision that
+// split the tab parameter (a function-wide count effect, not one block), and the old `scn` pointer
+// local in the SetName group then loads too early, so that statement is back to its plain form.
+MATCH_FUNC(0x507F10)
 void C_scr_sed::M_507F10(int tab)
 {
     char buf[20];
@@ -1691,7 +1695,7 @@ void C_scr_sed::M_507F10(int tab)
             if (show)
             {
                 field_a20->SelectByValue_4B2810(0);
-                field_a20->M_4B28B0(g_6645c4->Get_5BAEA0());
+                { int res = g_6645c4->Get_5BAEA0(); field_a20->M_4B28B0(res); }
             }
             break;
         case 3:
@@ -1722,7 +1726,7 @@ void C_scr_sed::M_507F10(int tab)
             field_aa0->SetActive_14(show);
             if (show)
             {
-                field_a30->M_4B2730(field_eb4->scn_6c->Age_5C1A40(player_sel_8f8 - 1));
+                { int res = field_eb4->scn_6c->Age_5C1A40(player_sel_8f8 - 1); field_a30->M_4B2730(res); }
                 PlayersTab_5099A0(player_sel_8f8, 0, 1);
                 field_a54[0]->SetActive_14(1);
                 ctl_parent_914->SetCurrChild_4A1DD0(0);
@@ -1774,7 +1778,7 @@ void C_scr_sed::M_507F10(int tab)
             {
                 rec_filter_8f0 = 1;
                 ((T507F10Self*)this)->M_509F70(player_sel_8f8);
-                M_50A060(field_ad0->GetCurLine_4BCE60());
+                { int res = field_ad0->GetCurLine_4BCE60(); M_50A060(res); }
                 SetCurrChild_4A1DD0(field_ad0);
                 M_509000();
                 g_6645c4->slot_004(g_6645c4->field_1DC, 4);
@@ -1886,9 +1890,9 @@ void C_scr_sed::M_507F10(int tab)
                 for (i = 0; i < 4; i++)
                     field_c08[i]->SelectByValue_4B2810(0);
                 ctl_parent_914->SetCurrChild_4A1DD0(field_c08[0]);
-                field_c08[0]->M_4B2730(SEDCTL(field_c08[0])->M_4B2A30(field_eb4->scn_6c->M_4CE6A0()));
-                field_c08[1]->M_4B2730(SEDCTL(field_c08[1])->M_4B2A30(field_eb4->scn_6c->M_4CE6B0()));
-                field_c08[2]->M_4B2730(SEDCTL(field_c08[2])->M_4B2A30(field_eb4->scn_6c->M_4CE6C0()));
+                { int res = SEDCTL(field_c08[0])->M_4B2A30(field_eb4->scn_6c->M_4CE6A0()); field_c08[0]->M_4B2730(res); }
+                { int res = SEDCTL(field_c08[1])->M_4B2A30(field_eb4->scn_6c->M_4CE6B0()); field_c08[1]->M_4B2730(res); }
+                { int res = SEDCTL(field_c08[2])->M_4B2A30(field_eb4->scn_6c->M_4CE6C0()); field_c08[2]->M_4B2730(res); }
                 int v = SEDCTL(field_c08[3])->M_4B2A30(field_eb4->scn_6c->M_4CE6D0());
                 if (v == -1)
                 {
@@ -1899,10 +1903,10 @@ void C_scr_sed::M_507F10(int tab)
             }
             else
             {
-                { T514Scn* scn = field_eb4->scn_6c; scn->SetName156c_4CE3C0(field_c08[0]->M_4B27A0()); }
-                field_eb4->scn_6c->SetName164c_4CE400(field_c08[1]->M_4B27A0());
-                field_eb4->scn_6c->SetName172c_4CE440(field_c08[2]->M_4B27A0());
-                field_eb4->scn_6c->SetName180c_4CE480(field_c08[3]->M_4B27A0());
+                field_eb4->scn_6c->SetName156c_4CE3C0(field_c08[0]->M_4B27A0());
+                { int res = field_c08[1]->M_4B27A0(); field_eb4->scn_6c->SetName164c_4CE400(res); }
+                { int res = field_c08[2]->M_4B27A0(); field_eb4->scn_6c->SetName172c_4CE440(res); }
+                { int res = field_c08[3]->M_4B27A0(); field_eb4->scn_6c->SetName180c_4CE480(res); }
             }
             break;
         case 5:
@@ -1936,7 +1940,7 @@ void C_scr_sed::M_507F10(int tab)
             if (show == 0)
             {
                 field_90c->SetActive_14(1);
-                Fill_514FE0(unit_list_kind_8ec, field_c20->M_4B29F0());
+                { int res = field_c20->M_4B29F0(); Fill_514FE0(unit_list_kind_8ec, res); }
                 unit_list_kind_8ec = 0;
             }
             else
