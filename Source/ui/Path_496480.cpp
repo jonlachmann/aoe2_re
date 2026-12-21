@@ -1020,7 +1020,9 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 // WIP: 427 instructions differ (was 451; permute: decl reorders iter/expansions and flag/goalIdx, swapped Prep/bdx, comm swap radius+b0, temps tmp1/tmp2 h_14, paren remove nHits cond; cleaned tmp2; kept tmp1 for gain). Left: register/scheduling differences.
 // 2026-12-21 wave 4 (399 -> 379): node->y through an inline accessor in the Line_49BF00 call (accx.py;
 // node->x there 381, both 407; adding the vertex_20 accessor at the goalIdx Find: 373 but flat 414).
+// 2026-12-21 wave 5: took that vertex_20 accessor (379 -> 373).
 static inline float NY496480(Node_496480* p) { return p->y; }
+static inline int NV496480(Node_496480* p) { return p->vertex_20; }
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
@@ -1310,7 +1312,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     goto finish;
                 }
                 if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(node->vertex_20) >= 0) {
-                    goalIdx = obs[goalObs]->Find_4937A0(node->vertex_20);
+                    goalIdx = obs[goalObs]->Find_4937A0(NV496480(node));
                     if (goalIdx < 0)
                         node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
                     found = 1;
