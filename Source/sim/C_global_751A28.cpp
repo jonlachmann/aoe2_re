@@ -174,6 +174,9 @@ extern float g_61d990;   // 100.0f
 static inline C_vt62D238* W() { return g_6645c4->world_41C; }
 // WIP: 29 instructions differ (was 31; permute: ternary for sflag_2c = f1c == 1 ? 25.0f : 0). Left: tot stays on x87 instead of spilling to dead ai slot + colour order.
 // guided search 2026-12-17: blk 26 -> 22 via L229: ternary `c->f1c == 1 ? 25.0f : 0` -> if/else of two statements
+// 2026-12-21 wave 3 (22 -> 6): the +0x1315 test indexes ai->a1315[player] (C_cluster_55FA40 header array)
+// instead of the t pointer: (1) fixed. Left: (2) tot kept on x87 across the class-0x1B test (orig: fst to the dead
+// ai arg slot, reload); 6 tail spellings (nested if, !(<), goto next, master local, else goto) no change.
 WIP_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {
@@ -206,7 +209,7 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
                     c->total_30 = 99.9f;
                 goto next;
             }
-            if (t[0x1315] == 1 && o->master_08->id_10 == 0x114) {
+            if (ai->a1315[o->owner_0c->player_id] == 1 && o->master_08->id_10 == 0x114) {
                 c->total_30 = 100.0f;
                 goto next;
             }
