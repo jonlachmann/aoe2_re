@@ -2853,6 +2853,9 @@ int C_vt61D890::F_4175B0()
 // logic-check 2026-12-16: calls 85/84 = codegen: the original keeps a second inline `0x48F970(); test; jne` copy (+0x951), ours cross-jumps to the copy at +0x84B
 // WIP: 260 instructions differ (was 277; permute: temp tmp1 = n->caller_0 kept for gain; repaired invalid caller/tgt swap and restored neutral decl/paren/comm). Left: register/scheduling differences.
 // big-WIP wave 2026-12-17: pickwhatif --scan best 252 (no rr phase lever); the 0x1F9 shared-tail placement and the arg-load order of the V_8C/V_1BC calls are what is left besides colours.
+// 2026-12-21 wave 6 (223 -> 213): accgreedy: unit_04 through an accessor at three sites (the
+// grp F_46E810(1) test, the tgtAct V_C0 id and the 0x1FB Get_48F970 test).
+static inline S417A40Obj* U417A40(S417A40AI* p) { return p->unit_04; }
 WIP_FUNC(0x417A40)
 int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
@@ -2894,7 +2897,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
             break;
         if (self->order_28 != -1 && self->order_28 != 0x2C7 && self->unit_04->owner_0c->Get_48F970() == 0)
             break;
-        if (grp != 0 && self->unit_04->owner_0c->Get_48F970() == 0 && grp->F_46E810(1) == 0)
+        if (grp != 0 && U417A40(self)->owner_0c->Get_48F970() == 0 && grp->F_46E810(1) == 0)
             break;
         if (self->unit_04->owner_0c->Get_48F970() == 1 && self->order_28 == 0x2C1 && obj->owner_0c->player_id != 0)
             break;
@@ -2946,7 +2949,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
             if (ut != 0xD && ut != 0x36 && ut != 0x16)
                 break;
         }
-        char tgtAct = tgt->Act_52BDA0() != 0 && tgt->Act_52BDA0()->V_C0(self->unit_04->id_04, 1) != 0;
+        char tgtAct = tgt->Act_52BDA0() != 0 && tgt->Act_52BDA0()->V_C0(U417A40(self)->id_04, 1) != 0;
         if ((tgt->V_124() == 0.0f || self->unit_04->V_120(tgt) == 0.0f) && !tgtAct && r == 1) {
             if (self->order_28 == 0x2C7)
                 self->F_419820();
@@ -3063,7 +3066,7 @@ int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
     case 0x1FB:
         if (self->order_28 == 0x2BC && n->p1_c == 600) {
             if (self->V_D8(0) == 5) {
-                if (self->unit_04->owner_0c->Get_48F970() != 0
+                if (U417A40(self)->owner_0c->Get_48F970() != 0
                     && self->V_8C(self->tx_3c, self->ty_40, self->tz_44, self->range_48 + 2.0f, 1, 0) != 0) {
                     self->field_50 = self->order_28;
                     self->order_28 = -1;
