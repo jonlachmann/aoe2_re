@@ -2649,6 +2649,7 @@ extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
 // 2026-12-21 wave 3 (122 -> 98): (3) fixed: `g->sub_f8 = 6` through an inline setter; C2 then reloads sub_f8
 // for the 0x570BF0 call like the original (the store and the load no longer share a base expression).
 // Pass-1 tail shapes (continue/if-ok/switch) unchanged at 98.
+// 2026-12-21 wave 6 (98 -> 96): the task-8 target id named before the Get_410F20 call (argloc sweep).
 static inline void SetSub_5787C0(T629C5CGroup* h, int v) { h->sub_f8 = v; }
 WIP_FUNC(0x5787C0)
 void C_vt629C5C::Groups_5787C0()
@@ -2784,7 +2785,8 @@ void C_vt629C5C::Groups_5787C0()
             }
         }
         if (g->sub_f8 == 8) {
-            if (!player_f4->Get_410F20(g->f_fc)) {
+            int fc = g->f_fc;
+            if (!player_f4->Get_410F20(fc)) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
                 g->f_fc = -1;
