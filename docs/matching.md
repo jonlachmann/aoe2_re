@@ -2707,3 +2707,48 @@ force over which variable each loop uses or the order of independent increments.
   on struct fields of a local or an indexed member array, and on member arrays (all byte-identical: only
   loads through a pointer or `this` change the IL), break/return flips that skip a shared `beep; return 0`
   tail (retshape is semantics-blind: its 0x4B3DB0 "gain" dropped the beep).
+- (agent A, gfx/game/xaudio) **A loop guard that jumps to the wrong return copy: put the exit test at the top
+  of an endless `for` (0x457460 and 0x4575E0, 1 -> MATCH each; 0x43A0C0 40 -> 34).** The search loops'
+  zero-trip `jbe` went to the found path's `return result` copy (laid out last) where the original jumps to
+  the copy right after the loop; jumps.sh showed the after-loop return merged into the found path's (a
+  whole-block candidate always becomes the jumper). `for (i = 0; ; i++) { if (i >= n) return result; ..
+  goto found; }` gives the original's layout; every break/goto/return/do-while shape of the classic `for`
+  had stayed at 1. Script: scratchpad/A5/tools/loopx.py tries the top-exit form (`break`, and the return
+  that follows the loop) for each for/while in a WIP.
+- **`if (!f()) return 0; return 1;` in both arms of an if/else folds to neg/sbb/neg; the original's
+  `test/jne` with two epilogues is `return 0` per arm and one `return 1` after the if/else (0x439BD0,
+  12 -> MATCH).** Every single-arm spelling (ternary, `!= 0`, flags, bool, `r` locals) folded or set a
+  flag. Script: A5/tools/tails.py hoists the identical last statement of both brace arms of an if/else
+  (and duplicates a following `return X;` into both arms); over the pool it also moved 0x468CF0 78 -> 58
+  (a `pts[i].z = lo->z` written once after its if/else).
+- **Callee-saved pushes sunk into one switch arm = the cases returned on their own (0x468CF0, 58 ->
+  MATCH).** The original pushes ebx/esi/edi before the `switch (n)` (each case pops all four); ours pushed
+  ebx/edi only on the default path (VC6 shrink-wraps the saves into the only arm that uses them when the
+  other arms end in their own `return 1`). Writing the cases with `break`, the rest of the function as the
+  `default:` case and one `return 1` after the switch puts the saves before the switch (58 -> 10). A scan of
+  the --func diffs for mismatched `push/pop ebx|esi|edi|ebp` lines (A5/tools/pushscan.py) lists the
+  candidates; most hits are plain register-role swaps.
+- **`fst [a]; fstp [b]` in the original = the same expression assigned twice, not `a = E; b = a;`
+  (0x468CF0).** With `carry = E; pts[i].x = carry;` C2 either kept carry on the x87 stack for the whole
+  loop (initialised before it) or stored it and copied it with integer movs (no initialiser). `carry = E;
+  pts[i].x = E;` (E written twice, CSE'd) gives `fst carry; fstp pts`, and with that carry stays a memory
+  variable even with its `carry = 0.0f` (stored from the #0 register like the original). The last 8 were
+  store orders (`side = k` after the point stores, a 2^5 cross product), and side 3's z store back in both
+  arms (the hoisted form had moved the IV bias).
+- **Wave 4's `off += K` lesson again, plus the early return (0x456840, parked 21 -> 5).** `rec = arr + o`
+  with `o += 0x90` in the loop header became `&arr_4[idx]`; dropping the `if (count <= 0) { feec[0] = 0;
+  return; }` let the loop's own guard jump to the original's separate `feec[0] = 0` epilogue copy (the
+  saves are sunk past the guard); `float scale = (fdd8);` gives the original's fld/fstp copy (a plain copy
+  is an integer mov).
+- **Call-argument pushes above a `je` in the original = head merging of two arms that both start with
+  the same call (0x46C770, 50 -> 40).** Both arms of `if (t) {d = t->Dist(p..); tests} else {d =
+  u->Dist(p..); tests}` push the same three slot coordinates; the original computes d in its own if/else
+  and then tests `if (t)` again (VC6 threads the second test): `if (t) d = t->Dist(..); else d =
+  u->Dist(..); if (t) {..} else {..}`.
+- Sweeps that found nothing in this pool: retshape.py (break <-> return 0, 51 WIPs), accx.py (any member
+  read through an inline accessor; slow on the big game TUs, no hit in the WIPs it finished) and
+  `v = E; T = v;` -> `T = E;` (A5/tools/dupx.py; it does not check E for calls, so read a hit before
+  applying it). An adjacent-statement swap sweep (A5/tools/swap2.py: call-free assignments that do not
+  mention each other's target) gave two small ones: 0x459090 57 -> 51 (`step = k;` before the colour
+  load in all three switch cases; one or two of them alone: 54/57) and 0x455D00 23 -> 20 (top before bot
+  in both arms, found in two passes: rerun the sweep after accepting a swap).
