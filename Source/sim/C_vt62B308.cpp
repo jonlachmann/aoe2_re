@@ -479,6 +479,7 @@ struct S59A0PlayerVT {
 };
 // W11: a goto-built outer loop (`outer: b = v2 - 1; ...; if (++c < 2) goto outer;`):
 // no change (20). Recommend park.
+// 2026-12-21 (wave 6, 20 -> 18): no v2 local, `b = (int)f2 - 1` in the loop (greedy unname sweep).
 WIP_FUNC(0x59A0C0)
 int C_vt62B308::M_59A0C0(int ax, int ay, TRect r)
 {
@@ -508,12 +509,11 @@ int C_vt62B308::M_59A0C0(int ax, int ay, TRect r)
 #define W59A0 ((C_vt62C9CC*)world_8ee8)
     int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     int c = -1;
-    int v2 = (int)f2;
     int v1 = (int)f1;
     int b;
     for (; c < 2; c++)
     {
-        b = v2 - 1;
+        b = (int)f2 - 1;
         for (int n = 3; n != 0; n--)
         {
             ((S4AF060Vec*)((char*)W59A0->players_4c[W59A0->curr_player_94] + 0xc0))->Add_4AEF90(v1 + c, b);
@@ -1124,6 +1124,9 @@ public:
 // wd + 1;` next to o_nw/o_n/o_ne (C2 still computes them at their uses, but the prologue now takes
 // the width in ecx and the se offset is `lea eax,[edx+1]`). Left: x1 in ebx through the x loop (the original
 // reloads it into eax at the latch and copies it to ebx after the loop), so the loop top differs.
+// 2026-12-21 (wave 6, 10 -> 9): the x loop steps `t++, x++` (t first). Left: the latch reloads t into edx
+// and x1 into eax (copied to ebx after the loop), ours t eax / x1 ebx; `row[x]` / `&rows[y][x]` per
+// iteration: 382 / 419, `x1 >= x`: 11.
 WIP_FUNC(0x59B0E0)
 void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
@@ -1158,7 +1161,7 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
         for (int pass = 0; pass < 2; pass++) {
             for (int y = y0; y <= y1; y++) {
                 M6213Tile* t = &map->rows[y][x0];
-                for (int x = x0; x <= x1; x++, t++) {
+                for (int x = x0; x <= x1; t++, x++) {
                     char cur = t->terrain;
                     if (w->IsWater_59ABF0(cur))
                         continue;
