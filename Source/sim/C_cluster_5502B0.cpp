@@ -125,14 +125,19 @@ struct T550600Ai { char pad_00[0x1030]; T550600List list_1030; };
 // constant-propagated (still cmp eax,1); build init before the a7 call drops
 // its prio to 1. Reusing the dead a3 param as build gives the orig's 4-byte
 // frame (push ecx) and 132, but build is still spilled (to a3's slot).
+// 2026-12-21 wave 5 (88 -> 50): the original keeps mark in the dead a7 arg slot ([esp+0x28]) and has
+// only `c` in its frame: build is the unused a3 param and mark aliases a7 (frame and slots now match).
+// Left: build still loses edi to key's split piece (both prio 12); prioscan on this base: best 35 (key
+// 12 -> 26 with a temp and a param forced), no match; MoveBeside arg locals 50+.
 WIP_FUNC(0x550600)
-int T5502B0List::M_550600(int kind, int key, int a3, float x, float y, int id, int a7)
+int T5502B0List::M_550600(int kind, int key, int build, float x, float y, int id, int a7)
 {
 #ifndef MATCHED_NATIVE
     if (a7 != -1)
         ai_5c0->M_56BC40(a7);
-    int build = 0;
-    int mark = 0;
+    build = 0;
+    int& mark = a7;   // the original keeps mark in the dead a7 arg slot
+    mark = 0;
     char c = 2;
     switch (kind) {
     case -1:
