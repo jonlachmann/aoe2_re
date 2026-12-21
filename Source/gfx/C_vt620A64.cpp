@@ -4202,6 +4202,10 @@ static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_i
 // 2026-12-21 wave 6 (254 -> 248): `self2 = nearest_B8->id_04` read before the FindEffect call, as the
 // original does (it stores the id to [esp+0x98] before the push). Swap-sweep hits that reverse the
 // original's call order (Inc/field_B4, fail_ret0's Reset/slot_31: 247/249) rejected.
+// 2026-12-21 wave 6 (248 -> 224): path->count_0c (two sites) and path->flags_20 (two sites) read through inline
+// accessors (accgreedy).
+static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
+static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {
@@ -4241,7 +4245,7 @@ int C_vt620A64::M_488930(int a, int b)
         int last = (ORD->flags_30 & g_621884) > 0;
         if ((g_62187c & ORD->flags_30) > 0) {
             if ((g_621880 & ORD->flags_30) > 0) {
-                if (path->count_0c > ORD->field_18)
+                if (PathCount488930(path) > ORD->field_18)
                     SetGoal_08(path->At_4A6EE0(ORD->field_18));
                 ORD->SetCategory_4A6B90(1, 0);
             }
@@ -4281,7 +4285,7 @@ int C_vt620A64::M_488930(int a, int b)
             }
         }
         if (4 == ORD->field_1c || ORD->field_1c == 5) {
-            Reached_8C(&path->At_4A6EE0(path->count_0c - 1));
+            Reached_8C(&path->At_4A6EE0(PathCount488930(path) - 1));
             TUGOrder* nx = ORD->next_04;
             if (!nx)
                 goto reset_ret1;
@@ -4456,7 +4460,7 @@ int C_vt620A64::M_488930(int a, int b)
                 delete no;
                 World()->RemovePath_5EAD90((TWorldPath*)np);
                 if (ok == 1) {
-                    if (!((g_62187c & path->flags_20.v) > 0)) {
+                    if (!((g_62187c & PathFlags488930(path).v) > 0)) {
                         slot_31();
                         ORD->Reset_4A6990();
                         return 1;
@@ -4580,7 +4584,7 @@ int C_vt620A64::M_488930(int a, int b)
 
                 continue;
             }
-        } else if (!((g_62187c & path->flags_20.v) > 0) && ORD->range_20 > 0.1f) {
+        } else if (!((g_62187c & PathFlags488930(path).v) > 0) && ORD->range_20 > 0.1f) {
             TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
             if (lp) {
                 Vector3 d6;
