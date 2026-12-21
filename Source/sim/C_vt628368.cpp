@@ -229,6 +229,8 @@ public:
     void Start_53F670(char ok);
 };
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 93 -> 47: one Notify_40(0x77) after the IsHuman if/else instead of a copy per arm.
+// 2026-12-21 wave 6 (47 -> 41): the f10c-fail block's owner test reads unit_08 directly instead of the u
+// copy (copysub sweep, one of 13 sites; a greedy over the rest and slot pointers for tid/cls: no more).
 WIP_FUNC(0x53F670)
 void C_vt628368_53F670::Start_53F670(char ok)
 {
@@ -273,7 +275,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
         }
         T53F670Res* res = ((T53F670Res*)u->player_0c->attrs);
         if (res->f10c <= 0.0f) {
-            if (u->player_0c->Get_48F970() == 1)
+            if (unit_08->player_0c->Get_48F970() == 1)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
