@@ -1354,8 +1354,10 @@ struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 // after the call); with `ty = 0` after the frame switch the rewrite is 66. The case 0/1/2 tx arm is
 // reassociated onto the compare's `left + right` CSE in every spelling (36 operand orders/parens, an
 // accessor, another base pointer, mk vs m: identical code).
-WIP_FUNC(0x5AF950)   // 1120 vs 1003: frame switch, inits and icon checks match; the label switch is a byte-indexed two-level table in the original (ours one level, also with explicit empty cases 3..8) and arms 0/2 are cross-jumped there, plus a zero register (ecx vs edi) in the size checks
-// W9-5: dropping the explicit empty `case 3..8` arms gives the original's two-level byte table (5 targets); still 175. Left: case 0/1/2 tx: VC6 CSEs `left + right` from the compare and reassociates tx to (l+r)-tw-3, the original keeps (l-tw)+r-3 and recomputes; x_08 load order; zero reg (fresh ecx) in the size checks. Swapping the compare sum to `right + left`, or `tx = l - tw; tx += r - 3;` (172, case 0 unchanged): no help.
+// 2026-12-21 (wave 6): MATCH. Unnamed tw/hw/yy/fp1/fp2 (greedy unname sweep, 61 -> 37 with `tx = ..`
+// assigned straight from the ternary, then 3), `ty = 0` with the other entry inits, and the
+// count test as its own `if (shape && count == 0)` (the original's `je` reuses the shape==0 flags).
+MATCH_FUNC(0x5AF950)
 int T5AF950View::M_5AF950(S5B0870* mk)
 {
     C_vt62C064* t = (C_vt62C064*)this;
@@ -1366,6 +1368,7 @@ int T5AF950View::M_5AF950(S5B0870* mk)
     int ix = 0;
     int iy = 0;
     int tx = 0;
+    int ty = 0;
     short frame;
     if (m == 0)
         return 0;
@@ -1412,12 +1415,12 @@ int T5AF950View::M_5AF950(S5B0870* mk)
         break;
     }
     int ok = 1;
-    int ty = 0;
     if (t->shape_15c == 0) {
         ok = 0;
         w = 16;
         h = 16;
-    } else if (t->shape_15c->count_18 == 0)
+    }
+    if (t->shape_15c != 0 && t->shape_15c->count_18 == 0)
         ok = 0;
     if (t->shape_15c != 0 && (frame >= t->shape_15c->count_18 || frame < 0))
         ok = 0;
@@ -1432,39 +1435,32 @@ int T5AF950View::M_5AF950(S5B0870* mk)
                 ok = 0;
             else
                 iy = m->y_0c + m->len_10 / 2 - h / 2;
-            int hw = w / 2;
-            if (m->x_08 + hw > t->left_18c + t->right_194)
+            if (m->x_08 + w / 2 > t->left_18c + t->right_194)
                 ok = 0;
-            else if (m->x_08 - hw < t->left_18c)
+            else if (m->x_08 - w / 2 < t->left_18c)
                 ok = 0;
             else
-                ix = m->x_08 - hw;
+                ix = m->x_08 - w / 2;
         }
     }
     switch (m->rec_00->key_00) {
     case 0: {
-        int* fp1 = &m->x_08;
         m->len_3c = strlen(m->text_40);
-        int tw = f->cw_110 * m->len_3c;
-        int tmp3 = tw + (*fp1) + 2 >= t->left_18c + t->right_194 ? t->left_18c - tw + t->right_194 - 3 : (*fp1) + 2;
-        tx = tmp3;
-        int yy = m->len_10 + m->y_0c - f->lh_114 - 2;
-        if (yy <= t->top_190)
+        tx = f->cw_110 * m->len_3c + m->x_08 + 2 >= t->left_18c + t->right_194 ? t->left_18c - f->cw_110 * m->len_3c + t->right_194 - 3 : m->x_08 + 2;
+        if ((m->len_10 + m->y_0c - f->lh_114 - 2) <= t->top_190)
             ty = t->top_190 + 2;
-        else if (yy >= t->bottom_198 + t->top_190)
+        else if ((m->len_10 + m->y_0c - f->lh_114 - 2) >= t->bottom_198 + t->top_190)
             ty = t->bottom_198 - f->lh_114 + t->top_190 - 3;
         else
-            ty = yy;
+            ty = (m->len_10 + m->y_0c - f->lh_114 - 2);
         break;
     }
     case 1: {
-        int* fp2 = &m->x_08;
         m->len_3c = strlen(m->text_40);
-        int tw = f->cw_110 * m->len_3c;
-        if (tw + (*fp2) + 2 >= t->left_18c + t->right_194)
-            tx = t->left_18c - tw + t->right_194 - 8;
+        if (f->cw_110 * m->len_3c + m->x_08 + 2 >= t->left_18c + t->right_194)
+            tx = t->left_18c - f->cw_110 * m->len_3c + t->right_194 - 8;
         else
-            tx = (*fp2) + 2;
+            tx = m->x_08 + 2;
         if (f->lh_114 + m->y_0c + 2 >= t->bottom_198 + t->top_190)
             ty = t->bottom_198 - f->lh_114 + t->top_190 - 2;
         else
@@ -1473,16 +1469,13 @@ int T5AF950View::M_5AF950(S5B0870* mk)
     }
     case 2: {
         m->len_3c = strlen(m->text_40);
-        int tw = f->cw_110 * m->len_3c;
-        int tmp2 = tw + m->x_08 + 2 >= t->left_18c + t->right_194 ? t->left_18c - tw + t->right_194 - 3 : m->x_08 + 2;
-        tx = tmp2;
-        int yy = m->len_10 + m->y_0c - f->lh_114 - 2;
-        if (yy <= t->top_190)
+        tx = f->cw_110 * m->len_3c + m->x_08 + 2 >= t->left_18c + t->right_194 ? t->left_18c - f->cw_110 * m->len_3c + t->right_194 - 3 : m->x_08 + 2;
+        if ((m->len_10 + m->y_0c - f->lh_114 - 2) <= t->top_190)
             ty = t->top_190 + 2;
-        else if (yy >= t->bottom_198 + t->top_190)
+        else if ((m->len_10 + m->y_0c - f->lh_114 - 2) >= t->bottom_198 + t->top_190)
             ty = t->bottom_198 - f->lh_114 + t->top_190 - 3;
         else
-            ty = yy;
+            ty = (m->len_10 + m->y_0c - f->lh_114 - 2);
         break;
     }
     case 9:
