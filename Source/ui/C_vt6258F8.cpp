@@ -3037,6 +3037,13 @@ extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two 
 // placed after it; ours keeps success inline and the fail epilogue after
 // (je fail), unchanged by `if (!launched)`, goto-success and launch-result
 // arg forms. (3) dup check `cmp eax,ebp` (original) vs `cmp ebp,eax` (ours).
+// wave 5 2026-12-21 (parked, blk 13 -> 4): (1) the colour counter declared before the ai/civs fills
+// (`int c = 0;`, the original's early `xor edx,edx`) and written `int v = c + 1; colors[c] = v; c = v;`
+// gives the index form; (2) `if (!launched) { MessageBox(.., launched, ..); return 0; }` gives the
+// original's fail-inline layout and `push eax`. Left: the loop compares v (`cmp eax,8` before the copy,
+// orig `mov edx,eax; cmp edx,8`; `c++`/`c = colors[c]`/`colors[c] = ++c`: 6..11) and (3): naming the
+// j-side call result (`int a = Get(j); if (Get(i) != a)`) fixes both compares but swaps ready/n
+// (ebp/ebx) in the second half (21..25 over 15 spellings and n positions).
 WIP_FUNC(0x4F8710)
 int C_vt6258F8::Launch_4F8710()
 {
@@ -3177,12 +3184,16 @@ int C_vt6258F8::Launch_4F8710()
         int colors[8];
         int civs[8];
         int ai[8];
+        int c = 0;
         for (i = 0; i < 8; i++)
             ai[i] = 1;
         for (i = 0; i < 8; i++)
             civs[i] = 0x1e;
-        for (unsigned c = 0; c < 8; c++)
-            colors[c] = (int)c + 1;
+        while (c < 8) {
+            int v = c + 1;
+            colors[c] = v;
+            c = v;
+        }
         int n = 0;
         for (i = 0; i + 1 < 9; i++) {
             int state = g_664520->PlayerState_42D580(i + 1);
@@ -3219,11 +3230,10 @@ int C_vt6258F8::Launch_4F8710()
         g_664520->SetWindow_42E3D0(g_664528);
     }
     int launched = g_6645c4->StartGame_5B7BC0(0);
-    if (launched)
-        goto success;
-    MessageBoxId_4A5CE0(0x961, launched, 0x1c2, 0x64, 1);
-    return 0;
-success:
+    if (!launched) {
+        MessageBoxId_4A5CE0(0x961, launched, 0x1c2, 0x64, 1);
+        return 0;
+    }
     if (g_6645c4->Get9AA_4217C0())
         g_664520->ResetSaveChecksum_4266D0();
     return 1;
