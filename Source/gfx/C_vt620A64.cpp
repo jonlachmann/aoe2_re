@@ -1157,6 +1157,8 @@ extern unsigned int g_620960;
 // 2026-12-20: the third test is one sqrt compared twice (orig fcom nearR; fcomp farR): `float l` for it,
 // blk 38 -> 34. Left: the first two sqrts are still CSE'd and hoisted above the ft test (orig recomputes
 // each); inline Len helpers (const&, pointer, double), a Lt(d, r) helper, double l: no change or worse.
+// 2026-12-21 (wave 4, 34): the sqrt CSE also survives reading d through Vector3* locals in one or two
+// of the three tests (26 combinations, all 34).
 WIP_FUNC(0x46C980)
 void C_vt620A64::M_46C980(int stance)
 {
@@ -2476,6 +2478,10 @@ void C_vt620A64::PickResponders_46F7B0(C_vt61CE24* target)
 // t/ebx, vptr/ebp, i/busy-home roles. Left: one rr pick: the original's InRange block loads t->id_04
 // as an rr pick (edx) before the ids_D8 base (eax); ours picks the base first (pickdiff phase break at
 // pick 4). Tried the other local orders, id at loop top, cid/uid locals, a tp copy: 13..46.
+// 2026-12-21 (wave 4, 11): pickwhatif: no single shift matches; @4+1 @8+1 gives 6, the rest is the
+// original's `mov eax,ebp; call [eax+0x128]` vptr copy for F_474800 (ours calls [ebp+0x128]). Tried
+// casts of u to C_vt627094 for either call, u2 copy, named float, direct world reads, slot/`ids` locals
+// in the InRange block, named Path/OrderTask args (3x3x4 cross product): 11..54.
 WIP_FUNC(0x46FA60)
 void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
@@ -3380,6 +3386,8 @@ int C_vt620A64::Step_470EA0(int* done)
 // original lays out clear / tail / walk-jmp-back (ours walk first: `jg clear`); `count > 0` first (63),
 // full tails in both arms (49), goto walk (30). Then the e store/copy order after FindEffect, the
 // test/or operand order on the 0x620964 flags, and rr picks.
+// 2026-12-21 (wave 4, 28): `e = 0` after the t test, goto-walk (C2 still puts walk first, `jg clear`),
+// full tails per arm (clear first: 43, the clear copy jumps forward into walk's; walk first 47).
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {

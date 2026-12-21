@@ -1024,6 +1024,9 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
 // `ff10 = SelectCiv_451DE0(); goto fwd;` at the end of both other-civ `if (f810)` arms, `fwd:` on the final return
 // (1056 vs 1050 B, blk 26: ours keeps the pc!=civ copy and noplayer jumps back; orig keeps noplayer's). Swapping
 // two stores in one arm 28, return instead of goto 47, arm order swaps 25/28. Not applied (blk worse than 8).
+// 2026-12-21 (wave 4, 8): 36-way script over the two other-civ tails (none / copy+goto inside if(f810) /
+// after it) x player-test polarity x pc==civ polarity: best 8 (the copies-in-both form 26-28 keeps the
+// pc!=civ copy in every polarity).
 WIP_FUNC(0x451440)
 int C_TribeTechHelpScreen::Notify_451440(C_vt621F6C* who, int code, int a3, int a4)
 {
@@ -3925,6 +3928,8 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 // load still folds into the post-check sub whenever h has one use.
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
+// 2026-12-21 (wave 4, 14): h through int* / an inline accessor / a self pointer, f284 through a slot
+// pointer: no change (the load still folds into the post-test sub).
 WIP_FUNC(0x459310)
 void C_TribeTechHelpScreen::DrawNodeText_459310(TTechCell cell)
 {

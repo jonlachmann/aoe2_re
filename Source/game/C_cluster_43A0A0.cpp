@@ -93,6 +93,8 @@ void Sc439CB0::SetInt_43A0B0(int v)
 // count in memory and field_20 in eax (ours spills field_20). Park.
 // W5-02: three scalars with their address taken by an empty inline helper:
 // no better (74 lines; differ stays in a register, frame 0x18).
+// 2026-12-21 (wave 4, 40): reading the never-incremented counter through a pointer to it (array or
+// scalar, at the top or at the final test) still folds it to 0 (40-42).
 WIP_FUNC(0x43A0C0)
 int Sc439CB0::Compare_43A0C0(int id, int turn)
 {

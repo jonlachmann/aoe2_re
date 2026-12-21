@@ -2493,3 +2493,34 @@ force over which variable each loop uses or the order of independent increments.
 - Full `match.py` runs in the main checkout race the other agents' runs (objects of whole ui/ TUs
   missing: hundreds of `no symbol` lines); the gate's full run in an rsync mirror of Source/ + Scripts/
   (own build/) is equivalent and race-free.
+
+## Lessons from wave 4 (2026-12-21)
+- (agent B, ui screens 0x4B..0x51) **No record-pointer local for field addresses; declare the field
+  pointers in field order (0x4C0F90 and 0x4C1240, both parked at 9 -> MATCH).** The load ctor and its save
+  twin took `r = i + list.p` (`&maps_571c[i]`) and then `&r->b_30`, `&r->b_40`, `&r->b_38` (the permuter's
+  b3-before-b2 order). Indexing the list per field (`h = &list.p[i].hdr_04; b1 = &list.p[i].b_30; b2 =
+  &list.p[i].b_38; b3 = &list.p[i].b_40;`) matched both; the old notes had each half alone (field order:
+  23, the address forms `list.p + i`, `&p[i]`, char offsets with an `r` local: 9..17) and blamed SIB temp
+  ids. Same family as cleaned-types wave 2's "index a global array directly". It is not universal: the
+  same rewrite in 0x4B7850's shape rows went 124 -> 170..188.
+- **A pointer to an int field read several times moves a whole block's registers (0x4DD780, 17 -> 8).**
+  `int* mode = &g_664520->cmdLog_1610->field_540; if (*mode == 0) {..} if (*mode == 1) ..` instead of four
+  full-chain reads gave the original's this/game/settings registers for the block (the full chain, a
+  `C_cluster_423AC0* c` local, mixed `*p`/chain/`c->` spellings (48 combos), value and pointer inline
+  accessors: 17..46). What is left there is the opposite of a CSE: the original re-reads +0x540 from memory
+  for each test (`cmp [eax+0x540],K`) while its matched sibling 0x4E45C0 CSEs the same chain into ecx;
+  no source spelling found that keeps the reads apart (making `team` address-taken does not).
+- Lever 3 (slot pointer) for an `int` field is copy-propagated away (0x4CBFC0 `int* pl = &land.left_20`:
+  byte-identical); it worked for pointer-typed fields only.
+- Scripted helpers in scratchpad B4/tools: rep.py (JSON spec: one old text, N alternatives; avoids
+  crossf.py's `||` separator clashing with C `||`), body.py (whole-body variants), padscan.py (SymPad
+  enumerator scan). Check `now matching` for the target address only: another WIP in the same TU that
+  already matches prints the same line (two false 0s here before the check was fixed).
+- What-if before rejecting a "correct but worse" reorder (0x511830): `below = field_d54` after the d54
+  call is what the original does (it reloads +0xD54) but costs 30 -> 67 because half (420) then beats
+  below (406); raforce below >= 421 gives 27 and with `_p$` <= 300 13 (prioscan: pairs only). The p
+  priority (462 vs x 412 / y 328) needs a loop shape, not a spelling: the index form `field_a54[k]` gets the
+  roles but adds a per-row base IV.
+- 0x4DE050's refused case-24 cross-jump is the FlowOpts cost rule: the two tails match n=3 (call, `mov
+  ecx,esi`, jmp; 7 bytes) and other n=2/n=3 merges in the same pass do happen, so the "running totals" of
+  the jumps decide; jumps.sh -v shows identical IL kinds for the pair.

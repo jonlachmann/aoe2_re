@@ -1065,6 +1065,7 @@ extern char* g_665358;                 // current message data
 extern int g_66535c;                   // current message length
 #define MI427600(o) (*(int*)(buf + (o)))
 #endif
+// 2026-12-21 (wave 4, 6): need/rest/sz locals, slot pointers to h.size/h.data, size - 0x20c compare: 6..7.
 WIP_FUNC(0x427600)
 int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
@@ -6145,6 +6146,9 @@ public:
 // array stores fixes the sendSize load slot. Left (the "Left" lines above are stale): the loop init,
 // original `mov eax,1; cmp word [count],ax; mov edi,eax` (#1 constant web in eax, copied to p); ours
 // colours #1 edi from p's copy hint. `int p` / `count >= p` break another MATCH in this TU (C1 counter).
+// 2026-12-21 (wave 4, 11): the original's jb to past `mov eax,1` means the #1 constant web (in eax) feeds
+// both p's init and the loop-skip return; ours coalesces #1 into p (edi, ralog own edi-1). int p, split
+// init, `p = 0; ++p <=`, a const local, an early `count < 1` / `!count` return (9-10, adds a test): no fix.
 WIP_FUNC(0x431960)
 int C66451C_431960::FileTransferTick_431960()
 {

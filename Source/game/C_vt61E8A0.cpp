@@ -1645,6 +1645,8 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 // the unit counter u (8), which fixes the m reload into ebx. Left: one dead spill
 // `mov [esp+0x2c],edx` of n*4 + m before the Build pushes (stored, never read). The
 // l-loop `int id = ids[l]` flips the order too (this 11) but shifts the l-loop picks (13).
+// 2026-12-21 (wave 4, 2): twelve spellings of ys (all canonicalised to the same IL), ys = xs + m (10),
+// ys defined after Build / first / after m (21..37): the dead n*4+m spill stays.
 WIP_FUNC(0x43C410)
 void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
 {
@@ -2561,6 +2563,8 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 // break at the second +0x534 check (pickdiff: the original makes one pick fewer there; it loads comm
 // into edx before world); cl/v534/ps/flipped locals for that check 15-16; pickwhatif pairs: best 3,
 // no MATCH, so a pick-count source change at L2621 plus another register difference.
+// 2026-12-21 (wave 4, 5): slot pointer / inline accessor / named local for the cmdLog or curr_player
+// side of the second +0x534 check, crossed with the x/y copy forms: 5 at best.
 WIP_FUNC(0x43E480)
 void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
 {

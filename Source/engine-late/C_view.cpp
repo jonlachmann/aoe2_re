@@ -814,6 +814,10 @@ void C_view::Free_5D2FB0()
 // WIP: 67 instructions differ (was 70; permute: paren remove mask&0xffff0000 (precedence equivalent), decl reorder pa/out/w/pb). Left: register/scheduling differences.
 // blk-near 2026-12-18: guided_search baseline --force no gain (blk 67); no further
 // structural edit (register roles/arg-slot reloads documented above).
+// 2026-12-21 (wave 4, 67 -> 10): prioscan said `this` 91 -> 94 (or the k pointer temp below 91) gives 24;
+// the pixel select as an if/else with a store per arm (not `*out++ = c ? *pa : *pb`) does it (24), then
+// the row pointers in the order out, pa, pb, w (24 orders: 10). Left: the scheduling of the row-start
+// loads (the original loads a's slot and arow[y] before dst's slp_0c; operand orders are canonical).
 WIP_FUNC(0x5D3170)
 char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
@@ -828,10 +832,10 @@ char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
         mask = ((mask & 0xffff) << shift) | mask & 0xffff0000;
     int k = 0;
     for (int y = 0; y < dst->rows_10[df].height_14; y++) {
-        unsigned char* pa = (unsigned char*)a->slp_0c + arow[y];
         unsigned char* out = (unsigned char*)dst->slp_0c + drow[y];
-        int w = row_w_7e0[y];
+        unsigned char* pa = (unsigned char*)a->slp_0c + arow[y];
         unsigned char* pb = (unsigned char*)b->slp_0c + brow[y];
+        int w = row_w_7e0[y];
         if (w <= 0x3f) {
             *out++ = (unsigned char)(w << 2);
             pa++;
@@ -843,7 +847,10 @@ char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
             pb += 2;
         }
         for (int x = 0; x < row_w_7e0[y]; x++) {
-            *out++ = (mask & bits[k++]) == 0 ? *pa : *pb;
+            if ((mask & bits[k++]) == 0)
+                *out++ = *pa;
+            else
+                *out++ = *pb;
             pa++;
             pb++;
         }
@@ -1713,6 +1720,9 @@ void C_view::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
 // GetBltStatus too, rc at function scope. W5-14: `if (hr == DDERR_..) hr = 0;`
 // (25), `hr = hr`, `if (hr) {}`, &hr (42). The dead store looks like a spill
 // of an hr range that later code (removed after regalloc) kept alive.
+// 2026-12-21 (wave 4): the volatile replaced by a store through `int* pf = &force` (the dead store into the
+// force home survives because force is address-taken): blk 8 (volatile was 6, a plain store 27). Left:
+// &rc in ebx (orig ebp) and the +0x2F4 load after the store (orig before it), as with the volatile.
 struct ViewSurface;
 struct ViewSurfaceVt {            // IDirectDrawSurface
     void* s00[7];
@@ -1741,8 +1751,8 @@ void C_view::Sub_5D45E0(int force)
         rc.right = s->src.right + scroll_ox_300 + 1;
         int x = s->dst.left + scroll_ox_300;
         int y = s->dst.top + scroll_oy_304;
-        volatile long hr;
-        hr = ((ViewSurface*)render_area_20->Surface_3C)->vt->BltFast(((ViewSurface*)render_area_20->Surface_3C), x, y, ((ViewSurface*)render_area_20->Surface_3C),
+        int* pf = &force;
+        *pf = ((ViewSurface*)render_area_20->Surface_3C)->vt->BltFast(((ViewSurface*)render_area_20->Surface_3C), x, y, ((ViewSurface*)render_area_20->Surface_3C),
                                                 &rc, 0x10);
         if (cur_scroll_2fc + 1 < num_scrolls_2f4)
             return;
@@ -2038,6 +2048,8 @@ extern int g_772220;
 // start_x/start_y stores to the end (ours: start_x stored before the b RMWs,
 // pointer alias); `hw*a` destroys edi in the original. 64-variant brute force
 // of pointer/this, init order, sx/sy locals: 27 is the floor.
+// 2026-12-21 (wave 4, 24 -> 22): `fy *= 0.5f` after the org_x/org_y stores puts the fy fmul after the
+// cdq like the original (scripted statement-order scan). Left: the a/b tail as above.
 WIP_FUNC(0x5D4DC0)
 void C_view::Sub_5D4DC0()
 {
@@ -2053,9 +2065,9 @@ void C_view::Sub_5D4DC0()
     this->last_x = w->view_x;
     this->last_y = w->view_y;
     fx *= 0.5f;
-    fy *= 0.5f;
     this->org_x = this->width_14 / 2 + this->rect_l_90 - this->half_w;
     this->org_y = this->height_18 / 2 + this->rect_t_94 - this->half_h;
+    fy *= 0.5f;
     float a1 = this->tile_w * fy;
     float a2 = this->tile_w * fx;
     short ox = -(short)(a1 + a2);

@@ -893,6 +893,8 @@ void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 // blk-near 2026-12-18: 5 tries + cached guided_search (no improvement), best blk 12 (baseline), no drop.
 // Tried tail inversion + arm swap (18), initialized scoped chosen local (58), default ch=0 then if left==0 (18),
 // swap else order ch then left (14), ternary ch split (19), self-assign left=left full arms (12).
+// 2026-12-21 (wave 4, 12): a separate chosen-synth local in if/else, ternary and default+override forms:
+// 58..66.
 WIP_FUNC(0x5F8460)
 void __cdecl XaL2Synth_5F8460(XkL2* l, XkSynth* left, XkSynth* right)
 {
