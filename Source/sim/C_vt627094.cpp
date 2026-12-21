@@ -1746,7 +1746,10 @@ static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
 // close2 (now 5): orig loads u (edx) before the +0x58 store and copies it
 // (`mov eax,edx`) as PickGfx's `from`; u before the store (9), a `from = u`
 // copy (9), inline if-chain (9), master_08 passed directly (5): no hit.
-WIP_FUNC(0x52A460)
+// 2026-12-21 wave 6 (5 -> MATCH): the wave-4 slot-pointer copy lever: `from` read through
+// `C_vt621200** pu = &master_08;` (`*pu`) while the index reads master_08 directly; C2 then loads the
+// master once into edx and copies it (`mov eax,edx`) for PickGfx like the original.
+MATCH_FUNC(0x52A460)
 void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
 {
     if (!((T627094Gfx**)o->masters_74)[master_08->id_10])
@@ -1760,9 +1763,9 @@ void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
     owner_0c->Removed_4AE880(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
     int r = o->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
     owner_node_58 = r;
-    C_vt621200* u = master_08;
-    C_vt621200* t = (C_vt621200*)((T627094Gfx**)o->masters_74)[u->id_10];
-    int g = PickGfx_52A460((int)sprite_10, u, t);
+    C_vt621200** pu = &master_08;
+    C_vt621200* t = (C_vt621200*)((T627094Gfx**)o->masters_74)[master_08->id_10];
+    int g = PickGfx_52A460((int)sprite_10, *pu, t);
     if (g)
         SetGraphic_52A380(g);
     owner_0c = o;
