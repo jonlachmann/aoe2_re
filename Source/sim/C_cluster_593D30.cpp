@@ -64,6 +64,11 @@ extern T593D50Game* g_6645c4_593D50;
 // W11-2 (140 now): orig keeps the !e `return 0` inline and points the civ-loop guard
 // at it (loop exit has its own return). Explicit guard + do/while civ search: 175.
 // WIP: 89 instructions differ (was 96; permute: reordered i/k declarations, field pointers fp1/fp2, named temp for r->w4; cleaned tmp1).
+// 2026-12-21 (wave 5, 93 -> 82): the tech loop reads the records through a `trecs` pointer taken before
+// the loop (the original's +0x44 pointer IV starts from one `recs_0` load ahead of the loop) and the
+// effect lookup / effect entries through plain chains (no fp1/fp2 slot pointers). Left: civ search
+// registers (orig w ecx, i eax; ours w eax, i edx and i spilled); M_462B20 taking int gives the
+// original's movsx push but 85.
 WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
@@ -136,15 +141,14 @@ found:
         }
         }
     }
+    C_cluster_58F260_Rec* trecs = g_6645c4_593D50->world_41c->techs_1f4->recs_0;
     for (int m = 0; m < g_6645c4_593D50->world_41c->techs_1f4->count_4; m++) {
-        T593D50World** fp1 = &g_6645c4_593D50->world_41c;
-        C_cluster_58F260_Rec tr = (*fp1)->techs_1f4->recs_0[m];
+        C_cluster_58F260_Rec tr = trecs[m];
         if (tr.w12 > 0 && tr.w12 != ci) {
-            T593D50Effect* e2 = (*fp1)->effects_58->M_462B20(tr.id_28);
+            T593D50Effect* e2 = g_6645c4_593D50->world_41c->effects_58->M_462B20(tr.id_28);
             if (e2) {
                 for (int j = 0; j < e2->count_24; j++) {
-                    T593D50Entry** fp2 = &e2->recs_28;
-                    T593D50Entry* r2 = &(*fp2)[j];
+                    T593D50Entry* r2 = &e2->recs_28[j];
                     switch (r2->kind_0) {
                     case 2:
                         if (b == 1)

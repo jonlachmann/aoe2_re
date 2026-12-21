@@ -108,18 +108,24 @@ public:
 // A/B-swapped (orig: f4 load before the a[1] store on the 1st/3rd Clamp,
 // lea first on the 2nd/4th; ours the reverse; loop 2 matches). Tried: no
 // parens (40), function-scope h (37), permute --climb 5 (no gain).
-WIP_FUNC(0x580290)
+// 2026-12-21 (wave 5) MATCH: the group's f_f4 read through an inline accessor at the Radius call
+// (accessor sweep, 37 -> 5), one function-scope `float h` for both loops (the two h symbols shifted the
+// inlined AtG's symbol id: SIB order of the list load, 5 -> 4) and the permuter's `(g->y_118)` parens on
+// the first hi[1] undone (they added an f32 no-op node: Decay's argument loads, 4 -> 0).
+static inline int GroupF4_580290(T629C5CGroup* g) { return g->f_f4; }
+MATCH_FUNC(0x580290)
 void C_vt629C5C::Paint_580290(C_vt620BF8* map)
 {
     T629C5CGroup* g;
+    float h;
     struct { int lo[2]; int hi[2]; } q;
     for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
         if (g->x_114 == -1.0f)
             continue;
-        int r = player_f4->sites_1658.Radius_564E80(g->f_f4);
-        float h = (float)(r / 2);
+        int r = player_f4->sites_1658.Radius_564E80(GroupF4_580290(g));
+        h = (float)(r / 2);
         q.hi[0] = (int)(g->x_114 - h);
-        q.hi[1] = (int)((g->y_118) - h);
+        q.hi[1] = (int)(g->y_118 - h);
         player_f4->sites_1658.Clamp_564E20(q.hi);
         q.lo[0] = (int)(h + g->x_114);
         q.lo[1] = (int)(h + g->y_118);
@@ -145,7 +151,7 @@ void C_vt629C5C::Paint_580290(C_vt620BF8* map)
         q.hi[1] = (int)o->world_y_3c;
         player_f4->sites_1658.Clamp_564E20(q.hi);
         ((T580290Map*)map)->FillRect_473710(q.lo[0], q.lo[1], q.hi[0], q.hi[1], 0xff);
-        float h = (float)player_f4->sites_1658.Radius_564E80(1);
+        h = (float)player_f4->sites_1658.Radius_564E80(1);
         q.lo[0] = (int)(o->world_x_38 - h);
         q.lo[1] = (int)(o->world_y_3c - h);
         player_f4->sites_1658.Clamp_564E20(q.lo);
