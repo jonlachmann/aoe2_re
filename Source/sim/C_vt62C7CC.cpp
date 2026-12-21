@@ -225,9 +225,14 @@ extern int g_740680;
 // twice, `cmp ax,1`), 225 -> 218.
 // 2026-12-21 (wave 5, 218 -> 201): unlisted modes `default: return 0;` and a `return 1` after the
 // switch, so a case can `break` to it; 0x65 ending in `break` (greedy return-1/break flip over all 25
-// exits: the only gain, 204) and `case 0xc: default:` sharing one body in the 0x6F type switch (the
-// original's table has one target for both, 201). Left: the sound-3 tails still cross-jump into
-// more copies than the original's three; 0x64's Pick failure as an else arm is 403.
+// exits: the only gain, 204). The 0x6F type switch keeps an explicit `case 0xc:` with its own copy of
+// the default body: the original's byte table starts at 0xC (`add ecx,-0xc`) and its 0xC slot points
+// at the default block, i.e. two identical arms merged by cross-jumping (`case 0xc: default:` scores 3
+// less but starts the table at 0x2D). The obj-hit position copied into pick through inline X/Y
+// accessors (accessor sweep + cross product of the x/y/z sites): 204 -> 131. Left: the sound-3 tails
+// still cross-jump into more copies than the original's three; 0x64's Pick failure as an else arm.
+static inline float X_5C56B0(G62C7CCObj* o) { return o->x_38; }
+static inline float Y_5C56B0(G62C7CCObj* o) { return o->y_3c; }
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -507,7 +512,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 case 0x31: t = world_10c->types_74[0x23]; break;
                 case 0x52: t = world_10c->types_74[8]; break;
                 case 0x54: t = world_10c->types_74[0x80]; break;
-                case 0xc:
+                case 0xc: t = world_10c->types_74[0x4a]; break;
                 default: t = world_10c->types_74[0x4a]; break;
                 }
                 obj = Find_130(x, y, &hit, -1, 0, t, sel, 1);
@@ -544,8 +549,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         if (obj) {
                             if (!hit || (float)((C_vt61CE24*)obj)->Get_48E2D0() <= 0.0f)
                                 goto special;
-                            pick.x = obj->x_38;
-                            pick.y = obj->y_3c;
+                            pick.x = X_5C56B0(obj);
+                            pick.y = Y_5C56B0(obj);
                         }
                         ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, -1, pick.x, pick.y);
                         Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
