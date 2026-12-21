@@ -82,6 +82,8 @@ static inline int Human449290(int i)
 // cached pointers in ebp/ebx/edi for the same slots; 3->1 0x4AF870 call count
 // is tail merging of the three radio-select arms.
 // WIP: 284 instructions differ (was 308; permute: moved any=0 earlier and removed tmp1 temp kept for gain; repaired invalid row++/flag swaps and restored neutral decl/tmp2/compound/comm/parens/pad/flag-if). Left: register/scheduling differences.
+// 2026-12-21 wave 6 (264 -> 160): the third stance button's index `k + 2` named once (`int k2 = k + 2;`,
+// namesub2) at the top of the stance block; naming `k + 1` as well is worse (196).
 WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loop (prologue, labels and tail match): the orig keeps w spilled ([esp+0x20]) with ebp = &stance[k+2] and two spilled -esi constants (frame has 2 more dwords: tab[35] read off the frame), re-indexes stance[k+n] from a saved 12*(i-1) after 0x4AD440 (three separate 0x4AF870 calls); ours enregisters w in ebp and keeps &stance[k+n] live (one merged call). Tried 0-based loop, (i-1)*3 indices, block-scoped w, permute.py
 C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     : B449290_4B0F30("Diplomacy Dialog")
@@ -227,19 +229,20 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
             } else
                 s->stance_88c[i - 1]->SetActive_14(0);
             if (i != w->curr_player_94) {
+                int k2 = k + 2;
                 if (!s->Button_4A4270(s, &s->stance_930[k], 0x160, y, 0x1e, 0x1e, 0, 0))
                     return;
                 s->stance_930[k]->SetHelp_4A21B0(0x768e, -1);
                 if (!s->Button_4A4270(s, &s->stance_930[k + 1], 0x1a6, y, 0x1e, 0x1e, 0, 0))
                     return;
                 s->stance_930[k + 1]->SetHelp_4A21B0(0x768f, -1);
-                if (!s->Button_4A4270(s, &s->stance_930[k + 2], 0x1ec, y, 0x1e, 0x1e, 0, 0))
+                if (!s->Button_4A4270(s, &s->stance_930[k2], 0x1ec, y, 0x1e, 0x1e, 0, 0))
                     return;
-                s->stance_930[k + 2]->SetHelp_4A21B0(0x7690, -1);
+                s->stance_930[k2]->SetHelp_4A21B0(0x7690, -1);
                 if (g_6645c4->GetCA_421D60()) {
                     s->stance_930[k]->SetDisabled_4AF980(1);
                     s->stance_930[k + 1]->SetDisabled_4AF980(1);
-                    s->stance_930[k + 2]->SetDisabled_4AF980(1);
+                    s->stance_930[k2]->SetDisabled_4AF980(1);
                 }
                 for (j = k; j < k + 3; j++) {
                     s->stance_930[j]->SetRadioGroup_4AF400(&s->stance_930[k], 3);
@@ -251,7 +254,7 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
                     if (st == 1)
                         s->stance_930[k + 1]->SelectRadio_4AF870();
                     else
-                        s->stance_930[k + 2]->SelectRadio_4AF870();
+                        s->stance_930[k2]->SelectRadio_4AF870();
                 } else
                     s->stance_930[k]->SelectRadio_4AF870();
             }
