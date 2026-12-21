@@ -95,6 +95,8 @@ void Sc439CB0::SetInt_43A0B0(int v)
 // no better (74 lines; differ stays in a register, frame 0x18).
 // 2026-12-21 (wave 4, 40): reading the never-incremented counter through a pointer to it (array or
 // scalar, at the top or at the final test) still folds it to 0 (40-42).
+// 2026-12-21 wave 5 (40 -> 34): the search loop's exit test at the top of an endless for (the
+// rotated guard and the not-found return as in the original). Left: the never-incremented counter.
 WIP_FUNC(0x43A0C0)
 int Sc439CB0::Compare_43A0C0(int id, int turn)
 {
@@ -102,8 +104,10 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
     n[1] = 0;
     n[0] = 0;
     n[2] = 0;
-    for (unsigned i = 1; i <= 0x36; i++)
+    for (unsigned i = 1; ; i++)
     {
+        if (i > 0x36)
+            return 0;
         if (recs_38[i].player_0 == id && recs_38[i].field_8 == turn)
         {
             int v4 = recs_38[i].field_4;
@@ -136,7 +140,6 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
             return n[1] > n[0];
         }
     }
-    return 0;
 }
 
 // 0x43A1F0 — two state bits per player slot 1..8 (bit pair 2*(p-1)):
