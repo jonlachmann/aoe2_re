@@ -232,7 +232,9 @@ public:
 // every later rr pick shifts by one (23): the original forms r as `offset + p` with two rr picks
 // (mov edx,p; mov eax,[off]; add eax,edx) where ours loads p into eax (r) and the offset into edi.
 // `list.p + i`, `&p[i]`, char-offset forms, `r = p; r += i;`, a p local: no change.
-WIP_FUNC(0x4C0F90)
+// wave 4 2026-12-21: MATCH with no record local: each block pointer indexes the list itself
+// (`&list_5718.p[i].b_30`), declared in field order h, b1, b2, b3.
+MATCH_FUNC(0x4C0F90)
 C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
 {
     vtbl_00 = (void*)0x6237e0;
@@ -246,11 +248,10 @@ C_vt6237E0_4C0F90::C_vt6237E0_4C0F90(int fd) : B4C0F90(0, 0, 0)
         sub_4BE980(fd, list_5718.p, list_5718.n * 0x48);
         for (int i = 0; i < list_5718.n; i++)
         {
-            S4C0F90Rec* r = i + list_5718.p;
-            S4C0F90Hdr* h = &r->hdr_04;
-            S4C0F90Blk18* b1 = &r->b_30;
-            S4C0F90Blk18* b3 = &r->b_40;
-            S4C0F90Blk2c* b2 = &r->b_38;
+            S4C0F90Hdr* h = &list_5718.p[i].hdr_04;
+            S4C0F90Blk18* b1 = &list_5718.p[i].b_30;
+            S4C0F90Blk2c* b2 = &list_5718.p[i].b_38;
+            S4C0F90Blk18* b3 = &list_5718.p[i].b_40;
             sub_4BE980(fd, h, 0x2c);
             if (h->n_24 > 0)
             {
@@ -332,7 +333,9 @@ void C_vt6237E0::Destroy_4C1160()
 // `*(S6237E0Map**)(&map_count_5718 + 1)` is canonicalised to the same temp.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // WIP: 9 instructions differ (was 14; permute: declared b3 before b2). Left: record-address register roles (base temp vs SR offset).
-WIP_FUNC(0x4C1240)
+// wave 4 2026-12-21: MATCH like 0x4C0F90: no record local (`&maps_571c[i].n_30` per block), the
+// permuter's b3-before-b2 undone (field order h, b1, b2, b3).
+MATCH_FUNC(0x4C1240)
 char C_vt6237E0::Save_4C1240(int fd)
 {
     sub_4BEBD0(fd, &map_count_5718, 8);
@@ -341,11 +344,10 @@ char C_vt6237E0::Save_4C1240(int fd)
         sub_4BEBD0(fd, maps_571c, map_count_5718 * 0x48);
         for (int i = 0; i < map_count_5718; i++)
         {
-            S6237E0Map* r = &maps_571c[i];
-            S4C0F90Hdr* h = (S4C0F90Hdr*)((char*)r + 4);
-            S4C0F90Blk18* b1 = (S4C0F90Blk18*)&r->n_30;
-            S4C0F90Blk18* b3 = (S4C0F90Blk18*)&r->n_40;
-            S4C0F90Blk2c* b2 = (S4C0F90Blk2c*)&r->n_38;
+            S4C0F90Hdr* h = (S4C0F90Hdr*)((char*)&maps_571c[i] + 4);
+            S4C0F90Blk18* b1 = (S4C0F90Blk18*)&maps_571c[i].n_30;
+            S4C0F90Blk2c* b2 = (S4C0F90Blk2c*)&maps_571c[i].n_38;
+            S4C0F90Blk18* b3 = (S4C0F90Blk18*)&maps_571c[i].n_40;
             sub_4BEBD0(fd, h, 0x2c);
             if (h->n_24 > 0)
                 sub_4BEBD0(fd, h->p_28, h->n_24 * 0x2c);
