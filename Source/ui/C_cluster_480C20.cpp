@@ -334,7 +334,8 @@ void C_vt6213C0::Refresh_47C870(int a1, int a2, int a3, int a4)
 // 2026-12-21 (99 -> 98): fx/fy stores back in binary order (fx = 0 then fy = 0 at entry, case 1 fx = x + 0.5
 // first): the permuter had swapped both. Left: x/y roles (orig y ebp, x edi at entry, ours x ebx, y edi),
 // the uncached (int)x/(int)y in the placement loop and the RemoveAt_482670 cross-jump.
-// 2026-12-21 wave 5: fy initialised before fx (statement permutation): 98 -> 97.
+// 2026-12-21 wave 5: fy initialised before fx (statement permutation): 98 -> 97; no `c` local for the
+// placement byte (read in the switch, scripted unname.py): 96.
 WIP_FUNC(0x480C20)
 void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
@@ -386,11 +387,10 @@ void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
             continue;
         short d = trec[t].objDens_142[j];
         S480C20Master* m = pl->masters[type];
-        unsigned char c = trec[t].objPlace_17e[j];
         if (m == 0)
             continue;
         for (; d > 0; d -= 1000) {
-            switch (c) {
+            switch (trec[t].objPlace_17e[j]) {
             case 0:
                 fx = rand_5FCA45() * 3.0518509e-05f + x;
                 fy = rand_5FCA45() * 3.0518509e-05f + y;

@@ -177,6 +177,8 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // prio -7, `int iter = 0` before d: 449). The missing dword not found yet.
 // 2026-12-21 wave 5 (446 -> 396, scripted namesub2): `int ym = ny - 1;` named at the top of the
 // neighbour block and used for the case-4 `v = rows_1C[ny - 1][nx]` read (the other ny - 1 sites: no gain).
+// Then no `m = tobj->master_08` local (tobj->master_08 at its three uses, scripted unname.py): 396 -> 394;
+// dropping the permuter's fp1 slot pointer costs 2 (kept).
 WIP_FUNC(0x4A83B0)
 unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
                                       int target, float* len, int a9, int a10,
@@ -213,11 +215,11 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
         }
         goalX = (int)tobj->world_x_38;
         goalY = (int)tobj->world_y_3c;
-        C_vt621200* m = tobj->master_08;
-        xlo = (int)(tobj->world_x_38 - m->radius_x_34);
-        ylo = (int)(tobj->world_y_3c - m->radius_y_38);
+
+        xlo = (int)(tobj->world_x_38 - tobj->master_08->radius_x_34);
+        ylo = (int)(tobj->world_y_3c - tobj->master_08->radius_y_38);
         xhi = (int)(tobj->world_x_38 + tobj->master_08->radius_x_34 - 0.01f);
-        yhi = (int)(m->radius_y_38 + tobj->world_y_3c - 0.01f);
+        yhi = (int)(tobj->master_08->radius_y_38 + tobj->world_y_3c - 0.01f);
     }
     if (r > 1.0f && !tobj) {
         int dx = gx - sx;

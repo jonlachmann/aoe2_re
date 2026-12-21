@@ -1485,6 +1485,7 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
 struct S415Rec { int id_0; unsigned char dist_4; };
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 #ifndef MATCHED_NATIVE
+// 2026-12-21 wave 5: the permuter's fp1 slot pointer removed (unit_04->object_state_48 read in place): 56, same.
 // WIP: 56 instructions differ (was 60; permute: field pointer fp1 = &unit_04->state_48, do-while->while(1)+break, ternary->if for phase, ++n; cleaned formatting/parens). Left: remaining register/scheduling differences.
 // logic-check 2026-12-16: imms 0x1b0 vs 0x1ac = codegen: frame size, ours one dword slot fewer
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
@@ -1534,12 +1535,11 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
             }
             else
             {
-                unsigned char* fp1 = &unit_04->object_state_48;
                 if (unit_04 == cur && r->dist_4 > unit_04->master_08->line_of_sight_2c + 5.0f)
                     goto done;
                 if (t == cur && r->dist_4 > t->master_08->line_of_sight_2c + 10.0f)
                     goto done;
-                if ((*fp1) >= 2 &&
+                if (unit_04->object_state_48 >= 2 &&
                     (maxv == -1 || (phase != 0 && phase != 2) || o->worker_num_4f < maxv))
                 {
                     if (unit_04->Path_48D820(r->id_0, 0, 0, -1, -1, again) == 1)
