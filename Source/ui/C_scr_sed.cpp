@@ -9141,15 +9141,20 @@ typedef int (__cdecl *Fprintf51A120)(void* f, const char* text);
 // brings the zero constant into a register early like the original (ours ebp, the original ebx for
 // the whole body with f in edi + its spill slot, i in ebp pushed late; ralog: our #0 web is split,
 // prio -13, f -12, i -4). guided_search on it: no gain.
-WIP_FUNC(0x51A120)
+// wave 3 2026-12-21: MATCH with the shape of the matched sibling 0x519B40: t/j/i declared at function
+// scope, W519B40() for the world, `if (!t) continue;` (the plain `else` fopen arm needs no alias).
+MATCH_FUNC(0x51A120)
 int C_scr_sed::DumpTriggers_51A120()
 {
     void* f;
     char* name = 0;
+    TSedTrig* t;
+    int j;
+    int i;
     char text[256];
     if (g_6645c4->Get9B4_421850() != 1)
         return 0;
-    if (!((T514World*)g_6645c4->world_41C)->trig_298)
+    if (!W519B40()->trig_298)
         return 0;
     if (*field_eb4->scn_6c->Name_4CE680() == 0)
     {
@@ -9157,27 +9162,29 @@ int C_scr_sed::DumpTriggers_51A120()
         if (!f)
             return 0;
     }
-    else if ((f = Open_5FCE01("trigger_info.txt", "w")) == 0)
-        return 0;
-    for (int i = 0; i < ((T514World*)g_6645c4->world_41C)->trig_298->Count_5C05A0(); i++)
+    else
     {
-        TSedTrig* t = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(i);
-        if (t)
-        {
-            text[0] = 0;
-            name = 0;
-            t->Name_5BFBB0(&name);
-            if (name)
-                ((Sprintf51A120)sub_5FCE14)(text, "\n\ntrigger #%d  trigger name :%s\n", i, name);
-            else
-                ((Sprintf51A120b)sub_5FCE14)(text, " unknown trigger \n");
-            ((Fprintf51A120)sub_5FD58E)(f, text);
-            int j;
-            for (j = 0; j < t->Count_460650(); j++)
-                t->Cond_5BF6B0(j);
-            for (j = 0; j < t->Effs_5BF820(); j++)
-                t->Eff_5BF970(j);
-        }
+        f = sub_5FCE01("trigger_info.txt", "w");
+        if (!f)
+            return 0;
+    }
+    for (i = 0; i < W519B40()->trig_298->Count_5C05A0(); i++)
+    {
+        t = (TSedTrig*)W519B40()->trig_298->Get_5C06B0(i);
+        if (!t)
+            continue;
+        text[0] = 0;
+        name = 0;
+        t->Name_5BFBB0(&name);
+        if (name)
+            ((Sprintf51A120)sub_5FCE14)(text, "\n\ntrigger #%d  trigger name :%s\n", i, name);
+        else
+            ((Sprintf51A120b)sub_5FCE14)(text, " unknown trigger \n");
+        ((Fprintf51A120)sub_5FD58E)(f, text);
+        for (j = 0; j < t->Count_460650(); j++)
+            t->Cond_5BF6B0(j);
+        for (j = 0; j < t->Effs_5BF820(); j++)
+            t->Eff_5BF970(j);
     }
     sub_5FCD00(f);
     return 1;
@@ -9235,7 +9242,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13, kSymPad51A2E0_14, kSymPad51A2E0_15, kSymPad51A2E0_16, kSymPad51A2E0_17, kSymPad51A2E0_18, kSymPad51A2E0_19, kSymPad51A2E0_20 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 3 2026-12-21: 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {
