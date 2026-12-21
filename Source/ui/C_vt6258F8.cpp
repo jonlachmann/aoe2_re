@@ -3047,6 +3047,11 @@ extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two 
 // orig `mov edx,eax; cmp edx,8`; `c++`/`c = colors[c]`/`colors[c] = ++c`: 6..11) and (3): naming the
 // j-side call result (`int a = Get(j); if (Get(i) != a)`) fixes both compares but swaps ready/n
 // (ebp/ebx) in the second half (21..25 over 15 spellings and n positions).
+// wave 6 2026-12-21 (blk 4 -> 2): both dup compares written `Get(i) != Get(j)` / `Get(i) == Get(j)`:
+// C2 still calls Get(j) first (its call tree has the larger reshaping key) but keeps the source
+// operand order in the cmp (`cmp eax,ebp` like the original). Left: the colour loop compares v
+// (`cmp eax,8` before `mov edx,eax`); do-while/for(;;)-break/c++/int-long-unsigned v and c/`c = *&v`/
+// `int* pc` forms: 2..6.
 WIP_FUNC(0x4F8710)
 int C_vt6258F8::Launch_4F8710()
 {
@@ -3082,11 +3087,11 @@ int C_vt6258F8::Launch_4F8710()
                     int j;
                     for (j = 0; j < i; j++) {
                         if (flag
-                            && g_6645c4->GetIndexed9C0_421A00(j)
-                                   != g_6645c4->GetIndexed9C0_421A00(i))
+                            && g_6645c4->GetIndexed9C0_421A00(i)
+                                   != g_6645c4->GetIndexed9C0_421A00(j))
                             continue;
-                        if (g_6645c4->GetId_5BAF90(j)
-                            == g_6645c4->GetId_5BAF90(i))
+                        if (g_6645c4->GetId_5BAF90(i)
+                            == g_6645c4->GetId_5BAF90(j))
                             dup = 1;
                     }
                     if (!dup)
