@@ -9243,6 +9243,10 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
 enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 3 2026-12-21: 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+// wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
+// W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
+// laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
+// with SymPad re-scanned is 11, `else return 0` 8. SymPad 0..48 re-scanned: 5 is in the best run.
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {
@@ -9429,14 +9433,14 @@ int C_scr_sed::ExportStrings_51A2E0()
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   /////////////////////////////////////////////  \n");
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   //scenario trigger text\n");
     ((Fprintf51A2E0a)sub_5FD58E)(f, "   /////////////////////////////////////////////  \n");
-    if (((T514World*)g_6645c4->world_41C)->trig_298)
+    if (W519B40()->trig_298)
     {
         int pad4 = 0;
         int pad5 = 0;
         int pad6 = 0;
-        for (t = 0; t < ((T514World*)g_6645c4->world_41C)->trig_298->Count_5C05A0(); t++)
+        for (t = 0; t < W519B40()->trig_298->Count_5C05A0(); t++)
         {
-            trig = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(t);
+            trig = W519B40()->trig_298->Get_5C06B0(t);
             if (trig)
             {
                 if (trig->State_5BFBC0() == 1)
