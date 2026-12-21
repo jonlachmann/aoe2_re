@@ -153,7 +153,7 @@ struct XaModule {                 // 0x38 bytes
 };
 struct XaOut14 {                  // 0x1C bytes
     int f0;                       // +0x00
-    int f4;                       // +0x04
+    short* f4;                       // +0x04
     int f8;                       // +0x08
     int fc;                       // +0x0C
     int f10;                      // +0x10
@@ -186,6 +186,7 @@ struct XaOutput {                 // +0x4E48 in the private block (0x40 bytes)
     int f38;                      // +0x38
     int f3c;                      // +0x3C
 };
+struct XaCb;
 struct XaPriv {                   // 0x4EE0 bytes
     void* f0;                     // +0x00
     void* f4;                     // +0x04
@@ -200,7 +201,7 @@ struct XaPriv {                   // 0x4EE0 bytes
     XaModule* modules_4e90;       // +0x4E90
     void* f_4e94;                 // +0x4E94
     void* list_4e98;              // +0x4E98
-    void* cb_4e9c;                // +0x4E9C
+    XaCb* cb_4e9c;                // +0x4E9C
     char blk_4ea0[0x40];          // +0x4EA0 (0x6003C0)
 };
 struct XaDecoder {                // 0x3C bytes
@@ -1020,7 +1021,7 @@ int __stdcall XaDecodeFrame_5EF7A0(XaDecoder* d, int keep)
     int f14 = o->f14;
     if (keep == 0)
         keep = (int)((char*)d->priv_38 + 0x3c00);
-    o->f4 = keep;
+    o->f4 = (short*)keep;
     d->f14->fc = 2;
     if (setjmp((int*)d->priv_38->blk_4ea0))
         return -600;
@@ -1148,7 +1149,7 @@ struct XaCb {                     // variable watcher (list +0x4E9C)
 MATCH_FUNC(0x5EFC10)
 void __cdecl XaVarNotify_5EFC10(XaDecoder* d, XaVar* v, int removed)
 {
-    XaCb* c = (XaCb*)d->priv_38->cb_4e9c;
+    XaCb* c = d->priv_38->cb_4e9c;
     while (c) {
         if (strcmp(c->name_0, v->name_0) == 0) {
             if (removed)
@@ -1267,7 +1268,7 @@ int __stdcall XaAddWatch_5F0060(XaDecoder* d, const char* name, int user, XaCbFn
     c->name_0 = sub_6087A9(name);
     c->user_4 = user;
     c->fn_8 = fn;
-    c->next_c = (XaCb*)d->priv_38->cb_4e9c;
+    c->next_c = d->priv_38->cb_4e9c;
     c->prev_10 = 0;
     if (c->next_c)
         c->next_c->prev_10 = c;
@@ -1281,7 +1282,7 @@ MATCH_FUNC(0x5F0110)
 int __stdcall XaRemoveWatch_5F0110(XaDecoder* d, XaCb* h)
 {
     XaPriv* priv = d->priv_38;
-    XaCb* c = (XaCb*)priv->cb_4e9c;
+    XaCb* c = priv->cb_4e9c;
     if (d == 0)
         return -101;
     if (h == 0)
@@ -1364,7 +1365,7 @@ int __stdcall XaClose_5F0190(XaDecoder* d)
         sub_5EFD00(d, v);
         v = next;
     }
-    XaCb* c = (XaCb*)d->priv_38->cb_4e9c;
+    XaCb* c = d->priv_38->cb_4e9c;
     while (c) {
         XaCb* next = c->next_c;
         sub_5F90B0(c->name_0);
@@ -2461,7 +2462,7 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
         R = 0;
         goto mono;
     case 1:
-        R->out_1c = (short*)out->f4;
+        R->out_1c = out->f4;
         L = 0;
         R->stride_20 = 1;
         out->f10 = 0;
@@ -2470,14 +2471,14 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
         R = L;
     mono:
         L->stride_20 = 1;
-        L->out_1c = (short*)out->f4;
+        L->out_1c = out->f4;
         out->f10 = 0;
         break;
     case 3:
         L->stride_20 = 2;
-        L->out_1c = (short*)out->f4;
+        L->out_1c = out->f4;
         R->stride_20 = 2;
-        R->out_1c = (short*)out->f4 + 1;
+        R->out_1c = out->f4 + 1;
         out->f10 = 1;
         break;
     }
