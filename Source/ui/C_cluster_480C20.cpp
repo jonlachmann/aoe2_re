@@ -334,12 +334,13 @@ void C_vt6213C0::Refresh_47C870(int a1, int a2, int a3, int a4)
 // 2026-12-21 (99 -> 98): fx/fy stores back in binary order (fx = 0 then fy = 0 at entry, case 1 fx = x + 0.5
 // first): the permuter had swapped both. Left: x/y roles (orig y ebp, x edi at entry, ours x ebx, y edi),
 // the uncached (int)x/(int)y in the placement loop and the RemoveAt_482670 cross-jump.
+// 2026-12-21 wave 5: fy initialised before fx (statement permutation): 98 -> 97.
 WIP_FUNC(0x480C20)
 void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
-    float fx = 0.0f;
     float fy = 0.0f;
+    float fx = 0.0f;
     (void)unused;
     short t = TerrainAt_481740(x, y);
     short cnt = trec[t].nObj_19c;

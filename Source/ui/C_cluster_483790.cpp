@@ -1229,6 +1229,8 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 // res re-read from its arg slot and added in the address ([ecx+edx+4]). A clean rewrite
 // (res[p + 1], no b_s1/goto) folds res into a pointer IV (51); p = 1..8 (64); explicit off as the
 // loop control with in-address res (43): the off/res shape then matches but b moves to dl.
+// 2026-12-21 wave 5: cx/cy/dirs in that order (statement permutation): 31 -> 29. Clean forms (res[p + 1],
+// slot pointer &res, rs = res inside the loop, char/short/unsigned p): all fold res into a pointer IV (51-65).
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {
@@ -1248,9 +1250,9 @@ void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
             int off = 8;
             for (int p = 0; p < 8; p++) {
                 if ((b_s1 & 1) == 1) {
-                    unsigned char dirs = 0;
-                    int cy = y;
                     int cx = x;
+                    int cy = y;
+                    unsigned char dirs = 0;
                     unsigned char bit = (b_s1 & 1) << p;
                     unsigned char occ = levels[0][x][y].a != 0;
                     if (x < maxX && block[x + 1][y] == bit && (levels[0][x + 1][y].a != 0) == occ)
