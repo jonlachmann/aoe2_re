@@ -502,7 +502,9 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 // schedules it after the copy, like the original). Left: the `!Save -> 0 / 1` return
 // still folds to neg/sbb/neg (orig: test/jne, two epilogues); == 0 / != 0 / int r /
 // r = 0 / goto-fail / mixed per-arm shapes: 12..26.
-WIP_FUNC(0x439BD0)
+// 2026-12-21 wave 5 (12 -> MATCH): only the `return 0` per arm and one shared `return 1` after
+// the if/else: with both returns in each arm C2 folds them to neg/sbb/neg.
+MATCH_FUNC(0x439BD0)
 int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
 {
     if (h->valid_18)
@@ -511,7 +513,6 @@ int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
         strcpy(path, h->name_1c);
         if (!Save_439620(h, path))
             return 0;
-        return 1;
     }
     else
     {
@@ -522,6 +523,6 @@ int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
         strcpy(h->name_1c, path);
         if (!Save_439620(h, path))
             return 0;
-        return 1;
     }
+    return 1;
 }
