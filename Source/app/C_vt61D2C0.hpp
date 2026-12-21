@@ -19,18 +19,18 @@ struct E_409BD0;
 
 class C_vt61D2C0 {
 public:
-    virtual void Vt_0();
+    virtual C_vt61D2C0* Delete_00(int flags);  // slot +0x00 scalar deleting dtor (0x4095E0)
     virtual int Init_4097C0(C_vt61CE24* a1);  // slot +0x04
     virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
     virtual C_vt61CAB4* MakeActionList_409810(int a1);  // slot +0x0C
     virtual void Vt_4();
     virtual void Vt_5();
-    virtual void Vt_6();
+    virtual short Type_18();   // slot +0x18 (0x409A00: the +0x04 action type)
     virtual void M_401500(char a1);  // slot +0x1C
-    virtual void Vt_8();
+    virtual char Vt_8();       // slot +0x20 (0x409A40)
     virtual void Vt_9();
     virtual char Update_401930();   // slot +0x28 (0x401930)
-    virtual void Vt_11();
+    virtual int IsBusy_2C();   // slot +0x2C (0x409A10: return 0)
     virtual int MoveTo_30(C_vt627094* t, float x, float y, float z);   // slot +0x30 (base 0x5C6880: return 0, ret 0x10)
     virtual int Work_34(C_vt627094* t, float x, float y, float z);     // slot +0x34 (base 0x5C6880)
     virtual void Vt_14();

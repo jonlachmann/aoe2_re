@@ -1,4 +1,5 @@
 #include "C_vt61CAB4.hpp"
+#include "app/C_vt61D2C0.hpp"   // the action base: the list calls its slots
 
 // 0x4057B0 — scalar deleting destructor (vtable 0x61CAB4 slot 0): run 0x4057D0, free when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
@@ -57,7 +58,7 @@ void C_vt61CAB4::Load_4057F0(int fd)
             return;
         char* obj = ((V4057F0*)this)->Make_4(fd, type);
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
-        node->obj_0 = obj;
+        node->obj_0 = (C_vt61D2C0*)obj;
         node->next_4 = 0;
         if (tail != 0)
             tail->next_4 = node;
@@ -209,25 +210,25 @@ int C_vt61CAB4::IsBusy_4060F0()
 {
     N4061C0* n = this->head_08;
     if (n != 0)
-        return ((T4061C0*)n->obj_0)->Vt_11();
+        return n->obj_0->IsBusy_2C();
     return 0;
 }
 
 MATCH_FUNC(0x406110)
-int C_vt61CAB4::M_406110(int a1, int a2, int a3, int a4)
+int C_vt61CAB4::M_406110(C_vt627094* t, float x, float y, float z)
 {
     N4061C0* n = this->head_08;
     if (n != 0)
-        return ((T4061C0*)n->obj_0)->Vt_12(a1, a2, a3, a4);
+        return n->obj_0->MoveTo_30(t, x, y, z);
     return 0;
 }
 
 MATCH_FUNC(0x406140)
-int C_vt61CAB4::Retarget_406140(int a1, int a2, int a3, int a4)
+int C_vt61CAB4::Retarget_406140(C_vt627094* t, float x, float y, float z)
 {
     N4061C0* n = this->head_08;
     if (n != 0)
-        return ((T4061C0*)n->obj_0)->Vt_13(a1, a2, a3, a4);
+        return n->obj_0->Work_34(t, x, y, z);
     return 0;
 }
 
@@ -247,7 +248,7 @@ int C_vt61CAB4::HasActionType_4060B0(int a1)
     N4061C0* n = this->head_08;
     while (n != 0)
     {
-        short id = ((T4061C0*)n->obj_0)->Vt_6();
+        short id = n->obj_0->Type_18();
         if ((int)id == a1)
             return 1;
         n = n->next_4;
@@ -261,7 +262,7 @@ void* C_vt61CAB4::FindByType_406180(int a1)
     N4061C0* n = this->head_08;
     while (n != 0)
     {
-        short id = ((T4061C0*)n->obj_0)->Vt_6();
+        short id = n->obj_0->Type_18();
         if ((int)id == a1)
             return n->obj_0;
         n = n->next_4;
@@ -299,11 +300,11 @@ char C_vt61CAB4::M_405E60()
     N4061C0* node = this->head_08;
     if (node == 0)
         return 1;
-    char result = ((T4061C0*)node->obj_0)->Vt_8();
+    char result = node->obj_0->Vt_8();
     N4061C0* next = this->head_08->next_4;
     while (next != 0)
     {
-        ((T4061C0*)next->obj_0)->Vt_9();
+        next->obj_0->Vt_9();
         next = next->next_4;
     }
     if (result == 1)
@@ -322,14 +323,14 @@ char C_vt61CAB4::Update_405EB0()
     }
     else
     {
-        result = ((T4061C0*)node->obj_0)->Vt_10();
+        result = node->obj_0->Update_401930();
         node = this->head_08;
         if (node != 0)
         {
             N4061C0* next = node->next_4;
             while (next != 0)
             {
-                ((T4061C0*)next->obj_0)->Vt_9();
+                next->obj_0->Vt_9();
                 next = next->next_4;
             }
             if (result == 1)
@@ -340,12 +341,12 @@ char C_vt61CAB4::Update_405EB0()
 }
 
 MATCH_FUNC(0x4061F0)
-void C_vt61CAB4::RemapTasks_4061F0(int a1, int a2, int a3)
+void C_vt61CAB4::RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3)
 {
     N4061C0* node = this->head_08;
     while (node != 0)
     {
-        ((T4061C0*)node->obj_0)->Vat_44(a1, a2, a3);
+        node->obj_0->V_44(a1, a2, a3);
         node = node->next_4;
     }
 }
@@ -356,15 +357,15 @@ void C_vt61CAB4::Prepend_405F00(void* a1)
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
-            ((T4061C0*)a1)->Vt_0(1);
+            ((C_vt61D2C0*)a1)->Delete_00(1);
     }
     else
     {
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
-        node->obj_0 = (char*)a1;
+        node->obj_0 = (C_vt61D2C0*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;
-        ((T4061C0*)a1)->Vt_7(1);
+        ((C_vt61D2C0*)a1)->M_401500(1);
     }
 }
 
@@ -376,12 +377,12 @@ void C_vt61CAB4::Append_405F50(void* a1)
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
-            ((T4061C0*)a1)->Vt_0(1);
+            ((C_vt61D2C0*)a1)->Delete_00(1);
         return;
     }
     N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
     node->next_4 = 0;
-    node->obj_0 = (char*)a1;
+    node->obj_0 = (C_vt61D2C0*)(char*)a1;
     if (this->head_08 != 0)
     {
         for (N4061C0* p = this->head_08; p != 0; p = p->next_4)
@@ -395,7 +396,7 @@ void C_vt61CAB4::Append_405F50(void* a1)
     }
     else
         this->head_08 = node;
-    ((T4061C0*)a1)->Vt_7(1);
+    ((C_vt61D2C0*)a1)->M_401500(1);
 }
 
 MATCH_FUNC(0x405FD0)
@@ -406,11 +407,11 @@ void C_vt61CAB4::PopFront_405FD0()
     {
         this->head_08 = node->next_4;
         if (node->obj_0 != 0)
-            ((T4061C0*)node->obj_0)->Vt_0(1);
+            node->obj_0->Delete_00(1);
         sub_5F90B0(node);
         N4061C0* next = this->head_08;
         if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
-            ((T4061C0*)next->obj_0)->Vt_7(0);
+            next->obj_0->M_401500(0);
     }
 }
 
@@ -420,12 +421,12 @@ void C_vt61CAB4::M_406060(int a1)
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
-            ((T4061C0*)a1)->Vt_0(1);
+            ((C_vt61D2C0*)a1)->Delete_00(1);
     }
     else
     {
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
-        node->obj_0 = (char*)a1;
+        node->obj_0 = (C_vt61D2C0*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;
     }
@@ -443,17 +444,17 @@ void* C_vt61CAB4::M_406020()
         sub_5F90B0(node);
         N4061C0* next = this->head_08;
         if (next != 0 && *(unsigned char*)(this->owner_04 + 0x48) < 3)
-            ((T4061C0*)next->obj_0)->Vt_7(0);
+            next->obj_0->M_401500(0);
     }
     return obj;
 }
 
 MATCH_FUNC(0x4061C0)
-void C_vt61CAB4::M_4061C0(int v)
+void C_vt61CAB4::M_4061C0(O_409BD0* v)
 {
     N4061C0* n = head_08;
     while (n != 0) {
-        ((T4061C0*)n->obj_0)->Vat_40(v);
+        n->obj_0->M_409BD0(v);
         n = n->next_4;
     }
 }

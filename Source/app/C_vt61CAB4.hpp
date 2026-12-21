@@ -5,33 +5,16 @@
 #pragma once
 
 #include "Function.hpp"
+class C_vt627094;
+struct O_409BD0;
+struct E_409BD0;
 
+class C_vt61D2C0;
 struct N4061C0 {
-    char* obj_0;
+    C_vt61D2C0* obj_0;
     N4061C0* next_4;
 };
 
-class T4061C0 {
-public:
-    virtual void Vt_0(int v);
-    virtual void Vt_1();
-    virtual void Vt_2();
-    virtual void Vt_3();
-    virtual void Vt_4();
-    virtual void Vt_5();
-    virtual short Vt_6();         // slot +0x18
-    virtual void Vt_7(int v);     // slot +0x1C
-    virtual char Vt_8();          // slot +0x20
-    virtual void Vt_9();          // slot +0x24
-    virtual char Vt_10();         // slot +0x28
-    virtual int Vt_11();          // slot +0x2C
-    virtual int Vt_12(int a1, int a2, int a3, int a4);  // slot +0x30
-    virtual int Vt_13(int a1, int a2, int a3, int a4);  // slot +0x34
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vat_40(int v);
-    virtual void Vat_44(int a1, int a2, int a3);  // slot +0x44
-};
 
 struct TKey405B70 {
     char pad_0[6];
@@ -98,7 +81,7 @@ public:
     char* owner_04;               // +0x04
     N4061C0* head_08;            // +0x08 list head
 
-    void M_4061C0(int v);
+    void M_4061C0(O_409BD0* v);
     void Clear_406220(char* p);
     void Init_4057D0();
     void Load_4057F0(int fd);
@@ -107,8 +90,8 @@ public:
     void Append_405F50(void* a1);
     void PopFront_405FD0();           // unresolved callee at 0x405FD0
     int IsBusy_4060F0();
-    int M_406110(int a1, int a2, int a3, int a4);
-    int Retarget_406140(int a1, int a2, int a3, int a4);
+    int M_406110(C_vt627094* t, float x, float y, float z);
+    int Retarget_406140(C_vt627094* t, float x, float y, float z);
     bool Check_4060A0();
     int HasActionType_4060B0(int a1);
     void* FindByType_406180(int a1);
@@ -119,7 +102,7 @@ public:
     void Prepend_405F00(void* a1);
     char M_405E60();
     char Update_405EB0();
-    void RemapTasks_4061F0(int a1, int a2, int a3);
+    void RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3);
     TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5);
     C_vt61CAB4* D_4057B0(int flags);   // 0x4057B0 scalar deleting dtor
     char* Make_4058E0(int fd, short type);
