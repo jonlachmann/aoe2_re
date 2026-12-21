@@ -205,6 +205,8 @@ struct Rec18_55FA40 {
 };
 // 0x2C-byte slot of the +0xF20 table.
 // 0x28-byte path entry of a slot (0x562620/0x562790).
+// An (x, y) int pair copied as one record (0x562620 copies the path ends whole).
+struct XY55FA40 { int x, y; };
 struct Entry55FA40 {
     int flag_0;            // +0
     int f4;                // +4
@@ -212,16 +214,16 @@ struct Entry55FA40 {
     int len_c;             // +C
     int last_10;           // +10 last 0x550B60 out[0]
     int last_14;           // +14 last 0x550B60 out[1]
-    int x0_18, y0_1c;      // +18
-    int x1_20, y1_24;      // +20
+    union { struct { int x0_18, y0_1c; }; XY55FA40 p0_18; };   // +18
+    union { struct { int x1_20, y1_24; }; XY55FA40 p1_20; };   // +20
 };
 // Path list handed to 0x562620: node chain consumed (freed) into a slot.
 struct PathNode55FA40 {
     int len_0;             // +0
     char open_4;           // +4
     char pad_05[3];
-    int x0_8, y0_c;        // +8
-    int x1_10, y1_14;      // +10
+    union { struct { int x0_8, y0_c; }; XY55FA40 p0_8; };      // +8
+    union { struct { int x1_10, y1_14; }; XY55FA40 p1_10; };   // +10
     GPTR(PathNode55FA40) next_18; // +18
 };
 struct PathList55FA40 {
