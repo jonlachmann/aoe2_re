@@ -2569,12 +2569,15 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
 // 2026-12-20: a clean rewrite (no aa1/aa2/off_s1, rec[r].f1c/f18) scores 29; typed rec[r]
 // in this form is still 18 (kept the cast-free reads). The original's ebp = off from the entry
 // (xor ebp,ebp before the f84c compare) is never reproduced: ours sinks off to the loop.
-WIP_FUNC(0x5ABEA0)
+// MATCH 2026-12-21 (wave 4, blk 18 -> 0): the row loop writes `y_10 + i * 0x14 + 0x48` (C2's strength-
+// reduced IV starts from the #0 constant, which then holds ebp from the entry like the original; the
+// permuter's off/off_s1 counter was the 18), and the record arm returns the +0x138 read in each arm
+// after the a3 test (no v local: the original compares a3 before the load).
+MATCH_FUNC(0x5ABEA0)
 int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 {
     int aa1 = a1;
     int aa2 = a2;
-    int off = 0;
     if (f84c)
     {
         int rect[4];
@@ -2602,29 +2605,24 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
     {
         *a4 = *(int*)((char*)this + r * 0x2c + 0x13c);
         char* rr = (char*)this + r * 0x2c;
-        int v = *(int*)(rr + 0x138);
         if (a3 == 0)
-            return v;
-        return v + 0x3e8;
+            return *(int*)(rr + 0x138);
+        return *(int*)(rr + 0x138) + 0x3e8;
     }
-    int i;
-    int off_s1 = off;
-    for (i = off_s1; i < row_count_834; i++, off_s1 += 0x14)
+    for (int i = 0; i < row_count_834; i++)
     {
         int rect[4];
         rect[0] = x_0c + 0xf;
+        rect[1] = y_10 + i * 0x14 + 0x48;
         rect[2] = rect[0] + 0x64;
-        rect[1] = y_10 + off_s1 + 0x48;
         rect[3] = rect[1] + 0x12;
-        int* pr = rect;
-        if (M_4A1D50(aa1, aa2, pr))
+        if (M_4A1D50(aa1, aa2, rect))
         {
             if (a3)
                 return rows_838[i] + 0x3e8;
             return rows_838[i];
         }
     }
-    off = off_s1;
     return 0;
 }
 
