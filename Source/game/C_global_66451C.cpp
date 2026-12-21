@@ -6518,7 +6518,10 @@ static inline C_vt622368* Player_432470(int i)
 // byte and a walking +0x59C pointer; permuter plateau 17. W10: ralog shows
 // the original needs one more round-robin pick at the +0x155 line; a named
 // player local does not add it.
-WIP_FUNC(0x432470)
+// 2026-12-21 (11 -> MATCH): the +0x155 read written out with a named slot index
+// (`idx = Get_422210(i)`) instead of the inline player getter: the element load then
+// no longer merges with the dying index register.
+MATCH_FUNC(0x432470)
 int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
 {
     strcpy(hdr->name_508, text_10f8);
@@ -6553,7 +6556,9 @@ int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
             else
                 strcpy(rec->name_10, (char*)PlayerName_42DB70(i));
             rec->field_94 = g_6645c4->Get_5BAFF0(i - 1);
-            rec->field_98 = Player_432470(i)->b155;
+            C_vt62D238* w = g_6645c4->world_41C;
+            int idx = g_6645c4->Get_422210(i);
+            rec->field_98 = w->players_4c[idx]->b155;
             rec->field_9c = g_6645c4->GetIndexed9C0_421A00(i - 1);
         }
         hdr->array_59c[i] = ((C_cluster_422A40*)g_664524)->GetChatTo_422D70(i);
