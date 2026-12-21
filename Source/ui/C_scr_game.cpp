@@ -4251,6 +4251,9 @@ extern void __cdecl sub_5F90B0(void* p);
 // WIP: 138 instructions differ (was 140; permute: moved int n decl before bt->overrideId2_144 and field pointer fp1 for f121c->f0 kept for gain; cleaned neutral tmp1). Left: register/scheduling differences.
 // wave 6 2026-12-21 (blk 139 -> 131): the three block-scoped `short k = SlotIndex..` locals as one
 // function-scope `short k` (scratchpad B6/tools/hoistdecl.py; any single one alone: no change).
+// wave 6 2026-12-21 (blk 131 -> 117): the age-research button reads f121c->f6/idx_4 after the SlotIndex
+// call (no `SRec1224* r = f121c` snapshot): the original reloads +0x121C there (C5 unname.py).
+// Then the permuter's `int* fp1 = &f121c->f0` slot pointer (kept for gain before) is removed: 111.
 WIP_FUNC(0x4E6C30)
 void C_scr_game::M_4E6C30()
 {
@@ -4336,12 +4339,11 @@ void C_scr_game::M_4E6C30()
                             sub_5F90B0(f121c);
                         f121c = (SRec1224*)sub_5F8FF0(1, 0x28);
                         if (f121c) {
-                            int* fp1 = &f121c->f0;
                             short k0, a0, k1, a1, k2, a2;
                             count_1230 = 1;
                             player->tech_102c->Costs_59088F(t, &k0, &a0, &k1, &a1, &k2, &a2);
                             f121c->idx_4 = t;
-                            (*fp1) = game_1200->tech_1f4->recs[t].f0;
+                            f121c->f0 = game_1200->tech_1f4->recs[t].f0;
                             f121c->f6 = game_1200->tech_1f4->recs[t].w2c;
                             f121c->f8 = k0;
                             f121c->fc = a0;
@@ -4354,11 +4356,10 @@ void C_scr_game::M_4E6C30()
                             g_6645c4->GetString_41C920(player->tech_102c->M_59179E(f121c->idx_4), buf,
                                                     0x200);
                             M_4DFA70(row, f121c, 0x11, player->tech_102c->M_5917DC(f121c->idx_4));
-                            SRec1224* r = f121c;
                             k = SlotIndex_4DFC90(player->tech_102c->M_59181A(f121c->idx_4));
-                            SetupButton_4DFF50(research_shape_1020, k, r->f6, 0x11, r->idx_4,
+                            SetupButton_4DFF50(research_shape_1020, k, f121c->f6, 0x11, f121c->idx_4,
                                           player->tech_102c->M_5917DC(f121c->idx_4) + 0x4e20, 0,
-                                          player->tech_102c->M_591B47(r->idx_4), 0, (int)buf, (int)row, 1);
+                                          player->tech_102c->M_591B47(f121c->idx_4), 0, (int)buf, (int)row, 1);
                         }
                     }
                 }
