@@ -625,10 +625,13 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 // src reused as prev (22: a new web, still ebx). SymPad scan not tried.
 // 2026-12-17 prio hits: s (59) vs src (56); s/d both arms 53/46, s only 49/41 (src falls more), the src
 // default form keeps 59/56 at blk 12; s != src, Mbsdec into s, s/d before text_1c0: no move.
-WIP_FUNC(0x4B5320)
+// wave 5 2026-12-21 (parked, blk 12 -> MATCH): every caret_1d4 read through an inline accessor (accx
+// sweep; any single site alone 12). The accessor results change the src/s colouring order.
+static inline short Caret_4B5320(C_pnl_inp* p) { return p->caret_1d4; }
+MATCH_FUNC(0x4B5320)
 int C_pnl_inp::DeleteChar_4B5320()
 {
-    if (caret_1d4 >= textLen_1cc)
+    if (Caret_4B5320(this) >= textLen_1cc)
         return 0;
     int back = 0;
     char* src;
@@ -644,11 +647,11 @@ int C_pnl_inp::DeleteChar_4B5320()
     *dst = 0;
     char* s = src;
     char* d = dst;
-    if (caret_1d4 > 0)
+    if (Caret_4B5320(this) > 0)
     {
-        Mbsnbcpy_5FF645(dst, src, caret_1d4);
-        s = Mbsninc_5FD7A5(src, caret_1d4);
-        d = Mbsninc_5FD7A5(dst, caret_1d4);
+        Mbsnbcpy_5FF645(dst, src, Caret_4B5320(this));
+        s = Mbsninc_5FD7A5(src, Caret_4B5320(this));
+        d = Mbsninc_5FD7A5(dst, Caret_4B5320(this));
     }
     int n;
     char* next;
@@ -683,7 +686,7 @@ int C_pnl_inp::DeleteChar_4B5320()
         next = Mbsinc_5FF5E6(s);
         n = 1;
     }
-    Mbsnbcpy_5FF645(d, next, textLen_1cc - caret_1d4 + 1);
+    Mbsnbcpy_5FF645(d, next, textLen_1cc - Caret_4B5320(this) + 1);
     if (back)
         caret_1d4--;
     textLen_1cc -= n;

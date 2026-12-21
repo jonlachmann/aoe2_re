@@ -2999,6 +2999,10 @@ static inline T514World* W50A8A0() { return (T514World*)g_6645c4->world_41C; }
 // wave 3 2026-12-21 (blk 421 -> 368): the world read through an inline accessor W50A8A0() (as the
 // later W5xxxxx bodies) at six of the seven sites; the first trig_298->Get_5C06B0(n) stays direct
 // (all seven: 386; 2^7 scan).
+// wave 5 2026-12-21 (blk 368 -> 356): view_y_61f4 in the SetPos call and the first Set_523AD0 player id
+// through inline accessors (accx sweep: singly 361 / 363; view_x too: 367).
+static inline int AcVY_50A8A0(T514World* w) { return w->scn_6c->view_y_61f4; }
+static inline int AcID_50A8A0(TSedPlayer* p) { return p->id_9c; }
 WIP_FUNC(0x50A8A0)
 int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -3505,7 +3509,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             if (g_6645c4->field_424 != -1 && g_6645c4->CurrentPlayer_41F840())
             {
                 short id = g_6645c4->field_424;
-                unit_panel_b40->Set_523AD0(field_eb4->players_4c[SEDPL->id_9c]->units_74[id], SEDPL);
+                unit_panel_b40->Set_523AD0(field_eb4->players_4c[AcID_50A8A0(SEDPL)]->units_74[id], SEDPL);
             }
             else
                 unit_panel_b40->Set_523AD0(0, 0);
@@ -3689,7 +3693,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             else if (who == field_c74)
             {
                 SEDPL->SetPos_4ACA30((float)field_eb4->scn_6c->view_x_61f0,
-                                     (float)field_eb4->scn_6c->view_y_61f4, 0);
+                                     (float)AcVY_50A8A0(field_eb4), 0);
                 SEDPL->Set_4ACA10(field_eb4->scn_6c->view_x_61f0, field_eb4->scn_6c->view_y_61f4);
             }
             else if (who == field_c2c[0])
@@ -5650,6 +5654,10 @@ void C_scr_sed::Setup_50E2C0()
 // regs swap because half (420) beats below (406); raforce below >= 421 gives 27, plus `_p$` <= 300 gives 13
 // (prioscan on that form: closer 13, pairs only). The p loop as `field_a38[k]/field_a54[k]` with a
 // running k gets x/y/ptr right (21) but adds the per-row base IV; p++ forms, `x = 200` before p: 30.
+// wave 5 2026-12-21 (blk 30 -> 21): the a38/a54 grid loop as `field_a38[i]/field_a54[i]` with a running i
+// (x/y/ptr roles right); left: C2 then rebuilds the row base per outer iteration (`mov eax,[esp+0x14];
+// mov ebp,eax; add eax,8`) where the original runs one pointer across both loops. Base pointer inside the
+// row/inner loop, `i++` in the for header, `self->`: 21..29.
 // Tried scoped d54 local for below/call (30), move below assignment after field_d54 call (67),
 // swap half/below decl order (30), move below assignment before GetHeight computation (68); guided_search 30 -> 30.
 WIP_FUNC(0x511830)
@@ -5784,12 +5792,12 @@ void C_scr_sed::Layout_511830()
     field_a2c->slot_07(4, 52, 150, 22);
     field_a80->slot_07(4, 78, 170, 22);
     field_a30->slot_07(4, 100, 170, 22);
-    C_vt621F6C** p = field_a54;
+    i = 0;
     for (x = 200; x < 350; x += 75)
         for (y = 22; y < 110; y += 44) {
-            p[-7]->slot_07(x, y - 20, 70, 20);
-            (*p)->slot_07(x, y, 70, 20);
-            p++;
+            field_a38[i]->slot_07(x, y - 20, 70, 20);
+            field_a54[i]->slot_07(x, y, 70, 20);
+            i++;
         }
     field_a70->slot_07(400, 2, 100, 20);
     field_a74->slot_07(400, 22, 125, 20);
@@ -9254,7 +9262,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 // wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
 // W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
 // laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
