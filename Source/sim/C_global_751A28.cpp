@@ -177,6 +177,9 @@ static inline C_vt62D238* W() { return g_6645c4->world_41C; }
 // 2026-12-21 wave 3 (22 -> 6): the +0x1315 test indexes ai->a1315[player] (C_cluster_55FA40 header array)
 // instead of the t pointer: (1) fixed. Left: (2) tot kept on x87 across the class-0x1B test (orig: fst to the dead
 // ai arg slot, reload); 6 tail spellings (nested if, !(<), goto next, master local, else goto) no change.
+// 2026-12-21 wave 4: `c->total_30 = 0;` gives the same `mov [esi+0x20],eax` as the old int-cast store.
+// tot still stays on x87: tot = total re-read, chained `c->total_30 = tot = ...`, a float* to total,
+// tot also assigned in the 0/100/99 paths, compare spellings, inline accessors at every member read: 6.
 WIP_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {
@@ -192,7 +195,7 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
         Cand751A28* c = &cands_18[i];
         C_vt627094* o = W()->GetObject_5EA420(c->id_0);
         if (!o) {
-            *(int*)&c->total_30 = (int)o;
+            c->total_30 = 0;
             goto next;
         }
         if (c->x_10 < 3.4028235e+38f) {

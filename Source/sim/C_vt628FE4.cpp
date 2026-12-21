@@ -288,6 +288,10 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
 // WIP: 145 instructions differ (was 160; permute: comm swap state_0c==11, return->break case 0xca (switch ends with return 0), parens around target_10->res_4c; cleaned parens). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/1 = codegen: +5 is our switch table data disassembled past the body end
 // WIP: 132 instructions differ (was 145; permute: replaced two return 0 in switch cases with break; switch falls through to return 0 so equivalent). Left: register/scheduling differences.
+// 2026-12-21 wave 4 (blk 11 -> 9): scripted return shapes of the two "no target" copies (6 x 6):
+// case 7's copy with `return 0` in both arms is best (case 0xCA's shape any of 4); the original still
+// cross-jumps case 7's copy into 0xCA's at the fcomp (`fld [eax+0x44]; jmp`), ours keeps both copies.
+// A `goto` from case 7 into 0xCA's block: 23.
 WIP_FUNC(0x549B20)
 char C_vt628FE4::Update_549B20()
 {
@@ -411,7 +415,7 @@ char C_vt628FE4::Update_549B20()
         if (!t) {
             if (actor_08->attribute_amount_held_44 > 0.0f) {
                 SetState_4015F0(8);
-                break;
+                return 0;
             }
             SetState_4015F0(3);
             return 0;
