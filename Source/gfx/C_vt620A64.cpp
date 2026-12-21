@@ -4195,6 +4195,9 @@ static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_i
 // 2026-12-21 wave 6 (287 -> 254): `Vector3 h;` declared at function scope (block-scope hoist sweep, 278)
 // and the permuter's `tmp1` copy for d6 dropped (254; the hoisted tmp1 also gave 254): h and d no
 // longer share a frame slot. Dropping fp1 is still worse (408).
+// 2026-12-21 wave 6 (254 -> 248): `self2 = nearest_B8->id_04` read before the FindEffect call, as the
+// original does (it stores the id to [esp+0x98] before the push). Swap-sweep hits that reverse the
+// original's call order (Inc/field_B4, fail_ret0's Reset/slot_31: 247/249) rejected.
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {
@@ -4401,8 +4404,8 @@ int C_vt620A64::M_488930(int a, int b)
         have:
             if (!ok) {
                 if (dist2 < 1.0f || tdist < 1.0f) {
-                    TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                     int self2 = nearest_B8->id_04;
+                    TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                     if (grp) {
                         int n = grp->count_d0;
                         int* ids = grp->ids_d8;
