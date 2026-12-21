@@ -179,6 +179,8 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // neighbour block and used for the case-4 `v = rows_1C[ny - 1][nx]` read (the other ny - 1 sites: no gain).
 // Then no `m = tobj->master_08` local (tobj->master_08 at its three uses, scripted unname.py): 396 -> 394;
 // dropping the permuter's fp1 slot pointer costs 2 (kept).
+// 2026-12-21 wave 6 (394 -> 385): accgreedy: the FindObj_5EA2C0 world read through an accessor.
+static inline C_vt62D238* W4A83B0(C_vt6222D4* p) { return p->field_10; }
 WIP_FUNC(0x4A83B0)
 unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
                                       int target, float* len, int a9, int a10,
@@ -545,7 +547,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
                     int jhi = ny + 1;
                     for (int jj = jlo; jj <= jhi && jj < field_08 && !hit; jj++) {
                         int cnt = 0;
-                        int id = field_10->FindObj_5EA2C0(a9, a10, ii, jj, &cnt, 0);
+                        int id = W4A83B0(this)->FindObj_5EA2C0(a9, a10, ii, jj, &cnt, 0);
                         if (cnt > 0 && id == -1)
                             hit = 1;
                     }
