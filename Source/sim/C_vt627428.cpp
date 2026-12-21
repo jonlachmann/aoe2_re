@@ -2478,9 +2478,13 @@ public:
 // latch and x0 at loop 2's head (entry jumps over it); ours does the reverse.
 // Tried reversed/lt conditions, short casts, decl orders, permute 6x40.
 // W10: SymPad scan 0..65: flat (not the symbol counter).
+// 2026-12-21 wave 6 (12 -> 5): the post-loop inside_obj_20 x/y reads through `C_vt627094** pp =
+// &inside_obj_20;` (E5's slotcombo sweep: sites 3 and 4 of 4). Left: the loop rotation above; slot pointers
+// to y0/x0 at their loop uses are copy-propagated (all 25 subsets 5), loopx/swap2 no gain.
 WIP_FUNC(0x5350A0)
 void C_vt627428::M_5350A0()
 {
+    C_vt627094** pp = &inside_obj_20;
     int x0, y0;
     float fx, fy;
     if (inside_obj_20) {
@@ -2540,8 +2544,8 @@ void C_vt627428::M_5350A0()
             y1++;
     }
     if (inside_obj_20) {
-        fx = inside_obj_20->world_x_38;
-        fy = inside_obj_20->world_y_3c;
+        fx = (*pp)->world_x_38;
+        fy = (*pp)->world_y_3c;
     } else {
         fx = world_x_38;
         fy = world_y_3c;
