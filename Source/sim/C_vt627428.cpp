@@ -5977,24 +5977,6 @@ public:
     void M_41AC00(void* snd, int a2);
 };
 class AI533FF0 { public: int M_4175B0(); };
-class Vt533FF0 {
-public:
-    VP5350A0(00) VP5350A0(01) VP5350A0(02) VP5350A0(03) VP5350A0(04) VP5350A0(05) VP5350A0(06)
-    VP5350A0(07) VP5350A0(08) VP5350A0(09) VP5350A0(0a) VP5350A0(0b) VP5350A0(0c) VP5350A0(0d)
-    VP5350A0(0e) VP5350A0(0f) VP5350A0(10) VP5350A0(11) VP5350A0(12)
-    virtual void V4C(void* player);                                 // +0x4C
-    VP5350A0(14) VP5350A0(15) VP5350A0(16) VP5350A0(17) VP5350A0(18) VP5350A0(19) VP5350A0(1a)
-    VP5350A0(1b) VP5350A0(1c) VP5350A0(1d) VP5350A0(1e) VP5350A0(1f) VP5350A0(20) VP5350A0(21)
-    VP5350A0(22) VP5350A0(23) VP5350A0(24) VP5350A0(25) VP5350A0(26) VP5350A0(27) VP5350A0(28)
-    VP5350A0(29) VP5350A0(2a) VP5350A0(2b) VP5350A0(2c) VP5350A0(2d) VP5350A0(2e) VP5350A0(2f)
-    VP5350A0(30) VP5350A0(31) VP5350A0(32) VP5350A0(33) VP5350A0(34) VP5350A0(35) VP5350A0(36)
-    VP5350A0(37) VP5350A0(38) VP5350A0(39) VP5350A0(3a) VP5350A0(3b) VP5350A0(3c) VP5350A0(3d)
-    VP5350A0(3e) VP5350A0(3f) VP5350A0(40) VP5350A0(41) VP5350A0(42) VP5350A0(43) VP5350A0(44)
-    VP5350A0(45) VP5350A0(46) VP5350A0(47) VP5350A0(48) VP5350A0(49) VP5350A0(4a) VP5350A0(4b)
-    VP5350A0(4c) VP5350A0(4d) VP5350A0(4e) VP5350A0(4f) VP5350A0(50) VP5350A0(51) VP5350A0(52)
-    VP5350A0(53) VP5350A0(54) VP5350A0(55)
-    virtual char V158(int cls);                                     // +0x158
-};
 MATCH_FUNC(0x533FF0)
 void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61E328* a5, int a6)
 {
@@ -6035,10 +6017,10 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
     }
     ((C_vt61E328*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
     if (hp_30 < 1.0) {
-        if (!((Vt533FF0*)this)->V158(att->master_08->cls_16))
+        if (!this->M_407BD0(att->master_08->cls_16))
             this->SetAttr_52B350(0.0f, 0, 1);
         if (master_08->id_10 == 0x252 && owner_0C->id_9c)
-            ((Vt533FF0*)this)->V4C(((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]);
+            this->ChangeOwner_408960((C_vt622368*)(((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]));
     }
     if (old - hp_30 < 1.0)
         hp_30 = old - g_61c598;

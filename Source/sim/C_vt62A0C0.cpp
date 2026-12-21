@@ -75,16 +75,12 @@ int C_vt62A0C0::Handles_584EF0(int cls)
 #include "sim/C_vt627094.hpp"   // folded: Obj584F20
 #include "engine-late/C_vt62D238.hpp"   // folded: T585060World, Tbl584F20
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-struct Unit584F20 {
-    char pad_00[0xc];
-    C_vt622368* info_c;           // +0x0C
-    int M_537DE0(int id, int a2);
-};
+#include "sim/C_vt627428.hpp"   // folded: Unit584F20, T62AAE0Obj, Vt533FF0, T62AAE0XGObj
 MATCH_FUNC(0x584F20)
 int C_vt62A0C0::Order_584F20(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* o = unit_04->info_c->world_8c->GetObject_5EA420(id);
+    C_vt627094* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
     int c = o->master_08->cls_16;
@@ -613,8 +609,8 @@ MATCH_FUNC(0x585BB0)
 int C_vt62A0C0::Take_585BB0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    if ((a2 != 0 || task_30 != 0x278) && unit_04->M_537DE0(id, a2) == 1) {
-        C_vt627094* o = unit_04->info_c->world_8c->GetObject_5EA420(id);
+    if ((a2 != 0 || task_30 != 0x278) && unit_04->Task_537DE0(id, a2) == 1) {
+        C_vt627094* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
         SetTask_412BF0(0x278);
         if (!o)
             Note_416DA0(id, -1, 0.0f, 0.0f, 0.0f);
@@ -660,9 +656,9 @@ int C_vt62A0C0::Board_585C50(int a)
         float best = 10.0f;
         C_vt61CE24* pick = 0;
         C_vt61CE24* o = ((T585C50Owner*)((C_vt61CE24*)unit_04)->owner_0c)->objs_78->Find_49A920(
-            0x6d, ((C_vt61CE24*)unit_04)->world_x_38, ((C_vt61CE24*)unit_04)->world_y_3c, 1, 2, unit_04);
+            0x6d, unit_04->world_x_38, ((C_vt61CE24*)unit_04)->world_y_3c, 1, 2, unit_04);
         if (o) {
-            float dx = o->world_x_38 - ((C_vt61CE24*)unit_04)->world_x_38;
+            float dx = o->world_x_38 - unit_04->world_x_38;
             float dy = o->world_y_3c - ((C_vt61CE24*)unit_04)->world_y_3c;
             float d = (float)sqrt(dy * dy + dx * dx);
             if (d < 10.0f) {
@@ -671,9 +667,9 @@ int C_vt62A0C0::Board_585C50(int a)
             }
         }
         o = ((T585C50Owner*)((C_vt61CE24*)unit_04)->owner_0c)->objs_78->Find_49AAD0(
-            0x34, ((C_vt61CE24*)unit_04)->world_x_38, ((C_vt61CE24*)unit_04)->world_y_3c, 1, 2, unit_04);
+            0x34, unit_04->world_x_38, ((C_vt61CE24*)unit_04)->world_y_3c, 1, 2, unit_04);
         if (o) {
-            float dx = o->world_x_38 - ((C_vt61CE24*)unit_04)->world_x_38;
+            float dx = o->world_x_38 - unit_04->world_x_38;
             float dy = o->world_y_3c - ((C_vt61CE24*)unit_04)->world_y_3c;
             float d = (float)sqrt(dy * dy + dx * dx);
             if (d < best)
@@ -681,8 +677,8 @@ int C_vt62A0C0::Board_585C50(int a)
         }
         int load = (pick && pick->objects_24) ? ((T585C50Load*)pick->objects_24)->count_4 : 0;
         if (pick && pick->master_08->garrison_capacity_30 > load) {
-            ((C_vt627844*)unit_04)->field_180 = 0x2d;
-            ((C_vt61CE24*)unit_04)->Order_408370(pick, pick->world_x_38, pick->world_y_3c, pick->world_z_40, 1, 3);
+            unit_04->field_180 = 0x2d;
+            unit_04->Order_408370(pick, pick->world_x_38, pick->world_y_3c, pick->world_z_40, 1, 3);
             return 1;
         }
     }

@@ -2108,19 +2108,11 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
 // first use through vtable +0x234), link it back and move it here.
 #define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-class T52AF50Self {
-public:
-    T52AF50_PAD10(a) T52AF50_PAD10(b) T52AF50_PAD10(c) T52AF50_PAD10(d) T52AF50_PAD10(e)
-    T52AF50_PAD10(f) T52AF50_PAD10(g) T52AF50_PAD10(h) T52AF50_PAD10(i) T52AF50_PAD10(j)
-    T52AF50_PAD10(k) T52AF50_PAD10(l) T52AF50_PAD10(m) T52AF50_PAD10(n)
-    virtual void o0();
-    virtual T49AD80List* Make_234();                          // +0x234
-};
 MATCH_FUNC(0x52AF50)
 void C_vt627094::Attach_52AF50(C_vt627094* o)
 {
     if (!objects_24)
-        objects_24 = ((T52AF50Self*)this)->Make_234();
+        objects_24 = ((T49AD80List*)this->Make_5274A0());
     objects_24->Add_49ADD0((int)o);
     o->inside_obj_20 = this;
     o->world_x_38 = world_x_38;

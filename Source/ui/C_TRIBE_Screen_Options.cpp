@@ -3353,7 +3353,7 @@ void C_vt622060::BusyOn_4A61E0()
     *((unsigned char*)this + 0x470) = 1;
     g_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
     g_6645c4->M_41FAA0(6);
-    *(int*)((char*)this + 0x488) = ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->GetHotRect_48A860();
+    *(int*)((char*)this + 0x488) = g_6645c4->mousePtr_1E8->GetHotRect_48A860();
     ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->SetInt_48A850(0);
 }
 

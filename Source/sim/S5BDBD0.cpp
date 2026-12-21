@@ -78,24 +78,6 @@ public:
     float x_38;                               // +0x38
     float y_3c;                               // +0x3C
 };
-class T5BD640ObjV {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51();
-    virtual void v52(); virtual void v53();
-    virtual T5BD640Obj* Container_d8();       // +0xD8
-};
 class T5BD640Obst { public: int Collect_49AC80(int player, int type, int mode, int x0, int y0, int x1, int y1, int a8, int a9); };
 #include "types/sim/T59C600Tech.h"
 class T5BD640Player {
@@ -205,7 +187,7 @@ unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
             r = 1;
         break;
     case 14: {
-        T5BD640Obj* c = ((T5BD640ObjV*)obj1)->Container_d8();
+        T5BD640Obj* c = ((T5BD640Obj*)obj1->ActionTarget_408A90());
         if (c) {
             if (obj2 && ((T5BD640Obj*)obj2) == c)
                 r = 1;

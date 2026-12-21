@@ -47,17 +47,11 @@ public:
     virtual void V_10(int player, int msg, int id, int owner, float x, float y,
                       float z, float r, int a9, int a10, int a11);   // +0x10
 };
-class A405710 {
-public:
-    N405710* Get_52BDA0();
-    char pad_00[0xc];
-    C_vt622368* owner_0c;            // +0x0C
-};
 MATCH_FUNC(0x405710)
 void C_vt61C9D4::M_405710(char a1)
 {
-    if (a1 && ((A405710*)actor_08)->Get_52BDA0() && target_10)
-        ((A405710*)actor_08)->Get_52BDA0()->V_10(actor_08->owner_0c->player_id, 0x2bd,
+    if (a1 && actor_08->GetAI_52BDA0() && target_10)
+        ((N405710*)actor_08->GetAI_52BDA0())->V_10(actor_08->owner_0c->player_id, 0x2bd,
             target_10->id_04, target_10->owner_0c->player_id,
             target_10->world_x_38, target_10->world_y_3c,
             target_10->world_z_40, 2.0f, 0, 0, 100);

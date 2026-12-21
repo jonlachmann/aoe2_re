@@ -50,15 +50,7 @@ C_vt61CB58* C_vt61CB58::Init_4062D0(int a1, int a2)
 // 0x406300 — slot +0x1C: state 6, then switch the unit (+0x08, slot +0x88)
 // to the +0x30 object's +0x14 id when it differs from the unit's +0x4C.
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
-class V406300Unit {
-public:
-#define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7)
-    virtual void v32(); virtual void v33();
-    virtual void SetId_88(short id, float a2);    // +0x88
-    char pad_04[0x4c - 4];
-    short id_4c;                  // +0x4C
-};
+#include "app/C_vt61CE24.hpp"   // folded: Bb53F020, Bb53F040, T629EF4Obj, V406300Unit, O43E7F0, T5BD640ObjV
 #undef V4
 MATCH_FUNC(0x406300)
 void C_vt61CB58::Start_406300(char a1)
@@ -66,7 +58,7 @@ void C_vt61CB58::Start_406300(char a1)
     SetState_4015F0(6);
     short id = task_30->resIn_14;
     if (id >= 0 && actor_08->attribute_type_held_4c != id)
-        ((V406300Unit*)actor_08)->SetId_88(id, 0);
+        actor_08->Set_52B330(id, 0);
 }
 
 // 0x406380 — slot: state 1 is done; state 6 works the target at the unit's

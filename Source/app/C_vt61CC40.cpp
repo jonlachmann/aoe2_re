@@ -276,23 +276,6 @@ public:
     float y_3c;                   // +0x3C
     float z_40;                   // +0x40
 };
-class T406830 {
-public:
-    virtual void t_000(); virtual void t_004(); virtual void t_008(); virtual void t_00C(); virtual void t_010(); virtual void t_014();
-    virtual void t_018(); virtual void t_01C(); virtual void t_020(); virtual void t_024(); virtual void t_028(); virtual void t_02C();
-    virtual void t_030(); virtual void t_034(); virtual void t_038(); virtual void t_03C(); virtual void t_040(); virtual void t_044();
-    virtual void t_048(); virtual void t_04C(); virtual void t_050(); virtual void t_054(); virtual void t_058(); virtual void t_05C();
-    virtual void t_060(); virtual void t_064(); virtual void t_068(); virtual void t_06C(); virtual void t_070(); virtual void t_074();
-    virtual void t_078(); virtual void t_07C(); virtual void t_080(); virtual void t_084(); virtual void t_088(); virtual void t_08C();
-    virtual void t_090(); virtual void t_094(); virtual void t_098(); virtual void t_09C(); virtual void t_0A0(); virtual void t_0A4();
-    virtual void t_0A8(); virtual void t_0AC(); virtual void t_0B0(); virtual void t_0B4(); virtual void t_0B8(); virtual void t_0BC();
-    virtual void t_0C0(); virtual void t_0C4(); virtual void t_0C8(); virtual void t_0CC(); virtual void t_0D0(); virtual void t_0D4();
-    virtual void t_0D8(); virtual void t_0DC(); virtual void t_0E0(); virtual void t_0E4(); virtual void t_0E8(); virtual void t_0EC();
-    virtual void t_0F0(); virtual void t_0F4(); virtual void t_0F8(); virtual void t_0FC(); virtual void t_100(); virtual void t_104();
-    virtual void t_108(); virtual void t_10C();
-    virtual float Speed_110();                                  // +0x110
-    virtual float Heading_114();                                // +0x114
-};
 extern float g_61cca4;   // 1/pi
 class C_vt61CC40_406830 : public C_vt61CC40 {
 public:
@@ -318,12 +301,12 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
         float dz = z - u->z_40;
         float dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
         field_54 = dist;
-        if (u->master_08->lead_16d == 1 && ((CC40Obj*)target_10) != 0 && ((T406830*)target_10)->Speed_110() > 0.0) {
-            float speed = ((T406830*)target_10)->Speed_110();
+        if (u->master_08->lead_16d == 1 && ((CC40Obj*)target_10) != 0 && target_10->Get_407C70() > 0.0) {
+            float speed = target_10->Get_407C70();
             if (speed > 1.15f)
                 speed = 1.15f;
-            float vx = (float)cos(((T406830*)target_10)->Heading_114()) * speed;
-            double vy = (float)sin(((T406830*)target_10)->Heading_114()) * speed;
+            float vx = (float)cos(target_10->Angle_407C80()) * speed;
+            double vy = (float)sin(target_10->Angle_407C80()) * speed;
             M406830* m = ((U406830*)actor_08)->master_08;
             double nx = vx + dx;
             double ny = vy;

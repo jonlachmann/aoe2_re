@@ -1739,15 +1739,6 @@ public:
     float f34;                    // +0x34
     float f38;                    // +0x38
 };
-class T62AAE0XGObj {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
-    virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24();
-    virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38();
-    virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
-    virtual void v50(); virtual void v54(); virtual void v58();
-    virtual void V5C(T62AAE0XTech* t);               // +0x5C
-};
 // Remaining diff: two x87 schedule spots (pos-2 `fadd T->f38` issued two
 // pushes early; pos-3 `type->f34 + T->f34` loads T first). Tried sum /
 // split / temp / double-cast / inline-assign-in-args forms and
@@ -1793,7 +1784,7 @@ void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
     case 0x134: world_4x->players_4c[0]->VA4(0x129, x, y, o->z_40, 0); break;
     case 0x135: world_4x->players_4c[0]->VA4(0x12a, x, y, o->z_40, 0); break;
     }
-    ((T62AAE0XGObj*)o)->V5C(o->owner_c->techs_74[0x7d]);
+    ((C_vt627428*)o)->SetType_408010((C_vt621200*)(o->owner_c->techs_74[0x7d]));
 }
 
 // 0x58D850 — command 127: the object's owner runs 0x5A38C0
@@ -1840,9 +1831,9 @@ void C_vt62AAE0::Send100_58D8D0(int player, int id, int a, int b)
     p->a = (short)a;
     if (Submit_43D4A0(p, 0x10, player)) {
         world_4->players_4c[player]->AddCosts_5A3780(a, 0);
-        T62AAE0Obj* o = world_4->Get_5EA420(id);
+        C_vt627428* o = world_4->Get_5EA420(id);
         if (o)
-            o->f220 = 1;
+            o->f_220 = 1;
     }
 }
 

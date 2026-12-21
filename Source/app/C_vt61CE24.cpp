@@ -4249,9 +4249,9 @@ int C_vt61CE24::Get_52C6A0()
 MATCH_FUNC(0x52AF30)
 void C_vt61CE24::M_52AF30()
 {
-    T52AF30Sub* sub = (T52AF30Sub*)inside_obj_20;
+    C_vt627094* sub = inside_obj_20;
     if (sub)
-        sub->Vat_EC(this);
+        sub->Detach_EC(this);
 }
 
 MATCH_FUNC(0x48D470)

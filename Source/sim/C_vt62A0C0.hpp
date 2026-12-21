@@ -51,7 +51,7 @@ public:
     virtual int V_E4(int id, int a2);   // +0xE4 (Take_585BB0)
     virtual int V_E8(int a);   // +0xE8 (Board_585C50)
 
-    struct Unit584F20* unit_04;   // +0x04
+    class C_vt627428* unit_04;   // +0x04
     char pad_08[0x28 - 8];
     int order_28;                 // +0x28
     int f2c;                      // +0x2C

@@ -11,10 +11,11 @@
 
 // The tribe player as seen from the commands (C_vt62B5A0).
 class T62AAE0Player { public: void AddCosts_5A3780(int id, int tech); };
-class T62AAE0Obj { public: char pad_00[0x220]; int f220; };   // +0x220 order pending
+#include "sim/C_vt627428.hpp"   // folded: Unit584F20, T62AAE0Obj, Vt533FF0, T62AAE0XGObj
+// +0x220 order pending
 class T62AAE0World {
 public:
-    T62AAE0Obj* Get_5EA420(int id);
+    C_vt627428* Get_5EA420(int id);
     char pad_00[0x4c];
     GPTR(GPTR(T62AAE0Player)) players_4c;  // +0x4C
 };

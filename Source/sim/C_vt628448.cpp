@@ -112,13 +112,13 @@ void C_vt628448::SetState_540820(unsigned char s)
 #ifndef MATCHED_NATIVE
 #include "types/engine-late/C_cluster_5EA420.h"
 class T5409A0Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
-class T5409A0Obj { public: char pad_00[0x0c]; T5409A0Player* owner_0c; char pad_10[0x48 - 0x10]; unsigned char state_48; };
+#include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target_10 && ((T5409A0Obj*)target_10)->state_48 >= 7)
+    if (target_10 && target_10->object_state_48 >= 7)
         SetTarget_402960(0);
     switch (state_0c) {
     case 4:

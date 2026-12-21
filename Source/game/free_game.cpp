@@ -57,14 +57,6 @@ extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 // points its +0x130 test rejects are removed.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
-class O43E7F0 {
-public:
-#define V4(n) virtual int v##n##_0(); virtual int v##n##_1(); virtual int v##n##_2(); virtual int v##n##_3();
-    V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7) V4(8) V4(9) V4(10) V4(11) V4(12) V4(13)
-    V4(14) V4(15) V4(16) V4(17) V4(18)
-#undef V4
-    virtual int Test_130(float x, float z, int a, int b);   // +0x130
-};
 extern Vector3 g_667958_43E7F0[0x200];
 // WIP (81 diff lines, ours 672 vs 659 B): calls/loops/stores decode. Open:
 // (1) VC6 threads each edge loop's i>=0x200 exit straight to the end, the
@@ -99,7 +91,7 @@ extern Vector3 g_667958_43E7F0[0x200];
 // .z (edi = &pts[i].z), and keeps its counter in edx (j copies it to edi); ours keeps one temp
 // for both and n in edi. Tried 18 orders of the two stores around n++ and pointer forms.
 WIP_FUNC(0x43E7F0)
-void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, O43E7F0* obj,
+void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, C_vt61CE24* obj,
                         int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
 {
     Vector3* pts = g_667958_43E7F0;
@@ -150,7 +142,7 @@ void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, O43E
     if (obj) {
         for (int k = 0; k < g_667150; ) {
             float* pz = &pts[k].z;
-            if (!obj->Test_130(pz[-2], *pz, a6, a7)) {
+            if (!obj->CanStand_48D680(pz[-2], *pz, (int*)(a6), a7)) {
                 for (int m = k + 1; m < g_667150; m++)
                     g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
                 g_667150--;
@@ -388,7 +380,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     R43E7F0 rot;
     rot.Reset_487580();
     Vector3 off;
-    sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, (O43E7F0*)lead, (int)g_669158, cnt, &rot, off, 0);
+    sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, lead, (int)g_669158, cnt, &rot, off, 0);
     int start = sub_43EA90((C_cluster_5CFC50*)&c) - n / 2;
     if (start < 0) {
         start += g_667150;
@@ -516,7 +508,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     float step = SpacingCopy43FAC0(grp);
     int n1 = grp->count_D0;
     n2 = tgt->count_D0;
-    sub_43E7F0(&lo, &hi, step, range, (O43E7F0*)lead, (int)g_669158,
+    sub_43E7F0(&lo, &hi, step, range, lead, (int)g_669158,
                n1 + n2, &rot, *tgt->Pos_04(), 1);
     int start = sub_43EA90((C_cluster_5CFC50*)&c);
     start -= grp->count_D0 / 2;

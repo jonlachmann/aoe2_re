@@ -470,17 +470,6 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
 #include "types/engine-late/C_cluster_5EA420.h"
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/game/T5836B0Units.h"
-class Tg403250 {
-public:
-    char pad_00[8];
-    C_vt621200* master_08;           // +0x08
-    C_vt622368* owner_0c;           // +0x0C
-    char pad_10[0x24 - 0x10];
-    T5836B0Units* field_24;            // +0x24
-    char pad_28[0x48 - 0x28];
-    unsigned char field_48;       // +0x48
-    char M_52AD50();
-};
 #define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
 class Un403250 {
@@ -492,7 +481,7 @@ public:
     int id_04;                    // +0x04
     char pad_08[4];
     C_vt622368* owner_0c;           // +0x0C
-    float Dist_52B460(Tg403250* t);
+    float Dist_52B460(C_vt627094* t);
 };
 #undef V8
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
@@ -500,7 +489,7 @@ MATCH_FUNC(0x403250)
 char C_vt61C71C::Update_403250()
 {
     if ((targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) ||
-        (target_10 && ((Tg403250*)target_10)->field_48 >= 3) ||
+        (target_10 && target_10->object_state_48 >= 3) ||
         (target_10 && !actor_08->owner_0c->IsSelf_4AAEE0(target_10->owner_0c->player_id) &&
          target_10->owner_0c->player_id != 0)) {
         SetTarget_402960(0);
@@ -508,8 +497,8 @@ char C_vt61C71C::Update_403250()
     }
     if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && ((Tg403250*)target_10)->field_24 &&
-        target_10->master_08->garrison_capacity_30 <= ((Tg403250*)target_10)->field_24->count_4) {
+    if (target_10 && target_10->objects_24 &&
+        target_10->master_08->garrison_capacity_30 <= ((T5836B0Units*)target_10->objects_24)->count_4) {
         SetTarget_402960(0);
         SetState_4015F0(0xb);
     }
@@ -523,7 +512,7 @@ char C_vt61C71C::Update_403250()
         break;
     }
     case 4:
-        if (target_10 && !((Tg403250*)target_10)->M_52AD50()) {
+        if (target_10 && !target_10->M_52AD50()) {
             switch (subActions_34->Status_10()) {
             case 4:
             case 5:
@@ -540,7 +529,7 @@ char C_vt61C71C::Update_403250()
                 return 0;
             case 1:
             case 2:
-                if (((Un403250*)actor_08)->Dist_52B460((Tg403250*)target_10) <= task_30->workRange_24) {
+                if (actor_08->Dist_52B460(target_10) <= task_30->workRange_24) {
                     if (Complete_403490()) {
                         SetState_4015F0(1);
                         return 0;

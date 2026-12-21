@@ -2219,7 +2219,7 @@ void C_vt629C5C::Task_577890(T629C5CGroup* g)
 
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
 #include "types/game/M401930.h"
-struct T577A90Obj { int vtbl_00; int id_4; M401930* type_8; };
+#include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
 static inline C_vt62D238* W577A90() { return g_6645c4->world_41C; }
 static inline C_vt61CE24* Obj577A90(int id) { return W577A90()->GetObject_5EA420(id); }
 
@@ -2228,8 +2228,8 @@ static inline C_vt61CE24* Obj577A90(int id) { return W577A90()->GetObject_5EA420
 static inline int Has2B_577B30(C_vt629C5C* ai, T629C5CGroup* g)
 {
     for (int i = 0; i < g->count_f0; i++) {
-        T577A90Obj* o = (T577A90Obj*)ai->player_f4->Get_410F20(g->units_50[i]);
-        if (o && o->type_8->class_16 == 0x2b)
+        C_vt627094* o = ai->player_f4->Get_410F20(g->units_50[i]);
+        if (o && o->master_08->cls_16 == 0x2b)
             return 1;
     }
     return 0;
@@ -2263,9 +2263,9 @@ void C_vt629C5C::Task_577B30(T629C5CGroup* g)
         }
         C_vt627094* l = player_f4->Get_410F20(g->NthUnit_570AA0(0));
         if (l) {
-            T577A90Obj* s = (T577A90Obj*)player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(l->world_x_38, l->world_y_3c));
+            C_vt627094* s = player_f4->Get_410F20(player_f4->sites_1658.Nearest_569F40(l->world_x_38, l->world_y_3c));
             if (s) {
-                g->f_fc = s->id_4;
+                g->f_fc = s->id_04;
                 g->Task_570BF0(this, player_f4, 0x10, 1);
             }
         }
@@ -4082,14 +4082,6 @@ int C_vt629C5C::Order_57CB10(int id, T629C5CUnit* t)
 
 #ifndef MATCHED_NATIVE
 // Local views for 0x57CCA0: the chosen resource object and the retasker's +0x188 slot.
-struct T57CCA0Obj {
-    int vtbl_00;
-    int id_4;                     // +0x04
-    C_vt621200* type_8;          // +0x08 (+0x10 type id)
-    C_vt629C5C_World* owner_c;    // +0x0C
-    char pad_10[0x44 - 0x10];
-    float amount_44;              // +0x44
-};
 class T57CCA0Retask {
 public:
 #define S57CCA0(n) virtual void s##n();
@@ -4172,7 +4164,7 @@ int C_vt629C5C::Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* t
         return 0;
     }
 found:
-    T57CCA0Obj* o = (T57CCA0Obj*)player_f4->Get_410F20(target);
+    C_vt627094* o = player_f4->Get_410F20(target);
     if (!o)
         return 0;
     list_108.RemoveValue(id);
@@ -4187,11 +4179,11 @@ found:
         v = 10;
     else {
         if (((&this->f_1a8))[203] == 1) {
-            short k = o->type_8->id_10;
+            short k = o->master_08->id_10;
             if (k == 0x32)
                 v = 0x32;
             else if (k == 0x3b || slot == 0)
-                v = (int)o->amount_44;
+                v = (int)o->attribute_amount_held_44;
             else if (slot == 1)
                 v = 0x4b;
             else if (slot == 3)
@@ -4207,11 +4199,11 @@ found:
     }
     rec->f8 = v;
     rec->fc = 0;
-    ((T57CCA0Retask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_c->id_9c, a, b);
-    if (o->type_8->id_10 == 0x30)
+    ((T57CCA0Retask*)player_f4->retask_5278)->Gather_188(id, target, o->owner_0c->player_id, a, b);
+    if (o->master_08->id_10 == 0x30)
         Send_580E70(id, ((&this->f_1a8))[204] - 1, target);
-    if (o->type_8->id_10 == 0x32)
-        ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_4);
+    if (o->master_08->id_10 == 0x32)
+        ((T629C5CList*)((char*)player_f4 + 0x1748))->AddUnique(o->id_04);
 #endif
     return 1;
 }

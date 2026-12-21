@@ -443,7 +443,7 @@ int C_vt628280::M_53F020()
     int r = ((C_vt61C62C*)this)->M_409A10();
     if (r)
         return r;
-    return ((Cc53F020*)((Bb53F020*)this->actor_08)->field_08)->field_c8;
+    return ((Cc53F020*)this->actor_08->master_08)->field_c8;
 }
 
 // 0x53F040 — helper test then nested field at +0x18.
@@ -456,7 +456,7 @@ int C_vt628280::M_53F040()
     int r = ((C_vt61C62C*)this)->M_409A10();
     if (r)
         return r;
-    return ((Cb53F040*)((Bb53F040*)this->actor_08)->field_08)->field_18;
+    return ((Cb53F040*)this->actor_08->master_08)->field_18;
 }
 
 // 0x53F070 — vtable +0x2C: report event 0x1F9/0x277 for a unit with an AI

@@ -39,7 +39,6 @@ C_vt629EF4_584580::C_vt629EF4_584580(C_vt61CE24* unit, int b) : C_cluster_411D20
 
 struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 #include "ui/C_vt621200.hpp"   // folded: T629EF4Type
-struct T629EF4Obj { char pad_00[8]; C_vt621200* type_08; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
 struct T629EF4Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 extern "C" int __cdecl rand_5FCA45();
@@ -61,9 +60,9 @@ int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
         AddUnique(n->caller_0);
         unit_04->SetByte_52BC90(1);
         int id = V_38(0);
-        T629EF4Obj* obj = ((T629EF4Obj*)unit_04->owner_0c->world_8c->GetObject_5EA420(id));
+        C_vt61CE24* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
         if (!obj) return 3;
-        short c = obj->type_08->cls_16;
+        short c = obj->master_08->cls_16;
         if (c == 3 || c == 0x34 || c == 0xd || c == 0x36) return 3;
         if (field_30 != 0x258) {
             V_58(id, 1);
