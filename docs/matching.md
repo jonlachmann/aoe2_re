@@ -2905,3 +2905,44 @@ force over which variable each loop uses or the order of independent increments.
 - Sweeps that found nothing here: prioscan on 10 mid WIPs (none closer except the known), statement
   permutations of assignment runs on 24 small WIPs, the int-width and `mov r,r` copy scans (the copies
   sit in colour-order differences, not CSE breaks).
+
+## Lessons from wave 6 (2026-12-21)
+- (agent E, sim from 0x580000 / engine-late) **Greedy unname over the whole pool (3 MATCHes with the follow-ups:
+  0x5AF950 61 -> MATCH, parked 0x5AEE00 24 -> MATCH; 0x5C56B0 122 -> 96, 0x596FC0 147 -> 130).** C5's unname.py
+  replaces one local per compile; scratchpad/E6/tools/unnameg.py applies the best one and rescans (block-scoped:
+  the replacement stops at the declaring block, so a same-named local in a later case is not touched). 0x5AF950's
+  label layout went 61 -> 43 in three rounds (tw, hw and the permuter's `fp1` slot pointer), the tx ternary
+  assigned straight to tx instead of through a `tmp3` local gave 37, another round (yy, the second tw, fp2) 3.
+  The parked 0x5AEE00 (four waves of "const 1 web vs wait0 web") had a named `wait0 = si - 1` whose web took
+  eax: written `wait = si - 1` at both sites it was 2. Check each hit for a reordered call: unnaming 0x5D5210's
+  `fx = (short)pk.x` scored 250 -> 185 but moved the pk.x `_ftol` after the pk.y one (rejected).
+- **`x -= 1.0` on a float vs `x = (float)(x - 1.0)` (0x5AEE00, 2 -> MATCH).** The compound form scheduled the
+  `w++` between the fsub and the fstp; the explicit narrowing gave the original's fstp-then-inc. Same value
+  (C's compound assignment converts back to float). scratchpad/E6/tools/compound.py tries `v = v op (e)` and
+  `v = (T)(v op e)` per compound assignment; nothing else moved in this pool. Reject its `(short)` hits on
+  int/unsigned operands (0x5806B0, 0x5D5210): a narrowing the source did not have.
+- **The last diff was a jump-threaded `else if` (0x5AF950, 1 -> MATCH):** `if (!shape) {..} else if
+  (!shape->count) ok = 0;` gave `jmp`, the original `je` reusing the shape test's flags; written as a separate
+  `if (shape && !shape->count)` it matched. A sweep of the same rewrite over the pool's 34 other else-if chains
+  (tools/elseif.py) found nothing else; it needs the first arm not to change the tested value.
+- **Move each declaration through its block (tools/declmove.py; 0x5D2DA0 15 -> MATCH, 0x5AFE40 72 -> 44,
+  0x5AA870 56 -> 50, 0x5AA4C0 73 -> 70).** `int n = 0;` before the list fills instead of between `list[2]` and
+  `list[3]` (where the permuter had put it) gave 4, and then the permuter's other "kept for gain" edit, the
+  swapped `b1 = 0; b0 = 0` corner clear, turned harmful: back in b0/b1 order it matched (wave 5's "re-run the
+  undo-permuter step after every other lever" again). The tool only checks that the variable and the init's
+  operands are not touched in between: reject moves of a field read across a call or above its null test.
+- **One function-scope local for block locals of the same name (tools/scopehoist.py; 0x5AFE40 30 -> 15,
+  0x593D50 51 -> 40).** Both arms of 0x5AFE40's mode test declared `int hi`; one `int hi;` at function scope
+  halved the diff (the SIB-order lever of 0x580290 in wave 5, here moving register roles). The two `for (int j`
+  effect loops of 0x593D50 likewise. Merging differently named block locals of one type (tools/mergevars.py)
+  and hoisting loop-invariant member chains into locals before loops (tools/loophoist.py) found nothing.
+- **Greedy argument locals (tools/argg.py = argloc.py applied and rescanned; 0x5AFE40, parked 0x586330 35 -> 24,
+  0x5D5210 250 -> 237).** 0x5AFE40's e-Lerp took `int ea = ..; int bc = ..;` in argument order (declmove then
+  moved bc after ea: 36 -> 30) and the first Lerp an `int ha` for its ra height; 0x586330 an `int id` right before
+  CanReach (the same id named at the loop top for all three reads: 58..62). accgreedy over the changed bodies
+  afterwards: one more site (0x5806B0's IsSet `player_f4`, 25 -> 24).
+- Smaller: 0x5DA7F0 29 -> 25 (the warp's drag stores x before y like cases 7/8, swap2), 0x59B0E0 10 -> 9 (`t++,
+  x++` loop step order), 0x5806B0 26 -> 25 (`by` before `bx`). Tool fixes: C5's namesub2.py took the local's type
+  from the first match in the whole file (a `float fy` of another function gave 0x5D5210 a float temp and a fake
+  139); search only the function (fixed in E6/tools). A5's swap2.py crashed on statements whose lvalue has no
+  identifier (5 WIPs never swept). With fixed types namesub2 found nothing in this pool.
