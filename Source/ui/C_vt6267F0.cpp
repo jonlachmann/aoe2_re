@@ -137,7 +137,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
 {
     Reset_51C790();
     field_850 = 0;
-    field_834 = (void*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+    field_834 = g_66EA48.FindPanel_49F630("MP Setup Screen");
     int dd = g_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr2", 0xc384, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
@@ -341,7 +341,7 @@ int C_vt6267F0::Tick_51C990()
     if (mp_setup_834 && relookup_850)
     {
         relookup_850 = 0;
-        mp_setup_834 = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+        mp_setup_834 = g_66EA48.FindPanel_49F630("MP Setup Screen");
     }
     if (mp_setup_834)
         mp_setup_834->slot_19();
@@ -380,7 +380,7 @@ int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
             if (g_6645c4->Get9AA_4217C0())
             {
                 g_6645c4->Hook_421E60();
-                C_vt621F6C* mp = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+                C_vt621F6C* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
                     mp->Notify_C4(this, 1, 0, 0);
                 g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
@@ -397,7 +397,7 @@ int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
             g_6645c4->Hook_421E60();
             if (g_6645c4->Get9AA_4217C0())
             {
-                C_vt621F6C* mp = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+                C_vt621F6C* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
                     mp->Notify_C4(this, 2, 0, 0);
                 g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);

@@ -360,11 +360,11 @@ void C_vt62694C::Refresh_51D500()
 MATCH_FUNC(0x51DFC0)
 int C_vt62694C::Msg_51DFC0(unsigned a4, int a5)
 {
-    C_vt621F6C* p = (C_vt621F6C*)g_66EA48.FindPanel_49F630("MP Setup Screen");
+    C_vt621F6C* p = g_66EA48.FindPanel_49F630("MP Setup Screen");
     if (p && ((g_664520->IsLobbyLaunched_42DBB0() && *(int*)((char*)g_664520->lobby_15f0 + 0x17c) == 1)
               || g_664520->IsLobbyLaunched_42DBB0()))
         return p->User_64(a4, a5);
-    p = (C_vt621F6C*)g_66EA48.FindPanel_49F630("Main Menu");
+    p = g_66EA48.FindPanel_49F630("Main Menu");
     if (p)
         return p->User_64(a4, a5);
     return 0;

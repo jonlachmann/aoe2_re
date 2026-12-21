@@ -3943,7 +3943,7 @@ int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, in
             if (mode_7e4 == 1) {
                 g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
                 g_66EA48.DestroyPanel_49F960("Options");
-                new T44C1E0Opts(0, (C_vt621F6C*)g_66EA48.FindPanel_49F630("Game Screen"));
+                new T44C1E0Opts(0, g_66EA48.FindPanel_49F630("Game Screen"));
                 return 1;
             }
             g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);

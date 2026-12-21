@@ -1423,7 +1423,7 @@ void C_scr_game::RefreshHelp_4DA260()
 MATCH_FUNC(0x4DA4A0)
 void C_scr_game::M_4DA4A0(int a1)
 {
-    ((T4A08C0*)this)->Other_4A08C0(a1);
+    this->Hook_4A08C0(a1);
 }
 MATCH_FUNC(0x4DC7B0)
 void C_scr_game::M_4DC7B0(int a1, int a2)
@@ -1726,8 +1726,8 @@ int C_scr_game::Draw_4DB5A0()
             for (T4A2280Node* n = first_child_58; n; n = n->field_8)
                 n->field_0->SetRedraw_20(need_redraw_38);
             if (parent_40 && parent_40->overlap_children_7c)
-                parent_40->RedrawOverlaps_24((C_vt621F6C*)(this), (C_vt621F6C*)(this), need_redraw_38);
-            ((C_vt621F6C*)this)->Draw_30();
+                parent_40->RedrawOverlaps_24(this, this, need_redraw_38);
+            this->Draw_30();
         }
         need_redraw_38 = 0;
         just_drawn_84 = 1;
@@ -1766,7 +1766,7 @@ int C_scr_game::Update_4DB730()
     if (f17b8)
         ToggleButton_4E6430();
     Flash_4E6480();
-    return ((C_vt621F6C*)this)->M_4A1160();
+    return this->M_4A1160();
 #else
     return 0;
 #endif
@@ -2065,7 +2065,7 @@ int C_scr_game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
 {
     if (a1 == 3)
     {
-        ((C_vt621F6C*)this)->Key_58(0xfd, 0, 0, a4, a5);
+        this->Key_58(0xfd, 0, 0, a4, a5);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfd, 0);
         return 1;
     }
@@ -2076,7 +2076,7 @@ int C_scr_game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
 MATCH_FUNC(0x4DC3A0)
 int C_scr_game::MouseUp_4DC3A0(int button, int x, int y, int ctrl, int shift)
 {
-    return ((C_vt621F6C*)this)->MouseUp_4A19E0(button, x, y, ctrl, shift);
+    return this->MouseUp_4A19E0(button, x, y, ctrl, shift);
 }
 
 // 0x4DC3D0 — slot +0x80 wheel: up / down become the 0xFC / 0xFB hotkeys.
@@ -2085,13 +2085,13 @@ int C_scr_game::Wheel_4DC3D0(int a1, int a2, int a3)
 {
     if ((short)a2 == 0x20)
     {
-        ((C_vt621F6C*)this)->Key_58(0xfc, 0, 0, 0, 0);
+        this->Key_58(0xfc, 0, 0, 0, 0);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfc, 0);
         return 1;
     }
     if ((short)a2 == 0x40)
     {
-        ((C_vt621F6C*)this)->Key_58(0xfb, 0, 0, 0, 0);
+        this->Key_58(0xfb, 0, 0, 0, 0);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfb, 0);
         return 1;
     }
@@ -2181,14 +2181,14 @@ int C_scr_game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
     }
     if (delta > 0)
     {
-        ((C_vt621F6C*)this)->OwnKey_BC(0xff, 0, 0, (short)wp & 8, (short)wp & 4);
+        this->OwnKey_BC(0xff, 0, 0, (short)wp & 8, (short)wp & 4);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xff, 0);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xff, 0);
         return 1;
     }
     if (delta < 0)
     {
-        ((C_vt621F6C*)this)->OwnKey_BC(0xfe, 0, 0, (short)wp & 8, (short)wp & 4);
+        this->OwnKey_BC(0xfe, 0, 0, (short)wp & 8, (short)wp & 4);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xfe, 0);
         C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfe, 0);
         return 1;
@@ -5101,7 +5101,7 @@ MATCH_FUNC(0x4E1AC0)
 void C_scr_game::Draw_4E1AC0()
 {
 #ifndef MATCHED_NATIVE
-    C_vt621F6C* self = (C_vt621F6C*)this;
+    C_vt621F6C* self = this;
     if (g_6645D8) {
         TPanelRect saved = *(TPanelRect*)self->clip_rect_24;
         self->BeginDraw_28(0);
@@ -6505,13 +6505,13 @@ void C_scr_game::M_4E4570()
         delete sound_17ac;
         sound_17ac = 0;
     }
-    ((T4E4570Base*)this)->M_4A2280();
+    this->M_4A2280();
 }
 
 MATCH_FUNC(0x4E45B0)
 void C_scr_game::M_4E45B0()
 {
-    ((T4A22A0*)this)->Init_4A22A0();
+    this->AllOk_4A22A0();
 }
 
 // 0x4E45C0 - show/hide the game-screen side panels and lay them out for the
