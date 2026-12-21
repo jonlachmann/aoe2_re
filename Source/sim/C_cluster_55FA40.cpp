@@ -1742,6 +1742,8 @@ struct Obj55EB60 {
 // WIP: 195 instructions differ (was 222; permute: parens around t->y_3c kept for gain). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 190 -> 176 via L1718 goto fail -> `return -1;`
 // 2026-12-21 wave 3 (176 -> 175): permuter parens around t->y_3c removed.
+// 2026-12-21 wave 5 (175 -> 158): the ZoneAt row as an `unsigned char ry` local (scripted argument-local
+// sweep; an int local 174). Left: register/scheduling differences throughout.
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -1884,7 +1886,8 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         if (best && score >= bestScore)
             continue;
         if (c2 != 0x21 || ty == 1) {
-            if (o->ZoneAt_52BDB0(rr->x_4, rr->y_5) != zone)
+            unsigned char ry = rr->y_5;
+            if (o->ZoneAt_52BDB0(rr->x_4, ry) != zone)
                 continue;
         }
         bestScore = score;
