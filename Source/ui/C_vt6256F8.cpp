@@ -286,6 +286,11 @@ typedef int (__cdecl *Sprintf3_4F3B70)(char*, char*, int);
 typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
 #define REC hdr_ddc.players_5c4[slot]
 // big-WIP wave 2026-12-17: pickwhatif --scan best single shift @25-1 (type-3 sprintf, L369) -> 127; first phase break is already at L306, downstream of the p/slot colour swap above.
+// wave 2 2026-12-21 (blk 152 -> 71): the two st==2 call results passed as arguments are named
+// (`cd`, `nm`): two more ranges in that block raise the ranges it references, which gives the
+// original's entry (this stays in ecx and its [esp+0x1c] home, the row base ebx). Not the original's
+// shape in that arm (it loads the cd label's vtable into ebp before the M_421860 call, i.e. the
+// nested call), so the real lever is elsewhere; left: st in ebp+spill, p/slot roles, the arm itself.
 WIP_FUNC(0x4F3B70)
 void C_vt6256F8::RefreshPlayers_4F3B70()
 {
@@ -303,8 +308,10 @@ void C_vt6256F8::RefreshPlayers_4F3B70()
         int mine = g_664520->GetMe_42D470() == p;
         if (st == 2) {
             ((C_vt621F6C*)pics_dbc[i])->SetActive_14(0);
-            Base()->cd_label_8c0[i]->SetActive_14(g_6645c4->M_421860(i));
-            Base()->field_8e0[i]->SetTextLines_FC((char*)g_6645c4->M_4218A0(i), 0);
+            int cd = g_6645c4->M_421860(i);
+            Base()->cd_label_8c0[i]->SetActive_14(cd);
+            char* nm = (char*)g_6645c4->M_4218A0(i);
+            Base()->field_8e0[i]->SetTextLines_FC(nm, 0);
             Base()->field_8e0[i]->SetActive_14(1);
         } else {
             Base()->percent_940[i]->SetPercent_5AC1C0(0);
