@@ -2179,6 +2179,8 @@ extern char g_65E3C7;
 // 2026-12-17 big-WIP wave: logic bug fixed (244 -> 253): that permute temp was
 // `int tmp1 = pk.y`, truncating the float y for Footprint_47AAE0 (same bug the
 // logic check removed for pk.x).
+// 2026-12-21 (wave 5, 253 -> 250): the terrain mode argument through an inline accessor (greedy accessor search).
+static inline unsigned char TMode_5D5210(C_vt621110* p) { return p->terrain_mode_6C; }
 WIP_FUNC(0x5D5210)
 void C_view::Preview_5D5210()
 {
@@ -2355,7 +2357,7 @@ place:
         return;
     m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
-        (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, m->terrain_mode_6C, 0, 1, 1, 1,
+        (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, TMode_5D5210(m), 0, 1, 1, 1,
         (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
