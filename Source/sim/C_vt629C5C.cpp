@@ -4282,6 +4282,11 @@ int C_vt629C5C::Assign_57D730(int id, int b, float x, float y)
 // the matched 0x440A20): 10 -> 3. Left: the original computes cap+32 in the dying
 // ecx and copies it (`add ecx,20; cmp; mov ebx,ecx`), ours `lea ebx`; c/ternary/
 // += spellings all coalesce the same way.
+// 2026-12-21: the line above reads the diff backwards (left = original): the ORIGINAL is
+// `lea ebx,[ecx+0x20]; cmp ebx,eax; jg; mov ebx,eax` and ours (this form) the add ecx/mov ebx copy.
+// `else { nc = l.cap + 32; if (nc <= n) nc = n; }` gives the original's shape with only nc/p swapped
+// (edi/ebx, blk 10): prio nc 31 vs p 23 (prio.sh: loop body block N=3, p +12 / nc -6). The add/copy
+// form is kept for its lower number (3). 0x56E5E0 is the real add/copy case.
 struct T57D850Pt { float x; float y; int f8; int fc; };
 #ifndef MATCHED_NATIVE
 static inline void Grow_57D850(T629C5CList& l, int n)

@@ -508,6 +508,10 @@ public:
 // Tried scoped T53FE60Obj* t6 local for target_10 guard (40), case11 status 1/2/5 return0 (40),
 // reorder case11 inner arms 1/2/5 first (45), case11 inner switch->if/else (55), swap outer case11/case4 (56);
 // guided_search best edit case4 outer break -> return0 (40 -> 28); guided_search improved base 28 -> 28.
+// 2026-12-21: the head differs in layout: the original's first check (target_id_18) jumps FORWARD into
+// the target_10 check's fail copy (laid out after it). `goto fail` into the second if gives that layout
+// but then SetTarget2_58(0) pushes eax (the known-0 call result) instead of 0 and the default/fcomp
+// cross-jumps change (42); C1 normalises if/goto/if(0) spellings alike.
 WIP_FUNC(0x53FE60)
 char C_vt628368_53FE60::Update_53FE60()
 {
