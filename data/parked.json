@@ -89,15 +89,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x562620": {
-  "file": "Source/sim/C_cluster_55FA40.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "register priority n vs next; 2 sweeps + permute.py",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4BA6E0": {
   "file": "Source/ui/C_pnl_inp.cpp",
   "parked": "2026-12-15",
@@ -294,7 +285,8 @@
   "remaining": "#0 constant (prio 25) outranks &flag_04 temp (24) for ebx",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
+  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff",
+  "diff_note": "2026-12-21 wave 2: blk 6 -> 2 (cap_1c store order); keep parked unless a lever for the hoisted cap stores appears"
  },
  "0x4B3DB0": {
   "file": "Source/ui/C_pnl_edit.cpp",
@@ -589,15 +581,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "case 15 one round-robin pick short; tail-copy levers worse",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5DFF50": {
-  "file": "Source/engine-late/C_vt62D080.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "two local reload/jump-threading diffs; many forms over several waves",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -1034,15 +1017,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5A78A0": {
-  "file": "Source/sim/C_tpnl_obj.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "one round-robin pick on the final vptr load; 3+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5D1B90": {
   "file": "Source/engine-late/C_cluster_5C30C0.cpp",
   "parked": "2026-12-15",
@@ -1367,15 +1341,6 @@
   "diff": 11,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x57D850": {
-  "file": "Source/sim/C_vt629C5C.cpp",
-  "parked": "2026-12-16",
-  "attempts": "23",
-  "remaining": "2 diff: lea [ecx+0x20] hoisted before cmp eax,ecx/jl in GrowT ternary",
-  "tried": "t2 cap32 pre-branch gives nc=ebx/p=edi and only scheduling diff; cap32 after branch variants t9-t15 give 16 diff (+16 bytes, add ecx/mov ebx or role swap); shared helper _nc$/_p$ forcing breaks ~10 TU neighbors; earlier helper/loop/inlining variants",
-  "diff": 10,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5782D0": {
   "file": "Source/sim/C_vt629C5C.cpp",
   "parked": "2026-12-18",
@@ -1455,15 +1420,6 @@
   "remaining": "out-of-map block placement between the inner then/else arms; goto orders with the same graph give the same bytes",
   "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
   "diff": 4,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x507F10": {
-  "file": "Source/ui/C_scr_sed.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "tab parameter split into pieces: orig reloads in the latch, ours at loop head and exit; case-9 &c08[0] CSE in ebx",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 7,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x486210": {
