@@ -2089,6 +2089,9 @@ static inline unsigned char Lost_429A50(C_global_66451C* c)
 // (its +0x1E38 load is an rr pick in eax, ours a split after the a3 store).
 // Tried without change: tag/to/function-scope `st` copies of +0x1E38 before
 // or after the a3 store, `5 == x`, `!(x != 5 && ...)`, `*&x`, `*(int*)(buf+8)`.
+// 2026-12-21 wave 6 (92 -> 50): the "Rejecting player" log handle read through an inline accessor
+// (accgreedy, one site).
+static inline int Log429A50(C_global_66451C* p) { return p->log_160c; }
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
 void C_global_66451C::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
@@ -2134,7 +2137,7 @@ void C_global_66451C::HandleSystemMessage_429A50(unsigned long size, char* buf, 
             if (!IsLobbyLaunched_42DBB0()) {
                 if (!recs_2c74[sub_5FD067(num)].field_0 || recs_2c74[sub_5FD067(num)].field_4 != 1) {
                     if (recs_2c74[sub_5FD067(num)].field_4 != 1)
-                        ((Log5Fn_429A50)sub_4378C0)(log_160c, 8,
+                        ((Log5Fn_429A50)sub_4378C0)(Log429A50(this), 8,
                             "Rejecting player - mHeaderInfo.playerSave[%d].type = %d", sub_5FD067(num),
                             recs_2c74[sub_5FD067(num)].field_4);
                     if (!recs_2c74[sub_5FD067(num)].field_0)
