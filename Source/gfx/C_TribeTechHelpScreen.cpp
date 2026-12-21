@@ -2310,7 +2310,10 @@ void C_TribeTechHelpScreen::MarkDoneRows_455590()
 // (0x5FCB40); fixed to strncat (obj now relocates _strncat at both calls).
 // WIP: 85 instructions differ: logic/layout right; orig keeps this in ebx and
 // the cell offset in ebp with extra induction vars.
-WIP_FUNC(0x4556E0)
+// 2026-12-21 wave 5 (83 -> MATCH): one rows_804 read through an inline accessor (the strncat
+// destination; the source or the `p - name` operand alone match too): accx sweep.
+static inline TTechRow* Rows4556E0(C_TribeTechHelpScreen* p) { return p->rows_804; }
+MATCH_FUNC(0x4556E0)
 void C_TribeTechHelpScreen::SplitLabels_4556E0()
 {
     int i;
@@ -2333,7 +2336,7 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
                     if (p == 0) {
                         strcpy(rows_804[i].cell[g][k].line1_104, rows_804[i].cell[g][k].name_8c);
                     } else {
-                        strncat(rows_804[i].cell[g][k].line1_104, rows_804[i].cell[g][k].name_8c, p - rows_804[i].cell[g][k].name_8c);
+                        strncat(Rows4556E0(this)[i].cell[g][k].line1_104, rows_804[i].cell[g][k].name_8c, p - rows_804[i].cell[g][k].name_8c);
                         strcpy(rows_804[i].cell[g][k].line2_17c, p + 1);
                     }
                 }
@@ -2358,7 +2361,11 @@ void C_TribeTechHelpScreen::SplitLabels_4556E0()
 // blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 47 (baseline), no drop.
 // Tried hoist off/kind declarations to function scope (47), scoped TTechCell* cell local in inner cell-y loop (52);
 // guided_search 47 -> 47.
-WIP_FUNC(0x455930)
+// 2026-12-21 wave 5 (47 -> MATCH): fdd8 through an inline accessor in the cell-y loop (accx sweep,
+// 47 -> 2), then the first-used-cell search's r loop as a do-while (the original's `jge exit; jmp top`
+// back edge; for/while/top-exit/goto shapes all 2).
+static inline float Scale455930(C_TribeTechHelpScreen* p) { return p->fdd8; }
+MATCH_FUNC(0x455930)
 void C_TribeTechHelpScreen::M_455930()
 {
     int i;
@@ -2407,20 +2414,23 @@ void C_TribeTechHelpScreen::M_455930()
                 int kind = rows_804[i].cell[r][k_s1].kind_204;
                 if (kind == 4 || kind == 3 || kind == 5) {
                     int c2 = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].cell[r][k_s1].f1f8));
-                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_61c584 : (float)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_61e690) * fdd8 + feec[c2]);
+                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_61c584 : (float)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_61e690) * Scale455930(this) + feec[c2]);
                 }
             }
             k = k_s1;
         }
     }
     for (i = 0; i < rowCount_800; i++) {
-        for (r = 0; r < 5; r++)
+        r = 0;
+        do {
             for (k = 0; k < 5; k++)
                 if (rows_804[i].cell[r][k].kind_204 != 0) {
                     rows_804[i].f1c = r;
                     rows_804[i].f20 = k;
                     goto next;
                 }
+            r++;
+        } while (r < 5);
     next:;
     }
 }
