@@ -1,13 +1,4 @@
 {
- "0x4F8710": {
-  "file": "Source/ui/C_vt6258F8.cpp",
-  "parked": "2026-12-15",
-  "attempts": "~180 turns (opencode 14-15 Dec)",
-  "remaining": "index-form counter loop (ours strength-reduces to a pointer), success/fail tail block order, cmp operand order",
-  "tried": "loops: for/while/1-based/unsigned/block-scoped; if(!launched), goto success, launch-result arg forms",
-  "diff": 113,
-  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
- },
  "0x401930": {
   "file": "Source/app/C_vt61C524.cpp",
   "parked": "2026-12-15",
@@ -15,15 +6,6 @@
   "remaining": "poll-switch case 4 loads SetState vtable into edx (orig eax): cross-jump, 5 bytes short",
   "tried": "switch on a local, every case order, goto shared 0x1FB tail, permute.py",
   "diff": 98,
-  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
- },
- "0x456840": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "~95 turns (opencode) + wave agents",
-  "remaining": "x87: fused step and rematerialised scale field read (no scale store)",
-  "tried": "operand orders, const/double/volatile, getters, SVals struct, /Od, optimize(g,off)",
-  "diff": 28,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x49ADD0": {
@@ -206,15 +188,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x459E20": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "VC6 fixes the order of this-> field sum terms",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x52A460": {
   "file": "Source/sim/C_vt627094.cpp",
   "parked": "2026-12-15",
@@ -222,15 +195,6 @@
   "remaining": "pointer copy (mov eax,edx) no source form produces; 4 sessions",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": 13,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x43A0C0": {
-  "file": "Source/game/C_cluster_43A0A0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "parked twice before, same diagnosis",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5BFD10": {
@@ -396,15 +360,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4556E0": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "loop-counter / strength-reduction choices",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4BA810": {
   "file": "Source/ui/C_pnl_inp.cpp",
   "parked": "2026-12-15",
@@ -502,15 +457,6 @@
   "remaining": "case 15 Pick arg registers one round-robin pick off; rider base add vs lea (w3: out defined in the 0x50 arm, 11 -> 9)",
   "tried": "see the note above the WIP_FUNC",
   "diff": 9,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x550600": {
-  "file": "Source/sim/C_cluster_5502B0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "build/key priority tie; remaining levers change semantics",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x441330": {
@@ -801,15 +747,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4C0380": {
-  "file": "Source/ui/C_vt6236D0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "this ebx/ebp register roles; permute x5",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x56B130": {
   "file": "Source/sim/C_vt6299CC.cpp",
   "parked": "2026-12-15",
@@ -936,15 +873,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x580290": {
-  "file": "Source/sim/C_cluster_580060.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "pure scheduling diff, plateaued",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5199A0": {
   "file": "Source/ui/C_scr_sed.cpp",
   "parked": "2026-12-15",
@@ -1021,17 +949,8 @@
   "file": "Source/ui/C_vt62388C.cpp",
   "parked": "2026-12-15",
   "attempts": "21",
-  "remaining": "3 instructions differ (inc ecx vs lea eax,[ecx+1] for j > ya+1)",
+  "remaining": "lea vs inc for ya+1 (w5: int* pya = &ya slot pointer, 3 -> 2)",
   "tried": "operand orders, casts, parens, helpers, named ya1 (>20 variants)",
-  "diff": 3,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4B1E60": {
-  "file": "Source/ui/C_pnl_lst.cpp",
-  "parked": "2026-12-15",
-  "attempts": "15",
-  "remaining": "2 instructions differ (field load order +0x110 vs +0x118)",
-  "tried": "SymPad scan flat; operand permutations",
   "diff": 2,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
@@ -1080,24 +999,6 @@
   "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x45AB50": {
-  "file": "Source/ui/C_TribePopUpHelp.cpp",
-  "parked": "2026-12-16",
-  "attempts": "19 compiles",
-  "remaining": "19 diff: yb prio46 takes eax before y prio28, need y first (edx)",
-  "tried": "9 local/expr forms, th/lim locals, ternary args, inline helpers, permute climb 10",
-  "diff": 19,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5A6030": {
-  "file": "Source/sim/C_tpnl_btn.cpp",
-  "parked": "2026-12-16",
-  "attempts": "15 compiles",
-  "remaining": "12 diff: 2nd Draw [204] read lands in edi not edx (scheduling)",
-  "tried": "operand order, ternary, inline helper, else-first, compare flip, param types",
-  "diff": 12,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x4C9C30": {
   "file": "Source/ui/C_vt623A5C.cpp",
   "parked": "2026-12-16",
@@ -1114,15 +1015,6 @@
   "remaining": "8 diff: pl needs +1 priority over o (odd delta)",
   "tried": "what-if confirms exact +1 only; count=0 first, no pl local, list local, separate loop-1 cursor",
   "diff": 8,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4B5320": {
-  "file": "Source/ui/C_pnl_inp.cpp",
-  "parked": "2026-12-16",
-  "attempts": "30",
-  "remaining": "pure colour order: src >= 60 or s <= 50",
-  "tried": "what-if: src=60 matches, s=50 breaks 0x4BAF80; src< s fixes cmp operand (20); srcfirst 5 (selection differs); Rule2 s split no change; natural src priority lever not found",
-  "diff": 21,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x528570": {
@@ -1197,15 +1089,6 @@
   "diff": 1,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x47E0D0": {
-  "file": "Source/ui/C_vt6213C0.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "w+1 / w-1 temps take a copy hint to edx (orig lea eax); only an (unsigned short) cast, a logic change, gives it",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5D6140": {
   "file": "Source/engine-late/C_view.cpp",
   "parked": "2026-12-18",
@@ -1213,15 +1096,6 @@
   "remaining": "out-of-map block placement between the inner then/else arms; goto orders with the same graph give the same bytes",
   "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
   "diff": 4,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x486210": {
-  "file": "Source/ui/C_cluster_483790.cpp",
-  "parked": "2026-12-18",
-  "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
-  "remaining": "scheduling: inlined ny = y - 1 computed before the mark[x] load; 9 spelling/order variants all blk 9",
-  "tried": "see the dated lines in the WIP comment and build/study/blk_near_log.txt",
-  "diff": 9,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x527B60": {
