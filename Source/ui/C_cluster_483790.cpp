@@ -1553,8 +1553,9 @@ static inline void TryA486210(C_cluster_483790* self, int nx, int ny, unsigned c
             self->Insert_484D80(&self->open, self->NewNode_484DE0(nx, ny, 0, 0, 0, 0, 0, 0, 0), 1);
     }
 }
+// 2026-12-21 wave 5: named neighbour locals xm/xp/ym next to y1 (as the matched sibling 0x486BC0): MATCH.
 #pragma intrinsic(memset)
-WIP_FUNC(0x486210)
+MATCH_FUNC(0x486210)
 void C_cluster_483790::Pass_486210(char flag)
 {
     int i;
@@ -1570,26 +1571,29 @@ void C_cluster_483790::Pass_486210(char flag)
             Node483790* n = open.next;
             int y = n->y;
             int x = n->x;
+            int xm = x - 1;
+            int xp = x + 1;
+            int ym = y - 1;
             int y1 = y + 1;
             unsigned char a = n->cell->a;
             open.next = n->next;
             Insert_484D80(Spare(), n, 1);
             if (flag) {
                 if (x > 0)
-                    TryP486210(this, x - 1, y, bit);
+                    TryP486210(this, xm, y, bit);
                 if (x < maxX)
-                    TryP486210(this, x + 1, y, bit);
+                    TryP486210(this, xp, y, bit);
                 if (y > 0)
-                    TryP486210(this, x, y - 1, bit);
+                    TryP486210(this, x, ym, bit);
                 if (y < maxY)
                     TryP486210(this, x, y1, bit);
             } else {
                 if (x > 0)
-                    TryA486210(this, x - 1, y, bit, a, 2);
+                    TryA486210(this, xm, y, bit, a, 2);
                 if (x < maxX)
-                    TryA486210(this, x + 1, y, bit, a, 4);
+                    TryA486210(this, xp, y, bit, a, 4);
                 if (y > 0)
-                    TryA486210(this, x, y - 1, bit, a, 1);
+                    TryA486210(this, x, ym, bit, a, 1);
                 if (y < maxY)
                     TryA486210(this, x, y1, bit, a, 8);
             }
@@ -1627,8 +1631,9 @@ static inline void Visit4866B0(C_cluster_483790* self, int nx, int ny, unsigned 
 // [11c] is loaded, so the round robin skips ecx (orig loads the row before y-1). A
 // (nx, y, dy) helper: no change; textual y-1 at that site: 46. Frame: slotlog lists
 // a,p,y1,? (orig order); ours puts the regalloc spill of &mark[..] lowest.
+// 2026-12-21 wave 5: named neighbour locals xm/xp/ym next to y1 (as the matched sibling 0x486BC0): MATCH.
 #pragma intrinsic(memset)
-WIP_FUNC(0x4866B0)
+MATCH_FUNC(0x4866B0)
 void C_cluster_483790::Pass_4866B0(char flag)
 {
     int i;
@@ -1650,32 +1655,35 @@ void C_cluster_483790::Pass_4866B0(char flag)
             Node483790* n = open.next;
             int y = n->y;
             int x = n->x;
+            int xm = x - 1;
+            int xp = x + 1;
+            int ym = y - 1;
             int y1 = y + 1;
             unsigned char a = n->cell->a;
             open.next = n->next;
             Insert_484D80(Spare(), n, 1);
             if (flag) {
-                if (x > 0 && Passable_4861C0(x - 1, y)) {
-                    Visit4866B0(this, x - 1, y, bits);
+                if (x > 0 && Passable_4861C0(xm, y)) {
+                    Visit4866B0(this, xm, y, bits);
                 }
-                if (x < maxX && Passable_4861C0(x + 1, y)) {
-                    Visit4866B0(this, x + 1, y, bits);
+                if (x < maxX && Passable_4861C0(xp, y)) {
+                    Visit4866B0(this, xp, y, bits);
                 }
-                if (y > 0 && Passable_4861C0(x, y - 1)) {
-                    Visit4866B0(this, x, y - 1, bits);
+                if (y > 0 && Passable_4861C0(x, ym)) {
+                    Visit4866B0(this, x, ym, bits);
                 }
                 if (y < maxY && Passable_4861C0(x, y1)) {
                     Visit4866B0(this, x, y1, bits);
                 }
             } else {
                 if (x > 0 && (a & 2)) {
-                    Visit4866B0(this, x - 1, y, bits);
+                    Visit4866B0(this, xm, y, bits);
                 }
                 if (x < maxX && (a & 4)) {
-                    Visit4866B0(this, x + 1, y, bits);
+                    Visit4866B0(this, xp, y, bits);
                 }
                 if (y > 0 && (a & 1)) {
-                    Visit4866B0(this, x, y - 1, bits);
+                    Visit4866B0(this, x, ym, bits);
                 }
                 if (y < maxY && (a & 8)) {
                     Visit4866B0(this, x, y1, bits);
