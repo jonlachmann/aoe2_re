@@ -1751,7 +1751,10 @@ public:
 // w8: pos-3 order is the tree-reshape key (operand order invariant to source
 // order, accessor, parens, += chain); pos-2 parens/one-expression: no change.
 // WIP: 40 instructions differ (was 42; permute: field pointer typePtr = &o->type_8 for the f34/f38 reads). Left: x87 operand order fixed by C2 operand-ordering key.
-WIP_FUNC(0x58D4E0)
+// MATCH 2026-12-21 (wave 4, blk 4 -> 0): the second position's y as one sum `f38 + tech->f38 + y_3c`
+// instead of the permuter's `y = ..; y += ..; y += ..;` (each f32 local store is a scheduler no-op node that
+// moved the fadd two pushes early). typePtr is still needed for the third position (without it: 7).
+MATCH_FUNC(0x58D4E0)
 void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
@@ -1762,7 +1765,7 @@ void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
     if (((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->Can_24(world_4x->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
         T62AAE0XType** typePtr = &o->type_8;
         x = o->x_38;
-        y = (*typePtr)->f38; y += ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f38; y += o->y_3c;
+        y = (*typePtr)->f38 + ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f38 + o->y_3c;
         if (((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->Can_24(world_4x->players_4c[0], x, y, 0, 1, 0, 0, 0, 0, 1, 0, 0)) {
             x = (*typePtr)->f34 + ((T62AAE0XGTech*)world_4x->players_4c[0]->techs_74[0x11d])->f34 + o->x_38;
             y = o->y_3c;
