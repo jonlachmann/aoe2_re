@@ -195,9 +195,13 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
 // those IVs (try permute.py / helper inline).
 // logic-check 2026-12-16: imms -2/+4/+0x10 = codegen: add edx,-2 (ours lea [edx-2]), `add edi,4` is the y*4 row IV, 0x10 the frame size (ours 8); 9 link stores both sides
 #pragma intrinsic(memset)
+// 2026-12-21 (wave 5, 301 -> 279): the x loop's width read through a slot pointer to map_518
+// (slotcombo.py: subsets of the map_518 reads; the bound is then reloaded through the pointer per
+// row like the original's `mov eax,[esi+0x518]; mov eax,[eax+8]`).
 WIP_FUNC(0x5EB8F0)
 void TZoneMapData::Compute_5EB8F0()
 {
+    TZoneWorldMap** pp_map_518 = &map_518;
     int n2 = zone_count_51c * zone_count_51c;
     links_520 = (unsigned char*)operator new(n2);
     via_524 = (unsigned char*)operator new(n2);
@@ -208,7 +212,7 @@ void TZoneMapData::Compute_5EB8F0()
     int y;
     int x;
     for (y = 0; y < map_518->height_c; y++) {
-        for (x = 1; x - 1 < map_518->width_8; x++) {
+        for (x = 1; x - 1 < (*pp_map_518)->width_8; x++) {
             unsigned char z = rows_408[y][x - 1];
 #define ZLINK(c, r) \
             if ((c) < map_518->width_8 && (c) >= 0 && (r) < map_518->width_8 && (r) >= 0 && \
