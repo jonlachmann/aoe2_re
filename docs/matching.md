@@ -2604,3 +2604,32 @@ force over which variable each loop uses or the order of independent increments.
 - The scripted run of statement permutations (every run of 2-3 independent simple assignments in a WIP body,
   all orders; ~60 WIPs) found nothing beyond 0x5A0640 and is slow on the big TUs (C_vt62B5A0, C_view: several
   minutes per WIP under load): use it on small TUs or on one function's chosen runs.
+- (agent D, sim below 0x580000) **An inline accessor turns `x - K` into `add r,-K` (0x55F200, 34 -> 10).**
+  Wave 3 found that VC6 emits `sub r,K` for a fresh single-use load and `add r,-K` for a value used before,
+  but no spelling of `zmap->w_14 - 2` gave the original's `add eax,-2`. Reading the field through
+  `static inline int W(VisGrid* g) { return g->w_14; }` does: the inline's return value counts as a reused
+  value. With W()/H() at all four grid-size sites the bounds became the natural `i < W(zmap) - 2` (and the
+  edge tests `i + 1 > W(zmap) - 1`). The scripted accessor sweep found it from one site (h at the edge
+  test, 34 -> 26). The reverse case (0x568DA0: original `sub`, ours `add` after a compare of the same
+  value) moves with a second accessor read of the field (`sub` appears, with an extra copy; 200 -> 199).
+  When a diff pairs `add r,-K` with `sub r,K`, try an accessor at that site first.
+- **Generic accessor sweep (scratchpad/D4/t/accg.py):** for every member read `a->b->c` in a WIP body
+  (each prefix of the chain, and no-argument calls), probe the base and member types with C2679 errors
+  (`{ GsP q_; q_ = (expr); }` inserted before the statement: an assignment, not an initialiser, so `goto`s
+  past it still compile), build `static inline TE Acc(TB b) { return b->m; }` and try all sites plus each
+  single site. Over ~45 WIPs it gave 0x54CDE0 (8 -> MATCH, world getter at all four sites or only one),
+  0x56B130 (26 -> 21, one of twelve player-id sites) and 0x55F200 (34 -> 26 -> 10). A template slot reader
+  (`RdS(&a->b)`, lever 3 as an expression) and `this`-member accessors (`Acc(this)` for bare fields,
+  accm.py) found nothing extra in this pool.
+- **Greedy break / return-0 flips (scratchpad/D4/t/retshape.py):** in switch-shaped Update bodies whose
+  switch is followed by `return 0`, every `break;` and `return 0;` exit is a site; flipping one at a time
+  and keeping improvements gave 0x543ED0 61 -> 41 (three exits) and 0x541A80 26 -> 21 (two exits); the
+  6x6 return shapes of 0x549B20's two duplicated no-target tails gave 11 -> 9. FlowOpts' cross-jump
+  survivor depends on these per-site exit shapes even though C1 normalises single tails (wave 2's note).
+  The script compiles semantics-blind: check each accepted flip leaves a switch, not a loop.
+- Our sim pool is mostly register-tie and cross-jump plateaus: prioscan on 9 mid-size WIPs (blk 13-58)
+  found no single or pair match; the int-width scan and the prototype scan gave nothing new
+  (0x54FED0's AddCost takes a short, no codegen change).
+- Tool hygiene: a script that reads a TU as latin-1 must also write it as latin-1 (a UTF-8 write of the
+  decoded text turns every em dash in the comments into mojibake; compile results do not change, so it
+  goes unnoticed until the diff).
