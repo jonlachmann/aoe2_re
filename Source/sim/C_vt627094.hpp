@@ -341,10 +341,7 @@ public:
         float world_y_alias_3c;
     };
     float world_z_40;               // +0x40
-    union {
-        float attribute_amount_held_44;           // +0x44
-        int attribute_amount_bits_44;            //       raw store by 0x52B330
-    };
+    float attribute_amount_held_44;           // +0x44
     union {
         unsigned char object_state_48;   // +0x48
         unsigned char state_48;

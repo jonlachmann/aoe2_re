@@ -19,7 +19,9 @@ class C_scr_sed : public C_vt622060 {
 public:
     char pad_484_2[0xC];
     void *f_490;  // +0x490
-    char pad_494[0x350];
+    char pad_494_2[0x4];
+    int f_498;  // +0x498
+    char pad_49C[0x348];
     int f_7e4;  // +0x7E4 aka field_7e4
     void* field_7e8;              // +0x7E8 (zeroed by 0x50DCA0)
     struct TSedObj* pick_unit1_7ec;    // +0x7EC first picked unit

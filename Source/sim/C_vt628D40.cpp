@@ -68,7 +68,7 @@ void C_vt628D40::Activate_547930(char a)
     short t = ((C_vt627094*)actor_08)->attribute_type_held_4c;
     if (t != 9 && t != 3) {
         ((C_vt627094*)actor_08)->attribute_type_held_4c = 9;
-        ((C_vt627094*)actor_08)->attribute_amount_bits_44 = 0;
+        ((C_vt627094*)actor_08)->attribute_amount_held_44 = 0.0f;
     }
     if (a) {
         if (((int)this->target2_14))

@@ -73,10 +73,7 @@ public:
     int field_1A0;                // +0x1A0
     char field_1A4;               // +0x1A4
     char pad_1A5[3];
-    union {
-        float regenCarry_1A8;          // +0x1A8 regeneration carry (0x5336C0)
-        int regenCarryI_1A8;           //       cleared/saved as an int by the 0x627428 bodies
-    };
+    float regenCarry_1A8;          // +0x1A8 regeneration carry (0x5336C0; the 0x627428 bodies clear / save it as 4 bytes)
 
     unsigned char M_435AD0();     // 0x435AD0 C_vt61E328 slot +0x24 update (base call)
     void M_435830();              // 0x435830 C_vt61E328 (combat level): copies a float field

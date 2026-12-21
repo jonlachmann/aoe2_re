@@ -243,7 +243,9 @@ public:
     short f_8ebe;  // +0x8EBE
     short f_8ec0;  // +0x8EC0
     short f_8ec2;  // +0x8EC2
-    char pad_8EC4[0x9];
+    char pad_8EC4_2[0x4];
+    void *shadeRows;  // +0x8EC8
+    char pad_8ECC[0x1];
     unsigned char all_visible_8ecd; // +0x8ECD reveal map
     unsigned char no_fog_8ece;  // +0x8ECE
     char pad_8ecf;

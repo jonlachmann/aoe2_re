@@ -241,7 +241,9 @@ class C_TribeTechHelpScreen : public C_vt622060 {
 public:
     char pad_484_2[0xC];
     void *f_490;  // +0x490
-    char pad_494[0x364];
+    char pad_494_2[0x4];
+    int f_498;  // +0x498
+    char pad_49C[0x35C];
     int colCount_7f8;             // +0x7F8
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800

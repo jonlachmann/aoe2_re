@@ -314,11 +314,18 @@ struct T629C5CNodeF30 {
     GPTR(T629C5CNodeF30) next_11c; // +0x11C
     GPTR(T629C5CNodeF30) prev_120; // +0x120
 };
+class VisGrid;
 // engine: TribeTacticalAIModule
 class C_vt629C5C {
 public:
     int vtbl_00;                  // +0x00 0x629C5C
-    char pad_04[0xf4 - 0x04];
+    char pad_4[0x48];
+    int f_4c;  // +0x4C aka players_4c
+    char pad_50[0x38];
+    VisGrid *zones_88;  // +0x88 aka map_88, ratio_88
+    char pad_8C[0x10];
+    int id_9c;  // +0x9C
+    char pad_A0[0x54];
     GPTR(C_vt629C5C_Owner) player_f4; // +0xF4
     T629C5CList list_f8;          // +0xF8
     T629C5CList list_108;         // +0x108
@@ -338,7 +345,9 @@ public:
     int f2d0;                     // +0x2D0 sn[74] retarget radius
     char pad_2d4[0x2d8 - 0x2d4];
     int f2d8;                     // +0x2D8 sn[76]
-    char pad_2dc[0x3c0 - 0x2dc];
+    char pad_2DC[0x6C];
+    int f_348;  // +0x348
+    char pad_34C[0x74];
     int f3c0;                     // +0x3C0 sn[134]
     char pad_3c4[0x444 - 0x3c4];
     int f444;                     // +0x444 sn[167]

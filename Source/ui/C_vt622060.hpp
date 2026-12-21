@@ -106,7 +106,8 @@ public:
     char pad_464[0x468 - 0x464];
     unsigned char fill_color_468;      // +0x468 fill colour (normal)
     unsigned char fill_color_alt_469;      // +0x469 fill colour (alternate)
-    char pad_46A[0x470 - 0x46A];
+    char pad_46A_2[0x2];
+    int f_46c;  // +0x46C
     unsigned char modal_470;      // +0x470 modal flag (the game screen 0x4E2C00)
     char pad_471[0x474 - 0x471];
     int field_474;                // +0x474 (0x4A3710)

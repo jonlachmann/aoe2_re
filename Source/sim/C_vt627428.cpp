@@ -2821,7 +2821,7 @@ int C_vt627428::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     ai_int_6c = 0;
     field_1A0 = 0;
     field_1A4 = 0;
-    regenCarryI_1A8 = 0;
+    regenCarry_1A8 = 0.0f;
     Init_434970(a1, a2, a3, a4, a5);
     if (owner_0C->id_9c == 0) {
         short k = master_08->cls_16;
@@ -2950,9 +2950,9 @@ int C_vt627428::Load_533170(int fd, int a2)
         field_190 = -1.0f;
     }
     if (g_6611fc >= 10.42f)
-        sub_4BE980(fd, &regenCarryI_1A8, 4);
+        sub_4BE980(fd, &regenCarry_1A8, 4);
     else
-        regenCarryI_1A8 = 0;
+        regenCarry_1A8 = 0.0f;
     if (g_6611fc >= 10.46f)
         sub_4BE980(fd, &field_194, 1);
     else
@@ -2999,7 +2999,7 @@ void C_vt627428::Save_533570(int fd)
     sub_4BEBD0(fd, &field_188, 4);
     sub_4BEBD0(fd, &field_18C, 4);
     sub_4BEBD0(fd, &field_190, 4);
-    sub_4BEBD0(fd, &regenCarryI_1A8, 4);
+    sub_4BEBD0(fd, &regenCarry_1A8, 4);
     sub_4BEBD0(fd, &field_194, 1);
 }
 

@@ -101,7 +101,9 @@ public:
     int field_1C54;               // +0x1C54
     int field_1C58;               // +0x1C58
     int lobbyTick_1C5C;               // +0x1C5C lobby tick stamp
-    char pad_1C60[0x1C8C - 0x1C60]; // +0x1C60..+0x1C8C
+    char pad_1C60_2[0x8];
+    char f_1c68;  // +0x1C68
+    char pad_1C69[0x23];
     int field_1C8C;               // +0x1C8C
     int field_1C90;               // +0x1C90
 

@@ -106,14 +106,26 @@ public:
     void *f_50;  // +0x50
     void *f_54;  // +0x54
     void *f_58;  // +0x58
-    char pad_5C[0x10];
+    int f_5c;  // +0x5C
+    char pad_60[0xC];
     int active_6c;                  // +0x6C
     int visible_70;                  // +0x70
     char pad_74[4];                // +0x74
     int have_focus_78;                  // +0x78
     char pad_7c[0x8c - 0x7c];      // +0x7C..+0x8C
     int field_8c;                  // +0x8C font
-    char pad_90[0x140 - 0x90];     // +0x90..+0x140
+    int f_90;  // +0x90
+    int f_94;  // +0x94
+    int f_98;  // +0x98
+    int f_9c;  // +0x9C
+    char pad_A0[0x8];
+    int f_a8;  // +0xA8
+    int f_ac;  // +0xAC
+    char pad_B0[0x41];
+    char f_f1;  // +0xF1
+    char pad_F2[0x3];
+    char f_f5;  // +0xF5
+    char pad_F6[0x4A];
     int overrideId1_140;                      // +0x140 (0x4E68A0 sets 0x13)
     int overrideId2_144;                      // +0x144 (0x4E68A0 stores the entry word)
     char pad_148[0x14c - 0x148];
@@ -131,10 +143,12 @@ public:
     int invertBevel_1a0;                 // +0x1A0
     TPNL_BTN_PTR(char) text1_1a4[9];          // +0x1A4 text line 1
     TPNL_BTN_PTR(char) text2_1c8[9];          // +0x1C8 text line 2
-    char pad_1ec[0x202 - 0x1ec];   // +0x1EC..+0x202
+    char pad_1EC[0x14];
+    short f_200;  // +0x200
     short curState_202;               // +0x202 current state
     int isDown_204;                 // +0x204 pressed
-    char pad_208[0x2a8 - 0x208];   // +0x208..+0x2A8
+    char pad_208_2[0x9C];
+    int f_2a4;  // +0x2A4
     int hotkey_2a8;                 // +0x2A8 mapped command id (low byte)
     int hotkeyShift_2ac;                 // +0x2AC type flag 0x10000000
     int hotkeyCtrl_2b0;                 // +0x2B0 type flag 0x40000000

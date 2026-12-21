@@ -60,7 +60,8 @@ public:
     float rallyY_204;                   // +0x204 rally y
     char pad_208[0x20C - 0x208];
     int field_20C;                // +0x20C
-    char pad_210[0x214 - 0x210];
+    short f_210;  // +0x210 aka f210, w210
+    char pad_212[0x2];
     int group_214;                // +0x214 group entry (0x52CF70)
     float field_218;              // +0x218
     char pad_21C;

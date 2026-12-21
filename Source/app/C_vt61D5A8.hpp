@@ -62,7 +62,11 @@ public:
     virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual int V50(int id, int a); // +0x50 (0x4364F0)
 
-    char pad_04[0xf0 - 4];
+    char pad_4[0x48];
+    int f_4c;  // +0x4C
+    char pad_50[0x3C];
+    C_vt62D238 *world_8c;  // +0x8C aka objects_8c
+    char pad_90[0x60];
     C_vt61D5A8_World* world_f0;   // +0xf0
     C_vt61D5A8_List ids;          // +0xf4
 

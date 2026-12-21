@@ -70,7 +70,10 @@ public:
     int vtable_00;   // +0x0
     GPTR(T62AAE0World) world_4;   // +0x04
     GPTR(void) f_8;               // +0x08 (deref)
-    char pad_0c[0x25c0 - 0xc];
+    char pad_C[0x10];
+    int f_1c;  // +0x1C
+    int f_20;  // +0x20
+    char pad_24[0x259C];
     GPTR(void) f_25c0;            // +0x25C0 (a C_cluster_42A9F0 object); sizeof 0x25C4: new(0x25C4) before the ctor 0x58AA50 in 0x5C8E70
 
     void M_58AA90();

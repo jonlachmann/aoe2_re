@@ -6,7 +6,10 @@
 
 class C_cluster_47DA00 {
 public:
-    char pad_00[0xC];
+    char pad_0[0x4];
+    unsigned char f_4;  // +0x4 aka flag_04, flag_4
+    char pad_5[0x3];
+    unsigned char **names_08;  // +0x8
     int x_0c;                  // +0x0C
 
     int GetX_47DA00();
