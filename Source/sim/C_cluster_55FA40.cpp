@@ -2031,6 +2031,14 @@ public:
 // offsets right); `i < w - 2` and every `w - 2` spelling (+ -2, (-2), unsigned, a -2/b local, w - b - 1)
 // give `sub 2`, never the original's `add eax,-2` (both loops and the re-test). Left: that add -2, the
 // tbl_60[ft] load before the Build pushes, and fbY loaded before the bestX store.
+// 2026-12-21 wave 4 (blk 34 -> 10): the grid width/height read through inline accessors at all four
+// sites (scripted lever 2 found h at the edge test: 26; all four: 18). This is the `add eax,-2`: an inline
+// accessor's result counts as an already-used value, so `W(zmap) - 2` is `add -2` (the plain field gives
+// `sub 2`, every spelling); with it the bounds are the natural `i < W - 2` / `j < H - 2` (10). Left: the
+// Build_5EC5D0 head: the original loads tbl_60 and tbl_60[ft] before the &tmp lea/pushes and the
+// bestD/fbD stores (named tbl/tv locals, tbl/world accessors, store order: 10-12).
+static inline int W_55F200(VisGrid* g) { return g->w_14; }
+static inline int H_55F200(VisGrid* g) { return g->h_18; }
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -2051,11 +2059,11 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
         ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft],
         ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e, &tmp);
     int r = sub_5FCA45() % 50;
-    for (int i = 1; i + 2 < zmap->w_14; ++i) {
-        for (int j = 1; j < zmap->h_18 - 1 - 1; j++) {
+    for (int i = 1; i < W_55F200(zmap) - 2; i++) {
+        for (int j = 1; j < H_55F200(zmap) - 2; j++) {
             if (!zmap->Get_5DDB50(i, j))
                 continue;
-            if (i - 1 < 0 || j + 1 - 2 < 0 || i + 1 > zmap->w_14 - 1 || j + 1 > zmap->h_18 - 1)
+            if (i - 1 < 0 || j + 1 - 2 < 0 || i + 1 > W_55F200(zmap) - 1 || j + 1 > H_55F200(zmap) - 1)
                 continue;
             unsigned char t = map->rows_8e8c[j][i].terrain_5;
             if (t != 1 && t != 0x17 && t != 0x16)
