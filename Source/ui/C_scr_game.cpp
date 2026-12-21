@@ -1505,10 +1505,10 @@ int C_scr_game::M_4DA600(int w, int h)
             rows_11b0[i]->V_14(1);
         }
     }
-    if (w_14 == 0x500) {
+    if (width_14 == 0x500) {
         if (((SGPnl*)ovl_11a0)->f6c) {
             ((SGPnl*)ovl_11a0)->V_1C(0, 0x20, 0x500, 0x1e);
-            view_1064->V_1C(0, 0x3e, w_14, 0x2e8);
+            view_1064->V_1C(0, 0x3e, width_14, 0x2e8);
         } else
             view_1064->V_1C(0, 0x20, 0x500, 0x306);
         pnl_106c->V_1C(0, 0, 0x190, 0x20);
@@ -1547,10 +1547,10 @@ int C_scr_game::M_4DA600(int w, int h)
         btn_1074[22]->slot_007(0x4bb, 0x3b2, 0x21, 0x21);
         btn_1074[23]->slot_007(0x4a2, 0x3cf, 0x21, 0x21);
         btn_1074[24]->slot_007(0x479, 0x3d3, 0x21, 0x21);
-    } else if (w_14 == 0x400) {
+    } else if (width_14 == 0x400) {
         if (((SGPnl*)ovl_11a0)->f6c) {
             ((SGPnl*)ovl_11a0)->V_1C(0, 0x19, 0x400, 0x1e);
-            view_1064->V_1C(0, 0x37, w_14, 0x21a);
+            view_1064->V_1C(0, 0x37, width_14, 0x21a);
         } else
             view_1064->V_1C(0, 0x19, 0x400, 0x238);
         pnl_106c->V_1C(0, 0, 0x190, 0x18);
@@ -1589,10 +1589,10 @@ int C_scr_game::M_4DA600(int w, int h)
         btn_1074[22]->slot_007(0x3c3, 0x2c5, 0x19, 0x19);
         btn_1074[23]->slot_007(0x3b6, 0x2dd, 0x19, 0x19);
         btn_1074[24]->slot_007(0x39a, 0x2d9, 0x19, 0x19);
-    } else if (w_14 == 0x320) {
+    } else if (width_14 == 0x320) {
         if (((SGPnl*)ovl_11a0)->f6c) {
             ((SGPnl*)ovl_11a0)->V_1C(0, 0x19, 0x320, 0x1e);
-            view_1064->V_1C(0, 0x37, w_14, 0x190);
+            view_1064->V_1C(0, 0x37, width_14, 0x190);
         } else
             view_1064->V_1C(0, 0x19, 0x320, 0x1ae);
         pnl_106c->V_1C(0, 0, 0x182, 0x18);
@@ -1697,7 +1697,7 @@ int C_scr_game::M_4DA600(int w, int h)
         player_1214 = 0;
     }
     if (g_664520)
-        Layout_4E45C0(g_664520->cmdLog_1610->playing_4 > 0, w_14, h_18);
+        Layout_4E45C0(g_664520->cmdLog_1610->playing_4 > 0, width_14, height_18);
 #endif
     return 0;
 }
@@ -1710,40 +1710,40 @@ MATCH_FUNC(0x4DB5A0)
 int C_scr_game::Draw_4DB5A0()
 {
 #ifndef MATCHED_NATIVE
-    if (win_20 == 0 || visible_70 == 0 || active_6c == 0 || g_6645c4->appActive_30 == 0
-        || IsIconic(win_20->hwnd_4))
+    if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0 || g_6645c4->appActive_30 == 0
+        || IsIconic(render_area_20->Wnd_4))
         return 0;
     unsigned start = timeGetTime();
     int all;
-    if (redraw_38 == 2 || view_1064->M_40B630()
+    if (need_redraw_38 == 2 || view_1064->M_40B630()
         || curr_child_3c == g_66EA48.FindPanel_49F630("Send Quick Message Dialog")
         || curr_child_3c == g_66EA48.FindPanel_49F630("Help Dialog"))
         all = 1;
     else
         all = 0;
-    if (redraw_38) {
+    if (need_redraw_38) {
         if (all) {
-            for (SGDrawNode* n = children_58; n; n = n->next)
-                n->obj->V_20(redraw_38);
-            if (parent_40 && parent_40->f7c)
-                parent_40->V_24(this, this, redraw_38);
-            ((SGDrawPnl*)this)->V_30();
+            for (T4A2280Node* n = first_child_58; n; n = n->field_8)
+                n->field_0->SetRedraw_20(need_redraw_38);
+            if (parent_40 && parent_40->overlap_children_7c)
+                parent_40->RedrawOverlaps_24((C_vt621F6C*)(this), (C_vt621F6C*)(this), need_redraw_38);
+            ((C_vt621F6C*)this)->Draw_30();
         }
-        redraw_38 = 0;
-        drawing_84 = 1;
+        need_redraw_38 = 0;
+        just_drawn_84 = 1;
     }
     unsigned total = timeGetTime() - start;
-    for (SGDrawNode* n = children_58; n; n = n->next) {
+    for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
         unsigned t0 = timeGetTime();
-        SGDrawPnl* p = n->obj;
-        if (all || (int)p == curr_child_3c)
-            p->V_54();
+        C_vt621F6C* p = n->field_0;
+        if (all || p == curr_child_3c)
+            p->slot_21();
         unsigned dt = timeGetTime() - t0;
-        if (p != (SGDrawPnl*)view_1064 && p != (SGDrawPnl*)map_1068)
+        if (p != (C_vt621F6C*)view_1064 && p != (C_vt621F6C*)map_1068)
             total += dt;
     }
     g_6645c4->Add_41C800(0x15, total);
-    drawing_84 = 0;
+    just_drawn_84 = 0;
     return 0;
 #else
     return 0;
@@ -2032,7 +2032,7 @@ int C_scr_game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp)
 {
 #ifndef MATCHED_NATIVE
     if (msg == 0x104) {
-        if (wp == 0x79 && have_focus_78 && curr_child_3c == (int)view_1064) {
+        if (wp == 0x79 && have_focus_78 && curr_child_3c == (C_vt621F6C*)view_1064) {
             M_4E36B0();
             return 1;
         }
@@ -2047,12 +2047,12 @@ int C_scr_game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, int lp)
     } else if (msg == 0x10 && !g_74067C) {
         g_74067C = 1;
         int mode = g_6645c4->gameMode_1D8;
-        if ((mode == 5 || mode == 4 || mode == 6 || mode == 7) && !IsIconic(win_20->hwnd_4)) {
+        if ((mode == 5 || mode == 4 || mode == 6 || mode == 7) && !IsIconic(render_area_20->Wnd_4)) {
             YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 100);
             return 1;
         }
     }
-    return M_4A0CD0(hwnd, msg, wp, lp);
+    return C_vt621F6C::M_4A0CD0(hwnd, msg, wp, lp);
 #else
     return 0;
 #endif
@@ -2066,7 +2066,7 @@ int C_scr_game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
     if (a1 == 3)
     {
         ((C_vt621F6C*)this)->Key_58(0xfd, 0, 0, a4, a5);
-        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfd, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfd, 0);
         return 1;
     }
     return M_4A3370(a1, a2, a3, a4, a5);
@@ -2086,13 +2086,13 @@ int C_scr_game::Wheel_4DC3D0(int a1, int a2, int a3)
     if ((short)a2 == 0x20)
     {
         ((C_vt621F6C*)this)->Key_58(0xfc, 0, 0, 0, 0);
-        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfc, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfc, 0);
         return 1;
     }
     if ((short)a2 == 0x40)
     {
         ((C_vt621F6C*)this)->Key_58(0xfb, 0, 0, 0, 0);
-        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfb, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfb, 0);
         return 1;
     }
     return 0;
@@ -2182,15 +2182,15 @@ int C_scr_game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
     if (delta > 0)
     {
         ((C_vt621F6C*)this)->OwnKey_BC(0xff, 0, 0, (short)wp & 8, (short)wp & 4);
-        M_4A0CD0((int)win_20->hwnd_4, 0x100, 0xff, 0);
-        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xff, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xff, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xff, 0);
         return 1;
     }
     if (delta < 0)
     {
         ((C_vt621F6C*)this)->OwnKey_BC(0xfe, 0, 0, (short)wp & 8, (short)wp & 4);
-        M_4A0CD0((int)win_20->hwnd_4, 0x100, 0xfe, 0);
-        M_4A0CD0((int)win_20->hwnd_4, 0x101, 0xfe, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xfe, 0);
+        C_vt621F6C::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfe, 0);
         return 1;
     }
     return 0;
@@ -3115,10 +3115,10 @@ void C_scr_game::SetPlayer_4DF230(int unused, int id)
         if (p->f9c)
         {
             int civ = p->civ_a1;
-            if (civ != civ_170c || w_14 != width_1710)
+            if (civ != civ_170c || width_14 != width_1710)
             {
                 civ_170c = civ;
-                width_1710 = w_14;
+                width_1710 = width_14;
                 if (civ >= 4 || civ < 1)
                     civ = 1;
                 switch (civ)
@@ -3151,17 +3151,17 @@ void C_scr_game::SetPlayer_4DF230(int unused, int id)
                 if (shape_1008)
                     delete shape_1008;
                 int res = civ_170c;
-                if (w_14 >= 0x640 && h_18 >= 0x4b0)
+                if (width_14 >= 0x640 && height_18 >= 0x4b0)
                 {
                     ((Sprintf1_4DF230)sub_5FCE14)(name, g_654418, res);
                     res += 0xc7ce;
                 }
-                else if (w_14 >= 0x500 && h_18 >= 0x400)
+                else if (width_14 >= 0x500 && height_18 >= 0x400)
                 {
                     ((Sprintf1_4DF230)sub_5FCE14)(name, g_654408, p->b155);
                     res = p->b155 + 0xc7c4;
                 }
-                else if (w_14 >= 0x400 && h_18 >= 0x300)
+                else if (width_14 >= 0x400 && height_18 >= 0x300)
                 {
                     ((Sprintf1_4DF230)sub_5FCE14)(name, g_6543f8, p->b155);
                     res = p->b155 + 0xc7b0;
@@ -5132,7 +5132,7 @@ void C_scr_game::Draw_4E1AC0()
         if (self->render_area_20->Lock_45FD90("scr_game::draw3", 1)) {
             shape_1008->Draw_51EFF0(self->render_area_20, 0, 0, 0, 0);
             if (shape_1050) {
-                if (w_14 == 0x500)
+                if (width_14 == 0x500)
                     shape_1050->Draw_51EFF0(self->render_area_20, 0x56, 10, 0, 0);
                 else
                     shape_1050->Draw_51EFF0(self->render_area_20, 0x56, 4, 0, 0);
@@ -5140,8 +5140,8 @@ void C_scr_game::Draw_4E1AC0()
             self->render_area_20->Unlock_45FE10("scr_game::draw3");
         }
     } else if (self->render_area_20->Lock_45FD90("scr_game::draw4", 1)) {
-        self->render_area_20->FillRect_461490(0, 0, w_14 - 1, PY_(view_1064) - 1, 0x89);
-        self->render_area_20->FillRect_461490(0, PH_(view_1064) + PY_(view_1064), w_14 - 1, h_18 - 1, 0x89);
+        self->render_area_20->FillRect_461490(0, 0, width_14 - 1, PY_(view_1064) - 1, 0x89);
+        self->render_area_20->FillRect_461490(0, PH_(view_1064) + PY_(view_1064), width_14 - 1, height_18 - 1, 0x89);
         self->render_area_20->FillRect_461490(PX_(pnl_1070) - 3, PY_(pnl_1070) - 3,
             PW_(pnl_1070) + PX_(pnl_1070) + 2, PH_(pnl_1070) + PY_(pnl_1070) + 2, 0x84);
         self->render_area_20->FillRect_461490(PX_(btn_1074[0]) - 3, PY_(btn_1074[0]) - 3,
@@ -5349,7 +5349,7 @@ void C_scr_game::GetHelpInfo_4E2370(int x, int y)
     help_12fc = 0;
     help_page_1300 = -1;
     help_text_1308[0] = 0;
-    if (x < 0 || x >= w_14 || y < 0 || y > h_18)
+    if (x < 0 || x >= width_14 || y < 0 || y > height_18)
         return;
 
     if (((SGHelpMap*)map_1068)->Hit_445560(x, y, &col, &row, &tile)) {

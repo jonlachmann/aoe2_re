@@ -4518,7 +4518,7 @@ int C_vt61DF78::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
         progInfo_24->field_894 && !IsIconic(hwnd_28))
         return 0;
     if (g_664304_4206A0 == 0x1b) {
-        int p = g_66EA48.FindPanel_49F630((const char*)0x64d90c);
+        int p = (int)g_66EA48.FindPanel_49F630((const char*)0x64d90c);
         if (g_66EA48.GetCurrentPanel_49F620() == p) {
             g_66EA48.ReturnFromPanel_49F7C0(1);
             if (comm_1B0) {

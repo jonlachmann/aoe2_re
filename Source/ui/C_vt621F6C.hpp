@@ -49,7 +49,7 @@ public:
     virtual void SetPositioning_18(int z0, int a1, int a2, int z1, int z2, int a3, int a3b, int a4, int a4b, int z3, int z4, int z5, int z6);
     virtual void slot_07(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
-    virtual void slot_09();
+    virtual void RedrawOverlaps_24(C_vt621F6C* item, C_vt621F6C* skip, int arg); // +0x24 (0x4A0920)
     virtual void BeginDraw_28(int a1);                                    // +0x28 pre-draw
     virtual void EndDraw_2C();                                          // +0x2C post-draw
     virtual void Draw_30();                                          // +0x30 draw

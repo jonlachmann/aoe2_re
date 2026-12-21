@@ -9,6 +9,7 @@
 #include "ui/T4A22A0.hpp"
 #include "ui/T51E7F0Entry.hpp"
 #include "sim/C_tpnl_btn.hpp"
+#include "ui/C_vt622060.hpp"     // panel_ez base
 
 // Views of the objects 0x4DB890 (per-frame game-screen tick) touches.
 #define VS4(n) virtual void n##a(); virtual void n##b(); virtual void n##c(); virtual void n##d();
@@ -340,28 +341,14 @@ public:
 
 
 // Views used by the screen draw 0x4DB5A0 / key handler 0x4DC1E0.
-struct SGWin { void* pad_00; void* hwnd_4; };
-class SGDrawPnl {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void V_20(int a);
-    virtual void V_24(void* a, void* b, int c);
-    virtual void s0a(); virtual void s0b();
-    virtual void V_30();
-    virtual void s0d(); virtual void s0e(); virtual void s0f();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14();
-    virtual void V_54();
-    char pad_04[0x7c - 4];
-    int f7c;                      // +0x7C
-};
-struct SGDrawNode { SGDrawPnl* obj; void* prev; SGDrawNode* next; };
+#include "gfx/TDrawArea.hpp"   // folded: SGWin
+#include "ui/C_vt621F6C.hpp"   // folded: SGDrawPnl
 
 // Game screen (vtable 0x624914, ptr at app+0x149C). The vptr lives in pad_00.
 class SGOvPanel_4DA4B0;
 class SGUnit_4E7A80;
 class C_cluster_51F8B0;
-class C_scr_game {
+class C_scr_game : public C_vt622060 {   // panel_ez: the +0x00..+0x483 fields and 87 slots
 public:
     void SetCurrChild_4A1DD0(SGPnl* p);
     void ShowGroup_4DA590(int v);
@@ -418,7 +405,6 @@ public:
     void Command_4DE050(int cmd, int a, int b);
     void M_4378C0();              // 0x4378C0 (empty, folded)
     void M_408650(int a);         // 0x408650 (empty, folded)
-    int M_4A0CD0(int hwnd, unsigned msg, unsigned wp, int lp);
     void YesNoBoxId_4A5E50(int str, const char* name, int a, int b);
     int M_4A6360(SGPnl* who, int code, int a, int b);  // 0x4A6360 panel_ez action
     void M_4E36B0();
@@ -512,43 +498,7 @@ public:
     short SetupButton_4DFF50(int a1, short a2, short a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
     void M_4E8570();
 
-    char pad_0[0xC];
-    int f_c;  // +0xC
-    char pad_10[0x4];
-    int w_14;                     // +0x14
-    int h_18;                     // +0x18
-    char pad_1c[0x20 - 0x1c];
-    SGWin* win_20;                // +0x20 render area (hwnd at +4)
-    char pad_24[0x38 - 0x24];
-    int redraw_38;                // +0x38
-    int curr_child_3c;                      // +0x3C focused child panel
-    SGDrawPnl* parent_40;         // +0x40
-    void *f_44;  // +0x44
-    void *f_48;  // +0x48
-    void *f_4c;  // +0x4C
-    void *f_50;  // +0x50
-    void *f_54;  // +0x54
-    SGDrawNode* children_58;      // +0x58
-    char pad_5c[0x6c - 0x5c];
-    int active_6c;                // +0x6C
-    int visible_70;               // +0x70
-    char pad_74[0x78 - 0x74];
-    int have_focus_78;                      // +0x78
-    char pad_7c[0x84 - 0x7c];
-    int drawing_84;               // +0x84
-    char pad_88_2[0xCC];
-    C_scr_game *f_154;  // +0x154
-    char pad_158_2[0xB0];
-    void *f_208;  // +0x208
-    void *f_20c;  // +0x20C
-    char pad_210[0x180];
-    C_scr_game *f_390;  // +0x390
-    char pad_394_2[0xC8];
-    void *f_45c;  // +0x45C
-    void *f_460;  // +0x460
-    char pad_464[0xC];
-    unsigned char modal_470;           // +0x470 modal (0x4E2C00)
-    char pad_471[0x1F];
+    char pad_484[0x490 - 0x484];
     void *f_490;  // +0x490
     char pad_494[0x350];
     int f_7e4;  // +0x7E4

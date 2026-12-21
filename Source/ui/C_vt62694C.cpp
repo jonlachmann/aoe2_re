@@ -111,7 +111,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
         rows_7e8[i] = 0;
     S4AGetBulk* cur = (S4AGetBulk*)g_66EA48.GetCurrentPanel_49F620();
     if (pic == 0 && picId == -1) {
-        if (cur && (int)cur != g_66EA48.FindPanel_49F630("Achievements Screen")) {
+        if (cur && (int)cur != (int)g_66EA48.FindPanel_49F630("Achievements Screen")) {
             strcpy(buf, cur->Get_4A3CB0());
             id = cur->Get_4A3CC0();
         } else {
