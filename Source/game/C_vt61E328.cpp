@@ -609,13 +609,12 @@ void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a
 // object's armor (+0x124 list, default +0x120), scaled by the terrain factor
 // and mult; at least 1 when anything was passed (no atk list: 0, no clamp).
 // W5-01 logic fix: the `n > 0 && dmg < 1` clamp is inside `if (atk)` (orig
-// jumps from the atk test straight to the epilogue). WIP (1 reg): after the
-// loop the original reloads n into ebp (`mov ebp,[esp+0x24]; test ebp,ebp`),
-// ours into eax. Tried cnt locals, `def` hoisted/re-read, early return,
-// return-in-arm, nested ifs, i/n compare flips, permute --climb 8: stuck at 1.
+// jumps from the atk test straight to the epilogue). The original reloads n
+// into ebp after the loop (`mov ebp,[esp+0x24]; test ebp,ebp`): reading n
+// through a pointer to its slot gives that piece (2026-12-21, blk 2 -> MATCH).
 #ifndef MATCHED_NATIVE
 struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
-WIP_FUNC(0x4356F0)
+MATCH_FUNC(0x4356F0)
 float C_vt61E328::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a5)
 {
     T435AD0Type* t = master_08;
@@ -646,7 +645,8 @@ float C_vt61E328::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a
             if (d > 0.0)
                 dmg += d;
         }
-        if (n > 0 && dmg < 1.0f)
+        int* pn = &n;
+        if (*pn > 0 && dmg < 1.0f)
             dmg = 1.0f;
     }
     return dmg;
