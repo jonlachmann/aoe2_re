@@ -235,6 +235,8 @@ extern int g_740680;
 static inline float X_5C56B0(G62C7CCObj* o) { return o->x_38; }
 static inline float Y_5C56B0(G62C7CCObj* o) { return o->y_3c; }
 static inline G62C7CCWorld* World_5C56B0(C_vt62C7CC* t) { return t->world_10c; }
+// 2026-12-21 (wave 6, 122 -> 96): no `sel` local in case 0x6f: `world_10c->f1a4` read at the test, the
+// type switch and the first Find_130 (greedy unname sweep; the later Finds already read it so).
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -495,13 +497,12 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     case 0x6f:
         ((C_vt621F6C*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
-            G62C7CCObj* sel = world_10c->f1a4;
-            if (sel) {
+            if (world_10c->f1a4) {
                 void* t;
                 void* alt1 = 0;
                 void* alt2 = 0;
                 int hit;
-                switch (sel->type_8->id_10) {
+                switch (world_10c->f1a4->type_8->id_10) {
                 case 0x6d: t = world_10c->types_74[0x53]; break;
                 case 0x2d:
                     t = world_10c->types_74[0xd];
@@ -517,7 +518,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 case 0xc: t = world_10c->types_74[0x4a]; break;
                 default: t = world_10c->types_74[0x4a]; break;
                 }
-                obj = Find_130(x, y, &hit, -1, 0, t, sel, 1);
+                obj = Find_130(x, y, &hit, -1, 0, t, world_10c->f1a4, 1);
                 if (!obj && alt1)
                     obj = Find_130(x, y, &hit, -1, 0, alt1, world_10c->f1a4, 1);
                 if (!obj && alt2)
