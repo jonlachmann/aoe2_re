@@ -3715,6 +3715,8 @@ void C_TribeTechHelpScreen::DrawLines_458120()
 // renamed section-2 locals, declaration orders, for vs while.
 // WIP: 496 instructions differ (was 508; permute: swapped w/h else init stores, decl reorder old/ny, swapped nx/ny and x/y assignments in while loops; cleaned pads). Left: register/scheduling differences.
 // WIP: 493 instructions differ (was 496; permute: swapped h/w else init stores and x/y loop assignments kept for gain; restored neutral comm swap ny expression; canceled parens). Left: register/scheduling differences.
+// 2026-12-21 wave 6 (423 -> 420): `bottom = y + h;` after the top edge's FillRect (swap sweep; the
+// FillRect-order swaps it also found change the drawing order and were rejected).
 WIP_FUNC(0x458960)
 void C_TribeTechHelpScreen::DrawHighlight_458960()
 {
@@ -3742,8 +3744,8 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
     while (item) {
         y = item->f284 + fdc4 + fee8;
         x = item->f280 + fdc0 + fee4;
-        bottom = y + h;
         render_area_20->FillRect_461490(x - 2, y - 2, x + w + 1, y - 1, (unsigned char)color_1d64[12]);
+        bottom = y + h;
         render_area_20->FillRect_461490(x - 2, bottom, x + w + 1, bottom + 1, (unsigned char)color_1d64[12]);
         render_area_20->FillRect_461490(x - 2, y - 2, x - 1, bottom + 1, (unsigned char)color_1d64[12]);
         render_area_20->FillRect_461490(x + w, y - 2, x + w + 1, bottom + 1, (unsigned char)color_1d64[12]);
