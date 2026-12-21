@@ -2274,3 +2274,27 @@ force over which variable each loop uses or the order of independent increments.
 - Open: 0x5C42D0 needs `tx > -1` (binary `cmp bp,-1; jle`) but that moves the ty spill reload (2 -> 7); only
   one of the tx/ty tests written `>= 0` gives the reload layout. 0x595FC0: `while (pick && !(start > t))` gives
   the original's loop rotation (jne to the start test) but VC6 then copies the field_10 = t epilogue per exit.
+- (agent C, ui/app) **Run prioscan on the current source before the spelling search.** Re-scanning 14 WIPs
+  (Scripts/c2/prioscan.py in a scratch repo copy, ~8 min) found a fresh single-range MATCH that the 2026-12-17
+  scan of the older source missed: 0x4AB660 with `_players$` <= -31. The cause is a priority tie in a later
+  colour pass: the players split piece (def at the item loop, prio 20, tie 127) and `flag` (prio 20, only ebx)
+  tie and players wins on tie, so it keeps ebx in the item loop where the original has flag in ebx and reads
+  players from its home. No source lever found yet (gameMode local, test spellings, stance-loop id forms,
+  score_84 forms, guided_search --prio 3 rounds). A tie is a one-step target: look for a code-neutral edit
+  that moves one range by 1 (a block-count change on its path), not by 2*N.
+- **Check the statement order against the binary in RA-only WIPs, then what-if the priorities of the
+  corrected order** (0x44BD30): the original calls M_4A0890 (pushes 0x146/0x13c first) before computing y;
+  ours computed y first and only differed in that block (36). Moving y after the call is right but costs blk
+  (69) because mp (-15) then beats #0 (-16) for ebx; raforce `_mp$=-20` on the moved order is a MATCH. When a
+  correct reordering makes blk worse, keep the old source but record the what-if target in the WIP comment.
+- `y = 0x3b; if (mp) y = 0x29;` (default + override) and `y = mp ? 0x29 : 0x3b;` differ in two ways: the
+  ternary/both-arms if/else become VC6's neg/sbb/and/add select and keep the select's operands in one block
+  (N=4 there), the default+override form branches and puts mp's use in a smaller block (lower priority).
+  So a select in the binary fixes the source to a ternary or both-arms if/else; the priority must come
+  from elsewhere.
+- guided_search's `--prio` mode only reads build/study/prioscan/results.json: in a scratch copy, run prioscan
+  on the WIP first (it records match/closer specs), then `guided_search.py 0xADDR --prio`. It found the
+  0x484BE0 declaration swap (x0 before size, 34 -> 33). Both tools rewrite docs/prio_scan.md /
+  docs/guided_search.md: make the scratch copy's docs/ a real copy, not a symlink.
+- Permuter "swapped fx/fy initialization" comments are worth undoing even in far WIPs: 0x480C20 had both the
+  entry zero stores and case 1's two stores in reverse binary order (99 -> 98, small but a real fix).
