@@ -990,8 +990,8 @@ void C_vt622060::Init_4A2AC0()
     this->bg_remap_460 = 0;
     this->fill_color_468 = 0;
     this->fill_color_alt_469 = 0;
-    *(int*)((char*)this + 0x46c) = 0;
-    *(unsigned char*)((char*)this + 0x470) = 0;
+    this->f_46c = 0;
+    this->modal_470 = 0;
     this->field_474 = 0;
     this->edit_color_478 = 0;
     this->edit_color2_47C = 0;

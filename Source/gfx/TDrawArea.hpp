@@ -39,7 +39,7 @@ public:
     char* Name;               // 0xB0  strdup'd name
     unsigned char* RowBase_B4;  // 0xB4  row-pointer base mirrored from Bits
     char pad_B8[0xBC - 0xB8];
-    int* RowPtrs_BC;            // 0xBC  cached row-pointer array (Height entries)
+    unsigned char** RowPtrs_BC;            // 0xBC  cached row-pointer array (Height entries)
     int* CurRowPtrs_C0;            // 0xC0  copy of the active row-pointer array
     int* RotRowPtrs_C4;            // 0xC4  rotated row-pointer array
     int field_C8;             // 0xC8  value from Set_461B40

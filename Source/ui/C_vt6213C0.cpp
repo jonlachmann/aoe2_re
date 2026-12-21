@@ -31,7 +31,7 @@ C_vt6213C0* C_vt6213C0::Load_47B730(int fd, int* remap, char loadTiles)
     *(int*)((char*)this + 0x8ec4) = 0;
     rows = 0;
     this->field_9150 = 0;
-    *(int*)((char*)this + 0x8ec8) = 0;
+    this->shadeRows = 0;
     *(int*)((char*)this + 0x8ee0) = 0;
     g_66db74 = 0;
     this->poolsInit_8efc = 0;
@@ -227,8 +227,8 @@ void C_vt6213C0::Dtor_47BC70()
         sub_5F90B0(*(void**)((char*)this + 0x8ec4));
     if (rows)
         sub_5F90B0(rows);
-    if (*(void**)((char*)this + 0x8ec8))
-        sub_5F90B0(*(void**)((char*)this + 0x8ec8));
+    if (this->shadeRows)
+        sub_5F90B0(this->shadeRows);
     int i;
     for (i = 31; i >= 0; i--) {
         T51E7F0Entry* sh = trec[i].h.shape_20;

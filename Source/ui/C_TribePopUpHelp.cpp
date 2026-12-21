@@ -190,7 +190,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
     char buf[12];
     T45A820Metrics tm;
     *o = new T45A820Pop;
-    if (!*o || *(int*)((char*)*o + 0xdc)) {
+    if (!*o || (*o)->error_dc) {
         this->error_dc = 1;
         return 0;
     }

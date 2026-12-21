@@ -12,6 +12,7 @@ public:
     int field_18;
 };
 
+struct T435AD0Type;
 class C_vt61E328 {
 public:
     virtual void slot_000();
@@ -221,7 +222,7 @@ public:
     virtual void V_330(int a1, int a2, int a3, int a4, int a5, C_vt61E328* a6); // +0x330
 
     int id_04;                 // +0x04, object id
-    void* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
+    T435AD0Type* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
     class C_vt622368* owner_0c; // +0x0C
     int sprite_10;                 // +0x10
     char pad_14[0x1c - 0x14];

@@ -656,9 +656,9 @@ void TDrawArea::BuildRowPtrs_460490()
     if (size != RowPtrsSize_DC) {
         if (RowPtrs_BC)
             free(RowPtrs_BC);
-        RowPtrs_BC = (int*)malloc(size);
+        RowPtrs_BC = (unsigned char**)(int*)malloc(size);
         RowPtrsSize_DC = size;
-        CurRowPtrs_C0 = RowPtrs_BC;
+        CurRowPtrs_C0 = (int*)RowPtrs_BC;
     }
     unsigned char* row;
     int step;
@@ -675,7 +675,7 @@ void TDrawArea::BuildRowPtrs_460490()
         step = -Pitch;
     }
     for (int i = 0; i < Height; i++) {
-        RowPtrs_BC[i] = (int)row;
+        RowPtrs_BC[i] = (unsigned char*)(int)row;
         row += step;
     }
     if (RotRowPtrs_C4 != 0)
@@ -702,7 +702,7 @@ void TDrawArea::RotateRowPtrs_460570(int dx, int dy)
     }
     int row = dy;
     for (int i = 0; i < Height; i++) {
-        RotRowPtrs_C4[i] = RowPtrs_BC[row] + dx;
+        RotRowPtrs_C4[i] = (int)RowPtrs_BC[row] + dx;
         row++;
         if (row >= Height)
             row = 0;

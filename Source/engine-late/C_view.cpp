@@ -1881,8 +1881,8 @@ void C_view::Draw_5D46C0()
                 this->buf_x += dx;
                 if (this->buf_x >= this->back->Width) {
                     if (this->back->Lock_45FD90("view::draw", 1)) {
-                        memcpy(((unsigned char**)this->back->RowPtrs_BC)[0],
-                               ((unsigned char**)this->back->RowPtrs_BC)[this->back->Height - 1] + this->back->Width,
+                        memcpy(this->back->RowPtrs_BC[0],
+                               this->back->RowPtrs_BC[this->back->Height - 1] + this->back->Width,
                                this->buf_x - dx);
                         this->buf_x -= this->back->Width;
                         this->buf_y++;
@@ -1896,8 +1896,8 @@ void C_view::Draw_5D46C0()
                         this->buf_y--;
                         if (this->buf_y < 0)
                             this->buf_y = this->back->Height - 1;
-                        memcpy(((unsigned char**)this->back->RowPtrs_BC)[this->back->Height - 1] + this->back->Width,
-                               ((unsigned char**)this->back->RowPtrs_BC)[0], this->buf_x);
+                        memcpy(this->back->RowPtrs_BC[this->back->Height - 1] + this->back->Width,
+                               this->back->RowPtrs_BC[0], this->buf_x);
                         this->back->Unlock_45FE10("view::draw3");
                     }
                 }
@@ -2893,7 +2893,7 @@ void C_view::Post_5D8280()
         this->num_rows_344 = n;
     }
     for (int i = 0; i < n; i++)
-        this->rows_340[i] = ((unsigned char**)this->render_area_20->RowPtrs_BC)[this->rect_t_94 + i] + this->rect_l_90;
+        this->rows_340[i] = this->render_area_20->RowPtrs_BC[this->rect_t_94 + i] + this->rect_l_90;
 #endif
 }
 

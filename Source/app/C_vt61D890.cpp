@@ -4,7 +4,7 @@
 MATCH_FUNC(0x412BC0)
 int C_vt61D890::Get_412BC0()
 {
-    return *(int*)((char*)unit_04 + 0xc);
+    return unit_04->owner_int_0c;
 }
 
 
