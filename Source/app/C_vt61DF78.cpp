@@ -3313,19 +3313,18 @@ int C_vt61DF78::OnSize_420D10(int a1, int a2, int a3, int a4)
 // (0x45EE50); on a real change either re-dispatch through slot +0x104 (device
 // flags +0x3C/+0x3D set, or no device) or, outside game mode 1, reload the
 // device palette +0xB8 (0x45F6F0(0, 0x100, ...)).
-#include "types/gfx/C_cluster_45EE50.h"
 MATCH_FUNC(0x420DB0)
 int C_vt61DF78::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
 {
     if (drawSystem_68)
-        ((C_cluster_45EE50*)drawSystem_68)->PaletteChanged_45EE50(a1, a2, a3, a4);
+        drawSystem_68->PaletteChanged_45EE50((void*)a1, a2, a3, a4);
     if (a3 != a1)
     {
-        C_cluster_45EE50* d = (C_cluster_45EE50*)drawSystem_68;
-        if (d->f_3c != 1 && d->f_3d != 1 && d)
+        C_cluster_45DF20* d = drawSystem_68;
+        if (d->draw_type_3c != 1 && d->screen_mode_3d != 1 && d)
         {
             if (gameMode_1D8 != 1)
-                d->M_45F6F0(0, 0x100, d->pal_b8);
+                d->Hook_45F6F0(0, 0x100, d->pal_entries_b8);
         }
         else
             OnQueryNewPalette_104(a1, a2, a3, a4);
@@ -3336,7 +3335,6 @@ int C_vt61DF78::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
 // 0x420E40 — palette message: a plain device forwards to 0x45EE80 after an
 // InvalidateRect; else realize the current panel's (or the +0x34) palette on
 // the window DC, repaint when it changed, then forward to the device.
-#include "types/gfx/C_cluster_45EE50.h"
 class T420E40Panel { public: void* Pal_4A3CE0(); };
 extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
 extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
@@ -3344,10 +3342,10 @@ extern "C" __declspec(dllimport) unsigned __stdcall RealizePalette(void* dc);
 MATCH_FUNC(0x420E40)
 int C_vt61DF78::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
 {
-    C_cluster_45EE50* d = (C_cluster_45EE50*)drawSystem_68;
-    if (d && d->f_3c != 1 && d->f_3d != 1) {
+    C_cluster_45DF20* d = drawSystem_68;
+    if (d && d->draw_type_3c != 1 && d->screen_mode_3d != 1) {
         InvalidateRect((void*)hwnd, 0, 0);
-        return ((C_cluster_45EE50*)drawSystem_68)->Realize_45EE80(hwnd, a2, a3, a4);
+        return drawSystem_68->Realize_45EE80((void*)hwnd, a2, a3, a4);
     }
     void* dc = GetDC((void*)hwnd);
     T420E40Panel* p = (T420E40Panel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
@@ -3361,7 +3359,7 @@ int C_vt61DF78::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
     if (n)
         InvalidateRect((void*)hwnd, 0, 0);
     if (drawSystem_68)
-        return ((C_cluster_45EE50*)drawSystem_68)->Realize_45EE80(hwnd, a2, a3, a4);
+        return drawSystem_68->Realize_45EE80((void*)hwnd, a2, a3, a4);
     return 1;
 }
 

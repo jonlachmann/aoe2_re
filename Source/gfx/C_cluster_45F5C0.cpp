@@ -1,4 +1,5 @@
 #include "C_cluster_45F5C0.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
 
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, PaletteEntry* entries);
 
@@ -7,7 +8,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
 // 4-byte entries; then force entry 0 to black/flags 0 and entry 255 to white
 // with flags 0, and run 45F6F0(0, 0x100, entries).
 MATCH_FUNC(0x45F5C0)
-void C_cluster_45F5C0::SetPalette_45F5C0(void* a1)
+void C_cluster_45DF20::SetPalette_45F5C0(void* a1)
 {
     PaletteEntry pal[0x100];
     gdi_pal_08 = a1;
@@ -53,7 +54,7 @@ typedef void (__stdcall *T45F6F0Slot18)(void* self, int flags, int start,
 // push the entries to the DirectDraw palette (slot +0x18 = SetEntries)
 // unless the draw system is in GDI mode.
 MATCH_FUNC(0x45F6F0)
-void C_cluster_45F5C0::Hook_45F6F0(int start, int count, PaletteEntry* pal)
+void C_cluster_45DF20::Hook_45F6F0(int start, int count, PaletteEntry* pal)
 {
     g_75ff1c = -99;
     if (count == 0x100)
@@ -61,7 +62,7 @@ void C_cluster_45F5C0::Hook_45F6F0(int start, int count, PaletteEntry* pal)
     int end = start + count;
     int i;
     for (i = start; i < end; i++)
-        pal_entries_b8[i] = ((int*)pal)[i - start];
+        pal_entries_b8[i] = pal[i - start];
     for (i = start; i < start + count; i++)
     {
         g_66c1b0[i].rg = (pal[i - start].peRed << 16) | pal[i - start].peGreen;
@@ -79,6 +80,6 @@ void C_cluster_45F5C0::Hook_45F6F0(int start, int count, PaletteEntry* pal)
     {
         if (count == 7)
             g_75ff20++;
-        (*(T45F6F0Slot18**)palette_24)[6](palette_24, 0, start, count, pal);
+        palette_24->lpVtbl->SetEntries(palette_24, 0, start, count, pal);
     }
 }

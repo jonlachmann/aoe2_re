@@ -644,7 +644,7 @@ void TDrawArea::SetPalette_461CA0(char* pal)
     pal[0x3fd] = 0xff;
     pal[0x3fe] = 0xff;
     pal[0x3ff] = 0;
-    ((C_cluster_45F5C0*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (PaletteEntry*)pal);
+    ((C_cluster_45DF20*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (PaletteEntry*)pal);
 }
 
 // (Re)builds the row-pointer table field_BC from Bits: entry i is the start

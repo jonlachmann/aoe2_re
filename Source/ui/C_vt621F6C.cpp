@@ -1467,7 +1467,7 @@ void* T4A5C10::Other_4A5C10(int a2)
             {
                 (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
                 ((T45EF10Call*)**(int**)(self + 0x20))->Present_45EF10(0);
-                ((C_cluster_45F5C0*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
+                ((C_cluster_45DF20*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
                 this->Vt_08(2);
             }
         }
@@ -1714,6 +1714,7 @@ void C_vt622060::M_4A66F0(S4BBA00* a1)
 // (index 13 when negative), then enter it through 0x5B0530. A failed
 // allocation/setup flags this panel's +0xDC.
 #include "sim/C_vt62C064.hpp"
+#include "gfx/C_cluster_45DF20.hpp"
 MATCH_FUNC(0x4A6730)
 int C_vt622060::M_4A6730(C_vt621F6C* parent, C_vt62C064** out, int a3, int a4,
                          int a5, int a6, int c7, int c8, int c9, int c10,

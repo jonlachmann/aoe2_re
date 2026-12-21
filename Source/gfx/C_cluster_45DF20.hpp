@@ -202,6 +202,7 @@ public:
     void Hook_45F6F0(int start, int count, PaletteEntry* pal);
     C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
     void SetPaletteEntries_45F8A0();            // 0x45F8A0 push +0xB8 into the DirectDraw palette
+    void SetPalette_45F5C0(void* a1);   // moved from C_cluster_45F5C0 (rename.py)
 };
 
 // 0x45EDE0 view of the display device (same object as C_cluster_45DF20: +0x2C width, +0x30 height, +0x3C/+0x3D modes).

@@ -6,17 +6,4 @@
 #include "Function.hpp"
 #include "ui/T45F5C0Entry.hpp"
 
-class C_cluster_45F5C0 {
-public:
-    char pad_00[8];
-    void* gdi_pal_08;                // +0x08 palette handle
-    char pad_0c[0x24 - 0x0c];
-    void* palette_24;               // +0x24 IDirectDrawPalette (vtable at +0x00)
-    char pad_28[0x3c - 0x28];
-    unsigned char draw_type_3c;       // +0x3C mode byte (1 = GDI)
-    char pad_3d[0xb8 - 0x3d];
-    int pal_entries_b8[0x100];          // +0xB8 current palette entries
-
-    void Hook_45F6F0(int a1, int a2, PaletteEntry* a3); // unresolved callee at 0x45F6F0
-    void SetPalette_45F5C0(void* a1);
-};
+#include "gfx/C_cluster_45DF20.hpp"   // folded: C_cluster_45F5C0
