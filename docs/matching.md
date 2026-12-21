@@ -2201,3 +2201,22 @@ force over which variable each loop uses or the order of independent increments.
 - `unsigned u = read(); ... (table[n] + (float)u)` instead of `float f = read();` moved the table-index load
   before the qword conversion store (0x5F8B00, 44 -> 29); the original still keeps the converted value on the
   x87 stack, which no spelling reproduced yet.
+
+## Lessons from cleaned-types wave 2 (2026-12-21)
+- **Index a global array directly, not through a local alias (0x43E7F0, blk 12 -> MATCH).** The WIP wrote
+  `Vector3* pts = g_667958_43E7F0;` and indexed `pts[i]`. C2 constant-propagates the alias, but the field
+  offset of `pts[n].z` stays outside the strength-reduced pointer (`lea edi,[n*12 + g]`, store `[edi+8]`),
+  while `g[n].z` folds the +8 into the symbol (`lea edi,[n*12 + g+8]`, store `[edi]`), which moves the
+  anchors of every induction pointer and with them the register roles. The old `float* pz = &pts[k].z`
+  stand-in that forced a .z anchor became unnecessary. Look for `T* p = g_array;` in WIP bodies.
+- **A function-scope pointer set before a loop is re-emitted per use; a loop-body one is a CSE temp
+  (0x427200, blk 18 -> MATCH).** `char* p = buf_24;` inside the loop made one CSE temp of `this+0x24` that
+  also served the later `buf_24` argument (edi, live to the end of the iteration). Declared and set once
+  before the loop (before the GetMessageCount call, where the original's first-reference order puts it),
+  the original's `lea ebx,[ebp+0x24]` in the body and a fresh `lea eax,[ebp+0x24]` at the last call came
+  back, and the freed register fixed two other locals. Placement mattered: at the top of the function 16,
+  right before the `for (;;)` 71, after `count = 0` MATCH; brute-force the position (a few compiles).
+- `float f = (float)u;` (u the unsigned read) reproduces the original's x87 shape in 0x5F8B00 (`fild; fld
+  table; fadd st(1); ... fstp st(0)`: the converted value stays on the FPU stack and is popped at the end),
+  but its table-index load then lands in eax after the conversion store instead of ecx before it (34 vs 29);
+  both halves together are still open.
