@@ -1747,6 +1747,8 @@ struct Obj55EB60 {
 // 2026-12-21 wave 3 (176 -> 175): permuter parens around t->y_3c removed.
 // 2026-12-21 wave 5 (175 -> 158): the ZoneAt row as an `unsigned char ry` local (scripted argument-local
 // sweep; an int local 174). Left: register/scheduling differences throughout.
+// 2026-12-21 wave 6 (158 -> 139): the first class test and the `!= 7` test re-read t->type_8->cls_16
+// instead of the c2 copy (copysub sweep + a greedy over the 13 c2 sites).
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -1851,7 +1853,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
                 continue;
         }
         short c2 = t->type_8->cls_16;
-        if (c2 == 9 && t->b4f > 3)
+        if (t->type_8->cls_16 == 9 && t->b4f > 3)
             continue;
         if (c2 == 0x21 && t->b4f > 2)
             continue;
@@ -1877,7 +1879,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
                 score -= 50;
         } else if (t->type_8->id_10 == 0x32)
             score -= 50;
-        if (c2 != 7 && c2 != 0x3a)
+        if (t->type_8->cls_16 != 7 && c2 != 0x3a)
             score += (unsigned char)rr->b_6 / 50;
         else {
             score += (unsigned char)rr->b_6 / 150;
@@ -3707,6 +3709,9 @@ extern C_cluster_49B030* g_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
+static inline Rec55FA40* Recs_5633D0(C_cluster_55FA40* p) { return p->recs_2bc; }
+// 2026-12-21 wave 6 (190 -> 137): the ally test's record read through the Recs_5633D0 accessor (B5's
+// accx5 this-member mode, third of three recs_2bc sites; the second too: 219).
 // 2026-12-21 wave 6 (234 -> 190): the border test re-reads width_2ac (`x > width_2ac - 5`) instead of
 // the w copy (copysub sweep; the same for h or the loop bounds is worse).
 WIP_FUNC(0x5633D0)
@@ -4167,7 +4172,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 continue;
             if (!M_5605B0(o))
                 continue;
-            int ally = player_100->f0f0->Check_1c(recs_2bc[i].b_b);
+            int ally = player_100->f0f0->Check_1c(Recs_5633D0(this)[i].b_b);
             int cat = Category_564F60(o->type_8->id_10);
             int p[2];
             int q[2];
