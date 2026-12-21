@@ -487,6 +487,8 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
 // WIP: 190 instructions differ (was 238; permute: return->break in case 7 (switch ends with return 0), duplicated merged case 3/4/5 body for case 4; formatted case label line). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 5, calls 83/87 = codegen: 5 is a jump-table byte (tables counted past ret); extra calls are per-site `V_5C(k); return` copies (v+0x5C 23/26, 0x48F970 4/5) the original cross-jumps
 // W13: goto-shared L_f2 f2 tails from case0xb/case6/case8 -> 111; guided baseline no gain.
+static inline int Active_404850(C_vt61CE24* p) { return p->owner_0c->Get_48F970(); }
+// 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
 WIP_FUNC(0x404850)
 char C_vt61C8E4::Update_404850()
 {
@@ -775,7 +777,7 @@ char C_vt61C8E4::Update_404850()
                 SetState_4015F0(0xb);
                 return 0;
             }
-            if (actor_08->owner_0c->Get_48F970() == 1) {
+            if (Active_404850(actor_08) == 1) {
                 SetState_4015F0(1);
                 return 0;
             }
