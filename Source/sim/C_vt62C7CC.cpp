@@ -223,6 +223,11 @@ extern int g_740680;
 // 2026-12-21 (wave 3): the hit level is read once into an int (`int lv = g_771f08[i].level`):
 // the original's `movsx eax,word ptr [..]; cmp eax,1; je; cmp eax,2` (ours compared the short
 // twice, `cmp ax,1`), 225 -> 218.
+// 2026-12-21 (wave 5, 218 -> 201): unlisted modes `default: return 0;` and a `return 1` after the
+// switch, so a case can `break` to it; 0x65 ending in `break` (greedy return-1/break flip over all 25
+// exits: the only gain, 204) and `case 0xc: default:` sharing one body in the 0x6F type switch (the
+// original's table has one target for both, 201). Left: the sound-3 tails still cross-jump into
+// more copies than the original's three; 0x64's Pick failure as an else arm is 403.
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -295,7 +300,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
             g_6645c4->slot_004(0, 0);
         }
-        return 1;
+        break;
     case 0x67:
         ((C_vt621F6C*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
@@ -502,7 +507,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 case 0x31: t = world_10c->types_74[0x23]; break;
                 case 0x52: t = world_10c->types_74[8]; break;
                 case 0x54: t = world_10c->types_74[0x80]; break;
-                case 0xc: t = world_10c->types_74[0x4a]; break;
+                case 0xc:
                 default: t = world_10c->types_74[0x4a]; break;
                 }
                 obj = Find_130(x, y, &hit, -1, 0, t, sel, 1);
@@ -590,8 +595,10 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             g_6645c4->slot_004(0, 0);
         }
         return 1;
+    default:
+        return 0;
     }
-    return 0;
+    return 1;
 }
 #endif
 

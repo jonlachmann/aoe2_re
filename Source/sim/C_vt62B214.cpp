@@ -42,6 +42,9 @@ C_vt62B214* Create_598360()
 // Dead `&actor` / `&target` takes: dropped, no change.
 // WIP: 235 instructions differ (was 268; permute: duplicated merged case bodies for 15/16/18/45/46/50, comm swaps f1c4!=0, owner==actor->owner and f35==4, paren remove v1c condition and paren restore outer; cleaned pads and case label formatting; restored outer paren). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: all four are our switch table bytes disassembled past the original's body end
+// 2026-12-21 (wave 5, 183 -> 177): the permuter's duplicated cls cases merged back (46/50/56 into the
+// bits & 2 list, 18/43 into one: 177); merging the s cases 0/15/16/17 costs 21. Left: the original keeps
+// actor in ebp and action in di with no zero register (test ebx,ebx); ours has #0 in edi, action in bp.
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
@@ -64,16 +67,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master
                 if (t->action_type == 3 && t->f08 == 3 && (action == -1 || action == 3)) {
                     unsigned char bits = um->f200;
                     switch (master->cls_16) {
-                    case 0: case 6: case 44: case 45:
-                        if (!(bits & 2)) continue;
-                        break;
-                    case 46:
-                        if (!(bits & 2)) continue;
-                        break;
-                    case 50:
-                        if (!(bits & 2)) continue;
-                        break;
-                    case 56:
+                    case 0: case 6: case 44: case 45: case 46: case 50: case 56:
                         if (!(bits & 2)) continue;
                         break;
                     case 12: case 36: case 47: case 57:
@@ -82,10 +76,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master
                     case 4: case 19: case 59:
                         if (!(bits & 1)) continue;
                         break;
-                    case 18:
-                        if (!(bits & 8)) continue;
-                        break;
-                    case 43:
+                    case 18: case 43:
                         if (!(bits & 8)) continue;
                         break;
                     default:
