@@ -206,6 +206,9 @@ void C_vt629C5C::M_580680(int id)
 // Bucket LAYOUT (docs/wip_analysis.md).
 // 2026-12-21 (wave 6, 26 -> 25): `by` declared/initialised before `bx` (declmove.py). Case 5 spellings
 // (`*(xy + 1) +=`, `r + xy[1]`, a py pointer, `-= -r`): 26..30.
+// 2026-12-21 (wave 6, 25 -> 24): the IsSet test reads player_f4 through an inline accessor (accgreedy.py;
+// the other six sites alone: 25..28).
+static inline C_vt629C5C_Owner* PlayerF4_5806B0(C_vt629C5C* t) { return t->player_f4; }
 WIP_FUNC(0x5806B0)
 int C_vt629C5C::Locate_5806B0(int id, int* xy)
 {
@@ -254,7 +257,7 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
                 }
                 if (xy[0] >= 0 && xy[1] >= 0 && xy[0] < player_f4->sites_1658.Width_55F910()
                     && xy[1] < player_f4->sites_1658.Height_55F940()
-                    && player_f4->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1
+                    && PlayerF4_5806B0(this)->sites_1658.IsSet_55EAD0(xy[0], xy[1]) != 1
                     && c == u->Sound_52BDB0(xy[0], xy[1])) {
                     float dist = m->Dist_52B510((float)xy[0], (float)xy[1], m->world_z_40);
                     if (best == -1.0f || dist < best) {
