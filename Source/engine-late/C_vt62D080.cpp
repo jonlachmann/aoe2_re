@@ -812,6 +812,9 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // before L920 (ours player=ecx, orig edx). Case 24 Redraw copied into both arms
 // (not cross-jumped, +2 picks) and an explicit `slot_004; return 1` copy in
 // case 24 (not merged): both worse.
+// 2026-12-21 (wave 3): `out` defined in the 0x50 arm (where the original stores it) now
+// gives 11 -> 9 (the case 9 / case 15 tail no longer cross-jumps the wrong way). Left: (1)
+// and (3) above; &sub[0], a p178 local, pick.obj->sub_1c8, index loop, increment order: 9..136.
 WIP_FUNC(0x5DF7F0)
 int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 {
@@ -905,11 +908,11 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
             ((T5DF7Sel*)g_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
             preview_178 = pick.obj;
             pick.obj->b48 = 7;
-            E5E2Obj** out = f17c;
             for (int i = 0; i < 4; i++)
                 f17c[i] = 0;
             if (preview_178->kind_8->kind_4 == 0x50) {
                 ((T5DF7Sel*)g_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
+                E5E2Obj** out = f17c;
                 E5E2Obj** src = preview_178->sub_1c8;
                 for (int k = 0; k < 4; k++, src++, out++) {
                     E5E2Obj* u = *src;
