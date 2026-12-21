@@ -2220,3 +2220,31 @@ force over which variable each loop uses or the order of independent increments.
   table; fadd st(1); ... fstp st(0)`: the converted value stays on the FPU stack and is popped at the end),
   but its table-index load then lands in eax after the conversion store instead of ecx before it (34 vs 29);
   both halves together are still open.
+- (agent E, sim 0x58..0x5C / engine-late) **Apply a split-call lever at every site at once (0x595060, 30 ->
+  MATCH).** `int id = ...; Find_(id)` had been tried per loop (one site 39 -> 30, all four loops 123). A 2^5
+  script over the five Find_ sites (four loops plus the two inline Back_ helpers) matched only with the local
+  at all five; the helpers alone were 13. When one site of a repeated idiom helps, script the cross product of
+  all sites instead of judging them one by one.
+- **Named call-argument locals in push order remove rr picks (0x5A78A0, parked, 2 -> MATCH).** `Contains_CC(
+  p->f12d8, p->f12dc)` made the two loads rr picks and left the final vptr load one pick off. `int y = ..f12dc;
+  int x = ..f12d8; if (Contains_CC(x, y))` (last argument first, the push order) matched; x before y is 4.
+  pickwhatif's "rr cursor -1 before pick N" verdict pointed at exactly that window.
+- **Inner-loop counter defined first in the outer loop body, row pointers from it (0x5DE120 46 -> MATCH,
+  0x5DE450 58 -> MATCH).** The originals keep x0 in a register across the row loop and start each row with
+  `mov edi,ecx` (tx = x0) before the pointer math. `int tx = x0; p = rows[ty] + tx; v = &g[ty][tx]; t =
+  &map[ty][tx]; for (; tx <= x1; tx++)` reproduced it (any tx use 4, x0 everywhere 46); then the pointers in
+  the binary's computation order (p, v, t; the permuter's t, v, p was 78) and one permuter store swap undone.
+- **A conditional jump into the middle of a block = an arm written twice and cross-jumped (0x5DFF50, parked,
+  2 -> MATCH).** The original's `nsel <= 1` jle entered the Unsel+Sel block after its `mov ecx,player` (the
+  test had just loaded it). Writing `if (bit tests) { if (nsel > 1) {A} else {B} } else {B}` with B (incl.
+  its Redraw_20) duplicated lets FlowOpts merge the inner B into the outer one past the redundant load. W9 had
+  tried the same nesting while Redraw was still after the if/else (172): the copies must be complete tails.
+- **A min written as the original computes it (0x5A6B60, 57 -> 30).** `if (f80 < a) a = f80;` vs the binary's
+  ftol into eax, `cmp eax,[sum]; jl; mov eax,ecx`: `t = (int)(..); a = (int)f80; if (a >= t) a = t;`.
+- **Store order in an init block by script (0x5BFD10, 6 -> 2).** Moving one store (`cap_1c = 0`) through the 9
+  positions of a store run took 9 compiles; the first position gave 4, and moving the same field's store first
+  in a then-arm gave 2. Compare such runs against the matched sibling with the same source (Init_5BFCC0): the
+  original Load did not use the same order.
+- Open: 0x5C42D0 needs `tx > -1` (binary `cmp bp,-1; jle`) but that moves the ty spill reload (2 -> 7); only
+  one of the tx/ty tests written `>= 0` gives the reload layout. 0x595FC0: `while (pick && !(start > t))` gives
+  the original's loop rotation (jne to the start test) but VC6 then copies the field_10 = t epilogue per exit.
