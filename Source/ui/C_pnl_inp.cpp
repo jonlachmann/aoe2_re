@@ -1869,6 +1869,9 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 // W3-H ralog: p web 1/2 (prio 200) is coloured before s (191) and takes esi;
 // s then gets ebp. The orig needs s first (s=esi, p=edi): raise s or cut p's
 // web-1 weight by ~10 (ebx carries +600 from ownDC's only-ebx term).
+// wave 6 2026-12-21 (blk 196 -> 106): the "too long" width sentinel `width + 1` as one named local of the
+// measuring block (C5 namesub2.py; any one of the three later sites alone also 106, the first alone 196).
+// The j-loop as `while (1) { if (!(j < n)) break; ..}` gives 108 alone and 112 together with it.
 WIP_FUNC(0x4BA810)
 int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
 {
@@ -1933,10 +1936,11 @@ int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
             goto copy;
         }
         {
+        int limit = width + 1;
         i = 1;
         len = Skip_5FF5E6(s) - s;
         if (len > 0x100)
-            size[0] = width + 1;
+            size[0] = limit;
         else
             cv_61C080(hdc, s, len, size);
         prev = 0;
@@ -1955,13 +1959,13 @@ int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
                 hasCR = 1;
             len = Skip_5FF5E6(p) - s;
             if (len > 0x100)
-                size[0] = width + 1;
+                size[0] = limit;
             else
                 cv_61C080(hdc, s, len, size);
         }
         len = strlen(s);
         if (len > 0x100)
-            size[0] = width + 1;
+            size[0] = limit;
         else
             cv_61C080(hdc, s, len, size);
         if (size[0] >= 0 && size[0] <= width)
@@ -1973,7 +1977,7 @@ int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
         {
             len = Skip_5FF5E6(p) - s;
             if (len > 0x100)
-                size[0] = width + 1;
+                size[0] = limit;
             else
                 cv_61C080(hdc, s, len, size);
             if (size[0] < 0 || size[0] > width)
