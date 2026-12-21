@@ -2946,3 +2946,49 @@ force over which variable each loop uses or the order of independent increments.
   from the first match in the whole file (a `float fy` of another function gave 0x5D5210 a float temp and a fake
   139); search only the function (fixed in E6/tools). A5's swap2.py crashed on statements whose lvalue has no
   identifier (5 WIPs never swept). With fixed types namesub2 found nothing in this pool.
+- (agent A, gfx/game/xaudio) **A "struct" that models two adjacent stack slots can be the wrong model: 0x4522D0
+  (315 -> MATCH) had a `count` and a `first` local.** The WIP used `struct { int count; TTechNodeA* first; } st`
+  with `st.first = cur;` to reproduce the original's store of the first node after the first BuildBoxes call.
+  The sweeps lit it up from two sides: argloc (the first call's `rec->field_0` as a local, 315 -> 236) and a
+  semantics-breaking swap hit (`st.first = cur` above the call, 120), both saying that store is not what it
+  looks like. It is the home of a named `first` local (C2 stores a spilled web at its def even when every use
+  is served from the register), and block 2 passes `first`, which gives the original's `mov ecx,edi; push ecx`
+  copy that pickwhatif had located ("one more rr pick in the first block"). `int count = 0;`, `TTechNodeA*
+  first = BuildBoxes(..);`, `cur = first;` after the 0x6D BoxCount and `first` in block 2: MATCH (a separate
+  `first` next to the struct had cost a frame slot). When the original stores a value nobody reads, look for
+  a named local whose home that is before modelling the slot as a field.
+- **Re-derive "original quirk" claims from the asm (0x43A0C0, 34 -> 19: a logic fix).** Three waves had worked
+  around a third counter the original "zeroes and reads but never increments". Following each `inc [esp+X]`
+  showed three real counters: agree (all seven values equal), differ, and the players in state 2, which ours
+  added to differ; the test is `agree + differ < dropped - 1`, the result `differ > agree`. Same calls and
+  immediates, so the call/immediate logic check could not see it. When a note says the original does something
+  odd (a dead counter, a value read but never written), map every stack slot's def/use first.
+- **argloc over the big WIPs too, in rounds (0x458120 227 -> 162, 0x453FC0 182 -> 176).** FillRect coordinates
+  as locals before the call (`int yb = ..;` in both j loops: 189; the bar's `xs`/`xe`: 166; `xs`/`xe`/`c` in the
+  other start/end block: 162), re-running argloc after each accepted site; the Find_5953D0 result before
+  Deps_5958F0. Wave 5 ran it only up to blk ~100. It also took 0x456840 5 -> 2 (`TTechRow* r = &rows_804[i];`).
+- **Block-scoped locals at function scope (A6/tools/hoistdecl.py: 0x488930 287 -> 254, 0x46B270 208 -> 196,
+  0x5F5C60 728 -> 715).** For each local declared in a nested block (all same-name same-type declarations
+  together) it moves `T x;` to the top of the body and keeps `x = e;` in place; GREEDY=1 repeats. The hits were
+  frame-slot sharing: 0x488930's `Vector3 h` shared a slot with `d` (its WIP note listed the original's offsets;
+  with h at function scope the permuter's `tmp1` copy became pointless and was dropped), 0x46B270's `int z` is an
+  address-taken out-parameter. The reverse (sinkdecl.py) and for-init hoists (hoistfor.py) found nothing here.
+- **A swap hit can be the binary's own statement order (0x488930, 254 -> 248):** the original stores
+  `nearest_B8->id_04` to its slot before pushing the FindEffect argument, so `self2 = ..` goes above the
+  `grp = FindEffect(..)` line. Check the original before rejecting a load/call swap; the call-order hits in the
+  same run (Inc vs field_B4, Reset vs slot_31, two FillRects) contradicted the binary and were rejected.
+- **A guard's spelling picks the entry registers (0x43CEC0, 11 -> 3):** `if (ids == 0 || 0 >= n)` loaded cmd
+  into eax and built ids with `lea`; `if (!ids || n <= 0)` gives the original's `mov edi,cmd; add edi,8`. A
+  comparison-flip sweep (A6/tools/cmpflip.py) found nothing else over 33 WIPs.
+- **namesub2 names member + local sums too (0x459090, 51 -> 45):** `int py = fe64 + y;` for the icon y used in
+  two Draw calls; the position matters (after y: 46, before the +0x1FC switch: 45).
+- **Undo permuter/guided-search edits again (0x445270, 69 -> 67):** dropping a `fp1 = &r->x_02` slot pointer and
+  turning `left <= x1` back into `x1 >= left`. Most kept ones are still gains (0x46B270's i_s1/tmp1/tmp2,
+  0x488930's fp1: 203..408 without).
+- **Tool pitfall: the wave-5 scripts' marker regex `WIP_FUNC\(%s\)\n` skips WIPs whose marker line carries a
+  comment (7 WIPs in this pool: 0x4522D0, 0x456470, 0x44A440, ...).** Those runs die with a traceback that a
+  summary only shows as a missing `base N` line, so the WIP looks swept. Fixed copies in A6/tools
+  (`[^\n]*\n`); 0x4522D0's argloc/swap hits came from rerunning on these.
+- Found nothing here: cmpflip, parens (redundant parentheses around simple operands), sinkdecl, hoistfor,
+  slotcombo, accgreedy up to blk 105, loopx/tails on the marker-comment WIPs; prioscan on 0x43A0C0 (best 14)
+  and guided_search --prio on 0x456470 (prio pair 4, no spelling).
