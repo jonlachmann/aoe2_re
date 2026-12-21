@@ -4263,9 +4263,12 @@ extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 // goto: 104. The original's fee4-first order needs a different IL shape.
 // 2026-12-21: the x/y sums are in both copies (cols-id arm and the 0x6D loop are cross-jumped);
 // edited in both: split `x +=` statements, `self->fee4`, an h2 local, inline ColX helpers: all 17.
-WIP_FUNC(0x459E20)
+// 2026-12-21 wave 5 (17 -> MATCH): fe4c read as `self->fe4c` in the two SetScrollX arguments (accx
+// MODE=self sweep; either site alone matches too): the named base changes the sum's operand keys.
+MATCH_FUNC(0x459E20)
 void C_TribeTechHelpScreen::M_459E20(int a1)
 {
+    C_TribeTechHelpScreen* self = this;
     int y = -1;
     int x = -1;
     int found = 0;
@@ -4301,7 +4304,7 @@ void C_TribeTechHelpScreen::M_459E20(int a1)
             } else {
                 for (k = 0; k < colCount_7f8; k++) {
                     if (cols_7fc[k].f1c == id && cols_7fc[k].f2a0 == 1) {
-                        SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - fe4c / 2 - fdc0);
+                        SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - self->fe4c / 2 - fdc0);
                         SetScrollY_456AC0(fdbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
                         x = cols_7fc[k].f290 + fee4 + fe4c / 2 + fdc0;
                         y = cols_7fc[k].f294 + fee8 + fe48 + fdc4;
@@ -4313,7 +4316,7 @@ void C_TribeTechHelpScreen::M_459E20(int a1)
     }
     for (k = 0; k < colCount_7f8; k++) {
         if (cols_7fc[k].f1c == 0x6d && cols_7fc[k].f2a0 == 1) {
-            SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - fe4c / 2 - fdc0);
+            SetScrollX_456A70(fdb8 / 2 - cols_7fc[k].f290 - self->fe4c / 2 - fdc0);
             SetScrollY_456AC0(fdbc / 2 - cols_7fc[k].f294 - fe48 / 2 - fdc4);
             x = cols_7fc[k].f290 + fee4 + fe4c / 2 + fdc0;
             y = cols_7fc[k].f294 + fee8 + fe48 + fdc4;

@@ -3393,6 +3393,9 @@ int C_vt620A64::Step_470EA0(int* done)
 // test/or operand order on the 0x620964 flags, and rr picks.
 // 2026-12-21 (wave 4, 28): `e = 0` after the t test, goto-walk (C2 still puts walk first, `jg clear`),
 // full tails per arm (clear first: 43, the clear copy jumps forward into walk's; walk first 47).
+// 2026-12-21 wave 5 (28 -> 20): the FindEffect argument through an inline target_34C accessor (accx
+// sweep; the GetObject site, or both, 34-35).
+static inline int Target4712D0(C_vt620A64* p) { return p->target_34C; }
 WIP_FUNC(0x4712D0)
 int C_vt620A64::AttackStep_4712D0(int* done)
 {
@@ -3406,7 +3409,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
     if (field_350 == 1)
         t = World()->GetObject_5EA420(target_34C);
     if (field_350 == 2)
-        e = (C_vt620A64*)World()->FindEffect_5EB0F0(target_34C);
+        e = (C_vt620A64*)World()->FindEffect_5EB0F0(Target4712D0(this));
     if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
         if (target_count_480 <= 0) {
             Vector3 p = *(Vector3*)pos_354;
