@@ -2453,6 +2453,10 @@ void C_TribeTechHelpScreen::M_455930()
 // (ours had cross-jumped it into the found arm's top store) but blk stays 23: the zero-trip and id-mismatch
 // exits still go to the !ok copy (orig: to the t < 0 copy; jumps.sh: the two 13-byte -1 blocks are under the
 // cross-jump cost, so the original routes them there in the source). goto none/found shapes 28-34, while 102.
+// 2026-12-21: the found block written inside the search loop (`t = ..; b = h + t; if (t < 0) break;
+// bot = b; top = t; goto join;` then the -1 pair after the loop) reproduces the original's entry
+// test (`mov ebp,ecx; cmp ebp,eax`, the rotated for's guard) but VC6 moves the found block after the
+// max computation (24); goto none/found shapes 26. Not committed.
 WIP_FUNC(0x455D00)
 void C_TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -4234,6 +4238,8 @@ extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 // W8 (18 lines): the x sum is canonicalised (fe4c/2 first) whatever the
 // source order, split `x +=` statements included; one shared col block via
 // goto: 104. The original's fee4-first order needs a different IL shape.
+// 2026-12-21: the x/y sums are in both copies (cols-id arm and the 0x6D loop are cross-jumped);
+// edited in both: split `x +=` statements, `self->fee4`, an h2 local, inline ColX helpers: all 17.
 WIP_FUNC(0x459E20)
 void C_TribeTechHelpScreen::M_459E20(int a1)
 {

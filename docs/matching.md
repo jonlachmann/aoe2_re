@@ -2322,3 +2322,40 @@ force over which variable each loop uses or the order of independent increments.
   (spec[260] at the lower address, num[256]) the key refs*1000/size ties at 7 for both (2 refs each), so the
   quicksort order is not decided by the arrays' refs; declaration order (120 permutations) moves nothing.
   num[260]/spec[256] gives blk 8 (vs 10) but the wrong sizes; not committed.
+
+## Lessons from wave 3 (2026-12-21)
+- (agent A, gfx/game/xaudio) **Write the loop on the variable the original tests, not on a count (0x442190,
+  parked 2 -> MATCH).** The original's `cmp esi,eax; je` + `sub esi,eax` before a `dec esi; jne` loop is
+  the guard and the count-to-zero preheader of `for (; total != 1 << maxbits; total--)` (C2's linear test
+  replacement); our `over = total - (1 << maxbits); do {...} while (--over);` put the sub before the
+  hoisted invariant (`lea edi,[edx-1]`). When a down counter in the binary starts with a `sub` of the
+  loop bound, try the up/down loop on the original quantity first.
+- **A base pointer set inside the loop body keeps the base out of the induction variable.** VC5
+  (0x5F8DC0, 39 -> MATCH) and VC6 (0x45A1D0, parked 84 -> 31) both fold a function-scope base (`sb =
+  s->sb` above the loop, or `this` for member arrays) into a pointer IV with a separate down counter;
+  the originals index `[base + iv + disp]` / `[esi + ebx*4 + 0xeec]` with a constant-start offset IV
+  (`cmp esi,0x70`) or no strength reduction at all. `XaL1Sb* sb = s->sb;` as the first statement of the
+  row loop, or `int* ag = feec; C_pnl_txt* (*t0)[2] = txt_1c80;` inside the loop, reproduced it. Then
+  0x5F8DC0 needed `sb++` in the k loop (IV anchored on the second channel: `fld [eax-0x30]`) and `*o++`
+  stores (n in edi), found by a 2^4 cross product (any two of the three loops with `*o++` match).
+- **A `self = this` pointer flips which operand of `field + field` lands in a callee-saved register
+  (0x45A1D0, 31 -> MATCH).** In a long run of `w->slot_07(a + fee4, fee8 + b, ..)` calls VC6 loads one
+  operand of each sum into ebx/edi/ebp; operand order in the source is canonicalised (no single swap and
+  no 2*3*3 cross product moved blk), but reading the two scroll offsets as `self->fee4/self->fee8`
+  (`C_TribeTechHelpScreen* self = this;` before the run) changes their value-number hash (named base k
+  instead of `this`) and gave the original's choice in all six statements. Same mechanism as the SIB
+  rule's named field pointers. It did not help a sum whose order is set by `need` (0x459E20: `fe4c / 2`
+  always goes first).
+- **prioscan on mid-size WIPs (50-70 blk), then a block-local name where the target range is used
+  (0x46FA60, parked 23 -> 11).** prioscan said t 54 -> 61 (above the Path vptr temp) gives 5;
+  `{ int tid = t->id_04; int id = ids_D8[i]; if (!InRange(id, tid)) continue; }` raised that block's N
+  and gave the original's t/ebx, vptr/ebp, i/spill roles (cross product of 4 shapes x 2 x 2, ~20
+  compiles). The rest is one rr pick (pickdiff: the original's InRange block picks t->id before the
+  ids base). prioscan's near-WIP scan (13 WIPs at blk 2-14) found nothing; the 14 mid-size WIPs gave 4
+  "closer" hits (0x46FA60 5, 0x46C770 26, 0x4688C0 41, 0x445270 47).
+- Lever 1 (named call results at many sites) found few candidates in this pool (multi-line calls are
+  skipped by namecalls2.py) and moved nothing where applied by hand (0x44A440: 16 combinations, all 64;
+  0x457460: 32 combinations, best = base).
+- Gate scripts: never chain `gate.sh ... | tail && git commit` (the pipe hides the exit code); a full
+  `match.py` run while other agents compile can print `no symbol ... in the obj` for thousands of
+  functions: re-run before judging.
