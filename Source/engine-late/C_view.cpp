@@ -2054,6 +2054,11 @@ extern int g_772220;
 // of pointer/this, init order, sx/sy locals: 27 is the floor.
 // 2026-12-21 (wave 4, 24 -> 22): `fy *= 0.5f` after the org_x/org_y stores puts the fy fmul after the
 // cdq like the original (scripted statement-order scan). Left: the a/b tail as above.
+// 2026-12-21 (wave 5, 22 -> 21): start_tx/start_ty as plain this-> stores and RMWs, with start_x written
+// through `short* px = &start_x` instead: that store keeps C2 from forwarding start_tx (the `+= b` stays
+// a memory RMW like the original's) and lets the start_tx store sink. Left: hw*a is computed into a's
+// register after `centre_tx - a` (orig into edi before it, a still live); every statement order of the
+// a block is 27..35.
 WIP_FUNC(0x5D4DC0)
 void C_view::Sub_5D4DC0()
 {
@@ -2086,15 +2091,15 @@ void C_view::Sub_5D4DC0()
     short hw = this->half_w;
     short hh = this->half_h;
     this->centre_sx = (this->centre_ty + this->centre_tx) * hw + ox;
-    short* tx = &this->start_tx;
+    short* px = &this->start_x;
     this->centre_sy = (this->centre_ty - this->centre_tx) * hh + oy;
     this->start_ty = this->centre_ty;
     short a = this->cols / 2 + 2;
-    *tx = this->centre_tx - a;
+    this->start_tx = this->centre_tx - a;
     this->start_ty -= a;
-    this->start_x = this->org_x - hw * a * 2;
+    *px = this->org_x - hw * a * 2;
     short b = this->rows / 2 + 1;
-    *tx += b;
+    this->start_tx += b;
     this->start_ty -= b;
     this->start_y = this->org_y - hh * b * 2;
 }
