@@ -433,9 +433,12 @@ char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a
 #define BF_PY ((int*)a4)
 #define BF_COST ((float*)a5)
 #pragma intrinsic(memset)
+// wave 6 2026-12-21 (blk 18 -> 4): the six block-scoped `int ny` of the straight and diagonal steps as one
+// function-scope `ny` (scratchpad B6/tools/hoistdecl.py; any single one alone: 18).
 WIP_FUNC(0x4BF9D0)
 char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
 {
+    int ny;
     float g = 0;
     int wm1 = width - 1;
     int hm1 = height - 1;
@@ -457,7 +460,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     h = dist - 1.0f;
                 else
                     h = dist + 1.0f;
-                int ny = a2 + 1;
+                ny = a2 + 1;
                 unsigned char* p = &BF_POOL[ny][a1];
                 unsigned char s = BF_POOL[ny][a1];
                 if (s == 0) {
@@ -485,7 +488,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     h = dist - 1.0f;
                 else
                     h = dist + 1.0f;
-                int ny = a2 - 1;
+                ny = a2 - 1;
                 unsigned char* p = &BF_POOL[ny][a1];
                 unsigned char s = BF_POOL[ny][a1];
                 if (s == 0) {
@@ -535,7 +538,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                 } else
                     okW = (s != 1);
                 if (a2 > 0) {
-                    int ny = a2 - 1;
+                    ny = a2 - 1;
                     unsigned char* p = &BF_POOL[ny][nx];
                     unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
@@ -561,7 +564,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     }
                 }
                 if (a2 < hm1) {
-                    int ny = a2 + 1;
+                    ny = a2 + 1;
                     unsigned char* p = &BF_POOL[ny][nx];
                     unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
@@ -614,7 +617,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                 } else
                     okE = (s != 1);
                 if (a2 > 0) {
-                    int ny = a2 - 1;
+                    ny = a2 - 1;
                     unsigned char* p = &BF_POOL[ny][nx];
                     unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
@@ -640,7 +643,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
                     }
                 }
                 if (a2 < hm1) {
-                    int ny = a2 + 1;
+                    ny = a2 + 1;
                     unsigned char* p = &BF_POOL[ny][nx];
                     unsigned char s = BF_POOL[ny][nx];
                     if (s == 0) {
