@@ -3259,6 +3259,11 @@ int C_cluster_55FA40::Sum_5625F0(int i)
 // each arm (`cmp edx,[ecx+0x10]`, no CSE temp) and adds len with `add [esi+0x14],edx`; scalar copies
 // CSE'd x1 into ebp. Left: n spilled at its def and the entry offset in ebp (original: n in ebp, offset
 // in [esp+0x20]).
+// 2026-12-21 wave 3: prioscan: forcing n to 50..90 gives MATCH. prio.sh pass 0: n (lr 9e7cf8) is 49 and ties
+// with the offset IV temp (49, tie 104 > n's 11) that takes ebp, so n is split (pre-loop piece 64 in pass 1,
+// loop piece spilled). The two differ only in blk4 (IV init, N=2: IV +4, n -2) and blk7 (loop body, N=11:
+// IV +44, n -22): one range fewer in blk7, or one more n reference before the loop, would flip it. Tried
+// loop/guard spellings, alloc size forms, i at function scope: no change.
 WIP_FUNC(0x562620)
 void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
 {
