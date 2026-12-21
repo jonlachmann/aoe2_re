@@ -1532,6 +1532,10 @@ float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
 // rounding error is carried down the stack.
 // WIP: 89 instructions differ (was 103; permute: moved bc and x declarations earlier; rejected candidate that moved acc += h - hi after the rounding check and e computation, changing rounding timing). Left: register allocation/scheduling differences.
 // WIP: 87 instructions differ (was 89; permute: swapped acc += h - hi before bc read, independent local update/field read; kept prior bc/x decl moves). Left: register/scheduling differences.
+// 2026-12-21 (wave 5, 87 -> 74): the two Lerp calls read rb's +0x20 record +8 through an inline
+// accessor, and the first also ra's (accessor sweep + 12-combination cross product). Left: frame
+// slot numbering (start/w/acc and friends one slot off) and the rb/y register story above.
+static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
 // W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
 void C_vt62C064::DrawTimeline_5AFE40()
@@ -1587,7 +1591,7 @@ void C_vt62C064::DrawTimeline_5AFE40()
                         b->render_area_20->VLine_461400(ra->rec_20->field_0, ra->rec_20->field_0,
                                                   ra->rec_20->field_8, fill);
                 } else if (mode_1c4 == 1) {
-                    float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
+                    float h = Lerp_5AFDB0(RecF8_5AFE40(ra), RecF8_5AFE40(rb), w, k);
                     int hi = (int)h;
                     acc += h - hi;
                     int bc = rb->rec_20->field_c;
@@ -1608,7 +1612,7 @@ void C_vt62C064::DrawTimeline_5AFE40()
                     b->render_area_20->VLine_461400(x, e + y, hi - e, edge);
                     y += hi;
                 } else {
-                    float h = Lerp_5AFDB0(ra->rec_20->field_8, rb->rec_20->field_8, w, k);
+                    float h = Lerp_5AFDB0(ra->rec_20->field_8, RecF8_5AFE40(rb), w, k);
                     int hi = (int)h;
                     acc += h - hi;
                     if (acc >= 1.0) {
