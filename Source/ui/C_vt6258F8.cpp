@@ -3679,69 +3679,17 @@ void C_vt6258F8::StoreSettings_4FED00()
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
 
-// 0x4FF020 — read the game-settings block from the comm object (+0x15F0)
-// and apply each present value to its control.
-// WIP: one byte off: the flag load in the 1..13 civ loop is [ebx+edi+0x27f6]
-// in the original (base = hoisted &s-0x27f6, index = i), ours encodes
-// [edi+ebx+0x27f6]. Tried s.flags[i], *(i+f), i[f], ptr local, (f-0x27f6)[id],
-// flags at +1 indexed i-1 / id-0x27f7, inline Flag/IsSet/Offer helpers, an id
-// local or id loop (those drop the hoist: frame 0x15C), continue-guard.
-// w2: i + 0x27f6 arg, i < 14, 1 == flag, 15 >= i, ++i, (flags-0x27f6)[id]:
-// no change (i < 14 / i < 16 slightly worse).
-// w8 opdump5: add(temp i+0x27f6 id 0x3f2 key 0x1fc80, hoisted base id 0x5b7
-// key 0x16dc0): the larger key goes first. Temp ids +14..+584 would flip it;
-// an early `int i = 0` first reference: no change.
-// Bucket SIB (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x4FF020)
+// 0x4FF020 - read the game-settings block from the comm object (+0x15F0)
+// and apply each present value to its control. The defaults come from the
+// same inline as 0x4FE070 (Init4FE070): its inlined symbols shift the C2 temp
+// ids so the civ-flag load gets the original's SIB order [base+i]
+// (docs/matching.md "SIB base/index order"); the population switch has an
+// explicit case 75 (the original's jump table has its own entry for it).
+MATCH_FUNC(0x4FF020)
 void C_vt6258F8::ReadSettings_4FF020()
 {
     T4FF020Settings s;
-    memset(s.civs_00, 1, sizeof(s.civs_00));
-    s.civs_set_0f = 0;
-    s.game_type_10 = 0;
-    s.game_type_set_11 = 0;
-    strcpy(s.name_12, g_662be0);
-    s.map_types_set_126 = 0;
-    memset(s.map_types_116, 1, sizeof(s.map_types_116));
-    s.map_size_127 = 2;
-    s.map_size_set_128 = 0;
-    s.field_157 = 3;
-    s.field_155 = 1;
-    s.field_156 = 0;
-    s.difficulty_129 = 2;
-    s.difficulty_set_12a = 0;
-    s.resources_12b = 0;
-    s.resources_set_12c = 0;
-    s.population_130 = 100;
-    s.population_set_134 = 0;
-    s.game_speed_135 = 1;
-    s.game_speed_set_136 = 0;
-    s.start_age_137 = 0;
-    s.start_age_set_138 = 0;
-    s.victory_139 = 0;
-    s.victory_set_13a = 0;
-    s.victory_value_13c = 0;
-    s.victory_value_set_140 = 0;
-    s.team_together_141 = 0;
-    s.team_together_set_142 = 0;
-    s.lock_teams_143 = 0;
-    s.lock_teams_set_144 = 0;
-    s.record_set_147 = 0;
-    s.record_148 = 0;
-    s.lock_speed_145 = 0;
-    s.lock_speed_set_146 = 0;
-    s.reveal_map_149 = 0;
-    s.reveal_map_set_14a = 0;
-    s.all_techs_14b = 0;
-    s.all_techs_set_14c = 0;
-    s.cheats_14d = 0;
-    s.cheats_set_14e = 0;
-    s.my_civ_14f = 0xe;
-    s.my_civ_set_150 = 0;
-    s.my_color_151 = 1;
-    s.my_color_set_152 = 0;
-    s.my_team_153 = 1;
-    s.my_team_set_154 = 0;
+    Init4FE070(&s);
 
     if (!g_664520->lobby_15f0 || !g_664520->lobby_15f0->GetSettings_434530(&s))
         return;
@@ -3874,6 +3822,7 @@ void C_vt6258F8::ReadSettings_4FF020()
         switch (s.population_130) {
         case 25: population_b1c->M_4B28B0(25); break;
         case 50: population_b1c->M_4B28B0(50); break;
+        case 75: population_b1c->M_4B28B0(75); break;
         case 100: population_b1c->M_4B28B0(100); break;
         case 125: population_b1c->M_4B28B0(125); break;
         case 150: population_b1c->M_4B28B0(150); break;
