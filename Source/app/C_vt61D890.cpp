@@ -2529,7 +2529,7 @@ int C_vt61D890::F_4174F0_4174F0()
 MATCH_FUNC(0x4175E0)
 int C_vt61D890::F_4175E0_4175E0(int id)
 {
-    if (((C_vt61CE24*)g_6645c4->world_41C->GetObject_5EA420(id)) == 0 && id != -1)
+    if (g_6645c4->world_41C->GetObject_5EA420(id) == 0 && id != -1)
         return 0;
     if (unit_04->group_id_78 != -1) {
         S413Grp* grp = ((S413Grp*)unit_04->owner_0c->world_8c->FindEffect_5EB0F0(unit_04->group_id_78));

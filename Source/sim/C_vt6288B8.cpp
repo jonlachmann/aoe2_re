@@ -418,7 +418,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             SetState_4015F0(1);
             return;
         }
-        if (target_10 && !(((C_vt61CE24*)target_10)->attribute_amount_held_44 > 0.0f))
+        if (target_10 && !(target_10->attribute_amount_held_44 > 0.0f))
             SetTarget_402960(0);
         SetState_4015F0(3);
         return;

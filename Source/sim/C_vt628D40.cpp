@@ -68,7 +68,7 @@ void C_vt628D40::Activate_547930(char a)
     short t = ((C_vt627094*)actor_08)->attribute_type_held_4c;
     if (t != 9 && t != 3) {
         ((C_vt627094*)actor_08)->attribute_type_held_4c = 9;
-        ((C_vt627094*)actor_08)->attribute_amount_held_44 = 0.0f;
+        actor_08->attribute_amount_held_44 = 0.0f;
     }
     if (a) {
         if (((int)this->target2_14))
@@ -149,7 +149,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
         return;
     }
     case 4: {
-        if (f40 >= 0 && (((C_vt627094*)actor_08)->attribute_type_held_4c != 9 || ((C_vt627094*)actor_08)->attribute_amount_held_44 < 1.0f)) {
+        if (f40 >= 0 && (((C_vt627094*)actor_08)->attribute_type_held_4c != 9 || actor_08->attribute_amount_held_44 < 1.0f)) {
             SetState_4015F0(8);
             return;
         }
@@ -217,8 +217,8 @@ void C_vt628D40::SetState_547980(unsigned char s)
     }
     case 101:
         if (((C_vt627094*)actor_08)->attribute_type_held_4c == 3) {
-            ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Drop_78(3, ((C_vt627094*)actor_08)->attribute_amount_held_44, 1);
-            ((C_vt627094*)actor_08)->attribute_amount_held_44 = 0;
+            ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Drop_78(3, actor_08->attribute_amount_held_44, 1);
+            actor_08->attribute_amount_held_44 = 0;
         }
         ((C_vt627094*)actor_08)->attribute_type_held_4c = 9;
         return;
@@ -230,7 +230,7 @@ MATCH_FUNC(0x547EF0)
 int C_vt628D40::Value_547EF0()
 {
     S589AF0* t = task_30;
-    if (t->resIn_14 != -1 && ((C_vt627094*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)((C_vt627094*)actor_08)->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
+    if (t->resIn_14 != -1 && ((C_vt627094*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
     return ((int)t->moveGfx_34);
 }
@@ -239,7 +239,7 @@ MATCH_FUNC(0x547F20)
 int C_vt628D40::Value_547F20()
 {
     S589AF0* t = task_30;
-    if (t->resIn_14 != -1 && t->resIn_14 == ((C_vt627094*)actor_08)->attribute_type_held_4c && (int)((C_vt627094*)actor_08)->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
+    if (t->resIn_14 != -1 && t->resIn_14 == ((C_vt627094*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
     return ((int)(C_cluster_525610*)actor_08->master_08->standing_graphic_18);
 }

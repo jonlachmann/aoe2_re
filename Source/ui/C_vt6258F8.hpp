@@ -175,7 +175,7 @@ public:
     virtual void Destroy_4(int flags);
 };
 
-class C_cluster_51F8B0;
+class T51E7F0Entry;   // ui/T51E7F0Entry.hpp (the 0x51F8B0 cluster)
 class C_vt6258F8 : public C_vt622060 {
 public:
     // panel_ez slots 78..86 (not named yet; 75..77 are declared in
@@ -283,7 +283,7 @@ public:
     C_pnl_txt* record_lbl_b80;
     C_pnl_btn* record_b84;
     char pad_B88[0x8];
-    C_cluster_51F8B0 *shapes_b90;  // +0xB90 aka field_b90
+    T51E7F0Entry *shapes_b90;  // +0xB90 aka field_b90
     int map_type_index_b94;                // +0xB94 selected map-type index
     char pad_b98[0xb9c - 0xb98];
     int sound_b9c;                // +0xB9C sound id (0x4F9AE0 launch)

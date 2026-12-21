@@ -2894,7 +2894,7 @@ void C_vt629C5C::Prune_579070()
             continue;
         if (ContainsRef(list_cc8, list_f8.At(i)))
             continue;
-        if (o->Get_407C70() == 0.0 && ((C_vt627094*)o)->attribute_amount_held_44 > 0.0f && !o->M_48E300() && o->ActionState_408B90() <= 2) {
+        if (o->Get_407C70() == 0.0 && o->attribute_amount_held_44 > 0.0f && !o->M_48E300() && o->ActionState_408B90() <= 2) {
             C_vt627094* s = player_f4->sites_1658.Site_566C80(o);
             if (s) {
                 C_vt629C5C_World* w = player_f4->info_f0;

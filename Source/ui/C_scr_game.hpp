@@ -347,7 +347,7 @@ public:
 // Game screen (vtable 0x624914, ptr at app+0x149C). The vptr lives in pad_00.
 class SGOvPanel_4DA4B0;
 class SGUnit_4E7A80;
-class C_cluster_51F8B0;
+class T51E7F0Entry;   // ui/T51E7F0Entry.hpp (the 0x51F8B0 cluster)
 class C_scr_game : public C_vt622060 {   // panel_ez: the +0x00..+0x483 fields and 87 slots
 public:
     void SetCurrChild_4A1DD0(SGPnl* p);
@@ -546,7 +546,7 @@ public:
     C_tpnl_btn* pnl_1100;
     C_tpnl_btn* pnl_1104;
     char pad_1108_2[0x4];
-    C_cluster_51F8B0 *shape_110c;  // +0x110C aka f_110c
+    T51E7F0Entry *shape_110c;  // +0x110C aka f_110c
     int f_1110;  // +0x1110
     char pad_1114[0x4];
     SGPnl* pnl_1118;          // +0x1118

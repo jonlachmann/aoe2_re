@@ -4,7 +4,7 @@
 #pragma once
 
 class TDrawArea;
-class C_cluster_51F8B0;
+class T51E7F0Entry;   // ui/T51E7F0Entry.hpp (the 0x51F8B0 cluster)
 
 class C_cluster_48ACF0 {
 public:
@@ -15,7 +15,7 @@ public:
     int count_10;  // +0x10
     int count_14;  // +0x14
     char surf_18[76];  // +0x18 (TDrawArea *[19])
-    C_cluster_51F8B0 *entry_64;  // +0x64
+    T51E7F0Entry *entry_64;  // +0x64
     int skipPrerender_68;  // +0x68
     int width_6c;  // +0x6C
     int height_70;  // +0x70

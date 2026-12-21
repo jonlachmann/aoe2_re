@@ -123,7 +123,7 @@ int C_vt62A298::Update_586EF0(int a1)
     if (unit_04->owner_0c->Get_48F970()) {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            C_vt61CE24* obj = ((C_vt61CE24*)unit_04->owner_0c->world_8c->GetObject_5EA420(id));
+            C_vt61CE24* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
             if (obj) {
                 float r = unit_04->Get_48E2D0() * 7.0f;
                 float dx = obj->world_x_38 - unit_04->world_x_38;

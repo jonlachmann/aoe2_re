@@ -410,7 +410,7 @@ void C_vt6286E8::SetState_5415A0(unsigned char s)
             SetState_4015F0(2);
             return;
         }
-        if (target_10 && ((C_vt627094*)((C_vt61CE24*)target_10))->attribute_amount_held_44 <= 0.0f && !u->M_407BC0((target_10)->master_08->id_10))
+        if (target_10 && (((C_vt61CE24*)target_10))->attribute_amount_held_44 <= 0.0f && !u->M_407BC0((target_10)->master_08->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
         break;
