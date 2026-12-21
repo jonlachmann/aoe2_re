@@ -84,8 +84,9 @@ void Sc439CB0::SetInt_43A0B0(int v)
 }
 
 // 0x43A0C0 — find record (id, turn) in 1..0x36, then count the other
-// players' records for the same turn whose seven values agree / differ
-// (players in state 2 count as differing); true when the agreeing ones win.
+// players' records for the same turn whose seven values agree / differ, and
+// the players in state 2 (dropped). 0 when agree + differ < dropped - 1, else
+// whether the differing records outnumber the agreeing ones.
 // WIP: the original keeps a third counter at [esp+0xC] that is zeroed and
 // read but never incremented (agree [+0x10], differ [+0x14]); as a scalar
 // VC6 folds it to 0, as int[3] or a struct the array lands above the spills
@@ -97,13 +98,18 @@ void Sc439CB0::SetInt_43A0B0(int v)
 // scalar, at the top or at the final test) still folds it to 0 (40-42).
 // 2026-12-21 wave 5 (40 -> 34): the search loop's exit test at the top of an endless for (the
 // rotated guard and the not-found return as in the original). Left: the never-incremented counter.
+// 2026-12-21 wave 6 (34 -> 19): LOGIC FIX. There is no never-incremented counter: the original
+// counts agree ([esp+0xC], all seven equal), differ ([+0x10]) and dropped players ([+0x14], state 2)
+// separately; ours had added the dropped players to differ and kept a dead third counter. Three
+// scalars zeroed differ/agree/dropped (the original's store order). Left: the inner loop keeps its
+// down-count in a register and spills the +0x20 value (orig: count in memory, +0x20 in eax).
 WIP_FUNC(0x43A0C0)
 int Sc439CB0::Compare_43A0C0(int id, int turn)
 {
-    int n[3];   // same (never counted), agree, differ
-    n[1] = 0;
-    n[0] = 0;
-    n[2] = 0;
+    int agree, differ, dropped;
+    differ = 0;
+    agree = 0;
+    dropped = 0;
     for (unsigned i = 1; ; i++)
     {
         if (i > 0x36)
@@ -125,19 +131,19 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
                         && v10 == recs_38[j].field_10 && v14 == recs_38[j].field_14
                         && v18 == recs_38[j].field_18 && v1c == recs_38[j].field_1c
                         && v20 == recs_38[j].field_20)
-                        n[1]++;
+                        agree++;
                     else
-                        n[2]++;
+                        differ++;
                 }
             }
             for (int p = 1; p <= 9; p++)
             {
                 if (comm_0->PlayerState_42D580(p) == 2)
-                    n[2]++;
+                    dropped++;
             }
-            if (n[0] + n[1] < n[2] - 1)
+            if (agree + differ < dropped - 1)
                 return 0;
-            return n[1] > n[0];
+            return differ > agree;
         }
     }
 }
