@@ -1127,7 +1127,11 @@ public:
 // gets the allocation right (blk 9) but branches instead of the neg/sbb/and/add select; every
 // select form (ternary, if/else, !mp, inline helper) keeps mp at -15. Tried named Setup/M args,
 // memset, an `ok` local: no. Needs mp -2 (or #0 +2) with the ternary kept.
-WIP_FUNC(0x44BD30)
+// 2026-12-21 wave 3: MATCH. M_4A0890 before y (binary order) plus the current player named
+// (`T41F840Player* p = CurrentPlayer(); if (!p->field_a2)`) in any two of the mp/save/quit
+// tests: each named player adds a range to a block where mp is only live through and #0 is
+// referenced (c0, no saving), so mp drops by 1 per site (-15 -> -17) while #0 stays at -16.
+MATCH_FUNC(0x44BD30)
 C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
     : B44BD30_4B0F30("Menu Dialog")
 {
@@ -1136,20 +1140,30 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
     int scen = 0;
     int save = 0;
     int quit = 1;
-    if (g_6645c4->Get9AA_4217C0() && !g_6645c4->CurrentPlayer_41F840()->field_a2)
-        mp = 1;
+    if (g_6645c4->Get9AA_4217C0()) {
+        T41F840Player* p1 = g_6645c4->CurrentPlayer_41F840();
+        if (!p1->field_a2)
+            mp = 1;
+    }
     if (g_6645c4->Get9AA_4217C0()
         && (g_6645c4->world_41C->game_state_29 || g_6645c4->CurrentPlayer_41F840()->field_a2
             || g_664520->cmdLog_1610->playing_4 > 0))
         scen = 1;
-    if (g_6645c4->Get9AA_4217C0() && !g_6645c4->CurrentPlayer_41F840()->field_a2)
-        save = 1;
-    if (g_6645c4->Get9AA_4217C0() && g_6645c4->CurrentPlayer_41F840()->field_a2)
-        quit = 0;
+    if (g_6645c4->Get9AA_4217C0()) {
+        T41F840Player* p3 = g_6645c4->CurrentPlayer_41F840();
+        if (!p3->field_a2)
+            save = 1;
+    }
+    if (g_6645c4->Get9AA_4217C0()) {
+        T41F840Player* p4 = g_6645c4->CurrentPlayer_41F840();
+        if (p4->field_a2)
+            quit = 0;
+    }
     for (int i = 0; i < 11; i++)
         f_800[i] = 0;
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x13c, 0x146, "dlg_men.sin", 0xc35f, 1))
         return;
+    M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x8c, parent->GetHeight_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
     int n = 0;
     int y = 0x18;
     if (g_6645c4->Get9AA_4217C0()) {
@@ -1161,7 +1175,6 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
         y -= 0x11;
     if (save)
         y -= 0x11;
-    M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x8c, parent->GetHeight_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
     if (!Add_4A3D40(this, &f_800[n++], 0x2439, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 4))
         return;
     y += 0x2d;
