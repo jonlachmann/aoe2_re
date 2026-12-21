@@ -847,11 +847,14 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // -1 block and in the same-civ arm (eax) before the shared LoadEx and the changed arm cross-jumps into
 // the -1 block's `ba0 = M()`; with a per-arm `snd = sm` (flat, 29) the hoist is lost; three LoadEx
 // copies (31), gotos into the -1 block (22..31) tried.
+static inline C_cluster_520CE0* Snd_4F6610() { return g_6645c4->soundManager_90; }
+// wave 3 2026-12-21 (blk 17 -> 7): the sound manager read through an inline accessor Snd_4F6610() at
+// all seven sites (single sites 11..27). Left: the -1/changed arm layout (nested goto 32, full arms 12).
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {
     char buf[0x400];
-    if (!g_6645c4->soundManager_90)
+    if (!Snd_4F6610())
         return 0;
     g_6645c4->Hook_421E60();
     int p = g_664520->GetMe_42D470() - 1;
@@ -879,17 +882,17 @@ int C_vt6256F8::PlayCivMusic_4F6610()
     if (field_ba0 == -1) {
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
     } else if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
-        if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-            g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-            g_6645c4->soundManager_90->Release_521470(sound_b9c);
+        if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c)) {
+            Snd_4F6610()->Stop_521720(sound_b9c);
+            Snd_4F6610()->Release_521470(sound_b9c);
         }
         field_ba0 = civ_drop_9c0[p]->M_4B2A90();
     } else {
-        if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c))
+        if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c))
             return 0;
     }
-    sound_b9c = g_6645c4->soundManager_90->LoadEx_521090((int)buf, 1, 0, 6);
-    g_6645c4->soundManager_90->Play_5215F0(sound_b9c);
+    sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+    Snd_4F6610()->Play_5215F0(sound_b9c);
     return 0;
 }
 
