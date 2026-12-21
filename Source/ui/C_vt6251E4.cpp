@@ -3041,6 +3041,8 @@ struct Alias_4F1440 {
 // big-WIP 2026-12-17 (no change, 116): the original does copy the Guid to the stack
 // (`T6251Guid cur = NET480->field_12dc; if (cur == g_62e3b8)` with the if/else call:
 // right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
+// wave 3 2026-12-21 (blk 97 -> 90): the registry/join-list strings copied into names[]/addrs[] are named
+// call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20).
 enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15, kSymPad4F1440_16, kSymPad4F1440_17, kSymPad4F1440_18, kSymPad4F1440_19 };
 WIP_FUNC(0x4F1440)
 int C_vt6251E4::JoinSession_4F1440()
@@ -3145,11 +3147,11 @@ join:
                 flags[i] = 0;
                 ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameName%d", i);
                 if (REG6251->M_4BE010(1, name)) {
-                    strcpy(names[i], REG6251->M_4BE010(1, name));
+                    { char* rn = REG6251->M_4BE010(1, name); strcpy(names[i], rn); }
                     ((Sprintf4F1440)sub_5FCE14_sprintf)(name, "RecentGameAddr%d", i);
                     if (REG6251->M_4BE010(1, name)) {
                         flags[i] = 1;
-                        strcpy(addrs[i], REG6251->M_4BE010(1, name));
+                        { char* ra = REG6251->M_4BE010(1, name); strcpy(addrs[i], ra); }
                     }
                 }
             }
@@ -3166,7 +3168,7 @@ join:
                 strcpy(names[9], ((Alias_4F1440*)join_list_9f4)->Name_437C60(sel));
                 strcpy(addrs[9], text_c2c);
             } else {
-                strcpy(names[9], join_list_9f4->M_437C60(sel));
+                { char* jn = join_list_9f4->M_437C60(sel); strcpy(names[9], jn); }
                 strcpy(addrs[9], text_c2c);
             }
             flags[9] = 1;
