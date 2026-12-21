@@ -560,11 +560,13 @@ public:
 
 // 0x426740 — per-turn multiplayer sync tick (catalog size 704 is wrong: the body
 // runs to 0x426F08, 1992 bytes; 0x426A00/0x426A22 are interior labels).
-// Remaining diff: temp-register rotation from the first statement on
-// (orig reuses eax for the 0x149C load and does not sink the 0x4700 store),
-// a [ecx+eax] vs [eax+ecx] operand order, and the new() temp slot.
-// Bucket RA-SCR (docs/wip_analysis.md). Scripts/permute.py: no exact form.
-WIP_FUNC(0x426740)
+// 2026-12-21 (blk 94 -> MATCH): the +0x149C panel read through an inline accessor
+// (both sites), `dt = now2 - t` named (t then loses ecx to the last piece like the
+// original), `int me = GetMe()` (SIB order), the CanSave fail as an else-arm return
+// (shares the original's `return 0` block) and its out value in its own local `n`
+// (the new() temp then packs into flag's slot).
+static inline C_scr_game* Scr426740() { return g_6645c4->field_149c; }
+MATCH_FUNC(0x426740)
 int S426740::StartTurn_426740(unsigned int arg)
 {
 #ifndef MATCHED_NATIVE
@@ -572,7 +574,7 @@ int S426740::StartTurn_426740(unsigned int arg)
     int flag = 0;
     if (field_206c)
         field_206c->Tick_45C100();
-    field_4700 = (T426740Panel*)g_6645c4->field_149c;
+    field_4700 = (T426740Panel*)Scr426740();
     if (field_10e4 == 0)
         return field_1e38 == 4 ? 0 : -1;
     if (field_10e0 > field_12d8)
@@ -654,15 +656,17 @@ int S426740::StartTurn_426740(unsigned int arg)
         unsigned long t = field_12d0;
         if (last > t)
             t = last;
-        if (now2 - t > 40000) {
+        unsigned long dt = now2 - t;
+        if (dt > 40000) {
             PingIdlePlayers_427410(1);
             field_12d0 = timeGetTime();
         }
         field_15f8->M_438820();
         if (field_2070 && !field_206c && field_10c8 > 7
             && (now2 - field_2070 > 60000 || flag) && !g_75ff38) {
-            if (!g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C && !g_6645c4->world_41C->game_state_29) {
-                T426740Panel* w = (T426740Panel*)g_6645c4->field_149c;
+            int me = GetMe_42D470();
+            if (!g_6645c4->array_1095[me] && g_6645c4->world_41C && !g_6645c4->world_41C->game_state_29) {
+                T426740Panel* w = (T426740Panel*)Scr426740();
                 if (w && !field_4764) {
                     field_4764 = 1;
                     g_6645c4->UnregisterPanels_5B1560(0);
@@ -681,11 +685,13 @@ int S426740::StartTurn_426740(unsigned int arg)
             KillAnyMissingPlayers_4262E0();
         } else {
             char buf[260];
-            if (!field_206c->CanSave_45C6E0(buf, &flag))
+            int n;
+            if (field_206c->CanSave_45C6E0(buf, &n)) {
+                if (n == 0)
+                    n = field_20f8 + field_10c8;
+                M_431F50(buf, n);
+            } else
                 return 0;
-            if (flag == 0)
-                flag = field_20f8 + field_10c8;
-            M_431F50(buf, flag);
         }
     }
     if (field_1e38 != 5)
