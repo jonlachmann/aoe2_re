@@ -1120,6 +1120,10 @@ class T481BA0 {
 public:
     void Paint_481BA0(int a1, int a2, int x0, int y0, int x1, int y1, int a7, int a8, int a9);
 };
+// 2026-12-21 (wave 5, 24 -> 10): the two south-diagonal offsets as `short o_sw = wd - 1; short o_se =
+// wd + 1;` next to o_nw/o_n/o_ne (C2 still computes them at their uses, but the prologue now takes
+// the width in ecx and the se offset is `lea eax,[edx+1]`). Left: x1 in ebx through the x loop (the original
+// reloads it into eax at the latch and copies it to ebx after the loop), so the loop top differs.
 WIP_FUNC(0x59B0E0)
 void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
@@ -1130,6 +1134,8 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
     short o_nw = -1 - wd;
     short o_n = -wd;
     short o_ne = 1 - wd;
+    short o_sw = wd - 1;
+    short o_se = wd + 1;
     char changed;
     if (x0 < 0)
         x0 = 0;
@@ -1172,9 +1178,9 @@ void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrai
                             ne = 1;
                     }
                     if (y < map->height - 1) {
-                        if (x > 0 && w->IsWater_59ABF0(t[(short)(wd - 1)].terrain))
+                        if (x > 0 && w->IsWater_59ABF0(t[o_sw].terrain))
                             sw = 1;
-                        if (x < map->width - 1 && w->IsWater_59ABF0(t[(short)(wd + 1)].terrain))
+                        if (x < map->width - 1 && w->IsWater_59ABF0(t[o_se].terrain))
                             se = 1;
                     }
                     char bad = 0;
