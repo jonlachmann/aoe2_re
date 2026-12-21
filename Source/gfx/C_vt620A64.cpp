@@ -522,9 +522,12 @@ static inline float Z46B270(const Vector3& v) { return v.z; }
 // WIP: 284 instructions differ (was 330; permute: comm swap dir*3.0f, temps tmp1/tmp2 e.x and tmp3 second line, swapped SaveValues/flags bit clear, parens around field_39C, split reassigned i into i_s1; cleaned dead i_s1 init/restore and Step/pending parens; kept temps and field_39C paren for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0x54/0x50 = codegen: frame size; calls 1x5/1x4 = codegen: the permuter's float temps tmp1/tmp2 push e.x via push ecx + fstp [esp] instead of a dword push (same 6 DrawLine args, value-preserving); the fabs/angle test is the same compare with swapped operands
 // guided search 2026-12-17: blk 274 -> 208 via arm 1 of the if at L565: copy 1 tail stmt(s) (L654) + goto
+// 2026-12-21 wave 6 (208 -> 196): `int z` (the Layout out-parameter) declared at function scope
+// (block-scope hoist sweep); the permuter's i_s1/tmp1/tmp2 are still gains (203..229 without).
 WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
 int C_vt620A64::Update_46B270()
 {
+    int z;
     if (!ids_D8 || count_D0 < 1)
         return 0;
     if (count_D0 < 2 && pending_F4 == 1)
@@ -572,7 +575,7 @@ int C_vt620A64::Update_46B270()
         PopOrders_488730();
         Tick_488850(1, (int)this);
         if (form_F0) {
-            int z = 0;
+            z = 0;
             form_F0->Layout_4678E0((TFormGroup*)this, &z, 0);
         }
         flags_FC &= ~g_620958[8];
@@ -4189,9 +4192,13 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // at all three FindEffect sites (scripted accessor sweep; single sites 301..331).
 static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_id_78; }
 // 2026-12-21 wave 5 (295 -> 287): `nx->field_1c = 2;` before `ORD->next_04 = 0;` (statement swap sweep).
+// 2026-12-21 wave 6 (287 -> 254): `Vector3 h;` declared at function scope (block-scope hoist sweep, 278)
+// and the permuter's `tmp1` copy for d6 dropped (254; the hoisted tmp1 also gave 254): h and d no
+// longer share a frame slot. Dropping fp1 is still worse (408).
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {
+    Vector3 h;
     TUGOrder* o = ORD;
     if (!o)
         goto ret0;
@@ -4570,8 +4577,7 @@ int C_vt620A64::M_488930(int a, int b)
             TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
             if (lp) {
                 Vector3 d6;
-                Vector3 tmp1 = POS - lp->At_4A6EE0(lp->count_0c - 1);
-                d6 = tmp1;
+                d6 = POS - lp->At_4A6EE0(lp->count_0c - 1);
                 if (Mag488930(d6) - ORD->range_20 < 1e-7f) {
                     ORD->Reset_4A6990();
                     slot_31();
@@ -4582,7 +4588,6 @@ int C_vt620A64::M_488930(int a, int b)
         break;
     }
     {
-        Vector3 h;
         h = dir_10;
         h.y = 0.0f;
         float m = (float)sqrt(h.x * h.x + h.z * h.z);
