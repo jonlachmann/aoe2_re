@@ -1025,7 +1025,8 @@ static inline float NY496480(Node_496480* p) { return p->y; }
 static inline int NV496480(Node_496480* p) { return p->vertex_20; }
 // 2026-12-21 wave 6 (373 -> 361): accgreedy: n->x at the bounds test, node->x at the goal
 // distance, vertex_20 at the goalObs Find and na->g_18 at the open-list compare through
-// accessors (364); slotcombo: the map Set_49C2F0 call through a slot pointer (361).
+// accessors (364); slotcombo: the map Set_49C2F0 call through a slot pointer (361); the Trace
+// out local `unused` at function scope (widen.py: 359).
 static inline float NX496480(Node_496480* p) { return p->x; }
 static inline float NG496480(Node_496480* p) { return p->g_18; }
 WIP_FUNC(0x496480)
@@ -1033,6 +1034,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
 {
     Map_496480** pp_map = &map;
+    int unused;
     if (!keepBounds) {
         b0 = -1;
         b4 = -1;
@@ -1164,7 +1166,6 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         char ok = 1;
         if (startObs >= 0) {
             if (startObs == goalObs) {
-                int unused;
                 path->count = 0;
                 int res = Trace_497620(obs[startObs], &start, &goal, target, radius, range, p7, 0x40, 0, p10,
                                        path, 0, 1, &unused, p11, p12, &ok);
