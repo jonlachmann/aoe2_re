@@ -220,6 +220,9 @@ extern int g_740680;
 // pushes ebp,ebp and jumps into the shared sound-3 tail (0x5C64A6). Writing it as the
 // else-arm loses the ebp zero register (536). Removing the tmp1 temp costs 9.
 // logic-check 2026-12-16: imms 0/2, calls 116/118 = codegen: 0x28 is frame size (orig 0x20), 0xD is table data past the end; the `0x4222C0(3,..) + app slot +0x10; return 1` error tail is shared in the original (push ebp x2; jmp), inlined once more in ours
+// 2026-12-21 (wave 3): the hit level is read once into an int (`int lv = g_771f08[i].level`):
+// the original's `movsx eax,word ptr [..]; cmp eax,1; je; cmp eax,2` (ours compared the short
+// twice, `cmp ax,1`), 225 -> 218.
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -520,7 +523,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                             if (o && o->type_8->type_04 == 0x50 && o->f1c4)
                                 id = o->f1c4->id_4;
                             if (id == selId) {
-                                if (g_771f08[i].level == 1 || g_771f08[i].level == 2)
+                                int lv = g_771f08[i].level;
+                                if (lv == 1 || lv == 2)
                                     obj = world_10c->f1a4;
                                 break;
                             }
