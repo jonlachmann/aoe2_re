@@ -1231,7 +1231,10 @@ public:
 // tiles->x args.
 // blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 22 (baseline), no drop.
 // Tried moving Tile55D580* t = &map->rows_8e8c[y][x] before terrain and reading t->terrain_5 -> 124; guided_search 22 -> 22.
-WIP_FUNC(0x55D580)
+// 2026-12-21 MATCH: `i++, tiles++` in the for increment (i loads before tiles at the loop end) and an
+// `int cy` local for the cell row: one more range in the cells block (prio.sh N 7 -> 8) moves the x*0x1C
+// temp's live-through term -14 -> -16 and x's use +28 -> +32; both 264, x wins the tie and takes esi.
+MATCH_FUNC(0x55D580)
 int V55D580::Update_55D580(int a1)
 {
 #ifndef MATCHED_NATIVE
@@ -1243,14 +1246,15 @@ int V55D580::Update_55D580(int a1)
     VisGrid* zones = ((Player55D580*)player_100)->own_f0->zones_88;
     Map55D580* map = ((Map55D580*)((Player55D580*)player_100)->own_f0->world_8c->map_34);
     if (k > 0) {
-        for (int i = n - k; i < n; i++) {
+        for (int i = n - k; i < n; i++, tiles++) {
             int x = tiles->x;
             int y = tiles->y;
             char zone = zones->Get_5DDB50(x, y);
             int terrain = map->rows_8e8c[y][x].terrain_5;
             if (width_2ac != -1) {
                 int cx = x * 4 / width_2ac;
-                cells_1084[cx][y * 4 / height_2b0].f0++;
+                int cy = y * 4 / height_2b0;
+                cells_1084[cx][cy].f0++;
             }
             grid_300.Set_4736C0(x, y, 0);
             Tile55D580* t = &map->rows_8e8c[y][x];
@@ -1269,7 +1273,6 @@ int V55D580::Update_55D580(int a1)
                 f1330 = 1;
                 f11dc++;
             }
-            tiles++;
         }
     }
     f1320 = 1;
