@@ -75,6 +75,9 @@ public:
 };
 // 2026-12-17 prio hits: the L135 temp (42, ebx) must rise over the L125 temp (48, ebp) that holds the
 // zero constant's role; guided_search --prio (72 compiles, competitor sites too): no move.
+// wave 3 2026-12-21 (blk 36 -> 6): the three font values are named call results (`f0..f2`, all
+// three needed: one or two give 42/52). Left: the f1/f2 loads take eax (copy hint) where the original
+// makes rr picks (ecx, edx) and stores f1 before reloading g_6645c4.
 WIP_FUNC(0x4EA260)
 C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
 {
@@ -128,9 +131,12 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         return;
     if (!((C_vt622060*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
         return;
-    fonts[0] = *(int*)g_6645c4->Font_41F6A0(0x1a);
-    fonts[1] = *(int*)g_6645c4->Font_41F6A0(0x21);
-    fonts[2] = *(int*)g_6645c4->Font_41F6A0(0x22);
+    int f0 = *(int*)g_6645c4->Font_41F6A0(0x1a);
+    fonts[0] = f0;
+    int f1 = *(int*)g_6645c4->Font_41F6A0(0x21);
+    fonts[1] = f1;
+    int f2 = *(int*)g_6645c4->Font_41F6A0(0x22);
+    fonts[2] = f2;
     int* e = (int*)g_6645c4->Font_41F6A0(0x23);
     fonts[3] = e[0];
     f_7f0->SetFont_4BB990(fonts, e[1], e[2]);
