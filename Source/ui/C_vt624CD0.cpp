@@ -403,13 +403,15 @@ static inline int Missions_4E9C20(T464FD0* t, char*** out, int* sel)
     *out = 0;
     return t->ScenarioNames_464F00((int)out, sel);
 }
+// wave 3 2026-12-21 (blk 42 -> 38): the player profile through an inline accessor at all three sites.
+static inline T464FD0* PP_4E9C20() { return g_6645c4->playerProfile_1C; }
 WIP_FUNC(0x4E9C20)
 void C_vt624CD0::BuildButtons_4E9C20()
 {
     char** names;
     int sel;
     int i;
-    T464FD0* list = g_6645c4->playerProfile_1C;
+    T464FD0* list = PP_4E9C20();
     int camp = g_6645c4->Get_5B4560();
     int n = Missions_4E9C20(list, &names, &sel);
     int count = n;
@@ -421,7 +423,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
     int* font = (int*)g_6645c4->Font_41F6A0(6);
     int pal = g_6645c4->Sound_41F6E0(0);
     int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
-    g_6645c4->playerProfile_1C->GetScenario_464F50();
+    PP_4E9C20()->GetScenario_464F50();
     int frame = 2;
     for (i = 0; i < count; i++, frame += 4)
     {
@@ -429,7 +431,7 @@ void C_vt624CD0::BuildButtons_4E9C20()
                                               font[2], shape);
         if (camp == 8)
         {
-            if (g_6645c4->playerProfile_1C->IsScenarioDone_465040(i))
+            if (PP_4E9C20()->IsScenarioDone_465040(i))
             {
                 f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
                 ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
