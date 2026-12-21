@@ -367,7 +367,10 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
 // WIP: 46 instructions differ (was 48; permute: swapped c = 1 before *v |= or_2c). Left: register allocation (original x0 ecx, row edx; ours swapped).
 // blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 46 (baseline), no drop.
 // Tried prefix increments for ty/tx loops (46); guided_search 46 -> 46.
-WIP_FUNC(0x5DE120)
+// 2026-12-21 (wave 2): MATCH. `int tx = x0;` defined at the top of the row loop and used for
+// p/v/t (a scripted cross product: any tx use there gives 4, x0 everywhere 46), then the
+// permuter's `c = 1` swap undone (`*v |= or_2c; c = 1;` as the binary stores before mov al,1).
+MATCH_FUNC(0x5DE120)
 int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
 {
     int count = 0;
@@ -392,11 +395,12 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
     if (y1 >= h_18)
         y1 = h_18 - 1;
     for (int ty = y0; ty <= y1; ty++) {
-        unsigned char* p = rows_00[ty] + x0;
-        int* v = &g_77227c[ty][x0];
+        int tx = x0;
+        unsigned char* p = rows_00[ty] + tx;
+        int* v = &g_77227c[ty][tx];
         if (flag)
-            t = &map_0c->rows_8e8c[ty][x0];
-        for (int tx = x0; tx <= x1; tx++) {
+            t = &map_0c->rows_8e8c[ty][tx];
+        for (; tx <= x1; tx++) {
             unsigned char c = *p + 1;
             if (c == 0) {
                 count++;
@@ -404,8 +408,8 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
                 player_08->explore_ac.Mark_4AEF90(tx, ty);
                 if (shared)
                     ((VisExplore*)((char*)other + 0xc0))->Mark_4AEF90(tx, ty);
-                c = 1;
                 *v |= or_2c;
+                c = 1;
                 goto seen;
             } else if (c == 1) {
             seen:
@@ -471,7 +475,9 @@ void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6,
 // declared late, t as a byte pointer to +9, pointer bump order.
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 60 instructions differ (was 68; permute: swapped pointer/address declarations order, comm != ally).
-WIP_FUNC(0x5DE450)
+// 2026-12-21 (wave 2): MATCH. As in 0x5DE120: `int tx = x0;` first in the row loop and used for the
+// row pointers, which are computed in the binary's order p, v, t (the permuter's t, v, p order: 78).
+MATCH_FUNC(0x5DE450)
 int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
 {
     int count = 0;
@@ -497,10 +503,11 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
     if (y1 >= h_18)
         y1 = h_18 - 1;
     for (int ty = y0; ty <= y1; ty++) {
-        VisTile* t = &map_0c->rows_8e8c[ty][x0];
-        int* v = &g_77227c[ty][x0];
-        unsigned char* p = rows_00[ty] + x0;
-        for (int tx = x0; tx <= x1; tx++) {
+        int tx = x0;
+        unsigned char* p = rows_00[ty] + tx;
+        int* v = &g_77227c[ty][tx];
+        VisTile* t = &map_0c->rows_8e8c[ty][tx];
+        for (; tx <= x1; tx++) {
             if (*p == 0xff) {
                 count++;
                 explored_1c++;
