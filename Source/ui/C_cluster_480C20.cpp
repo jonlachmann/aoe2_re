@@ -160,6 +160,13 @@ extern float g_61c598;            // 1.0f
 // deletes, but #-1 -8 takes ebx over #1 -9: #1 is live through the rows/elev/Refresh blocks and
 // needs +2, or #-1 -1). Cross of cached x {h*w, w*h} x {Refresh locals, RefreshAll} x {elev store
 // forms} x {row-offset local, rows[height] local} x {s8ef0 new local}: 15..63, none below 15.
+// 2026-12-21 wave 6 (15 -> 5): accgreedy: the first tile loop's height and the obst free
+// argument through inline accessors (15 -> 10); then s8ef4 cached as the first two deletes
+// (7) and the shade size as `this->width * m->height` (the original loads height first: 5).
+// Left: the obst delete block (orig caches it in edi; caching it here: 26, the #1/#-1 and h
+// colours flip as in wave 3).
+static inline int MapH47C270(S47C270Map* p) { return p->height; }
+static inline T49AFB0* Obst47C270(S47C270Map* p) { return p->obst; }
 WIP_FUNC(0x47C270)
 void C_vt6213C0::Resize_47C270(int w, int h)
 {
@@ -178,7 +185,7 @@ void C_vt6213C0::Resize_47C270(int w, int h)
                 }
             }
             FreeShapes_483010();
-            for (y = 0; y < m->height; y++) {
+            for (y = 0; y < MapH47C270(m); y++) {
                 for (x = 0; x < m->width; x++) {
                     M6213Tile* t = &m->rows[y][x];
                     T47C270Tobj* o = (T47C270Tobj*)t->f10;
@@ -210,7 +217,7 @@ void C_vt6213C0::Resize_47C270(int w, int h)
         m->pixW = m->tileW * w;
         m->pixH = m->tileH * h;
         m->tiles = (M6213Tile*)sub_5F8FF0(w * h, 0x1c);
-        m->shade = (unsigned char*)sub_5F8FF0(m->width * m->height, 1);
+        m->shade = (unsigned char*)sub_5F8FF0(this->width * m->height, 1);
         m->rows = (M6213Tile**)sub_5F8FF0(m->height + 1, 4);
         m->shadeRows = (unsigned char**)sub_5F8FF0(m->height + 1, 4);
         for (y = 0; y < m->height; y++) {
@@ -243,16 +250,17 @@ void C_vt6213C0::Resize_47C270(int w, int h)
         }
         m->s8ef0 = new T5DE630(w, h);
         {
-            if (m->s8ef4) {
-                m->s8ef4->Dtor_5DCD10();
-                sub_5F90B0(m->s8ef4);
+            T5DCC40* p = m->s8ef4;
+            if (p) {
+                p->Dtor_5DCD10();
+                sub_5F90B0(p);
             }
         }
         m->s8ef4 = new T5DCC40(m->world->player_count_48, 0x40);
         {
             if (m->obst) {
                 m->obst->Dtor_49B030();
-                sub_5F90B0(m->obst);
+                sub_5F90B0(Obst47C270(m));
             }
         }
         m->obst = new T49AFB0();
