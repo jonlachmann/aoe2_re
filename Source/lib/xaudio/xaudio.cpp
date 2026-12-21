@@ -3822,6 +3822,10 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
 // original. Left: the original keeps the converted value on the x87 stack (fld table; fadd
 // st(1); ... fstp st(0)), ours adds it directly; `float f = u` / function-scope f / f + table:
 // 34-35; plus the [edi+esi] SIB order.
+// 2026-12-21: `unsigned u = read(); float f = (float)u;` then `(table + f)` gives the original's
+// x87 shape exactly (fild; fld table; fadd st(1); ...; fstp st(0)) but the table index then loads
+// into eax after the conversion store (orig ecx before it), 34; a k = bits local (50), a table
+// pointer (37), function scope f, f + table, cast forms (16 combos): 34-44. pickdiff: no rr break.
 WIP_FUNC(0x5F8B00)
 void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
 {

@@ -2557,6 +2557,10 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 // WIP: 5 instructions differ (was 14; permute: parenthesised o->x_38). Left: comm->cmdLog vs world load order in the second +0x534 check and bucket register scheduling.
 // W12: `x = o->x_38; y = o->y_3c;` without parens gives the original's mov/mov copies but shifts
 // the push registers (14-15); `y = (o->y_3c); x = o->x_38;` 7. Kept the permuter form (5).
+// 2026-12-21: with the binary's `x = o->x_38; y = o->y_3c;` (15) every later diff is one rr phase
+// break at the second +0x534 check (pickdiff: the original makes one pick fewer there; it loads comm
+// into edx before world); cl/v534/ps/flipped locals for that check 15-16; pickwhatif pairs: best 3,
+// no MATCH, so a pick-count source change at L2621 plus another register difference.
 WIP_FUNC(0x43E480)
 void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
 {

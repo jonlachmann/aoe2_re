@@ -621,6 +621,10 @@ void sub_442100(int* heap, int* freq, int n, int k)
 // W8: `i >= 1`/`0 < i`, i = top in the do body, an inline Borrow(top/maxbits-1)
 // helper, do-while with guard, search-then-update: with top the test still
 // uses edi; without it the sub lands before the lea (no form gets both).
+// 2026-12-21: sched.sh on the no-top form: the preheader window holds only `sub esi,eax` and the
+// hoisted `lea edi,[edx-1]`, both priority 4 (height 2), so IL order decides and the hoisted lea is
+// appended after the `over` statement. With top, C2 copy-propagates top into the test whatever its
+// type (unsigned/long top, top + 0, split assignment, top = maxbits / i = top - 1): all blk 2.
 WIP_FUNC(0x442190)
 void sub_442190(int maxbits)
 {
