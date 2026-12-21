@@ -2524,3 +2524,47 @@ force over which variable each loop uses or the order of independent increments.
 - 0x4DE050's refused case-24 cross-jump is the FlowOpts cost rule: the two tails match n=3 (call, `mov
   ecx,esi`, jmp; 7 bytes) and other n=2/n=3 merges in the same pass do happen, so the "running totals" of
   the jumps decide; jumps.sh -v shows identical IL kinds for the pair.
+- (agent A, gfx/game/xaudio) **Name the index when an inline getter's element load merges with the dying
+  index (0x432470, parked 11 -> MATCH).** `rec->f98 = Player(i)->b155` through `static inline P* Player(i)
+  { W* w = g->world; return w->players_4c[g->Get_422210(i)]; }` loads the element into eax (merged with the
+  dying call result) and zero-extends through edx; the original loads it into edx and widens through eax.
+  Writing that one site out as `W* w = ...; int idx = g->Get_422210(i); rec->f98 = w->players_4c[idx]->b155;`
+  matched (a `pl` / `int b` / `unsigned char*` local did not). The old note had diagnosed "one more rr pick".
+- **Accessor sweep first, then read pickdiff/ralog on the result (0x426740, 94 -> MATCH).** The +0x149C
+  panel through an inline accessor (both sites, B3's acc2.py) gave 58; pickdiff's break was a colour-pass
+  difference (t coloured eax before the `last` piece); `unsigned long dt = now2 - t; if (dt > 40000)` gave
+  3; then `int me = GetMe(); g->array_1095[me]` (SIB order, 2), the `CanSave` failure as the else arm of
+  `if (CanSave(..)) {..} else return 0;` (the original shares the following `return 0` block; ours jumped
+  straight to the epilogue with eax known 0, 1) and the out value in its own uninitialised local `n`
+  instead of reusing `flag` (the new() `$T` then packs into flag's slot like the original: MATCH).
+- **A slot pointer works for a parameter re-read (0x4356F0, parked 2 -> MATCH).** After the loop the
+  original reloads n into ebp (`mov ebp,[esp+0x24]; test ebp,ebp`, a piece of n's range); ours loaded it
+  into eax. `int* pn = &n; if (*pn > 0 && dmg < 1.0f)` gives the original's piece (unlike agent B's int
+  field above, which was copy-propagated away).
+- **The accessor sweep also works on this-member chains** (scratchpad A4/tools/accg.py: `field_hex->m`
+  through `static inline T Acc(Cls* t) { return t->field_hex->m; }` called as `Acc(this)`): 0x44E450
+  parked 4 -> MATCH (the world getter at all six sites; the first alone 2), 0x488930 333 -> 295
+  (`nearest_B8->group_id_78` at its three FindEffect sites).
+- **Failure blocks before the success path = early-return failures (0x472470, parked 21 -> MATCH).** The
+  nested `if (ids) { if (recs) { if (vals) {..} } free(ids); }` put the fail blocks at the end; one
+  `if (!x) { free..; return 0; }` per allocation gave the original's layout. Then the two Reset loops
+  spelled with the member structs' own inline `Zero()` (instead of the struct's `Reset()` with nine float
+  stores) moved the strength-reduced record pointer to +0x14 and the -1 into a register (as in the
+  matched new[] ctor loop), and the record copy read through `TUGRec** pr = &recs_DC;` fixed the copy
+  source's operand order (`mov esi,eax; add esi,ecx`).
+- **Sibling shape, one line (0x457460 and its twin 0x4575E0, 24 -> 1 each).** The matched sibling
+  0x456FD0 reads `int id = a10->list_24[i]; S595470Rec* ch = Find(id);`; adding just the `id` local to
+  both WIP loops fixed every register and the row load order. Left in both: the zero-trip `jbe` targets the
+  found path's return copy (ours lays the real exit block out last; every loop/return/goto shape tried).
+- **A store written before a strcpy is scheduled after the copy (0x439BD0, parked 28 -> 12).** With the
+  Save call and its return duplicated in both arms (the original cross-jumps the first arm into the
+  second's call after its own `lea ecx,path`), `h->valid_18 = 0;` written before `strcpy(h->name_1c,
+  path)` lands after the rep movs like the original; written after, it was hoisted above them. Left:
+  `if (!Save()) return 0; return 1;` folds to neg/sbb/neg (the original: test/jne and two epilogues) in
+  every spelling tried.
+- Sweeps that found nothing here: naming array-element call arguments (A4/tools/nameidx.py, 47 WIPs, one
+  333 -> 317), naming the sum/difference in an `if` compare (namecmp.py, 10 candidates), Vector3* locals to
+  break a sqrt CSE (0x46C980), a pointer to a never-incremented counter to stop it folding (0x43A0C0).
+- Staging race: another agent's commit picked up files I had staged after my gate (my gated note hunks
+  landed in f4b7c6f1). `git diff --cached --name-only` right before `git commit` does not close the window;
+  `git commit -- <own files>` (pathspec commit) commits only the named paths whatever else is staged.
