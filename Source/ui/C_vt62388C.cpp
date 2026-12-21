@@ -87,9 +87,10 @@ public:
 
 // Remaining: 3 instructions differ (inc ecx vs lea eax,[ecx+1] for j > ya+1);
 // tried operand orders, casts, parens, helpers, named ya1; park.
-// w5 (2026-12-21): `ya + 1 < j` (3 -> 2): the original's ya+1 then goes to a
-// second register (`lea eax,[ecx+1]`), ours `inc ecx`; the x arm's `i > xa + 1`
-// is `inc ecx` in both. Identity/pointer accessors on ya, `1 + ya`, `ya < j - 1`: 3..6.
+// w5 (2026-12-21, blk 3 -> 2): `int* pya = &ya; if (j > *pya + 1)` (slot pointer to the local, as
+// wave 4's `int* pn = &n`). Left: the original's ya+1 goes to a second register (`lea eax,[ecx+1]`),
+// ours `inc ecx`; the x arm's `i > xa + 1` is `inc ecx` in both. `ya + 1 < j` 6, `*pya + 1 < j` 5,
+// identity/pointer inline accessors on ya, `1 + ya`, `ya < j - 1`: 3..6.
 WIP_FUNC(0x4C3110)
 unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {
@@ -117,7 +118,8 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
     int i1 = x + d;
     for (int j = j0; j <= j1; j++) {
         if (j < 0) {
-            if (ya + 1 < j)
+            int* pya = &ya;
+            if (j > *pya + 1)
                 count += 3;
         } else if (j >= h) {
             if (j < yb - 1)
