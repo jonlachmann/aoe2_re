@@ -74,7 +74,9 @@ extern T593D50Game* g_6645c4_593D50;
 // (loopx.py), and the effect entries read as `e2->recs_28[j].f` at each use (no r2 local, greedy unname).
 // Left: civ search registers (orig w ecx / i eax, no i spill) and the zero-trip guard jumping to the
 // `!e` return; `int eid` / an int M_462B20 parameter for the movsx push: 54..77. `short b = 0` after the
-// effect lookup (declmove.py): 52 -> 51.
+// effect lookup (declmove.py): 52 -> 51. One function-scope `int j` for the two effect-entry loops
+// (scopehoist.py): 40; b's position then no longer matters (back at the top, stored first like the original).
+// Left: the civ search (orig w ecx / i eax unspilled, ours w eax / i edx spilled to [esp+0x10]).
 static inline T593D50Effects* Fx_593D50(T593D50World* w) { return w->effects_58; }
 WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
@@ -83,6 +85,8 @@ int C_cluster_593D30::ApplyCivTree_593D50(int civ)
     T593D50World* w = g_6645c4_593D50->world_41c;
     int i;
     int k;
+    int j;
+    short b = 0;
     for (i = 0; ; i++) {
         if (i >= w->civCount_50)
             return 0;
@@ -94,7 +98,6 @@ found:
     T593D50Effect* e = Fx_593D50(w)->M_462B20(w->civs_54[i]->effect_2a);
     if (!e)
         return 0;
-    short b = 0;
     T593D50Entry* recs = e->recs_28;
     for (k = 0; k < e->count_24; k++) {
         T593D50Entry* r = &recs[k];
@@ -126,7 +129,7 @@ found:
             T593D50Effect* e2 = g_6645c4_593D50->world_41c->effects_58->M_462B20(tr.id_28);
             if (!e2)
                 break;
-            for (int j = 0; j < e2->count_24; j++) {
+            for (j = 0; j < e2->count_24; j++) {
                 switch (e2->recs_28[j].kind_0) {
                 case 2:
                     {
@@ -154,7 +157,7 @@ found:
         if (tr.w12 > 0 && tr.w12 != ci) {
             T593D50Effect* e2 = g_6645c4_593D50->world_41c->effects_58->M_462B20(tr.id_28);
             if (e2) {
-                for (int j = 0; j < e2->count_24; j++) {
+                for (j = 0; j < e2->count_24; j++) {
                     switch (e2->recs_28[j].kind_0) {
                     case 2:
                         if (b == 1)
