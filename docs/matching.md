@@ -2524,6 +2524,28 @@ force over which variable each loop uses or the order of independent increments.
 - 0x4DE050's refused case-24 cross-jump is the FlowOpts cost rule: the two tails match n=3 (call, `mov
   ecx,esi`, jmp; 7 bytes) and other n=2/n=3 merges in the same pass do happen, so the "running totals" of
   the jumps decide; jumps.sh -v shows identical IL kinds for the pair.
+- (agent C, ui/app) **Write a shared tail once and let VC6 duplicate it (0x48C240, 2 -> MATCH).** The
+  original has three `mov edx,[esi]; mov ecx,esi; call [edx+0x2f4]; pop esi; ret` copies (one per
+  if/else-if arm and the fall-through); the WIP wrote `Sync(); return;` in each arm and was one rr pick off
+  in the second copy. `if (a < 0) f = a + 2pi; else if (a > 2pi) f = a - 2pi; } Sync();` matched: VC6
+  tail-duplicates a small call+epilogue join into its jmp predecessors itself, and the picks of the
+  duplicated copies follow the single source statement. Before scripting picks, try the plain form for
+  WIPs whose arms end in identical short `call; return` tails (a grep for `stmt; return` pairs that occur
+  twice in a body lists them).
+- **Accessor scan generalised to any member read (0x414720, parked 22 -> MATCH).** The world read
+  `g_6645c4->world_41C->GetObject_5EA420(..)` at all three loop sites through the file's existing matched
+  getter `W413810()` matched (first site alone 8, the others alone 18). A variant of acc2.py
+  (scratchpad C4/t/accx.py) probes every `p->a`, `p->a->b`, no-arg `p->f()` and bare `this` member read in a
+  WIP for its parameter and result types (C2440 casts at the first site) and tries `static inline RT
+  AcX(PT p) { return p->...; }` at all sites and each single site; `MODE=self` tries `self->m` with `Cls* self
+  = this;` instead. Over 38 ui/app WIPs it found this one, 0x4AFAC0 (101 -> 21: parent_40 through an accessor
+  at either DrawBackground call, the test sites alone nothing) and 0x496480 (399 -> 379); skip lvalue sites.
+- **Dead pad locals act through C2's heap, not the symbol count (0x47E0D0).** Any three dead `int padN = 0;`
+  (anywhere in the function) give 6, fewer give 8 (a cross-jump direction in the f-tests). jumps.sh shows the
+  join/predecessor pointer order changing; enum SymPad 0..30, renaming locals to any length, blank lines and
+  real named locals change nothing. Such pads have no source-level equivalent to look for; keep the note.
+- prioscan on 27 ui/app WIPs (blk 2-101): new single-range matches only for 0x47CDF0 (`_np$=-3`); block-local
+  names in loops without calls fold and do not move priorities (all eight forms 8).
 - (agent A, gfx/game/xaudio) **Name the index when an inline getter's element load merges with the dying
   index (0x432470, parked 11 -> MATCH).** `rec->f98 = Player(i)->b155` through `static inline P* Player(i)
   { W* w = g->world; return w->players_4c[g->Get_422210(i)]; }` loads the element into eax (merged with the
