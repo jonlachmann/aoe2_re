@@ -391,6 +391,11 @@ extern "C" int __cdecl rand_5FCA45();
 // W8: jumps.sh: the Base_418880 `return` joins the shared return-6 label (VC6 propagates n == 6
 // even for `n = Base(); if (n == 6) return n;`); likely an SP3/SP5 threading difference. Park.
 // WIP: 14 instructions differ (was 16; permute: parenthesised dx * dx). Left: Base_418880 return joins the shared return-6 block (VC6 jump threading).
+// 2026-12-21 (wave 3): the permuter's `(dx * dx)` parens undone: `dy * dy + dx * dx`
+// gives the original's `fst dy; fmul dy` x87 order (9 -> 5). Left: only the Base_418880
+// arm: the original has its own epilogue without `mov eax,6` (eax still holds the call's
+// 6), ours `je`s to the final return-6 block. `r = Base(); if (r == 6) return r;`, a
+// single-exit `res` variable with gotos, a switch, `6 == Base()`: all 5 or 6.
 WIP_FUNC(0x586820)
 int C_vt62A1AC::Update_586820(int a)
 {
@@ -431,7 +436,7 @@ int C_vt62A1AC::Update_586820(int a)
         goto fail;
     dx = o->x_38 - unit_04->x_38;
     dy = o->y_3c - unit_04->y_3c;
-    d = (float)sqrt(dy * dy + (dx * dx));
+    d = (float)sqrt(dy * dy + dx * dx);
     m = unit_04->Range_128() - d;
     if (!(m > 0.0f)) {
     fail:
