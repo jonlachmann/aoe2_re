@@ -601,6 +601,9 @@ public:
 // blk-near 2026-12-18: 2 tries + guided_search baseline --force no gain (blk 61);
 // moved case 11/15 after case 8 (82), swapped before case 4 (61), direct return 0
 // in case 11/15 SetState(2) arms (112).
+// 2026-12-21 wave 4 (blk 61 -> 41): greedy break/return-0 flips over the 36 exits (scripted): case 6's
+// two SetState(3) exits and case 10's SetState(4) exit as `return 0`. Per-arm returns in the case 11/15
+// and case 8 SetState(1)/(2) chains (2x3x3 cross product): no gain.
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
@@ -720,13 +723,13 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         T543ED0Unit* t = target_10;
         if (!t) {
             SetState_5C(3);
-            break;
+            return 0;
         }
         if (unit_08->Turn_2F0(t, 0, 0)) {
             if (!(target_10->work_44 > 0.0f)) {
                 SetTarget_54(0);
                 SetState_5C(3);
-                break;
+                return 0;
             }
             SetState_5C(7);
             break;
@@ -754,7 +757,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         }
         if (unit_08->Dist_52B460(t) > 1.5f) {
             SetState_5C(4);
-            break;
+            return 0;
         }
         t = target_10;
         f50 = t->x_38;
