@@ -269,7 +269,10 @@ int C_tpnl_btn::HoverHit_5A5EF0(int x, int y)
 // W8: ralog -l: the 2nd Draw's [204] read lands in edi because eax/ecx/edx are all taken by the
 // preloaded args (scheduling, not colouring); not retried. Park candidate.
 // Parked 2026-12-16: 12 diff, 2nd Draw [204] read lands in edi not edx; operand/ternary/helper/focus/param forms tried.
-WIP_FUNC(0x5A6030)
+// 2026-12-21 (wave 5) MATCH: the Unlock that ended both arms of the focus if/else written once after it
+// (agent A's tails.py: hoist the identical last statement of two brace arms). VC6 then schedules the
+// second Draw's argument loads as the original (the old "[204] lands in edi" diff).
+MATCH_FUNC(0x5A6030)
 void C_tpnl_btn::draw_5A6030()
 {
     if (field_2e4 == 100)
@@ -293,13 +296,12 @@ void C_tpnl_btn::draw_5A6030()
             render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + 0x25, y_10 + 0x25);
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
             render_area_20->SetClipRect_460660(&rect_left_24);
-            render_area_20->Unlock_45FE10("tpnl_btn::draw");
         }
         else
         {
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c, y_10, running_total_2f0 + (isDown_204 != 0), 0);
-            render_area_20->Unlock_45FE10("tpnl_btn::draw");
         }
+        render_area_20->Unlock_45FE10("tpnl_btn::draw");
     }
     else
     {
