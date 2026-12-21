@@ -982,7 +982,12 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 extern int g_6542c0;
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 8 -> 2: Redraw_20(1) in both selection arms, the
 // `b95 < 2` exit breaks to the final return 1.
-WIP_FUNC(0x5DFF50)
+// 2026-12-21 (wave 2): MATCH. The select arm is nested, `if (b36 & 1 && !(b36 & 8)) { if (nsel > 1)
+// {Unsel; Add; Redraw} else {Unsel; Sel; Redraw} } else {Unsel; Sel; Redraw}`: the two Unsel+Sel
+// copies are cross-jumped, the inner one entering after the player load the nsel test already made
+// (the original's `jle` into the middle of the block). (W9's 172 was the same nesting before the
+// Redraw_20 calls moved into the arms.)
+MATCH_FUNC(0x5DFF50)
 int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
 {
     E5E2Pick pick;
@@ -1185,10 +1190,16 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             last_x_8bc = -1;
             last_y_8c0 = -1;
             if (r == 0x34) {
-                if ((pick.obj->b36 & 1) && !(pick.obj->b36 & 8) && player_10c->nsel_24c > 1) {
+                if ((pick.obj->b36 & 1) && !(pick.obj->b36 & 8)) {
+                    if (player_10c->nsel_24c > 1) {
                     player_10c->Unsel_4AD800();
                     player_10c->Add_4AD680(pick.obj, 1);
                     Redraw_20(1);
+                    } else {
+                    player_10c->Unsel_4AD800();
+                    player_10c->Sel_4AD5A0(pick.obj, 1);
+                    Redraw_20(1);
+                    }
                 } else {
                     player_10c->Unsel_4AD800();
                     player_10c->Sel_4AD5A0(pick.obj, 1);
