@@ -2568,3 +2568,39 @@ force over which variable each loop uses or the order of independent increments.
 - Staging race: another agent's commit picked up files I had staged after my gate (my gated note hunks
   landed in f4b7c6f1). `git diff --cached --name-only` right before `git commit` does not close the window;
   `git commit -- <own files>` (pathspec commit) commits only the named paths whatever else is staged.
+- (agent E, sim from 0x580000 / engine-late) **A permuter `off += K` side counter is C2's strength-reduced
+  `i * K` (0x5ABEA0, 18 -> MATCH).** The original kept a constant 0 in ebp from the entry (`xor ebp,ebp`,
+  `cmp [f84c],ebp`, `cmp a3,ebp`, the i = 0 store) and then used ebp as the row offset in the loop. That is
+  the #0 constant web coalesced with the IV that C2 builds for `y_10 + i * 0x14 + 0x48`: written that way
+  (no off/off_s1 variable) #0 gets ebp from the entry like the original. The permuter's `for (i = off_s1;
+  ..; i++, off_s1 += 0x14)` (and a hand-written `off += 0x14`) never coalesce. When the original holds a
+  zero register from the entry that later becomes a loop's stride variable, write the stride as `i * K`.
+- **Slot pointer for a copy the original makes (0x5A3E70 6 -> MATCH, 0x5AAD10 10 -> 3).** Wave 3's slot
+  pointer also produces the opposite of a CSE break: where the original copies a loaded pointer into a
+  second register (`mov ecx,eax; cmp word [ecx+0x16],4` after `mov eax,[esi+8]`), reading the second use
+  through `T** pp = &c->proto_08; (*pp)->class_16` reproduced the copy exactly. In 0x5AAD10 the type test
+  through `O5AADObj** pu = &obj_854` plus `u = obj_854` inside the arm moved 10 -> 3 (the original's
+  `mov edi,eax` copy itself is still a reload in ours). A grep of the --blk diffs for left-only
+  `mov r32, r32` lines lists the candidates.
+- **Replace a `volatile` with a slot pointer, then the read order (0x5A0640, parked 15 -> MATCH).** The
+  WIP's `(*(C_vt629C38* volatile*)&view_1068->tact_40e4.group_f0)->NthUnit_570AA0(0)` (the original reloads
+  the group pointer for the call) became `C_vt629C38** pg = &..group_f0; (*pg)->NthUnit_570AA0(0)` (11);
+  then the four group field reads in the binary's load order (task, units, type, id: the order of the
+  `mov reg,[ecx+K]` lines, not the sprintf argument order) matched: one of 24 orders.
+- **f32 `+=` chains from the permuter add scheduler no-op nodes (0x58D4E0, 4 -> MATCH).** `y = a; y += b;
+  y += c;` (three stores to an f32 local, three no-op nodes in the window) issued an fadd two pushes early;
+  `y = a + b + c;` matched. Undo such split float sums before anything else.
+- **A matched sibling's local can be the whole fix (0x58B050, parked 11 -> MATCH).** The parked note was a
+  b14-store scheduling puzzle; the sibling Do105_58B360 (same Find_43A700/HasGroup/Target loops) has
+  `int* ids = c->ids;` after `count`. With that local (any site but the first two using it gives the same
+  8) and `Find_43A700(ids[k])` without the `id` local in the last loop the body matched. tools: a small
+  `sites.py` (insert a declaration, replace an expression at subsets of its sites: none/all/single/all-but-one
+  or the full 2^n) found it in two runs.
+- prioscan on a cross-jump puzzle can name the arm (0x5BCAD0, parked 12 -> 6): "a ternary temp of the final
+  arm 18 -> 13" pointed at the arm the merge keeps; naming one ternary there (`char* c = alt ? alt_s : g;`)
+  makes the arms differ and the merge disappears, but it evaluates alt before shift (6, not a match).
+  Naming all three in the original order makes the arms identical again (12): the original keeps two
+  byte-identical arms unmerged, so the real cause is elsewhere.
+- The scripted run of statement permutations (every run of 2-3 independent simple assignments in a WIP body,
+  all orders; ~60 WIPs) found nothing beyond 0x5A0640 and is slow on the big TUs (C_vt62B5A0, C_view: several
+  minutes per WIP under load): use it on small TUs or on one function's chosen runs.
