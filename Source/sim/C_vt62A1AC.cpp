@@ -233,6 +233,9 @@ struct T586330Obj {
 // ("only ebx" term), which pushes i to ebp. A row pointer for n/id (before or after n): worse.
 // W9-5: in the original n sits in dl, so n must be coloured before the &row temp (ours
 // prio 124 -> edx, original ebp); ours n prio 68. Needs n's weight above that temp. Park.
+// 2026-12-21 (wave 6, parked 35 -> 24): the CanReach id as an `int id` local right before the call
+// (argloc.py; id named at the loop top for all three reads: 58..62). Left: n now spilled ([esp+0x2c],
+// frame 0x20 vs 0x1c) in bl with the row pointer in edx; the original n dl, row ebp, i ebx.
 WIP_FUNC(0x586330)
 int C_vt62A1AC::Repair_586330(int a, float* r)
 {
@@ -267,7 +270,8 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
                 continue;
             if (!unit_04->info_c->player_id && n > 2)
                 continue;
-            if (!unit_04->CanReach_1bc(g_772264[lvl - 1][i].id, 0, 0, -1, -1, 0))
+            int id = g_772264[lvl - 1][i].id;
+            if (!unit_04->CanReach_1bc(id, 0, 0, -1, -1, 0))
                 continue;
             float v = (float)o->type_8->hit_points_2a - o->hp_30 / (float)g_772264[lvl - 1][i].n;
             if (best == -1 || v < bestv) {
