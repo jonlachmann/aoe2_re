@@ -2385,3 +2385,36 @@ force over which variable each loop uses or the order of independent increments.
   `short k = 0;` before the stance flag test (k's def in the flag-test block, N 3 -> 4: flag 22,
   players 19) gives every register of the original, but VC6 then schedules the `xor eax,eax` above
   `test ebx,ebx` (blk 3): a def in the right block is not always a def at the right place.
+- (agent D, sim below 0x580000) **Check the call prototypes of a WIP against the callees' real mangled names
+  (0x5787C0 158 -> 122, 0x57CCA0 64 -> 58).** C_vt629C5C.hpp declared `Pick_55EB60(.., int* p1, int* p2, ..)`
+  while 0x55EB60 itself is `PAM` (float*): the callers' `a = 0; b = 0` were ints, so their zero stores came
+  from the zero register instead of the original's immediates (and the frame/slots moved with them). A
+  scan that lists, per WIP, the called `Name_ADDR` symbols whose signature (class names normalised away)
+  differs from the definition in any obj under build/vc6 found it in a minute (scratchpad D3/t/protowip.py);
+  most other hits were harmless (char vs uchar params pushed as constants, void vs int returns), so read
+  each against the binary.
+- **A cast pointer into an object blocks the CSE the original made (0x5685F0, parked 22 -> 6).**
+  `char* t = (char*)ai + pid; t[0x130c] ... t[0x1315]` took eax in a colour-order fight; indexing the
+  header arrays (`ai->a1315[o->owner_0c->player_id]`) let C2 CSE `ai + pid` like the original (`mov al,
+  [edx+ebx+0x130c]; lea ecx,[edx+ebx]`) and the register roles followed. Look for `(char*)x + n` locals in
+  WIP bodies once the header has the field.
+- **An inline setter defeats store-to-load forwarding (0x5787C0, 122 -> 98).** The original reloads
+  `sub_f8` for `Task_570BF0(.., g->sub_f8, ..)` right after storing 6 (an old note: "a volatile read
+  reproduces it"); `static inline void SetSub(T629C5CGroup* h, int v) { h->sub_f8 = v; }` (or a store
+  through `int* p = &g->sub_f8`) gives the reload: the store and the load no longer share a base
+  expression. When a volatile read fixes a reload, try a helper boundary instead.
+- **Permuter parens can turn a float copy into fld/fstp (0x541A80).** `cap = (t->f44);` gives fld/fstp, the
+  original copies with `mov ecx,[edi+0x44]; mov [esp+0x14],ecx` = plain `cap = t->f44;` (blk 26 -> 45: the
+  correct copy then exposes a one-pick rr shift at `cap -= q`, pickwhatif @85-1 -> 20). Kept the parens,
+  noted the shape; same family as 0x5774F0's `(g->f104)`.
+- **`add r,-K` vs `sub r,K` (micro tests, 0x55F200/0x568DA0):** VC6 emits `sub r,K` when the minuend is a
+  fresh single-use load and `add r,-K` (or `lea r2,[r-K]` when r stays live) when the value was used before
+  (e.g. compared first: `if (now <= K || t >= now - K)` always gives `add eax,-K`, for every spelling,
+  type and constant form). So 0x568DA0's original `cmp eax,K ... sub eax,K` and 0x55F200's `add eax,-2`
+  loop bounds are still unexplained; `i + 2 < w` (instead of `i < w - 2`) fixed 0x55F200's frame size
+  (55 -> 34) without reproducing the add.
+- Scripted levers 1 and 2 found nothing in this pool: the sim bodies have almost no call results passed as
+  call arguments (a multi-line-aware namecalls variant found 0-8 candidates per WIP, all neutral or worse),
+  and prioscan on 31 near WIPs (blk 2-30) gave only the known 0x52B110 o = 24. A full `match.py` in the main
+  checkout races other agents' full runs (thousands of `no symbol` lines); the gate then ran the full
+  checks (match.py, check_calls, build_matched) in an rsync mirror of the checkout.
