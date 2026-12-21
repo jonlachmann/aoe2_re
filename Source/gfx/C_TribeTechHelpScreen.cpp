@@ -3566,6 +3566,9 @@ void C_TribeTechHelpScreen::DrawBackgroundArt_457EC0()
 // ours enregisters the counter (edi) and spills y; stack slots are shifted by one
 // ([esp+0x28..0x34] vs ours [0x24..0x30]) in the row loop.
 // WIP: 226 instructions differ (was 234; permute: comm swap fee4 addition, swapped start/curId stores, reordered start/end/curId declarations). Left: register/scheduling differences.
+// 2026-12-21 wave 6 (227 -> 162): FillRect arguments as locals before the call (argloc sweep, three rounds):
+// the vertical drop's bottom `yb` in both j loops (189), the horizontal bar's `xs`/`xe` in the second
+// start/end block (166) and `xs`/`xe`/`c` in the first (162); single arguments 167..355.
 WIP_FUNC(0x458120)
 void C_TribeTechHelpScreen::DrawLines_458120()
 {
@@ -3611,17 +3614,15 @@ void C_TribeTechHelpScreen::DrawLines_458120()
                 y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
                 render_area_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
                 y += 4;
-                render_area_20->FillRect_461490(
-                    rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2,
-                    y,
-                    fee4 + rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fe54 / 2 + 1,
-                    y + 1, (unsigned char)color_1d64[11]);
+                int xs = rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2;
+                int xe = fee4 + rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fe54 / 2 + 1;
+                unsigned char c = (unsigned char)color_1d64[11];
+                render_area_20->FillRect_461490(xs, y, xe, y + 1, c);
                 y++;
                 for (int j = start; j <= end; j++) {
                     int x2 = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f280 + fee4 + fdc0 + 0x20;
-                    render_area_20->FillRect_461490(x2, y, x2 + 1,
-                        rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1,
-                        (unsigned char)color_1d64[11]);
+                    int yb = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1;
+                    render_area_20->FillRect_461490(x2, y, x2 + 1, yb, (unsigned char)color_1d64[11]);
                 }
             }
             if (a != b)
@@ -3636,17 +3637,14 @@ void C_TribeTechHelpScreen::DrawLines_458120()
         y = cols_7fc[a].f294 + fe50 + fee8 + fdc4;
         render_area_20->FillRect_461490(x, y + 1, x + 1, y + 4, (unsigned char)color_1d64[11]);
         y += 4;
-        render_area_20->FillRect_461490(
-            rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2,
-            y,
-            rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fee4 + fe54 / 2 + 1,
-            y + 1, (unsigned char)color_1d64[11]);
+        int xs = rows_804[start].cell[rows_804[start].f1c][rows_804[start].f20].f280 + fdc0 + fee4 + fe54 / 2;
+        int xe = rows_804[end].cell[rows_804[end].f1c][rows_804[end].f20].f280 + fdc0 + fee4 + fe54 / 2 + 1;
+        render_area_20->FillRect_461490(xs, y, xe, y + 1, (unsigned char)color_1d64[11]);
         y++;
         for (int j = start; j <= end; j++) {
             int x2 = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f280 + fee4 + fdc0 + 0x20;
-            render_area_20->FillRect_461490(x2, y, x2 + 1,
-                rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1,
-                (unsigned char)color_1d64[11]);
+            int yb = rows_804[j].cell[rows_804[j].f1c][rows_804[j].f20].f284 + fee8 + fdc4 - 1;
+            render_area_20->FillRect_461490(x2, y, x2 + 1, yb, (unsigned char)color_1d64[11]);
         }
     }
     for (i = 0; i < colCount_7f8; i++) {
