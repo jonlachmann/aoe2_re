@@ -722,7 +722,11 @@ typedef int (__cdecl *Sed5064Sprintf)(char* dst, const char* fmt, char* a, char*
 // one phase problem: the original's c08[3] arm makes no *o pick of its own (it jumps
 // into the c08[0..2] block's `mov edx,[esi]`). A path temp, an `oo = *o` local and an
 // array-index path spelling all gave 107.
-WIP_FUNC(0x5064B0)
+static inline C_vt62C9CC* W5064B0() { return (C_vt62C9CC*)g_6645c4->world_41C; }
+// wave 3 2026-12-21: MATCH: the tech table read through a world accessor W5064B0() (one rr pick less
+// before the e3c loop, as the 2026-12-17 pickwhatif predicted) and the permuter's `&field_de4 == out`
+// swap undone (`out == &field_de4`, cmp esi,ecx).
+MATCH_FUNC(0x5064B0)
 int C_scr_sed::MakeDropDown_5064B0(C_vt621F6C* parent, void* out)
 {
     C_vt622744** o = (C_vt622744**)out;
@@ -829,8 +833,8 @@ both_978:
         (*o)->SelectByValue_4B2810(0);
     } else if (out == &field_e3c) {
         field_e3c->M_4B27F0(1);
-        for (i = 0; i < SEDTECH->count_4; i++) {
-            char* s = GetString_4A2180(SEDTECH->recs_0[i].w32);
+        for (i = 0; i < ((C_cluster_58F260*)W5064B0()->obj_1f4)->count_4; i++) {
+            char* s = GetString_4A2180(((C_cluster_58F260*)W5064B0()->obj_1f4)->recs_0[i].w32);
             if (s && *s)
                 field_e3c->AddText_4B2910(s, i);
         }
@@ -880,7 +884,7 @@ both_978:
         field_e88->SelectByValue_4B2810(0);
     } else if (out == &field_ddc) {
         M_5168E0();
-    } else if (&field_de4 == out) {
+    } else if (out == &field_de4) {
         M_5168A0();
     } else if (out == &field_e64) {
     } else if (out == &field_e90) {
@@ -2991,6 +2995,10 @@ int C_scr_sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int shift)
 #pragma intrinsic(strcpy)
 // WIP: 464 instructions differ (was 491; permute: field ptr fp1=&SEDPL->sel_1a4 kept for gain, decl reorder c/n, swapped pick_area_820 and pick_x_82c stores). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 510/511 = codegen: per-callee counts differ only by cross-jumps (Set_4ACA10 3/4: the five SetPos+Set tails share one copy in the original, two in ours; 0x4BD3E0 18/17 and v+0x10 20/21: tail sharing of the d78/d7c/d80 arms) plus the EH operator delete after new T51BB40Dlg (original: no EH state)
+static inline T514World* W50A8A0() { return (T514World*)g_6645c4->world_41C; }
+// wave 3 2026-12-21 (blk 421 -> 368): the world read through an inline accessor W50A8A0() (as the
+// later W5xxxxx bodies) at six of the seven sites; the first trig_298->Get_5C06B0(n) stays direct
+// (all seven: 386; 2^7 scan).
 WIP_FUNC(0x50A8A0)
 int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -3787,7 +3795,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             else if (who == field_d60)
             {
                 int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
-                TSedTrigList* tl = ((T514World*)g_6645c4->world_41C)->trig_298;
+                TSedTrigList* tl = W50A8A0()->trig_298;
                 if (tl)
                 {
                     tl->Del_5C06D0(t);
@@ -3841,7 +3849,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 TSedTrigList* tl;
                 M_518850(t);
                 M_519230(t, cond_sel_8a8);
-                tl = ((T514World*)g_6645c4->world_41C)->trig_298;
+                tl = W50A8A0()->trig_298;
                 if (tl && (o = tl->Get_5C06B0(t)) != 0)
                 {
                     M_5181C0(t, 2, o->Cond_5BF570(0)->Get_47D9F0());
@@ -3857,7 +3865,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 TSedTrigList* tl;
                 M_518850(t);
                 M_519230(t, cond_sel_8a8);
-                tl = ((T514World*)g_6645c4->world_41C)->trig_298;
+                tl = W50A8A0()->trig_298;
                 if (tl && (o = tl->Get_5C06B0(t)) != 0)
                 {
                     M_5181C0(t, 1, o->Eff_5BF830(0)->Get_47D9F0());
@@ -4031,7 +4039,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             else if (who == field_d6c)
             {
                 int t = SEDCTL(field_d4c)->M_4BD5B0(trig_sel_8a4);
-                o = ((T514World*)g_6645c4->world_41C)->trig_298->Get_5C06B0(t);
+                o = W50A8A0()->trig_298->Get_5C06B0(t);
                 if (o)
                 {
                     int s, c;
@@ -4069,7 +4077,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 if (cond_val_8b0 != SEDCTL(field_ddc)->M_4B29F0())
                 {
-                    T514World* w = (T514World*)g_6645c4->world_41C;
+                    T514World* w = W50A8A0();
                     if (w->trig_298 &&
                         (o = w->trig_298->Get_5C06B0(SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()))) != 0 &&
                         (e = o->Cond_5BF6B0(SEDCTL(field_d6c)->M_4BD5B0(SEDCTL(field_d6c)->M_4BD3E0()))) != 0)
@@ -4098,7 +4106,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
             {
                 if (effect_val_8ac != SEDCTL(field_de4)->M_4B29F0())
                 {
-                    T514World* w = (T514World*)g_6645c4->world_41C;
+                    T514World* w = W50A8A0();
                     if (w->trig_298 &&
                         (o = w->trig_298->Get_5C06B0(SEDCTL(field_d4c)->M_4BD5B0(SEDCTL(field_d4c)->M_4BD3E0()))) != 0 &&
                         (e = o->Eff_5BF970(SEDCTL(field_d6c)->M_4BD5B0(SEDCTL(field_d6c)->M_4BD3E0()))) != 0)
@@ -9242,7 +9250,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 3 2026-12-21: 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 // wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
 // W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
 // laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
