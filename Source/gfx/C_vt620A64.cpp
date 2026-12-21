@@ -1068,6 +1068,9 @@ static inline int Far_46C770(float d, int st)
         return 1;
     return 0;
 }
+// 2026-12-21 wave 5 (50 -> 40): d computed by its own if/else before the stance tests (`if (t) d =
+// t->Dist(..); else d = u->Dist(..); if (t) {..} else {..}`, VC6 threads the second test). Left: this and
+// t swap esi/edi; d stays on the x87 stack in the no-target arm (orig: fstp, fld per test).
 WIP_FUNC(0x46C770)
 int C_vt620A64::InRange_46C770(int id, int targetId)
 {
@@ -1079,8 +1082,11 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
             if (form_F0 && (k = form_F0->Find_465BB0(id)) != -1) {
             TFormSlot* s = &form_F0->slots_0c[k];
             float d;
-            if (t) {
+            if (t)
                 d = t->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
+            else
+                d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
+            if (t) {
                 if (stance_CC == 2 && d - u->F_474800() > 2.5f)
                     return 0;
                 if (stance_CC == 1 && d - u->F_474800() > 5.0f)
@@ -1088,7 +1094,6 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
                 if (stance_CC == 0 && d - u->F_474800() > 15.0f)
                     return 0;
             } else {
-                d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
                 if (Far_46C770(d, stance_CC))
                     return 0;
             }
