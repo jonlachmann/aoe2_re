@@ -3216,6 +3216,10 @@ tail:
 // Tried splitting q && q->field_0 == *parent into nested if q / if field_0 (24); guided_search 24 -> 24.
 // 2026-12-20: found code inside the loop (break / return result), continue form, i == count test after a
 // break, `if (count >= 1) {loop}`, do-while: 24..32, the zero-trip jbe still targets the final return.
+// 2026-12-21 (24 -> 1): `int id = list[i]` named as in the matched sibling 0x456FD0 fixes every
+// register and the row load order. Left: the zero-trip `jbe` targets the found path's return copy
+// (the real exit block is laid out last in ours, right after the loop in the original); loop/ret/break
+// /goto/continue shapes and early-check spellings (`== 0`, `!`, `>= 1 {loop}`, none) all 1 or worse.
 WIP_FUNC(0x457460)
 int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595470Rec* rec)
@@ -3234,7 +3238,8 @@ int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int
         return result;
     S595470Rec* ch;
     for (int i = 0; i < rec->count_20; i++) {
-        ch = tech_80c->Find_595470(rec->list_24[i]);
+        int id = rec->list_24[i];
+        ch = tech_80c->Find_595470(id);
         if (ch) {
             S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->Count_595560(ch));
             if (q && q->field_0 == *parent)
@@ -3262,6 +3267,10 @@ found:
 // W9: found block inlined in the loop, `*parent == q->field_0`: no gain (57/58).
 // W11: found block inside the loop ending in its own `return result`: no change (57).
 // Recommend park.
+// 2026-12-21 (24 -> 1): `int id = list[i]` named as in the matched sibling 0x456FD0 fixes every
+// register and the row load order. Left: the zero-trip `jbe` targets the found path's return copy
+// (the real exit block is laid out last in ours, right after the loop in the original); loop/ret/break
+// /goto/continue shapes and early-check spellings (`== 0`, `!`, `>= 1 {loop}`, none) all 1 or worse.
 WIP_FUNC(0x4575E0)
 int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595420* rec)
@@ -3280,7 +3289,8 @@ int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int
         return result;
     S595420* ch;
     for (int i = 0; i < rec->count_18; i++) {
-        ch = tech_80c->Find_595420(rec->list_1c[i]);
+        int id = rec->list_1c[i];
+        ch = tech_80c->Find_595420(id);
         if (ch) {
             S5953D0Rec* q = tech_80c->Find_5953D0(tech_80c->Count_595540(ch));
             if (q && q->field_0 == *parent)
