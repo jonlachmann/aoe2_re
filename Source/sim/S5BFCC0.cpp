@@ -40,14 +40,18 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 // &flag_04 temp 24. `unsigned char* pf` / `int z` locals: 49.
 #ifndef MATCHED_NATIVE
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 29 -> 6: `cap_1c = count_18` written in both arms of the count > 0 test.
+// 2026-12-21 (wave 2): blk 6 -> 2: `cap_1c = 0` first in the init stores (the original stores +0x1C
+// first) and `cap_1c = count_18` first in the count > 0 arm. Left: VC6 head-merges the two arms' cap
+// stores above the jle; the original stores cap once in the join block after the test (a single
+// store after the if gives that join but #0 then takes ebx: 29).
 WIP_FUNC(0x5BFD10)
 S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
 {
+    cap_1c = 0;
     items_10 = 0;
     owner_00 = owner;
     order_14 = 0;
     count_18 = 0;
-    cap_1c = 0;
     names_08 = 0;
     names_0c = 0;
     accum_20 = 0;
@@ -58,9 +62,9 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
         sub_4BE980(fd, &flag_04, 1);
     sub_4BE980(fd, &count_18, 4);
     if (count_18 > 0) {
+        cap_1c = count_18;
         items_10 = (T5BF470**)operator new(count_18 * 4);
         order_14 = (int*)operator new(count_18 * 4);
-        cap_1c = count_18;
     } else {
         cap_1c = count_18;
     }
