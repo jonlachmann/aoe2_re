@@ -229,10 +229,12 @@ extern int g_740680;
 // the default body: the original's byte table starts at 0xC (`add ecx,-0xc`) and its 0xC slot points
 // at the default block, i.e. two identical arms merged by cross-jumping (`case 0xc: default:` scores 3
 // less but starts the table at 0x2D). The obj-hit position copied into pick through inline X/Y
-// accessors (accessor sweep + cross product of the x/y/z sites): 204 -> 131. Left: the sound-3 tails
+// accessors (accessor sweep + cross product of the x/y/z sites): 204 -> 131; the selection read of
+// the alt2 Find_130 through a world accessor (greedy accessor search): 131 -> 122. Left: the sound-3 tails
 // still cross-jump into more copies than the original's three; 0x64's Pick failure as an else arm.
 static inline float X_5C56B0(G62C7CCObj* o) { return o->x_38; }
 static inline float Y_5C56B0(G62C7CCObj* o) { return o->y_3c; }
+static inline G62C7CCWorld* World_5C56B0(C_vt62C7CC* t) { return t->world_10c; }
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -519,7 +521,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 if (!obj && alt1)
                     obj = Find_130(x, y, &hit, -1, 0, alt1, world_10c->f1a4, 1);
                 if (!obj && alt2)
-                    obj = Find_130(x, y, &hit, -1, 0, alt2, world_10c->f1a4, 1);
+                    obj = Find_130(x, y, &hit, -1, 0, alt2, World_5C56B0(this)->f1a4, 1);
                 if (obj) {
                     if (obj->type_8->type_04 == 0x50 && obj->f1c4)
                         obj = obj->f1c4;

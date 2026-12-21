@@ -45,6 +45,8 @@ C_vt62B214* Create_598360()
 // 2026-12-21 (wave 5, 183 -> 177): the permuter's duplicated cls cases merged back (46/50/56 into the
 // bits & 2 list, 18/43 into one: 177); merging the s cases 0/15/16/17 costs 21. Left: the original keeps
 // actor in ebp and action in di with no zero register (test ebx,ebx); ours has #0 in edi, action in bp.
+// The first test's last actor->owner read through an inline accessor (greedy accessor search): 177 -> 175.
+static inline TlPlayer62B214* Owner_5C2370(TlUnit62B214* u) { return u->owner; }
 WIP_FUNC(0x5C2370)
 TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
@@ -55,7 +57,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master
 
     if ((a8 == 1 || action == 3) && target != 0
         && (target->owner == actor->owner
-            || ((actor->owner->v1c(target->owner->id) && target->owner->v1c(actor->owner->id))))
+            || ((actor->owner->v1c(target->owner->id) && target->owner->v1c(Owner_5C2370(actor)->id))))
         && target->owner->id != 0 && target->state == 2 && target->master->type_04 == 0x50
         && master->type_04 == 0x46) {
         TlUnit62B214* u = target;
