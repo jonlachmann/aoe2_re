@@ -202,6 +202,9 @@ public:
                               int a8, int a9, int a10, int a11);
 };
 #endif
+static inline int W_550C70(T6296A0List* p) { return p->f308; }
+// 2026-12-21 wave 6 (66 -> 4): the inner bounds test reads f308 through an inline accessor (B5's accx5
+// this-member mode, second of two sites; f30c too: 66). Left: two frame slots swapped ([esp+0x24]/[0x30]).
 WIP_FUNC(0x550C70)
 T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5)
 {
@@ -247,7 +250,7 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
             int y0 = (int)(n->Y_40A0F0() - n->Y_40A120());
             int x1 = (int)n->X_40A110() + x0;
             int y1 = (int)n->Y_40A120() + y0;
-            if (x0 < 0 || y0 < 0 || x1 >= f308 || y1 >= f30c)
+            if (x0 < 0 || y0 < 0 || x1 >= W_550C70(this) || y1 >= f30c)
                 continue;
             for (int x = x0; x < x1; x++) {
                 for (int y = y0; y < y1; y++) {
