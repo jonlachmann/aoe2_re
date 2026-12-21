@@ -2037,9 +2037,11 @@ public:
 // `sub 2`, every spelling); with it the bounds are the natural `i < W - 2` / `j < H - 2` (10). Left: the
 // Build_5EC5D0 head: the original loads tbl_60 and tbl_60[ft] before the &tmp lea/pushes and the
 // bestD/fbD stores (named tbl/tv locals, tbl/world accessors, store order: 10-12).
+// 2026-12-21 wave 5 (blk 10 -> MATCH): the Build arguments as two locals, `int tv = tbl_60[ft]; int cols =
+// tbl_cols_5e;` (both, not either alone): the original's IL evaluates tv, cols, then &tmp.
 static inline int W_55F200(VisGrid* g) { return g->w_14; }
 static inline int H_55F200(VisGrid* g) { return g->h_18; }
-WIP_FUNC(0x55F200)
+MATCH_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
     VisGrid* zmap = ((Player55F200*)player_100)->ctx_5278->zmap_88;
@@ -2055,9 +2057,9 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     float fbD = 3.402823466e+38f;
     int tmp;
     int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->terrain_table_6E;
-    TZoneMapData* water = map->bodies_8eec->Build_5EC5D0(
-        ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft],
-        ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e, &tmp);
+    int tv = ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft];
+    int cols = ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e;
+    TZoneMapData* water = map->bodies_8eec->Build_5EC5D0(tv, cols, &tmp);
     int r = sub_5FCA45() % 50;
     for (int i = 1; i < W_55F200(zmap) - 2; i++) {
         for (int j = 1; j < H_55F200(zmap) - 2; j++) {
