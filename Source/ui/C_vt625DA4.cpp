@@ -762,6 +762,7 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned fmt);
 #ifndef MATCHED_NATIVE
+// wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
 WIP_FUNC(0x501F70)
 void C_vt625DA4::DrawSequence_501F70()
 {
@@ -805,7 +806,8 @@ void C_vt625DA4::DrawSequence_501F70()
                         default: font = 0xf; break;
                         }
                         void* fh = *(void**)g_6645c4->Font_41F6A0(font);
-                        void* old = SelectObject(render_area_20->DC_38, fh);
+                        void* dc = render_area_20->DC_38;
+                        void* old = SelectObject(dc, fh);
                         SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                         DrawTextA(render_area_20->DC_38, (const char*)d->text_28, -1, r, 0x10);
                         SelectObject(render_area_20->DC_38, old);
