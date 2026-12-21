@@ -5181,16 +5181,13 @@ extern int g_64d4c8;
 extern "C" char* __cdecl sub_5FF4EC(char* s, int c);   // strchr
 #pragma intrinsic(memset)
 #pragma intrinsic(strcpy)
-// WIP: 784 vs 777 bytes, only the tail merge of the two "back to the previous
-// screen" copies differs: VC6 makes the first copy jump into the last one
-// (the original merges the last into the first). Tried goto fail (moves the
-// block to the end), nested ifs, permute.py (no gain).
-// W9-9: in the original the Load-fail copy is fully merged into the first
-// copy and the QuickSave copy (prev reloaded into esi) partially (jmp into
-// its `call 0x4A2060`); ours merges copies 1/2 into the last one. `fail:`
-// label in copy 1 + goto from copy 2: block moves to the end (274). Likely
-// the SP3/SP5 cross-jump direction: recommend park.
-WIP_FUNC(0x5B84F0)
+// 2026-12-21 (wave 3): MATCH. `ok` is an int (the original zero-extends the
+// Load_0e4 byte with `and eax,0xff` and keeps it in ecx; 9 -> 3), and each of the
+// three "back to the previous screen" copies is `if (prev..) {Set; Destroy;} else
+// M_5B4520(); Hook_421EC0(); return 0;` (3 -> 0): with the shared Hook/return the
+// cross-jump keeps the first copy like the original (script over 3^3 forms of the
+// copies: return-per-arm / if-else / inverted; only all-if-else matches).
+MATCH_FUNC(0x5B84F0)
 int C_vt62C1E0::M_5B84F0(char* name, int a2)
 {
     char buf[260];
@@ -5215,10 +5212,8 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
             g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            Hook_421EC0();
-            return 0;
-        }
-        M_5B4520();
+        } else
+            M_5B4520();
         Hook_421EC0();
         return 0;
     }
@@ -5229,7 +5224,7 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
     Set9D8_421AC0(1);
     for (int i = 0; i < world_41C->player_count_48; i++)
         Clear_422240(i);
-    unsigned char ok = world_41C->Load_0e4(name, a2 ? 3 : 6);
+    int ok = world_41C->Load_0e4(name, a2 ? 3 : 6);
     g_6539ac = 1;
     if (soundSystem_80)
         ((T5B84F0Snd*)soundSystem_80)->busy_5 = 0;
@@ -5237,10 +5232,8 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
             g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            Hook_421EC0();
-            return 0;
-        }
-        M_5B4520();
+        } else
+            M_5B4520();
         Hook_421EC0();
         return 0;
     }
@@ -5270,10 +5263,8 @@ int C_vt62C1E0::M_5B84F0(char* name, int a2)
         if (prev && prev->M_4A2060() && *prev->M_4A2060()) {
             g_66EA48.SetCurrentPanel_49F770(prev->M_4A2060(), 0);
             g_66EA48.DestroyPanel_49F960("Status Screen");
-            Hook_421EC0();
-            return 0;
-        }
-        M_5B4520();
+        } else
+            M_5B4520();
         Hook_421EC0();
         return 0;
     }
