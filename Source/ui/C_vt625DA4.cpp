@@ -753,6 +753,8 @@ void C_vt625DA4::BuildCustom_501EB0()
 // main/full-redraw order, permute (6x60, no gain).
 // W9-6: logic re-checked against the asm (b74 tail, bounding box, level):
 // matches. `(unsigned)draw_mode_b74 == 1u`: no change (226).
+// wave 3 2026-12-21 (blk 98 -> 86): both SelectObject font handles named (`fh`, only both at once
+// move it: 99/100 one at a time). prioscan (old source): _y1$=12 with _x1$=892 gives 54.
 extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s);
 extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
@@ -802,7 +804,8 @@ void C_vt625DA4::DrawSequence_501F70()
                         case 0: font = 0xf; break;
                         default: font = 0xf; break;
                         }
-                        void* old = SelectObject(render_area_20->DC_38, *(void**)g_6645c4->Font_41F6A0(font));
+                        void* fh = *(void**)g_6645c4->Font_41F6A0(font);
+                        void* old = SelectObject(render_area_20->DC_38, fh);
                         SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                         DrawTextA(render_area_20->DC_38, (const char*)d->text_28, -1, r, 0x10);
                         SelectObject(render_area_20->DC_38, old);
@@ -871,7 +874,8 @@ void C_vt625DA4::DrawSequence_501F70()
                     case 0: font = 0xf; break;
                     default: font = 0xf; break;
                     }
-                    void* old = SelectObject(pic_area_b7c->DC_38, *(void**)g_6645c4->Font_41F6A0(font));
+                    void* fh = *(void**)g_6645c4->Font_41F6A0(font);
+                    void* old = SelectObject(pic_area_b7c->DC_38, fh);
                     SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                     DrawTextA(pic_area_b7c->DC_38, (const char*)d->text_28, -1, r, 0x10);
                     SelectObject(pic_area_b7c->DC_38, old);
