@@ -405,7 +405,10 @@ extern char g_662be0[];
 // when &buf is picked. `int pl = ...curr_player_94;` before the call reproduces lea esi at site 1
 // but computes pl first (mov edx,[ecx+0x41c]; movsx eax) and shifts the later picks (13). A
 // function-scope `char* cmd = buf` is copy-propagated (4).
-WIP_FUNC(0x44E450)
+// 2026-12-21 (blk 4 -> MATCH): the world read through an inline accessor at all six sites
+// (scratchpad acc2 sweep; first site alone 2, the others alone 4).
+static inline C_vt62D238* World44E450() { return g_6645c4->world_41C; }
+MATCH_FUNC(0x44E450)
 int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
 {
     char buf[68];
@@ -428,7 +431,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
                 if (edit_8a4->GetText_4B32E0() && *edit_8a4->GetText_4B32E0()) {
                     strcpy(buf, edit_8a4->GetText_4B32E0());
                     if (buf[0]) {
-                        if (!g_6645c4->slot_023(g_6645c4->world_41C->curr_player_94, buf)) {
+                        if (!g_6645c4->slot_023(World44E450()->curr_player_94, buf)) {
                             if (g_6645c4->Get9AA_4217C0())
                                 Send_44ED50(buf);
                             else {
@@ -471,7 +474,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
                     g_6645c4->Hook_41F730(0, 0);
                 g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
                 g_66EA48.DestroyPanel_49F960("Send Message Dialog");
-                if (buf[0] && !g_6645c4->slot_023(g_6645c4->world_41C->curr_player_94, buf)) {
+                if (buf[0] && !g_6645c4->slot_023(World44E450()->curr_player_94, buf)) {
                     if (g_6645c4->Get9AA_4217C0()) {
                         Send_44ED50(buf);
                         return 1;
@@ -492,7 +495,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             to_884[2]->SetState_F4(0);
             to_884[3]->SetState_F4(1);
         } else if (who == to_884[0]) {
-            C_vt622368* me = g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            C_vt622368* me = World44E450()->players_4c[World44E450()->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
@@ -505,7 +508,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             Apply_44EB40();
             return 1;
         } else if (who == to_884[1]) {
-            C_vt622368* me = g_6645c4->world_41C->players_4c[g_6645c4->world_41C->curr_player_94];
+            C_vt622368* me = World44E450()->players_4c[World44E450()->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
