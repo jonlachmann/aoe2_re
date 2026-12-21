@@ -2784,3 +2784,14 @@ force over which variable each loop uses or the order of independent increments.
   WIPs: one 83 -> 82), a value local at each member-read site (namep.py, 51 WIPs), statement-order
   permutation of adjacent simple statements (sperm.py, 30 WIPs up to blk 30), a shared inline helper for 0x549B20's two
   no-target copies (9 -> 9..44), backward/forward gotos for 0x53FE60's head (28 -> 42).
+- (agent A) **Run both accx modes over every WIP, parked ones included: three MATCHes in one TU.** The
+  member-read accessor sweep (C4/t/accx.py, default and MODE=self) gave 0x4556E0 (parked 83 -> MATCH: one
+  of eight `rows_804` reads, the strncat destination, through `static inline TTechRow* Rows(C* p)`; the
+  next two sites alone match too, all eight or the others do not), 0x459E20 (parked 17 -> MATCH:
+  `self->fe4c` in the SetScrollX arguments; wave 3 had tried `self->fee4` there) and 0x455930 (47 -> 2:
+  `fdd8` through an accessor at the second of two sites), plus 0x4712D0 28 -> 20. It is slow on the big
+  game TUs (a few WIPs per hour); running the list from both ends in two scratch copies halves the wait.
+- **`jcc exit; jmp top` at the bottom of a loop = a do-while (0x455930, 2 -> MATCH).** The
+  first-used-cell search `for (r = 0; r < 5; r++) for (k ..) if (..) { ..; goto next; }` compiled to `jl
+  top; jmp next` where the original has `jge next; jmp top`; `r = 0; do { ..; r++; } while (r < 5);` gives
+  the original's polarity (for, while, top-exit, `!=`, found-flag and goto-out shapes all stayed at 2).
