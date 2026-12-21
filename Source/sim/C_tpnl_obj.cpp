@@ -2061,6 +2061,10 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 // Tried alias u before b4==0x50 outer block (24), scoped master_08 pointer for b4 test (10),
 // alias u inside b4 block before object_state/hp (24).
 // W13: early u at block/outer start (24), remove u alias (95), guided baseline --force, test alias o (10); drop.
+// 2026-12-21 (wave 4, 10 -> 3): the type-0x50 test reads obj_854 through a slot pointer (`O5AADObj** pu`)
+// and u = obj_854 is defined right inside that test and used for the state and Hp reads (orig edi). Left:
+// the original copies the type test's load into edi (`mov edi,eax`), ours reloads obj_854 (no pu: the
+// reload too, 24; u = *pu, pu inside the arm: 3); and one rr pick at the final v_0c4 call (eax vs edx).
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {
@@ -2186,13 +2190,15 @@ int C_tpnl_obj::HandleIdle_5AAD10()
         }
     }
     if (!a || !b) {
-        if (obj_854->master_08->type_04 == 0x50) {
-            if (obj_854->object_state_48 != b878) {
+        O5AADObj** pu = &obj_854;
+        if ((*pu)->master_08->type_04 == 0x50) {
+            O5AADObj* u = obj_854;
+            if (u->object_state_48 != b878) {
                 b = 1;
                 goto tail;
             }
             if (!a || !b) {
-                short hp = obj_854->Hp_52F7A0();
+                short hp = u->Hp_52F7A0();
                 if (hp != f87c) {
                     a = 1;
                     if (hp > 99.0f) {
@@ -2201,7 +2207,6 @@ int C_tpnl_obj::HandleIdle_5AAD10()
                     }
                 }
             }
-            O5AADObj* u = obj_854;
             if (!a || !b) {
                 u->v_36c((short*)&act, &x, &y, 0, 0);
                 if ((short)act != 0x67 && (short)act != 0x66 && (short)act != 0x7b && (short)act != 0x7c && (short)act != 0x7d) {

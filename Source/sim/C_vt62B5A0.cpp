@@ -4701,13 +4701,16 @@ void C_vt62B5A0::M_5A3E00()
 // int-typed reload, one && condition. Park candidate.
 // close-0: same copy pattern as 0x48C240 and 0x50A060; (pp = c->proto_08)->,
 // inline Cls(c)/Cls(proto), a reference, char* offset, ternary: all 6.
-WIP_FUNC(0x5A3E70)
+// MATCH 2026-12-21 (wave 4, blk 6 -> 0): the class test reads the proto through a slot pointer
+// (`TB5Proto** pp = &c->proto_08; (*pp)->class_16`): the original's `mov ecx,eax` copy of the proto.
+MATCH_FUNC(0x5A3E70)
 void C_vt62B5A0::Unload_5A3E70(TB5Obj* o)
 {
     if (o && o->proto_08->type_04 == 0x50 && o->kids_24) {
         for (int i = o->kids_24->count_04 - 1; i >= 0; i--) {
             TB5Obj* c = o->kids_24->items_00[i];
-            if (c->proto_08->type_04 == 0x46 && c && c->proto_08->class_16 == 4) {
+            TB5Proto** pp = &c->proto_08;
+            if (c->proto_08->type_04 == 0x46 && c && (*pp)->class_16 == 4) {
                 if (!o->M_530460(c, c->f_18c, c->f_190))
                     return;
                 c->b_184 = 1;
