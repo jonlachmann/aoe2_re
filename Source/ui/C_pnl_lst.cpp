@@ -660,9 +660,14 @@ struct T4B1E60Area {
 // (0x0007). A named `int* pw = &text_w_110` (0..7 pads) is copy-propagated
 // back into the temp (12 lines). Needs the +0x110 temp id = 3 mod 4. SymPad
 // scan 0..65: flat.
-WIP_FUNC(0x4B1E60)
+// wave 5 2026-12-21 (parked, blk 2 -> MATCH): `C_vt622744* self = this;` as the first statement and
+// `int old = self->drop_state_108;` (accx MODE=self sweep: one self-> read at any of ~10 early sites
+// matches). The named self symbol and its one load shift the CSE temp ids so +0x110 keys first (the
+// SIB rule in this file's W10 note).
+MATCH_FUNC(0x4B1E60)
 void C_vt622744::SetDropState_4B1E60(int v)
 {
+    C_vt622744* self = this;
     if (v == drop_state_108)
         return;
     T4B1E60Pnl* parent = (T4B1E60Pnl*)parent_40;
@@ -684,7 +689,7 @@ void C_vt622744::SetDropState_4B1E60(int v)
         pw = render_area_20->Width;
         ph = render_area_20->Height;
     }
-    int old = drop_state_108;
+    int old = self->drop_state_108;
     drop_state_108 = 0;
     if (v == 1)
     {
