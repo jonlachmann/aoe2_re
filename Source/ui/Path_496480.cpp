@@ -1023,10 +1023,16 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 // 2026-12-21 wave 5: took that vertex_20 accessor (379 -> 373).
 static inline float NY496480(Node_496480* p) { return p->y; }
 static inline int NV496480(Node_496480* p) { return p->vertex_20; }
+// 2026-12-21 wave 6 (373 -> 361): accgreedy: n->x at the bounds test, node->x at the goal
+// distance, vertex_20 at the goalObs Find and na->g_18 at the open-list compare through
+// accessors (364); slotcombo: the map Set_49C2F0 call through a slot pointer (361).
+static inline float NX496480(Node_496480* p) { return p->x; }
+static inline float NG496480(Node_496480* p) { return p->g_18; }
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
 {
+    Map_496480** pp_map = &map;
     if (!keepBounds) {
         b0 = -1;
         b4 = -1;
@@ -1068,7 +1074,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
 
     Clear_494D00(0x100);
     if (radius > g_61c584)
-        map->Set_49C2F0(1, g_621e08 * radius);
+        (*pp_map)->Set_49C2F0(1, g_621e08 * radius);
     else
         map->Set_49C2F0(0, 0.0f);
     map->Reset_49BCC0();
@@ -1267,7 +1273,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                 goto done;
             Node_496480* n;
             for (n = node; n; n = n->next) {
-                if (n->x < radius || map->w - radius < n->x || n->y < radius || map->h - radius < n->y) {
+                if (NX496480(n) < radius || map->w - radius < n->x || n->y < radius || map->h - radius < n->y) {
                     Remove_495F80(0, node);
                     break;
                 }
@@ -1288,7 +1294,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     goto finish;
                 }
             } else {
-                float ex = node->x - goal.x;
+                float ex = NX496480(node) - goal.x;
                 float ey = node->y - goal.y;
                 if (ex * ex + ey * ey <= (radius + range) * (radius + range) + g_621dd0) {
                     found = 1;
@@ -1311,7 +1317,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                     found = 1;
                     goto finish;
                 }
-                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(node->vertex_20) >= 0) {
+                if (goalObs >= 0 && goalObs == node->obstacle_1c && hasSub && obs[goalObs]->Find_4937A0(NV496480(node)) >= 0) {
                     goalIdx = obs[goalObs]->Find_4937A0(NV496480(node));
                     if (goalIdx < 0)
                         node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
@@ -1349,7 +1355,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
                         b = 0;
                 }
                 if (cnt % 2 == 1) {
-                    if (na && (!nb || na->g_18 < nb->g_18))
+                    if (na && (!nb || NG496480(na) < nb->g_18))
                         Add_495AD0(0, 1, na, &obs[hitObs]->pts[a], &goal, hitObs, a, -1, 0);
                     else if (nb)
                         Add_495AD0(0, 1, nb, &obs[hitObs]->pts[b], &goal, hitObs, b, -1, 0);
