@@ -2298,3 +2298,27 @@ force over which variable each loop uses or the order of independent increments.
   docs/guided_search.md: make the scratch copy's docs/ a real copy, not a symlink.
 - Permuter "swapped fx/fy initialization" comments are worth undoing even in far WIPs: 0x480C20 had both the
   entry zero stores and case 1's two stores in reverse binary order (99 -> 98, small but a real fix).
+- (agent B, ui screens) **Name call results passed as call arguments, many at once (0x518C20 33 -> MATCH,
+  0x507F10 parked 7 -> MATCH, 0x4F3B70 152 -> 71).** `e->SetE(k, L->Value(L->Sel()))` -> `v = L->Value(
+  L->Sel()); e->SetE(k, v);`. A named *call result* becomes its own range (a named arithmetic expression
+  folds and moves nothing), so the block gains one referenced range and every range used there rises.
+  It is a threshold effect: in 0x518C20 one to five named cases left blk 33, any six or more matched (e
+  rose over the strcmp temps); in 0x507F10 any six of ten named results flipped the tab parameter's split.
+  guided_search's single name_arg never shows it. A small script (scratchpad agent B `namecalls2.py`): find
+  statements whose argument is a call, name it as `{ int r = call(..); f(r); }` (type from a VC6 C2440
+  probe when int does not compile), compile each alone to drop invalid ones, then all at once and a greedy
+  pass. Check the result against the binary: in 0x4F3B70 the arm that moved the priorities is not the
+  original's (it loads the vtable before the argument call, i.e. the nested form), and 0x4F8000 went 66 -> 21
+  by blk only through a cross-jump side effect of reordering GetString before PlayerName (flat 79 -> 88,
+  wrong order: not committed).
+- **New names in a symbol-counter TU shift its pads**: the ten names above moved 0x51A2E0 (C_scr_sed.cpp,
+  kSymPad51A2E0) 90 -> 94; a 0..40 enumerator scan gave 90 at 2/3/9/10/12/13/18/21/23/30 (now 21). Re-scan
+  the TU's SymPad after adding locals to any body in it.
+- **What-if before judging a faithful shape by its blk (0x4C7900, 113 -> 97).** The faithful dispatch (one
+  SetFrame call, branchy case 3) had been rejected for its flat diff; by blk it already beat the permuted form,
+  and `whatif.sh` with `_cmd$` forced low gives 51 for it but 92 for the old `?:` case 3: the shape is right
+  and the remaining lever is cmd's colour priority.
+- **An array-size hint in the frame (0x4F4920).** The num/spec frame slots: with the original sizes
+  (spec[260] at the lower address, num[256]) the key refs*1000/size ties at 7 for both (2 refs each), so the
+  quicksort order is not decided by the arrays' refs; declaration order (120 permutations) moves nothing.
+  num[260]/spec[256] gives blk 8 (vs 10) but the wrong sizes; not committed.
