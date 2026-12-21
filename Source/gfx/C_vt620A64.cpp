@@ -2471,6 +2471,11 @@ void C_vt620A64::PickResponders_46F7B0(C_vt61CE24* target)
 // temp 60 / i 62; function-scope u, && form, a TUGPathVt local, a tid local, an inline
 // id getter (worse), a copy of t for OrderTask: no flip.
 // WIP: 32 instructions differ (was 34; permute: parenthesised u->F_474800()). Left: register swap (target ebx vs index ebp spilled to busy home).
+// 2026-12-21 (23 -> 11): prioscan: t's priority 54 -> 61 (above the Path vptr temp) is the fix (blk 5);
+// block-scoped `tid`/`id` locals in the InRange test raise that block's N and give the original's
+// t/ebx, vptr/ebp, i/busy-home roles. Left: one rr pick: the original's InRange block loads t->id_04
+// as an rr pick (edx) before the ids_D8 base (eax); ours picks the base first (pickdiff phase break at
+// pick 4). Tried the other local orders, id at loop top, cid/uid locals, a tp copy: 13..46.
 WIP_FUNC(0x46FA60)
 void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
@@ -2482,8 +2487,9 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
     for (int i = 0; i < count_D0; i++) {
         if (!CanJoin_46C4B0(ids_D8[i]))
             continue;
-        if (!InRange_46C770(ids_D8[i], t->id_04))
-            continue;
+        { int tid = t->id_04; int id = ids_D8[i];
+        if (!InRange_46C770(id, tid))
+            continue; }
         C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
