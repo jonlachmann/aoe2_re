@@ -4243,10 +4243,13 @@ extern void __cdecl sub_5F90B0(void* p);
 #endif
 // WIP: 140 instructions differ (was 175; permute: decl reorders, expanded id -= 0x14, temp tmp1, ++i, paren remove sel condition, comm swap 10==f17c4, swapped flag declaration/List call; cleaned pads, tmp1, paren around 0x14). Left: register/scheduling differences.
 // WIP: 138 instructions differ (was 140; permute: moved int n decl before bt->overrideId2_144 and field pointer fp1 for f121c->f0 kept for gain; cleaned neutral tmp1). Left: register/scheduling differences.
+// wave 6 2026-12-21 (blk 139 -> 131): the three block-scoped `short k = SlotIndex..` locals as one
+// function-scope `short k` (scratchpad B6/tools/hoistdecl.py; any single one alone: no change).
 WIP_FUNC(0x4E6C30)
 void C_scr_game::M_4E6C30()
 {
 #ifndef MATCHED_NATIVE
+    short k;
     ResetButtons_4DF9A0();
     SGPlayer* player = (SGPlayer*)g_6645c4->CurrentPlayer_41F840();
     SGSelObj* sel;
@@ -4278,7 +4281,7 @@ void C_scr_game::M_4E6C30()
                         id = id - 0x14;
                     g_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
                     M_4DFA70(row, &f1220[i], 0x12, obj->f_e);
-                    short k = SlotIndex_4DFC90(id);
+                    k = SlotIndex_4DFC90(id);
                     k = SetupButton_4DFF50(train_shape_1024, k, f1220[i].f6, 0x12, f1220[i].idx_4,
                                             obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
                     C_tpnl_btn* bt = btn_1074[k];
@@ -4311,7 +4314,7 @@ void C_scr_game::M_4E6C30()
                             pic2 = 0xa099;
                         }
                         M_4DFA70(row, &f121c[i], 0x11, pic);
-                        short k = SlotIndex_4DFC90(id);
+                        k = SlotIndex_4DFC90(id);
                         SRec1224* r = &f121c[i];
                         SetupButton_4DFF50(research_shape_1020, k, r->f6, 0x11, r->idx_4, pic2, 0,
                                       player->tech_102c->M_591B47(f121c[i].idx_4), 0, (int)buf, (int)row,
@@ -4346,7 +4349,7 @@ void C_scr_game::M_4E6C30()
                                                     0x200);
                             M_4DFA70(row, f121c, 0x11, player->tech_102c->M_5917DC(f121c->idx_4));
                             SRec1224* r = f121c;
-                            short k = SlotIndex_4DFC90(player->tech_102c->M_59181A(f121c->idx_4));
+                            k = SlotIndex_4DFC90(player->tech_102c->M_59181A(f121c->idx_4));
                             SetupButton_4DFF50(research_shape_1020, k, r->f6, 0x11, r->idx_4,
                                           player->tech_102c->M_5917DC(f121c->idx_4) + 0x4e20, 0,
                                           player->tech_102c->M_591B47(r->idx_4), 0, (int)buf, (int)row, 1);
