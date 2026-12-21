@@ -360,9 +360,13 @@ extern int g_637870[];            // zeros (no preflag)
 // big-values Huffman walk has its refill path moved to the function end.
 // Reconstructed from the asm; not differentially tested.
 // WIP: 1001 instructions differ (was 1005; permute: swapped m/scf assignments in mixed/short branches, paren remove *scf++ + *pretab++ << shift, split i into i_s1; rejected candidate 589 dropping XK_IFBIT in a&4/a&1 ternaries and swapping m/i across loops that mutate m/xrpnt; restored blocks, m before loops and i pointer diff after block; removed mc split, cleaned dead i_s1 init/restore; kept i_s1 split for gain). Left: register/scheduling differences.
+// 2026-12-21 wave 6 (728 -> 715): the two block-scoped `int* scf` and `pretab` at function scope (block-scope
+// hoist sweep, greedy).
 WIP_FUNC(0x5F5C60)
 void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
 {
+    int* pretab;
+    int* scf;
     XkGr* g = &s->gr[gr][ch];
     int part2remain = g->len_0 - g->part2_4;
     float v = 0;
@@ -397,7 +401,6 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
         int cb = 0;
         int lim, step, isshort;
         XkSfb* m;
-        int* scf;
         if (g->mixed_1c != 0) {
             lim = 8;
             step = 1;
@@ -557,8 +560,8 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
             xrpnt += step;
         }
     } else {
-        int* pretab = g->pre_48 != 0 ? g_637818 : g_637870;
-        int* scf = g->sfl_f0;
+        pretab = g->pre_48 != 0 ? g_637818 : g_637870;
+        scf = g->sfl_f0;
         float* gain = g_639808 - g->gain_c;
         XkSfb* m;
         if (s->ms_584 != 0)
