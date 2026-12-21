@@ -57,12 +57,12 @@ extern PObs_4A7720* g_66db74;
 struct PList_4A7720 { char pad[0xc]; int count; char pad10[0xc]; int field_1c; };
 
 MATCH_FUNC(0x4A7720)
-int __cdecl sub_4A7720(Pt3_496480* from, Pt3_496480* to, float radius, float range, int targetId,
+int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, int targetId,
                        int* ids, int nids, int a7, int a8, PList_4A7720* path, float* weights,
                        char keepBounds, int a12)
 {
     C_vt627094* t;
-    if (targetId != -1 && (t = ((C_vt627094*)World_4A7720()->GetObject_5EA420(targetId))) != 0
+    if (targetId != -1 && (t = World_4A7720()->GetObject_5EA420(targetId)) != 0
         && t->Dist_52B510(from->x, from->z, from->y) - radius <= range)
     {
         if (path)
@@ -137,7 +137,7 @@ public:
 extern int g_66F640[2];
 extern "C" double __cdecl sqrt(double);
 MATCH_FUNC(0x4A7900)
-int __cdecl sub_4A7900(C_vt627094* u, int id, Pt3_496480 from, Pt3_496480 to, float range,
+int __cdecl sub_4A7900(C_vt627094* u, int id, Vector3 from, Vector3 to, float range,
                        float* len, int a7, int a8, char quick, int a9, char keepBounds)
 {
     C_vt6213C0* map = World_4A7720()->map_34;
@@ -158,7 +158,7 @@ int __cdecl sub_4A7900(C_vt627094* u, int id, Pt3_496480 from, Pt3_496480 to, fl
     float dz, dx, d;
     C_vt627094* t = 0;
     if (id != -1)
-        t = (C_vt627094*)World_4A7720()->GetObject_5EA420(id);
+        t = World_4A7720()->GetObject_5EA420(id);
     PList_4A7900 pts(-1);
     int big = 0;
     if (t && (t->master_08->id_10 == 0x2d || t->master_08->cls_16 == 0x21))

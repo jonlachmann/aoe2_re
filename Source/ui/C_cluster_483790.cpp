@@ -297,7 +297,7 @@ char C_cluster_483790::FindPath_483F00(C_cluster_483790_Path* path, float sx, fl
                                        float gx, float gy, float r1, float r2, int unused,
                                        int nblk, int* blk)
 {
-    C_cluster_483790_Pt pt;
+    Vector3 pt;
     pt.x = 0;
     pt.y = 0;
     pt.z = 0;

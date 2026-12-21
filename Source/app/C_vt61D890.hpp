@@ -13,7 +13,8 @@ struct S413Note;              // notify record (0x18 bytes)
 struct S413Ord;               // order record (0x24 bytes)
 struct S413Ent { int a; unsigned int t; };
 struct S413Pos { float x, y; char pad_08[8]; };
-struct S413Pt { float x, y, z; };   // by-value point (unit slot +0x23C result)
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
+// by-value point (unit slot +0x23C result)
 class TPtList_4A6E60;         // ui/C_cluster_494560.hpp
 
 void* __cdecl sub_5F8F60(int);
@@ -78,7 +79,7 @@ public:
     int Notify_413540(int caller, int recip, int type, int p1, int p2, int p3);
     void F_4135D0_4135D0(float x, float y, char f);
     int F_4137C0_4137C0(int a);
-    int PickTarget_413810(S413Pt pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
+    int PickTarget_413810(Vector3 pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
                  char keep);   // 0x413810 pick a target
 
     int F_413790_413790(int a);

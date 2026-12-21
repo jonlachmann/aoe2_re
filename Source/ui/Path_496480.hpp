@@ -12,18 +12,18 @@
 extern float g_621e08;
 extern float g_621dd0;
 
-struct Pt3_496480 { float x; float y; float z; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 
 class Path_496480 {
 public:
     char pad0[0xc];
     int count;          // +0x0c
     int pad10;          // +0x10
-    Pt3_496480* pts;    // +0x14
+    Vector3* pts;    // +0x14
     float cost;         // +0x18 chain cost (0x497620)
     char pad1c[0x34 - 0x1c];
-    void Append_4A6FF0(Pt3_496480* p);
-    void Append_4A6F50(Pt3_496480* p);
+    void Append_4A6FF0(Vector3* p);
+    void Append_4A6F50(Vector3* p);
     void Truncate_4A7060(int n);
 };
 class Node_496480 {

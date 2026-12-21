@@ -86,7 +86,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
         for (int i = 0; i < n; i++)
             AddIgnore_494BF0(ids[i]);
         for (int j = 0; j < n; j++) {
-            C_vt627094* u = ((C_vt627094*)g_app_6645c4->World()->GetObject_5EA420(ids[j]));
+            C_vt627094* u = g_app_6645c4->World()->GetObject_5EA420(ids[j]);
             if (u && u->master_08 && u->master_08->radius_x_34 == 0.5f && u->master_08->radius_y_38 == 0.5f) {
                 if ((float)fmod(u->world_x_38, 1.0) == g_61c588 && (float)fmod(u->world_y_3c, 1.0) == g_61c588) {
                     int x = (int)floor(u->world_x_38);
@@ -237,7 +237,7 @@ bool Path_496480_Sys::Walk_496040(bool a, Node_496480* n, Pt2_496480* g, Pt2_496
     return found;
 }
 
-static inline void SetPt3_496100(Pt3_496480* q, float x, float y, float z)
+static inline void SetPt3_496100(Vector3* q, float x, float y, float z)
 {
     q->x = x;
     q->z = z;
@@ -254,7 +254,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
     map->Line_49BF00(s->x, s->y, g->x, g->y, p7);
     map->Scan_49CF60(s->x, s->y, g->x, g->y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
     if (nHits == 0 || (nHits == 1 && id >= 0 && hits[0]->id == id)) {
-        Pt3_496480 q;
+        Vector3 q;
         SetPt3_496100(&q, s->x, 0.0f, s->y);
         path->Append_4A6FF0(&q);
         SetPt3_496100(&q, g->x, 0.0f, g->y);
@@ -301,7 +301,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
             map->Line_49BF00(t.x, t.y, g->x, g->y, p7);
             map->Scan_49CF60(t.x, t.y, g->x, g->y, 0x40, &nHits, hits, maxHits, p10, p11, p12);
             if (nHits == 0 || (nHits == 1 && id >= 0 && hits[0]->id == id)) {
-                Pt3_496480 q;
+                Vector3 q;
                 SetPt3_496100(&q, s->x, 0.0f, s->y);
                 path->Append_4A6FF0(&q);
                 q.x = t.x;
@@ -317,7 +317,7 @@ bool Path_496480_Sys::Direct_496100(Pt2_496480* s, Pt2_496480* g, int p7, int id
     return 0;
 }
 
-static inline void SetPt3_497C80(Pt3_496480* q, float x, float y, float z)
+static inline void SetPt3_497C80(Vector3* q, float x, float y, float z)
 {
     q->x = x;
     q->z = z;
@@ -340,7 +340,7 @@ void Path_496480_Sys::Build_497C80(Path_496480* path, Node_496480* n, int p7, in
             m = m->next;
     }
     for (m = n; m; m = m->next) {
-        Pt3_496480 q;
+        Vector3 q;
         SetPt3_497C80(&q, m->x, 0.0f, m->y);   // path points are (x, 0, y)
         path->Append_4A6F50(&q);
     }
@@ -943,7 +943,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
                 int n = *cnt;
                 int j;
                 for (j = 0; j < n; j++) {
-                    Pt3_496480* last = &paths[j].pts[paths[j].count - 1];
+                    Vector3* last = &paths[j].pts[paths[j].count - 1];
                     if (Abs_495AD0(node->x - last->x) < 0.01f && Abs_495AD0(node->y - last->z) < 0.01f) {
                         if (paths[j].cost < node->g_18)
                             goto next;
@@ -995,7 +995,7 @@ void Path_496480_Sys::Reset_497D60()
         *(int*)((char*)c4 + off + 0xc) = 0;
 }
 
-inline float D2P_496480(Pt3_496480* p, Pt2_496480* g)
+inline float D2P_496480(Vector3* p, Pt2_496480* g)
 {
     float dx = p->x - g->x;
     float dy = p->z - g->y;
@@ -1380,7 +1380,7 @@ finish:
         }
         result = 2;
         {
-            Pt3_496480* last = &path->pts[path->count - 1];
+            Vector3* last = &path->pts[path->count - 1];
             float t = last->x - start.x;
             *(int*)&t &= 0x7fffffff;
             if (t < g_61d998) {

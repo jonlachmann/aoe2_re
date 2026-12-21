@@ -660,7 +660,7 @@ bool C_vt6222D4::Blocked_4A9680(int x, int y, int* ids, int n)
 // cl register holds the previous dir). The orig frame has 4 more bytes above
 // the point local: a 16-byte point type reproduces it; `? true : false` gives
 // the test/setne return.
-struct P3_9710 { float x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 struct Obj_9710 { char pad[0x40]; float f40; };
 struct Pos_9710 { unsigned char x, y; };
@@ -708,7 +708,7 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
     p.x = x + 0.5f;
     p.y = y + 0.5f;
     p.z = obj->f40;
-    P3_9710 t;
+    Vector3 t;
     field_ce638 = 0;
     while (x0 != x || y0 != y)
     {

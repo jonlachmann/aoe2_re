@@ -2701,7 +2701,6 @@ void C_vt627428::M_531BC0(int a1)
 // (skipping this and both ends, margin 0.4) for live units and counts those
 // the owner treats as allied (vtable +0x1C == 1). Guest-only (g_66db74 view).
 #ifndef MATCHED_NATIVE
-struct V3_531BF0 { float x, y, z; };
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class U531BF0 {
@@ -2725,7 +2724,7 @@ public:
     virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37();
     virtual void w38(); virtual void w39(); virtual void w3a(); virtual void w3b(); virtual void w3c(); virtual void w3d(); virtual void w3e(); virtual void w3f();
     virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47();
-    virtual V3_531BF0 Pos_23C();                                    // +0x23C
+    virtual Vector3 Pos_23C();                                    // +0x23C
     int id_04;                    // +0x04
     C_vt62B0A8* master_08;           // +0x08
     C_vt622368* owner_0c;       // +0x0C
@@ -2752,8 +2751,8 @@ void C_vt627428::M_531BF0()
     if (object_state_48 != 2)
         return;
     if (field_240 == 1) {
-        *(V3_531BF0*)&field_224[0] = ((U531BF0*)table[0])->Pos_23C();
-        *(V3_531BF0*)&field_224[3] = ((U531BF0*)table[1])->Pos_23C();
+        *(Vector3*)&field_224[0] = ((U531BF0*)table[0])->Pos_23C();
+        *(Vector3*)&field_224[3] = ((U531BF0*)table[1])->Pos_23C();
         field_240 = 0;
     }
     if (field_23C == 1 && master_08->height_3c > g_61d998)
@@ -5352,7 +5351,7 @@ class Vt52DA70 {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c) VS627428(d0) VS627428(d1)
     VS627428(d2) VS627428(d3)
-    virtual void Set_88(int a, int b);                              // +0x88
+    virtual void Set_88(int a, float b);                              // +0x88
 };
 MATCH_FUNC(0x52DA70)
 void C_vt627428::M_52DA70()
@@ -5672,12 +5671,9 @@ public:
     virtual void V00();
     char pad_04[0x170 - 4];
 };
-struct Vec532CD0 {
-    float x, y, z;
-};
 class U_532CD0 : public B532CD0 {
 public:
-    Vec532CD0 f170;            // +0x170
+    Vector3 f170;            // +0x170
     short f17c; char p17e[2];  // +0x17C
     int f180;                  // +0x180
     unsigned char f184; char p185[3];
@@ -5715,7 +5711,7 @@ public:
 };
 class U_532DE0 : public B532DE0 {
 public:
-    Vec532CD0 f170;            // +0x170
+    Vector3 f170;            // +0x170
     short f17c; char p17e[2];  // +0x17C
     int f180;                  // +0x180
     unsigned char f184; char p185[3];

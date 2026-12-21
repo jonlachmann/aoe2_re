@@ -902,7 +902,7 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
 // (0x6D) and moves each to the site map's (+0x1658) better target; phase 1
 // retargets ungrouped candidates (+0x118); phase 3 the +0xF8 units when
 // nothing was retargeted. +0x1084 phase, +0x1088 resume index.
-struct T582250Pt { float x; float z; float y; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 
 static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
 {
@@ -938,8 +938,8 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                         break;
                     if (g->type_48 == 0x64
                         && (g->sub_f8 == 0 || g->sub_f8 == 1 || g->sub_f8 == 2 || g->sub_f8 == 0x12)) {
-                        T582250Pt p = *(T582250Pt*)&g->f194;
-                        float d = town->Dist_52B510(p.x, p.y, 0); if (d < (float)f2d0 * 1.2f) {
+                        Vector3 p = *(Vector3*)&g->f194;
+                        float d = town->Dist_52B510(p.x, p.z, 0); if (d < (float)f2d0 * 1.2f) {
                             int cur = -1;
                             if (g->sub_f8 == 2) {
                                 int id = g->f_fc;

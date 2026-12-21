@@ -21,7 +21,7 @@ struct TUGNode {
     int type_00;                  // +0x00 (0x2712 = re-lay the formation)
     int field_04;                 // +0x04
     int arg_08;                   // +0x08
-    Three46 pos_0c;               // +0x0C
+    Vector3 pos_0c;               // +0x0C
     unsigned time_18;             // +0x18 world time it fires
     TUGNode* next_1c;             // +0x1C
     TUGNode* prev_20;             // +0x20
@@ -75,14 +75,14 @@ public:
     virtual int Update_46B270();      // +0xA8 0x46B270 per-tick group update
 
     float pos_04[3];              // +0x04 group position (Ref_46A900)
-    Three46 dir_10;               // +0x10 heading (Ref_46A940)
+    Vector3 dir_10;               // +0x10 heading (Ref_46A940)
     char pad_1c[0x34 - 0x1c];
-    Three46 pos_34;               // +0x34 position (set with +0x04 by 0x46A910)
-    Three46 vec_40;               // +0x40
-    Three46 vec_4c;               // +0x4C
-    Three46 vec_58;               // +0x58
-    Three46 field_64;             // +0x64
-    Three46 field_70;             // +0x70
+    Vector3 pos_34;               // +0x34 position (set with +0x04 by 0x46A910)
+    Vector3 vec_40;               // +0x40
+    Vector3 vec_4c;               // +0x4C
+    Vector3 vec_58;               // +0x58
+    Vector3 field_64;             // +0x64
+    Vector3 field_70;             // +0x70
     char pad_7C[0x94 - 0x7C];
     float field_94;               // +0x94
     float field_98;               // +0x98
@@ -110,7 +110,7 @@ public:
     int pending_F4;                 // +0xF4
     int active_stance_F8;                 // +0xF8 stance in use (0x46C910)
     unsigned int flags_FC;        // +0xFC state bits (0x620960.. masks)
-    Three46 goal_100;             // +0x100 goal point (0x46D390)
+    Vector3 goal_100;             // +0x100 goal point (0x46D390)
     union { int field_10C; float centre_y_10C; };   // +0x10C waypoint y (0x46E1B0; /n by 0x46CE10)
     union { int field_110; float radius_max_110; }; // +0x110 largest member radius (0x46CE10)
     union { int field_114; float radius_min_114; }; // +0x114 smallest member radius
@@ -122,7 +122,7 @@ public:
     union { int field_12C; float width_12C; };      // +0x12C 2 * (radius sum + largest radius)
     C_cluster_469570 path_130;    // +0x130 formation path (0x44 bytes)
     S46A260 ranks_174;            // +0x174 per-rank groups (0x1BC bytes, ends at +0x330)
-    Three46* arr_330;             // +0x330 12-byte entries
+    Vector3* arr_330;             // +0x330 12-byte entries
     int count_334;                // +0x334
     int cap_338;                  // +0x338
     int order_33C;                // +0x33C current order (0x2713 = attack-move)
@@ -145,12 +145,12 @@ public:
     int target_count_480;         // +0x480
 
     C_vt620A64* Ref_46A900();
-    void SetPos_46A910(Three46 v);
+    void SetPos_46A910(Vector3 v);
     C_vt620A64* Ref_46A940();
     C_vt620A64* Ref_46A950();
     C_vt620A64* Ref_46A960();
     C_vt620A64* Ref_46A970();
-    void Copy_46A980(Three46* src);
+    void Copy_46A980(Vector3* src);
     float Get_46A9A0();
     void SetInt_46A9B0(int v);
     void SetInt_46A9C0(int v);
@@ -159,7 +159,7 @@ public:
     float Get_46A9F0();
     void SetInt_46AA00(int v);
     C_vt620A64* Ref_46AA10();
-    void Copy_46AA20(Three46* src);
+    void Copy_46AA20(Vector3* src);
     float Get_46AA40();
     void SetInt_46AA50(int v);
     float Get_46AA60();
@@ -243,7 +243,7 @@ public:
     void Load_46F530(int fd);
     void Attack_46FA60(int a1, int busy, int targetId, int a4, int a5);
     void FireEvents_46FB80();
-    int AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned time);
+    int AddEvent_46FC10(int type, int a2, int a3, Vector3* pos, unsigned time);
     void SetFormation_46FDE0(TFormSaved* L);
     void Rotate_48A010(int a);
     void RandTimer_472820();

@@ -1263,7 +1263,7 @@ void* C_vt61CE24::Corpse_48CB20()
 {
     C_vt61CE24* u = (C_vt61CE24*)C_vt627094::Corpse_529AB0();
     if (u && u->master_08->type_04 >= 30)
-        u->SetAngle_48D470(*(void**)&angle_B8);
+        u->SetAngle_48D470(angle_B8);
     return u;
 }
 
@@ -1687,7 +1687,7 @@ int C_vt61CE24::Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, in
 }
 
 #ifndef MATCHED_NATIVE
-struct TPt48DCD0 { float x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 struct T48DC00Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
@@ -1709,7 +1709,7 @@ public:
     T48D8D0Pts(int id);           // 0x4A6E60
     ~T48D8D0Pts();                // 0x4A6ED0
     void Len_4A70C0();            // 0x4A70C0 computes +0x18
-    TPt48DCD0 GetAt_4A6EE0(int i);
+    Vector3 GetAt_4A6EE0(int i);
     char pad_00[0xc];
     int count_0c;                 // +0x0C
     char pad_10[0x18 - 0x10];
@@ -2174,7 +2174,7 @@ float C_vt61CE24::PathDist_48E6A0()
 }
 
 MATCH_FUNC(0x48E710)
-float C_vt61CE24::PathDist_48E710(float x, float y, float z)
+float C_vt61CE24::PathDist_48E710(Vector3 pos)
 {
 #ifndef MATCHED_NATIVE
     if (!path_108)
@@ -2186,7 +2186,7 @@ float C_vt61CE24::PathDist_48E710(float x, float y, float z)
         if (!p)
             return g_61C584;
     }
-    return p->Dist_4A71D0(*(Vector3*)&x);
+    return p->Dist_4A71D0(pos);
 #else
     return 0.0f;
 #endif
@@ -2243,7 +2243,7 @@ void C_vt61CE24::Turn_48E940(int steps)
     }
     while (a >= 6.2831853)
         a -= 6.2831855f;
-    SetAngle_48D470(*(void**)&a);
+    SetAngle_48D470(a);
 }
 
 // 0x48E9F0 — vtable +0x210: world time at the end of the path (sum over all
@@ -4255,8 +4255,8 @@ void C_vt61CE24::M_52AF30()
 }
 
 MATCH_FUNC(0x48D470)
-void C_vt61CE24::SetAngle_48D470(void* p)
+void C_vt61CE24::SetAngle_48D470(float a)
 {
-    *(void**)&this->angle_B8 = p;
+    this->angle_B8 = a;
     SyncFacing_48CE80();
 }

@@ -364,7 +364,7 @@ public:
     virtual void M_408650(int unused);                           // +0x0B4 0x408650
     virtual void Wrap_408660();                                  // +0x0B8 0x408660
     virtual void Wrap_408670();                                  // +0x0BC 0x408670
-    virtual void SetAngle_48D470(void* p);                              // +0x0C0 0x48D470
+    virtual void SetAngle_48D470(float a);                              // +0x0C0 0x48D470
     virtual void* TaskMaster_408680(void* a1, float a2, float a3, float a4); // +0x0C8 0x408680
     virtual char Dec_41A410(C_vt627094* worker);                         // +0x0D0 0x41A410
     virtual unsigned char M_48CB90();                            // +0x0D4 0x48CB90
@@ -411,7 +411,7 @@ public:
     virtual void ClearWaypoints_48E4C0();                                 // +0x1F4 0x48E4C0
     virtual int WaypointCount_407CA0();                                    // +0x1F8 0x407CA0
     virtual void* CopyPath_48E5C0(int* out);                                     // +0x1FC 0x48E5C0
-    virtual float PathDist_48E710(float x, float y, float z);                                     // +0x200 0x48E710
+    virtual float PathDist_48E710(Vector3 pos);                                     // +0x200 0x48E710
     virtual float PathDist_48E6A0();                                     // +0x204 0x48E6A0
     virtual void* PathTo_48E790(int* pt, int a2, int a3);                                     // +0x208 0x48E790
     virtual int ActionKey_408BD0();                                // +0x20C 0x408BD0

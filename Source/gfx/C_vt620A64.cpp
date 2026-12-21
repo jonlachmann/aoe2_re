@@ -9,10 +9,10 @@ C_vt620A64* C_vt620A64::Ref_46A900()
 
 // 0x46A910 — set the +0x34 and +0x04 positions.
 MATCH_FUNC(0x46A910)
-void C_vt620A64::SetPos_46A910(Three46 v)
+void C_vt620A64::SetPos_46A910(Vector3 v)
 {
     pos_34 = v;
-    *(Three46*)pos_04 = pos_34;
+    *(Vector3*)pos_04 = pos_34;
 }
 
 MATCH_FUNC(0x46A940)
@@ -40,7 +40,7 @@ C_vt620A64* C_vt620A64::Ref_46A970()
 }
 
 MATCH_FUNC(0x46A980)
-void C_vt620A64::Copy_46A980(Three46* src)
+void C_vt620A64::Copy_46A980(Vector3* src)
 {
     field_64 = *src;
 }
@@ -48,7 +48,7 @@ void C_vt620A64::Copy_46A980(Three46* src)
 MATCH_FUNC(0x46A9A0)
 float C_vt620A64::Get_46A9A0()
 {
-    return this->field_64.c;
+    return this->field_64.z;
 }
 
 MATCH_FUNC(0x46A9B0)
@@ -66,7 +66,7 @@ void C_vt620A64::SetInt_46A9C0(int v)
 MATCH_FUNC(0x46A9D0)
 float C_vt620A64::Get_46A9D0()
 {
-    return this->field_64.b;
+    return this->field_64.y;
 }
 
 MATCH_FUNC(0x46A9E0)
@@ -78,7 +78,7 @@ void C_vt620A64::SetInt_46A9E0(int v)
 MATCH_FUNC(0x46A9F0)
 float C_vt620A64::Get_46A9F0()
 {
-    return this->field_64.a;
+    return this->field_64.x;
 }
 
 MATCH_FUNC(0x46AA00)
@@ -94,7 +94,7 @@ C_vt620A64* C_vt620A64::Ref_46AA10()
 }
 
 MATCH_FUNC(0x46AA20)
-void C_vt620A64::Copy_46AA20(Three46* src)
+void C_vt620A64::Copy_46AA20(Vector3* src)
 {
     field_70 = *src;
 }
@@ -102,7 +102,7 @@ void C_vt620A64::Copy_46AA20(Three46* src)
 MATCH_FUNC(0x46AA40)
 float C_vt620A64::Get_46AA40()
 {
-    return this->field_70.c;
+    return this->field_70.z;
 }
 
 MATCH_FUNC(0x46AA50)
@@ -114,7 +114,7 @@ void C_vt620A64::SetInt_46AA50(int v)
 MATCH_FUNC(0x46AA60)
 float C_vt620A64::Get_46AA60()
 {
-    return this->field_70.b;
+    return this->field_70.y;
 }
 
 MATCH_FUNC(0x46AA70)
@@ -126,7 +126,7 @@ void C_vt620A64::SetInt_46AA70(int v)
 MATCH_FUNC(0x46AA80)
 float C_vt620A64::Get_46AA80()
 {
-    return this->field_70.a;
+    return this->field_70.x;
 }
 
 MATCH_FUNC(0x46AA90)
@@ -537,7 +537,7 @@ int C_vt620A64::Update_46B270()
     if (Check_94(1) == 1 && (g_620958[10] & flags_FC) <= 0 && FormType_46CDF0())
         GoNearest_46D390();
     ranks_174.Prune_46A460();
-    Vector3 dir = *(Vector3*)&dir_10;
+    Vector3 dir = dir_10;
     if (pending_F4 == 0 && (g_620958[8] & flags_FC) > 0)
         Tick_488850(0, (int)this);
     else
@@ -550,12 +550,12 @@ int C_vt620A64::Update_46B270()
                 e = dir * 3.0f + *(Vector3*)pos_04;
                 float tmp2 = e.x;
                 g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp2, e.z, g_65e3c7, 6);
-                Vector3 tmp3 = 5.0f * *(Vector3*)&dir_10 + *(Vector3*)pos_04;
+                Vector3 tmp3 = 5.0f * dir_10 + *(Vector3*)pos_04;
                 e = tmp3;
                 float tmp1 = e.x;
                 g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp1, e.z, g_65e3c8, 6);
             }
-            if (fabs(((Vector3*)&dir_10)->Angle(dir)) > g_620b10) {
+            if (fabs((&dir_10)->Angle(dir)) > g_620b10) {
                 path_130.Clear_469AB0();
                 M_46D7B0(100.0f);
                 M_46C980(-1);
@@ -712,8 +712,8 @@ MATCH_FUNC(0x46BBB0)
 void C_vt620A64::PushPath_46BBB0()
 {
     if (Check_94(0) == 1)
-        path_130.Push_469870((int)this, (Vector3*)&pos_34, (Vector3*)&vec_40,
-                             (Vector3*)&vec_4c, (Vector3*)&vec_58);
+        path_130.Push_469870((int)this, &pos_34, &vec_40,
+                             &vec_4c, &vec_58);
     int r = Check_94(1);
     M_488900();
     if (r == 1 && !Check_94(1))
@@ -745,7 +745,7 @@ void C_vt620A64::DebugDraw_46BC20()
     form_F0->M_468560((TFormGroup*)this);
     if (g_66db5c == 3)
         return;
-    Vector3 p = *(Vector3*)&dir_10;
+    Vector3 p = dir_10;
     AddXZ46BC20(p, pos_04);
     g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p.x, p.z, 0xfe, 3);
 }
@@ -1347,7 +1347,7 @@ void C_vt620A64::Refresh_46CE10(char force)
                 }
             }
             n++;
-            Add46CE10(*(Vector3*)&goal_100, u->Position_407CB0());
+            Add46CE10(goal_100, u->Position_407CB0());
             float r = sub_465860(u);
             width_12C += r;
             if (i == 0 || r > radius_max_110)
@@ -1383,7 +1383,7 @@ void C_vt620A64::Refresh_46CE10(char force)
         }
     }
     if (n > 0) {
-        Div46CE10(*(Vector3*)&goal_100, (float)n);
+        Div46CE10(goal_100, (float)n);
         centre_y_10C /= (float)n;
     }
     double size = radius_max_110 * 2.0f;
@@ -1431,7 +1431,7 @@ void C_vt620A64::GoNearest_46D390()
         if (!u)
             continue;
         Vector3 d;
-        d = u->Position_407CB0() - *(Vector3*)&goal_100;
+        d = u->Position_407CB0() - goal_100;
         d.y = 0.0f;
         if (d.Magnitude() < best) {
             bestId = ids_D8[i];
@@ -1444,7 +1444,7 @@ void C_vt620A64::GoNearest_46D390()
         SetGoal_08(t->Position_407CB0());
     } else {
         path_130.Clear_469AB0();
-        SetGoal_08(*(Vector3*)&goal_100);
+        SetGoal_08(goal_100);
     }
     FaceMembers_46D500();
     flags_FC |= g_620980;
@@ -1486,7 +1486,7 @@ void C_vt620A64::GoAhead_46D640(float k)
 {
     int bestId = -1;
     float best = 3.4028235e38f;
-    Vector3 p = *(Vector3*)&dir_10;
+    Vector3 p = dir_10;
     p.x *= k;
     p.y *= k;
     p.z *= k;
@@ -1524,7 +1524,7 @@ void C_vt620A64::M_46D7B0(float k)
 {
     int n = 0;
     TUGVec sum;
-    Vector3 p = *(Vector3*)&dir_10;
+    Vector3 p = dir_10;
     p.x *= k;
     p.y *= k;
     p.z *= k;
@@ -1547,7 +1547,7 @@ void C_vt620A64::M_46D7B0(float k)
         return;
     }
     char horiz = 1;
-    if (fabs((&dir_10)->a) < fabs((&dir_10)->c))
+    if (fabs((&dir_10)->x) < fabs((&dir_10)->z))
         horiz = 0;
     int bestId = -1;
     float best = 3.4028235e38f;
@@ -1894,7 +1894,7 @@ int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
 // 0x46E470 — drop the target and reset the members; with more than one rank
 // queue four re-lay events (0x2712, pi/4) one second apart, else turn by pi
 // (0x48A010), raise mask 0x62095C, restamp and flip the formation's +0x1C.
-static inline Three46* ZeroP_46E470(Three46& p) { p.a = 0; p.b = 0; p.c = 0; return &p; }
+static inline Vector3* ZeroP_46E470(Vector3& p) { p.x = 0; p.y = 0; p.z = 0; return &p; }
 MATCH_FUNC(0x46E470)
 int C_vt620A64::Regroup_46E470()
 {
@@ -1909,7 +1909,7 @@ int C_vt620A64::Regroup_46E470()
     FillInf_472A70();
     HaltMembers_470D00();
     if (ranks_174.field_0 > 1) {
-        Three46 p;
+        Vector3 p;
         AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10);
         AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10 + 1000);
         AddEvent_46FC10(0x2712, -1, 0x3f490fdb, ZeroP_46E470(p), World()->world_time_10 + 2000);
@@ -2525,7 +2525,7 @@ void C_vt620A64::FireEvents_46FB80()
 // The ctor re-zeroes the position through an inline Zero() (TUGPos_46FC10,
 // defined above 0x46ECF0), which pins the -1 stores right after the member ctor.
 MATCH_FUNC(0x46FC10)
-int C_vt620A64::AddEvent_46FC10(int type, int a2, int a3, Three46* pos, unsigned time)
+int C_vt620A64::AddEvent_46FC10(int type, int a2, int a3, Vector3* pos, unsigned time)
 {
     TUGNode* n = (TUGNode*)new TUGNodeNew_46FC10;
     if (n == 0)
@@ -2959,7 +2959,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         if (s->kind_2c == 2) {
             if (Done_488680() == 0) {
                 u->SetLocation_48CF00(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
-                u->Face_48F190((Vector3*)&dir_10, (Vector3*)pad_1c);
+                u->Face_48F190(&dir_10, (Vector3*)pad_1c);
                 faced = 1;
             }
             s->kind_2c = 3;
@@ -2967,7 +2967,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
         if (s->kind_2c == 3) {
             u->M_4921F0();
             if (faced == 1)
-                u->Face_48F190((Vector3*)&dir_10, (Vector3*)pad_1c);
+                u->Face_48F190(&dir_10, (Vector3*)pad_1c);
             Clear_46C730(i);
             return;
         }
@@ -3000,7 +3000,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
                 if (Done_488680() == 0 && M_4886C0() == 0)
                     dir = s->pos_1c - u->Position_407CB0();
                 else
-                    dir = *(Vector3*)&dir_10;
+                    dir = dir_10;
                 int k = 1;
                 dir.y = 0.0f;
                 dir.Normalize();
@@ -3832,15 +3832,15 @@ MATCH_FUNC(0x472700)
 int C_vt620A64::Grow_472700(int n)
 {
     if (n > 0 && cap_338 < n) {
-        Three46* p = (Three46*)sub_5F8F60(n * 12);
+        Vector3* p = (Vector3*)sub_5F8F60(n * 12);
         if (p != 0) {
             int i;
-            Three46* q = p;
+            Vector3* q = p;
             int k = n;
             while (--k >= 0) {
-                q->a = 0;
-                q->b = 0;
-                q->c = 0;
+                q->x = 0;
+                q->y = 0;
+                q->z = 0;
                 q++;
             }
             if (arr_330 != 0) {
@@ -3960,7 +3960,7 @@ void C_vt620A64::SetPeriod_488640(float v)
 MATCH_FUNC(0x488680)
 int C_vt620A64::Done_488680()
 {
-    if (((Vector3*)&field_64)->Magnitude() > 0.0f)
+    if ((&field_64)->Magnitude() > 0.0f)
         return 1;
     return 0;
 }
@@ -4067,11 +4067,11 @@ MATCH_FUNC(0x488850)
 int C_vt620A64::Tick_488850(int a, int b)
 {
     M_488930(a, b);
-    field_64.c = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(field_64.c, field_70.c,
+    field_64.z = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(field_64.z, field_70.z,
                                             World()->DeltaSec_5EB2F0(), (int)pos_04);
-    ((C_cluster_489C60*)this)->Move_489EF0(World()->DeltaSec_5EB2F0() * field_64.c);
-    ((C_cluster_489C60*)this)->Move_489FB0(World()->DeltaSec_5EB2F0() * field_64.a);
-    ((C_cluster_489C60*)this)->Move_489F50(World()->DeltaSec_5EB2F0() * field_64.b);
+    ((C_cluster_489C60*)this)->Move_489EF0(World()->DeltaSec_5EB2F0() * field_64.z);
+    ((C_cluster_489C60*)this)->Move_489FB0(World()->DeltaSec_5EB2F0() * field_64.x);
+    ((C_cluster_489C60*)this)->Move_489F50(World()->DeltaSec_5EB2F0() * field_64.y);
     *(TUG30*)pos_04 = *(TUG30*)&pos_34;
     return 1;
 }
@@ -4542,7 +4542,7 @@ int C_vt620A64::M_488930(int a, int b)
     }
     {
         Vector3 h;
-        h = *(Vector3*)&dir_10;
+        h = dir_10;
         h.y = 0.0f;
         float m = (float)sqrt(h.x * h.x + h.z * h.z);
         h.x /= m;

@@ -550,7 +550,7 @@ public:
     virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
     virtual void Eject2_70();   // +0x70
     virtual void v1d(); virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21();
-    virtual void Drop_88(int a, int b);   // +0x88
+    virtual void Drop_88(int a, float b);   // +0x88
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void MoveTo_A0(int a, float x, float y, float d);   // +0xA0
     virtual void v29(); virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e();

@@ -1450,6 +1450,8 @@ def scan_fold(t, op, out):
     for ra, (key, v) in recs.items():
         r = t.by_addr[ra]
         for c in r.children:
+            if c.kind == "CXXMethodDecl" and re.match(r"^(\w+ )*implicit\b", c.rest):
+                continue                          # implicit copy assignment: CLASS has its own
             if c.kind in ("FieldDecl", "CXXMethodDecl", "IndirectFieldDecl"):
                 nm = name_of(c) if c.kind != "IndirectFieldDecl" else (C.field_info(c) or {}).get("name")
                 if nm:
@@ -1462,7 +1464,14 @@ def scan_fold(t, op, out):
                 out["fail"].append("%s: %s has static members" % (t.tu, v))
     plan = op["plan"]
     ins = {}                                     # (file, offset) -> [(text, why)] outer first
+    skip = set()                                 # nodes inside the views' implicit members (no spelling)
+    for ra in recs:
+        for c in t.by_addr[ra].children:
+            if c.kind in ("CXXMethodDecl", "CXXConstructorDecl") and re.match(r"^(\w+ )*implicit\b", c.rest):
+                skip.update(id(x) for x in c.walk())
     for n in t.top.walk():
+        if id(n) in skip:
+            continue
         if n.kind == "CXXMethodDecl" and parent_ref(n, "parent") in recs and any(
                 x.kind == "CompoundStmt" for x in n.children):
             out["fail"].append("%s: out-of-line body of a %s method" % (t.tu, recs[parent_ref(n, "parent")][1]))

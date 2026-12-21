@@ -2382,10 +2382,10 @@ void C_vt629C5C::Scan_577E20()
 #endif
 }
 
-struct T577F10Vec { float x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 // The tile is taken from three by-value copies of the centre (x, then z, then y: sic).
 static inline void Set577F10(C_vt629C38_Flags* f, int bit) { f->bits |= g_629bb8[bit]; }
-static inline T577F10Vec Centre_577F10(T629C5CGroup* g) { return *(T577F10Vec*)&g->f194; }
+static inline Vector3 Centre_577F10(T629C5CGroup* g) { return *(Vector3*)&g->f194; }
 // 0x577F10 — idle 0x64/0x66 (land/naval attack) groups: pick a target site
 // through 0x568DA0 (transport flag from a 0x68 group); none for 5 s -> task
 // 0x12 (wander round the centre), else task 2, or 0x0B (wait for transport).
@@ -2413,7 +2413,7 @@ void C_vt629C5C::Task_577F10(T629C5CGroup* g, int start)
     if (!r) {
         if ((unsigned)(g_6645c4->world_41C->world_time_10 - g->time_130) > 5000) {
             if (g->flags_1a0.Test_578230(5))
-                *(T577F10Vec*)&g->f244 = *(T577F10Vec*)&g->f194;
+                *(Vector3*)&g->f244 = *(Vector3*)&g->f194;
             g->f250 = W577A90()->world_time_10;
             g->sub_f8 = 0x12;
             g->Task_570BF0(this, player_f4, 0x12, 1);

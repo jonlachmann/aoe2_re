@@ -152,12 +152,12 @@ unsigned char __cdecl AddExclude_48BD20(S48BD20Unit* u)
 // the segment (i-1) -> (i+1) against the obstruction map (obj's own id
 // skipped, radius type+0x34); a clear segment drops point i (0x4A7060), a
 // blocked one advances i.
-struct S48BPt { float x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 class S48BPath {
 public:
     char pad_00[0xc];
     int count_0c;                 // +0x0C
-    S48BPt GetAt_4A6EE0(int i);
+    Vector3 GetAt_4A6EE0(int i);
     void RemoveAt_4A7060(int i);
 };
 extern int g_66dfdc;

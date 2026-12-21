@@ -55,8 +55,8 @@ extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 // point per `step`), walked bottom/right/top/left into g_667958 (count
 // g_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
 // points its +0x130 test rejects are removed.
-struct P43E7F0 { float x, y, z; };
-class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, P43E7F0* axis); P43E7F0 Mul_487670(const P43E7F0& v) const; };
+#include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
+class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
 class O43E7F0 {
 public:
 #define V4(n) virtual int v##n##_0(); virtual int v##n##_1(); virtual int v##n##_2(); virtual int v##n##_3();
@@ -65,7 +65,7 @@ public:
 #undef V4
     virtual int Test_130(float x, float z, int a, int b);   // +0x130
 };
-extern P43E7F0 g_667958_43E7F0[0x200];
+extern Vector3 g_667958_43E7F0[0x200];
 // WIP (81 diff lines, ours 672 vs 659 B): calls/loops/stores decode. Open:
 // (1) VC6 threads each edge loop's i>=0x200 exit straight to the end, the
 // original falls through every later `cmp i,0x200` guard (tried do/while,
@@ -99,10 +99,10 @@ extern P43E7F0 g_667958_43E7F0[0x200];
 // .z (edi = &pts[i].z), and keeps its counter in edx (j copies it to edi); ours keeps one temp
 // for both and n in edi. Tried 18 orders of the two stores around n++ and pointer forms.
 WIP_FUNC(0x43E7F0)
-void __cdecl sub_43E7F0(P43E7F0* lo, P43E7F0* hi, float step, float margin, O43E7F0* obj,
-                        int a6, int a7, R43E7F0* rot, P43E7F0 d, int mode)
+void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, O43E7F0* obj,
+                        int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
 {
-    P43E7F0* pts = g_667958_43E7F0;
+    Vector3* pts = g_667958_43E7F0;
     float half = step * 0.5f;
     g_667150 = 0;
     if (margin < 0.0f)
@@ -315,12 +315,12 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     out->Empty_43F9B0();
     C_vt621200* m = t->master_08;
     float z0 = t->world_y_alias_3c - m->radius_y_38;
-    P43E7F0 lo;
+    Vector3 lo;
     lo.x = t->world_x_38 - t->master_08->radius_x_34;
     lo.y = 0;
     lo.z = z0;
     float z1 = t->world_y_alias_3c + t->master_08->radius_y_38;
-    P43E7F0 hi;
+    Vector3 hi;
     hi.x = t->world_x_38 + m->radius_x_34;
     hi.y = 0;
     hi.z = z1;
@@ -337,17 +337,17 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
             hi.z = z1 + 1.0f;
         }
     }
-    P43E7F0 c;
+    Vector3 c;
     c.x = 0;
     c.y = 0;
     c.z = 0;
     if (n == grp->count_D0) {
         if (!path) {
-            c = *(P43E7F0*)grp->Pos_04();
+            c = *grp->Pos_04();
         } else {
             int cnt = path->count_0c;
             Vector3* pts = path->pts_14;
-            c = *(P43E7F0*)&pts[cnt - 1];
+            c = pts[cnt - 1];
             while (c.x >= lo.x && c.x <= hi.x && c.z >= lo.z && c.z <= hi.z) {
                 if (pts[cnt - 1].x > pts[cnt - 2].x)
                     c.x -= 1.0f;
@@ -387,7 +387,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     }
     R43E7F0 rot;
     rot.Reset_487580();
-    P43E7F0 off;
+    Vector3 off;
     sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, (O43E7F0*)lead, (int)g_669158, cnt, &rot, off, 0);
     int start = sub_43EA90((C_cluster_5CFC50*)&c) - n / 2;
     if (start < 0) {
@@ -399,7 +399,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     if (ratio < 0.75f) {
         for (; placed < n && placed < g_667150; placed++) {
             out->Add_43F8F0(-1, t->id_04, 0, 0, (V43F8C0*)&g_667958_43E7F0[start],
-                            (V43F8C0*)&(*(Vector3*)&g_667958_43E7F0[start] - t->Position_407CB0()));
+                            (V43F8C0*)&(g_667958_43E7F0[start] - t->Position_407CB0()));
             if (++start >= g_667150)
                 start = 0;
         }
@@ -430,7 +430,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     if (placed < n) {
         for (i = 0; i < n; i++) {
             if (out->Has_43F9C0(ids[i]) != 1) {
-                P43E7F0 zero;
+                Vector3 zero;
                 zero.x = 0;
                 zero.y = 0;
                 zero.z = 0;
@@ -471,25 +471,25 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     int* gi = grp->ids_D8;
     C_vt61CE24* lead = W43FAC0()->GetObject_5EA420(gi[0]);
     float z0 = Spacing43FAC0(tgt) * tgt->form_F0->cols_14 * -0.5f;
-    P43E7F0 lo;
+    Vector3 lo;
     lo.x = (0.5f - tgt->form_F0->rows_18) * Spacing43FAC0(tgt);
     lo.y = 0;
     lo.z = z0;
     float z1 = Spacing43FAC0(tgt) * tgt->form_F0->cols_14 * 0.5f;
-    P43E7F0 hi;
+    Vector3 hi;
     hi.x = Spacing43FAC0(tgt) * 0.5f;
     hi.y = 0;
     hi.z = z1;
-    P43E7F0 c;
+    Vector3 c;
     c.x = 0;
     c.y = 0;
     c.z = 0;
     if (!path) {
-        c = *(P43E7F0*)grp->Pos_04();
+        c = *grp->Pos_04();
     } else {
         int cnt = path->count_0c;
         Vector3* pts = path->pts_14;
-        c = *(P43E7F0*)&pts[cnt - 1];
+        c = pts[cnt - 1];
         while (c.x >= lo.x && c.x <= hi.x && c.z >= lo.z && c.z <= hi.z) {
             if (pts[cnt - 1].x > pts[cnt - 2].x)
                 c.x -= 1.0f;
@@ -511,13 +511,13 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     static V4400F0 up(0, 1.0f, 0);
     R43E7F0 rot;
     float ang = ((C_cluster_489C60*)tgt)->Turn_489D40((Vector3*)&axis, tgt->Dir_0C(), 3.4028235e38f, 0);
-    rot.Rotation_4875B0(ang, (P43E7F0*)&up);
+    rot.Rotation_4875B0(ang, (Vector3*)&up);
     int n2 = 0;                   // first reference: gives n2 the smaller C2 id
     float step = SpacingCopy43FAC0(grp);
     int n1 = grp->count_D0;
     n2 = tgt->count_D0;
     sub_43E7F0(&lo, &hi, step, range, (O43E7F0*)lead, (int)g_669158,
-               n1 + n2, &rot, *(P43E7F0*)tgt->Pos_04(), 1);
+               n1 + n2, &rot, *tgt->Pos_04(), 1);
     int start = sub_43EA90((C_cluster_5CFC50*)&c);
     start -= grp->count_D0 / 2;
     if (start < 0)
@@ -527,7 +527,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     for (; placed < grp->count_D0 && placed < g_667150; placed++) {
         int tid = tgt->id_C4;
         out->Add_43F8F0(-1, tid, 0, 0, (V43F8C0*)&g_667958_43E7F0[start],
-                        (V43F8C0*)&(*(Vector3*)&g_667958_43E7F0[start] - *tgt->Pos_04()));
+                        (V43F8C0*)&(g_667958_43E7F0[start] - *tgt->Pos_04()));
         if (++start >= g_667150)
             start = 0;
     }
@@ -558,7 +558,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
         for (i = 0; i < grp->count_D0; i++) {
             if (out->Has_43F9C0(gids[i]) != 1) {
                 int tid = tgt->id_C4;
-                P43E7F0 zero;
+                Vector3 zero;
                 zero.x = 0;
                 zero.y = 0;
                 zero.z = 0;

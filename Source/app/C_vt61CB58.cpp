@@ -55,7 +55,7 @@ public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6) V4(7)
     virtual void v32(); virtual void v33();
-    virtual void SetId_88(short id, int a2);    // +0x88
+    virtual void SetId_88(short id, float a2);    // +0x88
     char pad_04[0x4c - 4];
     short id_4c;                  // +0x4C
 };

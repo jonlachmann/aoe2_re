@@ -618,7 +618,7 @@ public:
     virtual void u_7c();
     virtual void u_80();
     virtual void u_84();
-    virtual void V_88(int a1, int a2);
+    virtual void V_88(int a1, float a2);
     virtual void u_8c();
     virtual void u_90();
     virtual void u_94();

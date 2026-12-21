@@ -926,7 +926,7 @@ public:
 };
 static inline S413World* W413810() { return (S413World*)g_6645c4->world_41C; }
 MATCH_FUNC(0x413810)
-int C_vt61D890::PickTarget_413810(S413Pt pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
+int C_vt61D890::PickTarget_413810(Vector3 pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
                          char keep)
 {
     S413Obj* cur;
