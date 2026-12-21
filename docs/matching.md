@@ -2418,3 +2418,40 @@ force over which variable each loop uses or the order of independent increments.
   and prioscan on 31 near WIPs (blk 2-30) gave only the known 0x52B110 o = 24. A full `match.py` in the main
   checkout races other agents' full runs (thousands of `no symbol` lines); the gate then ran the full
   checks (match.py, check_calls, build_matched) in an rsync mirror of the checkout.
+- (agent E, sim from 0x580000 / engine-late) **"SP3/SP5 cross-jump direction" is a source shape (0x5B84F0,
+  parked 9 -> MATCH).** The parked note said VC6 here merges the first of three identical "back to the
+  previous screen" copies into the last where the original keeps the first. Each copy was `if (prev..) {
+  Set; Destroy; Hook(); return 0; } M_5B4520(); Hook(); return 0;`; written as `if (prev..) { Set;
+  Destroy; } else M_5B4520(); Hook(); return 0;` the tails become different candidate sets and the merge
+  keeps the first copy. A 3^3 script over the three copies (return per arm / if-else with shared tail /
+  inverted test) matched only with all three as if/else (mixed forms 19-55). The same body had a width
+  bug first: `unsigned char ok = Load()` where the original zero-extends (`and eax,0xff`) and keeps an int
+  in ecx (`int ok`, 9 -> 3). When a note blames the compiler version for a merge direction, script the
+  return shapes of every copy before parking.
+- **Width hints by scan: `cmp eax,K` in the original against our `cmp ax,K` = an int copy of a short
+  (0x58C420 71 -> 67, 0x5C56B0 225 -> 218).** The original sign-extends once (`movsx eax,ax` / `movsx
+  eax,word ptr [..]`) and compares the int: `int iw = w; if (iw == 9 || iw == 0x11)` / `int lv =
+  g[i].level; if (lv == 1 || lv == 2)`. A script over the --blk diffs that pairs aligned lines with the
+  same mnemonic and different operand widths (16/8-bit register or `word/byte ptr` on one side only)
+  found both in seconds; most other hits were alignment noise.
+- **Retest rejected edits after the body changed (0x5DF7F0, parked 11 -> 9).** The note said defining
+  `out` in the 0x50 arm (where the original stores it) "makes SP5 cross-jump case 9's tail into case
+  15's"; with today's body the same edit is a plain gain. Old "tried, worse" lists are relative to the
+  body they were tried on.
+- Permuter parens in float sums are worth undoing by default: 0x586820's kept `dy * dy + (dx * dx)`
+  gave `fstp`+reload where the original does `fst dy; fmul dy` (`dy * dy + dx * dx`: 9 -> 5).
+- An int local that only feeds two calls can be the wrong shape: 0x5BCAD0's `int code = scan << 16;`
+  gave `shl eax; mov edi,eax`, the original `mov edi,eax; shl edi` = `scan << 16` written in both calls
+  (CSE'd into edi), 14 -> 12.
+- **Constant-zero webs are the common blocker in this pool** (0x5BFD10, 0x5ABEA0, 0x5D2DA0, 0x5D9B00,
+  0x58C420): either the original has a register holding 0 where ours uses immediates/`test`, or the
+  reverse. In 0x5BFD10 every register matched with `count_18 >= 1` (single cap store after the if, as the
+  binary), but the binary's `test eax,eax; jle` needs `> 0`, whose zero joins the init stores' #0 web and
+  keeps it alive across two calls (ebx, 29); no spelling of the compare or the init order separated them.
+  `if (x)` vs `if (x != 0)` did not change whether #0 gets a register (0x5ABEA0).
+- Slot packing check on 0x5DA460 (frame order of four address-taken outs + the loop index): with the
+  gta2 rule (list by refs desc then first reference; a parameter whose home is dead joins the first
+  earlier slot it does not overlap and that slot lands at the home), a 9-line simulator reproduces ours
+  exactly, and the original's assignment (dx->sx, w->sy, h->pt, dy and i new) needs w and h ahead of dy
+  in the list, i.e. more memory refs than dy; dead `w = h = 0` stores are not removed (they add code), so
+  the original's extra refs are still unexplained.
