@@ -1188,7 +1188,7 @@ struct Seen55D580 {
     void Get_4AF0B0(Pt55D580** tiles, int* n);
     int Count_4AF0D0();
 };
-struct Zone55D580 { char Zone_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: Obj55D580, Obj569F40, Obj5671F0
 struct Tile55D580 {
@@ -1205,7 +1205,7 @@ struct Map55D580 { char pad_00[0x8e8c]; Tile55D580** rows_8e8c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 struct Own55D580 {
     char pad_00[0x88];
-    Zone55D580* zones_88;       // +88
+    VisGrid* zones_88;       // +88
     C_vt62D238* world_8c;      // +8C
     char pad_90[0x9c - 0x90];
     int id_9c;                  // +9C
@@ -1240,13 +1240,13 @@ int V55D580::Update_55D580(int a1)
     Player55D580* pl = (Player55D580*)player_100;
     pl->own_f0->seen_ac.Get_4AF0B0(&tiles, &n);
     int k = ((Player55D580*)player_100)->own_f0->seen_ac.Count_4AF0D0();
-    Zone55D580* zones = ((Player55D580*)player_100)->own_f0->zones_88;
+    VisGrid* zones = ((Player55D580*)player_100)->own_f0->zones_88;
     Map55D580* map = ((Map55D580*)((Player55D580*)player_100)->own_f0->world_8c->map_34);
     if (k > 0) {
         for (int i = n - k; i < n; i++) {
             int x = tiles->x;
             int y = tiles->y;
-            char zone = zones->Zone_5DDB50(x, y);
+            char zone = zones->Get_5DDB50(x, y);
             int terrain = map->rows_8e8c[y][x].terrain_5;
             if (width_2ac != -1) {
                 int cx = x * 4 / width_2ac;
@@ -1551,8 +1551,7 @@ public:
     char pad_0c[0x40 - 0xc];
     float z_40;                 // +40
 };
-struct Zone55E710 { char Zone_5DDB50(int x, int y); };
-struct Own55E710 { char pad_00[0x88]; Zone55E710* zones_88; World55FA40* world_8c; };
+struct Own55E710 { char pad_00[0x88]; VisGrid* zones_88; World55FA40* world_8c; };
 struct Player55E710 { char pad_00[0xf0]; Own55E710* own_f0; };
 class V55E710 : public C_cluster_55FA40 {
 public:
@@ -1578,7 +1577,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
 {
 #ifndef MATCHED_NATIVE
     Own55E710* own = ((Player55E710*)player_100)->own_f0;
-    Zone55E710* zones = own->zones_88;
+    VisGrid* zones = own->zones_88;
     Obj55E710* o = (Obj55E710*)own->world_8c->Find_5EA420(id);
     if (!o)
         return 0;
@@ -1626,7 +1625,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                     continue;
                 }
                 char g = (char)grid_300.Get_473690(c.x, c.y);
-                if (zones->Zone_5DDB50(c.x, c.y) == 0xf)
+                if (zones->Get_5DDB50(c.x, c.y) == 0xf)
                     continue;
                 if (kind == 1) {
                     if (g != (char)0xff)
@@ -1985,11 +1984,8 @@ public:
     float A_40A120();
     float A_40A130();
 };
-struct Water55F200 {
-    unsigned char Get_5EC090(int x, int y);
-    int Count_5EC1F0(unsigned char body);
-};
-struct Bodies55F200 { Water55F200* Build_5EC5D0(int tbl, int n, int* out); };
+#include "types/ui/TZoneMapData.h"   // folded: Grid55F5E0, Water55F200
+struct Bodies55F200 { TZoneMapData* Build_5EC5D0(int tbl, int n, int* out); };
 struct Tile55F200 { char pad_00[5]; unsigned char terrain_5; char pad_06[0x1c - 6]; };
 struct Map55F200 {
     char pad_0000[0x8e8c];
@@ -1997,13 +1993,7 @@ struct Map55F200 {
     char pad_8e90[0x8eec - 0x8e90];
     Bodies55F200* bodies_8eec;  // +8EEC
 };
-struct ZMap55F200 {
-    char Zone_5DDB50(int x, int y);
-    char pad_00[0x14];
-    int w_14;                   // +14
-    int h_18;                   // +18
-};
-struct Ctx55F200 { char pad_00[0x88]; ZMap55F200* zmap_88; C_vt62D238* world_8c; };
+struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; C_vt62D238* world_8c; };
 struct Own55F200 { char pad_00[0x74]; C_vt621200** types_74; char pad_78[0x8c - 0x78]; C_vt62D238* world_8c; };
 struct Block55F200 { int Blocked_40C980(float x, float y); };
 struct Player55F200 {
@@ -2036,7 +2026,7 @@ public:
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
-    ZMap55F200* zmap = ((Player55F200*)player_100)->ctx_5278->zmap_88;
+    VisGrid* zmap = ((Player55F200*)player_100)->ctx_5278->zmap_88;
     Map55F200* map = ((Map55F200*)((Player55F200*)player_100)->ctx_5278->world_8c->map_34);
     unsigned char seen[256];
     memset(seen, 0xff, sizeof(seen));
@@ -2049,13 +2039,13 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
     float fbD = 3.402823466e+38f;
     int tmp;
     int ft = ((Player55F200*)player_100)->own_f0->types_74[0x13]->terrain_table_6E;
-    Water55F200* water = map->bodies_8eec->Build_5EC5D0(
+    TZoneMapData* water = map->bodies_8eec->Build_5EC5D0(
         ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft],
         ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e, &tmp);
     int r = sub_5FCA45() % 50;
     for (int i = 1; i < zmap->w_14 - 1 - 1; ++i) {
         for (int j = 1; j < zmap->h_18 - 1 - 1; j++) {
-            if (!zmap->Zone_5DDB50(i, j))
+            if (!zmap->Get_5DDB50(i, j))
                 continue;
             if (i - 1 < 0 || j + 1 - 2 < 0 || i + 1 > zmap->w_14 - 1 || j + 1 > zmap->h_18 - 1)
                 continue;
@@ -2077,7 +2067,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
             float d = dy * dy + dx * dx;
             unsigned char* c = &seen[body];
             if (*c == 0xff)
-                *c = (unsigned char)Count_55F5E0(body, (Grid55F5E0*)water);
+                *c = (unsigned char)Count_55F5E0(body, (TZoneMapData*)water);
             if (*c > 0)
                 d += *c * 1000;
             if (n > maxN && !*c)
@@ -2115,9 +2105,9 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
 #include "app/C_vt61D5A8.hpp"
 // 0x55F5E0 — how many listed (+0x338) class-0x2D objects stand on a grid cell
 // whose byte is v.
-class Grid55F5E0 { public: unsigned char Get_5EC090(int x, int y); };
+#include "types/ui/TZoneMapData.h"   // folded: Grid55F5E0, Water55F200
 MATCH_FUNC(0x55F5E0)
-int C_cluster_55FA40::Count_55F5E0(int v, Grid55F5E0* grid)
+int C_cluster_55FA40::Count_55F5E0(int v, TZoneMapData* grid)
 {
 #ifndef MATCHED_NATIVE
     int n = 0;
@@ -5195,10 +5185,6 @@ void C_cluster_55FA40::Collect_567070(float x, float z, float y, List55FA40* out
 // object is idle, accepted by the player's +0x88 map test, in the unit's map
 // zone and not excluded by 0x583670, with the smallest distance * (crowding+1).
 #ifndef MATCHED_NATIVE
-class Map5671F0 {
-public:
-    char Test_5DDB50(int x, int y);
-};
 #include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
 #include "sim/C_vt629C5C.hpp"
 #endif
@@ -5211,7 +5197,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
         return 0;
     Rec55FA40* best = 0;
     int bestd = -1;
-    Map5671F0* map = ((Map5671F0*)((C_vt622368*)player_100->f0f0)->visible_88);
+    VisGrid* map = ((VisGrid*)((C_vt622368*)player_100->f0f0)->visible_88);
     for (int i = 0; i < count_2b8; i++) {
         if (recs_2bc[i].f6 != 0x2a)
             continue;
@@ -5222,7 +5208,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
             continue;
         int x = (int)o->world_x_38;
         int y = (int)o->world_y_3c;
-        if (!map->Test_5DDB50(x, y))
+        if (!map->Get_5DDB50(x, y))
             continue;
         if (((int)o->inside_obj_20))
             continue;

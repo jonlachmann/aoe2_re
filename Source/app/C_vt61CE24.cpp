@@ -1041,13 +1041,7 @@ float C_vt61CE24::Get_474800()
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
-// ((T48C330Gfx*)sprite_10)->field_60 twice).
-struct T48C330Gfx {
-    char pad_00[0x60];
-    short field_60;               // +0x60 facing count
-    char pad_62[0x70 - 0x62];
-    unsigned char field_70;       // +0x70 flags
-};
+#include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 extern "C" int __cdecl rand_5FCA45();
 extern double g_621d30;
 extern float g_62117c;
@@ -1057,8 +1051,8 @@ int C_vt61CE24::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     Reset_492210();
     Init_41A210(a1, a2, a3, a4, a5);
     byte_4e = 0x1e;
-    T48C330Gfx* g = (T48C330Gfx*)sprite_10;
-    if (g && (g->field_70 & 2) && g->field_60 > 1) {
+    C_cluster_525610* g = sprite_10;
+    if (g && (g->field_70 & 2) && g->count_60 > 1) {
         angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_621d30 / sprite_10->count_60));
         if (angle_B8 < g_61C584)
             angle_B8 += g_62117c;
@@ -1395,23 +1389,19 @@ bool C_vt61CE24::Turn_48CC70(C_vt61CE24* t, float x, float y)
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
-struct T48CE80Gfx {
-    char pad_00[0x60];
-    short field_60;               // +0x60 facing count
-};
 extern float g_620b10;
 extern float g_621d48;
 extern float g_61c588;
 MATCH_FUNC(0x48CE80)
 void C_vt61CE24::SyncFacing_48CE80()
 {
-    T48CE80Gfx* g = (T48CE80Gfx*)sprite_10;
+    C_cluster_525610* g = sprite_10;
     int n;
-    if (g != 0 && (n = g->field_60) >= 8)
+    if (g != 0 && (n = g->count_60) >= 8)
         ;
     else
         n = 8;
-    if (g != 0 && g->field_60 > 0) {
+    if (g != 0 && g->count_60 > 0) {
         float fn = (float)n;
         float v = (angle_B8 - g_620b10) * fn;
         v = v * g_621d48 + g_61c588;
@@ -2114,12 +2104,6 @@ public:
 };
 // 0x48E5C0 — vtable +0x1FC: copy the current path's point list into a new
 // list; *out gets the last path node's +0x18 value.
-struct T48E5C0Node {
-    char pad_00[4];
-    T48E5C0Node* next_04;         // +0x04
-    char pad_08[0x18 - 8];
-    int f18;                      // +0x18
-};
 #ifndef MATCHED_NATIVE
 class T48E5C0Pts {
 public:
@@ -2144,10 +2128,10 @@ void* C_vt61CE24::CopyPath_48E5C0(int* out)
     if (!l)
         return 0;
     p->Copy_4A72F0(l);
-    T48E5C0Node* n = (T48E5C0Node*)path_108;
-    while (n->next_04)
-        n = n->next_04;
-    *out = n->f18;
+    C_cluster_4A6990* n = (C_cluster_4A6990*)path_108;
+    while (n->field_04)
+        n = n->field_04;
+    *out = n->step_18;
     return l;
 #else
     return 0;
@@ -4001,12 +3985,7 @@ public:
     char pad_90[0xa8 - 0x90];
     T5336C0Attr* field_a8;        // +0xa8
 };
-class T5336C0Sprites {
-public:
-    void Add_41A760(int id, int a, int b, int c, short d);
-    void Remove_41A820(int id);
-    void Set_41AC00(int id, unsigned char v);
-};
+#include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
 class T5336C0Check4175B0 { public: int Check_4175B0(); };
 class T5336C0Check4060A0 { public: bool Check_4060A0(); };
 
@@ -4116,7 +4095,7 @@ unsigned char C_vt627844::Update_5336C0()
             if (!overlayShown_19D) {
                 int id = ((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac];
                 sprite_list_18->Add_41A760(id, 0x3c, 0, 0, facet_35);
-                ((T5336C0Sprites*)sprite_list_18)->Set_41AC00(id, 2);
+                ((C_vt61DDB0*)sprite_list_18)->Set_41AC00(id, 2);
                 overlayShown_19D = 1;
             }
         } else if (overlayShown_19D) {

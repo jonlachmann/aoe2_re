@@ -751,15 +751,8 @@ void C_vt629C5C::Refresh_573CC0()
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
-struct S574CA0Clock {
-    char pad_00[0x10];
-    unsigned int ticks_10;
-};
 
-struct S574CA0Game {
-    char pad_00[0x8c];
-    C_vt62D238* world_8c;
-};
+#include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 #include "ui/C_vt621200.hpp"   // folded: T575660Type, S574CA0Type
 struct S574CA0Obj {
     char pad_00[4];
@@ -802,7 +795,7 @@ struct S574CA0IntVec {
 };
 struct S574CA0Player {
     char pad_00[0xf0];
-    S574CA0Game* game_f0;
+    C_vt61D5A8* game_f0;
     char pad_f4[0x104 - 0xf4];
     S574CA0Sub104 sub_104;
     char pad_105[0x1030 - 0x105];
@@ -1067,7 +1060,7 @@ int S574CA0::Update_574CA0()
                 Plan_575F30();
             break;
         case 2:
-            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 > 5000) {
+            if ((g_6645c4->world_41C)->world_time_10 > 5000) {
                 Update_576120(start, slice);
                 if (fea0 != -1)
                     advance = 0;
@@ -1119,7 +1112,7 @@ int S574CA0::Update_574CA0()
             Gatherers_5767F0();
             break;
         case 11:
-            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((g_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
                 int n;
                 int have = CountTraders_583510(&n);
                 int count = player_f4->ids_1990.count;
@@ -1148,7 +1141,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 12:
-            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((g_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     S574CA0Obj* obj;
                     if (fd34 != 1 || (obj = player_f4->Find_4111E0(3, 0x114, 1)) == 0) {
@@ -1171,7 +1164,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 13:
-            if ((((S574CA0Clock *)g_6645c4->world_41C))->ticks_10 >= 90000 || M_580BA0()) {
+            if ((g_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     if (!fd30) {
                         int r = player_f4->sub_104.Next_54FED0(0);

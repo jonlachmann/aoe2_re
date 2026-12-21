@@ -206,12 +206,12 @@ void C_vt628280::SetState_53E9B0(unsigned char s)
 class T53ECA0Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53ECA0World
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class T53ECA0Task { public: char pad_00[0x70]; unsigned char flags_70; };
+#include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 class T53ECA0Tasks {
 public:
     virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c(); virtual void s10();
     virtual void s14(); virtual void s18(); virtual void s1c(); virtual void s20(); virtual void s24();
-    virtual char Has_28(T53ECA0Task* t);                   // +0x28
+    virtual char Has_28(C_cluster_525610* t);                   // +0x28
 };
 struct T53ECA0Group { T53ECA0Obj** items_00; int count_04; };
 class T53ECA0Obj {
@@ -258,7 +258,7 @@ public:
     int id_04;                    // +0x04
     void* master_08;              // +0x08
     C_vt622368* player_0c;     // +0x0C
-    T53ECA0Task* task_10;         // +0x10
+    C_cluster_525610* task_10;         // +0x10
     int pad_14;
     T53ECA0Tasks* tasks_18;       // +0x18
     int pad_1c;
@@ -379,7 +379,7 @@ char C_vt628280_53ECA0::Update_53ECA0()
             unit_08->Res_88(0x39, 1.0f);
             return 0;
         }
-        if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->flags_70 & 1))
+        if (unit_08->tasks_18->Has_28(unit_08->task_10) == 1 || !(unit_08->task_10->field_70 & 1))
             SetState_5C(8);
         break;
     case 8:

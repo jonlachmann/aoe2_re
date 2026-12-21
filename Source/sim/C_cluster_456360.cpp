@@ -41,7 +41,7 @@ public:
     short f101c;             // +0x101c
     short f101e;             // +0x101e
     char pad_1020[0x102c - 0x1020];
-    struct EJ_List552* list_102c; // +0x102c
+    class T59C600Tech* list_102c; // +0x102c
     char pad_1030[0x1068 - 0x1030];
     char* ai_1068;           // +0x1068 AI player object
     char pad_106c[0x1674 - 0x106c];
@@ -57,7 +57,7 @@ public:
     int Can_59FA90(int a, int b);
 };
 struct EJ_Item552 { char pad_00[4]; short kind_4; char pad_06[0x10 - 6]; };
-struct EJ_List552 { EJ_Item552* items; short count; char CanAfford_590AFF(int,int,int,int); };
+#include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 typedef EJ_Player552 EJ_Me552;
 class EJ_World552 {
 public:
@@ -976,8 +976,8 @@ int Fact_553BC0(int id)
 MATCH_FUNC(0x553C00)
 int Fact_553C00(int id)
 {
-    if (id >= 0 && id < g_ej_741f68->list_102c->count
-        && g_ej_741f68->list_102c->items[id].kind_4 == 1
+    if (id >= 0 && id < g_ej_741f68->list_102c->count_04
+        && g_ej_741f68->list_102c->table_00[id].kind_4 == 1
         && ((C_vt62B5A0*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1))
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
@@ -986,8 +986,8 @@ int Fact_553C00(int id)
 MATCH_FUNC(0x553C60)
 int Fact_553C60(int id)
 {
-    if (id >= 0 && id < g_ej_741f68->list_102c->count
-        && g_ej_741f68->list_102c->items[id].kind_4 == 1
+    if (id >= 0 && id < g_ej_741f68->list_102c->count_04
+        && g_ej_741f68->list_102c->table_00[id].kind_4 == 1
         && ((C_vt62B5A0*)g_ej_741f68)->Can_59FA60(id, 0, 1, 0))
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
@@ -1714,16 +1714,16 @@ int Get_5561B0()
 MATCH_FUNC(0x5561C0)
 int Fact_5561C0(int id)
 {
-    if (id >= 0 && id < g_ej_741f68->list_102c->count)
-        return g_ej_741f68->list_102c->items[id].kind_4 == 1;
+    if (id >= 0 && id < g_ej_741f68->list_102c->count_04)
+        return g_ej_741f68->list_102c->table_00[id].kind_4 == 1;
     return 0;
 }
 
 MATCH_FUNC(0x556200)
 int Fact_556200(int id)
 {
-    if (id >= 0 && id < g_ej_741f68->list_102c->count)
-        return g_ej_741f68->list_102c->items[id].kind_4 == 3;
+    if (id >= 0 && id < g_ej_741f68->list_102c->count_04)
+        return g_ej_741f68->list_102c->table_00[id].kind_4 == 3;
     return 0;
 }
 

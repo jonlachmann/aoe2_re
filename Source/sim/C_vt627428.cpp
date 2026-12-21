@@ -3798,19 +3798,14 @@ public:
     int Explore_52AFE0(void* p, char area, int r, int d);
     void Unexplore_52B110(void* p, char area, int r, int d);
 };
-struct T52F850Target {
-    char pad_00[0x10];
-    short f10;                    // +0x10
-    char pad_12[0x5e - 0x12];
-    short f5e;                    // +0x5E
-};
+#include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 class T52F850Sprite {
 public:
     virtual void v00();
-    virtual short GetNext(T52F850Target* t);                    // +0x04
+    virtual short GetNext(C_cluster_525610* t);                    // +0x04
     virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(); virtual void v18();
-    virtual void Set(T52F850Target* t, short n);                // +0x1C
+    virtual void Set(C_cluster_525610* t, short n);                // +0x1C
 };
 class T533A80Call { public: void SetType_533A80(void* src); };
 #include "types/sim/C_cluster_52F030.h"
@@ -3904,7 +3899,7 @@ struct Res52DD40 { char pad_00[0xa8]; float fa8; char pad_ac[0xd0 - 0xac]; float
 struct Map52DD40 { void Place_47CB80(int x0, int y0, int x1, int y1); };
 struct World52DD40 { char pad_00[0x34]; Map52DD40* map_34; char pad_38[0x94 - 0x38]; short f94; };
 struct Count52DD40 { int M_49A920(int type, float x, float y, int a4, int a5, int a6); };
-struct Tech52DD40 { void Research_5904DD(short id); void ClearStatus_5903E6(short id); };
+#include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 struct Site52DD40 { void AddSite_5397F0(int kind, float v, int a3, int a4); };
 struct OwnF52DD40 {
     char pad_00[0x74];
@@ -3918,7 +3913,7 @@ struct OwnF52DD40 {
     char pad_a0[0xa8 - 0xa0];
     Res52DD40* res_a8;          // +0xA8
     char pad_ac[0x102c - 0xac];
-    Tech52DD40* tech_102c;      // +0x102C
+    T59C600Tech* tech_102c;      // +0x102C
     char pad_1030[0x1674 - 0x1030];
     Site52DD40* site_1674;      // +0x1674
 };
@@ -4496,10 +4491,10 @@ MATCH_FUNC(0x52F850)
 void C_vt627428::Turn_52F850(int a1)
 {
     if (master_08->id_10 == 0x46 && sprite_10) {
-        short n = ((T52F850Sprite*)sprite_list_18)->GetNext((T52F850Target*)sprite_10) + 1;
+        short n = ((T52F850Sprite*)sprite_list_18)->GetNext(sprite_10) + 1;
         if (n >= sprite_10->count_5e)
             n = 0;
-        ((T52F850Sprite*)sprite_list_18)->Set((T52F850Target*)sprite_10, n);
+        ((T52F850Sprite*)sprite_list_18)->Set(sprite_10, n);
     }
     ((T48E940Call*)this)->M_48E940(a1);
 }
@@ -5803,19 +5798,15 @@ public:
     char pad_198[0x1b4 - 0x198];
     int sound_1b4;                // +0x1B4
 };
-class Spr533A80 {
-public:
-    void Stop_41A820(int id);
-    void Play_41A760(int id, int a2, int a3, int a4, int a5);
-};
-struct List533A80 { void* arr; int count; };
+#include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
+#include "ui/T49AD80List.hpp"   // folded: List533A80
 #include "app/C_vt61D890.hpp"   // unit AI (stance 0x4174A0)
 class B435DF0 { public: void SetType_435DF0(M533A80* t); };
 MATCH_FUNC(0x533A80)
 void C_vt627428::SetType_533A80(M533A80* t)
 {
     int snd = ((M533A80*)master_08)->sound_1b4;
-    if (snd && objects_24 && ((List533A80*)objects_24)->count > 0) {
+    if (snd && objects_24 && objects_24->count_4 > 0) {
         sprite_list_18->Remove_41A820(snd);
         void* old = master_08;
         master_08 = (C_vt621200*)t;
@@ -5867,7 +5858,7 @@ void C_vt627428::SetState_533B00(unsigned char state)
         goto base;
     if ((unsigned char)object_state_48 <= 2) {
         int snd = ((M533B00*)master_08)->sound_1b4;
-        if (snd && objects_24 && ((List533A80*)objects_24)->count > 0)
+        if (snd && objects_24 && objects_24->count_4 > 0)
             sprite_list_18->Remove_41A820(snd);
         if (sprite_list_18) {
             for (int i = 0; i < master_08->damage_graphic_count_9b; i++)
@@ -6076,7 +6067,7 @@ void C_vt627428::Attach_537510(C_vt627428* o)
     }
     this->Attach_52AF50(o);
     int snd = ((M533A80*)master_08)->sound_1b4;
-    if (snd && objects_24 && ((List533A80*)objects_24)->count == 1) {
+    if (snd && objects_24 && objects_24->count_4 == 1) {
         sprite_list_18->Remove_41A820(snd);
         sprite_list_18->Add_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
     }
@@ -6090,10 +6081,10 @@ void C_vt627428::Detach_537590(C_vt627428* o)
         o->SubRate_5372E0(&field_198, v);
     }
     int snd = ((M533A80*)master_08)->sound_1b4;
-    if (snd && objects_24 && ((List533A80*)objects_24)->count == 1)
+    if (snd && objects_24 && objects_24->count_4 == 1)
         sprite_list_18->Remove_41A820(snd);
     this->Detach_52AF90(o);
-    if (!objects_24 || !((List533A80*)objects_24)->count)
+    if (!objects_24 || !objects_24->count_4)
         *(int*)&field_198 = ((M533A80*)master_08)->rate_194;
 }
 

@@ -6060,12 +6060,7 @@ void C_scr_game::TogglePause_4E3850()
 
 // 0x4E3960 — (0x421800) player 0x4AD800, refresh, (screen 6 / +0x1E0 == 1:
 // command 0) then game-object slot +0x14(a).
-class SGApp_4E3960 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void V_10(int a, int b);
-    virtual void V_14(int a);
-};
+#include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 MATCH_FUNC(0x4E3960)
 void C_scr_game::M_4E3960(int a)
 {
@@ -6074,7 +6069,7 @@ void C_scr_game::M_4E3960(int a)
         view_1064->V_20(1);
         if (g_6645c4->field_1DC == 6 && g_6645c4->field_1E0 == 1)
             g_6645c4->slot_004(0, 0);
-        ((SGApp_4E3960*)g_6645c4)->V_14(a);
+        g_6645c4->SelectPlayer_014(a);
     }
 }
 
@@ -6408,7 +6403,7 @@ public:
     void FreeAnims_5DB200();
     void Flash_5D3AA0(int id, int ms, int a, int b);
 };
-struct SGHit_4E43A0 { int f0; int f4; };
+#include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 class SGPly_4E43A0 { public: char CommonClass_4ADCB0(); };
 MATCH_FUNC(0x4E43A0)
@@ -6423,9 +6418,9 @@ void C_scr_game::M_4E43A0()
             if (t == 10 || t == 2) {
                 SGSelObj* s = (SGSelObj*)player_1214;
                 if (s->f1fc && s->f20c != -1) {
-                    SGHit_4E43A0* h = ((SGHit_4E43A0*)((C_vt62D238*)game_1200)->GetObject_5EA420(s->f20c));
+                    C_vt61CE24* h = ((C_vt62D238*)game_1200)->GetObject_5EA420(s->f20c);
                     if (h)
-                        ((SGView_4E43A0*)view_1064)->Flash_5D3AA0(h->f4, 0x5dc, 2, 2);
+                        ((SGView_4E43A0*)view_1064)->Flash_5D3AA0(h->id_04, 0x5dc, 2, 2);
                 }
             }
             pnl_1164->M_4B6C60(1, GetString_4A2180(0xc0c), 0xf3, 0, 0, 0, 0, -1, 0, -1);
@@ -6496,7 +6491,7 @@ int C_scr_game::M_4E4510()
 }
 
 // 0x4E4570 — delete the +0x17AC sound, then the panel base 0x4A2280.
-class T4E4570Base { public: void M_4A2280(); };
+#include "ui/C_TRIBE_Screen_Options.hpp"   // folded: T4A2280, T4E4570Base
 MATCH_FUNC(0x4E4570)
 void C_scr_game::M_4E4570()
 {
@@ -7186,12 +7181,7 @@ void C_scr_game::M_4E6340()
 }
 
 // 0x4E63F0 — set the +0x17B8 flag; clearing it resets the +0x10B4 button.
-class SGBtn_4E63F0 {
-public:
-    void SetFrame_5A6870(int on);
-    char pad[0x2f0];
-    int f2f0;                     // +0x2F0
-};
+#include "sim/C_tpnl_btn.hpp"   // folded: SGBtn_4E63F0
 MATCH_FUNC(0x4E63F0)
 void C_scr_game::M_4E63F0(char a)
 {
@@ -7209,9 +7199,9 @@ void C_scr_game::ToggleButton_4E6430()
 {
     unsigned now = timeGetTime();
     if (now - f17bc >= 1000) {
-        SGBtn_4E63F0* b = (SGBtn_4E63F0*)btn_1074[16];
+        C_tpnl_btn* b = btn_1074[16];
         f17bc = now;
-        if (b->f2f0 == 0)
+        if (b->running_total_2f0 == 0)
             b->SetFrame_5A6870(1);
         else
             b->SetFrame_5A6870(0);

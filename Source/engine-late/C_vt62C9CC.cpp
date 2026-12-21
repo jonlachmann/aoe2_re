@@ -2008,7 +2008,6 @@ public:
 class T5CD1C0Obj { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void Refresh_20(int a); };
 class T5CD1C0Sel { public: void SelectClear_4AD800(); };
-class T5CD1C0App { public: void M_421C90(int a1); };
 #include "types/game/C_cluster_43D450.h"
 #define P5CD(i) (((T5CD1C0Player**)players_4c)[i])
 static inline void KillAll_5CD1C0(T5CD1C0List* l)

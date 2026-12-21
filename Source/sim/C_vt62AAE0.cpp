@@ -688,9 +688,9 @@ public:
     int PlaySound_4222C0(int id, int a2, int a3);
     int M_422210(int i);
 };
-class T62AAE0XCfg { public: int M_422DB0(int i); int GetChatTo_422D70(int i); };
+#include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define g_6645c4X ((T62AAE0XGame*)g_6645c4)   // view of the game object (C_vt62C1E0.hpp)
-extern T62AAE0XCfg* g_664524;
+extern C_cluster_422A40* g_664524;
 extern void __cdecl sub_5F90B0(void* p);
 
 // Packet views (kind byte at +0).

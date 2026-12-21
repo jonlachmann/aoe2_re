@@ -95,16 +95,13 @@ int __cdecl sub_4654F0(C_vt627094** units, int n)
 // (y is clamped against the map width too, as in the original).
 #include "ui/C_vt6213C0.hpp"   // folded: S4655B0Map
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
-struct S4655B0Game {
-    char pad_000[0x41c];
-    C_vt62D238* world_41c;      // +0x41C game world
-};
+#include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 class C_vt62C1E0;
 extern C_vt62C1E0* g_6645c4;
 MATCH_FUNC(0x4655B0)
 void __cdecl sub_4655B0(float* p)
 {
-    C_vt6213C0* m = ((S4655B0Game*)g_6645c4)->world_41c->map_34;
+    C_vt6213C0* m = g_6645c4->world_41C->map_34;
     if (!m)
         return;
     if (p[0] < 0.0f)

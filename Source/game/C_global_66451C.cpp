@@ -2341,7 +2341,7 @@ struct Msg42A6E0 {
     char text[0x100];             // +0x11
 };
 #include "ui/C_vt622368.hpp"   // folded: P42A6E0
-class T42A6E0Log { public: void AddLine_422A80(char* from, char* text, int a3, int a4); };
+#include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern "C" int __cdecl sub_5FD067(const char* s);              // atoi
 extern void __cdecl sub_55A0E0(int from, int to, int taunt);
 typedef void (__cdecl *Log3Fn_42A6E0)(int a, int b, char* s);
@@ -6413,7 +6413,7 @@ void C_global_66451C::M_432110(char* name)
 }
 
 class T43A0C0 { public: int Compare_43A0C0(int player, int t); };
-class T422A80 { public: void AddLine_422A80(char* from, char* text, int a3, int a4); };
+#include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 extern int g_664524;
 typedef void (__cdecl *Log8Fn_4321B0)(int h, int lvl, const char* fmt, int a, int b, int c, int d, unsigned int e);
 
@@ -6439,7 +6439,7 @@ void C_global_66451C::M_4321B0()
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    ((T422A80*)g_664524)->AddLine_422A80((char*)ADDR(0x662be0), g_6645c4->GetStringStatic_020(0x2331), -1, 0);
+    ((C_cluster_422A40*)g_664524)->AddLine_422A80((char*)ADDR(0x662be0), g_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 
 typedef void (__cdecl *Log5Fn_4322F0)(int h, int lvl, const char* fmt, char* s, int v);
@@ -6501,7 +6501,6 @@ void C_global_66451C::M_432430()
 #endif
 
 class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
-class T422D70 { public: int GetChatTo_422D70(int i); };
 // Player object as seen through world->players_4c (0x48F970 is a folded getter).
 #include "ui/C_vt622368.hpp"   // folded: T432470Player
 
@@ -6557,7 +6556,7 @@ int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
             rec->field_98 = Player_432470(i)->b155;
             rec->field_9c = g_6645c4->GetIndexed9C0_421A00(i - 1);
         }
-        hdr->array_59c[i] = ((T422D70*)g_664524)->GetChatTo_422D70(i);
+        hdr->array_59c[i] = ((C_cluster_422A40*)g_664524)->GetChatTo_422D70(i);
     }
     hdr->field_c04 = g_6645c4->Get928_421760();
     if (hdr->field_c04)

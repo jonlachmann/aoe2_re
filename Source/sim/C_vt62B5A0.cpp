@@ -2933,7 +2933,7 @@ struct T5A02F0Tile {              // 0x1C bytes
     char pad_18[4];
 };
 #include "ui/C_vt6213C0.hpp"   // folded: T5A02F0Map
-class T5A02F0Vis { public: char Get_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 struct T5A02F0List {
     char pad_00[4];
     T5A02F0Obj** items_04;        // +0x04
@@ -2972,7 +2972,7 @@ public:
     char pad_08[0x78 - 8];
     T5A02F0List* list_78;         // +0x78
     char pad_7c[0x88 - 0x7c];
-    T5A02F0Vis* vis_88;           // +0x88
+    VisGrid* vis_88;           // +0x88
     C_vt62D238* world_8c;       // +0x8C
     char pad_90[0x98 - 0x90];
     char* name_98;                // +0x98

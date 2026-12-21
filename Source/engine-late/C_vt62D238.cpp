@@ -403,13 +403,7 @@ struct T5E5CF0Game {
 struct TWorldTileObj;
 #include "engine-late/T5E5CF0Map.hpp"
 
-class T5E5CF0Path {
-public:
-    int StartTurn_426740(unsigned world_time);
-    int GetRandomSeed_42D440();
-    int M_42D580(int player);    // player state (2 / 4 = in game)
-    void M_4266B0(unsigned seed);
-};
+#include "game/C_global_66451C.hpp"   // folded: T5E5CF0Path
 
 class T5E5CF0Sim {
 public:
@@ -421,7 +415,7 @@ public:
     void ResetBatch_43A440();
 
     char pad_0000[0x25c0];
-    T5E5CF0Path* path_25c0;      // +0x25C0
+    C_global_66451C* path_25c0;      // +0x25C0
 };
 
 class T5E5CF0Obj6C { public: virtual void v00(); virtual ~T5E5CF0Obj6C(); virtual void v08(); virtual void Save_00c(int fd);
@@ -451,7 +445,7 @@ public:
 #include "types/ui/C_global_66DB7C.h"
 #include "gfx/C_cluster_45DAB0.hpp"
 #include "types/game/C_global_772278.h"
-class T5E5CF0ObjAC { public: void Reset_4AF020(); };
+#include "ui/C_cluster_4ACA10.hpp"   // folded: T5E5CF0ObjAC
 class T5E5CF0Obj7DB { public: void Poll_48B5B0(); };
 
 #include "app/C_vt61CE24.hpp"   // Vector3
@@ -1221,7 +1215,7 @@ extern int g_661200;                          // 0x274C marker read back
 #include "types/ui/VisBits.h"
 class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "types/engine-late/C_cluster_524360.h"
-class T5E48C0Sim { public: void Load_43A4E0(int fd); };
+#include "types/game/C_cluster_43D450.h"   // folded: T5E48C0Sim
 #include "types/gfx/PList_4A7900.h"
 #include "types/game/C_cluster_42E2F0.h"
 class T5E48C0Obstr { public: void Terrain_49B5E0(); };
@@ -1338,8 +1332,8 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
             name[len] = 0;
             if (g_6645c4->Get9A9_4217B0()) {
                 g_6645c4->Set_422220(i, v);
-                ((C_cluster_42E2F0*)g_664520)->SetName_42E360(i, name);
-                ((C_cluster_42E2F0*)g_664520)->SetPlayerState_42D5B0(i, st);
+                g_664520->SetName_42E360(i, name);
+                g_664520->SetPlayerState_42D5B0(i, st);
             }
         }
     }
@@ -1357,7 +1351,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
         g_6645c4->Set9B3_421B90(v2);
     }
     if (g_6611fc >= 11.38f)
-        ((T5E48C0Sim*)sim_68)->Load_43A4E0(fd);
+        ((C_cluster_43D450*)sim_68)->Load_43A4E0(fd);
     int n;
     rge_read_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {
@@ -1620,14 +1614,14 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
          (g_6645c4->Get9AA_4217C0() || (g_6645c4->Get9B4_421850() && !g_6645c4->Get9D4_421780())))) {
         any = 0;
         for (i = 1; i < 9; i++) {
-            st = sim_68->path_25c0->M_42D580(i);
+            st = sim_68->path_25c0->PlayerState_42D580(i);
             if (st == 2 || st == 4) {
                 team = g_6645c4->GetIndexed9C0_421A00(i - 1);
                 if (st == 2 || team > 1) {
                     any = 1;
                     if (team > 1) {
                         for (j = 1; j < 9; j++) {
-                            st = sim_68->path_25c0->M_42D580(j);
+                            st = sim_68->path_25c0->PlayerState_42D580(j);
                             if ((st == 2 || st == 4) && g_6645c4->GetIndexed9C0_421A00(j - 1) == team) {
                                 a = g_6645c4->Get_422210(i);
                                 b = g_6645c4->Get_422210(j);
@@ -1643,9 +1637,9 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
         }
         if (any) {
             for (i = 1; i < 9; i++) {
-                if (sim_68->path_25c0->M_42D580(i) == 4 && g_6645c4->GetIndexed9C0_421A00(i - 1) <= 1) {
+                if (sim_68->path_25c0->PlayerState_42D580(i) == 4 && g_6645c4->GetIndexed9C0_421A00(i - 1) <= 1) {
                     for (j = 1; j < 9; j++) {
-                        st = sim_68->path_25c0->M_42D580(j);
+                        st = sim_68->path_25c0->PlayerState_42D580(j);
                         a = g_6645c4->Get_422210(i);
                         b = g_6645c4->Get_422210(j);
                         if ((st == 4 || st == 2) && a != b && a > 0 && b > 0 && st == 4 &&
@@ -1781,7 +1775,7 @@ char C_vt62D238::Init_5E5B30(TWorldScen* scen)
             if (players_4c[i])
             {
                 players_4c[i]->M_4AC440();
-                ((T5E5CF0ObjAC*)players_4c[i]->member_ac)->Reset_4AF020();
+                ((S4AF060Vec*)players_4c[i]->member_ac)->Reset_4AF020();
             }
         }
     }
@@ -2095,7 +2089,7 @@ char C_vt62D238::Update_5E5CF0()
                 }
             }
             sim_68->Flush_43DAD0();
-            ((T5E5CF0ObjAC*)players_4c[i]->member_ac)->Reset_4AF020();
+            ((S4AF060Vec*)players_4c[i]->member_ac)->Reset_4AF020();
         }
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])

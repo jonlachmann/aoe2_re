@@ -27,10 +27,7 @@ C_vt626E04* C_vt626E04::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int 
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
-class Td523ac0 {
-public:
-    void Other_523ac0();
-};
+#include "sim/C_tpnl_obj.hpp"   // folded: Td523ac0
 MATCH_FUNC(0x523AA0)
 C_vt626E04* C_vt626E04::D_523AA0(int flags)
 {

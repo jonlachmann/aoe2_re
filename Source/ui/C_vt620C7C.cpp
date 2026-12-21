@@ -570,13 +570,10 @@ struct S47A080Map {
     S47A080Tile** rows_8E8C;      // +0x8E8C
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
-class S47A080Visible {
-public:
-    char Check_5DDB50(int x, int y);
-};
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 struct S47A080Player {
     char pad_00[0x88];
-    S47A080Visible* visible_88;   // +0x88
+    VisGrid* visible_88;   // +0x88
     C_vt62D238* world_8C;       // +0x8C
 };
 struct S47A080Obj {
@@ -708,7 +705,7 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                 return 2;
             if (check_visible) {
                 if (g_6645c4->gameMode_1D8 == 7 ||
-                    player->visible_88->Check_5DDB50(cx, cy))
+                    player->visible_88->Get_5DDB50(cx, cy))
                     visible = 1;
             }
             if (check_terrain) {

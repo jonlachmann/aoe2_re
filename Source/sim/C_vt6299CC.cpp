@@ -638,14 +638,14 @@ public:
     virtual void v30(); virtual void v34(); virtual void v38();
     virtual void V3C(int fd);     // +0x3C
 };
-class T410BA0 { public: void Save_410BA0(int fd); };
+#include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0
 class T55D920 { public: void Save_55D920(int fd); };
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x56B990)
 int C_vt6299CC::Save_56B990(int fd)
 {
 #ifndef MATCHED_NATIVE
-    ((T410BA0*)this)->Save_410BA0(fd);
+    ((C_vt61D5A8*)this)->Save_410BA0(fd);
     ((Sub56B990*)((char*)this + 0x104))->V3C(fd);
     ((Sub56B990*)((char*)this + 0x1030))->V3C(fd);
     ((Sub56B990*)((char*)this + 0x1348))->V3C(fd);

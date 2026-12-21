@@ -1001,7 +1001,7 @@ struct T544AE0Tile {
 };
 #include "ui/C_vt6213C0.hpp"   // folded: T544AE0Map
 #include "engine-late/C_vt62D238.hpp"   // folded: T543ED0World, T544AE0World
-class T544AE0Vis { public: char Get_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class T544AE0Unit {
 public:
@@ -1063,7 +1063,7 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
         y1 = map->height - 1;
     for (int i = x0; i <= x1; i++) {
         for (int j = y0; j <= y1; j++) {
-            if (((T544AE0Vis*)actor_08->owner_0c->visible_88)->Get_5DDB50(i, j) != 0xf)
+            if (((VisGrid*)actor_08->owner_0c->visible_88)->Get_5DDB50(i, j) != 0xf)
                 continue;
             T544AE0Tile* tile = &((T544AE0Tile**)map->rows)[j][i];
             for (int k = 0; k < tile->count_0d; k++) {

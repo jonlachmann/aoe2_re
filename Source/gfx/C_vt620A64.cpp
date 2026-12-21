@@ -3146,7 +3146,7 @@ int C_vt620A64::CheckDone_470DA0(int* done)
     return 0;
 }
 
-struct TUGA8 { char pad_00[0x10]; int field_10; };
+#include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
 struct TUGEffect { char pad_00[0xd0]; int count_d0; char pad_d4[4]; int* ids_d8; };
 class TUGMaster2 { public: char pad_00[0x6d]; char byte_6d; };
@@ -3284,7 +3284,7 @@ int C_vt620A64::Step_470EA0(int* done)
                         Order_471E30(g_66d4c0, n, t->id_04, 1);
                     else {
                         TFormSaved* sv = (TFormSaved*)saved_340;
-                        planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, (rk->radius_1c));
+                        planner->Plan_43FAC0(this, g_66d4c0, n, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, (rk->radius_1c));
                         if (sv->count_00 <= 0)
                             Order_471E30(g_66d4c0, n, t->id_04, 1);
                         else
@@ -3320,7 +3320,7 @@ int C_vt620A64::Step_470EA0(int* done)
                     int n = count_D0;
                     memcpy(g_66d4c0, ids_D8, n * 4);
                     TFormSaved* sv = (TFormSaved*)saved_340;
-                    planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, range_360);
+                    planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, range_360);
                     if (sv->count_00 <= 0)
                         Order_471E30(g_66d4c0, n, t->id_04, 1);
                     else
@@ -3480,9 +3480,9 @@ int C_vt620A64::AttackStep_4712D0(int* done)
         TFormSaved* sv = (TFormSaved*)saved_340;
         T5E2CF0Obj1E4* planner = World()->obj_1e4;
         if (field_350 == 1)
-            planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, 0.0f);
+            planner->Plan_43FAC0(this, ids_D8, count_D0, t, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
         else
-            planner->Plan_4400F0(this, e, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->field_10, 0.0f);
+            planner->Plan_4400F0(this, e, (S43F8C0*)sv, (T43FAC0Path*)orders_A8->entry_10, 0.0f);
         if (!saved_340[2] || sv->count_00 <= 0) {
             Vector3 p = *(Vector3*)pos_354;
             Reset_471BE0();
@@ -3990,7 +3990,7 @@ void C_vt620A64::ResetOrder_488710()
 {
     slot_31();
     if (orders_A8)
-        ((TUGOrder*)orders_A8)->Reset_4A6990();
+        orders_A8->Reset_4A6990();
 }
 
 // 0x488730 — drop finished orders off the front of the +0xA8 list up to the
@@ -4012,13 +4012,13 @@ void C_vt620A64::PopOrders_488730()
         p->next_04 = 0;
         delete p;
     }
-    orders_A8 = (TUGA8*)p;
+    orders_A8 = (C_cluster_4A6990*)p;
     if (!p)
         return;
     if (p->kind_0c == 2) {
-        ((TUGOrder*)orders_A8)->field_18 = 1;
-        ((TUGOrder*)orders_A8)->field_1c = 2;
-        ((TUGOrder*)orders_A8)->field_2c = 10;
+        orders_A8->step_18 = 1;
+        orders_A8->state_1c = 2;
+        orders_A8->field_2c = 10;
     } else {
         p->Reset_4A6990();
     }
@@ -4233,14 +4233,14 @@ int C_vt620A64::M_488930(int a, int b)
             if (ORD->link_08 == 1 || last == 1) {
                 ORD->next_04 = 0;
                 delete ORD;
-                orders_A8 = (TUGA8*)nx;
+                orders_A8 = (C_cluster_4A6990*)nx;
                 nx->SetCategory_4A6B90(0, 1);
                 continue;
             }
             if (ORD->link_08 == 2) {
                 ORD->next_04 = 0;
                 delete ORD;
-                orders_A8 = (TUGA8*)nx;
+                orders_A8 = (C_cluster_4A6990*)nx;
                 nx->field_1c = 2;
                 TPtList_4A6E60* p = ORD->path_10;
                 if (p && (g_62187c & p->flags_20.v) > 0)
@@ -4250,7 +4250,7 @@ int C_vt620A64::M_488930(int a, int b)
             if (ORD->link_08 == 3) {
                 ORD->next_04 = 0;
                 delete ORD;
-                orders_A8 = (TUGA8*)nx;
+                orders_A8 = (C_cluster_4A6990*)nx;
                 nx->field_1c = 2;
                 continue;
             }
@@ -4437,7 +4437,7 @@ int C_vt620A64::M_488930(int a, int b)
                 no->kind_0c = 1;
                 no->range_20 = ORD->range_20;
                 no->target_24 = ORD->target_24;
-                orders_A8 = (TUGA8*)no;
+                orders_A8 = (C_cluster_4A6990*)no;
                 path = np;
                 if (g_64d4dc == 1 || g_64d4e4 == 1)
                     continue;
@@ -4451,7 +4451,7 @@ int C_vt620A64::M_488930(int a, int b)
                 no->range_20 = ORD->range_20;
                 no->target_24 = ORD->target_24;
                 path = np;
-                orders_A8 = (TUGA8*)no;
+                orders_A8 = (C_cluster_4A6990*)no;
             }
         }
         Vector3 d5;
@@ -4513,7 +4513,7 @@ int C_vt620A64::M_488930(int a, int b)
                 ORD->next_04 = 0;
                 nx->field_1c = 2;
                 delete ORD;
-                orders_A8 = (TUGA8*)nx;
+                orders_A8 = (C_cluster_4A6990*)nx;
                 continue;
             }
         }

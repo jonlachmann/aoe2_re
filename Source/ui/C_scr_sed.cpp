@@ -67,7 +67,7 @@ struct T516Rec { int id_0; int owner_4; char pad_08[0x14 - 8]; };
 struct T516RecList { int count_0; char pad_04[0xc - 4]; T516Rec* recs_c; };
 #include "engine-late/T5E5CF0Map.hpp"
 struct TSedAttrs { char pad_00[0x18]; float age_18; };
-class T514Tech { public: void Reset_59049C(); };
+#include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 // Player object (ui/C_vt622368.hpp; also what 0x41F840 returns) as the editor
 // reads it: float view position at +0x168 (engine-late's T5E5CF0Player reads it as int).
 class TSedPlayer {
@@ -88,7 +88,7 @@ public:
     TSedAc sub_ac; char pad_b0[0x155 - 0xb0]; unsigned char civ_155;
     char pad_156[0x168 - 0x156]; float x_168; float y_16c;
     char pad_170[0x1a4 - 0x170]; TSedObj* sel_1a4; TSedObj* sels_1a8[41]; int sel_count_24c;
-    char pad_250[0x102c - 0x250]; T514Tech* tech_102c;
+    char pad_250[0x102c - 0x250]; T59C600Tech* tech_102c;
 };
 #include "sim/S5BFCC0.hpp"   // S5C05A0 / S5C06B0 / S5BFBB0 (trigger system views)
 
@@ -1009,8 +1009,7 @@ public:
 };
 #define SEDCTL(p) ((TSedCtl*)(p))
 // Game object fields read here (app/C_vt61DF78.hpp pads).
-struct TSedGame { char pad_00[0x48]; int field_48; int pad_4c; int field_50; char pad_54[0x42e - 0x54]; short field_42e; };
-#define SEDGAME ((TSedGame*)g_6645c4)
+#define SEDGAME ((C_vt62C1E0*)g_6645c4)
 #define SEDPL ((TSedPlayer*)g_6645c4->CurrentPlayer_41F840())
 class T51BB40Dlg { public: T51BB40Dlg(); char pad_00[0x800]; };   // "Scenario Editor Open" (ctor 0x51BB40)
 extern unsigned char g_664544;
@@ -2330,7 +2329,7 @@ void C_scr_sed::M_5093F0(int mode, int show)
                     field_a04->SetDisabled_4AF980(0);
                     field_a08->SetDisabled_4AF980(0);
                     field_a10->SetDisabled_4AF980(0);
-                    SEDGAME->field_42e = (short)(w > h ? w : h);
+                    SEDGAME->editorBrushSize_42E = (short)(w > h ? w : h);
                     SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c3);
                     SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
                     g_6645c4->slot_004(0x16, 0);
@@ -2597,12 +2596,6 @@ void C_scr_sed::M_509F50(short player, int v)
 // of the old current player, make `player` current (game slot +0x14), give
 // it that view, point the map views at it, select it in +0xAA4 and rebuild
 // the unit list.
-class T509F70Game {
-public:
-    virtual void s00(); virtual void s04(); virtual void s08();
-    virtual void s0c(); virtual void s10();
-    virtual void SetPlayer_14(int player);
-};
 class T509F70Player {
 public:
     char pad_00[0x168];
@@ -2621,7 +2614,7 @@ void C_scr_sed::M_509F70(int player)
     float y = p->y_16c;
     short a = p->a_170;
     short b = p->b_172;
-    ((T509F70Game*)g_6645c4)->SetPlayer_14(player);
+    g_6645c4->SelectPlayer_014(player);
     player_sel_8f8 = player;
     T509F70Player* np = (T509F70Player*)g_6645c4->CurrentPlayer_41F840();
     np->SetPos_4ACA30(x, y, 0);
@@ -3252,19 +3245,19 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                 }
                 else
                 {
-                    saved = SEDGAME->field_48;
+                    saved = SEDGAME->seed_48;
                     if (gen_mode_8dc == 3)
-                        SEDGAME->field_48 = sub_5FD067(SEDCTL(field_980)->Get_4B32E0());
+                        SEDGAME->seed_48 = sub_5FD067(SEDCTL(field_980)->Get_4B32E0());
                     else
-                        SEDGAME->field_48 = -1;
+                        SEDGAME->seed_48 = -1;
                     for (i = 0; i < 9; i++)
                         field_eb4->players_4c[i]->ResetSelection_4AD530();
                     g_6645c4->M_5BAEC0(SEDCTL(field_978)->M_4B2A90());
                     g_664544 = 1;
                     field_eb4->map_34->Gen_2c(cells, cells, SEDCTL(field_978)->GetSelectedText_4B2A50(), seed + 1);
                     g_664544 = 0;
-                    SEDGAME->field_48 = saved;
-                    sub_6087FE(SEDGAME->field_50, buf, 10);
+                    SEDGAME->seed_48 = saved;
+                    sub_6087FE(SEDGAME->seed_50, buf, 10);
                     SEDCTL(field_988)->SetText_FC(buf, 0);
                     sub_5FCA45();
                 }
@@ -3341,7 +3334,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                             SEDCTL(field_a10)->SetState_F4(0);
                             SEDCTL(field_9f8)->SetTextId_4AF720_4AF720(0, 0x29c3);
                             SEDCTL(field_a0c)->SetTextId_F8(0x29c8);
-                            SEDGAME->field_42e = (short)(w > h ? w : h);
+                            SEDGAME->editorBrushSize_42E = (short)(w > h ? w : h);
                             g_6645c4->slot_004(0x16, 0);
                         }
                     }
@@ -6588,7 +6581,7 @@ int C_scr_sed::SetAge_514730(int player, int age)
                         }
                     }
                 }
-                p->tech_102c->Reset_59049C();
+                p->tech_102c->Clear_59049C();
                 switch (age)
                 {
                 case 2: p->Research_59FB00(0x3a); break;
@@ -6630,9 +6623,8 @@ struct T514980Lists {
     unsigned char count_10; char pad_11[3]; T514980Rec2* recs_14;
     unsigned char count_18; char pad_19[3]; T514980Rec3* recs_1c;
 };
-class T514980Tech { public: short Name_59179E(int id); char* Text_591761(int id); };
 struct T514980Pl { char pad_00[0x74]; void** units_74; char pad_78[0x155 - 0x78]; unsigned char civ_155;
-                   char pad_156[0x102c - 0x156]; T514980Tech* tech_102c; char pad_1030[0x16c0 - 0x1030];
+                   char pad_156[0x102c - 0x156]; T59C600Tech* tech_102c; char pad_1030[0x16c0 - 0x1030];
                    T514980Lists* lists_16c0; };
 struct T514980Master { char pad_00[8]; char* name_8; short str_c; };
 struct T514980Civ { char pad_00[0x1c]; T514980Master** masters_1c; };
@@ -6671,10 +6663,10 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
         for (i = 0; i < PL514980->lists_16c0->count_18; i++)
         {
             id = PL514980->lists_16c0->recs_1c[i].id;
-            sid = PL514980->tech_102c->Name_59179E(id);
+            sid = PL514980->tech_102c->M_59179E(id);
             Hook_4A2140(sid, buf, 0x32);
             if (!buf[0])
-                strcpy(buf, PL514980->tech_102c->Text_591761(id));
+                strcpy(buf, PL514980->tech_102c->Name_591761(id));
             SEDCTL(field_c58)->Add_4BCF90(buf, id, 0);
         }
         for (i = 0; i < SCN514980->count3_5230[player]; i++)
@@ -6682,10 +6674,10 @@ int C_scr_sed::FillUnitLists_514980(int kind, int player)
             id = SCN514980->Disabled3_5C1850(player, i);
             if (id >= 0)
             {
-                sid = PL514980->tech_102c->Name_59179E(id);
+                sid = PL514980->tech_102c->M_59179E(id);
             Hook_4A2140(sid, buf, 0x32);
                 if (!buf[0])
-                    strcpy(buf, PL514980->tech_102c->Text_591761(id));
+                    strcpy(buf, PL514980->tech_102c->Name_591761(id));
                 SEDCTL(field_c50)->Add_4BCF90(buf, id, 0);
             }
         }

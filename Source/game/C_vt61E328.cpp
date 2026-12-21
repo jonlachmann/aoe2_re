@@ -69,7 +69,8 @@ extern OccGrid* g_772278;
 extern unsigned int* g_77227c[];
 
 // Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
-struct S436C70Res { char pad_00[4]; int field_4; };   // +0x04 result id
+#include "game/C_vt61E328.hpp"   // folded: S436C70Res
+// +0x04 result id
 class T406170Task {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
@@ -80,7 +81,7 @@ public:
     virtual void Move_34(int a, float x, float y, float c);              // +0x34
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18();
-    virtual S436C70Res* V_4C();                                        // +0x4C
+    virtual C_vt61E328* V_4C();                                        // +0x4C
     float TargetX_409DE0();
     float Get_409DF0();
     float TargetZ_409E00();
@@ -115,10 +116,10 @@ public:
     T408F00Task(C_vt61E328* o, int a2, float x, float y, float c);
 };
 struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
-class T436DD0Vis { public: char Get_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
 class T436DD0Player {
 public:
-    char pad_00[0x88]; T436DD0Vis* vis_88;
+    char pad_00[0x88]; VisGrid* vis_88;
     char pad_8c[0x120 - 0x8c]; unsigned int mask_120; unsigned int mask_124;
 };
 extern float g_61c5a8;
@@ -877,11 +878,11 @@ int C_vt61E328::M_435EB0(int id, int a2)
     if (!target)
         return 0;
     if (!a2 && field_130->M_4060A0() == 1 &&
-        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->V_4C() == target &&
         (field_130->M_406170()->Kind_18() == 9 || field_130->M_406170()->Kind_18() == 7))
         return 1;
     if (field_130->M_4060A0() == 1 &&
-        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 9) {
         field_130->M_406170()->Move_34((int)target, target->x_38, target->y_3c, target->field_40);
         return 1;
@@ -956,7 +957,7 @@ int C_vt61E328::Attack_436240(int id, int a2, int a3)
     if (!target)
         return 0;
     if (!a3 && field_130->M_4060A0() == 1 &&
-        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 1)
         return 1;
     T435AD0Type* ty = (T435AD0Type*)master_08;
@@ -1016,7 +1017,7 @@ int C_vt61E328::M_436500(int id, int a2)
     if (!target)
         return 0;
     if (!a2 && field_130->M_4060A0() == 1 &&
-        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 5)
         return 1;
     if (field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 5) {
@@ -1070,7 +1071,7 @@ int C_vt61E328::M_4367C0(int id, int a2)
     if (!target)
         return 0;
     if (!a2 && field_130->M_4060A0() == 1 &&
-        (C_vt61E328*)field_130->M_406170()->V_4C() == target &&
+        field_130->M_406170()->V_4C() == target &&
         field_130->M_406170()->Kind_18() == 3)
         return 1;
     int r = V_320(target, target->x_38, target->y_3c, target->field_40, -1);
@@ -1221,7 +1222,7 @@ int C_vt61E328::TargetId_436C70()
         T406170Task* t = field_130->M_406170();
         if (t->V_4C()) {
             t = field_130->M_406170();
-            return t->V_4C()->field_4;
+            return t->V_4C()->id_04;
         }
     }
     return -1;

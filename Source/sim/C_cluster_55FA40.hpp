@@ -416,7 +416,7 @@ public:
     int Count_55F0E0(int b, int type);
     int Find_55F170(int id);
     int Find_55F1B0(int id);
-    int Count_55F5E0(int v, class Grid55F5E0* grid);
+    int Count_55F5E0(int v, class TZoneMapData* grid);
     int Nearest_55F700(int x, int y);
     int Near_55F850(int x, int y, int v);
     int Add_55F9B0(void* obj);

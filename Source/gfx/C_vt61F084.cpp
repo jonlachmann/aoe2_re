@@ -20,10 +20,7 @@ struct T44B330Civ {
 // enemy radio buttons and the four tribute buttons), the tribute amount
 // texts, the ok / cancel / clear buttons and the tab ring.
 // local view kept: the player objects' slot +0x1C, +0x155 civ and tech tree.
-class T449290Tree {
-public:
-    short M_5903AB(int id);
-};
+#include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 class T449290Obj78 {
 public:
     int M_49A920(int a1, float a2, float a3, int a4, int a5, int a6);
@@ -51,7 +48,7 @@ public:
     char pad_ac[0x155 - 0xac];
     unsigned char civ_155;        // +0x155
     char pad_156[0x102c - 0x156];
-    T449290Tree* tree_102c;       // +0x102C
+    T59C600Tech* tree_102c;       // +0x102C
     char M_4AD440(int player);    // stance towards a player
     unsigned char M_4AD430();
 };

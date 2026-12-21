@@ -40,33 +40,7 @@ void C_vt61D890::F_416D50(int id, float x, float y, float z)
 #ifndef MATCHED_NATIVE
 // VC6-only vtable view of the +0x04 unit object: slot +0x4C takes one
 // pointer. (The native build omits these slot bodies like the ctor.)
-class VtU588830 {
-public:
-    virtual void uvslot_0();
-    virtual void uvslot_1();
-    virtual void uvslot_2();
-    virtual void uvslot_3();
-    virtual void uvslot_4();
-    virtual void uvslot_5();
-    virtual void uvslot_6();
-    virtual void uvslot_7();
-    virtual void uvslot_8();
-    virtual void uvslot_9();
-    virtual void uvslot_10();
-    virtual void uvslot_11();
-    virtual void uvslot_12();
-    virtual void uvslot_13();
-    virtual void uvslot_14();
-    virtual void uvslot_15();
-    virtual void uvslot_16();
-    virtual void uvslot_17();
-    virtual void uvslot_18();
-    virtual int uvslot_4C(C_vt622368* o);   // slot +0x4C
-    char pad_04[0xc - 4];
-    C_vt622368* owner_0c;                   // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c;                    // +0x38
-};
+#include "app/C_vt61CE24.hpp"   // folded: SGHit_4E43A0, VtU588830
 
 class C_vt62A628_588330 : public C_cluster_411D20 {
 public:
@@ -137,9 +111,9 @@ MATCH_FUNC(0x4174A0)
 void C_vt61D890::SetStance_4174A0(char a1)
 {
     stance_169 = a1;
-    VtU588830* u = (VtU588830*)unit_04;
-    hx_16c = u->x_38;
-    hy_170 = u->y_3c;
+    C_vt61CE24* u = unit_04;
+    hx_16c = u->world_x_38;
+    hy_170 = u->world_y_3c;
     if (a1 == 3 && (order_28 == 0x2bc || action_30 == 0x258)) {
         V_54(1);
         F_416D20();

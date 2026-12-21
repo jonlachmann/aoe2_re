@@ -265,7 +265,7 @@ void C_vt61C524::Dtor_4013E0()
 // 0x4013F0 — vtable +0x14 save: base 0x4098D0, the saved fields, and the ids
 // (+0x72) of the three master-object references (-1 when unset).
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-class Ta4098D0_4013F0 { public: void Save_4098D0(int a1); };
+#include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 struct Id72_4013F0 { char pad[0x72]; short id_72; };
 MATCH_FUNC(0x4013F0)
 void C_vt61C524::Save_4013F0(int fd)
@@ -472,17 +472,6 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
 #include "types/game/T5836B0Units.h"
 #define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
-class Un403250 {
-public:
-    V8(u, 0) V8(u, 1) V8(u, 2) V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6) V8(u, 7)
-    V8(u, 8) V8(u, 9) V8(u, 10)
-    virtual void ub_0(); virtual void ub_1(); virtual void ub_2(); virtual void ub_3();
-    virtual void Notify_170(int a, int b, int msg, int c, int d, int e);   // +0x170
-    int id_04;                    // +0x04
-    char pad_08[4];
-    C_vt622368* owner_0c;           // +0x0C
-    float Dist_52B460(C_vt627094* t);
-};
 #undef V8
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 MATCH_FUNC(0x403250)
@@ -679,35 +668,7 @@ public:
     short field_4c;               // +0x4C
     char M_52C240(int* x, int* y);
 };
-class O403490 {
-public:
-    virtual void t_0();
-    virtual void t_4();
-    virtual void t_8();
-    virtual void t_c();
-    virtual void t_10();
-    virtual void t_14();
-    virtual void t_18();
-    virtual void t_1c();
-    virtual void t_20();
-    virtual void t_24();
-    virtual void t_28();
-    virtual void t_2c();
-    virtual void t_30();
-    virtual void t_34();
-    virtual void t_38();
-    virtual void t_3c();
-    virtual void t_40();
-    virtual void t_44();
-    virtual void t_48();
-    virtual void V_4C(void* owner);
-    int id_04;                    // +0x04
-    C_vt621200* master_08;           // +0x08
-    C_vt622368* owner_0c;            // +0x0C
-    char pad_10[0x30 - 0x10];
-    float field_30;               // +0x30
-};
-class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(O403490* t, int a2); };
+class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(C_vt627094* t, int a2); };
 class G403490 {
 public:
     virtual void g_0();
@@ -754,8 +715,8 @@ int C_vt61C71C::Complete_403490()
             }
         }
     }
-    O403490* t = ((O403490*)target_10);
-    if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->field_30)
+    C_vt627094* t = target_10;
+    if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->hp_30)
     {
         g_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
         if (!field_3c)
@@ -764,7 +725,7 @@ int C_vt61C71C::Complete_403490()
         return 0;
     }
     unsigned char flags = actor_08->selected_36;
-    ((U403490*)actor_08)->V_E0(t, 0);
+    actor_08->Attach_E0(t, 0);
     if (((U403490*)actor_08)->field_20 != 0)
     {
         int x, y;
@@ -780,7 +741,7 @@ int C_vt61C71C::Complete_403490()
         {
             H403490* h = g_6645c4->CurrentPlayer_41F840();
             if (h->field_24c == 0)
-                h->SelectAdd_4AD680(((O403490*)target_10), 1);
+                h->SelectAdd_4AD680(target_10, 1);
         }
         return 1;
     }

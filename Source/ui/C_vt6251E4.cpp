@@ -2885,10 +2885,6 @@ double __cdecl CpuSpeed_4BD830()
 }
 
 // 0x4F2350 — two chained helper calls.
-class T4A2280 {
-public:
-    void Other_4A2280();
-};
 extern void __cdecl sub_4EE2D0();
 // 0x4F0F70 — set the +0x854 control's mode (0x4F22F0) and link the tab ring:
 // the service list, +0x854[0] unless +0x2C8, +0x8E8, +0x858, +0x85C and
@@ -3386,7 +3382,7 @@ MATCH_FUNC(0x4F2350)
 void C_vt6251E4::M_4F2350()
 {
     sub_4EE2D0();
-    ((T4A2280*)this)->Other_4A2280();
+    ((C_TRIBE_Screen_Options*)this)->M_4A2280();
 }
 
 #include "ui/T4A22A0.hpp"

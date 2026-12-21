@@ -62,16 +62,18 @@ struct E5E2Kind {
     int Value_47ADA0();           // 0x47ADA0
 };
 class E5E2Player;
-struct E5DFAttr10 { char MinType_526430(); };   // 0x526430
-struct E5DFAttr18 { char Min_41ABD0(); };   // 0x41ABD0
+#include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
+// 0x526430
+#include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
+// 0x41ABD0
 struct E5E2Obj {
     char pad_00[4];
     int id_4;                     // +0x04
     E5E2Kind* kind_8;             // +0x08
     E5E2Player* owner_c;          // +0x0C
-    E5DFAttr10* attr_10;          // +0x10
+    C_cluster_525610* attr_10;          // +0x10
     char pad_14[4];
-    E5DFAttr18* attr_18;          // +0x18
+    C_vt61DDB0* attr_18;          // +0x18
     char pad_1c[0x28 - 0x1c];
     E5E2Type* type_28;            // +0x28
     char pad_2c[0x36 - 0x2c];
@@ -129,7 +131,7 @@ public:
     int nkinds_70;                // +0x70 (0x5E1F30)
     E5E2Kind** kinds_74;          // +0x74
     char pad_78[0x88 - 0x78];
-    struct E5DFMap88* map_88;     // +0x88
+    class VisGrid* map_88;     // +0x88
     char pad_8c[0x9c - 0x8c];
     int id_9c;                    // +0x9C (0x5E1470)
     char pad_a0[0x168 - 0xa0];
@@ -148,7 +150,8 @@ public:
     void List_59E910(void** buf, short* n, short key);   // 0x59E910
     unsigned char Cmd_59F400(E5E2Obj* o);              // 0x59F400
 };
-struct E5DFMap88 { char Vis_5DDB50(int x, int y); };   // 0x5DDB50
+#include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
+// 0x5DDB50
 // The picked object's vtable slot +0x80 (0x5E0C90).
 class E5E0Obj {
 public:
@@ -792,9 +795,9 @@ extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* h, tagPOINT_
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)
-        return ((C_vt61DDB0*)u->attr_18)->Min_41ABD0();
+        return u->attr_18->Min_41ABD0();
     if (u->attr_10)
-        return ((C_cluster_525610*)u->attr_10)->MinType_526430();
+        return u->attr_10->MinType_526430();
     return 0x14;
 }
 #define CTLS_5DF7F0(p) (((T5DF7Ctl **)(p)->kinds_74))
@@ -912,11 +915,11 @@ int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
                     E5E2Obj* u = *src;
                     if (u) {
                         if (u->attr_18) {
-                            if (lv >= ((C_vt61DDB0*)u->attr_18)->Min_41ABD0())
-                                lv = ((C_vt61DDB0*)u->attr_18)->Min_41ABD0();
+                            if (lv >= u->attr_18->Min_41ABD0())
+                                lv = u->attr_18->Min_41ABD0();
                         } else if (u->attr_10) {
-                            if (lv >= ((C_cluster_525610*)u->attr_10)->MinType_526430())
-                                lv = ((C_cluster_525610*)u->attr_10)->MinType_526430();
+                            if (lv >= u->attr_10->MinType_526430())
+                                lv = u->attr_10->MinType_526430();
                         } else if (lv >= 0x14)
                             lv = 0x14;
                         *out = u;
@@ -1245,7 +1248,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
                 if (pick.obj->kind_8->b95 < 2)
                     break;
                 if (!map_110->all_visible_8ecd &&
-                    player_10c->map_88->Vis_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
+                    player_10c->map_88->Get_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
                     return 1;
                 player_10c->Unsel_4AD800();
                 player_10c->Sel_4AD5A0(pick.obj, 1);
@@ -1257,7 +1260,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
             if (pick.obj->kind_8->b95 < 2)
                 return 1;
             if (!map_110->all_visible_8ecd &&
-                player_10c->map_88->Vis_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
+                player_10c->map_88->Get_5DDB50((int)pick.obj->x_38, (int)pick.obj->y_3c) != 0xf)
                 return 1;
             player_10c->Unsel_4AD800();
             player_10c->Sel_4AD5A0(pick.obj, 1);
@@ -1402,7 +1405,7 @@ public:
     char pad_04[4];
     E5E2Kind* kind_8;             // +0x08
     char pad_0c[4];
-    E5DFAttr10* attr_10;          // +0x10
+    C_cluster_525610* attr_10;          // +0x10
     char pad_14[4];
     T5E10Attr18* attr_18;         // +0x18
     char pad_1c[0x38 - 0x1c];
