@@ -306,7 +306,11 @@ public:
 // blk-near 2026-12-18: 18 tries + guided_search baseline --force no gain (blk 54);
 // scoped/unique counters, decl scope/order, pl alias, nested if, early continues,
 // while, pointer loops (69-75), hoisting t (76) all dropped.
-WIP_FUNC(0x5940C0)
+// 2026-12-21 (wave 5) MATCH: the building loop reads the player's tech object through an inline
+// accessor (accessor sweep: 54 -> 7) and the tech loop passes `(short)r->field_0` (a re-read the
+// front end CSEs with id: the original's `mov dx,ax` copy for the short argument, 7 -> 0).
+static inline T59C600Tech* Tech_5940C0(T5940C0Player* p) { return p->tech_102c; }
+MATCH_FUNC(0x5940C0)
 int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
 {
     int i;
@@ -343,7 +347,7 @@ int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
             T5940C0Civ* civ = ((T5940C0Civ**)g_6645c4_5940C0->world_41c->entries_54)[p->civ_155];
             if (id < civ->count_18 && civ->avail_1c[id]) {
                 if (r->f14 >= 0) {
-                    short s = p->tech_102c->M_5903AB((short)r->f14);
+                    short s = Tech_5940C0(p)->M_5903AB((short)r->f14);
                     if (s == 2)
                         r->f8 = 4;
                     else if (s == 3)
@@ -361,7 +365,7 @@ int Cv_5940C0::Apply_5940C0(T5940C0Player* p)
         S595470Rec* r = &arr_1c[i];
         int id = r->field_0;
         if (id >= 0 && id < t->count_04) {
-            short s = t->M_5903AB((short)id);
+            short s = t->M_5903AB((short)r->field_0);
             if (s == 2)
                 r->f4 = 4;
             else if (s == 3)
