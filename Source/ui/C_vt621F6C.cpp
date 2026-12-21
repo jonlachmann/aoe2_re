@@ -636,7 +636,10 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 // inline mask helper/getter, int* and char* typed reads, sys/s2 pointer copies.
 // W8: a float-typed `saved` copy (int <-> float views) gives 30 lines but CSEs the re-read
 // (mov edi,edx): still wrong; kept the volatile form.
-WIP_FUNC(0x4A2D50)
+// 2026-12-21 wave 3: MATCH without the volatile: the masking store goes through a slot pointer
+// (`T4A2D50Sys** ps = &render_area_20->DrawSystem_0; (*ps)->flags_28 &= 1;`). C2 does not CSE
+// the +0x28 load through *ps with the `saved` read, so flags is re-read (edi) like the original.
+MATCH_FUNC(0x4A2D50)
 void C_vt622060::SetupShadowArea_4A2D50(int force)
 {
 #ifndef MATCHED_NATIVE
@@ -645,9 +648,10 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
         return;
     if (bg_pic_208 == 0 || bg_remap_460 == 0)
         return;
-    int saved = *(volatile int*)&((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28;
+    int saved = ((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28;
     if (bg_shape_480 == 0) {
-        ((T4A2D50Sys*)render_area_20->DrawSystem_0)->flags_28 &= 1;
+        T4A2D50Sys** ps = (T4A2D50Sys**)&render_area_20->DrawSystem_0;
+        (*ps)->flags_28 &= 1;
         ((Sprintf3_4A2D50)sub_5FCE14)(name, "%s Shadow Panel", (int)name_1c);
         bg_shape_480 = (T4A2F90Shape*)new TDrawArea(name, 0);
     }
