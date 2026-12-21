@@ -4254,6 +4254,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // wave 6 2026-12-21 (blk 131 -> 117): the age-research button reads f121c->f6/idx_4 after the SlotIndex
 // call (no `SRec1224* r = f121c` snapshot): the original reloads +0x121C there (C5 unname.py).
 // Then the permuter's `int* fp1 = &f121c->f0` slot pointer (kept for gain before) is removed: 111.
+// wave 6 2026-12-21 (blk 111 -> 110): the train button shape through an inline accessor (accx5 this-member).
+static inline int TrainShape_4E6C30(C_scr_game* p) { return p->train_shape_1024; }
 WIP_FUNC(0x4E6C30)
 void C_scr_game::M_4E6C30()
 {
@@ -4291,7 +4293,7 @@ void C_scr_game::M_4E6C30()
                     g_6645c4->GetString_41C920(obj->f_c, buf, 0x200);
                     M_4DFA70(row, &f1220[i], 0x12, obj->f_e);
                     k = SlotIndex_4DFC90(id);
-                    k = SetupButton_4DFF50(train_shape_1024, k, f1220[i].f6, 0x12, f1220[i].idx_4,
+                    k = SetupButton_4DFF50(TrainShape_4E6C30(this), k, f1220[i].f6, 0x12, f1220[i].idx_4,
                                             obj->f_e + 0x4e20, 0, obj->f_ac, 0, (int)buf, (int)row, queue);
                     C_tpnl_btn* bt = btn_1074[k];
                     bt->overrideId1_140 = 0x71;
