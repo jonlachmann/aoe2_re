@@ -284,6 +284,8 @@ static inline float Angle_492F80(float dy, float dx)
 // 2026-12-21 wave 4: without the volatile 129: slot pointer `(*pg)[n]` reloads after the stores but keeps the
 // global in ebp across the loop (129); struct copy, inline setters, an inline Find() of the dedup loop,
 // abs through an inline helper: 129-137. The original never promotes g_66e804 in the dedup loop.
+// 2026-12-21 wave 5: `last = n - 1` before the hi updates (statement permutation): 117 -> 113. Int-punned
+// appends (`*(int*)&g_66e804[n].x = *(int*)&q->x`, or through int*) instead of the volatile view: 129.
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
@@ -347,10 +349,10 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
         *d = g_66e804[cur];
         lo.x = lo.x < d->x ? lo.x : d->x;
         lo.y = d->y > lo.y ? lo.y : d->y;
+        int last = n - 1;
         hi.x = hi.x > d->x ? hi.x : d->x;
         hi.y = d->y < hi.y ? hi.y : d->y;
         float bestD = -1.0f;
-        int last = n - 1;
         if (cur < last)
             g_66e804[cur] = g_66e804[n - 1];
         if (last == 0)
