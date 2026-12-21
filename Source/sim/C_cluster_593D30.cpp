@@ -68,7 +68,9 @@ extern T593D50Game* g_6645c4_593D50;
 // the loop (the original's +0x44 pointer IV starts from one `recs_0` load ahead of the loop) and the
 // effect lookup / effect entries through plain chains (no fp1/fp2 slot pointers). Left: civ search
 // registers (orig w ecx, i eax; ours w eax, i edx and i spilled); M_462B20 taking int gives the
-// original's movsx push but 85.
+// original's movsx push but 85. The first effect lookup through an inline accessor (`Fx_593D50(w)`,
+// accessor sweep): 82 -> 70.
+static inline T593D50Effects* Fx_593D50(T593D50World* w) { return w->effects_58; }
 WIP_FUNC(0x593D50)
 int C_cluster_593D30::ApplyCivTree_593D50(int civ)
 {
@@ -84,7 +86,7 @@ int C_cluster_593D30::ApplyCivTree_593D50(int civ)
     return 0;
 found:
     int ci = i;
-    T593D50Effect* e = w->effects_58->M_462B20(w->civs_54[i]->effect_2a);
+    T593D50Effect* e = Fx_593D50(w)->M_462B20(w->civs_54[i]->effect_2a);
     if (!e)
         return 0;
     T593D50Entry* recs = e->recs_28;

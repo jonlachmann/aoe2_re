@@ -2444,6 +2444,12 @@ extern T5AB8B0Game* g_5AB8B0_6645C4;
 // prio -6 in ralog) loses ebp to the second loop's counter temp; the original
 // keeps o in ebp, both counters in a3's dead slot and #3 in bl in both loops.
 // WIP: 72 instructions differ (was 116; permute: if->ternary for kind, parens around left comparison; cleaned redundant parens preserving outer OR parens). Left: register roles/scheduling differences.
+// 2026-12-21 (wave 5, 75 -> 24): the -2 case reads the pressed index through an inline accessor (accessor
+// sweep; the record pointer is then no longer CSE'd into a callee-saved register; all six sites 24, the
+// others alone 75); the permuter's extra braces around the a4 && a3 loop removed (neutral). Left: the
+// original keeps &rec[pressed] in eax for the -3/default arms (ours edi), `kind` as branch stores (ours
+// setne: the if/else spelling is 35, a record pointer local 75).
+static inline int Pressed_5AB8B0(C_tpnl_obj* t) { return t->pressed_82c; }
 WIP_FUNC(0x5AB8B0)
 int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
@@ -2471,18 +2477,16 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
         break;
     }
     case -2: {
-        O5AADObj* o = ((O5AADObj*)g->world_41c->GetObject_5EA420(rec[pressed_82c].f24));
+        O5AADObj* o = ((O5AADObj*)g->world_41c->GetObject_5EA420(rec[Pressed_5AB8B0(this)].f24));
         if (!o)
             break;
         int i;
         if (a4 && a3) {
-            {
-                for (i = 0; i < 0x28; i++) {
-                    if (rec[i].b28 && rec[i].f20 == -2) {
-                        O5AADObj* p = ((O5AADObj*)g_5AB8B0_6645C4->world_41c->GetObject_5EA420(rec[i].f24));
-                        if (p && (o->master_08->id_10 == p->master_08->id_10 || (o->master_08->interface_kind_97 == 3 && p->master_08->interface_kind_97 == 3)))
-                            player_850->Select_4AD860(p);
-                    }
+            for (i = 0; i < 0x28; i++) {
+                if (rec[i].b28 && rec[i].f20 == -2) {
+                    O5AADObj* p = ((O5AADObj*)g_5AB8B0_6645C4->world_41c->GetObject_5EA420(rec[i].f24));
+                    if (p && (o->master_08->id_10 == p->master_08->id_10 || (o->master_08->interface_kind_97 == 3 && p->master_08->interface_kind_97 == 3)))
+                        player_850->Select_4AD860(p);
                 }
             }
         } else if (a3)

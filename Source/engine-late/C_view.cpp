@@ -818,13 +818,16 @@ void C_view::Free_5D2FB0()
 // the pixel select as an if/else with a store per arm (not `*out++ = c ? *pa : *pb`) does it (24), then
 // the row pointers in the order out, pa, pb, w (24 orders: 10). Left: the scheduling of the row-start
 // loads (the original loads a's slot and arow[y] before dst's slp_0c; operand orders are canonical).
-WIP_FUNC(0x5D3170)
+// 2026-12-21 (wave 5) MATCH: tile a's SLP base read through an inline accessor at the arow line
+// (accessor sweep: the row-start loads then schedule as the original's, 10 -> 0).
+static inline char* Slp_5D3170(T51E7F0Entry* e) { return e->slp_0c; }
+MATCH_FUNC(0x5D3170)
 char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
                           T51E7F0Entry* b, int bf, int edge, int mode, int shift)
 {
     TShapeRow* fr = &dst->rows_10[df];
     int* drow = (int*)(dst->slp_0c + fr->field_00);
-    int* arow = (int*)(a->slp_0c + a->rows_10[af].field_00);
+    int* arow = (int*)(Slp_5D3170(a) + a->rows_10[af].field_00);
     int* brow = (int*)(b->slp_0c + b->rows_10[bf].field_00);
     int* bits = blends_550[mode].bits;
     int mask = edge_mask_8a4[edge];
@@ -3246,13 +3249,12 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             }
             int i, j;
             for (i = 0; i < cnt - 1; i++) {
-                int j_s1;
-                for (j_s1 = i + 1; j_s1 < cnt; j_s1++) {
-                    if (out[j_s1] == out[i]) {
-                        if (j_s1 < cnt - 1)
-                            out[j_s1] = out[cnt - 1];
+                for (j = i + 1; j < cnt; j++) {
+                    if (out[j] == out[i]) {
+                        if (j < cnt - 1)
+                            out[j] = out[cnt - 1];
                         cnt--;
-                        j_s1--;
+                        j--;
                     }
                 }
             }
