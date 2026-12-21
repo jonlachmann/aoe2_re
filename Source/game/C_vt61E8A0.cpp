@@ -1974,12 +1974,16 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // cast, pointer-declaration forms; no further gain.
 // W12: the original loads cmd straight into ids' register (pref pick) and adds 8 in place;
 // `ids = (int*)cmd; ids += 2`, a p cursor, char-offset forms: all copy-propagated to lea edi,[eax+8].
+// 2026-12-21 wave 6 (11 -> 3): the guard as `if (!ids || n <= 0)` (was `ids == 0 || 0 >= n`) gives the
+// original's entry (cmd straight into edi, add 8 in place). Left: the first loop's `push [ids]` split
+// load is eax (orig ecx; pickdiff -s: first split of the block, scan reset). Function-scope id/o, nested
+// ifs, `ids[i]`, `*ids++`, for-increment ids, assignment in the if: 3..79.
 WIP_FUNC(0x43CEC0)
 void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 {
     int n = cmd[1];
     int* ids = (int*)(cmd + 8);
-    if (ids == 0 || 0 >= n)
+    if (!ids || n <= 0)
         return;
     int i;
     for (i = 0; i < n; i++)
