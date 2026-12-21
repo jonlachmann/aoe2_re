@@ -2664,6 +2664,11 @@ extern char g_662be0[];
 // cross-jumped into the id >= 0 arm (jumps.sh: its last block is `mov edi,g; jmp`,
 // fully matched); returns per arm in the name chain / the 0x6F test / the final
 // chain (12 combinations): 12 or 30.
+// 2026-12-21 (wave 4, 12 -> 6): prioscan: a ternary temp of the final id >= 0 arm forced 18 -> 13
+// gives 6; the source lever is the alt ternary named in that arm (`char* c = alt ? ..`): its code then
+// differs from the both-failed arm, so the cross-jump is gone, but alt is evaluated before shift there
+// (orig shift/ebx, alt/ebp; ours swapped, blk 6). Naming shift too (the original order) makes the arms
+// identical again and they merge (12); naming in the both-failed arm instead: 10-12.
 class Cv_5BCAD0 : public C_vt62C1E0 {   // TU-local view: keeps the shared header unchanged
 public:
     char* KeyName_5BCAD0(int key, int ctrl, int alt, int shift);
@@ -2934,9 +2939,11 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
             return g_75fc60;
         }
     }
-    if (id >= 0)
-        sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
+    if (id >= 0) {
+        char* c = alt ? alt_s : g_662be0;
+        sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, c,
                    shift ? shift_s : g_662be0, GetStringStatic_020(id));
+    }
     else if (key >= '0' && key <= '9')
         sub_5FCE14(g_75fc60, "%s%s%s%c", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
                    shift ? shift_s : g_662be0, (char)key);
