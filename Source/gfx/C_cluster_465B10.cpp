@@ -1345,7 +1345,12 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 // pts[i].z (orig pts[i-1].z). Tried pointer walk, Vector3 carry, default:
 // label, arm swaps, permute.py: no change.
 // logic-check 2026-12-16: fields -0x14/-0xc = codegen: our walking pointer edi sits 0xc further on ([edi-0xc]/[edi-0x14] vs the original's [edi]/[edi-8]), same fields
-WIP_FUNC(0x468CF0)
+// 2026-12-21 wave 5 (78 -> MATCH): one `return 1` after the n-switch with the perimeter walk as
+// its default case (the original saves ebx/esi/edi before the switch: no shrink-wrap into one
+// arm); carry declared without initialiser and zeroed after the pts[0] stores (memory, not an x87
+// register); side 0's carry/pts[i].x as two copies of the expression (fst/fstp); the side stores
+// after the point stores in sides 0, 2 and 3; side 3's z store kept in both arms.
+MATCH_FUNC(0x468CF0)
 int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, Vector3* lo,
                                     Vector3* hi, float spacing)
 {
@@ -1368,13 +1373,13 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
     case 1:
         pts[0].x = hi->x;
         pts[0].z = (lo->z + hi->z) * 0.5f;
-        return 1;
+        break;
     case 2:
         pts[0].x = hi->x;
         pts[0].z = (hi->z + lo->z) * 0.5f;
         pts[1].x = lo->x;
         pts[1].z = (hi->z + lo->z) * 0.5f;
-        return 1;
+        break;
     case 3:
         pts[0].x = hi->x;
         pts[0].z = lo->z;
@@ -1382,7 +1387,7 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
         pts[1].z = hi->z;
         pts[2].x = lo->x;
         pts[2].z = (hi->z + lo->z) * 0.5f;
-        return 1;
+        break;
     case 4:
         pts[0].x = hi->x;
         pts[0].z = lo->z;
@@ -1392,7 +1397,7 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
         pts[2].z = lo->z;
         pts[3].x = lo->x;
         pts[3].z = hi->z;
-        return 1;
+        break;
     case 5:
         pts[0].x = hi->x;
         pts[0].z = lo->z;
@@ -1404,7 +1409,7 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
         pts[3].z = lo->z;
         pts[4].x = lo->x;
         pts[4].z = hi->z;
-        return 1;
+        break;
     case 6:
         pts[0].x = hi->x;
         pts[0].z = lo->z;
@@ -1418,7 +1423,7 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
         pts[4].z = (hi->z + lo->z) * 0.5f;
         pts[5].x = lo->x;
         pts[5].z = hi->z;
-        return 1;
+        break;
     case 7:
         pts[0].x = hi->x;
         pts[0].z = lo->z;
@@ -1434,7 +1439,7 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
         pts[5].z = lo->z;
         pts[6].x = lo->x;
         pts[6].z = hi->z;
-        return 1;
+        break;
     case 8:
         pts[0].x = hi->x;
         pts[0].z = lo->z;
@@ -1452,63 +1457,67 @@ int C_cluster_465B10::Place_468CF0(TFormGroup* g, int n, Vector3* pts, int max, 
         pts[6].z = (hi->z + lo->z) * 0.5f;
         pts[7].x = lo->x;
         pts[7].z = hi->z;
-        return 1;
+        break;
+    default: {
+        int side = 0;
+        float carry;
+        pts[0].x = hi->x;
+        pts[0].z = lo->z;
+        carry = 0.0f;
+        for (int i = 1; i < n; i++) {
+            switch (side) {
+            case 0:
+                if (step + pts[i - 1].z >= hi->z) {
+                    carry = hi->z - (step - (hi->z - pts[i - 1].z));
+                    pts[i].x = hi->z - (step - (hi->z - pts[i - 1].z));
+                    pts[i].z = hi->z;
+                    side = 1;
+                } else {
+                    pts[i].x = hi->x;
+                    pts[i].z = step + pts[i - 1].z;
+                }
+                break;
+            case 1: {
+                float x = pts[i - 1].x - step;
+                if (x <= lo->x) {
+                    side = 2;
+                    pts[i].z = hi->z - (step - (pts[i - 1].x - lo->x));
+                    pts[i].x = lo->x;
+                } else {
+                    pts[i].x = x;
+                    pts[i].z = hi->z;
+                }
+                break;
+            }
+            case 2:
+                if (pts[i - 1].z - step <= lo->z) {
+                    pts[i].x = carry;
+                    pts[i].z = lo->z;
+                    side = 3;
+                } else {
+                    pts[i].x = lo->x;
+                    pts[i].z = pts[i - 1].z - step;
+                }
+                break;
+            case 3: {
+                float x = pts[i - 1].x - step;
+                if (x <= lo->x) {
+                    pts[i].x = hi->x;
+                    pts[i].z = lo->z;
+                    side = 4;
+                } else {
+                    pts[i].x = x;
+                    pts[i].z = lo->z;
+                }
+                break;
+            }
+            default:
+                pts[i] = pts[0];
+                break;
+            }
+        }
+        break;
     }
-    pts[0].x = hi->x;
-    pts[0].z = lo->z;
-    int side = 0;
-    float carry = 0.0f;
-    for (int i = 1; i < n; i++) {
-        switch (side) {
-        case 0:
-            if (step + pts[i - 1].z >= hi->z) {
-                side = 1;
-                carry = hi->z - (step - (hi->z - pts[i - 1].z));
-                pts[i].x = carry;
-                pts[i].z = hi->z;
-            } else {
-                pts[i].x = hi->x;
-                pts[i].z = step + pts[i - 1].z;
-            }
-            break;
-        case 1: {
-            float x = pts[i - 1].x - step;
-            if (x <= lo->x) {
-                side = 2;
-                pts[i].z = hi->z - (step - (pts[i - 1].x - lo->x));
-                pts[i].x = lo->x;
-            } else {
-                pts[i].x = x;
-                pts[i].z = hi->z;
-            }
-            break;
-        }
-        case 2:
-            if (pts[i - 1].z - step <= lo->z) {
-                side = 3;
-                pts[i].x = carry;
-                pts[i].z = lo->z;
-            } else {
-                pts[i].x = lo->x;
-                pts[i].z = pts[i - 1].z - step;
-            }
-            break;
-        case 3: {
-            float x = pts[i - 1].x - step;
-            if (x <= lo->x) {
-                side = 4;
-                pts[i].x = hi->x;
-                pts[i].z = lo->z;
-            } else {
-                pts[i].x = x;
-                pts[i].z = lo->z;
-            }
-            break;
-        }
-        default:
-            pts[i] = pts[0];
-            break;
-        }
     }
     return 1;
 }
