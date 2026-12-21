@@ -2640,6 +2640,7 @@ int T629C5CList::Remove_578760(int v)
 // (4) frame 0x68 vs 0x70 (two dword slots missing).
 extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
 // logic-check 2026-12-16: imms 1/0 = codegen: frame size (0x70 vs ours 0x68)
+// 2026-12-21 wave 3 (158 -> 122): the Pick_55EB60 a/b out-params are floats (header said int*).
 WIP_FUNC(0x5787C0)
 void C_vt629C5C::Groups_5787C0()
 {
@@ -2684,8 +2685,8 @@ void C_vt629C5C::Groups_5787C0()
                 int ids[5];
                 if (CountPending_581250() > 0) {
                     for (int k = 0; k < 5; k++) {
-                        int a = 0;
-                        int b = 0;
+                        float a = 0;
+                        float b = 0;
                         best = player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &far_, ids, n);
                         C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(best);
                         if (best != -1 && t) {
@@ -2744,8 +2745,8 @@ void C_vt629C5C::Groups_5787C0()
             if (g->type_48 == 0x69) {
                 C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
                 if (CountPending_581250() > 1) {
-                    int a = 0;
-                    int b = 0;
+                    float a = 0;
+                    float b = 0;
                     int c = -1;
                     if (player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &c, 0, 0) != -1)
                         found = 1;
@@ -4090,7 +4091,7 @@ public:
     S57CCA0(c0) S57CCA0(c1)
 #undef S57CCA0x8
 #undef S57CCA0
-    virtual void Gather_188(int id, int target, int owner, int a, int b);          // +0x188
+    virtual void Gather_188(int id, int target, int owner, float a, float b);          // +0x188
 };
 #endif
 // 0x57CCA0 — send gatherer id to a resource of kind slot (-1: the first of the
@@ -4103,6 +4104,9 @@ public:
 // as immediates, c@0x20, n / order pointer @0x10, k / rec @0x1C). The sn reads are raw array
 // indexing: Sn() calls count as inliner sites and push T629C5CList::Grow out of line.
 // W13: swap a/b decl (64), flip !u to u==0 (64); guided baseline no gain.
+// 2026-12-21 wave 3 (64 -> 58): a/b are floats (0x55EB60's x/y out-params are float*, mangled PAM; the
+// original stores their 0 as immediates, not from the zero register). Left: the per-return epilogue copies
+// (all-returns-as-goto-fail variants: 2^7 scripted, best 62 before this fix), the tried-loop entry layout.
 WIP_FUNC(0x57CCA0)
 int C_vt629C5C::Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* tried)
 {
@@ -4114,8 +4118,8 @@ int C_vt629C5C::Assign_57CCA0(int id, int slot, int a3, unsigned long t0, int* t
     if (rec && rec->f8 > rec->fc)
         slot = rec->f4;
     int target = -1;
-    int a = 0;
-    int b = 0;
+    float a = 0;
+    float b = 0;
     int n = 0;
     int c;
     int ex[5];

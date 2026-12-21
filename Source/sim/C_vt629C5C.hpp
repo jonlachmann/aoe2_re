@@ -151,7 +151,7 @@ public:
     void Check_567C90();
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
     int Mark_567020(int k, int id, char v);
-    int Pick_55EB60(int a, C_vt61CE24* o, int* p1, int* p2, int* p3, int* skip, int nskip); // target id or -1
+    int Pick_55EB60(int a, C_vt61CE24* o, float* p1, float* p2, int* p3, int* skip, int nskip); // target id or -1 (p1/p2: float x/y, 0x55EB60)
     int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
     int NoteObject_55FF90(C_vt61CE24* o, int flag);
     int IsType_560620(C_vt61CE24* o);
