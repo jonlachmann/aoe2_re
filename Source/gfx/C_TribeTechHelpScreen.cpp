@@ -1548,7 +1548,7 @@ int C_TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &st.count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -1559,7 +1559,7 @@ int C_TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &st.count, v, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
             Add_4567F0(aid); \
         } \
     }
@@ -1569,7 +1569,7 @@ int C_TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            v = BuildBoxes_456470(r->field_0, &st.count, 0, r, (int)cr); \
+            v = BuildBoxes_456470(r->field_0, &count, 0, r, (int)cr); \
             Add_4567F0(id); \
         } \
     }
@@ -1579,13 +1579,17 @@ int C_TribeTechHelpScreen::Reset_4521E0()
         BoxCount_456360(r->field_0); \
         cr = tech_80c->Find_595380(tech_80c->M_595500(r)); \
         if (cr) { \
-            BuildBoxes_456470(r->field_0, &st.count, v, r, (int)cr); \
+            BuildBoxes_456470(r->field_0, &count, v, r, (int)cr); \
             Add_4567F0(id); \
         } \
     }
 // logic-check 2026-12-16: fields +0xc/+0x7c, imms 2/6 = bug fixed: chain-2 blocks 0x256..0x9b set rec->fc = 6 before BoxCount, 0xEC also rec->b7c = 2, and the 0x75 block marks 0xEC placed (original-game copy-paste bug, kept); ours had none of it (306 -> 315: the 6 sits in ebp, not ebx, same role swap as above)
 // big-WIP wave 2026-12-17: pickwhatif --at 4 --shift 1 (one more rr pick in the first TT4522 block) -> 111: the missing pick is the original's `mov ecx,edi; push ecx` copy of cur per block; no spelling found (`{ pv = v; f(pv) }`, `(T*)(int)v`: no change). The rest is the ebx/ebp role swap.
-WIP_FUNC(0x4522D0) // 2560 vs 2570 B: layout/calls right; orig keeps rec (chain 1) in ebx and prev (=0, chain 2) in ebp, ours swaps them; orig also passes block 2's prev as `mov ecx,edi; push ecx` after storing the first node to [esp+0x14] (ours: push edi), which shifts the scratch rotation (mov ecx,[ebx] / mov eax,[ebx]) of every later block. Tried one rec/prev var, block-local recs, prev=0 later, first as plain/volatile local, struct {count, first}
+// 2026-12-21 wave 6 (315 -> MATCH): the frame is a `count` and a `first` local, not a {count, first}
+// struct: the original's store of the first node ([esp+0x14]) is `first`'s home, and block 2 passes
+// `first` (the `mov ecx,edi; push ecx` copy), with `cur = first;` after the 0x6D BoxCount. The old
+// `st.first = cur` was a stand-in for that store (BuildBoxes only touches *a2).
+MATCH_FUNC(0x4522D0)
 int C_TribeTechHelpScreen::M_4522D0()
 {
     S5953D0Rec* rec;
@@ -1593,8 +1597,7 @@ int C_TribeTechHelpScreen::M_4522D0()
     S595380Rec* cr;
     TTechNodeA* prev = 0;
     TTechNodeA* cur;
-    struct { int count; TTechNodeA* first; } st;
-    st.count = 0;
+    int count = 0;
     cr = tech_80c->Find_595380(1);
     if (!cr)
         return -1;
@@ -1602,11 +1605,19 @@ int C_TribeTechHelpScreen::M_4522D0()
     rec = tech_80c->Find_5953D0(0x6d);
     if (!rec)
         return -1;
-    cur = BuildBoxes_456470(rec->field_0, &st.count, prev, rec, (int)cr);
-    st.first = cur;
+    TTechNodeA* first = BuildBoxes_456470(rec->field_0, &count, prev, rec, (int)cr);
     Add_4567F0(0x6d);
     BoxCount_456360(rec->field_0);
-    TT4522(rec, cur, 0x26d)
+    cur = first;
+    rec = tech_80c->Find_5953D0(0x26d);
+    if (rec) {
+        BoxCount_456360(rec->field_0);
+        cr = tech_80c->Find_595380(tech_80c->M_595500(rec));
+        if (cr) {
+            cur = BuildBoxes_456470(rec->field_0, &count, first, rec, (int)cr);
+            Add_4567F0(0x26d);
+        }
+    }
     TT4522(rec, cur, 0x31)
     TT4522(rec, cur, 0x67)
     TT4522(rec, cur, 0xd1)
@@ -1633,7 +1644,7 @@ int C_TribeTechHelpScreen::M_4522D0()
     TT4522(rec2, prev, 0x68)
     TT4522(rec2, prev, 0x52)
     TT4522_LAST(rec2, prev, 0x46)
-    return st.count;
+    return count;
 }
 #undef TT4522
 #undef TT4522_0
