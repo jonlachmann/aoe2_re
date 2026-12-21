@@ -2359,3 +2359,29 @@ force over which variable each loop uses or the order of independent increments.
 - Gate scripts: never chain `gate.sh ... | tail && git commit` (the pipe hides the exit code); a full
   `match.py` run while other agents compile can print `no symbol ... in the obj` for thousands of
   functions: re-run before judging.
+- (agent C, ui/app) **A slot pointer stops a CSE that every spelling of the member load hits (0x483080
+  3 -> MATCH, 0x4A2D50 parked 39 -> MATCH without its volatile, 0x48C240 parked 6 -> 2).** When the
+  original loads the same field twice (`mov eax,[edi+0x9034]` ... `mov esi,[edi+0x9034]`, or re-reads
+  `[edx+0x28]` after an earlier read of it), read one of the uses through a pointer to the field's slot:
+  `M6213View** pv = (M6213View**)&res_9034; x0 = (*pv)->x_f8 ..; v = (M6213View*)res_9034;` or
+  `T4A2D50Sys** ps = &render_area_20->DrawSystem_0; (*ps)->flags_28 &= 1;`. C2 CSEs the loads through
+  the same base symbol (casts, inline getters, `*(T**)&field`, index spellings all CSE'd) but not a load
+  through a pointer-typed local with a load of the member itself. It replaced a `volatile` read that
+  was the only previous way to get the re-read. Bodies that do this cast a field address, so keep them
+  under `#ifndef MATCHED_NATIVE` when the field is an int holding a pointer.
+- **A named pointer result in a block where the target is only live through, and the competitor is a
+  constant (0x44BD30, 36 -> MATCH).** After the binary-order fix (M_4A0890 before y) mp (-15) beat the
+  #0 constant (-16) for ebx. `T41F840Player* p = g_6645c4->CurrentPlayer_41F840(); if (!p->field_a2)`
+  instead of `!g_6645c4->CurrentPlayer_41F840()->field_a2` adds a range to that test block: mp (live
+  through) loses 1 per site while #0's references there are c0 (no saving, `add2 +0` in prio.sh), so #0
+  does not move. Any two of the three mp/save/quit tests named gave the match (2^3 cross product).
+  When the competitor is a constant, look for blocks where the constant is referenced (it gains nothing
+  from N) and the target is live through.
+- **Read the per-block terms of the pass that decides, not pass 0** (`prio.sh <file> <addr> N`; a
+  small helper that lists each block's referenced ranges by name helps). In 0x4AB660 the decisive pair
+  are split pieces (flag 20 vs players 20, players wins on tie), and the lr pointers are reused across
+  pieces, so prio.sh's names (taken from the final @R rows) can label one variable's piece with
+  another's name: check the `@D`/`@X` lines of the raw ralog log for the real owner. There
+  `short k = 0;` before the stance flag test (k's def in the flag-test block, N 3 -> 4: flag 22,
+  players 19) gives every register of the original, but VC6 then schedules the `xor eax,eax` above
+  `test ebx,ebx` (blk 3): a def in the right block is not always a def at the right place.
