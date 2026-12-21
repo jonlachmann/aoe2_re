@@ -4212,7 +4212,8 @@ int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
 // SetHotkey call (no register piece). raforce on `_col$` (5/30/-50) leaves the diff unchanged.
 // blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 21 (baseline), no drop.
 // Tried sel local with col = sel & 0xff and row = sel >> 16 instead of masking/shifting row -> 22; guided_search 21 -> 21.
-WIP_FUNC(0x5049E0)
+// 2026-12-21 wave 5: `sel` local, row = sel >> 16 before col = sel & 0xff, then hrow = row: MATCH.
+MATCH_FUNC(0x5049E0)
 void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
                                          int shift)
 {
@@ -4221,9 +4222,9 @@ void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
     {
         int hrow;
         int line;
-        int row = Lst5049E0(keyList_828)->GetSelectedValue_4BD5A0();
-        int col = row & 0xff;
-        row >>= 16;
+        int sel = keyList_828->GetSelectedValue_4BD5A0();
+        int row = sel >> 16;
+        int col = sel & 0xff;
         hrow = row;
         int r = hotkeys_83c->ClearKey_53B9E0(&hrow, key, a3, ctrl, shift);
         if (r != -1)
