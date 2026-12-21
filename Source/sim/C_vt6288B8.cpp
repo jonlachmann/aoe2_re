@@ -604,6 +604,8 @@ public:
 // 2026-12-21 wave 4 (blk 61 -> 41): greedy break/return-0 flips over the 36 exits (scripted): case 6's
 // two SetState(3) exits and case 10's SetState(4) exit as `return 0`. Per-arm returns in the case 11/15
 // and case 8 SetState(1)/(2) chains (2x3x3 cross product): no gain.
+static inline int Active_543ED0(T543ED0Unit* p) { return p->owner_0c->M_48F970(); }
+// 2026-12-21 wave 6 (41 -> 39): one owner Active test through an inline accessor (E5's accgreedy).
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
@@ -899,7 +901,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         }
         break;
     case 1:
-        if (!unit_08->owner_0c->M_48F970())
+        if (!Active_543ED0(unit_08))
             SetState_5C(2);
         return 1;
     case 13:
