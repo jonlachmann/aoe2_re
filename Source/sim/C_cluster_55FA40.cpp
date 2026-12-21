@@ -2026,6 +2026,10 @@ public:
 // Also: cnt spills to [esp+0x50] (orig keeps it in bl), the frame's extra slot.
 // logic-check 2026-12-16: fields 1/1, imms 3/3 = codegen: our frame is 4 bytes larger, shifting the 0x40-dword array ([esp+eax+0x54] vs +0x58) and the arg offsets (0x150 vs 0x154); -2/+2 is add -2 vs sub 2
 // WIP: blk 71 -> 55 via removing cnt local and reading *c directly; guided on 55 no gain (59 instr differ, was 75; permute: pre/post ++ toggle on loop i; paren around fx-x kept for gain). Left: register/scheduling differences.
+// 2026-12-21 wave 3 (blk 55 -> 34): outer bound `i + 2 < w` (frame now the original's size, 0x168 arg
+// offsets right); `i < w - 2` and every `w - 2` spelling (+ -2, (-2), unsigned, a -2/b local, w - b - 1)
+// give `sub 2`, never the original's `add eax,-2` (both loops and the re-test). Left: that add -2, the
+// tbl_60[ft] load before the Build pushes, and fbY loaded before the bestX store.
 WIP_FUNC(0x55F200)
 Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5)
 {
@@ -2046,7 +2050,7 @@ Node55F200* V55F200::Dock_55F200(Unit55F200* u, float x, float y, int a4, int a5
         ((int*)((Player55F200*)player_100)->own_f0->world_8c->tbl_60)[ft],
         ((Player55F200*)player_100)->own_f0->world_8c->tbl_cols_5e, &tmp);
     int r = sub_5FCA45() % 50;
-    for (int i = 1; i < zmap->w_14 - 1 - 1; ++i) {
+    for (int i = 1; i + 2 < zmap->w_14; ++i) {
         for (int j = 1; j < zmap->h_18 - 1 - 1; j++) {
             if (!zmap->Get_5DDB50(i, j))
                 continue;
