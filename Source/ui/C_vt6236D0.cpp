@@ -62,6 +62,13 @@ char C_vt6236D0::Generate_4C0330()
 // W5-06: ralog: ok (char, prio -72) is forced into bl because the rx tile IV
 // (prio 112) takes edx first; a tile pointer local, bool/int ok and SIB-order
 // index spellings change nothing (or worse).
+// wave 5 2026-12-21 (parked, blk 60 -> 23): the isolation pass calls Unlink_4BF810 BEFORE clearing the
+// cell (independent: Unlink only touches the node list). NOT the original's order (it stores
+// `mov byte [ecx],0` first through the cell pointer CSE'd from the first test), but the reload of
+// pool_2c after the call adds a `this` use in the inner loop and the whole first half (this ebx, h3/rx
+// ebp, ok dl, band edi, tile esi) then matches. Left: the tail store order, x2/y2 in esi/edi swapped
+// and `lea eax,[edx-1]` for w3 - 1 (ours `dec edx`). Store-first with a cell pointer, an inline
+// clear helper, self/this-> spellings, accessor on pool_2c, x2/y2 declaration positions: 60 or 23.
 WIP_FUNC(0x4C0380)
 void C_vt6236D0::BuildGrid_4C0380()
 {
@@ -129,8 +136,8 @@ void C_vt6236D0::BuildGrid_4C0380()
                 continue;
             if (x2 < w3 - 1 && ((char**)pool_2c)[y2][x2 + 1] != 0)
                 continue;
-            ((char**)pool_2c)[y2][x2] = 0;
             Unlink_4BF810(&rows[y2][x2]);
+            ((char**)pool_2c)[y2][x2] = 0;
         }
     }
     TestShuffle_4BF890(&head_4fc);
