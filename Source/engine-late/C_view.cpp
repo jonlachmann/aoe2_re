@@ -4106,6 +4106,8 @@ public:
 // accessor} finds nothing more). It breaks the entry CSE of the world pointer the note above describes,
 // so drag_x is no longer spilled; but it adds `mov eax,ecx` copies the original does not have (the
 // original reloads [esi+0x10c] per SetPos without them). Left: those copies, case 6's shared tail.
+// 2026-12-21 (wave 6, 29 -> 25): the warp's drag stores x before y like cases 7/8 (swap2.py). Case 6
+// with its own copy of the view compare (+ return 0 / + the whole tail): 44 / 88.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
@@ -4215,8 +4217,8 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
                 pt.x = down_x_c8;
                 ClientToScreen(render_area_20->Wnd_4, &pt);
                 SetCursorPos(pt.x, pt.y);
-                drag_y_174 = down_y_cc;
                 drag_x_170 = down_x_c8;
+                drag_y_174 = down_y_cc;
             }
         } else {
             down_x_c8 = x;
