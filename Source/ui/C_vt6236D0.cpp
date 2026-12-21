@@ -69,9 +69,13 @@ char C_vt6236D0::Generate_4C0330()
 // ebp, ok dl, band edi, tile esi) then matches. Left: the tail store order, x2/y2 in esi/edi swapped
 // and `lea eax,[edx-1]` for w3 - 1 (ours `dec edx`). Store-first with a cell pointer, an inline
 // clear helper, self/this-> spellings, accessor on pool_2c, x2/y2 declaration positions: 60 or 23.
+// `C_vt6236D0* self = this;` with the first tiles read through self (accx MODE=self) fixes the band
+// SIB order (`lea esi,[esi+eax+6]`): 23 -> 22, the first half is exact; the store-first order with
+// self is still 60.
 WIP_FUNC(0x4C0380)
 void C_vt6236D0::BuildGrid_4C0380()
 {
+    C_vt6236D0* self = this;
     int w3 = width / 3;
     int h3 = height / 3;
     ClearLinks_4BF840();
@@ -88,7 +92,7 @@ void C_vt6236D0::BuildGrid_4C0380()
             {
                 for (int rx = 0; rx < 3; rx++)
                 {
-                    unsigned char tr = tiles[y * 3 + ry][x * 3 + rx].terrain;
+                    unsigned char tr = self->tiles[y * 3 + ry][x * 3 + rx].terrain;
                     if (tr == 1 || tr == 0x16 || tr == 0x17 || tr == 4)
                     {
                         ok = 0;
