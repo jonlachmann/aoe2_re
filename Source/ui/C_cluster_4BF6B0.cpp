@@ -435,6 +435,10 @@ char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a
 #pragma intrinsic(memset)
 // wave 6 2026-12-21 (blk 18 -> 4): the six block-scoped `int ny` of the straight and diagonal steps as one
 // function-scope `ny` (scratchpad B6/tools/hoistdecl.py; any single one alone: 18).
+// Left: the east-south diagonal's join schedules `fadd [ng]` before the ng/n loads (h2 as `h2 = h; h2 -=`,
+// a ternary, `ng + h2`, a named sum: no change) and the final n->next test loads n into ecx: pickdiff puts
+// one rr pick more in the original between the last diagonal's `*BF_PY = ny` and `if (n->next)` (a named
+// next pointer, dx/dy order, the sqrt sum order: no change).
 WIP_FUNC(0x4BF9D0)
 char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
 {

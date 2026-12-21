@@ -1872,6 +1872,9 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 // wave 6 2026-12-21 (blk 196 -> 106): the "too long" width sentinel `width + 1` as one named local of the
 // measuring block (C5 namesub2.py; any one of the three later sites alone also 106, the first alone 196).
 // The j-loop as `while (1) { if (!(j < n)) break; ..}` gives 108 alone and 112 together with it.
+// Left: the frame slots of this/hdc and the hdc register (ebx vs ebp), `sub eax,0xa` for the width - 10
+// (ours `add eax,-0xa`), and the original caches SelectObject in esi (a dllimport call); a local
+// `__declspec(dllimport) SelectObject` for the three calls here gives that but 134.
 WIP_FUNC(0x4BA810)
 int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
 {
