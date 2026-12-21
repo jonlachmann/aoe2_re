@@ -2752,3 +2752,35 @@ force over which variable each loop uses or the order of independent increments.
   mention each other's target) gave two small ones: 0x459090 57 -> 51 (`step = k;` before the colour
   load in all three switch cases; one or two of them alone: 54/57) and 0x455D00 23 -> 20 (top before bot
   in both arms, found in two passes: rerun the sweep after accepting a swap).
+- (agent D, sim below 0x580000) **Name call arguments as locals in left-to-right order when the original
+  loads them before the pushes (0x55F200, 10 -> MATCH).** The original read `tbl_60[ft]` and `tbl_cols_5e`
+  into registers before the `lea` of the third argument (`&tmp`) and before two unrelated stores; ours
+  pushed `&tmp` first (C2 evaluates arguments right to left). `int tv = tbl_60[ft]; int cols = tbl_cols_5e;
+  Build(tv, cols, &tmp);` matched; either local alone (and tbl/world locals, accessors, store order) stayed
+  10-17. A diff where the original computes the later-pushed arguments first and the `lea`/push of the
+  first-pushed one comes last is this shape.
+- **The same lever for one argument, also into an existing local (0x5774F0, 26 -> MATCH).** A scripted
+  sweep (scratchpad/D5/t/argloc.py: for every call with a non-trivial argument, hoist all of them / each
+  one / all but one into `T aL = (arg);` before the statement, types from C2679 probes) found `int key =
+  g->f128; Find_57FDA0(key, -1, -1, -1)` (26 -> 19); then the permuter's `(g->f104)` parens dropped (20)
+  and `id = g->f_fc; Get_410F20(id)` before the call (the original loads the id after the `aboard = 0`
+  store, into the eax that store frees) matched. Over the other ~55 sim WIPs the sweep moved only 0x550600
+  (88 -> 69, superseded) and 0x55EB60 (175 -> 158: the field's own `unsigned char` type for the local;
+  an `int` local gave 174): rare, but cheap (argloc1.py does the single-argument
+  calls, argsub.py all subsets for one call).
+- **A store into the function's own argument slot is a local reusing a dead parameter (0x550600, parked 88
+  -> 50).** The original kept `mark` in a7's slot (`mov [esp+0x28],1`, a7 dead after `if (a7 != -1)
+  M_56BC40(a7)`) and had only `c` in its frame; `build` is the never-read a3. Writing `build` as the a3
+  parameter and `int& mark = a7;` gave the original's frame and slots. scratchpad/D5/t/argslots.py lists
+  every WIP whose original stores into its argument slots (espmap.py per function); most of the 30 hits
+  are already modelled or are C2 temps packed into a dead slot (0x562620's offset IV, 0x5685F0's tot),
+  which no parameter reuse reproduces.
+- Tool pitfalls: a text replacement of a statement that also occurs in an earlier function of the TU
+  (0x5774F0's `Find_57FDA0(g->f128, ...)` line is in 0x577200 too) edits the wrong function and looks like
+  "my change breaks a MATCH": make replacements unique (D5/t/tv.py refuses ambiguous ones). argloc/slotp
+  insert before the statement, so a hit on the body of a braceless `if (c) f(x);` hoisted the read above
+  `c`'s call: check each hit's semantics before keeping it.
+- Sweeps that found nothing here: slot pointer `T* p = &a->b; (*p)` at each member-read site (slotp.py, 50
+  WIPs: one 83 -> 82), a value local at each member-read site (namep.py, 51 WIPs), statement-order
+  permutation of adjacent simple statements (sperm.py, 30 WIPs up to blk 30), a shared inline helper for 0x549B20's two
+  no-target copies (9 -> 9..44), backward/forward gotos for 0x53FE60's head (28 -> 42).
