@@ -625,7 +625,10 @@ void sub_442100(int* heap, int* freq, int n, int k)
 // hoisted `lea edi,[edx-1]`, both priority 4 (height 2), so IL order decides and the hoisted lea is
 // appended after the `over` statement. With top, C2 copy-propagates top into the test whatever its
 // type (unsigned/long top, top + 0, split assignment, top = maxbits / i = top - 1): all blk 2.
-WIP_FUNC(0x442190)
+// 2026-12-21 MATCH: no `over` count at all: `for (; total != 1 << maxbits; total--)`. The original's
+// `cmp esi,eax; je` is that loop's guard and `sub esi,eax` its count-to-zero (LFTR) preheader, which C2
+// places after the hoisted `maxbits - 1` lea.
+MATCH_FUNC(0x442190)
 void sub_442190(int maxbits)
 {
     int i;
@@ -636,20 +639,16 @@ void sub_442190(int maxbits)
     unsigned int total = 0;
     for (i = maxbits; i > 0; i--)
         total += (unsigned int)g_66A490[i] << (maxbits - i);
-    if (total == 1 << maxbits)
-        return;
-    int top = maxbits - 1;
-    unsigned int over = total - (1 << maxbits);
-    do {
+    for (; total != 1 << maxbits; total--) {
         g_66A490[maxbits]--;
-        for (i = top; i > 0; i--) {
+        for (i = maxbits - 1; i > 0; i--) {
             if (g_66A490[i] != 0) {
                 g_66A490[i]--;
                 g_66A490[i + 1] += 2;
                 break;
             }
         }
-    } while (--over);
+    }
 }
 #endif
 
