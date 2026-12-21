@@ -2607,6 +2607,11 @@ public:
 // guided_search 29 -> 29 (37 -> 37).
 // wave 3 2026-12-21 (blk 29 -> 17): game mode and the field_53c settings store through inline accessors
 // (acc2 scan of every g_6645c4/g_664520 member read: gameMode all sites 19, plus cmdLog at that one site 17).
+// wave 4 2026-12-21 (blk 17 -> 8): the four field_540 mode tests through one `int* mode` to the field
+// (the this/game_1200 and settings-pointer registers of the whole lock block fall into place). Left: that
+// block only: the original re-reads +0x540 from memory for each test (first into edx, then `cmp [eax+0x540],
+// K`) with the settings pointer in eax; ours CSEs the address and the value (`add eax,0x540; mov eax,[eax]`).
+// Mixed */full-chain/`c->field_540` spellings (48 combos), value and pointer accessors: 17..46.
 static inline int GM_4DD780() { return g_6645c4->gameMode_1D8; }
 static inline C_cluster_423AC0* CL_4DD780() { return g_664520->cmdLog_1610; }
 WIP_FUNC(0x4DD780)
@@ -2635,10 +2640,11 @@ int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
                     if (game_1200 && game_1200->data_34)
                         team = 1;
                 } else if (game_1200 && game_1200->data_34) {
-                    if (g_664520->cmdLog_1610->field_540 == 0) { lock = 1; team = 0; }
-                    if (g_664520->cmdLog_1610->field_540 == 1) { lock = 0; team = 0; }
-                    if (g_664520->cmdLog_1610->field_540 == 2) { lock = 1; team = 1; }
-                    if (g_664520->cmdLog_1610->field_540 == 3) { lock = 0; team = 1; }
+                    int* mode = &g_664520->cmdLog_1610->field_540;
+                    if (*mode == 0) { lock = 1; team = 0; }
+                    if (*mode == 1) { lock = 0; team = 0; }
+                    if (*mode == 2) { lock = 1; team = 1; }
+                    if (*mode == 3) { lock = 0; team = 1; }
                 }
                 SGGameData* d = game_1200->data_34;
                 int old_lock = d->b8ece;
