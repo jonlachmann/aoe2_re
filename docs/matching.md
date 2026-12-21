@@ -2455,3 +2455,41 @@ force over which variable each loop uses or the order of independent increments.
   exactly, and the original's assignment (dx->sx, w->sy, h->pt, dy and i new) needs w and h ahead of dy
   in the list, i.e. more memory refs than dy; dead `w = h = 0` stores are not removed (they add code), so
   the original's extra refs are still unexplained.
+- (agent B, ui screens 0x4B..0x51) **Copy a matched sibling's shape before anything else (7 MATCHes:
+  0x4C94B0, parked 0x4C96D0, 0x4FFE70, 0x51A120, parked 0x4E7CA0, 0x5064B0, 0x4E7930).** Most of these had
+  long "register allocation only" notes; the fix was the shape of a matched function next to them:
+  the RMS parsers 0x4C94B0/0x4C96D0 took 0x4C8B20's `char ok = 1;` + one if / else-if / else-switch chain
+  with `break`s and one `return ok` (the per-path `return 1`s gave #1 an own eax preference; a bare
+  `return 1` once at the end matches too) plus, for 0x4C96D0, an explicit empty `case 58:` (the
+  original's jump table has its own entry for it: read the index table); the MP save screen ctor
+  0x4FFE70 took 0x4F25D0's field-order zero stores, `int dd = ..drawArea_6C;` and one reused
+  `C_pnl_btn* b` for both hotkey blocks (the permuter's store order and `&field` pointer locals were the
+  61); 0x51A120 took 0x519B40's function-scope t/j/i, `W519B40()` and `if (!t) continue;`; 0x4E7CA0 took
+  0x4E7A80's `int idx_s1 = idx;` second-loop copy (prioscan on the current source had said `_id$=-82`).
+  For every WIP, grep the file for a MATCH with the same callees / string / loop and diff the shapes.
+- **Inline accessors for global member reads are a cheap scripted lever (0x5064B0 MATCH, 0x4E7930 MATCH,
+  0x51A2E0 90 -> 4, 0x50A8A0 421 -> 368, 0x4F6610 17 -> 7, 0x4DD780 29 -> 17, 0x4F4920 10 -> 6, 0x4E9C20
+  42 -> 38).** `static inline T X() { return g_6645c4->member; }` (or a no-argument call) used instead of
+  `g_6645c4->member` changes the IL the same way the matched `W5xxxxx()` world getters in C_scr_sed.cpp
+  do. Script it (scratchpad B3/tools/acc2.py): for each distinct `g_6645c4->m` / `g_664520->m` read in
+  the body, probe its type with a C2440 error, then try the accessor at all sites and at each single
+  site. Which sites matter is not predictable: 0x4E7930 matched only with the accessor at the first of
+  five CurrentPlayer sites (all five: 26), 0x50A8A0 best with six of seven (2^7 scan). A template
+  identity accessor around the global pointer itself (`AccX_(g_6645c4)->m`) changes nothing: the
+  boundary must wrap the member load or the call.
+- **Named call results, all sites of one idiom at once:** the three `fonts[k] = *(int*)Font(..)` values in
+  0x4EA260 (36 -> 6; one or two named: 42/52) and both SelectObject font handles in 0x501F70 (98 -> 86;
+  singly 99/100). The multi-line-aware namecalls variant found 0-38 candidates per WIP; per-file
+  idioms (repeated font/string reads) are the ones that moved.
+- Symbol-counter TUs: every new inline accessor or function-scope name in C_scr_sed.cpp shifted
+  0x51A2E0 (4 -> 8 per name); re-scanning its SymPad after each change (5, 8, 7 enumerators) kept it.
+- A `volatile` stand-in can be half right: 0x4B8FA0's dead `if (d > 0) mov ecx,[+0x13C]` forced in both
+  arms gave the x/y register swap (35); keeping it only in the y arm gives the original's roles (8),
+  while every plain dead-read spelling is dropped by C2 (the original's real source for it is unknown).
+- prioscan on 45 WIPs of this pool (75 min, scratch copy) gave 3 single `match` specs (two known) and 8
+  `closer`; the useful output was the direction ("raise `this` by 23" in 0x4C0380, "s <= 55" in
+  0x4B5320) rather than an edit. 0x4C0380: `this` 90 must reach 113..137; the only edits that moved it
+  changed the code (re-reading `height / 3` in a loop bound: 129, blk 49).
+- Full `match.py` runs in the main checkout race the other agents' runs (objects of whole ui/ TUs
+  missing: hundreds of `no symbol` lines); the gate's full run in an rsync mirror of Source/ + Scripts/
+  (own build/) is equivalent and race-free.
