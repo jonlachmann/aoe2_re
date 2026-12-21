@@ -2765,7 +2765,10 @@ void C_vt6213C0::FreeShapes_483010()
 // loads, y0 before x0: same bytes).
 // 2026-12-21: inline View(this) / index / `*(T**)&res_9034` spellings for the two +0x9034
 // loads: all CSE'd (3).
-WIP_FUNC(0x483080)
+// 2026-12-21 wave 3: MATCH. x0/y0 read through a slot pointer `M6213View** pv = &res_9034`
+// (`(*pv)->x_f8`) and v from res_9034 directly: C2 does not CSE the load through pv with the
+// direct member load, so +0x9034 is loaded twice like the original.
+MATCH_FUNC(0x483080)
 void C_vt6213C0::CacheShape_483080(M6213CObj* o)
 {
     int k = o->kind;
@@ -2801,8 +2804,9 @@ void C_vt6213C0::CacheShape_483080(M6213CObj* o)
         n_9044++;
         return;
     }
-    int x0 = ((M6213View*)res_9034)->x_f8 - 0xc0;
-    int y0 = ((M6213View*)res_9034)->y_fc - 0x60;
+    M6213View** pv = (M6213View**)&res_9034;
+    int x0 = (*pv)->x_f8 - 0xc0;
+    int y0 = (*pv)->y_fc - 0x60;
     M6213View* v = (M6213View*)res_9034;
     int x1 = v->W_5C07A0() + v->x_f8 + 0x60;
     int y1 = v->H_5C05A0() + ((M6213View*)res_9034)->y_fc + 0x30;
