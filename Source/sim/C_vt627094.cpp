@@ -2395,6 +2395,10 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
 // exactly but scores 50 (corner registers: ralog colours left (prio 104) eax first; the
 // original gives left edi, top ebx, right ecx, bottom eax and keeps ox/oy in ecx/edx). All 24
 // orders, 9 add spellings (canonicalised), int[4]/struct box: 47..61.
+// 2026-12-21 (blk 48 -> 45): the original's second test is `cmp cx,[r]; jg` = `right <= r` (the guided
+// `r >= right` swap was against the binary); with it the corner order left, top, bottom, right scores best
+// (72 orders x 3 add spellings). The original computes sx+ox and sy+oy twice (lea, then add), ours once;
+// an inline Corner(c, off, o) helper did not stop that CSE (45).
 WIP_FUNC(0x52B670)
 char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {
@@ -2407,13 +2411,13 @@ char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short
         }
         int x0, y0, x1, y1;
         if (Box_52AD70(&x0, &y0, &x1, &y1)) {
-            short right = x1 + screen_x_offset_28 + ox;
-            short top = y0 + screen_y_offset_2a + oy;
             short left = x0 + screen_x_offset_28 + ox;
+            short top = y0 + screen_y_offset_2a + oy;
             short bottom = y1 + screen_y_offset_2a + oy;
+            short right = x1 + screen_x_offset_28 + ox;
             if (left >= l && left <= r && top >= t && top <= b)
                 return 1;
-            if (right >= l && r >= right && bottom >= t && bottom <= b)
+            if (right >= l && right <= r && bottom >= t && bottom <= b)
                 return 1;
             if (l >= left && l <= right && t >= top && t <= bottom)
                 return 1;
