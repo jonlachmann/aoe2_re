@@ -1902,6 +1902,7 @@ struct T453FC0Civ {
 };
 #define TT453_CIV(c) ((T453FC0Civ*)g_6645c4->world_41C->entries_54[c])
 // WIP: 197 instructions differ (was 305; permute: field ptr fp1=&cp->units_1c, temp tmp1 obj_1f4, swapped p1/p2 reads; cleaned tmp1, kept fp1 for gain). Left: register/scheduling differences.
+// 2026-12-21 wave 6 (182 -> 176): the Find_5953D0 result as a local before the Deps_5958F0 call (argloc).
 WIP_FUNC(0x453FC0) // 5456 vs 5582 B, ~300 diff lines: column pass and the two link passes match up to stack slots; the orig frame has one more dword: in the cell pass it keeps a separate cell-offset IV ([esp+0x10], g*0xCD0+k*0x290; outer loop `cmp goff,0x4010`) beside ebx=row+cell offset and rebuilds rows+roff+celloff in the kind-3 block, ours folds it into ebx and counts g down (tried cell[0][g*5+k], store orders, permute.py)
 int C_TribeTechHelpScreen::M_453FC0()
 {
@@ -2236,7 +2237,8 @@ int C_TribeTechHelpScreen::M_453FC0()
     for (r = 0; r < colCount_7f8; r++) {
         if (cols_7fc[r].f18 < 0 || cols_7fc[r].f214 != 1)
             continue;
-        if (tech_80c->Deps_5958F0(&out, tech_80c->Find_5953D0(cols_7fc[r].f18)) != 1)
+        S5953D0Rec* rec = tech_80c->Find_5953D0(cols_7fc[r].f18);
+        if (tech_80c->Deps_5958F0(&out, rec) != 1)
             continue;
         cols_7fc[r].b21c = out.count_0;
         for (j = 0; j < out.count_0; j++) {
