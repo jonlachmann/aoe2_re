@@ -2070,6 +2070,10 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 // 2026-12-20: the original's Order_57D850 re-reads g->f_fc and pushes f104 with mov/push; without
 // the (g->f104) parens ours is structurally like the original but 47 (rr phase break at the owner
 // compare, pickdiff: one pick fewer between Find_57FDA0 and the compare); `id` there: 35-44.
+// 2026-12-21: `float* sp = &g->f104` for the SetGroupTarget args (blk 37 -> 26): C2 can no longer prove the
+// source and the +0x114 target apart, so all three loads come first (fld z,y,x then fstp) like the original.
+// Left: rr phase at the owner compare (pickdiff: the original one pick fewer between Find_57FDA0 and the
+// compare); without the (g->f104) parens the Order_57D850 push is mov/push like the original but 41.
 WIP_FUNC(0x5774F0)
 void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
 {
@@ -2131,7 +2135,8 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
                 g->Task_570BF0(this, player_f4, 2, 1);
                 return;
             }
-            SetGroupTarget_5774F0(g, g->f104, g->f108, g->f10c);
+            float* sp = &g->f104;
+            SetGroupTarget_5774F0(g, sp[0], sp[1], sp[2]);
             g->f44 = 0;
             g->sub_f8 = 1;
             g->Task_570BF0(this, player_f4, 1, 1);
