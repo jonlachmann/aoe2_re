@@ -1005,6 +1005,9 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // `* 1.0` in the index are folded and CSE'd as well: 121.
 // WIP: 69 instructions differ (blk 69 unchanged; guided_search L1075 comm swap `x1 >= left` -> `left <= x1`; was 70; permute: comm swap vy/last_y, moved m=vy before bounds check, if->ternary step, comm swap fy addition; cleaned pads; kept (h+4) parens because removing loses gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 13/11 = codegen: the original re-runs _ftol on view_x/view_y for the line index, VC6 CSEs ours into vx/vy (same values, see above)
+// 2026-12-21 wave 6 (69 -> 67): the permuter's `fp1 = &r->x_02` slot pointer removed and guided
+// search's `left <= x1` back to `x1 >= left`. Re-reading player_fc for the line index in 8 sum orders:
+// 71..77.
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
 {
@@ -1042,10 +1045,9 @@ void C_diam_map_rge::DrawView_445270()
         int x0 = view_x0_118;
         int x1 = view_x1_120;
         if (y == view_y0_11c || y == view_y1_124) {
-            short* fp1 = &r->x_02;
-            int right = (*fp1) + x_0c + r->f4;
-            int left = (*fp1) + x_0c;
-            if (x0 < right && left <= x1) {
+            int right = r->x_02 + x_0c + r->f4;
+            int left = r->x_02 + x_0c;
+            if (x0 < right && x1 >= left) {
                 if (x0 < left)
                     x0 = left;
                 if (x1 >= right)
