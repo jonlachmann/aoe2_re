@@ -4492,11 +4492,15 @@ static inline int IsMilitary_4E7930(SGUnit_4E7A80* u)
 // inline the class test (both register-swap only, selection ecx/class eax vs
 // ours eax/ecx; guided_search --force on blk 41 no gain).
 // WIP: 108 flat instructions differ (blk 41; was blk 58; permute: named temps for id and result; cleaned pad). Left: register/scheduling differences.
-WIP_FUNC(0x4E7930)
+static inline T41F840Player* Player_4E7930() { return g_6645c4->CurrentPlayer_41F840(); }
+// wave 3 2026-12-21: MATCH: the selection is read through an inline player accessor (the inline
+// boundary gives the original's s/ecx, t/eax roles); the later player calls stay direct, as in
+// 0x4E7840 (accessor at every site: 26; 2^5 scan, only the first-site forms match).
+MATCH_FUNC(0x4E7930)
 void C_scr_game::NextIdleMilitary_4E7930()
 {
     SGUnit_4E7A80* o;
-    SGUnit_4E7A80* s = ((SGPly_4E7840*)g_6645c4->CurrentPlayer_41F840())->sel_1a4;
+    SGUnit_4E7A80* s = ((SGPly_4E7840*)Player_4E7930())->sel_1a4;
     if (s) {
         int t = s->master_8->cls_16;
         if (s->b48 == 2 && (t == 0 || t == 6 || t == 0xc || t == 0xd || t == 0x12 || t == 0x16
