@@ -2641,6 +2641,10 @@ int T629C5CList::Remove_578760(int v)
 extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
 // logic-check 2026-12-16: imms 1/0 = codegen: frame size (0x70 vs ours 0x68)
 // 2026-12-21 wave 3 (158 -> 122): the Pick_55EB60 a/b out-params are floats (header said int*).
+// 2026-12-21 wave 3 (122 -> 98): (3) fixed: `g->sub_f8 = 6` through an inline setter; C2 then reloads sub_f8
+// for the 0x570BF0 call like the original (the store and the load no longer share a base expression).
+// Pass-1 tail shapes (continue/if-ok/switch) unchanged at 98.
+static inline void SetSub_5787C0(T629C5CGroup* h, int v) { h->sub_f8 = v; }
 WIP_FUNC(0x5787C0)
 void C_vt629C5C::Groups_5787C0()
 {
@@ -2699,7 +2703,7 @@ void C_vt629C5C::Groups_5787C0()
                 }
                 C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(best);
                 if (best < 0 || !t) {
-                    g->sub_f8 = 6;
+                    SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
                     g->f44 = 1;
                     continue;
@@ -2716,7 +2720,7 @@ void C_vt629C5C::Groups_5787C0()
                 }
                 T629C5CSite* s = player_f4->sites_1658.Nearest_563200(g->NthUnit_570AA0(0));
                 if (!s) {
-                    g->sub_f8 = 6;
+                    SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
                     g->f44 = 1;
                     continue;
@@ -2752,7 +2756,7 @@ void C_vt629C5C::Groups_5787C0()
                         found = 1;
                 } else if (o && ((T629C5CUnit*)o)->Get_52BDA0()
                            && ((T629C5CUnit*)o)->Get_52BDA0()->Id_412BD0() != 0x2c1) {
-                    g->sub_f8 = 6;
+                    SetSub_5787C0(g, 6);
                     g->Task_570BF0(this, player_f4, g->sub_f8, 0);
                     g->f44 = 1;
                 }
