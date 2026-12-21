@@ -682,7 +682,9 @@ done:
 // ternary/chained/==1 clear forms, list declared first/last (scratch brute force).
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // 2026-12-21 (wave 5): all 16 clear orders of the four corner pairs and chained clears: 15.
-WIP_FUNC(0x5D2DA0)
+// 2026-12-21 (wave 6): MATCH. `int n = 0` before the list fills (declmove.py, 15 -> 4; the permuter had
+// moved it between list[2] and list[3]) and the b4 clear back in b0, b1 order (the permuter's swap).
+MATCH_FUNC(0x5D2DA0)
 void C_view::BuildEdges_5D2DA0()
 {
     edge_mask_8a4 = (int*)operator new(0x400);
@@ -697,15 +699,15 @@ void C_view::BuildEdges_5D2DA0()
         unsigned char b5 = ((unsigned)i >> 5) & 1;
         unsigned char b6 = ((unsigned)i >> 6) & 1;
         unsigned char b7 = ((unsigned)i >> 7) & 1;
-        if (b4) { b1 = 0; b0 = 0; }
+        if (b4) { b0 = 0; b1 = 0; }
         if (b5) { b1 = 0; b2 = 0; }
         if (b6) { b2 = 0; b3 = 0; }
         if (b7) { b3 = 0; b0 = 0; }
+        int n = 0;
         unsigned char list[4];
         list[0] = 0xff;
         list[1] = 0xff;
         list[2] = 0xff;
-        int n = 0;
         list[3] = 0xff;
         if (b0) list[n++] = 0x13;
         if (b1) list[n++] = 0x12;
