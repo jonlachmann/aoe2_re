@@ -72,6 +72,11 @@ char C_vt6236D0::Generate_4C0330()
 // `C_vt6236D0* self = this;` with the first tiles read through self (accx MODE=self) fixes the band
 // SIB order (`lea esi,[esi+eax+6]`): 23 -> 22, the first half is exact; the store-first order with
 // self is still 60.
+// wave 6 2026-12-21 (blk 22 -> 60): back to the original's order (clear the cell, then Unlink). The
+// isolation loop is then exact apart from roles (cell CSE in ecx, x neighbours as [ecx-1]/[ecx+1]); left:
+// `this` (prio 90 here, 130 with the reversed order) loses ebx to h3, so ok goes to bl and the band/tile/rx
+// registers rotate, plus `lea eax,[edx-1]` for w3 - 1. Store-first with a cell or row pointer, cell[-1]/[1],
+// self-> at every this read, namesub2/unname/argloc/accx/swapadj/swapcmp sweeps: 60..80.
 WIP_FUNC(0x4C0380)
 void C_vt6236D0::BuildGrid_4C0380()
 {
@@ -140,8 +145,8 @@ void C_vt6236D0::BuildGrid_4C0380()
                 continue;
             if (x2 < w3 - 1 && ((char**)pool_2c)[y2][x2 + 1] != 0)
                 continue;
-            Unlink_4BF810(&rows[y2][x2]);
             ((char**)pool_2c)[y2][x2] = 0;
+            Unlink_4BF810(&rows[y2][x2]);
         }
     }
     TestShuffle_4BF890(&head_4fc);
