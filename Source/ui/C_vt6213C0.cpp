@@ -999,13 +999,17 @@ char C_vt6213C0::Smooth_47DA10(int x0, int y0, int x1, int y1, unsigned char h)
 // [esp+0x18]) and coalesces flag n with the zero register ebp; here `this`
 // is in ebp and the zero in edi. Tried the flag zeroing order (original:
 // nw ne est se s sw wst n), the f-flag form of 0x47E0D0, permute.
-WIP_FUNC(0x47DD60)
+// 2026-12-21 wave 5: the sw/se offsets as named locals `short dl = w - 1, dr = w + 1` next to
+// ul/up/ur (instead of inline `(short)(w -+ 1)` indices): MATCH.
+MATCH_FUNC(0x47DD60)
 void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 {
     short w = (short)width;
     short ul = -1 - w;
     short up = -w;
     short ur = 1 - w;
+    short dl = w - 1;
+    short dr = w + 1;
     char changed;
     do {
         changed = 0;
@@ -1039,8 +1043,8 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
                     if (x < width - 1 && t[ur].elev > e) ne = 1;
                 }
                 if (y < height - 1) {
-                    if (x > 0 && t[(short)(w - 1)].elev > e) sw = 1;
-                    if (x < width - 1 && t[(short)(w + 1)].elev > e) se = 1;
+                    if (x > 0 && t[dl].elev > e) sw = 1;
+                    if (x < width - 1 && t[dr].elev > e) se = 1;
                 }
                 char f = 0;
                 if (n && s)
@@ -1053,9 +1057,9 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
                         if (n) t[up].elev = (unsigned char)e;
                         if (ne) t[ur].elev = (unsigned char)e;
                         if (est) t[1].elev = (unsigned char)e;
-                        if (se) t[(short)(w + 1)].elev = (unsigned char)e;
+                        if (se) t[dr].elev = (unsigned char)e;
                         if (s) t[w].elev = (unsigned char)e;
-                        if (sw) t[(short)(w - 1)].elev = (unsigned char)e;
+                        if (sw) t[dl].elev = (unsigned char)e;
                         if (wst) t[-1].elev = (unsigned char)e;
                     } else
                         t->elev = (unsigned char)(e + 1);
@@ -1089,14 +1093,17 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // 2026-12-21 wave 4: the pads act on C2's heap layout (cross-jump join/pred order in jumps.sh), not on
 // the symbol count: any 3 dead `int padN = 0` anywhere give 6, fewer 8; enum SymPad 0..30, renames of
 // any length, blank lines, real named locals (b = e, row, dl/dr), flag-init forms: no effect.
+// 2026-12-21 wave 5: pads removed; dl/dr named next to ul/up/ur (as the matched 0x47DD60): 4. Left: the
+// reload order of the spilled y0 (edi) and this (ebx) at the row-loop head and before the final call.
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
-    int pad4 = 0;
     short w = (short)width;
     short ul = -1 - w;
     short up = -w;
     short ur = 1 - w;
+    short dl = w - 1;
+    short dr = w + 1;
     char changed;
     if (x0 < 0)
         x0 = 0;
@@ -1122,9 +1129,6 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
             y1 = height - 1;
         Pinch_47DD60(x0, y0, x1, y1, h);
         for (int y = y0; y <= y1; y++) {
-            int pad5 = 0;
-            int pad6 = 0;
-            int pad7 = 0;
             M6213Tile* t = &rows[y][x0];
             for (int x = x0; x <= x1; t++, x++) {
                 short e = t->elev;
@@ -1146,8 +1150,8 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
                     if (x < width - 1 && t[ur].elev > e) ne = 1;
                 }
                 if (y < height - 1) {
-                    if (x > 0 && t[(short)(w - 1)].elev > e) sw = 1;
-                    if (x < width - 1 && t[(short)(w + 1)].elev > e) se = 1;
+                    if (x > 0 && t[dl].elev > e) sw = 1;
+                    if (x < width - 1 && t[dr].elev > e) se = 1;
                 }
                 char f = 0;
                 if (nw && ((ne && !n) || (est && !ne) || (sw && !wst) || (s && !sw) || (se && !s && !est)))
@@ -1159,17 +1163,14 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
                 if (sw && !f && ((nw && !wst) || (n && !nw) || (se && !s) || (est && !se) || (ne && !est && !n)))
                     f = 1;
                 if (f) {
-                    int pad1 = 0;
-                    int pad2 = 0;
-                    int pad3 = 0;
                     if (e >= h) {
                         if (nw) t[ul].elev = (unsigned char)e;
                         if (n) t[up].elev = (unsigned char)e;
                         if (ne) t[ur].elev = (unsigned char)e;
                         if (est) t[1].elev = (unsigned char)e;
-                        if (se) t[(short)(w + 1)].elev = (unsigned char)e;
+                        if (se) t[dr].elev = (unsigned char)e;
                         if (s) t[w].elev = (unsigned char)e;
-                        if (sw) t[(short)(w - 1)].elev = (unsigned char)e;
+                        if (sw) t[dl].elev = (unsigned char)e;
                         if (wst) t[-1].elev = (unsigned char)e;
                     } else
                         t->elev = (unsigned char)(e + 1);
@@ -1190,12 +1191,15 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 // first clamps) and holds nw/sw/wst in ebx/edi/ebp; ours keeps `this` in
 // edi. Logic and block layout follow the original.
 // WIP: 109 instructions differ (was 114; permute: reordered ur/up declarations, swapped n/ne/est init order; cleaned parens). Left: register roles/scheduling differences.
+// 2026-12-21 wave 5: dl/dr named offsets as in the matched 0x47DD60: 101 -> 97.
 WIP_FUNC(0x47E630)
 void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter)
 {
     short w = (short)width;
     short ul = -1 - w;
     short ur = 1 - w;
+    short dl = w - 1;
+    short dr = w + 1;
     short up = -w;
     char changed;
     if (x0 < 0)
@@ -1241,8 +1245,8 @@ void C_vt6213C0::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned cha
                             if (x < width - 1 && t[ur].terrain == ter) ne = 1;
                         }
                         if (y < height - 1) {
-                            if (x > 0 && t[(short)(w - 1)].terrain == ter) sw = 1;
-                            if (x < width - 1 && t[(short)(w + 1)].terrain == ter) se = 1;
+                            if (x > 0 && t[dl].terrain == ter) sw = 1;
+                            if (x < width - 1 && t[dr].terrain == ter) se = 1;
                         }
                     }
                     char f = 0;
