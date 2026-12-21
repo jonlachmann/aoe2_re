@@ -3934,21 +3934,25 @@ extern void __cdecl sub_5F1ED0(XaSynth* s);
 // and n=32 scheduling/reload in the shift branch differ).
 // logic-check 2026-12-16: imms 0x10/0x40 vs 0x44/0x74, field +0x74 = codegen: the original indexes [s + k + 0x34] with k = 0x40..0x6c / 0x10..0x3c (cmp k, end), ours walks a pointer from s+0x74 / s+0x44 with a 12-count; same 12 slots per loop
 enum { kSymPad5F8DC0_0, kSymPad5F8DC0_1, kSymPad5F8DC0_2, kSymPad5F8DC0_3, kSymPad5F8DC0_4, kSymPad5F8DC0_5, kSymPad5F8DC0_6, kSymPad5F8DC0_7 };   // C1 symbol-number pad for 0x5F8DC0 (type-cleanup batch 9: 6..11 enumerators give 39 instructions; docs/type_consolidation.md)
-WIP_FUNC(0x5F8DC0)
+// 2026-12-21 MATCH (39 -> 0): `XaL1Sb* sb = s->sb;` inside each j loop (re-set per row, so VC5 keeps s
+// out of the IV and gives the original's byte-offset IV `cmp esi,0x70` instead of pointer + down
+// counter), `sb++` in the mix loop (IV on channel 1, `fld [eax-0x30]`), `*o++` stores (n in edi) and
+// n = 32 declared before shift.
+MATCH_FUNC(0x5F8DC0)
 void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
 {
-    int shift = l ? l->f14 : r->f14;
     int n = 32;
+    int shift = l ? l->f14 : r->f14;
     if (shift)
         n = 32 >> shift;
-    XaL1Sb* sb = s->sb;
     int j;
     if (l == r) {
         l->a_c = s->out_e34;
         for (j = 0; j < 12; j++) {
+            XaL1Sb* sb = s->sb;
             float* o = l->a_c;
-            for (int k = 0; k < n; k++)
-                o[k] = (sb[k].smp_10[0][j] + sb[k].smp_10[1][j]) * 0.5f;
+            for (int k = 0; k < n; k++, sb++)
+                *o++ = (sb->smp_10[0][j] + sb->smp_10[1][j]) * 0.5f;
             sub_5F1ED0(l);
         }
         return;
@@ -3956,18 +3960,20 @@ void __cdecl XaL1Synth_5F8DC0(XaL1* s, XaSynth* l, XaSynth* r)
     if (l) {
         l->a_c = s->out_e34;
         for (j = 0; j < 12; j++) {
+            XaL1Sb* sb = s->sb;
             float* o = l->a_c;
             for (int k = 0; k < n; k++)
-                o[k] = sb[k].smp_10[0][j];
+                *o++ = sb[k].smp_10[0][j];
             sub_5F1ED0(l);
         }
     }
     if (r) {
         r->a_c = s->out_e34;
         for (j = 0; j < 12; j++) {
+            XaL1Sb* sb = s->sb;
             float* o = r->a_c;
             for (int k = 0; k < n; k++)
-                o[k] = sb[k].smp_10[1][j];
+                *o++ = sb[k].smp_10[1][j];
             sub_5F1ED0(r);
         }
     }
