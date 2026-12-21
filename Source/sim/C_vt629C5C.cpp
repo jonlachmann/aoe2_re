@@ -4321,6 +4321,8 @@ static inline void AddU_57D850(T629C5CList& l, int v)
     l.count++;
 }
 #endif
+// 2026-12-21 wave 3: ralog: the cap+32 temp has own ecx-2 / ebx-1 here but only ebx-1 in the matched
+// 0x57DAC0 (same header AddUnique gives blk 3 here); 16 Grow spellings scripted (best 3), arm/percent forms no change.
 WIP_FUNC(0x57D850)
 int C_vt629C5C::Order_57D850(int id, float x, float y, int target, int owner, int a, int b,
                              int c, int d, int e)

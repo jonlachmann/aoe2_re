@@ -448,6 +448,9 @@ extern int __cdecl rand_5FCA45();
 // W11: `SetState_5C(3); break;` for the state-11 1/2/5 copy: the retry copy still
 // merges into it (232). Recommend park.
 // WIP: 24 instructions differ (was 43; permute: kept parens around t->f44 for gain; removed neutral pads, restored timer expand, kind comm, and amt if formatting). Left: register/scheduling differences.
+// 2026-12-21 wave 3: `cap = (t->f44);` (permuter parens) is the fld/fstp copy; the original copies with
+// mov ecx,[edi+0x44] = plain `cap = t->f44;`, but that costs 26 -> 45: the movsx after `cap -= q`'s ftol
+// then takes ecx (orig eax), pickwhatif @85-1 -> 20. q spellings (no q, int q, cap = cap - ...) all equal.
 WIP_FUNC(0x541A80)
 char C_vt6286E8::Update_541A80()
 {

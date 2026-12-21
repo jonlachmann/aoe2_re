@@ -297,6 +297,8 @@ public:
     int gather_id_20c;            // +0x20C
     short gather_type_210;        // +0x210
 };
+// 2026-12-21 wave 3: the extra store is `v` written to [esp+0x20] (the slot `type` uses later) while v
+// also sits in ebp; reusing u for v or an if(0) arm: no change.
 WIP_FUNC(0x546CC0)
 char C_vt628B7C::Finish_546CC0()
 {

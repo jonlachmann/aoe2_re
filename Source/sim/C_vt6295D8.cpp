@@ -151,6 +151,8 @@ public:
     void MoveToFront_40B370(T5502B0Node* n);
     T5502B0Node* Next_54FED0(int want);
 };
+// 2026-12-21 wave 3: ralog: ours has a #-1 web (prio 3, ebx) only for the AddCost push; the original's
+// web also covers the `Type != -1` compare (`or ebx,-1` there and again at the k-test join 0x2B3).
 WIP_FUNC(0x54FED0)
 T5502B0Node* C_cluster_5502B0_54FED0::Next_54FED0(int want)
 {
