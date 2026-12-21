@@ -3075,7 +3075,10 @@ void Cv_5A02F0::MakeAi_5A02F0()
 #include "sim/C_vt629C38.hpp"
 #include "sim/C_vt629AB0.hpp"
 // WIP 2026-12-17 (Scripts/guided_search.py) blk 43 -> 15: the AI-status sprintf jumps to the shared `return lines_106c[0]` (done:), `task` read before units/type.
-WIP_FUNC(0x5A0640)
+// MATCH 2026-12-21 (wave 4): the volatile NthUnit read replaced by a slot pointer `C_vt629C38** pg =
+// &..group_f0; (*pg)->NthUnit_570AA0(0)` (15 -> 11), then the four group reads in the binary's load order
+// task, units, type, id (24 orders, only this one matches).
+MATCH_FUNC(0x5A0640)
 char* C_vt62B5A0::Status_5A0640(int line)
 {
     if (view_1068 == 0) {
@@ -3110,17 +3113,18 @@ char* C_vt62B5A0::Status_5A0640(int line)
             return lines_106c[0];
         }
         char buf[0x100];
+        C_vt629C38** pg = &view_1068->tact_40e4.group_f0;
         TB5FormGroup* fg = 0;
-        TB5Obj* u = ((TB5Obj*)world_8c->GetObject_5EA420((*(C_vt629C38* volatile*)&view_1068->tact_40e4.group_f0)->NthUnit_570AA0(0)));
+        TB5Obj* u = ((TB5Obj*)world_8c->GetObject_5EA420((*pg)->NthUnit_570AA0(0)));
         if (u != 0 && u->group_78 != -1)
             fg = ((TB5FormGroup*)world_8c->FindEffect_5EB0F0(u->group_78));
         TB5Obj* t = 0;
         if (view_1068->tact_40e4.group_f0->f_fc != -1)
             t = ((TB5Obj*)world_8c->GetObject_5EA420(view_1068->tact_40e4.group_f0->f_fc));
-        int id = view_1068->tact_40e4.group_f0->id_40;
         int task = view_1068->tact_40e4.group_f0->sub_f8;
         int units = view_1068->tact_40e4.group_f0->count_f0;
         int type = view_1068->tact_40e4.group_f0->type_48;
+        int id = view_1068->tact_40e4.group_f0->id_40;
         sprintf_5FCE14(lines_106c[0], "AIGroup ID=%d: Type=%d (%s), %d Units, Action=%d (%s), ",
                        id, type, view_1068->tact_40e4.group_f0->TypeName_570710(), units, task,
                        view_1068->tact_40e4.group_f0->TaskName_570AF0());
