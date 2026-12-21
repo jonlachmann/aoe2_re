@@ -2814,7 +2814,7 @@ extern float g_626f8c;
 #include "engine-late/C_visgrid.hpp"
 struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map52C240
-struct Cfg52C240 { char pad_00[0x2c]; int tile_div_2c; };
+#include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
 // Wave 5: `goto ok` from the vis tests keeps a separate fail block (IL-level
 // merge avoided) but VC6 places it after the 0x80 arm (94 lines); return vis,
 // inline fail helper on either copy and an outer tx>=0 if still merge.
@@ -2863,7 +2863,7 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
     float py = p->y_16c;
     float dy = world_y_3c - py;
     *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
-    int d = (int)(screen_y_offset_2a * g_626f8c / ((Cfg52C240*)g_6645c4->drawSystem_68)->tile_div_2c +
+    int d = (int)(screen_y_offset_2a * g_626f8c / g_6645c4->drawSystem_68->width_2c +
                   (dy - dx) * owner_0c->world_8c->tile_scale_a0);
     if (d > 0)
         *y = 1000 - d;

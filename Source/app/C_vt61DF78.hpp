@@ -55,6 +55,7 @@ class T4CD320;   // TU-local view in app/C_vt61DF78.cpp
 class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
 class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
 // engine: basegame / RGE_Base_Game (assert "basegame::setup_fonts" in slot +0xA4)
+class C_cluster_45DF20;
 class C_vt61DF78 {
 public:
     virtual void DeletingDtor_000();
@@ -183,7 +184,7 @@ public:
     int fullScreen_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
     int errorCode_60;                 // +0x60 bring-up error code
     char pad_64[0x68 - 0x64];
-    void* drawSystem_68;               // +0x68 map/view config (+0x2C tile divisor)
+    C_cluster_45DF20* drawSystem_68;               // +0x68 map/view config (+0x2C tile divisor)
     int drawArea_6C;                 // +0x6C DirectDraw object
     char field_70;                // +0x70 (0x627094 compares with 3)
     char pad_71[0x74 - 0x71];

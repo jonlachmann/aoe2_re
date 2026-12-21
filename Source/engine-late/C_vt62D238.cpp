@@ -531,7 +531,7 @@ public:
 };
 
 class T5E5CF0Path1C { public: char* M_464FD0(); };
-class T5E5CF0Cfg { public: char pad_00[0x2c]; int tile_div_2c; };
+#include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
 
 
 #include "types/ui/C_cluster_4A5CE0.h"
@@ -2032,7 +2032,7 @@ char C_vt62D238::Update_5E5CF0()
         C_vt622368** cur = &players_4c[curr_player_94];
         view_x_98 = (*cur)->view_x_168;
         view_y_9c = (*cur)->view_y_16c;
-        tile_scale_a0 = (float)map_34->halfTileX_8eb4 * 2000.0f / ((T5E5CF0Cfg*)g_6645c4->drawSystem_68)->tile_div_2c;
+        tile_scale_a0 = (float)map_34->halfTileX_8eb4 * 2000.0f / g_6645c4->drawSystem_68->width_2c;
         delta_sec_a8 = world_time_delta_18 * 0.001f;
         sim_68->Poll_43A720();
         obj_6c->M_4CEDE0();

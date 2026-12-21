@@ -2458,16 +2458,16 @@ void C_vt62C1E0::EndVideo_5BC7C0()
     if (videoPlaying_1474 == 0)
         return;
     if (modeSwitched_147c != 0) {
-        ((C_cluster_45DF20*)drawSystem_68)->SetMode_45E7E0(savedWidth_1484, savedHeight_1488, 8);
-        ((C_cluster_45DF20*)drawSystem_68)->Clear_45E8F0();
+        drawSystem_68->SetMode_45E7E0(savedWidth_1484, savedHeight_1488, 8);
+        drawSystem_68->Clear_45E8F0();
         ((C_cluster_45F5C0*)drawSystem_68)->SetPalette_45F5C0(savedPalette_148c);
         modeSwitched_147c = 0;
-        ((C_cluster_45DF20*)drawSystem_68)->Restore_45E930();
-        ((C_cluster_45DF20*)drawSystem_68)->Clear_45EA60();
+        drawSystem_68->Restore_45E930();
+        drawSystem_68->Clear_45EA60();
         M_41F470();
         *(int*)ADDR(0x6645ac) = 1;
     }
-    ((C_cluster_45DF20*)drawSystem_68)->Clear_45E8F0();
+    drawSystem_68->Clear_45E8F0();
     ((C_cluster_45F5C0*)drawSystem_68)->SetPalette_45F5C0(savedPalette_148c);
     Mark_422420();
     InvalidateRect(hwnd_28, 0, 1);

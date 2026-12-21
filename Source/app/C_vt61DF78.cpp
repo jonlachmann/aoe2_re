@@ -2198,7 +2198,6 @@ int C_vt61DF78::CreateMainWindow_41D6A0()
 #include "gfx/C_cluster_45DF20.hpp"
 class S45EA60 { public: void Present_45EF10(int* a1); void Clear_45EA60(); };
 #include "gfx/TDrawArea.hpp"
-class S45DDB0 { public: S45DDB0* Init_45DDB0(); };
 // The 0x4B8 draw system at +0x68 (ctor 0x45DDB0).
 class T41D7F0Draw {
 public:
@@ -2212,7 +2211,7 @@ public:
 };
 T41D7F0Draw::T41D7F0Draw()
 {
-    ((S45DDB0*)this)->Init_45DDB0();
+    ((C_cluster_45DF20*)this)->Init_45DDB0();
 }
 extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hwnd);
 extern "C" __declspec(dllimport) int __stdcall GetDeviceCaps(void* dc, int index);
@@ -3378,7 +3377,7 @@ int C_vt61DF78::OnClose_420F20(int a1, int a2, int a3, int a4)
     if (drawArea_6C && drawSystem_68)
     {
         ((T420F20Area*)drawArea_6C)->Fill_460180(0, 0);
-        ((T420F20Dev*)drawSystem_68)->Present_45EF10(0);
+        drawSystem_68->Present_45EF10(0);
     }
     return 1;
 }
@@ -4319,7 +4318,6 @@ int C_vt61DF78::Setup_41BC80()
 // minimal declarations so the mangled symbols resolve), the guest tick stamp,
 // the guest stats-table pointer and the 0x66EA48 accessor owner.
 extern int g_664550;                  // last accepted tick stamp (0xFA gate)
-class C_cluster_45F8A0 { public: void SetPaletteEntries_45F8A0(); };
 #include "ui/C_pnl_btn.hpp"   // C_pnl_btn::M_5C6880
 
 // 0x420450 — periodic tick housekeeping. Return 0 when +0x2C or +0x28 is
@@ -4349,7 +4347,7 @@ int C_vt61DF78::Idle_420450()
                 int t = tick();
                 if ((unsigned int)(t - g_664550) >= 0xfa)
                 {
-                    ((C_cluster_45F8A0*)(this->drawSystem_68))->SetPaletteEntries_45F8A0();
+                    (this->drawSystem_68)->SetPaletteEntries_45F8A0();
                     g_664550 = t;
                 }
             }
@@ -4647,7 +4645,7 @@ int C_vt61DF78::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     unsigned long e = timeGetTime() - t;   // a temp, not one expression: keeps d in ebx
     Add_41C800(8, e + d);
     t = timeGetTime();
-    ((S45EA60*)this->drawSystem_68)->Present_45EF10(0);
+    this->drawSystem_68->Present_45EF10(0);
     ValidateRect(hwnd_28, 0);
     this->redrawPending_420 = 0;
     Add_41C800(3, timeGetTime() - t);
