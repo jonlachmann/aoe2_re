@@ -566,6 +566,8 @@ T_55AE40::T_55AE40(int a, int player)
 // locals (orig slots differ per loop). Left: slot order of the 8-counter/k
 // (orig 0x24, ours 0x28), list n/v/copy (0x18/0x1c/0x20 vs 0x20/?/0x18),
 // track-loop n (orig 0x14, shared with the k-loop count), slot-loop regs.
+// 2026-12-21 wave 6 (117 -> 69): `T_55B520* self = this;` and the count_f14 read target as
+// `&self->count_f14` (B5's accx5 self mode; a greedy self-> pass over the other read targets: no more).
 WIP_FUNC(0x55B520)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
@@ -573,6 +575,7 @@ T_55B520::T_55B520(int player, int fd)
     : B_55B520(0, player), f100(0), grid_300(0xff, 0xff, 0xff), f80(0), f11dc(0), f1320(0),
       f1324(0), f1328(0), f132c(0), f1330(0)
 {
+    T_55B520* self = this;
     int i;
     int j;
     int k;
@@ -645,7 +648,7 @@ T_55B520::T_55B520(int player, int fd)
             sub_4BE980(fd, &recs_2bc[i], 0x24);
         }
     }
-    sub_4BE980(fd, &count_f14, 4);
+    sub_4BE980(fd, &self->count_f14, 4);
     recs_f18 = new Rec8_55FA40[count_f14];
     if (!recs_f18)
         return;
