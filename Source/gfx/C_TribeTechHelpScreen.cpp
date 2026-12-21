@@ -4310,25 +4310,35 @@ done:
 // movsx: 59 lines) and loads every second field operand into a free
 // callee-saved register (`mov ebp,[fed4]; add eax,ebp`) where ours folds
 // `add eax,[mem]`. Operand-order swaps and an inline per-age helper: no change.
-WIP_FUNC(0x45A1D0)
+// 2026-12-21 MATCH (84 -> 0): per-row locals in the age loop (`int* ag = feec;` and the two text
+// tables as `C_pnl_txt* (*t0)[2] = txt_1c80;` / t1 = txt_1ca8, set inside the loop body) keep
+// `this` out of the induction variables, so VC6 indexes [esi+ebx*4+0xeec] / [esi+ebx*8+0x1c80]
+// without strength reduction like the original (84 -> 31); then the legend/button rows read the
+// scroll offsets through a `self = this` pointer (fee4/fee8 get the other value-number hash, so
+// the operand that lands in the callee-saved register flips back to the original's, 31 -> 0).
+MATCH_FUNC(0x45A1D0)
 void C_TribeTechHelpScreen::M_45A1D0()
 {
     ((C_vt621F6C*)text_1c78)->slot_07(feac + fee4, fee8 + feb0, fea4, fea8);
     txt_1cd0->slot_07(febc + fee4, fee8 + fec0, feb4, feb8);
     ((C_vt621F6C*)civs_1cd4)->slot_07(fecc + fee4, fee8 + fed0, fec4, fec8);
     for (int i = 0; i < tech_80c->count_0; i++) {
-        int y = (feec[i + 1] - feec[i]) / 2 + feec[i] + fedc;
-        txt_1c80[i][0]->slot_07(fed4 + fee4, fee8 + y, 0x96, 0x19);
-        txt_1c80[i][1]->slot_07(fed4 + fee4, y + fee8 + 0x11, 0x96, 0x19);
-        txt_1ca8[i][0]->slot_07(fee4 - fed8 + fdd0, fee8 + y, 0x96, 0x19);
-        txt_1ca8[i][1]->slot_07(fee4 - fed8 + fdd0, y + fee8 + 0x11, 0x96, 0x19);
+        int* ag = feec;
+        C_pnl_txt* (*t0)[2] = txt_1c80;
+        C_pnl_txt* (*t1)[2] = txt_1ca8;
+        int y = (ag[i + 1] - ag[i]) / 2 + ag[i] + fedc;
+        t0[i][0]->slot_07(fed4 + fee4, fee8 + y, 0x96, 0x19);
+        t0[i][1]->slot_07(fed4 + fee4, y + fee8 + 0x11, 0x96, 0x19);
+        t1[i][0]->slot_07(fee4 - fed8 + fdd0, fee8 + y, 0x96, 0x19);
+        t1[i][1]->slot_07(fee4 - fed8 + fdd0, y + fee8 + 0x11, 0x96, 0x19);
     }
-    txt_1cd8[0]->slot_07(fe7c + fee4, fee8 + fe80, 0xa0, 0x19);
-    txt_1cd8[1]->slot_07(fe7c + fee4, fee8 + fe80 + fe84, 0xa0, 0x19);
-    txt_1cd8[2]->slot_07(fe7c + fee4, fee8 + fe80 + fe84 * 2, 0xa0, 0x19);
-    txt_1cd8[3]->slot_07(fe7c + fee4 + fea0, fee8 + fe80 + fe9c + fe84 * 3, 0xa0, 0x19);
-    txt_1ce8[0]->slot_07(fe88 + fee4, fe8c + fee8, fe90, fe94);
-    txt_1ce8[1]->slot_07(fe88 + fee4 + fe98, fe8c + fee8, fe90, fe94);
+    C_TribeTechHelpScreen* self = this;
+    txt_1cd8[0]->slot_07(fe7c + self->fee4, self->fee8 + fe80, 0xa0, 0x19);
+    txt_1cd8[1]->slot_07(fe7c + self->fee4, self->fee8 + fe80 + fe84, 0xa0, 0x19);
+    txt_1cd8[2]->slot_07(fe7c + self->fee4, self->fee8 + fe80 + fe84 * 2, 0xa0, 0x19);
+    txt_1cd8[3]->slot_07(fe7c + self->fee4 + fea0, self->fee8 + fe80 + fe9c + fe84 * 3, 0xa0, 0x19);
+    txt_1ce8[0]->slot_07(fe88 + self->fee4, fe8c + self->fee8, fe90, fe94);
+    txt_1ce8[1]->slot_07(fe88 + self->fee4 + fe98, fe8c + self->fee8, fe90, fe94);
     text_1c78->SetText_108(text_143c, 0, 0);
 }
 
