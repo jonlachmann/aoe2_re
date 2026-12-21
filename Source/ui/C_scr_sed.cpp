@@ -9250,11 +9250,16 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 // WIP: 99 instructions differ (was 115; permute: negated/swap Wallace_scn1 strcmp arms, reordered out/text declarations; formatted pads). Left: register/scheduling differences.
 // WIP: 99 instructions differ (was 101; permute: added dead pad locals pad4/pad5/pad6 and pad1 kept for gain; restored neutral comm swap *name==0 and decl reorder buf2/id). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 102 -> 90 via L9281 goto fail_1 -> `return 0;`
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4 };   // keeps 0x51A2E0 at its best C1 symbol numbering (91 instructions; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 // wave 3 2026-12-21 (blk 90 -> 4): the trigger part reads the world through 0x519B40's inline
 // W519B40() accessor (the scratch round-robin of (2) falls into step). Left: the Wallace_scn1 arm is
 // laid out after the chain (orig: `jne; mov ebx,0xabe0; jmp` first); the natural if/else-if chain
 // with SymPad re-scanned is 11, `else return 0` 8. SymPad 0..48 re-scanned: 5 is in the best run.
+// wave 4 2026-12-21 (blk 4 -> 4): the three dead `int padN = 0;` locals in the strcmp arm removed (SymPad
+// 7 -> 5 keeps blk 4). With the Wallace_scn1 arm first (natural chain 11, `goto found` 11) both
+// `return 0` epilogues become one `je` target at the end instead of the original's inline copies;
+// the chain's else-arm shape keeps them inline but lays the abe0 arm last. Return/goto spellings of
+// the three exits (12 combinations): no change.
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {
@@ -9279,9 +9284,6 @@ int C_scr_sed::ExportStrings_51A2E0()
     if (*name == 0)
         return 0;
     if (strcmp(name, "Wallace_scn1.scn")) {
-        int pad1 = 0;
-        int pad2 = 0;
-        int pad3 = 0;
         if (!strcmp(name, "Wallace_scn2.scn"))
         id = 0xac44;
     else if (!strcmp(name, "Wallace_scn3.scn"))
