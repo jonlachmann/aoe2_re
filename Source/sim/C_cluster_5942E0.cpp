@@ -831,7 +831,8 @@ static inline int Back_595060(C_cluster_5942E0* c, S595420* r, S595380Rec* row, 
 {
     for (k = 0; k < 10; k++) {
         if (r->reqKind_4c[k] == 2) {
-            S595420* q = c->Find_595420(r->reqId_24[k]);
+            int id = r->reqId_24[k];
+            S595420* q = c->Find_595420(id);
             if (q && c->M_5954C0(q) == row->field_0 && q->f10 == t->field_0)
                 return 1;
         }
@@ -842,7 +843,8 @@ static inline int Back_595060(C_cluster_5942E0* c, S595470Rec* r, S595380Rec* ro
 {
     for (k = 0; k < 10; k++) {
         if (r->reqKind_54[k] == 3) {
-            S595470Rec* q = c->Find_595470(r->reqId_2c[k]);
+            int id = r->reqId_2c[k];
+            S595470Rec* q = c->Find_595470(id);
             if (q && c->M_595500((S5953D0Rec*)q) == row->field_0 && q->fc == t->field_0)
                 return 1;
         }
@@ -862,7 +864,10 @@ static inline int Back_595060(C_cluster_5942E0* c, S595470Rec* r, S595380Rec* ro
 // Tried pointer-arith first element read (39), scoped int* list local for first loop (81),
 // local int id = t->list_1c[i] only in first counting loop (39 -> 30 blk, 30 instr).
 // WIP: 30 instructions differ, blk 30 (was 39 instr/blk 39; blk-near: local id only in first counting loop fixed eax reuse).
-WIP_FUNC(0x595060)
+// 2026-12-21 (wave 2): MATCH with `int id = ...;` before every Find_ call (both Back_595060
+// helpers and all four loops): a scripted 2^5 cross product; the helper locals alone are 13,
+// the loops alone up to 123, all five 0 (the 2026-12-20 "split nested calls" lever, applied jointly).
+MATCH_FUNC(0x595060)
 int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
 {
     int i;
@@ -886,7 +891,8 @@ int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
                 b++;
         }
         for (i = 0; i < t->count_20; i++) {
-            S595470Rec* r = Find_595470(t->list_24[i]);
+            int id = t->list_24[i];
+            S595470Rec* r = Find_595470(id);
             if (!r || M_595500((S5953D0Rec*)r) != row->field_0)
                 continue;
             if (!Back_595060(this, r, row, t, k))
@@ -897,7 +903,8 @@ int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
     for (j = 0; j < count_0; j++) {
         row = &arr_4[j];
         for (i = 0; i < t->count_18; i++) {
-            S595420* r = Find_595420(t->list_1c[i]);
+            int id = t->list_1c[i];
+            S595420* r = Find_595420(id);
             if (!r)
                 continue;
             int key = M_5954C0(r);
@@ -911,7 +918,8 @@ int C_cluster_5942E0::Place_595060(S5953D0Rec* t)
             }
         }
         for (i = 0; i < t->count_20; i++) {
-            S595470Rec* r = Find_595470(t->list_24[i]);
+            int id = t->list_24[i];
+            S595470Rec* r = Find_595470(id);
             if (!r)
                 continue;
             int key = M_595500((S5953D0Rec*)r);
