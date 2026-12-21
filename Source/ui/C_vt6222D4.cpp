@@ -175,6 +175,8 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // (the permuter's swap; restoring it: 446 -> 455) and stores iter = 0 as an
 // immediate before the sqrt (iter never in a register; ours gets an ebx piece at
 // prio -7, `int iter = 0` before d: 449). The missing dword not found yet.
+// 2026-12-21 wave 5 (446 -> 396, scripted namesub2): `int ym = ny - 1;` named at the top of the
+// neighbour block and used for the case-4 `v = rows_1C[ny - 1][nx]` read (the other ny - 1 sites: no gain).
 WIP_FUNC(0x4A83B0)
 unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
                                       int target, float* len, int a9, int a10,
@@ -380,6 +382,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
             if (nx == sx && ny == sy)
                 goto next;
             {
+            int ym = ny - 1;
             int g = cost_fe18[idx];
             int step = sub_4A9630(cx, cy, nx, ny);
             g -= sub_4A9630(cx, cy, gx, gy);
@@ -472,7 +475,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
             case 4:
                 if (g_66db74->rows_1C[ny][nx - 1] & mask2)
                     goto bad;
-                v = g_66db74->rows_1C[ny - 1][nx];
+                v = g_66db74->rows_1C[ym][nx];
                 break;
             case 6:
                 if (g_66db74->rows_1C[ny - 1][nx] & mask2)

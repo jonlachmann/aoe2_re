@@ -1095,6 +1095,10 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // any length, blank lines, real named locals (b = e, row, dl/dr), flag-init forms: no effect.
 // 2026-12-21 wave 5: pads removed; dl/dr named next to ul/up/ur (as the matched 0x47DD60): 4. Left: the
 // reload order of the spilled y0 (edi) and this (ebx) at the row-loop head and before the final call.
+// Then the width read of the first x1 clamp through an inline accessor fixes the row-loop head (4 -> 2;
+// accx/sitegreedy: every other width/height/elev site neutral or worse). Left: the reload order before the
+// Smooth call (orig x0 esi, x1 edi, this ebx, y0 ebp; ours y0 second).
+static inline int Wd47E0D0(C_vt6213C0* p) { return p->width; }
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {
@@ -1109,7 +1113,7 @@ void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
         x0 = 0;
     if (y0 < 0)
         y0 = 0;
-    if (x1 >= width)
+    if (x1 >= Wd47E0D0(this))
         x1 = width - 1;
     if (y1 >= height)
         y1 = height - 1;
