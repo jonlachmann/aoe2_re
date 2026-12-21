@@ -8482,7 +8482,10 @@ int C_scr_sed::ReadCondition_518950(TSedTrig* c)
 // WIP: 30 instructions differ (was 48; permute: duplicated merged case 16 body, parenthesised SEDCTL(field_e44)->M_4B29F0() call). Left: earlier register/template diff below.
 // 2026-12-17 prio hits: e (86) must rise over the four strcmp temps (108); a t = e copy per iteration or
 // before the loop coalesces (86); guided_search --prio: no move.
-WIP_FUNC(0x518C20)
+// wave 2 2026-12-21 (blk 33 -> MATCH): every drop-down case names its value (`v = ...M_4B2AB0(..);
+// e->SetE_5BE8E0(k, v);`): each named value adds one range to its case block, which raises every range
+// referenced there (e +4 per block); six or more such cases lift e over the strcmp temps.
+MATCH_FUNC(0x518C20)
 int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
 {
     int n;
@@ -8490,6 +8493,7 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
     int type;
     int used;
     int j;
+    int v;
     char buf[128];
     char name[128];
     char text[512];
@@ -8503,7 +8507,8 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
         switch (i)
         {
         case 0:
-            e->SetE_5BE8E0(0, SEDCTL(field_e90)->M_4B2AB0(SEDCTL(field_e90)->M_4B29F0()));
+            v = SEDCTL(field_e90)->M_4B2AB0(SEDCTL(field_e90)->M_4B29F0());
+            e->SetE_5BE8E0(0, v);
             break;
         case 1:
             buf[0] = 0;
@@ -8512,12 +8517,19 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
             break;
         case 2:
             if (type == 5)
-                e->SetE_5BE8E0(2, SEDCTL(field_e54)->M_4B2AB0(SEDCTL(field_e54)->M_4B29F0()));
+            {
+                v = SEDCTL(field_e54)->M_4B2AB0(SEDCTL(field_e54)->M_4B29F0());
+                e->SetE_5BE8E0(2, v);
+            }
             else
-                e->SetE_5BE8E0(2, SEDCTL(field_e4c)->M_4B2AB0(SEDCTL(field_e4c)->M_4B29F0()));
+            {
+                v = SEDCTL(field_e4c)->M_4B2AB0(SEDCTL(field_e4c)->M_4B29F0());
+                e->SetE_5BE8E0(2, v);
+            }
             break;
         case 3:
-            e->SetE_5BE8E0(3, SEDCTL(field_e88)->M_4B2AB0(SEDCTL(field_e88)->M_4B29F0()));
+            v = SEDCTL(field_e88)->M_4B2AB0(SEDCTL(field_e88)->M_4B29F0());
+            e->SetE_5BE8E0(3, v);
             break;
         case 22:
             buf[0] = 0;
@@ -8538,16 +8550,20 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
             e->SetE_5BE8E0(5, trig_target_id_818);
             break;
         case 6:
-            e->SetE_5BE8E0(6, SEDCTL(field_e24)->M_4B2AB0(SEDCTL(field_e24)->M_4B29F0()));
+            v = SEDCTL(field_e24)->M_4B2AB0(SEDCTL(field_e24)->M_4B29F0());
+            e->SetE_5BE8E0(6, v);
             break;
         case 7:
-            e->SetE_5BE8E0(7, SEDCTL(field_d90)->M_4B2AB0(SEDCTL(field_d90)->M_4B29F0()));
+            v = SEDCTL(field_d90)->M_4B2AB0(SEDCTL(field_d90)->M_4B29F0());
+            e->SetE_5BE8E0(7, v);
             break;
         case 8:
-            e->SetE_5BE8E0(8, SEDCTL(field_e44)->M_4B2AB0((SEDCTL(field_e44)->M_4B29F0())));
+            v = SEDCTL(field_e44)->M_4B2AB0(SEDCTL(field_e44)->M_4B29F0());
+            e->SetE_5BE8E0(8, v);
             break;
         case 9:
-            e->SetE_5BE8E0(9, SEDCTL(field_e3c)->M_4B2AB0(SEDCTL(field_e3c)->M_4B29F0()));
+            v = SEDCTL(field_e3c)->M_4B2AB0(SEDCTL(field_e3c)->M_4B29F0());
+            e->SetE_5BE8E0(9, v);
             break;
         case 10:
             buf[0] = 0;
@@ -8573,7 +8589,8 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
             e->SetE_5BE8E0(12, sub_5FD067(SEDCTL(field_dec)->Get_4B32E0()));
             break;
         case 13:
-            e->SetE_5BE8E0(13, SEDCTL(field_e5c)->M_4B2AB0(SEDCTL(field_e5c)->M_4B29F0()));
+            v = SEDCTL(field_e5c)->M_4B2AB0(SEDCTL(field_e5c)->M_4B29F0());
+            e->SetE_5BE8E0(13, v);
             break;
         case 14:
             e->SetPoint_5BE940(pick_x_82c, pick_y_830);
@@ -8582,10 +8599,12 @@ int C_scr_sed::ReadEffect_518C20(TSedTrig* e)
             e->SetPoint_5BE940(pick_x_82c, pick_y_830);
             break;
         case 20:
-            e->SetE_5BE8E0(20, SEDCTL(field_ea0)->M_4B2AB0(SEDCTL(field_ea0)->M_4B29F0()));
+            v = SEDCTL(field_ea0)->M_4B2AB0(SEDCTL(field_ea0)->M_4B29F0());
+            e->SetE_5BE8E0(20, v);
             break;
         case 21:
-            e->SetE_5BE8E0(21, SEDCTL(field_ea8)->M_4B2AB0(SEDCTL(field_ea8)->M_4B29F0()));
+            v = SEDCTL(field_ea8)->M_4B2AB0(SEDCTL(field_ea8)->M_4B29F0());
+            e->SetE_5BE8E0(21, v);
             break;
         case 17:
             e->SetArea_5BE970(pick_area_81c, pick_area_820, pick_area_824, pick_area_828);
