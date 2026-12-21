@@ -113,7 +113,9 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 // (the original's shape). Left: the a > 2pi arm's Sync vptr load picks eax (orig edx);
 // pickwhatif: needs an rr shift at both that pick and the final Sync's. else-if, goto to the
 // final Sync, a vt local, `2pi < a`: 2..6.
-WIP_FUNC(0x48C240)
+// 2026-12-21 wave 4 (2 -> MATCH): one Sync after a plain if / else-if wrap; VC6 tail-duplicates
+// the Sync+return into each arm itself (the three hand-written copies were one rr pick off).
+MATCH_FUNC(0x48C240)
 void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 {
     Reset_492210();
@@ -124,13 +126,8 @@ void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
         f_b8 = a;
         if (a < 0.0f) {
             f_b8 = a + 6.2831855f;
-            ((C_vt621A28_VT*)this)->Sync_2F4();
-            return;
-        }
-        if (a > 6.2831855f) {
+        } else if (a > 6.2831855f) {
             f_b8 = a - 6.2831855f;
-            ((C_vt621A28_VT*)this)->Sync_2F4();
-            return;
         }
     }
     ((C_vt621A28_VT*)this)->Sync_2F4();
