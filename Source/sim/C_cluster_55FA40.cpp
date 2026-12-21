@@ -3478,7 +3478,10 @@ public:
 // `t -= ftol` as dx: no change; pad scan 0..63: flat (not symbol-sensitive).
 // 2026-12-20: `int x = r->x_8;` / `int y` locals, `d = dx*dx; d += dy*dy`, squaring in place:
 // all 46 (the x byte still coalesces with dx across the ftol call).
-WIP_FUNC(0x563200)
+// 2026-12-21 wave 6 (46 -> MATCH): no dx/dy locals: each difference written out twice in the squares
+// (C1 CSEs them; the named locals made dx a live range that coalesced with the x byte), both read
+// through `recs_2bc[i]` (r->x_8 there: 10). Found by the unmove/unname sweep plus a 2x2x2 cross product.
+MATCH_FUNC(0x563200)
 Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
 {
 #ifndef MATCHED_NATIVE
@@ -3509,9 +3512,8 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         if (m->Get_41A0A0(o->x_38, o->y_3c, u->type_8->work_rate_104, u->type_8->speed) < 0.1f)
             continue;
         Rec55FA40* r = &recs_2bc[i];
-        int dy = recs_2bc[i].y_9 - (int)u->y_3c;
-        int dx = r->x_8 - (int)u->x_38;
-        int d = dx * dx + dy * dy;
+        int d = (recs_2bc[i].x_8 - (int)u->x_38) * (recs_2bc[i].x_8 - (int)u->x_38)
+            + (recs_2bc[i].y_9 - (int)u->y_3c) * (recs_2bc[i].y_9 - (int)u->y_3c);
         if (!best || d < bestd) {
             best = r;
             bestd = d;
