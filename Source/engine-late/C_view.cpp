@@ -2183,6 +2183,10 @@ extern char g_65E3C7;
 // logic check removed for pk.x).
 // 2026-12-21 (wave 5, 253 -> 250): the terrain mode argument through an inline accessor (greedy accessor search).
 static inline unsigned char TMode_5D5210(C_vt621110* p) { return p->terrain_mode_6C; }
+// 2026-12-21 (wave 6, 250 -> 237): Screen's y and CheckPlacement's mode as locals before their calls
+// (argg.py, greedy argloc; both are evaluated in that order anyway). Rejected: unnamed fx/fx0 (185) and
+// fy before fx (214) convert pk.y before pk.x (the original's ftol order is x, y); `(short)` on the
+// unsigned f/f2 steps (225).
 WIP_FUNC(0x5D5210)
 void C_view::Preview_5D5210()
 {
@@ -2355,11 +2359,13 @@ void C_view::Preview_5D5210()
 place:
     ((C_vt621110_VT*)m)->Snap_28(&pk.x, &pk.y, (S47A930Arg*)table_108, 0);
     short sx, sy;
-    if (!Screen_5D6000((short)pk.x, (short)pk.y, &sx, &sy, 1))
+    short py = (short)pk.y;
+    if (!Screen_5D6000((short)pk.x, py, &sx, &sy, 1))
         return;
     m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
+    unsigned char tm = TMode_5D5210(m);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
-        (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, TMode_5D5210(m), 0, 1, 1, 1,
+        (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, tm, 0, 1, 1, 1,
         (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
