@@ -2460,6 +2460,7 @@ void C_TribeTechHelpScreen::M_455930()
 // bot = b; top = t; goto join;` then the -1 pair after the loop) reproduces the original's entry
 // test (`mov ebp,ecx; cmp ebp,eax`, the rotated for's guard) but VC6 moves the found block after the
 // max computation (24); goto none/found shapes 26. Not committed.
+// 2026-12-21 wave 5 (23 -> 22): `top = t; bot = b;` in the t >= 0 arm (adjacent-statement swap sweep).
 WIP_FUNC(0x455D00)
 void C_TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -2517,8 +2518,8 @@ void C_TribeTechHelpScreen::AlignColumns_455D00()
                     bot = -1;
                     top = -1;
                 } else {
-                    bot = b;
                     top = t;
+                    bot = b;
                 }
             }
             id = cur;
@@ -3822,6 +3823,7 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
 // logic-check 2026-12-16: imm 0x10 = codegen: the frame size (ours sub/add esp,0x10, original 0x14)
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 57);
 // added iy local (66), moved ix decl earlier (63), moved y/b before clip test (108).
+// 2026-12-21 wave 5 (57 -> 51): `step = k;` before the colour in the +0x200 switch cases.
 WIP_FUNC(0x459090)
 void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 {
@@ -3884,16 +3886,16 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
     unsigned char c;
     switch (cell.f200) {
     case 2:
-        c = (unsigned char)color_1d64[5];
         step = 1;
+        c = (unsigned char)color_1d64[5];
         break;
     case 3:
-        c = (unsigned char)color_1d64[6];
         step = 1;
+        c = (unsigned char)color_1d64[6];
         break;
     case 4:
-        c = (unsigned char)color_1d64[7];
         step = 2;
+        c = (unsigned char)color_1d64[7];
         break;
     case 5:
         c = (unsigned char)color_1d64[8];

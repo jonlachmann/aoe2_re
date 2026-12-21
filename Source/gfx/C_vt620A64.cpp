@@ -4185,6 +4185,7 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // 2026-12-21 (333 -> 295): the nearest member's group id read through an inline accessor
 // at all three FindEffect sites (scripted accessor sweep; single sites 301..331).
 static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_id_78; }
+// 2026-12-21 wave 5 (295 -> 287): `nx->field_1c = 2;` before `ORD->next_04 = 0;` (statement swap sweep).
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {
@@ -4547,8 +4548,8 @@ int C_vt620A64::M_488930(int a, int b)
                 TUGOrder* nx = ORD->next_04;
                 if (!nx)
                     goto reset_ret1;
-                ORD->next_04 = 0;
                 nx->field_1c = 2;
+                ORD->next_04 = 0;
                 delete ORD;
                 orders_A8 = (C_cluster_4A6990*)nx;
                 continue;
