@@ -118,13 +118,13 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x124 | 4 | u32? |  | 0.27 | st0 2, ld 1 | 3: 0x48BF30 0x48C0B0 0x5DDB50 |
 | 0x128 | 4 | int |  | 0.63 | st0 6, alu 1, ld 1, st 1 | 6: 0x48BF30 0x48C0B0 0x48C430 |
 | 0x12C | 1 | u8? (address taken) |  | 0.30 | st0 2, lea 2 | 4: 0x407E50 0x407E80 0x407ED0 |
-| 0x130 | 4 | polymorphic* -> {+0x4 void*, +0x8 void*} | actions_130 | 0.90 | ld 171, ecx 165, deref 10, vcall 8, st 2, st0 1 | 62: 0x407DC0 0x407E30 0x407E80 |
+| 0x130 | 4 | polymorphic* -> {+0x4 void*, +0x8 void*} | acts_130 | 0.90 | ld 171, ecx 165, deref 10, vcall 8, st 2, st0 1 | 62: 0x407DC0 0x407E30 0x407E80 |
 | 0x134 | 1 | char (address taken) | orders_134 | 0.70 | alu 3, lea 2, st0 2 | 6: 0x407E80 0x407ED0 0x407FD0 |
 | 0x160 | 1 | u8? |  | 0.15 | ld 1 | 1: 0x45DA00 |
 
 ### C_view
 
-- WIP functions: 5; members analysed: 141
+- WIP functions: 5; members analysed: 142
 - vtable 0x62CC3C
 - sizeof unknown
 - bases C_vt621F6C
@@ -136,11 +136,11 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 154, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
-| 0x14 | 4 | C_global_6619B0* (int-ops 4 too) | pnl_wid | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
-| 0x18 | 4 | int (deref 1 too) | pnl_hgt | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
+| 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
+| 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
 | 0x1C | 4 | void* -> {+0x0 int} |  | 0.90 | ld 12, deref 5, st0 3, st 1 | 8: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x20 | 4 | C_cluster_460660* -> {+0x0 void*, +0x4 int, +0x1C int, +0x3C polymorphic*, +0xC0 void*} | render_area | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
-| 0x24 | 4 | int (address taken) | render_rect | 0.70 | lea 44, ld 16, st 6, alu 2, st-arg 1, test0 1, st0 1 | 39: 0x444370 0x444540 0x45EF10 |
+| 0x20 | 4 | C_cluster_460660* -> {+0x0 void*, +0x4 int, +0x1C int, +0x3C polymorphic*, +0xC0 void*} |  | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
+| 0x24 | 4 | int (address taken) |  | 0.70 | lea 44, ld 16, st 6, alu 2, st-arg 1, test0 1, st0 1 | 39: 0x444370 0x444540 0x45EF10 |
 | 0x28 | 4 | int |  | 0.70 | ld 15, st 7, alu 3, st-arg 1, test0 1, st0 1 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x2C | 4 | int |  | 0.70 | ld 18, st 8, alu 1 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x30 | 4 | int |  | 0.70 | ld 16, st 8, alu 2 | 15: 0x444540 0x45EF10 0x460180 |
@@ -159,7 +159,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x64 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
 | 0x68 | 4 | u32? |  | 0.30 | ld 10, st0 4, st-imm 1 | 14: 0x4A00E0 0x4A0270 0x4A0460 |
 | 0x6C | 4 | int |  | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
-| 0x70 | 4 | u32? | visible_70 | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x70 | 4 | u32? |  | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
 | 0x74 | 4 | u32? |  | 0.30 | ld 9, st0 2, st-imm 1 | 11: 0x4A00E0 0x4A0270 0x4A1500 |
 | 0x78 | 4 | int |  | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
 | 0x7C | 4 | u32? |  | 0.27 | st-imm 2 | 2: 0x4A00E0 0x4A0270 |
@@ -167,10 +167,10 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x84 | 4 | u32? |  | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
 | 0x88 | 4 | u32? |  | 0.30 | ld 4, st-imm 2 | 6: 0x4A00E0 0x4A0270 0x4A16C0 |
 | 0x8C | 4 | u32? |  | 0.30 | ld 16, st0 4, st 1 | 17: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x90 | 4 | int (address taken) | clip_left | 0.70 | ld 27, lea 3, st 2, alu 2, st0 2, st-arg 1 | 33: 0x444370 0x460880 0x4A00E0 |
-| 0x94 | 4 | int | clip_top | 0.70 | ld 27, alu 4, st 2, st0 2, st-arg 1 | 29: 0x460880 0x4A00E0 0x4A0270 |
-| 0x98 | 4 | int | clip_right | 0.70 | ld 13, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
-| 0x9C | 4 | int | clip_bottom | 0.70 | ld 14, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
+| 0x90 | 4 | int (address taken) |  | 0.70 | ld 27, lea 3, st 2, alu 2, st0 2, st-arg 1 | 33: 0x444370 0x460880 0x4A00E0 |
+| 0x94 | 4 | int |  | 0.70 | ld 27, alu 4, st 2, st0 2, st-arg 1 | 29: 0x460880 0x4A00E0 0x4A0270 |
+| 0x98 | 4 | int |  | 0.70 | ld 13, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
+| 0x9C | 4 | int |  | 0.70 | ld 14, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
 | 0xA0 | 4 | u32? |  | 0.30 | ld 3, st-arg 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
 | 0xA4 | 4 | u32? |  | 0.30 | ld 3, st-arg 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
 | 0xA8 | 4 | int |  | 0.70 | st0 3, st-arg 1, ld 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
@@ -181,8 +181,8 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0xBC | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1, st 1 | 6: 0x44B500 0x4A00E0 0x4A0270 |
 | 0xC0 | 4 | u32? |  | 0.30 | st-imm 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xC4 | 4 | u32? |  | 0.30 | st0 5, ld 1, st-imm 1 | 7: 0x4A00E0 0x4A0270 0x4A1830 |
-| 0xC8 | 4 | u32? | mouse_x_c8 | 0.30 | ld 16, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xCC | 4 | u32? | mouse_y_cc | 0.30 | ld 13, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xC8 | 4 | u32? |  | 0.30 | ld 16, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xCC | 4 | u32? |  | 0.30 | ld 13, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xD0 | 4 | u32? |  | 0.30 | st0 2, ld 1, st-arg 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xD4 | 4 | u32? |  | 0.30 | st0 2, ld 1, st-arg 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xD8 | 4 | u32? |  | 0.30 | st0 2, ld 1, st 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
@@ -194,7 +194,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0xF0 | 1 | char |  | 0.70 | ld 19, st-imm 3, st 2, alu 1, st0 1 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xF1 | 1 | char |  | 0.70 | ld 5, st 3, alu 2, st0 1 | 6: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xF2 | 1 | u8? |  | 0.30 | st-imm 8, st 2 | 10: 0x4A00E0 0x4A0270 0x4AF0E0 |
-| 0xF3 | 1 | u8? | bg_color | 0.30 | ld 10, st 3 | 12: 0x444370 0x444540 0x4A00E0 |
+| 0xF3 | 1 | u8? |  | 0.30 | ld 10, st 3 | 12: 0x444370 0x444540 0x4A00E0 |
 | 0xF4 | 1 | u8? |  | 0.27 | st 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A0A50 |
 | 0xF5 | 1 | char |  | 0.70 | st 2, alu 1, st-imm 1, st0 1 | 4: 0x4A00E0 0x4A0270 0x4A0630 |
 | 0xF6 | 1 | u8? |  | 0.30 | st-imm 2, st0 2, ld 2, st 2 | 6: 0x4A00E0 0x4A0270 0x4A0A50 |
@@ -267,7 +267,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 |---|---|---|---|---|---|---|
 | 0x0 | 4 | vptr |  | 0.95 | ld 279, vtcall 265, vtbl 27, st0 1 | 164: 0x407AA0 0x407D50 0x407DC0 |
 | 0x4 | 4 | u32? (address taken) | id_4 | 0.30 | ld 58, st 2, lea 2, st0 1 | 46: 0x434860 0x434BF0 0x434FB0 |
-| 0x8 | 4 | C_global_6619B0* (x87 1 too) -> {+0x4 char, +0x8 void*, +0x10 short, +0x16 short, +0x18 int, +0x20 int, ...} | type_8 | 0.90 | deref 711, ld 476, vcall 16, st 12, ecx 10, st-arg 5, st0 2, x87 1 | 216: 0x4079B0 0x4080A0 0x408370 |
+| 0x8 | 4 | C_global_6619B0* (x87 1 too) -> {+0x4 char, +0x8 void*, +0x10 short, +0x16 short, +0x18 int, +0x20 int, ...} | proto_08 | 0.90 | deref 711, ld 476, vcall 16, st 12, ecx 10, st-arg 5, st0 2, x87 1 | 216: 0x4079B0 0x4080A0 0x408370 |
 | 0xC | 4 | C_cluster_4AD860* (int-ops 1 too) -> {+0x10 int, +0x40 float, +0x50 float, +0x70 int, +0x74 void*, +0x9C int, ...} | owner_0c | 0.90 | ld 480, deref 434, vcall 96, ecx 37, st-arg 4, st0 3, alu 1, st 1 | 182: 0x401170 0x4080A0 0x408370 |
 | 0x10 | 4 | C_cluster_499BC0* (int-ops 1 too) -> {+0x29 char, +0x30 short, +0x32 short, +0x34 short, +0x36 short, +0x38 void*, ...} |  | 0.89 | ld 49, deref 42, ecx 9, st0 6, st 6, alu 1 | 47: 0x4079B0 0x41A210 0x41A2C0 |
 | 0x14 | 4 | u32? |  | 0.30 | st0 7, st 2, ld 1 | 9: 0x48CAE0 0x4A68A0 0x4A68C0 |
@@ -390,7 +390,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_tpnl_obj
 
-- WIP functions: 4; members analysed: 97
+- WIP functions: 4; members analysed: 98
 - vtable 0x62BC64
 - sizeof 0x968 (0x968 x1, 0x970 x1)
 - bases C_vt621F6C
@@ -524,7 +524,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_vt62D080
 
-- WIP functions: 4; members analysed: 171
+- WIP functions: 4; members analysed: 172
 - vtable 0x62D080
 - sizeof unknown
 - bases C_view <- C_vt621F6C
@@ -737,7 +737,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_TribeTechHelpScreen
 
-- WIP functions: 3; members analysed: 188
+- WIP functions: 3; members analysed: 189
 - vtable 0x620090
 - sizeof 0x1D98 (0x1D98 x1)
 - bases C_vt622F54 <- C_vt622060 <- C_vt621F6C
@@ -745,7 +745,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
@@ -1004,7 +1004,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_vt6258F8
 
-- WIP functions: 3; members analysed: 170
+- WIP functions: 3; members analysed: 171
 - vtable 0x6258F8
 - sizeof 0xDBC (0xDBC x3)
 - bases C_vt622F54 <- C_vt622060 <- C_vt621F6C
@@ -1012,7 +1012,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
@@ -1147,7 +1147,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_diam_map
 
-- WIP functions: 2; members analysed: 114
+- WIP functions: 2; members analysed: 115
 - vtable 0x62CEE8
 - sizeof 0x228 (0x228 x2)
 - bases C_vt621F6C
@@ -1155,7 +1155,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int | org_x_0c | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
@@ -1236,7 +1236,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x124 | 4 | u32? | view_y1_124 | 0.26 | st0 1 | 1: 0x443970 |
 | 0x128 | 4 | u32? |  | 0.30 | st0 1, st-arg 1 | 2: 0x443970 0x4BBA00 |
 | 0x12C | 4 | void* -> {+0x2 short} | cols_12c | 0.90 | ld 11, deref 7, st0 2 | 11: 0x443970 0x443A70 0x444370 |
-| 0x130 | 4 | u32? | lines_130 | 0.30 | ld 9, st0 2 | 10: 0x443970 0x443A70 0x444370 |
+| 0x130 | 4 | u32? | rows_130 | 0.30 | ld 9, st0 2 | 10: 0x443970 0x443A70 0x444370 |
 | 0x134 | 4 | int | width_134 | 0.85 | movsx 4, alu 3, ld 2, st-arg 1 | 8: 0x4446D0 0x4447D0 0x4450E0 |
 | 0x136 | 2 | short | height_136 | 0.70 | alu 3 | 2: 0x4446D0 0x4447D0 |
 | 0x138 | 2 | short | top_138 | 0.85 | ld 5, movsx 3, st 1 | 9: 0x443970 0x444540 0x4447D0 |
@@ -1250,7 +1250,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x14E | 2 | u16? |  | 0.26 | st 1 | 1: 0x443970 |
 | 0x150 | 2 | short | last_x_150 | 0.70 | st 2, alu 1 | 3: 0x443970 0x445270 0x445660 |
 | 0x152 | 2 | short | last_y_152 | 0.70 | st 2, alu 1 | 3: 0x443970 0x445270 0x445660 |
-| 0x154 | 4 | polymorphic* -> {+0x10C polymorphic*, +0x110 void*, +0x924 float, +0x94C float, +0x974 int} | sel_154 | 0.90 | ld 7, ecx 4, deref 3, vcall 2, st0 1 | 5: 0x443970 0x444C90 0x4456A0 |
+| 0x154 | 4 | polymorphic* -> {+0x10C polymorphic*, +0x110 void*, +0x924 float, +0x94C float, +0x974 int} | view_154 | 0.90 | ld 7, ecx 4, deref 3, vcall 2, st0 1 | 5: 0x443970 0x444C90 0x4456A0 |
 | 0x158 | 4 | u32? |  | 0.30 | ld 3, st0 2, st-imm 1 | 6: 0x443970 0x4456A0 0x4457F0 |
 | 0x15C | 1 | u8? | color_15c | 0.30 | ld 10, st-imm 1 | 3: 0x443970 0x4447D0 0x5C42D0 |
 | 0x160 | 4 | u32? | pass_160 | 0.30 | st-imm 7, ld 1, st0 1 | 4: 0x443970 0x444D30 0x5C3730 |
@@ -1310,7 +1310,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_TribePopUpHelp
 
-- WIP functions: 2; members analysed: 82
+- WIP functions: 2; members analysed: 83
 - vtable 0x620274
 - sizeof 0x19C (0x19C x1)
 - bases C_vt621F6C
@@ -1319,40 +1319,40 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
-| 0x10 | 4 | int | y_10 | 0.70 | ld 154, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
-| 0x14 | 4 | C_global_6619B0* (int-ops 4 too) | width_14 | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
-| 0x18 | 4 | int (deref 1 too) | height_18 | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
+| 0x10 | 4 | int |  | 0.70 | ld 154, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
+| 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
+| 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
 | 0x1C | 4 | void* -> {+0x0 int} |  | 0.90 | ld 12, deref 5, st0 3, st 1 | 8: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x20 | 4 | C_cluster_460660* -> {+0x0 void*, +0x4 int, +0x1C int, +0x3C polymorphic*} | render_area_20 | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
+| 0x20 | 4 | C_cluster_460660* -> {+0x0 void*, +0x4 int, +0x1C int, +0x3C polymorphic*} |  | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
 | 0x24 | 4 | int (address taken) |  | 0.70 | lea 44, ld 16, st 6, alu 2, st-arg 1, test0 1, st0 1 | 39: 0x444370 0x444540 0x45EF10 |
 | 0x28 | 4 | int |  | 0.70 | ld 15, st 7, alu 3, st-arg 1, test0 1, st0 1 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x2C | 4 | int |  | 0.70 | ld 18, st 8, alu 1 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x30 | 4 | int |  | 0.70 | ld 16, st 8, alu 2 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x34 | 4 | int |  | 0.70 | ld 4, st0 2, st-arg 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0x38 | 4 | int | need_redraw_38 | 0.70 | st0 21, ld 11, alu 4, st-imm 3, st-arg 1, st 1 | 30: 0x444370 0x4A00E0 0x4A0270 |
-| 0x3C | 4 | polymorphic* (int-ops 3 too) | curr_child_3c | 0.81 | ld 11, st0 4, ecx 4, deref 3, st 3, alu 3, vcall 2, st-arg 1 | 12: 0x451BA0 0x459400 0x4A00E0 |
-| 0x40 | 4 | C_cluster_47DA00* -> {+0x3C polymorphic*, +0x58 void*, +0x5C int} | parent_40 | 0.90 | ld 114, deref 94, vcall 75, ecx 37, st0 4, st-arg 1, st 1 | 78: 0x444370 0x44BC70 0x44C1E0 |
+| 0x38 | 4 | int |  | 0.70 | st0 21, ld 11, alu 4, st-imm 3, st-arg 1, st 1 | 30: 0x444370 0x4A00E0 0x4A0270 |
+| 0x3C | 4 | polymorphic* (int-ops 3 too) |  | 0.81 | ld 11, st0 4, ecx 4, deref 3, st 3, alu 3, vcall 2, st-arg 1 | 12: 0x451BA0 0x459400 0x4A00E0 |
+| 0x40 | 4 | C_cluster_47DA00* -> {+0x3C polymorphic*, +0x58 void*, +0x5C int} |  | 0.90 | ld 114, deref 94, vcall 75, ecx 37, st0 4, st-arg 1, st 1 | 78: 0x444370 0x44BC70 0x44C1E0 |
 | 0x44 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x48 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x4C | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x50 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x54 | 4 | void* |  | 0.90 | ld 6, st0 3, deref 2, st-ptr 1 | 4: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x58 | 4 | void* | first_child_58 | 0.90 | ld 19, st0 3, deref 2, st-arg 1, st 1 | 15: 0x4A00E0 0x4A0270 0x4A03B0 |
+| 0x58 | 4 | void* |  | 0.90 | ld 19, st0 3, deref 2, st-arg 1, st 1 | 15: 0x4A00E0 0x4A0270 0x4A03B0 |
 | 0x5C | 4 | int |  | 0.70 | ld 12, st0 2, st-arg 1, alu 1, st 1 | 16: 0x4A00E0 0x4A0270 0x4A0530 |
 | 0x60 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
 | 0x64 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
 | 0x68 | 4 | u32? |  | 0.30 | ld 10, st0 4, st-imm 1 | 14: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0x6C | 4 | int | active_6c | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
-| 0x70 | 4 | u32? | visible_70 | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x6C | 4 | int |  | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x70 | 4 | u32? |  | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
 | 0x74 | 4 | u32? |  | 0.30 | ld 9, st0 2, st-imm 1 | 11: 0x4A00E0 0x4A0270 0x4A1500 |
-| 0x78 | 4 | int | have_focus_78 | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
+| 0x78 | 4 | int |  | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
 | 0x7C | 4 | u32? |  | 0.27 | st-imm 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x80 | 4 | u32? |  | 0.30 | st-imm 7, ld 6, st0 6 | 16: 0x4A00E0 0x4A0270 0x4A16C0 |
-| 0x84 | 4 | u32? | just_drawn_84 | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
+| 0x84 | 4 | u32? |  | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
 | 0x88 | 4 | u32? |  | 0.30 | ld 4, st-imm 2 | 6: 0x4A00E0 0x4A0270 0x4A16C0 |
 | 0x8C | 4 | u32? |  | 0.30 | ld 16, st0 4, st 1 | 17: 0x4A00E0 0x4A0270 0x4A03B0 |
 | 0x90 | 4 | int (address taken) |  | 0.70 | ld 27, lea 3, st0 2, st 2, alu 2, st-arg 1 | 33: 0x444370 0x460880 0x4A00E0 |
@@ -1383,7 +1383,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0xF1 | 1 | char |  | 0.70 | ld 5, st 3, alu 2, st0 1 | 6: 0x4A00E0 0x4A0270 0x4A1160 |
 | 0xF2 | 1 | u8? |  | 0.30 | st-imm 8, st 2 | 10: 0x4A00E0 0x4A0270 0x4AF0E0 |
 | 0xF3 | 1 | u8? |  | 0.30 | ld 10, st 3 | 12: 0x444370 0x444540 0x4A00E0 |
-| 0xF4 | 1 | u8? | fill_bg_f4 | 0.27 | st 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A0A50 |
+| 0xF4 | 1 | u8? |  | 0.27 | st 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A0A50 |
 | 0xF5 | 1 | char |  | 0.70 | st 2, alu 1, st-imm 1, st0 1 | 4: 0x4A00E0 0x4A0270 0x4A0630 |
 | 0xF6 | 1 | u8? |  | 0.30 | st-imm 2, st0 2, ld 2, st 2 | 6: 0x4A00E0 0x4A0270 0x4A0A50 |
 | 0xF7 | 1 | u8? |  | 0.30 | st0 4, ld 4, st-imm 3, st 1 | 8: 0x4A00E0 0x4A0C60 0x4A2F40 |
@@ -1650,7 +1650,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x19D | 1 | u8? (address taken) | overlayShown_19D | 0.30 | st 4, ld 3, st0 3, lea 2, st-imm 1 | 8: 0x532CD0 0x532DE0 0x532FB0 |
 | 0x1A0 | 4 | u32? (address taken) |  | 0.30 | ld 4, st0 3, st 2, lea 1 | 8: 0x52CB50 0x532CD0 0x532DE0 |
 | 0x1A4 | 1 | u8? |  | 0.30 | st 2, st-imm 2, ld 1 | 5: 0x52F300 0x530770 0x532FB0 |
-| 0x1A8 | 4 | float (address taken) | regenCarryI_1A8 | 0.95 | x87 5, lea 1, st0 1 | 3: 0x532FB0 0x533570 0x5336C0 |
+| 0x1A8 | 4 | float (address taken) | regenCarry_1A8 | 0.95 | x87 5, lea 1, st0 1 | 3: 0x532FB0 0x533570 0x5336C0 |
 | 0x1C4 | 4 | void* -> {+0x38 float, +0x3C float} |  | 0.90 | ld 3, deref 3 | 2: 0x435AD0 0x533B00 |
 
 ### C_vt621518
@@ -2006,7 +2006,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_scr_game
 
-- WIP functions: 1; members analysed: 261
+- WIP functions: 1; members analysed: 262
 - vtable 0x624914
 - sizeof 0x181C (0x181C x1)
 - bases C_vt622F54 <- C_vt622060 <- C_vt621F6C
@@ -2014,40 +2014,40 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
 | 0x10 | 4 | int |  | 0.70 | ld 154, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
 | 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
-| 0x18 | 4 | int (deref 1 too) | h_18 | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
+| 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
 | 0x1C | 4 | void* -> {+0x0 int} |  | 0.90 | ld 12, deref 5, st0 3, st 1 | 8: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x20 | 4 | C_cluster_45FD90* -> {+0x0 void*, +0x4 int, +0x18 int, +0x1C int, +0x24 int, +0x30 int, ...} | win_20 | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
+| 0x20 | 4 | C_cluster_45FD90* -> {+0x0 void*, +0x4 int, +0x18 int, +0x1C int, +0x24 int, +0x30 int, ...} |  | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
 | 0x24 | 4 | int (address taken) |  | 0.70 | lea 44, ld 16, st 6, alu 2, st-arg 1, test0 1, st0 1 | 39: 0x444370 0x444540 0x45EF10 |
 | 0x28 | 4 | int |  | 0.70 | ld 15, st 7, alu 3, st-arg 1, test0 1, st0 1 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x2C | 4 | int |  | 0.70 | ld 18, st 8, alu 1 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x30 | 4 | int |  | 0.70 | ld 16, st 8, alu 2 | 15: 0x444540 0x45EF10 0x460180 |
 | 0x34 | 4 | int |  | 0.70 | ld 4, st0 2, st-arg 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0x38 | 4 | int | redraw_38 | 0.70 | st0 21, ld 11, alu 4, st-imm 3, st-arg 1, st 1 | 30: 0x444370 0x4A00E0 0x4A0270 |
-| 0x3C | 4 | polymorphic* (int-ops 3 too) | curr_child_3c | 0.81 | ld 11, st0 4, ecx 4, alu 3, deref 3, st 3, vcall 2, st-arg 1 | 12: 0x451BA0 0x459400 0x4A00E0 |
-| 0x40 | 4 | C_cluster_47DA00* -> {+0x3C polymorphic*, +0x58 void*, +0x5C int} | parent_40 | 0.90 | ld 114, deref 94, vcall 75, ecx 37, st0 4, st-arg 1, st 1 | 78: 0x444370 0x44BC70 0x44C1E0 |
+| 0x38 | 4 | int |  | 0.70 | st0 21, ld 11, alu 4, st-imm 3, st-arg 1, st 1 | 30: 0x444370 0x4A00E0 0x4A0270 |
+| 0x3C | 4 | polymorphic* (int-ops 3 too) |  | 0.81 | ld 11, st0 4, ecx 4, alu 3, deref 3, st 3, vcall 2, st-arg 1 | 12: 0x451BA0 0x459400 0x4A00E0 |
+| 0x40 | 4 | C_cluster_47DA00* -> {+0x3C polymorphic*, +0x58 void*, +0x5C int} |  | 0.90 | ld 114, deref 94, vcall 75, ecx 37, st0 4, st-arg 1, st 1 | 78: 0x444370 0x44BC70 0x44C1E0 |
 | 0x44 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x48 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x4C | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x50 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
 | 0x54 | 4 | void* |  | 0.90 | ld 6, st0 3, deref 2, st-ptr 1 | 4: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x58 | 4 | void* | children_58 | 0.90 | ld 19, st0 3, deref 2, st-arg 1, st 1 | 15: 0x4A00E0 0x4A0270 0x4A03B0 |
+| 0x58 | 4 | void* |  | 0.90 | ld 19, st0 3, deref 2, st-arg 1, st 1 | 15: 0x4A00E0 0x4A0270 0x4A03B0 |
 | 0x5C | 4 | int |  | 0.70 | ld 12, st0 2, st-arg 1, alu 1, st 1 | 16: 0x4A00E0 0x4A0270 0x4A0530 |
 | 0x60 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
 | 0x64 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
 | 0x68 | 4 | u32? |  | 0.30 | ld 10, st0 4, st-imm 1 | 14: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0x6C | 4 | int | active_6c | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
-| 0x70 | 4 | u32? | visible_70 | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x6C | 4 | int |  | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x70 | 4 | u32? |  | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
 | 0x74 | 4 | u32? |  | 0.30 | ld 9, st0 2, st-imm 1 | 11: 0x4A00E0 0x4A0270 0x4A1500 |
-| 0x78 | 4 | int | have_focus_78 | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
+| 0x78 | 4 | int |  | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
 | 0x7C | 4 | u32? |  | 0.27 | st-imm 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x80 | 4 | u32? |  | 0.30 | st-imm 7, ld 6, st0 6 | 16: 0x4A00E0 0x4A0270 0x4A16C0 |
-| 0x84 | 4 | u32? | drawing_84 | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
+| 0x84 | 4 | u32? |  | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
 | 0x88 | 4 | u32? |  | 0.30 | ld 4, st-imm 2 | 6: 0x4A00E0 0x4A0270 0x4A16C0 |
 | 0x8C | 4 | u32? |  | 0.30 | ld 16, st0 4, st 1 | 17: 0x4A00E0 0x4A0270 0x4A03B0 |
 | 0x90 | 4 | int (address taken) |  | 0.70 | ld 27, lea 3, st0 2, st 2, alu 2, st-arg 1 | 33: 0x444370 0x460880 0x4A00E0 |
@@ -2121,7 +2121,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 | 0x468 | 1 | u8? |  | 0.30 | ld 4, st 2 | 6: 0x4A2AC0 0x4A2D50 0x4A2F90 |
 | 0x469 | 1 | u8? |  | 0.30 | ld 2, st 2 | 3: 0x4A2AC0 0x4A2F90 0x4A3710 |
 | 0x46C | 4 | u32? |  | 0.27 | ld 1, st0 1 | 2: 0x4A2AC0 0x4A5C10 |
-| 0x470 | 1 | u8? | modal_470 | 0.30 | st 2, ld 2, st0 1, st-imm 1 | 5: 0x4A2AC0 0x4A61E0 0x4A6290 |
+| 0x470 | 1 | u8? |  | 0.30 | st 2, ld 2, st0 1, st-imm 1 | 5: 0x4A2AC0 0x4A61E0 0x4A6290 |
 | 0x474 | 4 | u32? |  | 0.24 | test0 1, st0 1, st-imm 1 | 3: 0x4A2AC0 0x4A2C70 0x4A3710 |
 | 0x478 | 4 | u32? |  | 0.30 | ld 2, st0 2, st 1 | 4: 0x4A2AC0 0x4A2C70 0x4A3710 |
 | 0x47C | 4 | u32? |  | 0.30 | st0 2, ld 1 | 3: 0x4A2AC0 0x4A3710 0x4A4CE0 |
@@ -2499,7 +2499,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_scr_sed
 
-- WIP functions: 2; members analysed: 227
+- WIP functions: 2; members analysed: 228
 - vtable 0x626338
 - sizeof 0xED4 (0xED4 x1)
 - bases C_vt622F54 <- C_vt622060 <- C_vt621F6C
@@ -2507,7 +2507,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
@@ -2761,6 +2761,139 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 (47 more fields in data/types/inferred.json)
 
+### C_vt62C7CC
+
+- WIP functions: 0; members analysed: 201
+- vtable 0x62C7CC
+- sizeof 0x978 (0x978 x2)
+- bases C_vt62D080 <- C_view <- C_vt621F6C
+- byte coverage 32%
+
+| off | size | type | name | conf | evidence | funcs |
+|---|---|---|---|---|---|---|
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
+| 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
+| 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
+| 0x10 | 4 | int |  | 0.70 | ld 154, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
+| 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
+| 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
+| 0x1C | 4 | void* -> {+0x0 int} |  | 0.90 | ld 12, deref 5, st0 3, st 1 | 8: 0x4A00E0 0x4A0270 0x4A03B0 |
+| 0x20 | 4 | C_cluster_460660* -> {+0x0 void*, +0x4 int, +0x1C int, +0x3C polymorphic*, +0xC0 void*} | area_20 | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
+| 0x24 | 4 | int (address taken) |  | 0.70 | lea 44, ld 16, st 6, alu 2, st-arg 1, test0 1, st0 1 | 39: 0x444370 0x444540 0x45EF10 |
+| 0x28 | 4 | int |  | 0.70 | ld 15, st 7, alu 3, st-arg 1, test0 1, st0 1 | 15: 0x444540 0x45EF10 0x460180 |
+| 0x2C | 4 | int |  | 0.70 | ld 18, st 8, alu 1 | 15: 0x444540 0x45EF10 0x460180 |
+| 0x30 | 4 | int |  | 0.70 | ld 16, st 8, alu 2 | 15: 0x444540 0x45EF10 0x460180 |
+| 0x34 | 4 | int |  | 0.70 | ld 4, st0 2, st-arg 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0x38 | 4 | int |  | 0.70 | st0 21, ld 11, alu 4, st-imm 3, st-arg 1, st 1 | 30: 0x444370 0x4A00E0 0x4A0270 |
+| 0x3C | 4 | polymorphic* (int-ops 3 too) |  | 0.81 | ld 11, st0 4, ecx 4, deref 3, st 3, alu 3, vcall 2, st-arg 1 | 12: 0x451BA0 0x459400 0x4A00E0 |
+| 0x40 | 4 | C_cluster_47DA00* -> {+0x3C polymorphic*, +0x58 void*, +0x5C int} | parent_40 | 0.90 | ld 114, deref 94, vcall 75, ecx 37, st0 4, st-arg 1, st 1 | 78: 0x444370 0x44BC70 0x44C1E0 |
+| 0x44 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
+| 0x48 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
+| 0x4C | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
+| 0x50 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
+| 0x54 | 4 | void* |  | 0.90 | ld 6, st0 3, deref 2, st-ptr 1 | 4: 0x4A00E0 0x4A0270 0x4A03B0 |
+| 0x58 | 4 | void* |  | 0.90 | ld 19, st0 3, deref 2, st-arg 1, st 1 | 15: 0x4A00E0 0x4A0270 0x4A03B0 |
+| 0x5C | 4 | int |  | 0.70 | ld 12, st0 2, st-arg 1, alu 1, st 1 | 16: 0x4A00E0 0x4A0270 0x4A0530 |
+| 0x60 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
+| 0x64 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
+| 0x68 | 4 | u32? |  | 0.30 | ld 10, st0 4, st-imm 1 | 14: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0x6C | 4 | int |  | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x70 | 4 | u32? |  | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
+| 0x74 | 4 | u32? |  | 0.30 | ld 9, st0 2, st-imm 1 | 11: 0x4A00E0 0x4A0270 0x4A1500 |
+| 0x78 | 4 | int | active_78 | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
+| 0x7C | 4 | u32? |  | 0.27 | st-imm 2 | 2: 0x4A00E0 0x4A0270 |
+| 0x80 | 4 | u32? |  | 0.30 | st-imm 7, ld 6, st0 6 | 16: 0x4A00E0 0x4A0270 0x4A16C0 |
+| 0x84 | 4 | u32? |  | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
+| 0x88 | 4 | u32? |  | 0.30 | ld 4, st-imm 2 | 6: 0x4A00E0 0x4A0270 0x4A16C0 |
+| 0x8C | 4 | u32? |  | 0.30 | ld 16, st0 4, st 1 | 17: 0x4A00E0 0x4A0270 0x4A03B0 |
+| 0x90 | 4 | int (address taken) | left_90 | 0.70 | ld 27, lea 3, st 2, alu 2, st0 2, st-arg 1 | 33: 0x444370 0x460880 0x4A00E0 |
+| 0x94 | 4 | int | top_94 | 0.70 | ld 27, alu 4, st 2, st0 2, st-arg 1 | 29: 0x460880 0x4A00E0 0x4A0270 |
+| 0x98 | 4 | int | right_98 | 0.70 | ld 13, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
+| 0x9C | 4 | int | bottom_9c | 0.70 | ld 14, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
+| 0xA0 | 4 | u32? |  | 0.30 | ld 3, st-arg 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0xA4 | 4 | u32? |  | 0.30 | ld 3, st-arg 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0xA8 | 4 | int |  | 0.70 | st0 3, st-arg 1, ld 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0xAC | 4 | int |  | 0.70 | st0 3, st-arg 1, ld 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0xB0 | 4 | u32? |  | 0.30 | st-arg 2, ld 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0xB4 | 4 | u32? |  | 0.30 | st-arg 2, ld 2, st0 2 | 6: 0x44B500 0x4A00E0 0x4A0270 |
+| 0xB8 | 4 | u32? |  | 0.30 | st-arg 2, ld 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
+| 0xBC | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1, st 1 | 6: 0x44B500 0x4A00E0 0x4A0270 |
+| 0xC0 | 4 | u32? |  | 0.27 | st-imm 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xC4 | 4 | u32? |  | 0.30 | st0 5, ld 1, st-imm 1 | 7: 0x4A00E0 0x4A0270 0x4A1830 |
+| 0xC8 | 4 | u32? |  | 0.30 | ld 16, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xCC | 4 | u32? |  | 0.30 | ld 13, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xD0 | 4 | u32? |  | 0.30 | st0 2, st-arg 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xD4 | 4 | u32? |  | 0.30 | st0 2, st-arg 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xD8 | 4 | u32? |  | 0.30 | st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xDC | 4 | u32? |  | 0.30 | st-imm 93, ld 4, st0 2, st 1 | 51: 0x44F1D0 0x45A820 0x4A00E0 |
+| 0xE0 | 4 | u32? |  | 0.27 | st0 3, st 3, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1E50 |
+| 0xE4 | 4 | u32? |  | 0.30 | st0 2, ld 2, st 2 | 4: 0x4A00E0 0x4A0270 0x4BA5C0 |
+| 0xE8 | 4 | u32? |  | 0.27 | ld 2, st 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A21A0 |
+| 0xEC | 4 | u32? |  | 0.27 | st 2, ld 1, st-arg 1 | 4: 0x4A00E0 0x4A0270 0x4A21B0 |
+| 0xF0 | 1 | char | mode_f0 | 0.70 | ld 19, st-imm 3, st 2, alu 1, st0 1 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xF1 | 1 | char |  | 0.70 | ld 5, st 3, alu 2, st0 1 | 6: 0x4A00E0 0x4A0270 0x4A1160 |
+| 0xF2 | 1 | u8? |  | 0.30 | st-imm 8, st 2 | 10: 0x4A00E0 0x4A0270 0x4AF0E0 |
+| 0xF3 | 1 | u8? |  | 0.30 | ld 10, st 3 | 12: 0x444370 0x444540 0x4A00E0 |
+| 0xF4 | 1 | u8? |  | 0.27 | st 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A0A50 |
+| 0xF5 | 1 | char |  | 0.70 | st 2, alu 1, st-imm 1, st0 1 | 4: 0x4A00E0 0x4A0270 0x4A0630 |
+| 0xF6 | 1 | u8? |  | 0.30 | st-imm 2, st0 2, ld 2, st 2 | 6: 0x4A00E0 0x4A0270 0x4A0A50 |
+| 0xF7 | 1 | u8? |  | 0.30 | st0 4, ld 4, st-imm 3, st 1 | 8: 0x4A00E0 0x4A0C60 0x4A2F40 |
+| 0xF8 | 4 | u32? |  | 0.27 | ld 8, st 4, st0 1 | 6: 0x5D1F50 0x5D46C0 0x5D4DC0 |
+| 0xFC | 4 | u32? |  | 0.27 | ld 11, st 4, st0 1 | 6: 0x5D1F50 0x5D46C0 0x5D4DC0 |
+| 0x100 | 4 | C_cluster_45FD90* -> {+0x0 void*, +0x3C polymorphic*} |  | 0.57 | ld 9, deref 4, st0 3, ecx 2, st 1 | 4: 0x5D1F50 0x5D2410 0x5D5050 |
+| 0x104 | 4 | u32? |  | 0.24 | st0 1, test0 1, st-arg 1 | 3: 0x5D1F50 0x5D2410 0x5D6140 |
+| 0x108 | 4 | C_cluster_5EA420* -> {+0xAC void*, +0xB4 int, +0xB8 void*} | map_108 | 0.90 | ld 36, deref 26, ecx 2, st0 1, test0 1, st-arg 1 | 18: 0x5C56B0 0x5C7220 0x5C73C0 |
+| 0x10C | 4 | C_cluster_4AD860* -> {+0x0 vptr, +0x74 void*, +0x78 void*, +0x8C void*, +0xA8 void*, +0x168 float, ...} | world_10c | 0.90 | ld 143, deref 128, ecx 59, vcall 20, test0 1, st0 1, st-arg 1 | 29: 0x5C5440 0x5C5520 0x5C56B0 |
+| 0x110 | 4 | C_cluster_482F10* -> {+0x0 int, +0x8 int, +0xC int, +0x1A short, +0x1C short, +0x8E8C void*, ...} | map_110 | 0.90 | deref 64, ld 44, ecx 8, vcall 5, st0 2, st 1 | 24: 0x5C7AB0 0x5C7C90 0x5C84F0 |
+| 0x114 | 2 | short |  | 0.77 | st 3, movsx 3, ld 1 | 6: 0x5D1F50 0x5D3F00 0x5D4000 |
+| 0x116 | 2 | short |  | 0.77 | movsx 5, st 3, ld 1 | 7: 0x5D1F50 0x5D3F00 0x5D4000 |
+| 0x118 | 2 | short | tile_w_118 | 0.44 | st 3, alu 2, ld 1 | 4: 0x5D1F50 0x5D3F00 0x5D4000 |
+| 0x11A | 2 | short | tile_h_11a | 0.54 | movsx 4, st 3, ld 3, alu 1 | 6: 0x5D1F50 0x5D3F00 0x5D4000 |
+| 0x11C | 2 | short |  | 0.54 | movsx 6, st 3 | 4: 0x5D1F50 0x5D4000 0x5D4DC0 |
+| 0x122 | 2 | short |  | 0.69 | st 3, ld 2, movsx 1 | 5: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x124 | 2 | short |  | 0.69 | st 3, ld 2, movsx 1 | 5: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x126 | 2 | u16? |  | 0.19 | st 5, ld 1 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x128 | 4 | u32? |  | 0.19 | st 5, ld 1, st-arg 1 | 4: 0x4BBA00 0x5D1F50 0x5D3F00 |
+| 0x12A | 2 | u16? |  | 0.19 | st 4 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x12C | 2 | u16? |  | 0.19 | st 4 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x12E | 2 | short |  | 0.54 | st 3, movsx 1, ld 1 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x130 | 2 | short |  | 0.54 | st 3, ld 3, movsx 1 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
+| 0x132 | 2 | short |  | 0.63 | st 3, alu 3, ld 2 | 6: 0x5D1F50 0x5D2410 0x5D46C0 |
+| 0x134 | 4 | int |  | 0.63 | st 3, alu 3, ld 2, st-arg 1 | 7: 0x4BBA60 0x5D1F50 0x5D2410 |
+| 0x136 | 2 | short |  | 0.63 | st 3, ld 2, alu 2 | 5: 0x5D1F50 0x5D2410 0x5D46C0 |
+| 0x138 | 2 | short |  | 0.63 | st 3, alu 3, ld 2 | 5: 0x5D1F50 0x5D2410 0x5D46C0 |
+| 0x13C | 4 | float |  | 0.95 | st-imm 4, x87 1, st 1 | 5: 0x5D1F50 0x5D2410 0x5D3B30 |
+| 0x140 | 4 | float |  | 0.95 | st-imm 4, x87 1, st 1 | 5: 0x5D1F50 0x5D2410 0x5D3B30 |
+| 0x144 | 1 | char |  | 0.57 | st 3, ld 2, alu 1 | 3: 0x5D1F50 0x5D2410 0x5D6140 |
+| 0x145 | 1 | u8? |  | 0.21 | st 1 | 1: 0x5D6140 |
+| 0x146 | 1 | char |  | 0.70 | st0 1, st 1, alu 1 | 3: 0x5D1F50 0x5D3FE0 0x5D46C0 |
+| 0x148 | 4 | u32? |  | 0.27 | ld 4, st-arg 1 | 4: 0x5D40F0 0x5D4190 0x5DA7F0 |
+| 0x14C | 4 | u32? |  | 0.27 | ld 4, st-arg 1 | 4: 0x5D40F0 0x5D4190 0x5DA7F0 |
+| 0x150 | 4 | u32? |  | 0.27 | ld 3, st-arg 1 | 3: 0x5D40F0 0x5D4190 0x5DFF50 |
+| 0x154 | 4 | u32? |  | 0.27 | ld 3, st-arg 1 | 3: 0x5D40F0 0x5D4190 0x5DFF50 |
+| 0x158 | 2 | u16? |  | 0.16 | st 1 | 1: 0x5D1F50 |
+| 0x15C | 4 | u32? |  | 0.19 | st0 1, st 1 | 2: 0x5D1F50 0x5D2410 |
+| 0x160 | 4 | u32? |  | 0.27 | st0 2, ld 1, st 1 | 3: 0x5D1F50 0x5D2230 0x5D2410 |
+| 0x164 | 4 | u32? |  | 0.19 | st0 1, st 1 | 2: 0x5D1F50 0x5D2410 |
+| 0x168 | 4 | void* -> {+0x0 int} |  | 0.81 | st0 2, ld 1, ecx 1, st 1 | 3: 0x5D1F50 0x5D2230 0x5D2410 |
+| 0x16C | 1 | char |  | 0.70 | ld 10, st 2, st0 1, alu 1 | 8: 0x5D1F50 0x5DA620 0x5DA7F0 |
+| 0x170 | 4 | u32? (address taken) |  | 0.30 | ld 7, st 5, st-arg 5, lea 1 | 5: 0x4A1D80 0x5D1F50 0x5DA620 |
+| 0x174 | 4 | int (address taken) |  | 0.70 | ld 6, st 6, st-arg 5, alu 3, lea 1 | 5: 0x4A1D80 0x5D1F50 0x5DA620 |
+| 0x178 | 4 | polymorphic* -> {+0x38 float, +0x3C float} |  | 0.81 | ld 7, deref 7, st0 3, st 1, ecx 1, vcall 1 | 4: 0x5D1F50 0x5DF7F0 0x5DFF50 |
+| 0x17C | 4 | u32? (address taken) |  | 0.27 | lea 4, st0 2 | 4: 0x5D1F50 0x5DF7F0 0x5DFF50 |
+| 0x180 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x5D1F50 0x5DF7F0 |
+| 0x184 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x5D1F50 0x5DF7F0 |
+| 0x188 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x5D1F50 0x5DF7F0 |
+| 0x18C | 4 | C_cluster_522CD0* -> {+0x3C void*, +0x40 void*, +0x44 void*, +0x48 void*, +0x4C void*} |  | 0.90 | ld 4, ecx 3, st 1, st0 1 | 5: 0x5D1F50 0x5D2230 0x5D3B30 |
+| 0x190 | 4 | C_cluster_522CD0* -> {+0x3C void*, +0x40 void*, +0x44 void*, +0x48 void*, +0x4C void*} |  | 0.90 | ld 4, ecx 3, st 1, st0 1 | 5: 0x5D1F50 0x5D2230 0x5D3B30 |
+| 0x194 | 4 | C_cluster_522CD0* -> {+0x3C void*, +0x40 void*, +0x44 void*, +0x48 void*, +0x4C void*} |  | 0.90 | ld 3, ecx 3, st 1, st0 1 | 4: 0x5D1F50 0x5D2230 0x5D3B30 |
+| 0x198 | 4 | void* -> {+0x0 int} |  | 0.81 | ld 8, deref 3, st0 1, st 1 | 4: 0x5D1F50 0x5D2230 0x5D25C0 |
+| 0x19C | 4 | u32? -> {+0x0 char} |  | 0.27 | ld 5, st0 1, st 1 | 3: 0x5D1F50 0x5D2230 0x5D25C0 |
+| 0x1B4 | 4 | int (indexed x1; address taken) |  | 0.44 | ld 3, st 2, lea 1, other 1, alu 1 | 2: 0x5D25C0 0x5D9680 |
+
+(98 more fields in data/types/inferred.json)
+
 ### C_global_66451C
 
 - WIP functions: 1; members analysed: 200
@@ -2892,142 +3025,9 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 (196 more fields in data/types/inferred.json)
 
-### C_vt62C7CC
-
-- WIP functions: 0; members analysed: 200
-- vtable 0x62C7CC
-- sizeof 0x978 (0x978 x2)
-- bases C_vt62D080 <- C_view <- C_vt621F6C
-- byte coverage 32%
-
-| off | size | type | name | conf | evidence | funcs |
-|---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
-| 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
-| 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
-| 0x10 | 4 | int |  | 0.70 | ld 154, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
-| 0x14 | 4 | C_global_6619B0* (int-ops 4 too) |  | 0.80 | ld 135, ecx 11, alu 4, st0 2, st-arg 1 | 75: 0x444260 0x444690 0x44C870 |
-| 0x18 | 4 | int (deref 1 too) |  | 0.70 | ld 125, alu 5, st0 2, st-arg 1, ecx 1 | 68: 0x444260 0x444690 0x44C870 |
-| 0x1C | 4 | void* -> {+0x0 int} |  | 0.90 | ld 12, deref 5, st0 3, st 1 | 8: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x20 | 4 | C_cluster_460660* -> {+0x0 void*, +0x4 int, +0x1C int, +0x3C polymorphic*, +0xC0 void*} | area_20 | 0.90 | ld 757, ecx 347, deref 274, test0 4, st0 2, st-arg 1 | 159: 0x444260 0x444370 0x444690 |
-| 0x24 | 4 | int (address taken) |  | 0.70 | lea 44, ld 16, st 6, alu 2, st-arg 1, test0 1, st0 1 | 39: 0x444370 0x444540 0x45EF10 |
-| 0x28 | 4 | int |  | 0.70 | ld 15, st 7, alu 3, st-arg 1, test0 1, st0 1 | 15: 0x444540 0x45EF10 0x460180 |
-| 0x2C | 4 | int |  | 0.70 | ld 18, st 8, alu 1 | 15: 0x444540 0x45EF10 0x460180 |
-| 0x30 | 4 | int |  | 0.70 | ld 16, st 8, alu 2 | 15: 0x444540 0x45EF10 0x460180 |
-| 0x34 | 4 | int |  | 0.70 | ld 4, st0 2, st-arg 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0x38 | 4 | int |  | 0.70 | st0 21, ld 11, alu 4, st-imm 3, st-arg 1, st 1 | 30: 0x444370 0x4A00E0 0x4A0270 |
-| 0x3C | 4 | polymorphic* (int-ops 3 too) |  | 0.81 | ld 11, st0 4, ecx 4, deref 3, st 3, alu 3, vcall 2, st-arg 1 | 12: 0x451BA0 0x459400 0x4A00E0 |
-| 0x40 | 4 | C_cluster_47DA00* -> {+0x3C polymorphic*, +0x58 void*, +0x5C int} | parent_40 | 0.90 | ld 114, deref 94, vcall 75, ecx 37, st0 4, st-arg 1, st 1 | 78: 0x444370 0x44BC70 0x44C1E0 |
-| 0x44 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
-| 0x48 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
-| 0x4C | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
-| 0x50 | 4 | void* |  | 0.90 | deref 2, st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A07E0 |
-| 0x54 | 4 | void* |  | 0.90 | ld 6, st0 3, deref 2, st-ptr 1 | 4: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x58 | 4 | void* |  | 0.90 | ld 19, st0 3, deref 2, st-arg 1, st 1 | 15: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x5C | 4 | int |  | 0.70 | ld 12, st0 2, st-arg 1, alu 1, st 1 | 16: 0x4A00E0 0x4A0270 0x4A0530 |
-| 0x60 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
-| 0x64 | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A1500 |
-| 0x68 | 4 | u32? |  | 0.30 | ld 10, st0 4, st-imm 1 | 14: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0x6C | 4 | int |  | 0.70 | ld 42, test0 12, st-imm 2, alu 1, st-arg 1 | 55: 0x444370 0x45AFE0 0x4A00E0 |
-| 0x70 | 4 | u32? |  | 0.30 | ld 25, test0 10, st0 3, st-imm 1 | 38: 0x444370 0x45AFE0 0x4A00E0 |
-| 0x74 | 4 | u32? |  | 0.30 | ld 9, st0 2, st-imm 1 | 11: 0x4A00E0 0x4A0270 0x4A1500 |
-| 0x78 | 4 | int | active_78 | 0.70 | ld 41, test0 7, st0 2, alu 1, st-arg 1 | 38: 0x451BA0 0x459400 0x4A00E0 |
-| 0x7C | 4 | u32? |  | 0.27 | st-imm 2 | 2: 0x4A00E0 0x4A0270 |
-| 0x80 | 4 | u32? |  | 0.30 | st-imm 7, ld 6, st0 6 | 16: 0x4A00E0 0x4A0270 0x4A16C0 |
-| 0x84 | 4 | u32? |  | 0.30 | st-imm 2, st0 2 | 3: 0x4A00E0 0x4A1440 0x4DB5A0 |
-| 0x88 | 4 | u32? |  | 0.30 | ld 4, st-imm 2 | 6: 0x4A00E0 0x4A0270 0x4A16C0 |
-| 0x8C | 4 | u32? |  | 0.30 | ld 16, st0 4, st 1 | 17: 0x4A00E0 0x4A0270 0x4A03B0 |
-| 0x90 | 4 | int (address taken) | left_90 | 0.70 | ld 27, lea 3, st 2, alu 2, st0 2, st-arg 1 | 33: 0x444370 0x460880 0x4A00E0 |
-| 0x94 | 4 | int | top_94 | 0.70 | ld 27, alu 4, st 2, st0 2, st-arg 1 | 29: 0x460880 0x4A00E0 0x4A0270 |
-| 0x98 | 4 | int | right_98 | 0.70 | ld 13, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
-| 0x9C | 4 | int | bottom_9c | 0.70 | ld 14, alu 6, st 3, st0 2 | 19: 0x460880 0x4A00E0 0x4A0270 |
-| 0xA0 | 4 | u32? |  | 0.30 | ld 3, st-arg 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0xA4 | 4 | u32? |  | 0.30 | ld 3, st-arg 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0xA8 | 4 | int |  | 0.70 | st0 3, st-arg 1, ld 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0xAC | 4 | int |  | 0.70 | st0 3, st-arg 1, ld 1, alu 1 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0xB0 | 4 | u32? |  | 0.30 | st-arg 2, ld 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0xB4 | 4 | u32? |  | 0.30 | st-arg 2, ld 2, st0 2 | 6: 0x44B500 0x4A00E0 0x4A0270 |
-| 0xB8 | 4 | u32? |  | 0.30 | st-arg 2, ld 2, st0 2 | 5: 0x4A00E0 0x4A0270 0x4A0460 |
-| 0xBC | 4 | u32? |  | 0.30 | ld 2, st0 2, st-arg 1, st 1 | 6: 0x44B500 0x4A00E0 0x4A0270 |
-| 0xC0 | 4 | u32? |  | 0.27 | st-imm 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xC4 | 4 | u32? |  | 0.30 | st0 5, ld 1, st-imm 1 | 7: 0x4A00E0 0x4A0270 0x4A1830 |
-| 0xC8 | 4 | u32? |  | 0.30 | ld 16, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xCC | 4 | u32? |  | 0.30 | ld 13, st-arg 3, st0 2 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xD0 | 4 | u32? |  | 0.30 | st0 2, st-arg 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xD4 | 4 | u32? |  | 0.30 | st0 2, st-arg 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xD8 | 4 | u32? |  | 0.30 | st0 2, st 1, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xDC | 4 | u32? |  | 0.30 | st-imm 93, ld 4, st0 2, st 1 | 51: 0x44F1D0 0x45A820 0x4A00E0 |
-| 0xE0 | 4 | u32? |  | 0.27 | st0 3, st 3, ld 1 | 4: 0x4A00E0 0x4A0270 0x4A1E50 |
-| 0xE4 | 4 | u32? |  | 0.30 | st0 2, ld 2, st 2 | 4: 0x4A00E0 0x4A0270 0x4BA5C0 |
-| 0xE8 | 4 | u32? |  | 0.27 | ld 2, st 2, st-arg 1 | 5: 0x4A00E0 0x4A0270 0x4A21A0 |
-| 0xEC | 4 | u32? |  | 0.27 | st 2, ld 1, st-arg 1 | 4: 0x4A00E0 0x4A0270 0x4A21B0 |
-| 0xF0 | 1 | char | mode_f0 | 0.70 | ld 19, st-imm 3, st 2, alu 1, st0 1 | 9: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xF1 | 1 | char |  | 0.70 | ld 5, st 3, alu 2, st0 1 | 6: 0x4A00E0 0x4A0270 0x4A1160 |
-| 0xF2 | 1 | u8? |  | 0.30 | st-imm 8, st 2 | 10: 0x4A00E0 0x4A0270 0x4AF0E0 |
-| 0xF3 | 1 | u8? |  | 0.30 | ld 10, st 3 | 12: 0x444370 0x444540 0x4A00E0 |
-| 0xF4 | 1 | u8? |  | 0.27 | st 2, ld 1 | 3: 0x4A00E0 0x4A0270 0x4A0A50 |
-| 0xF5 | 1 | char |  | 0.70 | st 2, alu 1, st-imm 1, st0 1 | 4: 0x4A00E0 0x4A0270 0x4A0630 |
-| 0xF6 | 1 | u8? |  | 0.30 | st-imm 2, st0 2, ld 2, st 2 | 6: 0x4A00E0 0x4A0270 0x4A0A50 |
-| 0xF7 | 1 | u8? |  | 0.30 | st0 4, ld 4, st-imm 3, st 1 | 8: 0x4A00E0 0x4A0C60 0x4A2F40 |
-| 0xF8 | 4 | u32? |  | 0.27 | ld 8, st 4, st0 1 | 6: 0x5D1F50 0x5D46C0 0x5D4DC0 |
-| 0xFC | 4 | u32? |  | 0.27 | ld 11, st 4, st0 1 | 6: 0x5D1F50 0x5D46C0 0x5D4DC0 |
-| 0x100 | 4 | C_cluster_45FD90* -> {+0x0 void*, +0x3C polymorphic*} |  | 0.57 | ld 9, deref 4, st0 3, ecx 2, st 1 | 4: 0x5D1F50 0x5D2410 0x5D5050 |
-| 0x104 | 4 | u32? |  | 0.24 | st0 1, test0 1, st-arg 1 | 3: 0x5D1F50 0x5D2410 0x5D6140 |
-| 0x108 | 4 | C_cluster_5EA420* -> {+0xAC void*, +0xB4 int, +0xB8 void*} | map_108 | 0.90 | ld 36, deref 26, ecx 2, st0 1, test0 1, st-arg 1 | 18: 0x5C56B0 0x5C7220 0x5C73C0 |
-| 0x10C | 4 | C_cluster_4AD860* -> {+0x0 vptr, +0x74 void*, +0x78 void*, +0x8C void*, +0xA8 void*, +0x168 float, ...} | world_10c | 0.90 | ld 143, deref 128, ecx 59, vcall 20, test0 1, st0 1, st-arg 1 | 29: 0x5C5440 0x5C5520 0x5C56B0 |
-| 0x110 | 4 | C_cluster_482F10* -> {+0x0 int, +0x8 int, +0xC int, +0x1A short, +0x1C short, +0x8E8C void*, ...} | map_110 | 0.90 | deref 64, ld 44, ecx 8, vcall 5, st0 2, st 1 | 24: 0x5C7AB0 0x5C7C90 0x5C84F0 |
-| 0x114 | 2 | short |  | 0.77 | st 3, movsx 3, ld 1 | 6: 0x5D1F50 0x5D3F00 0x5D4000 |
-| 0x116 | 2 | short |  | 0.77 | movsx 5, st 3, ld 1 | 7: 0x5D1F50 0x5D3F00 0x5D4000 |
-| 0x118 | 2 | short | tile_w_118 | 0.44 | st 3, alu 2, ld 1 | 4: 0x5D1F50 0x5D3F00 0x5D4000 |
-| 0x11A | 2 | short | tile_h_11a | 0.54 | movsx 4, st 3, ld 3, alu 1 | 6: 0x5D1F50 0x5D3F00 0x5D4000 |
-| 0x11C | 2 | short |  | 0.54 | movsx 6, st 3 | 4: 0x5D1F50 0x5D4000 0x5D4DC0 |
-| 0x122 | 2 | short |  | 0.69 | st 3, ld 2, movsx 1 | 5: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x124 | 2 | short |  | 0.69 | st 3, ld 2, movsx 1 | 5: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x126 | 2 | u16? |  | 0.19 | st 5, ld 1 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x128 | 4 | u32? |  | 0.19 | st 5, ld 1, st-arg 1 | 4: 0x4BBA00 0x5D1F50 0x5D3F00 |
-| 0x12A | 2 | u16? |  | 0.19 | st 4 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x12C | 2 | u16? |  | 0.19 | st 4 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x12E | 2 | short |  | 0.54 | st 3, movsx 1, ld 1 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x130 | 2 | short |  | 0.54 | st 3, ld 3, movsx 1 | 3: 0x5D1F50 0x5D3F00 0x5D4DC0 |
-| 0x132 | 2 | short |  | 0.63 | st 3, alu 3, ld 2 | 6: 0x5D1F50 0x5D2410 0x5D46C0 |
-| 0x134 | 4 | int |  | 0.63 | st 3, alu 3, ld 2, st-arg 1 | 7: 0x4BBA60 0x5D1F50 0x5D2410 |
-| 0x136 | 2 | short |  | 0.63 | st 3, ld 2, alu 2 | 5: 0x5D1F50 0x5D2410 0x5D46C0 |
-| 0x138 | 2 | short |  | 0.63 | st 3, alu 3, ld 2 | 5: 0x5D1F50 0x5D2410 0x5D46C0 |
-| 0x13C | 4 | float |  | 0.95 | st-imm 4, x87 1, st 1 | 5: 0x5D1F50 0x5D2410 0x5D3B30 |
-| 0x140 | 4 | float |  | 0.95 | st-imm 4, x87 1, st 1 | 5: 0x5D1F50 0x5D2410 0x5D3B30 |
-| 0x144 | 1 | char |  | 0.57 | st 3, ld 2, alu 1 | 3: 0x5D1F50 0x5D2410 0x5D6140 |
-| 0x145 | 1 | u8? |  | 0.21 | st 1 | 1: 0x5D6140 |
-| 0x146 | 1 | char |  | 0.70 | st0 1, st 1, alu 1 | 3: 0x5D1F50 0x5D3FE0 0x5D46C0 |
-| 0x148 | 4 | u32? |  | 0.27 | ld 4, st-arg 1 | 4: 0x5D40F0 0x5D4190 0x5DA7F0 |
-| 0x14C | 4 | u32? |  | 0.27 | ld 4, st-arg 1 | 4: 0x5D40F0 0x5D4190 0x5DA7F0 |
-| 0x150 | 4 | u32? |  | 0.27 | ld 3, st-arg 1 | 3: 0x5D40F0 0x5D4190 0x5DFF50 |
-| 0x154 | 4 | u32? |  | 0.27 | ld 3, st-arg 1 | 3: 0x5D40F0 0x5D4190 0x5DFF50 |
-| 0x158 | 2 | u16? |  | 0.16 | st 1 | 1: 0x5D1F50 |
-| 0x15C | 4 | u32? |  | 0.19 | st0 1, st 1 | 2: 0x5D1F50 0x5D2410 |
-| 0x160 | 4 | u32? |  | 0.27 | st0 2, ld 1, st 1 | 3: 0x5D1F50 0x5D2230 0x5D2410 |
-| 0x164 | 4 | u32? |  | 0.19 | st0 1, st 1 | 2: 0x5D1F50 0x5D2410 |
-| 0x168 | 4 | void* -> {+0x0 int} |  | 0.81 | st0 2, ld 1, ecx 1, st 1 | 3: 0x5D1F50 0x5D2230 0x5D2410 |
-| 0x16C | 1 | char |  | 0.70 | ld 10, st 2, st0 1, alu 1 | 8: 0x5D1F50 0x5DA620 0x5DA7F0 |
-| 0x170 | 4 | u32? (address taken) |  | 0.30 | ld 7, st 5, st-arg 5, lea 1 | 5: 0x4A1D80 0x5D1F50 0x5DA620 |
-| 0x174 | 4 | int (address taken) |  | 0.70 | ld 6, st 6, st-arg 5, alu 3, lea 1 | 5: 0x4A1D80 0x5D1F50 0x5DA620 |
-| 0x178 | 4 | polymorphic* -> {+0x38 float, +0x3C float} |  | 0.81 | ld 7, deref 7, st0 3, st 1, ecx 1, vcall 1 | 4: 0x5D1F50 0x5DF7F0 0x5DFF50 |
-| 0x17C | 4 | u32? (address taken) |  | 0.27 | lea 4, st0 2 | 4: 0x5D1F50 0x5DF7F0 0x5DFF50 |
-| 0x180 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x5D1F50 0x5DF7F0 |
-| 0x184 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x5D1F50 0x5DF7F0 |
-| 0x188 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x5D1F50 0x5DF7F0 |
-| 0x18C | 4 | C_cluster_522CD0* -> {+0x3C void*, +0x40 void*, +0x44 void*, +0x48 void*, +0x4C void*} |  | 0.90 | ld 4, ecx 3, st 1, st0 1 | 5: 0x5D1F50 0x5D2230 0x5D3B30 |
-| 0x190 | 4 | C_cluster_522CD0* -> {+0x3C void*, +0x40 void*, +0x44 void*, +0x48 void*, +0x4C void*} |  | 0.90 | ld 4, ecx 3, st 1, st0 1 | 5: 0x5D1F50 0x5D2230 0x5D3B30 |
-| 0x194 | 4 | C_cluster_522CD0* -> {+0x3C void*, +0x40 void*, +0x44 void*, +0x48 void*, +0x4C void*} |  | 0.90 | ld 3, ecx 3, st 1, st0 1 | 4: 0x5D1F50 0x5D2230 0x5D3B30 |
-| 0x198 | 4 | void* -> {+0x0 int} |  | 0.81 | ld 8, deref 3, st0 1, st 1 | 4: 0x5D1F50 0x5D2230 0x5D25C0 |
-| 0x19C | 4 | u32? -> {+0x0 char} |  | 0.27 | ld 5, st0 1, st 1 | 3: 0x5D1F50 0x5D2230 0x5D25C0 |
-| 0x1B4 | 4 | int (indexed x1; address taken) |  | 0.44 | ld 3, st 2, lea 1, other 1, alu 1 | 2: 0x5D25C0 0x5D9680 |
-
-(98 more fields in data/types/inferred.json)
-
 ### C_vt6256F8
 
-- WIP functions: 1; members analysed: 180
+- WIP functions: 1; members analysed: 181
 - vtable 0x6256F8
 - sizeof 0x1C24 (0x1C24 x2)
 - bases C_vt6258F8 <- C_vt622F54 <- C_vt622060 <- C_vt621F6C
@@ -3035,7 +3035,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |
@@ -3160,7 +3160,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 ### C_vt6251E4
 
-- WIP functions: 0; members analysed: 178
+- WIP functions: 0; members analysed: 179
 - vtable 0x6251E4
 - sizeof 0xD2C (0xD2C x10)
 - bases C_vt622F54 <- C_vt622060 <- C_vt621F6C
@@ -3168,7 +3168,7 @@ Top 15 classes by WIP functions, then top 15 by member functions. Untyped fields
 
 | off | size | type | name | conf | evidence | funcs |
 |---|---|---|---|---|---|---|
-| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st-arg 1, st0 1, st 1 | 434: 0x443970 0x443A70 0x444370 |
+| 0x0 | 4 | vptr (indexed x4; address taken) |  | 0.95 | ld 569, vtcall 566, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 434: 0x443970 0x443A70 0x444370 |
 | 0x4 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0x8 | 4 | u32? |  | 0.27 | st0 2 | 2: 0x4A00E0 0x4A0270 |
 | 0xC | 4 | int |  | 0.70 | ld 155, alu 7, st 2, st0 2, st-arg 1 | 61: 0x444540 0x444690 0x4447D0 |

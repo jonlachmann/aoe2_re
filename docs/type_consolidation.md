@@ -1478,3 +1478,117 @@ slots -36, action list -75, Get_4A2060 move -29, literal arguments -13.
 - The draw-area classes (above), the panel-system global (`(C_cluster_49F630*)ADDR(0x66ea48)`, 74: natively a
   guest-image address, not the host g_66EA48), C_vt61DF78::drawSystem_68 (43: four draw-system clusters,
   C_cluster_45DF20 / 45EE50 / 45F5C0 / 45F8A0, one object).
+
+## Cleanup batch 11: structural unifications, slot disagreements from the binary, WIP-touched classes (2026-12-21, branch types-clean11)
+
+Twenty gated Source groups (`rename.py check` per group: full match.py [6728/6728], no WIP worse, check_calls 0
+MATCH mismatches, native compile of the changed TUs and includers, build_matched 389/389). Folds / uncasts / renames
+ran `--no-gate`, one gate per group; the symbol-counter pads were re-scanned where a group moved them
+(SymPad_501120 43 -> 48 -> 39, SymPad_556D50 9 -> 17, SymPad_51A2E0 17 -> 32). No WIP moved (base vs tip, all 315
+identical); none got worse.
+
+### 1. One draw-area class, the screen rebases
+
+- **TDrawArea** (gfx/TDrawArea.hpp) is the draw area: TField20Obj, ViewDrawArea, C_cluster_461130, C_cluster_460660,
+  DmArea, T503FE0Area, T460180Call, SGWin and the TU-local draw / effect views folded. From the callers: the colour
+  parameters of HLine / VLine / FillRect / FrameRect / SpanLine / Bevel* / SetPixel are `unsigned char` (the
+  callers push a byte without movzx; every body still matches), the Lock / Unlock / GetDC / ReleaseDC tag is
+  `const char* who` (a debug string) with `int` overloads for the callers that push its guest address; DC_38 /
+  Wnd_4 are `void*` (HDC / HWND). collect.py names the class C_cluster_461130 (class_map label), so `rename.py
+  fold` / `foldplan.py` take `--header FILE` for a canonical class whose header is named differently.
+- **C_view derives from the panel base C_vt621F6C**: vtable 0x62CC3C is 0x621F6C's 61 slots plus the view's own
+  from +0xF4 (declared in C_view now; ViewVt gone); its +0x0C..+0xF3 fields are the panel's. Panel slots
+  +0x28 / +0x2C are BeginDraw_28 / EndDraw_2C, +0x24 is RedrawOverlaps_24(item, skip, arg) (0x4A0920), +0x10 takes
+  `unsigned char` (base body 0x4A0780 stores it to +0xF3), +0x3C curr_child_3c is `C_vt621F6C*` (0x4A1DD0).
+- **C_TribePopUpHelp : C_vt621F6C** (split-base + fold; its slot 61 SetStyle_F4 its own), **C_scr_game :
+  C_vt622060** (vtable 0x624914, 87 slots; the base-part fields renamed to panel_ez's, the harvested +0x154 /
+  +0x390 pointers were other objects', +0x470 modal flag declared in C_vt622060). The rebase made C_scr_game's
+  own `M_4A0CD0` an override; the original calls 0x4A0CD0 directly, so the calls are written
+  `C_vt621F6C::M_4A0CD0(...)`. FindPanel_49F630 returns `C_vt621F6C*`.
+- Not done: C_vt62D080 / C_vt62C7CC / C_diam_map onto C_view. Their +0x108 / +0x10C / +0x110 are the world /
+  player / map (C_vt62D238 / C_vt622368 / C_vt6213C0), C_view's are the views ViewObjTable / ViewWorld / ViewMap
+  (127 uses, method signature disagreements). Fold those three views first.
+- C_tpnl_btn (decision 2 of batch 10): kept as is. Its pointer fields are TPNL_BTN_PTR (guest 32-bit natively),
+  C_pnl_btn / C_vt621F6C use host pointers; rebasing it onto C_pnl_btn changes the native layout, so the SGPnl
+  casts in C_scr_game (99) stay.
+
+### 2. One draw-system class
+
+C_vt61DF78::drawSystem_68 is `C_cluster_45DF20*`; the palette bodies 0x45F5C0 / 0x45F6F0 are its methods (its
++0x24 palette, +0x3C mode, +0xB8 entries); C_cluster_45F5C0, C_cluster_45EE50, C_cluster_45F8A0, Cfg524F30,
+Cfg52C240, T5E5CF0Cfg, S45DDB0 folded. Records unified on the way: **gfx/PaletteEntry.hpp** (PALETTEENTRY;
+was T45DFPalEntry; 7 views) and **gfx/TRect.hpp** (RECT layout; 23 rect views: ViewRect, TPanelRect,
+TMousePtrRect, T45DFRect, TObRect, V5D_Rect, ...). Left: TDrawArea::DrawSystem_0 is still the TU-local DDObj (the
+draw_area.cpp COM calls go through DDObj's vtable names); S45EA60 / T420F20Dev / T45EF10Call / T41D7F0Draw pass
+`int*` rects to Present_45EF10(TRect*). Retyping TDrawArea's rect parameters and the panel's clip_rect_24 to
+TRect was tried and reverted (78 call sites pass int[4] / int* rects or take the slot's `int*`): a decision.
+
+### 3. Unit / action slot disagreements (unit 23 -> 19, action list 4 -> 0)
+
+Decided from the binary:
+- +0x200 PathDist_48E710 takes a `Vector3` by value (the body passed `*(Vector3*)&x` on); +0xC0 SetAngle_48D470
+  a float (stored to the float +0xB8); +0x118 views return float (no codegen change); +0x88 views' second
+  parameter float (Set_52B330 stores it to the float +0x44; the views pass a literal 0).
+- +0x1C0 / +0x1CC take a by-value **Point3i** {int x, y, z} (app/C_vt61CE24.hpp; the callers push a 12-byte struct;
+  8 int-triple views folded); +0x1C4's range is float (0x48D8D0 pushes it unconverted into the finder's float);
+  +0x1BC's last parameter is `char` (forwarded to the pathfinder 0x4A7900's char); +0x16C is a cdecl
+  `Log_16C(char*)` (the shared empty `ret`); +0x184 returns int (0x407C00 `xor eax,eax; ret 8`).
+- With those, the unit AI's unit C_vt61D890::unit_04 is `C_vt61CE24*`: S413Obj / S413Player / S413World / S62AUnit
+  / S62APlayer / S62AObj folded (0x415ED0 / the +0x1AC view take float x / y; the zone getters are compared as
+  unsigned char in that TU, where the original movzx's them; the canonical getters stay `char`: unsigned breaks
+  MATCH 0x5671F0 / 0x5815E0 / 0x581F10).
+- 13 float-triple views folded into Vector3 (fold now skips the views' implicit copy assignment); the views with
+  constructors (S41A0D0Triple, V4400F0, TPt12, ...) stay: Vector3 with constructors stops a `goto` over its
+  initialisation in C_vt620A64.cpp.
+- The action base (vtable 0x61D2C0): +0x00 scalar deleting dtor (int flags), +0x18 returns the short type
+  (0x409A00), +0x20 char, +0x2C int (0x409A10); the action list's forwarders take (C_vt627094*, float x, y, z) and
+  the 0x409BD0 owner / task pointers, call the base slots, T4061C0 gone, the node's obj_0 is `C_vt61D2C0*`.
+- The unit's +0x44 attribute amount and +0x1A8 regeneration carry are plain floats (the int aliases only stored 0).
+- 18 more unit views folded (the net <= 1 set whose MATCH bodies keep matching).
+- Left (the remaining 19): +0x23C views returning other structs (S417A40Pt-style signatures that belong to other
+  slots), +0xD8 int views, Damage_78 / OrderTask_A0 / MoveTo_A8 pointer-vs-int parameters, Log_168 vs `void*`.
+
+### 4. WIP-touched classes
+
+- 28 fields the binary uses filled into 12 headers (`gen_headers.py --min-conf 0.6`), the 0x51F8B0 cluster typed as
+  the shape class T51E7F0Entry (3 pointer fields), 77 TU-local views in WIP TUs folded (a foldplan of every
+  mapped view defined in a TU with a WIP_FUNC, net <= 0 per class: VisGrid, the C_vt62C1E0 app views, T59C600Tech,
+  ...; the folds that moved MATCH 0x409A80 / 0x4802A0 / 0x52DA70 / 0x5CA230, WIP 0x580290 or the native build
+  left out).
+- Typed coverage of the top-30 WIP-touched classes (measure.py): 12004 / 13637 -> 12503 / 13637 bytes (C_scr_game
+  804 -> 1110, C_view 539 -> 690 from the rebases).
+
+### 5. Scripted passes
+
+uncast --all --remap and bofix after every group; autoretype rounds: C_vt61E328::master_08 T435AD0Type* (36),
+TDrawArea::RowPtrs_BC, XaPriv::cb_4e9c, XaOut14::f4 (not kept: XaMemIn::p_c moves WIP 0x5F6DB0,
+C_vt6222D4::field_0c MATCH 0x4A9680).
+
+### Numbers (before = main 78e74eb5, same scripts)
+
+| | before | after |
+|---|---|---|
+| views / unmapped | 4932 / 2437 | 4751 / 2344 |
+| byte-offset casts (collect.py) | 1105 | 1098 |
+| pointer casts (token scan) | 13287 | 12930 (-357) |
+| `*(int*)&` | 141 | 143 |
+| `(Class*)this` casts | 918 | 889 |
+| unit / player / action-list slot disagreements | 23 / 1 / 4 | 19 / 1 / 0 |
+| header disagreements high / medium / low | 6 / 157 / 656 | 0 / 157 / 617 |
+| unit views left | 144 | 137 |
+| typed coverage, top-30 WIP classes | 88.0% | 91.7% |
+
+### Tooling
+
+`rename.py fold --header FILE` / `foldplan.py --header FILE` (canonical class not named in layouts.json); fold skips
+the folded views' implicit special members (copy assignment); `--no-gate` is a global option (before the op).
+
+### Left, and what needs a decision
+
+- The three world / player / map views of C_view (then C_vt62D080 / C_vt62C7CC / C_diam_map onto C_view).
+- TRect for TDrawArea's rect parameters and the panel clip rect (a 78-site cascade through the panel slots'
+  `int*` rect parameters).
+- The cast owners left are downcasts or unfolded views: actor_08 (345: U403FC0 / CC40Obj fold net +59),
+  master_08 (246: Master627428 is the building master past the 7 RGE master vtables; which TRIBE vtable is it),
+  target_10 (166), world_41C (91), obj_6c (90: S4CGetBulk is mis-mapped to the hotkey table C_global_6645C4),
+  sim_68 (88), the panel-system global `(C_cluster_49F630*)ADDR(0x66ea48)` (76, native guest address).

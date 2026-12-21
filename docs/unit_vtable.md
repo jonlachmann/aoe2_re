@@ -17,7 +17,7 @@ Hierarchy (binary vtable, slot count, role; the source folds 0x61DA40 and 0x621A
 | C_vt6205D0 | 190 | doppelganger (25) | - |
 | C_vt621518 | 214 | missile (60) | - |
 
-226 slots; canonical name from: base implementation 78, no descriptive name 55, override (C_vt621A28) 53, override (C_vt627844) 15, override (C_vt61CE24) 14, override (C_vt61E328) 6, override (C_vt627428) 4, header name 1. Header status: declared 118, rename 108. 131 views with a vftable are mapped to the hierarchy.
+226 slots; canonical name from: base implementation 78, no descriptive name 54, override (C_vt621A28) 53, override (C_vt627844) 15, override (C_vt61CE24) 14, override (C_vt61E328) 6, override (C_vt627428) 4, header name 2. Header status: declared 119, rename 107. 119 views with a vftable are mapped to the hierarchy.
 
 Rule: the MATCH/WIP body name of the introducing class's implementation (unless it is a shared stub such as 0x407C00 `return 0` or generic like `M_`/`Get_`), else the shallowest override with a descriptive name, else the header's descriptive name, else `Slot_<OFF>`. Overrides keep their own `_ADDR` names. `declared` = the canonical header already declares the slot under that name; `rename` = it uses another name; `missing` = no source class declares the slot yet.
 
@@ -51,13 +51,13 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 25 | 0x064 | 627094 | SetState_52AC50 | base implementation | C_vt627094: SetState_52AC50 | 627094 52AC50 SetState_52AC50; 627844 533B00 SetState_533B00; 627428 52DD40 SetState_52DD40; 627D4C 53CC50 M_53CC50 | SetState_52AC50 (3), SetState_64 (2), z6b (1), s25_ (1), vpad019 (1) |
 | 26 | 0x068 | 627094 | NotifyVis_52AA10 | base implementation | C_vt627094: NotifyVis_68 | 627094 52AA10 NotifyVis_52AA10 | NotifyVis_68 (3), z6c (1), s26_ (1), vpad01a (1) |
 | 27 | 0x06C | 627094 | TrackVis_52AB60 | base implementation | C_vt627094: TrackVis_6C | 627094 52AB60 TrackVis_52AB60 | TrackVis_6C (3), z6d (1), s27_ (1), o06c (1), vpad01b (1) |
-| 28 | 0x070 | 627094 | Kill_52A990 | base implementation | C_vt627094: Kill_408030 | 627094 52A990 Kill_52A990; 61CE24 408030 Kill_408030; 627428 52DB60 M_52DB60 | z7a (1), s28_ (1), Remove_70 (1), Eject2_70 (1), Kill_408030 (1), vpad01c (1), Built_70 (1) |
-| 29 | 0x074 | 627094 | ZeroHp_52A9E0 | base implementation | C_vt627094: ZeroHp_74 | 627094 52A9E0 ZeroHp_52A9E0; 627844 537DB0 M_537DB0 | ZeroHp_74 (3), z7b (1), s29_ (1), Update_74 (1), vpad01d (1) |
+| 28 | 0x070 | 627094 | Kill_52A990 | base implementation | C_vt627094: Kill_408030 | 627094 52A990 Kill_52A990; 61CE24 408030 Kill_408030; 627428 52DB60 M_52DB60 | z7a (1), s28_ (1), Eject2_70 (1), Kill_408030 (1), vpad01c (1), Built_70 (1) |
+| 29 | 0x074 | 627094 | ZeroHp_52A9E0 | base implementation | C_vt627094: ZeroHp_74 | 627094 52A9E0 ZeroHp_52A9E0; 627844 537DB0 M_537DB0 | ZeroHp_74 (3), Stop_74 (1), z7b (1), s29_ (1), Update_74 (1), vpad01d (1) |
 | 30 | 0x078 | 627094 | Damage_52B220 | base implementation | C_vt627094: Damage_78 | 627094 52B220 Damage_52B220; 61E328 4355E0 Damage_4355E0; 627844 533FF0 Damage_533FF0; 627428 52F8A0 Damage_52F8A0 | Damage_78 (4), z7c (1), s30_ (1), vpad01e (1) |
 | 31 | 0x07C | 627094 | Sum_52B2C0 | base implementation | C_vt627094: Sum_7C | 627094 52B2C0 Sum_52B2C0; 61E328 4356F0 Armor_4356F0 | Sum_7C (3), z7d (1), s31_ (1), o07c (1), vpad01f (1) |
 | 32 | 0x080 | 627094 | Turn_52B300 | base implementation | C_vt627094: Turn_48E940 | 627094 52B300 Turn_52B300; 621A28 48E940 Turn_48E940; 627428 52F850 Turn_52F850 | Turn_48E940 (3), z8a (1), Turn_80 (1), s32_ (1), vpad020 (1) |
 | 33 | 0x084 | 627094 | Slot_084 | no descriptive name | C_vt627094: M_407B30 | 627094 407B30 M_407B30 (stub); 61E328 435810 M_435810 | z8b (1), s33_ (1), vpad021 (1) |
-| 34 | 0x088 | 627094 | Slot_088 | no descriptive name | C_vt627094: Set_52B330 | 627094 52B330 Set_52B330 | SetId_88 (1), z8c (1), s34_ (1), Res_88 (1), Drop_88 (1), SetTask_88 (1), vpad022 (1) |
+| 34 | 0x088 | 627094 | Slot_088 | no descriptive name | C_vt627094: Set_52B330 | 627094 52B330 Set_52B330 | z8c (1), s34_ (1), Res_88 (1), Drop_88 (1), SetTask_88 (1), vpad022 (1) |
 | 35 | 0x08C | 627094 | SetAttr_52B350 | base implementation | C_vt627094: SetAttr_52B350 | 627094 52B350 SetAttr_52B350 | SetAttr_52B350 (3), z8d (1), SetAttr_8C (1), s35_ (1), Add_8C (1), Work_8C (1), o08c (1), AddAttr_8C (1), vpad023 (1) |
 | 36 | 0x090 | 627094 | Task_5357F0 | override (C_vt627844) | C_vt627094: Slot_090 | 627094 407C00 Nop_407C00 (stub); 627844 5357F0 Task_5357F0 | z9a (1), s36_ (1), vpad024 (1) |
 | 37 | 0x094 | 627094 | Heal_52B3A0 | base implementation | C_vt627094: Heal_94 | 627094 52B3A0 Heal_52B3A0; 627844 536B20 Repair_536B20; 627428 52DBA0 M_52DBA0 | Heal_94 (3), z9b (1), s37_ (1), Work_94 (1), vpad025 (1) |
@@ -71,13 +71,13 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 45 | 0x0B4 | 627094 | Slot_0B4 | no descriptive name | C_vt627094: M_408650 | 627094 407C50 M_407C50 (stub); 61CE24 408650 M_408650 | z11b (1), o0b4 (1), vpad02d (1) |
 | 46 | 0x0B8 | 627094 | Slot_0B8 | no descriptive name | C_vt627094: Wrap_408660 | 627094 4237A0 Nop_4237A0 (stub); 61CE24 408660 Wrap_408660 | z11c (1), o0b8 (1), vpad02e (1) |
 | 47 | 0x0BC | 627094 | Slot_0BC | no descriptive name | C_vt627094: Wrap_408670 | 627094 4237A0 Nop_4237A0 (stub); 61CE24 408670 Wrap_408670 | z11d (1), o0bc (1), vpad02f (1) |
-| 48 | 0x0C0 | 627094 | SetAngle_48D470 | override (C_vt621A28) | C_vt627094: SetAngle_48D470 | 627094 408650 M_408650; 621A28 48D470 SetAngle_48D470 | z12a (1), o0c0 (1), SetAngle_48D470 (1), vpad030 (1), SetHp_C0 (1) |
+| 48 | 0x0C0 | 627094 | SetAngle_48D470 | override (C_vt621A28) | C_vt627094: SetAngle_48D470 | 627094 408650 M_408650; 621A28 48D470 SetAngle_48D470 | Face_C0 (1), z12a (1), o0c0 (1), SetAngle_48D470 (1), vpad030 (1), SetHp_C0 (1) |
 | 49 | 0x0C4 | 627094 | Corpse_529AB0 | base implementation | C_vt627094: Corpse_529AB0 | 627094 529AB0 Corpse_529AB0; 621A28 48CB20 Corpse_48CB20; 627844 538140 sub_538140; 627428 530770 M_530770 | Corpse_529AB0 (3), z12b (1), Corpse_C4 (1), o0c4 (1), vpad031 (1) |
 | 50 | 0x0C8 | 627094 | TaskMaster_408680 | override (C_vt61CE24) | C_vt627094: TaskMaster_408680 | 627094 41A060 Get_41A060; 61CE24 408680 TaskMaster_408680 | z12c (1), o0c8 (1), TaskMaster_408680 (1), vpad032 (1), Find_C8 (1) |
 | 51 | 0x0CC | 627094 | AddWorker_52B400 | base implementation | C_vt627094: AddWorker_CC | 627094 52B400 AddWorker_52B400; 61DA40 41A3F0 M_41A3F0; 627428 531F30 M_531F30 | AddWorker_CC (3), z12d (1), o0cc (1), vpad033 (1) |
 | 52 | 0x0D0 | 627094 | Tick_52B420 | base implementation | C_vt627094: Dec_41A410 | 627094 52B420 Tick_52B420; 61DA40 41A410 Dec_41A410; 61E328 435A10 M_435A10 | Dec_41A410 (3), z13a (1), o0d0 (1), vpad034 (1) |
 | 53 | 0x0D4 | 627094 | Slot_0D4 | no descriptive name | C_vt627094: M_48CB90 | 627094 547EE0 M_547EE0; 621A28 48CB90 M_48CB90 | o0d4 (1), vpad035 (1) |
-| 54 | 0x0D8 | 627094 | ActionTarget_408A90 | override (C_vt61CE24) | C_vt627094: ActionTarget_408A90 | 627094 407B40 M_407B40 (stub); 61CE24 408A90 ActionTarget_408A90 | Busy_D8 (2), z13c (1), o0d8 (1), Target_D8 (1), Target_d8 (1), ActionTarget_408A90 (1) |
+| 54 | 0x0D8 | 627094 | ActionTarget_408A90 | override (C_vt61CE24) | C_vt627094: ActionTarget_408A90 | 627094 407B40 M_407B40 (stub); 61CE24 408A90 ActionTarget_408A90 | Busy_D8 (3), z13c (1), o0d8 (1), Target_D8 (1), Target_d8 (1), ActionTarget_408A90 (1) |
 | 55 | 0x0DC | 627094 | Less_52AE20 | base implementation | C_vt627094: CanAttach_DC | 627094 52AE20 Less_52AE20; 627844 5353E0 CanTakeMore_5353E0 | CanAttach_DC (4), z13d (1), o0dc (1), vpad037 (1) |
 | 56 | 0x0E0 | 627094 | Attach_52AE50 | base implementation | C_vt627094: Attach_E0 | 627094 52AE50 Attach_52AE50; 61E328 435A50 M_435A50; 627844 535440 Garrison_535440 | Attach_E0 (6), Target_e0 (1), z14a (1), vpad038 (1) |
 | 57 | 0x0E4 | 627094 | Ungarrison_535480 | override (C_vt627844) | C_vt627094: M_52AF30 | 627094 52AF30 M_52AF30; 627844 535480 Ungarrison_535480 | z14b (1), Eject_E4 (1), o0e4 (1), vpad039 (1) |
@@ -89,7 +89,7 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 63 | 0x0FC | 627094 | GetVisibility_436DD0 | override (C_vt61E328) | C_vt627094: M_407B50 | 627094 407B50 M_407B50; 61E328 436DD0 GetVisibility_436DD0 | Kind_fc (1), z15d (1), Seen_FC (1), Hostile_0FC (1), Sees_FC (1), o0fc (1), Stance_FC (1), vpad03f (1) |
 | 64 | 0x100 | 627094 | Slot_100 | no descriptive name | C_vt627094: M_407B80 | 627094 407B80 M_407B80 (stub) | z16a (1), vpad040 (1) |
 | 65 | 0x104 | 627094 | Slot_104 | no descriptive name | C_vt627094: Get_52BC80 | 627094 52BC80 Get_52BC80 | z16b (1), Selected_104 (1), Busy_104 (1), vpad041 (1) |
-| 66 | 0x108 | 627094 | SetByte_52BC90 | base implementation | C_vt627094: SetByte_52BC90 | 627094 52BC90 SetByte_52BC90 | SetByte_52BC90 (3), z16c (1), vpad042 (1), SetByte_108 (1) |
+| 66 | 0x108 | 627094 | SetByte_52BC90 | base implementation | C_vt627094: SetByte_52BC90 | 627094 52BC90 SetByte_52BC90 | SetByte_52BC90 (3), z16c (1), vpad042 (1) |
 | 67 | 0x10C | 627094 | TravelFactor_534700 | override (C_vt627844) | C_vt627094: Get_407B90 | 627094 407B90 Get_407B90; 61E328 434BE0 Get_434BE0; 627844 534700 TravelFactor_534700; 627428 531400 TravelFactor_531400 | z16d (1), o10c (1), vpad043 (1) |
 | 68 | 0x110 | 627094 | Slot_110 | no descriptive name | C_vt627094: Get_407C70 | 627094 474800 Get_474800 (stub); 61DA40 407C70 Get_407C70 | z17a (1), vpad044 (1) |
 | 69 | 0x114 | 627094 | Angle_407C80 | override (C_vt621A28) | C_vt627094: Angle_407C80 | 627094 474800 Get_474800 (stub); 621A28 407C80 Angle_407C80 | Angle_407C80 (3), z17b (1), vpad045 (1) |
@@ -97,9 +97,9 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 71 | 0x11C | 627094 | Slot_11C | no descriptive name | C_vt627094: Get_474800 | 627094 474800 Get_474800 (stub); 61E328 436B40 Get_436B40 | o11c (1), vpad047 (1) |
 | 72 | 0x120 | 627094 | Slot_120 | no descriptive name | C_vt627094: Get_4747F0 | 627094 4747F0 Get_4747F0 (stub); 61E328 436BA0 M_436BA0 | vpad048 (1) |
 | 73 | 0x124 | 627094 | Sum_436B50 | override (C_vt61E328) | C_vt627094: Sum_436B50 | 627094 474800 Get_474800 (stub); 61E328 436B50 Sum_436B50 | Sum_436B50 (1), vpad049 (1) |
-| 74 | 0x128 | 627094 | Slot_128 | no descriptive name | C_vt627094: F_474800 | 627094 474800 Get_474800 (stub); 61E328 436C50 Get_436C50 | Range_128 (7), GetF_128 (1), Radius_128 (1), Size_128 (1), Vol_128 (1), vpad04a (1) |
-| 75 | 0x12C | 627094 | Slot_12C | no descriptive name | C_vt627094: Slot_12C | 627094 474800 Get_474800 (stub); 61E328 436C60 Get_436C60 | Range_12C (2), o12c (1), vpad04b (1) |
-| 76 | 0x130 | 627094 | CanStand_48D680 | override (C_vt621A28) | C_vt627094: CanStand_48D680 | 627094 407C10 Nop_407C10 (stub); 621A28 48D680 CanStand_48D680 | CanStand_48D680 (3), CanStand_130 (1), Test_130 (1), vpad04c (1) |
+| 74 | 0x128 | 627094 | Slot_128 | no descriptive name | C_vt627094: F_474800 | 627094 474800 Get_474800 (stub); 61E328 436C50 Get_436C50 | Range_128 (6), GetF_128 (1), Radius_128 (1), Size_128 (1), Vol_128 (1), vpad04a (1) |
+| 75 | 0x12C | 627094 | Slot_12C | no descriptive name | C_vt627094: Slot_12C | 627094 474800 Get_474800 (stub); 61E328 436C60 Get_436C60 | o12c (1), Range_12C (1), vpad04b (1) |
+| 76 | 0x130 | 627094 | CanStand_48D680 | override (C_vt621A28) | C_vt627094: CanStand_48D680 | 627094 407C10 Nop_407C10 (stub); 621A28 48D680 CanStand_48D680 | CanStand_48D680 (3), CanStand_130 (1), vpad04c (1) |
 | 77 | 0x134 | 627094 | CanStand_48D580 | override (C_vt621A28) | C_vt627094: CanStand_48D580 | 627094 407C00 Nop_407C00 (stub); 621A28 48D580 CanStand_48D580 | CanStand_48D580 (3), CanStand_134 (2), vpad04d (1) |
 | 78 | 0x138 | 627094 | TargetId_436C70 | override (C_vt61E328) | C_vt627094: M_407BA0 | 627094 407BA0 M_407BA0 (stub); 61E328 436C70 TargetId_436C70 | vpad04e (1) |
 | 79 | 0x13C | 627094 | Slot_13C | no descriptive name | C_vt627094: Get_407BB0 | 627094 407BB0 Get_407BB0 (stub); 61E328 436CC0 Get_436CC0 | Value_13C (2), o13c (1), vpad04f (1) |
@@ -114,8 +114,8 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 88 | 0x160 | 627094 | Slot_160 | no descriptive name | C_vt627094: Get_408BC0 | 627094 52C610 Get_52C610; 61CE24 408BC0 Get_408BC0 | vpad058 (1) |
 | 89 | 0x164 | 627094 | IsIdle_408A00 | override (C_vt61CE24) | C_vt627094: IsIdle_408A00 | 627094 407B30 M_407B30 (stub); 61CE24 408A00 IsIdle_408A00 | IsIdle_408A00 (1), vpad059 (1) |
 | 90 | 0x168 | 627094 | Log_52BCA0 | base implementation | C_vt627094: Log_168 | 627094 52BCA0 Log_52BCA0 | Log_168 (3), vpad05a (1) |
-| 91 | 0x16C | 627094 | Slot_16C | no descriptive name | C_vt627094: slot_091 | 627094 4378C0 M_4378C0 | o16c (1), vpad05b (1) |
-| 92 | 0x170 | 627094 | Slot_170 | no descriptive name | C_vt627094: M_407BF0 | 627094 407BF0 M_407BF0; 61E328 435E30 M_435E30 | Notify_170 (7), Note_170 (2), Sound_170 (2), vpad05c (1) |
+| 91 | 0x16C | 627094 | Log_16C | header name | C_vt627094: Log_16C | 627094 4378C0 M_4378C0 | Log_16C (2), o16c (1), vpad05b (1) |
+| 92 | 0x170 | 627094 | Slot_170 | no descriptive name | C_vt627094: M_407BF0 | 627094 407BF0 M_407BF0; 61E328 435E30 M_435E30 | Notify_170 (6), Note_170 (2), Sound_170 (2), vpad05c (1) |
 | 93 | 0x174 | 627094 | MoveTo_4360A0 | override (C_vt61E328) | C_vt627094: MoveTo_4360A0 | 627094 407C10 Nop_407C10 (stub); 61E328 4360A0 MoveTo_4360A0 | MoveTo_4360A0 (1), vpad05d (1) |
 | 94 | 0x178 | 627094 | UseUnit_5382B0 | override (C_vt627844) | C_vt627094: Slot_178 | 627094 407C00 Nop_407C00 (stub); 61E328 435EB0 M_435EB0; 627844 5382B0 UseUnit_5382B0 | vpad05e (1) |
 | 95 | 0x17C | 627094 | AttackPoint_436370 | override (C_vt61E328) | C_vt627094: M_407C30 | 627094 407C30 M_407C30 (stub); 61E328 436370 AttackPoint_436370; 627844 538560 M_538560 | MoveTo_17C (1), o17c (1), SetGoal_17C (1), vpad05f (1) |
@@ -151,7 +151,7 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 125 | 0x1F4 | 627094 | ClearWaypoints_48E4C0 | override (C_vt621A28) | C_vt627094: ClearWaypoints_48E4C0 | 627094 4237A0 Nop_4237A0 (stub); 621A28 48E4C0 ClearWaypoints_48E4C0 | ClearWaypoints_48E4C0 (2), o1f4 (1), vpad07d (1) |
 | 126 | 0x1F8 | 627094 | WaypointCount_407CA0 | override (C_vt621A28) | C_vt627094: WaypointCount_407CA0 | 627094 407B40 M_407B40 (stub); 621A28 407CA0 WaypointCount_407CA0 | WaypointCount_407CA0 (2), o1f8 (1), vpad07e (1) |
 | 127 | 0x1FC | 627094 | CopyPath_48E5C0 | override (C_vt621A28) | C_vt627094: CopyPath_48E5C0 | 627094 407B80 M_407B80 (stub); 621A28 48E5C0 CopyPath_48E5C0 | CopyPath_48E5C0 (2), CopyPath_1FC (1), o1fc (1), vpad07f (1) |
-| 128 | 0x200 | 627094 | PathDist_48E710 | override (C_vt621A28) | C_vt627094: PathDist_48E710 | 627094 41A090 Get_41A090; 621A28 48E710 PathDist_48E710 | PathDist_48E710 (2), Dist_200 (2), PathDist_200 (1), vpad080 (1) |
+| 128 | 0x200 | 627094 | PathDist_48E710 | override (C_vt621A28) | C_vt627094: PathDist_48E710 | 627094 41A090 Get_41A090; 621A28 48E710 PathDist_48E710 | PathDist_48E710 (2), PathDist_200 (1), Dist_200 (1), vpad080 (1) |
 | 129 | 0x204 | 627094 | PathDist_48E6A0 | override (C_vt621A28) | C_vt627094: PathDist_48E6A0 | 627094 474810 Get_474810; 621A28 48E6A0 PathDist_48E6A0 | PathDist_48E6A0 (2), PathDist_204 (1), vpad081 (1) |
 | 130 | 0x208 | 627094 | PathTo_48E790 | override (C_vt621A28) | C_vt627094: PathTo_48E790 | 627094 407C20 Nop_407C20 (stub); 621A28 48E790 PathTo_48E790 | PathTo_48E790 (2), PathTo_208 (1), vpad082 (1) |
 | 131 | 0x20C | 627094 | ActionKey_408BD0 | override (C_vt61CE24) | C_vt627094: ActionKey_408BD0 | 627094 409A10 M_409A10 (stub); 61CE24 408BD0 ActionKey_408BD0 | o20c (1), ActionKey_408BD0 (1), vpad083 (1) |
@@ -164,9 +164,9 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 | 138 | 0x228 | 627094 | Cost_531F60 | override (C_vt627428) | C_vt627094: Get_41A0A0 | 627094 41A0A0 Get_41A0A0 (stub); 627428 531F60 Cost_531F60 | vpad08a (1) |
 | 139 | 0x22C | 627094 | Load_526FD0 | base implementation | C_vt627094: Load_407ED0 | 627094 526FD0 Load_526FD0; 61DA40 41A280 Load_41A280; 621A28 48C430 Load_48C430; 61CE24 407ED0 Load_407ED0; 61E328 4349F0 Load_4349F0; 627844 533170 Load_533170; 627428 52D630 Load_52D630; 6205D0 45D520 Load_45D520; 621518 487AA0 Load_487AA0 | Load_407ED0 (2), Load_22C (1), o22c (1), vpad08b (1) |
 | 140 | 0x230 | 627094 | Init_526E10 | base implementation | C_vt627094: Init_230 | 627094 526E10 Init_526E10 | Init_230 (2), vpad08c (1) |
-| 141 | 0x234 | 627094 | Make_5274A0 | base implementation | C_vt627094: Make_5274A0 | 627094 5274A0 Make_5274A0 | Make_5274A0 (2), Make_234 (1), vpad08d (1) |
+| 141 | 0x234 | 627094 | Make_5274A0 | base implementation | C_vt627094: Make_5274A0 | 627094 5274A0 Make_5274A0 | Make_5274A0 (2), vpad08d (1) |
 | 142 | 0x238 | 627094 | NewSprite_527500 | base implementation | C_vt627094: NewSprite_238 | 627094 527500 NewSprite_527500 | NewSprite_238 (3), vpad08e (1) |
-| 143 | 0x23C | 627094 | Copy_52C430 | base implementation | C_vt627094: Position_407CB0 | 627094 52C430 Copy_52C430; 621A28 407CB0 Position_407CB0 | Pos_23C (10), Position_407CB0 (2), o23c (1), vpad08f (1) |
+| 143 | 0x23C | 627094 | Copy_52C430 | base implementation | C_vt627094: Position_407CB0 | 627094 52C430 Copy_52C430; 621A28 407CB0 Position_407CB0 | Pos_23C (9), Position_407CB0 (2), o23c (1), vpad08f (1) |
 | 144 | 0x240 | 627094 | GetPath_407CE0 | override (C_vt621A28) | C_vt627094: GetPath_407CE0 | 627094 407B40 M_407B40 (stub); 621A28 407CE0 GetPath_407CE0 | GetPath_407CE0 (2), vpad090 (1) |
 | 145 | 0x244 | 627094 | CurActionType_408C00 | override (C_vt61CE24) | C_vt627094: CurActionType_408C00 | 627094 407BA0 M_407BA0 (stub); 61CE24 408C00 CurActionType_408C00 | CurActionType_408C00 (1), vpad091 (1) |
 | 146 | 0x248 | 627094 | HasActionType_408C20 | override (C_vt61CE24) | C_vt627094: HasActionType_408C20 | 627094 407B80 M_407B80 (stub); 61CE24 408C20 HasActionType_408C20 | HasActionType_408C20 (1), vpad092 (1) |
@@ -252,15 +252,13 @@ Rule: the MATCH/WIP body name of the introducing class's implementation (unless 
 
 ## Signature disagreements (views vs the canonical declaration)
 
-A view's slot can only be folded onto the canonical slot when the call sites push the same bytes: same arity, float vs int and int vs pointer must agree (integer widths may differ). These 22 slots need a decision from the binary (which side is right) before the views that use them fold; `rename.py fold` reports the same per view.
+A view's slot can only be folded onto the canonical slot when the call sites push the same bytes: same arity, float vs int and int vs pointer must agree (integer widths may differ). These 19 slots need a decision from the binary (which side is right) before the views that use them fold; `rename.py fold` reports the same per view.
 
 | slot | off | canonical declaration | view declarations that disagree (views) |
 |---|---|---|---|
-| 143 | 0x23C | `C_vt627094::Position_407CB0 Vector3 ()` | `S417A40Pt (float, int, int, int *, int, char, char)` (1); `S418930Pt ()` (1); `S418930Pt (float, int, int, int, int, char, char)` (1); `Vec568DA0 ()` (1) |
-| 112 | 0x1C0 | `C_vt627094::Path_48D790 int (int, int, int, float, int, int, int, int, int)` | `int (T57C830Pt, float, int, int, int, int, int)` (2); `int (Pos55E710, float, int, int *, int, int, int)` (1); `int (Pt565B80, float, int, int *, int, int, int)` (1) |
-| 54 | 0x0D8 | `C_vt627094::ActionTarget_408A90 C_vt627094 * ()` | `int ()` (2) |
-| 115 | 0x1CC | `C_vt627094::Path_48DC00 int (int, int, int, int, int, int, int, int, int, int, int, void *)` | `int (Int568DA0, float, int, int, int, int, int, int, int, TArrPath *)` (1); `int (T57C830Pt, int, int, int, int, int, int, int, int, T5782D0Pts *)` (1) |
-| 128 | 0x200 | `C_vt627094::PathDist_48E710 float (float, float, float)` | `float (Vector3)` (2) |
+| 143 | 0x23C | `C_vt627094::Position_407CB0 Vector3 ()` | `Point3i (float, int, int, int *, int, char, char)` (2); `Point3i ()` (1); `Point3i (float, int, int, int, int, char, char)` (1); `Vec568DA0 ()` (1) |
+| 54 | 0x0D8 | `C_vt627094::ActionTarget_408A90 C_vt627094 * ()` | `int ()` (3) |
+| 112 | 0x1C0 | `C_vt627094::Path_48D790 int (Point3i, float, int, int, int, int, int)` | `int (Point3i, float, int, int *, int, int, int)` (2) |
 | 6 | 0x018 | `C_vt627094::DrawPost_18 void (int, short, short)` | `unsigned char (int)` (1) |
 | 10 | 0x028 | `C_vt627094::UpdateDamage_28 void ()` | `unsigned char (int)` (1) |
 | 16 | 0x040 | `C_vt627094::SetGraphic_52A380 void (int)` | `void (void *)` (1) |
@@ -269,12 +267,11 @@ A view's slot can only be folded onto the canonical slot when the call sites pus
 | 40 | 0x0A0 | `C_vt627094::OrderTask_408060 void (void *, float, float, float)` | `void (int, float, float, float)` (1) |
 | 42 | 0x0A8 | `C_vt627094::MoveTo_408200 char (C_vt61CE24 *, float, float, float)` | `char (void *, float, float, int)` (1) |
 | 43 | 0x0AC | `C_vt627094::OrderTaskMode1_408330 void (void *, float, float, float)` | `void (void *, int, int, int)` (1) |
-| 48 | 0x0C0 | `C_vt627094::SetAngle_48D470 void (void *)` | `void (float)` (1) |
 | 50 | 0x0C8 | `C_vt627094::TaskMaster_408680 void * (void *, float, float, float)` | `void * (int, int, int, int)` (1) |
-| 76 | 0x130 | `C_vt627094::CanStand_48D680 int (float, float, int *, int)` | `int (float, float, int, int)` (1) |
 | 90 | 0x168 | `C_vt627094::Log_168 void (char *, ...)` | `void (void *)` (1) |
-| 111 | 0x1BC | `C_vt627094::Path_48D820 int (int, float, int, int, int, int)` | `int (int, int, int, int, int, int)` (1) |
+| 111 | 0x1BC | `C_vt627094::Path_48D820 int (int, float, int, int, int, char)` | `int (int, int, int, int, int, int)` (1) |
 | 114 | 0x1C8 | `C_vt627094::Path_48DA30 int (int, int, int, int, int, void *)` | `int (int, float, int, int, int, List55FA40 *)` (1) |
+| 115 | 0x1CC | `C_vt627094::Path_48DC00 int (Point3i, int, int, int, int, int, int, int, int, void *)` | `int (Point3i, float, int, int, int, int, int, int, int, TArrPath *)` (1) |
 | 149 | 0x254 | `C_vt627094::SetPending_48EFC0 int (void *, int, int, int)` | `int (TWorldPath *, int, float, int)` (1) |
-| 165 | 0x294 | `C_vt627094::Range_48F860 float (float, float, float, int)` | `float (float, float, float, const S4A68C0Vec &)` (1) |
+| 165 | 0x294 | `C_vt627094::Range_48F860 float (float, float, float, int)` | `float (float, float, float, const Vector3 &)` (1) |
 | 193 | 0x304 | `C_vt61CE24::SetPath_48EAE0 int (int, float, float, float, int, int, int, int)` | `int (int, float, float, float, float, int, int, int)` (1) |
