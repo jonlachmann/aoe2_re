@@ -3697,6 +3697,10 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // shape_1054 reads.
 // blk-near 2026-12-18 W13: guided swap slowFrame=0 before lagFrame=0 -> blk 22 -> 19 (19 -> 16 instr differ);
 // guided on 19 no gain. Tried k=1 comma init (22), k decl initializer (23), while form (19), k order (20/19), k=1 in body rejected.
+// wave 4 2026-12-21: the font pick is a call per arm (`push 8 / push 0xb`, cross-jumped): written as
+// `if (state == 2) goto big; if (Get9AA()) { if (st != 2 && st != 4) goto big; if (array_1095[..]) goto
+// big; } font = Font(0xb); goto fdone; big: font = Font(8); fdone:` the push layout is the original's,
+// but the sub_4D6FC0 args take one rr pick less and array_1095's SIB flips (23); plain if/else 29.
 WIP_FUNC(0x4E03B0)
 void C_scr_game::ShowScores_4E03B0()
 {

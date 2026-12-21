@@ -78,6 +78,8 @@ public:
 // wave 3 2026-12-21 (blk 36 -> 6): the three font values are named call results (`f0..f2`, all
 // three needed: one or two give 42/52). Left: the f1/f2 loads take eax (copy hint) where the original
 // makes rr picks (ecx, edx) and stores f1 before reloading g_6645c4.
+// wave 4 2026-12-21: each of f0..f2 as named int / direct store / `int* p` / inline `*(int*)Font()`
+// accessor (4^3 cross product): best 6, unchanged.
 WIP_FUNC(0x4EA260)
 C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
 {

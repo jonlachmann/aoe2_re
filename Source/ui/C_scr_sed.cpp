@@ -5646,6 +5646,10 @@ void C_scr_sed::Setup_50E2C0()
 // reorder them; `field_a38[i]/field_a54[i]` with a running i gets the roles
 // but adds the per-row base pointer.
 // blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 30 (baseline), no drop.
+// wave 4 2026-12-21 (blk 30): with `below = field_d54;` after the d54 call (the original's reload) the
+// regs swap because half (420) beats below (406); raforce below >= 421 gives 27, plus `_p$` <= 300 gives 13
+// (prioscan on that form: closer 13, pairs only). The p loop as `field_a38[k]/field_a54[k]` with a
+// running k gets x/y/ptr right (21) but adds the per-row base IV; p++ forms, `x = 200` before p: 30.
 // Tried scoped d54 local for below/call (30), move below assignment after field_d54 call (67),
 // swap half/below decl order (30), move below assignment before GetHeight computation (68); guided_search 30 -> 30.
 WIP_FUNC(0x511830)

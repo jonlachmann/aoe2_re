@@ -850,6 +850,9 @@ void C_vt6256F8::ResetFields_4F5AB0()
 static inline C_cluster_520CE0* Snd_4F6610() { return g_6645c4->soundManager_90; }
 // wave 3 2026-12-21 (blk 17 -> 7): the sound manager read through an inline accessor Snd_4F6610() at
 // all seven sites (single sites 11..27). Left: the -1/changed arm layout (nested goto 32, full arms 12).
+// wave 4 2026-12-21: the per-arm `snd = sm` form (the original loads the manager in the -1 and same-civ
+// arms before the shared LoadEx) with every 2^8 accessor/direct choice over its eight manager reads:
+// 22..32 (the two IsPlaying heads are no longer hoisted above the je).
 WIP_FUNC(0x4F6610)
 int C_vt6256F8::PlayCivMusic_4F6610()
 {
