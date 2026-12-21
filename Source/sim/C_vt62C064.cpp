@@ -1540,6 +1540,9 @@ float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
 // arguments as locals in left-to-right order) and the first Lerp's ra height as an `int ha` local
 // (declmove.py: each declaration moved through its block; argloc.py). Left: frame slot numbering of
 // p/k/hi and friends, the else arm's Lerp argument loads (ha/hb locals or plain chains: 39..49).
+// Then (30 -> 15) one function-scope `int hi` for the two arms' block-scoped `int hi` (scopehoist.py).
+// Left: the `y + hi` lea operand order (any `hi + y` site subset: 15), the else arm's Lerp argument
+// loads, its lim load order.
 static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
 static inline S5B08F0* Rec_5AFE40(S5B0910* r) { return r->rec_20; }
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
@@ -1547,6 +1550,7 @@ WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack
 void C_vt62C064::DrawTimeline_5AFE40()
 {
     C_vt621F6C* b = this;
+    int hi;
     if (!enabled_1c0)
         return;
     if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_timeline", 1))
@@ -1599,7 +1603,7 @@ void C_vt62C064::DrawTimeline_5AFE40()
                 } else if (mode_1c4 == 1) {
                     int ha = RecF8_5AFE40(ra);
                     float h = Lerp_5AFDB0(ha, RecF8_5AFE40(rb), w, k);
-                    int hi = (int)h;
+                    hi = (int)h;
                     acc += h - hi;
                     if (acc >= 1.0) {
                         acc -= 1.0f;
@@ -1621,7 +1625,7 @@ void C_vt62C064::DrawTimeline_5AFE40()
                     y += hi;
                 } else {
                     float h = Lerp_5AFDB0(ra->rec_20->field_8, RecF8_5AFE40(rb), w, k);
-                    int hi = (int)h;
+                    hi = (int)h;
                     acc += h - hi;
                     if (acc >= 1.0) {
                         acc -= 1.0f;
