@@ -1772,6 +1772,7 @@ class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
 // the break + i < cnt test the 0xA48A/0xA489 block order.
 // WIP: blk 74 -> 73 via reversing the str condition to i >= cnt first (69 instr differ, was 71); guided on 73 no gain.
 // W13: shape before x (109), hoisting decls (73/109), removing t alias (122), post-call master direct/local (122), single post-call use (73). Left: original keeps o in ebp, t in ebx, y/row shared slot, shape spilled; ours o ebx, t ebp, shape in register, per/k/row slots shifted.
+// 2026-12-21 (wave 6, 73 -> 70): `int k = 0` before `int y = row * 42 + 4` (declmove.py).
 WIP_FUNC(0x5AA4C0)
 void C_tpnl_obj::DrawGroup_5AA4C0()
 {
@@ -1836,8 +1837,8 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
         else
             str = 0xa48a;
     }
-    int y = row * 42 + 4;
     int k = 0;
+    int y = row * 42 + 4;
     for (int j = 0x27; j >= 0; j--) {
         if (k >= player_850->f24c)
             break;
@@ -1911,6 +1912,9 @@ public:
 // y, `row` + strength-reduced row*42+4, permute.py (decl order only).
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 56);
 // hoisted y decl (56), moved y assignment outside if (64), hoisted t to function scope (56).
+// 2026-12-21 (wave 6, 56 -> 50): `t = o->master_08` read before the owner test (a pure load moved up
+// a test, declmove.py; the binary's order there is unchanged) and `step` declared before cols. Left:
+// step and the int at [esp+0x28] swap frame slots, the y/t register story above.
 WIP_FUNC(0x5AA870)
 int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 {
@@ -1918,9 +1922,9 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
     return 0;
 #else
     int n = obj_854->Get_52C6A0();
+    float step = 41.0f;
     int cols = width_14 < 0x136 ? 4 : 6;
     int cell = 0x28;
-    float step = 41.0f;
     int skip = 0;
     int rows = 3;
     if (obj_854->owner_0c != player_850) {
@@ -2016,9 +2020,9 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
         O5AADObj* o = ((T5AA870Obj*)obj_854)->f24->items[i];
         if (!o)
             continue;
+        C_vt62B0A8* t = o->master_08;
         if (obj_854->owner_0c != player_850 && o->owner_0c != player_850)
             continue;
-        C_vt62B0A8* t = o->master_08;
         if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
             continue;
         int x = (int)(col * step + 122.0f);
