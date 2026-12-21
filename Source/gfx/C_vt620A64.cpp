@@ -3785,52 +3785,67 @@ int C_vt620A64::Index_472440(int id)
 // layout: all worse. W9: explicit else arms (vals-fail / success, recs / free(ids)):
 // no change. Note the -1/base diffs are only in the two Reset loops; the new[]
 // ctor loop (TUGVec ctors + Reset) already gets base +0x14 and `or edx,-1`.
-WIP_FUNC(0x472470)
+// 2026-12-21 (parked 21 -> MATCH): early-return failure checks (the original's fail blocks
+// sit before the success path), the two Reset loops spelled with TUGVec::Zero() for the
+// two TUGVec members (base +0x14, -1 in edx like the ctor loop), and the record copy read
+// through `TUGRec** pr = &recs_DC` (SIB operand order of the copy source).
+MATCH_FUNC(0x472470)
 int C_vt620A64::Grow_472470(int n)
 {
-    if (n > 0 && cap_D4 < n) {
-        int* ids = (int*)sub_5F8F60(n * 4);
-        if (ids != 0) {
-            TUGRec* recs = new TUGRec[n];
-            if (recs != 0) {
-                float* vals = (float*)sub_5F8F60(n * 4);
-                if (vals == 0) {
-                    sub_5F90B0(ids);
-                    sub_5F90B0(recs);
-                    return 0;
-                }
-                int i;
-                if (ids_D8 != 0) {
-                    for (i = 0; i < count_D0; i++) {
-                        ids[i] = ids_D8[i];
-                        recs[i] = recs_DC[i];
-                        vals[i] = vals_3A0[i];
-                    }
-                    for (; i < n; i++) {
-                        ids[i] = -1;
-                        recs[i].Reset();
-                        vals[i] = 3.402823466e+38F;
-                    }
-                    sub_5F90B0(ids_D8);
-                    sub_5F90B0(recs_DC);
-                    sub_5F90B0(vals_3A0);
-                } else {
-                    for (i = 0; i < n; i++) {
-                        ids[i] = -1;
-                        recs[i].Reset();
-                        vals[i] = 3.402823466e+38F;
-                    }
-                }
-                vals_3A0 = vals;
-                cap_D4 = n;
-                ids_D8 = ids;
-                recs_DC = recs;
-                return 1;
-            }
-            sub_5F90B0(ids);
+    if (n <= 0 || cap_D4 >= n)
+        return 0;
+    int* ids = (int*)sub_5F8F60(n * 4);
+    if (ids == 0)
+        return 0;
+    TUGRec* recs = new TUGRec[n];
+    if (recs == 0) {
+        sub_5F90B0(ids);
+        return 0;
+    }
+    float* vals = (float*)sub_5F8F60(n * 4);
+    if (vals == 0) {
+        sub_5F90B0(ids);
+        sub_5F90B0(recs);
+        return 0;
+    }
+    int i;
+    if (ids_D8 != 0) {
+        TUGRec** pr = &recs_DC;
+        for (i = 0; i < count_D0; i++) {
+            ids[i] = ids_D8[i];
+            recs[i] = (*pr)[i];
+            vals[i] = vals_3A0[i];
+        }
+        for (; i < n; i++) {
+            ids[i] = -1;
+            recs[i].id_00 = 0;
+            recs[i].field_04 = -1;
+            recs[i].field_08 = -1;
+            recs[i].a_0c.Zero();
+            recs[i].b_18.x = 0.0f; recs[i].b_18.y = 0.0f; recs[i].b_18.z = 0.0f;
+            recs[i].c_24.Zero();
+            vals[i] = 3.402823466e+38F;
+        }
+        sub_5F90B0(ids_D8);
+        sub_5F90B0(recs_DC);
+        sub_5F90B0(vals_3A0);
+    } else {
+        for (i = 0; i < n; i++) {
+            ids[i] = -1;
+            recs[i].id_00 = 0;
+            recs[i].field_04 = -1;
+            recs[i].field_08 = -1;
+            recs[i].a_0c.Zero();
+            recs[i].b_18.x = 0.0f; recs[i].b_18.y = 0.0f; recs[i].b_18.z = 0.0f;
+            recs[i].c_24.Zero();
+            vals[i] = 3.402823466e+38F;
         }
     }
-    return 0;
+    vals_3A0 = vals;
+    cap_D4 = n;
+    ids_D8 = ids;
+    recs_DC = recs;
+    return 1;
 }
 
 // 0x472700 — grow the +0x330 12-byte array to n entries (zeroed).
@@ -4154,6 +4169,9 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // h after the Turn call's `push 1` (an inline `Vector3* Flat(Vector3& h, const Vector3& d)` argument
 // reproduces that, 333 -> 340); `float zz = d2.z;` (orig copies d2.z with mov into its own slot) makes VC6
 // CSE the whole sqrt with dist2; dist via a by-value MagV(POS - At()) inline gives the same frame ($T joins h).
+// 2026-12-21 (333 -> 295): the nearest member's group id read through an inline accessor
+// at all three FindEffect sites (scripted accessor sweep; single sites 301..331).
+static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_id_78; }
 WIP_FUNC(0x488930)
 int C_vt620A64::M_488930(int a, int b)
 {
@@ -4332,7 +4350,7 @@ int C_vt620A64::M_488930(int a, int b)
                 quad = 0;
                 np->count_0c = 0;
                 int self = nearest_B8->id_04;
-                TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+                TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                 int res;
                 C_vt62D238* w = World();
                 if (grp) {
@@ -4359,7 +4377,7 @@ int C_vt620A64::M_488930(int a, int b)
         have:
             if (!ok) {
                 if (dist2 < 1.0f || tdist < 1.0f) {
-                    TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+                    TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                     int self2 = nearest_B8->id_04;
                     if (grp) {
                         int n = grp->count_d0;
@@ -4482,7 +4500,7 @@ int C_vt620A64::M_488930(int a, int b)
         }
         Clear_48BD10();
         AddExclude_48BD20(nearest_B8);
-        TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(nearest_B8->group_id_78);
+        TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
         if (grp) {
             int* ids = grp->ids_d8;
             for (int i = 0; i < grp->count_d0; i++)
