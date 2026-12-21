@@ -1741,6 +1741,7 @@ struct Obj55EB60 {
 // logic-check 2026-12-16: imms 1/1 = codegen: frame size (0x24 vs ours 0x20)
 // WIP: 195 instructions differ (was 222; permute: parens around t->y_3c kept for gain). Left: register/scheduling differences.
 // guided search 2026-12-17: blk 190 -> 176 via L1718 goto fail -> `return -1;`
+// 2026-12-21 wave 3 (176 -> 175): permuter parens around t->y_3c removed.
 WIP_FUNC(0x55EB60)
 int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* p3, int* skip,
                                   int nskip)
@@ -1888,7 +1889,7 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
         }
         bestScore = score;
         *x = t->x_38;
-        *y = (t->y_3c);
+        *y = t->y_3c;
         best = &recs_114c[k][i];
         }
 next:;
