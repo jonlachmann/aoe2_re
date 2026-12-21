@@ -58,91 +58,63 @@ extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 class R43E7F0 { public: float m[12]; int Reset_487580(); void Rotation_4875B0(float angle, Vector3* axis); Vector3 Mul_487670(const Vector3& v) const; };
 extern Vector3 g_667958_43E7F0[0x200];
-// WIP (81 diff lines, ours 672 vs 659 B): calls/loops/stores decode. Open:
-// (1) VC6 threads each edge loop's i>=0x200 exit straight to the end, the
-// original falls through every later `cmp i,0x200` guard (tried do/while,
-// while, for with i++ in the body/header); (2) register roles in the
-// prologue (orig lo=ebp, hi=esi); (3) the remove loop anchors on &pts[0].x,
-// the original on &pts[0].z, and duplicates the g_667150 reload into both
-// arms where the original reloads once at the join (`dec [g_667150]`).
-// W9-5 (156 -> 65): own counters for edges 3/4 (`int j = i;`, `int k = j;`: the
-// copies stop VC6 threading the i>=0x200 exits past later guards; one for edge 2
-// too re-coalesces everything, 94), `i <= 0x1ff` in edge 1 (else threaded; gives
-// jle for the original's jl), shift loop on g_667958_43E7F0 directly with the
-// global bound (fixes count-down loop + `dec [g_667150]`). Left: hi = edi / &pts[i]
-// = esi swapped (ralog: hi prio 74 < pointer temp 91), edge 1 jle, remove loop
-// anchored on .x (original .z: [esi], [esi-8]), k++/esi+=0xc order.
-// W11 (65 -> 52): a `float* pz = &pts[k - 1].z` read (x as pz[-2]) anchors the remove
-// loop on .z like the original.
-// W12 (76 -> 36): edge 1 bound `i < 0x200` (original's jl); guided on 36 no gain. Left:
-// hi/&pts[i] esi/edi swap from the prologue on, `mov edi,1` hoisted above the remove
-// loop's guard, inc edi/add esi order.
-// 2026-12-20 (36 -> 35): logic fix, the left edge stops on `pts[k-1].z - half - step < lo->z -
-// margin` (the original subtracts step, [esp+0x2c], not margin). ralog: the loop-1 &pts[i] temp
-// (prio 115) is coloured before hi (84) and takes esi; the original gives hi esi.
-// Then 35 -> 26: C2 strength-reduces pts[i] and pts[i - 1] (after the i++) into two pointer
-// temps, and the original stores each edge's two fields through different ones: edge 1 and 3
-// store .x before the increment and .z as pts[i - 1].z after it, edge 2 stores .z first and .x
-// after (that also gives hi esi); the remove loop is 0-based (`k < count`, m = k + 1; VC6
-// strength-reduces it to the original's k - 1 < count). Then 26 -> 12: edge 2 on its own
-// counter `n` (stops the edge-1 i>=0x200 exit being threaded past edge 2's guard, with edge 1
-// back on `i < 0x200` = the original's jl), .x/.z stored before n++. Left (12): edge 2 stores
-// .x through the post-increment temp ([ecx-8]) and .z through a pre-increment temp anchored on
-// .z (edi = &pts[i].z), and keeps its counter in edx (j copies it to edi); ours keeps one temp
-// for both and n in edi. Tried 18 orders of the two stores around n++ and pointer forms.
-WIP_FUNC(0x43E7F0)
+// 2026-12-21 MATCH: every loop indexes g_667958_43E7F0 directly. The old `Vector3* pts =
+// g_667958_43E7F0;` alias (constant-propagated, but its +8 field offset stays out of the induction
+// pointer) anchored edge 2's pointer temps on .x and the remove loop on .x+4; with the global the
+// .z offset folds into the symbol like the original (blk 12 -> 0; the `float* pz` stand-in for the
+// remove loop went with it). The own counters n/j/k and the `i++` between the two stores of each
+// edge are still needed (the earlier wave notes are in git history).
+MATCH_FUNC(0x43E7F0)
 void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, C_vt61CE24* obj,
                         int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
 {
-    Vector3* pts = g_667958_43E7F0;
     float half = step * 0.5f;
     g_667150 = 0;
     if (margin < 0.0f)
         margin = 0;
-    pts[0].x = lo->x - half - margin;
-    pts[0].z = lo->z - half - margin;
+    g_667958_43E7F0[0].x = lo->x - half - margin;
+    g_667958_43E7F0[0].z = lo->z - half - margin;
     int i = 1;
     do {
-        pts[i].x = step + pts[i - 1].x;
+        g_667958_43E7F0[i].x = step + g_667958_43E7F0[i - 1].x;
         i++;
-        pts[i - 1].z = lo->z - half - margin;
-    } while (half + pts[i - 1].x <= margin + hi->x && i < 0x200);
+        g_667958_43E7F0[i - 1].z = lo->z - half - margin;
+    } while (half + g_667958_43E7F0[i - 1].x <= margin + hi->x && i < 0x200);
     int n = i;
     for (; n < 0x200; ) {
-        pts[n].x = half + hi->x + margin;
-        pts[n].z = step + pts[n - 1].z;
+        g_667958_43E7F0[n].x = half + hi->x + margin;
+        g_667958_43E7F0[n].z = step + g_667958_43E7F0[n - 1].z;
         n++;
-        if (half + pts[n - 1].z + margin > margin + hi->z)
+        if (half + g_667958_43E7F0[n - 1].z + margin > margin + hi->z)
             break;
     }
     int j = n;
     for (; j < 0x200; ) {
-        pts[j].x = pts[j - 1].x - step;
+        g_667958_43E7F0[j].x = g_667958_43E7F0[j - 1].x - step;
         j++;
-        pts[j - 1].z = half + hi->z + margin;
-        if (pts[j - 1].x - half < lo->x - margin)
+        g_667958_43E7F0[j - 1].z = half + hi->z + margin;
+        if (g_667958_43E7F0[j - 1].x - half < lo->x - margin)
             break;
     }
     int k = j;
     for (; k < 0x200; k++) {
-        if (pts[k - 1].z - half - step < lo->z - margin)
+        if (g_667958_43E7F0[k - 1].z - half - step < lo->z - margin)
             break;
-        pts[k].x = lo->x - half - margin;
-        pts[k].z = pts[k - 1].z - step;
+        g_667958_43E7F0[k].x = lo->x - half - margin;
+        g_667958_43E7F0[k].z = g_667958_43E7F0[k - 1].z - step;
     }
     g_667150 = k;
     if (mode == 1) {
         for (int j = 0; j < g_667150; j++) {
-            pts[j] = rot->Mul_487670(pts[j]);
-            pts[j].x = d.x + pts[j].x;
-            pts[j].y = d.y + pts[j].y;
-            pts[j].z = d.z + pts[j].z;
+            g_667958_43E7F0[j] = rot->Mul_487670(g_667958_43E7F0[j]);
+            g_667958_43E7F0[j].x = d.x + g_667958_43E7F0[j].x;
+            g_667958_43E7F0[j].y = d.y + g_667958_43E7F0[j].y;
+            g_667958_43E7F0[j].z = d.z + g_667958_43E7F0[j].z;
         }
     }
     if (obj) {
         for (int k = 0; k < g_667150; ) {
-            float* pz = &pts[k].z;
-            if (!obj->CanStand_48D680(pz[-2], *pz, (int*)(a6), a7)) {
+            if (!obj->CanStand_48D680(g_667958_43E7F0[k].x, g_667958_43E7F0[k].z, (int*)a6, a7)) {
                 for (int m = k + 1; m < g_667150; m++)
                     g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
                 g_667150--;
