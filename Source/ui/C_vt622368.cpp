@@ -1753,6 +1753,9 @@ void C_vt622368::LoadState_4AB560(int stream)
 // copies, int* players, the found loop as for/break, score/final-call forms: no move.
 // 2026-12-21 wave 4: k-def spellings (comma test, `!flag`, k = flag, while forms), sibling 0x4AB2C0's
 // function-scope i/c and sc shape, id ternaries/defaults, accessors at every member/global site: 23 (k forms 3/12).
+// 2026-12-21 wave 5: took the `short k = 0;` before the stance test (23 -> 3; every register of the original).
+// Left: `xor eax,eax` (k = 0) is scheduled above `test ebx,ebx` and the n guard compares with bx; k = 0 inside
+// the if, k declared before the read, `!flag`, a do-while guard: 18..23.
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {
@@ -1837,8 +1840,9 @@ void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
     if (a3 >= g_6224b8) {
         int st[9];
         sub_4BE980(fd, st, 0x24);
+        short k = 0;
         if (flag == 0) {
-            for (short k = 0; k < n; k++) {
+            for (; k < n; k++) {
                 short id;
                 if (players != 0 && (short)((int*)players)[k] != -1)
                     id = (short)((int*)players)[k];
