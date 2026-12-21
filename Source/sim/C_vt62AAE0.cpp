@@ -446,13 +446,17 @@ public:
 // still live, store after the lea); ours loads b14 first. An inline
 // `Tag(b, c)` helper returning c->ids with the store inside, comma stores in
 // the count / id_4 / ids arguments, f/id locals: byte-identical (11).
-WIP_FUNC(0x58B050)
+// MATCH 2026-12-21 (wave 4, blk 11 -> 0): the sibling Do105_58B360's shape: an `int* ids = c->ids;`
+// local after count, used at every site (8; any site but the first two alone gives 8 too), and the last
+// loop's `Find_43A700(ids[k])` without the id local.
+MATCH_FUNC(0x58B050)
 void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
 {
 #ifndef MATCHED_NATIVE
     if (c->player > 0)
         ((T58B050Player*)world_4->players_4c[c->player])->SubCosts_5A3830(c->a4, 0);
     int count = c->count;
+    int* ids = c->ids;
     T58B050Player* p = (T58B050Player*)world_4->players_4c[c->player];
     if (!p)
         return;
@@ -461,11 +465,11 @@ void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
     T58B050Tech* t = p->techs_74[c->a4];
     if (!t)
         return;
-    if (p->M_48F970() && c->ids[0] == -1) {
+    if (p->M_48F970() && ids[0] == -1) {
         count = 0;
     } else if (count > 0) {
         for (int i = 0; i < count; i++) {
-            C_vt61CE24* o = Find_43A700(c->ids[i]);
+            C_vt61CE24* o = Find_43A700(ids[i]);
             if (o && !o->HasGroup_52C040())
                 goto found;
         }
@@ -480,7 +484,7 @@ found:
     if ((t->w10 == 0x26d || t->w10 == 0x6d) && !t->b5a && (p->w7aa > 0 || p->w3aa > 0)) {
         if (count <= 0)
             return;
-        C_vt61CE24* o = Find_43A700(c->ids[0]);
+        C_vt61CE24* o = Find_43A700(ids[0]);
         if (!o)
             return;
         p->Queue_160(-1, -1, c->a4, c->a5, c->a6, c->a7, o->id_04);
@@ -491,7 +495,7 @@ found:
     if (ok) {
         if (count <= 0)
             return;
-        C_vt61CE24* o = Find_43A700(c->ids[0]);
+        C_vt61CE24* o = Find_43A700(ids[0]);
         if (!o)
             return;
         p->Queue_160(ok, loc, c->a4, c->a5, c->a6, c->a7, o->id_04);
@@ -500,7 +504,7 @@ found:
     if (!p->M_59F980(t->w10, 1.0f, 0)) {
         if (count <= 0)
             return;
-        C_vt61CE24* o = Find_43A700(c->ids[0]);
+        C_vt61CE24* o = Find_43A700(ids[0]);
         if (!o)
             return;
         p->Queue_160(0, loc, c->a4, c->a5, c->a6, c->a7, o->id_04);
@@ -509,11 +513,10 @@ found:
     C_vt61CE24* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
     if (b) {
         ((C_vt627428*)b)->pad_21C = c->b14;
-        Target_43E710(c->ids, count, b->id_04, -1.0f, -1.0f);
+        Target_43E710(ids, count, b->id_04, -1.0f, -1.0f);
     }
     for (int k = 0; k < count; k++) {
-        int id = c->ids[k];
-        C_vt61CE24* o = Find_43A700(id);
+        C_vt61CE24* o = Find_43A700(ids[k]);
         if (o && !o->HasGroup_52C040()) {
             o->Set_52C120();
             o->OrderTask_408060(b, *(float*)&c->a5, *(float*)&c->a6, 0);
