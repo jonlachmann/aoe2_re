@@ -496,22 +496,32 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 // for the Save arg, FindValid push order, the duplicated epilogue.
 // W8-7: `goto fail`, a switch on the result, `if (r == 0) return r;` all fold
 // to neg/sbb (28-29).
+// 2026-12-21 (28 -> 12): the Save call and its return written in both arms (the original
+// cross-jumps the valid arm into the other's call after its own `lea ecx,path`), with
+// per-arm buffers, and the `valid_18 = 0` store written before the strcpy (VC6 then
+// schedules it after the copy, like the original). Left: the `!Save -> 0 / 1` return
+// still folds to neg/sbb/neg (orig: test/jne, two epilogues); == 0 / != 0 / int r /
+// r = 0 / goto-fail / mixed per-arm shapes: 12..26.
 WIP_FUNC(0x439BD0)
 int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
 {
-    char path[260];
     if (h->valid_18)
     {
+        char path[260];
         strcpy(path, h->name_1c);
+        if (!Save_439620(h, path))
+            return 0;
+        return 1;
     }
     else
     {
+        char path[260];
         if (!FindValid_439780(&h->guid_0, path))
             FreeSlot_439980(path);
-        strcpy(h->name_1c, path);
         h->valid_18 = 0;
+        strcpy(h->name_1c, path);
+        if (!Save_439620(h, path))
+            return 0;
+        return 1;
     }
-    if (!Save_439620(h, path))
-        return 0;
-    return 1;
 }
