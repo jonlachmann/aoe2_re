@@ -2074,13 +2074,17 @@ static inline int Targets_5774F0(T629C5CUnit* o, int id)
 // source and the +0x114 target apart, so all three loads come first (fld z,y,x then fstp) like the original.
 // Left: rr phase at the owner compare (pickdiff: the original one pick fewer between Find_57FDA0 and the
 // compare); without the (g->f104) parens the Order_57D850 push is mov/push like the original but 41.
-WIP_FUNC(0x5774F0)
+// 2026-12-21 wave 5 (26 -> MATCH): the Find_57FDA0 key as a local (`int key = g->f128;`, scripted
+// argument-local sweep: 19), the Order_57D850 f104 without parens (mov/push, 20), and the target id read
+// into `id` before the Get_410F20(id) call (the original loads it after the aboard store, into eax).
+MATCH_FUNC(0x5774F0)
 void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
 {
 #ifndef MATCHED_NATIVE
     if (!g || g->sub_f8 != 0xe)
         return;
-    T629C5CGroup* h = Find_57FDA0(g->f128, -1, -1, -1);
+    int key = g->f128;
+    T629C5CGroup* h = Find_57FDA0(key, -1, -1, -1);
     if (!h) {
         g->f_fc = -1;
         g->f100 = -1;
@@ -2104,12 +2108,13 @@ void C_vt629C5C::Task_5774F0(T629C5CGroup* g)
                 continue;
             }
             aboard = 0;
-            C_vt627094* tg = player_f4->Get_410F20(g->f_fc);
+            id = g->f_fc;
+            C_vt627094* tg = player_f4->Get_410F20(id);
             if (g->type_48 == 100 && tg) {
                 if (o->Get_52BDA0() && !Targets_5774F0(o, g->f_fc)) {
                     id = g->f_fc;
                     if (((T57C830Path*)o)->Path_1BC(id, o->F_474800(), 0, -1, -1, 0) == 1)
-                        Order_57D850(o->id_04, (g->f104), g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
+                        Order_57D850(o->id_04, g->f104, g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
                 }
             } else if (o->Get_52BDA0()->Id_412BD0() != 0x2c6)
                 Order_57BE80(o->id_04, 100);
