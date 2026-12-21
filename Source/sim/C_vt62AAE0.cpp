@@ -1255,6 +1255,10 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // `push esi / push 0` and `push 5 / push 0x6e` branch arms (that tail now
 // matches). Left: the register story at the top (note above).
 // W13: separate target decl/assign (71); guided baseline no gain.
+// 2026-12-21 (wave 3): case 6 compares the type-0x15 values against an int copy of w
+// (`int iw = w`: the original's `movsx eax,ax` before the class test, then `cmp eax,9` /
+// `cmp eax,0x11`; ours compared the short, `cmp ax,9`), 71 -> 67. Left: ours registers #0
+// in ebx at the top (`xor ebx,ebx`, `cmp eax,ebx`, `push ebx`), the original uses immediates.
 WIP_FUNC(0x58C420)
 void C_vt62AAE0::Do117_58C420(unsigned char* c)
 {
@@ -1395,10 +1399,11 @@ go:
             short w = o->w4c;
             if (w != 0 && w != 1 && w != 2 && w != 3 && w != 0x10 && w != 0xf && w != 0x11)
                 break;
+            int iw = w;
             int a = -1;
             int b = -1;
             if (o->type_8->w16 == 0x15) {
-                if (w == 9 || w == 0x11)
+                if (iw == 9 || iw == 0x11)
                     a = 0x2d;
             } else {
                 switch (w) {
