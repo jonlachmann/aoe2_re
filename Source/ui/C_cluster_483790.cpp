@@ -714,6 +714,8 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 34 (baseline), no drop.
 // Tried declare i/j before loops (34), reorder x0/y0 before size (40), reorder y0 before x0 after size (38),
 // split combined bounds check into four early-return ifs (34); guided_search 34 -> 34.
+// 2026-12-21 (34 -> 33, guided_search --prio): x0 defined before size. prioscan: forcing size
+// 100 -> 69 with i 20 -> 42 gives blk 9 (size alone 79: 17); size must lose eax to x.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
@@ -724,8 +726,8 @@ char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float p
     maxd += 0.5f;
     px -= 0.5f;
     py -= 0.5f;
-    int size = 1 << level;
     int x0 = x << level;
+    int size = 1 << level;
     int y0 = y << level;
     int x1 = size + x0 - 1;
     int y1 = size + y0 - 1;
