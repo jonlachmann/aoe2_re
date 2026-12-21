@@ -1018,6 +1018,9 @@ inline float D2N_496480(Node_496480* p, Pt2_496480* g)
 // operand order of the two squared-distance compares in the finish block.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 427 instructions differ (was 451; permute: decl reorders iter/expansions and flag/goalIdx, swapped Prep/bdx, comm swap radius+b0, temps tmp1/tmp2 h_14, paren remove nHits cond; cleaned tmp2; kept tmp1 for gain). Left: register/scheduling differences.
+// 2026-12-21 wave 4 (399 -> 379): node->y through an inline accessor in the Line_49BF00 call (accx.py;
+// node->x there 381, both 407; adding the vertex_20 accessor at the goalIdx Find: 373 but flat 414).
+static inline float NY496480(Node_496480* p) { return p->y; }
 WIP_FUNC(0x496480)
 int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, float gy, int targetId, float range, int p7,
                                  Path_496480* path, char keepBounds, int p10, int p11, int p12, int mode)
@@ -1300,7 +1303,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             int hitVert;
             char hasSub = node->vertex_20 >= 0;
             if (!Walk_496040(!hasSub, node, &goal, &pt, &hitObs, &hitVert)) {
-                map->Line_49BF00(node->x, node->y, goal.x, goal.y, p7);
+                map->Line_49BF00(node->x, NY496480(node), goal.x, goal.y, p7);
                 if (!map->Clear_49C310(node->x, node->y, goal.x, goal.y, 0x40, p10, p11, p12)) {
                     node = Add_495AD0(0, 0, node, &goal, &goal, -1, -1, -1, 0);
                     found = 1;

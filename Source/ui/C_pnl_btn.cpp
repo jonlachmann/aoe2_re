@@ -497,6 +497,10 @@ void C_pnl_btn::DrawSelf_4AFAA0()
 // logic-check 2026-12-16: imm -1 = codegen, fixed: the original inlines strlen (`or ecx,-1; repne scasb`); the `#pragma function(strlen)` after 0x4AF620 made ours call _strlen. Local `#pragma intrinsic(strlen)`: 254 -> 103
 #pragma intrinsic(strlen)
 // big-WIP wave 2026-12-17: autowhatif: forcing the text `x` range's priority 123 -> 119 gives 47 (pure colour order; no source lever found yet: block-scoped x/y for line 2, if/else cx/cy, reusing text/len for line 2 all 103-117).
+// 2026-12-21 wave 4 (101 -> 21): parent_40 read through an inline accessor at either DrawBackground call
+// (accx.py; the test sites alone: no change). Left: line 1 text: the original keeps the zero in ebp through
+// the null checks, ours gives ebp to cx.
+static inline C_vt621F6C* Par4AFAC0(C_pnl_btn* p) { return p->parent_40; }
 WIP_FUNC(0x4AFAC0)
 void C_pnl_btn::draw_4AFAC0()
 {
@@ -528,9 +532,9 @@ void C_pnl_btn::draw_4AFAC0()
     else if (drawMode_14c != 7 && parent_40 != 0)
     {
         if (bevelStyle_2b8 >= 2 && bevelStyle_2b8 <= 4)
-            parent_40->DrawBackground_3C(clip_rect_24);
+            Par4AFAC0(this)->DrawBackground_3C(clip_rect_24);
         else if (parent_40->just_drawn_84 == 0)
-            parent_40->DrawBackground_34(clip_rect_24);
+            Par4AFAC0(this)->DrawBackground_34(clip_rect_24);
     }
     BeginDraw_28(0);
 
