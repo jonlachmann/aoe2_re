@@ -852,17 +852,11 @@ void C_global_66451C::M_4271C0()
 // 0x427200 — drain DirectPlay: peek (Receive flag 8) for the size, receive
 // into the +0x24 buffer, count bytes/messages, hand system messages (from 0)
 // to 0x429A50 and the rest to 0x427600 until DPERR_NOMESSAGES; slow calls are
-// logged. WIP: register roles only (orig this=ebp, buf ptr=ebx shared with the
-// peek hr, temps in edi; ours swaps edi/ebx) and the 0x427600 call re-derives
-// lea [ebp+0x24] instead of reusing the buffer register. Tried: p local placement,
-// separate t locals, shared hr, HandleMessage_427600 arg spellings, permute.py (stuck at 31).
-// W10: `(char*)&buf_24` arg and `p = (char*)this + 0x24`: VC6 still CSEs the lea.
-// close-0: ralog: p is the CSE temp of this+0x24 (prio 82 -> edi) above t's 2nd
-// web (72); the original rematerialises the lea at 0x427600, so its p range is
-// shorter/cheaper. unsigned char*/register/const p, buf_24[size], &buf_24[0]: 18.
-// blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 18 (baseline), no drop.
-// Tried swapping t=timeGetTime() / char* p=buf_24 order (22), removing p alias and using buf_24 directly (35),
-// hoisting unsigned long t before loop (18).
+// logged.
+// 2026-12-21 MATCH (blk 18 -> 0): `char* p = buf_24;` is a function-scope local set before the
+// GetMessageCount call, not a loop-body local. Live across the loop, C2 rematerialises it per use
+// (`lea ebx,[ebp+0x24]` in the body, a fresh `lea eax` at the 0x427600 call) instead of keeping one
+// CSE temp of this+0x24 in edi, which also gave t/hr their original registers.
 struct IDP427200 {
     virtual void __stdcall V00(); virtual void __stdcall V04(); virtual void __stdcall V08();
     virtual void __stdcall V0C(); virtual void __stdcall V10(); virtual void __stdcall V14();
@@ -881,7 +875,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern int g_669558;
 typedef void (__cdecl *Log3Fn_427200)(int h, const char* fmt, unsigned long v);
 typedef void (__cdecl *Log4Fn_427200)(int h, const char* fmt, unsigned long a, int b);
-WIP_FUNC(0x427200)
+MATCH_FUNC(0x427200)
 void C_global_66451C::ReceiveMessages_427200()
 {
     int from = 0;
@@ -892,6 +886,7 @@ void C_global_66451C::ReceiveMessages_427200()
     unsigned long size = 0xfa0;
     unsigned long start = timeGetTime();
     unsigned long count = 0;
+    char* p = buf_24;
     if (DP_427200->GetMessageCount(g_665348, &count) == 0 && count > 10)
         ((Log3Fn_427200)sub_4378C0)(g_669558, "!!! DPMsgCount = %u", count);
     for (;;) {
@@ -909,7 +904,6 @@ void C_global_66451C::ReceiveMessages_427200()
         } else
             size = 0xfa0;
         t = timeGetTime();
-        char* p = buf_24;
         long hr2 = DP_427200->Receive(&from, &to, 1, p, &size);
         d = timeGetTime() - t;
         if (d > 50)
@@ -933,7 +927,7 @@ void C_global_66451C::ReceiveMessages_427200()
         }
         if (dropRx_470c)
             continue;
-        HandleMessage_427600(size, buf_24, from, to, 0);
+        HandleMessage_427600(size, p, from, to, 0);
     }
 }
 
