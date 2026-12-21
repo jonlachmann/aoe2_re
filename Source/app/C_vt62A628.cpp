@@ -204,6 +204,8 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // ignored list and 1FC's 0xF exit, default break/return): the `||` spelling with explicit per-case
 // resets and breaks reproduces the condition blocks but the case copies pick eax/edx (1FC's copy
 // edx/eax), so they don't merge; pickwhatif on that form: no shift matches (best 90 flat).
+// 2026-12-21 wave 4: one shared reset after the switch (cases break into it, default break / own copy / none,
+// both condition spellings): 58-88 (flat 108 best vs 134).
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {

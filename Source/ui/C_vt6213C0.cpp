@@ -643,6 +643,8 @@ bool C_vt6213C0::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* 
 // a named copy temp, copy/zero store orders: 8..52, no gain.
 // 2026-12-17 prio hits: np (1) has no competitor row in pass 0 (it must fall under the const #1 at -3, i.e.
 // out of pass 0); guided_search --prio (37 compiles): no move.
+// 2026-12-21 wave 4: prioscan `_np$=-3` is a MATCH (np 1 = alloc +14, copy +16, live-through -35, final store +6).
+// Block-local names in the copy loop (n/oe/ev/op/pv/z), a d = np alias, np2 for the final store, accessors: all 8.
 WIP_FUNC(0x47CDF0)
 int C_vt6213C0::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {
@@ -1084,6 +1086,9 @@ void C_vt6213C0::Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h)
 // take a copy hint (`pref edx`, the dying w load) in ours; the orig's lea eax means no hint there.
 // Spellings of the index all normalise (1 + w, w + (short)1, (int)/(unsigned) casts, w - -1, 1u: 6);
 // e < t[..].elev 8; (unsigned short)(w + 1) gives the lea eax (blk 5) but zero-extends: not taken.
+// 2026-12-21 wave 4: the pads act on C2's heap layout (cross-jump join/pred order in jumps.sh), not on
+// the symbol count: any 3 dead `int padN = 0` anywhere give 6, fewer 8; enum SymPad 0..30, renames of
+// any length, blank lines, real named locals (b = e, row, dl/dr), flag-init forms: no effect.
 WIP_FUNC(0x47E0D0)
 void C_vt6213C0::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 {

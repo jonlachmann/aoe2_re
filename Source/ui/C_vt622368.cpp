@@ -1751,6 +1751,8 @@ void C_vt622368::LoadState_4AB560(int stream)
 // `xor eax,eax` above `test ebx,ebx` (blk 3); `flag == 0 && 0 < n` gives the same RA with an
 // explicit `cmp [n],bx` guard (blk 3). Named found-loop calls lower flag (18); named sc/v/players
 // copies, int* players, the found loop as for/break, score/final-call forms: no move.
+// 2026-12-21 wave 4: k-def spellings (comma test, `!flag`, k = flag, while forms), sibling 0x4AB2C0's
+// function-scope i/c and sc shape, id ternaries/defaults, accessors at every member/global site: 23 (k forms 3/12).
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {

@@ -587,6 +587,8 @@ public:
 // Remaining: 2 instructions differ (mov edi,0x73 order vs lea ebx); tried y
 // locals, constant locals, parens, reordered expressions; park.
 // W12: as the first function of the TU (the lever that matched 0x503350): still 2.
+// 2026-12-21 wave 4: the pair is scheduler window order (xor ebp / mov edi,0x73 / lea ebx all p 4.0, IL order);
+// &text_824 / mouse_834 / y spellings, self->, an m/t pointer local, != loop test: all 2.
 WIP_FUNC(0x447E00)
 C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)

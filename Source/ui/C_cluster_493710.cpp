@@ -31,6 +31,7 @@ extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
 // W8: the original's memory homes are a's/b's dead param slots (adx at a, den
 // at b) plus 3 frame dwords; struct locals (ad.x/ad.y, o.x/o.y) get enregistered
 // on x87 too (82 instrs). Park (only a volatile stand-in comes close).
+// 2026-12-21 wave 4: only oy's volatile matters (adx plain: 10); `#pragma optimize("p", on)` (/Op) instead: 53-61.
 WIP_FUNC(0x492890)
 char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out)
 {
@@ -280,6 +281,9 @@ static inline float Angle_492F80(float dy, float dx)
 #define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
 // WIP: 130 instructions differ (was 165; permute: swapped count++/bestD init, pre/post ++d, comm swaps sizeof/c and carry/a, swapped bestD/bestA, comm swap bestAng==a2, temp tmp1=360-bestA; kept tmp1 because inlining loses gain). Left: register/scheduling differences.
 // WIP: 122 instructions differ (was 130; permute: split reassigned cur loop into cur_s1 for gain; removed neutral tmp2 temp and restored a2 compound op). Left: register/scheduling differences.
+// 2026-12-21 wave 4: without the volatile 129: slot pointer `(*pg)[n]` reloads after the stores but keeps the
+// global in ebp across the loop (129); struct copy, inline setters, an inline Find() of the dedup loop,
+// abs through an inline helper: 129-137. The original never promotes g_66e804 in the dedup loop.
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
