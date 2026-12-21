@@ -4627,16 +4627,10 @@ void C_scr_game::HistoryReset_4E7C60(int mode)
 #pragma function(memset)
 
 // 0x4E7CA0 — 0x4E7A80 for idle military units (history table 1, +0x17F0).
-// WIP: ours 384 vs 401: the original registers the byte constant 2 in bl
-// (`cmp [esi+0x48],bl`), spills count/objs to an 8-byte frame and the loop
-// counter into the dead id slot; this/idx in ebp/edi. Tried: inline helper.
-// W8 ralog: the root is id (prio 6) taking edi (orig: ebx) because idx
-// (prio -82, live through the 22-block type chain) colours after it; then
-// idx gets ebp, this ebx and #2 (w=1) loses ebx. Same idx-vs-this/id order
-// problem as 0x4E7A80. Tried `++idx == n`, id reused as the 2nd loop counter.
-// 2026-12-17 prio hits: id (6) must fall under idx and this (-82, live through the type chain);
-// guided_search --prio (56 compiles, competitor sites too): no move.
-WIP_FUNC(0x4E7CA0)
+// Matched (wave 3, 2026-12-21) with 0x4E7A80's shape: the second loop steps its
+// own copy `idx_s1` of the found index (a separate web, so idx no longer lives
+// through the type chain and id falls under it).
+MATCH_FUNC(0x4E7CA0)
 SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
 {
     int idx = 0;
@@ -4653,13 +4647,14 @@ SGUnit_4E7A80* C_scr_game::FindIdleMilitary_4E7CA0(int id)
             }
         }
     }
+    int idx_s1 = idx;
     for (i = 0; i < n; i++) {
-        idx++;
-        if (idx == n) {
-            idx = 0;
+        idx_s1++;
+        if (idx_s1 == n) {
+            idx_s1 = 0;
             HistoryReset_4E7C60(1);
         }
-        SGUnit_4E7A80* o = objs[idx];
+        SGUnit_4E7A80* o = objs[idx_s1];
         int t = o->master_8->cls_16;
         if (o->b48 == 2 && (t == 0 || t == 6 || t == 0xc || t == 0xd || t == 0x12 || t == 0x16
                             || t == 0x17 || t == 0x18 || t == 0x1a || t == 0x1c || t == 0x23
