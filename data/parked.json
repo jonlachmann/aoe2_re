@@ -197,15 +197,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x54CDE0": {
-  "file": "Source/sim/C_vt629458.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "round-robin off by one before Clear/SetBound; 3 sessions + SymPad",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5DCDD0": {
   "file": "Source/engine-late/C_occgrid.cpp",
   "parked": "2026-12-15",
@@ -231,15 +222,6 @@
   "remaining": "pointer copy (mov eax,edx) no source form produces; 4 sessions",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": 13,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x439BD0": {
-  "file": "Source/game/C_cluster_438F10.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note for earlier sessions)",
-  "remaining": "two-epilogue 0/1 return folds to neg/sbb",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x43A0C0": {
@@ -284,15 +266,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "original doesn't reuse dead parameter homes; 4 sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5A3E70": {
-  "file": "Source/sim/C_vt62B5A0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "original copies the proto temp into ecx; 3 sessions",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -349,15 +322,6 @@
   "remaining": "pt[2]=0 store scheduled too low (as 0x43C1A0)",
   "tried": "see the w8 line in the note above the WIP_FUNC",
   "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x58D4E0": {
-  "file": "Source/sim/C_vt62AAE0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "x87 operand order fixed by C2's operand-ordering key",
-  "tried": "see the w8 line in the note above the WIP_FUNC",
-  "diff": 40,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4FF020": {
@@ -567,40 +531,13 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x472470": {
-  "file": "Source/gfx/C_vt620A64.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "base offset +0x14 vs +8, -1 register in Reset loops, fail-block layout; 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5BCAD0": {
   "file": "Source/sim/C_vt62C1E0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
-  "remaining": "both-failed arm still cross-jumped into the id >= 0 arm (w3: scan << 16 in both calls, 14 -> 12)",
+  "remaining": "final arm evaluates alt before shift; naming all three ternaries in order makes the arms merge again (12) (w4: named alt ternary stops the cross-jump, 12 -> 6)",
   "tried": "see the note above the WIP_FUNC",
-  "diff": 12,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4C0F90": {
-  "file": "Source/ui/C_vt6237E0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "record base wins on compiler-temp id (key); 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4C1240": {
-  "file": "Source/ui/C_vt6237E0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "record base wins on compiler-temp id (key); 3 sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": 9,
+  "diff": 6,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x501F70": {
@@ -680,15 +617,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "r (802) vs fd (669) priority + frame slot; 2+ sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x414720": {
-  "file": "Source/app/C_vt61D890.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 9 (see the WIP note)",
-  "remaining": "loop-2 i vs record-pointer priority; 3 sessions",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -778,9 +706,9 @@
   "file": "Source/engine-late/C_view.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
-  "remaining": "dead HRESULT store into the force arg slot only with volatile",
+  "remaining": "&rc in ebx (original ebp); +0x2F4 load after the store (w4: volatile hr replaced by int* pf = &force, 6 -> 8, no volatile)",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 8,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x49F1C0": {
@@ -788,15 +716,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "one load scheduled 2 cycles late; several sessions",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x4356F0": {
-  "file": "Source/game/C_vt61E328.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 10 (see the WIP note)",
-  "remaining": "n reload ebp (orig) vs eax; 4+ sessions",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -873,15 +792,6 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x5A0640": {
-  "file": "Source/sim/C_vt62B5A0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "best form needs a volatile read (group_41d4 reload)",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x5A4E90": {
   "file": "Source/sim/C_vt62B5A0.cpp",
   "parked": "2026-12-15",
@@ -904,9 +814,9 @@
   "file": "Source/sim/C_vt6299CC.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
-  "remaining": "tribute loop keeps i in ebp from i = 1 (RA-SPILL)",
+  "remaining": "tribute loop's i held in ebp from i = 1 (w4: accessor at the code-7 player_f0->id_9c site, 26 -> 21)",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 21,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x48EFC0": {
@@ -934,15 +844,6 @@
   "remaining": "tot stays on x87 instead of spilling to the dead ai arg slot (w3: header array a1315[player], 22 -> 6)",
   "tried": "see the note above the WIP_FUNC",
   "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x58B050": {
-  "file": "Source/sim/C_vt62AAE0.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "ids lea reuses eax in original, ours ecx with cl live; 3 sessions + permute x2",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5D1B90": {
@@ -995,15 +896,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "w8 (165) beats j (148) for ebp; only fix changes code",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x44E450": {
-  "file": "Source/gfx/C_vt61FD48.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "single lea esi vs lea eax round-robin pick; 3 sessions",
   "tried": "see the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -1107,22 +999,13 @@
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
- "0x4575E0": {
-  "file": "Source/gfx/C_TribeTechHelpScreen.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 11 (see the WIP note)",
-  "remaining": "zero-trip exit target block + load-order rotation",
-  "tried": "see the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
  "0x541A80": {
   "file": "Source/sim/C_vt6286E8.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
-  "remaining": "cross-jump survivor depends on a register pick",
+  "remaining": "see the WIP note; plain cap = t->f44 gives 38 (w4: two exits as break, 26 -> 21)",
   "tried": "see the note above the WIP_FUNC",
-  "diff": null,
+  "diff": 21,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x447E00": {
@@ -1249,15 +1132,6 @@
   "remaining": "close wave 2 2026-12-17: named half = 12 7 -> 6; left: second bar loads sy0/sx0 after the idiv (sched prio 44 vs 148). mostly colour order: forcing area 25 -> 11",
   "tried": "what-if autowhatif: no single reorder matches (area->123 or bx->41 still 11); residual first bar sub vs add and second bar sy0/sx0 loads after idiv (by2/parens/+ -12 variants no change)",
   "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x432470": {
-  "file": "Source/game/C_global_66451C.cpp",
-  "parked": "2026-12-16",
-  "attempts": "30",
-  "remaining": "11 diff: +0x155 byte widen/player reg swap and loop-end count reload reg",
-  "tried": "casts/direct inline/helper p variants unchanged 11; named player local no extra round-robin pick (W10); need extra rr pick at L6518",
-  "diff": 11,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5782D0": {
