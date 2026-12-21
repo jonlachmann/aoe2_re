@@ -2460,7 +2460,8 @@ void C_TribeTechHelpScreen::M_455930()
 // bot = b; top = t; goto join;` then the -1 pair after the loop) reproduces the original's entry
 // test (`mov ebp,ecx; cmp ebp,eax`, the rotated for's guard) but VC6 moves the found block after the
 // max computation (24); goto none/found shapes 26. Not committed.
-// 2026-12-21 wave 5 (23 -> 22): `top = t; bot = b;` in the t >= 0 arm (adjacent-statement swap sweep).
+// 2026-12-21 wave 5 (23 -> 20): top before bot in both t arms (`top = t; bot = b;`, `top = -1; bot = -1;`;
+// adjacent-statement swap sweep).
 WIP_FUNC(0x455D00)
 void C_TribeTechHelpScreen::AlignColumns_455D00()
 {
@@ -2515,8 +2516,8 @@ void C_TribeTechHelpScreen::AlignColumns_455D00()
                 t = cols_7fc[k].f294;
                 b = h + t;
                 if (t < 0) {
-                    bot = -1;
                     top = -1;
+                    bot = -1;
                 } else {
                     top = t;
                     bot = b;
