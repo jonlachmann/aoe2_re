@@ -1201,9 +1201,11 @@ void C_global_662C70::Score_4145D0(float* w)
 // W8-6 ralog: loop 2's i gets prio 92 vs the record-pointer temp 88 (loops 3/4:
 // temp 96, i 88). No o local, bv/best store order: same 65.
 // W9-3: function-scope i / best / bv: same 65; explicit r++ record pointer: 74.
+// 2026-12-21 wave 4 (22 -> MATCH): the world read through the file's W413810() getter at all
+// three GetObject sites (acc2.py; first site alone 8, the others alone 18).
 extern unsigned char g_662BF0[0x80];
 #pragma intrinsic(memset)
-WIP_FUNC(0x414720)
+MATCH_FUNC(0x414720)
 void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
 {
     int n = 0;
@@ -1233,7 +1235,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             for (int i = 0; i < count_1468; i++) {
                 if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                     continue;
-                T662Obj* o = ((T662Obj*)g_6645c4->world_41C->GetObject_5EA420(recs_68[i].id_0));
+                T662Obj* o = ((T662Obj*)W413810()->GetObject_5EA420(recs_68[i].id_0));
                 if (o->V_128() < 0.0000001f)
                     continue;
                 if (recs_68[i].total_24 > bv || best == -1) {
@@ -1253,7 +1255,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
         for (int i = 0; i < count_1468; i++) {
             if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                 continue;
-            T662Obj* o = ((T662Obj*)g_6645c4->world_41C->GetObject_5EA420(recs_68[i].id_0));
+            T662Obj* o = ((T662Obj*)W413810()->GetObject_5EA420(recs_68[i].id_0));
             if (o->master_08->class_16 == 0x31)
                 continue;
             if (recs_68[i].total_24 > bv || best == -1) {
@@ -1272,7 +1274,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
         for (int i = 0; i < count_1468; i++) {
             if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                 continue;
-            T662Obj* o = ((T662Obj*)g_6645c4->world_41C->GetObject_5EA420(recs_68[i].id_0));
+            T662Obj* o = ((T662Obj*)W413810()->GetObject_5EA420(recs_68[i].id_0));
             if (o->master_08->class_16 != 0x31)
                 continue;
             if (recs_68[i].total_24 > bv || best == -1) {
