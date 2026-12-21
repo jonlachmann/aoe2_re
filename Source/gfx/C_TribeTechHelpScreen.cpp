@@ -3223,7 +3223,9 @@ tail:
 // register and the row load order. Left: the zero-trip `jbe` targets the found path's return copy
 // (the real exit block is laid out last in ours, right after the loop in the original); loop/ret/break
 // /goto/continue shapes and early-check spellings (`== 0`, `!`, `>= 1 {loop}`, none) all 1 or worse.
-WIP_FUNC(0x457460)
+// 2026-12-21 wave 5 (1 -> MATCH): the exit test at the top of an endless for (`if (i >= count)
+// return result;`): the rotated loop's guard then targets the block after the loop.
+MATCH_FUNC(0x457460)
 int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595470Rec* rec)
 {
@@ -3240,7 +3242,9 @@ int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int
     if (rec->count_20 < 1)
         return result;
     S595470Rec* ch;
-    for (int i = 0; i < rec->count_20; i++) {
+    for (int i = 0; ; i++) {
+        if (i >= rec->count_20)
+            return result;
         int id = rec->list_24[i];
         ch = tech_80c->Find_595470(id);
         if (ch) {
@@ -3249,7 +3253,6 @@ int C_TribeTechHelpScreen::CanPlaceUnit_457460(int col, int prevRow, int id, int
                 goto found;
         }
     }
-    return result;
 found:
     int v = tech_80c->M_595500((S5953D0Rec*)ch);
     if (*colRec == v) {
@@ -3274,7 +3277,9 @@ found:
 // register and the row load order. Left: the zero-trip `jbe` targets the found path's return copy
 // (the real exit block is laid out last in ours, right after the loop in the original); loop/ret/break
 // /goto/continue shapes and early-check spellings (`== 0`, `!`, `>= 1 {loop}`, none) all 1 or worse.
-WIP_FUNC(0x4575E0)
+// 2026-12-21 wave 5 (1 -> MATCH): the exit test at the top of an endless for (`if (i >= count)
+// return result;`): the rotated loop's guard then targets the block after the loop.
+MATCH_FUNC(0x4575E0)
 int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int row, TTechNodeB* node,
                                    int* parent, int* colRec, S595420* rec)
 {
@@ -3291,7 +3296,9 @@ int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int
     if (rec->count_18 < 1)
         return result;
     S595420* ch;
-    for (int i = 0; i < rec->count_18; i++) {
+    for (int i = 0; ; i++) {
+        if (i >= rec->count_18)
+            return result;
         int id = rec->list_1c[i];
         ch = tech_80c->Find_595420(id);
         if (ch) {
@@ -3300,7 +3307,6 @@ int C_TribeTechHelpScreen::CanPlaceTech_4575E0(int col, int prevRow, int id, int
                 goto found;
         }
     }
-    return result;
 found:
     int v = tech_80c->M_5954C0(ch);
     if (*colRec == v) {
