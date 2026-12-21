@@ -568,11 +568,19 @@ public:
 // register. Tried: `continue` on a null record, a second pointer local.
 // W9-3: also shrink-wrapped push/pop ebx matches; the only lever left is r's
 // priority (802, short dense range) vs fd (669); not attempted further (park).
+// 2026-12-21 wave 6 (225 -> 201): the record ctor zeroes pos_c through the sub-object
+// (S4199Rec.hpp: the body's y/z stores use the member-init ebx base) and the event count
+// is a function-scope local (its own slot at [esp+0xc]: frame 0x210 like the original).
+// Left: r ($T new, prio 706) still outranks fd (669) and takes esi; raforce `_fd$=720`
+// gives 107 (all registers); then frame slots (nnotes/old share [0x18], has at [0x2c] in
+// the original) and the inlined AddUnique picks. Declaration order: no effect (120 perms);
+// count locals block-scoped: 210-226.
 WIP_FUNC(0x412530)
 void T412530::Load_412530(int fd)
 {
     int norders, nnotes, nids;
     char buf[0x24];
+    int ne;
     sub_4BE980(fd, &field_08, 4);
     sub_4BE980(fd, &order_28, 4);
     sub_4BE980(fd, &field_2c, 4);
@@ -674,9 +682,8 @@ void T412530::Load_412530(int fd)
     else
         F_416E90_416E90(1000);
     if (g_6611fc >= g_61d97c) {
-        int n;
-        sub_4BE980(fd, &n, 4);
-        for (int i = 0; i < n; i++) {
+        sub_4BE980(fd, &ne, 4);
+        for (int i = 0; i < ne; i++) {
             int a, t;
             sub_4BE980(fd, &a, 4);
             sub_4BE980(fd, &t, 4);
