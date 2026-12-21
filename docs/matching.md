@@ -2835,3 +2835,73 @@ force over which variable each loop uses or the order of independent increments.
 - Also found nothing here: the this-member accessor / `self` sweeps in both modes (B5's accx5.py
   ONLYTHIS=1, 18 WIPs), A5's loopx.py (top-exit loops) and tails.py (hoisted/duplicated tails) over 37 WIPs,
   slot pointers to the params of 0x495AD0's reload-order miss.
+- (agent E, sim from 0x580000 / engine-late) **The accessor sweep over the whole pool first, then a cross
+  product over the sites it lights up (3 MATCHes: parked 0x580290, 0x5940C0, 0x5D3170; 0x5C56B0 204 -> 122,
+  0x5AB8B0 75 -> 24, 0x5AFE40 87 -> 72, 0x593D50 82 -> 70).** C4's accx.py over all 63 open and parked WIPs
+  of the pool (two mirrors in parallel) gave single-site hits that no earlier wave had tried: tile a's `slp_0c`
+  at one of its two sites (0x5D3170, 10 -> MATCH), the player's `tech_102c` at the first of two sites
+  (0x5940C0, 54 -> 7), a group's `f_f4` (0x580290, 37 -> 5), the `pressed_82c` index at the fourth of six
+  reads (0x5AB8B0). Where a single site helps, combine the sites of related reads: 0x5C56B0's `obj->x_38`
+  / `y_3c` / `z_40` were 152..159 alone and 131 as the `pick.x = X(obj); pick.y = Y(obj);` pair (71
+  compiles over the x/y/z site subsets); 0x5AFE40's two Lerp height reads 74 (12 combinations). The marker
+  regex in accx.py misses `WIP_FUNC(0x..)   // comment` lines: allow `[^\n]*` before the newline.
+- **Short call arguments: re-read the field instead of casting the int local (0x5940C0, 7 -> MATCH).** The
+  original copies an int `id` into a second register for a `short` argument (`mov dx,ax; push edx`) where
+  ours pushes the int register; `M_5903AB((short)r->field_0)` instead of `M_5903AB((short)id)` (id =
+  r->field_0 was loaded just before) gives the copy: C1 CSEs the re-read with id and C2 materialises the
+  16-bit conversion as its own temp. A `short sid` local, `short id` and the plain `(short)id` do not.
+- **Two block-scoped locals of the same name and type can be one function-scope local (0x580290, 5 -> 4).**
+  The `float h` of each loop made two symbols ahead of the inlined `AtG`'s `this`; one `float h` at
+  function scope shifts that inlined symbol's id and flips the SIB order of the list load (`[ecx+edx]`
+  as the original). The same lever as the old dead pad locals (matching.md "SIB base/index order"), but
+  with real source: look for reusable locals before the SIB load when a SIB order is the last diff.
+- **Permuter parens kept "for gain" can turn harmful after a later fix (0x580290, 4 -> MATCH).** `(g->y_118)
+  - h` had been kept at 45 because it moved the loop-1 Clamp argument loads; with the accessor and the
+  shared h it was the last diff (an f32 no-op node in the scheduler window: Decay's argument loads came
+  out one slot early). Re-run the "undo permuter artefacts" step after every other lever.
+- **A pointer taken before the loop gives the original's pointer IV (0x593D50, 93 -> 82).** The original
+  walks the tech records with one `recs_0` load ahead of the loop and `add esi,0x44` per row; ours re-read
+  `world->techs->recs_0[m]` per row (calls in the body make the chain non-invariant). `C_cluster_58F260_Rec*
+  trecs = g->world_41c->techs_1f4->recs_0;` before the `for` and `tr = trecs[m]` fixed the loop; the
+  permuter's `fp1`/`fp2` slot pointers were the old workaround for the same thing.
+- **The original's jump table is evidence for duplicated case bodies (0x5C56B0).** A merged `case 0xc:
+  default:` scored 3 better than two identical arms, but the original's byte table starts at 0xC (`add
+  ecx,-0xc`, the 0xC slot pointing at the default block): the source had an explicit `case 0xc:` with its own
+  copy of the default arm that cross-jumping merged. Decode the table (index bytes + targets) before
+  merging or splitting case arms; prefer the table-faithful form when blk differs by a few lines.
+- **Switch functions that `return 1` from every case: `default: return 0;` plus a `return 1` after the
+  switch lets a case `break` (0x5C56B0, 218 -> 204).** Flipping each case's `return 1;` to `break;`
+  greedily (25 exits) found one exit whose `break` changes the cross-jump candidate lists the way the
+  original merged them (D4's retshape idea for switches that end in `return 1` with a `return 0` default).
+- **Permuter-duplicated case bodies merged back (0x5C2370, 183 -> 177),** but not blindly: of three
+  duplicated groups, two merged gained and one (the s cases 0/15/16/17) cost 21; check the jump table.
+- **Agent A's tails.py matched a parked "scheduling only" WIP (0x5A6030, parked 12 -> MATCH):** both arms of
+  the focus if/else ended in `render_area_20->Unlock_45FE10(..)`; written once after the if/else, the second
+  Draw's argument loads came out in the original's order (the old note blamed "[204] lands in edi because the
+  scratch registers are taken"). Run tails.py over every WIP, not only the ones with layout diffs.
+- **Slot-pointer combinations, not single sites (0x5DA7F0, 94 -> 29).** The note said the world pointer
+  loaded for vx/vy at the entry is CSE'd into the default arm (so drag_x is spilled); `ViewWorld** pw =
+  &world;` with `(*pw)->` at single sites was no better than 47, and a greedy walk from the base stops at
+  61, but the 2^6 subsets of the six world reads of the two edge-scroll SetPos lines gave 29 (eight
+  different subsets, all with the first SetPos's object read). scratchpad/E5/tools/slotcombo.py tries all
+  subsets (<= 7 sites per member, else singles and pairs) of `(*pp)->` for each pointer member.
+- **Greedy accessor search across candidates (scratchpad/E5/tools/accgreedy.py):** accx's candidates (chains
+  and bare members) as single-site toggles, accepted while blk drops, two passes. On the near WIPs it found
+  nothing accx had not; on big bodies it added one more site each (0x5C56B0 131 -> 122 with a world
+  accessor in the alt2 Find_130, 0x5C2370 177 -> 175).
+- **Name a value like its siblings are named (0x59B0E0, 24 -> 10).** The north offsets were `short o_nw/o_n/o_ne`
+  locals but the south-diagonal ones written inline as `t[(short)(wd - 1)]` / `t[(short)(wd + 1)]`; giving
+  them `short o_sw = wd - 1; short o_se = wd + 1;` next to the others moved the width load into ecx in the
+  prologue (the old "rr pick" diff) and gave the original's `lea eax,[edx+1]` (C2 still evaluates them at
+  their uses). When some members of a family of expressions are named locals, name the rest.
+- **A store through a pointer as the alias barrier the original had (0x5D4DC0, 22 -> 21):** with start_tx
+  written directly, C2 forwards `start_tx = centre_tx - a` into the later `start_tx += b` (one register
+  sum); the original keeps the `+= b` as a memory RMW. Writing the statement between them (`start_x = ..`)
+  through `short* px = &start_x` stops the forwarding and lets the start_tx store sink like the
+  original's, which the old `short* tx` for start_tx itself did not.
+- Reject sweep hits that undo structural evidence: slotcombo's 0x5C56B0 122 -> 111 put `(*pp)->` into the
+  explicit `case 0xc:` arm only, which makes it differ from the default arm the original's table merges;
+  retshape's 114 there flipped a `break` of the inner type switch into a `return 0` (semantics).
+- Sweeps that found nothing here: prioscan on 10 mid WIPs (none closer except the known), statement
+  permutations of assignment runs on 24 small WIPs, the int-width and `mov r,r` copy scans (the copies
+  sit in colour-order differences, not CSE breaks).
