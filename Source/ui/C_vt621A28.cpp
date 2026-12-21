@@ -108,13 +108,19 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 // n/r/a: no change (the original reloads facets through a copied pointer).
 // close-0: same pattern as 0x5A3E70 / 0x50A060 (test through the CSE temp, then a
 // register copy that the later field reads go through).
+// 2026-12-21 wave 3 (6 -> 2): the helper's sprite read through a slot pointer (`ps = &sprite_10;
+// RandFacing(*ps)`) is not CSE'd with the test: memory compare, `mov edx,eax`, facets re-read
+// (the original's shape). Left: the a > 2pi arm's Sync vptr load picks eax (orig edx);
+// pickwhatif: needs an rr shift at both that pick and the final Sync's. else-if, goto to the
+// final Sync, a vt local, `2pi < a`: 2..6.
 WIP_FUNC(0x48C240)
 void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 {
     Reset_492210();
     Init_41A1D0(a1, a2, a3, a4, a5);
+    C_vt621A28_Sprite** ps = &sprite_10;
     if (sprite_10 && (sprite_10->flags_70 & 2) && sprite_10->facets_60 > 1) {
-        float a = RandFacing_48C240(sprite_10);
+        float a = RandFacing_48C240(*ps);
         f_b8 = a;
         if (a < 0.0f) {
             f_b8 = a + 6.2831855f;
