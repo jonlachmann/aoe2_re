@@ -286,6 +286,10 @@ public:
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
 // Tried scoped T4920Per* p around new expression (37), p only around following calls (37),
 // scoped loop counter ii for T4920Per loop (10, shifted diff from register roles to frame slots).
+static inline int DA_4F4920() { return g_6645c4->drawArea_6C; }
+// wave 3 2026-12-21 (blk 10 -> 6): the T4920Per loop reads the draw area through an inline accessor
+// (a named local there 40, the y ternary as if/else 44+). Left: only frame slots (this / new-temp
+// 0x1C/0x20 and the spec/num arrays swapped).
 WIP_FUNC(0x4F4920)
 C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 {
@@ -476,7 +480,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     for (i = 0; i < 8; i++) {
         int y = ((g_6645c4->Get9A9_4217B0() ? 0x32 : 0) + i * 0x18 + 0x69) * field_18 / field_FC;
         int x = field_14 * 0x36 / field_F8;
-        field_940[i] = new T4920Per(g_6645c4->drawArea_6C, this, x, y, 0x8a, 5, color);
+        field_940[i] = new T4920Per(DA_4F4920(), this, x, y, 0x8a, 5, color);
         field_940[i]->slot_05(0);
         field_940[i]->M_4A1E50(1, 0);
     }
