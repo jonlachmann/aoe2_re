@@ -1223,6 +1223,10 @@ struct C_cluster_483790_Run {    // 0x1C bytes
 // blk-near 2026-12-18: 4 tries + guided_search baseline/improved, best blk 31 (was 32; explicit byte offset off=8 incremented 8 with int* slot accesses); kept improvement, no drop.
 // Tried explicit off p<8 slot accesses (32 -> 31), merge b_s1 into b (56), off as loop induction off<0x48 (55), hoist moved decl (32);
 // guided_search baseline 32 -> 32, improved 31 -> 31.
+// 2026-12-21: the original's loop test is the byte-offset IV (`cmp edx,0x48`, off from 8) with
+// res re-read from its arg slot and added in the address ([ecx+edx+4]). A clean rewrite
+// (res[p + 1], no b_s1/goto) folds res into a pointer IV (51); p = 1..8 (64); explicit off as the
+// loop control with in-address res (43): the off/res shape then matches but b moves to dl.
 WIP_FUNC(0x4858E0)
 void C_cluster_483790::Collect_4858E0(C_cluster_483790_Res* res)
 {

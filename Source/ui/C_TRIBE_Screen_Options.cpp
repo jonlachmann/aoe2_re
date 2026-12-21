@@ -1120,6 +1120,13 @@ public:
 // WIP: 36 instructions differ (was 83; permute: moved M_4A0890 call after y computation / n declaration swap). Left: remaining register/scheduling differences.
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 36 (baseline), no drop.
 // Tried move M_4A0890 before y init/computation (69), declare y before call assign after (83), move call after y=0x18 before Get9AA (85); guided_search 36 -> 36.
+// 2026-12-21: the binary calls M_4A0890 (pushes 0x146/0x13c first) BEFORE the y computation
+// (`mov ebp,0x18; call Get9AA` follows it); ours computes y first. Moving the y block after
+// M_4A0890 gives the original's code but mp (prio -15) then beats #0 (-16) for ebx (blk 69).
+// raforce: that moved version with `_mp$=-20` is a MATCH (whatif.sh). `y = 0x3b; if (mp) y = 0x29;`
+// gets the allocation right (blk 9) but branches instead of the neg/sbb/and/add select; every
+// select form (ternary, if/else, !mp, inline helper) keeps mp at -15. Tried named Setup/M args,
+// memset, an `ok` local: no. Needs mp -2 (or #0 +2) with the ternary kept.
 WIP_FUNC(0x44BD30)
 C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
     : B44BD30_4B0F30("Menu Dialog")

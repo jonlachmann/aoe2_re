@@ -327,13 +327,16 @@ void C_vt6213C0::Refresh_47C870(int a1, int a2, int a3, int a4)
 // W5-04: fx/fy both before TerrainAt (either order), int/uchar t: 115-122 lines.
 // W11-2: fx/fy both before TerrainAt: 137, fy first: 136 (134 as is).
 // WIP: 96 instructions differ (was 99; permute: reordered fy/fx/unused declarations, comm swap pl == obj->owner, swapped fx/fy initialization). Left: remaining register/scheduling differences.
+// 2026-12-21 (99 -> 98): fx/fy stores back in binary order (fx = 0 then fy = 0 at entry, case 1 fx = x + 0.5
+// first): the permuter had swapped both. Left: x/y roles (orig y ebp, x edi at entry, ours x ebx, y edi),
+// the uncached (int)x/(int)y in the placement loop and the RemoveAt_482670 cross-jump.
 WIP_FUNC(0x480C20)
 void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
+    float fx = 0.0f;
     float fy = 0.0f;
     (void)unused;
-    float fx = 0.0f;
     short t = TerrainAt_481740(x, y);
     short cnt = trec[t].nObj_19c;
     if (cnt <= 0)
@@ -388,8 +391,8 @@ void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
                 fy = rand_5FCA45() * 3.0518509e-05f + y;
                 break;
             case 1:
-                fy = y + 0.5f;
                 fx = x + 0.5f;
+                fy = y + 0.5f;
                 break;
             }
             int ok;

@@ -1558,6 +1558,11 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // WIP: 31 instructions differ (was 36; permute: re-read it->v_20 fields directly and reordered dy/gdx declarations). Left: ix/iy/dx/gdx/gdy memory homes (dead arg slots).
 // blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 22 (baseline), no drop.
 // Tried splitting dx/gdx/dy/gdy declarations without initializers then separate assignments (22); guided_search 22 -> 22.
+// 2026-12-21: the original's memory copies of v_20[1]/v_20[0] (int movs into the dead x1/y1
+// homes) are CSE temps, i.e. the inlined Intersect body with x3/y3 bound to the item point. An
+// inline float-param Isect copy keeps them on the x87 stack instead (30); an S49D460Pt-param
+// inline pushes CcwInline over the inline budget (out-of-line Ccw calls, 243); all-inline
+// expression form: 23.
 WIP_FUNC(0x49D7E0)
 char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {

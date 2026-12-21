@@ -2763,6 +2763,8 @@ void C_vt6213C0::FreeShapes_483010()
 // plain `n->p->shape = 0` in evict. Left: the original loads +0x9034 twice (eax for x0/y0,
 // esi for v); ours CSEs one load into esi (v first/last, a second view local, int-typed
 // loads, y0 before x0: same bytes).
+// 2026-12-21: inline View(this) / index / `*(T**)&res_9034` spellings for the two +0x9034
+// loads: all CSE'd (3).
 WIP_FUNC(0x483080)
 void C_vt6213C0::CacheShape_483080(M6213CObj* o)
 {

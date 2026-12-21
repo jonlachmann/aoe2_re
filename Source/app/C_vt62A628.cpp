@@ -198,6 +198,12 @@ C_vt62A628_588330::C_vt62A628_588330(int a, int b) : C_cluster_411D20(a, b)
 // reproduces those blocks exactly but merges default into reset (both pick eax/edx; the original's
 // reset needs the rr cursor one pick earlier, edx/eax) and swaps o/n (edi/ebx): 63. Explicit copies
 // with this spelling: 48; `(f28 == -1 && ..) || (f28 != -1 && ..)`: 28; 48 inversion combos same.
+// 2026-12-21: jump table decoded: index = ascending case value (0 = ignored list, 1 = 1F9, 2 = 1FA,
+// 3 = 1FB, 4 = 1FC, 5 = 258, 6 = default); body order 1FC, 1FA, 1F9 (+B/C/D), 1FB, reset, 258,
+// default copy, ret 2. Scripted 32 forms (cond || vs ternary, break/return 2 in the cases, the
+// ignored list and 1FC's 0xF exit, default break/return): the `||` spelling with explicit per-case
+// resets and breaks reproduces the condition blocks but the case copies pick eax/edx (1FC's copy
+// edx/eax), so they don't merge; pickwhatif on that form: no shift matches (best 90 flat).
 WIP_FUNC(0x588560)
 int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {

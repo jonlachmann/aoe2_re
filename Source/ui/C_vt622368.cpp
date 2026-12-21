@@ -1738,6 +1738,12 @@ void C_vt622368::LoadState_4AB560(int stream)
 // blk-near 2026-12-18: 5 tries + guided_search on improved base, best blk 23 (was 26), kept scoped sc improvement, no drop.
 // Tried function-scope short* pl = players (26), int* pl = (int*)players cast view (26), scoped S5D03A0* sc inside score_84 block (26 -> 23),
 // split flag decl/assign (23), move flag declaration before view loads (24); guided_search on improved base 23 -> 23 (22 -> 22).
+// 2026-12-21 raforce: forcing `_players$` to any priority <= -31 (below the item loop's i) is a
+// MATCH. In the colour pass that decides the item loop, the players piece (def at the item loop,
+// prio 20, tie 127) and flag (prio 20, only ebx) tie and players wins on the tie, so players keeps
+// ebx in the item loop and flag lives in memory; the original has flag in ebx (reloaded at the
+// latch) and reads players from its home. Tried: a gameMode local, players/flag test spellings,
+// the stance-loop id forms (S1/S3 53), sc forms: all 23. Needs flag +1 or the piece -1.
 WIP_FUNC(0x4AB660)
 void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
 {
