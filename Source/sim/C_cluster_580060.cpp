@@ -204,6 +204,8 @@ void C_vt629C5C::M_580680(int id)
 // case 5 computes it into ecx (lea). A `y` local for the pre-switch store
 // forwards y into every case (133). Not fixed.
 // Bucket LAYOUT (docs/wip_analysis.md).
+// 2026-12-21 (wave 6, 26 -> 25): `by` declared/initialised before `bx` (declmove.py). Case 5 spellings
+// (`*(xy + 1) +=`, `r + xy[1]`, a py pointer, `-= -r`): 26..30.
 WIP_FUNC(0x5806B0)
 int C_vt629C5C::Locate_5806B0(int id, int* xy)
 {
@@ -212,8 +214,8 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
         return 0;
     char c = u->Sound_52BEA0();
     C_vt627094* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
-    int bx = -1;
     int by = -1;
+    int bx = -1;
     float best = -1.0f;
     if (m) {
         for (int r = 10; r < 25; r += 5) {
