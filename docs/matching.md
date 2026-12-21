@@ -2992,3 +2992,43 @@ force over which variable each loop uses or the order of independent increments.
 - Found nothing here: cmpflip, parens (redundant parentheses around simple operands), sinkdecl, hoistfor,
   slotcombo, accgreedy up to blk 105, loopx/tails on the marker-comment WIPs; prioscan on 0x43A0C0 (best 14)
   and guided_search --prio on 0x456470 (prio pair 4, no spelling).
+- (agent B, ui screens 0x4B..0x51) **Compare the jump tables themselves, not only blk (0x4FF020, parked 1 ->
+  MATCH; 0x4E4CE0 175 -> 164).** blk counts no table difference when the tables only differ in length: 0x4FF020's
+  last diff after the SIB fix (below) was a population switch whose original dword table has a ninth entry (an
+  explicit `case 75:` whose body equals the default, so the two share a target but own a table slot); 0x4E4CE0
+  had two `switch (cur)` jump tables where the original has byte compare chains (`test al,al; cmp al,1; ..`): `if
+  (cur == 0 || cur == 1 || cur == 2) .. else if (cur == 3) ..` and a 4-arm else-if chain also gave the original's
+  0x478 frame. scratchpad/B6/tools/jtcmp.py decodes every `jmp [r*4+T]` / byte index table of the original
+  (entries counted while they point into the body) and of our obj (relocated entries) and prints switches whose
+  entry count or index bytes differ; over 39 WIPs it flagged these two plus the parked 0x4DE050/0x4CA540.
+- **A matched sibling's inline helper shifts C2's temp ids (0x4FF020: the SIB order of a temp + hoisted base
+  add).** The opdump (docs/matching.md "SIB base/index order") showed `i + 0x27f6` (temp id 0x3F2, key 0x1FC80)
+  beating the hoisted `&s - 0x27f6` (0x5B7, 0x16DC0); any +14..+584 on the temp ids before the loop flips it,
+  which no spelling of the loop did. The 44 default stores written as the same `Init4FE070(&s)` inline that the
+  matched sibling 0x4FE070 uses moved the temp to 0x412 (key 0x10480) and the load became `[base+i]`. When a SIB
+  order is decided between two compiler temps, look for a block a sibling writes through an inline helper;
+  scratchpad/B6/tools/opid.sh FILE FUNC REGEX prints one function's opdump5 rows.
+- **`f(i) != f(j)`: C2 calls the operand with the larger reshaping key first but keeps the source operand order
+  in the cmp (0x4F8710, 4 -> 2).** The original calls Get(j) first and compares `cmp eax,ebp` (Get(i)'s result
+  first); the WIP had written `Get(j) != Get(i)` to get the call order. `Get(i) != Get(j)` keeps the call order
+  and fixes the compare. A sweep that swaps the operands of every comparison (scratchpad/B6/tools/swapcmp.py,
+  `all` = every compare, GREEDY=1 accepts) found one more: 0x50A8A0's `who == field_a30` as `field_a30 == who`,
+  356 -> 296 (one of ~200 compares; a greedy second pass found nothing).
+- **E's scopehoist lever again, here the biggest step (0x4BF9D0 18 -> 4, 0x4E6C30 139 -> 131).** The path
+  finder's six step blocks each declared `int ny`; one function-scope `ny` fixed the hm1/temp slot order of the
+  old note (any single block alone: 18); 0x4E6C30's three `short k = SlotIndex(..)` the same way. My copy of the
+  sweep: scratchpad/B6/tools/hoistdecl.py (each declaration, each same-name/same-type group, all).
+- **Run C5's name/unname sweeps on the big WIPs too (0x4BA810 196 -> 106, 0x4E6C30 131 -> 111).** namesub2 named
+  the four `size[0] = width + 1` sentinels (`int limit = width + 1;` in the measuring block); unname removed a
+  `SRec1224* r = f121c` snapshot taken before a call where the original re-reads +0x121C after it; after that the
+  permuter's `int* fp1 = &f121c->f0` (kept "for gain" in an older wave) cost 6 and went.
+- **`while (1)` and `for (;;)` are not the same to VC6 (0x4BC750, 112 -> 108).** A5's loopx hit came from `while
+  (1) { if (!(n != 0)) break; .. }`; the same loop written `for (;;)` stays at 112. When a top-exit loop form is
+  suggested, try both spellings (scratchpad/B6/tools/loopform.py swaps them per site).
+- argloc's insertion point is the statement start: on a braceless `if (c) f(x, nb++);` it hoisted `nb++` above
+  the test (0x4E4CE0 "164 -> 81", an unconditional increment): the D5 pitfall again, reject.
+- A statement order "kept for gain" that differs from the binary was restored (0x4C0380, 22 -> 60: the original
+  clears the cell before Unlink; the reversed order only won through an extra `this` use).
+- Sweeps that found nothing in this pool (39 open + parked WIPs): tails (A5), argloc beyond 0x501F70 (86 -> 85),
+  accx5 both modes and the chain mode (one 1-point accessor in 0x4E6C30), swapadj/slotcombo/dupx, zero-test
+  spellings (`!E` <-> `E == 0`, `E` <-> `E != 0`, scratchpad/B6/tools/zsweep.py), mergeloc.
