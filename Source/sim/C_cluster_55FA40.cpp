@@ -3250,6 +3250,10 @@ int C_cluster_55FA40::Sum_5625F0(int i)
 // loads +0 once). Left: n (ralog prio 64, ebp) is spilled in the loop and ebp goes to next and the
 // x1_10 CSE temp; the original keeps n in ebp, re-reads x1_10 and does `add [esi+0x14], edx`.
 // Tried x1 >= x0, cur/next swap, s->count_4 bound, s->entries_28[i], an x0 local: 25-86.
+// 2026-12-21 (23 -> 18): the ends are copied as (x, y) records (XY55FA40): the original re-reads x1_10 in
+// each arm (`cmp edx,[ecx+0x10]`, no CSE temp) and adds len with `add [esi+0x14],edx`; scalar copies
+// CSE'd x1 into ebp. Left: n spilled at its def and the entry offset in ebp (original: n in ebp, offset
+// in [esp+0x20]).
 WIP_FUNC(0x562620)
 void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
 {
@@ -3288,15 +3292,11 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
         if (e->len_c > 3 && e->flag_0 == 0)
             s->f_c++;
         if (nd->x0_8 <= nd->x1_10) {
-            e->x0_18 = nd->x0_8;
-            e->y0_1c = nd->y0_c;
-            e->x1_20 = nd->x1_10;
-            e->y1_24 = nd->y1_14;
+            e->p0_18 = nd->p0_8;
+            e->p1_20 = nd->p1_10;
         } else {
-            e->x0_18 = nd->x1_10;
-            e->y0_1c = nd->y1_14;
-            e->x1_20 = nd->x0_8;
-            e->y1_24 = nd->y0_c;
+            e->p0_18 = nd->p1_10;
+            e->p1_20 = nd->p0_8;
         }
         PathNode55FA40* next = nd->next_18;
         sub_5F90B0(nd);
