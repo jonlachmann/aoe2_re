@@ -249,12 +249,15 @@ public:
 // both one round-robin step early, while the notify picks already match, so a
 // single extra pick is not enough (needs +1 before Clear and -1 after). Park.
 // pickwhatif 2026-12-17: rr cursor +1 just before the Clear_422240 id load (pick 10) alone matches: one extra rr pick is enough (pure count; contra W8).
-WIP_FUNC(0x54CDE0)
+// 2026-12-21 wave 4: the world through an inline accessor (scripted lever 2: all four sites, or only the
+// field_200 one) gives the original's Clear/SetBound picks (blk 8 -> MATCH).
+static inline C_vt62D238* World_54CDE0() { return g_6645c4->world_41C; }
+MATCH_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
-    if (!g_6645c4->world_41C->game_state_29) {
-        C_vt622368** players = g_6645c4->world_41C->players_4c;
-        int n = g_6645c4->world_41C->player_count_48;
+    if (!World_54CDE0()->game_state_29) {
+        C_vt622368** players = World_54CDE0()->players_4c;
+        int n = World_54CDE0()->player_count_48;
         int i;
         if (state_0c == 6) {
             for (i = 1; i < n; i++)
@@ -265,7 +268,7 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
             for (i = 1; i < n; i++)
                 if (i != unit_08->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
-            if (!((C_vt62C9CC*)g_6645c4->world_41C)->field_200) {
+            if (!((C_vt62C9CC*)World_54CDE0())->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
                 P54CDE0* pl = (P54CDE0*)((U54CFB0*)u)->owner_0c;
                 int found = 0;
