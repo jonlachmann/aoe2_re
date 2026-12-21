@@ -812,6 +812,8 @@ void __cdecl XaL2Scale_5F74C0(XkBits* b, XkL2* l)
 // blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 14 (baseline), no drop.
 // Tried scoped float* row = group_4[code] and row[0..2] stores (31), scoped float (*g)[3] table local (33);
 // guided_search 14 -> 14 (15 -> 15).
+// 2026-12-21 wave 6 (14): a named `float (**gp)[3]` group pointer (before or after the code read), `code[group]`
+// and symbol-order changes at the top (p first, k late, a mode local): 14; an XkQuant* local 495.
 WIP_FUNC(0x5F7CE0)
 void __cdecl XaL2Samples_5F7CE0(XkBits* b, XkL2* l)
 {

@@ -1267,6 +1267,8 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
 // movsb tail); the last-row loop indexes rows[nrows - 1].
 #pragma intrinsic(memset)
 // WIP: blk 69 -> 67 via guided copy_add cnt[r] = c; cnt[r] += 1 in j==0 arm, guided on 67 no gain (74 instr differ, was 76; permute: inlined nrows = field_24 reads, parenthesised k expressions; cleaned blank line). Left: remaining register/scheduling differences.
+// 2026-12-21 wave 6 (67): the original zeroes n (`xor esi,esi; mov [esp+0x18],esi`) between the pts and
+// rows ctor loops; `int n = 0;` declared there: 117, first or after cnt: 184.
 WIP_FUNC(0x4688C0)
 void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
 {

@@ -5906,6 +5906,9 @@ struct Pkt4312B0 {
 // inline accessor or id/pkt locals did not move it.
 // blk-near 2026-12-18: 1 try + guided_search (no improvement), best blk 18 (baseline), no drop.
 // Tried early-return open failure (fh == -1 log/return 0 then success block) -> 29; guided_search 18 -> 18.
+// 2026-12-21 wave 6 (18): send tail hoisted after the if/else (55), `return 0` after the else (54), explicit
+// else (18), early `if (fh == -1)` failure (29; the original's failure path has its own `xor esi,esi; ...
+// mov eax,esi` epilogue).
 WIP_FUNC(0x4312B0)
 int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {

@@ -103,6 +103,8 @@ void Sc439CB0::SetInt_43A0B0(int v)
 // separately; ours had added the dropped players to differ and kept a dead third counter. Three
 // scalars zeroed differ/agree/dropped (the original's store order). Left: the inner loop keeps its
 // down-count in a register and spills the +0x20 value (orig: count in memory, +0x20 in eax).
+// 2026-12-21 wave 6 (19): prioscan best 14 (the loop counter temp to the top, #0 down); a pointer walk with a
+// named down-count 71; unsigned/<=/function-scope j, v20 first: 19..65.
 WIP_FUNC(0x43A0C0)
 int Sc439CB0::Compare_43A0C0(int id, int turn)
 {

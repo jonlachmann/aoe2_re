@@ -743,6 +743,8 @@ extern void __cdecl sub_5F90B0(void* p);
 // 2026-12-20: scripted 2^5 (width before/after malloc, any = 0 before/after, store order, fp1, ternary):
 // best 34 (this form); `empty = 0; first = x;` (the original's order) 47..52. ralog: first/empty tie at prio
 // 52 and last (46) comes after them; the original needs last coloured first (edx).
+// 2026-12-21 wave 6 (34): bmp as void*/int*/char* parameter with the width read through it: 34 (the width
+// load stays hoisted above the malloc call; the original loads it after the null test).
 WIP_FUNC(0x446090)
 int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
 {

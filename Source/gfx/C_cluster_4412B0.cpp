@@ -172,6 +172,9 @@ int C_cluster_4412B0::Init_441300()
     { unsigned char ch_ = (unsigned char)(c); *(unsigned char*)g_66A488 = ch_; } \
     g_66A488++;
 // guided search 2026-12-17: blk 48 -> 42 via arm 1 of the if at L186: copy 1 tail stmt(s) (L195) + goto
+// 2026-12-21 wave 6 (42): `& 0xff` / `& 0xffff` arguments, an inline Buf() accessor, an int/char macro temp
+// and a direct byte store are byte-identical: the miss is the original's register forward of the or-result
+// (`mov [ecx],al`, `mov [edx],ax` without reloading +0x66A484), lost once #2 takes eax.
 WIP_FUNC(0x441330)
 extern "C" int F_441330(int code, int n)
 {

@@ -1647,6 +1647,8 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 // l-loop `int id = ids[l]` flips the order too (this 11) but shifts the l-loop picks (13).
 // 2026-12-21 (wave 4, 2): twelve spellings of ys (all canonicalised to the same IL), ys = xs + m (10),
 // ys defined after Build / first / after m (21..37): the dead n*4+m spill stays.
+// 2026-12-21 wave 6 (2): the listing names the dead store's slot `8+[esp+36]` (a compiler temp homed in the
+// dead cmd slot), not a local; hoist/cmpflip/argloc/accgreedy sweeps: 2.
 WIP_FUNC(0x43C410)
 void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
 {

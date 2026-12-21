@@ -2695,6 +2695,8 @@ void C_TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* nod
 // 0x456470 — build the 0x456360(rec) node-A boxes for one record after prev;
 // the middle one gets kind 1, the rest kind 2. Returns the last node.
 // W11: a guarded do/while and `half == ++i`: no change (58). Recommend park.
+// 2026-12-21 wave 6 (40): prioscan: i forced above n (or n down to 23) gives 4, the pair i=35/a2=130 too;
+// guided_search --prio found no spelling; for 1..n, while, `++i == half`, `i++ < n`: 40..43.
 WIP_FUNC(0x456470) // ~69 diff lines: orig pushes ebp/edi before the 0x456360 call and keeps the count in edi first; if/else duplicated so the calls cross-jump like the original (a plain if/else merges into one call)
 // W9 (59 -> 58): a `last = prev` local loads ebp before the loop guard and gives i prev's
 // dead home [esp+0x24] as in the orig. Left: orig colours i's entry piece first (ecx, kept
@@ -4135,6 +4137,8 @@ int C_TribeTechHelpScreen::HitTest_4596A0(int x, int y)
 // blk-near 2026-12-18: 4 tries + guided_search (no improvement), best blk 38 (baseline), no drop.
 // Tried explicit else arm for cell null (38), positive outer popup if with trailing return0 (38),
 // full if/else popup arms (38), declare/init cell at HitTest after popup check (38); guided_search 38 -> 38.
+// 2026-12-21 wave 6 (38): a slot pointer to cnt (`unsigned char* pc = &cnt;` at the def, either test or
+// both) is copy-propagated like the plain local (69); the volatile stand-in stays.
 WIP_FUNC(0x4598F0)
 int C_TribeTechHelpScreen::M_4598F0(int x, int y)
 {

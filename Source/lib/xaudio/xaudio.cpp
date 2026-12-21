@@ -2355,6 +2355,8 @@ int __cdecl XaReadFrame_5F34E0(XaBits* b, XaHeader* h)
 // Tried using base local in swap loop and second memcpy (62), moving base declaration before nbits==0 check (18).
 // 2026-12-21 (wave 4, 17): k as base - src + 0x1000 / 0x1000 - (src - base) and three more orders: all
 // CSE base + 0x1000 the same way (17).
+// 2026-12-21 wave 6 (17): unsigned-int sums, base re-read from b->buf_c in the compare or k, a named end,
+// (src + n - base) <= 0x1000: 17..38; several of them break the MATCH 0x5F6D60 later in this TU.
 WIP_FUNC(0x5F3740)
 int __cdecl XaMainData_5F3740(XaBits* b, int begin, int nbits)
 {
