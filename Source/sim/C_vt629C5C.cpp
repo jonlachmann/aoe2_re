@@ -2030,7 +2030,7 @@ fail:
 }
 
 #ifndef MATCHED_NATIVE
-struct T57C830Pt { int x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 // local view kept: slots +0x1BC/+0x1C0 (C_vt61CE24::Path_48D820/48D790) are declared with int
 // parameters; these calls pass a float range / a by-value tile point.
 class T57C830Path {
@@ -2044,7 +2044,7 @@ public:
 #undef S57C830x8
 #undef S57C830
     virtual int Path_1BC(int id, float r, int a, int b, int c, int d);              // +0x1BC
-    virtual int Path_1C0(T57C830Pt p, float r, int a, int b, int c, int d, int e);   // +0x1C0
+    virtual int Path_1C0(Point3i p, float r, int a, int b, int c, int d, int e);   // +0x1C0
 };
 int __cdecl sub_4A7CC0(C_vt61CE24* a, C_vt61CE24* b, Vector3 pa, Vector3 pb, float range,
                        int c, int d, int e, int f, int g, int h);
@@ -2486,7 +2486,7 @@ class T5782D0Path : public T57C830Path {
 public:
     virtual void s1c4();
     virtual void s1c8();
-    virtual int Path_1CC(T57C830Pt p, int a, int owner, int c, int d, int e, int f, int g, int h,
+    virtual int Path_1CC(Point3i p, int a, int owner, int c, int d, int e, int f, int g, int h,
                          T5782D0Pts* pts);                                          // +0x1CC
     virtual int Line_1D0(int a, float* x, float* y, T5782D0Pts* pts);              // +0x1D0
 };
@@ -2546,12 +2546,12 @@ idle:
         return;
     }
     if (!sub_4A7CC0(l, t, l->Position_407CB0(), t->Position_407CB0(), 0.0f, 0, -1, -1, 0, 0, 0)) {
-        T57C830Pt pt;
+        Point3i pt;
         pt.x = (int)t->world_x_38;
         pt.y = (int)t->world_y_alias_3c;
         pt.z = (int)t->world_z_40;
         T5782D0Pts pts(-1);
-        if (!((T5782D0Path*)l)->Path_1CC(pt, 0, t->id_04, 0, 1, 0x16, 0x17, -1, -1, &pts)) {
+        if (!l->Path_48DC00(pt, 0, t->id_04, 0, 1, 0x16, 0x17, -1, -1, &pts)) {
             Wait5782D0(g, player_f4->info_f0->clock_8c->time_10);
         } else {
             float x, y;
@@ -2722,12 +2722,12 @@ void C_vt629C5C::Groups_5787C0()
                     g->f44 = 1;
                     continue;
                 }
-                T57C830Pt p;
+                Point3i p;
                 int hit;
                 p.x = s->x_8;
                 p.y = s->y_9;
                 p.z = s->z_a;
-                if (!((T57C830Path*)o)->Path_1C0(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
+                if (!o->Path_48D790(p, 1.0f, s->id_0, (int)&hit, -1, -1, 0)) {
                     g->sub_f8 = 1;
                     continue;
                 }
@@ -2834,7 +2834,7 @@ void C_vt629C5C::Groups_5787C0()
                 continue;
             if (s->id_0 == g->f_fc)
                 continue;
-            T57C830Pt p;
+            Point3i p;
             int hit;
             p.x = s->x_8;
             p.y = s->y_9;
@@ -3266,11 +3266,11 @@ void C_vt629C5C::Notify_579AF0(int id, int a2, int kind, int other, int a5, int 
         if (d) {
             C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(d->NthUnit_570AA0(0));
             if (u) {
-                T57C830Pt p;
+                Point3i p;
                 p.x = (int)att->world_x_38;
                 p.y = (int)att->world_y_alias_3c;
                 p.z = (int)att->world_z_40;
-                if (((T57C830Path*)u)->Path_1C0(p, u->F_474800(), att->id_04, 0, -1, -1, 0) == 1) {
+                if (u->Path_48D790(p, u->F_474800(), att->id_04, 0, -1, -1, 0) == 1) {
                     d->f_fc = other;
                     d->f100 = Type579AF0(att)->id_10;
                     SetGroupTile(d, att->world_x_38, att->world_y_alias_3c, att->world_z_40);
@@ -4028,7 +4028,7 @@ int C_vt629C5C::Order_57C830(int id, T629C5CUnit* t)
     T629C5CUnit* o = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
-    T57C830Pt p;
+    Point3i p;
     p.x = (int)t->world_x_38;
     p.y = (int)t->world_y_alias_3c;
     p.z = (int)t->world_z_40;

@@ -1,5 +1,6 @@
 // C_vt62A70C — AI expert-family class (vtable 0x62A70C, base C_cluster_411D20).
 #include "C_vt62A70C.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_cluster_411D20.hpp"
 #include "S62AExpert.hpp"
 
@@ -66,24 +67,24 @@ C_vt62A70C_5888D0::C_vt62A70C_5888D0(int a, int b) : C_cluster_411D20(a, b)
 // (o unranked only for classes 9/0xA), not classes 1/0x2A, not a flagged
 // class-0x50 type, not type 0x32, unit +0x48 >= 2; class 0xA only type 0x7E.
 MATCH_FUNC(0x588B70)
-int C_vt62A70C::CanTarget_588B70(S62AUnit* o)
+int C_vt62A70C::CanTarget_588B70(C_vt61CE24* o)
 {
     if (!o)
         return 0;
-    S62AUnit* u = (S62AUnit*)unit_04;
-    if (!u->owner_0c->id_9c)
+    C_vt61CE24* u = unit_04;
+    if (!u->owner_0c->player_id)
         return 0;
-    short c = o->type_08->cls_16;
+    short c = o->master_08->cls_16;
     if (c == 1 || c == 0x2a)
         return 0;
-    if (!o->owner_0c->id_9c && c != 9 && c != 0xa)
+    if (!o->owner_0c->player_id && c != 9 && c != 0xa)
         return 0;
-    if (o->type_08->type_04 == 0x50 && o->f21d)
+    if (o->master_08->type_04 == 0x50 && ((C_vt627428*)o)->field_21D)
         return 0;
-    short id = o->type_08->id_10;
+    short id = o->master_08->id_10;
     if (id == 0x32)
         return 0;
-    if (u->f48 < 2)
+    if (u->object_state_48 < 2)
         return 0;
     if (c == 0xa)
         return id == 0x7e;
@@ -98,15 +99,15 @@ int C_vt62A70C::Notify_588C40(S62ANote* n, unsigned long t)
 {
     if (n->type_8 == 0x1f4) {
         if (n->p2_10 <= 0) {
-            ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+            unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
             F_419700(t);
             return 4;
         }
-        if (((S62AUnit*)unit_04)->list_24) {
-            for (int i = 0; i < ((S62AUnit*)unit_04)->list_24->n_4; i++) {
-                S62AUnit* m = ((S62AUnit*)unit_04)->list_24->p_0[i];
-                if (m->owner_0c != ((S62AUnit*)unit_04)->owner_0c)
-                    m->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
+        if (unit_04->objects_24) {
+            for (int i = 0; i < ((S62AList*)unit_04->objects_24)->n_4; i++) {
+                C_vt61CE24* m = ((S62AList*)unit_04->objects_24)->p_0[i];
+                if (((C_vt62B5A0*)m->owner_0c) != ((C_vt62B5A0*)unit_04->owner_0c))
+                    m->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
             }
         }
     }

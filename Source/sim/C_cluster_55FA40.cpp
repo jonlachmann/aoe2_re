@@ -1522,7 +1522,7 @@ void C_cluster_55FA40::Mark_55E640(int x0, int y0, int x1, int y1)
 // marked 0 and returned; otherwise it is marked 1 and a corner of the least
 // used map sector (+0x1084 counts, random tie-break) is returned. 0 (and
 // 0x567EB0) when the spiral leaves the map on all four sides.
-struct Pos55E710 { int x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 class Obj55E710 {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
@@ -1545,7 +1545,7 @@ public:
     virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194();
     virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac();
     virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc();
-    virtual int Place_1c0(Pos55E710 p, float r, int a4, int* out, int a6, int a7, int a8); // +0x1C0
+    virtual int Place_1c0(Point3i p, float r, int a4, int* out, int a6, int a7, int a8); // +0x1C0
     int id_4;                   // +4
     C_vt62B198* type_8;         // +8
     char pad_0c[0x40 - 0xc];
@@ -1640,7 +1640,7 @@ int V55E710::Spot_55E710(int id, float x, float y, float* outX, float* outY)
                 if (((Obj55FA40*)o)->ZoneAt_52BDB0(c.x, c.y) != zone)
                     continue;
                 int res;
-                Pos55E710 p;
+                Point3i p;
                 p.x = c.x;
                 p.y = c.y;
                 p.z = (int)o->z_40;
@@ -4559,11 +4559,10 @@ void C_cluster_55FA40::Rebuild_567A50(int player, unsigned int since)
 // +0x300 grid, in the unit's map zone) for unit id: its tile goes to out and
 // the grid cell is set to whether the unit's +0x1C0 test fails there.
 #ifndef MATCHED_NATIVE
-struct Pt565B80 { int x, y, z; };
 class Unit565B80 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f();
-    virtual int Test_1C0(Pt565B80 p, float r, int a, int* b, int c, int d, int e);   // +0x1C0
+    virtual int Test_1C0(Point3i p, float r, int a, int* b, int c, int d, int e);   // +0x1C0
     char Zone_52BEA0();
     char ZoneAt_52BDB0(int x, int y);
     float Dist_52B510(float x, float y, float z);
@@ -4609,7 +4608,7 @@ int C_cluster_55FA40::Target_565B80(int id, int* out)
         if (best) {
             out[0] = best->x_8;
             out[1] = best->y_9;
-            Pt565B80 p;
+            Point3i p;
             p.x = out[0];
             p.y = out[1];
             p.z = (int)u->z_40;
@@ -5676,7 +5675,6 @@ struct S569C00 {
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
 #include "engine-late/T5E5CF0Map.hpp"
 struct Vec568DA0 { float x, y, z; };
-struct Int568DA0 { int x, y, z; };
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 // The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
 class AI568DA0 {
@@ -5716,7 +5714,7 @@ public:
     virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8();
     virtual void v1bc(); virtual void v1c0(); virtual void v1c4();
     virtual int Path_1C8(int id, float range, int a3, int player, int a5, List55FA40* out);  // +0x1C8 0x48DA30
-    virtual int Path_1CC(Int568DA0 tile, float range, int id, int a6, int a7, int a8, int a9, int a10,
+    virtual int Path_1CC(Point3i tile, float range, int id, int a6, int a7, int a8, int a9, int a10,
                          int a11, TArrPath* path);  // +0x1CC 0x48DC00
     virtual int Line_1D0(int kind, float* x, float* y, TArrPath* path);  // +0x1D0 0x48DCD0
     virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8();
@@ -5960,7 +5958,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             }
             g->f10 = 0;
             if (boat == 1) {
-                Int568DA0 tile;
+                Point3i tile;
                 tile.x = (int)o->x_38;
                 tile.y = (int)o->y_3c;
                 tile.z = (int)o->z_40;

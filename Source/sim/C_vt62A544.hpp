@@ -8,7 +8,7 @@ class T62A544U;   // sim/C_vt629EF4.cpp
 class TPtList_4A6E60;   // ui/C_cluster_494560.hpp
 struct S62A544Notify;   // sim/C_vt629EF4.cpp
 
-struct S62A544Pt { int x, y, z; };
+#include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 class C_vt62A544 {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
@@ -57,7 +57,7 @@ public:
 
     int Notify_417A40(S62A544Notify* n, unsigned long t);   // base slot 53
     int TargetType_412C10();
-    int F_413810(S62A544Pt p);
+    int F_413810(Point3i p);
     void F_4174F0();
     int F_419810();
     void F_419820();

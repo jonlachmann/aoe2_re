@@ -1675,14 +1675,14 @@ int C_vt61CE24::CanStand_48D680(float x, float y, int* ids, int n)
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
 // point (a1, 0, a2) through the cdecl pathfinder 0x4A7900 (a3 unused).
 extern int __cdecl Path_4A7900(C_vt61CE24* u, int a5, Vector3 from, Vector3 to,
-                               float a4, int a6, int a7, int a8, int one, int a9, int zero);
+                               float a4, int a6, int a7, int a8, int one, int a9, char flag);
 MATCH_FUNC(0x48D790)
-int C_vt61CE24::Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8, int a9)
+int C_vt61CE24::Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9)
 {
     Vector3 to;
-    to.x = (float)a1;
+    to.x = (float)pos.x;
     to.y = 0;
-    to.z = (float)a2;
+    to.z = (float)pos.y;
     return Path_4A7900(this, a5, position_E4, to, a4, a6, a7, a8, 1, a9, 0);
 }
 
@@ -1693,7 +1693,7 @@ struct T48DC00Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
 // 0x48D820 — vtable +0x1BC: path from the unit's position to object id's
 // position through the cdecl pathfinder 0x4A7900.
 MATCH_FUNC(0x48D820)
-int C_vt61CE24::Path_48D820(int id, float a2, int a3, int a4, int a5, int a6)
+int C_vt61CE24::Path_48D820(int id, float a2, int a3, int a4, int a5, char a6)
 {
     if (id == -1)
         return 0;
@@ -1719,7 +1719,7 @@ public:
 class T48D8D0Obst {
 public:
     void Set_494A80(int a1, int* ids, int n, int c);
-    int Find_496480(float x0, float y0, float r, float x1, float y1, int id, int a2, int c,
+    int Find_496480(float x0, float y0, float r, float x1, float y1, int id, float a2, int c,
                     T48D8D0Pts* pts, int z0, int a10, int z1, int z2, int one);
 };
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
@@ -1730,7 +1730,7 @@ static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 // The length is copied through a static inline field getter (fld/fstp, not
 // mov), the fix W3-A found for 0x4A7CC0.
 MATCH_FUNC(0x48D8D0)
-int C_vt61CE24::Path_48D8D0(int id, int a2, float* out)
+int C_vt61CE24::Path_48D8D0(int id, float a2, float* out)
 {
     C_vt61CE24* u = owner_0c->world_8c->GetObject_5EA420(id);
     if (!u)
@@ -1816,17 +1816,17 @@ extern int g_73e294;
 // 0x48DC00 — vtable +0x1CC: pathfind (0x66FA50) to tile (a1, a2) into the
 // point list a12, with the three 0x73E28C search globals set for the call.
 MATCH_FUNC(0x48DC00)
-int C_vt61CE24::Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12)
+int C_vt61CE24::Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12)
 {
-    if (a1 < 0 || a2 < 0)
+    if (pos.x < 0 || pos.y < 0)
         return 0;
     C_vt6213C0* m = owner_0c->world_8c->map_34;
-    if (a1 >= m->width || a2 >= m->height || !a12)
+    if (pos.x >= m->width || pos.y >= m->height || !a12)
         return 0;
     g_73e28c = a7;
     g_73e290 = a8;
     g_73e294 = a9;
-    int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, a1, a2, this, a4, a5, a6, a10, a11, a12, 0);
+    int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pos.x, pos.y, this, a4, a5, a6, a10, a11, a12, 0);
     g_73e28c = -1;
     g_73e290 = -1;
     g_73e294 = -1;

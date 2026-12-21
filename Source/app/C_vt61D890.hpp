@@ -8,7 +8,7 @@
 #include "Function.hpp"
 #include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (+0x60 memory ring)
 
-class S413Obj;                // unit (C_vt61CE24 view, app/C_vt61D890.cpp)
+class C_vt61CE24;                // unit (C_vt61CE24 view, app/C_vt61D890.cpp)
 struct S413Note;              // notify record (0x18 bytes)
 struct S413Ord;               // order record (0x24 bytes)
 struct S413Ent { int a; unsigned int t; };
@@ -37,7 +37,7 @@ public:
     virtual void m_40();
     virtual int V_44(int* x, int* y, int f);   // +0x44
     virtual void __cdecl Log_4197C0(char* fmt, int val);   // +0x48
-    virtual int AcceptsTarget_4C(S413Obj* o);   // +0x4C
+    virtual int AcceptsTarget_4C(C_vt61CE24* o);   // +0x4C
     virtual int V_50(int type);   // +0x50
     virtual void V_54(int f);   // +0x54
     virtual int Attack_58(int id, int f);   // +0x58
@@ -96,7 +96,7 @@ public:
     int F_415D90_415D90(int a1, int a2, int a3);
     int F_415E00(int a1, int a2);
     int F_415E60(float a1, float a2, float a3, int a4);
-    int F_415ED0(int a1, int a2, int a3);
+    int F_415ED0(int a1, float a2, float a3);
     int F_415F70(int a1, int a2);
     int F_416000(int a1, int a2, int a3);
     int F_4157E0(int a1, int a2);
@@ -147,7 +147,7 @@ public:
     int AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
     int AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
-    S413Obj* Lookup_419790(int id);
+    C_vt61CE24* Lookup_419790(int id);
     int F_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
     int F_414CA0(float* out);     // 0x414CA0 slot +0x34
     int NearestTracked_414D30(float* out);
@@ -176,7 +176,7 @@ public:
     int M_5A4790(int unused);
 
 
-    S413Obj* unit_04;                // +0x04
+    C_vt61CE24* unit_04;                // +0x04
     int field_08;                    // +0x08
     char pad_0c[4];
     int norders_10;                      // +0x10

@@ -1,4 +1,5 @@
 #include "C_vt62AA3C.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "S62AExpert.hpp"
 #include "sim/S589AF0.hpp"
 
@@ -95,15 +96,15 @@ void C_vt62AA3C::Free_58A2F0()
 // type (+0x0A), then by obj class (+0x08), each passing slot +0x0C; else the
 // first record for the terrain at (x, y). id -1 matches any record id.
 MATCH_FUNC(0x58A3C0)
-S589AF0* C_vt62AA3C::Find_58A3C0(S62AUnit* who, int a2, S62AUnit* obj, float x, float y, int a6, short id, int mode)
+S589AF0* C_vt62AA3C::Find_58A3C0(C_vt61CE24* who, int a2, C_vt61CE24* obj, float x, float y, int a6, short id, int mode)
 {
     if (!count_08 || mode == 2)
         return 0;
     if (obj) {
-        if (obj->type_08->type_04 == 0x50 && obj->f1c4)
-            obj = obj->f1c4;
+        if (obj->master_08->type_04 == 0x50 && ((C_vt627428*)obj)->field_1c4)
+            obj = ((C_vt627428*)obj)->field_1c4;
         if (obj) {
-            if (obj->f48 < 3 && obj->type_08->combat_level_94 > 0) {
+            if (obj->object_state_48 < 3 && obj->master_08->combat_level_94 > 0) {
                 for (int i = 0; i < count_08; i++) {
                     S589AF0* r = recs_04[i];
                     if (r->weak_0c > 0 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
@@ -112,12 +113,12 @@ S589AF0* C_vt62AA3C::Find_58A3C0(S62AUnit* who, int a2, S62AUnit* obj, float x, 
             }
             for (int i = 0; i < count_08; i++) {
                 S589AF0* r = recs_04[i];
-                if (r->type_0a == obj->type_08->id_10 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
+                if (r->type_0a == obj->master_08->id_10 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
                     return r;
             }
             for (int j = 0; j < count_08; j++) {
                 S589AF0* r = recs_04[j];
-                if (r->class_08 == obj->type_08->cls_16 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
+                if (r->class_08 == obj->master_08->cls_16 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
                     return r;
             }
         }
@@ -143,9 +144,9 @@ S589AF0* C_vt62AA3C::Find_58A3C0(S62AUnit* who, int a2, S62AUnit* obj, float x, 
 // flagged gaia types, 6 anyone else; ids 3/0x6A never; +0x11 needs a live
 // +0x4C target. Never the unit itself.
 MATCH_FUNC(0x58A5E0)
-int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, S62AUnit* who, S62AUnit* obj)
+int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, C_vt61CE24* who, C_vt61CE24* obj)
 {
-    if (r->live_11 == 1 && (obj->f4c == -1 || obj->f44 <= 0.0f))
+    if (r->live_11 == 1 && (obj->attribute_type_held_4c == -1 || obj->attribute_amount_held_44 <= 0.0f))
         return 0;
     short id = r->id_06;
     if (id == 3)
@@ -154,33 +155,33 @@ int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, S62AUnit* who, S62AUnit* obj)
         return 0;
     switch (r->kind_10) {
     case 1:
-        if (obj->owner_0c != who->owner_0c)
+        if (((C_vt62B5A0*)obj->owner_0c) != ((C_vt62B5A0*)who->owner_0c))
             return 0;
         break;
     case 2:
-        if (obj->owner_0c == who->owner_0c || !obj->owner_0c->id_9c
-            || !who->owner_0c->M_4AD440(obj->owner_0c->id_9c))
+        if (((C_vt62B5A0*)obj->owner_0c) == ((C_vt62B5A0*)who->owner_0c) || !obj->owner_0c->player_id
+            || !who->owner_0c->Stance_4AD440(obj->owner_0c->player_id))
             return 0;
         break;
     case 3:
-        if (obj->owner_0c->id_9c)
+        if (obj->owner_0c->player_id)
             return 0;
         break;
     case 4:
-        if (obj->owner_0c == who->owner_0c)
+        if (((C_vt62B5A0*)obj->owner_0c) == ((C_vt62B5A0*)who->owner_0c))
             return 1;
-        if (obj->owner_0c->id_9c && who->owner_0c->Ally_1C(obj->owner_0c->id_9c)
-            && obj->owner_0c->Ally_1C(who->owner_0c->id_9c))
+        if (obj->owner_0c->player_id && who->owner_0c->IsSelf_4AAEE0(obj->owner_0c->player_id)
+            && obj->owner_0c->IsSelf_4AAEE0(who->owner_0c->player_id))
             return 1;
-        return obj->owner_0c->id_9c == 0;
+        return obj->owner_0c->player_id == 0;
     case 5:
-        if (obj->owner_0c != who->owner_0c
-            && (!obj->owner_0c->id_9c || who->owner_0c->M_4AD440(obj->owner_0c->id_9c))
-            && (obj->owner_0c->id_9c || who->type_08->combat_level_94))
+        if (((C_vt62B5A0*)obj->owner_0c) != ((C_vt62B5A0*)who->owner_0c)
+            && (!obj->owner_0c->player_id || who->owner_0c->Stance_4AD440(obj->owner_0c->player_id))
+            && (obj->owner_0c->player_id || who->master_08->combat_level_94))
             break;
         return 0;
     case 6:
-        if (obj->owner_0c == who->owner_0c)
+        if (((C_vt62B5A0*)obj->owner_0c) == ((C_vt62B5A0*)who->owner_0c))
             return 0;
         break;
     }

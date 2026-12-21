@@ -1,5 +1,6 @@
 // C_vt62A7F0 — AI expert-family class (vtable 0x62A7F0, base C_cluster_411D20).
 #include "C_vt62A7F0.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "S62AExpert.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "ui/C_cluster_494560.hpp"
@@ -26,14 +27,14 @@ public:
 
 class C_vt62A7F0_588CF0 : public C_cluster_411D20 {
 public:
-    C_vt62A7F0_588CF0(S62AUnit* a, int b);
+    C_vt62A7F0_588CF0(C_vt61CE24* a, int b);
     virtual void vslot_00();
 };
 
 // 0x588CF0 — C_vt62A7F0 constructor: 39-entry type table, 1 s period; mode
 // 1 except for the 0x48F970 player and classes 0x36/0x33, types 0x117/0x21E.
 MATCH_FUNC(0x588CF0)
-C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(S62AUnit* a, int b) : C_cluster_411D20((int)a, b)
+C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(C_vt61CE24* a, int b) : C_cluster_411D20((int)a, b)
 {
     count_164 = 0x27;
     types_160 = new int[0x27];
@@ -78,8 +79,8 @@ C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(S62AUnit* a, int b) : C_cluster_411D20((int
         types_160[37] = 0x31;
         types_160[38] = 0x2a;
     }
-    if (!a->owner_0c->F_48F970() && a->type_08->cls_16 != 0x36 && a->type_08->cls_16 != 0x33
-        && a->type_08->id_10 != 0x117 && a->type_08->id_10 != 0x21e)
+    if (!a->owner_0c->Get_48F970() && a->master_08->cls_16 != 0x36 && a->master_08->cls_16 != 0x33
+        && a->master_08->id_10 != 0x117 && a->master_08->id_10 != 0x21e)
         f169 = 1;
     else
         f169 = 0;
@@ -93,55 +94,55 @@ C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(S62AUnit* a, int b) : C_cluster_411D20((int
 // >= 2, class 0x33 only for the 0x48F970 player, not mid action 0x7C/0x7D;
 // types 0x1A6/0x23/0x224 and classes 0x36/0x33 only hit a few classes.
 MATCH_FUNC(0x588FC0)
-int C_vt62A7F0::CanTarget_588FC0(S62AUnit* o)
+int C_vt62A7F0::CanTarget_588FC0(C_vt61CE24* o)
 {
     if (!o)
         return 0;
-    short c = o->type_08->cls_16;
+    short c = o->master_08->cls_16;
     if (c == 1 || c == 0x2a)
         return 0;
-    if (!o->owner_0c->id_9c)
+    if (!o->owner_0c->player_id)
         return 0;
     if (stance_169 == 3)
         return 0;
-    float d = o->Dist_52B510(hx_16c, hy_170, ((S62AUnit*)unit_04)->z_40);
-    float lim = ((S62AUnit*)unit_04)->Range_128() + 0.5f;
-    if (!o->owner_0c->id_9c)
+    float d = o->Dist_52B510(hx_16c, hy_170, unit_04->world_z_40);
+    float lim = unit_04->F_474800() + 0.5f;
+    if (!o->owner_0c->player_id)
         lim += 1.5f;
     if (stance_169 == 2 && order_28 != 0x2bd && d > lim)
         return 0;
     if (stance_169 == 1) {
-        if (order_28 == 0x2c7 && ((S62AUnit*)unit_04)->V_2C4() == 1) {
-            float dd = ((S62AUnit*)unit_04)->Dist_200(o->Pos_23C());
-            if (((S62AUnit*)unit_04)->Range_128() + 5.0f < dd)
+        if (order_28 == 0x2c7 && unit_04->PathFlag_492180() == 1) {
+            float dd = unit_04->PathDist_48E710(o->Position_407CB0());
+            if (unit_04->F_474800() + 5.0f < dd)
                 return 0;
         } else if (F_419810() == 1) {
-            float dd = (path_180)->Dist_4A71D0(o->Pos_23C());
-            if (((S62AUnit*)unit_04)->Range_128() + 5.0f < dd)
+            float dd = (path_180)->Dist_4A71D0(o->Position_407CB0());
+            if (unit_04->F_474800() + 5.0f < dd)
                 return 0;
-        } else if (((S62AUnit*)unit_04)->Range_128() + 5.0f < d)
+        } else if (unit_04->F_474800() + 5.0f < d)
             return 0;
     }
-    S62AUnit* u = (S62AUnit*)unit_04;
-    if (!u->owner_0c->id_9c)
+    C_vt61CE24* u = unit_04;
+    if (!u->owner_0c->player_id)
         return 0;
-    if (o->type_08->type_04 == 0x50 && o->f21d)
+    if (o->master_08->type_04 == 0x50 && ((C_vt627428*)o)->field_21D)
         return 0;
-    if (u->f48 < 2)
+    if (u->object_state_48 < 2)
         return 0;
-    if (u->type_08->cls_16 == 0x33 && !u->owner_0c->F_48F970())
+    if (u->master_08->cls_16 == 0x33 && !u->owner_0c->Get_48F970())
         return 0;
-    T61CE24Action* a = ((S62AUnit*)unit_04)->actions_130->Cur_406170();
+    T61CE24Action* a = unit_04->actions_130->Cur_406170();
     if (a && (a->type_04 == 0x7d || a->type_04 == 0x7c))
         return 0;
-    int uid = ((S62AUnit*)unit_04)->type_08->id_10;
-    int oc = o->type_08->cls_16;
+    int uid = unit_04->master_08->id_10;
+    int oc = o->master_08->cls_16;
     if (uid == 0x1a6 || uid == 0x23 || uid == 0x224) {
         if (oc == 3 || oc == 0x1b || oc == 0x27 || oc == 0x31 || oc == 0x34)
             return 1;
         return 0;
     }
-    short uc = ((S62AUnit*)unit_04)->type_08->cls_16;
+    short uc = unit_04->master_08->cls_16;
     if (uc != 0x36 && uc != 0x33)
         return 1;
     if (oc == 3 || oc == 0x1b || oc == 0x27 || oc == 0x31 || oc == 0x34 || oc == 0x36 || oc == 0x33)
@@ -163,7 +164,7 @@ int C_vt62A7F0::Accepts_589290(int a)
 MATCH_FUNC(0x5892D0)
 int C_vt62A7F0::Act_5892D0(int a)
 {
-    if (!((T62A7F0Unit*)unit_04)->Busy_D8() && ((T62A7F0Unit*)unit_04)->type_08->cls_16 != 0x36)
+    if (!((T62A7F0Unit*)unit_04)->Busy_D8() && unit_04->master_08->cls_16 != 0x36)
         return Flee_416610(a, -1);
     return 0;
 }
@@ -183,14 +184,14 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
     case 0x1fe:
     case 0x200:
         if (n->type_8 == 0x200) {
-            if (!((S62AUnit*)unit_04)->owner_0c->F_48F970())
+            if (!unit_04->owner_0c->Get_48F970())
                 break;
-            if (((S62AUnit*)unit_04)->Range_128() < 1.0f)
+            if (unit_04->F_474800() < 1.0f)
                 break;
             if (TargetType_412C10() == 3 || TargetType_412C10() == 0x1b || TargetType_412C10() == 0x27
                 || TargetType_412C10() == 0x31 || TargetType_412C10() == 4)
                 break;
-            if (((S62AUnit*)unit_04)->owner_0c->f16c5 > rand_5FCA45() * 100 / 0x7fff)
+            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c5 > rand_5FCA45() * 100 / 0x7fff)
                 break;
         }
         if (action_30 == 0x258 || n->type_8 == 0x1fe) {
@@ -198,10 +199,10 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
             int f;
             if (n->type_8 == 0x1fe) {
                 f = 1;
-                r = ((S62AUnit*)unit_04)->Range_12C();
+                r = unit_04->Slot_12C();
             } else {
                 f = 0;
-                r = ((S62AUnit*)unit_04)->Range_128();
+                r = unit_04->F_474800();
             }
             int id = n->p1_c;
             if (id == -1 || n->type_8 != 0x1fe)
@@ -211,11 +212,11 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
         }
         return 2;
     case 0x1f4:
-        if (((S62AUnit*)unit_04)->type_08->cls_16 != 0x33 || !((S62AUnit*)unit_04)->owner_0c->F_48F970())
+        if (unit_04->master_08->cls_16 != 0x33 || !unit_04->owner_0c->Get_48F970())
             break;
         NotifyGroup_413580((S413Note*)n);
         if (n->p2_10 <= 0) {
-            ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+            unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
             F_419700(t);
             return 4;
         }

@@ -17,7 +17,7 @@ public:
 MATCH_FUNC(0x586A00)
 C_vt62A298_586A00::C_vt62A298_586A00(int a, int b) : C_cluster_411D20(a, b)
 {
-    if (((S62AUnit*)a)->type_08->cls_16 == 2) {
+    if (((C_vt61CE24*)a)->master_08->cls_16 == 2) {
         count_164 = 7;
         types_160 = new int[7];
         if (types_160) {
@@ -57,20 +57,20 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
     case 0x20f:
         {
             int r = rand_5FCA45() * 100 / 0x7fff;
-            if (((S62AUnit*)unit_04)->owner_0c->stance_16c4 > r)
+            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c4 > r)
                 return 2;
         }
         break;
     case 0x202:
         if (action_30 == 0x267) {
             int id;
-            if (((S62AUnit*)unit_04)->type_08->cls_16 == 2)
+            if (unit_04->master_08->cls_16 == 2)
                 id = V_3C(-1, 0, 2, 0x2d, -1, 0);
             else
                 id = V_3C(-1, 0, 2, 0x54, -1, 0);
             if (id != -1 && V_78(id, 1) == 1)
                 return 6;
-            if (((S62AUnit*)unit_04)->type_08->cls_16 == 2)
+            if (unit_04->master_08->cls_16 == 2)
                 id = V_3C(-1, 1, 2, 0x2d, -1, 0);
             else
                 id = V_3C(-1, 1, 2, 0x54, -1, 0);
@@ -95,20 +95,20 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
     }
     NotifyGroup_413580((S413Note*)n);
     if (n->p2_10 <= 0) {
-        ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+        unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
         F_419700(t);
         return 4;
     }
-    if (num_a0 == 0 || ((S62AUnit*)unit_04)->owner_0c->F_48F970() == 1)
-        ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
-    if (!Contains(n->caller_0) && !((S62AUnit*)unit_04)->owner_0c->F_48F970() && target_34 != n->caller_0)
+    if (num_a0 == 0 || unit_04->owner_0c->Get_48F970() == 1)
+        unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
+    if (!Contains(n->caller_0) && !unit_04->owner_0c->Get_48F970() && target_34 != n->caller_0)
         CallForHelp_417250(n->caller_0);
     AddUnique(n->caller_0);
-    ((S62AUnit*)unit_04)->SetByte_108(1);
-    if (!((S62AUnit*)unit_04)->owner_0c->F_48F970() && order_28 != -1)
+    unit_04->SetByte_52BC90(1);
+    if (!unit_04->owner_0c->Get_48F970() && order_28 != -1)
         return 2;
     if (action_30 != 0x262) {
-        V_10(((S62AUnit*)unit_04)->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 0, field_2c);
+        V_10(unit_04->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 0, field_2c);
         V_54(1);
     }
     Flee_A0(1, -1);
@@ -120,18 +120,18 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
 MATCH_FUNC(0x586EF0)
 int C_vt62A298::Update_586EF0(int a1)
 {
-    if (((S62AUnit*)unit_04)->owner_0c->F_48F970()) {
+    if (unit_04->owner_0c->Get_48F970()) {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            S62AObj* obj = ((S62AObj*)((S62AUnit*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
+            C_vt61CE24* obj = ((C_vt61CE24*)unit_04->owner_0c->world_8c->GetObject_5EA420(id));
             if (obj) {
-                float r = (float)((S62AUnit*)unit_04)->Get_118() * 7.0f;
-                float dx = obj->x_38 - ((S62AUnit*)unit_04)->x_38;
-                float dy = obj->y_3c - ((S62AUnit*)unit_04)->y_3c;
+                float r = unit_04->Get_48E2D0() * 7.0f;
+                float dx = obj->world_x_38 - unit_04->world_x_38;
+                float dy = obj->world_y_3c - unit_04->world_y_3c;
                 float len = (float)sqrt(dy * dy + dx * dx);
                 float sx = -(dx / len * r);
                 float sy = -(dy / len * r);
-                V_98(sx + ((S62AUnit*)unit_04)->x_38, sy + ((S62AUnit*)unit_04)->y_3c, ((S62AUnit*)unit_04)->z_40, 1);
+                V_98(sx + unit_04->world_x_38, sy + unit_04->world_y_3c, unit_04->world_z_40, 1);
                 return 6;
             }
         }

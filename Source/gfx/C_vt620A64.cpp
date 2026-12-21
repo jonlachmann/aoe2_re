@@ -3500,7 +3500,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
             for (int k = 0; k < form_F0->count_04; k++) {
                 C_vt61CE24* u = World()->GetObject_5EA420(s[k].id_00);
                 if (u && u->AI_52BDA0() && CanJoin_46C4B0(s[k].id_00)
-                    && ((C_vt61D890*)u->AI_52BDA0())->AcceptsTarget_4C((S413Obj*)t)) {
+                    && ((C_vt61D890*)u->AI_52BDA0())->AcceptsTarget_4C(t)) {
                     Vector3 d;
                     d = s[k].pos_1c - u->Position_407CB0();
                     float m = (float)sqrt(d.x * d.x + d.z * d.z);

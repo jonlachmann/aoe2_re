@@ -3168,7 +3168,7 @@ int C_vt627428::Task_535CE0(int id, int a2)
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
 // then pick the AI class by the master's class (+0x16) and id (+0x10).
 #ifndef MATCHED_NATIVE
-class S62AUnit;
+class C_vt61CE24;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
 AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
@@ -3183,7 +3183,7 @@ AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
 AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
 AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(S62AUnit* a, int b))
+AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(C_vt61CE24* a, int b))
 class Del535EE0 { public: virtual ~Del535EE0(); };
 MATCH_FUNC(0x535EE0)
 void C_vt627428::MakeAI_535EE0()
@@ -3197,7 +3197,7 @@ void C_vt627428::MakeAI_535EE0()
     if (cls == 0x36 || cls == 0x33 || m->f10 == 0x23 || m->f10 == 0x1a6 || m->f10 == 0x224 ||
         m->f10 == 0x118 || m->f10 == 0x226 || m->f10 == 0x24c || m->f10 == 0x24 ||
         m->f10 == 0x117 || m->f10 == 0x21e) {
-        ai_int_6c = (int)new C_vt62A7F0_588CF0((S62AUnit*)this, 10);
+        ai_int_6c = (int)new C_vt62A7F0_588CF0((C_vt61CE24*)this, 10);
     } else {
         switch (cls) {
         case 1:

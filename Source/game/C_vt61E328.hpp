@@ -105,7 +105,7 @@ public:
     virtual void slot_088();
     virtual void slot_089();
     virtual void slot_090();
-    virtual void slot_091();
+    virtual void __cdecl Log_16C(char* text);   // +0x16C (0x4378C0 empty `ret`: cdecl)
     virtual void V_170(int a, int b, int c, int d, int e, int f); // +0x170
     virtual void slot_093();
     virtual void slot_094();

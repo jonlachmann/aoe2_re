@@ -17,6 +17,7 @@
 class C_vt627094;
 class C_vt61CE24;
 class Vector3;
+struct Point3i;
 struct T48CF00Tile;
 class T61CE24AI;
 
@@ -205,13 +206,13 @@ public:
     virtual float Get_408BC0();                                                // +0x160 0x52C610 (unit 0x408BC0)
     virtual bool IsIdle_408A00();                                                   // +0x164 0x407B30 (unit 0x408A00)
     virtual void Log_168(char *, ...);                                           // +0x168 627094 52BCA0
-    virtual void slot_091();                                                   // +0x16C 0x4378C0
+    virtual void __cdecl Log_16C(char* text);                                  // +0x16C 0x4378C0 (empty `ret`: cdecl, the caller pops)
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f);           // +0x170 0x407BF0
     virtual int MoveTo_4360A0(float, float, float, int);                         // +0x174 61E328 4360A0
     virtual int Slot_178(int, int);                                              // +0x178 61E328 435EB0 627844 5382B0 (UseUnit_5382B0: name clashes with a non-virtual body)
     virtual int M_407C30(float a, float b, float c, float d, int e, int f);            // +0x17C 0x407C30
     virtual int Attack_436240(int, int, int);                                    // +0x180 61E328 436240
-    virtual void Slot_184(int, int);                                             // +0x184 61E328 436220 627844 538470
+    virtual int Slot_184(int a1, int a2);                                         // +0x184 (base 0x407C00: return 0) 61E328 436220 627844 538470
     virtual void slot_098();                                                   // +0x188 0x407C00
     virtual int Slot_18C(int, int);                                              // +0x18C 627844 5354D0 (Task_5354D0: name clashes with a non-virtual body)
     virtual int Slot_190(int, int);                                              // +0x190 61E328 436500
@@ -225,11 +226,11 @@ public:
     virtual int Slot_1B0(float, float, float, int);                              // +0x1B0 61E328 436900
     virtual int Slot_1B4();                                                      // +0x1B4 61E328 436AF0
     virtual int Slot_1B8();                                                      // +0x1B8 61E328 436B20
-    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, int a6);   // +0x1BC 0x407C30 (unit 0x48D820)
-    virtual int Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x41A070 (unit 0x48D790)
-    virtual int Path_48D8D0(int id, int a2, float* out);                       // +0x1C4 0x407C20 (unit 0x48D8D0)
+    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6);   // +0x1BC 0x407C30 (unit 0x48D820)
+    virtual int Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x41A070 (unit 0x48D790)
+    virtual int Path_48D8D0(int id, float a2, float* out);                       // +0x1C4 0x407C20 (unit 0x48D8D0)
     virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x407C30 (unit 0x48DA30)
-    virtual int Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12); // +0x1CC 0x41A080 (unit 0x48DC00)
+    virtual int Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, void* a12); // +0x1CC 0x41A080 (unit 0x48DC00)
     virtual int Line_48DCD0(int a1, float* x, float* y, void* pts);            // +0x1D0 0x407C10 (unit 0x48DCD0)
     virtual void slot_117();                                                   // +0x1D4 0x407C30
     virtual void slot_118();                                                   // +0x1D8 0x407C40

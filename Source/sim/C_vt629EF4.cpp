@@ -205,7 +205,7 @@ public:
     virtual void u_0C0(); virtual void u_0C4(); virtual void u_0C8(); virtual void u_0CC(); virtual void u_0D0(); virtual void u_0D4(); virtual void u_0D8(); virtual void u_0DC();
     virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC(); virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC();
     virtual void u_100(); virtual void u_104(); virtual void u_108(); virtual void u_10C(); virtual void u_110(); virtual void u_114();
-    virtual double Get_118();        // +0x118 (0x48E2D0)
+    virtual float Get_118();        // +0x118 (0x48E2D0)
     virtual float Get_11C();         // +0x11C
     virtual void u_120(); virtual void u_124();
     virtual float Range_128();       // +0x128
@@ -220,7 +220,7 @@ public:
     virtual float Dist_200(Vector3 p);   // +0x200
     virtual void u_204(); virtual void u_208(); virtual void u_20C(); virtual void u_210(); virtual void u_214(); virtual void u_218(); virtual void u_21C();
     virtual void u_220(); virtual void u_224(); virtual void u_228(); virtual void u_22C(); virtual void u_230(); virtual void u_234(); virtual void u_238();
-    virtual S62A544Pt Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
+    virtual Point3i Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
     virtual void u_240(); virtual void u_244(); virtual void u_248(); virtual void u_24C(); virtual void u_250(); virtual void u_254(); virtual void u_258(); virtual void u_25C();
     virtual void u_260(); virtual void u_264(); virtual void u_268(); virtual void u_26C(); virtual void u_270(); virtual void u_274(); virtual void u_278(); virtual void u_27C();
     virtual void u_280(); virtual void u_284(); virtual void u_288(); virtual void u_28C(); virtual void u_290(); virtual void u_294(); virtual void u_298(); virtual void u_29C();
@@ -270,7 +270,7 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
         C_vt62B198* t = unit_04->type_08;
         if (t->cls_16 == 0xd) {
             short id = t->id_10;
-            if ((id == 0x23 || id == 0x1a6 || id == 0x224) && (float)o->Get_118() > 0.0f)
+            if ((id == 0x23 || id == 0x1a6 || id == 0x224) && o->Get_118() > 0.0f)
                 return 0;
         }
         if (IsClass_583F60((char*)o) && !IsClass_583F60((char*)unit_04)) {
@@ -472,7 +472,7 @@ int C_vt62A544::Update_588090(int a1)
                     if (tgt != -1) {
                         C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(tgt);
                         if (obj) {
-                            float r = (float)unit_04->Get_118() * 3.0f;
+                            float r = unit_04->Get_118() * 3.0f;
                             float dx = obj->world_x_38 - unit_04->x_38;
                             float dy = obj->world_y_3c - unit_04->y_3c;
                             float len = (float)sqrt(dy * dy + dx * dx);

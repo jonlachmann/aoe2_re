@@ -36,6 +36,9 @@ public:
     Vector3& operator+=(const Vector3& o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 
+// Integer tile point passed by value (the +0x1C0 / +0x1CC path slots: the callers push a 12-byte struct).
+struct Point3i { int x, y, z; };
+
 // 3x4 float matrix (rotation about an axis).
 class Matrix3 {
 public:
@@ -332,11 +335,11 @@ public:
     virtual bool IsIdle_408A00();                                // +0x164 0x408A00
     virtual void M_407BF0(int a, int b, int c, int d, int e, int f); // +0x170 0x407BF0
     virtual int M_407C30(float a, float b, float c, float d, int e, int f); // +0x17C 0x407C30
-    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, int a6); // +0x1BC 0x48D820
-    virtual int Path_48D790(int a1, int a2, int a3, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
-    virtual int Path_48D8D0(int id, int a2, float* out);        // +0x1C4 0x48D8D0
+    virtual int Path_48D820(int id, float a2, int a3, int a4, int a5, char a6); // +0x1BC 0x48D820
+    virtual int Path_48D790(Point3i pos, float a4, int a5, int a6, int a7, int a8, int a9); // +0x1C0 0x48D790
+    virtual int Path_48D8D0(int id, float a2, float* out);        // +0x1C4 0x48D8D0
     virtual int Path_48DA30(int id, int a2, int a3, int a4, int a5, void* a6); // +0x1C8 0x48DA30
-    virtual int Path_48DC00(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+    virtual int Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, int a8,
                             int a9, int a10, int a11, void* a12); // +0x1CC 0x48DC00
     virtual int Line_48DCD0(int a1, float* x, float* y, void* pts); // +0x1D0 0x48DCD0
     virtual int Line_48E120(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC 0x48E120

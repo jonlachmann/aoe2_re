@@ -64,7 +64,7 @@ int C_vt62A460::Notify_587470(S62ANote* n, unsigned long t)
     case 0x20f:
         {
             int r = rand_5FCA45() * 100 / 0x7fff;
-            if (((S62AUnit*)unit_04)->owner_0c->stance_16c4 > r)
+            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c4 > r)
                 return 2;
         }
         break;
@@ -75,19 +75,19 @@ int C_vt62A460::Notify_587470(S62ANote* n, unsigned long t)
     }
     NotifyGroup_413580((S413Note*)n);
     if (n->p2_10 <= 0) {
-        ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x209, n->caller_0, 0, 0);
+        unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x209, n->caller_0, 0, 0);
         F_419700(t);
         return 4;
     }
-    ((S62AUnit*)unit_04)->owner_0c->Notify_11C(((S62AUnit*)unit_04)->id_04, ((S62AUnit*)unit_04)->id_04, 0x201, n->caller_0, 0, 0);
-    if (!Contains(n->caller_0) && !((S62AUnit*)unit_04)->owner_0c->F_48F970() && target_34 != n->caller_0)
+    unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
+    if (!Contains(n->caller_0) && !unit_04->owner_0c->Get_48F970() && target_34 != n->caller_0)
         CallForHelp_417250(n->caller_0);
     AddUnique(n->caller_0);
-    ((S62AUnit*)unit_04)->SetByte_108(1);
-    if (!((S62AUnit*)unit_04)->owner_0c->F_48F970() && order_28 != -1)
+    unit_04->SetByte_52BC90(1);
+    if (!unit_04->owner_0c->Get_48F970() && order_28 != -1)
         return 2;
     if (action_30 != 0x262) {
-        V_10(((S62AUnit*)unit_04)->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 0, field_2c);
+        V_10(unit_04->id_04, order_28, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 0, field_2c);
         V_54(1);
     }
     Flee_A0(1, -1);
