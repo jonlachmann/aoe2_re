@@ -5666,6 +5666,8 @@ void C_scr_sed::Setup_50E2C0()
 // row/inner loop, `i++` in the for header, `self->`: 21..29.
 // Tried scoped d54 local for below/call (30), move below assignment after field_d54 call (67),
 // swap half/below decl order (30), move below assignment before GetHeight computation (68); guided_search 30 -> 30.
+// wave 6 2026-12-21: block-local k, `field_a54[i++]`, `i++` in the for header, a do-while for either
+// loop, `field_a54[i - 7]` for a38, a `q = &field_a54[i]` pointer: 21..25 (the per-row base stays).
 WIP_FUNC(0x511830)
 void C_scr_sed::Layout_511830()
 {
@@ -9278,6 +9280,8 @@ enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymP
 // `return 0` epilogues become one `je` target at the end instead of the original's inline copies;
 // the chain's else-arm shape keeps them inline but lays the abe0 arm last. Return/goto spellings of
 // the three exits (12 combinations): no change.
+// wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
+// exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
 WIP_FUNC(0x51A2E0)
 int C_scr_sed::ExportStrings_51A2E0()
 {

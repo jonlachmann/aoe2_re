@@ -91,6 +91,9 @@ public:
 // wave 4's `int* pn = &n`). Left: the original's ya+1 goes to a second register (`lea eax,[ecx+1]`),
 // ours `inc ecx`; the x arm's `i > xa + 1` is `inc ecx` in both. `ya + 1 < j` 6, `*pya + 1 < j` 5,
 // identity/pointer inline accessors on ya, `1 + ya`, `ya < j - 1`: 3..6.
+// wave 6 2026-12-21: ralog -l of the plain `j > ya + 1`: ya has its own range (ecx) and the reload
+// plus the add are coalesced into it (no local pick at all), so the original's separate `lea eax`
+// is a different range shape for ya, not an rr pick; swapcmp/zsweep/hoistdecl: no change.
 WIP_FUNC(0x4C3110)
 unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, int x, int y)
 {

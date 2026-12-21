@@ -233,6 +233,9 @@ struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
 // W5-06: the merge survives unsigned/long store or operand casts, `(&x)->`,
 // `*(int*)((char*)&s+0x2c)`, map/width temps, `continue` instead of `break`,
 // an explicit default and a dead-store temp (all 85 lines).
+// wave 6 2026-12-21: jtcmp confirms it: the -2 switch's original dword table has 4 entries (ours 3 + a
+// byte table): 0x3B/0x42 and 0x66 own separate heads. Reading the map or w_08 through an inline
+// accessor or a block local in one arm only (12 variants) still merges the two bodies.
 WIP_FUNC(0x4CA540)
 void C_vt623AE4::InitObjects_4CA540()
 {

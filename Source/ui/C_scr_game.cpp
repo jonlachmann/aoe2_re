@@ -458,6 +458,8 @@ static inline void Link4D70(G4D70Msg* a, G4D70Msg* b, G4D70Msg* c) { a->f_390 = 
 // wave 5 2026-12-21 (blk 15 -> 8): the first f_116c->f_dc test through an inline accessor
 // (accg sweep; all three sites also 8, the second or third alone 15).
 static inline int Dc116c_4D70C0(C_scr_game_4D70C0* t) { return t->f_116c->f_dc; }
+// wave 6 2026-12-21: the first-region diff is the f_11a8 block (the f_1134 block already matches: the
+// original loads [edi] into edi and copies it to ecx); slot pointer / `G4D70Pnl* p` forms there: 8..13.
 WIP_FUNC(0x4D70C0)
 C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
 {
@@ -3213,6 +3215,9 @@ void C_scr_game::SetPlayer_4DF230(int unused, int id)
 // (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
 // in the condition, `changed` reused as the pointer (second def): no change.
 extern int g_740680;
+// wave 6 2026-12-21: no change (3) from a `int* pp = &player_1214` / `SGSelObj**` slot pointer, an
+// `int sel` copy, inline Own()/Sel() helpers taking o, `if (player_1214) { o = ..; if (..) {..; return;} }`
+// with the else tail after it, `o != 0`, swapped compares and zero-test spellings (swapcmp/zsweep).
 WIP_FUNC(0x4DF6B0)
 void C_scr_game::TrackSelected_4DF6B0()
 {
@@ -3704,6 +3709,7 @@ extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade);
 // `if (state == 2) goto big; if (Get9AA()) { if (st != 2 && st != 4) goto big; if (array_1095[..]) goto
 // big; } font = Font(0xb); goto fdone; big: font = Font(8); fdone:` the push layout is the original's,
 // but the sub_4D6FC0 args take one rr pick less and array_1095's SIB flips (23); plain if/else 29.
+// wave 6 2026-12-21: `self`/slot pointer/`T51E7F0Entry* sh` for the two shape_1054 reads: 19..65.
 WIP_FUNC(0x4E03B0)
 void C_scr_game::ShowScores_4E03B0()
 {

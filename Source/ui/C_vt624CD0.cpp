@@ -405,6 +405,8 @@ static inline int Missions_4E9C20(T464FD0* t, char*** out, int* sel)
 }
 // wave 3 2026-12-21 (blk 42 -> 38): the player profile through an inline accessor at all three sites.
 static inline T464FD0* PP_4E9C20() { return g_6645c4->playerProfile_1C; }
+// wave 6 2026-12-21: the `n <= 0` exit as `if (n > 0) {..}` or a goto to the end gives the same code
+// (the late ebx save stays): 38.
 WIP_FUNC(0x4E9C20)
 void C_vt624CD0::BuildButtons_4E9C20()
 {

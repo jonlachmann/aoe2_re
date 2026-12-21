@@ -107,6 +107,8 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // W9-5: ralog: with an `int v` local, v gets ecx (prio 56) and no #-1 constant
 // candidate exists at all; the original's edi=-1 needs >=3 weighted -1 uses. Park.
 // Parked 2026-12-16: 7 diff (jump-table noise ~16 lines), edi=-1 needs >=3 weighted -1 uses; named -1/local/table forms tried.
+// wave 6 2026-12-21: `v = (t > -1) ? t : -1; if (v != -1)`, `-1 < t`, an `int v = -1` bound, a dummy
+// else: 5..22; hoistdecl (every block local at function scope): 5.
 WIP_FUNC(0x4C9C30)
 void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
 {
