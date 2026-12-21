@@ -3840,6 +3840,9 @@ void C_TribeTechHelpScreen::DrawHighlight_458960()
 // blk-near 2026-12-18: 3 tries + guided_search baseline --force no gain (blk 57);
 // added iy local (66), moved ix decl earlier (63), moved y/b before clip test (108).
 // 2026-12-21 wave 5 (57 -> 51): `step = k;` before the colour in the +0x200 switch cases.
+// 2026-12-21 wave 6 (51 -> 45): the icon y `fe64 + y` named once (`int py`, namesub2) before the
+// +0x1FC switch; the original reads +0xE64 early too (before the clip test, into a frame slot).
+// An early `iy = fe64` (60), y before the clip test (97..107), px = ix + x as well (70): worse.
 WIP_FUNC(0x459090)
 void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
 {
@@ -3880,6 +3883,7 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
         pic = shp_1c4c;
     else
         pic = shp_1c50;
+    int py = fe64 + y;
     int sel;
     switch (cell.f1fc) {
     case 2:
@@ -3926,13 +3930,13 @@ void C_TribeTechHelpScreen::DrawNodePic_459090(TTechCell cell)
     if (shp_1c58) {
         shp_1c58->Draw_51EFF0(render_area_20, x, y, sel + step * 2, 0);
         if (pic && cell.f10 >= 0)
-            pic->Draw_51EFF0(render_area_20, ix + x, fe64 + y, cell.f10, 0);
+            pic->Draw_51EFF0(render_area_20, ix + x, py, cell.f10, 0);
         if (cell.f1fc == 3)
             shp_1c58->Draw_51EFF0(render_area_20, x, y, 6, 0);
     } else {
         render_area_20->FillRect_461490(x, y, r, b, c);
         if (pic && cell.f10 >= 0)
-            pic->Draw_51EFF0(render_area_20, ix + x, fe64 + y, cell.f10, 0);
+            pic->Draw_51EFF0(render_area_20, ix + x, py, cell.f10, 0);
     }
 }
 
