@@ -900,13 +900,18 @@ int Fact_553960(int index)
 // only esi/edi swapped): what-if says pure priority (t 16 needs >= 19, or i 18 <= 15).
 // `index--; ... Open(index)` gives the right roles but dec/js instead of lea/test/jl.
 // No t, id modified in place, Map(-399), noi CSE, split arms, permute: no change.
+// 2026-12-21 wave 6 (6 -> 4, both twins): `int t = id;` first (both args loaded up front) plus the Can
+// object in a local `g`: one more live range in the Can block raises t (prio 16 -> 18, ties i at 18 and
+// wins on its later redefinition), so the roles are right. Left: g's load is scheduled before the pushes
+// (orig: `mov ecx,[0x741f68]` right before the call). An inline Me() accessor, g before the s test, m/Map
+// spellings: 8..13.
 WIP_FUNC(0x5539E0)
 int Fact_5539E0(int index, int id)
 {
+    int t = id;
     int i = index - 1;
     if (i < 0 || i >= 2)
         return 0;
-    int t = id;
     if (t != 0x48 && t != 0x75 && t != 0x9b && t != -399)
         return 0;
     if (t == -399) {
@@ -919,17 +924,18 @@ int Fact_5539E0(int index, int id)
     EJ_Slot553* s = g_ej_741f60->Open_5628D0(i);
     if (!s)
         return 0;
-    return (unsigned char)g_ej_741f68->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 1);
+    EJ_Me552* g = g_ej_741f68;
+    return (unsigned char)g->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 1);
 }
 
-// Same register swap as 0x5539E0.
+// Same register swap as 0x5539E0 (wave 6: same fix, 6 -> 4, same g-load scheduling left).
 WIP_FUNC(0x553A80)
 int Fact_553A80(int index, int id)
 {
+    int t = id;
     int i = index - 1;
     if (i < 0 || i >= 2)
         return 0;
-    int t = id;
     if (t != 0x48 && t != 0x75 && t != 0x9b && t != -399)
         return 0;
     if (t == -399) {
@@ -942,7 +948,8 @@ int Fact_553A80(int index, int id)
     EJ_Slot553* s = g_ej_741f60->Open_5628D0(i);
     if (!s)
         return 0;
-    return (unsigned char)g_ej_741f68->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 0);
+    EJ_Me552* g = g_ej_741f68;
+    return (unsigned char)g->Can_59F7F0(t, 0, (float)s->f14, 1, 1, 0);
 }
 
 MATCH_FUNC(0x553B20)
@@ -1968,7 +1975,7 @@ extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90,
 // offsets give the original's. Every name declared above (here or in an
 // included header) shifts it. The enum costs enumerators + 1 numbers; size it
 // so local `a` of sub_556D50 has number mod 64 == 34 (33..44 all match).
-enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14, kSymPad556D50_15, kSymPad556D50_16 };
+enum SymPad_556D50 { kSymPad556D50_0, kSymPad556D50_1, kSymPad556D50_2, kSymPad556D50_3, kSymPad556D50_4, kSymPad556D50_5, kSymPad556D50_6, kSymPad556D50_7, kSymPad556D50_8, kSymPad556D50_9, kSymPad556D50_10, kSymPad556D50_11, kSymPad556D50_12, kSymPad556D50_13, kSymPad556D50_14 };
 MATCH_FUNC(0x556D50)
 void __cdecl sub_556D50(int skip, int useTable, int table)
 {
