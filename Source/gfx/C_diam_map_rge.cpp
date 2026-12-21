@@ -1008,6 +1008,8 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // 2026-12-21 wave 6 (69 -> 67): the permuter's `fp1 = &r->x_02` slot pointer removed and guided
 // search's `left <= x1` back to `x1 >= left`. Re-reading player_fc for the line index in 8 sum orders:
 // 71..77.
+// 2026-12-21 wave 6 (67 -> 41): no left/right locals in the edge rows; the span ends are written out like the
+// middle rows' tests (unname sweep: left alone 53, both 41).
 WIP_FUNC(0x445270)
 void C_diam_map_rge::DrawView_445270()
 {
@@ -1045,13 +1047,11 @@ void C_diam_map_rge::DrawView_445270()
         int x0 = view_x0_118;
         int x1 = view_x1_120;
         if (y == view_y0_11c || y == view_y1_124) {
-            int right = r->x_02 + x_0c + r->f4;
-            int left = r->x_02 + x_0c;
-            if (x0 < right && x1 >= left) {
-                if (x0 < left)
-                    x0 = left;
-                if (x1 >= right)
-                    x1 = right - 1;
+            if (x0 < r->x_02 + x_0c + r->f4 && x1 >= r->x_02 + x_0c) {
+                if (x0 < r->x_02 + x_0c)
+                    x0 = r->x_02 + x_0c;
+                if (x1 >= r->x_02 + x_0c + r->f4)
+                    x1 = r->x_02 + x_0c + r->f4 - 1;
                 render_area_20->HLine_461370(x0, y, x1 - x0 + 1, 0xff);
             }
         } else {
