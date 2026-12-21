@@ -1612,15 +1612,15 @@ int C_view::GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort)
 // whichever needs fewer) that 0x5D45E0 blits one per call. The clip origin
 // is latched in +0x300/+0x304.
 struct ViewScroll {               // 32 bytes, +0x2F0 table
-    ViewRect src;                 // +0x00 source rect (clip-relative)
-    ViewRect dst;                 // +0x10 destination (left/top used)
+    TRect src;                 // +0x00 source rect (clip-relative)
+    TRect dst;                 // +0x10 destination (left/top used)
 };
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x5D42B0)
-void C_view::Sub_5D42B0(ViewRect* area, ViewRect* old, int dx, int dy)
+void C_view::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
 {
-    ViewRect r = *area;
+    TRect r = *area;
     int step_x = 0;
     int step_y = 0;
     int whole = 0;
@@ -1716,7 +1716,7 @@ void C_view::Sub_5D42B0(ViewRect* area, ViewRect* old, int dx, int dy)
 struct ViewSurface;
 struct ViewSurfaceVt {            // IDirectDrawSurface
     void* s00[7];
-    long(__stdcall* BltFast)(ViewSurface* self, int x, int y, ViewSurface* src, ViewRect* rc,
+    long(__stdcall* BltFast)(ViewSurface* self, int x, int y, ViewSurface* src, TRect* rc,
                              int flags);   // +0x1C
     void* s20[5];
     long(__stdcall* GetBltStatus)(ViewSurface* self, int flags);   // +0x34
@@ -1734,7 +1734,7 @@ void C_view::Sub_5D45E0(int force)
     int i = ++cur_scroll_2fc;
     if (scrolls_2f0 && i >= 0 && i < num_scrolls_2f4) {
         ViewScroll* s = &scrolls_2f0[i];
-        ViewRect rc;
+        TRect rc;
         rc.top = s->src.top + scroll_oy_304;
         rc.left = s->src.left + scroll_ox_300;
         rc.bottom = s->src.bottom + scroll_oy_304 + 1;
@@ -1772,9 +1772,9 @@ extern ViewMousePtr* g_66db7c;
 WIP_FUNC(0x5D46C0)
 void C_view::Draw_5D46C0()
 {
-    ViewRect r2;
-    ViewRect r1;
-    ViewRect dst;
+    TRect r2;
+    TRect r1;
+    TRect dst;
 
     g_77222c = 0;
     if (this->table_108 == 0) {
@@ -1804,7 +1804,7 @@ void C_view::Draw_5D46C0()
         short dx = this->scroll_x - old_sx;
         short dy = this->scroll_y - old_sy;
         if (dx != 0 || dy != 0) {
-            ViewRect src;
+            TRect src;
             dst.left = 0;
             dst.right = this->width_14 - 1;
             dst.top = 0;
@@ -2090,7 +2090,7 @@ void C_view::Sub_5D4DC0()
 MATCH_FUNC(0x5D5050)
 void C_view::DrawView_5D5050(unsigned char fn, TDrawArea* area)
 {
-    ViewRect r;
+    TRect r;
     if (area)
         this->area_100 = area;
     else

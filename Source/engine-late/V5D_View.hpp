@@ -131,7 +131,7 @@ public:
     short Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r);
     void Run_5D5050(unsigned char fn, V5D_DrawArea* area);
     int Pick_5D6140(unsigned char fn, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-    int DrawTerrain_5D6B70(unsigned char flag, V5D_Rect r);
+    int DrawTerrain_5D6B70(unsigned char flag, TRect r);
     int Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1);
     int Hit_5DA370(V5D_Tile* tile, short sx, short sy, short tx, short ty, int* pt);
     void Elev_5DB280(int* h, int* out, int* n);

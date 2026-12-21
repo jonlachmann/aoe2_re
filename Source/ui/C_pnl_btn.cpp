@@ -91,7 +91,7 @@ void C_pnl_btn::Destroy_4AF270()
 }
 
 MATCH_FUNC(0x4A0750)
-void C_vt621F6C::slot02_4A0750(TPanelRect r)
+void C_vt621F6C::slot02_4A0750(TRect r)
 {
     this->SetPosSize_0C(r.left, r.top, r.right - r.left + 1, r.bottom - r.top + 1);
 }

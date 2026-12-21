@@ -8,12 +8,7 @@
 #include "Function.hpp"
 
 struct S599FD0Item;
-struct S59A0Rect {
-    int f0;
-    int f1;
-    int f2;
-    int f3;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 #include "ui/C_vt6213C0.hpp"
 
@@ -49,11 +44,11 @@ public:
     void Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain);
     bool M_59B730(int x0, int y0, int x1, int y1, int a5);
     bool M_59B780(int x0, int y0, int x1, int y1, char kind);
-    bool M_59A080(S59A0Rect r);
-    int M_59A0C0(int x, int y, S59A0Rect r);
+    bool M_59A080(TRect r);
+    int M_59A0C0(int x, int y, TRect r);
     void SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, float a9, int a10);
-    S59A0Rect ItemRect_599FD0(S599FD0Item* item);
+    TRect ItemRect_599FD0(S599FD0Item* item);
     S599FD0Item* FindTileObj_599E60(int a1, int a2);
     void Step_59A240(int x, int y, int dir);
     int Opposite_59A3B0(int dir);

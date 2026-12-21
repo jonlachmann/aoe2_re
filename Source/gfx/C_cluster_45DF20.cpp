@@ -314,7 +314,7 @@ int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
 }
 
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, PaletteEntry* pe);
-extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, T45DFRect* r);
+extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, TRect* r);
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, int* pt);
 
 // 0x45E4C0 — open the DirectDraw device: store the arguments, refuse
@@ -578,7 +578,7 @@ void C_cluster_45DF20::Release_45EA80()
 MATCH_FUNC(0x45EAE0)
 int C_cluster_45DF20::CreateSurfaces_45EAE0()
 {
-    T45DFRect r;
+    TRect r;
     T45DFSurfDesc sd;
     T45DFBltFx fx;
     if (draw_type_3c == 2)
@@ -641,7 +641,7 @@ extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hwnd);
 extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hwnd, void* dc);
 extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
 extern "C" __declspec(dllimport) unsigned int __stdcall RealizePalette(void* dc);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const T45DFRect* r, int erase);
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const TRect* r, int erase);
 
 // 0x45EE50 — WM_PALETTECHANGED: realize unless the change came from our window.
 MATCH_FUNC(0x45EE50)
@@ -679,10 +679,10 @@ int C_cluster_45DF20::Realize_45EE80(void* a1, int a2, int a3, int a4)
 // the inclusive rect rc clipped to the display size.
 // MATCHED with a whole-struct copy `src = *rc` and clamping src fields in place.
 MATCH_FUNC(0x45EF10)
-void C_cluster_45DF20::Present_45EF10(T45DFRect* rc)
+void C_cluster_45DF20::Present_45EF10(TRect* rc)
 {
-    T45DFRect src;
-    T45DFRect dst;
+    TRect src;
+    TRect dst;
     if (draw_type_3c == 1 || primary_1c == 0 || back_area_0c == 0 || back_area_0c->Surface_3C == 0)
         return;
     if (screen_mode_3d == 1)

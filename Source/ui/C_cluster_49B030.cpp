@@ -768,11 +768,11 @@ void C_cluster_49B030::Mark_49BD80(int x, int y)
     n->c1F = 3;
     n->shape_0 = 2;
     n->y1_2C = fy + 1.0f;
-    TObRect r;
-    r.x0 = x;
-    r.y0 = y;
-    r.x1 = x;
-    r.y1 = y;
+    TRect r;
+    r.left = x;
+    r.top = y;
+    r.right = x;
+    r.bottom = y;
     int cell = CellOf(r);
     TObCell* c = &cells_90[cell];
     if (c->count_4 >= c->cap_8) {

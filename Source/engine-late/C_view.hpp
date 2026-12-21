@@ -196,9 +196,7 @@ struct ViewPoint {
     short y;
 };
 
-struct ViewRect {
-    int left, top, right, bottom;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 struct ViewDrawSys {
     char pad_00[0x3c];
@@ -417,8 +415,8 @@ public:
     char pad_1b5[0x2b4 - 0x1b5];
     int dirty1;                   // +0x2B4
     int dirty2;                   // +0x2B8
-    ViewRect dirty1_rect;         // +0x2BC
-    ViewRect dirty2_rect;         // +0x2CC
+    TRect dirty1_rect;         // +0x2BC
+    TRect dirty2_rect;         // +0x2CC
     char pad_2dc[0x2e4 - 0x2dc];
     int buf_x;                    // +0x2E4 ring-buffer origin in `back`
     int buf_y;                    // +0x2E8
@@ -494,11 +492,11 @@ public:
     void FlashTick_5D3A00();
     void Flash_5D3AA0(int id, int ms, int kind, int clear);
     void FreeBack_5D3CC0();
-    void Sub_5D42B0(ViewRect* dst, ViewRect* src, int dx, int dy);
+    void Sub_5D42B0(TRect* dst, TRect* src, int dx, int dy);
     void Sub_5D45E0(int a);
     void Sub_5D4DC0();
     void DrawView_5D5050(unsigned char fn, TDrawArea* area);
-    int DrawTerrain_5D6B70(unsigned char flag, ViewRect r);   // C_cluster_5D3A00.cpp
+    int DrawTerrain_5D6B70(unsigned char flag, TRect r);   // C_cluster_5D3A00.cpp
     void Preview_5D5210();       // 0x5D5210 placement preview
     void Sub_5D5AB0();
     char Select_5D5C70(int a1, int x0, int y0, int x1, int y1);

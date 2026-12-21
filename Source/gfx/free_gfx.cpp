@@ -414,10 +414,8 @@ void __cdecl FreeGlobal_446E70(void* p)
 
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
-struct Rect445E70 {
-    int left, top, right, bottom;
-};
-int __cdecl Clip_445E70(int bmp, Rect445E70* clip, int* x, int* y, int* w, int* h,
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
+int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);
 int __cdecl sub_446050(int a1, unsigned int* a2, int* a3, int* a4);
 extern void* __cdecl sub_5FE400(void* dst, const void* src, int n);
@@ -445,7 +443,7 @@ extern int g_66a9a4[];            // per-column source x of a scaled blit
 // a14/a16 homes, ours permuted). permute --climb 8: no change.
 // WIP: 94 instructions differ (was 108; permute: moved dstride *= ddir before s block (dstride unused in s computation); cleaned neutral if->ternary/tmp1, pad1, compound expansion, and sdir/sheight decl reorder). Left: register/scheduling differences.
 WIP_FUNC(0x445850)
-void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x, int y, int w, int h,
+void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int y, int w, int h,
                          int sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,
                          int doclip, int flipx, int flipy)
 {
@@ -526,7 +524,7 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, Rect445E70* clip, int x
 // byte `c` reproduces the store/reload/`and 0xff` compare. permute: 206->191.
 // WIP: 132 instructions differ (was 139; permute: swapped d += x and acc = sx, swapped d += dstride and fy += ys, field pointer fp1; cleaned/inlined fp1 to sp->first). Left: register/scheduling differences.
 WIP_FUNC(0x445AC0)
-extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, Rect445E70* clip, int x, int y,
+extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, int x, int y,
                                    int w, int h, int sbmp, unsigned char* sbits, Mask446090* mask,
                                    int sx, int sy, int sw, int sh, int doclip, int flipx, int flipy,
                                    int transp)
@@ -636,7 +634,7 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, Rect445E70* c
 // (inclusive right/bottom) or the bitmap, trimming the source rect by the
 // 8.8 scale (mirrored edges with flipx/flipy). 0 when nothing is left.
 MATCH_FUNC(0x445E70)
-int __cdecl Clip_445E70(int bmp, Rect445E70* clip, int* x, int* y, int* w, int* h,
+int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h,
                         int* sx, int* sy, int* sw, int* sh, int flipx, int flipy)
 {
     int left, top, right, bottom;

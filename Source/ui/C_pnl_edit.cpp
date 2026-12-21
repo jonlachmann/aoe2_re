@@ -616,7 +616,7 @@ int C_pnl_edit::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 // USER32 slots are not in the native link, and nothing native calls it.
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
-struct T4B3950Rect { int l, t, r, b; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 extern int g_664508;
@@ -624,8 +624,8 @@ extern int g_73E348;
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, void* w, void* l);  // SendMessageA
 extern int (__stdcall *cv_61C038)(int dc, int obj);                    // SelectObject
-extern int (__stdcall *g_61C2C4)(void* hwnd, T4B3950Rect* r);                 // GetClientRect
-extern int (__stdcall *g_61C294)(int dc, T4B3950Rect* r, int brush);          // FillRect
+extern int (__stdcall *g_61C2C4)(void* hwnd, TRect* r);                 // GetClientRect
+extern int (__stdcall *g_61C294)(int dc, TRect* r, int brush);          // FillRect
 extern int (__stdcall *g_61C300)(void* hwnd);                                 // SetFocus
 extern int (__stdcall *g_61C32C)(void* hwnd, int msg, int w, unsigned int l); // PostMessageA
 extern int (__stdcall *g_61C364)(int proc, void* hwnd, int msg, int w, unsigned int l);  // CallWindowProcA
@@ -637,7 +637,7 @@ int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 {
     int pt[2];
     int a4;
-    T4B3950Rect rc;
+    TRect rc;
     if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
     {
         switch (msg)
@@ -892,13 +892,13 @@ int C_pnl_edit::FilterChar_4B3DB0(int ch)
 // its text drawn on the area's DC (shadow +0x11C offset by one, text +0x118).
 // VC6 tail-duplicates the final post-draw into the show-window branch.
 #ifndef MATCHED_NATIVE
-struct T4B4030Rect { int l, t, r, b; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(int pal, unsigned int color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(int dc, int rgn);
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
 extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, unsigned int color);
-extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, T4B4030Rect* r,
+extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, TRect* r,
                                                            unsigned int fmt, void* params);
 MATCH_FUNC(0x4B4030)
 void C_pnl_edit::Draw_4B4030()
@@ -989,14 +989,14 @@ void C_pnl_edit::Draw_4B4030()
                 int old = SelectObject(dc, font_130);
                 SetBkMode(dc, 1);
                 SetTextColor(dc, field_114[2]);
-                T4B4030Rect r;
-                r.l = field_138 - 1;
-                r.t = field_13c + 1;
-                r.r = field_140 - 1;
-                r.b = field_144 + 1;
+                TRect r;
+                r.left = field_138 - 1;
+                r.top = field_13c + 1;
+                r.right = field_140 - 1;
+                r.bottom = field_144 + 1;
                 DrawTextExA(dc, text_100, -1, &r, formatFlags_148, 0);
                 SetTextColor(dc, field_114[1]);
-                DrawTextExA(dc, text_100, -1, (T4B4030Rect*)&field_138, formatFlags_148, 0);
+                DrawTextExA(dc, text_100, -1, (TRect*)&field_138, formatFlags_148, 0);
                 SelectObject(dc, old);
                 SelectClipRgn(dc, 0);
                 render_area_20->ReleaseDC_45FEA0(0x653704);

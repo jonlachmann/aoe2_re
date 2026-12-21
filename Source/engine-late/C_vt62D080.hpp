@@ -19,7 +19,7 @@ struct E5E2Pick;                  // 0x5E1A50 pick result
 struct E5E2Kind;                  // object master
 class C_vt621F6C;                 // RGE panel base (ui/C_vt621F6C.hpp)
 
-struct E5E0_Rect { int left, top, right, bottom; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 class C_vt62D080 {
 public:
@@ -58,7 +58,7 @@ public:
     virtual void Slot77();                                             // +0x134 arrow-key scroll (0x5DF370)
     char pad_04[0x20 - 4];
     E5DF_Area* area_20;           // +0x20
-    E5E0_Rect rect_24;            // +0x24
+    TRect rect_24;            // +0x24
     char pad_34[0x40 - 0x34];
     E5DFOwner40* owner_40;        // +0x40
     void *f_44;  // +0x44

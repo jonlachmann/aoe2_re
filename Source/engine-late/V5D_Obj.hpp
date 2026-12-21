@@ -5,7 +5,7 @@
 class V5D_Obj {
 public:
     V5D_VT_PAD10(a) V5D_VT_PAD10(b) V5D_VT_PAD10(c) V5D_VT_PAD10(d) V5D_VT_PAD10(e)
-    virtual void GetRect_C8(V5D_Rect* r);  // +0xc8
+    virtual void GetRect_C8(TRect* r);  // +0xc8
     char pad_04[0x34];
     int f38;                      // +0x38
     char pad_3c[0x30];

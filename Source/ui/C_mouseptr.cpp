@@ -339,7 +339,7 @@ int C_mouseptr::CreateSurfaces_48AB80()
 
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(TMousePtrPoint* pt);
 extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, TMousePtrPoint* pt);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, TMousePtrRect* rect, int erase);
+extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, TRect* rect, int erase);
 
 // 0x48ACF0 — poll the cursor: GetCursorPos (client-mapped and sign-wrapped
 // when the draw system is windowed), pick the alternate row while the
@@ -574,7 +574,7 @@ void S48B3C0::M_48B420(int a1)
 // clear +0x134 and reset the state (0x48B530).
 class T48B490Draw {
 public:
-    void Present_45EF10(TMousePtrRect* r);
+    void Present_45EF10(TRect* r);
 };
 MATCH_FUNC(0x48B490)
 void C_mouseptr::Disable_48B490()
@@ -612,7 +612,7 @@ void C_mouseptr::Reset_48B530()
 }
 
 // 0x48B540 — centre the system cursor on the window (windowed) or screen.
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TMousePtrRect* r);
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TRect* r);
 extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 MATCH_FUNC(0x48B540)
 void C_mouseptr::Center_48B540()
@@ -621,7 +621,7 @@ void C_mouseptr::Center_48B540()
     int x;
     int y;
     if (in->field_3d == 1) {
-        TMousePtrRect r;
+        TRect r;
         GetWindowRect(in->hwnd_4, &r);
         x = (r.right - r.left) / 2 + r.left;
         y = (r.bottom - r.top) / 2 + r.top;

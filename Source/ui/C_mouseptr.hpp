@@ -10,17 +10,15 @@
 struct TMPSurf;
 
 // IDirectDrawSurface-shaped view used by the mouseptr blits.
-struct TMousePtrRect {
-    int left, top, right, bottom;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 struct TMousePtrPoint {
     long x, y;
 };
 struct TMPSurfVtbl {
     void* slot_00[5];
-    long (__stdcall *Blt)(TMPSurf* self, TMousePtrRect* dst, TMPSurf* src, TMousePtrRect* srcr, int flags, void* fx); // +0x14
+    long (__stdcall *Blt)(TMPSurf* self, TRect* dst, TMPSurf* src, TRect* srcr, int flags, void* fx); // +0x14
     void* slot_18;
-    long (__stdcall *BltFast)(TMPSurf* self, int x, int y, TMPSurf* src, TMousePtrRect* srcr, int flags); // +0x1C
+    long (__stdcall *BltFast)(TMPSurf* self, int x, int y, TMPSurf* src, TRect* srcr, int flags); // +0x1C
     void* slot_20[7];
     long (__stdcall *GetClipper)(TMPSurf* self, void** out);  // +0x3C
     void* slot_40[12];
@@ -75,12 +73,12 @@ public:
     int altRow_98;                 // +0x98 selected row (alternate)
     int field_9c, field_a0, field_a4, field_a8, field_ac, field_b0;  // +0x9C..+0xB0
     int field_b4, field_b8, field_bc, field_c0, drawn_c4;  // +0xB4..+0xC4
-    TMousePtrRect rect_c8;        // +0xC8 (zeroed, copied to the four below)
-    TMousePtrRect rect_d8;        // +0xD8
-    TMousePtrRect rect_e8;        // +0xE8
-    TMousePtrRect rect_f8;        // +0xF8
-    TMousePtrRect rect_108;       // +0x108
-    TMousePtrRect rect_118;       // +0x118 alternate-row hot rect
+    TRect rect_c8;        // +0xC8 (zeroed, copied to the four below)
+    TRect rect_d8;        // +0xD8
+    TRect rect_e8;        // +0xE8
+    TRect rect_f8;        // +0xF8
+    TRect rect_108;       // +0x108
+    TRect rect_118;       // +0x118 alternate-row hot rect
     TMPSurf* savedSurf_128;           // +0x128 surface the saved rects belong to
     TMPSurf* backBuffer_12c;           // +0x12C owner surface (back buffer)
     TMPSurf* primary_130;           // +0x130 primary surface

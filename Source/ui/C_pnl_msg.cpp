@@ -187,12 +187,7 @@ public:
     S4B6AAArea208(char* name, int a2);
     char pad_00[0x208];
 };
-struct S4B6AARect {
-    int x_0;
-    int y_4;
-    int w_8;
-    int h_c;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 class S4B6AAVT {
 public:
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -234,7 +229,7 @@ void C_pnl_msg::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     gdiObject_330 = g_61C088(0, 0, field_340, field_344);
 tail:
     if (drawArea_334 != 0) {
-        *(S4B6AARect*)&savedRect_348 = *(S4B6AARect*)&field_338;
+        *(TRect*)&savedRect_348 = *(TRect*)&field_338;
     } else {
         areaWidth_368 = -1;
         areaHeight_36c = -1;
@@ -257,17 +252,15 @@ void C_pnl_msg::M_4B6C30(int a, int b, int c)
 #ifndef MATCHED_NATIVE
 // 0x4B75E0 — the visible text rect: the +0x358 one when the +0x334 draw area
 // exists and the panel is drawable with text (+0x2FC), else the +0x90 rect.
-struct S4B75E0Rect {
-    int l, t, r, b;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 MATCH_FUNC(0x4B75E0)
 void C_pnl_msg::GetRect_4B75E0(int* out)
 {
     if (drawArea_334 && render_area_20 && this->visible_70 && this->active_6c
         && hasText_2fc)
-        *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x358);
+        *(TRect*)out = *(TRect*)((char*)this + 0x358);
     else
-        *(S4B75E0Rect*)out = *(S4B75E0Rect*)((char*)this + 0x90);
+        *(TRect*)out = *(TRect*)((char*)this + 0x90);
 }
 
 // 0x4B7EE0 — set the message (a1) with its two parameters; on change mark

@@ -11,14 +11,12 @@ struct TObHit;   // ui/C_cluster_49B030.cpp
 struct TObNode;   // ui/C_cluster_49B030.cpp
 struct TObPoint;   // ui/C_cluster_49B030.cpp
 struct TObPoolNode;
-struct TObRect;   // ui/C_cluster_49B030.cpp
+class TRect;   // ui/C_cluster_49B030.cpp
 struct TObUnit;   // ui/C_cluster_49B030.cpp
 class C_vt62D238;   // ui/C_cluster_49B030.cpp
 
 static inline int ObMin(int a, int b) { return a < b ? a : b; }
-struct TObRect {                          // integer tile rect (inclusive)
-    int x0, y0, x1, y1;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 typedef void (__cdecl* TObCallback)(int ctx, int x0, int y0, int x1, int y1);
 struct TObLevel {                         // 20 bytes, array at +0x118
     int idx_0;
@@ -98,14 +96,14 @@ public:
              + (x0 >> levels_118[lv].shift_4) + levels_118[lv].base_C;
     }
     // quadtree cell of a tile rect: the deepest level whose cell holds it
-    int CellOf(const TObRect& r)
+    int CellOf(const TRect& r)
     {
-        int lv = levelOf_98[(r.x0 ^ r.x1) >> 3];
-        int lvy = levelOf_98[(r.y0 ^ r.y1) >> 3];
+        int lv = levelOf_98[(r.left ^ r.right) >> 3];
+        int lvy = levelOf_98[(r.top ^ r.bottom) >> 3];
         if (lvy < lv)
             lv = lvy;
-        return ((r.y0 >> levels_118[lv].shift_4) << levels_118[lv].idx_0)
-             + (r.x0 >> levels_118[lv].shift_4) + levels_118[lv].base_C;
+        return ((r.top >> levels_118[lv].shift_4) << levels_118[lv].idx_0)
+             + (r.left >> levels_118[lv].shift_4) + levels_118[lv].base_C;
     }
     char Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u);
     char Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u);

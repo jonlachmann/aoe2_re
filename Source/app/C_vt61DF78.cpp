@@ -2121,14 +2121,14 @@ int __stdcall sub_41D670(int a1, int a2, int a3, int a4)
 // Native_CreateWindow flow and skips the raw guest slots.
 extern void __cdecl Hook_49FE60Noop();
 #ifndef MATCHED_NATIVE
-struct TRect41D6A0 { int left, top, right, bottom; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(
     unsigned exstyle, const char* cls, const char* title, unsigned style,
     int x, int y, int w, int h, void* parent, void* menu, void* inst,
     void* param);
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TRect41D6A0* r);
-extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, TRect41D6A0* r);
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TRect* r);
+extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, TRect* r);
 extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void* hwnd, void* after,
     int x, int y, int w, int h, unsigned flags);
 extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hwnd, int cmd);
@@ -2151,8 +2151,8 @@ int C_vt61DF78::CreateMainWindow_41D6A0()
     g_664528 = hwnd;
     return 1;
 #else
-    TRect41D6A0 wr;
-    TRect41D6A0 cr;
+    TRect wr;
+    TRect cr;
     int w = GetSystemMetrics(0);
     int h = GetSystemMetrics(1);
     if (CI41D6A0(0x894) == 0 && (w != CI41D6A0(0x8e4) || h != CI41D6A0(0x8e8)))
@@ -3439,7 +3439,7 @@ extern "C" __declspec(dllimport) int __stdcall SetClassLongA(void* hwnd, int ind
 extern "C" __declspec(dllimport) void* __stdcall CreateICA(const char* d, const char* dev, const char* o, const void* dm);
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
 extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* h, int i, long v);
-typedef TRect41D6A0 RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
+typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
 class TDrawFC0 {
 public:
     char pad0[0x3c]; char b3c; char b3d;

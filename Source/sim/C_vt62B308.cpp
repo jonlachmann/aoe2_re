@@ -430,13 +430,13 @@ struct S599FD0Item {
     float f_3c;
 };
 MATCH_FUNC(0x599FD0)
-S59A0Rect C_vt62B308::ItemRect_599FD0(S599FD0Item* item)
+TRect C_vt62B308::ItemRect_599FD0(S599FD0Item* item)
 {
-    S59A0Rect r;
-    r.f0 = 0;
-    r.f1 = 0;
-    r.f2 = 0;
-    r.f3 = 0;
+    TRect r;
+    r.left = 0;
+    r.top = 0;
+    r.right = 0;
+    r.bottom = 0;
     if (item == 0)
         return r;
 
@@ -447,9 +447,9 @@ S59A0Rect C_vt62B308::ItemRect_599FD0(S599FD0Item* item)
     for (i = 0; i < 0x100; i++, p += 10)
     {
         if (p[-1] == w && p[0] == key)
-            return *(S59A0Rect*)((char*)this + i * 40 + 0x9190);
+            return *(TRect*)((char*)this + i * 40 + 0x9190);
         if (p[1] == w && p[2] == key)
-            return *(S59A0Rect*)((char*)this + i * 40 + 0x9190);
+            return *(TRect*)((char*)this + i * 40 + 0x9190);
     }
     return r;
 }
@@ -480,11 +480,11 @@ struct S59A0PlayerVT {
 // W11: a goto-built outer loop (`outer: b = v2 - 1; ...; if (++c < 2) goto outer;`):
 // no change (20). Recommend park.
 WIP_FUNC(0x59A0C0)
-int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
+int C_vt62B308::M_59A0C0(int ax, int ay, TRect r)
 {
-    int i = r.f0 * 4 + r.f1;
-    i = r.f2 + i * 4;
-    i = r.f3 + i * 4 + 0x55;
+    int i = r.left * 4 + r.top;
+    i = r.right + i * 4;
+    i = r.bottom + i * 4 + 0x55;
 
     float f1 = (float)(ax * 3) + *(float*)((char*)this + (i * 5 + 0x1234) * 8);
     int j = i * 5;
@@ -534,11 +534,11 @@ int C_vt62B308::M_59A0C0(int ax, int ay, S59A0Rect r)
 // value) has a tile record: the +0x9180 record (0x28 bytes) at index
 // base-4 digits (f0..f3) + 0x55 has a non-negative first field.
 MATCH_FUNC(0x59A080)
-bool C_vt62B308::M_59A080(S59A0Rect r)
+bool C_vt62B308::M_59A080(TRect r)
 {
-    int i = r.f0 * 4 + r.f1;
-    i = r.f2 + i * 4;
-    i = r.f3 + i * 4 + 0x55;
+    int i = r.left * 4 + r.top;
+    i = r.right + i * 4;
+    i = r.bottom + i * 4 + 0x55;
     int v = *(int*)((char*)this + i * 40 + 0x9180);
     return v >= 0;
 }
@@ -577,7 +577,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
     }
 
     S599FD0Item* found = FindTileObj_599E60(x, y);
-    S59A0Rect rect;
+    TRect rect;
     rect = ItemRect_599FD0(found);
     if (found == 0)
         return;
@@ -618,7 +618,7 @@ MATCH_FUNC(0x59A3D0)
 int C_vt62B308::M_59A3D0(int x, int y, int dir, int val, int keep)
 {
     S599FD0Item* found = FindTileObj_599E60(x, y);
-    S59A0Rect rect;
+    TRect rect;
     rect = ItemRect_599FD0(found);
     int idxA = -1;
     int idxB = -1;
@@ -827,7 +827,7 @@ MATCH_FUNC(0x59A8C0)
 void C_vt62B308::RemoveItem_59A8C0(int x, int y)
 {
     S599FD0Item* found = FindTileObj_599E60(x, y);
-    S59A0Rect rect = ItemRect_599FD0(found);
+    TRect rect = ItemRect_599FD0(found);
     if (found == 0)
         return;
     rect = ItemRect_599FD0(found);

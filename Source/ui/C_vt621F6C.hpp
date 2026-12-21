@@ -25,9 +25,7 @@ public:
     T4A2280Node* field_8;         // +0x08 next
 };
 
-struct TPanelRect {
-    int left, top, right, bottom;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 // C_vt621F6C — the RGE panel base ("TPanel"): vtable 0x621F6C, 61 slots,
 // 0xF8 bytes. Every pnl_* class (btn/edit/inp/lst/msg/pic/scbr/txt) and
@@ -42,7 +40,7 @@ class C_vt621F6C {
 public:
     virtual void Delete_00();                                          // +0x00 scalar dtor
     virtual void slot_01();
-    virtual void slot02_4A0750(TPanelRect r);                        // +0x08 set rect (l,t,r,b)
+    virtual void slot02_4A0750(TRect r);                        // +0x08 set rect (l,t,r,b)
     virtual void SetPosSize_0C(int x, int y, int w, int h);                // +0x0C set position/size
     virtual void slot_04(unsigned char a1);
     virtual void SetActive_14(int active);                                // +0x14 set active (0x4A07A0)

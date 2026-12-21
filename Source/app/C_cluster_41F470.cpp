@@ -51,7 +51,7 @@ int C_vt61DF78::M_41F470()
     {
         int local[4];
         if (g_61C29C(hwnd_28, local, 0) != 0)
-            drawSystem_68->Present_45EF10((T45DFRect*)local);
+            drawSystem_68->Present_45EF10((TRect*)local);
         g_61C298(hwnd_28, 0);
         return 0;
     }

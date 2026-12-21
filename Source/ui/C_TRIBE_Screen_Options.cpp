@@ -256,9 +256,7 @@ extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
 extern void* g_66451c;
-struct R446EA0Rect {
-    int x0, y0, x1, y1;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 class T446EA0Panel {
 public:
     virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
@@ -280,7 +278,7 @@ public:
     virtual void Vt_64(); virtual void Vt_65(); virtual void Vt_66();
     virtual void SetBevel_10C(int a1, int c0, int c1, int c2, int c3, int c4, int c5);  // +0x10C
     void SetBackground_4BBAC0(int a, unsigned char b);
-    int GetTextRect_4BD6A0(R446EA0Rect* r);
+    int GetTextRect_4BD6A0(TRect* r);
     char pad_04[0x2a8 - 4];
     int hotkey_2a8;               // +0x2A8 (button hotkey: key, shift, ctrl, alt)
     int hotkeyShift_2ac;
@@ -347,7 +345,7 @@ MATCH_FUNC(0x446EA0)
 C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(C_vt621F6C* parent) : B446EA0_4B0F30("About Dialog")
 {
     T446EA0Panel* list[2];
-    R446EA0Rect rect;
+    TRect rect;
     char text[0x200];
     char line[0x1000];
     *(int*)this = 0x61ead8;
@@ -384,7 +382,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(C_vt621F6C* parent) : B446EA0_4B0F30("About
         if (pidLabel_808 && pidLabel_808->GetTextRect_4BD6A0(&rect)) {
             circle_834 = new T446EA0Pic();
             if (circle_834) {
-                circle_834->Setup_4B8040(area_20, this, rect.x1 - x_0c + 6, 0x61, 0xc, 0xc,
+                circle_834->Setup_4B8040(area_20, this, rect.right - x_0c + 6, 0x61, 0xc, 0xc,
                                          "circlep", 0xc4e0, 0, 1);
                 circle_834->M_4B81A0(2, 0);
                 sprintf(line, GetString_4A2180(0x241c), g_64d4b0);
@@ -409,7 +407,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(C_vt621F6C* parent) : B446EA0_4B0F30("About
         if (!pid)
             pid = "00000-000-0000000-00000";
         sprintf(line, "%s", pid);
-        Text_4A4830(this, &pid_81c, line, rect.x1 - x_0c + 4, 0xf0, 0xc8, 0x14, 0xb, 0, 0, 0);
+        Text_4A4830(this, &pid_81c, line, rect.right - x_0c + 4, 0xf0, 0xc8, 0x14, 0xb, 0, 0, 0);
     }
     GetString_4A2140(0x241f, line, 0x1000);
     Text_4A4830(this, &copyright_820, line, 0x14, 0x109, 0x21c, 0xdc, 10, 0, 0, 1);
@@ -1448,10 +1446,10 @@ void C_vt621F6C::M_4A0B10(int dx, int dy, int* rect)
 {
     x_0c += dx;
     y_10 += dy;
-    TPanelRect saved = *(TPanelRect*)clip_rect_24;
-    *(TPanelRect*)clip_rect_24 = *(TPanelRect*)rect;
+    TRect saved = *(TRect*)clip_rect_24;
+    *(TRect*)clip_rect_24 = *(TRect*)rect;
     Draw_30();
-    *(TPanelRect*)clip_rect_24 = saved;
+    *(TRect*)clip_rect_24 = saved;
     x_0c -= dx;
     y_10 -= dy;
 }
@@ -1747,12 +1745,12 @@ void C_vt621F6C::M_4A0780(unsigned char v)
 MATCH_FUNC(0x4A0920)
 void C_vt621F6C::RedrawOverlaps_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg)
 {
-    TPanelRect r = *(TPanelRect*)&item->clip_rect_24;
+    TRect r = *(TRect*)&item->clip_rect_24;
     for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
         C_vt621F6C* o = n->field_0;
         if (o == item || o == skip || o->z_order_e0 <= item->z_order_e0)
             continue;
-        TPanelRect q = *(TPanelRect*)&o->clip_rect_24;
+        TRect q = *(TRect*)&o->clip_rect_24;
         if (((q.left >= r.left && q.left <= r.right)
              || (q.right >= r.left && q.right <= r.right)
              || (r.left > q.left && q.right > r.right))
@@ -2795,7 +2793,7 @@ int C_vt621F6C::Resize_4A11F0(int w, int h)
             y1 = ch + y0 - 1;
         }
     }
-    TPanelRect r;
+    TRect r;
     r.left = x0;
     r.top = y0;
     r.right = x1;

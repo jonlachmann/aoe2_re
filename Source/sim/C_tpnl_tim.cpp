@@ -26,9 +26,7 @@ public:
     S5AC4Area208(char* name, int a2);
     char pad_00[0x208];
 };
-struct S5AC4Rect {
-    int x_0, y_4, w_8, h_c;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern void* __cdecl sub_5F8F60(int n);
@@ -49,9 +47,6 @@ public:
     char pad_84[0xdc - 0x84];
     int field_dc;                 // +0xDC setup failed
     char pad_e0[0xf8 - 0xe0];
-};
-struct T5AC2E0Rect {
-    int x, y, w, h;
 };
 class C_tpnl_tim_5AC2E0 : public C_tpnl_tim_Base {
 public:
@@ -75,7 +70,7 @@ public:
     int field_134;                // +0x134
     int field_138;                // +0x138
     char pad_13c[0x15c - 0x13c];
-    T5AC2E0Rect rect_15c;         // +0x15C
+    TRect rect_15c;         // +0x15C
     int field_16c;                // +0x16C
     int field_170;                // +0x170
     int field_174;                // +0x174
@@ -185,7 +180,7 @@ void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     old_draw_134 = g_61C088(0, 0, rect_w_144, rect_h_148);
 tail:
     if (draw_area_138 != 0) {
-        *(S5AC4Rect*)&rect_14c = *(S5AC4Rect*)&rect_x_13c;
+        *(TRect*)&rect_14c = *(TRect*)&rect_x_13c;
     } else {
         edge_x_170 = -1;
         edge_y_174 = -1;

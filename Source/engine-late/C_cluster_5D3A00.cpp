@@ -83,7 +83,7 @@ extern unsigned char g_65e3c7;
 extern int g_65e3c8;
 struct V5D_Overlay {
     char pad_00[0x28];
-    V5D_Rect* rects[8];           // +0x28
+    TRect* rects[8];           // +0x28
     int* colors[8];               // +0x48
     int counts[8];                // +0x68
 };
@@ -97,7 +97,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
 #ifndef MATCHED_NATIVE
     int pt[2];
     int tx, ty;
-    V5D_Rect rc;
+    TRect rc;
     V5D_Pick out;
     if (this->f370 > 0)
         Tick_5D3A00();
@@ -359,7 +359,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     for (k = 0; k < 8; k++) {
         int m;
         for (m = 0; m < g_66db74->counts[k]; m++) {
-            V5D_Rect* rc = &g_66db74->rects[k][m];
+            TRect* rc = &g_66db74->rects[k][m];
             int color = g_66db74->colors[k][m];
             int l = rc->left - g_77221c;
             int t = rc->top - g_772220;

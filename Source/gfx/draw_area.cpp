@@ -462,7 +462,7 @@ extern int g_65299c;
 // MATCHED: the DD rect is a struct copy (*a1, then right/bottom ++), which
 // puts the surface in ecx so VC6 tail-merges the two Blt calls; the GDI row
 // pointer reads the Bits member directly (a cached local reorders the adds).
-struct DARect460180 { int l, t, r, b; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 MATCH_FUNC(0x460180)
 void TDrawArea::Fill_460180(int* a1, int a2)
 {
@@ -526,9 +526,9 @@ void TDrawArea::Fill_460180(int* a1, int a2)
     if (a1 == 0)
         hr = Surface_3C->lpVtbl->fn_14(Surface_3C, 0, 0, 0, 0x1000400, &fx);
     else {
-        DARect460180 dr = *(DARect460180*)a1;
-        dr.r++;
-        dr.b++;
+        TRect dr = *(TRect*)a1;
+        dr.right++;
+        dr.bottom++;
         hr = Surface_3C->lpVtbl->fn_14(Surface_3C, &dr, 0, 0, 0x1000400, &fx);
     }
     if (hr != 0)
@@ -813,8 +813,7 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 // (x, y). A GDI pair (type 1) goes through the software blitters 0x445850 /
 // 0x445AC0 (transparent when field_EC && trans); otherwise both surfaces are
 // clipped by hand and IDirectDrawSurface::Blt'd (DDBLT_WAIT, +KEYSRC).
-struct DARect460880 { int left, top, right, bottom; };
-extern "C" __declspec(dllimport) int __stdcall SetRect(DARect460880* r, int l, int t, int rr, int b);
+extern "C" __declspec(dllimport) int __stdcall SetRect(TRect* r, int l, int t, int rr, int b);
 extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
                            int w, int h, int* sblk, unsigned char* sbits, int a10,
                            int sl, int st, int sw, int sh, int a15, int a16, int a17,
@@ -860,8 +859,8 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
     }
     if (Surface_3C == 0 || dst == 0 || dst->Surface_3C == 0)
         return;
-    DARect460880 s;
-    DARect460880 d;
+    TRect s;
+    TRect d;
     if (rect == 0) {
         s.left = 0;
         s.top = 0;

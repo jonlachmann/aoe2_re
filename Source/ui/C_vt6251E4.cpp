@@ -66,9 +66,7 @@ extern int g_64d4b0;
 extern int g_64d4b4;
 extern unsigned char g_64d4ac;
 
-struct R6251Rect {
-    int x0, y0, x1, y1;
-};
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 // Child panel interface used by the screen (vtable slots used here only).
 class T6251Panel {
@@ -146,7 +144,7 @@ public:
     void M_4A1E50(int a1, short a2);
     void SetTextColors_4BBA80(int a1, int a2);
     void SetBackground_4BBAC0(int a1, unsigned char a2);
-    int M_4BD6A0(R6251Rect* r);
+    int M_4BD6A0(TRect* r);
     void SetNotifyIds_4AF4B0(short a1, int a2, int a3);
     void SetSound_4AF860(int a1);
     void M_4B0EA0(int a1);
@@ -513,7 +511,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     HKEY_ key;
     unsigned long type;
     unsigned long cb;
-    R6251Rect rect;
+    TRect rect;
     unsigned long disp;
     char text[0x200];
     char data[0x100];
@@ -777,7 +775,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
             field_8cc = new T6251Pic();
             if (field_8cc)
             {
-                field_8cc->M_4B8040(field_20, this, rect.x1 - field_c + 6, 0x77, 0xf, 0xe,
+                field_8cc->M_4B8040(field_20, this, rect.right - field_c + 6, 0x77, 0xf, 0xe,
                                     "circlep", 0xc4e0, 0, 1);
                 sprintf(line, GetString_4A2180(0x241c), g_64d4b0);
                 M_4A4830(this, &field_8b4, line,
@@ -805,7 +803,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         if (!pid)
             pid = "00000-000-0000000-00000";
         sprintf(line, "%s", pid);
-        M_4A4830(this, &field_8c4, line, rect.x1 - field_c + 4, 0x107, 0xc8, 0x14, 0xb, 0, 0, 0);
+        M_4A4830(this, &field_8c4, line, rect.right - field_c + 4, 0x107, 0xc8, 0x14, 0xb, 0, 0, 0);
     }
     GetString_4A2140(0x241f, line, 0x600);
     M_4A4830(this, &field_8c8, line, 0x1b8, 0x120, 0x14a, 0xdc, 0xa, 0, 0, 1);

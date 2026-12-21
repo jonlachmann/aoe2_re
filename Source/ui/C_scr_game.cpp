@@ -29,14 +29,14 @@ int SGPnl::M_4B28B0(int a)
 // 0x4DA4B0 — a panel's rect changed: when the focused panel of the 0x66EA48
 // panel system overlaps it (either rect has an edge inside or spanning the
 // other on both axes), forward to the focused panel's slot +0x20.
-struct SGOvRect_4DA4B0 { int left, top, right, bottom; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 class SGOvPanel_4DA4B0 {
 public:
     virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
     virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
     virtual void Redraw_20(int a);
     char pad_04[0x24 - 4];
-    SGOvRect_4DA4B0 rect_24;      // +0x24
+    TRect rect_24;      // +0x24
 };
 
 
@@ -1437,8 +1437,8 @@ void C_scr_game::Overlap_4DA4B0(SGOvPanel_4DA4B0* p, int unused, int arg)
     SGOvPanel_4DA4B0* cur = (SGOvPanel_4DA4B0*)g_66EA48.GetFocusPanel_47DA00();
     (void)unused;
     if (cur != 0) {
-        SGOvRect_4DA4B0 a = p->rect_24;
-        SGOvRect_4DA4B0 b = cur->rect_24;
+        TRect a = p->rect_24;
+        TRect b = cur->rect_24;
         if ((((b.left >= a.left && b.left <= a.right)
               || (b.right >= a.left && b.right <= a.right)
               || (b.left < a.left && b.right > a.right))
@@ -5103,10 +5103,10 @@ void C_scr_game::Draw_4E1AC0()
 #ifndef MATCHED_NATIVE
     C_vt621F6C* self = this;
     if (g_6645D8) {
-        TPanelRect saved = *(TPanelRect*)self->clip_rect_24;
+        TRect saved = *(TRect*)self->clip_rect_24;
         self->BeginDraw_28(0);
         if (pnl_106c && self->render_area_20->Lock_45FD90("scr_game::draw", 1)) {
-            TPanelRect r = *(TPanelRect*)((char*)pnl_106c + 0x90);
+            TRect r = *(TRect*)((char*)pnl_106c + 0x90);
             self->render_area_20->FillRect_461490(r.left, r.top, r.right, r.bottom, 0x74);
             self->render_area_20->Unlock_45FE10("scr_game::draw");
             if (self->clip_rect_24[1] < r.bottom)
@@ -5118,7 +5118,7 @@ void C_scr_game::Draw_4E1AC0()
             self->render_area_20->Unlock_45FE10("scr_game::draw2");
         }
         self->EndDraw_2C();
-        *(TPanelRect*)self->clip_rect_24 = saved;
+        *(TRect*)self->clip_rect_24 = saved;
         self->render_area_20->SetClipRect_460660(self->clip_rect_24);
         return;
     }

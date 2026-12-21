@@ -11,7 +11,7 @@ struct T45DFObj;
 struct T45DFSurf;
 struct T45DFPal;
 struct T45DFClip;
-struct T45DFRect { int left, top, right, bottom; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "gfx/PaletteEntry.hpp"
 // DDPIXELFORMAT (0x20 bytes).
 struct T45DFPixFmt {
@@ -76,7 +76,7 @@ struct T45DFSurfVtbl {
     void* slot_00[2];
     int (__stdcall *Release)(T45DFSurf* self);                  // +0x08
     void* slot_0c[2];
-    int (__stdcall *Blt)(T45DFSurf* self, T45DFRect* dst, T45DFSurf* src, T45DFRect* srcr, int flags, T45DFBltFx* fx); // +0x14
+    int (__stdcall *Blt)(T45DFSurf* self, TRect* dst, T45DFSurf* src, TRect* srcr, int flags, T45DFBltFx* fx); // +0x14
     void* slot_18[0x12];
     int (__stdcall *IsLost)(T45DFSurf* self);                   // +0x60
     void* slot_64[2];
@@ -187,7 +187,7 @@ public:
     int CreateSurfaces_45EAE0();
     void Clear_45EA60();
     char Restore_45E930();
-    void Present_45EF10(T45DFRect* r);
+    void Present_45EF10(TRect* r);
     int SetMode_45E7E0(int w, int h, int bpp);
     void Clear_45E8F0();
     void Release_45EA80();

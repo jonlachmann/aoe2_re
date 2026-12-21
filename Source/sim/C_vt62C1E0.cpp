@@ -4417,7 +4417,7 @@ class T5B4B10Obj;
 extern T5B4B10Obj* g_75ff3c;
 extern int g_75ff40;
 extern int g_75ff44;
-class T5B4590Rect { public: int left, top, right, bottom; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 class T5B4590Desc { public: unsigned dwSize, dwFlags, dwHeight, dwWidth; char rest[0x6c - 0x10]; };
 class T5B4590Surf {                                   // IDirectDrawSurface
 public:
@@ -4447,7 +4447,7 @@ class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1);
 MATCH_FUNC(0x5B4590)
 int C_vt62C1E0::StartMovie_5B4590(int id, char* name)
 {
-    T5B4590Rect rc;
+    TRect rc;
     char path[260];
     if (videoWnd_1460 != 0)
     {

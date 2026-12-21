@@ -12,11 +12,11 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // (cfg+0x8C0), our window foreground and no mouse button held, scrolls the world
 // view (+0x10C, 0x4ACA30) by an elapsed-time step clamped to cfg+0x8D0 (double
 // for vertical), redraws, and returns the scrolling flag (+0x8B8).
-struct tagRECT_ { long left, top, right, bottom; };
+#include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 struct tagPOINT_ { long x, y; };
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* h, tagRECT_* r);
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* h, TRect* r);
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(tagPOINT_* p);
 extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int k);
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int k);
@@ -28,7 +28,7 @@ struct T5DF7Draw { char pad_00[0x3d]; unsigned char b3d; };
 struct E5DF_Area {
     T5DF7Draw* draw_0;            // +0x00
     void* hwnd_4;                 // +0x04
-    void Fill_460180(E5E0_Rect* r, int color);
+    void Fill_460180(TRect* r, int color);
 };
 #include "ui/C_vt621F6C.hpp"     // +0x8B0 child panel (slot 8 redraw)
 #include "ui/C_vt6213C0.hpp"   // folded: E5E2Map
@@ -222,7 +222,7 @@ int C_vt62D080::EdgeScroll_5DF040()
         && !((C_cluster_49F630*)0x66ea48)->GetFocusPanel_47DA00()
         && (!((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() || ((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
         && !this->f8c8) {
-        tagRECT_ r;
+        TRect r;
         tagPOINT_ pt;
         GetWindowRect(this->area_20->hwnd_4, &r);
         GetCursorPos(&pt);
