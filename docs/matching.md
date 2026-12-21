@@ -2795,3 +2795,43 @@ force over which variable each loop uses or the order of independent increments.
   first-used-cell search `for (r = 0; r < 5; r++) for (k ..) if (..) { ..; goto next; }` compiled to `jl
   top; jmp next` where the original has `jge next; jmp top`; `r = 0; do { ..; r++; } while (r < 5);` gives
   the original's polarity (for, while, top-exit, `!=`, found-flag and goto-out shapes all stayed at 2).
+- (agent C, ui/app) **Name a repeated small expression, or un-name a local, and script both directions
+  (0x47DD60 99 -> MATCH, 0x4866B0 23 -> MATCH, parked 0x486210 9 -> MATCH, parked 0x45AB50 18 -> MATCH).**
+  The elevation pinch pass took `short dl = w - 1; short dr = w + 1;` next to its `ul/up/ur` offsets instead
+  of the inline `t[(short)(w - 1)]` indices (the type matters: an `int` local gave 4, `short` like `w` the
+  match); the two reachability floods took the matched sibling 0x486BC0's `int xm = x - 1, xp = x + 1, ym =
+  y - 1;` (every old note had tried spellings of the inline `x - 1`, never a name). The reverse matched the
+  popup layout 0x45AB50: no `int yb = b + 10;` local, `y = b + 10` and the height `h - ((b + 10) + (b +
+  10))` written out; the original CSEs the three `b + 10` itself, and a named local takes another colour
+  order (its six earlier y/yb forms all kept yb). The same named offsets replaced 0x47E0D0's three banned
+  pad locals (6 -> 4; then the width of the first x1 clamp through an inline accessor: 2) and moved
+  0x47E630 101 -> 97, 0x4A83B0 446 -> 396 (`int ym = ny - 1;` for one of its four `ny - 1` reads).
+  Tools: scratchpad/C5/t/namesub2.py (greedy rounds; for every repeated `a +- k` declares `T nsK = a +- k;`,
+  T = a's declared type, at the start of the innermost block holding all uses, after a's last assignment
+  there; tries all uses and each single use) re-found 0x47DD60 from the old source in one compile round;
+  unname.py (each call-free single-assignment local with <= 4 uses replaced by its expression) found
+  0x45AB50 and two small ones (0x4A83B0 `m = tobj->master_08` 396 -> 394, 0x480C20 98 -> 96 with a
+  statement swap). Both are semantics-blind: check that nothing the expression reads is written between
+  the declaration and the last use (pointer aliasing is not checked).
+- **The matched sibling's local, in the right order (0x5049E0, 21 -> MATCH).** The hotkey bind took its
+  matched twin 0x504BB0's `sel` local, but only as `int row = sel >> 16; int col = sel & 0xff; hrow = row;`
+  (the twin's own order `hrow = sel >> 16; row = hrow; col = ..` gave 54): try the sibling's locals in each
+  order of their definitions.
+- What-if results that rule out colour order: 0x4AFAC0's line-1 `cx` forced anywhere from 10 to -200
+  changes nothing (the original's zero register in ebp through the text null checks is the #0 web's extent,
+  not cx winning ebp); 0x47ED40's x0/x1 tie at 19 broken either way gives 14 (from 4).
+- Sweeps that found nothing in this pool: retshape.py (break <-> return 0, 22 WIPs), namesub3 (`*`, `<<`,
+  `&` and member-based `p->f +- k` named the same way), int-punned stores (`*(int*)&g[n].x = *(int*)&q->x`)
+  to make C2 reload 0x492F80's global like the original (129, same as the plain store; the volatile view
+  stays), x+1/y+1 locals in 0x4858E0 (folded), the clean `res[p + 1]` forms of 0x4858E0 (res always folds
+  into a pointer IV, 51-65; the original keeps an offset IV and re-reads res from its slot).
+- **Take the best measured form from the old notes (0x4AB660, 23 -> 3).** Waves 3 and 4 had measured
+  `short k = 0;` before the stance test at 3 (every register of the original, one hoisted `xor`) and left
+  the body at 23 because the def was "not at the original's place". A WIP comment that reports a lower blk
+  than the body's own is a free commit; grep the notes for `-> N` / `gives N` below the current blk.
+- Statement-order permutation (scratchpad/E4/tools/runperm.py over 31 WIPs) and the unname/namesub sweeps
+  each gave a few one-to-four point steps (0x4858E0 31 -> 29, 0x480C20 98 -> 96, 0x492F80 117 -> 113);
+  removing the permuter's `fp1` slot pointer in 0x415160 was neutral (removed), in 0x4A83B0 it costs 2.
+- Also found nothing here: the this-member accessor / `self` sweeps in both modes (B5's accx5.py
+  ONLYTHIS=1, 18 WIPs), A5's loopx.py (top-exit loops) and tails.py (hoisted/duplicated tails) over 37 WIPs,
+  slot pointers to the params of 0x495AD0's reload-order miss.
