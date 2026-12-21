@@ -2605,6 +2605,10 @@ public:
 // blk-near 2026-12-18: 3 tries + guided_search (no improvement), best blk 29 (baseline), no drop.
 // Tried scoped SGGame* g local in pnl_10f0 block (109), swap lock/team decl order (29), swap old_lock/old_team decl order (35);
 // guided_search 29 -> 29 (37 -> 37).
+// wave 3 2026-12-21 (blk 29 -> 17): game mode and the field_53c settings store through inline accessors
+// (acc2 scan of every g_6645c4/g_664520 member read: gameMode all sites 19, plus cmdLog at that one site 17).
+static inline int GM_4DD780() { return g_6645c4->gameMode_1D8; }
+static inline C_cluster_423AC0* CL_4DD780() { return g_664520->cmdLog_1610; }
 WIP_FUNC(0x4DD780)
 int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -2666,13 +2670,13 @@ int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
             if (who == (SGPnl*)pnl_10f4) {
                 C_cluster_423AC0* q = g_664520->cmdLog_1610;
                 q->field_52c = ((SGPnl*)pnl_10f4)->M_4AF9F0();
-                if (g_6645c4->gameMode_1D8 == 5)
+                if (GM_4DD780() == 5)
                     g_664520->PostNotify_428460(0x17cb);
             }
             if (who == (SGPnl*)pnl_10f8 && !g_664520->IsPaused_42D210())
                 TogglePause_4E3850();
             if (who == (SGPnl*)pnl_10e8) {
-                if (g_6645c4->gameMode_1D8 == 5) {
+                if (GM_4DD780() == 5) {
                     g_664520->PostNotify_428460(0x17cb);
                 } else {
                     if (g_6645c4->Get9A9_4217B0() == 1)
@@ -2691,7 +2695,7 @@ int C_scr_game::Action_4DD780(SGPnl* who, int code, int a, int b)
                     TogglePause_4E3850();
             }
             if (who == (SGPnl*)pnl_1104) {
-                g_664520->cmdLog_1610->field_53c = 1;
+                CL_4DD780()->field_53c = 1;
                 if (g_664520->IsPaused_42D210())
                     TogglePause_4E3850();
             }
