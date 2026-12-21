@@ -279,7 +279,9 @@ int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 #ifndef MATCHED_NATIVE
 // 2026-12-20: scripted 6 y/yb forms x 4 tw positions x 3 arg spellings, with and without a `b` local
 // (border_198 re-read): all 18.
-WIP_FUNC(0x45AB50)
+// 2026-12-21 wave 5: no `yb` local: `y = b + 10` and the height written as h - ((b + 10) + (b + 10))
+// (the original CSEs the three b + 10 itself; scripted unname.py): MATCH.
+MATCH_FUNC(0x45AB50)
 void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 {
     this->M_4A0890(a1, a2, w, h);
@@ -291,11 +293,10 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
         if (x > w - b - 0x19)
             x = 0;
         int tw = width_184;
-        int yb = b + 10;
-        int y = yb;
+        int y = b + 10;
         if (y > h - b - 10)
             y = 0;
-        txt_188->slot_07(x, y, tw, h - (yb + yb));
+        txt_188->slot_07(x, y, tw, h - ((b + 10) + (b + 10)));
     }
 }
 #endif
