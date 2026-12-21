@@ -2879,23 +2879,22 @@ void C_TribeTechHelpScreen::AddChild_456820(TTechNodeA* node, TTechNodeB* child)
 // sum operand order, --, step-first order, const scale, double intermediate,
 // volatile field read, address-taking, direct `scale + scale*g`, static inline
 // getters, SVals struct, /Od and #pragma optimize("g", off) (all 320+ or unchanged).
+// 2026-12-21 wave 5 (21 -> 5): no early `count <= 0` return (the loop guard jumps to the original's
+// own feec[0] epilogue), `idx * 0x90` record index instead of an `o += 0x90` counter (C2 builds the IV
+// after the guard), `step + scale + y` in the loop (C2 hoists step + scale), `scale = (fdd8)` gives the
+// original's fld/fstp copy. Left: the guard loads the count byte into dl (orig `cmp byte [eax],0`) and
+// one rr pick in the row loop. Idx types/orders, endless-for/while exits, early-exit layouts: 5..60.
 WIP_FUNC(0x456840)
 void C_TribeTechHelpScreen::M_456840()
 {
-    float scale = fdd8;
+    float scale = (fdd8);
     int idx = 0;
     float step = fdd8;
     step *= g_61e690;
-    float sum = step + scale;
     double y = g_61c584;
-    int o = 0;
-    if (tech_80c->count_0 <= 0) {
-        feec[0] = 0;
-        return;
-    }
-    for (; idx < tech_80c->count_0; idx++, o += 0x90) {
-        float base = sum + y;
-        int* rec = (int*)((char*)tech_80c->arr_4 + o);
+    for (; idx < tech_80c->count_0; idx++) {
+        float base = step + scale + y;
+        int* rec = (int*)&tech_80c->arr_4[idx];
         float max = 0;
         for (int i = 0; i < rowCount_800; i++) {
             float h = (unsigned short)RowHeight_456980(rec, &rows_804[i]);
