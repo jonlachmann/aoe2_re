@@ -675,18 +675,12 @@ public:
     int GetX_47DA00();   // +0x0C x
     int GetCurrentPanel_49F620();   // +0x10 y
 };
-struct T5AE770Fields {
-    char pad_00[0x100];
-    void* font_100;                // +0x100 axis label font
-    char pad_104[0x141 - 0x104];
-    unsigned char line_141;        // +0x141 second bar colour
-};
 MATCH_FUNC(0x5AE770)
 void C_vt62C064::DrawAxis_5AE770()
 {
     C_vt621F6C* b = this;
     T5AE770View* v = (T5AE770View*)this;
-    T5AE770Fields* f = (T5AE770Fields*)this;
+    C_vt62C064* f = this;
     char buf[100];
     if (b->render_area_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
         b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,

@@ -81,7 +81,7 @@ void C_vt6213C0::New_47C210(S480C20Player* pl, C_vt62D238* world, unsigned char 
 // free the tile objects / blocks / pools, allocate the tile block, shade map
 // and row tables, set every elevation to 1, project the tiles, then rebuild
 // the +0x8EEC/+0x8EF0/+0x8EF4 helpers, the obstruction map and the pools.
-class T49AC40Map { public: void Clear_49AC40(); };
+#include "ui/C_cluster_49A240.hpp"   // folded: T49AC40Map, T622368L_49A240
 #include "ui/C_vt622368.hpp"   // folded: T47C270Player
 class T47C270Tobj { public: void Dtor_51EAE0(); };
 class T5EC440 {
@@ -167,9 +167,9 @@ void C_vt6213C0::Resize_47C270(int w, int h)
                 int n = m->world->player_count_48;
                 for (i = 0; i < n; i++) {
                     if (m->world->players_4c && m->world->players_4c[i]) {
-                        ((T49AC40Map*)m->world->players_4c[i]->list_78)->Clear_49AC40();
-                        ((T49AC40Map*)m->world->players_4c[i]->list_7c)->Clear_49AC40();
-                        ((T49AC40Map*)m->world->players_4c[i]->list_80)->Clear_49AC40();
+                        ((C_cluster_49A240*)m->world->players_4c[i]->list_78)->Clear_49AC40();
+                        ((C_cluster_49A240*)m->world->players_4c[i]->list_7c)->Clear_49AC40();
+                        ((C_cluster_49A240*)m->world->players_4c[i]->list_80)->Clear_49AC40();
                     }
                 }
             }

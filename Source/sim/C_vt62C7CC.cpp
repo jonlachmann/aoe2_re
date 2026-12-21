@@ -1315,18 +1315,14 @@ int C_vt62C7CC::Thunk_5C7E30(int a, int b, int c, int d, int e)
 extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
 extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 #endif
-struct G7E60World {
-    char pad0[0x8d4];
-    unsigned long scroll_div_8d4;     // +0x8d4
-    float scroll_max_8d8;   // +0x8d8
-};
+#include "app/ProgInfo.hpp"   // folded: G7E60World
 struct G7E60Wnd {
     int f0;
     void* hwnd_4;           // +0x4
 };
 struct G7E60Game {
     char pad0[0x24];
-    G7E60World* world_24;   // +0x24
+    ProgInfo* world_24;   // +0x24
     char pad28[0x1d8 - 0x28];
     int state_1d8;          // +0x1d8
     int M_41F660(int a);
@@ -1361,7 +1357,7 @@ int C_vt62C7CC::KeyScroll_5C7E60()
         short dx = 0;
         short dy = 0;
         int result = 0;
-        G7E60World* world = g_G7E60_6645C4->world_24;
+        ProgInfo* world = g_G7E60_6645C4->world_24;
         if (world_10c) {
             if (Key_5C84A0(2, 0, keys))
                 dx = -1;
@@ -1401,16 +1397,16 @@ int C_vt62C7CC::KeyScroll_5C7E60()
                     step = 1.0f;
                     scrolling_8c8 = 1;
                 } else {
-                    float f = (float)elapsed / (float)world->scroll_div_8d4;
-                    float t = (float)(int)((float)elapsed / (float)world->scroll_div_8d4);
+                    float f = (float)elapsed / (float)world->stepDiv_8d4;
+                    float t = (float)(int)((float)elapsed / (float)world->stepDiv_8d4);
                     step = t + ((f - t) < 0.5f ? 0.0f : 0.5f);
                 }
-                if (step > world->scroll_max_8d8)
-                    step = world->scroll_max_8d8;
+                if (step > world->maxStep_8d8)
+                    step = world->maxStep_8d8;
                 if (step > 0.0f) {
                     float step2 = step + step;
-                    if (step2 > world->scroll_max_8d8)
-                        step2 = world->scroll_max_8d8;
+                    if (step2 > world->maxStep_8d8)
+                        step2 = world->maxStep_8d8;
                     if (dx == -1)
                         world_10c->SetView_4ACA30(world_10c->x_168 - step, world_10c->y_16c - step, 0);
                     else if (dx == 1)
@@ -1458,7 +1454,7 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
     if (GetForegroundWindow() != area_20->Wnd_4 || !active_78)
         goto fail;
     {
-        G7E60World* world = g_G7E60_6645C4->world_24;
+        ProgInfo* world = g_G7E60_6645C4->world_24;
         int result = 0;
         short dx = 0;
         short dy = 0;
@@ -1485,16 +1481,16 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
                     step = 1.0f;
                     scrolling_8c8 = 1;
                 } else {
-                    float f = (float)elapsed / (float)world->scroll_div_8d4;
-                    float t = (float)(int)((float)elapsed / (float)world->scroll_div_8d4);
+                    float f = (float)elapsed / (float)world->stepDiv_8d4;
+                    float t = (float)(int)((float)elapsed / (float)world->stepDiv_8d4);
                     step = t + ((f - t) < 0.5f ? 0.0f : 0.5f);
                 }
-                if (step > world->scroll_max_8d8)
-                    step = world->scroll_max_8d8;
+                if (step > world->maxStep_8d8)
+                    step = world->maxStep_8d8;
                 if (step > 0.0f) {
                     float step2 = step + step;
-                    if (step2 > world->scroll_max_8d8)
-                        step2 = world->scroll_max_8d8;
+                    if (step2 > world->maxStep_8d8)
+                        step2 = world->maxStep_8d8;
                     if (dx == -1)
                         world_10c->SetView_4ACA30(world_10c->x_168 - step, world_10c->y_16c - step, 0);
                     else if (dx == 1)

@@ -232,7 +232,7 @@ public:
     short tbl_cols_5e;                        // +0x5E
     int** tbl_60;                             // +0x60 [rows][cols] dwords
     int** tbl_64;                             // +0x64 [rows][cols] 16-byte records
-    class T5E5CF0Sim* sim_68;                 // +0x68
+    class C_cluster_43D450* sim_68;                 // +0x68
     class T5E5CF0Obj6C* obj_6c;               // +0x6C
     class T5E5CF0Obj70* obj_70;               // +0x70
     class T5E5CF0Obj74* obj_74;               // +0x74 (0x5E4660: 0x487300)

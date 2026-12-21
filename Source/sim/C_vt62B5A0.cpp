@@ -1396,7 +1396,6 @@ class T59CBE0Obj16C0 { public: ~T59CBE0Obj16C0(); };   // 0x592960
 class T59CBE0Ai { public: virtual ~T59CBE0Ai(); };
 class T59CBE0Res { public: ~T59CBE0Res(); };        // 0x5387B0
 class T59CBE0List { public: ~T59CBE0List(); void Clear_499D50(); };   // 0x499CC0
-struct T59CBE0Node { char pad_00[0x18]; T59CBE0Node* next_18; };
 class B59CBE0 {
 public:
     virtual ~B59CBE0();           // 0x4AAB20
@@ -1406,7 +1405,7 @@ class C_vt62B5A0_59CBE0 : public B59CBE0 {
 public:
     T59CBE0Tech* tech_102c;       // +0x102C
     char pad_1030[0x105c - 0x1030];
-    T59CBE0Node* chain_105c;      // +0x105C
+    TB5Alert* chain_105c;      // +0x105C
     char pad_1060[0x1068 - 0x1060];
     T59CBE0Ai* ai_1068;           // +0x1068
     char pad_106c[0x1674 - 0x106c];
@@ -1449,7 +1448,7 @@ C_vt62B5A0_59CBE0::~C_vt62B5A0_59CBE0()
         list_1c00 = 0;
     }
     while (chain_105c) {
-        T59CBE0Node* next = chain_105c->next_18;
+        TB5Alert* next = chain_105c->next_18;
         delete chain_105c;
         chain_105c = next;
     }

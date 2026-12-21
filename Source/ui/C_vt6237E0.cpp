@@ -29,7 +29,7 @@ typedef int (__cdecl* Scan12_4C0AE0)(void* f, char* fmt, void*, void*, void*, vo
                                       void*, void*, void*, void*, void*, void*, void*);
 struct TerrBlk_4C0AE0 { int n; S6237E0MapTerr* p; };
 struct SpotBlk_4C0AE0 { int n; S6237E0MapSpot* p; };
-class T4BF1C0_4C0AE0 { public: void Init_4BF1C0(int a1, int a2, char a3); };
+#include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
 
 MATCH_FUNC(0x4C0AE0)
 C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
@@ -41,7 +41,7 @@ C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
     int t3c, t40;
     int i;
 
-    ((T4BF1C0_4C0AE0*)this)->Init_4BF1C0(0, 0, 0);
+    ((C_cluster_4BF6B0*)this)->Init_4BF1C0(0, 0, 0);
     vtbl_00 = (void*)0x6237e0;
     world_38 = 0;
     map_type_3c = -1;

@@ -25,7 +25,7 @@ struct O403DE0 {                  // target object
     float field_3c;               // +0x3C
     float field_40;               // +0x40
 };
-struct D403DE0 { char pad_00[0x16]; short field_16; char pad_18[4]; float field_1c; };
+#include "sim/S589AF0.hpp"   // folded: D403DE0
 struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
 // 0x61C8E4 action (type 5) fields after the action base.
 #define T5_FIELDS \
@@ -37,7 +37,7 @@ struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
     float field_24;               /* +0x24 */ \
     float field_28;               /* +0x28 */ \
     char pad_2c[0x30 - 0x2c]; \
-    D403DE0* field_30;            /* +0x30 */ \
+    S589AF0* field_30;            /* +0x30 */ \
     char pad_34[0x40 - 0x34]; \
     int field_40;                 /* +0x40 */ \
     unsigned char field_44;       /* +0x44 */ \
@@ -75,11 +75,11 @@ T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
 class T_403DE0 : public BActApp {
 public:
     T5_FIELDS
-    T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target);
+    T_403DE0(U403DE0* unit, S589AF0* a2, O403DE0* target);
     void Hook_409AD0(O403DE0* t);
 };
 MATCH_FUNC(0x403DE0)
-T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
+T_403DE0::T_403DE0(U403DE0* unit, S589AF0* a2, O403DE0* target)
     : BActApp(unit, 1), field_40(-1)
 {
     this->type_04 = 5;
@@ -103,10 +103,10 @@ T_403DE0::T_403DE0(U403DE0* unit, D403DE0* a2, O403DE0* target)
         float f = 1.0f;
         this->field_44 = 4;
         this->field_45 = 0;
-        if (this->field_30->field_16 != -1)
-            f = this->unit_08->owner_0c->field_a8[this->field_30->field_16];
+        if (this->field_30->resMult_16 != -1)
+            f = this->unit_08->owner_0c->field_a8[this->field_30->resMult_16];
         this->field_48 = (this->unit_08->master_08->f_84 * f) /
-                         (this->unit_08->master_08->rate_104 * this->field_30->field_1c) * 0.25f;
+                         (this->unit_08->master_08->rate_104 * this->field_30->workValue1_1c) * 0.25f;
         this->field_4c = 0;
     }
 }

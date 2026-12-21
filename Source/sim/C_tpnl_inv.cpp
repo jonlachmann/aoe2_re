@@ -498,17 +498,14 @@ int C_tpnl_inv::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int*
 // 0x5A73C0 — hit-test the five 0x10-byte row rects at +0x140 (0..4) with the
 // rect test helper 0x4A1D50(x,y,rect); return i+0xA8C1 when a3 is set, i+0xA4D9
 // otherwise, and 0 when no row is hit.
-class S4A1D50Fwd {
-public:
-    int M_4A1D50(int x, int y, int* rect);
-};
+#include "ui/C_pnl_lst.hpp"   // folded: S4A1D50Fwd
 MATCH_FUNC(0x5A73C0)
 int C_tpnl_inv::RowAt_5A73C0(int x, int y, int a3)
 {
     int i = 0;
     int* rect = (int*)((char*)this + 0x140);
     for (; i < 5; i++, rect += 4) {
-        if (((S4A1D50Fwd*)this)->M_4A1D50(x, y, rect)) {
+        if (((C_pnl_lst*)this)->M_4A1D50(x, y, rect)) {
             if (a3)
                 return i + 0xa8c1;
             return i + 0xa4d9;

@@ -1273,13 +1273,10 @@ public:
 };
 #define REG340 ((T4EE340Reg*)g_66451c)
 
-class T4EE340Svc {
-public:
-    void M_58A7F0(int a1);
-};
+#include "sim/S58A780.hpp"   // folded: T4EE340Svc
 class T4EE340Net {
 public:
-    T4EE340Svc* GetDisplay_422A70();
+    S58A780* GetDisplay_422A70();
 };
 extern int g_664524;
 
@@ -1752,7 +1749,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
         {
             if (g_664524)
             {
-                T4EE340Svc* svc = ((T4EE340Net*)g_664524)->GetDisplay_422A70();
+                S58A780* svc = ((T4EE340Net*)g_664524)->GetDisplay_422A70();
                 if (svc)
                 {
                     if (CTL340(field_97c)->M_4AF9F0())
@@ -1984,13 +1981,7 @@ extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 
-class T4EF220App {
-public:
-    void M_421AF0(int a1);
-    void SetInt_5B4530(int a1);
-    char pad_00[0x24];
-    ProgInfo* field_24;         // +0x24
-};
+#include "sim/C_cluster_5B4530.hpp"   // folded: T4EF220App
 struct T4EF220CtlState {
     char pad_00[0x6c];
     int field_6c;                 // +0x6C visible

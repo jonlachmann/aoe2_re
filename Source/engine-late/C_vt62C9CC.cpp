@@ -389,7 +389,7 @@ MATCH_FUNC(0x5C8E70)
 void C_vt62C9CC::LoadSim_5C8E70(int fd, int a2)
 {
 #ifndef MATCHED_NATIVE
-    sim_68 = (T5E5CF0Sim*)new TTribeSim(this, a2);
+    sim_68 = (C_cluster_43D450*)new TTribeSim(this, a2);
 #endif
 }
 
@@ -2119,7 +2119,7 @@ void C_vt62C9CC::Cheat_5CD1C0(short player, short code)
         P5CD(player)->Notify_78(2, 1000.0f, 0);
         break;
     case 119:
-        ((C_cluster_43D450*)g_6645c4->world_41C->sim_68)->Send103Sub4_58DF90(g_6645c4->field_9DC == 0);
+        g_6645c4->world_41C->sim_68->Send103Sub4_58DF90(g_6645c4->field_9DC == 0);
         break;
     }
 }

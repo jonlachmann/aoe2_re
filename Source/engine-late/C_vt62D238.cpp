@@ -405,18 +405,7 @@ struct TWorldTileObj;
 
 #include "game/C_global_66451C.hpp"   // folded: T5E5CF0Path
 
-class T5E5CF0Sim {
-public:
-    void Target_43E480(int a, int b, float c, float d);
-    void Poll_43A720();
-    void Flush_43DAD0();
-    void Init_43A420();
-    void Save_43A450(int fd);
-    void ResetBatch_43A440();
-
-    char pad_0000[0x25c0];
-    C_global_66451C* path_25c0;      // +0x25C0
-};
+#include "types/game/C_cluster_43D450.h"   // folded: T5E5CF0Sim
 
 class T5E5CF0Obj6C { public: virtual void v00(); virtual ~T5E5CF0Obj6C(); virtual void v08(); virtual void Save_00c(int fd);
     void M_4CEDE0(); char M_4CF6F0(); };
@@ -1029,7 +1018,7 @@ void C_vt62D238::Load58_5E4320(int fd)
 MATCH_FUNC(0x5E4390)
 void C_vt62D238::LoadSim_5E4390(int fd, int a2)
 {
-    sim_68 = (T5E5CF0Sim*)new TWorldSimNew(this, a2);
+    sim_68 = (C_cluster_43D450*)new TWorldSimNew(this, a2);
 }
 
 // 0x5E43F0 — slot +0x5C: load the world body: tables, colors, sounds,
@@ -1351,7 +1340,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
         g_6645c4->Set9B3_421B90(v2);
     }
     if (g_6611fc >= 11.38f)
-        ((C_cluster_43D450*)sim_68)->Load_43A4E0(fd);
+        sim_68->Load_43A4E0(fd);
     int n;
     rge_read_4BE980(fd, &n, 4);
     for (i = 0; i < n; i++) {

@@ -5,10 +5,7 @@
 extern "C" void __cdecl sub_619860(int a1);
 
 // Player view: +0x158 civ record (+0x0C palette/colour handle).
-struct T44B330Civ {
-    char pad_00[0x0c];
-    int field_0c;                 // +0x0C
-};
+#include "game/C_vt61E15C.hpp"   // folded: Pal6203EC, T44B330Civ
 #include "ui/C_vt622368.hpp"   // folded: T44B330Player
 
 #include "ui/C_vt6225E0.hpp"
@@ -799,7 +796,7 @@ void C_vt61F084::Draw_44B330()
     BeginDraw_28(0);
     for (int i = 0; i < w->player_count_48 - 1; i++) {
         if (w->players_4c[i + 1]->field_158) {
-            sub_619860(((T44B330Civ*)w->players_4c[i + 1]->field_158)->field_0c);
+            sub_619860(w->players_4c[i + 1]->field_158->f_0C);
             shape_9a8->Draw_51EFF0(render_area_20, x_0c + 0x2a, y_10 + i * 0x1e + 0x88, 0, 0);
         }
     }

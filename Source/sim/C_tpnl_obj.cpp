@@ -96,7 +96,6 @@ public:
     virtual void s0c();
     virtual void Invalidate_34(void* rect);                       // +0x34
 };
-struct T523B10Pal { char pad_00[0xc]; int color_0c; };
 #include "types/ui/C_cluster_4AD860.h"
 struct T523B10Type {
     char pad_00[8];
@@ -186,7 +185,7 @@ __forceinline void T523B10::DrawBody_inl(int& full)
                 shape = icons_10c;
             }
             if (player_850)
-                sub_619860(player_850->pal_158->color_0c);
+                sub_619860(player_850->pal_158->fc);
             shape->Draw_51EFF0((TDrawArea*)area_20, x_0c + 2, y_10 + 0x21, icon, 0);
         } else if (type_968->sprite_18) {
             full = 0;

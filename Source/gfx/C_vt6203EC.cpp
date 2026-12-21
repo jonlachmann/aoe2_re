@@ -26,15 +26,11 @@ extern char g_662be0[];
 
 // Local views of the world's per-player record and its palette entry at
 // +0x158, exactly as the tpnl button draw uses them.
-class Pal6203EC {
-public:
-    char pad_c[0xc];
-    int field_c;                  // +0xC palette colour
-};
+#include "game/C_vt61E15C.hpp"   // folded: Pal6203EC, T44B330Civ
 class P6203EC {
 public:
     char pad_158[0x158];
-    Pal6203EC* field_158;         // +0x158 palette record
+    C_vt61E15C* field_158;         // +0x158 palette record
 };
 
 // 0x45B600 — constructor (parent, player, name, status): screen base
@@ -945,10 +941,10 @@ void C_vt6203EC::DrawRows_45CD80()
         if (idx <= 0)
             continue;
         P6203EC* player = (P6203EC*)world->players_4c[idx];
-        Pal6203EC* pal = player->field_158;
+        C_vt61E15C* pal = player->field_158;
         if (pal == 0)
             continue;
-        sub_619860(pal->field_c);
+        sub_619860(pal->f_0C);
         entry_898->Draw_51EFF0(render_area_20, x_0c + 0x32, y_10 + y + 0x43, 0, 0);
     }
     EndDraw_2C();

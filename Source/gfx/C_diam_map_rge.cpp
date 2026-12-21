@@ -39,11 +39,7 @@ struct DiamMapWorld {
     unsigned char all_visible_8ecd; // +0x8ECD reveal map
     unsigned char no_fog_8ece;    // +0x8ECE
 };
-struct DiamMapSpan {              // 6 bytes, one per screen row
-    short line;                   // index into lines_130
-    short x0;                     // first pixel of the row
-    short width;                  // pixels in the row
-};
+#include "sim/C_diam_map.hpp"   // folded: DiamMapSpan
 struct DiamMapLine {              // 0x24 bytes, one per diagonal
     short span_00;                // +0x00 screen row (index into spans_12c)
     unsigned char used_02;        // +0x02 laid out by a screen row
@@ -79,10 +75,6 @@ struct DiamMapList {              // object list: items/count
     DiamMapObj** items_04;        // +0x04
     int count_08;                 // +0x08
 };
-struct DiamMapCiv {
-    char pad_00[0x1c];
-    unsigned char color_1c;       // +0x1C minimap colour
-};
 struct DiamMapPlayer {
     char pad_00[0x78];
     DiamMapList* objects_78;      // +0x78
@@ -97,7 +89,7 @@ struct DiamMapPlayer {
     unsigned int explored_120;    // +0x120 explored-tile mask bits
     unsigned int visible_124;     // +0x124 visible-tile mask bits
     char pad_128[0x158 - 0x128];
-    DiamMapCiv* civ_158;          // +0x158
+    DmColorInfo* civ_158;          // +0x158
     char pad_15c[0x168 - 0x15c];
     float view_x_168;             // +0x168
     float view_y_16c;             // +0x16C
@@ -243,7 +235,7 @@ int C_diam_map_rge::LoadMask_443B50(char* name, int id)
     }
     short h = (short)bmp->height_18;
     short w = (short)bmp->width_14;
-    spans_12c = (DiamMapSpan*)calloc_5F8FF0(h, 6);
+    spans_12c = (DmCol*)calloc_5F8FF0(h, 6);
     unsigned char* row;
     short pitch;
     if (bmp->top_down_1c == 1) {
@@ -273,8 +265,8 @@ int C_diam_map_rge::LoadMask_443B50(char* name, int id)
                 p++;
                 x++;
             }
-            spans_12c[h_13c].x0 = start;
-            spans_12c[h_13c].width = n;
+            spans_12c[h_13c].x_02 = start;
+            spans_12c[h_13c].f4 = n;
             h_13c++;
             if (n > max_w_13a)
                 max_w_13a = n;
@@ -316,12 +308,12 @@ void C_diam_map_rge::SetWorld_443D90(C_vt62D238* world)
     short sum = 0;
     short i;
     for (i = 0; i < h_13c; i++) {
-        DiamMapSpan* s = &spans_12c[i];
-        short wd = s->width;
+        DmCol* s = &spans_12c[i];
+        short wd = s->f4;
         short d = (short)half;
         if (d >= diag_13e)
             d = diag_13e - 1;
-        s->line = d;
+        s->f0 = d;
         short n;
         if (d < width_134) {
             n = height_136;
@@ -498,12 +490,12 @@ void C_diam_map_rge::ClearImage_444540()
     }
     short top = (short)y_10 + y0;
     short bottom = h_13c + top;
-    DiamMapSpan* r = spans_12c;
+    DmCol* r = spans_12c;
     for (short y = top; y < bottom; y++) {
         if (y >= clip_rect_24[1] && y <= clip_rect_24[3]) {
-            short x = r->x0;
+            short x = r->x_02;
             short left = (short)x_0c + x;
-            short right = r->width + left - 1;
+            short right = r->f4 + left - 1;
             if (left < clip_rect_24[0]) {
                 x += clip_rect_24[0] - left;
                 left = clip_rect_24[0];
@@ -684,7 +676,7 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
             return;
     } else
         pos = (short)(pos * line->step_18);
-    int px = spans_12c[line->span_00].x0 + pos;
+    int px = spans_12c[line->span_00].x_02 + pos;
     int py = y0_138 + line->span_00;
     unsigned char t = tile->terrain_05;
     short n;
@@ -982,7 +974,7 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
     else
         v = (short)(m * l->step_18);
     short span = l->span_00;
-    short sx = spans_12c[span].x0 + (short)x_0c + v;
+    short sx = spans_12c[span].x_02 + (short)x_0c + v;
     short sy = y0_138 + (short)y_10 + span;
     if (shape == 1) {
         render_area_20->FillRect_461490(sx - 1, sy - 1, sx + 1, sy + 1, color);
@@ -1029,7 +1021,7 @@ void C_diam_map_rge::DrawView_445270()
         short v;
         v = l->step_20 < 1.0f ? (short)(m * l->step_20) : (short)(m * l->step_18);
         short span = l->span_00;
-        short sx = spans_12c[span].x0 + (short)x_0c + v;
+        short sx = spans_12c[span].x_02 + (short)x_0c + v;
         short sy = y0_138 + (short)y_10 + span;
         short w, h;
         sel_154->GetSize_5D6120(&w, &h);
@@ -1046,12 +1038,12 @@ void C_diam_map_rge::DrawView_445270()
     for (int y = view_y0_11c; y <= view_y1_124; ++y) {
         if (y < y_10 + y0_138 || y > y_10 + y0_138 + h_13c - 1)
             continue;
-        DiamMapSpan* r = &spans_12c[y - y_10 - y0_138];
+        DmCol* r = &spans_12c[y - y_10 - y0_138];
         int x0 = view_x0_118;
         int x1 = view_x1_120;
         if (y == view_y0_11c || y == view_y1_124) {
-            short* fp1 = &r->x0;
-            int right = (*fp1) + x_0c + r->width;
+            short* fp1 = &r->x_02;
+            int right = (*fp1) + x_0c + r->f4;
             int left = (*fp1) + x_0c;
             if (x0 < right && left <= x1) {
                 if (x0 < left)
@@ -1061,9 +1053,9 @@ void C_diam_map_rge::DrawView_445270()
                 render_area_20->HLine_461370(x0, y, x1 - x0 + 1, 0xff);
             }
         } else {
-            if (x0 < r->x0 + x_0c + r->width && x0 >= r->x0 + x_0c)
+            if (x0 < r->x_02 + x_0c + r->f4 && x0 >= r->x_02 + x_0c)
                 render_area_20->SetPixel_460F20(x0, y, 0xff);
-            if (x1 < r->x0 + x_0c + r->width && x1 >= r->x0 + x_0c)
+            if (x1 < r->x_02 + x_0c + r->f4 && x1 >= r->x_02 + x_0c)
                 render_area_20->SetPixel_460F20(x1, y, 0xff);
         }
     }
@@ -1080,11 +1072,11 @@ int C_diam_map_rge::Pick_445560(int x, int y, short* col, short* row, DiamMapTil
     y -= y_10;
     if (y < y0_138 || y > y0_138 + h_13c - 1)
         return 0;
-    DiamMapSpan* r = &spans_12c[y - y0_138];
-    if (x < r->x0 || x > r->x0 + r->width - 1)
+    DmCol* r = &spans_12c[y - y0_138];
+    if (x < r->x_02 || x > r->x_02 + r->f4 - 1)
         return 0;
-    DiamMapLine* s = &lines_130[r->line];
-    short v = (short)(int)((x - r->x0) * s->scale + s->offset);
+    DiamMapLine* s = &lines_130[r->f0];
+    short v = (short)(int)((x - r->x_02) * s->scale + s->offset);
     short c = s->col0 + v;
     short rr = s->row0 + v;
     if (col)

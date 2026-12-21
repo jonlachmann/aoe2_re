@@ -10,7 +10,7 @@ class TDrawArea;
 class C_vt62D238;   // gfx/C_diam_map_rge.cpp
 struct DiamMapLine;   // gfx/C_diam_map_rge.cpp
 struct DiamMapPlayer;   // gfx/C_diam_map_rge.cpp
-struct DiamMapSpan;   // gfx/C_diam_map_rge.cpp
+class DmCol;   // gfx/C_diam_map_rge.cpp
 struct DiamMapTile;   // gfx/C_diam_map_rge.cpp
 struct DiamMapWorld;   // gfx/C_diam_map_rge.cpp
 class DiamMapObj;   // gfx/C_diam_map_rge.cpp
@@ -37,7 +37,7 @@ public:
     int view_x1_120;              // +0x120
     int view_y1_124;              // +0x124
     int f_128;                    // +0x128
-    DiamMapSpan* spans_12c;       // +0x12C
+    DmCol* spans_12c;       // +0x12C
     DiamMapLine* lines_130;       // +0x130
     short width_134;              // +0x134
     short height_136;             // +0x136

@@ -138,7 +138,7 @@ extern float g_61c588;              // 0.5f
 // from owner/map/grid/obstruction lists, the attached objects and the group
 // (+0x78, world 0x5EB0F0 -> 0x46BE70), free +0x6c and the +0x5c buffer.
 // The destructor symbol carries the address in its class name.
-class T627094Group { public: char pad_00[0xf4]; int field_f4; void Remove_46BE70(int id); };
+#include "types/gfx/C_cluster_46BE70.h"   // folded: T4AACE0Group, T627094Group
 class C_vt627094_526980 {
 public:
     virtual void v00(int flags);
@@ -185,7 +185,7 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->group_id_78 != -1) {
         C_vt62D238* w = g_6645c4->world_41C;
-        T627094Group* g = ((T627094Group*)w->FindEffect_5EB0F0(t->group_id_78));
+        C_cluster_46BE70* g = ((C_cluster_46BE70*)w->FindEffect_5EB0F0(t->group_id_78));
         if (g)
             g->Remove_46BE70(t->id_04);
     }
@@ -2094,7 +2094,7 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
     if (field_54)
         g_66db74->UnlinkAll_49C1D0(this);
     if (group_id_78 != -1) {
-        T627094Group* g = ((T627094Group*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
+        C_cluster_46BE70* g = ((C_cluster_46BE70*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
         if (g)
             g->Remove_46BE70(id_04);
         this->Halt_48F170();
@@ -2765,8 +2765,8 @@ int C_vt627094::HasGroup_52C040()
 {
     int r = 0;
     if (group_id_78 != -1) {
-        T627094Group* g = ((T627094Group*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
-        if (g && g->field_f4)
+        C_cluster_46BE70* g = ((C_cluster_46BE70*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
+        if (g && g->f_f4)
             r = 1;
     }
     return r;

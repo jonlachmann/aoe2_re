@@ -615,8 +615,8 @@ class C433550 { public: char pad[0x190]; C433550(int hwnd, C43E740* p); };
 class C438120 { public: char pad[0x1168]; C438120(void* owner); };
 class C439CB0 { public: char pad[0x7f4]; C439CB0(void* owner); };
 class C423A70 { public: char pad[0x54c]; C423A70(); };
-class C440C40 { public: void LogTime_440C40(); };
-extern C440C40* g_669558o;
+#include "gfx/C_vt61E948.hpp"   // folded: C440C40
+extern C_vt61E948* g_669558o;
 struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
 #endif
 #include "game/S47C4Screen.hpp"

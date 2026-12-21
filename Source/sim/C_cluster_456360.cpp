@@ -1821,8 +1821,8 @@ int Fact_556650(int player, int x)
 
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
-class S5566D0Table { public: int TimerTriggered_411B40(int a, int b); };
-extern S5566D0Table* g_741f58;
+#include "app/S411A40.hpp"   // folded: EJ_Obj55A440, S5566D0Table
+extern S411A40* g_741f58;
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
@@ -3200,15 +3200,11 @@ done:
 // 0x55A440 — free the 0x411A40 object. Its dtor (`count = 0`) is COMDAT-folded
 // with S43F8C0::Empty_43F9B0 (game/S43F8C0.hpp), the same 0x43F9B0 body.
 #include "game/S43F8C0.hpp"
-class EJ_Obj55A440 {
-public:
-    void Save_411AB0(int fd);
-};
 MATCH_FUNC(0x55A440)
 void C_cluster_456360::Free_55A440()
 {
 #ifndef MATCHED_NATIVE
-    EJ_Obj55A440* o = (EJ_Obj55A440*)g_ej_741f58;
+    S411A40* o = (S411A40*)g_ej_741f58;
     if (o) {
         ((S43F8C0*)o)->Empty_43F9B0();
         sub_5F90B0(o);
@@ -3234,7 +3230,7 @@ int C_cluster_456360::Save_55A460(int fd)
     sub_4BEBD0(fd, &g_ej_741f8c, 4);
     sub_4BEBD0(fd, &g_741f90, 4);
     sub_4BEBD0(fd, &g_ej_741f94, 4);
-    ((EJ_Obj55A440*)g_ej_741f58)->Save_411AB0(fd);
+    ((S411A40*)g_ej_741f58)->Save_411AB0(fd);
     int i;
     for (i = 0; i < 256; i++)
         sub_4BEBD0(fd, &g_ej_740b58[i], 4);

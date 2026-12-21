@@ -6,7 +6,7 @@
 class C_vt62D238;
 class C_vt61CE24;
 class C_vt629C5C;
-class T523B10Pal;
+class O5AADPal;
 
 class C_cluster_4AD860 {
 public:
@@ -39,7 +39,7 @@ public:
     char pad_ac[0xA9];
     unsigned char f_155;  // +0x155 aka b155
     char pad_156[0x2];
-    T523B10Pal *pal_158;  // +0x158 aka f158
+    O5AADPal *pal_158;  // +0x158 aka f158
     char pad_15c[0xC];
     float x;  // +0x168 aka x_168
     float y;  // +0x16C aka y_16c

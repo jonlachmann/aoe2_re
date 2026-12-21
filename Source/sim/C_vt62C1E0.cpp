@@ -4921,15 +4921,7 @@ fail:
 // the first free one (named after the player; AI players flagged in +0x1095).
 // Starts through 0x5B9430. Failure goes back to the previous screen.
 #ifndef MATCHED_NATIVE
-class T5B7D90Comm {
-public:
-    int M_42D580(int slot);
-    void SetPlayerState_42D5B0(int slot, int type);
-    void SetName_42E360(int slot, char* name);
-    int Get2C44_432060();
-    int M_432070(int slot);
-    void M_432430();
-};
+#include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 class T5B7D90Panel { public: char* M_4A2060(); };
 class T5B7D90Snd { public: char pad_00[5]; unsigned char busy_5; };
 extern int g_75ff38;
@@ -5012,8 +5004,8 @@ fail:
         g_75fde0[i] = 0;
     }
     for (i = 1; i < 9; i++) {
-        if (((T5B7D90Comm*)comm_1B0)->M_42D580(i) == 2 || ((T5B7D90Comm*)comm_1B0)->M_42D580(i) == 4)
-            Set_422220(i, ((T5B7D90Comm*)comm_1B0)->M_432070(i));
+        if (((C_cluster_42E2F0*)comm_1B0)->M_42D580(i) == 2 || ((C_cluster_42E2F0*)comm_1B0)->M_42D580(i) == 4)
+            Set_422220(i, ((C_cluster_42E2F0*)comm_1B0)->M_432070(i));
     }
     for (int p = 1; p < world_41C->player_count_48; p++) {
         int j;
@@ -5026,15 +5018,15 @@ fail:
         for (j = 1; j < 9; j++) {
             if (Get_422210(j) <= 0) {
                 Set_422220(j, p);
-                ((T5B7D90Comm*)comm_1B0)->SetName_42E360(j, world_41C->players_4c[p]->str_98);
+                ((C_cluster_42E2F0*)comm_1B0)->SetName_42E360(j, world_41C->players_4c[p]->str_98);
                 if (!world_41C->players_4c[p]->Get_48F970()) {
                     array_1095[j] = 1;
-                    ((T5B7D90Comm*)comm_1B0)->SetPlayerState_42D5B0(j, 3);
+                    ((C_cluster_42E2F0*)comm_1B0)->SetPlayerState_42D5B0(j, 3);
                 } else if (world_41C->players_4c[p]->b_a2) {
-                    ((T5B7D90Comm*)comm_1B0)->SetPlayerState_42D5B0(j, 3);
+                    ((C_cluster_42E2F0*)comm_1B0)->SetPlayerState_42D5B0(j, 3);
                     array_1095[j] = 1;
                 } else {
-                    ((T5B7D90Comm*)comm_1B0)->SetPlayerState_42D5B0(j, 4);
+                    ((C_cluster_42E2F0*)comm_1B0)->SetPlayerState_42D5B0(j, 4);
                 }
                 break;
             }
@@ -5043,8 +5035,8 @@ fail:
             world_41C->players_4c[p]->M_4AAE60(1);
     next:;
     }
-    SelectPlayer_014(((T5B7D90Comm*)comm_1B0)->Get2C44_432060());
-    ((T5B7D90Comm*)g_664520)->M_432430();
+    SelectPlayer_014(((C_cluster_42E2F0*)comm_1B0)->Get2C44_432060());
+    ((C_cluster_42E2F0*)g_664520)->M_432430();
     g_75ff35 = 1;
     strcpy(buf, name);
     char* dot = sub_5FF4EC(buf, '.');
@@ -5347,13 +5339,7 @@ public:
     char b2a8;                     // +0x2A8
     char path[0x107];              // +0x2A9
 };
-class T5B88C0Slots {                // [this+0x1B0]
-public:
-    int M_42D580(int slot);
-    char* PlayerName_42DB70(int slot);
-    void SetName_42E360(int slot, char* name);
-    int Get_42D470();
-};
+#include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 #include "engine-late/C_visgrid.hpp"
 class T5B88C0Player { public: char pad_00[0x88]; VisGrid* field_88; int Get_48F970(); };
 class T5B88C0World {                // [this+0x41C]
@@ -5434,7 +5420,7 @@ extern int g_664568, g_64d4c8, g_75ff4c;
 extern "C" void __cdecl Set_5FCA3B(int v);       // srand
 extern "C" int __cdecl sub_5FCA45();             // rand
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
-#define SLOTS_5B88C0 ((T5B88C0Slots*)CV_PTR(0x1b0))
+#define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
 #define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
 #pragma intrinsic(memset, strcpy)
 

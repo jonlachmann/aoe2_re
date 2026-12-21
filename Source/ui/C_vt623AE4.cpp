@@ -12,10 +12,7 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void sub_4C1160();
 
 // 0x4CA060 — run the reset helper and report success.
-class T4C1510 {
-public:
-    void Reset_4C1510();
-};
+#include "ui/C_vt6237E0.hpp"   // folded: T4C1510
 
 class Td4c9ff0 {
 public:

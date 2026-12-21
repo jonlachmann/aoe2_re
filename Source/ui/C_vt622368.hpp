@@ -11,7 +11,7 @@
 class T5DDB90;
 class C_vt627094;
 class C_vt622368;
-class T4AACE0Group;
+class C_cluster_46BE70;
 class S4AC9Sub {
 public:
     virtual void V0();

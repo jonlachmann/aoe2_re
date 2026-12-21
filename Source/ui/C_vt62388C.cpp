@@ -4,10 +4,7 @@
 
 extern void __cdecl sub_5F90B0(void* p);
 
-class T4BF1C0_62388C {
-public:
-    void Init_4BF1C0(int a1, int a2, int a3);
-};
+#include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
 
 // The +0x0C target object's 481BA0/47E630 drawing methods (thiscall, ecx set
 // by the caller).
@@ -25,7 +22,7 @@ public:
 MATCH_FUNC(0x4C3030)
 C_vt62388C* C_vt62388C::Init_4C3030(int a1, int a2, void* a3)
 {
-    ((T4BF1C0_62388C*)this)->Init_4BF1C0(a1, a2, 1);
+    ((C_cluster_4BF6B0*)this)->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x62388c;
     this->f24 = 1.0f;
     if (a3 != 0)
