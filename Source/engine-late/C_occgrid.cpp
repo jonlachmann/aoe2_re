@@ -96,6 +96,8 @@ void OccGrid::Free_5DCD10()
 // i++ (77): no gain.
 #pragma intrinsic(memset)
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// 2026-12-21 (wave 5): pass-2 index forms (`&dist_20[i++]` 41, `i++` at the end of the body 42, `y << 5`
+// 47, function-scope i 42, no p pointer 46, unsigned i/x/y 42..52): C2 always rewrites i as y*32 + x.
 WIP_FUNC(0x5DCDD0)
 void OccGrid::Reset_5DCDD0()
 {

@@ -734,6 +734,8 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // blk-near 2026-12-18: 8 tries + guided_search (no improvement), best blk 31 (baseline), no drop.
 // Tried y order y_10+off+0x17 (198), reorder shape/off (198), regroup y_10+0x17+off (198), short off (365),
 // local yPos (198), split off decl/init (198), hoist off before frame check (347), off+(y_10+0x17) (198); guided_search 31 -> 31.
+// 2026-12-21 (wave 5): the IsEnemy id as two Hook_4A2140 calls (if/else, negated, with or without the
+// local, 191..210) and the plain call ternary (210) all break the layout.
 WIP_FUNC(0x5A7950)
 void C_tpnl_obj::Draw_5A7950()
 {
@@ -2065,6 +2067,9 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 // and u = obj_854 is defined right inside that test and used for the state and Hp reads (orig edi). Left:
 // the original copies the type test's load into edi (`mov edi,eax`), ours reloads obj_854 (no pu: the
 // reload too, 24; u = *pu, pu inside the arm: 3); and one rr pick at the final v_0c4 call (eax vs edx).
+// 2026-12-21 (wave 5): no change from `(u = obj_854)->` in the test (24), `u = *pu` (24), u shared with the
+// !a block's o (3), an accessor at the test or at u (24/3), void*/char* casts on the copy (24), the type test
+// joined to `(!a || !b) &&` (24); accx/accg/retshape sweeps: nothing.
 WIP_FUNC(0x5AAD10)
 int C_tpnl_obj::HandleIdle_5AAD10()
 {

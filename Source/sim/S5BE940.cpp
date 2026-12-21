@@ -578,6 +578,8 @@ class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cl
 // Tried move n init after early return (39), nested duplicated tails no ok (61), hoist used (34), unsigned char used (34),
 // hoist ok (34), char ok (65), ok at top (34), inline ternary (34), raw field ok values (61), pointer-arith read (34),
 // void* ok (61), ok=0 at declaration (34), swapped comparison operands (34); guided_search 34 -> 34.
+// 2026-12-21 (wave 5): goto-unset forms 52/65/61; `v == -1 && (i == 10 ? !f6c : (i != 11 || !f70))`
+// is 31 but materialises a sete the original does not have (not kept).
 WIP_FUNC(0x5BEC70)
 char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
                            C_vt622368** player1, C_vt622368** player2)

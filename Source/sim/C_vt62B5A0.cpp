@@ -5110,6 +5110,8 @@ void C_vt62B5A0::Upgrade_5A5340(TB5Obj* o)
 // permute.py found nothing.
 // W11: `attr < fee+amount`, `-fee + attr`: no change (fcomp operand form is
 // codegen, not the scheduler). Park candidate.
+// 2026-12-21 (wave 5): accessor / slot pointer for attrs (value or pointer) at the compare or at the
+// cap, an else arm: 2..9.
 WIP_FUNC(0x5A4E90)
 char C_vt62B5A0::Tribute_5A4E90(int to, int res, float amount, int a4, float rate)
 {

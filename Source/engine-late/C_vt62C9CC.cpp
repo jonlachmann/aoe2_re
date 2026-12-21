@@ -1166,6 +1166,7 @@ extern "C" int __cdecl sub_5FCC68(char* name);                          // remov
 // big-WIP wave 2026-12-17: the reported 118 is mostly the original's in-body switch tables (decoded as junk past 0x1F85; ours are stripped): only ~10 real instructions differ (the three spots above). pickwhatif --scan: no single rr shift helps (colour-pass, not phase).
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 36 (baseline), no drop.
 // Tried reorder me decl before i/j (118), split first loop index into pm (146), use existing i as first loop index (146); guided_search 36 -> 36.
+// 2026-12-21 (wave 5): an own int/char flag for the anim test instead of reusing `me`: 63/140.
 WIP_FUNC(0x5CA7E0)
 char C_vt62C9CC::NewGame_5CA7E0(int a1, int a2)
 {

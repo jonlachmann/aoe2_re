@@ -681,6 +681,7 @@ done:
 // enregisters b0 in bl. Tried: char/bool/int flags, ~100 declaration orders,
 // ternary/chained/==1 clear forms, list declared first/last (scratch brute force).
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// 2026-12-21 (wave 5): all 16 clear orders of the four corner pairs and chained clears: 15.
 WIP_FUNC(0x5D2DA0)
 void C_view::BuildEdges_5D2DA0()
 {
@@ -4092,11 +4093,18 @@ public:
 // fall into the shared compare (case 8's `drag = x, y` arm is not
 // cross-jumped into case 6's); scheduling of the default arm's warp and the
 // m == 4 block order.
+// 2026-12-21 (wave 5, 94 -> 29): the default arm reads the world through a slot pointer `pw = &world`
+// at the first SetPos (object and view_x) and the second's view_y (a 2^6 cross product over the six
+// world reads of the two edge-scroll SetPos lines; greedy from there over all 19 reads x {chain, pw,
+// accessor} finds nothing more). It breaks the entry CSE of the world pointer the note above describes,
+// so drag_x is no longer spilled; but it adds `mov eax,ecx` copies the original does not have (the
+// original reloads [esi+0x10c] per SetPos without them). Left: those copies, case 6's shared tail.
 WIP_FUNC(0x5DA7F0)
 int C_viewMove::MouseMove_5DA7F0(int x, int y)
 {
     if (x == drag_x_170 && y == drag_y_174)
         return 0;
+    ViewWorld** pw = &world;
     float vx = world->view_x;
     float vy = world->view_y;
     int d;
@@ -4183,12 +4191,12 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
         d = y - drag_y_174;
         if (d != 0 && d < 200 && d > -200 && edge) {
             float s = d * 0.0625f;
-            world->SetPos_4ACA30(world->view_x - s, world->view_y + s, 0);
+            (*pw)->SetPos_4ACA30((*pw)->view_x - s, world->view_y + s, 0);
         }
         d = x - drag_x_170;
         if (d != 0 && d < 200 && d > -200 && edge) {
             float s = d * 0.0625f;
-            world->SetPos_4ACA30(world->view_x + s, world->view_y + s, 0);
+            world->SetPos_4ACA30(world->view_x + s, (*pw)->view_y + s, 0);
         }
         int ox = drag_x_170;
         int oy = drag_y_174;

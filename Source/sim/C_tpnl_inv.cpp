@@ -187,6 +187,9 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // if (a >= t) a = t;` (orig: ftol f80 into eax, cmp with the spilled sum, jl, mov eax,ecx): 57 -> 30.
 // Left: only the blink loop (ours a second SR temp for xoff_s1+0xE7, i in ebp; orig i ebx, xoff ebp);
 // merged case 0/1, xoff in place, a fresh x local: 40-76.
+// 2026-12-21 (wave 5), retested on the 30 base: xoff in place 76 (+ merged 0/1: 73), merged 0/1 only 40,
+// continue guards / `xoff = xoff - 0x43` / `+= -0x43` / unsigned i / do-while: 73..74. C2 still
+// strength-reduces xoff + K into a second IV in every form.
 WIP_FUNC(0x5A6B60)
 void C_tpnl_inv::Draw_5A6B60()
 {

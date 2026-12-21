@@ -815,6 +815,7 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // 2026-12-21 (wave 3): `out` defined in the 0x50 arm (where the original stores it) now
 // gives 11 -> 9 (the case 9 / case 15 tail no longer cross-jumps the wrong way). Left: (1)
 // and (3) above; &sub[0], a p178 local, pick.obj->sub_1c8, index loop, increment order: 9..136.
+// 2026-12-21 (wave 5): rider base through an inline accessor, a `pv` local, `&sub[0]`: 9 (no change).
 WIP_FUNC(0x5DF7F0)
 int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
 {
