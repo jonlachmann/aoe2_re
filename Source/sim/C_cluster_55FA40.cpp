@@ -3707,6 +3707,8 @@ extern C_cluster_49B030* g_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
+// 2026-12-21 wave 6 (234 -> 190): the border test re-reads width_2ac (`x > width_2ac - 5`) instead of
+// the w copy (copysub sweep; the same for h or the loop bounds is worse).
 WIP_FUNC(0x5633D0)
 int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi, int full,
                                    unsigned int start, unsigned int budget, int* st)
@@ -3720,7 +3722,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
         if (mode == 3 || mode == 12 || mode == 4 || mode == 0) {
             for (int x = 0; x < w; x++)
                 for (int y = 0; y < h; y++)
-                    if (x < 5 || x > w - 5 || y < 5 || y > h - 5)
+                    if (x < 5 || x > width_2ac - 5 || y < 5 || y > h - 5)
                         MAP_5633D0.Lower_473930(x, y, 0x3c);
         }
         st[0] = 1;
