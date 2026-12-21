@@ -3277,7 +3277,10 @@ int C_cluster_55FA40::Sum_5625F0(int i)
 // loop piece spilled). The two differ only in blk4 (IV init, N=2: IV +4, n -2) and blk7 (loop body, N=11:
 // IV +44, n -22): one range fewer in blk7, or one more n reference before the loop, would flip it. Tried
 // loop/guard spellings, alloc size forms, i at function scope: no change.
-WIP_FUNC(0x562620)
+// 2026-12-21 wave 6 (18 -> MATCH): the open-byte compare written as the flag store itself, first
+// (`e->flag_0 = nd->open_4 == 0;` before the f4/count stores, no `fl` local): one live range fewer in the
+// loop body block (N 11 -> 10), so n outranks the offset IV and keeps ebp like the original.
+MATCH_FUNC(0x562620)
 void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
 {
 #ifndef MATCHED_NATIVE
@@ -3303,10 +3306,9 @@ void C_cluster_55FA40::Init_562620(int k, PathList55FA40* h)
     PathNode55FA40* nd = h->first_4;
     for (int i = 0; i < n && nd; i++) {
         Entry55FA40* e = &slots_f20[k].entries_28[i];
-        int fl = nd->open_4 == 0;
+        e->flag_0 = nd->open_4 == 0;
         e->f4 = -1;
         e->count_8 = 0;
-        e->flag_0 = fl;
         int len = nd->len_0;
         e->len_c = len;
         e->last_10 = len;
