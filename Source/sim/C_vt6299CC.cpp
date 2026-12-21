@@ -476,6 +476,10 @@ public:
 // +8 bytes) and swaps eax/ecx/edx in the 7-call and loop tails. Loop forms,
 // separate counters, inline helpers and amount/switch variants don't move it.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
+// 2026-12-21 wave 4 (blk 26 -> 21): the player id for the tribute (V4C code 7) read through an inline
+// accessor (scripted lever 2; only this one of the 12 player_f0->id_9c sites helps, the two code-6 sites
+// and the f216 compare stay plain). Left: the tribute loop's i in ebp from `i = 1` (RA-SPILL above).
+static inline int Id_56B130(TPlayer6299* p) { return p->id_9c; }
 WIP_FUNC(0x56B130)
 int C_vt6299CC::Update_56B130(int arg)
 {
@@ -567,7 +571,7 @@ int C_vt6299CC::Update_56B130(int arg)
                     TPlayer6299* p = w->players_4c[i];
                     if (p->F_48F970() && flags[i]) {
                         if (list.Contains(i)) {
-                            p->V4C(player_f0->id_9c, 7, amount, 0, 0);
+                            p->V4C(Id_56B130(player_f0), 7, amount, 0, 0);
                             amount *= 2;
                         }
                         for (int j = 1; j < w->numPlayers_48; j++) {

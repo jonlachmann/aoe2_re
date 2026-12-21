@@ -451,6 +451,8 @@ extern int __cdecl rand_5FCA45();
 // 2026-12-21 wave 3: `cap = (t->f44);` (permuter parens) is the fld/fstp copy; the original copies with
 // mov ecx,[edi+0x44] = plain `cap = t->f44;`, but that costs 26 -> 45: the movsx after `cap -= q`'s ftol
 // then takes ecx (orig eax), pickwhatif @85-1 -> 20. q spellings (no q, int q, cap = cap - ...) all equal.
+// 2026-12-21 wave 4 (blk 26 -> 21): greedy break/return-0 flips over the 37 exits (scripted): case 6's
+// !target_10 SetState(3) and case 7's gatherType 1 SetState(2) exits as `break`.
 WIP_FUNC(0x541A80)
 char C_vt6286E8::Update_541A80()
 {
@@ -527,7 +529,7 @@ char C_vt6286E8::Update_541A80()
     case 6:
         if (!target_10) {
             SetState_4015F0(3);
-            return 0;
+            break;
         }
         if (((T5429A0Unit*)actor_08)->Turn_2F0((T5429A0Unit*)target_10, 0, 0)) {
             if (task_30->gatherType_30 == 0) {
@@ -592,7 +594,7 @@ char C_vt6286E8::Update_541A80()
                     }
                 }
                 SetState_4015F0(2);
-                return 0;
+                break;
             }
             break;
         }
