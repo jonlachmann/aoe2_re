@@ -2123,6 +2123,8 @@ struct R4BC750 { int l, t, r, b; };
 // [esp+0x5C]; `simple` in the flag home; y in ebx); single x gives the right slots
 // for x but x0 (prio 140) still beats y (131) for ebx: 298, permuter 280. Colour
 // pass, not rr (pickwhatif finds no single shift).
+// wave 6 2026-12-21 (blk 112 -> 108): the character-skip loop with its exit test at the top of an
+// endless `while (1)` (A5 loopx.py; `for (;;)` with the same test stays at 112).
 WIP_FUNC(0x4BC750)
 void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {
@@ -2220,8 +2222,10 @@ void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
                 break;
             off += n;
             char* start = p;
-            while (n != 0)
+            while (1)
             {
+                if (n == 0)
+                    break;
                 p = Skip_5FF5E6(p);
                 --n;
             }
