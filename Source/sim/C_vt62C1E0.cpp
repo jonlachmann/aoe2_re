@@ -2658,6 +2658,12 @@ extern char g_662be0[];
 // kept L2974, n=10), the original keeps all three slot08 sprintf arms apart.
 // A one-chain if/else (no inner returns) also merges the two name arms the
 // wrong way; a second virtual view for slot +0x20 did not stop the merge.
+// 2026-12-21 (wave 3): `scan << 16` written in both GetKeyNameText calls (no
+// `code` local) gives the original's `mov edi,eax; shl edi,16` (14 -> 12). Left:
+// the both-failed arm (GetStringStatic_020(id) after the second call) is still
+// cross-jumped into the id >= 0 arm (jumps.sh: its last block is `mov edi,g; jmp`,
+// fully matched); returns per arm in the name chain / the 0x6F test / the final
+// chain (12 combinations): 12 or 30.
 class Cv_5BCAD0 : public C_vt62C1E0 {   // TU-local view: keeps the shared header unchanged
 public:
     char* KeyName_5BCAD0(int key, int ctrl, int alt, int shift);
@@ -2911,11 +2917,10 @@ char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
                     ext = 0x1000000;
                     break;
                 }
-                int code = scan << 16;
-                if (GetKeyNameTextA(code | ext, name, 0x80))
+                if (GetKeyNameTextA((scan << 16) | ext, name, 0x80))
                     sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
                                shift ? shift_s : g_662be0, name);
-                else if (GetKeyNameTextA(code, name, 0x80))
+                else if (GetKeyNameTextA(scan << 16, name, 0x80))
                     sub_5FCE14(g_75fc60, "%s%s%s%s", ctrl ? ctrl_s : g_662be0, alt ? alt_s : g_662be0,
                                shift ? shift_s : g_662be0, name);
                 else
