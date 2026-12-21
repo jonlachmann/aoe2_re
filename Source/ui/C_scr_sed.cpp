@@ -3007,6 +3007,8 @@ static inline T514World* W50A8A0() { return (T514World*)g_6645c4->world_41C; }
 // through inline accessors (accx sweep: singly 361 / 363; view_x too: 367).
 static inline int AcVY_50A8A0(T514World* w) { return w->scn_6c->view_y_61f4; }
 static inline int AcID_50A8A0(TSedPlayer* p) { return p->id_9c; }
+// wave 6 2026-12-21 (blk 356 -> 296): the age-combo test written `field_a30 == who` (an operand swap
+// of one of the ~200 compares, scripted: scratchpad B6/tools/swapcmp.py; no other single swap moves).
 WIP_FUNC(0x50A8A0)
 int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
 {
@@ -3443,7 +3445,7 @@ int C_scr_sed::Notify_50A8A0(C_vt621F6C* who, int code, int id1, int id2)
                     }
             if (mark_unsaved_901)
                 unsaved_900 = 1;
-            if (who == field_a30)
+            if (field_a30 == who)
             {
                 int age;
                 int p;
