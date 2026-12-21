@@ -1813,46 +1813,48 @@ char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
 // neighbour of i, so i (nb eax+1) takes edx; with any other size constant (diagnostic:
 // 7) the body matches except that immediate (blk 1). Tried 1u/1L/true/(char)1/!0, int/char/bool
 // return locals, bool return, i reused for the row count: all propagate to the same #1.
-WIP_FUNC(0x4C94B0)
+// wave 3 2026-12-21: MATCH with the matched siblings' shape (0x4C8B20/0x4C8EF0): `char ok = 1`,
+// one if / else-if / else-switch chain with `break`s and a single `return ok` (the per-path
+// `return 1`s gave #1 an own eax preference). `return 1` once at the end matches too.
+MATCH_FUNC(0x4C94B0)
 char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {
+    char ok = 1;
     if (in_brace_28864 == 0) {
-        if (a1->id_68 < 0x3f || a1->id_68 > 0x42) {
+        if (a1->id_68 < 0x3f || a1->id_68 > 0x42)
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
-            return 1;
+        else {
+            connect_cur_2f64c = connect_count_23c30++;
+            for (int i = 0; i < 40; i++) {
+                connect_10dc[connect_cur_2f64c].cost_4fc[i] = 1.0f;
+                connect_10dc[connect_cur_2f64c].size_31c[i] = 1;
+                connect_10dc[connect_cur_2f64c].variance_3bc[i] = 0;
+                connect_10dc[connect_cur_2f64c].replace_45c[i] = -1;
+            }
+            connect_kind_2f650[connect_cur_2f64c] = a1->id_68;
         }
-        connect_cur_2f64c = connect_count_23c30++;
-        for (int i = 0; i < 40; i++) {
-            connect_10dc[connect_cur_2f64c].cost_4fc[i] = 1.0f;
-            connect_10dc[connect_cur_2f64c].size_31c[i] = 1;
-            connect_10dc[connect_cur_2f64c].variance_3bc[i] = 0;
-            connect_10dc[connect_cur_2f64c].replace_45c[i] = -1;
-        }
-        connect_kind_2f650[connect_cur_2f64c] = a1->id_68;
-        return 1;
     }
-    if (connect_cur_2f64c < 0) {
+    else if (connect_cur_2f64c < 0)
         sub_4378C0_2(g_73fe44, (const char*)0x653e28);
-        return 1;
-    }
-    switch (a1->id_68 - 0x52) {
-    case 0: {
-        for (int j = 0; j < 40; j++)
-            connect_10dc[connect_cur_2f64c].replace_45c[j] = arg_cmd_2f97c[0]->id_68;
-        return 1;
-    }
-    case 1:
-        connect_10dc[connect_cur_2f64c].replace_45c[arg_cmd_2f97c[0]->id_68] = arg_cmd_2f97c[1]->id_68;
-        return 1;
-    case 2:
-        connect_10dc[connect_cur_2f64c].cost_4fc[arg_cmd_2f97c[0]->id_68] = (float)arg_int_2f7dc[1];
-        return 1;
-    case 3:
-        connect_10dc[connect_cur_2f64c].size_31c[arg_cmd_2f97c[0]->id_68] = arg_int_2f7dc[1];
-        connect_10dc[connect_cur_2f64c].variance_3bc[arg_cmd_2f97c[0]->id_68] = arg_int_2f7dc[2];
-        break;
-    }
-    return 1;
+    else
+        switch (a1->id_68 - 0x52) {
+        case 0: {
+            for (int j = 0; j < 40; j++)
+                connect_10dc[connect_cur_2f64c].replace_45c[j] = arg_cmd_2f97c[0]->id_68;
+            break;
+        }
+        case 1:
+            connect_10dc[connect_cur_2f64c].replace_45c[arg_cmd_2f97c[0]->id_68] = arg_cmd_2f97c[1]->id_68;
+            break;
+        case 2:
+            connect_10dc[connect_cur_2f64c].cost_4fc[arg_cmd_2f97c[0]->id_68] = (float)arg_int_2f7dc[1];
+            break;
+        case 3:
+            connect_10dc[connect_cur_2f64c].size_31c[arg_cmd_2f97c[0]->id_68] = arg_int_2f7dc[1];
+            connect_10dc[connect_cur_2f64c].variance_3bc[arg_cmd_2f97c[0]->id_68] = arg_int_2f7dc[2];
+            break;
+        }
+    return ok;
 }
 
 // 0x4C96D0 — map the +0xAA4..+0x2F4B8 row window onto the 0x18-byte six-int
@@ -1870,85 +1872,72 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 // separate `first` local, inline d/e, typed row struct, permute (6x60): no change.
 // W11: real diff is 8 lines (ebp/ebx in the first loop; the rest is jump
 // table padding). A `char r = 1` return local: no change.
-WIP_FUNC(0x4C96D0)
+// wave 3 2026-12-21: MATCH with the sibling single-exit shape (as 0x4C94B0) plus an explicit
+// empty `case 58` (id 0x4D): the original's jump table has its own entry for it (to the exit).
+MATCH_FUNC(0x4C96D0)
 char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
 {
+    char ok = 1;
     int i;
     if (in_brace_28864 == 0)
     {
-        if (a1->id_68 != 0x50)
-            return 1;
-        i = this->elev_count_aa4;
-        int end = this->arg_int_2f7dc[0] + i;
-        this->elev_first_2f4b4 = i;
-        this->elev_count_aa4 = end;
-        this->elev_last_2f4b8 = end;
-        for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
+        if (a1->id_68 == 0x50)
         {
-            *(int*)((char*)this + i * 0x18 + 0x15c) = this->width;
-            *(int*)((char*)this + i * 0x18 + 0x160) = i - this->elev_first_2f4b4 + 1;
-            if (*(int*)((char*)this + i * 0x18 + 0x160) > 7)
-                *(int*)((char*)this + i * 0x18 + 0x160) = 7;
-            *(int*)((char*)this + i * 0x18 + 0x164) = 1;
-            *(int*)((char*)this + i * 0x18 + 0x168) = (i == this->elev_first_2f4b4) + 1;
-            *(int*)((char*)this + i * 0x18 + 0x16c) = i - this->elev_first_2f4b4;
-            *(int*)((char*)this + i * 4 + 0x2f4bc) = 0;
+            i = this->elev_count_aa4;
+            int end = this->arg_int_2f7dc[0] + i;
+            this->elev_first_2f4b4 = i;
+            this->elev_count_aa4 = end;
+            this->elev_last_2f4b8 = end;
+            for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
+            {
+                elev_15c[i].tiles_00 = this->width;
+                elev_15c[i].height_04 = i - this->elev_first_2f4b4 + 1;
+                if (elev_15c[i].height_04 > 7)
+                    elev_15c[i].height_04 = 7;
+                elev_15c[i].clumps_08 = 1;
+                elev_15c[i].f0c = (i == this->elev_first_2f4b4) + 1;
+                elev_15c[i].f10 = i - this->elev_first_2f4b4;
+                elev_kind_2f4bc[i] = 0;
+            }
         }
-        return 1;
     }
-
-    if (this->elev_first_2f4b4 >= 0 && this->elev_last_2f4b8 >= 0)
-    {
+    else if (this->elev_first_2f4b4 < 0 || this->elev_last_2f4b8 < 0)
+        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+    else
         switch (a1->id_68 - 0x13)
         {
         case 62:
-        {
             if (this->arg_int_2f7dc[0] > 0)
             {
-                    for (i = this->elev_first_2f4b4 + 1; i < this->elev_last_2f4b8; i++)
-                    *(int*)((char*)this + i * 0x18 + 0x168) =
-                        this->arg_int_2f7dc[0];
+                for (i = this->elev_first_2f4b4 + 1; i < this->elev_last_2f4b8; i++)
+                    elev_15c[i].f0c = this->arg_int_2f7dc[0];
             }
-            return 1;
-        }
+            break;
         case 0:
-        {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
-                *(int*)((char*)this + i * 0x18 + 0x170) =
-                    ((RmsCmd_4C7900*)((void *)this->arg_cmd_2f97c[0]))->id_68;
-            return 1;
-        }
+                elev_15c[i].base_terrain_14 = arg_cmd_2f97c[0]->id_68;
+            break;
         case 26:
-        {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
-                *(int*)((char*)this + i * 0x18 + 0x164) =
-                    this->arg_int_2f7dc[0];
-            return 1;
-        }
+                elev_15c[i].clumps_08 = this->arg_int_2f7dc[0];
+            break;
         case 55:
-        {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
-                *(int*)((char*)this + i * 0x18 + 0x15c) =
-                    this->arg_int_2f7dc[0];
-            return 1;
-        }
+                elev_15c[i].tiles_00 = this->arg_int_2f7dc[0];
+            break;
         case 56:
-        {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
-                *(int*)((char*)this + i * 4 + 0x2f4bc) = 1;
-            return 1;
-        }
+                elev_kind_2f4bc[i] = 1;
+            break;
         case 57:
-        {
             for (i = this->elev_first_2f4b4; i < this->elev_last_2f4b8; i++)
-                *(int*)((char*)this + i * 4 + 0x2f4bc) = 2;
-            return 1;
-        }
+                elev_kind_2f4bc[i] = 2;
+            break;
+        case 58:
+            break;
         default:
             sub_4378C0_2(g_73fe44, (const char*)0x653d04);
-            return 1;
+            break;
         }
-    }
-    sub_4378C0_2(g_73fe44, (const char*)0x653e28);
-    return 1;
+    return ok;
 }
