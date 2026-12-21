@@ -103,11 +103,9 @@ int C_cluster_49F630::AllocList_49F9F0()
     return 1;
 }
 
-struct TPalEntry49 {
-    unsigned char r, g, b, flags;
-};
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, TPalEntry49* entries);
-extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* pal, unsigned int start, unsigned int count, const TPalEntry49* entries);
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, PaletteEntry* entries);
+extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* pal, unsigned int start, unsigned int count, const PaletteEntry* entries);
 extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
@@ -124,9 +122,9 @@ extern void* __cdecl sub_4461F0(char* name, int id, int flag);
 MATCH_FUNC(0x49FB60)
 int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
 {
-    TPalEntry49 part[10];
+    PaletteEntry part[10];
     char path[260];
-    TPalEntry49 entries[256];
+    PaletteEntry entries[256];
     if (name != 0) {
         if (sub_5FEE50(name, '.') == 0)
             sub_5FCE14(path, (char*)ADDR(0x653518), name);
@@ -159,17 +157,17 @@ int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
         if (tmp != 0) {
             GetPaletteEntries(tmp, 0, 0x100, entries);
             for (i = 0; i < 9; i++) {
-                part[i].r = entries[i + 1].r;
-                part[i].g = entries[i + 1].g;
-                part[i].b = entries[i + 1].b;
-                part[i].flags = 0;
+                part[i].peRed = entries[i + 1].peRed;
+                part[i].peGreen = entries[i + 1].peGreen;
+                part[i].peBlue = entries[i + 1].peBlue;
+                part[i].peFlags = 0;
             }
             SetPaletteEntries((void*)palettes_20[slot], 1, 9, part);
             for (i = 0; i < 9; i++) {
-                part[i].r = entries[i + 0xf6].r;
-                part[i].g = entries[i + 0xf6].g;
-                part[i].b = entries[i + 0xf6].b;
-                part[i].flags = 0;
+                part[i].peRed = entries[i + 0xf6].peRed;
+                part[i].peGreen = entries[i + 0xf6].peGreen;
+                part[i].peBlue = entries[i + 0xf6].peBlue;
+                part[i].peFlags = 0;
             }
             SetPaletteEntries((void*)palettes_20[slot], 0xf6, 9, part);
             DeleteObject(tmp);

@@ -7,6 +7,4 @@
 // fade_in == 1 and down from `duration` otherwise; 0x422E20 blends the
 // 256-entry palette toward `target` and 0x461CA0 applies it. Stops after
 // the frame that clamps to 100 / 0 (or a non-positive / overrun duration).
-struct PalEntry422FF0 {
-    unsigned char r, g, b, f;
-};
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49

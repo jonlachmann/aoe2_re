@@ -644,7 +644,7 @@ void TDrawArea::SetPalette_461CA0(char* pal)
     pal[0x3fd] = 0xff;
     pal[0x3fe] = 0xff;
     pal[0x3ff] = 0;
-    ((C_cluster_45F5C0*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (T45F5C0Entry*)pal);
+    ((C_cluster_45F5C0*)DrawSystem_0)->Hook_45F6F0(0, 0x100, (PaletteEntry*)pal);
 }
 
 // (Re)builds the row-pointer table field_BC from Bits: entry i is the start
@@ -1632,7 +1632,7 @@ struct DABmpInfoHdr {             // BITMAPINFOHEADER
     int biClrUsed;
     int biClrImportant;
 };
-struct DAPalEntry { unsigned char peRed, peGreen, peBlue, peFlags; };
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 struct DARgbQuad { unsigned char rgbBlue, rgbGreen, rgbRed, rgbReserved; };
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 typedef int(__cdecl* Sprintf3_461CE0)(char*, char*, int);
@@ -1655,7 +1655,7 @@ void TDrawArea::Snapshot_461CE0(char* fmt, int* counter)
     DABmpInfoHdr bih;
     char name[60];
     DARgbQuad rgb[256];
-    DAPalEntry pal[256];
+    PaletteEntry pal[256];
     int w = Width;
     rowbytes = (w + 3) & 0xfffc;
     h = Height;
@@ -1722,7 +1722,7 @@ extern void* __cdecl sub_5F8F60(int n);                            // operator n
 MATCH_FUNC(0x461F00)
 void TDrawArea::BuildTables_461F00()
 {
-    DAPalEntry pal[256];
+    PaletteEntry pal[256];
     CopyPalette_461C70((int*)pal);
     TransTables_100 = (unsigned char***)sub_5F8F60(0x50);
     for (int i = 0; i < 20; i++) {
@@ -1732,8 +1732,8 @@ void TDrawArea::BuildTables_461F00()
         for (int a = 0; a < 256; a++) {
             TransTables_100[i][a] = (unsigned char*)sub_5F8F60(0x100);
             for (int b = 0; b < 256; b++) {
-                DAPalEntry pa = pal[a];
-                DAPalEntry pb = pal[b];
+                PaletteEntry pa = pal[a];
+                PaletteEntry pb = pal[b];
                 TransTables_100[i][a][b] = DrawSystem_0->FindColor_45F650(
                     (pb.peRed * w + pa.peRed * k) / 100,
                     (pb.peGreen * w + pa.peGreen * k) / 100,

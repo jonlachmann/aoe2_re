@@ -9,7 +9,7 @@
 #include "Function.hpp"
 
 class TDrawArea;                  // gfx/TDrawArea.hpp
-struct PalEntry422FF0;            // game/PalEntry422FF0.hpp
+class PaletteEntry;            // game/PalEntry422FF0.hpp
 
 class C_vt61E15C {
 public:
@@ -21,8 +21,8 @@ public:
     C_vt61E15C* Init_423260(int fd);
     C_vt61E15C* D_423360(int flags);   // 0x423360 scalar deleting dtor (slot 0)
     C_vt61E15C* Init_423380(void* f, int type);
-    C_vt61E15C* Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
-                            PalEntry422FF0* src);
+    C_vt61E15C* Init_4233E0(TDrawArea* area, int percent, PaletteEntry* tint,
+                            PaletteEntry* src);
     void Other_4235c0();
     void Save_4235F0(int fd);
 };

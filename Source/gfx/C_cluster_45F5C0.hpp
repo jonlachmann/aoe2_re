@@ -17,6 +17,6 @@ public:
     char pad_3d[0xb8 - 0x3d];
     int pal_entries_b8[0x100];          // +0xB8 current palette entries
 
-    void Hook_45F6F0(int a1, int a2, T45F5C0Entry* a3); // unresolved callee at 0x45F6F0
+    void Hook_45F6F0(int a1, int a2, PaletteEntry* a3); // unresolved callee at 0x45F6F0
     void SetPalette_45F5C0(void* a1);
 };

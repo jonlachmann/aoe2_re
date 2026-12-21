@@ -93,7 +93,7 @@ int C_vt622F54::M_4B9BA0()
 // not-current flag, then the old +0x78 (that order fixes the prologue).
 // Guest-only: GetPaletteEntries is a GDI32 import.
 #ifndef MATCHED_NATIVE
-struct T4B9BB0Rgb { unsigned char r, g, b, f; };
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 class T4B9BB0Surf {
 public:
     char pad_00[0x3c];
@@ -107,7 +107,7 @@ public:
     void CopyPalette_461C70(void* dest);
     void Fill_460180(int a1, int a2);
 };
-extern void __cdecl sub_422FF0(T4B9BB0Area* area, T4B9BB0Rgb c, float f, int mode, void* pal, int a6, int a7);
+extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
 class C_vt622F54;
 extern C_vt622F54* g_73E350;
@@ -116,20 +116,20 @@ void C_vt622F54::SetActive_4B9BB0(int a1)
 {
     int old78;
     bool notFocus;
-    T4B9BB0Rgb c;
+    PaletteEntry c;
     unsigned char pal[0x400];
-    c.r = 0;
-    c.g = 0;
-    c.b = 0;
-    c.f = 0;
+    c.peRed = 0;
+    c.peGreen = 0;
+    c.peBlue = 0;
+    c.peFlags = 0;
     notFocus = (this != g_73E350);
     old78 = active_78;
     if (render_area_20 != 0 && render_area_20->field_0 != 0 && a1 != 0 && notFocus
         && (render_area_20->field_0->field_3d == 2 || render_area_20->field_0->field_3c == 1))
     {
-        c.r = 0;
-        c.g = 0;
-        c.b = 0;
+        c.peRed = 0;
+        c.peGreen = 0;
+        c.peBlue = 0;
         if (palette_210 == 0)
             render_area_20->CopyPalette_461C70(pal);
         else

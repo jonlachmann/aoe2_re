@@ -1137,7 +1137,7 @@ void C_vt622060::M_4A3710(int a1, int a2)
 MATCH_FUNC(0x4A3760)
 int C_vt622060::M_4A3760(char* String1, int Delimiter)
 {
-    T45F5C0Entry pPalEntries[0x100];
+    PaletteEntry pPalEntries[0x100];
     if (this->palette_210 != 0)
     {
         ((C_cluster_49F630*)0x66ea48)->ReleasePalette_49FE00(this->palette_210);

@@ -479,13 +479,13 @@ int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 class S4D6D40Area {
 public:
-    void CopyPalette_461C70(PalEntry422FF0* dest);
-    void SetPalette_461CA0(PalEntry422FF0* pal);
+    void CopyPalette_461C70(PaletteEntry* dest);
+    void SetPalette_461CA0(PaletteEntry* pal);
 };
-extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                                  int percent, int a5, int a6);
-extern PalEntry422FF0 g_740260[256];  // start palette
-extern PalEntry422FF0 g_73fe60[256];  // blended palette
+extern PaletteEntry g_740260[256];  // start palette
+extern PaletteEntry g_73fe60[256];  // blended palette
 extern char g_740660;                 // fade in
 extern int g_740664;                  // target colour
 extern float g_73fe58;                // duration (s)
@@ -498,7 +498,7 @@ extern int g_73fe50;                  // percent
 
 MATCH_FUNC(0x4D6D40)
 void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, char fade_in,
-                              PalEntry422FF0* src, int a5, int a6)
+                              PaletteEntry* src, int a5, int a6)
 {
     int i;
 
@@ -510,14 +510,14 @@ void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, cha
     g_73fe48 = a6;
     for (i = 0; i < 256; i++)
     {
-        g_740260[i].r = 0;
-        g_73fe60[i].r = 0;
-        g_740260[i].b = 0;
-        g_73fe60[i].b = 0;
-        g_740260[i].g = 0;
-        g_73fe60[i].g = 0;
-        g_740260[i].f = 0;
-        g_73fe60[i].f = 0;
+        g_740260[i].peRed = 0;
+        g_73fe60[i].peRed = 0;
+        g_740260[i].peBlue = 0;
+        g_73fe60[i].peBlue = 0;
+        g_740260[i].peGreen = 0;
+        g_73fe60[i].peGreen = 0;
+        g_740260[i].peFlags = 0;
+        g_73fe60[i].peFlags = 0;
     }
     if (src == 0)
     {
@@ -527,10 +527,10 @@ void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, cha
     {
         for (i = 0; i < 256; i++)
         {
-            g_740260[i].r = src[i].r;
-            g_740260[i].b = src[i].b;
-            g_740260[i].g = src[i].g;
-            g_740260[i].f = src[i].f;
+            g_740260[i].peRed = src[i].peRed;
+            g_740260[i].peBlue = src[i].peBlue;
+            g_740260[i].peGreen = src[i].peGreen;
+            g_740260[i].peFlags = src[i].peFlags;
         }
     }
     g_73fe5c = timeGetTime();

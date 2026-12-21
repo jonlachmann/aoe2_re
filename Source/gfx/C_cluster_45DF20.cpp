@@ -313,7 +313,7 @@ int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
     return 0;
 }
 
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, T45DFPalEntry* pe);
+extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, PaletteEntry* pe);
 extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, T45DFRect* r);
 extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, int* pt);
 
@@ -332,7 +332,7 @@ int C_cluster_45DF20::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullsc
     T45DFSurfDesc sd;
     T45DFBltFx fx;
     T45DFCaps caps;
-    T45DFPalEntry pe[256];
+    PaletteEntry pe[256];
     hinst_00 = inst;
     hwnd_04 = hwnd;
     gdi_pal_08 = pal;

@@ -12,7 +12,7 @@ struct T45DFSurf;
 struct T45DFPal;
 struct T45DFClip;
 struct T45DFRect { int left, top, right, bottom; };
-struct T45DFPalEntry { unsigned char peRed, peGreen, peBlue, peFlags; };
+#include "gfx/PaletteEntry.hpp"
 // DDPIXELFORMAT (0x20 bytes).
 struct T45DFPixFmt {
     int dwSize, dwFlags, dwFourCC, dwRGBBitCount;
@@ -55,7 +55,7 @@ struct T45DFObjVtbl {
     int (__stdcall *Release)(T45DFObj* self);                      // +0x08
     void* Compact;                // +0x0C
     int (__stdcall *CreateClipper)(T45DFObj* self, int flags, T45DFClip** out, void* outer); // +0x10
-    int (__stdcall *CreatePalette)(T45DFObj* self, int flags, T45DFPalEntry* pe, T45DFPal** out, void* outer); // +0x14
+    int (__stdcall *CreatePalette)(T45DFObj* self, int flags, PaletteEntry* pe, T45DFPal** out, void* outer); // +0x14
     int (__stdcall *CreateSurface)(T45DFObj* self, T45DFSurfDesc* sd, T45DFSurf** out, void* outer); // +0x18
     void* DuplicateSurface;       // +0x1C
     int (__stdcall *EnumDisplayModes)(T45DFObj* self, int a1, int a2, void* ctx, int cb); // +0x20
@@ -91,7 +91,7 @@ struct T45DFPalVtbl {
     void* slot_00[2];
     int (__stdcall *Release)(T45DFPal* self);                   // +0x08
     void* slot_0c[3];
-    int (__stdcall *SetEntries)(T45DFPal* self, int flags, int base, int n, T45DFPalEntry* pe); // +0x18 (IDirectDrawPalette::SetEntries; +0x10 is GetEntries)
+    int (__stdcall *SetEntries)(T45DFPal* self, int flags, int base, int n, PaletteEntry* pe); // +0x18 (IDirectDrawPalette::SetEntries; +0x10 is GetEntries)
 };
 struct T45DFPal { T45DFPalVtbl* lpVtbl; };
 // IDirectDrawClipper-shaped.
@@ -176,7 +176,7 @@ public:
     int has_800x600x32_ac;                 // +0xAC 800x600x32
     int has_1024x768x32_b0;                 // +0xB0 1024x768x32
     int field_b4;                 // +0xB4
-    T45DFPalEntry pal_entries_b8[256];  // +0xB8 palette entries (to 0x4B8)
+    PaletteEntry pal_entries_b8[256];  // +0xB8 palette entries (to 0x4B8)
 
     void M_5ECE5C();
     void EnumModes_45DF20(int a1);
@@ -199,7 +199,7 @@ public:
     int Err_45F1A0(int hr);
     int Err_45F3F0(int hr);
     int Nearest_45F650(int r, int g, int b);
-    void Hook_45F6F0(int start, int count, T45DFPalEntry* pal);
+    void Hook_45F6F0(int start, int count, PaletteEntry* pal);
     C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
     void SetPaletteEntries_45F8A0();            // 0x45F8A0 push +0xB8 into the DirectDraw palette
 };

@@ -5,7 +5,7 @@
 #include "matched_mem.h"
 #include "game/PalEntry422FF0.hpp"
 #include "gfx/TDrawArea.hpp"
-extern void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                                  int percent, int a5, int a6);
 
 // 0x422E20/0x422FF0 — palette blend and timed fade helpers (0x4233E0 below
@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 // (mid+min)*(255-max)/512 + max, new channel = from + (target*light/255 -
 // from) * percent / 100. Entries a5/a6 are copied unchanged.
 MATCH_FUNC(0x422E20)
-void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                           int percent, int a5, int a6)
 {
     int c[3];
@@ -26,16 +26,16 @@ void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
     {
         if (i == a5 || i == a6)
         {
-            out[i].r = from[i].r;
-            out[i].g = from[i].g;
-            out[i].b = from[i].b;
-            out[i].f = from[i].f;
+            out[i].peRed = from[i].peRed;
+            out[i].peGreen = from[i].peGreen;
+            out[i].peBlue = from[i].peBlue;
+            out[i].peFlags = from[i].peFlags;
         }
         else
         {
-            c[0] = from[i].r;
-            c[1] = from[i].g;
-            c[2] = from[i].b;
+            c[0] = from[i].peRed;
+            c[1] = from[i].peGreen;
+            c[2] = from[i].peBlue;
             for (k = 0; k < 2; k++)
                 for (j = 0; j < 2; j++)
                     if (c[j] < c[j + 1])
@@ -45,33 +45,33 @@ void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
                         c[j + 1] = t;
                     }
             lum = (c[1] + c[2]) * (255 - c[0]) / 512 + c[0];
-            out[i].r = from[i].r + ((((unsigned char*)&target)[0] * lum / 255 - from[i].r) * percent / 100);
-            out[i].g = from[i].g + ((((unsigned char*)&target)[1] * lum / 255 - from[i].g) * percent / 100);
-            out[i].b = from[i].b + ((((unsigned char*)&target)[2] * lum / 255 - from[i].b) * percent / 100);
-            out[i].f = from[i].f;
+            out[i].peRed = from[i].peRed + ((((unsigned char*)&target)[0] * lum / 255 - from[i].peRed) * percent / 100);
+            out[i].peGreen = from[i].peGreen + ((((unsigned char*)&target)[1] * lum / 255 - from[i].peGreen) * percent / 100);
+            out[i].peBlue = from[i].peBlue + ((((unsigned char*)&target)[2] * lum / 255 - from[i].peBlue) * percent / 100);
+            out[i].peFlags = from[i].peFlags;
         }
     }
 }
 
 MATCH_FUNC(0x422FF0)
 void __cdecl FadePalette_422FF0(TDrawArea* area, int target, float duration, char fade_in,
-                                PalEntry422FF0* src, int a5, int a6)
+                                PaletteEntry* src, int a5, int a6)
 {
     char done = 0;
-    PalEntry422FF0 from[256];
-    PalEntry422FF0 out[256];
+    PaletteEntry from[256];
+    PaletteEntry out[256];
     int i;
 
     for (i = 0; i < 256; i++)
     {
-        from[i].r = 0;
-        out[i].r = 0;
-        from[i].b = 0;
-        out[i].b = 0;
-        from[i].g = 0;
-        out[i].g = 0;
-        from[i].f = 0;
-        out[i].f = 0;
+        from[i].peRed = 0;
+        out[i].peRed = 0;
+        from[i].peBlue = 0;
+        out[i].peBlue = 0;
+        from[i].peGreen = 0;
+        out[i].peGreen = 0;
+        from[i].peFlags = 0;
+        out[i].peFlags = 0;
     }
     if (src == 0)
     {
@@ -81,10 +81,10 @@ void __cdecl FadePalette_422FF0(TDrawArea* area, int target, float duration, cha
     {
         for (i = 0; i < 256; i++)
         {
-            from[i].r = src[i].r;
-            from[i].b = src[i].b;
-            from[i].g = src[i].g;
-            from[i].f = src[i].f;
+            from[i].peRed = src[i].peRed;
+            from[i].peBlue = src[i].peBlue;
+            from[i].peGreen = src[i].peGreen;
+            from[i].peFlags = src[i].peFlags;
         }
     }
 
@@ -134,7 +134,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // index of the nearest original colour (squared RGB distance) in the 256-byte
 // table at +0x08.
 extern void* __cdecl sub_5F8F60(int a1);
-void __cdecl Blend_422E20(PalEntry422FF0* from, PalEntry422FF0* out, int target,
+void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                           int percent, int a5, int a6);
 // 0x423260 — ctor from a world file (TWorldColor, read by 0x5E3FD0): read
 // the nine dwords +0x04, +0x0C..+0x28; type 10 loads the 256-entry +0x08 map
@@ -210,12 +210,12 @@ C_vt61E15C* C_vt61E15C::Init_423380(void* f, int type)
     return this;
 }
 MATCH_FUNC(0x4233E0)
-C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0* tint,
-                                    PalEntry422FF0* src)
+C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PaletteEntry* tint,
+                                    PaletteEntry* src)
 {
-    PalEntry422FF0 target;
-    PalEntry422FF0 pal[256];
-    PalEntry422FF0 blended[256];
+    PaletteEntry target;
+    PaletteEntry pal[256];
+    PaletteEntry blended[256];
     int i, k, best, bestd, d, r, g, b, dr, dg, db;
 
     *(int*)this = 0x61e15c;
@@ -227,25 +227,25 @@ C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0
     {
         for (i = 0; i < 256; i++)
         {
-            pal[i].r = src[i].r;
-            pal[i].g = src[i].g;
-            pal[i].b = src[i].b;
-            pal[i].f = src[i].f;
+            pal[i].peRed = src[i].peRed;
+            pal[i].peGreen = src[i].peGreen;
+            pal[i].peBlue = src[i].peBlue;
+            pal[i].peFlags = src[i].peFlags;
         }
     }
     if (tint == 0)
     {
-        target.r = 0;
-        target.b = 0;
-        target.g = 0;
-        target.f = 0;
+        target.peRed = 0;
+        target.peBlue = 0;
+        target.peGreen = 0;
+        target.peFlags = 0;
     }
     else
     {
-        target.r = tint->r;
-        target.b = tint->b;
-        target.g = tint->g;
-        target.f = tint->f;
+        target.peRed = tint->peRed;
+        target.peBlue = tint->peBlue;
+        target.peGreen = tint->peGreen;
+        target.peFlags = tint->peFlags;
     }
     type_04 = -1;
     f_0C = -1;
@@ -269,14 +269,14 @@ C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PalEntry422FF0
         best = 0;
         bestd = 20000;
         k = 0;
-        r = blended[i].r;
-        g = blended[i].g;
-        b = blended[i].b;
+        r = blended[i].peRed;
+        g = blended[i].peGreen;
+        b = blended[i].peBlue;
         for (; k <= 255; k++)
         {
-            dr = r - pal[k].r;
-            dg = g - pal[k].g;
-            db = b - pal[k].b;
+            dr = r - pal[k].peRed;
+            dg = g - pal[k].peGreen;
+            db = b - pal[k].peBlue;
             d = db * db + dg * dg + dr * dr;
             if (d < bestd)
             {

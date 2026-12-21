@@ -795,13 +795,11 @@ int __cdecl sub_446090(int bmp, Mask446090* out, unsigned char* bits)
     return any;
 }
 
-struct TPalEntry44 {
-    unsigned char r, g, b, flags;
-};
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 struct TLogPal44 {
     unsigned short version;
     unsigned short count;
-    TPalEntry44 entries[1];
+    PaletteEntry entries[1];
 };
 struct TPalFix44 {
     int index;
@@ -878,12 +876,12 @@ void* sub_4461F0(char* name, int id, int remap)
             pal->version = 0x300;
             for (int i = 0; i < count; i++) {
                 if ((tok = sub_5FE735(0, seps)) == 0) break;
-                pal->entries[i].r = (unsigned char)sub_5FD067(tok);
+                pal->entries[i].peRed = (unsigned char)sub_5FD067(tok);
                 if ((tok = sub_5FE735(0, seps)) == 0) break;
-                pal->entries[i].g = (unsigned char)sub_5FD067(tok);
+                pal->entries[i].peGreen = (unsigned char)sub_5FD067(tok);
                 if ((tok = sub_5FE735(0, seps)) == 0) break;
-                pal->entries[i].b = (unsigned char)sub_5FD067(tok);
-                pal->entries[i].flags = 0;
+                pal->entries[i].peBlue = (unsigned char)sub_5FD067(tok);
+                pal->entries[i].peFlags = 0;
                 if (i == count - 1)
                     complete = 1;
             }
@@ -893,21 +891,21 @@ void* sub_4461F0(char* name, int id, int remap)
                         TPalFix44* f = g_6521d8;
                         int idx = f->index;
                         while (idx >= 0) {
-                            pal->entries[idx].r = f->r;
-                            pal->entries[idx].g = f->g;
-                            pal->entries[idx].b = f->b;
-                            pal->entries[idx].flags = 0;
+                            pal->entries[idx].peRed = f->r;
+                            pal->entries[idx].peGreen = f->g;
+                            pal->entries[idx].peBlue = f->b;
+                            pal->entries[idx].peFlags = 0;
                             f++;
                             idx = f->index;
                         }
                     } else {
-                        pal->entries[0].r = 0;
-                        pal->entries[0].g = 0;
-                        pal->entries[0].b = 0;
-                        pal->entries[0xff].r = 0xff;
-                        pal->entries[0xff].g = 0xff;
-                        pal->entries[0xff].b = 0xff;
-                        pal->entries[0].flags = 0;
+                        pal->entries[0].peRed = 0;
+                        pal->entries[0].peGreen = 0;
+                        pal->entries[0].peBlue = 0;
+                        pal->entries[0xff].peRed = 0xff;
+                        pal->entries[0xff].peGreen = 0xff;
+                        pal->entries[0xff].peBlue = 0xff;
+                        pal->entries[0].peFlags = 0;
                     }
                 }
                 hpal = CreatePalette(pal);

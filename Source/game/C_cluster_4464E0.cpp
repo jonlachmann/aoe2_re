@@ -161,11 +161,11 @@ TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh)
         _llseek(fh, off + bf.bfOffBits, 0);
     return lpbi;
 }
-struct TPalEntry446840 { unsigned char peRed, peGreen, peBlue, peFlags; };
+#include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
 extern "C" __declspec(dllimport) int __stdcall GetObjectA(void* h, int n, void* out);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
-                                                                         unsigned int n, TPalEntry446840* out);
+                                                                         unsigned int n, PaletteEntry* out);
 void __cdecl Remap_446C30(unsigned char* p, unsigned int n, unsigned char* table);
 void __cdecl Remap4_446C60(unsigned char* p, unsigned int n, unsigned char* table);
 void __cdecl RemapRle_446CA0(unsigned char* src, int unused, unsigned char* table);
@@ -199,7 +199,7 @@ void __cdecl sub_446840(void* dib, int pal, int remap, int keep0)
     unsigned char deflt = 0;
     unsigned char trans = 0;
     unsigned char map[256];
-    TPalEntry446840 pe;
+    PaletteEntry pe;
     if (!hpal || !lpbi)
         return;
     TRgbQuad* rgb = (TRgbQuad*)((char*)lpbi + lpbi->biSize);

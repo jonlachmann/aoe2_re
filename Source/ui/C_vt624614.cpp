@@ -230,7 +230,7 @@ struct T4D6730Dd {
 #include "gfx/C_cluster_45DF20.hpp"
 class S4D6D40Area;
 extern void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, char fade_in,
-                                     PalEntry422FF0* src, int a5, int a6);
+                                     PaletteEntry* src, int a5, int a6);
 extern int __cdecl FadeStep_4D6E50();
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
@@ -285,7 +285,7 @@ int C_vt624614::Idle_4D64B0()
             T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
             if (dd->field_3d == 2 || dd->field_3c == 1) {
                 FadeStart_4D6D40((S4D6D40Area*)render_area_20, *(int*)rgb_bfc, 0.5f, 2,
-                                 (PalEntry422FF0*)pal_7fc, 0xff, -1);
+                                 (PaletteEntry*)pal_7fc, 0xff, -1);
             } else {
                 field_7f8 = 1;
                 field_7f0 = timeGetTime();
