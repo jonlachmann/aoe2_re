@@ -837,10 +837,13 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 #endif
 
 #ifndef MATCHED_NATIVE
-// 2026-12-22 wave 7 (29 -> 22): the switch `break`s to one `return 1` after it and the refusals `goto reject`
-// (beep, return 0) at the end, as the original's single accept block suggests. Left: VC6 cross-jumps the
-// four in-switch beep/return-0 copies into the reject tail (jumps.sh: L893/L879/L867/L861 -> reject, the
-// '-' arm with its `jne accept`, n=4); return 1 vs break per accept site (12-site greedy): no change.
+// 2026-12-22 wave 7 (29 -> 15): the switch `break`s to one `return 1` after it and the refusals `goto reject`
+// (beep, return 0) at the end, as the original's single accept block suggests. The in-switch beep copies of
+// the original are dupB copies of the (15-byte) reject block in place of a `jmp reject`: `goto reject` there
+// (and for the full-buffer refusal) gives them; written out as `MessageBeep; return 0;` VC6 cross-jumps them
+// into the reject tail instead (jumps.sh). Left: the '-' arm's beep (a `goto reject` there gives 35-48: ch==9's
+// return then keeps its own epilogue and case 6 cross-jumps into case 4/5's '|' test, the reverse of the
+// original), so it stays written out and is still merged (n=4 with its `jne accept`).
 WIP_FUNC(0x4B3DB0)
 int TEditPanel::FilterChar_4B3DB0(int ch)
 {
@@ -860,10 +863,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
         return 1;
     ReadWindowText_4B3220();
     if (!field_150 && textLen_104 >= maxLen_fc - 1)
-    {
-        MessageBeep(0xffffffff);
-        return 0;
-    }
+        goto reject;
     if (!field_150 && textLen_104 >= maxLen_fc - 2 && IsDBCSLeadByte(ch))
     {
         g_73E34C = 1;
@@ -879,8 +879,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
             goto reject;
         if (mbscmp_5FF55F(s_10_653700, text_100) == 0)
             break;
-        MessageBeep(0xffffffff);
-        return 0;
+        goto reject;
     case 1:
     case 2:
     case 3:
@@ -902,8 +901,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
             goto reject;
         if (editStyle_12c == 1)
             break;
-        MessageBeep(0xffffffff);
-        return 0;
+        goto reject;
     case 4:
     case 5:
         ReadWindowText_4B3220();
@@ -913,8 +911,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
                 goto reject;
             if (!mbschr_5FF4EC(text_100, ch))
                 break;
-            MessageBeep(0xffffffff);
-            return 0;
+            goto reject;
         }
         if (ch == '\\' || ch == ':' || ch == '/' || ch == '"' || ch == '*' ||
             ch == '?' || ch == '>' || ch == '<' || ch == '|')
