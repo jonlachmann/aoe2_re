@@ -6,6 +6,6 @@
 
 class C_cluster_595540 {
 public:
-    void method_000();  // sub_595540 [matched] — Source/sim/C_cluster_595540.cpp
-    void method_001();  // sub_595600 [matched] — Source/sim/C_cluster_5942E0.cpp
+    void method_000();  // sub_595540 [matched] — Source/sim/tu_591BC0.cpp
+    void method_001();  // sub_595600 [matched] — Source/sim/tu_591BC0.cpp
 };

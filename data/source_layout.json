@@ -14580,7 +14580,9 @@
    "0x595780",
    "0x5958F0",
    "0x595A20"
-  ]
+  ],
+  "path": "Source/sim/tu_591BC0.cpp",
+  "path_name": "placeholder"
  },
  "TU259": {
   "kind": "game",

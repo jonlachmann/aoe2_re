@@ -6,9 +6,9 @@
 
 class C_cluster_594060 {
 public:
-    void method_000();  // sub_594060 [matched] — Source/sim/C_cluster_5942E0.cpp
-    void method_001();  // sub_594790 [matched] — Source/sim/C_cluster_5942E0.cpp
-    void method_002();  // sub_594A60 [matched] — Source/sim/C_cluster_5942E0.cpp
-    void method_003();  // sub_594E70 [matched] — Source/sim/C_cluster_594060.cpp
-    void method_004();  // sub_594E90 [matched] — Source/sim/C_cluster_5942E0.cpp
+    void method_000();  // sub_594060 [matched] — Source/sim/tu_591BC0.cpp
+    void method_001();  // sub_594790 [matched] — Source/sim/tu_591BC0.cpp
+    void method_002();  // sub_594A60 [matched] — Source/sim/tu_591BC0.cpp
+    void method_003();  // sub_594E70 [matched] — Source/sim/tu_591BC0.cpp
+    void method_004();  // sub_594E90 [matched] — Source/sim/tu_591BC0.cpp
 };

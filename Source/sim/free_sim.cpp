@@ -75,34 +75,10 @@ bool ClipRect_5CFA40(short* x0, short* y0, short* x1, short* y1, int minx, int m
 // same byte offsets. A catalog size that disagrees with the decompiled body is
 // called out in the comment for that function.
 
-MATCH_FUNC(0x5955C0)
-int __stdcall sub_5955C0(char* a1)
-{
-    int result = -1;
-    if (!a1)
-        return result;
-    if (*(unsigned char*)(a1 + 32) > 0)
-        result = **(int**)(a1 + 36);
-    return result;
-}
-
-MATCH_FUNC(0x5955E0)
-int __stdcall sub_5955E0(char* a1)
-{
-    int result = -1;
-    if (!a1)
-        return result;
-    if (*(unsigned char*)(a1 + 24) > 0)
-        result = **(int**)(a1 + 28);
-    return result;
-}
-
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "sim/C_vt62C1E0.hpp"
 
 // 0x59A3B0 (opposite direction) is TRIBE_Map::Opposite_59A3B0 in sim/C_vt62B308.cpp.
-
-
 
 #pragma optimize("s", off)
 

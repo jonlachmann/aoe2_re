@@ -748,7 +748,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x594C40": {
-  "file": "Source/sim/C_cluster_5942E0.cpp",
+  "file": "Source/sim/tu_591BC0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "entry ebp push with one shared return-1 block; every form pushes late or splits",

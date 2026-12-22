@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 299 have split owner files.
+- 531 classes in the map; 296 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -136,9 +136,6 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_57CCA0` | sim | — | Source/sim/C_vt629C5C.cpp | Source/sim/tribetacticalaimodule_580B60.cpp | 2/2 |
 | `C_cluster_57E250` | sim | — | Source/sim/C_vt629C5C.cpp | Source/sim/tribetacticalaimodule_580B60.cpp | 6/6 |
 | `C_cluster_585FF0` | sim | — | Source/sim/tribemonkunitaimodule.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
-| `C_cluster_594060` | sim | — | Source/sim/C_cluster_5942E0.cpp | Source/sim/C_cluster_594060.cpp | 5/5 |
-| `C_cluster_595540` | sim | — | Source/sim/C_cluster_595540.cpp | Source/sim/C_cluster_5942E0.cpp | 2/2 |
-| `C_cluster_595560` | sim | — | Source/sim/C_cluster_595560.cpp | Source/sim/C_cluster_5942E0.cpp | 2/2 |
 | `C_cluster_5B4530` | sim | — | Source/sim/C_cluster_5B4530.cpp | Source/sim/C_vt62C1E0.cpp | 3/3 |
 | `C_cluster_5B4540` | sim | — | Source/sim/C_cluster_5B4540.cpp | Source/sim/C_vt62C1E0.cpp | 2/2 |
 | `C_cluster_5C85D0` | sim | — | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
