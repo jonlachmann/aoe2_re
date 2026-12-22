@@ -1483,9 +1483,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt62094C.cpp",
+   "primary_file": "Source/gfx/rge_tech.cpp",
    "owner_files": {
-    "Source/gfx/C_vt62094C.cpp": 4
+    "Source/gfx/rge_tech.cpp": 4
    },
    "other_files": [],
    "staged_files": [],
@@ -4851,11 +4851,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/tribe_tech.cpp",
    "owner_files": {
-    "Source/gfx/C_vt62094C.cpp": 1,
+    "Source/gfx/rge_tech.cpp": 1,
     "Source/sim/tribe_tech.cpp": 3
    },
    "other_files": [
-    "Source/gfx/C_vt62094C.cpp"
+    "Source/gfx/rge_tech.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7477,9 +7477,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_cluster_462B50.cpp",
+   "primary_file": "Source/gfx/rge_tech.cpp",
    "owner_files": {
-    "Source/gfx/C_cluster_462B50.cpp": 2
+    "Source/gfx/rge_tech.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

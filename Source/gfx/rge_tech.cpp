@@ -1,12 +1,14 @@
+// rge_tech.cpp: TU082 of the original link order (0x462500-0x462C10), low confidence; name: inferred: core vt:0x62094C RGE_Tech.
+// Classes: vt:0x62094C nv:0x462B50
+// Assembled by Scripts/tu_move.py from Source/gfx/C_cluster_462B50.cpp, Source/gfx/C_vt62094C.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_vt62094C.cpp
 // RGE_Tech — bodies moved out of free_gfx.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
 #include "C_vt62094C.hpp"
 #include "matched_mem.h"
 
-extern void __cdecl sub_5F90B0(void* p);
-
-// Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
 // The tech tree (vtable 0x62094C): techs[count] at +4/+8, 0x2C bytes each,
@@ -52,6 +54,52 @@ public:
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 
+#include "gfx/C_vt62094C.hpp"
+
+// 0x462670 — constructor from a text file: "%d %d" (tech count, record
+// count), then per record "%d" id, "%s %hd" name / effect count and the
+// effects as "%hd %hd %hd %hd %f" (type, a, b, c, value). A read failure
+// stops the record (or the whole file for a missing name line).
+extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
+extern int __cdecl fclose_5FCD00(void* f);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* a, short* b);
+extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a, short* b,
+                                 short* c, unsigned char* d, float* e);
+extern void __cdecl sub_499BA0(char* s);
+
+// 0x4628C0 — write the tech count and each tech's name (sic: always tech
+// 0's, as 0x462500 reads it), effect count and effects.
+extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
+
+// ---- from Source/gfx/C_cluster_462B50.cpp
+// C_cluster_462B50 — bodies moved out of free_gfx.cpp by owner evidence
+// (class map or same-class address neighbours); declarations are local views.
+#include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
+#include "C_cluster_462B50.hpp"
+#include "matched_mem.h"
+
+// 0x462B50 — initialize the two +0x00/+0x104 name pointers from the shared
+// allocator, then copy the embedded name at +0x108 into the +0x04 buffer.
+// strcpy becomes VC6's scan/copy intrinsic under the scoped pragma.
+extern char* __cdecl Hook_5FF0A3();
+#include "gfx/C_cluster_462B50.hpp"
+
+// 0x462BA0 — rebuild the +0x108 embedded name into a full path. It clears the
+// 260-byte local path, splits the source through 0x5FF0E6 into drive/dir/
+// filename/ext (dir is this+264), and sprintf's "%s%s%s" of dir/filename/ext
+// back into this+264 through 0x5FCE14. Declared by the matched 0x462B50 caller
+// as C_cluster_462B50::Other_462BA0. The original defers one `add esp, 0x30` for all
+// three calls; a variadic sprintf prototype would flush pops in two steps.
+extern void __cdecl sub_5FF22D(int a1, int a2);
+extern void __cdecl sub_5FF0E6(char* full, char* drive, char* dir, char* file, char* ext);
+extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
+// MATCHED: calling sprintf through a fixed-arity typedef keeps the pops deferred.
+typedef int(__cdecl* Sprintf5_462BA0)(char*, char*, char*, char*, char*);
+
+
 // 0x462500 — constructor: read the tech count, then each tech's name, effect
 // count and effects (type, a, b, c, value) from file fd.
 MATCH_FUNC(0x462500)
@@ -88,7 +136,6 @@ RGE_Tech* RGE_Tech::Init_462500(int fd)
     return this;
 }
 
-#include "gfx/C_vt62094C.hpp"
 MATCH_FUNC(0x462650)
 RGE_Tech* RGE_Tech::D_462650(int flags)
 {
@@ -98,18 +145,6 @@ RGE_Tech* RGE_Tech::D_462650(int flags)
     return this;
 }
 
-// 0x462670 — constructor from a text file: "%d %d" (tech count, record
-// count), then per record "%d" id, "%s %hd" name / effect count and the
-// effects as "%hd %hd %hd %hd %f" (type, a, b, c, value). A read failure
-// stops the record (or the whole file for a missing name line).
-extern void* __cdecl fopen_5FCE01(const char* name, const char* mode);
-extern int __cdecl fclose_5FCD00(void* f);
-extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a);
-extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b);
-extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* a, short* b);
-extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a, short* b,
-                                 short* c, unsigned char* d, float* e);
-extern void __cdecl sub_499BA0(char* s);
 MATCH_FUNC(0x462670)
 RGE_Tech* RGE_Tech::Init_462670(char* name)
 {
@@ -175,9 +210,6 @@ void RGE_Tech::Dtor_462850()
     count_08 = 0;
 }
 
-// 0x4628C0 — write the tech count and each tech's name (sic: always tech
-// 0's, as 0x462500 reads it), effect count and effects.
-extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4628C0)
 void RGE_Tech::Save_4628C0(int fd)
 {
@@ -249,3 +281,32 @@ T4629C0Tech* RGE_Tech::Get_462B20(short id)
         return &techs_04[id];
     return 0;
 }
+
+#pragma intrinsic(strcpy)
+MATCH_FUNC(0x462B50)
+S462B50* S462B50::Init_462B50()
+{
+    char* p = Hook_5FF0A3();
+    field_00 = p;
+    field_104 = p;
+    ((C_cluster_462B50*)this)->Other_462BA0();
+    strcpy(name_04, src_108);
+    return this;
+}
+#pragma function(strcpy)
+#pragma intrinsic(strcpy)
+
+#pragma function(strcpy)
+MATCH_FUNC(0x462BA0)
+int C_cluster_462B50::Other_462BA0()
+{
+    char Drive[4];
+    char Ext[256];
+    char Filename[256];
+    char FullPath[260];
+    sub_5FF22D((int)(size_t)FullPath, 260);
+    char* dir = (char*)this + 264;
+    sub_5FF0E6(FullPath, Drive, dir, Filename, Ext);
+    return ((Sprintf5_462BA0)sub_5FCE14)(dir, g_str_s_s_s_652A28, dir, Filename, Ext);
+}
+#pragma intrinsic(strcpy)

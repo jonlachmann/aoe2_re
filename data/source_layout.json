@@ -4538,7 +4538,9 @@
    "0x462B20",
    "0x462B50",
    "0x462BA0"
-  ]
+  ],
+  "path": "Source/gfx/rge_tech.cpp",
+  "path_name": "inferred: core vt:0x62094C RGE_Tech"
  },
  "TU083": {
   "kind": "game",

@@ -18132,19 +18132,19 @@
     "address": "0x462650",
     "name": "sub_462650",
     "state": "matched",
-    "file": "Source/gfx/C_vt62094C.cpp"
+    "file": "Source/gfx/rge_tech.cpp"
    },
    {
     "address": "0x4628C0",
     "name": "sub_4628C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt62094C.cpp"
+    "file": "Source/gfx/rge_tech.cpp"
    },
    {
     "address": "0x4629C0",
     "name": "sub_4629C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt62094C.cpp"
+    "file": "Source/gfx/rge_tech.cpp"
    }
   ],
   "extra_methods": [
@@ -18152,7 +18152,7 @@
     "address": "0x462850",
     "name": "sub_462850",
     "state": "matched",
-    "file": "Source/gfx/C_vt62094C.cpp",
+    "file": "Source/gfx/rge_tech.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -61518,7 +61518,7 @@
     "address": "0x4628C0",
     "name": "sub_4628C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt62094C.cpp"
+    "file": "Source/gfx/rge_tech.cpp"
    },
    {
     "address": "0x595AE0",
@@ -74102,13 +74102,13 @@
     "address": "0x462B50",
     "name": "sub_462B50",
     "state": "matched",
-    "file": "Source/gfx/C_cluster_462B50.cpp"
+    "file": "Source/gfx/rge_tech.cpp"
    },
    {
     "address": "0x462BA0",
     "name": "sub_462BA0",
     "state": "matched",
-    "file": "Source/gfx/C_cluster_462B50.cpp"
+    "file": "Source/gfx/rge_tech.cpp"
    }
   ],
   "extra_methods": []

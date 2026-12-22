@@ -9,8 +9,8 @@
 
 class C_vt62094C {
 public:
-    virtual void slot_000();  // slot +0x000: sub_462650 [matched] — Source/gfx/C_vt62094C.cpp
-    virtual void slot_001();  // slot +0x004: sub_4628C0 [matched] — Source/gfx/C_vt62094C.cpp
-    virtual void slot_002();  // slot +0x008: sub_4629C0 [matched] — Source/gfx/C_vt62094C.cpp
-    void method_000();  // sub_462850 [matched]: same object, connected by this-edge call sites — Source/gfx/C_vt62094C.cpp
+    virtual void slot_000();  // slot +0x000: sub_462650 [matched] — Source/gfx/rge_tech.cpp
+    virtual void slot_001();  // slot +0x004: sub_4628C0 [matched] — Source/gfx/rge_tech.cpp
+    virtual void slot_002();  // slot +0x008: sub_4629C0 [matched] — Source/gfx/rge_tech.cpp
+    void method_000();  // sub_462850 [matched]: same object, connected by this-edge call sites — Source/gfx/rge_tech.cpp
 };
