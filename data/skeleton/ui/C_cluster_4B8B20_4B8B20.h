@@ -6,6 +6,6 @@
 
 class C_cluster_4B8B20 {
 public:
-    void method_000();  // sub_4B8B20 [matched] — Source/ui/C_cluster_4B8B20.cpp
-    void method_001();  // sub_4B8C10 [matched] — Source/ui/C_cluster_4B8B20.cpp
+    void method_000();  // sub_4B8B20 [matched] — Source/ui/pnl_scbr.cpp
+    void method_001();  // sub_4B8C10 [matched] — Source/ui/pnl_scbr.cpp
 };

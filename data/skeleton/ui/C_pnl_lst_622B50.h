@@ -93,7 +93,7 @@ public:
     void method_007();  // sub_4D6A50 [matched]: same object, connected by this-edge call sites — Source/ui/scr_cred.cpp
     void method_008();  // sub_4A1C70 [matched]: same object, connected by this-edge call sites — Source/ui/tpanel.cpp
     void method_009();  // sub_4A1D50 [matched]: same object, connected by this-edge call sites — Source/ui/tpanel.cpp
-    void method_010();  // sub_4B93B0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_scbr.cpp
+    void method_010();  // sub_4B93B0 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_scbr.cpp
     void method_011();  // sub_5A73C0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_panel_inven.cpp
     void method_012();  // sub_4B59F0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
     void method_013();  // sub_4B5DD0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp

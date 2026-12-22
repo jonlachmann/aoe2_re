@@ -27295,7 +27295,7 @@
     "address": "0x4B93B0",
     "name": "sub_4B93B0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp",
+    "file": "Source/ui/pnl_scbr.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -28113,7 +28113,7 @@
     "address": "0x4B8880",
     "name": "sub_4B8880",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A0460",
@@ -28131,7 +28131,7 @@
     "address": "0x4B8910",
     "name": "sub_4B8910",
     "state": "matched",
-    "file": "Source/ui/C_vt6230B0.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A0780",
@@ -28185,7 +28185,7 @@
     "address": "0x4B9600",
     "name": "pnl_scbr::draw",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -28227,7 +28227,7 @@
     "address": "0x4B8CC0",
     "name": "sub_4B8CC0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -28335,7 +28335,7 @@
     "address": "0x4B8E20",
     "name": "sub_4B8E20",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x407C10",
@@ -28347,13 +28347,13 @@
     "address": "0x4B8FA0",
     "name": "sub_4B8FA0",
     "state": "wip",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4B9360",
     "name": "sub_4B9360",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x407C10",
@@ -28481,7 +28481,7 @@
     "address": "0x4B88A0",
     "name": "sub_4B88A0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp",
+    "file": "Source/ui/pnl_scbr.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -28502,7 +28502,7 @@
     "address": "0x4B9B10",
     "name": "sub_4B9B10",
     "state": "matched",
-    "file": "Source/ui/C_vt622F54.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A0460",
@@ -29151,7 +29151,7 @@
     "address": "0x4B8CC0",
     "name": "sub_4B8CC0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -29259,7 +29259,7 @@
     "address": "0x4B8E20",
     "name": "sub_4B8E20",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x407C10",
@@ -29271,13 +29271,13 @@
     "address": "0x4B8FA0",
     "name": "sub_4B8FA0",
     "state": "wip",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4B9360",
     "name": "sub_4B9360",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x407C10",
@@ -29538,7 +29538,7 @@
     "address": "0x4B8CC0",
     "name": "sub_4B8CC0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -29646,7 +29646,7 @@
     "address": "0x4B8E20",
     "name": "sub_4B8E20",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x407C10",
@@ -29658,13 +29658,13 @@
     "address": "0x4B8FA0",
     "name": "sub_4B8FA0",
     "state": "wip",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4B9360",
     "name": "sub_4B9360",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x407C10",
@@ -73670,7 +73670,7 @@
     "address": "0x4B8730",
     "name": "sub_4B8730",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4B9D20",
@@ -73804,7 +73804,7 @@
     "address": "0x4B88B0",
     "name": "sub_4B88B0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_pic.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    }
   ],
   "extra_methods": []
@@ -76952,13 +76952,13 @@
     "address": "0x4B8B20",
     "name": "sub_4B8B20",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4B8B20.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4B8C10",
     "name": "sub_4B8C10",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4B8B20.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    }
   ],
   "extra_methods": []
@@ -76978,13 +76978,13 @@
     "address": "0x4B9780",
     "name": "sub_4B9780",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    },
    {
     "address": "0x4B97B0",
     "name": "sub_4B97B0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_scbr.cpp"
+    "file": "Source/ui/pnl_scbr.cpp"
    }
   ],
   "extra_methods": []

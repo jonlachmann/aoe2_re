@@ -7981,7 +7981,9 @@
    "0x4B99C0",
    "0x4B9A20",
    "0x4B9B10"
-  ]
+  ],
+  "path": "Source/ui/pnl_scbr.cpp",
+  "path_name": "stem"
  },
  "TU137": {
   "kind": "game",

@@ -2,46 +2,6 @@
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
-// 0x4B88B0 — configure the display geometry: the +0x1B8 mode, the +0x120/
-// +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
-// plus-zero arguments to the +0x00 base initialiser 0x4A0460.
-MATCH_FUNC(0x4B88B0)
-int TPicturePanel::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
-                        int a7, int a8, int a9, int a10, int a11, int a12,
-                        int a13, int a14, int a15)
-{
-    field_1b8 = a15;
-    field_120 = a11;
-    field_124 = a12;
-    fileName_f8 = a13;
-    field_fc = a14;
-    Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
-    return 1;
-}
-
-// 0x4B8A80 — recompute the display geometry slots from the current +0x1B8 mode
-// (1 uses +0x138/+0x18/+0x170/+0x178, otherwise +0x128/+0x14/+0x174/+0x17C).
-MATCH_FUNC(0x4B8A80)
-void TPicturePanel::UpdateGeometry_4B8A80()
-{
-    if (field_1b8 == 1)
-    {
-        field_188 = field_138;
-        field_190 = height_18 + field_138 - 5;
-        field_198 = field_170 + 1;
-        field_1a0 = field_138 - 1;
-        field_1a8 = field_190 + 1;
-        field_1b0 = field_178 - 1;
-        return;
-    }
-    field_18c = field_128;
-    field_194 = width_14 + field_128 - 5;
-    field_19c = field_174 + 1;
-    field_1a4 = field_128 - 1;
-    field_1ac = field_194 + 1;
-    field_1b4 = field_17c - 1;
-}
-
 // 0x4B81C0 — (re)load the picture named at +0xF8 with resource id +0x1FC.
 // Release the old objects (4B83D0); a ".slp" name loads "%s", any other
 // "%s.shp", as a 0x1C shape (51E7F0); with no name the id alone is tried.

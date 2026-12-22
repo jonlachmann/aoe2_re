@@ -2211,8 +2211,8 @@
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_inp.cpp": 11,
     "Source/ui/C_pnl_lst.cpp": 23,
-    "Source/ui/C_pnl_scbr.cpp": 1,
     "Source/ui/pnl_inp.cpp": 2,
+    "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 36
    },
@@ -2222,8 +2222,8 @@
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_pnl_scbr.cpp",
     "Source/ui/pnl_inp.cpp",
+    "Source/ui/pnl_scbr.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -2292,15 +2292,13 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_scbr.cpp": 7,
-    "Source/ui/C_vt6230B0.cpp": 1,
+    "Source/ui/pnl_scbr.cpp": 8,
     "Source/ui/tpanel.cpp": 37
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt6230B0.cpp"
+    "Source/ui/pnl_scbr.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2319,7 +2317,7 @@
     "Source/app/rge_action_object.cpp": 15,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
     "Source/ui/C_vt621F6C.cpp": 6,
-    "Source/ui/C_vt622F54.cpp": 1,
+    "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
     "Source/ui/tscreenpanel.cpp": 3
@@ -2328,7 +2326,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
-    "Source/ui/C_vt622F54.cpp",
+    "Source/ui/pnl_scbr.cpp",
     "Source/ui/tribe_dialog_about.cpp",
     "Source/ui/tscreenpanel.cpp"
    ],
@@ -2348,14 +2346,14 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_scbr.cpp": 4,
+    "Source/ui/pnl_scbr.cpp": 4,
     "Source/ui/tpanel.cpp": 37,
     "Source/ui/tu_4B9D20.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_scbr.cpp",
+    "Source/ui/pnl_scbr.cpp",
     "Source/ui/tu_4B9D20.cpp"
    ],
    "staged_files": [],
@@ -2374,14 +2372,14 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_scbr.cpp": 4,
+    "Source/ui/pnl_scbr.cpp": 4,
     "Source/ui/tpanel.cpp": 37,
     "Source/ui/tu_4B9D20.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_scbr.cpp",
+    "Source/ui/pnl_scbr.cpp",
     "Source/ui/tu_4B9D20.cpp"
    ],
    "staged_files": [],
@@ -7343,11 +7341,11 @@
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 1,
-    "Source/ui/C_pnl_scbr.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 1,
     "Source/ui/pnl_edit.cpp": 1,
     "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/pnl_pic.cpp": 1,
+    "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 1,
     "Source/ui/tscrollbuttonpanel.cpp": 1,
@@ -7372,11 +7370,11 @@
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
-    "Source/ui/C_pnl_scbr.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/pnl_edit.cpp",
     "Source/ui/pnl_inp.cpp",
     "Source/ui/pnl_pic.cpp",
+    "Source/ui/pnl_scbr.cpp",
     "Source/ui/scr_cred.cpp",
     "Source/ui/tpanel.cpp",
     "Source/ui/tscrollbuttonpanel.cpp",
@@ -7397,11 +7395,11 @@
    "primary_file": "Source/gfx/diam_map.cpp",
    "owner_files": {
     "Source/gfx/diam_map.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
+    "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/pnl_scbr.cpp",
     "Source/ui/tpanel.cpp"
    ],
    "staged_files": [],
@@ -9281,9 +9279,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4B8B20.cpp",
+   "primary_file": "Source/ui/pnl_scbr.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4B8B20.cpp": 2
+    "Source/ui/pnl_scbr.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9298,9 +9296,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_pnl_scbr.cpp",
+   "primary_file": "Source/ui/pnl_scbr.cpp",
    "owner_files": {
-    "Source/ui/C_pnl_scbr.cpp": 2
+    "Source/ui/pnl_scbr.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
