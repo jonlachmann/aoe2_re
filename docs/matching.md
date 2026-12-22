@@ -3319,3 +3319,40 @@ force over which variable each loop uses or the order of independent increments.
   0x4B7850 (all byte-identical); width spellings in 0x4BA810 (`width -= 10` gives the original's `sub` but
   spills the pre-sub value: 141); a local dllimport SelectObject there (the original's `call esi`, but hdc and
   the zero register swap: 134).
+- (agent D: rge_moving_object, Com_hand, tzonemapdata, tribetacticalaimodule, rge_sprite, pnl_edit, ...) **One
+  positive accept test per arm, then `break` to the shared `return 0` (0x526550, parked 8 -> MATCH).** The
+  frame-box hit test had `if (mir) { if (x < -x1) break; if (x > -x0) break; } else if (x < x0 || x > x1) break;
+  if (y < y0 || y > y1) break; return 1;`; the original's two arms each end in a `jg` that the other arm's tail
+  jumps into, followed by one y test. Written as `if (mir) { if (x >= -x1 && x <= -x0 && y >= y0 && y <= y1)
+  return 1; } else { if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return 1; } break;` VC6 cross-jumps the two
+  y tests and the two `return 1` blocks into the original's single copies. So identical `return <const>`
+  blocks *are* merged by cross-jumping (the older "never merged" note is not a rule); what decides is
+  whether the tails before them are identical at merge time. Four waves had tried splitting/combining the
+  negative tests. D7/t/posret.py tries the simple form (a guard run directly followed by `return R;` ->
+  `if (!A && !B) return R; X;`); it found nothing else in this pool.
+- **Inline "refuse" copies in the original can be dupB copies of a `goto` (0x4B3DB0, parked 29 -> 15).** The
+  filter's original has one accept block, one beep/return-0 block at the end and four more beep/return-0
+  copies inside the switch. Written out as `MessageBeep(-1); return 0;` VC6 cross-jumps those copies into the
+  final one (jumps.sh shows the @K merges); written as `goto reject;` the jump is replaced by a copy of the
+  15-byte reject block (dupB copies any jmp target block of <= 20 bytes up to its ret), which is the
+  original's shape. Two steps: (1) `break` from the switch to a single `return 1;` after it and `goto reject`
+  for the refusals (29 -> 22), (2) `goto reject` also for the in-switch copies (22 -> 15). Left: one arm
+  whose `goto` changes the cross-jump direction of two other tails. Reading the original: a small block that
+  repeats at several sites and ends in `ret` is a dupB candidate, not necessarily repeated source.
+- **Compare the frames of the whole pool first (D7/t/frames.py: ours vs original `sub esp`).** Four of 31
+  WIPs differed. 0x48F990's permuter had added three `Vector3 tmpN = a - b; e = tmpN;` copies ("kept for
+  gain"); assigning straight to e/to made the frame the original's 0x344 (was 0x32c, the copies' and the
+  operator temps' slots shared differently) and took 517 -> 500; accgreedy then found five accessor sites on
+  the right frame (488). The scalar permuter temps in the same body are still gains (removing them: 504-674).
+- **A named local for an indexed load moves the load order (0x48D580/0x48D680, parked 4 -> 2 each).**
+  `Mask(((float**)pl->tbl_60)[master_08->terrain_table_6E])` loaded the owner chain first; `float* row =
+  ((float**)pl->tbl_60)[...]; Mask(row);` gives the original's master-first order. Left: row takes eax where
+  the original reuses the index register (edx); inline Row()/Mask() helpers, an int index local, int* row: 2..8.
+- Rejected: compound.py's `t = (int)(t / len)` for a float t (0x4915B0, 22 -> 13): the tool took the type
+  from a multi-declarator line (`float tx, tz, t;`); a truncation is a logic change. Swap hits that reverse
+  the binary's store/load order (0x488930 field_1c/field_2c 212 -> 201, 0x4923D0 ty/tx 94 -> 92) rejected.
+- Found nothing in this pool: guardmerge.py (merge/split guard ifs with the same exit), G7's sinkinc,
+  posret, round-2/3 sweeps of swap2/unname/namesub2/argloc/declmove/copysub/hoistdecl/unmove/accgreedy on the
+  big WIPs beyond the hits above; jump-table shapes all equal (B6 jtcmp). Helpers: D7/t/fx.py (variant runner
+  that edits only inside one function's region), accapply.py (re-applies an accgreedy FINAL state, the tool
+  only writes it with $OUT set).
