@@ -379,10 +379,6 @@ public:
     char pad_04[0x6c - 4];
     int field_6c;                 // +0x6C
 };
-class T4A6570App {
-public:
-    void PlaySound_4222C0(int id, int a2, int a3);
-};
 struct T4A6570Self {
     char pad_00[0x48c];
     int field_48c;                // +0x48C keep help visible
@@ -2736,7 +2732,7 @@ int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
                     break;
                 s->field_7e0 = s->field_498[i];
                 if (s->field_6c8[i] != -1)
-                    ((T4A6570App*)g_game_6645c4)->PlaySound_4222C0(s->field_6c8[i], 0, 0);
+                    g_game_6645c4->PlaySound_4222C0(s->field_6c8[i], 0, 0);
                 if (s->field_490 && s->field_5b0[i] != -1) {
                     s->field_490->SetStringId_104(s->field_5b0[i], 0, 0);
                     if (s->field_490->field_6c == 0)

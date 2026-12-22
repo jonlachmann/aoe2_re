@@ -323,7 +323,7 @@ public:
 // give-up `SetState(0xD)` jumps to the final `return 0` (label `ret0`) instead of
 // returning itself; that one shared return lets the six 0xD exits cross-jump like
 // the original (96 inline/goto combinations of the 0xD tails had not found it).
-class G402230 { public: char pad_00[0x41c]; W401930* world_41c; };
+#include "sim/C_vt62C1E0.hpp"   // folded: T5CA230App, T5E48C0Game, T4A6570App, G402230
 #endif
 
 // 0x402890 — master-object upgrade: remap the +0x40/+0x44/+0x48 references
@@ -1083,7 +1083,7 @@ int RGE_Action_Attack::M_402230(int* out)
                 {
                     for (int i = 0; i < 2; i++)
                     {
-                        W401930* w = ((G402230*)g_game_6645c4)->world_41c;
+                        W401930* w = ((W401930*)g_game_6645c4->world_41C);
                         U401930* u = w->Get_5EA420(TGT->V_2E4(i));
                         if (u)
                         {

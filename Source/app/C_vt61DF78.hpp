@@ -179,9 +179,10 @@ public:
     int field_2C;                 // +0x2C window active
     int appActive_30;                 // +0x30
     int palette_34;                 // +0x34, result of the 0x49FB60 build
-    char pad_38[0x48 - 0x38];
+    char pad_38[0x44 - 0x38];
+    int seed_44;                  // +0x44 fixed world random seed (-1 = pick one, 0x5E5450)
     int seed_48;                  // +0x48 fixed random-map seed (-1 = pick one, 0x47FC30)
-    char pad_4c[0x50 - 0x4C];
+    int seed_4C;                  // +0x4C world random seed in use (0x5E5450 stores it)
     int seed_50;                  // +0x50 random-map seed in use
     char pad_54[0x5C - 0x54];
     int fullScreen_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
@@ -358,7 +359,7 @@ public:
     void Set924Raw_421A70(int v); // game/C_cluster_421430.cpp
     int M_421A50();
     void M_421CB0();
-    void M_421CC0();
+    int M_421CC0();               // the profile list's 0x465070 (opens the scenario file: a CRT fd)
     void M_421F20();
     void M_421F60(int w, int h);
     void M_421F90(int v);

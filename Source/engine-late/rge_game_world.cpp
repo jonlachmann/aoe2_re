@@ -413,7 +413,6 @@ extern float g_6611fc;                        // data file version
 extern int g_661200;                          // 0x274C marker read back
 #include "ui/C_vt6213C0.hpp"   // folded: T5E48C0Map, T5E7330Map
 #include "engine-late/C_visgrid.hpp"
-class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "sim/C_cluster_524360.hpp"
 #include "types/game/C_cluster_43D450.h"   // folded: T5E48C0Sim
 #include "types/gfx/PList_4A7900.h"
@@ -446,7 +445,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a, int b, int 
 // file names), and pick the next free "Auto-save" name. Logs the RNG state
 // between steps.
 #ifndef MATCHED_NATIVE
-struct T5E5450Game { char pad_00[0x44]; int seed_44; char pad_48[4]; int seed_4c; };
 #include "types/ui/C_cluster_4AD450.h"
 class T5E5450Obstr { public: void Terrain_49B5E0(); };
 extern int g_object_manager_66db74;
@@ -529,11 +527,6 @@ extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
 // already opened (0x421CC0): assign the setup's colors (slot +0xBC), then the
 // same version dispatch as 0x5E7710 (without its trailing "1.10" case), and
 // hand the +0xC4/+0xC8/+0xCC view state to the game object (0x41CED0).
-class T5E7A00Game {
-public:
-    int M_421CC0();                               // 0x421CC0 the open scenario fd
-    void GetProfileIndices_41CED0(int* a, int* b, int* c);        // 0x41CED0
-};
 
 // 0x5E7CD0 — slot +0x84: restore the player part of a v1.01 saved game:
 // read +0x80, slots +0x110 / +0x78, build the setup's player map, reset the
@@ -2645,7 +2638,7 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
         if (field_c4 >= 0) {
             field_c4--;
             g_game_6645c4->SelectProfiles_41CF10(field_c4, field_c8, field_cc);
-            ((T5E48C0Game*)g_game_6645c4)->M_5BCA60(opt, opt_b, opt_c);
+            g_game_6645c4->Set_5BCA60(opt, opt_b, opt_c);
             g_game_6645c4->Set9D4_421AB0(1);
         } else
             g_game_6645c4->Set9D4_421AB0(0);
@@ -2941,12 +2934,12 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
     curr_player_94 = (short)a2;
     if (g_game_6645c4->Get9AA_4217C0())
         random_seed_90 = sim_68->path_25c0->GetRandomSeed_42D440();
-    else if (((T5E5450Game*)g_game_6645c4)->seed_44 != -1)
-        random_seed_90 = ((T5E5450Game*)g_game_6645c4)->seed_44;
+    else if (g_game_6645c4->seed_44 != -1)
+        random_seed_90 = g_game_6645c4->seed_44;
     else
         random_seed_90 = rand_5FCA45();
     srand_5FCA3B(random_seed_90);
-    ((T5E5450Game*)g_game_6645c4)->seed_4c = random_seed_90;
+    g_game_6645c4->seed_4C = random_seed_90;
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "World: new_game (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
@@ -4048,7 +4041,7 @@ char RGE_Game_World::Load_5E7A00(int a1)
     int ver;
     g_7726b8 = 0;
     AssignColors_0bc((TWorldScen*)a1);
-    int fd = ((T5E7A00Game*)g_game_6645c4)->M_421CC0();
+    int fd = g_game_6645c4->M_421CC0();
     if (fd != -1) {
         sub_4BE920(fd, &ver, 4);
         if (ver == g_652acc)

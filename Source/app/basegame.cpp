@@ -1169,10 +1169,6 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 
 // sub_421CC0 (VA 0x421CC0, 0xC bytes) - member: tail-calls the object at +0x1c.
-class T465070 {
-public:
-    void OpenScenario_465070();
-};
 
 // 0x421EC0 — early-exit cleanup: run the two 0x61C3xx callbacks when the
 // +0x204 flag is set, dispatch the 0x66EA48 object's 0x49FFB0 method, mark
@@ -6471,9 +6467,9 @@ void RGE_Base_Game::M_421CB0()
 }
 
 MATCH_FUNC(0x421CC0)
-void RGE_Base_Game::M_421CC0()
+int RGE_Base_Game::M_421CC0()
 {
-    ((T465070*)((char *)this->playerProfile_1C))->OpenScenario_465070();
+    return this->playerProfile_1C->OpenScenario_465070();
 }
 
 MATCH_FUNC(0x421CD0)
