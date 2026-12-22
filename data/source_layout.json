@@ -5315,7 +5315,9 @@
    "0x474610",
    "0x4746F0",
    "0x474740"
-  ]
+  ],
+  "path": "Source/ui/rge_master_action_object.cpp",
+  "path_name": "inferred: core vt:0x620C7C RGE_Master_Action_Object"
  },
  "TU095": {
   "kind": "game",

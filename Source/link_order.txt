@@ -98,7 +98,7 @@ TU090  46A700-472AA0  low     Source/gfx/rge_unit_group.cpp  [inferred: core vt:
 TU091  472AA0-472EF0  low     Source/ui/tu_472AA0.cpp (edge functions left in place: 472E50 C_cluster_472E50.cpp)  [placeholder]
 TU092  472EF0-473410  low     Source/game/thotkeytable.cpp  [inferred: 11 of 11 functions are THotkeyTable]
 TU093  473410-473C10  low     Source/ui/tu_473410.cpp  [placeholder]
-TU094  473C10-474790  low     Source/ui/C_vt620C7C.cpp(12), Source/ui/C_cluster_473C10.cpp(11), Source/ui/C_vt621110.cpp(4)  [current]
+TU094  473C10-474790  low     Source/ui/rge_master_action_object.cpp  [inferred: core vt:0x620C7C RGE_Master_Action_Object]
 TU095  474790-474D10  medium  Source/ui/rge_master_animated_object.cpp  [inferred: core vt:0x620D6C RGE_Master_Animated_Object]
 TU096  474D10-4766F0  medium  Source/ui/rge_master_combat_object.cpp  [inferred: core vt:0x620E50 RGE_Master_Combat_Object]
 TU097  4766F0-476B30  medium  Source/ui/rge_master_doppelganger_object.cpp  [inferred: core vt:0x620F40 RGE_Master_Doppelganger_Object]

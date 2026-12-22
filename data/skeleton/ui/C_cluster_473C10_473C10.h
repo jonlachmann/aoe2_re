@@ -6,8 +6,8 @@
 
 class C_cluster_473C10 {
 public:
-    void method_000();  // sub_473C10 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_001();  // sub_473E40 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_000();  // sub_473C10 [matched] — Source/ui/rge_master_action_object.cpp
+    void method_001();  // sub_473E40 [matched] — Source/ui/rge_master_action_object.cpp
     void method_002();  // sub_474790 [matched] — Source/ui/rge_master_animated_object.cpp
     void method_003();  // sub_4749B0 [matched] — Source/ui/rge_master_animated_object.cpp
     void method_004();  // sub_474D10 [matched] — Source/ui/rge_master_combat_object.cpp
