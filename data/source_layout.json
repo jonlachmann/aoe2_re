@@ -6125,7 +6125,9 @@
    "0x48BD20",
    "0x48BD90",
    "0x48BF10"
-  ]
+  ],
+  "path": "Source/ui/tu_48BAC0.cpp",
+  "path_name": "placeholder"
  },
  "TU109": {
   "kind": "game",

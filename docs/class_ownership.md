@@ -241,7 +241,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4CD260` | ui | — | Source/ui/rge_scenario_header.cpp | Source/sim/tribe_scenario_header.cpp | 2/2 |
 | `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
 | `C_cluster_4DF990` | ui | — | Source/ui/C_cluster_4DF990.cpp | Source/ui/C_scr_game.cpp | 2/2 |
-| `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_global_66DB74.cpp | 5/5 |
+| `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/sim/C_vt627428.cpp, Source/ui/tu_48BAC0.cpp | 5/5 |
 | `C_pnl_btn` | ui | 0x6224E4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp | 63/63 |
 | `C_pnl_btn` | ui | 0x622838 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
 | `C_pnl_edit` | ui | 0x622934 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/pnl_edit.cpp | 66/66 |

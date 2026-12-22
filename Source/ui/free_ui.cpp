@@ -10,19 +10,6 @@
 #include "ui/S497D80.hpp"      // authoritative 0xC helper record (497D80/497D90)
 #include "ui/Obs_496480.hpp"   // authoritative obstacle-polygon class
 
-MATCH_FUNC(0x48BF10)
-int __cdecl sub_48BF10(int a1)
-{
-    if (!a1)
-        return 0;
-    if (*(unsigned char*)(a1 + 78) == 80) {
-        int cached = *(int*)(a1 + 452);
-        if (cached)
-            a1 = cached;
-    }
-    return a1;
-}
-
 // 0x4927D0 — fill the 24-float 0x653290 view/screen scale table from the
 // three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
