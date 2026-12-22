@@ -199,7 +199,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5680B0": {
-  "file": "Source/sim/C_global_751A28.cpp",
+  "file": "Source/sim/tu_5680B0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "frame slots + reloads split across arms; pad scan + permute tried",
@@ -703,7 +703,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5685F0": {
-  "file": "Source/sim/C_global_751A28.cpp",
+  "file": "Source/sim/tu_5680B0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "tot stays on x87 instead of spilling to the dead ai arg slot (w3: header array a1315[player], 22 -> 6)",

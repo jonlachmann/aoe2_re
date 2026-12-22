@@ -13148,7 +13148,9 @@
   "evidence": [
    "start: .rdata non-COMDAT table 0x6298CC (bit masks 1<<n, read at 0x6298E4 by 0x568DA0 only) lies after the COMDAT floats first used by 0x561340 and before the vtable 0x6299CC: an object starts in (0x561340,0x568DA0] and holds 0x568DA0; placed at 0x5680B0, the start of the C_global_751A28 block (non-virtual, 5 functions) whose .bss object 0x751A28 sits right after 0x568DA0's function statics 0x751A18..0x751A24 (structure pass 3)",
    "end: .rdata non-COMDAT block 0x6298E4 starts a TU in (0x561340,0x56A880]; first function referencing vtable 0x6299CC"
-  ]
+  ],
+  "path": "Source/sim/tu_5680B0.cpp",
+  "path_name": "placeholder: the candidate-list global object 0x751A28 and the information-AI search 0x568DA0.. (no engine name)"
  },
  "TU231": {
   "kind": "game",

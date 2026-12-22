@@ -10432,11 +10432,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_cluster_55FA40.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_55FA40.cpp": 2
+    "Source/sim/C_cluster_55FA40.cpp": 1,
+    "Source/sim/tu_5680B0.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/sim/tu_5680B0.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_55FF90",

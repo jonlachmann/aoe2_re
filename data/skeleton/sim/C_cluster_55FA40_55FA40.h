@@ -7,5 +7,5 @@
 class C_cluster_55FA40 {
 public:
     void method_000();  // sub_55FA40 [matched] — Source/sim/C_cluster_55FA40.cpp
-    void method_001();  // sub_56A470 [matched] — Source/sim/C_cluster_55FA40.cpp
+    void method_001();  // sub_56A470 [matched] — Source/sim/tu_5680B0.cpp
 };

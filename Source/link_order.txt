@@ -235,7 +235,7 @@ TU227  550900-551480  low     Source/sim/tribeconstructionaimodule.cpp  [inferre
 TU228  551480-55A590  low     Source/sim/C_cluster_456360.cpp(121), Source/sim/C_cluster_551480.cpp(1), Source/sim/C_cluster_55A0D0.cpp(1)  [current]
 TU229  55A590-55AE40  low     Source/sim/C_cluster_55A590.cpp(4), Source/sim/C_cluster_55A5E0.cpp(4), Source/sim/C_cluster_55A630.cpp(4), Source/sim/C_cluster_55FA40.cpp(1)  [current]
 TU230  55AE40-5680B0  low     Source/sim/C_cluster_55FA40.cpp(102), Source/app/C_vt61CE24.cpp(1), Source/sim/C_cluster_55FF90.cpp(1), Source/sim/C_cluster_560BE0.cpp(1), Source/sim/C_cluster_566E60.cpp(1)  [current]
-TU230b  5680B0-56A880  low     Source/sim/C_cluster_55FA40.cpp(12), Source/sim/C_global_751A28.cpp(5)  [current]
+TU230b  5680B0-56A880  low     Source/sim/tu_5680B0.cpp  [placeholder: the candidate-list global object 0x751A28 and the information-AI search 0x568DA0.. (no engine name)]
 TU231  56A880-56C410  low     Source/sim/tribemaindecisionaimodule.cpp  [inferred: core vt:0x6299CC TribeMainDecisionAIModule]
 TU232  56C410-56C630  low     Source/sim/triberesourceaimodule.cpp  [inferred: core vt:0x629AB0 TribeResourceAIModule]
 TU233  56C630-56DEA0  low     Source/sim/tu_56C630.cpp  [placeholder]
