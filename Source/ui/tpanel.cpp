@@ -38,8 +38,6 @@ public:
 
 // 0x4A08C0 — mode store at +0x38 with guarded 0x61C30C/0x61C278 replays only
 // when the +0x20 subtree and the +0x6C/+0x70 pair are all present.
-extern int (__stdcall *g_61c30c)(int a1);
-extern void (__stdcall *g_61c278)(int a1, int a2, int a3);
 #include "ui/C_vt621F6C.hpp"
 
 // 0x4A1CD0 — if the +0x68 registration is set, detach it from the manager at
@@ -68,7 +66,6 @@ public:
 
 #include "ui/T45F5C0Entry.hpp"
 
-extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
 
 // 0x4A2C00 — release the 0x622060 object: reinstall the derived vtable word,
 // run the 0x4A2C70 teardown (which frees the +0x480/+0x478/+0x208.. owned
@@ -110,7 +107,6 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 
 // 0x4A3710 — record the two selector bytes and publish a counter from the
 // 0x61C040 allocator after notifying slot +0x10.
-extern int (__stdcall *g_61C040)(int a1);
 
 // 0x4A39F0 — set the +0x354 name from a1 (strcpy intrinsic) and the +0x458
 // value from a2; a null name clears the first byte only.
@@ -168,9 +164,6 @@ extern int (__stdcall *g_61C040)(int a1);
 #pragma intrinsic(strlen)
 
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -452,8 +445,6 @@ public:
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
-extern short (__stdcall *g_61C2C0)(int a1);
 #include "ui/T4A03B0.hpp"
 
 #include "types/ui/C_cluster_4B2C20.h"
@@ -473,12 +464,6 @@ extern short (__stdcall *g_61C2C0)(int a1);
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
 
-extern void (__stdcall *cv_61c06c)(int a1, int a2);
-extern int (__stdcall *cv_61C038)(void* a1, int a2);
-extern void (__stdcall *cv_61C074)(int a1, int a2);
-extern void (__stdcall *cv_61C07C)(int a1, int a2);
-extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);
-extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 
 #include <string.h>
 
@@ -514,11 +499,9 @@ extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 #include "ui/C_pnl_txt.hpp"
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int (__stdcall *g_61C2A0)(int a1);
 
 // 0x4A0C10 — release the +0x20 subtree's +0x38 buffer through its +0x8C size,
 // append the +0x24 node, then optionally replay it with the +0xF3 byte.
-extern void (__stdcall *g_61c06c)(int a1, int a2);
 class T4A0C20 {
 public:
     void SetClipRect_460660(void* a1);
@@ -579,7 +562,6 @@ public:
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
 
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 #include "ui/T4A5920Ctl.hpp"
 
@@ -775,7 +757,6 @@ public:
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
@@ -1273,9 +1254,9 @@ void TPanel::Hook_4A08C0(int a1)
     if (active_6c == 0)
         return;
     int* p = (int*)render_area_20;
-    if (g_61c30c(*(int*)((char*)p + 4)) == 0)
+    if (g_61C30C(*(void**)((char*)p + 4)) == 0)
         return;
-    g_61c278(((int)render_area_20->Wnd_4), (int)((char*)this + 0x24), 0);
+    g_61C278(render_area_20->Wnd_4, (int)((char*)this + 0x24), 0);
 }
 
 #ifndef MATCHED_NATIVE
@@ -1401,7 +1382,7 @@ void S4A0C10::M_4A0C10(int a1)
     int* p = (int*)field_20;
     int v = *(int*)((char*)p + 0x38);
     if (v)
-        g_61c06c(v, field_8c);
+        g_61C06C(v, field_8c);
     ((T4A0C20*)field_20)->SetClipRect_460660(node_24);
     if (a1)
         ((T4A0C20*)field_20)->Fill_460180(node_24, field_f3);
@@ -1416,7 +1397,7 @@ void TPanel::M_4A0C60()
     TDrawArea* sub = render_area_20;
     need_redraw_38 = 0;
     if (sub->DC_38)
-        g_61C06C(sub->DC_38, 0);
+        g_61C06C((int)sub->DC_38, 0);
     render_area_20->SetClipRect_460660(0);
     need_restore_f7 = 0;
 }

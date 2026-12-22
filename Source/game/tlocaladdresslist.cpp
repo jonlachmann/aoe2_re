@@ -6,6 +6,7 @@
 // TLocalAddressList — bodies moved out of free_game.cpp by owner evidence
 // (class map or same-class address neighbours).
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_cluster_423670.hpp"
 #include "matched_mem.h"
@@ -65,9 +66,6 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4

@@ -7,6 +7,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -127,7 +128,6 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
 #include "game/C_cluster_437740.hpp"
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
-extern void (__stdcall *g_61c404)(void* cs);
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
 extern TDebugLog* g_669558o;
 #endif

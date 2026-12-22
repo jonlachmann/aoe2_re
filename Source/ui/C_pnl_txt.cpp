@@ -1,11 +1,9 @@
 #include "C_pnl_txt.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
 
 
-extern void (__stdcall *cv_61c06c)(int a1, int a2);
-extern int (__stdcall *cv_61C038)(void* a1, int a2);
-extern void (__stdcall *cv_61C074)(int a1, int a2);
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -28,7 +26,6 @@ TTextPanel* TTextPanel::D_4BA0E0(int flags)
 // +0x194 GDI object (DeleteObject), then the panel-base destructor 0x4A03B0.
 // As in 0x4A2C00, the vtable store must be compiler-emitted ahead of the EH
 // state store, so under VC6 a local vptr-carrying base (dtor = 0x4A03B0) is used.
-extern int (__stdcall *g_61C098)(void* a1);
 #include "ui/C_pnl_inp.hpp"
 #ifndef MATCHED_NATIVE
 class B4BA100 {
@@ -215,9 +212,9 @@ void TTextPanel::ForceDraw_4BC170()
     int dc = render_area_20->GetDC_45FE50("pnl_txt::force_draw");
     if (dc != 0)
     {
-        cv_61c06c(dc, clip_rgn_8c);
-        int saved = cv_61C038((void*)dc, font_108);
-        cv_61C074(dc, 1);
+        g_61C06C(dc, clip_rgn_8c);
+        int saved = g_61C038((void*)dc, font_108);
+        g_61C074(dc, 1);
         short bx = topLine_100;
         while (bx <= bottomLine_102)
         {
@@ -228,8 +225,8 @@ void TTextPanel::ForceDraw_4BC170()
             bx++;
             i++;
         }
-        cv_61C038((void*)dc, saved);
-        cv_61c06c(dc, 0);
+        g_61C038((void*)dc, saved);
+        g_61C06C(dc, 0);
         render_area_20->ReleaseDC_45FEA0("pnl_txt::force_draw");
     }
     EndDraw_2C();
@@ -258,9 +255,9 @@ void TTextPanel::draw_4BC260()
     int dc = render_area_20->GetDC_45FE50("pnl_txt::draw");
     if (dc != 0)
     {
-        cv_61c06c(dc, clip_rgn_8c);
-        int saved = cv_61C038((void*)dc, font_108);
-        cv_61C074(dc, 1);
+        g_61C06C(dc, clip_rgn_8c);
+        int saved = g_61C038((void*)dc, font_108);
+        g_61C074(dc, 1);
         short bx = topLine_100;
         while (bx <= bottomLine_102)
         {
@@ -271,8 +268,8 @@ void TTextPanel::draw_4BC260()
             bx++;
             i++;
         }
-        cv_61C038((void*)dc, saved);
-        cv_61c06c(dc, 0);
+        g_61C038((void*)dc, saved);
+        g_61C06C(dc, 0);
         render_area_20->ReleaseDC_45FEA0("pnl_txt::draw");
     }
     DrawBorder_4BC560();

@@ -7,6 +7,7 @@
 // Sections keep per-file order; preambles are carried only when the file's
 // first marker lives in another module.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -76,7 +77,6 @@ extern int g_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"

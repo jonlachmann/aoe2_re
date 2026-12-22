@@ -4,9 +4,9 @@
 
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4B81C0 — (re)load the picture named at +0xF8 with resource id +0x1FC.
 // Release the old objects (4B83D0); a ".slp" name loads "%s", any other

@@ -9,7 +9,6 @@
 // 0x4BEF50 — reset a large UI-state object: sentinel/flag fields, the current
 // clock copied to three +0x2A4/+0x2A8/+0x2AC slots, a 0x65-dword zeroed
 // +0x10C table, and three trailing zero slots; returns this.
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 #include "ui/S4BEF50.hpp"
 
 MATCH_FUNC(0x4BEF50)
@@ -62,7 +61,6 @@ int S4BEF50::Avg_4BEFD0(int n)
 // ring, min/max at +0x100/+0x104, logged to the +0x2B0 file when open.
 // Matched by reading +0x2A4 directly (no `prev` local) and storing +0x108
 // before +0x2A4.
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
 typedef int (__cdecl *Fprintf3_4BF040)(void* f, const char* fmt, int a, int b, char* c);
 #include "game/S438120.hpp"   // TCommSpeedControl
@@ -134,7 +132,6 @@ int S4BEF50::Elapsed_4BF020()
 
 // sub_4BF110 (VA 0x4BF110, 0x15 bytes) - member: field_2a4 <- global function
 // pointer 0x61C3C8's result.
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 MATCH_FUNC(0x4BF110)
 void S4BEF50::Restamp_4BF110()

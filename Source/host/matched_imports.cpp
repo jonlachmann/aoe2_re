@@ -30,9 +30,8 @@ extern char g_61c110[0x1000];   /* LoadLibraryA */
 extern char g_61c0d8[0x1000];   /* GetProcAddress */
 extern char g_61c1a0[0x1000];   /* FreeLibrary */
 extern char g_61c3d8[0x1000];   /* timeBeginPeriod */
-extern char g_61c3c8[0x1000];   /* timeGetTime */
-extern char g_61C3C8[0x1000];   /* same slot under the uppercase alias many bodies use */
-extern char g_61c168[0x1000];   /* GlobalFree */
+extern char g_61C3C8[0x1000];   /* timeGetTime */
+extern char g_61C168[0x1000];   /* GlobalFree */
 extern char g_61c37c[0x1000];   /* MessageBoxA */
 extern char g_61c3c4[0x1000];   /* timeEndPeriod */
 extern char g_61C008[0x1000];   /* RegCreateKeyExA (9-arg slot 0x61C008) */
@@ -46,14 +45,9 @@ extern char g_61c2e0[0x1000];
 extern char g_61c2e4[0x1000];
 extern char g_61c2e8[0x1000];
 /* Slots reached by the matched 0x41B760 app constructor (via 0x5B0EC0). */
-extern char g_61c308[0x1000];   /* LoadCursorA */
-extern char g_61c1b4[0x1000];   /* GetCurrentDirectoryA */
+extern char g_61C308[0x1000];   /* LoadCursorA */
+extern char g_61C1B4[0x1000];   /* GetCurrentDirectoryA */
 
-/* cv_* IAT-pointer bodies such as 0x440C40 call through a data pointer symbol,
-   not through a code stub. Bind that symbol to the same trampoline value the
-   generated guest slot carries; a weak code stub with this name would otherwise
-   make the first instruction bytes look like a function address. */
-unsigned int (__stdcall *cv_61c3c8)() = 0;
 
 
 typedef int (__stdcall *TLoadLibraryA)(char *name);
@@ -450,10 +444,8 @@ extern "C" void InstallMatchedImports(void)
     *(void**)g_61c0d8 = (void*)get_proc_address;
     *(void**)g_61c1a0 = (void*)free_library;
     *(void**)g_61c3d8 = (void*)time_begin_period;
-    *(void**)g_61c3c8 = (void*)time_get_time;
     *(void**)g_61C3C8 = (void*)time_get_time;
-    cv_61c3c8 = time_get_time;
-    *(void**)g_61c168 = (void*)global_free;
+    *(void**)g_61C168 = (void*)global_free;
     *(void**)g_61c37c = (void*)message_box_a;
     *(void**)g_61c3c4 = (void*)time_end_period;
     *(void**)g_61C008 = (void*)reg_create_key_ex_a;
@@ -464,8 +456,8 @@ extern "C" void InstallMatchedImports(void)
     *(void**)g_61c2e0 = (void*)translate_message;
     *(void**)g_61c2e4 = (void*)get_message_a;
     *(void**)g_61c2e8 = (void*)peek_message_a;
-    *(void**)g_61c308 = (void*)load_cursor_a;
-    *(void**)g_61c1b4 = (void*)get_current_directory_a;
+    *(void**)g_61C308 = (void*)load_cursor_a;
+    *(void**)g_61C1B4 = (void*)get_current_directory_a;
 
 }
 

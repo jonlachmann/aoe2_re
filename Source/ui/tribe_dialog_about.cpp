@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
@@ -24,9 +25,6 @@
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 
 class Td447530 {

@@ -728,7 +728,6 @@ typedef int (__cdecl *Sprintf1_42D020)(char* buf, const char* fmt, int a);
 
 // 0x42D1D0 — broadcast one clock value into two 0x50-byte parallel arrays at
 // +0x1348/+0x1398 for indices 1..the word count at +0x12D8.
-extern int (__cdecl *g_61C3C8)();
 
 #ifndef MATCHED_NATIVE
 
@@ -1429,7 +1428,6 @@ extern int __cdecl sub_437410();
 #include "game/C_cluster_437740.hpp"
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)   // Name80's inline ctor (0x425750); reset after it
-extern void (__stdcall *g_61c404)(void* cs);
 struct R16 { int a, b, c, d; void Set(int x, int y, int w, int h) { a = x; b = y; c = w; d = h; } };
 class C43E740 { public: char pad[0x10fc]; C43E740(); };
 class C437100 { public: char pad[0x990]; C437100(int n); void M_437410(); };
@@ -1673,7 +1671,6 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
 
 // The +0x130C window handle is reported through PostMessageA and the 0x4378C0
 // logger by the two wrappers below.
-extern int (__stdcall *g_61C32C)(int a1, int a2, int a3, int a4);
 
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
 extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
@@ -1918,7 +1915,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     *(C433550**)((char*)this + 0x15f0) = new C433550(hwnd, *(C43E740**)((char*)this + 0x160c));
     *(C438120**)((char*)this + 0x15f8) = new C438120(this);
     *(C439CB0**)((char*)this + 0x15fc) = new C439CB0(this);
-    unsigned long t = g_61c3c8();
+    unsigned long t = g_61C3C8();
     I32(0x34fc) = 0;
     I32(0x4704) = 0;
     I32(0x4708) = 0;
@@ -2023,7 +2020,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     if (*(C437100**)((char*)this + 0x15ec) != 0)
         (*(C437100**)((char*)this + 0x15ec))->M_437410();
     I32(0x3524) = 1;
-    g_61c404((char*)this + 0x1ff0);
+    g_61C404((char*)this + 0x1ff0);
     ClearRecvWindow_4308C0();
     I32(0x12b0) = I32(0x12b8);
     I32(0x12bc) = (unsigned)I32(0x12b8) > (unsigned)I32(0x12bc) ? I32(0x12b8) : I32(0x12bc);
@@ -3159,7 +3156,7 @@ MATCH_FUNC(0x428470)
 void TCommunications_Handler::PostToWindow_428470(int a1, int a2)
 {
     int hwnd = hwnd_130c;
-    g_61C32C(hwnd, 0x400, a1, a2);
+    g_61C32C((void*)hwnd, 0x400, a1, a2);
     sub_4378C0(g_669558, 0x64db80, a1, a2);
 }
 

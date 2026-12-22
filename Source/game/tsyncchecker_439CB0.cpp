@@ -9,6 +9,7 @@
 // ecx = this; the app calls 0x428460 on its +0x1B0 comm object). 0x669558 is the
 // logger handle passed to 0x4378C0.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 #include "globals.hpp"
 #include "game/C_global_66451C.hpp"
@@ -16,7 +17,6 @@
 
 // The +0x130C window handle is reported through PostMessageA and the 0x4378C0
 // logger by the two wrappers below.
-extern int (__stdcall *g_61C32C)(int a1, int a2, int a3, int a4);
 
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
 extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);

@@ -30,8 +30,6 @@
 
 // 0x4A08C0 — mode store at +0x38 with guarded 0x61C30C/0x61C278 replays only
 // when the +0x20 subtree and the +0x6C/+0x70 pair are all present.
-extern int (__stdcall *g_61c30c)(int a1);
-extern void (__stdcall *g_61c278)(int a1, int a2, int a3);
 #include "ui/C_vt621F6C.hpp"
 
 // 0x4A1CD0 — if the +0x68 registration is set, detach it from the manager at
@@ -54,7 +52,6 @@ extern void (*g_pfn_61c320)();
 
 #include "ui/T45F5C0Entry.hpp"
 
-extern int (__stdcall *cv_61C05C)(void* a1, int a2, int a3, void* a4);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 class Td4a2c00 {
@@ -201,7 +198,6 @@ extern int __cdecl sub_5FDCD4(char* path, int flags);
 
 // 0x4A3710 — record the two selector bytes and publish a counter from the
 // 0x61C040 allocator after notifying slot +0x10.
-extern int (__stdcall *g_61C040)(int a1);
 
 // 0x4A39F0 — set the +0x354 name from a1 (strcpy intrinsic) and the +0x458
 // value from a2; a null name clears the first byte only.
@@ -434,9 +430,6 @@ struct T4A6570Self {
 #pragma intrinsic(strlen)
 
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -1581,7 +1574,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
     this->palette_210 = v;
     if (v != 0 && *(int*)((char*)this + 0x464) > 0)
     {
-        if (cv_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
+        if (g_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
         {
             T4233E0_4233E0* obj =
                 new T4233E0_4233E0(((int)this->render_area_20),
@@ -1789,7 +1782,7 @@ void C_cluster_4A3BB0::SetCount_4A3BB0(int a1)
     }
     if (field_210 != 0 && count_464 > 0)
     {
-        if (cv_61C05C(field_210, 0, 0x100, buf) != 0)
+        if (g_61C05C(field_210, 0, 0x100, buf) != 0)
         {
             T4233E0_4233E0* obj = new T4233E0_4233E0(field_20, count_464, 0, buf);
             owned_460 = obj;

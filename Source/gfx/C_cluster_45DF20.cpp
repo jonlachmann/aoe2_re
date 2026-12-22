@@ -6,7 +6,6 @@ extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
 
 
 // S45EDE0 (with gfx/T45EDE0Sub.hpp): gfx/C_cluster_45DF20.hpp
-extern void (__stdcall *g_61C2C4)(void* a1, int* a2);
 
 MATCH_FUNC(0x45EA60)
 void TDrawSystem::Clear_45EA60()

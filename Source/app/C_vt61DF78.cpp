@@ -92,7 +92,6 @@ extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
-extern int (__stdcall *g_61C2D8)(char* a1);
 extern int g_6645c8;
 
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
@@ -1354,10 +1353,6 @@ unsigned char RGE_Base_Game::GetCA_421D60() { return field_9CA; }
 // 0x421EC0 — early-exit cleanup: run the two 0x61C3xx callbacks when the
 // +0x204 flag is set, dispatch the 0x66EA48 object's 0x49FFB0 method, mark
 // +0x200 active, then forward the 0x61C308(0,0x7F00) result to +0x1F4.
-extern int (__stdcall *g_61c324)();
-extern int (__stdcall *g_61c320)();
-extern int (__stdcall *g_61c308)(int a1, int a2);
-extern int (__stdcall *g_61c31c)(int a1);
 
 // 0x421E60 — restore the +0x1F4 cursor through 0x41FA40 with the 0x7F02
 // cursor id, clear the +0x200 active flag and the 0x66EA48 manager through
@@ -1366,15 +1361,15 @@ MATCH_FUNC(0x421E60)
 void RGE_Base_Game::Hook_421E60()
 {
     if (field_1f4)
-        SetCursor_41FA40(g_61c308(0, 0x7f02));
+        SetCursor_41FA40(g_61C308(0, 0x7f02));
     g_panel_system_66ea48.Clear_49FFC0();
     int v = field_204;
     field_200 = 0;
     if (v != 0)
     {
-        if (g_61c324())
-            g_61c320();
-        g_61c31c(field_204);
+        if (g_61C324())
+            g_61C320();
+        g_61C31C(field_204);
     }
 }
 
@@ -1383,13 +1378,13 @@ void RGE_Base_Game::Hook_421EC0()
 {
     if (field_204)
     {
-        if (g_61c324())
-            g_61c320();
+        if (g_61C324())
+            g_61C320();
     }
     g_panel_system_66ea48.Set_49FFB0();
     field_200 = 1;
     if (field_1f4)
-        SetCursor_41FA40(g_61c308(0, 0x7f00));
+        SetCursor_41FA40(g_61C308(0, 0x7f00));
 }
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
@@ -1437,7 +1432,6 @@ int RGE_Base_Game::Get_421FB0()
 }
 
 // 0x422180 — compare a trimmed +0x518 string of the basegame object with a1.
-extern int (__stdcall *g_61C2D8)(char* a1);
 MATCH_FUNC(0x422180)
 bool RGE_Base_Game::M_422180(const char* a1)
 {
@@ -3053,7 +3047,6 @@ int T41EA60Dialog::M_4B9B60(int a1, int a2, int a3, int a4)
 // Minimal shapes of the shared owner classes whose matched methods are called
 // from 0x41EA60: the 0x49F770 registration manager (the 0x422420 +0x420
 // marker is RGE_Base_Game::Mark_422420).
-extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 
 // 0x41EA60 (slot +0xB0) — allocate the 0x7E4 dialog through `new` from the
 // 0x64D694 name, run its 0x4B9B60 four-argument setup with the +0x6C pointer,
@@ -3076,7 +3069,7 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
 #else
     g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_blank_screen_64D694, 0);
     Mark_422420();
-    g_61C2F4(((int)this->hwnd_28), 0xf, 0, 0);
+    g_61C2F4(this->hwnd_28, 0xf, 0, 0);
 #endif
     return 1;
 }
@@ -3858,7 +3851,7 @@ int RGE_Base_Game::Setup_41BC80()
     ++g_cvt_41bc80_hits;
 #endif
     // timeGetTime -> 0x5FCA3B seed
-    srand_5FCA3B(g_61c3c8());
+    srand_5FCA3B(g_61C3C8());
 
     // resolution selection from the registry "+0x???" key
     int res = RegGet(1, g_str_screen_size_64D67C);
@@ -4110,10 +4103,10 @@ extern int g_664550;                  // last accepted tick stamp (0xFA gate)
 MATCH_FUNC(0x420450)
 int RGE_Base_Game::Idle_420450()
 {
-    unsigned long (__stdcall *tick)();
+    int (__stdcall *tick)();
     if (this->field_2C == 0 || hwnd_28 == 0)
         return 0;
-    tick = g_61c3c8;
+    tick = g_61C3C8;
     if (appActive_30 != 0)
     {
         if (this->gameMode_1D8 != 1)
@@ -4749,8 +4742,7 @@ public:
     virtual int Vt_67(int hwnd, int msg, int wp, int lp);  // +0x10C destroy
 };
 
-extern unsigned int (__stdcall *cv_61c3c8)();
-static int WinTime() { return cv_61c3c8 != 0 ? (int)cv_61c3c8() : 0; }
+static int WinTime() { return g_61C3C8 != 0 ? (int)g_61C3C8() : 0; }
 
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
 // object. The 0x66EA48 accessor's +0x48 slot gets first refusal (it consumes
@@ -5424,10 +5416,10 @@ int RGE_Base_Game::CreateFont_41EEE0(int a1, int a2, int a3)
 // 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
 // buf[0x100] through vtable slot +0x24 (0x65,buf,0x100), convert its charset
 // byte via the matched 0x5FD067, build the 0x3C-byte LOGFONT-like font
-// (height = -g_61c1a4(a3,0x60,0x48); width/escapement/orientation 0; weight
+// (height = -g_61C1A4(a3,0x60,0x48); width/escapement/orientation 0; weight
 // a4; italic a6; underline 0; strikeout a5; charset the converted byte;
 // out/clip precision 0; quality/pitch 2; facename copied from a2), then pass
-// &font to g_61c03c.
+// &font to g_61C03C.
 class T41EFE0Font {
 public:
     int lfHeight;                 // +0x00
@@ -5445,8 +5437,6 @@ public:
     unsigned char lfPitchAndFamily; // +0x1B
     char lfFaceName[0x20];        // +0x1C
 };
-extern int (__stdcall *g_61c1a4)(int a1, int a2, int a3);
-extern int (__stdcall *g_61c03c)(T41EFE0Font* a1);
 
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x41EFE0)
@@ -5457,7 +5447,7 @@ int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5,
     GetString_41C920(0x65, buf, 0x100);
     unsigned char charset = (unsigned char)atoi_5FD067(buf);
     memset(&font, 0, 0x3c);
-    font.lfHeight = -g_61c1a4(a3, 0x60, 0x48);
+    font.lfHeight = -g_61C1A4(a3, 0x60, 0x48);
     font.lfWidth = 0;
     font.lfEscapement = 0;
     font.lfOrientation = 0;
@@ -5471,18 +5461,17 @@ int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5,
     font.lfQuality = 2;
     font.lfPitchAndFamily = 2;
     strcpy(font.lfFaceName, a2);
-    return g_61c03c(&font);
+    return g_61C03C(&font);
 }
 #pragma function(memset, strcpy)
 
 // sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function
 // pointer 0x61C2F4 with (field_28, 0x10, 0, 0).
-extern void (__stdcall *g_61C2F4)(int, int, int, int);
 
 MATCH_FUNC(0x41F5F0)
 void RGE_Base_Game::M_41F5F0()
 {
-    g_61C2F4(((int)this->hwnd_28), 0x10, 0, 0);
+    g_61C2F4(this->hwnd_28, 0x10, 0, 0);
 }
 
 // 0x41F6A0 — 12-byte record table lookup.
@@ -5545,15 +5534,12 @@ int RGE_Base_Game::Find_41F880(int value)
 }
 
 // 0x41F8A0 — pass the window handle at +0x28 to the global API slot.
-extern int (__stdcall *g_61C2CC)(void* hwnd);
 MATCH_FUNC(0x41F8A0)
 int RGE_Base_Game::M_41F8A0()
 {
     return g_61C2CC(this->hwnd_28);
 }
 
-extern void (__stdcall *g_61C284)(int a1);
-extern void (__stdcall *g_61C288)(int a1, int a2, int a3);
 
 MATCH_FUNC(0x41F8B0)
 void RGE_Base_Game::M_41F8B0()
@@ -5565,7 +5551,7 @@ void RGE_Base_Game::M_41F8B0()
     else
     {
         g_61C284(field_1fc);
-        g_61C288((int)hwnd_28, -0xc, field_1fc);
+        g_61C288(hwnd_28, -0xc, field_1fc);
     }
     field_1f4 = 1;
 }

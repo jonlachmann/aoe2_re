@@ -43,12 +43,7 @@ public:
 
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 #ifndef MATCHED_NATIVE
-extern void (__stdcall *g_61C07C)(void* dc, int color);            // SetTextColor
-extern void (__stdcall *g_61C078)(void* dc, int x, int y, const char* text, int len); // TextOutA
 extern int (__stdcall *g_61C384)(int* rect, int left, int top, int right, int bottom); // SetRect
-extern int (__stdcall *g_61C038)(void* dc, int obj);               // SelectObject
-extern int (__stdcall *g_61C074)(void* dc, int mode);              // SetBkMode
-extern int (__stdcall *g_61C06C)(void* dc, int rgn);               // SelectClipRgn
 extern int (__stdcall *g_61C090)(void* dc, int align);             // SetTextAlign
 #endif
 
@@ -220,10 +215,10 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
     }
     if (render_area_20->GetDC_45FE50("tpnl_inv::draw") != 0)
     {
-        g_61C06C(render_area_20->DC_38, field_8c);
+        g_61C06C((int)render_area_20->DC_38, field_8c);
         oldFont = g_61C038(render_area_20->DC_38, font_124);
         oldAlign = g_61C090(render_area_20->DC_38, 2);
-        g_61C074(render_area_20->DC_38, 1);
+        g_61C074((int)render_area_20->DC_38, 1);
         DrawRow_5A6E80(1, 0x4b + xoff, idx + 4, 1,
                  (int)player_fc->field_a8->field_04, 0);
         DrawRow_5A6E80(0, xoff + 0x98, idx + 4, 1,
@@ -240,7 +235,7 @@ void TRIBE_Panel_Inven::Draw_5A6B60()
                  (int)player_fc->field_a8->field_2c, a);
         g_61C038(render_area_20->DC_38, oldFont);
         g_61C090(render_area_20->DC_38, oldAlign);
-        g_61C06C(render_area_20->DC_38, 0);
+        g_61C06C((int)render_area_20->DC_38, 0);
         render_area_20->ReleaseDC_45FEA0("tpnl_inv::draw");
     }
     if (render_area_20->Lock_45FD90("tpnl_inv::draw2", 1) != 0)
@@ -306,10 +301,10 @@ void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, 
         sub_5FCE14(buf, "%ld", a5);
     else
         sub_5FCE14(buf, "%ld/%d", a5, a6);
-    g_61C07C(render_area_20->DC_38, shadow_color_12c);
-    g_61C078(render_area_20->DC_38, a2 - 1, a3 + 1, buf, strlen(buf));
-    g_61C07C(render_area_20->DC_38, text_color_128);
-    g_61C078(render_area_20->DC_38, a2, a3, buf, strlen(buf));
+    g_61C07C((int)render_area_20->DC_38, shadow_color_12c);
+    g_61C078((int)render_area_20->DC_38, a2 - 1, a3 + 1, buf, strlen(buf));
+    g_61C07C((int)render_area_20->DC_38, text_color_128);
+    g_61C078((int)render_area_20->DC_38, a2, a3, buf, strlen(buf));
     g_61C384((int*)((char*)this + 0x140) + a1 * 4, a2 - 0x43, a3, a2 + 2, a3 + 0xf);
 #endif
 }

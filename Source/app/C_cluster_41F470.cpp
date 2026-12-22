@@ -1,12 +1,8 @@
 // Basegame (RGE_Base_Game, app/C_vt61DF78.hpp) window/session handlers
 // 0x41F470/0x41F540, all __stdcall thunks.
 #include "app/C_vt61DF78.hpp"
+#include "crt/win32_imports.hpp"
 
-extern void* (__stdcall *g_61C2B0)(void* a1);
-extern void (__stdcall *g_61C2C4)(void* a1, void* a2);
-extern int (__stdcall *g_61C040)(int a1);
-extern void (__stdcall *g_61C294)(void* a1, void* a2, int a3);
-extern void (__stdcall *g_61C2B4)(void* a1, void* a2);
 
 MATCH_FUNC(0x41F540)
 void RGE_Base_Game::M_41F540()
@@ -28,9 +24,7 @@ void RGE_Base_Game::M_41F540()
 // 0x45EA60 clear + 0x422420 mark and returns 1, 3 releases +0x28 and 0x61C2EC,
 // and any other value returns 1.
 extern void (__stdcall *g_61C298)(void* a1, int a2);
-extern int (__stdcall *g_61C2A0)(int a1);
 extern int (__stdcall *g_61C29C)(void* a1, void* a2, int a3);
-extern void (__stdcall *g_61C2EC)(void* a1);
 #include "gfx/C_cluster_45DF20.hpp"   // +0x68 DirectDraw device (ctor 0x45DDB0)
 
 MATCH_FUNC(0x41F470)

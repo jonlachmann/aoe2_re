@@ -6,7 +6,6 @@
 #include "ui/C_cluster_49F630.hpp"
 
 extern "C" int __stdcall sub_4BCF50(int v);
-extern int (__stdcall *g_61C3C8)();
 
 // TDropDownPanel — the 0x622744 panel object whose rows are rewritten by the
 // 0x4F4Dxx loader. It shares the row geometry offsets with TListPanel but keeps
@@ -1112,9 +1111,6 @@ char* TDropDownPanel::GetSelectedText_4B2A50()
 // (slot +0x114, highlighted when focused/held/+0x1C8 and the row is the
 // selection), then a two-pixel separator (colour +0x1C4) under every empty
 // row when +0x1C0 is set, the border (0x4BC560) and the selection frame.
-extern void (__stdcall *cv_61c06c)(int a1, int a2);
-extern int (__stdcall *cv_61C038)(void* a1, int a2);
-extern void (__stdcall *cv_61C074)(int a1, int a2);
 
 // S4BSetBulk: ui/C_pnl_lst.hpp
 

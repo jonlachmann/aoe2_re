@@ -4,13 +4,12 @@
 
 // ---- from Source/ui/C_pnl_btn.cpp
 #include "C_pnl_btn.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt621F6C.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
-extern short (__stdcall *g_61C2C0)(int a1);
 #include "ui/T4A03B0.hpp"
 
 #include "types/ui/C_cluster_4B2C20.h"
@@ -106,12 +105,6 @@ public:
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
 
-extern void (__stdcall *cv_61c06c)(int a1, int a2);
-extern int (__stdcall *cv_61C038)(void* a1, int a2);
-extern void (__stdcall *cv_61C074)(int a1, int a2);
-extern void (__stdcall *cv_61C07C)(int a1, int a2);
-extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);
-extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 
 #include <string.h>
 

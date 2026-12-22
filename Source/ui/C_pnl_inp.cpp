@@ -3,7 +3,6 @@
 
 
 extern unsigned char g_73e355;
-extern void (__stdcall *g_61C318)(int a1, char* a2);
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -14,7 +13,6 @@ extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern int (__stdcall *g_pfn_61c0d0)(char a1);
 
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
-extern int (__stdcall *g_61C038)(void* a1, int a2);
 
 #ifndef MATCHED_NATIVE
 // 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
@@ -766,8 +764,6 @@ void TInputPanel::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, ch
 // name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
-extern int (__stdcall *g_61C098)(void* a1);
 
 
 // 0x4BA410 — panel-input update. Seed +0x0C/+0x10/+0x14/+0x18 through
@@ -989,15 +985,6 @@ struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
     unsigned char pad[3];
 };
 
-extern int (__stdcall *g_61C3C8)();                                 // timeGetTime
-extern int (__stdcall *cv_61C038)(void* a1, int a2);                // SelectObject
-extern void* (__stdcall *g_61C2B0)(void* a1);                       // GetDC
-extern void (__stdcall *g_61C2B4)(void* a1, void* a2);              // ReleaseDC
-extern int (__stdcall *g_61C0A0)(int hdc, T4BA810Metrics* tm);      // GetTextMetricsA
-extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);  // GetTextExtentPoint32A
-extern void (__stdcall *cv_61c06c)(int a1, int a2);                 // SelectClipRgn
-extern void (__stdcall *cv_61C07C)(int a1, int a2);                 // SetTextColor
-extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);  // TextOutA
 extern int g_73F360;
 extern int g_73F35C;
 #include "globals.hpp"
@@ -1046,16 +1033,16 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             return 0;
         ownDC = 1;
     }
-    int oldFont = cv_61C038((void*)hdc, I32(0x108));
+    int oldFont = g_61C038((void*)hdc, I32(0x108));
     T4BA810Metrics tm;
     g_61C0A0(hdc, &tm);
     int dbcs = tm.charset == 0x80;
     if (a2)
     {
         if (I32(0x1a4))
-            cv_61C038((void*)hdc, I32(0x10c));
+            g_61C038((void*)hdc, I32(0x10c));
         else
-            cv_61C038((void*)hdc, I32(0x108));
+            g_61C038((void*)hdc, I32(0x108));
     }
     char* s = a1;
     int size[2];
@@ -1089,7 +1076,7 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
         if (len > 0x100)
             size[0] = limit;
         else
-            cv_61C080(hdc, s, len, size);
+            g_61C080(hdc, s, len, size);
         prev = 0;
         while (i <= n && size[0] >= 0 && size[0] < width)
         {
@@ -1108,13 +1095,13 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             if (len > 0x100)
                 size[0] = limit;
             else
-                cv_61C080(hdc, s, len, size);
+                g_61C080(hdc, s, len, size);
         }
         len = strlen(s);
         if (len > 0x100)
             size[0] = limit;
         else
-            cv_61C080(hdc, s, len, size);
+            g_61C080(hdc, s, len, size);
         if (size[0] >= 0 && size[0] <= width)
             break;
         i = 1;
@@ -1126,7 +1113,7 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             if (len > 0x100)
                 size[0] = limit;
             else
-                cv_61C080(hdc, s, len, size);
+                g_61C080(hdc, s, len, size);
             if (size[0] < 0 || size[0] > width)
                 break;
             i = j - 1;
@@ -1234,7 +1221,7 @@ copy:
         ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);
     else
         ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)s, 0, r);
-    cv_61C038((void*)hdc, oldFont);
+    g_61C038((void*)hdc, oldFont);
     if (ownDC)
         g_61C2B4(0, (void*)hdc);
     else
@@ -1312,7 +1299,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     int x2 = I32(0x178) + x0;
     int y = pt.t;
     if (I32(0x194) != 0)
-        cv_61c06c(dc, I32(0x194));
+        g_61C06C(dc, I32(0x194));
     if (str1 != 0)
     {
         char* p = str1;
@@ -1321,7 +1308,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
         int off = 0;
         if (runs != 0)
         {
-            cv_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
+            g_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
             run = runs->next_8;
         }
         char simple = 0;
@@ -1346,27 +1333,27 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
             switch (style)
             {
             case 0:
-                cv_61C07C(dc, c1);
-                cv_61C078(dc, x, y, p, cnt);
+                g_61C07C(dc, c1);
+                g_61C078(dc, x, y, p, cnt);
                 break;
             case 1:
-                cv_61C07C(dc, c1);
-                cv_61C078(dc, x - 1, y + 1, p, cnt);
-                cv_61C07C(dc, c2);
-                cv_61C078(dc, x, y, p, cnt);
+                g_61C07C(dc, c1);
+                g_61C078(dc, x - 1, y + 1, p, cnt);
+                g_61C07C(dc, c2);
+                g_61C078(dc, x, y, p, cnt);
                 break;
             case 2:
-                cv_61C07C(dc, c2);
-                cv_61C078(dc, x - 1, y + 1, p, cnt);
-                cv_61C07C(dc, c1);
-                cv_61C078(dc, x, y, p, cnt);
+                g_61C07C(dc, c2);
+                g_61C078(dc, x - 1, y + 1, p, cnt);
+                g_61C07C(dc, c1);
+                g_61C078(dc, x, y, p, cnt);
                 break;
             case 3:
-                cv_61C07C(dc, c2);
-                cv_61C078(dc, x - 1, y + 1, p, cnt);
-                cv_61C078(dc, x + 1, y - 1, p, cnt);
-                cv_61C07C(dc, c1);
-                cv_61C078(dc, x, y, p, cnt);
+                g_61C07C(dc, c2);
+                g_61C078(dc, x - 1, y + 1, p, cnt);
+                g_61C078(dc, x + 1, y - 1, p, cnt);
+                g_61C07C(dc, c1);
+                g_61C078(dc, x, y, p, cnt);
                 break;
             }
             if (simple)
@@ -1380,11 +1367,11 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
                 p = mbsinc_5FF5E6(p);
                 --n;
             }
-            cv_61C080(dc, start, p - start, size);
+            g_61C080(dc, start, p - start, size);
             x += size[0];
             if (run != 0)
             {
-                cv_61C038((void*)dc, I32(0x108 + run->font_4 * 4));
+                g_61C038((void*)dc, I32(0x108 + run->font_4 * 4));
                 run = run->next_8;
             }
         }
@@ -1399,31 +1386,31 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     if (0 == str2)
         return;
     if (I32(0x194) != 0)
-        cv_61c06c(dc, I32(0x8c));
+        g_61C06C(dc, I32(0x8c));
     switch (style)
     {
     case 0:
-        cv_61C07C(dc, c1);
-        cv_61C078(dc, x2, y, str2, len2);
+        g_61C07C(dc, c1);
+        g_61C078(dc, x2, y, str2, len2);
         break;
     case 1:
-        cv_61C07C(dc, c1);
-        cv_61C078(dc, x2 - 1, y + 1, str2, len2);
-        cv_61C07C(dc, c2);
-        cv_61C078(dc, x2, y, str2, len2);
+        g_61C07C(dc, c1);
+        g_61C078(dc, x2 - 1, y + 1, str2, len2);
+        g_61C07C(dc, c2);
+        g_61C078(dc, x2, y, str2, len2);
         break;
     case 2:
-        cv_61C07C(dc, c2);
-        cv_61C078(dc, x2 - 1, y + 1, str2, len2);
-        cv_61C07C(dc, c1);
-        cv_61C078(dc, x2, y, str2, len2);
+        g_61C07C(dc, c2);
+        g_61C078(dc, x2 - 1, y + 1, str2, len2);
+        g_61C07C(dc, c1);
+        g_61C078(dc, x2, y, str2, len2);
         break;
     case 3:
-        cv_61C07C(dc, c2);
-        cv_61C078(dc, x2 - 1, y + 1, str2, len2);
-        cv_61C078(dc, x2 + 1, y - 1, str2, len2);
-        cv_61C07C(dc, c1);
-        cv_61C078(dc, x2, y, str2, len2);
+        g_61C07C(dc, c2);
+        g_61C078(dc, x2 - 1, y + 1, str2, len2);
+        g_61C078(dc, x2 + 1, y - 1, str2, len2);
+        g_61C07C(dc, c1);
+        g_61C078(dc, x2, y, str2, len2);
         break;
     }
 }
@@ -1459,19 +1446,19 @@ void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int
         {
             short n = mbslen_5FF6C5(str);
             if (*(short*)((char*)this + 0x106) > n)
-                cv_61C080(dc, str, (short)strlen(str), size);
+                g_61C080(dc, str, (short)strlen(str), size);
             else
             {
                 memset(buf, 0, sizeof(buf));
                 mbsncpy_5FF645(buf, str, *(short*)((char*)this + 0x106));
-                cv_61C080(dc, str, (short)strlen(buf), size);
+                g_61C080(dc, str, (short)strlen(buf), size);
             }
             w1 = size[0];
         }
         else
             w1 = 0;
         short n2 = mbslen_5FF6C5(str);
-        cv_61C080(dc, str, (short)strlen(str), size);
+        g_61C080(dc, str, (short)strlen(str), size);
         w2 = size[0];
     }
     else

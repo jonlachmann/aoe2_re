@@ -4,7 +4,6 @@
 #include "ui/C_TribePopUpHelp.hpp"
 #include <string.h>
 
-extern int (__stdcall *g_61C3C8)();
 extern char* __stdcall sub_4A2180(int id);           // string-table lookup (0x66E848)
 
 #if !defined(MATCHED_NATIVE)

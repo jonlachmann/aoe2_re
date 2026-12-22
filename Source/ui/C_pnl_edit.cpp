@@ -3,7 +3,6 @@
 
 extern void (*g_pfn_61c0b8)();
 extern void (*g_pfn_61c0bc)();
-extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
@@ -13,8 +12,6 @@ extern void (__stdcall *g_61C2FC)(void* a1, int a2);
 // +0x168 says it was associated), destroy the window if it still exists and
 // let the panel-base destructor 0x4A03B0 finish. Same compiler-emitted vptr
 // trick as 0x4B7FF0 under VC6; natively the raw-store form is kept.
-extern int (__stdcall *g_61C30C)(void* a1);
-extern void (__stdcall *g_61C2EC)(void* a1);
 extern void __stdcall sub_5ED9F4(int a1, int a2, int a3, int a4);
 extern void __stdcall sub_5ED9EE(void* a1, int a2);
 extern void __cdecl sub_4B2F30(void* a1, int a2);
@@ -47,14 +44,11 @@ public:
 };
 
 // 0x4B3120 — allocate a -0x15 record then configure it with four arguments.
-extern void* (__stdcall *g_61C370)(int a1, int a2);
 
 #ifndef MATCHED_NATIVE
 // 0x4B3220 — pull the window text into the +0x100 buffer (at most +0xFC
 // chars; an overlong text is written back truncated with a beep) and keep the
 // selection length at +0x150.
-extern int (__stdcall *g_61C280)(void* hwnd, int buf, int n);
-extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 #endif
 
@@ -75,10 +69,6 @@ void TEditPanel::ImmGetDefaultIMEWnd_5ED9FA()
     g_pfn_61c0bc();
 }
 
-extern void (__stdcall *g_61C278)(void* a1, int a2, int a3);
-extern void (__stdcall *cv_61C084)(int a1, int a2);
-extern void (__stdcall *cv_61C074)(int a1, int a2);
-extern void (__stdcall *cv_61C07C)(int a1, int a2);
 
 // 0x4B2F60 — panel-edit setup (11 args): record the edit style (+0x12C), max
 // length (+0xFC, +1 for the terminator when positive), font (+0x130) and
@@ -107,14 +97,12 @@ extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long 
 
 // 0x4B3550 — when the id argument is 0xF029, cancel the timer on the object
 // and re-run the 4B2F30 cleanup.
-extern int (__stdcall *g_61C314)(void* a1, int a2);
 void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);   // moved to Source/ui/pnl_edit.cpp
 
 // 0x4B2F30 — free helper: look the input up through 0x5ED9FA and, when it is
 // non-null, notify the 0x61C2F4 callback with kind 0x282 and count
 // (a2 != 0) + 1.
 extern int __stdcall sub_5ED9FA(int a1);
-extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, void* w, void* l);  // SendMessageA
 void __cdecl sub_4B2F30(void* a1, int a2);   // moved to Source/ui/pnl_edit.cpp
 
 // 0x4B3330 — slot +0xD0 (focus): remember the IME open state when losing
@@ -128,9 +116,6 @@ extern int __stdcall sub_5ED9E2(void* hwnd);                // ImmGetContext
 extern int __stdcall sub_5ED9D6(int hwnd, int himc);        // ImmAssociateContext
 extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
 extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
-extern void* (__stdcall *g_61C39C)();                       // GetFocus
-extern int (__stdcall *g_61C300)(void* hwnd);               // SetFocus
-extern int (__stdcall *g_61C304)(void* hwnd, int id, int ms, void* proc); // SetTimer
 extern int g_73E344;
 extern int g_73E348;
 extern int g_73E34C;
@@ -167,15 +152,6 @@ extern int g_73E34C;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_664508;
 extern int g_73E348;
-extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, void* w, void* l);  // SendMessageA
-extern int (__stdcall *cv_61C038)(int dc, int obj);                    // SelectObject
-extern int (__stdcall *g_61C2C4)(void* hwnd, TRect* r);                 // GetClientRect
-extern int (__stdcall *g_61C294)(int dc, TRect* r, int brush);          // FillRect
-extern int (__stdcall *g_61C300)(void* hwnd);                                 // SetFocus
-extern int (__stdcall *g_61C32C)(void* hwnd, int msg, int w, unsigned int l); // PostMessageA
-extern int (__stdcall *g_61C364)(int proc, void* hwnd, int msg, int w, unsigned int l);  // CallWindowProcA
-extern int (__stdcall *g_61C2CC)(void* hwnd);                                 // UpdateWindow
-extern int (__stdcall *g_61C284)(void* cursor);                               // SetCursor
 
 #endif  // MATCHED_NATIVE
 

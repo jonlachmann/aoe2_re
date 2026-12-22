@@ -26,7 +26,6 @@ public:
 
 extern char g_vt_621F64f;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C378)(int a1);
 extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
 #include "crt/win32_imports.hpp"
@@ -76,7 +75,6 @@ struct T49FHelp {
     int f3c;                      // +0x3C
     void SetCurrChild_4A1DD0(T49FPanel* p);
 };
-extern void (__stdcall *g_61C2CC)(int a1);
 
 // 0x49F770 — lookup through 0x49FA50, drop the +0x04 registration, clear the
 // +0x08/+0x0C pair, then hand the found slot value and a2 to 0x49FB00.
@@ -374,7 +372,7 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
             current_10 = (int)p;
             p->Vt_52(1);
             ((T49FPanel*)current_10)->Vt_08(2);
-            g_61C2CC(g_664528);
+            g_61C2CC((void*)g_664528);
             return 1;
         }
     }
@@ -518,7 +516,7 @@ void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
     current_10 = (int)obj;
     obj->Vt_52(1);
     ((T49FB00Obj*)current_10)->Vt_08(2);
-    g_61C2CC(g_664528);
+    g_61C2CC((void*)g_664528);
     if (a2)
         RefreshFocus_49F8E0();
 }

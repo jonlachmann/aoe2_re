@@ -23,9 +23,6 @@
 #include "ui/C_pnl_lst.hpp"
 #include "game/C_global_6645C4.hpp"
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 
 #ifndef MATCHED_NATIVE

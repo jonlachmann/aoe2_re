@@ -2040,9 +2040,6 @@ class T436220Call { public: int M_436220(int a1, int a2); };
 #pragma intrinsic(strlen)
 
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 
 #ifndef MATCHED_NATIVE

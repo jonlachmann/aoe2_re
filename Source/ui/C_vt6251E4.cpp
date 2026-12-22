@@ -211,7 +211,6 @@ extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 extern void sub_4B9BA0();
 
 #include "sim/C_cluster_520CE0.hpp"
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4EDD40 — refresh the session list of the selected service: create the
 // join object (string 0x2401 when that fails) and enumerate (0x437FD0;

@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_vt621A28.cpp
 #include "ui/C_vt621A28.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
 // Vtable view for the slot +0x284 call.
@@ -685,7 +686,6 @@ extern int __stdcall sub_492210();
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"

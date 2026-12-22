@@ -166,3 +166,55 @@ extern "C" __declspec(dllimport) unsigned __stdcall mixerGetNumDevs(void);
 extern "C" __declspec(dllimport) int __stdcall mixerOpen(int* a1, unsigned a2, int a3, int a4, int a5);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* buf, const char* fmt, ...);
+
+// IAT slots some bodies call through as function-pointer globals (one declaration per slot;
+// the guest-image storage behind them is seeded by Scripts/build_matched.sh, the native host
+// installs trampolines into the ones the boot path uses: Source/host/matched_imports.cpp).
+extern int (__stdcall *g_61C038)(void* dc, int obj);   // 0x61C038 SelectObject
+extern int (__stdcall *g_61C03C)(void* a1);   // 0x61C03C CreateFontIndirectA
+extern int (__stdcall *g_61C040)(int a1);   // 0x61C040 GetStockObject
+extern int (__stdcall *g_61C05C)(void* a1, int a2, int a3, void* a4);   // 0x61C05C GetPaletteEntries
+extern void (__stdcall *g_61C06C)(int dc, int rgn);   // 0x61C06C SelectClipRgn
+extern void (__stdcall *g_61C074)(int dc, int mode);   // 0x61C074 SetBkMode
+extern void (__stdcall *g_61C078)(int dc, int x, int y, const char* text, int len);   // 0x61C078 TextOutA
+extern void (__stdcall *g_61C07C)(int dc, int color);   // 0x61C07C SetTextColor
+extern void (__stdcall *g_61C080)(int hdc, char* text, int len, int* size);   // 0x61C080 GetTextExtentPoint32A
+extern void (__stdcall *g_61C084)(int a1, int a2);   // 0x61C084 SetBkColor
+extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);   // 0x61C088 CreateRectRgn
+extern int (__stdcall *g_61C098)(void* a1);   // 0x61C098 DeleteObject
+extern int (__stdcall *g_61C0A0)(int hdc, void* tm);   // 0x61C0A0 GetTextMetricsA
+extern void (__stdcall *g_61C168)(void* a1);   // 0x61C168 GlobalFree
+extern int (__stdcall *g_61C1A4)(int a1, int a2, int a3);   // 0x61C1A4 MulDiv
+extern unsigned long (__stdcall *g_61C1B4)(unsigned long n, char* buf);   // 0x61C1B4 GetCurrentDirectoryA
+extern void (__stdcall *g_61C278)(void* hwnd, int rect, int erase);   // 0x61C278 InvalidateRect
+extern int (__stdcall *g_61C280)(void* hwnd, int buf, int n);   // 0x61C280 GetWindowTextA
+extern void (__stdcall *g_61C284)(int cursor);   // 0x61C284 SetCursor
+extern void (__stdcall *g_61C288)(void* hwnd, int index, int value);   // 0x61C288 SetClassLongA
+extern int (__stdcall *g_61C294)(void* dc, void* rect, int brush);   // 0x61C294 FillRect
+extern int (__stdcall *g_61C2A0)(int a1);   // 0x61C2A0 IsIconic
+extern void* (__stdcall *g_61C2B0)(void* a1);   // 0x61C2B0 GetDC
+extern void (__stdcall *g_61C2B4)(void* a1, void* a2);   // 0x61C2B4 ReleaseDC
+extern short (__stdcall *g_61C2C0)(int a1);   // 0x61C2C0 GetKeyState
+extern int (__stdcall *g_61C2C4)(void* hwnd, void* rect);   // 0x61C2C4 GetClientRect
+extern int (__stdcall *g_61C2CC)(void* hwnd);   // 0x61C2CC UpdateWindow
+extern int (__stdcall *g_61C2D8)(char* a1);   // 0x61C2D8 CharUpperA
+extern void (__stdcall *g_61C2EC)(void* a1);   // 0x61C2EC DestroyWindow
+extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, int w, int l);   // 0x61C2F4 SendMessageA
+extern void (__stdcall *g_61C2FC)(void* a1, int a2);   // 0x61C2FC ShowWindow
+extern int (__stdcall *g_61C300)(void* hwnd);   // 0x61C300 SetFocus
+extern int (__stdcall *g_61C304)(void* hwnd, int id, int ms, void* proc);   // 0x61C304 SetTimer
+extern int (__stdcall *g_61C308)(int a1, int a2);   // 0x61C308 LoadCursorA
+extern int (__stdcall *g_61C30C)(void* hwnd);   // 0x61C30C IsWindow
+extern int (__stdcall *g_61C314)(void* a1, int a2);   // 0x61C314 KillTimer
+extern void (__stdcall *g_61C318)(int a1, char* a2);   // 0x61C318 SetWindowTextA
+extern int (__stdcall *g_61C31C)(int a1);   // 0x61C31C SetCapture
+extern int (__stdcall *g_61C320)();   // 0x61C320 ReleaseCapture
+extern int (__stdcall *g_61C324)();   // 0x61C324 GetCapture
+extern int (__stdcall *g_61C32C)(void* hwnd, int msg, int w, unsigned int l);   // 0x61C32C PostMessageA
+extern int (__stdcall *g_61C364)(int proc, void* hwnd, int msg, int w, unsigned int l);   // 0x61C364 CallWindowProcA
+extern void* (__stdcall *g_61C370)(int a1, int a2);   // 0x61C370 GetWindowLongA
+extern int (__stdcall *g_61C398)(int ex, char* cls, char* name, int style, int x, int y, int w, int h, int parent, int menu, int inst, void* param);   // 0x61C398 CreateWindowExA
+extern void* (__stdcall *g_61C39C)();   // 0x61C39C GetFocus
+extern int (__stdcall *g_61C3C8)();   // 0x61C3C8 timeGetTime
+extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);   // 0x61C3D4 mixerSetControlDetails
+extern void (__stdcall *g_61C404)(void* cs);   // 0x61C404 CoCreateGuid

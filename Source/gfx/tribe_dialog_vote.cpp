@@ -373,9 +373,6 @@ public:
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern void (__stdcall *g_61C06C)(void* a1, int a2);
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 
 class Td45c8b0 {
 public:

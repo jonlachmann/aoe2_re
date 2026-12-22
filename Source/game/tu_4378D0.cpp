@@ -6,6 +6,7 @@
 // ---- from Source/game/C_cluster_437B50.cpp
 // TSessionList — DirectPlay session list (see header).
 #include "C_cluster_437B50.hpp"
+#include "crt/win32_imports.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
 
@@ -274,7 +275,6 @@ extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 #endif
 
 #include "sim/C_cluster_520CE0.hpp"
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4EDD40 — refresh the session list of the selected service: create the
 // join object (string 0x2401 when that fails) and enumerate (0x437FD0;

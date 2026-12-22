@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_cluster_46A700.cpp
 #include "gfx/C_cluster_46A700.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
 // 0x46A280 — free every rank group of the circular list, then the sentinel.
@@ -158,7 +159,6 @@ extern int g_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"

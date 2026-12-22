@@ -56,7 +56,6 @@ struct TWaveFmt {
 // the scaled +0x298 value from the +0x250/+0x254 span and a1, and publish the
 // +0x128 slot with the +0x280 buffer through the 0x61C3D4 callback.
 // S520410: sim/C_cluster_5200F0.hpp
-extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 
 // 0x520510 — find a mixer whose wave-out source line has a volume control:
 // open each mixer device in turn, query the SRC_WAVEOUT line, its VOLUME

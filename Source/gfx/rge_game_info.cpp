@@ -99,7 +99,6 @@ extern int g_65E3C0;
 
 #include "gfx/C_cluster_462B50.hpp"
 
-extern int (__stdcall *g_61C2D8)(char* a1);
 extern int g_6645c8;
 
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
@@ -207,10 +206,6 @@ typedef int (__cdecl *Sprintf421320)(char*, const char*, unsigned, unsigned,
 // 0x421EC0 — early-exit cleanup: run the two 0x61C3xx callbacks when the
 // +0x204 flag is set, dispatch the 0x66EA48 object's 0x49FFB0 method, mark
 // +0x200 active, then forward the 0x61C308(0,0x7F00) result to +0x1F4.
-extern int (__stdcall *g_61c324)();
-extern int (__stdcall *g_61c320)();
-extern int (__stdcall *g_61c308)(int a1, int a2);
-extern int (__stdcall *g_61c31c)(int a1);
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
@@ -439,7 +434,6 @@ extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
 // Minimal shapes of the shared owner classes whose matched methods are called
 // from 0x41EA60: the 0x49F770 registration manager (the 0x422420 +0x420
 // marker is RGE_Base_Game::Mark_422420).
-extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
 
 // 0x41E760 (slot +0xA4) — basegame::setup_fonts. +0x208 = 0x24 fonts,
 // +0x20C = calloc(0x24, 0xC) table of {font, aveCharWidth, height}; get the DC
@@ -596,7 +590,6 @@ class S45EA60 { public: void Clear_45EA60(); };
 #else
 #endif
 
-extern unsigned int (__stdcall *cv_61c3c8)();
 
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
 // object. The 0x66EA48 accessor's +0x48 slot gets first refusal (it consumes
@@ -626,10 +619,10 @@ extern int g_6645b0;
 // 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
 // buf[0x100] through vtable slot +0x24 (0x65,buf,0x100), convert its charset
 // byte via the matched 0x5FD067, build the 0x3C-byte LOGFONT-like font
-// (height = -g_61c1a4(a3,0x60,0x48); width/escapement/orientation 0; weight
+// (height = -g_61C1A4(a3,0x60,0x48); width/escapement/orientation 0; weight
 // a4; italic a6; underline 0; strikeout a5; charset the converted byte;
 // out/clip precision 0; quality/pitch 2; facename copied from a2), then pass
-// &font to g_61c03c.
+// &font to g_61C03C.
 class T41EFE0Font {
 public:
     int lfHeight;                 // +0x00
@@ -647,12 +640,9 @@ public:
     unsigned char lfPitchAndFamily; // +0x1B
     char lfFaceName[0x20];        // +0x1C
 };
-extern int (__stdcall *g_61c1a4)(int a1, int a2, int a3);
-extern int (__stdcall *g_61c03c)(T41EFE0Font* a1);
 
 // sub_41F5F0 (VA 0x41F5F0, 0x11 bytes) - member: calls the global function
 // pointer 0x61C2F4 with (field_28, 0x10, 0, 0).
-extern void (__stdcall *g_61C2F4)(int, int, int, int);
 
 // 0x41F6A0 — 12-byte record table lookup.
 
@@ -664,10 +654,7 @@ extern void (__stdcall *g_61C2F4)(int, int, int, int);
 // 0x41F880 — search a fixed nine-entry integer slot set.
 
 // 0x41F8A0 — pass the window handle at +0x28 to the global API slot.
-extern int (__stdcall *g_61C2CC)(void* hwnd);
 
-extern void (__stdcall *g_61C284)(int a1);
-extern void (__stdcall *g_61C288)(int a1, int a2, int a3);
 
 #undef F41ED90
 #undef U421320

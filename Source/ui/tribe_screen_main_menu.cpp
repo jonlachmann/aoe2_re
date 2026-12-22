@@ -639,7 +639,6 @@ public:
 };
 
 #include "sim/C_cluster_520CE0.hpp"
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 class T6251Slots {
 public:
     virtual void Vt_00();

@@ -170,7 +170,6 @@ void __cdecl sub_499C40(void** a1, char* a2)
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C

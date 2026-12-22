@@ -9,8 +9,6 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-extern void (__stdcall *g_61C2F4)(int a1, int a2, int a3, int a4);
-extern short (__stdcall *g_61C2C0)(int a1);
 #include "ui/T4A03B0.hpp"
 
 #include "types/ui/C_cluster_4B2C20.h"
@@ -86,12 +84,6 @@ public:
 // Source/ui/C_pnl_txt.cpp (GetDC/ReleaseDC); the bevel colours are pushed as
 // bytes, so the colour parameters here are unsigned char.
 
-extern void (__stdcall *cv_61c06c)(int a1, int a2);
-extern int (__stdcall *cv_61C038)(void* a1, int a2);
-extern void (__stdcall *cv_61C074)(int a1, int a2);
-extern void (__stdcall *cv_61C07C)(int a1, int a2);
-extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);
-extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);
 
 // 0x4AF620 — replace the two per-state text-line pointers for one index:
 // release the old +0x1A4/+0x1C8 entries, allocate and copy each non-empty new
@@ -158,7 +150,6 @@ static inline TPanel* Par4AFAC0(TButtonPanel* p) { return p->parent_40; }
 #include "C_pnl_pic.hpp"
 #include "crt/crt_callees.hpp"
 
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4B81C0 — (re)load the picture named at +0xF8 with resource id +0x1FC.
 // Release the old objects (4B83D0); a ".slp" name loads "%s", any other
@@ -870,9 +861,9 @@ void TButtonPanel::draw_4AFAC0()
         int dc = render_area_20->GetDC_45FE50("pnl_btn::draw");
         if (dc != 0)
         {
-            cv_61c06c(dc, clip_rgn_8c);
-            oldFont = cv_61C038((void*)dc, font_1f4);
-            cv_61C074(dc, 1);
+            g_61C06C(dc, clip_rgn_8c);
+            oldFont = g_61C038((void*)dc, font_1f4);
+            g_61C074(dc, 1);
             cx = textX_1ec == -1 ? width_14 / 2 : textX_1ec;
             cy = textY_1f0 == -1 ? height_18 / 2 : textY_1f0;
             text = text1_1a4[curState_202];
@@ -881,7 +872,7 @@ void TButtonPanel::draw_4AFAC0()
             if (text != 0)
             {
                 len = (short)strlen(text);
-                cv_61C080(dc, text, len, size);
+                g_61C080(dc, text, len, size);
                 int x = x_0c - size[0] / 2 + cx;
                 int y;
                 if (text2_1c8[curState_202] != 0)
@@ -895,25 +886,25 @@ void TButtonPanel::draw_4AFAC0()
                 }
                 if (disabled_2c8 != 0)
                 {
-                    cv_61C07C(dc, textColor_214[curState_202]);
-                    cv_61C078(dc, x, y, text, len);
+                    g_61C07C(dc, textColor_214[curState_202]);
+                    g_61C078(dc, x, y, text, len);
                 }
                 else if (have_focus_78 != 0)
                 {
-                    cv_61C07C(dc, hiShadowColor_280[curState_202]);
-                    cv_61C078(dc, x - 1, y + 1, text, len);
-                    cv_61C07C(dc, hiTextColor_25c[curState_202]);
-                    cv_61C078(dc, x, y, text, len);
+                    g_61C07C(dc, hiShadowColor_280[curState_202]);
+                    g_61C078(dc, x - 1, y + 1, text, len);
+                    g_61C07C(dc, hiTextColor_25c[curState_202]);
+                    g_61C078(dc, x, y, text, len);
                 }
                 else
                 {
                     if (field_2a4 == 2)
                     {
-                        cv_61C07C(dc, shadowColor_238[curState_202]);
-                        cv_61C078(dc, x - 1, y + 1, text, len);
+                        g_61C07C(dc, shadowColor_238[curState_202]);
+                        g_61C078(dc, x - 1, y + 1, text, len);
                     }
-                    cv_61C07C(dc, textColor_214[curState_202]);
-                    cv_61C078(dc, x, y, text, len);
+                    g_61C07C(dc, textColor_214[curState_202]);
+                    g_61C078(dc, x, y, text, len);
                 }
 
                 text2 = text2_1c8[curState_202];
@@ -922,7 +913,7 @@ void TButtonPanel::draw_4AFAC0()
                 if (text2 != 0)
                 {
                     len2 = (short)strlen(text2);
-                    cv_61C080(dc, text2, len2, size);
+                    g_61C080(dc, text2, len2, size);
                     x = x_0c - size[0] / 2 + cx;
                     y = y_10 + cy;
                     if ((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0))
@@ -932,30 +923,30 @@ void TButtonPanel::draw_4AFAC0()
                     }
                     if (disabled_2c8 != 0)
                     {
-                        cv_61C07C(dc, textColor_214[curState_202]);
-                        cv_61C078(dc, x, y, text2, len2);
+                        g_61C07C(dc, textColor_214[curState_202]);
+                        g_61C078(dc, x, y, text2, len2);
                     }
                     else if (have_focus_78 != 0)
                     {
-                        cv_61C07C(dc, hiShadowColor_280[curState_202]);
-                        cv_61C078(dc, x - 1, y + 1, text2, len2);
-                        cv_61C07C(dc, hiTextColor_25c[curState_202]);
-                        cv_61C078(dc, x, y, text2, len2);
+                        g_61C07C(dc, hiShadowColor_280[curState_202]);
+                        g_61C078(dc, x - 1, y + 1, text2, len2);
+                        g_61C07C(dc, hiTextColor_25c[curState_202]);
+                        g_61C078(dc, x, y, text2, len2);
                     }
                     else
                     {
                         if (field_2a4 == 2)
                         {
-                            cv_61C07C(dc, shadowColor_238[curState_202]);
-                            cv_61C078(dc, x - 1, y + 1, text2, len2);
+                            g_61C07C(dc, shadowColor_238[curState_202]);
+                            g_61C078(dc, x - 1, y + 1, text2, len2);
                         }
-                        cv_61C07C(dc, textColor_214[curState_202]);
-                        cv_61C078(dc, x, y, text2, len2);
+                        g_61C07C(dc, textColor_214[curState_202]);
+                        g_61C078(dc, x, y, text2, len2);
                     }
                 }
             }
-            cv_61C038((void*)dc, oldFont);
-            cv_61c06c(dc, 0);
+            g_61C038((void*)dc, oldFont);
+            g_61C06C(dc, 0);
             render_area_20->ReleaseDC_45FEA0("pnl_btn::draw");
         }
     }
@@ -1136,8 +1127,7 @@ int TButtonPanel::LeftUp_4B0590(int a1, int a2, int a3, int a4)
         if (buttonType_148 != 2)
             isDown_204 = 0;
         SetRedraw_20(1);
-        int* sub = (int*)render_area_20;
-        g_61C2F4(sub[1], 0xF, 0, 0);
+        g_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
         Fire_4B0C30(a4);
         return 1;
     }
@@ -1216,8 +1206,7 @@ int TButtonPanel::RightUp_4B0790(int a1, int a2, int a3, int a4)
         if (buttonType_148 != 2)
             isDown_204 = 0;
         SetRedraw_20(1);
-        int* sub = (int*)render_area_20;
-        g_61C2F4(sub[1], 0xF, 0, 0);
+        g_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
         RightFire_4B0D30(a4);
         return 1;
     }
@@ -1340,8 +1329,7 @@ int TButtonPanel::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
                 if (state != 2)
                     isDown_204 = 0;
                 SetRedraw_20(1);
-                int* sub = (int*)render_area_20;
-                g_61C2F4(sub[1], 0xF, 0, 0);
+                g_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
                 int less = g_61C2C0(0x10) < 0;
                 Fire_4B0C30(less);
                 return 1;
@@ -1421,8 +1409,7 @@ void TButtonPanel::Fire_4B0C30(int a1)
     }
     if (id1 != 0 || id2 != 0)
     {
-        int* sub = (int*)render_area_20;
-        g_61C2F4(sub[1], 0x111, id1, id2);
+        g_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
     }
 }
 #pragma intrinsic(strcpy)
@@ -1465,8 +1452,7 @@ void TButtonPanel::RightFire_4B0D30(int a1)
     }
     if (notifyId1_f8[curState_202] != 0 || notifyId2_11c[curState_202] != 0)
     {
-        int* sub = (int*)render_area_20;
-        g_61C2F4(sub[1], 0x111, id1, id2);
+        g_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
     }
 }
 #pragma intrinsic(strcpy)

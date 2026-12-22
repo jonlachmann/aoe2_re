@@ -23,7 +23,6 @@
 //         +0x3F0, then run g_61C3D4(+0x280, buffer +0x3D8, 0);
 //   3   -> gate the +0x90 object and run SetVolume_521780(+0x258, a1), resetting +0x258;
 //   4   -> same call, written so VC6 reloads +0x258 late into eax.
-extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 
 // 0x4990E0 — open/play: stop the current track, then by the +0x104 mode play
 // CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play

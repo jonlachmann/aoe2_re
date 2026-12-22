@@ -2256,7 +2256,7 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
 #endif
 
     g_61c3d8(1);
-    srand_5FCA3B(g_61c3c8());
+    srand_5FCA3B(g_61C3C8());
     buf = (char*)new_5F8F60(rand_5FCA45() % 0x1000);
 
     if (!sub_47B620(g_str_language_dll_64D58C))

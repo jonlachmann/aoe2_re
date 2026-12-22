@@ -620,12 +620,8 @@ public:
 extern unsigned char g_75fdc4;
 
 extern int g_66459C;
-extern void (__stdcall *g_61C284)(int a1);
-extern void (__stdcall *g_61C288)(void* a1, int a2, int a3);
-extern void (__stdcall *g_61C2F4)(void* a1, int a2, int a3, int a4);
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
-extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "ui/S50GetBulk.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "sim/C_cluster_520CE0.hpp"
@@ -838,7 +834,6 @@ typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"
-extern int (__stdcall *g_61c308)(int a1, int a2);                         // LoadCursorA
 #endif
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
@@ -911,10 +906,6 @@ extern unsigned char g_75ff35;
 extern int g_75fe04[9];
 extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
 extern int g_75ff44, g_65d3e4, g_664538;
-extern int (__stdcall *g_61c308)(int a1, int a2);                         // LoadCursorA
-extern unsigned long (__stdcall *g_61c1b4)(unsigned long n, char* buf);  // GetCurrentDirectoryA
-extern int (__stdcall *g_61c398)(int ex, char* cls, char* name, int style, int x, int y,
-                                  int w, int h, int parent, int menu, int inst, void* param); // CreateWindowExA
 extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
 
 #ifdef _MSC_VER

@@ -2,6 +2,7 @@
 // the panel-base ctor 0x4A0270, deleting dtor 0x4B69A0 / dtor body 0x4B69C0).
 // Fields from +0xF8 are its own.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_pnl_msg.hpp"
 
@@ -134,7 +135,6 @@ public:
 };
 extern S4B69C0Game* g_game_6645c4;
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
-extern int (__stdcall *g_61C098)(void* a1);
 class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
 public:
     ~C_pnl_msg_4B69C0();
@@ -189,8 +189,6 @@ public:
 };
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "ui/C_pnl_msg.hpp"   // folded: S4B6AAVT
-extern int (__stdcall *g_61C098)(void* a1);
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 MATCH_FUNC(0x4B6AA0)
 void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
 {

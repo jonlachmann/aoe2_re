@@ -8,7 +8,6 @@
 
 
 extern unsigned char g_73e355;
-extern void (__stdcall *g_61C318)(int a1, char* a2);
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -24,7 +23,6 @@ public:
 extern int (__stdcall *g_pfn_61c0d0)(char a1);
 
 #include "ui/C_pnl_inp_views.hpp"   // T4BD6A0Registry / TPnlInpParent49F620
-extern int (__stdcall *g_61C038)(void* a1, int a2);
 
 #ifndef MATCHED_NATIVE
 // 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
@@ -122,8 +120,6 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 // name (TPanelSystem::GetCurrentPanel_49F620). View TPnlInpParent49F620 in
 // ui/C_pnl_inp_views.hpp; host/matched_pe_aliases.cpp forwards it to the matched body.
 
-extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
-extern int (__stdcall *g_61C098)(void* a1);
 
 #include "ui/C_cluster_4BAE20.hpp"
 
@@ -154,15 +150,6 @@ struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
     unsigned char pad[3];
 };
 
-extern int (__stdcall *g_61C3C8)();                                 // timeGetTime
-extern int (__stdcall *cv_61C038)(void* a1, int a2);                // SelectObject
-extern void* (__stdcall *g_61C2B0)(void* a1);                       // GetDC
-extern void (__stdcall *g_61C2B4)(void* a1, void* a2);              // ReleaseDC
-extern int (__stdcall *g_61C0A0)(int hdc, T4BA810Metrics* tm);      // GetTextMetricsA
-extern void (__stdcall *cv_61C080)(int hdc, char* text, int len, int* size);  // GetTextExtentPoint32A
-extern void (__stdcall *cv_61c06c)(int a1, int a2);                 // SelectClipRgn
-extern void (__stdcall *cv_61C07C)(int a1, int a2);                 // SetTextColor
-extern void (__stdcall *cv_61C078)(int hdc, int x, int y, char* text, int len);  // TextOutA
 extern int g_73F360;
 extern int g_73F35C;
 
@@ -202,7 +189,6 @@ extern char g_662be0[];
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 
-extern void (__stdcall *cv_61C074)(int a1, int a2);
 
 // S4BSetBulk: ui/C_pnl_lst.hpp
 

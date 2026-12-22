@@ -4,9 +4,9 @@
 
 // ---- from Source/ui/C_pnl_pic.cpp
 #include "C_pnl_pic.hpp"
+#include "crt/win32_imports.hpp"
 #include "crt/crt_callees.hpp"
 
-extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 #include "ui/T4A5920Ctl.hpp"
 
@@ -131,7 +131,6 @@ extern int g_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern void (__stdcall *g_61c168)(void* a1);
 extern int g_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
