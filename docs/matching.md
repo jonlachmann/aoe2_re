@@ -3092,3 +3092,30 @@ force over which variable each loop uses or the order of independent increments.
   inside the body's `#ifndef MATCHED_NATIVE` (the native gate caught one).
 - prioscan on 7 near sim WIPs (blk 5..16, current sources): no single or pair match; killing a running
   prioscan needs its parent `prioscan.py 0x...` process killed first (it respawns `--one` workers).
+- (agent C, ui/app) **A struct field written through a second base register = a member sub-object used as an
+  object (0x412530, 225 -> 222; shared S4199Rec.hpp).** The ring-record ctor in the original stores pos_c.x/y/z
+  as `[ebx]`, `[ebx+4]`, `[ebx+8]` with `ebx = lea [rec+0xc]` (the member-init ctor of the S4199Vec pos_c set
+  that base up) while pos_20's body stores stay `[edi+0x20..]`; ours wrote only pos_c.x through ebx. The ctor
+  body's `pos_c.x = 0; pos_c.y = 0; pos_c.z = 0;` as an inline `pos_c.Zero()` (the sub-object's own `this` is
+  the member-init base) gives the original's stores. Read big register-swap diffs for such shape lines: they
+  are cheap structural fixes hidden among hundreds of colour lines.
+- **Frame one slot short with two block locals sharing a slot: declare one at function scope (0x412530, 222 ->
+  201).** The original reads the event count into its own slot ([esp+0xc], frame 0x210) where ours packed it
+  with the ring loop's `n` (frame 0x20C). The same `int ne;` at the top of the function (declaration order
+  irrelevant: 120 permutations, all 201) gives the extra slot; block-scoping the other counts costs 9-25.
+  scratchpad/C6/t/widen.py tries each address-taken block local at function scope.
+- **`this->f` against a local view's `m->g` fixes a commutative operand load order (0x47C270, 7 -> 5).** With
+  `S47C270Map* m = (S47C270Map*)this`, `m->width * m->height` loaded width first and imul'd height (the
+  original: height into the register); every spelling of `m->a * m->b` and accessor at either operand kept or
+  broke the order, `this->width * m->height` (the real class's field for one operand) gives it: the same
+  CSE-key family as wave 5's `self = this` + one `self->` read. scratchpad/C6/t/viewsite.py tries each
+  `view->f` site as `this->f`.
+- **Run accgreedy over the big WIPs too: four hits there (0x47C270 15 -> 10, 0x417A40 223 -> 213, 0x496480
+  373 -> 364, 0x4A83B0 394 -> 385)**, then read the remaining diff by hand: in 0x47C270 caching the s8ef4
+  delete pointer (wave 3: worse) became a gain after the accessors (10 -> 7). Re-try a rejected form after
+  every accepted step.
+- Sweeps that found nothing new in this pool: swap2 (all 37), viewsite (0x47C270, 0x417A40), argloc, loopx,
+  tails, dupx, slotcombo (one-point hits only, 0x415160/0x419850 not taken), guided_search (12 mid WIPs).
+  prioscan: 0x412530 `_fd$` >= 707 gives 107 (pure colour order r vs fd; no source lever yet), 0x417A40 best
+  200 (no), 0x47C270 none. Reload order before a call follows the live ranges' heap addresses (0x47E0D0: x0, y0,
+  x1 consecutive, `this` later; the original has y0 after `this`); SymPad 0..39 flat there.
