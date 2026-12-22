@@ -3494,3 +3494,39 @@ force over which variable each loop uses or the order of independent increments.
   gives them eax, but the merged copy then survives at case 6's last site where the original keeps case 4's);
   `double`/`long double`/`register` temps and three temp-free butterfly forms for xaudio 0x5F6DB0 (185..262);
   IV spellings for parked 0x447E00 (2).
+- (agent E: tribe_building_object, tpnl_obj, tribe_scenario, C_scr_game, tribetacticalaimodule, xaudio_kernels,
+  tu_445850, tribe_world_5CE750 and small ui/sim TUs) **A constant arm that the original lays out of line with a
+  `jmp` past a later test is a jump-threaded edge: put the test after the if/else (0x52F320, 3 -> MATCH).**
+  `if (ok) { frac = (t - b) / t; if (frac > 1.0f) frac = 1.0f; } else frac = 0.0f;` laid the zero block after
+  the compute block; the original jumps to it near the end and back. With the clamp after the if/else
+  (`if (frac > 1.0f) frac = 1.0f;` once), the zero arm's clamp test is known false, C2 threads that edge past it
+  and places the zero block exactly where the original has it. Same logic, one statement moved out of an arm.
+- **The reverse: an arm the original does NOT thread (`xor eax,eax; mov [v],eax; jmp test`) while ours jumps
+  straight to the else block: assign through a ternary (0x5CE750, parked 19 -> 5).** `if (fseek(..)) size = 0;`
+  before `if (size > 0)` was threaded into the else write; `size = fseek(f, 0, 0) != 0 ? 0 : size;` keeps the
+  original's block order and the write block at the end. Left: VC6 makes that ternary `neg/sbb/not/and` where
+  the original branches (every arm type/cast/order spelling: 5; inline helpers 19..129).
+- **n*K strength reduction again (0x5A9040, 39 -> MATCH, first compile).** The score panel's rows used
+  `off += 0xe` per drawn row with `ty = y + off` and `ty + 0xe` for the rect bottom; the original's ebp is C2's
+  IV for `n * 0xe` (frame 0x90 vs our 0x8C was the clue). `y + n * 0xe` for the text/rect top and
+  `y + (n + 1) * 0xe` for the bottom (no `ty` local) matched. Grep WIP bodies for `v += K;` (K constant) first.
+- **A pointer member the original re-reads after a call: read the later uses through the member, and keep the
+  original's statement order (0x5AA4C0, 50 -> 28).** After AddCell the original reloads `o->master_08`
+  (`mov ebx,[ebp+8]`) for the +0xB4 test and maxhp; `int maxhp = o->master_08->hit_points_2a;` plus the shape
+  pick moved before the `x` _ftol (the binary's order) took half the diff (each alone 64 / 50). Left: the
+  +0xB4 test from the same reload (every form that drops the cached t across the call shifts the frame: 109+).
+- D's dupobj lever checked on 0x4F1440: unifying `Box_4A5D40` into `MessageBox_4A5D40` is worse (90 -> 112,
+  SymPad 0..40 best 112) and `Name_437C60` -> `M_437C60` is neutral: there the alias symbols are load-bearing
+  (they keep the two message-box exits apart like the original). dupobj's other hits in this pool were ctor
+  view false positives.
+- Found nothing (record so nobody repeats): sinkinc, xshape, guardmerge, posret, initx over the 22 nearest WIPs;
+  the full G7 sweep set (tails .. swapadj, accx5 3 modes, accgreedy) over 0x532030 and 0x5C2370 (flat at
+  101 / 175); pairx3 on 0x5AA4C0 / 0x5AAD10; declmoveg/scopex/initx/pairx3 on 0x550C70 (its last diff is a
+  refs=2 slot tie of `this` and `obj`). Hand tries: 0x532030's corners as `float X[4], Y[4]` (frame right,
+  197..382), the tmp1/tmp2/tmp4 copies are load-bearing (frame 0x4C..0x50 without them), named extents/wx/wy
+  locals 119..481; 0x5A7950's `enemy ? 0x267e : 0x267f` (eq/ne/casts/char/short: 31..194; the original pushes
+  the constants in branches) and sum operand orders (C1 canonicalises them: all 31); 0x5AB8B0 with a record
+  pointer local (24..82); 0x5787C0's else-chain as continue/goto/nested/switch (all 78: layout unchanged);
+  0x4B8FA0 without the volatile (d-first / nested / else-if guard forms: 29..50); 0x5F8460's chosen-synth
+  ternaries (19..58); 0x5AA870 with SR `row * 42 + 4` (25..34); 0x5CF1F0 pl[0] reuse and increment
+  placement (8..41); 0x4DD780's `mode_540` spellings (17..44: the original reloads it after each team store).
