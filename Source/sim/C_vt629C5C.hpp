@@ -107,9 +107,9 @@ public:
     void Set_40CE70(int p, int kind, int v);
     int Pick_40D030(int a, int b, int c, int d);
     int Pick_40D160(int a, int b);
-    int M_40D230(int p);
-    int M_40D280(int p);
-    int M_40D2D0(int p);
+    int IsEnemy_40D230(int p);
+    int IsNeutral_40D280(int p);
+    int IsAlly_40D2D0(int p);
     int M_40CF70(int p);
     int Get_40CCC0(int p, int kind);
     void Nop_408050(int p, int v);   // COMDAT-folded empty `ret 8`

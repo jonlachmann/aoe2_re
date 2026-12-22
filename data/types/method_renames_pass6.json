@@ -2560,5 +2560,89 @@
 "name": "M_5A3EE0",
 "new": "ToggleTownBell_5A3EE0",
 "why": "SendTownBell_58E9D0 for the selected town centres (id 0x6D), on / off by b_184"
+},
+{
+"cls": "DiplomacyAIModule",
+"name": "M_40D2D0",
+"new": "IsAlly_40D2D0",
+"why": "self or world stance field_d4[p] == 0 (ally; stance codes 0 ally / 1 neutral / 3 enemy, as SetDiplomacy_5C14A0 / command 103 sub 0)"
+},
+{
+"cls": "DiplomacyAIModule",
+"name": "M_40D230",
+"new": "IsEnemy_40D230",
+"why": "stance field_d4[p] == 3"
+},
+{
+"cls": "DiplomacyAIModule",
+"name": "M_40D280",
+"new": "IsNeutral_40D280",
+"why": "stance field_d4[p] == 1"
+},
+{
+"cls": "DiplomacyAIModule",
+"name": "M_40D320",
+"new": "IsAlliedWithUs_40D320",
+"why": "player p IsSelf_4AAEE0(our id) (p counts us as an ally)"
+},
+{
+"cls": "RGE_Player",
+"name": "M_4AE910",
+"new": "ExploreAll_4AE910",
+"why": "visible_88->Fill_5DDB90(1)"
+},
+{
+"cls": "RGE_Player",
+"name": "Set_4ACA10",
+"new": "SetView_4ACA10",
+"why": "stores view_170 / view_172"
+},
+{
+"cls": "RGE_Player",
+"name": "M_4AB110",
+"new": "AddWaypoints_4AB110",
+"why": "slot +0x048: AddWaypoint_48E370 for n (x, y, z) byte triples on the object id"
+},
+{
+"cls": "RGE_Player",
+"name": "M_4ADEF0",
+"new": "PruneSelection_4ADEF0",
+"why": "drops selection slots whose object is dying (b48 >= 7) or attached (f20)"
+},
+{
+"cls": "RGE_Player",
+"name": "M_4AD2E0",
+"new": "RetypeAll_4AD2E0",
+"why": "slot +0x0A0: every object of master a1 in the three object lists retyped to master a2 (V60)"
+},
+{
+"cls": "TRIBE_Player",
+"name": "M_5A3580",
+"new": "RetypeAll_5A3580",
+"why": "slot +0x0A0 TRIBE body: RetypeAll_4AD2E0 between removing / re-adding the garrison projectile rates"
+},
+{
+"cls": "RGE_Player",
+"name": "M_4ACB10",
+"new": "KillAll_4ACB10",
+"why": "V70 (Kill) on every object in list_78"
+},
+{
+"cls": "T629C5CDiplo",
+"name": "M_40D2D0",
+"new": "IsAlly_40D2D0",
+"why": "view of DiplomacyAIModule: same slot/body (M_40D2D0)"
+},
+{
+"cls": "T629C5CDiplo",
+"name": "M_40D230",
+"new": "IsEnemy_40D230",
+"why": "view of DiplomacyAIModule: same slot/body (M_40D230)"
+},
+{
+"cls": "T629C5CDiplo",
+"name": "M_40D280",
+"new": "IsNeutral_40D280",
+"why": "view of DiplomacyAIModule: same slot/body (M_40D280)"
 }
 ]

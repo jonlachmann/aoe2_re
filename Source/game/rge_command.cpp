@@ -1464,7 +1464,7 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
             pt[0] = cmd[3];
             pt[1] = cmd[4];
             pt[2] = 0;
-            o->owner_0c->M_4AB110(o->id_04, pt, 1);
+            o->owner_0c->AddWaypoints_4AB110(o->id_04, pt, 1);
         }
     }
 }
@@ -1554,7 +1554,7 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
                 pt[0] = xs[k];
                 pt[1] = ys[k];
                 pt[2] = 0;
-                o->owner_0c->M_4AB110(o->id_04, pt, 1);
+                o->owner_0c->AddWaypoints_4AB110(o->id_04, pt, 1);
             }
         }
     }

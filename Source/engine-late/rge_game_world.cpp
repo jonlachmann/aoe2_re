@@ -2277,7 +2277,7 @@ void RGE_Game_World::Shutdown_5E4660()
     if (player_count_48 > 0 && players_4c) {
         for (i = 0; i < player_count_48; i++) {
             if (players_4c[i])
-                players_4c[i]->M_4ACB10();
+                players_4c[i]->KillAll_4ACB10();
         }
     }
     if (player_count_48 > 0 && players_4c) {
@@ -2819,7 +2819,7 @@ char RGE_Game_World::Start_5E5A00(int a1, int a2)
     }
     if (r) {
         for (int i = 0; i < player_count_48; i++)
-            players_4c[i]->M_4AE910();
+            players_4c[i]->ExploreAll_4AE910();
     }
     return r;
 }

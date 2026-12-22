@@ -58,15 +58,15 @@ public:
     void Dtor_40CBA0();
     int Save_40CC70(int fd);
     int M_40CFE0();
-    int M_40D320(int p);
+    int IsAlliedWithUs_40D320(int p);
     int Get_40CCC0(int p, int kind);
     void Set_40CE70(int p, int kind, int v);
     int M_40CF70(int p);
     int M_40D030(int a1, int a2, int a3, int a4);
     int M_40D160(int a1, int a2);
-    int M_40D230(int p);
-    int M_40D280(int p);
-    int M_40D2D0(int p);
+    int IsEnemy_40D230(int p);
+    int IsNeutral_40D280(int p);
+    int IsAlly_40D2D0(int p);
     int M_40CBD0(int a1);
     void Add_40CD50(int p, int kind, int d);
     int Set_40CFB0(int index, unsigned char value);   // 0x40CFB0 +0x144[index] for a valid player

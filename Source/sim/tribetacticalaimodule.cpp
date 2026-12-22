@@ -1361,7 +1361,7 @@ int TribeTacticalAIModule::Update_573760(int unused)
         if (i == player_f4->info_f0->id_9c)
             continue;
         if (i == target) {
-            if (player_f4->diplo_1348.M_40D230(i))
+            if (player_f4->diplo_1348.IsEnemy_40D230(i))
                 continue;
             if (!player_f4->diplo_1348.M_40CF70(i))
                 continue;
@@ -1369,7 +1369,7 @@ int TribeTacticalAIModule::Update_573760(int unused)
                 continue;
             player_f4->diplo_1348.Nop_408050(i, 3);
         } else if (i == ally) {
-            if (player_f4->diplo_1348.M_40D2D0(i))
+            if (player_f4->diplo_1348.IsAlly_40D2D0(i))
                 continue;
             if (!player_f4->diplo_1348.M_40CF70(i))
                 continue;
@@ -1377,10 +1377,10 @@ int TribeTacticalAIModule::Update_573760(int unused)
                 continue;
             player_f4->diplo_1348.Nop_408050(i, 0);
         } else if (player_f4->diplo_1348.Get_40CCC0(i, 2) > Sn(29) && player_f4->diplo_1348.M_40CF70(i)) {
-            if (!player_f4->diplo_1348.M_40D2D0(i))
+            if (!player_f4->diplo_1348.IsAlly_40D2D0(i))
                 player_f4->diplo_1348.Nop_408050(i, 0);
         } else {
-            if (!player_f4->diplo_1348.M_40D280(i) && player_f4->diplo_1348.M_40CF70(i))
+            if (!player_f4->diplo_1348.IsNeutral_40D280(i) && player_f4->diplo_1348.M_40CF70(i))
                 player_f4->diplo_1348.Nop_408050(i, 1);
         }
     }

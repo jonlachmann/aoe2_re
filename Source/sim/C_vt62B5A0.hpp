@@ -575,7 +575,7 @@ public:
     void Notify_5A3400(int a1, int a2, int a3, int a4);
     void Notify_5A3480(int a1, int a2, int a3, int a4);
     void Notify_5A3500(int a1, int a2, int a3, int a4);
-    void M_5A3580(int a1, int a2);
+    void RetypeAll_5A3580(int a1, int a2);
     void Costs_5A3600(short id, int tech, short* c0, short* c1, short* c2, short* c3);
     void AddCosts_5A3780(short id, int tech);
     void SubCosts_5A3830(int id, int tech);

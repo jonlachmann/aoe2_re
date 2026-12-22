@@ -325,9 +325,9 @@ int DiplomacyAIModule::M_40CBD0(int a1)
     for (int i = 1; i < COUNT_61D460; i++) {
         if (i == this->player_f0->world_f0->field_9c)
             continue;
-        if (M_40D2D0(i) && !M_40D320(i))
+        if (IsAlly_40D2D0(i) && !IsAlliedWithUs_40D320(i))
             Add_40CD50(i, 0, 1);
-        if (!M_40D2D0(i) && M_40D320(i))
+        if (!IsAlly_40D2D0(i) && IsAlliedWithUs_40D320(i))
             Add_40CD50(i, 2, 1);
     }
     return 1;
@@ -507,11 +507,11 @@ int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
             continue;
         if (this->player_f0->world_f0->scen_8c->players_4c[i]->field_a2 == 2)
             continue;
-        if (a1 > 0 && a2 == i && M_40D2D0(i))
+        if (a1 > 0 && a2 == i && IsAlly_40D2D0(i))
             continue;
-        if (M_40D2D0(i) == 1)
+        if (IsAlly_40D2D0(i) == 1)
             continue;
-        if (M_40D280(i) == 1)
+        if (IsNeutral_40D280(i) == 1)
             continue;
         if (!this->player_f0->V_58(i))
             continue;
@@ -544,7 +544,7 @@ int DiplomacyAIModule::M_40D160(int a1, int a2)
             continue;
         if (this->player_f0->world_f0->scen_8c->players_4c[i]->field_a2 == 2)
             continue;
-        if (a1 > 0 && a2 == i && M_40D230(i))
+        if (a1 > 0 && a2 == i && IsEnemy_40D230(i))
             continue;
         if (this->field_11c[i] > bestVal)
         {
@@ -557,7 +557,7 @@ int DiplomacyAIModule::M_40D160(int a1, int a2)
 
 // 0x40D230 — player p (1..count, not this player) has stance 3 in +0xD4.
 MATCH_FUNC(0x40D230)
-int DiplomacyAIModule::M_40D230(int p)
+int DiplomacyAIModule::IsEnemy_40D230(int p)
 {
     if (p > 0)
     {
@@ -569,7 +569,7 @@ int DiplomacyAIModule::M_40D230(int p)
 }
 
 MATCH_FUNC(0x40D280)
-int DiplomacyAIModule::M_40D280(int p)
+int DiplomacyAIModule::IsNeutral_40D280(int p)
 {
     if (p > 0)
     {
@@ -581,7 +581,7 @@ int DiplomacyAIModule::M_40D280(int p)
 }
 
 MATCH_FUNC(0x40D2D0)
-int DiplomacyAIModule::M_40D2D0(int p)
+int DiplomacyAIModule::IsAlly_40D2D0(int p)
 {
     W61D460* w = this->player_f0->world_f0;
     if (p == w->field_9c)
@@ -592,7 +592,7 @@ int DiplomacyAIModule::M_40D2D0(int p)
 }
 
 MATCH_FUNC(0x40D320)
-int DiplomacyAIModule::M_40D320(int p)
+int DiplomacyAIModule::IsAlliedWithUs_40D320(int p)
 {
     if (p > 0)
     {

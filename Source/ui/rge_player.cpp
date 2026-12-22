@@ -586,7 +586,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     S622368Map34* m = world_8c->map_34;
     ((RGE_Player*)this)->SetPos_4ACA30((float)(m->w_08 / 2), (float)(m->h_0c / 2), 0);
     m = world_8c->map_34;
-    ((RGE_Player*)this)->Set_4ACA10(m->w_08 / 2, m->h_0c / 2);
+    ((RGE_Player*)this)->SetView_4ACA10(m->w_08 / 2, m->h_0c / 2);
     memset(type_count_2d0, 0, sizeof(type_count_2d0));
     memset(class_count_8ac, 0, sizeof(class_count_8ac));
     memset(type_count2_974, 0, sizeof(type_count2_974));
@@ -820,7 +820,7 @@ void RGE_Player::Cmd0C_4AB0E0(int a1, int a2, int a3)
 // three-byte triples starting at `p`, convert the three unsigned bytes to floats
 // (rightmost byte first) and pass them to the object's +0x1EC slot.
 MATCH_FUNC(0x4AB110)
-void RGE_Player::M_4AB110(int id, unsigned char* p, int n)
+void RGE_Player::AddWaypoints_4AB110(int id, unsigned char* p, int n)
 {
     RGE_Static_Object* o = world_8c->GetObject_5EA420(id);
     if (!o || n <= 0)
@@ -1376,7 +1376,7 @@ void RGE_Player::Update_4AC440()
     Step_4AEE80();
     field_10 = 0;
     list_78->SweepDead_49A6A0();
-    M_4ADEF0();
+    PruneSelection_4ADEF0();
     if (((S4AC9Sub*)score_84)->Refresh_5D0700() == 1)
         this->SetState_4AACE0(2);
     totals_valid_20 = 0;
@@ -1521,7 +1521,7 @@ void RGE_Player::Call_4AC9F0(int v)
 
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4ACA10)
-void RGE_Player::Set_4ACA10(unsigned short a, unsigned short b)
+void RGE_Player::SetView_4ACA10(unsigned short a, unsigned short b)
 {
     view_170 = a;
     view_172 = b;
@@ -1551,7 +1551,7 @@ void RGE_Player::SetPos_4ACA30(float x, float y, int force)
 #pragma function(memcpy)
 // 0x4ACB10 — call slot +0x70 on every object of the +0x78 list.
 MATCH_FUNC(0x4ACB10)
-void RGE_Player::M_4ACB10()
+void RGE_Player::KillAll_4ACB10()
 {
     for (int i = 0; i < list_78->count; i++)
         list_78->items[i]->V70();
@@ -1835,7 +1835,7 @@ void RGE_Player::Notify_4AD150(short id, short cls, int a, short b)
 // +0x60 with objs[a2]; then adjust both per-type count tables by the type's
 // base id (or a1 when b97 is 2/0xA) around the type's +0x04 slot call.
 MATCH_FUNC(0x4AD2E0)
-void RGE_Player::M_4AD2E0(short a1, short a2)
+void RGE_Player::RetypeAll_4AD2E0(short a1, short a2)
 {
     if (!masters_74[a1])
         return;
@@ -2358,7 +2358,7 @@ bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
 }
 
 MATCH_FUNC(0x4ADEF0)
-void RGE_Player::M_4ADEF0()
+void RGE_Player::PruneSelection_4ADEF0()
 {
     short i = 0, n = 0;
     for (; i < 40; i++) {
@@ -2756,7 +2756,7 @@ void RGE_Player::Notify_4AE900(int a, int b, int c, int d, int e, int f)
 }
 
 MATCH_FUNC(0x4AE910)
-int RGE_Player::M_4AE910()
+int RGE_Player::ExploreAll_4AE910()
 {
     return visible_88->Fill_5DDB90(1);
 }
@@ -2958,7 +2958,7 @@ void RGE_Player::Step_4AEE80()
         if (r < 0.0f) {
             view_x_168 = scroll_end_x_17c;
             view_y_16c = scroll_end_y_180;
-            Set_4ACA10((unsigned short)view_x_168, (unsigned short)view_y_16c);
+            SetView_4ACA10((unsigned short)view_x_168, (unsigned short)view_y_16c);
             scroll_time_18c = 0.0f;
             return;
         }
@@ -2969,6 +2969,6 @@ void RGE_Player::Step_4AEE80()
         float x = f * scroll_dx_174 + scroll_start_x_184;
         view_x_168 = x;
         view_y_16c = f * scroll_dy_178 + scroll_start_y_188;
-        Set_4ACA10((unsigned short)x, (unsigned short)view_y_16c);
+        SetView_4ACA10((unsigned short)x, (unsigned short)view_y_16c);
     }
 }

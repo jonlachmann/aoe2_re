@@ -234,7 +234,7 @@ void C_diam_map::JumpPing_5C3660()
     if (ping_on_1b0[i]) {
         ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
         i = b_18e;
-        ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
+        ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->SetView_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
     } else {
         if (f_1ac == -1)
             return;
@@ -243,7 +243,7 @@ void C_diam_map::JumpPing_5C3660()
         if (ping_on_1b0[i]) {
             ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->SetPos_4ACA30(ping_x_1ec[i], ping_y_200[i], 0);
             i = b_18e;
-            ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Set_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
+            ((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->SetView_4ACA10((short)ping_x_1ec[i], (short)ping_y_200[i]);
         }
     }
     b_18e--;

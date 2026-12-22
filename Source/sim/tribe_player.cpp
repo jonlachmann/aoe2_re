@@ -3134,7 +3134,7 @@ void TRIBE_Player::Start_59FD70()
         }
         if (tries < 5000) {
             TB5Obj* tc = m->Make_1C(this, x, y, 0);
-            Set_4ACA10((int)x, (int)y);
+            SetView_4ACA10((int)x, (int)y);
             SetPos_4ACA30(x, y, 0);
             tc->AddBuildProgress_52F5D0(10000.0f);
             int n = (int)attrs[0x150 / 4];
@@ -3161,7 +3161,7 @@ void TRIBE_Player::Start_59FD70()
             if (!o)
                 o = ((TB5ObjList*)list_78)->items_04[0];
         }
-        Set_4ACA10((int)o->x_38, (int)o->y_3c);
+        SetView_4ACA10((int)o->x_38, (int)o->y_3c);
         SetPos_4ACA30(o->x_38, o->y_3c, 0);
     }
     if (player_id == 1 && g_game_6645c4->Get9A9_4217B0()
@@ -4467,7 +4467,7 @@ void TRIBE_Player::Notify_5A3500(int a1, int a2, int a3, int a4)
 
 // 0x5A3580 — wrap base 0x4AD2E0 with 0x537610 before and 0x537690 after.
 MATCH_FUNC(0x5A3580)
-void TRIBE_Player::M_5A3580(int a1, int a2)
+void TRIBE_Player::RetypeAll_5A3580(int a1, int a2)
 {
     int n = list_78->count;
     TB5Obj** items = ((TB5ObjList*)list_78)->items_04;
@@ -4475,7 +4475,7 @@ void TRIBE_Player::M_5A3580(int a1, int a2)
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537610();
-    RGE_Player::M_4AD2E0(a1, a2);
+    RGE_Player::RetypeAll_4AD2E0(a1, a2);
     for (i = 0; i < n; i++)
         if (items[i]->proto_08->type_04 == 0x46 || items[i]->proto_08->type_04 == 0x50)
             items[i]->M_537690();

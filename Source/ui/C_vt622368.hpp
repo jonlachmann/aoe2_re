@@ -226,7 +226,7 @@ public:
     virtual int Slot_03C(int a);                                                     // +0x03C 407C60 M_407C60 (shared stub); TRIBE 5A0EB0 GetSN_5A0EB0
     virtual void CmdOrder_4AB0B0(int a1, int a2, int a3, int a4);                    // +0x040
     virtual void Cmd0C_4AB0E0(int a1, int a2, int a3);                               // +0x044
-    virtual void M_4AB110(int id, unsigned char* p, int n);                          // +0x048
+    virtual void AddWaypoints_4AB110(int id, unsigned char* p, int n);                          // +0x048
     virtual int Slot_04C(int a1, int a2, int a3, int a4, int a5);                    // +0x04C 407C40 Nop_407C40 (TribePopUpHelp::Nop_407C40); TRIBE 5A0F30 M_5A0F30
     virtual void Slot_050(int a1, int a2);                                           // +0x050 5E2CC0 M_5E2CC0 (shared stub); TRIBE 5A5C20 M_5A5C20
     virtual int Slot_054(short id);                                                  // +0x054 407C60 M_407C60 (shared stub); TRIBE 5A0270 TotalCost_5A0270
@@ -248,7 +248,7 @@ public:
     virtual void Notify_4ACE30(short id, short cls, int a, short b);                 // +0x094 (TRIBE 5A3400 M_5A3400)
     virtual void Notify_4ACFC0(short id, short cls, int a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
     virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
-    virtual void M_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 M_5A3580) table/list notify
+    virtual void RetypeAll_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 M_5A3580) table/list notify
     virtual RGE_Static_Object* Make_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
     virtual bool GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
@@ -396,10 +396,10 @@ public:
     void SetDiplomacy_4AD450(int p, char v);
     void SelectDrop_4AD8B0(short i);
     void SelectRemove_4AD860(S622368Item* o);
-    void M_4ADEF0();
+    void PruneSelection_4ADEF0();
     unsigned Clear_4AED50(unsigned a2);   // 0x4AED50 field_50[a2] = 0 (C_cluster_4ACA10.cpp)
     void Step_4AEE80();           // body in C_cluster_4ACA10.cpp (same object)
-    void Set_4ACA10(unsigned short a, unsigned short b);
+    void SetView_4ACA10(unsigned short a, unsigned short b);
     void SetPos_4ACA30(float x, float y, int force);
     void SetTab_4ACB40(unsigned char i);
     // keeps the C1 name count: the tribe bodies SetStance_5A47A0, Can_59F980, Can_59FA60, ViewX_5A5B10,
@@ -418,11 +418,11 @@ public:
     int Has_4ADC60(S622368Item* o);
     unsigned char CommonClass_4ADCB0();
     unsigned char MinB95_4ADD10();
-    void M_4ACB10();
+    void KillAll_4ACB10();
     void ClearSelGroup_4ADF60();
     float Get40_4AEC90(int i);
     float Get50_4AECC0(int i);
-    int M_4AE910();
+    int ExploreAll_4AE910();
     void Inc_4AB240();
     int Reset_4ADF40();           // 0x4ADF40 field_194[0..3] = -1
     int Select_4AD970(int id);    // 0x4AD970 assign a control group
