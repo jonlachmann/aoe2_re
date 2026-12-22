@@ -827,7 +827,9 @@
    "0x40B440",
    "0x40B480",
    "0x40B4C0"
-  ]
+  ],
+  "path": "Source/app/buildaimodule.cpp",
+  "path_name": "inferred: core vt:0x61D328 BuildAIModule"
  },
  "TU018": {
   "kind": "game",

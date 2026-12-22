@@ -373,15 +373,17 @@
    "methods": 20,
    "owned_methods": 20,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D328.cpp",
+   "primary_file": "Source/app/buildaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D328.cpp": 7,
+    "Source/app/C_vt61D328.cpp": 1,
     "Source/app/aimodule.cpp": 2,
+    "Source/app/buildaimodule.cpp": 6,
     "Source/app/rge_action_object.cpp": 6,
     "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
+    "Source/app/C_vt61D328.cpp",
     "Source/app/aimodule.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
@@ -4246,8 +4248,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61D328.cpp": 3,
+    "Source/app/C_vt61D328.cpp": 1,
     "Source/app/aimodule.cpp": 2,
+    "Source/app/buildaimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/engine-late/C_vt62D238.cpp": 3,
     "Source/sim/tribebuildaimodule.cpp": 3,
@@ -4256,6 +4259,7 @@
    "other_files": [
     "Source/app/C_vt61D328.cpp",
     "Source/app/aimodule.cpp",
+    "Source/app/buildaimodule.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/tribebuildaimodule.cpp",
     "Source/ui/C_pnl_edit.cpp"
@@ -6235,9 +6239,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61D328.cpp",
+   "primary_file": "Source/app/buildaimodule.cpp",
    "owner_files": {
-    "Source/app/C_vt61D328.cpp": 1,
+    "Source/app/buildaimodule.cpp": 1,
     "Source/sim/tu_5502B0.cpp": 1
    },
    "other_files": [

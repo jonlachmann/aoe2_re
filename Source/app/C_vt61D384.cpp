@@ -25,28 +25,11 @@ public:
     N40C530* prev_70;             // +0x70
 };
 
-
 // Folded 4-byte getter / setter of +0x0C as the build-list bodies call them.
 class N40C770 { public: int GetX_47DA00(); void Set_43A090(int v); };
 // Folded getters the save/load bodies call on build-list nodes.
 class N40BD60 { public: int Get_48F970(); int Get_47D9F0(); int GetX_47DA00(); int Get_40A310(); };
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
-
-// Unlink `n` and insert it right after the first list's head.
-MATCH_FUNC(0x40B370)
-void C_vt61D384::MoveToFront_40B370(C_vt61D380* n)
-{
-    if (n != 0)
-    {
-        n->prev_70->next_6c = n->next_6c;
-        n->next_6c->prev_70 = n->prev_70;
-        C_vt61D380* h = this->list_f4.next_6c;
-        n->prev_70 = h;
-        n->next_6c = h->next_6c;
-        n->next_6c->prev_70 = n;
-        h->next_6c = n;
-    }
-}
 
 extern void __cdecl sub_5F90B0(void* p);
 class Td40bce0 {
