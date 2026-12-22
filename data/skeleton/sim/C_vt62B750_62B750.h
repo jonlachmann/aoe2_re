@@ -62,7 +62,7 @@ public:
     virtual void slot_050();  // slot +0x0C8: sub_4AE260 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4AE2B0 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4AE2F0 [matched] — Source/ui/C_vt622368.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_547EE0 [matched] — Source/app/C_vt61DA40.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_547EE0 [matched] — Source/sim/tribe_action_off_map_trade.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4AE350 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4AE390 [matched] — Source/ui/C_vt622368.cpp
     virtual void slot_056();  // slot +0x0E0: sub_4AE410 [matched] — Source/ui/C_vt622368.cpp

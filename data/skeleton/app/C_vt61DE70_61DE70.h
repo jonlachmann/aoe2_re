@@ -17,11 +17,11 @@ public:
     virtual void slot_005();  // slot +0x014: sub_41AED0 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_006();  // slot +0x018: sub_41AF10 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_007();  // slot +0x01C: sub_41B5F0 [matched] — Source/app/rge_active_animated_sprite.cpp
-    virtual void slot_008();  // slot +0x020: sub_547EE0 [matched] — Source/app/C_vt61DA40.cpp
+    virtual void slot_008();  // slot +0x020: sub_547EE0 [matched] — Source/sim/tribe_action_off_map_trade.cpp
     virtual void slot_009();  // slot +0x024: sub_41AF50 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_010();  // slot +0x028: sub_41AF60 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_011();  // slot +0x02C: sub_41AF90 [matched] — Source/app/C_vt61DE70.cpp
-    virtual void slot_012();  // slot +0x030: sub_547EE0 [matched] — Source/app/C_vt61DA40.cpp
+    virtual void slot_012();  // slot +0x030: sub_547EE0 [matched] — Source/sim/tribe_action_off_map_trade.cpp
     virtual void slot_013();  // slot +0x034: sub_41AFA0 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_014();  // slot +0x038: sub_41AFD0 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_015();  // slot +0x03C: sub_4378C0 [matched] — Source/ui/C_pnl_edit.cpp

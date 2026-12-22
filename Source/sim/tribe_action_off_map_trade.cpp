@@ -1,3 +1,8 @@
+// tribe_action_off_map_trade.cpp: TU215 of the original link order (0x547830-0x548120), medium confidence; name: inferred: core vt:0x628D40 TRIBE_Action_Off_Map_Trade.
+// Classes: vt:0x628D40; TRIBE action code 0x83 (131)
+// Assembled by Scripts/tu_move.py from Source/app/C_vt61DA40.cpp, Source/sim/C_vt628D40.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt628D40.cpp
 // TRIBE_Action_Off_Map_Trade — see C_vt628D40.hpp.
 #include "C_vt628D40.hpp"
 
@@ -19,65 +24,20 @@ class C_vt628D40_547830 : public T547830Action {
 public:
     C_vt628D40_547830(int file, int unit);
 };
-MATCH_FUNC(0x547830)
-C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
-    : T547830Action(file, unit, 1)
-{
-    code_04 = 0x83;
-    sub_4BE980(file, &f40, 4);
-    sub_4BE980(file, &f44, 4);
-}
 #endif
 
 #include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628D40f;
-MATCH_FUNC(0x5478B0)
-TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(int a1, RGE_Task* a2, float a3, float a4, float a5)
-{
-    Init_409600(a1, 1);
-    this->task_30 = a2;
-    *(void**)this = &g_vt_628D40f;
-    this->actionType_04 = 0x83;
-    this->targetX_20 = a3;
-    this->targetY_24 = a4;
-    this->targetZ_28 = a5;
-    this->f40 = -1;
-    return this;
-}
 
 extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 #include "app/C_vt61CAB4.hpp"
-// 0x547900 — helper then two subobject appends at +0x40 and +0x44.
-MATCH_FUNC(0x547900)
-void TRIBE_Action_Off_Map_Trade::Save_547900(int a1)
-{
-    Save_4098D0(a1);
-    sub_4BEBD0(a1, (char*)this + 0x40, 4);
-    sub_4BEBD0(a1, (char*)this + 0x44, 4);
-}
 
 // 0x547930 — vtable +0x1C: put the unit on task 9 (unless 9 or 3), then
 // code 8 (with a +0x14 object) / 2 when a, else 3.
 #include "sim/TActionView.hpp"
 #include "sim/C_vt627094.hpp"   // folded: U547930
-MATCH_FUNC(0x547930)
-void TRIBE_Action_Off_Map_Trade::Activate_547930(char a)
-{
-    short t = ((RGE_Static_Object*)actor_08)->attribute_type_held_4c;
-    if (t != 9 && t != 3) {
-        ((RGE_Static_Object*)actor_08)->attribute_type_held_4c = 9;
-        actor_08->attribute_amount_held_44 = 0.0f;
-    }
-    if (a) {
-        if (((int)this->target2_14))
-            SetState_4015F0(8);
-        else
-            SetState_4015F0(2);
-    } else
-        SetState_4015F0(3);
-}
 
 // 0x547980 — vtable +0x5C: store the state; 3 plays 0x202 and, like 2,
 // sets the idle task (0x547F20); 11 / 4 queue a 0x44 move to the goal point
@@ -120,6 +80,105 @@ public:
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
+#endif
+
+// 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's
+// player whose type matches the unit type's +0x108 (code 8 via slot +0x58),
+// else move to the point (code 0xB inside the map border) / work it (4).
+#include "ui/C_vt6213C0.hpp"   // folded: U628D40Map
+#include "engine-late/C_vt62D238.hpp"   // folded: U628D40World
+class U628D40Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
+class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
+class U628D40Obj {
+public:
+    char pad_00[8];
+    U628D40Master* master_08;     // +0x08
+    U628D40Player* player_0c;     // +0x0C
+};
+
+#undef T547980_P4
+
+// ---- from Source/app/C_vt61DA40.cpp
+#include "app/C_vt61CE24.hpp"
+#include "app/C_vt61DA40.hpp"
+
+#ifndef MATCHED_NATIVE
+// 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
+// vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
+#include "app/T_41A160.hpp"
+#endif
+
+// 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
+// create the sprite (slot +0x238) and reset the graphic (slot +0x40) when
+// there is none yet. View with the two dispatched slots.
+#define V41A210_S8(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); \
+    virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); \
+    virtual void p##7();
+#include "app/C_vt61DA40.hpp"   // folded: C_vt61DA40_InitUnit
+#include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
+#undef V41A210_S8
+
+#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
+#include "app/C_cluster_41A150.hpp"
+#endif
+
+#undef V41A210_S8
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x547830)
+C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
+    : T547830Action(file, unit, 1)
+{
+    code_04 = 0x83;
+    sub_4BE980(file, &f40, 4);
+    sub_4BE980(file, &f44, 4);
+}
+#endif
+
+MATCH_FUNC(0x5478B0)
+TRIBE_Action_Off_Map_Trade* TRIBE_Action_Off_Map_Trade::Init_5478B0(int a1, RGE_Task* a2, float a3, float a4, float a5)
+{
+    Init_409600(a1, 1);
+    this->task_30 = a2;
+    *(void**)this = &g_vt_628D40f;
+    this->actionType_04 = 0x83;
+    this->targetX_20 = a3;
+    this->targetY_24 = a4;
+    this->targetZ_28 = a5;
+    this->f40 = -1;
+    return this;
+}
+
+// 0x547900 — helper then two subobject appends at +0x40 and +0x44.
+MATCH_FUNC(0x547900)
+void TRIBE_Action_Off_Map_Trade::Save_547900(int a1)
+{
+    Save_4098D0(a1);
+    sub_4BEBD0(a1, (char*)this + 0x40, 4);
+    sub_4BEBD0(a1, (char*)this + 0x44, 4);
+}
+
+MATCH_FUNC(0x547930)
+void TRIBE_Action_Off_Map_Trade::Activate_547930(char a)
+{
+    short t = ((RGE_Static_Object*)actor_08)->attribute_type_held_4c;
+    if (t != 9 && t != 3) {
+        ((RGE_Static_Object*)actor_08)->attribute_type_held_4c = 9;
+        actor_08->attribute_amount_held_44 = 0.0f;
+    }
+    if (a) {
+        if (((int)this->target2_14))
+            SetState_4015F0(8);
+        else
+            SetState_4015F0(2);
+    } else
+        SetState_4015F0(3);
+}
+
+#ifndef MATCHED_NATIVE
+#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x547980)
 void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
 {
@@ -225,7 +284,17 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
     }
 }
 #endif
+#undef T547980_P4
 
+MATCH_FUNC(0x547EE0)
+bool RGE_Animated_Object::M_547EE0()
+{
+    return false;
+}
+
+#ifndef MATCHED_NATIVE
+#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 MATCH_FUNC(0x547EF0)
 int TRIBE_Action_Off_Map_Trade::Value_547EF0()
 {
@@ -234,7 +303,11 @@ int TRIBE_Action_Off_Map_Trade::Value_547EF0()
         return ((int)t->carryGfx_40);
     return ((int)t->moveGfx_34);
 }
+#undef T547980_P4
 
+#ifndef MATCHED_NATIVE
+#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 MATCH_FUNC(0x547F20)
 int TRIBE_Action_Off_Map_Trade::Value_547F20()
 {
@@ -243,20 +316,11 @@ int TRIBE_Action_Off_Map_Trade::Value_547F20()
         return ((int)t->carryGfx_40);
     return ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18);
 }
+#undef T547980_P4
 
-// 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's
-// player whose type matches the unit type's +0x108 (code 8 via slot +0x58),
-// else move to the point (code 0xB inside the map border) / work it (4).
-#include "ui/C_vt6213C0.hpp"   // folded: U628D40Map
-#include "engine-late/C_vt62D238.hpp"   // folded: U628D40World
-class U628D40Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
-class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
-class U628D40Obj {
-public:
-    char pad_00[8];
-    U628D40Master* master_08;     // +0x08
-    U628D40Player* player_0c;     // +0x0C
-};
+#ifndef MATCHED_NATIVE
+#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 MATCH_FUNC(0x547F60)
 int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
 {
@@ -284,7 +348,11 @@ int TRIBE_Action_Off_Map_Trade::MoveTo_547F60(U628D40Obj* o, float x, float y, f
     SetState_4015F0(4);
     return 1;
 }
+#undef T547980_P4
 
+#ifndef MATCHED_NATIVE
+#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 MATCH_FUNC(0x548060)
 int TRIBE_Action_Off_Map_Trade::Work_548060(U628D40Obj* o, float x, float y, float z)
 {
@@ -308,7 +376,11 @@ int TRIBE_Action_Off_Map_Trade::Work_548060(U628D40Obj* o, float x, float y, flo
     SetState_4015F0(0xb);
     return 1;
 }
+#undef T547980_P4
 
+#ifndef MATCHED_NATIVE
+#define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
+#endif
 // 0x548110 — set the +0x40 value (caller 0x5A5883 finds the unit's code-0x83
 // action through 0x406180, then stores it).
 MATCH_FUNC(0x548110)
@@ -316,3 +388,4 @@ void TRIBE_Action_Off_Map_Trade::SetInt_548110(int v)
 {
     this->f40 = v;
 }
+#undef T547980_P4

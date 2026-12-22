@@ -325,9 +325,3 @@ float RGE_Animated_Object::Get_52C610()
 {
     return *(float*)((char*)field_08 + 0x2c);
 }
-
-MATCH_FUNC(0x547EE0)
-bool RGE_Animated_Object::M_547EE0()
-{
-    return false;
-}

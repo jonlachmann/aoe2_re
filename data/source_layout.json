@@ -11929,7 +11929,9 @@
    "0x547F60",
    "0x548060",
    "0x548110"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_off_map_trade.cpp",
+  "path_name": "inferred: core vt:0x628D40 TRIBE_Action_Off_Map_Trade"
  },
  "TU216": {
   "kind": "game",
