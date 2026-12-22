@@ -569,7 +569,9 @@
    "0x4092E0",
    "0x4093F0",
    "0x409560"
-  ]
+  ],
+  "path": "Source/app/rge_action_transport.cpp",
+  "path_name": "inferred: core vt:0x61D1D8 RGE_Action_Transport"
  },
  "TU013": {
   "kind": "game",

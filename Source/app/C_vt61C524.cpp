@@ -1266,14 +1266,6 @@ void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from
 
 class D61C524 { public: virtual void Delete(int flags); };
 
-MATCH_FUNC(0x409560)
-int RGE_Action::M_409560()
-{
-    if (targetX_20 != -1.0f)
-        return (unsigned char)actor_08->Sound_52BDB0((int)targetX_20, (int)targetY_24);
-    return -1;
-}
-
 // 0x4095A0 / 0x409600 / 0x409660 — base action (vptr 0x61D2C0) ctor bodies and
 // load, as methods of the base-action model RGE_Action_Attack (formerly view S409600).
 // 0x409600 — base constructor: default fields, vtable, optional hook.
