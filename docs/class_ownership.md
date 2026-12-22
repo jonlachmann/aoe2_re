@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 293 have split owner files.
+- 531 classes in the map; 294 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -49,6 +49,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D4E8` | app | 0x61D4E8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/informationaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D5A8` | app | 0x61D5A8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4108D0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 23/23 |
 | `C_vt61D608` | app | 0x61D608 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4113A0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 15/15 |
+| `C_vt61D6C4` | app | 0x61D6C4 | Source/app/C_vt61D6C4.cpp | Source/app/tu_411840.cpp | 2/2 |
 | `C_vt61D6C8` | app | 0x61D6C8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/strategyaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D704` | app | 0x61D704 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tacticalaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D7C0` | app | 0x61D7C0 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |

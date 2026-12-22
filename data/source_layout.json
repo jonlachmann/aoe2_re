@@ -1417,7 +1417,9 @@
    "0x4118E0",
    "0x411900",
    "0x411940"
-  ]
+  ],
+  "path": "Source/app/tu_411840.cpp",
+  "path_name": "placeholder"
  },
  "TU031": {
   "kind": "game",

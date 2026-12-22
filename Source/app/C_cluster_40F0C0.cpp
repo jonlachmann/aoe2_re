@@ -1221,28 +1221,6 @@ void TAIRuleEngine::Error_410570(int code, const char* msg)
 #endif
 }
 
-// 0x411900 — construct the rule at +0x44 (header + 16 parse nodes; the
-// rule-engine ctor 0x40E8D0 runs it on this+0x44).
-MATCH_FUNC(0x411900)
-C_cluster_40F0C0_RuleNodes* C_cluster_40F0C0_RuleNodes::Init_411900()
-{
-    field_0 = 0;
-    active_4 = 0;
-    field_8 = -1;
-    field_a = -1;
-    lhs_end = 0;
-    rhs_end = 0;
-    for (int i = 0; i < 16; i++) {
-        nodes[i].kind = 0;
-        nodes[i].id = -1;
-        nodes[i].arg[0] = 0;
-        nodes[i].arg[1] = 0;
-        nodes[i].arg[2] = 0;
-        nodes[i].arg[3] = 0;
-    }
-    return this;
-}
-
 // 0x411940 — clear the rule at +0x44 (header + 16 parse nodes) and return
 // the end pointer (the nodes follow the 0x10-byte header).
 struct S411940Entry {
@@ -1252,27 +1230,3 @@ struct S411940Entry {
     int field_0c;                // +0c
     int field_10;                // +10
 };
-
-MATCH_FUNC(0x411940)
-char* C_cluster_40F0C0_Rule::Reset_411940()
-{
-    ((short*)&this->pad_8)[0] = -1;   // +0x08
-    this->field_0 = 0;
-    this->active_4 = 0;
-    ((short*)&this->pad_8)[1] = -1;   // +0x0A
-    this->lhs_end = 0;
-    this->rhs_end = 0;
-    char* result = (char*)this + 0x14;
-    int count = 16;
-    do {
-        *(int*)(result - 4) = 0;
-        *(short*)result = -1;
-        *(int*)(result + 4) = 0;
-        *(int*)(result + 8) = 0;
-        *(int*)(result + 0xc) = 0;
-        *(int*)(result + 0x10) = 0;
-        result += 0x18;
-        --count;
-    } while (count);
-    return result;
-}
