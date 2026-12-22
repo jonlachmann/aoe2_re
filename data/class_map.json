@@ -3274,7 +3274,7 @@
     "address": "0x40B520",
     "name": "sub_40B520",
     "state": "matched",
-    "file": "Source/app/C_vt61D380.cpp"
+    "file": "Source/app/tu_40B4F0.cpp"
    }
   ],
   "extra_methods": [
@@ -3282,7 +3282,7 @@
     "address": "0x40B5E0",
     "name": "sub_40B5E0",
     "state": "matched",
-    "file": "Source/app/C_vt61D380.cpp",
+    "file": "Source/app/tu_40B4F0.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -71754,7 +71754,7 @@
     "address": "0x40B4F0",
     "name": "sub_40B4F0",
     "state": "matched",
-    "file": "Source/app/C_vt61D380.cpp"
+    "file": "Source/app/tu_40B4F0.cpp"
    }
   ],
   "extra_methods": []
@@ -71780,7 +71780,7 @@
     "address": "0x40B5A0",
     "name": "sub_40B5A0",
     "state": "matched",
-    "file": "Source/app/C_vt61D380.cpp"
+    "file": "Source/app/tu_40B4F0.cpp"
    }
   ],
   "extra_methods": []
@@ -71826,7 +71826,7 @@
     "address": "0x40B600",
     "name": "sub_40B600",
     "state": "matched",
-    "file": "Source/app/obj_misc.cpp"
+    "file": "Source/app/tu_40B4F0.cpp"
    },
    {
     "address": "0x40C720",

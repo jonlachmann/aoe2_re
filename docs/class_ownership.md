@@ -16,10 +16,10 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_408200` | app | — | Source/app/rge_action_object.cpp | Source/sim/C_vt627428.cpp | 2/2 |
 | `C_cluster_409A10` | app | — | Source/sim/tribe_action_kidnap.cpp | Source/app/C_vt61C62C.cpp | 3/3 |
 | `C_cluster_409CB0` | app | — | Source/sim/C_vt627094.cpp | Source/app/C_vt61C62C.cpp | 3/3 |
-| `C_cluster_409F50` | app | — | Source/app/tu_409F50.cpp | Source/app/C_vt61D324.cpp, Source/app/C_vt61D380.cpp | 3/3 |
-| `C_cluster_40A040` | app | — | Source/app/tu_409F50.cpp | Source/app/C_vt61D380.cpp | 2/2 |
+| `C_cluster_409F50` | app | — | Source/app/tu_409F50.cpp | Source/app/C_vt61D324.cpp, Source/app/tu_40B4F0.cpp | 3/3 |
+| `C_cluster_40A040` | app | — | Source/app/tu_409F50.cpp | Source/app/tu_40B4F0.cpp | 2/2 |
 | `C_cluster_40B1A0` | app | — | Source/app/buildaimodule.cpp | Source/sim/tu_5502B0.cpp | 2/2 |
-| `C_cluster_40B600` | app | — | Source/app/C_vt61D384.cpp | Source/app/obj_misc.cpp | 3/3 |
+| `C_cluster_40B600` | app | — | Source/app/C_vt61D384.cpp | Source/app/tu_40B4F0.cpp | 3/3 |
 | `C_cluster_40E1C0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 5/5 |
 | `C_cluster_40E2E0` | app | — | Source/app/C_cluster_40E1C0.cpp | Source/app/C_cluster_40F0C0.cpp | 2/2 |
 | `C_cluster_4107F0` | app | — | Source/app/informationaimodule.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |

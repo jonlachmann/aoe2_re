@@ -874,7 +874,9 @@
    "0x40B670",
    "0x40B680",
    "0x40B6A0"
-  ]
+  ],
+  "path": "Source/app/tu_40B4F0.cpp",
+  "path_name": "placeholder"
  },
  "TU019": {
   "kind": "game",
