@@ -7757,7 +7757,9 @@
    "0x4B5690",
    "0x4B56F0",
    "0x4B5810"
-  ]
+  ],
+  "path": "Source/ui/pnl_inp.cpp",
+  "path_name": "stem"
  },
  "TU133": {
   "kind": "game",

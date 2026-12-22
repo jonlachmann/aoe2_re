@@ -76,7 +76,7 @@ public:
     virtual void slot_065();  // slot +0x104: sub_4BAF10 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_067();  // slot +0x10C: sub_4BBC20 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/C_pnl_inp.cpp
     virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/C_pnl_inp.cpp

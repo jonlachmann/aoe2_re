@@ -1501,26 +1501,6 @@ int TListPanel::Tick_4B5AB0()
     return 0;
 }
 
-// 0x4B5690 — flush the +0x1C0 subobject through 0x4BA5C0, clamp both captured
-// +0x100/+0x104 shorts against +0xFC-1, store the clamped +0x104, dispatch the
-// short-argument 0x4BBF20 setter with the original +0x100 word, then notify
-// slot +0x20 with 1.
-MATCH_FUNC(0x4B5690)
-void TListPanel::ResyncLines_4B5690()
-{
-    short old100 = topLine_100;
-    short old104 = curLine_104;
-    SetTextLines_4BA5C0(field_1c0, 0);
-    short lim = lineCount_fc;
-    if (old104 >= lim)
-        old104 = lim - 1;
-    curLine_104 = old104;
-    if (old100 >= lim)
-        topLine_100 = lim - 1;
-    Scroll_4BBF20(1, old100, 1);
-    SetRedraw_20(1);
-}
-
 // 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
 // with a7 and forward to 0x4BA190.
 MATCH_FUNC(0x4BA310)

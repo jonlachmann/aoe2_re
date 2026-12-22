@@ -2182,13 +2182,15 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_inp.cpp": 23,
+    "Source/ui/C_pnl_inp.cpp": 15,
+    "Source/ui/pnl_inp.cpp": 8,
     "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_inp.cpp"
+    "Source/ui/C_pnl_inp.cpp",
+    "Source/ui/pnl_inp.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2207,9 +2209,10 @@
     "Source/app/rge_action_object.cpp": 7,
     "Source/sim/tribe_panel_inven.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_inp.cpp": 12,
-    "Source/ui/C_pnl_lst.cpp": 24,
+    "Source/ui/C_pnl_inp.cpp": 11,
+    "Source/ui/C_pnl_lst.cpp": 23,
     "Source/ui/C_pnl_scbr.cpp": 1,
+    "Source/ui/pnl_inp.cpp": 2,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 36
    },
@@ -2220,6 +2223,7 @@
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_scbr.cpp",
+    "Source/ui/pnl_inp.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -2396,9 +2400,10 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_inp.cpp": 16,
+    "Source/ui/C_pnl_inp.cpp": 15,
     "Source/ui/C_pnl_lst.cpp": 2,
     "Source/ui/C_pnl_txt.cpp": 2,
+    "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
@@ -2406,7 +2411,8 @@
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_pnl_txt.cpp"
+    "Source/ui/C_pnl_txt.cpp",
+    "Source/ui/pnl_inp.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2878,8 +2884,9 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
-    "Source/ui/C_pnl_inp.cpp": 16,
+    "Source/ui/C_pnl_inp.cpp": 15,
     "Source/ui/C_pnl_lst.cpp": 2,
+    "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/scr_cred.cpp": 4,
     "Source/ui/tpanel.cpp": 35
    },
@@ -2888,6 +2895,7 @@
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
+    "Source/ui/pnl_inp.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -7333,12 +7341,12 @@
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_inp.cpp": 1,
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 1,
     "Source/ui/C_pnl_scbr.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 1,
     "Source/ui/pnl_edit.cpp": 1,
+    "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/pnl_pic.cpp": 1,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 1,
@@ -7362,12 +7370,12 @@
     "Source/sim/tu_5C3170.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
     "Source/ui/C_pnl_scbr.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/pnl_edit.cpp",
+    "Source/ui/pnl_inp.cpp",
     "Source/ui/pnl_pic.cpp",
     "Source/ui/scr_cred.cpp",
     "Source/ui/tpanel.cpp",

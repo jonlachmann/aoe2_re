@@ -26326,7 +26326,7 @@
     "address": "0x4B4610",
     "name": "sub_4B4610",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4A0460",
@@ -26398,7 +26398,7 @@
     "address": "0x4B5040",
     "name": "pnl_inp::draw",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -26440,7 +26440,7 @@
     "address": "0x4B4850",
     "name": "sub_4B4850",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -26608,13 +26608,13 @@
     "address": "0x4B4B00",
     "name": "sub_4B4B00",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4B48B0",
     "name": "sub_4B48B0",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4BC0B0",
@@ -26638,7 +26638,7 @@
     "address": "0x4B4820",
     "name": "sub_4B4820",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4A2040",
@@ -26734,7 +26734,7 @@
     "address": "0x4B4600",
     "name": "sub_4B4600",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4BC750",
@@ -26764,7 +26764,7 @@
     "address": "0x4B5190",
     "name": "sub_4B5190",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    }
   ],
   "extra_methods": []
@@ -27193,7 +27193,7 @@
     "address": "0x4B4600",
     "name": "sub_4B4600",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4BC750",
@@ -27225,7 +27225,7 @@
     "address": "0x4B5690",
     "name": "sub_4B5690",
     "state": "matched",
-    "file": "Source/ui/C_pnl_lst.cpp",
+    "file": "Source/ui/pnl_inp.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -30221,7 +30221,7 @@
     "address": "0x4B4600",
     "name": "sub_4B4600",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4BC750",
@@ -35001,7 +35001,7 @@
     "address": "0x4B4600",
     "name": "sub_4B4600",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4BC750",
@@ -73646,7 +73646,7 @@
     "address": "0x4B4570",
     "name": "sub_4B4570",
     "state": "matched",
-    "file": "Source/ui/C_pnl_inp.cpp"
+    "file": "Source/ui/pnl_inp.cpp"
    },
    {
     "address": "0x4B5950",

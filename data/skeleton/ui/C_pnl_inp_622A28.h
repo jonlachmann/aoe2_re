@@ -8,7 +8,7 @@
 
 class C_pnl_inp {
 public:
-    virtual void slot_000();  // slot +0x000: sub_4B4610 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_000();  // slot +0x000: sub_4B4610 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
     virtual void slot_003();  // slot +0x00C: sub_4BA410 [matched] — Source/ui/C_pnl_inp.cpp
@@ -20,14 +20,14 @@ public:
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_012();  // slot +0x030: pnl_inp::draw [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_012();  // slot +0x030: pnl_inp::draw [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_016();  // slot +0x040: sub_4A0BE0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_017();  // slot +0x044: sub_4A0C90 [matched] — Source/ui/tpanel.cpp
     virtual void slot_018();  // slot +0x048: sub_4A0CD0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_019();  // slot +0x04C: sub_4B4850 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_019();  // slot +0x04C: sub_4B4850 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_020();  // slot +0x050: sub_4A11F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_021();  // slot +0x054: sub_4A1440 [matched] — Source/ui/tpanel.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
@@ -55,12 +55,12 @@ public:
     virtual void slot_044();  // slot +0x0B0: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_045();  // slot +0x0B4: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_4B4B00 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_048();  // slot +0x0C0: sub_4B48B0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_047();  // slot +0x0BC: sub_4B4B00 [matched] — Source/ui/pnl_inp.cpp
+    virtual void slot_048();  // slot +0x0C0: sub_4B48B0 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4BC0B0 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_052();  // slot +0x0D0: sub_4B4820 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_052();  // slot +0x0D0: sub_4B4820 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_053();  // slot +0x0D4: sub_4A2040 [matched] — Source/ui/tpanel.cpp
     virtual void slot_054();  // slot +0x0D8: sub_4A1FF0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/tpanel.cpp
@@ -76,10 +76,10 @@ public:
     virtual void slot_065();  // slot +0x104: sub_4BAF10 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_067();  // slot +0x10C: sub_4BBC20 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/C_pnl_inp.cpp
     virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_072();  // slot +0x120: sub_4BD5F0 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_073();  // slot +0x124: sub_4B5190 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_073();  // slot +0x124: sub_4B5190 [matched] — Source/ui/pnl_inp.cpp
 };
