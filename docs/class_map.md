@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6788 |
-| wip | 246 |
+| matched | 6789 |
+| wip | 245 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -327,7 +327,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_45BFD0` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_45DF20` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_45EE50` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_45FD90` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_45FD90` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_460660` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_460660_member_20` | member pointer at +0x20 of C_cluster_460660 | 1 | 1 | 0 |
 | `C_cluster_461130` | this-edge component with no rooted object identity | 4 | 4 | 0 |

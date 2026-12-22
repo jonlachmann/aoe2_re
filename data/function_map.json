@@ -23651,7 +23651,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x445AC0",
@@ -23665,7 +23665,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x445E70",
@@ -23679,7 +23679,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446050",
@@ -23693,7 +23693,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446090",
@@ -23707,7 +23707,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x4461F0",
@@ -23721,7 +23721,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x4464E0",
@@ -23735,7 +23735,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/game/C_cluster_4464E0.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446610",
@@ -23749,7 +23749,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/game/C_cluster_4464E0.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446840",
@@ -23763,7 +23763,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/game/C_cluster_4464E0.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446C30",
@@ -23777,7 +23777,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446C60",
@@ -23791,7 +23791,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446CA0",
@@ -23805,7 +23805,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446D10",
@@ -23819,7 +23819,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446D20",
@@ -23833,7 +23833,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446D50",
@@ -23847,7 +23847,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446E70",
@@ -23861,7 +23861,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/free_gfx.cpp"
+  "file": "Source/gfx/tu_445850.cpp"
  },
  {
   "address": "0x446EA0",
@@ -27216,7 +27216,7 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/tdrawarea.cpp"
  },
  {

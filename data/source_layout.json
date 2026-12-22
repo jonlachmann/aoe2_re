@@ -3690,7 +3690,9 @@
    "0x446D20",
    "0x446D50",
    "0x446E70"
-  ]
+  ],
+  "path": "Source/gfx/tu_445850.cpp",
+  "path_name": "placeholder"
  },
  "TU065": {
   "kind": "game",

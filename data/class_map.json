@@ -73824,13 +73824,13 @@
     "address": "0x4464E0",
     "name": "sub_4464E0",
     "state": "matched",
-    "file": "Source/game/C_cluster_4464E0.cpp"
+    "file": "Source/gfx/tu_445850.cpp"
    },
    {
     "address": "0x446610",
     "name": "sub_446610",
     "state": "matched",
-    "file": "Source/game/C_cluster_4464E0.cpp"
+    "file": "Source/gfx/tu_445850.cpp"
    }
   ],
   "extra_methods": []
@@ -74017,7 +74017,7 @@
    {
     "address": "0x460D40",
     "name": "sub_460D40",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/gfx/tdrawarea.cpp"
    }
   ],
