@@ -2797,6 +2797,12 @@ extern int __cdecl sub_5FCA45();                                       // rand
 // reloaded after the shared strncpy). Orig->ours slots: sum 0x10/0x14, this 0x20/0x10, tp 0x2c/0x48,
 // cat 0x30/0x34, size 0x34/0x38, r 0x40/0x3c. Arg counts of Blocked_24 and the other calls checked equal.
 // Tried: zone as ternary/if-else/`u != 0`, `!st->state_10c`: no gain.
+#ifndef MATCHED_NATIVE
+static inline int AcG561340_3(Place55FA40* p) { return p->state_10c; }
+static inline Vt55FA40* AcG561340_11(Player55FA40* p) { return p->f0f0; }
+static inline int AcG561340_15(Place55FA40* p) { return p->cx_130; }
+#endif
+// 2026-12-21 wave 6 (467 -> 423: st->state_10c, player_100->f0f0 and one st->cx_130 read through inline accessors at one site each; E5's accgreedy).
 WIP_FUNC(0x561340)
 Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, float rad, char* name,
                                           int lo, int hi, int cx, int cy, Place55FA40* st,
@@ -2818,7 +2824,7 @@ fail0:
         st->state_10c = 0;
         return 0;
     }
-    if (st->state_10c == 0)
+    if (AcG561340_3(st) == 0)
         st->step_158 = 0;
     int tp;
     float r;
@@ -2839,7 +2845,7 @@ fail0:
     int size = (int)r;
     char odd = size % 2 == 1;
     int minScore = size * size * 60;
-    Obj55FA40Type* t = player_100->f0f0->types_74[tp];
+    Obj55FA40Type* t = AcG561340_11(player_100)->types_74[tp];
     if (!t) {
         st->state_10c = 0;
         return 0;
@@ -3144,7 +3150,7 @@ fail0:
                         sum /= 10;
                 }
                 if (cat == 1 || cat == 2 || cat == 0xb) {
-                    int dx = x - st->cx_130;
+                    int dx = x - AcG561340_15(st);
                     int dy = y - st->cy_134;
                     int dist = (int)sqrt((float)(dy * dy + dx * dx));
                     dist -= 10;
@@ -5806,6 +5812,14 @@ static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6
 // 2026-12-17 big-WIP wave: `sub eax,900000` still not reproduced: 900000u,
 // (unsigned)((int)now - 900000), int now, -900000 + now, unsigned cast of the
 // literal all give add -900000.
+#ifndef MATCHED_NATIVE
+static inline int AcG568DA0_1(C_vt629C38* p) { return p->count_f0; }
+static inline C_vt629C38_Flags AcG568DA0_2(C_vt629C38* p) { return p->flags_1a0; }
+static inline int AcG568DA0_7(Unit568DA0* p) { return p->id_4; }
+static inline int AcG568DA0_29(C_cluster_55FA40::Track55FA40* p) { return p->f10; }
+static inline Player55FA40* AcG568DA0_30(C_cluster_55FA40* p) { return p->player_100; }
+#endif
+// 2026-12-21 wave 6 (200 -> 150: g->count_f0, g->flags_1a0, o->id_4, t->f10 and one player_100 read through inline accessors at one site each; E5's accgreedy).
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
 Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)
@@ -5828,7 +5842,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
         ((S569C00*)&g_751a28)->Reset_569C00();
         sub_5FD62D(M_569C70);
     }
-    if (!((g->flags_1a0.bits & g_6298cc[6]) > 0)) {
+    if (!((AcG568DA0_2(g).bits & g_6298cc[6]) > 0)) {
         int zone = -1;
         int first = -1;
         int water = 1;
@@ -5875,7 +5889,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 continue;
             if (o->info_c->b_a2 == 2)
                 continue;
-            if (((C_vt622368*)player_100->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
+            if (((C_vt622368*)AcG568DA0_30(this)->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
                 continue;
             if (o->f48 > 2)
                 continue;
@@ -5918,7 +5932,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             }
             if (otherZone == 1 && water == 1 && o->Zone_52BEA0() == zone)
                 continue;
-            if (all12 == 1 && u12 && u12->AI_52BDA0() && !u12->AI_52BDA0()->Knows_C0(o->id_4, 1))
+            if (all12 == 1 && u12 && u12->AI_52BDA0() && !u12->AI_52BDA0()->Knows_C0(AcG568DA0_7(o), 1))
                 continue;
             if (!(g_75fa50 & 2)) {
                 g_75fa50 |= 2;
@@ -5929,7 +5943,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 sub_5FD62D(Free_569C40);
             }
             ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_751a18);
-            g_751a28.Add_5680B0(g->units_50, g->count_f0, &g_751a18, &sum.x, zone, (C_vt61CE24*)o, i);
+            g_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_751a18, &sum.x, zone, (C_vt61CE24*)o, i);
         }
         g_751a28.Score_5685F0(this);
         g_751a28.Order_568840(this);
@@ -5939,7 +5953,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             if (t->f14 == player) {
                 unsigned int now = W568DA0()->world_time_10;
                 if (now <= 900000 || (unsigned int)t->time_28 >= now - 900000) {
-                    C_vt61CE24* tg = W568DA0()->GetObject_5EA420(t->f10);
+                    C_vt61CE24* tg = W568DA0()->GetObject_5EA420(AcG568DA0_29(t));
                     if (tg && M_5605B0((Obj55FA40*)tg)) {
                         int x = (int)t->pos_1c[0];
                         int r = t->f18;
