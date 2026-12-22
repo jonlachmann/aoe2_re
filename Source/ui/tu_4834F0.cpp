@@ -10,7 +10,7 @@ typedef C_cluster_483790_Cell Cell483790;
 // per-terrain costs, size the four quadtree levels (8x8-tile top cells, grids
 // rounded up to 8) and build the whole map. The column loop runs over the
 // level height (square maps only), as in the original.
-// WIP (432 vs 429): register choice in the level loop only. The original
+// Was WIP (432 vs 429): register choice in the level loop only. The original
 // keeps the level width in ebp and spills the column counter j to the dead
 // n slot; ours keeps j in ebp and spills the width. Tried for/while j loops,
 // reusing n as j, function-scope i/j, >>3<<3 rounding, levelH[i] bound.
@@ -22,7 +22,10 @@ typedef C_cluster_483790_Cell Cell483790;
 // W11-2: ralog: w8 prio 165 (ebp) vs j 148; no new lever tried. Recommend park.
 // close-0: what-if w8 forced to 21/23 (below j) gives 14, not 0: not pure colour
 // order. Per-iteration `cw = w8` copy, if+do j loop, a cell local: no change.
-WIP_FUNC(0x4834F0)
+// 2026-12-22 wave 9: MATCH with every allocation as a new-expression (`new float[n]`, `new Cell**[4]`,
+// `new Cell*[w8]`, `new Cell[h8]`; agent E's wave-9 lesson): each adds a $T range in its block, which
+// moves w8 below j.
+MATCH_FUNC(0x4834F0)
 C_cluster_483790* C_cluster_483790::Ctor_4834F0(RGE_Game_World* w, float* costs, int n)
 {
     world = w;
@@ -32,7 +35,7 @@ C_cluster_483790* C_cluster_483790::Ctor_4834F0(RGE_Game_World* w, float* costs,
     freeNodes = 0;
     terrainCount = n;
     if (n > 0) {
-        terrainCost = (float*)operator new(n * 4);
+        terrainCost = new float[n];
         memcpy(terrainCost, costs, terrainCount * 4);
     } else {
         terrainCost = 0;
@@ -45,15 +48,15 @@ C_cluster_483790* C_cluster_483790::Ctor_4834F0(RGE_Game_World* w, float* costs,
     int w8 = (width + 7) / 8 * 8;
     int h8 = (height + 7) / 8 * 8;
     if (w8 > 0 && h8 > 0) {
-        levels = (C_cluster_483790_Cell***)operator new(0x10);
+        levels = new C_cluster_483790_Cell**[4];
         for (int i = 0; i < 4; i++) {
             levelW[i] = w8;
             levelH[i] = h8;
             levelMaxX[i] = w8 - 1;
             levelMaxY[i] = h8 - 1;
-            levels[i] = (C_cluster_483790_Cell**)operator new(w8 * 4);
+            levels[i] = new C_cluster_483790_Cell*[w8];
             for (int j = 0; j < h8; j++)
-                levels[i][j] = (C_cluster_483790_Cell*)operator new(h8 * 2);
+                levels[i][j] = new C_cluster_483790_Cell[h8];
             w8 >>= 1;
             h8 >>= 1;
         }
