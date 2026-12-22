@@ -1788,9 +1788,9 @@
    "methods": 17,
    "owned_methods": 17,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6213C0.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
-    "Source/ui/C_vt6213C0.cpp": 17
+    "Source/ui/rge_map.cpp": 17
    },
    "other_files": [],
    "staged_files": [],
@@ -5238,10 +5238,10 @@
    "primary_file": "Source/sim/tribe_map.cpp",
    "owner_files": {
     "Source/sim/tribe_map.cpp": 15,
-    "Source/ui/C_vt6213C0.cpp": 4
+    "Source/ui/rge_map.cpp": 4
    },
    "other_files": [
-    "Source/ui/C_vt6213C0.cpp"
+    "Source/ui/rge_map.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8076,9 +8076,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_480C20.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_480C20.cpp": 2
+    "Source/ui/rge_map.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8093,9 +8093,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_480C20.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_480C20.cpp": 2
+    "Source/ui/rge_map.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -8110,10 +8110,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_47DA00.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
     "Source/sim/tpnl_tml.cpp": 1,
-    "Source/ui/C_cluster_47DA00.cpp": 1
+    "Source/ui/rge_map.cpp": 1
    },
    "other_files": [
     "Source/sim/tpnl_tml.cpp"
@@ -8130,9 +8130,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_480C20.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_480C20.cpp": 3
+    "Source/ui/rge_map.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -8147,9 +8147,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6213C0.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
-    "Source/ui/C_vt6213C0.cpp": 4
+    "Source/ui/rge_map.cpp": 4
    },
    "other_files": [],
    "staged_files": [],
@@ -8164,9 +8164,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6213C0.cpp",
+   "primary_file": "Source/ui/rge_map.cpp",
    "owner_files": {
-    "Source/ui/C_vt6213C0.cpp": 2
+    "Source/ui/rge_map.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

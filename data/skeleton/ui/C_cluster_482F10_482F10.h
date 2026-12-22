@@ -6,6 +6,6 @@
 
 class C_cluster_482F10 {
 public:
-    void method_000();  // sub_482F10 [matched] — Source/ui/C_vt6213C0.cpp
-    void method_001();  // sub_483010 [matched] — Source/ui/C_vt6213C0.cpp
+    void method_000();  // sub_482F10 [matched] — Source/ui/rge_map.cpp
+    void method_001();  // sub_483010 [matched] — Source/ui/rge_map.cpp
 };

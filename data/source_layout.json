@@ -5790,6 +5790,11 @@
    "0x483010",
    "0x483080",
    "0x483470"
+  ],
+  "path": "Source/ui/rge_map.cpp",
+  "path_name": "inferred: core vt:0x6213C0 RGE_Map",
+  "path_left": [
+   "0x47FE40"
   ]
  },
  "TU102": {

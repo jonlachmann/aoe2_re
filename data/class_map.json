@@ -19709,91 +19709,91 @@
     "address": "0x47B820",
     "name": "sub_47B820",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47C120",
     "name": "sub_47C120",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47C180",
     "name": "sub_47C180",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47EAC0",
     "name": "sub_47EAC0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47EB50",
     "name": "sub_47EB50",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47ECA0",
     "name": "sub_47ECA0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47ED40",
     "name": "sub_47ED40",
     "state": "wip",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47EED0",
     "name": "sub_47EED0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47EEE0",
     "name": "sub_47EEE0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47F030",
     "name": "sub_47F030",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47F260",
     "name": "sub_47F260",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47FC30",
     "name": "sub_47FC30",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47FD50",
     "name": "sub_47FD50",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x4802A0",
     "name": "sub_4802A0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47BED0",
     "name": "sub_47BED0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    }
   ],
   "extra_methods": [
@@ -19801,14 +19801,14 @@
     "address": "0x47BC70",
     "name": "sub_47BC70",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp",
+    "file": "Source/ui/rge_map.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x4813D0",
     "name": "sub_4813D0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp",
+    "file": "Source/ui/rge_map.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -62176,7 +62176,7 @@
     "address": "0x47ECA0",
     "name": "sub_47ECA0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x599A80",
@@ -62200,7 +62200,7 @@
     "address": "0x47F030",
     "name": "sub_47F030",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x599B40",
@@ -62218,13 +62218,13 @@
     "address": "0x47FD50",
     "name": "sub_47FD50",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x4802A0",
     "name": "sub_4802A0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x5995C0",
@@ -74868,13 +74868,13 @@
     "address": "0x47C210",
     "name": "sub_47C210",
     "state": "matched",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47C270",
     "name": "sub_47C270",
     "state": "wip",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    }
   ],
   "extra_methods": []
@@ -74894,13 +74894,13 @@
     "address": "0x47C850",
     "name": "sub_47C850",
     "state": "matched",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x47C870",
     "name": "sub_47C870",
     "state": "matched",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    }
   ],
   "extra_methods": []
@@ -74920,7 +74920,7 @@
     "address": "0x47DA00",
     "name": "sub_47DA00",
     "state": "matched",
-    "file": "Source/ui/C_cluster_47DA00.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x5B0C30",
@@ -74946,19 +74946,19 @@
     "address": "0x480C20",
     "name": "sub_480C20",
     "state": "wip",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x480F50",
     "name": "sub_480F50",
     "state": "matched",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x481740",
     "name": "sub_481740",
     "state": "matched",
-    "file": "Source/ui/C_cluster_480C20.cpp"
+    "file": "Source/ui/rge_map.cpp"
    }
   ],
   "extra_methods": []
@@ -74978,25 +74978,25 @@
     "address": "0x4824B0",
     "name": "sub_4824B0",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x482570",
     "name": "sub_482570",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x482860",
     "name": "sub_482860",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x482920",
     "name": "sub_482920",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    }
   ],
   "extra_methods": []
@@ -75016,13 +75016,13 @@
     "address": "0x482F10",
     "name": "sub_482F10",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    },
    {
     "address": "0x483010",
     "name": "sub_483010",
     "state": "matched",
-    "file": "Source/ui/C_vt6213C0.cpp"
+    "file": "Source/ui/rge_map.cpp"
    }
   ],
   "extra_methods": []

@@ -184,7 +184,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62B198` | sim | 0x62B198 | Source/sim/tribe_master_combat_object_5983B0.cpp | Source/sim/C_vt62B214.cpp, Source/sim/tribe_master_combat_object.cpp, Source/ui/rge_master_action_object.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 27/27 |
 | `C_vt62B214` | sim | 0x62B214 | Source/sim/rge_task_list.cpp | Source/sim/tribe_scenario.cpp | 4/4 |
 | `C_vt62B224` | sim | 0x62B224 | Source/ui/rge_master_static_object.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_animated_object.cpp | 26/26 |
-| `C_vt62B308` | sim | 0x62B308 | Source/sim/tribe_map.cpp | Source/ui/C_vt6213C0.cpp | 19/19 |
+| `C_vt62B308` | sim | 0x62B308 | Source/sim/tribe_map.cpp | Source/ui/rge_map.cpp | 19/19 |
 | `C_vt62B450` | sim | 0x62B450 | Source/sim/tribe_master_player.cpp | Source/ui/rge_master_player.cpp | 7/7 |
 | `C_vt62B5A0` | sim | 0x62B5A0 | Source/sim/tribe_player.cpp | Source/app/rge_action_object.cpp, Source/engine-late/rge_game_world.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/rge_player.cpp | 102/102 |
 | `C_vt62B750` | sim | 0x62B750 | Source/sim/tribe_player.cpp | Source/app/rge_action_object.cpp, Source/engine-late/rge_game_world.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/rge_player.cpp | 102/102 |
@@ -198,7 +198,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_473C10` | ui | — | Source/ui/rge_master_action_object.cpp | Source/sim/tribe_master_building_object.cpp, Source/sim/tribe_master_combat_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_animated_object.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 19/19 |
 | `C_cluster_473D40` | ui | — | Source/ui/rge_master_action_object.cpp | Source/sim/tribe_master_building_object.cpp, Source/sim/tribe_master_combat_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_animated_object.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 10/10 |
 | `C_cluster_473DC0` | ui | — | Source/ui/rge_master_action_object.cpp | Source/sim/tribe_master_building_object.cpp, Source/sim/tribe_master_combat_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_animated_object.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 10/10 |
-| `C_cluster_47DA00` | ui | — | Source/ui/C_cluster_47DA00.cpp | Source/sim/tpnl_tml.cpp | 2/2 |
+| `C_cluster_47DA00` | ui | — | Source/ui/rge_map.cpp | Source/sim/tpnl_tml.cpp | 2/2 |
 | `C_cluster_48CB20` | ui | — | Source/app/rge_moving_object.cpp | Source/sim/C_vt627094.cpp | 2/2 |
 | `C_cluster_48D790` | ui | — | Source/app/rge_moving_object.cpp | Source/ui/C_cluster_4A76D0.cpp | 2/2 |
 | `C_cluster_48F190` | ui | — | Source/app/rge_moving_object.cpp | Source/app/C_vt61DA40.cpp | 2/2 |

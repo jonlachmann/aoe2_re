@@ -595,7 +595,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x482760": {
-  "file": "Source/ui/C_vt6213C0.cpp",
+  "file": "Source/ui/rge_map.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "dead lea eax,[t+n] no source form reproduces",
@@ -604,7 +604,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x47ED40": {
-  "file": "Source/ui/C_vt6213C0.cpp",
+  "file": "Source/ui/rge_map.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "x-swap arm store order; 30+ forms",
