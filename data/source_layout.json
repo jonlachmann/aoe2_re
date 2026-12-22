@@ -4312,7 +4312,9 @@
    "0x45CBA0",
    "0x45CD80",
    "0x45CE10"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_vote.cpp",
+  "path_name": "inferred: core vt:0x6203EC TRIBE_Dialog_Vote"
  },
  "TU079": {
   "kind": "game",

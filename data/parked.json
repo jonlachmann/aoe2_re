@@ -27,7 +27,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
  "0x45BFD0": {
-  "file": "Source/gfx/C_vt6203EC.cpp",
+  "file": "Source/gfx/tribe_dialog_vote.cpp",
   "parked": "2026-12-15",
   "attempts": "opencode 14 Dec",
   "remaining": "sprintf dst materialised in ecx, original eax (allocator phase)",

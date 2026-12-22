@@ -82,7 +82,7 @@ TU074  44D1B0-44D7E0  medium  Source/gfx/tribe_dialog_scenario_menu.cpp  [inferr
 TU075  44D7E0-44EE00  medium  Source/gfx/tribe_dialog_send_message.cpp  [inferred: core vt:0x61FD48 TRIBE_Dialog_Send_Message]
 TU076  44EE00-44F1D0  medium  Source/gfx/tribe_dialog_send_quick_message.cpp  [inferred: core vt:0x61FEAC TRIBE_Dialog_Send_Quick_Message]
 TU077  44F1D0-45B600  low     Source/gfx/C_TribeTechHelpScreen.cpp(57), Source/ui/C_TribePopUpHelp.cpp(17), Source/gfx/free_gfx.cpp(1)  [current]
-TU078  45B600-45CEA0  low     Source/gfx/C_vt6203EC.cpp(17), Source/ui/C_TRIBE_Screen_Options.cpp(1)  [current]
+TU078  45B600-45CEA0  low     Source/gfx/tribe_dialog_vote.cpp  [inferred: core vt:0x6203EC TRIBE_Dialog_Vote]
 TU079  45CEA0-45D960  low     Source/gfx/rge_doppelganger_object.cpp  [inferred: core vt:0x6205D0 RGE_Doppelganger_Object]
 TU080  45D960-45DDB0  low     Source/gfx/tu_45D960.cpp  [placeholder]
 TU081  45DDB0-462500  low     Source/gfx/draw_area.cpp(44), Source/gfx/C_cluster_45DF20.cpp(22), Source/gfx/C_cluster_45F5C0.cpp(2)  [current]

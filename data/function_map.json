@@ -26113,7 +26113,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BDA0",
@@ -26129,7 +26129,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BDC0",
@@ -26145,7 +26145,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BE30",
@@ -26159,7 +26159,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BE60",
@@ -26173,7 +26173,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BEE0",
@@ -26187,7 +26187,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BF80",
@@ -26201,7 +26201,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45BFD0",
@@ -26215,7 +26215,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C100",
@@ -26229,7 +26229,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C2F0",
@@ -26243,7 +26243,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C4E0",
@@ -26257,7 +26257,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C6E0",
@@ -26271,7 +26271,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C790",
@@ -26285,7 +26285,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C880",
@@ -26299,7 +26299,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45C8B0",
@@ -26313,7 +26313,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45CBA0",
@@ -26329,7 +26329,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45CD80",
@@ -26345,7 +26345,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45CE10",
@@ -26359,7 +26359,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt6203EC.cpp"
+  "file": "Source/gfx/tribe_dialog_vote.cpp"
  },
  {
   "address": "0x45CEA0",

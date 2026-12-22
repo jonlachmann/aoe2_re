@@ -16424,7 +16424,7 @@
     "address": "0x45BDA0",
     "name": "sub_45BDA0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    },
    {
     "address": "0x4A0460",
@@ -16496,7 +16496,7 @@
     "address": "0x45CD80",
     "name": "sub_45CD80",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -16574,7 +16574,7 @@
     "address": "0x45BDC0",
     "name": "sub_45BDC0",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    },
    {
     "address": "0x4364F0",
@@ -16718,7 +16718,7 @@
     "address": "0x45CBA0",
     "name": "sub_45CBA0",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    },
    {
     "address": "0x4A22F0",
@@ -16960,7 +16960,7 @@
     "address": "0x45C8B0",
     "name": "sub_45C8B0",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp",
+    "file": "Source/gfx/tribe_dialog_vote.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -71068,13 +71068,13 @@
     "address": "0x45BE30",
     "name": "sub_45BE30",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    },
    {
     "address": "0x45BF80",
     "name": "sub_45BF80",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    }
   ],
   "extra_methods": []
@@ -73934,13 +73934,13 @@
     "address": "0x45BFD0",
     "name": "sub_45BFD0",
     "state": "wip",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    },
    {
     "address": "0x45C100",
     "name": "sub_45C100",
     "state": "matched",
-    "file": "Source/gfx/C_vt6203EC.cpp"
+    "file": "Source/gfx/tribe_dialog_vote.cpp"
    }
   ],
   "extra_methods": []

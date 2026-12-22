@@ -1420,15 +1420,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/gfx/C_vt6203EC.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/gfx/tribe_dialog_vote.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
     "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/gfx/C_vt6203EC.cpp",
+    "Source/gfx/tribe_dialog_vote.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
@@ -5786,9 +5786,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt6203EC.cpp",
+   "primary_file": "Source/gfx/tribe_dialog_vote.cpp",
    "owner_files": {
-    "Source/gfx/C_vt6203EC.cpp": 2
+    "Source/gfx/tribe_dialog_vote.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7379,9 +7379,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt6203EC.cpp",
+   "primary_file": "Source/gfx/tribe_dialog_vote.cpp",
    "owner_files": {
-    "Source/gfx/C_vt6203EC.cpp": 2
+    "Source/gfx/tribe_dialog_vote.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

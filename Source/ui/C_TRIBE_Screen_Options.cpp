@@ -611,15 +611,6 @@ class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; }; 
 class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70
 #endif
 
-MATCH_FUNC(0x45BDA0)
-TRIBE_Dialog_Vote* TRIBE_Dialog_Vote::D_45BDA0(int flags)
-{
-    ((Td45c8b0*)this)->Other_45c8b0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
 MATCH_FUNC(0x4237A0)
 void TRIBE_Screen_Options::Nop_4237A0()
 {

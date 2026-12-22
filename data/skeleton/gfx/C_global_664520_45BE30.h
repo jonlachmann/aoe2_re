@@ -6,6 +6,6 @@
 
 class C_global_664520 {
 public:
-    void method_000();  // sub_45BE30 [matched] — Source/gfx/C_vt6203EC.cpp
-    void method_001();  // sub_45BF80 [matched] — Source/gfx/C_vt6203EC.cpp
+    void method_000();  // sub_45BE30 [matched] — Source/gfx/tribe_dialog_vote.cpp
+    void method_001();  // sub_45BF80 [matched] — Source/gfx/tribe_dialog_vote.cpp
 };
