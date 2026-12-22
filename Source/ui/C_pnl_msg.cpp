@@ -128,12 +128,7 @@ TMessagePanel* TMessagePanel::D_4B69A0(int flags)
 // draw area, stop the +0x384 sound on the game's sound manager, free the
 // +0x38C chain (next link at +0x240), then the panel-base destructor.
 #include "sim/C_cluster_520CE0.hpp"
-class S4B69C0Game {
-public:
-    char pad_00[0x90];
-    TSound_Driver* field_90;       // +0x90 sound manager
-};
-extern S4B69C0Game* g_game_6645c4;
+#include "sim/C_vt62C1E0.hpp"   // g_game_6645c4 (TRIBE_Game)
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
 public:
@@ -163,8 +158,8 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     }
     if (field_384 != -1)
     {
-        if (g_game_6645c4->field_90)
-            g_game_6645c4->field_90->Release_521470(field_384);
+        if (g_game_6645c4->soundManager_90)
+            g_game_6645c4->soundManager_90->Release_521470(field_384);
         field_384 = -1;
     }
     while (field_38c != 0)
