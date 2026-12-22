@@ -1,3 +1,8 @@
+// tribe_action_loot.cpp: TU207 of the original link order (0x541250-0x542A50), medium confidence; name: inferred: core vt:0x6286E8 TRIBE_Action_Loot.
+// Classes: vt:0x6286E8 nv:0x542410; TRIBE action code 0x7A (122)
+// Assembled by Scripts/tu_move.py from Source/sim/C_cluster_542410.cpp, Source/sim/C_vt6286E8.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/sim/C_vt6286E8.cpp
 // TRIBE_Action_Loot — see C_vt6286E8.hpp.
 #include "C_vt6286E8.hpp"
 #ifndef MATCHED_NATIVE
@@ -51,13 +56,6 @@ class C_vt6286E8_541250 : public T541250Action {
 public:
     C_vt6286E8_541250(int file, int unit);
 };
-MATCH_FUNC(0x541250)
-C_vt6286E8_541250::C_vt6286E8_541250(int file, int unit)
-    : T541250Action(file, unit, 1)
-{
-    code_04 = 0x7a;
-    sub_4BE980(file, &target_id_40, 4);
-}
 
 #endif
 
@@ -67,14 +65,6 @@ class Td5413b0 {
 public:
     void Other_5413b0();
 };
-MATCH_FUNC(0x5412C0)
-TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
-{
-    ((Td5413b0*)this)->Other_5413b0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 #ifndef MATCHED_NATIVE
 
@@ -82,24 +72,6 @@ class C_vt6286E8_5412E0 : public T541250Action {
 public:
     C_vt6286E8_5412E0(int unit, RGE_Task* type, T541250Target* target);
 };
-MATCH_FUNC(0x5412E0)
-C_vt6286E8_5412E0::C_vt6286E8_5412E0(int unit, RGE_Task* type, T541250Target* target)
-    : T541250Action(unit, 1)
-{
-    type_30 = type;
-    code_04 = 0x7a;
-    Hook_409AD0(target);
-    if (target) {
-        x_20 = target->x_38;
-        y_24 = target->y_3c;
-        z_28 = target->z_40;
-        target_id_40 = target->master_08->id_10;
-    }
-    if (type_30->gatherType_30 == 1 && unit_08->Get_52BDA0()) {
-        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
-        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
-    }
-}
 
 class T5429A0Unit {
 public:
@@ -214,15 +186,6 @@ class C_vt6286E8_5413B0 : public T541250Action {
 public:
     ~C_vt6286E8_5413B0();
 };
-MATCH_FUNC(0x5413B0)
-C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
-{
-    ((TRIBE_Action_Loot*)this)->Release_5429A0(1);
-    if (type_30->gatherType_30 == 1 && unit_08->Get_52BDA0()) {
-        RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
-        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
-    }
-}
 
 // 0x541440 — clear the work target and pick a drop site: a unit drop (code 8)
 // when the target's site is the unit's player and carries the matching resource
@@ -235,6 +198,222 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
 // an int index local, a static inline DropId helper, permute.py (no gain).
 // Older: goto-label/inline-arm variants kept the fail-3 blocks inline (+86 B).
 extern float g_61c584;
+
+// 0x5415A0 — vtable +0x5C: store the state; 3 reports 0x202/0x261 for
+// kind-0 types with +0x28 set and waits 10 s, 2/1/13/14 idle the unit
+// (0x542680 task; 2 also drops both targets and the goal), 11/15 / 4 queue a
+// move to the goal point / target (range type +0x24), 6 starts the work task
+// (0x542660), 7 releases the work target and starts the type's +0x38 task,
+// 8 heads for the nearest own drop site for the carried resource (no site ->
+// report 0x203/0x261, state 2; empty-handed -> state 3).
+class RGE_Static_Object;
+class T5415A0Sites { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
+#include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
+#include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
+class T5415A0Move {
+public:
+    T5415A0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
+    T5415A0Move(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
+    void SetByte_409E10(unsigned char v);
+    char pad_00[0x44];
+};
+
+// 0x541A80 — vtable +0x28 update of the work/gather action: drop vanished or
+// dead targets, then run the state machine (3 wait/notify, 11/15 queued-move
+// status, 4 approach, 6 face, 7 work: take resource from the target into the
+// unit's carry, 8 return/drop at the site, 13 failed).
+// WIP (full size, same block layout): three register-choice misses left.
+// (a) state-11 inner case 1/2/5 SetCode(3) loads the vptr into eax (orig edx),
+// so VC6 cross-jumps the 'retry' SetCode(3) there (long jne) instead of into
+// case 6's copy (+4 bytes). (b) else branch (res != 0xC): the (short)u->f44
+// gives movsx ecx,ax (orig eax), flipping eax/edx in the next 8 vtable loads
+// (incl. the state-8 Status/Stop copies). (c) state 8's !target2_14 SetCode(8)
+// stays inline; the orig cross-jumps it into state 7's copy (a goto in either
+// direction makes VC6 lay the shared block in case 8). Fixed so far: case 3
+// goto retry, if/else got arms (VC6 tail-duplicates SetCode(8)), local su keeps
+// the 3/4/5 Stop copy apart from the dist>1 copy. permute.py: no real gain.
+// Batch 46: (a) is one round-robin pick missing between the 0xF copy (edx) and
+// the 1/2/5 SetCode(3) (orig edx too, so a block VC6 later deletes sits there
+// in the original). Writing the retry code out in state-11 case 3 gives that
+// pick (SetCode(3) -> edx, its retry SetCode(3) jumps into case 6's copy like
+// the original) but its SetCode(0xd) copy then survives and case 4's retry
+// merges into it: net worse (normalized diff 107 -> 135), reverted.
+extern int __cdecl rand_5FCA45();
+
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x5426A0 — vtable +0x30: a drop site of the unit's player (type 0x6D or
+// the carried resource's site, through a transport's +0x1C4) while carrying
+// (code 8 via slot +0x58); else move to the point (code 0xF). Kind-0 types
+// also drop the work target.
+#include "sim/TActionView.hpp"
+#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
+class U6286E8 {
+public:
+    char pad_00[8];
+    RGE_Master_Static_Object* master_08;     // +0x08
+    void* owner_0c;               // +0x0C
+    char pad_10[0x38 - 0x10];
+    float x_38, y_3c, z_40;       // +0x38
+    float carry_44;               // +0x44
+    char pad_48[0x4c - 0x48];
+    short res_4c;                 // +0x4C
+    char pad_4e[0x1c4 - 0x4e];
+    U6286E8* f1c4;                // +0x1C4 transport
+    int DropId() {
+        int id = -1;
+        switch (res_4c) {
+        case 2:
+            id = 0x248;
+            break;
+        case 3:
+            id = 0x248;
+            break;
+        case 56:
+            id = 0x248;
+            break;
+        case 1:
+            id = 0x232;
+            break;
+        case 0:
+            id = 0x44;
+            break;
+        }
+        return id;
+    }
+};
+class C_vt6286E8_5426A0 : public RGE_Action {
+public:
+    RGE_Task* Type() { return this->task_30; }
+    U6286E8* Unit() { return (U6286E8*)actor_08; }
+    int DropId() {
+        int id = -1;
+        switch (Unit()->res_4c) {
+        case 2:
+            id = 0x248;
+            break;
+        case 3:
+            id = 0x248;
+            break;
+        case 56:
+            id = 0x248;
+            break;
+        case 1:
+            id = 0x232;
+            break;
+        case 0:
+            id = 0x44;
+            break;
+        }
+        return id;
+    }
+    int MoveTo_5426A0(U6286E8* o, float x, float y, float z);
+    int Work_542800(U6286E8* o, float x, float y, float z);
+};
+
+#endif
+
+// ---- from Source/sim/C_cluster_542410.cpp
+// C_cluster_542410 — bodies moved out of free_sim.cpp by owner evidence
+// (class map or same-class address neighbours); declarations are local views.
+#include "Function.hpp"
+#include "C_cluster_542410.hpp"
+#include "matched_mem.h"
+#include "C_cluster_520720.hpp"
+#include <math.h>
+#include "sim/Aa53F020.hpp"
+#include "sim/Bb53F020.hpp"
+#include "sim/Cc53F020.hpp"
+#include "sim/Bb53F040.hpp"
+#include "sim/Cb53F040.hpp"
+
+// 0x542410 — work rate for a carrying class-4 unit by resource (+0x4C):
+// the world rate table (+0x44) has one column set for the listed builder /
+// shore types and one for the rest; 0 when not carrying or no match.
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+class T542410Rates {
+public:
+    char pad_0000[0x1904];
+    int r1904, pad_1908, r190c, pad_1910, r1914;     // +0x1904..
+    char pad_1918[0x1e78 - 0x1918];
+    int r1e78;                    // +0x1E78
+    char pad_1e7c[0x1e8c - 0x1e7c];
+    int r1e8c, pad_1e90, r1e94, r1e98, pad_1e9c, r1ea0;   // +0x1E8C..
+    char pad_1ea4[0x2288 - 0x1ea4];
+    int r2288, r228c;             // +0x2288
+};
+#include "engine-late/C_vt62D238.hpp"   // folded: T542410World
+#include "ui/C_vt621200.hpp"   // folded: T542410Master
+class T542410Unit {
+public:
+    char pad_00[8];
+    RGE_Master_Static_Object* master_08;     // +0x08
+    char pad_0c[0x44 - 0x0c];
+    float carry_44;               // +0x44
+    char pad_48[0x4c - 0x48];
+    short res_4c;                 // +0x4C
+};
+static inline T542410Rates* Rates542410() { return ((T542410Rates*)g_game_6645c4->world_41C->sprites_44); }
+
+// 0x542660 — helper test then nested field at +0xc8.
+#include "sim/C_cluster_542410.hpp"
+
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x541250)
+C_vt6286E8_541250::C_vt6286E8_541250(int file, int unit)
+    : T541250Action(file, unit, 1)
+{
+    code_04 = 0x7a;
+    sub_4BE980(file, &target_id_40, 4);
+}
+#endif
+
+MATCH_FUNC(0x5412C0)
+TRIBE_Action_Loot* TRIBE_Action_Loot::D_5412C0(int flags)
+{
+    ((Td5413b0*)this)->Other_5413b0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5412E0)
+C_vt6286E8_5412E0::C_vt6286E8_5412E0(int unit, RGE_Task* type, T541250Target* target)
+    : T541250Action(unit, 1)
+{
+    type_30 = type;
+    code_04 = 0x7a;
+    Hook_409AD0(target);
+    if (target) {
+        x_20 = target->x_38;
+        y_24 = target->y_3c;
+        z_28 = target->z_40;
+        target_id_40 = target->master_08->id_10;
+    }
+    if (type_30->gatherType_30 == 1 && unit_08->Get_52BDA0()) {
+        unit_08->Get_52BDA0()->SetOrder_412BE0(0x2db);
+        unit_08->Get_52BDA0()->SetAction_412BF0(0x277);
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+MATCH_FUNC(0x5413B0)
+C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
+{
+    ((TRIBE_Action_Loot*)this)->Release_5429A0(1);
+    if (type_30->gatherType_30 == 1 && unit_08->Get_52BDA0()) {
+        RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
+        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
+    }
+}
+#endif
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x541440)
 void TRIBE_Action_Loot::Activate_541440(char a)
 {
@@ -289,26 +468,9 @@ void TRIBE_Action_Loot::Activate_541440(char a)
     }
     SetState_4015F0(3);
 }
+#endif
 
-// 0x5415A0 — vtable +0x5C: store the state; 3 reports 0x202/0x261 for
-// kind-0 types with +0x28 set and waits 10 s, 2/1/13/14 idle the unit
-// (0x542680 task; 2 also drops both targets and the goal), 11/15 / 4 queue a
-// move to the goal point / target (range type +0x24), 6 starts the work task
-// (0x542660), 7 releases the work target and starts the type's +0x38 task,
-// 8 heads for the nearest own drop site for the carried resource (no site ->
-// report 0x203/0x261, state 2; empty-handed -> state 3).
-class RGE_Static_Object;
-class T5415A0Sites { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
-#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
-#include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
-#include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
-class T5415A0Move {
-public:
-    T5415A0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
-    T5415A0Move(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
-    void SetByte_409E10(unsigned char v);
-    char pad_00[0x44];
-};
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5415A0)
 void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
 {
@@ -423,28 +585,9 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
         break;
     }
 }
+#endif
 
-// 0x541A80 — vtable +0x28 update of the work/gather action: drop vanished or
-// dead targets, then run the state machine (3 wait/notify, 11/15 queued-move
-// status, 4 approach, 6 face, 7 work: take resource from the target into the
-// unit's carry, 8 return/drop at the site, 13 failed).
-// WIP (full size, same block layout): three register-choice misses left.
-// (a) state-11 inner case 1/2/5 SetCode(3) loads the vptr into eax (orig edx),
-// so VC6 cross-jumps the 'retry' SetCode(3) there (long jne) instead of into
-// case 6's copy (+4 bytes). (b) else branch (res != 0xC): the (short)u->f44
-// gives movsx ecx,ax (orig eax), flipping eax/edx in the next 8 vtable loads
-// (incl. the state-8 Status/Stop copies). (c) state 8's !target2_14 SetCode(8)
-// stays inline; the orig cross-jumps it into state 7's copy (a goto in either
-// direction makes VC6 lay the shared block in case 8). Fixed so far: case 3
-// goto retry, if/else got arms (VC6 tail-duplicates SetCode(8)), local su keeps
-// the 3/4/5 Stop copy apart from the dist>1 copy. permute.py: no real gain.
-// Batch 46: (a) is one round-robin pick missing between the 0xF copy (edx) and
-// the 1/2/5 SetCode(3) (orig edx too, so a block VC6 later deletes sits there
-// in the original). Writing the retry code out in state-11 case 3 gives that
-// pick (SetCode(3) -> edx, its retry SetCode(3) jumps into case 6's copy like
-// the original) but its SetCode(0xd) copy then survives and case 4's retry
-// merges into it: net worse (normalized diff 107 -> 135), reverted.
-extern int __cdecl rand_5FCA45();
+#ifndef MATCHED_NATIVE
 // W11: `SetState_5C(3); break;` for the state-11 1/2/5 copy: the retry copy still
 // merges into it (232). Recommend park.
 // WIP: 24 instructions differ (was 43; permute: kept parens around t->f44 for gain; removed neutral pads, restored timer expand, kind comm, and amt if formatting). Left: register/scheduling differences.
@@ -738,109 +881,66 @@ char TRIBE_Action_Loot::Update_541A80()
     }
     return 0;
 }
+#endif
 
-// 0x5429A0 — drop the carried resource (unit slot +0x88) unless the unit
-// still works the target's matching resource (kind-0 types only).
-// As 0x54A720: the `i != -1` arm falls through to the final drop (VC6
-// duplicates that short tail back into the arm).
-MATCH_FUNC(0x5429A0)
-void TRIBE_Action_Loot::Release_5429A0(int all)
+MATCH_FUNC(0x542410)
+int C_cluster_542410::Rate_542410()
 {
-    T5429A0Unit* u = (T5429A0Unit*)actor_08;
-    if (!(u->f44 > 0.0f)) {
-        u->Set_88(-1, 0);
-        return;
-    }
-    short r = u->res_4c;
-    if (r == 0x39)
-        return;
-    if (!all) {
-        T5429A0Unit* t = (T5429A0Unit*)target_10;
-        if (t && task_30->gatherType_30 == 0) {
-            if (t->res_4c == 0xc) {
-                short i = t->Group_536FF0(r);
-                if (i != -1) {
-                    if (t->carry_170[i] > 0)
-                        return;
-                }
-            } else if (r == t->res_4c) {
-                return;
+    T542410Unit* u = unit_08;
+    if (u->carry_44 > 0.0f && u->master_08->cls_16 == 4) {
+        short id = u->master_08->id_10;
+        if (id != 0x53 && id != 0x7b && id != 0x7c && id != 0x7a && id != 0x103 && id != 0x78
+            && id != 0x38 && id != 0x243 && id != 0x250 && id != 0x76 && id != 0x9c) {
+            switch (u->res_4c) {
+            case 1:
+                return Rates542410()->r1ea0;
+            case 2:
+                return Rates542410()->r1e8c;
+            case 56:
+                return Rates542410()->r1e94;
+            case 3:
+                return Rates542410()->r228c;
+            case 0:
+                return Rates542410()->r1e98;
+            }
+        } else {
+            switch (u->res_4c) {
+            case 1:
+                return Rates542410()->r190c;
+            case 2:
+                return Rates542410()->r1914;
+            case 56:
+                return Rates542410()->r1e78;
+            case 3:
+                return Rates542410()->r2288;
+            case 0:
+                return Rates542410()->r1904;
             }
         }
     }
-    ((T5429A0Unit*)actor_08)->Set_88(-1, 0);
+    return 0;
 }
-#endif
+
+// 0x542680 — helper test then nested field at +0x18.
+MATCH_FUNC(0x542660)
+int C_cluster_542410::M_542660()
+{
+    int r = (this)->Rate_542410();
+    if (r)
+        return r;
+    return ((Cc53F020*)((*(Aa53F020 **)&this->unit_08))->field_08)->field_c8;
+}
+
+MATCH_FUNC(0x542680)
+int C_cluster_542410::M_542680()
+{
+    int r = (this)->Rate_542410();
+    if (r)
+        return r;
+    return ((Cb53F040*)((*(Aa53F020 **)&this->unit_08))->field_08)->field_18;
+}
 
 #ifndef MATCHED_NATIVE
-// 0x5426A0 — vtable +0x30: a drop site of the unit's player (type 0x6D or
-// the carried resource's site, through a transport's +0x1C4) while carrying
-// (code 8 via slot +0x58); else move to the point (code 0xF). Kind-0 types
-// also drop the work target.
-#include "sim/TActionView.hpp"
-#include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class U6286E8 {
-public:
-    char pad_00[8];
-    RGE_Master_Static_Object* master_08;     // +0x08
-    void* owner_0c;               // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c, z_40;       // +0x38
-    float carry_44;               // +0x44
-    char pad_48[0x4c - 0x48];
-    short res_4c;                 // +0x4C
-    char pad_4e[0x1c4 - 0x4e];
-    U6286E8* f1c4;                // +0x1C4 transport
-    int DropId() {
-        int id = -1;
-        switch (res_4c) {
-        case 2:
-            id = 0x248;
-            break;
-        case 3:
-            id = 0x248;
-            break;
-        case 56:
-            id = 0x248;
-            break;
-        case 1:
-            id = 0x232;
-            break;
-        case 0:
-            id = 0x44;
-            break;
-        }
-        return id;
-    }
-};
-class C_vt6286E8_5426A0 : public RGE_Action {
-public:
-    RGE_Task* Type() { return this->task_30; }
-    U6286E8* Unit() { return (U6286E8*)actor_08; }
-    int DropId() {
-        int id = -1;
-        switch (Unit()->res_4c) {
-        case 2:
-            id = 0x248;
-            break;
-        case 3:
-            id = 0x248;
-            break;
-        case 56:
-            id = 0x248;
-            break;
-        case 1:
-            id = 0x232;
-            break;
-        case 0:
-            id = 0x44;
-            break;
-        }
-        return id;
-    }
-    int MoveTo_5426A0(U6286E8* o, float x, float y, float z);
-    int Work_542800(U6286E8* o, float x, float y, float z);
-};
 // WIP: register roles only (as 0x549480): the DropId result should take ecx
 // and the unit ebp; ours swaps them (permuter --types: no gain).
 MATCH_FUNC(0x5426A0)
@@ -874,7 +974,9 @@ int C_vt6286E8_5426A0::MoveTo_5426A0(U6286E8* o, float x, float y, float z)
     SetState_4015F0(0xf);
     return 1;
 }
+#endif
 
+#ifndef MATCHED_NATIVE
 // 0x542800 — vtable +0x2C: work on object o: a drop site of the unit's player
 // (as 0x5426A0, code 8); any other object becomes the work target (code 4,
 // releasing the old one through 0x5429A0); no object moves (code 0xF).
@@ -939,5 +1041,39 @@ int C_vt6286E8_5426A0::Work_542800(U6286E8* o, float x, float y, float z)
         SetTarget_402960(0);
     SetState_4015F0(0xf);
     return 1;
+}
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x5429A0 — drop the carried resource (unit slot +0x88) unless the unit
+// still works the target's matching resource (kind-0 types only).
+// As 0x54A720: the `i != -1` arm falls through to the final drop (VC6
+// duplicates that short tail back into the arm).
+MATCH_FUNC(0x5429A0)
+void TRIBE_Action_Loot::Release_5429A0(int all)
+{
+    T5429A0Unit* u = (T5429A0Unit*)actor_08;
+    if (!(u->f44 > 0.0f)) {
+        u->Set_88(-1, 0);
+        return;
+    }
+    short r = u->res_4c;
+    if (r == 0x39)
+        return;
+    if (!all) {
+        T5429A0Unit* t = (T5429A0Unit*)target_10;
+        if (t && task_30->gatherType_30 == 0) {
+            if (t->res_4c == 0xc) {
+                short i = t->Group_536FF0(r);
+                if (i != -1) {
+                    if (t->carry_170[i] > 0)
+                        return;
+                }
+            } else if (r == t->res_4c) {
+                return;
+            }
+        }
+    }
+    ((T5429A0Unit*)actor_08)->Set_88(-1, 0);
 }
 #endif

@@ -3924,14 +3924,14 @@
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/sim/C_vt61C8E4.cpp": 1,
-    "Source/sim/C_vt6286E8.cpp": 8,
-    "Source/sim/tribe_action_build.cpp": 1
+    "Source/sim/tribe_action_build.cpp": 1,
+    "Source/sim/tribe_action_loot.cpp": 8
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C8E4.cpp",
-    "Source/sim/C_vt6286E8.cpp",
-    "Source/sim/tribe_action_build.cpp"
+    "Source/sim/tribe_action_build.cpp",
+    "Source/sim/tribe_action_loot.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -10215,9 +10215,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_cluster_542410.cpp",
+   "primary_file": "Source/sim/tribe_action_loot.cpp",
    "owner_files": {
-    "Source/sim/C_cluster_542410.cpp": 3
+    "Source/sim/tribe_action_loot.cpp": 3
    },
    "other_files": [],
    "staged_files": [],

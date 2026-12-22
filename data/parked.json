@@ -838,7 +838,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x541A80": {
-  "file": "Source/sim/C_vt6286E8.cpp",
+  "file": "Source/sim/tribe_action_loot.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 11 (see the WIP note)",
   "remaining": "see the WIP note; plain cap = t->f44 gives 38 (w4: two exits as break, 26 -> 21)",

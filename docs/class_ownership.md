@@ -149,7 +149,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62819C` | sim | 0x62819C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/tribe_action_build.cpp | 24/24 |
 | `C_vt628280` | sim | 0x628280 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tribe_action_kidnap.cpp | 25/25 |
 | `C_vt628368` | sim | 0x628368 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_convert.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
-| `C_vt6286E8` | sim | 0x6286E8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/C_vt6286E8.cpp, Source/sim/tribe_action_build.cpp | 26/26 |
+| `C_vt6286E8` | sim | 0x6286E8 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/tribe_action_build.cpp, Source/sim/tribe_action_loot.cpp | 26/26 |
 | `C_vt628998` | sim | 0x628998 | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/tribe_action_build.cpp, Source/sim/tribe_action_housing.cpp, Source/ui/C_pnl_btn.cpp | 24/24 |
 | `C_vt6289FC` | sim | 0x6289FC | Source/app/rge_action_list.cpp | Source/sim/tu_545050.cpp | 9/9 |
 | `C_vt628A9C` | sim | 0x628A9C | Source/app/C_vt61C524.cpp | Source/app/C_vt61C62C.cpp, Source/sim/C_vt61C8E4.cpp, Source/sim/tribe_action_auto_convert.cpp, Source/sim/tribe_action_deposit.cpp, Source/sim/tribe_action_pickup.cpp | 25/25 |

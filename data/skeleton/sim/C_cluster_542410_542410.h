@@ -6,7 +6,7 @@
 
 class C_cluster_542410 {
 public:
-    void method_000();  // sub_542410 [matched] — Source/sim/C_cluster_542410.cpp
-    void method_001();  // sub_542660 [matched] — Source/sim/C_cluster_542410.cpp
-    void method_002();  // sub_542680 [matched] — Source/sim/C_cluster_542410.cpp
+    void method_000();  // sub_542410 [matched] — Source/sim/tribe_action_loot.cpp
+    void method_001();  // sub_542660 [matched] — Source/sim/tribe_action_loot.cpp
+    void method_002();  // sub_542680 [matched] — Source/sim/tribe_action_loot.cpp
 };

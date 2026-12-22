@@ -211,7 +211,7 @@ TU203  53F310-540750  low     Source/sim/tribe_action_convert.cpp  [inferred: co
 TU204  540750-540C10  low     Source/sim/C_vt628448.cpp(7), Source/sim/C_cluster_403DC0.cpp(1)  [current]
 TU205  540C10-541020  medium  Source/sim/tribe_action_discovery.cpp  [inferred: core vt:0x628528 TRIBE_Action_Discovery]
 TU206  541020-541250  medium  Source/sim/tribe_action_deselect_when_tasked.cpp  [inferred: core vt:0x628608 TRIBE_Action_Deselect_When_Tasked]
-TU207  541250-542A50  medium  Source/sim/C_vt6286E8.cpp(10), Source/sim/C_cluster_542410.cpp(3)  [current]
+TU207  541250-542A50  medium  Source/sim/tribe_action_loot.cpp  [inferred: core vt:0x6286E8 TRIBE_Action_Loot]
 TU208  542A50-5431C0  medium  Source/sim/tribe_action_heal.cpp  [inferred: core vt:0x6287CC TRIBE_Action_Heal]
 TU209  5431C0-544CF0  medium  Source/sim/tribe_action_hunt.cpp  [inferred: core vt:0x6288B8 TRIBE_Action_Hunt]
 TU210  544CF0-545050  medium  Source/sim/tribe_action_housing.cpp  [inferred: core vt:0x628998 TRIBE_Action_Housing]

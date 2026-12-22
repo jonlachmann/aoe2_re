@@ -11594,7 +11594,9 @@
    "0x5426A0",
    "0x542800",
    "0x5429A0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_loot.cpp",
+  "path_name": "inferred: core vt:0x6286E8 TRIBE_Action_Loot"
  },
  "TU208": {
   "kind": "game",

@@ -52507,7 +52507,7 @@
     "address": "0x5412C0",
     "name": "sub_5412C0",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x4097C0",
@@ -52549,7 +52549,7 @@
     "address": "0x541440",
     "name": "sub_541440",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x409A40",
@@ -52567,7 +52567,7 @@
     "address": "0x541A80",
     "name": "sub_541A80",
     "state": "wip",
-    "file": "Source/sim/C_vt6286E8.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x54BE10",
@@ -52579,13 +52579,13 @@
     "address": "0x5426A0",
     "name": "sub_5426A0",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x542800",
     "name": "sub_542800",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x409A20",
@@ -52645,7 +52645,7 @@
     "address": "0x5415A0",
     "name": "sub_5415A0",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    }
   ],
   "extra_methods": [
@@ -52653,14 +52653,14 @@
     "address": "0x5413B0",
     "name": "sub_5413B0",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp",
+    "file": "Source/sim/tribe_action_loot.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x5429A0",
     "name": "sub_5429A0",
     "state": "matched",
-    "file": "Source/sim/C_vt6286E8.cpp",
+    "file": "Source/sim/tribe_action_loot.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -78556,19 +78556,19 @@
     "address": "0x542410",
     "name": "sub_542410",
     "state": "matched",
-    "file": "Source/sim/C_cluster_542410.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x542660",
     "name": "sub_542660",
     "state": "matched",
-    "file": "Source/sim/C_cluster_542410.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    },
    {
     "address": "0x542680",
     "name": "sub_542680",
     "state": "matched",
-    "file": "Source/sim/C_cluster_542410.cpp"
+    "file": "Source/sim/tribe_action_loot.cpp"
    }
   ],
   "extra_methods": []
