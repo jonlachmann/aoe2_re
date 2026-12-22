@@ -2562,9 +2562,9 @@
    "methods": 14,
    "owned_methods": 14,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6239A8.cpp",
+   "primary_file": "Source/ui/rge_rmm_script_module.cpp",
    "owner_files": {
-    "Source/ui/C_vt6239A8.cpp": 14
+    "Source/ui/rge_rmm_script_module.cpp": 14
    },
    "other_files": [],
    "staged_files": [],
@@ -2639,9 +2639,9 @@
    "methods": 14,
    "owned_methods": 14,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6239A8.cpp",
+   "primary_file": "Source/ui/rge_rmm_script_module.cpp",
    "owner_files": {
-    "Source/ui/C_vt6239A8.cpp": 9,
+    "Source/ui/rge_rmm_script_module.cpp": 9,
     "Source/ui/tribe_rmm_script_module.cpp": 5
    },
    "other_files": [
@@ -5837,8 +5837,8 @@
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_scr_game.cpp": 14,
     "Source/ui/C_scr_sed.cpp": 1,
-    "Source/ui/C_vt6239A8.cpp": 1,
     "Source/ui/S4CGetBulk.cpp": 1,
+    "Source/ui/rge_rmm_script_module.cpp": 1,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_campaign_game.cpp": 1,
     "Source/ui/tribe_screen_campaign_selection.cpp": 1
@@ -5854,8 +5854,8 @@
     "Source/sim/C_vt62C1E0.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_scr_sed.cpp",
-    "Source/ui/C_vt6239A8.cpp",
     "Source/ui/S4CGetBulk.cpp",
+    "Source/ui/rge_rmm_script_module.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
     "Source/ui/tribe_screen_campaign_game.cpp",
     "Source/ui/tribe_screen_campaign_selection.cpp"
@@ -5947,9 +5947,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6239A8.cpp",
+   "primary_file": "Source/ui/rge_rmm_script_module.cpp",
    "owner_files": {
-    "Source/ui/C_vt6239A8.cpp": 3
+    "Source/ui/rge_rmm_script_module.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -9532,9 +9532,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6239A8.cpp",
+   "primary_file": "Source/ui/rge_rmm_script_module.cpp",
    "owner_files": {
-    "Source/ui/C_vt6239A8.cpp": 2
+    "Source/ui/rge_rmm_script_module.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

@@ -8760,7 +8760,9 @@
    "0x4C8EF0",
    "0x4C94B0",
    "0x4C96D0"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_script_module.cpp",
+  "path_name": "inferred: core vt:0x6239A8 RGE_RMM_Script_Module"
  },
  "TU152": {
   "kind": "game",

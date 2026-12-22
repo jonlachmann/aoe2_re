@@ -6,6 +6,6 @@
 
 class C_cluster_4C77F0 {
 public:
-    void method_000();  // sub_4C77F0 [matched] — Source/ui/C_vt6239A8.cpp
-    void method_001();  // sub_4C7870 [matched] — Source/ui/C_vt6239A8.cpp
+    void method_000();  // sub_4C77F0 [matched] — Source/ui/rge_rmm_script_module.cpp
+    void method_001();  // sub_4C7870 [matched] — Source/ui/rge_rmm_script_module.cpp
 };

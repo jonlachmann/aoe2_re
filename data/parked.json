@@ -153,7 +153,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4C56B0": {
-  "file": "Source/ui/C_vt6239A8.cpp",
+  "file": "Source/ui/rge_rmm_script_module.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "six dead generator-pointer stores into the new-temp slot",
