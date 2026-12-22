@@ -17,7 +17,7 @@ TU009  406460-407360  medium  Source/app/rge_action_missile.cpp  [inferred: core
 TU010  407360-407AA0  medium  Source/app/rge_action_move_to.cpp  [inferred: core vt:0x61CD2C RGE_Action_Move_To]
 TU011  407AA0-408ED0  medium  Source/app/rge_action_object.cpp  [inferred: core vt:0x61CE24 RGE_Action_Object]
 TU012  408ED0-4095A0  medium  Source/app/rge_action_transport.cpp  [inferred: core vt:0x61D1D8 RGE_Action_Transport]
-TU013  4095A0-409E60  low     Source/app/C_vt61C524.cpp(23), Source/app/C_vt61C62C.cpp(3)  [current]
+TU013  4095A0-409E60  low     Source/app/rge_action.cpp  [inferred: core vt:0x61D2C0 RGE_Action]
 TU014  409E60-409F50  low     Source/app/tu_409E60.cpp  [placeholder]
 TU015  409F50-40A190  low     Source/app/tu_409F50.cpp  [placeholder]
 TU016  40A190-40A480  low     Source/app/tu_40A190.cpp  [placeholder]

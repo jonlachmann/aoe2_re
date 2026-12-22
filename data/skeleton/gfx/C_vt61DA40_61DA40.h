@@ -138,8 +138,8 @@ public:
     virtual void slot_128();  // slot +0x200: sub_41A090 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_129();  // slot +0x204: sub_474810 [matched] — Source/ui/rge_master_animated_object.cpp
     virtual void slot_130();  // slot +0x208: sub_407C20 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_131();  // slot +0x20C: sub_409A10 [matched] — Source/app/C_vt61C62C.cpp
-    virtual void slot_132();  // slot +0x210: sub_409A10 [matched] — Source/app/C_vt61C62C.cpp
+    virtual void slot_131();  // slot +0x20C: sub_409A10 [matched] — Source/app/rge_action.cpp
+    virtual void slot_132();  // slot +0x210: sub_409A10 [matched] — Source/app/rge_action.cpp
     virtual void slot_133();  // slot +0x214: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_134();  // slot +0x218: sub_52C6A0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_135();  // slot +0x21C: sub_407B40 [matched] — Source/app/rge_action_object.cpp

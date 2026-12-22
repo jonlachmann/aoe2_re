@@ -10,9 +10,9 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
+    "Source/app/rge_action.cpp": 14,
     "Source/app/rge_action_attack.cpp": 10,
     "Source/sim/tu_5C5330.cpp": 1
    },
@@ -32,16 +32,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 18,
     "Source/app/rge_action_bird.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_bird.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -58,16 +56,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/app/rge_action_enter.cpp": 5,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_enter.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -84,16 +80,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 18,
     "Source/app/rge_action_explore.cpp": 4,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_explore.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -110,15 +104,13 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/rge_action_gather.cpp": 7,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_trade.cpp"
    ],
@@ -134,17 +126,15 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 16,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 19,
     "Source/app/rge_action_guard.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_guard.cpp",
     "Source/sim/C_vt61C9D4.cpp",
     "Source/sim/rge_action_gather.cpp",
@@ -179,17 +169,15 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/app/rge_action_make.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_make.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_build.cpp",
@@ -207,15 +195,13 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/app/rge_action_missile.cpp": 6,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_missile.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
@@ -231,16 +217,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/app/rge_action_move_to.cpp": 6,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_move_to.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -287,16 +271,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 17,
     "Source/app/rge_action_transport.cpp": 6,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_transport.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_trade.cpp"
@@ -313,16 +295,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 17,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 20,
     "Source/app/rge_action_object.cpp": 1,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/sim/C_vt61C9D4.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -786,9 +766,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61DA40.cpp": 4,
+    "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 88,
     "Source/app/rge_animated_object.cpp": 25,
     "Source/sim/C_vt627094.cpp": 37,
@@ -799,9 +779,9 @@
     "Source/ui/rge_master_animated_object.cpp": 12
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -1465,9 +1445,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61DA40.cpp": 4,
+    "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 88,
     "Source/app/rge_animated_object.cpp": 22,
     "Source/gfx/C_vt6205D0.cpp": 7,
@@ -1479,9 +1459,9 @@
     "Source/ui/rge_master_animated_object.cpp": 12
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/gfx/C_vt6205D0.cpp",
     "Source/sim/C_vt627094.cpp",
@@ -1829,9 +1809,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 1,
     "Source/app/C_vt61CE24.cpp": 76,
     "Source/app/C_vt61DA40.cpp": 1,
+    "Source/app/rge_action.cpp": 1,
     "Source/app/rge_action_object.cpp": 60,
     "Source/app/rge_animated_object.cpp": 9,
     "Source/sim/C_vt627094.cpp": 31,
@@ -1842,8 +1822,8 @@
     "Source/ui/rge_master_animated_object.cpp": 5
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_action.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
@@ -3487,9 +3467,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61DA40.cpp": 3,
+    "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 87,
     "Source/app/rge_animated_object.cpp": 17,
     "Source/sim/C_vt627094.cpp": 45,
@@ -3500,9 +3480,9 @@
     "Source/ui/rge_master_animated_object.cpp": 13
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -3606,9 +3586,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/C_vt61CE24.cpp": 8,
     "Source/app/C_vt61DA40.cpp": 4,
+    "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 87,
     "Source/app/rge_animated_object.cpp": 17,
     "Source/app/tu_53CBC0.cpp": 1,
@@ -3620,9 +3600,9 @@
     "Source/ui/rge_master_animated_object.cpp": 13
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/app/tu_53CBC0.cpp",
     "Source/sim/C_vt627094.cpp",
@@ -3644,15 +3624,13 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_auto_convert.cpp": 7
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_auto_convert.cpp"
    ],
@@ -3668,15 +3646,13 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 1,
+    "Source/app/rge_action.cpp": 15,
     "Source/sim/tribe_action_build.cpp": 8,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tribe_action_trade.cpp"
    ],
@@ -3692,15 +3668,13 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
     "Source/sim/tribe_action_kidnap.cpp": 8
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
     "Source/sim/tribe_action_kidnap.cpp"
    ],
@@ -3716,15 +3690,13 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/sim/tribe_action_convert.cpp": 6,
     "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_convert.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
@@ -3740,17 +3712,15 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/sim/C_vt628448.cpp": 3,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt628448.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
@@ -3768,16 +3738,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_discovery.cpp": 4,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_discovery.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -3794,16 +3762,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 18,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_deselect_when_tasked.cpp": 3,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_deselect_when_tasked.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -3820,16 +3786,14 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tribe_action_loot.cpp": 8,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tribe_action_loot.cpp",
     "Source/sim/tribe_action_trade.cpp"
@@ -3846,16 +3810,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 15,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 18,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_heal.cpp": 4,
     "Source/sim/tu_5C5330.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_heal.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -3872,15 +3834,13 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 1,
+    "Source/app/rge_action.cpp": 15,
     "Source/sim/rge_action_gather.cpp": 2,
     "Source/sim/tribe_action_hunt.cpp": 7
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_hunt.cpp"
    ],
@@ -3896,16 +3856,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tribe_action_housing.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tribe_action_housing.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -3942,17 +3900,15 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
     "Source/sim/tribe_action_deposit.cpp": 6,
     "Source/sim/tribe_action_pickup.cpp": 1,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
     "Source/sim/tribe_action_deposit.cpp",
     "Source/sim/tribe_action_pickup.cpp",
@@ -3970,15 +3926,13 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_make_obj.cpp": 7,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_make_obj.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
@@ -3994,16 +3948,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
     "Source/sim/tribe_action_pickup.cpp": 7,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
     "Source/sim/tribe_action_pickup.cpp",
     "Source/sim/tribe_action_trade.cpp"
@@ -4020,16 +3972,14 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/rge_action_gather.cpp": 1,
     "Source/sim/tribe_action_off_map_trade.cpp": 6,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/rge_action_gather.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/sim/tribe_action_trade.cpp"
@@ -4046,17 +3996,15 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/app/rge_action_attack.cpp": 1,
     "Source/sim/tribe_action_discovery.cpp": 1,
     "Source/sim/tribe_action_pack.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_attack.cpp",
     "Source/sim/tribe_action_discovery.cpp",
     "Source/sim/tribe_action_pack.cpp",
@@ -4074,15 +4022,13 @@
    "methods": 24,
    "owned_methods": 24,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 13,
-    "Source/app/C_vt61C62C.cpp": 1,
+    "Source/app/rge_action.cpp": 14,
     "Source/sim/tribe_action_repair.cpp": 9,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_repair.cpp",
     "Source/sim/tribe_action_trade.cpp"
    ],
@@ -4098,16 +4044,14 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/C_vt628FE4.cpp": 8,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
     "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt628FE4.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
     "Source/sim/tribe_action_trade.cpp"
@@ -4124,16 +4068,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/C_vt61C9D4.cpp": 1,
     "Source/sim/C_vt6290C4.cpp": 6,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt61C9D4.cpp",
     "Source/sim/C_vt6290C4.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -4150,14 +4092,12 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_trade.cpp": 9
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
@@ -4172,16 +4112,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/app/rge_action_attack.cpp": 1,
     "Source/sim/tribe_action_unpack_attack.cpp": 6,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_attack.cpp",
     "Source/sim/tribe_action_unpack_attack.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -4198,17 +4136,15 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 2,
+    "Source/app/rge_action.cpp": 16,
     "Source/sim/tribe_action_build.cpp": 2,
     "Source/sim/tribe_action_trade.cpp": 1,
     "Source/sim/tribe_action_transform.cpp": 4,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tribe_action_trade.cpp",
     "Source/sim/tribe_action_transform.cpp",
@@ -4226,16 +4162,14 @@
    "methods": 25,
    "owned_methods": 25,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61C524.cpp",
+   "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
-    "Source/app/C_vt61C524.cpp": 14,
-    "Source/app/C_vt61C62C.cpp": 3,
+    "Source/app/rge_action.cpp": 17,
     "Source/sim/C_vt629458.cpp": 5,
     "Source/sim/tribe_action_build.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp",
     "Source/sim/C_vt629458.cpp",
     "Source/sim/tribe_action_build.cpp",
     "Source/sim/tu_5C5330.cpp"
@@ -6165,11 +6099,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/tribe_action_kidnap.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 1,
+    "Source/app/rge_action.cpp": 1,
     "Source/sim/tribe_action_kidnap.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp"
+    "Source/app/rge_action.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -6185,11 +6119,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/C_vt627094.cpp",
    "owner_files": {
-    "Source/app/C_vt61C62C.cpp": 1,
+    "Source/app/rge_action.cpp": 1,
     "Source/sim/C_vt627094.cpp": 2
    },
    "other_files": [
-    "Source/app/C_vt61C62C.cpp"
+    "Source/app/rge_action.cpp"
    ],
    "staged_files": [],
    "split": true

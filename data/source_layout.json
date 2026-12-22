@@ -639,7 +639,9 @@
    "0x409E10",
    "0x409E20",
    "0x409E40"
-  ]
+  ],
+  "path": "Source/app/rge_action.cpp",
+  "path_name": "inferred: core vt:0x61D2C0 RGE_Action"
  },
  "TU014": {
   "kind": "game",
