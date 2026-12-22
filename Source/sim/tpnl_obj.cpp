@@ -1018,7 +1018,9 @@ void TRIBE_Panel_Object::Draw_5A7950()
 // every form with frame 0x90 (ty everywhere, `y + off` everywhere, ty top + `y + off + 0xe` bottom, ty
 // at function scope, 24 combos) is 55: ralog has the (int)y and y+off temps (or ty) at prio 240 taking
 // esi/ebp before off (176), which then splits. Left: lower ty's priority below off's.
-WIP_FUNC(0x5A9040)
+// 2026-12-22 wave 8: MATCH with a drawn-row counter, `y + n * 0xe` / `y + (n + 1) * 0xe` (the
+// original's ebp is C2's strength-reduced n * 0xe, not a hand-stepped offset).
+MATCH_FUNC(0x5A9040)
 void TRIBE_Panel_Object::DrawScore_5A9040()
 {
 #ifndef MATCHED_NATIVE
@@ -1037,7 +1039,7 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
         short x1 = x_0c + 3;
         short x2 = x_0c + 0x5a;
         short y = y_10 - 1;
-        int off = 0;
+        int n = 0;
         for (int i = 1; i < 9; i++) {
             int p = g_game_6645c4->Get_422210(i);
             if (p <= 0 || p >= g_game_6645c4->world_41C->player_count_48)
@@ -1057,12 +1059,11 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
             }
             SetTextColor(render_area_20->DC_38, color);
             strcpy(name, g_comm_handler_664520->PlayerName_42DB70(i));
-            int ty = y + off;
-            TextOutA(render_area_20->DC_38, x1, ty, name, strlen(name));
+            TextOutA(render_area_20->DC_38, x1, y + n * 0xe, name, strlen(name));
             ((Sprintf524130a)sub_5FCE14)(name, "%d", ((O5AADPc*)pl->score_84)->Get_4A2060());
-            SetRect(rect, x2, y + off, width_14 + x_0c - 3, ty + 0xe);
+            SetRect(rect, x2, y + n * 0xe, width_14 + x_0c - 3, y + (n + 1) * 0xe);
             DrawTextA(render_area_20->DC_38, name, -1, rect, 0x22);
-            off += 0xe;
+            n++;
         }
         SelectObject(render_area_20->DC_38, font);
         render_area_20->ReleaseDC_45FEA0("tpnl_obj::draw_score");
