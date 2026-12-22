@@ -1362,6 +1362,10 @@ bool RGE_Map::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1
 // N 11 -> 12), but the nx store then sits there instead of with ny/cnt at the top and `(ny + nx) * 2` adds
 // into nx's register: a statement-order change, not taken. Same lever wanted without moving the store:
 // a chained/combined init (8..15), a capExt local (8, 11), named e-field temps (fold, 8): no.
+// 2026-12-22 wave 8 (8): prioscan again: `_np$=-3` is a MATCH. prio.sh: np = +14 (def, entry block N=7)
+// +16 (loop preheader) -N per block it is only live through (the strength-reduced copy loop at bw=2, the
+// two free tests/calls) +6 (final store, N=3); it needs -4. Named oe/op before the frees, ev/pv in the copy
+// loop and inline FreeIf/ExtAt/PairAt helpers add no range (folded copies, no call result): 8.
 WIP_FUNC(0x47CDF0)
 int RGE_Map::AddExtent_47CDF0(int x, int y, int x0, int y0, int x1, int y1)
 {

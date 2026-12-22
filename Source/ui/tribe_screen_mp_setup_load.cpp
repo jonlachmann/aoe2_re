@@ -271,6 +271,8 @@ void TRIBE_Screen_MP_Setup_Load::ShowSavedSettings_4F3830()
 // original's entry (this stays in ecx and its [esp+0x1c] home, the row base ebx). Not the original's
 // shape in that arm (it loads the cd label's vtable into ebp before the M_421860 call, i.e. the
 // nested call), so the real lever is elsewhere; left: st in ebp+spill, p/slot roles, the arm itself.
+// 2026-12-22 wave 8 (71): inline wrappers for the two st==2 call results (Cd/Nm, `$T` ranges) give the
+// same 71 and the same arg-first order as the named cd/nm; `TRIBE_Game* g = g_game_6645c4;` copies fold (152).
 WIP_FUNC(0x4F3B70)
 void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
 {

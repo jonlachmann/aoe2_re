@@ -6151,6 +6151,10 @@ void TRIBE_Game::Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3)
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 8 (6): the final arm's original order is shift (ebx), alt (ebp), ctrl (edi) like the
+// three other GetString copies, which the original keeps apart; naming s/a/c in that order (or in all three
+// copies, or plain inline args) gives that arm exactly but the scan-else copy then cross-jumps into it (12).
+// A return-placement product over the four copies (2^4 x named/current): 6 at best.
 WIP_FUNC(0x5BCAD0)
 char* Cv_5BCAD0::KeyName_5BCAD0(int key, int ctrl, int alt, int shift)
 {

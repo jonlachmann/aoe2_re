@@ -1559,6 +1559,8 @@ extern "C" double __cdecl sqrt(double v);
 // while the ebx zero web still reaches the 9.18 clear) and every later rr pick is one off.
 // Lever still needed: that split without the zero web (loop1 alone: 72; memset 9.17 + loop: 26).
 #pragma intrinsic(memset)
+// 2026-12-22 wave 8 (26): ifswap's `if (version < 9.13f) {memsets} else {loop}` scores 17 but lays the
+// memset arm first (the original jumps to it after the loop arm, as written now): not taken.
 WIP_FUNC(0x59BC60)
 C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     : B59BC60(fd, g, a3), view_1068(0)
