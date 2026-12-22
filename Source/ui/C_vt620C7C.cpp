@@ -278,19 +278,6 @@ public:
     char pad_04[0x180 - 4];
 };
 
-MATCH_FUNC(0x4778B0)
-void RGE_Master_Moving_Object::Dtor_4778B0()
-{
-    *(void**)this = (void*)0x621110;
-    sub_474AB0();
-}
-MATCH_FUNC(0x477C60)
-void Sb477C60::M_477C60(int a1)
-{
-    ((Ta474CB0*)this)->Other_474CB0(a1);
-    sub_4BEBD0(a1, (char*)this + 0xd0, 4);
-}
-
 #include "ui/C_vt621200.hpp"
 MATCH_FUNC(0x477DD0)
 RGE_Master_Static_Object* RGE_Master_Static_Object::D_477DD0(int flags)
@@ -378,45 +365,6 @@ MATCH_FUNC(0x47ADA0)
 int S47GetBulk::Get_47ADA0()
 {
     return *(int*)((char*)this + 0xa8);
-}
-
-// 0x477C90 — vtable +0x14: serialize node ids (+0xC8/+0xCC at +0x72, or -1)
-// then the raw +0xD0..+0xF4 state block through cdecl 0x4BEBD0.
-// `short` locals give the raw `mov ax`/`mov cx` field loads; the ternaries share
-// the -1 register between the two ids.
-MATCH_FUNC(0x477C90)
-void RGE_Master_Moving_Object::Save_477C90(int stream)
-{
-    short c8 = walk_graphic_C8 ? walk_graphic_C8->field_72 : -1;
-    short cc = run_graphic_CC ? run_graphic_CC->field_72 : -1;
-    ((T474CE0*)this)->M_474CE0(stream);
-    sub_4BEBD0(stream, &c8, 2);
-    sub_4BEBD0(stream, &cc, 2);
-    sub_4BEBD0(stream, &turn_speed_D0, 4);
-    sub_4BEBD0(stream, &old_size_class_D4, 1);
-    sub_4BEBD0(stream, &trail_unit_D6, 2);
-    sub_4BEBD0(stream, &trail_options_D8, 1);
-    sub_4BEBD0(stream, &trail_spacing_DC, 4);
-    sub_4BEBD0(stream, &old_move_algorithm_E0, 1);
-    sub_4BEBD0(stream, &turn_radius_E4, 4);
-    sub_4BEBD0(stream, &turn_radius_speed_E8, 4);
-    sub_4BEBD0(stream, &max_yaw_moving_EC, 4);
-    sub_4BEBD0(stream, &stationary_yaw_time_F0, 4);
-    sub_4BEBD0(stream, &max_yaw_stationary_F4, 4);
-}
-
-// 0x477AA0 — vtable +0x60: store the radius and its reciprocal (or the max
-// float when zero). The constants are literals: the rdata globals
-// (0x61C584 = 0.0f, 0x62117C = 2*pi) alias the +0xF0 store and keep the
-// compare below it.
-MATCH_FUNC(0x477AA0)
-void RGE_Master_Moving_Object::SetStationaryYawTime_477AA0(float v)
-{
-    stationary_yaw_time_F0 = v;
-    if (v == 0.0f)
-        max_yaw_stationary_F4 = 3.40282347e38f;
-    else
-        max_yaw_stationary_F4 = 6.2831855f / v;
 }
 
 // sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).

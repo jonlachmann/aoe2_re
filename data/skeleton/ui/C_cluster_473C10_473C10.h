@@ -16,8 +16,8 @@ public:
     void method_007();  // sub_4768E0 [matched] — Source/ui/rge_master_doppelganger_object.cpp
     void method_008();  // sub_476B30 [matched] — Source/ui/rge_master_missile_object.cpp
     void method_009();  // sub_476D20 [matched] — Source/ui/rge_master_missile_object.cpp
-    void method_010();  // sub_477240 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_011();  // sub_4774C0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_010();  // sub_477240 [matched] — Source/ui/rge_master_moving_object.cpp
+    void method_011();  // sub_4774C0 [matched] — Source/ui/rge_master_moving_object.cpp
     void method_012();  // sub_477DA0 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_013();  // sub_477EA0 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_014();  // sub_596130 [matched] — Source/sim/tribe_master_building_object.cpp

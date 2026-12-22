@@ -18594,19 +18594,19 @@
     "address": "0x477990",
     "name": "sub_477990",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779A0",
     "name": "sub_4779A0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779B0",
     "name": "sub_4779B0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C70",
@@ -18624,13 +18624,13 @@
     "address": "0x4779C0",
     "name": "sub_4779C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477A40",
     "name": "sub_477A40",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C90",
@@ -18648,7 +18648,7 @@
     "address": "0x477AA0",
     "name": "sub_477AA0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x474260",
@@ -18934,19 +18934,19 @@
     "address": "0x477990",
     "name": "sub_477990",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779A0",
     "name": "sub_4779A0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779B0",
     "name": "sub_4779B0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C70",
@@ -18964,13 +18964,13 @@
     "address": "0x4779C0",
     "name": "sub_4779C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477A40",
     "name": "sub_477A40",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C90",
@@ -18988,7 +18988,7 @@
     "address": "0x477AA0",
     "name": "sub_477AA0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x474260",
@@ -19280,19 +19280,19 @@
     "address": "0x477990",
     "name": "sub_477990",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779A0",
     "name": "sub_4779A0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779B0",
     "name": "sub_4779B0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C70",
@@ -19310,13 +19310,13 @@
     "address": "0x4779C0",
     "name": "sub_4779C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477A40",
     "name": "sub_477A40",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C90",
@@ -19334,7 +19334,7 @@
     "address": "0x477AA0",
     "name": "sub_477AA0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x474260",
@@ -19367,55 +19367,55 @@
     "address": "0x4772D0",
     "name": "sub_4772D0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477B50",
     "name": "sub_477B50",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477BD0",
     "name": "sub_477BD0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477C00",
     "name": "sub_477C00",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477C30",
     "name": "sub_477C30",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477C60",
     "name": "sub_477C60",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477C90",
     "name": "sub_477C90",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4778C0",
     "name": "sub_4778C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477AE0",
     "name": "sub_477AE0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x47A080",
@@ -19457,19 +19457,19 @@
     "address": "0x477990",
     "name": "sub_477990",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779A0",
     "name": "sub_4779A0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779B0",
     "name": "sub_4779B0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C70",
@@ -19487,13 +19487,13 @@
     "address": "0x4779C0",
     "name": "sub_4779C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477A40",
     "name": "sub_477A40",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C90",
@@ -19511,7 +19511,7 @@
     "address": "0x477AA0",
     "name": "sub_477AA0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    }
   ],
   "extra_methods": [
@@ -19519,7 +19519,7 @@
     "address": "0x4778B0",
     "name": "sub_4778B0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp",
+    "file": "Source/ui/rge_master_moving_object.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -61668,19 +61668,19 @@
     "address": "0x477990",
     "name": "sub_477990",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779A0",
     "name": "sub_4779A0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779B0",
     "name": "sub_4779B0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C70",
@@ -61698,13 +61698,13 @@
     "address": "0x4779C0",
     "name": "sub_4779C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477A40",
     "name": "sub_477A40",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C90",
@@ -61722,7 +61722,7 @@
     "address": "0x477AA0",
     "name": "sub_477AA0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x598360",
@@ -61851,19 +61851,19 @@
     "address": "0x477990",
     "name": "sub_477990",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779A0",
     "name": "sub_4779A0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4779B0",
     "name": "sub_4779B0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C70",
@@ -61881,13 +61881,13 @@
     "address": "0x4779C0",
     "name": "sub_4779C0",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477A40",
     "name": "sub_477A40",
     "state": "matched",
-    "file": "Source/ui/C_vt621110.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x473C90",
@@ -61905,7 +61905,7 @@
     "address": "0x477AA0",
     "name": "sub_477AA0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x598360",
@@ -74626,13 +74626,13 @@
     "address": "0x477240",
     "name": "sub_477240",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x4774C0",
     "name": "sub_4774C0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477DA0",
@@ -74724,7 +74724,7 @@
     "address": "0x477380",
     "name": "sub_477380",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477E20",
@@ -74798,7 +74798,7 @@
     "address": "0x477420",
     "name": "sub_477420",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_moving_object.cpp"
    },
    {
     "address": "0x477E60",

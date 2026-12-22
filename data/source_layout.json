@@ -5447,7 +5447,9 @@
    "0x477C30",
    "0x477C60",
    "0x477C90"
-  ]
+  ],
+  "path": "Source/ui/rge_master_moving_object.cpp",
+  "path_name": "inferred: core vt:0x621110 RGE_Master_Moving_Object"
  },
  "TU100": {
   "kind": "game",
