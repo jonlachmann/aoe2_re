@@ -7,5 +7,5 @@
 class C_cluster_4119E0 {
 public:
     void method_000();  // sub_4119E0 [matched] — Source/app/tacticalaimodule.cpp
-    void method_001();  // sub_571B70 [wip] — Source/sim/C_vt629C5C.cpp
+    void method_001();  // sub_571B70 [wip] — Source/sim/tribetacticalaimodule.cpp
 };

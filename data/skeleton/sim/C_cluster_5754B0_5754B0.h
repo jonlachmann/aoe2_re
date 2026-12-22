@@ -6,6 +6,6 @@
 
 class C_cluster_5754B0 {
 public:
-    void method_000();  // sub_5754B0 [matched] — Source/sim/C_vt629C5C.cpp
+    void method_000();  // sub_5754B0 [matched] — Source/sim/tribetacticalaimodule.cpp
     void method_001();  // sub_57BA60 [matched] — Source/sim/C_vt629C5C.cpp
 };

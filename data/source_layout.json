@@ -13492,6 +13492,11 @@
    "0x5795C0",
    "0x5795D0",
    "0x5795E0"
+  ],
+  "path": "Source/sim/tribetacticalaimodule.cpp",
+  "path_name": "inferred: core vt:0x629C5C TribeTacticalAIModule",
+  "path_left": [
+   "0x5795E0"
   ]
  },
  "TU237": {

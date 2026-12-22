@@ -56050,7 +56050,7 @@
     "address": "0x571B50",
     "name": "sub_571B50",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x411590",
@@ -56122,7 +56122,7 @@
     "address": "0x573760",
     "name": "sub_573760",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x408650",
@@ -56140,7 +56140,7 @@
     "address": "0x573F60",
     "name": "sub_573F60",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x579AF0",
@@ -56154,7 +56154,7 @@
     "address": "0x573360",
     "name": "sub_573360",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp",
+    "file": "Source/sim/tribetacticalaimodule.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -72156,7 +72156,7 @@
     "address": "0x571B70",
     "name": "sub_571B70",
     "state": "wip",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    }
   ],
   "extra_methods": []
@@ -79148,7 +79148,7 @@
     "address": "0x5754B0",
     "name": "sub_5754B0",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x57BA60",
@@ -79174,7 +79174,7 @@
     "address": "0x575C20",
     "name": "sub_575C20",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x57DD40",
@@ -79200,13 +79200,13 @@
     "address": "0x577200",
     "name": "sub_577200",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x5774F0",
     "name": "sub_5774F0",
     "state": "matched",
-    "file": "Source/sim/C_vt629C5C.cpp"
+    "file": "Source/sim/tribetacticalaimodule.cpp"
    },
    {
     "address": "0x57FDA0",

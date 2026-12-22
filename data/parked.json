@@ -739,7 +739,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x575F30": {
-  "file": "Source/sim/C_vt629C5C.cpp",
+  "file": "Source/sim/tribetacticalaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "n spill store at definition instead of use block",
@@ -865,7 +865,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x577200": {
-  "file": "Source/sim/C_vt629C5C.cpp",
+  "file": "Source/sim/tribetacticalaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "15",
   "remaining": "6 instructions differ (pt[1]/pt[0] fild vs h stores)",
@@ -937,7 +937,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5782D0": {
-  "file": "Source/sim/C_vt629C5C.cpp",
+  "file": "Source/sim/tribetacticalaimodule.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "reusing id gives movsx but next statement's scratch picks lag (blk 7); one extra register pick before the f_fc reload",

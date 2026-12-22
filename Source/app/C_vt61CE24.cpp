@@ -3330,12 +3330,6 @@ TribeInformationAIModule* TribeInformationAIModule::D_55B500(int flags)
     return this;
 }
 
-MATCH_FUNC(0x573F50)
-void S57SetBulk::SetInt_573F50(int v)
-{
-    *(int*)((char*)this + 0xf4) = v;
-}
-
 // 0x5274A0 — vtable +0x234: allocate a growable pointer list (8, step 8).
 class T5274A0List {               // 0x14 bytes
 public:
