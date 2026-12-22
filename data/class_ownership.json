@@ -802,9 +802,9 @@
    "methods": 16,
    "owned_methods": 16,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61DDB0.cpp",
+   "primary_file": "Source/app/rge_active_sprite_list.cpp",
    "owner_files": {
-    "Source/app/C_vt61DDB0.cpp": 16
+    "Source/app/rge_active_sprite_list.cpp": 16
    },
    "other_files": [],
    "staged_files": [],

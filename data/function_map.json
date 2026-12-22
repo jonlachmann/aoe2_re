@@ -10392,7 +10392,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A440",
@@ -10408,7 +10408,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A460",
@@ -10422,7 +10422,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A480",
@@ -10436,7 +10436,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A4E0",
@@ -10452,7 +10452,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A630",
@@ -10466,7 +10466,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A690",
@@ -10480,7 +10480,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A6F0",
@@ -10494,7 +10494,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A740",
@@ -10508,7 +10508,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A760",
@@ -10522,7 +10522,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A820",
@@ -10536,7 +10536,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A890",
@@ -10552,7 +10552,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A910",
@@ -10568,7 +10568,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A9A0",
@@ -10584,7 +10584,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41A9F0",
@@ -10600,7 +10600,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AA30",
@@ -10616,7 +10616,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AA60",
@@ -10632,7 +10632,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AA90",
@@ -10648,7 +10648,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AAC0",
@@ -10664,7 +10664,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AAF0",
@@ -10680,7 +10680,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AB20",
@@ -10696,7 +10696,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AB50",
@@ -10712,7 +10712,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AB80",
@@ -10726,7 +10726,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41ABD0",
@@ -10740,7 +10740,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AC00",
@@ -10754,7 +10754,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AC30",
@@ -10768,7 +10768,7 @@
   "module": "app",
   "region": "app",
   "state": "matched",
-  "file": "Source/app/C_vt61DDB0.cpp"
+  "file": "Source/app/rge_active_sprite_list.cpp"
  },
  {
   "address": "0x41AC60",

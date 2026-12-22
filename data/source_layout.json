@@ -1847,7 +1847,9 @@
    "0x41ABD0",
    "0x41AC00",
    "0x41AC30"
-  ]
+  ],
+  "path": "Source/app/rge_active_sprite_list.cpp",
+  "path_name": "inferred: core vt:0x61DDB0 RGE_Active_Sprite_List"
  },
  "TU038": {
   "kind": "game",

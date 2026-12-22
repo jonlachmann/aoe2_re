@@ -6045,79 +6045,79 @@
     "address": "0x41A440",
     "name": "sub_41A440",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AA30",
     "name": "sub_41AA30",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41A890",
     "name": "sub_41A890",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41A910",
     "name": "sub_41A910",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41A9A0",
     "name": "sub_41A9A0",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41A9F0",
     "name": "sub_41A9F0",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AA60",
     "name": "sub_41AA60",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AA90",
     "name": "sub_41AA90",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AAC0",
     "name": "sub_41AAC0",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AAF0",
     "name": "sub_41AAF0",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AB20",
     "name": "sub_41AB20",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41AB50",
     "name": "sub_41AB50",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    },
    {
     "address": "0x41A4E0",
     "name": "sub_41A4E0",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp"
+    "file": "Source/app/rge_active_sprite_list.cpp"
    }
   ],
   "extra_methods": [
@@ -6125,21 +6125,21 @@
     "address": "0x41A460",
     "name": "sub_41A460",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp",
+    "file": "Source/app/rge_active_sprite_list.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x41A690",
     "name": "sub_41A690",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp",
+    "file": "Source/app/rge_active_sprite_list.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
     "address": "0x41A740",
     "name": "sub_41A740",
     "state": "matched",
-    "file": "Source/app/C_vt61DDB0.cpp",
+    "file": "Source/app/rge_active_sprite_list.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
