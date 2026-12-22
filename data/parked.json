@@ -72,7 +72,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x47AC40": {
-  "file": "Source/ui/C_vt620C7C.cpp",
+  "file": "Source/ui/rge_master_static_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "frame slots only (inline -h/-w args give 0xC frame vs 0x10)",

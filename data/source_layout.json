@@ -5512,7 +5512,9 @@
    "0x47ADB0",
    "0x47AE20",
    "0x47B620"
-  ]
+  ],
+  "path": "Source/ui/rge_master_static_object.cpp",
+  "path_name": "inferred: core vt:0x621200 RGE_Master_Static_Object"
  },
  "TU101": {
   "kind": "game",

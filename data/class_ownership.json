@@ -1576,14 +1576,16 @@
    "primary_file": "Source/ui/C_vt620C7C.cpp",
    "owner_files": {
     "Source/ui/C_cluster_473C10.cpp": 2,
-    "Source/ui/C_vt620C7C.cpp": 14,
+    "Source/ui/C_vt620C7C.cpp": 10,
     "Source/ui/C_vt621110.cpp": 4,
-    "Source/ui/rge_master_moving_object.cpp": 6
+    "Source/ui/rge_master_moving_object.cpp": 6,
+    "Source/ui/rge_master_static_object.cpp": 4
    },
    "other_files": [
     "Source/ui/C_cluster_473C10.cpp",
     "Source/ui/C_vt621110.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1600,12 +1602,12 @@
    "primary_file": "Source/ui/rge_master_animated_object.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
-    "Source/ui/C_vt620C7C.cpp": 4,
-    "Source/ui/rge_master_animated_object.cpp": 17
+    "Source/ui/rge_master_animated_object.cpp": 17,
+    "Source/ui/rge_master_static_object.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_vt620C7C.cpp"
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1621,15 +1623,17 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/rge_master_combat_object.cpp",
    "owner_files": {
-    "Source/ui/C_vt620C7C.cpp": 6,
+    "Source/ui/C_vt620C7C.cpp": 3,
     "Source/ui/C_vt621110.cpp": 4,
     "Source/ui/rge_master_combat_object.cpp": 10,
-    "Source/ui/rge_master_moving_object.cpp": 6
+    "Source/ui/rge_master_moving_object.cpp": 6,
+    "Source/ui/rge_master_static_object.cpp": 3
    },
    "other_files": [
     "Source/ui/C_vt620C7C.cpp",
     "Source/ui/C_vt621110.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1646,14 +1650,14 @@
    "primary_file": "Source/ui/rge_master_animated_object.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
-    "Source/ui/C_vt620C7C.cpp": 4,
     "Source/ui/rge_master_animated_object.cpp": 11,
-    "Source/ui/rge_master_doppelganger_object.cpp": 7
+    "Source/ui/rge_master_doppelganger_object.cpp": 7,
+    "Source/ui/rge_master_static_object.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_vt620C7C.cpp",
-    "Source/ui/rge_master_doppelganger_object.cpp"
+    "Source/ui/rge_master_doppelganger_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1669,17 +1673,19 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/rge_master_missile_object.cpp",
    "owner_files": {
-    "Source/ui/C_vt620C7C.cpp": 6,
+    "Source/ui/C_vt620C7C.cpp": 3,
     "Source/ui/C_vt621110.cpp": 4,
     "Source/ui/rge_master_combat_object.cpp": 1,
     "Source/ui/rge_master_missile_object.cpp": 10,
-    "Source/ui/rge_master_moving_object.cpp": 6
+    "Source/ui/rge_master_moving_object.cpp": 6,
+    "Source/ui/rge_master_static_object.cpp": 3
    },
    "other_files": [
     "Source/ui/C_vt620C7C.cpp",
     "Source/ui/C_vt621110.cpp",
     "Source/ui/rge_master_combat_object.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1696,14 +1702,14 @@
    "primary_file": "Source/ui/rge_master_moving_object.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 2,
-    "Source/ui/C_vt620C7C.cpp": 4,
     "Source/ui/C_vt621110.cpp": 4,
-    "Source/ui/rge_master_moving_object.cpp": 16
+    "Source/ui/rge_master_moving_object.cpp": 16,
+    "Source/ui/rge_master_static_object.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_vt620C7C.cpp",
-    "Source/ui/C_vt621110.cpp"
+    "Source/ui/C_vt621110.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1717,16 +1723,14 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_473C10.cpp",
+   "primary_file": "Source/ui/rge_master_static_object.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
-    "Source/ui/C_cluster_473C10.cpp": 9,
-    "Source/ui/C_vt620C7C.cpp": 5,
-    "Source/ui/rge_master_animated_object.cpp": 7
+    "Source/ui/rge_master_animated_object.cpp": 7,
+    "Source/ui/rge_master_static_object.cpp": 14
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_vt620C7C.cpp",
     "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
@@ -4965,17 +4969,19 @@
    "owner_files": {
     "Source/sim/C_vt62B198.cpp": 11,
     "Source/sim/C_vt62B214.cpp": 1,
-    "Source/ui/C_vt620C7C.cpp": 4,
+    "Source/ui/C_vt620C7C.cpp": 2,
     "Source/ui/C_vt621110.cpp": 4,
     "Source/ui/rge_master_combat_object.cpp": 1,
-    "Source/ui/rge_master_moving_object.cpp": 6
+    "Source/ui/rge_master_moving_object.cpp": 6,
+    "Source/ui/rge_master_static_object.cpp": 2
    },
    "other_files": [
     "Source/sim/C_vt62B214.cpp",
     "Source/ui/C_vt620C7C.cpp",
     "Source/ui/C_vt621110.cpp",
     "Source/ui/rge_master_combat_object.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5009,19 +5015,17 @@
    "methods": 26,
    "owned_methods": 26,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/rge_master_animated_object.cpp",
+   "primary_file": "Source/ui/rge_master_static_object.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tu_598F10.cpp": 4,
-    "Source/ui/C_cluster_473C10.cpp": 6,
-    "Source/ui/C_vt620C7C.cpp": 4,
-    "Source/ui/rge_master_animated_object.cpp": 7
+    "Source/ui/rge_master_animated_object.cpp": 7,
+    "Source/ui/rge_master_static_object.cpp": 10
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_598F10.cpp",
-    "Source/ui/C_cluster_473C10.cpp",
-    "Source/ui/C_vt620C7C.cpp"
+    "Source/ui/rge_master_animated_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7757,12 +7761,13 @@
     "Source/sim/S7CE0.cpp": 1,
     "Source/sim/tribe_master_building_object.cpp": 2,
     "Source/sim/tu_598F10.cpp": 1,
-    "Source/ui/C_cluster_473C10.cpp": 4,
+    "Source/ui/C_cluster_473C10.cpp": 2,
     "Source/ui/rge_master_animated_object.cpp": 2,
     "Source/ui/rge_master_combat_object.cpp": 2,
     "Source/ui/rge_master_doppelganger_object.cpp": 2,
     "Source/ui/rge_master_missile_object.cpp": 2,
-    "Source/ui/rge_master_moving_object.cpp": 2
+    "Source/ui/rge_master_moving_object.cpp": 2,
+    "Source/ui/rge_master_static_object.cpp": 2
    },
    "other_files": [
     "Source/sim/C_vt62B198.cpp",
@@ -7773,7 +7778,8 @@
     "Source/ui/rge_master_combat_object.cpp",
     "Source/ui/rge_master_doppelganger_object.cpp",
     "Source/ui/rge_master_missile_object.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7792,12 +7798,13 @@
     "Source/sim/C_vt62B198.cpp": 1,
     "Source/sim/tribe_master_building_object.cpp": 1,
     "Source/sim/tu_598F10.cpp": 1,
-    "Source/ui/C_cluster_473C10.cpp": 2,
+    "Source/ui/C_cluster_473C10.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 1,
     "Source/ui/rge_master_combat_object.cpp": 1,
     "Source/ui/rge_master_doppelganger_object.cpp": 1,
     "Source/ui/rge_master_missile_object.cpp": 1,
-    "Source/ui/rge_master_moving_object.cpp": 1
+    "Source/ui/rge_master_moving_object.cpp": 1,
+    "Source/ui/rge_master_static_object.cpp": 1
    },
    "other_files": [
     "Source/sim/C_vt62B198.cpp",
@@ -7807,7 +7814,8 @@
     "Source/ui/rge_master_combat_object.cpp",
     "Source/ui/rge_master_doppelganger_object.cpp",
     "Source/ui/rge_master_missile_object.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7826,12 +7834,13 @@
     "Source/sim/C_vt62B198.cpp": 1,
     "Source/sim/tribe_master_building_object.cpp": 1,
     "Source/sim/tu_598F10.cpp": 1,
-    "Source/ui/C_cluster_473C10.cpp": 2,
+    "Source/ui/C_cluster_473C10.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 1,
     "Source/ui/rge_master_combat_object.cpp": 1,
     "Source/ui/rge_master_doppelganger_object.cpp": 1,
     "Source/ui/rge_master_missile_object.cpp": 1,
-    "Source/ui/rge_master_moving_object.cpp": 1
+    "Source/ui/rge_master_moving_object.cpp": 1,
+    "Source/ui/rge_master_static_object.cpp": 1
    },
    "other_files": [
     "Source/sim/C_vt62B198.cpp",
@@ -7841,7 +7850,8 @@
     "Source/ui/rge_master_combat_object.cpp",
     "Source/ui/rge_master_doppelganger_object.cpp",
     "Source/ui/rge_master_missile_object.cpp",
-    "Source/ui/rge_master_moving_object.cpp"
+    "Source/ui/rge_master_moving_object.cpp",
+    "Source/ui/rge_master_static_object.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7855,9 +7865,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/free_boot.cpp",
+   "primary_file": "Source/ui/rge_master_static_object.cpp",
    "owner_files": {
-    "Source/ui/free_boot.cpp": 2
+    "Source/ui/rge_master_static_object.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

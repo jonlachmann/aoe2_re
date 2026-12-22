@@ -6,6 +6,6 @@
 
 class C_cluster_47AE20 {
 public:
-    void method_000();  // sub_47AE20 [matched] — Source/ui/free_boot.cpp
-    void method_001();  // sub_47B620 [matched] — Source/ui/free_boot.cpp
+    void method_000();  // sub_47AE20 [matched] — Source/ui/rge_master_static_object.cpp
+    void method_001();  // sub_47B620 [matched] — Source/ui/rge_master_static_object.cpp
 };

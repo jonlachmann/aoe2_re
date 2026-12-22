@@ -12,7 +12,7 @@ public:
     void method_003();  // sub_476860 [matched] — Source/ui/rge_master_doppelganger_object.cpp
     void method_004();  // sub_476CA0 [matched] — Source/ui/rge_master_missile_object.cpp
     void method_005();  // sub_477420 [matched] — Source/ui/rge_master_moving_object.cpp
-    void method_006();  // sub_477E60 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_006();  // sub_477E60 [matched] — Source/ui/rge_master_static_object.cpp
     void method_007();  // sub_5962A0 [matched] — Source/sim/tribe_master_building_object.cpp
     void method_008();  // sub_597B30 [matched] — Source/sim/C_vt62B198.cpp
     void method_009();  // sub_5990B0 [matched] — Source/sim/tu_598F10.cpp
