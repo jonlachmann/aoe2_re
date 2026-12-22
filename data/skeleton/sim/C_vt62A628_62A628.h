@@ -62,9 +62,9 @@ public:
     virtual void slot_050();  // slot +0x0C8: sub_4175E0 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/C_vt61D890.cpp
-    virtual void slot_053();  // slot +0x0D4: sub_588560 [wip] — Source/app/C_vt62A628.cpp
-    virtual void slot_054();  // slot +0x0D8: sub_588830 [matched] — Source/app/C_vt62A628.cpp
-    virtual void slot_055();  // slot +0x0DC: sub_588890 [matched] — Source/app/C_vt62A628.cpp
+    virtual void slot_053();  // slot +0x0D4: sub_588560 [wip] — Source/app/tu_588330.cpp
+    virtual void slot_054();  // slot +0x0D8: sub_588830 [matched] — Source/app/tu_588330.cpp
+    virtual void slot_055();  // slot +0x0DC: sub_588890 [matched] — Source/app/tu_588330.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/C_vt61D890.cpp
     void method_000();  // sub_416D20 [matched]: same object, connected by this-edge call sites — Source/app/C_vt62A628.cpp
     void method_001();  // sub_4174A0 [matched]: same object, connected by this-edge call sites — Source/app/C_vt62A628.cpp

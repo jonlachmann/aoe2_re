@@ -4753,8 +4753,9 @@
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 1,
     "Source/app/C_vt61D890.cpp": 49,
-    "Source/app/C_vt62A628.cpp": 5,
+    "Source/app/C_vt62A628.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
+    "Source/app/tu_588330.cpp": 3,
     "Source/engine-late/C_vt62D238.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1
@@ -4763,6 +4764,7 @@
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt62A628.cpp",
     "Source/app/tradeaimodule.cpp",
+    "Source/app/tu_588330.cpp",
     "Source/engine-late/C_vt62D238.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"

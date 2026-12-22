@@ -13676,7 +13676,9 @@
    "0x588560",
    "0x588830",
    "0x588890"
-  ]
+  ],
+  "path": "Source/app/tu_588330.cpp",
+  "path_name": "placeholder"
  },
  "TU249": {
   "kind": "game",

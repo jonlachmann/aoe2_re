@@ -252,7 +252,7 @@ TU244  586A00-586FC0  medium  Source/sim/tribetradeunitaimodule.cpp  [inferred: 
 TU245  586FC0-587300  medium  Source/sim/tribetransportshipunitaimodule.cpp  [inferred: core vt:0x62A37C TribeTransportShipUnitAIModule]
 TU246  587300-5876D0  medium  Source/sim/tribefishingshipunitaimodule.cpp  [inferred: core vt:0x62A460 TribeFishingShipUnitAIModule]
 TU247  5876D0-588330  medium  Source/sim/C_vt629EF4.cpp(5), Source/sim/C_vt62A8D8.cpp(1)  [current]
-TU248  588330-5888D0  medium  Source/app/C_vt62A628.cpp(4)  [current]
+TU248  588330-5888D0  medium  Source/app/tu_588330.cpp  [placeholder]
 TU249  5888D0-588CF0  medium  Source/sim/C_vt62A70C.cpp(3), Source/sim/C_vt62A1AC.cpp(1)  [current]
 TU250  588CF0-589520  medium  Source/sim/tribesiegeweaponunitaimodule.cpp  [inferred: core vt:0x62A7F0 TribeSiegeWeaponUnitAIModule]
 TU251  589520-589AE0  low     Source/sim/C_vt62A8D8.cpp(2)  [current]
