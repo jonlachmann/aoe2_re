@@ -153,12 +153,6 @@ struct T408B90Entry {
     unsigned char byte_0c;        // +0x0C
 };
 
-MATCH_FUNC(0x40C520)
-char* S40GetBulk::Get_40C520()
-{
-    return (char*)this + 0x1f8;
-}
-
 MATCH_FUNC(0x40CBC0)
 void S40SetBulk::SetInt_40CBC0(int v)
 {

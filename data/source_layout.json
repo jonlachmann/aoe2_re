@@ -927,7 +927,9 @@
    "0x40C980",
    "0x40C9D0",
    "0x40CA20"
-  ]
+  ],
+  "path": "Source/app/tu_40B6B0.cpp",
+  "path_name": "placeholder"
  },
  "TU020": {
   "kind": "game",
