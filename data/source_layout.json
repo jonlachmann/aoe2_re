@@ -1906,7 +1906,9 @@
    "0x41B6A0",
    "0x41B6E0",
    "0x41B700"
-  ]
+  ],
+  "path": "Source/app/rge_active_animated_sprite.cpp",
+  "path_name": "inferred: core vt:0x61DEB8 RGE_Active_Animated_Sprite"
  },
  "TU040": {
   "kind": "game",

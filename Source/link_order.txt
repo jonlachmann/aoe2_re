@@ -43,7 +43,7 @@ TU035  411D20-419FA0  low     Source/app/C_vt61D890.cpp(99), Source/app/C_vt62A6
 TU036  419FA0-41A420  low     Source/app/C_vt61DA40.cpp(18), Source/app/C_vt61CE24.cpp(2), Source/app/free_app.cpp(2), Source/app/C_cluster_41A150.cpp(1)  [current]
 TU037  41A420-41AC60  low     Source/app/C_vt61DDB0.cpp(26)  [current]
 TU038  41AC60-41B020  low     Source/app/C_vt61DE70.cpp(14), Source/app/C_vt61DDB0.cpp(2)  [current]
-TU039  41B020-41B760  medium  Source/app/C_vt61DEB8.cpp(15), Source/app/C_vt61DE70.cpp(1), Source/sim/C_vt62C1E0.cpp(1)  [current]
+TU039  41B020-41B760  medium  Source/app/rge_active_animated_sprite.cpp  [inferred: core vt:0x61DEB8 RGE_Active_Animated_Sprite]
 TU040  41B760-422460  low     Source/app/C_vt61DF78.cpp(172), Source/sim/C_vt62C1E0.cpp(25), Source/app/C_cluster_41F470.cpp(2), Source/app/C_cluster_48B300_member_1E8.cpp(2), Source/game/C_cluster_421880.cpp(2), Source/game/C_cluster_421430.cpp(1), Source/game/C_cluster_421820.cpp(1)  [current]
 TU041  422460-422980  low     Source/game/tcampaignfile.cpp  [inferred: 7 of 7 functions are TCampaignFile]
 TU042  422980-423260  low     Source/game/C_cluster_422A40.cpp(15), Source/game/C_vt61E15C.cpp(2)  [current]

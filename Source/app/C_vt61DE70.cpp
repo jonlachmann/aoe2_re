@@ -1,7 +1,6 @@
 #include "C_vt61DE70.hpp"
 #include "C_vt61DEB8.hpp"
 
-
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -174,10 +173,4 @@ char RGE_Active_Sprite::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
     if (!field_04)
         return 0;
     return field_04->Box_526160(a1, a2, a3, a4, a5, 0);
-}
-
-MATCH_FUNC(0x41B5F0)
-unsigned short RGE_Active_Sprite::Get_41B5F0()
-{
-    return this->field_14;
 }

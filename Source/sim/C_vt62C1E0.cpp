@@ -1156,8 +1156,6 @@ char* TRIBE_Game::Name_5B5CB0(int i)
     return 0;
 }
 
-
-
 // 0x5B5D00 — slot +0x40 override (Notify_40): game event notifications for
 // the in-game screen. Per message: a beep (0x4222C0), a text built from the
 // string table into the chat/status box (0x4DCB10 / 0x4DF960), map pings
@@ -2062,7 +2060,6 @@ char* TRIBE_Game::M_5BB060(int index)
 {
     return (char*)this + 0x10a8 + index * 31;
 }
-
 
 MATCH_FUNC(0x5BB0D0)
 int TRIBE_Game::Get_5BB0D0()
@@ -3139,33 +3136,9 @@ extern "C" int Native_MenuIdleTicks(void* obj, int count)
 }
 #endif
 
-
 // 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
 // 0x64D3F4 word table until the destination count reaches the limit.
 extern int g_64d3f4[];
-MATCH_FUNC(0x41B700)
-int __cdecl sub_41B700(char* a1, char* a2, int a3)
-{
-    char* sp = a1;
-    char* dp = a2;
-    char c = *sp;
-    sp++;
-    int n = 0;
-    while (c != 0 && n < a3) {
-        if (c >= 'A' && c <= '_') {
-            int v = g_64d3f4[c];
-            *dp++ = (char)(v >> 8);
-            *dp++ = (char)v;
-            n += 2;
-        } else {
-            *dp++ = c;
-            n++;
-        }
-        c = *sp++;
-    }
-    *dp = 0;
-    return (int)dp;
-}
 
 // Raw 32-bit-layout field access: the guest object is described by its
 // 32-bit offsets, so these bodies address it by offset (the class's typed
@@ -6863,7 +6836,6 @@ TRIBE_Game* TRIBE_Game::Other_5BD400()
 }
 
 void sub_5BD510();
-
 
 MATCH_FUNC(0x5BD500)
 void sub_5BD500()

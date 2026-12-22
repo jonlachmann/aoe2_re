@@ -16,7 +16,7 @@ public:
     virtual void slot_004();  // slot +0x010: sub_41AE50 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_005();  // slot +0x014: sub_41AED0 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_006();  // slot +0x018: sub_41AF10 [matched] — Source/app/C_vt61DE70.cpp
-    virtual void slot_007();  // slot +0x01C: sub_41B5F0 [matched] — Source/app/C_vt61DE70.cpp
+    virtual void slot_007();  // slot +0x01C: sub_41B5F0 [matched] — Source/app/rge_active_animated_sprite.cpp
     virtual void slot_008();  // slot +0x020: sub_547EE0 [matched] — Source/app/C_vt61DA40.cpp
     virtual void slot_009();  // slot +0x024: sub_41AF50 [matched] — Source/app/C_vt61DE70.cpp
     virtual void slot_010();  // slot +0x028: sub_41AF60 [matched] — Source/app/C_vt61DE70.cpp
