@@ -559,7 +559,7 @@ void __cdecl sub_54E3C0(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
 #undef T7409_PAD10
@@ -578,7 +578,7 @@ void __cdecl sub_54E420(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 #undef T7409_PAD10
@@ -615,7 +615,7 @@ void __cdecl sub_54E4B0(int id)
                 to[i] = 'Y';
         }
     }
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
 #undef T7409_PAD10
@@ -645,7 +645,7 @@ void __cdecl sub_54E580(int id)
                 to[i] = 'Y';
         }
     }
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 #undef T7409_PAD10
@@ -681,7 +681,7 @@ void __cdecl sub_54E680(int id)
                 to[i] = 'Y';
         }
     }
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
 #undef T7409_PAD10
@@ -711,7 +711,7 @@ void __cdecl sub_54E750(int id)
                 to[i] = 'Y';
         }
     }
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
 #endif
 }
 #pragma function(memset)
@@ -767,7 +767,7 @@ void __cdecl sub_54E850(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_game_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(v));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_ai_rule_engine_7409f0->Item_40E270(v));
 #endif
 }
 #undef T7409_PAD10
@@ -814,7 +814,7 @@ void __cdecl sub_54E9D0(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_game_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    ((C_cluster_42A6A0*)g_comm_handler_664520)->Send_42A6E0(me, to, g_game_6645c4->GetString_41C920(v, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(v, g_7409F8, 0x100));
 #endif
 }
 #pragma function(memset)

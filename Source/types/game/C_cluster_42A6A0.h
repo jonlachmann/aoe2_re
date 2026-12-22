@@ -2,7 +2,4 @@
 // Regenerate instead of editing; field comments list the other names views used.
 #pragma once
 
-class C_cluster_42A6A0 {
-public:
-    void Send_42A6E0(int, char *, char *);
-};
+#include "game/C_global_66451C.hpp"   // folded: C_cluster_42A6A0, T5B88C0Cfg, T5B8260Cfg, T5BB_Game, T5BBD40Cfg

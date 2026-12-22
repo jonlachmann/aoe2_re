@@ -11,7 +11,7 @@ class TPanelSystem;
 
 #include "crt/win32_imports.hpp"
 class T5BB_Cfg { public: void Receive_433ED0(); };
-class T5BB_Game { public: int M_42D490(); };
+#include "game/C_global_66451C.hpp"   // folded: C_cluster_42A6A0, T5B88C0Cfg, T5B8260Cfg, T5BB_Game, T5BBD40Cfg
 class T5BB_Text { public: void SetText_4FFDE0(char* text); };
 class T5BB_Menu {
 public:
@@ -53,7 +53,7 @@ class T5BB_Ui { public: void Tick_4DB890(); };
 class T5B4B10Obj;
 extern T5B4B10Obj* g_75ff3c;
 extern unsigned int g_75ff50;
-#define GAME_5BB ((T5BB_Game*)g_comm_handler_664520)
+#define GAME_5BB g_comm_handler_664520
 #define PANELS_5BB (&g_panel_system_66ea48)
 #define MENU_5BB ((T5BB_Menu*)comm_1B0)
 #define SCENE_5BB ((T5BB_Scene*)world_41C)

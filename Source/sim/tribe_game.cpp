@@ -824,7 +824,6 @@ public:
     int Get_4CEDC0(int index);      // slot active
 };
 #include "game/C_cluster_423AC0.hpp"
-class T5B8260Cfg { public: char pad_00[0x1610]; TCommandLog* field_1610; };
 class T5B8260Comm { public: void SetPlayerState_42D5B0(int slot, int type); };
 typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 
@@ -940,7 +939,6 @@ public:
     virtual void wE4();
     virtual unsigned char Start_E8(T5B88C0Setup* setup, int player); // +0xE8
 };
-class T5B88C0Cfg { public: char pad_00[0x1610]; class TCommandLog* field_1610; int GetRandomSeed_42D440(); };
 #include "game/C_cluster_423AC0.hpp"
 class T5B88C0Name { public: char* Other_464FD0(); };
 class T5B88C0Flag { public: char pad_00[5]; unsigned char field_5; };
@@ -1225,7 +1223,6 @@ typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"
 class T5BBD40Status { public: char pad_00[0x840]; T5BBD40Status(char* a1, char* a2, char* a3, int a4, int a5); };
-class T5BBD40Cfg { public: char pad_00[0x1610]; char* field_1610; };
 class T5BBD40Slots { public: void M_4321B0(); };
 class T5BBD40Msg { public: void AddChat_44EC60(int a1); };
 #include "gfx/C_vt6203EC.hpp"
@@ -4341,7 +4338,7 @@ int TRIBE_Game::M_5B8260(char* name, int a2)
     SetByte_5BB200(0x4b);
     Set9BE_421C20(Get_422320());
     SetByte_5BB210(0);
-    ((T5B8260Cfg*)g_comm_handler_664520)->field_1610->Reset_423AC0();
+    g_comm_handler_664520->cmdLog_1610->Reset_423AC0();
     int n = 0;
     int found = -1;
     ((Fn5B8260Sprintf)sub_5FCE14)(path, "%s.scn", name);
@@ -4452,7 +4449,7 @@ int TRIBE_Game::M_5B84F0(char* name, int a2)
         return 0;
     }
     M_5B44D0(0x452, 0, -1, 0);
-    ((T5B8260Cfg*)g_comm_handler_664520)->field_1610->Reset_423AC0();
+    g_comm_handler_664520->cmdLog_1610->Reset_423AC0();
     if (soundSystem_80)
         ((T5B84F0Snd*)soundSystem_80)->busy_5 = 1;
     Set9D8_421AC0(1);
@@ -4647,7 +4644,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
         ClearC9_421D30();
         Set9AE_421B40(1);
     }
-    ((T5B88C0Cfg*)g_comm_handler_664520)->field_1610->Reset_423AC0();
+    g_comm_handler_664520->cmdLog_1610->Reset_423AC0();
     for (i = 1; i < 9; i++)
     {
         CV_U8(0x1095 + i) = 0;
@@ -4752,7 +4749,7 @@ fail:
         }
     }
     if (g_game_6645c4->Get9AA_4217C0())
-        srand_5FCA3B(((T5B88C0Cfg*)g_comm_handler_664520)->GetRandomSeed_42D440());
+        srand_5FCA3B(g_comm_handler_664520->GetRandomSeed_42D440());
     else
         srand_5FCA3B(g_61c3c8());
     Clear_5BC460();
@@ -6359,7 +6356,7 @@ int TRIBE_Game::Idle_5BB2D0()
         if (g_75ff35 != 0)
         {
             g_75ff35 = 0;
-            if (GAME_5BB != 0 && GAME_5BB->M_42D490() != 0
+            if (GAME_5BB != 0 && GAME_5BB->IsHost_42D490() != 0
                 && SCENE_5BB != 0 && SCENE_5BB->field_1f8 == 0)
             {
                 Hook_421E60();
@@ -6705,7 +6702,7 @@ int TRIBE_Game::CommNotify_5BBD40(int id, int arg)
         case 0x17CB:
             new T5BBD40Status("Status Screen", "Reloading Demo", "scr1", 0xc383, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Status Screen", 0);
-            strcpy(name, ((T5BBD40Cfg*)g_comm_handler_664520)->field_1610 + 0x429);
+            strcpy(name, g_comm_handler_664520->cmdLog_1610->text_420 + 9);
             M_5B84F0(name, 3);
             break;
         case 0x17C8:
