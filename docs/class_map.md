@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6789 |
-| wip | 245 |
+| matched | 6798 |
+| wip | 236 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -234,7 +234,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62B5A0` | `C_vt62B5A0` | 101 | 1 | — | 101 | 1 |
 | `0x62B750` | `C_vt62B750` | 101 | 1 | — | 101 | 1 |
 | `0x62B970` | `C_tpnl_btn` | 63 | 0 | tpnl_btn, tpnl_inv | 62 | 1 |
-| `0x62BAEC` | `C_tpnl_inv` | 61 | 1 | tpnl_inv | 59 | 3 |
+| `0x62BAEC` | `C_tpnl_inv` | 61 | 1 | tpnl_inv | 60 | 2 |
 | `0x62BC64` | `C_tpnl_obj` | 63 | 3 | tpnl_obj | 60 | 6 |
 | `0x62BD70` | `C_tpnl_per` | 61 | 1 | tpnl_per | 60 | 2 |
 | `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 60 | 2 |
@@ -348,7 +348,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_473D40` | this-edge component with no rooted object identity | 10 | 10 | 0 |
 | `C_cluster_473DC0` | this-edge component with no rooted object identity | 10 | 10 | 0 |
 | `C_cluster_47AE20` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_47C210` | this-edge component with no rooted object identity | 2 | 1 | 1 |
+| `C_cluster_47C210` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_47C850` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_47DA00` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_480C20` | this-edge component with no rooted object identity | 3 | 2 | 1 |
@@ -381,7 +381,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_498AD0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_498E00` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_498F00` | this-edge component with no rooted object identity | 7 | 7 | 0 |
-| `C_cluster_499BC0` | this-edge component with no rooted object identity | 4 | 3 | 1 |
+| `C_cluster_499BC0` | this-edge component with no rooted object identity | 4 | 4 | 0 |
 | `C_cluster_49A240` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_49B030` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_49C1D0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
@@ -596,14 +596,14 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Functions with no class evidence
 | Region | Functions | Matched | WIP | Left |
 |---|---|---|---|---|
-| app | 299 | 296 | 3 | 0 |
+| app | 299 | 297 | 2 | 0 |
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 275 | 7 | 0 |
 | game | 424 | 415 | 9 | 0 |
 | gfx | 380 | 366 | 14 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
-| sim | 1211 | 1163 | 48 | 0 |
-| ui | 1160 | 1118 | 42 | 0 |
+| sim | 1211 | 1166 | 45 | 0 |
+| ui | 1160 | 1120 | 40 | 0 |
 | xaudio | 138 | 126 | 12 | 0 |
 
 ## Skeleton tree

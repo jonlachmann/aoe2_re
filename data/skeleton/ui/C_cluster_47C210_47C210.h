@@ -7,5 +7,5 @@
 class C_cluster_47C210 {
 public:
     void method_000();  // sub_47C210 [matched] — Source/ui/rge_map.cpp
-    void method_001();  // sub_47C270 [wip] — Source/ui/rge_map.cpp
+    void method_001();  // sub_47C270 [matched] — Source/ui/rge_map.cpp
 };

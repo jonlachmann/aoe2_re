@@ -9,5 +9,5 @@ public:
     void method_000();  // sub_499BC0 [matched] — Source/ui/free_ui.cpp
     void method_001();  // sub_526060 [matched] — Source/sim/rge_sprite.cpp
     void method_002();  // sub_526160 [matched] — Source/sim/rge_sprite.cpp
-    void method_003();  // sub_526550 [wip] — Source/sim/rge_sprite.cpp
+    void method_003();  // sub_526550 [matched] — Source/sim/rge_sprite.cpp
 };

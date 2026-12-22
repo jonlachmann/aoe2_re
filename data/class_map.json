@@ -64072,7 +64072,7 @@
    {
     "address": "0x5A6B60",
     "name": "tpnl_inv::draw",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/tribe_panel_inven.cpp"
    },
    {
@@ -74873,7 +74873,7 @@
    {
     "address": "0x47C270",
     "name": "sub_47C270",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/ui/rge_map.cpp"
    }
   ],
@@ -75775,7 +75775,7 @@
    {
     "address": "0x526550",
     "name": "sub_526550",
-    "state": "wip",
+    "state": "matched",
     "file": "Source/sim/rge_sprite.cpp"
    }
   ],
