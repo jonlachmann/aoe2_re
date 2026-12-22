@@ -289,7 +289,7 @@ class TRIBE_Combat_Object;
 MATCH_FUNC(0x4113A0)
 C_vt61D604* C_vt61D604::Init_4113A0(char* name, int id)
 {
-    this->id_04 = id;
+    this->field_04 = id;
     this->vtbl_00 = (void*)0x61d604;
     if (name != 0)
         strncpy_5FCB40(this->name_08, name, 0x3f);

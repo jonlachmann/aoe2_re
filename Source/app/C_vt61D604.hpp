@@ -9,7 +9,7 @@
 class C_vt61D604 {
 public:
     void* vtbl_00;                // +0x00
-    int id_04;                 // +0x04
+    int field_04;                 // +0x04
     char name_08[0x40];           // +0x08
 
     void SetVt_411420();
