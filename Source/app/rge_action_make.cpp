@@ -212,13 +212,7 @@ public:
     virtual char V_24(D401930* d, short frame);   // +0x24
     virtual char V_28(D401930* d);   // +0x28
 };
-// Object found by the unit's +0x78 id (0x5EB0F0).
-class O401930 {
-public:
-    char pad_00[0xf4];
-    int field_f4;                 // +0xF4
-    int M_46C770(int a, int b);   // 0x46C770
-};
+#include "app/rge_action_shared.hpp"   // O401930
 class U401930;
 class W401930 {
 public:

@@ -110,16 +110,7 @@ public:
 };
 #endif
 #ifndef MATCHED_NATIVE
-// 0x44C170 — TRIBE_Dialog_Menu destructor body: drop the eleven child panels at
-// +0x800 (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B44C170_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B44C170_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
-};
+#include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
 class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
 public:
     void* f_800[11];
@@ -138,7 +129,7 @@ public:
 #include "ui/C_scr_game.hpp"
 extern int g_74067C;
 class T44C1E0Load { public: T44C1E0Load(int a1, int a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
-class T44C1E0Opts { public: T44C1E0Opts(int a1, TPanel* parent); char pad_00[0x8f0]; };     // 0x447E00
+#include "ui/tribe_dialog_menu_tribe_screen_options_shared.hpp"   // T44C1E0Opts
 class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
 class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; };             // 0x446EA0
 class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70

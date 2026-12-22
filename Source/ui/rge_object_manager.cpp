@@ -42,12 +42,7 @@ extern unsigned char g_653360[];          // terrain -> obstruction class
 // Node pool: authoritative TObPool / TObPoolNode live in ui/C_cluster_49F3A0.hpp
 // and its .cpp (ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410, free 0x49F480).
 
-// 0xD8-byte helper owned at +0x1B8 (ctor 0x494320(owner), dtor 0x494390).
-// 0x494570 clears the obstacle-pointer array and scratch allocations; the
-// +0xC0/+0xC4 arrays are TPtList_4A6E60 objects deleted via 0x5FCEE8 (0x34).
-// 0x34-byte TPtList array element wrapper: the real destructor lets the
-// compiler emit the 0x5FCEE8 delete[] iterator call seen in 0x494570.
-class TPtListC0 : public TPtList_4A6E60 { public: ~TPtListC0(); };
+#include "ui/rge_object_manager_tu_4927C0_shared.hpp"   // TPtListC0, TObRec64, TObVecP7C, TPtListArrC0, TObDrawNode
 class TObHelper {
 public:
     TObHelper(void* owner);               // 0x494320
@@ -111,37 +106,6 @@ struct TObHit {                           // 16 bytes
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 
 #ifndef MATCHED_NATIVE
-// 0x494320 / 0x494390 / 0x494400 — the 0xD8-byte path-finder helper
-// (TObHelper, = Path_496480_Sys) constructor, destructor and reset. The
-// members with ctors/dtors are spelled out so VC6 emits the same EH states:
-// the two 0xC-byte S497D80 records at +0x64 (vector iterators 0x5FCE66 /
-// 0x5FCEE8) and the inline 0xC-byte node vector at +0x7C. One view class per
-// ctor/dtor (suffix naming), sharing TOBHELPER_FIELDS. The reset clears the
-// counters, ignore list, hit list and bounds (-1 at +0xB0..+0xBC), the two
-// open-list sentinel links, sets the iteration cap through the folded
-// +0x10 setter 0x43A0A0 and allocates the two TPtList[4] arrays at
-// +0xC0/+0xC4 (default-ctor closure 0x494560, dtor 0x4A6ED0).
-class TObRec64 {                  // S497D80: ctor 0x497D80, dtor 0x497D90
-public:
-    TObRec64();
-    ~TObRec64();
-    void* p_00;
-    int f_04;
-    int f_08;
-};
-class TObVecP7C {                 // inline-constructed 0xC-byte vector at +0x7C
-public:
-    void* p_00;
-    int f_04;
-    int f_08;
-    TObVecP7C() : p_00(0), f_04(0), f_08(0) {}
-    ~TObVecP7C() { if (p_00) free_5F90B0(p_00); }
-};
-class TPtListArrC0 : public TPtList_4A6E60 {
-public:
-    TPtListArrC0(int a1 = -1) : TPtList_4A6E60(a1) {}
-    ~TPtListArrC0();
-};
 #define TOBHELPER_FIELDS \
     void* owner_00; \
     int f_04; \
@@ -209,18 +173,6 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
            Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
 }
 
-// 0x49EAE0 — debug-draw a node's shape: kind 2/3 = box (4 projected corners,
-// one kind-1 quad), kind 5 = circle (an 8-point kind-6 octagon below 0.125
-// radius, else two 7-point kind-7 half outlines). 0 for other kinds or when
-// the draw list is full. Single-exit source (ret = 0; break) keeps ret in bl;
-// one shared d (0.7071r, then 0.5r) gives the original's frame slots.
-struct TObDrawNode {
-    char pad_00[0x2D];
-    unsigned char n_2D;                   // +0x2D last point index
-    char pad_2E[2];
-    short px_30[8];                       // +0x30
-    short py_40[8];                       // +0x40
-};
 class TObDrawList {
 public:
     TObDrawNode* Add_5DC8F0(int kind, int key, int a3, int a4, int a5, int a6, int a7, int a8,
@@ -332,11 +284,7 @@ extern int g_66db6c;
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
-class S4D6D40Area {
-public:
-    void CopyPalette_461C70(PaletteEntry* dest);
-    void SetPalette_461CA0(PaletteEntry* pal);
-};
+#include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_740260[256];  // start palette
 extern PaletteEntry g_73fe60[256];  // blended palette
 extern char g_740660;                 // fade in

@@ -23,7 +23,7 @@ extern float g_6611fc;
 #ifndef MATCHED_NATIVE
 #include "types/game/M401930.h"
 #include "app/C_vt61CAB4.hpp"
-struct P403DE0 { char pad_00[0xa8]; float* field_a8; };     // owner player
+#include "sim/rge_action_gather_tribe_action_trade_shared.hpp"   // P403DE0, U403DE0, I403FC0, N403FC0, P403FC0
 struct O403DE0 {                  // target object
     char pad_00[8];
     struct { char pad_00[0x16]; short field_16; }* master_08;   // +0x08
@@ -33,7 +33,6 @@ struct O403DE0 {                  // target object
     float field_40;               // +0x40
 };
 #include "sim/S589AF0.hpp"   // folded: D403DE0
-struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
 // 0x61C8E4 action (type 5) fields after the action base.
 #define T5_FIELDS \
     short type_04;                /* +0x04 */ \
@@ -84,55 +83,8 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 class U403FC0;
 class P403FC0;
-// Unit task list at [unit+0x6C] (0x52BDA0 getter), used by 0x404850.
-class I403FC0 {
-public:
-    virtual void i0(); virtual void i1(); virtual void i2(); virtual void i3();
-    virtual void i4(); virtual void i5(); virtual void i6(); virtual void i7();
-    virtual void i8(); virtual void i9(); virtual void i10(); virtual void i11();
-    virtual void i12(); virtual void i13(); virtual void i14(); virtual void i15();
-    virtual int Find_40(int type, int target, int a3, int a4);   // +0x40
-    virtual void i17(); virtual void i18(); virtual void i19();
-    virtual void i20(); virtual void i21(); virtual void i22(); virtual void i23();
-    virtual void i24(); virtual void i25(); virtual void i26(); virtual void i27();
-    virtual void i28(); virtual void i29(); virtual void i30(); virtual void i31();
-    virtual void i32(); virtual void i33(); virtual void i34(); virtual void i35();
-    virtual void i36(); virtual void i37(); virtual void i38(); virtual void i39();
-    virtual void i40(); virtual void i41(); virtual void i42(); virtual void i43();
-    virtual void i44(); virtual void i45(); virtual void i46();
-    virtual int Pick_BC(int v);   // +0xBC
-    int GetA_412C10();            // 0x412C10
-    int GetB_412C20();            // 0x412C20
-};
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
-class N403FC0 {                   // owner +0x78 (0x49A6F0 nearest drop site)
-public:
-    RGE_Static_Object* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
-                                     unsigned char owner, U403FC0* ref);
-};
 #include "engine-late/C_vt62D238.hpp"   // folded: W403FC0
-class P403FC0 {                   // owner player
-public:
-    virtual void p0(); virtual void p1(); virtual void p2(); virtual void p3();
-    virtual void p4(); virtual void p5(); virtual void p6(); virtual void p7();
-    virtual void p8(); virtual void p9(); virtual void p10(); virtual void p11();
-    virtual void p12(); virtual void p13(); virtual void p14(); virtual void p15();
-    virtual void p16(); virtual void p17(); virtual void p18(); virtual void p19();
-    virtual void p20(); virtual void p21();
-    virtual void V_58(int id, int type, int amount);     // +0x58
-    virtual void p23(); virtual void p24(); virtual void p25(); virtual void p26();
-    virtual void p27(); virtual void p28(); virtual void p29();
-    virtual void V_78(short type, float amount, int a3);   // +0x78
-    char pad_04[0x78 - 4];
-    N403FC0* field_78;            // +0x78
-    char pad_7c[0x8c - 0x7c];
-    RGE_Game_World* world_8c;            // +0x8C
-    char pad_90[0x9c - 0x90];
-    int player_id_9c;             // +0x9C
-    char pad_a0[0xa8 - 0xa0];
-    float* field_a8;              // +0xA8
-    int Get_48F970();             // 0x48F970
-};
 #define U4_403FC0(n) virtual void w##n##_0(); virtual void w##n##_1(); virtual void w##n##_2(); virtual void w##n##_3();
 class U403FC0 {                   // unit / target object
 public:

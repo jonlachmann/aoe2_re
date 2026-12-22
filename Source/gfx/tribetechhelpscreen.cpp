@@ -494,10 +494,7 @@ extern int g_66d4b8;
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 
-struct TPalFix446D50 {
-    int index;
-    unsigned char r, g, b, pad;
-};
+#include "gfx/tribetechhelpscreen_shared.hpp"   // TPalFix446D50, TPalFix44
 extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
 
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
@@ -510,10 +507,6 @@ extern int g_66a9a4[];            // per-column source x of a scaled blit
 #endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-struct TPalFix44 {
-    int index;
-    unsigned char r, g, b, pad;
-};
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 

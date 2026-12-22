@@ -178,11 +178,7 @@ public:
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
-class S4D6D40Area {
-public:
-    void CopyPalette_461C70(PaletteEntry* dest);
-    void SetPalette_461CA0(PaletteEntry* pal);
-};
+#include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                                  int percent, int a5, int a6);
 extern PaletteEntry g_740260[256];  // start palette

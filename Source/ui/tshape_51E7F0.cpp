@@ -13,8 +13,7 @@
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-// One 0x20-byte frame row of the shape's +0x10 table (row 0 is the header).
-struct TShpRow51E { int f00, f04, f08, f0c, w10, h14, hx18, hy1c; };
+#include "ui/tshape_tshape_51E7F0_shared.hpp"   // TShpRow51E, TShapeComment51E, TSpan51F
 #include "ui/T51E7F0Entry.hpp"
 
 // 0x51E7F0 — shape constructor: clear the slots, then for a negative id load
@@ -29,7 +28,6 @@ extern char __cdecl sub_4BEF00(char* path);
 extern int __cdecl sub_5FDCD4(char* path, int flags);     // _open
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
-struct TShapeComment51E { int w[6]; };
 extern int g_655ad0;
 extern TShapeComment51E g_655ad8;
 
@@ -45,12 +43,6 @@ public:
 };
 extern TDrawSys51E* g_7407B0;
 
-// 0x51F850..0x51F9B0 — the dirty-span recorder used while drawing shapes:
-// an open run (+start/+length) and a growable {start, end} pair list.
-struct TSpan51F {
-    int start;
-    int end;
-};
 extern unsigned char g_7407b4;        // run open
 extern int g_7407b8;                  // run start
 extern int g_7407bc;                  // run length

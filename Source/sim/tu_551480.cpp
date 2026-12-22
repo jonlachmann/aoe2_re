@@ -19,7 +19,7 @@
 
 // The player (world players[] and the current player at 0x741F68).
 class RGE_Master_Static_Object;
-class EJ_Obj84 { public: int Get_4A2060(); };
+#include "sim/tribe_player_tu_551480_shared.hpp"   // EJ_Obj84, EJ_Match552, EJ_Slot553, S5549A0Global
 class EJ_Player552 {
 public:
     char pad_00[0x74];
@@ -82,7 +82,6 @@ public:
         return 0;
     }
 };
-struct EJ_Match552 { int player; int value; };
 
 extern EJ_Me552* g_ej_741f68;
 extern TAIRuleEngine* g_ai_rule_engine_741f6c;   // the expert-system context (0x40F0C0 cluster)
@@ -173,7 +172,6 @@ int Fact_556650(int player, int x);
     } \
     return r; }
 
-struct EJ_Slot553 { char pad_00[0x14]; int f14; };
 struct EJ_Obj554 { char pad_00[8]; unsigned f8; };
 #include "sim/S538660.hpp"   // folded: EJ_Tbl554
 int Fact_553E50(int player, int op, int x);
@@ -227,12 +225,6 @@ extern int g_741f78;
 // sub_5548B0 (VA 0x5548B0) - cdecl: whether the dword at [global 0x741F60 +
 // 0x104] equals the arg.
 extern char* g_741F60;
-
-class S5549A0Global {
-public:
-    char pad_00[0x2064];
-    int field_2064;
-};
 
 extern S5549A0Global* g_741f60;
 
@@ -368,7 +360,6 @@ struct EJ_Type55A010;
 class EJ_Res55A010 { public: EJ_Map559* GetQuadtree_487370(EJ_Type55A010* t); };
 #include "engine-late/C_vt62D238.hpp"   // folded: EJ_World55A010
 #endif
-
 
 #pragma intrinsic(memset)
 class EJ_Ctx55A110;

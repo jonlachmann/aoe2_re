@@ -339,19 +339,7 @@ typedef void (__cdecl* TWorldLogFn)(int log, const char* fmt, int v);
 
 #include "ui/S4CGetBulk.hpp"
 
-struct TWorldTileObj {
-    int field_0;
-    int id_4;                                 // +0x04
-    RGE_Master_Static_Object* master_8;               // +0x08
-    RGE_Player* owner_c;                   // +0x0C
-};
-struct TWorldTile {                           // 0x1C bytes
-    char pad_00[0xd];
-    unsigned char count_d;                    // +0x0D
-    char pad_0e[6];
-    TWorldTileObj** objs_14;                  // +0x14
-    char pad_18[4];
-};
+#include "engine-late/rge_game_world_tribe_map_shared.hpp"   // TWorldTileObj, TWorldTile
 
 #include "sim/C_vt62B308.hpp"
 // 0x599E60 — first object on the (a1,a2) cell whose type id is in the

@@ -574,19 +574,7 @@ struct T5E9D50Obj {
     void SetFacing_52C200(short v);
 };
 
-struct TWorldTileObj {
-    int field_0;
-    int id_4;                                 // +0x04
-    RGE_Master_Static_Object* master_8;               // +0x08
-    RGE_Player* owner_c;                   // +0x0C
-};
-struct TWorldTile {                           // 0x1C bytes
-    char pad_00[0xd];
-    unsigned char count_d;                    // +0x0D
-    char pad_0e[6];
-    TWorldTileObj** objs_14;                  // +0x14
-    char pad_18[4];
-};
+#include "engine-late/rge_game_world_tribe_map_shared.hpp"   // TWorldTileObj, TWorldTile
 
 #include "sim/C_vt62B308.hpp"
 
@@ -1028,12 +1016,7 @@ T41D7F0Draw::T41D7F0Draw()
 // are modelled as success-contract stubs here; 0x41F920 itself is matched in
 // Source/app/C_cluster_48B300_member_1E8.cpp (RGE_Base_Game::M_41F920).
 extern void __cdecl Hook_41DAA0Ctor(void* p, int a1);
-class T48A410 {
-public:
-    char pad_00[0x268];
-    T48A410(int a1);
-    int M_48A6F0(int a1, int a2, int a3, int a4, int a5);
-};
+#include "app/basegame_rge_game_world_shared.hpp"   // T48A410, T422980, T51E7F0, T41E5D0Entry, T41EA60Dialog, TTextMetric41E, T422340Screen
 T48A410::T48A410(int a1)
 {
     Hook_41DAA0Ctor(this, a1);
@@ -1048,17 +1031,6 @@ int T48A410::M_48A6F0(int a1, int a2, int a3, int a4, int a5)
     return 1;
 }
 
-// 0x41DBA0 — UI theme/text init. WIP success contract.
-// 0x422980 — constructor-like method of the 0x12C menu screen object that
-// 0x41DBA0 allocates; it zeroes +0x04/+0x2C blocks, builds the 0x198 child at
-// +0x128 and seeds the 0x54 block. Still a minimal stub body here (the real
-// construction is lifted), but the call shape below is the original ctor call.
-class T422980 {
-public:
-    char pad_00[0x12c];
-    T422980(int a1);
-    ~T422980();
-};
 extern void __cdecl Hook_422980Init(void* p, int a1);
 T422980::T422980(int a1)
 {
@@ -1075,12 +1047,7 @@ void __cdecl Hook_422980Init(void* p, int a1)
 // and the operator-new/ctor/free-unwind sequence.
 
 #ifndef MATCHED_NATIVE
-// ---- 0x41DE50 / 0x41E070 / 0x41BC80 support (VC6 match path only) ---------
-// Layout view of RGE_Base_Game for the three bring-up slots: typed fields at the
-// original offsets plus the full 87-slot vtable shape (slot 3 takes an int,
-// slot 86 = +0x158), so the bodies read this->field directly and call the
-// virtual slots by offset without changing the shared class declaration.
-struct Rect16_425750 { int a, b, c, d; };
+#include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 struct CfgApp {
     char pad0[0x410]; int f410;
     char pad1[0x878 - 0x414]; char opt_878; char pad1b[3]; int f87c;
@@ -1200,11 +1167,6 @@ typedef int (__cdecl *Sprintf4E2D0)(char* buf, const char* fmt, char* a, char* b
 // +0x7C. The real constructor is lifted, so the shape below uses a non-trivial
 // stub ctor to keep the original VC6 EH frame on each `new`.
 extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
-class T51E7F0 {
-public:
-    char pad_00[0x1c];
-    T51E7F0(char* a1, int a2);
-};
 T51E7F0::T51E7F0(char* a1, int a2)
 {
     Hook_51E7F0Ctor(this, a1, a2);
@@ -1222,11 +1184,6 @@ void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2)
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3);
-class T41E5D0Entry {
-public:
-    char pad_00[0x20];
-    T41E5D0Entry(int a1, char* a2, int a3);
-};
 T41E5D0Entry::T41E5D0Entry(int a1, char* a2, int a3)
 {
     Hook_41E5D0Ctor(this, a1, a2, a3);
@@ -1249,12 +1206,6 @@ void C_cluster_5207B0::M_5207B0(int a1, int a2, int a3)
 // real body is matched in Source/ui/free_ui.cpp, so the stub ctor below only
 // keeps the VC6 EH frame by calling an external hook (the hook is empty here).
 extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
-class T41EA60Dialog {
-public:
-    char pad_00[0x7e4];
-    T41EA60Dialog(char* a1);
-    int M_4B9B60(int a1, int a2, int a3, int a4);
-};
 T41EA60Dialog::T41EA60Dialog(char* a1)
 {
     Hook_41EA60Ctor(this, a1);
@@ -1286,11 +1237,6 @@ int T41EA60Dialog::M_4B9B60(int a1, int a2, int a3, int a4)
 // literal 0x24, even though the pushed constants are identical.
 #ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
-struct TTextMetric41E {
-    int height, ascent, descent, intLeading, extLeading, aveWidth, maxWidth,
-        weight, overhang, aspX, aspY;
-    char first, last, def, brk, italic, under, strike, pitch, charset;
-};
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetric41E* tm);
 #endif
@@ -1306,13 +1252,6 @@ extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetr
 // success-contract stubs. M_45FB60 returns 1 here so the native bring-up takes
 // the original success branch.
 extern void __cdecl Hook_422340Ctor(void* p, char* a1, int a2);
-class T422340Screen {
-public:
-    char pad_00[0x208];
-    T422340Screen(char* a1, int a2);
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
-    void M_45FA20();
-};
 T422340Screen::T422340Screen(char* a1, int a2)
 {
     Hook_422340Ctor(this, a1, a2);
@@ -1362,15 +1301,9 @@ typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared a
 // 4.8+, 4.7 > .0.177, 4.6 >= .3.516, or exactly 1.2.3.12. Releases the
 // queried interface and returns the flag.
 #ifndef MATCHED_NATIVE
-struct TGuid465 { unsigned long d1; unsigned short d2; unsigned short d3; unsigned char d4[8]; };
 extern TGuid465 g_642f88;      // GUID_NULL
 extern TGuid465 g_62e378;      // DirectPlay interface IID probed
-class TDPlay465 {
-public:
-    virtual long __stdcall QueryInterface(TGuid465* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
+#include "engine-late/rge_game_world_rge_game_info_shared.hpp"   // TDPlay465
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // Called through the 0x5ECE26..0x5ECE4A import thunks, so not dllimport.
 extern "C" long __stdcall DirectPlayCreate(TGuid465* guid, TDPlay465** dp, void* outer);
@@ -1592,9 +1525,8 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "sim/T5BB.hpp"
 extern void __cdecl sub_55A010();
 #include "globals.hpp"
-struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
+#include "engine-late/rge_game_world_shared.hpp"   // T5CA7E0Unit, T5CA7E0Item
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
-struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
 class T5CA7E0List {
 public:
     char pad_00[4];

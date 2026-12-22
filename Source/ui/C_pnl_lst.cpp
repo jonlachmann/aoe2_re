@@ -343,20 +343,7 @@ public:
 
 #include "ui/Tc4BD7A0.hpp"
 
-// One 0x28-byte line node of the +0xF8 chain.
-struct TLstNode {
-    char* text_00;                // +0x00 owned text
-    char* text_04;                // +0x04 owned second text
-    int value_08;                 // +0x08
-    int field_0c;                 // +0x0C
-    unsigned char colored_10;     // +0x10 own colours set
-    char pad_11[3];
-    int color_14;                 // +0x14..+0x20 colours
-    int color_18;
-    int color_1c;
-    int color_20;
-    TLstNode* next_24;            // +0x24
-};
+#include "ui/C_pnl_lst_pnl_txt_shared.hpp"   // TLstNode
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.

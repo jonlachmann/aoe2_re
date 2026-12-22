@@ -438,22 +438,7 @@ struct T59E740Item {              // 0x28 bytes
     int f_24;                     // +0x24
 };
 
-class T59E910Proto {
-public:
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[3];
-    int name_08;                  // +0x08
-    char pad_0c[0x54 - 0x0c];
-    short w_54;                   // +0x54
-    char pad_56[0x5a - 0x56];
-    unsigned char b_5a;           // +0x5A
-    unsigned char b_5b;           // +0x5B
-    char pad_5c[0x180 - 0x5c];
-    short w_180;                  // +0x180
-    int Get_40A430();
-    int Get_47ADA0();
-};
+#include "sim/C_vt62B5A0_shared.hpp"   // T59E910Proto
 #define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 
 // ---- command senders 0x59EF10..0x59F250: queue a world command (+0x8C +0x68).
@@ -772,7 +757,7 @@ extern int g_75fbec[25];
 
 // The player (world players[] and the current player at 0x741F68).
 class RGE_Master_Static_Object;
-class EJ_Obj84 { public: int Get_4A2060(); };
+#include "sim/tribe_player_tu_551480_shared.hpp"   // EJ_Obj84, EJ_Match552, EJ_Slot553, S5549A0Global
 class EJ_Player552 {
 public:
     char pad_00[0x74];
@@ -834,7 +819,6 @@ public:
         return 0;
     }
 };
-struct EJ_Match552 { int player; int value; };
 
 extern EJ_Me552* g_ej_741f68;
 extern TAIRuleEngine* g_ai_rule_engine_741f6c;   // the expert-system context (0x40F0C0 cluster)
@@ -923,7 +907,6 @@ int Fact_556650(int player, int x);
     } \
     return r; }
 
-struct EJ_Slot553 { char pad_00[0x14]; int f14; };
 #include "sim/S538660.hpp"   // folded: EJ_Tbl554
 int Fact_553E50(int player, int op, int x);
 int Fact_554040(int player, int op, int x);
@@ -976,12 +959,6 @@ extern int g_741f78;
 // sub_5548B0 (VA 0x5548B0) - cdecl: whether the dword at [global 0x741F60 +
 // 0x104] equals the arg.
 extern char* g_741F60;
-
-class S5549A0Global {
-public:
-    char pad_00[0x2064];
-    int field_2064;
-};
 
 extern S5549A0Global* g_741f60;
 
@@ -1261,7 +1238,7 @@ class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: S412C30World, S417A40World, S418930List, T662World
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
 #include "ui/C_vt620E50.hpp"   // folded: M61C524, S412C30Master
-class S412C30AIx { public: int F_412C00(); };
+#include "app/unitaimodule_tribe_player_shared.hpp"   // S412C30AIx, S413Rec, T662AI, S417A40Notify, S417A40Act, S418930Act
 class S412C30Obj {
 public:
     virtual void u_000(); virtual void u_004(); virtual void u_008(); virtual void u_00C(); virtual void u_010(); virtual void u_014();
@@ -1306,7 +1283,6 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 extern unsigned int g_61D804;
-struct S413Rec { int id; unsigned char val_4; unsigned char kind_5; char pad_6[2]; };
 extern S413Rec* g_772260[5];
 extern int g_77225C;
 extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
@@ -1378,17 +1354,6 @@ public:
     char pad_10[0x30 - 0x10];
     float f_30;                      // +0x30
 };
-class T662AI {
-public:
-    virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
-    virtual void m_20(); virtual void m_24(); virtual void m_28(); virtual void m_2C(); virtual void m_30(); virtual void m_34(); virtual void m_38(); virtual void m_3C();
-    virtual void m_40(); virtual void m_44(); virtual void m_48(); virtual void m_4C(); virtual void m_50(); virtual void m_54(); virtual void m_58(); virtual void m_5C();
-    virtual void m_60(); virtual void m_64(); virtual void m_68(); virtual void m_6C(); virtual void m_70(); virtual void m_74(); virtual void m_78(); virtual void m_7C();
-    virtual void m_80(); virtual void m_84(); virtual void m_88(); virtual void m_8C(); virtual void m_90(); virtual void m_94(); virtual void m_98(); virtual void m_9C();
-    virtual void m_A0(); virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8(); virtual void m_BC();
-    virtual int V_C0(int id, int f);       // +0xC0
-    int Target_412C00();
-};
 extern const float g_61D880;   // 5.0
 extern const float g_61D884;   // 10.0
 extern const float g_61D888;   // 75.0
@@ -1438,22 +1403,7 @@ extern int g_772250[5];
 #include "sim/T586330Row.hpp"
 extern T586330Row* g_772264[5];
 
-// ---- 0x417A40: unit-AI notify handler (processNotify(event, time)) ----
-// View types for this body (offsets from the asm); S417A40AI is a view of
-// UnitAIModule itself. The catalog cuts this function at 0x4181C7 (1927 bytes);
-// the real body runs to 0x418781 plus the switch tables (0x418784/0x4187B0).
-struct S417A40Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 class S417A40Obj;
-class S417A40Act {
-public:
-    virtual void a_0(); virtual void a_4(); virtual void a_8(); virtual void a_C(); virtual void a_10(); virtual void a_14(); virtual void a_18(); virtual void a_1C();
-    virtual void a_20(); virtual void a_24(); virtual void a_28(); virtual void a_2C(); virtual void a_30(); virtual void a_34(); virtual void a_38(); virtual void a_3C();
-    virtual void a_40(); virtual void a_44(); virtual void a_48(); virtual void a_4C(); virtual void a_50(); virtual void a_54(); virtual void a_58(); virtual void a_5C();
-    virtual void a_60(); virtual void a_64(); virtual void a_68(); virtual void a_6C(); virtual void a_70(); virtual void a_74(); virtual void a_78(); virtual void a_7C();
-    virtual void a_80(); virtual void a_84(); virtual void a_88(); virtual void a_8C(); virtual void a_90(); virtual void a_94(); virtual void a_98(); virtual void a_9C();
-    virtual void a_A0(); virtual void a_A4(); virtual void a_A8(); virtual void a_AC(); virtual void a_B0(); virtual void a_B4(); virtual void a_B8(); virtual void a_BC();
-    virtual int V_C0(int id, int f);   // +0xC0
-};
 class S417A40Obj {
 public:
     virtual void u_0(); virtual void u_4(); virtual void u_8(); virtual void u_C(); virtual void u_10(); virtual void u_14(); virtual void u_18(); virtual void u_1C();
@@ -1618,10 +1568,6 @@ static inline S417A40Obj* U417A40(S417A40AI* p) { return p->unit_04; }
 // original calls slot +0x23C on the unit with 1 arg and with 7 args (two
 // different derived interfaces at the same slot).
 
-class S418930Act { public: virtual void A0(); virtual void A4(); virtual void A8(); virtual void AC();
-  virtual void A10(); virtual void A14(); virtual void A18(); virtual void A1C(); virtual void A20();
-  virtual void A24(); virtual void A28(); virtual void A2C(); virtual void A30(); virtual void A34();
-  virtual int Find_38(int a); };
 class S418930Obj;
 class S418930Obj {
 public:
@@ -1704,12 +1650,7 @@ extern int g_73e29c[];            // 4ADD70 collected-entry table
 
 // 0x4AB240 — increment the dword at +0x10.
 
-class T4AA600SlotVT {
-public:
-    virtual void V00(); virtual void V04();
-    virtual void V08(short id, void* player);  // +0x08
-};
-struct T4AA600Def { char pad_00[0x20]; short attr_count_20; };
+#include "sim/tribe_player_rge_player_shared.hpp"   // T4AA600SlotVT, T4AA600Def
 struct T4AA600World {
     char pad_00[0x34];
     S622368Map34* map_34;         // +0x34

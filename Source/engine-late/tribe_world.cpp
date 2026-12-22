@@ -163,7 +163,7 @@ struct TTribeSimView { char pad_00[0x25c0]; TCommunications_Handler* obj_25c0; }
 // +0x28B flags, then four game settings as dwords.
 class T5C92D0Script { public: void Save_40EB90(int fd); };
 class T5C92D0Script2 { public: void Save_55A460(int fd); };
-class T5C92D0Obj298 { public: void Save_5BFF00(int fd); };
+#include "engine-late/tribe_world_tribe_world_5CE750_shared.hpp"   // T5C92D0Obj298, T5C9E10Type, T5C9E10Obj, T5C9E10Tile, T5C9E10Terrain, T5CF1F0List, T5C9E10Player
 
 // 0x5C9790 — slot +0x64: GAIA's civ (0x5C1A40 / 0x4CEDA0 on the +0x6C
 // object, index 8): copy each master object of the civ entry into player
@@ -224,51 +224,6 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 // only class 0xF objects at hit points <= 1 (and class 0x1B under type
 // classes 0x27 / 0x34) go.
 #include "sim/C_vt62C1E0.hpp"
-struct T5C9E10Type {
-    char pad_00[0x10];
-    short id_10;                // +0x10
-    char pad_12[4];
-    short cls_16;               // +0x16
-    char pad_18[0x1c];
-    float rx_34;                // +0x34
-    float ry_38;                // +0x38
-    char pad_3c[0x17];
-    char flag_53;               // +0x53
-};
-class T5C9E10Obj {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void Remove_070();  // +0x70
-    int f04;
-    T5C9E10Type* type_08;       // +0x08
-    char pad_0c[0x24];
-    float hp_30;                // +0x30
-    char pad_34[4];
-    float x_38;                 // +0x38
-    float y_3c;                 // +0x3C
-};
-struct T5C9E10Tile {            // 0x1C bytes (map tile)
-    char pad_00[5];
-    unsigned char terrain_05;   // +0x05
-    unsigned char elev_06;      // +0x06
-    char pad_07[0xd - 7];
-    unsigned char count_0d;     // +0x0D
-    char pad_0e[6];
-    T5C9E10Obj** items_14;      // +0x14
-    char pad_18[4];
-};
-struct T5C9E10Terrain {         // 0x1A0 bytes, map +0x8C
-    unsigned char used_00;
-    char pad_01;
-    char name_02[13];
-    char pad_0f[0x1a0 - 0xf];
-};
 struct T5C9E10Map {
     char pad_00[8];
     int width;                  // +0x08
@@ -279,8 +234,6 @@ struct T5C9E10Map {
     T5C9E10Tile** rows;         // +0x8E8C
     void RemoveAt_482670(T5C9E10Tile* t, int i);
 };
-struct T5CF1F0List { char pad_00[4]; T5C9E10Obj** items_04; int count_08; };
-struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; T5CF1F0List* list_78; T5CF1F0List* list_7c; };
 
 // 0x5CA230 — slot +0xE0: load a saved game: a fresh +0x2A0 object, clear the
 // nine app player slots (0x422240), the embedded world scripts (0x40EA20 /
@@ -329,9 +282,8 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 extern void __cdecl sub_55A010();
 #include "globals.hpp"
 class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
-struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
+#include "engine-late/rge_game_world_shared.hpp"   // T5CA7E0Unit, T5CA7E0Item
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
-struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
 class T5CA7E0List {
 public:
     char pad_00[4];
@@ -639,7 +591,7 @@ extern "C" int g_cvt_idle_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
-class T5B2D00Panel { public: void SetRowFlag_5A72E0(int k, int on); };
+#include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
 extern T5B2D00Panel* g_75fc5c;
 #endif
 
@@ -741,7 +693,6 @@ public:
     char M_4AD440(int id);
 };
 #undef V4_5B5D00
-class T5B5D00Map { public: void AddPing_5C3260(RGE_Static_Object* o, int notify); };
 class T5B5D00Scr {
 public:
     char pad_00[0x1068];
@@ -795,7 +746,6 @@ extern char g_75fcc4[0x100];
 
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
-
 
 // 0x5BC550 — start the video: "Blank Screen", 0x41F920, remember the palette;
 // in full-screen mode hide the cursor, save the display size and switch to
@@ -1069,15 +1019,6 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 #ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 #include "engine-late/C_visgrid.hpp"
-class T5B88C0Player { public: char pad_00[0x88]; VisGrid* field_88; int Get_48F970(); };
-class T5B88C0World {                // [this+0x41C]
-public:
-    virtual void v00();
-    char pad_04[0x48 - 0x04];
-    short count_48;
-    T5B88C0Player** players_4c;
-    void UpdateAllies_5EA9D0();
-};
 #include "game/C_cluster_423AC0.hpp"
 extern int g_664568, g_64d4c8, g_75ff4c;
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
@@ -1110,14 +1051,6 @@ typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* 
 // for a single-player scenario with a name, new the 0x58EA60 record.
 #ifndef MATCHED_NATIVE
 extern unsigned char g_66bda4;
-class T5B9430Game {
-public:
-    virtual ~T5B9430Game();
-    T5B9430Game();
-    char pad_04[0xd8];
-    int field_dc;                 // +0xDC nonzero = construction failed
-    char pad_e0[0x181c - 0xe0];
-};
 class T5B9430Scen { public: char* M_4CE690(); };
 class T5B9430World {
 public:
@@ -1177,38 +1110,6 @@ public:
 // blocks sit in one local struct: as separate locals VC6 swaps their frame slots.
 #ifndef MATCHED_NATIVE
 struct T5BA220Pack;
-struct T5BA220Nib { unsigned char lo : 4; unsigned char hi : 4; };
-struct T5BA220Pack {
-    unsigned char b04 : 1;
-    unsigned char b8a : 1;
-    unsigned char b9b : 1;
-    unsigned char ba5 : 1;
-    unsigned char ba6 : 1;
-    unsigned char bac : 1;
-    unsigned char b5f : 1;
-    unsigned char b60 : 1;
-    unsigned char b61 : 1;
-    unsigned char b6d : 1;
-    unsigned char b6e : 1;
-    unsigned char speed : 2;
-    unsigned char f08 : 3;
-    unsigned char f64 : 4;
-    unsigned char f68 : 4;
-    unsigned char b9a : 4;
-    unsigned char f00 : 4;
-    unsigned char f04;
-    unsigned char f14;
-    unsigned short f18;
-    unsigned char b6f;
-    unsigned char b91[8];
-    unsigned char b1c[8];
-    unsigned char b55[8];
-    T5BA220Nib i28[4];
-    T5BA220Nib b4c[4];
-    unsigned char b9c[8];
-    unsigned char name_len;          // +0x31
-    unsigned char name_off;          // +0x32
-};
 #endif // !MATCHED_NATIVE
 
 // 0x5BA5C0 — the reverse of 0x5BA220: take the host's packed options record
@@ -1222,23 +1123,6 @@ struct T5BA220Pack {
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-struct T5BB930Settings {
-    unsigned char flags_00[15];   // +0x00
-    unsigned char field_0f;
-    unsigned char field_10;
-    unsigned char field_11;
-    char name_12[0x116 - 0x12];   // +0x12
-    unsigned char flags_116[16];  // +0x116
-    unsigned char field_126, field_127, field_128, field_129, field_12a, field_12b, field_12c;
-    char pad_12d[3];
-    int field_130;
-    unsigned char field_134, field_135, field_136, field_137, field_138, field_139, field_13a;
-    char pad_13b;
-    int field_13c;
-    unsigned char field_140, field_141, field_142, field_143, field_144, field_145, field_146, field_147;
-    unsigned char field_148, field_149, field_14a, field_14b, field_14c, field_14d, field_14e, field_14f;
-    unsigned char field_150, field_151, field_152, field_153, field_154, field_155, field_156, field_157;
-};
 class T5BB930Lobby {
 public:
     char pad_00[0x17c];

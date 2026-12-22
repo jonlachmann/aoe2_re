@@ -74,13 +74,7 @@ public:
 // so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
 // 0x4A03B0) with the guest layout; natively the raw-store form is kept.
 #ifndef MATCHED_NATIVE
-class B4A2C00 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4A2C00();                    // 0x4A03B0
-    char pad_04[0x58 - 4];
-    void* first_child_58;       // +0x58 child chain head (TPanel)
-};
+#include "ui/panel_ez_shared.hpp"   // B4A2C00
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
     virtual void vslot_00(int a1);
@@ -213,16 +207,7 @@ extern unsigned char g_64d4ac;
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #endif
 #ifndef MATCHED_NATIVE
-// 0x448960 — TRIBE_Dialog_Config destructor body: drop every child panel group
-// (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B448960_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B448960_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x804 - 4];
-};
+#include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
 class C_vt61EEA0_448960 : public B448960_4B11A0 {
 public:
     void* f_804;
@@ -287,16 +272,7 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "engine-late/C_vt62D238.hpp"
 #endif
 #ifndef MATCHED_NATIVE
-// 0x44C170 — TRIBE_Dialog_Menu destructor body: drop the eleven child panels at
-// +0x800 (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B44C170_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B44C170_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
-};
+#include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
 class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
 public:
     void* f_800[11];
@@ -572,11 +548,7 @@ public:
 // EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
 // (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
 #ifndef MATCHED_NATIVE
-class B4B7FF0 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B7FF0();                    // 0x4A03B0
-};
+#include "ui/pnl_btn_shared.hpp"   // B4B7FF0
 class C_pnl_pic_4B7FF0 : public B4B7FF0 {
 public:
     virtual void vslot_00(int a1);
@@ -608,7 +580,6 @@ public:
 // bodies here use the class's fields and matched method signatures.
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
-
 
 #include "ui/C_cluster_4BD5A0.hpp"
 
@@ -760,11 +731,7 @@ extern int g_66db6c;
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
-class S4D6D40Area {
-public:
-    void CopyPalette_461C70(PaletteEntry* dest);
-    void SetPalette_461CA0(PaletteEntry* pal);
-};
+#include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_740260[256];  // start palette
 extern PaletteEntry g_73fe60[256];  // blended palette
 extern char g_740660;                 // fade in

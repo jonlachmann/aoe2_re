@@ -74,10 +74,7 @@ struct S465770Target {
 };
 
 #include "crt/win32_imports.hpp"
-struct TPalFix446D50 {
-    int index;
-    unsigned char r, g, b, pad;
-};
+#include "gfx/tribetechhelpscreen_shared.hpp"   // TPalFix446D50, TPalFix44
 extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
 
 void __cdecl sub_446D50(void* hpal);   // moved to Source/gfx/tu_445850.cpp
@@ -97,10 +94,6 @@ extern int g_66a9a4[];            // per-column source x of a scaled blit
 int __cdecl Clip_445E70(int bmp, TRect* clip, int* x, int* y, int* w, int* h, int* sx, int* sy, int* sw, int* sh, int flipx, int flipy);   // moved to Source/gfx/tu_445850.cpp
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-struct TPalFix44 {
-    int index;
-    unsigned char r, g, b, pad;
-};
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int __cdecl sub_5FDCD4(char* path, int flags);

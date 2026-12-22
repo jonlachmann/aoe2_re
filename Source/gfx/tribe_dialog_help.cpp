@@ -28,12 +28,7 @@ class T44B470Child {
 public:
     virtual ~T44B470Child();
 };
-class B44B470_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B44B470_4B11A0();            // 0x4B11A0
-    char pad_04[0x904 - 4];
-};
+#include "gfx/tribe_dialog_diplomacy_tribe_dialog_help_shared.hpp"   // B44B470_4B11A0
 class C_vt61F268_44B470 : public B44B470_4B11A0 {
 public:
     T44B470Child* field_904;

@@ -320,8 +320,6 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // (0x61c2b8); fixed declaration and both calls (also the matched 0x5E0C90 in
 // this TU, whose original also calls GetKeyState). Immediate flags +0xb and
 // +0xb080706 are junk decoded from the switch jump table after 0xbb8.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5E0C90 — slot 45 (right button down) base: in game modes 4..7; with
 // +0x16C set cancel (slot +0x104); release the capture; on screen 0x14 run
@@ -603,17 +601,7 @@ extern unsigned char* g_772230;
 // force home survives because force is address-taken): blk 8 (volatile was 6, a plain store 27). Left:
 // &rc in ebx (orig ebp) and the +0x2F4 load after the store (orig before it), as with the volatile.
 struct ViewSurface;
-struct ViewSurfaceVt {            // IDirectDrawSurface
-    void* s00[7];
-    long(__stdcall* BltFast)(ViewSurface* self, int x, int y, ViewSurface* src, TRect* rc,
-                             int flags);   // +0x1C
-    void* s20[5];
-    long(__stdcall* GetBltStatus)(ViewSurface* self, int flags);   // +0x34
-};
-struct ViewSurface {
-    ViewSurfaceVt* vt;
-};
-
+#include "engine-late/tribe_main_view_view_shared.hpp"   // ViewSurfaceVt, ViewSurface, ViewNb, ViewHOff
 
 extern int g_77222c;
 extern int g_772228;
@@ -671,13 +659,8 @@ extern int g_65e3c8;
 // the byte table at +0x1B4.
 #include "globals.hpp"
 
-// 0x5D8B30 — draw one terrain tile: blends the neighbouring higher-priority
-// terrains into a cached tile image (+0x10), builds the elevation shape list
-// (switch on tile height, mode g_65e3c0), grid overlay, then blits (0x5D9410).
-struct ViewNb { int dx, dy, bit; };
 extern ViewNb g_65e4d8[8];
 extern int g_65e474[][5];
-struct ViewHOff { int a, b; };
 extern ViewHOff g_65e3ec[];
 extern int g_772208;
 

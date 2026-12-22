@@ -131,16 +131,7 @@ public:
 };
 #endif
 #ifndef MATCHED_NATIVE
-// 0x448960 — TRIBE_Dialog_Config destructor body: drop every child panel group
-// (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B448960_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B448960_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x804 - 4];
-};
+#include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
 class C_vt61EEA0_448960 : public B448960_4B11A0 {
 public:
     void* f_804;

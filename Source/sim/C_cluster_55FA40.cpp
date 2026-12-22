@@ -352,21 +352,8 @@ inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
 #include "sim/C_vt629C38.hpp"
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
 #include "engine-late/T5E5CF0Map.hpp"
-struct Vec568DA0 { float x, y, z; };
+#include "sim/C_cluster_55FA40_tu_5680B0_shared.hpp"   // Vec568DA0, AI568DA0
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
-// The 0x52BDA0 unit AI object: slot +0xC0 asks whether it may target id.
-class AI568DA0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
-    virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b();
-    virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11();
-    virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
-    virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d();
-    virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23();
-    virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
-    virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
-    virtual int Knows_C0(int id, int a2);   // +0xC0
-};
 class Unit568DA0 {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();

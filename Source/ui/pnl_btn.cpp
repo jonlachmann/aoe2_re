@@ -191,11 +191,7 @@ extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, i
 // EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
 // (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
 #ifndef MATCHED_NATIVE
-class B4B7FF0 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B7FF0();                    // 0x4A03B0
-};
+#include "ui/pnl_btn_shared.hpp"   // B4B7FF0
 class C_pnl_pic_4B7FF0 : public B4B7FF0 {
 public:
     virtual void vslot_00(int a1);

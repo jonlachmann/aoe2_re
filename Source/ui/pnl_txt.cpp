@@ -61,13 +61,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // so under VC6 the dtor uses a local vptr-carrying base (B4A2C00, dtor =
 // 0x4A03B0) with the guest layout; natively the raw-store form is kept.
 #ifndef MATCHED_NATIVE
-class B4A2C00 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4A2C00();                    // 0x4A03B0
-    char pad_04[0x58 - 4];
-    void* first_child_58;       // +0x58 child chain head (TPanel)
-};
+#include "ui/panel_ez_shared.hpp"   // B4A2C00
 class C_vt622060_4A2C00 : public B4A2C00 {
 public:
     virtual void vslot_00(int a1);
@@ -232,7 +226,6 @@ struct VT4BBAA0 {
 #include "ui/C_vt6258F8.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-
 #include "ui/C_cluster_4BD5A0.hpp"
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
@@ -323,20 +316,7 @@ public:
 
 #include "ui/Tc4BD7A0.hpp"
 
-// One 0x28-byte line node of the +0xF8 chain.
-struct TLstNode {
-    char* text_00;                // +0x00 owned text
-    char* text_04;                // +0x04 owned second text
-    int value_08;                 // +0x08
-    int field_0c;                 // +0x0C
-    unsigned char colored_10;     // +0x10 own colours set
-    char pad_11[3];
-    int color_14;                 // +0x14..+0x20 colours
-    int color_18;
-    int color_1c;
-    int color_20;
-    TLstNode* next_24;            // +0x24
-};
+#include "ui/C_pnl_lst_pnl_txt_shared.hpp"   // TLstNode
 
 // sub_4BD400 (VA 0x4BD400) - member: index of the +0xf8 list node whose +8
 // dword equals the arg (following +0x24), or -1.

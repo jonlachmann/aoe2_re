@@ -27,11 +27,7 @@ extern void __stdcall sub_5ED9F4(int a1, int a2, int a3, int a4);
 extern void __stdcall sub_5ED9EE(void* a1, int a2);
 extern void __cdecl sub_4B2F30(void* a1, int a2);
 #ifndef MATCHED_NATIVE
-class B4B2E30 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B2E30();                    // 0x4A03B0
-};
+#include "ui/C_pnl_edit_pnl_edit_shared.hpp"   // B4B2E30
 class C_pnl_edit_4B2E30 : public B4B2E30 {
 public:
     virtual void vslot_00(int a1);

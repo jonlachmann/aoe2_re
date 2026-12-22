@@ -62,11 +62,7 @@ public:
 // EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
 // (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
 #ifndef MATCHED_NATIVE
-class B4B7FF0 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B7FF0();                    // 0x4A03B0
-};
+#include "ui/pnl_btn_shared.hpp"   // B4B7FF0
 class C_pnl_pic_4B7FF0 : public B4B7FF0 {
 public:
     virtual void vslot_00(int a1);
@@ -139,19 +135,7 @@ extern void sub_4A2F40();
 // Guest-only: GetPaletteEntries is a GDI32 import.
 #ifndef MATCHED_NATIVE
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-class T4B9BB0Surf {
-public:
-    char pad_00[0x3c];
-    unsigned char field_3c;       // +0x3C
-    unsigned char field_3d;       // +0x3D
-    void Present_45EF10(int a1);
-};
-class T4B9BB0Area {
-public:
-    T4B9BB0Surf* field_0;         // +0x00
-    void CopyPalette_461C70(void* dest);
-    void Fill_460180(int a1, int a2);
-};
+#include "ui/pnl_scbr_tscreenpanel_shared.hpp"   // T4B9BB0Surf, T4B9BB0Area
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
 class TScreenPanel;
 extern TScreenPanel* g_screen_panel_73e350;

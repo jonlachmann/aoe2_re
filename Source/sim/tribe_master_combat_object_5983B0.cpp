@@ -7,19 +7,7 @@
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 
 #ifndef MATCHED_NATIVE
-// 0x5979C0 — type-70 copy ctor (vtable 0x62B198), written as a real C++ ctor
-// for the EH frame: type-50 copy ctor 0x474D10 with 0 (state 0), the literal
-// vtable store, then the type-70 copy 0x597BB0 when the flag is set. The base
-// dtor is an empty stand-in for the unwind path.
-class T474D10Calls {
-public:
-    void CopyCtor50(void* src, int copy);
-};
-class TMasterCopyBase50s {
-public:
-    TMasterCopyBase50s(void* src) { ((T474D10Calls*)this)->CopyCtor50(src, 0); }
-    ~TMasterCopyBase50s();
-};
+#include "sim/tribe_master_combat_object_tribe_master_combat_object_5983B0_shared.hpp"   // T474D10Calls, TMasterCopyBase50s
 class TMasterCopy70_5979C0 : public TMasterCopyBase50s {
 public:
     TMasterCopy70_5979C0(void* src, int copy);

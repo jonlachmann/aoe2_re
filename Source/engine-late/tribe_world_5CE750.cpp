@@ -56,7 +56,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern int g_64d4c0;
 #include "game/C_global_66451C.hpp"
 
-class T5C92D0Obj298 { public: void Save_5BFF00(int fd); };
+#include "engine-late/tribe_world_tribe_world_5CE750_shared.hpp"   // T5C92D0Obj298, T5C9E10Type, T5C9E10Obj, T5C9E10Tile, T5C9E10Terrain, T5CF1F0List, T5C9E10Player
 
 // 0x5C9A50 — create the world's script objects (+0x1F8: 0x40E8D0 with
 // 2500/110/100/8; +0x1FC: 0x55A110 over it), run the 0x5575D0 / 0x54F640
@@ -74,51 +74,6 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 // only class 0xF objects at hit points <= 1 (and class 0x1B under type
 // classes 0x27 / 0x34) go.
 #include "sim/C_vt62C1E0.hpp"
-struct T5C9E10Type {
-    char pad_00[0x10];
-    short id_10;                // +0x10
-    char pad_12[4];
-    short cls_16;               // +0x16
-    char pad_18[0x1c];
-    float rx_34;                // +0x34
-    float ry_38;                // +0x38
-    char pad_3c[0x17];
-    char flag_53;               // +0x53
-};
-class T5C9E10Obj {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
-    virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13();
-    virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b();
-    virtual void Remove_070();  // +0x70
-    int f04;
-    T5C9E10Type* type_08;       // +0x08
-    char pad_0c[0x24];
-    float hp_30;                // +0x30
-    char pad_34[4];
-    float x_38;                 // +0x38
-    float y_3c;                 // +0x3C
-};
-struct T5C9E10Tile {            // 0x1C bytes (map tile)
-    char pad_00[5];
-    unsigned char terrain_05;   // +0x05
-    unsigned char elev_06;      // +0x06
-    char pad_07[0xd - 7];
-    unsigned char count_0d;     // +0x0D
-    char pad_0e[6];
-    T5C9E10Obj** items_14;      // +0x14
-    char pad_18[4];
-};
-struct T5C9E10Terrain {         // 0x1A0 bytes, map +0x8C
-    unsigned char used_00;
-    char pad_01;
-    char name_02[13];
-    char pad_0f[0x1a0 - 0xf];
-};
 struct T5C9E10Map {
     char pad_00[8];
     int width;                  // +0x08
@@ -129,8 +84,6 @@ struct T5C9E10Map {
     T5C9E10Tile** rows;         // +0x8E8C
     void RemoveAt_482670(T5C9E10Tile* t, int i);
 };
-struct T5CF1F0List { char pad_00[4]; T5C9E10Obj** items_04; int count_08; };
-struct T5C9E10Player { char pad_00[0x74]; T5C9E10Type** types_74; T5CF1F0List* list_78; T5CF1F0List* list_7c; };
 
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_6611fc;                    // save-game version
@@ -164,9 +117,8 @@ extern "C" void sub_556D50(int a1, int a2, int a3);
 #include "ui/S4CGetBulk.hpp"
 #include "engine-late/C_cluster_5C30C0.hpp"
 #include "sim/T5BB.hpp"
-struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
+#include "engine-late/rge_game_world_shared.hpp"   // T5CA7E0Unit, T5CA7E0Item
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
-struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
 class T5CA7E0List {
 public:
     char pad_00[4];

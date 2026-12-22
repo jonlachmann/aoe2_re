@@ -148,8 +148,7 @@ public:
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 
-struct T6251Guid : TCommGuid {   // same 16-byte guid the comm object takes by value
-};
+#include "game/tu_4378D0_shared.hpp"   // T6251Guid
 inline int operator==(const T6251Guid& x, const T6251Guid& y)
 {
     return !memcmp(&x, &y, sizeof(T6251Guid));
@@ -245,11 +244,7 @@ public:
 
 #endif
 
-// 0x4F0D70 — fill the +0x9E8 service list from the +0x9F8 service table:
-// every valid named entry is added; the TCP/IP provider (GUID 0x62E3B8) gets
-// string 0x2594 and its index in +0xC18. The entry named like the registry
-// "Default Age Of Empires Multiplayer Service" value (else "") is selected.
-struct G4F0D70 { unsigned long d[4]; };
+#include "game/tu_4378D0_shared2.hpp"   // G4F0D70
 #include <string.h>
 inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &b, sizeof(G4F0D70)); }
 

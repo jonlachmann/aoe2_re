@@ -48,14 +48,7 @@ typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 typedef int (__cdecl *Sprintf1_464AF0)(char* buf, const char* fmt, char* a);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
-struct Find_464AF0 {
-    unsigned attrib;
-    int time_create;
-    int time_access;
-    int time_write;
-    unsigned size;
-    char name[260];
-};
+#include "gfx/rge_game_info_tplayerprofile_shared.hpp"   // Find_464AF0
 extern "C" int __cdecl _findfirst(const char* spec, Find_464AF0* fd);
 extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 
@@ -280,12 +273,7 @@ extern void __cdecl Hook_422980Init(void* p, int a1);
 // and the operator-new/ctor/free-unwind sequence.
 
 #ifndef MATCHED_NATIVE
-// ---- 0x41DE50 / 0x41E070 / 0x41BC80 support (VC6 match path only) ---------
-// Layout view of RGE_Base_Game for the three bring-up slots: typed fields at the
-// original offsets plus the full 87-slot vtable shape (slot 3 takes an int,
-// slot 86 = +0x158), so the bodies read this->field directly and call the
-// virtual slots by offset without changing the shared class declaration.
-struct Rect16_425750 { int a, b, c, d; };
+#include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 struct CfgApp {
     char pad0[0x410]; int f410;
     char pad1[0x878 - 0x414]; char opt_878; char pad1b[3]; int f87c;
@@ -494,15 +482,9 @@ typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared a
 // 4.8+, 4.7 > .0.177, 4.6 >= .3.516, or exactly 1.2.3.12. Releases the
 // queried interface and returns the flag.
 #ifndef MATCHED_NATIVE
-struct TGuid465 { unsigned long d1; unsigned short d2; unsigned short d3; unsigned char d4[8]; };
 extern TGuid465 g_642f88;      // GUID_NULL
 extern TGuid465 g_62e378;      // DirectPlay interface IID probed
-class TDPlay465 {
-public:
-    virtual long __stdcall QueryInterface(TGuid465* iid, void** out);
-    virtual unsigned long __stdcall AddRef();
-    virtual unsigned long __stdcall Release();
-};
+#include "engine-late/rge_game_world_rge_game_info_shared.hpp"   // TDPlay465
 struct TFixedFileInfo465 {
     unsigned long sig, strucVer, fileVerMS, fileVerLS;
 };

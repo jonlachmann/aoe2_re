@@ -390,16 +390,7 @@ public:
 #undef Type579AF0
 #undef Act579AF0
 
-// Same object as S576120 / S574CA0 (Update_576120 calls Step_57BAC0 and
-// Try_57C0D0 on its this). Kept as its own struct so the shared S576120 layout is
-// not disturbed. ents[] at +0x564 is a table of (unit id, slot 0..3, ...);
-// counts/want at +0xCE8/+0xCF8 are per-slot current and target totals.
-struct S57BAC0Ord {
-    int Kind_5BF820();
-    int Val_412C00();
-    int Order_412BD0();
-    int Get_5BFA50();
-};
+#include "sim/tribetacticalaimodule_5795F0_tribetacticalaimodule_580B60_shared.hpp"   // S57BAC0Ord, S57BAC0Pt, S57BAC0Ent, S57BAC0Arr, S57BAC0Quad
 #define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
 struct S57BAC0Obj {
     S57BAC0_V4(0) S57BAC0_V4(1) S57BAC0_V4(2) S57BAC0_V4(3) S57BAC0_V4(4) S57BAC0_V4(5) S57BAC0_V4(6)
@@ -416,7 +407,6 @@ struct S57BAC0Obj {
 #undef S57BAC0_V4
 struct S57BAC0Game { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct S57BAC0Player { char pad_00[0xf0]; S57BAC0Game* game_f0; S57BAC0Obj* Get_410F20(int id); };
-struct S57BAC0Pt { int x; int y; };
 struct S57BAC0Node {
     char pad_00[0x38];
     S57BAC0Node* next;      // +38
@@ -432,25 +422,6 @@ struct S57BAC0Node {
     char pad_11c[0x128 - 0x11c];
     int f128;               // +128
     int Id_570AA0(int a);
-};
-struct S57BAC0Ent { int id; int slot; int f8; int fc; int val; int f14; };
-struct S57BAC0Arr {
-    int* data; int count; int limit; int cap;
-    int Contains(int v) {
-        for (int k = 0; k < count && k < cap; k++)
-            if (data[k] == v) return 1;
-        return 0;
-    }
-    int ContainsRef(const int& v) {
-        for (int k = 0; k < count && k < cap; k++)
-            if (data[k] == v) return 1;
-        return 0;
-    }
-};
-struct S57BAC0Quad {
-    int v[4];
-    void Clear() { for (int k = 0; k < 4; k++) v[k] = 0; }
-    int Sum() { int s = 0; for (int i = 0; i < 4; i++) s += v[i]; return s; }
 };
 
 class S57BAC0 {
@@ -532,8 +503,6 @@ public:
 // whose int parameter gives the spilled fild temp (and the
 // count - want*sn subtraction the original recomputes), and the disbanded id
 // is read into a local.
-#ifndef MATCHED_NATIVE
-#endif
 
 // Unit-grouping helper object at 0x665660 (0x43EC00/0x43EC20/0x43F460).
 #include "game/C_cluster_43EB70.hpp"

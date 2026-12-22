@@ -80,11 +80,7 @@ public:
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual S622368Obj* Copy_20();            // +0x20
 };
-class T4AA600SlotVT {
-public:
-    virtual void V00(); virtual void V04();
-    virtual void V08(short id, void* player);  // +0x08
-};
+#include "sim/tribe_player_rge_player_shared.hpp"   // T4AA600SlotVT, T4AA600Def
 struct T4AA600Info {
     char pad_00[0x18];
     short obj_count_18;           // +0x18
@@ -98,7 +94,6 @@ struct T4AA600Info {
     short s_2a;                   // +0x2A
     short s_2c;                   // +0x2C
 };
-struct T4AA600Def { char pad_00[0x20]; short attr_count_20; };
 struct T4AA600World {
     char pad_00[0x34];
     S622368Map34* map_34;         // +0x34

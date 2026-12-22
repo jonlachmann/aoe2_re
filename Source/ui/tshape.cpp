@@ -8,13 +8,11 @@
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-
 // 0x51EAE0 — dispose a 0x51Exx state object: conditional release of +0x0C,
 // a possible 0x4BE6D0 transfer, then per-index 0x51FA10 resets over +0x18 and
 // the +0x08 buffer release.
 extern void __cdecl sub_4BE6D0(int a1, int a2);
-// One 0x20-byte frame row of the shape's +0x10 table (row 0 is the header).
-struct TShpRow51E { int f00, f04, f08, f0c, w10, h14, hx18, hy1c; };
+#include "ui/tshape_tshape_51E7F0_shared.hpp"   // TShpRow51E, TShapeComment51E, TSpan51F
 // The draw-area object 0x51EFF0 clips against (+0xC0 surface, +0xCC/+0xD0
 // clip descriptors).
 struct TSurfInfo51E { char pad_00[0x3c]; int f3c; int f40; char pad_44[0x50 - 0x44]; int f50; char pad_54[0x5c - 0x54]; int f5c; };
@@ -45,7 +43,6 @@ struct TShapeSrc51E9E0 {
     int* outline_14;              // +0x14 per-row outline offsets
     int* cmd_18;                  // +0x18 per-row command offsets
 };
-struct TShapeComment51E { int w[6]; };
 extern int g_655ad0;
 extern TShapeComment51E g_655ad8;
 MATCH_FUNC(0x51E9E0)
@@ -414,12 +411,6 @@ void* TShape::Cache_51F360(int index)
     return ((void**)frame_buf_08)[index];
 }
 
-// 0x51F850..0x51F9B0 — the dirty-span recorder used while drawing shapes:
-// an open run (+start/+length) and a growable {start, end} pair list.
-struct TSpan51F {
-    int start;
-    int end;
-};
 extern unsigned char g_7407b4;        // run open
 extern int g_7407b8;                  // run start
 extern int g_7407bc;                  // run length

@@ -954,21 +954,7 @@ public:
 // that is owned by the player (or by a mutually allied type-2 player) and is
 // not of master type 0x3A/0x2A/1, through the world's +0x68 manager.
 class SGPly_4E2CD0;
-struct SGSel_4E2CD0 { void* vptr; int f4; RGE_Master_Static_Object* master_8; SGPly_4E2CD0* owner_c; };
-class SGPly_4E2CD0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Ally_1C(int id);
-    char pad_04[0x9c - 4];
-    int id_9c;                    // +0x9C
-    char pad_a0[2];
-    char type_a2;                 // +0xA2
-    char pad_a3[0x1a8 - 0xa3];
-    SGSel_4E2CD0* sel_1a8[40];    // +0x1A8
-    char pad_248[4];
-    int count_24c;                // +0x24C
-};
+#include "ui/C_scr_game_scr_sed_shared.hpp"   // SGSel_4E2CD0, SGPly_4E2CD0
 
 // Dialogs the game-screen buttons open (operator new + ctor(screen)).
 class SGDlg_44D7E0 { public: SGDlg_44D7E0(TRIBE_Screen_Game* scr); char pad[0x8fc]; };

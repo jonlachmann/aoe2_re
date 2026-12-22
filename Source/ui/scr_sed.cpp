@@ -1473,7 +1473,6 @@ extern int g_740680;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 
-
 #define PLAYER4D70 (g_game_6645c4->CurrentPlayer_41F840())
 
 #pragma intrinsic(memset)
@@ -1580,8 +1579,6 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // W11 jumps.sh -v: the two case-24 blocks (L2824, L2991) are compared in pass 22
 // with all 11 IL kinds equal, yet no @K (n=2 call+epilogue merges elsewhere in
 // this function do happen); the operand mismatch is not visible in the log.
-#ifndef MATCHED_NATIVE
-#endif
 
 typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
 extern char g_654448[];
@@ -1703,21 +1700,7 @@ typedef int (__cdecl* Sprintf4_4E2370)(char*, const char*, const char*, const ch
 // that is owned by the player (or by a mutually allied type-2 player) and is
 // not of master type 0x3A/0x2A/1, through the world's +0x68 manager.
 class SGPly_4E2CD0;
-struct SGSel_4E2CD0 { void* vptr; int f4; RGE_Master_Static_Object* master_8; SGPly_4E2CD0* owner_c; };
-class SGPly_4E2CD0 {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Ally_1C(int id);
-    char pad_04[0x9c - 4];
-    int id_9c;                    // +0x9C
-    char pad_a0[2];
-    char type_a2;                 // +0xA2
-    char pad_a3[0x1a8 - 0xa3];
-    SGSel_4E2CD0* sel_1a8[40];    // +0x1A8
-    char pad_248[4];
-    int count_24c;                // +0x24C
-};
+#include "ui/C_scr_game_scr_sed_shared.hpp"   // SGSel_4E2CD0, SGPly_4E2CD0
 
 // 0x4E30C0 — toggle the game object's +0x914 flag (first toggle-off only
 // arms 0x75FF48) and swap the +0x11AC / +0x106C panels.

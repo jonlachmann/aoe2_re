@@ -29,23 +29,7 @@
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 class T585060Owner;
 #include "sim/C_vt627094.hpp"   // folded: T585060Obj
-class T585060Owner {
-public:
-#define S585060(n) virtual void s##n();
-#define S585060x8(n) S585060(n##0) S585060(n##1) S585060(n##2) S585060(n##3) S585060(n##4) \
-    S585060(n##5) S585060(n##6) S585060(n##7)
-    S585060x8(a) S585060x8(b) S585060x8(c) S585060x8(d) S585060x8(e) S585060x8(f) S585060x8(g)
-    S585060x8(h) S585060(i0) S585060(i1) S585060(i2) S585060(i3) S585060(i4) S585060(i5)
-    S585060(i6)
-    virtual void Notify_11C(int a, int b, int type, int c, int d, int e);   // +0x11C
-    char pad_04[0x8c - 4];
-    RGE_Game_World* world_8c;       // +0x8C
-    char pad_90[0x9c - 0x90];
-    int id_9c;                    // +0x9C
-    char pad_a0[0x16c4 - 0xa0];
-    unsigned char f16c4;          // +0x16C4
-    int F_48F970();
-};
+#include "sim/rge_task_tribecivilianunitaimodule_shared.hpp"   // T585060Owner
 // local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
 // vptr; this body needs its +0x108..+0x1BC slots.
 class T585060Unit {

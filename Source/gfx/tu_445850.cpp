@@ -25,10 +25,7 @@ extern int g_66d4b8;
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 
 #include "crt/win32_imports.hpp"
-struct TPalFix446D50 {
-    int index;
-    unsigned char r, g, b, pad;
-};
+#include "gfx/tribetechhelpscreen_shared.hpp"   // TPalFix446D50, TPalFix44
 extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
 
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
@@ -62,10 +59,6 @@ struct TLogPal44 {
     unsigned short version;
     unsigned short count;
     PaletteEntry entries[1];
-};
-struct TPalFix44 {
-    int index;
-    unsigned char r, g, b, pad;
 };
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4

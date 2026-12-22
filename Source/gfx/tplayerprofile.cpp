@@ -69,14 +69,7 @@ typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
 typedef int (__cdecl *Sprintf1_464AF0)(char* buf, const char* fmt, char* a);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
-struct Find_464AF0 {
-    unsigned attrib;
-    int time_create;
-    int time_access;
-    int time_write;
-    unsigned size;
-    char name[260];
-};
+#include "gfx/rge_game_info_tplayerprofile_shared.hpp"   // Find_464AF0
 extern "C" int __cdecl _findfirst(const char* spec, Find_464AF0* fd);
 extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 

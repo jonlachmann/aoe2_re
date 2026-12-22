@@ -36,28 +36,7 @@ extern float g_6611fc;
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
 
 #ifndef MATCHED_NATIVE
-// The chain's constructors, written as real C++ constructors so VC6 emits the
-// EH frame (base subobject = state 0). Each takes (src, copy) or
-// (fd, tbl2, tbl3, load): base ctor with 0, the literal vtable store, then the
-// level's Copy_/Load_ when the flag is set. The base classes forward to the
-// parent level's ctor; their dtors are empty stand-ins for the unwind path.
-// Copy ctors: 10 0x477DA0, 20 0x474790, 25 0x4766F0, 30 0x477240,
-// 40 0x473C10, 50 0x474D10, 60 0x476B30, 70 0x5979C0, 80 0x596130.
-// Load ctors: 10 0x477DF0, 20 0x474840, 30 0x4772F0, 40 0x473CD0,
-// 50 0x474D90, 60 0x476BB0.
-class TMasterCtorCalls {
-public:
-    void CopyCtor10(void* src, int copy);
-    void CopyCtor20(void* src, int copy);
-    void CopyCtor30(void* src, int copy);
-    void CopyCtor40(void* src, int copy);
-    void CopyCtor50(void* src, int copy);
-    void LoadCtor10(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
-    void LoadCtor20(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
-    void LoadCtor30(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
-    void LoadCtor40(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
-    void LoadCtor50(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
-};
+#include "ui/rge_master_action_object_shared.hpp"   // TMasterCtorCalls, TMasterCtorCalls4
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
     B::~B() {}
@@ -85,23 +64,6 @@ public:
     TMasterLoad20_474840(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
 };
 
-// Text-read ctors (f, a2, a3, a4, read): 10 0x477E20, 20 0x4748B0,
-// 25 0x4767E0, 30 0x477380, 40 0x473D40, 50 0x474E00, 60 0x476C20.
-// Table-load ctors (fd, tbl, a3, a4, load): 10 0x477E60, 20 0x474930,
-// 25 0x476860, 30 0x477420, 40 0x473DC0, 50 0x474E80, 60 0x476CA0.
-class TMasterCtorCalls4 {
-public:
-    void ReadCtor10(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor20(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor30(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor40(void* f, int a2, int a3, int a4, int rd);
-    void ReadCtor50(void* f, int a2, int a3, int a4, int rd);
-    void TblCtor10(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor20(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor30(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor40(int fd, void** tbl, int a3, int a4, int ld);
-    void TblCtor50(int fd, void** tbl, int a3, int a4, int ld);
-};
 #define TMASTER_READ_BASE(B, FN) \
     class B { public: B(void* f, int a2, int a3, int a4) { ((TMasterCtorCalls4*)this)->FN(f, a2, a3, a4, 0); } ~B(); }; \
     B::~B() {}
@@ -252,13 +214,7 @@ extern float g_61c5a8;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T408A00World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T4926B0World
 
-// 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
-// unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
-// only type 7), try the owner's other unit types of the same class (+0x16,
-// +0x04, +0x10C) and switch to the first giving a different task. Then
-// retarget the current action, queue a new one for the task, or fall back to
-// a plain move (0x408200) when the type has a range (+0xC4).
-struct T408370Task { char pad_00[6]; short type_06; };
+#include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
 class T408370Maker {
 public:
@@ -372,11 +328,7 @@ extern int g_73e294;
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-struct T48EAE0Flags {
-    unsigned int v;
-    void Clr(unsigned int m) { v &= ~m; }
-    void Set(unsigned int m) { v |= m; }
-};
+#include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 class T48EAE0Pts {                // point list (TPtList_4A6E60)
 public:
     T48EAE0Pts(int id);           // 0x4A6E60

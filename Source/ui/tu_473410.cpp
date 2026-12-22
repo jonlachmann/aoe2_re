@@ -105,11 +105,7 @@ extern int g_66db6c;
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
-class S4D6D40Area {
-public:
-    void CopyPalette_461C70(PaletteEntry* dest);
-    void SetPalette_461CA0(PaletteEntry* pal);
-};
+#include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern PaletteEntry g_740260[256];  // start palette
 extern PaletteEntry g_73fe60[256];  // blended palette
 extern char g_740660;                 // fade in

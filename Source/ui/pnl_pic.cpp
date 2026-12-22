@@ -58,11 +58,7 @@ public:
 // EH state = 0 store), so under VC6 the dtor uses a local vptr-carrying base
 // (B4B7FF0, dtor = 0x4A03B0); natively the raw-store form is kept.
 #ifndef MATCHED_NATIVE
-class B4B7FF0 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4B7FF0();                    // 0x4A03B0
-};
+#include "ui/pnl_btn_shared.hpp"   // B4B7FF0
 class C_pnl_pic_4B7FF0 : public B4B7FF0 {
 public:
     virtual void vslot_00(int a1);
@@ -268,8 +264,7 @@ public:
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 
-struct T6251Guid : TCommGuid {   // same 16-byte guid the comm object takes by value
-};
+#include "game/tu_4378D0_shared.hpp"   // T6251Guid
 extern T6251Guid g_62e3a8;
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)

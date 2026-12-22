@@ -310,16 +310,7 @@ public:
 // 0x57BA60 — is unit id's current action of the given kind?
 struct T57BA60Retask { char pad_00[0x8c]; C_vt629C5C_Clock* objects_8c; };
 
-// Same object as S576120 / S574CA0 (Update_576120 calls Step_57BAC0 and
-// Try_57C0D0 on its this). Kept as its own struct so the shared S576120 layout is
-// not disturbed. ents[] at +0x564 is a table of (unit id, slot 0..3, ...);
-// counts/want at +0xCE8/+0xCF8 are per-slot current and target totals.
-struct S57BAC0Ord {
-    int Kind_5BF820();
-    int Val_412C00();
-    int Order_412BD0();
-    int Get_5BFA50();
-};
+#include "sim/tribetacticalaimodule_5795F0_tribetacticalaimodule_580B60_shared.hpp"   // S57BAC0Ord, S57BAC0Pt, S57BAC0Ent, S57BAC0Arr, S57BAC0Quad
 #define S57BAC0_V4(n) virtual void V##n##a(); virtual void V##n##b(); virtual void V##n##c(); virtual void V##n##d();
 struct S57BAC0Obj {
     S57BAC0_V4(0) S57BAC0_V4(1) S57BAC0_V4(2) S57BAC0_V4(3) S57BAC0_V4(4) S57BAC0_V4(5) S57BAC0_V4(6)
@@ -336,7 +327,6 @@ struct S57BAC0Obj {
 #undef S57BAC0_V4
 struct S57BAC0Game { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct S57BAC0Player { char pad_00[0xf0]; S57BAC0Game* game_f0; S57BAC0Obj* Get_410F20(int id); };
-struct S57BAC0Pt { int x; int y; };
 struct S57BAC0Node {
     char pad_00[0x38];
     S57BAC0Node* next;      // +38
@@ -352,25 +342,6 @@ struct S57BAC0Node {
     char pad_11c[0x128 - 0x11c];
     int f128;               // +128
     int Id_570AA0(int a);
-};
-struct S57BAC0Ent { int id; int slot; int f8; int fc; int val; int f14; };
-struct S57BAC0Arr {
-    int* data; int count; int limit; int cap;
-    int Contains(int v) {
-        for (int k = 0; k < count && k < cap; k++)
-            if (data[k] == v) return 1;
-        return 0;
-    }
-    int ContainsRef(const int& v) {
-        for (int k = 0; k < count && k < cap; k++)
-            if (data[k] == v) return 1;
-        return 0;
-    }
-};
-struct S57BAC0Quad {
-    int v[4];
-    void Clear() { for (int k = 0; k < 4; k++) v[k] = 0; }
-    int Sum() { int s = 0; for (int i = 0; i < 4; i++) s += v[i]; return s; }
 };
 
 class S57BAC0 {
@@ -808,22 +779,7 @@ extern char g_75fc58;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
 
-class T59E910Proto {
-public:
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[3];
-    int name_08;                  // +0x08
-    char pad_0c[0x54 - 0x0c];
-    short w_54;                   // +0x54
-    char pad_56[0x5a - 0x56];
-    unsigned char b_5a;           // +0x5A
-    unsigned char b_5b;           // +0x5B
-    char pad_5c[0x180 - 0x5c];
-    short w_180;                  // +0x180
-    int Get_40A430();
-    int Get_47ADA0();
-};
+#include "sim/C_vt62B5A0_shared.hpp"   // T59E910Proto
 #define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 
 // ---- command senders 0x59EF10..0x59F250: queue a world command (+0x8C +0x68).
@@ -838,7 +794,6 @@ public:
 // 0x50), or mutually allied damaged objects of the repairable classes, with
 // +0x48 < 3; the selection leader's slot +0xC8 result gets slot +0x30(this),
 // then command 0x58E330.
-
 
 #include "ui/C_vt621200.hpp"   // folded: M403250, ViewPlayerInfo, DiamMapMaster, T5836B0Type, T5A02F0Proto, S62AType, M6213Type, S622368Rec
 #include "ui/C_vt6213C0.hpp"   // folded: T5A02F0Map
@@ -897,9 +852,7 @@ extern int g_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
 
-
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
-
 
 extern int g_75FC50;
 extern int g_75FC54;

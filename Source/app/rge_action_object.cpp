@@ -159,13 +159,7 @@ public:
 };
 #endif
 
-// 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
-// unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
-// only type 7), try the owner's other unit types of the same class (+0x16,
-// +0x04, +0x10C) and switch to the first giving a different task. Then
-// retarget the current action, queue a new one for the task, or fall back to
-// a plain move (0x408200) when the type has a range (+0xC4).
-struct T408370Task { char pad_00[6]; short type_06; };
+#include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
 class T408370Maker {
 public:

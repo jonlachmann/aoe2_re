@@ -206,7 +206,6 @@ struct T6251Pal {
     int f0, f4, f8;
 };
 
-
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/C_cluster_423AC0.hpp"
 
@@ -494,8 +493,7 @@ public:
 
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 
-struct T6251Guid : TCommGuid {   // same 16-byte guid the comm object takes by value
-};
+#include "game/tu_4378D0_shared.hpp"   // T6251Guid
 inline int operator==(const T6251Guid& x, const T6251Guid& y)
 {
     return !memcmp(&x, &y, sizeof(T6251Guid));
@@ -510,7 +508,6 @@ class T4EE340Join {
 public:
     int M_437C40();
 };
-
 
 class T44CBD0_4EE340 {
 public:
@@ -604,14 +601,7 @@ extern double __cdecl CpuSpeed_4BD830();
 // there is no saved game (*.gam) or recorded game (*.mgl). The enabled ones
 // become the tab order (slot +0xD8), +0x854 gets the focus, then redraw.
 #ifndef MATCHED_NATIVE
-struct T4EF220Find {
-    unsigned attrib;
-    long time_create;
-    long time_access;
-    long time_write;
-    unsigned long size;
-    char name[260];               // +0x14
-};
+#include "ui/C_vt6251E4_tribe_screen_main_menu_shared.hpp"   // T4EF220Find
 extern "C" long __cdecl _findfirst(const char* spec, T4EF220Find* fd);
 extern "C" int __cdecl _findnext(long h, T4EF220Find* fd);
 typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
@@ -645,7 +635,6 @@ static inline int Usable_4EF220(T6251Ctl* c)
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern T6251Guid g_62e3b8;
 extern T6251Guid g_62e3d8;
-
 
 class T4F0480Net {
 public:
@@ -696,11 +685,7 @@ class T4F0480Credits { public: T4F0480Credits(); char pad[0xc28]; }; // 0x4D6120
 
 #endif
 
-// 0x4F0D70 — fill the +0x9E8 service list from the +0x9F8 service table:
-// every valid named entry is added; the TCP/IP provider (GUID 0x62E3B8) gets
-// string 0x2594 and its index in +0xC18. The entry named like the registry
-// "Default Age Of Empires Multiplayer Service" value (else "") is selected.
-struct G4F0D70 { unsigned long d[4]; };
+#include "game/tu_4378D0_shared2.hpp"   // G4F0D70
 class T4F0D70Svc {
 public:
     int Count_437950();

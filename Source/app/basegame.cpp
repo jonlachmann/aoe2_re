@@ -45,7 +45,7 @@ extern "C" int g_cvt_idle_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
-class T5B2D00Panel { public: void SetRowFlag_5A72E0(int k, int on); };
+#include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
 extern T5B2D00Panel* g_75fc5c;
 #endif
 
@@ -147,7 +147,6 @@ public:
     char M_4AD440(int id);
 };
 #undef V4_5B5D00
-class T5B5D00Map { public: void AddPing_5C3260(RGE_Static_Object* o, int notify); };
 class T5B5D00Scr {
 public:
     char pad_00[0x1068];
@@ -201,7 +200,6 @@ extern char g_75fcc4[0x100];
 
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
-
 
 // 0x5BC550 — start the video: "Blank Screen", 0x41F920, remember the palette;
 // in full-screen mode hide the cursor, save the display size and switch to
@@ -474,15 +472,6 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 #ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 #include "engine-late/C_visgrid.hpp"
-class T5B88C0Player { public: char pad_00[0x88]; VisGrid* field_88; int Get_48F970(); };
-class T5B88C0World {                // [this+0x41C]
-public:
-    virtual void v00();
-    char pad_04[0x48 - 0x04];
-    short count_48;
-    T5B88C0Player** players_4c;
-    void UpdateAllies_5EA9D0();
-};
 #include "game/C_cluster_423AC0.hpp"
 extern int g_664568, g_64d4c8, g_75ff4c;
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
@@ -515,14 +504,6 @@ typedef int (__cdecl* FnSpr5B9240_5)(char* dst, const char* fmt, char* a, char* 
 // for a single-player scenario with a name, new the 0x58EA60 record.
 #ifndef MATCHED_NATIVE
 extern unsigned char g_66bda4;
-class T5B9430Game {
-public:
-    virtual ~T5B9430Game();
-    T5B9430Game();
-    char pad_04[0xd8];
-    int field_dc;                 // +0xDC nonzero = construction failed
-    char pad_e0[0x181c - 0xe0];
-};
 class T5B9430Scen { public: char* M_4CE690(); };
 class T5B9430World {
 public:
@@ -583,38 +564,6 @@ public:
 // blocks sit in one local struct: as separate locals VC6 swaps their frame slots.
 #ifndef MATCHED_NATIVE
 struct T5BA220Pack;
-struct T5BA220Nib { unsigned char lo : 4; unsigned char hi : 4; };
-struct T5BA220Pack {
-    unsigned char b04 : 1;
-    unsigned char b8a : 1;
-    unsigned char b9b : 1;
-    unsigned char ba5 : 1;
-    unsigned char ba6 : 1;
-    unsigned char bac : 1;
-    unsigned char b5f : 1;
-    unsigned char b60 : 1;
-    unsigned char b61 : 1;
-    unsigned char b6d : 1;
-    unsigned char b6e : 1;
-    unsigned char speed : 2;
-    unsigned char f08 : 3;
-    unsigned char f64 : 4;
-    unsigned char f68 : 4;
-    unsigned char b9a : 4;
-    unsigned char f00 : 4;
-    unsigned char f04;
-    unsigned char f14;
-    unsigned short f18;
-    unsigned char b6f;
-    unsigned char b91[8];
-    unsigned char b1c[8];
-    unsigned char b55[8];
-    T5BA220Nib i28[4];
-    T5BA220Nib b4c[4];
-    unsigned char b9c[8];
-    unsigned char name_len;          // +0x31
-    unsigned char name_off;          // +0x32
-};
 #endif // !MATCHED_NATIVE
 
 // 0x5BA5C0 — the reverse of 0x5BA220: take the host's packed options record
@@ -628,23 +577,6 @@ struct T5BA220Pack {
 // (loading the game into it on restore); always ends with comm 0x42F0E0.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-struct T5BB930Settings {
-    unsigned char flags_00[15];   // +0x00
-    unsigned char field_0f;
-    unsigned char field_10;
-    unsigned char field_11;
-    char name_12[0x116 - 0x12];   // +0x12
-    unsigned char flags_116[16];  // +0x116
-    unsigned char field_126, field_127, field_128, field_129, field_12a, field_12b, field_12c;
-    char pad_12d[3];
-    int field_130;
-    unsigned char field_134, field_135, field_136, field_137, field_138, field_139, field_13a;
-    char pad_13b;
-    int field_13c;
-    unsigned char field_140, field_141, field_142, field_143, field_144, field_145, field_146, field_147;
-    unsigned char field_148, field_149, field_14a, field_14b, field_14c, field_14d, field_14e, field_14f;
-    unsigned char field_150, field_151, field_152, field_153, field_154, field_155, field_156, field_157;
-};
 class T5BB930Lobby {
 public:
     char pad_00[0x17c];
@@ -1345,24 +1277,8 @@ public:
 // are modelled as success-contract stubs here; 0x41F920 itself is matched in
 // Source/app/C_cluster_48B300_member_1E8.cpp (RGE_Base_Game::M_41F920).
 extern void __cdecl Hook_41DAA0Ctor(void* p, int a1);
-class T48A410 {
-public:
-    char pad_00[0x268];
-    T48A410(int a1);
-    int M_48A6F0(int a1, int a2, int a3, int a4, int a5);
-};
+#include "app/basegame_rge_game_world_shared.hpp"   // T48A410, T422980, T51E7F0, T41E5D0Entry, T41EA60Dialog, TTextMetric41E, T422340Screen
 
-// 0x41DBA0 — UI theme/text init. WIP success contract.
-// 0x422980 — constructor-like method of the 0x12C menu screen object that
-// 0x41DBA0 allocates; it zeroes +0x04/+0x2C blocks, builds the 0x198 child at
-// +0x128 and seeds the 0x54 block. Still a minimal stub body here (the real
-// construction is lifted), but the call shape below is the original ctor call.
-class T422980 {
-public:
-    char pad_00[0x12c];
-    T422980(int a1);
-    ~T422980();
-};
 extern void __cdecl Hook_422980Init(void* p, int a1);
 
 // 0x41DBA0 (slot +0x098) — allocate the 0x12C object and construct it with the
@@ -1371,12 +1287,7 @@ extern void __cdecl Hook_422980Init(void* p, int a1);
 // and the operator-new/ctor/free-unwind sequence.
 
 #ifndef MATCHED_NATIVE
-// ---- 0x41DE50 / 0x41E070 / 0x41BC80 support (VC6 match path only) ---------
-// Layout view of RGE_Base_Game for the three bring-up slots: typed fields at the
-// original offsets plus the full 87-slot vtable shape (slot 3 takes an int,
-// slot 86 = +0x158), so the bodies read this->field directly and call the
-// virtual slots by offset without changing the shared class declaration.
-struct Rect16_425750 { int a, b, c, d; };
+#include "app/basegame_shared2.hpp"   // Rect16_425750, TGuid465
 struct CfgApp {
     char pad0[0x410]; int f410;
     char pad1[0x878 - 0x414]; char opt_878; char pad1b[3]; int f87c;
@@ -1528,11 +1439,6 @@ struct AppE2D0 {
 // +0x7C. The real constructor is lifted, so the shape below uses a non-trivial
 // stub ctor to keep the original VC6 EH frame on each `new`.
 extern void __cdecl Hook_51E7F0Ctor(void* p, char* a1, int a2);
-class T51E7F0 {
-public:
-    char pad_00[0x1c];
-    T51E7F0(char* a1, int a2);
-};
 
 // 0x41E5D0 — font/panel construction. WIP success contract.
 // 0x520720 is the real matched init method of the 0x20 entry object; the stub
@@ -1542,11 +1448,6 @@ public:
 #include "sim/C_cluster_520720.hpp"
 #include "sim/C_cluster_5207B0.hpp"
 extern void __cdecl Hook_41E5D0Ctor(void* p, int a1, char* a2, int a3);
-class T41E5D0Entry {
-public:
-    char pad_00[0x20];
-    T41E5D0Entry(int a1, char* a2, int a3);
-};
 // Native-only: a body visible to VC6 lets it prove the 0x41E5D0 cleanup loop
 // cannot throw and drop the original's final EH-state (-1) store.
 
@@ -1555,12 +1456,6 @@ public:
 // real body is matched in Source/ui/free_ui.cpp, so the stub ctor below only
 // keeps the VC6 EH frame by calling an external hook (the hook is empty here).
 extern void __cdecl Hook_41EA60Ctor(void* p, char* a1);
-class T41EA60Dialog {
-public:
-    char pad_00[0x7e4];
-    T41EA60Dialog(char* a1);
-    int M_4B9B60(int a1, int a2, int a3, int a4);
-};
 
 // Minimal shapes of the shared owner classes whose matched methods are called
 // from 0x41EA60: the 0x49F770 registration manager (the 0x422420 +0x420
@@ -1579,11 +1474,6 @@ public:
 // literal 0x24, even though the pushed constants are identical.
 #ifndef MATCHED_NATIVE
 #include "gfx/TDrawArea.hpp"
-struct TTextMetric41E {
-    int height, ascent, descent, intLeading, extLeading, aveWidth, maxWidth,
-        weight, overhang, aspX, aspY;
-    char first, last, def, brk, italic, under, strike, pitch, charset;
-};
 struct TFontEntry41E { int font; int aveWidth; int height; };
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall GetTextMetricsA(int dc, TTextMetric41E* tm);
@@ -1613,13 +1503,6 @@ class T420F20Area { public: void Fill_460180(int a1, int a2); };
 // success-contract stubs. M_45FB60 returns 1 here so the native bring-up takes
 // the original success branch.
 extern void __cdecl Hook_422340Ctor(void* p, char* a1, int a2);
-class T422340Screen {
-public:
-    char pad_00[0x208];
-    T422340Screen(char* a1, int a2);
-    int M_45FB60(int a1, int a2, int a3, int a4, int a5);
-    void M_45FA20();
-};
 
 // 0x421FC0 (slot +0x58) — resize the game surface to w x h. No-op when the
 // +0x6C dimensions already match. Full-screen draw mode (+0x68 bytes 0x3C/0x3D
@@ -1679,7 +1562,6 @@ class S42D580 { public: int M_42D580(int a1); };
 // 4.8+, 4.7 > .0.177, 4.6 >= .3.516, or exactly 1.2.3.12. Releases the
 // queried interface and returns the flag.
 #ifndef MATCHED_NATIVE
-struct TGuid465 { unsigned long d1; unsigned short d2; unsigned short d3; unsigned char d4[8]; };
 extern TGuid465 g_642f88;      // GUID_NULL
 extern TGuid465 g_62e378;      // DirectPlay interface IID probed
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);

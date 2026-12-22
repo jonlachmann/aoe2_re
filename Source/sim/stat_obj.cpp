@@ -396,13 +396,7 @@ extern float g_61c5a8;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T408A00World, T48CC70World, T48D580Tab, T48DA30World, T48DC00World, T48E120World, T48E6A0World, T48E9F0World, T4926B0World
 
-// 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
-// unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
-// only type 7), try the owner's other unit types of the same class (+0x16,
-// +0x04, +0x10C) and switch to the first giving a different task. Then
-// retarget the current action, queue a new one for the task, or fall back to
-// a plain move (0x408200) when the type has a range (+0xC4).
-struct T408370Task { char pad_00[6]; short type_06; };
+#include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
 class T408370Maker {
 public:
@@ -522,11 +516,7 @@ extern int g_73e294;
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-struct T48EAE0Flags {
-    unsigned int v;
-    void Clr(unsigned int m) { v &= ~m; }
-    void Set(unsigned int m) { v |= m; }
-};
+#include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 class T48EAE0Pts {                // point list (TPtList_4A6E60)
 public:
     T48EAE0Pts(int id);           // 0x4A6E60
@@ -799,8 +789,7 @@ struct Cells52D2E0 { void Remove_45DAB0(void* u); };
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
-// Master (unit type) view of field_08.
-struct Cost627428 { short type; short amount; char flag; char pad; };
+#include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
 struct R534FB0 { short kind_0; short value_2; };
 class Master627428 {
 public:
@@ -931,16 +920,6 @@ extern char g_655c58;
 #include "sim/S538660.hpp"
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
-// Map view for 0x531550 (tiles are 28 bytes, terrain id at +5).
-struct Tile531550 {
-    char pad_00[5];
-    char terrain_5;            // +5
-    char pad_06[0xd - 6];
-    unsigned char count_d;     // +0xD objects on the tile
-    char pad_0e[0x14 - 0xe];
-    TRIBE_Building_Object** objs_14;      // +0x14
-    char pad_18[0x1c - 0x18];
-};
 class Map531550 {
 public:
     char pad_00[8];
@@ -1022,19 +1001,8 @@ AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: virtual ~Del535EE0(); };
 #endif
-// 0x536CE0 / 0x536E80 — start the master's task (kind 0x6A repair / 0x7A
-// gather or 0x87 build, from the +0xF8 task list) on unit t: retarget the
-// current action when it is that task (0x406140), else build it through the
-// action list's slot +8 and queue it (slot +0x318); then tell the unit AI.
-// 0x536CE0 first upgrades the master (slot +0x5C) unless it is 0x9C/0xDE.
-struct Task627428 { char pad_00[6]; short w6; short w8; };
 struct TaskList627428 { char pad_00[4]; Task627428** items_4; short count_8; };
 
-// 0x5362A0 — vtable +0x364: scan the objects on map tile (x, y) for a new
-// class-0x22 object whose direction sector (table 0x655C70 by its +0x35
-// byte) box overlaps (x0..y1); then count +1/-1 into *count depending on
-// whether the angle to `from` lies in that sector's primary/secondary arc.
-struct Dir655C70 { float a0, a1, b0, b1; float off[4]; };
 extern Dir655C70 g_655c70[];
 
 // ---- batch 17: further 0x627428 slots ----
@@ -1077,7 +1045,6 @@ public:
     virtual void vo_55(); virtual void vo_56(); virtual void vo_57(); virtual void vo_58();
     virtual void Vt_164(void* u, int a2);  // +0x164
 };
-struct Cost52DD40 { short type; short amount; char flag; char pad; };
 struct Master52DD40 {
     char pad_00[0x10];
     short f10;                  // +0x10 type id
@@ -1104,16 +1071,8 @@ struct Master52DD40 {
     char pad_1ca[2];
     short tech_1cc;             // +0x1CC
 };
-class Type52DD40 {
-public:
-    virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
-    virtual void t4(); virtual void t5(); virtual void t6();
-    virtual void* Make_1C(void* o, float x, float y, float z);       // +0x1C
-};
 struct Res52DD40 { char pad_00[0xa8]; float fa8; char pad_ac[0xd0 - 0xac]; float fd0; char pad_d4[0x218 - 0xd4]; float f218; };
-struct Map52DD40 { void Place_47CB80(int x0, int y0, int x1, int y1); };
 struct World52DD40 { char pad_00[0x34]; Map52DD40* map_34; char pad_38[0x94 - 0x38]; short f94; };
-struct Count52DD40 { int M_49A920(int type, float x, float y, int a4, int a5, int a6); };
 #include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 struct Site52DD40 { void AddSite_5397F0(int kind, float v, int a3, int a4); };
 struct OwnF52DD40 {
@@ -1193,17 +1152,6 @@ struct Master52E420 {
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
 extern float g_627c0c;  // 2.5f
 
-// 0x537880 — vtable +0x308 override: gate on master class/active action, then
-// either publish a 0x48 0x548220 node (class 0x36) or a 0x4C 0x54C060 node
-// (class 0x33) through slot +0x318, or raise the 0x1FE order; afterwards the
-// stance/owner gates and the final six-argument relay to base 0x408370.
-class T548220 {
-public:
-    T548220(TRIBE_Building_Object* owner, int a2);
-    ~T548220();
-    char pad_00[0x48];
-};
-
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
 // 0x627C04/08 thresholds, then store at +0x35 when below the +0x10 target's
 // +0x60 count and changed.
@@ -1222,11 +1170,6 @@ public:
     ~U_532EB0();
 };
 #else
-class B532EB0 {
-public:
-    virtual void v00();
-    ~B532EB0();
-};
 extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:

@@ -116,22 +116,7 @@ extern char g_75fc58;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
 
-class T59E910Proto {
-public:
-    char pad_00[4];
-    unsigned char type_04;        // +0x04
-    char pad_05[3];
-    int name_08;                  // +0x08
-    char pad_0c[0x54 - 0x0c];
-    short w_54;                   // +0x54
-    char pad_56[0x5a - 0x56];
-    unsigned char b_5a;           // +0x5A
-    unsigned char b_5b;           // +0x5B
-    char pad_5c[0x180 - 0x5c];
-    short w_180;                  // +0x180
-    int Get_40A430();
-    int Get_47ADA0();
-};
+#include "sim/C_vt62B5A0_shared.hpp"   // T59E910Proto
 #define P59E910(i) ((T59E910Proto*)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)((TB5Proto**)masters_74)))))))))))))))))[i])
 
 // ---- command senders 0x59EF10..0x59F250: queue a world command (+0x8C +0x68).
@@ -227,9 +212,7 @@ extern int g_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
 
-
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
-
 
 extern int g_75FC50;
 extern int g_75FC54;

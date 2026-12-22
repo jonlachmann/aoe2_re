@@ -518,8 +518,7 @@ struct Cells52D2E0 { void Remove_45DAB0(void* u); };
 // 0x54ABE0) as the only entry of the +0x1BC list; 0 when it cannot be built.
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
-// Master (unit type) view of field_08.
-struct Cost627428 { short type; short amount; char flag; char pad; };
+#include "game/rge_combat_object_shared.hpp"   // Cost627428, Tile531550, Task627428, Dir655C70, Cost52DD40, Type52DD40, Map52DD40, Count52DD40, T548220, B532EB0
 struct R534FB0 { short kind_0; short value_2; };
 class Master627428 {
 public:
@@ -650,16 +649,6 @@ extern char g_655c58;
 #include "sim/S538660.hpp"
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
-// Map view for 0x531550 (tiles are 28 bytes, terrain id at +5).
-struct Tile531550 {
-    char pad_00[5];
-    char terrain_5;            // +5
-    char pad_06[0xd - 6];
-    unsigned char count_d;     // +0xD objects on the tile
-    char pad_0e[0x14 - 0xe];
-    TRIBE_Building_Object** objs_14;      // +0x14
-    char pad_18[0x1c - 0x18];
-};
 class Map531550 {
 public:
     char pad_00[8];
@@ -690,13 +679,7 @@ public:
     void TargetObj_487C50(int a2, RGE_Static_Object* target, float d, int counter);
 };
 
-// Master type object's +0x1C spawn slot (7 virtuals precede it).
-class VtMFB0 {
-public:
-    virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3();
-    virtual void m4(); virtual void m5(); virtual void m6();
-    virtual void* V_1C(Owner531120* o, float x, float y, float z);
-};
+#include "game/rge_combat_object_tribe_combat_object_shared.hpp"   // VtMFB0
 
 extern float g_61cca0;
 
@@ -753,19 +736,8 @@ AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
 AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: virtual ~Del535EE0(); };
 #endif
-// 0x536CE0 / 0x536E80 — start the master's task (kind 0x6A repair / 0x7A
-// gather or 0x87 build, from the +0xF8 task list) on unit t: retarget the
-// current action when it is that task (0x406140), else build it through the
-// action list's slot +8 and queue it (slot +0x318); then tell the unit AI.
-// 0x536CE0 first upgrades the master (slot +0x5C) unless it is 0x9C/0xDE.
-struct Task627428 { char pad_00[6]; short w6; short w8; };
 struct TaskList627428 { char pad_00[4]; Task627428** items_4; short count_8; };
 
-// 0x5362A0 — vtable +0x364: scan the objects on map tile (x, y) for a new
-// class-0x22 object whose direction sector (table 0x655C70 by its +0x35
-// byte) box overlaps (x0..y1); then count +1/-1 into *count depending on
-// whether the angle to `from` lies in that sector's primary/secondary arc.
-struct Dir655C70 { float a0, a1, b0, b1; float off[4]; };
 extern Dir655C70 g_655c70[];
 extern float g_62117c;  // 2*pi
 
@@ -809,7 +781,6 @@ public:
     virtual void vo_55(); virtual void vo_56(); virtual void vo_57(); virtual void vo_58();
     virtual void Vt_164(void* u, int a2);  // +0x164
 };
-struct Cost52DD40 { short type; short amount; char flag; char pad; };
 struct Master52DD40 {
     char pad_00[0x10];
     short f10;                  // +0x10 type id
@@ -836,16 +807,8 @@ struct Master52DD40 {
     char pad_1ca[2];
     short tech_1cc;             // +0x1CC
 };
-class Type52DD40 {
-public:
-    virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
-    virtual void t4(); virtual void t5(); virtual void t6();
-    virtual void* Make_1C(void* o, float x, float y, float z);       // +0x1C
-};
 struct Res52DD40 { char pad_00[0xa8]; float fa8; char pad_ac[0xd0 - 0xac]; float fd0; char pad_d4[0x218 - 0xd4]; float f218; };
-struct Map52DD40 { void Place_47CB80(int x0, int y0, int x1, int y1); };
 struct World52DD40 { char pad_00[0x34]; Map52DD40* map_34; char pad_38[0x94 - 0x38]; short f94; };
-struct Count52DD40 { int M_49A920(int type, float x, float y, int a4, int a5, int a6); };
 #include "types/sim/T59C600Tech.h"   // folded: EJ_List552, T449290Tree, T514980Tech, T514Tech, Tech52DD40
 struct Site52DD40 { void AddSite_5397F0(int kind, float v, int a3, int a4); };
 struct OwnF52DD40 {
@@ -925,17 +888,6 @@ struct Master52E420 {
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
 extern float g_627c0c;  // 2.5f
 
-// 0x537880 — vtable +0x308 override: gate on master class/active action, then
-// either publish a 0x48 0x548220 node (class 0x36) or a 0x4C 0x54C060 node
-// (class 0x33) through slot +0x318, or raise the 0x1FE order; afterwards the
-// stance/owner gates and the final six-argument relay to base 0x408370.
-class T548220 {
-public:
-    T548220(TRIBE_Building_Object* owner, int a2);
-    ~T548220();
-    char pad_00[0x48];
-};
-
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
 // 0x627C04/08 thresholds, then store at +0x35 when below the +0x10 target's
 // +0x60 count and changed.
@@ -954,11 +906,6 @@ public:
     ~U_532EB0();
 };
 #else
-class B532EB0 {
-public:
-    virtual void v00();
-    ~B532EB0();
-};
 extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
@@ -1107,16 +1054,7 @@ extern unsigned char g_64d4ac;
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #endif
 #ifndef MATCHED_NATIVE
-// 0x448960 — TRIBE_Dialog_Config destructor body: drop every child panel group
-// (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B448960_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B448960_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x804 - 4];
-};
+#include "game/rge_combat_object_shared2.hpp"   // B448960_4B11A0
 class C_vt61EEA0_448960 : public B448960_4B11A0 {
 public:
     void* f_804;
@@ -1181,16 +1119,7 @@ C_vt61EEA0_448960::~C_vt61EEA0_448960();   // moved to Source/ui/tribe_dialog_co
 #include "engine-late/C_vt62D238.hpp"
 #endif
 #ifndef MATCHED_NATIVE
-// 0x44C170 — TRIBE_Dialog_Menu destructor body: drop the eleven child panels at
-// +0x800 (0x4A2120), then the screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class B44C170_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B44C170_4B11A0();            // 0x4B11A0
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x800 - 4];
-};
+#include "game/rge_combat_object_shared3.hpp"   // B44C170_4B11A0
 class C_vt61F5B8_44C170 : public B44C170_4B11A0 {
 public:
     void* f_800[11];

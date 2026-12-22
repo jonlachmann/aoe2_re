@@ -152,13 +152,7 @@ struct T408A00Owner {
     RGE_Game_World* world_8c;
 };
 
-// 0x408370 — vtable +0x308: order this unit at a target unit / point. Ask the
-// unit type's task maker (+0xF8 slot +0x04) for a task; when it has none (or
-// only type 7), try the owner's other unit types of the same class (+0x16,
-// +0x04, +0x10C) and switch to the first giving a different task. Then
-// retarget the current action, queue a new one for the task, or fall back to
-// a plain move (0x408200) when the type has a range (+0xC4).
-struct T408370Task { char pad_00[6]; short type_06; };
+#include "app/C_vt61CE24_shared.hpp"   // T408370Task
 class T408370Master;
 class T408370Maker {
 public:
@@ -309,11 +303,7 @@ struct T48E9F0Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
-struct T48EAE0Flags {
-    unsigned int v;
-    void Clr(unsigned int m) { v &= ~m; }
-    void Set(unsigned int m) { v |= m; }
-};
+#include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 class T48EAE0Pts {                // point list (TPtList_4A6E60)
 public:
     T48EAE0Pts(int id);           // 0x4A6E60
