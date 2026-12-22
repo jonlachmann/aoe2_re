@@ -312,14 +312,6 @@ extern char g_75fcc4[0x100];
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
 
-extern int g_65C928;
-extern int g_65C92C;
-extern int g_65B480;
-extern int g_65B484;
-extern char g_65B488;
-extern char g_65BED8;
-extern char g_659FE0;
-extern char g_65AA30;
 
 // 0x5BC550 — start the video: "Blank Screen", 0x41F920, remember the palette;
 // in full-screen mode hide the cursor, save the display size and switch to
@@ -6105,12 +6097,12 @@ long TRIBE_Game::VideoWndProc_5BC480(void* hwnd, unsigned msg, unsigned wp, long
 #endif
 
 MATCH_FUNC(0x5BC4D0)
-void TRIBE_Game::Set_5BC4D0(int a, int b, int c, int d)
+void TRIBE_Game::Set_5BC4D0(TCursorHelpEntry* a, int b, TCursorHelpEntry* c, int d)
 {
-    this->field_11C0 = a;
-    this->field_11C4 = b;
-    this->field_11C8 = c;
-    this->field_11CC = d;
+    this->cursorHelpAlt_11C0 = a;
+    this->cursorHelpAltCount_11C4 = b;
+    this->cursorHelp_11C8 = c;
+    this->cursorHelpCount_11CC = d;
 }
 
 // 0x5BC500 — branch on the basegame +0x8E0 flag and load one 4-dword set.
@@ -6118,9 +6110,9 @@ MATCH_FUNC(0x5BC500)
 void TRIBE_Game::M_5BC500()
 {
     if (this->progInfo_24->mode_8e0 == 1)
-        this->Set_5BC4D0((int)&g_65B488, g_65C928, (int)&g_65BED8, g_65C92C);
+        this->Set_5BC4D0(g_65B488, g_65C928, g_65BED8, g_65C92C);
     else
-        this->Set_5BC4D0((int)&g_659FE0, g_65B480, (int)&g_65AA30, g_65B484);
+        this->Set_5BC4D0(g_659FE0, g_65B480, g_65AA30, g_65B484);
 }
 
 #ifndef MATCHED_NATIVE

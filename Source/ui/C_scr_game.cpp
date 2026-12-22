@@ -2345,8 +2345,8 @@ int TRIBE_Screen_Game::M_4DA600(int w, int h)
             rows_11b0[i]->V_14(rows[i]);
     }
     if (g_game_6645c4->CurrentPlayer_41F840())
-        SetPlayer_4DF230(((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->f9c,
-                         ((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->f9c);
+        SetPlayer_4DF230(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c,
+                         g_game_6645c4->CurrentPlayer_41F840()->player_id_9c);
     else {
         if (view_1064)
             view_1064->SetWorld_5D40C0(0);
@@ -3483,14 +3483,14 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
             ((SGPnl*)btn_1074[21])->V_F4(1);
             ResetTooltip_4E00D0();
             ((TRIBE_Command*)game_1200->mgr_68)->Send103Sub9_58DF00(
-                (short)((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->f9c, 0);
+                (short)g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, 0);
             return;
         case 156:
             btn_1074[21]->SetText_5A5DD0(GetString_4A2180(0x9ca6));
             ((SGPnl*)btn_1074[21])->V_F4(0);
             ResetTooltip_4E00D0();
             ((TRIBE_Command*)game_1200->mgr_68)->Send103Sub9_58DF00(
-                (short)((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->f9c, 1);
+                (short)g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, 1);
             return;
         case 157:
         case 158:
@@ -3515,7 +3515,7 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
         case 164:
             if (g_game_6645c4->Hook_41F660(0) == 0 && player_1214) {
                 ((TRIBE_Command*)game_1200->mgr_68)->Send103Sub10_58DFD0(
-                    (short)((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->f9c);
+                    (short)g_game_6645c4->CurrentPlayer_41F840()->player_id_9c);
                 return;
             }
             break;

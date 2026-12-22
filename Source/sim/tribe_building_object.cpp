@@ -3237,7 +3237,7 @@ MATCH_FUNC(0x5317D0)
 void TRIBE_Building_Object::Draw_5317D0(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_61C584
-        || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
+        || (owner_0C->Vt_1c(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c)
             && ((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c))) {
         M_531720();
         Draw_5276E0(a1, (short)a2, (short)a3, a4);
@@ -3248,7 +3248,7 @@ MATCH_FUNC(0x531860)
 void TRIBE_Building_Object::Draw_531860(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_61C584
-        || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
+        || (owner_0C->Vt_1c(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c)
             && ((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
         Draw_5278A0(a1, a2, a3, a4);
 }
@@ -3257,7 +3257,7 @@ MATCH_FUNC(0x5318E0)
 void TRIBE_Building_Object::Draw_5318E0(int a1, int a2, int a3)
 {
     if (object_state_48 || build_218 != g_61C584
-        || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
+        || (owner_0C->Vt_1c(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c)
             && ((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
         Draw_527940(a1, a2, a3);
 }

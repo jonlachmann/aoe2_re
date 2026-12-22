@@ -1474,7 +1474,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
         for (int i = 0; i < n; i++)
             AddIgnore_494BF0(ids[i]);
         for (int j = 0; j < n; j++) {
-            RGE_Static_Object* u = g_app_6645c4->World()->GetObject_5EA420(ids[j]);
+            RGE_Static_Object* u = World_4954F0()->GetObject_5EA420(ids[j]);
             if (u && u->master_08 && u->master_08->radius_x_34 == 0.5f && u->master_08->radius_y_38 == 0.5f) {
                 if ((float)fmod(u->world_x_38, 1.0) == g_61c588 && (float)fmod(u->world_y_3c, 1.0) == g_61c588) {
                     int x = (int)floor(u->world_x_38);
@@ -1607,9 +1607,9 @@ void Path_496480_Sys::Prep_494E40(int mask, float r, int p10, int p11, int p12)
     b0 = b0 < 0 ? 0 : b0;
     nObs = 0;
     b4 = b4 < 0 ? 0 : b4;
-    int w = g_app_6645c4->World()->map_34->width - 1;
+    int w = World_4954F0()->map_34->width - 1;
     b8 = w < b8 ? w : b8;
-    int h = g_app_6645c4->World()->map_34->height - 1;
+    int h = World_4954F0()->map_34->height - 1;
     bc = h < bc ? h : bc;
     for (int y = b4; y <= bc; y++) {
         int run = -1;
@@ -1661,7 +1661,7 @@ void Path_496480_Sys::Ring_495100(float r)
     int y1 = bc + 2;
     x0 = x0 < 0 ? 0 : x0;
     y0 = y0 < 0 ? 0 : y0;
-    RGE_Map* m = g_app_6645c4->World()->map_34;
+    RGE_Map* m = World_4954F0()->map_34;
     if (m->width - 1 < x1)
         x1 = m->width - 1;
     if (m->height - 1 < y1)
@@ -1697,7 +1697,7 @@ char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, int p1
     int y1 = bc + 2;
     x0 = x0 < 0 ? 0 : x0;
     y0 = y0 < 0 ? 0 : y0;
-    RGE_Map* m = g_app_6645c4->World()->map_34;
+    RGE_Map* m = World_4954F0()->map_34;
     if (m->width - 1 < x1)
         x1 = m->width - 1;
     if (m->height - 1 < y1)
@@ -1758,14 +1758,14 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
             obs[k]->AddBox_492EC0(&b, 1);
         }
     }
-    Tile_4954F0* t = &((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[y][x];
+    Tile_4954F0* t = &((Tile_4954F0**)g_game_6645c4->world_41C->map_34->rows)[y][x];
     BlockTile_495700(t, r, idx, a9, list, cnt);
     if (t->fb & 0x60) {
         int ox, oy;
-        RGE_Game_World* w = g_app_6645c4->world;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         if (w->map_34->Root_47CC40(x, y, &ox, &oy)) {
             if (ox < x0 || ox > x1 || oy < y0 || oy > y1)
-                BlockTile_495700(&((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[oy][ox], r, idx, a9, list, cnt);
+                BlockTile_495700(&((Tile_4954F0**)g_game_6645c4->world_41C->map_34->rows)[oy][ox], r, idx, a9, list, cnt);
         }
     }
 }
@@ -1778,7 +1778,7 @@ MATCH_FUNC(0x4956A0)
 void Path_496480_Sys::BlockIf_4956A0(int x, int y, float r)
 {
     if ((map->rows[y][x] & 0x3f00) == 0x600)
-        BlockTile_495700(&((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[y][x], r, 0, -1, 0, 0);
+        BlockTile_495700(&((Tile_4954F0**)g_game_6645c4->world_41C->map_34->rows)[y][x], r, 0, -1, 0, 0);
 }
 #endif
 

@@ -526,7 +526,7 @@ void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape,
 {
 #ifndef MATCHED_NATIVE
     if (obj->object_state_48 == 0 && obj->master_08->type_04 == 0x50 && obj->f218 == 0.0f) {
-        if (!obj->owner_0c->V1C(((DmPlayer*)g_game_6645c4->CurrentPlayer_41F840())->team_9c))
+        if (!obj->owner_0c->V1C(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c))
             return;
         if (!((DmPlayer*)g_game_6645c4->CurrentPlayer_41F840())->V1C(obj->owner_0c->team_9c))
             return;

@@ -117,8 +117,8 @@ public:
 };
 
 #include "ui/C_vt6213C0.hpp"   // folded: TileMap_4954F0
-class App_4954F0 { public: char pad0[0x41c]; RGE_Game_World* world; RGE_Game_World* World() { return world; } };
-extern App_4954F0* g_app_6645c4;  // 0x6645C4
+#include "sim/C_vt62C1E0.hpp"   // the game object g_game_6645c4 (was the view App_4954F0 / g_app_6645c4)
+static inline RGE_Game_World* World_4954F0() { return g_game_6645c4->world_41C; }
 extern float g_61c588;
 
 class Path_496480_Sys {  // owner unknown (pathing object: map at +0, obstacles at +0xc)

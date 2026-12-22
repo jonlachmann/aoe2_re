@@ -341,8 +341,8 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
                 return;
             if (!s->Text_4A4570(s, &s->stance_88c[i - 1], -1, 0xf9, y, 0x50, 0x1e, 0xb, 0, 1, 0))
                 return;
-            if (((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->id_9c != i) {
-                st = g_game_6645c4->world_41C->players_4c[i]->Stance_4AD440(((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->id_9c);
+            if (g_game_6645c4->CurrentPlayer_41F840()->player_id_9c != i) {
+                st = g_game_6645c4->world_41C->players_4c[i]->Stance_4AD440(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c);
                 if (i != w->curr_player_94 && st) {
                     if (st == 1)
                         s->stance_88c[i - 1]->SetTextId_F8(0x267e);
@@ -550,7 +550,7 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
             if (g_6542c0) {
                 unsigned char cheat = ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD430();
                 if (btn_990->GetState_4AF9F0() != cheat)
-                    sim->Send103Sub5_58DE30(((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->id_9c,
+                    sim->Send103Sub5_58DE30(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c,
                                   btn_990->GetState_4AF9F0());
             }
             k = 0;
@@ -562,7 +562,7 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
                         st = stance_930[k + 1]->GetState_4AF9F0() == 1 ? 1 : 3;
                     if (g_6542c0) {
                         if (((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD440(i) != st)
-                            sim->SendStance_58DE90(((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->id_9c, i,
+                            sim->SendStance_58DE90(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, i,
                                           (unsigned char)st);
                         if (arr_9cc[i - 1] > 0.0f)
                             ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->Tribute_14C(i, 3, arr_9cc[i - 1],

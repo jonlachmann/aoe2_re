@@ -25,6 +25,15 @@ public:
     void SetMode_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change
 };
 
+// One row of the per-object-class cursor / help table (0x2C bytes): the class id, then a
+// (cursor, help string) pair per diplomacy stance of the object's owner (0x5A2800 picks the
+// pair by stance 1, 0, 2, 3, 4 at +0x04, +0x0C, +0x14, +0x1C, +0x24). 0x5BC500 points the
+// game object at one of two static table pairs (by the mouse mode ProgInfo +0x8E0).
+struct TCursorHelpEntry {
+    int id_00;
+    int s04, s08, s0C, s10, s14, s18, s1C, s20, s24, s28;
+};
+
 // engine: TRIBE_Game (game/application object g_game_6645c4)
 class SGNameTbl;
 // vtable 0x62C1E0 (was C_vt62C1E0)
@@ -33,10 +42,10 @@ public:
     // +0x000..+0x10A4: RGE_Base_Game (basegame) subobject.
     SGNameTbl* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
     char pad_10A8[0x11C0 - 0x10A8];  // +0x10A8..+0x11C0
-    int field_11C0;               // +0x11C0
-    int field_11C4;               // +0x11C4
-    int field_11C8;               // +0x11C8
-    int field_11CC;               // +0x11CC
+    TCursorHelpEntry* cursorHelpAlt_11C0;   // +0x11C0 table used for the alternative mode (0x5A2800)
+    int cursorHelpAltCount_11C4;            // +0x11C4
+    TCursorHelpEntry* cursorHelp_11C8;      // +0x11C8
+    int cursorHelpCount_11CC;               // +0x11CC
     int field_11D0;               // +0x11D0
     int field_11D4;               // +0x11D4
     int field_11D8;               // +0x11D8
@@ -156,7 +165,7 @@ public:
     void SetByte_5BB210(unsigned char v);
     void SetInt_5BB220(int v);
     unsigned char* Clear_5BB230();
-    void Set_5BC4D0(int a, int b, int c, int d);
+    void Set_5BC4D0(TCursorHelpEntry* a, int b, TCursorHelpEntry* c, int d);
     void SetRecord_5BB080(int a1, char* a2);
     void M_5BC500();
     int LoadSounds_5B1EB0();     // 0x5B1EB0 vtable slot +0xA8 (overrides 0x41E5D0)
@@ -255,3 +264,13 @@ public:
 
 // The game/application object (0x6645C4).
 extern TRIBE_Game* g_game_6645c4;
+
+// The two cursor / help table pairs 0x5BC500 chooses from, with their row counts.
+extern TCursorHelpEntry g_65B488[];
+extern int g_65C928;
+extern TCursorHelpEntry g_65BED8[];
+extern int g_65C92C;
+extern TCursorHelpEntry g_659FE0[];
+extern int g_65B480;
+extern TCursorHelpEntry g_65AA30[];
+extern int g_65B484;

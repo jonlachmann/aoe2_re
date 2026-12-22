@@ -902,31 +902,10 @@ extern int g_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
 
-struct T5A2800Entry {             // 0x2C bytes
-    int id_00;
-    int s04, s08, s0C, s10, s14, s18, s1C, s20, s24, s28;
-};
 
-struct T5A2800Opts {
-    char pad_00[0x8E0];
-    short w_8E0;                  // +0x8E0
-};
+#include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
-struct T5A2800App {
-    char pad_00[0x24];
-    T5A2800Opts* opts_24;         // +0x24
-    char pad_28[0x1DC - 0x28];
-    int mode_1DC;                 // +0x1DC
-    char pad_1E0[0x11C0 - 0x1E0];
-    T5A2800Entry* alt_11C0;       // +0x11C0
-    int altCount_11C4;            // +0x11C4
-    T5A2800Entry* list_11C8;      // +0x11C8
-    int listCount_11CC;           // +0x11CC
-    char pad_11D0[0x1C90 - 0x11D0];
-    int f_1C90;                   // +0x1C90
-};
 
-extern T5A2800App* g_app5A2800_6645C4;
 extern int g_75FC50;
 extern int g_75FC54;
 

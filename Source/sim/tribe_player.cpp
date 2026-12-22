@@ -689,31 +689,10 @@ struct T5A2800Obj {
     T5A2800Obj* inner_1C4;        // +0x1C4
 };
 
-struct T5A2800Entry {             // 0x2C bytes
-    int id_00;
-    int s04, s08, s0C, s10, s14, s18, s1C, s20, s24, s28;
-};
 
-struct T5A2800Opts {
-    char pad_00[0x8E0];
-    short w_8E0;                  // +0x8E0
-};
+#include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
-struct T5A2800App {
-    char pad_00[0x24];
-    T5A2800Opts* opts_24;         // +0x24
-    char pad_28[0x1DC - 0x28];
-    int mode_1DC;                 // +0x1DC
-    char pad_1E0[0x11C0 - 0x1E0];
-    T5A2800Entry* alt_11C0;       // +0x11C0
-    int altCount_11C4;            // +0x11C4
-    T5A2800Entry* list_11C8;      // +0x11C8
-    int listCount_11CC;           // +0x11CC
-    char pad_11D0[0x1C90 - 0x11D0];
-    int f_1C90;                   // +0x1C90
-};
 
-extern T5A2800App* g_app5A2800_6645C4;
 extern int g_75FC50;
 extern int g_75FC54;
 
@@ -4384,9 +4363,9 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
 {
 #ifndef MATCHED_NATIVE
     T5A2800Self* self = (T5A2800Self*)this;
-    int mode = g_app5A2800_6645C4->mode_1DC;
+    int mode = g_game_6645c4->field_1DC;
     int base = 0;
-    if (g_app5A2800_6645C4->opts_24->w_8E0 != 1)
+    if (g_game_6645c4->progInfo_24->mode_8e0 != 1)
         base = 200;
 
     switch (mode) {
@@ -4488,18 +4467,18 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
             bonus = 50;
         else
             bonus = 0;
-        T5A2800Entry* arr;
+        TCursorHelpEntry* arr;
         int cnt;
         if (self->alt_24C != 0 && self->flags_248 != 0) {
             useAlt = 1;
-            arr = g_app5A2800_6645C4->alt_11C0;
-            cnt = g_app5A2800_6645C4->altCount_11C4;
+            arr = g_game_6645c4->cursorHelpAlt_11C0;
+            cnt = g_game_6645c4->cursorHelpAltCount_11C4;
         } else {
             useAlt = 0;
-            arr = g_app5A2800_6645C4->list_11C8;
-            cnt = g_app5A2800_6645C4->listCount_11CC;
+            arr = g_game_6645c4->cursorHelp_11C8;
+            cnt = g_game_6645c4->cursorHelpCount_11CC;
         }
-        T5A2800Entry* e = 0;
+        TCursorHelpEntry* e = 0;
         if (cls >= 0 && cls < cnt && arr[cls].id_00 == cls)
             e = &arr[cls];
         if (e == 0) {
@@ -4694,7 +4673,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
             }
             break;
         case 11: {
-            f = g_app5A2800_6645C4->f_1C90;
+            f = g_game_6645c4->field_1C90;
             for (int pass = 1; pass < 3; pass++) {
                 if (pass == 1 && f == 0 || (pass == 2 && f != 0)) {
                     if (civ == 2) {

@@ -3862,7 +3862,7 @@ long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char
     }
     if (!multiplayer_10e4) {
         if (g_game_6645c4->CurrentPlayer_41F840()
-            && msg.flags[((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
+            && msg.flags[g_game_6645c4->CurrentPlayer_41F840()->player_id_9c] == 'Y') {
             chatLog_18->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;

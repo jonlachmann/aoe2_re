@@ -231,14 +231,6 @@ extern char g_75fcc4[0x100];
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
 
-extern int g_65C928;
-extern int g_65C92C;
-extern int g_65B480;
-extern int g_65B484;
-extern char g_65B488;
-extern char g_65BED8;
-extern char g_659FE0;
-extern char g_65AA30;
 
 // 0x5BC550 — start the video: "Blank Screen", 0x41F920, remember the palette;
 // in full-screen mode hide the cursor, save the display size and switch to
