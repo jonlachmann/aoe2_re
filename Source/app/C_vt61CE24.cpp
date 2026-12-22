@@ -164,27 +164,6 @@ void S40SetBulk::SetInt_40CBC0(int v)
 {
     *(int*)((char*)this + 0xf0) = v;
 }
-MATCH_FUNC(0x4119E0)
-TacticalAIModule* TacticalAIModule::Init_4119E0(int a4, int player)
-{
-    Init_411450(g_str_tacai_64D478, 0x3f1, player, a4);
-    vtbl_00 = (void*)0x61d704;
-    return this;
-}
-MATCH_FUNC(0x411A10)
-TacticalAIModule* TacticalAIModule::D_411A10(int flags)
-{
-    (this)->M_411A30();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-MATCH_FUNC(0x411A30)
-void TacticalAIModule::M_411A30()
-{
-    *(void**)this = (void*)0x61D704;
-    sub_4114F0();
-}
 
 #ifndef MATCHED_NATIVE
 // Actions queued by 0x408200 (both 0x44 bytes): 0x407460 move to an object,

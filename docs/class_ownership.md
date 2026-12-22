@@ -25,7 +25,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4107F0` | app | — | Source/app/informationaimodule.cpp | Source/sim/C_cluster_55FA40.cpp | 2/2 |
 | `C_cluster_4108D0` | app | — | Source/app/tu_4108D0.cpp | Source/sim/tribemaindecisionaimodule.cpp | 2/2 |
 | `C_cluster_411980` | app | — | Source/app/strategyaimodule.cpp | Source/sim/tribestrategyaimodule.cpp | 2/2 |
-| `C_cluster_4119E0` | app | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt629C5C.cpp | 2/2 |
+| `C_cluster_4119E0` | app | — | Source/app/tacticalaimodule.cpp | Source/sim/C_vt629C5C.cpp | 2/2 |
 | `C_cluster_411D20` | app | — | Source/sim/C_vt629EF4.cpp | Source/sim/C_cluster_411D20.cpp, Source/sim/C_vt629E10.cpp, Source/sim/tribesiegeweaponunitaimodule.cpp, Source/sim/tribetradeunitaimodule.cpp | 6/6 |
 | `C_cluster_416ED0` | app | — | Source/app/C_cluster_416ED0.cpp | Source/app/C_vt61D890.cpp | 2/2 |
 | `C_cluster_41A150` | app | — | Source/app/C_cluster_41A150.cpp | Source/app/C_vt61DA40.cpp | 2/2 |
@@ -50,7 +50,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt61D5A8` | app | 0x61D5A8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4108D0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 23/23 |
 | `C_vt61D608` | app | 0x61D608 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tu_4113A0.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 15/15 |
 | `C_vt61D6C8` | app | 0x61D6C8 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/strategyaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
-| `C_vt61D704` | app | 0x61D704 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
+| `C_vt61D704` | app | 0x61D704 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tacticalaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |
 | `C_vt61D7C0` | app | 0x61D7C0 | Source/app/rge_action_object.cpp | Source/app/C_vt61D328.cpp, Source/app/C_vt61D604.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
 | `C_vt61D890` | app | 0x61D890 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/app/tradeaimodule.cpp, Source/engine-late/C_vt62D238.cpp | 58/58 |
 | `C_vt61DE70` | app | 0x61DE70 | Source/app/C_vt61DE70.cpp | Source/app/rge_action_object.cpp, Source/app/rge_active_animated_sprite.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp | 17/17 |
