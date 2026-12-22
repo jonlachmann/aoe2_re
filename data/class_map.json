@@ -68068,7 +68068,7 @@
     "address": "0x5C8B90",
     "name": "sub_5C8B90",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E3280",
@@ -68116,7 +68116,7 @@
     "address": "0x5C8A00",
     "name": "sub_5C8A00",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E3AF0",
@@ -68128,7 +68128,7 @@
     "address": "0x5C8A90",
     "name": "sub_5C8A90",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E3BE0",
@@ -68140,7 +68140,7 @@
     "address": "0x5C8D40",
     "name": "sub_5C8D40",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E3E70",
@@ -68152,7 +68152,7 @@
     "address": "0x5C9620",
     "name": "sub_5C9620",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E3FD0",
@@ -68182,13 +68182,13 @@
     "address": "0x5C8E00",
     "name": "sub_5C8E00",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C8F90",
     "name": "sub_5C8F90",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E4380",
@@ -68200,31 +68200,31 @@
     "address": "0x5C8E70",
     "name": "sub_5C8E70",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C8FF0",
     "name": "sub_5C8FF0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C9710",
     "name": "sub_5C9710",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C9790",
     "name": "sub_5C9790",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C9900",
     "name": "sub_5C9900",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E5B30",
@@ -68236,13 +68236,13 @@
     "address": "0x5C92D0",
     "name": "sub_5C92D0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5CA090",
     "name": "sub_5CA090",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E7CB0",
@@ -68332,13 +68332,13 @@
     "address": "0x5C88A0",
     "name": "sub_5C88A0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C8770",
     "name": "sub_5C8770",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E53F0",
@@ -68362,7 +68362,7 @@
     "address": "0x5C9210",
     "name": "sub_5C9210",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E45E0",
@@ -68374,13 +68374,13 @@
     "address": "0x5CA1C0",
     "name": "sub_5CA1C0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5CE600",
     "name": "sub_5CE600",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5CF5D0",
@@ -68398,13 +68398,13 @@
     "address": "0x5CC990",
     "name": "sub_5CC990",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5CA230",
     "name": "sub_5CA230",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E4E80",
@@ -68416,13 +68416,13 @@
     "address": "0x5CA7E0",
     "name": "sub_5CA7E0",
     "state": "wip",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5CC840",
     "name": "sub_5CC840",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E6E50",
@@ -68440,7 +68440,7 @@
     "address": "0x5C9230",
     "name": "sub_5C9230",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E7290",
@@ -68470,13 +68470,13 @@
     "address": "0x5C8F30",
     "name": "sub_5C8F30",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C8ED0",
     "name": "sub_5C8ED0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5EA510",
@@ -68496,7 +68496,7 @@
     "address": "0x5C8790",
     "name": "sub_5C8790",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp",
+    "file": "Source/engine-late/tribe_world.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -77178,13 +77178,13 @@
     "address": "0x5C9B90",
     "name": "sub_5C9B90",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5C9DC0",
     "name": "sub_5C9DC0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C1E0.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    }
   ],
   "extra_methods": []
@@ -80072,7 +80072,7 @@
     "address": "0x5C85D0",
     "name": "sub_5C85D0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62C9CC.cpp"
+    "file": "Source/engine-late/tribe_world.cpp"
    },
    {
     "address": "0x5E28B0",

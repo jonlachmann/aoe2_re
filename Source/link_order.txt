@@ -290,7 +290,7 @@ TU281  5C0AA0-5C3090  low     Source/sim/tribe_scenario.cpp  [inferred: core vt:
 TU282  5C3090-5C3170  low     Source/engine-late/tribe_victory_conditions.cpp  [inferred: core vt:0x62C5A4 TRIBE_Victory_Conditions]
 TU283  5C3170-5C5330  medium  Source/sim/tu_5C3170.cpp  [placeholder]
 TU284  5C5330-5C85D0  medium  Source/sim/tu_5C5330.cpp  [placeholder]
-TU285  5C85D0-5CE750  low     Source/engine-late/C_vt62C9CC.cpp(41), Source/sim/C_vt62C1E0.cpp(2)  [current]
+TU285  5C85D0-5CE750  low     Source/engine-late/tribe_world.cpp  [inferred: core vt:0x62C9CC TRIBE_World]
 TU286  5CE750-5CFAE0  low     Source/engine-late/tribe_world_5CE750.cpp (edge functions left in place: 5CF9B0 free_sim.cpp, 5CFA40 free_sim.cpp)  [inferred: 12 of 15 functions are TRIBE_World; TU285 holds more of the class]
 TU287  5CFAE0-5CFFB0  low     Source/sim/tu_5CFAE0.cpp  [placeholder]
 TU288  5CFFB0-5D1F50  low     Source/engine-late/rge_victory_conditions.cpp  [inferred: 54 of 55 functions are RGE_Victory_Conditions]

@@ -8,6 +8,6 @@ class C_cluster_4BE650 {
 public:
     void method_000();  // sub_4BE650 [matched] — Source/ui/tu_4BE0F0.cpp
     void method_001();  // sub_556D50 [matched] — Source/sim/tu_551480.cpp
-    void method_002();  // sub_5C9B90 [matched] — Source/sim/C_vt62C1E0.cpp
-    void method_003();  // sub_5C9DC0 [matched] — Source/sim/C_vt62C1E0.cpp
+    void method_002();  // sub_5C9B90 [matched] — Source/engine-late/tribe_world.cpp
+    void method_003();  // sub_5C9DC0 [matched] — Source/engine-late/tribe_world.cpp
 };

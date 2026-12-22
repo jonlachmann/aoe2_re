@@ -5681,12 +5681,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/engine-late/C_vt62D238.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62C9CC.cpp": 31,
+    "Source/engine-late/C_vt62C9CC.cpp": 4,
     "Source/engine-late/C_vt62D238.cpp": 36,
+    "Source/engine-late/tribe_world.cpp": 27,
     "Source/engine-late/tribe_world_5CE750.cpp": 5
    },
    "other_files": [
     "Source/engine-late/C_vt62C9CC.cpp",
+    "Source/engine-late/tribe_world.cpp",
     "Source/engine-late/tribe_world_5CE750.cpp"
    ],
    "staged_files": [],
@@ -9584,9 +9586,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62C1E0.cpp",
+   "primary_file": "Source/engine-late/tribe_world.cpp",
    "owner_files": {
-    "Source/sim/C_vt62C1E0.cpp": 2,
+    "Source/engine-late/tribe_world.cpp": 2,
     "Source/sim/tu_551480.cpp": 1,
     "Source/ui/tu_4BE0F0.cpp": 1
    },
@@ -11225,10 +11227,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_vt62C9CC.cpp",
+   "primary_file": "Source/engine-late/tribe_world.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62C9CC.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 1
+    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/tribe_world.cpp": 1
    },
    "other_files": [
     "Source/engine-late/C_vt62D238.cpp"

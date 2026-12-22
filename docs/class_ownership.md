@@ -134,7 +134,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_585FF0` | sim | — | Source/sim/tribemonkunitaimodule.cpp | Source/sim/C_vt62A8D8.cpp | 2/2 |
 | `C_cluster_5C30C0` | sim | — | Source/engine-late/tribe_victory_conditions.cpp | Source/engine-late/rge_victory_conditions.cpp | 2/2 |
 | `C_cluster_5C3140` | sim | — | Source/engine-late/rge_victory_conditions.cpp | Source/engine-late/tribe_victory_conditions.cpp | 14/14 |
-| `C_cluster_5C85D0` | sim | — | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
+| `C_cluster_5C85D0` | sim | — | Source/engine-late/tribe_world.cpp | Source/engine-late/C_vt62D238.cpp | 2/2 |
 | `C_global_741F58` | sim | — | Source/sim/tu_54DE00.cpp | Source/sim/tu_551480.cpp | 3/3 |
 | `C_tpnl_inv` | sim | 0x62BAEC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_panel_inven.cpp | 62/62 |
 | `C_tpnl_obj` | sim | 0x626E04 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tribe_panel_unit_info.cpp | 64/64 |
@@ -195,7 +195,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62C1E0` | sim | 0x62C1E0 | Source/sim/tribe_game.cpp | Source/app/C_vt61DF78.cpp, Source/app/unitaimodule.cpp, Source/sim/C_vt62C1E0.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/tu_4BE0F0.cpp | 160/160 |
 | `C_vt62C47C` | sim | 0x62C47C | Source/sim/tribe_scenario.cpp | Source/ui/C_pnl_edit.cpp | 5/5 |
 | `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_view.cpp, Source/engine-late/C_vt62D080.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp | 79/79 |
-| `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62D238.cpp | Source/engine-late/C_vt62C9CC.cpp, Source/engine-late/tribe_world_5CE750.cpp | 72/72 |
+| `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62D238.cpp | Source/engine-late/C_vt62C9CC.cpp, Source/engine-late/tribe_world.cpp, Source/engine-late/tribe_world_5CE750.cpp | 72/72 |
 | `C_TRIBE_Screen_Options` | ui | 0x625F80 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_options.cpp, Source/ui/tscreenpanel.cpp | 90/90 |
 | `C_cluster_472E50` | ui | — | Source/game/thotkeytable_539B00.cpp | Source/ui/C_cluster_472E50.cpp | 4/4 |
 | `C_cluster_473C10` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/tribe_master_building_object.cpp, Source/sim/tribe_master_combat_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_animated_object.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp, Source/ui/rge_master_moving_object.cpp, Source/ui/rge_master_static_object.cpp | 19/19 |
@@ -234,7 +234,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4B4550` | ui | — | Source/ui/pnl_edit.cpp | Source/ui/C_cluster_4B4550.cpp | 2/2 |
 | `C_cluster_4BAE20` | ui | — | Source/ui/C_cluster_4BAE20.cpp | Source/ui/C_pnl_lst.cpp | 3/3 |
 | `C_cluster_4BE550` | ui | — | Source/ui/tu_4BE0F0.cpp | Source/ui/tribe_screen_campaign_game.cpp | 2/2 |
-| `C_cluster_4BE650` | ui | — | Source/sim/C_vt62C1E0.cpp | Source/sim/tu_551480.cpp, Source/ui/tu_4BE0F0.cpp | 4/4 |
+| `C_cluster_4BE650` | ui | — | Source/engine-late/tribe_world.cpp | Source/sim/tu_551480.cpp, Source/ui/tu_4BE0F0.cpp | 4/4 |
 | `C_cluster_4BF6B0` | ui | — | Source/ui/rge_random_map_module.cpp | Source/ui/rge_rmm_elevation_generator.cpp, Source/ui/rge_rmm_object_generator.cpp | 6/6 |
 | `C_cluster_4C25F0` | ui | — | Source/ui/rge_rmm_elevation_generator.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
 | `C_cluster_4CD260` | ui | — | Source/ui/rge_scenario_header.cpp | Source/sim/tribe_scenario_header.cpp | 2/2 |

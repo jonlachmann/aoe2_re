@@ -360,8 +360,6 @@ extern char g_75fcc4[0x100];
 
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
-#ifndef MATCHED_NATIVE
-#endif
 
 extern int g_65C928;
 extern int g_65C92C;
@@ -788,8 +786,6 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // spri
 
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
-#ifndef MATCHED_NATIVE
-#endif
 
 // 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
 // constructor so VC6 emits the EH frame: the base subobject (inline ctor ->
@@ -1242,55 +1238,5 @@ void __cdecl sub_5BD510()
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 
-// 0x5C9B90 — scene helper: register 27 animation-name records through the
-// cdecl 0x4BE650(name, id, tag) writer. VC6 batches the three-argument pops
-// across groups of six calls (0x48) and the final three (0x24).
-MATCH_FUNC(0x5C9B90)
-void T5BB_Scene::RegisterAnims_5C9B90()
-{
-    sub_4BE650(0x62696e61, 0xea61, g_str_data_load_ai_petersen_rules_65E1B4);
-    sub_4BE650(0x62696e61, 0xea62, g_str_data_load_petersen_deathmatc_65E190);
-    sub_4BE650(0x62696e61, 0xea63, g_str_data_load_petersen_upgrades_65E170);
-    sub_4BE650(0x62696e61, 0xea64, g_str_data_load_petersen_fishboat_65E150);
-    sub_4BE650(0x62696e61, 0xea65, g_str_data_load_petersen_dip_liar_65E130);
-    sub_4BE650(0x62696e61, 0xea66, g_str_data_load_petersen_warboat_p_65E110);
-    sub_4BE650(0x62696e61, 0xea67, g_str_data_load_petersen_supplemen_65E0EC);
-    sub_4BE650(0x62696e61, 0xea68, g_str_data_load_petersen_difficult_65E0C4);
-    sub_4BE650(0x62696e61, 0xea69, g_str_data_load_petersen_full_tech_65E0A0);
-    sub_4BE650(0x62696e61, 0xea6a, g_str_data_load_petersen_map_loads_65E07C);
-    sub_4BE650(0x62696e61, 0xea6b, g_str_data_load_petersen_civ_loads_65E058);
-    sub_4BE650(0x62696e61, 0xea6c, g_str_data_load_petersen_tower_per_65E038);
-    sub_4BE650(0x62696e61, 0xea6d, g_str_data_load_petersen_diplomacy_65E014);
-    sub_4BE650(0x62696e61, 0xea6e, g_str_data_load_petersen_castle_pe_65DFF4);
-    sub_4BE650(0x62696e61, 0xea6f, g_str_data_load_petersen_resign_pe_65DFD4);
-    sub_4BE650(0x62696e61, 0xea70, g_str_data_load_petersen_wonder_pe_65DFB4);
-    sub_4BE650(0x62696e61, 0xea71, g_str_data_load_petersen_market_pe_65DF94);
-    sub_4BE650(0x62696e61, 0xea72, g_str_data_load_petersen_dip_boome_65DF70);
-    sub_4BE650(0x62696e61, 0xea73, g_str_data_load_petersen_gather_pe_65DF50);
-    sub_4BE650(0x62696e61, 0xea74, g_str_data_load_petersen_dip_feede_65DF2C);
-    sub_4BE650(0x62696e61, 0xea75, g_str_data_load_petersen_groups_pe_65DF0C);
-    sub_4BE650(0x62696e61, 0xea76, g_str_data_load_petersen_dip_insul_65DEE8);
-    sub_4BE650(0x62696e61, 0xea77, g_str_data_load_petersen_dip_bully_65DEC4);
-    sub_4BE650(0x62696e61, 0xea78, g_str_data_load_petersen_warboat_i_65DE9C);
-    sub_4BE650(0x62696e61, 0xea79, g_str_data_load_petersen_rush_per_65DE80);
-    sub_4BE650(0x62696e61, 0xea7a, g_str_data_load_randomgame_per_65DE64);
-    sub_4BE650(0x62696e61, 0xea7b, g_str_data_load_petersen_constants_65DE40);
-}
-
-// 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run
-// RegisterAnims_5C9B90 (0x5C9B90), then for players 1..count_48 call the 0x48F970
-// presence getter and, when it answers nonzero, M_5A19A0 (+0x1068 refresh).
-MATCH_FUNC(0x5C9DC0)
-void T5BB_Scene::ResetScripts_5C9DC0()
-{
-    sub_556D50(0, 0, 0);
-    RegisterAnims_5C9B90();
-    for (int i = 1; i < count_48; i++)
-    {
-        if (players_4c[i]->Get_48F970() != 0)
-            players_4c[i]->M_5A19A0();
-    }
-}
-#pragma function(strcpy)
 #undef GAME_5BBD40
 #endif // !MATCHED_NATIVE

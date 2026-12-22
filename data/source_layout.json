@@ -16316,7 +16316,9 @@
    "0x5CE600",
    "0x5CE640",
    "0x5CE6E0"
-  ]
+  ],
+  "path": "Source/engine-late/tribe_world.cpp",
+  "path_name": "inferred: core vt:0x62C9CC TRIBE_World"
  },
  "TU286": {
   "kind": "game",
