@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 286 have split owner files.
+- 531 classes in the map; 285 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -64,12 +64,11 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt6287CC` | app | 0x6287CC | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_heal.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
 | `C_vt6288B8` | app | 0x6288B8 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_hunt.cpp | 24/24 |
 | `C_vt628D40` | app | 0x628D40 | Source/app/rge_action.cpp | Source/sim/rge_action_gather.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/sim/tribe_action_trade.cpp | 24/24 |
-| `C_cluster_5E1A50` | engine-late | — | Source/engine-late/C_view.cpp | Source/engine-late/C_vt62D080.cpp | 2/2 |
 | `C_diam_map` | engine-late | 0x62C634 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/diam_map.cpp, Source/sim/tu_5C3170.cpp | 70/70 |
 | `C_diam_map` | engine-late | 0x62CEE8 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/diam_map.cpp, Source/sim/tu_5C3170.cpp | 71/71 |
 | `C_view` | engine-late | 0x62CC3C | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/rge_game_world.cpp, Source/engine-late/view.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_edit.cpp | 73/73 |
 | `C_vt62C5A4` | engine-late | 0x62C5A4 | Source/engine-late/rge_victory_conditions.cpp | Source/engine-late/tribe_victory_conditions.cpp | 4/4 |
-| `C_vt62D080` | engine-late | 0x62D080 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/rge_game_world.cpp, Source/engine-late/view.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_edit.cpp | 78/78 |
+| `C_vt62D080` | engine-late | 0x62D080 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/rge_game_world.cpp, Source/engine-late/tribe_main_view.cpp, Source/engine-late/view.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_edit.cpp | 78/78 |
 | `C_cluster_421820` | game | — | Source/app/basegame.cpp | Source/sim/tribe_game.cpp | 2/2 |
 | `C_cluster_42E3E0` | game | — | Source/game/tlobbyhandler.cpp | Source/engine-late/C_cluster_42E3E0.cpp, Source/game/Com_hand.cpp | 5/5 |
 | `C_cluster_42E650` | game | — | Source/game/Com_hand.cpp | Source/engine-late/C_cluster_42E650.cpp | 2/2 |
@@ -84,7 +83,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/tribe_command.cpp | Source/game/rge_command.cpp | 8/8 |
 | `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp | 62/62 |
 | `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 92/92 |
-| `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/C_vt62D080.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/engine-late/view.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/pnl_btn.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/pnl_txt.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
+| `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/tribe_diamond_map.cpp, Source/engine-late/tribe_main_view.cpp, Source/engine-late/view.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/pnl_btn.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/pnl_txt.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
 | `C_cluster_443B00` | gfx | — | Source/gfx/diam_map.cpp | Source/ui/pnl_scbr.cpp, Source/ui/tpanel.cpp | 3/3 |
 | `C_cluster_456360` | gfx | — | Source/gfx/tribetechhelpscreen.cpp | Source/sim/tu_551480.cpp | 2/2 |
 | `C_cluster_46A700` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
@@ -191,7 +190,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62C064` | sim | 0x62C064 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tpnl_tml.cpp | 63/63 |
 | `C_vt62C1E0` | sim | 0x62C1E0 | Source/app/basegame.cpp | Source/app/unitaimodule.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/sim/tribe_game.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/tu_4BE0F0.cpp | 160/160 |
 | `C_vt62C47C` | sim | 0x62C47C | Source/sim/tribe_scenario.cpp | Source/ui/C_pnl_edit.cpp | 5/5 |
-| `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D080.cpp, Source/engine-late/view.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp | 79/79 |
+| `C_vt62C7CC` | sim | 0x62C7CC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/engine-late/tribe_main_view.cpp, Source/engine-late/view.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp | 79/79 |
 | `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/rge_game_world.cpp | Source/engine-late/tribe_world.cpp, Source/engine-late/tribe_world_5CE750.cpp | 72/72 |
 | `C_TRIBE_Screen_Options` | ui | 0x625F80 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_options.cpp, Source/ui/tscreenpanel.cpp | 90/90 |
 | `C_cluster_472E50` | ui | — | Source/game/thotkeytable_539B00.cpp | Source/ui/C_cluster_472E50.cpp | 4/4 |

@@ -34,5 +34,5 @@ public:
     void method_025();  // sub_5C53B0 [matched] — Source/sim/tu_5C5330.cpp
     void method_026();  // sub_5D1F50 [wip] — Source/engine-late/view.cpp
     void method_027();  // sub_5DE810 [matched] — Source/engine-late/tribe_diamond_map.cpp
-    void method_028();  // sub_5DEF00 [matched] — Source/engine-late/C_vt62D080.cpp
+    void method_028();  // sub_5DEF00 [matched] — Source/engine-late/tribe_main_view.cpp
 };

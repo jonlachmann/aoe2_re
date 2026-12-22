@@ -397,7 +397,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5DF370": {
-  "file": "Source/engine-late/C_vt62D080.cpp",
+  "file": "Source/engine-late/tribe_main_view.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "TU-state elapsed-time sink; 4 sessions",
@@ -406,7 +406,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5DF7F0": {
-  "file": "Source/engine-late/C_vt62D080.cpp",
+  "file": "Source/engine-late/tribe_main_view.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "case 15 Pick arg registers one round-robin pick off; rider base add vs lea (w3: out defined in the 0x50 arm, 11 -> 9)",
@@ -982,7 +982,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5E1470": {
-  "file": "Source/engine-late/C_vt62D080.cpp",
+  "file": "Source/engine-late/tribe_main_view.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "0xBFB block placement between the big block's return 1 and 0xBFC; labels/arm order don't move it",

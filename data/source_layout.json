@@ -16887,6 +16887,11 @@
    "0x5E2710",
    "0x5E2760",
    "0x5E2850"
+  ],
+  "path": "Source/engine-late/tribe_main_view.cpp",
+  "path_name": "inferred: core vt:0x62D080 TRIBE_Main_View",
+  "path_left": [
+   "0x5DF040"
   ]
  },
  "TU294": {
