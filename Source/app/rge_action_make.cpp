@@ -271,7 +271,7 @@ void RGE_Action_Make::Start_406300(char a1)
     SetState_4015F0(6);
     short id = task_30->resIn_14;
     if (id >= 0 && actor_08->attribute_type_held_4c != id)
-        actor_08->Set_52B330(id, 0);
+        actor_08->SetHeldAttribute_52B330(id, 0);
 }
 
 MATCH_FUNC(0x406330)

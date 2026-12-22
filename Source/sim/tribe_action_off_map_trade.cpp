@@ -181,7 +181,7 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
+        ((RGE_Static_Object*)actor_08)->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
         actor_08->SetGraphic_52A380(Value_547F20());
         return;
     case 2:
@@ -265,7 +265,7 @@ void TRIBE_Action_Off_Map_Trade::SetState_547980(unsigned char s)
             a->SetByte_409E10(1);
             return;
         }
-        ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
+        ((RGE_Static_Object*)actor_08)->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
         SetState_4015F0(2);
         return;
     }

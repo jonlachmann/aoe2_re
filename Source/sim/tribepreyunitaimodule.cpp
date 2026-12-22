@@ -153,7 +153,7 @@ int TribePreyUnitAIModule::Update_584300(int a1)
         if (id != -1) {
             RGE_Static_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
             if (obj) {
-                float r = (float)unit_04->Get_48E2D0() * 3.0f;
+                float r = (float)unit_04->GetSpeed_48E2D0() * 3.0f;
                 float dx = obj->world_x_38 - unit_04->world_x_38;
                 float dy = obj->world_y_3c - unit_04->world_y_alias_3c;
                 float len = (float)sqrt(dy * dy + dx * dx);

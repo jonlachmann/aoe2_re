@@ -847,7 +847,7 @@ public:
 class U_532EB0 {
 public:
     char pad_00[0x1AC];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #else
@@ -855,7 +855,7 @@ extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
     char pad_04[0x1AC - 4];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #endif
@@ -1386,7 +1386,7 @@ void TRIBE_Building_Object::Kill_52DB60()
 }
 
 MATCH_FUNC(0x52DBA0)
-char TRIBE_Building_Object::M_52DBA0(float a1)
+char TRIBE_Building_Object::Heal_52DBA0(float a1)
 {
     Master627428* m = (Master627428*)master_08;
     int hp = m->hp_2a;
@@ -1412,10 +1412,10 @@ char TRIBE_Building_Object::Repair_52DC20(float amount, Own536B20* payer, int a3
         return Repair_536BE0(amount, payer, a3);
     int id = m->f10;
     if (a3 && field_1c4)
-        return field_1c4->Slot_370(amount, payer, 1);
+        return field_1c4->Repair_370(amount, payer, 1);
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((TRIBE_Combat_Object*)table[i])->Slot_370(amount, payer, 0);
+            ((TRIBE_Combat_Object*)table[i])->Repair_370(amount, payer, 0);
     int hp = master_08->hit_points_2a;
     float fhp = (float)hp;
     if (amount + hp_30 > fhp)
@@ -1446,7 +1446,7 @@ void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
     if (object_state_48 == 0 && st == 2) {
         built = 1;
         build_218 = (float)M52DD40->build_17e;
-        this->Slot_380();
+        this->NotifyAttrs_380();
         if (!field_251) {
             field_251 = 1;
             this->Unexplore_F4(owner_0c, 1, -1, 0);
@@ -1657,7 +1657,7 @@ char TRIBE_Building_Object::Update_52E420()
         int k;
         if (M52E420->hp_2a * 0.2f >= hp_30 && objects_24) {
             for (k = objects_24->count_4 - 1; k >= 0; k--)
-                M_530460(((RGE_Action_Object**)objects_24->data_0)[k], -1.0f, -1.0f);
+                EjectUnit_530460(((RGE_Action_Object**)objects_24->data_0)[k], -1.0f, -1.0f);
             for (k = objects_24->count_4 - 1; k >= 0; k--) {
                 RGE_Action_Object* u = ((RGE_Action_Object**)objects_24->data_0)[k];
                 u->Ungarrison_52AF30();
@@ -1680,7 +1680,7 @@ char TRIBE_Building_Object::Update_52E420()
                     if (((TRIBE_Combat_Object*)u)->field_180 <= 1) {
                         if (u->AI_52BDA0())
                             ((AI530460*)u->AI_52BDA0())->Vt_54(1);
-                        M_530460(u, -1.0f, -1.0f);
+                        EjectUnit_530460(u, -1.0f, -1.0f);
                     } else {
                         ((TRIBE_Combat_Object*)u)->field_180--;
                     }
@@ -1854,7 +1854,7 @@ void TRIBE_Building_Object::SetOwner_52EDA0(Owner531120* p)
     else
         n = objects_24->count_4;
     for (i = n - 1; i >= 0; i--)
-        M_530460((RGE_Action_Object*)((void**)objects_24->data_0)[i], -1.0f, -1.0f);
+        EjectUnit_530460((RGE_Action_Object*)((void**)objects_24->data_0)[i], -1.0f, -1.0f);
     for (i = Cnt52EDA0(objects_24) - 1; i >= 0; i--) {
         AttachUnit627428* u = (AttachUnit627428*)((void**)objects_24->data_0)[i];
         u->VE4();
@@ -1868,16 +1868,16 @@ MATCH_FUNC(0x52EFF0)
 void TRIBE_Building_Object::SetHp_52EFF0(float v, char id)
 {
     if (id != 0x11) {
-        M_5339E0(*(int*)&v, id);
+        SetHp_5339E0(*(int*)&v, id);
         return;
     }
     facet_35 = (char)(int)v;
 }
 
 MATCH_FUNC(0x52F020)
-void TRIBE_Building_Object::M_52F020(int a1)
+void TRIBE_Building_Object::SetType_52F020(int a1)
 {
-    this->M_533A60(a1);
+    this->SetType_533A60(a1);
 }
 
 #ifndef MATCHED_NATIVE
@@ -2055,11 +2055,11 @@ void C_vt627428_52F480::Unfound_52F510()
 #endif
 
 MATCH_FUNC(0x52F5D0)
-char TRIBE_Building_Object::M_52F5D0(float amt)
+char TRIBE_Building_Object::AddBuildProgress_52F5D0(float amt)
 {
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((TRIBE_Building_Object*)table[i])->M_52F5D0(amt);
+            ((TRIBE_Building_Object*)table[i])->AddBuildProgress_52F5D0(amt);
     if (object_state_48 || hp_30 < g_61c598)
         return 1;
     if (field_21D) {
@@ -2085,7 +2085,7 @@ char TRIBE_Building_Object::M_52F5D0(float amt)
 }
 
 MATCH_FUNC(0x52F700)
-int TRIBE_Building_Object::Vt_52F700(short* a, short* b, short* c, char* d, int e)
+int TRIBE_Building_Object::ActionProgress_52F700(short* a, short* b, short* c, char* d, int e)
 {
     Obj406170* o = action_list_1bc->M_406170();
     if (o) {
@@ -2104,7 +2104,7 @@ int TRIBE_Building_Object::Vt_52F700(short* a, short* b, short* c, char* d, int 
             *d = 0;
         return 1;
     }
-    return M_537B60(a, b, c, 0, 0);
+    return ActionProgress_537B60(a, b, c, 0, 0);
 }
 
 // 0x52F7A0 — percent complete: 100 unless under construction (state 0)
@@ -2279,7 +2279,7 @@ void TRIBE_Building_Object::Detach_5303E0(TRIBE_Building_Object* a1)
 }
 
 MATCH_FUNC(0x530460)
-int TRIBE_Building_Object::M_530460(RGE_Action_Object* u, float x, float y)
+int TRIBE_Building_Object::EjectUnit_530460(RGE_Action_Object* u, float x, float y)
 {
     float ox = x;
     float oy = y;
@@ -2343,14 +2343,14 @@ void TRIBE_Building_Object::M_5306A0()
 // and redraw the ones still in a building. Re-reading +0x24 each iteration and
 // the 0x52EDA0 count helper give the original's list/register shape.
 MATCH_FUNC(0x5306F0)
-void TRIBE_Building_Object::M_5306F0(int a1, int a2)
+void TRIBE_Building_Object::LeaveBuilding_5306F0(int a1, int a2)
 {
     this->LeaveBuilding_5370E0(a1, a2);
     if ((unsigned char)a2) {
         for (int i = Cnt52EDA0(objects_24) - 1; i >= 0; i--) {
             AttachUnit627428* p = (AttachUnit627428*)((void**)objects_24->data_0)[i];
             if (p->f0c->id_9c == a1) {
-                M_530460((RGE_Action_Object*)p, -1.0f, -1.0f);
+                EjectUnit_530460((RGE_Action_Object*)p, -1.0f, -1.0f);
                 if (p->f20) {
                     p->VE4();
                     p->V70();
@@ -2385,8 +2385,8 @@ void TRIBE_Building_Object::Corpse_530770()
                     }
                 }
                 if (total > 0) {
-                    g_object_74098c->Set_52B330(12, (float)total);
-                    ((TRIBE_Combat_Object*)g_object_74098c)->Slot_360();
+                    g_object_74098c->SetHeldAttribute_52B330(12, (float)total);
+                    ((TRIBE_Combat_Object*)g_object_74098c)->UpdateFacet_360();
                     ((T538140Call*)this)->M_538140();
                     return;
                 }
@@ -2435,9 +2435,9 @@ char TRIBE_Building_Object::Research_530A20(int tech, int a2)
 }
 
 MATCH_FUNC(0x530AC0)
-void TRIBE_Building_Object::M_530AC0()
+void TRIBE_Building_Object::UpdateFacet_530AC0()
 {
-    M_537150();
+    UpdatePileFacet_537150();
 }
 
 // 0x530AD0 — add `amt` of resource `type` to the carried list at +0x1DC
@@ -2670,7 +2670,7 @@ void TRIBE_Building_Object::StatusCheck_531120()
     short a, c, b;
     if (!field_1E6 || !carriedCount_1E2)
         return;
-    if (this->Slot_36C(&a, &b, &c, 0, 0)) {
+    if (this->ActionProgress_36C(&a, &b, &c, 0, 0)) {
         if ((a == 0x66 && !owner_0C->F_48F970()) || a == 0x67 || a == 0x7b || a == 0x7c || a == 0x7d) {
             field_1ED = 1;
             return;
@@ -3051,7 +3051,7 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
             if (hits[i]->unit_8) {
                 short c = hits[i]->unit_8->master_08->cls_16;
                 if (c != 0x1b && c != 3 && c != 0x27 && c != 0x34) {
-                    if (hits[i]->unit_8->Get_48E2D0() >= g_61d998
+                    if (hits[i]->unit_8->GetSpeed_48E2D0() >= g_61d998
                         || hits[i]->unit_8->owner_0c->player_id != 0) {
                         ids[*count] = hits[i]->unit_8->id_04;
                         (*count)++;
@@ -3078,7 +3078,7 @@ int TRIBE_Building_Object::Get_531F00(int index)
 
 // 0x531F30 — vtable +0xCC: base init then clear attached state when set.
 MATCH_FUNC(0x531F30)
-void TRIBE_Building_Object::M_531F30(int a1, int a2, int a3)
+void TRIBE_Building_Object::AddWorker_531F30(int a1, int a2, int a3)
 {
     ((T41A3F0Call*)this)->M_41A3F0(a1, a2, a3);
     if (field_249)
@@ -3303,5 +3303,5 @@ void TRIBE_Building_Object::M_532C60(unsigned char v)
 MATCH_FUNC(0x532CC0)
 void TRIBE_Building_Object::SetGraphic_532CC0(int a1)
 {
-    this->M_537710(a1);
+    this->SetGraphic_537710(a1);
 }

@@ -1433,7 +1433,7 @@ int RGE_Unit_Group::Update_46B270()
                 continue;
             recs_DC[i].Reset();
             u->Halt_48F170();
-        } else if (u->Slot_2A4()) {
+        } else if (u->Follow_2A4()) {
             recs_DC[i].Reset();
         } else {
             u->UseC8_4921D0();
@@ -1800,11 +1800,11 @@ int RGE_Unit_Group::InRange_46C770(int id, int targetId)
             else
                 d = u->Dist_52B510(s->pos_1c.x, s->pos_1c.z, s->pos_1c.y);
             if (t) {
-                if (stance_CC == 2 && d - u->F_474800() > 2.5f)
+                if (stance_CC == 2 && d - u->GetMaxRange_128() > 2.5f)
                     return 0;
-                if (stance_CC == 1 && d - u->F_474800() > 5.0f)
+                if (stance_CC == 1 && d - u->GetMaxRange_128() > 5.0f)
                     return 0;
-                if (stance_CC == 0 && d - u->F_474800() > 15.0f)
+                if (stance_CC == 0 && d - u->GetMaxRange_128() > 15.0f)
                     return 0;
             } else {
                 if (Far_46C770(d, stance_CC))
@@ -2043,16 +2043,16 @@ void RGE_Unit_Group::Refresh_46CE10(char force)
                 radius_max_110 = r;
             if (i == 0 || r < radius_min_114)
                 radius_min_114 = r;
-            if (i == 0 || u->Get_48E2D0() < speed)
-                speed = u->Get_48E2D0();
-            if (i == 0 || u->F_474800() < attack_range_11C)
-                attack_range_11C = u->F_474800();
-            if (i == 0 || u->F_474800() > range_max_124)
-                range_max_124 = u->F_474800();
-            if (u->F_474800() > 0.0f && (i == 0 || u->F_474800() < range_min_pos_120))
-                range_min_pos_120 = u->F_474800();
-            if (u->F_474800() > 0.0f && (i == 0 || u->F_474800() < range_min_pos_128))
-                range_min_pos_128 = u->F_474800();
+            if (i == 0 || u->GetSpeed_48E2D0() < speed)
+                speed = u->GetSpeed_48E2D0();
+            if (i == 0 || u->GetMaxRange_128() < attack_range_11C)
+                attack_range_11C = u->GetMaxRange_128();
+            if (i == 0 || u->GetMaxRange_128() > range_max_124)
+                range_max_124 = u->GetMaxRange_128();
+            if (u->GetMaxRange_128() > 0.0f && (i == 0 || u->GetMaxRange_128() < range_min_pos_120))
+                range_min_pos_120 = u->GetMaxRange_128();
+            if (u->GetMaxRange_128() > 0.0f && (i == 0 || u->GetMaxRange_128() < range_min_pos_128))
+                range_min_pos_128 = u->GetMaxRange_128();
             if (u->selected_36 == 1)
                 selected_398 = 1;
             if (u->Get_52BC80() == 1)
@@ -2982,17 +2982,17 @@ void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
 // home); tried nested ifs, the param as index, permute. W8: ralog: t prio 54 < u-vptr
 // temp 60 / i 62; function-scope u, && form, a TUGPathVt local, a tid local, an inline
 // id getter (worse), a copy of t for OrderTask: no flip.
-// WIP: 32 instructions differ (was 34; permute: parenthesised u->F_474800()). Left: register swap (target ebx vs index ebp spilled to busy home).
+// WIP: 32 instructions differ (was 34; permute: parenthesised u->GetMaxRange_128()). Left: register swap (target ebx vs index ebp spilled to busy home).
 // 2026-12-21 (23 -> 11): prioscan: t's priority 54 -> 61 (above the Path vptr temp) is the fix (blk 5);
 // block-scoped `tid`/`id` locals in the InRange test raise that block's N and give the original's
 // t/ebx, vptr/ebp, i/busy-home roles. Left: one rr pick: the original's InRange block loads t->id_04
 // as an rr pick (edx) before the ids_D8 base (eax); ours picks the base first (pickdiff phase break at
 // pick 4). Tried the other local orders, id at loop top, cid/uid locals, a tp copy: 13..46.
 // 2026-12-21 (wave 4, 11): pickwhatif: no single shift matches; @4+1 @8+1 gives 6, the rest is the
-// original's `mov eax,ebp; call [eax+0x128]` vptr copy for F_474800 (ours calls [ebp+0x128]). Tried
+// original's `mov eax,ebp; call [eax+0x128]` vptr copy for GetMaxRange_128 (ours calls [ebp+0x128]). Tried
 // casts of u to RGE_Static_Object for either call, u2 copy, named float, direct world reads, slot/`ids` locals
 // in the InRange block, named Path/OrderTask args (3x3x4 cross product): 11..54.
-// 2026-12-22 (wave 7, 11): F_474800 through an inline wrapper or a float local (44), unparenthesised or via
+// 2026-12-22 (wave 7, 11): GetMaxRange_128 through an inline wrapper or a float local (44), unparenthesised or via
 // a cast (11), a tid local for Path (48): the vptr copy `mov eax,ebp` is still missing.
 WIP_FUNC(0x46FA60)
 void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
@@ -3011,7 +3011,7 @@ void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
-        if (u->Path_48D820(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
+        if (u->Path_48D820(t->id_04, (u->GetMaxRange_128()), 0, -1, -1, 0)) {
             u->Stop_48F830();
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
         }
@@ -3368,15 +3368,15 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
         if (dist < g_6209ec) {
             float sp;
             if (dist < 3.0f) {
-                float t = (float)u->Get_48E2D0() * 1.2f - (float)u->Get_48E2D0();
-                sp = (float)u->Get_48E2D0() + t * dist / g_6209e8;
+                float t = (float)u->GetSpeed_48E2D0() * 1.2f - (float)u->GetSpeed_48E2D0();
+                sp = (float)u->GetSpeed_48E2D0() + t * dist / g_6209e8;
             } else
-                sp = (float)u->Get_48E2D0() * 1.2f;
+                sp = (float)u->GetSpeed_48E2D0() * 1.2f;
             u->SetPathZ_48F490(sp);
             if (u->UseCC_4921B0() == 0)
                 u->UseC8_4921D0();
         } else {
-            u->SetPathZ_48F490(u->Get_48E2D0());
+            u->SetPathZ_48F490(u->GetSpeed_48E2D0());
             u->UseC8_4921D0();
             flags_FC |= g_620958[9];
         }
@@ -3691,7 +3691,7 @@ int RGE_Unit_Group::AttackStep_4712D0(int* done)
                     Vector3 d;
                     d = s[k].pos_1c - u->Position_407CB0();
                     float m = (float)sqrt(d.x * d.x + d.z * d.z);
-                    if (!(m > 1.0f) || u->F_474800() > m) {
+                    if (!(m > 1.0f) || u->GetMaxRange_128() > m) {
                         if (u->CurActionType_408C00() != 9 && field_350 == 1 && t) {
                             u->Halt_48F170();
                             u->OrderTask_408060(t, t->world_x_38, t->world_y_3c, t->world_z_40);
@@ -3821,9 +3821,9 @@ void RGE_Unit_Group::Order_471E30(int* ids, int n, int targetId, int remove)
                     Remove_46BE70(u->id_04);
                 u->Stop_48F830();
                 u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
-                if (IsResponder_46F770(u->id_04) == 1 && u->Get_48E2D0() > 1e-07f) {
+                if (IsResponder_46F770(u->id_04) == 1 && u->GetSpeed_48E2D0() > 1e-07f) {
                     float d = u->Dist_52B460(t);
-                    int ms = (int)(d / u->Get_48E2D0()) * 1000;
+                    int ms = (int)(d / u->GetSpeed_48E2D0()) * 1000;
                     ((T416E90*)u->GetAI_52BDA0())->M_416E90(ms + ms);
                 }
             }
@@ -3864,10 +3864,10 @@ void RGE_Unit_Group::Order_471F60(TFormSaved* L, int* ids, int n)
             }
             Remove_46BE70(u->id_04);
             u->OrderTask_408060(t, t->world_x_38, t->world_y_alias_3c, t->world_z_40);
-            if (IsResponder_46F770(u->id_04) == 1 && u->Get_48E2D0() > 1e-07f) {
+            if (IsResponder_46F770(u->id_04) == 1 && u->GetSpeed_48E2D0() > 1e-07f) {
                 float d = path != 0 ? (((TUGPath*)path)->ComputeLength_4A70C0(), ((TUGPath*)path)->dist_18)
                                     : u->Dist_52B460(t);
-                int ms = (int)(d / u->Get_48E2D0()) * 1000;
+                int ms = (int)(d / u->GetSpeed_48E2D0()) * 1000;
                 ((T416E90*)u->GetAI_52BDA0())->M_416E90(ms + ms);
             }
         }
@@ -3932,7 +3932,7 @@ void RGE_Unit_Group::HandOver_472380(RGE_Action_Object* target)
             RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u != 0) {
                 float d = u->Dist_52B460(target);
-                if (u->F_474800() >= d) {
+                if (u->GetMaxRange_128() >= d) {
                     Remove_46BE70(ids_D8[i]);
                     u->OrderTask_408060(target, target->world_x_38, target->world_y_alias_3c, target->world_z_40);
                 } else

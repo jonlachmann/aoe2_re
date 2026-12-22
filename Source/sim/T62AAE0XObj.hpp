@@ -71,11 +71,11 @@ public:
     void M_52C240(int* a, int* b);
     char M_52B9C0(int a, float* x, float* y, T62AAE0XType* tt, T62AAE0XObj* t, float ox, float oy, float w, float h);
     void SetPos_52B820(float x, float y, float z);
-    int M_530460(T62AAE0XObj* u, float x, float y);
+    int EjectUnit_530460(T62AAE0XObj* u, float x, float y);
     void DropCarriedAt_530E00(int a);
     void AddCarried_530AD0(short a, short b);
     void DropCarried_530CA0(short a, short b);
     void Repair_536CE0(T62AAE0XObj* t);
     void Work_536E80(T62AAE0XObj* t, char a);
-    void M_537CD0(int a);
+    void Transform_537CD0(int a);
 };

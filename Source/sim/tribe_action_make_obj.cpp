@@ -121,7 +121,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
         }
     }
     if (self->actor_08->AI_52BDA0())
-        self->actor_08->M_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1fa, 0x26b, 0, 0);
+        self->actor_08->Notify_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1fa, 0x26b, 0, 0);
 }
 #endif
 
@@ -161,7 +161,7 @@ void TRIBE_Action_Make_Obj::Done_546A30(unsigned char ok)
         return;
     }
     ((T628B7CPlayer*)actor_08->owner_0c)->Refund_16C(0, type_40, actor_08->id_04, f48);
-    actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26b, 0, 0);
+    actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26b, 0, 0);
     SetState_4015F0(1);
 }
 
@@ -262,7 +262,7 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
     SetState_4015F0(1);
     g_game_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
     ((TRIBE_Player*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
-    actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
+    actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
     RGE_Action_Object* u = actor_08;
     if (((TRIBE_Building_Object*)u)->rallySet_1FC) {
         int id = ((TRIBE_Building_Object*)u)->field_20C;
@@ -272,12 +272,12 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
         if (id != -1)
             t = u->owner_0c->world_8c->GetObject_5EA420(id);
         if (t == actor_08) {
-            if (actor_08->Get_52C6A0() < 10) {
+            if (actor_08->AttachedCount_52C6A0() < 10) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }
             RGE_Action_Object* v = actor_08;
-            if (v->Get_52C6A0() < v->master_08->garrison_capacity_30) {
+            if (v->AttachedCount_52C6A0() < v->master_08->garrison_capacity_30) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }
@@ -358,7 +358,7 @@ int TRIBE_Action_Make_Obj::Cancel_547080()
     if (!field_3c)
         ((T628B7CPlayer*)actor_08->owner_0c)->Release_59FA00(type_40);
     g_game_6645c4->Notify_40(0x67, actor_08->owner_0c->player_id, type_40, 0, 0);
-    actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26b, 0, 0);
+    actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26b, 0, 0);
     return 1;
 }
 

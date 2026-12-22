@@ -64,6 +64,6 @@ public:
     A401930* Get_52BDA0();
     float Dist_52B460(U401930* t);
     float Dist_52B510(float x, float y, float z);
-    void M_435830();
+    void ResetReload_435830();
 };
 #endif

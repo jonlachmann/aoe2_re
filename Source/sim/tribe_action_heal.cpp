@@ -112,7 +112,7 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
     case 2:
         actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         return;
@@ -190,7 +190,7 @@ char TRIBE_Action_Heal::Update_542E00()
     }
     if (target_10 && !actor_08->owner_0c->IsSelf_4AAEE0(((RGE_Action_Object*)target_10)->owner_0c->player_id)) {
         SetState_4015F0(1);
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
         return 4;
     }
     switch (state_0c) {
@@ -264,7 +264,7 @@ char TRIBE_Action_Heal::Update_542E00()
             break;
         }
         if (r == 2) {
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
             SetState_4015F0(2);
         }
         break;
@@ -272,7 +272,7 @@ char TRIBE_Action_Heal::Update_542E00()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x25b, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x25b, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

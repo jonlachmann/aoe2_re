@@ -446,7 +446,7 @@ void RGE_Action_Attack::M_401500(char a1)
     int r = M_402230(&out);
     if (r == 2)
         SetState_4015F0(0xd);
-    if (this->actor_08->Get_48E2D0() != 0.0f)
+    if (this->actor_08->GetSpeed_48E2D0() != 0.0f)
     {
         if (((G61C524*)this->actor_08->AI_52BDA0())->V_C8(this->targetId_18))
         {
@@ -509,7 +509,7 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
         if (a == 0)
         {
             if (!field_3c)
-                actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x258, 0, 0);
+                actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x258, 0, 0);
             SetState_4015F0(1);
             return;
         }
@@ -524,7 +524,7 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
         if (target_10 == 0 && targetX_20 == -1.0f)
         {
             if (!field_3c)
-                actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x258, 0, 0);
+                actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x258, 0, 0);
             SetState_4015F0(1);
             return;
         }
@@ -534,7 +534,7 @@ void RGE_Action_Attack::SetState_4015F0(unsigned char st)
         int r = M_402230(&out);
         if (r == 1)
         {
-            ((TRIBE_Combat_Object*)actor_08)->M_435830();
+            ((TRIBE_Combat_Object*)actor_08)->ResetReload_435830();
             SetState_4015F0(7);
             return;
         }
@@ -754,7 +754,7 @@ char RGE_Action_Attack::Update_401930()
         }
         if (r == 1)
         {
-            ACT->M_435830();
+            ACT->ResetReload_435830();
             SetState_4015F0(7);
             return 0;
         }
@@ -768,7 +768,7 @@ char RGE_Action_Attack::Update_401930()
                 SetState_4015F0(2);
                 return 0;
             }
-            ACT->M_435830();
+            ACT->ResetReload_435830();
             SetState_4015F0(6);
             if (state_0c == 0xd || state_0c == 4 || state_0c == 5)
                 return 0;
@@ -837,12 +837,12 @@ int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int
             if (state_0c == 4 || state_0c == 5 || state_0c == 11 || state_0c == 6 || state_0c == 7)
                 return 1;
         }
-        if (actor_08->Get_48E2D0() != 0.0f && ((G61C524*)actor_08->AI_52BDA0())->V_C8(t->id_04))
+        if (actor_08->GetSpeed_48E2D0() != 0.0f && ((G61C524*)actor_08->AI_52BDA0())->V_C8(t->id_04))
             goto set;
         {
         float d = actor_08->Dist_52B460(t);
         float r = field_4c;
-        if (actor_08->F_474800() <= 0.1f)
+        if (actor_08->GetMaxRange_128() <= 0.1f)
             r += 0.5f;
         if (d <= r)
             goto set;
@@ -1017,11 +1017,11 @@ void RGE_Action_Attack::M_402850()
 {
     if (this->target_10 != 0)
     {
-        ((TRIBE_Combat_Object*)this->actor_08)->Slot_338(this->target_10, this->actor_08);
+        ((TRIBE_Combat_Object*)this->actor_08)->LaunchProjectile_338(this->target_10, this->actor_08);
         this->field_58 = 0;
         return;
     }
-    ((TRIBE_Combat_Object*)this->actor_08)->Slot_334(this->targetX_20, this->targetY_24, this->targetZ_28, this->actor_08);
+    ((TRIBE_Combat_Object*)this->actor_08)->Fire_334(this->targetX_20, this->targetY_24, this->targetZ_28, this->actor_08);
     this->field_58 = 0;
 }
 

@@ -349,7 +349,7 @@ void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
                         && u->Act_52BDA0()->CanTarget_4c(t)
                         && (!u->owner_c->IsAlly_4AAF30(t->owner_c->player_id) || u->Act_52BDA0()->CanType_50(t->type_8->id_10))
                         && sub_4A7CC0(u, t, u->U()->Position_407CB0(), t->U()->Position_407CB0(),
-                                      u->U()->F_474800(), 0, -1, -1, 0, 0, 0))
+                                      u->U()->GetMaxRange_128(), 0, -1, -1, 0, 0, 0))
                         ai->Order_57D850(u->id_4, t->x_38, t->y_3c, t->id_4, t->owner_c->player_id, 0, 0, -1, 0, 100);
                 }
             }

@@ -715,7 +715,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
         if (d <= g_61d998 && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
             sum += o->hp_30 * 0.1f;
         else
-            sum += d / u->Get_474800();
+            sum += d / u->GetReloadTime_474800();
     }
     if (sum < g_61d998)
         cands_18[count_d018].x_10 = 3.4028235e+38f;
@@ -739,7 +739,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
             if (d <= g_61d998 && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
                 s += u->hp_30 * 0.1f;
             else
-                s += d / v->Get_474800();
+                s += d / v->GetReloadTime_474800();
         }
         if (s < g_61d998) {
             cands_18[count_d018].y_14 = 3.4028235e+38f;

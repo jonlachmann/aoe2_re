@@ -2656,7 +2656,7 @@ void TRIBE_World::Cheat_5CD1C0(short player, short code)
             if (u) {
                 TRIBE_Building_Object* n = P5CD(player)->Make_A4(0x2c2, u->world_z_40, u->world_y_3c, u->world_z_40, 1);
                 n->Attach_E0(u, 0);
-                u->M_530460(n, -1.0f, -1.0f);
+                u->EjectUnit_530460(n, -1.0f, -1.0f);
             }
         }
         break;
@@ -2666,7 +2666,7 @@ void TRIBE_World::Cheat_5CD1C0(short player, short code)
             if (u) {
                 TRIBE_Building_Object* n = P5CD(player)->Make_A4(0x2ec, u->world_z_40, u->world_y_3c, u->world_z_40, 1);
                 n->Attach_E0(u, 0);
-                u->M_530460(n, -1.0f, -1.0f);
+                u->EjectUnit_530460(n, -1.0f, -1.0f);
             }
         }
         break;
@@ -2676,7 +2676,7 @@ void TRIBE_World::Cheat_5CD1C0(short player, short code)
             if (u) {
                 TRIBE_Building_Object* n = P5CD(player)->Make_A4(0xce, u->world_z_40, u->world_y_3c, u->world_z_40, 1);
                 n->Attach_E0(u, 0);
-                u->M_530460(n, -1.0f, -1.0f);
+                u->EjectUnit_530460(n, -1.0f, -1.0f);
             }
         }
         break;

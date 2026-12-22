@@ -1,8 +1,824 @@
 [
-{"cls": "RGE_Static_Object", "name": "M_407B40", "new": "CanAffordRepair_407B40", "why": "vtable slot +0x098 (introduced by RGE_Static_Object, 0x407B40 = shared `return 0` stub); the only descriptive override is TRIBE_Combat_Object 0x536CA0 CanAffordRepair (owner CanAfford_59F7F0 of half the missing hp's cost); caller 0x4108D0 skips units where it is not 1"},
-{"cls": "RGE_Static_Object", "name": "M_52AF30", "new": "Ungarrison_52AF30", "why": "vtable slot +0x0E4; base body detaches this from inside_obj_20 (Detach_EC); override 0x535480 Ungarrison"},
-{"cls": "RGE_Static_Object", "name": "M_407B50", "new": "GetVisibility_407B50", "why": "vtable slot +0x0FC; override RGE_Combat_Object 0x436DD0 GetVisibility"},
-{"cls": "RGE_Static_Object", "name": "M_407BA0", "new": "TargetId_407BA0", "why": "vtable slot +0x138; override RGE_Combat_Object 0x436C70 TargetId (current task's target id)"},
-{"cls": "RGE_Static_Object", "name": "M_407BE0", "new": "IsOther_407BE0", "why": "vtable slot +0x15C; override TRIBE_Combat_Object 0x535EC0 IsOther"},
-{"cls": "RGE_Static_Object", "name": "M_407C30", "new": "AttackPoint_407C30", "why": "vtable slot +0x17C; overrides RGE_Combat_Object 0x436370 / TRIBE_Combat_Object 0x538560 AttackPoint"}
+{
+"cls": "RGE_Static_Object",
+"name": "M_407B40",
+"new": "CanAffordRepair_407B40",
+"why": "vtable slot +0x098 (introduced by RGE_Static_Object, 0x407B40 = shared `return 0` stub); the only descriptive override is TRIBE_Combat_Object 0x536CA0 CanAffordRepair (owner CanAfford_59F7F0 of half the missing hp's cost); caller 0x4108D0 skips units where it is not 1"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_52AF30",
+"new": "Ungarrison_52AF30",
+"why": "vtable slot +0x0E4; base body detaches this from inside_obj_20 (Detach_EC); override 0x535480 Ungarrison"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_407B50",
+"new": "GetVisibility_407B50",
+"why": "vtable slot +0x0FC; override RGE_Combat_Object 0x436DD0 GetVisibility"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_407BA0",
+"new": "TargetId_407BA0",
+"why": "vtable slot +0x138; override RGE_Combat_Object 0x436C70 TargetId (current task's target id)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_407BE0",
+"new": "IsOther_407BE0",
+"why": "vtable slot +0x15C; override TRIBE_Combat_Object 0x535EC0 IsOther"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_407C30",
+"new": "AttackPoint_407C30",
+"why": "vtable slot +0x17C; overrides RGE_Combat_Object 0x436370 / TRIBE_Combat_Object 0x538560 AttackPoint"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_52A440",
+"new": "RemoveSprite_52A440",
+"why": "slot +0x048; body removes sprite v from sprite_list_18 (Remove_41A820)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_407B30",
+"new": "IsReloaded_407B30",
+"why": "slot +0x084; RGE_Combat_Object override 0x435810 returns 1 when the reload timer +0x168 is <= 0 (0x435830 reloads it from master reload_time_140)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Set_52B330",
+"new": "SetHeldAttribute_52B330",
+"why": "slot +0x088; body stores attribute_type_u_4c / attribute_amount_held_44"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_090",
+"new": "OrderHeal_090",
+"why": "slot +0x090; TRIBE override 0x5357F0 makes/retargets action kind 0x69 (105, heal) on the target id"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_09C",
+"new": "LeaveBuilding_09C",
+"why": "slot +0x09C; TRIBE override 0x5370E0 LeaveBuilding, building override 0x5306F0 calls it and ejects its units"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_407B90",
+"new": "TravelFactor_407B90",
+"why": "slot +0x10C; overrides 0x534700 / 0x531400 TravelFactor"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_48E2D0",
+"new": "GetSpeed_48E2D0",
+"why": "slot +0x118; body: master +0xC4 (speed) times the sprite speed factor; TRIBE override 0x537D90 returns 0 while +0x1A0 > 0"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_474800",
+"new": "GetReloadTime_474800",
+"why": "slot +0x11C; RGE_Combat_Object override 0x436B40 returns master reload_time_140"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "F_474800",
+"new": "GetMaxRange_128",
+"why": "slot +0x128; RGE_Combat_Object override 0x436C50 returns master max_range_134 (views: Range_128 x6)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_12C",
+"new": "GetMinRange_12C",
+"why": "slot +0x12C; RGE_Combat_Object override 0x436C60 returns master min_range_158"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_407BB0",
+"new": "TargetX_407BB0",
+"why": "slot +0x13C; RGE_Combat_Object override 0x436CC0 returns the current action TargetX_409DE0"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_140",
+"new": "TargetY_140",
+"why": "slot +0x140; override 0x436CF0 returns the current action +0x? y (Get_409DF0, between TargetX_409DE0 and TargetZ_409E00)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_144",
+"new": "TargetZ_144",
+"why": "slot +0x144; override 0x436D20 returns the current action TargetZ_409E00"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_408BC0",
+"new": "GetSearchRadius_408BC0",
+"why": "slot +0x160; body returns master search_radius_100"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "M_407BF0",
+"new": "Notify_407BF0",
+"why": "slot +0x170; RGE_Combat_Object override 0x435E30 forwards (a1..a6) to the AI / owner Notify_4AE900 (views: Notify_170 x6)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_178",
+"new": "UseUnit_178",
+"why": "slot +0x178; overrides 0x435EB0 / TRIBE 0x5382B0 UseUnit (default command on a target id)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_184",
+"new": "OrderAttack_184",
+"why": "slot +0x184; RGE_Combat_Object override 0x436220 calls Attack (+0x180) with 1.0"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "slot_098",
+"new": "Slot_188",
+"why": "slot +0x188 was misnamed slot_098 (index 98 = +0x188); no descriptive override"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_18C",
+"new": "OrderHunt_18C",
+"why": "slot +0x18C; TRIBE override 0x5354D0 makes action kind 0x6E (110, hunt)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_190",
+"new": "OrderGather_190",
+"why": "slot +0x190; RGE_Combat_Object override 0x436500 makes action kind 5 (RGE_Action_Gather)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_194",
+"new": "OrderConvert_194",
+"why": "slot +0x194; TRIBE override 0x535660 makes action kind 0x68 (104, convert)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_198",
+"new": "OrderRepair_198",
+"why": "slot +0x198; TRIBE override 0x535980 makes action kind 0x6A (106, repair)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_19C",
+"new": "OrderBuild_19C",
+"why": "slot +0x19C; TRIBE override 0x535B50 makes action kind 0x65 (101, build)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1A0",
+"new": "OrderTrade_1A0",
+"why": "slot +0x1A0; TRIBE override 0x535CE0 makes action kind 0x6F (111, trade)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1A4",
+"new": "OrderExplore_1A4",
+"why": "slot +0x1A4; override 0x436690 makes action kind 4 (RGE_Action_Explore) at (x, y)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1A8",
+"new": "OrderEnter_1A8",
+"why": "slot +0x1A8; override 0x4367C0 makes action kind 3 (RGE_Action_Enter) on the target id"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1AC",
+"new": "OrderTransportTo_1AC",
+"why": "slot +0x1AC; override 0x4369F0 makes action kind 0xC (RGE_Action_Transport) at its own position, destination (x, y, z)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1B0",
+"new": "OrderUnloadAt_1B0",
+"why": "slot +0x1B0; override 0x436900 makes action kind 0xC (RGE_Action_Transport) at (x, y, z) (pass 2: the unload-at-point command)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1B4",
+"new": "ClearOrders_1B4",
+"why": "slot +0x1B4; override 0x436AF0 clears the action list and resets the standing graphic"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_1B8",
+"new": "SetIdleGraphic_1B8",
+"why": "slot +0x1B8; override 0x436B20 sets the graphic to master +0x18 (standing graphic)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Get_52C6A0",
+"new": "AttachedCount_52C6A0",
+"why": "slot +0x218; body returns objects_24->count (0 without a list)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_2A4",
+"new": "Follow_2A4",
+"why": "slot +0x2A4; RGE_Moving_Object override 0x48F980 Follow (FollowPath_48F990)"
+},
+{
+"cls": "RGE_Static_Object",
+"name": "Slot_2E0",
+"new": "IsVisiblePlayer_2E0",
+"why": "slot +0x2E0; building override 0x531B50 IsVisiblePlayer"
+},
+{
+"cls": "RGE_Action_Object",
+"name": "M_408830",
+"new": "PrependAction_408830",
+"why": "slot +0x314; body prepends the action to actions_130 (Prepend_405F00)"
+},
+{
+"cls": "RGE_Action_Object",
+"name": "M_408880",
+"new": "AppendAction_408880",
+"why": "slot +0x31C; body appends the action to actions_130 (Append_405F50)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_334",
+"new": "Fire_334",
+"why": "slot +0x334; overrides 0x435170 Fire / 0x534770"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_338",
+"new": "LaunchProjectile_338",
+"why": "slot +0x338; overrides 0x434FB0 / 0x534940 spawn master projectile_144 at the weapon offsets"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_33C",
+"new": "HitTarget_33C",
+"why": "slot +0x33C; overrides 0x4354E0 / 0x534E10: blast -> area damage (+0x330), else accuracy roll and target Damage (+0x78)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_348",
+"new": "Range_348",
+"why": "slot +0x348; override 0x4359B0 returns (max_range_134, displayed_range_160), as Attack (+0x340) / Armor (+0x344)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_34C",
+"new": "Reload_34C",
+"why": "slot +0x34C; override 0x4359E0 returns (reload_time_140, displayed_reload_164)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_350",
+"new": "InRange_350",
+"why": "slot +0x350; override 0x436BE0: distance within max range (GetMaxRange) and not below min range"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_354",
+"new": "Init_354",
+"why": "slot +0x354; overrides 0x434970 / 0x487A50 Init"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_35C",
+"new": "PierceArmor_35C",
+"why": "slot +0x35C; override 0x535020 returns (armor class 3 amount or base_armor_120, displayed pierce armour +0x184)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_360",
+"new": "UpdateFacet_360",
+"why": "slot +0x360; overrides 0x537150 (salvage-pile facet by amount held) / 0x530AC0"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_364",
+"new": "Scan_364",
+"why": "slot +0x364; override 0x5362A0 Scan"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_368",
+"new": "LineOfSight_368",
+"why": "slot +0x368; override 0x536450 LineOfSight"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_36C",
+"new": "ActionProgress_36C",
+"why": "slot +0x36C; overrides 0x537B60 / 0x52F700 return the current action id and its progress (Progress_547130 / _54AFA0 / _545000)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_370",
+"new": "Repair_370",
+"why": "slot +0x370; overrides 0x536BE0 / 0x52DC20 Repair"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_374",
+"new": "MakeAI_374",
+"why": "slot +0x374; override 0x535EE0 MakeAI"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "Slot_378",
+"new": "Setup_378",
+"why": "slot +0x378; override 0x532FB0 Setup"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Slot_380",
+"new": "NotifyAttrs_380",
+"why": "slot +0x380; override 0x52DB00 NotifyAttrs"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Slot_384",
+"new": "Init_384",
+"why": "slot +0x384; override 0x52D2E0 Init"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436220",
+"new": "OrderAttack_436220",
+"why": "slot +0x184 body: Attack (+0x180) with 1.0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_436B40",
+"new": "GetReloadTime_436B40",
+"why": "slot +0x11C body: master reload_time_140"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_436C50",
+"new": "GetMaxRange_436C50",
+"why": "slot +0x128 body: master max_range_134"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_436C60",
+"new": "GetMinRange_436C60",
+"why": "slot +0x12C body: master min_range_158"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_4359B0",
+"new": "Range_4359B0",
+"why": "slot +0x348 body: (max_range_134, displayed_range_160)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_4359E0",
+"new": "Reload_4359E0",
+"why": "slot +0x34C body: (reload_time_140, displayed_reload_164)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436B20",
+"new": "SetIdleGraphic_436B20",
+"why": "slot +0x1B8 body: SetGraphic(master +0x18)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_435830",
+"new": "ResetReload_435830",
+"why": "body: +0x168 = master reload_time_140"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_436CC0",
+"new": "TargetX_436CC0",
+"why": "slot +0x13C body"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_436CF0",
+"new": "TargetY_436CF0",
+"why": "slot +0x140 body"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_436D20",
+"new": "TargetZ_436D20",
+"why": "slot +0x144 body"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_435810",
+"new": "IsReloaded_435810",
+"why": "slot +0x084 body: reload timer +0x168 <= 0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436AF0",
+"new": "ClearOrders_436AF0",
+"why": "slot +0x1B4 body: clear the action list, standing graphic when state 2"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_434BC0",
+"new": "StopActions_434BC0",
+"why": "slot +0x0B0 override: StopActions_4088A0 then the unit AI +0x6C"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436BE0",
+"new": "InRange_436BE0",
+"why": "slot +0x350 body"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_435A50",
+"new": "Attach_435A50",
+"why": "slot +0x0E0 override: Attach_E0 (0x52AE50) then the occupancy-grid update"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_435E30",
+"new": "Notify_435E30",
+"why": "slot +0x170 body"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_434BF0",
+"new": "SetType_434BF0",
+"why": "slot +0x05C override: SetType_408010 between two occupancy-grid updates"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_435DF0",
+"new": "Retype_435DF0",
+"why": "slot +0x060 override: Retype_408990"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436690",
+"new": "OrderExplore_436690",
+"why": "slot +0x1A4 body (action kind 4)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436900",
+"new": "OrderUnloadAt_436900",
+"why": "slot +0x1B0 body (action kind 0xC)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_4369F0",
+"new": "OrderTransportTo_4369F0",
+"why": "slot +0x1AC body (action kind 0xC)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_4367C0",
+"new": "OrderEnter_4367C0",
+"why": "slot +0x1A8 body (action kind 3)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_4354E0",
+"new": "HitTarget_4354E0",
+"why": "slot +0x33C body"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_436500",
+"new": "OrderGather_436500",
+"why": "slot +0x190 body (action kind 5)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "M_435EB0",
+"new": "UseUnit_435EB0",
+"why": "slot +0x178 body (TRIBE override UseUnit_5382B0)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "Get_434BE0",
+"new": "TravelFactor_434BE0",
+"why": "slot +0x10C override"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "sub_434FB0",
+"new": "LaunchProjectile_434FB0",
+"why": "slot +0x338 body (RGE_Combat_Object level): projectile master f144 at the weapon offsets f14c..f154"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Task_5357F0",
+"new": "OrderHeal_5357F0",
+"why": "slot +0x090 body (action kind 0x69)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Task_5354D0",
+"new": "OrderHunt_5354D0",
+"why": "slot +0x18C body (action kind 0x6E)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Task_535660",
+"new": "OrderConvert_535660",
+"why": "slot +0x194 body (action kind 0x68)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Task_535980",
+"new": "OrderRepair_535980",
+"why": "slot +0x198 body (action kind 0x6A)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Task_535B50",
+"new": "OrderBuild_535B50",
+"why": "slot +0x19C body (action kind 0x65)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Task_535CE0",
+"new": "OrderTrade_535CE0",
+"why": "slot +0x1A0 body (action kind 0x6F)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_538470",
+"new": "OrderAttack_538470",
+"why": "slot +0x184 TRIBE body: packs / unpacks siege (classes 0x36 / 0x33), else OrderAttack_436220"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_52F020",
+"new": "SetType_52F020",
+"why": "slot +0x05C building body: SetType_533A60"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_533A60",
+"new": "SetType_533A60",
+"why": "slot +0x05C TRIBE body: RestoreMaster then SetType_434BF0"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_530AC0",
+"new": "UpdateFacet_530AC0",
+"why": "slot +0x360 building body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537150",
+"new": "UpdatePileFacet_537150",
+"why": "slot +0x360 TRIBE body: class 0x28 (salvage pile) facet 0/1/2 by attribute_amount_held_44 thresholds"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_531F30",
+"new": "AddWorker_531F30",
+"why": "slot +0x0CC building body: AddWorker (0x41A3F0) then wakes the building"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_5339E0",
+"new": "SetHp_5339E0",
+"why": "slot +0x050 TRIBE body: SetHp_52A5A0"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537D90",
+"new": "GetSpeed_537D90",
+"why": "slot +0x118 TRIBE body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537CD0",
+"new": "Transform_537CD0",
+"why": "clears the actions and prepends a T54C740 (TRIBE_Action_Transform, pass 2: command 125 -> 0x537CD0)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537C50",
+"new": "CopyMaster_537C50",
+"why": "gives the unit a private copy of its master (flag +0x195)"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537C90",
+"new": "RestoreMaster_537C90",
+"why": "drops the private master copy: master_08 = owner masters_74[id], flag +0x195 = 0"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_52DBA0",
+"new": "Heal_52DBA0",
+"why": "slot +0x094 building body: repair hp paid by the owner, Repair_536B20"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_535020",
+"new": "PierceArmor_535020",
+"why": "slot +0x35C body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537710",
+"new": "SetGraphic_537710",
+"why": "slot +0x040 TRIBE body: SetGraphic_48CAE0 keeping the facet"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_5306F0",
+"new": "LeaveBuilding_5306F0",
+"why": "slot +0x09C building body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_537B60",
+"new": "ActionProgress_537B60",
+"why": "slot +0x36C TRIBE body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "Vt_52F700",
+"new": "ActionProgress_52F700",
+"why": "slot +0x36C building body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_52F5D0",
+"new": "AddBuildProgress_52F5D0",
+"why": "adds amt to build_218 (clamped to master f17e) and the matching hp"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_534940",
+"new": "LaunchProjectile_534940",
+"why": "slot +0x338 TRIBE body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_534E10",
+"new": "HitTarget_534E10",
+"why": "slot +0x33C TRIBE body"
+},
+{
+"cls": "TRIBE_Building_Object",
+"name": "M_530460",
+"new": "EjectUnit_530460",
+"why": "places garrisoned unit u at a free spot (FindSpot_532030), Ungarrison, then the rally point"
+},
+{
+"cls": "U401930",
+"name": "M_435830",
+"new": "ResetReload_435830",
+"why": "view of RGE_Combat_Object: same slot/body (M_435830)"
+},
+{
+"cls": "U_532EB0",
+"name": "M_537C90",
+"new": "RestoreMaster_537C90",
+"why": "view of TRIBE_Building_Object: same slot/body (M_537C90)"
+},
+{
+"cls": "TRIBE_Combat_Object",
+"name": "M_435830",
+"new": "ResetReload_435830",
+"why": "view of RGE_Combat_Object: same slot/body (M_435830)"
+},
+{
+"cls": "DmObj",
+"name": "Set_52B330",
+"new": "SetHeldAttribute_52B330",
+"why": "view of RGE_Static_Object: same slot/body (Set_52B330)"
+},
+{
+"cls": "DmObj",
+"name": "Get_407B90",
+"new": "TravelFactor_407B90",
+"why": "view of RGE_Static_Object: same slot/body (Get_407B90)"
+},
+{
+"cls": "DmObj",
+"name": "Get_48E2D0",
+"new": "GetSpeed_48E2D0",
+"why": "view of RGE_Static_Object: same slot/body (Get_48E2D0)"
+},
+{
+"cls": "DmObj",
+"name": "Get_474800",
+"new": "GetReloadTime_474800",
+"why": "view of RGE_Static_Object: same slot/body (Get_474800)"
+},
+{
+"cls": "DmObj",
+"name": "Get_407BB0",
+"new": "TargetX_407BB0",
+"why": "view of RGE_Static_Object: same slot/body (Get_407BB0)"
+},
+{
+"cls": "DmObj",
+"name": "Get_408BC0",
+"new": "GetSearchRadius_408BC0",
+"why": "view of RGE_Static_Object: same slot/body (Get_408BC0)"
+},
+{
+"cls": "T5429A0Unit",
+"name": "M_435830",
+"new": "ResetReload_435830",
+"why": "view of RGE_Combat_Object: same slot/body (M_435830)"
+},
+{
+"cls": "O5AADObj",
+"name": "Set_52B330",
+"new": "SetHeldAttribute_52B330",
+"why": "view of RGE_Static_Object: same slot/body (Set_52B330)"
+},
+{
+"cls": "O5AADObj",
+"name": "Get_407B90",
+"new": "TravelFactor_407B90",
+"why": "view of RGE_Static_Object: same slot/body (Get_407B90)"
+},
+{
+"cls": "O5AADObj",
+"name": "Get_48E2D0",
+"new": "GetSpeed_48E2D0",
+"why": "view of RGE_Static_Object: same slot/body (Get_48E2D0)"
+},
+{
+"cls": "O5AADObj",
+"name": "Get_474800",
+"new": "GetReloadTime_474800",
+"why": "view of RGE_Static_Object: same slot/body (Get_474800)"
+},
+{
+"cls": "O5AADObj",
+"name": "Get_407BB0",
+"new": "TargetX_407BB0",
+"why": "view of RGE_Static_Object: same slot/body (Get_407BB0)"
+},
+{
+"cls": "O5AADObj",
+"name": "Get_408BC0",
+"new": "GetSearchRadius_408BC0",
+"why": "view of RGE_Static_Object: same slot/body (Get_408BC0)"
+},
+{
+"cls": "O5AADObj",
+"name": "Get_52C6A0",
+"new": "AttachedCount_52C6A0",
+"why": "view of RGE_Static_Object: same slot/body (Get_52C6A0)"
+},
+{
+"cls": "T62AAE0XObj",
+"name": "M_537CD0",
+"new": "Transform_537CD0",
+"why": "view of TRIBE_Building_Object: same slot/body (M_537CD0)"
+},
+{
+"cls": "T62AAE0XObj",
+"name": "M_530460",
+"new": "EjectUnit_530460",
+"why": "view of TRIBE_Building_Object: same slot/body (M_530460)"
+},
+{
+"cls": "TB5Obj",
+"name": "M_52F5D0",
+"new": "AddBuildProgress_52F5D0",
+"why": "view of TRIBE_Building_Object: same slot/body (M_52F5D0)"
+},
+{
+"cls": "TB5Obj",
+"name": "M_530460",
+"new": "EjectUnit_530460",
+"why": "view of TRIBE_Building_Object: same slot/body (M_530460)"
+},
+{
+"cls": "T4354E0",
+"name": "M_4354E0",
+"new": "HitTarget_4354E0",
+"why": "view of RGE_Combat_Object: same slot/body (M_4354E0)"
+},
+{
+"cls": "T530460Call",
+"name": "M_530460",
+"new": "EjectUnit_530460",
+"why": "view of TRIBE_Building_Object: same slot/body (M_530460)"
+},
+{
+"cls": "T436220Call",
+"name": "M_436220",
+"new": "OrderAttack_436220",
+"why": "view of RGE_Combat_Object: same slot/body (M_436220)"
+}
 ]

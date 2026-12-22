@@ -14,13 +14,13 @@ int main()
     int failures = 0;
 
     RGE_Combat_Object* e = (RGE_Combat_Object*)calloc(1, sizeof(RGE_Combat_Object));
-    float f = e->Get_434BE0(0);
-    if (f != 1.0f) { printf("Get_434BE0 %f != 1.0\n", f); failures++; }
+    float f = e->TravelFactor_434BE0(0);
+    if (f != 1.0f) { printf("TravelFactor_434BE0 %f != 1.0\n", f); failures++; }
 
     e->field_168 = 1;
-    if (e->M_435810() != 0) { printf("M_435810 expect 0 above 0.0\n"); failures++; }
+    if (e->IsReloaded_435810() != 0) { printf("IsReloaded_435810 expect 0 above 0.0\n"); failures++; }
     e->field_168 = -1;
-    if (e->M_435810() != 1) { printf("M_435810 expect 1 below 0.0\n"); failures++; }
+    if (e->IsReloaded_435810() != 1) { printf("IsReloaded_435810 expect 1 below 0.0\n"); failures++; }
 
     RGE_Animated_Object* d = (RGE_Animated_Object*)calloc(1, sizeof(RGE_Animated_Object));
     float m = d->Get_41A090(0, 0, 0);

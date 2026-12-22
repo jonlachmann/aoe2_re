@@ -305,7 +305,7 @@ void TRIBE_Action_Build::SetState_53DAC0(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25a, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25a, 0, 0);
         actor_08->SetGraphic_52A380(((T53DAC0Obj*)actor_08)->master_08->task_18);
         break;
     case 2:
@@ -559,7 +559,7 @@ char TRIBE_Action_Build::Update_53E1C0()
                     rate = ((n - 1.0f) * 0.33f + 1.0f) / n * rate;
             }
         }
-        if (target_10 && !((TRIBE_Building_Object*)target_10)->M_52F5D0(rate))
+        if (target_10 && !((TRIBE_Building_Object*)target_10)->AddBuildProgress_52F5D0(rate))
             break;
         if (target_10 && (target_10->master_08->id_10 == 0x32 || target_10->master_08->id_10 == 0xc7)) {
             timer_2C = -1.0f;
@@ -581,7 +581,7 @@ char TRIBE_Action_Build::Update_53E1C0()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x25a, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x25a, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

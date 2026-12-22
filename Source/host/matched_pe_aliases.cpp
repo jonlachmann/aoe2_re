@@ -276,7 +276,7 @@ unsigned char T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
 
 float TRIBE_Building_Object::Sub_48E2D0()
-{ return this->RGE_Action_Object::Get_48E2D0(); }
+{ return this->RGE_Action_Object::GetSpeed_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)
 { return this->Other_4BD400(a1); }

@@ -67,7 +67,7 @@ public:
     virtual void Sum_7C();
     virtual void Turn_48E940();
     virtual void v084();
-    virtual void Set_52B330();
+    virtual void SetHeldAttribute_52B330();
     virtual void SetAttr_52B350();
     virtual void v090();
     virtual void Heal_94();
@@ -100,11 +100,11 @@ public:
     virtual void v100();
     virtual char V104();
     virtual void SetByte_52BC90();
-    virtual void Get_407B90();
+    virtual void TravelFactor_407B90();
     virtual void Get_407C70();
     virtual void Angle_407C80();
-    virtual void Get_48E2D0();
-    virtual void Get_474800();
+    virtual void GetSpeed_48E2D0();
+    virtual void GetReloadTime_474800();
     virtual void Get_4747F0();
     virtual void v124();
     virtual void v128();
@@ -112,7 +112,7 @@ public:
     virtual void CanStand_48D680();
     virtual void CanStand_48D580();
     virtual void v138();
-    virtual void Get_407BB0();
+    virtual void TargetX_407BB0();
     virtual void v140();
     virtual void v144();
     virtual void SetByte_48E330();
@@ -121,7 +121,7 @@ public:
     virtual void v154();
     virtual void v158();
     virtual void v15c();
-    virtual void Get_408BC0();
+    virtual void GetSearchRadius_408BC0();
     virtual char V164();
     int id_04;                    // +0x04
     TRIBE_Master_Building_Object* master_08;          // +0x08

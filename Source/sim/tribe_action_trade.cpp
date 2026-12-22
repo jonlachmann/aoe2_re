@@ -397,7 +397,7 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
         actor_08->SetGraphic_52A380(Get_54BDE0());
         return;
     case 2:
@@ -491,7 +491,7 @@ void TRIBE_Action_Trade::SetState_54B2B0(unsigned char s)
             actor_08->attribute_type_held_4c = -1;
             return;
         }
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
         SetState_4015F0(0xd);
         return;
     }
@@ -559,7 +559,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
         SetTarget2_58(0);
         SetState_5C(1);
         if (!quiet_3c)
-            unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x267, target_id_18, 0);
+            unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x267, target_id_18, 0);
         return 4;
     }
     switch (state_0c) {
@@ -662,7 +662,7 @@ unsigned char C_vt6291AC_54B9D0::Update_54B9D0()
     case 1:
         return 1;
     case 13:
-        unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x267, 0, 0);
+        unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_5C(2);
         return 3;
     }

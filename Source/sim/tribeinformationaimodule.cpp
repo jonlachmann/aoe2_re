@@ -4373,7 +4373,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 if (mode == 3 || mode == 12 || mode == 0) {
                     float r;
                     if (cat == 3)
-                        r = ((RGE_Action_Object*)o)->F_474800();
+                        r = ((RGE_Action_Object*)o)->GetMaxRange_128();
                     else
                         r = o->type_8->line_of_sight_2c;
                     if (mode != 3 && mode != 12)
@@ -4585,7 +4585,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     continue;
                 }
             } else if (!ally && (cat == 3 || cat == 9 || o->type_8->id_10 == 0x52)) {
-                float r = ((RGE_Action_Object*)o)->F_474800();
+                float r = ((RGE_Action_Object*)o)->GetMaxRange_128();
                 p[0] = (int)(p[0] - r + 0.5f);
                 p[1] = (int)(p[1] - r + 0.5f);
                 q[0] = (int)(q[0] + r + 0.5f);

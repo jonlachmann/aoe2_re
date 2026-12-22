@@ -107,7 +107,7 @@ int TribeSiegeWeaponUnitAIModule::CanTarget_588FC0(RGE_Action_Object* o)
     if (stance_169 == 3)
         return 0;
     float d = o->Dist_52B510(hx_16c, hy_170, unit_04->world_z_40);
-    float lim = unit_04->F_474800() + 0.5f;
+    float lim = unit_04->GetMaxRange_128() + 0.5f;
     if (!o->owner_0c->player_id)
         lim += 1.5f;
     if (stance_169 == 2 && order_28 != 0x2bd && d > lim)
@@ -115,13 +115,13 @@ int TribeSiegeWeaponUnitAIModule::CanTarget_588FC0(RGE_Action_Object* o)
     if (stance_169 == 1) {
         if (order_28 == 0x2c7 && unit_04->PathFlag_492180() == 1) {
             float dd = unit_04->PathDist_48E710(o->Position_407CB0());
-            if (unit_04->F_474800() + 5.0f < dd)
+            if (unit_04->GetMaxRange_128() + 5.0f < dd)
                 return 0;
         } else if (F_419810() == 1) {
             float dd = (path_180)->Dist_4A71D0(o->Position_407CB0());
-            if (unit_04->F_474800() + 5.0f < dd)
+            if (unit_04->GetMaxRange_128() + 5.0f < dd)
                 return 0;
-        } else if (unit_04->F_474800() + 5.0f < d)
+        } else if (unit_04->GetMaxRange_128() + 5.0f < d)
             return 0;
     }
     RGE_Action_Object* u = unit_04;
@@ -186,7 +186,7 @@ int TribeSiegeWeaponUnitAIModule::Notify_589310(S62ANote* n, unsigned long t)
         if (n->type_8 == 0x200) {
             if (!unit_04->owner_0c->Get_48F970())
                 break;
-            if (unit_04->F_474800() < 1.0f)
+            if (unit_04->GetMaxRange_128() < 1.0f)
                 break;
             if (TargetType_412C10() == 3 || TargetType_412C10() == 0x1b || TargetType_412C10() == 0x27
                 || TargetType_412C10() == 0x31 || TargetType_412C10() == 4)
@@ -199,10 +199,10 @@ int TribeSiegeWeaponUnitAIModule::Notify_589310(S62ANote* n, unsigned long t)
             int f;
             if (n->type_8 == 0x1fe) {
                 f = 1;
-                r = unit_04->Slot_12C();
+                r = unit_04->GetMinRange_12C();
             } else {
                 f = 0;
-                r = unit_04->F_474800();
+                r = unit_04->GetMaxRange_128();
             }
             int id = n->p1_c;
             if (id == -1 || n->type_8 != 0x1fe)

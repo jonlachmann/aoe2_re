@@ -275,7 +275,7 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
                 if (u->kids_24) {
                     for (int k = u->kids_24->count_04 - 1; k >= 0; k--) {
                         TB5Obj* c = u->kids_24->items_00[k];
-                        if (!u->M_530460(c, (int)0xBF800000, (int)0xBF800000))
+                        if (!u->EjectUnit_530460(c, (int)0xBF800000, (int)0xBF800000))
                             break;
                     }
                 }

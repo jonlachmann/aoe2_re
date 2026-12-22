@@ -996,7 +996,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
                 p.x = (int)att->world_x_38;
                 p.y = (int)att->world_y_alias_3c;
                 p.z = (int)att->world_z_40;
-                if (u->Path_48D790(p, u->F_474800(), att->id_04, 0, -1, -1, 0) == 1) {
+                if (u->Path_48D790(p, u->GetMaxRange_128(), att->id_04, 0, -1, -1, 0) == 1) {
                     d->f_fc = other;
                     d->f100 = Type579AF0(att)->id_10;
                     SetGroupTile(d, att->world_x_38, att->world_y_alias_3c, att->world_z_40);
@@ -1071,7 +1071,7 @@ void TribeTacticalAIModule::Notify_579AF0(int id, int a2, int kind, int other, i
             if (Type579AF0(u)->cls_16 == 0x12
                 && (!Act579AF0(u) || !((T579AF0Act*)Act579AF0(u))->M_C0(att->id_04, 0)))
                 continue;
-            if (sub_4A7CC0(u, att, u->Position_407CB0(), att->Position_407CB0(), u->F_474800(), 0, -1,
+            if (sub_4A7CC0(u, att, u->Position_407CB0(), att->Position_407CB0(), u->GetMaxRange_128(), 0, -1,
                            -1, 0, 0, 0)) {
                 Order_57D850(u->id_04, att->world_x_38, att->world_y_alias_3c, att->id_04,
                              Own579AF0(att)->id_9c, 0, 0, -1, 0, 0x64);
@@ -1875,7 +1875,7 @@ int TribeTacticalAIModule::Order_57D850(int id, float x, float y, int target, in
                     act = o->Get_52BDA0()->Id_412BD0();
                 if ((!busy || !d) && act != 0x2db) {
                     player_f4->info_f0->Order_30(player_f4->info_f0->id_9c, id, 0x2bc, t->id_04, t->owner_0c->player_id, t->world_x_38,
-                                t->world_y_alias_3c, 1.0f, o->F_474800(), 1, 0, e);
+                                t->world_y_alias_3c, 1.0f, o->GetMaxRange_128(), 1, 0, e);
                 }
             } else {
                 float dd = o->Dist_52B510(x, y, 1.0f);

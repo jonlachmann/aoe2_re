@@ -27,8 +27,8 @@ class TRIBE_Building_Object : public TRIBE_Combat_Object {
 public:
     // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)
     virtual void Slot_37C();                                                     // +0x37C 627428 52DA70
-    virtual void Slot_380();                                                     // +0x380 627428 52DB00 (NotifyAttrs_52DB00: name clashes with a non-virtual body)
-    virtual int Slot_384(struct Master52D2E0*, class Owner531120*, float, float, float);      // +0x384 627428 52D2E0 (Init_52D2E0: name clashes with a non-virtual body)
+    virtual void NotifyAttrs_380();                                                     // +0x380 627428 52DB00 (NotifyAttrs_52DB00: name clashes with a non-virtual body)
+    virtual int Init_384(struct Master52D2E0*, class Owner531120*, float, float, float);      // +0x384 627428 52D2E0 (Init_52D2E0: name clashes with a non-virtual body)
     // +0x00..+0x1AB: TRIBE_Combat_Object and its bases.
     char pad_1AC[0x1B4 - 0x1AC];
     char facing_1B4;               // +0x1B4 (0x52F300)
@@ -109,10 +109,10 @@ public:
     unsigned char IsOther_535EC0();
     int Tick_537D50();
     int Pop_537D70();
-    float M_537D90();
+    float GetSpeed_537D90();
     void ZeroHp_537DB0();
-    void M_5306F0(int a1, int a2);
-    void M_530AC0();
+    void LeaveBuilding_5306F0(int a1, int a2);
+    void UpdateFacet_530AC0();
     void DropCarried_530CA0(short type, short amt);
     void DropCarriedAt_530E00(int index);
     void M_531BF0();
@@ -129,23 +129,23 @@ public:
     float Cost_531F60(float x, float y, float a3, float a4);
     void StatusCheck_531120();
     void M_532C60(unsigned char v);
-    char M_52F5D0(float amt);
-    bool M_534940(RGE_Static_Object* target, int a2);
-    bool sub_434FB0(RGE_Static_Object* target, int a2);
+    char AddBuildProgress_52F5D0(float amt);
+    bool LaunchProjectile_534940(RGE_Static_Object* target, int a2);
+    bool LaunchProjectile_434FB0(RGE_Static_Object* target, int a2);
     bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, RGE_Static_Object* target);
     void Unfound_52F510();
-    int Vt_52F700(short* a, short* b, short* c, char* d, int e);
+    int ActionProgress_52F700(short* a, short* b, short* c, char* d, int e);
     int IsVisiblePlayer_531B50(int a1);
-    void M_531F30(int a1, int a2, int a3);
+    void AddWorker_531F30(int a1, int a2, int a3);
     int M_531380(short* b, short* c);
-    int M_537B60(short* a, short* b, short* c, int d, int e);
+    int ActionProgress_537B60(short* a, short* b, short* c, int d, int e);
     void MoveTo_537B30(int a1, int a2, int a3, int a4);
-    void M_533A60(int a1);
+    void SetType_533A60(int a1);
     bool M_537770();
-    void M_537C90();
-    void M_537CD0(int a1);
-    void M_537710(int a1);
-    void M_537150();
+    void RestoreMaster_537C90();
+    void Transform_537CD0(int a1);
+    void SetGraphic_537710(int a1);
+    void UpdatePileFacet_537150();
     int M_531740();
     void M_531BC0(int a1);
     char Research_530A20(int tech, int a2);
@@ -158,23 +158,23 @@ public:
     void Resume_538200();
     void Attach_537510(class TRIBE_Building_Object* o);
     void Detach_537590(class TRIBE_Building_Object* o);
-    void M_5339E0(int a1, char a2);
+    void SetHp_5339E0(int a1, char a2);
     void AddHp_533A00(float a1, char a2);
     void MulHp_533A30(float a1, char a2);
     int GroupId_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
     void Order_537880(void* a1, float a2, float a3, float a4, int a5, int a6);
-    char M_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
+    char HitTarget_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
     float TravelFactor_534700(TRIBE_Building_Object* a1);
     void Attack_534FB0(short* a, short* b);
-    void M_535020(short* a, short* b);
+    void PierceArmor_535020(short* a, short* b);
     void M_533FC0();
     float TravelFactor_531400(TRIBE_Building_Object* a1);
     void Attach_530360(TRIBE_Building_Object* a1);
     void Detach_5303E0(TRIBE_Building_Object* a1);
     void M_5306A0();
-    int M_530460(class RGE_Action_Object* u, float x, float y);
-    char M_52DBA0(float a1);
+    int EjectUnit_530460(class RGE_Action_Object* u, float x, float y);
+    char Heal_52DBA0(float a1);
     void M_52F840();
     void NotifyAttrs_52DB00();
     char Update_52E420();
@@ -197,12 +197,12 @@ public:
     class T545050* Make_533510();
     void Save_533570(int fd);
     void Save_434B20(int fd);     // 0x434B20 RGE_Combat_Object save
-    int Task_5354D0(int id, int a2);
-    int Task_535660(int id, int a2);
-    int Task_5357F0(int id, int a2);
-    int Task_535980(int id, int a2);
-    int Task_535B50(int id, int a2);
-    int Task_535CE0(int id, int a2);
+    int OrderHunt_5354D0(int id, int a2);
+    int OrderConvert_535660(int id, int a2);
+    int OrderHeal_5357F0(int id, int a2);
+    int OrderRepair_535980(int id, int a2);
+    int OrderBuild_535B50(int id, int a2);
+    int OrderTrade_535CE0(int id, int a2);
     int Task_537DE0(int id, int a2);
 
     float Sub_48E2D0();
@@ -212,7 +212,7 @@ public:
     void M_537690();
     float GatherRate_5371A0();
     void LeaveBuilding_5370E0(int a1, int a2);
-    int M_537C50();
+    int CopyMaster_537C50();
     float SetLocation_5308A0(float a1, float a2, float a3);
     int UseUnit_5382B0(int id, int a2);
     int CanUse_537330(class Owner531120* p, int type, int a3);
@@ -226,7 +226,7 @@ public:
     char Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip, TRIBE_Building_Object* target);
     void SetState_533B00(unsigned char state);
     void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // TRIBE_Combat_Object slot +0x78
-    int M_538470(int a1, int a2);
+    int OrderAttack_538470(int a1, int a2);
     char Spawn_534770(float x, float y, float z, int a4);
     char Fire_435170(float x, float y, float z, int a4);
     void SetOwner_534580(class Owner531120* p);
@@ -235,7 +235,7 @@ public:
     int AttackPoint_538560(float a1, float a2, float a3, float a4, int a5, int a6);
     void NotifyAI_537F70(int kind, RGE_Action_Object* target, float x, float y, float z);
     TRIBE_Building_Object* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
-    void M_52F020(int a1);
+    void SetType_52F020(int a1);
     char FindSpot_532030(class T532C10Proto* p, float* ox, float* oy);
     void Damage_52F8A0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // slot +0x78
     void SetGraphic_532CC0(int a1);

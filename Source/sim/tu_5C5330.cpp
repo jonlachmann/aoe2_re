@@ -791,7 +791,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         g_game_6645c4->slot_017(0xbfb, world_10c->id_9c);
                         break;
                     }
-                    if (dist > t->max_range_134 && (float)obj->Get_48E2D0() == 0.0f) {
+                    if (dist > t->max_range_134 && (float)obj->GetSpeed_48E2D0() == 0.0f) {
                         g_game_6645c4->slot_017(0xbfc, world_10c->id_9c);
                         break;
                     }
@@ -1061,7 +1061,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     Snap_5E2690(&pick);
                     if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
                         if (obj) {
-                            if (!hit || (float)obj->Get_48E2D0() <= 0.0f)
+                            if (!hit || (float)obj->GetSpeed_48E2D0() <= 0.0f)
                                 goto special;
                             pick.x = X_5C56B0(obj);
                             pick.y = Y_5C56B0(obj);

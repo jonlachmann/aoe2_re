@@ -263,7 +263,7 @@ class TRIBE_Combat_Object;
 // virtual slot 4 of the +0x18 object with field_10 and returns its short; else 0.
 
 MATCH_FUNC(0x52C6A0)
-int RGE_Action_Object::Get_52C6A0()
+int RGE_Action_Object::AttachedCount_52C6A0()
 {
     int* result = (int*)this->objects_24;
     if (!result)

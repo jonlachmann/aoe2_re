@@ -400,7 +400,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
             return 1;
         }
     }
-    if (u->Get_48E2D0() == 0.0f && (*fp1)->id_10 != 0x2a) {
+    if (u->GetSpeed_48E2D0() == 0.0f && (*fp1)->id_10 != 0x2a) {
         if (len)
             *(int*)len = 0;
         if (path)
@@ -620,7 +620,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
                     }
                     { blk = 0xfe; goto checked; }
                 gateFound:
-                    if (gate->Slot_2E0(u->owner_0c->player_id) != 1)
+                    if (gate->IsVisiblePlayer_2E0(u->owner_0c->player_id) != 1)
                         { blk = 0xfe; goto checked; }
                 } else {
                     if (!atGoal)

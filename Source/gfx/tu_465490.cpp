@@ -1477,8 +1477,8 @@ void C_cluster_465B10::MinRange_467EB0()
             RGE_Action_Object* u = World()->GetObject_5EA420(slots_0c[tables_28[t].Get_465920(j)].id_00);
             if (u) {
                 float m = tables_28[t].min_0c;
-                if (u->F_474800() < m)
-                    tables_28[t].min_0c = u->F_474800();
+                if (u->GetMaxRange_128() < m)
+                    tables_28[t].min_0c = u->GetMaxRange_128();
             }
         }
     }

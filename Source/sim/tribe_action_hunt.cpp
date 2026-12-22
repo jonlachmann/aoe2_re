@@ -160,7 +160,7 @@ MATCH_FUNC(0x543480)
 void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
 {
     if (actor_08->attribute_type_held_4c != task_30->resIn_14)
-        actor_08->Set_52B330(task_30->resIn_14, 0);
+        actor_08->SetHeldAttribute_52B330(task_30->resIn_14, 0);
     if (ok) {
         RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         if (t) {
@@ -223,14 +223,14 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
             return;
         }
         if (target2_14)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, target2_14->id_04);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, target2_14->id_04);
         else if (((T6288B8Master*)actor_08->master_08)->work_id_108 == -1)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, -1);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, -1);
         else {
             RGE_Action_Object* o = ((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
                 ((T6288B8Master*)actor_08->master_08)->work_id_108, ((T6288B8Master*)actor_08->master_08)->work_id_10a,
                 actor_08->world_x_38, actor_08->world_y_3c, 1, 2, actor_08);
-            o ? actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, o->id_04) : actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, 0);
+            o ? actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, o->id_04) : actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, 0);
         }
         actor_08->SetGraphic_52A380(Value_547F20());
         timer_2C = -10.0f;
@@ -325,7 +325,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
                 return;
             }
             float tmp1 = o->world_y_3c;
-            if (!target_10->ActionTarget_408A90() && target_10->Get_407BB0() == -1.0f)
+            if (!target_10->ActionTarget_408A90() && target_10->TargetX_407BB0() == -1.0f)
                 target_10->MoveTo_408200(o, o->world_x_38, tmp1, o->world_z_40);
             else
                 f44 = 1;
@@ -378,7 +378,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
     case 7:
         timer_2C = 0;
         if (actor_08->attribute_type_held_4c != task_30->resIn_14)
-            actor_08->Set_52B330(task_30->resIn_14, 0);
+            actor_08->SetHeldAttribute_52B330(task_30->resIn_14, 0);
         actor_08->SetGraphic_52A380(((int)task_30->workGfx_3c));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
@@ -410,7 +410,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
                 mv->SetByte_409E10(1);
                 return;
             }
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x265, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x265, 0, 0);
             if (!actor_08->owner_0c->Get_48F970()) {
                 SetState_4015F0(2);
                 return;

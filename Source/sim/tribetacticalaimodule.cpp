@@ -2486,7 +2486,7 @@ void TribeTacticalAIModule::Task_5774F0(T629C5CGroup* g)
             if (g->type_48 == 100 && tg) {
                 if (o->Get_52BDA0() && !Targets_5774F0(o, g->f_fc)) {
                     id = g->f_fc;
-                    if (((RGE_Static_Object*)o)->Path_48D820(id, o->F_474800(), 0, -1, -1, 0) == 1)
+                    if (((RGE_Static_Object*)o)->Path_48D820(id, o->GetMaxRange_128(), 0, -1, -1, 0) == 1)
                         Order_57D850(o->id_04, g->f104, g->f108, g->f_fc, -1, 0, 0, -1, 0, 100);
                 }
             } else if (o->Get_52BDA0()->Id_412BD0() != 0x2c6)

@@ -551,7 +551,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
     if (obj_854->master_08->type_04 == 0x50 && !busy && !obj_854->object_state_48)
         idle = 1;
     int stack = 0;
-    if (obj_854->Get_52C6A0() > 0 && obj_854->master_08->id_10 != 0x1c0 && obj_854->master_08->id_10 != 0x222)
+    if (obj_854->AttachedCount_52C6A0() > 0 && obj_854->master_08->id_10 != 0x1c0 && obj_854->master_08->id_10 != 0x222)
         stack = 1;
     if (busy) {
         if (work)
@@ -756,7 +756,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
             TRIBE_Master_Building_Object* pt = p->master_08;
             k = pt->interface_kind_97;
             if (k == 7) {
-                AddRow_f8(row, 4, 2, p->Get_52C6A0(), pt->garrison_capacity_30, 0, 0, 0xa42c);
+                AddRow_f8(row, 4, 2, p->AttachedCount_52C6A0(), pt->garrison_capacity_30, 0, 0, 0xa42c);
                 EndDraw_2C();
                 M_5ABD60();
                 return;
@@ -925,7 +925,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
                     DrawProgress_5A9780(0x65, unit->master_08->id_10, unit->Hp_52F7A0());
             }
             if (obj_854->owner_0c == player_850 && unit->object_state_48 && obj_854->master_08->garrison_capacity_30 > 0) {
-                AddRow_f8(row, 4, 2, obj_854->Get_52C6A0(), obj_854->master_08->garrison_capacity_30, 0, 0, 0xa42c);
+                AddRow_f8(row, 4, 2, obj_854->AttachedCount_52C6A0(), obj_854->master_08->garrison_capacity_30, 0, 0, 0xa42c);
                 row++;
             }
             if (obj_854->object_state_48) {
@@ -1287,7 +1287,7 @@ void TRIBE_Panel_Object::DrawResearch_5A9C40(int y)
     int per = width_14 < 0x136 ? 4 : 6;
     step = 41.0f;
     max = 0x28;
-    if (obj_854->owner_0c == player_850 && obj_854->Get_52C6A0() > 0)
+    if (obj_854->owner_0c == player_850 && obj_854->AttachedCount_52C6A0() > 0)
         max = 0x13;
     obj = (TRIBE_Building_Object*)obj_854;
     if (obj->carriedTotal_1E4 >= per + 1) {
@@ -1600,7 +1600,7 @@ int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    int n = obj_854->Get_52C6A0();
+    int n = obj_854->AttachedCount_52C6A0();
     float step = 41.0f;
     int cols = width_14 < 0x136 ? 4 : 6;
     int cell = 0x28;
@@ -1812,7 +1812,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
         a = 1; b = 1;
     } else if (obj_854->master_08 != master_868) {
         a = 1; b = 1;
-    } else if (obj_854->Get_52C6A0() != w880) {
+    } else if (obj_854->AttachedCount_52C6A0() != w880) {
         a = 1; b = 1;
     } else if (obj_854->attribute_amount_held_44 != attribute_amount_held_874) {
         a = 1;
@@ -1971,7 +1971,7 @@ void TRIBE_Panel_Object::Refresh_5AB490()
     attribute_type_held_870 = obj_854->attribute_type_held_4c;
     attribute_amount_held_874 = obj_854->attribute_amount_held_44;
     hp_88c = obj_854->hp_30;
-    w880 = obj_854->Get_52C6A0();
+    w880 = obj_854->AttachedCount_52C6A0();
     line_of_sight_910 = obj_854->master_08->line_of_sight_2c;
     owner_920 = obj_854->owner_0c;
     if (obj_854->master_08->type_04 >= 0x46 && obj_854->master_08->type_04 != 0xf) {

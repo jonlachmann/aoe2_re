@@ -266,7 +266,7 @@ public:
 
     void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
     float Armor_4356F0(int n, struct S436B50Ent* atk, float mult, int a4, int a5);    // 0x4356F0
-    void M_436220(int a, int b);
+    void OrderAttack_436220(int a, int b);
     int Init_407E80(int a1, int a2, int a3, int a4, int a5);
     int Init_434970(int a1, int a2, int a3, int a4, int a5);
     void Init_434900(int a1, int a2, int a3, int a4, int a5); // 0x434900
@@ -276,51 +276,51 @@ public:
     int Load_407ED0(int fd, int a2);
     int Attack_436240(int id, int a2, int a3); // 0x436240 attack
     int MoveTo_4360A0(float x, float y, float z, int a4); // 0x4360A0 move
-    int M_4367C0(int id, int a2); // 0x4367C0
-    int M_436500(int id, int a2); // 0x436500
-    int M_435EB0(int id, int a2); // 0x435EB0
+    int OrderEnter_4367C0(int id, int a2); // 0x4367C0
+    int OrderGather_436500(int id, int a2); // 0x436500
+    int UseUnit_435EB0(int id, int a2); // 0x435EB0
     void Save_407FD0(int fd);
     void Attack_435840(short* a, short* b); // 0x435840
     void Armor_435900(short* a, short* b);  // 0x435900
     void StopActions_4088A0();
-    void M_434BC0();
+    void StopActions_434BC0();
     void SetType_408010(int a);
     void Retype_408990(RGE_Combat_Object* a1);
     void M_52AE50(int a1, int a2);
-    void M_434BF0(int a);
+    void SetType_434BF0(int a);
     bool Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
-    bool M_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6);
-    void M_435DF0(RGE_Combat_Object* a1);
-    void M_435A50(int a1, int a2);
+    bool HitTarget_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6);
+    void Retype_435DF0(RGE_Combat_Object* a1);
+    void Attach_435A50(int a1, int a2);
     void M_436BA0(RGE_Combat_Object* target);
     int TargetId_436C70();
-    float Get_436CF0();
-    float Get_436D20();
+    float TargetY_436CF0();
+    float TargetZ_436D20();
     void M_41A410(RGE_Combat_Object* o);
     void M_435A10(RGE_Combat_Object* o);
-    void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Notify_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
     int AttackPoint_436370(float a1, float a2, float a3, float a4, int a5, int a6);
-    int M_436690(int a1, int a2, int a3);
-    int M_436900(float x, float y, float c, int d);
-    int M_4369F0(int a1, float x, float y, float c);
-    int M_436AF0();
+    int OrderExplore_436690(int a1, int a2, int a3);
+    int OrderUnloadAt_436900(float x, float y, float c, int d);
+    int OrderTransportTo_4369F0(int a1, float x, float y, float c);
+    int ClearOrders_436AF0();
     float Sum_436B50();
     float Dist_52B460(int a);
-    int M_436BE0(int a, int* out);
-    float Get_436CC0();
+    int InRange_436BE0(int a, int* out);
+    float TargetX_436CC0();
     void SetLocation_48CF00(float a, float b, float c);
     void SetLocation_436D50(float a, float b, float c);
     char GetVisibility_436DD0(class T436DD0Player* p);
-    float Get_434BE0(int unused);
-    unsigned char M_435810();
-    void M_4359B0(int* a, int* b);
-    void M_4359E0(int* a, int* b);
+    float TravelFactor_434BE0(int unused);
+    unsigned char IsReloaded_435810();
+    void Range_4359B0(int* a, int* b);
+    void Reload_4359E0(int* a, int* b);
     unsigned char M_4088C0();
     unsigned char Update_435AD0();
-    int M_436B20();
-    float Get_436B40();
-    float Get_436C50();
-    float Get_436C60();
+    int SetIdleGraphic_436B20();
+    float GetReloadTime_436B40();
+    float GetMaxRange_436C50();
+    float GetMinRange_436C60();
     RGE_Combat_Object* D_4347D0(int flags);   // 0x4347D0 scalar deleting dtor
-    void M_435830();
+    void ResetReload_435830();
 };

@@ -228,7 +228,7 @@ C_vt628C60_5472F0::~C_vt628C60_5472F0()
 {
     if (unit_08->Get_52BDA0()) {
         RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
-        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
+        u->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 #endif
@@ -334,7 +334,7 @@ unsigned char TRIBE_Action_Pickup::Update_547470()
         break;
     }
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_4015F0(2);
         return 3;
     case 1:

@@ -534,7 +534,7 @@ char RGE_Action_Enter::Update_403250()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         return 3;
     }
     return 0;
@@ -570,7 +570,7 @@ int RGE_Action_Enter::Complete_403490()
     {
         g_game_6645c4->slot_017(0xbeb, actor_08->owner_0c->player_id);
         if (!field_3c)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         SetState_4015F0(0xd);
         return 0;
     }
@@ -585,7 +585,7 @@ int RGE_Action_Enter::Complete_403490()
         if (target_10->owner_0c->player_id == 0)
             target_10->ChangeOwner_408960(actor_08->owner_0c);
         if (!field_3c)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x269, 0, 0);
         SetState_4015F0(1);
         if (flags & 1)
         {
@@ -621,7 +621,7 @@ int RGE_Action_Enter::TargetPoint_403740(float* x, float* y)
             *y = ((RGE_Action_Object*)target_10)->world_y_3c;
             return 0;
         }
-        if (!(target_10->Get_48E2D0() > 0.0f))
+        if (!(target_10->GetSpeed_48E2D0() > 0.0f))
             goto tail;
         if ((target_10->ActionState_408B90() == 2 || target_10->ActionState_408B90() == 0) &&
             target_10->CanAttach_DC() == 1)

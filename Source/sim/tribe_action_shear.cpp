@@ -182,7 +182,7 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
     ((TRIBE_Action_Shear*)this)->Stop_54A720(1);
     if (unit_08->Get_52BDA0()) {
         T628FE4Obj* u = (T628FE4Obj*)unit_08;
-        ((RGE_Action_Object*)u)->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
+        ((RGE_Action_Object*)u)->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
     }
 }
 #endif
@@ -312,7 +312,7 @@ void TRIBE_Action_Shear::SetState_5495B0(unsigned char s)
                 a->SetByte_409E10(1);
                 return;
             }
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x278, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x278, 0, 0);
             SetState_4015F0(2);
             return;
         }
@@ -361,7 +361,7 @@ char TRIBE_Action_Shear::Update_549B20()
             timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
-                actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x278,
+                actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x278,
                                                  task_30->type_0a, 0);
                 return 0;
             }
@@ -567,7 +567,7 @@ char TRIBE_Action_Shear::Update_549B20()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x278, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x278, 0, 0);
         if (actor_08->owner_0c->Get_48F970() == 1) {
             SetState_4015F0(1);
             return 3;

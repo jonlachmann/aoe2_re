@@ -25,24 +25,24 @@ class TRIBE_Combat_Object : public RGE_Action_Object {
 public:
     // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)
     virtual bool Area_434CB0(float, float, float, int, TRIBE_Combat_Object*, TRIBE_Combat_Object*); // +0x330 61E328 434CB0 627844 536730
-    virtual char Slot_334(float, float, float, RGE_Static_Object*);                             // +0x334 61E328 435170 627844 534770 (Fire_435170: name clashes with a non-virtual body)
-    virtual bool Slot_338(RGE_Static_Object*, RGE_Static_Object*);                                     // +0x338 61E328 434FB0 627844 534940
-    virtual bool Slot_33C(TRIBE_Combat_Object*, int, int, int, int, float);               // +0x33C 61E328 4354E0 627844 534E10
+    virtual char Fire_334(float, float, float, RGE_Static_Object*);                             // +0x334 61E328 435170 627844 534770 (Fire_435170: name clashes with a non-virtual body)
+    virtual bool LaunchProjectile_338(RGE_Static_Object*, RGE_Static_Object*);                                     // +0x338 61E328 434FB0 627844 534940
+    virtual bool HitTarget_33C(TRIBE_Combat_Object*, int, int, int, int, float);               // +0x33C 61E328 4354E0 627844 534E10
     virtual void Attack_435840(short *, short *);                                // +0x340 61E328 435840 627844 534FB0
     virtual void Armor_435900(short *, short *);                                 // +0x344 61E328 435900
-    virtual void Slot_348(int *, int *);                                         // +0x348 61E328 4359B0
-    virtual void Slot_34C(int *, int *);                                         // +0x34C 61E328 4359E0
-    virtual int Slot_350(int, int *);                                            // +0x350 61E328 436BE0
-    virtual int Slot_354(int, int, int, int, int);                               // +0x354 61E328 434970 621518 487A50 (Init_434970: name clashes with a non-virtual body)
+    virtual void Range_348(int *, int *);                                         // +0x348 61E328 4359B0
+    virtual void Reload_34C(int *, int *);                                         // +0x34C 61E328 4359E0
+    virtual int InRange_350(int, int *);                                            // +0x350 61E328 436BE0
+    virtual int Init_354(int, int, int, int, int);                               // +0x354 61E328 434970 621518 487A50 (Init_434970: name clashes with a non-virtual body)
     virtual void Slot_358();                                                     // +0x358 627844 533FC0 627428 52F300 (SaveFacing_52F300: name clashes with a non-virtual body)
-    virtual void Slot_35C(short *, short *);                                     // +0x35C 627844 535020
-    virtual void Slot_360();                                                     // +0x360 627844 537150 627428 530AC0
-    virtual int Slot_364(TRIBE_Combat_Object*, int, int, float, float, float, float, void*, TRIBE_Combat_Object*, float *, int *); // +0x364 627844 5362A0 (Scan_5362A0: name clashes with a non-virtual body)
-    virtual int Slot_368(TRIBE_Combat_Object*);                                           // +0x368 627844 536450 (LineOfSight_536450: name clashes with a non-virtual body)
-    virtual int Slot_36C(short *, short *, short *, int, int);                   // +0x36C 627844 537B60 627428 52F700
-    virtual char Slot_370(float, void*, int);                                    // +0x370 627844 536BE0 627428 52DC20 (Repair_536BE0: name clashes with a non-virtual body)
-    virtual void Slot_374();                                                     // +0x374 627844 535EE0 (MakeAI_535EE0: name clashes with a non-virtual body)
-    virtual int Slot_378(int, int, int, int, int);                               // +0x378 627844 532FB0 (Setup_532FB0: name clashes with a non-virtual body)
+    virtual void PierceArmor_35C(short *, short *);                                     // +0x35C 627844 535020
+    virtual void UpdateFacet_360();                                                     // +0x360 627844 537150 627428 530AC0
+    virtual int Scan_364(TRIBE_Combat_Object*, int, int, float, float, float, float, void*, TRIBE_Combat_Object*, float *, int *); // +0x364 627844 5362A0 (Scan_5362A0: name clashes with a non-virtual body)
+    virtual int LineOfSight_368(TRIBE_Combat_Object*);                                           // +0x368 627844 536450 (LineOfSight_536450: name clashes with a non-virtual body)
+    virtual int ActionProgress_36C(short *, short *, short *, int, int);                   // +0x36C 627844 537B60 627428 52F700
+    virtual char Repair_370(float, void*, int);                                    // +0x370 627844 536BE0 627428 52DC20 (Repair_536BE0: name clashes with a non-virtual body)
+    virtual void MakeAI_374();                                                     // +0x374 627844 535EE0 (MakeAI_535EE0: name clashes with a non-virtual body)
+    virtual int Setup_378(int, int, int, int, int);                               // +0x378 627844 532FB0 (Setup_532FB0: name clashes with a non-virtual body)
     struct Spr627428* sprites_138[9]; // +0x138 attached sprites
     char pad_15c[0x160 - 0x15c];
     char field_160;               // +0x160
@@ -77,7 +77,7 @@ public:
     float regenCarry_1A8;          // +0x1A8 regeneration carry (0x5336C0; the 0x627428 bodies clear / save it as 4 bytes)
 
     unsigned char M_435AD0();     // 0x435AD0 RGE_Combat_Object slot +0x24 update (base call)
-    void M_435830();              // 0x435830 RGE_Combat_Object (combat level): copies a float field
+    void ResetReload_435830();              // 0x435830 RGE_Combat_Object (combat level): copies a float field
     unsigned char Update_5336C0();   // 0x5336C0 slot +0x24 update
     TRIBE_Combat_Object* D_532DC0(int flags);   // 0x532DC0 scalar deleting dtor (slot 0)
 };

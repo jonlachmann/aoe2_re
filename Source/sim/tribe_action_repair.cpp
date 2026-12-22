@@ -326,7 +326,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x26a, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x26a, 0, 0);
         actor_08->SetGraphic_52A380(((T548870Obj*)actor_08)->master_08->task_18);
         return;
     case 11: {
@@ -388,7 +388,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
     case 1:
         SetTarget_402960(0);
         if (!field_3c)
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26a, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26a, 0, 0);
     case 2:
         actor_08->SetGraphic_52A380(((T548870Obj*)actor_08)->master_08->task_18);
         return;
@@ -484,9 +484,9 @@ char TRIBE_Action_Repair::Update_548BC0()
         char r;
         unsigned char k = ((RGE_Master_Action_Object*)target_10->master_08)->type_04;
         if (k == 0x46)
-            r = ((TRIBE_Combat_Object*)target_10)->Slot_370(amount, actor_08->owner_0c, 1);
+            r = ((TRIBE_Combat_Object*)target_10)->Repair_370(amount, actor_08->owner_0c, 1);
         else if (k == 0x50)
-            r = ((TRIBE_Combat_Object*)target_10)->Slot_370(amount, actor_08->owner_0c, 1);
+            r = ((TRIBE_Combat_Object*)target_10)->Repair_370(amount, actor_08->owner_0c, 1);
         else
             r = target_10->Heal_94(amount);
         if (r == 1) {
@@ -494,7 +494,7 @@ char TRIBE_Action_Repair::Update_548BC0()
             break;
         }
         if (r == 2) {
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x26a, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x26a, 0, 0);
             g_game_6645c4->Notify_40(0x6b, actor_08->owner_0c->player_id, target_10->id_04, 0, 0);
             SetState_4015F0(2);
         }
@@ -518,7 +518,7 @@ char TRIBE_Action_Repair::Update_548BC0()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26a, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26a, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

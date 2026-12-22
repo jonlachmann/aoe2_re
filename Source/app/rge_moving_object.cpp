@@ -1085,7 +1085,7 @@ float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
     float oz = world_z_40;
     T48CF00Tile* oldTile = unit_tile_1c;
     char oldC0 = onGround_C0;
-    if (Get_48E2D0() > 0.0000001f) {
+    if (GetSpeed_48E2D0() > 0.0000001f) {
         float w;
         float lox = UNIT->radiusX_34 + 0.01f;
         if (x < lox) {
@@ -1543,7 +1543,7 @@ int RGE_Action_Object::Line_48E120(int* from, int* to, int* out, int a4, int a5,
 }
 
 MATCH_FUNC(0x48E2D0)
-float RGE_Action_Object::Get_48E2D0()
+float RGE_Action_Object::GetSpeed_48E2D0()
 {
     int* v1 = (int*)this->sprite_10;
     if (v1 && *(float*)((char*)v1 + 100) > 0.0)
@@ -2813,7 +2813,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)owner_0c->world_8c->GetObject_5EA420(n->id_04));
         if (o == 0)
             continue;
-        if (o->Get_48E2D0() > g_61c584)
+        if (o->GetSpeed_48E2D0() > g_61c584)
             continue;
         olo.x = o->world_x_38 - o->master_08->radius_x_34;
         olo.z = o->world_y_3c - o->master_08->radius_y_38;

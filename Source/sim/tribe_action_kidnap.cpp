@@ -314,7 +314,7 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
             }
         }
         if (actor_08->GetAI_52BDA0())
-            ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
+            ((RGE_Static_Object*)actor_08)->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
         SetState_4015F0(0xd);
         break;
     case 6:
@@ -532,7 +532,7 @@ MATCH_FUNC(0x53F070)
 int TRIBE_Action_Kidnap::Stop_53F070()
 {
     if (actor_08->GetAI_52BDA0())
-        ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
+        ((RGE_Static_Object*)actor_08)->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x277, 0, 0);
     SetState_4015F0(1);
     return 1;
 }

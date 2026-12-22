@@ -98,7 +98,7 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
             ((T6290C4Player*)self->actor_08->owner_0c)->tech_102c->Cancel_5910EE(self->type_40, 1);
             g_game_6645c4->Notify_40(0x65, self->actor_08->owner_0c->player_id, self->type_40, 0, 0);
             ((T6290C4Player*)self->actor_08->owner_0c)->Done_178(self->type_40, self->actor_08->id_04, -1, self->f44);
-            self->actor_08->M_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1f9, 0x26c, 0, 0);
+            self->actor_08->Notify_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         }
     }
 }
@@ -126,7 +126,7 @@ void TRIBE_Action_Make_Tech::Start_54AD30(char ok)
             return;
         }
         ((T6290C4Player*)actor_08->owner_0c)->Done_178(cost, type_40, actor_08->id_04, f44);
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         SetState_4015F0(1);
     }
 }
@@ -166,7 +166,7 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
             SetState_4015F0(1);
             g_game_6645c4->Notify_40(0x64, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
             ((T6290C4Player*)actor_08->owner_0c)->Done_17C(type_40, actor_08->id_04, f44);
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26c, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26c, 0, 0);
             return 1;
         }
         break;
@@ -186,7 +186,7 @@ int TRIBE_Action_Make_Tech::Cancel_54AF10()
     ((T6290C4Player*)actor_08->owner_0c)->tech_102c->Cancel_5910EE(type_40, 1);
     g_game_6645c4->Notify_40(0x65, actor_08->owner_0c->player_id, type_40, 0, 0);
     ((T6290C4Player*)actor_08->owner_0c)->Done_178(type_40, actor_08->id_04, -1, f44);
-    actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
+    actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
     return 1;
 }
 #endif

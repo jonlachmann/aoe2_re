@@ -141,7 +141,7 @@ C_vt628A9C_546350::~C_vt628A9C_546350()
 {
     if (unit_08->GetAI_52BDA0()) {
         RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
-        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
+        u->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 #endif
@@ -226,7 +226,7 @@ char TRIBE_Action_Deposit::Update_5464C0()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x267, 0, 0);
         SetState_4015F0(2);
         return 3;
     }

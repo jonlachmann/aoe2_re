@@ -121,14 +121,14 @@ public:
     int f_190;                    // +0x190
     char pad_194[0x1c4 - 0x194];
     int f_1c4;                    // +0x1C4 (0x5BE0A0)
-    int M_530460(TB5Obj* o, int a, int b);
+    int EjectUnit_530460(TB5Obj* o, int a, int b);
     void Set_52C120();            // 0x52C120
     void M_52C240(int* a, int* b);
     void Alert_538150(int a);
     void Resume_538200();
     void* Act_52BDA0();
     int Scan_531D80(int* buf, int* count, int max, int* other);
-    void M_52F5D0(float v);
+    void AddBuildProgress_52F5D0(float v);
     void M_537610();
     void M_537690();
 };

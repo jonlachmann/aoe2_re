@@ -564,7 +564,7 @@ T_407AA0::T_407AA0(int a1, int a2, int a3, int a4, int a5, int a6)
 #endif
 
 MATCH_FUNC(0x407B30)
-bool RGE_Action_Object::M_407B30()
+bool RGE_Action_Object::IsReloaded_407B30()
 {
     return false;
 }
@@ -591,7 +591,7 @@ int RGE_Action_Object::M_407B80(int unused)
 }
 
 MATCH_FUNC(0x407B90)
-float RGE_Action_Object::Get_407B90(int unused)
+float RGE_Action_Object::TravelFactor_407B90(int unused)
 {
     (void)unused;
     return g_61c598;
@@ -604,7 +604,7 @@ int RGE_Action_Object::TargetId_407BA0()
 }
 
 MATCH_FUNC(0x407BB0)
-float RGE_Action_Object::Get_407BB0()
+float RGE_Action_Object::TargetX_407BB0()
 {
     return g_61c5a8;
 }
@@ -630,7 +630,7 @@ bool RGE_Action_Object::IsOther_407BE0()
 }
 
 MATCH_FUNC(0x407BF0)
-void RGE_Action_Object::M_407BF0(int a, int b, int c, int d, int e, int f)
+void RGE_Action_Object::Notify_407BF0(int a, int b, int c, int d, int e, int f)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }
@@ -882,7 +882,7 @@ int RGE_Action_Object::TaskType_4080A0(void* a1, float a2, float a3, float a4, f
                     *a5 = 1.0f;
                     return task->type_06;
                 }
-                *a5 = F_474800();
+                *a5 = GetMaxRange_128();
                 return task->type_06;
             }
             *a5 = task->f24;
@@ -1055,7 +1055,7 @@ void RGE_Action_Object::AttachById_4087D0(int a1)
 }
 
 MATCH_FUNC(0x408830)
-void RGE_Action_Object::M_408830(int a1)
+void RGE_Action_Object::PrependAction_408830(int a1)
 {
     if (a1 != 0)
         ((T405F00*)this->actions_130)->Prepend_405F00(a1);
@@ -1071,7 +1071,7 @@ void RGE_Action_Object::SetAction_408850(void* a1)
 }
 
 MATCH_FUNC(0x408880)
-void RGE_Action_Object::M_408880(int a1)
+void RGE_Action_Object::AppendAction_408880(int a1)
 {
     if (a1 != 0)
         ((T405F50*)this->actions_130)->Append_405F50(a1);
@@ -1205,7 +1205,7 @@ unsigned char RGE_Action_Object::ActionState_408B90()
 }
 
 MATCH_FUNC(0x408BC0)
-float RGE_Action_Object::Get_408BC0()
+float RGE_Action_Object::GetSearchRadius_408BC0()
 {
     return *(float*)((char*)master_08 + 0x100);
 }

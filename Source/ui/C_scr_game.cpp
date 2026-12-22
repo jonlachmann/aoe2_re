@@ -6264,7 +6264,7 @@ void TRIBE_Screen_Game::M_4E5E40(int cmd, int arg)
     int id;
     if (g_game_6645c4->CurrentPlayer_41F840()->field_1a4 == 0)
         return;
-    if (((SGPly_4E5E40*)g_game_6645c4->CurrentPlayer_41F840())->sel_1a4->Get_52C6A0() <= 0)
+    if (((SGPly_4E5E40*)g_game_6645c4->CurrentPlayer_41F840())->sel_1a4->AttachedCount_52C6A0() <= 0)
         return;
     if (((SGPly_4E5E40*)g_game_6645c4->CurrentPlayer_41F840())->sel_1a4->master_08->type != 0x50)
         return;

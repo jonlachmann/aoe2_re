@@ -642,7 +642,7 @@ extern float g_627c04;
 class U_532EB0 {
 public:
     char pad_00[0x1AC];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #else
@@ -650,7 +650,7 @@ extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
     char pad_04[0x1AC - 4];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #endif
@@ -1051,7 +1051,7 @@ void RGE_Combat_Object::Save_434B20(int fd)
 }
 
 MATCH_FUNC(0x434BC0)
-void RGE_Combat_Object::M_434BC0()
+void RGE_Combat_Object::StopActions_434BC0()
 {
 #ifndef MATCHED_NATIVE
     StopActions_4088A0();
@@ -1063,14 +1063,14 @@ void RGE_Combat_Object::M_434BC0()
 }
 
 MATCH_FUNC(0x434BE0)
-float RGE_Combat_Object::Get_434BE0(int unused)
+float RGE_Combat_Object::TravelFactor_434BE0(int unused)
 {
     (void)unused;
     return g_61c598;
 }
 
 MATCH_FUNC(0x434BF0)
-void RGE_Combat_Object::M_434BF0(int a)
+void RGE_Combat_Object::SetType_434BF0(int a)
 {
 #ifndef MATCHED_NATIVE
     if (id_04 >= 0)
@@ -1165,7 +1165,7 @@ bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Comba
 // +0x170; when the master's +0x134 is positive and the target's player check
 // passes, report damage at 0x20F.
 MATCH_FUNC(0x434FB0)
-bool TRIBE_Building_Object::sub_434FB0(RGE_Static_Object* target, int a2)
+bool TRIBE_Building_Object::LaunchProjectile_434FB0(RGE_Static_Object* target, int a2)
 {
     if (!target)
         return false;
@@ -1193,11 +1193,11 @@ bool TRIBE_Building_Object::sub_434FB0(RGE_Static_Object* target, int a2)
         ((T434FB0Obj*)ob)->TargetObj_487C50(a2, target, d, field_164);
         if (master_08->id_10 != 0x49
             && master_08->id_10 != 0x22f)
-            this->M_407BF0(id_04, id_04, 0x200, 0x258, target->id_04, 0);
+            this->Notify_407BF0(id_04, id_04, 0x200, 0x258, target->id_04, 0);
         if (((Master627428*)master_08)->field_134 > g_61c598) {
             if (target->owner_0C->F_48F970() == 1) {
                 short maxhp = target->master_08->hit_points_2a;
-                target->M_407BF0(id_04, target->id_04, 0x20f, id_04,
+                target->Notify_407BF0(id_04, target->id_04, 0x20f, id_04,
                                           (int)target->hp_30, maxhp);
                 return true;
             }
@@ -1274,7 +1274,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
 
 MATCH_FUNC(0x4354E0)
 #ifndef MATCHED_NATIVE
-bool RGE_Combat_Object::M_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6)
+bool RGE_Combat_Object::HitTarget_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6)
 {
     if (!target)
         return false;
@@ -1367,7 +1367,7 @@ float RGE_Combat_Object::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4
 #endif
 
 MATCH_FUNC(0x435810)
-unsigned char RGE_Combat_Object::M_435810()
+unsigned char RGE_Combat_Object::IsReloaded_435810()
 {
     if (field_168 > g_61c584)
         return 0;
@@ -1376,7 +1376,7 @@ unsigned char RGE_Combat_Object::M_435810()
 }
 
 MATCH_FUNC(0x435830)
-void RGE_Combat_Object::M_435830()
+void RGE_Combat_Object::ResetReload_435830()
 {
     float* src = ((float *)this->master_08);
     float t = *(float*)((char*)src + 0x140);
@@ -1433,14 +1433,14 @@ void RGE_Combat_Object::Armor_435900(short* a, short* b)
 }
 
 MATCH_FUNC(0x4359B0)
-void RGE_Combat_Object::M_4359B0(int* a, int* b)
+void RGE_Combat_Object::Range_4359B0(int* a, int* b)
 {
     *a = *(int*)&master_08->f134;
     *b = *(int*)((char*)master_08 + 0x160);
 }
 
 MATCH_FUNC(0x4359E0)
-void RGE_Combat_Object::M_4359E0(int* a, int* b)
+void RGE_Combat_Object::Reload_4359E0(int* a, int* b)
 {
     *a = *(int*)((char*)master_08 + 0x140);
     *b = *(int*)((char*)master_08 + 0x164);
@@ -1459,7 +1459,7 @@ void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
 // 0x435A50 — update the attached object (`persist` via 52AE50), then if the
 // object is alive move its sprites off the visibility map and clear the mask.
 MATCH_FUNC(0x435A50)
-void RGE_Combat_Object::M_435A50(int a1, int a2)
+void RGE_Combat_Object::Attach_435A50(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     M_52AE50(a1, a2);
@@ -1560,7 +1560,7 @@ unsigned char RGE_Combat_Object::Update_435AD0()
 // 0x435DF0 — re-target gate: when this's +0x10 matches the subobject's +0x11C,
 // forward a non-null target +0x11C through slot +0x40, then run the base update 408990.
 MATCH_FUNC(0x435DF0)
-void RGE_Combat_Object::M_435DF0(RGE_Combat_Object* a1)
+void RGE_Combat_Object::Retype_435DF0(RGE_Combat_Object* a1)
 {
 #ifndef MATCHED_NATIVE
     if (sprite_10 == master_08->field_11c) {
@@ -1573,7 +1573,7 @@ void RGE_Combat_Object::M_435DF0(RGE_Combat_Object* a1)
 }
 
 MATCH_FUNC(0x435E30)
-void RGE_Combat_Object::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
+void RGE_Combat_Object::Notify_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (state_48 == 2 || (state_48 == 0 && a3 == 0x1f4)) {
         if (field_6c == 0 || !field_6c->V_14(a1, a2, a3, a4, a5, a6)) {
@@ -1584,7 +1584,7 @@ void RGE_Combat_Object::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 
 MATCH_FUNC(0x435EB0)
-int RGE_Combat_Object::M_435EB0(int id, int a2)
+int RGE_Combat_Object::UseUnit_435EB0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
     RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
@@ -1645,7 +1645,7 @@ int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
 }
 
 MATCH_FUNC(0x436220)
-void RGE_Combat_Object::M_436220(int a, int b)
+void RGE_Combat_Object::OrderAttack_436220(int a, int b)
 {
     Vat_180(a, 1.0f, b);
 }
@@ -1710,7 +1710,7 @@ int TRIBE_Screen_Options::Nop_4364F0(int a, int b)
 }
 
 MATCH_FUNC(0x436500)
-int RGE_Combat_Object::M_436500(int id, int a2)
+int RGE_Combat_Object::OrderGather_436500(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
     RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
@@ -1737,7 +1737,7 @@ int RGE_Combat_Object::M_436500(int id, int a2)
 }
 
 MATCH_FUNC(0x436690)
-int RGE_Combat_Object::M_436690(int a1, int a2, int a3)
+int RGE_Combat_Object::OrderExplore_436690(int a1, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
     if (!a3 && field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 4)
@@ -1756,7 +1756,7 @@ int RGE_Combat_Object::M_436690(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x4367C0)
-int RGE_Combat_Object::M_4367C0(int id, int a2)
+int RGE_Combat_Object::OrderEnter_4367C0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
     RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
@@ -1781,7 +1781,7 @@ int RGE_Combat_Object::M_4367C0(int id, int a2)
 // 0x436900 — existing kind-0xC task moves to the caller's position; otherwise
 // build a 0x61D1D8 kind-0xC entry and move that instead.
 MATCH_FUNC(0x436900)
-int RGE_Combat_Object::M_436900(float x, float y, float c, int d)
+int RGE_Combat_Object::OrderUnloadAt_436900(float x, float y, float c, int d)
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1) {
@@ -1807,7 +1807,7 @@ int RGE_Combat_Object::M_436900(float x, float y, float c, int d)
 // 0x4369F0 — same kind-0xC move, but the new entry uses this's stored x/y/c and
 // the existing-task arm moves to this's stored x/y/c.
 MATCH_FUNC(0x4369F0)
-int RGE_Combat_Object::M_4369F0(int a1, float x, float y, float c)
+int RGE_Combat_Object::OrderTransportTo_4369F0(int a1, float x, float y, float c)
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1) {
@@ -1831,7 +1831,7 @@ int RGE_Combat_Object::M_4369F0(int a1, float x, float y, float c)
 }
 
 MATCH_FUNC(0x436AF0)
-int RGE_Combat_Object::M_436AF0()
+int RGE_Combat_Object::ClearOrders_436AF0()
 {
 #ifndef MATCHED_NATIVE
     field_130->Clear_4058C0();
@@ -1842,14 +1842,14 @@ int RGE_Combat_Object::M_436AF0()
 }
 
 MATCH_FUNC(0x436B20)
-int RGE_Combat_Object::M_436B20()
+int RGE_Combat_Object::SetIdleGraphic_436B20()
 {
     Vat_40(master_08->field_18);
     return 1;
 }
 
 MATCH_FUNC(0x436B40)
-float RGE_Combat_Object::Get_436B40()
+float RGE_Combat_Object::GetReloadTime_436B40()
 {
     return *(float*)((char*)master_08 + 0x140);
 }
@@ -1882,7 +1882,7 @@ void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 }
 
 MATCH_FUNC(0x436BE0)
-int RGE_Combat_Object::M_436BE0(int a, int* out)
+int RGE_Combat_Object::InRange_436BE0(int a, int* out)
 {
 #ifndef MATCHED_NATIVE
     float d = Dist_52B460(a);
@@ -1894,13 +1894,13 @@ int RGE_Combat_Object::M_436BE0(int a, int* out)
 }
 
 MATCH_FUNC(0x436C50)
-float RGE_Combat_Object::Get_436C50()
+float RGE_Combat_Object::GetMaxRange_436C50()
 {
     return master_08->f134;
 }
 
 MATCH_FUNC(0x436C60)
-float RGE_Combat_Object::Get_436C60()
+float RGE_Combat_Object::GetMinRange_436C60()
 {
     return master_08->f158;
 }
@@ -1924,7 +1924,7 @@ int RGE_Combat_Object::TargetId_436C70()
 }
 
 MATCH_FUNC(0x436CC0)
-float RGE_Combat_Object::Get_436CC0()
+float RGE_Combat_Object::TargetX_436CC0()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
@@ -1937,7 +1937,7 @@ float RGE_Combat_Object::Get_436CC0()
 
 // 0x436CF0 — current task's 409DF0 value, or the 0x61C5A8 default.
 MATCH_FUNC(0x436CF0)
-float RGE_Combat_Object::Get_436CF0()
+float RGE_Combat_Object::TargetY_436CF0()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
@@ -1950,7 +1950,7 @@ float RGE_Combat_Object::Get_436CF0()
 
 // 0x436D20 — current task's 409E00 value, or the 0x61C5A8 default.
 MATCH_FUNC(0x436D20)
-float RGE_Combat_Object::Get_436D20()
+float RGE_Combat_Object::TargetZ_436D20()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)

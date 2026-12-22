@@ -578,7 +578,7 @@ char TribeTacticalAIModule::Usable_5812A0(RGE_Action_Object* o)
         return 0;
     if (((T5812A0Type*)o->master_08)->f1b1)
         return 0;
-    if ((float)o->Get_48E2D0() < 0.81f)
+    if ((float)o->GetSpeed_48E2D0() < 0.81f)
         return 0;
     return 1;
 }
@@ -703,14 +703,14 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
     u->Get_52BDA0()->Candidates_417040(t->owner_0c->player_id, foes, &n, 50);
     int alive = 0;
     int ranged;
-    if (t->F_474800() > 0.0f)
+    if (t->GetMaxRange_128() > 0.0f)
         ranged = 1;
     else
         ranged = 0;
     int i;
     for (i = 0; i < n; i++) {
         RGE_Action_Object* o = W5815E0()->GetObject_5EA420(foes[i]);
-        if (o && o->F_474800() > 0.0f)
+        if (o && o->GetMaxRange_128() > 0.0f)
             alive++;
     }
     int cnt = 0;
@@ -744,7 +744,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
         if (!M_581510(o->id_04))
             continue;
         float d = u->Dist_52B460(o);
-        float r = o->F_474800();
+        float r = o->GetMaxRange_128();
         if (r < 10.0f)
             r = 10.0f;
         if (d <= r) {
@@ -972,7 +972,7 @@ char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int bud
                             int c = Cost_582960(t->master_08->id_10);
                             if (c < cur || c <= Cost_582960(0x46))
                                 goto next;
-                            if (!u->Path_48D820(tid, u->F_474800(), 0, -1, -1, 0))
+                            if (!u->Path_48D820(tid, u->GetMaxRange_128(), 0, -1, -1, 0))
                                 goto next;
                             g->f_fc = tid;
                             g->f100 = t->master_08->id_10;

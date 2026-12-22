@@ -118,7 +118,7 @@ void C_vt628448::SetState_540820(unsigned char s)
         break;
     }
     case 6:
-        ((TRIBE_Combat_Object*)actor_08)->Slot_338(target_10, actor_08);
+        ((TRIBE_Combat_Object*)actor_08)->LaunchProjectile_338(target_10, actor_08);
         SetState_4015F0(1);
         actor_08->OrderTaskMode1_408330(target_10, target_10->world_x_38, ((RGE_Action_Object*)target_10)->world_y_3c, target_10->world_z_40);
         break;

@@ -508,7 +508,7 @@ float RGE_Action_Object::Get_4747F0(int unused)
 }
 
 MATCH_FUNC(0x474800)
-float RGE_Action_Object::Get_474800()
+float RGE_Action_Object::GetReloadTime_474800()
 {
     return g_61c584;
 }

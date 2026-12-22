@@ -903,7 +903,7 @@ extern float g_627c04;
 class U_532EB0 {
 public:
     char pad_00[0x1AC];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #else
@@ -911,7 +911,7 @@ extern void sub_ThrowDummy();
 class U_532EB0 : public B532EB0 {
 public:
     char pad_04[0x1AC - 4];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #endif
@@ -2560,7 +2560,7 @@ void RGE_Static_Object::SpriteGraphic_52A410(int g, int a)
 }
 
 MATCH_FUNC(0x52A440)
-void RGE_Action_Object::M_52A440(int v)
+void RGE_Action_Object::RemoveSprite_52A440(int v)
 {
     if (sprite_list_18 != 0)
         sprite_list_18->Remove_41A820(v);
@@ -2605,7 +2605,7 @@ void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)
     if (object_state_48 == 2)
         Explore_F0(o, 0, -1, 0);
     GiveAttrs_5275B0();
-    this->M_407BF0(id_04, id_04, 0x20b, o->player_id, 0, 0);
+    this->Notify_407BF0(id_04, id_04, 0x20b, o->player_id, 0, 0);
 }
 
 // 0x52A5A0 — vtable +0x50: set attribute mode to v: 0 = maximum hit points
@@ -3075,7 +3075,7 @@ void RGE_Static_Object::Turn_52B300(int d)
 }
 
 MATCH_FUNC(0x52B330)
-void RGE_Action_Object::Set_52B330(unsigned short a, float b)
+void RGE_Action_Object::SetHeldAttribute_52B330(unsigned short a, float b)
 {
     attribute_type_u_4c = a;
     attribute_amount_held_44 = b;
@@ -3748,7 +3748,7 @@ MATCH_FUNC(0x52C620)
 int RGE_Static_Object::IsMode_52C620(int mode)
 {
     if (mode == 2) {
-        if (Get_48E2D0() == 0.0f)
+        if (GetSpeed_48E2D0() == 0.0f)
             return 1;
         return 0;
     }

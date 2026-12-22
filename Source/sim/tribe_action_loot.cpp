@@ -156,7 +156,7 @@ public:
     T5429A0Unit* f1c4;            // +0x1C4 transport
     short Group_536FF0(int res);  // 0x536FF0 (TRIBE_Building_Object)
     int GroupIdInv_537090(int i);          // 0x537090 (TRIBE_Building_Object)
-    void M_435830();              // 0x435830
+    void ResetReload_435830();              // 0x435830
     float Dist_52B460(T5429A0Unit* o); // 0x52B460 (RGE_Static_Object)
 };
 // local view kept: the unit type / player / world slots 0x541A80 reads have no shared typed header.
@@ -406,7 +406,7 @@ C_vt6286E8_5413B0::~C_vt6286E8_5413B0()
     ((TRIBE_Action_Loot*)this)->Release_5429A0(1);
     if (type_30->gatherType_30 == 1 && unit_08->Get_52BDA0()) {
         RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
-        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
+        u->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 #endif
@@ -480,7 +480,7 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
             SetState_4015F0(2);
             return;
         }
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x261, target_id_40, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x261, target_id_40, 0);
         timer_2C = -10.0f;
         actor_08->SetGraphic_52A380(Idle_542680());
         break;
@@ -566,7 +566,7 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
                 a->SetByte_409E10(1);
                 return;
             }
-            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x261, 0, 0);
+            actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x261, 0, 0);
             SetState_4015F0(2);
             return;
         }
@@ -613,7 +613,7 @@ char TRIBE_Action_Loot::Update_541A80()
             timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = -10.0f;
-                actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x261, target_id_40, 0);
+                actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x261, target_id_40, 0);
                 return 0;
             }
         }
@@ -699,8 +699,8 @@ char TRIBE_Action_Loot::Update_541A80()
         short list[6];
         short n;
         if (task_30->gatherType_30 == 1) {
-            if (actor_08->M_407B30()) {
-                ((T5429A0Unit*)actor_08)->M_435830();
+            if (actor_08->IsReloaded_407B30()) {
+                ((T5429A0Unit*)actor_08)->ResetReload_435830();
                 ((T5429A0Unit*)actor_08)->Hit_338((T5429A0Unit*)target_10, (T5429A0Unit*)actor_08);
             }
             timer_2C += actor_08->owner_0c->world_8c->delta_sec_a8;
@@ -869,7 +869,7 @@ char TRIBE_Action_Loot::Update_541A80()
     case 1:
         return 1;
     case 13:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x261, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x261, 0, 0);
         if (actor_08->owner_0c->Get_48F970() == 1) {
             SetState_4015F0(1);
             return 3;

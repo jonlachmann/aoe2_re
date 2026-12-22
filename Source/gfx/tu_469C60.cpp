@@ -106,7 +106,7 @@ int C_cluster_469D80::InRange_469E10(RGE_Action_Object* target, float range, flo
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_14[i]);
         if (u) {
             float d = u->Dist_52B460(target) - pad;
-            if (d <= range || target->F_474800() >= d)
+            if (d <= range || target->GetMaxRange_128() >= d)
                 return 1;
         }
     }
@@ -124,8 +124,8 @@ void C_cluster_469D80::Update_469E90()
     float best = 0.0f;
     for (int i = 0; i < count_C; i++) {
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_14[i]);
-        if (u && u->F_474800() > radius_1c)
-            radius_1c = u->F_474800();
+        if (u && u->GetMaxRange_128() > radius_1c)
+            radius_1c = u->GetMaxRange_128();
         float s = sub_465860((S465770Unit*)u);
         if (i == 0 || best < s)
             best = s;

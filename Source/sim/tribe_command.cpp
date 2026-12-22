@@ -1010,7 +1010,7 @@ go:
             if (o->type_8->id_10 == 0x6d) {
                 if (o->list_24 && o->list_24->count_04 > 0) {
                     for (int k = o->list_24->count_04 - 1; k >= 0; k--) {
-                        if (!o->M_530460(((T62AAE0XObj**)o->list_24->items_00)[k], -1.0f, -1.0f))
+                        if (!o->EjectUnit_530460(((T62AAE0XObj**)o->list_24->items_00)[k], -1.0f, -1.0f))
                             break;
                     }
                 }
@@ -1203,7 +1203,7 @@ void TRIBE_Command::Do111_58CC30(unsigned char* cc)
                 }
                 continue;
             act:
-                o->M_530460(u, c->x, c->y);
+                o->EjectUnit_530460(u, c->x, c->y);
                 u->b184 = 0;
             }
         } else if (c->mode == 3) {
@@ -1389,7 +1389,7 @@ void TRIBE_Command::Do125_58D470(unsigned char* c)
         T62AAE0XObj* o = FindX(ids[i]);
         if (o) {
             o->M_52C120();
-            o->M_537CD0(PS(4));
+            o->Transform_537CD0(PS(4));
         }
     }
 }

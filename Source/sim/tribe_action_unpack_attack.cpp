@@ -369,7 +369,7 @@ unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
         if (target_10) {
             T54C3D0Snd* snd = ((T54C3D0Unit*)actor_08)->Get_52BDA0();
             snd->Play_10(actor_08->owner_0c->player_id, 0x2bc, target_10->id_04, target_10->owner_0c->player_id,
-                         target_10->world_x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, actor_08->F_474800(), 0, 0, 0x32);
+                         target_10->world_x_38, ((T54C3D0Unit*)target_10)->y_3c, ((T54C3D0Unit*)target_10)->y_3c, actor_08->GetMaxRange_128(), 0, 0, 0x32);
         }
         return 1;
     }

@@ -1057,7 +1057,7 @@ void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
                     goto done;
                 }
             }
-            int range = (int)unit_04->Get_408BC0();
+            int range = (int)unit_04->GetSearchRadius_408BC0();
             int r2 = (int)unit_04->master_08->line_of_sight_2c + 1;
             if (range < r2)
                 range = r2;
@@ -1144,14 +1144,14 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
     slot = 1;
     if (V_C8(-1) == 0)
         slot = 0;
-    myRange = unit_04->F_474800();
+    myRange = unit_04->GetMaxRange_128();
     curClass = -1;
     if (cur != 0) {
         float d = unit_04->Dist_52B460(cur);
-        if (d <= unit_04->F_474800() || unit_04->Get_48E2D0() > 0.0f) {
+        if (d <= unit_04->GetMaxRange_128() || unit_04->GetSpeed_48E2D0() > 0.0f) {
             s.Add_414310((T662Obj*)unit_04, (T662Obj*)cur, d,
                          Classify_411C30(cur->master_08->id_10, cur->master_08->cls_16));
-            if (!noCur && d <= range && cur->Get_48E2D0() > 0.0f)
+            if (!noCur && d <= range && cur->GetSpeed_48E2D0() > 0.0f)
                 curClass = Classify_411C30(cur->master_08->id_10, cur->master_08->cls_16);
         }
     }
@@ -1224,9 +1224,9 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
                     continue;
             }
             float d = unit_04->Dist_52B460(o);
-            if (d < unit_04->Slot_12C())
+            if (d < unit_04->GetMinRange_12C())
                 continue;
-            if (d > unit_04->F_474800() && unit_04->Get_48E2D0() == 0.0f)
+            if (d > unit_04->GetMaxRange_128() && unit_04->GetSpeed_48E2D0() == 0.0f)
                 continue;
             if (!slot && d > myRange)
                 continue;
@@ -1256,12 +1256,12 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
     }
     found = 0;
     if (s.n_24 < 5 && cur != 0) {
-        if (((cur->Get_48E2D0() < 0.0000001f && s.n_24 == 0) || cur->Get_48E2D0() > 0.0f) && !noCur) {
+        if (((cur->GetSpeed_48E2D0() < 0.0000001f && s.n_24 == 0) || cur->GetSpeed_48E2D0() > 0.0f) && !noCur) {
             if (cur->Sum_436B50() > 0.0f
                 || (cur->AI_52BDA0() != 0
                     && ((T413810Act*)cur->AI_52BDA0())->V_C0(unit_04->id_04, 1) == 1)
                 || s.n_28 <= 0) {
-                if (!check || unit_04->Path_48D820(cur->id_04, unit_04->F_474800(), 0, -1, -1, 0) == 1)
+                if (!check || unit_04->Path_48D820(cur->id_04, unit_04->GetMaxRange_128(), 0, -1, -1, 0) == 1)
                     return cur->id_04;
                 found = 1;
             }
@@ -1271,13 +1271,13 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
         int id1 = s.recs_68[s.sorted_146c[i]].id_0;
         if (s.recs_68[s.sorted_146c[i]].flag_4 == 0 && s.n_24 > 0 && flag == 1)
             continue;
-        if (unit_04->Path_48D8D0(id1, unit_04->F_474800(), 0) == 1)
+        if (unit_04->Path_48D8D0(id1, unit_04->GetMaxRange_128(), 0) == 1)
             return id1;
     }
     best = -1;
     if (!noCur && s.n_24 > 5) {
         best = s.bestId_64;
-        if (!check || unit_04->Path_48D820(s.bestId_64, unit_04->F_474800(), 0, -1, -1, found) == 1)
+        if (!check || unit_04->Path_48D820(s.bestId_64, unit_04->GetMaxRange_128(), 0, -1, -1, found) == 1)
             return s.bestId_64;
         found = 1;
     }
@@ -1287,7 +1287,7 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
         return s.recs_68[s.sorted_146c[0]].id_0;
     for (int j = 0; j < s.count_1468 && j < 3; j++) {
         int id3 = s.recs_68[s.sorted_146c[j]].id_0;
-        if (id3 != best && unit_04->Path_48D820(id3, unit_04->F_474800(), 0, -1, -1, found) == 1)
+        if (id3 != best && unit_04->Path_48D820(id3, unit_04->GetMaxRange_128(), 0, -1, -1, found) == 1)
             return id3;
         k = 5000;
         if (!s.recs_68[s.sorted_146c[j]].flag_4)
@@ -1648,7 +1648,7 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
             if (type == 0x3a) {
                 if (unit_04->owner_0c != obj->owner_0c && obj->object_state_48 == 2)
                     continue;
-                if (obj->Get_407BB0() != -1.0f && obj->CurActionType_408C00() == 0x6b)
+                if (obj->TargetX_407BB0() != -1.0f && obj->CurActionType_408C00() == 0x6b)
                     continue;
                 if (unit_04->Path_48D820(obj->id_04, 0, 0, -1, -1, 0) == 0)
                     continue;
@@ -1879,7 +1879,7 @@ int UnitAIModule::F_415760_415760(int a)
             hy_170 = unit_04->world_y_3c;
         }
     }
-    unit_04->Slot_1B4();
+    unit_04->ClearOrders_1B4();
     action_30 = -1;
     return 1;
 }
@@ -1893,7 +1893,7 @@ int UnitAIModule::F_4157E0(int a1, int a2)
     if (a2 != 0 || action_30 == -1) {
         RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
         if (o != 0 && AcceptsTarget_4C(o)) {
-            if (unit_04->Slot_178(a1, a2) == 1) {
+            if (unit_04->UseUnit_178(a1, a2) == 1) {
                 SetAction_412BF0(0x258);
                 F_416D50(a1, o->world_x_38, o->world_y_3c, o->world_z_40);
                 return 1;
@@ -1914,8 +1914,8 @@ int UnitAIModule::F_415870(int a1)
     if (target_34 != a1) {
         RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
         if (o != 0 && AcceptsTarget_4C(o)) {
-            if (action_30 == -1 || unit_04->Path_48D820(a1, unit_04->F_474800(), 0, -1, -1, 0) != 0) {
-                if (unit_04->Slot_178(a1, 1) == 1) {
+            if (action_30 == -1 || unit_04->Path_48D820(a1, unit_04->GetMaxRange_128(), 0, -1, -1, 0) != 0) {
+                if (unit_04->UseUnit_178(a1, 1) == 1) {
                     SetAction_412BF0(0x258);
                     F_416D50(a1, o->world_x_38, o->world_y_3c, o->world_z_40);
                     return 1;
@@ -1935,7 +1935,7 @@ int UnitAIModule::F_415920(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x265) {
         V_54(1);
-        if (unit_04->Slot_18C(a1, a2) == 1) {
+        if (unit_04->OrderHunt_18C(a1, a2) == 1) {
             RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x265);
             if (o == 0) {
@@ -1970,7 +1970,7 @@ inline int UnitAIModule::Target_4159D0(int a1, int order)
 int UnitAIModule::F_4159D0(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25c) {
-        if (unit_04->Slot_194(a1, a2) == 1)
+        if (unit_04->OrderConvert_194(a1, a2) == 1)
             return Target_4159D0(a1, 0x25c);
     }
     return 0;
@@ -1984,7 +1984,7 @@ MATCH_FUNC(0x415A70)
 int UnitAIModule::F_415A70(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25b) {
-        if (unit_04->Slot_090(a1, a2) == 1)
+        if (unit_04->OrderHeal_090(a1, a2) == 1)
             return Target_4159D0(a1, 0x25b);
     }
     return 0;
@@ -1997,7 +1997,7 @@ MATCH_FUNC(0x415B10)
 int UnitAIModule::F_415B10(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x261) {
-        if (unit_04->Slot_190(a1, a2) == 1) {
+        if (unit_04->OrderGather_190(a1, a2) == 1) {
             RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x261);
             if (o == 0)
@@ -2015,7 +2015,7 @@ MATCH_FUNC(0x415BB0)
 int UnitAIModule::F_415BB0(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x26a) {
-        if (unit_04->Slot_198(a1, a2) == 1) {
+        if (unit_04->OrderRepair_198(a1, a2) == 1) {
             RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x26a);
             if (o == 0)
@@ -2033,7 +2033,7 @@ MATCH_FUNC(0x415C50)
 int UnitAIModule::F_415C50(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25a) {
-        if (unit_04->Slot_19C(a1, a2) == 1) {
+        if (unit_04->OrderBuild_19C(a1, a2) == 1) {
             RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x25a);
             if (o == 0)
@@ -2051,7 +2051,7 @@ MATCH_FUNC(0x415CF0)
 int UnitAIModule::F_415CF0(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x267) {
-        if (unit_04->Slot_1A0(a1, a2) == 1) {
+        if (unit_04->OrderTrade_1A0(a1, a2) == 1) {
             RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x267);
             if (o == 0)
@@ -2071,7 +2071,7 @@ MATCH_FUNC(0x415D90)
 int UnitAIModule::F_415D90_415D90(int a1, int a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
-        if (unit_04->Slot_1A4(a1, a2, a3) == 1) {
+        if (unit_04->OrderExplore_1A4(a1, a2, a3) == 1) {
             SetAction_412BF0(0x25d);
             F_416D50(-1, (float)a1, (float)a2, 1.0f);
             return 1;
@@ -2086,7 +2086,7 @@ MATCH_FUNC(0x415E00)
 int UnitAIModule::F_415E00(int a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
-        if (unit_04->Slot_1A8(a1, a2) == 1) {
+        if (unit_04->OrderEnter_1A8(a1, a2) == 1) {
             SetAction_412BF0(0x269);
             F_416D50(a1, -1.0f, -1.0f, -1.0f);
             return 1;
@@ -2101,7 +2101,7 @@ MATCH_FUNC(0x415E60)
 int UnitAIModule::F_415E60(float a1, float a2, float a3, int a4)
 {
     if (a4 != 0 || action_30 == -1) {
-        if (unit_04->Slot_1B0(a1, a2, a3, a4) == 1) {
+        if (unit_04->OrderUnloadAt_1B0(a1, a2, a3, a4) == 1) {
             SetAction_412BF0(0x266);
             F_416D50(-1, a1, a2, a3);
             return 1;
@@ -2117,7 +2117,7 @@ MATCH_FUNC(0x415ED0)
 int UnitAIModule::F_415ED0(int a1, float a2, float a3)
 {
     if (a1 != 0 || action_30 == -1) {
-        if (unit_04->Slot_1AC(a1, a2, a3, unit_04->world_z_40) == 1) {
+        if (unit_04->OrderTransportTo_1AC(a1, a2, a3, unit_04->world_z_40) == 1) {
             RGE_Action_Object* obj = unit_04;
             SetAction_412BF0(0x26d);
             if (obj == 0)
@@ -2137,7 +2137,7 @@ MATCH_FUNC(0x415F70)
 int UnitAIModule::F_415F70(int a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
-        if (unit_04->Slot_184(a1, a2) == 1) {
+        if (unit_04->OrderAttack_184(a1, a2) == 1) {
             RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x262);
             if (o == 0)
@@ -2326,7 +2326,7 @@ int UnitAIModule::Flee_416610(int a, int id)
         }
     }
     int type = unit_04->master_08->cls_16;
-    if (unit_04->owner_0c->Get_48F970() == 1 && unit_04->Get_48E2D0() > 0.0f && type != 0x15 && type != 2 &&
+    if (unit_04->owner_0c->Get_48F970() == 1 && unit_04->GetSpeed_48E2D0() > 0.0f && type != 0x15 && type != 2 &&
         type != 0x14 && type != 0x16 && type != 0x35 && type != 3 && type != 0x34 && type != 0x1b &&
         type != 0x27 && type != 0x36 && flag == 1 && id == -1) {
         V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
@@ -2336,7 +2336,7 @@ int UnitAIModule::Flee_416610(int a, int id)
                 RGE_Action_Object* p = Lookup_419790(oid);
                 if (p != 0) {
                     int t = p->master_08->cls_16;
-                    if (p->AI_52BDA0() != 0 && p->object_state_48 <= 2 && !(p->Get_48E2D0() < 1e-7f) && t != 3 &&
+                    if (p->AI_52BDA0() != 0 && p->object_state_48 <= 2 && !(p->GetSpeed_48E2D0() < 1e-7f) && t != 3 &&
                         t != 0x34 && t != 0x1b && t != 0x27 && t != 0x36 &&
                         ((T416610Act*)p->AI_52BDA0())->Get_5BF820() == -1 && !p->HasAction_4089C0())
                         ((UnitAIModule*)p->AI_52BDA0())->Flee_A0(1, lead);
@@ -2344,7 +2344,7 @@ int UnitAIModule::Flee_416610(int a, int id)
             }
         }
     }
-    float r = unit_04->Get_48E2D0() * 2.0f;
+    float r = unit_04->GetSpeed_48E2D0() * 2.0f;
     if (unit_04->owner_0c->Get_48F970() == 1 && unit_04->master_08->cls_16 == 0x14)
         r = 10.0f;
     float len = (float)sqrt(sx * sx + sy * sy);
@@ -2435,7 +2435,7 @@ MATCH_FUNC(0x416C40)
 int UnitAIModule::F_416C40(int a1, int a2, int a3, int a4)
 {
     if (a4 != 0 || action_30 == -1) {
-        if (unit_04->Slot_178(a1, a4) == 1) {
+        if (unit_04->UseUnit_178(a1, a4) == 1) {
             SetAction_412BF0(0x26e);
             F_416D50(a1, (float)a2, (float)a3, 1.0f);
             return 1;
@@ -2451,7 +2451,7 @@ MATCH_FUNC(0x416CB0)
 int UnitAIModule::F_416CB0(int a1, int a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
-        if (unit_04->Slot_1A4(a1, a2, a3) == 1) {
+        if (unit_04->OrderExplore_1A4(a1, a2, a3) == 1) {
             SetAction_412BF0(0x26f);
             F_416D50(-1, (float)a1, (float)a2, 1.0f);
             return 1;
@@ -2696,7 +2696,7 @@ void UnitAIModule::CallForHelp_417250(int id)
                 continue;
             if (((UnitAIModule*)o->AI_52BDA0())->Target_412C00() != -1)
                 continue;
-            if (o->Path_48D820(id, o->F_474800(), 0, -1, -1, 0))
+            if (o->Path_48D820(id, o->GetMaxRange_128(), 0, -1, -1, 0))
                 ((UnitAIModule*)o->AI_52BDA0())->Attack_58(id, 1);
         }
     }
@@ -3767,7 +3767,7 @@ bool UnitAIModule::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S41
 MATCH_FUNC(0x419B20)
 int UnitAIModule::BackAway_419B20(int id, float r, int f)
 {
-    if (unit_04->Get_48E2D0() == 0.0f)
+    if (unit_04->GetSpeed_48E2D0() == 0.0f)
         return 0;
     if (id == unit_04->id_04)
         return 0;

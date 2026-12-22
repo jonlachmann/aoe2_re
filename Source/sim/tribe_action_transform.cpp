@@ -89,7 +89,7 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
 {
     if (unit_08->Get_52BDA0()) {
         RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
-        u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
+        u->Notify_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
 

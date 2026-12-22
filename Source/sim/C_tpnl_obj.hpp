@@ -83,7 +83,7 @@ public:
     virtual void Sum_7C();
     virtual void Turn_48E940();
     virtual void v_084();
-    virtual void Set_52B330();
+    virtual void SetHeldAttribute_52B330();
     virtual void SetAttr_52B350();
     virtual void v_090();
     virtual void Heal_94();
@@ -116,11 +116,11 @@ public:
     virtual void v_100();
     virtual void Get_52BC80();
     virtual void SetByte_52BC90();
-    virtual void Get_407B90();
+    virtual void TravelFactor_407B90();
     virtual void Get_407C70();
     virtual void Angle_407C80();
-    virtual void Get_48E2D0();
-    virtual void Get_474800();
+    virtual void GetSpeed_48E2D0();
+    virtual void GetReloadTime_474800();
     virtual void Get_4747F0();
     virtual void v_124();
     virtual void v_128();
@@ -128,7 +128,7 @@ public:
     virtual void CanStand_48D680();
     virtual void CanStand_48D580();
     virtual void v_138();
-    virtual void Get_407BB0();
+    virtual void TargetX_407BB0();
     virtual void v_140();
     virtual void v_144();
     virtual void SetByte_48E330();
@@ -137,7 +137,7 @@ public:
     virtual void v_154();
     virtual void v_158();
     virtual void v_15c();
-    virtual void Get_408BC0();
+    virtual void GetSearchRadius_408BC0();
     virtual unsigned char v_164();
     virtual void Log_168();
     virtual void v_16c();
@@ -183,7 +183,7 @@ public:
     virtual void v_20c();
     virtual void PathTime_48E9F0();
     virtual void v_214();
-    virtual int Get_52C6A0();
+    virtual int AttachedCount_52C6A0();
     virtual void v_21c();
     virtual void v_220();
     virtual void v_224();

@@ -214,7 +214,7 @@ extern double g_61deb0;  // 0.001
 extern float g_627c00;   // 0.99f
 class T4354E0 {
 public:
-    char M_4354E0(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
+    char HitTarget_4354E0(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
 };
 // The int-typed +0x78 view gives the original's store-to-a6-home + push (a
 // float param stores straight into the arg slot). The parenthesised +0x10C
@@ -402,7 +402,7 @@ extern unsigned char g_740960;
 #include "sim/AttachOwner627428.hpp"   // AttachOwner627428
 #define V_AT(n) virtual void va_##n();
 #include "sim/AttachUnit627428.hpp"   // AttachUnit627428
-class T530460Call { public: void M_530460(AttachUnit627428* p, float a, float b); };
+class T530460Call { public: void EjectUnit_530460(AttachUnit627428* p, float a, float b); };
 class T408200Call { public: void MoveTo_408200(int a1, int a2, int a3, int a4); };
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 #include "types/sim/C_cluster_52F030.h"
@@ -567,7 +567,7 @@ class T48CAE0Call { public: void SetGraphic_48CAE0(int a1); };
 class U_532EB0 {
 public:
     char pad_00[0x1AC];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #else
@@ -576,7 +576,7 @@ B532EB0::~B532EB0() { sub_ThrowDummy(); }
 class U_532EB0 : public B532EB0 {
 public:
     char pad_04[0x1AC - 4];
-    void M_537C90();
+    void RestoreMaster_537C90();
     ~U_532EB0();
 };
 #endif
@@ -759,7 +759,7 @@ static inline T530770Type* Type530770(RGE_Game_World* w, short id) { return ((T5
 
 // 0x538470 — vtable +0x184: same kind 0x36/0x33 gate as 0x538560, then relays
 // (a1, a2) to base 0x436220.
-class T436220Call { public: int M_436220(int a1, int a2); };
+class T436220Call { public: int OrderAttack_436220(int a1, int a2); };
 
 // 0x538560 — vtable +0x17C: for unit kinds 0x36/0x33 an active action whose
 // object kind is 0x7C/0x7D cancels; kind 0x36 creates the 0x48-byte 0x628E24
@@ -1158,7 +1158,7 @@ U_532DE0::U_532DE0(int a1, int a2, int a3)
 MATCH_FUNC(0x532EB0)
 U_532EB0::~U_532EB0()
 {
-    M_537C90();
+    RestoreMaster_537C90();
     sub_532F10((TRIBE_Building_Object*)this, -1.0f);
 }
 
@@ -1195,7 +1195,7 @@ int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
     }
     byte_4e = 0x46;
     field_180 = 0;
-    this->Slot_374();
+    this->MakeAI_374();
     field_195 = 0;
     field_198 = *(float*)((char*)master_08 + 0x194);
     field_19C = 0;
@@ -1280,7 +1280,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
     int has;
     sub_4BE980(fd, &has, 4);
     if (has == 1) {
-        this->Slot_374();
+        this->MakeAI_374();
         if (ai_int_6c)
             ((Load6C533170*)unit_ai_6c)->Load(fd);
     }
@@ -1410,7 +1410,7 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
 // and pushes that edx, while the original loads inside the branch and
 // reloads arg1 into eax. Tried float/int arg, int/float bit forms.
 MATCH_FUNC(0x5339E0)
-void TRIBE_Building_Object::M_5339E0(int a1, char a2)
+void TRIBE_Building_Object::SetHp_5339E0(int a1, char a2)
 {
     if (a2 == 0x66)
         *(int*)&field_198 = *(volatile int*)&a1;
@@ -1438,10 +1438,10 @@ void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 }
 
 MATCH_FUNC(0x533A60)
-void TRIBE_Building_Object::M_533A60(int a1)
+void TRIBE_Building_Object::SetType_533A60(int a1)
 {
-    this->M_537C90();
-    ((RGE_Combat_Object*)this)->M_434BF0(a1);
+    this->RestoreMaster_537C90();
+    ((RGE_Combat_Object*)this)->SetType_434BF0(a1);
 }
 
 MATCH_FUNC(0x533A80)
@@ -1682,7 +1682,7 @@ void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
     sub_532F10(this, -1.0f);
     owner_0C = p;
     sub_532F10(this, 1.0f);
-    if (M_537C50()) {
+    if (CopyMaster_537C50()) {
         ((Master627428*)master_08)->f6d = p->types_74[master_08->id_10]->f6d;
         if (master_08->id_10 == 0x252)
             ((Master627428*)master_08)->f2c = p->types_74[0x252]->f2c;
@@ -1692,7 +1692,7 @@ void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
     GiveAttrs_5275B0();
     if (ai_int_6c)
         ((C_cluster_416ED0*)unit_ai_6c)->M_419700(owner_0C->map_8c->f10);
-    this->M_407BF0(id_04, id_04, 0x20b, p->id_9c, 0, 0);
+    this->Notify_407BF0(id_04, id_04, 0x20b, p->id_9c, 0, 0);
 }
 
 // 0x534700 — travel factor: 1.25 when the +0x368 slot accepts a1, else 0.75
@@ -1702,7 +1702,7 @@ MATCH_FUNC(0x534700)
 float TRIBE_Building_Object::TravelFactor_534700(TRIBE_Building_Object* a1)
 {
     float v = 1.0f;
-    if (this->Slot_368(a1))
+    if (this->LineOfSight_368(a1))
         v = 1.25f;
     else if (world_z_40 < a1->world_z_40)
         v = 0.75f;
@@ -1793,7 +1793,7 @@ char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 // master in edi and n in memory ([esp+0x14], reloaded into ebx for the loop), ours target edi, master
 // ebp, n ebx; tg removed / non-const, c/k loop copies of n: 58..62.
 WIP_FUNC(0x534940)
-bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
+bool TRIBE_Building_Object::LaunchProjectile_534940(RGE_Static_Object* target, int a2)
 {
     int n = 0;
     char changed = 0;
@@ -1813,7 +1813,7 @@ bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
         if (((Master627428*)master_08)->f144 < 0) {
             
             if (((Master627428*)master_08)->f1a8 < 0 || ((Master627428*)master_08)->f1a8 >= owner_0C->f70)
-                return sub_434FB0(tg, a2);
+                return LaunchProjectile_434FB0(tg, a2);
         }
         unsigned char mb = ((Master627428*)master_08)->f198;
         if (mb <= 0) {
@@ -1838,7 +1838,7 @@ bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
             k = d;
             field_19C = 0;
             if (master_08->id_10 == 0x49 || master_08->id_10 == 0x22f)
-                this->M_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
+                this->Notify_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
         } else {
             field_168 = 0.05f;
             field_19C = (char)(field_19C + (char)k);
@@ -1871,7 +1871,7 @@ gate:
             }
         }
         if (changed && ((Master627428*)master_08)->f144 >= 0)
-            return sub_434FB0(tg, a2);
+            return LaunchProjectile_434FB0(tg, a2);
     }
 fail:
     return false;
@@ -1921,19 +1921,19 @@ tag:
 done:
     if (master_08->id_10 != 0x49
         && master_08->id_10 != 0x22f)
-        this->M_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
+        this->Notify_407BF0(id_04, id_04, 0x200, 0x258, -1, 0);
     return true;
 }
 
 MATCH_FUNC(0x534E10)
-char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6)
+char TRIBE_Building_Object::HitTarget_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6)
 {
     if (!a1)
         return false;
     if (g_game_6645c4->field_9DC != 0) {
         if (master_08->id_10 == 0x7a ||
             master_08->id_10 == 0x7b) {
-            this->M_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
+            this->Notify_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
             a1->ZeroHp_74();
             return true;
         }
@@ -1941,7 +1941,7 @@ char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, 
     if (((Master627428*)master_08)->field_138 > g_61c584 &&
         ((Master627428*)master_08)->field_134 < g_627c00) {
         ((Vt531120*)this)->V330(a3, a4, a5, a2, a1, 0);
-        this->M_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
+        this->Notify_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
         int n = rand_5FCA45() * 100;
         int q = n / 32767;
         if (q <= ((Master627428*)master_08)->field_146) {
@@ -1953,7 +1953,7 @@ char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, 
         }
         return true;
     }
-    char res = ((T4354E0*)this)->M_4354E0(a1, a2, a3, a4, a5, a6);
+    char res = ((T4354E0*)this)->HitTarget_4354E0(a1, a2, a3, a4, a5, a6);
     if (a1->hp_30 < g_61c598 && master_08->id_10 == 0x2a)
         a1->SetAttr_52B350(0.0f, 0, 1);
     return res;
@@ -1981,7 +1981,7 @@ void TRIBE_Building_Object::Attack_534FB0(short* a, short* b)
 // -1 and falls back to the master's +0x120 byte when no record matched; the
 // out b is the master's +0x184 word.
 MATCH_FUNC(0x535020)
-void TRIBE_Building_Object::M_535020(short* a, short* b)
+void TRIBE_Building_Object::PierceArmor_535020(short* a, short* b)
 {
     *a = -1;
     if (((Master627428*)master_08)->arr_124 != 0) {
@@ -2132,7 +2132,7 @@ void TRIBE_Building_Object::Ungarrison_535480()
 }
 
 MATCH_FUNC(0x5354D0)
-int TRIBE_Building_Object::Task_5354D0(int id, int a2)
+int TRIBE_Building_Object::OrderHunt_5354D0(int id, int a2)
 {
     TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
@@ -2156,7 +2156,7 @@ int TRIBE_Building_Object::Task_5354D0(int id, int a2)
 }
 
 MATCH_FUNC(0x535660)
-int TRIBE_Building_Object::Task_535660(int id, int a2)
+int TRIBE_Building_Object::OrderConvert_535660(int id, int a2)
 {
     TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
@@ -2180,7 +2180,7 @@ int TRIBE_Building_Object::Task_535660(int id, int a2)
 }
 
 MATCH_FUNC(0x5357F0)
-int TRIBE_Building_Object::Task_5357F0(int id, int a2)
+int TRIBE_Building_Object::OrderHeal_5357F0(int id, int a2)
 {
     TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
@@ -2204,7 +2204,7 @@ int TRIBE_Building_Object::Task_5357F0(int id, int a2)
 }
 
 MATCH_FUNC(0x535980)
-int TRIBE_Building_Object::Task_535980(int id, int a2)
+int TRIBE_Building_Object::OrderRepair_535980(int id, int a2)
 {
     TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
@@ -2232,7 +2232,7 @@ int TRIBE_Building_Object::Task_535980(int id, int a2)
 }
 
 MATCH_FUNC(0x535B50)
-int TRIBE_Building_Object::Task_535B50(int id, int a2)
+int TRIBE_Building_Object::OrderBuild_535B50(int id, int a2)
 {
     TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
@@ -2256,7 +2256,7 @@ int TRIBE_Building_Object::Task_535B50(int id, int a2)
 }
 
 MATCH_FUNC(0x535CE0)
-int TRIBE_Building_Object::Task_535CE0(int id, int a2)
+int TRIBE_Building_Object::OrderTrade_535CE0(int id, int a2)
 {
     TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
@@ -2471,9 +2471,9 @@ int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
         if (tx != lastx || ty != lasty) {
             lastx = tx;
             lasty = ty;
-            if (!this->Slot_364(from, tx, ty, x0, y0, x1, y1, map, 0, &angle, &count) &&
-                !this->Slot_364(from, tx + ox1, ty + oy1, x0, y0, x1, y1, map, 0, &angle, &count))
-                this->Slot_364(from, tx + ox2, ty + oy2, x0, y0, x1, y1, map, 0, &angle, &count);
+            if (!this->Scan_364(from, tx, ty, x0, y0, x1, y1, map, 0, &angle, &count) &&
+                !this->Scan_364(from, tx + ox1, ty + oy1, x0, y0, x1, y1, map, 0, &angle, &count))
+                this->Scan_364(from, tx + ox2, ty + oy2, x0, y0, x1, y1, map, 0, &angle, &count);
         }
     }
     if (count < 1)
@@ -2767,7 +2767,7 @@ void TRIBE_Building_Object::LeaveBuilding_5370E0(int a1, int a2)
     ((TInputPanel*)this)->M_408050(a1, a2);
     if ((unsigned char)a2 && inside_obj_20 && inside_obj_20->owner_0C->id_9c == a1
         && inside_obj_20->master_08->type_04 == 0x50) {
-        ((T530460Call*)inside_obj_20)->M_530460((AttachUnit627428*)this, -1.0f, -1.0f);
+        ((T530460Call*)inside_obj_20)->EjectUnit_530460((AttachUnit627428*)this, -1.0f, -1.0f);
         if (inside_obj_20) {
             this->Ungarrison_52AF30();
             this->Kill_408030();
@@ -2776,7 +2776,7 @@ void TRIBE_Building_Object::LeaveBuilding_5370E0(int a1, int a2)
 }
 
 MATCH_FUNC(0x537150)
-void TRIBE_Building_Object::M_537150()
+void TRIBE_Building_Object::UpdatePileFacet_537150()
 {
     if (master_08->cls_16 != 0x28)
         return;
@@ -2986,7 +2986,7 @@ void TRIBE_Building_Object::M_537690()
 }
 
 MATCH_FUNC(0x537710)
-void TRIBE_Building_Object::M_537710(int a1)
+void TRIBE_Building_Object::SetGraphic_537710(int a1)
 {
 #ifndef MATCHED_NATIVE
     if (((int)this->sprite_10) == a1)
@@ -3072,7 +3072,7 @@ void TRIBE_Building_Object::Order_537880(void* a1, float a2, float a3, float a4,
             return;
         }
         if (v != 0) {
-            this->M_407BF0(id_04, id_04, 0x1fe, t->id_04, -1, -1);
+            this->Notify_407BF0(id_04, id_04, 0x1fe, t->id_04, -1, -1);
             return;
         }
     } else if (owner_0C->F_48F970() == 1
@@ -3119,7 +3119,7 @@ void TRIBE_Building_Object::MoveTo_537B30(int a1, int a2, int a3, int a4)
 // 0x537B60 — what the +0x130 action object reports: store its +4 id into a,
 // else 0; cases 0x66/0x67 pass (b,c,0,0), 0x7b-0x7d pass c; default fails.
 MATCH_FUNC(0x537B60)
-int TRIBE_Building_Object::M_537B60(short* a, short* b, short* c, int d, int e)
+int TRIBE_Building_Object::ActionProgress_537B60(short* a, short* b, short* c, int d, int e)
 {
     *b = -1;
     *c = 0;
@@ -3150,7 +3150,7 @@ int TRIBE_Building_Object::M_537B60(short* a, short* b, short* c, int d, int e)
 }
 
 MATCH_FUNC(0x537C50)
-int TRIBE_Building_Object::M_537C50()
+int TRIBE_Building_Object::CopyMaster_537C50()
 {
     if (field_195)
         return 1;
@@ -3163,7 +3163,7 @@ int TRIBE_Building_Object::M_537C50()
 }
 
 MATCH_FUNC(0x537C90)
-void TRIBE_Building_Object::M_537C90()
+void TRIBE_Building_Object::RestoreMaster_537C90()
 {
 #ifndef MATCHED_NATIVE
     if (field_195) {
@@ -3179,7 +3179,7 @@ void TRIBE_Building_Object::M_537C90()
 }
 
 MATCH_FUNC(0x537CD0)
-void TRIBE_Building_Object::M_537CD0(int a1)
+void TRIBE_Building_Object::Transform_537CD0(int a1)
 {
     acts_130->Clear_4058C0();
     T54C740* n = new T54C740(this, a1);
@@ -3204,7 +3204,7 @@ int TRIBE_Building_Object::Pop_537D70()
 }
 
 MATCH_FUNC(0x537D90)
-float TRIBE_Building_Object::M_537D90()
+float TRIBE_Building_Object::GetSpeed_537D90()
 {
     if (field_1A0 > 0)
         return g_61c584;
@@ -3379,11 +3379,11 @@ int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
             }
         }
     }
-    return ((RGE_Combat_Object*)this)->M_435EB0(id, a2);
+    return ((RGE_Combat_Object*)this)->UseUnit_435EB0(id, a2);
 }
 
 MATCH_FUNC(0x538470)
-int TRIBE_Building_Object::M_538470(int a1, int a2)
+int TRIBE_Building_Object::OrderAttack_538470(int a1, int a2)
 {
     if (master_08->cls_16 == 0x36 ||
         master_08->cls_16 == 0x33) {
@@ -3397,7 +3397,7 @@ int TRIBE_Building_Object::M_538470(int a1, int a2)
             return 0;
         }
     }
-    return ((T436220Call*)this)->M_436220(a1, a2);
+    return ((T436220Call*)this)->OrderAttack_436220(a1, a2);
 }
 
 MATCH_FUNC(0x538560)

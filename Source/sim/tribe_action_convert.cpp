@@ -365,7 +365,7 @@ void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
     switch (s) {
     case 3:
         this->Release_540730();
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25c, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25c, 0, 0);
         actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         break;
     case 2:
@@ -523,10 +523,10 @@ char C_vt628368_53FE60::Update_53FE60()
         unsigned char s = state_0c;
         if (s == 7 || s == 6 || s == 4) {
             if (unit_08->master_08->cls_16 != 0x35 || engaged_4c)
-                unit_08->Set_52B330(0x22, 0);
+                unit_08->SetHeldAttribute_52B330(0x22, 0);
         }
         SetState_5C(1);
-        unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x25c, 0, 0);
+        unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x25c, 0, 0);
         return 4;
     }
     ((TRIBE_Action_Convert*)this)->Update_540580();
@@ -579,7 +579,7 @@ char C_vt628368_53FE60::Update_53FE60()
             g_game_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
                                 (int)(time_48 * 100.0f));
             RGE_Action_Object* t = target_10;
-            t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
+            t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
             T53FE60Ping* p = ((T53FE60Ui*)g_game_6645c4->screen_game_149c)->ping_1068;
             if (p)
                 p->AddPing_5C3260(unit_08, 1);
@@ -591,7 +591,7 @@ char C_vt628368_53FE60::Update_53FE60()
             SetState_5C(3);
             return 0;
         }
-        t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
+        t->Notify_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
         time_48 += unit_08->owner_0c->world_8c->delta_sec_a8;
         timer_2c -= unit_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2c > 0.0f)
@@ -649,7 +649,7 @@ char C_vt628368_53FE60::Update_53FE60()
             target_10->ChangeOwner_408960((unit_08->owner_0c));
             unit_08->owner_0c->AddAttr_4AC310(0x29, 1.0f, 0);
             unit_08->owner_0c->AddAttr_4AC310(0xaa, (float)n, 0);
-            unit_08->Set_52B330(0x22, 0);
+            unit_08->SetHeldAttribute_52B330(0x22, 0);
             SetState_5C(3);
         }
         SetState_5C(4);
@@ -658,7 +658,7 @@ char C_vt628368_53FE60::Update_53FE60()
     case 1:
         return 1;
     case 13:
-        unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x25c, 0, 0);
+        unit_08->Notify_407BF0(unit_08->id_04, unit_08->id_04, 0x1f9, 0x25c, 0, 0);
         SetState_5C(2);
         return 3;
     }

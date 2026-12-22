@@ -146,8 +146,8 @@ char TRIBE_Action_Housing::Update_544EA0()
             float v = 0.0f;
             if (u->attribute_type_held_4c == 4)
                 v = u->attribute_amount_held_44;
-            u->Set_52B330(4, v + 5.0f);
-            ((TRIBE_Combat_Object*)actor_08)->Slot_360();
+            u->SetHeldAttribute_52B330(4, v + 5.0f);
+            ((TRIBE_Combat_Object*)actor_08)->UpdateFacet_360();
             actor_08->owner_0c->AddAttr_4AC310(4, 5.0f, 0);
             SetState_4015F0(1);
             RGE_Player* p = actor_08->owner_0c;

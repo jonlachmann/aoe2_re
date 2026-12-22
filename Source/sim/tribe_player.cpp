@@ -1929,7 +1929,7 @@ TB5Obj* TRIBE_Player::Create_59CD30(float x, float y, float z, short id, unsigne
         else
             o->b_35 = (unsigned char)hp;
         if (((TB5Proto**)masters_74)[id]->type_04 == 0x50 && state == 2)
-            o->M_52F5D0(10000.0f);
+            o->AddBuildProgress_52F5D0(10000.0f);
     }
     return o;
 }
@@ -2442,7 +2442,7 @@ TB5Obj* TRIBE_Player::Make_59E600(int a1, float a2, float a3, float a4, int a5)
         if (a5) {
             ((TRIBE_World*)world_8c)->ClearFootprint_5C9E10((short)player_id, a1, a2, a3, 0);
             if (obj->proto_08->type_04 == 0x50)
-                obj->M_52F5D0(10000.0f);
+                obj->AddBuildProgress_52F5D0(10000.0f);
         }
         if (g_game_6645c4->gameMode_1D8 == 7) {
             short c = obj->proto_08->class_16;
@@ -3136,7 +3136,7 @@ void TRIBE_Player::Start_59FD70()
             TB5Obj* tc = m->Make_1C(this, x, y, 0);
             Set_4ACA10((int)x, (int)y);
             SetPos_4ACA30(x, y, 0);
-            tc->M_52F5D0(10000.0f);
+            tc->AddBuildProgress_52F5D0(10000.0f);
             int n = (int)attrs[0x150 / 4];
             for (int k = 0; k < n; k++) {
                 short type = 0x53;
@@ -4690,7 +4690,7 @@ void TRIBE_Player::AllClear_5A3C10(int id)
                 if (found[i]->kids_24->items_00[j]->proto_08->type_04 == 0x46) {
                     TB5Obj* c = found[i]->kids_24->items_00[j];
                     if (c && c->b_184) {
-                        if (!found[i]->M_530460(c, c->f_18c, c->f_190))
+                        if (!found[i]->EjectUnit_530460(c, c->f_18c, c->f_190))
                             break;
                         c->b_184 = 1;
                     }
@@ -4744,7 +4744,7 @@ void TRIBE_Player::Unload_5A3E70(TB5Obj* o)
             TB5Obj* c = o->kids_24->items_00[i];
             TB5Proto** pp = &c->proto_08;
             if (c->proto_08->type_04 == 0x46 && c && (*pp)->class_16 == 4) {
-                if (!o->M_530460(c, c->f_18c, c->f_190))
+                if (!o->EjectUnit_530460(c, c->f_18c, c->f_190))
                     return;
                 c->b_184 = 1;
                 c->Resume_538200();

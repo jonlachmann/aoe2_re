@@ -65,7 +65,7 @@ void RGE_Action_Explore::SetState_403A40(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25d, 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25d, 0, 0);
     case 1:
     case 13:
     case 14:
@@ -106,7 +106,7 @@ char RGE_Action_Explore::Update_403BD0()
 #ifndef MATCHED_NATIVE
     switch (state_0c) {
     case 13: {
-        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, ((T61C800Sub*)actor_08->GetAI_52BDA0())->Get_5BF820(), 0, 0);
+        actor_08->Notify_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, ((T61C800Sub*)actor_08->GetAI_52BDA0())->Get_5BF820(), 0, 0);
         SetState_4015F0(2);
         return 3;
     }
