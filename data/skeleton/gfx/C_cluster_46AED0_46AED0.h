@@ -6,8 +6,8 @@
 
 class C_cluster_46AED0 {
 public:
-    void method_000();  // sub_46AED0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_001();  // sub_46C910 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_002();  // sub_46C950 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_003();  // sub_46C980 [wip] — Source/gfx/C_vt620A64.cpp
+    void method_000();  // sub_46AED0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_001();  // sub_46C910 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_002();  // sub_46C950 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_003();  // sub_46C980 [wip] — Source/gfx/rge_unit_group.cpp
 };

@@ -1502,16 +1502,18 @@
    "methods": 44,
    "owned_methods": 44,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
     "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
-    "Source/gfx/C_vt620A64.cpp": 40,
+    "Source/gfx/C_vt620A64.cpp": 6,
+    "Source/gfx/rge_unit_group.cpp": 34,
     "Source/ui/C_vt6218FC.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/gfx/C_vt620A64.cpp",
     "Source/ui/C_vt6218FC.cpp"
    ],
    "staged_files": [],
@@ -1783,17 +1785,19 @@
    "methods": 43,
    "owned_methods": 43,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
     "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
-    "Source/gfx/C_vt620A64.cpp": 35,
+    "Source/gfx/C_vt620A64.cpp": 7,
+    "Source/gfx/rge_unit_group.cpp": 28,
     "Source/ui/C_cluster_489C60.cpp": 2,
     "Source/ui/C_vt6218FC.cpp": 3
    },
    "other_files": [
     "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/gfx/C_vt620A64.cpp",
     "Source/ui/C_cluster_489C60.cpp",
     "Source/ui/C_vt6218FC.cpp"
    ],
@@ -6000,11 +6004,11 @@
    "methods": 8,
    "owned_methods": 7,
    "unowned_methods": 1,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
     "Source/crt/free_crt.cpp": 1,
     "Source/engine-late/C_view.cpp": 1,
-    "Source/gfx/C_vt620A64.cpp": 1,
+    "Source/gfx/rge_unit_group.cpp": 1,
     "Source/sim/tu_524360.cpp": 1,
     "Source/sim/tu_52C6B0.cpp": 1,
     "Source/ui/C_cluster_493710.cpp": 1,
@@ -7546,13 +7550,16 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_cluster_46A700.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_cluster_46A700.cpp": 2
+    "Source/gfx/C_cluster_46A700.cpp": 1,
+    "Source/gfx/rge_unit_group.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/gfx/C_cluster_46A700.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_46AED0",
@@ -7563,9 +7570,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_vt620A64.cpp": 4
+    "Source/gfx/rge_unit_group.cpp": 4
    },
    "other_files": [],
    "staged_files": [],
@@ -7580,9 +7587,9 @@
    "methods": 7,
    "owned_methods": 7,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_vt620A64.cpp": 7
+    "Source/gfx/rge_unit_group.cpp": 7
    },
    "other_files": [],
    "staged_files": [],
@@ -7597,16 +7604,13 @@
    "methods": 14,
    "owned_methods": 14,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_vt620A64.cpp": 13,
-    "Source/ui/C_cluster_46BF90.cpp": 1
+    "Source/gfx/rge_unit_group.cpp": 14
    },
-   "other_files": [
-    "Source/ui/C_cluster_46BF90.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_46E2D0",
@@ -7617,16 +7621,13 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_vt620A64.cpp": 1,
-    "Source/ui/C_cluster_46E2D0.cpp": 1
+    "Source/gfx/rge_unit_group.cpp": 2
    },
-   "other_files": [
-    "Source/ui/C_cluster_46E2D0.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_46E810",
@@ -7637,9 +7638,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_vt620A64.cpp": 2
+    "Source/gfx/rge_unit_group.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -7654,13 +7655,16 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/gfx/C_vt620A64.cpp",
+   "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/gfx/C_vt620A64.cpp": 2
+    "Source/gfx/C_vt620A64.cpp": 1,
+    "Source/gfx/rge_unit_group.cpp": 1
    },
-   "other_files": [],
+   "other_files": [
+    "Source/gfx/C_vt620A64.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_472AA0",

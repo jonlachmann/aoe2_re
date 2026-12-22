@@ -6,6 +6,6 @@
 
 class C_cluster_46A700 {
 public:
-    void method_000();  // sub_46A700 [matched] — Source/gfx/C_cluster_46A700.cpp
+    void method_000();  // sub_46A700 [matched] — Source/gfx/rge_unit_group.cpp
     void method_001();  // sub_488160 [matched] — Source/gfx/C_cluster_46A700.cpp
 };

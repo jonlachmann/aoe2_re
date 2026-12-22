@@ -6,11 +6,11 @@
 
 class C_cluster_46BE70 {
 public:
-    void method_000();  // sub_46BE70 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_001();  // sub_46C0C0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_002();  // sub_46C530 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_003();  // sub_46C560 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_004();  // sub_46C690 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_005();  // sub_46C6C0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_006();  // sub_472440 [matched] — Source/gfx/C_vt620A64.cpp
+    void method_000();  // sub_46BE70 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_001();  // sub_46C0C0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_002();  // sub_46C530 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_003();  // sub_46C560 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_004();  // sub_46C690 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_005();  // sub_46C6C0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_006();  // sub_472440 [matched] — Source/gfx/rge_unit_group.cpp
 };

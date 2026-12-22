@@ -155,22 +155,6 @@ public:
     char pad_3a8[0x480 - 0x3a8];
     int f_480;                    // +0x480
 };
-MATCH_FUNC(0x46A700)
-C_vt620A64_46A700::C_vt620A64_46A700()
-    : f_c4(-1), f_c8(-1), f_cc(-1), f_d0(0), f_d4(0), f_d8(0), f_dc(0), f_e0(-1),
-      f_e4(0), f_e8(0), f_ec(0), f_f0(0), f_f4(0), f_f8(0), f_fc(0), f_100(0), f_104(0),
-      f_108(0), f_330(0), f_334(0), f_338(0), f_33c(-1), f_360(0), f_364(0),
-      f_394(0), f_398(0), f_39c(0), f_3a0(0), f_3a4(0), f_480(0)
-{
-    *(int*)this = 0x620a64;
-    self_bc = this;
-    self_c0 = this;
-    f_fc = 0;
-    { unsigned int* p = &f_fc; *p |= g_620978; }
-    n_370.next_1c = &n_370;
-    n_370.prev_20 = &n_370;
-    RandTimer_472820();
-}
 
 // 0x488160 — base constructor of the vtable-0x6218FC group object: clear the
 // two position vectors and six 3-int subobjects, set the radius/period floats

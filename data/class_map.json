@@ -18171,37 +18171,37 @@
     "address": "0x46AB70",
     "name": "sub_46AB70",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A900",
     "name": "sub_46A900",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A910",
     "name": "sub_46A910",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A940",
     "name": "sub_46A940",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A950",
     "name": "sub_46A950",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A960",
     "name": "sub_46A960",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x488380",
@@ -18213,115 +18213,115 @@
     "address": "0x46A970",
     "name": "sub_46A970",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A980",
     "name": "sub_46A980",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9A0",
     "name": "sub_46A9A0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9B0",
     "name": "sub_46A9B0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9C0",
     "name": "sub_46A9C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9D0",
     "name": "sub_46A9D0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9E0",
     "name": "sub_46A9E0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9F0",
     "name": "sub_46A9F0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA00",
     "name": "sub_46AA00",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA10",
     "name": "sub_46AA10",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA20",
     "name": "sub_46AA20",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA40",
     "name": "sub_46AA40",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA50",
     "name": "sub_46AA50",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA60",
     "name": "sub_46AA60",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA70",
     "name": "sub_46AA70",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA80",
     "name": "sub_46AA80",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA90",
     "name": "sub_46AA90",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AAA0",
     "name": "sub_46AAA0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AAB0",
     "name": "sub_46AAB0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x4885E0",
@@ -18333,7 +18333,7 @@
     "address": "0x46AAC0",
     "name": "sub_46AAC0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x407C70",
@@ -18375,7 +18375,7 @@
     "address": "0x46BBB0",
     "name": "sub_46BBB0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x407C50",
@@ -18393,37 +18393,37 @@
     "address": "0x46AAD0",
     "name": "sub_46AAD0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AB00",
     "name": "sub_46AB00",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AB60",
     "name": "sub_46AB60",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46E8B0",
     "name": "sub_46E8B0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46ECF0",
     "name": "sub_46ECF0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46B270",
     "name": "sub_46B270",
     "state": "wip",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
   "extra_methods": [
@@ -18431,7 +18431,7 @@
     "address": "0x46AB90",
     "name": "sub_46AB90",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp",
+    "file": "Source/gfx/rge_unit_group.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -21130,31 +21130,31 @@
     "address": "0x46A900",
     "name": "sub_46A900",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A910",
     "name": "sub_46A910",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A940",
     "name": "sub_46A940",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A950",
     "name": "sub_46A950",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A960",
     "name": "sub_46A960",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x488380",
@@ -21166,115 +21166,115 @@
     "address": "0x46A970",
     "name": "sub_46A970",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A980",
     "name": "sub_46A980",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9A0",
     "name": "sub_46A9A0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9B0",
     "name": "sub_46A9B0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9C0",
     "name": "sub_46A9C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9D0",
     "name": "sub_46A9D0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9E0",
     "name": "sub_46A9E0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46A9F0",
     "name": "sub_46A9F0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA00",
     "name": "sub_46AA00",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA10",
     "name": "sub_46AA10",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA20",
     "name": "sub_46AA20",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA40",
     "name": "sub_46AA40",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA50",
     "name": "sub_46AA50",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA60",
     "name": "sub_46AA60",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA70",
     "name": "sub_46AA70",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA80",
     "name": "sub_46AA80",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AA90",
     "name": "sub_46AA90",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AAA0",
     "name": "sub_46AAA0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AAB0",
     "name": "sub_46AAB0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x4885E0",
@@ -21286,7 +21286,7 @@
     "address": "0x46AAC0",
     "name": "sub_46AAC0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x407C70",
@@ -21346,19 +21346,19 @@
     "address": "0x46AAD0",
     "name": "sub_46AAD0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AB00",
     "name": "sub_46AB00",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46AB60",
     "name": "sub_46AB60",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x48A110",
@@ -71518,7 +71518,7 @@
     "address": "0x46FC10",
     "name": "sub_46FC10",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x4876F0",
@@ -74206,7 +74206,7 @@
     "address": "0x46A700",
     "name": "sub_46A700",
     "state": "matched",
-    "file": "Source/gfx/C_cluster_46A700.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x488160",
@@ -74232,25 +74232,25 @@
     "address": "0x46AED0",
     "name": "sub_46AED0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C910",
     "name": "sub_46C910",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C950",
     "name": "sub_46C950",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C980",
     "name": "sub_46C980",
     "state": "wip",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
   "extra_methods": []
@@ -74270,43 +74270,43 @@
     "address": "0x46BE70",
     "name": "sub_46BE70",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C0C0",
     "name": "sub_46C0C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C530",
     "name": "sub_46C530",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C560",
     "name": "sub_46C560",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C690",
     "name": "sub_46C690",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C6C0",
     "name": "sub_46C6C0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x472440",
     "name": "sub_472440",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
   "extra_methods": []
@@ -74326,85 +74326,85 @@
     "address": "0x46BF90",
     "name": "sub_46BF90",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46C130",
     "name": "sub_46C130",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46DEF0",
     "name": "sub_46DEF0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46E1B0",
     "name": "sub_46E1B0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46E290",
     "name": "sub_46E290",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46E470",
     "name": "sub_46E470",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46E620",
     "name": "sub_46E620",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46E6D0",
     "name": "sub_46E6D0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46FE80",
     "name": "sub_46FE80",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x470D00",
     "name": "sub_470D00",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x471BE0",
     "name": "sub_471BE0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x472840",
     "name": "sub_472840",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x472970",
     "name": "sub_472970",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x472A70",
     "name": "sub_472A70",
     "state": "matched",
-    "file": "Source/ui/C_cluster_46BF90.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
   "extra_methods": []
@@ -74424,13 +74424,13 @@
     "address": "0x46E2D0",
     "name": "sub_46E2D0",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x472420",
     "name": "sub_472420",
     "state": "matched",
-    "file": "Source/ui/C_cluster_46E2D0.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
   "extra_methods": []
@@ -74450,13 +74450,13 @@
     "address": "0x46E810",
     "name": "sub_46E810",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x46FA60",
     "name": "sub_46FA60",
     "state": "wip",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    }
   ],
   "extra_methods": []
@@ -74476,7 +74476,7 @@
     "address": "0x46E890",
     "name": "sub_46E890",
     "state": "matched",
-    "file": "Source/gfx/C_vt620A64.cpp"
+    "file": "Source/gfx/rge_unit_group.cpp"
    },
    {
     "address": "0x4887C0",

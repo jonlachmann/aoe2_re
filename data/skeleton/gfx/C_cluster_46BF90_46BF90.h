@@ -6,18 +6,18 @@
 
 class C_cluster_46BF90 {
 public:
-    void method_000();  // sub_46BF90 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_001();  // sub_46C130 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_002();  // sub_46DEF0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_003();  // sub_46E1B0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_004();  // sub_46E290 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_005();  // sub_46E470 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_006();  // sub_46E620 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_007();  // sub_46E6D0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_008();  // sub_46FE80 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_009();  // sub_470D00 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_010();  // sub_471BE0 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_011();  // sub_472840 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_012();  // sub_472970 [matched] — Source/gfx/C_vt620A64.cpp
-    void method_013();  // sub_472A70 [matched] — Source/ui/C_cluster_46BF90.cpp
+    void method_000();  // sub_46BF90 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_001();  // sub_46C130 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_002();  // sub_46DEF0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_003();  // sub_46E1B0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_004();  // sub_46E290 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_005();  // sub_46E470 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_006();  // sub_46E620 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_007();  // sub_46E6D0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_008();  // sub_46FE80 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_009();  // sub_470D00 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_010();  // sub_471BE0 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_011();  // sub_472840 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_012();  // sub_472970 [matched] — Source/gfx/rge_unit_group.cpp
+    void method_013();  // sub_472A70 [matched] — Source/gfx/rge_unit_group.cpp
 };

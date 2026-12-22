@@ -6,6 +6,6 @@
 
 class C_cluster_46E890 {
 public:
-    void method_000();  // sub_46E890 [matched] — Source/gfx/C_vt620A64.cpp
+    void method_000();  // sub_46E890 [matched] — Source/gfx/rge_unit_group.cpp
     void method_001();  // sub_4887C0 [matched] — Source/gfx/C_vt620A64.cpp
 };
