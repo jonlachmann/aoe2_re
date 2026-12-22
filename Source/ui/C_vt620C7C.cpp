@@ -36,11 +36,6 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
-// 0x4745D0 — helper then two subobject appends at +0x100 and +0x104.
-class Sc4745D0 {
-public:
-    void M_4745D0(int a1);
-};
 MATCH_FUNC(0x473CB0)
 RGE_Master_Action_Object* RGE_Master_Action_Object::D_473CB0(int flags)
 {
@@ -222,12 +217,6 @@ void RGE_Master_Action_Object::PlayMoveSound_474740(int a1)
         move_sound_114->Play_51FF10(1, 0, 0, -1, -1);
 }
 
-void Sc4745D0::M_4745D0(int a1)
-{
-    ((Ta477C60*)this)->Other_477C60(a1);
-    sub_4BEBD0(a1, (char*)this + 0x100, 4);
-    sub_4BEBD0(a1, (char*)this + 0x104, 4);
-}
 #include "ui/C_vt620D6C.hpp"
 
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
