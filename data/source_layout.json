@@ -7171,7 +7171,9 @@
    "0x4A9680",
    "0x4A9710",
    "0x4A9A00"
-  ]
+  ],
+  "path": "Source/ui/rge_path_finder.cpp",
+  "path_name": "inferred: core vt:0x6222D4 RGE_Path_Finder"
  },
  "TU125": {
   "kind": "game",

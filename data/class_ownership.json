@@ -1995,9 +1995,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6222D4.cpp",
+   "primary_file": "Source/ui/rge_path_finder.cpp",
    "owner_files": {
-    "Source/ui/C_vt6222D4.cpp": 2
+    "Source/ui/rge_path_finder.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
