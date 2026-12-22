@@ -7,5 +7,5 @@
 
 class C_cluster_439840 {
 public:
-    int M_439C90(void* dst, char* str);
+    int Load_439C90(void* dst, char* str);
 };

@@ -416,7 +416,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
                 ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A67B0(j * 4 + 2);
                 ((TRIBE_Panel_Button*)panel_button_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);
                 ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A67A0();
-                M_4A6520(panel_button_810[j], 0x28c58 + j * 30, 0x23);
+                SetHelp_4A6520(panel_button_810[j], 0x28c58 + j * 30, 0x23);
             }
         }
     }

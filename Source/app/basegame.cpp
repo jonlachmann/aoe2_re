@@ -2978,7 +2978,7 @@ int RGE_Base_Game::Run_41CF70()
         if (g_664544 == 0
             && (appActive_30 == 0
                 || (gameMode_1D8 != 4 && gameMode_1D8 != 2)
-                || (comm_1B0 != 0 && ((T41B0*)comm_1B0)->M_42D210() != 0)))
+                || (comm_1B0 != 0 && ((T41B0*)comm_1B0)->IsPaused_42D210() != 0)))
         {
             if (!GetMessageA(&msg, 0, 0, 0))
                 return msg.wParam;
@@ -3025,7 +3025,7 @@ int RGE_Base_Game::Run_41CF70()
                 void* obj = this->comm_1B0;
                 if (obj == 0)
                     goto peek;
-                if (((T41B0*)obj)->M_42D210() == zero)
+                if (((T41B0*)obj)->IsPaused_42D210() == zero)
                     goto peek;
             }
         }
@@ -3308,23 +3308,23 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
     if (draw == 0)
         return 0;
     ((TDrawSystem*)draw)->EnumModes_45DF20(this->progInfo_24->field_894);
-    if (!(((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(
+    if (!(((T41D7F0Draw *)this->drawSystem_68))->HasMode_45E2C0(
             this->progInfo_24->width_8e4, 0, 8))
     {
         if (this->progInfo_24->width_8e4 != 0x320
-            && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x320, 0, 8))
+            && (((T41D7F0Draw *)this->drawSystem_68))->HasMode_45E2C0(0x320, 0, 8))
         {
             this->progInfo_24->width_8e4 = 0x320;
             this->progInfo_24->height_8e8 = 0x258;
         }
         else if (this->progInfo_24->width_8e4 != 0x400
-            && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x400, 0, 8))
+            && (((T41D7F0Draw *)this->drawSystem_68))->HasMode_45E2C0(0x400, 0, 8))
         {
             this->progInfo_24->width_8e4 = 0x400;
             this->progInfo_24->height_8e8 = 0x300;
         }
         else if (this->progInfo_24->width_8e4 != 0x500
-            && (((T41D7F0Draw *)this->drawSystem_68))->M_45E2C0(0x400, 0, 8))
+            && (((T41D7F0Draw *)this->drawSystem_68))->HasMode_45E2C0(0x400, 0, 8))
         {
             this->progInfo_24->width_8e4 = 0x500;
             this->progInfo_24->height_8e8 = 0x400;
@@ -4078,7 +4078,7 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
     T41EA60Dialog* p = new T41EA60Dialog(g_str_blank_screen_64D694);
     if (p == 0)
         return 0;
-    if (!p->M_4B9B60(this->drawArea_6C, 0, -1, 0))
+    if (!p->Setup_4B9B60(this->drawArea_6C, 0, -1, 0))
         return 0;
 #ifdef MATCHED_NATIVE
     // 0x66EA48 and 0x61C2F4 still hold raw guest words in the native image, and
@@ -4531,7 +4531,7 @@ int RGE_Base_Game::Hook_41F660(int a1)
         return 0;
     if (!(char)a1 && !Get9AA_4217C0())
         return 0;
-    return ((T41B0*)comm_1B0)->M_42D210();
+    return ((T41B0*)comm_1B0)->IsPaused_42D210();
 }
 
 #pragma function(strcpy)

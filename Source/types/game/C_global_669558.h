@@ -14,11 +14,11 @@ public:
     void PostNotify_428460(int);
     void UnlinkToLevel_42D020(int);
     int M_437C40();
-    char * M_437C60(int);
+    char * Name_437C60(int);
     int M_437CA0(int);
     int Get204_437CC0(int);
     char * Text_437CE0(int);
     // 0x437D00 GetInst_437D00: struct TCommGuid *(int) __attribute__((thiscall)) (types not canonical)
-    int M_437FD0(int, int);
+    int Enum_437FD0(int, int);
     void Other_438EB0(int);
 };

@@ -3140,18 +3140,18 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
         return 1;
     if (who == (SGPnl*)pnl_1124) {
         TCommandLog* s = g_comm_handler_664520->cmdLog_1610;
-        s->field_528 = pnl_10ec->M_4AF9F0();
+        s->field_528 = pnl_10ec->GetState_4AF9F0();
         M_4E3960(((SGPnl*)pnl_1124)->M_4B2A90());
     }
     if (code == 1 && g_comm_handler_664520) {
         TCommandLog* s = g_comm_handler_664520->cmdLog_1610;
         if (s->playing_4 > 0) {
             if (who == pnl_10ec)
-                s->field_528 = pnl_10ec->M_4AF9F0();
+                s->field_528 = pnl_10ec->GetState_4AF9F0();
             if (who == (SGPnl*)pnl_10f0) {
                 int team = 0;
                 int lock = 0;
-                if (!((SGPnl*)pnl_10f0)->M_4AF9F0()) {
+                if (!((SGPnl*)pnl_10f0)->GetState_4AF9F0()) {
                     if (game_1200 && game_1200->data_34)
                         team = 1;
                 } else if (game_1200 && game_1200->data_34) {
@@ -3176,10 +3176,10 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
                 }
                 if ((did_lock && old_lock == game_1200->data_34->b8ece) ||
                     (did_team && old_team == game_1200->data_34->b8ecd)) {
-                    ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->M_4AF9F0() == 0);
+                    ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->GetState_4AF9F0() == 0);
                 } else {
                     TCommandLog* q = g_comm_handler_664520->cmdLog_1610;
-                    int v = ((SGPnl*)pnl_10f0)->M_4AF9F0();
+                    int v = ((SGPnl*)pnl_10f0)->GetState_4AF9F0();
                     if (v) {
                         if (q->mode_540 != 3)
                             q->field_530 = v;
@@ -3190,7 +3190,7 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
             }
             if (who == (SGPnl*)pnl_10f4) {
                 TCommandLog* q = g_comm_handler_664520->cmdLog_1610;
-                q->field_52c = ((SGPnl*)pnl_10f4)->M_4AF9F0();
+                q->field_52c = ((SGPnl*)pnl_10f4)->GetState_4AF9F0();
                 if (GM_4DD780() == 5)
                     g_comm_handler_664520->PostNotify_428460(0x17cb);
             }
@@ -4061,8 +4061,8 @@ void TRIBE_Screen_Game::FillScores_4E0110()
         if (game_1200->objs_4c[i]->f1670 != -1.0f) {
             if (game_1200->objs_4c[i]->b154) {
                 for (j = 1; j < i; j++) {
-                    if (!game_1200->objs_4c[i]->M_4AD440(j) &&
-                        !game_1200->objs_4c[j]->M_4AD440(i) &&
+                    if (!game_1200->objs_4c[i]->Stance_4AD440(j) &&
+                        !game_1200->objs_4c[j]->Stance_4AD440(i) &&
                         game_1200->objs_4c[j]->b154)
                         goto skip5;
                 }
@@ -4076,8 +4076,8 @@ void TRIBE_Screen_Game::FillScores_4E0110()
         if (game_1200->objs_4c[i]->f166c != -1.0f) {
             if (game_1200->objs_4c[i]->b154) {
                 for (j = 1; j < i; j++) {
-                    if (!game_1200->objs_4c[i]->M_4AD440(j) &&
-                        !game_1200->objs_4c[j]->M_4AD440(i) &&
+                    if (!game_1200->objs_4c[i]->Stance_4AD440(j) &&
+                        !game_1200->objs_4c[j]->Stance_4AD440(i) &&
                         game_1200->objs_4c[j]->b154)
                         goto skip6;
                 }
@@ -4197,8 +4197,8 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
                 n = 1;
                 if (game_1200->objs_4c[id]->b154) {
                     for (j = 1; j < game_1200->count_48; j++) {
-                        if (j != id && !game_1200->objs_4c[id]->M_4AD440(j)
-                            && !game_1200->objs_4c[j]->M_4AD440(id) && game_1200->objs_4c[j]->b154) {
+                        if (j != id && !game_1200->objs_4c[id]->Stance_4AD440(j)
+                            && !game_1200->objs_4c[j]->Stance_4AD440(id) && game_1200->objs_4c[j]->b154) {
                             recs[k - 1].team_score_10 += game_1200->objs_4c[j]->score_84->Get_4A2060();
                             n++;
                         }
@@ -4207,8 +4207,8 @@ void TRIBE_Screen_Game::ShowScores_4E03B0()
                         if (j != i) {
                             other = g_game_6645c4->Get_422210(j);
                             if (other > 0 && other < game_1200->count_48
-                                && !game_1200->objs_4c[id]->M_4AD440(other)
-                                && !game_1200->objs_4c[other]->M_4AD440(id)
+                                && !game_1200->objs_4c[id]->Stance_4AD440(other)
+                                && !game_1200->objs_4c[other]->Stance_4AD440(id)
                                 && game_1200->objs_4c[other]->b154 && recs[j - 1].team_8 == 0)
                                 recs[j - 1].team_8 = recs[k - 1].team_8;
                         }
@@ -5850,7 +5850,7 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
     ((SGPnl*)pnl_10f0)->V_F4(g_comm_handler_664520->cmdLog_1610->field_530);
     int a = 0;
     int b = 0;
-    if (((SGPnl*)pnl_10f0)->M_4AF9F0() == 0) {
+    if (((SGPnl*)pnl_10f0)->GetState_4AF9F0() == 0) {
         if (game_1200 && game_1200->data_34) {
             a = 0;
             b = 1;
@@ -5874,10 +5874,10 @@ void TRIBE_Screen_Game::Layout_4E45C0(int show, int width, int height)
         ToggleAllVisible_4E4140();
     }
     if ((f1 && x == game_1200->data_34->b8ece) || (f2 && y == game_1200->data_34->b8ecd)) {
-        ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->M_4AF9F0() == 0);
+        ((SGPnl*)pnl_10f0)->V_F4(((SGPnl*)pnl_10f0)->GetState_4AF9F0() == 0);
     } else {
         TCommandLog* p = g_comm_handler_664520->cmdLog_1610;
-        int v = ((SGPnl*)pnl_10f0)->M_4AF9F0();
+        int v = ((SGPnl*)pnl_10f0)->GetState_4AF9F0();
         if (v) {
             if (p->mode_540 != 3)
                 p->field_530 = v;
@@ -6000,7 +6000,7 @@ void TRIBE_Screen_Game::M_4E4CE0()
     if (M_4E4510())
         Button_4DFF50(f101c, 9, 3, 5, 0, 0x1329, -1, 0, 0, 0, 0, 0);
     i = 0;
-    if (((SGSelObj*)Sel_4E4CE0(this))->M_52C040())
+    if (((SGSelObj*)Sel_4E4CE0(this))->HasGroup_52C040())
         Button_4DFF50(f101c, 0xe, 0x27, 0x3b, 0, 0xa02e, -1, 0, 0, 0, 0, 0);
     if (f1814 && kind != 1) {
         Button_4DFF50(f101c, 3, 0x3b, 0x31, 0, 0x134d, -1, 0, 0, 0, 0, 0);
@@ -6035,7 +6035,7 @@ built:
     f16 = player->HasId16_4ADBC0(0x16);
     int f11;
     f11 = player->HasId_4ADB70(0x11);
-    if (((SGSelObj*)player_1214)->M_52C040() == 0) {
+    if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0) {
         f3 = player->M_4ADC10(3);
         if (f3) {
             Button_4DFF50(f101c, 0, 0x1e, 0x74, 0, 0xa065, -1, 0, 0, 0, 0, 0);
@@ -6208,7 +6208,7 @@ built:
                     goto done;
                 if (!king) {
                     Button_4DFF50(f101c, 0, 6, 0x26, 0, 0x134a, -1, 0, 0, 0, 0, 0);
-                    if (((SGSelObj*)player_1214)->M_52C040() == 0) {
+                    if (((SGSelObj*)player_1214)->HasGroup_52C040() == 0) {
                         Button_4DFF50(f101c, 1, 7, 0x24, 0, 0x1348, -1, 0, 0, 0, 0, 0);
                         Button_4DFF50(f101c, 2, 8, 0x25, 0, 0x1349, -1, 0, 0, 0, 0, 0);
                     }

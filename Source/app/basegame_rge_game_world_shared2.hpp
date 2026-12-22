@@ -29,7 +29,7 @@ public:
     void* back_area_0c;                 // +0x0C primary draw area
     char pad_10[0x4b8 - 0x10];
     T41D7F0Draw();
-    int M_45E2C0(int w, int a2, int bpp);
+    int HasMode_45E2C0(int w, int a2, int bpp);
     int Open_45E4C0(int inst, int hwnd, int pal, char fullscreen, char mode,
                  int w, int h, int flag);
 };

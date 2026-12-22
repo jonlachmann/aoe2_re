@@ -869,7 +869,7 @@ extern int g_664540;
 // message path the +0xCC slot, and WM_QUIT clears the 0x6645C8 latch. It
 // returns the MSG wParam left in the block.
 // Native/guest behaviour for the +0x1B0 subobject's aliveness probe.
-int T41B0::M_42D210()
+int T41B0::IsPaused_42D210()
 {
     return 1;
 }
@@ -1090,7 +1090,7 @@ void __cdecl Hook_41EA60Ctor(void* p, char* a1)
 {
     (void)p; (void)a1;
 }
-int T41EA60Dialog::M_4B9B60(int a1, int a2, int a3, int a4)
+int T41EA60Dialog::Setup_4B9B60(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     return 1;

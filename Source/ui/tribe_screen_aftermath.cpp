@@ -93,7 +93,7 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
         text = W4D3C60()->obj_6c->Text_4CFA00(3);
     M_4A4830(this, &text_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
     ((TEasy_Panel*)this)->M_4A55F0(&scrollbar_7ec, text_7e8, 0x14);
-    ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)text_7e8);
+    ((TEasy_Panel*)this)->Redraw_4A66F0((class S4BBA00*)text_7e8);
     text_7e8->SetBevel_10C(3, bevel_328[0], bevel_328[1], bevel_328[2], bevel_328[3],
                        bevel_328[4], bevel_328[5]);
     M_4A3D40(this, &continue_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);

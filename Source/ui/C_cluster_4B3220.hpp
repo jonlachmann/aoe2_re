@@ -10,5 +10,5 @@ class C_cluster_4B3220 {
 public:
     char pad_0[0x100];
     int field_100;   // +0x100
-    int M_4B32E0();
+    int GetText_4B32E0();
 };

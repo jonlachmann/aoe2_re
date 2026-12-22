@@ -344,7 +344,7 @@ MATCH_FUNC(0x4AF2E0)
 int S4AF2E0::Setup_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                       int a8, int a9, int a10)
 {
-    M_4A0460(a1, a2, a3, a4, a5, a6, 0);
+    Setup_4A0460(a1, a2, a3, a4, a5, a6, 0);
     drawMode_14c = a7;
     field_150 = a9;
     SetSound_4AF860(a8);

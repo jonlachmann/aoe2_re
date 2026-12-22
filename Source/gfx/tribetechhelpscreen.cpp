@@ -1767,7 +1767,7 @@ clear:
 MATCH_FUNC(0x451DC0)
 int TribeTechHelpScreen::M_451DC0(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-    return M_4B9B60(a1, a5, a6, a7);
+    return Setup_4B9B60(a1, a5, a6, a7);
 }
 
 // 0x451DE0 — select civ civ_818 (1..13): load its civ text string, show it,

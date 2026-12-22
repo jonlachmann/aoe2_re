@@ -4682,7 +4682,7 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
     if (m == 1 || m == 2 || m == 6 || m == 7 || m == 8)
         g_game_6645c4->M_41F920();
     if (drag_16c == 2) {
-        if ((!a5 && !a4) || (world->sel_1a4 && world->sel_1a4->M_52C040()))
+        if ((!a5 && !a4) || (world->sel_1a4 && world->sel_1a4->HasGroup_52C040()))
             world->Unsel_4AD800();
         this->SetRedraw_20(1);
     }

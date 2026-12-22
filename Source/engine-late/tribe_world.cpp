@@ -1959,7 +1959,7 @@ groups_done:
 
     if ((!g_game_6645c4->Get9D4_421780() && g_game_6645c4->IsZero928_421770()) || g_game_6645c4->Get_5BAF50()) {
         if (!g_game_6645c4->Get9D4_421780() && g_game_6645c4->IsZero928_421770())
-            ((S4CGetBulk*)obj_6c)->M_4CE380(g_str_empty_662BE0);
+            ((S4CGetBulk*)obj_6c)->SetName_4CE380(g_str_empty_662BE0);
         if (g_game_6645c4->Get_5BB150())
             g_game_6645c4->GetString_41C920(0x2676, text, 0x1000);
         else switch (g_game_6645c4->Get_5BAF50()) {

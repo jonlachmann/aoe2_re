@@ -50,7 +50,7 @@ public:
     char pad_18ec[4];
     int type_18f0[9];             // +0x18F0 per-player type (0x4CECF0)
 
-    void M_4CE380(char* s);
+    void SetName_4CE380(char* s);
     void SetName156c_4CE3C0(char* s);
     void SetName164c_4CE400(char* s);
     void SetName172c_4CE440(char* s);

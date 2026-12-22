@@ -37,7 +37,7 @@ class T41EA60Dialog {
 public:
     char pad_00[0x7e4];
     T41EA60Dialog(char* a1);
-    int M_4B9B60(int a1, int a2, int a3, int a4);
+    int Setup_4B9B60(int a1, int a2, int a3, int a4);
 };
 
 #ifndef MATCHED_NATIVE

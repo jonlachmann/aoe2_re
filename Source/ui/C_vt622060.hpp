@@ -26,9 +26,9 @@ public:
     int error_dc;                 // +0xDC error flag
     char pad_e0[0x2d4 - 0xe0];
     T4A3DE0Button();              // 0x4AF0E0
-    int M_4AF2E0(TDrawArea* area, int parent, int x, int y, int w, int h,
+    int Setup_4AF2E0(TDrawArea* area, int parent, int x, int y, int w, int h,
                  int a7, int font, int a9, int id);
-    void M_4B0EA0(int sound);
+    void Sound_4B0EA0(int sound);
     void Setup_4AF3A0(int text, int c0, int c1, int c2, int a5, int a6);
     void SetText_4AF510_4AF510(int a1, int text2);
     void SetBevel_4AF930(int n, int c0, int c1, int c2, int c3, int c4, int c5);
@@ -148,7 +148,7 @@ public:
     int M_4A6360(class T4A6360Panel* a1, int a2, int a3, int a4);
     int M_4A6570(int a1, int a2, int a3, int a4);
     void ApplyTextColors_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
-    void M_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
+    void Redraw_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
     int M_4A55F0(void* out, void* list, int w);   // slot +0x13C create *out (scroll bar of list, width w) + 0x4BA530 attach
     int M_4A6730(TPanel* parent, class TRIBE_Panel_Timeline** out, int a3, int a4,
                  int a5, int a6, int c7, int c8, int c9, int c10, int a11,
@@ -206,7 +206,7 @@ public:
                  class T4A5480Owner* owner, int a4, int x, int y, int w,
                  int h);
     void Set_4A64F0();
-    void M_4A6520(TPanel* child, int id, int a3);
+    void SetHelp_4A6520(TPanel* child, int id, int a3);
     int CreateScrollbar_4A5640(int parent, class T4A5640Scroll** out, int a3, int a4,
                  int a5, int x, int y, int w, int h);
     TEasy_Panel* D_4A23C0(int flags);   // 0x4A23C0 scalar deleting dtor (slot 0)

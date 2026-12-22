@@ -8,7 +8,7 @@ public:
     char f_12dc[16];  // +0x12DC (T6251Guid) aka field_12dc
     void UnlinkToLevel_42D020(int);
     int Get_42D470();
-    int M_42D580(int);
+    int PlayerState_42D580(int);
     void SetPlayerState_42D5B0(int, int);  // aka SetState_42D5B0
     char * PlayerName_42DB70(int);
     void SetSessionName_42E1E0(char *, int);

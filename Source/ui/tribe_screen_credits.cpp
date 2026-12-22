@@ -319,12 +319,12 @@ void TRIBE_Screen_Credits::Draw_4D6730()
         for (i = 0; i < 3; i++)
         {
             bg_pic_208 = pics_c00[i];
-            M_4B9B90();
+            Draw_4B9B90();
         }
         bg_pic_208 = pics_c00[0];
         field_c1c = 0;
     }
-    M_4B9B90();
+    Draw_4B9B90();
 }
 #endif
 

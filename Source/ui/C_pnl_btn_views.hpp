@@ -32,7 +32,7 @@ public:
     char pad_00[0x14c];
     int drawMode_14c;                  // +0x14C
     int field_150;                  // +0x150
-    void M_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
+    void Setup_4A0460(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     void SetSound_4AF860(int a1);
     void SetNotifyIds_4AF4B0(short a1, int a2, int a3);
     int Setup_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,

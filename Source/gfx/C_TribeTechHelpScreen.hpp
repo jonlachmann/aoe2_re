@@ -380,7 +380,7 @@ public:
     int color_1d64[13];           // +0x1D64 copies of color_1cf0 entries
     // sizeof == 0x1D98
 
-    int M_4B9B60(int a1, int a2, int a3, int a4);   // panel_ez forwarder
+    int Setup_4B9B60(int a1, int a2, int a3, int a4);   // panel_ez forwarder
     int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, int x, int y,
                       int w, int h, int a9, int a10, int a11);   // panel_ez 0x4A3D40 (slot +0x108 result)
     int Text_4A4570(TPanel* parent, void* out, int text, int x, int y, int w, int h,

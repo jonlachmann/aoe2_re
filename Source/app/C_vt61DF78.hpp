@@ -27,7 +27,7 @@ public:
 // screen/menu subobject is still alive.
 class T41B0 {
 public:
-    int M_42D210();
+    int IsPaused_42D210();
 };
 
 // Record returned by 0x41CB00 (defined where it is used, sim/C_vt62C1E0.cpp).

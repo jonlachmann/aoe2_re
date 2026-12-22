@@ -126,7 +126,7 @@ struct SGPoint { int x; int y; };
 #include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
 class SGScore { public: int Get_4A2060(); };   // the player's +0x84 score object (0x4A2060: +0x1C)
-class SGObj { public: char M_4AD440(int index); char pad[0x84]; SGScore* score_84; char pad_88[0x98 - 0x88];
+class SGObj { public: char Stance_4AD440(int index); char pad[0x84]; SGScore* score_84; char pad_88[0x98 - 0x88];
     int name_98; char pad_9c[0xa2 - 0x9c]; char state_a2;
     char pad_a3[0x154 - 0xa3]; char b154; char pad_155[0x158 - 0x155];
     struct { int f0; int id_4; }* color_158;   // +0x158 player colour (+4 = colour index)
@@ -189,7 +189,7 @@ struct SGSelObj {
     void* vptr;
 #endif
     SGOrder* M_52BDA0();          // 0x52BDA0
-    int M_52C040();               // 0x52C040
+    int HasGroup_52C040();               // 0x52C040
     int f4;                       // +0x04
     SGSelMaster* master_8;        // +0x08
     void* owner_c;                // +0x0C
@@ -279,7 +279,7 @@ public:
     void FreeAnims_5DB200();
     int M_5C07A0();
     int M_5C05A0();
-    int M_4AF9F0();
+    int GetState_4AF9F0();
     void SelectRadio_4AF870();
     void Clear_4B2AD0();
     void AddText_4B2910(int a, int b);

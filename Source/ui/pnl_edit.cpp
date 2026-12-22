@@ -465,7 +465,7 @@ void TEditPanel::ReadWindowText_4B3220()
 #endif
 
 MATCH_FUNC(0x4B32E0)
-int C_cluster_4B3220::M_4B32E0()
+int C_cluster_4B3220::GetText_4B32E0()
 {
     ((T4B3220*)this)->ReadWindowText_4B3220();
     return field_100;
@@ -792,7 +792,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
             if (parent_40 != 0)
             {
                 int a5;
-                M_4A1C10(wparam, lparam, pt, &a4, &a5);
+                Split_4A1C10(wparam, lparam, pt, &a4, &a5);
                 parent_40->MouseMove_74(x_0c + pt[0], y_10 + pt[1], a4, a5);
             }
             break;

@@ -13,7 +13,7 @@ public:
     void SetMyName_42E2F0(char* name);
     void M_4320E0(int a1);
     void M_432110(char* name);
-    int M_42D490();
+    int IsHost_42D490();
     void UpdateAllPlayers_42F0E0();
 };
 #endif

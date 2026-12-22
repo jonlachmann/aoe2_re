@@ -1160,7 +1160,7 @@ int TSavedGameList::SaveAuto_439BD0(R439840Hdr* h)
 }
 
 MATCH_FUNC(0x439C90)
-int C_cluster_439840::M_439C90(void* dst, char* str)
+int C_cluster_439840::Load_439C90(void* dst, char* str)
 {
     return ((T439840*)this)->Load_439840(dst, str);
 }

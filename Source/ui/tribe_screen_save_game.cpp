@@ -595,7 +595,7 @@ void TRIBE_Screen_Save_Game::SaveScenario_505AE0()
 {
     g_game_6645c4->M_5B44D0(0x450, 0, -1, 0);
     RGE_Game_World* w = g_game_6645c4->world_41C;
-    ((S4CGetBulk*)w->obj_6c)->M_4CE380(name_800);
+    ((S4CGetBulk*)w->obj_6c)->SetName_4CE380(name_800);
     if (!g_game_6645c4->world_41C->Save_0fc(name_800)) {
         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return;

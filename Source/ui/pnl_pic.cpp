@@ -382,7 +382,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 }
 
 MATCH_FUNC(0x4B8040)
-int T6251Pic::M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
+int T6251Pic::Setup_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
                        char* a7, int a8, int a9, int a10)
 {
     T6251PicF* f = (T6251PicF*)this;

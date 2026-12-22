@@ -220,12 +220,12 @@ inline int TRIBE_Dialog_Vote::ChatEdit_Inline_45CBA0(int a2)
     if (a2 != 0)
         return 1;
     TRIBE_Screen_Game* parent = (TRIBE_Screen_Game*)parent_40;
-    if ((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0() == 0)
+    if ((char*)((C_cluster_4B3220*)chatEdit_884)->GetText_4B32E0() == 0)
         return 1;
-    if (((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0())[0] == 0)
+    if (((char*)((C_cluster_4B3220*)chatEdit_884)->GetText_4B32E0())[0] == 0)
         return 1;
     char buf[0x44];
-    strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0());
+    strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->GetText_4B32E0());
     if (buf[0] == 0)
         return 1;
     RGE_Game_World* world = g_game_6645c4->world_41C;

@@ -649,7 +649,7 @@ void RGE_Scenario::Reset_4CE130()
 // 0x4CE380 — copy s into the +0x1050 owned string; a null s writes an empty
 // string through the existing buffer (no allocation).
 MATCH_FUNC(0x4CE380)
-void S4CGetBulk::M_4CE380(char* s)
+void S4CGetBulk::SetName_4CE380(char* s)
 {
     if (s != 0)
         strcpy(str_1050, s);

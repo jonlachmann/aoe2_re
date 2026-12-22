@@ -25,7 +25,7 @@ public:
     int code_c20;                // +0xC20
     int music_c24;                // +0xC24 music stream (-1 = none)
 
-    void M_4B9B90();              // 0x4B9B90 screen draw
+    void Draw_4B9B90();              // 0x4B9B90 screen draw
     int Idle_4D64B0();            // slot +0x4C idle: fade/picture cycle
     void Draw_4D6730();           // slot +0x30 draw
     int Key_4D67B0(int key, int a2, int alt, int ctrl, int shift); // slot +0x58

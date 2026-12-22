@@ -883,7 +883,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
             return;
         }
         field_80c[i]->M_5A6780();
-        field_80c[i]->M_4B0EA0(i + 0x1c);
+        field_80c[i]->Sound_4B0EA0(i + 0x1c);
     }
     for (i = 0; i < 9; i++)
     {
@@ -1074,12 +1074,12 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     if (text[0] == 0)
     {
         M_4A4570(this, &field_8b0, 0x241b, 0x1b8, 0x74, 0x14a, 0x14, 0xa, 0, 0, 0);
-        if (field_8b0 && field_8b0->M_4BD6A0(&rect))
+        if (field_8b0 && field_8b0->GetTextRect_4BD6A0(&rect))
         {
             field_8cc = new T6251Pic();
             if (field_8cc)
             {
-                field_8cc->M_4B8040(render_area_20, this, rect.right - field_c + 6, 0x77, 0xf, 0xe,
+                field_8cc->Setup_4B8040(render_area_20, this, rect.right - field_c + 6, 0x77, 0xf, 0xe,
                                     "circlep", 0xc4e0, 0, 1);
                 sprintf(line, GetString_4A2180(0x241c), g_str_ptr_1997_1999_64d4b0);
                 M_4A4830(this, &field_8b4, line,
@@ -1101,7 +1101,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     sprintf(line, GetString_4A2180(0x2423), g_str_ptr_1995_1999_64d4b4);
     M_4A4830(this, &field_8bc, line, 0x1b8, 0x9c, 0x14a, 0x66, 0xa, 0, 0, 1);
     M_4A4570(this, &field_8c0, 0x241e, 0x1b8, 0x107, 0x5f, 0x14, 0xa, 0, 0, 0);
-    if (field_8c0 && field_8c0->M_4BD6A0(&rect))
+    if (field_8c0 && field_8c0->GetTextRect_4BD6A0(&rect))
     {
         char* pid = REG6251->ReadString_4BE010(0, "PID");
         if (!pid)

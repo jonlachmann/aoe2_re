@@ -3629,7 +3629,7 @@ fail:
         g_notified_a_75fde0[i] = 0;
     }
     for (i = 1; i < 9; i++) {
-        if (((C_cluster_42E2F0*)comm_1B0)->M_42D580(i) == 2 || ((C_cluster_42E2F0*)comm_1B0)->M_42D580(i) == 4)
+        if (((C_cluster_42E2F0*)comm_1B0)->PlayerState_42D580(i) == 2 || ((C_cluster_42E2F0*)comm_1B0)->PlayerState_42D580(i) == 4)
             Set_422220(i, ((C_cluster_42E2F0*)comm_1B0)->M_432070(i));
     }
     for (int p = 1; p < world_41C->player_count_48; p++) {
@@ -4035,14 +4035,14 @@ fail:
         count = Get9B3_4219F0();
     for (p = 1; p <= count; p++)
     {
-        if (SLOTS_5B88C0->M_42D580(p) == 2)
+        if (SLOTS_5B88C0->PlayerState_42D580(p) == 2)
         {
             k = Get_5BAFF0(p - 1) - 1;
             if (map[k] == -1)
                 map[k] = nextId++;
             Set_422220(p, map[k] + 1);
         }
-        else if (SLOTS_5B88C0->M_42D580(p) == 4)
+        else if (SLOTS_5B88C0->PlayerState_42D580(p) == 4)
         {
             for (j = 0; j < 8; j++)
             {
@@ -4051,7 +4051,7 @@ fail:
                     found = 0;
                     for (q = 1; q < 9; q++)
                     {
-                        if (SLOTS_5B88C0->M_42D580(q) == 2 && Get_5BAFF0(q - 1) - 1 == j)
+                        if (SLOTS_5B88C0->PlayerState_42D580(q) == 2 && Get_5BAFF0(q - 1) - 1 == j)
                         {
                             found = 1;
                             break;
@@ -4076,7 +4076,7 @@ fail:
     anyHuman = 0;
     for (i = 0; i < 8; i++)
     {
-        ptype = SLOTS_5B88C0->M_42D580(i + 1);
+        ptype = SLOTS_5B88C0->PlayerState_42D580(i + 1);
         if ((ptype == 2 || ptype == 4) && setup.civ[i] != 0x1e)
             anyHuman = 1;
     }
@@ -4093,7 +4093,7 @@ fail:
         }
         if (p == 0)
             continue;
-        ptype = SLOTS_5B88C0->M_42D580(p);
+        ptype = SLOTS_5B88C0->PlayerState_42D580(p);
         idx = p - 1;
         k = Get_5BAFF0(idx) - 1;
         if (ptype == 4 || g_664568 == 1 || (g_664568 == 2 && s > 0))
@@ -4228,7 +4228,7 @@ named:
         break;
     }
     for (i = 1; i < 9; i++)
-        CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->M_42D580(i);
+        CV_I32(0x1ab8 + i * 4) = SLOTS_5B88C0->PlayerState_42D580(i);
     return QuickSave_5B9240() ? ok : 0;
 }
 #pragma function(memset, strcpy)
@@ -5675,7 +5675,7 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
         p = (T5BB930Setup*)g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
         if (p) {
             p->slot_160();
-            if (COMM_5BB930->M_42D490())
+            if (COMM_5BB930->IsHost_42D490())
                 p->StoreSettings_4FED00();
             p->UpdateSummary_4FB500();
         }

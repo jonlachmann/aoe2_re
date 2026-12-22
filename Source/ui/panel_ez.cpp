@@ -1699,12 +1699,12 @@ int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
     }
     if (font >= 0)
         fontObj = g_game_6645c4->Sound_41F6E0(font);
-    if (!(*out)->M_4AF2E0(render_area_20, parent, sx, sy, sw, sh, 3, fontObj, 1, id))
+    if (!(*out)->Setup_4AF2E0(render_area_20, parent, sx, sy, sw, sh, 3, fontObj, 1, id))
     {
         error_dc = 1;
         return 0;
     }
-    (*out)->M_4B0EA0(font);
+    (*out)->Sound_4B0EA0(font);
     T4A3DE0Color* c;
     if (style >= 0)
         c = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(style);
@@ -1746,9 +1746,9 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
     }
     if (font >= 0)
         fnt = g_game_6645c4->Sound_41F6E0(font);
-    if ((*out)->M_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 6, fnt, 1, a8))
+    if ((*out)->Setup_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 6, fnt, 1, a8))
     {
-        (*out)->M_4B0EA0(font);
+        (*out)->Sound_4B0EA0(font);
         (*out)->SetMultiState_4AF490(2);
         T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
         (*out)->Setup_4AF3A0((int)g_str_x_64DB20, f->c0, f->c1, f->c2, -1, -1);
@@ -1793,9 +1793,9 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
     }
     if (font >= 0)
         fnt = g_game_6645c4->Sound_41F6E0(font);
-    if ((*out)->M_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 2, fnt, 1, a8))
+    if ((*out)->Setup_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 2, fnt, 1, a8))
     {
-        (*out)->M_4B0EA0(font);
+        (*out)->Sound_4B0EA0(font);
         if (btn_shape_45C)
         {
             (*out)->SetInt_5AED50(6);
@@ -2611,7 +2611,7 @@ void S4ASetBulk::SetInt_4A6510(int v)
 
 // 0x4A6520 — append one triple into the three +0x498/+0x5B0/+0x6C8 tables.
 MATCH_FUNC(0x4A6520)
-void TEasy_Panel::M_4A6520(TPanel* child, int a2, int a3)
+void TEasy_Panel::SetHelp_4A6520(TPanel* child, int a2, int a3)
 {
     int& field_494 = *(int*)((char*)this + 0x494);   // next index, cap 0x46
     if (field_494 == 0x46)
@@ -2674,7 +2674,7 @@ void TEasy_Panel::ApplyTextColors_4A66A0(S4BBA00* a1)
 
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
 MATCH_FUNC(0x4A66F0)
-void TEasy_Panel::M_4A66F0(S4BBA00* a1)
+void TEasy_Panel::Redraw_4A66F0(S4BBA00* a1)
 {
     if (!a1)
         return;
