@@ -1,0 +1,152 @@
+// rge_action_bird.cpp: TU002 of the original link order (0x402990-0x402D50), medium confidence; name: inferred: core vt:0x61C62C RGE_Action_Bird.
+// Classes: vt:0x61C62C
+// Assembled by Scripts/tu_move.py from Source/app/C_vt61C62C.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/app/C_vt61C62C.cpp
+#include "C_vt61C62C.hpp"
+
+// 0x402990 — three-argument constructor wrapper with type word 0xa.
+extern char g_vt_61C62C;
+#include "app/C_vt61C524.hpp"   // base action: Init_4095A0 / Init_409600
+#include "app/C_vt61CAB4.hpp"
+
+// 0x4029C0 — five-argument constructor wrapper with fields at +0x20..+0x30.
+extern char g_vt_61C62Cf;
+
+extern int __cdecl rand_5FCA45();
+
+// Scalar deleting destructor wrappers.
+extern void __cdecl sub_5F90B0(void* p);
+
+#include "sim/C_cluster_403DC0.hpp"
+
+
+MATCH_FUNC(0x402990)
+RGE_Action_Bird* RGE_Action_Bird::Init_402990(int a1, int a2)
+{
+    Init_4095A0(a1, a2, 1);
+    *(void**)this = &g_vt_61C62C;
+    this->actionType_04 = 0xa;
+    return this;
+}
+
+MATCH_FUNC(0x4029C0)
+RGE_Action_Bird* RGE_Action_Bird::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
+{
+    Init_409600(a1, 1);
+    this->task_30 = (RGE_Task*)a2;
+    *(void**)this = &g_vt_61C62Cf;
+    this->actionType_04 = 0xa;
+    *(int*)&this->targetX_20 = a3;
+    *(int*)&this->targetY_24 = a4;
+    *(int*)&this->targetZ_28 = a5;
+    return this;
+}
+
+// 0x402A00 — slot +0x1C: nothing when the flag is 0; otherwise drive the
+// unit's +0x38 slot with its two fields and 9.0f, then set state 3.
+MATCH_FUNC(0x402A00)
+void RGE_Action_Bird::M_402A00(char a1)
+{
+    if (a1)
+    {
+        T402AF0Unit* u = ((T402AF0Unit*)actor_08);
+        ((T402AUnitVt*)u)->U_38(u->f38_38, u->f3c_3c, 9.0f);
+        SetState_4015F0(3);
+    }
+    else
+        SetState_4015F0(3);
+}
+
+// 0x402A40 — slot +0x5C: set the state byte; in states 4/2 roll a 5..10 timer
+// and notify the unit's +0x40 slot with target 0x38/0x34 (or the unit's +8
+// object's +0x18 when zero); any other state clears the action list.
+MATCH_FUNC(0x402A40)
+void RGE_Action_Bird::M_402A40(unsigned char state)
+{
+    state_0c = state;
+    int v;
+    switch (state)
+    {
+    case 6:
+        timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
+        v = ((int)task_30->procGfx_38);
+        if (v)
+            ((T402AUnitVt*)actor_08)->U_40(v);
+        else
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
+        break;
+    case 4:
+        timer_2C = (float)(rand_5FCA45() * 10 / 32767 + 5);
+        v = ((int)task_30->moveGfx_34);
+        if (v)
+            ((T402AUnitVt*)actor_08)->U_40(v);
+        else
+            ((T402AUnitVt*)actor_08)->U_40(*(int*)(((int)actor_08->master_08) + 0x18));
+        break;
+    default:
+        subActions_34->Clear_4058C0();
+        return;
+    }
+}
+
+// 0x402AF0 — slot +0x28 update: random wander (state 3 picks a map point and
+// queues a 0x61CD2C move action), waits in states 4/6 on the action list.
+MATCH_FUNC(0x402AF0)
+char RGE_Action_Bird::Update_402AF0()
+{
+    if (timer_2C > 0.0)
+        timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
+
+    switch (state_0c)
+    {
+    case 4:
+        if (timer_2C <= 0.0)
+            SetState_4015F0(6);
+        switch (subActions_34->Status_10())
+        {
+        case 1:
+        case 3:
+            SetState_4015F0(3);
+            return 0;
+        }
+        break;
+    case 6:
+        if (timer_2C <= 0.0)
+            SetState_4015F0(4);
+        switch (subActions_34->Status_10())
+        {
+        case 1:
+            SetState_4015F0(3);
+            break;
+        }
+        break;
+    case 3:
+    {
+        RGE_Map* map = actor_08->owner_0c->world_8c->map_34;
+        targetX_20 = (float)(rand_5FCA45() * map->width / 32767);
+        targetY_24 = (float)(rand_5FCA45() * map->height / 32767);
+        targetZ_28 = actor_08->world_z_40;
+        if (targetX_20 <= 0.0f)
+            targetX_20 = 1.0f;
+        if (targetX_20 > (float)(map->width - 1))
+            targetX_20 = (float)(map->width - 1);
+        if (targetY_24 <= 0.0f)
+            targetY_24 = 1.0f;
+        if (targetY_24 > (float)(map->height - 1))
+            targetY_24 = (float)(map->height - 1);
+        T402AF0Move* m = new T402AF0Move(((T402AF0Unit*)actor_08), targetX_20, targetY_24, targetZ_28, task_30->workRange_24, ((T402AF0Unit*)actor_08)->field_10);
+        if (m == 0)
+        {
+            SetState_4015F0(3);
+            return 0;
+        }
+        subActions_34->Prepend_405F00(m);
+        SetState_4015F0(4);
+        break;
+    }
+    case 1:
+        return 1;
+    }
+    return 0;
+}

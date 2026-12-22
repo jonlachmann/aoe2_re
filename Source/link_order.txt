@@ -6,7 +6,7 @@
 # no core to name it after, current = not moved yet).
 
 TU001  401000-402990  medium  Source/app/C_vt61C524.cpp(15)  [current]
-TU002  402990-402D50  medium  Source/app/C_vt61C62C.cpp(5)  [current]
+TU002  402990-402D50  medium  Source/app/rge_action_bird.cpp  [inferred: core vt:0x61C62C RGE_Action_Bird]
 TU003  402D50-4039B0  medium  Source/app/C_vt61C524.cpp(8), Source/app/C_vt61C71C.cpp(1)  [current]
 TU004  4039B0-403CF0  medium  Source/app/rge_action_explore.cpp  [inferred: core vt:0x61C800 RGE_Action_Explore]
 TU005  403CF0-405680  medium  Source/sim/C_vt61C8E4.cpp(11), Source/app/C_vt61C62C.cpp(1)  [current]

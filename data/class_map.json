@@ -220,7 +220,7 @@
     "address": "0x402A00",
     "name": "sub_402A00",
     "state": "matched",
-    "file": "Source/app/C_vt61C62C.cpp"
+    "file": "Source/app/rge_action_bird.cpp"
    },
    {
     "address": "0x409A40",
@@ -238,7 +238,7 @@
     "address": "0x402AF0",
     "name": "sub_402AF0",
     "state": "matched",
-    "file": "Source/app/C_vt61C62C.cpp"
+    "file": "Source/app/rge_action_bird.cpp"
    },
    {
     "address": "0x409A10",
@@ -316,7 +316,7 @@
     "address": "0x402A40",
     "name": "sub_402A40",
     "state": "matched",
-    "file": "Source/app/C_vt61C62C.cpp"
+    "file": "Source/app/rge_action_bird.cpp"
    }
   ],
   "extra_methods": []

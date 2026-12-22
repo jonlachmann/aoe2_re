@@ -79,7 +79,9 @@
    "0x402A00",
    "0x402A40",
    "0x402AF0"
-  ]
+  ],
+  "path": "Source/app/rge_action_bird.cpp",
+  "path_name": "inferred: core vt:0x61C62C RGE_Action_Bird"
  },
  "TU003": {
   "kind": "game",
