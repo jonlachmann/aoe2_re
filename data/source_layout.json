@@ -11276,7 +11276,9 @@
    "0x53B3D0",
    "0x53B9E0",
    "0x53BD10"
-  ]
+  ],
+  "path": "Source/game/thotkeytable_539B00.cpp",
+  "path_name": "inferred: 5 of 8 functions are THotkeyTable; TU092 holds more of the class"
  },
  "TU199": {
   "kind": "game",

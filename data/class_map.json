@@ -70986,25 +70986,25 @@
     "address": "0x539B00",
     "name": "sub_539B00",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    },
    {
     "address": "0x539C80",
     "name": "sub_539C80",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    },
    {
     "address": "0x53A1C0",
     "name": "sub_53A1C0",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    },
    {
     "address": "0x53BD10",
     "name": "sub_53BD10",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    },
    {
     "address": "0x54F0D0",
@@ -74534,19 +74534,19 @@
     "address": "0x53A960",
     "name": "sub_53A960",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    },
    {
     "address": "0x53AE30",
     "name": "sub_53AE30",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    },
    {
     "address": "0x53B3D0",
     "name": "sub_53B3D0",
     "state": "matched",
-    "file": "Source/game/C_global_6645C4.cpp"
+    "file": "Source/game/thotkeytable_539B00.cpp"
    }
   ],
   "extra_methods": []

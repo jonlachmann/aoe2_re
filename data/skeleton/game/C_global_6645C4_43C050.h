@@ -38,10 +38,10 @@ public:
     void method_029();  // sub_4E8510 [matched] — Source/ui/C_scr_game.cpp
     void method_030();  // sub_4E8880 [matched] — Source/ui/tribe_screen_campaign_game.cpp
     void method_031();  // sub_5199A0 [wip] — Source/ui/C_scr_sed.cpp
-    void method_032();  // sub_539B00 [matched] — Source/game/C_global_6645C4.cpp
-    void method_033();  // sub_539C80 [matched] — Source/game/C_global_6645C4.cpp
-    void method_034();  // sub_53A1C0 [matched] — Source/game/C_global_6645C4.cpp
-    void method_035();  // sub_53BD10 [matched] — Source/game/C_global_6645C4.cpp
+    void method_032();  // sub_539B00 [matched] — Source/game/thotkeytable_539B00.cpp
+    void method_033();  // sub_539C80 [matched] — Source/game/thotkeytable_539B00.cpp
+    void method_034();  // sub_53A1C0 [matched] — Source/game/thotkeytable_539B00.cpp
+    void method_035();  // sub_53BD10 [matched] — Source/game/thotkeytable_539B00.cpp
     void method_036();  // sub_54F0D0 [matched] — Source/sim/C_global_7409EC.cpp
     void method_037();  // sub_5B4AE0 [matched] — Source/sim/C_vt62C1E0.cpp
     void method_038();  // sub_5EA3A0 [matched] — Source/engine-late/C_vt62D238.cpp

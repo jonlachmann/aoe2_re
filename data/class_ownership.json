@@ -5720,8 +5720,9 @@
    "primary_file": "Source/ui/C_scr_game.cpp",
    "owner_files": {
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/game/C_global_6645C4.cpp": 10,
+    "Source/game/C_global_6645C4.cpp": 6,
     "Source/game/rge_command.cpp": 1,
+    "Source/game/thotkeytable_539B00.cpp": 4,
     "Source/gfx/tplayerprofile.cpp": 4,
     "Source/sim/C_global_7409EC.cpp": 1,
     "Source/sim/C_vt62C1E0.cpp": 1,
@@ -5738,6 +5739,7 @@
     "Source/engine-late/C_vt62D238.cpp",
     "Source/game/C_global_6645C4.cpp",
     "Source/game/rge_command.cpp",
+    "Source/game/thotkeytable_539B00.cpp",
     "Source/gfx/tplayerprofile.cpp",
     "Source/sim/C_global_7409EC.cpp",
     "Source/sim/C_vt62C1E0.cpp",
@@ -7686,9 +7688,9 @@
    "methods": 4,
    "owned_methods": 4,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_6645C4.cpp",
+   "primary_file": "Source/game/thotkeytable_539B00.cpp",
    "owner_files": {
-    "Source/game/C_global_6645C4.cpp": 3,
+    "Source/game/thotkeytable_539B00.cpp": 3,
     "Source/ui/C_cluster_472E50.cpp": 1
    },
    "other_files": [
