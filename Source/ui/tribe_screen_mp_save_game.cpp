@@ -196,7 +196,6 @@ struct T5002D0Find {
     unsigned long size;
     char name[260];
 };
-extern TSavedGameList* g_saved_game_list_66450c;
 MATCH_FUNC(0x5002D0)
 void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
 {

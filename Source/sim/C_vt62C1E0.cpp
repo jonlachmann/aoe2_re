@@ -529,7 +529,7 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 // Unresolved callees (lifted only).
 #include "types/ui/C_cluster_4A5CE0.h"
 
-extern int g_664514, g_664518, g_66452c, g_saved_game_list_66450c;
+extern int g_664514, g_664518, g_66452c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_75fe04[9];

@@ -326,7 +326,6 @@ typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_saved_game_list_66450c;
 extern char g_662be0[];
 #endif
 

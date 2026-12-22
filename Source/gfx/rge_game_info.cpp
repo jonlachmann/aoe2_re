@@ -119,7 +119,6 @@ class T41C330G50c { public: void D_438F00(); };
 #include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern void* g_664580;
-extern T41C330G50c* g_saved_game_list_66450c;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
 #endif

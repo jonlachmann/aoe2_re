@@ -111,7 +111,6 @@ public:
     void Default_439410(void* rec);     // 0x439410
     void SaveAuto_439BD0(void* rec);     // 0x439BD0
 };
-extern int g_saved_game_list_66450c;
 typedef void (__cdecl *Log4Fn_4266D0)(int h, int lvl, const char* fmt, int v);
 
 #include "globals.hpp"

@@ -536,7 +536,7 @@ class T4F3460 : public T4A5D40 { public: char pad_00[0x1c24]; T4F3460(int a1); }
 class T15F0 { public: char pad_00[0x17c]; int field_17c; };
 class T1B0 { public: char pad_00[0x15f0]; T15F0* field_15f0; T15F0* Get15F0() { return field_15f0; } };
 
-extern int g_664514, g_664518, g_66452c, g_saved_game_list_66450c;
+extern int g_664514, g_664518, g_66452c;
 extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
 extern unsigned char g_75ff35;
 extern int g_75fe04[9];

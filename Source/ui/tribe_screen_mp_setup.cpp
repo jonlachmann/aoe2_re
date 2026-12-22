@@ -676,7 +676,6 @@ extern char g_662be0[];
 // name, player number and checksum, copy our civ/colour/team into the
 // screen and the game object and the controls, blank the name labels,
 // refresh, then mark every saved human/computer slot's state.
-extern TSavedGameList* g_saved_game_list_66450c;
 
 typedef void (__cdecl *Log4_4F3B70)(int, int, char*, int);
 typedef void (__cdecl *Log5_4F3B70)(int, int, char*, int, int);

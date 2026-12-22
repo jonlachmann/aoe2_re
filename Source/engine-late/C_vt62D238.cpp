@@ -2338,7 +2338,6 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
 // 11.5 and the world (slot +0x70). An I/O error (0x73FE40) deletes the file;
 // mode 1 then opens it for recording (0x424110).
 extern int g_73fe40;
-extern int g_saved_game_list_66450c;
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);   // _open
 extern void __cdecl sub_4BE860(int fd);                          // _close
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);

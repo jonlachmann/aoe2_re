@@ -721,7 +721,6 @@ static inline int Usable_4EF220(T6251Ctl* c)
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_saved_game_list_66450c;
 extern char g_662be0[];
 #endif
 

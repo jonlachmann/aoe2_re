@@ -96,7 +96,6 @@ public:
 // line, then the players of records 0..4 and 5..8 (0x2654) skipping the
 // ones whose +0x0C equals the header's +0x594.
 #include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_saved_game_list_66450c;
 extern char g_662be0[];
 struct T4F2A70Player {            // 0xA0-byte player record (R439840Player)
     int used_00;                  // +0x00
@@ -140,7 +139,6 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // 0x4F30F0 — refill the saved game list: every listed game (last first) whose
 // header loads with both valid flags set goes in with its index.
 #include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_saved_game_list_66450c;
 
 // 0x4F3190 — with a saved game selected, hand its name to the main menu's
 // join path (0x4F1390) and drop this screen.

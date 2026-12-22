@@ -110,7 +110,6 @@ extern char g_662be0[];
 // name, player number and checksum, copy our civ/colour/team into the
 // screen and the game object and the controls, blank the name labels,
 // refresh, then mark every saved human/computer slot's state.
-extern TSavedGameList* g_saved_game_list_66450c;
 
 // 0x4F3B70 — slot +0x15C override (fillPlayers): with a saved game loaded,
 // show each player slot's saved number, colour, team, name and civ in the

@@ -174,7 +174,6 @@ typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern int __cdecl sub_5FCA14_ftol();
 extern void* g_664580;
-extern T41C330G50c* g_saved_game_list_66450c;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
 // The +0x20C record loop reads the table through `rp`, a named field pointer

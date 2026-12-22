@@ -348,3 +348,5 @@ class TChatLog;
 extern TChatLog* g_chat_log_664524;                         // 0x664524 chat log (game/C_cluster_422A40.hpp)
 class TCommunications_Handler;
 extern TCommunications_Handler* g_comm_handler_664520;          // 0x664520 comm handler (game/C_global_66451C.hpp; 0x41DF9A stores app+0x1B0)
+class TSavedGameList;
+extern TSavedGameList* g_saved_game_list_66450c;             // 0x66450C saved-game list (game/C_cluster_438F10.hpp)
