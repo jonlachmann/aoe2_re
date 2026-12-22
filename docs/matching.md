@@ -3454,3 +3454,43 @@ force over which variable each loop uses or the order of independent increments.
   tails, loopx, accgreedy. xaudio is a VC5 TU: the c2 tools and prioscan do not apply there; and in it a
   semantically neutral rewrite of 0x5F3740's tail (if/else instead of early return) broke the MATCH 0x5F6D60
   further down the TU (TU state), so run the whole TU after every xaudio edit.
+
+## Lessons from wave 8 (2026-12-22)
+- (agent D: tribe_action_hunt, xaudio, view, Com_hand, mp_setup, rge_command, tribe_combat_object and small
+  ui/sim TUs) **One function declared in two view classes is two call symbols, and calls to different symbols
+  never cross-jump (0x543560, 83 -> 39).** T6288B8MoveObj, T6288B8MovePt and T6288B8Attack each declared
+  `SetByte_409E10`, so case 12's `a->f3d = 1; Prepend(a); a->SetByte(1); return;` and the queue copy in case 8
+  called `?SetByte_409E10@T6288B8Attack@@..` and `..@T6288B8MoveObj@@..`: FlowOpts compares operands, jumps.sh -v
+  showed identical kinds and no @K. With the three classes deriving from S40SetBulk (one declaration,
+  C_vt6288B8.hpp) the tails merge like the original's, and the old `goto queue` workaround went away (case 4
+  got its own `mv` and queue code, merged into case 8's). scratchpad/D8/t/dupobj.py lists, per function COMDAT
+  in the .obj files, direct calls whose `_XXXXXX` address suffix appears under more than one symbol; over the
+  whole tree the WIP hits were 0x4F1440 (`Box_4A5D40`/`MessageBox_4A5D40`, `M_437C60`/`Name_437C60`), 0x449290
+  (`M_4AD440`/`Stance_4AD440`) and this one (the 0x5CA7E0 sprintf typedefs are deliberate; class names that
+  carry an address, `C_cluster_4A6990` and the `B_`/`G_` ctor views, are false positives). When the original
+  shares a tail that ours keeps twice, check that both copies call the same symbol before anything else.
+- **Arm order sets the rr phase of identical copies, and only copies with the same registers merge (0x543ED0,
+  39 -> 16).** The original cross-jumps all `SetState(1)` copies into one and all `SetState(2)` copies into
+  case 8's; ours had one copy each with eax and edx where the original needs the other order. Writing the
+  chains else-first (`else if (!M_48F970()) SetState(2); else SetState(1);`, in case 8 and case 11/15)
+  generates the SetState(2) arm before SetState(1), so the vptr picks come out edx/eax as in the original and
+  the copies merge. pickdiff showed no phase break because the merged copies were gone; read the surviving
+  copies' vptr registers in the original instead. scratchpad/D8/t/armswap.py swaps the arms of every `if (C) A
+  else B` (B not an if; == / != and ! inverted, else `!( )`) singly and greedily: over this pool's 47 WIPs it
+  found nothing beyond this function. Then a pair scan of `break` <-> `return 0;` (t/flip.py, flip2.py; most
+  single flips are no-ops) gave 16 -> 5 (case 4's timer exit and case 12's outer break as `return 0`).
+- **`short k = f; if (k == -1) k = g;` stores k in both arms; `if (f == -1) k = g; else k = f;` gives the
+  original's single store after the join (0x543ED0 16 -> 13).** The same rewrite as a ternary scored the same.
+- **`(float)sqrt(..) > x` removed a dead x87 copy (0x543560):** with the double compare C2 kept dy on the stack
+  (`fmul st(1)` and an `fstp st(0)` after the compare), the original's `fmulp` appears with the cast (80 -> 78).
+- Why short identical tails stay apart (refs/gta2_re/Scripts/flowopt/README.md, "Cost check"): a merge needs
+  the jumper's matched bytes plus the larger running total of the two jumps (grown by earlier merges into the
+  target) to exceed 20. A `mov edx,[esi]; push 8; mov ecx,esi; call [edx+0x5c]` tail is 9 bytes, so two such
+  copies merge only into a target that has already absorbed something; 0x543ED0's last two diffs (case 8's
+  `!target2_14` SetState(8), case 12's SetState(3) copy) are of this kind. A `goto` into case 7's block (decls
+  hoisted so the jump is legal) gives `jne; jmp L`, which dupB copies, not the original's `je L` (30).
+- Found nothing (record so nobody repeats): armswap over the whole pool; arm-order, `goto fail` (label in case 4,
+  at the end of case 4) and per-site forms for 0x543560's case 6 SetState(0xc) copies (pickwhatif @58-1 @62-1
+  gives them eax, but the merged copy then survives at case 6's last site where the original keeps case 4's);
+  `double`/`long double`/`register` temps and three temp-free butterfly forms for xaudio 0x5F6DB0 (185..262);
+  IV spellings for parked 0x447E00 (2).
