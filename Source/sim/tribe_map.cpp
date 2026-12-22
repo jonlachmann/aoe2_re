@@ -1372,6 +1372,10 @@ void TRIBE_Map::Dry_59B020(int x0, int y0, int x1, int y1)
 // 2026-12-21 (wave 6, 10 -> 9): the x loop steps `t++, x++` (t first). Left: the latch reloads t into edx
 // and x1 into eax (copied to ebx after the loop), ours t eax / x1 ebx; `row[x]` / `&rows[y][x]` per
 // iteration: 382 / 419, `x1 >= x`: 11.
+// 2026-12-22 wave 8 (9 -> 6): the x-loop body under `if (!IsWater(cur)) {..}` instead of `if (IsWater(cur))
+// continue;` (the latch reload of t into eax and the x1 copy to ebx are now the original's). Left: the sw
+// `bad` test keeps n/e in edx/ecx for its last term (original compares their stack homes each time);
+// `!n && !e`, `!(e || n)`: no change.
 WIP_FUNC(0x59B0E0)
 void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
@@ -1408,68 +1412,68 @@ void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain
                 M6213Tile* t = &map->rows[y][x0];
                 for (int x = x0; x <= x1; t++, x++) {
                     char cur = t->terrain;
-                    if (w->IsWater_59ABF0(cur))
-                        continue;
-                    short nw = 0, n = 0, ne = 0, e = 0, se = 0, s = 0, sw = 0, wt = 0;
-                    if (y > 0 && w->IsWater_59ABF0(t[o_n].terrain))
-                        n = 1;
-                    if (y < map->height - 1 && w->IsWater_59ABF0(t[wd].terrain))
-                        s = 1;
-                    if (x > 0 && w->IsWater_59ABF0(t[-1].terrain))
-                        wt = 1;
-                    if (x < map->width - 1 && w->IsWater_59ABF0(t[1].terrain))
-                        e = 1;
-                    if (y > 0) {
-                        if (x > 0 && w->IsWater_59ABF0(t[o_nw].terrain))
-                            nw = 1;
-                        if (x < map->width - 1 && w->IsWater_59ABF0(t[o_ne].terrain))
-                            ne = 1;
+                    if (!w->IsWater_59ABF0(cur)) {
+                        short nw = 0, n = 0, ne = 0, e = 0, se = 0, s = 0, sw = 0, wt = 0;
+                        if (y > 0 && w->IsWater_59ABF0(t[o_n].terrain))
+                            n = 1;
+                        if (y < map->height - 1 && w->IsWater_59ABF0(t[wd].terrain))
+                            s = 1;
+                        if (x > 0 && w->IsWater_59ABF0(t[-1].terrain))
+                            wt = 1;
+                        if (x < map->width - 1 && w->IsWater_59ABF0(t[1].terrain))
+                            e = 1;
+                        if (y > 0) {
+                            if (x > 0 && w->IsWater_59ABF0(t[o_nw].terrain))
+                                nw = 1;
+                            if (x < map->width - 1 && w->IsWater_59ABF0(t[o_ne].terrain))
+                                ne = 1;
+                        }
+                        if (y < map->height - 1) {
+                            if (x > 0 && w->IsWater_59ABF0(t[o_sw].terrain))
+                                sw = 1;
+                            if (x < map->width - 1 && w->IsWater_59ABF0(t[o_se].terrain))
+                                se = 1;
+                        }
+                        char bad = 0;
+                        if (pass == 0) {
+                            if (!((n && s) || (e && wt)))
+                                continue;
+                        } else {
+                            if (nw && ((ne && !n) || (e && !ne) || (sw && !wt) || (s && !sw) || (se && !s && !e)))
+                                bad = 1;
+                            if (ne && !bad && ((nw && !n) || (wt && !nw) || (se && !e) || (s && !se) || (sw && !wt && !s)))
+                                bad = 1;
+                            if (se && !bad && ((ne && !e) || (n && !ne) || (sw && !s) || (wt && !sw) || (nw && !wt && !n)))
+                                bad = 1;
+                            if (sw && !bad && ((nw && !wt) || (n && !nw) || (se && !s) || (e && !se) || (ne && !e && !n)))
+                                bad = 1;
+                            if (!bad)
+                                continue;
+                        }
+                        if (w->IsWater_59ABF0((char)terrain)) {
+                            if (!Free_59AF30(x, y))
+                                continue;
+                            SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
+                        } else {
+                            if (nw)
+                                SetTerrain_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
+                            if (n)
+                                SetTerrain_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
+                            if (ne)
+                                SetTerrain_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
+                            if (e)
+                                SetTerrain_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
+                            if (se)
+                                SetTerrain_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
+                            if (s)
+                                SetTerrain_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
+                            if (sw)
+                                SetTerrain_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
+                            if (wt)
+                                SetTerrain_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
+                        }
+                        changed = 1;
                     }
-                    if (y < map->height - 1) {
-                        if (x > 0 && w->IsWater_59ABF0(t[o_sw].terrain))
-                            sw = 1;
-                        if (x < map->width - 1 && w->IsWater_59ABF0(t[o_se].terrain))
-                            se = 1;
-                    }
-                    char bad = 0;
-                    if (pass == 0) {
-                        if (!((n && s) || (e && wt)))
-                            continue;
-                    } else {
-                        if (nw && ((ne && !n) || (e && !ne) || (sw && !wt) || (s && !sw) || (se && !s && !e)))
-                            bad = 1;
-                        if (ne && !bad && ((nw && !n) || (wt && !nw) || (se && !e) || (s && !se) || (sw && !wt && !s)))
-                            bad = 1;
-                        if (se && !bad && ((ne && !e) || (n && !ne) || (sw && !s) || (wt && !sw) || (nw && !wt && !n)))
-                            bad = 1;
-                        if (sw && !bad && ((nw && !wt) || (n && !nw) || (se && !s) || (e && !se) || (ne && !e && !n)))
-                            bad = 1;
-                        if (!bad)
-                            continue;
-                    }
-                    if (w->IsWater_59ABF0((char)terrain)) {
-                        if (!Free_59AF30(x, y))
-                            continue;
-                        SetTerrain_481AA0(map->world_8ee8, x, y, terrain, 0, 0);
-                    } else {
-                        if (nw)
-                            SetTerrain_481AA0(map->world_8ee8, x - 1, y - 1, terrain, 0, 0);
-                        if (n)
-                            SetTerrain_481AA0(map->world_8ee8, x, y - 1, terrain, 0, 0);
-                        if (ne)
-                            SetTerrain_481AA0(map->world_8ee8, x + 1, y - 1, terrain, 0, 0);
-                        if (e)
-                            SetTerrain_481AA0(map->world_8ee8, x + 1, y, terrain, 0, 0);
-                        if (se)
-                            SetTerrain_481AA0(map->world_8ee8, x + 1, y + 1, terrain, 0, 0);
-                        if (s)
-                            SetTerrain_481AA0(map->world_8ee8, x, y + 1, terrain, 0, 0);
-                        if (sw)
-                            SetTerrain_481AA0(map->world_8ee8, x - 1, y + 1, terrain, 0, 0);
-                        if (wt)
-                            SetTerrain_481AA0(map->world_8ee8, x - 1, y, terrain, 0, 0);
-                    }
-                    changed = 1;
                 }
             }
         }
