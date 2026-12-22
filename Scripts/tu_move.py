@@ -352,6 +352,26 @@ STORAGE_SKIP = re.compile(r'^\s*(typedef|class|struct|union|enum|extern|static|i
                           r'template|namespace|using|friend|const\b|#)')
 
 
+IDENT = re.compile(r'[A-Za-z_]\w*')
+
+
+def defined_name(code):
+    """The name a top-level item declares (record, typedef, function, variable), or None."""
+    t = ' '.join(code.split())
+    m = re.match(r'^(?:template\s*<[^>]*>\s*)?(?:class|struct|union|enum)\s+(?:__declspec\([^)]*\)\s*)?(\w+)', t)
+    if m:
+        return m.group(1)
+    if t.startswith('typedef'):
+        m = re.search(r'\(\s*(?:__\w+\s+)?\*\s*(\w+)\s*\)', t) or re.search(r'(\w+)\s*(?:\[[^\]]*\])?\s*;\s*$', t)
+        return m.group(1) if m else None
+    head = t.split('{', 1)[0].split('=', 1)[0]
+    m = re.search(r'([A-Za-z_][\w:~]*)\s*\(', head)
+    if m and not re.search(r'\(\s*(?:__\w+\s+)?\*', head):
+        return m.group(1).split('::')[-1] if '::' not in m.group(1) else m.group(1).split('::')[0]
+    m = re.search(r'\(\s*(?:__\w+\s+)?\*\s*(\w+)\s*\)', head) or re.search(r'(\w+)\s*(?:\[[^\]]*\])*\s*;?\s*$', head)
+    return m.group(1) if m else None
+
+
 def has_external_storage(src, idx):
     """An unmarked definition with external linkage: a global variable definition or a
     non-inline, non-static function definition (not a class/struct/typedef/extern decl)."""
@@ -545,6 +565,29 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
         consumed = len(mv) == len(ch)
         keep = [k for k in range(n) if k not in inside]
         items = decl_items(s, keep)
+        # a source that keeps functions gives the new TU only the declarations its moved
+        # functions need (by name, closed over the declarations themselves); the rest
+        # (other functions' helpers, native-only shims) stays with the functions using them
+        needed = None
+        if not consumed:
+            needed = set()
+            for _, a, b in mv:
+                needed.update(IDENT.findall(' '.join(s.code[a:b + 1])))
+            names = []
+            for kind, idx, key in items:
+                names.append(defined_name(' '.join(s.code[k] for k in idx)) if kind == 'decl' else None)
+            changed = True
+            take = set()
+            while changed:
+                changed = False
+                for i, (kind, idx, key) in enumerate(items):
+                    if kind != 'decl' or i in take:
+                        continue
+                    if names[i] is None or names[i] in needed:
+                        take.add(i)
+                        needed.update(IDENT.findall(' '.join(s.code[k] for k in idx)))
+                        changed = True
+            items = [it for i, it in enumerate(items) if it[0] != 'decl' or i in take]
         out = ['', '// ---- from %s' % os.path.relpath(s.path, ROOT)]
         macros = []
         for kind, idx, key in items:
