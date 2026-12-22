@@ -17,7 +17,7 @@ class O5AADOrd { public: char pad_0[0x169]; char b169; };
 class O5AADObj;
 #include "engine-late/C_vt62D238.hpp"   // folded: O5AADGm, O5AADWld2
 class O5AADGrp { public: char pad_0[0xc4]; int fc4; };
-class O5AADPal { public: char pad_0[0xc]; int fc; };
+#include "game/C_vt61E15C.hpp"   // folded: O5AADPal, TTechCiv
 class O5AADFound { public: char pad_0[0x38]; float f38; float f3c; };
 class O5AADList { public: O5AADFound* Find_49A920(int type, float a, float b, int c, int d, int e); };
 class O5AADAttr { public: char pad_0[0xc]; float fc; float f10; char pad_14[0x2c - 0x14]; float f2c; };
@@ -37,7 +37,7 @@ public:
     char pad_ac[0xa9];
     unsigned char b155; // 0x155 civ
     char pad_156[2];
-    O5AADPal* f158; // 0x158
+    RGE_Color_Table* f158; // 0x158
     char pad_15c[0x48];
     O5AADObj* f1a4; // 0x1a4
     O5AADObj* sel_1a8[0x28]; // 0x1a8 selection

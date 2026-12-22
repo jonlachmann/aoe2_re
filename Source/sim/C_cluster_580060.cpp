@@ -1425,7 +1425,7 @@ void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Obj
 // (the original evaluates the id first; fixed registers and frame slots too).
 #ifndef MATCHED_NATIVE
 class T583930Obj;
-struct T583930Units { T583930Obj** data; int count; };
+#include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 class T583930Obj {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C(); virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
@@ -1446,7 +1446,7 @@ public:
     RGE_Master_Static_Object* type_08;         // +0x08
     RGE_Player* owner_0c;        // +0x0C
     char pad_10[0x24 - 0x10];
-    T583930Units* units_24;       // +0x24
+    T49AD80List* units_24;       // +0x24
     char pad_28[0x48 - 0x28];
     unsigned char state_48;       // +0x48
     char pad_49[0x180 - 0x49];
@@ -1464,7 +1464,7 @@ void TribeTacticalAIModule::Garrison_583930()
     for (int i = 0; i < n; i++) {
         int id = player_f4->list_1990.AtG(i);
         T583930Obj* b = ((T583930Obj*)((T583930InfoW*)player_f4->info_f0)->world_8c->GetObject_5EA420(id));
-        if (!b || b->state_48 > 2 || !b->units_24 || b->units_24->count < 1 || b->Busy_104())
+        if (!b || b->state_48 > 2 || !b->units_24 || b->units_24->count_4 < 1 || b->Busy_104())
             continue;
         int m = player_f4->list_36d8.count;
         int found = 0;
@@ -1488,8 +1488,8 @@ void TribeTacticalAIModule::Garrison_583930()
         }
         if (found)
             continue;
-        for (int k = 0; k < b->units_24->count; k++) {
-            T583930Obj* u = b->units_24->data[k];
+        for (int k = 0; k < b->units_24->count_4; k++) {
+            T583930Obj* u = ((T583930Obj**)b->units_24->data_0)[k];
             if (u && u->f180 <= 0
                 && u->owner_0c->player_id == player_f4->info_f0->id_9c
                 && u->type_08->cls_16 != 0x3b) {

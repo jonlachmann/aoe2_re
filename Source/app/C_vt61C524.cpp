@@ -487,7 +487,7 @@ char RGE_Action_Enter::Update_403250()
     if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
     if (target_10 && target_10->objects_24 &&
-        target_10->master_08->garrison_capacity_30 <= ((T5836B0Units*)target_10->objects_24)->count_4) {
+        target_10->master_08->garrison_capacity_30 <= target_10->objects_24->count_4) {
         SetTarget_402960(0);
         SetState_4015F0(0xb);
     }
@@ -776,7 +776,7 @@ int RGE_Action_Enter::TargetPoint_403740(float* x, float* y)
     if (((RGE_Action_Object*)target_10) != 0)
     {
         if (((T5836B0Units*)target_10->objects_24) != 0 &&
-            target_10->master_08->garrison_capacity_30 <= ((T5836B0Units*)target_10->objects_24)->count_4)
+            target_10->master_08->garrison_capacity_30 <= target_10->objects_24->count_4)
         {
             *x = target_10->world_x_38;
             *y = ((RGE_Action_Object*)target_10)->world_y_3c;

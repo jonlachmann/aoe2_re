@@ -14,11 +14,11 @@ extern void __cdecl sub_5F90B0(void* p);
 
 // 0x410850 — base init (0x440A90), then this class's vtable and an empty
 // message buffer at +0xCEC.
-class B410850 { public: void Init_440A90(); };
+#include "gfx/C_vt61E948.hpp"   // folded: B410850, T440A90
 MATCH_FUNC(0x410850)
 C_vt61D524* C_vt61D524::Init_410850()
 {
-    ((B410850*)this)->Init_440A90();
+    ((TDebugLog*)this)->Init_440A90();
     *(void**)this = (void*)0x61D524;
     *((char*)this + 0xcec) = 0;
     return this;

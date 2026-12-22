@@ -3424,7 +3424,7 @@ void TribeTechHelpScreen::Draw_457760()
     render_area_20->SetClipBounds_460740(x, y, x + w, y + h);
     DrawBackgroundArt_457EC0();
     if (player_814)
-        sub_619860(player_814->civ_158->pal_0c);
+        sub_619860(player_814->civ_158->f_0C);
     else
         sub_619860(color_1cf0[0]);
     void* oldFont = 0;

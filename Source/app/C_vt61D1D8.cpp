@@ -108,7 +108,7 @@ void RGE_Action_Transport::SetState_408F90(unsigned char st)
 #include "ui/C_vt6213C0.hpp"   // folded: MapT4093F0, Map4090D0
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct G4090D0 { int field_0; int count_4; };
+#include "types/game/T5836B0Units.h"   // folded: G4090D0
 class U4090D0 {
 public:
     V8(u, 0) V8(u, 1) V8(u, 2) V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6) V8(u, 7)
@@ -119,7 +119,7 @@ public:
     char pad_08[4];
     RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x24 - 0x10];
-    G4090D0* field_24;            // +0x24
+    T5836B0Units* field_24;            // +0x24
     char M_52B840(int zone);
     int M_52BF20(int zone, float r);
 };
@@ -145,10 +145,10 @@ char RGE_Action_Transport::Update_4090D0()
     case 6: {
         int zone = M_409560();
         if (zone == -1 || ((U4090D0*)actor_08)->M_52BF20(zone, 2.0f)) {
-            if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0) {
+            if (((U4090D0*)actor_08)->field_24 && actor_08->objects_24->count_4 > 0) {
                 if (Reached_4093F0()) {
                     if (actor_08->Scatter_52B840(M_409560())) {
-                        if (((U4090D0*)actor_08)->field_24 && ((U4090D0*)actor_08)->field_24->count_4 > 0)
+                        if (((U4090D0*)actor_08)->field_24 && actor_08->objects_24->count_4 > 0)
                             actor_08->owner_0c->Notify_4AE900(actor_08->id_04, actor_08->id_04, 0x206, 0x266, 0, 0);
                     } else
                         actor_08->owner_0c->Notify_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);

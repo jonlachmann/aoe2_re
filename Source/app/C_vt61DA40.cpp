@@ -142,7 +142,7 @@ void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
 #define V41A210_S8(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); \
     virtual void p##3(); virtual void p##4(); virtual void p##5(); virtual void p##6(); \
     virtual void p##7();
-struct C_vt61DA40_InitUnit { char pad_00[0x18]; int field_18; };
+#include "app/C_vt61DA40.hpp"   // folded: C_vt61DA40_InitUnit
 #include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
@@ -157,7 +157,7 @@ int RGE_Animated_Object::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     if (!field_18) {
         field_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
         field_10 = 0;
-        ((RGE_Static_Object*)this)->SetGraphic_52A380(((C_vt61DA40_InitUnit*)field_08)->field_18);
+        ((RGE_Static_Object*)this)->SetGraphic_52A380(((int)((RGE_Animated_Object*)field_08)->field_18));
     }
 #endif
     return 1;

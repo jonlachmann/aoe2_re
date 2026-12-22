@@ -69,14 +69,11 @@ void __cdecl sub_4B9B90()
 }
 
 // 0x4B9BA0 — run the cleanup helper and report success.
-class T4A1440 {
-public:
-    void Other_4A1440();
-};
+#include "ui/C_TribePopUpHelp.hpp"   // folded: T4A1160, T4A1440
 MATCH_FUNC(0x4B9BA0)
 int TScreenPanel::M_4B9BA0()
 {
-    ((T4A1440*)this)->Other_4A1440();
+    ((TribePopUpHelp*)this)->M_4A1440();
     return 0;
 }
 

@@ -4,14 +4,11 @@
 
 // 0x595A90 — construct via helper then install vtable 0x62AF98.
 extern char g_vt_62AF98;
-class Tc462500 {
-public:
-    void Init_462500(int a1);
-};
+#include "gfx/C_vt62094C.hpp"   // folded: Tc462500
 MATCH_FUNC(0x595A90)
 TRIBE_Tech* TRIBE_Tech::Init_595A90(int a1)
 {
-    ((Tc462500*)this)->Init_462500(a1);
+    ((RGE_Tech*)this)->Init_462500(a1);
     *(void**)this = &g_vt_62AF98;
     return this;
 }

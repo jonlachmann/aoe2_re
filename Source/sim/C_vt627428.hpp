@@ -8,10 +8,7 @@
 #include "Function.hpp"
 #include "sim/C_vt627844.hpp"
 
-struct S531B00Node {
-    char pad_00[4];
-    int field_4;
-};
+#include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 
 class S535EC0Sub {
 public:

@@ -114,11 +114,7 @@ public:
 #include "app/C_vt61DDB0.hpp"   // folded: T41A820
 
 // Subobjects used by the inlined compare in 0x52AE20.
-class S52AE20A {
-public:
-    char pad_00[4];
-    int field_4;
-};
+#include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 
 #include "ui/C_vt621200.hpp"   // folded: S52AE20B, T48F860Proto
 
@@ -483,6 +479,6 @@ public:
     {
         if (!objects_24)
             return 0;
-        return ((S52AE20A*)objects_24)->field_4;
+        return objects_24->count_4;
     }
 };

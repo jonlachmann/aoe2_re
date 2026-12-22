@@ -6,10 +6,6 @@
 #include "Function.hpp"
 #include "app/C_vt61D604.hpp"
 
-class T4114F0 {
-public:
-    void Init_4114F0();
-};
 
 // Resource amount list (module base layout): +0x0C values, +0x6C count.
 class Res629AB0 {

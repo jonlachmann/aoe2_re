@@ -1332,12 +1332,7 @@ int TRIBE_Screen_Achievements::Idle_4D3070()
 }
 
 // The screen's own virtual slot +0x20 (redraw), reached through a view.
-class T4D30E0Vt {
-public:
-    virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
-    virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
-    virtual void slot_08(int a1);                               // +0x20
-};
+#include "ui/C_scr_ach.hpp"   // folded: T4D30E0Vt
 
 // 0x4D30C0 — forward four args to the shared screen input dispatcher 0x4A0CD0
 // on the same `this` (ecx passes through; the callee pops the 0x10 args).
@@ -1387,7 +1382,7 @@ void TRIBE_Screen_Achievements::SelectPage_4D30E0(int page)
         tabs_ab0[6]->SetTextColors_4BBA80(0x94edfc, 0);
         break;
     }
-    ((T4D30E0Vt*)this)->slot_08(1);
+    this->SetRedraw_20(1);
 }
 
 // 0x4D3270 — mouse move (slot +0xC0?): hovering a page tab lights it and

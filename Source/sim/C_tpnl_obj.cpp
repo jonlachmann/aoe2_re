@@ -185,13 +185,13 @@ __forceinline void T523B10::DrawBody_inl(int& full)
                 shape = icons_10c;
             }
             if (player_850)
-                sub_619860(player_850->pal_158->fc);
+                sub_619860(player_850->pal_158->f_0C);
             shape->Draw_51EFF0((TDrawArea*)area_20, x_0c + 2, y_10 + 0x21, icon, 0);
         } else if (type_968->sprite_18) {
             full = 0;
             if (type_968->sprite_18->Box_526060(&x0, &y0, &x1, &y1, 0))
                 type_968->sprite_18->Draw_525B00(0, 0, x_0c - x0 + 10, y_10 - y0 + 0x28,
-                                                 (RGE_Color_Table*)player_850->pal_158, (TDrawArea*)area_20, 0);
+                                                 player_850->pal_158, (TDrawArea*)area_20, 0);
         }
         area_20->Unlock_45FE10(0);
     }
@@ -825,7 +825,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
             } else
                 shape = field_10c;
             if (o->owner_0c->f158)
-                sub_619860(o->owner_0c->f158->fc);
+                sub_619860(o->owner_0c->f158->f_0C);
             DrawCell_5AC070((TShape*)shape, frame, x_0c + off + 0x11, off + y_10 + 0x17, 0x24, 0x24, 1);
         } else
             DrawCell_5AC070(0, -1, x_0c + 0x12, y_10 + 0x18, 0x24, 0x24, 1);
@@ -2558,7 +2558,7 @@ void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TSh
     ((TShape*)shape_114)->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     if (player && player->f158)
-        sub_619860(player->f158->fc);
+        sub_619860(player->f158->f_0C);
     int p = idx == pressed_82c && hover_found_830 ? 1 : 0;
     int d = 1;
     if ((int)shape == field_10c)

@@ -32,10 +32,6 @@ extern int __cdecl sub_4BE860(int fd, ...);
 extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
 typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
 extern int g_652acc;
-struct S4647C0App {
-    char pad_0000[0x160c];
-    int f160c;                  // +0x160C log target
-};
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4647C0)
@@ -53,7 +49,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
         sub_4BE980(fd, &version, 4);
         if (version == g_652acc || version == g_652a64 || version == g_652a5c
             || version == g_652a54) {
-            ((Fn4378C0_3)sub_4378C0)(((S4647C0App*)g_comm_handler_664520)->f160c, 5, 0x652aa4);
+            ((Fn4378C0_3)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652aa4);
             sub_4BE980(fd, &next_id_118, 4);
             sub_4BE980(fd, &index_0, 4);
             sub_4BE980(fd, &count_4, 4);
@@ -62,7 +58,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
                 items_8 = (char**)sub_5F8FF0(count_4, 4);
                 for (; i < count_4; i++)
                     items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
-                sub_4378C0(((S4647C0App*)g_comm_handler_664520)->f160c, 5, 0x652a84, i);
+                sub_4378C0(g_comm_handler_664520->log_160c, 5, 0x652a84, i);
                 sub_4BE860(fd);
             } else {
                 items_8 = 0;
@@ -440,7 +436,7 @@ void RGE_Game_Info::ReadSetup2_465120()
 MATCH_FUNC(0x465140)
 void RGE_Game_Info::Apply_465140()
 {
-    ((Fn4378C0_4)sub_4378C0)(((S4647C0App*)g_comm_handler_664520)->f160c, 5, 0x652afc, index_0);
+    ((Fn4378C0_4)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652afc, index_0);
     if (index_0 == -1) {
         T463320Slot* s = (T463320Slot*)sub_5F8F60(0x84);
         s->field_00 = 1;

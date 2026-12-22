@@ -5,10 +5,7 @@
 
 
 // 0x438C00 — forward 50 through the object at +0x104.
-class T4BEFD0 {
-public:
-    int Avg_4BEFD0(int a1);
-};
+#include "ui/S4BEF50.hpp"   // folded: T4BEFD0
 #include "game/S438C00.hpp"
 MATCH_FUNC(0x438C00)
 int S438C00::M_438C00()

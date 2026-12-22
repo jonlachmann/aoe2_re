@@ -668,7 +668,7 @@ int TribeCivilianUnitAIModule::Board_585C50(int a)
             if (d < best)
                 pick = o;
         }
-        int load = (pick && pick->objects_24) ? ((T585C50Load*)pick->objects_24)->count_4 : 0;
+        int load = (pick && pick->objects_24) ? pick->objects_24->count_4 : 0;
         if (pick && pick->master_08->garrison_capacity_30 > load) {
             unit_04->field_180 = 0x2d;
             unit_04->Order_408370(pick, pick->world_x_38, pick->world_y_3c, pick->world_z_40, 1, 3);

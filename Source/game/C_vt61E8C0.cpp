@@ -7,15 +7,12 @@
 
 // 0x43E740 — base-constructor call, own 0x61E8C0 vtable, then zero the nine
 // +0x10D4..+0x10F8 state slots.
-class T440A90 {
-public:
-    void Init_440A90();
-};
+#include "gfx/C_vt61E948.hpp"   // folded: B410850, T440A90
 
 MATCH_FUNC(0x43E740)
 C_vt61E8C0* C_vt61E8C0::M_43E740()
 {
-    ((T440A90*)this)->Init_440A90();
+    ((TDebugLog*)this)->Init_440A90();
     *(void**)this = (void*)0x61E8C0;
     field_10d4 = 0;
     field_10d8 = 0;

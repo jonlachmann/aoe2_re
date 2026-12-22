@@ -490,28 +490,16 @@ int TRIBE_Scenario::Get_5C1A40(int index)
 // attributes (player slot +0x74), the stance toward each other player from
 // the f488c row (0 -> 4, 1 -> 3, 3 -> 2, else unchanged) and the f4c8c byte.
 #include "ui/C_vt622368.hpp"
-class T5C1A50Player {             // local view kept: player vtable slot +0x74 (RGE_Player keeps a raw vptr word)
-public:
-    virtual void V00(); virtual void V04(); virtual void V08(); virtual void V0C();
-    virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
-    virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
-    virtual void V30(); virtual void V34(); virtual void V38(); virtual void V3C();
-    virtual void V40(); virtual void V44(); virtual void V48(); virtual void V4C();
-    virtual void V50(); virtual void V54(); virtual void V58(); virtual void V5C();
-    virtual void V60(); virtual void V64(); virtual void V68(); virtual void V6C();
-    virtual void V70();
-    virtual void SetAttr_74(int i, float v);   // +0x74 (0x4AC250)
-};
 MATCH_FUNC(0x5C1A50)
 void TRIBE_Scenario::Apply_5C1A50()
 {
     for (int p = 1; p < world_08->player_count_48; p++) {
-        ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(0, (float)Get_5C1990(p - 1));
-        ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(2, (float)Get_5C19B0(p - 1));
-        ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(3, (float)Get_5C1950(p - 1));
-        ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(1, (float)Get_5C1970(p - 1));
-        ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(0x38, (float)Get_5C1930(p - 1));
-        ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(9, (float)Get_5C1910(p - 1));
+        ((TRIBE_Player**)world_08->players_4c)[p]->SetAttr_4AC250(0, (float)Get_5C1990(p - 1));
+        ((TRIBE_Player**)world_08->players_4c)[p]->SetAttr_4AC250(2, (float)Get_5C19B0(p - 1));
+        ((TRIBE_Player**)world_08->players_4c)[p]->SetAttr_4AC250(3, (float)Get_5C1950(p - 1));
+        ((TRIBE_Player**)world_08->players_4c)[p]->SetAttr_4AC250(1, (float)Get_5C1970(p - 1));
+        ((TRIBE_Player**)world_08->players_4c)[p]->SetAttr_4AC250(0x38, (float)Get_5C1930(p - 1));
+        ((TRIBE_Player**)world_08->players_4c)[p]->SetAttr_4AC250(9, (float)Get_5C1910(p - 1));
         for (int j = 1; j < world_08->player_count_48; j++) {
             if (j != p) {
                 char s;

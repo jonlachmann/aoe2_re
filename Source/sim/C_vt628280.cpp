@@ -213,7 +213,7 @@ public:
     virtual void s14(); virtual void s18(); virtual void s1c(); virtual void s20(); virtual void s24();
     virtual char Has_28(RGE_Sprite* t);                   // +0x28
 };
-struct T53ECA0Group { T53ECA0Obj** items_00; int count_04; };
+#include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 class T53ECA0Obj {
 public:
     virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014();
@@ -263,7 +263,7 @@ public:
     T53ECA0Tasks* tasks_18;       // +0x18
     int pad_1c;
     T53ECA0Obj* holder_20;        // +0x20
-    T53ECA0Group* group_24;       // +0x24
+    T49AD80List* group_24;       // +0x24
     char pad_28[0x48 - 0x28];
     unsigned char state_48;       // +0x48
     void* AI_52BDA0();
@@ -405,8 +405,8 @@ char C_vt628280_53ECA0::Update_53ECA0()
             return 0;
         case 1:
         case 2: {
-            T53ECA0Group* g = unit_08->group_24;
-            if (g && g->count_04 > 0 && (target_10 = *g->items_00) != 0) {
+            T49AD80List* g = unit_08->group_24;
+            if (g && g->count_4 > 0 && (target_10 = *((T53ECA0Obj**)g->data_0)) != 0) {
                 if (unit_08->M_52B840(-1) > 0)
                     target_10->Own_4C(unit_08->player_0c);
                 SetTarget_54(0);

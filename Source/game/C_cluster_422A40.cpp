@@ -75,10 +75,6 @@ int T4ED280Global::GetDisplay_422A70()
 // to the 51-slot ring at +0x54, post 0x400/(0x17D5|0x17D6) to the window at +0,
 // and echo the line to the on-screen chat object at +0x128 (0x58A810) unless
 // the sender is muted in +0x2C. A leading ';' marks a system line (prefix 0x2F4C).
-class Tr58A810 {
-public:
-    void Show_58A810(char* text, unsigned char own);
-};
 extern int (__stdcall* g_61C32C)(void* hwnd, int msg, int w, unsigned int l); // PostMessageA
 extern char g_662BE0[];
 typedef int (__cdecl* Sprintf3_422A80)(char* buf, const char* fmt, const char* a, const char* b, const char* c);
@@ -125,7 +121,7 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
         g_61C32C(*(void**)pad_00, 0x400, 0x17d5, lineIndex_124);
     if (display_128) {
         if (player == -1 || !arr_2c[player])
-            ((Tr58A810*)display_128)->Show_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());
+            ((S58A780*)display_128)->Chat_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());
     }
     return 1;
 #else

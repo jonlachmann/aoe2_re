@@ -23,10 +23,7 @@ struct T6205D0Tile {              // 28 bytes
     char pad_18[0x1c - 0x18];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6205D0World
-struct T6205D0Master {
-    char pad_00[0x18];
-    int sprite_18;                // +0x18
-};
+#include "sim/C_vt62B0A8.hpp"   // folded: T6205D0Master
 struct T6205D0Civ {
     char pad_00[0x1c];
     unsigned char color_1c;       // +0x1C
@@ -34,7 +31,7 @@ struct T6205D0Civ {
 struct T6205D0Player {
     char pad_00[0x70];
     int master_count_70;          // +0x70
-    T6205D0Master** masters_74;   // +0x74
+    TRIBE_Master_Building_Object** masters_74;   // +0x74
     char pad_78[0x8c - 0x78];
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
@@ -117,7 +114,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
         self->sprite_10 = t->sprite_10;
         char master = 0;
         if (t->type_08->type_04 == 0x50 && t->type_08->cls_16 != 0x27 && t->type_08->f1f8 > -1) {
-            self->sprite_10 = t->owner_0c->masters_74[t->type_08->f1f8]->sprite_18;
+            self->sprite_10 = ((int)t->owner_0c->masters_74[t->type_08->f1f8]->standing_graphic_18);
             master = 1;
         }
         unsigned char saved = g_7407cc;
@@ -418,7 +415,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
         sprite_10 = t->sprite_10;
         char master = 0;
         if (t->type_08->type_04 == 0x50 && t->type_08->cls_16 != 0x27 && t->type_08->f1f8 > -1) {
-            sprite_10 = t->owner_0c->masters_74[t->type_08->f1f8]->sprite_18;
+            sprite_10 = ((int)(RGE_Sprite*)t->owner_0c->masters_74[t->type_08->f1f8]->standing_graphic_18);
             master = 1;
         }
         unsigned char saved = g_7407cc;
@@ -537,7 +534,7 @@ void RGE_Doppelganger_Object::Relink_45D580()
     if (m >= 0) {
         T6205D0Player* p = ((T6205D0Player**)owner_0c->world_8c->players_4c)[owner_b4];
         if (m < p->master_count_70) {
-            type_b0 = (TRIBE_Master_Building_Object*)p->masters_74[m];
+            type_b0 = p->masters_74[m];
             return;
         }
     }

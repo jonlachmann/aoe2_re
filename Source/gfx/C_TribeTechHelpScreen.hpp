@@ -215,7 +215,8 @@ public:
     short M_5903AB(int id);
 };
 
-struct TTechCiv { char pad_00[0xc]; int pal_0c; };   // +0x0C palette id (0x619860)
+#include "game/C_vt61E15C.hpp"   // folded: O5AADPal, TTechCiv
+// +0x0C palette id (0x619860)
 
 // Player view used by 0x451DE0 (+0x814).
 struct TTechPlayer {
@@ -224,7 +225,7 @@ struct TTechPlayer {
     char pad_ac[0x155 - 0xac];
     unsigned char civ_155;        // +0x155
     char pad_156[2];
-    struct TTechCiv* civ_158;     // +0x158 civ record (+0x0C palette id)
+    class RGE_Color_Table* civ_158;     // +0x158 civ record (+0x0C palette id)
     char pad_15c[0x168 - 0x15c];
     float f168;                   // +0x168 view x
     float f16c;                   // +0x16C view y

@@ -188,12 +188,7 @@ public:
     char pad_00[0x208];
 };
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-class S4B6AAVT {
-public:
-    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-    virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
-    virtual void V20(int a1);     // +0x20 slot
-};
+#include "ui/C_pnl_msg.hpp"   // folded: S4B6AAVT
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern void* __cdecl sub_5F8F60(int n);
@@ -235,7 +230,7 @@ tail:
         areaHeight_36c = -1;
     }
     need_restore_f7 = 1;
-    ((S4B6AAVT*)this)->V20(1);
+    this->SetRedraw_20(1);
 }
 #endif
 
@@ -274,7 +269,7 @@ void TMessagePanel::SetText_4B7EE0(int a1, int a2, int a3)
         msgParam1_30c = a2;
         msgParam2_310 = a3;
         need_restore_f7 = 1;
-        ((S4B6AAVT*)this)->V20(1);
+        this->SetRedraw_20(1);
     }
 }
 #endif

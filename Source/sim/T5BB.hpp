@@ -31,12 +31,12 @@ public:
 };
 extern "C" void sub_556D50(int a1, int a2, int a3);
 class T5BB_Unit { public: int IsPlaying_520C40(); void Stop_520BA0(); };
-class T5BB_Obj { public: void Stop_5200A0(); };
+#include "ui/C_cluster_51FB60.hpp"   // folded: T5BB_Obj
 class T5BB_Scene {
 public:
     char pad_00[0x38];
     short count_38;               // +0x38
-    T5BB_Obj** objs_3c;           // +0x3C
+    RGE_Sound** objs_3c;           // +0x3C
     char pad_40[0x48 - 0x40];
     short count_48;               // +0x48
     T5BB_Player** players_4c;     // +0x4C

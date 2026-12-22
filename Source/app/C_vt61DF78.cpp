@@ -808,7 +808,7 @@ void RGE_Base_Game::Shutdown_41EB60()
 {
     if (g_664524_41EB60)
         g_664524_41EB60->M_422DD0();
-    ((C_vt621F64*)&g_panel_system_66ea48)->M_49FFD0();
+    (&g_panel_system_66ea48)->Slot00_49FFD0();
     RGE_Game_World* w = world_41C;
     if (w && w->sounds_3c) {
         for (int i = 0; i < world_41C->sound_count_38; i++) {
@@ -2448,7 +2448,6 @@ class TRegApp { public: int M_4BE080(int a, const char* s); char* M_4BE010(int a
 class T462B50 { public: char pad[0x274]; T462B50(); };
 class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
 class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
-struct S664520App { char pad[0x160c]; int f160c; };
 struct MemStatApp { unsigned long dwLength, dwMemoryLoad, dwTotalPhys, dwAvailPhys, dwTotalPageFile, dwAvailPageFile, dwTotalVirtual, dwAvailVirtual; };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
@@ -4064,7 +4063,7 @@ int RGE_Base_Game::Setup_41BC80()
         sub_5FCE14_sprintf(buf, g_str_player_d_nfo_64D5E4, v);
     else
         strcpy(buf, g_str_player_nfo_64D5D8);
-    int k160c = ((S664520App*)g_comm_handler_664520)->f160c;   // a local: eax, not edx
+    int k160c = g_comm_handler_664520->log_160c;   // a local: eax, not edx
     sub_4378C0(k160c, 5, g_str_creating_new_rge_game_info_64D5BC);
     APPV->f1c = new T4647C0(buf);
     sub_5FCE14_sprintf(buf, g_str_s_scenario_inf_64D5AC, APPV->cfg_24->path_d44);

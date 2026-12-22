@@ -104,7 +104,7 @@ int TribeTowerUnitAIModule::Notify_588C40(S62ANote* n, unsigned long t)
             return 4;
         }
         if (unit_04->objects_24) {
-            for (int i = 0; i < ((S62AList*)unit_04->objects_24)->n_4; i++) {
+            for (int i = 0; i < unit_04->objects_24->count_4; i++) {
                 RGE_Action_Object* m = ((S62AList*)unit_04->objects_24)->p_0[i];
                 if (((TRIBE_Player*)m->owner_0c) != ((TRIBE_Player*)unit_04->owner_0c))
                     m->owner_0c->Notify_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);

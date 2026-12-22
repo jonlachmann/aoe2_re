@@ -6,7 +6,7 @@
 class RGE_Game_World;
 class RGE_Action_Object;
 class TribeTacticalAIModule;
-class O5AADPal;
+class RGE_Color_Table;
 
 class C_cluster_4AD860 {
 public:
@@ -39,7 +39,7 @@ public:
     char pad_ac[0xA9];
     unsigned char f_155;  // +0x155 aka b155
     char pad_156[0x2];
-    O5AADPal *pal_158;  // +0x158 aka f158
+    RGE_Color_Table *pal_158;  // +0x158 aka f158
     char pad_15c[0xC];
     float x;  // +0x168 aka x_168
     float y;  // +0x16C aka y_16c

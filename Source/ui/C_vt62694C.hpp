@@ -6,10 +6,7 @@
 
 #include "Function.hpp"
 
-class T4A1160 {
-public:
-    void Init_4A1160();
-};
+#include "ui/C_TribePopUpHelp.hpp"   // folded: T4A1160, T4A1440
 
 class TTextPanel;
 class TPanel;

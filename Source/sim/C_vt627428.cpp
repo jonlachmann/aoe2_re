@@ -955,7 +955,7 @@ int TRIBE_Building_Object::Diff_531B00()
 {
     if (objects_24 == 0)
         return 0;
-    return ((S531B00Node*)objects_24)->field_4 - field_1F8;
+    return objects_24->count_4 - field_1F8;
 }
 
 MATCH_FUNC(0x531F00)
@@ -3729,10 +3729,7 @@ void TRIBE_Building_Object::MulHp_533A30(float a1, char a2)
 
 // ---- batch 17: further 0x627428 slots ----
 extern unsigned char g_740960;
-struct AttachList627428 {
-    void** array_0;               // +0x00
-    int count_4;                  // +0x04
-};
+#include "ui/T49AD80List.hpp"   // folded: AttachList627428, GarList52E420, List537610, S52AE20A, S531B00Node, T53ECA0Group, T583930Units
 struct AttachOwner627428 {
     char pad_00[0x9c];
     int id_9c;                    // +0x9C
@@ -4055,7 +4052,6 @@ void TRIBE_Building_Object::Relink_52E380()
 // +0x68 counter, the type-0x68 trickle, the garrison timers and healing.
 // Returns the 0x5336C0 base result; dead objects clear their action lists.
 class RGE_Action_Object;
-struct GarList52E420 { RGE_Action_Object** array_0; int count_4; };
 class Spr52E420 {
 public:
     virtual void s0();
@@ -4082,7 +4078,7 @@ struct Master52E420 {
 struct OwnA2_52E420 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
 class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
 #define M52E420 ((Master52E420*)master_08)
-static inline int Cnt52E420(GarList52E420* l) { if (!l) return 0; return l->count_4; }
+static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 MATCH_FUNC(0x52E420)
 char TRIBE_Building_Object::Update_52E420()
 {
@@ -4164,10 +4160,10 @@ char TRIBE_Building_Object::Update_52E420()
     case 2: {
         int k;
         if (M52E420->hp_2a * 0.2f >= hp_30 && objects_24) {
-            for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--)
-                M_530460(((GarList52E420*)objects_24)->array_0[k], -1.0f, -1.0f);
-            for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--) {
-                RGE_Action_Object* u = ((GarList52E420*)objects_24)->array_0[k];
+            for (k = objects_24->count_4 - 1; k >= 0; k--)
+                M_530460(((RGE_Action_Object**)objects_24->data_0)[k], -1.0f, -1.0f);
+            for (k = objects_24->count_4 - 1; k >= 0; k--) {
+                RGE_Action_Object* u = ((RGE_Action_Object**)objects_24->data_0)[k];
                 u->M_52AF30();
                 u->Kill_408030();
             }
@@ -4182,8 +4178,8 @@ char TRIBE_Building_Object::Update_52E420()
                 owner_0C->Vt_78(3, v, 1);
                 owner_0C->Vt_78(0x64, v, 1);
             }
-            for (k = Cnt52E420((GarList52E420*)objects_24) - 1; k >= 0; k--) {
-                RGE_Action_Object* u = ((GarList52E420*)objects_24)->array_0[k];
+            for (k = Cnt52E420(objects_24) - 1; k >= 0; k--) {
+                RGE_Action_Object* u = ((RGE_Action_Object**)objects_24->data_0)[k];
                 if (u->master_08->type_04 == 0x46 && ((TRIBE_Combat_Object*)u)->field_180 > 0) {
                     if (((TRIBE_Combat_Object*)u)->field_180 <= 1) {
                         if (u->AI_52BDA0())
@@ -4194,10 +4190,10 @@ char TRIBE_Building_Object::Update_52E420()
                     }
                 }
             }
-            if (objects_24 && ((GarList52E420*)objects_24)->count_4 > 0) {
+            if (objects_24 && objects_24->count_4 > 0) {
                 int heal = M52E420->heal_204 > 0.0f ? 1 : 0;
-                for (int j = 0; j < ((GarList52E420*)objects_24)->count_4; j++) {
-                    RGE_Action_Object* u = ((GarList52E420*)objects_24)->array_0[j];
+                for (int j = 0; j < objects_24->count_4; j++) {
+                    RGE_Action_Object* u = ((RGE_Action_Object**)objects_24->data_0)[j];
                     if (heal && u->master_08->hit_points_2a > u->hp_30)
                         u->Heal_94(M52E420->heal_204);
                 }
@@ -4351,7 +4347,7 @@ public:
 #include "types/sim/T59C600Tech.h"
 struct Own52EDA0 { char pad_00[0x102c]; T59C600Tech* tech_102c; };
 class Clr52EDA0 { public: void Clear_4058C0(); };
-static inline int Cnt52EDA0(AttachList627428* l) { if (!l) return 0; return l->count_4; }
+static inline int Cnt52EDA0(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 MATCH_FUNC(0x52EDA0)
 void TRIBE_Building_Object::SetOwner_52EDA0(Owner531120* p)
 {
@@ -4401,11 +4397,11 @@ void TRIBE_Building_Object::SetOwner_52EDA0(Owner531120* p)
     if (!objects_24)
         n = 0;
     else
-        n = ((AttachList627428*)objects_24)->count_4;
+        n = objects_24->count_4;
     for (i = n - 1; i >= 0; i--)
-        M_530460((RGE_Action_Object*)((AttachList627428*)objects_24)->array_0[i], -1.0f, -1.0f);
-    for (i = Cnt52EDA0((AttachList627428*)objects_24) - 1; i >= 0; i--) {
-        AttachUnit627428* u = (AttachUnit627428*)((AttachList627428*)objects_24)->array_0[i];
+        M_530460((RGE_Action_Object*)((void**)objects_24->data_0)[i], -1.0f, -1.0f);
+    for (i = Cnt52EDA0(objects_24) - 1; i >= 0; i--) {
+        AttachUnit627428* u = (AttachUnit627428*)((void**)objects_24->data_0)[i];
         u->VE4();
         u->V70();
     }
@@ -4473,8 +4469,8 @@ void TRIBE_Building_Object::M_5306F0(int a1, int a2)
 {
     this->LeaveBuilding_5370E0(a1, a2);
     if ((unsigned char)a2) {
-        for (int i = Cnt52EDA0((AttachList627428*)objects_24) - 1; i >= 0; i--) {
-            AttachUnit627428* p = (AttachUnit627428*)((AttachList627428*)objects_24)->array_0[i];
+        for (int i = Cnt52EDA0(objects_24) - 1; i >= 0; i--) {
+            AttachUnit627428* p = (AttachUnit627428*)((void**)objects_24->data_0)[i];
             if (p->f0c->id_9c == a1) {
                 M_530460((RGE_Action_Object*)p, -1.0f, -1.0f);
                 if (p->f20) {
@@ -5704,15 +5700,14 @@ void __cdecl sub_532F10(TRIBE_Building_Object* u, float f)
 
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
 // attached object of kind 0x46 through 0x5372E0 / 0x537290.
-struct List537610 { TRIBE_Building_Object** arr; int count; };
 MATCH_FUNC(0x537610)
 void TRIBE_Building_Object::M_537610()
 {
     if (objects_24 && ((RGE_Master_Combat_Object*)master_08)->reload_time_140 > g_61C584) {
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
-            for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
-                TRIBE_Building_Object* it = ((List537610*)objects_24)->arr[i];
+            for (int i = 0; i < objects_24->count_4; i++) {
+                TRIBE_Building_Object* it = ((TRIBE_Building_Object**)objects_24->data_0)[i];
                 if (it->master_08->type_04 == 0x46)
                     it->SubRate_5372E0(&field_198, v);
             }
@@ -5726,8 +5721,8 @@ void TRIBE_Building_Object::M_537690()
     if (objects_24 && ((RGE_Master_Combat_Object*)master_08)->reload_time_140 > g_61C584) {
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
-            for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
-                TRIBE_Building_Object* it = ((List537610*)objects_24)->arr[i];
+            for (int i = 0; i < objects_24->count_4; i++) {
+                TRIBE_Building_Object* it = ((TRIBE_Building_Object**)objects_24->data_0)[i];
                 if (it->master_08->type_04 == 0x46)
                     it->AddRate_537290(&field_198, v);
             }
@@ -5776,7 +5771,7 @@ void TRIBE_Building_Object::SetType_533A80(M533A80* t)
 // player 0, and on state 3 refund the +0x16C costs into resources 0x62 and
 // 0xA4/0xA5; then the base 0x52AC50.
 struct Cost533B00 { short type; short amount; unsigned char flag; char pad; };
-struct Snd533B00 { int id; int pad; };
+#include "ui/S4781E0Entry.hpp"   // folded: Snd533B00
 struct M533B00 {
     char pad_00[4];
     unsigned char kind_4;         // +0x04
@@ -5786,7 +5781,7 @@ struct M533B00 {
     short class_16;               // +0x16
     char pad_18[0x9b - 0x18];
     unsigned char nsnd_9b;        // +0x9B
-    Snd533B00* snd_9c;            // +0x9C
+    S4781E0Entry* snd_9c;            // +0x9C
     char pad_a0[0x16c - 0xa0];
     Cost533B00 cost[3];           // +0x16C
     char pad_17e[0x1b4 - 0x17e];
@@ -5813,7 +5808,7 @@ void TRIBE_Building_Object::SetState_533B00(unsigned char state)
             sprite_list_18->Remove_41A820(snd);
         if (sprite_list_18) {
             for (int i = 0; i < master_08->damage_graphic_count_9b; i++)
-                sprite_list_18->Remove_41A820(((M533B00*)master_08)->snd_9c[i].id);
+                sprite_list_18->Remove_41A820(((int)(void*)master_08->damage_graphics_9c[i].graphic_00));
         }
         hp_30 = 0.0f;
         if (master_08->cls_16 == 0x2b) {
