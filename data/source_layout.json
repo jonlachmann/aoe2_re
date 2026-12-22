@@ -1379,6 +1379,13 @@
    "0x4116E0",
    "0x411760",
    "0x411820"
+  ],
+  "path": "Source/app/aimodule.cpp",
+  "path_name": "inferred: core vt:0x61D608 AIModule",
+  "path_left": [
+   "0x4116E0",
+   "0x411760",
+   "0x411820"
   ]
  },
  "TU030": {

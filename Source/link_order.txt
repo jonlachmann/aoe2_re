@@ -33,7 +33,7 @@ TU025  4107F0-410850  low     Source/app/informationaimodule.cpp  [inferred: cor
 TU026  410850-4108D0  medium  Source/app/tu_410850.cpp  [placeholder]
 TU027  4108D0-4113A0  medium  Source/app/tu_4108D0.cpp  [placeholder]
 TU028  4113A0-411450  medium  Source/app/tu_4113A0.cpp  [placeholder]
-TU029  411450-411840  low     Source/app/C_vt61D604.cpp(5), Source/app/free_app.cpp(2), Source/app/C_vt61D328.cpp(1), Source/app/C_vt61D6C4.cpp(1)  [current]
+TU029  411450-411840  low     Source/app/aimodule.cpp (edge functions left in place: 4116E0 free_app.cpp, 411760 free_app.cpp, 411820 C_vt61D6C4.cpp)  [inferred: core vt:0x61D608 AIModule]
 TU030  411840-411980  low     Source/app/tu_411840.cpp  [placeholder]
 TU031  411980-4119E0  low     Source/app/strategyaimodule.cpp  [inferred: core vt:0x61D6C8 StrategyAIModule]
 TU032  4119E0-411A40  low     Source/app/tacticalaimodule.cpp  [inferred: core vt:0x61D704 TacticalAIModule]

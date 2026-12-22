@@ -1,7 +1,6 @@
 #include "C_vt61D328.hpp"
 #include "globals.hpp"   // structure pass 2: named guest data
 
-
 // Scalar deleting destructor wrappers.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -530,12 +529,6 @@ void A40B4C0::Free_40B4C0()
     c_0c = 0;
 }
 #endif
-
-MATCH_FUNC(0x411590)
-int BuildAIModule::Get_411590()
-{
-    return this->field_98;
-}
 
 MATCH_FUNC(0x40A390)
 int BuildAIModule::Get_40A390()
