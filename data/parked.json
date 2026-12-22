@@ -99,7 +99,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5806B0": {
-  "file": "Source/sim/C_cluster_580060.cpp",
+  "file": "Source/sim/tribetacticalaimodule_5795F0.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "case 5 cross-jump; stack slots (w6: by before bx, player_f4 accessor, 26 -> 24)",

@@ -7,5 +7,5 @@
 class C_cluster_575C20 {
 public:
     void method_000();  // sub_575C20 [matched] — Source/sim/tribetacticalaimodule.cpp
-    void method_001();  // sub_57DD40 [matched] — Source/sim/C_vt629C5C.cpp
+    void method_001();  // sub_57DD40 [matched] — Source/sim/tribetacticalaimodule_5795F0.cpp
 };

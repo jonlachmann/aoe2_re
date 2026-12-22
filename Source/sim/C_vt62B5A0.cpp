@@ -66,18 +66,6 @@ extern void __cdecl sub_55A0D0(int a1);
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
-// 0x580920 — scan the +0x564 table of 0x18-byte strategic-number records for
-// the id at +0x00; 0x32 entries; return the record pointer or null.
-MATCH_FUNC(0x580920)
-TB5Rec40E4* TB5View40E4::FindSN_580920(int id)
-{
-    for (int i = 0; i < 0x32; ++i) {
-        if (rec_564[i].id_00 == id)
-            return &rec_564[i];
-    }
-    return 0;
-}
-
 // 0x580B20 — the dword at +0x3F8 (argument unused).
 #include "ui/C_cluster_4ED280.hpp"
 

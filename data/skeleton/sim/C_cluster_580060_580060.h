@@ -6,7 +6,7 @@
 
 class C_cluster_580060 {
 public:
-    void method_000();  // sub_580060 [matched] — Source/sim/C_cluster_580060.cpp
-    void method_001();  // sub_5800B0 [matched] — Source/sim/C_cluster_580060.cpp
-    void method_002();  // sub_580180 [matched] — Source/sim/C_cluster_580060.cpp
+    void method_000();  // sub_580060 [matched] — Source/sim/tribetacticalaimodule_5795F0.cpp
+    void method_001();  // sub_5800B0 [matched] — Source/sim/tribetacticalaimodule_5795F0.cpp
+    void method_002();  // sub_580180 [matched] — Source/sim/tribetacticalaimodule_5795F0.cpp
 };

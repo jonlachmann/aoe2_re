@@ -25,8 +25,8 @@ public:
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
     virtual void slot_015();  // slot +0x03C: sub_573F60 [matched] — Source/sim/tribetacticalaimodule.cpp
-    virtual void slot_016();  // slot +0x040: sub_579AF0 [matched] — Source/sim/C_vt629C5C.cpp
+    virtual void slot_016();  // slot +0x040: sub_579AF0 [matched] — Source/sim/tribetacticalaimodule_5795F0.cpp
     void method_000();  // sub_573360 [matched]: same object, connected by this-edge call sites — Source/sim/tribetacticalaimodule.cpp
-    void method_001();  // sub_57FD30 [matched]: same object, connected by this-edge call sites — Source/sim/C_vt629C5C.cpp
+    void method_001();  // sub_57FD30 [matched]: same object, connected by this-edge call sites — Source/sim/tribetacticalaimodule_5795F0.cpp
     void method_002();  // sub_582100 [matched]: same object, connected by this-edge call sites — Source/sim/tribetacticalaimodule_580B60.cpp
 };

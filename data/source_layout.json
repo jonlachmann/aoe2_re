@@ -13596,6 +13596,12 @@
    "0x580AF0",
    "0x580B20",
    "0x580B30"
+  ],
+  "path": "Source/sim/tribetacticalaimodule_5795F0.cpp",
+  "path_name": "inferred: 55 of 63 functions are TribeTacticalAIModule; TU236 holds more of the class",
+  "path_left": [
+   "0x580B20",
+   "0x580B30"
   ]
  },
  "TU238": {
