@@ -245,6 +245,8 @@ void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 // stores (a[0] = a[1] = a[2] = 0) are what give the reversed store order.
 // WIP: 78 instructions differ (was 81; permute: split reassigned loop counters i/k into i_s1/k_s1, comm swap slen*num).
 // W13: move k decl after i/j (73), swap is/tab decl (73); guided baseline no gain.
+// 2026-12-22 wave 9 (73): undoing the permuter's i_s1/k_s1 splits and the slen*num swap: 73..76; g defined after
+// the tab arms (so it can take s's dead home like the original's [esp+0x24]): 96.
 WIP_FUNC(0x5F5A20)
 void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
 {

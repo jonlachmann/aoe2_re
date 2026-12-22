@@ -250,6 +250,8 @@ public:
 // also sits in ebp; reusing u for v or an if(0) arm: no change.
 // 2026-12-22 wave 8 (5): v through inline helpers taking it by reference / const& / pointer (address taken)
 // still folds to ebp only (5); wave 8 sweeps: nothing.
+// 2026-12-22 wave 9 (5): the stored slot [esp+0x20] is type's home; v's store there is a home store at def,
+// so in the original v's web is homed (joined with a memory-resident variable), ours stays register-only.
 WIP_FUNC(0x546CC0)
 char TRIBE_Action_Make_Obj::Finish_546CC0()
 {

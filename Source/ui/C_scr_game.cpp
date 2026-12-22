@@ -3129,6 +3129,9 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
 #endif
 }
 
+// 2026-12-22 wave 9 (8): `int* tp = &team; *tp = ..` folds (8); `TCommandLog* q` + q->mode_540 per test 44,
+// full chains 17: C2 CSEs the mode load across the ifs unless the team stores kill it (no lea of team in the
+// original, so team is not address-taken there either).
 WIP_FUNC(0x4DD780)
 int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
 {
@@ -4143,6 +4146,9 @@ int __cdecl Compare_4E0330(const void* a, const void* b)
 // wave 7 2026-12-22 (19 -> 17): the player loop as its guard plus a do-while with `k = 1` inside the guard
 // (the binary stores i = 1 before the Get9B3 test and k = 1 after it; same calls, k is dead after the loop).
 // Left: the font pick (`push 8 / push 0xb`) and its rr picks, as above.
+// 2026-12-22 wave 9 (17): the font pick as `C ? Font(8) : Font(0xb)` or an if/else of two calls gives push-imm
+// arms with the merged call tail, but the 0xb arm first (the last test jumps to the 8 arm) and one rr pick
+// upstream: 27 (arm/condition negations are canonicalised: identical code).
 WIP_FUNC(0x4E03B0)
 void TRIBE_Screen_Game::ShowScores_4E03B0()
 {

@@ -3010,6 +3010,12 @@ int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 // W8-7: inline IsMe(o) helper (12), area arms swapped (95): no gain.
 // 2026-12-17 prio hits: o (26) must fall under vis/me (24); 14 spellings of me/area/r/o tests: no move.
 // o = 2*3*N(blk7=5) + live-through -10; only a block-7 range fewer (N 5 -> 4) or vis +2 would flip it.
+// 2026-12-22 wave 9 (8): prioscan again: _o$=24 matches (vis/me win the tie on tie 30/24). N of blk8/blk11
+// (the Unexplore call blocks, vis/me +8 each) does not move with int-returning call wrappers, d/r/me copies or
+// accessor args (all propagated); early-return/flat forms of the o/r tests: 8. Second lever found: ralog's
+// `only ebx+200 area@L (prio=9 w=2)` term (the char param needs a byte reg across the ftol call) sends o to
+// ebp; `int a = area; if (..) a = 0; .. if (!a)` (a in area's home) gives o ebx / vis ebp like the original
+// (5, but movsx + dword store/test): find a spelling that keeps area a byte in memory without that term.
 WIP_FUNC(0x52B110)
 void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
 {

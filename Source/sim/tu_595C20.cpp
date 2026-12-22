@@ -229,6 +229,9 @@ void C_vt62B024::Save_595E70(int fd)
 // The original's early `xor esi,esi` (pick = 0 before the r == 0 test) is also not reproduced.
 // close-WIP 2026-12-18: for/while + break loops (50; 3 epilogue copies with t in ecx/edx/eax), `if (r) do..while`
 // without the r == 0 goto, pick direct or via pick_s1, with for/while/goto scan (49/49/50/48/7): no drop.
+// 2026-12-22 wave 9 (7): `pick = 0; if (r != 0) { do .. while (r); }` (no `goto store`) gives the original's
+// early `xor esi,esi` (pick = 0 in the entry block, the r == 0 edge threaded past the pick test) but this/#0
+// swap (this -53 > #0 -55, ralog; 48 with goto scan, do-while, for, while(1)); pick_s1 inside the if: back to 7.
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {

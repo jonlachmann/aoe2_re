@@ -166,6 +166,8 @@ static inline unsigned char* DibBits(TBmpInfoHdr* p)
 // cached; sdir cached in ecx after the flip; stride/dir locals in the a1/a3/
 // a14/a16 homes, ours permuted). permute --climb 8: no change.
 // WIP: 94 instructions differ (was 108; permute: moved dstride *= ddir before s block (dstride unused in s computation); cleaned neutral if->ternary/tmp1, pad1, compound expansion, and sdir/sheight decl reorder). Left: register/scheduling differences.
+// 2026-12-22 wave 9 (96): the original multiplies sstride*sdir before dstride*ddir after the s pointer;
+// moving `dstride *= ddir` there (5 orders): 109..110, so the permuter's hoist stays for now.
 WIP_FUNC(0x445850)
 void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int y, int w, int h,
                          int sbmp, unsigned char* sbits, int sx, int sy, int sw, int sh,

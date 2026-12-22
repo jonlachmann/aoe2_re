@@ -2005,6 +2005,10 @@ void TRIBE_Building_Object::PierceArmor_535020(short* a, short* b)
 // to y0/x0 at their loop uses are copy-propagated (all 25 subsets 5), loopx/swap2 no gain.
 // 2026-12-22 wave 7 (5): i/j/t declared outside the loops, `int i = x0; for (; ..)`: 5; wave-7 sweeps (loopx, swapadj,
 // declmove, self, accx5, slot): no gain.
+// 2026-12-22 wave 9 (5): the original reloads y0 into edx in loop 1's latch so the exit's `lea ebp,[edx+1]`
+// (j = y0 + 1) needs no reload; ours reloads at the head (entry jumps over it) and again after the loop.
+// cwgreedy/ifswap/armswap/elsewrap: nothing (an else-wrap of the second terrain test scored 3 but skipped
+// it whenever V24 succeeded: logic change, rejected).
 WIP_FUNC(0x5350A0)
 void TRIBE_Building_Object::M_5350A0()
 {
@@ -2421,6 +2425,10 @@ int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y
 // steps/n reuse, loop forms, decl orders, permute 6x40).
 // W7-6: SymPad scan 0..63, fs/(float) casts, an int copy of steps, explicit
 // counter forms (steps..0, 1..steps, function-scope i): no change.
+// 2026-12-22 wave 9 (2): listing: ours fild's from steps' own home (-4, stored at its def); the original
+// stores ecx to a conversion temp in the ay/angle slot (-32) and writes steps' home only in the loop
+// preheader ([esp+0x50]): steps stays a register range there (same 'home store at def' as 0x575F30).
+// angle block-scoped with the loop: 4.
 WIP_FUNC(0x536450)
 int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
 {
