@@ -162,7 +162,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt6291AC` | sim | 0x6291AC | Source/app/rge_action.cpp | Source/sim/tribe_action_trade.cpp | 25/25 |
 | `C_vt629294` | sim | 0x629294 | Source/app/rge_action.cpp | Source/app/rge_action_attack.cpp, Source/sim/tribe_action_unpack_attack.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
 | `C_vt629374` | sim | 0x629374 | Source/app/rge_action.cpp | Source/sim/tribe_action_build.cpp, Source/sim/tribe_action_trade.cpp, Source/sim/tribe_action_transform.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
-| `C_vt629458` | sim | 0x629458 | Source/app/rge_action.cpp | Source/sim/C_vt629458.cpp, Source/sim/tribe_action_build.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
+| `C_vt629458` | sim | 0x629458 | Source/app/rge_action.cpp | Source/sim/tribe_action_build.cpp, Source/sim/tribe_action_gen_wonder_victory.cpp, Source/sim/tu_5C5330.cpp | 25/25 |
 | `C_vt6295D8` | sim | 0x6295D8 | Source/app/rge_action_object.cpp | Source/app/aimodule.cpp, Source/app/buildaimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/tribebuildaimodule.cpp, Source/ui/C_pnl_edit.cpp | 19/19 |
 | `C_vt6296A0` | sim | 0x6296A0 | Source/app/tu_40B6B0.cpp | Source/app/aimodule.cpp, Source/app/rge_action_object.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/tribeconstructionaimodule.cpp, Source/ui/C_pnl_edit.cpp | 24/24 |
 | `C_vt62983C` | sim | 0x62983C | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/aimodule.cpp, Source/app/tu_40A190.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_cluster_55FA40.cpp, Source/ui/C_pnl_edit.cpp | 16/16 |

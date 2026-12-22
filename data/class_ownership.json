@@ -4266,13 +4266,13 @@
    "primary_file": "Source/app/rge_action.cpp",
    "owner_files": {
     "Source/app/rge_action.cpp": 17,
-    "Source/sim/C_vt629458.cpp": 5,
     "Source/sim/tribe_action_build.cpp": 1,
+    "Source/sim/tribe_action_gen_wonder_victory.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 2
    },
    "other_files": [
-    "Source/sim/C_vt629458.cpp",
     "Source/sim/tribe_action_build.cpp",
+    "Source/sim/tribe_action_gen_wonder_victory.cpp",
     "Source/sim/tu_5C5330.cpp"
    ],
    "staged_files": [],

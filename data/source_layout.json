@@ -12534,6 +12534,13 @@
    "0x54D2C0",
    "0x54D820",
    "0x54DDE0"
+  ],
+  "path": "Source/sim/tribe_action_gen_wonder_victory.cpp",
+  "path_name": "inferred: core vt:0x629458 TRIBE_Action_Gen_Wonder_Victory",
+  "path_left": [
+   "0x54D2C0",
+   "0x54D820",
+   "0x54DDE0"
   ]
  },
  "TU224": {

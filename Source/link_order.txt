@@ -227,7 +227,7 @@ TU219  54AB40-54AFE0  low     Source/sim/tribe_action_make_tech.cpp  [inferred: 
 TU220  54AFE0-54BF70  medium  Source/sim/tribe_action_trade.cpp  [inferred: core vt:0x6291AC TRIBE_Action_Trade]
 TU221  54BF70-54C6B0  medium  Source/sim/tribe_action_unpack_attack.cpp  [inferred: core vt:0x629294 TRIBE_Action_Unpack_Attack]
 TU222  54C6B0-54CC60  medium  Source/sim/tribe_action_transform.cpp  [inferred: core vt:0x629374 TRIBE_Action_Transform]
-TU223  54CC60-54DE00  low     Source/sim/C_vt629458.cpp(7), Source/sim/C_cluster_54D2C0.cpp(3)  [current]
+TU223  54CC60-54DE00  low     Source/sim/tribe_action_gen_wonder_victory.cpp (edge functions left in place: 54D2C0 C_cluster_54D2C0.cpp, 54D820 C_cluster_54D2C0.cpp, 54DDE0 C_cluster_54D2C0.cpp)  [inferred: core vt:0x629458 TRIBE_Action_Gen_Wonder_Victory]
 TU224  54DE00-54FD40  low     Source/sim/C_global_7409EC.cpp(53), Source/sim/C_cluster_54E420.cpp(1), Source/sim/C_cluster_54E580.cpp(1), Source/sim/C_cluster_54E750.cpp(1)  [current]
 TU225  54FD40-5502B0  low     Source/sim/tribebuildaimodule.cpp  [inferred: core vt:0x6295D8 TribeBuildAIModule]
 TU226  5502B0-550900  low     Source/sim/tu_5502B0.cpp  [placeholder]
