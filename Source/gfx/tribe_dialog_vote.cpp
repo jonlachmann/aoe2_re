@@ -346,7 +346,7 @@ public:
     virtual void v58();
     virtual void v59();
     virtual void QueryPoint_F0();
-    virtual void v61();
+    virtual void GetDesignH_F4();
     virtual void F8_45C2F0(int msg);
 };
 

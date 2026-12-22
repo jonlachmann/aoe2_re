@@ -167,8 +167,8 @@ public:
     virtual void Vt_58();
     virtual void Vt_59();
     virtual void QueryPoint_F0();
-    virtual void Vt_61();
-    virtual void Vt_62();
+    virtual void GetDesignH_F4();
+    virtual void GetDesignW_F8();
     virtual void Dispatch_fc(int a1);
 };
 
@@ -264,22 +264,22 @@ public:
     virtual void Vt_58();
     virtual void Vt_59();
     virtual void QueryPoint_F0();
-    virtual void Vt_61();
-    virtual void Vt_62();
+    virtual void GetDesignH_F4();
+    virtual void GetDesignW_F8();
     virtual void Dispatch_fc();
-    virtual void Vt_64();
-    virtual void Vt_65();
-    virtual void Vt_66();
-    virtual void Vt_67();
-    virtual void Vt_68();
-    virtual void Vt_69();
+    virtual void SetDesignSize_100();
+    virtual void CreateButtonFromIds_104();
+    virtual void CreateButton_108();
+    virtual void CreateShapeButton_10C();
+    virtual void CreateShapeButton2_110();
+    virtual void CreateTextFromId_114();
     virtual void Vt_70();
-    virtual void Vt_71();
+    virtual void CreateText_11C();
     virtual void Vt_72();
     virtual void Vt_73();
     virtual void Vt_74();
-    virtual void Vt_75();
-    virtual void Vt_76();
+    virtual void CreateInput_12C();
+    virtual void CreateEdit_130();
     virtual void CreateDropDown_134();
     virtual void Vt_78();
     virtual int Dispatch_13c(int a1, int a2, int a3, int a4, int a5,

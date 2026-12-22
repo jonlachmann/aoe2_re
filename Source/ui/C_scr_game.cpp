@@ -40,9 +40,9 @@ extern int g_game_sound_id_740680;
 
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
-    virtual void s00();
+    virtual void Delete_00();
     virtual int Setup_04(int area, G4D70Pnl* parent, int a3, int a4, int a5, int a6, int a7);
-    virtual void s08(); virtual void s0c(); virtual void s10();
+    virtual void s08(); virtual void s0c(); virtual void SetColor_10();
     virtual void Show_14(int on);
 
     void SetTextColors_4AF800(int a, int b, int c);
