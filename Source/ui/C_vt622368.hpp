@@ -9,8 +9,8 @@
 #include "guest_ptr.hpp"
 
 class T5DDB90;
-class C_vt627094;
-class C_vt622368;
+class RGE_Static_Object;
+class RGE_Player;
 class C_cluster_46BE70;
 class S4AC9Sub {
 public:
@@ -42,7 +42,7 @@ public:
     virtual void V10(int a, short b);
     virtual void V14(int stream);
     virtual void V18();
-    virtual C_vt627094* V1C(void* owner, float x, float y, float z);   // master +0x1C: make a unit (0x479210)
+    virtual RGE_Static_Object* V1C(void* owner, float x, float y, float z);   // master +0x1C: make a unit (0x479210)
 };
 class S622368ObjVT2 {
 public:
@@ -203,12 +203,13 @@ struct S622368Obj {
 };
 
 // engine: RGE_Player (per-player object: attributes, master-object table, object lists, diplomacy, selection, commands)
-class C_vt622368 {
+// vtable 0x622368 (was C_vt622368)
+class RGE_Player {
 public:
     // Virtual slots, vtable 0x622368 (83; docs/player_vtable.md, Scripts/types/vslots.py --family player).
     // A slot whose base entry is this class's own body is declared under the body's name; shared stubs
     // and other classes' bodies are Slot_<OFF>. TRIBE_Player (C_vt62B5A0) overrides keep their _ADDR names.
-    virtual C_vt622368* D_4AA5E0(int flags);                                         // +0x000 (TRIBE 59C5E0 D_59C5E0) 0x4AA5E0 scalar deleting dtor
+    virtual RGE_Player* D_4AA5E0(int flags);                                         // +0x000 (TRIBE 59C5E0 D_59C5E0) 0x4AA5E0 scalar deleting dtor
     virtual void SetState_4AACE0(char a1);                                           // +0x004 (TRIBE 59E1F0 SetState_59E1F0) status change
     virtual void M_4AAE60(int a1);                                                   // +0x008
     virtual void Slot_00C();                                                         // +0x00C 4237A0 Nop_4237A0 (shared stub)
@@ -249,7 +250,7 @@ public:
     virtual void Notify_4ACFC0(short id, short cls, int a, short b);                 // +0x098 (TRIBE 5A3480 M_5A3480)
     virtual void Notify_4AD150(short id, short cls, int a, short b);                 // +0x09C (TRIBE 5A3500 M_5A3500)
     virtual void M_4AD2E0(short a1, short a2);                                       // +0x0A0 (TRIBE 5A3580 M_5A3580) table/list notify
-    virtual C_vt627094* M_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
+    virtual RGE_Static_Object* M_4AD4F0(int id, float x, float y, float z, int d);                     // +0x0A4 (TRIBE 59E600 Make_59E600)
     virtual bool GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4, short a5, short a6, char a7, char a8); // +0x0A8
     virtual void Slot_0AC();                                                         // +0x0AC 4378C0 M_4378C0 (shared stub); TRIBE 5A2640 Flags_5A2640
     virtual int Slot_0B0(int a1, int a2, int a3, int a4, int a5, int* cursor, int* help); // +0x0B0 4ADF90 M_4ADF90 (static __stdcall M_4ADF90 below: same stack frame, ignores ecx); TRIBE 5A2800 GetHelp_5A2800
@@ -318,7 +319,7 @@ public:
     S622368List* list_80;         // +0x80
     void* score_84;               // +0x84, subobject pointer
     T5DDB90* visible_88;            // +0x88 owned 0x38 object (4AE910/4AE920)
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     S45DB50* field_90;            // +0x90 owner object (0x45DB50 Update_45DB50)
     class C_global_772278* obj_94; // +0x94 (world 0x5E5CF0 calls its Refresh_437030)
     GPTR(char) str_98;            // +0x98 name string read by 4AB560

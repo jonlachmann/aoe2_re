@@ -88,7 +88,7 @@ MATCH_FUNC(0x54C7D0)
 C_vt629374_54C7D0::~C_vt629374_54C7D0()
 {
     if (unit_08->Get_52BDA0()) {
-        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
         u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
@@ -98,19 +98,19 @@ C_vt629374_54C7D0::~C_vt629374_54C7D0()
 // targets and goal; 11 / 4 queue a 0x44 move to the goal point (0x4073F0) /
 // to the target (0x407460, goal = target position) on the +0x34 list (state
 // 0xD when it cannot be built); 1 and 13 set the master's task.
-class T54C850Map { public: class C_vt627094* M_49A920(int a1, float x, float y, int a4, int a5, class C_vt627094* u); };
+class T54C850Map { public: class RGE_Static_Object* M_49A920(int a1, float x, float y, int a4, int a5, class RGE_Static_Object* u); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "sim/C_vt627094.hpp"   // folded: T54CAB0Target, T54C850Unit
 class T54C850Move {
 public:
-    T54C850Move(C_vt627094* unit, C_vt627094* target, float range, int a4);
+    T54C850Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T54C850Move3 {
 public:
-    T54C850Move3(C_vt627094* unit, float x, float y, float z, float range, int a6);
+    T54C850Move3(RGE_Static_Object* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -121,7 +121,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        SetTarget_402960((C_vt61CE24*)((T54C850Map*)((C_vt627094*)actor_08)->owner_0c->list_78)->M_49A920(0x6d, actor_08->world_x_38, ((C_vt627094*)actor_08)->world_y_3c, 1, 2, actor_08));
+        SetTarget_402960((RGE_Action_Object*)((T54C850Map*)((RGE_Static_Object*)actor_08)->owner_0c->list_78)->M_49A920(0x6d, actor_08->world_x_38, ((RGE_Static_Object*)actor_08)->world_y_3c, 1, 2, actor_08));
         if (target_10) {
             SetState_4015F0(4);
             return;
@@ -137,7 +137,7 @@ void C_vt629374::SetState_54C850(unsigned char s)
         targetZ_28 = -1.0f;
         return;
     case 11: {
-        T54C850Move3* a = new T54C850Move3(((C_vt627094*)actor_08), targetX_20, targetY_24, targetZ_28, 0, 0);
+        T54C850Move3* a = new T54C850Move3(((RGE_Static_Object*)actor_08), targetX_20, targetY_24, targetZ_28, 0, 0);
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -149,10 +149,10 @@ void C_vt629374::SetState_54C850(unsigned char s)
     case 4: {
         if (target_10) {
             targetX_20 = target_10->world_x_38;
-            targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
+            targetY_24 = ((RGE_Action_Object*)target_10)->world_y_3c;
             targetZ_28 = target_10->world_z_40;
         }
-        T54C850Move* a = new T54C850Move(((C_vt627094*)actor_08), target_10, 0, 0);
+        T54C850Move* a = new T54C850Move(((RGE_Static_Object*)actor_08), target_10, 0, 0);
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -188,10 +188,10 @@ public:
     virtual void u_20(); virtual void u_21(); virtual void u_22();
     virtual void SetType_408010(int v);         // +0x5C 0x408010
     V8(u, 3) V8(u, 4) V8(u, 5) V8(u, 6)
-    virtual void M_52AE50(C_vt627094* t, unsigned char a2);  // +0xE0 0x52AE50 (ret 8)
+    virtual void M_52AE50(RGE_Static_Object* t, unsigned char a2);  // +0xE0 0x52AE50 (ret 8)
     int id_04;                            // +0x04
     char pad_08[4];
-    C_vt622368* owner_0c;                    // +0x0C
+    RGE_Player* owner_0c;                    // +0x0C
     char pad_10[0x180 - 0x10];
     int field_180;                        // +0x180
 };
@@ -201,13 +201,13 @@ public:
     virtual void a_16(); virtual void a_17(); virtual void a_18(); virtual void a_19();
     virtual void a_20();
     virtual void V_54(int a);             // +0x54 0x409AD0
-    virtual void V_58(C_vt627094* t);  // +0x58 0x409B50
+    virtual void V_58(RGE_Static_Object* t);  // +0x58 0x409B50
     virtual void SetState_5C(unsigned char st);  // +0x5C 0x54C850
     char pad_04[4];
     U54CAB0* unit_08;                     // +0x08
     unsigned char state_0c;               // +0x0C
     char pad_0d[3];
-    C_vt627094* target_10;             // +0x10
+    RGE_Static_Object* target_10;             // +0x10
     char pad_14[0x18 - 0x14];
     int target_id_18;                     // +0x18
     int field_1c;                         // +0x1C
@@ -227,7 +227,7 @@ char C_vt629374::Update_54CAB0()
 {
     A54CAB0* self = (A54CAB0*)this;
     if (self->target_id_18 != -1) {
-        C_vt627094* u = self->unit_08->owner_0c->world_8c->GetObject_5EA420(self->target_id_18);
+        RGE_Static_Object* u = self->unit_08->owner_0c->world_8c->GetObject_5EA420(self->target_id_18);
         if (u == 0) {
             self->V_54((int)u);
             if (self->state_0c != 2) {

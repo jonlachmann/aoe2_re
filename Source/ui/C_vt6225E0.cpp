@@ -51,13 +51,13 @@ public:
     virtual void vslot_00(int a1);
     ~B4B11A0();                   // 0x4A2C00
     char pad_04[0x40 - 4];
-    C_vt621F6C* field_40;         // +0x40 parent panel
+    TPanel* field_40;         // +0x40 parent panel
     char pad_44[0x7e4 - 0x44];
 };
 class C_vt6225E0_4B11A0 : public B4B11A0 {
 public:
     int field_7e4;                // +0x7E4
-    C_vt621F6C* field_7e8;        // +0x7E8 panel to refocus on close
+    TPanel* field_7e8;        // +0x7E8 panel to refocus on close
     virtual void vslot_00(int a1);
     ~C_vt6225E0_4B11A0();
 };
@@ -84,10 +84,10 @@ C_vt6225E0* C_vt6225E0::D_4B0F80(int flags)
 // +0x7E8) and become the system's +0x0C panel. A failed setup flags +0xDC.
 #include "ui/C_vt6258F8.hpp"   // C_vt622744 drop-down
 MATCH_FUNC(0x4B0FA0)
-int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
+int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
                              char* pic, int picId, int a7)
 {
-    C_vt622744* drop = (C_vt622744*)g_66EA48.GetFocusPanel_47DA00();
+    TDropDownPanel* drop = (TDropDownPanel*)g_66EA48.GetFocusPanel_47DA00();
     if (drop && drop->panel_type_f2 == 6)
         drop->SetDropState_4B1E60(1);
     owner_7ec = owner;
@@ -119,7 +119,7 @@ int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
 // 0x4B10C0 — slot +0x15C: the same centred setup without a picture, then
 // slot +0x10 with a5 before the focus hand-over.
 MATCH_FUNC(0x4B10C0)
-int C_vt6225E0::Setup_4B10C0(TDrawArea* area, C_vt621F6C* owner, int w, int h,
+int C_vt6225E0::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
                              int a5, int a6)
 {
     owner_7ec = owner;

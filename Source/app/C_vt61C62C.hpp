@@ -9,7 +9,7 @@
 #include "ui/C_vt6213C0.hpp"   // folded: T402AF0Map
 class T402AF0Ref;
 #include "engine-late/C_vt62D238.hpp"   // folded: T402AF0World
-class T402AF0Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
+class T402AF0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class T402AF0Unit {
 public:
     int vtable_00;
@@ -62,7 +62,7 @@ public:
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61C62C_Base
-class C_vt61C62C : public C_vt61D2C0 {
+class C_vt61C62C : public RGE_Action {
 public:
     void M_402A00(char a1);   // slot body (the slot is the base's)
     void M_409AD0(T402AF0Unit* t);   // slot body (the slot is the base's)

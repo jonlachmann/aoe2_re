@@ -43,7 +43,7 @@ public:
     T628FE4List* objects_78;      // +0x78
     char pad_7c[0x88 - 0x7c];
     T628FE4Vis* vis_88;           // +0x88
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int f9c;                      // +0x9C
     char pad_a0[0xa8 - 0xa0];
@@ -79,7 +79,7 @@ public:
     virtual void bx0(); virtual void bx1();
     virtual void Notify_A8(T628FE4Obj* o, float x, float y, float z); // +0xA8
     int id_04;
-    C_vt620C7C* master_08;     // +0x08
+    RGE_Master_Action_Object* master_08;     // +0x08
     T628FE4Player* owner_0c;      // +0x0C
     char pad_10[0x20 - 0x10];
     T628FE4Obj* holder_20;        // +0x20
@@ -117,7 +117,7 @@ public:
     }
 };
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628FE4_Base
-class C_vt628FE4 : public C_vt61D2C0 {
+class C_vt628FE4 : public RGE_Action {
 public:
     char Update_549B20();         // slot +0x28
     void Scan_54A7B0();           // claim nearby 0x252 objects

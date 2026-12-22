@@ -6,12 +6,13 @@
 #include "ui/C_vt622060.hpp"
 
 // "Multiplayer Wait Screen" (panel_ez; ctor 0x4FFC10, dtor 0x4FFD70).
-class C_vt625A6C : public C_vt622060 {
+// vtable 0x625A6C (was C_vt625A6C)
+class TRIBE_Screen_MP_Wait : public TEasy_Panel {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* text_7e4;        // +0x7E4 full-screen text
-    C_vt621F6C* field_7e8;        // +0x7E8
-    C_vt621F6C* x_btn_7ec;        // +0x7EC hidden-frame button (id 0x3EA)
-    C_vt625A6C* D_4FFD50(int flags);   // 0x4FFD50 scalar deleting dtor (slot 0)
-    int Notify_4FFE20(C_vt621F6C* who, int code, int a3, int a4);   // slot +0xC4
+    TPanel* text_7e4;        // +0x7E4 full-screen text
+    TPanel* field_7e8;        // +0x7E8
+    TPanel* x_btn_7ec;        // +0x7EC hidden-frame button (id 0x3EA)
+    TRIBE_Screen_MP_Wait* D_4FFD50(int flags);   // 0x4FFD50 scalar deleting dtor (slot 0)
+    int Notify_4FFE20(TPanel* who, int code, int a3, int a4);   // slot +0xC4
 };

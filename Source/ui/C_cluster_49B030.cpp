@@ -143,7 +143,7 @@ struct TObUnit {
     char pad_00[4];
     int id_4;                             // +0x04
     C_vt621200* type_8;                      // +0x08
-    C_vt622368* owner_C;                    // +0x0C
+    RGE_Player* owner_C;                    // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                           // +0x38
     float y_3C;                           // +0x3C
@@ -408,7 +408,7 @@ void C_cluster_49B030::Reset_49B060()
 // quadtree levels (cell size 0x1000 halved to fit 2*max(w,h), down to 8) and
 // the xor-to-level table, the helper and four spare nodes.
 MATCH_FUNC(0x49B1D0)
-char C_cluster_49B030::Init_49B1D0(C_vt62D238* w)
+char C_cluster_49B030::Init_49B1D0(RGE_Game_World* w)
 {
     world_4 = w;
     width_8 = w->map_34->width;
@@ -527,7 +527,7 @@ char C_cluster_49B030::Free_49B4D0()
 MATCH_FUNC(0x49B5E0)
 char C_cluster_49B030::Terrain_49B5E0()
 {
-    C_vt6213C0* map = world_4->map_34;
+    RGE_Map* map = world_4->map_34;
     for (int y = 0; y < height_C; y++) {
         TObTile* t = ((TObTile**)map->rows)[y];
         int* row = rows_1C[y];
@@ -1096,7 +1096,7 @@ char C_cluster_49B030::Any_49C760(int row, unsigned int a2, int* ids, int nids)
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((C_vt627094*)it->unit_8)->Slot_2E0(this->filter_1FC))
+            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(this->filter_1FC))
             continue;
         char ok;
         unsigned char kind = it->cls_4;
@@ -1159,7 +1159,7 @@ char C_cluster_49B030::AnyPoint_49C960(int row, unsigned int a2, int* ids, int n
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((C_vt627094*)it->unit_8)->Slot_2E0(this->filter_1FC))
+            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(this->filter_1FC))
             continue;
         return 1;
     }
@@ -1458,7 +1458,7 @@ char C_cluster_49B030::Collect_49D460(int row, int a2, int* n, TObNode** out, in
                 continue;
         }
         if (this->filter_1FC != -2 && it->unit_8 != 0 &&
-            ((C_vt627094*)it->unit_8)->Slot_2E0(this->filter_1FC))
+            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(this->filter_1FC))
             continue;
         char ok;
         unsigned char kind = it->cls_4;
@@ -1852,7 +1852,7 @@ char C_cluster_49B030::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** o
                 continue;
         }
         if (filter_1FC != -2 && it->unit_8 != 0 &&
-            ((C_vt627094*)it->unit_8)->Slot_2E0(filter_1FC))
+            ((RGE_Static_Object*)it->unit_8)->Slot_2E0(filter_1FC))
             continue;
         out[*n] = it;
         (*n)++;
@@ -1888,7 +1888,7 @@ MATCH_FUNC(0x49EAE0)
 char C_cluster_49B030::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
 {
 #ifndef MATCHED_NATIVE
-    C_vt6213C0* map = world_4->map_34;
+    RGE_Map* map = world_4->map_34;
     char ret = 1;
     int x0, y0, x1, y1, x2, y2, x3, y3;
     switch (s->cls_4) {

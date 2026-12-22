@@ -56,7 +56,7 @@ void C_vt622F54::Dtor_4B9B50()
 MATCH_FUNC(0x4B9B60)
 int C_vt622F54::Setup_4B9B60(int a1, int a2, int a3, int a4)
 {
-    return ((C_vt622060*)this)->M_4A23E0(a1, 0, (char*)a2, a3, 1, 0, 0, 0, 0, a4) != 0;
+    return ((TEasy_Panel*)this)->M_4A23E0(a1, 0, (char*)a2, a3, 1, 0, 0, 0, 0, a4) != 0;
 }
 
 

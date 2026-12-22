@@ -27,7 +27,7 @@ public:
     char pad_04[0x74 - 4];
     T628B7CType** types_74;       // +0x74
     char pad_78[0x8c - 0x78];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C player id
     int IsHuman_48F970();
@@ -39,7 +39,8 @@ public:
 #include "app/C_vt61CE24.hpp"   // folded: U403FC0, T628B7CUnit, T54B2B0Obj, T53FE60Obj
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628B7C_Base
-class C_vt628B7C : public C_vt61D2C0 {
+// vtable 0x628B7C (was C_vt628B7C)
+class TRIBE_Action_Make_Obj : public RGE_Action {
 public:
 
     short type_40;                // +0x40
@@ -55,5 +56,5 @@ public:
     int Cancel_547080();
     char Make_546FF0(int* out);
     void Progress_547130(short* type, short* pct, int a3, int a4);
-    C_vt628B7C* D_546830(int flags);   // 0x546830 scalar deleting dtor
+    TRIBE_Action_Make_Obj* D_546830(int flags);   // 0x546830 scalar deleting dtor
 };

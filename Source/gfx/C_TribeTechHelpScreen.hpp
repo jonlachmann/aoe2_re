@@ -237,7 +237,8 @@ struct TTechPlayer {
 
 class C_cluster_5942E0;
 class S4A2060;
-class C_TribeTechHelpScreen : public C_vt622060 {
+// vtable 0x620090 (was C_TribeTechHelpScreen)
+class TribeTechHelpScreen : public TEasy_Panel {
 public:
     char pad_484_2[0xC];
     void *f_490;  // +0x490
@@ -248,7 +249,7 @@ public:
     TTechCol* cols_7fc;           // +0x7FC
     int rowCount_800;             // +0x800
     TTechRow* rows_804;           // +0x804
-    C_vt621F6C* f808;                  // +0x808 the panel to return to
+    TPanel* f808;                  // +0x808 the panel to return to
     C_cluster_5942E0* tech_80c;   // +0x80C tech tree data
     C_cluster_5942E0* f810;                     // +0x810
     TTechPlayer* player_814;      // +0x814
@@ -355,33 +356,33 @@ public:
     int f1c40;                    // +0x1C40 font +4
     int f1c44;                    // +0x1C44 font +8
     int font_1c48;                // +0x1C48 font index
-    T51E7F0Entry* shp_1c4c;       // +0x1C4C "btntech.shp"
-    T51E7F0Entry* shp_1c50;       // +0x1C50 "ico_unit.shp"
-    T51E7F0Entry* shp_1c54;       // +0x1C54 "ico_bld1.shp"
-    T51E7F0Entry* shp_1c58;       // +0x1C58 "technode.slp"
-    T51E7F0Entry* shp_1c5c;       // +0x1C5C "techback.slp"
-    T51E7F0Entry* shp_1c60;       // +0x1C60 "techages.slp"
-    T51E7F0Entry* shp_1c64;       // +0x1C64 "tech_tile.slp"
-    T51E7F0Entry* shp_1c68;       // +0x1C68 "arrows.slp"
-    C_pnl_btn* btn_1c6c;          // +0x1C6C close button
-    C_pnl_btn* btn_1c70;          // +0x1C70 scroll left
-    C_pnl_btn* btn_1c74;          // +0x1C74 scroll right
+    TShape* shp_1c4c;       // +0x1C4C "btntech.shp"
+    TShape* shp_1c50;       // +0x1C50 "ico_unit.shp"
+    TShape* shp_1c54;       // +0x1C54 "ico_bld1.shp"
+    TShape* shp_1c58;       // +0x1C58 "technode.slp"
+    TShape* shp_1c5c;       // +0x1C5C "techback.slp"
+    TShape* shp_1c60;       // +0x1C60 "techages.slp"
+    TShape* shp_1c64;       // +0x1C64 "tech_tile.slp"
+    TShape* shp_1c68;       // +0x1C68 "arrows.slp"
+    TButtonPanel* btn_1c6c;          // +0x1C6C close button
+    TButtonPanel* btn_1c70;          // +0x1C70 scroll left
+    TButtonPanel* btn_1c74;          // +0x1C74 scroll right
     TTechTextPanel* text_1c78;    // +0x1C78
-    C_vt621F6C* popup_1c7c;       // +0x1C7C hover popup panel
-    C_pnl_txt* txt_1c80[5][2];    // +0x1C80
-    C_pnl_txt* txt_1ca8[5][2];    // +0x1CA8
-    C_pnl_txt* txt_1cd0;          // +0x1CD0
+    TPanel* popup_1c7c;       // +0x1C7C hover popup panel
+    TTextPanel* txt_1c80[5][2];    // +0x1C80
+    TTextPanel* txt_1ca8[5][2];    // +0x1CA8
+    TTextPanel* txt_1cd0;          // +0x1CD0
     TTechCivList* civs_1cd4;      // +0x1CD4
-    C_pnl_txt* txt_1cd8[4];       // +0x1CD8
-    C_pnl_txt* txt_1ce8[2];       // +0x1CE8
+    TTextPanel* txt_1cd8[4];       // +0x1CD8
+    TTextPanel* txt_1ce8[2];       // +0x1CE8
     int color_1cf0[29];           // +0x1CF0 palette indices (0x1D0C unused)
     int color_1d64[13];           // +0x1D64 copies of color_1cf0 entries
     // sizeof == 0x1D98
 
     int M_4B9B60(int a1, int a2, int a3, int a4);   // panel_ez forwarder
-    int Button_4A3D40(C_vt621F6C* parent, C_pnl_btn** out, int text, int text2, int x, int y,
+    int Button_4A3D40(TPanel* parent, TButtonPanel** out, int text, int text2, int x, int y,
                       int w, int h, int a9, int a10, int a11);   // panel_ez 0x4A3D40 (slot +0x108 result)
-    int Text_4A4570(C_vt621F6C* parent, void* out, int text, int x, int y, int w, int h,
+    int Text_4A4570(TPanel* parent, void* out, int text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);         // panel_ez 0x4A4570 (slot +0x128 result)
     int M_4A2140(int id, char* buf, int len);       // string lookup
     int User_45B540(unsigned msg, int a2);            // 0x45B540 slot +0x64
@@ -394,7 +395,7 @@ public:
     int Mouse_451860(int a1, int x, int y, int a4, int a5);   // 0x451860
     int Move_4518E0(int x, int y, int a3, int a4);            // 0x4518E0
     int Key_451970(int key, int a2, int alt, int ctrl, int shift);   // 0x451970
-    int Notify_451440(C_vt621F6C* who, int code, int a3, int a4);   // 0x451440
+    int Notify_451440(TPanel* who, int code, int a3, int a4);   // 0x451440
     int HitTest_4596A0(int x, int y);
     int M_4598F0(int x, int y);
     int SelectCiv_451DE0();
@@ -437,7 +438,7 @@ public:
                  TTechNodeB* a7, int* a8, int* a9, S595470Rec* a10);   // 0x456FD0 place a unit
     int PlaceTech_456B60(int a1, int a2, int a3, int a4, TTechNodeB* a5, TTechNodeB* a6,
                  TTechNodeB* a7, int* a8, int* a9, S595420* a10);
-    C_TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)
+    TribeTechHelpScreen* D_451180(int flags);   // 0x451180 scalar deleting dtor (slot 0)
     void Draw_457760();           // 0x457760 slot +0x30 draw
     void DrawBackgroundArt_457EC0();
     void DrawLines_458120();      // 0x458120 TribeTechHelpScreen::draw_lines

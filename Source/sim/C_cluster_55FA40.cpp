@@ -973,7 +973,7 @@ struct ListD55FA40 : List55FA40 {       // id list with the inline dtor (out-of-
     }
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-struct Res_55CD10 { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Res_55CD10 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 struct Player_55CD10 { char pad_00[0xf0]; Res_55CD10* res_f0; };
 class T_55CD10 : public B_55B520 {
 public:
@@ -1122,7 +1122,7 @@ T_55CD10::~T_55CD10()
         }
     }
     Res_55CD10* r = player_100->res_f0;
-    if (((C_vt62C9CC*)r->world_8c)->field_216 == r->id_9c || ((C_vt62C9CC*)r->world_8c)->field_216 == 0xff) {
+    if (((TRIBE_World*)r->world_8c)->field_216 == r->id_9c || ((TRIBE_World*)r->world_8c)->field_216 == 0xff) {
         int fd2 = sub_4BE7E0((int)name_120c, 0x8301, 0x180);
         if (fd2 != -1) {
             sub_4BEBD0(fd2, a11e0, 0x2c);
@@ -1156,7 +1156,7 @@ extern char g_659370[];
 extern char g_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
-struct Res55D4E0 { char pad_00[0x8c]; C_vt62D238* world_8c; };
+struct Res55D4E0 { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct Player55D4E0 { char pad_00[0xf0]; Res55D4E0* res_f0; };
 #pragma intrinsic(strcpy)
 #endif
@@ -1164,10 +1164,10 @@ MATCH_FUNC(0x55D4E0)
 int C_cluster_55FA40::Init_55D4E0()
 {
 #ifndef MATCHED_NATIVE
-    C_vt6213C0* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
+    RGE_Map* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
     width_2ac = m->width;
     height_2b0 = m->height;
-    T464FD0* prof = g_6645c4->playerProfile_1C;
+    RGE_Game_Info* prof = g_6645c4->playerProfile_1C;
     if (prof->Other_464FD0()) {
         sub_5FCE14(name_120c, g_659384, prof->Other_464FD0());
         return 1;
@@ -1200,7 +1200,7 @@ struct Tile55D580 {
     char pad_06[0xd - 6];
     unsigned char count_d;      // +D
     char pad_0e[0x14 - 0xe];
-    C_vt627094** objs_14;        // +14
+    RGE_Static_Object** objs_14;        // +14
     char pad_18[0x1c - 0x18];
 };
 struct MapSize55D580 { int Get_47D9F0(); int GetX_47DA00(); };
@@ -1209,7 +1209,7 @@ struct Map55D580 { char pad_00[0x8e8c]; Tile55D580** rows_8e8c; };
 struct Own55D580 {
     char pad_00[0x88];
     VisGrid* zones_88;       // +88
-    C_vt62D238* world_8c;      // +8C
+    RGE_Game_World* world_8c;      // +8C
     char pad_90[0x9c - 0x90];
     int id_9c;                  // +9C
     char pad_a0[0xac - 0xa0];
@@ -1217,7 +1217,7 @@ struct Own55D580 {
 };
 struct Player55D580 { char pad_00[0xf0]; Own55D580* own_f0; };
 #ifndef MATCHED_NATIVE
-static inline C_vt62D238* W55D580() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W55D580() { return g_6645c4->world_41C; }
 #endif
 class V55D580 : public C_cluster_55FA40 {
 public:
@@ -1263,7 +1263,7 @@ int V55D580::Update_55D580(int a1)
             Tile55D580* t = &map->rows_8e8c[y][x];
             int c = 0;
             for (int j = 0; j < t->count_d; j++) {
-                C_vt627094* o = t->objs_14[j];
+                RGE_Static_Object* o = t->objs_14[j];
                 if (zone == (char)0x80 && !o->master_08->fog_visibility_6d)
                     continue;
                 int type = o->master_08->cls_16;
@@ -1285,7 +1285,7 @@ int V55D580::Update_55D580(int a1)
             continue;
         if (r->f14 != -1 && W55D580()->world_time_10 - r->f14 < 60000)
             continue;
-        C_vt627094* o = W55D580()->GetObject_5EA420(r->id_0);
+        RGE_Static_Object* o = W55D580()->GetObject_5EA420(r->id_0);
         if (!o)
             continue;
         short cls = o->master_08->cls_16;
@@ -1306,7 +1306,7 @@ int V55D580::Update_55D580(int a1)
     }
     if (t - f2058 > 120000) {
         if (Explored_567BF0() < 0.05f) {
-            C_vt62D238* w = W55D580();
+            RGE_Game_World* w = W55D580();
             Mark_55E640(0, 0, ((MapSize55D580*)w->map_34)->Get_47D9F0(), ((MapSize55D580*)w->map_34)->GetX_47DA00());
         }
         f2058 = t;
@@ -1553,7 +1553,7 @@ public:
     virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc();
     virtual int Place_1c0(Point3i p, float r, int a4, int* out, int a6, int a7, int a8); // +0x1C0
     int id_4;                   // +4
-    C_vt62B198* type_8;         // +8
+    TRIBE_Master_Combat_Object* type_8;         // +8
     char pad_0c[0x40 - 0xc];
     float z_40;                 // +40
 };
@@ -1723,7 +1723,7 @@ void C_cluster_55FA40::Clear_55EB20(int x, int y)
 struct Obj55EB60 {
     int f0;
     int id_4;                     // +0x04
-    C_vt62B198* type_8;           // +0x08
+    TRIBE_Master_Combat_Object* type_8;           // +0x08
     Vt55FA40* owner_c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -1936,7 +1936,7 @@ int C_cluster_55FA40::Count_55F0E0(int b, int type)
 // 0x55F170 — the build record (0x56C0A0) for the type id's +0x180 key; its
 // +4 value or -1.
 struct Rec56C0A0 { int f0; int value_4; };
-class Types55F170 { public: char pad_00[0x74]; C_vt62B198** types_74; };
+class Types55F170 { public: char pad_00[0x74]; TRIBE_Master_Combat_Object** types_74; };
 class Player55F170 { public: char pad_00[0xf0]; Types55F170* f0f0; Rec56C0A0* Find_56C0A0(int key); };
 MATCH_FUNC(0x55F170)
 int C_cluster_55FA40::Find_55F170(int id)
@@ -2007,8 +2007,8 @@ struct Map55F200 {
     char pad_8e90[0x8eec - 0x8e90];
     Bodies55F200* bodies_8eec;  // +8EEC
 };
-struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; C_vt62D238* world_8c; };
-struct Own55F200 { char pad_00[0x74]; C_vt621200** types_74; char pad_78[0x8c - 0x78]; C_vt62D238* world_8c; };
+struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
+struct Own55F200 { char pad_00[0x74]; C_vt621200** types_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
 struct Block55F200 { int Blocked_40C980(float x, float y); };
 struct Player55F200 {
     char pad_00[0xf0];
@@ -2181,7 +2181,7 @@ int C_cluster_55FA40::Nearest_55F700(int x, int y)
 // 0x55F850 — whether one of the 8 tiles around (x, y) has terrain byte +5 == v.
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[0x1c - 6]; };
 struct Map55F850 { char pad_00[8]; int w_8; int h_c; char pad_10[0x8e8c - 0x10]; Tile55F850** rows_8e8c; };
-struct Ctx55F850 { char pad_00[0x8c]; C_vt62D238* world_8c; };
+struct Ctx55F850 { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct Player55F850 { char pad_00[0x5278]; Ctx55F850* ctx_5278; };
 MATCH_FUNC(0x55F850)
 int C_cluster_55FA40::Near_55F850(int x, int y, int v)
@@ -2268,8 +2268,8 @@ public:
     virtual float V124();                                // +0x124
     virtual float V128();                                // +0x128
     int id_4;                     // +0x04
-    C_vt62B198* type_8;           // +0x08
-    C_vt622368* info_c;           // +0x0C
+    TRIBE_Master_Combat_Object* type_8;           // +0x08
+    RGE_Player* info_c;           // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
     char pad_34[0x38 - 0x34];
@@ -2284,7 +2284,7 @@ int C_cluster_55FA40::Add_55F9B0(void* obj)
     Unit55F9B0* o = (Unit55F9B0*)obj;
     if (!o)
         return 0;
-    C_vt62B198* t = o->type_8;
+    TRIBE_Master_Combat_Object* t = o->type_8;
     return Add_55FA40(o->id_4, t->id_10, t->cls_16, (int)o->x_38, (int)o->y_3c, (int)o->z_40,
         (char)o->info_c->player_id, (int)o->hp_30, 0, 0, o->V124(), o->V11C(), o->V128(), o);
 #else
@@ -2304,7 +2304,7 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s3a(); virtual void s3b(); virtual void s3c(); virtual void s3d(); virtual void s3e(); virtual void s3f(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s4a(); virtual void s4b(); virtual void s4c(); virtual void s4d(); virtual void s4e(); virtual void s4f(); virtual void s50(); virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55(); virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s5a(); virtual void s5b(); virtual void s5c(); virtual void s5d(); virtual void s5e(); virtual void s5f(); virtual void s60(); virtual void s61(); virtual void s62(); virtual void s63(); virtual void s64(); virtual void s65(); virtual void s66(); virtual void s67(); virtual void s68(); virtual void s69(); virtual void s6a(); virtual void s6b(); virtual void s6c(); virtual void s6d(); virtual void s6e(); virtual void s6f(); virtual void s70(); virtual void s71(); virtual void s72(); virtual void s73(); virtual void s74(); virtual void s75(); virtual void s76(); virtual void s77(); virtual void s78(); virtual void s79(); virtual void s7a(); virtual void s7b(); virtual void s7c(); virtual void s7d(); virtual void s7e(); virtual void s7f(); virtual void s80(); virtual void s81(); virtual void s82(); virtual void s83(); virtual void s84(); virtual void s85();
     virtual int V218();                                  // +0x218
     int id_4;                     // +0x04
-    C_vt62B198* type_8;           // +0x08
+    TRIBE_Master_Combat_Object* type_8;           // +0x08
     Vt55FA40* owner_c;            // +0x0C
 };
 #endif
@@ -2350,7 +2350,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
             free = i;
     }
     if (o) {
-        int human = ((C_vt62C9CC*)((Player_55CD10*)player_100)->res_f0->world_8c)->field_216;
+        int human = ((TRIBE_World*)((Player_55CD10*)player_100)->res_f0->world_8c)->field_216;
         if (player_100->attrs.Get_579640(0xc9) == 1
             && (human == player_100->f0f0->id_9c || human == 0xff)
             && o->owner_c->id_9c > 0 && !o->owner_c->Active_48F970()
@@ -2815,7 +2815,7 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
 #else
     Attr55FA40* ai = &player_100->attrs;
     Node40B540* res;
-    C_vt61CE24* tgt;
+    RGE_Action_Object* tgt;
     int v;
     if (ai->list_f8.count <= 0)
         goto fail0;
@@ -3474,14 +3474,14 @@ int C_cluster_55FA40::Pick_562920(int k, int* idx, float* x, float* y, int take)
 struct Obj563200 {
     int f0;
     int id_4;
-    C_vt620C7C* type_8;
+    RGE_Master_Action_Object* type_8;
     char pad_0c[0x38 - 0xc];
     float x_38;
     float y_3c;
 };
 class List563200 {
 public:
-    C_vt627094* Find_49A920(int type, float x, float y, int c, int d, Obj563200* o);
+    RGE_Static_Object* Find_49A920(int type, float x, float y, int c, int d, Obj563200* o);
 };
 #include "ui/C_vt622368.hpp"   // folded: Owner5278_568DA0, Player563200, Player5671F0
 #endif
@@ -3508,7 +3508,7 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         if (recs_2bc[i].id_0 == -1)
             continue;
         int owner = recs_2bc[i].b_b;
-        C_vt622368* pl = (C_vt622368*)player_100->f0f0;
+        RGE_Player* pl = (RGE_Player*)player_100->f0f0;
         if (owner == pl->player_id)
             continue;
         if (pl->Stance_4AD440(owner) == 3)
@@ -3518,7 +3518,7 @@ Rec55FA40* C_cluster_55FA40::Nearest_563200(int id)
         Obj563200* o = (Obj563200*)((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
-        C_vt627094* m = ((List563200*)((C_vt622368*)player_100->f0f0)->list_78)->Find_49A920(
+        RGE_Static_Object* m = ((List563200*)((RGE_Player*)player_100->f0f0)->list_78)->Find_49A920(
             o->type_8->id_10, o->x_38, o->y_3c, 1, 2, o);
         if (!m)
             continue;
@@ -3776,7 +3776,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 Clamp_564E20(c);
                 MAP_5633D0.Set_4736C0(c[0], c[1], 0xff);
                 if (mode == 1) {
-                    C_vt62B198** fp1 = &o->type_8;
+                    TRIBE_Master_Combat_Object** fp1 = &o->type_8;
                     switch ((*fp1)->cls_16) {
                     case 8:
                     case 0x20: {
@@ -3811,7 +3811,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                         goto m11_7;
                     }
                 } else if (mode == 2) {
-                    C_vt62B198* t = o->type_8;
+                    TRIBE_Master_Combat_Object* t = o->type_8;
                     switch (t->cls_16) {
                     case 8:
                     case 0x20:
@@ -3988,7 +3988,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                 if (mode == 3 || mode == 12 || mode == 0) {
                     float r;
                     if (cat == 3)
-                        r = ((C_vt61CE24*)o)->F_474800();
+                        r = ((RGE_Action_Object*)o)->F_474800();
                     else
                         r = o->type_8->line_of_sight_2c;
                     if (mode != 3 && mode != 12)
@@ -4200,7 +4200,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
                     continue;
                 }
             } else if (!ally && (cat == 3 || cat == 9 || o->type_8->id_10 == 0x52)) {
-                float r = ((C_vt61CE24*)o)->F_474800();
+                float r = ((RGE_Action_Object*)o)->F_474800();
                 p[0] = (int)(p[0] - r + 0.5f);
                 p[1] = (int)(p[1] - r + 0.5f);
                 q[0] = (int)(q[0] + r + 0.5f);
@@ -4527,7 +4527,7 @@ void C_cluster_55FA40::Learn_565670(char* name)
     if (!name)
         sub_5FCE14(name_f84, g_6593A0, player_100->f0f0->id_9c);
     else {
-        T464FD0* prof = g_6645c4->playerProfile_1C;
+        RGE_Game_Info* prof = g_6645c4->playerProfile_1C;
         sub_5FCE14(name_f84, g_659390, name, prof->Other_464FD0(), player_100->f0f0->id_9c);
     }
     int i;
@@ -4605,7 +4605,7 @@ public:
     char ZoneAt_52BDB0(int x, int y);
     float Dist_52B510(float x, float y, float z);
     int id_4;
-    C_vt62B198* type_8;
+    TRIBE_Master_Combat_Object* type_8;
     char pad_0c[0x40 - 0xc];
     float z_40;
 };
@@ -5240,16 +5240,16 @@ MATCH_FUNC(0x5671F0)
 Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* t = ((C_vt622368*)player_100->f0f0)->world_8c->GetObject_5EA420(id);
+    RGE_Static_Object* t = ((RGE_Player*)player_100->f0f0)->world_8c->GetObject_5EA420(id);
     if (!t)
         return 0;
     Rec55FA40* best = 0;
     int bestd = -1;
-    VisGrid* map = ((VisGrid*)((C_vt622368*)player_100->f0f0)->visible_88);
+    VisGrid* map = ((VisGrid*)((RGE_Player*)player_100->f0f0)->visible_88);
     for (int i = 0; i < count_2b8; i++) {
         if (recs_2bc[i].f6 != 0x2a)
             continue;
-        C_vt627094* o = ((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
+        RGE_Static_Object* o = ((C_vt61D5A8*)player_100)->Get_410F20(recs_2bc[i].id_0);
         if (!o)
             continue;
         if (o->object_state_48 > 2)
@@ -5270,7 +5270,7 @@ Rec55FA40* C_cluster_55FA40::Pick_5671F0(int id)
         char zone = t->Sound_52BEA0();
         if (zone != t->Sound_52BDB0((int)o->world_x_38, (int)o->world_y_3c))
             continue;
-        if (((C_vt629C5C*)&player_100->attrs)->Contains_583670(o->id_04))
+        if (((TribeTacticalAIModule*)&player_100->attrs)->Contains_583670(o->id_04))
             continue;
         best = &recs_2bc[i];
         bestd = d;
@@ -5389,8 +5389,8 @@ public:
     Act5677B0* Act_52BDA0();
     int f0;                     // +0
     int id_4;                   // +4
-    C_vt62B198* type_8;         // +8
-    C_vt622368* info_c;         // +C
+    TRIBE_Master_Combat_Object* type_8;         // +8
+    RGE_Player* info_c;         // +C
     char pad_10[0x38 - 0x10];
     float x_38;                 // +38
     float y_3c;                 // +3C
@@ -5399,7 +5399,7 @@ public:
 };
 struct Sim5677B0 { void Note_58E080(Obj5677B0* o); };
 #ifndef MATCHED_NATIVE
-static inline C_vt62D238* W5677B0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5677B0() { return g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, int other)
@@ -5442,7 +5442,7 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
 int __cdecl sub_55A680(short a, short b);
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
-inline C_vt62D238* World_567BF0() { return g_6645c4->world_41C; }
+inline RGE_Game_World* World_567BF0() { return g_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x567770)
 void C_cluster_55FA40::Set_567770(int index, unsigned char value)
@@ -5764,7 +5764,7 @@ public:
     virtual int Moving_28C();  // +0x28C 0x48F7F0
     int id_4;                     // +0x04
     C_vt621200* type_8;           // +0x08
-    C_vt622368* info_c;          // +0x0C
+    RGE_Player* info_c;          // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
     char pad_34[4];
@@ -5804,7 +5804,7 @@ extern unsigned char g_75fa50;      // their guard bits
 extern unsigned int g_6298cc[32];   // bit masks
 void Free_569C40();
 void M_569C70();
-static inline C_vt62D238* W568DA0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W568DA0() { return g_6645c4->world_41C; }
 static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_6298cc[b]; }
 static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_6298cc[b]; }
 static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6298cc[b]) > 0; }
@@ -5891,7 +5891,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 continue;
             if (o->info_c->b_a2 == 2)
                 continue;
-            if (((C_vt622368*)AcG568DA0_30(this)->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
+            if (((RGE_Player*)AcG568DA0_30(this)->ctx_5278)->IsSelf_4AAEE0(o->info_c->player_id) == 1)
                 continue;
             if (o->f48 > 2)
                 continue;
@@ -5916,7 +5916,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 if (o->type_8->cls_16 != 0x1b)
                     continue;
                 char hit = 0;
-                C_vt6213C0* map = W568DA0()->map_34;
+                RGE_Map* map = W568DA0()->map_34;
                 for (int x = (int)o->x_38 - 3; x <= (int)o->x_38 + 3 && !hit; x++) {
                     if (x >= 0 && x < map->width) {
                         for (int y = (int)o->y_3c - 3; y <= (int)o->y_3c + 3; y++) {
@@ -5945,7 +5945,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
                 sub_5FD62D(Free_569C40);
             }
             ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_751a18);
-            g_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_751a18, &sum.x, zone, (C_vt61CE24*)o, i);
+            g_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_751a18, &sum.x, zone, (RGE_Action_Object*)o, i);
         }
         g_751a28.Score_5685F0(this);
         g_751a28.Order_568840(this);
@@ -5955,7 +5955,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int
             if (t->f14 == player) {
                 unsigned int now = W568DA0()->world_time_10;
                 if (now <= 900000 || (unsigned int)t->time_28 >= now - 900000) {
-                    C_vt61CE24* tg = W568DA0()->GetObject_5EA420(AcG568DA0_29(t));
+                    RGE_Action_Object* tg = W568DA0()->GetObject_5EA420(AcG568DA0_29(t));
                     if (tg && M_5605B0((Obj55FA40*)tg)) {
                         int x = (int)t->pos_1c[0];
                         int r = t->f18;
@@ -6149,7 +6149,7 @@ public:
     virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238();
     virtual Vec569C80 Pos_23C();  // +0x23C
     int id_4;                     // +4
-    C_vt62B198* type_8;           // +8
+    TRIBE_Master_Combat_Object* type_8;           // +8
 };
 MATCH_FUNC(0x569C80)
 int C_cluster_55FA40::Center_569C80(int* ids, int n, int* water, int* zone, Vec569C80* sum, int* all12, int* first)
@@ -6254,7 +6254,7 @@ public:
     virtual Vec569DD0 Pos_23C();  // +0x23C
     int id_4;                     // +0x04
     void* type_8;                 // +0x08
-    C_vt622368* info_c;           // +0x0C
+    RGE_Player* info_c;           // +0x0C
 };
 extern "C" long __cdecl _ftol(float);
 MATCH_FUNC(0x569DD0)
@@ -6301,7 +6301,7 @@ int C_cluster_55FA40::Nearest_569F40(float x, float y)
     float bestD = 3.402823466e+38f;
     int best = -1;
     for (int i = 0; i < list_338.count; i++) {
-        C_vt627094* o = (C_vt627094*)player_100->f0f0->world_8c->Find_5EA420(list_338.Ref(i));
+        RGE_Static_Object* o = (RGE_Static_Object*)player_100->f0f0->world_8c->Find_5EA420(list_338.Ref(i));
         if (o && o->master_08->id_10 == 0x68 && o->master_08->hit_points_2a * 0.2f < o->hp_30) {
             float d = o->Dist_52B510(x, y, 0);
             if (best == -1 || d < bestD) {
@@ -6337,7 +6337,7 @@ public:
     virtual void v120(); virtual void v124(); virtual void v128();
     virtual float V_12c();      // +0x12C
     int id_4;                   // +4
-    C_vt62B198* type_8;         // +8
+    TRIBE_Master_Combat_Object* type_8;         // +8
     char pad_0c[0x30 - 0xc];
     float hp_30;                // +30
     char pad_34[0x48 - 0x34];
@@ -6399,7 +6399,7 @@ int C_cluster_55FA40::Pick_56A0A0(Obj56A0A0* self)
             if (Crowded_56A720(o->id_4))
                 continue;
         }
-        float cost = (float)((C_vt629C5C*)&player_100->attrs)->Cost_582960(o->type_8->id_10);
+        float cost = (float)((TribeTacticalAIModule*)&player_100->attrs)->Cost_582960(o->type_8->id_10);
         float s = cost - ((Unit55FA40*)self)->Dist_52B460((Obj55FA40*)o) * 10.0f - o->hp_30 * 0.2f;
         if (s > bestS) {
             bestS = s;

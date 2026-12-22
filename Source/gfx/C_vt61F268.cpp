@@ -80,9 +80,9 @@ C_vt61F268_44B470::~C_vt61F268_44B470()
 #include <string.h>
 struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 MATCH_FUNC(0x44B500)
-void C_vt61F268::Setup_44B500(C_vt621F6C* parent, char* back, int text, int topic, int x, int y)
+void C_vt61F268::Setup_44B500(TPanel* parent, char* back, int text, int topic, int x, int y)
 {
-    C_vt621F6C* list[2];
+    TPanel* list[2];
     ok_90c = 0;
     help_910 = 0;
     child_904 = 0;
@@ -127,7 +127,7 @@ void C_vt61F268::Setup_44B500(C_vt621F6C* parent, char* back, int text, int topi
         slot_65(this, &ok_90c, 0xfa1, 0, 0x6e, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
     else
         slot_65(this, &ok_90c, 0xfa1, 0, 0xc3, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
-    C_pnl_btn* ok = ok_90c;
+    TButtonPanel* ok = ok_90c;
     ok->hotkey_2a8 = 0x1b;
     ok->hotkeyShift_2ac = 0;
     ok->hotkeyCtrl_2b0 = 0;

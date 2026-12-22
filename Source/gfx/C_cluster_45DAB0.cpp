@@ -7,13 +7,13 @@
 #include <string.h>
 
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class C_vt622368;
+class RGE_Player;
 class TrkObj45DB {
 public:
     int pad_00;
     int id_04;
     C_vt621200* type_08;
-    C_vt622368* player_0c;
+    RGE_Player* player_0c;
     char pad_10[0x38 - 0x10];
     float x_38;
     float y_3c;
@@ -47,7 +47,7 @@ extern void* __cdecl calloc_5F8FF0(int n, int size);
 
 // 0x45D960 — init: four calloc'd arrays of cap entries, owner player, count 0.
 MATCH_FUNC(0x45D960)
-C_cluster_45DAB0* C_cluster_45DAB0::Init_45D960(C_vt622368* g, int cap)
+C_cluster_45DAB0* C_cluster_45DAB0::Init_45D960(RGE_Player* g, int cap)
 {
     objs_0c = (TrkObj45DB**)calloc_5F8FF0(cap, 4);
     masks_10 = (unsigned int**)calloc_5F8FF0(cap, 4);
@@ -141,7 +141,7 @@ void C_cluster_45DAB0::Update_45DB50()
             unsigned int bits = ((prev_14[i] ^ cur) >> 1) & (prev_14[i] >> 1) & 0x7fff;
             while (bits) {
                 if ((bits & 1) == 1 && p != game_00->player_id) {
-                    C_vt622368* pl = game_00->world_8c->players_4c[p];
+                    RGE_Player* pl = game_00->world_8c->players_4c[p];
                     ((TrkPlayerInfo45DB*)pl->masters_74)->view_3cc->Notify_64(pl, objs_0c[i]->x_38, objs_0c[i]->y_3c, objs_0c[i]->z_40, objs_0c[i]);
                     if (game_00->world_8c->players_4c[p]->Get_48F970())
                         game_00->world_8c->players_4c[p]->M_4AE900(-1, p, 0x20d, objs_0c[i]->id_04, 0, 0);

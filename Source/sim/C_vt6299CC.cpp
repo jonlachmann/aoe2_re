@@ -101,19 +101,19 @@ C_vt6299CC_56A880::C_vt6299CC_56A880(int a1, int id, char* name, void* player, i
 #endif
 
 MATCH_FUNC(0x56ABB0)
-void C_vt6299CC::Wrap_56ABB0(int arg)
+void TribeMainDecisionAIModule::Wrap_56ABB0(int arg)
 {
     ((T579640*)((char*)this + 0x40e4))->Get_579640(arg);
 }
 
 MATCH_FUNC(0x56ABD0)
-void C_vt6299CC::Wrap_56ABD0(int arg)
+void TribeMainDecisionAIModule::Wrap_56ABD0(int arg)
 {
     ((T567BC0*)((char*)this + 0x1658))->Get_567BC0(arg);
 }
 
 MATCH_FUNC(0x56ABF0)
-void C_vt6299CC::Wrap_56ABF0(int arg)
+void TribeMainDecisionAIModule::Wrap_56ABF0(int arg)
 {
     ((T567BD0*)((char*)this + 0x1658))->Get_567BD0(arg);
 }
@@ -125,7 +125,7 @@ public:
     void Other_56afa0();
 };
 MATCH_FUNC(0x56AC10)
-C_vt6299CC* C_vt6299CC::D_56AC10(int flags)
+TribeMainDecisionAIModule* TribeMainDecisionAIModule::D_56AC10(int flags)
 {
     ((Td56afa0*)this)->Other_56afa0();
     if (flags & 1)
@@ -290,7 +290,7 @@ C_vt6299CC_56AFA0::~C_vt6299CC_56AFA0()
 class Sub56B080 { public: virtual void v00(); virtual void v04(); virtual void V08(int a); };
 class T408650 { public: void Nop_408650(int a); };
 MATCH_FUNC(0x56B080)
-void C_vt6299CC::Slot08_56B080(int a)
+void TribeMainDecisionAIModule::Slot08_56B080(int a)
 {
 #ifndef MATCHED_NATIVE
     ((Sub56B080*)((char*)this + 0x104))->V08(a);
@@ -481,7 +481,7 @@ public:
 // and the f216 compare stay plain). Left: the tribute loop's i in ebp from `i = 1` (RA-SPILL above).
 static inline int Id_56B130(TPlayer6299* p) { return p->id_9c; }
 WIP_FUNC(0x56B130)
-int C_vt6299CC::Update_56B130(int arg)
+int TribeMainDecisionAIModule::Update_56B130(int arg)
 {
 #ifdef MATCHED_NATIVE
     (void)arg;
@@ -646,7 +646,7 @@ public:
 class T55D920 { public: void Save_55D920(int fd); };
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x56B990)
-int C_vt6299CC::Save_56B990(int fd)
+int TribeMainDecisionAIModule::Save_56B990(int fd)
 {
 #ifndef MATCHED_NATIVE
     ((C_vt61D5A8*)this)->Save_410BA0(fd);
@@ -687,7 +687,7 @@ int C_vt6299CC::Save_56B990(int fd)
 class T550560 {
 public:
     void RemoveNode_550560(int obj);
-    void UnitCreated_5502B0(C_vt61CE24* obj, int a);
+    void UnitCreated_5502B0(RGE_Action_Object* obj, int a);
 };
 class T40C530 {
 public:
@@ -699,7 +699,7 @@ public:
 // 0x56BB10 — register an object with the +0x40E4 and +0x1658 subsystems and
 // the base list (0x410CC0).
 MATCH_FUNC(0x56BB10)
-int C_vt6299CC::Add_56BB10(int obj)
+int TribeMainDecisionAIModule::Add_56BB10(int obj)
 {
     if (obj == 0)
         return 0;
@@ -711,7 +711,7 @@ int C_vt6299CC::Add_56BB10(int obj)
 // 0x56BB50 — unregister an object from +0x40E4, +0x104, +0x1658 and the base
 // list (0x410DA0).
 MATCH_FUNC(0x56BB50)
-int C_vt6299CC::Remove_56BB50(int obj)
+int TribeMainDecisionAIModule::Remove_56BB50(int obj)
 {
     ((C_cluster_575C20*)((char*)this + 0x40e4))->Drop_575C20(obj);
     ((T550560*)((char*)this + 0x104))->RemoveNode_550560(obj);
@@ -723,7 +723,7 @@ int C_vt6299CC::Remove_56BB50(int obj)
 // else the base 0x4111C0.
 class T4111C0 { public: int M_4111C0(int type); };
 MATCH_FUNC(0x56BB90)
-int C_vt6299CC::Group_56BB90(int type)
+int TribeMainDecisionAIModule::Group_56BB90(int type)
 {
     switch (type) {
     case 0x25a: case 0x25d: case 0x261: case 0x265: case 0x278:
@@ -745,10 +745,10 @@ public:
     virtual int V4C(int a);       // +0x4C
 };
 MATCH_FUNC(0x56BC00)
-int C_vt6299CC::IsGroup_56BC00(int id, int a)
+int TribeMainDecisionAIModule::IsGroup_56BC00(int id, int a)
 {
 #ifndef MATCHED_NATIVE
-    C_vt61CE24* o = ((C_vt61D5A8*)this)->Get_410F20(id);
+    RGE_Action_Object* o = ((C_vt61D5A8*)this)->Get_410F20(id);
     if (o && o->master_08->cls_16 == ((V56BC00*)this)->V4C(a))
         return 1;
 #endif
@@ -761,7 +761,7 @@ public:
 };
 // 0x56BC40 — forward to the +0x40E4 settings object (0x579600).
 MATCH_FUNC(0x56BC40)
-void C_vt6299CC::Wrap_56BC40(int arg)
+void TribeMainDecisionAIModule::Wrap_56BC40(int arg)
 {
     ((T579600*)((char*)this + 0x40e4))->Detask_579600(arg);
 }
@@ -769,9 +769,9 @@ void C_vt6299CC::Wrap_56BC40(int arg)
 // 0x56BC60 — whether object id exists and is not of a non-military class
 // (3, 5, 7, 8, 0xE-0x10, 0x1B, 0x1E-0x21).
 MATCH_FUNC(0x56BC60)
-int C_vt6299CC::IsMilitary_56BC60(int id)
+int TribeMainDecisionAIModule::IsMilitary_56BC60(int id)
 {
-    C_vt61CE24* o = ((C_vt61D5A8*)this)->Get_410F20(id);
+    RGE_Action_Object* o = ((C_vt61D5A8*)this)->Get_410F20(id);
     if (!o)
         return 0;
     short c = o->master_08->cls_16;
@@ -784,15 +784,15 @@ int C_vt6299CC::IsMilitary_56BC60(int id)
 // 0x56BCD0 — re-add every listed object to the +0x104 table; type 0x6D
 // objects also mark the +0x1030 map grid at their position.
 MATCH_FUNC(0x56BCD0)
-void C_vt6299CC::Refresh_56BCD0()
+void TribeMainDecisionAIModule::Refresh_56BCD0()
 {
     C_vt61D5A8* self = (C_vt61D5A8*)this;
     for (int i = 0; i < self->ids.count; i++) {
-        C_vt61CE24* o = self->Get_410F20(self->ids.At(i));
+        RGE_Action_Object* o = self->Get_410F20(self->ids.At(i));
         if (o) {
             ((T550560*)((char*)this + 0x104))->UnitCreated_5502B0(o, 0);
             if (o->master_08->id_10 == 0x6d) {
-                C_vt6213C0* map = self->world_f0->objects_8c->map_34;
+                RGE_Map* map = self->world_f0->objects_8c->map_34;
                 ((T40C530*)((char*)this + 0x1030))->Shift_40C530(map->width, map->height,
                     *(int*)&o->world_x_38, *(int*)&o->world_y_3c, *(int*)&o->world_z_40);
             }
@@ -803,7 +803,7 @@ void C_vt6299CC::Refresh_56BCD0()
 // 0x56BDF0 — add v to cell [a][b] of the two 8x4 counter tables at +0x17F4 / +0x1874.
 struct Tbl56BDF0 { char pad_00[0x17f4]; int a[8][4]; int b[8][4]; };
 MATCH_FUNC(0x56BDF0)
-void C_vt6299CC::Add_56BDF0(int a, int b, int v)
+void TribeMainDecisionAIModule::Add_56BDF0(int a, int b, int v)
 {
     ((Tbl56BDF0*)this)->a[a][b] += v;
     ((Tbl56BDF0*)this)->b[a][b] += v;
@@ -827,7 +827,7 @@ class Map56BE30 { public: int Find_49A920(int type, float x, float y, int a4, in
 #include "ui/C_vt622368.hpp"   // folded: Pl56BE30
 class Dip2_56BE30 { public: void Send103Sub5_58DE30(short id, unsigned char b); };
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
-struct Player56BE30 { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct Player56BE30 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 struct Type56BE30 { char pad_00[0xb8]; float range_b8; float Range() { return range_b8; } };
 class Unit56BE30 {
 public:
@@ -873,7 +873,7 @@ struct View56BE30 {
     int f52ac;                    // +0x52AC
 };
 MATCH_FUNC(0x56BE30)
-int C_vt6299CC::Notify_56BE30(int a1, int kind, int a3, int a4, int a5)
+int TribeMainDecisionAIModule::Notify_56BE30(int a1, int kind, int a3, int a4, int a5)
 {
     View56BE30* self = (View56BE30*)this;
     switch (kind) {
@@ -999,7 +999,7 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: Table56C0A0, World56BE30
 struct World56C0A0 {
     char pad_00[0x8c];
-    C_vt62D238* objects_8c;      // +0x8c
+    RGE_Game_World* objects_8c;      // +0x8c
     char pad_90[0x2d0 - 0x90];
     short counts_2d0[1];          // +0x2d0
 };
@@ -1015,7 +1015,7 @@ public:
 // 0x56C0A0 — pick the next of up to 16 idle (state 2, kind 0x50, no task,
 // owned) objects of unit class type after the one in its slot.
 MATCH_FUNC(0x56C0A0)
-Unit56C0A0* C_vt6299CC::Pick_56C0A0(int type)
+Unit56C0A0* TribeMainDecisionAIModule::Pick_56C0A0(int type)
 {
     Ai56C0A0* self = (Ai56C0A0*)this;
     if (self->world_f0->counts_2d0[type] == 0)
@@ -1060,7 +1060,7 @@ Unit56C0A0* C_vt6299CC::Pick_56C0A0(int type)
 
 // 0x56C2B0 — slot index of a key unit class (1..9), 0 if none.
 MATCH_FUNC(0x56C2B0)
-int C_vt6299CC::Index_56C2B0(int type)
+int TribeMainDecisionAIModule::Index_56C2B0(int type)
 {
     switch (type) {
     case 0x57: return 1;
@@ -1078,14 +1078,14 @@ int C_vt6299CC::Index_56C2B0(int type)
 
 // 0x56C3B0 — remember obj as the current object of its unit class.
 MATCH_FUNC(0x56C3B0)
-void C_vt6299CC::SetSlot_56C3B0(Unit56C0A0* o)
+void TribeMainDecisionAIModule::SetSlot_56C3B0(Unit56C0A0* o)
 {
     ((Ai56C0A0*)this)->slots_52d4[Index_56C2B0(o->type_8->id_10)] = o->id_4;
 }
 
 // 0x56C3E0 — the object in slot k, 0 if empty.
 MATCH_FUNC(0x56C3E0)
-Unit56C0A0* C_vt6299CC::Slot_56C3E0(int k)
+Unit56C0A0* TribeMainDecisionAIModule::Slot_56C3E0(int k)
 {
     Ai56C0A0* self = (Ai56C0A0*)this;
     int id = self->slots_52d4[k];

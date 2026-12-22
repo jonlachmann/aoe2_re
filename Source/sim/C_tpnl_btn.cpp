@@ -31,7 +31,7 @@ public:
     virtual void slot_12();
     virtual void slot_13(int* rect);
     char pad_04[0x1068 - 0x04];
-    C_tpnl_btn* field_1068;   // +0x1068 sub-panel hit-tested first
+    TRIBE_Panel_Button* field_1068;   // +0x1068 sub-panel hit-tested first
 };
 
 // Shape (SLP) drawer: 0x51EFF0 draws frame `frame` at (x, y) with a color.
@@ -162,7 +162,7 @@ C_tpnl_btn_5A5C50::C_tpnl_btn_5A5C50(int a1, int a2, int a3, int a4, int a5, int
 // 0x5A5D90 — set the button text from a string-table id: null or -1 uses the
 // 0x662BE0 global, otherwise the +0x2F97C-style lookup 0x4A2180(id).
 MATCH_FUNC(0x5A5D90)
-void C_tpnl_btn::SetTextId_5A5D90(int id)
+void TRIBE_Panel_Button::SetTextId_5A5D90(int id)
 {
     if (id != 0 && id != -1)
         SetText_5A5DD0(sub_4A2180(id));
@@ -173,7 +173,7 @@ void C_tpnl_btn::SetTextId_5A5D90(int id)
 // 0x5A5DD0 — set the +0x2F4 text buffer: null clears its first byte; else
 // copy 0x100 bytes through strncpy and force the last byte (+0x3F3) to zero.
 MATCH_FUNC(0x5A5DD0)
-void C_tpnl_btn::SetText_5A5DD0(char* text)
+void TRIBE_Panel_Button::SetText_5A5DD0(char* text)
 {
     if (!text)
     {
@@ -187,7 +187,7 @@ void C_tpnl_btn::SetText_5A5DD0(char* text)
 // 0x5A5E10 — set the +0x3FC name buffer: null clears its first byte; else
 // copy 0x200 bytes through strncpy and force the last byte (+0x5FB) to zero.
 MATCH_FUNC(0x5A5E10)
-void C_tpnl_btn::SetName_5A5E10(char* name)
+void TRIBE_Panel_Button::SetName_5A5E10(char* name)
 {
     if (!name)
     {
@@ -202,10 +202,10 @@ void C_tpnl_btn::SetName_5A5E10(char* name)
 // the +0xCC test, then (unless +0x19C) the background-shape pixel test, which
 // arms the +0x5FE animation on a hit.
 MATCH_FUNC(0x5A5E50)
-int C_tpnl_btn::MouseHit_5A5E50(int x, int y)
+int TRIBE_Panel_Button::MouseHit_5A5E50(int x, int y)
 {
     if (field_2e4 == 100)
-        return ((C_pnl_btn*)this)->HitTest_4B0BA0(x, y);
+        return ((TButtonPanel*)this)->HitTest_4B0BA0(x, y);
     if (!HitTest_CC(x, y))
         return 0;
     if (field_19c == 0 && bg_shape_2e8 != 0 && running_total_2f0 != -1)
@@ -222,7 +222,7 @@ int C_tpnl_btn::MouseHit_5A5E50(int x, int y)
 // frame to base+1 (unless the +0x1068 sub-panel of the parent claims it);
 // otherwise restore the base frame.
 MATCH_FUNC(0x5A5EF0)
-int C_tpnl_btn::HoverHit_5A5EF0(int x, int y)
+int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
 {
     if (Contains_4A1D10(x, y))
     {
@@ -273,11 +273,11 @@ int C_tpnl_btn::HoverHit_5A5EF0(int x, int y)
 // (agent A's tails.py: hoist the identical last statement of two brace arms). VC6 then schedules the
 // second Draw's argument loads as the original (the old "[204] lands in edi" diff).
 MATCH_FUNC(0x5A6030)
-void C_tpnl_btn::draw_5A6030()
+void TRIBE_Panel_Button::draw_5A6030()
 {
     if (field_2e4 == 100)
     {
-        ((C_pnl_btn*)this)->draw_4AFAC0();
+        ((TButtonPanel*)this)->draw_4AFAC0();
         return;
     }
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
@@ -387,7 +387,7 @@ void C_tpnl_btn::draw_5A6030()
 
 // 0x5A6700 — set the count mode; redraw (slot +0x20) on a change.
 MATCH_FUNC(0x5A6700)
-void C_tpnl_btn::SetCountMode_5A6700(int v)
+void TRIBE_Panel_Button::SetCountMode_5A6700(int v)
 {
     if (count_mode_2d8 != v) {
         count_mode_2d8 = v;
@@ -398,7 +398,7 @@ void C_tpnl_btn::SetCountMode_5A6700(int v)
 // 0x5A6720 — set the shown count / total; redraw when the count changes in a
 // counting mode, or the total in mode 3.
 MATCH_FUNC(0x5A6720)
-void C_tpnl_btn::SetCount_5A6720(int count, int total)
+void TRIBE_Panel_Button::SetCount_5A6720(int count, int total)
 {
     if (count_2dc != count) {
         count_2dc = count;
@@ -416,26 +416,26 @@ void C_tpnl_btn::SetCount_5A6720(int count, int total)
 
 
 MATCH_FUNC(0x5A6780)
-void C_tpnl_btn::Set_5A6780()
+void TRIBE_Panel_Button::Set_5A6780()
 {
     field_2d4 = 0x0;
 }
 
 MATCH_FUNC(0x5A6790)
-void C_tpnl_btn::Set_5A6790()
+void TRIBE_Panel_Button::Set_5A6790()
 {
     field_2d4 = 0x1;
 }
 
 MATCH_FUNC(0x5A67A0)
-void C_tpnl_btn::M_5A67A0()
+void TRIBE_Panel_Button::M_5A67A0()
 {
     field_61c = 0x1;
 }
 
 
 MATCH_FUNC(0x5A67B0)
-void C_tpnl_btn::M_5A67B0(int v)
+void TRIBE_Panel_Button::M_5A67B0(int v)
 {
     if (v < 0)
         v = base_frame_600;
@@ -445,7 +445,7 @@ void C_tpnl_btn::M_5A67B0(int v)
 // 0x5A67D0 — switch the background frame between the +0x600 base and the
 // +0x620 dragged frame, tracking the choice in +0x618.
 MATCH_FUNC(0x5A67D0)
-void C_tpnl_btn::SetDragFrame_5A67D0(int a1)
+void TRIBE_Panel_Button::SetDragFrame_5A67D0(int a1)
 {
     if (a1)
     {
@@ -464,7 +464,7 @@ void C_tpnl_btn::SetDragFrame_5A67D0(int a1)
 // into +0x2F0 (resetting everything once it reaches 20), notify the button
 // through slot +0x20 with 2, then store the new timestamp in +0x610.
 MATCH_FUNC(0x5A6680)
-int C_tpnl_btn::Tick_5A6680()
+int TRIBE_Panel_Button::Tick_5A6680()
 {
     if (enabled_5fc == 0)
         return 0;
@@ -489,10 +489,10 @@ int C_tpnl_btn::Tick_5A6680()
 // 0x5A6810 — toggle focus (4A1E20 stores +0x78 and notifies +0x3C), then
 // re-frame from the stored +0x78 value.
 MATCH_FUNC(0x5A6810)
-void C_tpnl_btn::ToggleFocus_5A6810(int a1)
+void TRIBE_Panel_Button::ToggleFocus_5A6810(int a1)
 {
 #ifndef MATCHED_NATIVE
-    ((C_TribePopUpHelp*)this)->SetFocus_4A1E20(a1);
+    ((TribePopUpHelp*)this)->SetFocus_4A1E20(a1);
     SetDragFrame_5A67D0(have_focus_78);
 #endif
 }
@@ -501,7 +501,7 @@ void C_tpnl_btn::ToggleFocus_5A6810(int a1)
 // +0x600/+0x2F0 targets together, reset +0x38, then notify slot +0x20.
 
 MATCH_FUNC(0x5A6830)
-void C_tpnl_btn::M_5A6830(int a1)
+void TRIBE_Panel_Button::M_5A6830(int a1)
 {
     if (base_frame_600 != a1 || running_total_2f0 != a1)
     {
@@ -515,7 +515,7 @@ void C_tpnl_btn::M_5A6830(int a1)
 // 0x5A6870 — set the background frame +0x2F0; on change clear +0x38 and
 // redraw through slot +0x20.
 MATCH_FUNC(0x5A6870)
-void C_tpnl_btn::SetFrame_5A6870(int frame)
+void TRIBE_Panel_Button::SetFrame_5A6870(int frame)
 {
     if (running_total_2f0 != frame)
     {

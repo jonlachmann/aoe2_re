@@ -132,7 +132,7 @@ extern void* __cdecl calloc_5F8FF0(int n, int size);
 // vtable 0x61E9CC, last view tile -1/-1, full redraw pending, +0x15C = 0xFF.
 // Store order found with Scripts/hc_order.py (mask_164 between the -1 stores).
 MATCH_FUNC(0x443970)
-C_diam_map_rge* C_diam_map_rge::Init_443970()
+RGE_Diamond_Map* RGE_Diamond_Map::Init_443970()
 {
     this->Hook_4A0270();
     world_f8 = 0;
@@ -173,7 +173,7 @@ C_diam_map_rge* C_diam_map_rge::Init_443970()
 
 // 0x443A50 — scalar deleting destructor: dtor body 0x443A70, then free.
 MATCH_FUNC(0x443A50)
-C_diam_map_rge* C_diam_map_rge::Delete_443A50(int flags)
+RGE_Diamond_Map* RGE_Diamond_Map::Delete_443A50(int flags)
 {
     Dtor_443A70();
     if (flags & 1)
@@ -201,7 +201,7 @@ public:
 MATCH_FUNC(0x443A70)
 C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
 {
-    ((C_diam_map_rge*)this)->ReleaseArea_444210();
+    ((RGE_Diamond_Map*)this)->ReleaseArea_444210();
     if (lines_130) {
         free_5F90B0(lines_130);
         lines_130 = 0;
@@ -216,7 +216,7 @@ C_diam_map_rge_443A70::~C_diam_map_rge_443A70()
 // 0x443B50 — build the per-row span table from the diamond mask bitmap
 // (each row's first run of 0xFF pixels), then re-lay the lines for the world.
 MATCH_FUNC(0x443B50)
-int C_diam_map_rge::LoadMask_443B50(char* name, int id)
+int RGE_Diamond_Map::LoadMask_443B50(char* name, int id)
 {
     if (spans_12c) {
         free_5F90B0(spans_12c);
@@ -285,7 +285,7 @@ int C_diam_map_rge::LoadMask_443B50(char* name, int id)
 // row picks a diagonal and stores its tile/pixel steps; diagonals no row
 // picked copy the previous laid-out one. Then request a full redraw.
 MATCH_FUNC(0x443D90)
-void C_diam_map_rge::SetWorld_443D90(C_vt62D238* world)
+void RGE_Diamond_Map::SetWorld_443D90(RGE_Game_World* world)
 {
     world_f8 = world;
     if (world == 0 || spans_12c == 0) {
@@ -380,7 +380,7 @@ void C_diam_map_rge::SetWorld_443D90(C_vt62D238* world)
 
 // 0x4441C0 — set the viewing player (+0xFC) and request a full redraw.
 MATCH_FUNC(0x4441C0)
-void C_diam_map_rge::SetPlayer_4441C0(DiamMapPlayer* p)
+void RGE_Diamond_Map::SetPlayer_4441C0(DiamMapPlayer* p)
 {
     player_fc = p;
     SetRedraw_20(2);
@@ -388,7 +388,7 @@ void C_diam_map_rge::SetPlayer_4441C0(DiamMapPlayer* p)
 
 // 0x4441E0 — slot 8 (set redraw): a full redraw (2) also rebuilds the image.
 MATCH_FUNC(0x4441E0)
-void C_diam_map_rge::SetRedraw_4441E0(int v)
+void RGE_Diamond_Map::SetRedraw_4441E0(int v)
 {
     Hook_4A08C0(v);
     if (v == 2)
@@ -397,7 +397,7 @@ void C_diam_map_rge::SetRedraw_4441E0(int v)
 
 // 0x444210 — release the offscreen image when this map created it.
 MATCH_FUNC(0x444210)
-void C_diam_map_rge::ReleaseArea_444210()
+void RGE_Diamond_Map::ReleaseArea_444210()
 {
     if (area_16c && restored_168) {
         delete area_16c;
@@ -408,7 +408,7 @@ void C_diam_map_rge::ReleaseArea_444210()
 
 // 0x444260 — create the offscreen image (or resize the existing one).
 MATCH_FUNC(0x444260)
-int C_diam_map_rge::CreateImage_444260()
+int RGE_Diamond_Map::CreateImage_444260()
 {
     if (area_16c == 0) {
         area_16c = new TDrawArea((char*)"Diamond map (restored)", 0);
@@ -427,7 +427,7 @@ int C_diam_map_rge::CreateImage_444260()
 
 // 0x444370 — slot 12, "diam_map::draw".
 MATCH_FUNC(0x444370)
-void C_diam_map_rge::Draw_444370()
+void RGE_Diamond_Map::Draw_444370()
 {
     if (render_area_20 == 0 || area_16c == 0 || visible_70 == 0 || active_6c == 0) {
         need_redraw_38 = 0;
@@ -473,7 +473,7 @@ void C_diam_map_rge::Draw_444370()
 // 0x444540 — "diam_map::clear_image": fill the diamond's rows of the image
 // with the background colour, clipped to the panel rectangle.
 MATCH_FUNC(0x444540)
-void C_diam_map_rge::ClearImage_444540()
+void RGE_Diamond_Map::ClearImage_444540()
 {
     if (!area_16c->Lock_45FD90("diam_map::clear_image", 1))
         return;
@@ -513,7 +513,7 @@ void C_diam_map_rge::ClearImage_444540()
 
 // 0x444690 — copy the offscreen image onto the panel's draw area.
 MATCH_FUNC(0x444690)
-void C_diam_map_rge::BlitImage_444690()
+void RGE_Diamond_Map::BlitImage_444690()
 {
     int r[4];
     r[0] = 0;
@@ -525,7 +525,7 @@ void C_diam_map_rge::BlitImage_444690()
 
 // 0x4446D0 — "diam_map::draw_all_tiles": draw every map tile into the image.
 MATCH_FUNC(0x4446D0)
-void C_diam_map_rge::DrawAllTiles_4446D0()
+void RGE_Diamond_Map::DrawAllTiles_4446D0()
 {
     if (!area_16c->Lock_45FD90("diam_map::draw_all_tiles", 1))
         return;
@@ -538,7 +538,7 @@ void C_diam_map_rge::DrawAllTiles_4446D0()
 // 0x444740 — "diam_map::draw_explored_tiles": draw the tiles newly explored
 // by the current player.
 MATCH_FUNC(0x444740)
-void C_diam_map_rge::DrawExploredTiles_444740()
+void RGE_Diamond_Map::DrawExploredTiles_444740()
 {
     DiamMapCell* list;
     int count;
@@ -627,7 +627,7 @@ public:
     virtual char Selected_104();  // +0x104
     int pad_04;
     C_vt621200* master_08;     // +0x08
-    C_vt622368* owner_0c;       // +0x0C
+    RGE_Player* owner_0c;       // +0x0C
     char pad_10[0x1c - 0x10];
     void* tile_1c;                // +0x1C (placed on the map)
     char pad_20[0x36 - 0x20];
@@ -653,7 +653,7 @@ public:
 // direct-branch block to shift symbol-id keys; pads are dead, logic same).
 extern unsigned int* g_77227c[];  // per-row tile mask bits
 MATCH_FUNC(0x4447D0)
-void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char color)
+void RGE_Diamond_Map::DrawTile_4447D0(short x, short y, int direct, unsigned char color)
 {
     unsigned char c = 0;
     DiamMapLine* line = &lines_130[width_134 - x + y - 1];
@@ -800,7 +800,7 @@ void C_diam_map_rge::DrawTile_4447D0(short x, short y, int direct, unsigned char
 // 0x444C90 — slot 62, "diam_map::draw_selected_area": redraw every tile of
 // the selection rectangle directly.
 MATCH_FUNC(0x444C90)
-void C_diam_map_rge::DrawSelectedArea_444C90()
+void RGE_Diamond_Map::DrawSelectedArea_444C90()
 {
     int x0, y0, x1, y1;
     if (sel_154 == 0)
@@ -821,7 +821,7 @@ void C_diam_map_rge::DrawSelectedArea_444C90()
 // not selected) in the player colour, our selection in white, then our
 // selected objects in our colour on top. +0x160 = the pass.
 MATCH_FUNC(0x444D30)
-void C_diam_map_rge::DrawObjects_444D30()
+void RGE_Diamond_Map::DrawObjects_444D30()
 {
     unsigned char c1;
     unsigned char c2;
@@ -852,7 +852,7 @@ void C_diam_map_rge::DrawObjects_444D30()
         for (k = 0; k < count; k++) {
             DiamMapObj* o = items[k];
             if (o && !(o->flags_36 & 1)) {
-                if (o->owner_0c != (C_vt622368*)player_fc || !o->Selected_104())
+                if (o->owner_0c != (RGE_Player*)player_fc || !o->Selected_104())
                     DrawObject_100(o, c1, c2);
             }
         }
@@ -889,7 +889,7 @@ extern unsigned int* g_77227c[];  // per-row tile mask bits
 // objects use their stored mode/colour, others the master's minimap mode
 // (3 = master colour, else c1 / c2). Drawn through slot 65 with shape 1/2.
 MATCH_FUNC(0x444F40)
-void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsigned char c2)
+void RGE_Diamond_Map::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsigned char c2)
 {
     if (!obj->tile_1c)
         return;
@@ -962,7 +962,7 @@ void C_diam_map_rge::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsign
 
 // 0x4450E0 — slot 65: draw a marker of the given shape at map tile (x, y).
 MATCH_FUNC(0x4450E0)
-void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short shape, void* obj)
+void RGE_Diamond_Map::Mark_4450E0(short x, short y, unsigned char color, short shape, void* obj)
 {
     DiamMapLine* l = &lines_130[width_134 - x + y - 1];
     short m = x;
@@ -1011,7 +1011,7 @@ void C_diam_map_rge::Mark_4450E0(short x, short y, unsigned char color, short sh
 // 2026-12-21 wave 6 (67 -> 41): no left/right locals in the edge rows; the span ends are written out like the
 // middle rows' tests (unname sweep: left alone 53, both 41).
 WIP_FUNC(0x445270)
-void C_diam_map_rge::DrawView_445270()
+void RGE_Diamond_Map::DrawView_445270()
 {
     DiamMapPlayer* p = player_fc;
     short vx = (short)p->view_x_168;
@@ -1066,7 +1066,7 @@ void C_diam_map_rge::DrawView_445270()
 // 0x445560 — screen point -> map tile under the minimap diamond. Returns 0 when
 // the point is outside; otherwise writes col/row/tile (each optional).
 MATCH_FUNC(0x445560)
-int C_diam_map_rge::Pick_445560(int x, int y, short* col, short* row, DiamMapTile** tile)
+int RGE_Diamond_Map::Pick_445560(int x, int y, short* col, short* row, DiamMapTile** tile)
 {
     if (map_100 == 0 || spans_12c == 0)
         return 0;
@@ -1092,7 +1092,7 @@ int C_diam_map_rge::Pick_445560(int x, int y, short* col, short* row, DiamMapTil
 
 // 0x445660 — slot 20 (resize): lay out, forget the drawn view and rebuild.
 MATCH_FUNC(0x445660)
-int C_diam_map_rge::Resize_445660(int w, int h)
+int RGE_Diamond_Map::Resize_445660(int w, int h)
 {
     Resize_4A11F0(w, h);
     last_x_150 = -1;
@@ -1104,7 +1104,7 @@ int C_diam_map_rge::Resize_445660(int w, int h)
 // 0x4456A0 — mouse press: on a diamond tile, capture the mouse, start a drag
 // (+0x158), centre the player's view on the tile and redraw both panels.
 MATCH_FUNC(0x4456A0)
-void C_diam_map_rge::Press_4456A0(int x, int y)
+void RGE_Diamond_Map::Press_4456A0(int x, int y)
 {
     short col, row;
     DiamMapTile* tile;
@@ -1122,7 +1122,7 @@ void C_diam_map_rge::Press_4456A0(int x, int y)
 
 // 0x445750 — mouse drag: 0x4456A0 without the capture.
 MATCH_FUNC(0x445750)
-void C_diam_map_rge::Drag_445750(int x, int y)
+void RGE_Diamond_Map::Drag_445750(int x, int y)
 {
     short col, row;
     DiamMapTile* tile;
@@ -1138,7 +1138,7 @@ void C_diam_map_rge::Drag_445750(int x, int y)
 
 // 0x4457F0 — clear +0x158 and release the mouse capture (0x4A1CD0).
 MATCH_FUNC(0x4457F0)
-void C_diam_map_rge::Release_4457F0()
+void RGE_Diamond_Map::Release_4457F0()
 {
     f_158 = 0;
     Hook_4A1CD0();
@@ -1146,7 +1146,7 @@ void C_diam_map_rge::Release_4457F0()
 
 // 0x445800 — slot 51 (point-in-panel): inside the panel and on the diamond.
 MATCH_FUNC(0x445800)
-int C_diam_map_rge::HitTest_445800(int x, int y)
+int RGE_Diamond_Map::HitTest_445800(int x, int y)
 {
     short col, row;
     DiamMapTile* tile;

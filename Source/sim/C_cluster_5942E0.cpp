@@ -270,7 +270,7 @@ struct T5940C0Civ {
 #include "engine-late/C_vt62D238.hpp"   // folded: T5940C0World
 struct T5940C0App {
     char pad_00[0x41c];
-    C_vt62D238* world_41c;      // +0x41C
+    RGE_Game_World* world_41c;      // +0x41C
 };
 extern T5940C0App* g_6645c4_5940C0;
 struct T5940C0Proto {

@@ -15,7 +15,7 @@ extern void __cdecl Free_5F90B0(void* p);
 // 0x438F10 — free the 0x20-stride records at +0xE54 and then the array
 // itself, clearing the +0xE58 count; a null array only clears the count.
 MATCH_FUNC(0x438F10)
-void C_cluster_438F10::M_438F10()
+void TSavedGameList::M_438F10()
 {
     if (records_E54 != 0)
     {
@@ -80,7 +80,7 @@ extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
 // 0x438FD0 — format a 0x14-byte saved-game header into arg1 with the
 // 0x6510E0 format: dword +0, words +4/+6, then bytes +8..+0x10.
 MATCH_FUNC(0x438FD0)
-void C_cluster_438F10::M_438FD0(char* dst, R438FD0Data* src)
+void TSavedGameList::M_438FD0(char* dst, R438FD0Data* src)
 {
     sub_5FCE14_14(dst, (char*)ADDR(0x6510e0), src->field_0,
                   src->field_4, src->field_6, src->field_8, src->field_9,
@@ -112,7 +112,7 @@ void C_cluster_438F10::M_438FD0(char* dst, R438FD0Data* src)
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // W9-5: `best = j; t = tmp[best].time_8;` still CSEs (84). Park candidate.
 WIP_FUNC(0x439030)
-void C_cluster_438F10::Scan_439030()
+void TSavedGameList::Scan_439030()
 {
     int best = 0;
     unsigned __int64 t;
@@ -122,7 +122,7 @@ void C_cluster_438F10::Scan_439030()
     int count = 0;
 
     M_438F10();
-    if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+    if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", "*.mgs");
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), "*.mgs");
@@ -154,7 +154,7 @@ void C_cluster_438F10::Scan_439030()
             r->fileName_0[strlen(path)] = 0;
             ((unsigned long*)&r->time_8)[1] = fd.ftLastWriteTimeHi;
             ((unsigned long*)&r->time_8)[0] = fd.ftLastWriteTimeLo;
-            if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+            if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
                 sub_5FCE14(path, "%s%s", "c:\\", fd.cFileName);
             else
                 sub_5FCE14(path, "%s%s", Dir_439610(), fd.cFileName);
@@ -200,7 +200,7 @@ extern char g_662be0[];
 
 // 0x4393A0 — copy record i's file name into out ("" when out of range).
 MATCH_FUNC(0x4393A0)
-void C_cluster_438F10::GetName_4393A0(int i, char* out)
+void TSavedGameList::GetName_4393A0(int i, char* out)
 {
     strcpy(out, g_662be0);
     if (records_E54 != 0 && i < count_E58)
@@ -228,7 +228,7 @@ struct T439410 {
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x439410)
-void C_cluster_438F10::Default_439410(R439840Hdr* h)
+void TSavedGameList::Default_439410(R439840Hdr* h)
 {
     T439410* a1 = (T439410*)h;
     a1->field_10 = 0x11;
@@ -244,7 +244,7 @@ void C_cluster_438F10::Default_439410(R439840Hdr* h)
 // 0x439460 — find the saved game whose header GUID equals guid; copy its
 // name into out and stop early when its +0x58C value equals v.
 MATCH_FUNC(0x439460)
-int C_cluster_438F10::FindGuid_439460(G4396F0* guid, int v, char* out)
+int TSavedGameList::FindGuid_439460(G4396F0* guid, int v, char* out)
 {
     int found = 0;
     for (int i = 0; i < count_E58; i++)
@@ -266,7 +266,7 @@ extern "C" int __cdecl sub_5FF460(const char* a, const char* b);   // strcmp
 
 // 0x439530 — as 0x439460, but match the GUID formatted by 0x438FD0 as text.
 MATCH_FUNC(0x439530)
-int C_cluster_438F10::FindText_439530(char* text, int v, char* out)
+int TSavedGameList::FindText_439530(char* text, int v, char* out)
 {
     int found = 0;
     for (int i = 0; i < count_E58; i++)
@@ -289,7 +289,7 @@ int C_cluster_438F10::FindText_439530(char* text, int v, char* out)
 // 0x439610 — the saved-game directory (game options +0xC3F). Does not use
 // this.
 MATCH_FUNC(0x439610)
-char* C_cluster_438F10::Dir_439610()
+char* TSavedGameList::Dir_439610()
 {
     return ((char*)*(int**)(((char*)ADDR(g_6645c4)) + 0x24) + 0xc3f);
 }
@@ -299,11 +299,11 @@ extern "C" int __cdecl sub_5FE04F(int fh, void* buf, int n);       // _write
 
 // 0x439620 — write the 0xE48-byte header to name (version 0x11) and rescan.
 MATCH_FUNC(0x439620)
-int C_cluster_438F10::Save_439620(R439840Hdr* h, char* name)
+int TSavedGameList::Save_439620(R439840Hdr* h, char* name)
 {
     char path[260];
     h->version_10 = 0x11;
-    if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+    if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", name);
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), name);
@@ -319,7 +319,7 @@ int C_cluster_438F10::Save_439620(R439840Hdr* h, char* name)
 
 // 0x4396F0 — field-by-field GUID equality.
 MATCH_FUNC(0x4396F0)
-int C_cluster_438F10::GuidEq_4396F0(G4396F0* a, G4396F0* b)
+int TSavedGameList::GuidEq_4396F0(G4396F0* a, G4396F0* b)
 {
     if (a->d1 == b->d1 && a->d2 == b->d2 && a->d3 == b->d3
         && a->d4[0] == b->d4[0] && a->d4[1] == b->d4[1]
@@ -333,7 +333,7 @@ int C_cluster_438F10::GuidEq_4396F0(G4396F0* a, G4396F0* b)
 // 0x439780 — find a record whose cached GUID equals guid and whose header
 // is valid (+0x18); copy its name into out.
 MATCH_FUNC(0x439780)
-int C_cluster_438F10::FindValid_439780(G4396F0* guid, char* out)
+int TSavedGameList::FindValid_439780(G4396F0* guid, char* out)
 {
     for (int i = 0; i < count_E58; i++)
     {
@@ -357,14 +357,14 @@ extern char* __cdecl sub_5FCC80(char* s, char* sub);               // strstr
 // 0x439840 — read the 0xE48-byte header of name (a bare name is looked up
 // in the saved-game directory); 1 when it is version 0x11.
 MATCH_FUNC(0x439840)
-int C_cluster_438F10::Load_439840(R439840Hdr* h, char* name)
+int TSavedGameList::Load_439840(R439840Hdr* h, char* name)
 {
     char path[260];
     if (!records_E54)
         return 0;
     Default_439410(h);
     if (!sub_5FCC80(name, "\\")) {
-        if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+        if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
             sub_5FCE14(path, "%s%s", "c:\\", name);
         else
             sub_5FCE14(path, "%s%s", Dir_439610(), name);
@@ -400,7 +400,7 @@ struct WIN32_FIND_DATAA_439980 {
 // 0x439980 — pick the save slot name: the first of 30 numbered files that
 // does not exist, else the one with the oldest ftLastWriteTime.
 MATCH_FUNC(0x439980)
-int C_cluster_438F10::FreeSlot_439980(char* out)
+int TSavedGameList::FreeSlot_439980(char* out)
 {
     WIN32_FIND_DATAA_439980 fd;
     char path[260];
@@ -409,7 +409,7 @@ int C_cluster_438F10::FreeSlot_439980(char* out)
     int i;
     for (i = 0; i < 30; i++)
     {
-        if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+        if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
             sub_5FCE14(path, (char*)ADDR(0x651114), "c:\\", i);
         else
             sub_5FCE14(path, (char*)ADDR(0x651114), Dir_439610(), i);
@@ -440,10 +440,10 @@ extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char*);
 
 // 0x439A70 — delete saved game name from the save directory and rescan.
 MATCH_FUNC(0x439A70)
-void C_cluster_438F10::Delete_439A70(char* name)
+void TSavedGameList::Delete_439A70(char* name)
 {
     char path[260];
-    if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+    if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", name);
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), name);
@@ -456,7 +456,7 @@ extern char* __cdecl sub_5FCC80(char* s, char* sub);               // strstr
 // 0x439AE0 — delete every "tempsave" file whose cached GUID equals guid
 // and whose header is not flagged valid (+0x18), then rescan.
 MATCH_FUNC(0x439AE0)
-void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
+void TSavedGameList::DeleteTemp_439AE0(G4396F0* guid)
 {
     char path[260];
     R439840Hdr h;
@@ -465,7 +465,7 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
         if (GuidEq_4396F0((G4396F0*)&records_E54[i].data_10, guid))
         {
             Load_439840(&h, records_E54[i].fileName_0);
-            if (((C_vt62C1E0*)ADDR(g_6645c4))->GetB44_421730())
+            if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
                 sub_5FCE14(path, "%s%s", "c:\\", records_E54[i].fileName_0);
             else
                 sub_5FCE14(path, "%s%s", Dir_439610(), records_E54[i].fileName_0);
@@ -505,7 +505,7 @@ void C_cluster_438F10::DeleteTemp_439AE0(G4396F0* guid)
 // 2026-12-21 wave 5 (12 -> MATCH): only the `return 0` per arm and one shared `return 1` after
 // the if/else: with both returns in each arm C2 folds them to neg/sbb/neg.
 MATCH_FUNC(0x439BD0)
-int C_cluster_438F10::SaveAuto_439BD0(R439840Hdr* h)
+int TSavedGameList::SaveAuto_439BD0(R439840Hdr* h)
 {
     if (h->valid_18)
     {

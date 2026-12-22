@@ -50,7 +50,7 @@ MATCH_FUNC(0x540800)
 void C_vt628448::Activate_540800(unsigned char unused)
 {
     (void)unused;
-    if (((C_vt61CE24*)target_10) != 0)
+    if (((RGE_Action_Object*)target_10) != 0)
         SetState_4015F0(4);
     else
         SetState_4015F0(0xd);
@@ -64,7 +64,7 @@ void C_vt628448::Activate_540800(unsigned char unused)
 #include "app/C_vt61CE24.hpp"   // folded: T540820Obj
 class T540820Move {
 public:
-    T540820Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T540820Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -75,7 +75,7 @@ void C_vt628448::SetState_540820(unsigned char s)
     state_0c = s;
     switch (s) {
     case 4: {
-        T540820Move* a = new T540820Move(actor_08, ((C_vt61CE24*)target_10), 2.0f, Get_540BD0());
+        T540820Move* a = new T540820Move(actor_08, ((RGE_Action_Object*)target_10), 2.0f, Get_540BD0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -85,12 +85,12 @@ void C_vt628448::SetState_540820(unsigned char s)
         break;
     }
     case 6:
-        ((C_vt627844*)actor_08)->Slot_338(target_10, actor_08);
+        ((TRIBE_Combat_Object*)actor_08)->Slot_338(target_10, actor_08);
         SetState_4015F0(1);
-        actor_08->OrderTaskMode1_408330(target_10, target_10->world_x_38, ((C_vt61CE24*)target_10)->world_y_3c, target_10->world_z_40);
+        actor_08->OrderTaskMode1_408330(target_10, target_10->world_x_38, ((RGE_Action_Object*)target_10)->world_y_3c, target_10->world_z_40);
         break;
     case 100: {
-        T540820Move* a = new T540820Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_540BE0());
+        T540820Move* a = new T540820Move(actor_08, ((RGE_Action_Object*)target_10), 0, Get_540BE0());
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -111,7 +111,7 @@ void C_vt628448::SetState_540820(unsigned char s)
 // copies as in the original.
 #ifndef MATCHED_NATIVE
 #include "types/engine-late/C_cluster_5EA420.h"
-class T5409A0Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
+class T5409A0Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 #include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
 MATCH_FUNC(0x5409A0)
 char C_vt628448::Update_5409A0()

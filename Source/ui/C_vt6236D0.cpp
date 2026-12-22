@@ -17,7 +17,7 @@ extern int __cdecl sub_5FCA45();   // rand
 // the 0x4C4-byte block arg3 to +0x38, literal vtable store, +0x24 = 1.75f.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C02F0)
-C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
+RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 {
     this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x6236d0;
@@ -34,7 +34,7 @@ C_vt6236D0* C_vt6236D0::Init_4C02F0(int a1, int a2, T4C02F0Data data)
 // VC6 emits `call rand; mov ecx,eax` then derives (f3c - start) into eax; the
 // inlined `/32767` one-operand imul and sign fixup then land byte-exact.
 MATCH_FUNC(0x4C0330)
-char C_vt6236D0::Generate_4C0330()
+char RGE_RMM_Cliff_Generator::Generate_4C0330()
 {
     BuildGrid_4C0380();
     int start = min_cliffs_38;
@@ -78,9 +78,9 @@ char C_vt6236D0::Generate_4C0330()
 // registers rotate, plus `lea eax,[edx-1]` for w3 - 1. Store-first with a cell or row pointer, cell[-1]/[1],
 // self-> at every this read, namesub2/unname/argloc/accx/swapadj/swapcmp sweeps: 60..80.
 WIP_FUNC(0x4C0380)
-void C_vt6236D0::BuildGrid_4C0380()
+void RGE_RMM_Cliff_Generator::BuildGrid_4C0380()
 {
-    C_vt6236D0* self = this;
+    RGE_RMM_Cliff_Generator* self = this;
     int w3 = width / 3;
     int h3 = height / 3;
     ClearLinks_4BF840();
@@ -173,7 +173,7 @@ public:
     virtual void Line_20(int x0, int y0, int x1, int y1, int a5, int a6);
 };
 MATCH_FUNC(0x4C0630)
-void C_vt6236D0::PlaceCliff_4C0630()
+void RGE_RMM_Cliff_Generator::PlaceCliff_4C0630()
 {
     int lo = min_length_40;
     int x = 0;
@@ -257,7 +257,7 @@ void C_vt6236D0::PlaceCliff_4C0630()
 // Original bug kept: the y1 clamp tests x1 against height/3-1
 // (`cmp ebp,[esp+0x14]` with x1 in ebp), so y1 is only clamped when x1 is.
 MATCH_FUNC(0x4C09F0)
-void C_vt6236D0::ClearArea_4C09F0(int a1, int a2, int a3)
+void RGE_RMM_Cliff_Generator::ClearArea_4C09F0(int a1, int a2, int a3)
 {
     int w3 = width / 3 - 1;
     int h3 = height / 3 - 1;
@@ -292,7 +292,7 @@ void C_vt6236D0::ClearArea_4C09F0(int a1, int a2, int a3)
 // The wrap is two `while` loops: VC6 turns them into the closed-form
 // (d-1)/3 / (2-d)/3 steps with the original's `q*4 - q; neg; add`.
 MATCH_FUNC(0x4C0910)
-char C_vt6236D0::Step_4C0910(int dir, int* px, int* py, int terr)
+char RGE_RMM_Cliff_Generator::Step_4C0910(int dir, int* px, int* py, int terr)
 {
     int x = *px;
     int y = *py;
@@ -338,7 +338,7 @@ char C_vt6236D0::Step_4C0910(int dir, int* px, int* py, int terr)
 // reload at [esp+0x18] is a3.)
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C25B0)
-C_vt623804* C_vt623804::Init_4C25B0(int a1, int a2, int a3)
+RGE_RMM_Elevation_Generator* RGE_RMM_Elevation_Generator::Init_4C25B0(int a1, int a2, int a3)
 {
     this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623804;
@@ -353,7 +353,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 #include "types/ui/C_cluster_4C25F0.h"
 MATCH_FUNC(0x4C25F0)
-C_vt6236D0* C_vt6236D0::D_4C25F0(int flags)
+RGE_RMM_Cliff_Generator* RGE_RMM_Cliff_Generator::D_4C25F0(int flags)
 {
     ((C_cluster_4C25F0*)this)->Other_4c99c0();
     if (flags & 1)
@@ -366,7 +366,7 @@ C_vt6236D0* C_vt6236D0::D_4C25F0(int flags)
 // place each of the +0x38 records (0x4C2B50, by value) and settle the whole
 // map's heights (0x47E0D0 with step 8). Returns 1.
 MATCH_FUNC(0x4C2610)
-char C_vt623804::Generate_4C2610()
+char RGE_RMM_Elevation_Generator::Generate_4C2610()
 {
     ClearLinks_4BF840();
     if (hill_count_980 > 0)
@@ -390,7 +390,7 @@ char C_vt623804::Generate_4C2610()
 // a sum above 0x64 becomes 0x65, otherwise the low byte is stored.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C2900)
-void C_vt623804::GradeGrid_4C2900()
+void RGE_RMM_Elevation_Generator::GradeGrid_4C2900()
 {
     memset(pool_28, 0, width * height);
     for (int y = 0; y < height; y++)
@@ -437,7 +437,7 @@ void C_vt623804::GradeGrid_4C2900()
 // loop's Pop(&c) precedes `x < wm1`). Block-scoped c's don't share a slot
 // (the first-loop c joins a grow-loop temp's slot). Park.
 WIP_FUNC(0x4C2B50)
-char C_vt623804::PlaceHill_4C2B50(S4C2610Rec r)
+char RGE_RMM_Elevation_Generator::PlaceHill_4C2B50(S4C2610Rec r)
 {
     GridNode4BF6B0 nodes[1000];
     GridNode4BF6B0 head;

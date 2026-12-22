@@ -5,8 +5,8 @@
 
 #include "Function.hpp"
 
-class C_pnl_edit;
-class C_pnl_lst;
+class TEditPanel;
+class TListPanel;
 
 class C_vt61ECBC {
 public:
@@ -17,11 +17,11 @@ public:
 
     char pad_000[0x800];
     void* f_800;                  // +0x800
-    C_pnl_edit* edit_804;         // +0x804 name edit box
+    TEditPanel* edit_804;         // +0x804 name edit box
     void* f_808;                  // +0x808
     void* f_80c;                  // +0x80C
     void* f_810;                  // +0x810
-    C_pnl_lst* list_814;          // +0x814 name list
+    TListPanel* list_814;          // +0x814 name list
     void* f_818;                  // +0x818 OK button
     void* f_81c;                  // +0x81C cancel button
     void* target_820;             // +0x820 receiver of the accepted text

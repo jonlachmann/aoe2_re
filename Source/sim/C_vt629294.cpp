@@ -37,7 +37,7 @@ class T54C060Unit {
 public:
     char pad_00[8];
     M401930* master_08;     // +0x08
-    C_vt622368* owner_0c;      // +0x0C
+    RGE_Player* owner_0c;      // +0x0C
 };
 class T54BF70Action {
 public:
@@ -122,7 +122,7 @@ public:
 MATCH_FUNC(0x54C110)
 C_vt629294_54C110::~C_vt629294_54C110()
 {
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     if (!w->game_state_29 && b44 == 1) {
         T54C060Unit* u = unit_08;
         short id = u->master_08->id_1fa;
@@ -130,7 +130,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
             T54C060Type* t = ((T54C060Type**)u->owner_0c->masters_74)[id];
             if (t) {
                 b44 = 0;
-                ((C_vt61CE24*)u)->SetType_408010((C_vt621200*)t);
+                ((RGE_Action_Object*)u)->SetType_408010((C_vt621200*)t);
             }
         }
     }
@@ -283,8 +283,8 @@ public:
     virtual void b67();
     virtual float Vol_128();              // +0x128
     int id_04;                    // +0x04
-    C_vt62B0A8* master_08;     // +0x08
-    C_vt622368* owner_0c;      // +0x0C
+    TRIBE_Master_Building_Object* master_08;     // +0x08
+    RGE_Player* owner_0c;      // +0x0C
     char pad_10[0x30 - 0x10];
     float f30;                    // +0x30 hit points (float)
     char pad_34[4];
@@ -304,7 +304,7 @@ struct T54C3D0Type {
 public:
     virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3();
     virtual void a4(); virtual void a5(); virtual void a6();
-    virtual T54C3D0Unit* Make_1C(C_vt622368* pl, float x, float y, float z); // +0x1C
+    virtual T54C3D0Unit* Make_1C(RGE_Player* pl, float x, float y, float z); // +0x1C
 };
 MATCH_FUNC(0x54C3D0)
 unsigned char C_vt629294::Update_54C3D0()
@@ -355,7 +355,7 @@ unsigned char C_vt629294::Update_54C3D0()
         if (timer_2C < (float)((T54C3D0Unit*)actor_08)->master_08->f17e)
             break;
         actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
-        C_vt62B0A8* m = ((T54C3D0Unit*)actor_08)->master_08;
+        TRIBE_Master_Building_Object* m = ((T54C3D0Unit*)actor_08)->master_08;
         for (int i = 0; i < 4; i++) {
             if (m->f1d0[i] != -1) {
                 T54C3D0Unit* u = ((T54C3D0Unit*)actor_08);

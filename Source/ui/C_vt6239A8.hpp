@@ -105,11 +105,12 @@ struct RmsLandPos6239A8 {
     int player_0c;                      // +0x0C
 };
 
-class C_vt6239A8 : public C_cluster_4BF6B0 {
+// vtable 0x6239A8 (was C_vt6239A8)
+class RGE_RMM_Script_Module : public RGE_RANDOM_MAP_MODULE {
 public:
     char buf_38[0x104];          // +0x38..+0x13C string buffer
     int script_id_13c;               // +0x13C
-    C_vt62D238* world_140;   // +0x140 game world
+    RGE_Game_World* world_140;   // +0x140 game world
     int elev_gen_144;               // +0x144
     int connect_gen_148;               // +0x148
     int terrain_gen_14c;               // +0x14C
@@ -221,7 +222,7 @@ public:
     char ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1);
     char ElevationGeneration_4C96D0(RmsCmd_4C7900* a1);
     char TerrainGeneration_4CC4F0(RmsCmd_4C7900* c);      // slot of the derived 0x623BA8 class
-    C_vt6239A8* D_4C5620(int flags);   // 0x4C5620 scalar deleting dtor (slot 0)
+    RGE_RMM_Script_Module* D_4C5620(int flags);   // 0x4C5620 scalar deleting dtor (slot 0)
     void Init_4C8204(int unused);
     void Init_4C8222(int unused);
 };

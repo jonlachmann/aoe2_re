@@ -23,7 +23,7 @@ extern "C" void sub_499C40(char** dst, const char* src);
 #define OPEN3_422460 ((Open3_422460)sub_5FDCD4)
 
 MATCH_FUNC(0x422460)
-C_cluster_422460* C_cluster_422460::Init_422460(const char* fname)
+TCampaignFile* TCampaignFile::Init_422460(const char* fname)
 {
     SPRINTF_422460(path_10c, "%s%s", g_6645c4->progInfo_24->dir_e49, fname);
     int fd = OPEN2_422460(path_10c, 0x8000);
@@ -46,7 +46,7 @@ C_cluster_422460* C_cluster_422460::Init_422460(const char* fname)
 }
 
 MATCH_FUNC(0x422560)
-C_cluster_422460* C_cluster_422460::Init_422560(const char* fname, const char* title, int count,
+TCampaignFile* TCampaignFile::Init_422560(const char* fname, const char* title, int count,
                                                  char** files, char** names)
 {
     SPRINTF_422460(path_10c, "%s%s", g_6645c4->progInfo_24->dir_e49, fname);
@@ -67,7 +67,7 @@ C_cluster_422460* C_cluster_422460::Init_422560(const char* fname, const char* t
 }
 
 MATCH_FUNC(0x4226A0)
-void C_cluster_422460::Save_4226A0()
+void TCampaignFile::Save_4226A0()
 {
     char buf[300];
     int fd = OPEN3_422460(path_10c, 0x8301, 0x180);
@@ -101,7 +101,7 @@ void C_cluster_422460::Save_4226A0()
 }
 
 MATCH_FUNC(0x422860)
-int C_cluster_422460::OpenEntry_422860(int index)
+int TCampaignFile::OpenEntry_422860(int index)
 {
     if (index >= 0 && index < count_104) {
         int fd = OPEN2_422460(path_10c, 0x8000);
@@ -116,13 +116,13 @@ int C_cluster_422460::OpenEntry_422860(int index)
 
 // 0x4228E0 — the campaign title (+0x04).
 MATCH_FUNC(0x4228E0)
-char* C_cluster_422460::Name_4228E0()
+char* TCampaignFile::Name_4228E0()
 {
     return name_4;
 }
 
 MATCH_FUNC(0x4228F0)
-int C_cluster_422460::GetNames_4228F0(char*** out)
+int TCampaignFile::GetNames_4228F0(char*** out)
 {
     *out = (char**)sub_5F8FF0(count_104, 4);
     for (int i = 0; i < count_104; i++)
@@ -132,7 +132,7 @@ int C_cluster_422460::GetNames_4228F0(char*** out)
 
 // 0x422960 — entry i's display name (entries_108[i].name_8).
 MATCH_FUNC(0x422960)
-char* C_cluster_422460::EntryName_422960(int index)
+char* TCampaignFile::EntryName_422960(int index)
 {
     return entries_108[index].name_8;
 }

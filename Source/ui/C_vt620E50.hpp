@@ -16,7 +16,8 @@ struct TMasterAttack {
 };
 
 // engine: RGE_Master_Combat_Object (type 50; DAT order, text format 0x652db4, attributes 8-22)
-class C_vt620E50 : public C_vt620C7C {
+// vtable 0x620E50 (was C_vt620E50)
+class RGE_Master_Combat_Object : public RGE_Master_Action_Object {
 public:
     GPTR(C_cluster_525610) attack_graphic_11c; // +0x11c attack graphic (graphics table; saved as its +0x72 id)
     unsigned char base_armor_120;     // +0x120 default armour
@@ -48,19 +49,19 @@ public:
     float displayed_reload_164;             // +0x164
     float accuracy_dispersion_168;             // +0x168
 
-    C_vt620E50* D_474D70(int flags);
-    int Copy_474F00(C_vt620E50* src);
-    int Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    RGE_Master_Combat_Object* D_474D70(int flags);
+    int Copy_474F00(RGE_Master_Combat_Object* src);
+    int Load_4750D0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     int Read_475450(void* f, int a2, int a3, int a4);
     int Load_475720(int fd, void** tbl, int a3, int a4);
     void Dtor_475980();
     void* Clone_475AA0();
-    void Update_475B10(C_vt620E50* src);
+    void Update_475B10(RGE_Master_Combat_Object* src);
     void Set_475D00(float v, int id);       // slot +0x08
     void Add_475E70(float v, int id);       // slot +0x0C
     void Mul_476090(float v, int id);       // slot +0x10
     void* Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
     void Write_476350(int fd);
     void Save_476450(int fd);
-    int Damage_476620(C_vt620E50* attacker);
+    int Damage_476620(RGE_Master_Combat_Object* attacker);
 };

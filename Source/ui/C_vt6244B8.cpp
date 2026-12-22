@@ -125,7 +125,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     field_7f4 = 0x82;
     if (!CreateList_4A5230(this, &field_7fc, field_7e8, field_7ec, field_7f0, field_7f4, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&field_800, field_7fc, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&field_800, field_7fc, 0x14))
         return;
     if (!M_4A4570(this, &field_7f8, 0x2bce, field_7e8 + 2, field_7ec - 0x14, 0xc8, 0x14,
                   4, 0, 0, 0))
@@ -137,7 +137,7 @@ C_vt6244B8_4D53F0::C_vt6244B8_4D53F0() : TScr4D53F0("Campaign Selection Screen")
     field_810 = 0x82;
     if (!CreateList_4A5230(this, &field_818, field_804, field_808, field_80c, field_810, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&field_81c, field_818, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&field_81c, field_818, 0x14))
         return;
     if (!M_4A4570(this, &field_814, 0x25fe, field_804 + 2, field_808 - 0x14, 0xc8, 0x14,
                   4, 0, 0, 0))
@@ -223,7 +223,7 @@ public:
     void Other_4d5920();
 };
 MATCH_FUNC(0x4D5890)
-C_vt6244B8* C_vt6244B8::D_4D5890(int flags)
+TRIBE_Screen_Campaign_Selection* TRIBE_Screen_Campaign_Selection::D_4D5890(int flags)
 {
     ((Td4d5920*)this)->Other_4d5920();
     if (flags & 1)
@@ -234,7 +234,7 @@ C_vt6244B8* C_vt6244B8::D_4D5890(int flags)
 // 0x4D58B0 — forget the child panels (the ctor's failure path) and restore
 // the app's saved +0x9BE value.
 MATCH_FUNC(0x4D58B0)
-void C_vt6244B8::Reset_4D58B0()
+void TRIBE_Screen_Campaign_Selection::Reset_4D58B0()
 {
     title_7e4 = 0;
     player_label_7f8 = 0;
@@ -274,7 +274,7 @@ C_vt6244B8_4D5920::~C_vt6244B8_4D5920()
 // 0x4D5A10 — slot +0x4C idle: fill both lists once (focus the player list),
 // keep the app active, then the panel base tick.
 MATCH_FUNC(0x4D5A10)
-int C_vt6244B8::Idle_4D5A10()
+int TRIBE_Screen_Campaign_Selection::Idle_4D5A10()
 {
     if (!built_834)
     {
@@ -298,7 +298,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D5A70)
-int C_vt6244B8::Notify_4D5A70(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Campaign_Selection::Notify_4D5A70(TPanel* who, int code, int a3, int a4)
 {
     if (who && built_834)
     {
@@ -340,7 +340,7 @@ int C_vt6244B8::Notify_4D5A70(C_vt621F6C* who, int code, int a3, int a4)
 // 0x4D5C20 — fill the player list from the profile's names (the bare "cam"
 // entry skipped) and select the current player.
 MATCH_FUNC(0x4D5C20)
-void C_vt6244B8::FillPlayers_4D5C20()
+void TRIBE_Screen_Campaign_Selection::FillPlayers_4D5C20()
 {
     char** names;
     int sel;
@@ -372,7 +372,7 @@ void C_vt6244B8::FillPlayers_4D5C20()
 // 0x4D5D40 — fill the campaign list from the profile and select the current
 // campaign.
 MATCH_FUNC(0x4D5D40)
-void C_vt6244B8::FillCampaigns_4D5D40()
+void TRIBE_Screen_Campaign_Selection::FillCampaigns_4D5D40()
 {
     char** names;
     int sel;
@@ -407,7 +407,7 @@ public:
 // the used slots in order (the human slot first), set the comm player kinds
 // and start the game (0x5B7BC0); message box on failure.
 MATCH_FUNC(0x4D5E00)
-void C_vt6244B8::Start_4D5E00()
+void TRIBE_Screen_Campaign_Selection::Start_4D5E00()
 {
     T4D5E00Saved* sc;
     int count;

@@ -7,8 +7,8 @@
 #include "Function.hpp"
 #include "app/C_vt61D2C0.hpp"
 
-class C_vt61CE24;
-class C_vt61CAB4;
+class RGE_Action_Object;
+class RGE_Action_List;
 
 // Owner-player view (unit +0x0C): +0x8C world object table.
 #include "engine-late/C_vt62D238.hpp"   // folded: W61C524
@@ -77,15 +77,16 @@ public:
 #include "app/C_vt61CE24.hpp"   // folded: U61C524
 
 struct E_402890;   // TU-local view in app/C_vt61C524.cpp
-class C_vt61CE24;   // TU-local view in app/C_vt61C524.cpp (target unit)
+class RGE_Action_Object;   // TU-local view in app/C_vt61C524.cpp (target unit)
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
 struct E_409BD0;
-class C_vt61C524 : public C_vt61D2C0 {
+// vtable 0x61C524 (was C_vt61C524)
+class RGE_Action_Move_To : public RGE_Action {
 public:
     // Overrides of base-action slots (declared virtual in C_vt61D2C0).
     virtual void M_401500(char a1);   // override (slot +0x1C)
     virtual char Update_401930();   // override (slot +0x28)
-    virtual void SetTarget_402960(C_vt627094* a1);   // override (slot +0x54)
+    virtual void SetTarget_402960(RGE_Static_Object* a1);   // override (slot +0x54)
     virtual void SetState_4015F0(unsigned char st);   // override (slot +0x5C)
 
     int field_40;                 // +0x40
@@ -106,18 +107,18 @@ public:
     int M_4015E0();
     int M_402230(int* out);
     void M_402850();
-    C_vt61C524* D_401150(int flags);   // 0x401150 scalar deleting dtor
+    RGE_Action_Move_To* D_401150(int flags);   // 0x401150 scalar deleting dtor
     void Dtor_4013E0();
-    void Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to);
+    void Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to);
     void Save_4013F0(int fd);
-    int Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4);   // 0x402110
+    int Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4);   // 0x402110
 };
 
 // Actions the action classes queue on their +0x34 list (0x4073F0 move to a
 // point, 0x407460 move to an object); both are 0x44 bytes.
 class N4073F0 {
 public:
-    N4073F0(C_vt61CE24* unit, float x, float y, float z, float a5, int a6);
+    N4073F0(RGE_Action_Object* unit, float x, float y, float z, float a5, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char field_3d;       // +0x3D
@@ -125,7 +126,7 @@ public:
 };
 class N407460 {
 public:
-    N407460(C_vt61CE24* unit, int target, float a3, int a4);
+    N407460(RGE_Action_Object* unit, int target, float a3, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char field_3d;       // +0x3D

@@ -11,8 +11,8 @@ public:
     void Init_4A1160();
 };
 
-class C_pnl_txt;
-class C_vt621F6C;
+class TTextPanel;
+class TPanel;
 
 class C_vt62694C {
 public:
@@ -22,16 +22,16 @@ public:
 #undef V4
     virtual void MakeText_120();
     virtual void slot_73();
-    virtual int MakeText_128(C_vt62694C* parent, C_vt621F6C** out, char* name, int x, int y,
+    virtual int MakeText_128(C_vt62694C* parent, TPanel** out, char* name, int x, int y,
                         int w, int h, int font, int a9, int a10, int a11);   // +0x128
     virtual void slot_75(); virtual void MakeEdit_130(); virtual void CreateDropDown_134();
     virtual void MakeList_138(); virtual void slot_79(); virtual void slot_80();
     virtual void slot_81(); virtual void slot_82(); virtual void slot_83();
     virtual void slot_84(); virtual void slot_85();
-    virtual void SetChildRect_158(C_pnl_txt* child, int x, int y, int w, int h);       // +0x158
+    virtual void SetChildRect_158(TTextPanel* child, int x, int y, int w, int h);       // +0x158
     char pad_04[0x7e4 - 4];
-    C_pnl_txt* text_7e4;          // +0x7E4
-    C_vt621F6C* rows_7e8[20];     // +0x7E8
+    TTextPanel* text_7e4;          // +0x7E4
+    TPanel* rows_7e8[20];     // +0x7E8
     char pad_838[0x840 - 0x838];  // +0x838: sizeof 0x840 (new(0x840) before the ctors 0x51CFE0/0x51D140 in 0x58BA90, 0x5B17D0, 0x5B4420)
     void Show_51D400(char* text, char show);
     void Refresh_51D500();

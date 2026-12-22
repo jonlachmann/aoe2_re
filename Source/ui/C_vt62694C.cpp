@@ -193,7 +193,7 @@ void C_vt62694C::Show_51D400(char* text, char show)
 #include <stdio.h>
 #pragma intrinsic(strcpy)
 #define ROW51D500() \
-    ((C_pnl_txt*)rows_7e8[row])->SetTextLines_FC(out, 0); \
+    ((TTextPanel*)rows_7e8[row])->SetTextLines_FC(out, 0); \
     rows_7e8[row]->SetActive_14(1); \
     row++
 MATCH_FUNC(0x51D500)
@@ -203,7 +203,7 @@ void C_vt62694C::Refresh_51D500()
     char out[500];
     char c[500];
     int row;
-    C_vt621F6C* self = (C_vt621F6C*)this;
+    TPanel* self = (TPanel*)this;
     for (int i = 0; i < 20; i++)
         rows_7e8[i]->SetActive_14(0);
     if (g_6645c4->Get928_421760()) {
@@ -360,7 +360,7 @@ void C_vt62694C::Refresh_51D500()
 MATCH_FUNC(0x51DFC0)
 int C_vt62694C::Msg_51DFC0(unsigned a4, int a5)
 {
-    C_vt621F6C* p = g_66EA48.FindPanel_49F630("MP Setup Screen");
+    TPanel* p = g_66EA48.FindPanel_49F630("MP Setup Screen");
     if (p && ((g_664520->IsLobbyLaunched_42DBB0() && *(int*)((char*)g_664520->lobby_15f0 + 0x17c) == 1)
               || g_664520->IsLobbyLaunched_42DBB0()))
         return p->User_64(a4, a5);

@@ -7,11 +7,11 @@
 #include "Function.hpp"
 
 class T53Obj;   // TU-local view in sim/C_cluster_53D4A0.cpp
-class C_vt62B5A0;   // TU-local view in sim/C_cluster_53D4A0.cpp
+class TRIBE_Player;   // TU-local view in sim/C_cluster_53D4A0.cpp
 class C_cluster_53D4A0 {
 public:
     char pad_0[0x8];
     int field_08;                 // +8
     void M_53D4A0(int a1);
-    void NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3);
+    void NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3);
 };

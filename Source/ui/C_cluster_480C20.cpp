@@ -16,7 +16,7 @@
 extern int __cdecl rand_5FCA45();
 extern bool ClipRect_5CFA40(short* x0, short* y0, short* x1, short* y1, int minx, int miny,
                             int maxx, int maxy);
-class C_vt627094;
+class RGE_Static_Object;
 class S480C20Player;
 
 class S480C20Master {
@@ -32,7 +32,7 @@ public:
     virtual void v20();
     virtual char CheckPlacement_24(S480C20Player* pl, float x, float y, int* out_id,
                                    char a4, char a5, int a6, char a7, char a8, char a9,
-                                   C_vt627094* skip, int a11);
+                                   RGE_Static_Object* skip, int a11);
     char pad_04[0x10 - 4];
     short id;                   // +0x10
 };
@@ -66,7 +66,7 @@ struct S481AA0Player {
 // player init.
 #include "engine-late/C_vt62D238.hpp"
 MATCH_FUNC(0x47C210)
-void C_vt6213C0::New_47C210(S480C20Player* pl, C_vt62D238* world, unsigned char terr, int w,
+void RGE_Map::New_47C210(S480C20Player* pl, RGE_Game_World* world, unsigned char terr, int w,
                                   int h)
 {
     Resize_47C270(w, h);
@@ -136,7 +136,7 @@ struct S47C270Map {
     char pad_8ecc[0x8ee0 - 0x8ecc];
     T49AFB0* obst;              // +0x8EE0
     char pad_8ee4[4];
-    C_vt62D238* world;        // +0x8EE8
+    RGE_Game_World* world;        // +0x8EE8
     T5EC440* s8eec;             // +0x8EEC
     T5DE630* s8ef0;             // +0x8EF0
     T5DCC40* s8ef4;             // +0x8EF4
@@ -168,7 +168,7 @@ extern float g_61c598;            // 1.0f
 static inline int MapH47C270(S47C270Map* p) { return p->height; }
 static inline T49AFB0* Obst47C270(S47C270Map* p) { return p->obst; }
 WIP_FUNC(0x47C270)
-void C_vt6213C0::Resize_47C270(int w, int h)
+void RGE_Map::Resize_47C270(int w, int h)
 {
     S47C270Map* m = (S47C270Map*)this;
     int i, y, x;
@@ -274,7 +274,7 @@ void C_vt6213C0::Resize_47C270(int w, int h)
 
 // 0x47C850 — refresh the whole map rectangle by forwarding width-1/height-1.
 MATCH_FUNC(0x47C850)
-void C_vt6213C0::RefreshAll_47C850()
+void RGE_Map::RefreshAll_47C850()
 {
     Refresh_47C870(0, 0, width - 1, height - 1);
 }
@@ -285,7 +285,7 @@ void C_vt6213C0::RefreshAll_47C850()
 // elevation step. The original assigns the clamped values back into the a1/a4
 // parameter homes (re-read for each row), while a2/a3 stay in registers.
 MATCH_FUNC(0x47C870)
-void C_vt6213C0::Refresh_47C870(int a1, int a2, int a3, int a4)
+void RGE_Map::Refresh_47C870(int a1, int a2, int a3, int a4)
 {
     if (a1 < 0)
         a1 = 0;
@@ -345,7 +345,7 @@ void C_vt6213C0::Refresh_47C870(int a1, int a2, int a3, int a4)
 // 2026-12-21 wave 5: fy initialised before fx (statement permutation): 98 -> 97; no `c` local for the
 // placement byte (read in the switch, scripted unname.py): 96.
 WIP_FUNC(0x480C20)
-void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
+void RGE_Map::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short x, short only,
                                    int remove, int keepMin, int keepMax)
 {
     float fy = 0.0f;
@@ -357,10 +357,10 @@ void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
         return;
     M6213Tile* tile = &rows[y][x];
     int n = tile->objCount;
-    C_vt627094** objs = tile->objs;
+    RGE_Static_Object** objs = tile->objs;
     if (n > 0) {
         for (int i = 0; i < n; i++) {
-            C_vt627094* obj = objs[i];
+            RGE_Static_Object* obj = objs[i];
             if (pl == ((S480C20Player*)obj->owner_0c) && (obj->master_08->id_10 < keepMin || obj->master_08->id_10 > keepMax)) {
                 if (only < 0) {
                     if (remove) {
@@ -429,7 +429,7 @@ void C_vt6213C0::PlaceUnits_480C20(S480C20Player* pl, int unused, short y, short
 // Matched: no `id` local -- the master id is re-read (CSE temp in ax/dx), the
 // result takes it, and the unit list is compared against the result.
 MATCH_FUNC(0x480F50)
-int C_vt6213C0::F_480F50(C_vt62D238* src, short y, short x, short only, int remove,
+int RGE_Map::F_480F50(RGE_Game_World* src, short y, short x, short only, int remove,
                          int keepMin, int keepMax)
 {
     (void)src;
@@ -437,10 +437,10 @@ int C_vt6213C0::F_480F50(C_vt62D238* src, short y, short x, short only, int remo
     TerrainAt_481740(x, y);
     M6213Tile* tile = &rows[y][x];
     int n = tile->objCount;
-    C_vt627094** objs = tile->objs;
+    RGE_Static_Object** objs = tile->objs;
     if (n > 0) {
         for (int i = 0; i < n; i++) {
-            C_vt627094* obj = objs[i];
+            RGE_Static_Object* obj = objs[i];
             if (obj->master_08->id_10 < keepMin || obj->master_08->id_10 > keepMax) {
                 if (only < 0) {
                     if (remove) {
@@ -488,7 +488,7 @@ int C_vt6213C0::F_480F50(C_vt62D238* src, short y, short x, short only, int remo
 // The placement test is an `ok` flag (setl + test in the original), not a
 // `||` condition; with `||` the whole loop's register allocation shifted.
 MATCH_FUNC(0x481100)
-void C_vt6213C0::F_481100(int v, C_vt62D238* src, short y, short x, int r, int mode)
+void RGE_Map::F_481100(int v, RGE_Game_World* src, short y, short x, int r, int mode)
 {
     (void)src;
     (void)r;
@@ -549,7 +549,7 @@ struct S481410Tile {
 
 
 MATCH_FUNC(0x481410)
-void C_vt6213C0::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
+void RGE_Map::Project_481410(short px, short py, S481410Tile* tile, float* outX, float* outY)
 {
     double x = (double)px / (double)tileW_8eae;
     double yp = py;
@@ -647,7 +647,7 @@ void C_vt6213C0::Project_481410(short px, short py, S481410Tile* tile, float* ou
 
 // 0x481740 — terrain id of tile (x, y); 0 when above 0x20 or disabled with no alias.
 MATCH_FUNC(0x481740)
-unsigned char C_vt6213C0::TerrainAt_481740(short x, short y)
+unsigned char RGE_Map::TerrainAt_481740(short x, short y)
 {
     unsigned char t = rows[y][x].terrain;
     if (t <= 0x20) {
@@ -667,7 +667,7 @@ unsigned char C_vt6213C0::TerrainAt_481740(short x, short y)
 // keeps the reload), and x/y are function-scope so every loop shares one
 // spill home per counter.
 MATCH_FUNC(0x4817A0)
-void C_vt6213C0::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
+void RGE_Map::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h,
                                 short delta, char apply)
 {
     short x, y;
@@ -725,7 +725,7 @@ void C_vt6213C0::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned
             tile->shade = Slope_481DA0(x, y);
             if (tile->objCount > 0) {
                 for (int i = 0; i < tile->objCount; i++) {
-                    C_vt627094* o = tile->objs[i];
+                    RGE_Static_Object* o = tile->objs[i];
                     o->SetLocation_48CF00(o->world_x_38, o->world_y_3c, 0);
                 }
             }
@@ -741,7 +741,7 @@ void C_vt6213C0::Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned
 // list, redraw the tile, notify the current player's view and re-place units.
 // Neighbour edge flags are refreshed either way.
 MATCH_FUNC(0x481AA0)
-void C_vt6213C0::SetTerrain_481AA0(C_vt62D238* src, short x, short y, unsigned char terr,
+void RGE_Map::SetTerrain_481AA0(RGE_Game_World* src, short x, short y, unsigned char terr,
                                    int a5, int a6)
 {
     int v = (int)*src->players_4c;
@@ -771,7 +771,7 @@ void C_vt6213C0::SetTerrain_481AA0(C_vt62D238* src, short x, short y, unsigned c
 // stack slot (`mov word ptr [esp+6], cx`); a plain short local is stored as a
 // dword at [esp+4]. The two-short struct reproduces the slot.
 MATCH_FUNC(0x481BA0)
-void C_vt6213C0::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
+void RGE_Map::Paint_481BA0(S480C20Player* pl, int a2, short x0, short y0, short x1,
                               short y1, unsigned char terr, char replace, int remove)
 {
     struct { short lo; short hi; } tv;
@@ -827,7 +827,7 @@ struct S481DA0Tile {            // 0x1C bytes
 
 
 MATCH_FUNC(0x481DA0)
-char C_vt6213C0::Slope_481DA0(short x, short y)
+char RGE_Map::Slope_481DA0(short x, short y)
 {
     if (x < 0 || x >= width || y < 0 || y >= height)
         return 0;

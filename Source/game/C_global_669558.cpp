@@ -16,7 +16,7 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern int (__stdcall *g_61C32C)(int a1, int a2, int a3, int a4);
 
 MATCH_FUNC(0x428460)
-void C_global_66451C::PostNotify_428460(int a1)
+void TCommunications_Handler::PostNotify_428460(int a1)
 {
     PostToWindow_428470(a1, 0);
 }
@@ -24,7 +24,7 @@ void C_global_66451C::PostNotify_428460(int a1)
 // 0x428470 — post a 0x400 (WM_USER) message to the +0x130C window with the
 // two arguments, then log the same pair through 0x4378C0.
 MATCH_FUNC(0x428470)
-void C_global_66451C::PostToWindow_428470(int a1, int a2)
+void TCommunications_Handler::PostToWindow_428470(int a1, int a2)
 {
     int hwnd = hwnd_130c;
     g_61C32C(hwnd, 0x400, a1, a2);
@@ -34,9 +34,9 @@ void C_global_66451C::PostToWindow_428470(int a1, int a2)
 // 0x439CB0 — constructor seeding the 0x37 0x24-stride records.
 extern void __cdecl Hook_439CB0_log(int a1, int a2, int a3);
 MATCH_FUNC(0x439CB0)
-Sc439CB0* Sc439CB0::Init_439CB0(int a1)
+TSyncChecker* TSyncChecker::Init_439CB0(int a1)
 {
-    comm_0 = (C_global_66451C*)a1;
+    comm_0 = (TCommunications_Handler*)a1;
     field_4 = 0x3e8;
     nextCheck_8 = 0xa;
     Hook_439CB0_log(g_669558, 0x651134, 0xa);
@@ -70,7 +70,7 @@ Sc439CB0* Sc439CB0::Init_439CB0(int a1)
 // 0x439D40 — clear the 55 0x24-byte records (+0x38..+0x7F4); returns the end
 // pointer (written against raw dword offsets: records at self[14..]).
 MATCH_FUNC(0x439D40)
-int* Sc439CB0::Clear_439D40()
+int* TSyncChecker::Clear_439D40()
 {
     int* result = ((int*)this) + 16;
     int v2 = 55;
@@ -94,7 +94,7 @@ int* Sc439CB0::Clear_439D40()
 // store the nine values into that record (stored order a1 a2 a3 a5 a6 a7 a8
 // a9 a4), raise +0x18 and run the compare 0x439E50.
 MATCH_FUNC(0x439D70)
-int Sc439CB0::AddRecord_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+int TSyncChecker::AddRecord_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
                        int a6, int a7, int a8, int a9)
 {
     if (!enabled_24)
@@ -120,7 +120,7 @@ int Sc439CB0::AddRecord_439D70(int a1, unsigned a2, unsigned a3, int a4, unsigne
 // mismatch. On a mismatch report it (0x43A080, message 0x17B9) and keep the
 // time in +0x30; +0x1C holds the last result.
 MATCH_FUNC(0x439E50)
-int Sc439CB0::Compare_439E50(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
+int TSyncChecker::Compare_439E50(int a1, unsigned a2, unsigned a3, int a4, unsigned a5,
                              int a6, int a7, int a8, int a9)
 {
     if (!field_18)

@@ -76,7 +76,7 @@ struct S499A60Status {
     int track;
 };
 MATCH_FUNC(0x499A60)
-int S498DC0::GetState_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7)
+int TMusic_System::GetState_499A60(char* mode, int* a2, int* a3, int* a4, char* name, int* a6, int* a7)
 {
     S499A60Status st;
     *mode = mode_104;

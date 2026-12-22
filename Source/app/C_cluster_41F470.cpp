@@ -9,7 +9,7 @@ extern void (__stdcall *g_61C294)(void* a1, void* a2, int a3);
 extern void (__stdcall *g_61C2B4)(void* a1, void* a2);
 
 MATCH_FUNC(0x41F540)
-void C_vt61DF78::M_41F540()
+void RGE_Base_Game::M_41F540()
 {
     if (hwnd_28) {
         void* got = g_61C2B0(hwnd_28);
@@ -34,7 +34,7 @@ extern void (__stdcall *g_61C2EC)(void* a1);
 #include "gfx/C_cluster_45DF20.hpp"   // +0x68 DirectDraw device (ctor 0x45DDB0)
 
 MATCH_FUNC(0x41F470)
-int C_vt61DF78::M_41F470()
+int RGE_Base_Game::M_41F470()
 {
     if (field_2C == 0)
     {

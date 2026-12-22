@@ -3,9 +3,9 @@
 // 3 conflicts (docs/type_layouts.md)
 #pragma once
 
-class C_vt62D238;
-class C_vt61CE24;
-class C_vt629C5C;
+class RGE_Game_World;
+class RGE_Action_Object;
+class TribeTacticalAIModule;
 class O5AADPal;
 
 class C_cluster_4AD860 {
@@ -29,8 +29,8 @@ public:
     void *kinds_74;  // +0x74 (O5AADType **) aka f74
     void *f_78;  // +0x78 (O5AADList *) aka f78
     char pad_7c[0xC];
-    C_vt629C5C *map_88;  // +0x88 aka f88
-    C_vt62D238 *f_8c;  // +0x8C aka f8c
+    TribeTacticalAIModule *map_88;  // +0x88 aka f88
+    RGE_Game_World *f_8c;  // +0x8C aka f8c
     char pad_90[0x8];
     char *f_98;  // +0x98 aka f98
     int id_9c;  // +0x9C aka f9c, w9c
@@ -44,7 +44,7 @@ public:
     float x;  // +0x168 aka x_168
     float y;  // +0x16C aka y_16c
     char pad_170[0x34];
-    C_vt61CE24 *obj_1a4;  // +0x1A4 aka f1a4, sel_1a4
+    RGE_Action_Object *obj_1a4;  // +0x1A4 aka f1a4, sel_1a4
     char sels_1a8[164];  // +0x1A8 (E5E2Obj *[41]) aka sel_1a8
     int nsel_24c;  // +0x24C aka f24c
     void Scroll_4ACA30(float, float, int);

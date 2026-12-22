@@ -10,11 +10,11 @@
 
 // 0x53D4A0 — three-argument wrapper reading the field at +8.
 class T53Obj;
-class C_vt62B5A0;
+class TRIBE_Player;
 MATCH_FUNC(0x53D4A0)
 void C_cluster_53D4A0::M_53D4A0(int a1)
 {
-    NotifyNearby_53D4C0((T53Obj*)this->field_08, (C_vt62B5A0*)a1, 1);
+    NotifyNearby_53D4C0((T53Obj*)this->field_08, (TRIBE_Player*)a1, 1);
 }
 
 #ifndef MATCHED_NATIVE
@@ -22,7 +22,7 @@ void C_cluster_53D4A0::M_53D4A0(int a1)
 class T53Unit;
 class T53List;
 #include "engine-late/C_visgrid.hpp"
-class C_vt62D238;
+class RGE_Game_World;
 class C_vt621200;
 
 // Object at arg1: a vtable-bearing unit record.
@@ -35,7 +35,7 @@ public:
     V53(12) V53(13) V53(14) V53(15)
     V53(16) V53(17) V53(18)
 #undef V53
-    virtual void s19_(C_vt62B5A0* p);        // +0x4C
+    virtual void s19_(TRIBE_Player* p);        // +0x4C
     // 20..41: no-argument slots
 #define V53(n) virtual void s##n##_();
     V53(20) V53(21) V53(22) V53(23)
@@ -51,7 +51,7 @@ public:
 
     int id_4;                     // +0x04
     C_vt621200* type_8;              // +0x08 type record
-    C_vt62B5A0* owner_c;              // +0x0C player
+    TRIBE_Player* owner_c;              // +0x0C player
     char pad_10[0x38 - 0x10];
     float f38;                    // +0x38
     float f3c;                    // +0x3C
@@ -116,14 +116,14 @@ extern int g_664524;
 // 0x53D4C0 — reachable-unit lookup and a 7x7 tile scan for the same type,
 // then a recursive notification pass over matching cell objects.
 MATCH_FUNC(0x53D4C0)
-void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
+void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
 {
     a1->s44_();
     a1->s19_(a2);
     if (a2->Get_48F970() && a2->view_1068)
         ((T53AI*)((char*)a2->view_1068 + 0x1658))->NoteObject_55FF90(a1, 0);
 
-    if (a2 == (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840()) {
+    if (a2 == (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840()) {
         void* flash = g_6645c4->slot_011();
         if (flash)
             ((T53Flash*)flash)->Flash_5D3AA0(a1->id_4, 0x5dc, 2, 4);
@@ -133,7 +133,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
             if (view)
                 ((T53View5C*)view)->AddPing_5C3260(a1, 1);
             if (g_6645c4->helpMode_B48 && g_664524)
-                ((C_cluster_422A40*)g_664524)->AddLine_422A80(
+                ((TChatLog*)g_664524)->AddLine_422A80(
                     0, g_6645c4->GetStringStatic_020(0x29129), -1, 1);
         }
     }
@@ -150,7 +150,7 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
         int x0 = (int)a1->f38 - 3;
         int y0 = (int)a1->f3c - 3;
         int y1 = (int)a1->f3c + 3;
-        C_vt6213C0* map = a1->owner_c->world_8c->map_34;
+        RGE_Map* map = a1->owner_c->world_8c->map_34;
         if (x0 < 0)
             x0 = 0;
         if (y0 < 0)
@@ -184,7 +184,7 @@ done:;
 #else
 
 MATCH_FUNC(0x53D4C0)
-void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, C_vt62B5A0* a2, int a3)
+void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
 {
     (void)a1; (void)a2; (void)a3;
 }

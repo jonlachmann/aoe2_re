@@ -13,7 +13,7 @@ int main()
 {
     int failures = 0;
 
-    C_vt61E328* e = (C_vt61E328*)calloc(1, sizeof(C_vt61E328));
+    RGE_Combat_Object* e = (RGE_Combat_Object*)calloc(1, sizeof(RGE_Combat_Object));
     float f = e->Get_434BE0(0);
     if (f != 1.0f) { printf("Get_434BE0 %f != 1.0\n", f); failures++; }
 

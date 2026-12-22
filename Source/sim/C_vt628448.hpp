@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt628448 : public C_vt61D2C0 {
+class C_vt628448 : public RGE_Action {
 public:
     C_vt628448* Init_540750(int a1, int a2);
     void Activate_540800(unsigned char unused);         // slot +0x1C

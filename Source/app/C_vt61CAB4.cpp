@@ -4,7 +4,7 @@
 // 0x4057B0 — scalar deleting destructor (vtable 0x61CAB4 slot 0): run 0x4057D0, free when flags & 1.
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4057B0)
-C_vt61CAB4* C_vt61CAB4::D_4057B0(int flags)
+RGE_Action_List* RGE_Action_List::D_4057B0(int flags)
 {
     Init_4057D0();
     if (flags & 1)
@@ -14,7 +14,7 @@ C_vt61CAB4* C_vt61CAB4::D_4057B0(int flags)
 
 extern char g_vt_61CAB4f;
 MATCH_FUNC(0x4057D0)
-void C_vt61CAB4::Init_4057D0()
+void RGE_Action_List::Init_4057D0()
 {
     *(void**)this = &g_vt_61CAB4f;
     this->Clear_4058C0();
@@ -44,7 +44,7 @@ public:
 // Loop shape: `return` (not `break`) on the end marker keeps the read at the
 // loop top with two back-edge jmps, as in the original.
 MATCH_FUNC(0x4057F0)
-void C_vt61CAB4::Load_4057F0(int fd)
+void RGE_Action_List::Load_4057F0(int fd)
 {
     N4061C0* tail;
     short type;
@@ -58,7 +58,7 @@ void C_vt61CAB4::Load_4057F0(int fd)
             return;
         char* obj = ((V4057F0*)this)->Make_4(fd, type);
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
-        node->obj_0 = (C_vt61D2C0*)obj;
+        node->obj_0 = (RGE_Action*)obj;
         node->next_4 = 0;
         if (tail != 0)
             tail->next_4 = node;
@@ -98,7 +98,7 @@ void T4058C0Target::Clear_405860()
 
 // 0x405880 — save: each object's slot +0x14, then a zero end word.
 MATCH_FUNC(0x405880)
-void C_vt61CAB4::Save_405880(int fd)
+void RGE_Action_List::Save_405880(int fd)
 {
     short end;
     for (N4061C0* node = this->head_08; node != 0; node = node->next_4)
@@ -108,7 +108,7 @@ void C_vt61CAB4::Save_405880(int fd)
 }
 
 MATCH_FUNC(0x4058C0)
-void C_vt61CAB4::Clear_4058C0()
+void RGE_Action_List::Clear_4058C0()
 {
     while (this->head_08 != 0)
         this->PopFront_405FD0();
@@ -128,7 +128,7 @@ LOADCLS(405680, 0x40)   // type 13
 LOADCLS(406230, 0x44)   // type 0x15
 #undef LOADCLS
 MATCH_FUNC(0x4058E0)
-char* C_vt61CAB4::Make_4058E0(int fd, short type)
+char* RGE_Action_List::Make_4058E0(int fd, short type)
 {
     switch (type) {
     case 9:
@@ -157,7 +157,7 @@ char* C_vt61CAB4::Make_4058E0(int fd, short type)
 #define G ((TGame405B70*)this->owner_04)
 // Base object factory; 0x545850 Make_545850 falls back here.
 MATCH_FUNC(0x405B70)
-TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5)
+TObj405B70* RGE_Action_List::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     TObj405B70* r;
@@ -206,7 +206,7 @@ TObj405B70* C_vt61CAB4::Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int 
 #undef G
 
 MATCH_FUNC(0x4060F0)
-int C_vt61CAB4::IsBusy_4060F0()
+int RGE_Action_List::IsBusy_4060F0()
 {
     N4061C0* n = this->head_08;
     if (n != 0)
@@ -215,7 +215,7 @@ int C_vt61CAB4::IsBusy_4060F0()
 }
 
 MATCH_FUNC(0x406110)
-int C_vt61CAB4::M_406110(C_vt627094* t, float x, float y, float z)
+int RGE_Action_List::M_406110(RGE_Static_Object* t, float x, float y, float z)
 {
     N4061C0* n = this->head_08;
     if (n != 0)
@@ -224,7 +224,7 @@ int C_vt61CAB4::M_406110(C_vt627094* t, float x, float y, float z)
 }
 
 MATCH_FUNC(0x406140)
-int C_vt61CAB4::Retarget_406140(C_vt627094* t, float x, float y, float z)
+int RGE_Action_List::Retarget_406140(RGE_Static_Object* t, float x, float y, float z)
 {
     N4061C0* n = this->head_08;
     if (n != 0)
@@ -243,7 +243,7 @@ bool S4060A0::Check_4060A0()
 }
 
 MATCH_FUNC(0x4060B0)
-int C_vt61CAB4::HasActionType_4060B0(int a1)
+int RGE_Action_List::HasActionType_4060B0(int a1)
 {
     N4061C0* n = this->head_08;
     while (n != 0)
@@ -257,7 +257,7 @@ int C_vt61CAB4::HasActionType_4060B0(int a1)
 }
 
 MATCH_FUNC(0x406180)
-void* C_vt61CAB4::FindByType_406180(int a1)
+void* RGE_Action_List::FindByType_406180(int a1)
 {
     N4061C0* n = this->head_08;
     while (n != 0)
@@ -272,7 +272,7 @@ void* C_vt61CAB4::FindByType_406180(int a1)
 
 // 0x406170 — the head node's first dword (the current action), 0 if empty.
 MATCH_FUNC(0x406170)
-int C_vt61CAB4::CurrentAction_406170()
+int RGE_Action_List::CurrentAction_406170()
 {
     int* v1 = (int*)this->head_08;
     if (v1)
@@ -283,7 +283,7 @@ int C_vt61CAB4::CurrentAction_406170()
 
 // 0x4061B0 — the current action's +0x30 dword, 0 if the list is empty.
 MATCH_FUNC(0x4061B0)
-int C_vt61CAB4::CurrentTask_4061B0()
+int RGE_Action_List::CurrentTask_4061B0()
 {
     char* obj = ((char *)this->head_08);
     if (obj != 0)
@@ -295,7 +295,7 @@ extern void* __cdecl sub_5F8FF0(int a1, int a2);
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x405E60)
-char C_vt61CAB4::M_405E60()
+char RGE_Action_List::M_405E60()
 {
     N4061C0* node = this->head_08;
     if (node == 0)
@@ -313,7 +313,7 @@ char C_vt61CAB4::M_405E60()
 }
 
 MATCH_FUNC(0x405EB0)
-char C_vt61CAB4::Update_405EB0()
+char RGE_Action_List::Update_405EB0()
 {
     char result;
     N4061C0* node = this->head_08;
@@ -341,7 +341,7 @@ char C_vt61CAB4::Update_405EB0()
 }
 
 MATCH_FUNC(0x4061F0)
-void C_vt61CAB4::RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3)
+void RGE_Action_List::RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3)
 {
     N4061C0* node = this->head_08;
     while (node != 0)
@@ -352,37 +352,37 @@ void C_vt61CAB4::RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3)
 }
 
 MATCH_FUNC(0x405F00)
-void C_vt61CAB4::Prepend_405F00(void* a1)
+void RGE_Action_List::Prepend_405F00(void* a1)
 {
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
-            ((C_vt61D2C0*)a1)->Delete_00(1);
+            ((RGE_Action*)a1)->Delete_00(1);
     }
     else
     {
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
-        node->obj_0 = (C_vt61D2C0*)(char*)a1;
+        node->obj_0 = (RGE_Action*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;
-        ((C_vt61D2C0*)a1)->M_401500(1);
+        ((RGE_Action*)a1)->M_401500(1);
     }
 }
 
 // 0x405F50 — append an object at the list tail (destroy it instead once the
 // owner's +0x48 state is past 2), then notify it with slot +0x1C (1).
 MATCH_FUNC(0x405F50)
-void C_vt61CAB4::Append_405F50(void* a1)
+void RGE_Action_List::Append_405F50(void* a1)
 {
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
-            ((C_vt61D2C0*)a1)->Delete_00(1);
+            ((RGE_Action*)a1)->Delete_00(1);
         return;
     }
     N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
     node->next_4 = 0;
-    node->obj_0 = (C_vt61D2C0*)(char*)a1;
+    node->obj_0 = (RGE_Action*)(char*)a1;
     if (this->head_08 != 0)
     {
         for (N4061C0* p = this->head_08; p != 0; p = p->next_4)
@@ -396,11 +396,11 @@ void C_vt61CAB4::Append_405F50(void* a1)
     }
     else
         this->head_08 = node;
-    ((C_vt61D2C0*)a1)->M_401500(1);
+    ((RGE_Action*)a1)->M_401500(1);
 }
 
 MATCH_FUNC(0x405FD0)
-void C_vt61CAB4::PopFront_405FD0()
+void RGE_Action_List::PopFront_405FD0()
 {
     N4061C0* node = this->head_08;
     if (node != 0)
@@ -416,24 +416,24 @@ void C_vt61CAB4::PopFront_405FD0()
 }
 
 MATCH_FUNC(0x406060)
-void C_vt61CAB4::M_406060(int a1)
+void RGE_Action_List::M_406060(int a1)
 {
     if (*(unsigned char*)(this->owner_04 + 0x48) > 2)
     {
         if (a1 != 0)
-            ((C_vt61D2C0*)a1)->Delete_00(1);
+            ((RGE_Action*)a1)->Delete_00(1);
     }
     else
     {
         N4061C0* node = (N4061C0*)sub_5F8FF0(1, 8);
-        node->obj_0 = (C_vt61D2C0*)(char*)a1;
+        node->obj_0 = (RGE_Action*)(char*)a1;
         node->next_4 = this->head_08;
         this->head_08 = node;
     }
 }
 
 MATCH_FUNC(0x406020)
-void* C_vt61CAB4::M_406020()
+void* RGE_Action_List::M_406020()
 {
     N4061C0* node = this->head_08;
     void* obj = 0;
@@ -450,7 +450,7 @@ void* C_vt61CAB4::M_406020()
 }
 
 MATCH_FUNC(0x4061C0)
-void C_vt61CAB4::M_4061C0(O_409BD0* v)
+void RGE_Action_List::M_4061C0(O_409BD0* v)
 {
     N4061C0* n = head_08;
     while (n != 0) {
@@ -460,7 +460,7 @@ void C_vt61CAB4::M_4061C0(O_409BD0* v)
 }
 
 MATCH_FUNC(0x406220)
-void C_vt61CAB4::Clear_406220(char* p)
+void RGE_Action_List::Clear_406220(char* p)
 {
     *p = 0;
 }

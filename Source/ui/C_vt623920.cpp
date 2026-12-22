@@ -80,7 +80,7 @@ C_vt623920_4C3A50::C_vt623920_4C3A50(int a1, int a2, S4C3Map* map, void* src,
     byte_1c3c = paint;
     S4C3Owner* obj = new S4C3Owner(map_38);
     obj_1c44 = obj;
-    C_vt622368* pl = *(C_vt622368**)map_38->players_4c;
+    RGE_Player* pl = *(RGE_Player**)map_38->players_4c;
     int arg = *(int*)((char*)pl->masters_74 + 0x14c);
     obj->Init_4873F0(arg);
     array_1c48 = 0;
@@ -92,7 +92,7 @@ public:
     void Other_4c3b60();
 };
 MATCH_FUNC(0x4C3B40)
-C_vt623920* C_vt623920::D_4C3B40(int flags)
+RGE_RMM_Object_Generator* RGE_RMM_Object_Generator::D_4C3B40(int flags)
 {
     ((Td4c3b60*)this)->Other_4c3b60();
     if (flags & 1)
@@ -156,7 +156,7 @@ C_vt623920_4C3B60::~C_vt623920_4C3B60()
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C3C20)
-char C_vt623920::Generate_4C3C20()
+char RGE_RMM_Object_Generator::Generate_4C3C20()
 {
     if (paint_1c3c != 0)
     {
@@ -181,7 +181,7 @@ char C_vt623920::Generate_4C3C20()
 #pragma function(memset)
 
 MATCH_FUNC(0x4C3CD0)
-void C_vt623920::PlaceRow_4C3CD0(S4C3Row* a2)
+void RGE_RMM_Object_Generator::PlaceRow_4C3CD0(S4C3Row* a2)
 {
     unsigned char st = a2->state_09;
     if (st == 1)
@@ -232,7 +232,7 @@ void C_vt623920::PlaceRow_4C3CD0(S4C3Row* a2)
 // The `0 < n` guard form reproduces the original's counter registers
 // (n in edi, i in esi) — `n > 0` swaps them.
 MATCH_FUNC(0x4C3F70)
-char C_vt623920::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
+char RGE_RMM_Object_Generator::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
 {
     int id = a1->min_dist_24;
     if (id > -1)
@@ -270,7 +270,7 @@ char C_vt623920::InEntrySquare_4C3F70(S4C3Row* a1, int x, int y)
 // `farr = 0` right before the loop shares the zero register with i; the
 // definition order x0, y0, y1, m, x1 (brute force) fixes the arg-slot homes.
 MATCH_FUNC(0x4C3FD0)
-void C_vt623920::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
+void RGE_RMM_Object_Generator::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, int pi)
 {
     int x0 = x - r;
     int y0 = y - r;
@@ -281,9 +281,9 @@ void C_vt623920::PaintSquare_4C3FD0(int x, int y, int r, unsigned char colour, i
     float* farr = 0;
     for (int i = 0; i < n; i++)
     {
-        if (((int*)((C_vt622368**)m->players_4c)[i]->masters_74)[pi] != 0)
+        if (((int*)((RGE_Player**)m->players_4c)[i]->masters_74)[pi] != 0)
         {
-            farr = (float*)((int*)m->terrain_tables_60)[*(short*)(((int*)((C_vt622368**)m->players_4c)[i]->masters_74)[pi] + 0x6e)];
+            farr = (float*)((int*)m->terrain_tables_60)[*(short*)(((int*)((RGE_Player**)m->players_4c)[i]->masters_74)[pi] + 0x6e)];
             break;
         }
     }
@@ -401,7 +401,7 @@ public:
 // 0x4C41A0 — row id -2: scatter the row's objects over the whole map (like
 // 4C4460) but skip cells inside any +0x15E8 entry square (4C3F70).
 MATCH_FUNC(0x4C41A0)
-void C_vt623920::PlaceScattered_4C41A0(S4C3Row* row, int a3)
+void RGE_RMM_Object_Generator::PlaceScattered_4C41A0(S4C3Row* row, int a3)
 {
     int spread = row->spread_34;
     int inner = spread * 10 / 14;
@@ -472,7 +472,7 @@ void C_vt623920::PlaceScattered_4C41A0(S4C3Row* row, int a3)
 // 2 = 4C4DD0 clump), unlinks two radii and paints the minimap square.
 // `while (Pop)` (rotated by VC6) gives the original two-Pop loop.
 MATCH_FUNC(0x4C4460)
-void C_vt623920::PlaceRandom_4C4460(S4C3Row* row)
+void RGE_RMM_Object_Generator::PlaceRandom_4C4460(S4C3Row* row)
 {
     int spread = row->spread_34;
     int inner = spread * 10 / 14;
@@ -541,7 +541,7 @@ void C_vt623920::PlaceRandom_4C4460(S4C3Row* row)
 // cells must share the start zone and lie on the box border; type kind 0x1B
 // delegates to 4C52D0. Struct copy of the 0x20-float table = rep movsd.
 MATCH_FUNC(0x4C4700)
-void C_vt623920::PlaceAround_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
+void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, int a4, int a5, int a6)
 {
     int spread = row->spread_34;
     int inner = spread * 10 / 14;

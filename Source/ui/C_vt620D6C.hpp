@@ -27,23 +27,24 @@ public:
 
 // Type 20 (vtable 0x620D6C), size 0xC8: the type-10 record plus one float.
 // engine: RGE_Master_Animated_Object (type 20: one float, speed = attribute 5)
-class C_vt620D6C : public C_vt621200 {
+// vtable 0x620D6C (was C_vt620D6C)
+class RGE_Master_Animated_Object : public C_vt621200 {
 public:
     union {
         float speed;          // +0xc4
         float speed_C4;
     };
 
-    int Copy_4749B0(C_vt620D6C* src);
-    int Load_4749E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    int Copy_4749B0(RGE_Master_Animated_Object* src);
+    int Load_4749E0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     int Read_474A20(void* f, int a2, int a3, int a4);
     int Load_474A70(int fd, void** tbl, int a3, int a4);
-    C_vt620D6C* Clone_474B90();
+    RGE_Master_Animated_Object* Clone_474B90();
     void Add_474C50(float v, unsigned char attr);
     void Mul_474C80(float v, unsigned char attr);
-    void Update_474C00(C_vt620D6C* src);
+    void Update_474C00(RGE_Master_Animated_Object* src);
     void Set_474C20(float v, unsigned char attr);
     void Dtor_474AB0();
-    C_vt620D6C* D_474820(int flags);
+    RGE_Master_Animated_Object* D_474820(int flags);
     void* Make_474AC0(struct S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
 };

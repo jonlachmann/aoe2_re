@@ -7,7 +7,7 @@
 #include "Function.hpp"
 
 struct G7AB0Obj;   // TU-local view in sim/C_vt62C7CC.cpp
-class C_vt62D238;   // TU-local view in sim/C_vt62C7CC.cpp
+class RGE_Game_World;   // TU-local view in sim/C_vt62C7CC.cpp
 struct G62C7CCPick;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCMap;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCWorld;   // TU-local view in sim/C_vt62C7CC.cpp
@@ -58,7 +58,7 @@ public:
     char pad_a0[0xf0 - 0xa0];
     unsigned char mode_f0;        // +0xF0 1/2 = commands allowed
     char pad_f1[0x108 - 0xf1];
-    C_vt62D238* map_108;            // +0x108
+    RGE_Game_World* map_108;            // +0x108
     G62C7CCWorld* world_10c;      // +0x10C
     G62C7CCMap* map_110;          // +0x110
     char pad_114[0x4];

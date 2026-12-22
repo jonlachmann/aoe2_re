@@ -36,7 +36,8 @@ struct Init623A5C {
     int group_count;                   // +0x22B54 (class +0x22B8C)
 };
 
-class C_vt623A5C : public C_cluster_4BF6B0 {
+// vtable 0x623A5C (was C_vt623A5C)
+class RGE_RMM_Connection_Generator : public RGE_RANDOM_MAP_MODULE {
 public:
     GroupRec623A5C recs[98];     // +0x38 (count of group g at +0x350 + g*0x59C)
     char pad_22640[0x22b8c - (0x38 + 98 * 0x59c)];
@@ -46,5 +47,5 @@ public:
     bool IsWater_4C9A70(unsigned char terrain);
     void MarkShore_4C9AA0();
     void Connect_4C9C30(int group, int a, int b);
-    C_vt623A5C* Ctor_4C9980(int a1, int a2, void* src);
+    RGE_RMM_Connection_Generator* Ctor_4C9980(int a1, int a2, void* src);
 };

@@ -17,11 +17,11 @@ public:
     ~TScr4F2390();                // 0x4B9B50
     int M_4B9B60(int a1, char* a2, int a3, int a4);
     void SetF8_4A3410(int a, int b);
-    int M_4A4830(void* parent, C_vt621F6C** out, char* text, int x, int y, int w, int h,
+    int M_4A4830(void* parent, TPanel** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, C_vt621F6C** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    void SetCurrChild_4A1DD0(C_vt621F6C* p);
+    void SetCurrChild_4A1DD0(TPanel* p);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -29,9 +29,9 @@ public:
 class C_vt625340_4F2390 : public TScr4F2390 {
 public:
     C_vt625340_4F2390();
-    C_vt621F6C* field_7e4;        // +0x7E4
-    C_vt621F6C* field_7e8;        // +0x7E8
-    C_vt621F6C* field_7ec;        // +0x7EC
+    TPanel* field_7e4;        // +0x7E4
+    TPanel* field_7e8;        // +0x7E8
+    TPanel* field_7ec;        // +0x7EC
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F2390)
@@ -63,7 +63,7 @@ public:
     void Other_4f2510();
 };
 MATCH_FUNC(0x4F24F0)
-C_vt625340* C_vt625340::D_4F24F0(int flags)
+TRIBE_Screen_Main_Error* TRIBE_Screen_Main_Error::D_4F24F0(int flags)
 {
     ((Td4f2510*)this)->Other_4f2510();
     if (flags & 1)
@@ -101,7 +101,7 @@ C_vt625340_4F2510::~C_vt625340_4F2510()
 // 0x4F2580 — slot +0xC4 (child notify): either button (+0x7E8/+0x7EC)
 // clicked -> game 0x41F5F0; else the panel_ez handler.
 MATCH_FUNC(0x4F2580)
-int C_vt625340::Notify_4F2580(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Main_Error::Notify_4F2580(TPanel* who, int code, int a3, int a4)
 {
     if (who && ((who == ok_btn_7e8 && code == 1) || (who == x_btn_7ec && code == 1)))
     {

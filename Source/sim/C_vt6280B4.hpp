@@ -14,7 +14,7 @@ struct T6280B4Tile {              // 28-byte map tile
     char pad_00[0xd];
     unsigned char count_d;        // +0x0D objects on the tile
     char pad_0e[0x14 - 0xe];
-    class C_vt627094** objs_14; // +0x14
+    class RGE_Static_Object** objs_14; // +0x14
     char pad_18[0x1c - 0x18];
 };
 struct T6280B4Map {               // world +0x34
@@ -82,22 +82,22 @@ public:
 class T53CD90Action5 {
 public:
     char pad_00[0x44];
-    T53CD90Action5(C_vt627094* unit, C_vt627094* target, float range, int a4);
+    T53CD90Action5(RGE_Static_Object* unit, RGE_Static_Object* target, float range, int a4);
 };
 class T53CD90Action4 {
 public:
     char pad_00[0x44];
-    T53CD90Action4(C_vt627094* unit, float x, float y, float z, int a5, int a6);
+    T53CD90Action4(RGE_Static_Object* unit, float x, float y, float z, int a5, int a6);
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6280B4_Base
-class C_vt6280B4 : public C_vt61D2C0 {
+class C_vt6280B4 : public RGE_Action {
 public:
     void Activate_53CD50(unsigned char on); // +0x1C   // slot body (the slot is the base's)
     unsigned char Update_53CF70();        // +0x28   // slot body (the slot is the base's)
     int Stop_53D750();                   // +0x2C   // slot body (the slot is the base's)
-    int MoveTo_53D790(C_vt627094* t, float x, float y, float z); // +0x30   // slot body (the slot is the base's)
-    int Work_53D7F0(C_vt627094* t, float x, float y, float z); // +0x34   // slot body (the slot is the base's)
+    int MoveTo_53D790(RGE_Static_Object* t, float x, float y, float z); // +0x30   // slot body (the slot is the base's)
+    int Work_53D7F0(RGE_Static_Object* t, float x, float y, float z); // +0x34   // slot body (the slot is the base's)
     void SetState_53CD90(unsigned char s); // +0x5C   // slot body (the slot is the base's)
 
     int PickEnemy_53D0E0();               // find the next target (948 bytes)
@@ -105,5 +105,5 @@ public:
 
     // +0x00 vtable
     C_vt6280B4* Init_53CC60(int a1, int a2);
-    C_vt6280B4* Init_53CD00(int a1, S589AF0* a2, float x, float y, float z);
+    C_vt6280B4* Init_53CD00(int a1, RGE_Task* a2, float x, float y, float z);
 };

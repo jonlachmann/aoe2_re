@@ -157,7 +157,7 @@ int C_vt61D5A8::M_410CC0(int obj)
 {
     if (!obj)
         return 0;
-    int id = ((C_vt61CE24*)obj)->id_04;
+    int id = ((RGE_Action_Object*)obj)->id_04;
     int found = 0;
     for (int i = 0; i < ids.count && i < ids.cap; i++) {
         if (ids.data[i] == id) {
@@ -214,7 +214,7 @@ int C_vt61D5A8::Count_410E10(int player)
 {
     int n = 0;
     for (int i = 0; i < ids.count; i++) {
-        C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
+        RGE_Action_Object* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (o && o->AI_52BDA0() && ((C_vt61D5A8_Player*)o->AI_52BDA0())->Id_5BF820() == player)
             n++;
     }
@@ -223,18 +223,18 @@ int C_vt61D5A8::Count_410E10(int player)
 
 // 0x410F20 — resolve an object id through the world at +0xF0.
 MATCH_FUNC(0x410F20)
-C_vt61CE24* C_vt61D5A8::Get_410F20(int id)
+RGE_Action_Object* C_vt61D5A8::Get_410F20(int id)
 {
     return world_f0->objects_8c->GetObject_5EA420(id);
 }
 
 // First listed object matching every filter that isn't -1 (arg 8 unused).
 MATCH_FUNC(0x410F40)
-C_vt61CE24* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+RGE_Action_Object* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                         int g2, int unused, int b48, int f44)
 {
     for (int i = 0; i < ids.count; i++) {
-        C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
+        RGE_Action_Object* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (!o || !o->AI_52BDA0()) continue;
         if (id != -1 && o->id_04 != id) continue;
         if (t10 != -1 && o->master_08->id_10 != t10) continue;
@@ -254,14 +254,14 @@ C_vt61CE24* C_vt61D5A8::Find_410F40(int id, int t10, int t16, int player, int v,
 
 // Most damaged (percent of max hp lost) listed object of type `t16`.
 MATCH_FUNC(0x4111E0)
-C_vt61CE24* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
+RGE_Action_Object* C_vt61D5A8::Best_4111E0(int t16, int t10, int all)
 {
-    C_vt61CE24* best = 0;
+    RGE_Action_Object* best = 0;
     int bestScore = 0;
     for (int i = 0; i < ids.count; i++) {
-        C_vt61CE24* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
+        RGE_Action_Object* o = world_f0->objects_8c->GetObject_5EA420(ids.At(i));
         if (!o || !o->AI_52BDA0() || !o->object_state_48) continue;
-        if (o->type_4e == 0x50 && ((C_vt627428*)o)->field_1c4) o = ((C_vt627428*)o)->field_1c4;
+        if (o->type_4e == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4) o = ((TRIBE_Building_Object*)o)->field_1c4;
         if (!all && o->Get_52BC80()) continue;
         if (o->master_08->cls_16 != t16) continue;
         if (!((float)o->master_08->hit_points_2a > o->hp_30)) continue;

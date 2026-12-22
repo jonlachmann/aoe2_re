@@ -211,7 +211,7 @@ public:
 // TU-state sensitive: it matches with no functions before it in the TU (in
 // free_engine-late.cpp it did not), so keep this body first here.
 MATCH_FUNC(0x5DF040)
-int C_vt62D080::EdgeScroll_5DF040()
+int TRIBE_Main_View::EdgeScroll_5DF040()
 {
 #ifndef MATCHED_NATIVE
     int mode = g_6645c4->gameMode_1D8;
@@ -286,7 +286,7 @@ int C_vt62D080::EdgeScroll_5DF040()
 // panel-base update 0x4A1160. Placed after 0x5DF040 on purpose: 0x5DF040 only
 // matches as the first function in this TU.
 MATCH_FUNC(0x5DF020)
-int C_vt62D080::Update_5DF020()
+int TRIBE_Main_View::Update_5DF020()
 {
     EdgeScroll_5DF040();
     Slot77();
@@ -301,7 +301,7 @@ int C_vt62D080::Update_5DF020()
 extern void __cdecl free_5F90B0(void* p);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 MATCH_FUNC(0x5DEF00)
-C_vt62D080* C_vt62D080::Init_5DEF00()
+TRIBE_Main_View* TRIBE_Main_View::Init_5DEF00()
 {
     Init_5D1F50();
     *(int*)this = 0x62d080;   // vptr
@@ -328,7 +328,7 @@ C_vt62D080* C_vt62D080::Init_5DEF00()
 
 // 0x5DEFB0 — scalar deleting destructor: dtor body 0x5DEFD0, then free.
 MATCH_FUNC(0x5DEFB0)
-C_vt62D080* C_vt62D080::Delete_5DEFB0(int flags)
+TRIBE_Main_View* TRIBE_Main_View::Delete_5DEFB0(int flags)
 {
     Dtor_5DEFD0();
     if (flags & 1)
@@ -506,7 +506,7 @@ int E5DF_KView::KeyScroll_5DF370()
 // 0x5DF750 — slot 30 (mouse up): the panel-base 0x4A19E0, timed into the app
 // stat slot 13 (0x41C800).
 MATCH_FUNC(0x5DF750)
-int C_vt62D080::Slot30_5DF750(int a, int b, int c, int d, int e)
+int TRIBE_Main_View::Slot30_5DF750(int a, int b, int c, int d, int e)
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
@@ -520,7 +520,7 @@ int C_vt62D080::Slot30_5DF750(int a, int b, int c, int d, int e)
 
 // 0x5DF7A0 — slot 36: in game modes 4..7, redraw on screens 1 and 7..8.
 MATCH_FUNC(0x5DF7A0)
-int C_vt62D080::Slot36_5DF7A0(int a, int b, int c, int d)
+int TRIBE_Main_View::Slot36_5DF7A0(int a, int b, int c, int d)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
@@ -538,7 +538,7 @@ int C_vt62D080::Slot36_5DF7A0(int a, int b, int c, int d)
 // TU-state sensitive: alone in a scratch TU VC6 emits the screen switch ahead
 // of the `+0x16C -> slot 64` arm; here (after the other view bodies) it matches.
 MATCH_FUNC(0x5DFE40)
-int C_vt62D080::Slot39_5DFE40(int a, int b, int c, int d)
+int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
@@ -574,7 +574,7 @@ int C_vt62D080::Slot39_5DFE40(int a, int b, int c, int d)
 // (slot 4 (0x13, 1)) and run slot 63 code 9; other screens capture the mouse.
 // The `!= 0x13` if/else (not an early return) gives the original's registers.
 MATCH_FUNC(0x5E0B60)
-int C_vt62D080::Slot42_5E0B60(int a, int b, int c, int d)
+int TRIBE_Main_View::Slot42_5E0B60(int a, int b, int c, int d)
 {
     if (!g_6645c4->Hook_41F660(0)) {
         int mode = g_6645c4->gameMode_1D8;
@@ -597,7 +597,7 @@ int C_vt62D080::Slot42_5E0B60(int a, int b, int c, int d)
 
 // 0x5E0C10 — slot 44: like 0x5DFE40 without the screen switch.
 MATCH_FUNC(0x5E0C10)
-int C_vt62D080::Slot44_5E0C10(int a, int b, int c, int d)
+int TRIBE_Main_View::Slot44_5E0C10(int a, int b, int c, int d)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
@@ -618,7 +618,7 @@ int C_vt62D080::Slot44_5E0C10(int a, int b, int c, int d)
 
 // 0x5E0F30 — slot 63: the C_view 0x5DA620; on success redraw the +0x8B0 child.
 MATCH_FUNC(0x5E0F30)
-int C_vt62D080::Slot63_5E0F30(int a, int b, int c, int d, int e)
+int TRIBE_Main_View::Slot63_5E0F30(int a, int b, int c, int d, int e)
 {
     if (Base_5DA620(a, b, c, d, e)) {
         if (child_8b0)
@@ -630,7 +630,7 @@ int C_vt62D080::Slot63_5E0F30(int a, int b, int c, int d, int e)
 
 // 0x5E0F80 — slot 64: the C_view 0x5DA7F0; on success redraw the +0x8B0 child.
 MATCH_FUNC(0x5E0F80)
-int C_vt62D080::Slot64_5E0F80(int a, int b)
+int TRIBE_Main_View::Slot64_5E0F80(int a, int b)
 {
     if (Base_5DA7F0(a, b)) {
         if (child_8b0)
@@ -644,7 +644,7 @@ int C_vt62D080::Slot64_5E0F80(int a, int b)
 // game and world are attached, else clear to the background colour; records
 // frame/draw timings in app stats 6 and 12.
 MATCH_FUNC(0x5E0FC0)
-void C_vt62D080::Draw_5E0FC0()
+void TRIBE_Main_View::Draw_5E0FC0()
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
@@ -665,7 +665,7 @@ void C_vt62D080::Draw_5E0FC0()
 
 // 0x5E25D0 — slot 75: reset the 0x5D40F0 selection box and redraw.
 MATCH_FUNC(0x5E25D0)
-int C_vt62D080::Slot75_5E25D0(int a, int b, int c, int d, int e)
+int TRIBE_Main_View::Slot75_5E25D0(int a, int b, int c, int d, int e)
 {
     SetRect_5D40F0(-1, -1, -1, -1);
     Redraw_20(1);
@@ -680,7 +680,7 @@ int C_vt62D080::Slot75_5E25D0(int a, int b, int c, int d, int e)
 // 0x5C5500 — clear the view's live markers, then run the game object's
 // slot +0x10 (main tick callback) with (0,0).
 MATCH_FUNC(0x5C5500)
-void C_vt62D080::ClearMarkers_5C5500()
+void TRIBE_Main_View::ClearMarkers_5C5500()
 {
     ClearMarks_5E2850();
     g_6645c4->slot_004(0, 0);
@@ -688,7 +688,7 @@ void C_vt62D080::ClearMarkers_5C5500()
 
 // 0x5E2690 — clamp a map point into [0, size - 1].
 MATCH_FUNC(0x5E2690)
-void C_vt62D080::Clamp_5E2690(float* p)
+void TRIBE_Main_View::Clamp_5E2690(float* p)
 {
     if (p[0] < 0.0f)
         p[0] = 0.0f;
@@ -702,7 +702,7 @@ void C_vt62D080::Clamp_5E2690(float* p)
 
 // 0x5E2710 — every type-1 +0x36C entry with +0x10 == v: +0x08 -= +0x0C.
 MATCH_FUNC(0x5E2710)
-void C_vt62D080::Sub_5E2710(int v)
+void TRIBE_Main_View::Sub_5E2710(int v)
 {
     for (int i = 0; i < table_n_374; i++) {
         E5E2Entry* e = &table_36c[i];
@@ -716,7 +716,7 @@ void C_vt62D080::Sub_5E2710(int v)
 // marker first, else drop the old one in the reused slot. Returns the new
 // marker (eax stays live to the ret, which puts the final inc in ecx).
 MATCH_FUNC(0x5E2760)
-E5E2Obj* C_vt62D080::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear)
+E5E2Obj* TRIBE_Main_View::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int clear)
 {
     if (clear)
         ClearMarks_5E2850();
@@ -745,7 +745,7 @@ E5E2Obj* C_vt62D080::Mark_5E2760(int id, int a2, int a3, char flags, int a5, int
 
 // 0x5E2850 — drop every live marker object and reset the slot index.
 MATCH_FUNC(0x5E2850)
-void C_vt62D080::ClearMarks_5E2850()
+void TRIBE_Main_View::ClearMarks_5E2850()
 {
     for (int i = 0; i < 10; i++) {
         E5E2Obj* o = marks_8d0[i];
@@ -817,7 +817,7 @@ static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 // and (3) above; &sub[0], a p178 local, pick.obj->sub_1c8, index loop, increment order: 9..136.
 // 2026-12-21 (wave 5): rider base through an inline accessor, a `pv` local, `&sub[0]`: 9 (no change).
 WIP_FUNC(0x5DF7F0)
-int C_vt62D080::Slot37_5DF7F0(int a, int b, int c, int d)
+int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
 {
     short x0, y0, x1, y1;
     tagPOINT_5DF7 pt;
@@ -992,7 +992,7 @@ extern int g_6542c0;
 // (the original's `jle` into the middle of the block). (W9's 172 was the same nesting before the
 // Redraw_20 calls moved into the arms.)
 MATCH_FUNC(0x5DFF50)
-int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
+int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
 {
     E5E2Pick pick;
     {
@@ -1320,7 +1320,7 @@ int C_vt62D080::Slot40_5DFF50(int x, int y, int c, int d)
 extern int g_6542c0;
 #endif
 MATCH_FUNC(0x5E0C90)
-int C_vt62D080::Slot45_5E0C90(int x, int y, int ctrl, int shift)
+int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
 {
 #ifndef MATCHED_NATIVE
     E5E2Pick pick;
@@ -1469,7 +1469,7 @@ struct T5E10Sel {
     void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
 };
 // Inline world getter: loads the id into edx ahead of the world (orig order).
-static inline C_vt62D238* W_5E1070() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W_5E1070() { return g_6645c4->world_41C; }
 extern int __cdecl rand_5FCA45();
 static inline unsigned char Level_5E1070(T5E10Unit* u)
 {
@@ -1481,7 +1481,7 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
 }
 #define GAME_5E1070 ((T5E10Game*)g_6645c4->CurrentPlayer_41F840())
 MATCH_FUNC(0x5E1070)
-unsigned char C_vt62D080::Click_5E1070(int x, int y, int notify)
+unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
 {
     char sel = 1;
     int id = -1;
@@ -1638,7 +1638,7 @@ extern unsigned long g_77223c;    // last click time
 // Inverted arms (also with goto close) give big, 0xBFC, 0xBFB with the merge reversed (11); per-site
 // 0xBFC copies 75/44.
 WIP_FUNC(0x5E1470)
-int C_vt62D080::Order_5E1470(int x, int y, int a3, int a4, int a5)
+int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
 {
     short count;
     E5E2Obj** list;
@@ -1795,7 +1795,7 @@ struct E5E1Tasks {
     virtual int Ok_08(E5E1Task* t);                                     // +0x08
 };
 MATCH_FUNC(0x5E1F30)
-E5E2Obj* C_vt62D080::Find_5E1F30(int x, int y, int* out, short act, int score_only,
+E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int score_only,
                                 E5E2Kind* kind, E5E2Obj* actor, int a8)
 {
     E5E2Obj** list = 0;
@@ -1896,7 +1896,7 @@ E5E2Obj* C_vt62D080::Find_5E1F30(int x, int y, int* out, short act, int score_on
 #ifndef MATCHED_NATIVE
 extern int g_6542c0;
 MATCH_FUNC(0x5E2370)
-int C_vt62D080::Cmd_5E2370(int x, int y)
+int TRIBE_Main_View::Cmd_5E2370(int x, int y)
 {
     ClearMarks_5E2850();
     short mx[2];
@@ -1921,7 +1921,7 @@ int C_vt62D080::Cmd_5E2370(int x, int y)
 // map point when the pick hits class 0x33 (marker 0xB91, view redraw). Then
 // game slot 4.
 MATCH_FUNC(0x5E2450)
-int C_vt62D080::Cmd_5E2450(int x, int y, int a3)
+int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
 {
     ClearMarks_5E2850();
     short mx[2];
@@ -1960,7 +1960,7 @@ int C_vt62D080::Cmd_5E2450(int x, int y, int a3)
 extern "C" char* __cdecl strcpy(char*, const char*);
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x5E25F0)
-char C_vt62D080::Tip_5E25F0(char** text, int* value, int x, int y)
+char TRIBE_Main_View::Tip_5E25F0(char** text, int* value, int x, int y)
 {
     E5E2Pick pick;
     if (Pick_5E1A50(0x29, 2, x, y, &pick, 0, 1) == 0x34) {

@@ -147,7 +147,7 @@ public:
 
 
 
-class C_pnl_inp {
+class TInputPanel {
 public:
     int __stdcall Other_4A2140(int,char*,int);
 };
@@ -211,7 +211,7 @@ int T463260::Other_463260()
 #include "ui/C_cluster_47DA00.hpp"
 
 int C_cluster_49F630::GetCapturePanel_48F970()
-{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
+{ return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
 
 int C_cluster_49F630::Get_47D9F0()
 { return this->Get_47D9F0(); }
@@ -223,10 +223,10 @@ int T4A5C10Panels::M_49FE60()
 { this->M_49FE60(); return 0; }
 
 int S48F970Get::Get_48F970()
-{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
+{ return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
 
 void S408650Nop::M_408650(int a1)
-{ ((C_vt61CE24*)this)->C_vt61CE24::M_408650(a1); }
+{ ((RGE_Action_Object*)this)->RGE_Action_Object::M_408650(a1); }
 
 void T4A0C10::Other_4A0C10(int a1)
 { this->Other_4A0C10(a1); }
@@ -253,7 +253,7 @@ void T4B9D70::Other_4B9D70()
 { this->Other_4B9D70(); }
 
 int T48F970::Other_48F970()
-{ return ((C_vt61CE24*)this)->C_vt61CE24::Get_48F970(); }
+{ return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
 
 int T4364F0::Other_4364F0(int a1, int a2)
 { return this->Other_4364F0(a1, a2); }
@@ -282,8 +282,8 @@ void Td410840::Other_410840()
 unsigned char T4060A0::Other_4060A0()
 { return ((S4060A0*)this)->Check_4060A0(); }
 
-float C_vt627428::Sub_48E2D0()
-{ return this->C_vt61CE24::Get_48E2D0(); }
+float TRIBE_Building_Object::Sub_48E2D0()
+{ return this->RGE_Action_Object::Get_48E2D0(); }
 
 int Tc4BD400::Other_4BD400(int a1)
 { return this->Other_4BD400(a1); }
@@ -294,7 +294,7 @@ void T474CE0::Other_474CE0(int a1)
 void Tr58A7E0::Other_58A7E0()
 { sub_58A7E0(); }
 
-int __stdcall C_pnl_inp::Other_4A2140(int a1, char* a2, int a3)
+int __stdcall TInputPanel::Other_4A2140(int a1, char* a2, int a3)
 { return sub_4A2140(a1, a2, a3); }
 
 void sub_4A6E40()
@@ -318,6 +318,6 @@ void sub_4654D0()
 // 0x5EA410: linker-folded `xor eax,eax; ret 4`, called by 0x521870 on the
 // sound manager.
 #include "sim/C_cluster_520CE0.hpp"
-int C_cluster_520CE0::Stub_5EA410(int)
+int TSound_Driver::Stub_5EA410(int)
 { return 0; }
 

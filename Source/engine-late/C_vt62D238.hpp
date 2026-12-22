@@ -25,7 +25,8 @@ struct TWorldScen {
 };
 
 struct E5E2Obj;
-class C_vt62D238 {
+// vtable 0x62D238 (was C_vt62D238)
+class RGE_Game_World {
 public:
     virtual char Init_000(void* f);             // +0x00 0x5E3C00 init from a text file
     virtual char LoadTables_004(char* name);    // +0x04 0x5E3280
@@ -38,7 +39,7 @@ public:
     virtual void LoadEntry_020(short id, short flag, void* src); // +0x20 0x5E3740
     virtual void Load_024(char* name);          // +0x24
     virtual void LoadMap_028(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
-                             class C_cluster_51FB60** sounds, char* a9); // +0x28 0x5E3B50
+                             class RGE_Sound** sounds, char* a9); // +0x28 0x5E3B50
     virtual void Load_02c(char* a1, char* a2, char* a3, char* a4); // +0x2C
     virtual char LoadEntry_030(int fd, short id, char flag); // +0x30 0x5E3DE0
     virtual char LoadEntries_5E3E70(int fd); // +0x34
@@ -95,8 +96,8 @@ public:
     virtual void Save_100(int fd, char* name); // +0x100
     virtual void slot_104();
     virtual void InitSounds_108(int on);            // +0x108 0x5E30D0 (0x4207F0)
-    virtual void Init6C_10c(C_vt62D238* world);       // +0x10C 0x5E4250
-    virtual void Init6C_110(int a1, C_vt62D238* a2); // +0x110 0x5E41F0
+    virtual void Init6C_10c(RGE_Game_World* world);       // +0x10C 0x5E4250
+    virtual void Init6C_110(int a1, RGE_Game_World* a2); // +0x110 0x5E41F0
 
     char Init_5E3C00(void* f);         // 0x5E3C00 (slot +0x00)
     char Load_5E3D90(char* out_name, char* in_name); // 0x5E3D90 init from text, then slot +0xF4
@@ -112,10 +113,10 @@ public:
     void LoadPlayers_5E9640(int fd, void* setup); // 0x5E9640 (slot +0xA4) v1.12
     void LoadPlayers_5E9990(int fd, void* setup); // 0x5E9990 (slot +0xA8)
     void LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
-                        class C_cluster_51FB60** sounds, char* a9); // 0x5E3B50 (slot +0x28)
+                        class RGE_Sound** sounds, char* a9); // 0x5E3B50 (slot +0x28)
     char LoadEntry_5E3DE0(int fd, short id, char flag); // 0x5E3DE0 (slot +0x30)
     void Init6C_5E41F0(int a1, int a2);  // 0x5E41F0 (slot +0x110)
-    void Init6C_5E4250(C_vt62D238* w);         // 0x5E4250 (slot +0x10C)
+    void Init6C_5E4250(RGE_Game_World* w);         // 0x5E4250 (slot +0x10C)
     void LoadMap_5E42B0(int fd, int a2); // 0x5E42B0 (slot +0x4C)
     void Load58_5E4320(int fd);          // 0x5E4320 (slot +0x50)
     void LoadSim_5E4390(int fd, int a2); // 0x5E4390 (slot +0x58)
@@ -149,10 +150,10 @@ public:
     class T5E5CF0Effect* FindEffect_5EB0F0(int id);  // 0x5EB0F0
     int Get194_5EA3A0();                             // 0x5EA3A0
     int M_5EA410(int unused);                        // 0x5EA410
-    class C_vt61CE24* GetObject_5EA420(int id);      // 0x5EA420
+    class RGE_Action_Object* GetObject_5EA420(int id);      // 0x5EA420
     int NextId_5EA470();                             // 0x5EA470
     int NextNegId_5EA4D0();                          // 0x5EA4D0
-    int Add_5EA510(class C_vt627094* o);         // 0x5EA510 (slot +0x114)
+    int Add_5EA510(class RGE_Static_Object* o);         // 0x5EA510 (slot +0x114)
     char Update_5E5CF0();
     char CheckGameOver_5E68E0();      // 0x5E68E0
     void Load_5E3EE0(int fd);          // 0x5E3EE0 (slot +0x40)
@@ -214,16 +215,16 @@ public:
     char pad_02b;
     int sound_cycle_2c;                       // +0x2C (0x5E5C70)
     int sprite_cycle_30;                      // +0x30 (0x5E5CB0)
-    class C_vt6213C0* map_34;                // +0x34
+    class RGE_Map* map_34;                // +0x34
     short sound_count_38;                     // +0x38
     short pad_03a;
-    class C_cluster_51FB60** sounds_3c;            // +0x3C
+    class RGE_Sound** sounds_3c;            // +0x3C
     short sprite_count_40;                    // +0x40
     short pad_042;
     class C_cluster_525610** sprites_44;          // +0x44
     short player_count_48;                    // +0x48
     short pad_04a;
-    class C_vt622368** players_4c;         // +0x4C
+    class RGE_Player** players_4c;         // +0x4C
     short entry_count_50;                     // +0x50
     short pad_052;
     class TWorldEntry** entries_54;           // +0x54 (filled by slot +0x30)
@@ -286,7 +287,7 @@ public:
     unsigned wait_start_1e8;                  // +0x1E8
     unsigned wait_ms_1ec;                     // +0x1EC
     unsigned stop_time_1f0;                   // +0x1F0
-    C_vt62D238* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
+    RGE_Game_World* D_5E2CD0(int flags);   // 0x5E2CD0 scalar deleting dtor
     char Get_5E68D0();                 // 0x5E68D0 game_state_29
     void M_5E4380(int arg);            // 0x5E4380 slot +0x34 with arg
     void M_5E3BE0(int a, int b, int c, int d);   // 0x5E3BE0 map_34 slot +0x08

@@ -6,7 +6,7 @@
 #include "game/C_cluster_424BC0.hpp"
 
 MATCH_FUNC(0x424BC0)
-S424BC0* S424BC0::Init_424BC0(int v)
+TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
 {
     hwnd_0 = v;
     lastError_4 = 0;
@@ -20,7 +20,7 @@ extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
 MATCH_FUNC(0x424BE0)
-void S424BC0::Post_424BE0(int msg, int param)
+void TDPlayErrorReporter::Post_424BE0(int msg, int param)
 {
     PostMessageA((void*)hwnd_0, 0x400, msg, param);
     ((Log4Fn_424BE0)sub_4378C0)(g_669558,
@@ -36,7 +36,7 @@ typedef void (__cdecl *Log2Fn_424C20)(int h, const char* s);
 typedef void (__cdecl *Log4Fn_424C20)(int h, const char* s, long a, const char* b);
 typedef void (__cdecl *Log5Fn_424C20)(int h, const char* s, const char* a, long b, long c);
 MATCH_FUNC(0x424C20)
-void S424BC0::ReportError_424C20(long hr, const char* where)
+void TDPlayErrorReporter::ReportError_424C20(long hr, const char* where)
 {
     if (hr == 0)
         return;

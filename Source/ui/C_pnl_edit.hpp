@@ -7,7 +7,8 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-class C_pnl_edit : public C_vt621F6C {
+// vtable 0x622934 (was C_pnl_edit)
+class TEditPanel : public TPanel {
 public:
     void* hwnd_f8;               // +0xF8
     short maxLen_fc;               // +0xFC
@@ -53,12 +54,12 @@ public:
     char* GetTrimmed_4B4400(char* out, int n);
     void SyncFocus_4B44F0();
     int FilterChar_4B3DB0(int ch);
-    C_pnl_edit* Init_4B2D50();
+    TEditPanel* Init_4B2D50();
     void SetText_4B3160(char* text);    // set text 0x4B3160
     int Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                  short maxlen, char* text, int style, int a11);
     int SetPosition_4B3580(int a2, int a3, int a4, int a5);   // static-text window geometry
-    C_pnl_edit* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
+    TEditPanel* D_4B2E10(int flags);   // 0x4B2E10 scalar deleting dtor
     void M_4B3740(int a1, int a2);   // +0x118/+0x11C, redraw
     void M_4B3830(int a, int b, int c);
     void Draw_4B4030();          // 0x4B4030 pnl_edit::draw (slot +0x30)

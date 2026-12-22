@@ -6,14 +6,15 @@
 #pragma once
 #include "ui/C_vt622060.hpp"
 
-class C_vt624100 : public C_vt622060 {
+// vtable 0x624100 (was C_vt624100)
+class TRIBE_Screen_Aftermath : public TEasy_Panel {
 public:
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* title_7e4;        // +0x7E4 title
-    C_vt621F6C* text_7e8;        // +0x7E8 aftermath text
-    C_vt621F6C* scrollbar_7ec;        // +0x7EC its scroll bar
-    C_vt621F6C* continue_7f0;        // +0x7F0 continue button
-    C_vt624100* D_4D3E50(int flags);   // 0x4D3E50 scalar deleting dtor
+    TPanel* title_7e4;        // +0x7E4 title
+    TPanel* text_7e8;        // +0x7E8 aftermath text
+    TPanel* scrollbar_7ec;        // +0x7EC its scroll bar
+    TPanel* continue_7f0;        // +0x7F0 continue button
+    TRIBE_Screen_Aftermath* D_4D3E50(int flags);   // 0x4D3E50 scalar deleting dtor
     int Idle_4D3F00();
     int Notify_4D3F30(void* who, int code, int a3, int a4);
 };

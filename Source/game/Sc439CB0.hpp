@@ -19,10 +19,11 @@ struct R439CB0Rec {
     int field_20;                 // +0x20
 };
 
-class C_global_66451C;
-class Sc439CB0 {
+class TCommunications_Handler;
+// was Sc439CB0
+class TSyncChecker {
 public:
-    C_global_66451C* comm_0;                  // +0x00 owner (the comm handler)
+    TCommunications_Handler* comm_0;                  // +0x00 owner (the comm handler)
     int field_4;                  // +0x04 = 1000
     int nextCheck_8;                  // +0x08 = 10
     int field_c;                  // +0x0C set by 0x43A090
@@ -39,7 +40,7 @@ public:
     R439CB0Rec recs_38[0x37];     // +0x38..+0x7F4
     // sizeof == 0x7F4 (operator new size at 0x425750)
 
-    Sc439CB0* Init_439CB0(int a1);
+    TSyncChecker* Init_439CB0(int a1);
     int* Clear_439D40();
     void SetInt_43A070(int v);
     void Nop_43A080(int, int, int, int, int, int, int, int, int);

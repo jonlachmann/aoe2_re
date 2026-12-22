@@ -27,14 +27,14 @@ public:
 
 class C_vt62A7F0_588CF0 : public C_cluster_411D20 {
 public:
-    C_vt62A7F0_588CF0(C_vt61CE24* a, int b);
+    C_vt62A7F0_588CF0(RGE_Action_Object* a, int b);
     virtual void vslot_00();
 };
 
 // 0x588CF0 — C_vt62A7F0 constructor: 39-entry type table, 1 s period; mode
 // 1 except for the 0x48F970 player and classes 0x36/0x33, types 0x117/0x21E.
 MATCH_FUNC(0x588CF0)
-C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(C_vt61CE24* a, int b) : C_cluster_411D20((int)a, b)
+C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(RGE_Action_Object* a, int b) : C_cluster_411D20((int)a, b)
 {
     count_164 = 0x27;
     types_160 = new int[0x27];
@@ -94,7 +94,7 @@ C_vt62A7F0_588CF0::C_vt62A7F0_588CF0(C_vt61CE24* a, int b) : C_cluster_411D20((i
 // >= 2, class 0x33 only for the 0x48F970 player, not mid action 0x7C/0x7D;
 // types 0x1A6/0x23/0x224 and classes 0x36/0x33 only hit a few classes.
 MATCH_FUNC(0x588FC0)
-int C_vt62A7F0::CanTarget_588FC0(C_vt61CE24* o)
+int TribeSiegeWeaponUnitAIModule::CanTarget_588FC0(RGE_Action_Object* o)
 {
     if (!o)
         return 0;
@@ -123,10 +123,10 @@ int C_vt62A7F0::CanTarget_588FC0(C_vt61CE24* o)
         } else if (unit_04->F_474800() + 5.0f < d)
             return 0;
     }
-    C_vt61CE24* u = unit_04;
+    RGE_Action_Object* u = unit_04;
     if (!u->owner_0c->player_id)
         return 0;
-    if (o->master_08->type_04 == 0x50 && ((C_vt627428*)o)->field_21D)
+    if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_21D)
         return 0;
     if (u->object_state_48 < 2)
         return 0;
@@ -152,7 +152,7 @@ int C_vt62A7F0::CanTarget_588FC0(C_vt61CE24* o)
 
 // 0x589290 — 0 for kinds 3, 0x1B, 0x27, 0x31, 4, 0x15, 2 and 0x14, else 1.
 MATCH_FUNC(0x589290)
-int C_vt62A7F0::Accepts_589290(int a)
+int TribeSiegeWeaponUnitAIModule::Accepts_589290(int a)
 {
     if (a == 3 || a == 0x1b || a == 0x27 || a == 0x31 || a == 4 || a == 0x15 || a == 2 || a == 0x14)
         return 0;
@@ -162,7 +162,7 @@ int C_vt62A7F0::Accepts_589290(int a)
 // 0x5892D0 — base 0x416610(a, -1) unless the unit is busy (slot +0xD8) or of
 // class 0x36.
 MATCH_FUNC(0x5892D0)
-int C_vt62A7F0::Act_5892D0(int a)
+int TribeSiegeWeaponUnitAIModule::Act_5892D0(int a)
 {
     if (!((T62A7F0Unit*)unit_04)->Busy_D8() && unit_04->master_08->cls_16 != 0x36)
         return Flee_416610(a, -1);
@@ -178,7 +178,7 @@ extern "C" int __cdecl rand_5FCA45();
 // with no count) and, when it is known, re-runs slots +0x54/+0xE4 (3). The
 // rest go to the base handler 0x417A40.
 MATCH_FUNC(0x589310)
-int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
+int TribeSiegeWeaponUnitAIModule::Notify_589310(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1fe:
@@ -191,7 +191,7 @@ int C_vt62A7F0::Notify_589310(S62ANote* n, unsigned long t)
             if (TargetType_412C10() == 3 || TargetType_412C10() == 0x1b || TargetType_412C10() == 0x27
                 || TargetType_412C10() == 0x31 || TargetType_412C10() == 4)
                 break;
-            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c5 > rand_5FCA45() * 100 / 0x7fff)
+            if (((TRIBE_Player*)unit_04->owner_0c)->f_16c5 > rand_5FCA45() * 100 / 0x7fff)
                 break;
         }
         if (action_30 == 0x258 || n->type_8 == 0x1fe) {

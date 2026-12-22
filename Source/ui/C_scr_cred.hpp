@@ -6,7 +6,8 @@
 #include "ui/C_pnl_lst.hpp"
 #include "ui/C_pnl_txt.hpp"
 
-class C_scr_cred : public C_pnl_txt {
+// vtable 0x624770 (was C_scr_cred)
+class TRIBE_Panel_Credits : public TTextPanel {
 public:
     int timerGate_1a8;   // +0x1A8 (own field; was read through the C_pnl_lst view)
     int lastTick_1ac;   // +0x1AC (own field; was read through the C_pnl_lst view)
@@ -18,6 +19,6 @@ public:
     int Idle_4D6A90();            // slot +0x4C scroll tick
     void Draw_4D6B20();           // slot +0x30 "scr_cred::draw"
     void DrawLine_4D6C00(int dc, short line, short row, int color, int shadow);
-    C_scr_cred* D_4D6A20(int flags);   // 0x4D6A20 scalar deleting dtor
+    TRIBE_Panel_Credits* D_4D6A20(int flags);   // 0x4D6A20 scalar deleting dtor
     void Dtor_4D6A40();
 };

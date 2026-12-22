@@ -32,7 +32,7 @@ struct SpotBlk_4C0AE0 { int n; S6237E0MapSpot* p; };
 #include "ui/C_cluster_4BF6B0.hpp"   // folded: T4BF1C0_4C0AE0, T4BF1C0_62388C
 
 MATCH_FUNC(0x4C0AE0)
-C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
+RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
 {
     void* f;
     int idx;
@@ -41,7 +41,7 @@ C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
     int t3c, t40;
     int i;
 
-    ((C_cluster_4BF6B0*)this)->Init_4BF1C0(0, 0, 0);
+    ((RGE_RANDOM_MAP_MODULE*)this)->Init_4BF1C0(0, 0, 0);
     vtbl_00 = (void*)0x6237e0;
     world_38 = 0;
     map_type_3c = -1;
@@ -160,7 +160,7 @@ C_vt6237E0* C_vt6237E0::Ctor_4C0AE0(int a1, int a2, int a3, int a4)
 
 #include "ui/C_vt6237E0.hpp"
 MATCH_FUNC(0x4C0F70)
-C_vt6237E0* C_vt6237E0::D_4C0F70(int flags)
+RGE_RMM_Database_Module* RGE_RMM_Database_Module::D_4C0F70(int flags)
 {
     (this)->Destroy_4C1160();
     if (flags & 1)
@@ -297,7 +297,7 @@ public:
 // 0x4C1160 — dtor body: reinstall the 0x6237E0 vtable, free the four blocks
 // of every +0x571C map record and the record list, then the grid dtor 0x4BF2A0.
 MATCH_FUNC(0x4C1160)
-void C_vt6237E0::Destroy_4C1160()
+void RGE_RMM_Database_Module::Destroy_4C1160()
 {
     vtbl_00 = (void*)0x6237e0;
     if (map_count_5718 > 0 && maps_571c) {
@@ -314,7 +314,7 @@ void C_vt6237E0::Destroy_4C1160()
         sub_5F90B0(maps_571c);
         map_count_5718 = 0;
     }
-    ((C_cluster_4BF6B0*)this)->D_4BF2A0();
+    ((RGE_RANDOM_MAP_MODULE*)this)->D_4BF2A0();
 }
 
 #ifndef MATCHED_NATIVE
@@ -336,7 +336,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // wave 4 2026-12-21: MATCH like 0x4C0F90: no record local (`&maps_571c[i].n_30` per block), the
 // permuter's b3-before-b2 undone (field order h, b1, b2, b3).
 MATCH_FUNC(0x4C1240)
-char C_vt6237E0::Save_4C1240(int fd)
+char RGE_RMM_Database_Module::Save_4C1240(int fd)
 {
     sub_4BEBD0(fd, &map_count_5718, 8);
     if (map_count_5718 > 0)
@@ -372,31 +372,31 @@ char C_vt6237E0::Save_4C1240(int fd)
 // with this grid), then run the grid (0x4BF310).
 // local view kept: `new` needs each sub-generator's size and a C++ ctor
 // (their classes keep Init_ methods for the guest-layout constructors).
-class N4C13A0Terr { public: N4C13A0Terr(int map, C_vt6237E0* owner, void* src); char b[0x1778]; };
-class N4C13A0Land { public: N4C13A0Land(int map, C_vt6237E0* owner, void* src); char b[0x1470]; };
-class N4C13A0Gen3 { public: N4C13A0Gen3(int map, C_vt6237E0* owner, int a3, void* src, int a5); char b[0x1c4c]; };
-class N4C13A0Elev { public: N4C13A0Elev(int map, C_vt6237E0* owner, void* src); char b[0xfb8]; };
+class N4C13A0Terr { public: N4C13A0Terr(int map, RGE_RMM_Database_Module* owner, void* src); char b[0x1778]; };
+class N4C13A0Land { public: N4C13A0Land(int map, RGE_RMM_Database_Module* owner, void* src); char b[0x1470]; };
+class N4C13A0Gen3 { public: N4C13A0Gen3(int map, RGE_RMM_Database_Module* owner, int a3, void* src, int a5); char b[0x1c4c]; };
+class N4C13A0Elev { public: N4C13A0Elev(int map, RGE_RMM_Database_Module* owner, void* src); char b[0xfb8]; };
 MATCH_FUNC(0x4C13A0)
-void C_vt6237E0::Build_4C13A0()
+void RGE_RMM_Database_Module::Build_4C13A0()
 {
     new N4C13A0Terr(map_0c, this, terr_147c);
     new N4C13A0Land(map_0c, this, land_44);
     new N4C13A0Gen3(map_0c, this, world_38, (char*)this + 0x2bb8, 1);
     new N4C13A0Elev(map_0c, this, elev_4798);
-    ((C_cluster_4BF6B0*)this)->Run_4BF310();
+    ((RGE_RANDOM_MAP_MODULE*)this)->Run_4BF310();
 }
 #endif
 
 // 0x4C14B0 — generate: store the +0x38/+0x3C/+0x40 parameters, attach the
 // map and build the grid, then run slots +0x08 (a5), +0x0C, +0x10, +0x14.
 MATCH_FUNC(0x4C14B0)
-char C_vt6237E0::Generate_4C14B0(int a1, int a2, char a3, int a4, char a5)
+char RGE_RMM_Database_Module::Generate_4C14B0(int a1, int a2, char a3, int a4, char a5)
 {
     world_38 = a2;
     map_type_3c = (unsigned char)a3;
     player_count_40 = a4;
-    ((C_cluster_4BF6B0*)this)->SetMap_4BF610((void*)a1);
-    ((C_cluster_4BF6B0*)this)->InitGrid_4BF4B0();
+    ((RGE_RANDOM_MAP_MODULE*)this)->SetMap_4BF610((void*)a1);
+    ((RGE_RANDOM_MAP_MODULE*)this)->InitGrid_4BF4B0();
     ((T6237E0VT*)this)->Slot_08(a5);
     ((T6237E0VT*)this)->Slot_0C();
     ((T6237E0VT*)this)->Slot_10();
@@ -407,12 +407,12 @@ char C_vt6237E0::Generate_4C14B0(int a1, int a2, char a3, int a4, char a5)
 // 0x4C1510 — reset: clear the parameters, delete every child generator
 // (each unlinks itself), clear the grid and detach the map.
 MATCH_FUNC(0x4C1510)
-char C_vt6237E0::Reset_4C1510()
+char RGE_RMM_Database_Module::Reset_4C1510()
 {
     world_38 = 0;
     map_type_3c = -1;
     player_count_40 = 0;
-    C_cluster_4BF6B0* g = (C_cluster_4BF6B0*)this;
+    RGE_RANDOM_MAP_MODULE* g = (RGE_RANDOM_MAP_MODULE*)this;
     while (g->children) {
         if (g->children->obj)
             ((T6237E0VT*)g->children->obj)->Del_00(1);
@@ -455,7 +455,7 @@ extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 // the flag); a goto retry left the j loop unrotated (138) or misplaced the
 // close block (77).
 MATCH_FUNC(0x4C1560)
-void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
+void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 {
     ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", sub_5FCA45());
     float d = (w_14 - border * 2) / sqrt((double)count);
@@ -566,7 +566,7 @@ void C_vt6237E0::CalcLands_4C1560(int first, int border, int count, S6237E0MapLa
 #include "ui/C_vt622368.hpp"
 // W12: permute.py 15 rounds from the current form: flat (12).
 WIP_FUNC(0x4C1910)
-void C_vt6237E0::InitLands_4C1910(int a1)
+void RGE_RMM_Database_Module::InitLands_4C1910(int a1)
 {
     int dist[8];
     int team[8];
@@ -664,7 +664,7 @@ void C_vt6237E0::InitLands_4C1910(int a1)
             pos[i] = nteams;
             dist[nteams] = 1;
             for (k = 0; k < land_count_1460; k++) {
-                if (!((C_vt62D238*)world_38)->players_4c[i + 1]->Stance_4AD440(k + 1)) {
+                if (!((RGE_Game_World*)world_38)->players_4c[i + 1]->Stance_4AD440(k + 1)) {
                     pos[k] = nteams;
                     dist[nteams]++;
                 }
@@ -765,7 +765,7 @@ void C_vt6237E0::InitLands_4C1910(int a1)
 // it gives the original [offset+base] SIB order (docs/matching.md, "SIB
 // base/index order").
 MATCH_FUNC(0x4C2050)
-void C_vt6237E0::InitTerrain_4C2050()
+void RGE_RMM_Database_Module::InitTerrain_4C2050()
 {
     S6237E0Map* m = &maps_571c[map_type_3c];
     S6237E0MapTerr** pp = &m->p_34;
@@ -813,7 +813,7 @@ void C_vt6237E0::InitTerrain_4C2050()
 // it gives the original [offset+base] SIB order (docs/matching.md, "SIB
 // base/index order").
 MATCH_FUNC(0x4C2210)
-void C_vt6237E0::InitObjects_4C2210()
+void RGE_RMM_Database_Module::InitObjects_4C2210()
 {
     S6237E0Map* m = &maps_571c[map_type_3c];
     S6237E0MapSpot** pp = &m->p_3c;
@@ -862,7 +862,7 @@ void C_vt6237E0::InitObjects_4C2210()
 // +0x50E4 (count +0x5714), as in 0x4C2050. Each layer's f_14/f_10/f_0c are
 // stored in reverse field order (the original's store order).
 MATCH_FUNC(0x4C2360)
-void C_vt6237E0::InitElevation_4C2360()
+void RGE_RMM_Database_Module::InitElevation_4C2360()
 {
     S6237E0MapHdr* h = (S6237E0MapHdr*)((char*)&maps_571c[map_type_3c] + 4);
     int area = h->pct_1c * h_18 * w_14 / 100;

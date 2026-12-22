@@ -14,7 +14,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 // from 10.8 on re-derive the elevation shading and repaint the whole map.
 class T8eec_47FE40 {
 public:
-    T8eec_47FE40(int fd, C_vt6213C0* map);   // 0x5EC380
+    T8eec_47FE40(int fd, RGE_Map* map);   // 0x5EC380
     ~T8eec_47FE40();                         // 0x5EC460
     char pad_00[0xc];
 };
@@ -25,7 +25,7 @@ extern float g_6611fc;
 // flips it; no spelling of the product does), so it starts a TU of its own:
 // the original TU boundary is most likely here.
 MATCH_FUNC(0x47FE40)
-void C_vt6213C0::Load_47FE40(int fd)
+void RGE_Map::Load_47FE40(int fd)
 {
     int y, x;
     int h;

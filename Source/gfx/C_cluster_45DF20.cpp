@@ -11,7 +11,7 @@ extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
 extern void (__stdcall *g_61C2C4)(void* a1, int* a2);
 
 MATCH_FUNC(0x45EA60)
-void C_cluster_45DF20::Clear_45EA60()
+void TDrawSystem::Clear_45EA60()
 {
     T45DFNode* n = areas_14;
     field_4c = 0;
@@ -39,7 +39,7 @@ void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5ECE5C)
-void C_cluster_45DF20::M_5ECE5C()
+void TDrawSystem::M_5ECE5C()
 {
     g_pfn_61c014();
 }
@@ -48,7 +48,7 @@ void C_cluster_45DF20::M_5ECE5C()
 // the draw areas (0x45EA80), the palette and clipper, restore the display
 // mode when it was changed, and release the DirectDraw object.
 MATCH_FUNC(0x45DE90)
-void C_cluster_45DF20::Shutdown_45DE90()
+void TDrawSystem::Shutdown_45DE90()
 {
     if (screen_mode_3d == 2 && primary_1c != 0) {
         T45DFBltFx fx;
@@ -84,7 +84,7 @@ void C_cluster_45DF20::Shutdown_45DE90()
 // Matched once the GDI calls were dllimport (VC6 caches the IAT slot in ebx)
 // and the +0x18 object was a COM interface reloaded through the field.
 MATCH_FUNC(0x45DF20)
-void C_cluster_45DF20::EnumModes_45DF20(int a1)
+void TDrawSystem::EnumModes_45DF20(int a1)
 {
     if (a1 == 0)
     {
@@ -130,7 +130,7 @@ void C_cluster_45DF20::EnumModes_45DF20(int a1)
 void __cdecl sub_619780(int a1, int a2, int a3, int a4);
 
 MATCH_FUNC(0x45DDB0)
-C_cluster_45DF20* C_cluster_45DF20::Init_45DDB0()
+TDrawSystem* TDrawSystem::Init_45DDB0()
 {
     hinst_00 = 0;
     hwnd_04 = 0;
@@ -187,7 +187,7 @@ C_cluster_45DF20* C_cluster_45DF20::Init_45DDB0()
 // each enumerated 8/16/24/32-bpp mode, latch the matching width x height flag
 // (+0x54..+0xB0); always returns DDENUMRET_OK.
 MATCH_FUNC(0x45DFE0)
-int __stdcall C_cluster_45DF20::EnumModesCb_45DFE0(T45DFSurfDesc* sd, C_cluster_45DF20* ctx)
+int __stdcall TDrawSystem::EnumModesCb_45DFE0(T45DFSurfDesc* sd, TDrawSystem* ctx)
 {
     if (sd->ddpfPixelFormat.dwRGBBitCount == 8)
     {
@@ -251,7 +251,7 @@ int __stdcall C_cluster_45DF20::EnumModesCb_45DFE0(T45DFSurfDesc* sd, C_cluster_
 // 0x45E2C0 — mode-supported query: the enumerated flag (+0x54..+0xB4) for
 // w x h at bpp 8/16/24/32 (320 wide also needs h 200 or 240); 0 otherwise.
 MATCH_FUNC(0x45E2C0)
-int C_cluster_45DF20::HasMode_45E2C0(int w, int h, int bpp)
+int TDrawSystem::HasMode_45E2C0(int w, int h, int bpp)
 {
     if (bpp == 8)
     {
@@ -326,7 +326,7 @@ extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, int* p
 // surfaces (0x45EAE0), probe caps into +0x44/+0x48 and clear the primary in
 // mode 2. Failures store an error code in +0x38 and return 0.
 MATCH_FUNC(0x45E4C0)
-int C_cluster_45DF20::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
+int TDrawSystem::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
                                int w, int h, int flag)
 {
     T45DFSurfDesc sd;
@@ -450,7 +450,7 @@ extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned
 // surface, rebuild the surfaces (0x45EAE0), resize the primary draw area and
 // send WM_SIZE to the window.
 MATCH_FUNC(0x45E7E0)
-int C_cluster_45DF20::SetMode_45E7E0(int w, int h, int bpp)
+int TDrawSystem::SetMode_45E7E0(int w, int h, int bpp)
 {
     int oldW;
     int oldH;
@@ -489,7 +489,7 @@ int C_cluster_45DF20::SetMode_45E7E0(int w, int h, int bpp)
 
 // 0x45E8F0 — in mode 2 with a primary surface, color-fill it black.
 MATCH_FUNC(0x45E8F0)
-void C_cluster_45DF20::Clear_45E8F0()
+void TDrawSystem::Clear_45E8F0()
 {
     T45DFBltFx fx;
     if (screen_mode_3d == 2 && primary_1c != 0)
@@ -506,7 +506,7 @@ void C_cluster_45DF20::Clear_45E8F0()
 // and clear it (2). Then restore every other draw area in the +0x14 list
 // (0x45FC30; 3 aborts). Returns 0 when nothing was lost.
 MATCH_FUNC(0x45E930)
-char C_cluster_45DF20::Restore_45E930()
+char TDrawSystem::Restore_45E930()
 {
     T45DFSurfDesc sd;
     T45DFBltFx fx;
@@ -553,7 +553,7 @@ char C_cluster_45DF20::Restore_45E930()
 // 0x45EA80 — delete the primary draw area (+0x0C); with a primary surface
 // also delete the secondary draw area (+0x10) and Release the surface.
 MATCH_FUNC(0x45EA80)
-void C_cluster_45DF20::Release_45EA80()
+void TDrawSystem::Release_45EA80()
 {
     if (back_area_0c != 0)
     {
@@ -576,7 +576,7 @@ void C_cluster_45DF20::Release_45EA80()
 // +0x0C name 0x6529A0 with a final 0) sized to the client rect (mode 1) or
 // +0x2C/+0x30. Returns 0 on any failure, 1 otherwise.
 MATCH_FUNC(0x45EAE0)
-int C_cluster_45DF20::CreateSurfaces_45EAE0()
+int TDrawSystem::CreateSurfaces_45EAE0()
 {
     TRect r;
     T45DFSurfDesc sd;
@@ -645,7 +645,7 @@ extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const 
 
 // 0x45EE50 — WM_PALETTECHANGED: realize unless the change came from our window.
 MATCH_FUNC(0x45EE50)
-void C_cluster_45DF20::PaletteChanged_45EE50(void* a1, int a2, int a3, int a4)
+void TDrawSystem::PaletteChanged_45EE50(void* a1, int a2, int a3, int a4)
 {
     if (a1 != hwnd_04)
         Realize_45EE80(a1, a2, a3, a4);
@@ -655,7 +655,7 @@ void C_cluster_45DF20::PaletteChanged_45EE50(void* a1, int a2, int a3, int a4)
 // into the window DC; if any entry changed invalidate the window and return 1.
 // Otherwise re-push the current entries (0x45F6F0) and return 0.
 MATCH_FUNC(0x45EE80)
-int C_cluster_45DF20::Realize_45EE80(void* a1, int a2, int a3, int a4)
+int TDrawSystem::Realize_45EE80(void* a1, int a2, int a3, int a4)
 {
     if (gdi_pal_08 != 0 && (draw_type_3c == 1 || screen_mode_3d == 1))
     {
@@ -679,7 +679,7 @@ int C_cluster_45DF20::Realize_45EE80(void* a1, int a2, int a3, int a4)
 // the inclusive rect rc clipped to the display size.
 // MATCHED with a whole-struct copy `src = *rc` and clamping src fields in place.
 MATCH_FUNC(0x45EF10)
-void C_cluster_45DF20::Present_45EF10(TRect* rc)
+void TDrawSystem::Present_45EF10(TRect* rc)
 {
     TRect src;
     TRect dst;
@@ -727,7 +727,7 @@ void C_cluster_45DF20::Present_45EF10(TRect* rc)
 
 // 0x45F0A0 — map a DirectDraw HRESULT from IsLost to a message id.
 MATCH_FUNC(0x45F0A0)
-int C_cluster_45DF20::Lost_45F0A0(int hr)
+int TDrawSystem::Lost_45F0A0(int hr)
 {
     switch (hr)
     {
@@ -741,7 +741,7 @@ int C_cluster_45DF20::Lost_45F0A0(int hr)
 
 // 0x45F0F0 — map a DirectDraw HRESULT from Restore to a message id.
 MATCH_FUNC(0x45F0F0)
-int C_cluster_45DF20::Fail_45F0F0(int hr)
+int TDrawSystem::Fail_45F0F0(int hr)
 {
     switch (hr)
     {
@@ -761,7 +761,7 @@ int C_cluster_45DF20::Fail_45F0F0(int hr)
 
 // 0x45F1A0 — map a DirectDraw HRESULT to a message id (0x898 range).
 MATCH_FUNC(0x45F1A0)
-int C_cluster_45DF20::Err_45F1A0(int hr)
+int TDrawSystem::Err_45F1A0(int hr)
 {
     switch (hr)
     {
@@ -789,7 +789,7 @@ int C_cluster_45DF20::Err_45F1A0(int hr)
 
 // 0x45F3F0 — map a DirectDraw HRESULT to a message id (0x8FC range).
 MATCH_FUNC(0x45F3F0)
-int C_cluster_45DF20::Err_45F3F0(int hr)
+int TDrawSystem::Err_45F3F0(int hr)
 {
     switch (hr)
     {
@@ -817,7 +817,7 @@ int C_cluster_45DF20::Err_45F3F0(int hr)
 // 0x45F650 — nearest palette index (squared RGB distance) to r,g,b among the
 // non-reserved entries (0, 255 and 10..246).
 MATCH_FUNC(0x45F650)
-int C_cluster_45DF20::Nearest_45F650(int r, int g, int b)
+int TDrawSystem::Nearest_45F650(int r, int g, int b)
 {
     int best = 0x7fffffff;
     int bi = -1;
@@ -849,7 +849,7 @@ int C_cluster_45DF20::Nearest_45F650(int r, int g, int b)
 // objects are present, load all 256 entries of +0xB8 into the DirectDraw
 // palette through its SetEntries slot (+0x18; IDirectDrawPalette::GetEntries is +0x10).
 MATCH_FUNC(0x45F8A0)
-void C_cluster_45DF20::SetPaletteEntries_45F8A0()
+void TDrawSystem::SetPaletteEntries_45F8A0()
 {
     if (draw_type_3c == 2 && screen_mode_3d == 2 && primary_1c != 0 && palette_24 != 0)
         palette_24->lpVtbl->SetEntries(palette_24, 0, 0, 0x100, pal_entries_b8);

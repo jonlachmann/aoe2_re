@@ -69,7 +69,7 @@ public:
     void Other_53f590();
 };
 MATCH_FUNC(0x53F450)
-C_vt628368* C_vt628368::D_53F450(int flags)
+TRIBE_Action_Convert* TRIBE_Action_Convert::D_53F450(int flags)
 {
     ((Td53f590*)this)->Other_53f590();
     if (flags & 1)
@@ -115,12 +115,12 @@ C_vt628368_53F470::C_vt628368_53F470(int unit, int type, T53F310Target* target)
 // 0x53F520 — five-argument constructor wrapper with default fields at +0x40..+0x5c.
 extern char g_vt_628368f;
 MATCH_FUNC(0x53F520)
-C_vt628368* C_vt628368::Init_53F520(int a1, int a2, int a3, int a4, int a5)
+TRIBE_Action_Convert* TRIBE_Action_Convert::Init_53F520(int a1, int a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
     // Store order found by hill-climbing (see 0x5433C0).
     (*(char*)&this->engaged_4c) = 0;
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     this->byte_4d = 0;
     (*(int*)&this->targetX_20) = a3;
     this->field_50 = 0;
@@ -152,7 +152,7 @@ public:
 MATCH_FUNC(0x53F590)
 C_vt628368_53F590::~C_vt628368_53F590()
 {
-    ((C_vt628368*)this)->Release_540730();
+    ((TRIBE_Action_Convert*)this)->Release_540730();
 }
 #endif
 
@@ -161,7 +161,7 @@ C_vt628368_53F590::~C_vt628368_53F590()
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x53F5E0)
-void C_vt628368::Save_53F5E0(int file)
+void TRIBE_Action_Convert::Save_53F5E0(int file)
 {
     Save_4098D0(file);
     sub_4BEBD0(file, &byte_40, 1);
@@ -209,7 +209,7 @@ public:
     int vtable_00;
     int id_04;                    // +0x04
     M401930* master_08;     // +0x08
-    C_vt622368* player_0c;     // +0x0C
+    RGE_Player* player_0c;     // +0x0C
     char pad_10[0x44 - 0x10];
     float f44;                    // +0x44
 };
@@ -358,15 +358,15 @@ void C_vt628368_53F670::Start_53F670(char ok)
 #include "sim/C_vt627094.hpp"   // folded: T53FB30Obj
 class T53FB30Move {
 public:
-    T53FB30Move(C_vt627094* unit, C_vt627094* target, float range, int a4);
-    T53FB30Move(C_vt627094* unit, float x, float y, float z, float range, int a6);
+    T53FB30Move(RGE_Static_Object* unit, RGE_Static_Object* target, float range, int a4);
+    T53FB30Move(RGE_Static_Object* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x3d];
     unsigned char mode_3d;        // +0x3D
     char pad_3e[0x44 - 0x3e];
 };
 MATCH_FUNC(0x53FB30)
-void C_vt628368::SetState_53FB30(unsigned char s)
+void TRIBE_Action_Convert::SetState_53FB30(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -449,8 +449,8 @@ void C_vt628368::SetState_53FB30(unsigned char s)
 // ebx/ebp swap in cases 6/7. permute.py 8x40: no gain.
 #ifndef MATCHED_NATIVE
 extern int __cdecl rand_5FCA45();
-class C_vt61CE24;
-class C_vt622368;
+class RGE_Action_Object;
+class RGE_Player;
 #include "engine-late/C_vt62D238.hpp"   // folded: T53FE60World
 class T53FE60Res { public: float f[0x2dc / 4]; };
 #include "ui/C_vt622368.hpp"   // folded: T53E1C0Player, T53FB30Player, T53FE60Player
@@ -471,7 +471,7 @@ public:
     T53FE60Cost cost_16c[3];      // +0x16C
 };
 #include "app/C_vt61CE24.hpp"   // folded: U403FC0, T628B7CUnit, T54B2B0Obj, T53FE60Obj
-class T53FE60Ping { public: void AddPing_5C3260(C_vt61CE24* o, int notify); };
+class T53FE60Ping { public: void AddPing_5C3260(RGE_Action_Object* o, int notify); };
 class T53FE60Ui { public: char pad_00[0x1068]; T53FE60Ping* ping_1068; };
 class T53FE60Type { public: char pad_00[0x1c]; float min_1c; float max_20; };
 class T53FE60List {
@@ -482,14 +482,14 @@ public:
 class C_vt628368_53FE60 {
 public:
     T628368_PAD4(a) T628368_PAD4(b) T628368_PAD4(c) T628368_PAD4(d) T628368_PAD4(e) virtual void f0();
-    virtual void SetTarget_54(C_vt61CE24* t);              // +0x54
-    virtual void SetTarget2_58(C_vt61CE24* t);             // +0x58
+    virtual void SetTarget_54(RGE_Action_Object* t);              // +0x54
+    virtual void SetTarget2_58(RGE_Action_Object* t);             // +0x58
     virtual void SetState_5C(unsigned char s);             // +0x5C
     int pad_04;
-    C_vt61CE24* unit_08;          // +0x08
+    RGE_Action_Object* unit_08;          // +0x08
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    C_vt61CE24* target_10;        // +0x10
+    RGE_Action_Object* target_10;        // +0x10
     int pad_14;
     int target_id_18;             // +0x18
     int target2_id_1c;            // +0x1C
@@ -538,7 +538,7 @@ char C_vt628368_53FE60::Update_53FE60()
         unit_08->M_407BF0(unit_08->id_04, unit_08->id_04, 0x1fb, 0x25c, 0, 0);
         return 4;
     }
-    ((C_vt628368*)this)->Update_540580();
+    ((TRIBE_Action_Convert*)this)->Update_540580();
     switch (state_0c) {
     case 11:
         switch (actions_34->Status_10()) {
@@ -587,7 +587,7 @@ char C_vt628368_53FE60::Update_53FE60()
         if (time_48 <= 0.0f) {
             g_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
                                 (int)(time_48 * 100.0f));
-            C_vt61CE24* t = target_10;
+            RGE_Action_Object* t = target_10;
             t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
             T53FE60Ping* p = ((T53FE60Ui*)g_6645c4->field_149c)->ping_1068;
             if (p)
@@ -595,7 +595,7 @@ char C_vt628368_53FE60::Update_53FE60()
         }
         break;
     case 7: {
-        C_vt61CE24* t = target_10;
+        RGE_Action_Object* t = target_10;
         if (!t) {
             SetState_5C(3);
             return 0;
@@ -608,7 +608,7 @@ char C_vt628368_53FE60::Update_53FE60()
         if (target_10 && target_10->owner_0c->player_id > 0)
             target_10->owner_0c->M_4AD4F0(0x70, unit_08->world_x_38, unit_08->world_y_3c, unit_08->world_z_40, 0);
         int roll = rand_5FCA45() * 100 / 0x7fff;
-        C_vt61CE24* u = unit_08;
+        RGE_Action_Object* u = unit_08;
         float bonus = 0;
         if (u->master_08->cls_16 != 0x35) {
             T53FE60Master* m = ((T53FE60Master*)target_10->master_08);
@@ -616,8 +616,8 @@ char C_vt628368_53FE60::Update_53FE60()
                 || m->class_16 == 0x15 || m->class_16 == 0x16 || m->class_16 == 0x35 || m->b97 == 2 || m->b97 == 0xa)
                 bonus = 3.0f;
         }
-        C_vt61CE24* tt = target_10;
-        C_vt622368* tp = tt->owner_0c;
+        RGE_Action_Object* tt = target_10;
+        RGE_Player* tp = tt->owner_0c;
         T53FE60Res* tr = ((T53FE60Res*)tp->attrs);
         if (tr->f[0x134 / 4] != 0.0f)
             bonus += tr->f[0x134 / 4];
@@ -636,16 +636,16 @@ char C_vt628368_53FE60::Update_53FE60()
             mint = type_30->min_1c;
             maxt = type_30->max_20;
         }
-        C_vt622368* up = u->owner_0c;
+        RGE_Player* up = u->owner_0c;
         if (time_48 < ((T53FE60Res*)up->attrs)->f[0x2c0 / 4] + tr->f[0x2c8 / 4] + mint)
             thresh = -1000;
         else if (!(((T53FE60Res*)up->attrs)->f[0x2c4 / 4] + tr->f[0x2cc / 4] + maxt > time_48))
             thresh = 1000;
         if (roll <= thresh) {
             g_6645c4->Notify_40(0x7b, up->player_id, tp->player_id, tt->id_04, (int)(time_48 * 100.0f));
-            ((C_vt628368*)this)->Release_540730();
+            ((TRIBE_Action_Convert*)this)->Release_540730();
             int n = 0;
-            C_vt61CE24* o = target_10;
+            RGE_Action_Object* o = target_10;
             if (o->master_08) {
                 for (int k = 0; k < 3; k++)
                     if (((T53FE60Master*)o->master_08)->cost_16c[k].type >= 0 && ((T53FE60Master*)o->master_08)->cost_16c[k].flag == 1)
@@ -678,7 +678,7 @@ char C_vt628368_53FE60::Update_53FE60()
 // 0x540510 — vtable +0x30: chase object o (code via slot +0x1C), keeping
 // its position as the goal and last seen spot.
 MATCH_FUNC(0x540510)
-int C_vt628368::Target_540510(C_vt627094* o, float x, float y, float z)
+int TRIBE_Action_Convert::Target_540510(RGE_Static_Object* o, float x, float y, float z)
 {
     if (o) {
         if (o == target_10 && (state_0c == 4 || state_0c == 6 || state_0c == 7))
@@ -700,10 +700,10 @@ int C_vt628368::Target_540510(C_vt627094* o, float x, float y, float z)
 // 1 = in range, 3 = moving to the last seen spot, 4 = out of range, 5 = wait.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x540580)
-int C_vt628368::Update_540580()
+int TRIBE_Action_Convert::Update_540580()
 {
     if (state_0c != 6 && state_0c != 7 && !target_10) {
-        C_vt627094* o = actor_08->owner_0c->world_8c->GetObject_5EA420(target_id_5c);
+        RGE_Static_Object* o = actor_08->owner_0c->world_8c->GetObject_5EA420(target_id_5c);
         if (o && actor_08->Dist_52B460(o) < actor_08->master_08->line_of_sight_2c) {
             Work_34(o, o->world_x_38, o->world_y_3c, o->world_z_40);
             return 1;
@@ -713,8 +713,8 @@ int C_vt628368::Update_540580()
         return 0;
     char vis = 0;
     if (actor_08->GetAI_52BDA0()) {
-        C_vt627094* t = target_10;
-        C_vt627094* u = actor_08;
+        RGE_Static_Object* t = target_10;
+        RGE_Static_Object* u = actor_08;
         vis = ((T628368Vis*)u->GetAI_52BDA0())->M_416E20(((int)u->owner_0c->visible_88), (int)t->world_x_38, (int)t->world_y_3c);
         if (vis == 0xf) {
             seen_x_54 = target_10->world_x_38;
@@ -747,7 +747,7 @@ int C_vt628368::Update_540580()
 
 // 0x540700 — engage the target once (slot +0x21C), remembering it in +0x4C.
 MATCH_FUNC(0x540700)
-int C_vt628368::Engage_540700()
+int TRIBE_Action_Convert::Engage_540700()
 {
     if (engaged_4c)
         return 1;
@@ -760,7 +760,7 @@ int C_vt628368::Engage_540700()
 
 // 0x540730 — undo 0x540700 (slot +0x220).
 MATCH_FUNC(0x540730)
-void C_vt628368::Release_540730()
+void TRIBE_Action_Convert::Release_540730()
 {
     if (engaged_4c) {
         engaged_4c = 0;

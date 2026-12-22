@@ -8,7 +8,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
 // 4-byte entries; then force entry 0 to black/flags 0 and entry 255 to white
 // with flags 0, and run 45F6F0(0, 0x100, entries).
 MATCH_FUNC(0x45F5C0)
-void C_cluster_45DF20::SetPalette_45F5C0(void* a1)
+void TDrawSystem::SetPalette_45F5C0(void* a1)
 {
     PaletteEntry pal[0x100];
     gdi_pal_08 = a1;
@@ -54,7 +54,7 @@ typedef void (__stdcall *T45F6F0Slot18)(void* self, int flags, int start,
 // push the entries to the DirectDraw palette (slot +0x18 = SetEntries)
 // unless the draw system is in GDI mode.
 MATCH_FUNC(0x45F6F0)
-void C_cluster_45DF20::Hook_45F6F0(int start, int count, PaletteEntry* pal)
+void TDrawSystem::Hook_45F6F0(int start, int count, PaletteEntry* pal)
 {
     g_75ff1c = -99;
     if (count == 0x100)

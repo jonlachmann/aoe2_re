@@ -27,7 +27,7 @@ public:
     int Add_469CE0(int id);
     int Remove_469D80(int unused, int id);
     int IndexOf_469DE0(int v);
-    int InRange_469E10(class C_vt61CE24* target, float range, float pad);
+    int InRange_469E10(class RGE_Action_Object* target, float range, float pad);
     void Update_469E90();
     void Save_469F30(int fd);
     void Load_469FE0(int fd);

@@ -29,7 +29,7 @@ public:
 };
 
 MATCH_FUNC(0x4AA5D0)
-void C_vt622368::M_4AA5D0(int a, int b, int c)
+void RGE_Player::M_4AA5D0(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
 }
@@ -49,7 +49,7 @@ public:
 // b_a2, keep the store even on the reject path, then on status 2 and a clear
 // b_a3 reset the game object's per-player state and walk the +0x78 list.
 MATCH_FUNC(0x4AACE0)
-void C_vt622368::SetState_4AACE0(char a1)
+void RGE_Player::SetState_4AACE0(char a1)
 {
     int j;
     char guard;
@@ -93,8 +93,8 @@ void C_vt622368::SetState_4AACE0(char a1)
                 grp->Remove_46BE70(o->id_4);
         }
         ((C_cluster_48F830*)o)->Set_52C120();
-        ((C_vt627094*)o)->StopActions_4088A0();
-        ((C_vt627094*)o)->Halt_48F170();
+        ((RGE_Static_Object*)o)->StopActions_4088A0();
+        ((RGE_Static_Object*)o)->Halt_48F170();
     }
 done:
     ;
@@ -120,7 +120,7 @@ public:
     char pad_00[0x38];            // size 0x38 (operator new push)
     int Fill_5DDB90(int a1);
     void Save_5DDAC0(int stream);  // 0x5DDAC0 (stream)
-    T5DDB90(void* map, C_vt622368* parent);  // 0x5DD890 (map, parent)
+    T5DDB90(void* map, RGE_Player* parent);  // 0x5DD890 (map, parent)
     void D_5DDA80();              // 0x5DDA80
 };
 
@@ -129,7 +129,7 @@ public:
     void Other_4aab20();
 };
 MATCH_FUNC(0x4AA5E0)
-C_vt622368* C_vt622368::D_4AA5E0(int flags)
+RGE_Player* RGE_Player::D_4AA5E0(int flags)
 {
     ((Td4aab20*)this)->Other_4aab20();
     if (flags & 1)
@@ -305,7 +305,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     b_a0 = 0;
     player_id = id;
     world_8c = world;
-    ((C_vt622368*)this)->ResetSelection_4AD530();
+    ((RGE_Player*)this)->ResetSelection_4AD530();
     field_90 = new T4AA600Obj_45D960(this, 100);
     field_94 = new T4AA600Obj_436E30(this);
     if (g_6611fc >= g_622364)
@@ -350,7 +350,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     if (g_6611fc >= g_622364)
         sub_4BE980(fd, ADDR(0x73e33c), 1);
     sub_4BE980(fd, &tab, 1);
-    ((C_vt622368*)this)->SetTab_4ACB40(tab);
+    ((RGE_Player*)this)->SetTab_4ACB40(tab);
     if (g_6611fc >= g_622364)
         sub_4BE980(fd, ADDR(0x73e33c), 1);
     sub_4BE980(fd, &field_8, 4);
@@ -433,7 +433,7 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
     b_a0 = 0;
     world_8c = world;
     player_id = id;
-    ((C_vt622368*)this)->ResetSelection_4AD530();
+    ((RGE_Player*)this)->ResetSelection_4AD530();
     str_98 = 0;
     if (name)
         sub_499C40((void**)&str_98, name);
@@ -471,8 +471,8 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
         else
             list_7c = new T4AA600List_49A160(0x40, 0x80);
         list_80 = new T4AA600List_49A160(0x200, 0x200);
-        ((C_vt622368*)this)->C_vt622368::NewScore_4AEA10();
-        visible_88 = new T5DDB90(world->map_34, (C_vt622368*)this);
+        ((RGE_Player*)this)->RGE_Player::NewScore_4AEA10();
+        visible_88 = new T5DDB90(world->map_34, (RGE_Player*)this);
     } else {
         list_78 = 0;
         list_7c = 0;
@@ -490,9 +490,9 @@ C_vt622368_4AA600::C_vt622368_4AA600(T4AA600World* world, T4AA600Info* info, uns
         attrs = 0;
     b_a1 = info->b_28;
     S622368Map34* m = world_8c->map_34;
-    ((C_vt622368*)this)->SetPos_4ACA30((float)(m->w_08 / 2), (float)(m->h_0c / 2), 0);
+    ((RGE_Player*)this)->SetPos_4ACA30((float)(m->w_08 / 2), (float)(m->h_0c / 2), 0);
     m = world_8c->map_34;
-    ((C_vt622368*)this)->Set_4ACA10(m->w_08 / 2, m->h_0c / 2);
+    ((RGE_Player*)this)->Set_4ACA10(m->w_08 / 2, m->h_0c / 2);
     memset(type_count_2d0, 0, sizeof(type_count_2d0));
     memset(class_count_8ac, 0, sizeof(class_count_8ac));
     memset(type_count2_974, 0, sizeof(type_count2_974));
@@ -620,14 +620,14 @@ C_vt622368_4AAB20::~C_vt622368_4AAB20()
 }
 
 MATCH_FUNC(0x4AB240)
-void C_vt622368::Inc_4AB240()
+void RGE_Player::Inc_4AB240()
 {
     ++field_10;
 }
 
 // 0x4ADF40 — reset the first four +0x194 short sentinels to -1.
 MATCH_FUNC(0x4ADF40)
-int C_vt622368::Reset_4ADF40()
+int RGE_Player::Reset_4ADF40()
 {
     int result = -1;
     this->field_194[0] = -1;
@@ -637,7 +637,7 @@ int C_vt622368::Reset_4ADF40()
     return result;
 }
 MATCH_FUNC(0x4AE910)
-int C_vt622368::M_4AE910()
+int RGE_Player::M_4AE910()
 {
     return visible_88->Fill_5DDB90(1);
 }
@@ -645,7 +645,7 @@ int C_vt622368::M_4AE910()
 // 0x4AE920 — release the owned +0x88 0x38-byte object (its dtor then free) and
 // build a fresh one from the +0x8C world's +0x34 map, passing this as parent.
 MATCH_FUNC(0x4AE920)
-void C_vt622368::FreeVisible_4AE920()
+void RGE_Player::FreeVisible_4AE920()
 {
     T5DDB90* old = visible_88;
     if (old != 0)
@@ -657,19 +657,19 @@ void C_vt622368::FreeVisible_4AE920()
 }
 
 MATCH_FUNC(0x4AAFC0)
-void C_vt622368::M_4AAFC0(char* a, char* b, char* c, int d, int e)
+void RGE_Player::M_4AAFC0(char* a, char* b, char* c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
 }
 
 MATCH_FUNC(0x4AC9F0)
-void C_vt622368::Call_4AC9F0(int v)
+void RGE_Player::Call_4AC9F0(int v)
 {
     ((S4AC9Sub*)score_84)->V3(v);
 }
 
 MATCH_FUNC(0x4ACD30)
-unsigned char C_vt622368::State_4ACD30()
+unsigned char RGE_Player::State_4ACD30()
 {
     int v = -1;
     int i;
@@ -713,7 +713,7 @@ end:
 // 0x4AC140 — slot +0x12C (new score object) with (a1, 0, 1), then refresh
 // the three object lists (0x49A670).
 MATCH_FUNC(0x4AC140)
-void C_vt622368::M_4AC140(int a1)
+void RGE_Player::M_4AC140(int a1)
 {
     this->NewScore_4AE9A0(a1, 0, 1);
     list_78->M_49A670();
@@ -724,7 +724,7 @@ void C_vt622368::M_4AC140(int a1)
 // 0x4AC180 — the three cached totals (recomputed through 0x4AC1B0 when
 // stale).
 MATCH_FUNC(0x4AC180)
-unsigned char C_vt622368::Totals_4AC180(int* a1, int* a2, int* a3)
+unsigned char RGE_Player::Totals_4AC180(int* a1, int* a2, int* a3)
 {
     if (!b20)
         Recalc_4AC1B0();
@@ -739,7 +739,7 @@ unsigned char C_vt622368::Totals_4AC180(int* a1, int* a2, int* a3)
 // +0x210 values, +0x18 = 1000 x the sum of their +0x38/+0x3C/+0x40, +0x1C = 0.
 // The attribute sum is computed and dropped, as in the original.
 MATCH_FUNC(0x4AC1B0)
-int C_vt622368::Recalc_4AC1B0()
+int RGE_Player::Recalc_4AC1B0()
 {
     int n = 0;
     int attrSum = 0;
@@ -750,7 +750,7 @@ int C_vt622368::Recalc_4AC1B0()
     for (i = 0; i < attr_count; i++)
         attrSum += (int)attrs[i];
     for (i = 0; i < list_78->count; i++) {
-        C_vt61CE24* u = (C_vt61CE24*)list_78->items[i];
+        RGE_Action_Object* u = (RGE_Action_Object*)list_78->items[i];
         n += u->PathTime_48E9F0();
         pos += u->world_x_38;
         pos += u->world_y_alias_3c;
@@ -763,7 +763,7 @@ int C_vt622368::Recalc_4AC1B0()
 
 // 0x4ACB10 — call slot +0x70 on every object of the +0x78 list.
 MATCH_FUNC(0x4ACB10)
-void C_vt622368::M_4ACB10()
+void RGE_Player::M_4ACB10()
 {
     for (int i = 0; i < list_78->count; i++)
         list_78->items[i]->V70();
@@ -771,7 +771,7 @@ void C_vt622368::M_4ACB10()
 
 // 0x4ADF60 — clear the +0x37 flag of each live selected entry.
 MATCH_FUNC(0x4ADF60)
-void C_vt622368::ClearSelGroup_4ADF60()
+void RGE_Player::ClearSelGroup_4ADF60()
 {
     int i = 0;
     int n = 0;
@@ -791,7 +791,7 @@ void C_vt622368::ClearSelGroup_4ADF60()
 // 0x4AEC90 / 0x4AECC0 — the +0x40 / +0x50 per-resource floats (0..3), else 0.
 extern float g_61c584;  // 0.0f
 MATCH_FUNC(0x4AEC90)
-float C_vt622368::Get40_4AEC90(int i)
+float RGE_Player::Get40_4AEC90(int i)
 {
     if (i == 0 || i == 1 || i == 2 || i == 3)
         return field_40[i];
@@ -799,7 +799,7 @@ float C_vt622368::Get40_4AEC90(int i)
 }
 
 MATCH_FUNC(0x4AECC0)
-float C_vt622368::Get50_4AECC0(int i)
+float RGE_Player::Get50_4AECC0(int i)
 {
     if (i == 0 || i == 1 || i == 2 || i == 3)
         return field_50[i];
@@ -807,7 +807,7 @@ float C_vt622368::Get50_4AECC0(int i)
 }
 
 MATCH_FUNC(0x4ADF90)
-int __stdcall C_vt622368::M_4ADF90(int a1, int a2, int a3, int a4, int a5,
+int __stdcall RGE_Player::M_4ADF90(int a1, int a2, int a3, int a4, int a5,
                                    int* p6, int* p7)
 {
     (void)a1; (void)a2; (void)a3; (void)a4; (void)a5;
@@ -817,7 +817,7 @@ int __stdcall C_vt622368::M_4ADF90(int a1, int a2, int a3, int a4, int a5,
 }
 
 MATCH_FUNC(0x4AE900)
-void C_vt622368::M_4AE900(int a, int b, int c, int d, int e, int f)
+void RGE_Player::M_4AE900(int a, int b, int c, int d, int e, int f)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f;
 }
@@ -828,10 +828,10 @@ void C_vt622368::M_4AE900(int a, int b, int c, int d, int e, int f)
 class TNew4AE9A0 {
 public:
     char pad_00[0x28];
-    TNew4AE9A0(C_vt622368* owner, int a1, int a2, int a3);
+    TNew4AE9A0(RGE_Player* owner, int a1, int a2, int a3);
 };
 MATCH_FUNC(0x4AE9A0)
-void C_vt622368::NewScore_4AE9A0(int a1, int a2, int a3)
+void RGE_Player::NewScore_4AE9A0(int a1, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
     score_84 = new TNew4AE9A0(this, a1, a2, a3);
@@ -841,10 +841,10 @@ void C_vt622368::NewScore_4AE9A0(int a1, int a2, int a3)
 class TNew4AEA10 {
 public:
     char pad_00[0x28];
-    TNew4AEA10(C_vt622368* owner);
+    TNew4AEA10(RGE_Player* owner);
 };
 MATCH_FUNC(0x4AEA10)
-void C_vt622368::NewScore_4AEA10()
+void RGE_Player::NewScore_4AEA10()
 {
 #ifndef MATCHED_NATIVE
     score_84 = new TNew4AEA10(this);
@@ -857,7 +857,7 @@ void C_vt622368::NewScore_4AEA10()
 // the +0x1018/+0x101A totals for type >= 0x46 outside classes 27/39.
 // Indexing the member table directly (no cached local) is what matches.
 MATCH_FUNC(0x4AEA70)
-void C_vt622368::Count_4AEA70(int id, int delta)
+void RGE_Player::Count_4AEA70(int id, int delta)
 {
     if (id < 0 || id >= 750)
         return;
@@ -900,7 +900,7 @@ void C_vt622368::Count_4AEA70(int id, int delta)
 // the +0x101C/+0x101E totals for type >= 0x46 outside classes 27/39.
 // Indexing the member table directly (no cached local) is what matches.
 MATCH_FUNC(0x4AEB80)
-void C_vt622368::Count_4AEB80(int id, int delta)
+void RGE_Player::Count_4AEB80(int id, int delta)
 {
     if (id < 0 || id >= 750)
         return;
@@ -942,7 +942,7 @@ void C_vt622368::Count_4AEB80(int id, int delta)
 // loops (VC6 turns them into rep stosd / stosw / stosb); memset on the char
 // array schedules `mov ecx, 0x1f` before the `lea edi` and misses.
 MATCH_FUNC(0x4AD530)
-void C_vt622368::ResetSelection_4AD530()
+void RGE_Player::ResetSelection_4AD530()
 {
     field_194[0] = -1;
     field_194[1] = -1;
@@ -978,9 +978,9 @@ extern int g_65e578;
 // 0x4AD5A0 — queue o (0x4AD680) and, for our own unit, everything idle of
 // the same group (when > 10) or formation; o becomes the current entry.
 MATCH_FUNC(0x4AD5A0)
-int C_vt622368::SelectGroup_4AD5A0(S622368Item* item, int restart)
+int RGE_Player::SelectGroup_4AD5A0(S622368Item* item, int restart)
 {
-    C_vt627094* o = (C_vt627094*)item;
+    RGE_Static_Object* o = (RGE_Static_Object*)item;
     if (!o)
         return 0;
     if (o->selected_36 & 1)
@@ -995,7 +995,7 @@ int C_vt622368::SelectGroup_4AD5A0(S622368Item* item, int restart)
         key = o->group_id_78;
     if (grp > 10 || key != -1) {
         for (int i = 0; i < list_78->count; i++) {
-            C_vt627094* p = (C_vt627094*)list_78->items[i];
+            RGE_Static_Object* p = (RGE_Static_Object*)list_78->items[i];
             if (p == o || (p->selected_36 & 1) || p->object_state_48 > 2)
                 continue;
             if ((grp && p->sel_group_37 == grp) || (key != -1 && p->group_id_78 == key)) {
@@ -1012,9 +1012,9 @@ int C_vt622368::SelectGroup_4AD5A0(S622368Item* item, int restart)
 // playing its selection sound when restarting; a queued-but-pending (+0x36
 // bit 8) unit is only re-armed. Units sharing o's formation key follow it.
 MATCH_FUNC(0x4AD680)
-int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
+int RGE_Player::SelectAdd_4AD680(S622368Item* item, int restart)
 {
-    C_vt627094* o = (C_vt627094*)item;
+    RGE_Static_Object* o = (RGE_Static_Object*)item;
     if (o) {
         g_65e578 = -1;
         g_772248 = 0;
@@ -1023,7 +1023,7 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
                 o->selected_36 = 1;
                 if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
                     S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
-                    if ((C_vt622368*)own == this || own->player_id == 0)
+                    if ((RGE_Player*)own == this || own->player_id == 0)
                         o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
                 }
             }
@@ -1036,7 +1036,7 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
             o->selected_36 = 1;
             if (restart && o->object_state_48 <= 2 && o->master_08->selection_sound_40) {
                 S622368QOwner* own = ((S622368QOwner*)o->owner_0c);
-                if ((C_vt622368*)own == this || own->player_id == 0)
+                if ((RGE_Player*)own == this || own->player_id == 0)
                     o->master_08->selection_sound_40->Play_51FF10(1, 0, 0, own->b155, own->b_a1);
             }
             if (o->HasGroup_52C040()) {
@@ -1045,7 +1045,7 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
                     for (int i = 0; i < list_78->count; i++) {
                         if (sel_count_24c >= 40)
                             break;
-                        C_vt627094* p = (C_vt627094*)list_78->items[i];
+                        RGE_Static_Object* p = (RGE_Static_Object*)list_78->items[i];
                         if (p && p != o && !(p->selected_36 & 1) && p->HasGroup_52C040() && p->group_id_78 == key) {
                             sel_list_1a8[sel_count_24c] = (int)p;
                             sel_count_24c++;
@@ -1063,7 +1063,7 @@ int C_vt622368::SelectAdd_4AD680(S622368Item* item, int restart)
 // 0x4AD800 — empty the selection list: clear each live entry's +0x36 flag
 // and its slot, then the counts.
 MATCH_FUNC(0x4AD800)
-void C_vt622368::SelectClear_4AD800()
+void RGE_Player::SelectClear_4AD800()
 {
     if (sel_count_24c <= 0)
         return;
@@ -1086,7 +1086,7 @@ void C_vt622368::SelectClear_4AD800()
 // 0x4AD860 — locate the +0x1A8 slot that holds `o` among the first field_24c
 // non-null slots (scanning at most 40) and re-init it through 0x4AD8B0.
 MATCH_FUNC(0x4AD860)
-void C_vt622368::SelectRemove_4AD860(S622368Item* o)
+void RGE_Player::SelectRemove_4AD860(S622368Item* o)
 {
     int n = sel_count_24c;
     if (n <= 0)
@@ -1120,7 +1120,7 @@ void C_vt622368::SelectRemove_4AD860(S622368Item* o)
 // make the nearest live slot at or below i current.
 extern int g_65e578;
 MATCH_FUNC(0x4AD8B0)
-void C_vt622368::SelectDrop_4AD8B0(short i)
+void RGE_Player::SelectDrop_4AD8B0(short i)
 {
     int e = sel_list_1a8[i];
     if (e == 0)
@@ -1149,7 +1149,7 @@ void C_vt622368::SelectDrop_4AD8B0(short i)
 // a given id first clears it from every object; then stamp every queued own
 // entry (not +0x36 bit 8) with it (id -1 leaves groups 1..9 alone).
 MATCH_FUNC(0x4AD970)
-int C_vt622368::Select_4AD970(int id)
+int RGE_Player::Select_4AD970(int id)
 {
     unsigned char grp = 0;
     if (sel_count_24c == 0)
@@ -1184,7 +1184,7 @@ int C_vt622368::Select_4AD970(int id)
     } else {
         grp = (unsigned char)id;
         for (int k = 0; k < list_78->count; k++) {
-            C_vt627094* u = (C_vt627094*)list_78->items[k];
+            RGE_Static_Object* u = (RGE_Static_Object*)list_78->items[k];
             if (u->sel_group_37 == (unsigned char)id)
                 u->sel_group_37 = 0;
         }
@@ -1194,7 +1194,7 @@ int C_vt622368::Select_4AD970(int id)
     for (; j < 40; j++) {
         if (n >= sel_count_24c)
             break;
-        C_vt627094* p = (C_vt627094*)ADDR(sel_list_1a8[j]);
+        RGE_Static_Object* p = (RGE_Static_Object*)ADDR(sel_list_1a8[j]);
         if (p && p->owner_0c == this && !(p->selected_36 & 8)) {
             n++;
             if (id != -1 || !p->sel_group_37 || p->sel_group_37 > 9)
@@ -1207,7 +1207,7 @@ int C_vt622368::Select_4AD970(int id)
 // 0x4ADB70/0x4ADBC0/0x4ADC10/0x4ADC60 — is there a queued entry whose type
 // record has id +0x10 / +0x16 / class byte +0x97, or that is `o` itself?
 MATCH_FUNC(0x4ADB70)
-int C_vt622368::HasId_4ADB70(short id)
+int RGE_Player::HasId_4ADB70(short id)
 {
     short j = 0, n = 0;
     for (; j < 40; j++) {
@@ -1224,7 +1224,7 @@ int C_vt622368::HasId_4ADB70(short id)
 }
 
 MATCH_FUNC(0x4ADBC0)
-int C_vt622368::HasId16_4ADBC0(short id)
+int RGE_Player::HasId16_4ADBC0(short id)
 {
     short j = 0, n = 0;
     for (; j < 40; j++) {
@@ -1241,7 +1241,7 @@ int C_vt622368::HasId16_4ADBC0(short id)
 }
 
 MATCH_FUNC(0x4ADC10)
-int C_vt622368::HasClass_4ADC10(unsigned char c)
+int RGE_Player::HasClass_4ADC10(unsigned char c)
 {
     short j = 0, n = 0;
     for (; j < 40; j++) {
@@ -1258,7 +1258,7 @@ int C_vt622368::HasClass_4ADC10(unsigned char c)
 }
 
 MATCH_FUNC(0x4ADC60)
-int C_vt622368::Has_4ADC60(S622368Item* o)
+int RGE_Player::Has_4ADC60(S622368Item* o)
 {
     short j = 0, n = 0;
     for (; j < 40; j++) {
@@ -1276,7 +1276,7 @@ int C_vt622368::Has_4ADC60(S622368Item* o)
 
 // 0x4ADCB0 — the class byte (+0x97) shared by every queued entry, else 0.
 MATCH_FUNC(0x4ADCB0)
-unsigned char C_vt622368::CommonClass_4ADCB0()
+unsigned char RGE_Player::CommonClass_4ADCB0()
 {
     unsigned char v = 0;
     short j = 0, n = 0;
@@ -1296,7 +1296,7 @@ unsigned char C_vt622368::CommonClass_4ADCB0()
 
 // 0x4ADD10 — the smallest +0x95 byte among the queued entries (0 if none).
 MATCH_FUNC(0x4ADD10)
-unsigned char C_vt622368::MinB95_4ADD10()
+unsigned char RGE_Player::MinB95_4ADD10()
 {
     unsigned char m = 0xff;
     short j = 0, n = 0;
@@ -1318,7 +1318,7 @@ unsigned char C_vt622368::MinB95_4ADD10()
 // same +0x95 rank) through 0x4AD680(o, 1), the rest append (0x4AD680(o, 0)).
 // 1 when something was queued.
 MATCH_FUNC(0x4ADAD0)
-int C_vt622368::SelectGroupId_4ADAD0(char c)
+int RGE_Player::SelectGroupId_4ADAD0(char c)
 {
     int first = 1;
     for (int i = 0; i < list_78->count; i++) {
@@ -1328,7 +1328,7 @@ int C_vt622368::SelectGroupId_4ADAD0(char c)
         if (first) {
             S622368Ent* cur = (S622368Ent*)selected_1a4;
             if (cur) {
-                if ((C_vt622368*)cur->owner_c != this || MinB95_4ADD10() != o->rec_8->interaction_mode_95)
+                if ((RGE_Player*)cur->owner_c != this || MinB95_4ADD10() != o->rec_8->interaction_mode_95)
                     SelectClear_4AD800();
             }
             if (!SelectAdd_4AD680((S622368Item*)o, 1))
@@ -1345,7 +1345,7 @@ int C_vt622368::SelectGroupId_4ADAD0(char c)
 // 0x4AECF0 — set the +0x60 percentage (0..100, stored * 0.01) of resource
 // i (0..3).
 MATCH_FUNC(0x4AECF0)
-void C_vt622368::SetPct_4AECF0(int i, int v)
+void RGE_Player::SetPct_4AECF0(int i, int v)
 {
     if (i == 0 || i == 1 || i == 2 || i == 3) {
         if (v < 0)
@@ -1361,7 +1361,7 @@ void C_vt622368::SetPct_4AECF0(int i, int v)
 extern "C" double __cdecl sqrt(double v);
 #pragma intrinsic(sqrt)
 MATCH_FUNC(0x4AED80)
-void C_vt622368::ScrollTo_4AED80(float x, float y)
+void RGE_Player::ScrollTo_4AED80(float x, float y)
 {
     scroll_start_x_184 = view_x_168;
     scroll_start_y_188 = view_y_16c;
@@ -1382,7 +1382,7 @@ void C_vt622368::ScrollTo_4AED80(float x, float y)
 }
 
 MATCH_FUNC(0x4ADD70)
-bool C_vt622368::GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4,
+bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, short a4,
                           short a5, short a6, char a7, char a8)
 {
     short found = 0;
@@ -1421,7 +1421,7 @@ bool C_vt622368::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
                     break;
                 if (a8 != 0 && r->s16 == 0x3a)
                     break;
-                if (a8 == 2 && ((C_vt627094*)s)->HasGroup_52C040())
+                if (a8 == 2 && ((RGE_Static_Object*)s)->HasGroup_52C040())
                     break;
                 g_73e29c[found] = sel_list_1a8[j];
                 found++;
@@ -1436,12 +1436,12 @@ bool C_vt622368::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
     return true;
 }
 extern S622368View* g_66db7c;
-extern C_vt62C1E0* g_6645c4;
+extern TRIBE_Game* g_6645c4;
 
 // 0x4AAE60 — flag the +0xA3 guard, reset through the +4 vtable slot, and when
 // the guard was previously clear notify game message 5 with the player and arg.
 MATCH_FUNC(0x4AAE60)
-void C_vt622368::M_4AAE60(int a1)
+void RGE_Player::M_4AAE60(int a1)
 {
     char old = b_a3;
     b_a3 = 1;
@@ -1451,7 +1451,7 @@ void C_vt622368::M_4AAE60(int a1)
 }
 
 MATCH_FUNC(0x4AAEA0)
-int C_vt622368::IsEnemy_4AAEA0(int p)
+int RGE_Player::IsEnemy_4AAEA0(int p)
 {
     if (p != player_id && p > 0 && p < world_8c->player_count_48 && diplomacy[p] == 3)
         return 1;
@@ -1459,7 +1459,7 @@ int C_vt622368::IsEnemy_4AAEA0(int p)
 }
 
 MATCH_FUNC(0x4AAEE0)
-int C_vt622368::IsSelf_4AAEE0(int p)
+int RGE_Player::IsSelf_4AAEE0(int p)
 {
     if (p == player_id)
         return 1;
@@ -1469,7 +1469,7 @@ int C_vt622368::IsSelf_4AAEE0(int p)
 }
 
 MATCH_FUNC(0x4AAF30)
-int C_vt622368::IsAlly_4AAF30(int p)
+int RGE_Player::IsAlly_4AAF30(int p)
 {
     if (p != player_id && p > 0 && p < world_8c->player_count_48 && diplomacy[p] == 1)
         return 1;
@@ -1477,7 +1477,7 @@ int C_vt622368::IsAlly_4AAF30(int p)
 }
 
 MATCH_FUNC(0x4AAF70)
-int C_vt622368::AllAllied_4AAF70()
+int RGE_Player::AllAllied_4AAF70()
 {
     for (int i = 1; i < world_8c->player_count_48; i++) {
         if (i != player_id && !this->IsAlly_4AAF30(i))
@@ -1487,17 +1487,17 @@ int C_vt622368::AllAllied_4AAF70()
 }
 
 MATCH_FUNC(0x4AAFD0)
-int C_vt622368::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
+int RGE_Player::Forward_4AAFD0(int a1, int a2, int a3, int a4, int a5, int a6,
                                int a7, int a8, int a9, int a10, int a11, int a12)
 {
     return ((S622368WorldSub*)world_8c->sim_68)->Queue_43DA20(a1, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
 
 MATCH_FUNC(0x4AB020)
-void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6,
+void RGE_Player::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6,
                                 float a7, float a8, float a9, int a10, int a11, int a12)
 {
-    C_vt627094* o = world_8c->GetObject_5EA420(a2);
+    RGE_Static_Object* o = world_8c->GetObject_5EA420(a2);
     if (o && o->GetAI_52BDA0() && o->owner_0c->player_id == player_id)
         ((S622368Act*)o->GetAI_52BDA0())->V10(a1, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 }
@@ -1505,7 +1505,7 @@ void C_vt622368::Forward_4AB020(int a1, int a2, int a3, int a4, int a5, float a6
 // 0x4AB0B0 — rewrite the first argument into its stack home and relay
 // (1, &a1, a2, a3, a4) to the world sub-object's 0x43D500.
 MATCH_FUNC(0x4AB0B0)
-void C_vt622368::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
+void RGE_Player::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
 {
     int t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
@@ -1513,7 +1513,7 @@ void C_vt622368::CmdOrder_4AB0B0(int a1, int a2, int a3, int a4)
 
 // 0x4AB0E0 — relay (player, a1, a2, a3) to the world sub-object's 0x43DC80.
 MATCH_FUNC(0x4AB0E0)
-void C_vt622368::Cmd0C_4AB0E0(int a1, int a2, int a3)
+void RGE_Player::Cmd0C_4AB0E0(int a1, int a2, int a3)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send0C_43DC80(player_id, a1, a2, a3);
 }
@@ -1522,9 +1522,9 @@ void C_vt622368::Cmd0C_4AB0E0(int a1, int a2, int a3)
 // three-byte triples starting at `p`, convert the three unsigned bytes to floats
 // (rightmost byte first) and pass them to the object's +0x1EC slot.
 MATCH_FUNC(0x4AB110)
-void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
+void RGE_Player::M_4AB110(int id, unsigned char* p, int n)
 {
-    C_vt627094* o = world_8c->GetObject_5EA420(id);
+    RGE_Static_Object* o = world_8c->GetObject_5EA420(id);
     if (!o || n <= 0)
         return;
     unsigned char* q = p + 1;
@@ -1535,7 +1535,7 @@ void C_vt622368::M_4AB110(int id, unsigned char* p, int n)
 }
 
 MATCH_FUNC(0x4AB180)
-int C_vt622368::M_4AB180(int id)
+int RGE_Player::M_4AB180(int id)
 {
     if (!masters_74[id])
         return 0;
@@ -1559,7 +1559,7 @@ int C_vt622368::M_4AB180(int id)
 }
 
 MATCH_FUNC(0x4AB200)
-int C_vt622368::M_4AB200(int v)
+int RGE_Player::M_4AB200(int v)
 {
     if (field_c != -1 && v > field_c)
         return 1;
@@ -1574,7 +1574,7 @@ int C_vt622368::M_4AB200(int v)
 // The result must be a `p = 0` initialiser returned once: the original prezeroes
 // eax after saving esi (this in edx, receiver in ecx) and has no tail zeroing.
 MATCH_FUNC(0x4AB250)
-S622368ObjVT2* C_vt622368::M_4AB250(float a1, float a2, float a3, short a4,
+S622368ObjVT2* RGE_Player::M_4AB250(float a1, float a2, float a3, short a4,
                                     unsigned char a5, int a6)
 {
     S622368ObjVT2* p = 0;
@@ -1606,7 +1606,7 @@ S622368ObjVT2* C_vt622368::M_4AB250(float a1, float a2, float a3, short a4,
 // view reads, and the score_84 pointer cached in a local.
 MATCH_FUNC(0x4AB2C0)
 #ifndef MATCHED_NATIVE
-void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
+void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
 {
     if (a3 > g_6224c0)
         return;
@@ -1697,7 +1697,7 @@ void C_vt622368::Load_4AB2C0(int fd, int* players, float a3)
 // +0xD4 diplomacy bytes and the +0xD8 stance block, then the +0x158 owner id
 // and the +0x84 score subobject's +0xC stream hook.
 MATCH_FUNC(0x4AB560)
-void C_vt622368::LoadState_4AB560(int stream)
+void RGE_Player::LoadState_4AB560(int stream)
 {
     short n = (short)(strlen(str_98) + 1);
     sub_4BEBD0(stream, &n, 2);
@@ -1757,7 +1757,7 @@ void C_vt622368::LoadState_4AB560(int stream)
 // Left: `xor eax,eax` (k = 0) is scheduled above `test ebx,ebx` and the n guard compares with bx; k = 0 inside
 // the if, k declared before the read, `!flag`, a do-while guard: 18..23.
 WIP_FUNC(0x4AB660)
-void C_vt622368::LoadGated_4AB660(int fd, short* players, float a3)
+void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
 {
     short count;
     sub_4BE980(fd, &count, 2);
@@ -1885,7 +1885,7 @@ public:
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T4AB9A0World, T4ABBD0World
 MATCH_FUNC(0x4AB9A0)
-void C_vt622368::LoadObjs_4AB9A0(int fd)
+void RGE_Player::LoadObjs_4AB9A0(int fd)
 {
     int kind;
     sub_4BE980(fd, &obj_count, 4);
@@ -1939,7 +1939,7 @@ class N_476770 { public: N_476770(int fd, int a, int b, int f); char pad_00[0xc8
 extern float g_6611fc;            // save-file version
 struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
 MATCH_FUNC(0x4ABBD0)
-void C_vt622368::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
+void RGE_Player::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
 {
     if (g_6611fc >= 10.8f) {
         switch (kind) {
@@ -1994,7 +1994,7 @@ void C_vt622368::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int 
 
 // 0x4AC250 — clamp and scale one attribute through the +0xA8 array.
 MATCH_FUNC(0x4AC250)
-void C_vt622368::SetAttr_4AC250(short i, float v)
+void RGE_Player::SetAttr_4AC250(short i, float v)
 {
     if (i < 0 || i >= attr_count)
         return;
@@ -2014,7 +2014,7 @@ void C_vt622368::SetAttr_4AC250(short i, float v)
 }
 
 MATCH_FUNC(0x4AC310)
-void C_vt622368::AddAttr_4AC310(short i, float v, char unused)
+void RGE_Player::AddAttr_4AC310(short i, float v, char unused)
 {
     if (i < 0 || i >= attr_count)
         return;
@@ -2038,7 +2038,7 @@ void C_vt622368::AddAttr_4AC310(short i, float v, char unused)
 // the +0x5B flag is clear).
 #include "ui/C_vt620C7C.hpp"
 MATCH_FUNC(0x4AC420)
-void C_vt622368::M_4AC420(short id, int v)
+void RGE_Player::M_4AC420(short id, int v)
 {
     S622368Obj* o = masters_74[id];
     if (o != 0)
@@ -2046,7 +2046,7 @@ void C_vt622368::M_4AC420(short id, int v)
 }
 
 MATCH_FUNC(0x4AC440)
-void C_vt622368::M_4AC440()
+void RGE_Player::M_4AC440()
 {
     if (g_66db7c)
         g_66db7c->Poll_48B5B0();
@@ -2063,7 +2063,7 @@ void C_vt622368::M_4AC440()
 
 // 0x4AC4B0 — drop the global 0x66DB7C owner, then flush lists 0x80 and 0x90.
 MATCH_FUNC(0x4AC4B0)
-void C_vt622368::M_4AC4B0()
+void RGE_Player::M_4AC4B0()
 {
     if (g_66db7c)
         g_66db7c->Poll_48B5B0();
@@ -2083,7 +2083,7 @@ void C_vt622368::M_4AC4B0()
 // floats and the +0x1020/+0x1024 dwords plus the +0x1028 byte, each group
 // separated by a tag byte.
 MATCH_FUNC(0x4AC4E0)
-void C_vt622368::Save_4AC4E0(int stream)
+void RGE_Player::Save_4AC4E0(int stream)
 {
     sub_4BEBD0(stream, (char*)this + 0xA0, 1);
     sub_4BEBD0(stream, &g_6536d4, 1);
@@ -2155,7 +2155,7 @@ void C_vt622368::Save_4AC4E0(int stream)
 // stored record is non-null, or the file's value), then the two map helpers and
 // the three item lists, one tagged byte before each group.
 MATCH_FUNC(0x4AC890)
-void C_vt622368::LoadObjTable_4AC890(int stream)
+void RGE_Player::LoadObjTable_4AC890(int stream)
 {
     sub_4BEBD0(stream, &g_6536d4, 1);
     sub_4BEBD0(stream, &obj_count, 4);
@@ -2191,7 +2191,7 @@ void C_vt622368::LoadObjTable_4AC890(int stream)
 }
 
 MATCH_FUNC(0x4ACE30)
-void C_vt622368::Notify_4ACE30(short id, short cls, int a, short b)
+void RGE_Player::Notify_4ACE30(short id, short cls, int a, short b)
 {
     int i = 0;
     if (id >= 0 && id < obj_count) {
@@ -2238,7 +2238,7 @@ void C_vt622368::Notify_4ACE30(short id, short cls, int a, short b)
 }
 
 MATCH_FUNC(0x4ACFC0)
-void C_vt622368::Notify_4ACFC0(short id, short cls, int a, short b)
+void RGE_Player::Notify_4ACFC0(short id, short cls, int a, short b)
 {
     int i;
     if (id >= 0 && id < obj_count) {
@@ -2285,7 +2285,7 @@ void C_vt622368::Notify_4ACFC0(short id, short cls, int a, short b)
 }
 
 MATCH_FUNC(0x4AD150)
-void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
+void RGE_Player::Notify_4AD150(short id, short cls, int a, short b)
 {
     int i;
     if (id >= 0 && id < obj_count) {
@@ -2336,7 +2336,7 @@ void C_vt622368::Notify_4AD150(short id, short cls, int a, short b)
 // +0x60 with objs[a2]; then adjust both per-type count tables by the type's
 // base id (or a1 when b97 is 2/0xA) around the type's +0x04 slot call.
 MATCH_FUNC(0x4AD2E0)
-void C_vt622368::M_4AD2E0(short a1, short a2)
+void RGE_Player::M_4AD2E0(short a1, short a2)
 {
     if (!masters_74[a1])
         return;
@@ -2376,7 +2376,7 @@ void C_vt622368::M_4AD2E0(short a1, short a2)
 // 0x4AD450 — record a player's stance byte and its 0..4 class, then notify
 // every object of list 0 through the item slot +0x9C.
 MATCH_FUNC(0x4AD450)
-void C_vt622368::SetDiplomacy_4AD450(int p, char v)
+void RGE_Player::SetDiplomacy_4AD450(int p, char v)
 {
     diplomacy[p] = v;
     if (p == 0) {
@@ -2395,7 +2395,7 @@ void C_vt622368::SetDiplomacy_4AD450(int p, char v)
 }
 
 MATCH_FUNC(0x4AD4F0)
-C_vt627094* C_vt622368::M_4AD4F0(int id, float a, float b, float c, int d)
+RGE_Static_Object* RGE_Player::M_4AD4F0(int id, float a, float b, float c, int d)
 {
     if (id >= 0 && masters_74[id])
         return ((S622368ObjVT*)masters_74[id])->V1C(this, a, b, c);
@@ -2403,7 +2403,7 @@ C_vt627094* C_vt622368::M_4AD4F0(int id, float a, float b, float c, int d)
 }
 
 MATCH_FUNC(0x4ADEF0)
-void C_vt622368::M_4ADEF0()
+void RGE_Player::M_4ADEF0()
 {
     short i = 0, n = 0;
     for (; i < 40; i++) {
@@ -2422,7 +2422,7 @@ void C_vt622368::M_4ADEF0()
 // 0x4ADFB0 — out query (-1,-1,-1,-1,0,0), then slot +0xBC on the returned object
 // and relay (out0, out1, a1, a2, a3) to the world sub's 0x43D830.
 MATCH_FUNC(0x4ADFB0)
-bool C_vt622368::CmdMove_4ADFB0(int a1, int a2, int a3)
+bool RGE_Player::CmdMove_4ADFB0(int a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2439,7 +2439,7 @@ bool C_vt622368::CmdMove_4ADFB0(int a1, int a2, int a3)
 // (out0, out1, a1, a2, a3) to the world sub's 0x43D6D0, then for every element
 // of the out array notify through the own +0x30 slot with the item/unit fields.
 MATCH_FUNC(0x4AE030)
-bool C_vt622368::CmdWork_4AE030(int a1, int a2, int a3)
+bool RGE_Player::CmdWork_4AE030(int a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2466,7 +2466,7 @@ bool C_vt622368::CmdWork_4AE030(int a1, int a2, int a3)
 // returned object; when that yields a pointer, call its +0x30 slot with `this`,
 // then relay (out0, out1, a1, a2, a3) to the world sub's 0x43D500.
 MATCH_FUNC(0x4AE130)
-bool C_vt622368::CmdOrder_4AE130(int a1, int a2, int a3)
+bool RGE_Player::CmdOrder_4AE130(int a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2482,7 +2482,7 @@ bool C_vt622368::CmdOrder_4AE130(int a1, int a2, int a3)
 
 // 0x4AE1C0 — same 0x43D500 relay as 0x4AB0B0, but always reports success.
 MATCH_FUNC(0x4AE1C0)
-bool C_vt622368::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
+bool RGE_Player::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
 {
     int t = a1;
     ((S622368WorldSub*)world_8c->sim_68)->SendOrder_43D500(&t, 1, a2, a3, a4);
@@ -2492,7 +2492,7 @@ bool C_vt622368::CmdOrder_4AE1C0(int a1, int a2, int a3, int a4)
 // 0x4AE200 — own-slot +0xA8 out query with (3,-1,-1,-1,0,0), then slot +0xB8
 // on the returned object and relay (out0, out1) to the world sub's 0x43D620.
 MATCH_FUNC(0x4AE200)
-bool C_vt622368::CmdStop_4AE200()
+bool RGE_Player::CmdStop_4AE200()
 {
     void* l0;
     int l1;
@@ -2507,7 +2507,7 @@ bool C_vt622368::CmdStop_4AE200()
 // 0x4AE260 — gate on a valid type id and an existing type record, then relay
 // (a1, player, a2, a3, a4) to the world sub-object's 0x43D950.
 MATCH_FUNC(0x4AE260)
-bool C_vt622368::CmdCreate_4AE260(int a1, int a2, int a3, int a4)
+bool RGE_Player::CmdCreate_4AE260(int a1, int a2, int a3, int a4)
 {
     short id = (short)a1;
     if (id != -1) {
@@ -2522,7 +2522,7 @@ bool C_vt622368::CmdCreate_4AE260(int a1, int a2, int a3, int a4)
 // 0x4AE2B0 — relay an id and a nonzero float to the world sub-object's
 // 0x43D9A0; -1 or a zero float returns false.
 MATCH_FUNC(0x4AE2B0)
-bool C_vt622368::CmdAddAttr_4AE2B0(int id, float v)
+bool RGE_Player::CmdAddAttr_4AE2B0(int id, float v)
 {
     if (id != -1 && v != 0.0f) {
         ((S622368WorldSub*)world_8c->sim_68)->SendAddAttribute_43D9A0(player_id, id, v);
@@ -2535,7 +2535,7 @@ bool C_vt622368::CmdAddAttr_4AE2B0(int id, float v)
 // attribute table entry for `a2`, then relay (player, a1, a2, a3) to the world
 // sub-object's polymorphic +0x10 slot.
 MATCH_FUNC(0x4AE2F0)
-bool C_vt622368::M_4AE2F0(int a1, int a2, float a3)
+bool RGE_Player::M_4AE2F0(int a1, int a2, float a3)
 {
     if (a2 != -1 && a3 != 0.0f && a3 <= attrs[a2]) {
         ((S622368SubVT*)world_8c->sim_68)->V10(player_id, a1, a2, a3);
@@ -2547,7 +2547,7 @@ bool C_vt622368::M_4AE2F0(int a1, int a2, float a3)
 // 0x4AE350 — relay a player order to the world sub-object's 0x43DC40 when the
 // +0xA2 paused gate is clear.
 MATCH_FUNC(0x4AE350)
-bool C_vt622368::CmdResign_4AE350(int a, int b)
+bool RGE_Player::CmdResign_4AE350(int a, int b)
 {
     if (b_a2 == 0) {
         ((S622368WorldSub*)world_8c->sim_68)->SendResign_43DC40(player_id, a, b);
@@ -2560,7 +2560,7 @@ bool C_vt622368::CmdResign_4AE350(int a, int b)
 // 0x4AE390 — own-slot +0xA8 out query with (-1,-1,-1,-1,0,0), then slot +0xB8
 // on the returned object and relay (out0, out1, (int)a1, (int)a2) to 0x43DCF0.
 MATCH_FUNC(0x4AE390)
-bool C_vt622368::Cmd10_4AE390(float a1, float a2, int a3)
+bool RGE_Player::Cmd10_4AE390(float a1, float a2, int a3)
 {
     void* l0;
     int l1;
@@ -2575,7 +2575,7 @@ bool C_vt622368::Cmd10_4AE390(float a1, float a2, int a3)
 // 0x4AE410 — own-slot +0xA8 out query with (4,-1,-1,4,0,0), then slot +0xB8
 // on the returned object and relay (out0, out1, a1) to the world sub's 0x43DEC0.
 MATCH_FUNC(0x4AE410)
-bool C_vt622368::CmdStance_4AE410(int a1)
+bool RGE_Player::CmdStance_4AE410(int a1)
 {
     void* l0;
     int l1;
@@ -2590,7 +2590,7 @@ bool C_vt622368::CmdStance_4AE410(int a1)
 // 0x4AE480 — own-slot +0xA8 out query with (4,-1,-1,-1,0,2), then slot +0xB8
 // on the returned object and relay (out0, out1, a1) to the world sub's 0x43DF60.
 MATCH_FUNC(0x4AE480)
-bool C_vt622368::CmdGuard_4AE480(int a1)
+bool RGE_Player::CmdGuard_4AE480(int a1)
 {
     void* l0;
     int l1;
@@ -2604,7 +2604,7 @@ bool C_vt622368::CmdGuard_4AE480(int a1)
 
 // 0x4AE4F0 — same out query as 0x4AE480, relayed to the world sub's 0x43E010.
 MATCH_FUNC(0x4AE4F0)
-bool C_vt622368::CmdFollow_4AE4F0(int a1)
+bool RGE_Player::CmdFollow_4AE4F0(int a1)
 {
     void* l0;
     int l1;
@@ -2619,7 +2619,7 @@ bool C_vt622368::CmdFollow_4AE4F0(int a1)
 // 0x4AE560 — own-slot +0xA8 out query with (4,-1,-1,-1,0,0), then slot +0xB8
 // on the returned object and relay (out0, out1, a1, a2, a3) to world sub's 0x43E0C0.
 MATCH_FUNC(0x4AE560)
-bool C_vt622368::CmdPatrol_4AE560(int a1, int a2, int a3)
+bool RGE_Player::CmdPatrol_4AE560(int a1, int a2, int a3)
 {
     void* l0;
     int l1;
@@ -2633,7 +2633,7 @@ bool C_vt622368::CmdPatrol_4AE560(int a1, int a2, int a3)
 
 // 0x4AE5E0 — same out query as 0x4AE560 with two int args, relayed to 0x43E1A0.
 MATCH_FUNC(0x4AE5E0)
-bool C_vt622368::Cmd16_4AE5E0(int a1, int a2)
+bool RGE_Player::Cmd16_4AE5E0(int a1, int a2)
 {
     void* l0;
     int l1;
@@ -2647,7 +2647,7 @@ bool C_vt622368::Cmd16_4AE5E0(int a1, int a2)
 
 // 0x4AE650 — out query (4,-1,-1,-1,0,1), relay (out0, out1, player, a1) to 0x43E240.
 MATCH_FUNC(0x4AE650)
-bool C_vt622368::CmdFormation_4AE650(int a1)
+bool RGE_Player::CmdFormation_4AE650(int a1)
 {
     void* l0;
     int l1;
@@ -2663,7 +2663,7 @@ bool C_vt622368::CmdFormation_4AE650(int a1)
 // +8 update flags, clamp its +0x37 stance byte and re-init through 0x4AD860;
 // then relay (player, a1) to the world sub-object's 0x43E2E0 and return true.
 MATCH_FUNC(0x4AE6C0)
-bool C_vt622368::Cmd18_4AE6C0(int a1)
+bool RGE_Player::Cmd18_4AE6C0(int a1)
 {
     for (int i = 0; i < list_78->count; i++) {
         S622368Item* it = list_78->items[i];
@@ -2683,7 +2683,7 @@ bool C_vt622368::Cmd18_4AE6C0(int a1)
 }
 
 MATCH_FUNC(0x4AE730)
-bool C_vt622368::Cmd19_4AE730(int a, int b)
+bool RGE_Player::Cmd19_4AE730(int a, int b)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send19_43E320((char)player_id, a, b);
     return true;
@@ -2691,7 +2691,7 @@ bool C_vt622368::Cmd19_4AE730(int a, int b)
 
 // 0x4AE760 — three-argument relay to the world sub-object's 0x43E440.
 MATCH_FUNC(0x4AE760)
-bool C_vt622368::Cmd1E_4AE760(int a, int b)
+bool RGE_Player::Cmd1E_4AE760(int a, int b)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send1E_43E440((char)player_id, a, b);
     return true;
@@ -2699,7 +2699,7 @@ bool C_vt622368::Cmd1E_4AE760(int a, int b)
 
 // 0x4AE790 — two-argument relay to the world sub-object's 0x43E360.
 MATCH_FUNC(0x4AE790)
-bool C_vt622368::Cmd1A_4AE790(int a)
+bool RGE_Player::Cmd1A_4AE790(int a)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send1A_43E360((char)player_id, a);
     return true;
@@ -2707,7 +2707,7 @@ bool C_vt622368::Cmd1A_4AE790(int a)
 
 // 0x4AE7B0 — six-argument relay to the world sub-object's 0x43E3A0.
 MATCH_FUNC(0x4AE7B0)
-bool C_vt622368::Cmd1C_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6)
+bool RGE_Player::Cmd1C_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send1C_43E3A0((char)player_id, a1, a2, a3, a4, a5, a6);
     return true;
@@ -2715,14 +2715,14 @@ bool C_vt622368::Cmd1C_4AE7B0(int a1, int a2, int a3, int a4, int a5, int a6)
 
 // 0x4AE7F0 — two-argument relay to the world sub-object's 0x43E400.
 MATCH_FUNC(0x4AE7F0)
-bool C_vt622368::Cmd1D_4AE7F0(int a)
+bool RGE_Player::Cmd1D_4AE7F0(int a)
 {
     ((S622368WorldSub*)world_8c->sim_68)->Send1D_43E400((char)player_id, a);
     return true;
 }
 
 MATCH_FUNC(0x4AE810)
-int C_vt622368::Added_4AE810(void* obj, int a, int b)
+int RGE_Player::Added_4AE810(void* obj, int a, int b)
 {
     S622368Ent* e = (S622368Ent*)obj;
     Count_4AEA70(e->rec_8->id_10, 1);
@@ -2739,7 +2739,7 @@ int C_vt622368::Added_4AE810(void* obj, int a, int b)
 }
 
 MATCH_FUNC(0x4AE880)
-void C_vt622368::Removed_4AE880(void* obj, int a, int b, int c)
+void RGE_Player::Removed_4AE880(void* obj, int a, int b, int c)
 {
     S622368Ent* e = (S622368Ent*)obj;
     Count_4AEA70(e->rec_8->id_10, -1);
@@ -2757,7 +2757,7 @@ void C_vt622368::Removed_4AE880(void* obj, int a, int b, int c)
 // 0x5A47A0 — set one player's +0x16C6 stance byte, then map stances 1..5 to
 // the 3/1/0 stance class through 0x4AD450.
 MATCH_FUNC(0x5A47A0)
-void C_vt62B5A0::SetStance_5A47A0(short p, char v)
+void TRIBE_Player::SetStance_5A47A0(short p, char v)
 {
     this->stance_16c6[p] = v;
     switch ((unsigned char)v) {
@@ -2788,7 +2788,7 @@ void C_vt62B5A0::SetStance_5A47A0(short p, char v)
 #include "ui/C_vt622368.hpp"
 
 MATCH_FUNC(0x5A5B10)
-int C_vt62B5A0::ViewX_5A5B10()
+int TRIBE_Player::ViewX_5A5B10()
 {
     S622368Unit* u = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
     if (u)
@@ -2797,7 +2797,7 @@ int C_vt62B5A0::ViewX_5A5B10()
 }
 
 MATCH_FUNC(0x5A5B50)
-int C_vt62B5A0::ViewY_5A5B50()
+int TRIBE_Player::ViewY_5A5B50()
 {
     S622368Unit* u = list_78->Find_49A920(0x6d, -1.0f, -1.0f, 1, 2, 0);
     if (u)

@@ -11,13 +11,14 @@
 
 #include "ui/C_vt621200.hpp"   // folded: T628368Master
 class T628368Vis { public: char M_416E20(int a1, int x, int y); };
-class C_vt627094;
+class RGE_Static_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T628368World
 #include "ui/C_vt622368.hpp"   // folded: T628368Owner
 #include "sim/C_vt627094.hpp"   // folded: T628368Obj
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628368_Base
-class C_vt628368 : public C_vt61D2C0 {
+// vtable 0x628368 (was C_vt628368)
+class TRIBE_Action_Convert : public RGE_Action {
 public:
 
     char byte_40;                 // +0x40
@@ -33,10 +34,10 @@ public:
 
     void Save_53F5E0(int file);                  // slot +0x14
     void SetState_53FB30(unsigned char s);       // slot +0x5C
-    int Target_540510(C_vt627094* o, float x, float y, float z);
+    int Target_540510(RGE_Static_Object* o, float x, float y, float z);
     int Update_540580();
     int Engage_540700();
     void Release_540730();
-    C_vt628368* D_53F450(int flags);   // 0x53F450 scalar deleting dtor
-    C_vt628368* Init_53F520(int a1, int a2, int a3, int a4, int a5);
+    TRIBE_Action_Convert* D_53F450(int flags);   // 0x53F450 scalar deleting dtor
+    TRIBE_Action_Convert* Init_53F520(int a1, int a2, int a3, int a4, int a5);
 };

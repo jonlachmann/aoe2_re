@@ -46,7 +46,7 @@ C_cluster_525610* C_cluster_525610::Init_525010(short id)
 // 0x525080 — load the record from the data file (constructor body; the caller
 // does new(0x78)). The +0x75 byte exists from data version 10.72 on.
 MATCH_FUNC(0x525080)
-C_cluster_525610* C_cluster_525610::Init_525080(int fd, C_cluster_51FB60** sounds, C_vt61E15C** table)
+C_cluster_525610* C_cluster_525610::Init_525080(int fd, RGE_Sound** sounds, C_vt61E15C** table)
 {
     short idx;
     table_18 = table;
@@ -107,7 +107,7 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, C_cluster_51FB60** sound
 // with cue sounds, "%hd %hd %hd" facing/frame/sound lines (up to 3 per facing).
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 MATCH_FUNC(0x525300)
-C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, C_cluster_51FB60** sounds)
+C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, RGE_Sound** sounds)
 {
     short mir, type, layer, flag2, flag4, sel, flag1, flag8, cnt_sound, sound;
     short pal_idx, ncues;
@@ -284,7 +284,7 @@ void C_cluster_525610::Set_525870(int unused)
 #include "ui/C_cluster_51FB60.hpp"
 #include "sim/C_vt627094.hpp"   // folded: T525880Unit
 MATCH_FUNC(0x525880)
-void C_cluster_525610::Sound_525880(short from, short to, short facing, C_vt627094* u, int pan, int vol)
+void C_cluster_525610::Sound_525880(short from, short to, short facing, RGE_Static_Object* u, int pan, int vol)
 {
     if (facing >= count_60)
         facing = 0;
@@ -380,7 +380,7 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, C_vt61E15C* pal
             return;
         sub_499BC0(&name, name_00, ".shp");
         unsigned long t0 = timeGetTime();
-        entry_1c = new T51E7F0Entry(name, field_10);
+        entry_1c = new TShape(name, field_10);
         g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
         sub_5F90B0(name);
     }
@@ -528,7 +528,7 @@ int C_cluster_525610::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
             char* name = 0;
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
-            entry_1c = new T51E7F0Entry(name, field_10);
+            entry_1c = new TShape(name, field_10);
             g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             sub_5F90B0(name);
         } else {
@@ -554,7 +554,7 @@ int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* m
             char* name = 0;
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
-            entry_1c = new T51E7F0Entry(name, field_10);
+            entry_1c = new TShape(name, field_10);
             g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             sub_5F90B0(name);
         } else {
@@ -744,7 +744,7 @@ char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
             char* name = 0;
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
-            entry_1c = new T51E7F0Entry(name, field_10);
+            entry_1c = new TShape(name, field_10);
             g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             sub_5F90B0(name);
         } else {

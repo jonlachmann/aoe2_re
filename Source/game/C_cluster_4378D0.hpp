@@ -18,11 +18,12 @@ struct R437990Row {               // 0x60 bytes
     int usable_5c;                 // +0x5C usable (DirectPlayCreate worked)
 };
 
-class C_cluster_4378D0 {
+// was C_cluster_4378D0
+class TServiceProviderList {
 public:
     R437990Row rows[100];         // +0x0000
     int count_2580;               // +0x2580 row count (last row index)
-    C_cluster_4378D0* EnumProviders_4378D0();
+    TServiceProviderList* EnumProviders_4378D0();
     int GetCount_437950();
     int Inc_437960();
     int* Get_437970(int a2);

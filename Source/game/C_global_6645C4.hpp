@@ -12,7 +12,8 @@ struct T473390Key {
 };
 extern T473390Key g_66db60;
 
-class C_global_6645C4 {
+// was C_global_6645C4
+class THotkeyTable {
 public:
     char pad_00[4];
     int groupCount_4;                  // +0x04 count

@@ -16,7 +16,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // (0x43A440), no cached target (+0x14/+0x18 = -1).
 extern char g_vt_61E8A0;
 MATCH_FUNC(0x43A380)
-C_vt61E8A0* C_vt61E8A0::Init_43A380(C_vt62D238* world, TCmdComm* comm)
+RGE_Command* RGE_Command::Init_43A380(RGE_Game_World* world, TCmdComm* comm)
 {
     world_04 = world;
     comm_25c0 = comm;
@@ -34,7 +34,7 @@ C_vt61E8A0* C_vt61E8A0::Init_43A380(C_vt62D238* world, TCmdComm* comm)
 }
 
 MATCH_FUNC(0x43A3D0)
-C_vt61E8A0* C_vt61E8A0::D_43A3D0(int flags)
+RGE_Command* RGE_Command::D_43A3D0(int flags)
 {
     Dtor_43A3F0();
     if (flags & 1)
@@ -46,7 +46,7 @@ C_vt61E8A0* C_vt61E8A0::D_43A3D0(int flags)
 // last command.
 extern char g_vt_61E8A0;
 MATCH_FUNC(0x43A3F0)
-void C_vt61E8A0::Dtor_43A3F0()
+void RGE_Command::Dtor_43A3F0()
 {
     *(void**)this = &g_vt_61E8A0;   // vptr
     world_04 = 0;
@@ -73,7 +73,7 @@ struct T43A420Tail {
 };
 #pragma intrinsic(memset)
 MATCH_FUNC(0x43A420)
-int C_vt61E8A0::Init_43A420()
+int RGE_Command::Init_43A420()
 {
     w_28 = 0;
     i_2c = 0;
@@ -84,7 +84,7 @@ int C_vt61E8A0::Init_43A420()
 
 // 0x43A440 — empty the order batch (+0x25BC = 0).
 MATCH_FUNC(0x43A440)
-void C_vt61E8A0::ResetBatch_43A440()
+void RGE_Command::ResetBatch_43A440()
 {
     batch_count_25bc = 0;
 }
@@ -104,7 +104,7 @@ public:
     int CheckSettings_426420();               // next received command (0 = none)
     int GetMe_42D470();             // own player id
     char pad_00[0x1610];
-    C_cluster_423AC0* cmdLog_1610; // +0x1610 command log recorder
+    TCommandLog* cmdLog_1610; // +0x1610 command log recorder
 };
 
 class TCmdPlayer;
@@ -212,10 +212,10 @@ struct TCmdObj {
     virtual void Release_258();       // +0x258
     void M_52C120();
     void Link_52C080(int id);
-    C_vt61D890* Act_52BDA0();
+    UnitAIModule* Act_52BDA0();
     int id_04;                    // +0x04
-    C_vt620C7C* type_08;         // +0x08
-    C_vt622368* owner_0c;       // +0x0C
+    RGE_Master_Action_Object* type_08;         // +0x08
+    RGE_Player* owner_0c;       // +0x0C
     char pad_10[0x36 - 0x10];
     unsigned char b36;            // +0x36
     char pad_37;
@@ -337,7 +337,7 @@ extern float g_6611fc;                                       // save-file versio
 // 0x43A450 — write the +0x28..+0x67C block (short, int, 40 ints, then per
 // player a byte and 40 ints).
 MATCH_FUNC(0x43A450)
-void C_vt61E8A0::Save_43A450(int fd)
+void RGE_Command::Save_43A450(int fd)
 {
     sub_4BEBD0(fd, &w_28, 2);
     sub_4BEBD0(fd, &i_2c, 4);
@@ -355,7 +355,7 @@ void C_vt61E8A0::Save_43A450(int fd)
 // 0x43A4E0 — read the block written by 0x43A450 (+0x2C only from save
 // version 11.39 on).
 MATCH_FUNC(0x43A4E0)
-void C_vt61E8A0::Load_43A4E0(int fd)
+void RGE_Command::Load_43A4E0(int fd)
 {
     sub_4BE980(fd, &w_28, 2);
     if (g_6611fc >= 11.39f)
@@ -375,7 +375,7 @@ void C_vt61E8A0::Load_43A4E0(int fd)
 // out (*count = 0xFF, 0 bytes); else remember it. Returns the id bytes.
 #include "app/S48F970Get.hpp"
 MATCH_FUNC(0x43A580)
-int C_vt61E8A0::Remember_43A580(TCmdObj** units, short n, unsigned char* count)
+int RGE_Command::Remember_43A580(TCmdObj** units, short n, unsigned char* count)
 {
     int i;
     if (*count > 0 && units[0] && units[0]->owner_0c->Get_48F970()) {
@@ -412,7 +412,7 @@ store:
 // for player p (+0xD0 count, +0xDC ids); otherwise store the list at
 // base+off and return it.
 MATCH_FUNC(0x43A660)
-int* C_vt61E8A0::Ids_43A660(unsigned char p, unsigned char* count, unsigned char* base, int off)
+int* RGE_Command::Ids_43A660(unsigned char p, unsigned char* count, unsigned char* base, int off)
 {
     if (p == 0 || p >= 9)
         return (int*)(base + off);
@@ -429,7 +429,7 @@ int* C_vt61E8A0::Ids_43A660(unsigned char p, unsigned char* count, unsigned char
 
 // 0x43A700 — world object by id (-1 = none).
 MATCH_FUNC(0x43A700)
-void* C_vt61E8A0::Get_43A700(int id)
+void* RGE_Command::Get_43A700(int id)
 {
     if (id == -1)
         return 0;
@@ -438,7 +438,7 @@ void* C_vt61E8A0::Get_43A700(int id)
 
 // 0x43A720 — hand every received command to slot +0x0C.
 MATCH_FUNC(0x43A720)
-void C_vt61E8A0::Poll_43A720()
+void RGE_Command::Poll_43A720()
 {
     if (comm_25c0 == 0)
         return;
@@ -462,7 +462,7 @@ public:
 extern "C" int __cdecl sub_5FCA45();                     // rand
 extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 MATCH_FUNC(0x43A750)
-void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
+void RGE_Command::DoCommand_43A750(unsigned char* cmd)
 {
     switch (cmd[0]) {
     case 27:
@@ -472,22 +472,22 @@ void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
             break;
         }
         if (!cmd[1]) {
-            if (((C_global_66451C*)comm_25c0)->IsHost_42D490() && !cmd[1])
-                ((C_global_66451C*)comm_25c0)->M_4256A0(0);
+            if (((TCommunications_Handler*)comm_25c0)->IsHost_42D490() && !cmd[1])
+                ((TCommunications_Handler*)comm_25c0)->M_4256A0(0);
             char text[0x104];
             strcpy(text, (char*)cmd + 3);
             int ok = world_04->Save_0f0(text, 2, 0);
-            ((C_global_66451C*)comm_25c0)->SetSaveChecksums_4329C0(*(int*)(cmd + 0x108));
+            ((TCommunications_Handler*)comm_25c0)->SetSaveChecksums_4329C0(*(int*)(cmd + 0x108));
             if (ok) {
-                ((C_global_66451C*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(text, 1);
+                ((TCommunications_Handler*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(text, 1);
                 break;
             }
-            ((C_global_66451C*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
-            C_scr_game* scr = g_6645c4->field_149c;
+            ((TCommunications_Handler*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
+            TRIBE_Screen_Game* scr = g_6645c4->field_149c;
             if (scr)
                 scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
         } else
-            ((C_global_66451C*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
+            ((TCommunications_Handler*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;
     case 0:
         DoOrder_43AB50(cmd);
@@ -571,7 +571,7 @@ void C_vt61E8A0::DoCommand_43A750(unsigned char* cmd)
 // 0x43D180 — delete the world unit group *(cmd+4); refresh the game screen
 // for the local player (cmd[1]).
 MATCH_FUNC(0x43D180)
-void C_vt61E8A0::Cmd_43D180(unsigned char* cmd)
+void RGE_Command::Cmd_43D180(unsigned char* cmd)
 {
     world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
     if ((short)cmd[1] == world_04->curr_player_94 && g_6645c4->field_149c)
@@ -580,7 +580,7 @@ void C_vt61E8A0::Cmd_43D180(unsigned char* cmd)
 
 // 0x43D1C0 — group *(cmd+4) takes the angle *(cmd+8) degrees (0x46E620).
 MATCH_FUNC(0x43D1C0)
-void C_vt61E8A0::Cmd_43D1C0(unsigned char* cmd)
+void RGE_Command::Cmd_43D1C0(unsigned char* cmd)
 {
     TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(*(int*)(cmd + 4)));
     if (g)
@@ -589,7 +589,7 @@ void C_vt61E8A0::Cmd_43D1C0(unsigned char* cmd)
 
 // 0x43D1F0 — group *(cmd+4): 0x46E470.
 MATCH_FUNC(0x43D1F0)
-void C_vt61E8A0::Cmd_43D1F0(unsigned char* cmd)
+void RGE_Command::Cmd_43D1F0(unsigned char* cmd)
 {
     TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(*(int*)(cmd + 4)));
     if (g)
@@ -611,7 +611,7 @@ struct TCmdPlayerSet {            // player settings command (0x43D210)
 // 0x43D210 — copy the command's values into player cmd[1] (inline setter);
 // refresh the game screen for the local player.
 MATCH_FUNC(0x43D210)
-void C_vt61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
+void RGE_Command::Cmd_43D210(TCmdPlayerSet* cmd)
 {
     if ((short)cmd->player_01 >= world_04->player_count_48)
         return;
@@ -623,7 +623,7 @@ void C_vt61E8A0::Cmd_43D210(TCmdPlayerSet* cmd)
 
 // 0x43D2A0 — player cmd[1] +0x34 = *(cmd+4).
 MATCH_FUNC(0x43D2A0)
-void C_vt61E8A0::Cmd_43D2A0(unsigned char* cmd)
+void RGE_Command::Cmd_43D2A0(unsigned char* cmd)
 {
     if ((short)cmd[1] < world_04->player_count_48)
         ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->f34 = *(int*)(cmd + 4);
@@ -631,7 +631,7 @@ void C_vt61E8A0::Cmd_43D2A0(unsigned char* cmd)
 
 // 0x43D2D0 — group *(cmd+4) of player cmd[1]: 0x46C910(*(cmd+8)).
 MATCH_FUNC(0x43D2D0)
-void C_vt61E8A0::Cmd_43D2D0(unsigned char* cmd)
+void RGE_Command::Cmd_43D2D0(unsigned char* cmd)
 {
     TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(*(int*)(cmd + 4)));
     if (g && g->field_c8 == cmd[1])
@@ -653,7 +653,7 @@ struct TCmdSame {
 // 0x43D310 — cmd equals the last command: same count, point (as shorts),
 // target and id list.
 MATCH_FUNC(0x43D310)
-bool C_vt61E8A0::Same_43D310(unsigned char* cmd)
+bool RGE_Command::Same_43D310(unsigned char* cmd)
 {
     TCmdSame* last = (TCmdSame*)last_08;
     TCmdSame* c = (TCmdSame*)cmd;
@@ -676,7 +676,7 @@ bool C_vt61E8A0::Same_43D310(unsigned char* cmd)
 // 0x43D3B0 — kind-1 cmd equals the last command: same count (+1) and ids
 // (+2, unaligned).
 MATCH_FUNC(0x43D3B0)
-bool C_vt61E8A0::Same_43D3B0(unsigned char* cmd)
+bool RGE_Command::Same_43D3B0(unsigned char* cmd)
 {
     int n = cmd[1];
     int* a = (int*)(cmd + 2);
@@ -693,7 +693,7 @@ bool C_vt61E8A0::Same_43D3B0(unsigned char* cmd)
 // 0x43D400 — compare cmd with the last command by kind (each case written
 // out separately; merged case labels swap eax/edx).
 MATCH_FUNC(0x43D400)
-bool C_vt61E8A0::Same_43D400(unsigned char* cmd)
+bool RGE_Command::Same_43D400(unsigned char* cmd)
 {
     switch (*cmd) {
     case 0:
@@ -719,7 +719,7 @@ bool C_vt61E8A0::Same_43D400(unsigned char* cmd)
 // 0x43D450 — true when cmd repeats the last command (same kind and size,
 // equal payload) within 500 ms.
 MATCH_FUNC(0x43D450)
-bool C_vt61E8A0::IsRepeat_43D450(unsigned char* cmd, int size)
+bool RGE_Command::IsRepeat_43D450(unsigned char* cmd, int size)
 {
 #ifndef MATCHED_NATIVE
     if (last_08 && last_size_0c == size && *last_08 == *cmd
@@ -732,7 +732,7 @@ bool C_vt61E8A0::IsRepeat_43D450(unsigned char* cmd, int size)
 // 0x43D4A0 — flush the order batch, send cmd unless it repeats the last one,
 // and keep it as the new last command. Returns 1 when sent.
 MATCH_FUNC(0x43D4A0)
-int C_vt61E8A0::Submit_43D4A0(unsigned char* cmd, int size, int flag)
+int RGE_Command::Submit_43D4A0(unsigned char* cmd, int size, int flag)
 {
 #ifndef MATCHED_NATIVE
     Flush_43DAD0();
@@ -764,7 +764,7 @@ struct TCmd00 {
     int ids_14[1];                // +0x14
 };
 MATCH_FUNC(0x43D500)
-void C_vt61E8A0::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+void RGE_Command::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
 {
     unsigned char count = (unsigned char)n;
     int bytes = Remember_43A580(units, n, &count);
@@ -800,7 +800,7 @@ void C_vt61E8A0::SendOrder_43D500(TCmdObj** units, short n, TCmdObj* target, int
 
 // 0x43D620 — send a kind-1 (release) command for the n units.
 MATCH_FUNC(0x43D620)
-void C_vt61E8A0::SendStop_43D620(TCmdObj** units, short n)
+void RGE_Command::SendStop_43D620(TCmdObj** units, short n)
 {
     int size = n * 4 + 2;
     if (units == 0 || n < 1)
@@ -822,7 +822,7 @@ void C_vt61E8A0::SendStop_43D620(TCmdObj** units, short n)
 
 // 0x43D6D0 — send a kind-2 command for the n units on target.
 MATCH_FUNC(0x43D6D0)
-void C_vt61E8A0::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+void RGE_Command::Send02_43D6D0(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
 {
     int size = n * 4 + 0x14;
     if (units == 0 || n < 1)
@@ -866,7 +866,7 @@ struct TCmd03 {
 // set (at most 8 tiles either way) keeps each mobile unit's offset from the
 // centre, clamped to the map; otherwise all units get the command point.
 MATCH_FUNC(0x43AB50)
-void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
+void RGE_Command::DoOrder_43AB50(unsigned char* p)
 {
     TCmd03* cmd = (TCmd03*)p;
     int* ids = Ids_43A660(cmd->own_01, &cmd->count_08, (unsigned char*)cmd, 0x14);
@@ -1034,7 +1034,7 @@ void C_vt61E8A0::DoOrder_43AB50(unsigned char* p)
 // exactly one existing world group releases the group (0x46E290); otherwise
 // each unit leaves its group and is released (slots +0xB0, +0x258).
 MATCH_FUNC(0x43B150)
-void C_vt61E8A0::DoStop_43B150(unsigned char* cmd)
+void RGE_Command::DoStop_43B150(unsigned char* cmd)
 {
     int* ids = (int*)(cmd + 2);
     int n = cmd[1];
@@ -1071,7 +1071,7 @@ void C_vt61E8A0::DoStop_43B150(unsigned char* cmd)
 // every grouped unit individually.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43B200)
-void C_vt61E8A0::Group_43B200(TCmd02* cmd)
+void RGE_Command::Group_43B200(TCmd02* cmd)
 {
     int n = cmd->count_08;
     int* ids = cmd->ids_14;
@@ -1145,7 +1145,7 @@ void C_vt61E8A0::Group_43B200(TCmd02* cmd)
 // unit moves to the point, otherwise each unit keeps its offset from the
 // centre, clamped to the map.
 MATCH_FUNC(0x43B4A0)
-void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
+void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
 {
     int* ids = Ids_43A660(cmd->own_01, &cmd->count_08, (unsigned char*)cmd, 0x14);
     int n = cmd->count_08;
@@ -1338,7 +1338,7 @@ void C_vt61E8A0::DoMove_43B4A0(TCmd03* cmd)
 // slot +0x34.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x43BDF0)
-void C_vt61E8A0::Exec_43BDF0(TCmdBatchEntry* cmd)
+void RGE_Command::Exec_43BDF0(TCmdBatchEntry* cmd)
 {
     int n = cmd->count_01;
     int* ids = 0;
@@ -1396,14 +1396,14 @@ struct TCmd43BC60 {
     int a_10;
 };
 MATCH_FUNC(0x43BC60)
-void C_vt61E8A0::Cmd_43BC60(unsigned char* cmd)
+void RGE_Command::Cmd_43BC60(unsigned char* cmd)
 {
     TCmd43BC60* c = (TCmd43BC60*)cmd;
     ((TPl43BC60*)((TCmdPlayer**)world_04->players_4c)[c->player_04])->Slot_A4(c->w_02, c->a_08, c->a_0c, c->a_10, 1);
 }
 
 MATCH_FUNC(0x43BCA0)
-void C_vt61E8A0::DoAddAttribute_43BCA0(unsigned char* cmd)
+void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
 {
     if (((S48F970Get*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Get_48F970()
         || g_6645c4->Get9AE_421800() || g_6645c4->Get9B4_421850())
@@ -1435,7 +1435,7 @@ struct TCmd43BD10 {
     float amount_04;
 };
 MATCH_FUNC(0x43BD10)
-void C_vt61E8A0::Cmd_43BD10(unsigned char* cmd)
+void RGE_Command::Cmd_43BD10(unsigned char* cmd)
 {
     TCmd43BD10* c = (TCmd43BD10*)cmd;
     TPl43BD10* from = (TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->from_01];
@@ -1471,7 +1471,7 @@ struct TCmdOrder {                // unit order command (0x43BF40)
 // 0x43BF40 — order every listed unit: retarget (0x43E710), then hand each
 // unit the order with its own position for any coordinate given as -1.
 MATCH_FUNC(0x43BF40)
-void C_vt61E8A0::Cmd_43BF40(TCmdOrder* cmd)
+void RGE_Command::Cmd_43BF40(TCmdOrder* cmd)
 {
     int n = cmd->count_03;
     int* ids = cmd->ids_24;
@@ -1509,7 +1509,7 @@ class TView43C050 { public: virtual void V00(); virtual void V04(); virtual void
     virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C(); virtual void Refresh_20(int a); };
 class TPl43C050 { public: virtual void V00(); virtual void V04(); virtual void Slot_08(int a); };
 MATCH_FUNC(0x43C050)
-void C_vt61E8A0::DoResign_43C050(unsigned char* cmd)
+void RGE_Command::DoResign_43C050(unsigned char* cmd)
 {
     g_6645c4->array_1095[cmd[2]] = 1;
     if (g_6645c4->Get9AA_4217C0() && cmd[2] == g_6645c4->M_422440()) {
@@ -1545,7 +1545,7 @@ class TPl43C160 { public: virtual void V00(); virtual void V04(); virtual void V
     virtual void V38(); virtual void V3C(); virtual void V40(); virtual void V44();
     virtual void Slot_48(int id, unsigned char* data, int n); };
 MATCH_FUNC(0x43C160)
-void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
+void RGE_Command::Cmd_43C160(unsigned char* cmd)
 {
     if (world_04->GetObject_5EA420(*(int*)(cmd + 4)))
         ((TPl43C160*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Slot_48(*(int*)(cmd + 4), cmd + 9, cmd[8]);
@@ -1561,7 +1561,7 @@ void C_vt61E8A0::Cmd_43C160(unsigned char* cmd)
 // an earlier iteration, so the pt stores may alias o->owner_0c and stay ahead of
 // that load (inside the if they sink below it); it still reuses cmd's home slot.
 MATCH_FUNC(0x43C1A0)
-void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
+void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
 {
     int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
     int n = cmd[2];
@@ -1650,7 +1650,7 @@ void C_vt61E8A0::DoWaypoint_43C1A0(unsigned char* cmd)
 // 2026-12-21 wave 6 (2): the listing names the dead store's slot `8+[esp+36]` (a compiler temp homed in the
 // dead cmd slot), not a local; hoist/cmpflip/argloc/accgreedy sweeps: 2.
 WIP_FUNC(0x43C410)
-void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
+void RGE_Command::Cmd_43C410(unsigned char* cmd)
 {
     int n = cmd[1];
     int m = cmd[2];
@@ -1724,7 +1724,7 @@ void C_vt61E8A0::Cmd_43C410(unsigned char* cmd)
 // with an action object through 0x4174A0 (stances 1/2 skip type ids 0x33 and
 // 0x36). Refreshes the game screen when a selected local unit changed.
 MATCH_FUNC(0x43C6E0)
-void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
+void RGE_Command::DoStance_43C6E0(unsigned char* cmd)
 {
     int n = cmd[1];
     int* ids = (int*)(cmd + 3);
@@ -1755,7 +1755,7 @@ void C_vt61E8A0::DoStance_43C6E0(unsigned char* cmd)
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
 // the object *(cmd+4), dropping their world groups first.
 MATCH_FUNC(0x43C7E0)
-void C_vt61E8A0::DoGuard_43C7E0(unsigned char* cmd)
+void RGE_Command::DoGuard_43C7E0(unsigned char* cmd)
 {
     TCmdObj* t = ((TCmdObj*)world_04->GetObject_5EA420(*(int*)(cmd + 4)));
     int n = cmd[1];
@@ -1778,7 +1778,7 @@ void C_vt61E8A0::DoGuard_43C7E0(unsigned char* cmd)
 // 0x43C8C0 — as 0x43C7E0 with order 0x2C8 and half the unit type's +0x2C
 // as the range.
 MATCH_FUNC(0x43C8C0)
-void C_vt61E8A0::DoFollow_43C8C0(unsigned char* cmd)
+void RGE_Command::DoFollow_43C8C0(unsigned char* cmd)
 {
     TCmdObj* t = ((TCmdObj*)world_04->GetObject_5EA420(*(int*)(cmd + 4)));
     int n = cmd[1];
@@ -1816,7 +1816,7 @@ struct TCmdPatrol {               // patrol order command (0x43C9B0)
 // groups, then give every unit its own filtered waypoints (slots +0x1EC /
 // +0x17C) and set its action to patrol (0x2C7 / 0x262) toward the last point.
 MATCH_FUNC(0x43C9B0)
-void C_vt61E8A0::DoPatrol_43C9B0(unsigned char* cmd)
+void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
 {
     TCmdPatrol* c = (TCmdPatrol*)cmd;
     int n = c->count_01;
@@ -1948,7 +1948,7 @@ struct TCmdPoint {                // point order command (0x43CE30)
 // 0x43CE30 — order the listed units with an action object to the point
 // (x, y) at their own z (order 0x2DA, range 7).
 MATCH_FUNC(0x43CE30)
-void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
+void RGE_Command::Cmd_43CE30(TCmdPoint* cmd)
 {
     int n = cmd->count_01;
     int* ids = cmd->ids_0c;
@@ -1981,7 +1981,7 @@ void C_vt61E8A0::Cmd_43CE30(TCmdPoint* cmd)
 // load is eax (orig ecx; pickdiff -s: first split of the block, scan reset). Function-scope id/o, nested
 // ifs, `ids[i]`, `*ids++`, for-increment ids, assignment in the if: 3..79.
 WIP_FUNC(0x43CEC0)
-void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
+void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
 {
     int n = cmd[1];
     int* ids = (int*)(cmd + 8);
@@ -2061,7 +2061,7 @@ void C_vt61E8A0::DoFormation_43CEC0(unsigned char* cmd)
 
 // 0x43D7B0 — kind 2 command over a list of unit ids.
 MATCH_FUNC(0x43D7B0)
-void C_vt61E8A0::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7)
+void RGE_Command::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int a6, int a7)
 {
     if (ids == 0 || count < 1)
         return;
@@ -2083,7 +2083,7 @@ void C_vt61E8A0::Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, int
 // 0x43DA20 — queue a unit order (kind 10) in the batch (max 200); orders
 // 0x2BC/0x2D9 drop the +0x20 value.
 MATCH_FUNC(0x43DA20)
-void C_vt61E8A0::Queue_43DA20(unsigned char flag, unsigned char a2, int unit, int a4, int a5,
+void RGE_Command::Queue_43DA20(unsigned char flag, unsigned char a2, int unit, int a4, int a5,
                                   unsigned char a6, float f14, float f18, float f1c, float f20,
                                   unsigned char a11, unsigned char a12, unsigned char a13)
 {
@@ -2113,7 +2113,7 @@ void C_vt61E8A0::Queue_43DA20(unsigned char flag, unsigned char a2, int unit, in
 // 0x43DAD0 — send the queued unit orders, merging runs of identical orders
 // into one command carrying all their unit ids.
 MATCH_FUNC(0x43DAD0)
-void C_vt61E8A0::Flush_43DAD0()
+void RGE_Command::Flush_43DAD0()
 {
     int ids[200];
     if (batch_count_25bc == 0 || g_665638)
@@ -2148,7 +2148,7 @@ void C_vt61E8A0::Flush_43DAD0()
 
 // 0x43D830 — send a kind-3 command (as 0x43D500, flag from the first unit).
 MATCH_FUNC(0x43D830)
-void C_vt61E8A0::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
+void RGE_Command::SendMove_43D830(TCmdObj** units, short n, TCmdObj* target, int a4, int a5)
 {
     if (units == 0 || n < 1)
         return;
@@ -2195,7 +2195,7 @@ struct TCmd04 {
 
 // 0x43D950 — send a kind-4 command.
 MATCH_FUNC(0x43D950)
-void C_vt61E8A0::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
+void RGE_Command::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
 {
     TCmd04* c = (TCmd04*)sub_5F8FF0(1, 0x14);
     c->kind_00 = 4;
@@ -2209,7 +2209,7 @@ void C_vt61E8A0::Send04_43D950(short a1, short a2, int a3, int a4, int a5)
 
 // 0x43D9A0 — send a kind-5 command.
 MATCH_FUNC(0x43D9A0)
-void C_vt61E8A0::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
+void RGE_Command::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
     c[0] = 5;
@@ -2221,7 +2221,7 @@ void C_vt61E8A0::SendAddAttribute_43D9A0(int a1, unsigned char a2, int a3)
 
 // 0x43D9E0 — send a kind-7 command.
 MATCH_FUNC(0x43D9E0)
-void C_vt61E8A0::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4)
+void RGE_Command::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a4)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
     c[0] = 7;
@@ -2234,7 +2234,7 @@ void C_vt61E8A0::Send07_43D9E0(int a1, unsigned char a2, unsigned char a3, int a
 
 // 0x43DC40 — send a kind-0xB command.
 MATCH_FUNC(0x43DC40)
-void C_vt61E8A0::SendResign_43DC40(int a1, unsigned char a2, unsigned char a3)
+void RGE_Command::SendResign_43DC40(int a1, unsigned char a2, unsigned char a3)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 4);
     c[0] = 0xb;
@@ -2256,7 +2256,7 @@ struct TCmd0C {
 
 // 0x43DC80 — send a kind-0xC (waypoints) command with n 3-byte points.
 MATCH_FUNC(0x43DC80)
-void C_vt61E8A0::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
+void RGE_Command::Send0C_43DC80(int a1, int a2, unsigned char* pts, int n)
 {
     TCmd0C* c = (TCmd0C*)sub_5F8FF0(1, 0x18);
     c->kind_00 = 0xc;
@@ -2282,7 +2282,7 @@ struct TCmd10 {
     int ids_05[1];
 };
 MATCH_FUNC(0x43DCF0)
-void C_vt61E8A0::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4)
+void RGE_Command::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3, unsigned char a4)
 {
     unsigned char count = (unsigned char)n;
     int bytes = Remember_43A580(units, n, &count);
@@ -2314,7 +2314,7 @@ void C_vt61E8A0::SendWaypoint_43DCF0(TCmdObj** units, short n, unsigned char a3,
 
 // 0x43DDF0 — send a kind-0x1F command: n ids, then two m-byte arrays.
 MATCH_FUNC(0x43DDF0)
-void C_vt61E8A0::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
+void RGE_Command::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
                                    unsigned char* b, int flag)
 {
     int size = (m + n * 2) * 2 + 3;
@@ -2341,7 +2341,7 @@ void C_vt61E8A0::Send1F_43DDF0(int* ids, short n, short m, unsigned char* a,
 
 // 0x43DEC0 — send a kind-0x12 command for the n units.
 MATCH_FUNC(0x43DEC0)
-void C_vt61E8A0::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
+void RGE_Command::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
 {
     if (units == 0 || n < 1)
         return;
@@ -2360,7 +2360,7 @@ void C_vt61E8A0::SendStance_43DEC0(TCmdObj** units, short n, unsigned char a3)
 
 // 0x43DF60 — send a kind-0x13 command for the n units on target.
 MATCH_FUNC(0x43DF60)
-void C_vt61E8A0::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
+void RGE_Command::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
 {
     if (units == 0 || n < 1 || target == 0)
         return;
@@ -2379,7 +2379,7 @@ void C_vt61E8A0::SendGuard_43DF60(TCmdObj** units, short n, TCmdObj* target)
 
 // 0x43E010 — send a kind-0x14 command for the n units on target.
 MATCH_FUNC(0x43E010)
-void C_vt61E8A0::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
+void RGE_Command::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
 {
     if (units == 0 || n < 1 || target == 0)
         return;
@@ -2398,7 +2398,7 @@ void C_vt61E8A0::SendFollow_43E010(TCmdObj** units, short n, TCmdObj* target)
 
 // 0x43E0C0 — send a kind-0x15 command for the n units with k (a, b) pairs.
 MATCH_FUNC(0x43E0C0)
-void C_vt61E8A0::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b)
+void RGE_Command::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, int* a, int* b)
 {
     if (units == 0 || n < 1 || k == 0)
         return;
@@ -2422,7 +2422,7 @@ void C_vt61E8A0::SendPatrol_43E0C0(TCmdObj** units, short n, unsigned char k, in
 
 // 0x43E1A0 — send a kind-0x16 command for the n units.
 MATCH_FUNC(0x43E1A0)
-void C_vt61E8A0::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
+void RGE_Command::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
 {
     if (units == 0 || n < 1)
         return;
@@ -2442,7 +2442,7 @@ void C_vt61E8A0::Send16_43E1A0(TCmdObj** units, short n, int a3, int a4)
 
 // 0x43E240 — send a kind-0x17 command for the n units.
 MATCH_FUNC(0x43E240)
-void C_vt61E8A0::SendFormation_43E240(TCmdObj** units, short n, unsigned char a3, int a4)
+void RGE_Command::SendFormation_43E240(TCmdObj** units, short n, unsigned char a3, int a4)
 {
     if (units == 0 || n < 1)
         return;
@@ -2462,7 +2462,7 @@ void C_vt61E8A0::SendFormation_43E240(TCmdObj** units, short n, unsigned char a3
 
 // 0x43E2E0 — send a kind-0x18 command.
 MATCH_FUNC(0x43E2E0)
-void C_vt61E8A0::Send18_43E2E0(unsigned char a1, int a2)
+void RGE_Command::Send18_43E2E0(unsigned char a1, int a2)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
     if (c == 0)
@@ -2477,7 +2477,7 @@ void C_vt61E8A0::Send18_43E2E0(unsigned char a1, int a2)
 // 0x19, 0x1A, 0x1C, 0x1D and 0x1E (player byte at +1, dword arguments from
 // +4; 0x1C carries a trailing byte at +0x18).
 MATCH_FUNC(0x43E320)
-void C_vt61E8A0::Send19_43E320(unsigned char a1, int a2, int a3)
+void RGE_Command::Send19_43E320(unsigned char a1, int a2, int a3)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0xc);
     if (c == 0)
@@ -2489,7 +2489,7 @@ void C_vt61E8A0::Send19_43E320(unsigned char a1, int a2, int a3)
     Submit_43D4A0(c, 0xc, a1);
 }
 MATCH_FUNC(0x43E360)
-void C_vt61E8A0::Send1A_43E360(unsigned char a1, int a2)
+void RGE_Command::Send1A_43E360(unsigned char a1, int a2)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
     if (c == 0)
@@ -2500,7 +2500,7 @@ void C_vt61E8A0::Send1A_43E360(unsigned char a1, int a2)
     Submit_43D4A0(c, 8, a1);
 }
 MATCH_FUNC(0x43E3A0)
-void C_vt61E8A0::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5,
+void RGE_Command::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5,
                                    int a6, unsigned char a7)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0x1c);
@@ -2517,7 +2517,7 @@ void C_vt61E8A0::Send1C_43E3A0(unsigned char a1, int a2, int a3, int a4, int a5,
     Submit_43D4A0(c, 0x1c, a1);
 }
 MATCH_FUNC(0x43E400)
-void C_vt61E8A0::Send1D_43E400(unsigned char a1, int a2)
+void RGE_Command::Send1D_43E400(unsigned char a1, int a2)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 8);
     if (c == 0)
@@ -2528,7 +2528,7 @@ void C_vt61E8A0::Send1D_43E400(unsigned char a1, int a2)
     Submit_43D4A0(c, 8, a1);
 }
 MATCH_FUNC(0x43E440)
-void C_vt61E8A0::Send1E_43E440(unsigned char a1, int a2, int a3)
+void RGE_Command::Send1E_43E440(unsigned char a1, int a2, int a3)
 {
     unsigned char* c = (unsigned char*)sub_5F8FF0(1, 0xc);
     if (c == 0)
@@ -2542,7 +2542,7 @@ void C_vt61E8A0::Send1E_43E440(unsigned char a1, int a2, int a3)
 
 // 0x43E710 — target callback: forward the first id of a non-empty list.
 MATCH_FUNC(0x43E710)
-void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
+void RGE_Command::Target_43E710(int* ids, int count, int a3, float x, float y)
 {
     if (count > 0)
         Target_43E480(ids[0], a3, x, y);
@@ -2572,9 +2572,9 @@ void C_vt61E8A0::Target_43E710(int* ids, int count, int a3, float x, float y)
 // 2026-12-21 (wave 4, 5): slot pointer / inline accessor / named local for the cmdLog or curr_player
 // side of the second +0x534 check, crossed with the x/y copy forms: 5 at best.
 WIP_FUNC(0x43E480)
-void C_vt61E8A0::Target_43E480(int id, int id2, float x, float y)
+void RGE_Command::Target_43E480(int id, int id2, float x, float y)
 {
-    C_cluster_423AC0* ps = comm_25c0->cmdLog_1610;
+    TCommandLog* ps = comm_25c0->cmdLog_1610;
     if (ps->playing_4 <= 0 || ps->field_528 == 0)
         return;
     int changed;

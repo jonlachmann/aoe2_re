@@ -28,7 +28,7 @@ public:
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
-class U401000 { public: char pad_00[8]; C_vt620E50* master_08; int Get_529B60(short id); };
+class U401000 { public: char pad_00[8]; RGE_Master_Combat_Object* master_08; int Get_529B60(short id); };
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
 // 0x61C524 move-to action (type 9) fields after the action base.
@@ -63,7 +63,7 @@ public:
 class T_4012F0 : public BActApp {
 public:
     MOVE_FIELDS
-    T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, int a7,
+    T_4012F0(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6, int a7,
              float a8, int a9, short a10, short a11);
 };
 // 0x401000 — move-to action load ctor: base 0x4095A0(fd, a2, 1), the saved
@@ -97,7 +97,7 @@ T_401000::T_401000(int fd, int a2) : BActApp(fd, a2, 1)
 // 0x4012F0 — move-to action ctor to a point: no target, defaults from the
 // actor's master object for zero arguments.
 MATCH_FUNC(0x4012F0)
-T_4012F0::T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, int a7,
+T_4012F0::T_4012F0(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6, int a7,
                    float a8, int a9, short a10, short a11)
     : BActApp(unit, 1)
 {
@@ -120,7 +120,7 @@ T_4012F0::T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, 
     this->field_5a = 2;
     if (!a5)
     {
-        C_vt620E50* m = this->unit_08->master_08;
+        RGE_Master_Combat_Object* m = this->unit_08->master_08;
         if (((int)m->run_graphic_CC))
             this->field_40 = ((int)m->run_graphic_CC);
         else
@@ -128,23 +128,23 @@ T_4012F0::T_4012F0(C_vt61CE24* unit, float x, float y, float z, int a5, int a6, 
     }
     if (!a6)
     {
-        C_vt620E50* m = this->unit_08->master_08;
+        RGE_Master_Combat_Object* m = this->unit_08->master_08;
         this->field_44 = ((int)m->attack_graphic_11c);
     }
     if (!a7)
     {
-        C_vt620E50* m = this->unit_08->master_08;
+        RGE_Master_Combat_Object* m = this->unit_08->master_08;
         this->field_48 = ((int)m->standing_graphic_18);
     }
     if (a8 == 0.0f)
     {
-        C_vt620E50* m = this->unit_08->master_08;
+        RGE_Master_Combat_Object* m = this->unit_08->master_08;
         this->field_4c = m->max_range_134;
     }
 }
 #endif
 MATCH_FUNC(0x401150)
-C_vt61C524* C_vt61C524::D_401150(int flags)
+RGE_Action_Move_To* RGE_Action_Move_To::D_401150(int flags)
 {
     Dtor_4013E0();
     if (flags & 1)
@@ -158,7 +158,7 @@ C_vt61C524* C_vt61C524::D_401150(int flags)
 // defaults the actor's master object supplies for zero arguments.
 class B401170 {
 public:
-    B401170(C_vt61CE24* unit, int a2);   // 0x409600
+    B401170(RGE_Action_Object* unit, int a2);   // 0x409600
     ~B401170();
     virtual void V0();
 };
@@ -166,7 +166,7 @@ class T_401170 : public B401170 {
 public:
     short type_04;                // +0x04
     char pad_06[2];
-    C_vt61CE24* unit_08;             // +0x08
+    RGE_Action_Object* unit_08;             // +0x08
     char pad_0c[0x20 - 0x0c];
     float field_20;               // +0x20
     float field_24;               // +0x24
@@ -187,19 +187,19 @@ public:
     float field_60;               // +0x60
     float field_64;               // +0x64
 
-    T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5, float a6,
+    T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
              float a7, short a8, short a9);
-    void M_402960(C_vt61CE24* t);
+    void M_402960(RGE_Action_Object* t);
 };
 MATCH_FUNC(0x401170)
-T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5, float a6,
+T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4, int a5, float a6,
                    float a7, short a8, short a9)
     : B401170(unit, 1)
 {
     this->type_04 = 9;
-    if (((C_vt620E50*)this->unit_08->master_08)->blast_width_138 > 0.0f &&
-        ((C_vt620E50*)target->master_08)->type_04 == 0x50 && ((C_vt627428*)target)->field_1c4 != 0)
-        target = ((C_vt627428*)target)->field_1c4;
+    if (((RGE_Master_Combat_Object*)this->unit_08->master_08)->blast_width_138 > 0.0f &&
+        ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->field_1c4 != 0)
+        target = ((TRIBE_Building_Object*)target)->field_1c4;
     M_402960(target);
     if (target != 0)
     {
@@ -231,7 +231,7 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
         this->field_59 = 0;
     if (!a3)
     {
-        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
         if (((int)m->run_graphic_CC))
             this->field_40 = ((int)m->run_graphic_CC);
         else
@@ -239,24 +239,24 @@ T_401170::T_401170(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4, int a5,
     }
     if (!a4)
     {
-        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
         this->field_44 = ((int)m->attack_graphic_11c);
     }
     if (!a5)
     {
-        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
         this->field_48 = ((int)m->standing_graphic_18);
     }
     if (a6 == 0.0f)
     {
-        C_vt620E50* m = ((C_vt620E50*)this->unit_08->master_08);
+        RGE_Master_Combat_Object* m = ((RGE_Master_Combat_Object*)this->unit_08->master_08);
         this->field_4c = m->max_range_134;
     }
 }
 #endif
 
 MATCH_FUNC(0x4013E0)
-void C_vt61C524::Dtor_4013E0()
+void RGE_Action_Move_To::Dtor_4013E0()
 {
     *(void**)this = (void*)0x61C524;
     sub_409630();
@@ -268,7 +268,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 struct Id72_4013F0 { char pad[0x72]; short id_72; };
 MATCH_FUNC(0x4013F0)
-void C_vt61C524::Save_4013F0(int fd)
+void RGE_Action_Move_To::Save_4013F0(int fd)
 {
     short id;
     Save_4098D0(fd);
@@ -295,7 +295,7 @@ void C_vt61C524::Save_4013F0(int fd)
 #define T3_FIELDS \
     short type_04;                /* +0x04 */ \
     char pad_06[2]; \
-    C_vt61CE24* unit_08;             /* +0x08 */ \
+    RGE_Action_Object* unit_08;             /* +0x08 */ \
     char pad_0c[0x20 - 0x0c]; \
     float field_20;               /* +0x20 */ \
     float field_24;               /* +0x24 */ \
@@ -310,17 +310,17 @@ void C_vt61C524::Save_4013F0(int fd)
 class T_402E10 : public BActApp {
 public:
     T3_FIELDS
-    T_402E10(C_vt61CE24* unit, int a2, C_vt61CE24* target);
-    void Hook_409AD0(C_vt61CE24* t);
+    T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target);
+    void Hook_409AD0(RGE_Action_Object* t);
     int TargetPoint_403740(float* x, float* y);
 };
 MATCH_FUNC(0x402E10)
-T_402E10::T_402E10(C_vt61CE24* unit, int a2, C_vt61CE24* target) : BActApp(unit, 1), field_40(1)
+T_402E10::T_402E10(RGE_Action_Object* unit, int a2, RGE_Action_Object* target) : BActApp(unit, 1), field_40(1)
 {
     this->type_04 = 3;
     this->field_30 = a2;
-    if (target != 0 && ((C_vt620E50*)target->master_08)->type_04 == 0x50 && ((C_vt627428*)target)->field_1c4 != 0)
-        target = ((C_vt627428*)target)->field_1c4;
+    if (target != 0 && ((RGE_Master_Combat_Object*)target->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)target)->field_1c4 != 0)
+        target = ((TRIBE_Building_Object*)target)->field_1c4;
     Hook_409AD0(target);
     TargetPoint_403740(&this->field_20, &this->field_24);
 }
@@ -362,12 +362,12 @@ void C_vt61C71C::M_402EC0(char a1)
         SetState_4015F0(0xd);
         return;
     }
-    if (((C_vt61CE24*)target_10) == 0 || target_10->CanAttach_DC())
+    if (((RGE_Action_Object*)target_10) == 0 || target_10->CanAttach_DC())
     {
         SetState_4015F0(4);
         return;
     }
-    if (((C_vt620E50*)target_10->master_08)->type_04 == 0x50)
+    if (((RGE_Master_Combat_Object*)target_10->master_08)->type_04 == 0x50)
         ((G402EC0*)g_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
     else
         ((G402EC0*)g_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
@@ -404,9 +404,9 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
     case 4:
     {
         int is50 = 0;
-        if (((C_vt61CE24*)target_10) != 0 && ((C_vt620E50*)target_10->master_08)->type_04 == 0x50)
+        if (((RGE_Action_Object*)target_10) != 0 && ((RGE_Master_Combat_Object*)target_10->master_08)->type_04 == 0x50)
             is50 = 1;
-        if (((C_vt61CE24*)target_10) != 0 && !target_10->CanAttach_DC())
+        if (((RGE_Action_Object*)target_10) != 0 && !target_10->CanAttach_DC())
         {
             if (is50)
                 ((G402EC0*)g_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
@@ -415,7 +415,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
             SetState_4015F0(0xb);
             return;
         }
-        if (((C_vt61CE24*)target_10) != 0 && actor_08->Dist_52B460(((C_vt61CE24*)target_10)) <= task_30->workRange_24 && Complete_403490())
+        if (((RGE_Action_Object*)target_10) != 0 && actor_08->Dist_52B460(((RGE_Action_Object*)target_10)) <= task_30->workRange_24 && Complete_403490())
         {
             SetState_4015F0(1);
             return;
@@ -437,7 +437,7 @@ void C_vt61C71C::SetState_402F50(unsigned char st)
         subActions_34->Prepend_405F00(a);
         a->SetByte_409E10(1);
         a->field_3d = 2;
-        if (!is50 && ((C_vt61CE24*)target_10) != 0)
+        if (!is50 && ((RGE_Action_Object*)target_10) != 0)
         {
             if (r == 1)
                 target_10->M_407C30(targetX_20, targetY_24, target_10->world_z_40, 0, 1, 0);
@@ -557,7 +557,7 @@ char C_vt61C71C::Update_403250()
 // owner-change bookkeeping run, and the action finishes with state 1.
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
-struct Z403490 { char pad_00[0x660]; C_cluster_51FB60* field_660; };
+struct Z403490 { char pad_00[0x660]; RGE_Sound* field_660; };
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class U403490 {
@@ -657,7 +657,7 @@ public:
     virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);
     int id_04;                    // +0x04
     C_vt621200* master_08;           // +0x08
-    C_vt622368* owner_0c;            // +0x0C
+    RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x20 - 0x10];
     int field_20;                 // +0x20
     char pad_24[0x36 - 0x24];
@@ -668,7 +668,7 @@ public:
     short field_4c;               // +0x4C
     char M_52C240(int* x, int* y);
 };
-class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(C_vt627094* t, int a2); };
+class H403490 { public: char pad_00[0x24c]; int field_24c; void SelectAdd_4AD680(RGE_Static_Object* t, int a2); };
 class G403490 {
 public:
     virtual void g_0();
@@ -715,7 +715,7 @@ int C_vt61C71C::Complete_403490()
             }
         }
     }
-    C_vt627094* t = target_10;
+    RGE_Static_Object* t = target_10;
     if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->hp_30)
     {
         g_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
@@ -763,7 +763,7 @@ extern "C" double __cdecl floor(double);
 class S409DE0P { public: float TargetX_409DE0(); float Get_409DF0(); };
 class S406170P { public: S409DE0P* CurrentAction_406170(); };
 #include "ui/C_vt6213C0.hpp"   // folded: Map403740
-struct W403740 { char pad_00[0x34]; C_vt6213C0* map_34; };
+struct W403740 { char pad_00[0x34]; RGE_Map* map_34; };
 struct P403740 { char pad_00[0x8c]; W403740* world_8c; };
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 #include "app/C_vt61CE24.hpp"   // folded: U403740, U_402110
@@ -773,13 +773,13 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
     int b[2];
     int a[2];
     int c[2];
-    if (((C_vt61CE24*)target_10) != 0)
+    if (((RGE_Action_Object*)target_10) != 0)
     {
         if (((T5836B0Units*)target_10->objects_24) != 0 &&
             target_10->master_08->garrison_capacity_30 <= ((T5836B0Units*)target_10->objects_24)->count_4)
         {
             *x = target_10->world_x_38;
-            *y = ((C_vt61CE24*)target_10)->world_y_3c;
+            *y = ((RGE_Action_Object*)target_10)->world_y_3c;
             return 0;
         }
         if (!(target_10->Get_48E2D0() > 0.0f))
@@ -787,10 +787,10 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
         if ((target_10->ActionState_408B90() == 2 || target_10->ActionState_408B90() == 0) &&
             target_10->CanAttach_DC() == 1)
         {
-            C_vt61CE24* u = actor_08;
+            RGE_Action_Object* u = actor_08;
             a[0] = (int)u->world_x_38;
             a[1] = (int)u->world_y_3c;
-            C_vt61CE24* t = ((C_vt61CE24*)target_10);
+            RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
             b[0] = (int)t->world_x_38;
             b[1] = (int)t->world_y_3c;
             int r = u->Line_48E120(a, b, c, 2, 2, 1);
@@ -810,7 +810,7 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
                 return 1;
             }
             *x = target_10->world_x_38;
-            *y = ((C_vt61CE24*)target_10)->world_y_3c;
+            *y = ((RGE_Action_Object*)target_10)->world_y_3c;
             return 0;
         }
         if (target_10->ActionState_408B90() != 0xb && target_10->ActionState_408B90() != 4 &&
@@ -818,11 +818,11 @@ int C_vt61C71C::TargetPoint_403740(float* x, float* y)
         {
 tail:
             *x = target_10->world_x_38;
-            *y = ((C_vt61CE24*)target_10)->world_y_3c;
+            *y = ((RGE_Action_Object*)target_10)->world_y_3c;
             return 0;
         }
-        *x = ((S406170P*)((C_vt61CE24*)target_10)->actions_130)->CurrentAction_406170()->TargetX_409DE0();
-        *y = ((S406170P*)((C_vt61CE24*)target_10)->actions_130)->CurrentAction_406170()->Get_409DF0();
+        *x = ((S406170P*)((RGE_Action_Object*)target_10)->actions_130)->CurrentAction_406170()->TargetX_409DE0();
+        *y = ((S406170P*)((RGE_Action_Object*)target_10)->actions_130)->CurrentAction_406170()->Get_409DF0();
     }
     return 0;
 }
@@ -836,14 +836,14 @@ void C_vt61CB58::M_406330(char a1)
         // Both branches store field_2c directly; field_40 then copies it
         // (VC6 forwards the store through edx).
         if (this->task_30->resIn_14 == 0x10)
-            this->timer_2C = *(float*)(((char *)(((C_vt627094*)this->actor_08)->owner_0c)->attrs) + 0x90);
+            this->timer_2C = *(float*)(((char *)(((RGE_Static_Object*)this->actor_08)->owner_0c)->attrs) + 0x90);
         else
-            this->timer_2C = *(float*)(((char *)(((C_vt627094*)this->actor_08)->owner_0c)->attrs) + 0x160);
+            this->timer_2C = *(float*)(((char *)(((RGE_Static_Object*)this->actor_08)->owner_0c)->attrs) + 0x160);
         this->field_40 = this->timer_2C;
     }
 }
 MATCH_FUNC(0x4095E0)
-C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
+RGE_Action* RGE_Action::D_4095E0(int flags)
 {
     Dtor_409630();
     if (flags & 1)
@@ -854,52 +854,52 @@ C_vt61D2C0* C_vt61D2C0::D_4095E0(int flags)
 // 0x409DE0 (formerly app/free_app.cpp).
 
 MATCH_FUNC(0x409DE0)
-float C_vt61D2C0::TargetX_409DE0()
+float RGE_Action::TargetX_409DE0()
 {
     return this->targetX_20;
 }
 
 MATCH_FUNC(0x409DF0)
-float C_vt61D2C0::TargetY_409DF0()
+float RGE_Action::TargetY_409DF0()
 {
     return this->targetY_24;
 }
 
 MATCH_FUNC(0x409E00)
-float C_vt61D2C0::TargetZ_409E00()
+float RGE_Action::TargetZ_409E00()
 {
     return this->targetZ_28;
 }
 
 MATCH_FUNC(0x409A00)
-short C_vt61D2C0::GetActionType_409A00()
+short RGE_Action::GetActionType_409A00()
 {
     return this->actionType_04;
 }
 
 MATCH_FUNC(0x409A20)
-bool C_vt61D2C0::M_409A20(int unused)
+bool RGE_Action::M_409A20(int unused)
 {
     (void)unused;
     return false;
 }
 
 MATCH_FUNC(0x409A30)
-bool C_vt61D2C0::M_409A30(int a, int b)
+bool RGE_Action::M_409A30(int a, int b)
 {
     (void)a; (void)b;
     return false;
 }
 
 MATCH_FUNC(0x4015E0)
-int C_vt61C524::M_4015E0()
+int RGE_Action_Move_To::M_4015E0()
 {
     SetState_4015F0(1);
     return 1;
 }
 
 MATCH_FUNC(0x402960)
-void C_vt61C524::SetTarget_402960(C_vt627094* a1)
+void RGE_Action_Move_To::SetTarget_402960(RGE_Static_Object* a1)
 {
     if (a1 != this->target_10)
     {
@@ -912,7 +912,7 @@ void C_vt61C524::SetTarget_402960(C_vt627094* a1)
 // The final state choice is a nested `if (r == 0) { out == 1 ? 6 : 0xd; return; } 6`:
 // its codegen order gives the original's eax/edx vtable loads.
 MATCH_FUNC(0x401500)
-void C_vt61C524::M_401500(char a1)
+void RGE_Action_Move_To::M_401500(char a1)
 {
     int out;
     if (((G61C524*)this->actor_08->AI_52BDA0()) == 0)
@@ -926,7 +926,7 @@ void C_vt61C524::M_401500(char a1)
         return;
     }
     if (a1)
-        ((C_vt627844*)this->actor_08)->field_164 = 0;
+        ((TRIBE_Combat_Object*)this->actor_08)->field_164 = 0;
     out = -1;
     int r = M_402230(&out);
     if (r == 2)
@@ -1113,7 +1113,7 @@ public:
 // pickwhatif 2026-12-17: only rr cursor -1 just before the SetState(0xE) vptr (pick 54) matches: one rr pick fewer after the Poll_10 vptr (pure count).
 // WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 5 (baseline), no drop. Case-4 target SetState(0xE) copies fix the pick (orig eax) but leave a visible branch/call (9-13); V_170 tail copy merges away yet duplicate SetState stays visible (9); dead-path copy 10; locals 36.
 WIP_FUNC(0x401930)
-char C_vt61C524::Update_401930()
+char RGE_Action_Move_To::Update_401930()
 {
     timer_2C += ACT->owner_0c->world_8c->rate_a8;
     if (target_10 && targetId_18 == -1)
@@ -1364,13 +1364,13 @@ char C_vt61C524::Update_401930()
 // slot +0x128 <= 0.1): set the target, store its point, state 4.
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 MATCH_FUNC(0x402110)
-int C_vt61C524::Retarget_402110(C_vt61CE24* t, int a2, int a3, int a4)
+int RGE_Action_Move_To::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4)
 {
     if (t != 0)
     {
-        if (((C_vt620E50*)actor_08->master_08)->blast_width_138 > 0.0f && t->master_08->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
-            t = ((C_vt627428*)t)->field_1c4;
-        if (t == (C_vt61CE24*)target_10)
+        if (((RGE_Master_Combat_Object*)actor_08->master_08)->blast_width_138 > 0.0f && t->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->field_1c4)
+            t = ((TRIBE_Building_Object*)t)->field_1c4;
+        if (t == (RGE_Action_Object*)target_10)
         {
             if (state_0c == 4 || state_0c == 5 || state_0c == 11 || state_0c == 6 || state_0c == 7)
                 return 1;
@@ -1412,7 +1412,7 @@ set:
 // the original (96 inline/goto combinations of the 0xD tails had not found it).
 class G402230 { public: char pad_00[0x41c]; W401930* world_41c; };
 MATCH_FUNC(0x402230)
-int C_vt61C524::M_402230(int* out)
+int RGE_Action_Move_To::M_402230(int* out)
 {
     float dist = 3.4028235e38f;
     float x, x2, range, dx, dy, dz, hx, hy, d;
@@ -1563,15 +1563,15 @@ int C_vt61C524::M_402230(int* out)
 #endif
 
 MATCH_FUNC(0x402850)
-void C_vt61C524::M_402850()
+void RGE_Action_Move_To::M_402850()
 {
     if (this->target_10 != 0)
     {
-        ((C_vt627844*)this->actor_08)->Slot_338(this->target_10, this->actor_08);
+        ((TRIBE_Combat_Object*)this->actor_08)->Slot_338(this->target_10, this->actor_08);
         this->field_58 = 0;
         return;
     }
-    ((C_vt627844*)this->actor_08)->Slot_334(this->targetX_20, this->targetY_24, this->targetZ_28, this->actor_08);
+    ((TRIBE_Combat_Object*)this->actor_08)->Slot_334(this->targetX_20, this->targetY_24, this->targetZ_28, this->actor_08);
     this->field_58 = 0;
 }
 
@@ -1583,13 +1583,13 @@ struct E_402890 {
     int f34, f38, f3c, f40;       // +0x34..+0x40
 };
 MATCH_FUNC(0x402890)
-void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
+void RGE_Action_Move_To::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to)
 {
     if (field_40)
     {
         if (from && to && field_40 == from->f34)
             field_40 = to->f34;
-        else if (field_40 == ((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->walk_graphic_C8))
+        else if (field_40 == ((int)(C_cluster_525610*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
             field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
     }
     if (field_44)
@@ -1598,7 +1598,7 @@ void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
             field_44 = to->f38;
         else if (from && to && field_44 == from->f3c)
             field_44 = to->f3c;
-        else if (field_44 == ((int)(C_cluster_525610*)((C_vt620E50*)actor_08->master_08)->attack_graphic_11c))
+        else if (field_44 == ((int)(C_cluster_525610*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
             field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
     }
     if (field_48)
@@ -1615,7 +1615,7 @@ void C_vt61C524::Remap_402890(C_vt620E50* m, E_402890* from, E_402890* to)
 class D61C524 { public: virtual void Delete(int flags); };
 
 MATCH_FUNC(0x409560)
-int C_vt61D2C0::M_409560()
+int RGE_Action::M_409560()
 {
     if (targetX_20 != -1.0f)
         return (unsigned char)actor_08->Sound_52BDB0((int)targetX_20, (int)targetY_24);
@@ -1633,7 +1633,7 @@ extern float g_6611fc;
 class W409600C {
 public:
     char pad_00[4];
-    S589AF0** field_04;   // +0x04
+    RGE_Task** field_04;   // +0x04
 };
 class W409600B {
 public:
@@ -1642,33 +1642,33 @@ public:
 };
 #include "sim/C_vt627094.hpp"   // folded: W409600
 MATCH_FUNC(0x4095A0)
-C_vt61D2C0* C_vt61D2C0::Init_4095A0(int a1, int a2, int a3)
+RGE_Action* RGE_Action::Init_4095A0(int a1, int a2, int a3)
 {
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
     this->field_3d = 0;
     *(void**)this = &g_vt_61D2C0f;
     if (a3 != 0)
-        this->C_vt61D2C0::Load_409660(a1, a2);
+        this->RGE_Action::Load_409660(a1, a2);
     return this;
 }
 MATCH_FUNC(0x409600)
-C_vt61D2C0* C_vt61D2C0::Init_409600(int a1, int a2)
+RGE_Action* RGE_Action::Init_409600(int a1, int a2)
 {
     this->targetId_18 = -1;
     this->target2Id_1C = -1;
     this->field_3d = 0;
     *(void**)this = &g_vt_61D2C0f;
     if (a2 != 0)
-        this->C_vt61D2C0::Init_4097C0((C_vt61CE24*)a1);
+        this->RGE_Action::Init_4097C0((RGE_Action_Object*)a1);
     return this;
 }
 MATCH_FUNC(0x409630)
-void C_vt61D2C0::Dtor_409630()
+void RGE_Action::Dtor_409630()
 {
     *(void**)this = (void*)0x61D2C0;
     this->SetTarget_409AD0(0);
-    this->C_vt61D2C0::SetTarget2_409B50(0);
+    this->RGE_Action::SetTarget2_409B50(0);
     if (this->subActions_34 != 0)
     {
         ((D61C524*)this->subActions_34)->Delete(1);
@@ -1677,23 +1677,23 @@ void C_vt61D2C0::Dtor_409630()
 }
 
 MATCH_FUNC(0x409660)
-int C_vt61D2C0::Load_409660(int fd, int a2)
+int RGE_Action::Load_409660(int fd, int a2)
 {
     short idx;
     this->actionType_04 = 0;
-    this->actor_08 = (C_vt61CE24*)a2;
+    this->actor_08 = (RGE_Action_Object*)a2;
     this->subActions_34 = this->MakeActionList_409810(a2);
     sub_4BE980(fd, &this->state_0c, 1);
     sub_4BE980(fd, &a2, 4);
     if (a2 == -1)
         this->target_10 = 0;
     else
-        this->target_10 = (C_vt627094*)a2;
+        this->target_10 = (RGE_Static_Object*)a2;
     sub_4BE980(fd, &a2, 4);
     if (a2 == -1)
         this->target2_14 = 0;
     else
-        this->target2_14 = (C_vt627094*)a2;
+        this->target2_14 = (RGE_Static_Object*)a2;
     sub_4BE980(fd, &this->targetId_18, 4);
     sub_4BE980(fd, &this->target2Id_1C, 4);
     sub_4BE980(fd, &this->targetX_20, 4);
@@ -1717,7 +1717,7 @@ int C_vt61D2C0::Load_409660(int fd, int a2)
 }
 
 MATCH_FUNC(0x4097C0)
-int C_vt61D2C0::Init_4097C0(C_vt61CE24* a1)
+int RGE_Action::Init_4097C0(RGE_Action_Object* a1)
 {
     this->actionType_04 = 0;
     this->actor_08 = a1;
@@ -1739,16 +1739,16 @@ int C_vt61D2C0::Init_4097C0(C_vt61CE24* a1)
 #ifndef MATCHED_NATIVE
 class N409810 {
 public:
-    N409810(C_vt61CE24* u);
+    N409810(RGE_Action_Object* u);
     int f0, f4, f8;
 };
 #endif
 
 MATCH_FUNC(0x409810)
-C_vt61CAB4* C_vt61D2C0::MakeActionList_409810(int a1)
+RGE_Action_List* RGE_Action::MakeActionList_409810(int a1)
 {
 #ifndef MATCHED_NATIVE
-    return (C_vt61CAB4*)new N409810(this->actor_08);
+    return (RGE_Action_List*)new N409810(this->actor_08);
 #else
     return 0;
 #endif
@@ -1758,10 +1758,10 @@ C_vt61CAB4* C_vt61D2C0::MakeActionList_409810(int a1)
 // ids loaded into them (unit 0x529B40), refresh their ids, and relink the
 // +0x34 list (0x405860).
 #ifndef MATCHED_NATIVE
-class R409880 { public: C_vt61CE24* Relink_529B40(int id); };
+class R409880 { public: RGE_Action_Object* Relink_529B40(int id); };
 class L409880 { public: void Relink_405860(); };
 MATCH_FUNC(0x409880)
-void C_vt61D2C0::Relink_409880()
+void RGE_Action::Relink_409880()
 {
     if (target_10) {
         target_10 = ((R409880*)actor_08)->Relink_529B40((int)target_10);
@@ -1782,7 +1782,7 @@ void C_vt61D2C0::Relink_409880()
 // record id, the sub-action list (0x405880) and the +0x38 master id.
 struct Id72_4098D0 { char pad[0x72]; short id_72; };
 MATCH_FUNC(0x4098D0)
-void C_vt61D2C0::Save_4098D0(int fd)
+void RGE_Action::Save_4098D0(int fd)
 {
     int id;
     short sid;
@@ -1810,7 +1810,7 @@ void C_vt61D2C0::Save_4098D0(int fd)
 // 0x409A40 — slots +0x20/+0x24: drop the +0x10 / +0x14 objects once gone
 // (state >= 7) through slots +0x54 / +0x58.
 MATCH_FUNC(0x409A40)
-bool C_vt61D2C0::Check_409A40()
+bool RGE_Action::Check_409A40()
 {
     if (target_10 && target_10->state_48 >= 7)
         SetTarget_402960(0);
@@ -1829,7 +1829,7 @@ public:
     int count_08;                 // +0x08
 };
 MATCH_FUNC(0x409A80)
-bool C_vt61D2C0::Check_409A80()
+bool RGE_Action::Check_409A80()
 {
     if (target_10 && target_10->state_48 >= 7)
         SetTarget_402960(0);
@@ -1842,11 +1842,11 @@ bool C_vt61D2C0::Check_409A80()
 #endif
 
 MATCH_FUNC(0x409B50)
-void C_vt61D2C0::SetTarget2_409B50(C_vt627094* t)
+void RGE_Action::SetTarget2_409B50(RGE_Static_Object* t)
 {
     if (this->target2_14 != 0 && this->target2_14 != t)
     {
-        C_vt61CE24* u = this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->target2Id_1C);
+        RGE_Action_Object* u = this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->target2Id_1C);
         if (u != 0)
             u->Dec_41A410(this->actor_08);
     }
@@ -1898,7 +1898,7 @@ public:
     virtual void V_1C(O_409BD0* o, E_409BD0* from, E_409BD0* to);
 };
 MATCH_FUNC(0x409BD0)
-void C_vt61D2C0::M_409BD0(O_409BD0* o)
+void RGE_Action::M_409BD0(O_409BD0* o)
 {
     if (task_30 != 0 && o->list_f8 != 0)
     {
@@ -1912,13 +1912,13 @@ void C_vt61D2C0::M_409BD0(O_409BD0* o)
         if (i < 0)
             return;
         E_409BD0* e = items[i];
-        C_vt627094* u = actor_08;
+        RGE_Static_Object* u = actor_08;
         int v = e->Match(((int)u->sprite_10));
         if (v)
             u->SetGraphic_52A380(v);
         V_44(o, (E_409BD0*)task_30, items[i]);
         ((Q_409BD0*)subActions_34)->V_1C(o, (E_409BD0*)task_30, items[i]);
-        task_30 = (S589AF0*)items[i];
+        task_30 = (RGE_Task*)items[i];
         return;
     }
     V_44(o, 0, 0);
@@ -1929,7 +1929,7 @@ void C_vt61D2C0::M_409BD0(O_409BD0* o)
 // 0x409CC0 — action state name (state +0x0C) into buf.
 #include <string.h>
 MATCH_FUNC(0x409CC0)
-void C_vt61D2C0::StateName_409CC0(char* buf)
+void RGE_Action::StateName_409CC0(char* buf)
 {
     switch (state_0c)
     {
@@ -1962,7 +1962,7 @@ void S40SetBulk::SetByte_409E10(unsigned char v)
 }
 
 MATCH_FUNC(0x409E20)
-C_vt627094* C_vt61D2C0::Target_409E20()
+RGE_Static_Object* RGE_Action::Target_409E20()
 {
     if (this->targetId_18 >= 0)
         return this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->targetId_18);
@@ -1971,7 +1971,7 @@ C_vt627094* C_vt61D2C0::Target_409E20()
 
 // 0x409E40 — slot +0x50: the +0x14 target looked up again by its id.
 MATCH_FUNC(0x409E40)
-C_vt627094* C_vt61D2C0::Target2_409E40()
+RGE_Static_Object* RGE_Action::Target2_409E40()
 {
     if (this->target2Id_1C >= 0)
         return this->actor_08->owner_0c->world_8c->GetObject_5EA420(this->target2Id_1C);
@@ -1987,7 +1987,7 @@ C_vt627094* C_vt61D2C0::Target2_409E40()
 // +0x5C point), giving up with state 1 when there is nothing to move to;
 // 6 runs the 0x402230 step; 7 and 1/13/14 restart the actor's 0x40 slot.
 MATCH_FUNC(0x4015F0)
-void C_vt61C524::SetState_4015F0(unsigned char st)
+void RGE_Action_Move_To::SetState_4015F0(unsigned char st)
 {
 #ifndef MATCHED_NATIVE
     subActions_34->Clear_4058C0();
@@ -2044,7 +2044,7 @@ void C_vt61C524::SetState_4015F0(unsigned char st)
         int r = M_402230(&out);
         if (r == 1)
         {
-            ((C_vt627844*)actor_08)->M_435830();
+            ((TRIBE_Combat_Object*)actor_08)->M_435830();
             SetState_4015F0(7);
             return;
         }

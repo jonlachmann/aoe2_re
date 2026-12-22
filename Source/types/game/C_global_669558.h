@@ -2,13 +2,13 @@
 // Regenerate instead of editing; field comments list the other names views used.
 #pragma once
 
-class S424BC0;
+class TDPlayErrorReporter;
 
 class C_global_669558 {
 public:
     int hwnd_0;  // +0x0
     int lastError_4;  // +0x4
-    S424BC0 * Init_424BC0(int);
+    TDPlayErrorReporter * Init_424BC0(int);
     void Post_424BE0(int, int);
     void ReportError_424C20(long, const char *);
     void PostNotify_428460(int);

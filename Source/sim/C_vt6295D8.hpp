@@ -13,16 +13,17 @@ public:
 
 #include "types/app/T_40A480.h"
 
-class C_vt6295D8 {
+// vtable 0x6295D8 (was C_vt6295D8)
+class TribeBuildAIModule {
 public:
     char pad_0_2[0x5C0];
     int f_5c0;  // +0x5C0 aka f5c0
     int tbl_5c4[0x258];           // +0x5C4
     int f24;                      // +0xF24
     int f28;                      // +0xF28
-    C_vt6295D8* Ctor_54FD40(int a1, int a2);
+    TribeBuildAIModule* Ctor_54FD40(int a1, int a2);
     void Init_54FE50();
-    C_vt6295D8* D_54FD90(int flags);   // 0x54FD90 scalar deleting dtor
+    TribeBuildAIModule* D_54FD90(int flags);   // 0x54FD90 scalar deleting dtor
     int Save_40AB40(int file);
     int Save_54FE70(int file);
 };

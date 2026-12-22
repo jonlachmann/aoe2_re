@@ -11,34 +11,35 @@
 #include "game/C_cluster_422460.hpp"
 
 // Edit box at +0x808 (0x4B32E0 returns its text).
-class T6242DCEdit : public C_vt621F6C {
+class T6242DCEdit : public TPanel {
 public:
     char* GetText_4B32E0();
 };
 
-class C_vt6242DC : public C_vt622060 {
+// vtable 0x6242DC (was C_vt6242DC)
+class TRIBE_Screen_Campaign_Editor : public TEasy_Panel {
 public:
     char pad_484[0x7e4 - 0x484];
     unsigned char modified_7e4;      // +0x7E4 campaign modified
     char pad_7E5[0x3];
-    C_vt621F6C *f_7e8;  // +0x7E8 aka field_7e8
-    C_vt621F6C *f_7ec;  // +0x7EC aka field_7ec
-    C_vt621F6C *f_7f0;  // +0x7F0 aka field_7f0
-    C_vt621F6C *f_7f4;  // +0x7F4 aka field_7f4
-    C_pnl_lst* scenario_list_7f8;         // +0x7F8 available scenarios list
-    C_pnl_lst* campaign_list_7fc;         // +0x7FC campaign scenarios list
-    C_vt621F6C *f_800;  // +0x800 aka field_800
-    C_vt621F6C *f_804;  // +0x804 aka field_804
+    TPanel *f_7e8;  // +0x7E8 aka field_7e8
+    TPanel *f_7ec;  // +0x7EC aka field_7ec
+    TPanel *f_7f0;  // +0x7F0 aka field_7f0
+    TPanel *f_7f4;  // +0x7F4 aka field_7f4
+    TListPanel* scenario_list_7f8;         // +0x7F8 available scenarios list
+    TListPanel* campaign_list_7fc;         // +0x7FC campaign scenarios list
+    TPanel *f_800;  // +0x800 aka field_800
+    TPanel *f_804;  // +0x804 aka field_804
     T6242DCEdit* name_edit_808;       // +0x808 campaign name edit box
-    C_vt621F6C* cancel_btn_80c;        // +0x80C cancel button
-    C_vt621F6C* exit_btn_810;        // +0x810 exit button
-    C_vt621F6C* save_btn_814;        // +0x814 save button
-    C_vt621F6C* add_btn_818;        // +0x818 add button
-    C_vt621F6C* remove_btn_81c;        // +0x81C remove button
-    C_vt621F6C* up_btn_820;        // +0x820 move-up button
-    C_vt621F6C* down_btn_824;        // +0x824 move-down button
-    C_vt622744* campaign_drop_828;        // +0x828 campaign drop-down
-    C_cluster_422460* campaign_82c;  // +0x82C open campaign
+    TPanel* cancel_btn_80c;        // +0x80C cancel button
+    TPanel* exit_btn_810;        // +0x810 exit button
+    TPanel* save_btn_814;        // +0x814 save button
+    TPanel* add_btn_818;        // +0x818 add button
+    TPanel* remove_btn_81c;        // +0x81C remove button
+    TPanel* up_btn_820;        // +0x820 move-up button
+    TPanel* down_btn_824;        // +0x824 move-down button
+    TDropDownPanel* campaign_drop_828;        // +0x828 campaign drop-down
+    TCampaignFile* campaign_82c;  // +0x82C open campaign
 
     void FillCampaigns_4D4600();
     void FillScenarios_4D4710();
@@ -50,8 +51,8 @@ public:
     void Remove_4D4CE0();
     void MoveUp_4D4D60();
     void MoveDown_4D4E00();
-    int Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4); // slot +0xC4
+    int Notify_4D4EB0(TPanel* who, int code, int a3, int a4); // slot +0xC4
     int YesNoDialog_4A6090(char* text, char* name, int w, int h);          // yes/no dialog
     int M_4D5340();
-    C_vt6242DC* D_4D4460(int flags);   // 0x4D4460 scalar deleting dtor
+    TRIBE_Screen_Campaign_Editor* D_4D4460(int flags);   // 0x4D4460 scalar deleting dtor
 };

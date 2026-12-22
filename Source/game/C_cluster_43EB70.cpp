@@ -125,15 +125,15 @@ int T43EB70::AddGroup_43EC50(int* ids, int n)
 #include "ui/C_vt622368.hpp"
 #include "gfx/C_vt620A64.hpp"
 extern float g_651144;
-static inline C_vt62D238* W43ECC0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W43ECC0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x43ECC0)
 void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6)
 {
     int list[40];
     int group[40];
     int i, j;
-    C_vt61CE24* obj;
-    C_vt622368* player;
+    RGE_Action_Object* obj;
+    RGE_Player* player;
 
     Other_43EB90();
     if (!ids || n <= 0)
@@ -168,7 +168,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             for (j = 0; j < n; j++) {
                 if (list[j] == -1)
                     continue;
-                C_vt61CE24* o = W43ECC0()->GetObject_5EA420(list[j]);
+                RGE_Action_Object* o = W43ECC0()->GetObject_5EA420(list[j]);
                 if (!o)
                     continue;
                 int gid2 = o->group_id_78;
@@ -217,7 +217,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
             if (r < m->r_2C)
                 r = m->r_2C;
             if (target) {
-                if (obj->Dist_52B460((C_vt627094*)target) > r)
+                if (obj->Dist_52B460((RGE_Static_Object*)target) > r)
                     continue;
             } else {
                 if (x == -1.0f)
@@ -241,12 +241,12 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
         for (i = 0; i < n; i++) {
             if (list[i] == -1)
                 continue;
-            C_vt61CE24* a = W43ECC0()->GetObject_5EA420(list[i]);
+            RGE_Action_Object* a = W43ECC0()->GetObject_5EA420(list[i]);
             int cnt = 1;
             for (j = 0; j < n; j++) {
                 if (list[j] == -1 || list[j] == a->id_04)
                     continue;
-                C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
+                RGE_Action_Object* b = W43ECC0()->GetObject_5EA420(list[j]);
                 short ca = a->master_08->cls_16;
                 if ((ca == 4 || ca == 0x3a) && b->master_08->cls_16 != 4 && b->master_08->cls_16 != 0x3a)
                     continue;
@@ -278,11 +278,11 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
         int cnt = 1;
         group[0] = bestId;
         list[bestIdx] = -1;
-        C_vt61CE24* a = W43ECC0()->GetObject_5EA420(bestId);
+        RGE_Action_Object* a = W43ECC0()->GetObject_5EA420(bestId);
         for (j = 0; j < n; j++) {
             if (list[j] == -1 || list[j] == bestId)
                 continue;
-            C_vt61CE24* b = W43ECC0()->GetObject_5EA420(list[j]);
+            RGE_Action_Object* b = W43ECC0()->GetObject_5EA420(list[j]);
             short ca = a->master_08->cls_16;
             if ((ca == 4 || ca == 0x3a) && b->master_08->cls_16 != 4 && b->master_08->cls_16 != 0x3a)
                 continue;
@@ -324,13 +324,13 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
 #include "gfx/S440A20.hpp"
 static inline float Z43F460(const Vector3& v) { return v.z; }
 MATCH_FUNC(0x43F460)
-void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable, C_vt629C5C* ai)
+void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable, TribeTacticalAIModule* ai)
 {
     int list[40];
     int group[40];
     int i, j;
-    C_vt61CE24* a;
-    C_vt61CE24* b;
+    RGE_Action_Object* a;
+    RGE_Action_Object* b;
     Other_43EB90();
     if (units->count_04 <= 0)
         return;
@@ -339,7 +339,7 @@ void T43EB70::Cluster_43F460(S440A20* units, int keep, float radius, char usable
     a = W43ECC0()->GetObject_5EA420((int)units->data_00[0]);
     if (!a)
         return;
-    C_vt622368* player = a->owner_0c;
+    RGE_Player* player = a->owner_0c;
     if (!player)
         return;
     field_00 = player->player_id;

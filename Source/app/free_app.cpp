@@ -36,7 +36,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x41A3B0)
 void C_vt61DA40::M_41A3B0(int a1)
 {
-    ((C_vt627094*)this)->Save_529B90(a1);
+    ((RGE_Static_Object*)this)->Save_529B90(a1);
     sub_4BEBD0(a1, (char*)this + 0xa4, 4);
 }
 

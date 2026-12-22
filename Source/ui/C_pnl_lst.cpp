@@ -43,7 +43,7 @@ public:
 // install the 0x622744 vtable, zero the child pointers/geometry/colour block,
 // set the +0xF2 mode byte to 6, +0x144 = 1, +0x158 = white, +0x168 = 2.
 MATCH_FUNC(0x4B1230)
-C_vt622744* C_vt622744::Ctor_4B1230()
+TDropDownPanel* TDropDownPanel::Ctor_4B1230()
 {
     Hook_4A0270();
     *(int*)this = 0x622744;
@@ -132,7 +132,7 @@ public:
     void Other_4b1310();
 };
 MATCH_FUNC(0x4B12F0)
-C_vt622744* C_vt622744::D_4B12F0(int flags)
+TDropDownPanel* TDropDownPanel::D_4B12F0(int flags)
 {
     ((Td4b1310*)this)->Other_4b1310();
     if (flags & 1)
@@ -155,7 +155,7 @@ C_vt622744_4B1310::~C_vt622744_4B1310()
 // scroll bar (+0x104), link the scroll bar to the list and lay them out with
 // 0x4B1E60(1). Returns 1, 0 when any allocation/setup fails.
 MATCH_FUNC(0x4B1390)
-int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int TDropDownPanel::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                          unsigned char a9, int a10, int a11, int a12, int a13, int a14,
                          short a15, int a16, int a17, int a18, int a19, int a20,
                          int* a21, int a22, int a23, int a24, int a25, int a26, int a27,
@@ -175,7 +175,7 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
     *(int*)&field_13c = a9;
     Setup_4A0460(a1, a2, a10, a11, a12, a13, 0);
     T4B1390Txt* txt = new T4B1390Txt;
-    text_f8 = (C_pnl_txt*)txt;
+    text_f8 = (TTextPanel*)txt;
     if (txt == 0)
         return 0;
     if (!txt->Setup_4BA310(a1, this, 0, 0, text_w_110, text_h_114, a3, a4, a5, 0,
@@ -183,13 +183,13 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
         return 0;
     text_f8->SetAlign_4BB9E0(0, 1);
     T4B1390Btn* btn = new T4B1390Btn(this);
-    button_fc = (C_pnl_btn*)btn;
+    button_fc = (TButtonPanel*)btn;
     if (btn == 0)
         return 0;
     if (!btn->Setup_4AF2E0(a1, this, 0, 0, btn_w_118, btn_h_11c, 6, 0, 1, 0))
         return 0;
     T4B1390Lst* lst = new T4B1390Lst;
-    list_100 = (C_pnl_lst*)lst;
+    list_100 = (TListPanel*)lst;
     if (lst == 0)
         return 0;
     if (!lst->Setup_4BA390(a1, this, 0, 0, list_w_120, list_h_124, a3, a4, a5, 0,
@@ -199,7 +199,7 @@ int C_vt622744::Setup_4B1390(int a1, int a2, int a3, int a4, int a5, int a6, int
     list_100->SetActive_14(0);
     ((T4B1390Lst*)list_100)->M_4BCE70(row_base_10c);
     T4B1390Scb* scb = new T4B1390Scb;
-    scrollbar_104 = (C_pnl_scbr*)scb;
+    scrollbar_104 = (TScrollBarPanel*)scb;
     if (scb == 0)
         return 0;
     if (!scb->Setup_4B88B0(render_area_20, this, 0, 0, scroll_w_128, list_h_124, g_662be0,
@@ -226,11 +226,11 @@ void __cdecl sub_4B1700()
 // panel (slot +0x30), the button (0x4AFAA0), the list (slot +0x30) and the
 // scroll bar (0x4B9470).
 MATCH_FUNC(0x4B1710)
-void C_vt622744::Redraw_4B1710()
+void TDropDownPanel::Redraw_4B1710()
 {
     if (render_area_20 && visible_70 && active_6c)
     {
-        int fit = ((C_pnl_txt*)list_100)->GetVisibleLines_4BCE50();
+        int fit = ((TTextPanel*)list_100)->GetVisibleLines_4BCE50();
         if (list_100->GetLineCount_4BCE40() > fit)
             scrollbar_104->SetActive_14(1);
         else
@@ -251,7 +251,7 @@ void C_vt622744::Redraw_4B1710()
 // closes it (0x4B1E60(1)) and re-selects the current row. Otherwise the base
 // 0x4A16C0 handles it.
 MATCH_FUNC(0x4B17C0)
-int C_vt622744::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
+int TDropDownPanel::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
 {
     if (tab_stop_74 && parent_40)
         parent_40->SetCurrChild_4A1DD0(this);
@@ -275,7 +275,7 @@ int C_vt622744::MouseDown_4B17C0(int button, int x, int y, int ctrl, int shift)
 
 // 0x4B1870 — mouse-move override: forwards to the base 0x4A1830.
 MATCH_FUNC(0x4B1870)
-int C_vt622744::MouseMove_4B1870(int x, int y, int ctrl, int shift)
+int TDropDownPanel::MouseMove_4B1870(int x, int y, int ctrl, int shift)
 {
     return MouseMove_4A1830(x, y, ctrl, shift);
 }
@@ -285,7 +285,7 @@ int C_vt622744::MouseMove_4B1870(int x, int y, int ctrl, int shift)
 // 0x4A1500, and an open list that lost the focus copies the selected row into
 // the text panel, closes and notifies the parent (slot +0xC4).
 MATCH_FUNC(0x4B1890)
-int C_vt622744::Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift)
+int TDropDownPanel::Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift)
 {
     if (have_focus_78 && (key == 0x28 || key == 0x26) && drop_state_108 == 1) {
         SetDropState_4B1E60(2);
@@ -297,7 +297,7 @@ int C_vt622744::Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift)
     }
     int r = Key_4A1500(key, a5, alt, ctrl, shift);
     if (drop_state_108 == 2 && have_focus_78 == 0) {
-        ((C_pnl_lst*)text_f8)->SetTextLines_FC(list_100->GetCurLineValue_4BD490(), 0);
+        ((TListPanel*)text_f8)->SetTextLines_FC(list_100->GetCurLineValue_4BD490(), 0);
         SetDropState_4B1E60(1);
         if (parent_40)
             parent_40->Notify_C4(this, 0, 0, 0);
@@ -309,7 +309,7 @@ int C_vt622744::Key_4B1890(unsigned key, int a5, int alt, int ctrl, int shift)
 // closed list; code 3 (or 2 with id2 == 1) from the list selects row id1,
 // copies its text, closes and notifies the parent. Always ends in 0x4A1BE0.
 MATCH_FUNC(0x4B1970)
-int C_vt622744::Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2)
+int TDropDownPanel::Notify_4B1970(TPanel* who, int code, int id1, int id2)
 {
     if (who == button_fc) {
         if (code == 2 && drop_state_108 == 1)
@@ -317,7 +317,7 @@ int C_vt622744::Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2)
     } else if (who == list_100) {
         if (code == 3 || (code == 2 && id2 == 1)) {
             row_base_10c = (short)id1;
-            ((C_pnl_lst*)text_f8)->SetTextLines_FC(
+            ((TListPanel*)text_f8)->SetTextLines_FC(
                 (int)list_100->GetLineText_11C(row_base_10c), 0);
             SetDropState_4B1E60(1);
             if (parent_40)
@@ -332,7 +332,7 @@ int C_vt622744::Notify_4B1970(C_vt621F6C* who, int code, int id1, int id2)
 // re-runs 0x4B1E60(0)/(1); mode 2 puts the list below the text row and
 // re-runs 0x4B1E60(1)/(2).
 MATCH_FUNC(0x4B1A20)
-void C_vt622744::Resize_4B1A20(int a1, int a2, int a3, int a4)
+void TDropDownPanel::Resize_4B1A20(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
     if (drop_state_108 == 1)
@@ -352,7 +352,7 @@ void C_vt622744::Resize_4B1A20(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4B1AE0)
-void C_vt622744::M_4B1AE0(int v)
+void TDropDownPanel::M_4B1AE0(int v)
 {
     field_168 = v;
     if (text_f8 != 0)
@@ -363,7 +363,7 @@ void C_vt622744::M_4B1AE0(int v)
 }
 
 MATCH_FUNC(0x4B1AB0)
-void C_vt622744::SetTextColors_4B1AB0(int a1, int a2)
+void TDropDownPanel::SetTextColors_4B1AB0(int a1, int a2)
 {
     field_158 = a1;
     field_15c = a2;
@@ -372,7 +372,7 @@ void C_vt622744::SetTextColors_4B1AB0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4B1E00)
-void C_vt622744::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
+void TDropDownPanel::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (button_fc != 0)
     {
@@ -386,7 +386,7 @@ void C_vt622744::M_4B1E00(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 
 MATCH_FUNC(0x4B1B10)
-void C_vt622744::M_4B1B10(int v)
+void TDropDownPanel::M_4B1B10(int v)
 {
     field_140 = v;
     if (text_f8 != 0)
@@ -398,7 +398,7 @@ void C_vt622744::M_4B1B10(int v)
 }
 
 MATCH_FUNC(0x4B1B40)
-void C_vt622744::M_4B1B40(int v)
+void TDropDownPanel::M_4B1B40(int v)
 {
     field_144 = v;
     if (text_f8 != 0)
@@ -496,7 +496,7 @@ public:
                           unsigned char c3, unsigned char c4, unsigned char c5);
 };
 MATCH_FUNC(0x4B1B80)
-void C_vt622744::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
+void TDropDownPanel::SetColorScheme_4B1B80(int mode, int a2, int a3, int a4,
                           int a5, int a6, int a7)
 {
     scheme_14c = mode;
@@ -665,9 +665,9 @@ struct T4B1E60Area {
 // matches). The named self symbol and its one load shift the CSE temp ids so +0x110 keys first (the
 // SIB rule in this file's W10 note).
 MATCH_FUNC(0x4B1E60)
-void C_vt622744::SetDropState_4B1E60(int v)
+void TDropDownPanel::SetDropState_4B1E60(int v)
 {
-    C_vt622744* self = this;
+    TDropDownPanel* self = this;
     if (v == drop_state_108)
         return;
     T4B1E60Pnl* parent = (T4B1E60Pnl*)parent_40;
@@ -876,7 +876,7 @@ void C_vt622744::SetDropState_4B1E60(int v)
 }
 
 MATCH_FUNC(0x4B2910)
-int C_vt622744::AddText_4B2910(char* a1, int a2)
+int TDropDownPanel::AddText_4B2910(char* a1, int a2)
 {
     if (list_100 != 0)
         list_100->AddLine_4BCF90((int)a1, a2, 0);
@@ -887,7 +887,7 @@ int C_vt622744::AddText_4B2910(char* a1, int a2)
 // 0x4B2940 — forward the pair to the +0x100 owner's 0x4BCFE0 row-capture path,
 // or 0 when no owner is attached.
 MATCH_FUNC(0x4B2940)
-int C_vt622744::AddString_4B2940(int a1, int a2)
+int TDropDownPanel::AddString_4B2940(int a1, int a2)
 {
     if (list_100 != 0)
         return ((C_cluster_4BAE20*)list_100)->AppendLineId_4BCFE0(a1, a2);
@@ -898,7 +898,7 @@ int C_vt622744::AddString_4B2940(int a1, int a2)
 // 0x4B26F0 / 0x4B29F0 / 0x4B2A50 — zero-argument forwarders through the
 // +0x100 child pointer, zero when the child is absent.
 MATCH_FUNC(0x4B26F0)
-int C_vt622744::M_4B26F0()
+int TDropDownPanel::M_4B26F0()
 {
     if (this->list_100)
         return this->list_100->GetLineCount_4BCE40();
@@ -907,7 +907,7 @@ int C_vt622744::M_4B26F0()
 
 // 0x4B2710 — return the +0x100 owner's 0x4BCE60 row word, or 0 when no owner.
 MATCH_FUNC(0x4B2710)
-int C_vt622744::M_4B2710()
+int TDropDownPanel::M_4B2710()
 {
     if (list_100 != 0)
         return list_100->GetCurLine_4BCE60();
@@ -919,7 +919,7 @@ int C_vt622744::M_4B2710()
 // dispatch owner slot +0x11C with that row and pass the result + 0 to the
 // chain's slot +0xFC.
 MATCH_FUNC(0x4B2740)
-void C_vt622744::M_4B2740(int a1)
+void TDropDownPanel::M_4B2740(int a1)
 {
     if (list_100 != 0)
     {
@@ -927,14 +927,14 @@ void C_vt622744::M_4B2740(int a1)
         short v = (short)list_100->GetSelection_4BD3E0();
         row_base_10c = v;
         if (text_f8 != 0)
-            ((C_pnl_lst*)text_f8)->SetTextLines_FC(
+            ((TListPanel*)text_f8)->SetTextLines_FC(
                 (int)list_100->GetLineText_11C(v), 0);
     }
 }
 
 // 0x4B27A0 — the list's 0x4BCE80 value, or 0 when there is no list.
 MATCH_FUNC(0x4B27A0)
-int C_vt622744::M_4B27A0()
+int TDropDownPanel::M_4B27A0()
 {
     if (list_100 != 0)
         return list_100->GetCurLineValueThunk_4BCE80();
@@ -945,13 +945,13 @@ int C_vt622744::M_4B27A0()
 // when the +0xF8 chain exists dispatch owner 0x4BD490 and pass the result + 0
 // to the chain's slot +0xFC.
 MATCH_FUNC(0x4B2860)
-void C_vt622744::SelectByText_4B2860(char* a1)
+void TDropDownPanel::SelectByText_4B2860(char* a1)
 {
     if (list_100 != 0)
     {
         list_100->SelectByText_4BCED0((int)a1);
         if (text_f8 != 0)
-            ((C_pnl_lst*)text_f8)->SetTextLines_FC(
+            ((TListPanel*)text_f8)->SetTextLines_FC(
                 list_100->GetCurLineValue_4BD490(), 0);
     }
 }
@@ -959,7 +959,7 @@ void C_vt622744::SelectByText_4B2860(char* a1)
 // 0x4B2970 — dispatch the three args (plus a 0) to the +0x100 owner's
 // 0x4BD000 path, or 0 when no owner.
 MATCH_FUNC(0x4B2970)
-int C_vt622744::M_4B2970(int a1, int a2, int a3)
+int TDropDownPanel::M_4B2970(int a1, int a2, int a3)
 {
     if (list_100 != 0)
         return list_100->InsertLineText_4BD000(a1, a2, a3, 0);
@@ -969,7 +969,7 @@ int C_vt622744::M_4B2970(int a1, int a2, int a3)
 // 0x4B29A0 — dispatch the three args (plus a 0) to the +0x100 owner's
 // 0x4BD260 path, or 0 when no owner.
 MATCH_FUNC(0x4B29A0)
-int C_vt622744::M_4B29A0(int a1, int a2, int a3)
+int TDropDownPanel::M_4B29A0(int a1, int a2, int a3)
 {
     if (list_100 != 0)
         return list_100->InsertLineId_4BD260(a1, a2, a3, 0);
@@ -978,7 +978,7 @@ int C_vt622744::M_4B29A0(int a1, int a2, int a3)
 
 // 0x4B2A70 — call the +0x100 row owner's slot +0x11C with a1, or 0.
 MATCH_FUNC(0x4B2A70)
-int C_vt622744::M_4B2A70(int a1)
+int TDropDownPanel::M_4B2A70(int a1)
 {
     if (list_100 != 0)
         return (int)list_100->GetLineText_11C(a1);
@@ -989,7 +989,7 @@ int C_vt622744::M_4B2A70(int a1)
 // update, then clear the +0xF8 child's links. The catalog's 0x4B27DF entry is
 // this function's tail (the child call after the null test).
 MATCH_FUNC(0x4B27C0)
-void C_vt622744::SetTabLinks_4B27C0(C_vt621F6C* prev, C_vt621F6C* next)
+void TDropDownPanel::SetTabLinks_4B27C0(TPanel* prev, TPanel* next)
 {
     SetTabLinks_4A2040((int)prev, (int)next);
     if (text_f8 != 0)
@@ -1004,7 +1004,7 @@ public:
 
 
 MATCH_FUNC(0x4B27F0)
-void C_vt622744::M_4B27F0(int v)
+void TDropDownPanel::M_4B27F0(int v)
 {
     if (list_100 != 0)
         list_100->bulkAdd_174 = v;
@@ -1015,21 +1015,21 @@ void C_vt622744::M_4B27F0(int v)
 // exists, dispatch owner slot +0x11C with the row: its returned pointer goes to
 // the chain object's +0xFC slot together with 0.
 MATCH_FUNC(0x4B2810)
-void C_vt622744::SelectByValue_4B2810(int v)
+void TDropDownPanel::SelectByValue_4B2810(int v)
 {
     this->row_base_10c = (short)v;
     if (list_100 != 0)
     {
         list_100->SetCurLine_4BCEB0((short)v);
         if (text_f8 != 0)
-            ((C_pnl_lst*)text_f8)->SetTextLines_FC(
+            ((TListPanel*)text_f8)->SetTextLines_FC(
                 (int)list_100->GetLineText_11C(v), 0);
     }
 }
 
 #include "ui/C_cluster_4BD5A0.hpp"
 MATCH_FUNC(0x4B2AB0)
-int C_vt622744::M_4B2AB0(int a1)
+int TDropDownPanel::M_4B2AB0(int a1)
 {
     if (this->list_100)
         return this->list_100->GetLineValue_4BD5B0(a1);
@@ -1039,7 +1039,7 @@ int C_vt622744::M_4B2AB0(int a1)
 // 0x4B2AD0 — clear through the +0x100 owner's slot +0x120, then re-seat the row
 // base with 0x4B2810(0).
 MATCH_FUNC(0x4B2AD0)
-void C_vt622744::Clear_4B2AD0()
+void TDropDownPanel::Clear_4B2AD0()
 {
     if (list_100 != 0)
         list_100->Clear_4BD5E0();
@@ -1052,7 +1052,7 @@ void C_vt622744::Clear_4B2AD0()
 // show the button and restore the +0x14C mode, +0x158/+0x15C colours, +0x168
 // value and the text width.
 MATCH_FUNC(0x4B2AF0)
-void C_vt622744::SetHighlight_4B2AF0(int v)
+void TDropDownPanel::SetHighlight_4B2AF0(int v)
 {
     if (v == (int)highlight_148)
         return;
@@ -1077,7 +1077,7 @@ void C_vt622744::SetHighlight_4B2AF0(int v)
 }
 
 MATCH_FUNC(0x4B2A90)
-int C_vt622744::M_4B2A90()
+int TDropDownPanel::M_4B2A90()
 {
     return list_100 ? list_100->GetSelectedValue_4BD5A0() : 0;
 }
@@ -1088,7 +1088,7 @@ public:
     int RemoveLine_4BD310(int a1);
 };
 MATCH_FUNC(0x4B29D0)
-int C_vt622744::M_4B29D0(int a1)
+int TDropDownPanel::M_4B29D0(int a1)
 {
     if (this->list_100)
         return this->list_100->RemoveLine_4BD310(a1);
@@ -1096,7 +1096,7 @@ int C_vt622744::M_4B29D0(int a1)
 }
 
 MATCH_FUNC(0x4B29F0)
-int C_vt622744::M_4B29F0()
+int TDropDownPanel::M_4B29F0()
 {
     if (this->list_100)
         return this->list_100->GetSelection_4BD3E0();
@@ -1105,7 +1105,7 @@ int C_vt622744::M_4B29F0()
 
 #include "ui/S4BD400.hpp"   // S4BD400 / Tc4BD400
 MATCH_FUNC(0x4B2A10)
-int C_vt622744::M_4B2A10(int a1)
+int TDropDownPanel::M_4B2A10(int a1)
 {
     if (this->list_100)
         return this->list_100->FindValue_4BD400(a1);
@@ -1117,7 +1117,7 @@ public:
     int FindText_4BD430(int a1);
 };
 MATCH_FUNC(0x4B2A30)
-int C_vt622744::M_4B2A30(int a1)
+int TDropDownPanel::M_4B2A30(int a1)
 {
     if (this->list_100)
         return ((Tc4BD430*)this->list_100)->FindText_4BD430(a1);
@@ -1125,7 +1125,7 @@ int C_vt622744::M_4B2A30(int a1)
 }
 
 MATCH_FUNC(0x4B2A50)
-char* C_vt622744::GetSelectedText_4B2A50()
+char* TDropDownPanel::GetSelectedText_4B2A50()
 {
     return list_100 ? (char*)list_100->GetCurLineValue_4BD490() : 0;
 }
@@ -1138,13 +1138,13 @@ extern void (__stdcall *cv_61c06c)(int a1, int a2);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);
 extern void (__stdcall *cv_61C074)(int a1, int a2);
 MATCH_FUNC(0x4B6330)
-void C_pnl_lst::Draw_4B6330()
+void TListPanel::Draw_4B6330()
 {
     int i = 0;
     need_redraw_38 = 0;
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return;
-    ((C_pnl_txt*)this)->DrawBackground_4BC360();
+    ((TTextPanel*)this)->DrawBackground_4BC360();
     BeginDraw_28(i);
     int dc = render_area_20->GetDC_45FE50(0x653724);
     if (dc != 0)
@@ -1196,7 +1196,7 @@ void C_pnl_lst::Draw_4B6330()
             render_area_20->Unlock_45FE10(0x653724);
     }
 done:
-    ((C_pnl_txt*)this)->DrawBorder_4BC560();
+    ((TTextPanel*)this)->DrawBorder_4BC560();
     DrawHighlightBar_4B6560();
     EndDraw_2C();
 }
@@ -1211,7 +1211,7 @@ done:
 // original are dupB copies of that 20-byte exit block, so ebp/edi are saved
 // only inside the if (late push).
 MATCH_FUNC(0x4B6560)
-void C_pnl_lst::DrawHighlightBar_4B6560()
+void TListPanel::DrawHighlightBar_4B6560()
 {
     int rect[4];
     if (drawHighlight_1bc && curLine_104 >= topLine_100 && curLine_104 <= bottomLine_102)
@@ -1279,7 +1279,7 @@ int S4BGetBulk::Get_4B67E0()
 // 0x4B67F0 — focus (slot +0xD0): base focus, then tell the parent (code 1)
 // the selected row when focused.
 MATCH_FUNC(0x4B67F0)
-void C_pnl_lst::Focus_4B67F0(int on)
+void TListPanel::Focus_4B67F0(int on)
 {
     Focus_4A1E20(on);
     if (have_focus_78 != 0 && parent_40 != 0 && curLine_104 > -1 && curLine_104 < lineCount_fc)
@@ -1287,7 +1287,7 @@ void C_pnl_lst::Focus_4B67F0(int on)
 }
 
 MATCH_FUNC(0x4B6840)
-int C_pnl_lst::HasValue_4B6840(int v)
+int TListPanel::HasValue_4B6840(int v)
 {
     return sub_4BCF50(v) >= 0;
 }
@@ -1308,7 +1308,7 @@ int S4BCE50::GetVisibleLines_4BCE50()
 
 // 0x4BCE60 — sign-extended read of the +0x104 row word.
 MATCH_FUNC(0x4BCE60)
-int C_pnl_lst::GetCurLine_4BCE60()
+int TListPanel::GetCurLine_4BCE60()
 {
     return curLine_104;
 }
@@ -1328,7 +1328,7 @@ void S4BCEA0::Set_4BCEA0(unsigned short v)
 }
 
 MATCH_FUNC(0x4BCEB0)
-void C_pnl_lst::SetCurLine_4BCEB0(short v)
+void TListPanel::SetCurLine_4BCEB0(short v)
 {
     curLine_104 = v;
     UpdateScroll_4BBD30(1);
@@ -1339,7 +1339,7 @@ void C_pnl_lst::SetCurLine_4BCEB0(short v)
 extern "C" int __cdecl strcmp(const char* a, const char* b);
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BCED0)
-void C_pnl_lst::SelectByText_4BCED0(int a1)
+void TListPanel::SelectByText_4BCED0(int a1)
 {
     int sel = curLine_104;
     int i = 0;
@@ -1366,14 +1366,14 @@ int __stdcall sub_4BCE70(__int16 a1)
 
 // 0x4BCE80 — alternate entry thunk: tail-jump to the 0x4BD490 slot dispatcher.
 MATCH_FUNC(0x4BCE80)
-int C_pnl_lst::GetCurLineValueThunk_4BCE80()
+int TListPanel::GetCurLineValueThunk_4BCE80()
 {
     return GetCurLineValue_4BD490();
 }
 
 // 0x4BD3E0 — -1 when the +0xFC row word is 0, else the signed +0x104 word.
 MATCH_FUNC(0x4BD3E0)
-int C_pnl_lst::GetSelection_4BD3E0()
+int TListPanel::GetSelection_4BD3E0()
 {
     if (lineCount_fc == 0)
         return -1;
@@ -1382,7 +1382,7 @@ int C_pnl_lst::GetSelection_4BD3E0()
 
 // 0x4BD490 — dispatch the +0x104 row word through virtual slot +0x11C.
 MATCH_FUNC(0x4BD490)
-int C_pnl_lst::GetCurLineValue_4BD490()
+int TListPanel::GetCurLineValue_4BD490()
 {
     return (int)GetLineText_11C(curLine_104);
 }
@@ -1391,7 +1391,7 @@ int C_pnl_lst::GetCurLineValue_4BD490()
 // +0x662BE0 registration when +0x150 is clear or re-add each element of an
 // incoming array for the short count.
 MATCH_FUNC(0x4BAE20)
-void C_pnl_lst::SetTextArray_4BAE20(int* a1, short a2)
+void TListPanel::SetTextArray_4BAE20(int* a1, short a2)
 {
     ClearLines_120();
     if (a2 == 0)
@@ -1412,7 +1412,7 @@ void C_pnl_lst::SetTextArray_4BAE20(int* a1, short a2)
 
 #include "ui/C_pnl_lst.hpp"
 MATCH_FUNC(0x4B59D0)
-C_pnl_lst* C_pnl_lst::D_4B59D0(int flags)
+TListPanel* TListPanel::D_4B59D0(int flags)
 {
     (this)->Destroy_4B59F0();
     if (flags & 1)
@@ -1426,7 +1426,7 @@ public:
     void Other_4BA100();
 };
 MATCH_FUNC(0x4B59F0)
-void C_pnl_lst::Destroy_4B59F0()
+void TListPanel::Destroy_4B59F0()
 {
     *(void**)this = (void*)0x622B50;
     ((T4BA100*)this)->Other_4BA100();
@@ -1441,7 +1441,7 @@ void S4BSetBulk::SetInt_4B5A00(int v)
 // 0x4B5A10 — set the +0x19C display mode from the seven-case argument, forward
 // all seven arguments to 0x4BBC20, then activate +0x198 once with 0x4BBD30.
 MATCH_FUNC(0x4B5A10)
-void C_pnl_lst::SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void TListPanel::SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     switch (a1)
     {
@@ -1476,7 +1476,7 @@ void C_pnl_lst::SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6, 
 // set re-sync +0x104 from the +0x100 word and dispatch the 3-arg slot 3 call,
 // otherwise re-sync from the +0x102 word and dispatch slot 2.
 MATCH_FUNC(0x4B5AB0)
-int C_pnl_lst::Tick_4B5AB0()
+int TListPanel::Tick_4B5AB0()
 {
     M_4A1160();
     if (autoScrollUp_1b4 == 0 && autoScrollDown_1b8 == 0)
@@ -1507,7 +1507,7 @@ int C_pnl_lst::Tick_4B5AB0()
 // short-argument 0x4BBF20 setter with the original +0x100 word, then notify
 // slot +0x20 with 1.
 MATCH_FUNC(0x4B5690)
-void C_pnl_lst::ResyncLines_4B5690()
+void TListPanel::ResyncLines_4B5690()
 {
     short old100 = topLine_100;
     short old104 = curLine_104;
@@ -1525,7 +1525,7 @@ void C_pnl_lst::ResyncLines_4B5690()
 // 0x4BA310 — sixteen-argument sibling of 0x4BA390: fill a four-int temporary
 // with a7 and forward to 0x4BA190.
 MATCH_FUNC(0x4BA310)
-void C_pnl_lst::SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+void TListPanel::SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11, int a12, int a13,
                          int a14, int a15, int a16)
 {
@@ -1540,7 +1540,7 @@ void C_pnl_lst::SetupColor16_4BA310(int a1, int a2, int a3, int a4, int a5, int 
 // the unrolled stores schedule differently), then forward to the thiscall
 // 0x4BA250 with the temporary in place of a7 and a8..a17 unchanged.
 MATCH_FUNC(0x4BA390)
-void C_pnl_lst::SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+void TListPanel::SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11, int a12, int a13,
                          int a14, int a15, int a16, int a17)
 {
@@ -1558,7 +1558,7 @@ void C_pnl_lst::SetupColor17_4BA390(int a1, int a2, int a3, int a4, int a5, int 
 // The body is followed by the VC6 `lea ecx,[ecx]` (8D 49 00) jump-table
 // alignment pad and the 8-entry table at 0x4BBFBC, as in the original.
 MATCH_FUNC(0x4BBF20)
-void C_pnl_lst::Scroll_4BBF20(int a1, short a2, int a3)
+void TListPanel::Scroll_4BBF20(int a1, short a2, int a3)
 {
     switch (a1 & 0xff)
     {
@@ -1595,7 +1595,7 @@ void C_pnl_lst::Scroll_4BBF20(int a1, short a2, int a3)
 // and are passed to the parent's key slot (+0xBC) when it accepts them
 // (+0x74); Home/End (6/7) only scroll; other keys are not handled.
 MATCH_FUNC(0x4BBFE0)
-int C_pnl_lst::Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift)
+int TListPanel::Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift)
 {
     switch (key) {
     case 0x28:
@@ -1627,7 +1627,7 @@ int C_pnl_lst::Key_4BBFE0(unsigned key, int a5, int alt, int ctrl, int shift)
 // 0x4BBBD0 — store the +0x16C value, derive the +0x188 bevel flag, store the
 // +0x170 byte and ask the +0x20 slot to redraw.
 MATCH_FUNC(0x4BBBD0)
-void C_pnl_lst::SetFrame_4BBBD0(int a1, unsigned char a2)
+void TListPanel::SetFrame_4BBBD0(int a1, unsigned char a2)
 {
     field_16c = a1;
     if (a1)
@@ -1640,7 +1640,7 @@ void C_pnl_lst::SetFrame_4BBBD0(int a1, unsigned char a2)
 
 
 MATCH_FUNC(0x4B6860)
-void C_pnl_lst::SetSeparator_4B6860(int a, unsigned char b)
+void TListPanel::SetSeparator_4B6860(int a, unsigned char b)
 {
     field_1c0 = a;
     separatorColor_1c4 = b;
@@ -1656,7 +1656,7 @@ void S4BSetBulk::SetInt_4B6880(int v)
 // field stores, then the +0xFC slot with (a16,0) instead of the +0xF4 slot,
 // zero arguments for 0x4BB9E0, and 0x4BBAE0(a10,-1).
 MATCH_FUNC(0x4BA190)
-int C_pnl_lst::Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
+int TListPanel::Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, int* a7,
                         int a8, int a9, int a10, int a11, int a12, int a13,
                         int a14, int a15, int a16)
 {
@@ -1679,7 +1679,7 @@ int C_pnl_lst::Setup16_4BA190(int a1, int a2, int a3, int a4, int a5, int a6, in
 // +0xF4 slot with (a16,a17), 0x4BB990(a7,a8,a9), 0x4BB9E0(3,1) and
 // 0x4BBAE0(a10,-1); returns 1 (the caller 0x4BA390 ignores it).
 MATCH_FUNC(0x4BA250)
-int C_pnl_lst::Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
+int TListPanel::Setup17_4BA250(int a1, int a2, int a3, int a4, int a5, int a6,
                           int* a7, int a8, int a9, int a10, int a11, int a12,
                           int a13, int a14, int a15, int a16, int a17)
 {
@@ -1731,9 +1731,9 @@ extern void* __cdecl sub_5F8F60(unsigned int a1);
 // carries state across TUs in one invocation, so re-check single TUs.)
 struct R4BBAE0 { int l, t, r, b; };
 MATCH_FUNC(0x4BBAE0)
-void C_pnl_lst::SetBackgroundShape_4BBAE0(int a1, int a2)
+void TListPanel::SetBackgroundShape_4BBAE0(int a1, int a2)
 {
-    T51E7F0Entry* old = bgShape_15c;
+    TShape* old = bgShape_15c;
     if (old != 0)
     {
         old->Dtor_51EAE0();
@@ -1745,7 +1745,7 @@ void C_pnl_lst::SetBackgroundShape_4BBAE0(int a1, int a2)
     if (a2 != -1 || (a1 != 0 && *(char*)a1 != 0))
     {
         R4BBAE0 rc;
-        T51E7F0Entry* entry = new T51E7F0Entry((char*)a1, a2);
+        TShape* entry = new TShape((char*)a1, a2);
         bgShape_15c = entry;
         entry->FrameRect_51EB90(&rc.t, &rc.b, &rc.l, &rc.r, 0);
         bgTileW_160 = (short)(rc.l - rc.t + 1);
@@ -1769,7 +1769,7 @@ void C_pnl_lst::SetBackgroundShape_4BBAE0(int a1, int a2)
 // two full divisions (if/else, not a pre-adjusted divisor), the +0xFC > +0xFE
 // branch first, and +0x148 re-read at every use (no cached child local).
 MATCH_FUNC(0x4BBD30)
-int C_pnl_lst::UpdateScroll_4BBD30(int v)
+int TListPanel::UpdateScroll_4BBD30(int v)
 {
 #define S16(o) (*(short*)((char*)this + o))
 #define I32(o) (*(int*)((char*)this + o))
@@ -1845,7 +1845,7 @@ int C_pnl_lst::UpdateScroll_4BBD30(int v)
 // that path. The signature keeps its original four stack arguments so the tail
 // is `ret 0x10`; the final two are unused.
 MATCH_FUNC(0x4B5BA0)
-int C_pnl_lst::M_4B5BA0(int a2, int a3, int a4, int a5)
+int TListPanel::M_4B5BA0(int a2, int a3, int a4, int a5)
 {
     if (timerGate_1a8 == 0)
         return 0;
@@ -1863,7 +1863,7 @@ int C_pnl_lst::M_4B5BA0(int a2, int a3, int a4, int a5)
 // 0x4B5E30(a2,a3) and return 1. The two trailing arguments are unused but kept
 // so the tail remains `ret 0x10`.
 MATCH_FUNC(0x4B5C10)
-int C_pnl_lst::LeftDown_4B5C10(int a2, int a3, int a4, int a5)
+int TListPanel::LeftDown_4B5C10(int a2, int a3, int a4, int a5)
 {
     CaptureMouse_4A1C70();
     SelectRowAt_4B5E30(a2, a3);
@@ -1876,7 +1876,7 @@ int C_pnl_lst::LeftDown_4B5C10(int a2, int a3, int a4, int a5)
 // keeps its three stack arguments (ret 0xC) and leaves ecx as this for the
 // nested thiscall.
 MATCH_FUNC(0x4B5B60)
-int C_pnl_lst::Wheel_4B5B60(int a1, int a2, int a3)
+int TListPanel::Wheel_4B5B60(int a1, int a2, int a3)
 {
     __int16 hi = (__int16)((unsigned)a2 >> 16);
     if (hi < 0)
@@ -1897,7 +1897,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // point; above/below it arm the auto-scroll one-shot (+0x1B4 up / +0x1B8
 // down) with the tick base backdated by +0x1B0.
 MATCH_FUNC(0x4B5C40)
-int C_pnl_lst::MouseMove_4B5C40(int x, int y, int ctrl, int shift)
+int TListPanel::MouseMove_4B5C40(int x, int y, int ctrl, int shift)
 {
     if (y >= y_10 && y < height_18 + y_10)
     {
@@ -1934,7 +1934,7 @@ int C_pnl_lst::MouseMove_4B5C40(int x, int y, int ctrl, int shift)
 // 0x4B5D10 — mouse up: release capture, stop auto-scroll, notify the parent
 // (code 2) with the selected row.
 MATCH_FUNC(0x4B5D10)
-int C_pnl_lst::MouseUp_4B5D10(int x, int y, int ctrl, int shift)
+int TListPanel::MouseUp_4B5D10(int x, int y, int ctrl, int shift)
 {
     Hook_4A1CD0();
     autoScrollUp_1b4 = 0;
@@ -1947,7 +1947,7 @@ int C_pnl_lst::MouseUp_4B5D10(int x, int y, int ctrl, int shift)
 // 0x4B5D60 — double click: select the row under the point; when it was
 // already selected, notify the parent (code 3).
 MATCH_FUNC(0x4B5D60)
-int C_pnl_lst::DblClick_4B5D60(int x, int y, int ctrl, int shift)
+int TListPanel::DblClick_4B5D60(int x, int y, int ctrl, int shift)
 {
     short row = RowAt_4B5DD0(x, y);
     if (row == -1)
@@ -1965,7 +1965,7 @@ int C_pnl_lst::DblClick_4B5D60(int x, int y, int ctrl, int shift)
 // row and its returned pointer's first byte tested: nonzero returns the row,
 // otherwise -1. Eight stack bytes are released (`ret 8`).
 MATCH_FUNC(0x4B5DD0)
-__int16 C_pnl_lst::RowAt_4B5DD0(int a2, int a3)
+__int16 TListPanel::RowAt_4B5DD0(int a2, int a3)
 {
     int v3 = this->field_19c;
     int v4;
@@ -1984,7 +1984,7 @@ __int16 C_pnl_lst::RowAt_4B5DD0(int a2, int a3)
 // -1, forward 0x4B60B0(1, result, 1) and return its value; on the -1 path return
 // the row result unchanged. Releases eight stack bytes (`ret 8`).
 MATCH_FUNC(0x4B5E30)
-__int16 C_pnl_lst::SelectRowAt_4B5E30(int a2, int a3)
+__int16 TListPanel::SelectRowAt_4B5E30(int a2, int a3)
 {
     __int16 result = RowAt_4B5DD0(a2, a3);
     if (result != -1)
@@ -1995,7 +1995,7 @@ __int16 C_pnl_lst::SelectRowAt_4B5E30(int a2, int a3)
 // 0x4B5E60 — key handler: arrows/Page/Home/End move the selection through
 // 0x4B60B0 (notify code 2 on change); Enter notifies code 3.
 MATCH_FUNC(0x4B5E60)
-int C_pnl_lst::Key_4B5E60(unsigned key, int a2, int alt, int ctrl, int shift)
+int TListPanel::Key_4B5E60(unsigned key, int a2, int alt, int ctrl, int shift)
 {
     short old = curLine_104;
     switch (key)
@@ -2036,7 +2036,7 @@ int C_pnl_lst::Key_4B5E60(unsigned key, int a2, int alt, int ctrl, int shift)
 // caret line already starts with it, and select it.
 extern "C" int __cdecl toupper(int c);
 MATCH_FUNC(0x4B5F60)
-int C_pnl_lst::Char_4B5F60(int ch, int count)
+int TListPanel::Char_4B5F60(int ch, int count)
 {
     int up = toupper(ch);
     int i = 0;
@@ -2081,7 +2081,7 @@ int C_pnl_lst::Char_4B5F60(int ch, int count)
 
 // 0x4B6090 — four-argument forwarder to the row/scroll dispatcher 4BC0B0.
 MATCH_FUNC(0x4B6090)
-int C_pnl_lst::Notify_4B6090(int a1, int a2, int a3, int a4)
+int TListPanel::Notify_4B6090(int a1, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     return Notify_4BC0B0(a1, a2, a3, a4);
@@ -2104,7 +2104,7 @@ public:
     virtual void Vt_40(); virtual void Vt_41(); virtual void Vt_42(); virtual void Vt_43();
     virtual void Vt_44(); virtual void Vt_45(); virtual void Vt_46(); virtual void Vt_47();
     virtual void Vt_48();
-    virtual __int16 Vt_49(C_pnl_lst* from, int a2, int row, int a4);  // +0xC4
+    virtual __int16 Vt_49(TListPanel* from, int a2, int row, int a4);  // +0xC4
 };
 
 // 0x4B60B0 — move the selected row (+0x104) by the low byte of a1: 1 = set to
@@ -2116,7 +2116,7 @@ public:
 // 4/5 store duplicated in both arms and +0x40 read in the condition, not hoisted.
 #define Owner40() (((T4B60B0Owner *)this->parent_40))
 MATCH_FUNC(0x4B60B0)
-__int16 C_pnl_lst::MoveSelection_4B60B0(int a1, short a2, int a3)
+__int16 TListPanel::MoveSelection_4B60B0(int a1, short a2, int a3)
 {
     short old = curLine_104;
     switch (a1 & 0xff)
@@ -2201,7 +2201,7 @@ int __stdcall sub_4A1D50(int a1, int a2, int* a3)
 // 0x4A1D80 — clamp (*x, *y) strictly inside the panel rect (+0x24..+0x30);
 // 1 when either moved.
 MATCH_FUNC(0x4A1D80)
-int C_vt621F6C::Clamp_4A1D80(int* x, int* y)
+int TPanel::Clamp_4A1D80(int* x, int* y)
 {
     int r = 0;
     int v;
@@ -2250,7 +2250,7 @@ S4BD7C0* S4BD7C0::Init_4BD7C0(int a, int b, int c)
 // index, then clear the +0x1B0 interval, +0x1AC stamp and +0x1A8 gate in that
 // descending order and return 0x4BA5C0's result. One stack argument (`ret 4`).
 MATCH_FUNC(0x4D6A50)
-int C_pnl_lst::SetTextResetTimer_4D6A50(int a1)
+int TListPanel::SetTextResetTimer_4D6A50(int a1)
 {
     int result = SetTextLines_4BA5C0(a1, 0);
     tickInterval_1b0 = 0;
@@ -2266,7 +2266,7 @@ int C_pnl_lst::SetTextResetTimer_4D6A50(int a1)
 // (`for (n = head; n; n = n->next, i++) if (hit) ...`) matches; the earlier
 // guard-loop + post-test shape hoisted a2 into edi.
 MATCH_FUNC(0x4BCF50)
-int C_pnl_lst::FindValueIndex_4BCF50(int a2)
+int TListPanel::FindValueIndex_4BCF50(int a2)
 {
     int i = 0;
     for (int n = lines_f8; n; n = *(int*)(n + 0x24), i++)
@@ -2297,7 +2297,7 @@ struct TLstNode {
 
 // 0x4BCFB0 — append a line: slot +0x118 at index +0xFC (the line count).
 MATCH_FUNC(0x4BCFB0)
-int C_pnl_lst::AppendLine_4BCFB0(int text, int a2, int a3)
+int TListPanel::AppendLine_4BCFB0(int text, int a2, int a3)
 {
     return InsertLine_118(lineCount_fc, text, a2, a3, 0);
 }
@@ -2306,7 +2306,7 @@ int C_pnl_lst::AppendLine_4BCFB0(int text, int a2, int a3)
 // the +0x174 bulk flag cleared for the call) and remove the old one now at
 // index + 1; the flag is restored either way.
 MATCH_FUNC(0x4BD2B0)
-int C_pnl_lst::ReplaceLine_4BD2B0(int index, int text, int a3, int a4)
+int TListPanel::ReplaceLine_4BD2B0(int index, int text, int a3, int a4)
 {
     int saved = bulkAdd_174;
     bulkAdd_174 = 0;
@@ -2323,7 +2323,7 @@ int C_pnl_lst::ReplaceLine_4BD2B0(int index, int text, int a3, int a4)
 // 0x4BD310 — unlink and free line index (both texts and the node), shrink
 // the +0xFC count, clamp the +0x104 selection, refresh and redraw.
 MATCH_FUNC(0x4BD310)
-int C_pnl_lst::RemoveLine_4BD310(int index)
+int TListPanel::RemoveLine_4BD310(int index)
 {
     TLstNode* n;
     if (index < 0 || index > lineCount_fc - 1)
@@ -2384,7 +2384,7 @@ int S4BD400::FindValue_4BD400(int v)
 // 0x4BD430 — index of the first line whose text equals text, or -1.
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x4BD430)
-int C_pnl_lst::FindText_4BD430(char* text)
+int TListPanel::FindText_4BD430(char* text)
 {
     int i = 0;
     for (TLstNode* n = (TLstNode*)lines_f8; n; n = n->next_24, i++)
@@ -2398,7 +2398,7 @@ int C_pnl_lst::FindText_4BD430(char* text)
 
 // 0x4BD710 — give line row its own four colours (+0x10 flag), then redraw.
 MATCH_FUNC(0x4BD710)
-void C_pnl_lst::SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4)
+void TListPanel::SetLineColors_4BD710(int row, int a1, int a2, int a3, int a4)
 {
     TLstNode* n = (TLstNode*)lines_f8;
     int i = 0;

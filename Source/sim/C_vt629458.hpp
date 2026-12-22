@@ -9,7 +9,8 @@
 
 // Unit action 0x629458 (code 0x78, monument hold countdown): the generic
 // action layout (TActView, +0x2C countdown) plus its own +0x40..+0x45.
-class C_vt629458 : public C_vt61D2C0 {
+// vtable 0x629458 (was C_vt629458)
+class TRIBE_Action_Gen_Wonder_Victory : public RGE_Action {
 public:
     float f40;                    // +0x40 countdown start (default 2000)
     unsigned char b44;            // +0x44 1000 warning sent
@@ -18,5 +19,5 @@ public:
     void SetState_54CFB0(unsigned char st);   // 0x54CFB0 slot +0x5C
     char Update_54D120();                     // 0x54D120 update
     void Activate_54CF90(unsigned char v);
-    C_vt629458* D_54CD10(int flags);   // 0x54CD10 scalar deleting dtor
+    TRIBE_Action_Gen_Wonder_Victory* D_54CD10(int flags);   // 0x54CD10 scalar deleting dtor
 };

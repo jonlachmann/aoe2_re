@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-class C_vt62D238;
+class RGE_Game_World;
 
 // One wheel entry (removed by 0x5246F0).
 struct T524Owner;
@@ -43,12 +43,12 @@ public:
     T524Node* field_08;           // +0x08 list tail
     T524Node* slots_0c[60];       // +0x0C one-second buckets
     int slot_fc;                  // +0xFC current bucket
-    C_vt62D238* world_100;        // +0x100 world (clock +0x10)
+    RGE_Game_World* world_100;        // +0x100 world (clock +0x10)
     unsigned time_104;            // +0x104 world time of the current bucket
     int field_108;                // +0x108
                                   // sizeof == 0x10C
 
-    C_cluster_524360* Init_524360(C_vt62D238* w);
+    C_cluster_524360* Init_524360(RGE_Game_World* w);
     void FreeBlocks_5243A0();
     void Grow_5243D0();           // 0x5243D0 add 100 free nodes
     T524Node* Add_524420(class C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6);

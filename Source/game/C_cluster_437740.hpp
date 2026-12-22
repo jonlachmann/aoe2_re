@@ -18,7 +18,8 @@ struct R437490Row {
     char pad_20[4];               // +0x20..+0x24
 };
 
-class C_cluster_437740 {
+// was C_cluster_437740
+class TCommandQueue {
 public:
     int last_0;                  // +0x00
     unsigned field_4;             // +0x04 last record index
@@ -53,9 +54,9 @@ public:
     int NextPending_437760(int* a1);        // 0x437760
     int NextForTurn_4377C0(unsigned int t, int* a2); // 0x4377C0
     unsigned char NextSeq_437880(int a1); // 0x437880
-    C_cluster_437740* Init_437100(int a1);
+    TCommandQueue* Init_437100(int a1);
     void Free_4371A0();           // 0x4371A0 delete[] records
     int Tally_4376D0(int row);    // 0x4376D0 quarter of a +0x8FC tally row
-    C_cluster_437740* Init_4373F0();
+    TCommandQueue* Init_4373F0();
     void GetHighest_437710(int* a, int* b, int* c);
 };

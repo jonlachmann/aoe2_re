@@ -6,7 +6,8 @@
 
 #include "Function.hpp"
 
-class C_vt62A0C0 {
+// vtable 0x62A0C0 (was C_vt62A0C0)
+class TribeCivilianUnitAIModule {
 public:
     virtual void slot_00();
     virtual void slot_01();
@@ -51,7 +52,7 @@ public:
     virtual int V_E4(int id, int a2);   // +0xE4 (Take_585BB0)
     virtual int V_E8(int a);   // +0xE8 (Board_585C50)
 
-    class C_vt627428* unit_04;   // +0x04
+    class TRIBE_Building_Object* unit_04;   // +0x04
     char pad_08[0x28 - 8];
     int order_28;                 // +0x28
     int f2c;                      // +0x2C
@@ -95,7 +96,7 @@ public:
     int Notify_417A40(struct S585060Note* n, unsigned long t);   // base slot 53
     void F_413580(struct S585060Note* n);
     void F_419700(unsigned long t);
-    class C_vt627094* Lookup_419790(int id);
+    class RGE_Static_Object* Lookup_419790(int id);
     void F_417250(int id);
     void F_416D20();
     int F_4156B0(int a, int b);

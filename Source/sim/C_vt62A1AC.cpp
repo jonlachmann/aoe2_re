@@ -91,7 +91,7 @@ public:
     virtual int CanReach_1bc(int id, int a, int b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
     class C_vt621200* type_8;    // +0x08
-    C_vt622368* info_c;           // +0x0C
+    RGE_Player* info_c;           // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
     float hp_44;                  // +0x44
@@ -104,7 +104,7 @@ public:
 // Matched once slot +0x90 got its third argument (ret 0xC: a2 is pushed
 // first, then the range) and +0x128 lost its bogus argument.
 MATCH_FUNC(0x586000)
-int C_vt62A1AC::Order_586000(int id, int a2)
+int TribeMonkUnitAIModule::Order_586000(int id, int a2)
 {
     if (!V_C0(id, 0)) {
         if (task_28 == -1 && unit_04->info_c->Get_48F970())
@@ -116,7 +116,7 @@ int C_vt62A1AC::Order_586000(int id, int a2)
 #endif
 
 MATCH_FUNC(0x586070)
-int C_vt62A1AC::M_586070(int v)
+int TribeMonkUnitAIModule::M_586070(int v)
 {
     return v == 0x2c0 || v == 0x2bf;
 }
@@ -140,10 +140,10 @@ struct Attr62A1AC {
 struct T586090Obj {
     char pad_00[8];
     C_vt621200* type_8;           // +0x08
-    C_vt622368* info_c;           // +0x0C
+    RGE_Player* info_c;           // +0x0C
 };
 MATCH_FUNC(0x586090)
-int C_vt62A1AC::Accepts_586090(int id, int force)
+int TribeMonkUnitAIModule::Accepts_586090(int id, int force)
 {
     Unit62A1AC* u = unit_04;
     if (u->type_8->cls_16 == 0x2b)
@@ -199,7 +199,7 @@ int C_vt62A1AC::Accepts_586090(int id, int force)
 // 0x586300 — slot 19: whether the player's +0x9C flag is set and the object
 // passes slot +0xC0.
 MATCH_FUNC(0x586300)
-int C_vt62A1AC::Handles_586300(C_vt627094* o)
+int TribeMonkUnitAIModule::Handles_586300(RGE_Static_Object* o)
 {
     if (unit_04->info_c->player_id && o)
         return V_C0(o->id_04, 0);
@@ -237,7 +237,7 @@ struct T586330Obj {
 // (argloc.py; id named at the loop top for all three reads: 58..62). Left: n now spilled ([esp+0x2c],
 // frame 0x20 vs 0x1c) in bl with the row pointer in edx; the original n dl, row ebp, i ebx.
 WIP_FUNC(0x586330)
-int C_vt62A1AC::Repair_586330(int a, float* r)
+int TribeMonkUnitAIModule::Repair_586330(int a, float* r)
 {
     if (!r)
         return -1;
@@ -249,7 +249,7 @@ int C_vt62A1AC::Repair_586330(int a, float* r)
         bands = 4;
     for (int lvl = 1; lvl <= bands; lvl++) {
         for (int i = 0; i < g_772250[lvl - 1]; i++) {
-            if (g_772264[lvl - 1][i].id == ((C_vt627094*)unit_04)->id_04)
+            if (g_772264[lvl - 1][i].id == ((RGE_Static_Object*)unit_04)->id_04)
                 continue;
             T586330Obj* o = (T586330Obj*)Lookup_419790(g_772264[lvl - 1][i].id);
             if (!o)
@@ -293,7 +293,7 @@ extern int g_77225C;
 extern int* g_772270;            // 8-byte rows: id, count byte +4, player byte +5
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 MATCH_FUNC(0x586570)
-int C_vt62A1AC::Best_586570(float* out)
+int TribeMonkUnitAIModule::Best_586570(float* out)
 {
     V_20(unit_04->x_38, unit_04->y_3c, 1);
     int best = -1;
@@ -337,7 +337,7 @@ int C_vt62A1AC::Best_586570(float* out)
 // task local (14): no hit.
 // pickwhatif 2026-12-17: only rr cursor -1 just before the V_E8 vptr (pick 3) matches (pure count); V_54(flag) 33, goto join 14, switch 19.
 MATCH_FUNC(0x5866B0)
-int C_vt62A1AC::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
+int TribeMonkUnitAIModule::Notify_5866B0(S62A1ACNotify* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1f9:
@@ -401,7 +401,7 @@ extern "C" int __cdecl rand_5FCA45();
 // 6), ours `je`s to the final return-6 block. `r = Base(); if (r == 6) return r;`, a
 // single-exit `res` variable with gotos, a switch, `6 == Base()`: all 5 or 6.
 WIP_FUNC(0x586820)
-int C_vt62A1AC::Update_586820(int a)
+int TribeMonkUnitAIModule::Update_586820(int a)
 {
 #ifndef MATCHED_NATIVE
     int n, k, t;
@@ -456,7 +456,7 @@ int C_vt62A1AC::Update_586820(int a)
 // 0x5869D0 — slot 55: 9 while on task 0x2DB or the player is active, else
 // the base update 0x418930.
 MATCH_FUNC(0x5869D0)
-int C_vt62A1AC::Update_5869D0()
+int TribeMonkUnitAIModule::Update_5869D0()
 {
     if (task_28 == 0x2db || unit_04->info_c->Get_48F970())
         return 9;
@@ -467,7 +467,7 @@ int C_vt62A1AC::Update_5869D0()
 // 0x588C00 — slot 20: unit classes this expert keeps (all but 2-4, 0x13-0x15,
 // 0x1B, 0x27, 0x31).
 MATCH_FUNC(0x588C00)
-int C_vt62A1AC::Keeps_588C00(int cls)
+int TribeMonkUnitAIModule::Keeps_588C00(int cls)
 {
     if (cls == 3 || cls == 0x1b || cls == 0x27 || cls == 0x31 || cls == 4 || cls == 0x15
         || cls == 2 || cls == 0x13 || cls == 0x14)

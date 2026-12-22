@@ -14,8 +14,8 @@
 
 #include "Function.hpp"
 
-class C_vt627094;
-class C_vt61CE24;
+class RGE_Static_Object;
+class RGE_Action_Object;
 class Vector3;
 struct Point3i;
 struct T48CF00Tile;
@@ -54,7 +54,7 @@ struct T627094Map {
     void Fill_47C740(int x0, int y0, int x1, int y1, int a);
 };
 
-class C_vt622368;
+class RGE_Player;
 #include "engine-late/C_vt62D238.hpp"   // folded: TB5World, T627094Proto
 
 struct T627094DamageGfx {
@@ -80,7 +80,7 @@ public:
     virtual void s06();
     virtual void Set_1C(int g, int v);                                           // +0x1c (0x52ADE0)
     virtual void SetFacing(short facing, int x, int y);                          // +0x20
-    T627094Sprite(C_vt627094* o); // 0x41A420
+    T627094Sprite(RGE_Static_Object* o); // 0x41A420
     void Clear_41A690();
     void Load_41A480(int fd, class C_cluster_525610** sprites); // 0x41A480
     void Add_41A760(int g, int a, int b, int c, short d);
@@ -105,15 +105,16 @@ public:
     void UnexploreRect_5DE320(int x0, int y0, int x1, int y1, int me, int id, void* p);
 };
 
-class C_vt627094;
-class T627094ObjList { public: void Add_49A260(C_vt627094* o); };
+class RGE_Static_Object;
+class T627094ObjList { public: void Add_49A260(RGE_Static_Object* o); };
 #include "ui/C_vt622368.hpp"   // folded: T627094Owner
 class T627094Gfx;                // master view (sim/C_vt627094.cpp)
 class T627094Cells;
 class T627094Notify;
 
 // engine: RGE_Static_Object ("stat_obj::draw_frame_3d_square_*" asserts in 0x5283B0/0x528570; save 0x529B90 field order)
-class C_vt627094 {
+// vtable 0x627094 (was C_vt627094)
+class RGE_Static_Object {
 public:
     virtual void Del(int flags);                                               // +0x000 0x526900 (unit 0x407D30)
     virtual void Reinit_407E50(int a1, int a2, int a3, int a4, int a5);             // +0x004 0x526B00 (unit 0x407E50)
@@ -134,7 +135,7 @@ public:
     virtual void SetGraphic_52A380(int g);                                     // +0x040 0x52A380 (unit 0x48CAE0)
     virtual void SpriteGraphic_44(int, int);                                     // +0x044 627094 52A410
     virtual void M_52A440(int v);                                              // +0x048 0x52A440
-    virtual void ChangeOwner_408960(C_vt622368* a1);                                             // +0x04C 0x52A460 (unit 0x408960)
+    virtual void ChangeOwner_408960(RGE_Player* a1);                                             // +0x04C 0x52A460 (unit 0x408960)
     virtual void SetHp_50(float, unsigned char);                                 // +0x050 627094 52A5A0 627844 5339E0 627428 52EFF0
     virtual void AddHp_54(float, unsigned char);                                 // +0x054 627094 52A680 627844 533A00
     virtual void MulHp_58(float, unsigned char);                                 // +0x058 627094 52A710 627844 533A30
@@ -157,7 +158,7 @@ public:
     virtual void Slot_09C(int, int);                                             // +0x09C 627094 408050 627844 5370E0 627428 5306F0 (LeaveBuilding_5370E0: name clashes with a non-virtual body)
     virtual void OrderTask_408060(void* a1, float a2, float a3, float a4);             // +0x0A0 0x41A030 (unit 0x408060)
     virtual int TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5);   // +0x0A4 0x41A040 (unit 0x4080A0)
-    virtual char MoveTo_408200(C_vt61CE24* target, float x, float y, float z);      // +0x0A8 0x41A050 (unit 0x408200)
+    virtual char MoveTo_408200(RGE_Action_Object* target, float x, float y, float z);      // +0x0A8 0x41A050 (unit 0x408200)
     virtual void OrderTaskMode1_408330(void* a1, float a2, float a3, float a4);             // +0x0AC 0x41A030 (unit 0x408330)
     virtual void StopActions_4088A0();                                                   // +0x0B0 0x4237A0 (unit 0x4088A0)
     virtual void M_408650(int unused);                                         // +0x0B4 0x407C50 (unit 0x408650)
@@ -166,17 +167,17 @@ public:
     virtual void SetAngle_48D470(float a);                                            // +0x0C0 0x408650 (unit 0x48D470)
     virtual int Corpse_529AB0();                                               // +0x0C4 0x529AB0 (unit 0x48CB20)
     virtual void* TaskMaster_408680(void* a1, float a2, float a3, float a4);            // +0x0C8 0x41A060 (unit 0x408680)
-    virtual void AddWorker_CC(C_vt627094* worker, short actionType, int a3);                                    // +0x0CC 627094 52B400 61DA40 41A3F0 627428 531F30
-    virtual char Dec_41A410(C_vt627094* worker);                                       // +0x0D0 0x52B420 (unit 0x41A410)
+    virtual void AddWorker_CC(RGE_Static_Object* worker, short actionType, int a3);                                    // +0x0CC 627094 52B400 61DA40 41A3F0 627428 531F30
+    virtual char Dec_41A410(RGE_Static_Object* worker);                                       // +0x0D0 0x52B420 (unit 0x41A410)
     virtual unsigned char M_48CB90();                                          // +0x0D4 0x547EE0 (unit 0x48CB90)
-    virtual C_vt627094* ActionTarget_408A90();                                                    // +0x0D8 0x407B40 (unit 0x408A90)
+    virtual RGE_Static_Object* ActionTarget_408A90();                                                    // +0x0D8 0x407B40 (unit 0x408A90)
     virtual char CanAttach_DC();                                               // +0x0DC 0x52AE20
-    virtual void Attach_E0(C_vt627094* o, int a);                              // +0x0E0 0x52AE50
+    virtual void Attach_E0(RGE_Static_Object* o, int a);                              // +0x0E0 0x52AE50
     virtual void M_52AF30();                                                   // +0x0E4 0x52AF30
-    virtual void Attach_E8(C_vt627094* o);                                     // +0x0E8 0x52AF50
-    virtual void Detach_EC(C_vt627094*);                                         // +0x0EC 627094 52AF90 627844 537590 627428 5303E0
-    virtual void Explore_F0(C_vt622368* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
-    virtual void Unexplore_F4(C_vt622368* o, int a, int b, int c);                    // +0x0F4 0x52B110
+    virtual void Attach_E8(RGE_Static_Object* o);                                     // +0x0E8 0x52AF50
+    virtual void Detach_EC(RGE_Static_Object*);                                         // +0x0EC 627094 52AF90 627844 537590 627428 5303E0
+    virtual void Explore_F0(RGE_Player* o, int a, int b, int c);                    // +0x0F0 0x52AFE0
+    virtual void Unexplore_F4(RGE_Player* o, int a, int b, int c);                    // +0x0F4 0x52B110
     virtual void * Spans_F8();                                                   // +0x0F8 627094 52AFB0
     virtual void M_407B50(void* a1);                                           // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                                          // +0x100 0x407B80
@@ -305,7 +306,7 @@ public:
     int id_04;                 // +0x04
     C_vt621200* master_08;        // +0x08 master (unit type)
     union {
-        C_vt622368* owner_0c;   // +0x0c owning player
+        RGE_Player* owner_0c;   // +0x0c owning player
         int owner_int_0c;             //       (C_vt61CE24 spelling)
         class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
     };
@@ -316,7 +317,7 @@ public:
         T627094Tile* tile_1c;    // +0x1c current map tile
         struct T48CF00Tile* unit_tile_1c;
     };
-    C_vt627094* inside_obj_20;         // +0x20 container object
+    RGE_Static_Object* inside_obj_20;         // +0x20 container object
     class T49AD80List* objects_24;  // +0x24 attached objects (0x49AD80 list)
     union {
         struct {
@@ -394,8 +395,8 @@ public:
     void Set_52C130();
     T627094Sprite* NewSprite_527500();
     char Sound_52BDB0(int a, int b);
-    int Init_526E10(C_vt621200* u, C_vt622368* o, float x, float y, float z);
-    void Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, float z); // vtable slot
+    int Init_526E10(C_vt621200* u, RGE_Player* o, float x, float y, float z);
+    void Reinit_526B00(C_vt621200* u, RGE_Player* o, float x, float y, float z); // vtable slot
     void InitCarried_527560();
     void GiveAttrs_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
@@ -410,17 +411,17 @@ public:
     void UpdateDamage_529870();
     void Set_52C120();
     float SetLocation_529E50(float x, float y, float z);
-    void Detach_52AF90(C_vt627094* o);
-    int Explore_52AFE0(C_vt622368* o, char area, int r, int d);
-    void Unexplore_52B110(C_vt622368* o, char area, int r, int d);
+    void Detach_52AF90(RGE_Static_Object* o);
+    int Explore_52AFE0(RGE_Player* o, char area, int r, int d);
+    void Unexplore_52B110(RGE_Player* o, char area, int r, int d);
     void AddWorker_52B400(int a, int b, int c);
-    float Dist_52B460(C_vt627094* o);
-    float Dist_52B480(C_vt627094* o, float x, float y);
+    float Dist_52B460(RGE_Static_Object* o);
+    float Dist_52B480(RGE_Static_Object* o, float x, float y);
     float Dist_52B510(float x, float y, float z);
     void SetFacing_52C200(unsigned char facing);
     void SetType_52A7A0(C_vt621200* t);  // 0x52A7A0 change type
     int IsMode_52C620(int mode);  // 0x52C620 movement-mode test (unit calls it)
-    int Load_526FD0(int fd, C_vt622368* o);
+    int Load_526FD0(int fd, RGE_Player* o);
     void Reid_527430();
     bool M_52AD50();
     int Box_52AD70(int* x0, int* y0, int* x1, int* y1);
@@ -428,17 +429,17 @@ public:
     char HitRect_52B670(int ox, int oy, short l, short t, short r, short b);
     void SetPos_52B820(float x, float y, float z);
     char Scatter_52B840(int zone);
-    char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class C_vt627094* t,
+    char Place_52B9C0(int zone, float* px, float* py, class T52B9C0Type* tt, class RGE_Static_Object* t,
                       float ox, float oy, float w, float h);
     struct T52BDA0Pos* GetAI_52BDA0();
     void Draw_5278A0(int a1, short x, short y, int a4);  // vtable +0x10
     void Draw_527940(int a1, short x, short y);  // vtable +0x14
     char Heal_52B3A0(float v);          // vtable +0x94 add hit points
     void Unplace_529DB0();              // vtable +0x34 take off the map
-    void ChangeOwner_52A460(C_vt622368* o);  // vtable +0x4c
+    void ChangeOwner_52A460(RGE_Player* o);  // vtable +0x4c
     void SetHp_52A5A0(float v, unsigned char mode);  // vtable +0x50
     void Retype_52A8B0(C_vt621200* t); // vtable +0x60 switch type keeping the hp fraction
-    void Attach_52AE50(C_vt627094* o, char force);   // vtable +0xe0
+    void Attach_52AE50(RGE_Static_Object* o, char force);   // vtable +0xe0
     void AddHp_52A680(float v, unsigned char mode);  // vtable +0x54
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58
     void Damage_52B220(int n, struct T52B2C0Pair* p, float scale, int a4, int a5, int a6); // vtable +0x78
@@ -447,7 +448,7 @@ public:
     void Relink_529AF0();                    // vtable +0x2c post-load relink
     void SpriteGraphic_52A410(int g, int a);        // vtable +0x44 sprite 0x41A760
     void ZeroHp_52A9E0();                    // vtable +0x74
-    void Attach_52AF50(C_vt627094* o);  // vtable +0xe8
+    void Attach_52AF50(RGE_Static_Object* o);  // vtable +0xe8
     void* Spans_52AFB0();               // vtable +0xf8
     float Sum_52B2C0(int n, struct T52B2C0Pair* p, float scale, int a4, int a5); // vtable +0x7c
     void Turn_52B300(int d);            // vtable +0x80
@@ -456,7 +457,7 @@ public:
     int Sound_52BF20(int a, int b);
     int Sound_52BFB0(int a, int b, int c, int d, int f, int g);
     void Push_52C080(int v);
-    C_vt627094* D_526900(int flags);   // 0x526900 scalar deleting dtor
+    RGE_Static_Object* D_526900(int flags);   // 0x526900 scalar deleting dtor
     int Get_529B60(__int16 a2);
     int GetObject_529B40(int v);           // 0x529B40 object id -> pointer (world +0x8C table)
     void Call_52ADE0(int v);       // 0x52ADE0 sprite +0x1C with the +0x10 graphic

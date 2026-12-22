@@ -42,8 +42,8 @@ public:
                       int h, int a9, int a10, int a11);
     int CreateButton_4A3DE0(void* parent, void* out, char* text, int text2, int x, int y,
                             int w, int h, int style, int font, int id);
-    void M_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void M_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_04[0xdc - 4];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
@@ -86,36 +86,36 @@ public:
     int h_818;                    // +0x818
     int field_81c;                // +0x81C
     int field_820;                // +0x820
-    C_pnl_txt* field_824;         // +0x824
-    C_pnl_txt* field_828;         // +0x828
-    C_pnl_txt* field_82c;         // +0x82C
+    TTextPanel* field_824;         // +0x824
+    TTextPanel* field_828;         // +0x828
+    TTextPanel* field_82c;         // +0x82C
     char pad_830[0xab0 - 0x830];
-    C_pnl_txt* field_ab0[6];      // +0xAB0
-    C_pnl_btn* field_ac8;         // +0xAC8
-    C_pnl_btn* field_acc;         // +0xACC
-    C_pnl_txt* field_ad0[8][8];   // +0xAD0
-    C_pnl_txt* field_bd0[8];      // +0xBD0
-    C_pnl_txt* field_bf0[8];      // +0xBF0
-    C_pnl_txt* field_c10;         // +0xC10
-    C_pnl_txt* field_c14[8];      // +0xC14
-    C_pnl_txt* field_c34;         // +0xC34
-    C_pnl_txt* field_c38[8];      // +0xC38
-    C_pnl_txt* field_c58;         // +0xC58
-    C_pnl_txt* field_c5c;         // +0xC5C
-    C_pnl_txt* field_c60;         // +0xC60
-    T51E7F0Entry* field_c64;      // +0xC64
-    T51E7F0Entry* field_c68;      // +0xC68
-    T51E7F0Entry* field_c6c;      // +0xC6C
-    T51E7F0Entry* field_c70;      // +0xC70
-    T51E7F0Entry* field_c74;      // +0xC74
-    T51E7F0Entry* field_c78;      // +0xC78
+    TTextPanel* field_ab0[6];      // +0xAB0
+    TButtonPanel* field_ac8;         // +0xAC8
+    TButtonPanel* field_acc;         // +0xACC
+    TTextPanel* field_ad0[8][8];   // +0xAD0
+    TTextPanel* field_bd0[8];      // +0xBD0
+    TTextPanel* field_bf0[8];      // +0xBF0
+    TTextPanel* field_c10;         // +0xC10
+    TTextPanel* field_c14[8];      // +0xC14
+    TTextPanel* field_c34;         // +0xC34
+    TTextPanel* field_c38[8];      // +0xC38
+    TTextPanel* field_c58;         // +0xC58
+    TTextPanel* field_c5c;         // +0xC5C
+    TTextPanel* field_c60;         // +0xC60
+    TShape* field_c64;      // +0xC64
+    TShape* field_c68;      // +0xC68
+    TShape* field_c6c;      // +0xC6C
+    TShape* field_c70;      // +0xC70
+    TShape* field_c74;      // +0xC74
+    TShape* field_c78;      // +0xC78
     int field_c7c;                // +0xC7C
     int field_c80;                // +0xC80
-    C_cluster_520CE0* field_c84;  // +0xC84
+    TSound_Driver* field_c84;  // +0xC84
     int field_c88;                // +0xC88
     int field_c8c;                // +0xC8C
-    C_vt621F6C* field_c90;        // +0xC90
-    C_pnl_txt* field_c94;         // +0xC94
+    TPanel* field_c90;        // +0xC90
+    TTextPanel* field_c94;         // +0xC94
     int field_c98;                // +0xC98
 };
 #define ACH_CW() ((TAchWorld*)g_6645c4->world_41C)
@@ -124,7 +124,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
 {
     char bg[260];
     char text[100];
-    C_vt621F6C* list[2];
+    TPanel* list[2];
     int color;
     int shadow;
     int i;
@@ -162,7 +162,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     field_c60 = 0;
     field_c88 = 0;
     field_c8c = 0;
-    C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+    TSound_Driver* snd = g_6645c4->soundManager_90;
     field_c84 = snd;
     field_c98 = 0;
     g_74067C = 0;
@@ -203,25 +203,25 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     }
     SetInt_4A38F0(0);
 
-    field_c64 = new T51E7F0Entry("AchDecal.slp", 0xc64e);
+    field_c64 = new TShape("AchDecal.slp", 0xc64e);
     if (field_c64 && !field_c64->valid_14) {
         delete field_c64;
         field_c64 = 0;
     } else
         field_c64->Size_51EB40(0, &w_7fc, &h_800);
-    field_c68 = new T51E7F0Entry("PNBnr1.slp", 0xc64a);
+    field_c68 = new TShape("PNBnr1.slp", 0xc64a);
     if (field_c68 && !field_c68->valid_14) {
         delete field_c68;
         field_c68 = 0;
     } else
         field_c68->Size_51EB40(0, &w_804, &h_808);
-    field_c6c = new T51E7F0Entry("PNBnr2.slp", 0xc64f);
+    field_c6c = new TShape("PNBnr2.slp", 0xc64f);
     if (field_c68 && !field_c68->valid_14) {
         delete field_c6c;
         field_c6c = 0;
     } else
         field_c6c->Size_51EB40(0, &w_80c, &h_810);
-    field_c70 = new T51E7F0Entry("sat_tabs.slp", 0xc64d);
+    field_c70 = new TShape("sat_tabs.slp", 0xc64d);
     if (field_c70 && !field_c70->valid_14) {
         delete field_c70;
         field_c70 = 0;
@@ -229,14 +229,14 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         return;
     }
     field_c70->Size_51EB40(0, &w_814, &h_818);
-    field_c78 = new T51E7F0Entry("sat_btn.slp", 0xc650);
+    field_c78 = new TShape("sat_btn.slp", 0xc650);
     if (field_c78 && !field_c78->valid_14) {
         delete field_c78;
         field_c78 = 0;
         field_dc = 1;
         return;
     }
-    field_c74 = new T51E7F0Entry("AchTeam.slp", 0xc651);
+    field_c74 = new TShape("AchTeam.slp", 0xc651);
     if (field_c74 && !field_c74->valid_14) {
         delete field_c74;
         field_c74 = 0;
@@ -467,7 +467,7 @@ public:
     void Other_4d0af0();
 };
 MATCH_FUNC(0x4D0AD0)
-C_scr_ach* C_scr_ach::D_4D0AD0(int flags)
+TRIBE_Screen_Achievements* TRIBE_Screen_Achievements::D_4D0AD0(int flags)
 {
     ((Td4d0af0*)this)->Other_4d0af0();
     if (flags & 1)
@@ -510,12 +510,12 @@ public:
     void* field_c58;              // +0xC58
     void* field_c5c;              // +0xC5C
     void* field_c60;              // +0xC60
-    T51E7F0Entry* field_c64;      // +0xC64
-    T51E7F0Entry* field_c68;      // +0xC68
-    T51E7F0Entry* field_c6c;      // +0xC6C
-    T51E7F0Entry* field_c70;      // +0xC70
-    T51E7F0Entry* field_c74;      // +0xC74
-    T51E7F0Entry* field_c78;      // +0xC78
+    TShape* field_c64;      // +0xC64
+    TShape* field_c68;      // +0xC68
+    TShape* field_c6c;      // +0xC6C
+    TShape* field_c70;      // +0xC70
+    TShape* field_c74;      // +0xC74
+    TShape* field_c78;      // +0xC78
     char pad_c7c[0xc90 - 0xc7c];
     void* field_c90;              // +0xC90
     void* field_c94;              // +0xC94
@@ -602,9 +602,9 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
 struct AchBest { unsigned max; unsigned v[8]; };
 
-#define ACH_WORLD() ((C_vt62C9CC*)g_6645c4->world_41C)
-#define ACH_PLAYER(i) ((C_vt62B5A0*)g_6645c4->world_41C->players_4c[i])
-#define ACH_SCORE(pl) ((C_cluster_5C30C0*)(pl)->score_84)
+#define ACH_WORLD() ((TRIBE_World*)g_6645c4->world_41C)
+#define ACH_PLAYER(i) ((TRIBE_Player*)g_6645c4->world_41C->players_4c[i])
+#define ACH_SCORE(pl) ((RGE_Victory_Conditions*)(pl)->score_84)
 
 // Largest positive value wins column c.
 #define ACH_MAX(c, val, i)                                               \
@@ -679,7 +679,7 @@ struct AchBest { unsigned max; unsigned v[8]; };
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4D0D60)
-void C_scr_ach::ShowPage_4D0D60(int page)
+void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
 {
     char numbuf[64];
     AchBest best[8];
@@ -694,7 +694,7 @@ void C_scr_ach::ShowPage_4D0D60(int page)
     int p;
     int n;
     unsigned v;
-    C_vt62B5A0* pl;
+    TRIBE_Player* pl;
     unsigned t0;
     unsigned t1;
     unsigned t2;
@@ -729,7 +729,7 @@ void C_scr_ach::ShowPage_4D0D60(int page)
     for (i = 1; i < n; i++)
     {
         rows_a30[i - 1].score = ACH_WORLD()->Score_5CF6E0(i);
-        p = ((C_vt62C9CC*)ACH_WORLD())->Get_5CF980(i);
+        p = ((TRIBE_World*)ACH_WORLD())->Get_5CF980(i);
         rows_a30[i - 1].team = p;
         if (p > 1)
         {
@@ -1065,11 +1065,11 @@ struct TAchDrawColor { int f0; int index_4; };
 struct TAchDrawPl { char pad_00[0xa2]; char b_a2; char pad_a3[0x158 - 0xa3]; TAchDrawColor* color_158; };
 class TAchDrawTxt { public: char* GetCurLineValue_4BD490(); };
 #define ACH_DPL(i) ((TAchDrawPl*)g_6645c4->world_41C->players_4c[i])
-#define ACH_AREA() (((C_vt621F6C*)this)->render_area_20)
+#define ACH_AREA() (((TPanel*)this)->render_area_20)
 // The j == 6 marker indexes [j - 1]/[j]: VC6 folds j to 6 there, after
 // strength reduction gave strlen's [5] its own pointer (two IVs, as orig).
 MATCH_FUNC(0x4D2900)
-void C_scr_ach::Draw_4D2900()
+void TRIBE_Screen_Achievements::Draw_4D2900()
 {
     int x = 0;
     int y = 0;
@@ -1123,7 +1123,7 @@ void C_scr_ach::Draw_4D2900()
                 if (pl && pl->color_158)
                 {
                     color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_158->index_4, 0);
-                    int team = ((C_vt62C9CC*)g_6645c4->world_41C)->Get_5CF980(i);
+                    int team = ((TRIBE_World*)g_6645c4->world_41C)->Get_5CF980(i);
                     if (team > 1 && team <= 5)
                         team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
                     else
@@ -1195,7 +1195,7 @@ void C_scr_ach::Draw_4D2900()
 // Plain else-if arms, each with its own sound block: VC6 rebuilds the
 // original's push N / shared-call cross-jumps and the late `push ebp`.
 MATCH_FUNC(0x4D2DB0)
-int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
+int TRIBE_Screen_Achievements::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
 {
     if (a1 == 1)
     {
@@ -1270,7 +1270,7 @@ int C_scr_ach::MouseDown_4D2DB0(char a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x4D2EF0)
-int C_scr_ach::Notify_4D2EF0(void* who, int code, int a3, int a4)
+int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4)
 {
     if (code == 1)
     {
@@ -1307,7 +1307,7 @@ int C_scr_ach::Notify_4D2EF0(void* who, int code, int a3, int a4)
         }
         if (who == field_acc)
         {
-            C_scr_game* game = (C_scr_game*)g_66EA48.FindPanel_49F630("Game Screen");
+            TRIBE_Screen_Game* game = (TRIBE_Screen_Game*)g_66EA48.FindPanel_49F630("Game Screen");
             if (game && game->HelpActive_4E85F0())
             {
                 g_6645c4->SetGameMode_00C(5);
@@ -1322,7 +1322,7 @@ int C_scr_ach::Notify_4D2EF0(void* who, int code, int a3, int a4)
 }
 
 MATCH_FUNC(0x4D3070)
-int C_scr_ach::Idle_4D3070()
+int TRIBE_Screen_Achievements::Idle_4D3070()
 {
     if (!g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
@@ -1346,7 +1346,7 @@ public:
     int M_4A0CD0(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x4D30C0)
-int C_scr_ach::M_4D30C0(int a1, int a2, int a3, int a4)
+int TRIBE_Screen_Achievements::M_4D30C0(int a1, int a2, int a3, int a4)
 {
     return ((S4A0CD0Fwd*)this)->M_4A0CD0(a1, a2, a3, a4);
 }
@@ -1354,7 +1354,7 @@ int C_scr_ach::M_4D30C0(int a1, int a2, int a3, int a4)
 // 0x4D30E0 — reset the seven page tab labels to white, highlight the chosen
 // page's tab (1..7) and redraw.
 MATCH_FUNC(0x4D30E0)
-void C_scr_ach::SelectPage_4D30E0(int page)
+void TRIBE_Screen_Achievements::SelectPage_4D30E0(int page)
 {
     tabs_ab0[0]->SetTextColors_4BBA80(0xffffff, 0);
     tabs_ab0[1]->SetTextColors_4BBA80(0xffffff, 0);
@@ -1396,9 +1396,9 @@ void C_scr_ach::SelectPage_4D30E0(int page)
 // show their help string; 0x4A6570 does the base handling.
 class TAchHelp { public: int HelpId_4A21A0(); };
 #define ACH_HELP(p) (((TAchHelp*)(p))->HelpId_4A21A0())
-#define ACH_STATUS() ((C_pnl_txt*)field_c58)
+#define ACH_STATUS() ((TTextPanel*)field_c58)
 MATCH_FUNC(0x4D3270)
-int C_scr_ach::Mouse_4D3270(int x, int y, int a3, int a4)
+int TRIBE_Screen_Achievements::Mouse_4D3270(int x, int y, int a3, int a4)
 {
     char buf[512];
     char t1[256];
@@ -1535,7 +1535,7 @@ int C_scr_ach::Mouse_4D3270(int x, int y, int a3, int a4)
             g_6645c4->GetString_41C920(ACH_HELP(tabs_ab0[6]), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
-        else if (field_acc && ((C_vt621F6C*)field_acc)->Contains_CC(x, y))
+        else if (field_acc && ((TPanel*)field_acc)->Contains_CC(x, y))
         {
             buf[0] = 0;
             g_6645c4->GetString_41C920(ACH_HELP(field_acc), buf, 0xff);
@@ -1552,7 +1552,7 @@ public:
 };
 
 MATCH_FUNC(0x4D3870)
-int C_scr_ach::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
+int TRIBE_Screen_Achievements::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
 {
     if (((T4D3870Keys*)g_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift) != 0x2c)
     {
@@ -1599,7 +1599,7 @@ int C_scr_ach::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
 // game-over kinds 0x64/0x65, else won1) or the defeat stream, each loaded on
 // first use into the app's +0x10/+0x14.
 MATCH_FUNC(0x4D3970)
-void C_scr_ach::PlayMusic_4D3970()
+void TRIBE_Screen_Achievements::PlayMusic_4D3970()
 {
     if (music_started_c98 == 0)
     {
@@ -1630,7 +1630,7 @@ void C_scr_ach::PlayMusic_4D3970()
 }
 
 MATCH_FUNC(0x4D3A70)
-void C_scr_ach::StopMusic_4D3A70()
+void TRIBE_Screen_Achievements::StopMusic_4D3A70()
 {
     sound_mgr_c84 = g_6645c4->soundManager_90;
     if (sound_mgr_c84)
@@ -1648,7 +1648,7 @@ void C_scr_ach::StopMusic_4D3A70()
 // 0x4D3B00 — the colour pair of achievement row `index` (0..7; white
 // otherwise).
 MATCH_FUNC(0x4D3B00)
-void C_scr_ach::GetColors_4D3B00(int index, int* color, int* shadow)
+void TRIBE_Screen_Achievements::GetColors_4D3B00(int index, int* color, int* shadow)
 {
     switch (index)
     {
@@ -1690,7 +1690,7 @@ void C_scr_ach::GetColors_4D3B00(int index, int* color, int* shadow)
 }
 
 MATCH_FUNC(0x4D3C10)
-void C_scr_ach::M_4D3C10()
+void TRIBE_Screen_Achievements::M_4D3C10()
 {
     if (sound_C7C != 0)
         sound_C7C = 0;
@@ -1698,7 +1698,7 @@ void C_scr_ach::M_4D3C10()
 }
 
 MATCH_FUNC(0x4D3C30)
-int C_scr_ach::M_4D3C30()
+int TRIBE_Screen_Achievements::M_4D3C30()
 {
     if (sound_id_c80 != -1)
         sound_C7C = (C_cluster_520720*)g_6645c4->Sound_41F6E0(sound_id_c80);

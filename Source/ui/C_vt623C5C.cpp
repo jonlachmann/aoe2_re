@@ -43,7 +43,7 @@ class C_vt623C5C_4CC540 : public SdBase4CC540 {
 public:
     int field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
-    C_vt621F6C* panel_100;        // +0x100
+    TPanel* panel_100;        // +0x100
     Btn4CC540* obj_104;           // +0x104 Game
     Btn4CC540* obj_108;           // +0x108 Obj
     Btn4CC540* obj_10c;           // +0x10C Del
@@ -51,16 +51,16 @@ public:
     Btn4CC540* obj_114;           // +0x114 Turn
     Btn4CC540* obj_118;           // +0x118 Elev
     Btn4CC540* obj_11c;           // +0x11C Cmd
-    C_vt6234C8* dialog_120;       // +0x120
+    TRIBE_Dialog_Object_List* dialog_120;       // +0x120
     virtual void Vt_00();
-    C_vt623C5C_4CC540(TDrawArea* area, C_vt621F6C* parent, int x, int y, int w, int h,
+    C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int y, int w, int h,
                       int c0, int c1, int c2, int font, int owner, S5D40F0View* view,
-                      C_vt621F6C* panel);
+                      TPanel* panel);
 };
 MATCH_FUNC(0x4CC540)
-C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, C_vt621F6C* parent, int x, int y,
+C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int y,
                                      int w, int h, int c0, int c1, int c2, int font,
-                                     int owner, S5D40F0View* view, C_vt621F6C* panel)
+                                     int owner, S5D40F0View* view, TPanel* panel)
     : field_f8(owner), view_fc(view), panel_100(panel)
 {
     Btn4CC540* group[6];
@@ -230,15 +230,15 @@ C_vt623C5C_4CCAF0::~C_vt623C5C_4CCAF0()
 #include "ui/C_vt621F6C_views.hpp"
 #include "ui/S4AGetBulk.hpp"
 MATCH_FUNC(0x4CCBB0)
-int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
+int C_vt623C5C::Notify_4CCBB0(TPanel* who, int code, int id1, int id2)
 {
     if (who) {
-        if (who == (C_vt621F6C*)obj_104 && code == 1) {
+        if (who == (TPanel*)obj_104 && code == 1) {
             g_6645c4->slot_004(0, 0);
             return code;
         }
-        if (who == (C_vt621F6C*)object_list_btn_108 && code == 1) {
-            dialog_120 = new C_vt6234C8("Object List Dialog");
+        if (who == (TPanel*)object_list_btn_108 && code == 1) {
+            dialog_120 = new TRIBE_Dialog_Object_List("Object List Dialog");
             if (dialog_120) {
                 if (!dialog_120->Setup_4BD9B0(field_f8, (int)((S4AGetBulk*)field_f8)->Get_4A3D20(),
                                           ((S4AGetBulk*)field_f8)->Get_4A3D30(), 1,
@@ -251,23 +251,23 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
             }
             return 1;
         }
-        if (who == (C_vt621F6C*)obj_110 && code == 1) {
+        if (who == (TPanel*)obj_110 && code == 1) {
             g_6645c4->slot_004(0x12, 0);
             return code;
         }
-        if (who == (C_vt621F6C*)obj_10c && code == 1) {
+        if (who == (TPanel*)obj_10c && code == 1) {
             g_6645c4->slot_004(0xe, 0);
             return code;
         }
-        if (who == (C_vt621F6C*)obj_114 && code == 1) {
+        if (who == (TPanel*)obj_114 && code == 1) {
             g_6645c4->slot_004(0x14, 0);
             return code;
         }
-        if (who == (C_vt621F6C*)obj_118 && code == 1) {
+        if (who == (TPanel*)obj_118 && code == 1) {
             g_6645c4->slot_004(3, 0);
             return code;
         }
-        if (who == (C_vt621F6C*)obj_11c && code == 1) {
+        if (who == (TPanel*)obj_11c && code == 1) {
             if (g_6645c4->gameMode_1D8 == 4) {
                 g_6645c4->SetGameMode_00C(6);
                 g_6645c4->world_41C->resync_28 = (char)code;
@@ -276,11 +276,11 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
             g_6645c4->SetGameMode_00C(4);
             return 1;
         }
-        if (who == (C_vt621F6C*)dialog_120) {
-            if (strcmp((char*)((C_vt621F6C*)dialog_120)->Get_4A2060(), "Object List Dialog") == 0) {
+        if (who == (TPanel*)dialog_120) {
+            if (strcmp((char*)((TPanel*)dialog_120)->Get_4A2060(), "Object List Dialog") == 0) {
                 if (code == 1) {
                     int sel = dialog_120->SelectedId_164();
-                    C_vt62C1E0* g = g_6645c4;
+                    TRIBE_Game* g = g_6645c4;
                     g->field_424 = sel;
                     g->field_428 = 0;
                     g->field_426 = 0;
@@ -289,7 +289,7 @@ int C_vt623C5C::Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2)
                     ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
                     return code;
                 }
-            } else if (strcmp((char*)((C_vt621F6C*)dialog_120)->Get_4A2060(), "Terrain List Dialog") == 0) {
+            } else if (strcmp((char*)((TPanel*)dialog_120)->Get_4A2060(), "Terrain List Dialog") == 0) {
                 if (code == 1) {
                     g_6645c4->editorTerrain_42A = dialog_120->SelectedId_164();
                     g_6645c4->Destroy_4A2120(&dialog_120);
@@ -329,7 +329,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
     switch (key) {
     case 0x2e:
         if (g_6645c4->field_1DC == 0x12) {
-            C_vt61CE24* u = (C_vt61CE24*)g_6645c4->CurrentPlayer_41F840()->field_1a4;
+            RGE_Action_Object* u = (RGE_Action_Object*)g_6645c4->CurrentPlayer_41F840()->field_1a4;
             if (u) {
                 unsigned char level;
                 if (u->sprite_list_18)

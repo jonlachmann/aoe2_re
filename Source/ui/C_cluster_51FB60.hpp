@@ -22,7 +22,8 @@ struct TSoundItem51F {
     unsigned long time_24;        // +0x24 timeGetTime at play
 };
 
-class C_cluster_51FB60 {
+// was C_cluster_51FB60
+class RGE_Sound {
 public:
     short playDelay_00;                  // +0x00
     short count_02;               // +0x02 items
@@ -30,8 +31,8 @@ public:
     unsigned long cache_08;       // +0x08 idle release time (ms)
     short id_0c;               // +0x0C
 
-    C_cluster_51FB60* InitText_51FA70(void* f, short id);
-    C_cluster_51FB60* Init_51FB60(int fd, int a2);
+    RGE_Sound* InitText_51FA70(void* f, short id);
+    RGE_Sound* Init_51FB60(int fd, int a2);
     void Free_51FCB0();
     void Save_51FD20(int fd);
     void Reload_51FDD0(int a2);

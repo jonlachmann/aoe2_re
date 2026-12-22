@@ -77,7 +77,8 @@ public:
     S4C3OwnerEntry items[1];     // +0x04
 };
 
-class C_vt623920 : public C_cluster_4BF6B0 {
+// vtable 0x623920 (was C_vt623920)
+class RGE_RMM_Object_Generator : public RGE_RANDOM_MAP_MODULE {
 public:
     S4C3Map* map_38;             // +0x38
     S4C3Row rows_3c[99];         // +0x3C..+0x15E4 (0x38-byte rows)
@@ -98,5 +99,5 @@ public:
     void PlaceRandom_4C4460(S4C3Row* row);
     void PlaceScattered_4C41A0(S4C3Row* row, int a3);
     void M_4C52D0(S4C3Row* row, int r, int a5, int pi);
-    C_vt623920* D_4C3B40(int flags);   // 0x4C3B40 scalar deleting dtor
+    RGE_RMM_Object_Generator* D_4C3B40(int flags);   // 0x4C3B40 scalar deleting dtor
 };

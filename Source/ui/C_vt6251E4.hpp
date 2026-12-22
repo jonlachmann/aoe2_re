@@ -127,7 +127,8 @@ public:
 };
 
 class T4EE340Svcs;
-class C_vt6251E4 {
+// vtable 0x6251E4 (was C_vt6251E4)
+class TRIBE_Screen_Main_Menu {
 public:
     virtual void Delete_00();
     virtual void Vt_01();
@@ -212,7 +213,7 @@ public:
     T6251Ctl* voice_check_97c;          // +0x97C
     T6251Ctl* hotkeys_btn_980;          // +0x980
     char pad_984[0x988 - 0x984];
-    class C_pnl_lst* list_988;    // +0x988 (mode 7 list)
+    class TListPanel* list_988;    // +0x988 (mode 7 list)
     T6251Ctl* field_98c;          // +0x98C
     T6251Ctl* field_990;          // +0x990
     T6251Ctl* add_name_btn_994;          // +0x994
@@ -282,7 +283,7 @@ public:
     int Msg_4F1F50(unsigned msg, int wp);   // slot +0x64 (WM_USER)
     void EnableRowButton_4F22F0(T6251Ctl* ctl, int a2);
     void FillServiceList_4F0D70();
-    C_vt6251E4* D_4ECE70(int flags);   // 0x4ECE70 scalar deleting dtor
+    TRIBE_Screen_Main_Menu* D_4ECE70(int flags);   // 0x4ECE70 scalar deleting dtor
     void M_4EDC60(int a1);
     void M_4F2350();
     void M_4F2370();

@@ -103,12 +103,12 @@ public:
     char pad_34[0x1c4 - 0x34];
     void* owner_1c4;              // +0x1C4
 };
-class C_vt622368;
+class RGE_Player;
 class T5482B0Type {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
-    virtual K5482B0* Make_1C(C_vt622368* owner, float x, float y, float z);   // +0x1C
+    virtual K5482B0* Make_1C(RGE_Player* owner, float x, float y, float z);   // +0x1C
 };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
@@ -141,8 +141,8 @@ public:
     virtual void Notify_170(int a, int b, int c, int d, int e, int f);      // +0x170
     void* Get_52BDA0();
     int id_04;                    // +0x04
-    C_vt62B0A8* master_08;           // +0x08
-    C_vt622368* owner_0c;            // +0x0C
+    TRIBE_Master_Building_Object* master_08;           // +0x08
+    RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x30 - 0x10];
     int f30;                      // +0x30
     char pad_34[0x38 - 0x34];
@@ -152,7 +152,7 @@ public:
     char pad_44[0x1c8 - 0x44];
     K5482B0* att_1c8[4];          // +0x1C8
 };
-static inline C_vt62D238* W5482B0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5482B0() { return g_6645c4->world_41C; }
 class C_vt628E24_5482B0 : public T548120Action {
 public:
     ~C_vt628E24_5482B0();
@@ -167,7 +167,7 @@ C_vt628E24_5482B0::~C_vt628E24_5482B0()
     if (W5482B0()->game_state_29 == 0 && b44 == 1) {
         b44 = 0;
         ((U5482B0*)unit_08)->SetGraphic_40(((int)((U5482B0*)unit_08)->master_08->standing_graphic_18));
-        C_vt62B0A8* m = ((U5482B0*)unit_08)->master_08;
+        TRIBE_Master_Building_Object* m = ((U5482B0*)unit_08)->master_08;
         for (int i = 0; i < 4; i++) {
             short id = m->f1d0[i];
             if (id != -1) {
@@ -205,7 +205,7 @@ public:
     virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5();
     virtual void SetGraphic_40(int g);                        // +0x40
     int id_04;                    // +0x04
-    C_vt62B0A8* master_08;           // +0x08
+    TRIBE_Master_Building_Object* master_08;           // +0x08
     char pad_0c[0x1c8 - 0x0c];
     K548440* att_1c8[4];          // +0x1C8
 };

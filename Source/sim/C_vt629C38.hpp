@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "guest_ptr.hpp"
 
-class C_vt629C5C;
+class TribeTacticalAIModule;
 class C_vt629C5C_Owner;
 
 // Bit set over a dword with the 32-entry mask table at 0x629BB8.
@@ -72,15 +72,15 @@ public:
     void Reset_571620(char a);
     const char* TypeName_570710();
     const char* TaskName_570AF0();
-    int Split_5708B0(C_vt629C5C* ai);
+    int Split_5708B0(TribeTacticalAIModule* ai);
     int Load_56FB00(int fd);
     int Save_56FF90(int fd);
     int Remove_5707E0(int id);
-    void Update_570150(C_vt629C5C* ai);
+    void Update_570150(TribeTacticalAIModule* ai);
     int Has_570A70(int id);
     int NthUnit_570AA0(int n);
-    int Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force);
-    int Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player);
+    int Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force);
+    int Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player);
     int Get_5716A0(int i);
     int Add_5716C0(int id);
     C_vt629C38* D_56FAD0(int flags);   // 0x56FAD0 scalar deleting dtor

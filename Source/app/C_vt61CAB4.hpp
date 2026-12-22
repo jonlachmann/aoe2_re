@@ -5,13 +5,13 @@
 #pragma once
 
 #include "Function.hpp"
-class C_vt627094;
+class RGE_Static_Object;
 struct O_409BD0;
 struct E_409BD0;
 
-class C_vt61D2C0;
+class RGE_Action;
 struct N4061C0 {
-    C_vt61D2C0* obj_0;
+    RGE_Action* obj_0;
     N4061C0* next_4;
 };
 
@@ -73,7 +73,8 @@ class T4062D0 : public TObj405B70 { public: T4062D0(TGame405B70*, TKey405B70*); 
 class T4056B0 : public TObj405B70 { public: T4056B0(TGame405B70*, TSrc405B70*); char pad_[0x40 - 4]; };
 
 // engine: unit action list (RGE_Action_List)
-class C_vt61CAB4 {
+// vtable 0x61CAB4 (was C_vt61CAB4)
+class RGE_Action_List {
 public:
     // vtable 0x61CAB4 (the bodies are the non-virtual _ADDR methods below; +0x00 is D_4057B0)
     virtual void vslot_00(); virtual void vslot_04(); virtual void vslot_08(); virtual void vslot_0c();
@@ -90,8 +91,8 @@ public:
     void Append_405F50(void* a1);
     void PopFront_405FD0();           // unresolved callee at 0x405FD0
     int IsBusy_4060F0();
-    int M_406110(C_vt627094* t, float x, float y, float z);
-    int Retarget_406140(C_vt627094* t, float x, float y, float z);
+    int M_406110(RGE_Static_Object* t, float x, float y, float z);
+    int Retarget_406140(RGE_Static_Object* t, float x, float y, float z);
     bool Check_4060A0();
     int HasActionType_4060B0(int a1);
     void* FindByType_406180(int a1);
@@ -104,6 +105,6 @@ public:
     char Update_405EB0();
     void RemapTasks_4061F0(O_409BD0* a1, E_409BD0* a2, E_409BD0* a3);
     TObj405B70* Make_405B70(TKey405B70* a1, TSrc405B70* a2, int a3, int a4, int a5);
-    C_vt61CAB4* D_4057B0(int flags);   // 0x4057B0 scalar deleting dtor
+    RGE_Action_List* D_4057B0(int flags);   // 0x4057B0 scalar deleting dtor
     char* Make_4058E0(int fd, short type);
 };

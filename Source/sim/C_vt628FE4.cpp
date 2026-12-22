@@ -108,7 +108,7 @@ C_vt628FE4_549400::~C_vt628FE4_549400()
     ((C_vt628FE4*)this)->Stop_54A720(1);
     if (unit_08->Get_52BDA0()) {
         T628FE4Obj* u = (T628FE4Obj*)unit_08;
-        ((C_vt61CE24*)u)->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
+        ((RGE_Action_Object*)u)->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x278, 0, 0);
     }
 }
 #endif
@@ -136,7 +136,7 @@ void C_vt628FE4::Activate_549480(char ok)
             if (t->owner_0c == ((T628FE4Obj*)actor_08)->owner_0c) {
                 int tid = t->master_08->id_10;
                 if ((tid == 0x6d || tid == id) && actor_08->attribute_amount_held_44 > 0.0f) {
-                    SetTarget2_409B50((C_vt61CE24*)(t));
+                    SetTarget2_409B50((RGE_Action_Object*)(t));
                     SetTarget_402960(0);
                     targetX_20 = -1.0f;
                     targetY_24 = -1.0f;
@@ -233,7 +233,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
     case 8: {
         T628FE4Obj* u = ((T628FE4Obj*)actor_08);
         if (u->f44 > 0.0f) {
-            SetTarget2_409B50((C_vt61CE24*)(u->owner_0c->objects_78->Find_49A6F0(0x6d, u->DropId(), u->x_38, u->y_3c, 1, 2, 0)));
+            SetTarget2_409B50((RGE_Action_Object*)(u->owner_0c->objects_78->Find_49A6F0(0x6d, u->DropId(), u->x_38, u->y_3c, 1, 2, 0)));
             if (target2_14) {
                 T628FE4Move* a = new T628FE4Move(((T628FE4Obj*)actor_08), ((T628FE4Obj*)target2_14), task_30->workRange_24,
                                                  ((C_cluster_54A3E0*)this)->M_54A430());
@@ -251,7 +251,7 @@ void C_vt628FE4::SetState_5495B0(unsigned char s)
         }
         T628FE4Obj* t = ((T628FE4Obj*)target_10);
         if (t && t->f44 <= 0.0f) {
-            if (!((C_vt61CE24*)u)->M_407BC0(t->master_08->id_10))
+            if (!((RGE_Action_Object*)u)->M_407BC0(t->master_08->id_10))
                 SetTarget_402960(0);
         }
         SetState_4015F0(3);
@@ -385,7 +385,7 @@ char C_vt628FE4::Update_549B20()
             SetState_4015F0(3);
             return 0;
         }
-        if (!actor_08->Turn_48CC70((C_vt61CE24*)target_10, 0, 0))
+        if (!actor_08->Turn_48CC70((RGE_Action_Object*)target_10, 0, 0))
             break;
         if (target_10->attribute_amount_held_44 <= 0.0f
             && !actor_08->M_407BC0(target_10->master_08->id_10)) {
@@ -564,7 +564,7 @@ int C_vt628FE4::MoveTo_54A470(T628FE4Obj* o, float x, float y, float z)
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
-            SetTarget2_409B50((C_vt61CE24*)(o));
+            SetTarget2_409B50((RGE_Action_Object*)(o));
             SetState_4015F0(8);
         }
         return 1;
@@ -598,12 +598,12 @@ int C_vt628FE4::Work_54A5A0(T628FE4Obj* o, float x, float y, float z)
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
-            SetTarget2_409B50((C_vt61CE24*)(o));
+            SetTarget2_409B50((RGE_Action_Object*)(o));
             SetState_4015F0(8);
             return 1;
             }
         }
-        SetTarget_402960((C_vt627094*)(o));
+        SetTarget_402960((RGE_Static_Object*)(o));
         targetX_20 = o->x_38;
         targetY_24 = o->y_3c;
         targetZ_28 = o->z_40;
@@ -659,7 +659,7 @@ MATCH_FUNC(0x54A7B0)
 void C_vt628FE4::Scan_54A7B0()
 {
     T628FE4Obj* u = ((T628FE4Obj*)actor_08);
-    C_vt620C7C* m = u->master_08;
+    RGE_Master_Action_Object* m = u->master_08;
     int x0 = (int)(u->x_38 - m->line_of_sight_2c);
     int x1 = (int)(m->line_of_sight_2c + u->x_38);
     int y0 = (int)(u->y_3c - m->line_of_sight_2c);
@@ -691,7 +691,7 @@ void C_vt628FE4::Scan_54A7B0()
 MATCH_FUNC(0x54A8F0)
 void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
 {
-    C_vt620C7C* m = ((T628FE4Obj*)actor_08)->master_08;
+    RGE_Master_Action_Object* m = ((T628FE4Obj*)actor_08)->master_08;
     int x0 = (int)(o->x_38 - m->line_of_sight_2c);
     int x1 = (int)(m->line_of_sight_2c + o->x_38);
     int y0 = (int)(o->y_3c - m->line_of_sight_2c);
@@ -744,7 +744,7 @@ void C_vt628FE4::Take_54A8F0(T628FE4Obj* o)
             id = 0x44;
             break;
         }
-        SetTarget2_409B50((C_vt61CE24*)(u->owner_0c->objects_78->Find_49A6F0(0x6d, id, u->x_38, u->y_3c, 1, 2, 0)));
+        SetTarget2_409B50((RGE_Action_Object*)(u->owner_0c->objects_78->Find_49A6F0(0x6d, id, u->x_38, u->y_3c, 1, 2, 0)));
     }
     if (target2_14)
         o->Notify_A8(((T628FE4Obj*)target2_14), target2_14->world_x_38, ((T628FE4Obj*)target2_14)->y_3c, target2_14->world_z_40);

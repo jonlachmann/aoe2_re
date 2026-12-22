@@ -20,7 +20,7 @@ C_vt628608* C_vt628608::Init_541050(int a1, int a2)
     Init_409600(a1, 1);
     *(void**)this = &g_vt_628608f;
     this->actionType_04 = 0x79;
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     return this;
 }
 
@@ -32,7 +32,7 @@ MATCH_FUNC(0x541080)
 void C_vt628608::Activate_541080(char a)
 {
     SetState_4015F0(100);
-    C_vt627094* u = actor_08;
+    RGE_Static_Object* u = actor_08;
     if (u->selected_36 & 1)
     {
         u->owner_0c->SelectRemove_4AD860((S622368Item*)u);
@@ -66,16 +66,16 @@ char C_vt628608::Update_5410E0()
     switch (state_0c) {
     case 100:
     case 101: {
-        C_vt627428* u = (C_vt627428*)actor_08;
+        TRIBE_Building_Object* u = (TRIBE_Building_Object*)actor_08;
         if (!u->worker_num_4f) {
             SetState_4015F0(0x66);
             break;
         }
         u->SetAttr_52B350(1000.0f, 0, 0);
         if (state_0c == 100) {
-            timer_2C -= ((C_vt627428*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C -= ((TRIBE_Building_Object*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C <= 0.0f) {
-                ((C_vt627428*)actor_08)->M_531470(8);
+                ((TRIBE_Building_Object*)actor_08)->M_531470(8);
                 SetState_4015F0(0x65);
             }
         }
@@ -83,7 +83,7 @@ char C_vt628608::Update_5410E0()
     }
     case 102:
     case 103: {
-        C_vt627428* u = (C_vt627428*)actor_08;
+        TRIBE_Building_Object* u = (TRIBE_Building_Object*)actor_08;
         if (u->worker_num_4f > 0) {
             SetState_4015F0(0x64);
             break;

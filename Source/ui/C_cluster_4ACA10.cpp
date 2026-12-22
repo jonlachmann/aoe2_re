@@ -9,7 +9,7 @@ extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocato
 extern "C" void sub_5F90B0(void* p);                     // free
 
 MATCH_FUNC(0x4ACA10)
-void C_vt622368::Set_4ACA10(unsigned short a, unsigned short b)
+void RGE_Player::Set_4ACA10(unsigned short a, unsigned short b)
 {
     view_170 = a;
     view_172 = b;
@@ -19,9 +19,9 @@ void C_vt622368::Set_4ACA10(unsigned short a, unsigned short b)
 // while the player settings say paused (+0x4 > 0, +0x528) unless forced or
 // +0x29 of the owner is set. The 0.0f literal folds onto 0x61C584.
 MATCH_FUNC(0x4ACA30)
-void C_vt622368::SetPos_4ACA30(float x, float y, int force)
+void RGE_Player::SetPos_4ACA30(float x, float y, int force)
 {
-    C_cluster_423AC0* s = g_664520->cmdLog_1610;
+    TCommandLog* s = g_664520->cmdLog_1610;
     if (s->playing_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->game_state_29 == 0)
         return;
     view_x_168 = x;
@@ -38,7 +38,7 @@ void C_vt622368::SetPos_4ACA30(float x, float y, int force)
 
 // 0x4ACB40 — +0x158 = owner table +0x7C entry i.
 MATCH_FUNC(0x4ACB40)
-void C_vt622368::SetTab_4ACB40(unsigned char i)
+void RGE_Player::SetTab_4ACB40(unsigned char i)
 {
     field_158 = world_8c->colors_7c[i];
 }
@@ -53,7 +53,7 @@ int S4ACB60::Get_4ACB60()
 // 0x4AED50 — clear one of the four +0x50 float slots by index (0..3); the
 // index is returned.
 MATCH_FUNC(0x4AED50)
-unsigned C_vt622368::Clear_4AED50(unsigned a2)
+unsigned RGE_Player::Clear_4AED50(unsigned a2)
 {
     unsigned result = a2;
     if (a2 == 0 || a2 == 1 || a2 == 2 || a2 == 3)
@@ -66,7 +66,7 @@ unsigned C_vt622368::Clear_4AED50(unsigned a2)
 // rate*duration*(3*remaining/duration + 0.5) and place at start + t*delta.
 // `k` must be split into two statements or VC6 evaluates rate*duration first.
 MATCH_FUNC(0x4AEE80)
-void C_vt622368::Step_4AEE80()
+void RGE_Player::Step_4AEE80()
 {
     if (scroll_time_18c > 0.0f) {
         float r;

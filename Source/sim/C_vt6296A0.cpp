@@ -42,7 +42,7 @@ C_vt6296A0_550950::C_vt6296A0_550950(int a1, int fd)
 #endif
 
 MATCH_FUNC(0x550930)
-C_vt6296A0* C_vt6296A0::D_550930(int flags)
+TribeConstructionAIModule* TribeConstructionAIModule::D_550930(int flags)
 {
     Init_550980();
     if (flags & 1)
@@ -51,7 +51,7 @@ C_vt6296A0* C_vt6296A0::D_550930(int flags)
 }
 
 MATCH_FUNC(0x550980)
-void C_vt6296A0::Init_550980()
+void TribeConstructionAIModule::Init_550980()
 {
     *(int*)((char*)this) = 0x6296a0;
     ((T40BCE0*)this)->Init_40BCE0();
@@ -194,7 +194,7 @@ public:
 class T550C70Ai {
 public:
     T550C70Unit* Find_410F40(int, int, int, int, int, int, int, int, int, int);
-    C_vt627094* Get_410F20(int key);
+    RGE_Static_Object* Get_410F20(int key);
 };
 class T550C70Info {
 public:
@@ -224,7 +224,7 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
         T550C70Unit* obj = ((T550C70Ai*)ai_314)->Find_410F40(-1, -1, 4, -1, -1, -1, -1, -1, -1, -1);
         if (!obj)
             return 0;
-        C_vt627094* zone = ((T550C70Ai*)ai_314)->Get_410F20(a2);
+        RGE_Static_Object* zone = ((T550C70Ai*)ai_314)->Get_410F20(a2);
         char z = 0;
         if (zone)
             z = zone->Sound_52BEA0();

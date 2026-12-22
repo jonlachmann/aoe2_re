@@ -22,7 +22,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // The tech table's effect applier (body 0x4629C0 in gfx/C_vt62094C.cpp).
 class T62094CTechTreeView {
 public:
-    void Apply_4629C0(short id, C_vt62B5A0* p);
+    void Apply_4629C0(short id, TRIBE_Player* p);
 };
 
 MATCH_FUNC(0x595AB0)
@@ -43,7 +43,7 @@ void C_vt62AF98::M_595AD0()
 // 0x595AE0 — apply every type-0x66 effect (non -1 ftol value) of tech id
 // through the player's tech toggle, then run Apply_4629C0 for that tech.
 MATCH_FUNC(0x595AE0)
-void C_vt62AF98::ApplyTech_595AE0(short id, C_vt62B5A0* p)
+void C_vt62AF98::ApplyTech_595AE0(short id, TRIBE_Player* p)
 {
     if (id >= count_08 || id < 0)
         return;
@@ -68,7 +68,7 @@ void C_vt62AF98::ApplyTech_595AE0(short id, C_vt62B5A0* p)
 // tech attribute (0x590D26).
 #include "types/sim/T59C600Tech.h"
 MATCH_FUNC(0x595B60)
-void C_vt62AF98::M_595B60(short id, C_vt62B5A0* p)
+void C_vt62AF98::M_595B60(short id, TRIBE_Player* p)
 {
     T595AE0Tech* t = &techs_04[id];
     for (int i = 0; i < t->effect_count_24; i++)

@@ -8,21 +8,22 @@
 
 #include "Function.hpp"
 
-class C_vt61CE24;
-class C_vt627094;   // sim/C_vt627094.hpp: the static object (any object can be a target)
-class S589AF0;   // sim/S589AF0.hpp: RGE task, an entry of the actor master's +0xF8 task list
+class RGE_Action_Object;
+class RGE_Static_Object;   // sim/C_vt627094.hpp: the static object (any object can be a target)
+class RGE_Task;   // sim/S589AF0.hpp: RGE task, an entry of the actor master's +0xF8 task list
 class C_cluster_525610;   // engine-late/C_vt62D238.cpp: a world sprite (graphic) record
-class C_vt61CAB4;
-class C_vt620E50;
+class RGE_Action_List;
+class RGE_Master_Combat_Object;
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
 struct E_409BD0;
 
-class C_vt61D2C0 {
+// vtable 0x61D2C0 (was C_vt61D2C0)
+class RGE_Action {
 public:
-    virtual C_vt61D2C0* Delete_00(int flags);  // slot +0x00 scalar deleting dtor (0x4095E0)
-    virtual int Init_4097C0(C_vt61CE24* a1);  // slot +0x04
+    virtual RGE_Action* Delete_00(int flags);  // slot +0x00 scalar deleting dtor (0x4095E0)
+    virtual int Init_4097C0(RGE_Action_Object* a1);  // slot +0x04
     virtual int Load_409660(int fd, int a2);   // slot +0x08 (0x409660)
-    virtual C_vt61CAB4* MakeActionList_409810(int a1);  // slot +0x0C
+    virtual RGE_Action_List* MakeActionList_409810(int a1);  // slot +0x0C
     virtual void Vt_4();
     virtual void Vt_5();
     virtual short Type_18();   // slot +0x18 (0x409A00: the +0x04 action type)
@@ -31,34 +32,34 @@ public:
     virtual void Vt_9();
     virtual char Update_401930();   // slot +0x28 (0x401930)
     virtual int IsBusy_2C();   // slot +0x2C (0x409A10: return 0)
-    virtual int MoveTo_30(C_vt627094* t, float x, float y, float z);   // slot +0x30 (base 0x5C6880: return 0, ret 0x10)
-    virtual int Work_34(C_vt627094* t, float x, float y, float z);     // slot +0x34 (base 0x5C6880)
+    virtual int MoveTo_30(RGE_Static_Object* t, float x, float y, float z);   // slot +0x30 (base 0x5C6880: return 0, ret 0x10)
+    virtual int Work_34(RGE_Static_Object* t, float x, float y, float z);     // slot +0x34 (base 0x5C6880)
     virtual void Vt_14();
     virtual void Vt_15();
     virtual void M_409BD0(O_409BD0* o);  // slot +0x40 (0x409BD0)
     virtual void V_44(O_409BD0* o, E_409BD0* from, E_409BD0* to);  // slot +0x44
     virtual void Vt_18();
-    virtual C_vt627094* Target_409E20();  // slot +0x4C (the +0x10 target by id: any object)
+    virtual RGE_Static_Object* Target_409E20();  // slot +0x4C (the +0x10 target by id: any object)
     virtual void Vt_20();
-    virtual void SetTarget_402960(C_vt627094* a1);  // slot +0x54 (base body 0x409AD0: reads +0x04 and calls slots +0xCC/+0xD0 on it)
-    virtual void SetTarget2_409B50(C_vt627094* t);  // slot +0x58 (reads +0x04, calls slots +0xCC/+0xD0: static-object level)
+    virtual void SetTarget_402960(RGE_Static_Object* a1);  // slot +0x54 (base body 0x409AD0: reads +0x04 and calls slots +0xCC/+0xD0 on it)
+    virtual void SetTarget2_409B50(RGE_Static_Object* t);  // slot +0x58 (reads +0x04, calls slots +0xCC/+0xD0: static-object level)
     virtual void SetState_4015F0(unsigned char st);   // slot +0x5C (base body 0x54ADD0 stores the byte at +0x0C; 0x4015F0 masks it with 0xFF)
 
     short actionType_04;      // +0x04 (0x4060B0 compares slot +0x18's result with movsx)
     char pad_06[2];               // +0x06
-    C_vt61CE24* actor_08;            // +0x08 actor unit
+    RGE_Action_Object* actor_08;            // +0x08 actor unit
     unsigned char state_0c;       // +0x0C
     char pad_0d[3];
-    C_vt627094* target_10;         // +0x10 (saved as its +0x04 id, relinked through 0x529B40)
-    C_vt627094* target2_14;        // +0x14 second (work) target: any object, like +0x10 (0x409B50; relinked through 0x529B40)
+    RGE_Static_Object* target_10;         // +0x10 (saved as its +0x04 id, relinked through 0x529B40)
+    RGE_Static_Object* target2_14;        // +0x14 second (work) target: any object, like +0x10 (0x409B50; relinked through 0x529B40)
     int targetId_18;                 // +0x18
     int target2Id_1C;             // +0x1C
     float targetX_20;               // +0x20
     float targetY_24;               // +0x24
     float targetZ_28;               // +0x28
     float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
-    S589AF0* task_30;      // +0x30 (actor master +0xF8 list entry; saved as its +0x02 id)
-    C_vt61CAB4* subActions_34;         // +0x34
+    RGE_Task* task_30;      // +0x30 (actor master +0xF8 list entry; saved as its +0x02 id)
+    RGE_Action_List* subActions_34;         // +0x34
     C_cluster_525610* sprite_38;       // +0x38 (world +0x44 sprite table entry via 0x529B60; saved as its +0x72 id)
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D
@@ -66,11 +67,11 @@ public:
 
     int M_409560();
     void Save_4098D0(int fd);     // 0x4098D0 base save (slot +0x14)
-    void SetTarget_409AD0(C_vt627094* a1);     // 0x409AD0 (unresolved callee; the base's slot +0x54 body)
+    void SetTarget_409AD0(RGE_Static_Object* a1);     // 0x409AD0 (unresolved callee; the base's slot +0x54 body)
     void Relink_409880();         // slot +0x10
     bool Check_409A40();          // slots +0x20/+0x24
     bool Check_409A80();          // slot +0x24 of 0x61C9D4 / 0x61D2C4
-    C_vt627094* Target2_409E40();          // slot +0x50
+    RGE_Static_Object* Target2_409E40();          // slot +0x50
     short GetActionType_409A00();
     bool M_409A20(int unused);
     bool M_409A30(int a, int b);
@@ -79,7 +80,7 @@ public:
     float TargetY_409DF0();
     float TargetZ_409E00();
     void StateName_409CC0(char* buf);
-    C_vt61D2C0* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
-    C_vt61D2C0* Init_409600(int a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
-    C_vt61D2C0* D_4095E0(int flags);   // 0x4095E0 scalar deleting dtor (slot 0)
+    RGE_Action* Init_4095A0(int a1, int a2, int a3);   // 0x4095A0 base-action load ctor body (vptr 0x61D2C0)
+    RGE_Action* Init_409600(int a1, int a2);           // 0x409600 base-action ctor body (vptr 0x61D2C0)
+    RGE_Action* D_4095E0(int flags);   // 0x4095E0 scalar deleting dtor (slot 0)
 };

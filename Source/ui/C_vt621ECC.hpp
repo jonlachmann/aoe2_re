@@ -63,7 +63,7 @@ class TArrUnitRef {
 public:
     char pad_00[8];
     C_vt621200* info_8;                     // +0x08
-    C_vt622368* player_c;                 // +0x0C
+    RGE_Player* player_c;                 // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                           // +0x38
     float y_3c;                           // +0x3C

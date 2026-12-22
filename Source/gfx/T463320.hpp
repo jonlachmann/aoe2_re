@@ -34,13 +34,14 @@ struct T463320Slot {
     char name_70[0x14];    // +0x70
 };
 
-class T463320 {
+// was T463320
+class TPlayerProfile {
 public:
     char name_00[0x100];        // +0x000
     int selected_100;              // +0x100
     int field_104;              // +0x104
     int count_108;              // +0x108
-    T462C10** items_10c;        // +0x10c
+    TCampaignProgress** items_10c;        // +0x10c
     int campaign_count_110;              // +0x110 campaign file count
     int campaigns_114;              // +0x114 campaign file table (C_cluster_422460**)
     int profile_id_118;              // +0x118 profile id
@@ -55,10 +56,10 @@ public:
     char b_13e;                 // +0x13e
 
     // Real ctors (guest-only); their bodies are the Init_ forms below.
-    T463320(int fd, char** tables, int count, int version);
-    T463320(char* name, int id, char** tables, int count);
-    T463320* Init_463320(int fd, int a2, int a3, int version);
-    T463320* Init_463AC0(char* name, int a2, int a3, int a4);
+    TPlayerProfile(int fd, char** tables, int count, int version);
+    TPlayerProfile(char* name, int id, char** tables, int count);
+    TPlayerProfile* Init_463320(int fd, int a2, int a3, int version);
+    TPlayerProfile* Init_463AC0(char* name, int a2, int a3, int a4);
     void Free_463D60();
     void Save_463DF0(int fd);
     void SetCampaigns_464240(int a1, int a2);

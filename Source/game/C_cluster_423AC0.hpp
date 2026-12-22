@@ -8,7 +8,8 @@
 
 #include "Function.hpp"
 
-class C_cluster_423AC0 {
+// was C_cluster_423AC0
+class TCommandLog {
 public:
     int recording_0;                  // +0x00
     int playing_4;                  // +0x04

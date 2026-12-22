@@ -44,7 +44,7 @@ public:
     char pad_24[0xdc - 0x24];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x208 - 0xe0];
-    T51E7F0Entry* field_208;      // +0x208 background picture
+    TShape* field_208;      // +0x208 background picture
     char pad_20c[0x7e4 - 0x20c];
 };
 class C_vt624614_4D6120 : public TScr4D6120 {
@@ -57,7 +57,7 @@ public:
     int field_7f4;
     int field_7f8;
     char pad_7fc[0xc00 - 0x7fc];
-    T51E7F0Entry* field_c00[3];   // +0xC00
+    TShape* field_c00[3];   // +0xC00
     int field_c0c[4];             // +0xC0C
     int field_c1c;                // +0xC1C
     int field_c20;                // +0xC20
@@ -136,7 +136,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     for (i = 1; i < 3; i++)
     {
         sub_5FCE14(name, "credits%d.slp", i + 1);
-        field_c00[i] = new T51E7F0Entry(name, i + 0xc3eb);
+        field_c00[i] = new TShape(name, i + 0xc3eb);
     }
     if (g_6645c4->soundManager_90)
         field_c24 = g_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
@@ -148,7 +148,7 @@ public:
     void Other_4d63f0();
 };
 MATCH_FUNC(0x4D63D0)
-C_vt624614* C_vt624614::D_4D63D0(int flags)
+TRIBE_Screen_Credits* TRIBE_Screen_Credits::D_4D63D0(int flags)
 {
     ((Td4d63f0*)this)->Other_4d63f0();
     if (flags & 1)
@@ -168,7 +168,7 @@ public:
     virtual void vslot_00(int a1);
     ~B4D63F0();                   // 0x4B9B50
     char pad_04[0x208 - 4];
-    T51E7F0Entry* field_208;      // +0x208
+    TShape* field_208;      // +0x208
     char pad_20c[0x7e4 - 0x20c];
 };
 class C_vt624614_4D63F0 : public B4D63F0 {
@@ -177,7 +177,7 @@ public:
     ~C_vt624614_4D63F0();
     P4D63F0* field_7e4;           // +0x7E4
     char pad_7e8[0xc00 - 0x7e8];
-    T51E7F0Entry* field_c00[7];   // +0xC00
+    TShape* field_c00[7];   // +0xC00
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D63F0)
@@ -204,7 +204,7 @@ C_vt624614_4D63F0::~C_vt624614_4D63F0()
 // 0x4D64A0 — call cleanup helper and report success; five stacked arguments.
 #include "ui/C_vt624614.hpp"
 MATCH_FUNC(0x4D64A0)
-int C_vt624614::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
+int TRIBE_Screen_Credits::M_4D64A0(int a1, int a2, int a3, int a4, int a5)
 {
     (this)->Exit_4D6810();
     return 1;
@@ -237,7 +237,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
                                                                           unsigned int n, void* out);
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D64B0)
-int C_vt624614::Idle_4D64B0()
+int TRIBE_Screen_Credits::Idle_4D64B0()
 {
     if (!g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
@@ -268,7 +268,7 @@ int C_vt624614::Idle_4D64B0()
             field_7f4 = 0;
             SetRedraw_20(1);
             slot_21();
-            ((C_cluster_45DF20*)render_area_20->DrawSystem_0)->Present_45EF10(0);
+            ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
         }
     } else if (field_7f8 == 4) {
         if (!field_7f4) {
@@ -281,7 +281,7 @@ int C_vt624614::Idle_4D64B0()
             bg_pic_208 = pics_c00[field_7ec - 1];
             SetRedraw_20(1);
             slot_21();
-            ((C_cluster_45DF20*)render_area_20->DrawSystem_0)->Present_45EF10(0);
+            ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
             T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
             if (dd->field_3d == 2 || dd->field_3c == 1) {
                 FadeStart_4D6D40((S4D6D40Area*)render_area_20, *(int*)rgb_bfc, 0.5f, 2,
@@ -297,10 +297,10 @@ int C_vt624614::Idle_4D64B0()
             field_7f0 = timeGetTime();
         }
     }
-    C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+    TSound_Driver* snd = g_6645c4->soundManager_90;
     if (snd && !snd->IsPlaying_5217F0(music_c24))
         snd->Play_5215F0(music_c24);
-    if (!field_c20 && !((C_scr_cred*)credits_7e4)->timerGate_1a8)
+    if (!field_c20 && !((TRIBE_Panel_Credits*)credits_7e4)->timerGate_1a8)
         return M_4A1160();
     Exit_4D6810();
     return 1;
@@ -309,7 +309,7 @@ int C_vt624614::Idle_4D64B0()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6730)
-void C_vt624614::Draw_4D6730()
+void TRIBE_Screen_Credits::Draw_4D6730()
 {
     if (field_7f8 == 4)
     {
@@ -337,7 +337,7 @@ void C_vt624614::Draw_4D6730()
 
 // 0x4D67B0 — slot +0x58 key: Enter or Escape leave the credits.
 MATCH_FUNC(0x4D67B0)
-int C_vt624614::Key_4D67B0(int key, int a2, int alt, int ctrl, int shift)
+int TRIBE_Screen_Credits::Key_4D67B0(int key, int a2, int alt, int ctrl, int shift)
 {
     if (key == 0xd || key == 0x1b)
     {
@@ -349,7 +349,7 @@ int C_vt624614::Key_4D67B0(int key, int a2, int alt, int ctrl, int shift)
 
 // 0x4D67D0 — slot +0xC4 child notify: the credits list reports its end.
 MATCH_FUNC(0x4D67D0)
-int C_vt624614::Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Credits::Notify_4D67D0(TPanel* who, int code, int a3, int a4)
 {
     if (who && who == credits_7e4 && code == 1)
     {
@@ -369,7 +369,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D6810)
-void C_vt624614::Exit_4D6810()
+void TRIBE_Screen_Credits::Exit_4D6810()
 {
     if (g_6645c4 && g_6645c4->soundManager_90)
         g_6645c4->soundManager_90->Release_521470(music_c24);

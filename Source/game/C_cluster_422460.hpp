@@ -13,7 +13,8 @@ struct S422460Entry {
     char file_107[0x101];         // +0x107 scenario file name
 };
 
-class C_cluster_422460 {
+// was C_cluster_422460
+class TCampaignFile {
 public:
     char version_0[4];            // +0x00 "1.00"
     char name_4[0x100];           // +0x04 campaign title
@@ -22,8 +23,8 @@ public:
     char path_10c[0x104];         // +0x10C campaign file path
 
     // The two constructors, written as initializers returning this (no EH).
-    C_cluster_422460* Init_422460(const char* fname);
-    C_cluster_422460* Init_422560(const char* fname, const char* title, int count,
+    TCampaignFile* Init_422460(const char* fname);
+    TCampaignFile* Init_422560(const char* fname, const char* title, int count,
                                   char** files, char** names);
     void Save_4226A0();
     int OpenEntry_422860(int index);

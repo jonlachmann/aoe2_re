@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt6286E8 : public C_vt61D2C0 {
+class C_vt6286E8 : public RGE_Action {
 public:
     int target_id_40;             // +0x40 worked object id
 

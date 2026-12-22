@@ -7,10 +7,10 @@
 #include "Function.hpp"
 
 class U4093F0;   // TU-local view in app/C_vt61D1D8.cpp
-class S589AF0;   // TU-local view in app/C_vt61D1D8.cpp
-class C_vt61CAB4;  // app/C_vt61CAB4.hpp (+0x34 action list)
+class RGE_Task;   // TU-local view in app/C_vt61D1D8.cpp
+class RGE_Action_List;  // app/C_vt61CAB4.hpp (+0x34 action list)
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61D1D8_Base
-class C_vt61D1D8 : public C_vt61D2C0 {
+class C_vt61D1D8 : public RGE_Action {
 public:
     void Start_408F40(char a1);                                 // +0x1C   // slot body (the slot is the base's)
     char Update_4090D0();                                       // +0x28   // slot body (the slot is the base's)

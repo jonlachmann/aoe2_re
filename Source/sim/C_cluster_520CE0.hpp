@@ -76,7 +76,8 @@ struct T5210D0Node {
 // T520CC0 (ctor), plus the method-only views in ui/ and app/.
 // Lists at +0x7C (loaded sounds, T5210D0Node/T5210D0Rec) and +0x80 (a second
 // {prev,next,rec} chain whose records carry a DS buffer object at +0x4C).
-class C_cluster_520CE0 {
+// was C_cluster_520CE0
+class TSound_Driver {
 public:
     int disabled_0;                  // +0x00 key / disable gate (nonzero = off)
     int hwnd_4;                  // +0x04 hwnd (ctor a2)
@@ -105,8 +106,8 @@ public:
     void* list_wnd_5bc;              // +0x5BC handle for g_pfn_61c2f4/61c2ec
                                   // sizeof == 0x5C0 (`new` size in 0x41E070)
 
-    C_cluster_520CE0(int a1, int a2);         // 0x520CC0 (for `new`; VC6 only)
-    C_cluster_520CE0* Init_520CC0(int a1, int a2); // 0x520CC0 same body, named
+    TSound_Driver(int a1, int a2);         // 0x520CC0 (for `new`; VC6 only)
+    TSound_Driver* Init_520CC0(int a1, int a2); // 0x520CC0 same body, named
     void Teardown_520CE0();                   // 0x520CE0 dtor body
     void Reset_520D20();                          // 0x520D20 full reset
     void CopyName_520DD0(char* a1);           // 0x520DD0 -> name_84

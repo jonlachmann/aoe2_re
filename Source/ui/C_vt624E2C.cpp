@@ -42,7 +42,7 @@ public:
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     char* GetString_4A2180(int id);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0x20];
     int field_20;                 // +0x20 draw area
     char pad_24[0xdc - 0x24];
@@ -62,16 +62,16 @@ class C_vt624E2C_4EA260 : public TScr4EA260 {
 public:
     C_vt624E2C_4EA260();
     void Init_4EA730();
-    int Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2);
-    C_pnl_lst* f_7e4;             // +0x7E4 topic list
-    C_vt621F6C* f_7e8;            // +0x7E8 list scroll bar
-    C_vt621F6C* f_7ec;            // +0x7EC title
-    C_pnl_lst* f_7f0;             // +0x7F0 text box
-    C_vt621F6C* f_7f4;            // +0x7F4 text scroll bar
+    int Notify_4EA870(TPanel* who, int code, int id1, int id2);
+    TListPanel* f_7e4;             // +0x7E4 topic list
+    TPanel* f_7e8;            // +0x7E8 list scroll bar
+    TPanel* f_7ec;            // +0x7EC title
+    TListPanel* f_7f0;             // +0x7F0 text box
+    TPanel* f_7f4;            // +0x7F4 text scroll bar
     T4EA260Pic* f_7f8;            // +0x7F8 picture
     T4EA260Pic* f_7fc;            // +0x7FC picture
-    C_pnl_btn* f_800;             // +0x800 back button
-    C_vt621F6C* f_804;            // +0x804
+    TButtonPanel* f_800;             // +0x800 back button
+    TPanel* f_804;            // +0x804
 };
 // 2026-12-17 prio hits: the L135 temp (42, ebx) must rise over the L125 temp (48, ebp) that holds the
 // zero constant's role; guided_search --prio (72 compiles, competitor sites too): no move.
@@ -98,13 +98,13 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         return;
     if (!CreateList_4A5230(this, &f_7e4, 0xe, 0x18, 0xd8, 0x169, 0x1b))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&f_7e8, f_7e4, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7e8, f_7e4, 0x14))
         return;
     ApplyTextColors_4A66A0(f_7e4);
-    ((C_pnl_txt*)f_7e4)->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
+    ((TTextPanel*)f_7e4)->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
                                  field_328[4], field_328[5]);
     ((S4BSetBulk*)f_7e4)->SetInt_4B67D0(0);
-    ((C_pnl_txt*)f_7e4)->M_4BBAA0(0, 0x15cad7);
+    ((TTextPanel*)f_7e4)->M_4BBAA0(0, 0x15cad7);
     ((S4BBA00*)f_7e4)->M_4BBA60(3);
     f_7e4->SetSeparator_4B6860(1, 0);
     ((S4BSetBulk*)f_7e4)->SetInt_4B6880(1);
@@ -124,14 +124,14 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         return;
     if (!M_4A3D40(this, &f_800, 0x4f4c, 0, 0x1b0, 0x214, 0xbe, 0x25, 0, 0, 0))
         return;
-    C_pnl_btn* b = f_800;
+    TButtonPanel* b = f_800;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
     if (!M_4A4830(this, &f_7f0, g_662be0, 0x13f, 0x11c, 0x1a4, 0xec, 0x1a, 0, 0, 1))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
         return;
     int f0 = *(int*)g_6645c4->Font_41F6A0(0x1a);
     fonts[0] = f0;
@@ -145,7 +145,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     if (!M_4A3D40(this, &f_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
     f_804->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
-    T51E7F0Entry* shape = new T51E7F0Entry("btn_hist.slp", 0xc5b5);
+    TShape* shape = new TShape("btn_hist.slp", 0xc5b5);
     if (shape) {
         ((C_cluster_4B8B20*)f_7e8)->SetBevel_4B8C70(0, 0, 0, 0, 0, 0, 0);
         ((S4B8C30*)f_7e8)->SetFrames_4B8C30((int)shape, 0, 1, 3, 6);
@@ -162,7 +162,7 @@ public:
     void Other_4ea780();
 };
 MATCH_FUNC(0x4EA710)
-C_vt624E2C* C_vt624E2C::D_4EA710(int flags)
+TRIBE_Screen_History* TRIBE_Screen_History::D_4EA710(int flags)
 {
     ((Td4ea780*)this)->Other_4ea780();
     if (flags & 1)
@@ -172,7 +172,7 @@ C_vt624E2C* C_vt624E2C::D_4EA710(int flags)
 
 // 0x4EA730 — reset the child panel pointers; no selection (-1).
 MATCH_FUNC(0x4EA730)
-void C_vt624E2C::Init_4EA730()
+void TRIBE_Screen_History::Init_4EA730()
 {
     sel_808 = -1;
     f_7ec = 0;
@@ -212,7 +212,7 @@ public:
     void* f_800;                  // +0x800
     void* f_804;                  // +0x804
     char pad_808[0x80c - 0x808];
-    T51E7F0Entry* f_80c;          // +0x80C
+    TShape* f_80c;          // +0x80C
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EA780)
@@ -258,13 +258,13 @@ public:
     char pad_00[0xd2c];
 };
 MATCH_FUNC(0x4EA870)
-int C_vt624E2C::Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2)
+int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
 {
     char path[0x104];
     if (who == topic_list_7e4 && code == 2)
     {
         g_6645c4->Hook_421E60();
-        int sel = ((C_pnl_lst*)topic_list_7e4)->GetSelectedValue_4BD5A0();
+        int sel = ((TListPanel*)topic_list_7e4)->GetSelectedValue_4BD5A0();
         if (sel == sel_808)
             return 1;
         if (sel == -1)
@@ -275,10 +275,10 @@ int C_vt624E2C::Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2)
             text_7f0->SetActive_14(0);
             return 1;
         }
-        ((C_pnl_txt*)f_7ec)->SetTextLines_FC((char*)((C_pnl_lst*)topic_list_7e4)->GetCurLineValue_4BD490(), 0);
-        ((C_pnl_pic*)f_7f8)->SetFrame_4B8440(sel);
+        ((TTextPanel*)f_7ec)->SetTextLines_FC((char*)((TListPanel*)topic_list_7e4)->GetCurLineValue_4BD490(), 0);
+        ((TPicturePanel*)f_7f8)->SetFrame_4B8440(sel);
         int first = sub_5FD067(GetString_4A2180(0x4f56)) - 1;
-        ((C_pnl_pic*)f_7fc)->SetFrame_4B8440(first + sel);
+        ((TPicturePanel*)f_7fc)->SetFrame_4B8440(first + sel);
         char* text = 0;
         sub_5FCE14(path, "history\\%s", GetString_4A2180(sel + 0x4fbb));
         void* f = sub_5FCE01(path, "rb");
@@ -297,7 +297,7 @@ int C_vt624E2C::Notify_4EA870(C_vt621F6C* who, int code, int id1, int id2)
             }
             sub_5FCD00(f);
         }
-        ((C_pnl_txt*)text_7f0)->SetMarkupText_108(text, 0, 0);
+        ((TTextPanel*)text_7f0)->SetMarkupText_108(text, 0, 0);
         f_7ec->SetActive_14(1);
         f_7f8->SetActive_14(1);
         f_7fc->SetActive_14(1);

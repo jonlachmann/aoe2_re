@@ -4,7 +4,7 @@
 // 0x54FD40 — ctor: base 0x40A480, vptr 0x6295D8, zero the 600-int table at
 // +0x5C4 and the words around it.
 MATCH_FUNC(0x54FD40)
-C_vt6295D8* C_vt6295D8::Ctor_54FD40(int a1, int a2)
+TribeBuildAIModule* TribeBuildAIModule::Ctor_54FD40(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     ((T_40A480*)this)->Ctor_40A480(a1, a2);
@@ -22,7 +22,7 @@ C_vt6295D8* C_vt6295D8::Ctor_54FD40(int a1, int a2)
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x54FD90)
-C_vt6295D8* C_vt6295D8::D_54FD90(int flags)
+TribeBuildAIModule* TribeBuildAIModule::D_54FD90(int flags)
 {
     Init_54FE50();
     if (flags & 1)
@@ -37,7 +37,7 @@ void S54SetBulk::SetInt_54FE60(int v)
 }
 
 MATCH_FUNC(0x54FE50)
-void C_vt6295D8::Init_54FE50()
+void TribeBuildAIModule::Init_54FE50()
 {
     *(int*)((char*)this) = 0x6295d8;
     ((T40AAA0*)this)->Init_40AAA0();
@@ -47,7 +47,7 @@ void C_vt6295D8::Init_54FE50()
 // +0x5C4 and the two words after it. Always 1.
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x54FE70)
-int C_vt6295D8::Save_54FE70(int file)
+int TribeBuildAIModule::Save_54FE70(int file)
 {
     Save_40AB40(file);
     for (int i = 0; i < 0x258; i++)

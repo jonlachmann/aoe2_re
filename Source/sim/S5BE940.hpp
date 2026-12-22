@@ -9,9 +9,9 @@
 
 #include "Function.hpp"
 
-class C_vt62D238;
-class C_vt61CE24;
-class C_vt622368;
+class RGE_Game_World;
+class RGE_Action_Object;
+class RGE_Player;
 
 class S5BEItem {
 public:
@@ -72,13 +72,13 @@ public:
     S5BE940* Load_5BDDF0(int fd, int** table, int a3);   // load ctor
     void Free_5BDF70();                                   // dtor body
     void Save_5BDFB0(int fd);
-    char Execute_5BE0A0(C_vt62D238* world);              // 0x5BE0A0
+    char Execute_5BE0A0(RGE_Game_World* world);              // 0x5BE0A0
     char AddUnit_5BEA60(int id);
     void Reset_5BE880();
     bool SetField_5BE8E0(int index, int v);
     bool SetText_5BE9B0(char* s, int v);
     bool SetText2_5BE9F0(char* s, int v);
     void Clear_5BEA30();
-    char Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
-                      C_vt622368** player1, C_vt622368** player2); // 0x5BEC70
+    char Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int* count, RGE_Action_Object** obj,
+                      RGE_Player** player1, RGE_Player** player2); // 0x5BEC70
 };

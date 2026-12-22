@@ -72,7 +72,7 @@ C_pnl_inp_4B4570::C_pnl_inp_4B4570()
 #endif
 
 MATCH_FUNC(0x4B4610)
-C_pnl_inp* C_pnl_inp::D_4B4610(int flags)
+TInputPanel* TInputPanel::D_4B4610(int flags)
 {
     ((Td4b4630*)this)->Other_4b4630();
     if (flags & 1)
@@ -144,7 +144,7 @@ extern char s_10_653700[];                                  // "10"
 // allocate the two 2*maxlen+1 text buffers, apply a18 through slot +0x124,
 // record maxlen and refresh the line view (0x4B5690). 1 on success.
 MATCH_FUNC(0x4B46C0)
-int C_pnl_inp::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
+int TInputPanel::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                             int a8, int a9, int a10, int a11, int a12, int a13, int a14,
                             unsigned char a15, short maxlen, C_cluster_520720* sound,
                             int a18, int mode)
@@ -185,7 +185,7 @@ int C_pnl_inp::Setup_4B46C0(int a1, int a2, int a3, int a4, int a5, int a6, int 
 
 // 0x4B4820 — focus (slot +0xD0): base focus, then restart the caret blink.
 MATCH_FUNC(0x4B4820)
-void C_pnl_inp::Focus_4B4820(int on)
+void TInputPanel::Focus_4B4820(int on)
 {
     Focus_4A1E20(on);
     if (have_focus_78)
@@ -198,7 +198,7 @@ void C_pnl_inp::Focus_4B4820(int on)
 // 0x4B4850 — tick: toggle the caret every +0x1AC ms while focused, then the
 // base hold-repeat tick 0x4A1160.
 MATCH_FUNC(0x4B4850)
-int C_pnl_inp::Tick_4B4850()
+int TInputPanel::Tick_4B4850()
 {
     if (have_focus_78)
     {
@@ -218,7 +218,7 @@ int C_pnl_inp::Tick_4B4850()
 // file names (a single '.' in mode 4), 6 = paths (':' as the second char).
 // A refused character plays the "full" sound (else MessageBeep).
 MATCH_FUNC(0x4B48B0)
-int C_pnl_inp::Char_4B48B0(int ch, short count)
+int TInputPanel::Char_4B48B0(int ch, short count)
 {
     if (ch == 8 || ch == 9 || ch == 10 || ch == 13 || ch == 27 || ch < 27)
         return 1;
@@ -314,7 +314,7 @@ int C_pnl_inp::Char_4B48B0(int ch, short count)
 // ending in its own redraw/return (one extra round-robin pick), PgUp/PgDn
 // keeping the first/last visible line in a local across the scroll call.
 MATCH_FUNC(0x4B4B00)
-int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
+int TInputPanel::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
 {
     switch (key)
     {
@@ -500,7 +500,7 @@ int C_pnl_inp::Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift)
 // refresh the line view.
 #pragma function(strcpy)
 MATCH_FUNC(0x4B5190)
-void C_pnl_inp::SetText_4B5190(char* text)
+void TInputPanel::SetText_4B5190(char* text)
 {
     if (text_1c0)
     {
@@ -528,11 +528,11 @@ void C_pnl_inp::SetText_4B5190(char* text)
 // caret (0x4BCBC0, font +0x108) and draw a two-pixel vertical bar in the
 // +0x1A8 colour.
 MATCH_FUNC(0x4B5040)
-void C_pnl_inp::Draw_4B5040()
+void TInputPanel::Draw_4B5040()
 {
     int w;
     int rect[4];
-    ((C_pnl_txt*)this)->draw_4BC260();
+    ((TTextPanel*)this)->draw_4BC260();
     if (render_area_20 && visible_70 && active_6c && have_focus_78 && edited_1b4
         && caretLine_104 >= topLine_100 && caretLine_104 <= bottomLine_102)
     {
@@ -567,7 +567,7 @@ void C_pnl_inp::Draw_4B5040()
 // prefix + ch + rest, advance length and caret, refresh the line view and
 // caret line (0x4B5690, 0x4B5810) and stamp the edit time. 1 on success.
 MATCH_FUNC(0x4B5210)
-int C_pnl_inp::InsertChar_4B5210(char ch)
+int TInputPanel::InsertChar_4B5210(char ch)
 {
     if (textLen_1cc >= maxLen_1ce)
     {
@@ -627,9 +627,9 @@ int C_pnl_inp::InsertChar_4B5210(char ch)
 // default form keeps 59/56 at blk 12; s != src, Mbsdec into s, s/d before text_1c0: no move.
 // wave 5 2026-12-21 (parked, blk 12 -> MATCH): every caret_1d4 read through an inline accessor (accx
 // sweep; any single site alone 12). The accessor results change the src/s colouring order.
-static inline short Caret_4B5320(C_pnl_inp* p) { return p->caret_1d4; }
+static inline short Caret_4B5320(TInputPanel* p) { return p->caret_1d4; }
 MATCH_FUNC(0x4B5320)
-int C_pnl_inp::DeleteChar_4B5320()
+int TInputPanel::DeleteChar_4B5320()
 {
     if (Caret_4B5320(this) >= textLen_1cc)
         return 0;
@@ -699,7 +699,7 @@ int C_pnl_inp::DeleteChar_4B5320()
 
 // 0x4B54B0 — backspace: step the caret back and delete there (0x4B5320).
 MATCH_FUNC(0x4B54B0)
-int C_pnl_inp::Backspace_4B54B0()
+int TInputPanel::Backspace_4B54B0()
 {
     if (caret_1d4 > 0)
     {
@@ -713,7 +713,7 @@ int C_pnl_inp::Backspace_4B54B0()
 // caret; refuse (sound or MessageBeep, 0) when it would not fit.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4B54D0)
-int C_pnl_inp::Paste_4B54D0()
+int TInputPanel::Paste_4B54D0()
 {
     char buf[0x1000];
     int len = 0;
@@ -780,7 +780,7 @@ int C_pnl_inp::Paste_4B54D0()
 // LF and CR, then scroll the view (0x4BBF20 3/2) until the caret line is
 // between +0x100 and +0x102.
 MATCH_FUNC(0x4B56F0)
-void C_pnl_inp::CaretFromLine_4B56F0()
+void TInputPanel::CaretFromLine_4B56F0()
 {
     T4BD4B0Node* n = lines_f8;
     caret_1d4 = 0;
@@ -818,7 +818,7 @@ void C_pnl_inp::CaretFromLine_4B56F0()
 // rest is the column; step back over a LF and CR before the caret, then
 // scroll the view like 0x4B56F0.
 MATCH_FUNC(0x4B5810)
-void C_pnl_inp::LineFromCaret_4B5810()
+void TInputPanel::LineFromCaret_4B5810()
 {
     caretLine_104 = 0;
     caretColumn_106 = 0;
@@ -853,7 +853,7 @@ void C_pnl_inp::LineFromCaret_4B5810()
 // 0x4BA530 (pnl_txt) — bind an optional source at +0x148 and its value at +0x14C;
 // when the source exists, cache its result at +0x180 and notify slot +0x0C.
 MATCH_FUNC(0x4BA530)
-void C_pnl_txt::SetScrollbar_4BA530(S5C07A0* a1, int a2)
+void TTextPanel::SetScrollbar_4BA530(S5C07A0* a1, int a2)
 {
     scrollbar_148 = a1;
     field_14c = a2;
@@ -881,7 +881,7 @@ int __stdcall sub_4BA580(unsigned char* a1)
 
 // 0x4BD680 (pnl_txt) — store the arg at +0x178, then redraw (slot +0x20, 1).
 MATCH_FUNC(0x4BD680)
-void C_pnl_txt::M_4BD680(int v)
+void TTextPanel::M_4BD680(int v)
 {
     field_178 = v;
     SetRedraw_20(1);
@@ -890,7 +890,7 @@ void C_pnl_txt::M_4BD680(int v)
 // 0x4BD6A0 (pnl_txt) — get the +0x20 area's DC (0x6538D4), select the +0x108 font,
 // run the 0x4BCBC0 row draw with six arguments, then restore and release.
 MATCH_FUNC(0x4BD6A0)
-int C_pnl_txt::GetTextRect_4BD6A0(int a1)
+int TTextPanel::GetTextRect_4BD6A0(int a1)
 {
     void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50(0x6538d4);
     if (found != 0)
@@ -906,7 +906,7 @@ int C_pnl_txt::GetTextRect_4BD6A0(int a1)
 }
 
 MATCH_FUNC(0x4BBCE0)
-void C_pnl_inp::SetActive_4BBCE0(int a1)
+void TInputPanel::SetActive_4BBCE0(int a1)
 {
     this->SetActive_4A07A0(a1);
     if (field_14c != 0 && scrollbar_148 != 0) {
@@ -921,9 +921,9 @@ void C_pnl_inp::SetActive_4BBCE0(int a1)
 // 0x4BC0B0 — child notify (slot +0xC4): messages from the +0x148 scrollbar
 // scroll the view (codes 0..3 step, 4 jumps to id1); else 0x4A1BE0.
 MATCH_FUNC(0x4BC0B0)
-int C_pnl_inp::Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2)
+int TInputPanel::Notify_4BC0B0(TPanel* who, int code, int id1, int id2)
 {
-    if (scrollbar_148 != 0 && who == (C_vt621F6C*)scrollbar_148)
+    if (scrollbar_148 != 0 && who == (TPanel*)scrollbar_148)
     {
         switch (code)
         {
@@ -948,7 +948,7 @@ int C_pnl_inp::Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2)
 }
 
 MATCH_FUNC(0x4BD4B0)
-char* C_pnl_inp::GetLineText_4BD4B0(int index)
+char* TInputPanel::GetLineText_4BD4B0(int index)
 {
     int i = 0;
     for (T4BD4B0Node* node = lines_f8; node; node = node->next_24)
@@ -962,19 +962,19 @@ char* C_pnl_inp::GetLineText_4BD4B0(int index)
 }
 
 MATCH_FUNC(0x408050)
-void C_pnl_inp::M_408050(int a, int b)
+void TInputPanel::M_408050(int a, int b)
 {
     (void)a; (void)b;
 }
 
 MATCH_FUNC(0x4B4600)
-void C_pnl_inp::SetInt_4B4600(int v)
+void TInputPanel::SetInt_4B4600(int v)
 {
     this->bevelType_188 = v;
 }
 
 MATCH_FUNC(0x4BAF60)
-void C_pnl_inp::SetTextArrayFwd_4BAF60(int a, int b, int c, int d)
+void TInputPanel::SetTextArrayFwd_4BAF60(int a, int b, int c, int d)
 {
     (void)c; (void)d;
     SetTextArray_F4(a, b);
@@ -996,10 +996,10 @@ void __cdecl Append_4BAF80(char** out, char* s)
 }
 
 MATCH_FUNC(0x4BCE20)
-int C_pnl_inp::LeftDown_4BCE20(int a, int b, int c, int d)
+int TInputPanel::LeftDown_4BCE20(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    C_vt621F6C* s = parent_40;
+    TPanel* s = parent_40;
     if (s)
         s->Notify_C4(this, 1, 0, 0);
     return 0;
@@ -1008,7 +1008,7 @@ int C_pnl_inp::LeftDown_4BCE20(int a, int b, int c, int d)
 // 0x4BA7C0 — string-table id variant of word_wrap_append (0x4BA810): fetch
 // string a1 into a 0x1000-byte stack buffer and append it with a2/a3.
 MATCH_FUNC(0x4BA7C0)
-int C_pnl_inp::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
+int TInputPanel::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 {
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
@@ -1018,7 +1018,7 @@ int C_pnl_inp::WordWrapAppendId_4BA7C0(int a1, void* a2, int a3)
 // 0x4BADD0 — build a 0x1000-byte stack buffer, pass it through the 0x4A2140
 // capture helper, then hand it to vtable slot 0xFC with the zero mode.
 MATCH_FUNC(0x4BADD0)
-void C_pnl_inp::SetTextLinesId_4BADD0(int a1)
+void TInputPanel::SetTextLinesId_4BADD0(int a1)
 {
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
@@ -1031,7 +1031,7 @@ void C_pnl_inp::SetTextLinesId_4BADD0(int a1)
 extern char g_73E358[];
 extern void* __cdecl New_5F8F60_inp(unsigned int n);
 MATCH_FUNC(0x4BAE80)
-void C_pnl_inp::SetMarkupText_4BAE80(char* text, int id, int mode)
+void TInputPanel::SetMarkupText_4BAE80(char* text, int id, int mode)
 {
     int len = strlen(text) * 2;
     if (len < 0x1000)
@@ -1051,7 +1051,7 @@ void C_pnl_inp::SetMarkupText_4BAE80(char* text, int id, int mode)
 
 // 0x4BAF10 — string-table id variant of slot +0x108.
 MATCH_FUNC(0x4BAF10)
-void C_pnl_inp::SetMarkupTextId_4BAF10(int a1, int a2, int a3)
+void TInputPanel::SetMarkupTextId_4BAF10(int a1, int a2, int a3)
 {
     char buffer[0x1000];
     Other_4A2140(a1, buffer, 0x1000);
@@ -1143,7 +1143,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 // WIP: 139 instructions differ (was 156; permute: swapped wood=0/food=0 init, split reassigned wood into wood_s1/wood_s2 in two loops, pre/post ++ i, field ptr fp1; cleaned/inlined fp1). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 67/65 = codegen: two `sprintf; 0x4BAF80` tails the original keeps inline are cross-jumped in ours (0x4BAF80 25/24, 0x5FCE14 8/7)
 WIP_FUNC(0x4BAFB0)
-int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
+int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
     char* out;
     short amount[3];
@@ -1451,7 +1451,7 @@ int C_pnl_inp::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 // the +0x00/+0x0C results; when the +0x10 flag is set and both optional output
 // pointers exist, copy one of the two +0x14/+0x18 or +0x1C/+0x20 pairs.
 MATCH_FUNC(0x4BD4E0)
-void C_pnl_inp::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
+void TInputPanel::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int* a5,
                          unsigned char flag)
 {
     *(void**)a2 = 0;
@@ -1488,7 +1488,7 @@ void C_pnl_inp::GetLineInfo_4BD4E0(int index, void* a2, void* a3, int* a4, int* 
 // The +0xF8 store is `field_f8 = 0` (VC6 stores the loop's zero esi): the
 // constant 0 is the extra register candidate that pushes `this` into ebp.
 MATCH_FUNC(0x4BD5F0)
-void C_pnl_inp::ClearLines_4BD5F0()
+void TInputPanel::ClearLines_4BD5F0()
 {
     if (lines_f8 != 0)
     {
@@ -1519,7 +1519,7 @@ void C_pnl_inp::ClearLines_4BD5F0()
 
 // 0x4BD760 — mouse wheel (slot +0x80): scroll the view up/down by one step.
 MATCH_FUNC(0x4BD760)
-int C_pnl_inp::Wheel_4BD760(unsigned msg, unsigned w, int l)
+int TInputPanel::Wheel_4BD760(unsigned msg, unsigned w, int l)
 {
     short delta = (short)(unsigned short)(w >> 16);
     if (delta > 0)
@@ -1540,7 +1540,7 @@ int C_pnl_inp::Wheel_4BD760(unsigned msg, unsigned w, int l)
 // (a1-1) switch: 1 for indices 0/1/4, 2 for 2/5, 3 for 3/6 and 0 otherwise;
 // finish by pushing 1 through 0x4BBD30.
 MATCH_FUNC(0x4BBC20)
-void C_pnl_inp::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, char a7)
+void TInputPanel::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, char a6, char a7)
 {
     bevelType_188 = a1;
     bevelColor0_18c = a2;
@@ -1579,7 +1579,7 @@ void C_pnl_inp::SetBevel_4BBC20(int a1, char a2, char a3, char a4, char a5, char
 // clears the first byte and length. Then notify 61C318(+0xF8, buffer), clear
 // +0x150 and always dispatch slot +0x20 with 1.
 MATCH_FUNC(0x4B3160)
-void C_pnl_inp::SetText_4B3160(char* a2)
+void TInputPanel::SetText_4B3160(char* a2)
 {
     if (lines_f8 != 0)
     {
@@ -1629,7 +1629,7 @@ extern void __cdecl Free_5F90B0(void* p);
 struct R4BA410 { int l, t, r, b; };
 
 MATCH_FUNC(0x4BA410)
-void C_pnl_inp::SetPosition_4BA410(int a1, int a2, int a3, int a4)
+void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
     *(int*)((char*)this + 0x17c) = this->width_14;
@@ -1688,7 +1688,7 @@ extern char* __cdecl sub_5FF4EC(char* a1, int a2);   // CRT strchr-like (exempt 
 // last segment it feeds (remainder, 0, a2). When +0x12C is set or +0x124 is 6,
 // it word-wraps a1 through Hook_4BA810(a1, a2, 0) and frees a2's +0x08 chain.
 MATCH_FUNC(0x4BA5C0)
-void C_pnl_inp::SetTextLines_4BA5C0(char* a1, char* a2)
+void TInputPanel::SetTextLines_4BA5C0(char* a1, char* a2)
 {
     char buf[0x100];
     this->field_e4 = this->field_e4 + 1;
@@ -1757,7 +1757,7 @@ void C_pnl_inp::SetTextLines_4BA5C0(char* a1, char* a2)
 // else: test; je fail; copy:`); ours moves the else arm next to fail. Not fixed.
 // W8-6: an inline SetRun(tail, q, off) helper for the loop stores: same 20.
 WIP_FUNC(0x4BA6E0)
-int C_pnl_inp::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
+int TInputPanel::SliceStyleRuns_4BA6E0(char* text, char* s, int n, int a2, int offset)
 {
     T4BAFB0Run* src = (T4BAFB0Run*)a2;
     if (src != 0)
@@ -1876,7 +1876,7 @@ extern int __cdecl sub_5FD716(unsigned int a1);                     // _ismbcspa
 // (ours `add eax,-0xa`), and the original caches SelectObject in esi (a dllimport call); a local
 // `__declspec(dllimport) SelectObject` for the three calls here gives that but 134.
 WIP_FUNC(0x4BA810)
-int C_pnl_inp::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
+int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
 {
     int t0 = (int)timeGetTime();
     int offset = 0;
@@ -2133,7 +2133,7 @@ struct R4BC750 { int l, t, r, b; };
 // wave 6 2026-12-21 (blk 112 -> 108): the character-skip loop with its exit test at the top of an
 // endless `while (1)` (A5 loopx.py; `for (;;)` with the same test stays at 112).
 WIP_FUNC(0x4BC750)
-void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
+void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 {
     int c1;
     int c2;
@@ -2296,7 +2296,7 @@ void C_pnl_inp::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
 // The unused second _mbslen result is kept as a local (the original calls it).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4BCBC0)
-void C_pnl_inp::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6)
+void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int a5, int a6)
 {
     int mode;
     char* str;
@@ -2402,7 +2402,7 @@ extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid
                                                               const char* s1, int n1, const char* s2, int n2);
 
 MATCH_FUNC(0x4BD030)
-int C_pnl_inp::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
+int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)
 {
     T4BD030Node* node = (T4BD030Node*)sub_5F8FF0(1, 0x28);
     if (node == 0)
@@ -2511,7 +2511,7 @@ int C_pnl_inp::InsertLine_4BD030(int index, char* text, char* text2, int a4, int
 // a2 capacity at +0xFC, write a terminator at the new buffer start, clear the
 // +0x104 measured length, and return 1.
 MATCH_FUNC(0x4B36D0)
-int C_pnl_inp::SetCapacity_4B36D0(int a2)
+int TInputPanel::SetCapacity_4B36D0(int a2)
 {
     if (a2 <= 0)
         return 0;

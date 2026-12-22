@@ -100,7 +100,7 @@ MATCH_FUNC(0x5472F0)
 C_vt628C60_5472F0::~C_vt628C60_5472F0()
 {
     if (unit_08->Get_52BDA0()) {
-        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
         u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
@@ -112,7 +112,7 @@ C_vt628C60_5472F0::~C_vt628C60_5472F0()
 #ifndef MATCHED_NATIVE
 class T547380Move {
 public:
-    T547380Move(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4);
+    T547380Move(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -123,7 +123,7 @@ void C_vt628C60::SetState_547380(unsigned char s)
     state_0c = s;
     if (s == 4) {
         if (target_10 && target_10->master_08->cls_16 == 0x2a) {
-            T547380Move* a = new T547380Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_5477D0());
+            T547380Move* a = new T547380Move(actor_08, ((RGE_Action_Object*)target_10), 0, Get_5477D0());
             if (!a) {
                 SetState_4015F0(0xd);
                 return;
@@ -149,7 +149,7 @@ public:
     char pad_00[0x74];
     int* types_74;                // +0x74
     char pad_78[0x8c - 0x78];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
@@ -194,12 +194,12 @@ unsigned char C_vt628C60::Update_547470()
     if (targetId_18 != -1) {
         T547470Unit* o = ((T547470Unit*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18));
         if (!o)
-            SetTarget_402960((C_vt61CE24*)o);
+            SetTarget_402960((RGE_Action_Object*)o);
     }
     if (target2Id_1C != -1) {
         T547470Unit* o = ((T547470Unit*)actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C));
         if (!o)
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50((RGE_Action_Object*)o);
     }
     if (target_10 && ((T547470Unit*)target_10)->state_48 >= 7)
         SetTarget_402960(0);
@@ -279,10 +279,10 @@ int C_vt628C60::Get_5477D0()
 // kept when already the target), otherwise code 0xD.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x5477E0)
-int C_vt628C60::Work_5477E0(C_vt61CE24* t, float x, float y, float z)
+int C_vt628C60::Work_5477E0(RGE_Action_Object* t, float x, float y, float z)
 {
     if (t && t->master_08->cls_16 == 0x2a) {
-        if (t != ((C_vt61CE24*)target_10)) {
+        if (t != ((RGE_Action_Object*)target_10)) {
             SetTarget_402960(t);
             SetState_4015F0(4);
             return 1;

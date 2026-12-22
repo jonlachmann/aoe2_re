@@ -74,7 +74,7 @@ MATCH_FUNC(0x544DB0)
 C_vt628998_544DB0::~C_vt628998_544DB0()
 {
     if (State() == 6) {
-        C_vt62D238* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_6645c4->world_41C;
         if (!w->game_state_29)
             ((C_vt628998*)this)->Stop_544FD0();
     }
@@ -131,8 +131,8 @@ char C_vt628998::Update_544EA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            C_vt61CE24* u = actor_08;
-            rate = u->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)u->master_08)->work_rate_104;
+            RGE_Action_Object* u = actor_08;
+            rate = u->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)u->master_08)->work_rate_104;
             float hp = u->master_08->hit_points_2a;
             if (hp > u->hp_30) {
                 float r = u->hp_30 / hp;
@@ -143,15 +143,15 @@ char C_vt628998::Update_544EA0()
         }
         timer_2C -= rate;
         if (timer_2C <= 0.0f) {
-            C_vt61CE24* u = actor_08;
+            RGE_Action_Object* u = actor_08;
             float v = 0.0f;
             if (u->attribute_type_held_4c == 4)
                 v = u->attribute_amount_held_44;
             u->Set_52B330(4, v + 5.0f);
-            ((C_vt627844*)actor_08)->Slot_360();
+            ((TRIBE_Combat_Object*)actor_08)->Slot_360();
             actor_08->owner_0c->AddAttr_4AC310(4, 5.0f, 0);
             SetState_4015F0(1);
-            C_vt622368* p = actor_08->owner_0c;
+            RGE_Player* p = actor_08->owner_0c;
             if (p->player_id == p->world_8c->curr_player_94)
                 g_6645c4->PlaySound_4222C0(0x13, 0, 0);
             return 1;
@@ -168,7 +168,7 @@ MATCH_FUNC(0x544FD0)
 int C_vt628998::Stop_544FD0()
 {
     SetState_4015F0(1);
-    C544FD0* c = ((C544FD0*)((C_vt627094*)actor_08)->owner_0c->attrs);
+    C544FD0* c = ((C544FD0*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
     float t = c->field_4;
     t += g_6289F8;
     c->field_4 = t;

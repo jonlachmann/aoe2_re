@@ -105,7 +105,7 @@ C_vt6239A8_4C5540::C_vt6239A8_4C5540(char* s, int v)
 #pragma function(strcpy)
 
 MATCH_FUNC(0x4C5620)
-C_vt6239A8* C_vt6239A8::D_4C5620(int flags)
+RGE_RMM_Script_Module* RGE_RMM_Script_Module::D_4C5620(int flags)
 {
     ((C_vt6239A8_4C5640*)this)->~C_vt6239A8_4C5640();
     if (flags & 1)
@@ -117,7 +117,7 @@ MATCH_FUNC(0x4C5640)
 C_vt6239A8_4C5640::~C_vt6239A8_4C5640()
 {
     if (root_28854 != 0)
-        ((C_vt6239A8*)this)->FreeTree_4C78B0(&root_28854);
+        ((RGE_RMM_Script_Module*)this)->FreeTree_4C78B0(&root_28854);
 }
 
 // 0x4C56B0 — generate the random map: needs a script name and the game world
@@ -142,12 +142,12 @@ public:
     char pad_04[0xcec - 4];
 };
 struct T4C56B0Blk { int v[0x131]; };
-class N_4C25B0 { public: N_4C25B0(void* map, C_vt6239A8* owner, void* src); char b[0xfb8]; };
-class N_4C9980 { public: N_4C9980(void* map, C_vt6239A8* owner, void* src); char b[0x22b90]; };
-class N_4CAE20 { public: N_4CAE20(void* map, C_vt6239A8* owner, void* src); char b[0x1778]; };
-class N_4C3A50 { public: N_4C3A50(void* map, C_vt6239A8* owner, C_vt62D238* w, void* src, int a5); char b[0x1c4c]; };
-class N_4C02F0 { public: N_4C02F0(void* map, C_vt6239A8* owner, T4C56B0Blk data); char b[0x514]; };
-class N_4C3030 { public: N_4C3030(void* map, C_vt6239A8* owner, void* src); char b[0x1470]; };
+class N_4C25B0 { public: N_4C25B0(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0xfb8]; };
+class N_4C9980 { public: N_4C9980(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x22b90]; };
+class N_4CAE20 { public: N_4CAE20(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x1778]; };
+class N_4C3A50 { public: N_4C3A50(void* map, RGE_RMM_Script_Module* owner, RGE_Game_World* w, void* src, int a5); char b[0x1c4c]; };
+class N_4C02F0 { public: N_4C02F0(void* map, RGE_RMM_Script_Module* owner, T4C56B0Blk data); char b[0x514]; };
+class N_4C3030 { public: N_4C3030(void* map, RGE_RMM_Script_Module* owner, void* src); char b[0x1470]; };
 class T4C56B0VT {
 public:
     virtual void v00(); virtual void v04(); virtual void v08();
@@ -159,7 +159,7 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
 WIP_FUNC(0x4C56B0)
-char C_vt6239A8::Generate_4C56B0()
+char RGE_RMM_Script_Module::Generate_4C56B0()
 {
     if (!buf_38[0])
         return 0;
@@ -217,7 +217,7 @@ char C_vt6239A8::Generate_4C56B0()
 // +0x26F50 pair/list defaults {3,9,5,0x24,2,2,9}.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C5A50)
-void C_vt6239A8::Init_4C5A50()
+void RGE_RMM_Script_Module::Init_4C5A50()
 {
     char* b = (char*)this;
     memset(b + 0x15c, 0, 0xf80);
@@ -296,7 +296,7 @@ public:
 // area per team). The `tries = 0` / `= -1` exits and the member (not local)
 // y reproduce the original's branch threading and CSE.
 MATCH_FUNC(0x4C5AF0)
-void C_vt6239A8::PrepareLands_4C5AF0()
+void RGE_RMM_Script_Module::PrepareLands_4C5AF0()
 {
     int team[9];
     int nteams = 0;
@@ -478,7 +478,7 @@ void C_vt6239A8::PrepareLands_4C5AF0()
 // `rand * (2 * half)` VC6 folds it into `imul [half]; shl 1`, while the
 // copy-propagated local keeps the original's `add eax,eax; imul ecx,eax`.
 MATCH_FUNC(0x4C6240)
-char C_vt6239A8::PlaceLands_4C6240()
+char RGE_RMM_Script_Module::PlaceLands_4C6240()
 {
     int order[8];
     char used[100];
@@ -576,7 +576,7 @@ extern void __cdecl sub_5FCC68(char* s);
 // +0x28854 through 0x4C7620, then balance the list into a tree (0x4C7730).
 // The derived 0x623BA8 setup 0x4CBD90 calls it as DefineCommands_4C65B0.
 MATCH_FUNC(0x4C65B0)
-void C_vt6239A8::DefineCommands_4C65B0()
+void RGE_RMM_Script_Module::DefineCommands_4C65B0()
 {
     AddCommand_4C7620(0x2134, 0, 1, 0, 0, 0);
     AddCommand_4C7620(0x2135, 1, 1, 0, 0, 0);
@@ -679,7 +679,7 @@ void C_vt6239A8::DefineCommands_4C65B0()
 // the stored int through 5FCD00, parse the buffer through 4C6E50(buf, 1), then
 // release it through 5FCC68. The second argument is unused.
 MATCH_FUNC(0x4C6DE0)
-void C_vt6239A8::LoadScript_4C6DE0(int a, char* s)
+void RGE_RMM_Script_Module::LoadScript_4C6DE0(int a, char* s)
 {
     int v = 0;
     char buf[0x104];
@@ -701,7 +701,7 @@ void C_vt6239A8::LoadScript_4C6DE0(int a, char* s)
 // log calls into one suffix, which an early `goto out` prevented.
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x4C6E50)
-int C_vt6239A8::ParseText_4C6E50(char* s, char a)
+int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
 {
     bool found = false;
     RmsCmd_4C7900* cmd;
@@ -764,7 +764,7 @@ int C_vt6239A8::ParseText_4C6E50(char* s, char a)
 // whether the CRT-wrapped formatter succeeded (result != -1). A char return
 // with an explicit 0/1 tail gives the original's direct `setne al`.
 MATCH_FUNC(0x4C70C0)
-char C_vt6239A8::ReadWord_4C70C0(int tok, char* out)
+char RGE_RMM_Script_Module::ReadWord_4C70C0(int tok, char* out)
 {
     if (sub_5FE1FC((char*)tok, (char*)0x64d2b8, out) == -1)
         return 0;
@@ -777,7 +777,7 @@ extern int __cdecl sub_5FD067(char* a1);   // atoi-like token converter
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C70E0)
-char C_vt6239A8::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
+char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
 {
     char buf[100];
     buf[0] = g_662be0[0];
@@ -798,7 +798,7 @@ char C_vt6239A8::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
 // label and converts the word to an int through the atoi helper when the label
 // is not a plain name.
 MATCH_FUNC(0x4C7190)
-char C_vt6239A8::ReadInt_4C7190(int tok, int* out)
+char RGE_RMM_Script_Module::ReadInt_4C7190(int tok, int* out)
 {
     char buf[100];
     buf[0] = g_662be0[0];
@@ -821,7 +821,7 @@ char C_vt6239A8::ReadInt_4C7190(int tok, int* out)
 // strcpy+return-1 block, reproduced with `goto fail_call/fail_label` labels
 // stacked after the loop and a function-scope command pointer `c`.
 MATCH_FUNC(0x4C7220)
-char C_vt6239A8::ReadString_4C7220(int tok, char* out)
+char RGE_RMM_Script_Module::ReadString_4C7220(int tok, char* out)
 {
     char buf[100] = "";
     int count = 0;
@@ -879,7 +879,7 @@ fail_call:
 }
 
 MATCH_FUNC(0x4C7420)
-char C_vt6239A8::ReadName_4C7420(int tok, char* out)
+char RGE_RMM_Script_Module::ReadName_4C7420(int tok, char* out)
 {
     char buf[100] = "";
     if (!ReadWord_4C70C0(tok, buf))
@@ -894,7 +894,7 @@ char C_vt6239A8::ReadName_4C7420(int tok, char* out)
 }
 
 MATCH_FUNC(0x4C74C0)
-char C_vt6239A8::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
+char RGE_RMM_Script_Module::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
 {
     char buf[100] = "";
     if (!ReadWord_4C70C0(tok, buf))
@@ -909,7 +909,7 @@ char C_vt6239A8::ReadCommand_4C74C0(int tok, RmsCmd_4C7900** out)
 }
 
 MATCH_FUNC(0x4C7540)
-void C_vt6239A8::DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f)
+void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
@@ -949,13 +949,13 @@ void C_vt6239A8::DefineLabel_4C7540(char* s, int a, int b, int c, int d, int e, 
 }
 
 MATCH_FUNC(0x4C7620)
-void C_vt6239A8::AddCommand_4C7620(int a, int b, int c, int d, int e, int f)
+void RGE_RMM_Script_Module::AddCommand_4C7620(int a, int b, int c, int d, int e, int f)
 {
     InsertSorted_4C7660(g_6645c4->GetStringStatic_020(a), 0, b, c, d, e, f);
 }
 
 MATCH_FUNC(0x4C7660)
-void C_vt6239A8::InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f)
+void RGE_RMM_Script_Module::InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e, int f)
 {
     if (!s)
         return;
@@ -987,7 +987,7 @@ void C_vt6239A8::InsertSorted_4C7660(char* s, int a, int b, int c, int d, int e,
 }
 
 MATCH_FUNC(0x4C7730)
-RmsCmd_4C7900* C_vt6239A8::BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir)
+RmsCmd_4C7900* RGE_RMM_Script_Module::BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir)
 {
     if (n <= 2)
         return p;
@@ -1016,7 +1016,7 @@ RmsCmd_4C7900* C_vt6239A8::BalanceTree_4C7730(RmsCmd_4C7900* p, int n, char dir)
 }
 
 MATCH_FUNC(0x4C77F0)
-int C_vt6239A8::CompareNames_4C77F0(char* a, char* b)
+int RGE_RMM_Script_Module::CompareNames_4C77F0(char* a, char* b)
 {
     int i = 0;
     if (!a || !b)
@@ -1031,7 +1031,7 @@ int C_vt6239A8::CompareNames_4C77F0(char* a, char* b)
 }
 
 MATCH_FUNC(0x4C7870)
-RmsCmd_4C7900* C_vt6239A8::FindCommand_4C7870(char* s)
+RmsCmd_4C7900* RGE_RMM_Script_Module::FindCommand_4C7870(char* s)
 {
     RmsCmd_4C7900* p = cmds_28854;
     while (p) {
@@ -1047,7 +1047,7 @@ RmsCmd_4C7900* C_vt6239A8::FindCommand_4C7870(char* s)
 }
 
 MATCH_FUNC(0x4C78B0)
-void C_vt6239A8::FreeTree_4C78B0(RmsCmd_4C7900** pp)
+void RGE_RMM_Script_Module::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 {
     if ((*pp)->left_70)
         FreeTree_4C78B0(&(*pp)->left_70);
@@ -1080,7 +1080,7 @@ void C_vt6239A8::FreeTree_4C78B0(RmsCmd_4C7900** pp)
 // the same force 92: the shape is right, cmd's colour priority is the blocker
 // (the original splits cmd into eax/ecx pieces, ebp = #2 over the if switch).
 WIP_FUNC(0x4C7900)
-char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
+char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 {
     char line[500] = "";
     char text[500] = "";
@@ -1306,7 +1306,7 @@ char C_vt6239A8::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
 // 0x4C81C0 — enter a frame of reference: remember the id at +0x2885C and
 // flag/reset that section's state.
 MATCH_FUNC(0x4C81C0)
-void C_vt6239A8::SetFrame_4C81C0(int id)
+void RGE_RMM_Script_Module::SetFrame_4C81C0(int id)
 {
     frame_2885c = id;
     switch (id) {
@@ -1342,7 +1342,7 @@ void C_vt6239A8::SetFrame_4C81C0(int id)
 // Returns the base handler's char result (kept in eax throughout, which is why
 // the original never touches eax).
 MATCH_FUNC(0x4CC4F0)
-char C_vt6239A8::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
+char RGE_RMM_Script_Module::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
 {
     char r = TerrainGeneration_4C8B20(c);
     if (in_brace_28864 != 0)
@@ -1363,7 +1363,7 @@ char C_vt6239A8::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
 
 
 MATCH_FUNC(0x4C8204)
-void C_vt6239A8::Init_4C8204(int unused)
+void RGE_RMM_Script_Module::Init_4C8204(int unused)
 {
     this->terrain_cur_2f44c = -1;
     this->use_terrain_2884e = 1;
@@ -1371,7 +1371,7 @@ void C_vt6239A8::Init_4C8204(int unused)
 
 
 MATCH_FUNC(0x4C8222)
-void C_vt6239A8::Init_4C8222(int unused)
+void RGE_RMM_Script_Module::Init_4C8222(int unused)
 {
     this->connect_cur_2f64c = -1;
     this->use_connect_2884d = 1;
@@ -1383,7 +1383,7 @@ void C_vt6239A8::Init_4C8222(int unused)
 // 0x4C8E20 — switch on (arg->+0x68) - 0x23 to copy the +0x2F7DC dword into
 // the +0x26F50 default pairs; values outside 0..6 log through 0x4378C0.
 MATCH_FUNC(0x4C8E20)
-char C_vt6239A8::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
+char RGE_RMM_Script_Module::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68 + -0x23;
     int* b = (&this->arg_int_2f7dc[0]);
@@ -1403,7 +1403,7 @@ char C_vt6239A8::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
 }
 
 MATCH_FUNC(0x4C82B0)
-char C_vt6239A8::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
+char RGE_RMM_Script_Module::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68;
     if (v < 0xc || v > 0x10)
@@ -1420,7 +1420,7 @@ char C_vt6239A8::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
 // first test, like the original. Guest-only (RmsVt6239A8 vcall view).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4C82E0)
-char C_vt6239A8::LandGeneration_4C82E0(RmsCmd_4C7900* c)
+char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
 {
     int i;
     if (in_brace_28864 == 0)
@@ -1579,7 +1579,7 @@ char C_vt6239A8::LandGeneration_4C82E0(RmsCmd_4C7900* c)
 // for index a1 (typed land/pos fields; the earlier char* casts let VC6 hoist
 // the byte store).
 MATCH_FUNC(0x4C8A60)
-void C_vt6239A8::SetLand_4C8A60(int a1, int a2)
+void RGE_RMM_Script_Module::SetLand_4C8A60(int a1, int a2)
 {
     pos_2691c[a1].player_0c = a2;
     if (a2 > 0)
@@ -1611,7 +1611,7 @@ void C_vt6239A8::SetLand_4C8A60(int a1, int a2)
 // The constant 1 lives in ebx (`mov al,bl` at every exit) because the source
 // has one exit: an if/else-if chain around the switch and `break` in every case.
 MATCH_FUNC(0x4C8B20)
-char C_vt6239A8::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
+char RGE_RMM_Script_Module::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
 {
     char ok = 1;
     if (in_brace_28864 == 0)
@@ -1683,7 +1683,7 @@ char C_vt6239A8::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
 // of the current record from the +0x2F7DC int / +0x2F97C command argument.
 // A negative +0x2F44C or an unknown id logs through 0x4378C0; always 1.
 MATCH_FUNC(0x4C8EF0)
-char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
+char RGE_RMM_Script_Module::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
 {
     char ok = 1;
     if (in_brace_28864 == 0)
@@ -1817,7 +1817,7 @@ char C_vt6239A8::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
 // one if / else-if / else-switch chain with `break`s and a single `return ok` (the per-path
 // `return 1`s gave #1 an own eax preference). `return 1` once at the end matches too.
 MATCH_FUNC(0x4C94B0)
-char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
+char RGE_RMM_Script_Module::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 {
     char ok = 1;
     if (in_brace_28864 == 0) {
@@ -1875,7 +1875,7 @@ char C_vt6239A8::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
 // wave 3 2026-12-21: MATCH with the sibling single-exit shape (as 0x4C94B0) plus an explicit
 // empty `case 58` (id 0x4D): the original's jump table has its own entry for it (to the exit).
 MATCH_FUNC(0x4C96D0)
-char C_vt6239A8::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
+char RGE_RMM_Script_Module::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
 {
     char ok = 1;
     int i;

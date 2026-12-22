@@ -14,7 +14,8 @@ class U6291ACObj;   // TU-local object view in sim/C_vt6291AC.cpp
 
 // Unit action 0x6291AC (code 0x6F, gather/carry): the generic action layout
 // (TActView) plus its own +0x40..+0x50.
-class C_vt6291AC : public C_vt61D2C0 {
+// vtable 0x6291AC (was C_vt6291AC)
+class TRIBE_Action_Trade : public RGE_Action {
 public:
     float field_40;               // +0x40 pickup point (saves >= 10.07)
     float field_44;               // +0x44
@@ -28,8 +29,8 @@ public:
     void SetState_54B2B0(unsigned char s);   // 0x54B2B0 slot +0x5C set state
     int MoveTo_54BE20(U6291ACObj* o, float x, float y, float z);   // 0x54BE20 slot +0x30
     int Work_54BEB0(U6291ACObj* o, float x, float y, float z);   // 0x54BEB0 slot +0x34
-    C_vt6291AC* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
-    C_vt6291AC* Init_54B1A0(int a1, int a2, float a3, float a4, float a5);
+    TRIBE_Action_Trade* D_54B0D0(int flags);   // 0x54B0D0 scalar deleting dtor
+    TRIBE_Action_Trade* Init_54B1A0(int a1, int a2, float a3, float a4, float a5);
     int Get_54BDB0();
     int Get_54BDE0();
 };

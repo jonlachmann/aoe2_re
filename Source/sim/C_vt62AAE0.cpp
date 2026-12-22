@@ -82,7 +82,7 @@ int S58A780::Play_58A8B0(int n)
         sub_5FCE14(spec, "%s%.2d*.mp3", name_113, n);
         if (sub_5FEB15(spec, &fd) != -1) {
             sub_5FCE14(buf, "%s%s", name_113, fd.name);
-            C_cluster_520CE0* s = g_6645c4->soundManager_90;
+            TSound_Driver* s = g_6645c4->soundManager_90;
             if (s)
                 return s->Play_5215F0(s->LoadEx_521090((int)buf, 1, 1, 2));
         }
@@ -139,9 +139,9 @@ int S58A780::M_58A9D0(int a1)
 extern char g_vt_62AAE0;
 #include "game/C_vt61E8A0.hpp"   // base command object (ctor 0x43A380, dtor 0x43A3F0)
 MATCH_FUNC(0x58AA50)
-C_vt62AAE0* C_vt62AAE0::Init_58AA50(int a1, int a2)
+TRIBE_Command* TRIBE_Command::Init_58AA50(int a1, int a2)
 {
-    ((C_vt61E8A0*)this)->Init_43A380((C_vt62D238*)a1, (TCmdComm*)a2);
+    ((RGE_Command*)this)->Init_43A380((RGE_Game_World*)a1, (TCmdComm*)a2);
     *(void**)this = &g_vt_62AAE0;
     return this;
 }
@@ -150,7 +150,7 @@ C_vt62AAE0* C_vt62AAE0::Init_58AA50(int a1, int a2)
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x58AA70)
-C_vt62AAE0* C_vt62AAE0::D_58AA70(int flags)
+TRIBE_Command* TRIBE_Command::D_58AA70(int flags)
 {
     M_58AA90();
     if (flags & 1)
@@ -159,9 +159,9 @@ C_vt62AAE0* C_vt62AAE0::D_58AA70(int flags)
 }
 
 MATCH_FUNC(0x58AA90)
-void C_vt62AAE0::M_58AA90()
+void TRIBE_Command::M_58AA90()
 {
-    ((C_vt61E8A0*)this)->Dtor_43A3F0();
+    ((RGE_Command*)this)->Dtor_43A3F0();
 }
 
 #ifndef MATCHED_NATIVE
@@ -208,7 +208,7 @@ public:
 // body-address order (100,101,102,105,104,103,4,106,107,108,vtable,109,110,
 // 116,117,118,119,111,114,115,120..128) then the default relay.
 MATCH_FUNC(0x58AAA0)
-void C_vt62AAE0::Dispatch_58AAA0(void* c)
+void TRIBE_Command::Dispatch_58AAA0(void* c)
 {
     unsigned char kind = *(unsigned char*)c;
     T58AAA0Vt* t = (T58AAA0Vt*)this;
@@ -260,12 +260,12 @@ struct T62AAE0Cmd04 { char kind; char pad1; short id; unsigned char player; char
 struct T58ACE0Tech { char pad_00[0x70]; char b70; };
 #include "ui/C_vt622368.hpp"   // folded: T58ACE0Player
 MATCH_FUNC(0x58ACE0)
-void C_vt62AAE0::Do04_58ACE0(T62AAE0Cmd04* c)
+void TRIBE_Command::Do04_58ACE0(T62AAE0Cmd04* c)
 {
 #ifndef MATCHED_NATIVE
-    if (((T58ACE0Tech**)((C_vt622368*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
+    if (((T58ACE0Tech**)((RGE_Player*)world_4->players_4c[c->player])->masters_74)[c->id]->b70 == 1)
         c->r = 9.0f;
-    ((C_vt622368*)world_4->players_4c[c->player])->M_4AD4F0(c->id, c->x, c->y, c->r, 1);
+    ((RGE_Player*)world_4->players_4c[c->player])->M_4AD4F0(c->id, c->x, c->y, c->r, 1);
 #endif
 }
 
@@ -303,7 +303,7 @@ public:
 };
 class T58AD40Player { public: void SubCosts_5A3830(short a, int b); };
 MATCH_FUNC(0x58AD40)
-void C_vt62AAE0::Do64_58AD40(T62AAE0Cmd64* c)
+void TRIBE_Command::Do64_58AD40(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
@@ -370,7 +370,7 @@ public:
     T58AD40Action* Get_52BDA0();
 };
 MATCH_FUNC(0x58AEC0)
-void C_vt62AAE0::Do65_58AEC0(T62AAE0Cmd64* c)
+void TRIBE_Command::Do65_58AEC0(T62AAE0Cmd64* c)
 {
 #ifndef MATCHED_NATIVE
     Target_43E480(c->id, -1, -1.0f, -1.0f);
@@ -417,7 +417,7 @@ public:
     virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
     virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
     virtual void v64();
-    virtual C_vt61CE24* Make_68(T58B050Player* p, int x, int y, int z, int w);   // +0x68
+    virtual RGE_Action_Object* Make_68(T58B050Player* p, int x, int y, int z, int w);   // +0x68
     char pad_04[0x10 - 4];
     short w10;                    // +0x10
     char pad_12[0x5a - 0x12];
@@ -450,7 +450,7 @@ public:
 // local after count, used at every site (8; any site but the first two alone gives 8 too), and the last
 // loop's `Find_43A700(ids[k])` without the id local.
 MATCH_FUNC(0x58B050)
-void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
+void TRIBE_Command::Do66_58B050(T62AAE0Cmd66* c)
 {
 #ifndef MATCHED_NATIVE
     if (c->player > 0)
@@ -469,7 +469,7 @@ void C_vt62AAE0::Do66_58B050(T62AAE0Cmd66* c)
         count = 0;
     } else if (count > 0) {
         for (int i = 0; i < count; i++) {
-            C_vt61CE24* o = Find_43A700(ids[i]);
+            RGE_Action_Object* o = Find_43A700(ids[i]);
             if (o && !o->HasGroup_52C040())
                 goto found;
         }
@@ -484,7 +484,7 @@ found:
     if ((t->w10 == 0x26d || t->w10 == 0x6d) && !t->b5a && (p->w7aa > 0 || p->w3aa > 0)) {
         if (count <= 0)
             return;
-        C_vt61CE24* o = Find_43A700(ids[0]);
+        RGE_Action_Object* o = Find_43A700(ids[0]);
         if (!o)
             return;
         p->Queue_160(-1, -1, c->a4, c->a5, c->a6, c->a7, o->id_04);
@@ -495,7 +495,7 @@ found:
     if (ok) {
         if (count <= 0)
             return;
-        C_vt61CE24* o = Find_43A700(ids[0]);
+        RGE_Action_Object* o = Find_43A700(ids[0]);
         if (!o)
             return;
         p->Queue_160(ok, loc, c->a4, c->a5, c->a6, c->a7, o->id_04);
@@ -504,19 +504,19 @@ found:
     if (!p->M_59F980(t->w10, 1.0f, 0)) {
         if (count <= 0)
             return;
-        C_vt61CE24* o = Find_43A700(ids[0]);
+        RGE_Action_Object* o = Find_43A700(ids[0]);
         if (!o)
             return;
         p->Queue_160(0, loc, c->a4, c->a5, c->a6, c->a7, o->id_04);
         return;
     }
-    C_vt61CE24* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
+    RGE_Action_Object* b = t->Make_68(p, c->a5, c->a6, 0, c->a7);
     if (b) {
-        ((C_vt627428*)b)->pad_21C = c->b14;
+        ((TRIBE_Building_Object*)b)->pad_21C = c->b14;
         Target_43E710(ids, count, b->id_04, -1.0f, -1.0f);
     }
     for (int k = 0; k < count; k++) {
-        C_vt61CE24* o = Find_43A700(ids[k]);
+        RGE_Action_Object* o = Find_43A700(ids[k]);
         if (o && !o->HasGroup_52C040()) {
             o->Set_52C120();
             o->OrderTask_408060(b, *(float*)&c->a5, *(float*)&c->a6, 0);
@@ -666,7 +666,7 @@ public:
     T62AAE0XGroup* NewGroup_5EB120(int a);
     int M_5EA2C0(int a, int b, int x, int y, int* p, int c);
     char pad_00[0x34];
-    C_vt6213C0* map_34;         // +0x34
+    RGE_Map* map_34;         // +0x34
     char pad_38[0x48 - 0x38];
     short nplayers_48;            // +0x48
     char pad_4a[2];
@@ -693,7 +693,7 @@ public:
 };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
 #define g_6645c4X ((T62AAE0XGame*)g_6645c4)   // view of the game object (C_vt62C1E0.hpp)
-extern C_cluster_422A40* g_664524;
+extern TChatLog* g_664524;
 extern void __cdecl sub_5F90B0(void* p);
 
 // Packet views (kind byte at +0).
@@ -766,7 +766,7 @@ public:
 };
 
 MATCH_FUNC(0x58B360)
-void C_vt62AAE0::Do105_58B360(T58B360Cmd* c)
+void TRIBE_Command::Do105_58B360(T58B360Cmd* c)
 {
     int count = c->count;
     int* ids = c->ids;
@@ -783,14 +783,14 @@ void C_vt62AAE0::Do105_58B360(T58B360Cmd* c)
         count = 0;
     } else if (count > 0) {
         for (int i = 0; i < count; i++) {
-            C_vt627094* o = Find_43A700(ids[i]);
+            RGE_Static_Object* o = Find_43A700(ids[i]);
             if (o && !o->HasGroup_52C040())
                 goto found;
         }
         return;
     }
 found:
-    C_vt627094* out = 0;
+    RGE_Static_Object* out = 0;
     int ady = abs(c->y1 - c->y0);
     int adx = abs(c->x1 - c->x0);
     if (ady == adx) {
@@ -810,7 +810,7 @@ found:
     }
     if (count > 0 && out) {
         for (int k = 0; k < count; k++) {
-            C_vt627094* o = Find_43A700(ids[k]);
+            RGE_Static_Object* o = Find_43A700(ids[k]);
             if (o && !o->HasGroup_52C040()) {
                 o->Set_52C120();
                 o->OrderTask_408060(out, out->world_x_38, out->world_y_3c, 0);
@@ -820,7 +820,7 @@ found:
 }
 
 MATCH_FUNC(0x58B5F0)
-void C_vt62AAE0::Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out)
+void TRIBE_Command::Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1, T62AAE0XObj** out)
 {
     int dx, dy;
     if (x0 == x1)
@@ -867,7 +867,7 @@ void C_vt62AAE0::Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0,
 
 // (0x58B870, see the note above the T62AAE0XBPlayer view.)
 MATCH_FUNC(0x58B870)
-int C_vt62AAE0::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out)
+int TRIBE_Command::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out)
 {
     if (a7 && world_4x->M_5EA2C0(-1, 0x1b, x - dx, y - dy, &a7, 0) == -1)
         return 0;
@@ -897,7 +897,7 @@ int C_vt62AAE0::Place_58B870(T62AAE0XBPlayer* p, T62AAE0XBTech* t, int a2, int x
 
 // 0x58BA00 — command 104: move each listed unit (+0xC ids) to (x, y).
 MATCH_FUNC(0x58BA00)
-void C_vt62AAE0::Do104_58BA00(T62AAE0XIds* c)
+void TRIBE_Command::Do104_58BA00(T62AAE0XIds* c)
 {
     int* ids = c->ids;
     if (!world_4x->players_4c[c->player])
@@ -935,20 +935,20 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 #endif
 MATCH_FUNC(0x58BA90)
-void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
+void TRIBE_Command::Do67_58BA90(T62AAE0Cmd67* c)
 {
 #ifndef MATCHED_NATIVE
     switch ((unsigned char)c->sub) {
     case 5: {
-        C_vt62D238* w = (C_vt62D238*)world_4;
+        RGE_Game_World* w = (RGE_Game_World*)world_4;
         if (w->field_198 == 0) {
             w->players_4c[c->a]->ResetStance_4AD420((char)c->b);
-            ((C_vt62C9CC*)world_4)->AutoTeams_5CF810();
+            ((TRIBE_World*)world_4)->AutoTeams_5CF810();
         }
         break;
     }
     case 0: {
-        C_vt62D238* w = (C_vt62D238*)world_4;
+        RGE_Game_World* w = (RGE_Game_World*)world_4;
         if (w->field_198 == 0) {
             char st;
             switch ((unsigned char)(int)c->f8) {
@@ -964,18 +964,18 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
             default:
                 goto done;
             }
-            C_vt622368* p = w->players_4c[c->a];
-            if ((char)((C_vt62B5A0*)p)->stance_16c6[c->b] != st) {
-                ((C_vt62B5A0*)(p))->SetStance_5A47A0(c->b, st);
+            RGE_Player* p = w->players_4c[c->a];
+            if ((char)((TRIBE_Player*)p)->stance_16c6[c->b] != st) {
+                ((TRIBE_Player*)(p))->SetStance_5A47A0(c->b, st);
                 g_6645c4X->Notify_40(8, c->a, c->b, c->c, 0);
-                ((C_vt62C9CC*)world_4)->UpdateAllies_5EA9D0();
+                ((TRIBE_World*)world_4)->UpdateAllies_5EA9D0();
             }
-            ((C_vt62C9CC*)world_4)->AutoTeams_5CF810();
+            ((TRIBE_World*)world_4)->AutoTeams_5CF810();
         }
         break;
     }
     case 1:
-        ((C_vt62C9CC*)world_4)->SetSpeed_5E5160(c->i8);
+        ((TRIBE_World*)world_4)->SetSpeed_5E5160(c->i8);
         if (g_6645c4->Get9A9_4217B0())
             g_6645c4->Set108C_421CE0(*(float*)&c->i8);
         else
@@ -989,24 +989,24 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         char buf[260];
         sub_5FCE14(buf, "syncerr%d.gam", g_664520->GetMe_42D470());
         g_6645c4->Save_5B5860(buf, 0);
-        C_vt62D238* w = (C_vt62D238*)world_4;
+        RGE_Game_World* w = (RGE_Game_World*)world_4;
         w->players_4c[w->curr_player_94]->SetTwo_4ACBA0();
         g_6645c4->QuitGame_5B8800();
         break;
     }
     case 2:
-        ((C_vt622368_VT*)((C_vt62D238*)world_4)->players_4c[c->a])->V78(c->b, c->i8, 0);
+        ((C_vt622368_VT*)((RGE_Game_World*)world_4)->players_4c[c->a])->V78(c->b, c->i8, 0);
         break;
     case 4:
         if (g_6645c4->Get9AE_421800())
             g_6645c4->field_9DC = c->a;
         break;
     case 6:
-        ((C_vt62C9CC*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
+        ((TRIBE_World*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
         break;
     case 9: {
-        ((C_vt62B5A0*)((C_vt62D238*)world_4)->players_4c[c->a])->f_1bfc = (char)c->b;
-        S622368List* l = ((C_vt62D238*)world_4)->players_4c[c->a]->list_78;
+        ((TRIBE_Player*)((RGE_Game_World*)world_4)->players_4c[c->a])->f_1bfc = (char)c->b;
+        S622368List* l = ((RGE_Game_World*)world_4)->players_4c[c->a]->list_78;
         for (int i = 0; i < l->count; i++) {
             S622368Item* u = l->items[i];
             if (u->type_8->type == 0x50 && u->notify_1ee != -1) {
@@ -1017,17 +1017,17 @@ void C_vt62AAE0::Do67_58BA90(T62AAE0Cmd67* c)
         break;
     }
     case 10:
-        ((C_vt62B5A0*)((C_vt62D238*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
-        ((C_vt62B5A0*)((C_vt62D238*)world_4)->players_4c[c->a])->Reveal_5A3F60();
+        ((TRIBE_Player*)((RGE_Game_World*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
+        ((TRIBE_Player*)((RGE_Game_World*)world_4)->players_4c[c->a])->Reveal_5A3F60();
         break;
     case 11: {
-        C_vt622368* p = ((C_vt62D238*)world_4)->players_4c[c->a];
+        RGE_Player* p = ((RGE_Game_World*)world_4)->players_4c[c->a];
         switch (c->b) {
         case 1:
-            ((C_vt62B5A0*)p)->f_16c4 = (char)c->c;
+            ((TRIBE_Player*)p)->f_16c4 = (char)c->c;
             break;
         case 2:
-            ((C_vt62B5A0*)p)->f_16c5 = (char)c->c;
+            ((TRIBE_Player*)p)->f_16c5 = (char)c->c;
             break;
         case 3:
             p->f1020 = (unsigned char)c->c;
@@ -1049,7 +1049,7 @@ done:;
 // 0x58BE60 — command 106: object (+4) of a building class owned by the
 // player id at +8 runs slot +0x358.
 MATCH_FUNC(0x58BE60)
-void C_vt62AAE0::Do106_58BE60(unsigned char* c)
+void TRIBE_Command::Do106_58BE60(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (o && o->type_8->kind_4 >= 0x46 && PI(8) == o->owner_c->f9c)
@@ -1058,7 +1058,7 @@ void C_vt62AAE0::Do106_58BE60(unsigned char* c)
 
 // 0x58BEA0 — command 107: listed units of a few types get slot +0x174.
 MATCH_FUNC(0x58BEA0)
-void C_vt62AAE0::Do107_58BEA0(unsigned char* c)
+void TRIBE_Command::Do107_58BEA0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
@@ -1159,7 +1159,7 @@ void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
 
 // 0x58C2F0 — command 109: set +0x4C of every listed unit (+8 ids).
 MATCH_FUNC(0x58C2F0)
-void C_vt62AAE0::Do109_58C2F0(unsigned char* c)
+void TRIBE_Command::Do109_58C2F0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 8);
@@ -1173,7 +1173,7 @@ void C_vt62AAE0::Do109_58C2F0(unsigned char* c)
 // 0x58C330 — command 110: if any listed unit is free, all free ones get
 // target (+4) through 0x536CE0.
 MATCH_FUNC(0x58C330)
-void C_vt62AAE0::Do110_58C330(unsigned char* c)
+void TRIBE_Command::Do110_58C330(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 8);
@@ -1195,7 +1195,7 @@ void C_vt62AAE0::Do110_58C330(unsigned char* c)
 
 // 0x58C3C0 — command 116: listed units (+0xC) act on target (+4) with +8.
 MATCH_FUNC(0x58C3C0)
-void C_vt62AAE0::Do116_58C3C0(unsigned char* c)
+void TRIBE_Command::Do116_58C3C0(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
@@ -1263,7 +1263,7 @@ class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char
 // `cmp eax,0x11`; ours compared the short, `cmp ax,9`), 71 -> 67. Left: ours registers #0
 // in ebx at the top (`xor ebx,ebx`, `cmp eax,ebx`, `push ebx`), the original uses immediates.
 WIP_FUNC(0x58C420)
-void C_vt62AAE0::Do117_58C420(unsigned char* c)
+void TRIBE_Command::Do117_58C420(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0x18);
@@ -1438,7 +1438,7 @@ go:
 
 // 0x58CB30 — command 118: player (+1) trade/tribute request, two shapes.
 MATCH_FUNC(0x58CB30)
-void C_vt62AAE0::Do118_58CB30(unsigned char* c)
+void TRIBE_Command::Do118_58CB30(unsigned char* c)
 {
     T62AAE0XWorld* w = world_4x;
     if (w->f198 == 0) {
@@ -1452,7 +1452,7 @@ void C_vt62AAE0::Do118_58CB30(unsigned char* c)
 
 // 0x58CBB0 — command 119: queue (+0xA > 0) or unqueue tech +8 at building +4.
 MATCH_FUNC(0x58CBB0)
-void C_vt62AAE0::Do119_58CBB0(unsigned char* c)
+void TRIBE_Command::Do119_58CBB0(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
@@ -1481,7 +1481,7 @@ struct T62AAE0XCmd6F {            // 0x6F unit list order
     int ids[1];                   // +0x14
 };
 MATCH_FUNC(0x58CC30)
-void C_vt62AAE0::Do111_58CC30(unsigned char* cc)
+void TRIBE_Command::Do111_58CC30(unsigned char* cc)
 {
     T62AAE0XCmd6F* c = (T62AAE0XCmd6F*)cc;
     int n = c->count;
@@ -1570,7 +1570,7 @@ void C_vt62AAE0::Do111_58CC30(unsigned char* cc)
 // 0x58CF80 — command 114: toggle the object's slot +0x2D8 state, report it
 // (strings 0x2B/0x2C) and refresh the map when it is ours.
 MATCH_FUNC(0x58CF80)
-void C_vt62AAE0::Do114_58CF80(unsigned char* c)
+void TRIBE_Command::Do114_58CF80(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
@@ -1600,7 +1600,7 @@ struct T62AAE0XCmd73 {            // 0x73 flare
     unsigned char snd;            // +0x1D
 };
 MATCH_FUNC(0x58D040)
-void C_vt62AAE0::Do115_58D040(unsigned char* cc)
+void TRIBE_Command::Do115_58D040(unsigned char* cc)
 {
     T62AAE0XCmd73* c = (T62AAE0XCmd73*)cc;
     T62AAE0XObj* o = 0;
@@ -1628,7 +1628,7 @@ void C_vt62AAE0::Do115_58D040(unsigned char* cc)
 // 0x58D160 — command 120: set the gather point (+4 target, +8, +0xC/+0x10
 // x/y) of every listed building (+0x14 ids) that can train something.
 MATCH_FUNC(0x58D160)
-void C_vt62AAE0::Do120_58D160(unsigned char* c)
+void TRIBE_Command::Do120_58D160(unsigned char* c)
 {
     void* buf;
     short cnt;
@@ -1661,7 +1661,7 @@ void C_vt62AAE0::Do120_58D160(unsigned char* c)
 // 0x58D270 — command 121: place (slot +0xA4, type 0xA2) or move (slot
 // +0x38) the owner's marker object to the object's position.
 MATCH_FUNC(0x58D270)
-void C_vt62AAE0::Do121_58D270(unsigned char* c)
+void TRIBE_Command::Do121_58D270(unsigned char* c)
 {
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
@@ -1688,7 +1688,7 @@ void C_vt62AAE0::Do121_58D270(unsigned char* c)
 
 // 0x58D3C0 — command 122.
 MATCH_FUNC(0x58D3C0)
-void C_vt62AAE0::Do122_58D3C0(unsigned char* c)
+void TRIBE_Command::Do122_58D3C0(unsigned char* c)
 {
     T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
@@ -1699,7 +1699,7 @@ void C_vt62AAE0::Do122_58D3C0(unsigned char* c)
 
 // 0x58D400 — command 123.
 MATCH_FUNC(0x58D400)
-void C_vt62AAE0::Do123_58D400(unsigned char* c)
+void TRIBE_Command::Do123_58D400(unsigned char* c)
 {
     T62AAE0XPlayer* p = world_4x->players_4c[PB(1)];
     if (p) {
@@ -1710,7 +1710,7 @@ void C_vt62AAE0::Do123_58D400(unsigned char* c)
 
 // 0x58D440 — command 124: the object's owner runs 0x5A5840.
 MATCH_FUNC(0x58D440)
-void C_vt62AAE0::Do124_58D440(unsigned char* c)
+void TRIBE_Command::Do124_58D440(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (o)
@@ -1719,7 +1719,7 @@ void C_vt62AAE0::Do124_58D440(unsigned char* c)
 
 // 0x58D470 — command 125: listed units (+0xC) get value +4 via 0x537CD0.
 MATCH_FUNC(0x58D470)
-void C_vt62AAE0::Do125_58D470(unsigned char* c)
+void TRIBE_Command::Do125_58D470(unsigned char* c)
 {
     int n = PB(1);
     int* ids = (int*)(c + 0xc);
@@ -1758,7 +1758,7 @@ public:
 // instead of the permuter's `y = ..; y += ..; y += ..;` (each f32 local store is a scheduler no-op node that
 // moved the fadd two pushes early). typePtr is still needed for the third position (without it: 7).
 MATCH_FUNC(0x58D4E0)
-void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
+void TRIBE_Command::Do126_58D4E0(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (!o || o->type_8->w16 != 0x2b || o->state_48 != 2)
@@ -1795,13 +1795,13 @@ void C_vt62AAE0::Do126_58D4E0(unsigned char* c)
     case 0x134: world_4x->players_4c[0]->VA4(0x129, x, y, o->z_40, 0); break;
     case 0x135: world_4x->players_4c[0]->VA4(0x12a, x, y, o->z_40, 0); break;
     }
-    ((C_vt627428*)o)->SetType_408010((C_vt621200*)(o->owner_c->techs_74[0x7d]));
+    ((TRIBE_Building_Object*)o)->SetType_408010((C_vt621200*)(o->owner_c->techs_74[0x7d]));
 }
 
 // 0x58D850 — command 127: the object's owner runs 0x5A38C0
 // (flag set) or 0x5A3C10; refresh the map view if the object is visible.
 MATCH_FUNC(0x58D850)
-void C_vt62AAE0::Do127_58D850(unsigned char* c)
+void TRIBE_Command::Do127_58D850(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (!o)
@@ -1816,7 +1816,7 @@ void C_vt62AAE0::Do127_58D850(unsigned char* c)
 
 // 0x58D8B0 — command 128: the object's owner runs 0x5A3E70 on it.
 MATCH_FUNC(0x58D8B0)
-void C_vt62AAE0::Do128_58D8B0(unsigned char* c)
+void TRIBE_Command::Do128_58D8B0(unsigned char* c)
 {
     T62AAE0XObj* o = FindX(PI(4));
     if (o)
@@ -1828,7 +1828,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);
 // 0x58D8D0 — command 0x64 (player, object id, a, b); on submit charge the
 // player's costs and flag the object (+0x220).
 MATCH_FUNC(0x58D8D0)
-void C_vt62AAE0::Send100_58D8D0(int player, int id, int a, int b)
+void TRIBE_Command::Send100_58D8D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1842,7 +1842,7 @@ void C_vt62AAE0::Send100_58D8D0(int player, int id, int a, int b)
     p->a = (short)a;
     if (Submit_43D4A0(p, 0x10, player)) {
         world_4->players_4c[player]->AddCosts_5A3780(a, 0);
-        C_vt627428* o = world_4->Get_5EA420(id);
+        TRIBE_Building_Object* o = world_4->Get_5EA420(id);
         if (o)
             o->f_220 = 1;
     }
@@ -1914,7 +1914,7 @@ struct T62AAE0XC74 {              // 0x74, 0x0C + 4*n bytes
 
 // 0x58D950 — command 0x65 for object o (its owner pays a, flag +0x220).
 MATCH_FUNC(0x58D950)
-void C_vt62AAE0::Send101_58D950(T62AAE0XObj* o, int a)
+void TRIBE_Command::Send101_58D950(T62AAE0XObj* o, int a)
 {
     if (!o)
         return;
@@ -1934,7 +1934,7 @@ void C_vt62AAE0::Send101_58D950(T62AAE0XObj* o, int a)
 
 // 0x58D9D0 — command 0x65 (player, object id, a, b).
 MATCH_FUNC(0x58D9D0)
-void C_vt62AAE0::Send101_58D9D0(int player, int id, int a, int b)
+void TRIBE_Command::Send101_58D9D0(int player, int id, int a, int b)
 {
     if (id < 0)
         return;
@@ -1956,7 +1956,7 @@ void C_vt62AAE0::Send101_58D9D0(int player, int id, int a, int b)
 
 // 0x58DA50 — command 0x66 for n objects.
 MATCH_FUNC(0x58DA50)
-void C_vt62AAE0::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
+void TRIBE_Command::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c, char d)
 {
     if (!objs || n < 1)
         return;
@@ -1985,7 +1985,7 @@ void C_vt62AAE0::Send102_58DA50(T62AAE0XObj** objs, short n, int a, int b, int c
 
 // 0x58DB40 — command 0x66 carrying count object ids.
 MATCH_FUNC(0x58DB40)
-void C_vt62AAE0::Send102_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
+void TRIBE_Command::Send102_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7)
 {
     if (!ids || count < 1)
         return;
@@ -2024,7 +2024,7 @@ struct T62AAE0XC69 {              // 0x69, 0x10 + 4*n bytes
 
 // 0x58DBF0 — command 0x69 for n objects; b..e clamped to 0..255.
 MATCH_FUNC(0x58DBF0)
-void C_vt62AAE0::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
+void TRIBE_Command::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int c, int d, int e)
 {
     if (!objs || n < 1)
         return;
@@ -2069,7 +2069,7 @@ void C_vt62AAE0::Send105_58DBF0(T62AAE0XObj** objs, short n, short a, int b, int
 
 // 0x58DD40 — command 0x69 from raw ids for player; b..e clamped to 0..255.
 MATCH_FUNC(0x58DD40)
-void C_vt62AAE0::Send105_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
+void TRIBE_Command::Send105_58DD40(int player, int* ids, int n, short a, int b, int c, int d, int e, int f)
 {
     if (!ids || n < 1)
         return;
@@ -2110,7 +2110,7 @@ void C_vt62AAE0::Send105_58DD40(int player, int* ids, int n, short a, int b, int
 
 // 0x58DE30 — command 0x67 sub-kind 5 (skipped while world +0x198 is set).
 MATCH_FUNC(0x58DE30)
-void C_vt62AAE0::Send103Sub5_58DE30(short a, unsigned char b)
+void TRIBE_Command::Send103Sub5_58DE30(short a, unsigned char b)
 {
     if (world_4x->f198)
         return;
@@ -2127,7 +2127,7 @@ void C_vt62AAE0::Send103Sub5_58DE30(short a, unsigned char b)
 
 // 0x58DE90 — command 0x67 sub-kind 0 (skipped while world +0x198 is set).
 MATCH_FUNC(0x58DE90)
-void C_vt62AAE0::SendStance_58DE90(short a, short b, short c)
+void TRIBE_Command::SendStance_58DE90(short a, short b, short c)
 {
     if (world_4x->f198)
         return;
@@ -2145,7 +2145,7 @@ void C_vt62AAE0::SendStance_58DE90(short a, short b, short c)
 
 // 0x58DF00 — command 0x67 sub-kind 9.
 MATCH_FUNC(0x58DF00)
-void C_vt62AAE0::Send103Sub9_58DF00(short a, unsigned char b)
+void TRIBE_Command::Send103Sub9_58DF00(short a, unsigned char b)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2161,7 +2161,7 @@ void C_vt62AAE0::Send103Sub9_58DF00(short a, unsigned char b)
 
 // 0x58DF50 — command 0x67 sub-kind 1.
 MATCH_FUNC(0x58DF50)
-void C_vt62AAE0::SendSpeed_58DF50(int a)
+void TRIBE_Command::SendSpeed_58DF50(int a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2174,7 +2174,7 @@ void C_vt62AAE0::SendSpeed_58DF50(int a)
 
 // 0x58DF90 — command 0x67 sub-kind 4 for a.
 MATCH_FUNC(0x58DF90)
-void C_vt62AAE0::Send103Sub4_58DF90(short a)
+void TRIBE_Command::Send103Sub4_58DF90(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2188,7 +2188,7 @@ void C_vt62AAE0::Send103Sub4_58DF90(short a)
 // 0x58DFD0 — command 0x67 sub-kind 0x0A for player a; once sent, the
 // player's 0x5A3760(3, 0x62AADC).
 MATCH_FUNC(0x58DFD0)
-void C_vt62AAE0::Send103Sub10_58DFD0(short a)
+void TRIBE_Command::Send103Sub10_58DFD0(short a)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2206,7 +2206,7 @@ void C_vt62AAE0::Send103Sub10_58DFD0(short a)
 
 // 0x58E030 — command 0x67 sub-kind 0x0B.
 MATCH_FUNC(0x58E030)
-void C_vt62AAE0::SendAISettings_58E030(short a, unsigned char b, short c)
+void TRIBE_Command::SendAISettings_58E030(short a, unsigned char b, short c)
 {
     T62AAE0Cmd67* p = (T62AAE0Cmd67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2221,7 +2221,7 @@ void C_vt62AAE0::SendAISettings_58E030(short a, unsigned char b, short c)
 
 // 0x58E080 — command 0x6A for object o.
 MATCH_FUNC(0x58E080)
-void C_vt62AAE0::Send106_58E080(T62AAE0XObj* o)
+void TRIBE_Command::Send106_58E080(T62AAE0XObj* o)
 {
     T62AAE0XC6A* p = (T62AAE0XC6A*)sub_5F8FF0(1, 0xc);
     if (!p)
@@ -2234,7 +2234,7 @@ void C_vt62AAE0::Send106_58E080(T62AAE0XObj* o)
 
 // 0x58E0E0 — command 0x6B for n objects.
 MATCH_FUNC(0x58E0E0)
-void C_vt62AAE0::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
+void TRIBE_Command::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 {
     if (!objs || n < 1)
         return;
@@ -2258,7 +2258,7 @@ void C_vt62AAE0::Send107_58E0E0(T62AAE0XObj** objs, short n, int a, int b)
 
 // 0x58E1A0 — command 0x67 sub-kind 6.
 MATCH_FUNC(0x58E1A0)
-void C_vt62AAE0::Send103Sub6_58E1A0(short a, short b)
+void TRIBE_Command::Send103Sub6_58E1A0(short a, short b)
 {
     T62AAE0XC67* p = (T62AAE0XC67*)sub_5F8FF0(1, 0x10);
     if (!p)
@@ -2280,7 +2280,7 @@ struct T62AAE0XC6C {              // 0x6C, 0x0C bytes
 };
 // 0x58E1E0 — command 0x6C for player a (no allocation check).
 MATCH_FUNC(0x58E1E0)
-void C_vt62AAE0::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
+void TRIBE_Command::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int d, int e)
 {
     T62AAE0XC6C* p = (T62AAE0XC6C*)sub_5F8FF0(1, 0xc);
     p->a = a;
@@ -2294,7 +2294,7 @@ void C_vt62AAE0::SendTribute_58E1E0(int a, unsigned char b, unsigned char c, int
 
 // 0x58E230 — command 0x6D for n objects.
 MATCH_FUNC(0x58E230)
-void C_vt62AAE0::Send109_58E230(T62AAE0XObj** objs, short n, int a)
+void TRIBE_Command::Send109_58E230(T62AAE0XObj** objs, short n, int a)
 {
     if (!objs || n < 1)
         return;
@@ -2317,7 +2317,7 @@ void C_vt62AAE0::Send109_58E230(T62AAE0XObj** objs, short n, int a)
 
 // 0x58E2E0 — command 0x6D with one id.
 MATCH_FUNC(0x58E2E0)
-void C_vt62AAE0::Send109_58E2E0(int a, int player, int b)
+void TRIBE_Command::Send109_58E2E0(int a, int player, int b)
 {
     T62AAE0XC6D* p = (T62AAE0XC6D*)sub_5F8FF0(1, 0xc);
     int* dst = p->ids;
@@ -2332,7 +2332,7 @@ void C_vt62AAE0::Send109_58E2E0(int a, int player, int b)
 
 // 0x58E330 — command 0x6E: n objects and target o.
 MATCH_FUNC(0x58E330)
-void C_vt62AAE0::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
+void TRIBE_Command::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 {
     int size = n * 4 + 8;
     if (!objs || n < 1)
@@ -2355,7 +2355,7 @@ void C_vt62AAE0::Send110_58E330(T62AAE0XObj** objs, short n, T62AAE0XObj* o)
 
 // 0x58E3E0 — command 0x74: n objects, target o and a flag byte.
 MATCH_FUNC(0x58E3E0)
-void C_vt62AAE0::Send116_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
+void TRIBE_Command::Send116_58E3E0(T62AAE0XObj** objs, short n, T62AAE0XObj* o, char c)
 {
     int size = n * 4 + 0xc;
     if (!objs || n < 1)
@@ -2391,7 +2391,7 @@ struct T62AAE0XC75 {              // 0x75, 0x18 + 4*n bytes
 // 0x58E4A0 — command 0x75: n objects, two flag bytes, target o (or -1) and
 // three ints.
 MATCH_FUNC(0x58E4A0)
-void C_vt62AAE0::SendUnitOrder_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
+void TRIBE_Command::SendUnitOrder_58E4A0(T62AAE0XObj** objs, short n, char a, char b, T62AAE0XObj* o, int c, int d, int e)
 {
     int size = n * 4 + 0x18;
     if (!objs || n < 1)
@@ -2425,7 +2425,7 @@ struct T62AAE0XC77 {              // 0x77, 0x0C bytes
 };
 // 0x58E590 — command 0x77 for object o with two shorts.
 MATCH_FUNC(0x58E590)
-void C_vt62AAE0::M_58E590(T62AAE0XObj* o, short a, short b)
+void TRIBE_Command::M_58E590(T62AAE0XObj* o, short a, short b)
 {
     T62AAE0XC77* p = (T62AAE0XC77*)sub_5F8FF0(1, 0xc);
     if (!p)
@@ -2448,7 +2448,7 @@ struct T62AAE0XC6F {              // 0x6F, 0x14 + 4*n bytes
 };
 // 0x58E5E0 — command 0x6F: n objects, two ints, a byte and an int.
 MATCH_FUNC(0x58E5E0)
-void C_vt62AAE0::Send111_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
+void TRIBE_Command::Send111_58E5E0(T62AAE0XObj** objs, short n, int a, int b, char c, int d)
 {
     if (!objs || n < 1)
         return;
@@ -2478,7 +2478,7 @@ struct T62AAE0XC72 {              // 0x72 / 0x79 / 0x7E / 0x80, 0x08 bytes
 };
 // 0x58E6A0 — command 0x72 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E6A0)
-void C_vt62AAE0::Send114_58E6A0(int id)
+void TRIBE_Command::Send114_58E6A0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2494,7 +2494,7 @@ void C_vt62AAE0::Send114_58E6A0(int id)
 // The flag clear is a plain byte loop sharing i with the scan (memset gave
 // `lea eax,[esi+9]` and swapped the id/this and i/k registers).
 MATCH_FUNC(0x58E700)
-void C_vt62AAE0::Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
+void TRIBE_Command::Send115_58E700(unsigned char player, unsigned char snd, int id, float x, float y)
 {
     T62AAE0XCmd73* p = (T62AAE0XCmd73*)sub_5F8FF0(1, 0x20);
     if (!p)
@@ -2528,7 +2528,7 @@ struct T62AAE0XC78 {              // 0x78, 0x14 + 4*n bytes
 };
 // 0x58E7D0 — command 0x78: n objects and target id (with its type id).
 MATCH_FUNC(0x58E7D0)
-void C_vt62AAE0::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
+void TRIBE_Command::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int b)
 {
     int size = n * 4 + 0x14;
     if (!objs || n < 1)
@@ -2558,7 +2558,7 @@ void C_vt62AAE0::Send120_58E7D0(T62AAE0XObj** objs, short n, int id, int a, int 
 
 // 0x58E8B0 — command 0x79 for object id (sent as its owner, or player 0).
 MATCH_FUNC(0x58E8B0)
-void C_vt62AAE0::Send121_58E8B0(int id)
+void TRIBE_Command::Send121_58E8B0(int id)
 {
     T62AAE0XC72* p = (T62AAE0XC72*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2578,7 +2578,7 @@ struct T62AAE0XC7A {              // 0x7A / 0x7B, 0x08 bytes
 };
 // 0x58E910 — command 0x7A for player a.
 MATCH_FUNC(0x58E910)
-void C_vt62AAE0::Send122_58E910(unsigned char a, unsigned char b, int c)
+void TRIBE_Command::Send122_58E910(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2592,7 +2592,7 @@ void C_vt62AAE0::Send122_58E910(unsigned char a, unsigned char b, int c)
 
 // 0x58E950 — command 0x7B for player a.
 MATCH_FUNC(0x58E950)
-void C_vt62AAE0::Send123_58E950(unsigned char a, unsigned char b, int c)
+void TRIBE_Command::Send123_58E950(unsigned char a, unsigned char b, int c)
 {
     T62AAE0XC7A* p = (T62AAE0XC7A*)sub_5F8FF0(1, 8);
     if (!p)
@@ -2606,7 +2606,7 @@ void C_vt62AAE0::Send123_58E950(unsigned char a, unsigned char b, int c)
 
 // 0x58E990 — command 0x7E for object o.
 MATCH_FUNC(0x58E990)
-void C_vt62AAE0::M_58E990(T62AAE0XObj* o)
+void TRIBE_Command::M_58E990(T62AAE0XObj* o)
 {
     if (!o)
         return;
@@ -2626,7 +2626,7 @@ struct T62AAE0XC7F {              // 0x7F, 0x0C bytes
 };
 // 0x58E9D0 — command 0x7F for object o with a byte.
 MATCH_FUNC(0x58E9D0)
-void C_vt62AAE0::Send127_58E9D0(T62AAE0XObj* o, char c)
+void TRIBE_Command::Send127_58E9D0(T62AAE0XObj* o, char c)
 {
     if (!o)
         return;
@@ -2641,7 +2641,7 @@ void C_vt62AAE0::Send127_58E9D0(T62AAE0XObj* o, char c)
 
 // 0x58EA20 — command 0x80 for object o.
 MATCH_FUNC(0x58EA20)
-void C_vt62AAE0::Send128_58EA20(T62AAE0XObj* o)
+void TRIBE_Command::Send128_58EA20(T62AAE0XObj* o)
 {
     if (!o)
         return;

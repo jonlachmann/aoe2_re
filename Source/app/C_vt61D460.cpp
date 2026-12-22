@@ -357,7 +357,7 @@ int C_vt61D460::M_40D320(int p)
         W61D460* w = this->player_f0->world_f0;
         if (p < w->scen_8c->count_48)
         {
-            C_vt622368* r = (C_vt622368*)w->scen_8c->players_4c[p];
+            RGE_Player* r = (RGE_Player*)w->scen_8c->players_4c[p];
             if (r && r->IsSelf_4AAEE0(w->field_9c))
                 return 1;
         }

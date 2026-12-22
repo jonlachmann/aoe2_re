@@ -57,7 +57,7 @@ public:
 };
 class C_vt61F084_449290 : public B449290_4B0F30 {
 public:
-    C_vt61F084_449290(C_vt621F6C* parent);
+    C_vt61F084_449290(TPanel* parent);
 };
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);   // sprintf
 typedef int (__cdecl* TSprintf449290)(char* buf, const char* fmt, long v);
@@ -85,7 +85,7 @@ static inline int Human449290(int i)
 // 2026-12-21 wave 6 (264 -> 160): the third stance button's index `k + 2` named once (`int k2 = k + 2;`,
 // namesub2) at the top of the stance block; naming `k + 1` as well is worse (196).
 WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loop (prologue, labels and tail match): the orig keeps w spilled ([esp+0x20]) with ebp = &stance[k+2] and two spilled -esi constants (frame has 2 more dwords: tab[35] read off the frame), re-indexes stance[k+n] from a saved 12*(i-1) after 0x4AD440 (three separate 0x4AF870 calls); ours enregisters w in ebp and keeps &stance[k+n] live (one merged call). Tried 0-based loop, (i-1)*3 indices, block-scoped w, permute.py
-C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
+C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     : B449290_4B0F30("Diplomacy Dialog")
 {
     C_vt61F084* s = (C_vt61F084*)this;
@@ -99,10 +99,10 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
     int k;
     int j;
     char st;
-    C_pnl_btn* b;
-    C_vt62D238* w;
+    TButtonPanel* b;
+    RGE_Game_World* w;
     char buf[100];
-    C_vt621F6C* tab[35];
+    TPanel* tab[35];
 
     *(int*)this = 0x61f084;
     for (i = 0; i < 11; i++)
@@ -145,9 +145,9 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
                                          "dlg_dip", 0xc35e, 1))
         return;
     s->M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);
-    if (!(s->shape_9a4 = new T51E7F0Entry("tradicon.shp", 0xc62c)))
+    if (!(s->shape_9a4 = new TShape("tradicon.shp", 0xc62c)))
         return;
-    if (!(s->shape_9a8 = (T44B330Shape*)new T51E7F0Entry("dlg_plbn.shp", 0xc63a)))
+    if (!(s->shape_9a8 = (T44B330Shape*)new TShape("dlg_plbn.shp", 0xc63a)))
         return;
     if (!s->Text_4A4570(s, &s->text_800[0], 0x267b, 0x6e, 0x1f, 0x230, 0x1e, 1, 1, 1, 0))
         return;
@@ -356,7 +356,7 @@ C_vt61F084_449290::C_vt61F084_449290(C_vt621F6C* parent)
         tab[n++] = s->btn_998;
     if (s->btn_99c)
         tab[n++] = s->btn_99c;
-    s->C_vt621F6C::slot54_4A1FF0(tab, n);
+    s->TPanel::slot54_4A1FF0(tab, n);
     s->SetInt_4A38F0(0);
 }
 #endif
@@ -468,7 +468,7 @@ extern char g_662BE0[];
 // WIP: 64 instructions differ (was 94; permute: split reassigned fee into fee_s1 in loop and expanded time += fee). Left: ebx/ebp roles swapped and remaining scheduling differences.
 // W13: alias who local w (64), nested ifs (64), condition reorder (70); guided baseline no gain.
 WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
-int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
+int C_vt61F084::Notify_44A440(TPanel* who, int code, int id1, int id2)
 {
     char buf[256];
     int i;
@@ -478,11 +478,11 @@ int C_vt61F084::Notify_44A440(C_vt621F6C* who, int code, int id1, int id2)
     float fee;
     float rate;
     double q;
-    C_vt62AAE0* sim;
+    TRIBE_Command* sim;
 
     if (who && code == 1) {
         if (who == btn_994) {
-            sim = (C_vt62AAE0*)g_6645c4->world_41C->sim_68;
+            sim = (TRIBE_Command*)g_6645c4->world_41C->sim_68;
             if (g_6542c0) {
                 unsigned char cheat = ((T449290Player*)g_6645c4->CurrentPlayer_41F840())->M_4AD430();
                 if (btn_990->GetState_4AF9F0() != cheat)
@@ -795,7 +795,7 @@ void C_vt61F084::Draw_44B330()
     Draw_4A2F40();
     if (!shape_9a8)
         return;
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     BeginDraw_28(0);
     for (int i = 0; i < w->player_count_48 - 1; i++) {
         if (w->players_4c[i + 1]->field_158) {

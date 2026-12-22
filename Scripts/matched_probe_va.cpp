@@ -21,7 +21,7 @@ int main()
     g_6645c4 = (int)VA;
     *(short*)(img + 0x424) = 0x1234;
 
-    C_vt6234C8* a = (C_vt6234C8*)calloc(1, sizeof(C_vt6234C8));
+    TRIBE_Dialog_Object_List* a = (TRIBE_Dialog_Object_List*)calloc(1, sizeof(TRIBE_Dialog_Object_List));
 
     a->mode_81c = 1;
     short hit = a->CurrentId_4BDE70();

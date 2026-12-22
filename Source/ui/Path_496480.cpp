@@ -86,7 +86,7 @@ void Path_496480_Sys::Ignore_494A80(char on, int* ids, int n, int mask)
         for (int i = 0; i < n; i++)
             AddIgnore_494BF0(ids[i]);
         for (int j = 0; j < n; j++) {
-            C_vt627094* u = g_app_6645c4->World()->GetObject_5EA420(ids[j]);
+            RGE_Static_Object* u = g_app_6645c4->World()->GetObject_5EA420(ids[j]);
             if (u && u->master_08 && u->master_08->radius_x_34 == 0.5f && u->master_08->radius_y_38 == 0.5f) {
                 if ((float)fmod(u->world_x_38, 1.0) == g_61c588 && (float)fmod(u->world_y_3c, 1.0) == g_61c588) {
                     int x = (int)floor(u->world_x_38);
@@ -409,7 +409,7 @@ void Path_496480_Sys::Ring_495100(float r)
     int y1 = bc + 2;
     x0 = x0 < 0 ? 0 : x0;
     y0 = y0 < 0 ? 0 : y0;
-    C_vt6213C0* m = g_app_6645c4->World()->map_34;
+    RGE_Map* m = g_app_6645c4->World()->map_34;
     if (m->width - 1 < x1)
         x1 = m->width - 1;
     if (m->height - 1 < y1)
@@ -443,7 +443,7 @@ char Path_496480_Sys::Grow_495260(int unused, int mask, float r, int p10, int p1
     int y1 = bc + 2;
     x0 = x0 < 0 ? 0 : x0;
     y0 = y0 < 0 ? 0 : y0;
-    C_vt6213C0* m = g_app_6645c4->World()->map_34;
+    RGE_Map* m = g_app_6645c4->World()->map_34;
     if (m->width - 1 < x1)
         x1 = m->width - 1;
     if (m->height - 1 < y1)
@@ -506,7 +506,7 @@ void Path_496480_Sys::Block_4954F0(int x, int y, int x0, int y0, int x1, int y1,
     BlockTile_495700(t, r, idx, a9, list, cnt);
     if (t->fb & 0x60) {
         int ox, oy;
-        C_vt62D238* w = g_app_6645c4->world;
+        RGE_Game_World* w = g_app_6645c4->world;
         if (w->map_34->Root_47CC40(x, y, &ox, &oy)) {
             if (ox < x0 || ox > x1 || oy < y0 || oy > y1)
                 BlockTile_495700(&((Tile_4954F0**)g_app_6645c4->world->map_34->rows)[oy][ox], r, idx, a9, list, cnt);
@@ -532,7 +532,7 @@ void Path_496480_Sys::BlockTile_495700(Tile_4954F0* t, float r, int* idx, int a9
     if (t->count == 0)
         return;
     for (int n = 0; n < t->count; n++) {
-        C_vt627094* u = t->units[n];
+        RGE_Static_Object* u = t->units[n];
         if (u->master_08->height_3c > g_61c584) {
             if (u->Slot_2E0(a9) == 0) {
                 int i;

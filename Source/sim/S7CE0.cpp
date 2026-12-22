@@ -10,7 +10,7 @@ extern float g_6611fc;
 // 0x597BB0 — copy the type-70 (creatable) record from src after the base copy
 // 0x474F00.
 MATCH_FUNC(0x597BB0)
-int C_vt62B198::Copy_597BB0(C_vt62B198* src)
+int TRIBE_Master_Combat_Object::Copy_597BB0(TRIBE_Master_Combat_Object* src)
 {
 #ifndef MATCHED_NATIVE
     Copy_474F00(src);
@@ -52,7 +52,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 
 MATCH_FUNC(0x597CE0)
-int C_vt62B198::Load_597CE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int TRIBE_Master_Combat_Object::Load_597CE0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
 #ifdef MATCHED_NATIVE
     return 1;

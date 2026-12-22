@@ -18,7 +18,7 @@ public:
     void Other_4C5540(int a1, int a2);
 };
 MATCH_FUNC(0x4CBD40)
-C_vt623BA8* C_vt623BA8::Init_4CBD40(int a1, int a2)
+TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::Init_4CBD40(int a1, int a2)
 {
     ((Tc4C5540*)this)->Other_4C5540(a1, a2);
     *(void**)this = &g_vt_623BA8;
@@ -30,7 +30,7 @@ public:
     void Other_4cbd80();
 };
 MATCH_FUNC(0x4CBD60)
-C_vt623BA8* C_vt623BA8::D_4CBD60(int flags)
+TRIBE_RMM_Script_Module* TRIBE_RMM_Script_Module::D_4CBD60(int flags)
 {
     ((Td4cbd80*)this)->Other_4cbd80();
     if (flags & 1)
@@ -49,7 +49,7 @@ void __cdecl sub_4CBD80()
 // victory label (1 -> 0x2206, 2 -> 0x2205, 3 -> 0x2204, else 0x2207).
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x4CBD90)
-void C_vt623BA8::DefineCommands_4CBD90()
+void TRIBE_RMM_Script_Module::DefineCommands_4CBD90()
 {
     DefineCommands_4C65B0();
     switch (g_6645c4->Get_5BAD70())
@@ -98,7 +98,7 @@ extern int __cdecl rand_5FCA45();
 // original's `add eax,eax; imul ecx,eax` for the ring start (the folded
 // `rand * (2*half)` otherwise becomes `imul; shl`).
 WIP_FUNC(0x4CBFC0)
-char C_vt623BA8::PlaceLands_4CBFC0()
+char TRIBE_RMM_Script_Module::PlaceLands_4CBFC0()
 {
     int order[8];
     char used[100];
@@ -164,7 +164,7 @@ char C_vt623BA8::PlaceLands_4CBFC0()
     for (k = 0; k < 8; k++) {
         int team = order[k];
         for (m = 0; m < 8; m++) {
-            C_vt62D238* wd = world_140;
+            RGE_Game_World* wd = world_140;
             int p = order[m];
             if (p < wd->player_count_48
                 && (wd->players_4c[p]->IsSelf_4AAEE0(team) || p == team)) {

@@ -36,7 +36,7 @@ struct T6205D0Player {
     int master_count_70;          // +0x70
     T6205D0Master** masters_74;   // +0x74
     char pad_78[0x8c - 0x78];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
     char pad_a0[0x124 - 0xa0];
@@ -57,7 +57,7 @@ public:
 struct T6205D0Target {
     char pad_00[4];
     int id_04;                    // +0x04
-    C_vt62B0A8* type_08;         // +0x08
+    TRIBE_Master_Building_Object* type_08;         // +0x08
     T6205D0Player* owner_0c;      // +0x0C
     int sprite_10;                // +0x10
     char pad_14[4];
@@ -189,7 +189,7 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     sub_4BE980(fd, &self->b_c4, 1);
     sub_4BE980(fd, &self->color_c5, 4);
     sub_4BE980(fd, &v, 4);
-    self->type_b0 = (C_vt62B0A8*)v;
+    self->type_b0 = (TRIBE_Master_Building_Object*)v;
     sub_4BE980(fd, &self->owner_b4, 4);
     if (g_6611fc >= 7.06f)
         sub_4BE980(fd, &self->mask_c0, 4);
@@ -537,7 +537,7 @@ void C_vt6205D0::Relink_45D580()
     if (m >= 0) {
         T6205D0Player* p = ((T6205D0Player**)owner_0c->world_8c->players_4c)[owner_b4];
         if (m < p->master_count_70) {
-            type_b0 = (C_vt62B0A8*)p->masters_74[m];
+            type_b0 = (TRIBE_Master_Building_Object*)p->masters_74[m];
             return;
         }
     }

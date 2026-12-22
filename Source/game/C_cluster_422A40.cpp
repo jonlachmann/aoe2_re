@@ -34,7 +34,7 @@ public:
 // ->field_80 read makes VC6 load it into edx instead of the original's ecx.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x422980)
-C_cluster_422A40* C_cluster_422A40::Init_422980(int a1)
+TChatLog* TChatLog::Init_422980(int a1)
 {
     memset(chatTo_04, 0, sizeof(chatTo_04));
     memset(arr_2c, 0, sizeof(arr_2c));
@@ -55,7 +55,7 @@ C_cluster_422A40* C_cluster_422A40::Init_422980(int a1)
 #include "sim/S58A780.hpp"   // Tr58A7E0
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x422A40)
-void C_cluster_422A40::Destroy_422A40()
+void TChatLog::Destroy_422A40()
 {
     ClearLines_422D00();
     Tr58A7E0* p = this->display_128;
@@ -87,7 +87,7 @@ extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 extern "C" void* sub_5F8FF0(int n, int size);
 
 MATCH_FUNC(0x422A80)
-int C_cluster_422A40::AddLine_422A80(const char* from, const char* text, int player, int priv)
+int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int priv)
 {
 #ifndef MATCHED_NATIVE
     char prefix[0x400];
@@ -141,7 +141,7 @@ int S422D50::GetLine_422CE0(int i)
     return 0;
 }
 MATCH_FUNC(0x422D00)
-void C_cluster_422A40::ClearLines_422D00()
+void TChatLog::ClearLines_422D00()
 {
     for (int i = 0; i < 0x33; ++i) {
         void* p = (void*)lines_54[i];
@@ -193,7 +193,7 @@ int S422D50::M_422DB0(int i)
 // when present, otherwise returns void.
 #include "sim/S58A780.hpp"
 MATCH_FUNC(0x422DD0)
-void C_cluster_422A40::M_422DD0()
+void TChatLog::M_422DD0()
 {
     Tr58A7E0* a = display_128;
     if (a != 0)
@@ -204,7 +204,7 @@ void C_cluster_422A40::M_422DD0()
 #include "sim/S58A780.hpp"
 
 MATCH_FUNC(0x422DE0)
-int C_cluster_422A40::M_422DE0(int a)
+int TChatLog::M_422DE0(int a)
 {
     if (display_128)
         return ((S58A780*)display_128)->M_58A9D0(a);

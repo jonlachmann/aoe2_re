@@ -6,10 +6,10 @@
 
 #include "Function.hpp"
 
-class C_vt627094;   // TU-local view in app/C_vt61C524.cpp
-class S589AF0;   // TU-local view in app/C_vt61C524.cpp
+class RGE_Static_Object;   // TU-local view in app/C_vt61C524.cpp
+class RGE_Task;   // TU-local view in app/C_vt61C524.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CB58_Base
-class C_vt61CB58 : public C_vt61D2C0 {
+class C_vt61CB58 : public RGE_Action {
 public:
     void Start_406300(char a1);   // +0x1C (0x406300)   // slot body (the slot is the base's)
     char Update_406380();         // +0x28 (0x406380)   // slot body (the slot is the base's)

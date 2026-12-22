@@ -6,14 +6,14 @@
 extern int (__stdcall *g_61C2A0)(int a1);
 
 MATCH_FUNC(0x407C20)
-int C_TribePopUpHelp::Nop_407C20(int a, int b, int c)
+int TribePopUpHelp::Nop_407C20(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
     return 0;
 }
 
 MATCH_FUNC(0x407C40)
-int C_TribePopUpHelp::Nop_407C40(int a, int b, int c, int d, int e)
+int TribePopUpHelp::Nop_407C40(int a, int b, int c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
     return 0;
@@ -35,7 +35,7 @@ public:
     void Other_45a5e0();
 };
 MATCH_FUNC(0x45A5C0)
-C_TribePopUpHelp* C_TribePopUpHelp::D_45A5C0(int flags)
+TribePopUpHelp* TribePopUpHelp::D_45A5C0(int flags)
 {
     ((Td45a5e0*)this)->Other_45a5e0();
     if (flags & 1)
@@ -45,7 +45,7 @@ C_TribePopUpHelp* C_TribePopUpHelp::D_45A5C0(int flags)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45A510)
-C_TribePopUpHelp* C_TribePopUpHelp::Init_45A510()
+TribePopUpHelp* TribePopUpHelp::Init_45A510()
 {
     this->Hook_4A0270();
     field_180 = 0xc;
@@ -119,7 +119,7 @@ C_TribePopUpHelp_45A5E0::~C_TribePopUpHelp_45A5E0()
 #ifndef MATCHED_NATIVE
 #include "gfx/S45SetBulk.hpp"
 MATCH_FUNC(0x45A670)
-int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7,
+int TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7,
                                     int a8, int a9, int a10, int a11, int a12, int a13,
                                     int a14)
 {
@@ -127,7 +127,7 @@ int C_TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h,
     this->Setup_4A0460(a1, a2, a3, a4, w, h, 0);
     SetStyle_F4(0, 0, 0, 0, 0, 0, 0);
     ((S45SetBulk*)this)->SetByte_45AF60(0);
-    txt_188 = (C_pnl_txt*)new C_pnl_txt_4B9F70;
+    txt_188 = (TTextPanel*)new C_pnl_txt_4B9F70;
     if (!txt_188)
         return 0;
     int x = 0x1c;
@@ -177,16 +177,16 @@ struct T45A820Metrics {           // TEXTMETRICA (0x38 bytes)
     int tmExternalLeading;
     int rest[9];
 };
-class T45A820Pop : public C_TribePopUpHelp {   // ctor 0x45A510
+class T45A820Pop : public TribePopUpHelp {   // ctor 0x45A510
 public:
     T45A820Pop();
 };
 struct T45A820Err { char pad_00[0xdc]; int err_dc; };   // panel_ez +0xDC error flag
 MATCH_FUNC(0x45A820)
-int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font,
+int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, int h, int font,
                                     int a8, int a9, int a10, int a11, int a12, int a13)
 {
-    C_TribePopUpHelp** o = (C_TribePopUpHelp**)out;
+    TribePopUpHelp** o = (TribePopUpHelp**)out;
     char buf[12];
     T45A820Metrics tm;
     *o = new T45A820Pop;
@@ -205,7 +205,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
         (*o)->field_180 = font;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -215,14 +215,14 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
                     ext = 1;
                 (*o)->field_17c = ext + h;
             }
-            ((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
+            ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
         }
     } else {
         f = (int*)g_6645c4->Font_41F6A0(10);
         (*o)->field_180 = 10;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -231,10 +231,10 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
                     ext = 1;
                 (*o)->field_17c = ext + tm.tmHeight;
             }
-            ((TDrawArea*)((C_vt621F6C*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
+            ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0);
         }
     }
-    if (!(*o)->Setup_45A670((int)((C_vt621F6C*)parent)->GetRenderArea_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
+    if (!(*o)->Setup_45A670((int)((TPanel*)parent)->GetRenderArea_460650(), parent, a3, a4, w, h, f[0], f[1], f[2],
                             0, 0, 0, 0, 0)) {
         this->error_dc = 1;
         return 0;
@@ -256,7 +256,7 @@ int C_TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, 
 // 0x45AB10 — outer size for a w x h text area: *a5 = a4 * (a2 + 30) plus
 // both borders + 30, *a6 = a3 plus both borders + 8.
 MATCH_FUNC(0x45AB10)
-int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
+int* TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 {
     *a5 = a4 * (a2 + 30) + 2 * this->border_198 + 30;
     int* result = a6;
@@ -282,7 +282,7 @@ int* C_TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 // 2026-12-21 wave 5: no `yb` local: `y = b + 10` and the height written as h - ((b + 10) + (b + 10))
 // (the original CSEs the three b + 10 itself; scripted unname.py): MATCH.
 MATCH_FUNC(0x45AB50)
-void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
+void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 {
     this->M_4A0890(a1, a2, w, h);
     field_f8 = 0;
@@ -319,7 +319,7 @@ void C_TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 // blk-near 2026-12-18: 2 tries + guided_search (no improvement), best blk 49 (baseline), no drop.
 // Tried swap i/cx declaration order (49), move y += before i/cx declarations (54); guided_search 49 -> 49.
 WIP_FUNC(0x45ABD0)
-void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
+void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons)
 {
     field_f8 = 0;
     if (icons && icons->count > 0)
@@ -374,7 +374,7 @@ void C_TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45A
 // 0x45ADD0 / 0x45AF70 — border style (and colours): styles 1/2/5 draw a
 // 1-pixel border, 3/6 two pixels, 4/7 three; anything else none.
 MATCH_FUNC(0x45ADD0)
-void C_TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
+void TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
                                        unsigned char c3, unsigned char c4, unsigned char c5)
 {
     style_18c = style;
@@ -406,7 +406,7 @@ void C_TribePopUpHelp::SetStyle_45ADD0(int style, unsigned char c0, unsigned cha
 }
 
 MATCH_FUNC(0x45AE80)
-void C_TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int unused2)
+void TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int unused2)
 {
     field_150 = a;
     field_154 = c;
@@ -422,7 +422,7 @@ void C_TribePopUpHelp::Set_45AE80(int a, int b, int c, int d, int unused1, int u
 
 // 0x45AEF0 — forward to the text panel's slot +0x108 when there is one.
 MATCH_FUNC(0x45AEF0)
-void C_TribePopUpHelp::SetMarkupText_45AEF0(int a, int b, int c)
+void TribePopUpHelp::SetMarkupText_45AEF0(int a, int b, int c)
 {
     if (txt_188 != 0)
         txt_188->SetMarkupText_108((char*)a, b, c);
@@ -430,7 +430,7 @@ void C_TribePopUpHelp::SetMarkupText_45AEF0(int a, int b, int c)
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45AF20)
-int C_TribePopUpHelp::Lines_45AF20()
+int TribePopUpHelp::Lines_45AF20()
 {
     int r = 0;
     if (txt_188)
@@ -441,7 +441,7 @@ int C_TribePopUpHelp::Lines_45AF20()
 
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45AF40)
-void C_TribePopUpHelp::SetColor_45AF40(int color, int shadow)
+void TribePopUpHelp::SetColor_45AF40(int color, int shadow)
 {
     if (txt_188)
         txt_188->SetTextColors_4BBA80(color, shadow);
@@ -449,7 +449,7 @@ void C_TribePopUpHelp::SetColor_45AF40(int color, int shadow)
 #endif
 
 MATCH_FUNC(0x45AF70)
-void C_TribePopUpHelp::SetStyle_45AF70(int style)
+void TribePopUpHelp::SetStyle_45AF70(int style)
 {
     style_18c = style;
     switch (style)
@@ -514,10 +514,10 @@ public:
     int field_f8;                 // +0xF8 hot spots valid
     int field_fc;                 // +0xFC hot spot count
     struct DrawSpot { int a; int kind; TPopCell_45AFE0* cell; int x; int y; } spot_100[4];   // +0x100 = Spot, typed
-    T51E7F0Entry* pic_150;        // +0x150 kind 1 picture
-    T51E7F0Entry* pic_154;        // +0x154 kind 3
-    T51E7F0Entry* pic_158;        // +0x158 kind 4
-    T51E7F0Entry* node_15c;       // +0x15C node frames
+    TShape* pic_150;        // +0x150 kind 1 picture
+    TShape* pic_154;        // +0x154 kind 3
+    TShape* pic_158;        // +0x158 kind 4
+    TShape* node_15c;       // +0x15C node frames
     int h_160;                    // +0x160
     int w_164;                    // +0x164
     int f168;
@@ -537,7 +537,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
     int ty = 0;
     if (!field_20 || !field_70 || !field_6c)
         return;
-    ((C_vt621F6C*)this)->Draw_4A0A50();
+    ((TPanel*)this)->Draw_4A0A50();
     int ox = ox_170;
     int oy = oy_174;
     int i;
@@ -585,7 +585,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
                     step = 0;
                     break;
                 }
-                T51E7F0Entry* pic;
+                TShape* pic;
                 switch (spot_100[i].kind) {
                 case 1:
                     ty = oy_174;
@@ -631,7 +631,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
         }
         field_20->ReleaseDC_45FEA0("TribePopUpHelp::draw_node");
     }
-    ((C_TribePopUpHelp*)this)->DrawBorder_45B330();
+    ((TribePopUpHelp*)this)->DrawBorder_45B330();
 }
 #endif
 
@@ -640,7 +640,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
 // two-colour, 3/6 four-colour, 4/7 six-colour bevels from +0x190..+0x195.
 // Unlock runs even when Lock fails.
 MATCH_FUNC(0x45B330)
-void C_TribePopUpHelp::DrawBorder_45B330()
+void TribePopUpHelp::DrawBorder_45B330()
 {
     if (style_18c == 0)
         return;
@@ -682,7 +682,7 @@ void C_TribePopUpHelp::DrawBorder_45B330()
 // 0x45B520 — forward a1 to the +0x188 panel's 0x4BD7A0 (list-panel view).
 #include "ui/Tc4BD7A0.hpp"
 MATCH_FUNC(0x45B520)
-void C_TribePopUpHelp::M_45B520(int a1)
+void TribePopUpHelp::M_45B520(int a1)
 {
     if (this->txt_188)
         ((Tc4BD7A0*)this->txt_188)->Other_4BD7A0(a1);
@@ -701,7 +701,7 @@ void S4A0C10::M_4A0C10(int a1)
 }
 
 MATCH_FUNC(0x4A1E20)
-void C_TribePopUpHelp::SetFocus_4A1E20(int v)
+void TribePopUpHelp::SetFocus_4A1E20(int v)
 {
     if (v == have_focus_78)
         return;
@@ -720,7 +720,7 @@ void C_TribePopUpHelp::SetFocus_4A1E20(int v)
 // clear +0x38 and mark +0x84 = 1; finally walk the chain again dispatching
 // slot +0x54 and clear +0x84. Returns 0.
 MATCH_FUNC(0x4A1440)
-int C_TribePopUpHelp::M_4A1440()
+int TribePopUpHelp::M_4A1440()
 {
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return 0;

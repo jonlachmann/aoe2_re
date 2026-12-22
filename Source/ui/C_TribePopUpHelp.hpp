@@ -130,7 +130,8 @@ struct HelpIcons_45ABD0 {
     int c[5];                     // +0x2C
 };
 
-class C_TribePopUpHelp : public C_vt621F6C {
+// vtable 0x620274 (was C_TribePopUpHelp)
+class TribePopUpHelp : public TPanel {
 public:
     // 0x407C20/0x407C40: shared return-0 bodies (merged from the old gfx/ view)
     int Nop_407C20(int a, int b, int c);
@@ -149,7 +150,7 @@ public:
     int field_17c;                // +0x17C
     int field_180;                // +0x180
     int width_184;                // +0x184 text width
-    class C_pnl_txt* txt_188;     // +0x188 text panel
+    class TTextPanel* txt_188;     // +0x188 text panel
     int style_18c;                // +0x18C border style 1..7
     unsigned char col_190[6];     // +0x190 border colours
     unsigned char field_196;      // +0x196
@@ -157,7 +158,7 @@ public:
     int border_198;               // +0x198 border width (from the style)
 
     void SetFocus_4A1E20(int v);
-    C_TribePopUpHelp* Init_45A510();   // 0x45A510 ctor body
+    TribePopUpHelp* Init_45A510();   // 0x45A510 ctor body
     void SetRect_45AB50(int a1, int a2, int w, int h);   // slot +0x1C
     void SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD0* icons);
     void SetStyle_45ADD0(int style, unsigned char c0, unsigned char c1, unsigned char c2,
@@ -175,5 +176,5 @@ public:
     int Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, int a7, int a8, int a9,
                      int a10, int a11, int a12, int a13, int a14);   // 0x45A670
     void DrawBorder_45B330();     // 0x45B330 border by style +0x18C
-    C_TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
+    TribePopUpHelp* D_45A5C0(int flags);   // 0x45A5C0 scalar deleting dtor (slot 0)
 };

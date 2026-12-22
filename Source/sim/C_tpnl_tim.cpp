@@ -111,7 +111,7 @@ public:
     void Other_5ac410();
 };
 MATCH_FUNC(0x5AC3F0)
-C_tpnl_tim* C_tpnl_tim::D_5AC3F0(int flags)
+TRIBE_Panel_Time* TRIBE_Panel_Time::D_5AC3F0(int flags)
 {
     ((Td5ac410*)this)->Other_5ac410();
     if (flags & 1)
@@ -150,7 +150,7 @@ C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
 // area and create the 0x208 one, then copy the rect or clear the two sentinels
 // and notify slot +0x20. Same panel body shape as 0x4B6AA0 on C_pnl_msg.
 MATCH_FUNC(0x5AC4A0)
-void C_tpnl_tim::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
+void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
     int old;
@@ -191,7 +191,7 @@ tail:
 
 // 0x5AC630 — refresh the player array pointer and the start timestamp.
 MATCH_FUNC(0x5AC630)
-void C_tpnl_tim::Refresh_5AC630()
+void TRIBE_Panel_Time::Refresh_5AC630()
 {
     clock_118 = (C_tpnl_tim_Clock*)(*(void**)((char*)g_tpnl_tim_6645C4 + 0x41c));
     start_time_120 = g_61C3C8();
@@ -200,7 +200,7 @@ void C_tpnl_tim::Refresh_5AC630()
 // 0x5AC660 — select the display mode and player index: refresh +0x104/+0x11C,
 // derive the color pair, set the icon state, notify slots and redraw.
 MATCH_FUNC(0x5AC660)
-void C_tpnl_tim::SetPlayer_5AC660(int mode, int index)
+void TRIBE_Panel_Time::SetPlayer_5AC660(int mode, int index)
 {
 #ifndef MATCHED_NATIVE
     if (display_mode_104 == mode && (player_11c == 0 || player_11c->field_9c == index))
@@ -257,7 +257,7 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // `sub reg,2; add reg,l` survives (a single-use `width - 2 + l` folds to lea).
 // `goto done` on both early exits fixed the Blt arg registers (round-robin).
 MATCH_FUNC(0x5AC770)
-void C_tpnl_tim::Draw_5AC770()
+void TRIBE_Panel_Time::Draw_5AC770()
 {
     if (!render_area_20 || !visible_70 || !active_6c)
         return;
@@ -364,7 +364,7 @@ done:
 // 0x5ACC00 — the panel's current rect: the copied timer rect (+0x15C) once
 // its draw area exists and the panel is drawable, else the base rect (+0x90).
 MATCH_FUNC(0x5ACC00)
-void C_tpnl_tim::GetRect_5ACC00(C_tpnl_tim_Rect* out)
+void TRIBE_Panel_Time::GetRect_5ACC00(C_tpnl_tim_Rect* out)
 {
     if (draw_area_138 && render_area_20 && visible_70 && active_6c)
         *out = rect_15c;
@@ -375,7 +375,7 @@ void C_tpnl_tim::GetRect_5ACC00(C_tpnl_tim_Rect* out)
 // 0x5ACC70 — tpnl_tim idle tick: base idle, compute the value for the mode
 // (+0x104) into +0x124, and redraw self and +0x40 when it changed.
 MATCH_FUNC(0x5ACC70)
-int C_tpnl_tim::HandleIdle_5ACC70()
+int TRIBE_Panel_Time::HandleIdle_5ACC70()
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -439,7 +439,7 @@ int C_tpnl_tim::HandleIdle_5ACC70()
 // use l + w / t + h with w/h read several times (keeps `sub 2; inc`), and the
 // cached rect re-reads rect_14c[2]/[3] for its right/bottom (`dec; add`).
 MATCH_FUNC(0x5ACDD0)
-int C_tpnl_tim::Render_5ACDD0()
+int TRIBE_Panel_Time::Render_5ACDD0()
 {
     int rc[4];
     int id;

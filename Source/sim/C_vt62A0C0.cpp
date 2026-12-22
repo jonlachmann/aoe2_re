@@ -62,7 +62,7 @@ C_vt62A0C0_584C90::C_vt62A0C0_584C90(int a, int b) : C_cluster_411D20(a, b)
 
 // 0x584EF0 — slot 9: unit classes this expert handles (7-10, 0xF, 0x20).
 MATCH_FUNC(0x584EF0)
-int C_vt62A0C0::Handles_584EF0(int cls)
+int TribeCivilianUnitAIModule::Handles_584EF0(int cls)
 {
     if (cls == 7 || cls == 9 || cls == 0xa || cls == 0xf || cls == 8 || cls == 0x20)
         return 1;
@@ -77,10 +77,10 @@ int C_vt62A0C0::Handles_584EF0(int cls)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt627428.hpp"   // folded: Unit584F20, T62AAE0Obj, Vt533FF0, T62AAE0XGObj
 MATCH_FUNC(0x584F20)
-int C_vt62A0C0::Order_584F20(int id, int a2)
+int TribeCivilianUnitAIModule::Order_584F20(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+    RGE_Static_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
     if (!o)
         return 0;
     int c = o->master_08->cls_16;
@@ -93,7 +93,7 @@ int C_vt62A0C0::Order_584F20(int id, int a2)
 }
 
 MATCH_FUNC(0x584F80)
-int __stdcall C_vt62A0C0::M_584F80(char* p)
+int __stdcall TribeCivilianUnitAIModule::M_584F80(char* p)
 {
     if (p == 0)
         return 0;
@@ -106,7 +106,7 @@ int __stdcall C_vt62A0C0::M_584F80(char* p)
 
 // 0x584FB0 — slot 10: unit types this expert handles (0x2C1, 0x2C5, 0x2C9).
 MATCH_FUNC(0x584FB0)
-int C_vt62A0C0::HandlesType_584FB0(int type)
+int TribeCivilianUnitAIModule::HandlesType_584FB0(int type)
 {
     if (type == 0x2c1 || type == 0x2c5 || type == 0x2c9)
         return 1;
@@ -115,7 +115,7 @@ int C_vt62A0C0::HandlesType_584FB0(int type)
 
 // 0x584FE0 — slot 47: group of a unit class, -1 if none.
 MATCH_FUNC(0x584FE0)
-int C_vt62A0C0::Group_584FE0(int cls)
+int TribeCivilianUnitAIModule::Group_584FE0(int cls)
 {
     switch (cls) {
     case 7:
@@ -161,7 +161,7 @@ public:
     S585060(i6)
     virtual void Notify_11C(int a, int b, int type, int c, int d, int e);   // +0x11C
     char pad_04[0x8c - 4];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
     char pad_a0[0x16c4 - 0xa0];
@@ -192,12 +192,12 @@ public:
     T585060Owner* owner_c;        // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
-    float Dist_52B460(C_vt627094* o);
+    float Dist_52B460(RGE_Static_Object* o);
 };
 extern "C" int __cdecl rand_5FCA45();
 #define U_585060 ((T585060Unit*)unit_04)
 WIP_FUNC(0x585060)
-int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
+int TribeCivilianUnitAIModule::Notify_585060(S585060Note* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x200: {
@@ -208,7 +208,7 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             goto dflt;
         if (task_30 != 0x265)
             break;
-        C_vt627094* o = U_585060->owner_c->world_8c->GetObject_5EA420(target_34);
+        RGE_Static_Object* o = U_585060->owner_c->world_8c->GetObject_5EA420(target_34);
         if (!o || o->object_state_48 > 2)
             goto dflt;
         float r = U_585060->V_128();
@@ -220,7 +220,7 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
         V_10(U_585060->id_4, 0x2c9, target_34, -1, f3c, f40, f44, f48, 0, 1, f2c);
         for (int i = 0; i < num_a0; i++) {
             if (At(i) != target_34) {
-                C_vt627094* q = U_585060->owner_c->world_8c->GetObject_5EA420(At(i));
+                RGE_Static_Object* q = U_585060->owner_c->world_8c->GetObject_5EA420(At(i));
                 if (q) {
                     dx += q->world_x_38 - U_585060->x_38;
                     dy += q->world_y_3c - U_585060->y_3c;
@@ -246,8 +246,8 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
             F_419700(t);
             return 4;
         }
-        C_vt627094* a = Lookup_419790(n->caller_0);
-        C_vt627094* b = Lookup_419790(target_34);
+        RGE_Static_Object* a = Lookup_419790(n->caller_0);
+        RGE_Static_Object* b = Lookup_419790(target_34);
         if (!a)
             goto ret2;
         if (U_585060->owner_c->F_48F970())
@@ -402,7 +402,7 @@ int C_vt62A0C0::Notify_585060(S585060Note* n, unsigned long t)
                 if (V_74(best, 1) == 1)
                     return 3;
             } else {
-                C_vt627094* o = Lookup_419790(target_34);
+                RGE_Static_Object* o = Lookup_419790(target_34);
                 if (o && U_585060->Dist_52B460(o) > 4.0f)
                     V_8C(f3c, f40, f44, 1.0f, 1, 0);
             }
@@ -437,7 +437,7 @@ dflt:
 #endif
 
 MATCH_FUNC(0x589AE0)
-int C_vt62A0C0::M_589AE0(int unused)
+int TribeCivilianUnitAIModule::M_589AE0(int unused)
 {
     (void)unused;
     return 5;
@@ -453,7 +453,7 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // 0x589AF0 — record constructor: kind 1, id, everything else cleared (-1 ids).
 MATCH_FUNC(0x589AF0)
-S589AF0* S589AF0::Init_589AF0(short id)
+RGE_Task* RGE_Task::Init_589AF0(short id)
 {
     taskId_02 = id;
     kind_00 = 1;
@@ -492,7 +492,7 @@ S589AF0* S589AF0::Init_589AF0(short id)
 // (+0x44, +0x48); id -1 gives null. The record has no vtable: it is the
 // 0x4C-byte entry next to C_vt62A0C0 (ctor 0x589AF0), not that class.
 MATCH_FUNC(0x589B70)
-void S589AF0::Load_589B70(int fd, void** tab_a, void** tab_b)
+void RGE_Task::Load_589B70(int fd, void** tab_a, void** tab_b)
 {
     short id;
     sub_4BE980(fd, &taskId_02, 2);
@@ -526,15 +526,15 @@ void S589AF0::Load_589B70(int fd, void** tab_a, void** tab_b)
     sub_4BE980(fd, &id, 2);
     carryGfx_40 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
     sub_4BE980(fd, &id, 2);
-    gatherSnd_44 = (id == -1) ? 0 : (C_cluster_51FB60*)tab_b[id];
+    gatherSnd_44 = (id == -1) ? 0 : (RGE_Sound*)tab_b[id];
     sub_4BE980(fd, &id, 2);
-    depositSnd_48 = (id == -1) ? 0 : (C_cluster_51FB60*)tab_b[id];
+    depositSnd_48 = (id == -1) ? 0 : (RGE_Sound*)tab_b[id];
 }
 
 // 0x589D90 — text form of 0x589B70: one fscanf line ("%hd ... %f ...", 28
 // fields; byte fields go through short temps), then the six ids resolved.
 MATCH_FUNC(0x589D90)
-void S589AF0::LoadText_589D90(void* f, void** tab_a, void** tab_b)
+void RGE_Task::LoadText_589D90(void* f, void** tab_a, void** tab_b)
 {
     short b04, b0c, b0d, b28, b10, b11, b12;
     short i0, i1, i2, i3, i4, i5;
@@ -555,14 +555,14 @@ void S589AF0::LoadText_589D90(void* f, void** tab_a, void** tab_b)
     procGfx_38 = (i1 == -1) ? 0 : (C_cluster_525610*)tab_a[i1];
     workGfx_3c = (i2 == -1) ? 0 : (C_cluster_525610*)tab_a[i2];
     carryGfx_40 = (i3 == -1) ? 0 : (C_cluster_525610*)tab_a[i3];
-    gatherSnd_44 = (i4 == -1) ? 0 : (C_cluster_51FB60*)tab_b[i4];
-    depositSnd_48 = (i5 == -1) ? 0 : (C_cluster_51FB60*)tab_b[i5];
+    gatherSnd_44 = (i4 == -1) ? 0 : (RGE_Sound*)tab_b[i4];
+    depositSnd_48 = (i5 == -1) ? 0 : (RGE_Sound*)tab_b[i5];
 }
 
 // 0x589F20 — write the record (0x4BEBD0) field by field in load order, then
 // the six refs as ids (+0x72 on the first four, +0x0C on the last two; -1 = null).
 MATCH_FUNC(0x589F20)
-void S589AF0::Save_589F20(int fd)
+void RGE_Task::Save_589F20(int fd)
 {
     short id;
     sub_4BEBD0(fd, &kind_00, 2);
@@ -606,11 +606,11 @@ void S589AF0::Save_589F20(int fd)
 // set and a2 is 0): when the unit accepts it (0x537DE0), switch to task 0x278
 // and record the object's class and position (or -1 / origin if it is gone).
 MATCH_FUNC(0x585BB0)
-int C_vt62A0C0::Take_585BB0(int id, int a2)
+int TribeCivilianUnitAIModule::Take_585BB0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
     if ((a2 != 0 || task_30 != 0x278) && unit_04->Task_537DE0(id, a2) == 1) {
-        C_vt627094* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+        RGE_Static_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
         SetTask_412BF0(0x278);
         if (!o)
             Note_416DA0(id, -1, 0.0f, 0.0f, 0.0f);
@@ -626,11 +626,11 @@ int C_vt62A0C0::Take_585BB0(int id, int a2)
 // transport within 10 (class 0x6D, then 0x34) that has room: unit +0x180 =
 // 0x2D and order it in (+0x308); otherwise the base 0x416610.
 #ifndef MATCHED_NATIVE
-class C_vt61CE24;
+class RGE_Action_Object;
 class T585C50Objs {
 public:
-    C_vt61CE24* Find_49A920(int type, float x, float y, int a, int b, void* self);
-    C_vt61CE24* Find_49AAD0(int type, float x, float y, int a, int b, void* self);
+    RGE_Action_Object* Find_49A920(int type, float x, float y, int a, int b, void* self);
+    RGE_Action_Object* Find_49AAD0(int type, float x, float y, int a, int b, void* self);
 };
 struct T585C50Owner {
     char pad_00[0x78];
@@ -645,32 +645,32 @@ struct T585C50Load { int f0; int count_4; };
 #include "app/C_vt61CE24.hpp"   // folded: T585C50Unit
 #endif
 MATCH_FUNC(0x585C50)
-int C_vt62A0C0::Board_585C50(int a)
+int TribeCivilianUnitAIModule::Board_585C50(int a)
 {
 #ifndef MATCHED_NATIVE
-    if (((C_vt61CE24*)unit_04)->owner_0c->Get_48F970()) {
-        if ((f169 == 2 || f169 == 3) && ((C_vt61CE24*)unit_04)->owner_0c->player_id != 0)
+    if (((RGE_Action_Object*)unit_04)->owner_0c->Get_48F970()) {
+        if ((f169 == 2 || f169 == 3) && ((RGE_Action_Object*)unit_04)->owner_0c->player_id != 0)
             return 0;
         if (a == 0 && task_30 != -1)
             return 0;
         float best = 10.0f;
-        C_vt61CE24* pick = 0;
-        C_vt61CE24* o = ((T585C50Owner*)((C_vt61CE24*)unit_04)->owner_0c)->objs_78->Find_49A920(
-            0x6d, unit_04->world_x_38, ((C_vt61CE24*)unit_04)->world_y_3c, 1, 2, unit_04);
+        RGE_Action_Object* pick = 0;
+        RGE_Action_Object* o = ((T585C50Owner*)((RGE_Action_Object*)unit_04)->owner_0c)->objs_78->Find_49A920(
+            0x6d, unit_04->world_x_38, ((RGE_Action_Object*)unit_04)->world_y_3c, 1, 2, unit_04);
         if (o) {
             float dx = o->world_x_38 - unit_04->world_x_38;
-            float dy = o->world_y_3c - ((C_vt61CE24*)unit_04)->world_y_3c;
+            float dy = o->world_y_3c - ((RGE_Action_Object*)unit_04)->world_y_3c;
             float d = (float)sqrt(dy * dy + dx * dx);
             if (d < 10.0f) {
                 best = d;
                 pick = o;
             }
         }
-        o = ((T585C50Owner*)((C_vt61CE24*)unit_04)->owner_0c)->objs_78->Find_49AAD0(
-            0x34, unit_04->world_x_38, ((C_vt61CE24*)unit_04)->world_y_3c, 1, 2, unit_04);
+        o = ((T585C50Owner*)((RGE_Action_Object*)unit_04)->owner_0c)->objs_78->Find_49AAD0(
+            0x34, unit_04->world_x_38, ((RGE_Action_Object*)unit_04)->world_y_3c, 1, 2, unit_04);
         if (o) {
             float dx = o->world_x_38 - unit_04->world_x_38;
-            float dy = o->world_y_3c - ((C_vt61CE24*)unit_04)->world_y_3c;
+            float dy = o->world_y_3c - ((RGE_Action_Object*)unit_04)->world_y_3c;
             float d = (float)sqrt(dy * dy + dx * dx);
             if (d < best)
                 pick = o;
@@ -687,7 +687,7 @@ int C_vt62A0C0::Board_585C50(int a)
 }
 
 MATCH_FUNC(0x585DC0)
-int C_vt62A0C0::M_585DC0()
+int TribeCivilianUnitAIModule::M_585DC0()
 {
     if (this->order_28 == 0x2bc &&
         this->target_34 == -1)

@@ -9,7 +9,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 // 0x56C410 — constructor: module base (name 0x64D460, id 0x3EF), no AI
 // player yet, count resources.
 MATCH_FUNC(0x56C410)
-C_vt629AB0* C_vt629AB0::Init_56C410(int a1, int a2, int count, int a4, int a5, int a6)
+TribeResourceAIModule* TribeResourceAIModule::Init_56C410(int a1, int a2, int count, int a4, int a5, int a6)
 {
     this->Init_411450((char*)ADDR(0x64d460), 0x3ef, a2, a1);
     this->ai_f0 = 0;
@@ -19,7 +19,7 @@ C_vt629AB0* C_vt629AB0::Init_56C410(int a1, int a2, int count, int a4, int a5, i
 }
 
 MATCH_FUNC(0x56C450)
-C_vt629AB0* C_vt629AB0::D_56C450(int flags)
+TribeResourceAIModule* TribeResourceAIModule::D_56C450(int flags)
 {
     Init_56C4F0();
     if (flags & 1)
@@ -55,7 +55,7 @@ C_vt629AB0_56C470::C_vt629AB0_56C470(int a1, int fd)
 #endif
 
 MATCH_FUNC(0x56C4F0)
-void C_vt629AB0::Init_56C4F0()
+void TribeResourceAIModule::Init_56C4F0()
 {
     *(int*)((char*)this) = 0x629ab0;
     Dtor_4114F0();
@@ -63,7 +63,7 @@ void C_vt629AB0::Init_56C4F0()
 
 // 0x56C500 — save the resource count +0xF4 as one 4-byte field and return 1.
 MATCH_FUNC(0x56C500)
-int C_vt629AB0::Save_56C500(int fd)
+int TribeResourceAIModule::Save_56C500(int fd)
 {
     sub_4BEBD0(fd, (char*)this + 0xf4, 4);
     return 1;
@@ -71,7 +71,7 @@ int C_vt629AB0::Save_56C500(int fd)
 
 // 0x56C520 — the AI player's stock of resource i, -1 out of range.
 MATCH_FUNC(0x56C520)
-int C_vt629AB0::Stock_56C520(int i)
+int TribeResourceAIModule::Stock_56C520(int i)
 {
     if (i >= 0 && i < count_f4)
         return (int)ai_f0->player_f0->res_a8[i];
@@ -83,7 +83,7 @@ int C_vt629AB0::Stock_56C520(int i)
 // The stock chain is the left operand (evaluated before the call, as in the
 // original) and no `res` local: `this` then outweighs it for ebx.
 MATCH_FUNC(0x56C560)
-int C_vt629AB0::CanAfford_56C560(Res629AB0* cost)
+int TribeResourceAIModule::CanAfford_56C560(Res629AB0* cost)
 {
     if (!cost)
         return 0;
@@ -98,7 +98,7 @@ int C_vt629AB0::CanAfford_56C560(Res629AB0* cost)
 
 // 0x56C5F0 — resource name for index 0..3.
 MATCH_FUNC(0x56C5F0)
-const char* C_vt629AB0::Name_56C5F0(int i)
+const char* TribeResourceAIModule::Name_56C5F0(int i)
 {
     if (i == 0)
         return "Food";

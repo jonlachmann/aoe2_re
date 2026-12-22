@@ -112,12 +112,12 @@ public:
     char pad0c;
     unsigned char count;    // +0x0d unit count
     char pad0e[0x14 - 0x0e];
-    C_vt627094** units;    // +0x14
+    RGE_Static_Object** units;    // +0x14
     char pad18[4];
 };
 
 #include "ui/C_vt6213C0.hpp"   // folded: TileMap_4954F0
-class App_4954F0 { public: char pad0[0x41c]; C_vt62D238* world; C_vt62D238* World() { return world; } };
+class App_4954F0 { public: char pad0[0x41c]; RGE_Game_World* world; RGE_Game_World* World() { return world; } };
 extern App_4954F0* g_app_6645c4;  // 0x6645C4
 extern float g_61c588;
 

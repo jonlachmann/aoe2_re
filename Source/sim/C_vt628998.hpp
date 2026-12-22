@@ -16,8 +16,8 @@ struct C544FD0 {
 
 #include "sim/C_vt627094.hpp"   // folded: A544FD0
 
-class C_vt61CE24;   // the worked unit view (sim/C_vt628998.cpp)
-class C_vt628998 : public C_vt61D2C0 {
+class RGE_Action_Object;   // the worked unit view (sim/C_vt628998.cpp)
+class C_vt628998 : public RGE_Action {
 public:
     // +0x08 unit_08: the unit (chains through +0x0C player -> +0xA8 attributes)
     // +0x2C timer_2c: job time left (from attribute +0xF8)

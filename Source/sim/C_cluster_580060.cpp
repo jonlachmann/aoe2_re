@@ -16,7 +16,7 @@ typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
 // C_vt629C5C (AI +0x40E4 object) unit-group methods.
 MATCH_FUNC(0x580060)
-int C_vt629C5C::RemoveUnit_580060(int unit)
+int TribeTacticalAIModule::RemoveUnit_580060(int unit)
 {
     T629C5CGroup* g = FindGroup_5800B0(unit);
     if (!g)
@@ -28,7 +28,7 @@ int C_vt629C5C::RemoveUnit_580060(int unit)
 }
 
 MATCH_FUNC(0x5800B0)
-T629C5CGroup* C_vt629C5C::FindGroup_5800B0(int unit)
+T629C5CGroup* TribeTacticalAIModule::FindGroup_5800B0(int unit)
 {
     T629C5CGroup* g;
     for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
@@ -39,7 +39,7 @@ T629C5CGroup* C_vt629C5C::FindGroup_5800B0(int unit)
 }
 
 MATCH_FUNC(0x5800F0)
-int C_vt629C5C::CountGroups_5800F0(int type, int sub)
+int TribeTacticalAIModule::CountGroups_5800F0(int type, int sub)
 {
     int n = 0;
     T629C5CGroup* g;
@@ -51,7 +51,7 @@ int C_vt629C5C::CountGroups_5800F0(int type, int sub)
 }
 
 MATCH_FUNC(0x580140)
-int C_vt629C5C::SumGroupUnits_580140(int type)
+int TribeTacticalAIModule::SumGroupUnits_580140(int type)
 {
     int n = 0;
     T629C5CGroup* g;
@@ -74,7 +74,7 @@ int __stdcall sub_580180(int a1)
 
 // 0x5801A0 — site count (+0x1658, 0x55F0E0) for the first id of list +0xC98.
 MATCH_FUNC(0x5801A0)
-int C_vt629C5C::SiteCount_5801A0()
+int TribeTacticalAIModule::SiteCount_5801A0()
 {
     return player_f4->sites_1658.Count_55F0E0(-1, list_c98.AtG(0));
 }
@@ -114,7 +114,7 @@ public:
 // the first hi[1] undone (they added an f32 no-op node: Decay's argument loads, 4 -> 0).
 static inline int GroupF4_580290(T629C5CGroup* g) { return g->f_f4; }
 MATCH_FUNC(0x580290)
-void C_vt629C5C::Paint_580290(C_vt620BF8* map)
+void TribeTacticalAIModule::Paint_580290(C_vt620BF8* map)
 {
     T629C5CGroup* g;
     float h;
@@ -141,7 +141,7 @@ void C_vt629C5C::Paint_580290(C_vt620BF8* map)
         ((T580290Map*)map)->Decay_4739A0(q.hi[0], q.hi[1], q.lo[0], q.lo[1], 10);
     }
     for (int i = 0; i < list_128.count; i++) {
-        C_vt627094* o = player_f4->Get_410F20(list_128.AtG(i));
+        RGE_Static_Object* o = player_f4->Get_410F20(list_128.AtG(i));
         if (!o)
             continue;
         q.lo[0] = (int)o->world_x_38;
@@ -165,7 +165,7 @@ void C_vt629C5C::Paint_580290(C_vt620BF8* map)
 // 0x580640 — mark tile (x, y) for id through the info object's slot +0x44
 // (3-byte tile record built in the dead x parameter's home).
 MATCH_FUNC(0x580640)
-void C_vt629C5C::Mark_580640(int id, char x, char y)
+void TribeTacticalAIModule::Mark_580640(int id, char x, char y)
 {
     struct { char x, y, flag; } t;
     t.x = x;
@@ -175,7 +175,7 @@ void C_vt629C5C::Mark_580640(int id, char x, char y)
 }
 
 MATCH_FUNC(0x580680)
-void C_vt629C5C::M_580680(int id)
+void TribeTacticalAIModule::M_580680(int id)
 {
     if (fd08 != 1) {
         if (f3c0 == 0 || f3c0 == id)
@@ -208,15 +208,15 @@ void C_vt629C5C::M_580680(int id)
 // (`*(xy + 1) +=`, `r + xy[1]`, a py pointer, `-= -r`): 26..30.
 // 2026-12-21 (wave 6, 25 -> 24): the IsSet test reads player_f4 through an inline accessor (accgreedy.py;
 // the other six sites alone: 25..28).
-static inline C_vt629C5C_Owner* PlayerF4_5806B0(C_vt629C5C* t) { return t->player_f4; }
+static inline C_vt629C5C_Owner* PlayerF4_5806B0(TribeTacticalAIModule* t) { return t->player_f4; }
 WIP_FUNC(0x5806B0)
-int C_vt629C5C::Locate_5806B0(int id, int* xy)
+int TribeTacticalAIModule::Locate_5806B0(int id, int* xy)
 {
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
     if (!u)
         return 0;
     char c = u->Sound_52BEA0();
-    C_vt627094* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    RGE_Static_Object* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     int by = -1;
     int bx = -1;
     float best = -1.0f;
@@ -279,7 +279,7 @@ int C_vt629C5C::Locate_5806B0(int id, int* xy)
 }
 
 MATCH_FUNC(0x580950)
-T629C5CRec* C_vt629C5C::AddRec_580950(int id)
+T629C5CRec* TribeTacticalAIModule::AddRec_580950(int id)
 {
     if (id == -1) {
         ((Log0Fn_629C5C)sub_411630)(this, "ERROR adding gatherer id -1.");
@@ -306,7 +306,7 @@ T629C5CRec* C_vt629C5C::AddRec_580950(int id)
 }
 
 MATCH_FUNC(0x580A20)
-int C_vt629C5C::RemoveRec_580A20(int id)
+int TribeTacticalAIModule::RemoveRec_580A20(int id)
 {
     if (id == -1) {
         ((Log0Fn_629C5C)sub_411630)(this, "ERROR removing gatherer id -1.");
@@ -343,16 +343,16 @@ int C_vt629C5C::RemoveRec_580A20(int id)
 
 // 0x580B60 — 1 when the retasker (+0x5278, 0x59EF50) accepts unit id.
 MATCH_FUNC(0x580B60)
-int C_vt629C5C::Retaskable_580B60(int id)
+int TribeTacticalAIModule::Retaskable_580B60(int id)
 {
-    C_vt627094* o = player_f4->Get_410F20(id);
+    RGE_Static_Object* o = player_f4->Get_410F20(id);
     if (o && player_f4->retask_5278->Can_59EF50(o) == 1)
         return 1;
     return 0;
 }
 
 MATCH_FUNC(0x580BA0)
-int C_vt629C5C::M_580BA0()
+int TribeTacticalAIModule::M_580BA0()
 {
     if (f444 <= 0)
         return 1;
@@ -368,7 +368,7 @@ int C_vt629C5C::M_580BA0()
 // (kind 2, a, b, c) to each active mutual ally when we lead, or when the
 // ally outranks us and is not the leader.
 MATCH_FUNC(0x580BF0)
-void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
+void TribeTacticalAIModule::AllyMessage_580BF0(int a, int b, int c)
 {
     if (f4b8 != 1)
         return;
@@ -377,38 +377,38 @@ void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
     if ((int)(now - time_ec4) / 1000 < f4bc)
         return;
     time_ec4 = now;
-    C_vt62D238* w = (C_vt62D238*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
+    RGE_Game_World* w = (RGE_Game_World*)(C_vt629C5C_Clock*)p->info_f0->clock_8c;
     int i;
-    if (((C_vt62C9CC*)w)->field_216 == 0xff) {
+    if (((TRIBE_World*)w)->field_216 == 0xff) {
         int k = 0;
         for (i = 1; i < w->player_count_48; i++) {
             if (w->players_4c[i]->Get_48F970() == 1)
                 k++;
         }
         if (k == 1) {
-            ((C_vt62C9CC*)w)->field_216 = (unsigned char)((C_vt629C5C_World*)player_f4->info_f0)->id_9c;
+            ((TRIBE_World*)w)->field_216 = (unsigned char)((C_vt629C5C_World*)player_f4->info_f0)->id_9c;
         } else {
             int r = rand() % k + 1;
             for (i = 1; i < w->player_count_48; i++) {
-                C_vt622368* q = w->players_4c[i];
+                RGE_Player* q = w->players_4c[i];
                 if (q->Get_48F970() == 1 && --r == 0)
-                    ((C_vt62C9CC*)w)->field_216 = (unsigned char)q->player_id;
+                    ((TRIBE_World*)w)->field_216 = (unsigned char)q->player_id;
             }
         }
     }
     for (i = 1; i < w->player_count_48; i++) {
-        C_vt622368* q = w->players_4c[i];
+        RGE_Player* q = w->players_4c[i];
         if (q->player_id == player_f4->info_f0->id_9c)
             continue;
         if (!q->Get_48F970())
             continue;
-        if (!((C_vt622368*)(C_vt629C5C_World*)player_f4->info_f0)->IsSelf_4AAEE0(i))
+        if (!((RGE_Player*)(C_vt629C5C_World*)player_f4->info_f0)->IsSelf_4AAEE0(i))
             continue;
         if (!q->IsSelf_4AAEE0(player_f4->info_f0->id_9c))
             continue;
         int me = player_f4->info_f0->id_9c;
         int pid = q->player_id;
-        if ((me < pid && pid != ((C_vt62C9CC*)w)->field_216) || me == ((C_vt62C9CC*)w)->field_216)
+        if ((me < pid && pid != ((TRIBE_World*)w)->field_216) || me == ((TRIBE_World*)w)->field_216)
             q->Slot_04C(me, 2, a, b, c);
     }
 }
@@ -416,7 +416,7 @@ void C_vt629C5C::AllyMessage_580BF0(int a, int b, int c)
 // 0x580DD0 — when +0xD08 is set: diplomacy value 100 for player p, and clamp
 // +0xF4 to the unit count of every 100/102 group.
 MATCH_FUNC(0x580DD0)
-int C_vt629C5C::M_580DD0(int unused, int p, int b, int c)
+int TribeTacticalAIModule::M_580DD0(int unused, int p, int b, int c)
 {
     if (!fd08)
         return 0;
@@ -431,7 +431,7 @@ int C_vt629C5C::M_580DD0(int unused, int p, int b, int c)
 
 // 0x580E50 — per-kind count fce8[a2] for a2 in 0..3, else -1.
 MATCH_FUNC(0x580E50)
-int C_vt629C5C::Get_580E50(int a2)
+int TribeTacticalAIModule::Get_580E50(int a2)
 {
     if (a2 < 0 || a2 > 3)
         return -1;
@@ -459,17 +459,17 @@ public:
 // 0x580E70 — send up to max idle tracked units near unit tid (0x582160) to
 // it through the retasker and remember them in list +0xCC8.
 MATCH_FUNC(0x580E70)
-void C_vt629C5C::Send_580E70(int unused, int max, int tid)
+void TribeTacticalAIModule::Send_580E70(int unused, int max, int tid)
 {
-    C_vt627094* t = player_f4->Get_410F20(tid);
+    RGE_Static_Object* t = player_f4->Get_410F20(tid);
     if (!t)
         return;
     int n = 0;
     for (int i = 0; i < recCount_a14 && n < max; i++) {
-        if (!Near_582160(i, (C_vt61CE24*)t))
+        if (!Near_582160(i, (RGE_Action_Object*)t))
             continue;
-        C_vt62D238* w = g_6645c4->world_41C;
-        C_vt61CE24* o = w->GetObject_5EA420(recs_564[i].id);
+        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Action_Object* o = w->GetObject_5EA420(recs_564[i].id);
         if (!o)
             continue;
         ((T580E70Retask*)(T629C5CRetask*)player_f4->retask_5278)->Send_188(o->id_04, tid, 0, t->world_x_38, t->world_y_3c);
@@ -480,7 +480,7 @@ void C_vt629C5C::Send_580E70(int unused, int max, int tid)
 
 // 0x581020 — number of tracked records near target (0x582160).
 MATCH_FUNC(0x581020)
-int C_vt629C5C::CountNear_581020(C_vt61CE24* target)
+int TribeTacticalAIModule::CountNear_581020(RGE_Action_Object* target)
 {
     if (!target)
         return 0;
@@ -496,10 +496,10 @@ int C_vt629C5C::CountNear_581020(C_vt61CE24* target)
 // first other resource at or above it (list +0x168 walked with the growing
 // At). The `id` local flips the deref to the original [edx+ecx].
 MATCH_FUNC(0x581070)
-void C_vt629C5C::Rebalance_581070()
+void TribeTacticalAIModule::Rebalance_581070()
 {
     for (int i = 0; i < list_168.count; i++) {
-        C_vt627094* u = player_f4->Get_410F20(list_168.AtG(i));
+        RGE_Static_Object* u = player_f4->Get_410F20(list_168.AtG(i));
         if (!u)
             continue;
         int res = u->attribute_type_held_4c;
@@ -519,7 +519,7 @@ void C_vt629C5C::Rebalance_581070()
 
 // 0x581250 — number of 0x66..0x6A groups whose task is 6.
 MATCH_FUNC(0x581250)
-int C_vt629C5C::CountPending_581250()
+int TribeTacticalAIModule::CountPending_581250()
 {
     int n = 0;
     T629C5CGroup* g;
@@ -535,7 +535,7 @@ int C_vt629C5C::CountPending_581250()
 // (+0x08) has no +0x1B1 flag and slot +0x118 is at least 0.81.
 struct T5812A0Type { char pad_00[0x1b1]; char f1b1; };
 MATCH_FUNC(0x5812A0)
-char C_vt629C5C::Usable_5812A0(C_vt61CE24* o)
+char TribeTacticalAIModule::Usable_5812A0(RGE_Action_Object* o)
 {
     if (!o)
         return 0;
@@ -548,7 +548,7 @@ char C_vt629C5C::Usable_5812A0(C_vt61CE24* o)
 
 // 0x5812E0 — sum a record field over a linked list matching tag 100.
 MATCH_FUNC(0x5812E0)
-int C_vt629C5C::Sum_5812E0()
+int TribeTacticalAIModule::Sum_5812E0()
 {
     int* v1 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
     int* v2 = (int*)this + 647;
@@ -564,7 +564,7 @@ int C_vt629C5C::Sum_5812E0()
 
 // 0x581310 — same sum for tag 102.
 MATCH_FUNC(0x581310)
-int C_vt629C5C::Sum_581310()
+int TribeTacticalAIModule::Sum_581310()
 {
     int* v1 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
     int* v2 = (int*)this + 647;
@@ -586,7 +586,7 @@ extern T43EB70 g_665660;
 extern int g_6670ac_581340;
 extern unsigned int g_629d04_581340;
 MATCH_FUNC(0x581340)
-void C_vt629C5C::Form_581340()
+void TribeTacticalAIModule::Form_581340()
 {
     for (int k = 0; k < 2; k++) {
         int n;
@@ -634,7 +634,7 @@ void C_vt629C5C::Form_581340()
 }
 
 MATCH_FUNC(0x581510)
-bool C_vt629C5C::M_581510(int id)
+bool TribeTacticalAIModule::M_581510(int id)
 {
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
     if (!u)
@@ -657,9 +657,9 @@ bool C_vt629C5C::M_581510(int id)
 // defenders (candidate list +0x118, then list +0xF8), estimate the fight with
 // world +0x1E4 (0x440760) and either send everyone at the attacker or (mode 1)
 // counter-attack, sending ranged/class-4 units to the nearest type-0x6D site.
-static inline C_vt62D238* W5815E0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5815E0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5815E0)
-void C_vt629C5C::M_5815E0(int id, int target)
+void TribeTacticalAIModule::M_5815E0(int id, int target)
 {
 #ifndef MATCHED_NATIVE
     int ids[50];
@@ -684,7 +684,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
         ranged = 0;
     int i;
     for (i = 0; i < n; i++) {
-        C_vt61CE24* o = W5815E0()->GetObject_5EA420(foes[i]);
+        RGE_Action_Object* o = W5815E0()->GetObject_5EA420(foes[i]);
         if (o && o->F_474800() > 0.0f)
             alive++;
     }
@@ -761,7 +761,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
         a = 3.4028235e38f;
     else
         est->Estimate_440760(ids, cnt, foes, n, &a, &b);
-    C_vt627094* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    RGE_Static_Object* site = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     float sd = 3.4028235e38f;
     if (site)
         sd = u->Dist_52B460(site);
@@ -831,7 +831,7 @@ void C_vt629C5C::M_5815E0(int id, int target)
 // (`l = &list_118`, declared first) gives the original [offset+data] SIB order
 // (declared just before the loop it does not).
 MATCH_FUNC(0x581F10)
-void C_vt629C5C::Rally_581F10()
+void TribeTacticalAIModule::Rally_581F10()
 {
     T629C5CList* l = &list_118;
     unsigned int now = g_6645c4->world_41C->world_time_10;
@@ -844,7 +844,7 @@ void C_vt629C5C::Rally_581F10()
         return;
     for (int i = 0; i < l->count; i++) {
         l->AtG(i);
-        C_vt62D238* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_6645c4->world_41C;
         T629C5CUnit* u = (T629C5CUnit*)w->GetObject_5EA420(l->data[i]);
         if (!u || !u->Get_52BDA0())
             continue;
@@ -865,7 +865,7 @@ void C_vt629C5C::Rally_581F10()
 // module; links +0x11C / +0x120).
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x582100)
-void C_vt629C5C::FreeNodes_582100()
+void TribeTacticalAIModule::FreeNodes_582100()
 {
 #ifndef MATCHED_NATIVE
     T629C5CNodeF30* next;
@@ -885,7 +885,7 @@ void C_vt629C5C::FreeNodes_582100()
 // and it is within 10 tiles of target.
 #include "ui/C_vt621200.hpp"   // folded: T582160Type, T582250Type
 MATCH_FUNC(0x582160)
-int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
+int TribeTacticalAIModule::Near_582160(int i, RGE_Action_Object* target)
 {
     if (!target)
         return 0;
@@ -896,8 +896,8 @@ int C_vt629C5C::Near_582160(int i, C_vt61CE24* target)
         return 0;
     if (!u->Get_52BDA0())
         return 0;
-    C_vt62D238* w = g_6645c4->world_41C;
-    C_vt61CE24* o = w->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
+    RGE_Game_World* w = g_6645c4->world_41C;
+    RGE_Action_Object* o = w->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
     if (o && o->master_08->id_10 == 0x30 && o->state_48 == 2)
         return 0;
     int id = u->id_04;
@@ -927,14 +927,14 @@ static inline void SetTarget_582250(T629C5CGroup* g, float x, float y, float z)
 // above the idx_1088 store.
 static inline int Cnt_582250(T629C5CList* l) { return l->count; }
 MATCH_FUNC(0x582250)
-char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
+char TribeTacticalAIModule::Retarget_582250(unsigned int start, unsigned int budget)
 {
 #ifndef MATCHED_NATIVE
     if (player_f4->f36bc > 0)
     for (;;) {
         switch (phase_1084) {
         case 2: {
-            C_vt627094* town = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+            RGE_Static_Object* town = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
             if (!town)
                 return 1;
             T629C5CGroup* g = groups_a1c.next_38;
@@ -954,20 +954,20 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
                             int cur = -1;
                             if (g->sub_f8 == 2) {
                                 int id = g->f_fc;
-                                C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+                                RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
                                 if (t) {
                                     if (!player_f4->sites_1658.M_5605B0(t))
                                         goto next;
                                     cur = Cost_582960(t->master_08->id_10);
                                 }
                             }
-                            C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(g->NthUnit_570AA0(0));
+                            RGE_Action_Object* u = player_f4->info_f0->clock_8c->GetObject_5EA420(g->NthUnit_570AA0(0));
                             if (!u)
                                 goto next;
                             int tid = player_f4->sites_1658.Pick_56A0A0(u);
                             if (tid < 0 || tid == g->f_fc)
                                 goto next;
-                            C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
+                            RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
                             if (!t)
                                 goto next;
                             int c = Cost_582960(t->master_08->id_10);
@@ -997,7 +997,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
             for (; idx_1088 < Cnt_582250(&list_118); idx_1088++) {
                 if (timeGetTime() - start > budget)
                     return 0;
-                C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(idx_1088));
+                RGE_Action_Object* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_118.At(idx_1088));
                 if (u && u->state_48 <= 2 && ((T629C5CUnit*)u)->Get_52BDA0() && !FindGroup_5800B0(u->id_04)
                     && Retarget_582730((T582730Unit*)u))
                     retargeted_108c++;
@@ -1011,7 +1011,7 @@ char C_vt629C5C::Retarget_582250(unsigned int start, unsigned int budget)
             for (; idx_1088 < Cnt_582250(&list_f8); idx_1088++) {
                 if (timeGetTime() - start > budget)
                     return 0;
-                C_vt61CE24* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(idx_1088));
+                RGE_Action_Object* u = player_f4->info_f0->clock_8c->GetObject_5EA420(list_f8.AtG(idx_1088));
                 if (u && u->state_48 <= 2 && ((T629C5CUnit*)u)->Get_52BDA0() && Retarget_582730((T582730Unit*)u))
                     retargeted_108c++;
             }
@@ -1052,7 +1052,7 @@ public:
     T629C5CAction* Get_52BDA0();
     int id_04;                    // +0x04
     C_vt621200* type_08;         // +0x08
-    class C_vt622368* owner_0c; // +0x0C
+    class RGE_Player* owner_0c; // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -1071,7 +1071,7 @@ public:
 // (0x57D850) when it outweighs (0x582960) the current 0x258 target.
 // Slot +0x128 takes no args: the four constants are +0x1BC's trailing args.
 MATCH_FUNC(0x582730)
-char C_vt629C5C::Retarget_582730(T582730Unit* u)
+char TribeTacticalAIModule::Retarget_582730(T582730Unit* u)
 {
     if (!u || !u->Get_52BDA0())
         return 0;
@@ -1080,7 +1080,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
         return 0;
     int cur = -1;
     if (u->Get_52BDA0()->Id_5BF820() == 0x258) {
-        C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
+        RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
         if (t) {
             if (!player_f4->sites_1658.M_5605B0(t))
                 return 0;
@@ -1099,7 +1099,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
     int tid = player_f4->sites_1658.Pick_56A0A0(u);
     if (tid < 0)
         return 0;
-    C_vt627094* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
+    RGE_Static_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
     if (!t)
         return 0;
     if (Cost_582960(t->master_08->id_10) <= cur)
@@ -1113,7 +1113,7 @@ char C_vt629C5C::Retarget_582730(T582730Unit* u)
 // 0x582960 — per-object-type weight table (-1 for unlisted types); cases in
 // original body-address order.
 MATCH_FUNC(0x582960)
-int C_vt629C5C::Cost_582960(short type)
+int TribeTacticalAIModule::Cost_582960(short type)
 {
     switch (type) {
     case 0x52: return 10000;
@@ -1143,7 +1143,7 @@ int C_vt629C5C::Cost_582960(short type)
 // dropsite type of o serves (0x6D town center: all four; 0x44 mill: food;
 // 0x232 lumber camp: wood; 0x248 mining camp: stone + gold).
 MATCH_FUNC(0x582B90)
-void C_vt629C5C::Dropsite_582B90(C_vt61CE24* o)
+void TribeTacticalAIModule::Dropsite_582B90(RGE_Action_Object* o)
 {
 #ifndef MATCHED_NATIVE
     if (o) {
@@ -1171,7 +1171,7 @@ void C_vt629C5C::Dropsite_582B90(C_vt61CE24* o)
 // alive (state <= 2) and not busy with actions 0x258 / 0x25A / 0x26A goes
 // through 0x582CE0.
 MATCH_FUNC(0x582C10)
-void C_vt629C5C::Reassign_582C10(int slot)
+void TribeTacticalAIModule::Reassign_582C10(int slot)
 {
 #ifndef MATCHED_NATIVE
     int tried[4];
@@ -1196,9 +1196,9 @@ void C_vt629C5C::Reassign_582C10(int slot)
 // which gives the first loop the original [data+off] SIB order
 // (docs/matching.md, "SIB base/index order").
 MATCH_FUNC(0x582D30)
-void C_vt629C5C::Retarget_582D30()
+void TribeTacticalAIModule::Retarget_582D30()
 {
-    C_vt627094* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
+    RGE_Static_Object* m = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
     if (!m)
         return;
     int i;
@@ -1214,7 +1214,7 @@ void C_vt629C5C::Retarget_582D30()
         T582730Unit* t = (T582730Unit*)player_f4->info_f0->clock_8c->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
         if (!t || t->type_08->cls_16 != 4)
             continue;
-        float d = m->Dist_52B460((C_vt61CE24*)u);
+        float d = m->Dist_52B460((RGE_Action_Object*)u);
         float r = (float)f2d0;
         if (d > r)
             Order_57BE80(u->id_04, 100);
@@ -1234,7 +1234,7 @@ void C_vt629C5C::Retarget_582D30()
             continue;
         if (e->Get_52BDA0()->Id_5BF820() != 0x25a)
             continue;
-        float de = m->Dist_52B460((C_vt61CE24*)e);
+        float de = m->Dist_52B460((RGE_Action_Object*)e);
         float re = (float)f2d0;
         if (de > re)
             continue;
@@ -1270,7 +1270,7 @@ void C_vt629C5C::Retarget_582D30()
 // 0x583290 — live candidates (list +0xF8) whose action targets target with
 // action id 0x258.
 MATCH_FUNC(0x583290)
-int C_vt629C5C::CountOn_583290(int target)
+int TribeTacticalAIModule::CountOn_583290(int target)
 {
     int n = 0;
     for (int i = 0; i < list_f8.count; i++) {
@@ -1287,7 +1287,7 @@ int C_vt629C5C::CountOn_583290(int target)
 
 // 0x5833D0 — the same count over list +0x118.
 MATCH_FUNC(0x5833D0)
-int C_vt629C5C::CountOn_5833D0(int target)
+int TribeTacticalAIModule::CountOn_5833D0(int target)
 {
     int n = 0;
     for (int i = 0; i < list_118.count; i++) {
@@ -1307,7 +1307,7 @@ int C_vt629C5C::CountOn_5833D0(int target)
 // Matched by computing the target id into a local before the second lookup
 // (scratch-register order follows the evaluation order).
 MATCH_FUNC(0x583510)
-int C_vt629C5C::CountTraders_583510(int* out)
+int TribeTacticalAIModule::CountTraders_583510(int* out)
 {
     int n = 0;
     *out = 0;
@@ -1320,7 +1320,7 @@ int C_vt629C5C::CountTraders_583510(int* out)
         if (u->Get_52BDA0()->Id_5BF820() != 0x25a)
             continue;
         int tid = u->Get_52BDA0()->Target_412C00();
-        C_vt61CE24* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
+        RGE_Action_Object* t = player_f4->info_f0->clock_8c->GetObject_5EA420(tid);
         if (t && t->master_08->cls_16 == 0x1b)
             (*out)++;
         n++;
@@ -1330,7 +1330,7 @@ int C_vt629C5C::CountTraders_583510(int* out)
 
 // 0x583670 — search the same list for tag 108 and a matching value field.
 MATCH_FUNC(0x583670)
-char C_vt629C5C::Contains_583670(int a2)
+char TribeTacticalAIModule::Contains_583670(int a2)
 {
     int* v2 = *(int**)((char*)this + 661*4);   // groups_a1c next (+0xA54)
     int* v3 = (int*)this + 647;
@@ -1375,7 +1375,7 @@ public:
 // the strength-reduced read then comes out as [offset+data] like the
 // original (units[n++] fixed the frame/store order).
 MATCH_FUNC(0x5836B0)
-void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
+void TribeTacticalAIModule::Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Object* threat)
 {
     if (!b || !threat)
         return;
@@ -1396,7 +1396,7 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
     if (m->type_08->garrison_capacity_30 - have <= 20)
         room = m->type_08->garrison_capacity_30 - have;
     int n = 0;
-    C_vt61CE24* units[20];
+    RGE_Action_Object* units[20];
     T629C5CList* l = &list_f8;
     for (int i = 0; i < l->count; i++) {
         T629C5CUnit* u = (T629C5CUnit*)player_f4->info_f0->clock_8c->GetObject_5EA420(l->AtG(i));
@@ -1405,14 +1405,14 @@ void C_vt629C5C::Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat)
         if (u->Get_52BDA0()->Id_5BF820() == 0x258
             && (u->Get_52BDA0()->Id_412BD0() != 0x2bc || u->Get_52BDA0()->M_5BFA50() > 50))
             continue;
-        if (u->Dist_52B460((C_vt61CE24*)m) <= 8.0f) {
+        if (u->Dist_52B460((RGE_Action_Object*)m) <= 8.0f) {
             units[n++] = u;
             if (n >= room)
                 break;
         }
     }
     if (n > 0)
-        player_f4->info_f0->clock_8c->cmd_68->Order_58E4A0(units, n, 5, 0, (C_vt61CE24*)m, -1.0f, -1.0f, -1);
+        player_f4->info_f0->clock_8c->cmd_68->Order_58E4A0(units, n, 5, 0, (RGE_Action_Object*)m, -1.0f, -1.0f, -1);
 }
 
 // 0x583930 — for each of the player's buildings (+0x1990) that is alive
@@ -1444,7 +1444,7 @@ public:
     float Dist_52B460(T583930Obj* o);
     int id_04;                    // +0x04
     C_vt621200* type_08;         // +0x08
-    C_vt622368* owner_0c;        // +0x0C
+    RGE_Player* owner_0c;        // +0x0C
     char pad_10[0x24 - 0x10];
     T583930Units* units_24;       // +0x24
     char pad_28[0x48 - 0x28];
@@ -1453,11 +1453,11 @@ public:
     int f180;                     // +0x180
 };
 class T583930Cmd { public: void Order_58E5E0(T583930Obj** objs, int n, float x, float y, int kind, int target); };
-struct T583930InfoW { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
+struct T583930InfoW { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0x9c - 0x90]; int id_9c; };
 #endif
 // Bucket RA-CS (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 MATCH_FUNC(0x583930)
-void C_vt629C5C::Garrison_583930()
+void TribeTacticalAIModule::Garrison_583930()
 {
 #ifndef MATCHED_NATIVE
     int n = player_f4->list_1990.count;
@@ -1504,7 +1504,7 @@ void C_vt629C5C::Garrison_583930()
 // 0x583C40 — push every idle (action id -1) live unit of list within range of
 // src out to dist tiles away from src along the src->unit direction.
 MATCH_FUNC(0x583C40)
-void C_vt629C5C::Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range, float dist)
+void TribeTacticalAIModule::Scatter_583C40(RGE_Action_Object* src, T629C5CList* list, float range, float dist)
 {
     if (!src || list->count <= 0)
         return;
@@ -1533,13 +1533,13 @@ extern float g_629d80;    // 3.0f
 extern float g_629d84;    // 4.0f
 extern float g_629d88;    // 8.0f
 MATCH_FUNC(0x583DD0)
-void C_vt629C5C::Scatter_583DD0(int id)
+void TribeTacticalAIModule::Scatter_583DD0(int id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
     if (now - time_109c < 3000)
         return;
     time_109c = now;
-    C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+    RGE_Action_Object* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
     T629C5CList* list = o->master_08->id_10 == 0x2d ? &list_148 : &list_118;
@@ -1551,13 +1551,13 @@ void C_vt629C5C::Scatter_583DD0(int id)
 // object id's tile, stop it there (commander +0x68) and scatter lists +0x118
 // and +0xF8 5 tiles away from it.
 MATCH_FUNC(0x583E60)
-void C_vt629C5C::ScatterFrom_583E60(int id)
+void TribeTacticalAIModule::ScatterFrom_583E60(int id)
 {
     unsigned int now = player_f4->info_f0->clock_8c->time_10;
     if (now - time_1098 < 3000)
         return;
     time_1098 = now;
-    C_vt61CE24* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
+    RGE_Action_Object* o = player_f4->info_f0->clock_8c->GetObject_5EA420(id);
     if (!o)
         return;
     if (player_f4->info_f0->clock_8c->map_34->TerrainAt_481740((int)o->world_x_38, (int)o->world_y_alias_3c) != 2)

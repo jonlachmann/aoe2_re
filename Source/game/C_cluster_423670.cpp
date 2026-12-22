@@ -11,7 +11,7 @@
 // local host name and list its addresses and aliases into a scratch buffer.
 extern "C" int __stdcall sub_6087E0(int ver, void* data);
 MATCH_FUNC(0x423670)
-C_cluster_423670* C_cluster_423670::Ctor_423670(int owner)
+TLocalAddressList* TLocalAddressList::Ctor_423670(int owner)
 {
     owner_00 = owner;
     Reset_423A30();
@@ -44,7 +44,7 @@ R423670* R423670::Init_423740()
 extern "C" void __stdcall sub_6087E6();
 struct R4237B0 { char pad_00[0xa0]; ~R4237B0() {} };
 MATCH_FUNC(0x4237B0)
-void C_cluster_423670::Dtor_4237B0()
+void TLocalAddressList::Dtor_4237B0()
 {
     Reset_423A30();
     if (wsa_214)
@@ -59,7 +59,7 @@ void C_cluster_423670::Dtor_4237B0()
 // 0x6087EC) and return it; same object as 0x423830/0x423930.
 extern "C" void __stdcall sub_6087EC(char* buf, int len);
 MATCH_FUNC(0x423810)
-char* C_cluster_423670::GetHostName_423810()
+char* TLocalAddressList::GetHostName_423810()
 {
     char* p = host_194;
     sub_6087EC(p, 0x80);
@@ -75,7 +75,7 @@ struct S423830Hostent {
 };
 extern "C" S423830Hostent* __stdcall sub_6087F2(const char* name);
 MATCH_FUNC(0x423830)
-int C_cluster_423670::Resolve_423830(char* out)
+int TLocalAddressList::Resolve_423830(char* out)
 {
     char* name = host_194;
     if (!name)
@@ -107,7 +107,7 @@ struct S423930Hostent {
 typedef int (__cdecl* Sprintf4_423930)(char* buf, const char* fmt, int a, int b, int c, int d);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 MATCH_FUNC(0x423930)
-int C_cluster_423670::Resolve_423930(char* out)
+int TLocalAddressList::Resolve_423930(char* out)
 {
     char buf[28];
     char* name = host_194;
@@ -137,7 +137,7 @@ extern char g_64DB20;
 // The original recomputes the entry address for the return (inline getter
 // called twice); a single local folds the null test into the add's flags.
 MATCH_FUNC(0x4238D0)
-char* C_cluster_423670::HostName_4238D0(unsigned int a2)
+char* TLocalAddressList::HostName_4238D0(unsigned int a2)
 {
     if (Entry(a2) == 0 || a2 > count_218)
         return &g_64DB20;
@@ -147,7 +147,7 @@ char* C_cluster_423670::HostName_4238D0(unsigned int a2)
 // 0x423900 — record a1 against the +0x21C count; out of range or null
 // returns the global 0x64DB20.
 MATCH_FUNC(0x423900)
-char* C_cluster_423670::Address_423900(unsigned int a1)
+char* TLocalAddressList::Address_423900(unsigned int a1)
 {
     if (a1 > (unsigned int)count_21c)
         return &g_64DB20;
@@ -160,7 +160,7 @@ char* C_cluster_423670::Address_423900(unsigned int a1)
 
 // 0x423A30 — reset: clear the +0x194 host name and both record counts.
 MATCH_FUNC(0x423A30)
-void C_cluster_423670::Reset_423A30()
+void TLocalAddressList::Reset_423A30()
 {
     strcpy(host_194, g_662BE0);
     count_21c = 0;

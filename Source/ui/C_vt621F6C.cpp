@@ -12,7 +12,7 @@ public:
     void Other_4a03b0();
 };
 MATCH_FUNC(0x4A0250)
-C_vt621F6C* C_vt621F6C::D_4A0250(int flags)
+TPanel* TPanel::D_4A0250(int flags)
 {
     ((Td4a03b0*)this)->Other_4a03b0();
     if (flags & 1)
@@ -108,7 +108,7 @@ public:
 MATCH_FUNC(0x4A03B0)
 C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
 {
-    C_vt621F6C* p = (C_vt621F6C*)this;
+    TPanel* p = (TPanel*)this;
     field_00 = 0x621f6c;
     p->Hook_4A1CD0();
     if (p->name_1c != 0 && g_66EA48.HasPanel_49F9C0((T49F650Key*)p) != 0)
@@ -142,7 +142,7 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
 // insert after/before the anchor by the mode, then fix head/tail when the new
 // node is either end.
 MATCH_FUNC(0x4A0530)
-void C_vt621F6C::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
+void TPanel::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
 {
     if (a2 == 0)
     {
@@ -184,7 +184,7 @@ void C_vt621F6C::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
 }
 
 MATCH_FUNC(0x4A05D0)
-void C_vt621F6C::M_4A05D0(T4A2280Node* node)
+void TPanel::M_4A05D0(T4A2280Node* node)
 {
     if (node == (first_child_58))
         (first_child_58) = node->field_8;
@@ -207,7 +207,7 @@ extern void (__stdcall *g_61c278)(int a1, int a2, int a3);
 #include "ui/C_vt621F6C.hpp"
 
 MATCH_FUNC(0x4A08C0)
-void C_vt621F6C::Hook_4A08C0(int a1)
+void TPanel::Hook_4A08C0(int a1)
 {
     if (a1 == 1 && need_redraw_38 == 2)
         return;
@@ -231,7 +231,7 @@ void C_vt621F6C::Hook_4A08C0(int a1)
 // the parent's background slot (+0x3C with +0xF6 set, else +0x34) unless
 // +0xF4 is set or there is no parent, else by filling it with colour +0xF3.
 MATCH_FUNC(0x4A0A50)
-void C_vt621F6C::Draw_4A0A50()
+void TPanel::Draw_4A0A50()
 {
     need_redraw_38 = 0;
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
@@ -251,7 +251,7 @@ void C_vt621F6C::Draw_4A0A50()
 // enabled, button 1/2 go to slots +0xA4/+0xB8 and anything unhandled falls
 // back to the +0x70 mouse-down slot.
 MATCH_FUNC(0x4A1AF0)
-int C_vt621F6C::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
+int TPanel::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
 {
     if (active_6c == 0)
         return 0;
@@ -284,7 +284,7 @@ extern void (*g_pfn_61c320)();
 #include "ui/C_TRIBE_Screen_Options.hpp"
 
 MATCH_FUNC(0x4A1CD0)
-void C_vt621F6C::Hook_4A1CD0()
+void TPanel::Hook_4A1CD0()
 {
     if (mouse_captured_68 != 0)
     {
@@ -331,7 +331,7 @@ void S4A1E50::M_4A1E50(int a1, short a2)
 // 0x4A2060 — panel name pointer (+0x1C).
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 / T4A5C10Panels
 MATCH_FUNC(0x4A2060)
-int C_vt621F6C::Get_4A2060()
+int TPanel::Get_4A2060()
 {
     return ((int)this->name_1c);
 }
@@ -488,7 +488,7 @@ C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
     rect_t_94 = 0;
     rect_r_98 = 0;
     rect_b_9c = 0;
-    ((C_vt621F6C*)this)->SetName_4A2070(a1);
+    ((TPanel*)this)->SetName_4A2070(a1);
     help_string_e8 = -1;
     help_page_ec = -1;
     need_restore_f7 = 0;
@@ -513,7 +513,7 @@ C_vt622060_4A2370::C_vt622060_4A2370(char* a1)
     : C_vt621F6C_4A00E0(a1)
 {
     this->field_00 = 0x622060;
-    ((C_vt622060*)this)->Init_4A2AC0();
+    ((TEasy_Panel*)this)->Init_4A2AC0();
 }
 
 class Td4a2c00 {
@@ -521,7 +521,7 @@ public:
     void Other_4a2c00();
 };
 MATCH_FUNC(0x4A23C0)
-C_vt622060* C_vt622060::D_4A23C0(int flags)
+TEasy_Panel* TEasy_Panel::D_4A23C0(int flags)
 {
     ((Td4a2c00*)this)->Other_4a2c00();
     if (flags & 1)
@@ -565,7 +565,7 @@ C_vt622060_4A2C00::~C_vt622060_4A2C00()
 #ifdef MATCHED_NATIVE
     *(int*)((char*)this + 0) = 0x622060;
 #endif
-    ((C_vt622060*)this)->Teardown_4A2C70();
+    ((TEasy_Panel*)this)->Teardown_4A2C70();
     int* head;
     while ((head = (int*)first_child_58) != 0)
     {
@@ -582,7 +582,7 @@ C_vt622060_4A2C00::~C_vt622060_4A2C00()
 // pictures, release the cached palette (+0x210), destroy the shadow remap
 // object (+0x460, virtual deleting dtor) and the button shape (+0x45C).
 MATCH_FUNC(0x4A2C70)
-void C_vt622060::Teardown_4A2C70()
+void TEasy_Panel::Teardown_4A2C70()
 {
     if (bg_shape_480 != 0) {
         delete (TDrawArea*)bg_shape_480;
@@ -610,7 +610,7 @@ void C_vt622060::Teardown_4A2C70()
         bg_remap_460 = 0;
     }
     if (btn_shape_45C != 0) {
-        delete (T51E7F0Entry*)btn_shape_45C;
+        delete (TShape*)btn_shape_45C;
         btn_shape_45C = 0;
     }
 }
@@ -640,7 +640,7 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 // (`T4A2D50Sys** ps = &render_area_20->DrawSystem_0; (*ps)->flags_28 &= 1;`). C2 does not CSE
 // the +0x28 load through *ps with the `saved` read, so flags is re-read (edi) like the original.
 MATCH_FUNC(0x4A2D50)
-void C_vt622060::SetupShadowArea_4A2D50(int force)
+void TEasy_Panel::SetupShadowArea_4A2D50(int force)
 {
 #ifndef MATCHED_NATIVE
     char name[256];
@@ -681,7 +681,7 @@ void C_vt622060::SetupShadowArea_4A2D50(int force)
 // 0x4A2F30 — thiscall forwarder to 0x4A0C10.
 #include "ui/S4A0C10.hpp"   // T4A0C10
 MATCH_FUNC(0x4A2F30)
-void C_vt622060::M_4A2F30(int a1)
+void TEasy_Panel::M_4A2F30(int a1)
 {
     ((T4A0C10*)this)->Other_4A0C10(a1);
 }
@@ -759,7 +759,7 @@ public:
 };
 
 MATCH_FUNC(0x4A2F40)
-void C_vt622060::Draw_4A2F40()
+void TEasy_Panel::Draw_4A2F40()
 {
     if (need_restore_f7)
     {
@@ -801,7 +801,7 @@ extern int __cdecl sub_5FDA2B(int fh);
 // resolution background pairs, palette, cursor, the +0x460/+0x464 shade, the
 // two string tables, the scalars and six colour pairs, and apply them.
 MATCH_FUNC(0x4A23E0)
-int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
+int TEasy_Panel::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
                          int a6, int a7, int a8, int a9, int a10)
 {
     char label[256] = "";
@@ -959,7 +959,7 @@ int C_vt622060::M_4A23E0(int a1, int a2, char* a3, int a4, int a5,
 // +0x328..+0x32D byte range, the +0x350 = 2 default and the late +0x464/+0x480/
 // +0x488/+0x490/+0x494/+0x7E0/+0x48C zeroing.
 MATCH_FUNC(0x4A2AC0)
-void C_vt622060::Init_4A2AC0()
+void TEasy_Panel::Init_4A2AC0()
 {
     this->design_w_F8 = 0x280;
     this->design_h_FC = 0x1e0;
@@ -1012,7 +1012,7 @@ void C_vt622060::Init_4A2AC0()
 // check 0x4A6290 (a1..a3) the first look; otherwise forward all five args to
 // the 0x4A16C0 base handler.
 MATCH_FUNC(0x4A3370)
-int C_vt622060::M_4A3370(int a1, int a2, int a3, int a4, int a5)
+int TEasy_Panel::M_4A3370(int a1, int a2, int a3, int a4, int a5)
 {
     if (M_4A6290((char)a1, a2, a3))
         return 1;
@@ -1024,7 +1024,7 @@ int C_vt622060::M_4A3370(int a1, int a2, int a3, int a4, int a5)
 extern void __cdecl sub_5FCB40(void* dst, void* src, int n);
 
 MATCH_FUNC(0x4A33C0)
-void C_vt622060::SetBackground_4A33C0(char* a1, int a2)
+void TEasy_Panel::SetBackground_4A33C0(char* a1, int a2)
 {
     if (a1)
     {
@@ -1047,13 +1047,13 @@ void C_vt622060::SetBackground_4A33C0(char* a1, int a2)
 // entry at +0x208; if it has not been marked valid at +0x14, delete it and
 // clear the field. Return whether the field is still non-null.
 MATCH_FUNC(0x4A3430)
-int C_vt622060::M_4A3430(char* Str, int FileHandle)
+int TEasy_Panel::M_4A3430(char* Str, int FileHandle)
 {
     char Buffer[260];
-    T51E7F0Entry* old = this->bg_pic_208;
+    TShape* old = this->bg_pic_208;
     if (old != 0)
     {
-        old->~T51E7F0Entry();
+        old->~TShape();
         sub_5F90B0(old);
         this->bg_pic_208 = 0;
     }
@@ -1064,12 +1064,12 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
         else
             sub_5FCE14(Buffer, "%s", Str);
         this->bg_pic_208 =
-            new T51E7F0Entry(Buffer, FileHandle);
+            new TShape(Buffer, FileHandle);
     }
     else if (FileHandle != -1)
     {
         this->bg_pic_208 =
-            new T51E7F0Entry((char*)ADDR(0x662be0), FileHandle);
+            new TShape((char*)ADDR(0x662be0), FileHandle);
     }
     if (this->bg_pic_208 != 0 &&
         (this->bg_pic_208)->valid_14 == 0)
@@ -1083,13 +1083,13 @@ int C_vt622060::M_4A3430(char* Str, int FileHandle)
 // 0x4A35A0 — sibling of 0x4A3430 for the +0x20C entry. Same release/load/build/
 // allocate/validate sequence; the only difference is the entry field offset.
 MATCH_FUNC(0x4A35A0)
-int C_vt622060::M_4A35A0(char* Str, int FileHandle)
+int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
 {
     char Buffer[260];
-    T51E7F0Entry* old = this->bg_pic_alt_20C;
+    TShape* old = this->bg_pic_alt_20C;
     if (old != 0)
     {
-        old->~T51E7F0Entry();
+        old->~TShape();
         sub_5F90B0(old);
         this->bg_pic_alt_20C = 0;
     }
@@ -1100,12 +1100,12 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
         else
             sub_5FCE14(Buffer, "%s", Str);
         this->bg_pic_alt_20C =
-            new T51E7F0Entry(Buffer, FileHandle);
+            new TShape(Buffer, FileHandle);
     }
     else if (FileHandle != -1)
     {
         this->bg_pic_alt_20C =
-            new T51E7F0Entry((char*)ADDR(0x662be0), FileHandle);
+            new TShape((char*)ADDR(0x662be0), FileHandle);
     }
     if (this->bg_pic_alt_20C != 0 &&
         (this->bg_pic_alt_20C)->valid_14 == 0)
@@ -1121,7 +1121,7 @@ int C_vt622060::M_4A35A0(char* Str, int FileHandle)
 extern int (__stdcall *g_61C040)(int a1);
 
 MATCH_FUNC(0x4A3710)
-void C_vt622060::M_4A3710(int a1, int a2)
+void TEasy_Panel::M_4A3710(int a1, int a2)
 {
     this->slot_04(*(unsigned char*)&a1);
     fill_color_468 = a1;
@@ -1139,7 +1139,7 @@ void C_vt622060::M_4A3710(int a1, int a2)
 // and, only on success, allocate a 0x38 object constructed with (+0x20,
 // +0x464, 0, entries) into +0x460. That populated path always returns 1.
 MATCH_FUNC(0x4A3760)
-int C_vt622060::M_4A3760(char* String1, int Delimiter)
+int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
 {
     PaletteEntry pPalEntries[0x100];
     if (this->palette_210 != 0)
@@ -1176,7 +1176,7 @@ int C_vt622060::M_4A3760(char* String1, int Delimiter)
 
 // 0x4A38A0 — copy the name into +0x214, store the value at +0x318, return 1.
 MATCH_FUNC(0x4A38A0)
-int C_vt622060::SetAltBackground_4A38A0(char* a1, int a2)
+int TEasy_Panel::SetAltBackground_4A38A0(char* a1, int a2)
 {
     strcpy(name_214, a1);
     alt_bg_id_318 = a2;
@@ -1184,25 +1184,25 @@ int C_vt622060::SetAltBackground_4A38A0(char* a1, int a2)
 }
 
 MATCH_FUNC(0x4A38F0)
-void C_vt622060::SetInt_4A38F0(int v)
+void TEasy_Panel::SetInt_4A38F0(int v)
 {
     draw_fill_320 = v;
 }
 
 MATCH_FUNC(0x4A3900)
-void C_vt622060::SetInt_4A3900(int v)
+void TEasy_Panel::SetInt_4A3900(int v)
 {
     draw_bevel_324 = v;
 }
 
 MATCH_FUNC(0x4A3910)
-void C_vt622060::SetInt_4A3910(int v)
+void TEasy_Panel::SetInt_4A3910(int v)
 {
     bg_mode_31C = v;
 }
 
 MATCH_FUNC(0x4A3920)
-void C_vt622060::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
+void TEasy_Panel::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
                             unsigned char d, unsigned char e, unsigned char f)
 {
     bevel_colors_328[0] = a;
@@ -1214,35 +1214,35 @@ void C_vt622060::Set_4A3920(unsigned char a, unsigned char b, unsigned char c,
 }
 
 MATCH_FUNC(0x4A3960)
-void C_vt622060::Set_4A3960(int a, int b)
+void TEasy_Panel::Set_4A3960(int a, int b)
 {
     btn_color0_330 = a;
     btn_color0b_334 = b;
 }
 
 MATCH_FUNC(0x4A3980)
-void C_vt622060::Set_4A3980(int a, int b)
+void TEasy_Panel::Set_4A3980(int a, int b)
 {
     btn_color1_338 = a;
     btn_color1b_33C = b;
 }
 
 MATCH_FUNC(0x4A39A0)
-void C_vt622060::Set_4A39A0(int a, int b)
+void TEasy_Panel::Set_4A39A0(int a, int b)
 {
     btn_color2_340 = a;
     btn_color2b_344 = b;
 }
 
 MATCH_FUNC(0x4A39C0)
-void C_vt622060::Set_4A39C0(int a, int b)
+void TEasy_Panel::Set_4A39C0(int a, int b)
 {
     text_color_348 = a;
     text_color2_34C = b;
 }
 
 MATCH_FUNC(0x4A39E0)
-void C_vt622060::SetInt_4A39E0(int v)
+void TEasy_Panel::SetInt_4A39E0(int v)
 {
     text_style_350 = v;
 }
@@ -1252,7 +1252,7 @@ void C_vt622060::SetInt_4A39E0(int v)
 #pragma intrinsic(strcpy)
 
 MATCH_FUNC(0x4A39F0)
-void C_vt622060::SetButtonShape_4A39F0(char* a1, int a2)
+void TEasy_Panel::SetButtonShape_4A39F0(char* a1, int a2)
 {
     if (a1)
     {
@@ -1290,7 +1290,7 @@ int S4AGetBulk::Get_4A3CE0()
 }
 
 MATCH_FUNC(0x4A3CF0)
-void C_vt622060::Get_4A3CF0(int* a, int* b)
+void TEasy_Panel::Get_4A3CF0(int* a, int* b)
 {
     *a = text_color_348;
     *b = text_color2_34C;
@@ -1409,7 +1409,7 @@ public:
 };
 
 MATCH_FUNC(0x4A55F0)
-int C_vt622060::M_4A55F0(void* out, void* list, int w)
+int TEasy_Panel::M_4A55F0(void* out, void* list, int w)
 {
     int sub = *(int*)((char*)list + 0x40);
     if (((S4A55F0*)this)->Dispatch_13c(sub, (int)out, (int)list, 0, 0, 0, w, 0) == 0)
@@ -1451,7 +1451,7 @@ MATCH_FUNC(0x4A5C10)
 void* T4A5C10::Other_4A5C10(int a2)
 {
     char* self = (char*)this;
-    ((C_TribePopUpHelp*)this)->SetFocus_4A1E20(a2);
+    ((TribePopUpHelp*)this)->SetFocus_4A1E20(a2);
     if (*(int*)(self + 0x78) != 0)
     {
         if (*(unsigned char*)(self + 0x214) != 0
@@ -1471,7 +1471,7 @@ void* T4A5C10::Other_4A5C10(int a2)
             {
                 (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
                 ((T45EF10Call*)**(int**)(self + 0x20))->Present_45EF10(0);
-                ((C_cluster_45DF20*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
+                ((TDrawSystem*)**(int**)(self + 0x20))->SetPalette_45F5C0(v5);
                 this->Vt_08(2);
             }
         }
@@ -1502,7 +1502,7 @@ extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const c
 // slot +0xDC fill a 1000-byte text buffer and hand it to 0x4A6160 with +0x1C.
 // Returns 1 when the flag was set, else 0.
 MATCH_FUNC(0x4A6290)
-int C_vt622060::M_4A6290(char a1, int a2, int a3)
+int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
 {
     int n;
     char* p;
@@ -1510,8 +1510,8 @@ int C_vt622060::M_4A6290(char a1, int a2, int a3)
     p = buf;
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
-        (*(C_vt61DF78**)ADDR(0x6645c4))->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
-        (*(C_vt61DF78**)ADDR(0x6645c4))->M_41FAA0(0);
+        (*(RGE_Base_Game**)ADDR(0x6645c4))->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+        (*(RGE_Base_Game**)ADDR(0x6645c4))->M_41FAA0(0);
         (*(T4A62901E8**)((char*)*(void**)ADDR(0x6645c4) + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {
@@ -1534,7 +1534,7 @@ public:
 // "YesNoDialog" closes that dialog for action 0/1, "YesNoCancelDialog" for
 // 0/1/2, and the event is consumed. Anything else goes to the 0x4A1BE0 base.
 MATCH_FUNC(0x4A6360)
-int C_vt622060::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
+int TEasy_Panel::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
 {
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {
@@ -1553,11 +1553,11 @@ int C_vt622060::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
             return 1;
         }
     }
-    return Forward_4A1BE0((C_vt621F6C*)a1, a2, a3, a4);
+    return Forward_4A1BE0((TPanel*)a1, a2, a3, a4);
 }
 
 MATCH_FUNC(0x4A64F0)
-void C_vt622060::Set_4A64F0()
+void TEasy_Panel::Set_4A64F0()
 {
     *(int*)((char*)this + 0x494) = 0x0;
 }
@@ -1576,12 +1576,12 @@ void S4ASetBulk::SetInt_4A6510(int v)
 
 // 0x4A6520 — append one triple into the three +0x498/+0x5B0/+0x6C8 tables.
 MATCH_FUNC(0x4A6520)
-void C_vt622060::M_4A6520(C_vt621F6C* child, int a2, int a3)
+void TEasy_Panel::M_4A6520(TPanel* child, int a2, int a3)
 {
     int& field_494 = *(int*)((char*)this + 0x494);   // next index, cap 0x46
     if (field_494 == 0x46)
         return;
-    *(C_vt621F6C**)((char*)this + field_494 * 4 + 0x498) = child;
+    *(TPanel**)((char*)this + field_494 * 4 + 0x498) = child;
     *(int*)((char*)this + field_494 * 4 + 0x5b0) = a2;
     *(int*)((char*)this + field_494 * 4 + 0x6c8) = a3;
     field_494++;
@@ -1654,7 +1654,7 @@ struct T4A6570Self {
 // +0x490 panel. No hit clears +0x7E0 and blanks/hides the help. Always ends in
 // the 0x4A1830 base handler.
 MATCH_FUNC(0x4A6570)
-int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
+int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
 {
     T4A6570Self* s = (T4A6570Self*)this;
     if (s->field_494 > 0) {
@@ -1693,7 +1693,7 @@ int C_vt622060::M_4A6570(int a1, int a2, int a3, int a4)
 // 0x4A66A0 — apply the +0x348/+0x34C text colours and the +0x350 style to a
 // text panel.
 MATCH_FUNC(0x4A66A0)
-void C_vt622060::ApplyTextColors_4A66A0(S4BBA00* a1)
+void TEasy_Panel::ApplyTextColors_4A66A0(S4BBA00* a1)
 {
     if (!a1)
         return;
@@ -1704,7 +1704,7 @@ void C_vt622060::ApplyTextColors_4A66A0(S4BBA00* a1)
 
 // 0x4A66F0 — apply the +0x330/+0x334 pair and two flags to a subobject.
 MATCH_FUNC(0x4A66F0)
-void C_vt622060::M_4A66F0(S4BBA00* a1)
+void TEasy_Panel::M_4A66F0(S4BBA00* a1)
 {
     if (!a1)
         return;
@@ -1720,11 +1720,11 @@ void C_vt622060::M_4A66F0(S4BBA00* a1)
 #include "sim/C_vt62C064.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 MATCH_FUNC(0x4A6730)
-int C_vt622060::M_4A6730(C_vt621F6C* parent, C_vt62C064** out, int a3, int a4,
+int TEasy_Panel::M_4A6730(TPanel* parent, TRIBE_Panel_Timeline** out, int a3, int a4,
                          int a5, int a6, int c7, int c8, int c9, int c10,
                          int a11, int a12)
 {
-    *out = new C_vt62C064;
+    *out = new TRIBE_Panel_Timeline;
     if (*out == 0 || (*out)->error_dc != 0) {
         error_dc = 1;
         return 0;

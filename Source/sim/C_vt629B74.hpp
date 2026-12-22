@@ -40,7 +40,8 @@ struct Ai629B74 {
 };
 
 // engine: TribeStrategyAIModule
-class C_vt629B74 {
+// vtable 0x629B74 (was C_vt629B74)
+class TribeStrategyAIModule {
 public:
     void* vtbl_00;                // +0x000
     char pad_04[0xf0 - 4];        // AI module base (0x61D6C8)
@@ -80,6 +81,6 @@ public:
     int Load_56F3B0();
     void Refresh_56F470(int arg);
     int Update_56E5E0(int a1);         // vtable +0x30
-    C_vt629B74* D_56E010(int flags);   // 0x56E010 scalar deleting dtor (slot 0)
+    TribeStrategyAIModule* D_56E010(int flags);   // 0x56E010 scalar deleting dtor (slot 0)
     char* Get_56F2D0();
 };

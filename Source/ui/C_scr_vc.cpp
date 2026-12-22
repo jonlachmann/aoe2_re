@@ -49,16 +49,16 @@ class C_scr_vc_51E060 : public B51E060 {
 public:
     virtual void vslot_00(int a1);
     C_scr_vc_51E060(char* text, char fromGame, int pic);
-    C_vt621F6C* field_7e4;        // +0x7E4
-    C_pnl_txt* field_7e8;         // +0x7E8
-    C_vt621F6C* field_7ec;        // +0x7EC
-    C_pnl_btn* field_7f0;         // +0x7F0
-    C_pnl_btn* field_7f4[3];      // +0x7F4
+    TPanel* field_7e4;        // +0x7E4
+    TTextPanel* field_7e8;         // +0x7E8
+    TPanel* field_7ec;        // +0x7EC
+    TButtonPanel* field_7f0;         // +0x7F0
+    TButtonPanel* field_7f4[3];      // +0x7F4
     unsigned char field_800;      // +0x800
     char pad_801[3];
     int field_804;                // +0x804
 };
-static inline C_vt62D238* W51E060() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W51E060() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x51E060)
 C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     : B51E060("Mission Dialog")
@@ -90,7 +90,7 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     }
     M_4A4830(this, &field_7e4, title, 3, 0xc, 0x31a, 0x28, 1, 1, 1, 0);
     M_4A4830(this, &field_7e8, text, 0x8e, 0x195, 0x229, 0x7a, 0xb, 0, 0, 1);
-    ((C_vt622060*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
+    ((TEasy_Panel*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
     field_7e8->SetBevel_10C(0, field_328[0], field_328[1], field_328[2], field_328[3],
                        field_328[4], field_328[5]);
     field_7e8->SetTextColors_4BBA80(0, 0xc8c8c8);
@@ -143,7 +143,7 @@ public:
     void Other_51e520();
 };
 MATCH_FUNC(0x51E500)
-C_scr_vc* C_scr_vc::D_51E500(int flags)
+TRIBE_Dialog_Mission* TRIBE_Dialog_Mission::D_51E500(int flags)
 {
     ((Td51e520*)this)->Other_51e520();
     if (flags & 1)
@@ -194,7 +194,7 @@ public:
     void Draw_4A9F30(TDrawArea* area, int x, int y, int a4, int a5);
 };
 MATCH_FUNC(0x51E5D0)
-void C_scr_vc::Draw_51E5D0()
+void TRIBE_Dialog_Mission::Draw_51E5D0()
 {
     Draw_4B9B90();
     if (picture_804)
@@ -223,8 +223,8 @@ public:
     char* GetStr_4CFA00(int a1, int a2);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T51E060World, T51E690World
-static inline C_vt62D238* W51E690() { return g_6645c4->world_41C; }
-class T51E690Txt : public C_vt621F6C {
+static inline RGE_Game_World* W51E690() { return g_6645c4->world_41C; }
+class T51E690Txt : public TPanel {
 public:
     virtual void slot_61();
     virtual void slot_62();
@@ -232,7 +232,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51E690)
-int C_scr_vc::Notify_51E690(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Dialog_Mission::Notify_51E690(TPanel* who, int code, int a3, int a4)
 {
     if (code == 1)
     {

@@ -21,9 +21,9 @@ public:
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     void SetF8_4A3410(int a, int b);
-    int M_4A4830(void* parent, C_vt621F6C** out, char* text, int x, int y, int w, int h,
+    int M_4A4830(void* parent, TPanel** out, char* text, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, C_vt621F6C** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
@@ -32,9 +32,9 @@ public:
 class C_vt625A6C_4FFC10 : public TScr4FFC10 {
 public:
     C_vt625A6C_4FFC10();
-    C_vt621F6C* field_7e4;        // +0x7E4
-    C_vt621F6C* field_7e8;        // +0x7E8
-    C_vt621F6C* field_7ec;        // +0x7EC
+    TPanel* field_7e4;        // +0x7E4
+    TPanel* field_7e8;        // +0x7E8
+    TPanel* field_7ec;        // +0x7EC
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4FFC10)
@@ -67,7 +67,7 @@ public:
     void Other_4ffd70();
 };
 MATCH_FUNC(0x4FFD50)
-C_vt625A6C* C_vt625A6C::D_4FFD50(int flags)
+TRIBE_Screen_MP_Wait* TRIBE_Screen_MP_Wait::D_4FFD50(int flags)
 {
     ((Td4ffd70*)this)->Other_4ffd70();
     if (flags & 1)
@@ -125,7 +125,7 @@ void S4FFE00::SetTextId_4FFE00(int v)
 // 0x4FFE20 — slot +0xC4 (child notify): the +0x7EC button -> game 0x41F5F0;
 // else the panel_ez handler.
 MATCH_FUNC(0x4FFE20)
-int C_vt625A6C::Notify_4FFE20(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_MP_Wait::Notify_4FFE20(TPanel* who, int code, int a3, int a4)
 {
     if (who && who == x_btn_7ec && code == 1)
     {

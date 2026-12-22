@@ -53,7 +53,7 @@ class B45B600_4B0F30 {            // local view: screen base ctor/dtor and panel
 public:
     B45B600_4B0F30(char* name);   // 0x4B0F30
     ~B45B600_4B0F30();            // 0x4B11A0
-    int Setup_4B0FA0(void* area, C_vt621F6C* owner, int w, int h, char* pic, int picId, int a7);
+    int Setup_4B0FA0(void* area, TPanel* owner, int w, int h, char* pic, int picId, int a7);
     char* GetString_4A2180(int id);
     int Label_4A4830(void* parent, void* out, char* text, int x, int y, int w, int h,
                      int font, int a9, int a10, int a11);
@@ -64,7 +64,7 @@ public:
     int Scroll_4A55F0(void* out, void* list, int w);
     int Edit_4A4CE0(void* parent, void* out, char* text, int a4, int a5, int x, int y, int w,
                     int h, int font, int a11, int a12, int a13);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0x14];
     int width_14;                 // +0x14
     char pad_18[0x328 - 0x18];
@@ -75,7 +75,7 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2_45B600)(char* dst, char* fmt);
 class C_vt6203EC_45B600 : public B45B600_4B0F30 {
 public:
-    C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name, int status);
+    C_vt6203EC_45B600(TPanel* parent, int player, char* name, int status);
     int CountVoters_45BE60();
     void SetVote_45C2F0(int player, int state);
     void* child_800;              // +0x800
@@ -85,17 +85,17 @@ public:
     void* arr_810[8];             // +0x810
     void* arr_830[8];             // +0x830
     void* buttons_850[8];         // +0x850
-    C_pnl_btn* btnAbstain_870;    // +0x870
-    C_pnl_btn* btnYes_874;        // +0x874
-    C_pnl_btn* btnNo_878;         // +0x878
-    C_pnl_btn* btnDrop_87c;       // +0x87C
+    TButtonPanel* btnAbstain_870;    // +0x870
+    TButtonPanel* btnYes_874;        // +0x874
+    TButtonPanel* btnNo_878;         // +0x878
+    TButtonPanel* btnDrop_87c;       // +0x87C
     void* field_880;              // +0x880
-    C_pnl_edit* chatEdit_884;     // +0x884
+    TEditPanel* chatEdit_884;     // +0x884
     void* field_888;              // +0x888
     void* field_88c;              // +0x88C
-    C_pnl_lst* list_890;          // +0x890
+    TListPanel* list_890;          // +0x890
     void* field_894;              // +0x894
-    T51E7F0Entry* entry_898;      // +0x898
+    TShape* entry_898;      // +0x898
     int players_89c[8];           // +0x89C
     int voter_8bc[8];             // +0x8BC
     unsigned long created_8dc;    // +0x8DC
@@ -112,11 +112,11 @@ public:
     unsigned int time_a4c;        // +0xA4C
 };
 MATCH_FUNC(0x45B600)
-C_vt6203EC_45B600::C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name, int status)
+C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int status)
     : B45B600_4B0F30("Vote System Dialog")
 {
     char buf[100];
-    C_pnl_btn* group[3];
+    TButtonPanel* group[3];
     *(int*)this = 0x6203ec;
     humans_938 = CountVoters_45BE60();
     child_800 = 0;
@@ -147,7 +147,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name,
     field_88c = 0;
     field_894 = 0;
     entry_898 = 0;
-    entry_898 = new T51E7F0Entry("dlg_plbn.shp", 0xc63a);
+    entry_898 = new TShape("dlg_plbn.shp", 0xc63a);
     if (entry_898 == 0)
         return;
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, 0x208, 0x212,
@@ -257,7 +257,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(C_vt621F6C* parent, int player, char* name,
 // 0x45BDC0 — slot +0x64: a resign command (0x17BC/0x17BD) for player 1..8
 // marks that player's vote state 4 (0x45C2F0); then the screen base handler.
 MATCH_FUNC(0x45BDC0)
-int C_vt6203EC::User_45BDC0(unsigned msg, int player)
+int TRIBE_Dialog_Vote::User_45BDC0(unsigned msg, int player)
 {
     if ((msg == 0x17bc || msg == 0x17bd) && player > 0 && player < 9) {
         sub_4378C0(log_93c, 1, "VoteDialog handle_user_command() Player Resigned - Player %d", player);
@@ -269,7 +269,7 @@ int C_vt6203EC::User_45BDC0(unsigned msg, int player)
 
 // 0x45BE30 — number of the eight comm players in state 2.
 MATCH_FUNC(0x45BE30)
-int C_vt6203EC::CountHumans_45BE30()
+int TRIBE_Dialog_Vote::CountHumans_45BE30()
 {
     int n = 0;
     for (int i = 0; i < 8; i++) {
@@ -282,7 +282,7 @@ int C_vt6203EC::CountHumans_45BE30()
 // 0x45BE60 — number of seated players that can still vote: state 2, or not
 // resigned (+0x04), not dropped (app +0x1095) and not flagged (0x428AE0).
 MATCH_FUNC(0x45BE60)
-int C_vt6203EC::CountVoters_45BE60()
+int TRIBE_Dialog_Vote::CountVoters_45BE60()
 {
     int n = 0;
     for (int i = 0; i < 8; i++) {
@@ -291,7 +291,7 @@ int C_vt6203EC::CountVoters_45BE60()
             if (g_664520->PlayerState_42D580(i) == 2) {
                 n++;
             } else {
-                C_vt62D238* world = g_6645c4->world_41C;
+                RGE_Game_World* world = g_6645c4->world_41C;
                 if (!((S48F970Get*)world->players_4c[idx])->Get_48F970()
                     && !g_6645c4->array_1095[i] && !g_664520->Get_428AE0(i)) {
                     n++;
@@ -305,7 +305,7 @@ int C_vt6203EC::CountVoters_45BE60()
 // 0x45BEE0 — recommend dropping player when both the dialog and the
 // player's last message are over a minute old and the player is in state 2.
 MATCH_FUNC(0x45BEE0)
-int C_vt6203EC::DropRecommended_45BEE0(int player)
+int TRIBE_Dialog_Vote::DropRecommended_45BEE0(int player)
 {
     int now = timeGetTime();
     if (now - created_8dc > 60000) {
@@ -329,7 +329,7 @@ struct T45BF80Msg {
     char pad_0d[3];
 };
 MATCH_FUNC(0x45BF80)
-void C_vt6203EC::SendVote_45BF80(int status)
+void TRIBE_Dialog_Vote::SendVote_45BF80(int status)
 {
     T45BF80Msg m;
     m.type = 0x38;
@@ -358,7 +358,7 @@ typedef int (__cdecl* Sprintf3_45BFD0)(char*, int, int);
 // 2026-12-21 wave 6 (2): pickdiff: our extra rr pick is merged away on the Latency line; st/pid locals, an
 // `int* sp` state pointer, `1 + i`, a turnTiming local: 2..6.
 WIP_FUNC(0x45BFD0)
-void C_vt6203EC::RefreshRows_45BFD0()
+void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
 {
     unsigned long now = timeGetTime();
     if (now - time_a4c <= 200)
@@ -371,24 +371,24 @@ void C_vt6203EC::RefreshRows_45BFD0()
         int lat = g_664520->turnTiming_15f8->Latency_438910(i + 1);
         if (state_8e4[i + 1] == 5) {
             ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], 0x6527b8);
-            ((C_pnl_txt*)arr_830[i])->SetActive_14(1);
+            ((TTextPanel*)arr_830[i])->SetActive_14(1);
         } else if (lat >= 0 && i != g_664520->GetMe_42D470() - 1) {
             ((Sprintf3_45BFD0)sub_5FCE14)(buf, 0x64daf4, lat);
-            ((C_pnl_txt*)arr_830[i])->SetActive_14(1);
+            ((TTextPanel*)arr_830[i])->SetActive_14(1);
         } else {
             buf[0] = 0;
-            ((C_pnl_txt*)arr_830[i])->SetTextLines_FC(g_662be0, 0);
-            ((C_pnl_txt*)arr_830[i])->SetActive_14(0);
+            ((TTextPanel*)arr_830[i])->SetTextLines_FC(g_662be0, 0);
+            ((TTextPanel*)arr_830[i])->SetActive_14(0);
         }
         if (state_8e4[i + 1] == 5)
-            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xff, 0);
+            ((TTextPanel*)arr_830[i])->SetTextColors_4BBA80(0xff, 0);
         else if ((unsigned int)lat <= 500)
-            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xff00, 0);
+            ((TTextPanel*)arr_830[i])->SetTextColors_4BBA80(0xff00, 0);
         else if ((unsigned int)lat <= 1100)
-            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xffff, 0);
+            ((TTextPanel*)arr_830[i])->SetTextColors_4BBA80(0xffff, 0);
         else
-            ((C_pnl_txt*)arr_830[i])->SetTextColors_4BBA80(0xff, 0);
-        ((C_pnl_txt*)arr_830[i])->SetTextLines_FC(buf, 0);
+            ((TTextPanel*)arr_830[i])->SetTextColors_4BBA80(0xff, 0);
+        ((TTextPanel*)arr_830[i])->SetTextLines_FC(buf, 0);
     }
 }
 
@@ -417,7 +417,7 @@ public:
     virtual void F8_45C100(int msg);
 };
 MATCH_FUNC(0x45C100)
-void C_vt6203EC::Tick_45C100()
+void TRIBE_Dialog_Vote::Tick_45C100()
 {
     int ok = 1;
     RefreshRows_45BFD0();
@@ -465,7 +465,7 @@ void C_vt6203EC::Tick_45C100()
 // +0x1C, +0x154 flag), clear the game screen flag (0x4E8610).
 #include "ui/C_vt622368.hpp"   // folded: P45C4E0, P45C8B0
 MATCH_FUNC(0x45C4E0)
-int C_vt6203EC::CanContinue_45C4E0()
+int TRIBE_Dialog_Vote::CanContinue_45C4E0()
 {
     int i;
     if (player_940) {
@@ -496,7 +496,7 @@ int C_vt6203EC::CanContinue_45C4E0()
             int a = g_6645c4->Get_422210(i);
             if (a <= 0 || a >= g_6645c4->world_41C->player_count_48)
                 continue;
-            C_vt622368* pa = g_6645c4->world_41C->players_4c[a];
+            RGE_Player* pa = g_6645c4->world_41C->players_4c[a];
             if (!pa)
                 continue;
             for (int j = 1; j < 9; j++) {
@@ -505,7 +505,7 @@ int C_vt6203EC::CanContinue_45C4E0()
                 int b = g_6645c4->Get_422210(j);
                 if (b <= 0 || a == b || b >= g_6645c4->world_41C->player_count_48)
                     continue;
-                C_vt622368* pb = g_6645c4->world_41C->players_4c[b];
+                RGE_Player* pb = g_6645c4->world_41C->players_4c[b];
                 if (!pb)
                     continue;
                 if (!pa->IsSelf_4AAEE0(b) || !pb->IsSelf_4AAEE0(a) || !pa->b154 || !pb->b154)
@@ -525,7 +525,7 @@ int C_vt6203EC::CanContinue_45C4E0()
 // buffer (from name_944, or the 0x26E2 status string), writes field_a48 to the
 // out slot and returns 1.
 MATCH_FUNC(0x45C6E0)
-int C_vt6203EC::CanSave_45C6E0(char* buffer, int* out)
+int TRIBE_Dialog_Vote::CanSave_45C6E0(char* buffer, int* out)
 {
     for (int i = 1; i < 9; i++) {
         int v = state_8e4[i];
@@ -546,7 +546,7 @@ int C_vt6203EC::CanSave_45C6E0(char* buffer, int* out)
 // player, or when the drop-recommended scan ends on this player, log and
 // return 1; otherwise 0.
 MATCH_FUNC(0x45C790)
-int C_vt6203EC::IsHostOrCandidate_45C790()
+int TRIBE_Dialog_Vote::IsHostOrCandidate_45C790()
 {
     int rec = -1;
     int h = g_664520->GetHostPlayer_42FBC0();
@@ -613,7 +613,7 @@ public:
     void* f_88c;                           // +0x88C
     void* list_890;                        // +0x890
     void* f_894;                           // +0x894
-    T51E7F0Entry* entry_898;               // +0x898
+    TShape* entry_898;               // +0x898
     int players_89c[8];                    // +0x89C
     int voter_8bc[8];                      // +0x8BC
     unsigned long created_8dc;             // +0x8DC
@@ -628,7 +628,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
     int found;
     g_664520->IncrementVoteCount_426F10();
     found = 0;
-    C_vt62D238* world = g_6645c4->world_41C;
+    RGE_Game_World* world = g_6645c4->world_41C;
     if (world) {
         for (int i = 1; i < 9; i++) {
             if (state_8e4[i] == 5 || state_8e4[i] == 1 || state_8e4[i] == 4)
@@ -636,10 +636,10 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             int idx = g_6645c4->Get_422210(i);
             if (idx <= 0)
                 continue;
-            C_vt62D238* world = g_6645c4->world_41C;
+            RGE_Game_World* world = g_6645c4->world_41C;
             if (idx >= world->player_count_48)
                 continue;
-            C_vt622368* rec = world->players_4c[idx];
+            RGE_Player* rec = world->players_4c[idx];
             if (!rec)
                 continue;
             for (int j = 1; j < 9; j++) {
@@ -648,10 +648,10 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
                 int other = g_6645c4->Get_422210(j);
                 if (other <= 0 || idx == other)
                     continue;
-                C_vt62D238* w2 = g_6645c4->world_41C;
+                RGE_Game_World* w2 = g_6645c4->world_41C;
                 if (other >= w2->player_count_48)
                     continue;
-                C_vt622368* rec2 = w2->players_4c[other];
+                RGE_Player* rec2 = w2->players_4c[other];
                 if (!rec2)
                     continue;
                 if (!rec->IsSelf_4AAEE0(other) || !rec2->IsSelf_4AAEE0(idx)
@@ -683,7 +683,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
     Destroy_4A2120(&btn_87c);
     Destroy_4A2120(&btn_874);
     Destroy_4A2120(&btn_878);
-    T51E7F0Entry* entry = entry_898;
+    TShape* entry = entry_898;
     if (entry) {
         entry->Dtor_51EAE0();
         sub_5F90B0(entry);
@@ -694,7 +694,7 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
 // 0x45C880 — close: back to the game screen, drop the dialog, clear the
 // comm object's vote state (0x431D90).
 MATCH_FUNC(0x45C880)
-void C_vt6203EC::Close_45C880()
+void TRIBE_Dialog_Vote::Close_45C880()
 {
     g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
     g_66EA48.DestroyPanel_49F960("Vote System Dialog");
@@ -705,11 +705,11 @@ void C_vt6203EC::Close_45C880()
 // The chat-edit branch body lives in an inline member helper: in the original
 // its prologue pushes ebp only where it is inlined (after the a2 load), and its
 // early returns all land in a helper-local epilogue that pops ebp.
-inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
+inline int TRIBE_Dialog_Vote::ChatEdit_Inline_45CBA0(int a2)
 {
     if (a2 != 0)
         return 1;
-    C_scr_game* parent = (C_scr_game*)parent_40;
+    TRIBE_Screen_Game* parent = (TRIBE_Screen_Game*)parent_40;
     if ((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0() == 0)
         return 1;
     if (((char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0())[0] == 0)
@@ -718,7 +718,7 @@ inline int C_vt6203EC::ChatEdit_Inline_45CBA0(int a2)
     strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0());
     if (buf[0] == 0)
         return 1;
-    C_vt62D238* world = g_6645c4->world_41C;
+    RGE_Game_World* world = g_6645c4->world_41C;
     if (g_6645c4->slot_023(world->curr_player_94, buf) != 0)
         goto done;
     if (g_6645c4->Get9AA_4217C0() != 0) {
@@ -737,7 +737,7 @@ done:
 // status codes (0/2/3 or the drop flow), anything else returns 1. Both branches
 // live in inline member helpers: the chat helper's late push ebp/epilogue and
 // the buttons helper's esi=1 register range reproduce the original's split.
-inline int C_vt6203EC::VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2)
+inline int TRIBE_Dialog_Vote::VoteButtons_Inline_45CBA0(TPanel* who, int a2)
 {
     int r = 1;
     if (who == btnAbstain_870) {
@@ -772,7 +772,7 @@ inline int C_vt6203EC::VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2)
 }
 
 MATCH_FUNC(0x45CBA0)
-int C_vt6203EC::Notify_45CBA0(C_vt621F6C* who, int a2, int a3, int a4)
+int TRIBE_Dialog_Vote::Notify_45CBA0(TPanel* who, int a2, int a3, int a4)
 {
     if (who) {
         if (who == chatEdit_884)
@@ -856,7 +856,7 @@ public:
 // The `case 4: goto vote4;` + `default: vote4:` split keeps the switch range at
 // 0..4 (cmp ebp,4 / 5-entry table) while one body serves both labels.
 MATCH_FUNC(0x45C2F0)
-void C_vt6203EC::SetVote_45C2F0(int player, int state)
+void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
 {
     int idx = 0;
     for (; idx < 8; idx++) {
@@ -897,7 +897,7 @@ void C_vt6203EC::SetVote_45C2F0(int player, int state)
         }
         state_8e4[player] = state;
         if (player == g_664520->GetMe_42D470()) {
-            C_pnl_btn* btn;
+            TButtonPanel* btn;
             switch (state) {
             case 0:
                 btn = btnAbstain_870;
@@ -931,12 +931,12 @@ void C_vt6203EC::SetVote_45C2F0(int player, int state)
 // row with a player index set that player's palette colour and draw the entry
 // shape at (x+0x32, y+row*0x1e+0x43); post-draw the panel.
 MATCH_FUNC(0x45CD80)
-void C_vt6203EC::DrawRows_45CD80()
+void TRIBE_Dialog_Vote::DrawRows_45CD80()
 {
     Draw_4A2F40();
     if (entry_898 == 0)
         return;
-    C_vt62D238* world = g_6645c4->world_41C;
+    RGE_Game_World* world = g_6645c4->world_41C;
     BeginDraw_28(0);
     int y = 0;
     int* p = voter_8bc;
@@ -958,7 +958,7 @@ void C_vt6203EC::DrawRows_45CD80()
 // chat line to the history list; keep the list under 100 lines and, if the
 // last line is the current one, scroll the view to the end.
 MATCH_FUNC(0x45CE10)
-void C_vt6203EC::AddChat_45CE10(int a1)
+void TRIBE_Dialog_Vote::AddChat_45CE10(int a1)
 {
     if (g_6645c4->Get9A9_4217B0() != 0)
         return;

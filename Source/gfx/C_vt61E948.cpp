@@ -26,7 +26,7 @@ public:
 // 0x440D40(0,1), 0x4378C0(this,"log",0) and 0x440C40(); those three are still
 // lifted and omitted here so the body can run natively without stubs.
 MATCH_FUNC(0x440A90)
-C_vt61E948* C_vt61E948::Init_440A90()
+TDebugLog* TDebugLog::Init_440A90()
 {
     int zero = 0;
     int* f = (int*)this;
@@ -53,7 +53,7 @@ C_vt61E948* C_vt61E948::Init_440A90()
 
 // 0x440B10 — scalar deleting destructor of the vtable-0x61E948 class.
 MATCH_FUNC(0x440B10)
-C_vt61E948* C_vt61E948::D_440B10(int flags)
+TDebugLog* TDebugLog::D_440B10(int flags)
 {
     ((Td440b30*)this)->Other_440b30();
     if (flags & 1)
@@ -65,7 +65,7 @@ MATCH_FUNC(0x440B30)
 void T440B30::Other_440B30()
 {
     *(void**)this = (void*)0x61E948;
-    ((C_vt61E948*)this)->Close_440F00();
+    ((TDebugLog*)this)->Close_440F00();
 }
 
 // 0x440B40..0x440CC0 — five toggle setters on the same object: when the +0x2C
@@ -73,7 +73,7 @@ void T440B30::Other_440B30()
 extern "C" int* __stdcall sub_440F70(int flag);
 
 MATCH_FUNC(0x440B40)
-void C_vt61E948::SetToFile_440B40(int a1)
+void TDebugLog::SetToFile_440B40(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x65137c, sub_440F70(a1));
@@ -84,7 +84,7 @@ void C_vt61E948::SetToFile_440B40(int a1)
 }
 
 MATCH_FUNC(0x440B80)
-void C_vt61E948::SetToOutput_440B80(int a1)
+void TDebugLog::SetToOutput_440B80(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x651390, sub_440F70(a1));
@@ -95,7 +95,7 @@ void C_vt61E948::SetToOutput_440B80(int a1)
 }
 
 MATCH_FUNC(0x440BC0)
-void C_vt61E948::SetTimestamp_440BC0(int a1)
+void TDebugLog::SetTimestamp_440BC0(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x6513a8, sub_440F70(a1));
@@ -106,7 +106,7 @@ void C_vt61E948::SetTimestamp_440BC0(int a1)
 }
 
 MATCH_FUNC(0x440C00)
-void C_vt61E948::SetDateTime_440C00(int a1)
+void TDebugLog::SetDateTime_440C00(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x6513c4, sub_440F70(a1));
@@ -117,7 +117,7 @@ void C_vt61E948::SetDateTime_440C00(int a1)
 }
 
 MATCH_FUNC(0x440CC0)
-void C_vt61E948::SetFlush_440CC0(int a1)
+void TDebugLog::SetFlush_440CC0(int a1)
 {
     if (logger_2c == 0)
         Hook_4378C0(this, 0x651404, sub_440F70(a1));
@@ -138,7 +138,7 @@ extern void* __cdecl sub_5FD245(int* a1);
 extern char* __cdecl sub_5FD16F(void* a1);
 extern void __cdecl Hook_4378C0_V(int a1, ...);
 MATCH_FUNC(0x440C40)
-void C_vt61E948::LogTime_440C40()
+void TDebugLog::LogTime_440C40()
 {
     int v5;
     unsigned int v2 = cv_61c3c8();
@@ -159,7 +159,7 @@ void C_vt61E948::LogTime_440C40()
 }
 
 MATCH_FUNC(0x440D00)
-void C_vt61E948::SetSequence_440D00(int a1)
+void TDebugLog::SetSequence_440D00(int a1)
 {
     if (a1 != 0)
     {
@@ -189,7 +189,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // sets +0x20/+0x1C on exhaustion and returns. Exhaustion in either loop ends the
 // member; hit paths set +0x1C before the log and elapsed-time report.
 MATCH_FUNC(0x440D40)
-void C_vt61E948::Open_440D40(char* a1, int a2)
+void TDebugLog::Open_440D40(char* a1, int a2)
 {
     char* v4 = probe_name;
     if (a1 == 0)
@@ -263,7 +263,7 @@ void C_vt61E948::Open_440D40(char* a1, int a2)
 // clear the +0x1C found flag.
 extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 MATCH_FUNC(0x440F00)
-void C_vt61E948::Close_440F00()
+void TDebugLog::Close_440F00()
 {
     if (to_file_0c)
     {

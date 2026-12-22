@@ -40,49 +40,49 @@ public:
     void* title_800;              // +0x800
     void* col_804[8];             // +0x804 player names
     void* col_824[8];             // +0x824 civ names
-    C_pnl_btn* checkA_844[8];     // +0x844
-    C_pnl_btn* checkB_864[8];     // +0x864
-    C_pnl_btn* to_884[4];         // +0x884 recipient radio buttons
+    TButtonPanel* checkA_844[8];     // +0x844
+    TButtonPanel* checkB_864[8];     // +0x864
+    TButtonPanel* to_884[4];         // +0x884 recipient radio buttons
     void* field_894;              // +0x894
-    C_pnl_btn* toggle_898;        // +0x898
+    TButtonPanel* toggle_898;        // +0x898
     int field_89c;                // +0x89C
     int field_8a0;
-    C_vt621F6C* edit_8a4;         // +0x8A4
+    TPanel* edit_8a4;         // +0x8A4
     void* label_8a8;              // +0x8A8
-    C_pnl_lst* chat_8ac;          // +0x8AC
-    C_pnl_btn* send_8b0;          // +0x8B0
-    C_pnl_btn* cancel_8b4;        // +0x8B4
+    TListPanel* chat_8ac;          // +0x8AC
+    TButtonPanel* send_8b0;          // +0x8B0
+    TButtonPanel* cancel_8b4;        // +0x8B4
     void* field_8b8;              // +0x8B8
     void* label_8bc;              // +0x8BC
-    C_pnl_lst* taunts_8c0;        // +0x8C0
+    TListPanel* taunts_8c0;        // +0x8C0
     void* field_8c4;              // +0x8C4
-    T51E7F0Entry* shape_8c8;      // +0x8C8
-    T51E7F0Entry* shape_8cc;      // +0x8CC
+    TShape* shape_8c8;      // +0x8C8
+    TShape* shape_8cc;      // +0x8CC
     int players_8d0[8];           // +0x8D0
     int field_8f0;                // +0x8F0
     int field_8f4;                // +0x8F4
     int field_8f8;                // +0x8F8
-    C_vt61FD48_44D7E0(C_vt621F6C* parent);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    C_vt61FD48_44D7E0(TPanel* parent);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
     int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
-    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
                    int h, int a9, int a10, int id);
     int Text_4A4830(void* parent, void** out, char* text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);
-    int Check_4A4010(void* parent, C_pnl_btn** out, int x, int y, int w, int h, int a7, int a8);
-    int Edit_4A4CE0(void* parent, C_vt621F6C** out, char* font, int len, int a5, int x, int y,
+    int Check_4A4010(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
+    int Edit_4A4CE0(void* parent, TPanel** out, char* font, int len, int a5, int x, int y,
                     int w, int h, int a10, int a11, int a12, int a13);
-    void List_4A5230(void* parent, C_pnl_lst** out, int x, int y, int w, int h, int a7);
-    int Scroll_4A55F0(void** out, C_pnl_lst* list, int w);
+    void List_4A5230(void* parent, TListPanel** out, int x, int y, int w, int h, int a7);
+    int Scroll_4A55F0(void** out, TListPanel* list, int w);
     char* GetString_4A2140(int id, char* buf, int len);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void SetCurrChild_4A1DD0(TPanel* child);
     void SetInt_4A38F0(int v);
     void Toggle_44EA30();
 };
 MATCH_FUNC(0x44D7E0)
-C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
+C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     : B44D7E0_4B0F30("Send Message Dialog")
 {
     char name[256];
@@ -113,11 +113,11 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     field_8c4 = 0;
     field_89c = g_66bda4 & 0xff;
     shape_8cc = 0;
-    C_vt62D238* w = g_6645c4->world_41C;
-    shape_8c8 = new T51E7F0Entry("dlg_plbn.shp", 0xc63a);
+    RGE_Game_World* w = g_6645c4->world_41C;
+    shape_8c8 = new TShape("dlg_plbn.shp", 0xc63a);
     if (!shape_8c8)
         return;
-    shape_8cc = new T51E7F0Entry("btn_mute.slp", 0xc667);
+    shape_8cc = new TShape("btn_mute.slp", 0xc667);
     if (shape_8cc && !shape_8cc->valid_14) {
         delete shape_8cc;
         shape_8cc = 0;
@@ -271,7 +271,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(C_vt621F6C* parent)
     if (!Add_4A3D40(this, &send_8b0, 0x26e0, 0, 0x44, y, 0xc8, 0x1e, 0, 0, 0))
         return;
     send_8b0->SetHelp_4A21B0(0x7531, -1);
-    C_pnl_btn* esc = send_8b0;
+    TButtonPanel* esc = send_8b0;
     esc->hotkey_2a8 = 0x1b;
     esc->hotkeyShift_2ac = 0;
     esc->hotkeyCtrl_2b0 = 0;
@@ -407,9 +407,9 @@ extern char g_662be0[];
 // function-scope `char* cmd = buf` is copy-propagated (4).
 // 2026-12-21 (blk 4 -> MATCH): the world read through an inline accessor at all six sites
 // (scratchpad acc2 sweep; first site alone 2, the others alone 4).
-static inline C_vt62D238* World44E450() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World44E450() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x44E450)
-int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt61FD48::Notify_44E450(TPanel* who, int code, int a3, int a4)
 {
     char buf[68];
     int i;
@@ -495,7 +495,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             to_884[2]->SetState_F4(0);
             to_884[3]->SetState_F4(1);
         } else if (who == to_884[0]) {
-            C_vt622368* me = World44E450()->players_4c[World44E450()->curr_player_94];
+            RGE_Player* me = World44E450()->players_4c[World44E450()->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
@@ -508,7 +508,7 @@ int C_vt61FD48::Notify_44E450(C_vt621F6C* who, int code, int a3, int a4)
             Apply_44EB40();
             return 1;
         } else if (who == to_884[1]) {
-            C_vt622368* me = World44E450()->players_4c[World44E450()->curr_player_94];
+            RGE_Player* me = World44E450()->players_4c[World44E450()->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
                     int id = g_6645c4->Get_422210(players_8d0[i]);
@@ -610,7 +610,7 @@ void C_vt61FD48::Draw_44EBB0()
     Draw_4A2F40();
     if (!shape_8c8)
         return;
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     BeginDraw_28(0);
     if (no_icons_89c)
         return;

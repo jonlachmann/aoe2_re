@@ -67,11 +67,11 @@ C_vt62A70C_5888D0::C_vt62A70C_5888D0(int a, int b) : C_cluster_411D20(a, b)
 // (o unranked only for classes 9/0xA), not classes 1/0x2A, not a flagged
 // class-0x50 type, not type 0x32, unit +0x48 >= 2; class 0xA only type 0x7E.
 MATCH_FUNC(0x588B70)
-int C_vt62A70C::CanTarget_588B70(C_vt61CE24* o)
+int TribeTowerUnitAIModule::CanTarget_588B70(RGE_Action_Object* o)
 {
     if (!o)
         return 0;
-    C_vt61CE24* u = unit_04;
+    RGE_Action_Object* u = unit_04;
     if (!u->owner_0c->player_id)
         return 0;
     short c = o->master_08->cls_16;
@@ -79,7 +79,7 @@ int C_vt62A70C::CanTarget_588B70(C_vt61CE24* o)
         return 0;
     if (!o->owner_0c->player_id && c != 9 && c != 0xa)
         return 0;
-    if (o->master_08->type_04 == 0x50 && ((C_vt627428*)o)->field_21D)
+    if (o->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_21D)
         return 0;
     short id = o->master_08->id_10;
     if (id == 0x32)
@@ -95,7 +95,7 @@ int C_vt62A70C::CanTarget_588B70(C_vt61CE24* o)
 // the timer (4); else 0x201 goes to every group member of another player.
 // Everything then goes to the base handler 0x417A40.
 MATCH_FUNC(0x588C40)
-int C_vt62A70C::Notify_588C40(S62ANote* n, unsigned long t)
+int TribeTowerUnitAIModule::Notify_588C40(S62ANote* n, unsigned long t)
 {
     if (n->type_8 == 0x1f4) {
         if (n->p2_10 <= 0) {
@@ -105,8 +105,8 @@ int C_vt62A70C::Notify_588C40(S62ANote* n, unsigned long t)
         }
         if (unit_04->objects_24) {
             for (int i = 0; i < ((S62AList*)unit_04->objects_24)->n_4; i++) {
-                C_vt61CE24* m = ((S62AList*)unit_04->objects_24)->p_0[i];
-                if (((C_vt62B5A0*)m->owner_0c) != ((C_vt62B5A0*)unit_04->owner_0c))
+                RGE_Action_Object* m = ((S62AList*)unit_04->objects_24)->p_0[i];
+                if (((TRIBE_Player*)m->owner_0c) != ((TRIBE_Player*)unit_04->owner_0c))
                     m->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
             }
         }

@@ -11,8 +11,9 @@ public:
     void Init_40BCE0();
 };
 
-class C_vt6296A0 {
+// vtable 0x6296A0 (was C_vt6296A0)
+class TribeConstructionAIModule {
 public:
     void Init_550980();
-    C_vt6296A0* D_550930(int flags);   // 0x550930 scalar deleting dtor
+    TribeConstructionAIModule* D_550930(int flags);   // 0x550930 scalar deleting dtor
 };

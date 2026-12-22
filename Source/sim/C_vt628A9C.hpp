@@ -7,12 +7,12 @@
 #include "Function.hpp"
 #include "sim/TActionView.hpp"
 
-class C_vt628A9C : public C_vt61D2C0 {
+class C_vt628A9C : public RGE_Action {
 public:
     void Activate_547370(int unused);
     C_vt628A9C* D_546280(int flags);   // 0x546280 scalar deleting dtor
     void SetState_5463D0(unsigned char s);   // slot +0x5C
     char Update_5464C0();                    // slot +0x28
-    int Work_546720(C_vt61CE24* t, float x, float y, float z);  // slots +0x30/+0x34
+    int Work_546720(RGE_Action_Object* t, float x, float y, float z);  // slots +0x30/+0x34
     int Get_5477D0();
 };

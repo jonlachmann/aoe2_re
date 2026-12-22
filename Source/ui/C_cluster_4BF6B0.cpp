@@ -18,10 +18,10 @@ public:
 // width/height and the minus-one bounds, null zeroes them; clear the lists and
 // pools, register with the parent when a2 is set, else init the grid when a3.
 MATCH_FUNC(0x4BF1C0)
-C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
+RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::Init_4BF1C0(int a1, int a2, char a3)
 {
     *(int*)((char*)this) = 0x62363c;
-    field_04 = (C_cluster_4BF6B0*)a2;
+    field_04 = (RGE_RANDOM_MAP_MODULE*)a2;
     map = (void*)a1;
     if (a1)
     {
@@ -59,7 +59,7 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::Init_4BF1C0(int a1, int a2, char a3)
 
 // 0x4BF280 — scalar deleting destructor over the vtable 0x62363C view.
 MATCH_FUNC(0x4BF280)
-C_cluster_4BF6B0* C_cluster_4BF6B0::D_4BF280(int flags)
+RGE_RANDOM_MAP_MODULE* RGE_RANDOM_MAP_MODULE::D_4BF280(int flags)
 {
     D_4BF2A0();
     if (flags & 1)
@@ -71,13 +71,13 @@ C_cluster_4BF6B0* C_cluster_4BF6B0::D_4BF280(int flags)
 // payload through virtual slot +0, then unregister from the +0x04 owner
 // (freeing pools) or just clear them; both zero map/tiles/width/height.
 MATCH_FUNC(0x4BF2A0)
-void C_cluster_4BF6B0::D_4BF2A0()
+void RGE_RANDOM_MAP_MODULE::D_4BF2A0()
 {
     GridLink4BF6B0* l = children;
     *(int*)this = 0x62363c;
     while (l)
     {
-        C_cluster_4BF6B0* o = l->obj;
+        RGE_RANDOM_MAP_MODULE* o = l->obj;
         if (o)
             ((TVt4BF2A0*)o)->slot_00(1);
         l = children;
@@ -119,7 +119,7 @@ extern int __cdecl rand_5FCA45();
 extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 MATCH_FUNC(0x4BF310)
-char C_cluster_4BF6B0::Run_4BF310()
+char RGE_RANDOM_MAP_MODULE::Run_4BF310()
 {
     T4BF310Link* sorted = 0;
     T4BF310Link* n = (T4BF310Link*)children;
@@ -161,7 +161,7 @@ char C_cluster_4BF6B0::Run_4BF310()
 // 0x4BF410 — prepend a child object to the +0x08 GridLink list, returning
 // false for a null payload.
 MATCH_FUNC(0x4BF410)
-char C_cluster_4BF6B0::AddChild_4BF410(C_cluster_4BF6B0* obj)
+char RGE_RANDOM_MAP_MODULE::AddChild_4BF410(RGE_RANDOM_MAP_MODULE* obj)
 {
     if (!obj)
         return 0;
@@ -175,7 +175,7 @@ char C_cluster_4BF6B0::AddChild_4BF410(C_cluster_4BF6B0* obj)
 // 0x4BF450 — unlink the child GridLink whose +0 payload equals obj and free it.
 // `gone = children` (not `= n`) keeps the original's `mov eax,[edx+4]`.
 MATCH_FUNC(0x4BF450)
-char C_cluster_4BF6B0::Remove_4BF450(C_cluster_4BF6B0* obj)
+char RGE_RANDOM_MAP_MODULE::Remove_4BF450(RGE_RANDOM_MAP_MODULE* obj)
 {
     GridLink4BF6B0* gone = 0;
     GridLink4BF6B0* n = children;
@@ -216,7 +216,7 @@ char C_cluster_4BF6B0::Remove_4BF450(C_cluster_4BF6B0* obj)
 // addresses (+0x2C), the width*height 0x18 nodes (+0x30) and their row
 // pointers (+0x34); stamp each node +0/+4 with the column/row index.
 MATCH_FUNC(0x4BF4B0)
-void C_cluster_4BF6B0::InitGrid_4BF4B0()
+void RGE_RANDOM_MAP_MODULE::InitGrid_4BF4B0()
 {
     int i;
     int j;
@@ -240,7 +240,7 @@ void C_cluster_4BF6B0::InitGrid_4BF4B0()
 
 // 0x4BF590 — free and zero the four pooled pointers at +0x28..+0x34.
 MATCH_FUNC(0x4BF590)
-void C_cluster_4BF6B0::Clear_4BF590()
+void RGE_RANDOM_MAP_MODULE::Clear_4BF590()
 {
     if (pool_28)
         sub_5F90B0(pool_28);
@@ -257,14 +257,14 @@ void C_cluster_4BF6B0::Clear_4BF590()
 }
 
 MATCH_FUNC(0x4BF5F0)
-void C_cluster_4BF6B0::Propagate_4BF5F0()
+void RGE_RANDOM_MAP_MODULE::Propagate_4BF5F0()
 {
     for (GridLink4BF6B0* l = children; l; l = l->next)
         l->obj->SetMap_4BF610(map);
 }
 
 MATCH_FUNC(0x4BF610)
-void C_cluster_4BF6B0::SetMap_4BF610(void* m)
+void RGE_RANDOM_MAP_MODULE::SetMap_4BF610(void* m)
 {
     map = m;
     if (m) {
@@ -287,7 +287,7 @@ void C_cluster_4BF6B0::SetMap_4BF610(void* m)
 // 0x4BF670 — copy the four +0x28/+0x2C/+0x30/+0x34 pool pointers through the
 // four out pointers when each out argument is non-null.
 MATCH_FUNC(0x4BF670)
-void C_cluster_4BF6B0::GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF6B0*** a4)
+void RGE_RANDOM_MAP_MODULE::GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF6B0*** a4)
 {
     if (a1)
         *a1 = pool_28;
@@ -300,7 +300,7 @@ void C_cluster_4BF6B0::GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF
 }
 
 MATCH_FUNC(0x4BF6B0)
-void C_cluster_4BF6B0::InitNode_4BF6B0(int* out)
+void RGE_RANDOM_MAP_MODULE::InitNode_4BF6B0(int* out)
 {
     *out = -1;
     *(int*)((char*)out + 4) = -1;
@@ -312,7 +312,7 @@ void C_cluster_4BF6B0::InitNode_4BF6B0(int* out)
 }
 
 MATCH_FUNC(0x4BF700)
-void C_cluster_4BF6B0::Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, float key)
+void RGE_RANDOM_MAP_MODULE::Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, float key)
 {
     GridNode4BF6B0* n = &rows[y][x];
     Unlink_4BF810(n);
@@ -333,7 +333,7 @@ void C_cluster_4BF6B0::Push_4BF700(GridNode4BF6B0* head, int x, int y, int c, fl
 }
 
 MATCH_FUNC(0x4BF790)
-GridNode4BF6B0* C_cluster_4BF6B0::Pop_4BF790(GridNode4BF6B0* head, int* a, int* b, int* c)
+GridNode4BF6B0* RGE_RANDOM_MAP_MODULE::Pop_4BF790(GridNode4BF6B0* head, int* a, int* b, int* c)
 {
     GridNode4BF6B0* n = head->next;
     if (!n)
@@ -346,7 +346,7 @@ GridNode4BF6B0* C_cluster_4BF6B0::Pop_4BF790(GridNode4BF6B0* head, int* a, int* 
 }
 
 MATCH_FUNC(0x4BF7D0)
-void C_cluster_4BF6B0::Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n)
+void RGE_RANDOM_MAP_MODULE::Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n)
 {
     if (n->next || n->prev)
         Unlink_4BF810(n);
@@ -358,7 +358,7 @@ void C_cluster_4BF6B0::Insert_4BF7D0(GridNode4BF6B0* after, GridNode4BF6B0* n)
 }
 
 MATCH_FUNC(0x4BF810)
-void C_cluster_4BF6B0::Unlink_4BF810(GridNode4BF6B0* n)
+void RGE_RANDOM_MAP_MODULE::Unlink_4BF810(GridNode4BF6B0* n)
 {
     if (n->prev)
         n->prev->next = n->next;
@@ -369,7 +369,7 @@ void C_cluster_4BF6B0::Unlink_4BF810(GridNode4BF6B0* n)
 }
 
 MATCH_FUNC(0x4BF840)
-void C_cluster_4BF6B0::ClearLinks_4BF840()
+void RGE_RANDOM_MAP_MODULE::ClearLinks_4BF840()
 {
     for (int y = 0; y < height; y++)
         for (int x = 0; x < width; x++) {
@@ -381,7 +381,7 @@ void C_cluster_4BF6B0::ClearLinks_4BF840()
 // 0x4BF6E0 — detach the node from the list headed by its owner: clear the
 // successor's prev link and the node's next link.
 MATCH_FUNC(0x4BF6E0)
-void C_cluster_4BF6B0::Detach_4BF6E0(GridNode4BF6B0* n)
+void RGE_RANDOM_MAP_MODULE::Detach_4BF6E0(GridNode4BF6B0* n)
 {
     GridNode4BF6B0* q = n->next;
     if (q != 0)
@@ -394,7 +394,7 @@ void C_cluster_4BF6B0::Detach_4BF6E0(GridNode4BF6B0* n)
 // 0x4BF980 — compute one placement through 4BF9D0 on a freshly initialised
 // 0x18 node, detach the node from the caller's list, return the 4BF9D0 result.
 MATCH_FUNC(0x4BF980)
-char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a5)
+char RGE_RANDOM_MAP_MODULE::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a5)
 {
     GridNode4BF6B0 node;
     InitNode_4BF6B0((int*)&node);
@@ -440,7 +440,7 @@ char C_cluster_4BF6B0::FindPathOnce_4BF980(int a1, int a2, int a3, int a4, int a
 // one rr pick more in the original between the last diagonal's `*BF_PY = ny` and `if (n->next)` (a named
 // next pointer, dx/dy order, the sqrt sum order: no change).
 WIP_FUNC(0x4BF9D0)
-char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
+char RGE_RANDOM_MAP_MODULE::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3, int a4, int a5)
 {
     int ny;
     float g = 0;
@@ -699,7 +699,7 @@ char C_cluster_4BF6B0::FindPath_4BF9D0(GridNode4BF6B0* n, int a1, int a2, int a3
 // Row pointer in the outer for (init `p = &tiles[y0][x0], yy = y0`, step
 // `yy++, p = &tiles[yy][x0]`) as in 0x4C2790, three separate early returns.
 MATCH_FUNC(0x4C26C0)
-char C_cluster_4BF6B0::CheckBox_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius)
+char RGE_RANDOM_MAP_MODULE::CheckBox_4C26C0(int x, int y, unsigned char terrain, unsigned char elevation, int radius)
 {
     MapTile4BF6B0* p;
     int xi;
@@ -798,7 +798,7 @@ float __stdcall Scale3_4C2A00(int a1, int a2, int a3)
 // equal the two arguments while the occupancy byte is zero, appending each
 // cell node to head; then propagate the head list through 4BF890.
 MATCH_FUNC(0x4C2A20)
-void C_cluster_4BF6B0::CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation)
+void RGE_RANDOM_MAP_MODULE::CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char terrain, unsigned char elevation)
 {
     for (int y = 0; y < height; y++)
     {
@@ -816,7 +816,7 @@ void C_cluster_4BF6B0::CollectCells_4C2A20(GridNode4BF6B0* head, unsigned char t
 // clamp x0/y0 to 0, x1 to width-1, then walk y0..x1 rows and x0..x1 columns
 // (the original reuses x1 as the row bound) and call Unlink_4BF810.
 MATCH_FUNC(0x4C2AD0)
-void C_cluster_4BF6B0::UnlinkSquare_4C2AD0(int x, int y, int r)
+void RGE_RANDOM_MAP_MODULE::UnlinkSquare_4C2AD0(int x, int y, int r)
 {
     int x0 = x - r;
     int y0 = y - r;
@@ -865,7 +865,7 @@ extern float g_61c588;   // 0.5f
 // spilled byte-offset IV (LFTR, cmp 0x978); ours a down-counter. bn = &nodes[k+1].next
 // (this/a1 swap), full indexing (33), unsigned k (14), &nodes[k] < end bound (19).
 WIP_FUNC(0x4BF890)
-void C_cluster_4BF6B0::TestShuffle_4BF890(GridNode4BF6B0* a1)
+void RGE_RANDOM_MAP_MODULE::TestShuffle_4BF890(GridNode4BF6B0* a1)
 {
     GridNode4BF6B0 nodes[100];
     int k;
@@ -900,7 +900,7 @@ void C_cluster_4BF6B0::TestShuffle_4BF890(GridNode4BF6B0* a1)
 // bounds to 0 and the upper bounds to width-1/height-1, then for each row walk
 // the cell nodes from x0..x1 through Unlink_4BF810, stepping a node 0x18.
 MATCH_FUNC(0x4C4100)
-void C_cluster_4BF6B0::UnlinkSquare2_4C4100(int a1, int a2, int a3)
+void RGE_RANDOM_MAP_MODULE::UnlinkSquare2_4C4100(int a1, int a2, int a3)
 {
     int x0 = a1 - a3;
     int y0 = a2 - a3;
@@ -931,7 +931,7 @@ void C_cluster_4BF6B0::UnlinkSquare2_4C4100(int a1, int a2, int a3)
 // Matched by: two separate link stores (+0x10 first), x0/y0/x1/y1 in that
 // order, and one `c = &rows[y][x]` local passed to Insert and kept as p.
 MATCH_FUNC(0x4C3DB0)
-void C_cluster_4BF6B0::CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5)
+void RGE_RANDOM_MAP_MODULE::CollectOccupied_4C3DB0(GridNode4BF6B0* head, int a2, int a3, int a4, int a5)
 {
     head->next = 0;
     head->prev = 0;
@@ -1067,7 +1067,7 @@ public:
 };
 
 MATCH_FUNC(0x4C4C00)
-void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
+void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
     GridNode4BF6B0 node;
@@ -1130,7 +1130,7 @@ void C_cluster_4BF6B0::M_4C4C00(int a1, int a2, int a3, int a4)
 // +0x2C cell, then pushes each of the four neighbours inside the radius-
 // a1->size_18 box that the tile's slot 0x24 accepts, keyed by rand().
 MATCH_FUNC(0x4C4DD0)
-void C_cluster_4BF6B0::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
+void RGE_RANDOM_MAP_MODULE::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
 {
     S4C4C00Target* tgt = (S4C4C00Target*)a1;
     S4C4C00Obj* obj = (S4C4C00Obj*)a4;

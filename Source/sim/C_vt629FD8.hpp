@@ -4,11 +4,12 @@
 
 #include "Function.hpp"
 
-class C_vt61CE24;
+class RGE_Action_Object;
 struct T5849E0Obj;   // TU-local record view in sim/C_vt629FD8.cpp
 struct Msg584AC0;    // TU-local message view in sim/C_vt629FD8.cpp
 
-class C_vt629FD8 {
+// vtable 0x629FD8 (was C_vt629FD8)
+class TribePredatorUnitAIModule {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
     virtual void m_10(); virtual void m_14(); virtual void m_18();
@@ -21,7 +22,7 @@ public:
     virtual void V_54(int a);          // +0x54
     virtual int V_58(int id, int f);   // +0x58
 
-    C_vt61CE24* unit_04;             // +0x04
+    RGE_Action_Object* unit_04;             // +0x04
     char pad_08[0x34 - 8];
     int target_34;                   // +0x34
     char pad_38[0x13c - 0x38];

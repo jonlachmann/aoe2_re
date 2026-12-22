@@ -99,7 +99,7 @@ MATCH_FUNC(0x546350)
 C_vt628A9C_546350::~C_vt628A9C_546350()
 {
     if (unit_08->Get_52BDA0()) {
-        C_vt61CE24* u = (C_vt61CE24*)unit_08;
+        RGE_Action_Object* u = (RGE_Action_Object*)unit_08;
         u->M_407BF0(u->id_04, u->id_04, 0x1fa, 0x277, 0, 0);
     }
 }
@@ -111,7 +111,7 @@ C_vt628A9C_546350::~C_vt628A9C_546350()
 #ifndef MATCHED_NATIVE
 class T5463D0Move {
 public:
-    T5463D0Move(C_vt61CE24* unit, C_vt61CE24* target, int a3, int a4);
+    T5463D0Move(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -122,7 +122,7 @@ void C_vt628A9C::SetState_5463D0(unsigned char s)
     state_0c = s;
     if (s == 4) {
         if (target_10 && target_10->master_08->id_10 == 0x68) {
-            T5463D0Move* a = new T5463D0Move(actor_08, ((C_vt61CE24*)target_10), 0, Get_5477D0());
+            T5463D0Move* a = new T5463D0Move(actor_08, ((RGE_Action_Object*)target_10), 0, Get_5477D0());
             if (!a) {
                 SetState_4015F0(0xd);
                 return;
@@ -163,7 +163,7 @@ public:
     virtual void t12(); virtual void t13();
     virtual void Attach_E0(void* t, int a2);                                  // +0xE0
 };
-class T5464C0Map { public: char pad_00[0x660]; C_cluster_51FB60* snd_660; };
+class T5464C0Map { public: char pad_00[0x660]; RGE_Sound* snd_660; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T5464C0World
 class T5464C0Res { public: char pad_00[0x1f4]; int f1f4; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -172,11 +172,11 @@ class T5464C0Res { public: char pad_00[0x1f4]; int f1f4; };
 MATCH_FUNC(0x5464C0)
 char C_vt628A9C::Update_5464C0()
 {
-    if (targetId_18 != -1 && !((C_vt627094*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
+    if (targetId_18 != -1 && !((RGE_Static_Object*)actor_08)->owner_0c->world_8c->GetObject_5EA420(targetId_18))
         SetTarget_402960(0);
-    if (target2Id_1C != -1 && !((C_vt627094*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
+    if (target2Id_1C != -1 && !((RGE_Static_Object*)actor_08)->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && ((C_vt61CE24*)target_10)->object_state_48 >= 7)
+    if (target_10 && ((RGE_Action_Object*)target_10)->object_state_48 >= 7)
         SetTarget_402960(0);
     if (target2_14 && target2_14->object_state_48 >= 7)
         SetTarget2_409B50(0);
@@ -187,7 +187,7 @@ char C_vt628A9C::Update_5464C0()
             break;
         }
         if (timer_2C < 0.0) {
-            timer_2C += ((C_vt627094*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+            timer_2C += ((RGE_Static_Object*)actor_08)->owner_0c->world_8c->delta_sec_a8;
             if (timer_2C > 0.0) {
                 timer_2C = 0;
                 SetState_4015F0(4);
@@ -211,16 +211,16 @@ char C_vt628A9C::Update_5464C0()
         break;
     case 6:
         if (target_10) {
-            C_vt627094* u = actor_08;
+            RGE_Static_Object* u = actor_08;
             T5464C0Fx* fx = (*((T5464C0Fx**)u->owner_0c->world_8c->players_4c))->Spawn_A4(0x11d, u->world_x_38, u->world_y_3c, u->world_z_40, 0);
             fx->Attach_E0(target_10, 0);
             int x, y;
             if (actor_08->SoundPos_52C240(&x, &y)) {
-                C_cluster_51FB60* s = ((T5464C0Map*)((C_vt627094*)actor_08)->owner_0c->world_8c->sounds_3c)->snd_660;
+                RGE_Sound* s = ((T5464C0Map*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->sounds_3c)->snd_660;
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
             }
-            actor_08->SetType_408010((C_vt621200*)(((T5464C0Res*)((C_vt627094*)actor_08)->owner_0c->masters_74)->f1f4));
+            actor_08->SetType_408010((C_vt621200*)(((T5464C0Res*)((RGE_Static_Object*)actor_08)->owner_0c->masters_74)->f1f4));
         }
         break;
     case 1:
@@ -238,10 +238,10 @@ char C_vt628A9C::Update_5464C0()
 // otherwise code 0xD and 0.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x546720)
-int C_vt628A9C::Work_546720(C_vt61CE24* t, float x, float y, float z)
+int C_vt628A9C::Work_546720(RGE_Action_Object* t, float x, float y, float z)
 {
     if (t && t->master_08->id_10 == 0x68) {
-        if (t == ((C_vt61CE24*)target_10))
+        if (t == ((RGE_Action_Object*)target_10))
             return 1;
         SetTarget_402960(t);
         SetState_4015F0(4);

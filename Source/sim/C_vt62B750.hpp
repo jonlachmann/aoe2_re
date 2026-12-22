@@ -8,12 +8,13 @@
 
 // Player-derived (the 0x5A46A0 override ends in the player's 0x4AC440):
 // C_vt62B5A0 owns +0x00..+0x1C34, this class adds the +0x1C34 list/timing tail.
-class C_vt62D238;
+class RGE_Game_World;
 struct S622368Ent;
 class T62B750List;
 
 // engine: TRIBE_Gaia (player type 2)
-class C_vt62B750 : public C_vt62B5A0 {
+// vtable 0x62B750 (was C_vt62B750)
+class TRIBE_Gaia : public TRIBE_Player {
 public:
     float time_1C34;              // +0x1C34 accumulated world seconds (0x5A46A0)
     int field_1C38;               // +0x1C38
@@ -49,5 +50,5 @@ public:
     void Update_5A46A0();                                  // 0x5A46A0
     void Added_5A46E0(S622368Ent* e, int a2, int a3);      // 0x5A46E0
     void Removed_5A4750(S622368Ent* e, int a2, int a3, int a4); // 0x5A4750
-    C_vt62B750* D_5A4330(int flags);   // 0x5A4330 scalar deleting dtor
+    TRIBE_Gaia* D_5A4330(int flags);   // 0x5A4330 scalar deleting dtor
 };

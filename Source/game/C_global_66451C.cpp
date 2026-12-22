@@ -13,7 +13,7 @@
 // 0x425490 — reset both record tables (0x437410), clear the turn, close the
 // +0x1650 dialog (0x4254F0).
 MATCH_FUNC(0x425490)
-void C_global_66451C::M_425490()
+void TCommunications_Handler::M_425490()
 {
     if (cmdQueue_15e8)
         cmdQueue_15e8->M_437410();
@@ -25,7 +25,7 @@ void C_global_66451C::M_425490()
 
 // 0x4254D0 — +0x1528 defaults to 1.
 MATCH_FUNC(0x4254D0)
-void C_global_66451C::M_4254D0()
+void TCommunications_Handler::M_4254D0()
 {
     if (this->field_1528 == 0)
         this->field_1528 = 1;
@@ -33,7 +33,7 @@ void C_global_66451C::M_4254D0()
 
 // 0x4254F0 — close the +0x1650 dialog when +0x1528 is set, then 0x430A70.
 MATCH_FUNC(0x4254F0)
-void C_global_66451C::M_4254F0()
+void TCommunications_Handler::M_4254F0()
 {
     if (field_1528) {
         field_1528 = 0;
@@ -50,7 +50,7 @@ void C_global_66451C::M_4254F0()
 typedef int (__cdecl *Sprintf3_425530)(char* buf, const char* fmt, int a, char* b, char* c);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);  // sprintf
 MATCH_FUNC(0x425530)
-char* C_global_66451C::PlayerLabel_425530(int player)
+char* TCommunications_Handler::PlayerLabel_425530(int player)
 {
     char* s = text_fc5;
     ((Sprintf3_425530)sub_5FCE14)(s, "[%d] %s - %s", player, (char*)PlayerName_42DB70(player), PlayerStateText_425570(player));
@@ -60,7 +60,7 @@ char* C_global_66451C::PlayerLabel_425530(int player)
 // 0x425570 — player state string (ids 0x4B0..0x4B4) into the 0x665320 buffer.
 extern char g_665320[0x20];
 MATCH_FUNC(0x425570)
-char* C_global_66451C::PlayerStateText_425570(int player)
+char* TCommunications_Handler::PlayerStateText_425570(int player)
 {
     if (IsComputerPlayer_42D650(player)) {
         g_6645c4->GetString_41C920(0x4b1, g_665320, 0x20);
@@ -87,12 +87,12 @@ char* C_global_66451C::PlayerStateText_425570(int player)
 extern "C" void* cv_s47_15fc;
 extern "C" int cv_ui_425650;
 MATCH_FUNC(0x425650)
-void C_global_66451C::M_425650(int a1)
+void TCommunications_Handler::M_425650(int a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_425650;
-    ((Sc439CB0*)cv_s47_15fc)->SetInt_43A0A0(a1);
-    ((Sc439CB0*)cv_s47_15fc)->SetInt_43A090(a1);
+    ((TSyncChecker*)cv_s47_15fc)->SetInt_43A0A0(a1);
+    ((TSyncChecker*)cv_s47_15fc)->SetInt_43A090(a1);
 #else
     this->syncCheck_15fc->SetInt_43A0A0(a1);
     this->syncCheck_15fc->SetInt_43A090(a1);
@@ -102,11 +102,11 @@ void C_global_66451C::M_425650(int a1)
 // Comm-object members that forward an int arg to a field-owned object.
 extern "C" int cv_ui_425680;
 MATCH_FUNC(0x425680)
-void C_global_66451C::M_425680(int a1)
+void TCommunications_Handler::M_425680(int a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_425680;
-    ((Sc439CB0*)cv_s47_15fc)->SetInt_43A0B0(a1);
+    ((TSyncChecker*)cv_s47_15fc)->SetInt_43A0B0(a1);
 #else
     syncCheck_15fc->SetInt_43A0B0(a1);
 #endif
@@ -115,11 +115,11 @@ void C_global_66451C::M_425680(int a1)
 extern "C" void* cv_s47_15f8;
 extern "C" int cv_ui_4256a0;
 MATCH_FUNC(0x4256A0)
-void C_global_66451C::M_4256A0(int a1)
+void TCommunications_Handler::M_4256A0(int a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_4256a0;
-    ((S438120*)cv_s47_15f8)->SetInt_438620(a1);
+    ((TCommSpeedControl*)cv_s47_15f8)->SetInt_438620(a1);
 #else
     turnTiming_15f8->SetInt_438620(a1);
 #endif
@@ -127,7 +127,7 @@ void C_global_66451C::M_4256A0(int a1)
 
 // 0x4256C0 — first (+0x2006) and last (+0x2004) used player slots.
 MATCH_FUNC(0x4256C0)
-int C_global_66451C::UpdatePlayerRange_4256C0()
+int TCommunications_Handler::UpdatePlayerRange_4256C0()
 {
     word_2004 = 0;
     word_2006 = count_12d8 + 1;
@@ -220,7 +220,7 @@ extern int g_669558;
 typedef void (__cdecl *Log13Fn_426110)(int h, const char* s, int i, int ser, int len,
     int a, int b, int c, int d, int e, int f, int g, int h2);
 MATCH_FUNC(0x426110)
-void C_global_66451C::M_426110()
+void TCommunications_Handler::M_426110()
 {
     AbortTransfers_431680();
     M_42BF00();
@@ -231,7 +231,7 @@ void C_global_66451C::M_426110()
     ClearReceivingFile_430A70();
     delete (V426110*)log_160c;
     if (cmdLog_1610) {
-        C_cluster_423AC0* r = cmdLog_1610;
+        TCommandLog* r = cmdLog_1610;
         r->Close_4240E0();
         sub_5F90B0(r);
     }
@@ -284,7 +284,7 @@ struct Msg4262E0 {
     unsigned int turn;
 };
 MATCH_FUNC(0x4262E0)
-void C_global_66451C::KillAnyMissingPlayers_4262E0()
+void TCommunications_Handler::KillAnyMissingPlayers_4262E0()
 {
     for (unsigned int i = 1; i <= count_12d8; i++) {
         if (IsHumanPlayer_42D610(i)) {
@@ -311,7 +311,7 @@ void C_global_66451C::KillAnyMissingPlayers_4262E0()
 
 // 0x4263E0 — forward to the +0x15E8 record table (0x437520).
 MATCH_FUNC(0x4263E0)
-int C_global_66451C::QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
+int TCommunications_Handler::QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
     return cmdQueue_15e8->Add_437520(a1, a2, a3, a4, a5, a6, a7);
 }
@@ -324,7 +324,7 @@ int C_global_66451C::QueueCommand_4263E0(int a1, int a2, int a3, int a4, unsigne
 // 0x4243A0 rejects resets the settings (0x4241B0) and shows string 0x2333.
 // Stores the world time at +0x1614 and returns the result.
 MATCH_FUNC(0x426420)
-int C_global_66451C::CheckSettings_426420()
+int TCommunications_Handler::CheckSettings_426420()
 {
 #ifndef MATCHED_NATIVE
     int result = 0;
@@ -335,10 +335,10 @@ int C_global_66451C::CheckSettings_426420()
         int d;
         int r = cmdLog_1610->ReadCommand_424430(&result, &b, &d);
         if (r != 1) {
-            C_cluster_423AC0* s = cmdLog_1610;
+            TCommandLog* s = cmdLog_1610;
             strcpy(buf, s->text_420);
             if (r == 2) {
-                C_vt622060* p = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
+                TEasy_Panel* p = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
                 if (p)
                     p->MessageBoxId_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
                 cmdLog_1610->ClosePlayback_4242F0();
@@ -366,7 +366,7 @@ int C_global_66451C::CheckSettings_426420()
     if (result && cmdLog_1610->recording_0 > 0) {
         if (!cmdLog_1610->WriteCommand_4243A0(result, b, t)) {
             cmdLog_1610->CloseRecord_4241B0();
-            C_vt622060* p = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
+            TEasy_Panel* p = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
             if (p)
                 p->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
         }
@@ -398,7 +398,7 @@ struct IDP427120 {
 
 // 0x426600 — 0x426620 with a zero third argument.
 MATCH_FUNC(0x426600)
-int C_global_66451C::NewCommand_426600(int a1, int a2, int a3)
+int TCommunications_Handler::NewCommand_426600(int a1, int a2, int a3)
 {
     return NewCommand_426620(a1, a2, 0, a3);
 }
@@ -408,7 +408,7 @@ int C_global_66451C::NewCommand_426600(int a1, int a2, int a3)
 // the +0x15E8 table for turn +0x10C8 + the +0x1E70 offset (0x4263E0). The
 // turn local keeps its sum ahead of the 0x437880 call, as in the original.
 MATCH_FUNC(0x426620)
-int C_global_66451C::NewCommand_426620(int a1, int a2, int a3, int a4)
+int TCommunications_Handler::NewCommand_426620(int a1, int a2, int a3, int a4)
 {
     if (multiplayer_10e4) {
         long hr = TxMessage_42BAF0(0, 0x3e, a1, a2, 0);
@@ -421,7 +421,7 @@ int C_global_66451C::NewCommand_426620(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4266B0)
-void C_global_66451C::M_4266B0(int a1)
+void TCommunications_Handler::M_4266B0(int a1)
 {
     syncCheck_15fc->SetInt_43A070(a1);
 }
@@ -437,7 +437,7 @@ public:
 extern int g_66450c;
 typedef void (__cdecl *Log4Fn_4266D0)(int h, int lvl, const char* fmt, int v);
 MATCH_FUNC(0x4266D0)
-void C_global_66451C::ResetSaveChecksum_4266D0()
+void TCommunications_Handler::ResetSaveChecksum_4266D0()
 {
     saveChecksum_20f8 = 0x2a;
     ((Log4Fn_4266D0)sub_4378C0)(log_160c, 6, "SaveGameChecksum set to %d", 0x2a);
@@ -565,7 +565,7 @@ public:
 // original), `int me = GetMe()` (SIB order), the CanSave fail as an else-arm return
 // (shares the original's `return 0` block) and its out value in its own local `n`
 // (the new() temp then packs into flag's slot).
-static inline C_scr_game* Scr426740() { return g_6645c4->field_149c; }
+static inline TRIBE_Screen_Game* Scr426740() { return g_6645c4->field_149c; }
 MATCH_FUNC(0x426740)
 int S426740::StartTurn_426740(unsigned int arg)
 {
@@ -738,7 +738,7 @@ int S426740::StartTurn_426740(unsigned int arg)
 // 0x426F10 — count a vote (+0x46B8, logged) and mark slots 1..8 of the
 // +0x4738 dialog state.
 MATCH_FUNC(0x426F10)
-void C_global_66451C::IncrementVoteCount_426F10()
+void TCommunications_Handler::IncrementVoteCount_426F10()
 {
     ((Log4Fn_4266D0)sub_4378C0)(log_160c, 1, "Incrementing vote count to %d", ++voteCount_46b8);
     for (int i = 1; i <= 8; i++)
@@ -758,7 +758,7 @@ extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long lcid
 extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long lcid, unsigned long flags,
     const void* time, const char* fmt, char* out, int n);
 MATCH_FUNC(0x426F50)
-void C_global_66451C::MakeSaveName_426F50(char* buf, char* name, int a3)
+void TCommunications_Handler::MakeSaveName_426F50(char* buf, char* name, int a3)
 {
     int t;
     char ext[0x104];
@@ -789,7 +789,7 @@ void C_global_66451C::MakeSaveName_426F50(char* buf, char* name, int a3)
 typedef void (__cdecl *Log9Fn_427080)(int h, const char* fmt, int a, int b, int c,
                                       int d, int e, int f, int g);
 MATCH_FUNC(0x427080)
-void C_global_66451C::Trace_427080(int ser, int from, int exec_turn,
+void TCommunications_Handler::Trace_427080(int ser, int from, int exec_turn,
                                    unsigned char cmd, unsigned char seq)
 {
     if (gtdEnabled_1dcc)
@@ -805,7 +805,7 @@ extern int g_665344;
 typedef int (__cdecl *Sprintf7Fn_4270D0)(char* buf, const char* fmt, int a, int b,
                                          int c, int d, int e);
 MATCH_FUNC(0x4270D0)
-char* C_global_66451C::Stats_4270D0()
+char* TCommunications_Handler::Stats_4270D0()
 {
     g_664F20[0] = 0;
     ((Sprintf7Fn_4270D0)sub_5FCE14)(g_664F20, "%ld,%ld,%ld,%ld,%ld",
@@ -815,7 +815,7 @@ char* C_global_66451C::Stats_4270D0()
 }
 #endif
 MATCH_FUNC(0x427120)
-void C_global_66451C::ReceivePump_427120()
+void TCommunications_Handler::ReceivePump_427120()
 {
     if (multiplayer_10e4 == 0)
         return;
@@ -847,7 +847,7 @@ void C_global_66451C::ReceivePump_427120()
 
 // 0x4271C0 — flag +0x12A8, run the world's 0x5CD6B0 after turn 7, then pump.
 MATCH_FUNC(0x4271C0)
-void C_global_66451C::M_4271C0()
+void TCommunications_Handler::M_4271C0()
 {
     shuttingDown_12a8 = 1;
     if (g_6645c4->world_41C && turn_10c8 > 7)
@@ -882,7 +882,7 @@ extern int g_669558;
 typedef void (__cdecl *Log3Fn_427200)(int h, const char* fmt, unsigned long v);
 typedef void (__cdecl *Log4Fn_427200)(int h, const char* fmt, unsigned long a, int b);
 MATCH_FUNC(0x427200)
-void C_global_66451C::ReceiveMessages_427200()
+void TCommunications_Handler::ReceiveMessages_427200()
 {
     int from = 0;
     int to = 0;
@@ -940,7 +940,7 @@ void C_global_66451C::ReceiveMessages_427200()
 // 0x427410 — in a session, ping (0x427490) every live remote slot not heard
 // from for 8 s, or all of them when a1 is set.
 MATCH_FUNC(0x427410)
-void C_global_66451C::PingIdlePlayers_427410(int a1)
+void TCommunications_Handler::PingIdlePlayers_427410(int a1)
 {
     if (multiplayer_10e4) {
         unsigned long now = timeGetTime();
@@ -961,7 +961,7 @@ struct Msg664F18 {
 };
 extern Msg664F18 g_664f18;
 MATCH_FUNC(0x427490)
-int C_global_66451C::SendPing_427490(int player)
+int TCommunications_Handler::SendPing_427490(int player)
 {
     unsigned long now = timeGetTime();
     g_664f18.type = '1';
@@ -999,7 +999,7 @@ typedef void (__cdecl *Log3Fn_427550)(int h, int lvl, const char* s);
 
 // 0x427510 — raw DirectPlay Send unless +0x470C (drop) is set (then 0).
 MATCH_FUNC(0x427510)
-long C_global_66451C::Send_427510(int from, int to, unsigned long flags, void* data, unsigned long size)
+long TCommunications_Handler::Send_427510(int from, int to, unsigned long flags, void* data, unsigned long size)
 {
     long hr = 0;
     if (!dropRx_470c)
@@ -1010,7 +1010,7 @@ long C_global_66451C::Send_427510(int from, int to, unsigned long flags, void* d
 // 0x427550 — FastTX: Send `size` bytes from the local id to `to`, counting
 // +0x4718; refuses self-sends and a missing local id (E_FAIL).
 MATCH_FUNC(0x427550)
-int C_global_66451C::FastSend_427550(int to, char* buf, int size, int a4, int a5, int a6)
+int TCommunications_Handler::FastSend_427550(int to, char* buf, int size, int a4, int a5, int a6)
 {
     if (to == g_665348) {
         ((Log2Fn_427550)sub_4378C0)(g_669558, "No send-to-self FastTX");
@@ -1067,7 +1067,7 @@ extern int g_66535c;                   // current message length
 #endif
 // 2026-12-21 (wave 4, 6): need/rest/sz locals, slot pointers to h.size/h.data, size - 0x20c compare: 6..7.
 WIP_FUNC(0x427600)
-int C_global_66451C::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
+int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf, int from, int to, int a5)
 {
 #ifndef MATCHED_NATIVE
     int p;
@@ -1408,7 +1408,7 @@ typedef void (__cdecl *Log4Fn_4284B0)(int h, const char* s, int a, int b);
 typedef void (__cdecl *Log5Fn_4284B0)(int h, int lvl, const char* s, int a, int b);
 typedef void (__cdecl *Log3sFn_4284B0)(int a, int b, char* s);
 MATCH_FUNC(0x4284B0)
-int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type,
+int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, int player, int a3, unsigned char type,
                                                   unsigned char sub, char* data, int len, int from, int to)
 {
     int me = 0;
@@ -1472,7 +1472,7 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
         int taunt = sub_5FD067(data + 0x11);
         for (unsigned int i = 1; i <= count_12d8; i++) {
             if ((IsComputerPlayer_42D650(i) || IsHumanPlayer_42D610(i)) && data[i + 1] == 'Y') {
-                C_vt62C9CC* w = (C_vt62C9CC*)g_6645c4->world_41C;
+                TRIBE_World* w = (TRIBE_World*)g_6645c4->world_41C;
                 if (w && w->script_1f8 && i) {
                     if (taunt)
                         sub_55A0E0(player, i, taunt);
@@ -1544,15 +1544,15 @@ int C_global_66451C::EvaluatePlayerMessage_4284B0(unsigned long size, int player
 // close-game dialog (state 4) first.
 #include "gfx/C_vt6203EC.hpp"
 MATCH_FUNC(0x428AA0)
-void C_global_66451C::SetStopTurn_428AA0(int player, int turn)
+void TCommunications_Handler::SetStopTurn_428AA0(int player, int turn)
 {
     if (closeDlg_206c)
-        ((C_vt6203EC*)closeDlg_206c)->SetVote_45C2F0(player, 4);
+        ((TRIBE_Dialog_Vote*)closeDlg_206c)->SetVote_45C2F0(player, 4);
     stopTurn_13bc[player] = turn;
 }
 
 MATCH_FUNC(0x428AE0)
-int C_global_66451C::Get_428AE0(int index)
+int TCommunications_Handler::Get_428AE0(int index)
 {
     return *(int*)((char*)this + 0x13bc + index * 4);
 }
@@ -1561,7 +1561,7 @@ int C_global_66451C::Get_428AE0(int index)
 // turn 6 with no stop turns pending and no other live player, post 0x17C5.
 typedef void (__cdecl *Log4Fn_428AF0)(int h, const char* fmt, int a, int b);
 MATCH_FUNC(0x428AF0)
-void C_global_66451C::CheckPlayerStopTurn_428AF0(int turn)
+void TCommunications_Handler::CheckPlayerStopTurn_428AF0(int turn)
 {
     int pending = 0;
     unsigned int i;
@@ -1591,7 +1591,7 @@ void C_global_66451C::CheckPlayerStopTurn_428AF0(int turn)
 
 // 0x428C10 — clear the +0x1E30 flag.
 MATCH_FUNC(0x428C10)
-void C_global_66451C::Clear1E30_428C10()
+void TCommunications_Handler::Clear1E30_428C10()
 {
     this->sharedDirty_1e30 = 0x0;
 }
@@ -1613,7 +1613,7 @@ typedef void (__cdecl *Log7Fn_428C20)(int h, int lvl, const char* s, int a, int 
 // at most every 4 s unless forced; stamps every other live player's send
 // time and clears the per-player option flags. Returns the send result.
 MATCH_FUNC(0x428C20)
-long C_global_66451C::SendSharedData_428C20(int force, unsigned char flag)
+long TCommunications_Handler::SendSharedData_428C20(int force, unsigned char flag)
 {
     char* msg;
     char* blk;
@@ -1765,7 +1765,7 @@ struct P429280 {
 // 0x428E80 — pack the +0x1E30 settings block (D429280) into the 0x74-byte
 // message form (P429280).
 MATCH_FUNC(0x428E80)
-void C_global_66451C::PackSettings_428E80(P429280* p)
+void TCommunications_Handler::PackSettings_428E80(P429280* p)
 {
     D429280* d = (D429280*)&sharedDirty_1e30;
     int i;
@@ -1832,7 +1832,7 @@ void C_global_66451C::PackSettings_428E80(P429280* p)
 }
 
 MATCH_FUNC(0x429280)
-void C_global_66451C::UnpackSettings_429280(D429280* d, P429280* s)
+void TCommunications_Handler::UnpackSettings_429280(D429280* d, P429280* s)
 {
     if (isHost_1c == 0) {
         int i;
@@ -1935,7 +1935,7 @@ class T429650Lobby { public: void SatisfyLaunchCriteria_434460(int what); };
 typedef void (__cdecl *Log4Fn_429650)(int h, const char* fmt, int a, int b);
 typedef void (__cdecl *Log3Fn_429650)(int h, const char* fmt, int a);
 MATCH_FUNC(0x429650)
-void C_global_66451C::SetSelfId_429650()
+void TCommunications_Handler::SetSelfId_429650()
 {
     for (unsigned int i = 1; i <= count_12d8; i++) {
         ((Log4Fn_429650)sub_4378C0)(g_669558, "Check dcoID %d to Me %d ?", dpId_1e44[i], g_665348);
@@ -1952,7 +1952,7 @@ void C_global_66451C::SetSelfId_429650()
 
 // 0x429700 — we dropped: post 0x17BB, flag every slot (+0x3630), 0x5B5360.
 MATCH_FUNC(0x429700)
-void C_global_66451C::SelfDropped_429700()
+void TCommunications_Handler::SelfDropped_429700()
 {
     ((Log2Fn_427550)sub_4378C0)(g_669558, "I Dropped.");
     PostToWindow_428470(0x17bb, me_10e0);
@@ -1967,7 +1967,7 @@ void C_global_66451C::SelfDropped_429700()
 // before the start; post 0x17BC unless the slot has a stop turn pending.
 typedef int (__cdecl *Sprintf3_429770)(char* buf, const char* fmt, int a, char* b);
 MATCH_FUNC(0x429770)
-void C_global_66451C::DropPlayer_429770(int slot, int id)
+void TCommunications_Handler::DropPlayer_429770(int slot, int id)
 {
     array_3630[slot] = 1;
     flags_1fdc[slot] = 0;
@@ -2025,7 +2025,7 @@ struct Msg429930 {
 typedef void (__cdecl *Log4Fn_429930)(int h, const char* fmt, char* a, char* b);
 extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 MATCH_FUNC(0x429930)
-void C_global_66451C::SendChat_429930(char* text)
+void TCommunications_Handler::SendChat_429930(char* text)
 {
     Msg429930 m;
     if (isHost_1c) {
@@ -2043,7 +2043,7 @@ void C_global_66451C::SendChat_429930(char* text)
 
 // 0x429A10 — print a received chat message (text at +0x11) via the app log.
 MATCH_FUNC(0x429A10)
-void C_global_66451C::LogChat_429A10(int player, char* msg)
+void TCommunications_Handler::LogChat_429A10(int player, char* msg)
 {
     int log = APP_LOG_429930;
     if (log && isHost_1c)
@@ -2078,7 +2078,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // slot from the long name, register it, send the shared data), destroy
 // player (open the close-game dialog, drop him; the host tells everyone),
 // host migration, session lost, and log lines for the rest.
-static inline unsigned char Lost_429A50(C_global_66451C* c)
+static inline unsigned char Lost_429A50(TCommunications_Handler* c)
 {
     int me = c->GetMe_42D470();
     return g_6645c4->array_1095[me];
@@ -2091,9 +2091,9 @@ static inline unsigned char Lost_429A50(C_global_66451C* c)
 // or after the a3 store, `5 == x`, `!(x != 5 && ...)`, `*&x`, `*(int*)(buf+8)`.
 // 2026-12-21 wave 6 (92 -> 50): the "Rejecting player" log handle read through an inline accessor
 // (accgreedy, one site).
-static inline int Log429A50(C_global_66451C* p) { return p->log_160c; }
+static inline int Log429A50(TCommunications_Handler* p) { return p->log_160c; }
 WIP_FUNC(0x429A50) // 2724 B, size/layout/frame match; 120 B of scratch-register rotation, all in case 3 (CREATEPLAYERORGROUP): ours stores a3 = msg->id (eax) before loading +0x1E38, the orig loads +0x1E38 into eax, id into ecx and stores after the cmp, so eax/ecx/edx rotate one step through case 3. Tried a local/block-scoped id (lands in a new slot), the store after the reject test, comma/inline forms, a +0x1E38 local
-void C_global_66451C::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
+void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, char* buf, int a3, int to)
 {
     T429A50Msg* msg = (T429A50Msg*)buf;
     void* scr;
@@ -2311,7 +2311,7 @@ void C_global_66451C::HandleSystemMessage_429A50(unsigned long size, char* buf, 
 // 0x42A630 — 'Y'/'N' per slot from the +0x18 table (0x422D70), to 0x42A6E0.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42A630)
-void C_global_66451C::ChatToSelected_42A630(int a1)
+void TCommunications_Handler::ChatToSelected_42A630(int a1)
 {
     char flags[10];
     memset(flags, 'N', 10);
@@ -2324,7 +2324,7 @@ void C_global_66451C::ChatToSelected_42A630(int a1)
 
 // 0x42A6A0 — send `text` to every player (all flags 'Y') via 0x42A6E0.
 MATCH_FUNC(0x42A6A0)
-void C_global_66451C::ChatToAll_42A6A0(char* text)
+void TCommunications_Handler::ChatToAll_42A6A0(char* text)
 {
     char flags[10];
     memset(flags, 'Y', 10);
@@ -2351,7 +2351,7 @@ extern void __cdecl sub_55A0E0(int from, int to, int taunt);
 typedef void (__cdecl *Log3Fn_42A6E0)(int a, int b, char* s);
 typedef void (__cdecl *Log3sFn_42A6E0)(int h, const char* s, char* t);
 MATCH_FUNC(0x42A6E0)
-long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
+long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char* text)
 {
     Msg42A6E0 msg;
     if (from > count_12d8)
@@ -2360,7 +2360,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     for (unsigned int i = 1; i <= count_12d8; i++) {
         if ((IsHumanPlayer_42D610(i) || IsComputerPlayer_42D650(i)) && flags[i] == 'Y') {
             msg.flags[i] = 'Y';
-            C_vt62C9CC* w = (C_vt62C9CC*)g_6645c4->world_41C;
+            TRIBE_World* w = (TRIBE_World*)g_6645c4->world_41C;
             if (w && w->script_1f8 && i) {
                 int f = from;
                 if (!f)
@@ -2375,7 +2375,7 @@ long C_global_66451C::TXChat_42A6E0(unsigned int from, char* flags, char* text)
     }
     if (!multiplayer_10e4) {
         if (g_6645c4->CurrentPlayer_41F840()
-            && msg.flags[((C_vt622368*)g_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
+            && msg.flags[((RGE_Player*)g_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
             chatLog_18->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;
@@ -2404,7 +2404,7 @@ struct Msg42A930 {
     short turn;
 };
 MATCH_FUNC(0x42A930)
-void C_global_66451C::M_42A930(short a, short b, int turn)
+void TCommunications_Handler::M_42A930(short a, short b, int turn)
 {
     if (isHost_1c && multiplayer_10e4) {
         Msg42A930 m;
@@ -2419,7 +2419,7 @@ void C_global_66451C::M_42A930(short a, short b, int turn)
 
 // 0x42A990 — broadcast message '5''8' three times.
 MATCH_FUNC(0x42A990)
-void C_global_66451C::SendHostExit_42A990()
+void TCommunications_Handler::SendHostExit_42A990()
 {
     if (isHost_1c) {
         char m[0x10];
@@ -2445,7 +2445,7 @@ struct Msg42A9F0 {
 // 0x42A9F0 — networked: mark this player 2 (0x433500), send message 0x51
 // with the command turn, then message 0x44 for the next three turns.
 MATCH_FUNC(0x42A9F0)
-void C_global_66451C::M_42A9F0()
+void TCommunications_Handler::M_42A9F0()
 {
     unsigned int t;
     Msg42A9F0 m;
@@ -2468,7 +2468,7 @@ void C_global_66451C::M_42A9F0()
 // 0x42AAF0 — 1 when every live player (0x42D610) has reached the current
 // turn (+0x203C), 0 when not networked, +0x12A8 is set or state 4.
 MATCH_FUNC(0x42AAF0)
-int C_global_66451C::AllReachedTurn_42AAF0()
+int TCommunications_Handler::AllReachedTurn_42AAF0()
 {
     if (!multiplayer_10e4)
         return 0;
@@ -2491,7 +2491,7 @@ struct Msg42AB80 {
     unsigned long time;
 };
 MATCH_FUNC(0x42AB80)
-long C_global_66451C::SendChecksum_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
+long TCommunications_Handler::SendChecksum_42AB80(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
     Msg42AB80 m;
     m.a1 = a1;
@@ -2529,7 +2529,7 @@ static inline void ClearRow_42AC10(R42AE50Row18* e)
 // older than the player's next expected serial (+0x1DE0 + 1) is dropped, the
 // row at exactly that serial is dispatched (0x427600) and dropped.
 MATCH_FUNC(0x42AC10)
-int C_global_66451C::DeliverStoredGtd_42AC10()
+int TCommunications_Handler::DeliverStoredGtd_42AC10()
 {
     if (!multiplayer_10e4)
         return 0;
@@ -2564,7 +2564,7 @@ int C_global_66451C::DeliverStoredGtd_42AC10()
 // Real int-array fields indexed by an unsigned counter; the manual pointer walk
 // scheduled the `xor edi,edi` zero-extend too early.
 MATCH_FUNC(0x42AE00)
-void C_global_66451C::ClearSerials_42AE00()
+void TCommunications_Handler::ClearSerials_42AE00()
 {
     sub_4378C0(g_669558, 0x64f114);
     for (unsigned int i = 0; i <= count_12d8; i++)
@@ -2582,7 +2582,7 @@ void C_global_66451C::ClearSerials_42AE00()
 // (rows 0..500 at +0x1DD8); logs and fails while GTD is off (+0x1DCC).
 typedef void (__cdecl *Log2Fn_42B280)(int h, const char* s);
 MATCH_FUNC(0x42B280)
-int C_global_66451C::RxGtdAck_42B280(int id, int player)
+int TCommunications_Handler::RxGtdAck_42B280(int id, int player)
 {
     if (!gtdEnabled_1dcc)
     {
@@ -2602,7 +2602,7 @@ int C_global_66451C::RxGtdAck_42B280(int id, int player)
 // an acknowledgement for, then add the rows still pending to +0x1DD4.
 // `owed = 0` before the row test keeps the counter in memory (frame 8).
 MATCH_FUNC(0x42B300)
-int C_global_66451C::M_42B300()
+int TCommunications_Handler::M_42B300()
 {
     int owed;
     for (unsigned int i = 0; i <= 501; i++) {
@@ -2654,7 +2654,7 @@ typedef void (__cdecl *Log3Fn_42B3F0)(int h, const char* s, int v);
 typedef void (__cdecl *Log4Fn_42B3F0)(int h, int lvl, const char* s, int v);
 #define Rate42B3F0 (*(unsigned int*)((char*)this + 0x46ec))
 MATCH_FUNC(0x42B3F0)
-int C_global_66451C::ResendOldest_42B3F0()
+int TCommunications_Handler::ResendOldest_42B3F0()
 {
     if (!gtdEnabled_1dcc) {
         ((Log2Fn_42B3F0)sub_4378C0)(g_669558, "!RGEGTD SendStore");
@@ -2754,7 +2754,7 @@ typedef void (__cdecl *Log4Fn_42B7B0)(int h, const char* s, unsigned int a, unsi
 // when none was found while in state 3 send 'Y' {last serial} and forget
 // the player's row slots. Then 0x42B300; 1 when handled.
 MATCH_FUNC(0x42B7B0)
-int C_global_66451C::ResendSerial_42B7B0(unsigned int ser, int player)
+int TCommunications_Handler::ResendSerial_42B7B0(unsigned int ser, int player)
 {
     if (!gtdEnabled_1dcc)
         return 0;
@@ -2807,7 +2807,7 @@ int C_global_66451C::ResendSerial_42B7B0(unsigned int ser, int player)
 // 0x42B9C0 — send an 'X' {id} message to player p, at most once per 500 ms
 // per id (GTD only); 1 when sent.
 MATCH_FUNC(0x42B9C0)
-int C_global_66451C::M_42B9C0(int id, int p)
+int TCommunications_Handler::M_42B9C0(int id, int p)
 {
     if (gtdEnabled_1dcc) {
         unsigned long now = timeGetTime();
@@ -2840,7 +2840,7 @@ extern int g_665360;
 #define N42BA80 (*(unsigned char*)&g_665360)
 typedef void (__cdecl *Log3Fn_42BA80)(int h, const char* s, int v);
 MATCH_FUNC(0x42BA80)
-unsigned char C_global_66451C::CommandsPerTurn_42BA80(int seq)
+unsigned char TCommunications_Handler::CommandsPerTurn_42BA80(int seq)
 {
     if (seq != g_665364)
     {
@@ -2894,7 +2894,7 @@ typedef void (__cdecl *Log3Fn_42BAF0)(int h, int lvl, const char* s);
 // non-GTD send (its textual predecessor) instead of after QueueGtd; A-POST-B (join label inside the
 // !hr arm), all-goto layout order (26), non-GTD first (17), join copied per arm (no cross-jump, 37-64).
 WIP_FUNC(0x42BAF0)
-long C_global_66451C::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
+long TCommunications_Handler::TxMessage_42BAF0(int to, int cmd, int data, int len, int unused)
 {
     char tag[12];
     if (!multiplayer_10e4)
@@ -3015,7 +3015,7 @@ extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
 typedef void (__cdecl *Log2Fn_42BF00)(int h, const char* s);
 #define F42BF00(T, o) (*(T*)((char*)this + (o)))
 MATCH_FUNC(0x42BF00)
-void C_global_66451C::M_42BF00()
+void TCommunications_Handler::M_42BF00()
 {
     ReleasePlayer_42FA40();
     unsigned long now = timeGetTime();
@@ -3052,7 +3052,7 @@ void C_global_66451C::M_42BF00()
     F42BF00(int, 0x1d9c) = 0;
     F42BF00(int, 0x10ec) = 0;
     F42BF00(int, 0x10e8) = 0;
-    ((C_vt61E948*)g_669558)->LogTime_440C40();
+    ((TDebugLog*)g_669558)->LogTime_440C40();
     F42BF00(int, 0x1298) = 0;
     F42BF00(int, 0x12a0) = 0;
     F42BF00(int, 0x1288) = 0;
@@ -3130,7 +3130,7 @@ void C_global_66451C::M_42BF00()
 
 // 0x42C270 — clear the nine dwords at +0x13C0.
 MATCH_FUNC(0x42C270)
-void C_global_66451C::Clear_42C270()
+void TCommunications_Handler::Clear_42C270()
 {
     for (int i = 0; i < 9; ++i)
         ((int*)this)[(0x13c0 / 4) + i] = 0;
@@ -3138,7 +3138,7 @@ void C_global_66451C::Clear_42C270()
 
 // 0x42C290 — cache the session status (0x42D0D0) at +0x12D4.
 MATCH_FUNC(0x42C290)
-int C_global_66451C::UpdateSessionStatus_42C290()
+int TCommunications_Handler::UpdateSessionStatus_42C290()
 {
     return this->sessionStatus_12d4 = SessionStatus_42D0D0();
 }
@@ -3155,8 +3155,8 @@ int C_global_66451C::UpdateSessionStatus_42C290()
 #ifndef MATCHED_NATIVE
 #include "gfx/C_vt61E948.hpp"
 extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
-class C438120_42C2A0 { public: char pad[0x1168]; C438120_42C2A0(C_global_66451C* owner); };  // 0x438120
-class C439CB0_42C2A0 { public: char pad[0x7f4]; C439CB0_42C2A0(C_global_66451C* owner); };  // 0x439CB0
+class C438120_42C2A0 { public: char pad[0x1168]; C438120_42C2A0(TCommunications_Handler* owner); };  // 0x438120
+class C439CB0_42C2A0 { public: char pad[0x7f4]; C439CB0_42C2A0(TCommunications_Handler* owner); };  // 0x439CB0
 typedef void (__cdecl *Log2Fn_42C2A0)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42C2A0)(int h, const char* s, int a);
 extern char g_64DB20;
@@ -3169,7 +3169,7 @@ extern char g_64DB20;
     for (i = 1; i < 9; i++) \
         array_46bc[i] = 5;
 MATCH_FUNC(0x42C2A0)
-int C_global_66451C::UnlinkLevel_42C2A0()
+int TCommunications_Handler::UnlinkLevel_42C2A0()
 {
     int i;
     unsigned long now;
@@ -3216,7 +3216,7 @@ int C_global_66451C::UnlinkLevel_42C2A0()
         mySerial_1d9c = 0;
         field_10ec = 0;
         field_10e8 = 0;
-        ((C_vt61E948*)g_669558)->LogTime_440C40();
+        ((TDebugLog*)g_669558)->LogTime_440C40();
         field_1298 = 0;
         field_12a0 = 0;
         field_1288 = 0;
@@ -3325,7 +3325,7 @@ int C_global_66451C::UnlinkLevel_42C2A0()
         mySerial_1d9c = 0;
         field_10ec = 0;
         field_10e8 = 0;
-        ((C_vt61E948*)g_669558)->LogTime_440C40();
+        ((TDebugLog*)g_669558)->LogTime_440C40();
         field_1298 = 0;
         field_12a0 = 0;
         field_1288 = 0;
@@ -3443,8 +3443,8 @@ int C_global_66451C::UnlinkLevel_42C2A0()
         for (i = 1; i < 9; i++)
             array_4738[i] = 1;
         field_475c = 0;
-        turnTiming_15f8 = (S438120*)new C438120_42C2A0(this);
-        syncCheck_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
+        turnTiming_15f8 = (TCommSpeedControl*)new C438120_42C2A0(this);
+        syncCheck_15fc = (TSyncChecker*)new C439CB0_42C2A0(this);
         {
             TCommGuid* g = (TCommGuid*)guid_12fc;
             *g = *(TCommGuid*)guid_1318;
@@ -3470,8 +3470,8 @@ int C_global_66451C::UnlinkLevel_42C2A0()
         field_200c = 0;
         delete (D4382B0*)turnTiming_15f8;
         delete (D439D40*)syncCheck_15fc;
-        turnTiming_15f8 = (S438120*)new C438120_42C2A0(this);
-        syncCheck_15fc = (Sc439CB0*)new C439CB0_42C2A0(this);
+        turnTiming_15f8 = (TCommSpeedControl*)new C438120_42C2A0(this);
+        syncCheck_15fc = (TSyncChecker*)new C439CB0_42C2A0(this);
         break;
     case 9:
         ((Log2Fn_42C2A0)sub_4378C0)(g_669558, "UNLINK PlayerCreated");
@@ -3542,7 +3542,7 @@ typedef void (__cdecl *Log2Fn_42D020)(int h, const char* s);
 typedef int (__cdecl *Sprintf1_42D020)(char* buf, const char* fmt, int a);
 extern int g_669558;
 MATCH_FUNC(0x42D020)
-void C_global_66451C::UnlinkToLevel_42D020(int level)
+void TCommunications_Handler::UnlinkToLevel_42D020(int level)
 {
 #ifndef MATCHED_NATIVE
     sessionStatus_12d4 = SessionStatus_42D0D0();
@@ -3573,7 +3573,7 @@ void C_global_66451C::UnlinkToLevel_42D020(int level)
 extern int g_665348;
 extern int g_665340;
 MATCH_FUNC(0x42D0D0)
-int C_global_66451C::SessionStatus_42D0D0()
+int TCommunications_Handler::SessionStatus_42D0D0()
 {
     if (IsPaused_42D210() && turn_10c8 >= 6)
         return 15;
@@ -3603,7 +3603,7 @@ int C_global_66451C::SessionStatus_42D0D0()
 extern int (__cdecl *g_61C3C8)();
 
 MATCH_FUNC(0x42D1D0)
-void C_global_66451C::ResetPingTimes_42D1D0()
+void TCommunications_Handler::ResetPingTimes_42D1D0()
 {
     int v = g_61C3C8();
     for (int i = 1; i <= count_12d8; i++)
@@ -3615,7 +3615,7 @@ void C_global_66451C::ResetPingTimes_42D1D0()
 
 // 0x42D210 — +0x1E38 == 4.
 MATCH_FUNC(0x42D210)
-int C_global_66451C::IsPaused_42D210()
+int TCommunications_Handler::IsPaused_42D210()
 {
     return this->programState_1e38 == 4;
 }
@@ -3623,7 +3623,7 @@ int C_global_66451C::IsPaused_42D210()
 #ifndef MATCHED_NATIVE
 // 0x42D220 — host with turn <= 6: run 0x42F940 for every player slot.
 MATCH_FUNC(0x42D220)
-void C_global_66451C::KickAll_42D220()
+void TCommunications_Handler::KickAll_42D220()
 {
     if (isHost_1c && turn_10c8 <= 6)
     {
@@ -3634,13 +3634,13 @@ void C_global_66451C::KickAll_42D220()
 
 // 0x42D260 / 0x42D280 — enter state 5 / 4 and post 0x17A3 / 0x17A2.
 MATCH_FUNC(0x42D260)
-void C_global_66451C::SetResumed_42D260(int a1)
+void TCommunications_Handler::SetResumed_42D260(int a1)
 {
     programState_1e38 = 5;
     PostToWindow_428470(0x17a3, a1);
 }
 MATCH_FUNC(0x42D280)
-void C_global_66451C::SetPaused_42D280(int a1)
+void TCommunications_Handler::SetPaused_42D280(int a1)
 {
     programState_1e38 = 4;
     PostToWindow_428470(0x17a2, a1);
@@ -3648,7 +3648,7 @@ void C_global_66451C::SetPaused_42D280(int a1)
 
 // 0x42D2A0 — networked host: send message 0x50 (a1) or 0x55.
 MATCH_FUNC(0x42D2A0)
-void C_global_66451C::SendPause_42D2A0(int a1)
+void TCommunications_Handler::SendPause_42D2A0(int a1)
 {
     if (multiplayer_10e4 && isHost_1c)
     {
@@ -3662,7 +3662,7 @@ void C_global_66451C::SendPause_42D2A0(int a1)
 // 0x42D2E0 — pause toggle: refused while +0x12A0 is set; state 4 resumes
 // (0x42D380), else pauses (0x42D320).
 MATCH_FUNC(0x42D2E0)
-int C_global_66451C::TogglePause_42D2E0()
+int TCommunications_Handler::TogglePause_42D2E0()
 {
     if (this->field_12a0)
         return 0;
@@ -3678,7 +3678,7 @@ int C_global_66451C::TogglePause_42D2E0()
 // 0x42D320 — pause: offline goes straight to state 4; the host broadcasts
 // 0x50 first; a client asks the host (message 0x57).
 MATCH_FUNC(0x42D320)
-void C_global_66451C::RequestPause_42D320(int a1)
+void TCommunications_Handler::RequestPause_42D320(int a1)
 {
     if (multiplayer_10e4 == 0)
     {
@@ -3698,7 +3698,7 @@ void C_global_66451C::RequestPause_42D320(int a1)
 // 0x55 first; a client asks the host (message 0x2B).
 typedef void (__cdecl *Log2Fn_42D380)(int h, const char* s);
 MATCH_FUNC(0x42D380)
-void C_global_66451C::RequestResume_42D380(int a1)
+void TCommunications_Handler::RequestResume_42D380(int a1)
 {
     if (multiplayer_10e4 == 0)
     {
@@ -3721,7 +3721,7 @@ void C_global_66451C::RequestResume_42D380(int a1)
 extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
 extern "C" int __cdecl sub_5FCA45();                     // rand
 MATCH_FUNC(0x42D3F0)
-void C_global_66451C::SetRandomSeed_42D3F0(int seed)
+void TCommunications_Handler::SetRandomSeed_42D3F0(int seed)
 {
     if (isHost_1c)
     {
@@ -3736,7 +3736,7 @@ void C_global_66451C::SetRandomSeed_42D3F0(int seed)
     }
 }
 MATCH_FUNC(0x42D440)
-int C_global_66451C::GetRandomSeed_42D440()
+int TCommunications_Handler::GetRandomSeed_42D440()
 {
     if (multiplayer_10e4 == 0)
     {
@@ -3763,7 +3763,7 @@ int S42D490::IsHost_42D490()
 // current, else a letter for its +0x1FB4 state.
 extern char g_664EE0[];
 MATCH_FUNC(0x42D4B0)
-char* C_global_66451C::ReadyString_42D4B0()
+char* TCommunications_Handler::ReadyString_42D4B0()
 {
     strcpy(g_664EE0, "Ready=                        ");
     for (unsigned int i = 1; i <= count_12d8; i++) {
@@ -3784,7 +3784,7 @@ char* C_global_66451C::ReadyString_42D4B0()
 }
 
 MATCH_FUNC(0x42D580)
-int C_global_66451C::PlayerState_42D580(unsigned int player)
+int TCommunications_Handler::PlayerState_42D580(unsigned int player)
 {
     if (player >= 1 && player <= count_12d8)
         return playerState_1fb4[player];
@@ -3795,7 +3795,7 @@ int C_global_66451C::PlayerState_42D580(unsigned int player)
 // then reconfigure through 0x42F130(a1, 1), post 0x17AE through 0x428460, and,
 // when +0x1C is non-zero and +0x1E38 is 3, mark +0x1E30 and run 0x428C20(0, 1).
 MATCH_FUNC(0x42D5B0)
-void C_global_66451C::SetPlayerState_42D5B0(unsigned int a1, int a2)
+void TCommunications_Handler::SetPlayerState_42D5B0(unsigned int a1, int a2)
 {
     if (a1 < 1)
         return;
@@ -3815,7 +3815,7 @@ void C_global_66451C::SetPlayerState_42D5B0(unsigned int a1, int a2)
 // 0x42D610 / 0x42D650 — player slot i (1..+0x12D8) is in state 2 or 5 /
 // state 4.
 MATCH_FUNC(0x42D610)
-int C_global_66451C::IsHumanPlayer_42D610(unsigned int i)
+int TCommunications_Handler::IsHumanPlayer_42D610(unsigned int i)
 {
     if (i >= 1 && i <= count_12d8)
     {
@@ -3825,7 +3825,7 @@ int C_global_66451C::IsHumanPlayer_42D610(unsigned int i)
     return 0;
 }
 MATCH_FUNC(0x42D650)
-int C_global_66451C::IsComputerPlayer_42D650(unsigned int i)
+int TCommunications_Handler::IsComputerPlayer_42D650(unsigned int i)
 {
     if (i >= 1 && i <= count_12d8)
         return playerState_1fb4[i] == 4;
@@ -3835,7 +3835,7 @@ int C_global_66451C::IsComputerPlayer_42D650(unsigned int i)
 #ifndef MATCHED_NATIVE
 // 0x42D690 — the +0x15F8 per-player value (0x4388F0) of an active slot.
 MATCH_FUNC(0x42D690)
-int C_global_66451C::M_42D690(unsigned int i)
+int TCommunications_Handler::M_42D690(unsigned int i)
 {
     if (IsHumanPlayer_42D610(i))
         return turnTiming_15f8->GetLatency_4388F0(i);
@@ -3864,7 +3864,7 @@ typedef int (__cdecl *Sprintf8_42D6C0)(char* buf, const char* fmt, int a, int b,
 typedef int (__cdecl *Sprintf8i_42D6C0)(char* buf, const char* fmt, int a, int b, int c, int d,
                                         int e, int f, int g, int h);
 MATCH_FUNC(0x42D6C0)
-char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
+char* TCommunications_Handler::DebugLine_42D6C0(unsigned char line)
 {
     int t1, t2, t3, t4, t5, t6, t7, t8;
     unsigned long dpMsgs;
@@ -3927,7 +3927,7 @@ char* C_global_66451C::DebugLine_42D6C0(unsigned char line)
 // 0x42DB70 — record of player index (0x80-byte rows at +0x12C8; the +0x10E0
 // index maps to the +0x10F8 record); 0 past the +0x12D8 count.
 MATCH_FUNC(0x42DB70)
-int C_global_66451C::PlayerName_42DB70(int player)
+int TCommunications_Handler::PlayerName_42DB70(int player)
 {
     unsigned index = (unsigned)player;
     if (index > this->count_12d8)
@@ -3943,7 +3943,7 @@ public:
     int Status_4337C0();
 };
 MATCH_FUNC(0x42DBB0)
-int C_global_66451C::IsLobbyLaunched_42DBB0()
+int TCommunications_Handler::IsLobbyLaunched_42DBB0()
 {
     return ((T4337C0*)*(char**)((char*)this + 0x15f0))->Status_4337C0();
 }
@@ -3958,7 +3958,7 @@ struct IUnk42DBC0 {
 typedef void (__cdecl *Log3Fn_42DBC0)(int h, const char* s, int v);
 typedef void (__cdecl *Log4Fn_42DBC0)(int h, int lvl, const char* s, int v);
 typedef void (__cdecl *Log3LFn_42DBC0)(int h, int lvl, const char* s);
-static inline void Release_42DBC0(C_global_66451C* self, IUnk42DBC0* p)
+static inline void Release_42DBC0(TCommunications_Handler* self, IUnk42DBC0* p)
 {
     if (p) {
         int n = p->Release();
@@ -3972,19 +3972,19 @@ static inline void Release_42DBC0(C_global_66451C* self, IUnk42DBC0* p)
 // names from it and either host (player 1) or join. Returns the lobby check
 // result (0 not lobby-launched, -1 failed), kept in +0x1310.
 MATCH_FUNC(0x42DBC0)
-int C_global_66451C::CheckLobbyLaunch_42DBC0()
+int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
 {
     IUnk42DBC0* dp;
     char* name;
     char* formal;
     unsigned long desc[0x14];
-    C_lobby_433550* lobby;
+    TLobbyHandler* lobby;
     this->field_3528 = 0;
     this->field_3524 = 1;
     for (unsigned int i = 1; i <= count_12d8; i++)
         time_34fc[i] = timeGetTime();
     dp = 0;
-    int r = ((C_lobby_433550*)lobby_15f0)->Connect_433890(&dp);
+    int r = ((TLobbyHandler*)lobby_15f0)->Connect_433890(&dp);
     ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby check returns %d", r);
     if (r == 0xff)
         return -1;
@@ -3995,20 +3995,20 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
             ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "!glpIDC");
             return 0;
         }
-        r = (unsigned char)((C_lobby_433550*)lobby_15f0)->GetSettings_433EA0(desc);
+        r = (unsigned char)((TLobbyHandler*)lobby_15f0)->GetSettings_433EA0(desc);
         if (r)
             ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Get_sess_info returns %d", r);
         GetCaps_42F7A0();
         multiplayer_10e4 = 1;
         GetSessionDesc_42F6E0();
-        ((C_lobby_433550*)lobby_15f0)->Get_433E70((int*)&name, (int*)&formal);
+        ((TLobbyHandler*)lobby_15f0)->Get_433E70((int*)&name, (int*)&formal);
         SetMyName_42E2F0(name);
         M_42E2C0(formal);
         ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby name passed is %s", (int)name);
         ((Log4Fn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby formal name passed is %s", (int)formal);
         programState_1e38 = 3;
         AddSelfPlayer_42EB70();
-        isHost_1c = ((C_lobby_433550*)lobby_15f0)->IsHost_433E50();
+        isHost_1c = ((TLobbyHandler*)lobby_15f0)->IsHost_433E50();
         if (isHost_1c) {
             for (int k = 0; k < 10; k++)
                 savedPos_2014[k] = 0xe;
@@ -4026,7 +4026,7 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
         UpdateAllPlayers_42F0E0();
     }
     this->field_1310 = r;
-    ((C_lobby_433550*)lobby_15f0)->RequestPresets_434570();
+    ((TLobbyHandler*)lobby_15f0)->RequestPresets_434570();
     return r;
 }
 #endif
@@ -4038,7 +4038,7 @@ int C_global_66451C::CheckLobbyLaunch_42DBC0()
 extern char g_64DB20;
 typedef void (__cdecl *Log2Fn_42DE50)(int h, const char* s);
 MATCH_FUNC(0x42DE50)
-void C_global_66451C::InitPlayerList_42DE50()
+void TCommunications_Handler::InitPlayerList_42DE50()
 {
     ((Log2Fn_42DE50)sub_4378C0)(g_669558, "Initialize Player List");
     for (int i = 1; i <= count_12d8; i++)
@@ -4057,7 +4057,7 @@ void C_global_66451C::InitPlayerList_42DE50()
 // the +0x15E8 object's matched FlushPlayer_437490(a1) and log through the empty 0x4378C0
 // variadic helper with the 0x64F860 format.
 MATCH_FUNC(0x42DEC0)
-void C_global_66451C::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
+void TCommunications_Handler::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
 {
     if (a1 < 1)
         return;
@@ -4092,7 +4092,7 @@ void C_global_66451C::InitPlayer_42DEC0(unsigned int a1, int a2, int a3, int a4)
 class T42DFB0Fmt { public: void M_438FD0(char* out, void* guid); };
 extern "C" char* __cdecl sub_6087FE(int v, char* buf, int radix);   // _itoa
 MATCH_FUNC(0x42DFB0)
-void C_global_66451C::M_42DFB0(char* name, void* guid, int n)
+void TCommunications_Handler::M_42DFB0(char* name, void* guid, int n)
 {
 #ifndef MATCHED_NATIVE
     char buf[500];
@@ -4116,7 +4116,7 @@ void C_global_66451C::M_42DFB0(char* name, void* guid, int n)
 // "%s", num via atoi, rest copied when wanted.
 typedef int (__cdecl *Sprintf1_42E120)(char* buf, const char* fmt, char* a);
 MATCH_FUNC(0x42E120)
-void C_global_66451C::M_42E120(char* s, char* name, int* num, char* rest)
+void TCommunications_Handler::M_42E120(char* s, char* name, int* num, char* rest)
 {
 #ifndef MATCHED_NATIVE
     char buf[500];
@@ -4154,7 +4154,7 @@ extern "C" void* __cdecl sub_5FD245(long* t);                // localtime
 extern "C" char* __cdecl sub_5FD16F(void* tm);               // asctime
 typedef int (__cdecl *Sprintf2_42E1E0)(char* buf, const char* fmt, char* a, char* b);
 MATCH_FUNC(0x42E1E0)
-int C_global_66451C::SetSessionName_42E1E0(char* name, char* keep)
+int TCommunications_Handler::SetSessionName_42E1E0(char* name, char* keep)
 {
 #ifndef MATCHED_NATIVE
     if (!keep) {
@@ -4176,14 +4176,14 @@ int C_global_66451C::SetSessionName_42E1E0(char* name, char* keep)
 
 // 0x42E2C0 — copy the session name to +0x1179.
 MATCH_FUNC(0x42E2C0)
-void C_global_66451C::M_42E2C0(char* name)
+void TCommunications_Handler::M_42E2C0(char* name)
 {
     strcpy((char*)this + 0x1179, name);
 }
 
 // 0x42E2F0 — set our own player name: +0x10F8 and our +0x12C8 row.
 MATCH_FUNC(0x42E2F0)
-void C_global_66451C::SetMyName_42E2F0(char* name)
+void TCommunications_Handler::SetMyName_42E2F0(char* name)
 {
     strcpy(text_10f8, name);
     strcpy(names_12c8 + me_10e0 * 0x80, name);
@@ -4192,7 +4192,7 @@ void C_global_66451C::SetMyName_42E2F0(char* name)
 // 0x42E360 — set player id's name row (ours goes through 0x42E2F0; NULL ->
 // "NameIsNULL").
 MATCH_FUNC(0x42E360)
-void C_global_66451C::SetName_42E360(int id, char* name)
+void TCommunications_Handler::SetName_42E360(int id, char* name)
 {
     if (id == me_10e0)
         SetMyName_42E2F0(name);
@@ -4204,7 +4204,7 @@ void C_global_66451C::SetName_42E360(int id, char* name)
 
 // 0x42E3D0 — set the +0x130C window handle.
 MATCH_FUNC(0x42E3D0)
-void C_global_66451C::SetWindow_42E3D0(int v)
+void TCommunications_Handler::SetWindow_42E3D0(int v)
 {
     this->hwnd_130c = v;
 }
@@ -4258,7 +4258,7 @@ typedef void (__cdecl *Log4Fn_42E3E0)(int h, int lvl, const char* s, int v);
 // separate symbol), and the Lobby Create failure is its own early return:
 // that splits hr's web so `this` outranks it for esi.
 MATCH_FUNC(0x42E3E0)
-long C_global_66451C::LobbyConnect_42E3E0(int addr)
+long TCommunications_Handler::LobbyConnect_42E3E0(int addr)
 {
     IUnk42E3E0* lobby;
     unsigned long size;
@@ -4336,7 +4336,7 @@ extern char g_62E378[];
 typedef void (__cdecl *Log2Fn_42E650)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42E650)(int h, const char* s, long v);
 MATCH_FUNC(0x42E650)
-long C_global_66451C::CreateDirectPlay_42E650()
+long TCommunications_Handler::CreateDirectPlay_42E650()
 {
     IUnk42E650* obj;
     long hr = sub_5ECE4A(guid_12dc, &obj, 0);
@@ -4387,7 +4387,7 @@ public:
 };
 class T42E730Fmt { public: void M_438FA0(int* dst, int src); };
 MATCH_FUNC(0x42E730)
-long C_global_66451C::HostSession_42E730(int a1, int a2, int a3)
+long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
 {
     this->field_3528 = 0;
     this->field_3524 = 1;
@@ -4449,7 +4449,7 @@ typedef void (__cdecl *Log4Fn_42E920)(int h, const char* s, int a, int b);
 // all per-player arrays), which is then cleared (0x42DEC0); finally look up
 // our own id again (0x429650).
 MATCH_FUNC(0x42E920)
-void C_global_66451C::M_42E920()
+void TCommunications_Handler::M_42E920()
 {
     for (int i = 1; i <= count_12d8; i++) {
         if (!IsHumanPlayer_42D610(i) && !IsComputerPlayer_42D650(i)) {
@@ -4496,7 +4496,7 @@ typedef void (__cdecl *Log4Fn_42EB70)(int h, int lvl, const char* s, char* a);
 typedef void (__cdecl *Log3Fn_42EB70)(int h, const char* s, int v);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42EB70)
-int C_global_66451C::AddSelfPlayer_42EB70()
+int TCommunications_Handler::AddSelfPlayer_42EB70()
 {
     Name42EB70 n;
     memset(&n, 0, sizeof(n));
@@ -4527,7 +4527,7 @@ int C_global_66451C::AddSelfPlayer_42EB70()
 // clear the host/session fields, then host (0x42E3E0(a2) or (0) when a1) or
 // join (0x42E650).
 MATCH_FUNC(0x42EC50)
-void C_global_66451C::M_42EC50(int host, int a2)
+void TCommunications_Handler::M_42EC50(int host, int a2)
 {
     chatLog_18->ClearLines_422D00();
     multiplayer_10e4 = 1;
@@ -4558,7 +4558,7 @@ typedef void (__cdecl *Log3Fn_42ECB0)(int h, const char* s, int v);
 // 0 ok; 1 no DirectPlay; 2 not available / bad params; 3 / 4 other Open
 // errors (4 sets state 1); 5 player creation failed.
 MATCH_FUNC(0x42ECB0)
-int C_global_66451C::JoinSession_42ECB0(TCommGuid* inst)
+int TCommunications_Handler::JoinSession_42ECB0(TCommGuid* inst)
 {
     if (!g_665340) {
         ((Log2Fn_42ECB0)sub_4378C0)(g_669558, "JMPG: Create w/no valid glpIDC");
@@ -4609,7 +4609,7 @@ typedef void (__cdecl *Log2Fn_42EE70)(int h, const char* fmt);
 // serials (player i starts at i * 2000) and own serial, clear the other
 // players' acknowledgements, then the 0x17AE notification.
 MATCH_FUNC(0x42EE70)
-void C_global_66451C::StartGameSession_42EE70()
+void TCommunications_Handler::StartGameSession_42EE70()
 {
     M_42FBD0(g_665340, 0);
     programState_1e38 = 5;
@@ -4657,7 +4657,7 @@ struct Caps6_42EFD0 { unsigned long a[6]; };
 #define DP42EFD0 (*(IDP42EFD0**)&g_665340)
 #pragma intrinsic(memset)
 MATCH_FUNC(0x42EFD0)
-long C_global_66451C::GetPlayerCaps_42EFD0()
+long TCommunications_Handler::GetPlayerCaps_42EFD0()
 {
 #ifndef MATCHED_NATIVE
     if (!g_665340)
@@ -4696,7 +4696,7 @@ int Get_42F0A0()
 
 // 0x42F0B0 — store the 16-byte GUID (passed by value) at +0x12DC.
 MATCH_FUNC(0x42F0B0)
-void C_global_66451C::SetGuid_42F0B0(TCommGuid r)
+void TCommunications_Handler::SetGuid_42F0B0(TCommGuid r)
 {
     *(TCommGuid*)guid_12dc = r;
 }
@@ -4704,7 +4704,7 @@ void C_global_66451C::SetGuid_42F0B0(TCommGuid r)
 // 0x42F0E0 — refresh every player slot (first..last, 0x42F130(i, 0)) and post
 // 0x17AC.
 MATCH_FUNC(0x42F0E0)
-void C_global_66451C::UpdateAllPlayers_42F0E0()
+void TCommunications_Handler::UpdateAllPlayers_42F0E0()
 {
     for (int i = word_2006; i <= word_2004; i++)
         UpdatePlayer_42F130(i, 0);
@@ -4749,7 +4749,7 @@ struct Msg42F130 {
 };
 #endif
 MATCH_FUNC(0x42F130)
-void C_global_66451C::UpdatePlayer_42F130(int a1, int a2)
+void TCommunications_Handler::UpdatePlayer_42F130(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     int state = playerState_1fb4[a1];
@@ -4836,7 +4836,7 @@ typedef void (__cdecl *Log12Fn_42F3E0)(int h, int lvl, const char* fmt, int p, i
 // 0x42F3E0 — store our eight readiness settings, log them and (as a client,
 // +0x1C clear) send them as message 0x52; a9/a10 are unused.
 MATCH_FUNC(0x42F3E0)
-int C_global_66451C::SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int TCommunications_Handler::SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                               int a9, int a10)
 {
     Msg42F3E0 m;
@@ -4871,7 +4871,7 @@ int C_global_66451C::SetMyReadiness_42F3E0(int a1, int a2, int a3, int a4, int a
 // 0x42F540 — read player p's eight settings (+0x1E74.. parallel arrays).
 #define A42F540(o) (*(int*)((char*)this + (o) + player * 4))
 MATCH_FUNC(0x42F540)
-void C_global_66451C::GetPlayerOptions_42F540(int player, int* a2, int* civ, unsigned int* slot,
+void TCommunications_Handler::GetPlayerOptions_42F540(int player, int* a2, int* civ, unsigned int* slot,
                                int* ready, int* color, int* team, int* a8, int* a9)
 {
     *a2 = A42F540(0x1e74);
@@ -4887,7 +4887,7 @@ void C_global_66451C::GetPlayerOptions_42F540(int player, int* a2, int* civ, uns
 
 // 0x42F5C0 — player p's +0x1E74 value (0 outside 1..+0x12D8).
 MATCH_FUNC(0x42F5C0)
-int C_global_66451C::IsReady_42F5C0(int player)
+int TCommunications_Handler::IsReady_42F5C0(int player)
 {
     if ((unsigned)player >= 1 && (unsigned)player <= count_12d8)
         return ready_1e74[player];
@@ -4896,7 +4896,7 @@ int C_global_66451C::IsReady_42F5C0(int player)
 
 // 0x42F5F0 — 1 when not networked (+0x10E4 == 0), else turn +0x10C8 > 6.
 MATCH_FUNC(0x42F5F0)
-int C_global_66451C::M_42F5F0()
+int TCommunications_Handler::M_42F5F0()
 {
     if (multiplayer_10e4 == 0)
         return 1;
@@ -4905,7 +4905,7 @@ int C_global_66451C::M_42F5F0()
 
 // 0x42F620 — past turn 6 (+0x10C8 > 6).
 MATCH_FUNC(0x42F620)
-int C_global_66451C::Cmp_42F620()
+int TCommunications_Handler::Cmp_42F620()
 {
     return turn_10c8 > 6;
 }
@@ -4913,7 +4913,7 @@ int C_global_66451C::Cmp_42F620()
 // 0x42F640 — like 0x42F5F0, but before turn 7 run 0x428C20(0, 1) and poll
 // 0x426740(0), returning 0.
 MATCH_FUNC(0x42F640)
-int C_global_66451C::M_42F640()
+int TCommunications_Handler::M_42F640()
 {
     if (multiplayer_10e4 == 0)
         return 1;
@@ -4927,7 +4927,7 @@ int C_global_66451C::M_42F640()
 // 0x42F680 — 0 when an active player slot (0x42D610) still has a zero +0x1E74
 // value, else 1.
 MATCH_FUNC(0x42F680)
-int C_global_66451C::AllReady_42F680()
+int TCommunications_Handler::AllReady_42F680()
 {
     for (int i = word_2006; i <= word_2004; i++)
     {
@@ -4973,7 +4973,7 @@ struct Caps42F7A0 { unsigned long size; unsigned long flags; char rest[0x28 - 8]
 struct Desc42F6E0 { unsigned long size; unsigned long flags; TCommGuid inst; char pad_18[0x2c - 0x18]; int players_2c; };
 typedef void (__cdecl *Log3Fn_42F6E0)(int h, const char* s, int v);
 MATCH_FUNC(0x42F6E0)
-long C_global_66451C::GetSessionDesc_42F6E0()
+long TCommunications_Handler::GetSessionDesc_42F6E0()
 {
     unsigned long size;
     if (!g_665340)
@@ -4996,7 +4996,7 @@ long C_global_66451C::GetSessionDesc_42F6E0()
 // 0x42F7A0 — read the DirectPlay caps (plain, then guaranteed), report both
 // results and enable GTD (+0x1DCC); E_FAIL without DirectPlay.
 MATCH_FUNC(0x42F7A0)
-long C_global_66451C::GetCaps_42F7A0()
+long TCommunications_Handler::GetCaps_42F7A0()
 {
     if (!g_665340)
         return 0x80004005;
@@ -5017,7 +5017,7 @@ long C_global_66451C::GetCaps_42F7A0()
 // +0x1318, report it and clear every player's +0x203C state.
 typedef void (__cdecl *Log4Fn_42F820)(int h, int lvl, const char* s, unsigned long v);
 MATCH_FUNC(0x42F820)
-long C_global_66451C::CloseSession_42F820()
+long TCommunications_Handler::CloseSession_42F820()
 {
     long hr = 0;
     if (g_665340) {
@@ -5037,7 +5037,7 @@ long C_global_66451C::CloseSession_42F820()
 // GUID from +0x1318 and clear the interface.
 typedef void (__cdecl *Log3Fn_42F8E0)(int h, const char* s, long v);
 MATCH_FUNC(0x42F8E0)
-int C_global_66451C::ReleaseComm_42F8E0()
+int TCommunications_Handler::ReleaseComm_42F8E0()
 {
     if (g_665340)
     {
@@ -5054,7 +5054,7 @@ int C_global_66451C::ReleaseComm_42F8E0()
 // the host's settings early in the game.
 typedef void (__cdecl *Log4Fn_42F940)(int h, const char* s, unsigned int a, int b);
 MATCH_FUNC(0x42F940)
-int C_global_66451C::Kick_42F940(unsigned int p)
+int TCommunications_Handler::Kick_42F940(unsigned int p)
 {
 #ifndef MATCHED_NATIVE
     if (p < 1 || p > count_12d8 || !g_665340 || !IsHumanPlayer_42D610(p))
@@ -5085,7 +5085,7 @@ int C_global_66451C::Kick_42F940(unsigned int p)
 // player id on success.
 typedef void (__cdecl *Log4Fn_42FA40)(int h, int lvl, const char* s, unsigned long v);
 MATCH_FUNC(0x42FA40)
-long C_global_66451C::ReleasePlayer_42FA40()
+long TCommunications_Handler::ReleasePlayer_42FA40()
 {
     if (!g_665340)
         return 0;
@@ -5113,7 +5113,7 @@ long C_global_66451C::ReleasePlayer_42FA40()
 typedef void (__cdecl *Log3Fn_42FAE0)(int h, const char* fmt, unsigned int v);
 #endif
 MATCH_FUNC(0x42FAE0)
-int C_global_66451C::SetHostOptions_42FAE0(char* buf, unsigned int len)
+int TCommunications_Handler::SetHostOptions_42FAE0(char* buf, unsigned int len)
 {
 #ifndef MATCHED_NATIVE
     if (len > 2000)
@@ -5135,14 +5135,14 @@ int C_global_66451C::SetHostOptions_42FAE0(char* buf, unsigned int len)
 
 // 0x42FB70 — host options block (+0x04) and its size (+0x2010 to *out).
 MATCH_FUNC(0x42FB70)
-int C_global_66451C::GetHostOptions_42FB70(int* out)
+int TCommunications_Handler::GetHostOptions_42FB70(int* out)
 {
     *out = hostOptionsSize_2010;
     return *(int*)((char*)this + 4);
 }
 
 MATCH_FUNC(0x42FD20)
-void C_global_66451C::ResetRecv_42FD20()
+void TCommunications_Handler::ResetRecv_42FD20()
 {
     recvFile_17e4 = -1;
     field_1b7c = 0;
@@ -5152,7 +5152,7 @@ void C_global_66451C::ResetRecv_42FD20()
 }
 
 MATCH_FUNC(0x42FD60)
-void C_global_66451C::ResetSend_42FD60()
+void TCommunications_Handler::ResetSend_42FD60()
 {
     sendFile_1a50 = -1;
     for (int i = 0; i < 10; ++i) {
@@ -5171,7 +5171,7 @@ void C_global_66451C::ResetSend_42FD60()
 // sender is a known player, whose receive time is refreshed. 0 for any other
 // message, else 1.
 MATCH_FUNC(0x42FDB0)
-int C_global_66451C::FileXferMessage_42FDB0(int a1, char* msg, int from, int a4)
+int TCommunications_Handler::FileXferMessage_42FDB0(int a1, char* msg, int from, int a4)
 {
     int r = 0;
     switch (msg[0]) {
@@ -5213,7 +5213,7 @@ int C_global_66451C::FileXferMessage_42FDB0(int a1, char* msg, int from, int a4)
 // 0x42FB90 — free the host options block (+0x04) and clear its size.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x42FB90)
-void C_global_66451C::FreeHostOptions_42FB90()
+void TCommunications_Handler::FreeHostOptions_42FB90()
 {
     if (hostOptions_4 != 0)
     {
@@ -5225,7 +5225,7 @@ void C_global_66451C::FreeHostOptions_42FB90()
 #endif
 
 MATCH_FUNC(0x42FBC0)
-int C_global_66451C::GetHostPlayer_42FBC0()
+int TCommunications_Handler::GetHostPlayer_42FBC0()
 {
     return hostPlayer_2008;
 }
@@ -5236,7 +5236,7 @@ int C_global_66451C::GetHostPlayer_42FBC0()
 extern char g_62E3E8[16];
 typedef void (__cdecl *Log3Fn_42FBD0)(int h, const char* s, long v);
 MATCH_FUNC(0x42FBD0)
-long C_global_66451C::M_42FBD0(int dp, int a2)
+long TCommunications_Handler::M_42FBD0(int dp, int a2)
 {
     if (!dp)
         return 0x80070057;
@@ -5256,7 +5256,7 @@ class T42FC30Lobby { public: long Send_434640(void* data, unsigned int len, TCom
 typedef void (__cdecl *Log2Fn_42FC30)(int h, const char* s);
 typedef void (__cdecl *Log3Fn_42FC30)(int h, int lvl, const char* s);
 MATCH_FUNC(0x42FC30)
-int C_global_66451C::SendZoneMessage_42FC30(void* data, unsigned int len)
+int TCommunications_Handler::SendZoneMessage_42FC30(void* data, unsigned int len)
 {
 #ifndef MATCHED_NATIVE
     if (!IsLobbyLaunched_42DBB0()) {
@@ -5280,7 +5280,7 @@ int C_global_66451C::SendZoneMessage_42FC30(void* data, unsigned int len)
 // 0x42FD00 — forward a1 to the +0x15F8 object (0x438EB0).
 #include "types/game/C_global_669558.h"
 MATCH_FUNC(0x42FD00)
-void C_global_66451C::M_42FD00(int a1)
+void TCommunications_Handler::M_42FD00(int a1)
 {
     (*(C_global_669558**)((char*)this + 0x15f8))->Other_438EB0(a1);
 }
@@ -5298,7 +5298,7 @@ typedef void (__cdecl *Log4Fn_430060)(int h, int lvl, const char* fmt, unsigned 
 // -1) resend the "^3" done-ack; an in-order packet is written (0x4302F0), the
 // window flushed and acked; an old one re-acks; a future one is queued.
 MATCH_FUNC(0x430060)
-void C_global_66451C::RecvFilePacket_430060(void* msg, int from)
+void TCommunications_Handler::RecvFilePacket_430060(void* msg, int from)
 {
     if (recvFile_17e4 != -1)
     {
@@ -5346,7 +5346,7 @@ typedef void (__cdecl *Log6Fn_430170)(int h, int lvl, const char* fmt, int a, in
 // reshuffles everything (67).
 // Matched with Scripts/permute (Rule 2 split reassigned mn into mn_s2/mn_s1 in the two scans).
 MATCH_FUNC(0x430170)
-void C_global_66451C::SendRecvAck_430170(int force)
+void TCommunications_Handler::SendRecvAck_430170(int force)
 {
     char buf[0xc];
     unsigned int mn = 0;
@@ -5449,7 +5449,7 @@ typedef void (__cdecl *Log4Fn_4302F0)(int h, int lvl, const char* fmt, int a);
 typedef void (__cdecl *Log4sFn_4302F0)(int h, int lvl, const char* fmt, const char* a);
 extern "C" int __cdecl sub_5FF460(const char* a, const char* b);  // _stricmp
 MATCH_FUNC(0x4302F0)
-void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
+void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
 {
     void* buf;
     Ack4302F0 ack;
@@ -5559,7 +5559,7 @@ void C_global_66451C::WriteRecvBlock_4302F0(void* msg)
 // 0x430890 — index of the first free 0x20C-byte record (empty name) at
 // +0x3860 (8 of them) into *out; 0 when all are used.
 MATCH_FUNC(0x430890)
-int C_global_66451C::FindFreeRecvSlot_430890(int* out)
+int TCommunications_Handler::FindFreeRecvSlot_430890(int* out)
 {
     int i = 0;
     char* p = (char*)this + 0x3860;
@@ -5575,7 +5575,7 @@ int C_global_66451C::FindFreeRecvSlot_430890(int* out)
 }
 
 MATCH_FUNC(0x4308C0)
-void C_global_66451C::ClearRecvWindow_4308C0()
+void TCommunications_Handler::ClearRecvWindow_4308C0()
 {
     for (int i = 0; i < 8; ++i)
         ((unsigned char*)this)[0x3860 + i * 0x20c] = 0;
@@ -5593,7 +5593,7 @@ struct Msg4309C0 {
 // 0x4308E0 — queue a received block into the first free window row; when the
 // window was empty, raise +0x1BB4 and send the ACK (0x430170) at once.
 MATCH_FUNC(0x4308E0)
-int C_global_66451C::QueueRecvBlock_4308E0(Msg4309C0* m)
+int TCommunications_Handler::QueueRecvBlock_4308E0(Msg4309C0* m)
 {
     int any = 0;
     int idx;
@@ -5616,7 +5616,7 @@ int C_global_66451C::QueueRecvBlock_4308E0(Msg4309C0* m)
 // 0x4309C0 — drop window rows behind the receive position and write the row
 // at the position (0x4302F0) until none matches.
 MATCH_FUNC(0x4309C0)
-void C_global_66451C::FlushRecvWindow_4309C0()
+void TCommunications_Handler::FlushRecvWindow_4309C0()
 {
     for (;;)
     {
@@ -5673,7 +5673,7 @@ void sub_430A70()
 // 0x430AF0 — after the 0x430A70 setup, store `name` (with its NUL) as the
 // "ReceivingFile" registry value.
 MATCH_FUNC(0x430AF0)
-void C_global_66451C::SetReceivingFile_430AF0(char* name)
+void TCommunications_Handler::SetReceivingFile_430AF0(char* name)
 {
     sub_430A70();
     ((S4BE010*)g_66451c)->WriteString_4BDFB0(0, (int)"ReceivingFile", (int)name, strlen(name) + 1);
@@ -5709,7 +5709,7 @@ typedef void (__cdecl *Log3Fn_430B20)(int h, int lvl, const char* fmt);
 typedef void (__cdecl *Log4Fn_430B20)(int h, int lvl, const char* fmt, const char* a);
 #define F430B20(T, o) (*(T*)((char*)this + (o)))
 MATCH_FUNC(0x430B20)
-void C_global_66451C::RecvFileAnnounce_430B20(char* msg, int from)
+void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
 {
     Ack430B20 ack;
     char path[0x104];
@@ -5809,7 +5809,7 @@ typedef void (__cdecl *Log5sFn_430F40)(int h, int lvl, const char* fmt, int a, c
 // 0x430F40 — handle a FILEACK_* reply from the player owning DirectPlay id
 // `from` (slot via the inlined +0x1E44 search).
 MATCH_FUNC(0x430F40)
-int C_global_66451C::HandleFileAck_430F40(char* msg, int from, int a3)
+int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
 {
     int p = FindPlayer_430F40(from);
     Ack430F40* ack = (Ack430F40*)msg;
@@ -5913,7 +5913,7 @@ struct Pkt4312B0 {
 // else (18), early `if (fh == -1)` failure (29; the original's failure path has its own `xor esi,esi; ...
 // mov eax,esi` epilogue).
 WIP_FUNC(0x4312B0)
-int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
+int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int kind)
 {
     int fh;
     Pkt4312B0 pkt;
@@ -5995,19 +5995,19 @@ int C_global_66451C::SendFileAnnounce_4312B0(int player, char* name, int kind)
 #endif
 
 MATCH_FUNC(0x432B30)
-void C_global_66451C::Set_432B30(int index, int v)
+void TCommunications_Handler::Set_432B30(int index, int v)
 {
     array_267C[index] = v;
 }
 
 MATCH_FUNC(0x432B50)
-int C_global_66451C::Get26A4_432B50() { return field_26a4; }
+int TCommunications_Handler::Get26A4_432B50() { return field_26a4; }
 
 extern int __cdecl sub_5FDA2B(int a1);                              // _close
 
 // 0x431680 — two chained helper calls.
 MATCH_FUNC(0x431680)
-void C_global_66451C::AbortTransfers_431680()
+void TCommunications_Handler::AbortTransfers_431680()
 {
     this->AbortReceive_4316A0();
     this->AbortSend_431710();
@@ -6019,7 +6019,7 @@ void C_global_66451C::AbortTransfers_431680()
 // buffer, 0, 0, 1). Finally, if +0x10E0 is set, notify through 0x428470 with
 // message 0x17AA.
 MATCH_FUNC(0x4316A0)
-void C_global_66451C::AbortReceive_4316A0()
+void TCommunications_Handler::AbortReceive_4316A0()
 {
     if (recvFile_17e4 != -1)
     {
@@ -6037,7 +6037,7 @@ void C_global_66451C::AbortReceive_4316A0()
 // 0x431710 — close the +0x1A50 handle (unless -1) and reset through 0x42FD60;
 // always clear +0x1BE8/+0x1BEC.
 MATCH_FUNC(0x431710)
-void C_global_66451C::AbortSend_431710()
+void TCommunications_Handler::AbortSend_431710()
 {
     if (sendFile_1a50 != -1)
     {
@@ -6050,13 +6050,13 @@ void C_global_66451C::AbortSend_431710()
 
 // 0x431740 / 0x431750 — receive / send file open (+0x17E4 / +0x1A50 != -1).
 MATCH_FUNC(0x431740)
-int C_global_66451C::IsReceiving_431740()
+int TCommunications_Handler::IsReceiving_431740()
 {
     return recvFile_17e4 != -1;
 }
 
 MATCH_FUNC(0x431750)
-int C_global_66451C::IsSending_431750()
+int TCommunications_Handler::IsSending_431750()
 {
     return sendFile_1a50 != -1;
 }
@@ -6065,7 +6065,7 @@ int C_global_66451C::IsSending_431750()
 #include "game/Sc439CB0.hpp"
 // 0x431760 — receive progress in percent (-1 when no file is open).
 MATCH_FUNC(0x431760)
-int C_global_66451C::RecvPercent_431760()
+int TCommunications_Handler::RecvPercent_431760()
 {
     if (recvFile_17e4 == -1)
         return -1;
@@ -6088,7 +6088,7 @@ struct Pkt4317A0 {
 // 0x4317A0 — send `player` the next (at most 0x200-byte) block of the open
 // send file, or mark it done (state 6) at the end.
 MATCH_FUNC(0x4317A0)
-void C_global_66451C::SendNextFilePacket_4317A0(int player, int a2)
+void TCommunications_Handler::SendNextFilePacket_4317A0(int player, int a2)
 {
     Pkt4317A0 pkt;
     unsigned int pos = array_1a64[player];
@@ -6128,7 +6128,7 @@ typedef void (__cdecl *Log3Fn_431960)(int h, int lvl, const char* fmt);
 typedef void (__cdecl *Log4Fn_431960)(int h, int lvl, const char* fmt, int a);
 typedef void (__cdecl *Log5Fn_431960)(int h, int lvl, const char* fmt, int a, int b);
 typedef void (__cdecl *Log5sFn_431960)(int h, int lvl, const char* fmt, int a, char* b);
-class C66451C_431960 : public C_global_66451C {
+class C66451C_431960 : public TCommunications_Handler {
 public:
     int FileTransferTick_431960();
 };
@@ -6233,7 +6233,7 @@ int C66451C_431960::FileTransferTick_431960()
 }
 
 MATCH_FUNC(0x431CD0)
-int C_global_66451C::GetLoadPercent_431CD0(int player)
+int TCommunications_Handler::GetLoadPercent_431CD0(int player)
 {
     return *(int*)((char*)this + 0x1bf0 + player * 4);
 }
@@ -6243,7 +6243,7 @@ class T4378C0_431CE0 { public: void Nop_4378C0(); }; // empty folded body
 
 // 0x431CE0 — players whose route state is 0x42 for over 6 s become 0x45.
 MATCH_FUNC(0x431CE0)
-void C_global_66451C::TimeoutNoRoute_431CE0()
+void TCommunications_Handler::TimeoutNoRoute_431CE0()
 {
     if (field_15cc != 0)
     {
@@ -6262,7 +6262,7 @@ void C_global_66451C::TimeoutNoRoute_431CE0()
 
 // 0x431D60 — send message 0x38 carrying +0x46B8.
 MATCH_FUNC(0x431D60)
-long C_global_66451C::M_431D60(char* msg)
+long TCommunications_Handler::M_431D60(char* msg)
 {
     msg[0] = 0x38;
     *(int*)(msg + 4) = voteCount_46b8;
@@ -6271,7 +6271,7 @@ long C_global_66451C::M_431D60(char* msg)
 
 // 0x431D90 — forget the close-game dialog (+0x206C).
 MATCH_FUNC(0x431D90)
-void C_global_66451C::Clear206C_431D90()
+void TCommunications_Handler::Clear206C_431D90()
 {
     this->closeDlg_206c = 0x0;
 }
@@ -6283,7 +6283,7 @@ typedef void (__cdecl *Log3Fn_431DA0)(int h, int lvl, const char* fmt);
 // 0x431DA0 — open (once) the close-game dialog over the game screen and
 // report every player's state to it; with the dialog open just update `player`.
 MATCH_FUNC(0x431DA0)
-void C_global_66451C::CloseGameScreens_431DA0(int a1, int a2, int player)
+void TCommunications_Handler::CloseGameScreens_431DA0(int a1, int a2, int player)
 {
     if (closeDlg_206c == 0)
     {
@@ -6327,7 +6327,7 @@ void C_global_66451C::CloseGameScreens_431DA0(int a1, int a2, int player)
 // header (0x4322F0; a null name on failure) and on failure show string
 // 0x2331 on the game screen.
 MATCH_FUNC(0x431F50)
-void C_global_66451C::M_431F50(char* name, int checksum)
+void TCommunications_Handler::M_431F50(char* name, int checksum)
 {
     for (int i = 1; i < 9; i++)
         M_433500(i, 4);
@@ -6346,7 +6346,7 @@ void C_global_66451C::M_431F50(char* name, int checksum)
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    C_scr_game* scr = g_6645c4->field_149c;
+    TRIBE_Screen_Game* scr = g_6645c4->field_149c;
     if (scr)
         scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
     PostNotify_428460(0x17c8);
@@ -6354,7 +6354,7 @@ void C_global_66451C::M_431F50(char* name, int checksum)
 
 // 0x432040 — 0 when +0x10E8 is set, else +0x10E4.
 MATCH_FUNC(0x432040)
-int C_global_66451C::M_432040()
+int TCommunications_Handler::M_432040()
 {
     if (this->field_10e8 != 0)
         return 0;
@@ -6362,12 +6362,12 @@ int C_global_66451C::M_432040()
 }
 
 MATCH_FUNC(0x432060)
-int C_global_66451C::Get2C44_432060() { return field_2c44; }
+int TCommunications_Handler::Get2C44_432060() { return field_2c44; }
 
 // 0x432070 — the +0x2C74 record for `player` (kinds 3/4 by slot, others by
 // the +0x2014 id): its +0x0C value, or -1.
 MATCH_FUNC(0x432070)
-int C_global_66451C::M_432070(int player)
+int TCommunications_Handler::M_432070(int player)
 {
     for (int i = 0; i < 10; ++i)
     {
@@ -6393,7 +6393,7 @@ void S4320E0::M_4320E0(unsigned char v)
 }
 
 MATCH_FUNC(0x432100)
-int C_global_66451C::Get1E31_432100() { return field_1e31; }
+int TCommunications_Handler::Get1E31_432100() { return field_1e31; }
 
 // The 0x66450C object (save-header store).
 class T66450C {
@@ -6407,7 +6407,7 @@ extern int g_66450c;
 // 0x432110 — set the save name in the +0x26B0 header and, when hosting a
 // started game (+0x1E31), announce the save file (kind 2) to every slot.
 MATCH_FUNC(0x432110)
-void C_global_66451C::M_432110(char* name)
+void TCommunications_Handler::M_432110(char* name)
 {
     ((T66450C*)g_66450c)->M_439C90(block_26b0, name);
     if (IsLobbyLaunched_42DBB0() && field_1e31)
@@ -6430,11 +6430,11 @@ typedef void (__cdecl *Log8Fn_4321B0)(int h, int lvl, const char* fmt, int a, in
 // 0x4321B0 — save the multiplayer game: fold the out-of-sync state and world
 // time into the checksum, save through world slot +0xF0 and write the header.
 MATCH_FUNC(0x4321B0)
-void C_global_66451C::M_4321B0()
+void TCommunications_Handler::M_4321B0()
 {
     char path[0x104];
     M_4329F0(0, (int)g_6645c4->GetStringStatic_020(0x2649));
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     int oos = syncCheck_15fc->field_30;
     ((Log8Fn_4321B0)sub_4378C0)(log_160c, 7,
         "SaveGameChecksum: %ld, Me: %ld, oosWorldTime: %d, IsPlayerOutOfSync: %d, world_time %ld",
@@ -6449,7 +6449,7 @@ void C_global_66451C::M_4321B0()
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    ((C_cluster_422A40*)g_664524)->AddLine_422A80((char*)ADDR(0x662be0), g_6645c4->GetStringStatic_020(0x2331), -1, 0);
+    ((TChatLog*)g_664524)->AddLine_422A80((char*)ADDR(0x662be0), g_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 
 typedef void (__cdecl *Log5Fn_4322F0)(int h, int lvl, const char* fmt, char* s, int v);
@@ -6457,7 +6457,7 @@ typedef void (__cdecl *Log4Fn_4322F0)(int h, int lvl, const char* fmt, int v);
 
 // 0x4322F0 — record the save header (+0x26B0) and hand it to the 0x66450C store.
 MATCH_FUNC(0x4322F0)
-void C_global_66451C::SaveMultiplayerGameHeader_4322F0(char* name, int valid)
+void TCommunications_Handler::SaveMultiplayerGameHeader_4322F0(char* name, int valid)
 {
     field_20f4 = turn_10c8;
     if (valid)
@@ -6483,7 +6483,7 @@ void C_global_66451C::SaveMultiplayerGameHeader_4322F0(char* name, int valid)
 
 // 0x4323F0 — map slot `n` through a save header `p` (+0x2018 is the remapped slot).
 MATCH_FUNC(0x4323F0)
-int C_global_66451C::M_4323F0(char* p, int n)
+int TCommunications_Handler::M_4323F0(char* p, int n)
 {
     int c = savedPos_2014[1];
     if (c != 1)
@@ -6501,7 +6501,7 @@ int C_global_66451C::M_4323F0(char* p, int n)
 // the saved +0x2C4C values through the 0x4323F0 slot map.
 extern int g_664524;
 MATCH_FUNC(0x432430)
-void C_global_66451C::M_432430()
+void TCommunications_Handler::M_432430()
 {
     ((S422D50*)g_664524)->ClearLines_422D00();
     for (int i = 0; i < 9; i++)
@@ -6514,9 +6514,9 @@ class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
 // Player object as seen through world->players_4c (0x48F970 is a folded getter).
 #include "ui/C_vt622368.hpp"   // folded: T432470Player
 
-static inline C_vt622368* Player_432470(int i)
+static inline RGE_Player* Player_432470(int i)
 {
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     return w->players_4c[g_6645c4->Get_422210(i)];
 }
 
@@ -6532,7 +6532,7 @@ static inline C_vt622368* Player_432470(int i)
 // (`idx = Get_422210(i)`) instead of the inline player getter: the element load then
 // no longer merges with the dying index register.
 MATCH_FUNC(0x432470)
-int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
+int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
 {
     strcpy(hdr->name_508, text_10f8);
     hdr->checksum_58c = saveChecksum_20f8;
@@ -6566,12 +6566,12 @@ int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
             else
                 strcpy(rec->name_10, (char*)PlayerName_42DB70(i));
             rec->field_94 = g_6645c4->Get_5BAFF0(i - 1);
-            C_vt62D238* w = g_6645c4->world_41C;
+            RGE_Game_World* w = g_6645c4->world_41C;
             int idx = g_6645c4->Get_422210(i);
             rec->field_98 = w->players_4c[idx]->b155;
             rec->field_9c = g_6645c4->GetIndexed9C0_421A00(i - 1);
         }
-        hdr->array_59c[i] = ((C_cluster_422A40*)g_664524)->GetChatTo_422D70(i);
+        hdr->array_59c[i] = ((TChatLog*)g_664524)->GetChatTo_422D70(i);
     }
     hdr->field_c04 = g_6645c4->Get928_421760();
     if (hdr->field_c04)
@@ -6606,7 +6606,7 @@ int C_global_66451C::FillSaveHeader_432470(S26B0SaveHdr* hdr)
 typedef int (__cdecl *Sprintf3Fn_4328E0)(char* buf, const char* fmt, int v);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 MATCH_FUNC(0x4328E0)
-void C_global_66451C::M_4328E0(int flag)
+void TCommunications_Handler::M_4328E0(int flag)
 {
     char buf[400];
     if (!field_26c4)
@@ -6626,7 +6626,7 @@ void C_global_66451C::M_4328E0(int flag)
 // return its last dword.
 class T438FA0_432970 { public: void M_438FA0(int a1, int* block); };
 MATCH_FUNC(0x432970)
-void C_global_66451C::M_432970(int a1, int* out)
+void TCommunications_Handler::M_432970(int a1, int* out)
 {
     if (g_66450c)
     {
@@ -6639,13 +6639,13 @@ void C_global_66451C::M_432970(int a1, int* out)
 #endif
 
 MATCH_FUNC(0x4329B0)
-void C_global_66451C::Set1C68_4329B0(int v) { field_1c68 = v; }
+void TCommunications_Handler::Set1C68_4329B0(int v) { field_1c68 = v; }
 
 typedef void (__cdecl *Log4Fn_4329C0)(int h, int lvl, const char* fmt, int v);
 
 // 0x4329C0 — SetSaveChecksums.
 MATCH_FUNC(0x4329C0)
-void C_global_66451C::SetSaveChecksums_4329C0(int v)
+void TCommunications_Handler::SetSaveChecksums_4329C0(int v)
 {
     ((Log4Fn_4329C0)sub_4378C0)(log_160c, 4, "SetSaveChecksums() %ld", v);
     saveChecksum_20f8 = v;
@@ -6656,7 +6656,7 @@ class T4DB790Scr { public: void ShowPause_4DB790(int a1, int a2); };
 // 0x4329F0 — unless the current player is type +0xA2, show `a2` on the game
 // screen (kept at +0x4700) and with `a1` broadcast message 0x7D ("0").
 MATCH_FUNC(0x4329F0)
-void C_global_66451C::M_4329F0(int a1, int a2)
+void TCommunications_Handler::M_4329F0(int a1, int a2)
 {
     if (g_6645c4->CurrentPlayer_41F840()->field_a2)
         return;
@@ -6683,7 +6683,7 @@ struct Msg432A60 {
 // 0x432A60 — queue a save command for `name` (a1 0 = also show the
 // "saving" status first); bumps the +0x20F8 sequence.
 MATCH_FUNC(0x432A60)
-int C_global_66451C::IssueSave_432A60(char* name, int a1)
+int TCommunications_Handler::IssueSave_432A60(char* name, int a1)
 {
     if (!g_6645c4->CurrentPlayer_41F840()->field_a2)
     {
@@ -6703,7 +6703,7 @@ int C_global_66451C::IssueSave_432A60(char* name, int a1)
 // 0x432B70 — message '0': unless the current player is type +0xA2, show
 // player's 0x42DB70 value on the game screen (kept at +0x4700).
 MATCH_FUNC(0x432B70)
-void C_global_66451C::M_432B70(char kind, int player)
+void TCommunications_Handler::M_432B70(char kind, int player)
 {
     if (kind == 0x30 && !g_6645c4->CurrentPlayer_41F840()->field_a2)
     {
@@ -6724,7 +6724,7 @@ struct Msg432BD0 {
 // 0x432BD0 — broadcast the receive percentage ("50"); with a name marker and
 // no +0x1E31/+0x475C, also send "52" to the 0x42FBC0 player.
 MATCH_FUNC(0x432BD0)
-void C_global_66451C::BroadcastRecvProgress_432BD0()
+void TCommunications_Handler::BroadcastRecvProgress_432BD0()
 {
     Msg432BD0 msg;
     msg.type_0 = 0x35;
@@ -6745,7 +6745,7 @@ void C_global_66451C::BroadcastRecvProgress_432BD0()
 // +0x352C marker; otherwise, when a name is supplied, set the marker and copy
 // the name into the +0x3530 buffer.
 MATCH_FUNC(0x432C50)
-void C_global_66451C::M_432C50(int a1, char* a2)
+void TCommunications_Handler::M_432C50(int a1, char* a2)
 {
     if (a1 == 0)
     {
@@ -6761,12 +6761,12 @@ void C_global_66451C::M_432C50(int a1, char* a2)
 }
 
 MATCH_FUNC(0x432CB0)
-int C_global_66451C::Get352C_432CB0() { return field_352c; }
+int TCommunications_Handler::Get352C_432CB0() { return field_352c; }
 
 // 0x432CC0 — host: mark every player slot's +0x267C flag, flag +0x3528 and
 // keep the announced file name at +0x1C6C.
 MATCH_FUNC(0x432CC0)
-void C_global_66451C::M_432CC0(char* name)
+void TCommunications_Handler::M_432CC0(char* name)
 {
     if (isHost_1c)
     {
@@ -6782,7 +6782,7 @@ void C_global_66451C::M_432CC0(char* name)
 // 0x432D30 — clear every player slot's +0x267C flag; the host also runs
 // 0x431680.
 MATCH_FUNC(0x432D30)
-void C_global_66451C::M_432D30()
+void TCommunications_Handler::M_432D30()
 {
     for (unsigned int i = 1; i <= count_12d8; i++)
         Set_432B30(i, 0);
@@ -6812,7 +6812,7 @@ typedef void (__cdecl *Log3Fn_432D70)(int h, int lvl, const char* s);
 // of cases 4/5/6 are identical in the original), then stamp its +0x34FC
 // message time. The nesting (no early returns for '5' / state 3) is needed.
 MATCH_FUNC(0x432D70)
-int C_global_66451C::HandleGameMessage_432D70(void* a1, char* msg, int* from, unsigned long size)
+int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* from, unsigned long size)
 {
     Msg432D70* m = (Msg432D70*)msg;
     if (m->type_0 == 0x35)
@@ -6909,7 +6909,7 @@ int C_global_66451C::HandleGameMessage_432D70(void* a1, char* msg, int* from, un
 
 // 0x4332E0 — send a '5' game message to `to` (-1 = everyone).
 MATCH_FUNC(0x4332E0)
-int C_global_66451C::SendGameMessage_4332E0(void* msg, int to)
+int TCommunications_Handler::SendGameMessage_4332E0(void* msg, int to)
 {
     *(char*)msg = 0x35;
     if (to == -1)
@@ -6923,7 +6923,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // 0x433320 — from turn 7 on, pump messages and stamp this player's receive time.
 MATCH_FUNC(0x433320)
-void C_global_66451C::M_433320()
+void TCommunications_Handler::M_433320()
 {
     if (turn_10c8 >= 7)
     {
@@ -6937,7 +6937,7 @@ void C_global_66451C::M_433320()
 // out silent players (120 s, 420 s while a file moves): the host kicks
 // them, a client whose host went silent drops itself (0x429700).
 MATCH_FUNC(0x433350)
-int C_global_66451C::M_433350()
+int TCommunications_Handler::M_433350()
 {
     unsigned long now = timeGetTime();
     ReceivePump_427120();
@@ -6969,7 +6969,7 @@ int C_global_66451C::M_433350()
 }
 
 MATCH_FUNC(0x4334F0)
-int C_global_66451C::Get_4334F0(int index)
+int TCommunications_Handler::Get_4334F0(int index)
 {
     return *(int*)((char*)this + 0x46bc + index * 4);
 }
@@ -6978,7 +6978,7 @@ typedef void (__cdecl *Log5Fn_433520)(int h, int lvl, const char* fmt, int a, in
 
 // 0x433520 — set PlayerOptions.SavedPos[i] (+0x2014) and log it.
 MATCH_FUNC(0x433520)
-void C_global_66451C::SetSavedPos_433520(int i, int v)
+void TCommunications_Handler::SetSavedPos_433520(int i, int v)
 {
     savedPos_2014[i] = v;
 #ifndef MATCHED_NATIVE

@@ -7,10 +7,11 @@
 #include "Function.hpp"
 #include "C_vt6239A8.hpp"
 
-class C_vt623BA8 : public C_vt6239A8 {
+// vtable 0x623BA8 (was C_vt623BA8)
+class TRIBE_RMM_Script_Module : public RGE_RMM_Script_Module {
 public:
-    C_vt623BA8* D_4CBD60(int flags);   // 0x4CBD60 scalar deleting dtor (slot 0)
+    TRIBE_RMM_Script_Module* D_4CBD60(int flags);   // 0x4CBD60 scalar deleting dtor (slot 0)
     void DefineCommands_4CBD90();      // slot +0x0C
-    C_vt623BA8* Init_4CBD40(int a1, int a2);
+    TRIBE_RMM_Script_Module* Init_4CBD40(int a1, int a2);
     char PlaceLands_4CBFC0();          // slot +0x08
 };

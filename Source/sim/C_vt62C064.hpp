@@ -59,8 +59,8 @@ public:
     S5B08F0* Fill_5B08F0();
 };
 
-class C_pnl_txt;
-class T51E7F0Entry;
+class TTextPanel;
+class TShape;
 class S4378C0;   // folded empty destructor view (sim/C_vt62C064.cpp)
 // 0x5B0910 container: keys +0x00..+0x10, +0x20 record, +0x24/+0x28/+0x2C list.
 class S5B0910 {
@@ -93,7 +93,8 @@ public:
 // Real inheritance: the 0x62C064 screen derives from the 0x621F6C panel base
 // (ctor 0x5AD270 calls 0x4A0270; sizeof 0x27C = base 0xF8 + own fields).
 // engine: tpnl_tml (timeline panel; scoped assert strings)
-class C_vt62C064 : public C_vt621F6C {
+// vtable 0x62C064 (was C_vt62C064)
+class TRIBE_Panel_Timeline : public TPanel {
 public:
     char pad_f8[0x100 - 0xf8];
     // +0x100..+0x12C: four {font, height, a3} triples, set by 0x5AE440/70/A0/D0
@@ -122,10 +123,10 @@ public:
     int field_148;                 // +0x148 (ctor 0)
     int field_14c;                 // +0x14C (ctor 0xffffff)
     int field_150;                 // +0x150 (ctor 0)
-    T51E7F0Entry* shape_154;       // +0x154 background shape (0x5ADE70 load/store)
+    TShape* shape_154;       // +0x154 background shape (0x5ADE70 load/store)
     unsigned short w_158;          // +0x158 loaded shape width (0x5ADE70)
     unsigned short h_15a;          // +0x15A loaded shape height (0x5ADE70)
-    T51E7F0Entry* shape_15c;       // +0x15C marker icon shape (0x51EFF0)
+    TShape* shape_15c;       // +0x15C marker icon shape (0x51EFF0)
     unsigned short w_160;          // +0x160 marker shape width (0x5AE130)
     unsigned short h_162;          // +0x162 marker shape height (0x5AE130)
     char pad_164_2[0x4];
@@ -170,17 +171,17 @@ public:
     S5B0910** items_1e0;           // +0x1E0
     int count_1e4;                 // +0x1E4
     S5B0870** items_1e8;           // +0x1E8 legend markers
-    C_pnl_txt* label_1ec[10];      // +0x1EC legend captions (setup 0x5AD5E0)
-    C_pnl_txt* value_214[10];      // +0x214 legend values
-    C_pnl_txt* civ_23c[8];         // +0x23C per-player civ text
-    C_pnl_txt* name_25c[8];        // +0x25C per-player name text
+    TTextPanel* label_1ec[10];      // +0x1EC legend captions (setup 0x5AD5E0)
+    TTextPanel* value_214[10];      // +0x214 legend values
+    TTextPanel* civ_23c[8];         // +0x23C per-player civ text
+    TTextPanel* name_25c[8];        // +0x25C per-player name text
     // sizeof == 0x27C (operator new in 0x4A6730)
-    C_vt62C064();                      // 0x5AD270 constructor (0x27C bytes, new'd by 0x4A6730)
+    TRIBE_Panel_Timeline();                      // 0x5AD270 constructor (0x27C bytes, new'd by 0x4A6730)
     int Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
                      void* c7, void* c8, void* c9, void* c10, int z11, int z12,
                      int z13, int z14, int z15, int z16, int z17); // 0x5AD5E0
     void Rebuild_5B0530();                   // 0x5B0530
-    C_vt62C064* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
+    TRIBE_Panel_Timeline* D_5AD410(int flags);   // 0x5AD410 scalar deleting dtor (slot 0)
     void Set_5ADE20(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
     int SetShape_5ADE70(char* name);   // 0x5ADE70
     int SetBackgroundShape_5ADF80(char* name, int a2);   // 0x5ADF80 background shape with name transform
@@ -209,7 +210,7 @@ public:
     unsigned int PalColor_5AED70(int player, int which, int a3);
     void DrawTimeline_5AFE40();
     void DrawSpecialEvent_5B0220();
-    int MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+    int MakeText_5B0A90(int a1, TTextPanel** out, int a3, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);   // slot +0xF4 create text
     void PlaceNames_5B0C30();
     void Colors_5B0DB0(int index, int* fill, int* edge);   // thiscall (0x5AED70 passes this)

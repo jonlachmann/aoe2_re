@@ -70,7 +70,7 @@ public:
     char pad_84[0x8c - 0x84];
     C_cluster_483790_Node* best;      // +0x8C node closest to the goal so far
     float bestDist;                   // +0x90
-    class C_vt62D238* world; // +0x94
+    class RGE_Game_World* world; // +0x94
     C_cluster_483790_Tile** rows;     // +0x98 map rows[y][x]
     float* terrainCost;               // +0x9C
     int terrainCount;                 // +0xA0
@@ -96,7 +96,7 @@ public:
                                       // sizeof 0x124 (new in 0x487420)
 
     C_cluster_483790(void* world, int a, int b);              // 0x4834F0 (0x124 bytes)
-    C_cluster_483790* Ctor_4834F0(C_vt62D238* w, float* costs, int n);
+    C_cluster_483790* Ctor_4834F0(RGE_Game_World* w, float* costs, int n);
     void Dtor_4836A0();
     unsigned char Same_483740(float* costs, int n);           // 0x483740
     void Rebuild_483790();

@@ -2,14 +2,14 @@
 #include "ui/C_cluster_494560.hpp"   // TPtList_4A6E60
 
 MATCH_FUNC(0x412BC0)
-int C_vt61D890::Get_412BC0()
+int UnitAIModule::Get_412BC0()
 {
     return unit_04->owner_int_0c;
 }
 
 
 MATCH_FUNC(0x412BD0)
-int C_vt61D890::Order_412BD0()
+int UnitAIModule::Order_412BD0()
 {
     return this->order_28;
 }
@@ -19,33 +19,33 @@ int C_vt61D890::Order_412BD0()
 // saved slot, then stores the new value.
 
 MATCH_FUNC(0x412BE0)
-void C_vt61D890::SetOrder_412BE0(int v)
+void UnitAIModule::SetOrder_412BE0(int v)
 {
     prevOrder_50 = order_28;
     order_28 = v;
 }
 
 MATCH_FUNC(0x412BF0)
-void C_vt61D890::SetAction_412BF0(int v)
+void UnitAIModule::SetAction_412BF0(int v)
 {
     prevAction_54 = action_30;
     action_30 = v;
 }
 
 MATCH_FUNC(0x412C00)
-int C_vt61D890::Target_412C00()
+int UnitAIModule::Target_412C00()
 {
     return this->target_34;
 }
 
 MATCH_FUNC(0x412C10)
-int C_vt61D890::TargetType_412C10()
+int UnitAIModule::TargetType_412C10()
 {
     return this->targetType_38;
 }
 
 MATCH_FUNC(0x412C20)
-int C_vt61D890::PrevTargetType_412C20()
+int UnitAIModule::PrevTargetType_412C20()
 {
     return this->prevTargetType_5C;
 }
@@ -117,7 +117,7 @@ public:
     virtual void u_0C0(); virtual void u_0C4(); virtual void u_0C8(); virtual void u_0CC(); virtual void u_0D0(); virtual void u_0D4();
     virtual void u_0D8(); virtual void u_0DC(); virtual void u_0E0(); virtual void u_0E4(); virtual void u_0E8(); virtual void u_0EC();
     virtual void u_0F0(); virtual void u_0F4(); virtual void u_0F8(); virtual void u_0FC(); virtual void u_100(); virtual char V_104();
-    virtual void V_108(int f); virtual float V_10C(S412C30Obj* o, C_vt622368* owner, S412C30Obj* o2); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
+    virtual void V_108(int f); virtual float V_10C(S412C30Obj* o, RGE_Player* owner, S412C30Obj* o2); virtual void u_110(); virtual void u_114(); virtual void u_118(); virtual void u_11C();
     virtual void u_120(); virtual void u_124(); virtual float V_128(); virtual void u_12C(); virtual void u_130(); virtual void u_134();
     virtual void u_138(); virtual void u_13C(); virtual void u_140(); virtual void u_144(); virtual void u_148(); virtual void u_14C();
     virtual void u_150(); virtual void u_154(); virtual void u_158(); virtual void u_15C(); virtual void u_160(); virtual void u_164();
@@ -130,8 +130,8 @@ public:
     S412C30AIx* Act_52BDA0();
     float Dist_52B460(S412C30Obj* o);
     int id_04;                       // +0x04
-    C_vt620E50* master_08;        // +0x08
-    C_vt622368* owner_0c;         // +0x0c
+    RGE_Master_Combat_Object* master_08;        // +0x08
+    RGE_Player* owner_0c;         // +0x0c
     char pad_10[0x20];
     float r_30;                      // +0x30
     char pad_34[4];
@@ -361,7 +361,7 @@ extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed
 extern OccGrid* g_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
-class C_vt61CE24;
+class RGE_Action_Object;
 class S413Grp { public: int F_46E810(int a); int F_46C770(int id, int b); void F_46FA60(int id, int a, int caller, int b, int c); char pad_00[0xf4]; int field_f4; };
 struct S413MapDim { char pad_00[8]; int w_8; int h_c; };
 // Memory record (0x34 bytes) of the unit AI's +0x60 ring (sentinel + count).
@@ -396,7 +396,7 @@ struct S9CArray {
 class T_411F80 {
 public:
     virtual void V0();                // +0x00 vptr (compiler-stored in the dtor)
-    C_vt61CE24* unit_04;                // +0x04
+    RGE_Action_Object* unit_04;                // +0x04
     char pad_08[0x18 - 0x08];
     void* f_18;                       // +0x18
     char pad_1c[0x24 - 0x1c];
@@ -417,7 +417,7 @@ public:
 // 0x411F60 — scalar deleting destructor: run the complete dtor, free this when
 // the low bit of the delete flag is set, and return this.
 MATCH_FUNC(0x411F60)
-C_vt61D890* C_vt61D890::DeletingDtor_411F60(int flags)
+UnitAIModule* UnitAIModule::DeletingDtor_411F60(int flags)
 {
     ((T_411F80*)this)->~T_411F80();
     if (flags & 1)
@@ -458,7 +458,7 @@ T_411F80::~T_411F80()
     }
     nent_194 = 0;
     field_198 = 0;
-    ((C_vt61D890*)this)->ClearRing_419F20();
+    ((UnitAIModule*)this)->ClearRing_419F20();
     unit_04 = 0;
 }
 #endif
@@ -469,7 +469,7 @@ T_411F80::~T_411F80()
 // event pairs.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 MATCH_FUNC(0x412080)
-void C_vt61D890::Save_412080(int fd)
+void UnitAIModule::Save_412080(int fd)
 {
     sub_4BEBD0(fd, &field_08, 4);
     sub_4BEBD0(fd, &order_28, 4);
@@ -554,7 +554,7 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_6611fc;
 extern float g_61d98c, g_61d988, g_61d984, g_61d980, g_61d97c, g_61d978, g_61d974;
 #include "app/S4116E0_4116E0.hpp"
-class T412530 : public C_vt61D890 {
+class T412530 : public UnitAIModule {
 public:
     void Load_412530(int fd);
 };
@@ -702,7 +702,7 @@ void T412530::Load_412530(int fd)
 #endif
 
 MATCH_FUNC(0x413350)
-int C_vt61D890::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11)
+int UnitAIModule::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11)
 {
     if (unit_04->object_state_48 > 2)
         return 0;
@@ -723,7 +723,7 @@ int C_vt61D890::F_413350_413350(int a1, int a2, int a3, int a4, float a5, float 
 }
 
 MATCH_FUNC(0x413450)
-int C_vt61D890::F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6)
+int UnitAIModule::F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (unit_04->object_state_48 != 2)
         return 0;
@@ -742,7 +742,7 @@ int C_vt61D890::F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6)
 // 0x413510 — slot +0x1C: forward a notify record's six dwords to the class's
 // own slot +0x18 (0x413540).
 MATCH_FUNC(0x413510)
-void C_vt61D890::ForwardNotify_413510(S413Note* n)
+void UnitAIModule::ForwardNotify_413510(S413Note* n)
 {
     Notify_18(n->caller_0, n->recip_4, n->type_8, n->p1_c, n->p2_10, n->p3_14);
 }
@@ -750,7 +750,7 @@ void C_vt61D890::ForwardNotify_413510(S413Note* n)
 // 0x413540 — slot +0x18: forward the six notify dwords to the owning player's
 // Notify_11C slot; always returns 1.
 MATCH_FUNC(0x413540)
-int C_vt61D890::Notify_413540(int caller, int recip, int type, int p1, int p2, int p3)
+int UnitAIModule::Notify_413540(int caller, int recip, int type, int p1, int p2, int p3)
 {
     unit_04->owner_0c->M_4AE900(caller, recip, type, p1, p2, p3);
     return 1;
@@ -758,7 +758,7 @@ int C_vt61D890::Notify_413540(int caller, int recip, int type, int p1, int p2, i
 
 // 0x413580 — forward attack/convert notes (types 500 / 527) to the unit's group.
 MATCH_FUNC(0x413580)
-void C_vt61D890::NotifyGroup_413580(S413Note* n)
+void UnitAIModule::NotifyGroup_413580(S413Note* n)
 {
     int g = unit_04->group_id_78;
     if (g == -1)
@@ -776,14 +776,14 @@ void C_vt61D890::NotifyGroup_413580(S413Note* n)
 // One srand exit (goto done / fall-through) keeps seed's priority low enough
 // that it stays in its frame slot; VC6 tail-duplicates the exit per path.
 MATCH_FUNC(0x4135D0)
-void C_vt61D890::F_4135D0_4135D0(float x, float y, char f)
+void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
 {
     int seed = rand_5FCA45();
     if (g_6642E4 != 1) {
         g_6642E4 = 1;
         if (cols_160 != 0) {
             if (order_28 == 0x2bd && field_4c != -1) {
-                C_vt61CE24* obj = Lookup_419790(field_4c);
+                RGE_Action_Object* obj = Lookup_419790(field_4c);
                 if (obj != 0 && obj->AI_52BDA0() != 0) {
                     g_6642E8 = g_772278->Gather_5DD0B0((int)obj->world_x_38, (int)obj->world_y_3c, (int)obj->master_08->line_of_sight_2c,
                                                        obj->owner_0c->player_id, cols_160, ncols_164, unit_04->owner_0c->stance_d8);
@@ -815,7 +815,7 @@ done:
 // 0x413790 — slot +0x24: 1 when the argument is one of the notify types
 // 7/9/10/15/8/0x20; 0 otherwise.
 MATCH_FUNC(0x413790)
-int C_vt61D890::F_413790_413790(int a)
+int UnitAIModule::F_413790_413790(int a)
 {
     if (a == 7 || a == 9 || a == 0xa || a == 0xf || a == 8 || a == 0x20)
         return 1;
@@ -823,7 +823,7 @@ int C_vt61D890::F_413790_413790(int a)
 }
 
 MATCH_FUNC(0x4137C0)
-int C_vt61D890::F_4137C0_4137C0(int a)
+int UnitAIModule::F_4137C0_4137C0(int a)
 {
     if (mode_168 == 1 || a == 0x258 || a == 0x259 || a == 0x25b || a == 0x25c || a == 0x26a || a == 0x264)
         return 1;
@@ -848,12 +848,12 @@ public:
     virtual void m_A0(); virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8(); virtual void m_BC();
     virtual int V_C0(int id, int f);       // +0xC0
 };
-static inline C_vt62D238* W413810() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W413810() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x413810)
-int C_vt61D890::PickTarget_413810(Vector3 pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
+int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
                          char keep)
 {
-    C_vt61CE24* cur;
+    RGE_Action_Object* cur;
     float maxr;
     float myRange;
     float w[12];
@@ -869,7 +869,7 @@ int C_vt61D890::PickTarget_413810(Vector3 pt, float range, char noCur, char chec
     char found;
     int best;
     S4199Rec* r;
-    C_vt61CE24* o;
+    RGE_Action_Object* o;
 
     V_20(pt.x, pt.z, 1);
     maxr = F_414AD0_414AD0();
@@ -1079,10 +1079,10 @@ public:
     virtual float V_128();                 // +0x128
 
     T662AI* AI_52BDA0();
-    C_vt622368* Owner() { return owner_0c; }
+    RGE_Player* Owner() { return owner_0c; }
     int id_04;                       // +0x04
     M401930* master_08;           // +0x08
-    C_vt622368* owner_0c;            // +0x0C
+    RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x30 - 0x10];
     float f_30;                      // +0x30
 };
@@ -1315,7 +1315,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
 }
 
 MATCH_FUNC(0x414AD0)
-float C_vt61D890::F_414AD0_414AD0()
+float UnitAIModule::F_414AD0_414AD0()
 {
     int n = unit_04->owner_0c->world_8c->Get194_5EA3A0();
     if (unit_04->owner_0c->Get_48F970() == 0 || n < 3)
@@ -1347,16 +1347,16 @@ float C_vt61D890::F_414AD0_414AD0()
 // ids C2 hashes when it orders the commutative add, giving the original
 // [off+arr] SIB order (docs/matching.md, "SIB base/index order").
 MATCH_FUNC(0x414D30)
-int C_vt61D890::NearestTracked_414D30(float* out)
+int UnitAIModule::NearestTracked_414D30(float* out)
 {
-    C_vt61D890* self = this;
+    UnitAIModule* self = this;
     int bestId = -1;
     float best = 0;
     for (int i = 0; i < num_a0; i++) {
         int id = self->At(i);
-        C_vt622368* owner = unit_04->owner_0c;
-        C_vt62D238* world = owner->world_8c;
-        C_vt61CE24* o = world->GetObject_5EA420(id);
+        RGE_Player* owner = unit_04->owner_0c;
+        RGE_Game_World* world = owner->world_8c;
+        RGE_Action_Object* o = world->GetObject_5EA420(id);
         if (o == 0)
             continue;
         float d = unit_04->Dist_52B460(o);
@@ -1375,7 +1375,7 @@ int C_vt61D890::NearestTracked_414D30(float* out)
 // first/nearest row id (bestRec) by that distance. The out pointer receives the
 // best distance; the winner row id is returned.
 MATCH_FUNC(0x414BD0)
-int C_vt61D890::F_414BD0(float* out)
+int UnitAIModule::F_414BD0(float* out)
 {
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     float best = 0;
@@ -1401,7 +1401,7 @@ int C_vt61D890::F_414BD0(float* out)
 // +0x30 range. When the out pointer is non-null the best range goes there; the
 // winner row id is returned.
 MATCH_FUNC(0x414CA0)
-int C_vt61D890::F_414CA0(float* out)
+int UnitAIModule::F_414CA0(float* out)
 {
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     float best = 0;
@@ -1421,7 +1421,7 @@ int C_vt61D890::F_414CA0(float* out)
 }
 
 MATCH_FUNC(0x414F00)
-int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, int* val)
+int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp, int* val)
 {
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     int bestId = -1;
@@ -1434,7 +1434,7 @@ int C_vt61D890::F_414F00_414F00(int type, int side, int state, int id, int hp, i
             seen[g_772260[i][j].kind_5] = 1;
             if (unit_04->id_04 == g_772260[i][j].id)
                 continue;
-            C_vt61CE24* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(g_772260[i][j].id);
+            RGE_Action_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(g_772260[i][j].id);
             if (obj == 0 || obj->object_state_48 >= 7)
                 continue;
             if (side == 0) {
@@ -1504,12 +1504,12 @@ struct S415Rec { int id_0; unsigned char dist_4; };
 // nesting, (float) cast all 56.
 enum { kSymPad415160_0, kSymPad415160_1, kSymPad415160_2, kSymPad415160_3, kSymPad415160_4, kSymPad415160_5, kSymPad415160_6, kSymPad415160_7, kSymPad415160_8, kSymPad415160_9, kSymPad415160_10, kSymPad415160_11, kSymPad415160_12, kSymPad415160_13, kSymPad415160_14, kSymPad415160_15, kSymPad415160_16, kSymPad415160_17, kSymPad415160_18, kSymPad415160_19 };
 WIP_FUNC(0x415160)
-int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
+int UnitAIModule::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 {
     int ids[100];
     int phase = 2;
-    C_vt61CE24* cur = unit_04;
-    C_vt61CE24* t = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+    RGE_Action_Object* cur = unit_04;
+    RGE_Action_Object* t = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
     if (id != -1 && t != 0 && (unsigned char)t->Sound_52BEA0() == (unsigned char)unit_04->Sound_52BEA0())
     {
         cur = t;
@@ -1534,7 +1534,7 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
                 (int)cur->world_x_38, (int)cur->world_y_3c, (unsigned char)cur->Sound_52BEA0(), kind, ids, n);
             if (r == 0)
                 goto done;
-            C_vt61CE24* o = Lookup_419790(r->id_0);
+            RGE_Action_Object* o = Lookup_419790(r->id_0);
             if (o == 0)
             {
                 ids[n] = r->id_0;
@@ -1594,11 +1594,11 @@ int C_vt61D890::FindNearbyOfClass_415160(int kind, int id, int maxv, int* out)
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4153F0)
-int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
+int UnitAIModule::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
 {
     if (order_28 != 0x2c1 || *(int*)&tx_3c == (int)0xbf800000 || *(int*)&ty_40 == (int)0xbf800000)
     {
-    C_vt61CE24* u = unit_04;
+    RGE_Action_Object* u = unit_04;
     int best = -1;
     int ux = (int)u->world_x_38;
     int uy = (int)u->world_y_3c;
@@ -1617,7 +1617,7 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
         y0 = ty - 7;
         y1 = ty + 7;
     }
-    C_vt622368* pl = u->owner_0c;
+    RGE_Player* pl = u->owner_0c;
     S413MapDim* map = ((S413MapDim*)pl->world_8c->map_34);
     int f88 = ((int)pl->visible_88);
     if (x0 < 0)
@@ -1657,7 +1657,7 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
     }
     if (best != -1)
     {
-        C_vt61CE24* w = unit_04;
+        RGE_Action_Object* w = unit_04;
         Point3i v;
         v.x = *outx;
         v.y = *outy;
@@ -1672,7 +1672,7 @@ int C_vt61D890::PickExploreTile_4153F0(int* outx, int* outy, int checkVisited)
 // 0x4156B0 — append an (x, y) position pair to the 8-entry +0xAC ring
 // (wrapping to 0 at 8) and bump the +0x12C count; always returns 1.
 MATCH_FUNC(0x4156B0)
-int C_vt61D890::AddVisited_4156B0(int a1, int a2)
+int UnitAIModule::AddVisited_4156B0(int a1, int a2)
 {
     if (nvisited_12C >= 8)
         nvisited_12C = 0;
@@ -1685,7 +1685,7 @@ int C_vt61D890::AddVisited_4156B0(int a1, int a2)
 // 0x415700 — scan the +0xAC position ring for an exact (x, y) pair; 1 when
 // found, 0 otherwise.
 MATCH_FUNC(0x415700)
-int C_vt61D890::WasVisited_415700(int a1, int a2)
+int UnitAIModule::WasVisited_415700(int a1, int a2)
 {
     for (int i = 0; i < nvisited_12C; i++) {
         if (visited_AC[i].x == a1 && visited_AC[i].y == a2)
@@ -1698,10 +1698,10 @@ int C_vt61D890::WasVisited_415700(int a1, int a2)
 // +0x4C(o) answers 0; else unit V_178(a1,a2)==1 arms 0x258 and targets a1 at
 // the found object's +0x38/+0x3C/+0x40, returning 1; 0 otherwise.
 MATCH_FUNC(0x4157E0)
-int C_vt61D890::F_4157E0(int a1, int a2)
+int UnitAIModule::F_4157E0(int a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
-        C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+        RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
         if (o != 0 && AcceptsTarget_4C(o)) {
             if (unit_04->Slot_178(a1, a2) == 1) {
                 SetAction_412BF0(0x258);
@@ -1719,10 +1719,10 @@ int C_vt61D890::F_4157E0(int a1, int a2)
 // Then V_178(a1,1)==1 arms 0x258 and targets a1 at the object's +0x38/+0x3C/
 // +0x40, returning 1; 0 otherwise.
 MATCH_FUNC(0x415870)
-int C_vt61D890::F_415870(int a1)
+int UnitAIModule::F_415870(int a1)
 {
     if (target_34 != a1) {
-        C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+        RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
         if (o != 0 && AcceptsTarget_4C(o)) {
             if (action_30 == -1 || unit_04->Path_48D820(a1, unit_04->F_474800(), 0, -1, -1, 0) != 0) {
                 if (unit_04->Slot_178(a1, 1) == 1) {
@@ -1741,12 +1741,12 @@ int C_vt61D890::F_415870(int a1)
 // world object's +0x38/+0x3C/+0x40 with its master type when the lookup hits,
 // else a1 with -1/no position. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x415920)
-int C_vt61D890::F_415920(int a1, int a2)
+int UnitAIModule::F_415920(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x265) {
         V_54(1);
         if (unit_04->Slot_18C(a1, a2) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x265);
             if (o == 0) {
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
@@ -1766,9 +1766,9 @@ int C_vt61D890::F_415920(int a1, int a2)
 // The success block is an inline helper (Target_4159D0): that boundary gives
 // the original's late `push edi` (saved only on the success path).
 MATCH_FUNC(0x4159D0)
-inline int C_vt61D890::Target_4159D0(int a1, int order)
+inline int UnitAIModule::Target_4159D0(int a1, int order)
 {
-    C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+    RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
     SetAction_412BF0(order);
     if (o == 0) {
         SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
@@ -1777,7 +1777,7 @@ inline int C_vt61D890::Target_4159D0(int a1, int order)
     SetTarget_416DA0(a1, o->master_08->cls_16, o->world_x_38, o->world_y_3c, o->world_z_40);
     return 1;
 }
-int C_vt61D890::F_4159D0(int a1, int a2)
+int UnitAIModule::F_4159D0(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25c) {
         if (unit_04->Slot_194(a1, a2) == 1)
@@ -1791,7 +1791,7 @@ int C_vt61D890::F_4159D0(int a1, int a2)
 // failed gate. Same shape as the 4159D0 family.
 // Matched with the same inline Target_4159D0 helper as 0x4159D0.
 MATCH_FUNC(0x415A70)
-int C_vt61D890::F_415A70(int a1, int a2)
+int UnitAIModule::F_415A70(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25b) {
         if (unit_04->Slot_090(a1, a2) == 1)
@@ -1804,11 +1804,11 @@ int C_vt61D890::F_415A70(int a1, int a2)
 // arm 0x261, then target a1 with the world object's type/x/y/z, or (-1,0,0,0)
 // when the lookup misses. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x415B10)
-int C_vt61D890::F_415B10(int a1, int a2)
+int UnitAIModule::F_415B10(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x261) {
         if (unit_04->Slot_190(a1, a2) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x261);
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
@@ -1822,11 +1822,11 @@ int C_vt61D890::F_415B10(int a1, int a2)
 
 // 0x415BB0 — same wrapper for order 0x26a and unit slot +0x198.
 MATCH_FUNC(0x415BB0)
-int C_vt61D890::F_415BB0(int a1, int a2)
+int UnitAIModule::F_415BB0(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x26a) {
         if (unit_04->Slot_198(a1, a2) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x26a);
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
@@ -1840,11 +1840,11 @@ int C_vt61D890::F_415BB0(int a1, int a2)
 
 // 0x415C50 — same wrapper for order 0x25a and unit slot +0x19C.
 MATCH_FUNC(0x415C50)
-int C_vt61D890::F_415C50(int a1, int a2)
+int UnitAIModule::F_415C50(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x25a) {
         if (unit_04->Slot_19C(a1, a2) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x25a);
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
@@ -1858,11 +1858,11 @@ int C_vt61D890::F_415C50(int a1, int a2)
 
 // 0x415CF0 — same wrapper for order 0x267 and unit slot +0x1A0.
 MATCH_FUNC(0x415CF0)
-int C_vt61D890::F_415CF0(int a1, int a2)
+int UnitAIModule::F_415CF0(int a1, int a2)
 {
     if (a2 != 0 || action_30 != 0x267) {
         if (unit_04->Slot_1A0(a1, a2) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x267);
             if (o == 0)
                 SetTarget_416DA0(a1, -1, 0.0f, 0.0f, 0.0f);
@@ -1875,14 +1875,14 @@ int C_vt61D890::F_415CF0(int a1, int a2)
 }
 
 MATCH_FUNC(0x415750)
-int C_vt61D890::M_415750(int unused)
+int UnitAIModule::M_415750(int unused)
 {
     (void)unused;
     return 1;
 }
 
 MATCH_FUNC(0x415760)
-int C_vt61D890::F_415760_415760(int a)
+int UnitAIModule::F_415760_415760(int a)
 {
     prevAction_54 = action_30;
     if (a == 0 || action_30 + 100 == order_28 || order_28 == 0x2c7) {
@@ -1903,7 +1903,7 @@ int C_vt61D890::F_415760_415760(int a)
 // answers 1 arm the +0x30 order to 0x25D and pass (float a1, float a2, 1.0f)
 // through 0x416D50, else 0. a3==0 with a live (non -1) order fails early.
 MATCH_FUNC(0x415D90)
-int C_vt61D890::F_415D90_415D90(int a1, int a2, int a3)
+int UnitAIModule::F_415D90_415D90(int a1, int a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
         if (unit_04->Slot_1A4(a1, a2, a3) == 1) {
@@ -1918,7 +1918,7 @@ int C_vt61D890::F_415D90_415D90(int a1, int a2, int a3)
 // 0x415E00 — gate on a2==0 && field_30 != -1, ask unit V_1A8(a1,a2) for 1,
 // then arm 0x269 and target object a1 with -1/-1/-1; else 0.
 MATCH_FUNC(0x415E00)
-int C_vt61D890::F_415E00(int a1, int a2)
+int UnitAIModule::F_415E00(int a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
         if (unit_04->Slot_1A8(a1, a2) == 1) {
@@ -1933,7 +1933,7 @@ int C_vt61D890::F_415E00(int a1, int a2)
 // 0x415E60 — same gate on a4, ask unit V_1B0(a1,a2,a3,a4) for 1, arm 0x266
 // and target no object (-1) at (a1,a2,a3); else 0.
 MATCH_FUNC(0x415E60)
-int C_vt61D890::F_415E60(float a1, float a2, float a3, int a4)
+int UnitAIModule::F_415E60(float a1, float a2, float a3, int a4)
 {
     if (a4 != 0 || action_30 == -1) {
         if (unit_04->Slot_1B0(a1, a2, a3, a4) == 1) {
@@ -1949,11 +1949,11 @@ int C_vt61D890::F_415E60(float a1, float a2, float a3, int a4)
 // arm 0x26d and target unit_04->id_04 at the unit itself (or (-1,0,0,0) when the
 // unit pointer is null). Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x415ED0)
-int C_vt61D890::F_415ED0(int a1, float a2, float a3)
+int UnitAIModule::F_415ED0(int a1, float a2, float a3)
 {
     if (a1 != 0 || action_30 == -1) {
         if (unit_04->Slot_1AC(a1, a2, a3, unit_04->world_z_40) == 1) {
-            C_vt61CE24* obj = unit_04;
+            RGE_Action_Object* obj = unit_04;
             SetAction_412BF0(0x26d);
             if (obj == 0)
                 SetTarget_416DA0(unit_04->id_04, -1, 0.0f, 0.0f, 0.0f);
@@ -1969,11 +1969,11 @@ int C_vt61D890::F_415ED0(int a1, float a2, float a3)
 // target a1 either at origin (when the world lookup misses) or at the found
 // object's +0x38/+0x3C/+0x40; else 0.
 MATCH_FUNC(0x415F70)
-int C_vt61D890::F_415F70(int a1, int a2)
+int UnitAIModule::F_415F70(int a1, int a2)
 {
     if (a2 != 0 || action_30 == -1) {
         if (unit_04->Slot_184(a1, a2) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x262);
             if (o == 0)
                 F_416D50(a1, 0.0f, 0.0f, 0.0f);
@@ -1989,11 +1989,11 @@ int C_vt61D890::F_415F70(int a1, int a2)
 // 0x262, then target a1 either at origin (world lookup miss) or at the found
 // object's +0x38/+0x3C/+0x40. Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x416000)
-int C_vt61D890::F_416000(int a1, int a2, int a3)
+int UnitAIModule::F_416000(int a1, int a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
         if (unit_04->Attack_436240(a1, a2, a3) == 1) {
-            C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+            RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
             SetAction_412BF0(0x262);
             if (o == 0)
                 F_416D50(a1, 0.0f, 0.0f, 0.0f);
@@ -2006,7 +2006,7 @@ int C_vt61D890::F_416000(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x416090)
-int C_vt61D890::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
+int UnitAIModule::F_416090_416090(float x, float y, float z, int a4, int a5, int a6)
 {
     if (a5 != 0 || action_30 == -1) {
         if (unit_04->M_407C30(x, y, z, *(float*)&a4, a5, a6) == 1) {
@@ -2025,7 +2025,7 @@ struct M416100 { char pad_00[8]; int w_08; int h_0c; };
 struct W416100 { char pad_00[0x34]; M416100* map_34; };
 struct P416100 { char pad_00[0x8c]; W416100* world_8c; };
 MATCH_FUNC(0x416100)
-int C_vt61D890::MoveTo_416100(float x, float y, float z, int a4)
+int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
 {
     if (a4 == 0 && action_30 != -1)
         return 0;
@@ -2076,7 +2076,7 @@ int C_vt61D890::MoveTo_416100(float x, float y, float z, int a4)
 // takes esi; the orig needs this last (ebp). Pure register rename (89 lines).
 // Matched with Scripts/permute (parenthesised width subtraction, duplicated merged switch case bodies, swapped 0.5f + pos.x).
 MATCH_FUNC(0x416360)
-int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
+int UnitAIModule::MoveNear_416360(float x, float y, float z, int a4, int a5)
 {
     if (a5 == 0 && action_30 != -1)
         return 0;
@@ -2091,7 +2091,7 @@ int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
     Point3i pos;
     pos.x = (int)x;
     pos.y = (int)y;
-    C_vt61CE24* u = unit_04;
+    RGE_Action_Object* u = unit_04;
     pos.z = (int)u->world_z_40;
     if (u->Path_48D790(pos, 0.0f, -1, 0, -1, -1, 0) == 0) {
         int i = -1;
@@ -2132,7 +2132,7 @@ int C_vt61D890::MoveNear_416360(float x, float y, float z, int a4, int a5)
 
 #include <math.h>
 // Inline world getter (0x416610/0x419B20: keeps the original eax/ecx/edx rotation).
-static inline C_vt62D238* W419B20(C_vt61CE24* u) { return u->owner_0c->world_8c; }
+static inline RGE_Game_World* W419B20(RGE_Action_Object* u) { return u->owner_0c->world_8c; }
 
 // 0x416610 — slot +0xA0: flee from the tracked +0x9C objects (or from id when
 // none): sum the offsets to them; a civilian with a tracked class-0x16 object
@@ -2148,7 +2148,7 @@ class T416610Act { public: int Get_5BF820(); };
 // so its [pa] hash beats the strength-reduced offset): the original
 // [arr+off] SIB order (docs/matching.md, "SIB base/index order").
 MATCH_FUNC(0x416610)
-int C_vt61D890::Flee_416610(int a, int id)
+int UnitAIModule::Flee_416610(int a, int id)
 {
     if ((stance_169 == 2 || stance_169 == 3) && unit_04->owner_0c->player_id != 0)
         return 0;
@@ -2162,7 +2162,7 @@ int C_vt61D890::Flee_416610(int a, int id)
     for (int i = 0; i < num_a0; i++) {
         At(i);
         int v = *(int*)((char*)*pa + i * 4);
-        C_vt61CE24* o = W419B20(unit_04)->GetObject_5EA420(v);
+        RGE_Action_Object* o = W419B20(unit_04)->GetObject_5EA420(v);
         if (o != 0) {
             sx += o->world_x_38 - unit_04->world_x_38;
             sy += o->world_y_3c - unit_04->world_y_3c;
@@ -2174,7 +2174,7 @@ int C_vt61D890::Flee_416610(int a, int id)
         }
     }
     if (num_a0 == 0 && id != unit_04->id_04) {
-        C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+        RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
         if (o != 0) {
             sx += o->world_x_38 - unit_04->world_x_38;
             sy += o->world_y_3c - unit_04->world_y_3c;
@@ -2188,13 +2188,13 @@ int C_vt61D890::Flee_416610(int a, int id)
         for (int j = 0; j < g_772250[0]; j++) {
             int oid = g_772264[0][j].id;
             if (unit_04->id_04 != oid) {
-                C_vt61CE24* p = Lookup_419790(oid);
+                RGE_Action_Object* p = Lookup_419790(oid);
                 if (p != 0) {
                     int t = p->master_08->cls_16;
                     if (p->AI_52BDA0() != 0 && p->object_state_48 <= 2 && !(p->Get_48E2D0() < 1e-7f) && t != 3 &&
                         t != 0x34 && t != 0x1b && t != 0x27 && t != 0x36 &&
                         ((T416610Act*)p->AI_52BDA0())->Get_5BF820() == -1 && !p->HasAction_4089C0())
-                        ((C_vt61D890*)p->AI_52BDA0())->Flee_A0(1, lead);
+                        ((UnitAIModule*)p->AI_52BDA0())->Flee_A0(1, lead);
                 }
             }
         }
@@ -2234,11 +2234,11 @@ int C_vt61D890::Flee_416610(int a, int id)
 // The range is re-read into a local after the distance call (the original
 // reloads +0x48 into the dead a3 slot for the compare and the call).
 MATCH_FUNC(0x416AC0)
-int C_vt61D890::F_416AC0(int a1, float a2, int a3)
+int UnitAIModule::F_416AC0(int a1, float a2, int a3)
 {
     if (a3 == 0 && action_30 != -1)
         return 0;
-    C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+    RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
     if (o == 0)
         return 0;
     SetAction_412BF0(0x264);
@@ -2255,11 +2255,11 @@ int C_vt61D890::F_416AC0(int a1, float a2, int a3)
 // a1 misses. Arm 0x259, target a1 at the object's +0x38/+0x3C/+0x40, store a1
 // into +0x4c and a2 into +0x48 range, return 1; 0 on a failed gate.
 MATCH_FUNC(0x416B60)
-int C_vt61D890::F_416B60(int a1, float a2, int a3)
+int UnitAIModule::F_416B60(int a1, float a2, int a3)
 {
     if (a3 == 0 && action_30 != -1)
         return 0;
-    C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
+    RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(a1);
     if (o == 0)
         return 0;
     SetAction_412BF0(0x259);
@@ -2273,7 +2273,7 @@ int C_vt61D890::F_416B60(int a1, float a2, int a3)
 // at (a1, a2, unit z); then clear +0x4c and store a3 into +0x48 range. Returns
 // 1; 0 on a failed gate.
 MATCH_FUNC(0x416BE0)
-int C_vt61D890::F_416BE0(float a1, float a2, float a3, int a4)
+int UnitAIModule::F_416BE0(float a1, float a2, float a3, int a4)
 {
     if (a4 == 0 && action_30 != -1)
         return 0;
@@ -2287,7 +2287,7 @@ int C_vt61D890::F_416BE0(float a1, float a2, float a3, int a4)
 // 0x416C40 — gate on a4 and a live order; require unit V_178(a1,a4)==1, then
 // arm 0x26e and target a1 at (a2,a3,1.0f). Returns 1; 0 on a failed gate.
 MATCH_FUNC(0x416C40)
-int C_vt61D890::F_416C40(int a1, int a2, int a3, int a4)
+int UnitAIModule::F_416C40(int a1, int a2, int a3, int a4)
 {
     if (a4 != 0 || action_30 == -1) {
         if (unit_04->Slot_178(a1, a4) == 1) {
@@ -2303,7 +2303,7 @@ int C_vt61D890::F_416C40(int a1, int a2, int a3, int a4)
 // then arm 0x26f and target -1 at (float a2, float a3, 1.0f). Returns 1; 0 on a
 // failed gate.
 MATCH_FUNC(0x416CB0)
-int C_vt61D890::F_416CB0(int a1, int a2, int a3)
+int UnitAIModule::F_416CB0(int a1, int a2, int a3)
 {
     if (a3 != 0 || action_30 == -1) {
         if (unit_04->Slot_1A4(a1, a2, a3) == 1) {
@@ -2319,7 +2319,7 @@ int C_vt61D890::F_416CB0(int a1, int a2, int a3)
 // the five arguments into +0x34/+0x38/+0x3C/+0x40/+0x44. Real owner is this
 // class: 415920/4159D0 call it as a this-call.
 MATCH_FUNC(0x416DA0)
-void C_vt61D890::SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5)
+void UnitAIModule::SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5)
 {
     int old34 = target_34;
     int old38 = targetType_38;
@@ -2335,7 +2335,7 @@ void C_vt61D890::SetTarget_416DA0(int a1, int a2, float a3, float a4, float a5)
 // 0x416DE0 — scan the +0x160 column-id array (count +0x164) for v; 1 when
 // found, 0 otherwise.
 MATCH_FUNC(0x416DE0)
-int C_vt61D890::F_416DE0(int v)
+int UnitAIModule::F_416DE0(int v)
 {
     for (int i = 0; i < ncols_164; i++) {
         if (cols_160[i] == v)
@@ -2347,14 +2347,14 @@ int C_vt61D890::F_416DE0(int v)
 // 0x416E60 — re-arm the +0x138 timer with a random delay in [3p/4, 5p/4)
 // of the +0x13C period.
 MATCH_FUNC(0x416E60)
-void C_vt61D890::ResetTimer_416E60()
+void UnitAIModule::ResetTimer_416E60()
 {
     timer_138 = rand_5FCA45() % (period_13c >> 1) + (period_13c * 3 >> 2);
 }
 
 // Random delay in [3t/4, 5t/4) (t at least 1000) for the +0x188 timer.
 MATCH_FUNC(0x416E90)
-void C_vt61D890::F_416E90_416E90(unsigned int t)
+void UnitAIModule::F_416E90_416E90(unsigned int t)
 {
     if (t < 1000)
         t = 1000;
@@ -2365,23 +2365,23 @@ void C_vt61D890::F_416E90_416E90(unsigned int t)
 // type 0xF, then lists 4..n (n = 2 with 0x48F970 set, else 3) in states 0..2.
 // The rand() state is saved around it and the +0x148 timer re-armed.
 MATCH_FUNC(0x416EE0)
-void C_vt61D890::F_416EE0_416EE0()
+void UnitAIModule::F_416EE0_416EE0()
 {
     int i, j;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     int seed = rand_5FCA45();
     int me = unit_04->id_04;
     int player = unit_04->owner_0c->player_id;
-    C_vt62D238* world = unit_04->owner_0c->world_8c;
+    RGE_Game_World* world = unit_04->owner_0c->world_8c;
     for (j = 0; j < g_77224C[0]; j++) {
-        C_vt61CE24* obj = world->GetObject_5EA420(g_772260[0][j].id);
+        RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[0][j].id);
         if (obj != 0 && obj->master_08->cls_16 != 0xf)
             unit_04->owner_0c->M_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
     }
     int n = unit_04->owner_0c->Get_48F970() ? 2 : 3;
     for (i = 4; i >= n; i--) {
         for (j = 0; j < g_77224C[i]; j++) {
-            C_vt61CE24* obj = world->GetObject_5EA420(g_772260[i][j].id);
+            RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[i][j].id);
             if (obj != 0 && obj->object_state_48 <= 2)
                 unit_04->owner_0c->M_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
         }
@@ -2395,16 +2395,16 @@ void C_vt61D890::F_416EE0_416EE0()
 // player 0 = the gaia list (row 0, type 10 only), else rows 4..2 filtered by
 // owner (-1 = any; row 3 also by V_50(type)), skipping ids already listed.
 MATCH_FUNC(0x417040)
-void C_vt61D890::CollectTargets_417040(int player, int* ids, int* count, int max)
+void UnitAIModule::CollectTargets_417040(int player, int* ids, int* count, int max)
 {
-    C_vt62D238* w = unit_04->owner_0c->world_8c;
+    RGE_Game_World* w = unit_04->owner_0c->world_8c;
     if (ids == 0 || *count >= max)
         return;
     int start = *count;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     if (player == 0) {
         for (int i = 0; i < g_77224C[0]; i++) {
-            C_vt61CE24* o = w->GetObject_5EA420(g_772260[0][i].id);
+            RGE_Action_Object* o = w->GetObject_5EA420(g_772260[0][i].id);
             if (o == 0 || o->object_state_48 > 2 || o->master_08->cls_16 != 10)
                 continue;
             if (start > 0) {
@@ -2423,7 +2423,7 @@ void C_vt61D890::CollectTargets_417040(int player, int* ids, int* count, int max
     }
     for (int k = 4; k > 1; k--) {
         for (int i = 0; i < g_77224C[k]; i++) {
-            C_vt61CE24* o = w->GetObject_5EA420(g_772260[k][i].id);
+            RGE_Action_Object* o = w->GetObject_5EA420(g_772260[k][i].id);
             if (o == 0 || o->object_state_48 > 2)
                 continue;
             if (player != -1 && o->owner_0c->player_id != player)
@@ -2448,7 +2448,7 @@ void C_vt61D890::CollectTargets_417040(int player, int* ids, int* count, int max
 // 0x417560 — slot +0xC4: return one of the five cached name strings by index
 // (0..3), or the shared default address for anything larger.
 MATCH_FUNC(0x417560)
-char* C_vt61D890::Name_417560(int a1)
+char* UnitAIModule::Name_417560(int a1)
 {
     switch (a1) {
     case 0: return (char*)0x64d338;
@@ -2463,7 +2463,7 @@ char* C_vt61D890::Name_417560(int a1)
 // 0x417220 — scan the +0x18 order list (count +0x10) for a record whose
 // +0x04 type equals a1; 1 when found, 0 otherwise.
 MATCH_FUNC(0x417220)
-int C_vt61D890::HasOrderType_417220(int a1)
+int UnitAIModule::HasOrderType_417220(int a1)
 {
     for (int i = 0; i < norders_10; i++) {
         if (orders_18[i].type_4 == a1)
@@ -2479,9 +2479,9 @@ int C_vt61D890::HasOrderType_417220(int a1)
 class S417250Get { public: int Get_5BF820(); int GetCurrentPanel_49F620(); };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x417250)
-void C_vt61D890::CallForHelp_417250(int id)
+void UnitAIModule::CallForHelp_417250(int id)
 {
-    C_vt61CE24* t = Lookup_419790(id);
+    RGE_Action_Object* t = Lookup_419790(id);
     if (t == 0)
         return;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
@@ -2489,14 +2489,14 @@ void C_vt61D890::CallForHelp_417250(int id)
         for (int j = 0; j < g_77224C[i]; j++) {
             if (unit_04->id_04 == g_772260[i][j].id)
                 continue;
-            C_vt61CE24* o = Lookup_419790(g_772260[i][j].id);
+            RGE_Action_Object* o = Lookup_419790(g_772260[i][j].id);
             if (o == 0 || o->AI_52BDA0() == 0 || o->owner_0c == 0 || o->object_state_48 > 2)
                 continue;
             short type = o->master_08->cls_16;
             if (type == 1 || type == 3 || type == 0x15 || type == 0x12 || type == 0x14 ||
                 type == 2 || type == 0x1b || type == 0x27 || type == 0x13)
                 continue;
-            if (o->AI_52BDA0() && !((C_vt61D890*)o->AI_52BDA0())->AcceptsTarget_4C(t))
+            if (o->AI_52BDA0() && !((UnitAIModule*)o->AI_52BDA0())->AcceptsTarget_4C(t))
                 continue;
             if (t->owner_0c->player_id != 0 && type == 4)
                 continue;
@@ -2509,21 +2509,21 @@ void C_vt61D890::CallForHelp_417250(int id)
                 continue;
             if (o->HasAction_4089C0() == 1)
                 continue;
-            if (((C_vt61D890*)o->AI_52BDA0())->Order_412BD0() != -1)
+            if (((UnitAIModule*)o->AI_52BDA0())->Order_412BD0() != -1)
                 continue;
             if (((S417250Get*)o->AI_52BDA0())->GetCurrentPanel_49F620() > 0)
                 continue;
-            if (((C_vt61D890*)o->AI_52BDA0())->Target_412C00() != -1)
+            if (((UnitAIModule*)o->AI_52BDA0())->Target_412C00() != -1)
                 continue;
             if (o->Path_48D820(id, o->F_474800(), 0, -1, -1, 0))
-                ((C_vt61D890*)o->AI_52BDA0())->Attack_58(id, 1);
+                ((UnitAIModule*)o->AI_52BDA0())->Attack_58(id, 1);
         }
     }
 }
 #endif
 
 MATCH_FUNC(0x4174F0)
-int C_vt61D890::F_4174F0_4174F0()
+int UnitAIModule::F_4174F0_4174F0()
 {
     if (unit_04->Dist_52B510(hx_16c, hy_170, unit_04->world_z_40) > 1.0f) {
         // 4th argument is really the float 1.0f (V_17C's view types it int).
@@ -2536,7 +2536,7 @@ int C_vt61D890::F_4174F0_4174F0()
 }
 
 MATCH_FUNC(0x4175E0)
-int C_vt61D890::F_4175E0_4175E0(int id)
+int UnitAIModule::F_4175E0_4175E0(int id)
 {
     if (g_6645c4->world_41C->GetObject_5EA420(id) == 0 && id != -1)
         return 0;
@@ -2556,7 +2556,7 @@ int C_vt61D890::F_4175E0_4175E0(int id)
 }
 
 MATCH_FUNC(0x417690)
-int C_vt61D890::F_417690_417690(S413Ord* o, int idx)
+int UnitAIModule::F_417690_417690(S413Ord* o, int idx)
 {
     int r = 0;
     switch (o->type_4) {
@@ -2725,7 +2725,7 @@ public:
     S417A40Act* Act_52BDA0();
     int id_04;                       // +0x04
     C_vt621200* master_08;        // +0x08
-    C_vt622368* owner_0c;         // +0x0c
+    RGE_Player* owner_0c;         // +0x0c
     char pad_10[0x20];
     float f_30;                      // +0x30
     char pad_34[4];
@@ -2833,7 +2833,7 @@ public:
 // 0x4175B0 — returns 1 only when flag_178 == 1, the +0xa0 entry count is 0
 // and field_30 is -1; 0 otherwise.
 MATCH_FUNC(0x4175B0)
-int C_vt61D890::F_4175B0()
+int UnitAIModule::F_4175B0()
 {
     if (flag_178 == 1 && num_a0 == 0 && action_30 == -1)
         return 1;
@@ -2857,7 +2857,7 @@ int C_vt61D890::F_4175B0()
 // grp F_46E810(1) test, the tgtAct V_C0 id and the 0x1FB Get_48F970 test).
 static inline S417A40Obj* U417A40(S417A40AI* p) { return p->unit_04; }
 WIP_FUNC(0x417A40)
-int C_vt61D890::Notify_417A40(S417A40Notify* n, unsigned long time)
+int UnitAIModule::Notify_417A40(S417A40Notify* n, unsigned long time)
 {
     S417A40AI* self = (S417A40AI*)this;
     int caller;
@@ -3239,7 +3239,7 @@ public:
     S418930Act* Act_52BDA0();
     int id_04;                       // +0x04
     C_vt621200* master_08;        // +0x08
-    C_vt622368* owner_0c;         // +0x0c
+    RGE_Player* owner_0c;         // +0x0c
     char pad_10[0x28];
     float x_38, y_38, z_40;          // +0x38
     char pad_44[4];
@@ -3306,7 +3306,7 @@ public:
 // the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
 // Returns unsigned char (the original masks with `and edx, 0x80`, not -0x80).
 MATCH_FUNC(0x416E20)
-unsigned char C_vt61D890::F_416E20(int a, int x, int y)
+unsigned char UnitAIModule::F_416E20(int a, int x, int y)
 {
     int v = g_77227c[y][x];
     if (unit_04->owner_0c->mask_124 & v)
@@ -3317,7 +3317,7 @@ unsigned char C_vt61D890::F_416E20(int a, int x, int y)
 }
 
 MATCH_FUNC(0x418880)
-int C_vt61D890::F_418880_418880(int a)
+int UnitAIModule::F_418880_418880(int a)
 {
     if (a == 1 && V_E0() == 8)
         return 6;
@@ -3332,7 +3332,7 @@ int C_vt61D890::F_418880_418880(int a)
 }
 
 MATCH_FUNC(0x418930)
-int C_vt61D890::Order_418930()
+int UnitAIModule::Order_418930()
 {
     S418930AI* self = (S418930AI*)this;
     S418930Obj* obj;
@@ -3341,7 +3341,7 @@ int C_vt61D890::Order_418930()
 
     switch (self->CurOrder()) {
     case 0x2C8: {
-        obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
+        obj = (S418930Obj*)((UnitAIModule*)self)->Lookup_419790(self->target_34);
         if (obj == 0 || obj->state_48 > 2) {
             self->field_4c = -1;
             self->F_416D20();
@@ -3349,7 +3349,7 @@ int C_vt61D890::Order_418930()
             self->order_28 = -1;
             return 9;
         }
-        if (((C_vt61D890*)self)->F_416E20(((int)self->unit_04->owner_0c->visible_88), (int)obj->x_38, (int)obj->y_38) != 0xF) {
+        if (((UnitAIModule*)self)->F_416E20(((int)self->unit_04->owner_0c->visible_88), (int)obj->x_38, (int)obj->y_38) != 0xF) {
             self->field_4c = -1;
             self->F_416D20();
             self->V_54(1);
@@ -3384,7 +3384,7 @@ int C_vt61D890::Order_418930()
     case 0x2BD:
         obj = 0;
         if (self->field_4c != -1) {
-            obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->field_4c);
+            obj = (S418930Obj*)((UnitAIModule*)self)->Lookup_419790(self->field_4c);
             if (obj == 0 || !self->unit_04->owner_0c->IsSelf_4AAEE0(obj->owner_0c->player_id)) {
                 self->field_4c = -1;
                 self->F_416D20();
@@ -3501,7 +3501,7 @@ int C_vt61D890::Order_418930()
 
     char flag = 0;
     if (self->target_34 != -1) {
-        obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
+        obj = (S418930Obj*)((UnitAIModule*)self)->Lookup_419790(self->target_34);
         if (obj != 0) {
             if (obj->owner_0c->player_id == 0)
                 return 9;
@@ -3526,7 +3526,7 @@ int C_vt61D890::Order_418930()
     if (self->target_34 == -1)
         obj = 0;
     else
-        obj = (S418930Obj*)((C_vt61D890*)self)->Lookup_419790(self->target_34);
+        obj = (S418930Obj*)((UnitAIModule*)self)->Lookup_419790(self->target_34);
     int k = self->unit_04->V_150();
     char flag2 = 0;
     if (k == 6 || k == 7) {
@@ -3549,7 +3549,7 @@ int C_vt61D890::Order_418930()
 }
 
 MATCH_FUNC(0x419120)
-int C_vt61D890::F_419120_419120()
+int UnitAIModule::F_419120_419120()
 {
     if (V_28(prevOrder_50) == 1) {
         int r = V_3C(prevTargetType_5C, -1, -1, -1, -1, 0);
@@ -3566,7 +3566,7 @@ int C_vt61D890::F_419120_419120()
 }
 
 MATCH_FUNC(0x419190)
-void C_vt61D890::F_419190_419190()
+void UnitAIModule::F_419190_419190()
 {
     int i = 0;
     while (i < nevents_194) {
@@ -3583,7 +3583,7 @@ void C_vt61D890::F_419190_419190()
 // 0x419200 — append (a, t) to the +0x19C pair list, doubling it (min 10)
 // when full; new slots past the old count are filled with (-1, 0).
 MATCH_FUNC(0x419200)
-int C_vt61D890::AddEvent_419200(int a, int t)
+int UnitAIModule::AddEvent_419200(int a, int t)
 {
     if (nevents_194 >= eventCap_198 || eventCap_198 == 0) {
         int nc = eventCap_198 * 2;
@@ -3613,7 +3613,7 @@ int C_vt61D890::AddEvent_419200(int a, int t)
 
 // 0x419310 — unpack an order record into the 0x419350 call.
 MATCH_FUNC(0x419310)
-void C_vt61D890::AddOrderRecord_419310(S413Ord* o, int a2)
+void UnitAIModule::AddOrderRecord_419310(S413Ord* o, int a2)
 {
     AddOrder_419350(o->f_0, o->type_4, o->id_c, o->f_10, o->x_14, o->y_18, o->z_1c,
              o->r_20, a2, o->f_8);
@@ -3623,7 +3623,7 @@ void C_vt61D890::AddOrderRecord_419310(S413Ord* o, int a2)
 // shifting every record up one; else append), doubling the +0x18 vector
 // when it is full.
 MATCH_FUNC(0x419350)
-int C_vt61D890::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10)
+int UnitAIModule::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10)
 {
     int i;
     if (orderCap_14 == norders_10) {
@@ -3685,7 +3685,7 @@ int C_vt61D890::AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float 
 
 // 0x4195B0 — unpack a note record into the 0x4195E0 append.
 MATCH_FUNC(0x4195B0)
-int C_vt61D890::AddNoteRecord_4195B0(S413Note* n)
+int UnitAIModule::AddNoteRecord_4195B0(S413Note* n)
 {
     return AddNote_4195E0(n->caller_0, n->recip_4, n->type_8, n->p1_c, n->p2_10, n->p3_14);
 }
@@ -3695,7 +3695,7 @@ int C_vt61D890::AddNoteRecord_4195B0(S413Note* n)
 // capacity; then write the six distinct arguments into a record and count++.
 // The copy uses a struct assignment, which is why the original reloads +0x24.
 MATCH_FUNC(0x4195E0)
-int C_vt61D890::AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6)
+int UnitAIModule::AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (noteCap_20 == nnotes_1C) {
         S413Note* p = new S413Note[noteCap_20 * 2];
@@ -3726,7 +3726,7 @@ int C_vt61D890::AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 
 MATCH_FUNC(0x419700)
-void C_vt61D890::F_419700_419700(unsigned long t)
+void UnitAIModule::F_419700_419700(unsigned long t)
 {
     for (int i = 0; i < nnotes_1C; i++) {
         if (notes_24[i].type_8 == 0x1fa) {
@@ -3749,7 +3749,7 @@ void C_vt61D890::F_419700_419700(unsigned long t)
 extern void __cdecl sub_5FD11E(char* buf, char* fmt, void* args);
 
 MATCH_FUNC(0x4197C0)
-void __cdecl C_vt61D890::Log_4197C0(char* fmt, int val)
+void __cdecl UnitAIModule::Log_4197C0(char* fmt, int val)
 {
     char buf[0x400];
     if (unit_04 != 0) {
@@ -3759,13 +3759,13 @@ void __cdecl C_vt61D890::Log_4197C0(char* fmt, int val)
 }
 
 MATCH_FUNC(0x419790)
-C_vt61CE24* C_vt61D890::Lookup_419790(int id)
+RGE_Action_Object* UnitAIModule::Lookup_419790(int id)
 {
-    C_vt61CE24* unit = unit_04;
+    RGE_Action_Object* unit = unit_04;
     if (unit != 0) {
-        C_vt622368* owner = unit->owner_0c;
+        RGE_Player* owner = unit->owner_0c;
         if (owner != 0) {
-            C_vt62D238* world = owner->world_8c;
+            RGE_Game_World* world = owner->world_8c;
             if (world != 0)
                 return world->GetObject_5EA420(id);
         }
@@ -3774,14 +3774,14 @@ C_vt61CE24* C_vt61D890::Lookup_419790(int id)
 }
 
 MATCH_FUNC(0x419810)
-bool C_vt61D890::HasPath_419810()
+bool UnitAIModule::HasPath_419810()
 {
     return path_180 != 0;
 }
 
 // 0x419820 — fetch the unit's current path list (+0x180, index into +0x184).
 MATCH_FUNC(0x419820)
-int C_vt61D890::CurrentPath_419820()
+int UnitAIModule::CurrentPath_419820()
 {
     path_180 = ((TPtList_4A6E60*)unit_04->CopyPath_48E5C0(&field_184));
     return path_180 != 0;
@@ -3799,7 +3799,7 @@ int C_vt61D890::CurrentPath_419820()
 // ~0 + n, n - 1L), an inline Last(list, n) helper at 1..3 sites, without the z parens: 21..41.
 // The parens are against the binary (orig pushes z as an int copy) but score better (21 vs 37).
 WIP_FUNC(0x419850)
-int C_vt61D890::ReplayPath_419850()
+int UnitAIModule::ReplayPath_419850()
 {
     if (path_180 == 0)
         return 0;
@@ -3818,7 +3818,7 @@ int C_vt61D890::ReplayPath_419850()
 
 // 0x419960 — whether the path list carries any of the 0x61D804 flag bits.
 MATCH_FUNC(0x419960)
-int C_vt61D890::PathHasFlags_419960()
+int UnitAIModule::PathHasFlags_419960()
 {
     if (path_180 != 0 && (g_61D804 & path_180->flags_20.v) > 0)
         return 1;
@@ -3827,7 +3827,7 @@ int C_vt61D890::PathHasFlags_419960()
 
 // 0x419980 — free the path list and clear its index.
 MATCH_FUNC(0x419980)
-void C_vt61D890::FreePath_419980()
+void UnitAIModule::FreePath_419980()
 {
     TPtList_4A6E60* p = path_180;
     if (p != 0) {
@@ -3841,11 +3841,11 @@ void C_vt61D890::FreePath_419980()
 // Remember an event about object `target` (max 8; when full the oldest record
 // from 0x419EE0 is recycled).
 MATCH_FUNC(0x4199C0)
-bool C_vt61D890::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2)
+bool UnitAIModule::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199Vec pos2)
 {
     if (target < 0)
         return false;
-    C_vt61CE24* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(target);
+    RGE_Action_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(target);
     if (obj == 0)
         return false;
     S4199Rec* r;
@@ -3875,13 +3875,13 @@ bool C_vt61D890::F_4199C0_4199C0(int a1, int a2, S4199Vec pos, int target, S4199
 // +0x9C). If that fails and the order was queued, drop the first order.
 // The world getter must be an inline helper (eax/ecx/edx rotation in the loop).
 MATCH_FUNC(0x419B20)
-int C_vt61D890::BackAway_419B20(int id, float r, int f)
+int UnitAIModule::BackAway_419B20(int id, float r, int f)
 {
     if (unit_04->Get_48E2D0() == 0.0f)
         return 0;
     if (id == unit_04->id_04)
         return 0;
-    C_vt61CE24* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+    RGE_Action_Object* o = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
     if (o == 0)
         return 0;
     if (f == 0 && unit_04->Dist_52B460(o) >= r * 0.9f)
@@ -3895,7 +3895,7 @@ int C_vt61D890::BackAway_419B20(int id, float r, int f)
     int res = V_10(unit_04->id_04, 0x2bc, target_34, -1, tx_3c, ty_40, tz_44, range_48, 0, 1, field_2c);
     for (int i = 0; i < num_a0; i++) {
         if (At(i) != target_34) {
-            C_vt61CE24* p = W419B20(unit_04)->GetObject_5EA420(At(i));
+            RGE_Action_Object* p = W419B20(unit_04)->GetObject_5EA420(At(i));
             if (p != 0) {
                 dx += p->world_x_38 - unit_04->world_x_38;
                 dy += p->world_y_3c - unit_04->world_y_3c;
@@ -3927,7 +3927,7 @@ int C_vt61D890::BackAway_419B20(int id, float r, int f)
 
 // Append a record at the ring's tail.
 MATCH_FUNC(0x419E80)
-bool C_vt61D890::F_419E80_419E80(S4199Rec* r)
+bool UnitAIModule::F_419E80_419E80(S4199Rec* r)
 {
     r->next_30 = &ring_60;
     r->prev_2c = ring_60.prev_2c;
@@ -3939,7 +3939,7 @@ bool C_vt61D890::F_419E80_419E80(S4199Rec* r)
 
 // Insert a record at the ring's head.
 MATCH_FUNC(0x419EB0)
-bool C_vt61D890::F_419EB0(S4199Rec* r)
+bool UnitAIModule::F_419EB0(S4199Rec* r)
 {
     r->prev_2c = &ring_60;
     r->next_30 = ring_60.next_30;
@@ -3951,7 +3951,7 @@ bool C_vt61D890::F_419EB0(S4199Rec* r)
 
 // Unlink and return the head record (0 when the ring is empty).
 MATCH_FUNC(0x419EE0)
-S4199Rec* C_vt61D890::F_419EE0()
+S4199Rec* UnitAIModule::F_419EE0()
 {
     S4199Rec* p = ring_60.next_30;
     if (p == &ring_60)
@@ -3967,7 +3967,7 @@ S4199Rec* C_vt61D890::F_419EE0()
 // 0x419F20 — clear the event ring: walk sentinel.prev_2c to the sentinel freeing
 // every node through its stored +0x2C link, then reset the head/tail links and count.
 MATCH_FUNC(0x419F20)
-void C_vt61D890::ClearRing_419F20()
+void UnitAIModule::ClearRing_419F20()
 {
     S4199Rec* sent = &ring_60;
     S4199Rec* p = ring_60.prev_2c;
@@ -3984,7 +3984,7 @@ void C_vt61D890::ClearRing_419F20()
 // 0x419F60 — the +0x0C value of the first order record (+0x18, +0x10 count)
 // that has one and belongs to this unit; -1 when none.
 MATCH_FUNC(0x419F60)
-int C_vt61D890::F_419F60()
+int UnitAIModule::F_419F60()
 {
     for (int i = 0; i < norders_10; i++)
         if (orders_18[i].id_c >= 0 && orders_18[i].f_0 == unit_04->id_04)
@@ -3993,7 +3993,7 @@ int C_vt61D890::F_419F60()
 }
 
 MATCH_FUNC(0x5A4790)
-int C_vt61D890::M_5A4790(int unused)
+int UnitAIModule::M_5A4790(int unused)
 {
     (void)unused;
     return -1;

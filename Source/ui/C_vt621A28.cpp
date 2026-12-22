@@ -181,7 +181,7 @@ public:
     virtual void SetSprite_40(void* s);
 };
 MATCH_FUNC(0x48E8F0)
-void C_vt621A28::Change_48E8F0(C_vt620C7C* m)
+void C_vt621A28::Change_48E8F0(RGE_Master_Action_Object* m)
 {
     void* s;
     if (sprite_10 == ((void*)master_08->walk_graphic_C8))

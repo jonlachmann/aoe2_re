@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // 0x5A7420 base with a 0 inserted as its 6th argument, then clear the
 // +0x968 unit and +0x96C byte copy.
 MATCH_FUNC(0x523A40)
-C_vt626E04* C_vt626E04::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
+TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
                               int a7, int a8)
 {
     Base_5A7420(a1, a2, a3, a4, a5, 0, a6, a7, a8);
@@ -29,7 +29,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 #include "sim/C_tpnl_obj.hpp"   // folded: Td523ac0
 MATCH_FUNC(0x523AA0)
-C_vt626E04* C_vt626E04::D_523AA0(int flags)
+TRIBE_Panel_Unit_Info* TRIBE_Panel_Unit_Info::D_523AA0(int flags)
 {
     this->Dtor_523AC0();
     if (flags & 1)
@@ -40,7 +40,7 @@ C_vt626E04* C_vt626E04::D_523AA0(int flags)
 // 0x523AC0 — install the vtable at 0x626E04 and forward to 0x5A77A0.
 extern void sub_5A77A0();
 MATCH_FUNC(0x523AC0)
-void C_vt626E04::Dtor_523AC0()
+void TRIBE_Panel_Unit_Info::Dtor_523AC0()
 {
     *(void**)this = (void*)0x626E04;
     sub_5A77A0();
@@ -48,7 +48,7 @@ void C_vt626E04::Dtor_523AC0()
 
 // 0x523AD0 — set the shown unit and its player (+0x96C = player +0xA1 byte).
 MATCH_FUNC(0x523AD0)
-void C_vt626E04::Set_523AD0(int unit, int player)
+void TRIBE_Panel_Unit_Info::Set_523AD0(int unit, int player)
 {
     type_968 = unit;
     player_850 = (O5AADPlr*)player;
@@ -156,8 +156,8 @@ public:
     char pad_90[0xf8 - 0x90];
     void* font_f8;                // +0xF8
     char pad_fc[0x10c - 0xfc];
-    T51E7F0Entry* icons_10c;      // +0x10C
-    T51E7F0Entry** civ_icons_110; // +0x110
+    TShape* icons_10c;      // +0x10C
+    TShape** civ_icons_110; // +0x110
     char pad_114[0x850 - 0x114];
     C_cluster_4AD860* player_850;    // +0x850
     char pad_854[0x864 - 0x854];
@@ -177,7 +177,7 @@ __forceinline void T523B10::DrawBody_inl(int& full)
         full = 1;
         short icon = type_968->icon_54;
         if (icon != -1) {
-            T51E7F0Entry* shape;
+            TShape* shape;
             if (type_968->class_97 == 2 || type_968->class_97 == 0xa) {
                 shape = civ_icons_110[civ_96c];
                 icon += type_968->icon_add_1c2;
@@ -328,7 +328,7 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 MATCH_FUNC(0x524130)
-void C_vt626E04::DrawLine_524130(int row, int icon, int mode, int a, int b)
+void TRIBE_Panel_Unit_Info::DrawLine_524130(int row, int icon, int mode, int a, int b)
 {
 #ifndef MATCHED_NATIVE
     char text[20];
@@ -380,7 +380,7 @@ public:
     void M_4A1CD0();
 };
 MATCH_FUNC(0x524300)
-int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
+int TRIBE_Panel_Object::M_524300(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     Hook_4A1CD0();
@@ -392,7 +392,7 @@ int C_tpnl_obj::M_524300(int a1, int a2, int a3, int a4)
 // 0x524320 — first matching word pair in a small tag list.
 
 MATCH_FUNC(0x524320)
-int C_vt626E04::Lookup_524320()
+int TRIBE_Panel_Unit_Info::Lookup_524320()
 {
     int* v1 = (int*)this->type_968;
     if (!v1)
@@ -439,13 +439,13 @@ public:
     int field_f8;                 // +0xF8
     int field_fc;                 // +0xFC
     int field_100;                // +0x100
-    T51E7F0Entry* field_104;      // +0x104 "health.shp"
-    T51E7F0Entry* field_108;      // +0x108 "itemicon.shp"
+    TShape* field_104;      // +0x104 "health.shp"
+    TShape* field_108;      // +0x108 "itemicon.shp"
     int field_10c;                // +0x10C
     int field_110;                // +0x110
     int field_114;                // +0x114
-    T51E7F0Entry* field_118;      // +0x118 "sundial.shp"
-    T51E7F0Entry* field_11c;      // +0x11C "unithalo.shp"
+    TShape* field_118;      // +0x118 "sundial.shp"
+    TShape* field_11c;      // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29];         // +0x120
     int f82c;                     // +0x82C
     int f830;                     // +0x830
@@ -560,22 +560,22 @@ C_tpnl_obj_5A7420::C_tpnl_obj_5A7420(int a1, int a2, int a3, int a4, int a5, int
         return;
     }
     M_5A7870(a9);
-    field_104 = new T51E7F0Entry("health.shp", 0xc639);
+    field_104 = new TShape("health.shp", 0xc639);
     if (field_104 && !field_104->valid_14) {
         delete field_104;
         field_104 = 0;
     }
-    field_108 = new T51E7F0Entry("itemicon.shp", 0xc62b);
+    field_108 = new TShape("itemicon.shp", 0xc62b);
     if (field_108 && !field_108->valid_14) {
         delete field_108;
         field_108 = 0;
     }
-    field_118 = new T51E7F0Entry("sundial.shp", 0xc64c);
+    field_118 = new TShape("sundial.shp", 0xc64c);
     if (field_118 && !field_118->valid_14) {
         delete field_118;
         field_118 = 0;
     }
-    field_11c = new T51E7F0Entry("unithalo.shp", 0xcf0b);
+    field_11c = new TShape("unithalo.shp", 0xcf0b);
     if (field_11c && !field_11c->valid_14) {
         delete field_11c;
         field_11c = 0;
@@ -591,11 +591,11 @@ public:
     ~C_tpnl_obj_5A77A0();
     virtual void vslot_00();
     char pad_f8[0x104 - 0xf8];
-    T51E7F0Entry* field_104;      // +0x104
-    T51E7F0Entry* field_108;      // +0x108
+    TShape* field_104;      // +0x104
+    TShape* field_108;      // +0x108
     char pad_10c[0x118 - 0x10c];
-    T51E7F0Entry* field_118;      // +0x118
-    T51E7F0Entry* field_11c;      // +0x11C
+    TShape* field_118;      // +0x118
+    TShape* field_11c;      // +0x11C
 };
 MATCH_FUNC(0x5A77A0)
 C_tpnl_obj_5A77A0::~C_tpnl_obj_5A77A0()
@@ -624,7 +624,7 @@ public:
     void Other_5a77a0();
 };
 MATCH_FUNC(0x5A7780)
-C_tpnl_obj* C_tpnl_obj::D_5A7780(int flags)
+TRIBE_Panel_Object* TRIBE_Panel_Object::D_5A7780(int flags)
 {
     ((Td5a77a0*)this)->Other_5a77a0();
     if (flags & 1)
@@ -642,7 +642,7 @@ C_tpnl_obj* C_tpnl_obj::D_5A7780(int flags)
 // 0x5A7870 — C_tpnl_obj slot: select the player object at +0x850, then
 // delegate to SetObj_5A78A0 with that player's current unit (or 0).
 MATCH_FUNC(0x5A7870)
-void C_tpnl_obj::M_5A7870(O5AADPlr* p)
+void TRIBE_Panel_Object::M_5A7870(O5AADPlr* p)
 {
 #ifdef MATCHED_NATIVE
     (void)p;
@@ -670,7 +670,7 @@ void C_tpnl_obj::M_5A7870(O5AADPlr* p)
 // before x (+0x12D8), inside an `if (f1d8 != 7)` block: the arg loads stop being rr picks
 // (x-then-y order is 4).
 MATCH_FUNC(0x5A78A0)
-void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
+void TRIBE_Panel_Object::SetObj_5A78A0(O5AADObj* o)
 {
 #ifdef MATCHED_NATIVE
     (void)o;
@@ -696,7 +696,7 @@ void C_tpnl_obj::SetObj_5A78A0(O5AADObj* o)
 // 0x5A7920 — store the mode byte +0x864, refresh the object panel, then ask
 // the base panel to set redraw through slot_08 (+0x20 vtable) with 1.
 MATCH_FUNC(0x5A7920)
-void C_tpnl_obj::SetMode_5A7920(int a)
+void TRIBE_Panel_Object::SetMode_5A7920(int a)
 {
     mode_864 = (char)a;
     Refresh_5AB490();
@@ -725,8 +725,8 @@ unsigned char S5AGetBulk::Get_5A7940()
 // the original; `if (!busy) { busy = Busy(); ... }` moves the Busy block.
 #include "sim/C_vt62B5A0.hpp"
 extern "C" void __cdecl sub_619860(int pal);
-extern void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...);
-typedef void (__cdecl *Fn5A9690)(C_tpnl_obj* p, int row, const char* fmt, int v);
+extern void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...);
+typedef void (__cdecl *Fn5A9690)(TRIBE_Panel_Object* p, int row, const char* fmt, int v);
 typedef int (__cdecl *Sprintf5A7950a)(char* dst, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf5A7950b)(char* dst, const char* fmt, int a, char* b);
 typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
@@ -737,7 +737,7 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // 2026-12-21 (wave 5): the IsEnemy id as two Hook_4A2140 calls (if/else, negated, with or without the
 // local, 191..210) and the plain call ternary (210) all break the layout.
 WIP_FUNC(0x5A7950)
-void C_tpnl_obj::Draw_5A7950()
+void TRIBE_Panel_Object::Draw_5A7950()
 {
 #ifndef MATCHED_NATIVE
     O5AADObj* unit = 0;
@@ -826,13 +826,13 @@ void C_tpnl_obj::Draw_5A7950()
                 shape = field_10c;
             if (o->owner_0c->f158)
                 sub_619860(o->owner_0c->f158->fc);
-            DrawCell_5AC070((T51E7F0Entry*)shape, frame, x_0c + off + 0x11, off + y_10 + 0x17, 0x24, 0x24, 1);
+            DrawCell_5AC070((TShape*)shape, frame, x_0c + off + 0x11, off + y_10 + 0x17, 0x24, 0x24, 1);
         } else
             DrawCell_5AC070(0, -1, x_0c + 0x12, y_10 + 0x18, 0x24, 0x24, 1);
         if (unithalo_shp_11c)
             unithalo_shp_11c->Draw_51EFF0(render_area_20, x_0c + 0xf, y_10 + 0x15, 0, 0);
         f84c = 1;
-        C_vt62B0A8* t = obj_854->master_08;
+        TRIBE_Master_Building_Object* t = obj_854->master_08;
         if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)obj_854->hp_30;
             int maxhp = t->hit_points_2a;
@@ -868,7 +868,7 @@ void C_tpnl_obj::Draw_5A7950()
         else
             ((Sprintf5A7950a)sub_5FCE14)(text, "%s", name);
         TextOutA(render_area_20->DC_38, x_0c + 0xf, y_10 + 4, text, strlen(text));
-        C_vt62C1E0* g = g_6645c4;
+        TRIBE_Game* g = g_6645c4;
         if (!g->debugInfo_1498 && obj_854->owner_0c->f9c && !stack) {
             O5AADPlr* owner = obj_854->owner_0c;
             if (owner != player_850 || (!busy && !idle)) {
@@ -909,7 +909,7 @@ void C_tpnl_obj::Draw_5A7950()
     row = 0;
     if (g_6645c4->debugInfo_1498) {
         O5AADObj* o = obj_854;
-        C_vt62B0A8* t = o->master_08;
+        TRIBE_Master_Building_Object* t = o->master_08;
         if (g_6645c4->field_1DC == 0x14) {
             DrawStatRow_5A9580(row, "angl", o->fb8);
             row = 1;
@@ -967,7 +967,7 @@ void C_tpnl_obj::Draw_5A7950()
     }
 
     O5AADObj* o = obj_854;
-    C_vt62B0A8* t = o->master_08;
+    TRIBE_Master_Building_Object* t = o->master_08;
     char k = t->interface_kind_97;
     if (k == 3 || k == 9 || k == 4 || k == 5 || k == 6 || k == 7) {
         if (t->cls_16 == 0x36 || t->cls_16 == 0x33 || t->id_10 == 0x118 || t->id_10 == 0x1df) {
@@ -1003,7 +1003,7 @@ void C_tpnl_obj::Draw_5A7950()
         }
         O5AADObj* p = obj_854;
         if (p->owner_0c == player_850) {
-            C_vt62B0A8* pt = p->master_08;
+            TRIBE_Master_Building_Object* pt = p->master_08;
             k = pt->interface_kind_97;
             if (k == 7) {
                 AddRow_f8(row, 4, 2, p->Get_52C6A0(), pt->garrison_capacity_30, 0, 0, 0xa42c);
@@ -1242,7 +1242,7 @@ void C_tpnl_obj::Draw_5A7950()
                 }
             }
             if (obj_854->owner_0c != player_850 && (obj_854->master_08->id_10 == 0x2d || obj_854->master_08->id_10 == 0x54)) {
-                int cost = ((C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
+                int cost = ((TRIBE_Player*)g_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
                 AddRow_f8(row, 3, 0, cost, 0, 0, 0, 0xa438);
                 EndDraw_2C();
                 M_5ABD60();
@@ -1282,7 +1282,7 @@ class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0
 // at function scope, 24 combos) is 55: ralog has the (int)y and y+off temps (or ty) at prio 240 taking
 // esi/ebp before off (176), which then splits. Left: lower ty's priority below off's.
 WIP_FUNC(0x5A9040)
-void C_tpnl_obj::DrawScore_5A9040()
+void TRIBE_Panel_Object::DrawScore_5A9040()
 {
 #ifndef MATCHED_NATIVE
     if (!render_area_20 || !visible_70 || !active_6c) {
@@ -1341,7 +1341,7 @@ void C_tpnl_obj::DrawScore_5A9040()
 typedef int (__cdecl *Sprintf5A92C0c)(char* dst, const char* fmt, int a, int b, int c);
 typedef int (__cdecl *Sprintf5A92C0s)(char* dst, const char* fmt, char* a, char* b);
 MATCH_FUNC(0x5A92C0)
-void C_tpnl_obj::AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str)
+void TRIBE_Panel_Object::AddRow_5A92C0(int row, int icon, int mode, int a, int b, int c, int d, int str)
 {
 #ifndef MATCHED_NATIVE
     char s2[20];
@@ -1415,7 +1415,7 @@ done:
 // in black through GDI, at y = row*13 + 0x1a.
 typedef int (__cdecl *Sprintf5A9580)(char* dst, const char* fmt, double v);
 MATCH_FUNC(0x5A9580)
-void C_tpnl_obj::DrawStatRow_5A9580(int row, char* label, float v)
+void TRIBE_Panel_Object::DrawStatRow_5A9580(int row, char* label, float v)
 {
 #ifndef MATCHED_NATIVE
     char text[20];
@@ -1439,7 +1439,7 @@ void C_tpnl_obj::DrawStatRow_5A9580(int row, char* label, float v)
 // through GDI at y = row*13 + 0x1a.
 extern "C" int __cdecl sub_5FD11E(char* buf, const char* fmt, void* args);   // vsprintf
 MATCH_FUNC(0x5A9690)
-void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
+void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...)
 {
 #ifndef MATCHED_NATIVE
     char text[1024];
@@ -1466,11 +1466,11 @@ void __cdecl sub_5A9690(C_tpnl_obj* p, int row, const char* fmt, ...)
 class T5A9780Wld { public: char pad_0[0x1f4]; T59C600Tech* f1f4; };
 class T5A9780Scr { public: int Get_4E8530(); int Get_4E8550(); };
 static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_6645c4->world_41C; }
-class T5A9780Plr { public: char pad_0[0x74]; C_vt62B0A8** f74; };
+class T5A9780Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
 #endif
 MATCH_FUNC(0x5A9780)
-void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
+void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
 {
 #ifndef MATCHED_NATIVE
     int frame;
@@ -1518,7 +1518,7 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
     } else
         return;
     if (shape && frame != -1 && render_area_20->Lock_45FD90("tpnl_obj::draw_research", 1)) {
-        AddCell_5ABB40(0, 0x7a, yoff + 0x30, 0x28, 0x28, (T51E7F0Entry*)shape, frame, 0,
+        AddCell_5ABB40(0, 0x7a, yoff + 0x30, 0x28, 0x28, (TShape*)shape, frame, 0,
                        act == 0x65 ? 0xa7 : 5, 0, str, -1);
         render_area_20->SetClipRect_460660(clip_rect_24);
         render_area_20->Unlock_45FE10("tpnl_obj::draw_research");
@@ -1557,7 +1557,7 @@ void C_tpnl_obj::DrawProgress_5A9780(int act, int x, int y)
 // 4/0x20) and "<verb> - y%" plus the item name through GDI.
 #ifndef MATCHED_NATIVE
 class T5A9C40Scr { public: int Get_4E8540(); };
-class T5A9C40Plr { public: char pad_0[0x74]; C_vt62B0A8** f74; };
+class T5A9C40Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
 #include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
 typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
 typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
@@ -1572,11 +1572,11 @@ typedef int (__cdecl *Sprintf5A9C40d)(char* dst, const char* fmt, int a);
 // them), `busy` is tested again (threaded), `last` local for the min, re-read
 // count_18 for the sundial clamp, x/ty locals before the rect stores.
 MATCH_FUNC(0x5A9C40)
-void C_tpnl_obj::DrawResearch_5A9C40(int y)
+void TRIBE_Panel_Object::DrawResearch_5A9C40(int y)
 {
 #ifndef MATCHED_NATIVE
     char wrap;
-    C_vt627428* obj;
+    TRIBE_Building_Object* obj;
     int rect[4];
     float step;
     int max;
@@ -1592,7 +1592,7 @@ void C_tpnl_obj::DrawResearch_5A9C40(int y)
     max = 0x28;
     if (obj_854->owner_0c == player_850 && obj_854->Get_52C6A0() > 0)
         max = 0x13;
-    obj = (C_vt627428*)obj_854;
+    obj = (TRIBE_Building_Object*)obj_854;
     if (obj->carriedTotal_1E4 >= per + 1) {
         wrap = 1;
         float d = (float)(obj->carriedTotal_1E4 - 2);
@@ -1617,7 +1617,7 @@ have:
             short t = obj->CarriedType_530F40(i);
             if (t == -1)
                 continue;
-            C_vt62B0A8* type = ((T5A9C40Plr*)obj->owner_0c)->f74[t];
+            TRIBE_Master_Building_Object* type = ((T5A9C40Plr*)obj->owner_0c)->f74[t];
             int str;
             if (!type)
                 continue;
@@ -1651,7 +1651,7 @@ have:
                 ((Sprintf5A9C40a)sub_5FCE14)(buf, text);
             off = i < 2 ? 0.0f : (float)(i - 1) * step;
             AddCell_5ABB40(i, (int)(off + 122.0f), (i ? 0x2a : 0) + yoff + 0x30, 0x28, 0x28,
-                           (T51E7F0Entry*)shape, type->icon_id_54, (O5AADPlr*)obj->owner_0c, 0x97, i, str, -1);
+                           (TShape*)shape, type->icon_id_54, (O5AADPlr*)obj->owner_0c, 0x97, i, str, -1);
             if (!wrap)
                 continue;
             render_area_20->Unlock_45FE10("tpnl_obj::draw_research2");
@@ -1774,7 +1774,7 @@ class T5AA4C0Scr { public: int M_4E8510(); int Get_4E8540(); };
 // W13: shape before x (109), hoisting decls (73/109), removing t alias (122), post-call master direct/local (122), single post-call use (73). Left: original keeps o in ebp, t in ebx, y/row shared slot, shape spilled; ours o ebx, t ebp, shape in register, per/k/row slots shifted.
 // 2026-12-21 (wave 6, 73 -> 70): `int k = 0` before `int y = row * 42 + 4` (declmove.py).
 WIP_FUNC(0x5AA4C0)
-void C_tpnl_obj::DrawGroup_5AA4C0()
+void TRIBE_Panel_Object::DrawGroup_5AA4C0()
 {
 #ifndef MATCHED_NATIVE
     int cols = (width_14 - 8) / 40;
@@ -1849,11 +1849,11 @@ void C_tpnl_obj::DrawGroup_5AA4C0()
         O5AADObj* o = player_850->sel_1a8[j];
         if (!o)
             continue;
-        C_vt62B0A8* t = o->master_08;
+        TRIBE_Master_Building_Object* t = o->master_08;
         int shape;
         int x = (int)(col * step + 8.0f);
         shape = t->interface_kind_97 == 2 || t->interface_kind_97 == 0xa ? shape2 : shape1;
-        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->icon_id_54, o->owner_0c, -2, o->id_04, str, t->lang_name_0c);
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -2, o->id_04, str, t->lang_name_0c);
         k++;
         if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
@@ -1916,7 +1916,7 @@ public:
 // a test, declmove.py; the binary's order there is unchanged) and `step` declared before cols. Left:
 // step and the int at [esp+0x28] swap frame slots, the y/t register story above.
 WIP_FUNC(0x5AA870)
-int C_tpnl_obj::DrawGarrison_5AA870(int busy)
+int TRIBE_Panel_Object::DrawGarrison_5AA870(int busy)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -1986,7 +1986,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
             int cnt = l->count;
             for (int i = 0; i < cnt; i++) {
                 O5AADObj* o = l->items[i];
-                C_vt62B0A8* t = o->master_08;
+                TRIBE_Master_Building_Object* t = o->master_08;
                 if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
                     continue;
                 if (!o)
@@ -2020,13 +2020,13 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
         O5AADObj* o = ((T5AA870Obj*)obj_854)->f24->items[i];
         if (!o)
             continue;
-        C_vt62B0A8* t = o->master_08;
+        TRIBE_Master_Building_Object* t = o->master_08;
         if (obj_854->owner_0c != player_850 && o->owner_0c != player_850)
             continue;
         if (t->type_04 == 0x46 && ((T5AA870Obj*)o)->f180 > 0)
             continue;
         int x = (int)(col * step + 122.0f);
-        AddCell_5ABB40(k, x, y, 0x28, 0x28, (T51E7F0Entry*)shape, t->icon_id_54, o->owner_0c, -3, o->id_04, str, t->lang_name_0c);
+        AddCell_5ABB40(k, x, y, 0x28, 0x28, (TShape*)shape, t->icon_id_54, o->owner_0c, -3, o->id_04, str, t->lang_name_0c);
         k++;
         if (!(t->selection_effect_b4 & 2)) {
             int hp = (int)o->hp_30;
@@ -2075,7 +2075,7 @@ int C_tpnl_obj::DrawGarrison_5AA870(int busy)
 // !a block's o (3), an accessor at the test or at u (24/3), void*/char* casts on the copy (24), the type test
 // joined to `(!a || !b) &&` (24); accx/accg/retshape sweeps: nothing.
 WIP_FUNC(0x5AAD10)
-int C_tpnl_obj::HandleIdle_5AAD10()
+int TRIBE_Panel_Object::HandleIdle_5AAD10()
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -2192,7 +2192,7 @@ int C_tpnl_obj::HandleIdle_5AAD10()
 
     if (!a) {
         O5AADObj* o = obj_854;
-        C_vt62B0A8* t = o->master_08;
+        TRIBE_Master_Building_Object* t = o->master_08;
         if (t->type_04 >= 0x1e && g_O5AAD_6645C4->f1dc == 0x14 && g_O5AAD_6645C4->f1498) {
             if (o->facet_35 != b90a || t->outline_x_b8 != f90c)
                 a = 1;
@@ -2272,7 +2272,7 @@ tail:
 // armour, range, order, garrison, ...) into the panel so the idle tick can
 // detect changes; mode 2 instead caches every player's +0x84 counter.
 MATCH_FUNC(0x5AB490)
-void C_tpnl_obj::Refresh_5AB490()
+void TRIBE_Panel_Object::Refresh_5AB490()
 {
 #ifndef MATCHED_NATIVE
     if (mode_864 == 2) {
@@ -2346,7 +2346,7 @@ void C_tpnl_obj::Refresh_5AB490()
 // records for (a1,a2); a hit stores it at +0x82C, redraws, plays the sound at
 // the game's +0x1D8 sound array entry 1, captures the mouse and returns 1.
 MATCH_FUNC(0x5AB7C0)
-int C_tpnl_obj::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
+int TRIBE_Panel_Object::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7)
@@ -2371,7 +2371,7 @@ int C_tpnl_obj::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
 // 0x5ABD60 — C_tpnl_obj: drop the selected +0x82C record when its +0x148
 // table byte has been cleared, then detach from the panel system.
 MATCH_FUNC(0x5ABD60)
-void C_tpnl_obj::M_5ABD60()
+void TRIBE_Panel_Object::M_5ABD60()
 {
     if (pressed_82c == -1)
         return;
@@ -2384,7 +2384,7 @@ void C_tpnl_obj::M_5ABD60()
 // 0x5ABD90 — C_tpnl_obj: scan the 0x29 +0x120 records backwards for the
 // first flagged rect containing (a1,a2); return its index, else -1.
 MATCH_FUNC(0x5ABD90)
-int C_tpnl_obj::HitRecord_5ABD90(int a1, int a2)
+int TRIBE_Panel_Object::HitRecord_5ABD90(int a1, int a2)
 {
     int rect[4];
     for (int i = 0x28; i >= 0; i--)
@@ -2406,7 +2406,7 @@ int C_tpnl_obj::HitRecord_5ABD90(int a1, int a2)
 // differs from the tracked +0x82C one, redraw via slot +0x20 and store the
 // "found current" flag at +0x830.
 MATCH_FUNC(0x5AB860)
-int C_tpnl_obj::Hover_5AB860(int a1, int a2, int a3, int a4)
+int TRIBE_Panel_Object::Hover_5AB860(int a1, int a2, int a3, int a4)
 {
     int eq = HitRecord_5ABD90(a1, a2) == pressed_82c;
     if (hover_found_830 != eq)
@@ -2434,7 +2434,7 @@ struct T5AB8B0Game {
     char pad_00[0x1d8];
     int f1d8;                     // +0x1D8 game mode
     char pad_1dc[0x41c - 0x1dc];
-    C_vt62D238* world_41c;      // +0x41C
+    RGE_Game_World* world_41c;      // +0x41C
 };
 extern T5AB8B0Game* g_5AB8B0_6645C4;
 #endif
@@ -2458,9 +2458,9 @@ extern T5AB8B0Game* g_5AB8B0_6645C4;
 // others alone 75); the permuter's extra braces around the a4 && a3 loop removed (neutral). Left: the
 // original keeps &rec[pressed] in eax for the -3/default arms (ours edi), `kind` as branch stores (ours
 // setne: the if/else spelling is 35, a record pointer local 75).
-static inline int Pressed_5AB8B0(C_tpnl_obj* t) { return t->pressed_82c; }
+static inline int Pressed_5AB8B0(TRIBE_Panel_Object* t) { return t->pressed_82c; }
 WIP_FUNC(0x5AB8B0)
-int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
+int TRIBE_Panel_Object::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     Hook_4A1CD0();
@@ -2537,7 +2537,7 @@ int C_tpnl_obj::MouseUp_5AB8B0(int a1, int a2, int a3, int a4)
 // top-left, then the icon `shape` frame `frame` (in player's palette),
 // shifted by the press and by 1 (2 for the +0x10C shape).
 MATCH_FUNC(0x5ABB40)
-void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entry* shape,
+void TRIBE_Panel_Object::AddCell_5ABB40(int idx, int x, int y, int w, int h, TShape* shape,
                                 int frame, O5AADPlr* player, int v20, int v24, int v18, int v1c)
 {
     rec[idx].f0 = x;
@@ -2552,10 +2552,10 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
     rec[idx].f18 = v18;
     rec[idx].f1c = v1c;
     render_area_20->SetClipBounds_460740(x_0c + x, y_10 + y, x_0c + x + w - 1, y_10 + y + h - 1);
-    ((T51E7F0Entry*)field_114)->Draw_51EFF0(render_area_20, x_0c + x + w - 0x36, y_10 + y + h - 0x36,
+    ((TShape*)field_114)->Draw_51EFF0(render_area_20, x_0c + x + w - 0x36, y_10 + y + h - 0x36,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     render_area_20->SetClipBounds_460740(x_0c + x, y_10 + y, x_0c + x + w - 3, y_10 + y + h - 3);
-    ((T51E7F0Entry*)field_114)->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
+    ((TShape*)field_114)->Draw_51EFF0(render_area_20, x_0c + x, y_10 + y,
                                             (pressed_82c == idx && hover_found_830 ? 1 : 0) + 0x24, 0);
     if (player && player->f158)
         sub_619860(player->f158->fc);
@@ -2592,7 +2592,7 @@ void C_tpnl_obj::AddCell_5ABB40(int idx, int x, int y, int w, int h, T51E7F0Entr
 // permuter's off/off_s1 counter was the 18), and the record arm returns the +0x138 read in each arm
 // after the a3 test (no v local: the original compares a3 before the load).
 MATCH_FUNC(0x5ABEA0)
-int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
+int TRIBE_Panel_Object::M_5ABEA0(int a1, int a2, int a3, int* a4)
 {
     int aa1 = a1;
     int aa2 = a2;
@@ -2650,7 +2650,7 @@ int C_tpnl_obj::M_5ABEA0(int a1, int a2, int a3, int* a4)
 // *a4 and clear *a8. (W10: the last copy goes to *a4, an int*, not *a5: that
 // logic bug was the whole "register plateau".)
 MATCH_FUNC(0x5ABE20)
-int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9)
+int TRIBE_Panel_Object::M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9)
 {
     int aa1 = a1;
     int aa2 = a2;
@@ -2671,7 +2671,7 @@ int C_tpnl_obj::M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int
 // draw frame of shape there (frame -1 = none), then restore the panel clip.
 #include "ui/T51E7F0Entry.hpp"
 MATCH_FUNC(0x5AC070)
-void C_tpnl_obj::DrawCell_5AC070(T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill)
+void TRIBE_Panel_Object::DrawCell_5AC070(TShape* shape, short frame, int x, int y, int w, int h, char fill)
 {
     int y1 = y + h - 1;
     int x1 = x + w - 1;

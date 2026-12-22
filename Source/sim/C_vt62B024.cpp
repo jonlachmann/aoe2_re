@@ -22,7 +22,7 @@ C_vt62B024* C_vt62B024::D_595DD0(int flags)
 MATCH_FUNC(0x595DF0)
 C_vt62B024* C_vt62B024::Init_595DF0(void* owner)
 {
-    owner_4 = (C_vt62D238*)owner;
+    owner_4 = (RGE_Game_World*)owner;
     vtbl_0 = 0x62b024;
     field_8 = 0;
     field_c = 0;
@@ -130,7 +130,7 @@ C_vt62B024* C_vt62B024::Load_595C20(int fd, void* owner)
     sub_4BE980(fd, &field_c, 2);
     sub_4BE980(fd, &field_e, 2);
     sub_4BE980(fd, &field_10, 4);
-    owner_4 = (C_vt62D238*)owner;
+    owner_4 = (RGE_Game_World*)owner;
     field_8 = 0;
     int* tail = &field_8;
     for (int i = 0; i < field_c; i++) {

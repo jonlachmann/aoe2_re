@@ -98,7 +98,7 @@ public:
     void Other_56e4f0();
 };
 MATCH_FUNC(0x56E010)
-C_vt629B74* C_vt629B74::D_56E010(int flags)
+TribeStrategyAIModule* TribeStrategyAIModule::D_56E010(int flags)
 {
     ((Td56e4f0*)this)->Other_56e4f0();
     if (flags & 1)
@@ -272,7 +272,7 @@ static inline int& Ref_56E5E0(List55FA40& l, int i)
     return *(i + l.data);
 }
 WIP_FUNC(0x56E5E0)
-int C_vt629B74::Update_56E5E0(int a1)
+int TribeStrategyAIModule::Update_56E5E0(int a1)
 {
     char file[16];
     char player[16];
@@ -328,7 +328,7 @@ int C_vt629B74::Update_56E5E0(int a1)
     if (this->rules_72c) {
         if (this->failed_73c) {
             this->failed_73c = 0;
-            C_vt622060* panel = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
+            TEasy_Panel* panel = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
             if (!panel)
                 return 1;
             switch (this->err_8c8) {
@@ -391,7 +391,7 @@ int C_vt629B74::Update_56E5E0(int a1)
 // 0x56EEF0 — attach the AI player; take the world rule engine and, unless
 // noScript, open a rule context for it.
 MATCH_FUNC(0x56EEF0)
-void C_vt629B74::SetAi_56EEF0(Ai629B74* ai, int noScript)
+void TribeStrategyAIModule::SetAi_56EEF0(Ai629B74* ai, int noScript)
 {
     this->ai_f0 = ai;
     this->rules_72c = ai->player_5278->world_8c->rules_1f8;
@@ -415,7 +415,7 @@ static inline int& At2_56EF40(List55FA40& l, int i)
     return l.data[i];
 }
 MATCH_FUNC(0x56EF40)
-int C_vt629B74::Save_56EF40(int fd)
+int TribeStrategyAIModule::Save_56EF40(int fd)
 {
     int v;
     char buf[260];
@@ -458,7 +458,7 @@ int C_vt629B74::Save_56EF40(int fd)
 
 
 MATCH_FUNC(0x56F2D0)
-char* C_vt629B74::Get_56F2D0()
+char* TribeStrategyAIModule::Get_56F2D0()
 {
     return this->name_f8;
 }
@@ -466,7 +466,7 @@ char* C_vt629B74::Get_56F2D0()
 // 0x56F2E0 — rule-engine file resolver: "<ai dir><name>.per" if it opens
 // (not for RandomGame), else "data\load\<name>.per".
 MATCH_FUNC(0x56F2E0)
-char* __cdecl C_vt629B74::Resolve_56F2E0(char* out, char* name)
+char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
 {
 #ifndef MATCHED_NATIVE
     if (g_75fad4 == 0) {
@@ -486,7 +486,7 @@ char* __cdecl C_vt629B74::Resolve_56F2E0(char* out, char* name)
 // 0x56F350 — set the script name (if setFile) and the strategy name; 1 if a
 // non-empty strategy name was given.
 MATCH_FUNC(0x56F350)
-int C_vt629B74::SetNames_56F350(char* name, int setFile, char* file)
+int TribeStrategyAIModule::SetNames_56F350(char* name, int setFile, char* file)
 {
     if (setFile) {
         strncpy(this->file_1f9, file, 0x100);
@@ -503,7 +503,7 @@ int C_vt629B74::SetNames_56F350(char* name, int setFile, char* file)
 // the context and flag it. 1 unless the parse failed.
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x56F3B0)
-int C_vt629B74::Load_56F3B0()
+int TribeStrategyAIModule::Load_56F3B0()
 {
     this->failed_73c = 0;
     if (this->file_1f9[0] == 0)
@@ -521,7 +521,7 @@ int C_vt629B74::Load_56F3B0()
 // 0x56F470 — rebuild the strategic-number lists: the fixed set to check, then
 // split the ones 0x56CB60 marks (-2) by whether 0x56CBD0 accepts them.
 MATCH_FUNC(0x56F470)
-void C_vt629B74::Refresh_56F470(int arg)
+void TribeStrategyAIModule::Refresh_56F470(int arg)
 {
     this->f0f4 = arg;
     this->sns_338.Clear();

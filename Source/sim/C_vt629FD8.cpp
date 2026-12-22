@@ -47,7 +47,7 @@ C_vt629FD8_584870::C_vt629FD8_584870(int a, int b) : C_cluster_411D20(a, b)
 #include "ui/C_vt621200.hpp"   // folded: T584B90Type, T5849E0Type
 struct T5849E0Obj { char pad_00[8]; C_vt621200* type_8; };
 MATCH_FUNC(0x5849E0)
-int C_vt629FD8::Handles_5849E0(T5849E0Obj* o)
+int TribePredatorUnitAIModule::Handles_5849E0(T5849E0Obj* o)
 {
     if (!o)
         return 0;
@@ -61,7 +61,7 @@ int C_vt629FD8::Handles_5849E0(T5849E0Obj* o)
 }
 
 MATCH_FUNC(0x584A60)
-int C_vt629FD8::Keeps_584A60(int cls)
+int TribePredatorUnitAIModule::Keeps_584A60(int cls)
 {
     switch (cls) {
     case 0xd: case 0x16: case 0x34: case 0x36: case 0x37:
@@ -84,11 +84,11 @@ struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
 struct Unit584AC0 {
     char pad_00[8];
     C_vt621200* type_8;           // +0x08
-    C_vt622368* info_c;           // +0x0C
+    RGE_Player* info_c;           // +0x0C
     float Dist_52B460(void* o);
 };
 MATCH_FUNC(0x584AC0)
-int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
+int TribePredatorUnitAIModule::Notify_584AC0(Msg584AC0* m, int a2)
 {
     switch (m->kind_8) {
     case 0x1fc: {
@@ -124,7 +124,7 @@ int C_vt629FD8::Notify_584AC0(Msg584AC0* m, int a2)
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x584B90)
-int C_vt629FD8::Update_584B90(int a1)
+int TribePredatorUnitAIModule::Update_584B90(int a1)
 {
     period_13c = 0x1770;
     ResetTimer_416E60();
@@ -145,7 +145,7 @@ int C_vt629FD8::Update_584B90(int a1)
     }
     void* obj = Lookup_419790(id);
     if (id != -1 && obj) {
-        if (range < 0.0f || unit_04->Dist_52B460((C_vt627094*)obj) <= range) {
+        if (range < 0.0f || unit_04->Dist_52B460((RGE_Static_Object*)obj) <= range) {
             V_58(id, 0);
             f1a0 = saved;
             return 6;

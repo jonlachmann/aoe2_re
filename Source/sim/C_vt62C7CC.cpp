@@ -31,7 +31,7 @@ C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 struct G62C7CCObj {
     char pad0[4];
     int id_4;                     // +0x04
-    C_vt620E50* type_8;          // +0x08
+    RGE_Master_Combat_Object* type_8;          // +0x08
     char padc[0x36 - 0xc];
     unsigned char f36;            // +0x36
     char pad37;
@@ -252,15 +252,15 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     case 7:
         if (g_6645c4->field_1E0 != 0x65)
             return 0;
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         Click_5C7840(x, y);
         return 1;
     case 0x70:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         Click_5C7840(x, y);
         return 1;
     case 0x64:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33) {
@@ -271,14 +271,14 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             Snap_5E2690(&pick);
             for (int i = 0; i < world_10c->count_24c; i++) {
                 obj = world_10c->sel_1a8[i];
-                if (obj && obj->type_8->type_04 >= 0x46 && ((C_vt61CE24*)obj)->AI_52BDA0()) {
-                    C_vt620E50* t = obj->type_8;
-                    float dist = ((C_vt61CE24*)obj)->Dist_52B510(pick.x, pick.y, 0);
+                if (obj && obj->type_8->type_04 >= 0x46 && ((RGE_Action_Object*)obj)->AI_52BDA0()) {
+                    RGE_Master_Combat_Object* t = obj->type_8;
+                    float dist = ((RGE_Action_Object*)obj)->Dist_52B510(pick.x, pick.y, 0);
                     if (dist < t->min_range_158) {
                         g_6645c4->slot_017(0xbfb, world_10c->id_9c);
                         break;
                     }
-                    if (dist > t->max_range_134 && (float)((C_vt61CE24*)obj)->Get_48E2D0() == 0.0f) {
+                    if (dist > t->max_range_134 && (float)((RGE_Action_Object*)obj)->Get_48E2D0() == 0.0f) {
                         g_6645c4->slot_017(0xbfc, world_10c->id_9c);
                         break;
                     }
@@ -293,7 +293,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x66:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (!Order_120(x, y, 0, 0x69, 0))
@@ -302,7 +302,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x65:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (!Order_120(x, y, 0, 0x68, 0))
@@ -311,7 +311,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         break;
     case 0x67:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (!Order_120(x, y, 0, 7, 0))
@@ -320,7 +320,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x6e:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, -1, 0, 0, 0, 0);
@@ -335,7 +335,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x68:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 0x6a, 0, 0, 0, 0);
@@ -350,7 +350,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x71:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 3, 0, 0, 0, 0);
@@ -367,7 +367,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x69:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -383,7 +383,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         return 1;
     case 0x82:
     case 0x83:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -408,7 +408,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
     case 0x85:
     case 0x86:
     case 0x87:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (world_10c->f1a4 && Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -429,7 +429,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         g_6645c4->slot_004(0, 0);
         return 1;
     case 0x6b:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 0xd, 0, 0, 0, 0);
@@ -444,7 +444,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x6a:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 2, 1, 0, 0, 0);
@@ -459,7 +459,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x6c:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -474,7 +474,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x6d:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             if (d && count_974 < 9) {
                 if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -495,7 +495,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x6f:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             if (world_10c->f1a4) {
                 void* t;
@@ -550,7 +550,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     Snap_5E2690(&pick);
                     if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
                         if (obj) {
-                            if (!hit || (float)((C_vt61CE24*)obj)->Get_48E2D0() <= 0.0f)
+                            if (!hit || (float)((RGE_Action_Object*)obj)->Get_48E2D0() <= 0.0f)
                                 goto special;
                             pick.x = X_5C56B0(obj);
                             pick.y = Y_5C56B0(obj);
@@ -590,7 +590,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         }
         return 1;
     case 0x88:
-        ((C_vt621F6C*)this)->Hook_4A1CD0();
+        ((TPanel*)this)->Hook_4A1CD0();
         if (mode_f0 == 1 || mode_f0 == 2) {
             ClearMarks_5E2850();
             if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -969,7 +969,7 @@ public:
     char pad1c[0x6c - 0x1c];
     unsigned char f6c;            // +0x6C
 };
-static inline void SetPlaceSel_5C73C0(C_vt62C1E0* g, short id, unsigned char c, short frame)
+static inline void SetPlaceSel_5C73C0(TRIBE_Game* g, short id, unsigned char c, short frame)
 {
     g->field_424 = id;
     g->field_428 = c;
@@ -992,7 +992,7 @@ char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
                     if (!o->Slot9(world_10c, pick.x, pick.y, 0, 1, o->f6c, 0, 1, 1, 1, 0, 0)) {
                         if (force || id == 0x26d)
                             g_6645c4->slot_004(0, 0);
-                        C_vt62C1E0* g = g_6645c4;
+                        TRIBE_Game* g = g_6645c4;
                         float py = pick.y;
                         float px = pick.x;
                         short fr = g->field_426;
@@ -1258,7 +1258,7 @@ int C_vt62C7CC::Slot61_5C7C90(G62C7CCObj* o)
 MATCH_FUNC(0x5C7CE0)
 int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
 {
-    C_vt620E50* t = o->type_8;
+    RGE_Master_Combat_Object* t = o->type_8;
     short id = t->id_10;
     if (id == 0x32 || id == 0x165)
         return 2;

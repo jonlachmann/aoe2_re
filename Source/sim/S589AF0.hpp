@@ -9,10 +9,11 @@
 #include "Function.hpp"
 
 class C_cluster_525610;       // world sprite table entry (+0x72 id); engine-late/C_vt62D238.cpp
-class C_cluster_51FB60;   // sound (+0x0C id); ui/C_cluster_51FB60.hpp
+class RGE_Sound;   // sound (+0x0C id); ui/C_cluster_51FB60.hpp
 
 // engine: RGE_Task (DAT unit task record)
-class S589AF0 {
+// was S589AF0
+class RGE_Task {
 public:
     short kind_00;                // +0x00 record kind (1)
     short taskId_02;               // +0x02 index in the table
@@ -44,12 +45,12 @@ public:
     C_cluster_525610* procGfx_38;                 // +0x38
     C_cluster_525610* workGfx_3c;                 // +0x3C
     C_cluster_525610* carryGfx_40;                 // +0x40
-    C_cluster_51FB60* gatherSnd_44;   // +0x44 sounds (tab_b; saved as their +0x0C ids)
-    C_cluster_51FB60* depositSnd_48;                 // +0x48
+    RGE_Sound* gatherSnd_44;   // +0x44 sounds (tab_b; saved as their +0x0C ids)
+    RGE_Sound* depositSnd_48;                 // +0x48
     // sizeof == 0x4C (0x58A350 news it)
 
-    ~S589AF0();                                                   // 0x4378C0 (empty)
-    S589AF0* Init_589AF0(short id);                               // 0x589AF0 ctor body
+    ~RGE_Task();                                                   // 0x4378C0 (empty)
+    RGE_Task* Init_589AF0(short id);                               // 0x589AF0 ctor body
     void Load_589B70(int fd, void** tab_a, void** tab_b);         // 0x589B70
     void LoadText_589D90(void* f, void** tab_a, void** tab_b);    // 0x589D90
     void Save_589F20(int fd);                                     // 0x589F20

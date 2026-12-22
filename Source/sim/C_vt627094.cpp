@@ -8,16 +8,16 @@ extern void __cdecl srand_5FCA3B(unsigned seed);
 
 class T627094Grid {
 public:
-    void Remove_482760(T627094Tile* t, C_vt627094* o);
-    void Add_482860(T627094Tile* t, C_vt627094* o);
+    void Remove_482760(T627094Tile* t, RGE_Static_Object* o);
+    void Add_482860(T627094Tile* t, RGE_Static_Object* o);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T627094GroupWorld, T627094World, World52C240
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 class T49B660 {
 public:
-    void Add_49B660(C_vt627094* o);
-    void Remove_49BBB0(C_vt627094* o);
-    void UnlinkAll_49C1D0(C_vt627094* o);
+    void Add_49B660(RGE_Static_Object* o);
+    void Remove_49BBB0(RGE_Static_Object* o);
+    void UnlinkAll_49C1D0(RGE_Static_Object* o);
     void DrawShape_49EAE0(struct T627094Shape* s, int y, int color, int a4);
 };
 extern T49B660* g_66db74;
@@ -40,12 +40,12 @@ extern char g_vt_627094;
 class C_vt627094_526890 {
 public:
     void* vptr;
-    C_vt627094_526890* Init_526890(C_vt621200* u, C_vt622368* o, float x, float y, float z, int init);
+    C_vt627094_526890* Init_526890(C_vt621200* u, RGE_Player* o, float x, float y, float z, int init);
 };
 MATCH_FUNC(0x526890)
-C_vt627094_526890* C_vt627094_526890::Init_526890(C_vt621200* u, C_vt622368* o, float x, float y, float z, int init)
+C_vt627094_526890* C_vt627094_526890::Init_526890(C_vt621200* u, RGE_Player* o, float x, float y, float z, int init)
 {
-    C_vt627094* t = (C_vt627094*)this;
+    RGE_Static_Object* t = (RGE_Static_Object*)this;
     t->sound_id_70 = -1;
     t->sprite_10 = 0;
     t->group_id_78 = -1;
@@ -72,7 +72,7 @@ public:
     void Other_526980();
 };
 MATCH_FUNC(0x526900)
-C_vt627094* C_vt627094::D_526900(int flags)
+RGE_Static_Object* RGE_Static_Object::D_526900(int flags)
 {
     ((Td526980*)this)->Other_526980();
     if (flags & 1)
@@ -98,10 +98,10 @@ public:
 extern char g_vt_627094;
 #include "sim/C_vt627094_526920.hpp"
 MATCH_FUNC(0x526920)
-C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, C_vt622368* o, int load)
+C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, RGE_Player* o, int load)
 {
 #ifndef MATCHED_NATIVE
-    C_vt627094* t = (C_vt627094*)this;
+    RGE_Static_Object* t = (RGE_Static_Object*)this;
     t->sound_id_70 = -1;
     t->sprite_10 = 0;
     t->group_id_78 = -1;
@@ -126,7 +126,7 @@ C_vt627094_526920* C_vt627094_526920::Init_526920(int fd, C_vt622368* o, int loa
 
 // 0x526CA0 — vtable +0x08: remove from the world. Objects that cannot be
 // recycled (+0xb0 clear or 0x5EA770 refuses) are deleted outright.
-class T627094Cells { public: void Notify_5D0760(C_vt627094* o); };
+class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
 #include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
 class T627094Del { public: virtual ~T627094Del(); };
 extern float g_61c584;
@@ -147,7 +147,7 @@ public:
 MATCH_FUNC(0x526980)
 C_vt627094_526980::~C_vt627094_526980()
 {
-    C_vt627094* t = (C_vt627094*)this;
+    RGE_Static_Object* t = (RGE_Static_Object*)this;
     t->NotifyVis_52AA10();
     if (t->owner_0c) {
         if (t->object_state_48 < 3)
@@ -179,12 +179,12 @@ C_vt627094_526980::~C_vt627094_526980()
     }
     if (t->objects_24) {
         for (int i = t->objects_24->count_4 - 1; i >= 0; i--)
-            ((C_vt627094*)t->objects_24->data_0[i])->M_52AF30();
+            ((RGE_Static_Object*)t->objects_24->data_0[i])->M_52AF30();
         { T49AD80List* l = t->objects_24; if (l) { l->Free_49ADC0(); operator delete(l); } }
         t->objects_24 = 0;
     }
     if (t->group_id_78 != -1) {
-        C_vt62D238* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_6645c4->world_41C;
         C_cluster_46BE70* g = ((C_cluster_46BE70*)w->FindEffect_5EB0F0(t->group_id_78));
         if (g)
             g->Remove_46BE70(t->id_04);
@@ -204,7 +204,7 @@ C_vt627094_526980::~C_vt627094_526980()
 // 0x526B00 — re-init on an existing object id (vtable slot): bind unit/owner,
 // reset the draw state, place at (x, y, z) and re-attach to the owner.
 MATCH_FUNC(0x526B00)
-void C_vt627094::Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, float z)
+void RGE_Static_Object::Reinit_526B00(C_vt621200* u, RGE_Player* o, float x, float y, float z)
 {
     old_sprite_14 = 0;
     ai_6c = 0;
@@ -257,7 +257,7 @@ void C_vt627094::Reinit_526B00(C_vt621200* u, C_vt622368* o, float x, float y, f
 
 // (0x526CA0 — see the comment above the helper classes.)
 MATCH_FUNC(0x526CA0)
-void C_vt627094::Destroy_526CA0()
+void RGE_Static_Object::Destroy_526CA0()
 {
     if (master_08->recyclable_b0 && owner_0c->world_8c->PushList_5EA770(master_08->type_04, (int)this)) {
         if (object_state_48 < 3)
@@ -282,7 +282,7 @@ void C_vt627094::Destroy_526CA0()
         }
         if (objects_24) {
             for (int i = objects_24->count_4 - 1; i >= 0; i--)
-                ((C_vt627094*)objects_24->data_0[i])->M_52AF30();
+                ((RGE_Static_Object*)objects_24->data_0[i])->M_52AF30();
             { T49AD80List* l = objects_24; if (l) { l->Free_49ADC0(); operator delete(l); } }
             objects_24 = 0;
         }
@@ -305,7 +305,7 @@ void C_vt627094::Destroy_526CA0()
 // 0x526E10 — init: bind unit/owner, reset draw state, take a fresh object id,
 // pick a random starting frame and place at (x, y, z).
 MATCH_FUNC(0x526E10)
-int C_vt627094::Init_526E10(C_vt621200* u, C_vt622368* o, float x, float y, float z)
+int RGE_Static_Object::Init_526E10(C_vt621200* u, RGE_Player* o, float x, float y, float z)
 {
     type_4e = 10;
     owner_0c = o;
@@ -370,13 +370,13 @@ public:
     V526FD0_4(12) V526FD0_4(13) V526FD0_4(14) V526FD0_4(15) V526FD0_4(16)
 #undef V526FD0_4
     virtual void v44();
-    virtual void V114(C_vt627094* o);                          // +0x114
+    virtual void V114(RGE_Static_Object* o);                          // +0x114
 };
 MATCH_FUNC(0x526FD0)
-int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
+int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
 {
 #ifndef MATCHED_NATIVE
-    C_vt62D238* w = (C_vt62D238*)o;
+    RGE_Game_World* w = (RGE_Game_World*)o;
     unsigned char player;
     short id;
     int sub;
@@ -397,7 +397,7 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
     if (sub == -1)
         inside_obj_20 = 0;
     else
-        inside_obj_20 = (C_vt627094*)(sub + 1);
+        inside_obj_20 = (RGE_Static_Object*)(sub + 1);
     sub_4BE980(fd, &hp_30, 4);
     sub_4BE980(fd, &object_state_48, 1);
     sub_4BE980(fd, &sleep_flag_49, 1);
@@ -496,7 +496,7 @@ int C_vt627094::Load_526FD0(int fd, C_vt622368* o)
 // (+0x114), draw a new id (0x5EA4D0 when the unit's +0xB0 flag is set, else
 // 0x5EA470) and re-attach (+0x110, the result kept in +0x58).
 MATCH_FUNC(0x527430)
-void C_vt627094::Reid_527430()
+void RGE_Static_Object::Reid_527430()
 {
     owner_0c->Removed_4AE880(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
     if (master_08->recyclable_b0)
@@ -508,7 +508,7 @@ void C_vt627094::Reid_527430()
 
 // 0x527500 — vtable +0x238: create the sprite object for this unit.
 MATCH_FUNC(0x527500)
-T627094Sprite* C_vt627094::NewSprite_527500()
+T627094Sprite* RGE_Static_Object::NewSprite_527500()
 {
     return new T627094Sprite(this);
 }
@@ -516,7 +516,7 @@ T627094Sprite* C_vt627094::NewSprite_527500()
 // 0x527560 — take the last unflagged attribute slot of the unit type as the
 // carried attribute (id +0x4C, amount +0x44).
 MATCH_FUNC(0x527560)
-void C_vt627094::InitCarried_527560()
+void RGE_Static_Object::InitCarried_527560()
 {
     attribute_type_held_4c = -1;
     attribute_amount_held_44 = 0;
@@ -531,7 +531,7 @@ void C_vt627094::InitCarried_527560()
 // 0x5275B0 — hand the unit type's flagged (1/2) attribute slots to the owner
 // (slot +0x78).
 MATCH_FUNC(0x5275B0)
-void C_vt627094::GiveAttrs_5275B0()
+void RGE_Static_Object::GiveAttrs_5275B0()
 {
     for (int i = 0; i < 3; i++) {
         unsigned char f = master_08->resource_mode_90[i];
@@ -544,7 +544,7 @@ void C_vt627094::GiveAttrs_5275B0()
 
 // 0x527620 — hand the unit type's mode-2 attribute slots to the owner.
 MATCH_FUNC(0x527620)
-void C_vt627094::GiveMode2Attrs_527620()
+void RGE_Static_Object::GiveMode2Attrs_527620()
 {
     for (int i = 0; i < 3; i++) {
         if (master_08->resource_mode_90[i] == 2 && master_08->resource_type_72[i] >= 0)
@@ -554,7 +554,7 @@ void C_vt627094::GiveMode2Attrs_527620()
 
 // 0x527680 — take the mode-2 attribute slots back from the owner.
 MATCH_FUNC(0x527680)
-void C_vt627094::TakeMode2Attrs_527680()
+void RGE_Static_Object::TakeMode2Attrs_527680()
 {
     for (int i = 0; i < 3; i++) {
         if (master_08->resource_mode_90[i] == 2 && master_08->resource_type_72[i] >= 0)
@@ -573,7 +573,7 @@ struct T5276E0Ext {
     unsigned int field_c0;        // +0xc0
 };
 MATCH_FUNC(0x5276E0)
-void C_vt627094::Draw_5276E0(int area, short x, short y, int d)
+void RGE_Static_Object::Draw_5276E0(int area, short x, short y, int d)
 {
     g_7407a8 = id_04;
     if (master_08->occlusion_mode_a0 & 1) {
@@ -613,7 +613,7 @@ done:
 // 0x5278A0 — vtable +0x10: draw pass through the sprite player (+0x14) or
 // the sprite record (0x525F50) at the screen offsets +0x2C/+0x2E.
 MATCH_FUNC(0x5278A0)
-void C_vt627094::Draw_5278A0(int a1, short x, short y, int a4)
+void RGE_Static_Object::Draw_5278A0(int a1, short x, short y, int a4)
 {
     if (!tile_1c || object_state_48 >= 7)
         return;
@@ -629,7 +629,7 @@ void C_vt627094::Draw_5278A0(int a1, short x, short y, int a4)
 // 0x527940 — vtable +0x14: draw pass at +0x28/+0x2A, bracketed by vtable
 // +0x1C / +0x18 when selected (+0x36) or in game mode 3.
 MATCH_FUNC(0x527940)
-void C_vt627094::Draw_527940(int a1, short x, short y)
+void RGE_Static_Object::Draw_527940(int a1, short x, short y)
 {
     if (!tile_1c || object_state_48 >= 7)
         return;
@@ -660,7 +660,7 @@ public:
     void Draw_527B60(int area, short x, short y);
 };
 MATCH_FUNC(0x527AE0)
-void C_vt627094::DrawOutline_527AE0(int area, short x, short y)
+void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
 {
     if (!g_7407ac)
         return;
@@ -728,7 +728,7 @@ extern unsigned char g_65e3c8;
 extern unsigned char g_65e3c9;
 extern V5D_List* g_7407b0;
 WIP_FUNC(0x527B60)
-void C_vt627094::DrawSel_527B60(int area, short x, short y)
+void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
 {
     short sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3;
     short bx, by;
@@ -813,7 +813,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     if ((selected_36 & 1) && !(selected_36 & 8) && sel_group_37 > 0 && sel_group_37 < 10
         && owner_0c->player_id == owner_0c->world_8c->curr_player_94)
     {
-        T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->Shape_41F6C0(0);
+        TShape* sh = (TShape*)g_6645c4->Shape_41F6C0(0);
         if (sh)
             g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
                                0, 0, 0, 0x1e, g_7407a8, 0, 0);
@@ -867,7 +867,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     sy1 = ty;
     if (g_6645c4->array_9E4[9] == 1)
     {
-        T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->Shape_41F6C0(0);
+        TShape* sh = (TShape*)g_6645c4->Shape_41F6C0(0);
         id = id_04;
         n = id < 0 ? -id : id;
         digits[0] = n / 10000;
@@ -904,7 +904,7 @@ void C_vt627094::DrawSel_527B60(int area, short x, short y)
     }
     else if (g_6645c4->array_9E4[10] == 1 && group_id_78 != -1)
     {
-        T51E7F0Entry* sh = (T51E7F0Entry*)g_6645c4->Shape_41F6C0(0);
+        TShape* sh = (TShape*)g_6645c4->Shape_41F6C0(0);
         id = group_id_78;
         n = group_id_78;
         digits[0] = n / 10000;
@@ -946,13 +946,13 @@ extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
 extern "C" __declspec(dllimport) int __stdcall MoveToEx(void* dc, int x, int y, void* pt);
 extern "C" __declspec(dllimport) int __stdcall LineTo(void* dc, int x, int y);
 MATCH_FUNC(0x5283B0)
-void C_vt627094::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
+void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
-    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10("stat_obj::draw_frame_3d_square_back");
@@ -1001,14 +1001,14 @@ void C_vt627094::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 // original loads sy0 into eax and `lea ecx,[eax-1]`, ours `movsx ecx; dec`).
 // by2/block-scoped/function-scope by, half in bar 2, operand orders: no change.
 WIP_FUNC(0x528570)
-void C_vt627094::DrawFrameFront_528570(TDrawArea* area, short x, short y)
+void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
 {
     short sy0, sx0, sy1, sx1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
     float z = master_08->height_3c;
-    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10("stat_obj::draw_frame_3d_square_front");
@@ -1051,7 +1051,7 @@ void C_vt627094::DrawFrameFront_528570(TDrawArea* area, short x, short y)
 // the front): with the main view panel, short white ticks at the
 // back corners (at heights 0, 1/4, 3/4 and full) through GDI.
 MATCH_FUNC(0x5287F0)
-void C_vt627094::DrawFrame3DBack_5287F0(TDrawArea* area, short x, short y)
+void RGE_Static_Object::DrawFrame3DBack_5287F0(TDrawArea* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -1062,7 +1062,7 @@ void C_vt627094::DrawFrame3DBack_5287F0(TDrawArea* area, short x, short y)
     float hk = master_08->outline_y_bc * 0.25f;
     float zk = master_08->outline_z_c0 * 0.25f;
     float zk2 = master_08->outline_z_c0 * 0.75f;
-    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10(0);
@@ -1106,7 +1106,7 @@ void C_vt627094::DrawFrame3DBack_5287F0(TDrawArea* area, short x, short y)
 // panel, draw 18 short white edge/corner ticks of the +0xB8/+0xBC/+0xC0
 // (half-width, half-depth, height) box through GDI, clipped to the view.
 MATCH_FUNC(0x528BB0)
-void C_vt627094::DrawFrame3D_528BB0(TDrawArea* area, short x, short y)
+void RGE_Static_Object::DrawFrame3D_528BB0(TDrawArea* area, short x, short y)
 {
     short sx0, sy0, sx1, sy1;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -1117,7 +1117,7 @@ void C_vt627094::DrawFrame3D_528BB0(TDrawArea* area, short x, short y)
     float hk = master_08->outline_y_bc * 0.25f;
     float zk = master_08->outline_z_c0 * 0.25f;
     float zk2 = master_08->outline_z_c0 * 0.75f;
-    C_vt621F6C* view = (C_vt621F6C*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10(0);
@@ -1218,7 +1218,7 @@ public:
     virtual short SetFacing(C_cluster_525610* rec, short facing);   // +0x2c
 };
 MATCH_FUNC(0x5294D0)
-void C_vt627094::DrawBox_5294D0(int area, short x, short y)
+void RGE_Static_Object::DrawBox_5294D0(int area, short x, short y)
 {
     if (!sprite_10)
         return;
@@ -1257,7 +1257,7 @@ void C_vt627094::DrawBox_5294D0(int area, short x, short y)
 // 0x529640 — action update tick (vtable slot +0x24): replay pending owner
 // notifications, else advance the state machine in field_48.
 MATCH_FUNC(0x529640)
-char C_vt627094::Update_529640()
+char RGE_Static_Object::Update_529640()
 {
     char result = 0;
     if (goto_sleep_flag_4b) {
@@ -1314,7 +1314,7 @@ char C_vt627094::Update_529640()
             break;
         }
     } else {
-        C_vt627094* a = inside_obj_20;
+        RGE_Static_Object* a = inside_obj_20;
         if (a->object_state_48 > 2)
             SetState_52AC50(a->object_state_48);
     }
@@ -1324,7 +1324,7 @@ char C_vt627094::Update_529640()
 // 0x529870 — hit-point change: pick the damage graphic for the new damage
 // percent and swap overlays (field_18) or the base graphic accordingly.
 MATCH_FUNC(0x529870)
-void C_vt627094::UpdateDamage_529870()
+void RGE_Static_Object::UpdateDamage_529870()
 {
     int newIdx = -1;
     int oldIdx = -1;
@@ -1397,10 +1397,10 @@ class T627094Gfx {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06();
-    virtual int Make_1C(C_vt622368* o, float x, float y, float z);  // +0x1c
+    virtual int Make_1C(RGE_Player* o, float x, float y, float z);  // +0x1c
 };
 MATCH_FUNC(0x529AB0)
-int C_vt627094::Corpse_529AB0()
+int RGE_Static_Object::Corpse_529AB0()
 {
     short id = master_08->dead_unit_id_50;
     if (id >= 0) {
@@ -1414,16 +1414,16 @@ int C_vt627094::Corpse_529AB0()
 // 0x529AF0 — vtable +0x2C: after load, re-run SetLocation and resolve the
 // saved +0x20 owner id (stored as id + 1) back to an object, re-attaching
 // through vtable +0xE0.
-class S529AF0Ids { public: C_vt627094* GetObject_529B40(int id); };
+class S529AF0Ids { public: RGE_Static_Object* GetObject_529B40(int id); };
 MATCH_FUNC(0x529AF0)
-void C_vt627094::Relink_529AF0()
+void RGE_Static_Object::Relink_529AF0()
 {
     SetLocation_48CF00(world_x_38, world_y_3c, world_z_40);
     int id = (int)inside_obj_20;
     if (id)
     {
         inside_obj_20 = 0;
-        C_vt627094* o = ((S529AF0Ids*)this)->GetObject_529B40(id - 1);
+        RGE_Static_Object* o = ((S529AF0Ids*)this)->GetObject_529B40(id - 1);
         if (o)
             Attach_E0(o, 1);
     }
@@ -1437,7 +1437,7 @@ public:
 };
 
 MATCH_FUNC(0x529B40)
-int C_vt627094::GetObject_529B40(int v)
+int RGE_Static_Object::GetObject_529B40(int v)
 {
     return ((T5EA420*)*(char**)((*(char **)&owner_0c) + 0x8c))->GetObject_5EA420(v);
 }
@@ -1445,7 +1445,7 @@ int C_vt627094::GetObject_529B40(int v)
 // 0x529B60 — word-indexed dword table through a member object.
 
 MATCH_FUNC(0x529B60)
-int C_vt627094::Get_529B60(__int16 a2)
+int RGE_Static_Object::Get_529B60(__int16 a2)
 {
     if (a2 >= 0) {
         int* v2 = ((int *)this->owner_0c->world_8c);
@@ -1462,7 +1462,7 @@ struct Target529B90 { char pad_00[0x72]; short id_72; };
 #include "sim/C_vt627094.hpp"   // folded: Link529B90, T52A460Self, T52B9C0Obj
 #include "app/C_vt61DDB0.hpp"
 MATCH_FUNC(0x529B90)
-void C_vt627094::Save_529B90(int fd)
+void RGE_Static_Object::Save_529B90(int fd)
 {
     sub_4BEBD0(fd, &type_4e, 1);
     sub_4BEBD0(fd, &owner_0c->player_id, 1);
@@ -1517,7 +1517,7 @@ void C_vt627094::Save_529B90(int fd)
 // +0x54 entries, the tile's object list, visibility (vtable +0xF4), position
 // reset to -1 and deselect.
 MATCH_FUNC(0x529DB0)
-void C_vt627094::Unplace_529DB0()
+void RGE_Static_Object::Unplace_529DB0()
 {
     if (!tile_1c)
         return;
@@ -1536,7 +1536,7 @@ void C_vt627094::Unplace_529DB0()
 }
 
 MATCH_FUNC(0x529E50)
-float C_vt627094::SetLocation_529E50(float x, float y, float z)
+float RGE_Static_Object::SetLocation_529E50(float x, float y, float z)
 {
     float dz = 0.0f;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
@@ -1665,7 +1665,7 @@ float C_vt627094::SetLocation_529E50(float x, float y, float z)
 // The default arm reads field_40 into a local and jumps to the shared return:
 // that gives the original's hoisted `fld` above the case-1 `dec eax`.
 MATCH_FUNC(0x52A340)
-float C_vt627094::SetZ_52A340(float z)
+float RGE_Static_Object::SetZ_52A340(float z)
 {
     float r;
     switch (master_08->fly_mode_70) {
@@ -1688,7 +1688,7 @@ out:
 // 0x52A380 — vtable +0x40: switch the graphic (0 = the type's standing one),
 // moving the sprite or the shadow state over to it.
 MATCH_FUNC(0x52A380)
-void C_vt627094::SetGraphic_52A380(int g)
+void RGE_Static_Object::SetGraphic_52A380(int g)
 {
     if (!g)
         g = ((int)(C_cluster_525610*)master_08->standing_graphic_18);
@@ -1710,7 +1710,7 @@ void C_vt627094::SetGraphic_52A380(int g)
 // 0x52A410 — vtable +0x44: hand graphic g / a to the sprite at the current
 // facing.
 MATCH_FUNC(0x52A410)
-void C_vt627094::SpriteGraphic_52A410(int g, int a)
+void RGE_Static_Object::SpriteGraphic_52A410(int g, int a)
 {
     if (sprite_list_18)
         sprite_list_18->Add_41A760(g, a, 0, 0, facet_35);
@@ -1750,7 +1750,7 @@ static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
 // `C_vt621200** pu = &master_08;` (`*pu`) while the index reads master_08 directly; C2 then loads the
 // master once into edx and copies it (`mov eax,edx`) for PickGfx like the original.
 MATCH_FUNC(0x52A460)
-void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
+void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)
 {
     if (!((T627094Gfx**)o->masters_74)[master_08->id_10])
         return;
@@ -1782,7 +1782,7 @@ void C_vt627094::ChangeOwner_52A460(C_vt622368* o)
 // redone through vtable +0xF4 / +0xF0), 0x15 = the carried attribute amount
 // for a type whose attribute 0 is stored (flag 2) via the owner's +0x78.
 MATCH_FUNC(0x52A5A0)
-void C_vt627094::SetHp_52A5A0(float v, unsigned char mode)
+void RGE_Static_Object::SetHp_52A5A0(float v, unsigned char mode)
 {
     switch (mode) {
     case 0x15:
@@ -1806,7 +1806,7 @@ void C_vt627094::SetHp_52A5A0(float v, unsigned char mode)
 }
 
 MATCH_FUNC(0x52A680)
-void C_vt627094::AddHp_52A680(float v, unsigned char mode)
+void RGE_Static_Object::AddHp_52A680(float v, unsigned char mode)
 {
     switch (mode) {
     case 1:
@@ -1824,7 +1824,7 @@ void C_vt627094::AddHp_52A680(float v, unsigned char mode)
 }
 
 MATCH_FUNC(0x52A710)
-void C_vt627094::MulHp_52A710(float v, unsigned char mode)
+void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
 {
     switch (mode) {
     case 1:
@@ -1843,7 +1843,7 @@ void C_vt627094::MulHp_52A710(float v, unsigned char mode)
 // hit-point fraction, move the owner's per-type counts and the obstruction
 // entries over, switch to the new type's graphic.
 MATCH_FUNC(0x52A7A0)
-void C_vt627094::SetType_52A7A0(C_vt621200* t)
+void RGE_Static_Object::SetType_52A7A0(C_vt621200* t)
 {
     if (object_state_48 > 2)
         return;
@@ -1875,7 +1875,7 @@ void C_vt627094::SetType_52A7A0(C_vt621200* t)
 // of sight, keep the hit-point fraction, carry the standing/walking/dying
 // graphic over (vtable +0x40), and run vtable +0x28 under each type.
 MATCH_FUNC(0x52A8B0)
-void C_vt627094::Retype_52A8B0(C_vt621200* t)
+void RGE_Static_Object::Retype_52A8B0(C_vt621200* t)
 {
     int g = 0;
     if (tile_1c && object_state_48 == 2) {
@@ -1905,7 +1905,7 @@ void C_vt627094::Retype_52A8B0(C_vt621200* t)
 
 // 0x52A990 — vtable +0x70: kill (detach, zero hit points, state 7).
 MATCH_FUNC(0x52A990)
-void C_vt627094::Kill_52A990()
+void RGE_Static_Object::Kill_52A990()
 {
     if (object_state_48 < 7) {
         if (inside_obj_20)
@@ -1920,7 +1920,7 @@ void C_vt627094::Kill_52A990()
 
 // 0x52A9E0 — vtable +0x74: deselect, stop, zero hit points.
 MATCH_FUNC(0x52A9E0)
-void C_vt627094::ZeroHp_52A9E0()
+void RGE_Static_Object::ZeroHp_52A9E0()
 {
     if (selected_36 & 1)
         owner_0c->SelectRemove_4AD860((S622368Item*)this);
@@ -1950,15 +1950,15 @@ public:
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13();
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18();
-    virtual void V64(C_vt622368* p, float x, float y, float z, C_vt627094* o);  // +0x64
+    virtual void V64(RGE_Player* p, float x, float y, float z, RGE_Static_Object* o);  // +0x64
 };
 struct T627094PlayerSub { char pad_00[0x3cc]; T627094Handler* field_3cc; };
-class T627094Notify { public: void Remove_45DAB0(C_vt627094* o); int Add_45DA00(C_vt627094* o, unsigned int* cell); };
+class T627094Notify { public: void Remove_45DAB0(RGE_Static_Object* o); int Add_45DA00(RGE_Static_Object* o, unsigned int* cell); };
 extern unsigned int* g_77227c[];
 // v is reused as the low half (`v &= 0xffff`) and the bit test is
 // `(hi & 1) == 1`: a separate `lo` local / a char cast moved hi into ebx.
 MATCH_FUNC(0x52AA10)
-void C_vt627094::NotifyVis_52AA10()
+void RGE_Static_Object::NotifyVis_52AA10()
 {
     int res[9];
     if (id_04 < 0 || !owner_0c || !master_08)
@@ -1976,7 +1976,7 @@ void C_vt627094::NotifyVis_52AA10()
             if (master_08->auto_gather_b1)
                 res[i] = ((C_objlists*)owner_0c->world_8c->players_4c[i]->map_164)->Remove_5DD6E0(id_04, master_08->gather_group_b3);
             if (master_08->doppelganger_b2 == 1 && !(v & 1) && i > 0) {
-                C_vt622368* p = owner_0c->world_8c->players_4c[i];
+                RGE_Player* p = owner_0c->world_8c->players_4c[i];
                 ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
             }
         }
@@ -1997,7 +1997,7 @@ void C_vt627094::NotifyVis_52AA10()
 // ralog: b is a global range coloured eax (prio 56), nothing penalises eax.
 // W9-4: unsigned short lo (59), char b with (char)lo inline (54): no gain.
 WIP_FUNC(0x52AB60)
-void C_vt627094::TrackVis_52AB60()
+void RGE_Static_Object::TrackVis_52AB60()
 {
     if (id_04 < 0 || !owner_0c || !master_08)
         return;
@@ -2010,7 +2010,7 @@ void C_vt627094::TrackVis_52AB60()
         int b = hi & 1;
         char l = (char)lo;
         if ((char)b == 1 && !((char)b & l) && i > 0) {
-            C_vt622368* p = owner_0c->world_8c->players_4c[i];
+            RGE_Player* p = owner_0c->world_8c->players_4c[i];
             ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
         }
     }
@@ -2020,7 +2020,7 @@ void C_vt627094::TrackVis_52AB60()
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
 // side effects.
 MATCH_FUNC(0x52AC50)
-void C_vt627094::SetState_52AC50(unsigned char s)
+void RGE_Static_Object::SetState_52AC50(unsigned char s)
 {
     if (s == object_state_48)
         return;
@@ -2049,7 +2049,7 @@ void C_vt627094::SetState_52AC50(unsigned char s)
 
 // 0x52AD50 — true unless the state byte (+0x48) is below 3 or equal to 6.
 MATCH_FUNC(0x52AD50)
-bool C_vt627094::M_52AD50()
+bool RGE_Static_Object::M_52AD50()
 {
     unsigned char c = object_state_48;
     if (c < 3 || c == 6)
@@ -2061,7 +2061,7 @@ bool C_vt627094::M_52AD50()
 // is one, else straight from the sprite record (0x526160).
 #include "types/ui/C_cluster_499BC0.h"
 MATCH_FUNC(0x52AD70)
-int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
+int RGE_Static_Object::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -2082,7 +2082,7 @@ int C_vt627094::Box_52AD70(int* x0, int* y0, int* x1, int* y1)
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 #include "sim/C_vt627094.hpp"   // folded: T52AE50Self
 MATCH_FUNC(0x52AE50)
-void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
+void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
 {
     if (!force && !o->CanAttach_DC())
         return;
@@ -2112,7 +2112,7 @@ void C_vt627094::Attach_52AE50(C_vt627094* o, char force)
 #define T52AF50_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 MATCH_FUNC(0x52AF50)
-void C_vt627094::Attach_52AF50(C_vt627094* o)
+void RGE_Static_Object::Attach_52AF50(RGE_Static_Object* o)
 {
     if (!objects_24)
         objects_24 = ((T49AD80List*)this->Make_5274A0());
@@ -2125,7 +2125,7 @@ void C_vt627094::Attach_52AF50(C_vt627094* o)
 // 0x52AF90 — detach o from this object's +0x24 attached list and clear its
 // +0x20 owner link.
 MATCH_FUNC(0x52AF90)
-void C_vt627094::Detach_52AF90(C_vt627094* o)
+void RGE_Static_Object::Detach_52AF90(RGE_Static_Object* o)
 {
     objects_24->Remove_49AE60((int)o);
     o->inside_obj_20 = 0;
@@ -2134,9 +2134,9 @@ void C_vt627094::Detach_52AF90(C_vt627094* o)
 // 0x52AFB0 — vtable +0xF8: the owner's visibility span table for this
 // type's line of sight.
 MATCH_FUNC(0x52AFB0)
-void* C_vt627094::Spans_52AFB0()
+void* RGE_Static_Object::Spans_52AFB0()
 {
-    C_vt622368* o = owner_0c;
+    RGE_Player* o = owner_0c;
     if (!o)
         return 0;
     int r = (int)master_08->line_of_sight_2c;
@@ -2144,7 +2144,7 @@ void* C_vt627094::Spans_52AFB0()
 }
 
 MATCH_FUNC(0x52AFE0)
-int C_vt627094::Explore_52AFE0(C_vt622368* o, char area, int r, int d)
+int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 {
     if (o) {
         C_vt621200* u = master_08;
@@ -2185,7 +2185,7 @@ int C_vt627094::Explore_52AFE0(C_vt622368* o, char area, int r, int d)
 // 2026-12-17 prio hits: o (26) must fall under vis/me (24); 14 spellings of me/area/r/o tests: no move.
 // o = 2*3*N(blk7=5) + live-through -10; only a block-7 range fewer (N 5 -> 4) or vis +2 would flip it.
 WIP_FUNC(0x52B110)
-void C_vt627094::Unexplore_52B110(C_vt622368* o, char area, int r, int d)
+void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
 {
     if (o) {
         C_vt621200* u = master_08;
@@ -2212,7 +2212,7 @@ struct T52B2C0Pair { short a; short b; };
 // point die (0x52C190(0)); play the type's +0x4C hit sound at the 0x52C240
 // position without disturbing the random sequence.
 MATCH_FUNC(0x52B220)
-void C_vt627094::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a5, int a6)
+void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a5, int a6)
 {
     hp_30 = hp_30 - Sum_7C(n, p, scale, a4, a5);
     if (hp_30 < g_61c598) {
@@ -2230,7 +2230,7 @@ void C_vt627094::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a
 }
 
 MATCH_FUNC(0x52B2C0)
-float C_vt627094::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
+float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
 {
     float sum = g_61c584;
     if (p && n > 0)
@@ -2244,7 +2244,7 @@ float C_vt627094::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
 // 0x52B300 — vtable +0x80: turn by d facings, wrapped to the graphic's
 // +0x60 facing count.
 MATCH_FUNC(0x52B300)
-void C_vt627094::Turn_52B300(int d)
+void RGE_Static_Object::Turn_52B300(int d)
 {
     int n = sprite_10->count_60;
     int f = facet_35 + d;
@@ -2258,7 +2258,7 @@ void C_vt627094::Turn_52B300(int d)
 // 0x52B350 — vtable +0x8C: set or add to the carried attribute amount,
 // optionally capped at the type's +0x84.
 MATCH_FUNC(0x52B350)
-void C_vt627094::SetAttr_52B350(float v, char add, char clamp)
+void RGE_Static_Object::SetAttr_52B350(float v, char add, char clamp)
 {
     if (add)
         attribute_amount_held_44 += v;
@@ -2274,7 +2274,7 @@ void C_vt627094::SetAttr_52B350(float v, char add, char clamp)
 // 0x52B3A0 — vtable +0x94: add v hit points (damage never leaves less than
 // one), capped at the type's maximum; 1 when capped.
 MATCH_FUNC(0x52B3A0)
-char C_vt627094::Heal_52B3A0(float v)
+char RGE_Static_Object::Heal_52B3A0(float v)
 {
     hp_30 += v;
     if (v < g_61c584 && hp_30 < g_61c598)
@@ -2289,7 +2289,7 @@ char C_vt627094::Heal_52B3A0(float v)
 }
 
 MATCH_FUNC(0x52B400)
-void C_vt627094::AddWorker_52B400(int a, int b, int c)
+void RGE_Static_Object::AddWorker_52B400(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
     if (worker_num_4f < 0xfa)
@@ -2300,7 +2300,7 @@ void C_vt627094::AddWorker_52B400(int a, int b, int c)
 // 0x52B420 — vtable +0xD0: count the +0x4F timer down; at zero, restart
 // (0x52C190(1)) when alive with hit points left or in state 6.
 MATCH_FUNC(0x52B420)
-void C_vt627094::Tick_52B420(int a)
+void RGE_Static_Object::Tick_52B420(int a)
 {
     (void)a;
     if (worker_num_4f > 0)
@@ -2315,13 +2315,13 @@ void C_vt627094::Tick_52B420(int a)
 // Edge-to-edge distance to another object (footprint radii subtracted, each
 // axis clamped at 0); FLT_MAX when there is none.
 MATCH_FUNC(0x52B460)
-float C_vt627094::Dist_52B460(C_vt627094* o)
+float RGE_Static_Object::Dist_52B460(RGE_Static_Object* o)
 {
     return Dist_52B480(o, world_x_38, world_y_3c);
 }
 
 MATCH_FUNC(0x52B480)
-float C_vt627094::Dist_52B480(C_vt627094* o, float x, float y)
+float RGE_Static_Object::Dist_52B480(RGE_Static_Object* o, float x, float y)
 {
     if (!o)
         return 3.402823466e+38f;
@@ -2339,7 +2339,7 @@ float C_vt627094::Dist_52B480(C_vt627094* o, float x, float y)
 
 // Distance from this object's footprint edge to a point (z unused).
 MATCH_FUNC(0x52B510)
-float C_vt627094::Dist_52B510(float x, float y, float z)
+float RGE_Static_Object::Dist_52B510(float x, float y, float z)
 {
     (void)z;
     float dx = (float)fabs(x - world_x_38) - master_08->radius_x_34;
@@ -2357,7 +2357,7 @@ float C_vt627094::Dist_52B510(float x, float y, float z)
 // 0x52B590 — hit test the sprite at (x, y) relative to the object's screen
 // position minus (ox, oy); with a radius r, also every offset in [-r, r).
 MATCH_FUNC(0x52B590)
-char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
+char RGE_Static_Object::Hit_52B590(int ox, int oy, short x, short y, short r)
 {
     if (sprite_10) {
         short frame;
@@ -2403,7 +2403,7 @@ char C_vt627094::Hit_52B590(int ox, int oy, short x, short y, short r)
 // (72 orders x 3 add spellings). The original computes sx+ox and sy+oy twice (lea, then add), ours once;
 // an inline Corner(c, off, o) helper did not stop that CSE (45).
 WIP_FUNC(0x52B670)
-char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
+char RGE_Static_Object::HitRect_52B670(int ox, int oy, short l, short t, short r, short b)
 {
     if (sprite_10) {
         if (sprite_list_18) {
@@ -2438,7 +2438,7 @@ char C_vt627094::HitRect_52B670(int ox, int oy, short l, short t, short r, short
 // 0x52B820 — set the stored position (+0x38/+0x3c/+0x40) without the
 // SetLocation side effects.
 MATCH_FUNC(0x52B820)
-void C_vt627094::SetPos_52B820(float x, float y, float z)
+void RGE_Static_Object::SetPos_52B820(float x, float y, float z)
 {
     world_x_38 = x;
     world_y_3c = y;
@@ -2451,7 +2451,7 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08();
-    virtual char CanPlace(C_vt622368* o, float x, float y, int a3, int a4, int a5, int a6,
+    virtual char CanPlace(RGE_Player* o, float x, float y, int a3, int a4, int a5, int a6,
                           int a7, int a8, int a9, int a10, int a11);       // +0x24
     char pad_04[0x34 - 4];
     float f34;                    // +0x34 half width
@@ -2468,7 +2468,7 @@ struct T52BDA0Pos {
 // one: each is placed next to the most recently placed object on a stack of
 // up to 29 anchors (0x52B9C0), popping anchors that have no room left.
 MATCH_FUNC(0x52B840)
-char C_vt627094::Scatter_52B840(int zone)
+char RGE_Static_Object::Scatter_52B840(int zone)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -2484,7 +2484,7 @@ char C_vt627094::Scatter_52B840(int zone)
     if (!objects_24)
         return 0;
     for (int i = objects_24->count_4 - 1; i >= 0; i--) {
-        C_vt627094* t = (C_vt627094*)objects_24->data_0[i];
+        RGE_Static_Object* t = (RGE_Static_Object*)objects_24->data_0[i];
         while (k > 0) {
             if (Place_52B9C0(zone, &px, &py, (T52B9C0Type*)t->master_08, t, x[k], y[k], w[k], h[k])) {
                 t->SetPos_52B820(world_x_38, world_y_3c, world_z_40);
@@ -2515,7 +2515,7 @@ char C_vt627094::Scatter_52B840(int zone)
 // and accepted by the object (+0x134). Cases 0/1 differ in source shape only
 // (the original does not tail-merge them).
 MATCH_FUNC(0x52B9C0)
-char C_vt627094::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, C_vt627094* t, float ox, float oy, float w, float h)
+char RGE_Static_Object::Place_52B9C0(int zone, float* px, float* py, T52B9C0Type* tt, RGE_Static_Object* t, float ox, float oy, float w, float h)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -2614,7 +2614,7 @@ extern int g_64d4d4;
 extern void* g_7408e4;
 #endif
 MATCH_FUNC(0x52BCA0)
-void C_vt627094::Log_52BCA0(char* fmt, ...)
+void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x400];
@@ -2638,7 +2638,7 @@ void C_vt627094::Log_52BCA0(char* fmt, ...)
 
 // 0x52BDA0 — the unit's action/AI object (+0x6C).
 MATCH_FUNC(0x52BDA0)
-T52BDA0Pos* C_vt627094::GetAI_52BDA0()
+T52BDA0Pos* RGE_Static_Object::GetAI_52BDA0()
 {
     return (T52BDA0Pos*)ai_6c;
 }
@@ -2654,7 +2654,7 @@ public:
 };
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BDB0)
-char C_vt627094::Sound_52BDB0(int a, int b)
+char RGE_Static_Object::Sound_52BDB0(int a, int b)
 {
     if (a < 0 || b < 0)
         return 0;
@@ -2673,7 +2673,7 @@ char C_vt627094::Sound_52BDB0(int a, int b)
 // 0x52BE30 — the sound entry's 0x5EB8B0(z, zone) test (entry resolved as
 // in 0x52BDB0).
 MATCH_FUNC(0x52BE30)
-char C_vt627094::M_52BE30(char z, int zone)
+char RGE_Static_Object::M_52BE30(char z, int zone)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
@@ -2690,7 +2690,7 @@ char C_vt627094::M_52BE30(char z, int zone)
 // 0x52BEA0 — 0x52BDB0 at the object's own tile position.
 // Matched with both table args in locals (entry, then n): evaluation order.
 MATCH_FUNC(0x52BEA0)
-char C_vt627094::Sound_52BEA0()
+char RGE_Static_Object::Sound_52BEA0()
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
@@ -2707,7 +2707,7 @@ char C_vt627094::Sound_52BEA0()
 // 0x52BF20 / 0x52BFB0 — the sound entry's 0x5EC0F0 (at the object's tile)
 // and 0x5EC270 calls (entry resolved as in 0x52BDB0).
 MATCH_FUNC(0x52BF20)
-int C_vt627094::Sound_52BF20(int a, int b)
+int RGE_Static_Object::Sound_52BF20(int a, int b)
 {
     int x = (int)world_x_38;
     int y = (int)world_y_3c;
@@ -2724,7 +2724,7 @@ int C_vt627094::Sound_52BF20(int a, int b)
 }
 
 MATCH_FUNC(0x52BFB0)
-int C_vt627094::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
+int RGE_Static_Object::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 {
     T627094SoundEntry* e;
     if (sound_id_70 == -1) {
@@ -2742,7 +2742,7 @@ int C_vt627094::Sound_52BFB0(int a, int b, int c, int d, int f, int g)
 // +0x64 capacity; first 24, then doubled, new slots -1).
 extern void* __cdecl sub_5F8F60(int size);     // operator new
 MATCH_FUNC(0x52C080)
-void C_vt627094::Push_52C080(int v)
+void RGE_Static_Object::Push_52C080(int v)
 {
     if (id_list_count_60 >= id_list_cap_64) {
         if (id_list_cap_64 == 0)
@@ -2768,7 +2768,7 @@ void C_vt627094::Push_52C080(int v)
 
 // 0x52C040 — 1 when the object's group (+0x78) exists and has +0xf4 set.
 MATCH_FUNC(0x52C040)
-int C_vt627094::HasGroup_52C040()
+int RGE_Static_Object::HasGroup_52C040()
 {
     int r = 0;
     if (group_id_78 != -1) {
@@ -2782,7 +2782,7 @@ int C_vt627094::HasGroup_52C040()
 // 0x52C130 — mark the map rectangle covered by the unit's footprint
 // (radius +0x34/+0x38, height +0x3c) via map 0x47C740.
 MATCH_FUNC(0x52C130)
-void C_vt627094::Set_52C130()
+void RGE_Static_Object::Set_52C130()
 {
     C_vt621200* u = master_08;
     ((T627094Map*)owner_0c->world_8c->map_34)->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
@@ -2792,7 +2792,7 @@ void C_vt627094::Set_52C130()
 
 // Set the facing byte and re-orient the sprite at the current tile position.
 MATCH_FUNC(0x52C200)
-void C_vt627094::SetFacing_52C200(unsigned char facing)
+void RGE_Static_Object::SetFacing_52C200(unsigned char facing)
 {
     if (facet_35 != facing) {
         facet_35 = facing;
@@ -2825,7 +2825,7 @@ struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x
 // a separate fail but after the 0x80 arm (98). Note: the original's end fail
 // shares the !p path's epilogue (je 0x1e6), the inline one has its own.
 WIP_FUNC(0x52C240)
-char C_vt627094::SoundPos_52C240(int* x, int* y)
+char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
 {
     int tx = (int)world_x_38;
     int ty = (int)world_y_3c;
@@ -2847,7 +2847,7 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
             if (!owner_0c->world_8c->map_34->no_fog_8ece)
                 vis = 1;
         } else if (c == 0) {
-            C_vt6213C0* m = owner_0c->world_8c->map_34;
+            RGE_Map* m = owner_0c->world_8c->map_34;
             if (m->all_visible_8ecd && !m->no_fog_8ece)
                 vis = 1;
         }
@@ -2885,7 +2885,7 @@ char C_vt627094::SoundPos_52C240(int* x, int* y)
 // 0x52C620 — movement-mode test: 2 = not moving (slot +0x118 speed == 0),
 // 1 = the type has a non-zero 3D size (+0x34/+0x38/+0x3C all > 0), 3/4 always.
 MATCH_FUNC(0x52C620)
-int C_vt627094::IsMode_52C620(int mode)
+int RGE_Static_Object::IsMode_52C620(int mode)
 {
     if (mode == 2) {
         if (Get_48E2D0() == 0.0f)

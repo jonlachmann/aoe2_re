@@ -12,7 +12,7 @@ extern int __cdecl rand_5FCA45();
 // allocates 0x22B90 and passes (owner+0xC, owner, owner+0x10DC).
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C9980)
-C_vt623A5C* C_vt623A5C::Ctor_4C9980(int a1, int a2, void* src)
+RGE_RMM_Connection_Generator* RGE_RMM_Connection_Generator::Ctor_4C9980(int a1, int a2, void* src)
 {
     this->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623A5C;
@@ -25,7 +25,7 @@ C_vt623A5C* C_vt623A5C::Ctor_4C9980(int a1, int a2, void* src)
 // 0x4C99D0 - slot 1: clear the node links, link every pair of members in
 // each group (0x4C9C30), refresh the whole map (0x47E630), mark the shore.
 MATCH_FUNC(0x4C99D0)
-char C_vt623A5C::Build_4C99D0()
+char RGE_RMM_Connection_Generator::Build_4C99D0()
 {
 #ifndef MATCHED_NATIVE
     ClearLinks_4BF840();
@@ -41,7 +41,7 @@ char C_vt623A5C::Build_4C99D0()
 
 // 0x4C9A70 - water terrains 1, 4, 0x16, 0x17.
 MATCH_FUNC(0x4C9A70)
-bool C_vt623A5C::IsWater_4C9A70(unsigned char terrain)
+bool RGE_RMM_Connection_Generator::IsWater_4C9A70(unsigned char terrain)
 {
     if (terrain == 1)
         return true;
@@ -57,7 +57,7 @@ bool C_vt623A5C::IsWater_4C9A70(unsigned char terrain)
 // 0x4C9AA0 - every land tile with water among its 8 neighbours becomes
 // terrain 2 (beach); a beach tile without water nearby becomes 6.
 MATCH_FUNC(0x4C9AA0)
-void C_vt623A5C::MarkShore_4C9AA0()
+void RGE_RMM_Connection_Generator::MarkShore_4C9AA0()
 {
     int hm1 = height - 1;
     int wm1 = width - 1;
@@ -110,7 +110,7 @@ void C_vt623A5C::MarkShore_4C9AA0()
 // wave 6 2026-12-21: `v = (t > -1) ? t : -1; if (v != -1)`, `-1 < t`, an `int v = -1` bound, a dummy
 // else: 5..22; hoistdecl (every block local at function scope): 5.
 WIP_FUNC(0x4C9C30)
-void C_vt623A5C::Connect_4C9C30(int g, int a, int b)
+void RGE_RMM_Connection_Generator::Connect_4C9C30(int g, int a, int b)
 {
     int ax = recs[g].pos[a].x;
     int ay = recs[g].pos[a].y;

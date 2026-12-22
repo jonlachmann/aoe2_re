@@ -265,8 +265,8 @@ public:
 struct Obj55FA40 {
     int f0;
     int id_4;              // +4
-    C_vt62B198* type_8;    // +8
-    C_vt622368* info_c;    // +C
+    TRIBE_Master_Combat_Object* type_8;    // +8
+    RGE_Player* info_c;    // +C
     char pad_10[0x38 - 0x10];
     float x_38;            // +38
     float y_3c;            // +3C

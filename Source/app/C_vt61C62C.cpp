@@ -19,7 +19,7 @@ MATCH_FUNC(0x4029C0)
 C_vt61C62C* C_vt61C62C::Init_4029C0(int a1, int a2, int a3, int a4, int a5)
 {
     Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     *(void**)this = &g_vt_61C62Cf;
     this->actionType_04 = 0xa;
     *(int*)&this->targetX_20 = a3;
@@ -110,7 +110,7 @@ char C_vt61C62C::Update_402AF0()
         break;
     case 3:
     {
-        C_vt6213C0* map = actor_08->owner_0c->world_8c->map_34;
+        RGE_Map* map = actor_08->owner_0c->world_8c->map_34;
         targetX_20 = (float)(rand_5FCA45() * map->width / 32767);
         targetY_24 = (float)(rand_5FCA45() * map->height / 32767);
         targetZ_28 = actor_08->world_z_40;
@@ -167,7 +167,7 @@ void C_vt61C62C::M_409AD0(T402AF0Unit* t)
     }
     if (((T402AF0Unit*)target_10) != t)
     {
-        target_10 = (C_vt627094*)(t);
+        target_10 = (RGE_Static_Object*)(t);
         if (t)
         {
             targetId_18 = t->id_04;

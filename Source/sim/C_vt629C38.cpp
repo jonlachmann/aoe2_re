@@ -267,7 +267,7 @@ public:
     int vtbl_00;
     int id_4;                     // +0x04
     C_vt621200* type_8;          // +0x08
-    C_vt622368* owner_c;        // +0x0C
+    RGE_Player* owner_c;        // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
     char pad_34[2];
@@ -276,7 +276,7 @@ public:
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
     T570150Act2* Act_52BDA0();
-    C_vt61CE24* U() { return (C_vt61CE24*)this; }
+    RGE_Action_Object* U() { return (RGE_Action_Object*)this; }
 };
 int __cdecl sub_4A7CC0(T570150U* a, T570150U* b, Vector3 pa, Vector3 pb, float range,
                        int c, int d, int e, int f, int g, int h);
@@ -286,9 +286,9 @@ static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32)
 static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_629bb8[b]; }
 // The world getter must be an inline call: it fixes the load order of
 // g_6645c4 vs the id at every GetObject call.
-static inline C_vt62D238* W570150() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W570150() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x570150)
-void C_vt629C38::Update_570150(C_vt629C5C* ai)
+void C_vt629C38::Update_570150(TribeTacticalAIModule* ai)
 {
 #ifndef MATCHED_NATIVE
     Vector3 sum;
@@ -435,13 +435,13 @@ int C_vt629C38::Remove_570850(int i)
 // 0x5708B0 — split off the members whose +0x20 is clear: fewer than three
 // just leave the group, otherwise they move into a new group of this type.
 MATCH_FUNC(0x5708B0)
-int C_vt629C38::Split_5708B0(C_vt629C5C* ai)
+int C_vt629C38::Split_5708B0(TribeTacticalAIModule* ai)
 {
     if (!ai)
         return 0;
     int n = 0;
     int i;
-    C_vt61CE24* u;
+    RGE_Action_Object* u;
     for (i = 0; i < count_f0; i++) {
         u = W570150()->GetObject_5EA420(units_50[i]);
         if (u && !u->inside_obj_20)
@@ -555,7 +555,7 @@ const char* C_vt629C38::TaskName_570AF0()
 static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->world_41C->sim_68; }
 #endif
 MATCH_FUNC(0x570BF0)
-int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, int force)
+int C_vt629C38::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force)
 {
 #ifndef MATCHED_NATIVE
     T629C5CUnit* u;
@@ -736,12 +736,12 @@ int C_vt629C38::Task_570BF0(C_vt629C5C* ai, C_vt629C5C_Owner* player, int task, 
 // 0x571540 — 0 when any member stands farther from the group target than the
 // strategic-number range (sn[23] for type 0x6C, sn[41] otherwise).
 MATCH_FUNC(0x571540)
-int C_vt629C38::Check_571540(C_vt629C5C* ai, C_vt629C5C_Owner* player)
+int C_vt629C38::Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player)
 {
     if (type_48 == 0x68)
         return 1;
     for (int i = 0; i < count_f0; i++) {
-        C_vt627094* o = player->Get_410F20(units_50[i]);
+        RGE_Static_Object* o = player->Get_410F20(units_50[i]);
         if (o) {
             float d = o->Dist_52B510(x_114, y_118, z_11c) - 1.0f;
             if (d < 0.0f)

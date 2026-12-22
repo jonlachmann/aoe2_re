@@ -8,7 +8,7 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-class C_pnl_inp;
+class TInputPanel;
 class C_cluster_520720;         // sim/C_cluster_520720.hpp (sound)
 
 // Indexed node chain reached from C_pnl_inp::lines_f8 (0x4BD4B0). Each node
@@ -47,7 +47,8 @@ public:
     virtual void Vat_1c(int a1, int a2, int a3, int a4);  // slot +0x1C (index 7)
 };
 
-class C_pnl_inp : public C_vt621F6C {
+// vtable 0x622A28 (was C_pnl_inp)
+class TInputPanel : public TPanel {
 public:
     virtual void SetTextArray_F4(int a, int b);
     virtual void Vat_f8();
@@ -177,11 +178,11 @@ public:
     void Focus_4B4820(int on);    // slot +0xD0
     int Tick_4B4850();            // slot +0x4C
     void SetText_4B5190(char* text); // slot +0x124
-    int Notify_4BC0B0(C_vt621F6C* who, int code, int id1, int id2); // slot +0xC4
+    int Notify_4BC0B0(TPanel* who, int code, int id1, int id2); // slot +0xC4
     int Wheel_4BD760(unsigned msg, unsigned w, int l); // slot +0x80
     int Char_4B48B0(int ch, short count); // slot +0x5C
     int Key_4B4B00(unsigned key, int a5, int alt, int ctrl, int shift); // slot +0xBC
     void Draw_4B5040();           // slot +0x30
     char* GetCurLineValue_4BD490();             // 0x4BD490 slot +0x11C on the caret line
-    C_pnl_inp* D_4B4610(int flags);   // 0x4B4610 scalar deleting dtor
+    TInputPanel* D_4B4610(int flags);   // 0x4B4610 scalar deleting dtor
 };

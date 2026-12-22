@@ -3,7 +3,7 @@
 #pragma once
 
 class C_cluster_524360;
-class C_vt62D238;
+class RGE_Game_World;
 
 class C_cluster_524420 {
 public:
@@ -12,10 +12,10 @@ public:
     void *f_8;  // +0x8 (T524Node *) aka field_08
     char slots_0c[240];  // +0xC (T524Node *[60])
     int slot_fc;  // +0xFC
-    C_vt62D238 *world_100;  // +0x100
+    RGE_Game_World *world_100;  // +0x100
     unsigned int time_104;  // +0x104
     int f_108;  // +0x108 aka field_108
-    C_cluster_524360 * Init_524360(C_vt62D238 *);
+    C_cluster_524360 * Init_524360(RGE_Game_World *);
     void FreeBlocks_5243A0();
     void Grow_5243D0();
     void Add_524420(int, float, float, float, int, int, int);

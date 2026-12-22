@@ -114,7 +114,7 @@ public:
     void Other_4b69c0();
 };
 MATCH_FUNC(0x4B69A0)
-C_pnl_msg* C_pnl_msg::D_4B69A0(int flags)
+TMessagePanel* TMessagePanel::D_4B69A0(int flags)
 {
     ((Td4b69c0*)this)->Other_4b69c0();
     if (flags & 1)
@@ -130,7 +130,7 @@ C_pnl_msg* C_pnl_msg::D_4B69A0(int flags)
 class S4B69C0Game {
 public:
     char pad_00[0x90];
-    C_cluster_520CE0* field_90;       // +0x90 sound manager
+    TSound_Driver* field_90;       // +0x90 sound manager
 };
 extern S4B69C0Game* g_6645c4;
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
@@ -199,7 +199,7 @@ extern int (__stdcall *g_61C088)(int a1, int a2, int a3, int a4);
 extern void* __cdecl sub_5F8F60(int n);
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x4B6AA0)
-void C_pnl_msg::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
+void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
 {
     SetPosSize_4A0630(a1, a2, a3, a4);
     int old;
@@ -242,7 +242,7 @@ tail:
 // sub_4B6C30 (VA 0x4B6C30) - member: stores three args at +0x324, +804, +808.
 
 MATCH_FUNC(0x4B6C30)
-void C_pnl_msg::M_4B6C30(int a, int b, int c)
+void TMessagePanel::M_4B6C30(int a, int b, int c)
 {
     field_324 = a;
     field_328 = b;
@@ -254,7 +254,7 @@ void C_pnl_msg::M_4B6C30(int a, int b, int c)
 // exists and the panel is drawable with text (+0x2FC), else the +0x90 rect.
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 MATCH_FUNC(0x4B75E0)
-void C_pnl_msg::GetRect_4B75E0(int* out)
+void TMessagePanel::GetRect_4B75E0(int* out)
 {
     if (drawArea_334 && render_area_20 && this->visible_70 && this->active_6c
         && hasText_2fc)
@@ -266,7 +266,7 @@ void C_pnl_msg::GetRect_4B75E0(int* out)
 // 0x4B7EE0 — set the message (a1) with its two parameters; on change mark
 // dirty (+0xF7) and redraw (slot +0x20).
 MATCH_FUNC(0x4B7EE0)
-void C_pnl_msg::SetText_4B7EE0(int a1, int a2, int a3)
+void TMessagePanel::SetText_4B7EE0(int a1, int a2, int a3)
 {
     if (msgId_308 != a1)
     {

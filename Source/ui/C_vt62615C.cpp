@@ -45,11 +45,11 @@ public:
     C_vt62615C_504EB0(int kind, char* name, int a3, int mode);
     T504EB0Ctl* field_7e4;        // +0x7E4
     T504EB0Ctl* field_7e8;        // +0x7E8 name edit box
-    C_pnl_lst* list_7ec;          // +0x7EC
+    TListPanel* list_7ec;          // +0x7EC
     T504EB0Ctl* field_7f0;        // +0x7F0
-    C_pnl_btn* field_7f4;         // +0x7F4
-    C_pnl_btn* field_7f8;         // +0x7F8
-    C_pnl_btn* field_7fc;         // +0x7FC
+    TButtonPanel* field_7f4;         // +0x7F4
+    TButtonPanel* field_7f8;         // +0x7F8
+    TButtonPanel* field_7fc;         // +0x7FC
     char name_800[0xa08 - 0x800]; // +0x800
     int field_a08;                // +0xA08
     int field_a0c;                // +0xA0C
@@ -93,7 +93,7 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     }
     if (!CreateList_4A5230(this, &list_7ec, 0x68, 0x6b, 0x258, 0x1a4, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
         return;
     field_7f0->SetE8_4A21B0(0x7671, -1);
     if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x6c, 0x21a, 0x8c, 0x2c, 0, 0, 0))
@@ -104,7 +104,7 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
         return;
     field_7f4->SetHelp_4A21B0(0x7531, -1);
     field_7f8->SetHelp_4A21B0(0x7532, -1);
-    C_pnl_btn* b = field_7f8;
+    TButtonPanel* b = field_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -134,7 +134,7 @@ public:
     void Other_5052c0();
 };
 MATCH_FUNC(0x5052A0)
-C_vt62615C* C_vt62615C::D_5052A0(int flags)
+TRIBE_Screen_Save_Game* TRIBE_Screen_Save_Game::D_5052A0(int flags)
 {
     ((Td5052c0*)this)->Other_5052c0();
     if (flags & 1)
@@ -197,7 +197,7 @@ extern "C" long __cdecl sub_5FEB15(const char* spec, T5053C0Find* fd);   // _fin
 extern "C" int __cdecl sub_5FEBDF(long h, T5053C0Find* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 MATCH_FUNC(0x5053C0)
-void C_vt62615C::Fill_5053C0()
+void TRIBE_Screen_Save_Game::Fill_5053C0()
 {
     long h;
     char buf[260];
@@ -246,7 +246,7 @@ typedef int (__cdecl *SprintfV_5054C0)(char* dst, const char* fmt, ...);
 // and the save button's dispatch has no inner `return 1` after its boxes (the
 // YesNoDialog copy keeps them): that decides the cross-jumping of the return blocks.
 MATCH_FUNC(0x5054C0)
-int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
 {
     char buf[260];
     char msg[556];
@@ -271,7 +271,7 @@ int C_vt62615C::Notify_5054C0(C_vt621F6C* who, int code, int a3, int a4)
                 list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
                 EDIT5054C0->Set_4B3160((char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 if (*(char*)list_7ec->GetCurLineValueThunk_4BCE80() == 0)
-                    ((C_pnl_btn*)delete_btn_7fc)->SetDisabled_4AF980(1);
+                    ((TButtonPanel*)delete_btn_7fc)->SetDisabled_4AF980(1);
             }
             return 1;
         }
@@ -405,10 +405,10 @@ public:
     char pad_00[0x800];
 };
 MATCH_FUNC(0x505AE0)
-void C_vt62615C::SaveScenario_505AE0()
+void TRIBE_Screen_Save_Game::SaveScenario_505AE0()
 {
     g_6645c4->M_5B44D0(0x450, 0, -1, 0);
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     ((S4CGetBulk*)w->obj_6c)->M_4CE380(name_800);
     if (!g_6645c4->world_41C->Save_0fc(name_800)) {
         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);

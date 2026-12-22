@@ -23,7 +23,7 @@ typedef C_cluster_483790_Cell Cell483790;
 // close-0: what-if w8 forced to 21/23 (below j) gives 14, not 0: not pure colour
 // order. Per-iteration `cw = w8` copy, if+do j loop, a cell local: no change.
 WIP_FUNC(0x4834F0)
-C_cluster_483790* C_cluster_483790::Ctor_4834F0(C_vt62D238* w, float* costs, int n)
+C_cluster_483790* C_cluster_483790::Ctor_4834F0(RGE_Game_World* w, float* costs, int n)
 {
     world = w;
     rows = ((C_cluster_483790_Tile**)w->map_34->rows);
@@ -1162,8 +1162,8 @@ C_cluster_483790_Res* C_cluster_483790::Analyze_485620(int r1, int r2, char flag
     }
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bit = 1 << (p - 1);
-        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
+        int cx = ((TRIBE_Player*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((TRIBE_Player*)(world->players_4c[p]))->ViewY_5A5B50();
         Flood_485C00(cx - r2, cy - r2, cx - r1, cy + r2, p, 2, bit);
         Flood_485C00(cx + r1, cy - r2, cx + r2, cy + r2, p, 4, bit);
         Flood_485C00(cx - r2, cy - r2, cx + r2, cy - r1, p, 1, bit);
@@ -1565,8 +1565,8 @@ void C_cluster_483790::Pass_486210(char flag)
         memset(mark[i], 0, height);
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bit = 1 << (p - 1);
-        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
+        int cx = ((TRIBE_Player*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((TRIBE_Player*)(world->players_4c[p]))->ViewY_5A5B50();
         Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
         mark[cx][cy] += bit;
         while (open.next) {
@@ -1647,8 +1647,8 @@ void C_cluster_483790::Pass_4866B0(char flag)
             if (!world->players_4c[p]->IsSelf_4AAEE0(q))
                 bits += 1 << (q - 1);
         }
-        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
+        int cx = ((TRIBE_Player*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((TRIBE_Player*)(world->players_4c[p]))->ViewY_5A5B50();
         if ((mark[cx][cy] & bits) != bits) {
             Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
             mark[cx][cy] |= bits;
@@ -1718,8 +1718,8 @@ void C_cluster_483790::Pass_486BC0()
         memset(mark[i], 0, height);
     for (int p = 1; p < world->player_count_48; p++) {
         unsigned char bit = 1 << (p - 1);
-        int cx = ((C_vt62B5A0*)(world->players_4c[p]))->ViewX_5A5B10();
-        int cy = ((C_vt62B5A0*)(world->players_4c[p]))->ViewY_5A5B50();
+        int cx = ((TRIBE_Player*)(world->players_4c[p]))->ViewX_5A5B10();
+        int cy = ((TRIBE_Player*)(world->players_4c[p]))->ViewY_5A5B50();
         Insert_484D80(&open, NewNode_484DE0(cx, cy, 0, 0, 0, 0, 0, 0, 0), 0);
         mark[cx][cy] += bit;
         while (open.next) {

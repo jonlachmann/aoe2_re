@@ -4,10 +4,11 @@
 
 #include "Function.hpp"
 
-class C_vt61CE24;
+class RGE_Action_Object;
 struct S629E10Notify;   // sim/C_vt629E10.cpp
 
-class C_vt629E10 {
+// vtable 0x629E10 (was C_vt629E10)
+class TribePreyUnitAIModule {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
     virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
@@ -25,7 +26,7 @@ public:
     virtual void m_9C();
     virtual int V_A0(int a, int b);   // +0xA0
 
-    C_vt61CE24* unit_04;             // +0x04
+    RGE_Action_Object* unit_04;             // +0x04
     char pad_08[0x28 - 8];
     int field_28;                    // +0x28 current target (-1 none)
     char pad_2c[0x9c - 0x2c];

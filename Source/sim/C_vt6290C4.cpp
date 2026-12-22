@@ -37,7 +37,7 @@ public:
     void Other_54ac20();
 };
 MATCH_FUNC(0x54ABC0)
-C_vt6290C4* C_vt6290C4::D_54ABC0(int flags)
+TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::D_54ABC0(int flags)
 {
     ((Td54ac20*)this)->Other_54ac20();
     if (flags & 1)
@@ -49,7 +49,7 @@ C_vt6290C4* C_vt6290C4::D_54ABC0(int flags)
 // 0x54ABE0 — three-argument constructor wrapper, word +0x40, dword +0x44.
 extern char g_vt_6290C4f;
 MATCH_FUNC(0x54ABE0)
-C_vt6290C4* C_vt6290C4::Init_54ABE0(int a1, int a2, int a3)
+TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(int a1, int a2, int a3)
 {
     Init_409600(a1, 1);
     this->f44 = a3;
@@ -72,9 +72,9 @@ public:
 MATCH_FUNC(0x54AC20)
 C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 {
-    C_vt6290C4* self = (C_vt6290C4*)this;
+    TRIBE_Action_Make_Tech* self = (TRIBE_Action_Make_Tech*)this;
     if (self->state_0c != 1) {
-        C_vt62D238* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
             ((T6290C4Unit*)self->actor_08)->owner_0c->tech_102c->Cancel_5910EE(self->type_40, 1);
             g_6645c4->Notify_40(0x65, self->actor_08->owner_0c->player_id, self->type_40, 0, 0);
@@ -89,7 +89,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 #include "sim/Ta4098D0.hpp"
 // 0x54AD00 — helper then appends at +0x40 (size 2) and +0x44 (size 4).
 MATCH_FUNC(0x54AD00)
-void C_vt6290C4::Save_54AD00(int a1)
+void TRIBE_Action_Make_Tech::Save_54AD00(int a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 2);
@@ -100,7 +100,7 @@ void C_vt6290C4::Save_54AD00(int a1)
 // 0x54AD30 — vtable +0x1C: start researching (state 6) when the tech tree
 // accepts it, else refund through owner slot +0x178 and stop (state 1).
 MATCH_FUNC(0x54AD30)
-void C_vt6290C4::Start_54AD30(char ok)
+void TRIBE_Action_Make_Tech::Start_54AD30(char ok)
 {
     if (ok && type_40 >= 0) {
         short cost;
@@ -118,7 +118,7 @@ void C_vt6290C4::Start_54AD30(char ok)
 // scaled for human players, instant with the cheat flag); when it completes,
 // stop, report (0x64) and finish through owner slot +0x17C.
 MATCH_FUNC(0x54ADE0)
-char C_vt6290C4::Update_54ADE0()
+char TRIBE_Action_Make_Tech::Update_54ADE0()
 {
     switch (state_0c) {
     case 1:
@@ -153,7 +153,7 @@ char C_vt6290C4::Update_54ADE0()
 // 0x54AF10 — cancel the research: stop, cancel in the tech tree, report
 // (0x65), refund (owner slot +0x178), cancel sound.
 MATCH_FUNC(0x54AF10)
-int C_vt6290C4::Cancel_54AF10()
+int TRIBE_Action_Make_Tech::Cancel_54AF10()
 {
     SetState_4015F0(1);
     ((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Cancel_5910EE(type_40, 1);
@@ -167,7 +167,7 @@ int C_vt6290C4::Cancel_54AF10()
 // 0x54AFA0 — report the tech being researched and its progress in percent
 // (100 in state 1).
 MATCH_FUNC(0x54AFA0)
-void C_vt6290C4::Progress_54AFA0(short* type, short* pct, int a3, int a4)
+void TRIBE_Action_Make_Tech::Progress_54AFA0(short* type, short* pct, int a3, int a4)
 {
     *type = type_40;
     if (state_0c == 1) {

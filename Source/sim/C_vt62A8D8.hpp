@@ -7,8 +7,9 @@
 #include "app/C_vt61D890.hpp"
 
 struct S62ANote;   // sim/S62AExpert.hpp
-class C_vt62A8D8 : public C_vt61D890 {
+// vtable 0x62A8D8 (was C_vt62A8D8)
+class TribeBuildingUnitAIModule : public UnitAIModule {
 public:
     int Notify_5897A0(S62ANote* n, unsigned long t);   // slot 53
-    C_vt62A8D8* D_587A00(int flags);
+    TribeBuildingUnitAIModule* D_587A00(int flags);
 };

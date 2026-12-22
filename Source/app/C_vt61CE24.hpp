@@ -66,7 +66,7 @@ struct TMap492040 {
 #include "engine-late/C_vt62D238.hpp"   // folded: T48F860World, TWorld492040
 struct TOwner492040 {
     char pad_00[0x8c];
-    C_vt62D238* world;          // +0x8C
+    RGE_Game_World* world;          // +0x8C
 };
 // Movement record at [this+0x110]: position + per-time velocity.
 struct TPath492040 {
@@ -128,7 +128,7 @@ public:
 
 #include "ui/C_vt621200.hpp"   // folded: S52AE20B, T48F860Proto
 
-class C_vt61CE24;
+class RGE_Action_Object;
 
 // Unit AI notify object at +0x6C (0x408200, 0x408C40): free_app.cpp S412BE0 / S416DA0.
 class T61CE24AI {
@@ -264,7 +264,7 @@ public:
 };
 struct T48F860Owner {
     char pad_00[0x8c];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
 };
 struct T48F860Sub {               // [this+0x10]
     char pad_00[0x64];
@@ -273,7 +273,8 @@ struct T48F860Sub {               // [this+0x10]
 
 // engine: type-40 action object (RGE_Action_Object: master-object factories, type byte 0x28)
 class T48EAE0Path;
-class C_vt61CE24 : public C_vt627094 {
+// vtable 0x61CE24 (was C_vt61CE24)
+class RGE_Action_Object : public RGE_Static_Object {
 public:
     // Vtable 0x61CE24 (204 slots). Slots 0..185 are inherited from C_vt627094
     // (which carries the full 186-slot dispatch list); the unit's overrides with
@@ -288,7 +289,7 @@ public:
     virtual void Save_407FD0(void* a1);                             // +0x030 0x407FD0
     virtual float SetLocation_48CF00(float x, float y, float z); // +0x038 0x48CF00
     virtual void M_52A440(int v);                                // +0x048 0x52A440
-    virtual void ChangeOwner_408960(C_vt622368* a1);                                // +0x04C 0x408960
+    virtual void ChangeOwner_408960(RGE_Player* a1);                                // +0x04C 0x408960
     virtual void SetType_408010(C_vt621200* a1);                               // +0x05C 0x408010
     virtual void Retype_408990(int a1);                                // +0x060 0x408990
     virtual void Kill_408030();                                     // +0x070 0x408030
@@ -298,7 +299,7 @@ public:
     virtual int M_407B40();                                      // +0x098 0x407B40
     virtual void OrderTask_408060(void* a1, float a2, float a3, float a4); // +0x0A0 0x408060
     virtual int TaskType_4080A0(void* a1, float a2, float a3, float a4, float* a5); // +0x0A4 0x4080A0
-    virtual char MoveTo_408200(C_vt61CE24* target, float x, float y, float z); // +0x0A8 0x408200
+    virtual char MoveTo_408200(RGE_Action_Object* target, float x, float y, float z); // +0x0A8 0x408200
     virtual void OrderTaskMode1_408330(void* a1, float a2, float a3, float a4); // +0x0AC 0x408330
     virtual void StopActions_4088A0(); // +0x0B0 0x4088A0
     virtual void M_408650(int unused);                           // +0x0B4 0x408650
@@ -306,9 +307,9 @@ public:
     virtual void Wrap_408670();                                  // +0x0BC 0x408670
     virtual void SetAngle_48D470(float a);                              // +0x0C0 0x48D470
     virtual void* TaskMaster_408680(void* a1, float a2, float a3, float a4); // +0x0C8 0x408680
-    virtual char Dec_41A410(C_vt627094* worker);                         // +0x0D0 0x41A410
+    virtual char Dec_41A410(RGE_Static_Object* worker);                         // +0x0D0 0x41A410
     virtual unsigned char M_48CB90();                            // +0x0D4 0x48CB90
-    virtual C_vt627094* ActionTarget_408A90();                                      // +0x0D8 0x408A90
+    virtual RGE_Static_Object* ActionTarget_408A90();                                      // +0x0D8 0x408A90
     virtual void M_52AF30();                                     // +0x0E4 0x52AF30
     virtual void M_407B50(void* a1);                             // +0x0FC 0x407B50
     virtual int M_407B80(int unused);                            // +0x100 0x407B80
@@ -401,7 +402,7 @@ public:
     virtual int M_407C60(int unused);                            // +0x2E4 0x407C60
     virtual int Init_2E8(int, int, int, int, int);                               // +0x2E8 61DA40 41A210
     virtual void Set_48CBB0();                                   // +0x2EC 0x48CBB0
-    virtual bool Turn_48CC70(C_vt61CE24* t, float x, float y); // +0x2F0 0x48CC70
+    virtual bool Turn_48CC70(RGE_Action_Object* t, float x, float y); // +0x2F0 0x48CC70
     virtual void SyncFacing_48CE80();                            // +0x2F4 0x48CE80
     virtual int Clear_48DFC0(int x0, int y0, int x1, int y1, float range);                                     // +0x2F8 0x48DFC0
     virtual int Line_48DE30(int* from, int* to, float range, int* out);                                     // +0x2FC 0x48DE30
@@ -414,11 +415,11 @@ public:
     virtual void SetAction_408850(void* a1);                             // +0x318 0x408850
     virtual void M_408880(int a1);                               // +0x31C 0x408880
     virtual void* MakeTask_408AB0(void* a1, float a2, float a3, float a4, int a5); // +0x320 0x408AB0
-    virtual void NotifyAI_408C40(int kind, C_vt61CE24* target, float x, float y, float z); // +0x324 0x408C40
+    virtual void NotifyAI_408C40(int kind, RGE_Action_Object* target, float x, float y, float z); // +0x324 0x408C40
     virtual int Init_407E80(int a1, int a2, int a3, int a4, int a5); // +0x328 0x407E80
     virtual void* Make_407F50();                              // +0x32C 0x407F50
 
-    C_vt61CE24* D_407D30(int flags);   // 0x407D30 scalar deleting dtor (slot 0, dispatch Del)
+    RGE_Action_Object* D_407D30(int flags);   // 0x407D30 scalar deleting dtor (slot 0, dispatch Del)
     void Destroy_407E30();               // 0x407E30 slot +0x08 body (dispatch Destroy_526CA0)
     float SetZ_48D400(float z);    // 0x48D400 slot +0x3C body (dispatch SetZ_52A340)
     void SetGraphic_48CAE0(void* p);  // 0x48CAE0 slot +0x40 body (dispatch SetGraphic_52A380)
@@ -484,7 +485,7 @@ public:
     int Avoid_4915B0(Vector3*);   // 0x4915B0 push a position out of the scanned units
     char CanReach_4926B0(int x, int y);  // 0x4926B0
     void Post_48D550();           // 0x48D550
-    float Diff_48CBC0(C_vt61CE24* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
+    float Diff_48CBC0(RGE_Action_Object* t, float x, float y);  // 0x48CBC0 facing delta (facing units)
     T61CE24AI* AI_52BDA0();       // 0x52BDA0 folded [this+0x6C] getter
     void Face_52C470(const Vector3& dir, int unused);  // 0x52C470 (C_vt61DA40)
     int M_4079B0();

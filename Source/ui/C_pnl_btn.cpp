@@ -15,7 +15,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 #include "types/ui/C_cluster_4B2C20.h"
 MATCH_FUNC(0x4AF250)
-C_pnl_btn* C_pnl_btn::D_4AF250(int flags)
+TButtonPanel* TButtonPanel::D_4AF250(int flags)
 {
     Destroy_4AF270();
     if (flags & 1)
@@ -23,7 +23,7 @@ C_pnl_btn* C_pnl_btn::D_4AF250(int flags)
     return this;
 }
 MATCH_FUNC(0x4AF930)
-void C_pnl_btn::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
+void TButtonPanel::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
@@ -37,24 +37,24 @@ void C_pnl_btn::SetBevel_4AF930(int a, unsigned char b, unsigned char c,
 }
 
 MATCH_FUNC(0x4AF9F0)
-int C_pnl_btn::GetState_4AF9F0()
+int TButtonPanel::GetState_4AF9F0()
 {
     return this->curState_202;
 }
 MATCH_FUNC(0x4AFA00)
-int C_pnl_btn::GetNotifyId1_4AFA00()
+int TButtonPanel::GetNotifyId1_4AFA00()
 {
     int index = this->curState_202;
     return *(int*)((char*)this + 0xf8 + index * 4);
 }
 MATCH_FUNC(0x4AFA10)
-int C_pnl_btn::GetNotifyId2_4AFA10()
+int TButtonPanel::GetNotifyId2_4AFA10()
 {
     int index = this->curState_202;
     return *(int*)((char*)this + 0x11c + index * 4);
 }
 MATCH_FUNC(0x4B2C20)
-C_pnl_btn* C_pnl_btn::D_4B2C20(int flags)
+TButtonPanel* TButtonPanel::D_4B2C20(int flags)
 {
     ((C_cluster_4B2C20*)this)->Other_4b2c40();
     if (flags & 1)
@@ -66,7 +66,7 @@ C_pnl_btn* C_pnl_btn::D_4B2C20(int flags)
 // +0x1C8, then the +0x208 owned block, reinstalling the 0x6224E4 vtable and
 // forwarding to the 0x4A03B0 base destructor.
 MATCH_FUNC(0x4AF270)
-void C_pnl_btn::Destroy_4AF270()
+void TButtonPanel::Destroy_4AF270()
 {
     *(int*)this = 0x6224E4;
     for (int i = 0; i < 9; i++)
@@ -91,7 +91,7 @@ void C_pnl_btn::Destroy_4AF270()
 }
 
 MATCH_FUNC(0x4A0750)
-void C_vt621F6C::slot02_4A0750(TRect r)
+void TPanel::slot02_4A0750(TRect r)
 {
     this->SetPosSize_0C(r.left, r.top, r.right - r.left + 1, r.bottom - r.top + 1);
 }
@@ -235,12 +235,12 @@ C_pnl_btn_4B2C00::C_pnl_btn_4B2C00(int a1)
 class C_pnl_btn_4B2C50Owner {
 public:
     char pad_00[0x100];
-    C_vt621F6C* field_100;        // +0x100
-    C_vt621F6C* field_104;        // +0x104
+    TPanel* field_100;        // +0x100
+    TPanel* field_104;        // +0x104
 };
 #include "ui/C_vt622838.hpp"
 MATCH_FUNC(0x4B2C50)
-int C_vt622838::MouseMove_4B2C50(int x, int y, int ctrl, int shift)
+int TScrollButtonPanel::MouseMove_4B2C50(int x, int y, int ctrl, int shift)
 {
     if (mouse_captured_68 != 0)
     {
@@ -261,7 +261,7 @@ int C_vt622838::MouseMove_4B2C50(int x, int y, int ctrl, int shift)
 }
 
 MATCH_FUNC(0x4AF9D0)
-void C_pnl_btn::SetPosition_4AF9D0(int a, int b, int c, int d)
+void TButtonPanel::SetPosition_4AF9D0(int a, int b, int c, int d)
 {
     this->SetPosSize_4A0630(a, b, c, d);
 }
@@ -285,7 +285,7 @@ int S4AF2E0::Setup_4AF2E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 
 MATCH_FUNC(0x4AF350)
-void C_pnl_btn::SetBevelStyle_4AF350(int v)
+void TButtonPanel::SetBevelStyle_4AF350(int v)
 {
     bevelStyle_2b8 = v;
 }
@@ -304,7 +304,7 @@ void S4AF7D0::SetFont_4AF7D0(int a, int b, int c)
 
 // 0x4AF800/0x4AF830 — bounded two-table setters on the +0x20 refresh slot.
 MATCH_FUNC(0x4AF800)
-void C_pnl_btn::SetTextColors_4AF800(int index, int a, int b)
+void TButtonPanel::SetTextColors_4AF800(int index, int a, int b)
 {
     if (index < 0 || index > 8)
         return;
@@ -314,7 +314,7 @@ void C_pnl_btn::SetTextColors_4AF800(int index, int a, int b)
 }
 
 MATCH_FUNC(0x4AF830)
-void C_pnl_btn::SetHiTextColors_4AF830(int index, int a, int b)
+void TButtonPanel::SetHiTextColors_4AF830(int index, int a, int b)
 {
     if (index < 0 || index > 8)
         return;
@@ -324,13 +324,13 @@ void C_pnl_btn::SetHiTextColors_4AF830(int index, int a, int b)
 }
 
 MATCH_FUNC(0x4AF860)
-void C_pnl_btn::SetSound_4AF860(int v)
+void TButtonPanel::SetSound_4AF860(int v)
 {
     sound_154 = v;
 }
 
 MATCH_FUNC(0x4AF8D0)
-void C_pnl_btn::SetState_4AF8D0(short v)
+void TButtonPanel::SetState_4AF8D0(short v)
 {
     curState_202 = v;
     SetRedraw_20(1);
@@ -340,7 +340,7 @@ void C_pnl_btn::SetState_4AF8D0(short v)
 // the +0x200 state count), select its index into +0x202 and redraw; 0 when
 // no entry matches.
 MATCH_FUNC(0x4AF8F0)
-int C_pnl_btn::SelectById_4AF8F0(int v)
+int TButtonPanel::SelectById_4AF8F0(int v)
 {
     int i;
     int count = stateCount_200;
@@ -358,7 +358,7 @@ int C_pnl_btn::SelectById_4AF8F0(int v)
 // 0x4AFA60 — read the per-state text colour (+0x214) and shadow colour
 // (+0x238); index -1 means the selected +0x202 state.
 MATCH_FUNC(0x4AFA60)
-void C_pnl_btn::GetColors_4AFA60(short index, int* color, int* shadow)
+void TButtonPanel::GetColors_4AFA60(short index, int* color, int* shadow)
 {
     if (index == -1)
         index = curState_202;
@@ -369,7 +369,7 @@ void C_pnl_btn::GetColors_4AFA60(short index, int* color, int* shadow)
 // 0x4AFA20 — report the two per-state text lines and return whether line 1
 // is present; index -1 means the selected +0x202 state.
 MATCH_FUNC(0x4AFA20)
-int C_pnl_btn::GetText_4AFA20(short index, char** line1, char** line2)
+int TButtonPanel::GetText_4AFA20(short index, char** line1, char** line2)
 {
     if (index == -1)
         index = curState_202;
@@ -382,7 +382,7 @@ int C_pnl_btn::GetText_4AFA20(short index, char** line1, char** line2)
 // disabling cancels any press (0x4B0E30) and clears +0x80 (accepts input),
 // enabling sets +0x80 back to 1.
 MATCH_FUNC(0x4AF980)
-void C_pnl_btn::SetDisabled_4AF980(int disabled)
+void TButtonPanel::SetDisabled_4AF980(int disabled)
 {
     if (disabled_2c8 == disabled)
         return;
@@ -418,7 +418,7 @@ extern void* __cdecl sub_5F8FF0(int a1, int a2);
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4AF620)
-void C_pnl_btn::SetText2_4AF620(short index, char* a2, char* a3)
+void TButtonPanel::SetText2_4AF620(short index, char* a2, char* a3)
 {
     if (text1_1a4[index] != 0)
     {
@@ -457,7 +457,7 @@ void C_pnl_btn::SetText2_4AF620(short index, char* a2, char* a3)
 // them with a1 to 0x4AF620.
 #include "types/ui/C_cluster_4A2140.h"
 MATCH_FUNC(0x4AF760)
-void C_pnl_btn::SetTextIds_4AF760(int a1, int a2, int a3)
+void TButtonPanel::SetTextIds_4AF760(int a1, int a2, int a3)
 {
     char bufA[0x100];
     char bufB[0x100];
@@ -470,9 +470,9 @@ void C_pnl_btn::SetTextIds_4AF760(int a1, int a2, int a3)
 // set the +0x38 redraw state to 1, call the vtable draw slot (+0x30), restore
 // +0x40.
 MATCH_FUNC(0x4AFAA0)
-void C_pnl_btn::DrawSelf_4AFAA0()
+void TButtonPanel::DrawSelf_4AFAA0()
 {
-    C_vt621F6C* saved = parent_40;
+    TPanel* saved = parent_40;
     parent_40 = 0;
     need_redraw_38 = 1;
     Draw_30();
@@ -500,9 +500,9 @@ void C_pnl_btn::DrawSelf_4AFAA0()
 // 2026-12-21 wave 4 (101 -> 21): parent_40 read through an inline accessor at either DrawBackground call
 // (accx.py; the test sites alone: no change). Left: line 1 text: the original keeps the zero in ebp through
 // the null checks, ours gives ebp to cx.
-static inline C_vt621F6C* Par4AFAC0(C_pnl_btn* p) { return p->parent_40; }
+static inline TPanel* Par4AFAC0(TButtonPanel* p) { return p->parent_40; }
 WIP_FUNC(0x4AFAC0)
-void C_pnl_btn::draw_4AFAC0()
+void TButtonPanel::draw_4AFAC0()
 {
     int len;
     char* text;
@@ -743,7 +743,7 @@ void C_pnl_btn::draw_4AFAC0()
 // disabled (+0x68 set) or when the hit test (slot +0xF8) misses; otherwise the
 // base-panel handler 0x4A16C0.
 MATCH_FUNC(0x4B0390)
-int C_pnl_btn::MouseDown_4B0390(int a1, int a2, int a3, int a4, int a5)
+int TButtonPanel::MouseDown_4B0390(int a1, int a2, int a3, int a4, int a5)
 {
     if (active_6c == 0)
         return 0;
@@ -756,7 +756,7 @@ int C_pnl_btn::MouseDown_4B0390(int a1, int a2, int a3, int a4, int a5)
 
 // 0x4B03F0 — tell the parent (code 7) with the current state's notify ids.
 MATCH_FUNC(0x4B03F0)
-int C_pnl_btn::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
+int TButtonPanel::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
 {
     if (parent_40 != 0)
         return parent_40->Notify_C4(this, 7, notifyId1_f8[curState_202], notifyId2_11c[curState_202]);
@@ -770,7 +770,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // 0x4B0430 — press: unless +0x2C8, restart the +0x154 sound, capture (0x4A1C70),
 // mark pressed with the time, redraw, notify the parent with code 2.
 MATCH_FUNC(0x4B0430)
-int C_pnl_btn::LeftDown_4B0430(int a1, int a2, int a3, int a4)
+int TButtonPanel::LeftDown_4B0430(int a1, int a2, int a3, int a4)
 {
     if (disabled_2c8 != 0)
         return 0;
@@ -792,7 +792,7 @@ int C_pnl_btn::LeftDown_4B0430(int a1, int a2, int a3, int a4)
 // 0x4B04D0 — drag over a pressed button: track whether the point is inside
 // (slot +0xCC), redraw on change and notify the parent (2 in, 3 out).
 MATCH_FUNC(0x4B04D0)
-int C_pnl_btn::LeftMove_4B04D0(int x, int y, int a3, int a4)
+int TButtonPanel::LeftMove_4B04D0(int x, int y, int a3, int a4)
 {
     int in = Contains_CC(x, y) != 0;
     if (isDown_204 != in)
@@ -816,7 +816,7 @@ int C_pnl_btn::LeftMove_4B04D0(int x, int y, int a3, int a4)
 // state 2), redraw, poke the window and fire 0x4B0C30; a sticky button in
 // sub-state 1 re-presses.
 MATCH_FUNC(0x4B0590)
-int C_pnl_btn::LeftUp_4B0590(int a1, int a2, int a3, int a4)
+int TButtonPanel::LeftUp_4B0590(int a1, int a2, int a3, int a4)
 {
     Hook_4A1CD0();
     if (isDown_204 != 0)
@@ -839,7 +839,7 @@ int C_pnl_btn::LeftUp_4B0590(int a1, int a2, int a3, int a4)
 
 // 0x4B0620 — right-press: like 0x4B0430 but gated on +0x2D0, notify code 5.
 MATCH_FUNC(0x4B0620)
-int C_pnl_btn::RightDown_4B0620(int a1, int a2, int a3, int a4)
+int TButtonPanel::RightDown_4B0620(int a1, int a2, int a3, int a4)
 {
     if (disabled_2c8 == 0 && rightEnable_2d0 != 0)
     {
@@ -862,7 +862,7 @@ int C_pnl_btn::RightDown_4B0620(int a1, int a2, int a3, int a4)
 
 // 0x4B06D0 — right-drag: 0x4B04D0 with notify codes 5 (in) / 6 (out).
 MATCH_FUNC(0x4B06D0)
-int C_pnl_btn::RightMove_4B06D0(int x, int y, int a3, int a4)
+int TButtonPanel::RightMove_4B06D0(int x, int y, int a3, int a4)
 {
     int in = Contains_CC(x, y) != 0;
     if (isDown_204 != in)
@@ -884,7 +884,7 @@ int C_pnl_btn::RightMove_4B06D0(int x, int y, int a3, int a4)
 
 // 0x4B0790 — right-release: 0x4B0590 firing 0x4B0D30.
 MATCH_FUNC(0x4B0790)
-int C_pnl_btn::RightUp_4B0790(int a1, int a2, int a3, int a4)
+int TButtonPanel::RightUp_4B0790(int a1, int a2, int a3, int a4)
 {
     Hook_4A1CD0();
     if (isDown_204 != 0)
@@ -908,7 +908,7 @@ int C_pnl_btn::RightUp_4B0790(int a1, int a2, int a3, int a4)
 // 0x4B0820 — hotkey: a key matching +0x2A8 with the +0x2B4/+0x2B0/+0x2AC
 // modifiers presses the button (focus to it, sound, notify 2); else 0x4A1500.
 MATCH_FUNC(0x4B0820)
-int C_pnl_btn::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
+int TButtonPanel::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
 {
     if (active_6c != 0 && disabled_2c8 == 0 && a3 == hotkeyAlt_2b4 && a4 == hotkeyCtrl_2b0
         && hotkey_2a8 != 0 && a1 == hotkey_2a8 && pressKey_2c4 == 0
@@ -936,9 +936,9 @@ int C_pnl_btn::HotKey_4B0820(int a1, int a2, int a3, int a4, int a5)
 // 0x4B0970 — own key handler: Down/Up move focus to the +0x64/+0x60 tab
 // neighbour; Enter/Space press the button.
 MATCH_FUNC(0x4B0970)
-int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
+int TButtonPanel::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
 {
-    C_vt621F6C* next;
+    TPanel* next;
     if (pressKey_2c4 != 0)
         return 0;
     switch (key)
@@ -946,7 +946,7 @@ int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
     case 0x28:
         if (alt == 0 && ctrl == 0 && tab_stop_74 != 0 && parent_40 != 0)
         {
-            next = (C_vt621F6C*)tab_next_64;
+            next = (TPanel*)tab_next_64;
             if (next != 0)
                 parent_40->SetCurrChild_4A1DD0(next);
         }
@@ -954,7 +954,7 @@ int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
     case 0x26:
         if (alt == 0 && ctrl == 0 && tab_stop_74 != 0 && parent_40 != 0)
         {
-            next = (C_vt621F6C*)tab_prev_60;
+            next = (TPanel*)tab_prev_60;
             if (next != 0)
                 parent_40->SetCurrChild_4A1DD0(next);
         }
@@ -983,14 +983,14 @@ int C_pnl_btn::Key_4B0970(unsigned key, int a2, int alt, int ctrl, int shift)
 }
 
 MATCH_FUNC(0x4B0EE0)
-void C_pnl_btn::ReleaseSound_4B0EE0()
+void TButtonPanel::ReleaseSound_4B0EE0()
 {
     if (sound_154 != 0)
         sound_154 = 0;
 }
 
 MATCH_FUNC(0x5C6880)
-int C_pnl_btn::RightDblClick_5C6880(int a, int b, int c, int d)
+int TButtonPanel::RightDblClick_5C6880(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return 0;
@@ -1003,7 +1003,7 @@ int C_pnl_btn::RightDblClick_5C6880(int a, int b, int c, int d)
 // comparison and forward that to 0x4B0C30, returning 1. Otherwise forward all
 // four arguments to 0x4A0CD0 and return its result.
 MATCH_FUNC(0x4B0AE0)
-int C_pnl_btn::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
+int TButtonPanel::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
 {
     if (a2 == 0x101 || a2 == 0x105)
     {
@@ -1026,18 +1026,18 @@ int C_pnl_btn::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
             }
         }
     }
-    return C_vt621F6C::M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::M_4A0CD0(a1, a2, a3, a4);
 }
 
 MATCH_FUNC(0x4B0BA0)
-int C_pnl_btn::HitTest_4B0BA0(int x, int y)
+int TButtonPanel::HitTest_4B0BA0(int x, int y)
 {
     if (!Contains_CC(x, y))
         return 0;
     if (field_19c == 0)
     {
         short idx = curState_202;
-        T51E7F0Entry* p = *(T51E7F0Entry**)((char*)this + idx * 4 + 0x158);
+        TShape* p = *(TShape**)((char*)this + idx * 4 + 0x158);
         if (p)
         {
             return p->Hit_51EC30(x - shapeX_194 - x_0c, y - shapeY_198 - y_10,
@@ -1052,7 +1052,7 @@ int C_pnl_btn::HitTest_4B0BA0(int x, int y)
 // notify ids (override pair, state-0 pair for toggles, else per-state), tell
 // the parent (code 3, plus code 1 when +0x150 is 1) or post WM_COMMAND.
 MATCH_FUNC(0x4B0C30)
-void C_pnl_btn::Fire_4B0C30(int a1)
+void TButtonPanel::Fire_4B0C30(int a1)
 {
     int id1;
     int id2;
@@ -1100,7 +1100,7 @@ void C_pnl_btn::Fire_4B0C30(int a1)
 // two-state one, notify the parent (6, plus 4 when +0x150 is 1) or post
 // WM_COMMAND when the current state has ids.
 MATCH_FUNC(0x4B0D30)
-void C_pnl_btn::RightFire_4B0D30(int a1)
+void TButtonPanel::RightFire_4B0D30(int a1)
 {
     int id1;
     int id2;
@@ -1138,7 +1138,7 @@ void C_pnl_btn::RightFire_4B0D30(int a1)
 
 // 0x4B0E30 — cancel: drop capture, clear +0x2C4, unpress and redraw.
 MATCH_FUNC(0x4B0E30)
-void C_pnl_btn::Cancel_4B0E30()
+void TButtonPanel::Cancel_4B0E30()
 {
     Hook_4A1CD0();
     pressKey_2c4 = 0;
@@ -1153,7 +1153,7 @@ void C_pnl_btn::Cancel_4B0E30()
 // 0x4B0E70 — force-cancel: like 0x4B0E30 but always unpresses (no +0x148
 // latched-state check) before the redraw.
 MATCH_FUNC(0x4B0E70)
-void C_pnl_btn::ForceCancel_4B0E70()
+void TButtonPanel::ForceCancel_4B0E70()
 {
     Hook_4A1CD0();
     pressKey_2c4 = 0;
@@ -1166,7 +1166,7 @@ void C_pnl_btn::ForceCancel_4B0E70()
 
 // 0x4B0F00 — resolve the +0x2CC sound id into the +0x154 sound object.
 MATCH_FUNC(0x4B0F00)
-int C_pnl_btn::LoadSound_4B0F00()
+int TButtonPanel::LoadSound_4B0F00()
 {
     if (soundId_2cc != -1)
         sound_154 = g_6645c4->Sound_41F6E0(soundId_2cc);

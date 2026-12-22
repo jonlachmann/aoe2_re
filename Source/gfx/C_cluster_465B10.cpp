@@ -7,7 +7,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern unsigned g_620978;
 // Inline world accessor (the original evaluates the game pointer before the
 // GetObject argument).
-static inline C_vt62D238* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -410,7 +410,7 @@ int C_cluster_465B10::Load_466730(TFormGroup* g, TFormSaved* L, int a3)
     field_2c = 2;
     TFormRec* recs = L->recs_08;
     for (int i = 0; i < L->count_00; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(recs[i].id_00);
+        RGE_Action_Object* u = World()->GetObject_5EA420(recs[i].id_00);
         if (u) {
             slots_0c[i].id_00 = recs[i].id_00;
             slots_0c[i].dir_04 = recs[i].dir_18;
@@ -452,7 +452,7 @@ int C_cluster_465B10::Build_4668F0(TFormGroup* g)
     field_2c = 3;
     int* ids = g->ids_d8;
     for (int i = 0; i < g->count_d0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids[i]);
         if (u) {
             slots_0c[i].id_00 = ids[i];
             slots_0c[i].dir_04 = u->Position_407CB0() - g->Center_04();
@@ -493,7 +493,7 @@ int C_cluster_465B10::Loose_466B00(TFormGroup* g)
     field_2c = 1;
     int* ids = g->ids_d8;
     for (int i = 0; i < g->count_d0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids[i]);
         if (u) {
             slots_0c[i].id_00 = ids[i];
             slots_0c[i].dir_04 = u->Position_407CB0() - g->Center_04();
@@ -725,7 +725,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
             continue;
         int id = g->Pick_46C1B0(&slots_0c[i].pos_1c, slots_0c[i].rank_38,
                                 slots_0c[i].field_3c, g_66d254, n);
-        C_vt61CE24* u = World()->GetObject_5EA420(id);
+        RGE_Action_Object* u = World()->GetObject_5EA420(id);
         if (id == -1 || !u)
             continue;
         Vector3 d;
@@ -744,7 +744,7 @@ void C_cluster_465B10::Assign_467310(TFormGroup* g)
             continue;
         int id = g->Pick_46C1B0(&slots_0c[i].pos_1c, slots_0c[i].rank_38,
                                 slots_0c[i].field_3c, g_66d254, k);
-        C_vt61CE24* u = World()->GetObject_5EA420(id);
+        RGE_Action_Object* u = World()->GetObject_5EA420(id);
         if (id == -1 || !u)
             continue;
         Vector3 d;
@@ -835,7 +835,7 @@ void C_cluster_465B10::M_467760(float pad)
 // other slot that held it; picks are collected in 0x66CF30.
 extern int g_66cf30[];
 extern int g_66d250;
-static inline float UnitHp(C_vt61CE24* u) { return u->hp_30; }
+static inline float UnitHp(RGE_Action_Object* u) { return u->hp_30; }
 MATCH_FUNC(0x4677C0)
 void C_cluster_465B10::Refill_4677C0(TFormGroup* g)
 {
@@ -845,7 +845,7 @@ void C_cluster_465B10::Refill_4677C0(TFormGroup* g)
     for (int i = 0; i < count_04; i++) {
         if (slots_0c[i].field_40 == 0)
             continue;
-        C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[i].id_00);
+        RGE_Action_Object* u = World()->GetObject_5EA420(slots_0c[i].id_00);
         if (slots_0c[i].id_00 != -1 && u && !(UnitHp(u) < 1.0f))
             continue;
         int id = g->Pick_46C330(&slots_0c[i].pos_1c, slots_0c[i].rank_38, g_66cf30, g_66d250,
@@ -1006,7 +1006,7 @@ void C_cluster_465B10::MinRange_467EB0()
     for (int t = 0; t < field_24; t++) {
         tables_28[t].min_0c = 3.4028235e38f;
         for (int j = 0; j < tables_28[t].count; j++) {
-            C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[tables_28[t].Get_465920(j)].id_00);
+            RGE_Action_Object* u = World()->GetObject_5EA420(slots_0c[tables_28[t].Get_465920(j)].id_00);
             if (u) {
                 float m = tables_28[t].min_0c;
                 if (u->F_474800() < m)
@@ -1207,7 +1207,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
     for (int i = 0; i < count_04; i++) {
         if (!slots_0c[i].field_40 || !slots_0c[i].used_34 || slots_0c[i].kind_2c == 3)
             continue;
-        C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[i].id_00);
+        RGE_Action_Object* u = World()->GetObject_5EA420(slots_0c[i].id_00);
         if (!u)
             continue;
         if (g->RecId_46C530(u->id_04) == 1) {
@@ -1285,10 +1285,10 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
     for (r = 0; r < field_24; r++) {
         float prev = 0.0f;
         for (int j = 0; j < tables_28[r].count - 1; j++) {
-            C_vt61CE24* u = World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j)].id_00);
+            RGE_Action_Object* u = World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j)].id_00);
             if (!u)
                 continue;
-            C_vt61CE24* v =
+            RGE_Action_Object* v =
                 World()->GetObject_5EA420(slots_0c[tables_28[r].Get_465920(j + 1)].id_00);
             if (!v)
                 continue;
@@ -1306,7 +1306,7 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
             }
             prev = cur;
         }
-        C_vt61CE24* u = World()->GetObject_5EA420(
+        RGE_Action_Object* u = World()->GetObject_5EA420(
             slots_0c[tables_28[r].Get_465920(tables_28[r].count - 1)].id_00);
         if (u) {
             int c = cnt[r];

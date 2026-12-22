@@ -75,7 +75,7 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         g_66db74->Set_49C270(1, &g_66e1e4, 1);
     }
     g_66db74->Set_49C2F0(1, scale * obj->type->radius_x_34);
-    C_vt6213C0* map = g_6645c4->world_41C->map_34;
+    RGE_Map* map = g_6645c4->world_41C->map_34;
     float x0, y0, x1, y1;
     if (p0[0] < 0.0f)
         x0 = 0.0f;

@@ -32,8 +32,8 @@ public:
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     int M_4A4ED0(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9);
-    void M_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void M_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -46,21 +46,21 @@ public:
     void ReadButtonTable_4E9F80();
     char pad_7e4[0x80c - 0x7e4];
     int f_80c;                    // +0x80C
-    C_pnl_txt* f_810;             // +0x810 title
-    C_pnl_txt* f_814;             // +0x814
+    TTextPanel* f_810;             // +0x810 title
+    TTextPanel* f_814;             // +0x814
     char pad_818[0x824 - 0x818];
-    C_pnl_btn* f_824;             // +0x824 start button
+    TButtonPanel* f_824;             // +0x824 start button
     char pad_828[0x868 - 0x828];
-    C_vt621F6C* f_868;            // +0x868
-    C_vt621F6C* f_86c;            // +0x86C difficulty caption
-    C_vt622744* f_870;            // +0x870 difficulty drop-down
-    C_pnl_txt* f_874;             // +0x874
+    TPanel* f_868;            // +0x868
+    TPanel* f_86c;            // +0x86C difficulty caption
+    TDropDownPanel* f_870;            // +0x870 difficulty drop-down
+    TTextPanel* f_874;             // +0x874
 };
 MATCH_FUNC(0x4E91A0)
 C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     : TScr4E91A0("Game Mission Dialog")
 {
-    C_vt621F6C* list[12];
+    TPanel* list[12];
     char name[0x100];
     *(void**)this = &g_vt_624CD0;
     Init_4E9BD0();
@@ -99,7 +99,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     else
         text = 0x2bf3;
     M_4A3D40(this, &f_824, text, 0, 0x124, 0x226, 0xc3, 0x25, 0, 0, 0);
-    C_pnl_btn* b = f_824;
+    TButtonPanel* b = f_824;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -146,7 +146,7 @@ public:
     void Other_4e95d0();
 };
 MATCH_FUNC(0x4E95B0)
-C_vt624CD0* C_vt624CD0::D_4E95B0(int flags)
+TRIBE_Dialog_Game_Mission* TRIBE_Dialog_Game_Mission::D_4E95B0(int flags)
 {
     ((Td4e95d0*)this)->Other_4e95d0();
     if (flags & 1)
@@ -217,7 +217,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E96A0)
-int C_vt624CD0::Notify_4E96A0(C_vt621F6C* who, int code, int id1, int id2)
+int TRIBE_Dialog_Game_Mission::Notify_4E96A0(TPanel* who, int code, int id1, int id2)
 {
     if (who == cancel_btn_824 && code == 1) {
         if (g_6645c4->Get_5B4560() == 8 && !f_80c) {
@@ -272,11 +272,11 @@ public:
     virtual void Delete_04(int flags);
 };
 MATCH_FUNC(0x4E98A0)
-void C_vt624CD0::StartScenario_4E98A0()
+void TRIBE_Dialog_Game_Mission::StartScenario_4E98A0()
 {
     int i;
     int n;
-    T464FD0* list = g_6645c4->playerProfile_1C;
+    RGE_Game_Info* list = g_6645c4->playerProfile_1C;
     list->SelectScenario_464DE0(g_6645c4->Get_5B4580() - 1, 1);
     g_6645c4->playerProfile_1C->GetScenario_464F50();
     g_6645c4->Set928_421A60(1);
@@ -285,8 +285,8 @@ void C_vt624CD0::StartScenario_4E98A0()
     g_6645c4->Set_5BAF70(0, 0);
     if (difficulty_870)
     {
-        g_6645c4->Set9BE_421C20(((C_vt622744*)difficulty_870)->M_4B2A90());
-        g_6645c4->Set_422330(((C_vt622744*)difficulty_870)->M_4B2A90());
+        g_6645c4->Set9BE_421C20(((TDropDownPanel*)difficulty_870)->M_4B2A90());
+        g_6645c4->Set_422330(((TDropDownPanel*)difficulty_870)->M_4B2A90());
     }
     g_6645c4->SetByte_5BB1E0(0);
     g_6645c4->SetByte_5BB210(0);
@@ -359,7 +359,7 @@ void C_vt624CD0::StartScenario_4E98A0()
 
 // 0x4E9BD0 — reset the child panel pointers and the two button tables.
 MATCH_FUNC(0x4E9BD0)
-void C_vt624CD0::Init_4E9BD0()
+void TRIBE_Dialog_Game_Mission::Init_4E9BD0()
 {
     f_810 = 0;
     start_btn_820 = 0;
@@ -398,22 +398,22 @@ void C_vt624CD0::Init_4E9BD0()
 #include "sim/C_tpnl_btn.hpp"
 #include "ui/C_pnl_txt.hpp"
 #include "ui/S4AGetBulk.hpp"
-static inline int Missions_4E9C20(T464FD0* t, char*** out, int* sel)
+static inline int Missions_4E9C20(RGE_Game_Info* t, char*** out, int* sel)
 {
     *out = 0;
     return t->ScenarioNames_464F00((int)out, sel);
 }
 // wave 3 2026-12-21 (blk 42 -> 38): the player profile through an inline accessor at all three sites.
-static inline T464FD0* PP_4E9C20() { return g_6645c4->playerProfile_1C; }
+static inline RGE_Game_Info* PP_4E9C20() { return g_6645c4->playerProfile_1C; }
 // wave 6 2026-12-21: the `n <= 0` exit as `if (n > 0) {..}` or a goto to the end gives the same code
 // (the late ebx save stays): 38.
 WIP_FUNC(0x4E9C20)
-void C_vt624CD0::BuildButtons_4E9C20()
+void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
 {
     char** names;
     int sel;
     int i;
-    T464FD0* list = PP_4E9C20();
+    RGE_Game_Info* list = PP_4E9C20();
     int camp = g_6645c4->Get_5B4560();
     int n = Missions_4E9C20(list, &names, &sel);
     int count = n;
@@ -429,41 +429,41 @@ void C_vt624CD0::BuildButtons_4E9C20()
     int frame = 2;
     for (i = 0; i < count; i++, frame += 4)
     {
-        f_828[i] = (C_vt621F6C*)new C_tpnl_btn((int)render_area_20, (int)this, pal, font[0], font[1],
+        f_828[i] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
                                               font[2], shape);
         if (camp == 8)
         {
             if (PP_4E9C20()->IsScenarioDone_465040(i))
             {
                 f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-                ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-                ((C_tpnl_btn*)f_828[i])->M_5A6830(frame);
-                ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
-                ((C_tpnl_btn*)f_828[i])->M_5A67A0();
+                ((TRIBE_Panel_Button*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+                ((TRIBE_Panel_Button*)f_828[i])->M_5A6830(frame);
+                ((TRIBE_Panel_Button*)f_828[i])->M_5A67B0(frame);
+                ((TRIBE_Panel_Button*)f_828[i])->M_5A67A0();
                 M_4A6520(f_828[i], 0, 0x23);
             }
             else
             {
                 f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-                ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-                ((C_tpnl_btn*)f_828[i])->M_5A6830(frame - 1);
-                ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
-                ((C_tpnl_btn*)f_828[i])->M_5A67A0();
+                ((TRIBE_Panel_Button*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+                ((TRIBE_Panel_Button*)f_828[i])->M_5A6830(frame - 1);
+                ((TRIBE_Panel_Button*)f_828[i])->M_5A67B0(frame);
+                ((TRIBE_Panel_Button*)f_828[i])->M_5A67A0();
                 M_4A6520(f_828[i], 0, 0x23);
             }
         }
         else
         {
             f_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
-            ((C_tpnl_btn*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
-            ((C_tpnl_btn*)f_828[i])->M_5A6830(frame - 1);
-            ((C_tpnl_btn*)f_828[i])->M_5A67B0(frame);
-            ((C_tpnl_btn*)f_828[i])->M_5A67A0();
+            ((TRIBE_Panel_Button*)f_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
+            ((TRIBE_Panel_Button*)f_828[i])->M_5A6830(frame - 1);
+            ((TRIBE_Panel_Button*)f_828[i])->M_5A67B0(frame);
+            ((TRIBE_Panel_Button*)f_828[i])->M_5A67A0();
             M_4A6520(f_828[i], 0, 0x23);
         }
         ((S4A1E50*)f_828[i])->M_4A1E50(1, 1);
         if (camp == 3)
-            ((C_tpnl_btn*)f_828[i])->SetInt_5AED50(7);
+            ((TRIBE_Panel_Button*)f_828[i])->SetInt_5AED50(7);
     }
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
@@ -473,15 +473,15 @@ void C_vt624CD0::BuildButtons_4E9C20()
                 0xb, 1, 0, 1);
         if (camp != 2 && camp != 4 && camp != 8)
         {
-            ((C_pnl_txt*)f_848[i])->M_4BBA40(1);
-            ((C_pnl_txt*)f_848[i])->SetTextColors_4BBA80(0, 0xb6d4e3);
+            ((TTextPanel*)f_848[i])->M_4BBA40(1);
+            ((TTextPanel*)f_848[i])->SetTextColors_4BBA80(0, 0xb6d4e3);
         }
         else
         {
-            ((C_pnl_txt*)f_848[i])->M_4BBA40(0);
-            ((C_pnl_txt*)f_848[i])->SetTextColors_4BBA80(0, 0);
+            ((TTextPanel*)f_848[i])->M_4BBA40(0);
+            ((TTextPanel*)f_848[i])->SetTextColors_4BBA80(0, 0);
         }
-        ((C_pnl_txt*)f_848[i])->SetBackground_4BBAC0(2, 0);
+        ((TTextPanel*)f_848[i])->SetBackground_4BBAC0(2, 0);
     }
     for (i = 0; i < count; i++)
         mission_7e8[i] = i;
@@ -509,7 +509,7 @@ extern "C" char* __cdecl sub_5FE735(char* s, char* delim);         // strtok
 extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
 extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
 MATCH_FUNC(0x4E9F80)
-void C_vt624CD0::ReadButtonTable_4E9F80()
+void TRIBE_Dialog_Game_Mission::ReadButtonTable_4E9F80()
 {
     char path[260];
     char* lines[8];

@@ -11,7 +11,7 @@ C_vt61DDB0* C_vt61DDB0::Init_41A420(int v)
 {
     *(int*)this = 0x61ddb0;
     list_4 = 0;
-    field_8 = (C_vt627094*)v;
+    field_8 = (RGE_Static_Object*)v;
     return this;
 }
 

@@ -50,7 +50,7 @@ public:
 
 struct C_vt61D5A8_World {
     char pad_00[0x8c];
-    C_vt62D238* objects_8c; // +0x8c
+    RGE_Game_World* objects_8c; // +0x8c
 };
 
 class C_vt61D5A8 {
@@ -65,18 +65,18 @@ public:
     char pad_4[0x48];
     int f_4c;  // +0x4C
     char pad_50[0x3C];
-    C_vt62D238 *world_8c;  // +0x8C aka objects_8c
+    RGE_Game_World *world_8c;  // +0x8C aka objects_8c
     char pad_90[0x60];
     C_vt61D5A8_World* world_f0;   // +0xf0
     C_vt61D5A8_List ids;          // +0xf4
 
     int Save_410BA0(int fd);      // 0x410BA0
     int Count_410E10(int player);
-    C_vt61CE24* Get_410F20(int id);
+    RGE_Action_Object* Get_410F20(int id);
     int M_410CC0(int a);          // 0x410CC0
     int M_410DA0(int a);          // 0x410DA0
-    C_vt61CE24* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+    RGE_Action_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
-    C_vt61CE24* Best_4111E0(int t16, int t10, int all);
+    RGE_Action_Object* Best_4111E0(int t16, int t10, int all);
     C_vt61D5A8* D_410950(int flags);   // 0x410950 scalar deleting dtor
 };

@@ -17,7 +17,7 @@ public:
 MATCH_FUNC(0x586A00)
 C_vt62A298_586A00::C_vt62A298_586A00(int a, int b) : C_cluster_411D20(a, b)
 {
-    if (((C_vt61CE24*)a)->master_08->cls_16 == 2) {
+    if (((RGE_Action_Object*)a)->master_08->cls_16 == 2) {
         count_164 = 7;
         types_160 = new int[7];
         if (types_160) {
@@ -51,13 +51,13 @@ extern "C" int __cdecl rand_5FCA45();
 // percent roll, else handled like 0x1F4. 0x202: retry a class-dependent
 // target pick (orders 0x267 / 0x25D). 0x1F4: record the caller and resume.
 MATCH_FUNC(0x586B30)
-int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
+int TribeTradeUnitAIModule::Notify_586B30(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x20f:
         {
             int r = rand_5FCA45() * 100 / 0x7fff;
-            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c4 > r)
+            if (((TRIBE_Player*)unit_04->owner_0c)->f_16c4 > r)
                 return 2;
         }
         break;
@@ -118,12 +118,12 @@ int C_vt62A298::Notify_586B30(S62ANote* n, unsigned long t)
 // 0x586EF0 — slot 54 (update): for the 0x48F970 player, step away from the
 // nearest threat (slot +0x3C) by 7x the unit's speed (slot +0x98), 6; else 5.
 MATCH_FUNC(0x586EF0)
-int C_vt62A298::Update_586EF0(int a1)
+int TribeTradeUnitAIModule::Update_586EF0(int a1)
 {
     if (unit_04->owner_0c->Get_48F970()) {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            C_vt61CE24* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+            RGE_Action_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
             if (obj) {
                 float r = unit_04->Get_48E2D0() * 7.0f;
                 float dx = obj->world_x_38 - unit_04->world_x_38;

@@ -9,7 +9,8 @@
 #include "ui/C_vt621F6C.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-class C_pnl_btn : public C_vt621F6C {
+// vtable 0x622838 (was C_pnl_btn)
+class TButtonPanel : public TPanel {
 public:
     virtual void SetState_F4(short v);        // +0xF4 (slot 61)
     virtual int HitTest_F8(int x, int y);     // +0xF8 (slot 62)
@@ -22,7 +23,7 @@ public:
     int drawMode_14c;                // +0x14C display mode
     int field_150;                // +0x150
     int sound_154;                // +0x154 click sound (C_cluster_520720)
-    T51E7F0Entry* shapes_158[9];   // +0x158 per-state shapes
+    TShape* shapes_158[9];   // +0x158 per-state shapes
     short shapeFrames_17c[9];           // +0x17C per-state shape frame
     char pad_18e[0x190 - 0x18e];
     int centerShape_190;                // +0x190 centre the shape
@@ -40,7 +41,7 @@ public:
     short stateCount_200;              // +0x200 state count
     short curState_202;              // +0x202
     int isDown_204;                // +0x204
-    C_pnl_btn** radioGroup_208;        // +0x208 radio group (0x4AF400), released by 0x4AF270
+    TButtonPanel** radioGroup_208;        // +0x208 radio group (0x4AF400), released by 0x4AF270
     short f_20c;  // +0x20C aka field_20c, radioCount_20c
     short f_20e;  // +0x20E aka pad_20e
     int pressTime_210;                // +0x210 press time
@@ -99,15 +100,15 @@ public:
     void GetColors_4AFA60(short index, int* color, int* shadow);
     int GetText_4AFA20(short index, char** line1, char** line2);
     void SetDisabled_4AF980(int disabled);
-    void SetRadioGroup_4AF400(C_pnl_btn** group, short n);  // 0x4AF400 radio group
+    void SetRadioGroup_4AF400(TButtonPanel** group, short n);  // 0x4AF400 radio group
     void SetInt_5AED50(int v);         // 0x5AED50 (ret 4)
-    void SetShape_4AF4D0(short index, T51E7F0Entry* shape, short frame);   // 0x4AF4D0 state shape
+    void SetShape_4AF4D0(short index, TShape* shape, short frame);   // 0x4AF4D0 state shape
     void ReleaseSound_4B0EE0();
     int RightDblClick_5C6880(int a, int b, int c, int d);
     int HandleInput_4B0AE0(int a1, int a2, int a3, int a4);
     int HitTest_4B0BA0(int x, int y);   // 0x4B0BA0 hit test (body named C_pnl_inp::HitTest_4B0BA0)
-    C_pnl_btn* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor
-    C_pnl_btn* D_4B2C20(int flags);   // 0x4B2C20 scalar deleting dtor
+    TButtonPanel* D_4AF250(int flags);   // 0x4AF250 scalar deleting dtor
+    TButtonPanel* D_4B2C20(int flags);   // 0x4B2C20 scalar deleting dtor
     void SetBevel_4AF930(int a, unsigned char b, unsigned char c, unsigned char d, unsigned char e, unsigned char f, unsigned char g);
     int GetNotifyId1_4AFA00();
     int GetNotifyId2_4AFA10();

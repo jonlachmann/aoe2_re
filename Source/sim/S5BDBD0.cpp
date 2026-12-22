@@ -107,12 +107,12 @@ public:
 extern "C" int __cdecl sub_55A0C0(int id);
 #define APP_5BD640 ((T5BD640App*)g_6645c4)
 MATCH_FUNC(0x5BD640)
-unsigned char S5BDBD0::Check_5BD640(int time, C_vt62D238* world)
+unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
 {
     unsigned char r = 0;
-    C_vt61CE24* obj1;
-    C_vt61CE24* obj2;
-    C_vt622368* player;
+    RGE_Action_Object* obj1;
+    RGE_Action_Object* obj2;
+    RGE_Player* player;
     if (!Valid_5BDC20(world, &obj1, &obj2, &player))
         goto invalid;
     switch (field_4) {
@@ -262,12 +262,12 @@ char S5BDBD0::Set_5BDBF0(int a2, int a3)
 #include "engine-late/C_vt62D238.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
 MATCH_FUNC(0x5BDC20)
-char S5BDBD0::Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** obj2,
-                           C_vt622368** player)
+char S5BDBD0::Valid_5BDC20(RGE_Game_World* world, RGE_Action_Object** obj1, RGE_Action_Object** obj2,
+                           RGE_Player** player)
 {
-    C_vt61CE24* a = 0;
-    C_vt61CE24* b = 0;
-    C_vt622368* p = 0;
+    RGE_Action_Object* a = 0;
+    RGE_Action_Object* b = 0;
+    RGE_Player* p = 0;
     char optional = 0;
     int set = 0;
     if (field_4 == 0)

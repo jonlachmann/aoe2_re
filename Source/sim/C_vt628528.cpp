@@ -7,7 +7,7 @@
 int __cdecl sub_5F8FF0(int n, int size);
 void __cdecl sub_4BE980(int file, void* buf, int len);
 #include "engine-late/C_vt62D238.hpp"   // folded: T540C10World, T540E70World
-class T540C10Owner { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
+class T540C10Owner { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class T540C10Unit { public: char pad_00[0xc]; T540C10Owner* owner_0c; };
 class T540C10Action {
 public:
@@ -60,7 +60,7 @@ MATCH_FUNC(0x540D30)
 C_vt628528* C_vt628528::Init_540D30(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     this->targetX_20 = a3;
     *(void**)this = &g_vt_628528f;
     this->actionType_04 = 0x6c;
@@ -105,16 +105,16 @@ class T540E70Notify {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6();
-    virtual void Seen_1C(class C_vt622368* who, float x, float y, float z);  // +0x1C
+    virtual void Seen_1C(class RGE_Player* who, float x, float y, float z);  // +0x1C
 };
 class T540E70Info { public: char pad_00[0x288]; T540E70Notify* notify_288; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class C_vt627094;
+class RGE_Static_Object;
 struct T540E70Tile {
     char pad_00[0x0d];
     unsigned char count_0d;       // +0x0D
     char pad_0e[0x14 - 0x0e];
-    C_vt627094** list_14;        // +0x14
+    RGE_Static_Object** list_14;        // +0x14
     char pad_18[0x1c - 0x18];
 };
 #include "ui/C_vt6213C0.hpp"   // folded: T540E70Map
@@ -134,7 +134,7 @@ char C_vt628528::Update_540E10()
         SetState_4015F0(10);
         break;
     case 10:
-        timer_2C -= ((C_vt627094*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+        timer_2C -= ((RGE_Static_Object*)actor_08)->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C <= 0.0)
             SetState_4015F0(6);
         break;
@@ -145,13 +145,13 @@ char C_vt628528::Update_540E10()
 MATCH_FUNC(0x540E70)
 void C_vt628528::Reveal_540E70()
 {
-    C_vt627094* u = actor_08;
+    RGE_Static_Object* u = actor_08;
     C_vt621200* m = u->master_08;
     short x0 = (short)(int)(u->world_x_38 - 1.0f - m->radius_x_34);
     short y0 = (short)(int)(u->world_y_3c - 1.0f - m->radius_y_38);
     short x1 = (short)(int)(actor_08->world_x_38 + m->radius_x_34 + 1.0f);
     short y1 = (short)(int)(m->radius_y_38 + u->world_y_3c + 1.0f);
-    C_vt6213C0* map = u->owner_0c->world_8c->map_34;
+    RGE_Map* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)
@@ -164,8 +164,8 @@ void C_vt628528::Reveal_540E70()
         for (short x = x0; x <= x1; x++) {
             T540E70Tile* tile = &((T540E70Tile**)map->rows)[y][x];
             for (int k = 0; k < tile->count_0d; k++) {
-                C_vt627094* o = tile->list_14[k];
-                if (o->owner_0c != ((C_vt627094*)actor_08)->owner_0c) {
+                RGE_Static_Object* o = tile->list_14[k];
+                if (o->owner_0c != ((RGE_Static_Object*)actor_08)->owner_0c) {
                     char* p = &seen_40[o->owner_0c->player_id];
                     if (!*p) {
                         *p = 1;

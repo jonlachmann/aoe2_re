@@ -10,7 +10,8 @@
 // C_vt62B198 (its loader 0x597CE0 in sim/S7CE0.cpp).
 
 // engine: TRIBE_Master_Building_Object (type 80)
-class C_vt62B0A8 : public C_vt62B198 {
+// vtable 0x62B0A8 (was C_vt62B0A8)
+class TRIBE_Master_Building_Object : public TRIBE_Master_Combat_Object {
 public:
     GPTR(void) f1b8;        // +0x1b8
     GPTR(void) f1bc;        // +0x1bc
@@ -38,25 +39,25 @@ public:
     short f20c;             // +0x20c
     unsigned char f20e[6];           // +0x20e
 
-    int Copy_596320(C_vt62B0A8* src);
-    int Load_596480(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    int Copy_596320(TRIBE_Master_Building_Object* src);
+    int Load_596480(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     void Init_596A60();
     int Read_596720(void* f, int a2, int a3, int a4);
     int Load_5968C0(int fd, void** tbl, int a3, int a4);
-    void Copy_596A70(C_vt62B0A8* src);
+    void Copy_596A70(TRIBE_Master_Building_Object* src);
     void Set_596BD0(float v, int id);
     void Add_596C00(float v, int id);
     void Save_596C80(int fd);
     void* Make_596E50(int a1, int a2, int a3, int a4, int a5);
     void* Make_596ED0(int a1, int a2, int a3, int a4);
-    C_vt62B0A8* Clone_596F50();
+    TRIBE_Master_Building_Object* Clone_596F50();
     void Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6, int outline,
                      unsigned char color);   // slot +0x38
     int M_597210(int a1, int a2, int a3, int a4);  // 0x597210 forwards to 47A930
-    char Check_597230(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
-                      char a8, char a9, char a10, C_vt61CE24* skip, char mode);
-    char Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip);
-    C_vt62B0A8* D_596190(int flags);   // 0x596190 scalar deleting dtor
+    char Check_597230(RGE_Player* player, float x, float y, int* out, int a5, int a6, int a7,
+                      char a8, char a9, char a10, RGE_Action_Object* skip, char mode);
+    char Clear_597680(RGE_Player* player, float x, float y, RGE_Action_Object* self, RGE_Action_Object* skip);
+    TRIBE_Master_Building_Object* D_596190(int flags);   // 0x596190 scalar deleting dtor
     void M_596C30(int a1, int a2);
     void M_596C50(int a1);
 };

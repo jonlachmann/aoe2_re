@@ -2,7 +2,7 @@
 // Regenerate instead of editing; field comments list the other names views used.
 #pragma once
 
-class C_global_66451C;
+class TCommunications_Handler;
 class TB5Obj;
 
 class C_cluster_43D450 {
@@ -15,7 +15,7 @@ public:
     virtual void V14();  // slot 5
     virtual void Cmd_18(int, int, int, float, int);  // slot 6
     char pad_4[0x25BC];
-    C_global_66451C *path_25c0;  // +0x25C0
+    TCommunications_Handler *path_25c0;  // +0x25C0
     void Init_43A420();
     void ResetBatch_43A440();
     void Save_43A450(int);

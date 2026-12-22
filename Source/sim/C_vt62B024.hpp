@@ -7,11 +7,11 @@
 
 // Guest layout (int vptr): vtable 0x62B024, +0x04 owning world, +0x08 record
 // chain (next at +0x2C), +0x10 last computed time.
-class C_vt62D238;
+class RGE_Game_World;
 class C_vt62B024 {
 public:
     int vtbl_0;                   // +0x00
-    C_vt62D238* owner_4;                // +0x04 world (time +0x10, players +0x4C)
+    RGE_Game_World* owner_4;                // +0x04 world (time +0x10, players +0x4C)
     int field_8;                  // +0x08 record chain
     short field_c;                // +0x0C
     short field_e;                // +0x0E

@@ -24,7 +24,8 @@ struct TShapeRow {
 };
 
 struct TFrameCache51FA10;
-class T51E7F0Entry {
+// was T51E7F0Entry
+class TShape {
 public:
     int malloced_00;                 // +0x00 release mode (1 = malloc'd, 0 = resource)
     int size_04;                 // +0x04 transfer argument (resource size)
@@ -36,10 +37,10 @@ public:
     int count_18;                 // +0x18 frame count
     // sizeof == 0x1C
 
-    T51E7F0Entry(char* name, int id);   // 0x51E7F0
-    ~T51E7F0Entry();                    // 0x51EAE0
-    T51E7F0Entry* Init_51E7F0(char* name, int id);
-    T51E7F0Entry* Build_51E9E0(TShapeSrc51E9E0* src);
+    TShape(char* name, int id);   // 0x51E7F0
+    ~TShape();                    // 0x51EAE0
+    TShape* Init_51E7F0(char* name, int id);
+    TShape* Build_51E9E0(TShapeSrc51E9E0* src);
     void Dtor_51EAE0();
     bool Size_51EB40(int frame, int* w, int* h);
     bool FrameRect_51EB90(int* x0, int* y0, int* x1, int* y1, int index);

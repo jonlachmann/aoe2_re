@@ -8,20 +8,21 @@
 #include "Function.hpp"
 #include "game/C_cluster_422460.hpp"   // the bound campaign file (+0x110)
 
-class T462C10 {
+// was T462C10
+class TCampaignProgress {
 public:
     char name_00[0x100];        // +0x000
     int selected_100;              // +0x100
     int scenario_count_104;              // +0x104
     char* flags_108;            // +0x108 allocated at scenario_count_104 bytes
     int unlocked_10c;              // +0x10C cursor
-    C_cluster_422460* campaign_110; // +0x110
+    TCampaignFile* campaign_110; // +0x110
     int field_114;              // +0x114
     int field_118;              // +0x118
 
-    T462C10(int fd, int a2, int a3);
-    T462C10(C_cluster_422460* t);
-    T462C10* Init_462E00(C_cluster_422460* t);
+    TCampaignProgress(int fd, int a2, int a3);
+    TCampaignProgress(TCampaignFile* t);
+    TCampaignProgress* Init_462E00(TCampaignFile* t);
     void Free_462F00();
     void Save_462F30(int fd);
     int Get_463260();
@@ -32,5 +33,5 @@ public:
     char IsDone_4632D0(int a1);
     int OpenSelected_463300();
     void Rebind_462FD0(int a1, int a2);
-    T462C10* Init_462C10(int fd, int a2, int a3);
+    TCampaignProgress* Init_462C10(int fd, int a2, int a3);
 };

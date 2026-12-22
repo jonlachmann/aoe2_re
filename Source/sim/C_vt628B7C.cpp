@@ -67,7 +67,7 @@ public:
     void Other_546900();
 };
 MATCH_FUNC(0x546830)
-C_vt628B7C* C_vt628B7C::D_546830(int flags)
+TRIBE_Action_Make_Obj* TRIBE_Action_Make_Obj::D_546830(int flags)
 {
     ((Td546900*)this)->Other_546900();
     if (flags & 1)
@@ -109,9 +109,9 @@ public:
 MATCH_FUNC(0x546900)
 C_vt628B7C_546900::~C_vt628B7C_546900()
 {
-    C_vt628B7C* self = (C_vt628B7C*)this;
+    TRIBE_Action_Make_Obj* self = (TRIBE_Action_Make_Obj*)this;
     if (self->state_0c == 6 || self->state_0c == 10) {
-        C_vt62D238* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
         self->actor_08->owner_0c->Count_4AEA70(self->type_40, -1);
         ((T628B7CPlayer*)self->actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)self->actor_08->owner_0c)->Attr_5A5AD0(self->type_40, 0));
@@ -129,7 +129,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x5469F0)
-void C_vt628B7C::Save_5469F0(int file)
+void TRIBE_Action_Make_Obj::Save_5469F0(int file)
 {
     Save_4098D0(file);
     sub_4BEBD0(file, &type_40, 2);
@@ -140,7 +140,7 @@ void C_vt628B7C::Save_5469F0(int file)
 // 0x546A30 — slot 7 (sub-action finished): start making the type when it
 // exists and is affordable (state 6), else refund and stop (state 1).
 MATCH_FUNC(0x546A30)
-void C_vt628B7C::Done_546A30(unsigned char ok)
+void TRIBE_Action_Make_Obj::Done_546A30(unsigned char ok)
 {
     if (!ok)
         return;
@@ -167,7 +167,7 @@ void C_vt628B7C::Done_546A30(unsigned char ok)
 // 0x546B40 — slot 23 (set state): state 6 drops back to 1 when the unit is
 // gone or no longer the type's maker; state 10 arms a 5 s timer.
 MATCH_FUNC(0x546B40)
-void C_vt628B7C::SetState_546B40(unsigned char s)
+void TRIBE_Action_Make_Obj::SetState_546B40(unsigned char s)
 {
     state_0c = s;
     switch (s) {
@@ -175,7 +175,7 @@ void C_vt628B7C::SetState_546B40(unsigned char s)
         timer_2C = 5.0f;
         return;
     case 6: {
-        C_vt61CE24* u = actor_08;
+        RGE_Action_Object* u = actor_08;
         T628B7CType* t = ((T628B7CPlayer*)u->owner_0c)->types_74[type_40];
         if (t == 0 || u->object_state_48 != 2 || t->w180 != u->master_08->id_10)
             SetState_4015F0(1);
@@ -187,7 +187,7 @@ void C_vt628B7C::SetState_546B40(unsigned char s)
 // 0x546BA0 — slot 10 (update): accumulate progress (difficulty-scaled for
 // computer players, instant with the cheat flag) and finish when done.
 MATCH_FUNC(0x546BA0)
-char C_vt628B7C::Update_546BA0()
+char TRIBE_Action_Make_Obj::Update_546BA0()
 {
     switch (state_0c) {
     case 10:
@@ -202,7 +202,7 @@ char C_vt628B7C::Update_546BA0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104;
+            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104;
         if (actor_08->owner_0c->Get_48F970()) {
             int d = actor_08->owner_0c->world_8c->Get194_5EA3A0();
             if (d == 3)
@@ -286,8 +286,8 @@ public:
     virtual void o2f4(); virtual void o2f8(); virtual void o2fc(); virtual void o300(); virtual void o304();
     virtual void Garrison_308(T546CC0Obj* t, float x, float y, float a4, int a5, int a6);   // +0x308
     int id_04;                    // +0x04
-    C_vt620C7C* master_08;     // +0x08
-    C_vt62B5A0* owner_0c;      // +0x0C
+    RGE_Master_Action_Object* master_08;     // +0x08
+    TRIBE_Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c;             // +0x38
     char pad_40[0x1fc - 0x40];
@@ -300,7 +300,7 @@ public:
 // 2026-12-21 wave 3: the extra store is `v` written to [esp+0x20] (the slot `type` uses later) while v
 // also sits in ebp; reusing u for v or an if(0) arm: no change.
 WIP_FUNC(0x546CC0)
-char C_vt628B7C::Finish_546CC0()
+char TRIBE_Action_Make_Obj::Finish_546CC0()
 {
     T546CC0Obj* obj;
     if (!Make_546FF0((int*)&obj)) {
@@ -312,7 +312,7 @@ char C_vt628B7C::Finish_546CC0()
     ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
     SetState_4015F0(1);
     g_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
-    ((C_vt62B5A0*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
+    ((TRIBE_Player*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
     T546CC0Obj* u = (T546CC0Obj*)actor_08;
     if (u->gather_1fc) {
@@ -382,7 +382,7 @@ public:
     char Spot_532030(T546FF0Type* t, float* x, float* y);
 };
 MATCH_FUNC(0x546FF0)
-char C_vt628B7C::Make_546FF0(int* out)
+char TRIBE_Action_Make_Obj::Make_546FF0(int* out)
 {
     int id = type_40;
     if (id == 0x53 && sub_5FCA45() % 100 >= 50)
@@ -402,7 +402,7 @@ char C_vt628B7C::Make_546FF0(int* out)
 // (state 1), release the reservation unless prepaid, notify the game (0x67)
 // and play the cancel sound.
 MATCH_FUNC(0x547080)
-int C_vt628B7C::Cancel_547080()
+int TRIBE_Action_Make_Obj::Cancel_547080()
 {
     actor_08->owner_0c->Count_4AEA70(type_40, -1);
     ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
@@ -417,7 +417,7 @@ int C_vt628B7C::Cancel_547080()
 // 0x547130 — report the type being made and its progress in percent (100
 // once done or waiting).
 MATCH_FUNC(0x547130)
-void C_vt628B7C::Progress_547130(short* type, short* pct, int a3, int a4)
+void TRIBE_Action_Make_Obj::Progress_547130(short* type, short* pct, int a3, int a4)
 {
     *type = type_40;
     if (state_0c != 1 && state_0c != 10)

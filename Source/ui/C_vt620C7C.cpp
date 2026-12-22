@@ -42,7 +42,7 @@ public:
     void M_4745D0(int a1);
 };
 MATCH_FUNC(0x473CB0)
-C_vt620C7C* C_vt620C7C::D_473CB0(int flags)
+RGE_Master_Action_Object* RGE_Master_Action_Object::D_473CB0(int flags)
 {
     ((Td474250*)this)->Other_474250();
     if (flags & 1)
@@ -60,7 +60,7 @@ void S474250::M_474250()
 }
 
 MATCH_FUNC(0x474400)
-int C_vt620C7C::GetAct_474400(short id)
+int RGE_Master_Action_Object::GetAct_474400(short id)
 {
     if (id != -1 && id < *(short*)((char*)(void*)actions_F8 + 8))
         return (*(int**)((char*)(void*)actions_F8 + 4))[id];
@@ -79,7 +79,7 @@ public:
 };
 
 MATCH_FUNC(0x474260)
-void* C_vt620C7C::MakeActList_474260()
+void* RGE_Master_Action_Object::MakeActList_474260()
 {
     return new SNew474260();
 }
@@ -89,13 +89,13 @@ void* C_vt620C7C::MakeActList_474260()
 // through its ctor 0x407AA0.
 class SNew4742C0 {
 public:
-    SNew4742C0(C_vt620C7C* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4742C0(RGE_Master_Action_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x138 - 4];
 };
 
 MATCH_FUNC(0x4742C0)
-void* C_vt620C7C::Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Action_Object::Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
@@ -110,7 +110,7 @@ void* C_vt620C7C::Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4)
 // 0x474480 — vtable +0x04 override: copy base state through 477B50, then the
 // +0xF8..+0x114 block of the same master object.
 MATCH_FUNC(0x474480)
-void C_vt620C7C::Update_474480(C_vt620C7C* src)
+void RGE_Master_Action_Object::Update_474480(RGE_Master_Action_Object* src)
 {
     Update_477B50(src);
     default_task_FC = src->default_task_FC;
@@ -127,7 +127,7 @@ void C_vt620C7C::Update_474480(C_vt620C7C* src)
 // 0x474510 — vtable +0x08 override: id 0xd replaces +0x104, id 0x17 replaces
 // +0x100; other ids go through base 477BD0.
 MATCH_FUNC(0x474510)
-void C_vt620C7C::Set_474510(float v, char id)
+void RGE_Master_Action_Object::Set_474510(float v, char id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
@@ -144,7 +144,7 @@ void C_vt620C7C::Set_474510(float v, char id)
 // accumulator floats (+0x100 id 0x17, +0x104 id 0xD); other ids go through the
 // 477C00/477C30 dispatchers (method slots of this same object).
 MATCH_FUNC(0x474550)
-void C_vt620C7C::Add_474550(float v, int id)
+void RGE_Master_Action_Object::Add_474550(float v, int id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
@@ -158,7 +158,7 @@ void C_vt620C7C::Add_474550(float v, int id)
 }
 
 MATCH_FUNC(0x474590)
-void C_vt620C7C::Mul_474590(float v, int id)
+void RGE_Master_Action_Object::Mul_474590(float v, int id)
 {
     if ((unsigned char)id != 0xd) {
         if ((unsigned char)id != 0x17) {
@@ -175,7 +175,7 @@ void C_vt620C7C::Mul_474590(float v, int id)
 // play item 1 (mode 1, pan 0, volume 0) with civ/player bytes from the arg or
 // -1/-1 when there is no arg.
 MATCH_FUNC(0x4746F0)
-void C_vt620C7C::PlayAttackSound_4746F0(int a1)
+void RGE_Master_Action_Object::PlayAttackSound_4746F0(int a1)
 {
     if (!attack_sound_110)
         return;
@@ -189,7 +189,7 @@ void C_vt620C7C::PlayAttackSound_4746F0(int a1)
 // 0x474610 — save: the base block (0x477C90), then +0xFC..+0x10C, the two
 // sound-manager ids (-1 when absent) and +0x118.
 MATCH_FUNC(0x474610)
-void C_vt620C7C::Save_474610(int fd)
+void RGE_Master_Action_Object::Save_474610(int fd)
 {
     short id1 = -1;
     short id2 = -1;
@@ -211,7 +211,7 @@ void C_vt620C7C::Save_474610(int fd)
 
 // 0x474740 — vtable +0x34 override: same gate on the +0x114 sound manager.
 MATCH_FUNC(0x474740)
-void C_vt620C7C::PlayMoveSound_474740(int a1)
+void RGE_Master_Action_Object::PlayMoveSound_474740(int a1)
 {
     if (!move_sound_114)
         return;
@@ -231,7 +231,7 @@ void Sc4745D0::M_4745D0(int a1)
 }
 #include "ui/C_vt620D6C.hpp"
 MATCH_FUNC(0x474820)
-C_vt620D6C* C_vt620D6C::D_474820(int flags)
+RGE_Master_Animated_Object* RGE_Master_Animated_Object::D_474820(int flags)
 {
     (this)->Dtor_474AB0();
     if (flags & 1)
@@ -242,7 +242,7 @@ C_vt620D6C* C_vt620D6C::D_474820(int flags)
 // 0x474AB0 — install the vtable at 0x620D6C and forward to 0x4791D0.
 extern void sub_4791D0();
 MATCH_FUNC(0x474AB0)
-void C_vt620D6C::Dtor_474AB0()
+void RGE_Master_Animated_Object::Dtor_474AB0()
 {
     *(void**)this = (void*)0x620D6C;
     sub_4791D0();
@@ -252,13 +252,13 @@ void C_vt620D6C::Dtor_474AB0()
 // the 0xA8-byte object through its ctor 0x419FA0.
 class SNew474AC0 {
 public:
-    SNew474AC0(C_vt620D6C* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew474AC0(RGE_Master_Animated_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0xa8 - 4];
 };
 
 MATCH_FUNC(0x474AC0)
-void* C_vt620D6C::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Animated_Object::Make_474AC0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type);
@@ -290,7 +290,7 @@ void Sb474CE0::M_474CE0(int a1)
 }
 
 MATCH_FUNC(0x474D70)
-C_vt620E50* C_vt620E50::D_474D70(int flags)
+RGE_Master_Combat_Object* RGE_Master_Combat_Object::D_474D70(int flags)
 {
     Dtor_475980();
     if (flags & 1)
@@ -302,13 +302,13 @@ C_vt620E50* C_vt620E50::D_474D70(int flags)
 // the 0x170-byte object through its ctor 0x434740.
 class SNew4759D0 {
 public:
-    SNew4759D0(C_vt620E50* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew4759D0(RGE_Master_Combat_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x170 - 4];
 };
 
 MATCH_FUNC(0x4759D0)
-void* C_vt620E50::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
@@ -321,7 +321,7 @@ void* C_vt620E50::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
 }
 #include "ui/C_vt620F40.hpp"
 MATCH_FUNC(0x476750)
-C_vt620F40* C_vt620F40::D_476750(int flags)
+RGE_Master_Doppelganger_Object* RGE_Master_Doppelganger_Object::D_476750(int flags)
 {
     (this)->Dtor_4769A0();
     if (flags & 1)
@@ -332,7 +332,7 @@ C_vt620F40* C_vt620F40::D_476750(int flags)
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
 MATCH_FUNC(0x4769A0)
-void C_vt620F40::Dtor_4769A0()
+void RGE_Master_Doppelganger_Object::Dtor_4769A0()
 {
     *(void**)this = (void*)0x620F40;
     sub_474AB0();
@@ -344,27 +344,27 @@ public:
     void Update_474C00(int a1);
 };
 MATCH_FUNC(0x476B00)
-void C_vt620F40::Update_476B00(int a1)
+void RGE_Master_Doppelganger_Object::Update_476B00(int a1)
 {
     ((T474C00*)this)->Update_474C00(a1);
 }
 
 // 0x476B10 — thiscall forwarder to 0x474CB0.
 MATCH_FUNC(0x476B10)
-void C_vt620F40::Save_476B10(int a1)
+void RGE_Master_Doppelganger_Object::Save_476B10(int a1)
 {
     ((T474CB0*)this)->Other_474CB0(a1);
 }
 
 // 0x476B20 — thiscall forwarder to 0x474CE0.
 MATCH_FUNC(0x476B20)
-void C_vt620F40::SaveAll_476B20(int a1)
+void RGE_Master_Doppelganger_Object::SaveAll_476B20(int a1)
 {
     ((T474CE0*)this)->Other_474CE0(a1);
 }
 
 MATCH_FUNC(0x476B90)
-C_vt621028* C_vt621028::D_476B90(int flags)
+RGE_Master_Missile_Object* RGE_Master_Missile_Object::D_476B90(int flags)
 {
     (this)->Dtor_476F60();
     if (flags & 1)
@@ -372,7 +372,7 @@ C_vt621028* C_vt621028::D_476B90(int flags)
     return this;
 }
 MATCH_FUNC(0x476F60)
-void C_vt621028::Dtor_476F60()
+void RGE_Master_Missile_Object::Dtor_476F60()
 {
     *(void**)this = &g_vt_621028;
     Dtor_475980();
@@ -382,13 +382,13 @@ void C_vt621028::Dtor_476F60()
 // the 0x180-byte object through its ctor 0x4878C0.
 class SNew476F70 {
 public:
-    SNew476F70(C_vt621028* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
+    SNew476F70(RGE_Master_Missile_Object* owner, S4778C0Arg* arg, int a2, int a3, int a4, int one);
     void* vptr_00;                // +0x00
     char pad_04[0x180 - 4];
 };
 
 MATCH_FUNC(0x476F70)
-void* C_vt621028::Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
+void* RGE_Master_Missile_Object::Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
 {
     if (recyclable_b0) {
         T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
@@ -400,13 +400,13 @@ void* C_vt621028::Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4)
     return new SNew476F70(this, arg, a2, a3, a4, 1);
 }
 MATCH_FUNC(0x4771A0)
-void C_vt621028::Write_4771A0(int a1)
+void RGE_Master_Missile_Object::Write_4771A0(int a1)
 {
     Write_476350(a1);
     sub_4BEBD0(a1, (char*)this + 0x16d, 1);
 }
 MATCH_FUNC(0x4778B0)
-void C_vt621110::Dtor_4778B0()
+void RGE_Master_Moving_Object::Dtor_4778B0()
 {
     *(void**)this = (void*)0x621110;
     sub_474AB0();
@@ -455,7 +455,7 @@ extern float g_61c598;
 // dy/bound_y slots swap. The integral-radius test is one expression; a separate
 // `short r` local lets VC6 keep the radius on x87 across the ftol.
 MATCH_FUNC(0x47A930)
-char C_vt621110::Snap_47A930(float* px, float* py, S47A930Arg* arg, char flag)
+char RGE_Master_Moving_Object::Snap_47A930(float* px, float* py, S47A930Arg* arg, char flag)
 {
     float dx = *px - radius_x_34;
     float dy = *py - radius_y_38;
@@ -513,7 +513,7 @@ int S47GetBulk::Get_47ADA0()
 // `short` locals give the raw `mov ax`/`mov cx` field loads; the ternaries share
 // the -1 register between the two ids.
 MATCH_FUNC(0x477C90)
-void C_vt621110::Save_477C90(int stream)
+void RGE_Master_Moving_Object::Save_477C90(int stream)
 {
     short c8 = walk_graphic_C8 ? walk_graphic_C8->field_72 : -1;
     short cc = run_graphic_CC ? run_graphic_CC->field_72 : -1;
@@ -538,7 +538,7 @@ void C_vt621110::Save_477C90(int stream)
 // (0x61C584 = 0.0f, 0x62117C = 2*pi) alias the +0xF0 store and keep the
 // compare below it.
 MATCH_FUNC(0x477AA0)
-void C_vt621110::SetStationaryYawTime_477AA0(float v)
+void RGE_Master_Moving_Object::SetStationaryYawTime_477AA0(float v)
 {
     stationary_yaw_time_F0 = v;
     if (v == 0.0f)
@@ -574,12 +574,12 @@ struct S47A080Map {
 struct S47A080Player {
     char pad_00[0x88];
     VisGrid* visible_88;   // +0x88
-    C_vt62D238* world_8C;       // +0x8C
+    RGE_Game_World* world_8C;       // +0x8C
 };
 struct S47A080Obj {
     char pad_00[4];
     int id_04;                    // +0x04
-    C_vt621110* master_08;        // +0x08
+    RGE_Master_Moving_Object* master_08;        // +0x08
     char pad_0C[0x38 - 0x0C];
     float x_38;                   // +0x38
     float y_3C;                   // +0x3C
@@ -594,7 +594,7 @@ struct S47A080Obj {
 // height in section 4 is x87-resident in orig but spilled in ours.
 // WIP: 214 instructions differ (was 342; permute: decl reorders w/h/ty0/top/y1, inline temp ta, swapped xa/xb/ya/yb stores, comm swaps, paren removes/restores, split reassigned t into t_s1, swapped mry/mh decls; cleaned blank line, dead t_s1 restore, tx0 paren; kept t_s1 init and mh paren for gain). Left: register/scheduling differences.
 WIP_FUNC(0x47A080)
-char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
+char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                        char check_visible, char check_terrain, int unused6,
                                        char use_alt_radius, char ignore_height, char check_objects,
                                        S47A080Obj* skip, int unused11)
@@ -762,7 +762,7 @@ char C_vt621110::CheckPlacement_47A080(S47A080Player* player, float x, float y, 
                             continue;
                         if (o->state_48 >= 7)
                             continue;
-                        C_vt621110* m = o->master_08;
+                        RGE_Master_Moving_Object* m = o->master_08;
                         if (1 == m->can_be_built_on_53)
                             continue;
                         float mrx = m->radius_x_34;
@@ -811,7 +811,7 @@ struct S47AAE0Tbl {
 };
 
 MATCH_FUNC(0x47AAE0)
-char C_vt621110::Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c,
+char RGE_Master_Moving_Object::Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c,
                                   short* d, short* e, short* f, short* g, short* h)
 {
     float fx = x - (short)x + radius_x_34;
@@ -862,7 +862,7 @@ extern int g_7407a8;
 // W8-6: inline -h/-w args (CSE temps): instruction shape exact, frame 0xC (42).
 // WIP: 20 instructions differ (was 22; permute: moved nw = -w after the first ToScreen call). Left: frame-slot assignment (w/h/-h homes) and lazy nh/nw register/slot choices.
 WIP_FUNC(0x47AC40)
-void C_vt621110::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
+void RGE_Master_Moving_Object::Outline_47AC40(void* area, short sx, short sy, void* pal, int frame, int a6,
                                 int outline, unsigned char color)
 {
     if (!standing_graphic_18)
@@ -897,7 +897,7 @@ extern double g_61c948;
 extern float g_61c598;
 
 MATCH_FUNC(0x47ADB0)
-int C_vt621110::Damage_47ADB0(S47ADB0Arg* arg)
+int RGE_Master_Moving_Object::Damage_47ADB0(S47ADB0Arg* arg)
 {
     float total = g_61c584;
     int count = arg->field_128;

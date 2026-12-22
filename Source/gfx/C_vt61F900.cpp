@@ -24,31 +24,31 @@ class C_vt61F900_44CBD0 : public B44CBD0_4B0F30 {
 public:
     int mode_800;                 // +0x800
     int field_804;                // +0x804
-    C_vt621F6C* parent_808;       // +0x808
+    TPanel* parent_808;       // +0x808
     void* text_80c;               // +0x80C
     void* label_810;              // +0x810
     void* label_814;              // +0x814
-    C_pnl_btn* ok_818;            // +0x818
-    C_pnl_btn* cancel_81c;        // +0x81C
-    C_pnl_edit* edit_820;         // +0x820
+    TButtonPanel* ok_818;            // +0x818
+    TButtonPanel* cancel_81c;        // +0x81C
+    TEditPanel* edit_820;         // +0x820
     int field_824;                // +0x824
-    C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int a4);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     int Text_4A4830(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                     int a9, int a10, int a11);
     int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
-    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
                    int h, int a9, int a10, int id);
-    int Edit_4A4CE0(void* parent, C_pnl_edit** out, char* font, int len, int a5, int x, int y,
+    int Edit_4A4CE0(void* parent, TEditPanel** out, char* font, int len, int a5, int x, int y,
                     int w, int h, int a10, int a11, int a12, int a13);
     void Link_4A1FF0(void** list, short n);
     void SetCurrChild_4A1DD0(void* child);
 };
 MATCH_FUNC(0x44CBD0)
-C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int a4)
+C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
     : B44CBD0_4B0F30("PlayerName Dialog")
 {
     void* list[3];
@@ -77,7 +77,7 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int
             return;
         if (!Add_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xbd, 0x78, 0x90, 0x1e, 0, 0, 0))
             return;
-        C_pnl_btn* esc = cancel_81c;
+        TButtonPanel* esc = cancel_81c;
         esc->hotkey_2a8 = 0x1b;
         esc->hotkeyShift_2ac = 0;
         esc->hotkeyCtrl_2b0 = 0;
@@ -96,7 +96,7 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(C_vt621F6C* parent, int text, int mode, int
         return;
     if (!Add_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xbd, 0x78, 0x90, 0x1e, 0, 0, 0))
         return;
-    C_pnl_btn* esc = cancel_81c;
+    TButtonPanel* esc = cancel_81c;
     esc->hotkey_2a8 = 0x1b;
     esc->hotkeyShift_2ac = 0;
     esc->hotkeyCtrl_2b0 = 0;
@@ -196,7 +196,7 @@ void C_vt61F900::SetInt_44CFC0(int v)
 }
 
 MATCH_FUNC(0x44CFD0)
-int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt61F900::Notify_44CFD0(TPanel* who, int code, int a3, int a4)
 {
     if ((who && code == 1) || code == 0 || code == 1) {
         if (mode_800 == 0) {
@@ -235,7 +235,7 @@ int C_vt61F900::Notify_44CFD0(C_vt621F6C* who, int code, int a3, int a4)
             }
             parent_808->FillNameList_4EF0D0();
             g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            C_vt6251E4* menu = (C_vt6251E4*)parent_40;
+            TRIBE_Screen_Main_Menu* menu = (TRIBE_Screen_Main_Menu*)parent_40;
             int mode = mode_800;
             int back = return_mode_824;
             g_66EA48.DestroyPanel_49F960("PlayerName Dialog");

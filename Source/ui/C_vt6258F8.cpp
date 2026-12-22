@@ -88,7 +88,7 @@ public:
 class T4920Btn : public T4920Ctl {
 public:
     void SetInt_5AED50(int v);
-    void M_4AF360(T51E7F0Entry* shape, int a2, int a3, int a4, int a5, int a6);
+    void M_4AF360(TShape* shape, int a2, int a3, int a4, int a5, int a6);
     void SetMultiState_4AF490(short n);
     void SetNotifyIds_4AF4B0(short index, int a2, int a3);
     int SetText_4AF510_4AF510(short index, char* text);
@@ -255,7 +255,7 @@ public:
     T4920Ctl* field_ae0;          // +0xAE0
     T4920Txt* field_ae4;          // +0xAE4
     char pad_ae8[0xb90 - 0xae8];
-    T51E7F0Entry* field_b90;      // +0xB90 button shapes
+    TShape* field_b90;      // +0xB90 button shapes
     char pad_b94[0xd28 - 0xb94];
     T4920Btn* field_d28;          // +0xD28
     T4920Btn* field_d2c;          // +0xD2C
@@ -320,7 +320,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
     Make_4A4830(this, &field_7f8, g_662be0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
-    ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_7f8);
+    ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_7f8);
     SetInt_4A6500(field_7f8);
     if (g_6645c4->Get9AA_4217C0()) {
         if (!M_4A4570(this, &field_7fc, 0x25ce, 0x64, 0xd, 0x258, 0x25, 1, 1, 0, 0))
@@ -353,12 +353,12 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     if (!M_4A4570(this, &field_818, 0x25af, 0x18d, 0x36, 0x64, 0x1e, 0, 0, 1, 0))
         return;
     field_818->SetAlign_4BB9E0(0, 2);
-    field_b90 = new T51E7F0Entry("btnmain.shp", 0xcb60);
+    field_b90 = new TShape("btnmain.shp", 0xcb60);
     if (!M_4A3D40(this, &field_d2c, -1, 0, 0x12c, 0x1ea, 0x25, 0x25, 0, 0, 0))
         return;
     field_d2c->SetInt_5AED50(9);
     field_d2c->M_4AF360(field_b90, 0x10, 0, 0, 1, 0);
-    ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_d2c, 0x7606, -1);
+    ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_d2c, 0x7606, -1);
 
     for (i = 0; i < 8; i++) {
         int y;
@@ -375,7 +375,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         }
         field_9a0[i]->M_4B1B10(1);
         field_9a0[i]->M_4B1B40(0);
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9a0[i], 0x75f9, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_9a0[i], 0x75f9, -1);
         field_9a0[i]->Clear_4B2AD0();
         if (g_6645c4->Get9AA_4217C0()) {
             field_9a0[i]->AddString_4B2940(0x25d3, 4);
@@ -413,7 +413,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_9c0[i]->SetTextColors_4B1AB0(field_348, field_34C);
         field_9c0[i]->M_4B1AE0(field_350);
         field_9c0[i]->M_4B1B40(0);
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9c0[i], 0x75fa, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_9c0[i], 0x75fa, -1);
         field_9c0[i]->Clear_4B2AD0();
         field_9c0[i]->M_4B27F0(1);
         for (k = 1; k <= 13; k++)
@@ -426,19 +426,19 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_9e0[i]->SetTextColors_4B1AB0(field_348, field_34C);
         field_9e0[i]->M_4B1AE0(field_350);
         field_9e0[i]->M_4B1B40(0);
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_9e0[i], 0x75fb, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_9e0[i], 0x75fb, -1);
         if (!M_4A3DE0(this, &field_960[i], g_662be0, 0, 0x16f, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_960[i], 0x7604, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_960[i], 0x7604, -1);
         { T4920Btn* p = field_960[i]; p->field_2d0 = 1; }
         if (!M_4A4830(this, &field_900[i], g_662be0, 0x16a, y, 0x28, 0x18, 0xb, 1, 1, 0))
             return;
         field_900[i]->SetAlign_4BB9E0(0, 0);
         field_900[i]->slot_05(0);
-        ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_900[i]);
+        ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_900[i]);
         if (!M_4A3D40(this, &field_980[i], 0x25b0, 0, 0x1c9, y, 0x1e, 0x18, 0xb, 0, 1))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_980[i], 0x7603, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_980[i], 0x7603, -1);
         field_980[i]->SetMultiState_4AF490(5);
         { T4920Btn* p = field_980[i]; p->field_2d0 = 1; }
         field_980[i]->SetTextColors_4AF800(1, field_330, field_334);
@@ -455,10 +455,10 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         field_840[i]->SetAlign_4BB9E0(0, 1);
         if (g_6645c4->Get9AA_4217C0())
-            ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_840[i]);
+            ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_840[i]);
         if (!M_4A4830(this, &field_860[i], g_662be0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_860[i]);
+        ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_860[i]);
         if (!M_4A4830(this, &field_880[i], g_662be0, 0x106, y, 0x64, 0x18, 0xb, 0, 0, 0))
             return;
         field_880[i]->SetAlign_4BB9E0(0, 1);
@@ -487,7 +487,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     if (g_6645c4->Get9A9_4217B0() || g_664520->IsHost_42D490()) {
         if (!M_4A3D40(this, &field_a10, 0x25d2, 0, 0x20d, 0x2d, 0xc8, 0x25, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a10, 0x75fc, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_a10, 0x75fc, -1);
     }
     if (!M_4A4830(this, &field_a14, g_662be0, 0x20d, 0x54, 0xdc, 0x44, 0xb, 0, 0, 1))
         return;
@@ -500,52 +500,52 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
             return;
         if (!M_4A4830(this, &field_a08, g_662be0, 0x23, 0x12f, 0x1c4, 0x88, 0xa, 0, 0, 0))
             return;
-        if (!((C_vt622060*)this)->M_4A55F0(&field_a0c, field_a08, 0x14))
+        if (!((TEasy_Panel*)this)->M_4A55F0(&field_a0c, field_a08, 0x14))
             return;
         if (!M_4A4CE0(this, &field_a00, g_662be0, 0xf7, 0, 0x23, 0x1bd, 0x1c4, 0x17, 0xa, 1, 0, 1))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a00, 0x75fe, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_a00, 0x75fe, -1);
         field_a08->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
                            field_328[4], field_328[5]);
-        ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_a08);
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_a08, 0x75fd, -1);
+        ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_a08);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_a08, 0x75fd, -1);
         field_a08->Clear_4BD5E0();
     }
     field_d34 = 0;
     if (g_6645c4->Get9A9_4217B0()) {
         if (!M_4A3D40(this, &field_ac8, 0x25ee, 0, 0x25, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ac8, 0x75ff, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ac8, 0x75ff, -1);
         SetCurrChild_4A1DD0(field_ac8);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0xd8, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ad4, 0x7532, -1);
     } else if (g_664520->IsHost_42D490()) {
         if (!M_4A4010(this, &field_adc, 0x25, 0x1e0, 0x25, 0x25, 0, 0))
             return;
         if (!M_4A4570(this, &field_ae4, 0x25bf, 0x4f, 0x1e0, 0x96, 0x25, 0, 0, 1, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_adc, 0x7602, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_adc, 0x7602, -1);
         if (!M_4A3D40(this, &field_ac8, 0x25ee, 0, 0x25, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ac8, 0x7605, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ac8, 0x7605, -1);
         field_ac8->SetDisabled_4AF980(1);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0xd8, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ad4, 0x7532, -1);
         if (!M_4A3D40(this, &field_d28, 0x25ef, 0, 0x157, 0x1ea, 0x25, 0x25, 0xb, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_d28, 0x7601, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_d28, 0x7601, -1);
         g_664520->SetMyReadiness_42F3E0(0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     } else {
         if (!M_4A4010(this, &field_adc, 0x25, 0x1e0, 0x25, 0x25, 0, 0))
             return;
         if (!M_4A4570(this, &field_ae4, 0x25bf, 0x4f, 0x1e0, 0x96, 0x25, 0, 0, 1, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_adc, 0x7602, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_adc, 0x7602, -1);
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0x7e, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
-        ((C_vt622060*)this)->M_4A6520((C_vt621F6C*)field_ad4, 0x7532, -1);
+        ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ad4, 0x7532, -1);
     }
     if (!M_4A3D40(this, &field_ae0, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
         return;
@@ -578,7 +578,7 @@ public:
     void Other_4f6080();
 };
 MATCH_FUNC(0x4F5A90)
-C_vt6258F8* C_vt6258F8::D_4F5A90(int flags)
+TRIBE_Screen_MP_Setup* TRIBE_Screen_MP_Setup::D_4F5A90(int flags)
 {
     ((Td4f6080*)this)->Other_4f6080();
     if (flags & 1)
@@ -603,90 +603,90 @@ public:
 };
 class C_vt6258F8_4F6080 : public SdBase4F6080 {
 public:
-    C_vt621F6C* title_7f8;        // +0x7F8
-    C_vt621F6C* field_7fc;
-    C_vt621F6C* field_800;
-    C_vt621F6C* field_804;
-    C_vt621F6C* field_808;
-    C_vt621F6C* field_80c;
-    C_vt621F6C* field_810;
-    C_vt621F6C* field_814;
-    C_vt621F6C* field_818;
+    TPanel* title_7f8;        // +0x7F8
+    TPanel* field_7fc;
+    TPanel* field_800;
+    TPanel* field_804;
+    TPanel* field_808;
+    TPanel* field_80c;
+    TPanel* field_810;
+    TPanel* field_814;
+    TPanel* field_818;
     char pad_81c[0x840 - 0x81c];
-    C_vt621F6C* name_label_840[8];
-    C_vt621F6C* ai_list_860[8];
-    C_vt621F6C* civ_label_880[8];
-    C_vt621F6C* field_8a0[8];
-    C_vt621F6C* cd_label_8c0[8];
-    C_vt621F6C* field_8e0[8];
-    C_vt621F6C* color_label_900[8];
-    C_vt621F6C* team_label_920[8];
-    C_vt621F6C* percent_940[8];
-    C_vt621F6C* color_btn_960[8];
-    C_vt621F6C* team_btn_980[8];
-    C_vt621F6C* player_drop_9a0[8];
-    C_vt621F6C* civ_drop_9c0[8];
-    C_vt621F6C* field_9e0[8];
-    C_vt621F6C* chat_input_a00;   // +0xA00
-    C_vt621F6C* field_a04;
-    C_vt621F6C* chat_a08;
-    C_vt621F6C* field_a0c;
-    C_vt621F6C* settings_btn_a10;
-    C_vt621F6C* info_text_a14;
-    C_vt621F6C* field_a18;
-    C_vt621F6C* summary_a1c[20];  // +0xA1C
-    C_vt621F6C* field_a6c[20];    // +0xA6C
-    C_vt621F6C* other_players_lbl_abc;   // +0xABC
-    C_vt621F6C* other_players_ac0;
-    C_vt621F6C* field_ac4;
-    C_vt621F6C* start_btn_ac8;
-    C_vt621F6C* field_acc;
-    C_vt621F6C* field_ad0;
-    C_vt621F6C* cancel_btn_ad4;
-    C_vt621F6C* field_ad8;
-    C_vt621F6C* ready_btn_adc;
-    C_vt621F6C* close_btn_ae0;
-    C_vt621F6C* field_ae4;
-    C_vt621F6C* game_type_lbl_ae8;   // +0xAE8 label/drop-down pairs
-    C_vt621F6C* game_type_aec;
-    C_vt621F6C* map_type_lbl_af0;
-    C_vt621F6C* map_type_af4;
-    C_vt621F6C* map_size_lbl_af8;
-    C_vt621F6C* map_size_afc;
-    C_vt621F6C* difficulty_lbl_b00;
-    C_vt621F6C* difficulty_b04;
-    C_vt621F6C* resources_lbl_b08;
-    C_vt621F6C* resources_b0c;
-    C_vt621F6C* start_age_lbl_b10;
-    C_vt621F6C* start_age_b14;
-    C_vt621F6C* population_lbl_b18;
-    C_vt621F6C* population_b1c;
-    C_vt621F6C* victory_lbl_b20;
-    C_vt621F6C* victory_b24;
-    C_vt621F6C* score_lbl_b28;
-    C_vt621F6C* score_b2c;
-    C_vt621F6C* time_lbl_b30;
-    C_vt621F6C* time_b34;
-    C_vt621F6C* check_b38[5];     // +0xB38 check buttons
-    C_vt621F6C* check_lbl_b4c[5]; // +0xB4C their labels
-    C_vt621F6C* game_speed_lbl_b60;
-    C_vt621F6C* game_speed_b64;
-    C_vt621F6C* reveal_map_lbl_b68;
-    C_vt621F6C* reveal_map_b6c;
-    C_vt621F6C* lock_speed_lbl_b70;
-    C_vt621F6C* lock_speed_b74;
-    C_vt621F6C* lock_teams_lbl_b78;
-    C_vt621F6C* lock_teams_b7c;
-    C_vt621F6C* record_lbl_b80;
-    C_vt621F6C* record_b84;
+    TPanel* name_label_840[8];
+    TPanel* ai_list_860[8];
+    TPanel* civ_label_880[8];
+    TPanel* field_8a0[8];
+    TPanel* cd_label_8c0[8];
+    TPanel* field_8e0[8];
+    TPanel* color_label_900[8];
+    TPanel* team_label_920[8];
+    TPanel* percent_940[8];
+    TPanel* color_btn_960[8];
+    TPanel* team_btn_980[8];
+    TPanel* player_drop_9a0[8];
+    TPanel* civ_drop_9c0[8];
+    TPanel* field_9e0[8];
+    TPanel* chat_input_a00;   // +0xA00
+    TPanel* field_a04;
+    TPanel* chat_a08;
+    TPanel* field_a0c;
+    TPanel* settings_btn_a10;
+    TPanel* info_text_a14;
+    TPanel* field_a18;
+    TPanel* summary_a1c[20];  // +0xA1C
+    TPanel* field_a6c[20];    // +0xA6C
+    TPanel* other_players_lbl_abc;   // +0xABC
+    TPanel* other_players_ac0;
+    TPanel* field_ac4;
+    TPanel* start_btn_ac8;
+    TPanel* field_acc;
+    TPanel* field_ad0;
+    TPanel* cancel_btn_ad4;
+    TPanel* field_ad8;
+    TPanel* ready_btn_adc;
+    TPanel* close_btn_ae0;
+    TPanel* field_ae4;
+    TPanel* game_type_lbl_ae8;   // +0xAE8 label/drop-down pairs
+    TPanel* game_type_aec;
+    TPanel* map_type_lbl_af0;
+    TPanel* map_type_af4;
+    TPanel* map_size_lbl_af8;
+    TPanel* map_size_afc;
+    TPanel* difficulty_lbl_b00;
+    TPanel* difficulty_b04;
+    TPanel* resources_lbl_b08;
+    TPanel* resources_b0c;
+    TPanel* start_age_lbl_b10;
+    TPanel* start_age_b14;
+    TPanel* population_lbl_b18;
+    TPanel* population_b1c;
+    TPanel* victory_lbl_b20;
+    TPanel* victory_b24;
+    TPanel* score_lbl_b28;
+    TPanel* score_b2c;
+    TPanel* time_lbl_b30;
+    TPanel* time_b34;
+    TPanel* check_b38[5];     // +0xB38 check buttons
+    TPanel* check_lbl_b4c[5]; // +0xB4C their labels
+    TPanel* game_speed_lbl_b60;
+    TPanel* game_speed_b64;
+    TPanel* reveal_map_lbl_b68;
+    TPanel* reveal_map_b6c;
+    TPanel* lock_speed_lbl_b70;
+    TPanel* lock_speed_b74;
+    TPanel* lock_teams_lbl_b78;
+    TPanel* lock_teams_b7c;
+    TPanel* record_lbl_b80;
+    TPanel* record_b84;
     char pad_b88[0xb90 - 0xb88];
-    T51E7F0Entry* shapes_b90;     // +0xB90 button shapes
+    TShape* shapes_b90;     // +0xB90 button shapes
     char pad_b94[0xd18 - 0xb94];
     T6258Deletable* player_table_d18;   // +0xD18
     char pad_d1c[0xd28 - 0xd1c];
-    C_vt621F6C* ip_btn_d28;       // +0xD28
-    C_vt621F6C* tech_tree_btn_d2c;
-    C_vt621F6C* reset_btn_d30;
+    TPanel* ip_btn_d28;       // +0xD28
+    TPanel* tech_tree_btn_d2c;
+    TPanel* reset_btn_d30;
     virtual void Vt_00();
     ~C_vt6258F8_4F6080();
 };
@@ -803,10 +803,10 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
 // 0x4F6B70 — stop a running launch countdown: re-enable the start button,
 // reset via slot 92 and broadcast the abort (a 1: 0x29A, a 2: 0x29B).
 MATCH_FUNC(0x4F6B70)
-void C_vt6258F8::StopCountdown_4F6B70(int a)
+void TRIBE_Screen_MP_Setup::StopCountdown_4F6B70(int a)
 {
     if (g_664520->IsHost_42D490() && countdown_end_dac) {
-        ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(0);
+        ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
         UpdateControls_4FE3B0(0);
         if (a == 1)
             Countdown_4F6BE0(0x29a);
@@ -827,7 +827,7 @@ struct T4F6BE0Msg {
     int pad_0c;
 };
 MATCH_FUNC(0x4F6BE0)
-void C_vt6258F8::Countdown_4F6BE0(int code)
+void TRIBE_Screen_MP_Setup::Countdown_4F6BE0(int code)
 {
     T4F6BE0Msg msg;
     sub_4378C0(g_664520->log_160c, 1, "Sending countdown message: secstillstart", code);
@@ -851,7 +851,7 @@ void C_vt6258F8::Countdown_4F6BE0(int code)
 // local view kept: the tech tree screen class (ctor 0x44F1D0) is TU-local in gfx/C_TribeTechHelpScreen.cpp
 class T6258TechTree {
 public:
-    T6258TechTree(C_vt6258F8* parent, void* player, int civ);   // 0x44F1D0
+    T6258TechTree(TRIBE_Screen_MP_Setup* parent, void* player, int civ);   // 0x44F1D0
     virtual void Destroy_00(int flags);
     char pad_04[0xdc - 4];
     int field_dc;                 // +0xDC error flag
@@ -863,7 +863,7 @@ class T6258ScnScreen { public: T6258ScnScreen(); char pad[0x854]; };
 class T6258Dialog { public: virtual void Destroy_00(int flags); };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F6C50)
-int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
+int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2)
 {
     if (who) {
         if (who->Get_4A2060()
@@ -877,18 +877,18 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                 if (g_664520->IsHost_42D490())
                     g_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else {
-                C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+                TSound_Driver* snd = g_6645c4->soundManager_90;
                 void* mus = g_6645c4->soundSystem_80;
                 if (snd || mus) {
                     int vol = -10000;
                     if (mus)
-                        vol = ((C_vt621F6C*)mus)->Get_4A2060();
+                        vol = ((TPanel*)mus)->Get_4A2060();
                     if (!music_pending_7e4 && vol > -9000) {
                         notify_who_7e8 = who;
                         notify_code_7ec = 1;
                         notify_id1_7f0 = id1;
                         notify_id2_7f4 = id2;
-                        ((C_vt6256F8*)this)->PlayCivMusic_4F6610();
+                        ((TRIBE_Screen_MP_Setup_Load*)this)->PlayCivMusic_4F6610();
                         music_pending_7e4 = 1;
                         return 1;
                     }
@@ -898,7 +898,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
             }
             music_pending_7e4 = 0;
             if (!LaunchCheck_4F8000(1) && g_664520->IsHost_42D490())
-                ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(0);
+                ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
             return 1;
         }
         if (who == ready_btn_adc && code == 1) {
@@ -906,19 +906,19 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                 UpdateControls_4FE3B0(0);
                 field_d9c = 1;
             }
-            if (((C_pnl_btn*)ready_btn_adc)->GetState_4AF9F0()) {
+            if (((TButtonPanel*)ready_btn_adc)->GetState_4AF9F0()) {
                 if (g_664520->IsReceiving_431740() || g_664520->IsSending_431750()) {
-                    ((C_pnl_btn*)ready_btn_adc)->SetState_F4(0);
+                    ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     MessageBox_4A5D40(GetString_4A2180(0x263b), 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
                 if (g_664520->field_475c) {
-                    ((C_pnl_btn*)ready_btn_adc)->SetState_F4(0);
+                    ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     MessageBoxId_4A5CE0(0x3341, 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
                 if (field_db8 && !field_db4) {
-                    ((C_pnl_btn*)ready_btn_adc)->SetState_F4(0);
+                    ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     MessageBox_4A5D40(GetString_4A2180(0x2f50), 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
@@ -929,7 +929,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                         g_664520->SetMyReadiness_42F3E0(1, 0, 0, 0, 0, 0, 0, 0, 0, 1);
                     } else {
                         if ((unsigned char)g_6645c4->Get_421880(0) != g_64d4ac) {
-                            ((C_pnl_btn*)ready_btn_adc)->SetState_F4(0);
+                            ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                             MessageBox_4A5D40(GetString_4A2180(0x25e3), 0, 0x1c2, 0x64, 1);
                             return 1;
                         }
@@ -955,7 +955,7 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                     RefreshPlayers_4FAB10();
                     UpdateControls_4FE3B0(0);
                 } else {
-                    ((C_pnl_btn*)ready_btn_adc)->SetState_F4(0);
+                    ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     if (((C_vt61C62C*)g_664520)->M_409A10())
                         MessageBox_4A5D40(GetString_4A2180(0x25f4), 0, 0x1c2, 0x64, 1);
                     else
@@ -974,8 +974,8 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
             StopCountdown_4F6B70(1);
             tech_tree_btn_d2c->SetDisabled_4AF980(ready_d34);
             if (g_664520->IsHost_42D490()) {
-                ((C_pnl_btn*)settings_btn_a10)->SetDisabled_4AF980(ready_d34);
-                ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(ready_d34 == 0);
+                ((TButtonPanel*)settings_btn_a10)->SetDisabled_4AF980(ready_d34);
+                ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(ready_d34 == 0);
                 g_6645c4->slot_019();
                 settings_dirty_d88 = 0;
             }
@@ -1074,20 +1074,20 @@ int C_vt6258F8::Notify_4F6C50(C_vt621F6C* who, int code, int id1, int id2)
                 }
             }
         }
-        if (who == chat_input_a00 && code == 0 && ((C_pnl_edit*)chat_input_a00)->GetText_4B32E0()
-            && *((C_pnl_edit*)chat_input_a00)->GetText_4B32E0()) {
-            if (*((C_pnl_edit*)chat_input_a00)->GetText_4B32E0() == ';') {
+        if (who == chat_input_a00 && code == 0 && ((TEditPanel*)chat_input_a00)->GetText_4B32E0()
+            && *((TEditPanel*)chat_input_a00)->GetText_4B32E0()) {
+            if (*((TEditPanel*)chat_input_a00)->GetText_4B32E0() == ';') {
                 for (int i = 0; i < 8; i++) {
                     if (team_btn_980[i]->GetState_4AF9F0() + 1 == team_btn_980[g_664520->GetMe_42D470() - 1]->GetState_4AF9F0() + 1)
                         g_664524->SetChatTo_422D50(i + 1, 1);
                     else
                         g_664524->SetChatTo_422D50(i + 1, 0);
                 }
-                g_664520->ChatToSelected_42A630((int)((C_pnl_edit*)chat_input_a00)->GetText_4B32E0());
+                g_664520->ChatToSelected_42A630((int)((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             } else {
-                g_664520->ChatToAll_42A6A0(((C_pnl_edit*)chat_input_a00)->GetText_4B32E0());
+                g_664520->ChatToAll_42A6A0(((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             }
-            ((C_pnl_edit*)chat_input_a00)->SetText_4B3160(g_662be0);
+            ((TEditPanel*)chat_input_a00)->SetText_4B3160(g_662be0);
             return 1;
         }
         if (who == game_type_aec && code == 0) {
@@ -1284,7 +1284,7 @@ typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
 // `jmp` after that loop's `mov ebp,[teams]`); ours keeps it inline. `st != 2` / `st == 4` first /
 // `continue` / switch forms: 7..24.
 WIP_FUNC(0x4F8000)
-int C_vt6258F8::LaunchCheck_4F8000(int a)
+int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
 {
     int used[8];
     char msg[256];
@@ -1419,7 +1419,7 @@ int C_vt6258F8::LaunchCheck_4F8000(int a)
         }
     }
     if (g_6645c4->Get9AA_4217C0() && a) {
-        ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(1);
+        ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(1);
         UpdateControls_4FE3B0(1);
         countdown_end_dac = timeGetTime();
         countdown_secs_db0 = 0;
@@ -1432,7 +1432,7 @@ int C_vt6258F8::LaunchCheck_4F8000(int a)
 // human (state 2/4) a random free colour (first free one as fallback).
 extern int __cdecl rand_5FCA45();
 MATCH_FUNC(0x4F8D70)
-void C_vt6258F8::RandomColors_4F8D70()
+void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
 {
     int pick = 0;
     int free_cnt = 0;
@@ -1485,13 +1485,13 @@ void C_vt6258F8::RandomColors_4F8D70()
 // 0x4F8EE0 — show our host names/addresses (0x423670 resolver) in an
 // "IPDialog" message box, or string 0x238D when there are none.
 #include "game/C_cluster_423670.hpp"
-class T4F8EE0Ip : public C_cluster_423670 {   // local view kept: real ctor (0x423670) / dtor (0x4237B0) for the new/delete EH state
+class T4F8EE0Ip : public TLocalAddressList {   // local view kept: real ctor (0x423670) / dtor (0x4237B0) for the new/delete EH state
 public:
-    T4F8EE0Ip(C_global_66451C* owner);
+    T4F8EE0Ip(TCommunications_Handler* owner);
     ~T4F8EE0Ip();
 };
 MATCH_FUNC(0x4F8EE0)
-void C_vt6258F8::ShowIP_4F8EE0()
+void TRIBE_Screen_MP_Setup::ShowIP_4F8EE0()
 {
     char text[0x400];
     char line[0x100];
@@ -1540,7 +1540,7 @@ public:
     char pad_e0[0x7f0 - 0xe0];
 };
 MATCH_FUNC(0x4F9170)
-int C_vt6258F8::Cancel_4F9170(int a)
+int TRIBE_Screen_MP_Setup::Cancel_4F9170(int a)
 {
     sub_4378C0(*(int*)pad_da0, 8, "cancelScreen()");
     if (g_6645c4->Get9A9_4217B0()) {
@@ -1569,7 +1569,7 @@ int C_vt6258F8::Cancel_4F9170(int a)
         } else if (!g_664520->IsHost_42D490() && !ignore_commands_da8) {
             ignore_commands_da8 = 1;
             sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - !lobbyTimeout");
-            if ((C_vt6258F8*)g_66EA48.GetCurrentPanel_49F620() != this) {
+            if ((TRIBE_Screen_MP_Setup*)g_66EA48.GetCurrentPanel_49F620() != this) {
                 T4F9170Err* e = new T4F9170Err;
                 if (e && !e->field_dc) {
                     ((S4FFE00*)e)->SetTextId_4FFE00(0x96a);
@@ -1578,7 +1578,7 @@ int C_vt6258F8::Cancel_4F9170(int a)
                     return 1;
                 }
             } else {
-                C_vt622060* cur = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
+                TEasy_Panel* cur = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
                 if (cur)
                     cur->MessageBoxId_4A5CE0(0x25ca, (int)"SessionCancelledOKDialog", 0x1c2, 0x64, 1);
             }
@@ -1600,7 +1600,7 @@ int C_vt6258F8::Cancel_4F9170(int a)
 // 0x4F9480 — append a chat line (dropping the oldest at 100), optionally
 // colour it, and keep the list scrolled to the end if it was there.
 MATCH_FUNC(0x4F9480)
-void C_vt6258F8::AddChat_4F9480(int name, int a2)
+void TRIBE_Screen_MP_Setup::AddChat_4F9480(int name, int a2)
 {
     int n = chat_a08->GetLineCount_4BCE40();
     int at_end;
@@ -1622,20 +1622,20 @@ void C_vt6258F8::AddChat_4F9480(int name, int a2)
 // "starting in %d", else "starting"; scroll the chat to the end, and at 10
 // (our civ's theme) or -1 (the countdown stream) play the music.
 MATCH_FUNC(0x4F9520)
-void C_vt6258F8::ShowCountdown_4F9520(int secs)
+void TRIBE_Screen_MP_Setup::ShowCountdown_4F9520(int secs)
 {
     char path[260];
     char text[1024];
     sub_4378C0(g_664520->log_160c, 5, "showCountdown() - timeTillStart %d", secs);
     if (secs == 0x29a) {
         if (g_664520->IsHost_42D490())
-            ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(0);
+            ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
         UpdateControls_4FE3B0(0);
         sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4d));
         AddChat_4F9480((int)text, 1);
     } else if (secs == 0x29b) {
         if (g_664520->IsHost_42D490())
-            ((C_pnl_btn*)start_btn_ac8)->SetDisabled_4AF980(0);
+            ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
         UpdateControls_4FE3B0(0);
         sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x333a));
         AddChat_4F9480((int)text, 1);
@@ -1678,7 +1678,7 @@ void C_vt6258F8::ShowCountdown_4F9520(int secs)
                 default: return;
                 }
             }
-            C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+            TSound_Driver* snd = g_6645c4->soundManager_90;
             sound_b9c = snd->LoadEx_521090((int)path, 1, 0, 6);
             g_6645c4->soundManager_90->Play_5215F0(sound_b9c);
         }
@@ -1748,7 +1748,7 @@ void T4F9890::M_4F9890(int id, int player, int arg)
 // slot of 0x42F540 is unsigned (keeps `slot - 1` from being CSE'd, which
 // also fixes the frame layout).
 MATCH_FUNC(0x4F9AE0)
-int C_vt6258F8::UserCommand_4F9AE0(unsigned msg, int arg)
+int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
 {
     if (ignore_commands_da8 == 0) {
         sub_4378C0(g_669558, "$$$ USER_COMMAND: (%d,%d)", msg, arg);
@@ -2058,7 +2058,7 @@ int C_vt6258F8::UserCommand_4F9AE0(unsigned msg, int arg)
 // 0x4FAB10 — slot +0x15C: refresh the per-player rows (host: resolve
 // duplicate colours first), then hide the unused rows.
 MATCH_FUNC(0x4FAB10)
-void C_vt6258F8::RefreshPlayers_4FAB10()
+void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
 {
 #ifndef MATCHED_NATIVE
     int sent = 0;
@@ -2249,7 +2249,7 @@ void C_vt6258F8::RefreshPlayers_4FAB10()
 
 // 0x4FB4D0 — 0x4F9480 for the name of chat/player slot a.
 MATCH_FUNC(0x4FB4D0)
-void C_vt6258F8::AddChatName_4FB4D0(int a)
+void TRIBE_Screen_MP_Setup::AddChatName_4FB4D0(int a)
 {
     AddChat_4F9480(g_664524->GetLine_422CE0(a), 0);
 }
@@ -2260,7 +2260,7 @@ void C_vt6258F8::AddChatName_4FB4D0(int a)
 // declaration order) and +0xD1C = 0 is stored before the two `= 8` stores;
 // then the 8 is no longer CSE'd into ebx (Scripts/permute.py).
 MATCH_FUNC(0x4FB500)
-void C_vt6258F8::UpdateSummary_4FB500()
+void TRIBE_Screen_MP_Setup::UpdateSummary_4FB500()
 {
 #ifndef MATCHED_NATIVE
     if (g_664520->IsSending_431750() || g_664520->IsReceiving_431740()) {
@@ -2530,7 +2530,7 @@ reload:
 // 0x4FC310 — ask whether to kick player: remember the player, format string
 // 0x25C8 with the player's name and open the "Kick Dialog" yes/no box.
 MATCH_FUNC(0x4FC310)
-void C_vt6258F8::AskKick_4FC310(int player)
+void TRIBE_Screen_MP_Setup::AskKick_4FC310(int player)
 {
     char buf[256];
     kick_player_ba4 = player;
@@ -2542,10 +2542,10 @@ void C_vt6258F8::AskKick_4FC310(int player)
 // 0x25CA on the current screen.
 #include "ui/C_cluster_49F630.hpp"
 MATCH_FUNC(0x4FC370)
-void C_vt6258F8::CancelMessage_4FC370(int a)
+void TRIBE_Screen_MP_Setup::CancelMessage_4FC370(int a)
 {
     if (!Cancel_4F9170(0)) {
-        C_vt622060* cur = (C_vt622060*)g_66EA48.GetCurrentPanel_49F620();
+        TEasy_Panel* cur = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
         if (cur)
             cur->MessageBoxId_4A5CE0(a ? 0x25c9 : 0x25ca, 0, 0x1c2, 0x64, 1);
     }
@@ -2555,9 +2555,9 @@ void C_vt6258F8::CancelMessage_4FC370(int a)
 // ac8; otherwise a00 first, then (ac8, ad4, a10) when a10 exists, else
 // (adc, ad4), and focus a00.
 MATCH_FUNC(0x4FC3B0)
-void C_vt6258F8::SetTabRing_4FC3B0()
+void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
 {
-    C_vt621F6C* list[4];
+    TPanel* list[4];
     if (g_6645c4->Get9A9_4217B0()) {
         list[0] = start_btn_ac8;
         list[1] = cancel_btn_ad4;
@@ -2585,7 +2585,7 @@ void C_vt6258F8::SetTabRing_4FC3B0()
 // player slots, moving the first human-controlled entry to slot 0; without a
 // scenario just number the slots. Then reset the comm player states.
 MATCH_FUNC(0x4FC490)
-void C_vt6258F8::CopyPlayerSetup_4FC490()
+void TRIBE_Screen_MP_Setup::CopyPlayerSetup_4FC490()
 {
     if (g_6645c4->Get928_421760()) {
         int first = -1;
@@ -2635,7 +2635,7 @@ void C_vt6258F8::CopyPlayerSetup_4FC490()
 // 1..8 (only the scenario's active, human-controlled ones in single-player
 // scenario mode) and their colours.
 MATCH_FUNC(0x4FC680)
-void C_vt6258F8::FillColorButtons_4FC680()
+void TRIBE_Screen_MP_Setup::FillColorButtons_4FC680()
 {
     for (int k = 0; k < 8; k++) {
         int i = 0;
@@ -2672,7 +2672,7 @@ void C_vt6258F8::FillColorButtons_4FC680()
 // multiplayer / scenario modes), the check-button rows, and hide the +0xA1C
 // panels and +0xA10.
 MATCH_FUNC(0x4FC7D0)
-void C_vt6258F8::CreateOptionRows_4FC7D0()
+void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
 {
     int y = 0x54;
     if (!slot_72(this, &title_810, 0x25d2, 0x1fc, 0x32, 0xa8, 0x1e, 0, 1, 1, 0))
@@ -2862,7 +2862,7 @@ void C_vt6258F8::CreateOptionRows_4FC7D0()
 // 0x4FD4A0 — fill the setup drop-downs with their entries and select the
 // current game settings; set the check buttons from the game object.
 MATCH_FUNC(0x4FD4A0)
-void C_vt6258F8::FillOptions_4FD4A0()
+void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
 {
     char num1[16];
     char num2[16];
@@ -3053,7 +3053,7 @@ extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two 
 // (`cmp eax,8` before `mov edx,eax`); do-while/for(;;)-break/c++/int-long-unsigned v and c/`c = *&v`/
 // `int* pc` forms: 2..6.
 WIP_FUNC(0x4F8710)
-int C_vt6258F8::Launch_4F8710()
+int TRIBE_Screen_MP_Setup::Launch_4F8710()
 {
     int ready = 0;
     char flag;
@@ -3253,7 +3253,7 @@ int C_vt6258F8::Launch_4F8710()
 // name for a multiplayer one, then refill the drop-downs (0x4FD4A0) and the
 // summary (0x4FB500).
 MATCH_FUNC(0x4FDEA0)
-void C_vt6258F8::ResetSettings_4FDEA0()
+void TRIBE_Screen_MP_Setup::ResetSettings_4FDEA0()
 {
     g_6645c4->Set9D0_421B60(0);
     g_6645c4->Set9AE_421B40(0);
@@ -3358,7 +3358,7 @@ static inline int Get4FE070(T4FF020Settings* s)
     return src->GetSettings_434530(s);
 }
 MATCH_FUNC(0x4FE070)
-void C_vt6258F8::UpdateResetButton_4FE070()
+void TRIBE_Screen_MP_Setup::UpdateResetButton_4FE070()
 {
     T4FF020Settings s;
     if (g_664520->IsHost_42D490()) {
@@ -3392,11 +3392,11 @@ ok:
 // 0x4FE3B0 — show/hide and enable the setup controls for the current
 // multiplayer role (a1 = force read-only).
 MATCH_FUNC(0x4FE3B0)
-void C_vt6258F8::UpdateControls_4FE3B0(int a1)
+void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
 {
     if (g_6645c4->Get9AA_4217C0() && (g_664520->IsSending_431750() || g_664520->IsReceiving_431740())) {
         if (ready_d34) {
-            ((C_pnl_btn*)ready_btn_adc)->SetState_F4(0);
+            ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
             g_664520->SetMyReadiness_42F3E0(0, 0, 0, g_664520->IsHost_42D490() ? 0 : g_6645c4->CheckCD_41F0C0(0) + 1,
                                0, 0, 0, 0, 2, 0xe);
             ready_d34 = 0;
@@ -3587,7 +3587,7 @@ void C_vt6258F8::UpdateControls_4FE3B0(int a1)
         lock_speed_b74->SetInt_5AED50(style);
         all_techs_b44->SetInt_5AED50(style);
         allow_cheats_b48->SetInt_5AED50(style);
-        ((C_pnl_btn*)reset_btn_d30)->SetDisabled_4AF980(ready_d34);
+        ((TButtonPanel*)reset_btn_d30)->SetDisabled_4AF980(ready_d34);
     }
     ReadSettings_4FF020();
 }
@@ -3598,12 +3598,12 @@ void C_vt6258F8::UpdateControls_4FE3B0(int a1)
 // update (slot +0x4C) and clear the dirty flag. Speeds are float bits
 // (1.0f/1.5f/2.0f) through the int setters.
 MATCH_FUNC(0x4FED00)
-void C_vt6258F8::StoreSettings_4FED00()
+void TRIBE_Screen_MP_Setup::StoreSettings_4FED00()
 {
     if (g_6645c4->Get9AA_4217C0()) {
         if (game_type_aec->M_4B2A90() == 3) {
             g_6645c4->Set928_421A60(1);
-            g_6645c4->M_421A80((char*)((C_pnl_lst*)info_text_a14)->GetCurLineValue_4BD490());
+            g_6645c4->M_421A80((char*)((TListPanel*)info_text_a14)->GetCurLineValue_4BD490());
         } else {
             g_6645c4->Set928_421A60(0);
             g_6645c4->M_421A80(g_662be0);
@@ -3691,7 +3691,7 @@ void C_vt6258F8::StoreSettings_4FED00()
 // (docs/matching.md "SIB base/index order"); the population switch has an
 // explicit case 75 (the original's jump table has its own entry for it).
 MATCH_FUNC(0x4FF020)
-void C_vt6258F8::ReadSettings_4FF020()
+void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
 {
     T4FF020Settings s;
     Init4FE070(&s);
@@ -3703,7 +3703,7 @@ void C_vt6258F8::ReadSettings_4FF020()
         g_6645c4->SetByte_5BB180(1);
 
     if (s.civs_set_0f) {
-        C_vt622744** p = civ_drop_9c0;
+        TDropDownPanel** p = civ_drop_9c0;
         for (int n = 8; n; n--, p++) {
             int v = (*p)->M_4B2A90();
             (*p)->Clear_4B2AD0();

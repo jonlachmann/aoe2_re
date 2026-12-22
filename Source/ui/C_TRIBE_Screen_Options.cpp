@@ -83,20 +83,20 @@ public:
     void SetF8_4A3410(int a, int b);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
-    int M_4A4570(void* parent, C_vt621F6C** out, int id, int x, int y, int w, int h,
+    int M_4A4570(void* parent, TPanel** out, int id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A3D40(void* parent, C_vt621F6C** out, int id, int a4, int x, int y, int w,
+    int M_4A3D40(void* parent, TPanel** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    int M_4A3DE0(void* parent, C_vt621F6C** out, char* text, int a4, int x, int y, int w,
+    int M_4A3DE0(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    int M_4A4830(void* parent, C_vt621F6C** out, char* text, int a4, int x, int y, int w,
+    int M_4A4830(void* parent, TPanel** out, char* text, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    int CreateList_4A5230(void* parent, C_vt621F6C** out, int x, int y, int w, int h, int font);
-    int M_4A55F0(C_vt621F6C** out, C_vt621F6C* list, int w);
-    void SetInt_4A6500(C_vt621F6C* p);
-    void M_4A6520(C_vt621F6C* child, int id, int a3);
-    void SetCurrChild_4A1DD0(C_vt621F6C* p);
-    void M_4A1FF0(C_vt621F6C** list, short n);
+    int CreateList_4A5230(void* parent, TPanel** out, int x, int y, int w, int h, int font);
+    int M_4A55F0(TPanel** out, TPanel* list, int w);
+    void SetInt_4A6500(TPanel* p);
+    void M_4A6520(TPanel* child, int id, int a3);
+    void SetCurrChild_4A1DD0(TPanel* p);
+    void M_4A1FF0(TPanel** list, short n);
     char pad_04[0x14 - 4];
     int field_14;                 // +0x14
     int field_18;                 // +0x18
@@ -115,20 +115,20 @@ public:
     int mode_7e4;                 // +0x7E4
     unsigned char waiting_7e8;    // +0x7E8
     char pad_7e9[3];
-    C_vt621F6C* title_7ec;        // +0x7EC
-    C_vt621F6C* info_7f0;         // +0x7F0
-    C_vt621F6C* field_7f4;        // +0x7F4
-    C_vt621F6C* field_7f8;        // +0x7F8
-    C_vt621F6C* btn_7fc[5];       // +0x7FC back + 4 tabs
-    C_vt621F6C* field_810;        // +0x810
-    C_vt621F6C* field_814;        // +0x814
-    C_vt621F6C* group_lbl_818;    // +0x818
-    C_vt621F6C* group_list_81c;   // +0x81C
-    C_vt621F6C* group_bar_820;    // +0x820
-    C_vt621F6C* key_lbl_824;      // +0x824
-    C_vt621F6C* key_list_828;     // +0x828
-    C_vt621F6C* key_bar_82c;      // +0x82C
-    C_vt621F6C* note_830;         // +0x830
+    TPanel* title_7ec;        // +0x7EC
+    TPanel* info_7f0;         // +0x7F0
+    TPanel* field_7f4;        // +0x7F4
+    TPanel* field_7f8;        // +0x7F8
+    TPanel* btn_7fc[5];       // +0x7FC back + 4 tabs
+    TPanel* field_810;        // +0x810
+    TPanel* field_814;        // +0x814
+    TPanel* group_lbl_818;    // +0x818
+    TPanel* group_list_81c;   // +0x81C
+    TPanel* group_bar_820;    // +0x820
+    TPanel* key_lbl_824;      // +0x824
+    TPanel* key_list_828;     // +0x828
+    TPanel* key_bar_82c;      // +0x82C
+    TPanel* note_830;         // +0x830
     unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
     char pad_835[3];
     int group_838;                // +0x838
@@ -147,7 +147,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
 MATCH_FUNC(0x503350)
 C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Options")
 {
-    C_vt621F6C* ring[7];
+    TPanel* ring[7];
     for (int k = 0; k < 5; k++)
         btn_7fc[k] = 0;
     field_814 = 0;
@@ -198,7 +198,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     btn_7fc[4]->slot_07(0x5f, 0x170, 0x104, 0x25);
     CTL503350(btn_7fc[2])->SetTextId_4AF720(0, 0x4d05);
     btn_7fc[2]->slot_07(0x7f, 0x21e, 0xbf, 0x25);
-    C_pnl_btn* back = (C_pnl_btn*)btn_7fc[2];
+    TButtonPanel* back = (TButtonPanel*)btn_7fc[2];
     back->hotkey_2a8 = 0x1b;
     back->hotkeyShift_2ac = 0;
     back->hotkeyCtrl_2b0 = 0;
@@ -326,8 +326,8 @@ public:
     T446EA0Panel* ok_830;         // +0x830
     T446EA0Pic* circle_834;       // +0x834
     T446EA0Pic* logos_838;        // +0x838
-    C_vt61EAD8_446EA0(C_vt621F6C* parent);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    C_vt61EAD8_446EA0(TPanel* parent);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     int Text_4A4830(void* parent, T446EA0Panel** out, char* text, int x, int y, int w, int h,
                     int font, int a9, int a10, int a11);
     int Label_4A4570(void* parent, T446EA0Panel** out, int id, int x, int y, int w, int h,
@@ -342,7 +342,7 @@ public:
     void SetCurrChild_4A1DD0(T446EA0Panel* child);
 };
 MATCH_FUNC(0x446EA0)
-C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(C_vt621F6C* parent) : B446EA0_4B0F30("About Dialog")
+C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dialog")
 {
     T446EA0Panel* list[2];
     TRect rect;
@@ -478,7 +478,7 @@ class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4
 // 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
 // open the credits screen; anything else goes to the panel_ez handler.
 MATCH_FUNC(0x447650)
-int C_vt61EAD8::Notify_447650(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt61EAD8::Notify_447650(TPanel* who, int code, int a3, int a4)
 {
     if (code == 1) {
         if (who == ok_830) {
@@ -543,45 +543,45 @@ public:
     int field_800;                // +0x800
     void* title_804;              // +0x804
     void* text_808[4];            // +0x808 game speed label + 3 captions
-    C_pnl_btn* speed_818[3];      // +0x818
+    TButtonPanel* speed_818[3];      // +0x818
     void* text_824[4];            // +0x824 mouse label + 3 captions
-    C_pnl_btn* mouse_834[3];      // +0x834
+    TButtonPanel* mouse_834[3];      // +0x834
     void* text_840[3];            // +0x840 sound label, low/high
-    C_pnl_scbr* sound_84c;        // +0x84C
+    TScrollBarPanel* sound_84c;        // +0x84C
     void* text_850[3];            // +0x850 music label, low/high
-    C_pnl_scbr* music_85c;        // +0x85C
+    TScrollBarPanel* music_85c;        // +0x85C
     void* text_860[3];            // +0x860 scroll label, low/high
-    C_pnl_scbr* scroll_86c;       // +0x86C
+    TScrollBarPanel* scroll_86c;       // +0x86C
     void* text_870[5];            // +0x870 screen size label + 3 captions
-    C_pnl_btn* size_884[4];       // +0x884
+    TButtonPanel* size_884[4];       // +0x884
     void* text_894[3];            // +0x894 hotkey label + 2 captions
-    C_pnl_btn* hotkey_8a0[2];     // +0x8A0
+    TButtonPanel* hotkey_8a0[2];     // +0x8A0
     void* text_8a8;               // +0x8A8
-    C_pnl_btn* check_8ac;         // +0x8AC
+    TButtonPanel* check_8ac;         // +0x8AC
     void* field_8b0[4];           // +0x8B0
     void* field_8c0[3];           // +0x8C0
-    C_pnl_btn* ok_8cc;            // +0x8CC
-    C_pnl_btn* cancel_8d0;        // +0x8D0
-    C_pnl_btn* help_8d4;          // +0x8D4
+    TButtonPanel* ok_8cc;            // +0x8CC
+    TButtonPanel* cancel_8d0;        // +0x8D0
+    TButtonPanel* help_8d4;          // +0x8D4
     int sound_8d8;                // +0x8D8
     int music_8dc;                // +0x8DC
     float speed_8e0;              // +0x8E0
     int scroll_8e4;               // +0x8E4
     int sound_8e8;                // +0x8E8
     int music_8ec;                // +0x8EC
-    C_vt61EEA0_447E00(int a1, C_vt621F6C* parent);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    C_vt61EEA0_447E00(int a1, TPanel* parent);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
     int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
-    int Button_4A4270(void* parent, C_pnl_btn** out, int x, int y, int w, int h, int a7, int a8);
-    int Check_4A4010(void* parent, C_pnl_btn** out, int x, int y, int w, int h, int a7, int a8);
-    int Scroll_4A5640(void* parent, C_pnl_scbr** out, int a3, int a4, int a5, int x, int y,
+    int Button_4A4270(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
+    int Check_4A4010(void* parent, TButtonPanel** out, int x, int y, int w, int h, int a7, int a8);
+    int Scroll_4A5640(void* parent, TScrollBarPanel** out, int a3, int a4, int a5, int x, int y,
                       int w, int h);
-    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
                    int h, int a9, int a10, int id);
-    void SetCurrChild_4A1DD0(C_pnl_btn* child);
-    void Link_4A1FF0(C_pnl_btn** list, short n);
+    void SetCurrChild_4A1DD0(TButtonPanel* child);
+    void Link_4A1FF0(TButtonPanel** list, short n);
     void SetInt_4A38F0(int v);
 };
 // Remaining: 2 instructions differ (mov edi,0x73 order vs lea ebx); tried y
@@ -590,7 +590,7 @@ public:
 // 2026-12-21 wave 4: the pair is scheduler window order (xor ebp / mov edi,0x73 / lea ebx all p 4.0, IL order);
 // &text_824 / mouse_834 / y spellings, self->, an m/t pointer local, != loop test: all 2.
 WIP_FUNC(0x447E00)
-C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
+C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     : B447E00_4B0F30("Config Dialog"), field_800(a1)
 {
     int i;
@@ -697,7 +697,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
     if (!Scroll_4A5640(this, &music_85c, 0x64, 0xa, 0x14, 0x140, 0x73, 0x14, 0x64))
         return;
     if (g_6645c4->soundSystem_80)
-        music_8dc = ((C_vt621F6C*)g_6645c4->soundSystem_80)->Get_4A2060() / -100;
+        music_8dc = ((TPanel*)g_6645c4->soundSystem_80)->Get_4A2060() / -100;
     else
         music_8dc = dflt;
     music_85c->SetPos_4B8B20(music_8dc);
@@ -769,11 +769,11 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
         size_884[2]->SelectRadio_4AF870();
         break;
     }
-    if (!((C_cluster_45DF20*)field_20->DrawSystem_0)->HasMode_45E2C0(0x320, 0, 8))
+    if (!((TDrawSystem*)field_20->DrawSystem_0)->HasMode_45E2C0(0x320, 0, 8))
         size_884[0]->SetDisabled_4AF980(1);
-    if (!((C_cluster_45DF20*)field_20->DrawSystem_0)->HasMode_45E2C0(0x400, 0, 8))
+    if (!((TDrawSystem*)field_20->DrawSystem_0)->HasMode_45E2C0(0x400, 0, 8))
         size_884[1]->SetDisabled_4AF980(1);
-    if (!((C_cluster_45DF20*)field_20->DrawSystem_0)->HasMode_45E2C0(0x500, 0, 8))
+    if (!((TDrawSystem*)field_20->DrawSystem_0)->HasMode_45E2C0(0x500, 0, 8))
         size_884[2]->SetDisabled_4AF980(1);
     if (!Label_4A4570(this, &text_894[0], 0x24ea, 0xdc, 0xdc, 0xd2, 0x1e, 0xb, 0, 1, 0))
         return;
@@ -807,13 +807,13 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, C_vt621F6C* parent)
         return;
     if (!Add_4A3D40(this, &help_8d4, 0x4d02, 0, 0x168, 0x120, 0xd2, 0x1e, 0, 0, 0))
         return;
-    C_pnl_btn* c = cancel_8d0;
+    TButtonPanel* c = cancel_8d0;
     c->hotkey_2a8 = 0x1b;
     c->hotkeyShift_2ac = 0;
     c->hotkeyCtrl_2b0 = 0;
     c->hotkeyAlt_2b4 = 0;
     SetCurrChild_4A1DD0(ok_8cc);
-    C_pnl_btn* list[10];
+    TButtonPanel* list[10];
     list[0] = ok_8cc;
     list[1] = cancel_8d0;
     list[2] = help_8d4;
@@ -928,7 +928,7 @@ extern int g_6542c0;
 extern unsigned char g_6645d8;
 extern void* g_66451c;
 MATCH_FUNC(0x448B70)
-int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt61EEA0::Notify_448B70(TPanel* who, int code, int a3, int a4)
 {
     if (who) {
         if (who == ok_8cc && code == 1) {
@@ -959,7 +959,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                                     g_664520->PlayerName_42DB70(g_664520->GetMe_42D470()));
                             g_664520->ChatToAll_42A6A0(buf);
                         }
-                        ((C_vt62AAE0*)g_6645c4->world_41C->sim_68)->SendSpeed_58DF50(*(int*)&speed);
+                        ((TRIBE_Command*)g_6645c4->world_41C->sim_68)->SendSpeed_58DF50(*(int*)&speed);
                         if (g_6645c4->Get9A9_4217B0())
                             g_6645c4->Set108C_421CE0(speed);
                     }
@@ -973,7 +973,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                 if (g_6645c4->world_41C->map_34)
                     g_6645c4->world_41C->map_34->Flush_482F10();
                 if (g_6645c4->slot_011())
-                    ((C_vt621F6C*)g_6645c4->slot_011())->SetRedraw_20(2);
+                    ((TPanel*)g_6645c4->slot_011())->SetRedraw_20(2);
                 if (sound_8e8 != sound_8d8) {
                     ProgInfo* cfg = g_6645c4->progInfo_24;
                     if (sound_8e8 >= 0x63) {
@@ -985,7 +985,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
                         cfg->sound_8a4 = 1;
                         ((S4BDF50*)g_66451c)->WriteInt_4BDF50(1, (int)"Music Volume", sound_8e8 * 100);
                         g_6645c4->SetupMusic_41E2D0();
-                        S498DC0* snd = (S498DC0*)g_6645c4->music_84;
+                        TMusic_System* snd = (TMusic_System*)g_6645c4->music_84;
                         if (snd) {
                             if (snd->mode_104 == 1)
                                 snd->PlayRange_499020(2, snd->track_count_248, 1, 0, 0);
@@ -1043,7 +1043,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
         if (who == sound_84c && code == 4) {
             sound_8e8 = a3;
             if (g_6645c4->music_84) {
-                ((S498DC0*)g_6645c4->music_84)->SetVolume_498E00(a3 * -100, 1);
+                ((TMusic_System*)g_6645c4->music_84)->SetVolume_498E00(a3 * -100, 1);
                 if (g_6645c4->soundSystem_80)
                     ((S520410*)g_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
             }
@@ -1061,7 +1061,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
             cfg->stepDiv_8d4 = a3 + 10;
         } else if (who == cancel_8d0 && code == 1) {
             if (g_6645c4->music_84)
-                ((S498DC0*)g_6645c4->music_84)->SetVolume_498E00(sound_8d8 * -100, 1);
+                ((TMusic_System*)g_6645c4->music_84)->SetVolume_498E00(sound_8d8 * -100, 1);
             if (g_6645c4->soundSystem_80)
                 ((S520410*)g_6645c4->soundSystem_80)->M_520410(music_8dc * -100, 1);
             ProgInfo* cfg = g_6645c4->progInfo_24;
@@ -1079,7 +1079,7 @@ int C_vt61EEA0::Notify_448B70(C_vt621F6C* who, int code, int a3, int a4)
         } else if (who == help_8d4 && code == 1) {
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
             g_66EA48.DestroyPanel_49F960("Config Dialog");
-            new C_TRIBE_Screen_Options(1);
+            new TRIBE_Screen_Options(1);
             g_66EA48.SetCurrentPanel_49F770("Options", 0);
             return 1;
         }
@@ -1109,14 +1109,14 @@ public:
 };
 class C_vt61F5B8_44BD30 : public B44BD30_4B0F30 {
 public:
-    C_pnl_btn* f_800[11];
-    C_vt61F5B8_44BD30(C_vt621F6C* parent);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    TButtonPanel* f_800[11];
+    C_vt61F5B8_44BD30(TPanel* parent);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void M_4A0890(int x, int y, int w, int h);
-    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
                    int h, int a9, int a10, int id);
-    void SetCurrChild_4A1DD0(C_pnl_btn* child);
-    void Link_4A1FF0(C_pnl_btn** list, short n);
+    void SetCurrChild_4A1DD0(TButtonPanel* child);
+    void Link_4A1FF0(TButtonPanel** list, short n);
     void SetInt_4A38F0(int v);
 };
 // WIP: 36 instructions differ (was 83; permute: moved M_4A0890 call after y computation / n declaration swap). Left: remaining register/scheduling differences.
@@ -1134,7 +1134,7 @@ public:
 // tests: each named player adds a range to a block where mp is only live through and #0 is
 // referenced (c0, no saving), so mp drops by 1 per site (-15 -> -17) while #0 stays at -16.
 MATCH_FUNC(0x44BD30)
-C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
+C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
     : B44BD30_4B0F30("Menu Dialog")
 {
     *(int*)this = 0x61f5b8;
@@ -1216,7 +1216,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(C_vt621F6C* parent)
     y += 0x2d;
     if (!Add_4A3D40(this, &f_800[n++], 0x243b, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 6))
         return;
-    C_pnl_btn* last = f_800[n - 1];
+    TButtonPanel* last = f_800[n - 1];
     last->hotkey_2a8 = 0x1b;
     last->hotkeyShift_2ac = 0;
     last->hotkeyCtrl_2b0 = 0;
@@ -1269,12 +1269,12 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170()
 #include "ui/C_scr_game.hpp"
 extern int g_74067C;
 class T44C1E0Load { public: T44C1E0Load(int a1, int a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
-class T44C1E0Opts { public: T44C1E0Opts(int a1, C_vt621F6C* parent); char pad_00[0x8f0]; };     // 0x447E00
+class T44C1E0Opts { public: T44C1E0Opts(int a1, TPanel* parent); char pad_00[0x8f0]; };     // 0x447E00
 class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
-class T44C1E0Help { public: T44C1E0Help(C_vt621F6C* parent); char pad_00[0x83c]; };             // 0x446EA0
+class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; };             // 0x446EA0
 class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70
 MATCH_FUNC(0x44C1E0)
-int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
+int C_vt61F5B8::Notify_44C1E0(TPanel* who, int code, int id, int id2)
 {
     if (who && code == 1) {
         if (id == 1 || id == 0xd) {
@@ -1305,10 +1305,10 @@ int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
             return 1;
         }
         if (id == 3) {
-            C_vt621F6C* p = parent_40;
+            TPanel* p = parent_40;
             g_66EA48.DestroyPanel_49F960("Menu Dialog");
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            ((C_vt622060*)p)->YesNoBoxId_4A5E50(0xc1c, "QuitAndLoadDialog", 0x1c2, 0x64);
+            ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1c, "QuitAndLoadDialog", 0x1c2, 0x64);
             return 1;
         }
         if (id == 8) {
@@ -1320,14 +1320,14 @@ int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
         }
         if (id == 4) {
             g_74067C = 1;
-            C_vt621F6C* p = parent_40;
+            TPanel* p = parent_40;
             g_66EA48.DestroyPanel_49F960("Menu Dialog");
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            ((C_vt622060*)p)->YesNoBoxId_4A5E50(0xc1d, "QuitGameDialog", 0x1c2, 0x64);
+            ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1d, "QuitGameDialog", 0x1c2, 0x64);
             return 1;
         }
         if (id == 5) {
-            C_vt621F6C* p = parent_40;
+            TPanel* p = parent_40;
             g_66EA48.DestroyPanel_49F960("Menu Dialog");
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
             new T44C1E0Opts(0, p);
@@ -1345,21 +1345,21 @@ int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
             return 1;
         }
         if (id == 0xa) {
-            C_vt621F6C* p = parent_40;
+            TPanel* p = parent_40;
             g_66EA48.DestroyPanel_49F960("Menu Dialog");
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
             new T44C1E0Help(p);
             return 1;
         }
         if (id == 0xb) {
-            C_vt621F6C* p = parent_40;
+            TPanel* p = parent_40;
             g_66EA48.DestroyPanel_49F960("Menu Dialog");
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            if (((C_scr_game*)p)->HelpActive_4E85F0()) {
-                ((C_vt622060*)p)->YesNoBoxId_4A5E50(0x2f44, "RestartReplayDlg", 0x1c2, 0x64);
+            if (((TRIBE_Screen_Game*)p)->HelpActive_4E85F0()) {
+                ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0x2f44, "RestartReplayDlg", 0x1c2, 0x64);
                 return 1;
             }
-            ((C_vt622060*)p)->YesNoBoxId_4A5E50(0xc1e, "RestartDialog", 0x1c2, 0x64);
+            ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1e, "RestartDialog", 0x1c2, 0x64);
             return 1;
         }
         if (id == 6) {
@@ -1370,10 +1370,10 @@ int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
             return 1;
         }
         if (id == 0xc) {
-            C_vt621F6C* p = parent_40;
+            TPanel* p = parent_40;
             g_66EA48.DestroyPanel_49F960("Menu Dialog");
             g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            ((C_vt622060*)p)->YesNoBoxId_4A5E50(0xc1f, "ResignDialog", 0x1c2, 0x64);
+            ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1f, "ResignDialog", 0x1c2, 0x64);
             return 1;
         }
     }
@@ -1382,7 +1382,7 @@ int C_vt61F5B8::Notify_44C1E0(C_vt621F6C* who, int code, int id, int id2)
 #endif
 
 MATCH_FUNC(0x45BDA0)
-C_vt6203EC* C_vt6203EC::D_45BDA0(int flags)
+TRIBE_Dialog_Vote* TRIBE_Dialog_Vote::D_45BDA0(int flags)
 {
     ((Td45c8b0*)this)->Other_45c8b0();
     if (flags & 1)
@@ -1391,13 +1391,13 @@ C_vt6203EC* C_vt6203EC::D_45BDA0(int flags)
 }
 
 MATCH_FUNC(0x4A0890)
-void C_vt621F6C::M_4A0890(int a1, int a2, int a3, int a4)
+void TPanel::M_4A0890(int a1, int a2, int a3, int a4)
 {
     SetPositioning_18(0, a1, a2, 0, 0, a3, a3, a4, a4, 0, 0, 0, 0);
 }
 
 MATCH_FUNC(0x4A07A0)
-void C_vt621F6C::SetActive_4A07A0(int v)
+void TPanel::SetActive_4A07A0(int v)
 {
     if (active_6c == v)
         return;
@@ -1412,7 +1412,7 @@ void C_vt621F6C::SetActive_4A07A0(int v)
 }
 
 MATCH_FUNC(0x4A0C60)
-void C_vt621F6C::M_4A0C60()
+void TPanel::M_4A0C60()
 {
     TDrawArea* sub = render_area_20;
     need_redraw_38 = 0;
@@ -1423,39 +1423,39 @@ void C_vt621F6C::M_4A0C60()
 }
 
 MATCH_FUNC(0x407C00)
-int C_TRIBE_Screen_Options::Nop_407C00(int a, int b)
+int TRIBE_Screen_Options::Nop_407C00(int a, int b)
 {
     (void)a; (void)b;
     return 0;
 }
 
 MATCH_FUNC(0x407C10)
-int C_TRIBE_Screen_Options::Nop_407C10(int a, int b, int c, int d)
+int TRIBE_Screen_Options::Nop_407C10(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return 0;
 }
 
 MATCH_FUNC(0x4237A0)
-void C_TRIBE_Screen_Options::Nop_4237A0()
+void TRIBE_Screen_Options::Nop_4237A0()
 {
 }
 
 MATCH_FUNC(0x4364F0)
-int C_TRIBE_Screen_Options::Nop_4364F0(int a, int b)
+int TRIBE_Screen_Options::Nop_4364F0(int a, int b)
 {
     (void)a; (void)b;
     return 0;
 }
 
 MATCH_FUNC(0x4474F0)
-int C_TRIBE_Screen_Options::GetDesignH_4474F0()
+int TRIBE_Screen_Options::GetDesignH_4474F0()
 {
     return design_h_FC;
 }
 
 MATCH_FUNC(0x447500)
-int C_TRIBE_Screen_Options::GetDesignW_447500()
+int TRIBE_Screen_Options::GetDesignW_447500()
 {
     return design_w_F8;
 }
@@ -1464,7 +1464,7 @@ int C_TRIBE_Screen_Options::GetDesignW_447500()
 // +0x0C/+0x10, swap the +0x24 rect for *rect around the draw slot (+0x30),
 // then restore both.
 MATCH_FUNC(0x4A0B10)
-void C_vt621F6C::M_4A0B10(int dx, int dy, int* rect)
+void TPanel::M_4A0B10(int dx, int dy, int* rect)
 {
     x_0c += dx;
     y_10 += dy;
@@ -1477,7 +1477,7 @@ void C_vt621F6C::M_4A0B10(int dx, int dy, int* rect)
 }
 
 MATCH_FUNC(0x4A0BB0)
-void C_vt621F6C::M_4A0BB0(int* rect)
+void TPanel::M_4A0BB0(int* rect)
 {
     draw_rect2_f6 = 1;
     DrawBackground_34(rect);
@@ -1486,7 +1486,7 @@ void C_vt621F6C::M_4A0BB0(int* rect)
 
 // 0x4A0BE0 — slot +0x40: the +0x38 offset draw with +0xF6 set.
 MATCH_FUNC(0x4A0BE0)
-void C_vt621F6C::M_4A0BE0(int dx, int dy, int* rect)
+void TPanel::M_4A0BE0(int dx, int dy, int* rect)
 {
     draw_rect2_f6 = 1;
     DrawOffset_38(dx, dy, rect);
@@ -1503,7 +1503,7 @@ extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rec
 // present the +0x24 rect (0x45EF10 on the area's surface) and validate it
 // in the area's window.
 MATCH_FUNC(0x4A0C90)
-void C_vt621F6C::Present_4A0C90()
+void TPanel::Present_4A0C90()
 {
 #ifndef MATCHED_NATIVE
     if (render_area_20 && visible_70 && active_6c) {
@@ -1525,7 +1525,7 @@ void C_vt621F6C::Present_4A0C90()
 // live-through) under a5 48 / a4 46; prioscan `_this$=50` is a MATCH. A parent local, if/else t,
 // an inverted early return, a callee local, while loop: no priority moves (all fold).
 WIP_FUNC(0x4A1500)
-int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
+int TPanel::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 {
     if (!have_focus_78)
         return 0;
@@ -1538,7 +1538,7 @@ int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
     if (r)
         return r;
     if (!alt && !ctrl && a4 == 9 && tab_stop_74 && parent_40) {
-        C_vt621F6C* t = (C_vt621F6C*)(shift ? tab_prev_60 : tab_next_64);
+        TPanel* t = (TPanel*)(shift ? tab_prev_60 : tab_next_64);
         if (t) {
             parent_40->SetCurrChild_4A1DD0(t);
             return 1;
@@ -1557,7 +1557,7 @@ int C_vt621F6C::Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift)
 // W12: raforce `_a4$=27` gives the original registers (edi=a4, ebx=a5) but the loads stay a5-first
 // (IL order of the right-to-left pushes); the original references a4 first.
 WIP_FUNC(0x4A15B0)
-int C_vt621F6C::Char_4A15B0(unsigned a4, int a5)
+int TPanel::Char_4A15B0(unsigned a4, int a5)
 {
     if (!have_focus_78)
         return 0;
@@ -1572,7 +1572,7 @@ int C_vt621F6C::Char_4A15B0(unsigned a4, int a5)
 // 0x4A1600 — slot +0x88: inactive panels ignore it; offer it to the children
 // (tail back), else to slot +0x8C.
 MATCH_FUNC(0x4A1600)
-int C_vt621F6C::M_4A1600(unsigned msg, unsigned w, int l)
+int TPanel::M_4A1600(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
@@ -1586,7 +1586,7 @@ int C_vt621F6C::M_4A1600(unsigned msg, unsigned w, int l)
 
 // 0x4A1660 — slot +0x80: same shape with child slot +0x80 / own +0x84.
 MATCH_FUNC(0x4A1660)
-int C_vt621F6C::M_4A1660(unsigned msg, unsigned w, int l)
+int TPanel::M_4A1660(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
@@ -1599,7 +1599,7 @@ int C_vt621F6C::M_4A1660(unsigned msg, unsigned w, int l)
 }
 
 MATCH_FUNC(0x4A2040)
-void C_vt621F6C::SetTabLinks_4A2040(int a, int b)
+void TPanel::SetTabLinks_4A2040(int a, int b)
 {
     tab_prev_60 = a;
     tab_next_64 = b;
@@ -1607,7 +1607,7 @@ void C_vt621F6C::SetTabLinks_4A2040(int a, int b)
 }
 
 MATCH_FUNC(0x4A22F0)
-void C_vt621F6C::Get_4A22F0(int* out)
+void TPanel::Get_4A22F0(int* out)
 {
     out[0] = rect_l_90;
     out[1] = rect_t_94;
@@ -1618,7 +1618,7 @@ void C_vt621F6C::Get_4A22F0(int* out)
 // 0x4A2320 — slot +0xF0: point query default: outside (slot +0xCC) gives 0;
 // inside clears *a3/*a4, sets *a6 = -1, empties a7 and returns 1.
 MATCH_FUNC(0x4A2320)
-int C_vt621F6C::M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
+int TPanel::M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
                          char* a7, int a8)
 {
     if (!Contains_CC(x, y))
@@ -1640,9 +1640,9 @@ int C_vt621F6C::M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
 // six-colour bevel at +0x328. Closes with slot +0x2C. w/h/x/y are shared
 // function-scope locals: per-branch locals give a different frame layout.
 MATCH_FUNC(0x4A2F90)
-void C_vt622060::DrawBackground_4A2F90(int alt)
+void TEasy_Panel::DrawBackground_4A2F90(int alt)
 {
-    T51E7F0Entry* pic;
+    TShape* pic;
     int w;
     int h;
     int x;
@@ -1743,21 +1743,21 @@ void C_vt622060::DrawBackground_4A2F90(int alt)
 }
 
 MATCH_FUNC(0x4A3410)
-void C_vt622060::SetDesignSize_4A3410(int a, int b)
+void TEasy_Panel::SetDesignSize_4A3410(int a, int b)
 {
     design_w_F8 = a;
     design_h_FC = b;
 }
 
 MATCH_FUNC(0x5C6890)
-int C_TRIBE_Screen_Options::Nop_5C6890(int a, int b, int c, int d, int e)
+int TRIBE_Screen_Options::Nop_5C6890(int a, int b, int c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
     return 0;
 }
 
 MATCH_FUNC(0x4A0780)
-void C_vt621F6C::M_4A0780(unsigned char v)
+void TPanel::M_4A0780(unsigned char v)
 {
     color_f3 = v;
     if (active_6c)
@@ -1768,11 +1768,11 @@ void C_vt621F6C::M_4A0780(unsigned char v)
 // every node object (other than item/skip) with a higher +0xE0 priority whose
 // rect overlaps item's rect, testing q-in-r first, then r-in-q.
 MATCH_FUNC(0x4A0920)
-void C_vt621F6C::RedrawOverlaps_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg)
+void TPanel::RedrawOverlaps_4A0920(TPanel* item, TPanel* skip, int arg)
 {
     TRect r = *(TRect*)&item->clip_rect_24;
     for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
-        C_vt621F6C* o = n->field_0;
+        TPanel* o = n->field_0;
         if (o == item || o == skip || o->z_order_e0 <= item->z_order_e0)
             continue;
         TRect q = *(TRect*)&o->clip_rect_24;
@@ -1799,7 +1799,7 @@ void C_vt621F6C::RedrawOverlaps_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int a
 // the point asks its children (tail first, slot +0xDC); otherwise its own
 // +0xE8 string (0x4A2180) is copied to *text and +0xEC stored to *id.
 MATCH_FUNC(0x4A21D0)
-unsigned char C_vt621F6C::HelpAt_4A21D0(char** text, int* id, int x, int y)
+unsigned char TPanel::HelpAt_4A21D0(char** text, int* id, int x, int y)
 {
     if (active_6c && Contains_CC(x, y)) {
         for (T4A2280Node* n = last_child_5c; n; n = n->field_4) {
@@ -1816,7 +1816,7 @@ unsigned char C_vt621F6C::HelpAt_4A21D0(char** text, int* id, int x, int y)
 }
 
 MATCH_FUNC(0x4A2280)
-void C_vt621F6C::M_4A2280()
+void TPanel::M_4A2280()
 {
     T4A2280Node* n = first_child_58;
     while (n)
@@ -1828,7 +1828,7 @@ void C_vt621F6C::M_4A2280()
 
 // 0x4A22A0 — slot +0xE4: 1 when every child (head chain) answers slot +0xE4.
 MATCH_FUNC(0x4A22A0)
-int C_vt621F6C::AllOk_4A22A0()
+int TPanel::AllOk_4A22A0()
 {
     int ok = 1;
     for (T4A2280Node* n = first_child_58; n; n = n->field_8) {
@@ -1839,7 +1839,7 @@ int C_vt621F6C::AllOk_4A22A0()
 }
 
 MATCH_FUNC(0x4A22D0)
-void C_vt621F6C::M_4A22D0()
+void TPanel::M_4A22D0()
 {
     T4A2280Node* n = first_child_58;
     while (n)
@@ -1852,7 +1852,7 @@ void C_vt621F6C::M_4A22D0()
 // 0x4A0AB0 — swap the four +0x24 dwords with an incoming four-dword object,
 // notify slot +0x30, then restore the original quad.
 MATCH_FUNC(0x4A0AB0)
-void C_vt621F6C::DrawRect_4A0AB0(int* a1)
+void TPanel::DrawRect_4A0AB0(int* a1)
 {
     struct Quad { int a, b, c, d; };
     Quad* q = (Quad*)clip_rect_24;
@@ -1866,7 +1866,7 @@ void C_vt621F6C::DrawRect_4A0AB0(int* a1)
 // sink below the pushes) and dispatch it with a1..a7, a9..a11 and the trailing
 // -1/0 to the +0x11C slot.
 MATCH_FUNC(0x4A4830)
-void C_vt622060::M_4A4830(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::M_4A4830(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -1881,7 +1881,7 @@ void C_vt622060::M_4A4830(int a1, int a2, int a3, int a4, int a5,
 // dispatch slot +0x50 with the +0x20 subobject's +0x18/+0x1C pair (or two
 // zeros), and notify slot +0x20 with 2 when +0x6C is set.
 MATCH_FUNC(0x4A07E0)
-void C_vt621F6C::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
+void TPanel::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
                                      int a6, int a7, int a8, int a9, int a10,
                                      int a11, int a12, int a13)
 {
@@ -1912,7 +1912,7 @@ void C_vt621F6C::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
 // subobject's +0x18/+0x1C bounds and to zero, release the +0x8C handle, then
 // allocate it through 0x61C088 while setting +0x70, and notify slot +0x20.
 MATCH_FUNC(0x4A0630)
-void C_vt621F6C::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
+void TPanel::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
 {
     x_0c = a1;
     y_10 = a2;
@@ -1928,7 +1928,7 @@ void C_vt621F6C::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
     clip_rect_24[1] = a2;
     clip_rect_24[2] = right;
     clip_rect_24[3] = bottom;
-    C_vt621F6C* t = parent_40;
+    TPanel* t = parent_40;
     if (t != 0 && clip_to_parent_f5 != 0)
     {
         if (a1 < t->clip_rect_24[0])
@@ -1971,7 +1971,7 @@ void C_vt621F6C::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
 // and clears the pointer; otherwise reuse the buffer when it already fits,
 // or free and allocate strlen(input) bytes, then inline-strcpy the text in.
 MATCH_FUNC(0x4A2070)
-void C_vt621F6C::SetName_4A2070(char* a1)
+void TPanel::SetName_4A2070(char* a1)
 {
     if (a1 != 0 && strlen(a1) != 0)
     {
@@ -1996,7 +1996,7 @@ void C_vt621F6C::SetName_4A2070(char* a1)
 // 0x4A2140 (which returns 1 on success), then dispatch slot +0x128 with the
 // eleven arguments, substituting the buffer for the fourth position.
 MATCH_FUNC(0x4A4570)
-void C_vt622060::M_4A4570(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::M_4A4570(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -2009,7 +2009,7 @@ void C_vt622060::M_4A4570(int a1, int a2, int a3, int a4, int a5,
 // buffers through 0x4A2140, then dispatch slot +0x108 (slot 66) with both
 // buffers following the first two arguments.
 MATCH_FUNC(0x4A3D40)
-void C_vt622060::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
+void TEasy_Panel::M_4A3D40(int a1, int a2, int a3, int a4, int a5,
                                       int a6, int a7, int a8, int a9, int a10,
                                       int a11)
 {
@@ -2038,7 +2038,7 @@ struct T4A3DE0Color {
 // +0x330..+0x344 colour pairs. On failure set +0xDC and return 0. The two
 // Color_41F6A0 call sites are cross-jumped (push a9 / push 10).
 MATCH_FUNC(0x4A3DE0)
-int C_vt622060::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
+int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
                                                 int text, int text2, int x,
                                                 int y, int w, int h, int style,
                                                 int font, int id)
@@ -2092,10 +2092,10 @@ int C_vt622060::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
 // the node allocation fails.
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 MATCH_FUNC(0x4A0460)
-int C_vt621F6C::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
+int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
                                      int a6, int a7)
 {
-    parent_40 = (C_vt621F6C*)a2;
+    parent_40 = (TPanel*)a2;
     render_area_20 = (TDrawArea*)a1;
     if (position_mode_34 == 0)
     {
@@ -2168,14 +2168,14 @@ int __stdcall sub_4A1C10(int a1, unsigned int a2, int* a3, int* a4, int* a5)
 // message (0x20D) falls through into the keyboard case; failed guards break
 // to the shared trailing `return 0`.
 MATCH_FUNC(0x4A0CD0)
-int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
+int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
 {
     if (active_6c == 0)
         return 0;
     unsigned msg = a3;
     int ctrl;
     int shift;
-    C_vt621F6C* t;
+    TPanel* t;
     switch (msg)
     {
     case 0x200: case 0x201: case 0x202: case 0x203: case 0x204:
@@ -2188,11 +2188,11 @@ int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
         int pt[2];
         ((TSplit*)this)->Split_4A1C10(a4, a5, pt, &ctrl, &shift);
         if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() != 0)
-            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970();
+            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970();
         else if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
+            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
         else if (((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
-            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
+            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
         else
             t = this;
         switch (msg)
@@ -2218,9 +2218,9 @@ int C_vt621F6C::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
             || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
+            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
         else if (((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
-            t = (C_vt621F6C*)((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
+            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
         else
             t = this;
         if (msg != 0x100 && msg != 0x104)
@@ -2362,7 +2362,7 @@ public:
 // 0x4AF2E0, then font slot, state 2, the 0x41F6A0(0) colour triple, the
 // shape/colour setup and the +0x330..+0x33C pairs for both states.
 MATCH_FUNC(0x4A4010)
-int C_vt622060::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int y,
+int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
     int fnt = 0;
@@ -2409,7 +2409,7 @@ int C_vt622060::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, int
 // 0x4A4270 — style-2 sibling of 0x4A4010: with a +0x45C shape it uses
 // shape frames 4/6, otherwise the 0x41F6A0(0) colour triple and 0x653680.
 MATCH_FUNC(0x4A4270)
-int C_vt622060::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int y,
+int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int y,
                                      int w, int h, int font, int a8)
 {
     int fnt = 0;
@@ -2461,7 +2461,7 @@ int C_vt622060::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, int
 // a9/a10, set a11, then the text (slot +0xFC with id a3, or +0x108 with
 // a12/a13), and the +0x348/+0x350/+0x338 colours.
 MATCH_FUNC(0x4A4600)
-int C_vt622060::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
+int TEasy_Panel::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
                                      int y, int w, int h, int* a8, int a9,
                                      int a10, int a11, int a12, int a13)
 {
@@ -2525,7 +2525,7 @@ int C_vt622060::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
 // 0x4A44D0 — slot +0x114: create a text panel from string id `id`: load
 // it into a 0x200 buffer (0x4A2140) and forward to slot +0x11C (0x4A4600).
 MATCH_FUNC(0x4A44D0)
-int C_vt622060::M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
+int TEasy_Panel::M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
                          int a7, int* a8, int a9, int a10, int a11, int a12,
                          int a13)
 {
@@ -2545,7 +2545,7 @@ int C_vt622060::M_4A44D0(int a1, void* out, int id, int a4, int a5, int a6,
 // 0x4BBF20(6, 0, 1), the a10/a11 alignment and the +0x348/+0x350/+0x338
 // colours.
 MATCH_FUNC(0x4A4890)
-int C_vt622060::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
+int TEasy_Panel::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
                          int y, int w, int h, int* a9, int a10, int a11,
                          int a12, int a13)
 {
@@ -2609,7 +2609,7 @@ int C_vt622060::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
 // 0x4A4AC0 — slot +0x124: 0x4A4890 with one font (a9) for all four slots
 // and the trailing -1/0 text pair.
 MATCH_FUNC(0x4A4AC0)
-int C_vt622060::M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y,
+int TEasy_Panel::M_4A4AC0(int a1, void* out, int a3, int a4, int x, int y,
                          int w, int h, int font, int a10, int a11)
 {
     int block[4];
@@ -2632,7 +2632,7 @@ public:
 // the font (10 when negative) triple, set it up through 0x4B46C0 with
 // a3/a4/a5, then the +0x328 bevel colours and +0x330..+0x33C pairs.
 MATCH_FUNC(0x4A4B20)
-int C_vt622060::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
+int TEasy_Panel::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
                          int x, int y, int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;
@@ -2671,7 +2671,7 @@ int C_vt622060::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
 // table is freed either way; colours from +0x320/+0x328 and +0x330..+0x33C.
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5230)
-int C_vt622060::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
+int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
                                      int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;
@@ -2731,11 +2731,11 @@ int C_vt622060::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
 // Then set the rect (slot +0x08) and tell every child (two passes) through
 // its +0x50 slot; a non-zero answer is returned at once.
 MATCH_FUNC(0x4A11F0)
-int C_vt621F6C::Resize_4A11F0(int w, int h)
+int TPanel::Resize_4A11F0(int w, int h)
 {
     int pl, pt, pr, pb;
     int x0, y0, x1, y1;
-    C_vt621F6C* p = parent_40;
+    TPanel* p = parent_40;
     if (p)
     {
         pr = p->rect_r_98;
@@ -2761,23 +2761,23 @@ int C_vt621F6C::Resize_4A11F0(int w, int h)
     }
     else
     {
-        C_vt621F6C* q;
-        q = (C_vt621F6C*)left_border_44;
+        TPanel* q;
+        q = (TPanel*)left_border_44;
         if (q && q->active_6c)
             x0 = q->rect_r_98 + field_a0 + 1;
         else
             x0 = field_a0 + pl;
-        q = (C_vt621F6C*)top_border_48;
+        q = (TPanel*)top_border_48;
         if (q && q->active_6c)
             y0 = q->rect_b_9c + field_a4 + 1;
         else
             y0 = field_a4 + pt;
-        q = (C_vt621F6C*)right_border_4c;
+        q = (TPanel*)right_border_4c;
         if (q && q->active_6c)
             x1 = q->rect_l_90 - field_a8 - 1;
         else
             x1 = pr - field_a8;
-        q = (C_vt621F6C*)bottom_border_50;
+        q = (TPanel*)bottom_border_50;
         if (q && q->active_6c)
             y1 = q->rect_t_94 - field_ac - 1;
         else
@@ -2842,7 +2842,7 @@ int C_vt621F6C::Resize_4A11F0(int w, int h)
 // the first node with a higher priority (or after the +0x5C tail), with
 // +0x3C held at 0 meanwhile.
 MATCH_FUNC(0x4A1EA0)
-void C_vt621F6C::SetChildOrder_4A1EA0(C_vt621F6C* child,
+void TPanel::SetChildOrder_4A1EA0(TPanel* child,
                                                   unsigned char mode, short pos)
 {
     T4A2280Node* n;
@@ -2875,7 +2875,7 @@ void C_vt621F6C::SetChildOrder_4A1EA0(C_vt621F6C* child,
         child->z_order_e0 = pos;
         break;
     }
-    C_vt621F6C* saved = curr_child_3c;
+    TPanel* saved = curr_child_3c;
     curr_child_3c = 0;
     for (n = first_child_58; n; n = n->field_8)
         if (n->field_0 == child)
@@ -2916,7 +2916,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // non-empty name other than 0x653520 ("none"), else use the default name when
 // id != -1; drop the shape again when it did not load.
 MATCH_FUNC(0x4A3A50)
-void C_vt622060::LoadButtonShape_4A3A50(char* name, int id)
+void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
 {
     char buf[260];
     T4A3A50Shape* old = btn_shape_45C;
@@ -2966,7 +2966,7 @@ public:
 // negative), the +0x328 bevel / +0x330/+0x338 colours, +0x478/+0x47C/+0x468,
 // then 0x4B3830(a11, a12, a13) when string 100 starts with '1', else zeros.
 MATCH_FUNC(0x4A4CE0)
-int C_vt622060::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
+int TEasy_Panel::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
                                      int a4, int a5, int x, int y, int w,
                                      int h, int font, int a11, int a12,
                                      int a13)
@@ -3035,7 +3035,7 @@ public:
 // +0x330..+0x33C colours to it and its two children, clear and activate it.
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A4ED0)
-int C_vt622060::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4, int x,
+int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4, int x,
                          int y, int w, int h, int font)
 {
     int sx = width_14 * x / design_w_F8;
@@ -3123,7 +3123,7 @@ public:
 // owner panel a3, attach it to the owner, then apply the +0x45C shape and the
 // +0x328 bevel colours. No +0xDC on failure.
 MATCH_FUNC(0x4A5480)
-int C_vt622060::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
+int TEasy_Panel::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
                                      T4A5480Owner* owner, int a4, int x,
                                      int y, int w, int h)
 {
@@ -3150,7 +3150,7 @@ int C_vt622060::CreateScrollbar_4A5480(int a1, T4A5480Scroll** out,
 // set it up through 0x4B9D80(a3, a4, a5, 1, 0), then the +0x45C shape and
 // +0x328 bevel colours.
 MATCH_FUNC(0x4A5640)
-int C_vt622060::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
+int TEasy_Panel::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
                                      int a4, int a5, int x, int y, int w,
                                      int h)
 {
@@ -3177,7 +3177,7 @@ int C_vt622060::CreateScrollbar_4A5640(int a1, T4A5640Scroll** out, int a3,
 
 // 0x4A57B0 — slot +0x148: 0x4A5640 for the 0x4B9E20 scroll panel.
 MATCH_FUNC(0x4A57B0)
-int C_vt622060::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int a4,
+int TEasy_Panel::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int a4,
                          int a5, int x, int y, int w, int h)
 {
     int sx = width_14 * x / design_w_F8;
@@ -3205,7 +3205,7 @@ int C_vt622060::CreateScrollbar_4A57B0(int a1, T4A57B0Scroll** out, int a3, int 
 // range a9..a10 step a11 (0x4B84A0) or a single value a9 (0x4B8440), the
 // +0x208 picture and the a12/a13 pair (0x4B81A0).
 MATCH_FUNC(0x4A5920)
-int C_vt622060::M_4A5920(int a1, T4A5920Ctl** out, int a3, int a4, int x,
+int TEasy_Panel::M_4A5920(int a1, T4A5920Ctl** out, int a3, int a4, int x,
                          int y, int w, int h, int a9, int a10, int a11,
                          int a12, int a13)
 {
@@ -3230,7 +3230,7 @@ int C_vt622060::M_4A5920(int a1, T4A5920Ctl** out, int a3, int a4, int x,
 // 0x4A5A60 — slot +0x14C: 0x4A5920 with setup (0, -1) and the a3 value
 // set through 0x4B8160(a3, -1).
 MATCH_FUNC(0x4A5A60)
-int C_vt622060::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
+int TEasy_Panel::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
                          int w, int h, int a8, int a9, int a10, int a11,
                          int a12)
 {
@@ -3256,7 +3256,7 @@ int C_vt622060::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
 // 0x4A5BB0 — slot +0x158: place a child at a rect given in the +0xF8/+0xFC
 // design resolution, scaled to this panel's size (+0x14/+0x18).
 MATCH_FUNC(0x4A5BB0)
-void C_vt622060::Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h)
+void TEasy_Panel::Place_4A5BB0(TPanel* child, int x, int y, int w, int h)
 {
     child->slot_07(x * width_14 / design_w_F8, y * height_18 / design_h_FC,
                    w * width_14 / design_w_F8, h * height_18 / design_h_FC);
@@ -3272,17 +3272,17 @@ void C_vt622060::Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h)
 class T4A5D40Dlg {
 public:
     T4A5D40Dlg(char* name);       // 0x44C790
-    int Setup_44C870(C_vt622060* parent, char* shape, int shapeId, int a4, int a5,
+    int Setup_44C870(TEasy_Panel* parent, char* shape, int shapeId, int a4, int a5,
                      int buttons, char* text, int w, int h, int a10);
     char pad_00[0x814];
 };
 class T4A6160Dlg {
 public:
-    T4A6160Dlg(C_vt622060* parent, int a1, char* name, int a3, int a4, int a5); // 0x44B400
+    T4A6160Dlg(TEasy_Panel* parent, int a1, char* name, int a3, int a4, int a5); // 0x44B400
     char pad_00[0x914];
 };
 MATCH_FUNC(0x4A5CE0)
-void C_vt622060::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
+void TEasy_Panel::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
 {
     char buf[0x200];
     Hook_4A2140(text, buf, 0x200);
@@ -3291,7 +3291,7 @@ void C_vt622060::MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5)
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4A5D40)
-void C_vt622060::MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5)
+void TEasy_Panel::MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5)
 {
     char name[0x100];
     if (a2 && *(char*)a2)
@@ -3306,7 +3306,7 @@ void C_vt622060::MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5)
 #pragma function(strcpy)
 
 MATCH_FUNC(0x4A5E50)
-int C_vt622060::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
+int TEasy_Panel::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
 {
     char buf[0x200];
     Hook_4A2140(text, buf, 0x200);
@@ -3314,7 +3314,7 @@ int C_vt622060::YesNoBoxId_4A5E50(int text, char* name, int w, int h)
 }
 
 MATCH_FUNC(0x4A5EA0)
-int C_vt622060::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
+int TEasy_Panel::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
 {
     T4A5D40Dlg* d;
     if (name && *name)
@@ -3325,7 +3325,7 @@ int C_vt622060::YesNoBox_4A5EA0(char* text, char* name, int w, int h)
 }
 
 MATCH_FUNC(0x4A5F70)
-int C_vt622060::M_4A5F70(char* text, int a2, char* name, int w, int h)
+int TEasy_Panel::M_4A5F70(char* text, int a2, char* name, int w, int h)
 {
     T4A5D40Dlg* d;
     if (name && *name)
@@ -3336,7 +3336,7 @@ int C_vt622060::M_4A5F70(char* text, int a2, char* name, int w, int h)
 }
 
 MATCH_FUNC(0x4A6040)
-int C_vt622060::YesNoCancelId_4A6040(int text, char* name, int w, int h)
+int TEasy_Panel::YesNoCancelId_4A6040(int text, char* name, int w, int h)
 {
     char buf[0x200];
     Hook_4A2140(text, buf, 0x200);
@@ -3344,7 +3344,7 @@ int C_vt622060::YesNoCancelId_4A6040(int text, char* name, int w, int h)
 }
 
 MATCH_FUNC(0x4A6090)
-int C_vt622060::YesNoCancel_4A6090(char* text, char* name, int w, int h)
+int TEasy_Panel::YesNoCancel_4A6090(char* text, char* name, int w, int h)
 {
     T4A5D40Dlg* d;
     if (name && *name)
@@ -3355,7 +3355,7 @@ int C_vt622060::YesNoCancel_4A6090(char* text, char* name, int w, int h)
 }
 
 MATCH_FUNC(0x4A6160)
-void C_vt622060::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
+void TEasy_Panel::M_4A6160(int a1, char* a2, int a3, int a4, int a5)
 {
     if (a2 && *a2)
         new T4A6160Dlg(this, a1, a2, a3, a4, a5);
@@ -3371,7 +3371,7 @@ public:
 };
 extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
 MATCH_FUNC(0x4A61E0)
-void C_vt622060::BusyOn_4A61E0()
+void TEasy_Panel::BusyOn_4A61E0()
 {
     *((unsigned char*)this + 0x470) = 1;
     g_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
@@ -3381,7 +3381,7 @@ void C_vt622060::BusyOn_4A61E0()
 }
 
 MATCH_FUNC(0x4A6240)
-void C_vt622060::BusyOff_4A6240()
+void TEasy_Panel::BusyOff_4A6240()
 {
     *((unsigned char*)this + 0x470) = 0;
     g_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
@@ -3402,7 +3402,7 @@ extern "C" int __cdecl abs(int v);
 // and the parent focuses this panel on a left press when +0x74 is set.
 // Finally the left/right handlers (+0x94/+0xA8) run.
 MATCH_FUNC(0x4A16C0)
-int C_vt621F6C::MouseDown_4A16C0(int button, int x, int y,
+int TPanel::MouseDown_4A16C0(int button, int x, int y,
                                              int ctrl, int shift)
 {
     int res = 0;
@@ -3446,7 +3446,7 @@ int C_vt621F6C::MouseDown_4A16C0(int button, int x, int y,
 // (+0xF0 1/2) that stays within +0xC4 (left) or 40 px (other) is ignored;
 // otherwise state 3 (drag) and the left/right/other drag slot +0x9C/+0xB0/+0x90.
 MATCH_FUNC(0x4A1830)
-int C_vt621F6C::MouseMove_4A1830(int x, int y, int ctrl, int shift)
+int TPanel::MouseMove_4A1830(int x, int y, int ctrl, int shift)
 {
     if (!active_6c)
         return 0;
@@ -3492,7 +3492,7 @@ int C_vt621F6C::MouseMove_4A1830(int x, int y, int ctrl, int shift)
 // and the child chain slot +0x78. With capture: the left/other release slot
 // (+0xA0/+0xB4); a zero result clears the latch when the same button rose.
 MATCH_FUNC(0x4A19E0)
-int C_vt621F6C::MouseUp_4A19E0(int button, int x, int y,
+int TPanel::MouseUp_4A19E0(int button, int x, int y,
                                            int ctrl, int shift)
 {
     if (!active_6c)
@@ -3530,7 +3530,7 @@ int C_vt621F6C::MouseUp_4A19E0(int button, int x, int y,
 
 // 0x4A1BE0 — forward four arguments to the +0x40 parent's slot +0xC4.
 MATCH_FUNC(0x4A1BE0)
-int C_vt621F6C::Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2)
+int TPanel::Forward_4A1BE0(TPanel* who, int code, int id1, int id2)
 {
     if (parent_40)
         return parent_40->Notify_C4(who, code, id1, id2);
@@ -3541,7 +3541,7 @@ int C_vt621F6C::Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2)
 // capture, succeed at once when this one does; else SetCapture on the draw
 // area's window, register with 0x66EA48 and set +0x68.
 MATCH_FUNC(0x4A1C70)
-int C_vt621F6C::CaptureMouse_4A1C70()
+int TPanel::CaptureMouse_4A1C70()
 {
     if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970()
         && ((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() != (int)this)
@@ -3556,7 +3556,7 @@ int C_vt621F6C::CaptureMouse_4A1C70()
 
 // 0x4A1D10 — active (+0x6C) and the point lies inside the +0x24 rect.
 MATCH_FUNC(0x4A1D10)
-int C_vt621F6C::Contains_4A1D10(int x, int y)
+int TPanel::Contains_4A1D10(int x, int y)
 {
     if (active_6c && x >= clip_rect_24[0] && x <= clip_rect_24[2]
         && y >= clip_rect_24[1] && y <= clip_rect_24[3])
@@ -3567,7 +3567,7 @@ int C_vt621F6C::Contains_4A1D10(int x, int y)
 // 0x4A1DD0 — set the focused child (+0x3C): the old one loses focus and the
 // new one gains it through slot +0xD0 while +0x78 is set.
 MATCH_FUNC(0x4A1DD0)
-void C_vt621F6C::SetCurrChild_4A1DD0(C_vt621F6C* child)
+void TPanel::SetCurrChild_4A1DD0(TPanel* child)
 {
     if (child == curr_child_3c)
         return;
@@ -3581,12 +3581,12 @@ void C_vt621F6C::SetCurrChild_4A1DD0(C_vt621F6C* child)
 // 0x4A1FF0 — link a ring of n panels: each gets (previous, next) through
 // slot +0xD4, wrapping at both ends. `this` is unused (`ret 8`).
 MATCH_FUNC(0x4A1FF0)
-void __stdcall sub_4A1FF0(C_vt621F6C** list, short n)
+void __stdcall sub_4A1FF0(TPanel** list, short n)
 {
     for (int i = 0; i < n; i++)
     {
-        C_vt621F6C* prev = i == 0 ? list[n - 1] : list[i - 1];
-        C_vt621F6C* next = i == n - 1 ? list[0] : list[i + 1];
+        TPanel* prev = i == 0 ? list[n - 1] : list[i - 1];
+        TPanel* next = i == n - 1 ? list[0] : list[i + 1];
         list[i]->SetTabLinks_D4(prev, next);
     }
 }
@@ -3633,20 +3633,20 @@ public:
     int mode_7e4;                 // +0x7E4
     unsigned char waiting_7e8;    // +0x7E8
     char pad_7e9[3];
-    C_vt621F6C* title_7ec;        // +0x7EC
-    C_vt621F6C* info_7f0;         // +0x7F0
-    C_vt621F6C* field_7f4;        // +0x7F4
-    C_vt621F6C* field_7f8;        // +0x7F8
-    C_vt621F6C* btn_7fc[5];       // +0x7FC back + 4 tabs
-    C_vt621F6C* field_810;        // +0x810
-    C_vt621F6C* field_814;        // +0x814
-    C_vt621F6C* group_lbl_818;    // +0x818
-    C_vt621F6C* group_list_81c;   // +0x81C
-    C_vt621F6C* group_bar_820;    // +0x820
-    C_vt621F6C* key_lbl_824;      // +0x824
-    C_vt621F6C* key_list_828;     // +0x828
-    C_vt621F6C* key_bar_82c;      // +0x82C
-    C_vt621F6C* note_830;         // +0x830
+    TPanel* title_7ec;        // +0x7EC
+    TPanel* info_7f0;         // +0x7F0
+    TPanel* field_7f4;        // +0x7F4
+    TPanel* field_7f8;        // +0x7F8
+    TPanel* btn_7fc[5];       // +0x7FC back + 4 tabs
+    TPanel* field_810;        // +0x810
+    TPanel* field_814;        // +0x814
+    TPanel* group_lbl_818;    // +0x818
+    TPanel* group_list_81c;   // +0x81C
+    TPanel* group_bar_820;    // +0x820
+    TPanel* key_lbl_824;      // +0x824
+    TPanel* key_list_828;     // +0x828
+    TPanel* key_bar_82c;      // +0x82C
+    TPanel* note_830;         // +0x830
     unsigned char field_834;      // +0x834 rebinding (byte: 0x504720)
     char pad_835[3];
     int group_838;                // +0x838
@@ -3662,7 +3662,7 @@ public:
 MATCH_FUNC(0x5038A0)
 C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350("Options")
 {
-    C_vt621F6C* ring[7];
+    TPanel* ring[7];
     for (int k = 0; k < 5; k++)
         btn_7fc[k] = 0;
     field_814 = 0;
@@ -3715,7 +3715,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     btn_7fc[4]->slot_07(0x5f, 0x170, 0x104, 0x25);
     CTL503350(btn_7fc[2])->SetTextId_4AF720(0, 0x4d06);
     btn_7fc[2]->slot_07(0x6b, 0x21e, 0xe7, 0x25);
-    C_pnl_btn* back = (C_pnl_btn*)btn_7fc[2];
+    TButtonPanel* back = (TButtonPanel*)btn_7fc[2];
     back->hotkey_2a8 = 0x1b;
     back->hotkeyShift_2ac = 0;
     back->hotkeyCtrl_2b0 = 0;
@@ -3803,7 +3803,7 @@ public:
     void Other_503e00();
 };
 MATCH_FUNC(0x503880)
-C_TRIBE_Screen_Options* C_TRIBE_Screen_Options::D_503880(int flags)
+TRIBE_Screen_Options* TRIBE_Screen_Options::D_503880(int flags)
 {
     ((Td503e00*)this)->Other_503e00();
     if (flags & 1)
@@ -3858,7 +3858,7 @@ C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
 // flag is clear, blink the caret (+0x840 toggled every +0x848 ms, redraw
 // through slot +0x20) or hide it when blinking is off, then the base tick.
 MATCH_FUNC(0x503F40)
-int C_TRIBE_Screen_Options::Tick_503F40()
+int TRIBE_Screen_Options::Tick_503F40()
 {
     if (g_6645c4->field_200 == 0)
         g_6645c4->Hook_421EC0();
@@ -3884,7 +3884,7 @@ int C_TRIBE_Screen_Options::Tick_503F40()
 // (0x4BCBC0 with its font selected) and draw a two-line 14-pixel caret under
 // its right end.
 MATCH_FUNC(0x503FE0)
-void C_TRIBE_Screen_Options::Draw_503FE0()
+void TRIBE_Screen_Options::Draw_503FE0()
 {
     int rect[4];
     Draw_4B9B90();
@@ -3931,7 +3931,7 @@ public:
 };
 #define Hk504110(p) ((T504110Hk*)(p))
 MATCH_FUNC(0x504110)
-int C_TRIBE_Screen_Options::Notify_504110(C_vt621F6C* who, int code, int id1, int id2)
+int TRIBE_Screen_Options::Notify_504110(TPanel* who, int code, int id1, int id2)
 {
     int row;
     unsigned char ctrl, alt, shift;
@@ -4027,11 +4027,11 @@ public:
     int Key_472E50(int row, int col, unsigned char* a, unsigned char* b,
                    unsigned char* c);
 };
-#define Lst504560(p) ((C_pnl_lst*)(p))
+#define Lst504560(p) ((TListPanel*)(p))
 #define Hk504560(p) ((T504560Hk*)(p))
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x504560)
-void C_TRIBE_Screen_Options::FillKeys_504560(int group)
+void TRIBE_Screen_Options::FillKeys_504560(int group)
 {
     char buf[256] = "";
     char name[256];
@@ -4068,7 +4068,7 @@ void C_TRIBE_Screen_Options::FillKeys_504560(int group)
 
 // 0x504720 — refill the hotkey list from the hotkey table's group names.
 MATCH_FUNC(0x504720)
-void C_TRIBE_Screen_Options::FillGroups_504720()
+void TRIBE_Screen_Options::FillGroups_504720()
 {
     char buf[256];
     keyList_828->Clear_4BD5E0();
@@ -4084,7 +4084,7 @@ void C_TRIBE_Screen_Options::FillGroups_504720()
 // 0x5047A0 — reload the player's hotkeys, refill the list and reselect the
 // current group.
 MATCH_FUNC(0x5047A0)
-void C_TRIBE_Screen_Options::Reload_5047A0()
+void TRIBE_Screen_Options::Reload_5047A0()
 {
     hotkeys_83c->LoadPlayer_472B20(0, 0);
     FillGroups_504720();
@@ -4097,23 +4097,23 @@ public:
     void Save_472CC0(int a1, int a2);
 };
 MATCH_FUNC(0x5047D0)
-void C_TRIBE_Screen_Options::M_5047D0()
+void TRIBE_Screen_Options::M_5047D0()
 {
     (*(T472CC0 **)&this->hotkeys_83c)->Save_472CC0(0, 0);
 }
 
 // 0x5047E0 — slot +0x7C (double click): the panel-base handler.
 MATCH_FUNC(0x5047E0)
-int C_TRIBE_Screen_Options::DblClick_5047E0(int button, int x, int y,
+int TRIBE_Screen_Options::DblClick_5047E0(int button, int x, int y,
                                             int ctrl, int shift)
 {
-    return C_vt621F6C::DblClick_7C(button, x, y, ctrl, shift);
+    return TPanel::DblClick_7C(button, x, y, ctrl, shift);
 }
 
 // 0x504810 — slot +0x70 (mouse down): while waiting for a key (+0x7E8) a
 // middle click (3) is bound as hotkey 0xFD; stop waiting, redraw, base handler.
 MATCH_FUNC(0x504810)
-int C_TRIBE_Screen_Options::MouseDown_504810(int button, int x, int y,
+int TRIBE_Screen_Options::MouseDown_504810(int button, int x, int y,
                                              int ctrl, int shift)
 {
     if (waitingForKey_7e8 && (char)button == 3)
@@ -4126,7 +4126,7 @@ int C_TRIBE_Screen_Options::MouseDown_504810(int button, int x, int y,
 // 0x504870 — slot +0x88: inactive -> 0; waiting for a key -> slot +0x8C,
 // else the panel-base handler.
 MATCH_FUNC(0x504870)
-int C_TRIBE_Screen_Options::Msg_504870(unsigned msg, unsigned w, int l)
+int TRIBE_Screen_Options::Msg_504870(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
@@ -4138,7 +4138,7 @@ int C_TRIBE_Screen_Options::Msg_504870(unsigned msg, unsigned w, int l)
 // 0x5048C0 — slot +0x8C: while waiting for a key, mouse buttons 4/5
 // (0x20/0x40) bind as hotkeys 0xFC/0xFB.
 MATCH_FUNC(0x5048C0)
-int C_TRIBE_Screen_Options::Msg_5048C0(unsigned msg, unsigned w, int l)
+int TRIBE_Screen_Options::Msg_5048C0(unsigned msg, unsigned w, int l)
 {
     if (waitingForKey_7e8)
     {
@@ -4159,7 +4159,7 @@ int C_TRIBE_Screen_Options::Msg_5048C0(unsigned msg, unsigned w, int l)
 // 0x504920 — slot +0x80: inactive -> 0; waiting for a key -> slot +0x84,
 // else the panel-base handler.
 MATCH_FUNC(0x504920)
-int C_TRIBE_Screen_Options::Msg_504920(unsigned msg, unsigned w, int l)
+int TRIBE_Screen_Options::Msg_504920(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
@@ -4176,7 +4176,7 @@ int C_TRIBE_Screen_Options::Msg_504920(unsigned msg, unsigned w, int l)
 // 0x504970 — slot +0x84 (wheel): while waiting for a key, wheel up/down bind
 // as hotkeys 0xFF/0xFE with the MK_CONTROL/MK_SHIFT bits of the wparam.
 MATCH_FUNC(0x504970)
-int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
+int TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
 {
     if (waitingForKey_7e8)
     {
@@ -4207,14 +4207,14 @@ int C_TRIBE_Screen_Options::Wheel_504970(unsigned msg, unsigned w, int l)
 // on one line (the strcpy pragma was swallowed; strcpy is now inline).
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
-#define Lst5049E0(p) ((C_pnl_lst*)(p))
+#define Lst5049E0(p) ((TListPanel*)(p))
 // W12: ralog: col's late split piece (prio 71) takes edi; the original reloads col into eax at the
 // SetHotkey call (no register piece). raforce on `_col$` (5/30/-50) leaves the diff unchanged.
 // blk-near 2026-12-18: 1 try + cached guided_search (no improvement), best blk 21 (baseline), no drop.
 // Tried sel local with col = sel & 0xff and row = sel >> 16 instead of masking/shifting row -> 22; guided_search 21 -> 21.
 // 2026-12-21 wave 5: `sel` local, row = sel >> 16 before col = sel & 0xff, then hrow = row: MATCH.
 MATCH_FUNC(0x5049E0)
-void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
+void TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
                                          int shift)
 {
     char buf[256] = "";
@@ -4260,7 +4260,7 @@ void C_TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x504BB0)
-int C_TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shift)
+int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shift)
 {
     char buf[256] = "";
     if (key == 0xd && !waitingForKey_7e8) {
@@ -4323,7 +4323,7 @@ extern int __cdecl sub_5FD3A5(int* t);                    // time
 extern T505380Tm* __cdecl sub_5FD245(int* t);             // localtime
 extern int __cdecl sub_5FCE14_5d(char* dst, char* fmt, int a, int b, int c, int d, int e);
 MATCH_FUNC(0x505380)
-void C_TRIBE_Screen_Options::LogName_505380(char* out)
+void TRIBE_Screen_Options::LogName_505380(char* out)
 {
     int t;
     sub_5FD3A5(&t);

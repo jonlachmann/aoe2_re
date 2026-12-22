@@ -7,7 +7,7 @@ extern void __cdecl Hook_4378C0_V(int a1, ...);
 
 
 MATCH_FUNC(0x4373F0)
-C_cluster_437740* C_cluster_437740::Init_4373F0()
+TCommandQueue* TCommandQueue::Init_4373F0()
 {
     int zero = 0;
     *(int*)((char*)this) = zero;
@@ -25,7 +25,7 @@ C_cluster_437740* C_cluster_437740::Init_4373F0()
 // +0x8FC and track its maximum (+0x980/+0x984/+0x988); +0 = slot used.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x437520)
-int C_cluster_437740::Add_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
+int TCommandQueue::Add_437520(int a1, int a2, int a3, int a4, unsigned char a5, int a6, int a7)
 {
     int idx = next_8ec;
     next_8ec = idx + 1;
@@ -74,7 +74,7 @@ int C_cluster_437740::Add_437520(int a1, int a2, int a3, int a4, unsigned char a
 
 // 0x4376D0 — a quarter of the sum of tally row `row` (+0x8FC, [8][4]).
 MATCH_FUNC(0x4376D0)
-int C_cluster_437740::Tally_4376D0(int row)
+int TCommandQueue::Tally_4376D0(int row)
 {
     int sum = 0;
     for (int k = 0; k < 4; k++)
@@ -83,7 +83,7 @@ int C_cluster_437740::Tally_4376D0(int row)
 }
 
 MATCH_FUNC(0x437710)
-void C_cluster_437740::GetHighest_437710(int* a, int* b, int* c)
+void TCommandQueue::GetHighest_437710(int* a, int* b, int* c)
 {
     *a = this->maxCmds_980;
     *b = this->maxPlayer_984;
@@ -93,7 +93,7 @@ void C_cluster_437740::GetHighest_437710(int* a, int* b, int* c)
 // 0x437740 — when the index is below count, mark dword +28 in the 36-byte
 // record and return the byte index times nine; invalid indices pass through.
 MATCH_FUNC(0x437740)
-int C_cluster_437740::MarkRecord_437740(unsigned index)
+int TCommandQueue::MarkRecord_437740(unsigned index)
 {
     int result = index;
     if (index < this->count) {
@@ -106,7 +106,7 @@ int C_cluster_437740::MarkRecord_437740(unsigned index)
 // 0x437760 — take the first pending row (count nonzero, state -1): return its
 // buffer (also kept in 0x66536C), its count through a1, and mark it.
 MATCH_FUNC(0x437760)
-int C_cluster_437740::NextPending_437760(int* a1)
+int TCommandQueue::NextPending_437760(int* a1)
 {
     for (unsigned i = 0; i <= field_4; i++)
     {
@@ -129,7 +129,7 @@ extern int g_665368;              // 0x665368 last taken message buffer (by turn
 // *a2 is nonzero), and mark it. Stale rows (older turn, t > 15) hit the
 // empty 0x4378C0 hook.
 MATCH_FUNC(0x4377C0)
-int C_cluster_437740::NextForTurn_4377C0(unsigned int t, int* a2)
+int TCommandQueue::NextForTurn_4377C0(unsigned int t, int* a2)
 {
     unsigned int best = 0xffffffff;
     int found = -1;
@@ -160,7 +160,7 @@ int C_cluster_437740::NextForTurn_4377C0(unsigned int t, int* a2)
 // Store +0x110 before +0x10C and assign the result separately from its
 // declaration: then VC6 stores imm 1 and loads `mov al,1` (Scripts/permute.py).
 MATCH_FUNC(0x437880)
-unsigned char C_cluster_437740::NextSeq_437880(int a1)
+unsigned char TCommandQueue::NextSeq_437880(int a1)
 {
     if (a1 != seqTurn_10c)
     {
@@ -181,7 +181,7 @@ unsigned char C_cluster_437740::NextSeq_437880(int a1)
 // Indexed records[i] in every use (no row-pointer local) and one && test:
 // a local row pointer makes VC6 hoist the key into a register.
 MATCH_FUNC(0x437490)
-void C_cluster_437740::FlushPlayer_437490(int key)
+void TCommandQueue::FlushPlayer_437490(int key)
 {
     Hook_4378C0_V(g_669558, 0x650EAC, key);
     for (unsigned int i = 0; i <= field_4; i++)
@@ -203,7 +203,7 @@ void C_cluster_437740::FlushPlayer_437490(int key)
 // +0x980/+0x97C/+0x98C/+0x114 and return this. The fills are plain loops
 // (VC6 turns them into rep stosd with the lea edi first; memset puts it last).
 MATCH_FUNC(0x437100)
-C_cluster_437740* C_cluster_437740::Init_437100(int a1)
+TCommandQueue* TCommandQueue::Init_437100(int a1)
 {
     if (a1 < 0x14)
         a1 = 0x14;
@@ -249,7 +249,7 @@ typedef T437210Row_4371D0 T437210Row;
 
 // 0x4371A0 — delete[] the record array (row dtor 0x4371D0).
 MATCH_FUNC(0x4371A0)
-void C_cluster_437740::Free_4371A0()
+void TCommandQueue::Free_4371A0()
 {
     if (records)
         delete[] (T437210Row*)records;
@@ -276,7 +276,7 @@ T437210Row_4371D0::~T437210Row_4371D0()
 // (count +0x14 nonzero) with a fresh copy of its +0xC buffer, delete[] the old
 // array, then records = new, count = n (+4 = n too).
 MATCH_FUNC(0x437210)
-int C_cluster_437740::Resize_437210(unsigned n)
+int TCommandQueue::Resize_437210(unsigned n)
 {
 #ifdef MATCHED_NATIVE
     // ponytail: native boot keeps the pre-match stub result; the rows' ctor

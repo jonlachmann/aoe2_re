@@ -15,7 +15,7 @@ S58A130* S58A130::Init_58A130()
 
 // 0x58A150 — install the vtable at 0x62AA3C and forward to 0x58A2F0.
 MATCH_FUNC(0x58A150)
-void C_vt62AA3C::Dtor_58A150()
+void RGE_Task_List::Dtor_58A150()
 {
     *(void**)this = (void*)0x62AA3C;
     Free_58A2F0();
@@ -31,13 +31,13 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 extern int __cdecl sub_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x58A160)
-void C_vt62AA3C::Load_58A160(int fd, void** a, void** b)
+void RGE_Task_List::Load_58A160(int fd, void** a, void** b)
 {
     if (recs_04)
         Free_58A2F0();
     sub_4BE980(fd, &count_08, 2);
     if (count_08 > 0) {
-        recs_04 = (S589AF0**)sub_5F8FF0(count_08, 4);
+        recs_04 = (RGE_Task**)sub_5F8FF0(count_08, 4);
         for (short i = 0; i < count_08; i++) {
             int kind;
             sub_4BE980(fd, &kind, 2);
@@ -50,13 +50,13 @@ void C_vt62AA3C::Load_58A160(int fd, void** a, void** b)
 // 0x58A200 — text form of 0x58A160: "%hd" count, then per entry a "%hd"
 // kind, slot 0 builds the record and 0x589D90 reads it.
 MATCH_FUNC(0x58A200)
-void C_vt62AA3C::LoadText_58A200(void* f, void** a, void** b)
+void RGE_Task_List::LoadText_58A200(void* f, void** a, void** b)
 {
     if (recs_04)
         Free_58A2F0();
     fscanf_5FE1FC(f, "%hd", &count_08);
     if (count_08 > 0) {
-        recs_04 = (S589AF0**)sub_5F8FF0(count_08, 4);
+        recs_04 = (RGE_Task**)sub_5F8FF0(count_08, 4);
         for (short i = 0; i < count_08; i++) {
             int kind;
             fscanf_5FE1FC(f, "%hd", &kind);
@@ -68,7 +68,7 @@ void C_vt62AA3C::LoadText_58A200(void* f, void** a, void** b)
 
 // 0x58A2B0 — write the short count, then each record (0x589F20).
 MATCH_FUNC(0x58A2B0)
-void C_vt62AA3C::Save_58A2B0(int fd)
+void RGE_Task_List::Save_58A2B0(int fd)
 {
     sub_4BEBD0(fd, &count_08, 2);
     for (short i = 0; i < count_08; i++)
@@ -77,7 +77,7 @@ void C_vt62AA3C::Save_58A2B0(int fd)
 
 // 0x58A2F0 — delete every record, free the table, clear the count.
 MATCH_FUNC(0x58A2F0)
-void C_vt62AA3C::Free_58A2F0()
+void RGE_Task_List::Free_58A2F0()
 {
     if (recs_04) {
         for (short i = 0; i < count_08; i++) {
@@ -96,28 +96,28 @@ void C_vt62AA3C::Free_58A2F0()
 // type (+0x0A), then by obj class (+0x08), each passing slot +0x0C; else the
 // first record for the terrain at (x, y). id -1 matches any record id.
 MATCH_FUNC(0x58A3C0)
-S589AF0* C_vt62AA3C::Find_58A3C0(C_vt61CE24* who, int a2, C_vt61CE24* obj, float x, float y, int a6, short id, int mode)
+RGE_Task* RGE_Task_List::Find_58A3C0(RGE_Action_Object* who, int a2, RGE_Action_Object* obj, float x, float y, int a6, short id, int mode)
 {
     if (!count_08 || mode == 2)
         return 0;
     if (obj) {
-        if (obj->master_08->type_04 == 0x50 && ((C_vt627428*)obj)->field_1c4)
-            obj = ((C_vt627428*)obj)->field_1c4;
+        if (obj->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
+            obj = ((TRIBE_Building_Object*)obj)->field_1c4;
         if (obj) {
             if (obj->object_state_48 < 3 && obj->master_08->combat_level_94 > 0) {
                 for (int i = 0; i < count_08; i++) {
-                    S589AF0* r = recs_04[i];
+                    RGE_Task* r = recs_04[i];
                     if (r->weak_0c > 0 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
                         return r;
                 }
             }
             for (int i = 0; i < count_08; i++) {
-                S589AF0* r = recs_04[i];
+                RGE_Task* r = recs_04[i];
                 if (r->type_0a == obj->master_08->id_10 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
                     return r;
             }
             for (int j = 0; j < count_08; j++) {
-                S589AF0* r = recs_04[j];
+                RGE_Task* r = recs_04[j];
                 if (r->class_08 == obj->master_08->cls_16 && Accepts_58A5E0(r, who, obj) && (id == -1 || id == r->id_06))
                     return r;
             }
@@ -126,11 +126,11 @@ S589AF0* C_vt62AA3C::Find_58A3C0(C_vt61CE24* who, int a2, C_vt61CE24* obj, float
     if (x != -1.0f && y != -1.0f) {
         short tx = (short)x;
         short ty = (short)y;
-        C_vt6213C0* map = who->owner_0c->world_8c->map_34;
+        RGE_Map* map = who->owner_0c->world_8c->map_34;
         if (tx >= 0 && tx < map->width && ty >= 0 && ty < map->height) {
             short t = map->TerrainAt_481740(tx, ty);
             for (int i = 0; i < count_08; i++) {
-                S589AF0* r = recs_04[i];
+                RGE_Task* r = recs_04[i];
                 if (r->terrain_0e == t && (id == -1 || id == r->id_06))
                     return r;
             }
@@ -144,7 +144,7 @@ S589AF0* C_vt62AA3C::Find_58A3C0(C_vt61CE24* who, int a2, C_vt61CE24* obj, float
 // flagged gaia types, 6 anyone else; ids 3/0x6A never; +0x11 needs a live
 // +0x4C target. Never the unit itself.
 MATCH_FUNC(0x58A5E0)
-int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, C_vt61CE24* who, C_vt61CE24* obj)
+int RGE_Task_List::Accepts_58A5E0(RGE_Task* r, RGE_Action_Object* who, RGE_Action_Object* obj)
 {
     if (r->live_11 == 1 && (obj->attribute_type_held_4c == -1 || obj->attribute_amount_held_44 <= 0.0f))
         return 0;
@@ -155,11 +155,11 @@ int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, C_vt61CE24* who, C_vt61CE24* obj)
         return 0;
     switch (r->kind_10) {
     case 1:
-        if (((C_vt62B5A0*)obj->owner_0c) != ((C_vt62B5A0*)who->owner_0c))
+        if (((TRIBE_Player*)obj->owner_0c) != ((TRIBE_Player*)who->owner_0c))
             return 0;
         break;
     case 2:
-        if (((C_vt62B5A0*)obj->owner_0c) == ((C_vt62B5A0*)who->owner_0c) || !obj->owner_0c->player_id
+        if (((TRIBE_Player*)obj->owner_0c) == ((TRIBE_Player*)who->owner_0c) || !obj->owner_0c->player_id
             || !who->owner_0c->Stance_4AD440(obj->owner_0c->player_id))
             return 0;
         break;
@@ -168,20 +168,20 @@ int C_vt62AA3C::Accepts_58A5E0(S589AF0* r, C_vt61CE24* who, C_vt61CE24* obj)
             return 0;
         break;
     case 4:
-        if (((C_vt62B5A0*)obj->owner_0c) == ((C_vt62B5A0*)who->owner_0c))
+        if (((TRIBE_Player*)obj->owner_0c) == ((TRIBE_Player*)who->owner_0c))
             return 1;
         if (obj->owner_0c->player_id && who->owner_0c->IsSelf_4AAEE0(obj->owner_0c->player_id)
             && obj->owner_0c->IsSelf_4AAEE0(who->owner_0c->player_id))
             return 1;
         return obj->owner_0c->player_id == 0;
     case 5:
-        if (((C_vt62B5A0*)obj->owner_0c) != ((C_vt62B5A0*)who->owner_0c)
+        if (((TRIBE_Player*)obj->owner_0c) != ((TRIBE_Player*)who->owner_0c)
             && (!obj->owner_0c->player_id || who->owner_0c->Stance_4AD440(obj->owner_0c->player_id))
             && (obj->owner_0c->player_id || who->master_08->combat_level_94))
             break;
         return 0;
     case 6:
-        if (((C_vt62B5A0*)obj->owner_0c) == ((C_vt62B5A0*)who->owner_0c))
+        if (((TRIBE_Player*)obj->owner_0c) == ((TRIBE_Player*)who->owner_0c))
             return 0;
         break;
     }
@@ -198,7 +198,7 @@ public:
 };
 
 MATCH_FUNC(0x58A350)
-void* C_vt62AA3C::MakeTask_58A350(short mode, int arg)
+void* RGE_Task_List::MakeTask_58A350(short mode, int arg)
 {
     if (mode != 1)
         return 0;
@@ -206,7 +206,7 @@ void* C_vt62AA3C::MakeTask_58A350(short mode, int arg)
 }
 
 MATCH_FUNC(0x58A5C0)
-bool __stdcall C_vt62AA3C::M_58A5C0(char* p)
+bool __stdcall RGE_Task_List::M_58A5C0(char* p)
 {
     return *(short*)(p + 6) == 7;
 }

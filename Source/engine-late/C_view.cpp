@@ -272,7 +272,7 @@ public:
     char pad_04[0x160 - 4];
     void* f160;                   // +0x160 pen
     char pad_164[4];
-    T51E7F0Entry* f168;           // +0x168
+    TShape* f168;           // +0x168
     char pad_16c[0x18c - 0x16c];
     C_cluster_522EB0* f18c;       // +0x18C
     C_cluster_522EB0* f190;       // +0x190
@@ -301,7 +301,7 @@ public:
 
 // 0x5D2210 — scalar deleting destructor: dtor body 0x5D2230, then free.
 MATCH_FUNC(0x5D2210)
-C_view* C_view::Delete_5D2210(int flags)
+RGE_View* RGE_View::Delete_5D2210(int flags)
 {
     ((C_view_Dtor_5D2230*)this)->~C_view_Dtor_5D2230();
     if (flags & 1)
@@ -362,7 +362,7 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
 // GDI objects, the water shape, tile spans (0x5D25C0), the per-level hit pools
 // and the rest (0x5D28D0). The "%s.shp" name is formatted but unused.
 MATCH_FUNC(0x5D2410)
-int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
+int RGE_View::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                          char* name)
 {
     char path[260];
@@ -382,7 +382,7 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
     this->red_pen_160 = CreatePen(0, 1, 0xff);
     this->null_brush_164 = GetStockObject(5);
     sprintf_5FCE14(path, "%s.shp", name);
-    this->water_168 = new T51E7F0Entry("g_wtr.slp", 0x3a9a);
+    this->water_168 = new TShape("g_wtr.slp", 0x3a9a);
     this->Sub_5D25C0();
     for (i = 0; i < 5; i++) {
         this->hit_pool[i] = (ViewHit*)calloc_5F8FF0(0x40, 0x14);
@@ -394,7 +394,7 @@ int C_view::Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
 
 // 0x5D2590 — slot +0xD0 (focus): base body, then tell the mouse pointer.
 MATCH_FUNC(0x5D2590)
-void C_view::Focus_5D2590(int on)
+void RGE_View::Focus_5D2590(int on)
 {
     this->Focus_4A1E20(on);
     if (g_66db7c)
@@ -413,7 +413,7 @@ extern int __cdecl sub_5FDADE(int fh, void* buf, int n);
 extern int __cdecl sub_5FDA2B(int fh);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5D25C0)
-void C_view::Sub_5D25C0()
+void RGE_View::Sub_5D25C0()
 {
 #ifndef MATCHED_NATIVE
     int fh;
@@ -525,14 +525,14 @@ class ViewDatFile : public C_cluster_4BEC90 {
 public:
     ~ViewDatFile();               // 0x4BECB0
 };
-class ViewTileImage : public T51E7F0Entry {
+class ViewTileImage : public TShape {
 public:
     ViewTileImage(ViewTemplate* src);   // 0x51E9E0
 };
 extern int g_772238;
 extern unsigned char** g_771600;
 MATCH_FUNC(0x5D28D0)
-void C_view::Sub_5D28D0()
+void RGE_View::Sub_5D28D0()
 {
 #ifndef MATCHED_NATIVE
     int i0, i1, i2, i3, i4, i5, i6, i7;
@@ -685,7 +685,7 @@ done:
 // 2026-12-21 (wave 6): MATCH. `int n = 0` before the list fills (declmove.py, 15 -> 4; the permuter had
 // moved it between list[2] and list[3]) and the b4 clear back in b0, b1 order (the permuter's swap).
 MATCH_FUNC(0x5D2DA0)
-void C_view::BuildEdges_5D2DA0()
+void RGE_View::BuildEdges_5D2DA0()
 {
     edge_mask_8a4 = (int*)operator new(0x400);
     edge_list_8a8 = (unsigned char*)operator new(0x400);
@@ -743,7 +743,7 @@ void C_view::BuildEdges_5D2DA0()
 // 0x5D2FB0 — free the tables loaded by 0x5D28D0 (remap, templates, filter,
 // light, pattern, blend tiles, edge tables, scratch tile, loq) and clear them.
 MATCH_FUNC(0x5D2FB0)
-void C_view::Free_5D2FB0()
+void RGE_View::Free_5D2FB0()
 {
     int i;
     for (i = 0; i < 9; i++)
@@ -823,10 +823,10 @@ void C_view::Free_5D2FB0()
 // loads (the original loads a's slot and arow[y] before dst's slp_0c; operand orders are canonical).
 // 2026-12-21 (wave 5) MATCH: tile a's SLP base read through an inline accessor at the arow line
 // (accessor sweep: the row-start loads then schedule as the original's, 10 -> 0).
-static inline char* Slp_5D3170(T51E7F0Entry* e) { return e->slp_0c; }
+static inline char* Slp_5D3170(TShape* e) { return e->slp_0c; }
 MATCH_FUNC(0x5D3170)
-char C_view::Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
-                          T51E7F0Entry* b, int bf, int edge, int mode, int shift)
+char RGE_View::Blend_5D3170(TShape* dst, int df, TShape* a, int af,
+                          TShape* b, int bf, int edge, int mode, int shift)
 {
     TShapeRow* fr = &dst->rows_10[df];
     int* drow = (int*)(dst->slp_0c + fr->field_00);
@@ -883,8 +883,8 @@ extern int g_66c1b0[];
 // `unsigned char c` for the edge id and the alpha-list counter; the merged ref counts put c (df's
 // home) and i (af's home) ahead of out/pa/pb in the slot list. Then `out++; pa++; pb++; k++;`.
 MATCH_FUNC(0x5D3320)
-char C_view::Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
-                          T51E7F0Entry* b, int bf, int edge, int mode, int shift)
+char RGE_View::Blend_5D3320(TShape* dst, int df, TShape* a, int af,
+                          TShape* b, int bf, int edge, int mode, int shift)
 {
 #ifndef MATCHED_NATIVE
     unsigned char** icm = icm_378;
@@ -1016,13 +1016,13 @@ extern unsigned char* g_772230;
 // 0x5D3630 — as 0x5D37E0, but each pixel averages its span of weighted tile
 // colours (RGB565 factors from the 0x66C1B0 table) before lighting.
 MATCH_FUNC(0x5D3630)
-char C_view::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
+char RGE_View::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
                          unsigned char** list, int n)
 {
 #ifndef MATCHED_NATIVE
     int idx = t->height;
     map->Update_483080(t);
-    T51E7F0Entry* pic = t->pic;
+    TShape* pic = t->pic;
     char* data = pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
@@ -1172,13 +1172,13 @@ char C_view::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* p
 // / darkest of the pattern and the n overlay masks (bit 0 skip, bit 1 darken),
 // through LightMaps (+0x468) and the VIEW_ICM remap (+0x378). Hand-written asm.
 MATCH_FUNC(0x5D37E0)
-char C_view::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
+char RGE_View::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
                          unsigned char** list, int n)
 {
 #ifndef MATCHED_NATIVE
     int idx = t->height;
     map->Update_483080(t);
-    T51E7F0Entry* pic = t->pic;
+    TShape* pic = t->pic;
     char* data = pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
@@ -1295,12 +1295,12 @@ char C_view::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* p
 // (remap[offset]) lit through the 0x771604 table. remap is published as
 // g_772230. Hand-written asm in the original.
 MATCH_FUNC(0x5D3930)
-char C_view::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
+char RGE_View::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
 {
 #ifndef MATCHED_NATIVE
     int idx = t->height;
     map->Update_483080(t);
-    T51E7F0Entry* pic = t->pic;
+    TShape* pic = t->pic;
     char* data = pic->slp_0c;
     int* rowtab = (int*)(pic->rows_10->field_00 + data);
     int rows = pic->rows_10->height_14;
@@ -1377,7 +1377,7 @@ struct ViewFlash {                // 20 bytes, +0x36C table
 };
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 MATCH_FUNC(0x5D3A00)
-void C_view::FlashTick_5D3A00()
+void RGE_View::FlashTick_5D3A00()
 {
     unsigned long now = timeGetTime();
     for (int i = 0; i < max_flash_374; i++) {
@@ -1409,7 +1409,7 @@ void C_view::FlashTick_5D3A00()
 // free record of the +0x36C table (stamped with timeGetTime) and, when `clear`
 // is set, rewind every running flash of that kind by one period.
 MATCH_FUNC(0x5D3AA0)
-void C_view::Flash_5D3AA0(int id, int ms, int kind, int clear)
+void RGE_View::Flash_5D3AA0(int id, int ms, int kind, int clear)
 {
     int found = 0;
     ViewFlash* slot = 0;
@@ -1434,7 +1434,7 @@ void C_view::Flash_5D3AA0(int id, int ms, int kind, int clear)
 // 0x5D3B30 — slot +0x0C (set position/size): base body, recompute the tile
 // grid and the back buffer, rebuild the three clip spans, clip the pointer.
 MATCH_FUNC(0x5D3B30)
-void C_view::SetPos_5D3B30(int x, int y, int w, int h)
+void RGE_View::SetPos_5D3B30(int x, int y, int w, int h)
 {
     this->SetPosSize_4A0630(x, y, w, h);
     this->Sub_5D3F00();
@@ -1456,7 +1456,7 @@ void C_view::SetPos_5D3B30(int x, int y, int w, int h)
 
 // 0x5D3CC0 — destroy the cached back buffer (+0x338).
 MATCH_FUNC(0x5D3CC0)
-void C_view::FreeBack_5D3CC0()
+void RGE_View::FreeBack_5D3CC0()
 {
     if (back) {
         delete back;
@@ -1467,7 +1467,7 @@ void C_view::FreeBack_5D3CC0()
 // 0x5D3CF0 — (re)create the "Terrain Buffer" back buffer at the panel size
 // and the two 0x7C draw lists. Returns whether the buffer exists.
 MATCH_FUNC(0x5D3CF0)
-int C_view::Sub_5D3CF0()
+int RGE_View::Sub_5D3CF0()
 {
     if (this->width_14 == 0 && this->height_18 == 0)
         return 1;
@@ -1497,7 +1497,7 @@ int C_view::Sub_5D3CF0()
 // of the centre tile; all zero while hidden or without tile sizes. The
 // centre clears follow the divisions so the zero lands in ebx.
 MATCH_FUNC(0x5D3F00)
-void C_view::Sub_5D3F00()
+void RGE_View::Sub_5D3F00()
 {
     if (this->visible_70 == 0 || this->tile_w == 0 || this->tile_h == 0) {
         this->rows = 0;
@@ -1519,7 +1519,7 @@ void C_view::Sub_5D3F00()
 }
 
 MATCH_FUNC(0x5D3FE0)
-void C_view::slot08_5D3FE0(int a)
+void RGE_View::slot08_5D3FE0(int a)
 {
     this->Hook_4A08C0(a);
     if (a == 2)
@@ -1529,7 +1529,7 @@ void C_view::slot08_5D3FE0(int a)
 // 0x5D4000 — attach the object table: take its map, register with it and copy
 // the tile metrics, then recompute the grid.
 MATCH_FUNC(0x5D4000)
-void C_view::SetTable_5D4000(ViewObjTable* t)
+void RGE_View::SetTable_5D4000(ViewObjTable* t)
 {
     this->table_108 = t;
     if (t) {
@@ -1555,7 +1555,7 @@ void C_view::SetTable_5D4000(ViewObjTable* t)
 
 // 0x5D40C0 — set the world, force a re-centre and a full redraw.
 MATCH_FUNC(0x5D40C0)
-void C_view::SetWorld_5D40C0(ViewWorld* w)
+void RGE_View::SetWorld_5D40C0(ViewWorld* w)
 {
     this->world = w;
     this->last_x = -9999.0f;
@@ -1566,7 +1566,7 @@ void C_view::SetWorld_5D40C0(ViewWorld* w)
 // 0x5D40F0 — move the highlighted map rect: clear the old one, mark the new
 // one (flag 0x10) unless in game state 0x15, redraw.
 MATCH_FUNC(0x5D40F0)
-void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
+void RGE_View::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 {
     if (this->map && g_6645c4->field_1DC != 0x15)
         this->map->Fill_47C740(this->map_left_148, this->map_top_14c, this->map_right_150, this->map_bottom_154, 0);
@@ -1582,7 +1582,7 @@ void C_view::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 // 0x5D4190 — the +0x148 map rect clamped into the map (0 when unset, all -1);
 // sort orders the corners.
 MATCH_FUNC(0x5D4190)
-int C_view::GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort)
+int RGE_View::GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort)
 {
     *x0 = this->map_left_148;
     *y0 = this->map_top_14c;
@@ -1631,7 +1631,7 @@ struct ViewScroll {               // 32 bytes, +0x2F0 table
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x5D42B0)
-void C_view::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
+void RGE_View::Sub_5D42B0(TRect* area, TRect* old, int dx, int dy)
 {
     TRect r = *area;
     int step_x = 0;
@@ -1741,7 +1741,7 @@ struct ViewSurface {
     ViewSurfaceVt* vt;
 };
 WIP_FUNC(0x5D45E0)
-void C_view::Sub_5D45E0(int force)
+void RGE_View::Sub_5D45E0(int force)
 {
     if (!f2ec)
         return;
@@ -1786,7 +1786,7 @@ extern ViewMousePtr* g_66db7c;
 // Bucket CONST (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // guided search 2026-12-17: blk 129 -> 100 via `src` (L1768) declared at the top of the block at L1799
 WIP_FUNC(0x5D46C0)
-void C_view::Draw_5D46C0()
+void RGE_View::Draw_5D46C0()
 {
     TRect r2;
     TRect r1;
@@ -2062,7 +2062,7 @@ extern int g_772220;
 // register after `centre_tx - a` (orig into edi before it, a still live); every statement order of the
 // a block is 27..35.
 WIP_FUNC(0x5D4DC0)
-void C_view::Sub_5D4DC0()
+void RGE_View::Sub_5D4DC0()
 {
     ViewWorld* w = this->world;
     if (w == 0)
@@ -2111,7 +2111,7 @@ void C_view::Sub_5D4DC0()
 // cached back buffer (+0x338) the clip rect, start point and origin are shifted
 // to the buffer origin for the call and restored afterwards.
 MATCH_FUNC(0x5D5050)
-void C_view::DrawView_5D5050(unsigned char fn, TDrawArea* area)
+void RGE_View::DrawView_5D5050(unsigned char fn, TDrawArea* area)
 {
     TRect r;
     if (area)
@@ -2182,18 +2182,18 @@ extern char g_65E3C7;
 // `int tmp1 = pk.y`, truncating the float y for Footprint_47AAE0 (same bug the
 // logic check removed for pk.x).
 // 2026-12-21 (wave 5, 253 -> 250): the terrain mode argument through an inline accessor (greedy accessor search).
-static inline unsigned char TMode_5D5210(C_vt621110* p) { return p->terrain_mode_6C; }
+static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p->terrain_mode_6C; }
 // 2026-12-21 (wave 6, 250 -> 237): Screen's y and CheckPlacement's mode as locals before their calls
 // (argg.py, greedy argloc; both are evaluated in that order anyway). Rejected: unnamed fx/fx0 (185) and
 // fy before fx (214) convert pk.y before pk.x (the original's ftol order is x, y); `(short)` on the
 // unsigned f/f2 steps (225).
 WIP_FUNC(0x5D5210)
-void C_view::Preview_5D5210()
+void RGE_View::Preview_5D5210()
 {
     short id = g_6645c4->field_424;
     if (id == -1)
         return;
-    C_vt621110* m = ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->objs_74[id];
+    RGE_Master_Moving_Object* m = ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->objs_74[id];
     if (!m)
         return;
     TMousePt41F780 pt;
@@ -2420,7 +2420,7 @@ place:
 // brush square around it (game screen 0x13: snapped to 3x3 cells, size 3;
 // otherwise the game object's +0x42E brush size).
 MATCH_FUNC(0x5D5AB0)
-void C_view::Sub_5D5AB0()
+void RGE_View::Sub_5D5AB0()
 {
     TMousePt41F780 pt;
     ViewPick pk;
@@ -2447,7 +2447,7 @@ void C_view::Sub_5D5AB0()
 // fields as outs, then store the found object (0x34) or tile data (0x33).
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5D5BD0)
-char C_view::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
+char RGE_View::Pick_5D5BD0(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
                          ViewObject* sel)
 {
     int pa[2];
@@ -2486,7 +2486,7 @@ struct ViewHitOut {               // 0x771F08 hit list entry (0x5D9B00)
 extern ViewHitOut g_771f08[64];
 #define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 MATCH_FUNC(0x5D5C70)
-char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
+char RGE_View::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
 {
     int any = 0;
     int count = this->Collect_118(x0, y0, x1, y1, 10, 0x14, world->f9c, a1, 1);
@@ -2551,7 +2551,7 @@ char C_view::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
 // 0x5D5F30 — cursor for `obj` under command `mode` by its master's +0x95
 // class: 5 while it is the highlighted object, else per class 2/3/4.
 MATCH_FUNC(0x5D5F30)
-int C_view::Cursor_5D5F30(ViewObject* obj, int mode)
+int RGE_View::Cursor_5D5F30(ViewObject* obj, int mode)
 {
     unsigned char cls = obj->f8->interaction_mode_95;
     int sel;
@@ -2592,7 +2592,7 @@ int C_view::Cursor_5D5F30(ViewObject* obj, int mode)
 // elevation step, minus a full step on slope shapes 3/5/6/11). Returns 0 off
 // the map.
 MATCH_FUNC(0x5D6000)
-int C_view::Screen_5D6000(short tx, short ty, short* out_x, short* out_y, int elev)
+int RGE_View::Screen_5D6000(short tx, short ty, short* out_x, short* out_y, int elev)
 {
     if (out_x)
         *out_x = 0;
@@ -2624,7 +2624,7 @@ int C_view::Screen_5D6000(short tx, short ty, short* out_x, short* out_y, int el
 
 // 0x5D6120 — visible tile columns/rows (+0x122/+0x124).
 MATCH_FUNC(0x5D6120)
-void C_view::GetSize_5D6120(unsigned short* a, unsigned short* b)
+void RGE_View::GetSize_5D6120(unsigned short* a, unsigned short* b)
 {
     *a = *(unsigned short*)&this->cols;
     *b = *(unsigned short*)&this->rows;
@@ -2652,7 +2652,7 @@ void C_view::GetSize_5D6120(unsigned short* a, unsigned short* b)
 // the mode-0xb path's `vis = 0` block (0x2e6), only 0x2a falls into its own copy; split `if (0x28) vis = 0;
 // else if (0x2a) vis = 0; else continue;` gives 0x28 its own inline copy (blk 7), goto into the shared store 82.
 WIP_FUNC(0x5D6140)
-int C_view::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
+int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* pt, int a4,
                         void** out_obj, float* out_x, float* out_y,
                         short* out_sx, short* out_sy)
 {
@@ -2908,7 +2908,7 @@ struct ViewOutline {              // outline view of a draw-list node
 // for the clip rect of the draw area (+0x20).
 extern void* __cdecl sub_5F8F80(int size);
 MATCH_FUNC(0x5D8280)
-void C_view::Post_5D8280()
+void RGE_View::Post_5D8280()
 {
 #ifndef MATCHED_NATIVE
     if (this->row_bits_33c == ((int)this->render_area_20->Bits)
@@ -2932,7 +2932,7 @@ void C_view::Post_5D8280()
 // kind (+0x2C) 1 quad outline, 2/3 filled rect (4-pixel aligned), 4 rect
 // outline, 5 line, 6 octagon, 7/8 open/closed polyline of +0x2D points.
 MATCH_FUNC(0x5D8340)
-void C_view::Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip)
+void RGE_View::Dirty_5D8340(ViewOutline* s, C_cluster_522EB0* clip)
 {
     unsigned char k = s->kind;
     if (k == 1) {
@@ -3006,7 +3006,7 @@ extern unsigned char g_65e3c4;
 extern unsigned char g_65e3c7;
 extern int g_65e3c8;
 MATCH_FUNC(0x5D8650)
-void C_view::Outline_5D8650(ViewOutline* s, TDrawArea* da)
+void RGE_View::Outline_5D8650(ViewOutline* s, TDrawArea* da)
 {
     unsigned char k = s->kind;
     if (k == 1) {
@@ -3054,7 +3054,7 @@ void C_view::Outline_5D8650(ViewOutline* s, TDrawArea* da)
 // the byte table at +0x1B4.
 extern int* g_77227c[];
 MATCH_FUNC(0x5D8990)
-int C_view::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edge)
+int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char edge)
 {
 #ifndef MATCHED_NATIVE
     int r = 0;
@@ -3112,7 +3112,7 @@ extern int g_772208;
 // WIP: 348 instructions differ (was 350; permute: paren remove c+r (same precedence), split reassigned j into j_s1, comm swap r+c addition; cleaned dead j_s1 init/restore and remaining paren). Left: register/scheduling differences.
 // WIP: 261 instructions differ (was 348; permute: split m loop, heights ternary with ny-before-nx order, out equality swap, and split case 2/10 kept for gain; restored neutral found ternary, terrain parens, i increment, r paren, and m_s1 init). Left: register/scheduling differences.
 WIP_FUNC(0x5D8B30)
-int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
+int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                                unsigned char vis, int a8, int a9)
 {
 #ifndef MATCHED_NATIVE
@@ -3122,7 +3122,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
     int k;
     unsigned char flags = tile->ba;
     int ret = 0;
-    T51E7F0Entry* shp = 0;
+    TShape* shp = 0;
     if ((tile->bb & 1) && !tile->pic) {
         int t = tile->f5;
         short alt = this->map->terrains[t].f14c;
@@ -3191,7 +3191,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
                         bits |= g_65e4d8[k].bit;
                 }
             }
-            T51E7F0Entry* pa;
+            TShape* pa;
             int fa;
             if (n == 0) {
                 pa = this->map->terrains[t].pic;
@@ -3200,7 +3200,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
                 fa = 0;
                 pa = shp;
             }
-            T51E7F0Entry* pbp = this->map->terrains[bt].pic;
+            TShape* pbp = this->map->terrains[bt].pic;
             int fb = Frame_5DA280(bt, 0, c, r);
             int bl = g_65e474[this->map->terrains[t].btype][this->map->terrains[bt].btype];
             int found = 0;
@@ -3223,7 +3223,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
 
     if (tile->terrain && !tile->pic) {
         int kind = -1;
-        T51E7F0Entry* pic = shp;
+        TShape* pic = shp;
         int frame;
         if (!shp) {
             pic = this->map->terrains[terrain].pic;
@@ -3293,7 +3293,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
             flags |= 0x81;
     }
 
-    T51E7F0Entry* pic2 = tile->pic;
+    TShape* pic2 = tile->pic;
     int frame2;
     if (!pic2) {
         pic2 = this->map->terrains[terrain].pic;
@@ -3320,7 +3320,7 @@ int C_view::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int
 // region and VC6 shrink-wraps the ebp/edi pushes past the null-shape test.
 extern "C" void __cdecl sub_619780(int a, int b, int c, int d);
 MATCH_FUNC(0x5D9410)
-void C_view::DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsigned char vis,
+void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned char vis,
                               unsigned char flags, int fog, int lit)
 {
 #ifndef MATCHED_NATIVE
@@ -3370,7 +3370,7 @@ struct ViewMousePt { int x; int y; };
 extern "C" __declspec(dllimport) int __stdcall GetCursorPos(ViewMousePt* pt);
 extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, ViewMousePt* pt);
 MATCH_FUNC(0x5D95E0)
-int C_view::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
+int RGE_View::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
 {
     GetCursorPos(pt);
     if (((ViewDrawSys*)render_area_20->DrawSystem_0)->windowed_3d == 1) {
@@ -3395,7 +3395,7 @@ int C_view::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
 // of the tile column the point is in) and the one below/above. -1/-1 and 0
 // when nothing contains it. The two bare int3s are `__asm int 3` asserts.
 MATCH_FUNC(0x5D9680)
-int C_view::Tile_5D9680(int x, int y, int* out_c, int* out_r)
+int RGE_View::Tile_5D9680(int x, int y, int* out_c, int* out_r)
 {
 #ifndef MATCHED_NATIVE
     int w = map->width;
@@ -3506,7 +3506,7 @@ extern int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px,
 // 0x5D9990 — screen box of tile (c, r): its tile-size index, left/top and
 // inclusive right/bottom. Outside the map: 0 / 0xFFFF and returns 0.
 MATCH_FUNC(0x5D9990)
-int C_view::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1)
+int RGE_View::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1)
 {
 #ifndef MATCHED_NATIVE
     if (c < 0 || r < 0 || c >= this->map->width || r >= this->map->height) {
@@ -3563,7 +3563,7 @@ int C_view::Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int
 // layers pointer local (37), hoist count_s1 init (37), return count_s1 directly (37); guided_search 37 -> 37.
 // WIP: 37 instructions differ (was 44; permute: split reassigned count in loop -> count_s1 kept for gain). Left: register/scheduling differences.
 WIP_FUNC(0x5D9B00)
-int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
+int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, int need_id)
 {
 #ifndef MATCHED_NATIVE
     int found_level = 0;
@@ -3761,7 +3761,7 @@ int C_view::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level, i
 // `player` unless -1) whose queued shape on draw layers hi..lo (clamped to
 // 0..40) overlaps the screen box; a repeated id only lowers its level to 1.
 MATCH_FUNC(0x5D9F20)
-int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int player,
+int RGE_View::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int player,
                            unsigned char min_level, int a9)
 {
 #ifndef MATCHED_NATIVE
@@ -3825,7 +3825,7 @@ int C_view::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int p
 // layer with a hit in *out and returns 1, else 0. `t` is read before the
 // mirror test as in the original.
 MATCH_FUNC(0x5DA140)
-int C_view::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out)
+int RGE_View::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out)
 {
 #ifndef MATCHED_NATIVE
     *out = 0;
@@ -3878,7 +3878,7 @@ int C_view::Find_5DA140(ViewOverlay* l, int x, int y, int lo, int hi, int* out)
 // (c, r): picks the variant from the terrain's c/r repeat pattern
 // (+0xC4/+0xC2). -1 when the terrain has no shape or no frames for `h`.
 MATCH_FUNC(0x5DA280)
-short C_view::Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r)
+short RGE_View::Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r)
 {
     ViewTerrain* t = &this->map->terrains[terrain];
     if (!t->pic)
@@ -3906,7 +3906,7 @@ short C_view::Frame_5DA280(unsigned char terrain, unsigned char h, short c, shor
 // against the tile size, then (with terrain 7 loaded) a pixel test on the
 // tile's cached image or terrain 7's frame for (tx, ty).
 MATCH_FUNC(0x5DA370)
-int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, int* pt)
+int RGE_View::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, int* pt)
 {
     short h = tile ? tile->terrain : 0;
     int x0 = sx;
@@ -3916,7 +3916,7 @@ int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, i
     if (pt[1] < y0 || pt[1] >= this->map->tile_sizes[h].h + y0)
         return 0;
     if (this->map->num_terrains > 7 && this->map->terrains[7].loaded) {
-        T51E7F0Entry* pic;
+        TShape* pic;
         short frame;
         if (tile && (pic = tile->pic) != 0)
             frame = 0;
@@ -3951,7 +3951,7 @@ int C_view::Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, i
 // operand orders of the out sums: all 11. slotlog list: found, this, dx, dy,
 // i, tile, pt, sy, sx, ..., h, w (orig homes dx->sx, w->sy, h->pt).
 WIP_FUNC(0x5DA460)
-ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
+ViewObject* RGE_View::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, short ty,
                                 ViewPoint* pt, int a4, short* out_x, short* out_y,
                                 ViewObject* prev, char flag)
 {
@@ -4005,7 +4005,7 @@ ViewObject* C_view::Find_5DA460(ViewTile* tile, short sx, short sy, short tx, sh
 // position, capture the mouse, 2 = rubber band (clears the selection unless
 // a modifier keeps it), 6/8 = centre the view on the picked tile.
 MATCH_FUNC(0x5DA620)
-int C_view::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
+int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a5)
 {
     ViewPick pick;
     if (action == 3) {
@@ -4087,7 +4087,7 @@ struct ViewWorldScroll {
     char pad_174[0x1a4 - 0x174];
     ViewSelMove* sel_1a4;         // +0x1A4
 };
-class C_viewMove : public C_view {
+class C_viewMove : public RGE_View {
 public:
     void Clip_4A1D80(int* x, int* y);
     int MouseMove_5DA7F0(int x, int y);
@@ -4276,7 +4276,7 @@ int C_viewMove::MouseMove_5DA7F0(int x, int y)
 // 0x41F8B0 for 1/2/6/7/8, release capture, clear the action.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5DAE90)
-void C_view::MouseUp_5DAE90()
+void RGE_View::MouseUp_5DAE90()
 {
     switch (drag_16c) {
     case 2: {
@@ -4328,7 +4328,7 @@ void C_view::MouseUp_5DAE90()
 // button is down, 19 draws cliffs (erase in mode +0x1E0 == 1), 22 a line;
 // remembers the tile in +0x308/+0x30C.
 MATCH_FUNC(0x5DAFC0)
-int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
+int RGE_View::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
 {
     ViewPick pick;
     if (Pick_5D5BD0(0x28, 0, x1, y1, &pick, 0) != 0x33)
@@ -4366,7 +4366,7 @@ int C_view::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
 // 0x5DB170 — slot +0xF0 hit query: nothing outside the panel (slot +0xCC);
 // otherwise report the hovered id pair (+0x354/+0x360) or none (0, 0, -1).
 MATCH_FUNC(0x5DB170)
-int C_view::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8)
+int RGE_View::Hit_5DB170(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8)
 {
     if (!this->Contains_CC(x, y))
         return 0;
@@ -4389,7 +4389,7 @@ struct ViewAnimNode {
     ViewAnimNode* next;           // +0x00
 };
 MATCH_FUNC(0x5DB200)
-void C_view::FreeAnims_5DB200()
+void RGE_View::FreeAnims_5DB200()
 {
     ViewAnimNode* p = anims_368;
     while (p) {
@@ -4403,7 +4403,7 @@ void C_view::FreeAnims_5DB200()
 // 0x5DB240 — is object `id` in the last frame's draw list (+0x348, layer 6..40)
 // and, unless `any`, not hidden (flag bit 0)?
 MATCH_FUNC(0x5DB240)
-char C_view::Visible_5DB240(int id, char any)
+char RGE_View::Visible_5DB240(int id, char any)
 {
     ViewHitObj* o = overlay_348->Find_5DC9D0(id, 6, 0x28, 0);
     if (!o)
@@ -4417,7 +4417,7 @@ char C_view::Visible_5DB240(int id, char any)
 // tile heights 1..16 (0x5D8B30): from the 8 neighbour heights `h` pick the
 // PatternMasks (+0x4B0 table) that shade the slope; `out`/`*n` get the masks.
 MATCH_FUNC(0x5DB280)
-void C_view::Elev_5DB280(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DB280(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[1] == 0) + (h[5] == 0) + (h[4] == 0);
@@ -4470,7 +4470,7 @@ void C_view::Elev_5DB280(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DB400)
-void C_view::Elev_5DB400(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DB400(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[3] == 0) + (h[7] == 0) + (h[6] == 0);
@@ -4523,7 +4523,7 @@ void C_view::Elev_5DB400(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DB580)
-void C_view::Elev_5DB580(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DB580(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[2] == 0) + (h[6] == 0) + (h[5] == 0);
@@ -4552,7 +4552,7 @@ void C_view::Elev_5DB580(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DB680)
-void C_view::Elev_5DB680(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DB680(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[0] == 0) + (h[7] == 0) + (h[4] == 0);
@@ -4581,7 +4581,7 @@ void C_view::Elev_5DB680(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DB780)
-void C_view::Elev_5DB780(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DB780(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[7] == 0 || h[7] == 8 || h[7] == 14 || h[7] == 15) {
@@ -4641,7 +4641,7 @@ void C_view::Elev_5DB780(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DB920)
-void C_view::Elev_5DB920(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DB920(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[4] == 0 || h[4] == 7 || h[4] == 13 || h[4] == 15) {
@@ -4705,7 +4705,7 @@ void C_view::Elev_5DB920(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DBAD0)
-void C_view::Elev_5DBAD0(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DBAD0(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[4] == 0 || h[4] == 2 || h[4] == 10 || h[4] == 6 || h[4] == 3 || h[4] == 11) {
@@ -4765,7 +4765,7 @@ void C_view::Elev_5DBAD0(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DBC70)
-void C_view::Elev_5DBC70(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DBC70(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     if (h[7] == 0 || h[7] == 1 || h[7] == 9 || h[7] == 5 || h[7] == 11 || h[7] == 3) {
@@ -4821,7 +4821,7 @@ void C_view::Elev_5DBC70(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DBDF0)
-void C_view::Elev_5DBDF0(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DBDF0(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[3] == 0) + (h[7] == 0) + (h[6] == 0);
@@ -4884,7 +4884,7 @@ void C_view::Elev_5DBDF0(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DBF90)
-void C_view::Elev_5DBF90(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DBF90(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[1] == 0) + (h[5] == 0) + (h[4] == 0);
@@ -4931,7 +4931,7 @@ void C_view::Elev_5DBF90(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DC0F0)
-void C_view::Elev_5DC0F0(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DC0F0(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[2] == 0) + (h[6] == 0) + (h[5] == 0);
@@ -4988,7 +4988,7 @@ void C_view::Elev_5DC0F0(int* h, unsigned char** out, int* n)
 }
 
 MATCH_FUNC(0x5DC270)
-void C_view::Elev_5DC270(int* h, unsigned char** out, int* n)
+void RGE_View::Elev_5DC270(int* h, unsigned char** out, int* n)
 {
     *n = 0;
     int c = (h[0] == 0) + (h[7] == 0) + (h[4] == 0);
@@ -5052,7 +5052,7 @@ void C_view::Elev_5DC270(int* h, unsigned char** out, int* n)
 // to the tile pick 0x5D5BD0(0x28). Returns 0x34 object, 0x32 nothing.
 // The partition copies 20 bytes per 12-byte entry (sizeof(ViewPick)), as the original.
 MATCH_FUNC(0x5E1A50)
-char C_view::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
+char RGE_View::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y, ViewPick* out,
                          ViewObject* sel, int any)
 {
     ViewObject* best;

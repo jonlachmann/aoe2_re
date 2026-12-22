@@ -134,7 +134,7 @@ public:
     void Other_5ad430();
 };
 MATCH_FUNC(0x5AD410)
-C_vt62C064* C_vt62C064::D_5AD410(int flags)
+TRIBE_Panel_Timeline* TRIBE_Panel_Timeline::D_5AD410(int flags)
 {
     ((Td5ad430*)this)->Other_5ad430();
     if (flags & 1)
@@ -157,11 +157,11 @@ class C_vt62C064_5AD430 : public B5AD430 {
 public:
     virtual void vslot_00(int a1);
     char pad_04[0x154 - 0x04];
-    T51E7F0Entry* shape_154;
+    TShape* shape_154;
     char pad_158[0x15c - 0x158];
-    T51E7F0Entry* shape_15c;
+    TShape* shape_15c;
     char pad_160[0x164 - 0x160];
-    T51E7F0Entry* shape_164;
+    TShape* shape_164;
     char pad_168[0x1dc - 0x168];
     int count_1dc;
     S5B0910** items_1e0;
@@ -240,14 +240,14 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(v
 extern char g_662be0[];   // empty string
 extern int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);     // sprintf
 // Slot +0xF4 (0x5B0A90) is the screen's own first virtual.
-class Scr5AD5E0 : public C_vt621F6C {
+class Scr5AD5E0 : public TPanel {
 public:
-    virtual int MakeText_F4(C_vt62C064* parent, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+    virtual int MakeText_F4(TRIBE_Panel_Timeline* parent, TTextPanel** out, int a3, int x, int y, int w, int h,
                             int font, int a9, int a10, int a11);
 };
 #endif
 MATCH_FUNC(0x5AD5E0)
-int C_vt62C064::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
+int TRIBE_Panel_Timeline::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, int a6,
                              void* c7, void* c8, void* c9, void* c10, int z11, int z12,
                              int z13, int z14, int z15, int z16, int z17)   // z15 later holds the row y (its dead home)
 {
@@ -377,7 +377,7 @@ int C_vt62C064::Setup_5AD5E0(void* area, void* parent, int a3, int a4, int a5, i
 }
 
 MATCH_FUNC(0x5ADE20)
-void C_vt62C064::Set_5ADE20(int a, unsigned char b, unsigned char c,
+void TRIBE_Panel_Timeline::Set_5ADE20(int a, unsigned char b, unsigned char c,
                           unsigned char d, unsigned char e, unsigned char f,
                           unsigned char g)
 {
@@ -395,11 +395,11 @@ void C_vt62C064::Set_5ADE20(int a, unsigned char b, unsigned char c,
 // allocate a new T51E7F0Entry(name, -1), get its frame corners through
 // 0x51EB90 and store the +1 sizes; false when the name is empty.
 MATCH_FUNC(0x5ADE70)
-int C_vt62C064::SetShape_5ADE70(char* name)
+int TRIBE_Panel_Timeline::SetShape_5ADE70(char* name)
 {
-    T51E7F0Entry* old = shape_154;
+    TShape* old = shape_154;
     if (old != 0) {
-        old->~T51E7F0Entry();
+        old->~TShape();
         sub_5F90B0(old);
         shape_154 = 0;
         w_158 = 0;
@@ -407,7 +407,7 @@ int C_vt62C064::SetShape_5ADE70(char* name)
     }
     if (name == 0 || *name == 0)
         return 0;
-    shape_154 = new T51E7F0Entry(name, -1);
+    shape_154 = new TShape(name, -1);
     int y0, y1, x0, x1;
     shape_154->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
     w_158 = (unsigned short)(x1 - x0 + 1);
@@ -428,12 +428,12 @@ extern void* __cdecl sub_5F8F60(int size);                          // operator 
 // new entry is dropped when valid_14 is 0; then it reads the frame corners
 // (0x51EB90) into +0x158/+0x15A. No marker draw loop here.
 MATCH_FUNC(0x5ADF80)
-int C_vt62C064::SetBackgroundShape_5ADF80(char* name, int a2)
+int TRIBE_Panel_Timeline::SetBackgroundShape_5ADF80(char* name, int a2)
 {
     int y0, y1, x0, x1;
-    T51E7F0Entry* old = shape_154;
+    TShape* old = shape_154;
     if (old != 0) {
-        old->~T51E7F0Entry();
+        old->~TShape();
         sub_5F90B0(old);
         shape_154 = 0;
         w_158 = 0;
@@ -445,9 +445,9 @@ int C_vt62C064::SetBackgroundShape_5ADF80(char* name, int a2)
             sub_5FCE14(buf, "%s", name);
         else
             sub_5FCE14(buf, "%s.%s", name);
-        shape_154 = new T51E7F0Entry(buf, a2);
+        shape_154 = new TShape(buf, a2);
     } else if (a2 != -1) {
-        shape_154 = new T51E7F0Entry("", a2);
+        shape_154 = new TShape("", a2);
     }
     if (shape_154 != 0 && shape_154->valid_14 == 0) {
         delete shape_154;
@@ -467,11 +467,11 @@ int C_vt62C064::SetBackgroundShape_5ADF80(char* name, int a2)
 // T51E7F0Entry(name, -1), read its frame corners through 0x51EB90 and store
 // the +1 sizes; then draw every legend marker (0x5AF760). Empty name returns 0.
 MATCH_FUNC(0x5AE130)
-int C_vt62C064::SetMarkerShape_5AE130(char* name)
+int TRIBE_Panel_Timeline::SetMarkerShape_5AE130(char* name)
 {
-    T51E7F0Entry* old = shape_15c;
+    TShape* old = shape_15c;
     if (old != 0) {
-        old->~T51E7F0Entry();
+        old->~TShape();
         sub_5F90B0(old);
         shape_15c = 0;
         w_160 = 0;
@@ -479,7 +479,7 @@ int C_vt62C064::SetMarkerShape_5AE130(char* name)
     }
     if (name == 0 || *name == 0)
         return 0;
-    shape_15c = new T51E7F0Entry(name, -1);
+    shape_15c = new TShape(name, -1);
     int y0, y1, x0, x1;
     shape_15c->FrameRect_51EB90(&x0, &y0, &x1, &y1, 0);
     w_160 = (unsigned short)(x1 - x0 + 1);
@@ -500,12 +500,12 @@ int C_vt62C064::SetMarkerShape_5AE130(char* name)
 // is 0; then it reads the frame corners (0x51EB90) into +0x160/+0x162 and draws
 // every legend marker (0x5AF760).
 MATCH_FUNC(0x5AE260)
-int C_vt62C064::SetMarkerShapeX_5AE260(char* name, int a2)
+int TRIBE_Panel_Timeline::SetMarkerShapeX_5AE260(char* name, int a2)
 {
     int y0, y1, x0, x1;
-    T51E7F0Entry* old = shape_15c;
+    TShape* old = shape_15c;
     if (old != 0) {
-        old->~T51E7F0Entry();
+        old->~TShape();
         sub_5F90B0(old);
         shape_15c = 0;
         w_160 = 0;
@@ -517,9 +517,9 @@ int C_vt62C064::SetMarkerShapeX_5AE260(char* name, int a2)
             sub_5FCE14(buf, "%s", name);
         else
             sub_5FCE14(buf, "%s.%s", name);
-        shape_15c = new T51E7F0Entry(buf, a2);
+        shape_15c = new TShape(buf, a2);
     } else if (a2 != -1) {
-        shape_15c = new T51E7F0Entry("", a2);
+        shape_15c = new TShape("", a2);
     }
     if (shape_15c != 0 && shape_15c->valid_14 == 0) {
         delete shape_15c;
@@ -544,7 +544,7 @@ int C_vt62C064::SetMarkerShapeX_5AE260(char* name, int a2)
 // with 1.
 
 MATCH_FUNC(0x5AE440)
-void C_vt62C064::SetFont1_5AE440(void* a, int b, int c)
+void TRIBE_Panel_Timeline::SetFont1_5AE440(void* a, int b, int c)
 {
     font_100 = a;
     line_h_104 = b;
@@ -553,7 +553,7 @@ void C_vt62C064::SetFont1_5AE440(void* a, int b, int c)
 }
 
 MATCH_FUNC(0x5AE470)
-void C_vt62C064::SetFont2_5AE470(void* a, int b, int c)
+void TRIBE_Panel_Timeline::SetFont2_5AE470(void* a, int b, int c)
 {
     font_10c = a;
     h_110 = b;
@@ -562,7 +562,7 @@ void C_vt62C064::SetFont2_5AE470(void* a, int b, int c)
 }
 
 MATCH_FUNC(0x5AE4A0)
-void C_vt62C064::SetFont3_5AE4A0(void* a, int b, int c)
+void TRIBE_Panel_Timeline::SetFont3_5AE4A0(void* a, int b, int c)
 {
     font_118 = a;
     h_11c = b;
@@ -571,7 +571,7 @@ void C_vt62C064::SetFont3_5AE4A0(void* a, int b, int c)
 }
 
 MATCH_FUNC(0x5AE4D0)
-void C_vt62C064::SetFont4_5AE4D0(void* a, int b, int c)
+void TRIBE_Panel_Timeline::SetFont4_5AE4D0(void* a, int b, int c)
 {
     font_124 = a;
     h_128 = b;
@@ -581,7 +581,7 @@ void C_vt62C064::SetFont4_5AE4D0(void* a, int b, int c)
 
 
 MATCH_FUNC(0x5AE500)
-void C_vt62C064::Set_5AE500(int a, unsigned char b)
+void TRIBE_Panel_Timeline::Set_5AE500(int a, unsigned char b)
 {
     fillColor_16c = a;
     field_170 = b;
@@ -593,9 +593,9 @@ void C_vt62C064::Set_5AE500(int a, unsigned char b)
 // (184..189); any other mode just unlocks. The whole rect is +0x0C/+0x10/
 // +0x14/+0x18. Mode 0 and a failed lock return directly.
 MATCH_FUNC(0x5AE520)
-void C_vt62C064::DrawBorder_5AE520()
+void TRIBE_Panel_Timeline::DrawBorder_5AE520()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     if (frameMode_180 == 0)
         return;
     if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_frame", 1))
@@ -644,9 +644,9 @@ void C_vt62C064::DrawBorder_5AE520()
 // drawable, pre-draw, the six graph/legend passes, post-draw.
 #include "ui/C_vt621F6C.hpp"
 MATCH_FUNC(0x5AE710)
-void C_vt62C064::Draw_5AE710()
+void TRIBE_Panel_Timeline::Draw_5AE710()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     b->Draw_4A0A50();
     b->need_redraw_38 = 0;
     if (!b->render_area_20 || !b->visible_70 || !b->active_6c)
@@ -676,11 +676,11 @@ public:
     int GetCurrentPanel_49F620();   // +0x10 y
 };
 MATCH_FUNC(0x5AE770)
-void C_vt62C064::DrawAxis_5AE770()
+void TRIBE_Panel_Timeline::DrawAxis_5AE770()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     T5AE770View* v = (T5AE770View*)this;
-    C_vt62C064* f = this;
+    TRIBE_Panel_Timeline* f = this;
     char buf[100];
     if (b->render_area_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
         b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
@@ -734,9 +734,9 @@ void C_vt62C064::DrawAxis_5AE770()
 // `--left`, cols-style rows if/else: still threaded. Natural `for (row < rows)`
 // loops stop the threading but lose the left/n countdowns (50).
 WIP_FUNC(0x5AEAA0)
-void C_vt62C064::DrawBackground_5AEAA0()
+void TRIBE_Panel_Timeline::DrawBackground_5AEAA0()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     if (shape_154 != 0) {
         if (!b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_background_shape", 1))
             return;
@@ -806,9 +806,9 @@ public:
     int GetCurrentPanel_49F620();   // +0x10
 };
 MATCH_FUNC(0x5AEC30)
-void C_vt62C064::M_5AEC30()
+void TRIBE_Panel_Timeline::M_5AEC30()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     T5AEC30View* v = (T5AEC30View*)this;
     if (shape_15c == 0 || shape_15c->count_18 == 0)
         return;
@@ -825,13 +825,13 @@ void C_vt62C064::M_5AEC30()
 }
 
 MATCH_FUNC(0x5AED50)
-void C_vt62C064::SetInt_5AED50(int v)
+void TRIBE_Panel_Timeline::SetInt_5AED50(int v)
 {
     this->field_14c = v;
 }
 
 MATCH_FUNC(0x5AED60)
-void C_vt62C064::SetInt_5AED60(int v)
+void TRIBE_Panel_Timeline::SetInt_5AED60(int v)
 {
     this->field_150 = v;
 }
@@ -846,17 +846,17 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(v
 #include "game/C_vt61E15C.hpp"
 #endif
 MATCH_FUNC(0x5AED70)
-unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
+unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3)
 {
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     int fill;
     int edge;
     unsigned int r = GetNearestPaletteIndex(*(void**)(((int)b->render_area_20->DrawSystem_0) + 8), 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
-        C_vt622368* p = g_6645c4->world_41C->players_4c[player];
+        RGE_Player* p = g_6645c4->world_41C->players_4c[player];
         if (p) {
             Colors_5B0DB0(p->field_158->type_04, &fill, &edge);
             int c;
@@ -888,13 +888,13 @@ unsigned int C_vt62C064::PalColor_5AED70(int player, int which, int a3)
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
-static inline C_vt62D238* T5AEE00W() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* T5AEE00W() { return g_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
 // 2026-12-21 (wave 6): MATCH. No wait0 local (`wait = si - 1` written at both sites; unname.py, 24 -> 2:
 // the named local was the wait0 web that took eax), and the double-step decrement as
 // `acc2 = (float)(acc2 - 1.0)` (fstp before the w++ like the original; `-=` scheduled the inc between).
 MATCH_FUNC(0x5AEE00)
-void C_vt62C064::FillColumns_5AEE00()
+void TRIBE_Panel_Timeline::FillColumns_5AEE00()
 {
     int out;
     float skipf = 0.0f;
@@ -928,7 +928,7 @@ void C_vt62C064::FillColumns_5AEE00()
             break;
         int any = 0;
         for (int p = 1; p < lastPlayer_1c8; p++) {
-            if (((S5398D0*)((C_vt62B5A0*)T5AEE00W()->players_4c[p])->res_1674)->Find_5398D0(i, &out))
+            if (((S5398D0*)((TRIBE_Player*)T5AEE00W()->players_4c[p])->res_1674)->Find_5398D0(i, &out))
                 any = 1;
         }
         if (skipping == 1 && any != 1 && skipped < skip_1d0 && cnt >= wait) {
@@ -987,9 +987,9 @@ public:
     T5AF080Ev();                   // 0x5B0800
     ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
 };
-static inline C_vt62D238* T5AF080W() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* T5AF080W() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5AF080)
-void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
+void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 {
     T5AF080Ev ev;
     float a;
@@ -997,7 +997,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
     int total = 0;
     int p;
     for (p = 1; p < lastPlayer_1c8; p++) {
-        ((C_vt62B5A0*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
+        ((TRIBE_Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
         total += (int)(a + b);
     }
     if (total > field_1b4) {
@@ -1007,7 +1007,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
     for (p = 1; p < lastPlayer_1c8; p++) {
         int ix = (p - 1) * cols_1d8 + col;
         S5B0910* r = items_1e0[ix];
-        ((C_vt62B5A0*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
+        ((TRIBE_Player*)T5AF080W()->players_4c[p])->res_1674->Get_5397A0(0, entry, &a, &b);
         int v = (int)(a + b);
         r->key_00 = entry;
         r->key_04 = col;
@@ -1017,7 +1017,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
         r->field_18 = (int)a;
         r->field_1c = (int)b;
         r->key_10 = p;
-        C_vt62B5A0* pl = (C_vt62B5A0*)T5AF080W()->players_4c[p];
+        TRIBE_Player* pl = (TRIBE_Player*)T5AF080W()->players_4c[p];
         if (pl != 0) {
             int start;
             unsigned char n;
@@ -1072,7 +1072,7 @@ void C_vt62C064::FillColumn_5AF080(int entry, int col, int first)
 // `mov ecx,edx; sub eax,ecx`); the original reloads per block (`add edx,edi`, `sub eax,[y]`). Clamp after the
 // n>0 if/else (44), `-y + bottom` / `!(<=)` / `0 > hi` (4), unnested hi<0 test (6); guided_search 4 -> 4.
 WIP_FUNC(0x5AF320)
-int C_vt62C064::ColumnBars_5AF320(int col, int x)
+int TRIBE_Panel_Timeline::ColumnBars_5AF320(int col, int x)
 {
     if (col < 0 || col >= cols_1d8)
         return 0;
@@ -1161,7 +1161,7 @@ public:
 };
 #include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
 MATCH_FUNC(0x5AF540)
-int C_vt62C064::BuildLegend_5AF540()
+int TRIBE_Panel_Timeline::BuildLegend_5AF540()
 {
     int total = 0;
     int c;
@@ -1182,7 +1182,7 @@ int C_vt62C064::BuildLegend_5AF540()
     for (c = 0; c < cols_1d8; c++) {
         for (int p = 1; p < lastPlayer_1c8; p++) {
             S5B0910* r = items_1e0[(p - 1) * cols_1d8 + c];
-            C_vt622368* pl = T5AF080W()->players_4c[p];
+            RGE_Player* pl = T5AF080W()->players_4c[p];
             for (int k = 0; k < r->count_28; k++) {
                 S5B0800* e = r->items_2c[k];
                 if (e != 0) {
@@ -1229,7 +1229,7 @@ public:
     int M_5AF950(S5B0870* m);
 };
 MATCH_FUNC(0x5AF760)
-int C_vt62C064::MarkerLabels_5AF760(S5B0870* mk)
+int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* mk)
 {
     T5AF760Marker* m = (T5AF760Marker*)mk;
     char buf[0x32];
@@ -1285,7 +1285,7 @@ int C_vt62C064::MarkerLabels_5AF760(S5B0870* mk)
         sub_5FCE14(m->text_40, "%ld", m->value_18);
         m->len_3c = strlen(m->text_40);
         int h = 0;
-        int t = ((C_vt62C9CC*)g_6645c4->world_41C)->file_26c[0] * m->time_04;
+        int t = ((TRIBE_World*)g_6645c4->world_41C)->file_26c[0] * m->time_04;
         int mn = 0;
         if (t > 59) {
             mn = t / 60;
@@ -1360,7 +1360,7 @@ struct T5AF950Fields { char pad_00[0x110]; int cw_110; int lh_114; };
 MATCH_FUNC(0x5AF950)
 int T5AF950View::M_5AF950(S5B0870* mk)
 {
-    C_vt62C064* t = (C_vt62C064*)this;
+    TRIBE_Panel_Timeline* t = (TRIBE_Panel_Timeline*)this;
     T5AF950Fields* f = (T5AF950Fields*)this;
     T5AF950Marker* m = (T5AF950Marker*)mk;
     int h = 0;
@@ -1502,7 +1502,7 @@ int T5AF950View::M_5AF950(S5B0870* mk)
 // 0x5AFDB0 — bar height between two counts (clamped to >= 2), interpolated by
 // step/total; called by the graph draw 0x5AFE40.
 MATCH_FUNC(0x5AFDB0)
-float C_vt62C064::Lerp_5AFDB0(int a, int b, int step, int total)
+float TRIBE_Panel_Timeline::Lerp_5AFDB0(int a, int b, int step, int total)
 {
     if (a < 1)
         return 0.0f;
@@ -1547,9 +1547,9 @@ static inline int RecF8_5AFE40(S5B0910* r) { return r->rec_20->field_8; }
 static inline S5B08F0* Rec_5AFE40(S5B0910* r) { return r->rec_20; }
 WIP_FUNC(0x5AFE40)   // regalloc only: original keeps rb in ebp and y in a stack slot (cached in ebp per region), ours y in ebp / rb on the stack; w/k slots swapped (permute: no change)
 // W9-5: logic re-checked against the asm (OK). ralog: y prio 368 takes ebp, rb never gets a register. `fc + f4` spelling: no change.
-void C_vt62C064::DrawTimeline_5AFE40()
+void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     int hi;
     if (!enabled_1c0)
         return;
@@ -1655,9 +1655,9 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 MATCH_FUNC(0x5B0220)
-void C_vt62C064::DrawSpecialEvent_5B0220()
+void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     if (!enabled_1c0)
         return;
     if (b->render_area_20->Lock_45FD90("tpnl_tml::new_draw_special_event", 1)) {
@@ -1754,9 +1754,9 @@ extern void* __cdecl sub_5F8F60(int size);        // operator new
 // The array frees are `delete items` (the delete temp takes a copy-hint pick)
 // and both world reads go through the T5AEE00W() getter.
 MATCH_FUNC(0x5B0530)
-void C_vt62C064::Rebuild_5B0530()
+void TRIBE_Panel_Timeline::Rebuild_5B0530()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     if (items_1e0) {
         for (int i = 0; i < count_1dc; i++) {
             S5B0910* p = items_1e0[i];
@@ -1793,7 +1793,7 @@ void C_vt62C064::Rebuild_5B0530()
     right_194 = field_19c - 6;
     max_1b0 = 0;
     for (int k = 1; k < lastPlayer_1c8; k++) {
-        int n = ((C_vt621F6C*)((C_vt62B5A0*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
+        int n = ((TPanel*)((TRIBE_Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
         if (max_1b0 < n)
             max_1b0 = n;
     }
@@ -1990,14 +1990,14 @@ int S5B0910::Add_5B09E0(S5B0800* src)
 #include "ui/C_pnl_txt.hpp"
 #include "ui/C_vt622368.hpp"
 MATCH_FUNC(0x5B0A90)   // W9-5: the early `if (!*out || error_dc) { error_dc = 1; return 0; }` exit gives `this` an entry piece in esi (zero register then shares ebp with m8)
-int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, int w, int h,
+int TRIBE_Panel_Timeline::MakeText_5B0A90(int a1, TTextPanel** out, int a3, int x, int y, int w, int h,
                          int font, int a9, int a10, int a11)
 {
     int m4 = 0;
     int m8 = 0;
     int fonts[4];
     int ids[4];
-    *out = (C_pnl_txt*)new C_pnl_txt_4B9F70;
+    *out = (TTextPanel*)new C_pnl_txt_4B9F70;
     if (*out == 0 || (*out)->error_dc != 0) {
         error_dc = 1;
         return 0;
@@ -2048,16 +2048,16 @@ int C_vt62C064::MakeText_5B0A90(int a1, C_pnl_txt** out, int a3, int x, int y, i
 // player's first graph row (vertically centred on it), filled from the
 // civ string (id 0x69, player +0x155) and the player name.
 MATCH_FUNC(0x5B0C30)
-void C_vt62C064::PlaceNames_5B0C30()
+void TRIBE_Panel_Timeline::PlaceNames_5B0C30()
 {
-    C_vt621F6C* b = this;
+    TPanel* b = this;
     int x = b->GetX_47DA00() + 6;
     for (int i = 1; i < lastPlayer_1c8; i++) {
         char civ[128];
         char name[128];
         civ[0] = 0;
         name[0] = 0;
-        C_vt622368* p = g_6645c4->world_41C->players_4c[i];
+        RGE_Player* p = g_6645c4->world_41C->players_4c[i];
         if (p) {
             g_6645c4->GetMessageText_028(0x69, p->b155, 0, (int)civ, 0x80);
             strcpy(name, p->str_98);
@@ -2080,7 +2080,7 @@ void C_vt62C064::PlaceNames_5B0C30()
 
 // 0x5B0DB0 — the two RGB colours of graph line <index> (0..7, else white).
 MATCH_FUNC(0x5B0DB0)
-void C_vt62C064::Colors_5B0DB0(int index, int* fill, int* edge)
+void TRIBE_Panel_Timeline::Colors_5B0DB0(int index, int* fill, int* edge)
 {
     switch (index) {
     case 0: *fill = 0xcb9467; *edge = 0x771f0d; return;
@@ -2097,5 +2097,5 @@ void C_vt62C064::Colors_5B0DB0(int index, int* fill, int* edge)
 
 #ifdef MATCHED_NATIVE
 // Native stub for the marker label body 0x5AF760 (guest-only: world/string helpers).
-int C_vt62C064::MarkerLabels_5AF760(S5B0870* m) { (void)m; return 0; }
+int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* m) { (void)m; return 0; }
 #endif

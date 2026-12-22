@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "sim/C_cluster_58F260.hpp"   // the +0x08 tech source record table
 
-class C_vt62B5A0;
+class TRIBE_Player;
 class TB5View;
 class C_vt629C38;                 // AI unit group (sim/C_vt629C38.hpp)
 
@@ -56,7 +56,7 @@ public:
 #define VB5(n) virtual void Vb5_##n();
     VB5(00) VB5(01) VB5(02) VB5(03) VB5(04) VB5(05) VB5(06) VB5(07) VB5(08) VB5(09) VB5(0a) VB5(0b) VB5(0c) VB5(0d) VB5(0e) VB5(0f)
     VB5(10) VB5(11) VB5(12)
-    virtual void Give_4C(C_vt62B5A0* p);   // +0x4C (0x59E1F0)
+    virtual void Give_4C(TRIBE_Player* p);   // +0x4C (0x59E1F0)
     VB5(14) VB5(15) VB5(16)
     virtual void SetType_5C(TB5Proto* p);   // +0x5C
     VB5(18) VB5(19) VB5(1a) VB5(1b)
@@ -89,7 +89,7 @@ public:
     virtual void Make_310(int id);   // +0x310 (0x5A5840)
     int id_04;                    // +0x04
     TB5Proto* proto_08;           // +0x08
-    C_vt62B5A0* owner_0c;         // +0x0C owning player
+    TRIBE_Player* owner_0c;         // +0x0C owning player
     int f_10;                     // +0x10
     char pad_14[0x18 - 0x14];
     TB5Sub* sub_18;               // +0x18
@@ -200,13 +200,13 @@ public:
     short count_04;               // +0x04
     char pad_06[2];
     C_cluster_58F260* src_08;     // +0x08 source record table
-    C_vt62B5A0* field_0c;         // +0x0C owning player object
+    TRIBE_Player* field_0c;         // +0x0C owning player object
     void Free_590381();
     short M_5903AB(short idx);
     char ClearStatus_5903E6(short idx);
     char ClearStatusNoSweep_590445(short idx);
-    TB5Tech* Load_5900E6(int fd, C_cluster_58F260* src, C_vt62B5A0* player, int flag);
-    TB5Tech* Init_59030F(C_cluster_58F260* a1, C_vt62B5A0* player, int a3);
+    TB5Tech* Load_5900E6(int fd, C_cluster_58F260* src, TRIBE_Player* player, int flag);
+    TB5Tech* Init_59030F(C_cluster_58F260* a1, TRIBE_Player* player, int a3);
     void M_590D26(short a1, short a2, short a3, int a4);
     void M_590DF5(short a1, short a2, int a3);
     char M_590793(short idx, float v);
@@ -393,7 +393,8 @@ class C_cluster_436E30;
 #include "ui/C_vt622368.hpp"   // the RGE_Player base (0x102C bytes, vtable 0x622368)
 // engine: TRIBE_Player (vtable 0x62B5A0, 101 slots; docs/player_vtable.md). Its slot bodies are
 // plain _ADDR methods (SetState_59E1F0, AddObject_5A0F60, ...); they call the base bodies qualified.
-class C_vt62B5A0 : public C_vt622368 {
+// vtable 0x62B5A0 (was C_vt62B5A0)
+class TRIBE_Player : public RGE_Player {
 public:
     // Virtual slots TRIBE_Player adds (vtable 0x62B5A0 slots 83..100; docs/player_vtable.md). The slots it
     // overrides (0..82) are the base's; its bodies for them are the plain _ADDR methods below.
@@ -582,7 +583,7 @@ public:
     void Inc_5A5190(int a1);
     void Dec_5A51E0(int a1);
     void M_5A5C20(int a1, int a2);
-    C_vt62B5A0* D_59C5E0(int flags);   // 0x59C5E0 scalar deleting dtor
+    TRIBE_Player* D_59C5E0(int flags);   // 0x59C5E0 scalar deleting dtor
     void Add_5A3760(int index, float value);
     void Sub_5A3810(int index, float value);
     int Check_5A02C0(int index);

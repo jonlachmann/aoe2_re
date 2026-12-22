@@ -143,7 +143,8 @@ struct S6237E0Map {
     void* p_44;                   // +0x44
 };
 
-class C_vt6237E0 {   // random-map land generator base
+// vtable 0x6237E0 (was C_vt6237E0)
+class RGE_RMM_Database_Module {   // random-map land generator base
 public:
     void* vtbl_00;
     char pad_04[0x0c - 0x04];
@@ -180,13 +181,13 @@ public:
     int map_count_5718;
     S6237E0Map* maps_571c;
 
-    C_vt6237E0* D_4C0F70(int flags);   // 0x4C0F70 scalar deleting dtor (slot 0)
+    RGE_RMM_Database_Module* D_4C0F70(int flags);   // 0x4C0F70 scalar deleting dtor (slot 0)
     void InitLands_4C1910(int a1);             // slot 8
     void CalcLands_4C1560(int n, int a2, int count, S6237E0MapLand* rec);
     void InitTerrain_4C2050();                   // slot 0xC
     void InitObjects_4C2210();
     void InitElevation_4C2360();                   // slot 0x14
-    C_vt6237E0* Ctor_4C0AE0(int a1, int a2, int a3, int a4);   // 0x4C0AE0 ctor
+    RGE_RMM_Database_Module* Ctor_4C0AE0(int a1, int a2, int a3, int a4);   // 0x4C0AE0 ctor
     void Destroy_4C1160();                   // 0x4C1160 dtor body
     char Save_4C1240(int fd);          // save counterpart of the 0x4C0F90 load ctor
     void Build_4C13A0();               // slot +0x04: create the four sub-generators, run

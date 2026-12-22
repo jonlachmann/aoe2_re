@@ -39,13 +39,13 @@ extern "C" int __cdecl rand_5FCA45();
 // notifies), flag the unit and, with no order, re-run slot +0xA0 unless the
 // current action is still in state 2.
 MATCH_FUNC(0x5870B0)
-int C_vt62A37C::Notify_5870B0(S62ANote* n, unsigned long t)
+int TribeTransportShipUnitAIModule::Notify_5870B0(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x20f:
         {
             int r = rand_5FCA45() * 100 / 0x7fff;
-            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c4 > r)
+            if (((TRIBE_Player*)unit_04->owner_0c)->f_16c4 > r)
                 return 2;
         }
         break;
@@ -67,7 +67,7 @@ int C_vt62A37C::Notify_5870B0(S62ANote* n, unsigned long t)
     unit_04->SetByte_52BC90(1);
     if (order_28 != -1)
         return 2;
-    C_vt61CE24* u = unit_04;
+    RGE_Action_Object* u = unit_04;
     if (!u->actions_130->State_4060A0() || u->actions_130->Cur_406170()->byte_0c == 2)
         Flee_A0(1, -1);
     return 3;
@@ -82,7 +82,7 @@ public:
     T48F970* field_0c;            // +0xc
 };
 MATCH_FUNC(0x5872E0)
-int C_vt62A37C::M_5872E0(int a1)
+int TribeTransportShipUnitAIModule::M_5872E0(int a1)
 {
     unit_04->owner_0c->Get_48F970();
     return 5;

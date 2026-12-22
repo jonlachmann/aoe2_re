@@ -9,7 +9,7 @@
 
 // Unit action 0x629294 (code 0x7D): the generic action layout (TActView,
 // slot +0x5C = set state) plus its own +0x40..+0x48.
-class C_vt629294 : public C_vt61D2C0 {
+class C_vt629294 : public RGE_Action {
 public:
     int f40;                      // +0x40
     unsigned char b44;            // +0x44

@@ -10,6 +10,6 @@
 
 class C_cluster_593D30 {
 public:
-    int ApplyCiv_593D30(C_vt62B5A0* a1);
+    int ApplyCiv_593D30(TRIBE_Player* a1);
     int ApplyCivTree_593D50(int a1);             // returns 1
 };

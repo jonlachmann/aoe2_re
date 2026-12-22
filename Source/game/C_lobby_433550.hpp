@@ -10,7 +10,8 @@ class T433550Rep;   // game/C_lobby_433550.cpp
 struct G433550 {
     int d0, d1, d2, d3;
 };
-class C_lobby_433550 {
+// was C_lobby_433550
+class TLobbyHandler {
 public:
     int field_0;                  // +0x00
     int field_4;                  // +0x04

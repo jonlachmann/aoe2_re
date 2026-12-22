@@ -100,7 +100,7 @@ C_vt61F3CC_44BA10::~C_vt61F3CC_44BA10()
 // list colours, the preselected entry (also kept in +0x814), then the ok
 // (+0x80C) and cancel (+0x810, Esc) buttons; focus the list.
 MATCH_FUNC(0x44BAB0)
-int C_vt61F3CC::Setup_44BAB0(C_vt621F6C* parent, char* pic, int pal, int w, int h, int tx, int ty,
+int C_vt61F3CC::Setup_44BAB0(TPanel* parent, char* pic, int pal, int w, int h, int tx, int ty,
                              int tw, int th, char* title, int lx, int ly, int lw, int lh, int ca,
                              int cb, short sel, int okx, int cancelx, int by, int bw, int bh)
 {
@@ -122,7 +122,7 @@ int C_vt61F3CC::Setup_44BAB0(C_vt621F6C* parent, char* pic, int pal, int w, int 
         return 0;
     if (!slot_65(this, &cancel_810, 0xfa2, 0, cancelx, by, bw, bh, 0, 0, 0))
         return 0;
-    C_pnl_btn* cancel = cancel_810;
+    TButtonPanel* cancel = cancel_810;
     cancel->hotkey_2a8 = 0x1b;
     cancel->hotkeyShift_2ac = 0;
     cancel->hotkeyCtrl_2b0 = 0;

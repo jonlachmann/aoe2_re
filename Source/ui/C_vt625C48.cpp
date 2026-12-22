@@ -26,15 +26,15 @@ public:
     void SetInt_4A39E0(int v);
     void SetupShadowArea_4A2D50(int force);
     void SetF8_4A3410(int a, int b);
-    int M_4A4570(void* parent, C_vt621F6C** out, int id, int x, int y, int w, int h,
+    int M_4A4570(void* parent, TPanel** out, int id, int x, int y, int w, int h,
                  int font, int a9, int a10, int a11);
-    int M_4A4CE0(void* parent, C_vt621F6C** out, char* text, int len, int a5, int x, int y,
+    int M_4A4CE0(void* parent, TPanel** out, char* text, int len, int a5, int x, int y,
                  int w, int h, int font, int a11, int a12, int a13);
-    int CreateList_4A5230(void* parent, C_pnl_lst** out, int x, int y, int w, int h, int font);
-    int M_4A3D40(void* parent, C_pnl_btn** out, int id, int a4, int x, int y, int w,
+    int CreateList_4A5230(void* parent, TListPanel** out, int x, int y, int w, int h, int font);
+    int M_4A3D40(void* parent, TButtonPanel** out, int id, int a4, int x, int y, int w,
                  int h, int a9, int a10, int a11);
-    void SetCurrChild_4A1DD0(C_vt621F6C* p);
-    void M_4A1FF0(C_vt621F6C** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* p);
+    void M_4A1FF0(TPanel** list, short n);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -43,13 +43,13 @@ class C_vt625C48_4FFE70 : public TScr4FFE70 {
 public:
     C_vt625C48_4FFE70(char* name, int a2);
     void Fill_5002D0();
-    C_vt621F6C* field_7e4;        // +0x7E4 title
-    C_vt621F6C* field_7e8;        // +0x7E8 name edit
-    C_pnl_lst* field_7ec;         // +0x7EC saved game list
-    C_vt621F6C* field_7f0;        // +0x7F0 scroll bar
-    C_pnl_btn* field_7f4;         // +0x7F4 save
-    C_pnl_btn* field_7f8;         // +0x7F8 cancel
-    C_pnl_btn* field_7fc;         // +0x7FC delete
+    TPanel* field_7e4;        // +0x7E4 title
+    TPanel* field_7e8;        // +0x7E8 name edit
+    TListPanel* field_7ec;         // +0x7EC saved game list
+    TPanel* field_7f0;        // +0x7F0 scroll bar
+    TButtonPanel* field_7f4;         // +0x7F4 save
+    TButtonPanel* field_7f8;         // +0x7F8 cancel
+    TButtonPanel* field_7fc;         // +0x7FC delete
     char pad_800[0xa0c - 0x800];
     int field_a0c;                // +0xA0C
 };
@@ -64,7 +64,7 @@ public:
 MATCH_FUNC(0x4FFE70)
 C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplayer Save Game Screen")
 {
-    C_vt621F6C* list[5];
+    TPanel* list[5];
     int owned;
     field_a0c = a2;
     *(void**)this = &g_vt_625c48;
@@ -98,7 +98,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     field_7e8->SetHelp_4A21B0(0x7670, -1);
     if (!CreateList_4A5230(this, &field_7ec, 0x14, 0x6e, 0x258, 0x12c, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, field_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&field_7f0, field_7ec, 0x14))
         return;
     field_7f0->SetHelp_4A21B0(0x7671, -1);
     if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x1e, 0x1b8, 0xb4, 0x1e, 0, 0, 0))
@@ -109,7 +109,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
         return;
     field_7f4->SetHelp_4A21B0(0x7531, -1);
     field_7f8->SetHelp_4A21B0(0x7532, -1);
-    C_pnl_btn* b = field_7f8;
+    TButtonPanel* b = field_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -140,7 +140,7 @@ public:
     void Other_500210();
 };
 MATCH_FUNC(0x5001F0)
-C_vt625C48* C_vt625C48::D_5001F0(int flags)
+TRIBE_Screen_MP_Save_Game* TRIBE_Screen_MP_Save_Game::D_5001F0(int flags)
 {
     ((Td500210*)this)->Other_500210();
     if (flags & 1)
@@ -199,9 +199,9 @@ struct T5002D0Find {
 extern "C" long __cdecl sub_5FEB15(const char* spec, T5002D0Find* fd);   // _findfirst
 extern "C" int __cdecl sub_5FEBDF(long h, T5002D0Find* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
-extern C_cluster_438F10* g_66450c;
+extern TSavedGameList* g_66450c;
 MATCH_FUNC(0x5002D0)
-void C_vt625C48::Fill_5002D0()
+void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
 {
     long h;
     char buf[260];
@@ -250,7 +250,7 @@ typedef int (__cdecl *Sprintf1_500410)(char* dst, const char* fmt, char* a);
 #define WHO500410 ((T500410Who*)who)
 #define EDIT500410 ((T500410Edit*)name_edit_7e8)
 MATCH_FUNC(0x500410)
-int C_vt625C48::Notify_500410(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int a4)
 {
     char buf[260];
     char msg[556];

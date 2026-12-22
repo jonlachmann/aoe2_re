@@ -67,7 +67,7 @@ public:
 class T4C52D0Gen { public: S4C3OwnerArray* Analyze_485620(); };
 class T4C52D0Own { public: T4C52D0Gen* GetQuadtree_487370(void* type, int r, int a5, int one); };
 MATCH_FUNC(0x4C52D0)
-void C_vt623920::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
+void RGE_RMM_Object_Generator::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
 {
     char used[4];
     used[0] = 0;

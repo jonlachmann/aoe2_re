@@ -7,7 +7,7 @@
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
 
-class T51E7F0Entry;
+class TShape;
 class TDrawArea;
 class C_cluster_520720;
 
@@ -33,7 +33,8 @@ struct T501EB0Node {
     T501EB0Node* prev_08;        // +0x08 previous
 };
 
-class C_vt625DA4 : public C_vt622060 {
+// vtable 0x625DA4 (was C_vt625DA4)
+class TRIBE_Screen_Multimedia : public TEasy_Panel {
 public:
     char pad_484[0x7e8 - 0x484];
     char name_7e8[0xaf4 - 0x7e8]; // +0x7E8 sequence file name
@@ -48,10 +49,10 @@ public:
     char pad_b14[0xb20 - 0xb14];
     int field_b20;                // +0xB20
     C_cluster_520720* sound_b24;  // +0xB24 sound
-    T51E7F0Entry* shape_b28;      // +0xB28 shape
+    TShape* shape_b28;      // +0xB28 shape
     T501EB0Node* seq_list_b2c;       // +0xB2C sequence list
     int field_b30;                // +0xB30
-    T51E7F0Entry* shape_b34;      // +0xB34 shape
+    TShape* shape_b34;      // +0xB34 shape
     int field_b38[10];            // +0xB38
     int field_b60[4];             // +0xB60 (-1)
     int fade_mode_b70;                // +0xB70 fade mode (1 = none)
@@ -59,7 +60,7 @@ public:
     TDrawArea* back_area_b78;         // +0xB78
     TDrawArea* pic_area_b7c;         // +0xB7C
     TDrawArea* blend_area_b80;         // +0xB80
-    C_vt621F6C* custom_screen_b84;        // +0xB84 custom multimedia screen
+    TPanel* custom_screen_b84;        // +0xB84 custom multimedia screen
     int custom_created_b88;                // +0xB88 custom screen created
     int field_b8c;                // +0xB8C
 
@@ -80,5 +81,5 @@ public:
     void Focus_503320(int on);    // slot +0xD0
     void Draw_4B9B90();           // base draw thunk (jmp 0x4A2F40)
     void Focus_4B9BB0(int on);        // base slot +0xD0 (0x4B9BB0)
-    C_vt625DA4* D_501100(int flags);   // 0x501100 scalar deleting dtor
+    TRIBE_Screen_Multimedia* D_501100(int flags);   // 0x501100 scalar deleting dtor
 };

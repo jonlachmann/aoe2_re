@@ -6,7 +6,8 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-class C_pnl_msg : public C_vt621F6C {
+// vtable 0x622C74 (was C_pnl_msg)
+class TMessagePanel : public TPanel {
 public:
     int field_f8;                 // +0xF8
     unsigned char field_fc;       // +0xFC
@@ -44,7 +45,7 @@ public:
     int field_390;                // +0x390
     int field_394;                // +0x394
 
-    C_pnl_msg* D_4B69A0(int flags);
+    TMessagePanel* D_4B69A0(int flags);
     void SetPosition_4B6AA0(int a1, int a2, int a3, int a4);   // slot +0x0C set position/size
     void M_4B6C30(int a, int b, int c);              // +0x324/+0x328/+0x32C
     void GetRect_4B75E0(int* out);

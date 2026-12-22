@@ -16,7 +16,7 @@ extern void __cdecl Free_5F90B0(void* p);
 // 12-byte row selected by a1/a2 (value, then the three byte fields).
 extern int __cdecl sub_5FCFDC(char* a1);
 MATCH_FUNC(0x472EF0)
-void C_global_6645C4::SetHotkey_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
+void THotkeyTable::SetHotkey_472EF0(int a1, int a2, int a3, int a4, int a5, int a6,
                                int a7)
 {
     if (a1 < 0 || a1 >= rowCount_8)
@@ -55,7 +55,7 @@ struct T472FB0Cell {
 
 // 0x472FB0 — index of the cell in row `row` with this key and flags, -1 if none.
 MATCH_FUNC(0x472FB0)
-int C_global_6645C4::Find_472FB0(int row, int value, unsigned char f8,
+int THotkeyTable::Find_472FB0(int row, int value, unsigned char f8,
                                  unsigned char f9, unsigned char fa)
 {
     if (row >= 0 && row < rowCount_8) {
@@ -72,7 +72,7 @@ int C_global_6645C4::Find_472FB0(int row, int value, unsigned char f8,
 // 0x473010 — copy the string of cell (row, col)'s id (0x6645C4 slot +0x24)
 // into out; an id < 0 clears out. Returns 1 only when a string was copied.
 MATCH_FUNC(0x473010)
-char C_global_6645C4::Name_473010(int row, int col, char* out)
+char THotkeyTable::Name_473010(int row, int col, char* out)
 {
     char buf[256] = "";
     if (row >= 0 && row < rowCount_8 && col >= 0 && col < rowCap_10[row] && out != 0) {
@@ -89,7 +89,7 @@ char C_global_6645C4::Name_473010(int row, int col, char* out)
 
 // 0x4731E0 — capacity of row a2 (the +0x10 table), 0 when out of range.
 MATCH_FUNC(0x4731E0)
-int C_global_6645C4::Get_4731E0(int a2)
+int THotkeyTable::Get_4731E0(int a2)
 {
     int v2;
     if (a2 >= 0 && a2 < this->rowCount_8 && (v2 = (int)this->rowCap_10) != 0)
@@ -99,7 +99,7 @@ int C_global_6645C4::Get_4731E0(int a2)
 }
 
 MATCH_FUNC(0x4732B0)
-void C_global_6645C4::InitGroups_4732B0(int a1)
+void THotkeyTable::InitGroups_4732B0(int a1)
 {
     if (groupCount_4 == 0) {
         groupCount_4 = a1;
@@ -108,7 +108,7 @@ void C_global_6645C4::InitGroups_4732B0(int a1)
 }
 
 MATCH_FUNC(0x4730D0)
-bool C_global_6645C4::SetCellId_4730D0(int x, int y, int v)
+bool THotkeyTable::SetCellId_4730D0(int x, int y, int v)
 {
     if (x < 0 || x >= rowCount_8)
         return false;
@@ -121,7 +121,7 @@ bool C_global_6645C4::SetCellId_4730D0(int x, int y, int v)
 }
 
 MATCH_FUNC(0x4B0EA0)
-void C_global_6645C4::M_4B0EA0(int a1)
+void THotkeyTable::M_4B0EA0(int a1)
 {
     field_2cc = a1;
     if (a1 == -1) {
@@ -132,7 +132,7 @@ void C_global_6645C4::M_4B0EA0(int a1)
 }
 
 MATCH_FUNC(0x473110)
-bool C_global_6645C4::SetGroupName_473110(int i, int v)
+bool THotkeyTable::SetGroupName_473110(int i, int v)
 {
     if (i >= 0 && i < groupCount_4) {
         groupNames_18[i] = v;
@@ -143,7 +143,7 @@ bool C_global_6645C4::SetGroupName_473110(int i, int v)
 
 // 0x473140 — same as 0x473010 for the +0x18 row-id table.
 MATCH_FUNC(0x473140)
-char C_global_6645C4::Name_473140(int i, char* out)
+char THotkeyTable::Name_473140(int i, char* out)
 {
     char buf[256] = "";
     if (i >= 0 && i < groupCount_4 && out != 0) {
@@ -165,7 +165,7 @@ char C_global_6645C4::Name_473140(int i, char* out)
 // field_10[a1] is re-read each time (no local), which is what matched.
 MATCH_FUNC(0x4732E0)
 #pragma intrinsic(memcpy)
-bool C_global_6645C4::ReserveRow_4732E0(int a1, int a2)
+bool THotkeyTable::ReserveRow_4732E0(int a1, int a2)
 {
     if (a1 < 0 || a1 >= rowCount_8)
         return false;
@@ -194,7 +194,7 @@ bool C_global_6645C4::ReserveRow_4732E0(int a1, int a2)
 // folds field_8*4 against the field_8 > 0 guard it just loaded.
 MATCH_FUNC(0x473200)
 #pragma intrinsic(memcpy)
-bool C_global_6645C4::AddRow_473200(int a1, int a2)
+bool THotkeyTable::AddRow_473200(int a1, int a2)
 {
     if (a1 < 0)
         return false;
@@ -223,7 +223,7 @@ bool C_global_6645C4::AddRow_473200(int a1, int a2)
 // the static key record at 0x66DB60 and return it. Store order f8,f9,fa,
 // value,fb,id was found by brute force.
 MATCH_FUNC(0x473390)
-T473390Key* __stdcall C_global_6645C4::Decode_473390(int v)
+T473390Key* __stdcall THotkeyTable::Decode_473390(int v)
 {
     g_66db60.f8 = 0;
     g_66db60.f9 = 0;
@@ -252,7 +252,7 @@ T473390Key* __stdcall C_global_6645C4::Decode_473390(int v)
 // 0x539B00 — size the 14-row grid (0x4732B0 / 0x473200 per-row capacity),
 // set each row's id (0x4E20.., 0x473110), then fill it (0x53A1C0, 0x539C80).
 MATCH_FUNC(0x539B00)
-void C_global_6645C4::InitHotkeys_539B00(int a1)
+void THotkeyTable::InitHotkeys_539B00(int a1)
 {
     InitGroups_4732B0(14);
     AddRow_473200(0, 0xf);
@@ -293,7 +293,7 @@ void C_global_6645C4::InitHotkeys_539B00(int a1)
 // per-cell values via 0x4730D0 (its stack arg is unused; ret 4). Bodies were
 // generated from the original jump tables; case order = original body order.
 MATCH_FUNC(0x539C80)
-void C_global_6645C4::SetDefaultHotkeys_539C80()
+void THotkeyTable::SetDefaultHotkeys_539C80()
 {
     SetDefaultHotkey_53BD10(1, 0x14);
     SetDefaultHotkey_53BD10(1, 0x15);
@@ -419,7 +419,7 @@ void C_global_6645C4::SetDefaultHotkeys_539C80()
 }
 
 MATCH_FUNC(0x53A1C0)
-void C_global_6645C4::M_53A1C0(int unused)
+void THotkeyTable::M_53A1C0(int unused)
 {
     SetCellId_4730D0(1, 0x14, 0x4a39);
     SetCellId_4730D0(1, 0x15, 0x4a3c);
@@ -844,7 +844,7 @@ int C_cluster_472E50::Hotkey_53B3D0(int id)
 // *row first (or, when *row is 1, every row but 1), then rows 1 and 2; on a
 // hit in another row store that row in *row and return the column, else -1.
 MATCH_FUNC(0x53B9E0)
-int C_global_6645C4::ClearKey_53B9E0(int* row, int key, int a3, int ctrl, int shift)
+int THotkeyTable::ClearKey_53B9E0(int* row, int key, int a3, int ctrl, int shift)
 {
     C_cluster_472E50* g = (C_cluster_472E50*)this;
     unsigned char f9, f8, fa;
@@ -904,7 +904,7 @@ int C_global_6645C4::ClearKey_53B9E0(int* row, int key, int a3, int ctrl, int sh
 }
 
 MATCH_FUNC(0x53BD10)
-void C_global_6645C4::SetDefaultHotkey_53BD10(int a, int b)
+void THotkeyTable::SetDefaultHotkey_53BD10(int a, int b)
 {
     switch (a) {
     case 1:

@@ -21,7 +21,7 @@ struct T435AD0Type {
     char pad_1c[0x2a - 0x1c];
     short hp_2a;                  // +0x2A max hit points
     char pad_2c[0x4c - 0x2c];
-    class C_cluster_51FB60* snd_4c;     // +0x4C damage sound
+    class RGE_Sound* snd_4c;     // +0x4C damage sound
     char pad_50[0xc8 - 0x50];
     int task_c8;                  // +0xC8
     int task_cc;                  // +0xCC
@@ -77,11 +77,11 @@ public:
     virtual void s4(); virtual void s5();
     virtual short Kind_18();                                           // +0x18
     virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
-    virtual int Retarget_30(C_vt61E328* o, float x, float y, float z); // +0x30
+    virtual int Retarget_30(RGE_Combat_Object* o, float x, float y, float z); // +0x30
     virtual void Move_34(int a, float x, float y, float c);              // +0x34
     virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17();
     virtual void s18();
-    virtual C_vt61E328* V_4C();                                        // +0x4C
+    virtual RGE_Combat_Object* V_4C();                                        // +0x4C
     float TargetX_409DE0();
     float Get_409DF0();
     float TargetZ_409E00();
@@ -94,13 +94,13 @@ public:
 };
 class T4073F0Task {
 public:
-    T4073F0Task(C_vt61E328* o, float x, float y, float z, float a, int t);
+    T4073F0Task(RGE_Combat_Object* o, float x, float y, float z, float a, int t);
     ~T4073F0Task();
     char body[0x44];
 };
 class T4039E0Task {
 public:
-    T4039E0Task(C_vt61E328* o, int a, float x, float y, float c);
+    T4039E0Task(RGE_Combat_Object* o, int a, float x, float y, float c);
     ~T4039E0Task();
     char body[0x40];
 };
@@ -113,7 +113,7 @@ public:
     virtual void s12();
     virtual void Move_34(int a, float x, float y, float c);              // +0x34
     char pad_04[0x40 - 0x04];
-    T408F00Task(C_vt61E328* o, int a2, float x, float y, float c);
+    T408F00Task(RGE_Combat_Object* o, int a2, float x, float y, float c);
 };
 struct S436D50Spr { char pad[6]; unsigned char x_6; unsigned char y_7; };
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -153,7 +153,7 @@ public:
     void Other_434860();
 };
 MATCH_FUNC(0x4347D0)
-C_vt61E328* C_vt61E328::D_4347D0(int flags)
+RGE_Combat_Object* RGE_Combat_Object::D_4347D0(int flags)
 {
     ((Td434860*)this)->Other_434860();
     if (flags & 1)
@@ -178,7 +178,7 @@ class C_vt61E328_434860 : public T4347F0Base {
 public:
     int field_04;                 // +0x04, object id
     T435AD0Type* field_08;        // +0x08
-    C_vt622368* owner_0c;       // +0x0C
+    RGE_Player* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -201,7 +201,7 @@ C_vt61E328_434860::~C_vt61E328_434860()
 // 0x434900 — init variant (base 0x407E50): clear the sprite slots and the
 // visibility state.
 MATCH_FUNC(0x434900)
-void C_vt61E328::Init_434900(int a1, int a2, int a3, int a4, int a5)
+void RGE_Combat_Object::Init_434900(int a1, int a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < 9; i++)
@@ -218,7 +218,7 @@ void C_vt61E328::Init_434900(int a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x434970)
-int C_vt61E328::Init_434970(int a1, int a2, int a3, int a4, int a5)
+int RGE_Combat_Object::Init_434970(int a1, int a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < 9; i++)
@@ -241,7 +241,7 @@ int C_vt61E328::Init_434970(int a1, int a2, int a3, int a4, int a5)
 // 0x434B20 — save: base record (0x407FD0), then the +0x16D.. state.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 MATCH_FUNC(0x434B20)
-void C_vt61E328::Save_434B20(int fd)
+void RGE_Combat_Object::Save_434B20(int fd)
 {
 #ifndef MATCHED_NATIVE
     Save_407FD0(fd);
@@ -261,7 +261,7 @@ void C_vt61E328::Save_434B20(int fd)
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_6611fc;                                       // save-file version
 MATCH_FUNC(0x4349F0)
-int C_vt61E328::Load_4349F0(int fd, int a2)
+int RGE_Combat_Object::Load_4349F0(int fd, int a2)
 {
 #ifndef MATCHED_NATIVE
     for (int i = 0; i < 9; i++)
@@ -294,7 +294,7 @@ int C_vt61E328::Load_4349F0(int fd, int a2)
 }
 
 MATCH_FUNC(0x434BC0)
-void C_vt61E328::M_434BC0()
+void RGE_Combat_Object::M_434BC0()
 {
 #ifndef MATCHED_NATIVE
     StopActions_4088A0();
@@ -306,14 +306,14 @@ void C_vt61E328::M_434BC0()
 }
 
 MATCH_FUNC(0x434BE0)
-float C_vt61E328::Get_434BE0(int unused)
+float RGE_Combat_Object::Get_434BE0(int unused)
 {
     (void)unused;
     return g_61c598;
 }
 
 MATCH_FUNC(0x434BF0)
-void C_vt61E328::M_434BF0(int a)
+void RGE_Combat_Object::M_434BF0(int a)
 {
 #ifndef MATCHED_NATIVE
     if (id_04 >= 0)
@@ -332,7 +332,7 @@ void C_vt61E328::M_434BF0(int a)
 // inside the radius gets this object's damage (slot +0x10C), scaled down
 // linearly outside half the radius, through its slot +0x78. 0 when no radius.
 #ifndef MATCHED_NATIVE
-struct T434CB0Tile { char pad_00[0xd]; unsigned char n_0d; char pad_0e[6]; C_vt61E328** objs_14; char pad_18[4]; };
+struct T434CB0Tile { char pad_00[0xd]; unsigned char n_0d; char pad_0e[6]; RGE_Combat_Object** objs_14; char pad_18[4]; };
 struct T434CB0Map {
     char pad_00[8]; short w_08; short pad_0a; short h_0c;
     char pad_0e[0x8e8c - 0xe]; T434CB0Tile** rows_8e8c;
@@ -348,7 +348,7 @@ public:
     virtual void V_78(int a1, int a2, int a3, void* a4, int a5, int a6); // +0x78
 };
 MATCH_FUNC(0x434CB0)
-bool C_vt61E328::Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6)
+bool RGE_Combat_Object::Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6)
 {
     T434CB0Map* map = (T434CB0Map*)owner_0c->world_8c->map_34;
     float r = master_08->f138;
@@ -376,7 +376,7 @@ bool C_vt61E328::Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip
             if (tile->n_0d == 0)
                 continue;
             for (int k = 0; k < tile->n_0d; k++) {
-                C_vt61E328* o = tile->objs_14[k];
+                RGE_Combat_Object* o = tile->objs_14[k];
                 if (o == this)
                     continue;
                 if (((T434CB0Type*)o->master_08)->b_93 < ((T434CB0Type*)master_08)->b_13c)
@@ -433,7 +433,7 @@ struct T435170Type {
     short w_144; char pad_146[0x14c - 0x146]; float f14c; float f150; float f154;
 };
 struct T435170Tile { char pad_00[6]; unsigned char h_06; char pad_07[0xd - 7]; unsigned char n_0d;
-                     char pad_0e[6]; C_vt61E328** objs_14; char pad_18[4]; };
+                     char pad_0e[6]; RGE_Combat_Object** objs_14; char pad_18[4]; };
 class T435170Proj { public: void TargetPoint_487D10(int a4, float x, float y, float z, float r, int a6, int a7); };
 class T435170Proto {
 public:
@@ -441,8 +441,8 @@ public:
     virtual void s4(); virtual void s5(); virtual void s6();
     virtual T435170Proj* Make_1C(void* owner, float x, float y, float z); // +0x1C
 };
-struct T435170Owner { char pad_00[0x74]; T435170Proto** protos_74; char pad_78[0x8c - 0x78]; C_vt62D238* world_8c; };
-class T435170Obj : public C_vt61E328 {
+struct T435170Owner { char pad_00[0x74]; T435170Proto** protos_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
+class T435170Obj : public RGE_Combat_Object {
 public:
     bool Fire_435170(float x, float y, float z, int a4);
 };
@@ -464,7 +464,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     float w = t->f34;
     float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
     T435170Proj* p = ((T435170Owner*)owner_0c)->protos_74[k]->Make_1C(owner_0c, px, py, pz);
-    C_vt6213C0* map = owner_0c->world_8c->map_34;
+    RGE_Map* map = owner_0c->world_8c->map_34;
     if (y >= 0.0f && x >= 0.0f && map->width > x && map->height > y)
         z = ((T435170Tile**)map->rows)[(int)y][(int)x].h_06;
     p->TargetPoint_487D10(a4, x, y, z, r, field_164, 0);
@@ -476,7 +476,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
         short y1 = (short)((int)(y + t->f138) + 2);
         if (x0 < 0)
             x0 = 0;
-        C_vt6213C0* m = owner_0c->world_8c->map_34;
+        RGE_Map* m = owner_0c->world_8c->map_34;
         if (x1 > m->width + 1)
             x1 = m->width + 1;
         if (y0 < 0)
@@ -489,7 +489,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
                 if (tile->n_0d == 0)
                     continue;
                 for (int n = 0; n < tile->n_0d; n++) {
-                    C_vt61E328* o = tile->objs_14[n];
+                    RGE_Combat_Object* o = tile->objs_14[n];
                     if (o == this)
                         continue;
                     if (((T435170Type*)o->master_08)->b_93 < ((T435170Type*)master_08)->b_13c)
@@ -512,7 +512,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
 // 0x435DF0 — re-target gate: when this's +0x10 matches the subobject's +0x11C,
 // forward a non-null target +0x11C through slot +0x40, then run the base update 408990.
 MATCH_FUNC(0x435DF0)
-void C_vt61E328::M_435DF0(C_vt61E328* a1)
+void RGE_Combat_Object::M_435DF0(RGE_Combat_Object* a1)
 {
 #ifndef MATCHED_NATIVE
     if (sprite_10 == master_08->field_11c) {
@@ -539,7 +539,7 @@ public:
 #endif
 MATCH_FUNC(0x4354E0)
 #ifndef MATCHED_NATIVE
-bool C_vt61E328::M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6)
+bool RGE_Combat_Object::M_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6)
 {
     if (!target)
         return false;
@@ -574,12 +574,12 @@ public:
 #define V4(n) virtual void v##n##_0(); virtual void v##n##_1(); virtual void v##n##_2(); virtual void v##n##_3();
     V4(0) V4(1) V4(2) V4(3) V4(4) V4(5) V4(6)
     virtual void v28(); virtual void v29(); virtual void v30();
-    virtual float V_7C(int a1, int a2, float a3, void* a4, C_vt61E328* a5); // +0x7C
+    virtual float V_7C(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
 #undef V4
     char M_52C240(int* x, int* y);
 };
 MATCH_FUNC(0x4355E0)
-void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a5, int a6)
+void RGE_Combat_Object::Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6)
 {
     hp_30 = hp_30 - ((T4355E0Self*)this)->V_7C(a1, a2, a3, a4, a5);
     int who = -1;
@@ -615,7 +615,7 @@ void C_vt61E328::Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a
 #ifndef MATCHED_NATIVE
 struct T4356F0Tile { char pad_00[5]; unsigned char terrain_5; };
 MATCH_FUNC(0x4356F0)
-float C_vt61E328::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a5)
+float RGE_Combat_Object::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a5)
 {
     T435AD0Type* t = master_08;
     short row = t->w_130;
@@ -654,7 +654,7 @@ float C_vt61E328::Armor_4356F0(int n, S436B50Ent* atk, float mult, int a4, int a
 #endif
 
 MATCH_FUNC(0x435810)
-unsigned char C_vt61E328::M_435810()
+unsigned char RGE_Combat_Object::M_435810()
 {
     if (field_168 > g_61C584)
         return 0;
@@ -666,7 +666,7 @@ unsigned char C_vt61E328::M_435810()
 // [+8]->+0x140 into this +0x168.
 
 MATCH_FUNC(0x435830)
-void C_vt61E328::M_435830()
+void RGE_Combat_Object::M_435830()
 {
     float* src = ((float *)this->master_08);
     float t = *(float*)((char*)src + 0x140);
@@ -677,7 +677,7 @@ void C_vt61E328::M_435830()
 // of the default class and every entry; *b = the type's +0x15C.
 #define TY_435840 ((T435AD0Type*)master_08)
 MATCH_FUNC(0x435840)
-void C_vt61E328::Attack_435840(short* a, short* b)
+void RGE_Combat_Object::Attack_435840(short* a, short* b)
 {
     int i;
     *a = -1;
@@ -702,7 +702,7 @@ void C_vt61E328::Attack_435840(short* a, short* b)
 // 0x435900 — best armor amount: the highest class-4/3 entry, else the
 // highest entry; *b = the type's +0x15E.
 MATCH_FUNC(0x435900)
-void C_vt61E328::Armor_435900(short* a, short* b)
+void RGE_Combat_Object::Armor_435900(short* a, short* b)
 {
     int i;
     *a = 0;
@@ -725,21 +725,21 @@ void C_vt61E328::Armor_435900(short* a, short* b)
 }
 
 MATCH_FUNC(0x4359B0)
-void C_vt61E328::M_4359B0(int* a, int* b)
+void RGE_Combat_Object::M_4359B0(int* a, int* b)
 {
     *a = *(int*)&master_08->f134;
     *b = *(int*)((char*)master_08 + 0x160);
 }
 
 MATCH_FUNC(0x4359E0)
-void C_vt61E328::M_4359E0(int* a, int* b)
+void RGE_Combat_Object::M_4359E0(int* a, int* b)
 {
     *a = *(int*)((char*)master_08 + 0x140);
     *b = *(int*)((char*)master_08 + 0x164);
 }
 
 MATCH_FUNC(0x435A10)
-void C_vt61E328::M_435A10(C_vt61E328* o)
+void RGE_Combat_Object::M_435A10(RGE_Combat_Object* o)
 {
 #ifndef MATCHED_NATIVE
     M_41A410(o);
@@ -751,7 +751,7 @@ void C_vt61E328::M_435A10(C_vt61E328* o)
 // 0x435A50 — update the attached object (`persist` via 52AE50), then if the
 // object is alive move its sprites off the visibility map and clear the mask.
 MATCH_FUNC(0x435A50)
-void C_vt61E328::M_435A50(int a1, int a2)
+void RGE_Combat_Object::M_435A50(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     M_52AE50(a1, a2);
@@ -764,7 +764,7 @@ void C_vt61E328::M_435A50(int a1, int a2)
 }
 
 MATCH_FUNC(0x435AD0)
-unsigned char C_vt61E328::M_435AD0()
+unsigned char RGE_Combat_Object::M_435AD0()
 {
 #ifndef MATCHED_NATIVE
     if (field_168 > g_61C584) {
@@ -776,7 +776,7 @@ unsigned char C_vt61E328::M_435AD0()
     if (id_04 >= 0 && tile_1c != 0) {
         int x, y;
         unsigned int old;
-        C_vt61E328* p;
+        RGE_Combat_Object* p;
         if (master_08->kind_4 == 0x50 && (p = field_1c4) != 0) {
             x = (int)p->x_38;
             y = (int)p->y_3c;
@@ -815,7 +815,7 @@ unsigned char C_vt61E328::M_435AD0()
             g_772278->Update_5DCEF0(id_04, owner_0c->player_id, x, y, field_161,
                                master_08->w_16, old, nv, (OccEntry**)field_138);
             if (field_16c) {
-                C_vt62D238* w = owner_0c->world_8c;
+                RGE_Game_World* w = owner_0c->world_8c;
                 int found = -1;
                 int i;
                 for (i = 1; i < w->player_count_48; i++) {
@@ -825,9 +825,9 @@ unsigned char C_vt61E328::M_435AD0()
                     }
                 }
                 if (found >= 0 && !w->players_4c[found]->Get_48F970()) {
-                    C_vt622368* pl = owner_0c->world_8c->players_4c[found];
+                    RGE_Player* pl = owner_0c->world_8c->players_4c[found];
                     SetOwner_4c(pl);
-                    if (pl == (C_vt622368*)g_6645c4->CurrentPlayer_41F840()) {
+                    if (pl == (RGE_Player*)g_6645c4->CurrentPlayer_41F840()) {
                         if (master_08->kind_4 != 0x50 || field_1c4 == 0) {
                             g_6645c4->PlaySound_4222C0(0x26, 0, 0);
                             T435AD0Snd* s = (T435AD0Snd*)g_6645c4->slot_011();
@@ -850,7 +850,7 @@ unsigned char C_vt61E328::M_435AD0()
 }
 
 MATCH_FUNC(0x435E30)
-void C_vt61E328::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
+void RGE_Combat_Object::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (state_48 == 2 || (state_48 == 0 && a3 == 0x1f4)) {
         if (field_6c == 0 || !field_6c->V_14(a1, a2, a3, a4, a5, a6)) {
@@ -865,16 +865,16 @@ void C_vt61E328::M_435E30(int a1, int a2, int a3, int a4, int a5, int a6)
 // projectile (slot +0x5C) from the owner's tech table.
 class T401170Task {
 public:
-    T401170Task(C_vt61E328* o, C_vt61E328* target, int a, int b, int c,
+    T401170Task(RGE_Combat_Object* o, RGE_Combat_Object* target, int a, int b, int c,
                 float r, float r2, short w, short w2);
     ~T401170Task();
     char body[0x68];
 };
 MATCH_FUNC(0x435EB0)
-int C_vt61E328::M_435EB0(int id, int a2)
+int RGE_Combat_Object::M_435EB0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    C_vt61E328* target = ((C_vt61E328*)owner_0c->world_8c->GetObject_5EA420(id));
+    RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
     if (!target)
         return 0;
     if (!a2 && field_130->M_4060A0() == 1 &&
@@ -915,13 +915,13 @@ int C_vt61E328::M_435EB0(int id, int a2)
 // The original compares all three coordinates against 0x409DE0.
 class T4012F0Task {
 public:
-    T4012F0Task(C_vt61E328* o, float x, float y, float z, int a, int b, int c,
+    T4012F0Task(RGE_Combat_Object* o, float x, float y, float z, int a, int b, int c,
                 float r, float r2, short w, short w2);
     ~T4012F0Task();
     char body[0x68];
 };
 MATCH_FUNC(0x4360A0)
-int C_vt61E328::MoveTo_4360A0(float x, float y, float z, int a4)
+int RGE_Combat_Object::MoveTo_4360A0(float x, float y, float z, int a4)
 {
 #ifndef MATCHED_NATIVE
     if (!a4 && field_130->M_4060A0() == 1 &&
@@ -945,15 +945,15 @@ int C_vt61E328::MoveTo_4360A0(float x, float y, float z, int a4)
 // already the current kind-1 task (a3 = 0 only); 1 when queued.
 class T407460Task {
 public:
-    T407460Task(C_vt61E328* o, C_vt61E328* target, int a, int t);
+    T407460Task(RGE_Combat_Object* o, RGE_Combat_Object* target, int a, int t);
     ~T407460Task();
     char body[0x44];
 };
 MATCH_FUNC(0x436240)
-int C_vt61E328::Attack_436240(int id, int a2, int a3)
+int RGE_Combat_Object::Attack_436240(int id, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
-    C_vt61E328* target = ((C_vt61E328*)owner_0c->world_8c->GetObject_5EA420(id));
+    RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
     if (!target)
         return 0;
     if (!a3 && field_130->M_4060A0() == 1 &&
@@ -972,7 +972,7 @@ int C_vt61E328::Attack_436240(int id, int a2, int a3)
 }
 
 MATCH_FUNC(0x436370)
-int C_vt61E328::AttackPoint_436370(float a1, float a2, float a3, float a4, int a5, int a6)
+int RGE_Combat_Object::AttackPoint_436370(float a1, float a2, float a3, float a4, int a5, int a6)
 {
 #ifndef MATCHED_NATIVE
     if (!a5 && field_130->M_4060A0() == 1 &&
@@ -1005,15 +1005,15 @@ int C_vt61E328::AttackPoint_436370(float a1, float a2, float a3, float a4, int a
 // object from slot +0x320); a running kind-5 task is just redirected.
 class T403DE0Task {
 public:
-    T403DE0Task(C_vt61E328* o, int r, C_vt61E328* target);
+    T403DE0Task(RGE_Combat_Object* o, int r, RGE_Combat_Object* target);
     ~T403DE0Task();
     char body[0x54];
 };
 MATCH_FUNC(0x436500)
-int C_vt61E328::M_436500(int id, int a2)
+int RGE_Combat_Object::M_436500(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    C_vt61E328* target = ((C_vt61E328*)owner_0c->world_8c->GetObject_5EA420(id));
+    RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
     if (!target)
         return 0;
     if (!a2 && field_130->M_4060A0() == 1 &&
@@ -1037,7 +1037,7 @@ int C_vt61E328::M_436500(int id, int a2)
 }
 
 MATCH_FUNC(0x436690)
-int C_vt61E328::M_436690(int a1, int a2, int a3)
+int RGE_Combat_Object::M_436690(int a1, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE
     if (!a3 && field_130->M_4060A0() == 1 && field_130->M_406170()->Kind_18() == 4)
@@ -1059,15 +1059,15 @@ int C_vt61E328::M_436690(int a1, int a2, int a3)
 // from slot +0x320) unless that is the current kind-3 task (a2 = 0 only).
 class T402E10Task {
 public:
-    T402E10Task(C_vt61E328* o, int r, C_vt61E328* target);
+    T402E10Task(RGE_Combat_Object* o, int r, RGE_Combat_Object* target);
     ~T402E10Task();
     char body[0x44];
 };
 MATCH_FUNC(0x4367C0)
-int C_vt61E328::M_4367C0(int id, int a2)
+int RGE_Combat_Object::M_4367C0(int id, int a2)
 {
 #ifndef MATCHED_NATIVE
-    C_vt61E328* target = ((C_vt61E328*)owner_0c->world_8c->GetObject_5EA420(id));
+    RGE_Combat_Object* target = ((RGE_Combat_Object*)owner_0c->world_8c->GetObject_5EA420(id));
     if (!target)
         return 0;
     if (!a2 && field_130->M_4060A0() == 1 &&
@@ -1089,7 +1089,7 @@ int C_vt61E328::M_4367C0(int id, int a2)
 // 0x436900 — existing kind-0xC task moves to the caller's position; otherwise
 // build a 0x61D1D8 kind-0xC entry and move that instead.
 MATCH_FUNC(0x436900)
-int C_vt61E328::M_436900(float x, float y, float c, int d)
+int RGE_Combat_Object::M_436900(float x, float y, float c, int d)
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1) {
@@ -1115,7 +1115,7 @@ int C_vt61E328::M_436900(float x, float y, float c, int d)
 // 0x4369F0 — same kind-0xC move, but the new entry uses this's stored x/y/c and
 // the existing-task arm moves to this's stored x/y/c.
 MATCH_FUNC(0x4369F0)
-int C_vt61E328::M_4369F0(int a1, float x, float y, float c)
+int RGE_Combat_Object::M_4369F0(int a1, float x, float y, float c)
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1) {
@@ -1139,7 +1139,7 @@ int C_vt61E328::M_4369F0(int a1, float x, float y, float c)
 }
 
 MATCH_FUNC(0x436AF0)
-int C_vt61E328::M_436AF0()
+int RGE_Combat_Object::M_436AF0()
 {
 #ifndef MATCHED_NATIVE
     field_130->Clear_4058C0();
@@ -1150,20 +1150,20 @@ int C_vt61E328::M_436AF0()
 }
 
 MATCH_FUNC(0x436B20)
-int C_vt61E328::M_436B20()
+int RGE_Combat_Object::M_436B20()
 {
     Vat_40(master_08->field_18);
     return 1;
 }
 
 MATCH_FUNC(0x436B40)
-float C_vt61E328::Get_436B40()
+float RGE_Combat_Object::Get_436B40()
 {
     return *(float*)((char*)master_08 + 0x140);
 }
 
 MATCH_FUNC(0x436B50)
-float C_vt61E328::Sum_436B50()
+float RGE_Combat_Object::Sum_436B50()
 {
     float r = g_61C584;
     T435AD0Type* t = master_08;
@@ -1182,7 +1182,7 @@ float C_vt61E328::Sum_436B50()
 // 0x436BA0 — project a target's entry list into this's +0x7C slot with the
 // target's V_10C(this) distance scaled by the target's master list.
 MATCH_FUNC(0x436BA0)
-void C_vt61E328::M_436BA0(C_vt61E328* target)
+void RGE_Combat_Object::M_436BA0(RGE_Combat_Object* target)
 {
     float f = target->V_10C(this);
     T435AD0Type* g = target->master_08;
@@ -1190,7 +1190,7 @@ void C_vt61E328::M_436BA0(C_vt61E328* target)
 }
 
 MATCH_FUNC(0x436BE0)
-int C_vt61E328::M_436BE0(int a, int* out)
+int RGE_Combat_Object::M_436BE0(int a, int* out)
 {
 #ifndef MATCHED_NATIVE
     float d = Dist_52B460(a);
@@ -1202,20 +1202,20 @@ int C_vt61E328::M_436BE0(int a, int* out)
 }
 
 MATCH_FUNC(0x436C50)
-float C_vt61E328::Get_436C50()
+float RGE_Combat_Object::Get_436C50()
 {
     return master_08->f134;
 }
 
 MATCH_FUNC(0x436C60)
-float C_vt61E328::Get_436C60()
+float RGE_Combat_Object::Get_436C60()
 {
     return master_08->f158;
 }
 
 // 0x436C70 — current-task id: queue must be active, task +0x4C must be non-null.
 MATCH_FUNC(0x436C70)
-int C_vt61E328::TargetId_436C70()
+int RGE_Combat_Object::TargetId_436C70()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1) {
@@ -1232,7 +1232,7 @@ int C_vt61E328::TargetId_436C70()
 }
 
 MATCH_FUNC(0x436CC0)
-float C_vt61E328::Get_436CC0()
+float RGE_Combat_Object::Get_436CC0()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
@@ -1245,7 +1245,7 @@ float C_vt61E328::Get_436CC0()
 
 // 0x436CF0 — current task's 409DF0 value, or the 0x61C5A8 default.
 MATCH_FUNC(0x436CF0)
-float C_vt61E328::Get_436CF0()
+float RGE_Combat_Object::Get_436CF0()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
@@ -1258,7 +1258,7 @@ float C_vt61E328::Get_436CF0()
 
 // 0x436D20 — current task's 409E00 value, or the 0x61C5A8 default.
 MATCH_FUNC(0x436D20)
-float C_vt61E328::Get_436D20()
+float RGE_Combat_Object::Get_436D20()
 {
 #ifndef MATCHED_NATIVE
     if (field_130->M_4060A0() == 1)
@@ -1270,7 +1270,7 @@ float C_vt61E328::Get_436D20()
 }
 
 MATCH_FUNC(0x436D50)
-void C_vt61E328::M_436D50(float a, float b, float c)
+void RGE_Combat_Object::M_436D50(float a, float b, float c)
 {
 #ifndef MATCHED_NATIVE
     int ox = (int)x_38;
@@ -1293,7 +1293,7 @@ void C_vt61E328::M_436D50(float a, float b, float c)
 }
 
 MATCH_FUNC(0x436DD0)
-char C_vt61E328::GetVisibility_436DD0(T436DD0Player* p)
+char RGE_Combat_Object::GetVisibility_436DD0(T436DD0Player* p)
 {
 #ifndef MATCHED_NATIVE
     char v = p->vis_88->Get_5DDB50((int)x_38, (int)y_3c);
@@ -1310,7 +1310,7 @@ char C_vt61E328::GetVisibility_436DD0(T436DD0Player* p)
 }
 
 MATCH_FUNC(0x436220)
-void C_vt61E328::M_436220(int a, int b)
+void RGE_Combat_Object::M_436220(int a, int b)
 {
     Vat_180(a, 1.0f, b);
 }

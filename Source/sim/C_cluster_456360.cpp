@@ -79,7 +79,7 @@ public:
 struct EJ_Match552 { int player; int value; };
 
 extern EJ_Me552* g_ej_741f68;
-extern C_cluster_40F0C0* g_ej_741f6c;   // the expert-system context (0x40F0C0 cluster)
+extern TAIRuleEngine* g_ej_741f6c;   // the expert-system context (0x40F0C0 cluster)
 extern EJ_World552* g_ej_741f70;
 extern EJ_Match552 g_ej_740b00[11];
 
@@ -87,8 +87,8 @@ typedef int (*EJ_Cb2)(int, int);
 
 // The +0x40E4 attribute block of the current AI player (0x741F5C).
 #include "sim/C_vt629C5C.hpp"
-class C_vt629C5C;
-extern C_vt629C5C* g_ej_741f5c;
+class TribeTacticalAIModule;
+extern TribeTacticalAIModule* g_ej_741f5c;
 
 // 0x551480 — the same wildcard expansion with a one-argument callback.
 typedef int (*EJ_Cb1)(int);
@@ -827,7 +827,7 @@ int Fact_553730(int index, int id)
 MATCH_FUNC(0x5537D0)
 int Fact_5537D0(int id)
 {
-    return (unsigned char)((C_vt62B5A0*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1);
+    return (unsigned char)((TRIBE_Player*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1);
 }
 
 MATCH_FUNC(0x5537F0)
@@ -985,7 +985,7 @@ int Fact_553C00(int id)
 {
     if (id >= 0 && id < g_ej_741f68->list_102c->count_04
         && g_ej_741f68->list_102c->table_00[id].kind_4 == 1
-        && ((C_vt62B5A0*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1))
+        && ((TRIBE_Player*)g_ej_741f68)->Can_59FA60(id, 0, 1, 1))
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
 }
@@ -995,7 +995,7 @@ int Fact_553C60(int id)
 {
     if (id >= 0 && id < g_ej_741f68->list_102c->count_04
         && g_ej_741f68->list_102c->table_00[id].kind_4 == 1
-        && ((C_vt62B5A0*)g_ej_741f68)->Can_59FA60(id, 0, 1, 0))
+        && ((TRIBE_Player*)g_ej_741f68)->Can_59FA60(id, 0, 1, 0))
         return g_ej_741f60->Find_55F1B0(id) != -1;
     return 0;
 }
@@ -1829,7 +1829,7 @@ int Fact_556650(int player, int x)
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
 #include "app/S411A40.hpp"   // folded: EJ_Obj55A440, S5566D0Table
-extern S411A40* g_741f58;
+extern TAIScriptTimers* g_741f58;
 MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
@@ -1953,7 +1953,7 @@ int Fact_556CC0(int op, int x)
 // version at 0x741F9C.
 #include "../app/C_cluster_40F0C0.hpp"
 extern float g_ej_ver_741f9c;
-class C_vt62C9CC;
+class TRIBE_World;
 int __cdecl False_409A10();          // COMDAT-folded `return 0` body
 extern "C" bool __cdecl sub_555010(int v); // sim/C_cluster_551480.cpp
 
@@ -2326,7 +2326,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         g_ej_741f6c->AddFlag_40EC60("TEAMS-LOCKED");
 }
 MATCH_FUNC(0x5575D0)
-void __cdecl Vocab_5575D0(C_vt62C9CC* w, C_cluster_40F0C0* s)
+void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
 {
 #ifndef MATCHED_NATIVE
     s->AddWord_40EBA0("not", 0);
@@ -2989,7 +2989,7 @@ void __cdecl Vocab_5575D0(C_vt62C9CC* w, C_cluster_40F0C0* s)
 // info object (+0x1658) and +0x40E4 block; reset the wildcard matches.
 // 0x55A110 — rule-engine constructor: bind world/context, allocate the
 // 0x144-byte 0x411A40 object, clear the fact tables.
-extern C_vt629C5C* g_ej_741f5c;
+extern TribeTacticalAIModule* g_ej_741f5c;
 extern int g_ej_741f58;
 extern int g_ej_741f98;
 extern int g_ej_741f9c;
@@ -3080,7 +3080,7 @@ MATCH_FUNC(0x55A010)
 void Init_55A010()
 {
 #ifndef MATCHED_NATIVE
-    C_vt62D238* w = (C_vt62D238*)g_ej_741f70;
+    RGE_Game_World* w = (RGE_Game_World*)g_ej_741f70;
     EJ_Map559* r = ((EJ_Res55A010*)w->obj_74)->GetQuadtree_487370(((EJ_Type55A010**)w->players_4c[0]->masters_74)[83]);
     Add_559DE0(r, 0, 10, 20, 2, 2);
     Add_559DE0(r, 1, 0x12, 0x1e, 3, 3);
@@ -3094,7 +3094,7 @@ void SetPlayer_55A060(EJ_Player552* p)
     g_ej_741f68 = p;
     g_ej_741f64 = (EJ_Ctx553*)(p->ai_1068 + 0x104);
     g_ej_741f60 = (EJ_Info553*)(p->ai_1068 + 0x1658);
-    g_ej_741f5c = (C_vt629C5C*)(int)(p->ai_1068 + 0x40e4);
+    g_ej_741f5c = (TribeTacticalAIModule*)(int)(p->ai_1068 + 0x40e4);
     for (int i = 0; i < 11; i++) {
         g_ej_740b00[i].player = -1;
         g_ej_740b00[i].value = -1;
@@ -3127,7 +3127,7 @@ public:
     char pad_00[0x144];
 };
 MATCH_FUNC(0x55A110)
-C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, C_cluster_40F0C0* ctx)
+C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* ctx)
 {
 #ifndef MATCHED_NATIVE
     g_ej_741f9c = g_ej_62977c;
@@ -3149,7 +3149,7 @@ extern float g_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 MATCH_FUNC(0x55A1D0)
-C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, C_cluster_40F0C0* ctx)
+C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, TAIRuleEngine* ctx)
 {
 #ifndef MATCHED_NATIVE
     if (g_6611fc >= 10.82f) {
@@ -3211,7 +3211,7 @@ MATCH_FUNC(0x55A440)
 void C_cluster_456360::Free_55A440()
 {
 #ifndef MATCHED_NATIVE
-    S411A40* o = (S411A40*)g_ej_741f58;
+    TAIScriptTimers* o = (TAIScriptTimers*)g_ej_741f58;
     if (o) {
         ((S43F8C0*)o)->Empty_43F9B0();
         sub_5F90B0(o);
@@ -3237,7 +3237,7 @@ int C_cluster_456360::Save_55A460(int fd)
     sub_4BEBD0(fd, &g_ej_741f8c, 4);
     sub_4BEBD0(fd, &g_741f90, 4);
     sub_4BEBD0(fd, &g_ej_741f94, 4);
-    ((S411A40*)g_ej_741f58)->Save_411AB0(fd);
+    ((TAIScriptTimers*)g_ej_741f58)->Save_411AB0(fd);
     int i;
     for (i = 0; i < 256; i++)
         sub_4BEBD0(fd, &g_ej_740b58[i], 4);
@@ -3267,7 +3267,7 @@ struct EJ_Cost559 {
 #include "ui/C_vt621200.hpp"   // folded: EJ_Type559
 
 MATCH_FUNC(0x59F980)
-char C_vt62B5A0::Can_59F980(int id, float f, int b)
+char TRIBE_Player::Can_59F980(int id, float f, int b)
 {
 #ifndef MATCHED_NATIVE
     if (CanAfford_59F7F0(id, 0, f, b, 0, 0))
@@ -3291,7 +3291,7 @@ char C_vt62B5A0::Can_59F980(int id, float f, int b)
 }
 
 MATCH_FUNC(0x59FA60)
-char C_vt62B5A0::Can_59FA60(int id, int a, int b, int c)
+char TRIBE_Player::Can_59FA60(int id, int a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
     return ((EJ_Player552*)this)->list_102c->CanAfford_590AFF(id, a, b, c);   // TRIBE_Player +0x102C

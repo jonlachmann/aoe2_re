@@ -7,7 +7,8 @@
 // The 0x4988E0/0x498AD0 object also has the mixer sub-device state behind the
 // +0x104 mode byte: opened handles at +0x118/+0x250/+0x248, the +0x258 lookup
 // key already declared, and the mixer-control window at +0x3D8.
-class S498DC0 {
+// was S498DC0
+class TMusic_System {
 public:
     char pad_00[0x104];
     char mode_104;               // +0x104 state byte
@@ -60,7 +61,7 @@ public:
     int* details_ptr_3ec;               // +0x3EC paDetails
     int level_3f0;                // +0x3F0 scaled result
     int field_3f4;                // +0x3F4
-    S498DC0* Init_498700(char mode, int a2, int a3, int a4, int a5);
+    TMusic_System* Init_498700(char mode, int a2, int a3, int a4, int a5);
     int OpenMixer_498BF0();
     void Close_498AD0();
     void CloseMixer_498D80();

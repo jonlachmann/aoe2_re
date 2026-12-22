@@ -25,7 +25,7 @@ MATCH_FUNC(0x408F00)
 C_vt61D1D8* C_vt61D1D8::Init_408F00(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     *(void**)this = &g_vt_61D1D8f;
     this->actionType_04 = 0xc;
     this->targetX_20 = a3;
@@ -121,7 +121,7 @@ public:
     virtual void Notify_170(int a, int b, int msg, int c, int d, int e);   // +0x170
     int id_04;                    // +0x04
     char pad_08[4];
-    C_vt622368* owner_0c;            // +0x0C
+    RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x24 - 0x10];
     G4090D0* field_24;            // +0x24
     char M_52B840(int zone);
@@ -157,7 +157,7 @@ char C_vt61D1D8::Update_4090D0()
                     } else
                         actor_08->owner_0c->M_4AE900(actor_08->id_04, actor_08->id_04, 0x207, 0x266, 0, 0);
                 } else {
-                    C_vt6213C0* map = actor_08->owner_0c->world_8c->map_34;
+                    RGE_Map* map = actor_08->owner_0c->world_8c->map_34;
                     if (targetX_20 == -1.0f ||
                         (map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 1 &&
                          map->TerrainAt_481740((int)targetX_20, (int)targetY_24) != 0x16 &&
@@ -232,7 +232,7 @@ class U4093F0 {
 public:
     char pad_00[8];
     C_vt621200* master_08;           // +0x08
-    C_vt622368* owner_0c;            // +0x0C
+    RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -249,7 +249,7 @@ int C_vt61D1D8::Reached_4093F0()
     int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
     int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);
     int y1 = (int)(u->y_3c + m->radius_y_38 + 2.0f);
-    C_vt6213C0* map = u->owner_0c->world_8c->map_34;
+    RGE_Map* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
     if (x1 >= map->width)

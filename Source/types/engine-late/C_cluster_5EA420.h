@@ -3,11 +3,11 @@
 // 5 conflicts (docs/type_layouts.md)
 #pragma once
 
-class C_vt6213C0;
+class RGE_Map;
 class C_cluster_487370;
 class C_cluster_524420;
 class C_vt621EC8;
-class C_vt622368;
+class RGE_Player;
 class Sim5677B0;
 class T5306A0Outer;
 class T59C600Tech;

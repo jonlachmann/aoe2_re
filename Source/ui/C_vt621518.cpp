@@ -28,7 +28,7 @@ C_vt621518_4878C0::C_vt621518_4878C0(int a1, int a2, int a3, int a4, int a5, int
     : T4878C0Base(a1, a2, a3, a4, a5, 0)
 {
     if (a6)
-        ((C_vt621518*)this)->Init_487A50(a1, a2, a3, a4, a5);
+        ((RGE_Missile_Object*)this)->Init_487A50(a1, a2, a3, a4, a5);
     f4e = 0x3c;
 }
 #endif // MATCHED_NATIVE
@@ -40,7 +40,7 @@ public:
     void Other_4879e0();
 };
 MATCH_FUNC(0x487950)
-C_vt621518* C_vt621518::D_487950(int flags)
+RGE_Missile_Object* RGE_Missile_Object::D_487950(int flags)
 {
     ((Td4879e0*)this)->Other_4879e0();
     if (flags & 1)
@@ -91,17 +91,17 @@ C_vt621518_4879E0::~C_vt621518_4879E0()
 #include "app/C_vt61CE24.hpp"
 extern void __cdecl sub_488120();
 MATCH_FUNC(0x487A30)
-void C_vt621518::M_487A30()
+void RGE_Missile_Object::M_487A30()
 {
     sub_488120();
-    ((C_vt61CE24*)this)->Destroy_407E30();
+    ((RGE_Action_Object*)this)->Destroy_407E30();
 }
 
 #ifndef MATCHED_NATIVE
 // 0x487A50 — init: +0x174 = 1, no target, base init 0x434970, +0x4E = 60,
 // shared master.
 MATCH_FUNC(0x487A50)
-int C_vt621518::Init_487A50(int a1, int a2, int a3, int a4, int a5)
+int RGE_Missile_Object::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 {
     field_174 = 1;
     target_178 = -1;
@@ -116,7 +116,7 @@ int C_vt621518::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 extern float g_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x487AA0)
-int C_vt621518::Load_487AA0(int fd, int a2)
+int RGE_Missile_Object::Load_487AA0(int fd, int a2)
 {
     field_174 = 1;
     Load_4349F0(fd, a2);
@@ -162,7 +162,7 @@ public:
     virtual void Save_18(int fd);                                      // +0x18
 };
 MATCH_FUNC(0x487BE0)
-void C_vt621518::Save_487BE0(int fd)
+void RGE_Missile_Object::Save_487BE0(int fd)
 {
     Save_434B20(fd);
     sub_4BEBD0(fd, &field_170, 4);
@@ -208,10 +208,10 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T621518World
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
-class C_vt621518;
+class RGE_Missile_Object;
 class T621518Task {             // 0x406550 (C_vt61CC40 target task)
 public:
-    T621518Task(C_vt621518* unit, C_vt621518* a2, int a3, float x, float y, float z);
+    T621518Task(RGE_Missile_Object* unit, RGE_Missile_Object* a2, int a3, float x, float y, float z);
     char body[0x60];
 };
 class T621518List {             // 0x52BC00 object list
@@ -219,21 +219,21 @@ public:
     void* head;
     T621518List();
     ~T621518List();
-    void Add_52BC40(C_vt621518* o, int a, int b, int c);
+    void Add_52BC40(RGE_Missile_Object* o, int a, int b, int c);
 };
-struct T621518Hit { char pad[8]; C_vt621518* obj; };
+struct T621518Hit { char pad[8]; RGE_Missile_Object* obj; };
 extern T621518Hit* g_66e380[];
 extern int g_66e3f4;
 extern float g_61C584;
 extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(int n, int size);
-void Scan_48BAF0(C_vt621518* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
+void Scan_48BAF0(RGE_Missile_Object* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
 
 
 // 0x487C50 — queue a 0x406550 target task at a2's position; record a3/a4
 // and the target id (a1, or -1).
 MATCH_FUNC(0x487C50)
-void C_vt621518::TargetObj_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4)
+void RGE_Missile_Object::TargetObj_487C50(RGE_Missile_Object* a1, RGE_Missile_Object* a2, int a3, int a4)
 {
     field_164 = a4;
     T621518Task* t = new T621518Task(this, a1, (int)a2, a2->x_38, a2->y_3c, a2->z_40);
@@ -248,7 +248,7 @@ void C_vt621518::TargetObj_487C50(C_vt621518* a1, C_vt621518* a2, int a3, int a4
 
 // 0x487D10 — same as 0x487C50 with an explicit point (x, y, z).
 MATCH_FUNC(0x487D10)
-void C_vt621518::TargetPoint_487D10(C_vt621518* a1, float x, float y, float z, int a5, int a6, int a7)
+void RGE_Missile_Object::TargetPoint_487D10(RGE_Missile_Object* a1, float x, float y, float z, int a5, int a6, int a7)
 {
     T621518Task* t = new T621518Task(this, a1, a7, x, y, z);
     if (t)
@@ -264,7 +264,7 @@ void C_vt621518::TargetPoint_487D10(C_vt621518* a1, float x, float y, float z, i
 // 0x487DE0 — next position = pos + velocity; off-map -> Remove (+0x74);
 // returns 1 when the terrain height (+0x38) there equals the current z.
 MATCH_FUNC(0x487DE0)
-int C_vt621518::Move_487DE0()
+int RGE_Missile_Object::Move_487DE0()
 {
     float x = vx_ac + x_38;
     float y = vy_b0 + y_3c;
@@ -281,7 +281,7 @@ int C_vt621518::Move_487DE0()
 // collect hits whose z lies within both objects' heights; null when empty.
 // Members are read via inline getters (fld/fstp copies).
 MATCH_FUNC(0x487E90)
-T621518List* C_vt621518::LineHits_487E90(float x, float y, float z)
+T621518List* RGE_Missile_Object::LineHits_487E90(float x, float y, float z)
 {
     if (master_08->f34 <= 0.0f || master_08->f38 <= 0.0f)
         return 0;
@@ -296,7 +296,7 @@ T621518List* C_vt621518::LineHits_487E90(float x, float y, float z)
     p1[2] = y;
     Scan_48BAF0(this, p1, p0, 0, 0, 0, 1.0f);
     for (int i = 0; i < g_66e3f4; i++) {
-        C_vt621518* o = g_66e380[i]->obj;
+        RGE_Missile_Object* o = g_66e380[i]->obj;
         if (o) {
             float dz = o->z_40 - z_40;
             if (dz >= -o->master_08->f3c && dz <= master_08->f3c)
@@ -313,7 +313,7 @@ T621518List* C_vt621518::LineHits_487E90(float x, float y, float z)
 // 0x488000 — with +0x174 set: clear +0xC0 and answer -99.9; else the base
 // slot body 0x48D400.
 MATCH_FUNC(0x488000)
-float C_vt621518::M_488000(int a)
+float RGE_Missile_Object::M_488000(int a)
 {
     if (field_174) {
         field_c0 = 0;
@@ -325,7 +325,7 @@ float C_vt621518::M_488000(int a)
 // 0x488030 — make the master private (clone via +0x20) and copy src's
 // master list/params into it.
 MATCH_FUNC(0x488030)
-int C_vt621518::MakePrivateMaster_488030(C_vt621518* src)
+int RGE_Missile_Object::MakePrivateMaster_488030(RGE_Missile_Object* src)
 {
     if (own_master_17c)
         return 1;
@@ -352,7 +352,7 @@ int C_vt621518::MakePrivateMaster_488030(C_vt621518* src)
 
 // 0x488120 — restore the shared master from the owner's table, delete the copy.
 MATCH_FUNC(0x488120)
-void C_vt621518::RestoreMaster_488120()
+void RGE_Missile_Object::RestoreMaster_488120()
 {
     if (own_master_17c) {
         T621518Master* m = master_08;

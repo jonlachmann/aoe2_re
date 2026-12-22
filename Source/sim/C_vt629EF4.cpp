@@ -20,7 +20,7 @@
 #ifndef MATCHED_NATIVE
 class C_vt629EF4_584580 : public C_cluster_411D20 {
 public:
-    C_vt629EF4_584580(C_vt61CE24* unit, int b);
+    C_vt629EF4_584580(RGE_Action_Object* unit, int b);
     virtual void vslot_00();
     float home_x_1a4;    // +0x1A4 (f1a0 holds x)
     float home_z_1a8;    // +0x1A8
@@ -29,7 +29,7 @@ public:
 // 0x584580 — constructor: no type table (+0x169 = 0), home point = the
 // unit's position (+0x38/+0x3C/+0x40) at +0x1A0.
 MATCH_FUNC(0x584580)
-C_vt629EF4_584580::C_vt629EF4_584580(C_vt61CE24* unit, int b) : C_cluster_411D20((int)unit, b)
+C_vt629EF4_584580::C_vt629EF4_584580(RGE_Action_Object* unit, int b) : C_cluster_411D20((int)unit, b)
 {
     f169 = 0;
     *(float*)&f1a0 = unit->world_x_38;
@@ -40,7 +40,7 @@ C_vt629EF4_584580::C_vt629EF4_584580(C_vt61CE24* unit, int b) : C_cluster_411D20
 struct S629EF4Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 #include "ui/C_vt621200.hpp"   // folded: T629EF4Type
 #include "engine-late/C_vt62D238.hpp"   // folded: T629EF4World, T62A544World
-struct T629EF4Owner { char pad_00[0x8c]; C_vt62D238* world_8c; };
+struct T629EF4Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 extern "C" int __cdecl rand_5FCA45();
 
 // 0x5845D0 — slot 53 (notify): 0x1F4 with no count re-arms the timer and
@@ -49,7 +49,7 @@ extern "C" int __cdecl rand_5FCA45();
 // ordered (slot +0x58, flag = mode != 0x258). 0x20F returns 2; the rest go
 // to the base handler 0x417A40.
 MATCH_FUNC(0x5845D0)
-int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
+int TribeBoarUnitAIModule::Notify_5845D0(S629EF4Notify* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1f4: {
@@ -60,7 +60,7 @@ int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
         AddUnique(n->caller_0);
         unit_04->SetByte_52BC90(1);
         int id = V_38(0);
-        C_vt61CE24* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+        RGE_Action_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
         if (!obj) return 3;
         short c = obj->master_08->cls_16;
         if (c == 3 || c == 0x34 || c == 0xd || c == 0x36) return 3;
@@ -81,7 +81,7 @@ int C_vt629EF4::Notify_5845D0(S629EF4Notify* n, unsigned long t)
 // point (slot +0x8C) when more than 2 tiles away, else jitter around the
 // unit; returns 6 when moving, 5 otherwise.
 MATCH_FUNC(0x584770)
-int C_vt629EF4::Update_584770(int a1)
+int TribeBoarUnitAIModule::Update_584770(int a1)
 {
     if (rand_5FCA45() % 7 == 0) {
         float hx = home_x_1a0;
@@ -105,7 +105,7 @@ int C_vt629EF4::Update_584770(int a1)
 #ifndef MATCHED_NATIVE
 class T62A544Player { public: int F_48F970(); };
 #include "sim/C_vt62B198.hpp"   // folded: Type55FA40, T62A544Type
-struct T62A544Unit { char pad_00[8]; C_vt62B198* type_08; T62A544Player* owner_0c; };
+struct T62A544Unit { char pad_00[8]; TRIBE_Master_Combat_Object* type_08; T62A544Player* owner_0c; };
 
 class C_vt62A544_5876D0 : public C_cluster_411D20 {
 public:
@@ -185,7 +185,7 @@ class T62A544Owner {
 public:
     int F_48F970();
     char pad_00[0x8c];
-    C_vt62D238* world_8c;          // +0x8C
+    RGE_Game_World* world_8c;          // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                       // +0x9C
     char pad_a0[0x1028 - 0xa0];
@@ -230,7 +230,7 @@ public:
     float Dist_52B460(T62A544U* o);
     float Dist_52B510(float x, float y, float z);
     int id_04;                       // +0x04
-    C_vt62B198* type_08;            // +0x08
+    TRIBE_Master_Combat_Object* type_08;            // +0x08
     T62A544Owner* owner_0c;          // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;          // +0x38
@@ -255,7 +255,7 @@ extern int __cdecl IsClass_583F60(char* p);
 // 0x36/0x6D units (action 0x7C/0x7D), a +0x4C 0x39 unit, a flagged class-0x50
 // target or mode 3; mode 2 (not on 0x2BD) and mode 1 bound the distance.
 MATCH_FUNC(0x587A20)
-int C_vt62A544::CanTarget_587A20(T62A544U* o)
+int TribeSoldierUnitAIModule::CanTarget_587A20(T62A544U* o)
 {
     if (!o)
         return 0;
@@ -267,7 +267,7 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
             return 0;
     }
     if (unit_04->owner_0c->F_48F970() == 1) {
-        C_vt62B198* t = unit_04->type_08;
+        TRIBE_Master_Combat_Object* t = unit_04->type_08;
         if (t->cls_16 == 0xd) {
             short id = t->id_10;
             if ((id == 0x23 || id == 0x1a6 || id == 0x224) && o->Get_118() > 0.0f)
@@ -279,7 +279,7 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
                 return 0;
         }
     }
-    C_vt62B198* t = unit_04->type_08;
+    TRIBE_Master_Combat_Object* t = unit_04->type_08;
     short id = t->id_10;
     short c = t->cls_16;
     if (c == 0x33)
@@ -293,7 +293,7 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
     }
     if (unit_04->f4c == 0x39)
         return 0;
-    C_vt62B198* ot = o->type_08;
+    TRIBE_Master_Combat_Object* ot = o->type_08;
     if (ot->cls_16 == 1 || ot->cls_16 == 0x2a)
         return 0;
     if (ot->type_04 == 0x50 && o->f21d)
@@ -308,11 +308,11 @@ int C_vt62A544::CanTarget_587A20(T62A544U* o)
         return 0;
     if (f169 == 1) {
         if (field_28 == 0x2c7 && unit_04->V_2C4() == 1) {
-            float dd = unit_04->Dist_200(((C_vt61CE24*)o)->Position_407CB0());
+            float dd = unit_04->Dist_200(((RGE_Action_Object*)o)->Position_407CB0());
             if (unit_04->Range_128() + 5.0f < dd)
                 return 0;
         } else if (F_419810() == 1) {
-            float dd = path_180->Dist_4A71D0(((C_vt61CE24*)o)->Position_407CB0());
+            float dd = path_180->Dist_4A71D0(((RGE_Action_Object*)o)->Position_407CB0());
             if (unit_04->Range_128() + 5.0f < dd)
                 return 0;
         } else if (unit_04->Range_128() + 5.0f < d)
@@ -327,7 +327,7 @@ extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed
 // 0x587D20 — nearest live object (nonzero +0x11C) of the g_772270 row table;
 // its id, or -1.
 MATCH_FUNC(0x587D20)
-int C_vt62A544::Nearest_587D20()
+int TribeSoldierUnitAIModule::Nearest_587D20()
 {
     int bestId = -1;
     float best = 0;
@@ -351,7 +351,7 @@ int C_vt62A544::Nearest_587D20()
 // through 0x419B20 when the mode is 0x258 or the type is 0x1FE (3 / 2).
 // The rest go to the base handler 0x417A40.
 MATCH_FUNC(0x587DC0)
-int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
+int TribeSoldierUnitAIModule::Notify_587DC0(S62A544Notify* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1fe:
@@ -380,14 +380,14 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
             int id = n->p1_c;
             if (id == -1 || n->type_8 != 0x1fe)
                 id = field_34;
-            if (((C_vt61D890*)this)->BackAway_419B20(id, r, f) == 1)   // base unit-AI 0x419B20
+            if (((UnitAIModule*)this)->BackAway_419B20(id, r, f) == 1)   // base unit-AI 0x419B20
                 return 3;
         }
         return 2;
     case 0x20f: {
         if (!unit_04->owner_0c->F_48F970())
             break;
-        C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(n->caller_0);
+        RGE_Static_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(n->caller_0);
         if (!obj)
             break;
         short c = obj->master_08->cls_16;
@@ -430,7 +430,7 @@ int C_vt62A544::Notify_587DC0(S62A544Notify* n, unsigned long t)
 // the others, when allowed, pick a target through slot +0x3C and step 3x
 // the unit's range away from it (slot +0x98).
 MATCH_FUNC(0x588090)
-int C_vt62A544::Update_588090(int a1)
+int TribeSoldierUnitAIModule::Update_588090(int a1)
 {
     if (a1 == 1 && V_E0() == 8)
         return 6;
@@ -470,7 +470,7 @@ int C_vt62A544::Update_588090(int a1)
                             || unit_04->owner_0c->f1028) && field_28 != 0x2bd) {
                     int tgt = V_3C(-1, 3, -1, -1, -1, 0);
                     if (tgt != -1) {
-                        C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(tgt);
+                        RGE_Static_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(tgt);
                         if (obj) {
                             float r = unit_04->Get_118() * 3.0f;
                             float dx = obj->world_x_38 - unit_04->x_38;

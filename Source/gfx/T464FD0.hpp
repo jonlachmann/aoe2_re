@@ -8,7 +8,8 @@
 
 #include "Function.hpp"
 
-class T464FD0 {
+// was T464FD0
+class RGE_Game_Info {
 public:
     int index_0;              // +0x00 current item (-1 = none)
     int count_4;              // +0x04 item count
@@ -18,7 +19,7 @@ public:
     char name_14[0x104];      // +0x14 list file name
     int next_id_118;            // +0x118 next record id
 
-    T464FD0* Init_4647C0(char* name);   // ctor body (returns this)
+    RGE_Game_Info* Init_4647C0(char* name);   // ctor body (returns this)
     void Free_464980();
     void Save_464A30(char* name);
     void Scan_464AF0();

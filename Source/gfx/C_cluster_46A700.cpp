@@ -34,7 +34,7 @@ S46A260_46A280::~S46A260_46A280()
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"
-static inline C_vt62D238* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern void* __cdecl sub_5F8F60(int n);                    // operator new
 
@@ -43,7 +43,7 @@ extern void* __cdecl sub_5F8F60(int n);                    // operator new
 MATCH_FUNC(0x46A300)
 int S46A260::Add_46A300(int id, int targetId)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
         return 0;
     int rank = sub_465770(u, World()->GetObject_5EA420(targetId));
@@ -71,7 +71,7 @@ int S46A260::Add_46A300(int id, int targetId)
 MATCH_FUNC(0x46A3D0)
 int S46A260::Remove_46A3D0(int a1, int id)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u) {
         for (C_cluster_469D80* p = sub_4.self_0; p != &sub_4; p = p->self_0) {
             if (p->Remove_469D80(a1, id) == 1)
@@ -110,7 +110,7 @@ void S46A260::Prune_46A460()
 MATCH_FUNC(0x46A4B0)
 C_cluster_469D80* S46A260::GroupOf_46A4B0(int id)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
         return 0;
     int rank = sub_465770(u, 0);

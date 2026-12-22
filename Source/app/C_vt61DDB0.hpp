@@ -63,12 +63,12 @@ public:
     T41AAC0* Make_526710(int owner, int a2);
 };
 
-class C_vt627094;
+class RGE_Static_Object;
 class C_vt61DDB0 {
 public:
     char pad_00[4];
     N41AAC0* list_4;              // +0x04
-    C_vt627094* field_8;                  // +0x08 owner (T52C130), handed to the draws
+    RGE_Static_Object* field_8;                  // +0x08 owner (T52C130), handed to the draws
 
     C_vt61DDB0* Init_41A420(int v);   // 0x41A420 ctor
     void Dtor_41A460();

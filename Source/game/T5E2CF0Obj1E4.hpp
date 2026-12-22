@@ -9,7 +9,7 @@
 #pragma once
 
 class C_vt620A64;                 // unit group
-class C_vt61CE24;                 // unit
+class RGE_Action_Object;                 // unit
 class S43F8C0;                    // record vector (game/S43F8C0.hpp)
 class Vector3;
 
@@ -24,7 +24,7 @@ struct T43FAC0Path {
 
 class T5E2CF0Obj1E4 {
 public:
-    void Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t, S43F8C0* out,
+    void Plan_43FAC0(C_vt620A64* grp, int* ids, int n, RGE_Action_Object* t, S43F8C0* out,
                      T43FAC0Path* path, float range);
     void Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out, T43FAC0Path* path,
                      float range);

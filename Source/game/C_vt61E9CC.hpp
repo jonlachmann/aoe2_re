@@ -5,7 +5,7 @@
 
 #include "ui/C_vt621F6C.hpp"
 
-class C_vt61E9CC : public C_vt621F6C {
+class C_vt61E9CC : public TPanel {
 public:
     char pad_f8[0x12c - 0xf8];
     void* field_12c;              // +0x12C freed by the dtor

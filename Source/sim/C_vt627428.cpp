@@ -39,8 +39,8 @@ public:
     ~B52C930();
     void* vptr_00;            // +0x00
     char pad_04[4];
-    C_vt620C7C* field_08;     // +0x08
-    C_vt622368* field_0c;      // +0x0C
+    RGE_Master_Action_Object* field_08;     // +0x08
+    RGE_Player* field_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;
     float f3c;
@@ -117,13 +117,13 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 extern float g_61C584;
 
 MATCH_FUNC(0x52CB50)
-int C_vt627428::Get_52CB50()
+int TRIBE_Building_Object::Get_52CB50()
 {
     return this->field_1A0;
 }
 
 MATCH_FUNC(0x52CB60)
-int C_vt627428::Get_52CB60()
+int TRIBE_Building_Object::Get_52CB60()
 {
     return this->field_23C;
 }
@@ -143,7 +143,7 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: B52AF50, T537510Call, T537590Call, Vt527A10Slots
 
 MATCH_FUNC(0x527A10)
-void C_vt627428::DrawFrame_527A10(int a1, int a2, int a3)
+void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 {
     if (g_6645c4->field_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
@@ -167,7 +167,7 @@ void C_vt627428::DrawFrame_527A10(int a1, int a2, int a3)
 // forwards to 0x5287F0; modes 2/3 forward to 0x5283B0; else ignore.
 // Same switch shape as 0x527A10 (the two 0x5287F0 calls are tail-merged).
 MATCH_FUNC(0x527A90)
-void C_vt627428::DrawFrame2_527A90(int a1, int a2, int a3)
+void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
 {
     if (g_6645c4->field_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
@@ -213,7 +213,7 @@ public:
     virtual void Vt_114(void* unit, int a, int b, int c);           // +0x114
     int F_48F970();
     float Sum_5A5AD0(int id);
-    void SelectRemove_4AD860(C_vt627428* u);
+    void SelectRemove_4AD860(TRIBE_Building_Object* u);
     char pad_04[0x70 - 0x04];
     int f70;                   // +0x70
     class Master627428** types_74; // +0x74 master type table
@@ -240,7 +240,7 @@ public:
 class Acts531120 {
 public:
     virtual void v00(); virtual void v04();
-    virtual class Act627428* Make_08(void* task, C_vt627428* t, float x, float y, float z); // +0x08
+    virtual class Act627428* Make_08(void* task, TRIBE_Building_Object* t, float x, float y, float z); // +0x08
     virtual void v0c();
     virtual char State_10();
     char pad_04[4];
@@ -251,7 +251,7 @@ public:
     class Act627428* Top_406170();
     void Clear_4058C0();
     void* Task_4061B0();
-    int Retarget_406140(C_vt627428* t, float x, float y, float z);
+    int Retarget_406140(TRIBE_Building_Object* t, float x, float y, float z);
 };
 
 #define VS531120(n) virtual void vs_##n();
@@ -273,7 +273,7 @@ public:
     VS531120(2c) VS531120(2d) VS531120(2e) VS531120(2f)
     V16_531120(3)
     VS531120(40) VS531120(41) VS531120(42)
-    virtual float V10C(C_vt627428* a1);                             // +0x10C
+    virtual float V10C(TRIBE_Building_Object* a1);                             // +0x10C
     VS531120(44) VS531120(45) VS531120(46) VS531120(47) VS531120(48) VS531120(49) VS531120(4a) VS531120(4b)
     VS531120(4c) VS531120(4d) VS531120(4e) VS531120(4f)
     VS531120(50) VS531120(51) VS531120(52) VS531120(53) VS531120(54) VS531120(55) VS531120(56) VS531120(57)
@@ -287,18 +287,18 @@ public:
     VS531120(c3) VS531120(c4) VS531120(c5)
     virtual void V_318(T548220* p);                                 // +0x318
     VS531120(c7)
-    virtual TKey545850* V_320(C_vt627428* t, float x, float y, float z, int a5); // +0x320
+    virtual TKey545850* V_320(TRIBE_Building_Object* t, float x, float y, float z, int a5); // +0x320
     VS531120(c9) VS531120(ca) VS531120(cb)
-    virtual void V330(int a1, int a2, int a3, int a4, C_vt627428* a5, int a6); // +0x330
+    virtual void V330(int a1, int a2, int a3, int a4, TRIBE_Building_Object* a5, int a6); // +0x330
     VS531120(cd) VS531120(ce)
     virtual void V_33C(void* target, int a2, float x, float y, float z, float f); // +0x33C
     VS531120(d0) VS531120(d1) VS531120(d2) VS531120(d3)
     virtual int Vt_350(void* a1, int* out);                        // +0x350
     VS531120(d5) VS531120(d6)
     VS531120(d7) VS531120(d8)
-    virtual int Vt_364(C_vt627428* from, int x, int y, float x0, float y0, float x1, float y1,
-                       void* map, C_vt627428* last, float* angle, int* count); // +0x364
-    virtual int Vt_368(C_vt627428* a1);
+    virtual int Vt_364(TRIBE_Building_Object* from, int x, int y, float x0, float y0, float x1, float y1,
+                       void* map, TRIBE_Building_Object* last, float* angle, int* count); // +0x364
+    virtual int Vt_368(TRIBE_Building_Object* a1);
 
     virtual int Vt_36c(short* a, short* b, short* c, int d, int e);
     VS531120(dc)
@@ -319,7 +319,7 @@ public:
     void Other_52cf70();
 };
 MATCH_FUNC(0x52CB70)
-C_vt627428* C_vt627428::D_52CB70(int flags)
+TRIBE_Building_Object* TRIBE_Building_Object::D_52CB70(int flags)
 {
     ((Td52cf70*)this)->Other_52cf70();
     if (flags & 1)
@@ -395,8 +395,8 @@ public:
     ~B52CD90();                        // 0x532EB0
     void* vptr_00;            // +0x00
     char pad_04[4];
-    C_vt620C7C* field_08;     // +0x08
-    C_vt622368* field_0c;      // +0x0C
+    RGE_Master_Action_Object* field_08;     // +0x08
+    RGE_Player* field_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float f38;
     float f3c;
@@ -473,9 +473,9 @@ U_52CD90::U_52CD90(int a1, int a2, int a3)
 // 0x627844 destructor 0x532EB0.
 #ifndef MATCHED_NATIVE
 class T52CF70Del { public: virtual void Delete(int flags); };
-struct T52CF70Group { C_vt627428* Find_499E40(int id); void Remove_499DD0(void* u, int a2); };
+struct T52CF70Group { TRIBE_Building_Object* Find_499E40(int id); void Remove_499DD0(void* u, int a2); };
 struct T52CF70World {
-    char pad_00[0x29]; char f29; char pad_2a[0x34 - 0x2a]; C_vt6213C0* map_34;
+    char pad_00[0x29]; char f29; char pad_2a[0x34 - 0x2a]; RGE_Map* map_34;
     char pad_38[0x2a0 - 0x38]; T52CF70Group* group_2a0;
 };
 struct T52CF70Cells { void Remove_45DAB0(void* u); };
@@ -556,7 +556,7 @@ U_52CF70::~U_52CF70()
         f1dc = 0;
     }
     if (f214) {
-        if (field_0c->world_8c->group_2a0 && field_0c->world_8c->group_2a0->Find_499E40(field_04) == (C_vt627428*)this)
+        if (field_0c->world_8c->group_2a0 && field_0c->world_8c->group_2a0->Find_499E40(field_04) == (TRIBE_Building_Object*)this)
             field_0c->world_8c->group_2a0->Remove_499DD0(this, 0);
         f214 = 0;
     }
@@ -580,7 +580,7 @@ U_52CF70::~U_52CF70()
 #include "app/C_vt61CE24.hpp"
 class T52D170List { public: void Clear_4058C0(); };
 MATCH_FUNC(0x52D170)
-void C_vt627428::Reset_52D170()
+void TRIBE_Building_Object::Reset_52D170()
 {
     if (actions_1B8)
         ((T52D170List*)actions_1B8)->Clear_4058C0();
@@ -643,7 +643,7 @@ struct Ext52D2E0 {
     char p1dc[0x250 - 0x1dc];
     unsigned char f250;         // +0x250
 };
-struct Annex52D2E0 { char pad_00[0x1c4]; C_vt627428* host_1c4; };
+struct Annex52D2E0 { char pad_00[0x1c4]; TRIBE_Building_Object* host_1c4; };
 class Type52D2E0 {
 public:
     virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3();
@@ -668,7 +668,7 @@ struct Master52D2E0 {
     float ay_1e8[4];            // +0x1E8 annex y offsets
     short f1f8;                 // +0x1F8
 };
-struct Group52D2E0 { int AddHead_499D90(C_vt627428* u); };
+struct Group52D2E0 { int AddHead_499D90(TRIBE_Building_Object* u); };
 struct World52D2E0 {
     char pad_00[0x29];
     char f29;                   // +0x29 game type
@@ -683,7 +683,7 @@ struct Cells52D2E0 { void Remove_45DAB0(void* u); };
 class Base52D2E0 { public: int Setup_532FB0(Master52D2E0* m, Owner531120* o, float x, float y, float z); };
 class Found52D2E0 { public: void Found_52F480(); };
 MATCH_FUNC(0x52D2E0)
-int C_vt627428::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, float z)
+int TRIBE_Building_Object::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x, float y, float z)
 {
     field_251 = 0;
     if (m->class_16 == 0x33 || m->class_16 == 0x36)
@@ -793,7 +793,7 @@ struct Ext52D630 {
 struct Vec52D630 { float v[3]; Vec52D630() { v[0] = 0; v[1] = 0; v[2] = 0; } };
 class List52D630 { public: void Load_4057F0(int fd); };
 MATCH_FUNC(0x52D630)
-int C_vt627428::Load_52D630(int fd, int a2)
+int TRIBE_Building_Object::Load_52D630(int fd, int a2)
 {
     Ext52D630* s = (Ext52D630*)this;
     Load_533170(fd, a2);
@@ -821,7 +821,7 @@ int C_vt627428::Load_52D630(int fd, int a2)
     if (id == -1)
         field_1c4 = 0;
     else
-        field_1c4 = (C_vt627428*)(id + 1);
+        field_1c4 = (TRIBE_Building_Object*)(id + 1);
     int i;
     for (i = 0; i < 4; i++) {
         sub_4BE980(fd, &id, 4);
@@ -887,12 +887,12 @@ int C_vt627428::Load_52D630(int fd, int a2)
 }
 
 MATCH_FUNC(0x52F020)
-void C_vt627428::M_52F020(int a1)
+void TRIBE_Building_Object::M_52F020(int a1)
 {
     this->M_533A60(a1);
 }
 MATCH_FUNC(0x532CC0)
-void C_vt627428::M_532CC0(int a1)
+void TRIBE_Building_Object::M_532CC0(int a1)
 {
     this->M_537710(a1);
 }
@@ -900,7 +900,7 @@ void C_vt627428::M_532CC0(int a1)
 // Per-tick resource/garrison status check: raise or clear the 0x7c/0x7d
 // notifications, or queue a 0x546850 action on the action list at +0x1E8.
 MATCH_FUNC(0x531120)
-void C_vt627428::StatusCheck_531120()
+void TRIBE_Building_Object::StatusCheck_531120()
 {
     short a, c, b;
     if (!field_1E6 || !carriedCount_1E2)
@@ -951,7 +951,7 @@ void C_vt627428::StatusCheck_531120()
 }
 
 MATCH_FUNC(0x531B00)
-int C_vt627428::Diff_531B00()
+int TRIBE_Building_Object::Diff_531B00()
 {
     if (objects_24 == 0)
         return 0;
@@ -959,7 +959,7 @@ int C_vt627428::Diff_531B00()
 }
 
 MATCH_FUNC(0x531F00)
-int C_vt627428::Get_531F00(int index)
+int TRIBE_Building_Object::Get_531F00(int index)
 {
     int* v2;
     if (index >= 0 && index < 4 && (v2 = this->table[index]) != 0)
@@ -969,7 +969,7 @@ int C_vt627428::Get_531F00(int index)
 }
 
 MATCH_FUNC(0x535E70)
-bool __stdcall C_vt627428::M_535E70(int id)
+bool __stdcall TRIBE_Building_Object::M_535E70(int id)
 {
     if (id == 0x32 || id == 0x2d)
         return true;
@@ -977,7 +977,7 @@ bool __stdcall C_vt627428::M_535E70(int id)
 }
 
 MATCH_FUNC(0x535E90)
-char C_vt627428::Check_535E90(int a2)
+char TRIBE_Building_Object::Check_535E90(int a2)
 {
     int* v2 = (int*)this->master_08;
     int v3 = *(__int16*)((char*)v2 + 22);
@@ -991,7 +991,7 @@ char C_vt627428::Check_535E90(int a2)
 }
 
 MATCH_FUNC(0x535EC0)
-unsigned char C_vt627428::IsOther_535EC0()
+unsigned char TRIBE_Building_Object::IsOther_535EC0()
 {
     int v = master_08->cls_16;
     if (v == 0x15 || v == 2)
@@ -1000,14 +1000,14 @@ unsigned char C_vt627428::IsOther_535EC0()
 }
 
 MATCH_FUNC(0x537D50)
-int C_vt627428::Tick_537D50()
+int TRIBE_Building_Object::Tick_537D50()
 {
     ++field_1A0;
     return 1;
 }
 
 MATCH_FUNC(0x537D70)
-int C_vt627428::Pop_537D70()
+int TRIBE_Building_Object::Pop_537D70()
 {
     if (field_1A0 < 1)
         return 0;
@@ -1016,7 +1016,7 @@ int C_vt627428::Pop_537D70()
 }
 
 MATCH_FUNC(0x537D90)
-float C_vt627428::M_537D90()
+float TRIBE_Building_Object::M_537D90()
 {
     if (field_1A0 > 0)
         return g_61C584;
@@ -1028,23 +1028,23 @@ float C_vt627428::M_537D90()
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 class T530A20Act {
 public:
-    T530A20Act(C_vt627428* unit, int tech, int a3);
+    T530A20Act(TRIBE_Building_Object* unit, int tech, int a3);
     char pad_00[0x48];
 };
 MATCH_FUNC(0x530A20)
-char C_vt627428::Research_530A20(int tech, int a2)
+char TRIBE_Building_Object::Research_530A20(int tech, int a2)
 {
     T530A20Act* a = new T530A20Act(this, tech, a2);
     if (a) {
-        ((C_vt61CAB4*)field_1BC)->Clear_4058C0();
-        ((C_vt61CAB4*)field_1BC)->Prepend_405F00(a);
+        ((RGE_Action_List*)field_1BC)->Clear_4058C0();
+        ((RGE_Action_List*)field_1BC)->Prepend_405F00(a);
         return 1;
     }
     return 0;
 }
 
 MATCH_FUNC(0x530AC0)
-void C_vt627428::M_530AC0()
+void TRIBE_Building_Object::M_530AC0()
 {
     M_537150();
 }
@@ -1052,7 +1052,7 @@ void C_vt627428::M_530AC0()
 // ---- batch 14 (q9) ----
 class T545050 {
 public:
-    T545050(C_vt627428* unit);
+    T545050(TRIBE_Building_Object* unit);
     char pad[0xc];
 };
 class Obj406170 {
@@ -1161,7 +1161,7 @@ public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c) VS10_627428(d) VS10_627428(e)
     VS627428(f0) VS627428(f1) VS627428(f2) VS627428(f3) VS627428(f4)
     VS627428(f5) VS627428(f6) VS627428(f7) VS627428(f8)
-    virtual void Ungarrison_EC(C_vt627428* u);                      // +0xEC
+    virtual void Ungarrison_EC(TRIBE_Building_Object* u);                      // +0xEC
     virtual void Vis_F0(void* owner, int a, int b, int c);          // +0xF0
     virtual void Unvis_F4(void* owner, int a, int b, int c);        // +0xF4
 };
@@ -1175,12 +1175,12 @@ extern float g_61e690;   // 0x434FB0 distance bias
 extern float g_621494;
 extern float g_6277c0;
 extern float g_6277bc;
-extern void __cdecl sub_532F10(C_vt627428* u, float f);
+extern void __cdecl sub_532F10(TRIBE_Building_Object* u, float f);
 
 // 0x5353E0 — can take more: 0x52AE20 passes and, for a class-9 resource
 // holder that is not type 0x50, carried + amount stays below the cap (+0x30).
 MATCH_FUNC(0x5353E0)
-bool C_vt627428::CanTakeMore_5353E0()
+bool TRIBE_Building_Object::CanTakeMore_5353E0()
 {
     if (!Less_52AE20())
         return 0;
@@ -1202,7 +1202,7 @@ bool C_vt627428::CanTakeMore_5353E0()
 // 0x535440 / 0x535480 — garrison into / out of +0x20: a type-0x50 holder
 // also gets the owner's visibility (vtable +0xF0 / +0xF4, kind 5).
 MATCH_FUNC(0x535440)
-void C_vt627428::Garrison_535440(C_vt627428* o, int a2)
+void TRIBE_Building_Object::Garrison_535440(TRIBE_Building_Object* o, int a2)
 {
     Base_435A50(o, a2);
     if (inside_obj_20 == o && o->master_08->type_04 == 0x50)
@@ -1210,9 +1210,9 @@ void C_vt627428::Garrison_535440(C_vt627428* o, int a2)
 }
 
 MATCH_FUNC(0x535480)
-void C_vt627428::Ungarrison_535480()
+void TRIBE_Building_Object::Ungarrison_535480()
 {
-    C_vt627428* g = (C_vt627428*)inside_obj_20;
+    TRIBE_Building_Object* g = (TRIBE_Building_Object*)inside_obj_20;
     if (!g)
         return;
     g->Detach_EC(this);
@@ -1228,7 +1228,7 @@ void C_vt627428::Ungarrison_535480()
 // +0x1F8, class-0x2A with the owner busy flag adds +0x1F0 and +1.0 to the
 // resource's +0x1C float.
 MATCH_FUNC(0x530360)
-void C_vt627428::M_530360(C_vt627428* a1)
+void TRIBE_Building_Object::M_530360(TRIBE_Building_Object* a1)
 {
     this->Attach_537510(a1);
     if (a1->master_08->cls_16 == 4)
@@ -1251,7 +1251,7 @@ void C_vt627428::M_530360(C_vt627428* a1)
 // The nested for(;;) pair with `goto next` to the shared k++ keeps the
 // original's top-tested, non-strength-reduced walk (a single loop rotates).
 MATCH_FUNC(0x530F40)
-short C_vt627428::CarriedType_530F40(int a1)
+short TRIBE_Building_Object::CarriedType_530F40(int a1)
 {
     short count = carriedCount_1E2;
     if (count == 0)
@@ -1279,7 +1279,7 @@ short C_vt627428::CarriedType_530F40(int a1)
 
 // 0x5303E0 — the subtract counterpart of 0x530360.
 MATCH_FUNC(0x5303E0)
-void C_vt627428::M_5303E0(C_vt627428* a1)
+void TRIBE_Building_Object::M_5303E0(TRIBE_Building_Object* a1)
 {
     this->Detach_537590(a1);
     if (a1->master_08->cls_16 == 4)
@@ -1315,11 +1315,11 @@ public:
     void M_416D20();
     void SetStance_4174A0(unsigned char v);
 };
-class C_vt61CE24;
+class RGE_Action_Object;
 class Handler530460 {
 public:
     virtual void v00();
-    virtual int Vt_04(C_vt61CE24* u, class Master530460* m, C_vt61CE24* t, float x, float y,
+    virtual int Vt_04(RGE_Action_Object* u, class Master530460* m, RGE_Action_Object* t, float x, float y,
                       int a6, int a7, int a8);                     // +0x04
 };
 class Master530460 {
@@ -1331,7 +1331,7 @@ public:
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: S537710World, T52F030World, T5306A0Mid, T530770World, T5308World, T531F60World, T533170Tables, T538150World, World52E420, World530460, World531470, World531550, World533B00, World533FF0
 MATCH_FUNC(0x530460)
-int C_vt627428::M_530460(C_vt61CE24* u, float x, float y)
+int TRIBE_Building_Object::M_530460(RGE_Action_Object* u, float x, float y)
 {
     float ox = x;
     float oy = y;
@@ -1345,7 +1345,7 @@ int C_vt627428::M_530460(C_vt61CE24* u, float x, float y)
                 x = rallyX_200;
                 y = rallyY_204;
                 if (field_20C != -1) {
-                    C_vt61CE24* t = ((C_vt62D238*)owner_0C->map_8c)->GetObject_5EA420(field_20C);
+                    RGE_Action_Object* t = ((RGE_Game_World*)owner_0C->map_8c)->GetObject_5EA420(field_20C);
                     if (t) {
                         ((AI530460*)u->AI_52BDA0())->M_416D20();
                         u->SetByte_48E330(1);
@@ -1384,16 +1384,16 @@ int C_vt627428::M_530460(C_vt61CE24* u, float x, float y)
 class T5306A0Outer {
 public:
     char pad_00[0x65C];
-    C_cluster_51FB60* snd_65C;      // +0x65C
+    RGE_Sound* snd_65C;      // +0x65C
 };
 MATCH_FUNC(0x5306A0)
-void C_vt627428::M_5306A0()
+void TRIBE_Building_Object::M_5306A0()
 {
     int volume;
     int pan;
     if (SoundPos_52C240(&pan, &volume)) {
-        T5306A0Outer* o = ((T5306A0Outer*)((C_vt62D238*)owner_0C->map_8c)->sounds_3c);
-        C_cluster_51FB60* s = o->snd_65C;
+        T5306A0Outer* o = ((T5306A0Outer*)((RGE_Game_World*)owner_0C->map_8c)->sounds_3c);
+        RGE_Sound* s = o->snd_65C;
         if (s != 0)
             s->Play_51FF10(1, pan, volume, -1, -1);
     }
@@ -1405,7 +1405,7 @@ void C_vt627428::M_5306A0()
 // compact the +0x1DC pair array.
 struct P530FA0 { short type; short amount; };
 MATCH_FUNC(0x530FA0)
-void C_vt627428::DropFirstCarried_530FA0()
+void TRIBE_Building_Object::DropFirstCarried_530FA0()
 {
     if (carriedCount_1E2 == 0)
         return;
@@ -1432,7 +1432,7 @@ void C_vt627428::DropFirstCarried_530FA0()
 class T531050Owner { public: void AddCost_59FA00(int type); };
 class T531050Acts { public: void Clear_4058C0(); };
 MATCH_FUNC(0x531050)
-void C_vt627428::DrainCarried_531050()
+void TRIBE_Building_Object::DrainCarried_531050()
 {
     for (int i = 0; i < carriedCount_1E2; i++) {
         int type = ((P530FA0*)id_1DC)[i].type;
@@ -1463,7 +1463,7 @@ void C_vt627428::DrainCarried_531050()
 // empties; removing entry 0 also clears the stance notify and the acts list.
 class T530CA0Owner { public: void AddCost_59FA00(short type); };
 MATCH_FUNC(0x530CA0)
-void C_vt627428::DropCarried_530CA0(short type, short amt)
+void TRIBE_Building_Object::DropCarried_530CA0(short type, short amt)
 {
     short count = carriedCount_1E2;
     if (count == 0)
@@ -1509,7 +1509,7 @@ found:
 // (walking the {type, amount} pairs, same loop shape as 0x530F40), as
 // 0x530CA0 with a count of one.
 MATCH_FUNC(0x530E00)
-void C_vt627428::DropCarriedAt_530E00(int index)
+void TRIBE_Building_Object::DropCarriedAt_530E00(int index)
 {
     short count = carriedCount_1E2;
     if (count == 0)
@@ -1561,7 +1561,7 @@ found:
 // 0x537DB0 — class-0x2A returns; class-0x3A returns only when the +0x44
 // value is above g_61C584; otherwise tail-jumps to 0x52A9E0.
 MATCH_FUNC(0x537DB0)
-void C_vt627428::M_537DB0()
+void TRIBE_Building_Object::M_537DB0()
 {
     short cls = master_08->cls_16;
     if (cls == 0x2a)
@@ -1572,7 +1572,7 @@ void C_vt627428::M_537DB0()
 }
 
 MATCH_FUNC(0x52C190)
-void C_vt627094::SetSleep_52C190(unsigned char v)
+void RGE_Static_Object::SetSleep_52C190(unsigned char v)
 {
     if (sleep_flag_49 == v)
         return;
@@ -1626,7 +1626,7 @@ public:
     virtual void __cdecl Log_168(void* a);              // +0x168
     char pad_04[0x08 - 4];
     Kind52F480* field_08;         // +0x08
-    C_vt622368* field_0c;          // +0x0C
+    RGE_Player* field_0c;          // +0x0C
     char pad_10[0x38 - 0x10];
     float field_38;                   // +0x38
     float field_3c;                   // +0x3C
@@ -1652,9 +1652,9 @@ public:
 #include "sim/C_vt627094.hpp"
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x52F030)
-int C_vt627428::Neighbours_52F030(C_vt627428** out)
+int TRIBE_Building_Object::Neighbours_52F030(TRIBE_Building_Object** out)
 {
-    C_vt6213C0* map = ((C_vt62D238*)owner_0C->map_8c)->map_34;
+    RGE_Map* map = ((RGE_Game_World*)owner_0C->map_8c)->map_34;
     int x = (int)world_x_38;
     int y = (int)world_y_3c;
     short maxx = map->width - 1;
@@ -1689,7 +1689,7 @@ int C_vt627428::Neighbours_52F030(C_vt627428** out)
                 continue;
         }
         if ((void*)o->owner == (void*)owner_0c) {
-            out[i] = (C_vt627428*)o;
+            out[i] = (TRIBE_Building_Object*)o;
             count++;
         }
     }
@@ -1701,9 +1701,9 @@ int C_vt627428::Neighbours_52F030(C_vt627428** out)
 // W+E -> 0, NW+SE -> 3, NE+SW -> 4, else 2); with `recurse`, refresh the
 // neighbours too.
 MATCH_FUNC(0x52F210)
-void C_vt627428::Connect_52F210(int recurse)
+void TRIBE_Building_Object::Connect_52F210(int recurse)
 {
-    C_vt627428* n[8];
+    TRIBE_Building_Object* n[8];
     if (!sprite_10)
         return;
     Neighbours_52F030(n);
@@ -1729,7 +1729,7 @@ void C_vt627428::Connect_52F210(int recurse)
 
 // 0x52F300 — remember the facing (+0x34) in +0x1B4, flag +0x1A4, then 0x52F320.
 MATCH_FUNC(0x52F300)
-void C_vt627428::SaveFacing_52F300()
+void TRIBE_Building_Object::SaveFacing_52F300()
 {
     char f = curr_damage_percent_34;
     field_1A4 = 1;
@@ -1765,7 +1765,7 @@ public:
 // W10: nested ifs with two `frac = 0` else arms (13), an inline helper with an
 // early `return 0` (43): no.
 WIP_FUNC(0x52F320)
-void C_vt627428::Cancel_52F320()
+void TRIBE_Building_Object::Cancel_52F320()
 {
     float frac;
     SetSleep_52C190(0);
@@ -1834,11 +1834,11 @@ void C_vt627428_52F480::Unfound_52F510()
 #endif
 
 MATCH_FUNC(0x52F5D0)
-char C_vt627428::M_52F5D0(float amt)
+char TRIBE_Building_Object::M_52F5D0(float amt)
 {
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((C_vt627428*)table[i])->M_52F5D0(amt);
+            ((TRIBE_Building_Object*)table[i])->M_52F5D0(amt);
     if (object_state_48 || hp_30 < g_61c598)
         return 1;
     if (field_21D) {
@@ -1864,7 +1864,7 @@ char C_vt627428::M_52F5D0(float amt)
 }
 
 MATCH_FUNC(0x52F700)
-int C_vt627428::Vt_52F700(short* a, short* b, short* c, char* d, int e)
+int TRIBE_Building_Object::Vt_52F700(short* a, short* b, short* c, char* d, int e)
 {
     Obj406170* o = field_1BC->M_406170();
     if (o) {
@@ -1896,11 +1896,11 @@ int C_vt627428::Vt_52F700(short* a, short* b, short* c, char* d, int e)
 class Vt52F8A0Fwd {
 public:
     VS10_627428(a) VS10_627428(b) VS10_627428(c)
-    virtual void Damage_78(int a1, int a2, float a3, Owner531120* a4, C_vt61E328* a5, int a6);  // +0x78
+    virtual void Damage_78(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6);  // +0x78
 };
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 MATCH_FUNC(0x52F8A0)
-void C_vt627428::Damage_52F8A0(int a1, int a2, float a3, Owner531120* a4, C_vt61E328* a5, int a6)
+void TRIBE_Building_Object::Damage_52F8A0(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
 {
     float old = hp_30;
     if (field_249)
@@ -1911,7 +1911,7 @@ void C_vt627428::Damage_52F8A0(int a1, int a2, float a3, Owner531120* a4, C_vt61
     }
     if (hp_30 <= g_61C584)
         return;
-    ((C_vt61E328*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
+    ((RGE_Combat_Object*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
     if (old - hp_30 < 1.0)
         hp_30 = old - g_61c598;
     int n = owner_0C->id_9c;
@@ -1974,7 +1974,7 @@ void C_vt627428::Damage_52F8A0(int a1, int a2, float a3, Owner531120* a4, C_vt61
     field_68 = 0x3c;
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((C_vt627428*)table[i])->hp_30 = hp_30;
+            ((TRIBE_Building_Object*)table[i])->hp_30 = hp_30;
 }
 
 // Map view for 0x531550 (tiles are 28 bytes, terrain id at +5).
@@ -1984,7 +1984,7 @@ struct Tile531550 {
     char pad_06[0xd - 6];
     unsigned char count_d;     // +0xD objects on the tile
     char pad_0e[0x14 - 0xe];
-    C_vt627428** objs_14;      // +0x14
+    TRIBE_Building_Object** objs_14;      // +0x14
     char pad_18[0x1c - 0x18];
 };
 class Map531550 {
@@ -1996,7 +1996,7 @@ public:
     char pad_14[0x8e8c - 0x14];
     Tile531550** rows;         // +8E8C
     void Paint_481BA0(int a, int b, int x0, int y0, int x1, int y1, char terrain, int c, int d);
-    C_vt627428* Get_5EA420(int id);
+    TRIBE_Building_Object* Get_5EA420(int id);
     int HasEntry_5CE6E0(int player, int type, int a3, int a4);
 };
 extern void __cdecl sub_5CF9B0(int* x0, int* y0, int* x1, int* y1, int minx, int miny, int maxx, int maxy);
@@ -2005,7 +2005,7 @@ extern double g_61deb0;  // 0.001
 // 0x531400 — travel factor: 534700(a1) then scale by this's +0x1F4/+0x1F0
 // and, when a1's master is kind 0x50, by a1's +0x1F4/+0x1F0.
 MATCH_FUNC(0x531400)
-float C_vt627428::TravelFactor_531400(C_vt627428* a1)
+float TRIBE_Building_Object::TravelFactor_531400(TRIBE_Building_Object* a1)
 {
     float t = this->TravelFactor_534700(a1);
     if (field_1F4 > 0)
@@ -2026,7 +2026,7 @@ extern float g_627c00;   // 0.99f
 extern int __cdecl Rand_5FCA45();
 class T4354E0 {
 public:
-    char M_4354E0(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6);
+    char M_4354E0(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
 };
 // The int-typed +0x78 view gives the original's store-to-a6-home + push (a
 // float param stores straight into the arg slot). The parenthesised +0x10C
@@ -2038,7 +2038,7 @@ public:
     virtual void V78(int a1, int a2, int a3, void* a4, int a5, int a6);  // +0x78
 };
 MATCH_FUNC(0x534E10)
-char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6)
+char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6)
 {
     if (!a1)
         return false;
@@ -2080,7 +2080,7 @@ char C_vt627428::M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float 
 // count lives in one variable with the random k (no k local), and the
 // "no random step" block sits between the two tests (class 0xD jumps into it).
 MATCH_FUNC(0x534770)
-char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
+char TRIBE_Building_Object::Spawn_534770(float x, float y, float z, int a4)
 {
     char first = 0;
     Master627428* m = (Master627428*)master_08;
@@ -2130,7 +2130,7 @@ char C_vt627428::Spawn_534770(float x, float y, float z, int a4)
 // master copy fields and announce order 0x20B. Class 1 relays to 0x408960.
 #include "types/app/C_cluster_416ED0.h"
 MATCH_FUNC(0x534580)
-void C_vt627428::SetOwner_534580(Owner531120* p)
+void TRIBE_Building_Object::SetOwner_534580(Owner531120* p)
 {
     if (id_04 >= 0) {
         for (int i = 0; i < 9; i++)
@@ -2138,7 +2138,7 @@ void C_vt627428::SetOwner_534580(Owner531120* p)
                 sprites_138[i]->color_5 = (unsigned char)p->id_9c;
     }
     if (master_08->cls_16 == 1) {
-        C_vt61CE24::ChangeOwner_408960((C_vt622368*)p);
+        RGE_Action_Object::ChangeOwner_408960((RGE_Player*)p);
         return;
     }
     if (!p->types_74[master_08->id_10])
@@ -2170,7 +2170,7 @@ void C_vt627428::SetOwner_534580(Owner531120* p)
 // when this's +0x40 is below a1's, else 1.0; doubled when the master is kind 3
 // and the +0x130 action list has code 0x85.
 MATCH_FUNC(0x534700)
-float C_vt627428::TravelFactor_534700(C_vt627428* a1)
+float TRIBE_Building_Object::TravelFactor_534700(TRIBE_Building_Object* a1)
 {
     float v = 1.0f;
     if (this->Slot_368(a1))
@@ -2188,7 +2188,7 @@ struct S534940Obj { char pad_00[0x44]; float f44; };
 
 class T434FB0Obj {
 public:
-    void TargetObj_487C50(int a2, C_vt627094* target, float d, int counter);
+    void TargetObj_487C50(int a2, RGE_Static_Object* target, float d, int counter);
 };
 
 // Master type object's +0x1C spawn slot (7 virtuals precede it).
@@ -2207,7 +2207,7 @@ public:
 // +0x170; when the master's +0x134 is positive and the target's player check
 // passes, report damage at 0x20F.
 MATCH_FUNC(0x434FB0)
-bool C_vt627428::sub_434FB0(C_vt627094* target, int a2)
+bool TRIBE_Building_Object::sub_434FB0(RGE_Static_Object* target, int a2)
 {
     if (!target)
         return false;
@@ -2277,13 +2277,13 @@ extern int __cdecl sub_5FCA14(float v);
 // still laid out inline (original: after the V170 block); else-first and
 // `||` spellings give the same layout.
 WIP_FUNC(0x534940)
-bool C_vt627428::M_534940(C_vt627094* target, int a2)
+bool TRIBE_Building_Object::M_534940(RGE_Static_Object* target, int a2)
 {
     int n = 0;
     char changed = 0;
     unsigned char tb;
     int t, k, d;
-    C_vt627094* const tg = target;
+    RGE_Static_Object* const tg = target;
     if (tg) {
         if (master_08->id_10 == 0x20f
             || 0x210 == master_08->id_10
@@ -2370,12 +2370,12 @@ fail:
 // counter (0x487D10), tag it with our id and report 0x200 unless 0x49/0x22F.
 class T534C10Obj {
 public:
-    void TargetPoint_487D10(int a1, float x, float y, float z, float d, int ctr, C_vt627094* t);
+    void TargetPoint_487D10(int a1, float x, float y, float z, float d, int ctr, RGE_Static_Object* t);
     char pad_00[0x178];
     int f178;
 };
 MATCH_FUNC(0x534C10)
-bool C_vt627428::sub_534C10(float x, float y, float z, int a4, float fa, float fb, float dz, C_vt627094* target)
+bool TRIBE_Building_Object::sub_534C10(float x, float y, float z, int a4, float fa, float fb, float dz, RGE_Static_Object* target)
 {
     float c = cos(angle_B8);
     float s = sin(angle_B8);
@@ -2427,7 +2427,7 @@ done:
 // No `n > 0` guard (VC6 tests the bound in memory against i = 0) and a
 // record pointer `&arr[i]`.
 MATCH_FUNC(0x534FB0)
-void C_vt627428::M_534FB0(short* a, short* b)
+void TRIBE_Building_Object::M_534FB0(short* a, short* b)
 {
     *a = (short)((Master627428*)master_08)->b_120;
     if (((Master627428*)master_08)->arr_124 != 0) {
@@ -2444,7 +2444,7 @@ void C_vt627428::M_534FB0(short* a, short* b)
 // -1 and falls back to the master's +0x120 byte when no record matched; the
 // out b is the master's +0x184 word.
 MATCH_FUNC(0x535020)
-void C_vt627428::M_535020(short* a, short* b)
+void TRIBE_Building_Object::M_535020(short* a, short* b)
 {
     *a = -1;
     if (((Master627428*)master_08)->arr_124 != 0) {
@@ -2482,9 +2482,9 @@ public:
 // &inside_obj_20;` (E5's slotcombo sweep: sites 3 and 4 of 4). Left: the loop rotation above; slot pointers
 // to y0/x0 at their loop uses are copy-propagated (all 25 subsets 5), loopx/swap2 no gain.
 WIP_FUNC(0x5350A0)
-void C_vt627428::M_5350A0()
+void TRIBE_Building_Object::M_5350A0()
 {
-    C_vt627094** pp = &inside_obj_20;
+    RGE_Static_Object** pp = &inside_obj_20;
     int x0, y0;
     float fx, fy;
     if (inside_obj_20) {
@@ -2496,7 +2496,7 @@ void C_vt627428::M_5350A0()
     }
     int x1 = x0;
     int y1 = y0;
-    C_vt6213C0* map = ((C_vt62D238*)owner_0C->map_8c)->map_34;
+    RGE_Map* map = ((RGE_Game_World*)owner_0C->map_8c)->map_34;
     int maxx = map->width - 1;
     int maxy = map->height - 1;
     for (;;) {
@@ -2555,15 +2555,15 @@ place:
     if (inside_obj_20)
         this->M_52AF30();
     this->SetLocation_48CF00(fx, fy, world_z_40);
-    this->ChangeOwner_408960((C_vt622368*)(((void**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]));
+    this->ChangeOwner_408960((RGE_Player*)(((void**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]));
     this->MoveTo_408200(0, fx, fy, world_z_40);
     hp_30 = 1.0f;
 }
 
 MATCH_FUNC(0x531550)
-void C_vt627428::M_531550(char terrain)
+void TRIBE_Building_Object::M_531550(char terrain)
 {
-    Map531550* map = ((Map531550*)((C_vt62D238*)owner_0C->map_8c)->map_34);
+    Map531550* map = ((Map531550*)((RGE_Game_World*)owner_0C->map_8c)->map_34);
     Master627428* m = (Master627428*)master_08;
     float rx = m->rx_64;
     float ry = m->ry_68;
@@ -2608,7 +2608,7 @@ void C_vt627428::M_531550(char terrain)
 }
 
 MATCH_FUNC(0x531720)
-void C_vt627428::M_531720()
+void TRIBE_Building_Object::M_531720()
 {
     if (field_248 != -1) {
         M_531550(field_248);
@@ -2619,7 +2619,7 @@ void C_vt627428::M_531720()
 // 0x531740 — clamp the +0x198 float to the master's +0x198 byte, then
 // decrement if positive.
 MATCH_FUNC(0x531740)
-int C_vt627428::M_531740()
+int TRIBE_Building_Object::M_531740()
 {
     int v = (int)field_198;
     int m = ((Master627428*)master_08)->f198;
@@ -2633,7 +2633,7 @@ int C_vt627428::M_531740()
 // 0x531770 — except for classes 0x32 / 0xC7 / 0x114: base 0x434BC0, then
 // advance the +0x1BC queue (0x4060F0 / 0x4058C0) or, when empty, 0x531050.
 MATCH_FUNC(0x531770)
-void C_vt627428::M_531770()
+void TRIBE_Building_Object::M_531770()
 {
     short c = master_08->id_10;
     if (c == 0x32 || c == 0xc7 || c == 0x114)
@@ -2648,7 +2648,7 @@ void C_vt627428::M_531770()
 }
 
 MATCH_FUNC(0x5317D0)
-void C_vt627428::Vt_5317D0(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::Vt_5317D0(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || field_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
@@ -2660,7 +2660,7 @@ void C_vt627428::Vt_5317D0(int a1, int a2, int a3, int a4)
 
 
 MATCH_FUNC(0x531860)
-void C_vt627428::M_531860(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::M_531860(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || field_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
@@ -2669,7 +2669,7 @@ void C_vt627428::M_531860(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x5318E0)
-void C_vt627428::M_5318E0(int a1, int a2, int a3)
+void TRIBE_Building_Object::M_5318E0(int a1, int a2, int a3)
 {
     if (object_state_48 || field_218 != g_61C584
         || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
@@ -2678,7 +2678,7 @@ void C_vt627428::M_5318E0(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x531B20)
-bool C_vt627428::Vt_531B20()
+bool TRIBE_Building_Object::Vt_531B20()
 {
     if (acts_130->M_4060A0())
         return 1;
@@ -2692,7 +2692,7 @@ bool C_vt627428::Vt_531B20()
 struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 struct W531BC0 { char pad_00[0x41c]; S531BC0Lookup* f41c; };
 MATCH_FUNC(0x531BC0)
-void C_vt627428::M_531BC0(int a1)
+void TRIBE_Building_Object::M_531BC0(int a1)
 {
     field_23C = a1;
     if (a1 == 1)
@@ -2730,8 +2730,8 @@ public:
     virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47();
     virtual Vector3 Pos_23C();                                    // +0x23C
     int id_04;                    // +0x04
-    C_vt62B0A8* master_08;           // +0x08
-    C_vt622368* owner_0c;       // +0x0C
+    TRIBE_Master_Building_Object* master_08;           // +0x08
+    RGE_Player* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float field_38;                   // +0x38
     float field_3c;                   // +0x3C
@@ -2748,9 +2748,9 @@ extern float g_61d998;
 extern int g_7408ec[3];
 extern int g_7408fc[];
 MATCH_FUNC(0x531BF0)
-void C_vt627428::M_531BF0()
+void TRIBE_Building_Object::M_531BF0()
 {
-    if (((C_vt62B0A8*)master_08)->f1fa == -1)
+    if (((TRIBE_Master_Building_Object*)master_08)->f1fa == -1)
         return;
     if (object_state_48 != 2)
         return;
@@ -2770,7 +2770,7 @@ void C_vt627428::M_531BF0()
     }
     if (master_08->height_3c < g_61d998 && count == 0) {
         if (field_244 > g_61C584) {
-            C_vt622368* o = owner_0c;
+            RGE_Player* o = owner_0c;
             field_244 -= o->world_8c->delta_sec_a8;
             if (field_244 < g_61C584) {
                 field_244 = 0;
@@ -2783,7 +2783,7 @@ void C_vt627428::M_531BF0()
 }
 
 MATCH_FUNC(0x531D80)
-void C_vt627428::Scan_531D80(int* ids, int* count, int max, int* allied)
+void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* allied)
 {
     g_7408ec[0] = id_04;
     g_7408ec[1] = ((U531BF0*)table[0])->id_04;
@@ -2820,7 +2820,7 @@ void C_vt627428::Scan_531D80(int* ids, int* count, int max, int* allied)
 // Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
 // that is what gives the original's fresh `xor eax,eax` stores.
 MATCH_FUNC(0x532FB0)
-int C_vt627428::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
+int TRIBE_Building_Object::Setup_532FB0(int a1, int a2, int a3, int a4, int a5)
 {
     ai_int_6c = 0;
     field_1A0 = 0;
@@ -2886,7 +2886,7 @@ public:
 };
 class Load6C533170 { public: virtual void v0(); virtual void v1(); virtual void Load(int fd); };
 MATCH_FUNC(0x533170)
-int C_vt627428::Load_533170(int fd, int a2)
+int TRIBE_Building_Object::Load_533170(int fd, int a2)
 {
     ai_int_6c = 0;
     field_1A4 = 0;
@@ -2906,11 +2906,11 @@ int C_vt627428::Load_533170(int fd, int a2)
         char type;
         sub_4BE980(fd, &type, 1);
         if (type == 0x46)
-            master_08 = (C_vt621200*)new T533170Master70(fd, ((void*)((C_vt62D238*)owner_0C->map_8c)->sprites_44),
-                                           ((void*)((C_vt62D238*)owner_0C->map_8c)->sounds_3c), 1);
+            master_08 = (C_vt621200*)new T533170Master70(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
+                                           ((void*)((RGE_Game_World*)owner_0C->map_8c)->sounds_3c), 1);
         else if (type == 0x50)
-            master_08 = (C_vt621200*)new T533170Master80(fd, ((void*)((C_vt62D238*)owner_0C->map_8c)->sprites_44),
-                                           ((void*)((C_vt62D238*)owner_0C->map_8c)->sounds_3c), 1);
+            master_08 = (C_vt621200*)new T533170Master80(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
+                                           ((void*)((RGE_Game_World*)owner_0C->map_8c)->sounds_3c), 1);
     }
     if (g_6611fc >= 9.26f) {
         for (int i = 0; i < 6; i++)
@@ -2966,7 +2966,7 @@ int C_vt627428::Load_533170(int fd, int a2)
 #endif
 
 MATCH_FUNC(0x533510)
-T545050* C_vt627428::Vt_533510()
+T545050* TRIBE_Building_Object::Vt_533510()
 {
     return new T545050(this);
 }
@@ -2977,7 +2977,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 class SaveV08 { public: virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void Save(int fd); };
 class SaveV6C { public: virtual void v0(); virtual void Save(int fd); };
 MATCH_FUNC(0x533570)
-void C_vt627428::Save_533570(int fd)
+void TRIBE_Building_Object::Save_533570(int fd)
 {
     Save_434B20(fd);
     sub_4BEBD0(fd, &field_19C, 1);
@@ -3020,16 +3020,16 @@ public:
     virtual short Kind_18();                                         // +0x18
     virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28();
     virtual void v2c(); virtual void v30();
-    virtual void Retarget_34(C_vt627428* t, float x, float y, float z); // +0x34
+    virtual void Retarget_34(TRIBE_Building_Object* t, float x, float y, float z); // +0x34
     virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44();
     virtual void v48();
-    virtual C_vt627428* Target_4C();                                 // +0x4C
+    virtual TRIBE_Building_Object* Target_4C();                                 // +0x4C
     short id_4;                                                      // +0x04
 };
 MATCH_FUNC(0x5354D0)
-int C_vt627428::Task_5354D0(int id, int a2)
+int TRIBE_Building_Object::Task_5354D0(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3050,9 +3050,9 @@ int C_vt627428::Task_5354D0(int id, int a2)
     return 1;
 }
 MATCH_FUNC(0x535660)
-int C_vt627428::Task_535660(int id, int a2)
+int TRIBE_Building_Object::Task_535660(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3073,9 +3073,9 @@ int C_vt627428::Task_535660(int id, int a2)
     return 1;
 }
 MATCH_FUNC(0x5357F0)
-int C_vt627428::Task_5357F0(int id, int a2)
+int TRIBE_Building_Object::Task_5357F0(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3096,9 +3096,9 @@ int C_vt627428::Task_5357F0(int id, int a2)
     return 1;
 }
 MATCH_FUNC(0x535980)
-int C_vt627428::Task_535980(int id, int a2)
+int TRIBE_Building_Object::Task_535980(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3123,9 +3123,9 @@ int C_vt627428::Task_535980(int id, int a2)
     return 1;
 }
 MATCH_FUNC(0x535B50)
-int C_vt627428::Task_535B50(int id, int a2)
+int TRIBE_Building_Object::Task_535B50(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3146,9 +3146,9 @@ int C_vt627428::Task_535B50(int id, int a2)
     return 1;
 }
 MATCH_FUNC(0x535CE0)
-int C_vt627428::Task_535CE0(int id, int a2)
+int TRIBE_Building_Object::Task_535CE0(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3172,14 +3172,14 @@ int C_vt627428::Task_535CE0(int id, int a2)
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
 // then pick the AI class by the master's class (+0x16) and id (+0x10).
 #ifndef MATCHED_NATIVE
-class C_vt61CE24;
+class RGE_Action_Object;
 struct T62A544Unit;
 #define AI535EE0(cls, sz, ctor) class cls { public: ctor; char pad_00[sz]; };
 AI535EE0(C_vt62A628_588330, 0x1a0, C_vt62A628_588330(int a, int b))
 AI535EE0(C_vt62A0C0_584C90, 0x1a0, C_vt62A0C0_584C90(int a, int b))
 AI535EE0(C_vt62A1AC_585DE0, 0x1a0, C_vt62A1AC_585DE0(int a, int b))
-AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(C_vt61CE24* unit, int b))
-AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(C_vt61CE24* unit, int b))
+AI535EE0(C_vt629E10_583FA0, 0x1ac, C_vt629E10_583FA0(RGE_Action_Object* unit, int b))
+AI535EE0(C_vt629EF4_584580, 0x1ac, C_vt629EF4_584580(RGE_Action_Object* unit, int b))
 AI535EE0(C_vt629FD8_584870, 0x1a4, C_vt629FD8_584870(int a, int b))
 AI535EE0(C_vt62A460_587300, 0x1a0, C_vt62A460_587300(int a, int b))
 AI535EE0(C_vt62A298_586A00, 0x1a0, C_vt62A298_586A00(int a, int b))
@@ -3187,10 +3187,10 @@ AI535EE0(C_vt62A37C_586FC0, 0x1a0, C_vt62A37C_586FC0(int a, int b))
 AI535EE0(C_vt62A70C_5888D0, 0x1a0, C_vt62A70C_5888D0(int a, int b))
 AI535EE0(C_vt62A8D8_589520, 0x1a0, C_vt62A8D8_589520(int a, int b))
 AI535EE0(C_vt62A544_5876D0, 0x1a0, C_vt62A544_5876D0(T62A544Unit* unit, int b))
-AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(C_vt61CE24* a, int b))
+AI535EE0(C_vt62A7F0_588CF0, 0x1a0, C_vt62A7F0_588CF0(RGE_Action_Object* a, int b))
 class Del535EE0 { public: virtual ~Del535EE0(); };
 MATCH_FUNC(0x535EE0)
-void C_vt627428::MakeAI_535EE0()
+void TRIBE_Building_Object::MakeAI_535EE0()
 {
     if (ai_int_6c) {
         delete (Del535EE0*)unit_ai_6c;
@@ -3201,7 +3201,7 @@ void C_vt627428::MakeAI_535EE0()
     if (cls == 0x36 || cls == 0x33 || m->f10 == 0x23 || m->f10 == 0x1a6 || m->f10 == 0x224 ||
         m->f10 == 0x118 || m->f10 == 0x226 || m->f10 == 0x24c || m->f10 == 0x24 ||
         m->f10 == 0x117 || m->f10 == 0x21e) {
-        ai_int_6c = (int)new C_vt62A7F0_588CF0((C_vt61CE24*)this, 10);
+        ai_int_6c = (int)new C_vt62A7F0_588CF0((RGE_Action_Object*)this, 10);
     } else {
         switch (cls) {
         case 1:
@@ -3264,7 +3264,7 @@ void C_vt627428::MakeAI_535EE0()
 struct Task627428 { char pad_00[6]; short w6; short w8; };
 struct TaskList627428 { char pad_00[4]; Task627428** items_4; short count_8; };
 MATCH_FUNC(0x536CE0)
-void C_vt627428::Repair_536CE0(C_vt627428* t)
+void TRIBE_Building_Object::Repair_536CE0(TRIBE_Building_Object* t)
 {
     if (t == this || !t)
         return;
@@ -3321,7 +3321,7 @@ void C_vt627428::Repair_536CE0(C_vt627428* t)
 }
 
 MATCH_FUNC(0x536E80)
-void C_vt627428::Work_536E80(C_vt627428* t, unsigned char mode)
+void TRIBE_Building_Object::Work_536E80(TRIBE_Building_Object* t, unsigned char mode)
 {
     if (t == this)
         return;
@@ -3393,7 +3393,7 @@ public:
 };
 // Matched with Scripts/permute (parenthesised 2, duplicated merged switch case bodies for cases 6/44/45/46/50).
 MATCH_FUNC(0x537330)
-int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
+int TRIBE_Building_Object::CanUse_537330(Owner531120* p, int type, int a3)
 {
     if (!p)
         return 0;
@@ -3417,8 +3417,8 @@ int C_vt627428::CanUse_537330(Owner531120* p, int type, int a3)
         return 0;
     if (master_08->type_04 != 0x50)
         return 0;
-    C_vt627428* t = field_1c4;
-    C_vt627428* u = t ? t : this;
+    TRIBE_Building_Object* t = field_1c4;
+    TRIBE_Building_Object* u = t ? t : this;
     if (!(u->hp_30 > u->master_08->hit_points_2a * 0.2))
         return 0;
     if (u->master_08->garrison_capacity_30 <= 0)
@@ -3476,15 +3476,15 @@ extern float g_62117c;  // 2*pi
 extern int __cdecl sub_5532F0(float x0, float y0, float x1, float y1,
                               float bx0, float by0, float bx1, float by1);
 MATCH_FUNC(0x5362A0)
-int C_vt627428::Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0,
-                            float x1, float y1, Map531550* map, C_vt627428* last,
+int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y, float x0, float y0,
+                            float x1, float y1, Map531550* map, TRIBE_Building_Object* last,
                             float* angle, int* count)
 {
     if (y < 0 || y >= map->height_c || x < 0 || x >= map->width_8)
         return 0;
     Tile531550* t = &map->rows[y][x];
     for (int i = 0; i < t->count_d; i++) {
-        C_vt627428* o = t->objs_14[i];
+        TRIBE_Building_Object* o = t->objs_14[i];
         if (o->master_08->cls_16 != 0x22 || o == last)
             continue;
         last = o;
@@ -3518,7 +3518,7 @@ int C_vt627428::Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0,
 // W7-6: SymPad scan 0..63, fs/(float) casts, an int copy of steps, explicit
 // counter forms (steps..0, 1..steps, function-scope i): no change.
 WIP_FUNC(0x536450)
-int C_vt627428::LineOfSight_536450(C_vt627428* from)
+int TRIBE_Building_Object::LineOfSight_536450(TRIBE_Building_Object* from)
 {
     if (world_z_40 > from->world_z_40)
         return 1;
@@ -3556,7 +3556,7 @@ int C_vt627428::LineOfSight_536450(C_vt627428* from)
     float cy = y0;
     int lastx = -999;
     int lasty = -999;
-    void* map = ((C_vt62D238*)owner_0C->map_8c)->map_34;
+    void* map = ((RGE_Game_World*)owner_0C->map_8c)->map_34;
     int count = 0;
     float angle = -1.0f;
     for (int i = 0; i < steps; i++) {
@@ -3607,10 +3607,10 @@ struct Master536730 {
     short field_146;              // +0x146
 };
 MATCH_FUNC(0x536730)
-char C_vt627428::Splash_536730(float x, float y, float z, int a4, C_vt627428* skip,
-                               C_vt627428* target)
+char TRIBE_Building_Object::Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip,
+                               TRIBE_Building_Object* target)
 {
-    Map531550* map = ((Map531550*)((C_vt62D238*)owner_0C->map_8c)->map_34);
+    Map531550* map = ((Map531550*)((RGE_Game_World*)owner_0C->map_8c)->map_34);
     short maxx = (short)map->width_8 - 1;
     short maxy = (short)map->height_c - 1;
     float r = ((Master536730*)master_08)->field_138;
@@ -3632,7 +3632,7 @@ char C_vt627428::Splash_536730(float x, float y, float z, int a4, C_vt627428* sk
     for (short ty = y0; ty < y1; ty++) {
         for (short tx = x0; tx < x1; tx++) {
             for (int i = 0; i < map->rows[ty][tx].count_d; i++) {
-                C_vt627428* o = map->rows[ty][tx].objs_14[i];
+                TRIBE_Building_Object* o = map->rows[ty][tx].objs_14[i];
                 if (o == skip || o == this)
                     continue;
                 Master536730* om = (Master536730*)o->master_08;
@@ -3690,9 +3690,9 @@ char C_vt627428::Splash_536730(float x, float y, float z, int a4, C_vt627428* sk
 }
 
 MATCH_FUNC(0x537DE0)
-int C_vt627428::Task_537DE0(int id, int a2)
+int TRIBE_Building_Object::Task_537DE0(int id, int a2)
 {
-    C_vt627428* target = owner_0C->map_8c->Get_5EA420(id);
+    TRIBE_Building_Object* target = owner_0C->map_8c->Get_5EA420(id);
     if (!target)
         return 0;
     if (!a2 && acts_130->M_4060A0() == 1 && acts_130->Top_406170()->Target_4C() == target &&
@@ -3716,7 +3716,7 @@ int C_vt627428::Task_537DE0(int id, int a2)
 // 0x533FC0 — vtable +0x358: units of master class 0x3A/1/0x2A skip the
 // +0x74 refresh; the others set the +0x1A4 flag and tail-jump to slot +0x74.
 MATCH_FUNC(0x533FC0)
-void C_vt627428::M_533FC0()
+void TRIBE_Building_Object::M_533FC0()
 {
     short cls = master_08->cls_16;
     if (cls != 0x3a && cls != 1 && cls != 0x2a) {
@@ -3738,7 +3738,7 @@ public:
 // and pushes that edx, while the original loads inside the branch and
 // reloads arg1 into eax. Tried float/int arg, int/float bit forms.
 MATCH_FUNC(0x5339E0)
-void C_vt627428::M_5339E0(int a1, char a2)
+void TRIBE_Building_Object::M_5339E0(int a1, char a2)
 {
     if (a2 == 0x66)
         *(int*)&field_198 = *(volatile int*)&a1;
@@ -3746,7 +3746,7 @@ void C_vt627428::M_5339E0(int a1, char a2)
 }
 
 MATCH_FUNC(0x533A00)
-void C_vt627428::M_533A00(float a1, char a2)
+void TRIBE_Building_Object::M_533A00(float a1, char a2)
 {
     if (a2 == 0x66) {
         float* p = &field_198;
@@ -3756,7 +3756,7 @@ void C_vt627428::M_533A00(float a1, char a2)
 }
 
 MATCH_FUNC(0x533A30)
-void C_vt627428::M_533A30(float a1, char a2)
+void TRIBE_Building_Object::M_533A30(float a1, char a2)
 {
     if (a2 == 0x66) {
         float* p = &field_198;
@@ -3868,7 +3868,7 @@ struct Master52DD40 {
     Cost52DD40 cost_16c[3];     // +0x16C
     short build_17e;            // +0x17E
     char pad_180[0x1b8 - 0x180];
-    C_cluster_51FB60* sound_1b8;    // +0x1B8 completion sound
+    RGE_Sound* sound_1b8;    // +0x1B8 completion sound
     char pad_1bc[0x1c0 - 0x1bc];
     char b1c0;                  // +0x1C0
     char pad_1c1;
@@ -3927,14 +3927,14 @@ extern unsigned char g_664544;
 #define O52DD40 ((OwnF52DD40*)owner_0c)
 #define VO52DD40 ((Own52DD40*)owner_0c)
 MATCH_FUNC(0x52DD40)
-void C_vt627428::SetState_52DD40(unsigned char st)
+void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
 {
 #ifndef MATCHED_NATIVE
     char built = 0;
     char died = 0;
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((C_vt61CE24*)table[i])->SetState_52AC50(st);
+            ((RGE_Action_Object*)table[i])->SetState_52AC50(st);
     if (object_state_48 == 0 && st >= 2)
         owner_0c->Count_4AEB80(M52DD40->f10, 1);
     if (object_state_48 == 0 && st > 0)
@@ -4060,14 +4060,14 @@ void C_vt627428::SetState_52DD40(unsigned char st)
 // (44), so this takes esi as in the original (prio-hit study, usediff).
 #include "sim/C_vt627094.hpp"
 MATCH_FUNC(0x52E380)
-void C_vt627428::Vt_52E380()
+void TRIBE_Building_Object::Vt_52E380()
 {
 #ifndef MATCHED_NATIVE
-    C_vt61CE24::Relink_407FB0();
+    RGE_Action_Object::Relink_407FB0();
     if (g_6645c4->Get9D8_421790()) {
         if (field_1c4) {
             int id = (int)field_1c4 - 1;
-            field_1c4 = (C_vt627428*)GetObject_529B40(id);
+            field_1c4 = (TRIBE_Building_Object*)GetObject_529B40(id);
             if (master_08->cls_16 != 0x27)
                 ((Map52F480*)owner_0c->field_90)->Remove_45DAB0(this);
         }
@@ -4092,8 +4092,8 @@ void C_vt627428::Vt_52E380()
 // the garrison below 20% hp, and per elapsed second (+0x1D8 clock) tick the
 // +0x68 counter, the type-0x68 trickle, the garrison timers and healing.
 // Returns the 0x5336C0 base result; dead objects clear their action lists.
-class C_vt61CE24;
-struct GarList52E420 { C_vt61CE24** array_0; int count_4; };
+class RGE_Action_Object;
+struct GarList52E420 { RGE_Action_Object** array_0; int count_4; };
 class Spr52E420 {
 public:
     virtual void s0();
@@ -4117,12 +4117,12 @@ struct Master52E420 {
     char pad_180[0x204 - 0x180];
     float heal_204;             // +0x204
 };
-struct OwnA2_52E420 { char pad_00[0x8c]; C_vt62D238* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
+struct OwnA2_52E420 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
 class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
 #define M52E420 ((Master52E420*)master_08)
 static inline int Cnt52E420(GarList52E420* l) { if (!l) return 0; return l->count_4; }
 MATCH_FUNC(0x52E420)
-char C_vt627428::Vt_52E420()
+char TRIBE_Building_Object::Vt_52E420()
 {
     if (field_249) {
         if (goto_sleep_flag_4b) {
@@ -4156,7 +4156,7 @@ char C_vt627428::Vt_52E420()
     if (field_1c4 && (unsigned char)field_1c4->object_state_48 >= 7)
         field_1c4 = 0;
     for (int i = 0; i < 4; i++)
-        if (table[i] && (unsigned char)((C_vt627428*)table[i])->object_state_48 >= 7)
+        if (table[i] && (unsigned char)((TRIBE_Building_Object*)table[i])->object_state_48 >= 7)
             table[i] = 0;
     if (M52E420->class_16 == 0x27)
         this->M_531BF0();
@@ -4205,7 +4205,7 @@ char C_vt627428::Vt_52E420()
             for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--)
                 M_530460(((GarList52E420*)objects_24)->array_0[k], -1.0f, -1.0f);
             for (k = ((GarList52E420*)objects_24)->count_4 - 1; k >= 0; k--) {
-                C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[k];
+                RGE_Action_Object* u = ((GarList52E420*)objects_24)->array_0[k];
                 u->M_52AF30();
                 u->Kill_408030();
             }
@@ -4221,21 +4221,21 @@ char C_vt627428::Vt_52E420()
                 owner_0C->Vt_78(0x64, v, 1);
             }
             for (k = Cnt52E420((GarList52E420*)objects_24) - 1; k >= 0; k--) {
-                C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[k];
-                if (u->master_08->type_04 == 0x46 && ((C_vt627844*)u)->field_180 > 0) {
-                    if (((C_vt627844*)u)->field_180 <= 1) {
+                RGE_Action_Object* u = ((GarList52E420*)objects_24)->array_0[k];
+                if (u->master_08->type_04 == 0x46 && ((TRIBE_Combat_Object*)u)->field_180 > 0) {
+                    if (((TRIBE_Combat_Object*)u)->field_180 <= 1) {
                         if (u->AI_52BDA0())
                             ((AI530460*)u->AI_52BDA0())->Vt_54(1);
                         M_530460(u, -1.0f, -1.0f);
                     } else {
-                        ((C_vt627844*)u)->field_180--;
+                        ((TRIBE_Combat_Object*)u)->field_180--;
                     }
                 }
             }
             if (objects_24 && ((GarList52E420*)objects_24)->count_4 > 0) {
                 int heal = M52E420->heal_204 > 0.0f ? 1 : 0;
                 for (int j = 0; j < ((GarList52E420*)objects_24)->count_4; j++) {
-                    C_vt61CE24* u = ((GarList52E420*)objects_24)->array_0[j];
+                    RGE_Action_Object* u = ((GarList52E420*)objects_24)->array_0[j];
                     if (heal && u->master_08->hit_points_2a > u->hp_30)
                         u->Heal_94(M52E420->heal_204);
                 }
@@ -4276,8 +4276,8 @@ struct Save52EAF0 {
     List52EAF0* list_1b8;       // +0x1B8
     List52EAF0* list_1bc;       // +0x1BC
     char p1c0[4];
-    C_vt627428* link_1c4;       // +0x1C4
-    C_vt627428* link_1c8[4];    // +0x1C8
+    TRIBE_Building_Object* link_1c4;       // +0x1C4
+    TRIBE_Building_Object* link_1c8[4];    // +0x1C8
     int f1d8;                   // +0x1D8
     char p1dc[4];               // +0x1DC pairs (this->id_1DC)
     short n_1e0;                // +0x1E0
@@ -4306,7 +4306,7 @@ struct Save52EAF0 {
     char f251;                  // +0x251
 };
 MATCH_FUNC(0x52EAF0)
-void C_vt627428::Save_52EAF0(int fd)
+void TRIBE_Building_Object::Save_52EAF0(int fd)
 {
     Save52EAF0* s = (Save52EAF0*)this;
     Save_533570(fd);
@@ -4391,7 +4391,7 @@ struct Own52EDA0 { char pad_00[0x102c]; T59C600Tech* tech_102c; };
 class Clr52EDA0 { public: void Clear_4058C0(); };
 static inline int Cnt52EDA0(AttachList627428* l) { if (!l) return 0; return l->count_4; }
 MATCH_FUNC(0x52EDA0)
-void C_vt627428::SetOwner_52EDA0(Owner531120* p)
+void TRIBE_Building_Object::SetOwner_52EDA0(Owner531120* p)
 {
     int i;
     if (object_state_48 == 2) {
@@ -4441,7 +4441,7 @@ void C_vt627428::SetOwner_52EDA0(Owner531120* p)
     else
         n = ((AttachList627428*)objects_24)->count_4;
     for (i = n - 1; i >= 0; i--)
-        M_530460((C_vt61CE24*)((AttachList627428*)objects_24)->array_0[i], -1.0f, -1.0f);
+        M_530460((RGE_Action_Object*)((AttachList627428*)objects_24)->array_0[i], -1.0f, -1.0f);
     for (i = Cnt52EDA0((AttachList627428*)objects_24) - 1; i >= 0; i--) {
         AttachUnit627428* u = (AttachUnit627428*)((AttachList627428*)objects_24)->array_0[i];
         u->VE4();
@@ -4452,7 +4452,7 @@ void C_vt627428::SetOwner_52EDA0(Owner531120* p)
 // 0x52EFF0 — vtable +0x50: id 0x11 casts the float value to the +0x35 byte,
 // otherwise dispatch both args to 0x5339E0.
 MATCH_FUNC(0x52EFF0)
-void C_vt627428::SetHp_52EFF0(float v, char id)
+void TRIBE_Building_Object::SetHp_52EFF0(float v, char id)
 {
     if (id != 0x11) {
         M_5339E0(*(int*)&v, id);
@@ -4464,7 +4464,7 @@ void C_vt627428::SetHp_52EFF0(float v, char id)
 // 0x52F7A0 — percent complete: 100 unless under construction (state 0)
 // with a nonzero build time (+0x17E).
 MATCH_FUNC(0x52F7A0)
-short C_vt627428::PercentDone_52F7A0()
+short TRIBE_Building_Object::PercentDone_52F7A0()
 {
     if (object_state_48)
         return 100;
@@ -4477,7 +4477,7 @@ short C_vt627428::PercentDone_52F7A0()
 // 0x52F7F0 — vtable +0x60: when the target matches the type's id set the
 // +0x40 slot, copy via 0x533A80, then bump 0x52F210 when +0x1C0 is set.
 MATCH_FUNC(0x52F7F0)
-void C_vt627428::Retype_52F7F0(void* src)
+void TRIBE_Building_Object::Retype_52F7F0(void* src)
 {
     Master627428* m = (Master627428*)master_08;
     if (sprite_10 == ((void*)m->field_1bc)) {
@@ -4492,7 +4492,7 @@ void C_vt627428::Retype_52F7F0(void* src)
 // 0x52F850 — vtable +0x80: type id 0x46 with a target cycles the target's
 // next animation frame through the +0x18 sprite slots, then base 0x48E940.
 MATCH_FUNC(0x52F850)
-void C_vt627428::Turn_52F850(int a1)
+void TRIBE_Building_Object::Turn_52F850(int a1)
 {
     if (master_08->id_10 == 0x46 && sprite_10) {
         short n = ((T52F850Sprite*)sprite_list_18)->GetNext(sprite_10) + 1;
@@ -4507,14 +4507,14 @@ void C_vt627428::Turn_52F850(int a1)
 // and redraw the ones still in a building. Re-reading +0x24 each iteration and
 // the 0x52EDA0 count helper give the original's list/register shape.
 MATCH_FUNC(0x5306F0)
-void C_vt627428::M_5306F0(int a1, int a2)
+void TRIBE_Building_Object::M_5306F0(int a1, int a2)
 {
     this->LeaveBuilding_5370E0(a1, a2);
     if ((unsigned char)a2) {
         for (int i = Cnt52EDA0((AttachList627428*)objects_24) - 1; i >= 0; i--) {
             AttachUnit627428* p = (AttachUnit627428*)((AttachList627428*)objects_24)->array_0[i];
             if (p->f0c->id_9c == a1) {
-                M_530460((C_vt61CE24*)p, -1.0f, -1.0f);
+                M_530460((RGE_Action_Object*)p, -1.0f, -1.0f);
                 if (p->f20) {
                     p->VE4();
                     p->V70();
@@ -4526,13 +4526,13 @@ void C_vt627428::M_5306F0(int a1, int a2)
 
 // 0x531B50 — vtable +0x2E0: is a1 a live player whose object is visible?
 MATCH_FUNC(0x531B50)
-int C_vt627428::IsVisiblePlayer_531B50(int a1)
+int TRIBE_Building_Object::IsVisiblePlayer_531B50(int a1)
 {
     if (master_08->cls_16 == 0x27
         && ((S535EC0Sub*)master_08)->field_1fa != -1
         && field_23C != 1
         && owner_0C->Vt_1c(a1)
-        && ((Vt1cItem627428*)((void**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[a1])
+        && ((Vt1cItem627428*)((void**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[a1])
                ->Vt_1c(owner_0C->id_9c))
         return 1;
     return 0;
@@ -4540,7 +4540,7 @@ int C_vt627428::IsVisiblePlayer_531B50(int a1)
 
 // 0x531F30 — vtable +0xCC: base init then clear attached state when set.
 MATCH_FUNC(0x531F30)
-void C_vt627428::M_531F30(int a1, int a2, int a3)
+void TRIBE_Building_Object::M_531F30(int a1, int a2, int a3)
 {
     ((T41A3F0Call*)this)->M_41A3F0(a1, a2, a3);
     if (field_249)
@@ -4551,7 +4551,7 @@ void C_vt627428::M_531F30(int a1, int a2, int a3)
 // object's footprint (2 * master radii), at least 0.1, scaled by
 // (gap / map width + 0.3) * a3 * 2 / a4.
 MATCH_FUNC(0x531F60)
-float C_vt627428::Cost_531F60(float x, float y, float a3, float a4)
+float TRIBE_Building_Object::Cost_531F60(float x, float y, float a3, float a4)
 {
     Master627428* m;
     float dx = x - world_x_38;
@@ -4570,7 +4570,7 @@ float C_vt627428::Cost_531F60(float x, float y, float a3, float a4)
     float d = (float)sqrt(dy * dy + dx * dx);
     if (d < 0.1f)
         d = 0.1f;
-    return (d / (float)((C_vt62D238*)owner_0C->map_8c)->map_34->width + 0.3f) * d * a3 * 2.0f / a4;
+    return (d / (float)((RGE_Game_World*)owner_0C->map_8c)->map_34->width + 0.3f) * d * a3 * 2.0f / a4;
 }
 
 // T532C10Proto — object type view: blocked test (slot +0x24), radii +0x34/+0x38.
@@ -4612,11 +4612,11 @@ static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
 // x0/x3 and y0/y1 separately and shares only x1=x2, y2=y3; every spelling tried CSEs or copy-propagates
 // differently, which also moves slots (orig list: ry y0 rx i x0 x3 y2 y1 x1 x2 .. y3; ours rx y0 ry
 // i y2 x3 x0 ..: x0 needs +2 refs, y2 -1). (2) Ext_532030 operand order (x0 added before rx).
-static inline float AcG532030_15(C_vt627428* p) { return p->world_x_38; }
-static inline float AcG532030_16(C_vt627428* p) { return p->world_y_3c; }
+static inline float AcG532030_15(TRIBE_Building_Object* p) { return p->world_x_38; }
+static inline float AcG532030_16(TRIBE_Building_Object* p) { return p->world_y_3c; }
 // 2026-12-21 wave 6 (114 -> 101: three world_x_38/world_y_3c reads through inline accessors; E5's accgreedy).
 WIP_FUNC(0x532030)
-char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
+char TRIBE_Building_Object::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
     int f0 = 0, f1 = 0, f2 = 0, f3 = 0;
     int cnt;
@@ -4634,7 +4634,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
     float tmp2 = y3 = world_y_3c - (ry + py);
     y2 = tmp2;
     x3 = world_x_38 - (rx + px);
-#define W_532030 ((C_vt62D238*)owner_0C->map_8c)
+#define W_532030 ((RGE_Game_World*)owner_0C->map_8c)
     if (W_532030->FindObj_5EA2C0(-1, 0x1b, (int)x0, (int)(y0 - 1.0f), &cnt, 0) != -1
         && W_532030->FindObj_5EA2C0(-1, 0x1b, (int)(x0 + 1.0f), (int)y0, &cnt, 0) != -1)
         f0 = 1;
@@ -4752,7 +4752,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 
 // 0x532C10 — (x, y) is free for type p (its +0x24 blocked test): copy it out.
 MATCH_FUNC(0x532C10)
-char C_vt627428::SpotFree_532C10(T532C10Proto* p, float x, float y, float* ox, float* oy)
+char TRIBE_Building_Object::SpotFree_532C10(T532C10Proto* p, float x, float y, float* ox, float* oy)
 {
     if (!p->Blocked_24(owner_0C, x, y, 0, 1, 1, 1, 0, 0, 1, 0, 0)) {
         *ox = x;
@@ -4764,7 +4764,7 @@ char C_vt627428::SpotFree_532C10(T532C10Proto* p, float x, float y, float* ox, f
 
 // 0x532B80 — try (x, y), then y-dy, x+dx, y+dy (cumulative) for a free spot of type p.
 MATCH_FUNC(0x532B80)
-char C_vt627428::FindSpot_532B80(T532C10Proto* p, float x, float y, float dx, float dy, float* ox, float* oy)
+char TRIBE_Building_Object::FindSpot_532B80(T532C10Proto* p, float x, float y, float dx, float dy, float* ox, float* oy)
 {
     for (int i = 0; i < 4; i++) {
         switch (i) {
@@ -4789,7 +4789,7 @@ char C_vt627428::FindSpot_532B80(T532C10Proto* p, float x, float y, float dx, fl
 
 // 0x532C60 — set the +0x249 flag and notify the owner's list.
 MATCH_FUNC(0x532C60)
-void C_vt627428::M_532C60(unsigned char v)
+void TRIBE_Building_Object::M_532C60(unsigned char v)
 {
     if (v == field_249)
         return;
@@ -4807,10 +4807,10 @@ void C_vt627428::M_532C60(unsigned char v)
 // same object's 0x434BF0 with a1.
 #include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x533A60)
-void C_vt627428::M_533A60(int a1)
+void TRIBE_Building_Object::M_533A60(int a1)
 {
     this->M_537C90();
-    ((C_vt61E328*)this)->M_434BF0(a1);
+    ((RGE_Combat_Object*)this)->M_434BF0(a1);
 }
 
 // 0x536B20 / 0x536BE0 — repair by amount (base 0x52B3A0) for building /
@@ -4829,7 +4829,7 @@ struct M536B20 {
 };
 class Own536B20 { public: char CanMake_59F980(short id, float n, int a3); };
 MATCH_FUNC(0x536B20)
-char C_vt627428::Repair_536B20(float amount)
+char TRIBE_Building_Object::Repair_536B20(float amount)
 {
     M536B20* m = (M536B20*)master_08;
     short c = m->class_16;
@@ -4847,7 +4847,7 @@ char C_vt627428::Repair_536B20(float amount)
 }
 
 MATCH_FUNC(0x536BE0)
-char C_vt627428::Repair_536BE0(float amount, Own536B20* payer, int a3)
+char TRIBE_Building_Object::Repair_536BE0(float amount, Own536B20* payer, int a3)
 {
     M536B20* m = (M536B20*)master_08;
     short c = m->class_16;
@@ -4868,7 +4868,7 @@ char C_vt627428::Repair_536BE0(float amount, Own536B20* payer, int a3)
 // the type's cost scaled by the damaged fraction; owner 0x59F7F0)?
 class Own536CA0 { public: char CanAfford_59F7F0(short id, int a2, float n, int a4, int a5, int a6); };
 MATCH_FUNC(0x536CA0)
-int C_vt627428::CanAffordRepair_536CA0()
+int TRIBE_Building_Object::CanAffordRepair_536CA0()
 {
     Master627428* m = (Master627428*)master_08;
     float hp = m->hp_2a;
@@ -4878,7 +4878,7 @@ int C_vt627428::CanAffordRepair_536CA0()
 
 // 0x536FF0 — grouped id switch: 2->0, 1->1, 0x38->2, 3->3, 0->4, else -1.
 MATCH_FUNC(0x536FF0)
-int C_vt627428::GroupId_536FF0(int a1)
+int TRIBE_Building_Object::GroupId_536FF0(int a1)
 {
     switch (a1) {
     case 2:
@@ -4898,7 +4898,7 @@ int C_vt627428::GroupId_536FF0(int a1)
 
 // 0x537090 — inverse of 0x536FF0: 0->2, 1->1, 2->0x38, 3->3, 4->0, else -1.
 MATCH_FUNC(0x537090)
-int C_vt627428::GroupIdInv_537090(int a1)
+int TRIBE_Building_Object::GroupIdInv_537090(int a1)
 {
     switch (a1) {
     case 0:
@@ -4921,7 +4921,7 @@ int C_vt627428::GroupIdInv_537090(int a1)
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
 extern float g_627c0c;  // 2.5f
 MATCH_FUNC(0x5371A0)
-float C_vt627428::GatherRate_5371A0()
+float TRIBE_Building_Object::GatherRate_5371A0()
 {
     float r = g_61C584;
     Master627428* m = (Master627428*)master_08;
@@ -4960,7 +4960,7 @@ float C_vt627428::GatherRate_5371A0()
 // 0x537290 / 0x5372E0 — for gatherer classes (0, 0x2C, 4, 0x24) and v > 0,
 // add / subtract this object's 0x5371A0 rate divided by v into *acc.
 MATCH_FUNC(0x537290)
-void C_vt627428::AddRate_537290(float* acc, float v)
+void TRIBE_Building_Object::AddRate_537290(float* acc, float v)
 {
     short c = master_08->cls_16;
     if ((c == 0 || c == 0x2c || c == 4 || c == 0x24) && v > 0.0)
@@ -4968,7 +4968,7 @@ void C_vt627428::AddRate_537290(float* acc, float v)
 }
 
 MATCH_FUNC(0x5372E0)
-void C_vt627428::SubRate_5372E0(float* acc, float v)
+void TRIBE_Building_Object::SubRate_5372E0(float* acc, float v)
 {
     short c = master_08->cls_16;
     if ((c == 0 || c == 0x2c || c == 4 || c == 0x24) && v > g_61C584)
@@ -4977,7 +4977,7 @@ void C_vt627428::SubRate_5372E0(float* acc, float v)
 
 // 0x537B30 — vtable +0xA8: reset +0x184 then base update with four args.
 MATCH_FUNC(0x537B30)
-void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
+void TRIBE_Building_Object::M_537B30(int a1, int a2, int a3, int a4)
 {
     field_184 = 0;
     ((T408200Call*)this)->MoveTo_408200(a1, a2, a3, a4);
@@ -4986,7 +4986,7 @@ void C_vt627428::M_537B30(int a1, int a2, int a3, int a4)
 // 0x537770 — ask the +0x130 action list for code 0x85.
 class T537770Call { public: bool HasActionType_4060B0(int a); };
 MATCH_FUNC(0x537770)
-bool C_vt627428::M_537770()
+bool TRIBE_Building_Object::M_537770()
 {
     return ((T537770Call*)acts_130)->HasActionType_4060B0(0x85);
 }
@@ -4995,13 +4995,13 @@ bool C_vt627428::M_537770()
 // target then check sqrt(dx^2+dy^2) minus both masters' +0x34 radii against
 // g_61d23c (below -> fail).
 MATCH_FUNC(0x537790)
-bool C_vt627428::M_537790(unsigned char id, void* a2)
+bool TRIBE_Building_Object::M_537790(unsigned char id, void* a2)
 {
     Master627428* m = (Master627428*)master_08;
     if (id != m->f1b0)
         return 0;
     if (id == 3 && a2) {
-        C_vt627094* o = (C_vt627094*)a2;
+        RGE_Static_Object* o = (RGE_Static_Object*)a2;
         float dx = o->world_x_38 - world_x_38;
         float dy = o->world_y_3c - world_y_3c;
         float d = (float)sqrt((float)(dx * dx + dy * dy));
@@ -5019,19 +5019,19 @@ bool C_vt627428::M_537790(unsigned char id, void* a2)
 // stance/owner gates and the final six-argument relay to base 0x408370.
 class T548220 {
 public:
-    T548220(C_vt627428* owner, int a2);
+    T548220(TRIBE_Building_Object* owner, int a2);
     ~T548220();
     char pad_00[0x48];
 };
 MATCH_FUNC(0x537880)
-void C_vt627428::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6)
+void TRIBE_Building_Object::M_537880(void* a1, float a2, float a3, float a4, int a5, int a6)
 {
     if (master_08->cls_16 == 0x36) {
         Obj406170* o = ((T406170*)acts_130)->M_406170();
         if (o != 0 && (o->id_4 == 0x7d || o->id_4 == 0x7c))
             return;
     }
-    C_vt627094* t = (C_vt627094*)a1;
+    RGE_Static_Object* t = (RGE_Static_Object*)a1;
     if (t != 0) {
         if (owner_0C->F_48F970() != 1 ||
             owner_0C->Vt_1c(t->owner_0C->id_9c) != 0)
@@ -5085,7 +5085,7 @@ AFTER:
     } else {
         field_184 = 0;
     }
-    this->C_vt61CE24::Order_408370(a1, a2, a3, a4, a5, a6);
+    this->RGE_Action_Object::Order_408370(a1, a2, a3, a4, a5, a6);
 }
 
 // 0x537C90 — refresh field_08 from the owner's +0x74 type table indexed by the
@@ -5100,7 +5100,7 @@ public:
     virtual void Vt_00(int a);
 };
 MATCH_FUNC(0x537C90)
-void C_vt627428::M_537C90()
+void TRIBE_Building_Object::M_537C90()
 {
 #ifndef MATCHED_NATIVE
     if (field_195) {
@@ -5119,17 +5119,17 @@ void C_vt627428::M_537C90()
 // 0x540790) as the only entry of the +0x130 list.
 class T5377F0Act {
 public:
-    T5377F0Act(C_vt627428* unit, void* target);
+    T5377F0Act(TRIBE_Building_Object* unit, void* target);
     char pad_00[0x40];
 };
 struct M5377F0 { char pad_00[0x1b0]; unsigned char kind_1b0; };
 MATCH_FUNC(0x5377F0)
-char C_vt627428::Guard_5377F0(void* target)
+char TRIBE_Building_Object::Guard_5377F0(void* target)
 {
     if (((M5377F0*)master_08)->kind_1b0 == 3 && target) {
         T5377F0Act* a = new T5377F0Act(this, target);
         acts_130->Clear_4058C0();
-        ((C_vt61CAB4*)acts_130)->Prepend_405F00(a);
+        ((RGE_Action_List*)acts_130)->Prepend_405F00(a);
     }
     return 0;
 }
@@ -5143,11 +5143,11 @@ public:
 };
 class T54C740 {
 public:
-    T54C740(C_vt627428* unit, int a2);
+    T54C740(TRIBE_Building_Object* unit, int a2);
     char pad_00[0x44];
 };
 MATCH_FUNC(0x537CD0)
-void C_vt627428::M_537CD0(int a1)
+void TRIBE_Building_Object::M_537CD0(int a1)
 {
     acts_130->Clear_4058C0();
     T54C740* n = new T54C740(this, a1);
@@ -5161,7 +5161,7 @@ void C_vt627428::M_537CD0(int a1)
 class T538150Obj { public: char pad_00[4]; int id_04; char pad_08[0x38 - 8]; float field_38, field_3c; };
 class T538150AI { public: int M_419F60(); };
 MATCH_FUNC(0x538150)
-char C_vt627428::Alert_538150(unsigned char prio)
+char TRIBE_Building_Object::Alert_538150(unsigned char prio)
 {
     if (field_184) {
         if (prio > (unsigned char)field_184)
@@ -5184,7 +5184,7 @@ char C_vt627428::Alert_538150(unsigned char prio)
 }
 
 MATCH_FUNC(0x538200)
-void C_vt627428::Resume_538200()
+void TRIBE_Building_Object::Resume_538200()
 {
     if (field_184) {
         int id = field_188;
@@ -5213,7 +5213,7 @@ struct S537150Target {
     short count_60;               // +0x60
 };
 MATCH_FUNC(0x537150)
-void C_vt627428::M_537150()
+void TRIBE_Building_Object::M_537150()
 {
     if (master_08->cls_16 != 0x28)
         return;
@@ -5240,14 +5240,14 @@ struct S537710Master {
 class T41A820Call { public: void Remove_41A820(void* p); };
 class T48CAE0Call { public: void SetGraphic_48CAE0(int a1); };
 MATCH_FUNC(0x537710)
-void C_vt627428::M_537710(int a1)
+void TRIBE_Building_Object::M_537710(int a1)
 {
 #ifndef MATCHED_NATIVE
     if (((int)this->sprite_10) == a1)
         return;
     if (overlayShown_19D) {
         int idx = ((S537710Master*)master_08)->f1ac;
-        C_vt622368* o = owner_0c;
+        RGE_Player* o = owner_0c;
         void* p = ((void**)o->world_8c->sprites_44)[idx];
         ((T41A820Call*)sprite_list_18)->Remove_41A820(p);
         overlayShown_19D = 0;
@@ -5261,7 +5261,7 @@ void C_vt627428::M_537710(int a1)
 // 0x537B60 — what the +0x130 action object reports: store its +4 id into a,
 // else 0; cases 0x66/0x67 pass (b,c,0,0), 0x7b-0x7d pass c; default fails.
 MATCH_FUNC(0x537B60)
-int C_vt627428::M_537B60(short* a, short* b, short* c, int d, int e)
+int TRIBE_Building_Object::M_537B60(short* a, short* b, short* c, int d, int e)
 {
     *b = -1;
     *c = 0;
@@ -5299,7 +5299,7 @@ public:
 };
 
 MATCH_FUNC(0x52DBA0)
-char C_vt627428::M_52DBA0(float a1)
+char TRIBE_Building_Object::M_52DBA0(float a1)
 {
     Master627428* m = (Master627428*)master_08;
     int hp = m->hp_2a;
@@ -5317,7 +5317,7 @@ char C_vt627428::M_52DBA0(float a1)
 // four +0x1C8 parts are repaired too, then the payer pays for the hit
 // points actually restored (2 = cannot afford).
 MATCH_FUNC(0x52DC20)
-char C_vt627428::Repair_52DC20(float amount, Own536B20* payer, int a3)
+char TRIBE_Building_Object::Repair_52DC20(float amount, Own536B20* payer, int a3)
 {
     Master627428* m = (Master627428*)master_08;
     short c = m->class_16;
@@ -5328,7 +5328,7 @@ char C_vt627428::Repair_52DC20(float amount, Own536B20* payer, int a3)
         return field_1c4->Slot_370(amount, payer, 1);
     for (int i = 0; i < 4; i++)
         if (table[i])
-            ((C_vt627844*)table[i])->Slot_370(amount, payer, 0);
+            ((TRIBE_Combat_Object*)table[i])->Slot_370(amount, payer, 0);
     int hp = master_08->hit_points_2a;
     float fhp = (float)hp;
     if (amount + hp_30 > fhp)
@@ -5340,7 +5340,7 @@ char C_vt627428::Repair_52DC20(float amount, Own536B20* payer, int a3)
 
 // 0x52F840 — vtable +0x2F4: facing sync unless the subtype excludes it.
 MATCH_FUNC(0x52F840)
-void C_vt627428::M_52F840()
+void TRIBE_Building_Object::M_52F840()
 {
     if (master_08->cls_16 == 0x1b)
         return;
@@ -5356,7 +5356,7 @@ public:
     virtual void Set_88(int a, float b);                              // +0x88
 };
 MATCH_FUNC(0x52DA70)
-void C_vt627428::M_52DA70()
+void TRIBE_Building_Object::M_52DA70()
 {
     for (int i = 0; i < 3; i++) {
         unsigned char* u = (unsigned char*)master_08;
@@ -5374,7 +5374,7 @@ void C_vt627428::M_52DA70()
 // +0x78) and re-reads [this+8] each iteration; ours uses i<3 with a cached
 // unit base. Tried: array fields, pointer loop, re-read unit.
 MATCH_FUNC(0x52DB00)
-void C_vt627428::NotifyAttrs_52DB00()
+void TRIBE_Building_Object::NotifyAttrs_52DB00()
 {
     for (int i = 0; i < 3; i++) {
         unsigned char* u = (unsigned char*)master_08;
@@ -5386,12 +5386,12 @@ void C_vt627428::NotifyAttrs_52DB00()
 // 0x52DB60 — vtable +0x37C when alive, base 0x408030, then drop the
 // map-cell registration (owner +0x90, 0x45DAB0).
 MATCH_FUNC(0x52DB60)
-void C_vt627428::M_52DB60()
+void TRIBE_Building_Object::M_52DB60()
 {
 #ifndef MATCHED_NATIVE
     if (object_state_48 == 2)
         this->Slot_37C();
-    C_vt61CE24::Kill_408030();
+    RGE_Action_Object::Kill_408030();
     ((Map52F480*)owner_0c->field_90)->Remove_45DAB0(this);
     field_254 = 0;
 #endif
@@ -5400,7 +5400,7 @@ void C_vt627428::M_52DB60()
 // 0x52EA20 — vtable +0xF0: reveal around this object. The `!(..) ? 1 : a4`
 // ternary gives the original's `mov eax,1; je` (an if/assign keeps x in edi).
 MATCH_FUNC(0x52EA20)
-void C_vt627428::Reveal_52EA20(void* p, char area, int a3, int a4)
+void TRIBE_Building_Object::Reveal_52EA20(void* p, char area, int a3, int a4)
 {
     if (field_251) {
         C_vt621200* u = master_08;
@@ -5415,7 +5415,7 @@ void C_vt627428::Reveal_52EA20(void* p, char area, int a3, int a4)
 
 // 0x52EA90 — vtable +0xF4: drop this object's visibility.
 MATCH_FUNC(0x52EA90)
-void C_vt627428::Unreveal_52EA90(void* p, char area, int a3, int a4)
+void TRIBE_Building_Object::Unreveal_52EA90(void* p, char area, int a3, int a4)
 {
     int x;
     if (field_251) {
@@ -5459,7 +5459,7 @@ MATCH_FUNC(0x532EB0)
 U_532EB0::~U_532EB0()
 {
     M_537C90();
-    sub_532F10((C_vt627428*)this, -1.0f);
+    sub_532F10((TRIBE_Building_Object*)this, -1.0f);
 }
 
 // ---- batch 18 (u1): 0x627428 / 0x627844 bodies ----
@@ -5475,7 +5475,7 @@ public:
 // Copy loop SIB order ([index+base]): a named field pointer `pp` with
 // id 8 (3 dead pads) keys the load below the index temp (SIB rule).
 MATCH_FUNC(0x530AD0)
-void C_vt627428::AddCarried_530AD0(short type, short amt)
+void TRIBE_Building_Object::AddCarried_530AD0(short type, short amt)
 {
     if (carriedTotal_1E4 >= 15) {
         g_6645c4->Notify_40(0x84, owner_0C->id_9c, type, 0, 0);
@@ -5528,7 +5528,7 @@ public:
     int Progress_547130(short* b, short* c, int d, int e);
 };
 MATCH_FUNC(0x531380)
-int C_vt627428::M_531380(short* b, short* c)
+int TRIBE_Building_Object::M_531380(short* b, short* c)
 {
     *b = -1;
     *c = 0;
@@ -5570,12 +5570,12 @@ struct Map531470 {
 // the store falling into the exit shared with the first return; goto store/change orderings,
 // `? :` condition, explicit returns: 17 (or 21); if/else arms with three calls: 16 (other layout).
 WIP_FUNC(0x531470)
-void C_vt627428::M_531470(char terrain)
+void TRIBE_Building_Object::M_531470(char terrain)
 {
     if (g_6645c4->gameMode_1D8 == 7 && master_08->id_10 != 0x32)
         return;
-    C_vt62D238* w = (C_vt62D238*)owner_0C->map_8c;
-    C_vt622368* p = w->players_4c[w->curr_player_94];
+    RGE_Game_World* w = (RGE_Game_World*)owner_0C->map_8c;
+    RGE_Player* p = w->players_4c[w->curr_player_94];
     if (terrain == 8 && p != owner_0c)
         terrain = 0x1b;
     unsigned char v;
@@ -5605,7 +5605,7 @@ struct Tile531960 {
     char pad_00[0xd];
     unsigned char count_d;     // +0x0D
     char pad_0e[0x14 - 0xe];
-    C_vt627428** objs_14;      // +0x14
+    TRIBE_Building_Object** objs_14;      // +0x14
     char pad_18[0x1c - 0x18];
 };
 struct Map531960 {
@@ -5617,7 +5617,7 @@ struct Map531960 {
     Tile531960** rows;         // +8E8C
 };
 MATCH_FUNC(0x531960)
-void C_vt627428::M_531960()
+void TRIBE_Building_Object::M_531960()
 {
     C_vt621200* m = master_08;
     int x0 = (int)(world_x_38 - m->radius_x_34) - 5;
@@ -5626,7 +5626,7 @@ void C_vt627428::M_531960()
     fx += world_x_38;
     int x1 = (int)fx + 5;
     int y1 = (int)(m->radius_y_38 + world_y_3c) + 5;
-    Map531960* map = (Map531960*)((C_vt62D238*)owner_0C->map_8c)->map_34;
+    Map531960* map = (Map531960*)((RGE_Game_World*)owner_0C->map_8c)->map_34;
     int w = map->width_8;
     int h = map->height_c;
     Tile531960** rows = map->rows;
@@ -5642,7 +5642,7 @@ void C_vt627428::M_531960()
         for (int x = x0; x <= x1; x++) {
             Tile531960* t = &rows[y][x];
             for (int i = 0; i < t->count_d; i++) {
-                C_vt627428* u = t->objs_14[i];
+                TRIBE_Building_Object* u = t->objs_14[i];
                 Master627428* um = (Master627428*)u->master_08;
                 if (um->kind_4 == 0x50 && u->field_21D) {
                     float dx = u->world_x_38 - world_x_38;
@@ -5744,7 +5744,7 @@ U_532DE0::U_532DE0(int a1, int a2, int a3)
 struct Res532F10 { char pad_00[0x94]; float f94; char pad_98[0xa0 - 0x98]; float fa0; };
 struct Own532F10 { char pad_00[0xa8]; Res532F10* res_a8; };
 MATCH_FUNC(0x532F10)
-void __cdecl sub_532F10(C_vt627428* u, float f)
+void __cdecl sub_532F10(TRIBE_Building_Object* u, float f)
 {
     switch (u->master_08->cls_16) {
     case 2: case 4: case 19: case 20: case 21:
@@ -5760,15 +5760,15 @@ void __cdecl sub_532F10(C_vt627428* u, float f)
 
 // 0x537610 / 0x537690 — hand this building's work rate (0x5371A0) to every
 // attached object of kind 0x46 through 0x5372E0 / 0x537290.
-struct List537610 { C_vt627428** arr; int count; };
+struct List537610 { TRIBE_Building_Object** arr; int count; };
 MATCH_FUNC(0x537610)
-void C_vt627428::M_537610()
+void TRIBE_Building_Object::M_537610()
 {
-    if (objects_24 && ((C_vt620E50*)master_08)->reload_time_140 > g_61C584) {
+    if (objects_24 && ((RGE_Master_Combat_Object*)master_08)->reload_time_140 > g_61C584) {
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
-                C_vt627428* it = ((List537610*)objects_24)->arr[i];
+                TRIBE_Building_Object* it = ((List537610*)objects_24)->arr[i];
                 if (it->master_08->type_04 == 0x46)
                     it->SubRate_5372E0(&field_198, v);
             }
@@ -5777,13 +5777,13 @@ void C_vt627428::M_537610()
 }
 
 MATCH_FUNC(0x537690)
-void C_vt627428::M_537690()
+void TRIBE_Building_Object::M_537690()
 {
-    if (objects_24 && ((C_vt620E50*)master_08)->reload_time_140 > g_61C584) {
+    if (objects_24 && ((RGE_Master_Combat_Object*)master_08)->reload_time_140 > g_61C584) {
         float v = GatherRate_5371A0();
         if (v > g_61C584) {
             for (int i = 0; i < ((List537610*)objects_24)->count; i++) {
-                C_vt627428* it = ((List537610*)objects_24)->arr[i];
+                TRIBE_Building_Object* it = ((List537610*)objects_24)->arr[i];
                 if (it->master_08->type_04 == 0x46)
                     it->AddRate_537290(&field_198, v);
             }
@@ -5810,7 +5810,7 @@ public:
 #include "app/C_vt61D890.hpp"   // unit AI (stance 0x4174A0)
 class B435DF0 { public: void SetType_435DF0(M533A80* t); };
 MATCH_FUNC(0x533A80)
-void C_vt627428::SetType_533A80(M533A80* t)
+void TRIBE_Building_Object::SetType_533A80(M533A80* t)
 {
     int snd = ((M533A80*)master_08)->sound_1b4;
     if (snd && objects_24 && objects_24->count_4 > 0) {
@@ -5849,11 +5849,11 @@ struct M533B00 {
     int sound_1b4;                // +0x1B4
 };
 MATCH_FUNC(0x533B00)
-void C_vt627428::SetState_533B00(unsigned char state)
+void TRIBE_Building_Object::SetState_533B00(unsigned char state)
 {
     if (master_08->id_10 == 0x80 && attribute_amount_held_44 > g_61c584 && state >= 3 && (unsigned char)object_state_48 <= 2)
         ((Vt531120*)this)->V_5C(owner_0C->types_74[0xcc]);
-    if (!((C_vt62D238*)owner_0C->map_8c)->game_state_29) {
+    if (!((RGE_Game_World*)owner_0C->map_8c)->game_state_29) {
         if (state < 3)
             goto base;
         if ((unsigned char)object_state_48 <= 2 && master_08->cls_16 == 1) {
@@ -5875,37 +5875,37 @@ void C_vt627428::SetState_533B00(unsigned char state)
         if (master_08->cls_16 == 0x2b) {
             switch (master_08->id_10) {
             case 0x11e:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x11d, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x11d, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x12c:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x11f, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x11f, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x12d:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x120, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x120, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x12e:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x121, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x121, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x12f:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x122, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x122, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x130:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x124, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x124, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x131:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x126, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x126, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x132:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x127, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x127, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x133:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x128, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x128, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x134:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x129, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x129, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             case 0x135:
-                ((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x12a, world_x_38, world_y_3c, world_z_40, 0);
+                ((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]->Vt_A4(0x12a, world_x_38, world_y_3c, world_z_40, 0);
                 break;
             }
         }
@@ -5940,7 +5940,7 @@ void C_vt627428::SetState_533B00(unsigned char state)
         }
     }
 base:
-    this->C_vt627094::SetState_52AC50(state);
+    this->RGE_Static_Object::SetState_52AC50(state);
 }
 
 // 0x533FF0 — take damage (C_vt627844 slot +0x78): a facing (0x48CBC0
@@ -5976,20 +5976,20 @@ public:
 };
 class AI533FF0 { public: int M_4175B0(); };
 MATCH_FUNC(0x533FF0)
-void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61E328* a5, int a6)
+void TRIBE_Building_Object::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, RGE_Combat_Object* a5, int a6)
 {
     float sum = 0.0f;
     float old = hp_30;
     if (hp_30 < 1.0)
         return;
-    C_vt627428* att = (C_vt627428*)a5;
+    TRIBE_Building_Object* att = (TRIBE_Building_Object*)a5;
     if (((M533FF0*)master_08)->f1b0 == 1 && !acts_130->M_4060A0()) {
-        float d = this->Diff_48CBC0((C_vt61CE24*)a5, 0, 0);
+        float d = this->Diff_48CBC0((RGE_Action_Object*)a5, 0, 0);
         if (d > -1.2 && d < 1.2) {
             a3 = a3 * 0.66f;
             int s = ((M533FF0*)master_08)->snd_1ac;
             if (s >= 0) {
-                void* snd = ((void**)((C_vt62D238*)owner_0C->map_8c)->sprites_44)[s];
+                void* snd = ((void**)((RGE_Game_World*)owner_0C->map_8c)->sprites_44)[s];
                 if (snd) {
                     if (!((Spr533FF0*)sprite_list_18)->Has_41AC30(snd)) {
                         ((Spr533FF0*)sprite_list_18)->Play_41A760(snd, 0x3c, 0, 0, facet_35);
@@ -6002,7 +6002,7 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
     }
     if (((M533FF0*)master_08)->f1b0 == 2 && ai_int_6c && ((AI533FF0*)unit_ai_6c)->M_4175B0() &&
         !acts_130->M_4060A0() && ((M533FF0*)att->master_08)->field_134 < 0.2f) {
-        float d = this->Diff_48CBC0((C_vt61CE24*)a5, 0, 0);
+        float d = this->Diff_48CBC0((RGE_Action_Object*)a5, 0, 0);
         if (d > -1.2 && d < 1.2) {
             float dmg = ((Vt531120*)this)->V10C(att);
             if (att->master_08->type_04 == 0x46 && att->M_537770())
@@ -6013,12 +6013,12 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
                 a3 = 0.0f;
         }
     }
-    ((C_vt61E328*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
+    ((RGE_Combat_Object*)this)->Damage_4355E0(a1, a2, a3, a4, a5, 1);
     if (hp_30 < 1.0) {
         if (!this->M_407BD0(att->master_08->cls_16))
             this->SetAttr_52B350(0.0f, 0, 1);
         if (master_08->id_10 == 0x252 && owner_0C->id_9c)
-            this->ChangeOwner_408960((C_vt622368*)(((Owner531120**)((C_vt62D238*)owner_0C->map_8c)->players_4c)[0]));
+            this->ChangeOwner_408960((RGE_Player*)(((Owner531120**)((RGE_Game_World*)owner_0C->map_8c)->players_4c)[0]));
     }
     if (old - hp_30 < 1.0)
         hp_30 = old - g_61c598;
@@ -6066,7 +6066,7 @@ void C_vt627428::Damage_533FF0(int a1, int a2, float a3, Owner531120* a4, C_vt61
 #endif
 
 MATCH_FUNC(0x537510)
-void C_vt627428::Attach_537510(C_vt627428* o)
+void TRIBE_Building_Object::Attach_537510(TRIBE_Building_Object* o)
 {
     if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
@@ -6081,7 +6081,7 @@ void C_vt627428::Attach_537510(C_vt627428* o)
 }
 
 MATCH_FUNC(0x537590)
-void C_vt627428::Detach_537590(C_vt627428* o)
+void TRIBE_Building_Object::Detach_537590(TRIBE_Building_Object* o)
 {
     if (o->master_08->type_04 == 0x46) {
         float v = GatherRate_5371A0();
@@ -6099,9 +6099,9 @@ void C_vt627428::Detach_537590(C_vt627428* o)
 // building we are garrisoned in when its owner is a1.
 #include "ui/C_pnl_inp.hpp"
 MATCH_FUNC(0x5370E0)
-void C_vt627428::LeaveBuilding_5370E0(int a1, int a2)
+void TRIBE_Building_Object::LeaveBuilding_5370E0(int a1, int a2)
 {
-    ((C_pnl_inp*)this)->M_408050(a1, a2);
+    ((TInputPanel*)this)->M_408050(a1, a2);
     if ((unsigned char)a2 && inside_obj_20 && inside_obj_20->owner_0C->id_9c == a1
         && inside_obj_20->master_08->type_04 == 0x50) {
         ((T530460Call*)inside_obj_20)->M_530460((AttachUnit627428*)this, -1.0f, -1.0f);
@@ -6123,7 +6123,7 @@ public:
     short f10;                 // +0x10
 };
 MATCH_FUNC(0x537C50)
-int C_vt627428::M_537C50()
+int TRIBE_Building_Object::M_537C50()
 {
     if (field_195)
         return 1;
@@ -6148,21 +6148,21 @@ int C_vt627428::M_537C50()
 class T530770Type {
 public:
     VS627428(a0) VS627428(a1) VS627428(a2) VS627428(a3) VS627428(a4) VS627428(a5) VS627428(a6)
-    virtual C_vt61CE24* Make_1c(void* owner, float x, float y, float z);  // +0x1C
+    virtual RGE_Action_Object* Make_1c(void* owner, float x, float y, float z);  // +0x1C
 };
-struct T530770Game { char pad_00[0x41c]; C_vt62D238* world_41c; };
-extern C_vt61CE24* g_74098c;
+struct T530770Game { char pad_00[0x41c]; RGE_Game_World* world_41c; };
+extern RGE_Action_Object* g_74098c;
 class T538140Call { public: void M_538140(); };
-static inline T530770Type* Type530770(C_vt62D238* w, short id) { return ((T530770Type**)w->players_4c[0]->masters_74)[id]; }
+static inline T530770Type* Type530770(RGE_Game_World* w, short id) { return ((T530770Type**)w->players_4c[0]->masters_74)[id]; }
 // W10: typed cost[i] with .type read twice (no r local) gives the original
 // loop shape; computing t directly from g_6645c4 while keeping the local w for
 // Make_1c's first arg stops the list_4c[0] CSE and gives the original reload.
 MATCH_FUNC(0x530770)
-void C_vt627428::M_530770()
+void TRIBE_Building_Object::M_530770()
 {
     short id = *(short*)((char*)master_08 + 0x20c);
     if (id != -1 && !field_1A4) {
-        C_vt62D238* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_6645c4->world_41C;
         T530770Type* t = ((T530770Type**)g_6645c4->world_41C->players_4c[0]->masters_74)[id];
         if (t) {
             g_74098c = t->Make_1c(w->players_4c[0], world_x_38, world_y_3c, world_z_40);
@@ -6174,13 +6174,13 @@ void C_vt627428::M_530770()
                         if (k != -1) {
                             short v = (short)(((Master627428*)master_08)->cost[i].amount * 0.3f + 0.5f);
                             total += v;
-                            ((C_vt627844*)g_74098c)->carried_170[k] = v;
+                            ((TRIBE_Combat_Object*)g_74098c)->carried_170[k] = v;
                         }
                     }
                 }
                 if (total > 0) {
                     g_74098c->Set_52B330(12, (float)total);
-                    ((C_vt627844*)g_74098c)->Slot_360();
+                    ((TRIBE_Combat_Object*)g_74098c)->Slot_360();
                     ((T538140Call*)this)->M_538140();
                     return;
                 }
@@ -6201,10 +6201,10 @@ void C_vt627428::M_530770()
 // (x + 1)*c (fadd before fmul), the literal/global pair keeps fmul, fadd.
 class T436D50Call { public: float M_436D50(float a1, float a2, float a3); };
 MATCH_FUNC(0x5308A0)
-float C_vt627428::M_5308A0(float a1, float a2, float a3)
+float TRIBE_Building_Object::M_5308A0(float a1, float a2, float a3)
 {
     if (tile_1c != 0 && field_1c4 == 0) {
-        ((C_vt62D238*)owner_0C->map_8c)->map_34->Place_47CB80(
+        ((RGE_Game_World*)owner_0C->map_8c)->map_34->Place_47CB80(
             (int)(world_x_38 - master_08->radius_x_34),
             (int)(world_y_3c - master_08->radius_y_38),
             (int)(world_x_38 + master_08->radius_x_34 - g_61c950),
@@ -6218,8 +6218,8 @@ float C_vt627428::M_5308A0(float a1, float a2, float a3)
         int y0 = (int)(world_y_3c - master_08->radius_y_38);
         int x1 = (int)(world_x_38 + master_08->radius_x_34 - g_61c950);
         int y1 = (int)(master_08->radius_y_38 + world_y_3c - g_61c950);
-        ((C_vt62D238*)owner_0C->map_8c)->map_34->Place_47C990(cx, cy, x0, y0, x1, y1);
-        field_160 = (char)((C_vt62D238*)owner_0C->map_8c)->map_34->AddExtent_47CDF0(cx, cy, x0, y0, x1, y1);
+        ((RGE_Game_World*)owner_0C->map_8c)->map_34->Place_47C990(cx, cy, x0, y0, x1, y1);
+        field_160 = (char)((RGE_Game_World*)owner_0C->map_8c)->map_34->AddExtent_47CDF0(cx, cy, x0, y0, x1, y1);
         field_161 = (char)((master_08->radius_y_38 + master_08->radius_x_34) * 0.5f + g_61c588);
     }
     return r;
@@ -6232,9 +6232,9 @@ float C_vt627428::M_5308A0(float a1, float a2, float a3)
 // The first set sits behind its own `if (target)` (VC6 threads the second
 // test; that fixes the register rotation and the shared notify tail).
 MATCH_FUNC(0x537F70)
-void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float z)
+void TRIBE_Building_Object::M_537F70(int kind, RGE_Action_Object* target, float x, float y, float z)
 {
-    C_vt61CE24* self = this;
+    RGE_Action_Object* self = this;
     if (!self->unit_ai_6c)
         return;
     int a, b;
@@ -6245,7 +6245,7 @@ void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float 
     case 135:
     case 136: b = 0x277; a = 0x2db; break;
     default:
-        self->C_vt61CE24::NotifyAI_408C40(kind, target, x, y, z);
+        self->RGE_Action_Object::NotifyAI_408C40(kind, target, x, y, z);
         return;
     }
     self->unit_ai_6c->SetA_412BE0(a);
@@ -6277,7 +6277,7 @@ void C_vt627428::M_537F70(int kind, C_vt61CE24* target, float x, float y, float 
 // (kind 0x36) or a 0x54C060 node (kind 0x33) for slot +0x318. Else base 0x435EB0.
 #include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x5382B0)
-int C_vt627428::UseUnit_5382B0(int id, int a2)
+int TRIBE_Building_Object::UseUnit_5382B0(int id, int a2)
 {
     if (master_08->cls_16 == 0x36 ||
         master_08->cls_16 == 0x33) {
@@ -6286,7 +6286,7 @@ int C_vt627428::UseUnit_5382B0(int id, int a2)
             if (o->id_4 == 0x7d || o->id_4 == 0x7c)
                 return 0;
         } else {
-            C_vt627428* t = owner_0C->map_8c->Get_5EA420(id);
+            TRIBE_Building_Object* t = owner_0C->map_8c->Get_5EA420(id);
             if (!t)
                 return 0;
             if (master_08->cls_16 == 0x36) {
@@ -6312,14 +6312,14 @@ int C_vt627428::UseUnit_5382B0(int id, int a2)
             }
         }
     }
-    return ((C_vt61E328*)this)->M_435EB0(id, a2);
+    return ((RGE_Combat_Object*)this)->M_435EB0(id, a2);
 }
 
 // 0x538470 — vtable +0x184: same kind 0x36/0x33 gate as 0x538560, then relays
 // (a1, a2) to base 0x436220.
 class T436220Call { public: int M_436220(int a1, int a2); };
 MATCH_FUNC(0x538470)
-int C_vt627428::M_538470(int a1, int a2)
+int TRIBE_Building_Object::M_538470(int a1, int a2)
 {
     if (master_08->cls_16 == 0x36 ||
         master_08->cls_16 == 0x33) {
@@ -6342,7 +6342,7 @@ int C_vt627428::M_538470(int a1, int a2)
 // +0x318; other kinds relay the six move args to 0x436370.
 #include "game/C_vt61E328.hpp"
 MATCH_FUNC(0x538560)
-int C_vt627428::M_538560(float a1, float a2, float a3, float a4, int a5, int a6)
+int TRIBE_Building_Object::M_538560(float a1, float a2, float a3, float a4, int a5, int a6)
 {
     if (master_08->cls_16 == 0x36 ||
         master_08->cls_16 == 0x33) {
@@ -6356,5 +6356,5 @@ int C_vt627428::M_538560(float a1, float a2, float a3, float a4, int a5, int a6)
             return 0;
         }
     }
-    return ((C_vt61E328*)this)->AttackPoint_436370(a1, a2, a3, a4, a5, a6);
+    return ((RGE_Combat_Object*)this)->AttackPoint_436370(a1, a2, a3, a4, a5, a6);
 }

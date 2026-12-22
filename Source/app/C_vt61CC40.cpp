@@ -380,7 +380,7 @@ public:
     virtual void p04(); virtual void p05(); virtual void p06();
     virtual int IsAlly_1C(int id);                                    // +0x1C
     char pad_04[0x8c - 4];
-    C_vt62D238* world_8c;          // +0x8C
+    RGE_Game_World* world_8c;          // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };

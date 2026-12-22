@@ -12,7 +12,7 @@ class CC40Obj;
 struct CC40HitList;
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CC40_Base
-class C_vt61CC40 : public C_vt61D2C0 {
+class C_vt61CC40 : public RGE_Action {
 public:
     void M_406670(bool a1);                                    // +0x1C (slot 7)   // slot body (the slot is the base's)
     char Update_406B70();                                      // +0x28 (slot 10)   // slot body (the slot is the base's)

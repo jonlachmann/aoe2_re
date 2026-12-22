@@ -19,7 +19,7 @@ public:
 
     void Clear_49AC40();
     int Collect_49AC80(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,
-                       C_vt61CE24** out);
+                       RGE_Action_Object** out);
     void D_49A240();
 };
 #endif

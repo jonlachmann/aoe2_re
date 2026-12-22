@@ -13,8 +13,8 @@
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: T54D820Player
 #include "engine-late/C_vt62D238.hpp"   // folded: T54D820World
-extern C_vt622368* g_7409EC;
-extern C_vt62D238* g_7409F4;
+extern RGE_Player* g_7409EC;
+extern RGE_Game_World* g_7409F4;
 typedef void (__cdecl* T54D2C0Fn)(int player, int a);
 // 0x54D2C0 — two-argument twin of 0x54D820 below: fn(player, a) for the
 // first (-101..-111) or every (-201..-205) matching player.

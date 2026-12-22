@@ -6,11 +6,12 @@
 #include "Function.hpp"
 #include "C_vt6237E0.hpp"
 
-class C_vt623AE4 : public C_vt6237E0 {   // ctor 0x4C9FA0 runs base ctor 0x4C0AE0
+// vtable 0x623AE4 (was C_vt623AE4)
+class RGE_RMM_Standard_Module : public RGE_RMM_Database_Module {   // ctor 0x4C9FA0 runs base ctor 0x4C0AE0
 public:
-    C_vt623AE4* Ctor_4C9FA0(int a1, int a2, int a3, int a4);
-    C_vt623AE4* D_4C9FD0(int flags);   // 0x4C9FD0 scalar deleting dtor (slot 0)
-    C_vt623AE4* Init_4CA000(int a1);
+    RGE_RMM_Standard_Module* Ctor_4C9FA0(int a1, int a2, int a3, int a4);
+    RGE_RMM_Standard_Module* D_4C9FD0(int flags);   // 0x4C9FD0 scalar deleting dtor (slot 0)
+    RGE_RMM_Standard_Module* Init_4CA000(int a1);
     char Generate_4CA020(int a1, int a2, int a3, int a4, char a5);
     char Reset_4CA060();
     void InitLands_4CA070(int a1);             // slot 8

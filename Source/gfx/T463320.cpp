@@ -20,7 +20,7 @@ extern int g_652a5c;   // "1.03"
 extern int g_652a64;   // "1.02"
 
 MATCH_FUNC(0x463320)
-T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
+TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
 {
     campaign_count_110 = a3;
     campaigns_114 = a2;
@@ -30,9 +30,9 @@ T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
     sub_4BE980(fd, &selected_100, 4);
     sub_4BE980(fd, &count_108, 4);
     if (count_108 > 0) {
-        items_10c = (T462C10**)sub_5F8FF0(count_108, 4);
+        items_10c = (TCampaignProgress**)sub_5F8FF0(count_108, 4);
         for (int i = 0; i < count_108; i++)
-            items_10c[i] = new T462C10(fd, campaigns_114, campaign_count_110);
+            items_10c[i] = new TCampaignProgress(fd, campaigns_114, campaign_count_110);
     } else {
         items_10c = 0;
     }
@@ -166,7 +166,7 @@ T463320* T463320::Init_463320(int fd, int a2, int a3, int version)
 // both slot blocks at their defaults (as 0x463320 does for old files).
 extern void* __cdecl sub_5F8F60(int n);
 MATCH_FUNC(0x463AC0)
-T463320* T463320::Init_463AC0(char* name, int a2, int a3, int a4)
+TPlayerProfile* TPlayerProfile::Init_463AC0(char* name, int a2, int a3, int a4)
 {
     strcpy(name_00, name);
     selected_100 = -1;
@@ -238,11 +238,11 @@ T463320* T463320::Init_463AC0(char* name, int a2, int a3, int a4)
 
 // 0x463D60 — release the progress records and both slot blocks.
 MATCH_FUNC(0x463D60)
-void T463320::Free_463D60()
+void TPlayerProfile::Free_463D60()
 {
     if (items_10c) {
         for (int i = 0; i < count_108; i++) {
-            T462C10* p = items_10c[i];
+            TCampaignProgress* p = items_10c[i];
             if (p) {
                 p->Free_462F00();
                 sub_5F90B0(p);
@@ -260,7 +260,7 @@ void T463320::Free_463D60()
 // "1.04" form: progress records, both slot blocks and the trailing bytes).
 typedef void (__cdecl *Fn4378C0_3s)(int a1, int a2, char* a3);
 MATCH_FUNC(0x463DF0)
-void T463320::Save_463DF0(int fd)
+void TPlayerProfile::Save_463DF0(int fd)
 {
     ((Fn4378C0_3s)sub_4378C0)(g_669558, 0x652a6c, name_00);
     sub_4BEBD0(fd, name_00, 0xff);
@@ -329,7 +329,7 @@ void T463320::Save_463DF0(int fd)
 // 0x464240 — store the two forwarded args at +0x110/+0x114 and pass them to
 // every record in the items table.
 MATCH_FUNC(0x464240)
-void T463320::SetCampaigns_464240(int a1, int a2)
+void TPlayerProfile::SetCampaigns_464240(int a1, int a2)
 {
     campaign_count_110 = a2;
     campaigns_114 = a1;
@@ -338,7 +338,7 @@ void T463320::SetCampaigns_464240(int a1, int a2)
 }
 
 MATCH_FUNC(0x464290)
-int T463320::Get_464290()
+int TPlayerProfile::Get_464290()
 {
     return profile_id_118;
 }
@@ -347,7 +347,7 @@ int T463320::Get_464290()
 // +0x00 with VC6's inline strcpy (scan + rep movsd/movsb).
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4642A0)
-void T463320::SetName_4642A0(char* src)
+void TPlayerProfile::SetName_4642A0(char* src)
 {
     strcpy(name_00, src);
 }
@@ -358,23 +358,23 @@ void T463320::SetName_4642A0(char* src)
 // when none carries its name.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4642D0)
-char T463320::SelectCampaign_4642D0(int idx)
+char TPlayerProfile::SelectCampaign_4642D0(int idx)
 {
 #ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
-    if (idx < 0 || idx >= campaign_count_110 || ((C_cluster_422460**)campaigns_114)[idx] == 0)
+    if (idx < 0 || idx >= campaign_count_110 || ((TCampaignFile**)campaigns_114)[idx] == 0)
         return 0;
     for (int i = 0; i < count_108; i++) {
-        if (items_10c[i]->NameIs_463180(((C_cluster_422460**)campaigns_114)[idx]->Name_4228E0())) {
+        if (items_10c[i]->NameIs_463180(((TCampaignFile**)campaigns_114)[idx]->Name_4228E0())) {
             selected_100 = i;
             return 1;
         }
     }
-    T462C10** nb = (T462C10**)sub_5F8FF0(count_108 + 1, 4);
+    TCampaignProgress** nb = (TCampaignProgress**)sub_5F8FF0(count_108 + 1, 4);
     if (items_10c)
         memcpy(nb, items_10c, count_108 * 4);
     sub_5F90B0(items_10c);
     items_10c = nb;
-    items_10c[count_108] = new T462C10(((C_cluster_422460**)campaigns_114)[idx]);
+    items_10c[count_108] = new TCampaignProgress(((TCampaignFile**)campaigns_114)[idx]);
     selected_100 = count_108;
     count_108++;
 #endif
@@ -385,12 +385,12 @@ char T463320::SelectCampaign_4642D0(int idx)
 // 0x464420 — index in the shared campaign table of the selected progress
 // record's campaign, -1 when nothing matches.
 MATCH_FUNC(0x464420)
-int T463320::CampaignIndex_464420()
+int TPlayerProfile::CampaignIndex_464420()
 {
 #ifndef MATCHED_NATIVE   // the campaign table pointer is kept in int field_114
     if (selected_100 >= 0 && selected_100 < count_108) {
         for (int i = 0; i < campaign_count_110; i++)
-            if (items_10c[selected_100]->NameIs_463180(((C_cluster_422460**)campaigns_114)[i]->Name_4228E0()))
+            if (items_10c[selected_100]->NameIs_463180(((TCampaignFile**)campaigns_114)[i]->Name_4228E0()))
                 return i;
     }
 #endif
@@ -398,7 +398,7 @@ int T463320::CampaignIndex_464420()
 }
 
 MATCH_FUNC(0x464480)
-void T463320::SetInt_464480(int v)
+void TPlayerProfile::SetInt_464480(int v)
 {
     field_104 = v;
 }
@@ -407,7 +407,7 @@ void T463320::SetInt_464480(int v)
 // items_10c[field_100]; 0x464490/0x4644C0 also require a non-zero
 // campaign-table slot (+0x114)[field_100].
 MATCH_FUNC(0x464490)
-int T463320::GetScenario_464490()
+int TPlayerProfile::GetScenario_464490()
 {
     int i = selected_100;
     if (i <= -1)
@@ -418,7 +418,7 @@ int T463320::GetScenario_464490()
 }
 
 MATCH_FUNC(0x4644C0)
-char T463320::SelectScenario_4644C0(int a1, int a2)
+char TPlayerProfile::SelectScenario_4644C0(int a1, int a2)
 {
     int i = selected_100;
     if (i > -1 && ((int*)campaigns_114)[i] != 0)
@@ -427,7 +427,7 @@ char T463320::SelectScenario_4644C0(int a1, int a2)
 }
 
 MATCH_FUNC(0x464500)
-int T463320::ScenarioNames_464500(int a1, int a2)
+int TPlayerProfile::ScenarioNames_464500(int a1, int a2)
 {
     int i = selected_100;
     if (i > -1)
@@ -436,7 +436,7 @@ int T463320::ScenarioNames_464500(int a1, int a2)
 }
 
 MATCH_FUNC(0x464530)
-void T463320::CompleteScenario_464530()
+void TPlayerProfile::CompleteScenario_464530()
 {
     int i = selected_100;
     if (i > -1)
@@ -444,7 +444,7 @@ void T463320::CompleteScenario_464530()
 }
 
 MATCH_FUNC(0x464550)
-char T463320::IsScenarioDone_464550(int a1)
+char TPlayerProfile::IsScenarioDone_464550(int a1)
 {
     int i = selected_100;
     if (i > -1)
@@ -455,7 +455,7 @@ char T463320::IsScenarioDone_464550(int a1)
 // 0x464580 — tail-forward the selected record's 0x463300 string-table access,
 // or -1 when no index is selected.
 MATCH_FUNC(0x464580)
-int T463320::OpenScenario_464580()
+int TPlayerProfile::OpenScenario_464580()
 {
     int i = selected_100;
     if (i > -1)
@@ -474,7 +474,7 @@ int T463320::OpenScenario_464580()
 // copy the game object's +0x9B3/+0x9BE ints, the nine +0x9C0 bytes and
 // condition CA into +0x11C/+0x120/+0x128[]/+0x13C.
 MATCH_FUNC(0x4645A0)
-void T463320::Other_4645A0()
+void TPlayerProfile::Other_4645A0()
 {
     g_6645c4->ReadSettings_5BAC30((int)slot_134);
     field_11c = g_6645c4->Get9B3_4219F0();
@@ -492,7 +492,7 @@ void T463320::Other_4645A0()
 // (0x421B90/0x421C20), copy +0x128[0..8] into the +0x9C0 table (0x421C30,
 // zero-extended), and condition CA from +0x13C (0x421D90).
 MATCH_FUNC(0x464610)
-void T463320::Other_464610()
+void TPlayerProfile::Other_464610()
 {
     unsigned char a = g_6645c4->Get_5BB140();
     unsigned char b = g_6645c4->Get_5BB150();
@@ -511,7 +511,7 @@ void T463320::Other_464610()
 // 0x4646D0 — read back the second setup slot: run 0x5BAC30 on +0x138, then
 // copy the game object's +0x9BE int and conditions CA/C9 into +0x124/+0x13D/+0x13E.
 MATCH_FUNC(0x4646D0)
-void T463320::Other_4646D0()
+void TPlayerProfile::Other_4646D0()
 {
     g_6645c4->ReadSettings_5BAC30((int)slot_138);
     field_124 = g_6645c4->Get9BE_4219E0();
@@ -523,7 +523,7 @@ void T463320::Other_4646D0()
 // +0x123D/+0x123E bytes across 0x5BAB10, set +0x9BE from +0x124 and
 // conditions C9/CA from +0x13E/+0x13D.
 MATCH_FUNC(0x464720)
-void T463320::M_464720()
+void TPlayerProfile::M_464720()
 {
     unsigned char a = g_6645c4->Get_5BB140();
     unsigned char b = g_6645c4->Get_5BB150();

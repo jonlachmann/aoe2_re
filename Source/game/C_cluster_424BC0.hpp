@@ -6,11 +6,12 @@
 
 #include "Function.hpp"
 
-class S424BC0 {
+// was S424BC0
+class TDPlayErrorReporter {
 public:
     int hwnd_0;                  // +0x00 hwnd
     int lastError_4;                  // +0x04
-    S424BC0* Init_424BC0(int v);  // 0x424BC0
+    TDPlayErrorReporter* Init_424BC0(int v);  // 0x424BC0
     void Post_424BE0(int msg, int param);         // 0x424BE0 post WM_USER to the window
     void ReportError_424C20(long hr, const char* where);   // 0x424C20
 };

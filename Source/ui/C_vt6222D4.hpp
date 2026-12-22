@@ -54,16 +54,16 @@ struct TPathNode_4A83B0 {
     short pad_02;
     int cost;                     // +0x04
 };
-class C_vt627094;          // unit view (ui/C_vt6222D4.cpp)
+class RGE_Static_Object;          // unit view (ui/C_vt6222D4.cpp)
 class TPtList_4A6E60;
 
-class C_vt62D238;
+class RGE_Game_World;
 class C_vt6222D4 {
 public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
                               int target, float* len, int a9, int a10,
                               TPtList_4A6E60* path, char a12);   // A* tile search
-    bool Trace_4A9710(C_vt627094* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
+    bool Trace_4A9710(RGE_Static_Object* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
     bool Init_4A8320(int a1, int a2, int a3, int a4);
     C_vt6222D4* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
@@ -74,7 +74,7 @@ public:
     int field_04;
     int field_08;
     int field_0c;
-    C_vt62D238* field_10;
+    RGE_Game_World* field_10;
     union {
         char region_14[0xfe04];   // 0x14..0xfe18
         unsigned char dir_14[0xfe04];   // per tile (x*255+y): generation<<3 | arrival dir

@@ -28,7 +28,7 @@ public:
     O5AADList* f78; // 0x78
     char pad_7c[0xc];
     VisGrid* f88; // 0x88
-    C_vt62D238* f8c; // 0x8c
+    RGE_Game_World* f8c; // 0x8c
     char pad_90[8];
     char* f98; // 0x98 name
     int f9c; // 0x9c player id
@@ -270,7 +270,7 @@ public:
     virtual void v_368();
     virtual void v_36c(short* a, short* b, short* c, int d, int e);
     int id_04; // 0x4
-    C_vt62B0A8* master_08; // 0x8
+    TRIBE_Master_Building_Object* master_08; // 0x8
     O5AADPlr* owner_0c; // 0xc
     char pad_10[0x20];
     float hp_30; // 0x30
@@ -332,7 +332,7 @@ public:
     int f1498; // 0x1498
     int Player_422210(int i);
 };
-class C_tpnl_obj;
+class TRIBE_Panel_Object;
 class O5AADScr {
 public:
     virtual void v_000();
@@ -384,7 +384,7 @@ public:
     virtual void v_0b8();
     virtual void v_0bc();
     virtual void v_0c0();
-    virtual void v_0c4(C_tpnl_obj* p, int a, int b, int c);
+    virtual void v_0c4(TRIBE_Panel_Object* p, int a, int b, int c);
     char pad_4[0x12d4];
     int f12d8; // 0x12d8
     int f12dc; // 0x12dc
@@ -406,20 +406,21 @@ public:
     char pad_29[0x3];        // to 0x2C
 };
 // engine: tpnl_obj ("tpnl_obj::draw*" asserts in 0x5A7950..0x5AA870)
-class C_tpnl_obj : public C_vt621F6C {
+// vtable 0x62BC64 (was C_tpnl_obj)
+class TRIBE_Panel_Object : public TPanel {
 public:
     // The panel base supplies the vptr, the 61 slots and fields through
     // +0xF7; derived bytes follow at +0xF8.
     void* font_f8;                 // +0xF8 text font
     int field_fc;                 // +0xFC
     int field_100;                // +0x100
-    class T51E7F0Entry* health_shp_104; // +0x104 "health.shp"
-    class T51E7F0Entry* itemicon_shp_108; // +0x108 "itemicon.shp"
+    class TShape* health_shp_104; // +0x104 "health.shp"
+    class TShape* itemicon_shp_108; // +0x108 "itemicon.shp"
     int field_10c;                // +0x10C
     int field_110;                // +0x110
     int field_114;                // +0x114
-    class T51E7F0Entry* sundial_shp_118; // +0x118 "sundial.shp"
-    class T51E7F0Entry* unithalo_shp_11c; // +0x11C "unithalo.shp"
+    class TShape* sundial_shp_118; // +0x118 "sundial.shp"
+    class TShape* unithalo_shp_11c; // +0x11C "unithalo.shp"
     S5ABD60Rec rec[0x29]; // 0x120, 0x29 records of 0x2C bytes
     int pressed_82c; // 0x82c
     int hover_found_830; // 0x830
@@ -433,7 +434,7 @@ public:
     unsigned long f860; // 0x860
     char mode_864; // 0x864
     char pad_865[0x3];
-    C_vt62B0A8* f868; // 0x868
+    TRIBE_Master_Building_Object* f868; // 0x868
     char pad_86c[0x4];
     short w870; // 0x870
     char pad_872[0x2];
@@ -500,25 +501,26 @@ public:
     int HitRecord_5ABD90(int a1, int a2);
     int Hover_5AB860(int a1, int a2, int a3, int a4);
     int MouseUp_5AB8B0(int a1, int a2, int a3, int a4);    // slot +0x98 mouse up
-    void AddCell_5ABB40(int idx, int x, int y, int w, int h, class T51E7F0Entry* shape, int frame,
+    void AddCell_5ABB40(int idx, int x, int y, int w, int h, class TShape* shape, int frame,
                         O5AADPlr* player, int v20, int v24, int v18, int v1c);
     int M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int* a6, int* a7, char* a8, int a9);
-    void DrawCell_5AC070(class T51E7F0Entry* shape, short frame, int x, int y, int w, int h, char fill);
+    void DrawCell_5AC070(class TShape* shape, short frame, int x, int y, int w, int h, char fill);
     int M_5ABEA0(int a1, int a2, int a3, int* a4);
-    C_tpnl_obj* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
+    TRIBE_Panel_Object* D_5A7780(int flags);   // 0x5A7780 scalar deleting dtor
 };
 
 // The unit-info panel (vtable 0x626E04, 0x970 bytes): C_tpnl_obj plus the
 // shown unit type. Ctor 0x523A40 (the 0x5A7420 base with a 0 6th argument).
-class C_vt626E04 : public C_tpnl_obj {
+// vtable 0x626E04 (was C_vt626E04)
+class TRIBE_Panel_Unit_Info : public TRIBE_Panel_Object {
 public:
     int type_968;                 // +0x968 shown unit's type (master) record
     int field_96c;                // +0x96C player +0xA1 byte
-    C_vt626E04* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
+    TRIBE_Panel_Unit_Info* Base_5A7420(int a1, int a2, int a3, int a4, int a5, int a6,
                             int a7, int a8, int a9);   // the C_tpnl_obj ctor
-    C_vt626E04* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
+    TRIBE_Panel_Unit_Info* Ctor_523A40(int a1, int a2, int a3, int a4, int a5, int a6,
                             int a7, int a8);
-    C_vt626E04* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
+    TRIBE_Panel_Unit_Info* D_523AA0(int flags);   // 0x523AA0 scalar deleting dtor
     void Dtor_523AC0();                   // 0x523AC0 dtor
     void Set_523AD0(int unit, int player);
     void DrawLine_524130(int row, int icon, int mode, int a, int b); // slot +0xFC

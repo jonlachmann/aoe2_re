@@ -162,7 +162,7 @@ public:
     void Other_5a44b0();
 };
 MATCH_FUNC(0x5A4330)
-C_vt62B750* C_vt62B750::D_5A4330(int flags)
+TRIBE_Gaia* TRIBE_Gaia::D_5A4330(int flags)
 {
     ((Td5a44b0*)this)->Other_5a44b0();
     if (flags & 1)
@@ -232,7 +232,7 @@ C_vt62B750_5A44B0::~C_vt62B750_5A44B0()
 // in the layout the 0x5A40D0 load constructor reads back.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 MATCH_FUNC(0x5A4530)
-void C_vt62B750::Save_5A4530(int fd)
+void TRIBE_Gaia::Save_5A4530(int fd)
 {
     Save_59CE70(fd);
     sub_4BEBD0(fd, &time_1C34, 4);
@@ -264,16 +264,16 @@ void C_vt62B750::Save_5A4530(int fd)
 // 0x5A46A0 — accumulate the world's frame seconds (+0x1C34), then the
 // player's update (0x4AC440).
 MATCH_FUNC(0x5A46A0)
-void C_vt62B750::Update_5A46A0()
+void TRIBE_Gaia::Update_5A46A0()
 {
     time_1C34 = world_8c->delta_sec_a8 + time_1C34;
-    this->C_vt622368::M_4AC440();
+    this->RGE_Player::M_4AC440();
 }
 
 // 0x5A46C0 — clear five consecutive (offset pair) dwords from 0x1C40 through
 // 0x1C58 and return the first dword past the cleared tail (0x1C5C).
 MATCH_FUNC(0x5A46C0)
-int* C_vt62B750::ClearTail_5A46C0()
+int* TRIBE_Gaia::ClearTail_5A46C0()
 {
     int* result = (int*)this + 1810;
     int v2 = 5;
@@ -289,7 +289,7 @@ int* C_vt62B750::ClearTail_5A46C0()
 // 0x5A46E0 — object added: a type-0x7E object goes on the +0x1C5C list at a
 // random position, then the base handler (0x5A0F60).
 MATCH_FUNC(0x5A46E0)
-void C_vt62B750::Added_5A46E0(S622368Ent* e, int a2, int a3)
+void TRIBE_Gaia::Added_5A46E0(S622368Ent* e, int a2, int a3)
 {
     if (e->rec_8->id_10 == 0x7e) {
         list_1C5C->AddHead_499D90(e);
@@ -301,7 +301,7 @@ void C_vt62B750::Added_5A46E0(S622368Ent* e, int a2, int a3)
 // 0x5A4750 — object removed: drop a type-0x7E object from the +0x1C5C list,
 // then the base handler (0x5A1020).
 MATCH_FUNC(0x5A4750)
-void C_vt62B750::Removed_5A4750(S622368Ent* e, int a2, int a3, int a4)
+void TRIBE_Gaia::Removed_5A4750(S622368Ent* e, int a2, int a3, int a4)
 {
     if (e->rec_8->id_10 == 0x7e)
         list_1C5C->Remove_499DD0(e, 0);

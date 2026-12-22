@@ -61,8 +61,8 @@ public:
     // slot +0x284: virtual void Notify_284(void* p) — declared via helper.
 
     int id_04;                      // +0x04
-    C_vt620C7C* master_08;   // +0x08
-    C_vt622368* outer_0c;     // +0x0C
+    RGE_Master_Action_Object* master_08;   // +0x08
+    RGE_Player* outer_0c;     // +0x0C
     C_vt621A28_Sprite* sprite_10;   // +0x10
     char pad_14[0xa4 - 0x14];
     float speed_a4;                 // +0xA4
@@ -95,7 +95,7 @@ public:
     void Init_48C240(int a1, int a2, int a3, int a4, int a5);
     unsigned char Update_48D490();
     void Reset_492210();
-    void Change_48E8F0(C_vt620C7C* m);   // slot: master-type change
-    void Base_52A8B0(C_vt620C7C* m);     // base master-type change
+    void Change_48E8F0(RGE_Master_Action_Object* m);   // slot: master-type change
+    void Base_52A8B0(RGE_Master_Action_Object* m);     // base master-type change
     C_vt621A28* D_48C090(int flags);   // 0x48C090 scalar deleting dtor
 };

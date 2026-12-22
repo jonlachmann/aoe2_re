@@ -10,7 +10,8 @@
 #include "ui/T51E7F0Entry.hpp"
 
 
-class C_pnl_txt : public C_vt621F6C {
+// vtable 0x623318 (was C_pnl_txt)
+class TTextPanel : public TPanel {
 public:
     virtual void SetTextArray_F4();
     virtual void SetTextId_F8(int id);           // +0xF8 set text by string id
@@ -54,7 +55,7 @@ public:
     char pad_152[0x154 - 0x152];
     int field_154;                // +0x154
     int field_158;                // +0x158
-    T51E7F0Entry* bgShape_15c;      // +0x15C background shape
+    TShape* bgShape_15c;      // +0x15C background shape
     short bgTileW_160;              // +0x160 shape tile width
     short bgTileH_162;              // +0x162 shape tile height
     int bgMode_164;                // +0x164 background mode (1 = fill)
@@ -98,7 +99,7 @@ public:
     int GetLineCount_4BCE40();
     int GetVisibleLines_4BCE50();
     int GetCurLineValueThunk_4BCE80();
-    C_pnl_txt* D_4BA0E0(int flags);   // 0x4BA0E0 scalar deleting dtor
+    TTextPanel* D_4BA0E0(int flags);   // 0x4BA0E0 scalar deleting dtor
     void M_4BBAA0(int a1, int a2);
     int Setup16_4BA190(void* area, int a2, int x, int y, int w, int h, int* fonts,
                  int m4, int m8, int a10, int a11, int a12, int a13, int a14,

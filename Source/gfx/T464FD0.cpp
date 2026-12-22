@@ -37,7 +37,7 @@ struct S4647C0App {
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4647C0)
-T464FD0* T464FD0::Init_4647C0(char* name)
+RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
 {
     int version;
     count_4 = 0;
@@ -59,7 +59,7 @@ T464FD0* T464FD0::Init_4647C0(char* name)
             if (count_4 > 0) {
                 items_8 = (char**)sub_5F8FF0(count_4, 4);
                 for (; i < count_4; i++)
-                    items_8[i] = (char*)new T463320(fd, tables_10, count_c, version);
+                    items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
                 sub_4378C0((*(S4647C0App**)ADDR(0x664520))->f160c, 5, 0x652a84, i);
                 sub_4BE860(fd);
             } else {
@@ -103,13 +103,13 @@ extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 // 0x464980 — save the list (when it has a file name) and release the
 // campaign files and the records.
 MATCH_FUNC(0x464980)
-void T464FD0::Free_464980()
+void RGE_Game_Info::Free_464980()
 {
     if (name_14[0])
         Save_464A30(name_14);
     if (tables_10) {
         for (int i = 0; i < count_c; i++) {
-            T462C10* p = (T462C10*)tables_10[i];
+            TCampaignProgress* p = (TCampaignProgress*)tables_10[i];
             if (p) {
                 p->Free_462F00();
                 sub_5F90B0(p);
@@ -120,7 +120,7 @@ void T464FD0::Free_464980()
     }
     if (items_8) {
         for (int i = 0; i < count_4; i++) {
-            T463320* p = (T463320*)items_8[i];
+            TPlayerProfile* p = (TPlayerProfile*)items_8[i];
             if (p) {
                 p->Free_463D60();
                 sub_5F90B0(p);
@@ -135,7 +135,7 @@ void T464FD0::Free_464980()
 // every record (0x463DF0).
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x464A30)
-void T464FD0::Save_464A30(char* name)
+void RGE_Game_Info::Save_464A30(char* name)
 {
     ((Fn4378C0_2)sub_4378C0)(g_669558, 0x652ad4);
     strcpy(name_14, name);
@@ -147,7 +147,7 @@ void T464FD0::Save_464A30(char* name)
         sub_4BEBD0(fd, &count_4, 4);
         if (count_4 > 0)
             for (int i = 0; i < count_4; i++)
-                ((T463320*)items_8[i])->Save_463DF0(fd);
+                ((TPlayerProfile*)items_8[i])->Save_463DF0(fd);
         sub_4BE860(fd);
     }
 }
@@ -156,12 +156,12 @@ void T464FD0::Save_464A30(char* name)
 // 0x464AF0 — rescan the campaign directory: count the matches, build one
 // campaign file object per match and rebind every record to the new list.
 MATCH_FUNC(0x464AF0)
-void T464FD0::Scan_464AF0()
+void RGE_Game_Info::Scan_464AF0()
 {
 #ifndef MATCHED_NATIVE   // game object path field is an int
     if (tables_10) {
         for (int i = 0; i < count_c; i++) {
-            T462C10* p = (T462C10*)tables_10[i];
+            TCampaignProgress* p = (TCampaignProgress*)tables_10[i];
             if (p) {
                 p->Free_462F00();
                 sub_5F90B0(p);
@@ -198,7 +198,7 @@ void T464FD0::Scan_464AF0()
     } else
         tables_10 = 0;
     for (int j = 0; j < count_4; j++)
-        ((T463320*)items_8[j])->SetCampaigns_464240((int)tables_10, count_c);
+        ((TPlayerProfile*)items_8[j])->SetCampaigns_464240((int)tables_10, count_c);
 #endif
 }
 
@@ -206,7 +206,7 @@ void T464FD0::Scan_464AF0()
 // files) and select it.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x464CA0)
-char T464FD0::Add_464CA0(char* name)
+char RGE_Game_Info::Add_464CA0(char* name)
 {
 #ifndef MATCHED_NATIVE   // record ctor (0x463AC0) is guest-only
     next_id_118++;
@@ -214,7 +214,7 @@ char T464FD0::Add_464CA0(char* name)
     memcpy(nb, items_8, count_4 * 4);
     sub_5F90B0(items_8);
     items_8 = nb;
-    items_8[count_4] = (char*)new T463320(name, next_id_118, tables_10, count_c);
+    items_8[count_4] = (char*)new TPlayerProfile(name, next_id_118, tables_10, count_c);
     index_0 = count_4;
     count_4++;
 #endif
@@ -224,17 +224,17 @@ char T464FD0::Add_464CA0(char* name)
 
 
 MATCH_FUNC(0x464D70)
-char T464FD0::SetName_464D70(char* a1)
+char RGE_Game_Info::SetName_464D70(char* a1)
 {
     int i = index_0;
     if (i < 0)
         return 0;
-    ((T463320*)items_8[i])->SetName_4642A0(a1);
+    ((TPlayerProfile*)items_8[i])->SetName_4642A0(a1);
     return 1;
 }
 
 MATCH_FUNC(0x464D90)
-bool T464FD0::Set_464D90(int value)
+bool RGE_Game_Info::Set_464D90(int value)
 {
     if (value < count_4) {
         index_0 = value;
@@ -246,27 +246,27 @@ bool T464FD0::Set_464D90(int value)
 
 
 MATCH_FUNC(0x464DB0)
-char T464FD0::SelectCampaign_464DB0(int a1)
+char RGE_Game_Info::SelectCampaign_464DB0(int a1)
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        return ((T463320*)items_8[i])->SelectCampaign_4642D0(a1);
+        return ((TPlayerProfile*)items_8[i])->SelectCampaign_4642D0(a1);
     return 0;
 }
 
 MATCH_FUNC(0x464DE0)
-char T464FD0::SelectScenario_464DE0(int a1, int a2)
+char RGE_Game_Info::SelectScenario_464DE0(int a1, int a2)
 {
     int i = index_0;
     if (i >= 0 && i < count_4)
-        return ((T463320*)items_8[i])->SelectScenario_4644C0(a1, a2);
+        return ((TPlayerProfile*)items_8[i])->SelectScenario_4644C0(a1, a2);
     return 0;
 }
 
 // 0x464E10 — copy every record name into a new string table at *out and
 // report the selection.
 MATCH_FUNC(0x464E10)
-int T464FD0::Names_464E10(char*** out, int* sel)
+int RGE_Game_Info::Names_464E10(char*** out, int* sel)
 {
     if (count_4 > 0) {
         *out = (char**)sub_5F8FF0(count_4, 4);
@@ -280,64 +280,64 @@ int T464FD0::Names_464E10(char*** out, int* sel)
 // 0x464E80 — copy every campaign file name into a new string table at *out
 // and report the selected record's campaign (0x464420).
 MATCH_FUNC(0x464E80)
-int T464FD0::Tables_464E80(char*** out, int* sel)
+int RGE_Game_Info::Tables_464E80(char*** out, int* sel)
 {
     if (count_c > 0) {
         *out = (char**)sub_5F8FF0(count_c, 4);
         for (int i = 0; i < count_c; i++)
-            sub_499C40((int*)&(*out)[i], ((C_cluster_422460*)tables_10[i])->Name_4228E0());
+            sub_499C40((int*)&(*out)[i], ((TCampaignFile*)tables_10[i])->Name_4228E0());
         int k = index_0;
         if (k < count_4 && k >= 0)
-            *sel = ((T463320*)items_8[k])->CampaignIndex_464420();
+            *sel = ((TPlayerProfile*)items_8[k])->CampaignIndex_464420();
     }
     return count_c;
 }
 
 MATCH_FUNC(0x464F00)
-int T464FD0::ScenarioNames_464F00(int a1, int* sel)
+int RGE_Game_Info::ScenarioNames_464F00(int a1, int* sel)
 {
     int i = index_0;
     if (i < count_4 && i >= 0) {
-        *sel = ((T463320*)items_8[i])->GetScenario_464490();
-        return ((T463320*)items_8[index_0])->ScenarioNames_464500(a1, (int)sel);
+        *sel = ((TPlayerProfile*)items_8[i])->GetScenario_464490();
+        return ((TPlayerProfile*)items_8[index_0])->ScenarioNames_464500(a1, (int)sel);
     }
     *sel = -1;
     return -1;
 }
 
 MATCH_FUNC(0x464F50)
-int T464FD0::GetScenario_464F50()
+int RGE_Game_Info::GetScenario_464F50()
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        return ((T463320*)items_8[i])->GetScenario_464490();
+        return ((TPlayerProfile*)items_8[i])->GetScenario_464490();
     return -1;
 }
 
 MATCH_FUNC(0x464F70)
-int T464FD0::CampaignIndex_464F70()
+int RGE_Game_Info::CampaignIndex_464F70()
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        return ((T463320*)items_8[i])->CampaignIndex_464420();
+        return ((TPlayerProfile*)items_8[i])->CampaignIndex_464420();
     return -1;
 }
 
 MATCH_FUNC(0x464F90)
-int T464FD0::ScenarioCount_464F90()
+int RGE_Game_Info::ScenarioCount_464F90()
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        return ((C_cluster_422460*)items_8[i])->Count_5AC760();
+        return ((TCampaignFile*)items_8[i])->Count_5AC760();
     return -1;
 }
 
 MATCH_FUNC(0x464FB0)
-void T464FD0::M_464FB0(int v)
+void RGE_Game_Info::M_464FB0(int v)
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        ((T463320*)items_8[i])->SetInt_464480(v);
+        ((TPlayerProfile*)items_8[i])->SetInt_464480(v);
 }
 
 // 0x464FD0/0x464FF0: the current record's name (0x43FAB0, the folded
@@ -346,7 +346,7 @@ void T464FD0::M_464FB0(int v)
 
 
 MATCH_FUNC(0x464FD0)
-char* T464FD0::Other_464FD0()
+char* RGE_Game_Info::Other_464FD0()
 {
     if (index_0 < 0)
         return 0;
@@ -354,48 +354,48 @@ char* T464FD0::Other_464FD0()
 }
 
 MATCH_FUNC(0x464FF0)
-int T464FD0::ProfileId_464FF0()
+int RGE_Game_Info::ProfileId_464FF0()
 {
     if (index_0 < 0)
         return -1;
-    return ((T463320*)items_8[index_0])->Get_464290();
+    return ((TPlayerProfile*)items_8[index_0])->Get_464290();
 }
 
 
 MATCH_FUNC(0x465010)
-void T464FD0::CompleteScenario_465010()
+void RGE_Game_Info::CompleteScenario_465010()
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        ((T463320*)items_8[i])->CompleteScenario_464530();
+        ((TPlayerProfile*)items_8[i])->CompleteScenario_464530();
     Save_464A30(name_14);
 }
 
 MATCH_FUNC(0x465040)
-char T464FD0::IsScenarioDone_465040(int a1)
+char RGE_Game_Info::IsScenarioDone_465040(int a1)
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        return ((T463320*)items_8[i])->IsScenarioDone_464550(a1);
+        return ((TPlayerProfile*)items_8[i])->IsScenarioDone_464550(a1);
     return 0;
 }
 
 MATCH_FUNC(0x465070)
-int T464FD0::OpenScenario_465070()
+int RGE_Game_Info::OpenScenario_465070()
 {
     int i = index_0;
     if (i < count_4 && i >= 0)
-        return ((T463320*)items_8[i])->OpenScenario_464580();
+        return ((TPlayerProfile*)items_8[i])->OpenScenario_464580();
     return -1;
 }
 
 // 0x465090 — delete record `idx` (0x463D60 + free), close the gap in +0x08
 // and pull the current index back when it pointed past the new end.
 MATCH_FUNC(0x465090)
-void T464FD0::Remove_465090(int idx)
+void RGE_Game_Info::Remove_465090(int idx)
 {
     if (idx >= 0 && idx < count_4) {
-        T463320* it = (T463320*)items_8[idx];
+        TPlayerProfile* it = (TPlayerProfile*)items_8[idx];
         if (it) {
             it->Free_463D60();
             sub_5F90B0(it);
@@ -410,25 +410,25 @@ void T464FD0::Remove_465090(int idx)
 
 // 0x465100 — dispatch through the array at +8 using the index at +0.
 MATCH_FUNC(0x465100)
-void T464FD0::ReadSetup_465100()
+void RGE_Game_Info::ReadSetup_465100()
 {
-    ((T463320*)items_8[index_0])->Other_4645A0();
+    ((TPlayerProfile*)items_8[index_0])->Other_4645A0();
 }
 
 // 0x465110 — dispatch through the array at +8 using the index at +0.
 MATCH_FUNC(0x465110)
-void T464FD0::ApplySetup_465110()
+void RGE_Game_Info::ApplySetup_465110()
 {
-    ((T463320*)items_8[index_0])->Other_464610();
+    ((TPlayerProfile*)items_8[index_0])->Other_464610();
 }
 
 // 0x465120 — dispatch unless the index is -1.
 MATCH_FUNC(0x465120)
-void T464FD0::ReadSetup2_465120()
+void RGE_Game_Info::ReadSetup2_465120()
 {
     if (index_0 == -1)
         return;
-    ((T463320*)items_8[index_0])->Other_4646D0();
+    ((TPlayerProfile*)items_8[index_0])->Other_4646D0();
 }
 
 
@@ -436,7 +436,7 @@ void T464FD0::ReadSetup2_465120()
 // record, apply a default 0x84-byte settings block through the game object
 // (0x5BAB10) while keeping its two bytes 0x5BB140/0x5BB150.
 MATCH_FUNC(0x465140)
-void T464FD0::Apply_465140()
+void RGE_Game_Info::Apply_465140()
 {
     ((Fn4378C0_4)sub_4378C0)((*(S4647C0App**)ADDR(0x664520))->f160c, 5, 0x652afc, index_0);
     if (index_0 == -1) {
@@ -473,5 +473,5 @@ void T464FD0::Apply_465140()
         sub_5F90B0(s);
         return;
     }
-    ((T463320*)items_8[index_0])->M_464720();
+    ((TPlayerProfile*)items_8[index_0])->M_464720();
 }

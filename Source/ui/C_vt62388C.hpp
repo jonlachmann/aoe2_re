@@ -26,7 +26,8 @@ struct RmZone_62388C {
 };
 
 class T4C3090World;
-class C_vt62388C {
+// vtable 0x62388C (was C_vt62388C)
+class RGE_RMM_Land_Generator {
 public:
     char pad_00[0xC];
     T4C3090World* obj_0c;                 // +0x0C target object (callers set ecx to it)
@@ -42,7 +43,7 @@ public:
     unsigned char f1458;          // +0x1458
     char pad_1459[0x1470 - 0x1459];
 
-    C_vt62388C* Init_4C3030(int a1, int a2, void* a3);
+    RGE_RMM_Land_Generator* Init_4C3030(int a1, int a2, void* a3);
     char Generate_4C3090();
     unsigned char DistPenalty_4C32F0(int x, int y, int idx);
     char GrowLands_4C33C0();

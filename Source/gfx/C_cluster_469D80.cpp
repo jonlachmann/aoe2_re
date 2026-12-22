@@ -44,7 +44,7 @@ extern float __cdecl sub_465860(S465770Unit* u);
 MATCH_FUNC(0x469CE0)
 int C_cluster_469D80::Add_469CE0(int id)
 {
-    C_vt61CE24* u = g_6645c4->world_41C->GetObject_5EA420(id);
+    RGE_Action_Object* u = g_6645c4->world_41C->GetObject_5EA420(id);
     if (!u)
         return 0;
     if (count_C >= capacity_10 || capacity_10 == 0) {
@@ -93,17 +93,17 @@ int C_cluster_469D80::IndexOf_469DE0(int v)
     return -1;
 }
 
-static inline C_vt62D238* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
 
 // 0x469E10 — does any member reach target (distance - pad within range or
 // within the target's +0x128 radius)?
 MATCH_FUNC(0x469E10)
-int C_cluster_469D80::InRange_469E10(C_vt61CE24* target, float range, float pad)
+int C_cluster_469D80::InRange_469E10(RGE_Action_Object* target, float range, float pad)
 {
     if (count_C <= 0 || !target)
         return 0;
     for (int i = 0; i < count_C; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_14[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_14[i]);
         if (u) {
             float d = u->Dist_52B460(target) - pad;
             if (d <= range || target->F_474800() >= d)
@@ -123,7 +123,7 @@ void C_cluster_469D80::Update_469E90()
     radius_1c = 0.0f;
     float best = 0.0f;
     for (int i = 0; i < count_C; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_14[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_14[i]);
         if (u && u->F_474800() > radius_1c)
             radius_1c = u->F_474800();
         float s = sub_465860((S465770Unit*)u);
@@ -216,7 +216,7 @@ void C_cluster_469D80::CountTypes_46A190()
     memset(g_66CE68, 0, sizeof(g_66CE68));
     int n = 0;
     for (int i = 0; i < count_C; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_14[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_14[i]);
         if (u) {
             int j;
             for (j = 0; j < n; j++) {

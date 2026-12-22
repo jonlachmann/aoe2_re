@@ -18,16 +18,16 @@ public:
 };
 class C_vt61FB64_44D1B0 : public B44D1B0_4B0F30 {
 public:
-    C_vt621F6C* parent_800;       // +0x800
+    TPanel* parent_800;       // +0x800
     void* field_804;              // +0x804
-    C_pnl_btn* buttons_808[7];    // +0x808
-    C_vt61FB64_44D1B0(C_vt621F6C* parent);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
-    int Add_4A3D40(void* parent, C_pnl_btn** out, int text, int text2, int x, int y, int w,
+    TButtonPanel* buttons_808[7];    // +0x808
+    C_vt61FB64_44D1B0(TPanel* parent);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
+    int Add_4A3D40(void* parent, TButtonPanel** out, int text, int text2, int x, int y, int w,
                    int h, int a9, int a10, int id);
 };
 MATCH_FUNC(0x44D1B0)
-C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(C_vt621F6C* parent)
+C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(TPanel* parent)
     : B44D1B0_4B0F30("Scenario Menu Dialog")
 {
     parent_800 = parent;
@@ -52,7 +52,7 @@ C_vt61FB64_44D1B0::C_vt61FB64_44D1B0(C_vt621F6C* parent)
         return;
     if (!Add_4A3D40(this, &buttons_808[6], 0x2444, 0, 0x1e, 0x154, 0x190, 0x28, 0, 0, 0))
         return;
-    C_pnl_btn* esc = buttons_808[6];
+    TButtonPanel* esc = buttons_808[6];
     esc->hotkey_2a8 = 0x1b;
     esc->hotkeyShift_2ac = 0;
     esc->hotkeyCtrl_2b0 = 0;
@@ -118,9 +118,9 @@ C_vt61FB64_44D3C0::~C_vt61FB64_44D3C0()
 #include <string.h>
 class T44D460Open { public: T44D460Open(); char pad_00[0x800]; };   // 0x51BB40
 MATCH_FUNC(0x44D460)
-int C_vt61FB64::Notify_44D460(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt61FB64::Notify_44D460(TPanel* who, int code, int a3, int a4)
 {
-    C_scr_sed* ed = editor_800;
+    TRIBE_Screen_Sed* ed = editor_800;
     if (code == 1) {
         if (who == buttons_808[0]) {
             g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);

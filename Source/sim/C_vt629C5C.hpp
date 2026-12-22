@@ -21,9 +21,9 @@ public:
 #include "ui/C_vt6213C0.hpp"   // folded: T629C5CMap
 class T629C5CCmd {
 public:
-    void Order_58E4A0(C_vt61CE24** objs, int n, int kind, int a, C_vt61CE24* target, float x, float y, int b);
-    void Order_58E5E0(C_vt61CE24** objs, int n, float x, float y, int kind, int target);
-    void Send106_58E080(C_vt61CE24* o);
+    void Order_58E4A0(RGE_Action_Object** objs, int n, int kind, int a, RGE_Action_Object* target, float x, float y, int b);
+    void Order_58E5E0(RGE_Action_Object** objs, int n, float x, float y, int kind, int target);
+    void Send106_58E080(RGE_Action_Object* o);
     // Base command object (game/C_vt61E8A0) senders, as 0x570BF0 calls them.
     void Cmd02_43D7B0(int flag, int* ids, int count, int a4, int a5, float x, float y);
     void Send1F_43DDF0(int* ids, short n, short m, unsigned char* a, unsigned char* b, int flag);
@@ -37,7 +37,7 @@ public:
     char pad_14[0x24 - 0x14];
     float f24;                    // +0x24 (0x579AF0: x10 = notify time budget)
     char pad_28[0x34 - 0x28];
-    C_vt6213C0* map_34;           // +0x34
+    RGE_Map* map_34;           // +0x34
     char pad_38[0x48 - 0x38];
     short count_48;               // +0x48 player count
     char pad_4a[0x4c - 0x4a];
@@ -45,12 +45,12 @@ public:
     char pad_50[0x68 - 0x50];
     T629C5CCmd* cmd_68;           // +0x68
     // This is the game world: 0x5EA420 looks an object up by id.
-    C_vt61CE24* GetObject_5EA420(int id);
+    RGE_Action_Object* GetObject_5EA420(int id);
     int Difficulty_5EA3A0();
 };
 // Unit type (object +0x08) id.
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-class C_vt627094;
+class RGE_Static_Object;
 // The player's world/info object (+0xF0).
 class C_vt629C5C_World {
 public:
@@ -63,7 +63,7 @@ public:
     virtual void Order_30(int id, int a, int kind, int target, int obj, float x, float y,
                           float z, float range, int b, int c, int d);
     virtual void v34(); virtual void v38(); virtual void v3c();
-    virtual void Notify_40(C_vt61CE24* o, C_vt627094* s, float x, float y);  // +0x40
+    virtual void Notify_40(RGE_Action_Object* o, RGE_Static_Object* s, float x, float y);  // +0x40
     virtual void Mark_44(int id, void* tile, int flag);  // +0x44 (0x580640)
     virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54();
     virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64();
@@ -73,7 +73,7 @@ public:
     virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4();
     virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4();
     virtual void vb8(); virtual void vbc();
-    virtual void Garrison_c0(C_vt61CE24* u, C_vt61CE24* t, float x, float y);  // +0xC0 (0x570BF0)
+    virtual void Garrison_c0(RGE_Action_Object* u, RGE_Action_Object* t, float x, float y);  // +0xC0 (0x570BF0)
 
     char pad_04[0x88 - 0x04];
     GPTR(C_vt629C5C_Ratio) ratio_88; // +0x88
@@ -119,7 +119,7 @@ class T629C5CRetask {
 public:
     char pad_00[0x8c];
     GPTR(C_vt629C5C_Clock) objects_8c; // +0x8C
-    char Can_59EF50(C_vt627094* o);
+    char Can_59EF50(RGE_Static_Object* o);
     char Retask_59F000(int id, int res);
 };
 // A site record returned by 0x568DA0 (id, tile x/y/z bytes at +8..+A).
@@ -141,8 +141,8 @@ public:
     int Width_55F910();
     int Height_55F940();
     int Place_565B80(int id, int* xy);
-    C_vt627094* Site_566C80(C_vt61CE24* o);
-    int M_5605B0(C_vt61CE24* o);
+    RGE_Static_Object* Site_566C80(RGE_Action_Object* o);
+    int M_5605B0(RGE_Action_Object* o);
     int Clamp_564E20(int* pt);
     int Radius_564E80(int kind);
     int Pick_56A0A0(void* u);     // best target id for unit u, < 0 none
@@ -151,10 +151,10 @@ public:
     void Check_567C90();
     T629C5CSite* Nearest_563200(int id);   // nearest recorded enemy (id, short class at +4)
     int Mark_567020(int k, int id, char v);
-    int Pick_55EB60(int a, C_vt61CE24* o, float* p1, float* p2, int* p3, int* skip, int nskip); // target id or -1 (p1/p2: float x/y, 0x55EB60)
+    int Pick_55EB60(int a, RGE_Action_Object* o, float* p1, float* p2, int* p3, int* skip, int nskip); // target id or -1 (p1/p2: float x/y, 0x55EB60)
     int Land_565E30(int x, int y, int* out, int a, int r, int unit, int target);
-    int NoteObject_55FF90(C_vt61CE24* o, int flag);
-    int IsType_560620(C_vt61CE24* o);
+    int NoteObject_55FF90(RGE_Action_Object* o, int flag);
+    int IsType_560620(RGE_Action_Object* o);
     int AddTile_565470(unsigned char b4, unsigned char x, unsigned char y, unsigned char player,
                        unsigned char kind, short fc, unsigned char fe, unsigned int time, int f14);
     void Set_567770(int index, unsigned char value);
@@ -279,8 +279,8 @@ public:
     T629C5CRes res_3720;          // +0x3720
     char pad_3721[0x5278 - 0x3721];
     GPTR(T629C5CRetask) retask_5278; // +0x5278
-    C_vt627094* Get_410F20(int id);
-    C_vt627094* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
+    RGE_Static_Object* Get_410F20(int id);
+    RGE_Static_Object* Find_410F40(int id, int t10, int t16, int player, int v, int g1,
                                 int g2, int unused, int b48, int f44);
 };
 
@@ -291,7 +291,7 @@ class T629C5CAction { public: int Id_5BF820(); int Target_412C00(); int Id_412BD
 // a member from 0x5815E0).
 #include "game/T5E2CF0Obj1E4.hpp"
 // Get_410F20's result seen as a unit (vtable calls; 0x581510/0x580950).
-class T629C5CUnit : public C_vt61CE24 {
+class T629C5CUnit : public RGE_Action_Object {
 public:
     T629C5CAction* Get_52BDA0();
 };
@@ -316,7 +316,8 @@ struct T629C5CNodeF30 {
 };
 class VisGrid;
 // engine: TribeTacticalAIModule
-class C_vt629C5C {
+// vtable 0x629C5C (was C_vt629C5C)
+class TribeTacticalAIModule {
 public:
     int vtbl_00;                  // +0x00 0x629C5C
     char pad_4[0x48];
@@ -480,7 +481,7 @@ public:
     T629C5CGroup* NewGroup_57FC20(int numbered);
     int Disband_57FCD0(int id);
     void FreeNodes_582100();
-    void Dropsite_582B90(C_vt61CE24* o);
+    void Dropsite_582B90(RGE_Action_Object* o);
     void Reassign_582C10(int slot);
     char Keep_582CE0(T629C5CRec* e, int* tried, unsigned long t0);  // body: S57BAC0 view
     int DisbandType_57FD30(int type);
@@ -525,10 +526,10 @@ public:
     void Mark_580640(int id, char x, char y);
     int Retaskable_580B60(int id);
     int M_580DD0(int unused, int p, int b, int c);
-    int CountNear_581020(C_vt61CE24* target);
+    int CountNear_581020(RGE_Action_Object* target);
     int CountPending_581250();
-    char Usable_5812A0(C_vt61CE24* o);
-    int Near_582160(int i, C_vt61CE24* target);
+    char Usable_5812A0(RGE_Action_Object* o);
+    int Near_582160(int i, RGE_Action_Object* target);
     char Retarget_582250(unsigned int start, unsigned int budget);
     void AllyMessage_580BF0(int a, int b, int c);
     void Send_580E70(int unused, int max, int tid);
@@ -537,11 +538,11 @@ public:
     void Retarget_582D30();
     int CountOn_583290(int target);
     int CountOn_5833D0(int target);
-    void Garrison_5836B0(C_vt61CE24* b, C_vt61CE24* threat);
-    void Scatter_583C40(C_vt61CE24* src, T629C5CList* list, float range, float dist);
+    void Garrison_5836B0(RGE_Action_Object* b, RGE_Action_Object* threat);
+    void Scatter_583C40(RGE_Action_Object* src, T629C5CList* list, float range, float dist);
     void Scatter_583DD0(int id);
     void ScatterFrom_583E60(int id);
-    C_vt629C5C* D_571B50(int flags);   // 0x571B50 scalar deleting dtor (slot 0)
+    TribeTacticalAIModule* D_571B50(int flags);   // 0x571B50 scalar deleting dtor (slot 0)
     int Get_579580();
     int Get_579590();
     int Get_5795A0();

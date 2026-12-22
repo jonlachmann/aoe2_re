@@ -2,13 +2,13 @@
 #include "C_cluster_520170.hpp"
 #include <string.h>
 
-extern C_cluster_5200F0* g_7407E0;    // global current object at 0x7407E0
+extern TSoundMixer* g_7407E0;    // global current object at 0x7407E0
 extern "C" int cv_ui_5200f0;
 extern "C" void* cv_config_ptr;
 extern "C" int cv_ui_520410;
 
 MATCH_FUNC(0x5200F0)
-C_cluster_5200F0* C_cluster_5200F0::M_5200F0(int a1, int a2)
+TSoundMixer* TSoundMixer::M_5200F0(int a1, int a2)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_5200f0;
@@ -30,7 +30,7 @@ void __cdecl sub_520120()
 
 // 0x520130 — reset the scattered counters and flags; +24 is set to one.
 MATCH_FUNC(0x520130)
-int C_cluster_5200F0::Reset_520130()
+int TSoundMixer::Reset_520130()
 {
     int result = 0;
     this->field_18 = 1;
@@ -88,7 +88,7 @@ struct TWaveFmt {
 // W7-6: SymPad scan 0..63: no change. ralog: stereo is spilled (not coloured),
 // so the reload register comes from spill code, not a round-robin pick.
 WIP_FUNC(0x520170)
-int C_cluster_5200F0::Hook_520170(int a1, int a2)
+int TSoundMixer::Hook_520170(int a1, int a2)
 {
 #ifdef MATCHED_NATIVE
     if (cv_config_ptr != 0)
@@ -174,7 +174,7 @@ int C_cluster_5200F0::Hook_520170(int a1, int a2)
 // 0x520370 — close the mixer, then stop/release the primary buffer and the
 // IDirectSound when the ready flag is set.
 MATCH_FUNC(0x520370)
-void C_cluster_5200F0::Shutdown_520370()
+void TSoundMixer::Shutdown_520370()
 {
     MixerClose_5206D0();
     if (flag_04)
@@ -207,7 +207,7 @@ void C_cluster_520170::SetName_5203C0(char* src)
 // 0x520400 — the +0x04 "sound available" flag (the app tests it after the
 // 0x5200F0 ctor, caller 0x41E0E4).
 MATCH_FUNC(0x520400)
-int C_cluster_5200F0::Get_520400()
+int TSoundMixer::Get_520400()
 {
     return this->flag_04;
 }
@@ -235,7 +235,7 @@ void S520410::M_520410(int a1, int a2)
 // 0x520470 — queue a sound (and its byte arg) unless the queue is full or
 // sound is unavailable.
 MATCH_FUNC(0x520470)
-int C_cluster_5200F0::QueueSound_520470(C_cluster_520720* s, int a)
+int TSoundMixer::QueueSound_520470(C_cluster_520720* s, int a)
 {
     if (field_79C != 0xff && !flag_05) {
         queue_29C[field_79C] = s;
@@ -247,7 +247,7 @@ int C_cluster_5200F0::QueueSound_520470(C_cluster_520720* s, int a)
 }
 
 MATCH_FUNC(0x520500)
-void C_cluster_5200F0::Set_520500()
+void TSoundMixer::Set_520500()
 {
     this->field_79C = 0x0;
 }
@@ -266,7 +266,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetControlDetailsA(
 extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int h);
 #endif
 MATCH_FUNC(0x520510)
-int C_cluster_5200F0::M_520510()
+int TSoundMixer::M_520510()
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -319,7 +319,7 @@ int C_cluster_5200F0::M_520510()
 // 0x5206D0 — restore the saved +0x18 volume (0x520410), close the HMIXER and
 // clear the +0x124 gate.
 MATCH_FUNC(0x5206D0)
-void C_cluster_5200F0::MixerClose_5206D0()
+void TSoundMixer::MixerClose_5206D0()
 {
 #ifndef MATCHED_NATIVE
     if (field_124)

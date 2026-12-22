@@ -35,8 +35,8 @@ public:
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
     char* GetString_4A2180(int id);
-    void M_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void M_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -49,30 +49,30 @@ public:
     void Open_4D48E0();
     unsigned char field_7e4;      // +0x7E4 campaign modified
     char pad_7e5[0x7e8 - 0x7e5];
-    C_vt621F6C* field_7e8;        // +0x7E8 title
-    C_vt621F6C* field_7ec;        // +0x7EC caption
-    C_vt621F6C* field_7f0;        // +0x7F0 caption
-    C_vt621F6C* field_7f4;        // +0x7F4 caption
-    C_pnl_lst* field_7f8;         // +0x7F8 available scenarios list
-    C_pnl_lst* field_7fc;         // +0x7FC campaign scenarios list
-    C_vt621F6C* field_800;        // +0x800 scroll bar
-    C_vt621F6C* field_804;        // +0x804 scroll bar
-    C_vt621F6C* field_808;        // +0x808 campaign name edit box
-    C_vt621F6C* field_80c;        // +0x80C cancel button
-    C_pnl_btn* field_810;         // +0x810 exit button
-    C_vt621F6C* field_814;        // +0x814 save button
-    C_vt621F6C* field_818;        // +0x818 add button
-    C_vt621F6C* field_81c;        // +0x81C remove button
-    C_vt621F6C* field_820;        // +0x820 move-up button
-    C_vt621F6C* field_824;        // +0x824 move-down button
-    C_vt621F6C* field_828;        // +0x828 campaign drop-down
+    TPanel* field_7e8;        // +0x7E8 title
+    TPanel* field_7ec;        // +0x7EC caption
+    TPanel* field_7f0;        // +0x7F0 caption
+    TPanel* field_7f4;        // +0x7F4 caption
+    TListPanel* field_7f8;         // +0x7F8 available scenarios list
+    TListPanel* field_7fc;         // +0x7FC campaign scenarios list
+    TPanel* field_800;        // +0x800 scroll bar
+    TPanel* field_804;        // +0x804 scroll bar
+    TPanel* field_808;        // +0x808 campaign name edit box
+    TPanel* field_80c;        // +0x80C cancel button
+    TButtonPanel* field_810;         // +0x810 exit button
+    TPanel* field_814;        // +0x814 save button
+    TPanel* field_818;        // +0x818 add button
+    TPanel* field_81c;        // +0x81C remove button
+    TPanel* field_820;        // +0x820 move-up button
+    TPanel* field_824;        // +0x824 move-down button
+    TPanel* field_828;        // +0x828 campaign drop-down
     void* field_82c;              // +0x82C open campaign
 };
 #include "ui/C_pnl_btn.hpp"
 MATCH_FUNC(0x4D3F90)
 C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
 {
-    C_vt621F6C* list[8];
+    TPanel* list[8];
     *(void**)this = &g_vt_6242DC;
     g_6645c4->M_421A50();
     field_7f0 = 0;
@@ -113,15 +113,15 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     M_4A3D40(this, &field_81c, 0x2bc6, 0, 0x21c, 0x140, 0xa0, 0x1e, 0, 0, 0);
     M_4A4570(this, &field_7f0, 0x2bc7, 0x64, 0xa0, 0xc8, 0x14, 4, 0, 0, 0);
     CreateList_4A5230(this, &field_7f8, 0x64, 0xb4, 0x258, 0x82, 0xb);
-    ((C_vt622060*)this)->M_4A55F0(&field_800, field_7f8, 0x14);
+    ((TEasy_Panel*)this)->M_4A55F0(&field_800, field_7f8, 0x14);
     M_4A4570(this, &field_7f4, 0x2bc8, 0x64, 0x154, 0xc8, 0x14, 4, 0, 0, 0);
     CreateList_4A5230(this, &field_7fc, 0x64, 0x168, 0x1f4, 0x82, 0xb);
-    ((C_vt622060*)this)->M_4A55F0(&field_804, field_7fc, 0x14);
+    ((TEasy_Panel*)this)->M_4A55F0(&field_804, field_7fc, 0x14);
     M_4A3D40(this, &field_820, 0x2bd5, 0, 0x262, 0x168, 0x5a, 0x1e, 0, 0, 0);
     M_4A3D40(this, &field_824, 0x2bd6, 0, 0x262, 0x190, 0x5a, 0x1e, 0, 0, 0);
     M_4A3D40(this, &field_80c, 0xfa1, 0, 0xd4, 0x226, 0xaf, 0x25, 0, 0, 0);
     M_4A3D40(this, &field_810, 0xfa2, 0, 0x19c, 0x226, 0xaf, 0x25, 0, 0, 0);
-    C_pnl_btn* b = field_810;
+    TButtonPanel* b = field_810;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -175,7 +175,7 @@ public:
     void Other_4d4480();
 };
 MATCH_FUNC(0x4D4460)
-C_vt6242DC* C_vt6242DC::D_4D4460(int flags)
+TRIBE_Screen_Campaign_Editor* TRIBE_Screen_Campaign_Editor::D_4D4460(int flags)
 {
     ((Td4d4480*)this)->Other_4d4480();
     if (flags & 1)
@@ -265,7 +265,7 @@ C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
 // the 4-char extension; the bare "cam" file is skipped), then restore the
 // focus chain (drop-down -> name box, screen -> drop-down, screen -> +0x810).
 MATCH_FUNC(0x4D4600)
-void C_vt6242DC::FillCampaigns_4D4600()
+void TRIBE_Screen_Campaign_Editor::FillCampaigns_4D4600()
 {
 #ifndef MATCHED_NATIVE
     char buf[0x100];
@@ -297,7 +297,7 @@ void C_vt6242DC::FillCampaigns_4D4600()
 // 0x4D4710 — refill the available-scenarios list with the "<dir>*.scn" files
 // (bulk-add mode on, extension stripped).
 MATCH_FUNC(0x4D4710)
-void C_vt6242DC::FillScenarios_4D4710()
+void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
 {
 #ifndef MATCHED_NATIVE
     char buf[0x100];
@@ -324,7 +324,7 @@ void C_vt6242DC::FillScenarios_4D4710()
 
 // 0x4D47E0 — load the open campaign's scenario names into the +0x7FC list.
 MATCH_FUNC(0x4D47E0)
-void C_vt6242DC::LoadCampaign_4D47E0()
+void TRIBE_Screen_Campaign_Editor::LoadCampaign_4D47E0()
 {
     char** names;
     int n;
@@ -349,7 +349,7 @@ void C_vt6242DC::LoadCampaign_4D47E0()
 // 0x4D4860 — every campaign scenario must exist in the available list; then
 // remove them from it.
 MATCH_FUNC(0x4D4860)
-bool C_vt6242DC::CheckScenarios_4D4860()
+bool TRIBE_Screen_Campaign_Editor::CheckScenarios_4D4860()
 {
     int n = campaign_list_7fc->GetLineCount_4BCE40();
     int i;
@@ -367,7 +367,7 @@ bool C_vt6242DC::CheckScenarios_4D4860()
 // list only if every scenario is available; the load object is deleted again.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D48E0)
-void C_vt6242DC::Open_4D48E0()
+void TRIBE_Screen_Campaign_Editor::Open_4D48E0()
 {
     char* fname = 0;
     char* path = 0;
@@ -380,7 +380,7 @@ void C_vt6242DC::Open_4D48E0()
         sub_499BC0(&path, g_6645c4->progInfo_24->dir_e49, fname);
         if (sub_5FEB15(path, &fd) != -1)
         {
-            campaign_82c = (C_cluster_422460*)new T4D4A30Cpn(fname);
+            campaign_82c = (TCampaignFile*)new T4D4A30Cpn(fname);
             FillScenarios_4D4710();
             LoadCampaign_4D47E0();
             ok = CheckScenarios_4D4860();
@@ -402,7 +402,7 @@ done:
 // (display names + "<name>.scn" files), write it through the 0x422560 build
 // ctor and delete it again, then refresh the campaign drop-down.
 MATCH_FUNC(0x4D4A30)
-void C_vt6242DC::Save_4D4A30()
+void TRIBE_Screen_Campaign_Editor::Save_4D4A30()
 {
     char* fname = 0;
     char* name;
@@ -436,7 +436,7 @@ void C_vt6242DC::Save_4D4A30()
                 sub_499BC0(&files[i], files[i], ".scn");
             }
             cpn = new T4D4A30Cpn(fname, name, n, files, disp);
-            campaign_82c = (C_cluster_422460*)cpn;
+            campaign_82c = (TCampaignFile*)cpn;
             delete cpn;
             campaign_82c = 0;
             for (i = 0; i < n; i++)
@@ -458,7 +458,7 @@ void C_vt6242DC::Save_4D4A30()
 
 // 0x4D4C60 — move the selected available scenario into the campaign list.
 MATCH_FUNC(0x4D4C60)
-void C_vt6242DC::Add_4D4C60()
+void TRIBE_Screen_Campaign_Editor::Add_4D4C60()
 {
     char* t = (char*)scenario_list_7f8->GetCurLineValue_4BD490();
     if (t && *t)
@@ -473,7 +473,7 @@ void C_vt6242DC::Add_4D4C60()
 
 // 0x4D4CE0 — move the selected campaign scenario back to the available list.
 MATCH_FUNC(0x4D4CE0)
-void C_vt6242DC::Remove_4D4CE0()
+void TRIBE_Screen_Campaign_Editor::Remove_4D4CE0()
 {
     char* t = (char*)campaign_list_7fc->GetCurLineValue_4BD490();
     if (t && *t)
@@ -488,7 +488,7 @@ void C_vt6242DC::Remove_4D4CE0()
 
 // 0x4D4D60 — move the selected campaign scenario one row up.
 MATCH_FUNC(0x4D4D60)
-void C_vt6242DC::MoveUp_4D4D60()
+void TRIBE_Screen_Campaign_Editor::MoveUp_4D4D60()
 {
     if (campaign_list_7fc->GetSelection_4BD3E0() > 0)
     {
@@ -506,7 +506,7 @@ void C_vt6242DC::MoveUp_4D4D60()
 
 // 0x4D4E00 — move the selected campaign scenario one row down.
 MATCH_FUNC(0x4D4E00)
-void C_vt6242DC::MoveDown_4D4E00()
+void TRIBE_Screen_Campaign_Editor::MoveDown_4D4E00()
 {
     int last = campaign_list_7fc->GetLineCount_4BCE40() - 1;
     if (campaign_list_7fc->GetSelection_4BD3E0() < last)
@@ -534,7 +534,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D4EB0)
-int C_vt6242DC::Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Campaign_Editor::Notify_4D4EB0(TPanel* who, int code, int a3, int a4)
 {
     char buf[300];
     char fmt1[0x100];
@@ -567,7 +567,7 @@ int C_vt6242DC::Notify_4D4EB0(C_vt621F6C* who, int code, int a3, int a4)
             }
             else
             {
-                ((C_pnl_edit*)name_edit_808)->SetText_4B3160(campaign_drop_828->GetSelectedText_4B2A50());
+                ((TEditPanel*)name_edit_808)->SetText_4B3160(campaign_drop_828->GetSelectedText_4B2A50());
                 Open_4D48E0();
             }
         }
@@ -635,7 +635,7 @@ out1:
                 Save_4D4A30();
             else if (code != 1)
                 goto out2;
-            ((C_pnl_edit*)name_edit_808)->SetText_4B3160(campaign_drop_828->GetSelectedText_4B2A50());
+            ((TEditPanel*)name_edit_808)->SetText_4B3160(campaign_drop_828->GetSelectedText_4B2A50());
             Open_4D48E0();
 out2:
             return 1;
@@ -650,7 +650,7 @@ out2:
 // silently).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D5340)
-int C_vt6242DC::M_4D5340()
+int TRIBE_Screen_Campaign_Editor::M_4D5340()
 {
     char buf[0x104];
     char* t = name_edit_808->GetText_4B32E0();

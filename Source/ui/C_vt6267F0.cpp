@@ -160,7 +160,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
         return;
     field_800->M_4BD680((field_7f8 - 0x3c) * field_14 / field_f8);
     field_800->SetText_F8(0x25fd);
-    if (!((C_vt622060*)this)->M_4A55F0(&field_804, field_800, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&field_804, field_800, 0x14))
         return;
     ((T51C320Panel*)field_804)->SetHelp_4A21B0(-1, -1);
     if (!M_4A4570(this, &field_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
@@ -216,7 +216,7 @@ public:
     void Other_51c810();
 };
 MATCH_FUNC(0x51C770)
-C_vt6267F0* C_vt6267F0::D_51C770(int flags)
+TRIBE_Screen_Select_Scenario* TRIBE_Screen_Select_Scenario::D_51C770(int flags)
 {
     ((Td51c810*)this)->Other_51c810();
     if (flags & 1)
@@ -226,7 +226,7 @@ C_vt6267F0* C_vt6267F0::D_51C770(int flags)
 
 // 0x51C790 — clear the child pointers/state (+0x844 = -1).
 MATCH_FUNC(0x51C790)
-void C_vt6267F0::Reset_51C790()
+void TRIBE_Screen_Select_Scenario::Reset_51C790()
 {
     selected_844 = -1;
     title_7e4 = 0;
@@ -326,7 +326,7 @@ C_vt6267F0_51C810::~C_vt6267F0_51C810()
 // the game object, re-find the MP setup screen when asked, tick it, then the
 // base tick.
 MATCH_FUNC(0x51C990)
-int C_vt6267F0::Tick_51C990()
+int TRIBE_Screen_Select_Scenario::Tick_51C990()
 {
     if (!list_filled_814)
     {
@@ -350,7 +350,7 @@ int C_vt6267F0::Tick_51C990()
 
 // 0x51CA30 — slot +0x64: offer the message to the MP setup screen first.
 MATCH_FUNC(0x51CA30)
-int C_vt6267F0::Msg_51CA30(unsigned a4, int a5)
+int TRIBE_Screen_Select_Scenario::Msg_51CA30(unsigned a4, int a5)
 {
     int r;
     if (!mp_setup_834 || !(r = mp_setup_834->User_64(a4, a5)))
@@ -369,7 +369,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51CA70)
-int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Select_Scenario::Notify_51CA70(TPanel* who, int code, int a3, int a4)
 {
     if (who && list_filled_814)
     {
@@ -380,7 +380,7 @@ int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
             if (g_6645c4->Get9AA_4217C0())
             {
                 g_6645c4->Hook_421E60();
-                C_vt621F6C* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
+                TPanel* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
                     mp->Notify_C4(this, 1, 0, 0);
                 g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
@@ -397,7 +397,7 @@ int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
             g_6645c4->Hook_421E60();
             if (g_6645c4->Get9AA_4217C0())
             {
-                C_vt621F6C* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
+                TPanel* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
                     mp->Notify_C4(this, 2, 0, 0);
                 g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
@@ -436,7 +436,7 @@ int C_vt6267F0::Notify_51CA70(C_vt621F6C* who, int code, int a3, int a4)
 // 0x51CD10 — fill the list with the scenario names ("<dir>*.scn" without the
 // extension), skipping "aoecomb" and names starting with "default".
 MATCH_FUNC(0x51CD10)
-void C_vt6267F0::Fill_51CD10()
+void TRIBE_Screen_Select_Scenario::Fill_51CD10()
 {
     long h;
     char buf[260];
@@ -462,14 +462,14 @@ void C_vt6267F0::Fill_51CD10()
 // sub_51CE40 (VA 0x51CE40) - member: field_844 <- M_4BD3E0() of the object at
 // +0x800.
 MATCH_FUNC(0x51CE40)
-void C_vt6267F0::ReadSelection_51CE40()
+void TRIBE_Screen_Select_Scenario::ReadSelection_51CE40()
 {
     selected_844 = scenario_list_800->GetSelection_4BD3E0();
 }
 
 // 0x51CE60 — select the current scenario name (game +0x9A9) in the list.
 MATCH_FUNC(0x51CE60)
-void C_vt6267F0::Select_51CE60()
+void TRIBE_Screen_Select_Scenario::Select_51CE60()
 {
     selected_844 = -1;
     int i = scenario_list_800->FindText_4BD430(g_6645c4->Ptr9A9_4217A0());
@@ -485,7 +485,7 @@ void C_vt6267F0::Select_51CE60()
 // 0x51CEC0 — store the selected scenario name in the game object; for a
 // multiplayer game also take the drop-down's choice and reset the options.
 MATCH_FUNC(0x51CEC0)
-void C_vt6267F0::Apply_51CEC0()
+void TRIBE_Screen_Select_Scenario::Apply_51CEC0()
 {
     g_6645c4->M_421A80((char*)scenario_list_800->GetCurLineValue_4BD490());
     if (g_6645c4->Get9A9_4217B0())
@@ -502,9 +502,9 @@ void C_vt6267F0::Apply_51CEC0()
 // 0x51CF50 — link the tab ring: list, [drop-down], OK, cancel; then focus
 // the OK button unless a child already has the focus.
 MATCH_FUNC(0x51CF50)
-void C_vt6267F0::Tabs_51CF50()
+void TRIBE_Screen_Select_Scenario::Tabs_51CF50()
 {
-    C_vt621F6C* ring[5];
+    TPanel* ring[5];
     ring[0] = scenario_list_800;
     int n = 1;
     if (difficulty_drop_84c)
@@ -522,7 +522,7 @@ void C_vt6267F0::Tabs_51CF50()
 // 0x51CFC0 — slot +0xD0 (focus): on activation re-find the MP setup screen on
 // the next tick; then the base handler.
 MATCH_FUNC(0x51CFC0)
-void C_vt6267F0::Focus_51CFC0(int on)
+void TRIBE_Screen_Select_Scenario::Focus_51CFC0(int on)
 {
     if (on)
         relookup_850 = 1;

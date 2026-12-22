@@ -5,8 +5,8 @@
 
 #include "Function.hpp"
 
-class C_vt62B5A0;   // sim/C_vt62C47C.cpp
-class C_vt62D238;   // sim/C_vt62C47C.cpp
+class TRIBE_Player;   // sim/C_vt62C47C.cpp
+class RGE_Game_World;   // sim/C_vt62C47C.cpp
 
 // 0x3C-byte custom victory condition (12 per player at +0x1B8C), turned into
 // score nodes by 0x5C1C30.
@@ -31,7 +31,7 @@ struct VictoryCond5C1C30 {
 class C_vt62C47C {
 public:
     char pad_0000[8];
-    C_vt62D238* world_08;       // +0x08
+    RGE_Game_World* world_08;       // +0x08
     unsigned char f_c;  // +0xC
     char pad_D[0x18E3];
     int kind_18f0[16];            // +0x18F0
@@ -87,7 +87,7 @@ public:
     void Save_5C1080(int fd);     // 0x5C1080 save override
     void Apply_5C1A50();          // 0x5C1A50 push the settings into the players
     void Refresh_5C1C30(int apply);     // 0x5C1C30 refresh before saving
-    void ApplyPlayerLists_5C21F0(C_vt62B5A0* p);
+    void ApplyPlayerLists_5C21F0(TRIBE_Player* p);
     // raw-offset accessors (0x5C1360..0x5C1A40)
     int Set_5C1360(int value);
     void M_5C13A0(int v);

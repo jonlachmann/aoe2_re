@@ -2,7 +2,7 @@
 #include "app/C_vt61DF78.hpp"
 
 MATCH_FUNC(0x421880)
-int C_vt61DF78::Get_421880(int index)
+int RGE_Base_Game::Get_421880(int index)
 {
     return array_9B5[index] >> 1;
 }
@@ -10,7 +10,7 @@ int C_vt61DF78::Get_421880(int index)
 // 0x4218A0 — map a 0x421880 packed-byte index (0..0x15) to one of the fixed
 // guest addresses; values above 0x15 fall through to 0x64DA08.
 MATCH_FUNC(0x4218A0)
-int C_vt61DF78::M_4218A0(int a1)
+int RGE_Base_Game::M_4218A0(int a1)
 {
     switch ((unsigned char)Get_421880(a1))
     {

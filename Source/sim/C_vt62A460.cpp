@@ -36,7 +36,7 @@ C_vt62A460_587300::C_vt62A460_587300(int a, int b) : C_cluster_411D20(a, b)
 
 // 0x587440 — map a small set of tags to slot 2; -1 when unknown.
 MATCH_FUNC(0x587440)
-int C_vt62A460::MapTag_587440(int a1)
+int TribeFishingShipUnitAIModule::MapTag_587440(int a1)
 {
     if (a1 == 31 || a1 == 5 || a1 == 33)
         return 2;
@@ -45,7 +45,7 @@ int C_vt62A460::MapTag_587440(int a1)
 }
 
 MATCH_FUNC(0x587420)
-int C_vt62A460::M_587420(int v)
+int TribeFishingShipUnitAIModule::M_587420(int v)
 {
     return v == 0x1f || v == 5;
 }
@@ -58,13 +58,13 @@ extern "C" int __cdecl rand_5FCA45();
 // notifies), flag the unit; idle (or 0x48F970-player) units resume their
 // order (slot +0x10) unless on 0x262 and re-run slot +0xA0.
 MATCH_FUNC(0x587470)
-int C_vt62A460::Notify_587470(S62ANote* n, unsigned long t)
+int TribeFishingShipUnitAIModule::Notify_587470(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x20f:
         {
             int r = rand_5FCA45() * 100 / 0x7fff;
-            if (((C_vt62B5A0*)unit_04->owner_0c)->f_16c4 > r)
+            if (((TRIBE_Player*)unit_04->owner_0c)->f_16c4 > r)
                 return 2;
         }
         break;

@@ -12,7 +12,7 @@ public:
     void Other_44B980(int a1);
 };
 MATCH_FUNC(0x4BD970)
-C_vt6234C8* C_vt6234C8::Init_4BD970(int a1)
+TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::Init_4BD970(int a1)
 {
     ((Tc44B980*)this)->Other_44B980(a1);
     *(void**)this = &g_vt_6234C8;
@@ -23,7 +23,7 @@ C_vt6234C8* C_vt6234C8::Init_4BD970(int a1)
 extern void __cdecl sub_5F90B0(void* p);
 #include "ui/C_vt6234C8.hpp"
 MATCH_FUNC(0x4BD990)
-C_vt6234C8* C_vt6234C8::D_4BD990(int flags)
+TRIBE_Dialog_Object_List* TRIBE_Dialog_Object_List::D_4BD990(int flags)
 {
     (this)->Destroy_4BDB20();
     if (flags & 1)
@@ -36,7 +36,7 @@ C_vt6234C8* C_vt6234C8::D_4BD990(int flags)
 // the object stored in the 0x6645C4 global, otherwise return -1. (A switch,
 // not an if: the switch form is what picks eax for the global pointer.)
 MATCH_FUNC(0x4BDE70)
-short C_vt6234C8::CurrentId_4BDE70()
+short TRIBE_Dialog_Object_List::CurrentId_4BDE70()
 {
     switch (mode_81c)
     {
@@ -61,7 +61,7 @@ public:
 };
 #pragma intrinsic(strlen, strcpy)
 MATCH_FUNC(0x4BD9B0)
-int C_vt6234C8::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5)
+int TRIBE_Dialog_Object_List::Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5)
 {
     mode_81c = a4;
     records_824 = 0;
@@ -106,7 +106,7 @@ public:
     void Other_44BA10();
 };
 MATCH_FUNC(0x4BDB20)
-void C_vt6234C8::Destroy_4BDB20()
+void TRIBE_Dialog_Object_List::Destroy_4BDB20()
 {
     *(void**)this = &g_vt_6234C8;
     if (names_828) {
@@ -125,7 +125,7 @@ void C_vt6234C8::Destroy_4BDB20()
 #endif
 
 MATCH_FUNC(0x4BDBB0)
-short C_vt6234C8::Sel_4BDBB0()
+short TRIBE_Dialog_Object_List::Sel_4BDBB0()
 {
     short s = selected_814;
     if (s == -1)
@@ -135,7 +135,7 @@ short C_vt6234C8::Sel_4BDBB0()
 
 #ifndef MATCHED_NATIVE   // probe TU: these call out
 MATCH_FUNC(0x4BDBE0)
-int C_vt6234C8::Load_4BDBE0()
+int TRIBE_Dialog_Object_List::Load_4BDBE0()
 {
     switch (mode_81c)
     {
@@ -160,7 +160,7 @@ struct T4BDC00List {
 };
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4BDC00)
-int C_vt6234C8::LoadUnitTypes_4BDC00()
+int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
 {
     T4BDC00List* list = (T4BDC00List*)g_6645c4->CurrentPlayer_41F840();
     if (!list)
@@ -198,7 +198,7 @@ int C_vt6234C8::LoadUnitTypes_4BDC00()
 extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid, unsigned long flags,
     const char* s1, int n1, const char* s2, int n2);
 MATCH_FUNC(0x4BDDB0)
-int __cdecl C_vt6234C8::Cmp_4BDDB0(const void* a, const void* b)
+int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
 {
     int r = CompareStringA(0x400, 1, (const char*)a, -1, (const char*)b, -1);
     if (r == 1)
@@ -209,13 +209,13 @@ int __cdecl C_vt6234C8::Cmp_4BDDB0(const void* a, const void* b)
 extern "C" void __cdecl sub_5FF9BF(void* base, unsigned int n, unsigned int size,
                                    int (__cdecl* cmp)(const void*, const void*));   // qsort
 MATCH_FUNC(0x4BDDE0)
-void C_vt6234C8::Sort_4BDDE0()
+void TRIBE_Dialog_Object_List::Sort_4BDDE0()
 {
     sub_5FF9BF(records_824, count_820, 0x66, Cmp_4BDDB0);
 }
 
 MATCH_FUNC(0x4BDE00)
-void C_vt6234C8::FindCurrent_4BDE00()
+void TRIBE_Dialog_Object_List::FindCurrent_4BDE00()
 {
     current_822 = -1;
     short id = CurrentId_170();

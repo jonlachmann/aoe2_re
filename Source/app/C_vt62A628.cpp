@@ -3,7 +3,7 @@
 
 // 0x416D20 / 0x416D50 — unit-AI (C_vt61D890) target snapshot/reset and set.
 MATCH_FUNC(0x416D20)
-void C_vt61D890::F_416D20()
+void UnitAIModule::F_416D20()
 {
     if (target_34 == -1)
         return;
@@ -19,7 +19,7 @@ void C_vt61D890::F_416D20()
 // Snapshot the current target, then aim at object `id` at (x, y, z); the
 // +0x38 slot takes the object's master type word when it exists.
 MATCH_FUNC(0x416D50)
-void C_vt61D890::F_416D50(int id, float x, float y, float z)
+void UnitAIModule::F_416D50(int id, float x, float y, float z)
 {
     prevTarget_58 = target_34;
     prevTargetType_5C = targetType_38;
@@ -27,7 +27,7 @@ void C_vt61D890::F_416D50(int id, float x, float y, float z)
     tx_3c = x;
     ty_40 = y;
     tz_44 = z;
-    O416D50* o = ((O416D50*)((C_vt627094*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
+    O416D50* o = ((O416D50*)((RGE_Static_Object*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
     if (o != 0)
         targetType_38 = o->master_08->field_16;
 }
@@ -108,10 +108,10 @@ public:
 // +0x16C/+0x170 floats, then on stance 3 with either of the two town
 // coordinates call slot +0x54(1) and reset the snapshot.
 MATCH_FUNC(0x4174A0)
-void C_vt61D890::SetStance_4174A0(char a1)
+void UnitAIModule::SetStance_4174A0(char a1)
 {
     stance_169 = a1;
-    C_vt61CE24* u = unit_04;
+    RGE_Action_Object* u = unit_04;
     hx_16c = u->world_x_38;
     hy_170 = u->world_y_3c;
     if (a1 == 3 && (order_28 == 0x2bc || action_30 == 0x258)) {
@@ -211,20 +211,20 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1fc: {
-        C_vt61CE24* o = field_04->owner_0c->world_8c->GetObject_5EA420(field_34);
+        RGE_Action_Object* o = field_04->owner_0c->world_8c->GetObject_5EA420(field_34);
         if (o != 0) {
             int x = (int)o->world_x_38;
             if (((S62AMap*)field_04->owner_0c->visible_88)->Get_5DDB50(x, (int)o->world_y_3c) == 0xf)
                 return 2;
         }
-        ((C_vt61D890*)this)->F_416D20();
+        ((UnitAIModule*)this)->F_416D20();
         vslot_54(1);
         V_1C(n);
         return 2;
     }
     case 0x1fa:
         if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
-            ((C_vt61D890*)this)->F_416D20();
+            ((UnitAIModule*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
@@ -232,7 +232,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     case 0x1f9:
         if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
-            ((C_vt61D890*)this)->F_416D20();
+            ((UnitAIModule*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
@@ -240,14 +240,14 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         return 2;
     case 0x1fb:
         if (field_28 == -1 ? field_30 == n->p1_c : field_30 + 100 == field_28) {
-            ((C_vt61D890*)this)->F_416D20();
+            ((UnitAIModule*)this)->F_416D20();
             vslot_54(1);
             V_1C(n);
             return 2;
         }
         return 2;
     case 0x258:
-        ((C_vt61D890*)(void*)this)->AddUnique(n->caller_0);
+        ((UnitAIModule*)(void*)this)->AddUnique(n->caller_0);
         field_04->SetByte_52BC90(1);
         return 2;
     case 0x1f4: case 0x1f6: case 0x1f7: case 0x1f8: case 0x1fd: case 0x1fe: case 0x1ff:
@@ -257,7 +257,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
     case 0x2bb:
         break;
     default:
-        ((C_vt61D890*)this)->F_416D20();
+        ((UnitAIModule*)this)->F_416D20();
         vslot_54(1);
         V_1C(n);
         return 2;
@@ -291,7 +291,7 @@ MATCH_FUNC(0x588890)
 int C_vt62A628::M_588890()
 {
     if (M_588830(1) == 6) {
-        ((C_vt61D890*)this)->F_416D20();
+        ((UnitAIModule*)this)->F_416D20();
         V_54(1);
         field_134 = 0;
         return 10;

@@ -46,7 +46,7 @@ TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x62b0a8;
     if (copy)
-        ((C_vt62B0A8*)this)->Copy_596320((C_vt62B0A8*)src);
+        ((TRIBE_Master_Building_Object*)this)->Copy_596320((TRIBE_Master_Building_Object*)src);
 }
 // 0x5961B0 — type-80 load ctor (vtable 0x62B0A8): type-70 load ctor 0x597A40
 // (a1, a2, a3, 0) as the EH base, the literal vtable store, then Load_596480
@@ -54,22 +54,22 @@ TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBas
 #include "types/sim/TMasterLoad70_597A40.h"
 class TMasterLoadBase70 {
 public:
-    TMasterLoadBase70(int a1, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3) { ((TMasterLoad70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
+    TMasterLoadBase70(int a1, C_cluster_525610** tbl2, RGE_Sound** tbl3) { ((TMasterLoad70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
     ~TMasterLoadBase70();
 };
 TMasterLoadBase70::~TMasterLoadBase70() {}
 class TMasterLoad80_5961B0 : public TMasterLoadBase70 {
 public:
-    TMasterLoad80_5961B0(int a1, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad80_5961B0(int a1, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
     char pad_01[0x214];           // guest object size 0x214
 };
 MATCH_FUNC(0x5961B0)
-TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase70(a1, tbl2, tbl3)
 {
     *(int*)this = 0x62b0a8;
     if (load)
-        ((C_vt62B0A8*)this)->Load_596480(a1, tbl2, tbl3);
+        ((TRIBE_Master_Building_Object*)this)->Load_596480(a1, tbl2, tbl3);
 }
 
 // 0x596220 / 0x5962A0 — type-80 text-read and table-load ctors (vtable
@@ -121,7 +121,7 @@ TMasterTbl80_5962A0::TMasterTbl80_5962A0(int fd, void** tbl, int a3, int a4, int
 #endif
 
 MATCH_FUNC(0x596190)
-C_vt62B0A8* C_vt62B0A8::D_596190(int flags)
+TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::D_596190(int flags)
 {
     Init_596A60();
     if (flags & 1)
@@ -132,7 +132,7 @@ C_vt62B0A8* C_vt62B0A8::D_596190(int flags)
 // the three object ids resolve through the tables a2/a3 (id > -1).
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 MATCH_FUNC(0x596720)
-int C_vt62B0A8::Read_596720(void* f, int a2, int a3, int a4)
+int TRIBE_Master_Building_Object::Read_596720(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short s1c0;
@@ -172,10 +172,10 @@ int C_vt62B0A8::Read_596720(void* f, int a2, int a3, int a4)
 // the template tbl[+0x12] when present, then read the word at +0x1C2.
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x5968C0)
-int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
+int TRIBE_Master_Building_Object::Load_5968C0(int fd, void** tbl, int a3, int a4)
 {
     Load_5981A0(fd, tbl, a3, a4);
-    C_vt62B0A8* src = (C_vt62B0A8*)tbl[this->copy_id_12];
+    TRIBE_Master_Building_Object* src = (TRIBE_Master_Building_Object*)tbl[this->copy_id_12];
     type_04 = 0x50;
     if (src) {
         f1bc = src->f1bc;
@@ -209,7 +209,7 @@ int C_vt62B0A8::Load_5968C0(int fd, void** tbl, int a3, int a4)
 
 // 0x596A70 — copy the type-80 fields from src after the type-70 copy 0x5983B0.
 MATCH_FUNC(0x596A70)
-void C_vt62B0A8::Copy_596A70(C_vt62B0A8* src)
+void TRIBE_Master_Building_Object::Copy_596A70(TRIBE_Master_Building_Object* src)
 {
     Copy_5983B0(src);
     f1bc = src->f1bc;
@@ -241,7 +241,7 @@ void C_vt62B0A8::Copy_596A70(C_vt62B0A8* src)
 // 0x596BD0 — slot +0x08 (set): id 17 sets the word at +0x1C2, others go to
 // the type-70 set 0x5984D0.
 MATCH_FUNC(0x596BD0)
-void C_vt62B0A8::Set_596BD0(float v, int id)
+void TRIBE_Master_Building_Object::Set_596BD0(float v, int id)
 {
     if ((char)id != 17)
         Set_5984D0(v, id);
@@ -252,7 +252,7 @@ void C_vt62B0A8::Set_596BD0(float v, int id)
 // 0x596C00 — slot +0x0C (add): id 17 adds to the word at +0x1C2, others go
 // to the type-70 add 0x5985E0.
 MATCH_FUNC(0x596C00)
-void C_vt62B0A8::Add_596C00(float v, int id)
+void TRIBE_Master_Building_Object::Add_596C00(float v, int id)
 {
     if ((char)id != 17)
         Add_5985E0(v, id);
@@ -261,12 +261,12 @@ void C_vt62B0A8::Add_596C00(float v, int id)
 }
 
 MATCH_FUNC(0x596C30)
-void C_vt62B0A8::M_596C30(int a1, int a2)
+void TRIBE_Master_Building_Object::M_596C30(int a1, int a2)
 {
     ((T598700*)this)->Mul_598700(a1, a2);
 }
 MATCH_FUNC(0x596C50)
-void C_vt62B0A8::M_596C50(int a1)
+void TRIBE_Master_Building_Object::M_596C50(int a1)
 {
     Write_598850(a1);
     sub_4BEBD0(a1, (char*)this + 0x1c2, 2);
@@ -276,7 +276,7 @@ void C_vt62B0A8::M_596C50(int a1)
 // pointers at +0x1BC/+0x1B8/+0x1FC are written as their ids or -1 (the
 // +0x1FC id before the +0x1B8 one, the order the loaders read them in).
 MATCH_FUNC(0x596C80)
-void C_vt62B0A8::Save_596C80(int fd)
+void TRIBE_Master_Building_Object::Save_596C80(int fd)
 {
     Save_5988C0(fd);
     short id1bc;
@@ -315,7 +315,7 @@ void C_vt62B0A8::Save_596C80(int fd)
 // copy 0x597BB0.
 #include "types/ui/C_cluster_473C10.h"
 MATCH_FUNC(0x596320)
-int C_vt62B0A8::Copy_596320(C_vt62B0A8* src)
+int TRIBE_Master_Building_Object::Copy_596320(TRIBE_Master_Building_Object* src)
 {
     int i;
     this->Copy_597BB0(src);
@@ -352,7 +352,7 @@ int C_vt62B0A8::Copy_596320(C_vt62B0A8* src)
 // data version float g_6611fc; the 9.06..9.26 format carries five unused
 // short pairs. Called by the load ctor 0x5961B0.
 MATCH_FUNC(0x596480)
-int C_vt62B0A8::Load_596480(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int TRIBE_Master_Building_Object::Load_596480(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
     short a, b, c;
     int i;
@@ -411,7 +411,7 @@ int C_vt62B0A8::Load_596480(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 }
 
 MATCH_FUNC(0x596A60)
-void C_vt62B0A8::Init_596A60()
+void TRIBE_Master_Building_Object::Init_596A60()
 {
     *(int*)((char*)this) = 0x62b0a8;
     Init_598350();
@@ -424,7 +424,7 @@ public:
     int Snap_47A930(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x597210)
-int C_vt62B0A8::M_597210(int a1, int a2, int a3, int a4)
+int TRIBE_Master_Building_Object::M_597210(int a1, int a2, int a3, int a4)
 {
     (void)a4;
     return ((S47A930Fwd*)this)->Snap_47A930(a1, a2, a3, 1);
@@ -436,10 +436,10 @@ int C_vt62B0A8::M_597210(int a1, int a2, int a3, int a4)
 // overlapping object, skipping allied buildings and (class 0x27) own class
 // 0x1B objects. Returns 6 (*out = blocking id), the base result, or 0.
 MATCH_FUNC(0x597230)
-char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
-                            char a8, char a9, char a10, C_vt61CE24* skip, char mode)
+char TRIBE_Master_Building_Object::Check_597230(RGE_Player* player, float x, float y, int* out, int a5, int a6, int a7,
+                            char a8, char a9, char a10, RGE_Action_Object* skip, char mode)
 {
-    C_vt6213C0* map = player->world_8c->map_34;
+    RGE_Map* map = player->world_8c->map_34;
     if (cls_16 == 0x36 || cls_16 == 0x33)
         return Check_598B10(player, x, y, out, a5, a6, a7, a8, a9, a10, skip, mode);
     char res = Check_598B10(player, x, y, out, a5, a6, a7, a8, 0, mode, skip, 0);
@@ -469,7 +469,7 @@ char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, in
         STile98* tile = &((STile98**)map->rows)[ty][x0];
         for (short tx = x0; tx <= x1; tile++, tx++) {
             for (int i = 0; i < tile->count_d; i++) {
-                C_vt61CE24* obj = tile->objs_14[i];
+                RGE_Action_Object* obj = tile->objs_14[i];
                 if (obj == skip)
                     continue;
                 if (obj->object_state_48 >= 7)
@@ -479,7 +479,7 @@ char C_vt62B0A8::Check_597230(C_vt622368* player, float x, float y, int* out, in
                 if (cls_16 == 0x27 && obj->master_08->cls_16 == 0x1b && obj->owner_0c == player)
                     continue;
                 if (obj->master_08->type_04 == 0x50 && obj->master_08->cls_16 != 0x33
-                    && obj->master_08->cls_16 != 0x36 && ((C_vt627428*)obj)->field_21D) {
+                    && obj->master_08->cls_16 != 0x36 && ((TRIBE_Building_Object*)obj)->field_21D) {
                     if (!player->IsSelf_4AAEE0(obj->owner_0c->player_id))
                         continue;
                     if (!obj->owner_0c->IsSelf_4AAEE0(player->player_id))
@@ -531,7 +531,7 @@ public:
     TNew596E50(void* owner, int a1, int a2, int a3, int a4, int a5, int flag);
 };
 MATCH_FUNC(0x596E50)
-void* C_vt62B0A8::Make_596E50(int a1, int a2, int a3, int a4, int a5)
+void* TRIBE_Master_Building_Object::Make_596E50(int a1, int a2, int a3, int a4, int a5)
 {
     return new TNew596E50(this, a1, a2, a3, a4, a5, 1);
 }
@@ -544,7 +544,7 @@ public:
     TNew596ED0(void* owner, int a1, int a2, int a3, int a4, int flag);
 };
 MATCH_FUNC(0x596ED0)
-void* C_vt62B0A8::Make_596ED0(int a1, int a2, int a3, int a4)
+void* TRIBE_Master_Building_Object::Make_596ED0(int a1, int a2, int a3, int a4)
 {
     return new TNew596ED0(this, a1, a2, a3, a4, 1);
 }
@@ -554,9 +554,9 @@ void* C_vt62B0A8::Make_596ED0(int a1, int a2, int a3, int a4)
 // the type-80 copy ctor 596130 with the copy flag set.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x596F50)
-C_vt62B0A8* C_vt62B0A8::Clone_596F50()
+TRIBE_Master_Building_Object* TRIBE_Master_Building_Object::Clone_596F50()
 {
-    return (C_vt62B0A8*)new TMasterCopy80_596130(this, 1);
+    return (TRIBE_Master_Building_Object*)new TMasterCopy80_596130(this, 1);
 }
 #endif
 
@@ -586,7 +586,7 @@ public:
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T596FC0World
-struct T596FC0Game { char pad_00[0x41c]; C_vt62D238* world_41c; };
+struct T596FC0Game { char pad_00[0x41c]; RGE_Game_World* world_41c; };
 class T596FC0List {
 public:
     void* Add_5DC8F0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
@@ -612,7 +612,7 @@ extern int g_7407a0_596FC0;
 // 2026-12-21 (wave 6, 147 -> 130): the Draw x written `p->dx_8 + sx` at both argument slots (no x local;
 // greedy unname sweep).
 WIP_FUNC(0x596FC0)
-void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
+void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, void* pal, int frame, int a6,
                              int outline, unsigned char color)
 {
     T596FC0Sprite* spr = *(T596FC0Sprite**)((char*)this + 0x18);
@@ -668,9 +668,9 @@ void C_vt62B0A8::Draw_596FC0(void* area, short sx, short sy, void* pal, int fram
 // object was in the way, else 0.
 #include "app/C_vt61CE24.hpp"   // folded: T597680Obj
 MATCH_FUNC(0x597680)
-char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* self, C_vt61CE24* skip)
+char TRIBE_Master_Building_Object::Clear_597680(RGE_Player* player, float x, float y, RGE_Action_Object* self, RGE_Action_Object* skip)
 {
-    C_vt6213C0* map = player->world_8c->map_34;
+    RGE_Map* map = player->world_8c->map_34;
     char hit = 0;
     float w = radius_x_34;
     float h = radius_y_38;
@@ -690,14 +690,14 @@ char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* 
         STile98* tile = &((STile98**)map->rows)[ty][x0];
         for (short tx = x0; tx <= x1; tile++, tx++) {
             for (int i = 0; i < tile->count_d; i++) {
-                C_vt61CE24* obj = tile->objs_14[i];
+                RGE_Action_Object* obj = tile->objs_14[i];
                 if (obj == self || obj == skip)
                     continue;
                 if (obj->object_state_48 >= 7)
                     continue;
                 if (id_10 == 0x32 && obj->master_08->type_04 >= 0x1e && ((SObjType98*)obj->master_08)->fc4 > 0.0f)
                     continue;
-                if (obj->master_08->type_04 == 0x50 && ((C_vt627428*)obj)->field_21D) {
+                if (obj->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_21D) {
                     if (!player->IsSelf_4AAEE0(obj->owner_0c->player_id))
                         continue;
                     if (!obj->owner_0c->IsSelf_4AAEE0(player->player_id))
@@ -717,7 +717,7 @@ char C_vt62B0A8::Clear_597680(C_vt622368* player, float x, float y, C_vt61CE24* 
                 if (dx < 0.0f)
                     dx = -dx;
                 if (dx < w && dy < h) {
-                    if (((C_vt61CE24*)obj->ActionTarget_408A90()) != self && obj->master_08->type_04 >= 0x1e
+                    if (((RGE_Action_Object*)obj->ActionTarget_408A90()) != self && obj->master_08->type_04 >= 0x1e
                         && obj->object_state_48 == 2)
                         obj->Goto_492350((int)(x - w - 2.0f), (int)(y - h - 1.0f),
                                                         (int)(w + x + 1.0f), (int)(h + y + 1.0f));

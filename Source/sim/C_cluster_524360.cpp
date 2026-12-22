@@ -11,7 +11,7 @@
 
 // 0x524360 — constructor: bind the world clock, empty lists and buckets.
 MATCH_FUNC(0x524360)
-C_cluster_524360* C_cluster_524360::Init_524360(C_vt62D238* w)
+C_cluster_524360* C_cluster_524360::Init_524360(RGE_Game_World* w)
 {
 #ifndef MATCHED_NATIVE
     world_100 = w;
@@ -485,7 +485,7 @@ void C_cluster_524360::Place_524C10(T524Node* n)
     float z = tile->elev_06 + dz;
     if (z > Height524C10(n))
         Height524C10(n) = z;
-    C_vt6213C0* map = world_100->map_34;
+    RGE_Map* map = world_100->map_34;
     n->x_00 = (short)((fy + fx) * map->halfTileX_8eb4);
     float a = v + fy + 1.0f - fx;
     n->field_04 = (short)((a - Height524C10(n)) * world_100->map_34->halfTileY_8eb2);
@@ -504,7 +504,7 @@ void C_cluster_524360::Play_524F30(T524Node* n)
 {
 #ifndef MATCHED_NATIVE
     if ((n->flags_40 & 8) == 8) {
-        C_vt62D238* v = world_100;
+        RGE_Game_World* v = world_100;
         float vx = v->view_x_98;
         float dx = n->x_1c - vx;
         float vy = v->view_y_9c;

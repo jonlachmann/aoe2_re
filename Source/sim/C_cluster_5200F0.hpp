@@ -46,7 +46,8 @@ struct TMixLineCtrls { unsigned long cbStruct, dwLineID, dwControlType, cControl
 struct TMixCtrl { unsigned long cbStruct, dwControlID, dwControlType, fdwControl, cMultipleItems; char szShortName[16]; char szName[64]; long lMinimum, lMaximum; char rest[0x94 - 0x6c]; };
 struct TMixCtrlDetails { unsigned long cbStruct, dwControlID, cChannels, cMultipleItems, cbDetails; void* paDetails; };
 
-class C_cluster_5200F0 {
+// was C_cluster_5200F0
+class TSoundMixer {
 public:
     char pad_00[4];
     unsigned char flag_04;        // +4
@@ -77,7 +78,7 @@ public:
     int QueueSound_520470(class C_cluster_520720* s, int a);
     int Reset_520130();
     int Get_520400();                   // +0x04 flag
-    C_cluster_5200F0* M_5200F0(int a1, int a2);
+    TSoundMixer* M_5200F0(int a1, int a2);
     void Shutdown_520370();             // release DirectSound at 0x520370
     void MixerClose_5206D0();           // restore volume + close mixer at 0x5206D0
     void Set_520500();

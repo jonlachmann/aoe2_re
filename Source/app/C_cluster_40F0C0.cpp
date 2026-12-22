@@ -12,7 +12,7 @@ extern "C" int isalpha(int);
 // Recursive rule-condition evaluator: node kind 3 calls the operator, id 0
 // is NOT of the next subtree, ids 1..6 are AND/XOR/OR/NOR/XNOR/NAND of two.
 MATCH_FUNC(0x40E710)
-int C_cluster_40F0C0::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
+int TAIRuleEngine::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
 {
     C_cluster_40F0C0_Node* n = &r->nodes[(*idx)++];
     if (n->kind == 3)
@@ -35,7 +35,7 @@ int C_cluster_40F0C0::Eval_40E710(C_cluster_40F0C0_RuleNodes* r, int* idx)
 // Evaluate every condition node of the rule (stop on the first false), then
 // run its action nodes through the 12-byte action table at +0x18.
 MATCH_FUNC(0x40E830)
-int C_cluster_40F0C0::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
+int TAIRuleEngine::Fire_40E830(C_cluster_40F0C0_RuleNodes* r)
 {
 #ifndef MATCHED_NATIVE
     int i = 0;
@@ -221,7 +221,7 @@ int C_cluster_40F0C0_Op2::Argc_409F40()
 // Name registration helpers: insert {kind, id} under `name` and report
 // whether the stored entry is the one just inserted.
 MATCH_FUNC(0x40EBA0)
-int C_cluster_40F0C0::AddWord_40EBA0(const char* name, short id)
+int TAIRuleEngine::AddWord_40EBA0(const char* name, short id)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
@@ -234,7 +234,7 @@ int C_cluster_40F0C0::AddWord_40EBA0(const char* name, short id)
 }
 
 MATCH_FUNC(0x40EBE0)
-int C_cluster_40F0C0::AddFlag_40EBE0(int ctx, const char* name)
+int TAIRuleEngine::AddFlag_40EBE0(int ctx, const char* name)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
@@ -247,7 +247,7 @@ int C_cluster_40F0C0::AddFlag_40EBE0(int ctx, const char* name)
 }
 
 MATCH_FUNC(0x40EC20)
-int C_cluster_40F0C0::AddConst_40EC20(int a, const char* name, short value)
+int TAIRuleEngine::AddConst_40EC20(int a, const char* name, short value)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
@@ -260,7 +260,7 @@ int C_cluster_40F0C0::AddConst_40EC20(int a, const char* name, short value)
 }
 
 MATCH_FUNC(0x40EC60)
-int C_cluster_40F0C0::AddFlag_40EC60(const char* name)
+int TAIRuleEngine::AddFlag_40EC60(const char* name)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
@@ -273,7 +273,7 @@ int C_cluster_40F0C0::AddFlag_40EC60(const char* name)
 }
 
 MATCH_FUNC(0x40ECA0)
-int C_cluster_40F0C0::AddConst_40ECA0(const char* name, short id)
+int TAIRuleEngine::AddConst_40ECA0(const char* name, short id)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_SymVal v;
@@ -286,7 +286,7 @@ int C_cluster_40F0C0::AddConst_40ECA0(const char* name, short id)
 }
 
 MATCH_FUNC(0x40ECE0)
-int C_cluster_40F0C0::AddOp_40ECE0(const char* name, int kind, int argc, int fn)
+int TAIRuleEngine::AddOp_40ECE0(const char* name, int kind, int argc, int fn)
 {
 #ifndef MATCHED_NATIVE
     int r = AddOp_40E060(kind, argc, fn);
@@ -302,7 +302,7 @@ int C_cluster_40F0C0::AddOp_40ECE0(const char* name, int kind, int argc, int fn)
 }
 
 MATCH_FUNC(0x40ED40)
-int C_cluster_40F0C0::AddAction_40ED40(const char* name, unsigned char a, int b)
+int TAIRuleEngine::AddAction_40ED40(const char* name, unsigned char a, int b)
 {
 #ifndef MATCHED_NATIVE
     int r = AddAction_40E0B0(a, b);
@@ -329,7 +329,7 @@ public:
 };
 #endif
 MATCH_FUNC(0x40ED90)
-int C_cluster_40F0C0::AddCtx_40ED90(short n)
+int TAIRuleEngine::AddCtx_40ED90(short n)
 {
 #ifndef MATCHED_NATIVE
     int r = this->AddSet_40E2E0(n);
@@ -353,7 +353,7 @@ public:
 };
 #endif
 MATCH_FUNC(0x40EE00)
-int C_cluster_40F0C0::ResetCtx_40EE00(int idx)
+int TAIRuleEngine::ResetCtx_40EE00(int idx)
 {
 #ifndef MATCHED_NATIVE
     if (!this->Reset_40E400(idx))
@@ -369,7 +369,7 @@ int C_cluster_40F0C0::ResetCtx_40EE00(int idx)
 #pragma intrinsic(memset)
 // Parse a rule file: reset the parser state and include stack, load it.
 MATCH_FUNC(0x40EEA0)
-int C_cluster_40F0C0::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), int a4)
+int TAIRuleEngine::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* out, char* name), int a4)
 {
 #ifndef MATCHED_NATIVE
     int i;
@@ -398,7 +398,7 @@ int C_cluster_40F0C0::Parse_40EEA0(int ctx, const char* name, void (*fn)(char* o
 #pragma function(memset)
 // Open `name` (resolved through fn_F70) and parse top-level forms until EOF.
 MATCH_FUNC(0x40EF50)
-int C_cluster_40F0C0::Load_40EF50(const char* name)
+int TAIRuleEngine::Load_40EF50(const char* name)
 {
 #ifndef MATCHED_NATIVE
     char path[0x108];
@@ -448,7 +448,7 @@ int C_cluster_40F0C0::Load_40EF50(const char* name)
 // 0x40F0C0 — id of `name` in the current context's table, else a new id
 // slot (0x40E1C0) registered there as a kind-4 entry; -1 when full.
 MATCH_FUNC(0x40F0C0)
-short C_cluster_40F0C0::Intern_40F0C0(const char* name)
+short TAIRuleEngine::Intern_40F0C0(const char* name)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, 4);
@@ -469,7 +469,7 @@ short C_cluster_40F0C0::Intern_40F0C0(const char* name)
 
 // Name lookup: the current context's table first, then the global one.
 MATCH_FUNC(0x40F130)
-C_cluster_40F0C0_Sym* C_cluster_40F0C0::Lookup_40F130(const char* name, int kind)
+C_cluster_40F0C0_Sym* TAIRuleEngine::Lookup_40F130(const char* name, int kind)
 {
 #ifndef MATCHED_NATIVE
     C_cluster_40F0C0_Sym* s = symtabs[ctx_1D8]->Find_52C8C0(name, kind);
@@ -483,7 +483,7 @@ C_cluster_40F0C0_Sym* C_cluster_40F0C0::Lookup_40F130(const char* name, int kind
 
 // Expect a ')' token.
 MATCH_FUNC(0x40F170)
-int C_cluster_40F0C0::Close_40F170()
+int TAIRuleEngine::Close_40F170()
 {
 #ifndef MATCHED_NATIVE
     int r = Next_40F1F0();
@@ -504,7 +504,7 @@ int C_cluster_40F0C0::Close_40F170()
 
 // Expect a word token.
 MATCH_FUNC(0x40F1B0)
-int C_cluster_40F0C0::Word_40F1B0()
+int TAIRuleEngine::Word_40F1B0()
 {
 #ifndef MATCHED_NATIVE
     int r = Next_40F1F0();
@@ -528,7 +528,7 @@ int C_cluster_40F0C0::Word_40F1B0()
 // The `done` flags are what let VC6 thread the loop exits (no rotated header)
 // and share the `*tokp = 0; return 2;` tail between the word and string loops.
 MATCH_FUNC(0x40F1F0)
-int C_cluster_40F0C0::Next_40F1F0()
+int TAIRuleEngine::Next_40F1F0()
 {
 #ifndef MATCHED_NATIVE
     tokp = token;
@@ -635,20 +635,20 @@ int C_cluster_40F0C0::Next_40F1F0()
 
 // 0x40F4A0 — no #load-if level open.
 MATCH_FUNC(0x40F4A0)
-int C_cluster_40F0C0::Empty_40F4A0()
+int TAIRuleEngine::Empty_40F4A0()
 {
     return field_EA4 == 0;
 }
 
 MATCH_FUNC(0x40F4B0)
-int C_cluster_40F0C0::Check_40F4B0()
+int TAIRuleEngine::Check_40F4B0()
 {
     return field_EA4 == 0x32;
 }
 
 // 0x40F4C0 — the innermost saved load flag (cond_stack[field_EA4 - 1]).
 MATCH_FUNC(0x40F4C0)
-int C_cluster_40F0C0::Top_40F4C0()
+int TAIRuleEngine::Top_40F4C0()
 {
     int index = this->field_EA4;
     return *(int*)((char*)this + 0xea4 + index * 4);
@@ -656,7 +656,7 @@ int C_cluster_40F0C0::Top_40F4C0()
 
 // Nesting depth for a new rule/expression level (max 16).
 MATCH_FUNC(0x40F4D0)
-int C_cluster_40F0C0::Push_40F4D0()
+int TAIRuleEngine::Push_40F4D0()
 {
 #ifndef MATCHED_NATIVE
     if (++depth >= 16) {
@@ -670,7 +670,7 @@ int C_cluster_40F0C0::Push_40F4D0()
 }
 
 MATCH_FUNC(0x40F4F0)
-int C_cluster_40F0C0::Leaf_40F4F0()
+int TAIRuleEngine::Leaf_40F4F0()
 {
 #ifndef MATCHED_NATIVE
     int r = Next_40F1F0();
@@ -748,7 +748,7 @@ int C_cluster_40F0C0::Leaf_40F4F0()
 // node with one or two sub-expressions; kind 3 is a leaf with up to four
 // numeric/symbolic arguments.
 MATCH_FUNC(0x40F690)
-int C_cluster_40F0C0::Expr_40F690(int open_done)
+int TAIRuleEngine::Expr_40F690(int open_done)
 {
 #ifndef MATCHED_NATIVE
     int r;
@@ -842,7 +842,7 @@ int C_cluster_40F0C0::Expr_40F690(int open_done)
 }
 
 MATCH_FUNC(0x40F8D0)
-int C_cluster_40F0C0::Form_40F8D0()
+int TAIRuleEngine::Form_40F8D0()
 {
 #ifndef MATCHED_NATIVE
     char buf[260];
@@ -948,7 +948,7 @@ int C_cluster_40F0C0::Form_40F8D0()
 // the load flag (field_1E0) and AND it with the test; #else flips it when the
 // enclosing level loads; #end-if pops it.
 MATCH_FUNC(0x40FCD0)
-int C_cluster_40F0C0::Directive_40FCD0()
+int TAIRuleEngine::Directive_40FCD0()
 {
 #ifndef MATCHED_NATIVE
     char* t = token;
@@ -1008,7 +1008,7 @@ int C_cluster_40F0C0::Directive_40FCD0()
 // load-random: a list of `pct "file"` pairs, optionally ending with a default
 // "file"; loads the entry whose cumulative percentage bracket holds a d100 roll.
 MATCH_FUNC(0x40FF00)
-int C_cluster_40F0C0::LoadRandom_40FF00()
+int TAIRuleEngine::LoadRandom_40FF00()
 {
 #ifndef MATCHED_NATIVE
     char deflt[260];
@@ -1111,7 +1111,7 @@ int C_cluster_40F0C0::LoadRandom_40FF00()
 }
 
 MATCH_FUNC(0x4101D0)
-int C_cluster_40F0C0::Rule_4101D0()
+int TAIRuleEngine::Rule_4101D0()
 {
 #ifndef MATCHED_NATIVE
     int any = 0;
@@ -1182,7 +1182,7 @@ int C_cluster_40F0C0::Rule_4101D0()
 
 // Leave an #include level: restore the outer file's reader state.
 MATCH_FUNC(0x410390)
-void C_cluster_40F0C0::Pop_410390()
+void TAIRuleEngine::Pop_410390()
 {
 #ifndef MATCHED_NATIVE
     int d = --inc_depth;
@@ -1196,7 +1196,7 @@ void C_cluster_40F0C0::Pop_410390()
 
 // 0x410410 — #end-if: pop the saved load flag back into field_1E0.
 MATCH_FUNC(0x410410)
-void C_cluster_40F0C0::PopCond_410410()
+void TAIRuleEngine::PopCond_410410()
 {
     int i = field_EA4 - 1;
     field_EA4 = i;
@@ -1205,7 +1205,7 @@ void C_cluster_40F0C0::PopCond_410410()
 
 // Enter an #include level: save the current file's reader state.
 MATCH_FUNC(0x410430)
-void C_cluster_40F0C0::Push_410430()
+void TAIRuleEngine::Push_410430()
 {
 #ifndef MATCHED_NATIVE
     inc[inc_depth].file = file;
@@ -1219,7 +1219,7 @@ void C_cluster_40F0C0::Push_410430()
 
 // 0x410500 — #load-if: push field_1E0.
 MATCH_FUNC(0x410500)
-void C_cluster_40F0C0::PushCond_410500()
+void TAIRuleEngine::PushCond_410500()
 {
     cond_stack[field_EA4] = loadFlag_1E0;
     field_EA4++;
@@ -1227,7 +1227,7 @@ void C_cluster_40F0C0::PushCond_410500()
 
 // 0x410530 — reset the record behind the +0x3FC pointer (name, -1, flag, 0x19).
 MATCH_FUNC(0x410530)
-void C_cluster_40F0C0::Reset_410530()
+void TAIRuleEngine::Reset_410530()
 {
 #ifndef MATCHED_NATIVE
     int* p1 = ((int*)this->errorOut_3FC);
@@ -1250,7 +1250,7 @@ struct E410570 {
     int code_188;                 // +0x188
 };
 MATCH_FUNC(0x410570)
-void C_cluster_40F0C0::Error_410570(int code, const char* msg)
+void TAIRuleEngine::Error_410570(int code, const char* msg)
 {
 #ifndef MATCHED_NATIVE
     if (errorOut_3FC == 0)

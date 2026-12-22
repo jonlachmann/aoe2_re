@@ -25,7 +25,7 @@ extern "C" int __cdecl abs(int);
 // the 10x20 +0x244 table (0x1E), then `new`s two 0x2BC 0x4BEF50 panels into
 // +0x104/+0x100 (EH states 0/1 -> the 0x4BEF50 call is an out-of-line ctor).
 MATCH_FUNC(0x438120)
-S438120* S438120::Init_438120(C_global_66451C* a1)
+TCommSpeedControl* TCommSpeedControl::Init_438120(TCommunications_Handler* a1)
 {
     comm_108 = a1;
     buf_11c = 10;
@@ -68,7 +68,7 @@ extern "C" void sub_5F90B0(void* p);   // operator delete
 
 // 0x4382B0 — destructor body: destroy and free the two 0x4BEF50 panels.
 MATCH_FUNC(0x4382B0)
-void S438120::Destroy_4382B0()
+void TCommSpeedControl::Destroy_4382B0()
 {
     S4BEF50* p = frameTimer_104;
     if (p)
@@ -91,7 +91,7 @@ void S438120::Destroy_4382B0()
 // +0x12C and the comm object's 0x4270D0 value, each formatted through the
 // +0xD64 scratch buffer and appended.
 MATCH_FUNC(0x4382F0)
-char* S438120::Summary_4382F0()
+char* TCommSpeedControl::Summary_4382F0()
 {
     int i;
     text_564[0] = 0;
@@ -130,7 +130,7 @@ char* S438120::Summary_4382F0()
 
 // 0x438620 — store the +0x118 dword setter.
 MATCH_FUNC(0x438620)
-void S438120::SetInt_438620(int v)
+void TCommSpeedControl::SetInt_438620(int v)
 {
     field_118 = v;
 }
@@ -138,7 +138,7 @@ void S438120::SetInt_438620(int v)
 // 0x438550 — seed one player's two per-slot tables: +0x1BC masked to a byte,
 // +0x1E4 masked and scaled by 10. Players outside 1..9 are ignored.
 MATCH_FUNC(0x438550)
-void S438120::SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsigned char a3)
+void TCommSpeedControl::SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsigned char a3)
 {
     if (player < 1 || player > 9)
         return;
@@ -150,7 +150,7 @@ void S438120::SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsig
 // comm check raises values below 30 to 30, then all values cap at 0x1770; store
 // the result and advance the +0x244 row cursor through AddLatencySample_438840.
 MATCH_FUNC(0x438590)
-void S438120::SetLatency_438590(unsigned int player, unsigned int a2)
+void TCommSpeedControl::SetLatency_438590(unsigned int player, unsigned int a2)
 {
     if (player < 1 || player > 9)
         return;
@@ -167,7 +167,7 @@ void S438120::SetLatency_438590(unsigned int player, unsigned int a2)
 // 0x4385F0 — seed the next limits into +0x120/+0x130/+0x140, unless a budget
 // window is already pending.
 MATCH_FUNC(0x4385F0)
-void S438120::ScheduleSpeed_4385F0(int a1, int a2, int a3)
+void TCommSpeedControl::ScheduleSpeed_4385F0(int a1, int a2, int a3)
 {
     if (pendingTurn_140)
         return;
@@ -178,7 +178,7 @@ void S438120::ScheduleSpeed_4385F0(int a1, int a2, int a3)
 
 // 0x438630 — getter for +0x238.
 MATCH_FUNC(0x438630)
-int S438120::GetSpeedAdjusts_438630()
+int TCommSpeedControl::GetSpeedAdjusts_438630()
 {
     return speedAdjusts_238;
 }
@@ -186,7 +186,7 @@ int S438120::GetSpeedAdjusts_438630()
 // 0x438640 — set the +0x23C flag, then when the comm check passes raise the
 // +0x12C limit to at least 30; returns the (possibly raised) limit.
 MATCH_FUNC(0x438640)
-int S438120::M_438640()
+int TCommSpeedControl::M_438640()
 {
     field_23c = 1;
     if (comm_108->Cmp_42F620()
@@ -197,14 +197,14 @@ int S438120::M_438640()
 
 // 0x438680 — getter for +0x124.
 MATCH_FUNC(0x438680)
-int S438120::GetBufLeft_438680()
+int TCommSpeedControl::GetBufLeft_438680()
 {
     return bufLeft_124;
 }
 
 // 0x438690 — increment and return +0x210.
 MATCH_FUNC(0x438690)
-int S438120::M_438690()
+int TCommSpeedControl::M_438690()
 {
     int v = field_210;
     v++;
@@ -216,7 +216,7 @@ int S438120::M_438690()
 // object's +0x10C8 counter has reached it reset the budget, bump +0x238 and
 // replace the current limits with the +0x120/+0x130 seeds.
 MATCH_FUNC(0x4386A0)
-void S438120::ApplyScheduledSpeed_4386A0()
+void TCommSpeedControl::ApplyScheduledSpeed_4386A0()
 {
     if (pendingTurn_140 == 0)
         return;
@@ -235,7 +235,7 @@ void S438120::ApplyScheduledSpeed_4386A0()
 // 0x438700 — reset the +0x100 panel clock, clear +0x234, run ApplyScheduledSpeed_4386A0 and set
 // the +0x124 budget to +0x11C.
 MATCH_FUNC(0x438700)
-void S438120::StartTurn_438700()
+void TCommSpeedControl::StartTurn_438700()
 {
     turnTimer_100->Tick_4BF040();
     field_234 = 0;
@@ -252,7 +252,7 @@ void S438120::StartTurn_438700()
 // +0x124 and returns +0x12C (the original's eax still holds it; the old body
 // fell off the end without a return value). A zero remaining budget returns 0.
 MATCH_FUNC(0x438730)
-int S438120::M_438730(unsigned int a1)
+int TCommSpeedControl::M_438730(unsigned int a1)
 {
     if (field_23c)
         frameTimer_104->Tick_4BF040();
@@ -289,7 +289,7 @@ int S438120::M_438730(unsigned int a1)
 
 // 0x438820 — refresh the +0x104 panel's +0x2A4 clock and clear the +0x23C flag.
 MATCH_FUNC(0x438820)
-void S438120::M_438820()
+void TCommSpeedControl::M_438820()
 {
     frameTimer_104->Restamp_4BF110();
     field_23c = 0;
@@ -298,7 +298,7 @@ void S438120::M_438820()
 // 0x438840 — store a2 at arr_244[a1][field_240], then advance the row cursor and
 // wrap it at 20.
 MATCH_FUNC(0x438840)
-void S438120::AddLatencySample_438840(int a1, int a2)
+void TCommSpeedControl::AddLatencySample_438840(int a1, int a2)
 {
     latencyHistory_244[a1][historyPos_240] = a2;
     unsigned n = ++historyPos_240;
@@ -310,7 +310,7 @@ void S438120::AddLatencySample_438840(int a1, int a2)
 // comm object still accepts, store it at +0x20C, then return (max+5)/10 clamped
 // to 1..255.
 MATCH_FUNC(0x438880)
-int S438120::M_438880()
+int TCommSpeedControl::M_438880()
 {
     unsigned int best = 0;
     for (unsigned int i = 1; i <= 9; i++) {
@@ -332,7 +332,7 @@ int S438120::M_438880()
 // 0x4388F0 — the raw per-player value: 0 outside players 1..9, else
 // arr_144[player] (no comm-object check).
 MATCH_FUNC(0x4388F0)
-int S438120::GetLatency_4388F0(unsigned int player)
+int TCommSpeedControl::GetLatency_4388F0(unsigned int player)
 {
     if (player < 1 || player > 9)
         return 0;
@@ -342,7 +342,7 @@ int S438120::GetLatency_4388F0(unsigned int player)
 // 0x438910 — the per-player latency: -1 when the player is outside 1..9 or the
 // comm object rejects it, otherwise arr_144[player].
 MATCH_FUNC(0x438910)
-int S438120::Latency_438910(unsigned int player)
+int TCommSpeedControl::Latency_438910(unsigned int player)
 {
     if (player < 1 || player > 9)
         return -1;
@@ -355,7 +355,7 @@ int S438120::Latency_438910(unsigned int player)
 // clamp into the 0x6655A0 buffer through the 0x650FF8 format string; returns the
 // buffer.
 MATCH_FUNC(0x438A00)
-char* S438120::MeOptimalText_438A00()
+char* TCommSpeedControl::MeOptimalText_438A00()
 {
     int a = OptimalBuf_438B80();
     int b = OptimalGran_438C10();
@@ -370,7 +370,7 @@ char* S438120::MeOptimalText_438A00()
 // invalid players return 0; otherwise 0x4BF130(50) supplies one argument and
 // +0x11C * +0x12C another, plus +0x124, through the 0x65103C format string.
 MATCH_FUNC(0x438A40)
-char* S438120::BufText_438A40(int player)
+char* TCommSpeedControl::BufText_438A40(int player)
 {
     if (player < 0 || player > 9)
         return 0;
@@ -389,7 +389,7 @@ char* S438120::BufText_438A40(int player)
 // player, arr_144[player]) into a 24-byte local buffer and append it; returns
 // this.
 MATCH_FUNC(0x438950)
-S438120* S438120::LatencyText_438950()
+TCommSpeedControl* TCommSpeedControl::LatencyText_438950()
 {
     strcpy((char*)this, (char*)ADDR(0x650fec));
     int* p = &latency_144[1];
@@ -411,7 +411,7 @@ S438120* S438120::LatencyText_438950()
 // either the empty marker (0x651080) or (0x65106C, player, 1000/arr_1BC[i],
 // arr_1E4[i]) into the 24-byte local buffer and append it. Returns 0x6653A0.
 MATCH_FUNC(0x438AA0)
-char* S438120::PlrSpeedText_438AA0()
+char* TCommSpeedControl::PlrSpeedText_438AA0()
 {
     strcpy((char*)ADDR(0x6653a0), (char*)ADDR(0x651090));
     int i = 1;
@@ -437,7 +437,7 @@ char* S438120::PlrSpeedText_438AA0()
 // 0x438B80 — the largest accepted +0x144 value over players 1..9 divided by
 // +0x12C, clamped between the 0x7D0 divisor result and 4, then +1 into +0x214.
 MATCH_FUNC(0x438B80)
-int S438120::OptimalBuf_438B80()
+int TCommSpeedControl::OptimalBuf_438B80()
 {
     unsigned int best = 0;
     int* p = &latency_144[1];
@@ -466,7 +466,7 @@ int S438120::OptimalBuf_438B80()
 // 0x438C10 — the panel's 0x4BFD0(50) value clamped to 0x1E..0x96 into +0x218;
 // returns the clamped value.
 MATCH_FUNC(0x438C10)
-int S438120::OptimalGran_438C10()
+int TCommSpeedControl::OptimalGran_438C10()
 {
     unsigned int v = frameTimer_104->M_4BFD0(0x32);
     optGran_218 = v;
@@ -492,13 +492,13 @@ int S438120::OptimalGran_438C10()
 // arms are one `if (a && b) else if` chain; `v1 = 0` before span gives v1 the
 // lower symbol id, so `span * v1` keeps span as the imul destination.
 MATCH_FUNC(0x438C50)
-int S438120::AdjustSpeed_438C50(int* a1, int* a2, int a3)
+int TCommSpeedControl::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 {
     if (!comm_108->IsHost_42D490())
         return 0;
     if (pendingTurn_140 != 0)
         return 0;
-    C_global_66451C* comm = comm_108;
+    TCommunications_Handler* comm = comm_108;
     unsigned int sum = comm->cmdTurnOffset_1e70 + comm->turn_10c8;
     if (sum < 0x14)
         return 0;

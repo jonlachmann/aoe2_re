@@ -19,7 +19,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 //   4   -> same call, written so VC6 reloads +0x258 late into eax.
 extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 MATCH_FUNC(0x498E00)
-void S498DC0::SetVolume_498E00(int a1, int a2)
+void TMusic_System::SetVolume_498E00(int a1, int a2)
 {
     if (a1 < -10000)
         a1 = -10000;
@@ -29,7 +29,7 @@ void S498DC0::SetVolume_498E00(int a1, int a2)
         volume_254 = a1;
     if (active_114 == 0)
         return;
-    C_cluster_520CE0* obj = g_6645c4->soundManager_90;
+    TSound_Driver* obj = g_6645c4->soundManager_90;
     switch ((unsigned char)mode_104)
     {
     case 1:
@@ -67,7 +67,7 @@ void S498DC0::SetVolume_498E00(int a1, int a2)
 // 0x498F00 — play CD track a1 alone: clear the name, set the range; fade in
 // through 0x499720 when fading is set up, else open/play through 0x4990E0.
 MATCH_FUNC(0x498F00)
-int S498DC0::PlayTrack_498F00(int a1, int a2, int a3)
+int TMusic_System::PlayTrack_498F00(int a1, int a2, int a3)
 {
     name_129 = 0;
     first_230 = a1;
@@ -86,7 +86,7 @@ int S498DC0::PlayTrack_498F00(int a1, int a2, int a3)
 // fields; fade in through 0x499720 when fading is set up, else open/play it
 // through 0x4990E0. Not in mode 1.
 MATCH_FUNC(0x498F80)
-int S498DC0::PlayNamed_498F80(char* name, int a2, int a3)
+int TMusic_System::PlayNamed_498F80(char* name, int a2, int a3)
 {
     if (mode_104 == 1)
         return 0;
@@ -107,7 +107,7 @@ int S498DC0::PlayNamed_498F80(char* name, int a2, int a3)
 // range (clamped to the +0x248 track count), fade in through 0x499720 when
 // fading is set up, else open/play through 0x4990E0. 0 without tracks.
 MATCH_FUNC(0x499020)
-int S498DC0::PlayRange_499020(int from, int to, int a3, int a4, int a5)
+int TMusic_System::PlayRange_499020(int from, int to, int a3, int a4, int a5)
 {
     loop_240 = a3;
     name_129 = 0;
@@ -142,7 +142,7 @@ extern int __cdecl sub_5FDA2B(int fd);                                // _close
 struct MciSeek_4990E0 { int callback; unsigned int to; };
 struct MciOpen_4990E0 { int callback; int device; int type; char* element; char* alias; };
 MATCH_FUNC(0x4990E0)
-int S498DC0::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
+int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
 {
     MciSeek_4990E0 seek;
     MciOpen_4990E0 open;
@@ -163,7 +163,7 @@ int S498DC0::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
         else
             field_244 = a1;
     }
-    C_cluster_520CE0* obj = g_6645c4->soundManager_90;
+    TSound_Driver* obj = g_6645c4->soundManager_90;
     switch ((unsigned char)mode_104) {
     case 1:
     {
@@ -272,7 +272,7 @@ int S498DC0::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
 // 0x499510 — pause (MCI_PAUSE) the playing track; a pending fade only
 // latches +0x25C/+0x260.
 MATCH_FUNC(0x499510)
-int S498DC0::Pause_499510()
+int TMusic_System::Pause_499510()
 {
     if (active_114 == 0 || playing_128 == 0)
         return 0;
@@ -299,7 +299,7 @@ int S498DC0::Pause_499510()
 // 0x4995B0 — resume (MCI_PLAY from the +0x11C parms) a paused track, or
 // restart the fade through 0x499850; counts successful plays at +0x24C.
 MATCH_FUNC(0x4995B0)
-int S498DC0::Resume_4995B0()
+int TMusic_System::Resume_4995B0()
 {
     if (active_114 == 0 || playing_128 == 0 || field_25c == 0)
         return 0;
@@ -324,7 +324,7 @@ int S498DC0::Resume_4995B0()
 
 // 0x499660 — forget the current track and the fade, then stop (0x499690).
 MATCH_FUNC(0x499660)
-void S498DC0::Forget_499660()
+void TMusic_System::Forget_499660()
 {
     loop_240 = 0;
     first_230 = 0;
@@ -337,7 +337,7 @@ void S498DC0::Forget_499660()
 // 0x499690 — stop (MCI_STOP) and, for CD audio, close (MCI_CLOSE) the playing
 // track; clears the playing/pause state.
 MATCH_FUNC(0x499690)
-int S498DC0::Stop_499690()
+int TMusic_System::Stop_499690()
 {
     if (playing_128 != 0) {
         switch ((unsigned char)mode_104) {
@@ -361,7 +361,7 @@ int S498DC0::Stop_499690()
 
 // 0x499720 — start a fade: remember the current level and the start time.
 MATCH_FUNC(0x499720)
-void S498DC0::StartFade_499720()
+void TMusic_System::StartFade_499720()
 {
     if (fading_270 == 0) {
         fade_level_274 = volume_254;
@@ -374,7 +374,7 @@ void S498DC0::StartFade_499720()
 // +0x26C fade length; past the floor, stop/restart the track (0x499690,
 // 0x499850), else apply the level through 0x498E00.
 MATCH_FUNC(0x499760)
-void S498DC0::FadeTick_499760()
+void TMusic_System::FadeTick_499760()
 {
     if (field_25c != 0)
         return;
@@ -397,7 +397,7 @@ void S498DC0::FadeTick_499760()
 // 0x499850 — end the fade: restore the published level, then replay the
 // remembered track range / name through 0x4990E0.
 MATCH_FUNC(0x499850)
-void S498DC0::EndFade_499850()
+void TMusic_System::EndFade_499850()
 {
     fading_270 = 0;
     SetVolume_498E00(volume_254, 0);
@@ -411,7 +411,7 @@ void S498DC0::EndFade_499850()
 // Case 2 and case 3 are separate identical bodies (VC6 merges them): one shared
 // label gives a cmp/jbe tree instead of the original dec chain.
 MATCH_FUNC(0x4999B0)
-void S498DC0::TrackDone_4999B0()
+void TMusic_System::TrackDone_4999B0()
 {
     switch ((unsigned char)mode_104) {
     case 2:

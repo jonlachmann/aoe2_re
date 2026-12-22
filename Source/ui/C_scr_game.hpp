@@ -244,7 +244,7 @@ public:
     char f215;                    // +0x215 (0x4E84C0)
 };
 
-class C_pnl_lst;
+class TListPanel;
 class SGPnl {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -309,7 +309,7 @@ public:
     char pad_70[0xf8 - 0x70];
     void* field_f8;               // +0xF8 child panel
     void* field_fc;               // +0xFC
-    C_pnl_lst* field_100;              // +0x100 row owner
+    TListPanel* field_100;              // +0x100 row owner
 };
 
 #include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
@@ -347,8 +347,9 @@ public:
 // Game screen (vtable 0x624914, ptr at app+0x149C). The vptr lives in pad_00.
 class SGOvPanel_4DA4B0;
 class SGUnit_4E7A80;
-class T51E7F0Entry;   // ui/T51E7F0Entry.hpp (the 0x51F8B0 cluster)
-class C_scr_game : public C_vt622060 {   // panel_ez: the +0x00..+0x483 fields and 87 slots
+class TShape;   // ui/T51E7F0Entry.hpp (the 0x51F8B0 cluster)
+// vtable 0x624914 (was C_scr_game)
+class TRIBE_Screen_Game : public TEasy_Panel {   // panel_ez: the +0x00..+0x483 fields and 87 slots
 public:
     void SetCurrChild_4A1DD0(SGPnl* p);
     void ShowGroup_4DA590(int v);
@@ -415,7 +416,7 @@ public:
     int GetString_4A2140(int id, char* buf, int len);
     char* GetString_4A2180(int id);
     int TypeName_4DFCC0(int id, int type, char* out);
-    int SetButton_4DFDB0(C_tpnl_btn* btn, int a2, int type, int a4, char* text, int id);
+    int SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int type, int a4, char* text, int id);
     short Button_4DFF50(int a1, short idx, int frame, int type, int id, int a6, int a7,
                         int a8, int color, char* text, char* text2, int a12);
     void M_4E45B0();
@@ -514,11 +515,11 @@ public:
     int field_c18;                // +0xC18
     int arr_c1c[250];             // +0xC1C reset table (1000 bytes)
     int field_1004;               // +0x1004
-    T51E7F0Entry* shape_1008;     // +0x1008 background shape (0x4E1AC0)
-    T51E7F0Entry* shape_100c;     // +0x100C
+    TShape* shape_1008;     // +0x1008 background shape (0x4E1AC0)
+    TShape* shape_100c;     // +0x100C
     char pad_1010[0x1014 - 0x1010];
-    T51E7F0Entry* shape_1014;     // +0x1014
-    T51E7F0Entry* shape_1018;     // +0x1018
+    TShape* shape_1014;     // +0x1014
+    TShape* shape_1018;     // +0x1018
     int f101c;                    // +0x101C
     int research_shape_1020;                    // +0x1020 research button shape (0x4E6C30)
     int train_shape_1024;                    // +0x1024 train button shape
@@ -527,32 +528,32 @@ public:
     int f1044;                    // +0x1044 (0x4E6480 button value)
     char pad_1048[0x104c - 0x1048];
     int f104c;                    // +0x104C (0x4E4CE0 button shape)
-    T51E7F0Entry* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
-    T51E7F0Entry* shape_1054;     // +0x1054 ovl2.shp score-row icons (0x4E03B0)
-    T51E7F0Entry* shape_1058;     // +0x1058 button shapes for 800 wide
-    T51E7F0Entry* shape_105c;     // +0x105C 1024
-    T51E7F0Entry* shape_1060;     // +0x1060 1280
+    TShape* shape_1050;     // +0x1050 overlay shape (0x4E1AC0)
+    TShape* shape_1054;     // +0x1054 ovl2.shp score-row icons (0x4E03B0)
+    TShape* shape_1058;     // +0x1058 button shapes for 800 wide
+    TShape* shape_105c;     // +0x105C 1024
+    TShape* shape_1060;     // +0x1060 1280
     SGPnl* view_1064;         // +0x1064
     SGPnl* map_1068;          // +0x1068
     SGPnl* pnl_106c;          // +0x106C
     SGPnl* pnl_1070;          // +0x1070
-    C_tpnl_btn* btn_1074[29];  // +0x1074
-    C_tpnl_btn* pnl_10e8;      // +0x10E8
+    TRIBE_Panel_Button* btn_1074[29];  // +0x1074
+    TRIBE_Panel_Button* pnl_10e8;      // +0x10E8
     SGPnl* pnl_10ec;          // +0x10EC
-    C_tpnl_btn* pnl_10f0;      // +0x10F0
-    C_tpnl_btn* pnl_10f4;
-    C_tpnl_btn* pnl_10f8;
-    C_tpnl_btn* pnl_10fc;
-    C_tpnl_btn* pnl_1100;
-    C_tpnl_btn* pnl_1104;
+    TRIBE_Panel_Button* pnl_10f0;      // +0x10F0
+    TRIBE_Panel_Button* pnl_10f4;
+    TRIBE_Panel_Button* pnl_10f8;
+    TRIBE_Panel_Button* pnl_10fc;
+    TRIBE_Panel_Button* pnl_1100;
+    TRIBE_Panel_Button* pnl_1104;
     char pad_1108_2[0x4];
-    T51E7F0Entry *shape_110c;  // +0x110C aka f_110c
+    TShape *shape_110c;  // +0x110C aka f_110c
     int f_1110;  // +0x1110
     char pad_1114[0x4];
     SGPnl* pnl_1118;          // +0x1118
     SGPnl* pnl_111c;          // +0x111C
     SGPnl* pnl_1120;          // +0x1120
-    C_tpnl_btn* pnl_1124;      // +0x1124
+    TRIBE_Panel_Button* pnl_1124;      // +0x1124
     SGPnl* pnl_1128;          // +0x1128
     char pad_112c[0x1130 - 0x112c];
     SGPnl* pnl_1130;          // +0x1130
@@ -676,7 +677,7 @@ public:
     char pad_180F[0x5];
     int f1814;                    // +0x1814
     int f1818;                    // +0x1818
-    C_scr_game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
+    TRIBE_Screen_Game* D_4D9AF0(int flags);   // 0x4D9AF0 scalar deleting dtor
     void RefreshHelp_4DA260();    // re-apply the button help strings
     void M_4DA4A0(int a1);
     int Resize_4A11F0(int w, int h);

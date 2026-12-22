@@ -17,12 +17,12 @@ public:
     virtual void s20(); virtual void s21(); virtual void s22();
     virtual void Morph_5C(void* type);   // +0x5C
     int id_04;                    // +0x04
-    C_vt62B0A8* master_08;     // +0x08
-    C_vt622368* owner_0c;      // +0x0C
+    TRIBE_Master_Building_Object* master_08;     // +0x08
+    RGE_Player* owner_0c;      // +0x0C
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628E24_Base
-class C_vt628E24 : public C_vt61D2C0 {
+class C_vt628E24 : public RGE_Action {
 public:
     int f40;                      // +0x40 target
     unsigned char b44;            // +0x44

@@ -11,7 +11,7 @@
 #include "C_cluster_469570.hpp"   // formation path list (+0x130)
 
 class C_cluster_465B10;           // formation layout (gfx/C_cluster_465B10.hpp)
-class C_vt61CE24;                 // unit
+class RGE_Action_Object;                 // unit
 class Vector3;
 struct TFormSaved;
 struct TUGRec;                    // 0x30-byte per-unit record (C_vt620A64.cpp)
@@ -93,7 +93,7 @@ public:
     int mask_AC;                 // +0xAC
     float path_z_B0;              // +0xB0 (passed to unit 0x48F490)
     int field_B4;                 // +0xB4
-    C_vt61CE24* nearest_B8;       // +0xB8 member closest to +0x04 (0x472840)
+    RGE_Action_Object* nearest_B8;       // +0xB8 member closest to +0x04 (0x472840)
     char pad_BC[0xC4 - 0xBC];
     int id_C4;                    // +0xC4 world group id (0x46AE40, set by 0x5E5CF0)
     int player_C8;                 // +0xC8 passed to 0x4A7720 (path flags)
@@ -215,10 +215,10 @@ public:
     void Disband_46BF90();
     int CheckDone_470DA0(int* done);
     int Step_470EA0(int* done);
-    int M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5);
-    int M_46E2D0(C_vt61CE24* t, float x, float z);
-    int M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag);
-    int Order_46DCE0(C_vt61CE24* t, float x, float z);
+    int M_46DEF0(RGE_Action_Object* t, float x, float z, float r, int a5);
+    int M_46E2D0(RGE_Action_Object* t, float x, float z);
+    int M_46FE80(int order, RGE_Action_Object* t, float x, float z, float flag);
+    int Order_46DCE0(RGE_Action_Object* t, float x, float z);
     int Attack_471A90(int* done);
     void Reset_471BE0();
     void StopDropped_471C30();
@@ -226,8 +226,8 @@ public:
     void Order_471E30(int* ids, int n, int targetId, int remove);
     void Order_471F60(TFormSaved* L, int* ids, int n);
     void MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n);
-    void HandOver_472380(C_vt61CE24* target);
-    void PickResponders_46F7B0(C_vt61CE24* target);
+    void HandOver_472380(RGE_Action_Object* target);
+    void PickResponders_46F7B0(RGE_Action_Object* target);
     int Grow_472470(int n);
     int Grow_472700(int n);
     void ClearList_4727D0();
@@ -235,7 +235,7 @@ public:
     int Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, float a6);
     int Regroup_46E470();
     int DropTarget_46E620(int a);
-    int Order_46E6D0(int order, C_vt61CE24* target, float x, float z, float range);
+    int Order_46E6D0(int order, RGE_Action_Object* target, float x, float z, float range);
     int IsIdle_46E810(int mode);
     struct TUG4887C0* CurPath_4887C0();
     int M_46E890();

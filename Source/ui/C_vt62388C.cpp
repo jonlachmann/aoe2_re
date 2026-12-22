@@ -20,9 +20,9 @@ public:
 // and +0x1458 byte instead), +0x24 = 1.0f, literal vtable store.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4C3030)
-C_vt62388C* C_vt62388C::Init_4C3030(int a1, int a2, void* a3)
+RGE_RMM_Land_Generator* RGE_RMM_Land_Generator::Init_4C3030(int a1, int a2, void* a3)
 {
-    ((C_cluster_4BF6B0*)this)->Init_4BF1C0(a1, a2, 1);
+    ((RGE_RANDOM_MAP_MODULE*)this)->Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x62388c;
     this->f24 = 1.0f;
     if (a3 != 0)
@@ -41,9 +41,9 @@ C_vt62388C* C_vt62388C::Init_4C3030(int a1, int a2, void* a3)
 // (9 args, thistle-ish) and 47E630 (5 args) passes, run 4C33C0, return 1.
 #pragma intrinsic(memset)
 MATCH_FUNC(0x4C3090)
-char C_vt62388C::Generate_4C3090()
+char RGE_RMM_Land_Generator::Generate_4C3090()
 {
-    ((C_cluster_4BF6B0*)this)->ClearLinks_4BF840();
+    ((RGE_RANDOM_MAP_MODULE*)this)->ClearLinks_4BF840();
     int n = width_14 * height_18;
     memset(buf_28, 0xfefefefe, n);
     obj_0c->Paint_481BA0(0, 0, 0, 0, width_14 - 1, height_18 - 1,
@@ -157,7 +157,7 @@ unsigned char RmLand_4C3110::Check_4C3110(unsigned char a0, unsigned char idx, i
 // (+0x20..+0x2C), scaled by the zone's weight byte (+0x30), capped at 101.
 // The weight is re-read for the multiply (a cached k swaps ebx/ebp).
 MATCH_FUNC(0x4C32F0)
-unsigned char C_vt62388C::DistPenalty_4C32F0(int x, int y, int idx)
+unsigned char RGE_RMM_Land_Generator::DistPenalty_4C32F0(int x, int y, int idx)
 {
     unsigned char k = zones_38[idx].fuzziness_30;
     if (k > 0) {
@@ -225,7 +225,7 @@ public:
 // four border-strip loops on their own counter `k` (the fill loop's yy shares
 // the (float)i temp's slot).
 MATCH_FUNC(0x4C33C0)
-char C_vt62388C::GrowLands_4C33C0()
+char RGE_RMM_Land_Generator::GrowLands_4C33C0()
 {
     RmZone_4C33C0* zones = ((RmLand_4C33C0*)this)->zones;
     int counts[99];
@@ -233,7 +233,7 @@ char C_vt62388C::GrowLands_4C33C0()
     int x, y, c;
     int i;
     unsigned char terr;
-    C_cluster_4BF6B0* g = (C_cluster_4BF6B0*)this;
+    RGE_RANDOM_MAP_MODULE* g = (RGE_RANDOM_MAP_MODULE*)this;
     int wm1 = g->width - 1;
     int hm1 = g->height - 1;
     for (i = 0; i < zone_count_1454; i++)

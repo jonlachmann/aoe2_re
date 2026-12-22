@@ -14,7 +14,7 @@
 #include "app/C_vt61DF78.hpp"
 
 // Subobject at [this+0x149c] used by 0x5B5C50.
-class C_scr_game;                 // ui/C_scr_game.hpp
+class TRIBE_Screen_Game;                 // ui/C_scr_game.hpp
 class T4DF8F0 {
 public:
     char pad_0000[0x1064];
@@ -27,7 +27,8 @@ public:
 
 // engine: TRIBE_Game (game/application object g_6645C4)
 class SGNameTbl;
-class C_vt62C1E0 : public C_vt61DF78 {
+// vtable 0x62C1E0 (was C_vt62C1E0)
+class TRIBE_Game : public RGE_Base_Game {
 public:
     // +0x000..+0x10A4: C_vt61DF78 (basegame) subobject.
     SGNameTbl* hotkeys_10A4;             // +0x10A4 replaceable 0x539A60 object (0x5B1CD0)
@@ -81,7 +82,7 @@ public:
     char pad_1490[4];             // +0x1490
     int field_1494;               // +0x1494 (0x5B9DF0 clears it)
     int debugInfo_1498;               // +0x1498 debug info display (0x5A7950)
-    C_scr_game* field_149c;       // +0x149C the game screen (while one is up)
+    TRIBE_Screen_Game* field_149c;       // +0x149C the game screen (while one is up)
     unsigned char f_14a0;  // +0x14A0
     char pad_14A1[0x103];
     unsigned char f_15a4;  // +0x15A4
@@ -115,8 +116,8 @@ public:
     // Derived constructor 0x5B0EC0 is the real C++ constructor
     // CvApp_5B0EC0::CvApp_5B0EC0 in C_vt62C1E0.cpp; this inline entry keeps
     // WinMain's thiscall-member call site (free_boot.cpp) and constructs in place.
-    C_vt62C1E0* NewApp(void* parent, int flag);
-    C_vt62C1E0* M_5B0EC0(void* parent, int flag) { return NewApp(parent, flag); }
+    TRIBE_Game* NewApp(void* parent, int flag);
+    TRIBE_Game* M_5B0EC0(void* parent, int flag) { return NewApp(parent, flag); }
     int SetupGame_5B17D0();              // game-session bring-up 0x5B17D0
     int CmdLine_5B1D40();              // 0x5B1D40 slot30 override (command-line extras)
     void TimingStats_5B5AB0();             // 0x5B5AB0 timing-stats strings into +0x19B8/+0x430
@@ -202,7 +203,7 @@ public:
     int Cheat_5B9740(int player, char* text); // 0x5B9740 chat cheat codes
     void M_5BAB10(int a1);
     void ReadSettings_5BAC30(int a1);       // 0x5BAC30 (read-back counterpart of 0x5BAB10)
-    C_vt62D238* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
+    RGE_Game_World* NewWorld_5B2C60(); // 0x5B2C60 slot +0xC8 override (new 0x2A8 world)
     void Set_5B2CC0(int a, int b); // 0x5B2CC0 slot +0x10 override
     char* Text_5B2F20(int kind, int id, int a3, char* buf, int len); // slot +0x28 override
     int Get_5B4240();            // 0x5B4240 slot +0x2C override
@@ -248,9 +249,9 @@ public:
     void Get_5BCAA0(int* a1, unsigned char* a2, unsigned char* a3);
     void SelectPlayer_41F630(short player);  // base: set the current player
     void SetViewPlayer_5B2D00(short player);  // slot +0x14: switch the viewed player
-    C_vt62C1E0* D_5B1170(int flags);   // 0x5B1170 scalar deleting dtor
-    C_vt62C1E0* Other_5BD400();
+    TRIBE_Game* D_5B1170(int flags);   // 0x5B1170 scalar deleting dtor
+    TRIBE_Game* Other_5BD400();
 };
 
 // The game/application object (0x6645C4).
-extern C_vt62C1E0* g_6645c4;
+extern TRIBE_Game* g_6645c4;

@@ -60,7 +60,7 @@ struct S437B50Comm {
     G437B50 guid_12ec;            // +0x12EC
 };
 
-extern C_global_66451C* g_665378;
+extern TCommunications_Handler* g_665378;
 extern IDirectPlay4_437B50* g_66537c;
 extern G437B50 g_665380;
 extern G437B50 g_665390;
@@ -70,7 +70,7 @@ extern G437B50 g_665390;
 // The getter is a thiscall on comm: ecx = comm is a copy hint, not a
 // round-robin pick, which puts the GUID copy pointers in ecx/eax.
 MATCH_FUNC(0x437B50)
-C_cluster_437B50* C_cluster_437B50::Init_437B50(C_global_66451C* comm)
+TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 {
     sub_4378C0_2(g_669558, (char*)ADDR(0x650ecc));
     g_665378 = comm;
@@ -84,14 +84,14 @@ C_cluster_437B50* C_cluster_437B50::Init_437B50(C_global_66451C* comm)
 
 // 0x437BF0 — log line only (0x650EE0).
 MATCH_FUNC(0x437BF0)
-void C_cluster_437B50::Log_437BF0()
+void TSessionList::Log_437BF0()
 {
     sub_4378C0_2(g_669558, (char*)ADDR(0x650ee0));
 }
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x437C10)
-void C_cluster_437B50::Clear_437C10()
+void TSessionList::Clear_437C10()
 {
     sub_4378C0_2(g_669558, (char*)ADDR(0x650ef4));
     count_0 = 0;
@@ -100,7 +100,7 @@ void C_cluster_437B50::Clear_437C10()
 #pragma function(memset)
 
 MATCH_FUNC(0x437C60)
-R437B50* C_cluster_437B50::Get_437C60(int i)
+R437B50* TSessionList::Get_437C60(int i)
 {
     if (i < 0 || i > count_0)
         return 0;
@@ -112,25 +112,25 @@ R437B50* C_cluster_437B50::Get_437C60(int i)
 // 0x437CA0 / 0x437CC0 / 0x437CE0 — record i's +0x200, +0x204 and the
 // +0x228 text.
 MATCH_FUNC(0x437CA0)
-int C_cluster_437B50::Get200_437CA0(int i)
+int TSessionList::Get200_437CA0(int i)
 {
     return rec[i].field_200;
 }
 
 MATCH_FUNC(0x437CC0)
-int C_cluster_437B50::Get204_437CC0(int i)
+int TSessionList::Get204_437CC0(int i)
 {
     return rec[i].field_204;
 }
 
 MATCH_FUNC(0x437CE0)
-char* C_cluster_437B50::Text_437CE0(int i)
+char* TSessionList::Text_437CE0(int i)
 {
     return rec[i].text_228;
 }
 
 MATCH_FUNC(0x437D00)
-G437B50* C_cluster_437B50::GetInst_437D00(int i)
+G437B50* TSessionList::GetInst_437D00(int i)
 {
     if (i < 0 || i > count_0)
         return 0;
@@ -140,14 +140,14 @@ G437B50* C_cluster_437B50::GetInst_437D00(int i)
 }
 
 MATCH_FUNC(0x437D60)
-int C_cluster_437B50::Inc_437D60()
+int TSessionList::Inc_437D60()
 {
     sub_4378C0_3(g_669558, (char*)ADDR(0x650f5c), ++count_0);
     return count_0;
 }
 
 MATCH_FUNC(0x437D90)
-int C_cluster_437B50::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
+int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
                                  char* name, char* password,
                                  int u1, int u2, int u3, int u4)
 {
@@ -182,7 +182,7 @@ extern int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x437FD0)
-void C_cluster_437B50::Enum_437FD0(int all, int fast)
+void TSessionList::Enum_437FD0(int all, int fast)
 {
     DPSESSIONDESC2_437B50 sd;
     Clear_437C10();
@@ -205,7 +205,7 @@ int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
     if (flags & 1)
         return 0;
     sub_4378C0_3(g_669558, (char*)ADDR(0x650fd0), (int)sd->lpszSessionName);
-    ((C_cluster_437B50*)ctx)->Add_437D90(sd->guidInstance, sd->guidApplication,
+    ((TSessionList*)ctx)->Add_437D90(sd->guidInstance, sd->guidApplication,
         sd->dwMaxPlayers, sd->dwCurrentPlayers, sd->lpszSessionName,
         sd->lpszPassword, sd->dwUser1, sd->dwUser2, sd->dwUser3, sd->dwUser4);
     return 1;

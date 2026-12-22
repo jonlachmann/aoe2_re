@@ -5,10 +5,10 @@
 #pragma once
 
 #include "Function.hpp"
-class S589AF0;   // sim/S589AF0.hpp (RGE task)
+class RGE_Task;   // sim/S589AF0.hpp (RGE task)
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt628528_Base
-class C_vt628528 : public C_vt61D2C0 {
+class C_vt628528 : public RGE_Action {
 public:
 
     char* seen_40;                // +0x40 per-player flags (calloc'd)

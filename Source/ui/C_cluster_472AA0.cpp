@@ -37,7 +37,7 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     char Buffer[256];
     char FileName[256];
     int v4;
-    T464FD0* v5;
+    RGE_Game_Info* v5;
     int v6;
     char* v7;
     char* v8;

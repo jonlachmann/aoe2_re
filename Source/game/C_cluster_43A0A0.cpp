@@ -11,7 +11,7 @@
 #include "app/S48F970Get.hpp"   // 0x48F970 return +4
 // world map_34 flag
 
-#define G439 ((C_vt62C1E0*)ADDR(g_6645c4))
+#define G439 ((TRIBE_Game*)ADDR(g_6645c4))
 
 // 0x439F40 — periodic sync tick: once now passes the +0x08 deadline (advanced
 // by the +0x34 interval) gather the player totals and state bits and hand
@@ -24,12 +24,12 @@
 // W5-02: parked again (same diagnosis, no newer lesson applied).
 // Matched with Scripts/permute (moved unsigned u = 0 after guard/nextCheck update; rejected candidate that moved nextCheck update above early returns).
 MATCH_FUNC(0x439F40)
-int Sc439CB0::Tick_439F40(unsigned now)
+int TSyncChecker::Tick_439F40(unsigned now)
 {
     unsigned t = 0;
     if (!enabled_24)
         return 0;
-    C_vt62D238* w = G439->world_41C;
+    RGE_Game_World* w = G439->world_41C;
     if (w)
         t = w->world_time_10;
     if (now < (unsigned)nextCheck_8)
@@ -55,30 +55,30 @@ int Sc439CB0::Tick_439F40(unsigned now)
 // 0x43A070..0x43A0B0 — dword setters (+0x28, +0x0C, +0x10, +0x14) and the
 // empty nine-argument hook 0x43A080 (same shape as 0x439D70).
 MATCH_FUNC(0x43A070)
-void Sc439CB0::SetInt_43A070(int v)
+void TSyncChecker::SetInt_43A070(int v)
 {
     field_28 = v;
 }
 
 MATCH_FUNC(0x43A080)
-void Sc439CB0::Nop_43A080(int, int, int, int, int, int, int, int, int)
+void TSyncChecker::Nop_43A080(int, int, int, int, int, int, int, int, int)
 {
 }
 
 MATCH_FUNC(0x43A090)
-void Sc439CB0::SetInt_43A090(int v)
+void TSyncChecker::SetInt_43A090(int v)
 {
     field_c = v;
 }
 
 MATCH_FUNC(0x43A0A0)
-void Sc439CB0::SetInt_43A0A0(int v)
+void TSyncChecker::SetInt_43A0A0(int v)
 {
     field_10 = v;
 }
 
 MATCH_FUNC(0x43A0B0)
-void Sc439CB0::SetInt_43A0B0(int v)
+void TSyncChecker::SetInt_43A0B0(int v)
 {
     field_14 = v;
 }
@@ -106,7 +106,7 @@ void Sc439CB0::SetInt_43A0B0(int v)
 // 2026-12-21 wave 6 (19): prioscan best 14 (the loop counter temp to the top, #0 down); a pointer walk with a
 // named down-count 71; unsigned/<=/function-scope j, v20 first: 19..65.
 WIP_FUNC(0x43A0C0)
-int Sc439CB0::Compare_43A0C0(int id, int turn)
+int TSyncChecker::Compare_43A0C0(int id, int turn)
 {
     int agree, differ, dropped;
     differ = 0;
@@ -157,7 +157,7 @@ int Sc439CB0::Compare_43A0C0(int id, int turn)
 // The bit-pair shift is VC6's strength-reduced (p-1)*2 (ebp, also the loop
 // test); the +0x1095 case is v = 2 through the shared or-tail.
 MATCH_FUNC(0x43A1F0)
-int Sc439CB0::StateBits_43A1F0()
+int TSyncChecker::StateBits_43A1F0()
 {
     int mask = 0;
     for (int p = 1; p < 9; p++)
@@ -167,7 +167,7 @@ int Sc439CB0::StateBits_43A1F0()
         {
             if (idx > 0)
             {
-                C_vt62D238* w = G439->world_41C;
+                RGE_Game_World* w = G439->world_41C;
                 if (idx < w->player_count_48 && w->players_4c[idx]
                     && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
                     continue;
@@ -175,7 +175,7 @@ int Sc439CB0::StateBits_43A1F0()
             int v;
             if (p == comm_0->me_10e0)
             {
-                C_vt62D238* w = G439->world_41C;
+                RGE_Game_World* w = G439->world_41C;
                 v = (unsigned char)w->Explored_5EA3F0() | ((unsigned char)w->AllVisible_5EA3D0() << 1);
             }
             else if (G439->array_1095[p])
@@ -197,7 +197,7 @@ int Sc439CB0::StateBits_43A1F0()
 // slots and players whose 0x48F970 flag is set; the local player (comm
 // +0x10E0) contributes the world's +0x94 instead.
 MATCH_FUNC(0x43A300)
-int Sc439CB0::SumPlayers_43A300()
+int TSyncChecker::SumPlayers_43A300()
 {
     int sum = 0;
     for (int p = 1; p < 9; p++)
@@ -207,7 +207,7 @@ int Sc439CB0::SumPlayers_43A300()
             continue;
         if (idx > 0)
         {
-            C_vt62D238* w = G439->world_41C;
+            RGE_Game_World* w = G439->world_41C;
             if (idx < w->player_count_48 && w->players_4c[idx]
                 && ((S48F970Get*)w->players_4c[idx])->Get_48F970())
                 continue;

@@ -34,7 +34,7 @@ class B4477D0_4B0F30 {
 public:
     B4477D0_4B0F30(char* name);   // 0x4B0F30
     ~B4477D0_4B0F30();            // 0x4B11A0
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     void Set_4A39C0(int a, int b);
     void SetInt_4A39E0(int v);
     int Text_4A4570(void* parent, void* out, int text, int x, int y, int w, int h, int a8,
@@ -45,29 +45,29 @@ public:
     int M_4A55F0(void* out, void* list, int w);
     int CreateEdit_4A4CE0(void* parent, void* out, char* a3, int a4, int a5, int x, int y, int w,
                           int h, int font, int a11, int a12, int a13);
-    void slot54_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void slot54_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0x800];
 };
 class C_vt61ECBC_4477D0 : public B4477D0_4B0F30 {
 public:
     void* f_800;
-    C_pnl_edit* edit_804;
+    TEditPanel* edit_804;
     void* f_808;
     void* f_80c;
     void* f_810;
-    C_pnl_lst* list_814;
-    C_pnl_btn* ok_818;
-    C_pnl_btn* cancel_81c;
-    C_vt621F6C* target_820;
+    TListPanel* list_814;
+    TButtonPanel* ok_818;
+    TButtonPanel* cancel_81c;
+    TPanel* target_820;
     unsigned char have_824[10];
     char pad_82e[2];
     char* buf_830[10];
     char* buf_858[10];
-    C_vt61ECBC_4477D0(C_vt621F6C* parent);
+    C_vt61ECBC_4477D0(TPanel* parent);
 };
 MATCH_FUNC(0x4477D0)
-C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
+C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     : B4477D0_4B0F30((char*)&g_652304)
 {
     *(int*)this = 0x61ecbc;
@@ -99,7 +99,7 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
         return;
     if (!Button_4A3D40(this, &cancel_81c, 0xfa2, 0, 0xcf, 0xeb, 0x90, 0x1e, 0, 0, 0))
         return;
-    C_pnl_btn* esc = cancel_81c;
+    TButtonPanel* esc = cancel_81c;
     esc->hotkey_2a8 = 0x1b;
     esc->hotkeyShift_2ac = 0;
     esc->hotkeyCtrl_2b0 = 0;
@@ -129,7 +129,7 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(C_vt621F6C* parent)
     }
     if (have_824[9])
         edit_804->SetText_4B3160(buf_858[9]);
-    C_vt621F6C* ring[3];
+    TPanel* ring[3];
     ring[0] = edit_804;
     ring[1] = ok_818;
     ring[2] = cancel_81c;

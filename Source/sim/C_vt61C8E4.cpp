@@ -37,7 +37,7 @@ struct U403DE0 { char pad_00[8]; M401930* master_08; P403DE0* owner_0c; };
     float field_24;               /* +0x24 */ \
     float field_28;               /* +0x28 */ \
     char pad_2c[0x30 - 0x2c]; \
-    S589AF0* field_30;            /* +0x30 */ \
+    RGE_Task* field_30;            /* +0x30 */ \
     char pad_34[0x40 - 0x34]; \
     int field_40;                 /* +0x40 */ \
     unsigned char field_44;       /* +0x44 */ \
@@ -75,11 +75,11 @@ T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
 class T_403DE0 : public BActApp {
 public:
     T5_FIELDS
-    T_403DE0(U403DE0* unit, S589AF0* a2, O403DE0* target);
+    T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target);
     void Hook_409AD0(O403DE0* t);
 };
 MATCH_FUNC(0x403DE0)
-T_403DE0::T_403DE0(U403DE0* unit, S589AF0* a2, O403DE0* target)
+T_403DE0::T_403DE0(U403DE0* unit, RGE_Task* a2, O403DE0* target)
     : BActApp(unit, 1), field_40(-1)
 {
     this->type_04 = 5;
@@ -116,7 +116,7 @@ T_403DE0::T_403DE0(U403DE0* unit, S589AF0* a2, O403DE0* target)
 // 0x403EF0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_61C8E4f;
 MATCH_FUNC(0x403EF0)
-C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, S589AF0* a2, float a3, float a4, float a5)
+C_vt61C8E4* C_vt61C8E4::Init_403EF0(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
@@ -179,7 +179,7 @@ public:
 #include "sim/C_vt627094.hpp"   // folded: R403FC0, T4053A0Data
 class N403FC0 {                   // owner +0x78 (0x49A6F0 nearest drop site)
 public:
-    C_vt627094* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
+    RGE_Static_Object* NearestReachable_49A6F0(int type1, int type2, float x, float y, char byOwner,
                                      unsigned char owner, U403FC0* ref);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: W403FC0
@@ -198,7 +198,7 @@ public:
     char pad_04[0x78 - 4];
     N403FC0* field_78;            // +0x78
     char pad_7c[0x8c - 0x7c];
-    C_vt62D238* world_8c;            // +0x8C
+    RGE_Game_World* world_8c;            // +0x8C
     char pad_90[0x9c - 0x90];
     int player_id_9c;             // +0x9C
     char pad_a0[0xa8 - 0xa0];
@@ -240,7 +240,7 @@ public:
     virtual void V_2EC();                             // +0x2EC
     virtual char V_2F0(U403FC0* t, float a2, float a3);   // +0x2F0
     int field_04;                 // +0x04
-    C_vt620C7C* master_08;           // +0x08
+    RGE_Master_Action_Object* master_08;           // +0x08
     P403FC0* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -284,7 +284,7 @@ void C_vt61C8E4::Restart_403FC0(char a1)
                 (t2->master_08->id_10 == u->master_08->drop_site_108 ||
                  t2->master_08->id_10 == u->master_08->drop_site2_10A) &&
                 u->field_44 > 0.0f) {
-                SetTarget2_409B50((C_vt61CE24*)(t));
+                SetTarget2_409B50((RGE_Action_Object*)(t));
                 SetTarget_402960(0);
                 targetX_20 = -1.0f;
                 targetY_24 = -1.0f;
@@ -317,13 +317,13 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
             u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, target2_14->id_04);
             timer_2C = -10.0f;
         } else {
-            C_vt620C7C* m = u->master_08;
+            RGE_Master_Action_Object* m = u->master_08;
             short id = m->drop_site_108;
             if (id == -1) {
                 u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
                 timer_2C = -10.0f;
             } else {
-                C_vt627094* r = u->owner_0c->field_78->NearestReachable_49A6F0(
+                RGE_Static_Object* r = u->owner_0c->field_78->NearestReachable_49A6F0(
                     id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
                 u = ((U403FC0*)actor_08);
                 if (r) {
@@ -373,7 +373,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
         if (field_44 == 1 || g_6645c4->field_9DC) {
             a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
         } else {
-            C_vt620C7C* m = t->master_08;
+            RGE_Master_Action_Object* m = t->master_08;
             int x0 = (int)(targetX_20 - m->radius_x_34);
             int y0 = (int)(targetY_24 - m->radius_y_38);
             int w = (int)(m->radius_x_34 + m->radius_x_34);
@@ -425,14 +425,14 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
                 if (((U403FC0*)actor_08)->master_08->drop_site_108 != -1) {
                     if (((U403FC0*)actor_08)->V_15C() == 1) {
                         U403FC0* u = ((U403FC0*)actor_08);
-                        C_vt620C7C* m = u->master_08;
-                        SetTarget2_409B50((C_vt61CE24*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
+                        RGE_Master_Action_Object* m = u->master_08;
+                        SetTarget2_409B50((RGE_Action_Object*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
                             m->drop_site_108, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u)));
                     }
                     if (!target2_14) {
                         U403FC0* u = ((U403FC0*)actor_08);
-                        C_vt620C7C* m = u->master_08;
-                        SetTarget2_409B50((C_vt61CE24*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
+                        RGE_Master_Action_Object* m = u->master_08;
+                        SetTarget2_409B50((RGE_Action_Object*)((U403FC0*)u->owner_0c->field_78->NearestReachable_49A6F0(
                             m->drop_site_108, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, 0)));
                     }
                 } else
@@ -487,7 +487,7 @@ void C_vt61C8E4::SetState_4040D0(unsigned char st)
 // WIP: 190 instructions differ (was 238; permute: return->break in case 7 (switch ends with return 0), duplicated merged case 3/4/5 body for case 4; formatted case label line). Left: register/scheduling differences.
 // logic-check 2026-12-16: imm 5, calls 83/87 = codegen: 5 is a jump-table byte (tables counted past ret); extra calls are per-site `V_5C(k); return` copies (v+0x5C 23/26, 0x48F970 4/5) the original cross-jumps
 // W13: goto-shared L_f2 f2 tails from case0xb/case6/case8 -> 111; guided baseline no gain.
-static inline int Active_404850(C_vt61CE24* p) { return p->owner_0c->Get_48F970(); }
+static inline int Active_404850(RGE_Action_Object* p) { return p->owner_0c->Get_48F970(); }
 // 2026-12-21 wave 6 (61 -> 43): one owner Active test through an inline accessor (E5's accgreedy).
 WIP_FUNC(0x404850)
 char C_vt61C8E4::Update_404850()
@@ -514,13 +514,13 @@ char C_vt61C8E4::Update_404850()
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, target2_14->id_04);
                     return 0;
                 }
-                C_vt620C7C* m = u->master_08;
+                RGE_Master_Action_Object* m = u->master_08;
                 id = m->drop_site_108;
                 if (id == -1) {
                     u->V_170(u->field_04, u->field_04, 0x202, 0x261, field_40, -1);
                     return 0;
                 }
-                C_vt627094* r = u->owner_0c->field_78->NearestReachable_49A6F0(
+                RGE_Static_Object* r = u->owner_0c->field_78->NearestReachable_49A6F0(
                     id, m->drop_site2_10A, u->x_38, u->y_3c, 1, 2, u);
                 u = ((U403FC0*)actor_08);
                 if (r) {
@@ -762,7 +762,7 @@ char C_vt61C8E4::Update_404850()
                         U403FC0* o = ((U403FC0*)actor_08->owner_0c->world_8c->GetObject_5EA420(found));
                         if (!o)
                             return 0;
-                        Work_34((C_vt627094*)(o), o->x_38, o->y_3c, o->z_40);
+                        Work_34((RGE_Static_Object*)(o), o->x_38, o->y_3c, o->z_40);
                         return 0;
                     }
                 }
@@ -813,11 +813,11 @@ extern float g_61c584;
 MATCH_FUNC(0x4053A0)
 int C_vt61C8E4::M_4053A0()
 {
-    S589AF0* node = this->task_30;
+    RGE_Task* node = this->task_30;
     unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
-        C_vt627094* data = this->actor_08;
+        RGE_Static_Object* data = this->actor_08;
         if (data->attribute_type_u_4c == id)
         {
             int value = (int)data->attribute_amount_held_44;
@@ -840,7 +840,7 @@ public:
 MATCH_FUNC(0x4053F0)
 int C_vt61C8E4::M_4053F0()
 {
-    S589AF0* node = this->task_30;
+    RGE_Task* node = this->task_30;
     unsigned short id = node->resIn_14;
     if (id != 0xffff)
     {
@@ -879,7 +879,7 @@ int C_vt61C8E4::SetTarget_405440(U403FC0* t, float x, float y, float z)
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
-            SetTarget2_409B50((C_vt61CE24*)(t));
+            SetTarget2_409B50((RGE_Action_Object*)(t));
             SetState_4015F0(8);
             return 1;
         }
@@ -923,11 +923,11 @@ int C_vt61C8E4::SetWorkTarget_405510(U403FC0* t, float x, float y, float z)
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
-            SetTarget2_409B50((C_vt61CE24*)(t));
+            SetTarget2_409B50((RGE_Action_Object*)(t));
             SetState_4015F0(8);
             return 1;
         }
-        SetTarget_402960((C_vt627094*)(t));
+        SetTarget_402960((RGE_Static_Object*)(t));
         targetX_20 = t->x_38;
         targetY_24 = t->y_3c;
         targetZ_28 = t->z_40;

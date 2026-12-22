@@ -5,7 +5,8 @@
 
 #include "Function.hpp"
 
-class C_vt61E948 {
+// vtable 0x61E948 (was C_vt61E948)
+class TDebugLog {
 public:
     int vtbl_00;                  // +0x00 vtable 0x61E948
     int timestamp_04;
@@ -25,7 +26,7 @@ public:
     void* file_ce8;              // +0xCE8 probe file handle
     int* M_440F70(int a1);        // 0x440F70 called with this in ecx (thiscall
                                   // shape) although the callee ignores ecx
-    C_vt61E948* Init_440A90();
+    TDebugLog* Init_440A90();
     void SetToFile_440B40(int a1);
     void SetToOutput_440B80(int a1);
     void SetTimestamp_440BC0(int a1);
@@ -35,5 +36,5 @@ public:
     void Open_440D40(char* a1, int a2);
     void LogTime_440C40();
     void Close_440F00();
-    C_vt61E948* D_440B10(int flags);   // 0x440B10 scalar deleting dtor
+    TDebugLog* D_440B10(int flags);   // 0x440B10 scalar deleting dtor
 };

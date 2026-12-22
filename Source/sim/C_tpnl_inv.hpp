@@ -4,12 +4,13 @@
 
 #include "Function.hpp"
 
-class C_vt621F6C;
+class TPanel;
 class TDrawArea;
 struct C_tpnl_inv_Player;   // sim/C_tpnl_inv.cpp
 
 // engine: tpnl_inv ("tpnl_inv::draw" / "draw2" in 0x5A6B60)
-class C_tpnl_inv {
+// vtable 0x62BAEC (was C_tpnl_inv)
+class TRIBE_Panel_Inven {
 public:
     virtual void Delete_00();
     virtual void v_004();
@@ -72,7 +73,7 @@ public:
     char pad_34[0x38 - 0x34];
     int need_redraw_38;                  // +0x38 redraw state
     char pad_3c[0x40 - 0x3c];
-    C_vt621F6C* parent_40;          // +0x40 parent panel
+    TPanel* parent_40;          // +0x40 parent panel
     char pad_44[0x6c - 0x44];
     int active_6c;                  // +0x6C active
     int visible_70;                  // +0x70 visible
@@ -112,6 +113,6 @@ public:
     void DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6);
     void Draw_5A6B60();
     int HandleIdle_5A6F90();
-    C_tpnl_inv* D_5A6A80(int flags);   // 0x5A6A80 scalar deleting dtor (slot 0)
+    TRIBE_Panel_Inven* D_5A6A80(int flags);   // 0x5A6A80 scalar deleting dtor (slot 0)
     void M_5A6AA0(int a1, int a2);
 };

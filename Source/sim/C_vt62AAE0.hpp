@@ -15,7 +15,7 @@ class T62AAE0Player { public: void AddCosts_5A3780(int id, int tech); };
 // +0x220 order pending
 class T62AAE0World {
 public:
-    C_vt627428* Get_5EA420(int id);
+    TRIBE_Building_Object* Get_5EA420(int id);
     char pad_00[0x4c];
     GPTR(GPTR(T62AAE0Player)) players_4c;  // +0x4C
 };
@@ -65,7 +65,8 @@ class T62AAE0XObj;   // view in sim/C_vt62AAE0.cpp
 struct T58B360Cmd;   // command 105 record, view in sim/C_vt62AAE0.cpp
 class T58B5F0Player;   // view in sim/C_vt62AAE0.cpp
 // engine: TRIBE_Command (packet kinds 100..128)
-class C_vt62AAE0 {
+// vtable 0x62AAE0 (was C_vt62AAE0)
+class TRIBE_Command {
 public:
     int vtable_00;   // +0x0
     GPTR(T62AAE0World) world_4;   // +0x04
@@ -84,13 +85,13 @@ public:
     void Do65_58AEC0(T62AAE0Cmd64* c);
     void Do66_58B050(T62AAE0Cmd66* c);
     void Do67_58BA90(T62AAE0Cmd67* c);
-    class C_vt61CE24* Find_43A700(int id);
+    class RGE_Action_Object* Find_43A700(int id);
     void Target_43E710(int* ids, int count, int id, float x, float y);
     int Submit_43D4A0(void* p, int size, int player);
     void Send100_58D8D0(int player, int id, int a, int b);
     void Send102_58DB40(int player, int* ids, int count, int a4, int a5, int a6, int a7);
     void SendAISettings_58E030(short a, unsigned char b, short c);
-    C_vt62AAE0* D_58AA70(int flags);   // 0x58AA70 scalar deleting dtor
+    TRIBE_Command* D_58AA70(int flags);   // 0x58AA70 scalar deleting dtor
     // packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58EA20
     int Place_58B870(class T62AAE0XBPlayer* p, class T62AAE0XBTech* t, int a2, int x, int y, int dx, int dy, int a7, T62AAE0XObj** out);
     void Do104_58BA00(T62AAE0XIds* c);
@@ -148,7 +149,7 @@ public:
     void M_58E990(T62AAE0XObj* o);
     void Send127_58E9D0(T62AAE0XObj* o, char c);
     void Send128_58EA20(T62AAE0XObj* o);
-    C_vt62AAE0* Init_58AA50(int a1, int a2);
+    TRIBE_Command* Init_58AA50(int a1, int a2);
     void Do105_58B360(T58B360Cmd* c);   // 0x58B360 command 105: build a line of walls
     void Line_58B5F0(T58B5F0Player* p, T62AAE0XBTech* t, int a2, int x0, int y0, int x1, int y1,
                      T62AAE0XObj** out);   // 0x58B5F0

@@ -18,10 +18,10 @@ extern void __cdecl sub_5F90B0(void* p);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #pragma intrinsic(strcmp, memcpy)
 MATCH_FUNC(0x462C10)
-T462C10* T462C10::Init_462C10(int fd, int a2, int a3)
+TCampaignProgress* TCampaignProgress::Init_462C10(int fd, int a2, int a3)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
-    C_cluster_422460** list = (C_cluster_422460**)a2;
+    TCampaignFile** list = (TCampaignFile**)a2;
     sub_4BE980(fd, name_00, 0xff);
     sub_4BE980(fd, &selected_100, 4);
     sub_4BE980(fd, &scenario_count_104, 4);
@@ -59,7 +59,7 @@ T462C10* T462C10::Init_462C10(int fd, int a2, int a3)
     return this;
 }
 #ifdef MATCHED_NATIVE
-T462C10::T462C10(int fd, int a2, int a3)
+TCampaignProgress::TCampaignProgress(int fd, int a2, int a3)
 {
     Init_462C10(fd, a2, a3);
 }
@@ -69,7 +69,7 @@ T462C10::T462C10(int fd, int a2, int a3)
 // 0): name from the table, every scenario flag clear except the first (2).
 extern char g_662be0[];
 MATCH_FUNC(0x462E00)
-T462C10* T462C10::Init_462E00(C_cluster_422460* t)
+TCampaignProgress* TCampaignProgress::Init_462E00(TCampaignFile* t)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
     if (t != 0) {
@@ -103,7 +103,7 @@ T462C10* T462C10::Init_462E00(C_cluster_422460* t)
 
 // 0x462F00 — release the flag array (destructor body).
 MATCH_FUNC(0x462F00)
-void T462C10::Free_462F00()
+void TCampaignProgress::Free_462F00()
 {
     if (flags_108) {
         sub_5F90B0(flags_108);
@@ -117,7 +117,7 @@ extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
 extern int g_669558;
 MATCH_FUNC(0x462F30)
-void T462C10::Save_462F30(int fd)
+void TCampaignProgress::Save_462F30(int fd)
 {
     ((Fn4378C0_4)sub_4378C0)(g_669558, (int)"  (PIF)Saving campaign - (%d) %s",
                              unlocked_10c, (int)name_00);
@@ -135,10 +135,10 @@ void T462C10::Save_462F30(int fd)
 // the flag array to its scenario count, clamping cursor and selection.
 #pragma intrinsic(strcmp, memcpy)
 MATCH_FUNC(0x462FD0)
-void T462C10::Rebind_462FD0(int a1, int a2)
+void TCampaignProgress::Rebind_462FD0(int a1, int a2)
 {
 #ifndef MATCHED_NATIVE   // stores the table pointer in the int field_110
-    C_cluster_422460** list = (C_cluster_422460**)a1;
+    TCampaignFile** list = (TCampaignFile**)a1;
     campaign_110 = 0;
     for (int i = 0; i < a2; i++) {
         if (strcmp(list[i]->Name_4228E0(), name_00) == 0) {
@@ -167,7 +167,7 @@ void T462C10::Rebind_462FD0(int a1, int a2)
 // [field_104) and, for the flagged form (a2 == 0), the flag byte is 1; the
 // cursor field_10c caps the stored index.
 MATCH_FUNC(0x463130)
-char T462C10::Select_463130(int a1, int a2)
+char TCampaignProgress::Select_463130(int a1, int a2)
 {
     if (a2 == 0)
     {
@@ -196,7 +196,7 @@ char T462C10::Select_463130(int a1, int a2)
 // the if/return form gives the bare `sete al` tail).
 #pragma intrinsic(strcmp)
 MATCH_FUNC(0x463180)
-bool T462C10::NameIs_463180(char* a1)
+bool TCampaignProgress::NameIs_463180(char* a1)
 {
     if (strcmp(name_00, a1) == 0)
         return true;
@@ -208,7 +208,7 @@ bool T462C10::NameIs_463180(char* a1)
 // pointer, fill entries 0..field_10c from the +0x110 string table, then report
 // the selected index (+0x100) in the other out slot and return count+1.
 MATCH_FUNC(0x4631D0)
-int T462C10::ScenarioNames_4631D0(int a1, int a2)
+int TCampaignProgress::ScenarioNames_4631D0(int a1, int a2)
 {
     if (campaign_110 != 0)
     {
@@ -225,7 +225,7 @@ int T462C10::ScenarioNames_4631D0(int a1, int a2)
     return -1;
 }
 MATCH_FUNC(0x463260)
-int T462C10::Get_463260()
+int TCampaignProgress::Get_463260()
 {
     return selected_100;
 }
@@ -235,7 +235,7 @@ int T462C10::Get_463260()
 // field_10c through 0x463130 and then either flag the cursor 2 or pull the
 // cursor back to field_104 - 1.
 MATCH_FUNC(0x463270)
-void T462C10::Complete_463270()
+void TCampaignProgress::Complete_463270()
 {
     if (selected_100 <= -1)
         return;
@@ -257,7 +257,7 @@ void T462C10::Complete_463270()
 
 // 0x4632D0 — report whether index a1 is inside [field_104) and its flag is 1.
 MATCH_FUNC(0x4632D0)
-char T462C10::IsDone_4632D0(int a1)
+char TCampaignProgress::IsDone_4632D0(int a1)
 {
     if (a1 > -1 && a1 < scenario_count_104 && flags_108[a1] == 1)
         return 1;
@@ -267,7 +267,7 @@ char T462C10::IsDone_4632D0(int a1)
 // 0x463300 — forward the selected index to the +0x110 string table, -1 when
 // no index is selected.
 MATCH_FUNC(0x463300)
-int T462C10::OpenSelected_463300()
+int TCampaignProgress::OpenSelected_463300()
 {
     int i = selected_100;
     if (i > -1)

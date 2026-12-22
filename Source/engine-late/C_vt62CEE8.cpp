@@ -14,7 +14,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // diam_map 0x61E9CC and the game minimap 0x62C634): RGE init 0x443970,
 // install vtable 0x62CEE8, clear +0xC4.
 MATCH_FUNC(0x5DE810)
-C_vt62CEE8* C_vt62CEE8::Init_5DE810()
+TRIBE_Diamond_Map* TRIBE_Diamond_Map::Init_5DE810()
 {
     Init_443970();
     *(int*)this = 0x62cee8;   // vptr
@@ -47,7 +47,7 @@ static inline ProgInfo* Cfg62CEE8() { return g_6645c4->progInfo_24; }
 
 // 0x5DE850 — slot 28 mouse down: only over a map tile, then the panel base.
 MATCH_FUNC(0x5DE850)
-int C_vt62CEE8::Slot28_5DE850(int button, int x, int y, int ctrl, int shift)
+int TRIBE_Diamond_Map::Slot28_5DE850(int button, int x, int y, int ctrl, int shift)
 {
     short col, row;
     V62CEE8_Tile* tile;
@@ -59,7 +59,7 @@ int C_vt62CEE8::Slot28_5DE850(int button, int x, int y, int ctrl, int shift)
 // 0x5DE8A0 — slot 37: in game modes 4..7, 0x4456A0 at the point when cfg
 // +0x8E0 == 2 outside the 0x6D/0x6F/0x82..0x88 screens, else capture the mouse.
 MATCH_FUNC(0x5DE8A0)
-int C_vt62CEE8::Slot37_5DE8A0(int x, int y, int c, int d)
+int TRIBE_Diamond_Map::Slot37_5DE8A0(int x, int y, int c, int d)
 {
     if (!g_6645c4->Hook_41F660(0)) {
         int mode = g_6645c4->gameMode_1D8;
@@ -81,7 +81,7 @@ int C_vt62CEE8::Slot37_5DE8A0(int x, int y, int c, int d)
 
 // 0x5DE970 — slots 39/44: release a held drag when blocked, else drag (0x445750).
 MATCH_FUNC(0x5DE970)
-int C_vt62CEE8::Slot39_5DE970(int x, int y, int c, int d)
+int TRIBE_Diamond_Map::Slot39_5DE970(int x, int y, int c, int d)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
@@ -103,7 +103,7 @@ int C_vt62CEE8::Slot39_5DE970(int x, int y, int c, int d)
 // 0x5DE9E0 — slot 40: end a drag, else act on the picked tile by game
 // screen (0: slot 67 unless cfg +0x8E0 == 2, 4: slot 68, 5: slot 69).
 MATCH_FUNC(0x5DE9E0)
-int C_vt62CEE8::Slot40_5DE9E0(int x, int y, int c, int d)
+int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
@@ -136,7 +136,7 @@ int C_vt62CEE8::Slot40_5DE9E0(int x, int y, int c, int d)
 // 0x5DEB00 — slot 42: 0x4456A0 at the point unless cfg +0x8E0 == 2, where
 // game modes 4/6/7 capture the mouse instead.
 MATCH_FUNC(0x5DEB00)
-int C_vt62CEE8::Slot42_5DEB00(int x, int y, int c, int d)
+int TRIBE_Diamond_Map::Slot42_5DEB00(int x, int y, int c, int d)
 {
     if (!g_6645c4->Hook_41F660(0)) {
         int mode = g_6645c4->gameMode_1D8;
@@ -157,7 +157,7 @@ int C_vt62CEE8::Slot42_5DEB00(int x, int y, int c, int d)
 // screen 0 either slot 67 (d == 0) or player +0xDC at the picked tile centre;
 // otherwise game slot 4 (screen != 0) or player 0x4AD800.
 MATCH_FUNC(0x5DEB80)
-int C_vt62CEE8::Slot45_5DEB80(int x, int y, int c, int d)
+int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
 {
     int mode = g_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
@@ -212,7 +212,7 @@ extern int g_6542c0;
 
 // 0x5DED30 — slot 67: player command +0xBC at the centre of the picked tile.
 MATCH_FUNC(0x5DED30)
-int C_vt62CEE8::Slot67_5DED30(int x, int y)
+int TRIBE_Diamond_Map::Slot67_5DED30(int x, int y)
 {
     if (!g_6542c0)
         return 0;
@@ -226,7 +226,7 @@ int C_vt62CEE8::Slot67_5DED30(int x, int y)
 
 // 0x5DEDC0 — slot 68: player command +0xB4 at the picked tile, then game slot 4.
 MATCH_FUNC(0x5DEDC0)
-int C_vt62CEE8::Slot68_5DEDC0(int x, int y)
+int TRIBE_Diamond_Map::Slot68_5DEDC0(int x, int y)
 {
     if (!g_6542c0)
         return 0;
@@ -241,7 +241,7 @@ int C_vt62CEE8::Slot68_5DEDC0(int x, int y)
 
 // 0x5DEE60 — slot 69: player command +0xB8 at the picked tile, then game slot 4.
 MATCH_FUNC(0x5DEE60)
-int C_vt62CEE8::Slot69_5DEE60(int x, int y)
+int TRIBE_Diamond_Map::Slot69_5DEE60(int x, int y)
 {
     if (!g_6542c0)
         return 0;

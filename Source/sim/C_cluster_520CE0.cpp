@@ -30,7 +30,7 @@ extern "C" int cv_ui_520ed0;
 // as a this-returning method so the address suffix names it (header also
 // declares the real ctor for `new` in 0x41E070).
 MATCH_FUNC(0x520CC0)
-C_cluster_520CE0* C_cluster_520CE0::Init_520CC0(int a1, int a2)
+TSound_Driver* TSound_Driver::Init_520CC0(int a1, int a2)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520cc0;
@@ -51,7 +51,7 @@ C_cluster_520CE0* C_cluster_520CE0::Init_520CC0(int a1, int a2)
 #endif
 extern int __cdecl sub_5FCD00(void* f);                    // fclose
 MATCH_FUNC(0x520CE0)
-void C_cluster_520CE0::Teardown_520CE0()
+void TSound_Driver::Teardown_520CE0()
 {
     FreeSounds_521870();
     ReleaseAll_521970();
@@ -64,7 +64,7 @@ void C_cluster_520CE0::Teardown_520CE0()
 }
 
 MATCH_FUNC(0x520DD0)
-void C_cluster_520CE0::CopyName_520DD0(char* a1)
+void TSound_Driver::CopyName_520DD0(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520dd0;
@@ -74,7 +74,7 @@ void C_cluster_520CE0::CopyName_520DD0(char* a1)
 }
 
 MATCH_FUNC(0x520E10)
-void C_cluster_520CE0::CopyName_520E10(char* a1)
+void TSound_Driver::CopyName_520E10(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520e10;
@@ -84,7 +84,7 @@ void C_cluster_520CE0::CopyName_520E10(char* a1)
 }
 
 MATCH_FUNC(0x520E50)
-void C_cluster_520CE0::CopyName_520E50(char* a1)
+void TSound_Driver::CopyName_520E50(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520e50;
@@ -94,7 +94,7 @@ void C_cluster_520CE0::CopyName_520E50(char* a1)
 }
 
 MATCH_FUNC(0x520E90)
-void C_cluster_520CE0::CopyName_520E90(char* a1)
+void TSound_Driver::CopyName_520E90(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520e90;
@@ -104,7 +104,7 @@ void C_cluster_520CE0::CopyName_520E90(char* a1)
 }
 
 MATCH_FUNC(0x520ED0)
-void C_cluster_520CE0::CopyName_520ED0(char* a1)
+void TSound_Driver::CopyName_520ED0(char* a1)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520ed0;
@@ -116,7 +116,7 @@ void C_cluster_520CE0::CopyName_520ED0(char* a1)
 // 0x520F10 — stop everything: free the +0x7C list, release each +0x598 entry,
 // then clear the counters.
 MATCH_FUNC(0x520F10)
-void C_cluster_520CE0::StopAll_520F10()
+void TSound_Driver::StopAll_520F10()
 {
     FreeSounds_521870();
     ReleaseAll_521970();
@@ -132,7 +132,7 @@ extern "C" int cv_ui_520f50;
 extern "C" int cv_ui_521090;
 
 MATCH_FUNC(0x520F50)
-void C_cluster_520CE0::SetInt_520F50(int v)
+void TSound_Driver::SetInt_520F50(int v)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_520f50;
@@ -141,7 +141,7 @@ void C_cluster_520CE0::SetInt_520F50(int v)
 }
 
 MATCH_FUNC(0x520F60)
-int C_cluster_520CE0::NextId_520F60()
+int TSound_Driver::NextId_520F60()
 {
     return next_id_59c++;
 }
@@ -149,7 +149,7 @@ int C_cluster_520CE0::NextId_520F60()
 // 0x520F70 — seek a loaded sound's open file to offset v (v > 0).
 extern int __cdecl sub_5FDFB5(int fd, int off, int origin);        // _lseek
 MATCH_FUNC(0x520F70)
-int C_cluster_520CE0::Seek_520F70(int id, int v)
+int TSound_Driver::Seek_520F70(int id, int v)
 {
     T5210D0Rec* rec = (T5210D0Rec*)Find_5219E0(id);
     if (!rec)
@@ -169,7 +169,7 @@ int C_cluster_520CE0::Seek_520F70(int id, int v)
 // dead param homes, initialised after the loop-entry test. The `goto fail`
 // into the second test's `return 0` keeps one inline fail block (W7-6).
 MATCH_FUNC(0x520FB0)
-int C_cluster_520CE0::ListPlaying_520FB0(int max, char* names, int* pos)
+int TSound_Driver::ListPlaying_520FB0(int max, char* names, int* pos)
 {
     if (sounds_7c == 0)
         goto fail;
@@ -197,7 +197,7 @@ int C_cluster_520CE0::ListPlaying_520FB0(int max, char* names, int* pos)
 }
 
 MATCH_FUNC(0x521090)
-int C_cluster_520CE0::LoadEx_521090(int a1, int a2, int a3, int a4)
+int TSound_Driver::LoadEx_521090(int a1, int a2, int a3, int a4)
 {
 #ifdef MATCHED_NATIVE
     ++cv_ui_521090;
@@ -220,7 +220,7 @@ int C_cluster_520CE0::LoadEx_521090(int a1, int a2, int a3, int a4)
 // missing case. Each mp3/wav arm carries its own success and failure tails
 // (VC6 cross-jumps them into the original's single copies).
 MATCH_FUNC(0x5210D0)
-int C_cluster_520CE0::Load_5210D0(char* name, int a2, int a3)
+int TSound_Driver::Load_5210D0(char* name, int a2, int a3)
 {
     int missing;
     char buf[0x104];
@@ -347,7 +347,7 @@ have:
 }
 
 MATCH_FUNC(0x5214E0)
-void C_cluster_520CE0::M_5214E0()
+void TSound_Driver::M_5214E0()
 {
     if (disabled_0 == 0) {
         this->Hook_521580();
@@ -365,7 +365,7 @@ void C_cluster_520CE0::M_5214E0()
 // 5A4 arm at the label. VC6 lays the goto target out right after the test and
 // keeps its tail; the 5A0 arm's identical tail cross-jumps into it.
 MATCH_FUNC(0x521470)
-int C_cluster_520CE0::Release_521470(int a1)
+int TSound_Driver::Release_521470(int a1)
 {
     if (disabled_0 == 0)
     {
@@ -396,7 +396,7 @@ extern void __stdcall sub_5F0190(int dec);
 // 0x521870 — free the +0x7C sound list: close each record's file, release its
 // DS buffer, tear down the mp3 decoder, then free record and node.
 MATCH_FUNC(0x521870)
-void C_cluster_520CE0::FreeSounds_521870()
+void TSound_Driver::FreeSounds_521870()
 {
     T5210D0Node* n;
     T5210D0Node* next;
@@ -433,7 +433,7 @@ void C_cluster_520CE0::FreeSounds_521870()
 // 0x521970 — for each of the field_598 entries, look it up on the +0x80 chain
 // and hand its id to 0x521A10.
 MATCH_FUNC(0x521970)
-void C_cluster_520CE0::ReleaseAll_521970()
+void TSound_Driver::ReleaseAll_521970()
 {
     int i;
     for (i = 0; i < entry_count_598; i++) {
@@ -444,7 +444,7 @@ void C_cluster_520CE0::ReleaseAll_521970()
 }
 
 MATCH_FUNC(0x5219B0)
-int C_cluster_520CE0::Find_5219B0(int a2)
+int TSound_Driver::Find_5219B0(int a2)
 {
     int* v2 = buffers_80;
     while (v2) {
@@ -456,7 +456,7 @@ int C_cluster_520CE0::Find_5219B0(int a2)
 }
 
 MATCH_FUNC(0x5219E0)
-int C_cluster_520CE0::Find_5219E0(int a2)
+int TSound_Driver::Find_5219E0(int a2)
 {
     int* v2 = (int*)sounds_7c;
     while (v2) {
@@ -482,7 +482,7 @@ struct T521A10Node {
 // 0x521A10 — unlink the +0x80 entry with this id: stop and release its
 // buffer, then free record and node. 0 when not found.
 MATCH_FUNC(0x521A10)
-int C_cluster_520CE0::FreeBuffer_521A10(int a1)
+int TSound_Driver::FreeBuffer_521A10(int a1)
 {
     T521A10Node* head = (T521A10Node*)buffers_80;
     T521A10Node* n = (T521A10Node*)buffers_80;   // second read: keeps n a copy of head
@@ -524,7 +524,7 @@ extern void __stdcall sub_5F0190(int dec);
 // 0x521AC0 — unlink the +0x7C sound with this id: close its file, release its
 // DS buffer, tear down the mp3 decoder, then free record and node.
 MATCH_FUNC(0x521AC0)
-int C_cluster_520CE0::FreeSound_521AC0(int a1)
+int TSound_Driver::FreeSound_521AC0(int a1)
 {
     T5210D0Node* head = sounds_7c;
     T5210D0Node* n;
@@ -590,7 +590,7 @@ struct T521BE0Buf { T521BE0BufVtbl* vt; };
 // once the data end was reached in that half and passed, stop and rewind
 // (0x5220B0). Remembers the cursor in +0x23C. Always 0.
 MATCH_FUNC(0x521BE0)
-int C_cluster_520CE0::StreamPoll_521BE0(int a1)
+int TSound_Driver::StreamPoll_521BE0(int a1)
 {
     T5210D0Rec* rec = (T5210D0Rec*)a1;
     unsigned long play = 0;
@@ -737,7 +737,7 @@ extern void __stdcall sub_5EE2F0(int dec);
 // block, and the lock failure jumps to its `fail: return 0` (an `||` condition
 // moves the block to the end); that also fixed the partial-read cross-jump (W7-6).
 MATCH_FUNC(0x521DC0)
-int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
+int TSound_Driver::Refill0_521DC0(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
@@ -790,7 +790,7 @@ int C_cluster_520CE0::Refill0_521DC0(T5210D0Rec* rec)
 // 0x521F30 — the same refill for streaming half 1 (+0x28C/+0x294).
 // Same source shape as 0x521DC0.
 MATCH_FUNC(0x521F30)
-int C_cluster_520CE0::Refill1_521F30(T5210D0Rec* rec)
+int TSound_Driver::Refill1_521F30(T5210D0Rec* rec)
 {
     void* p;
     unsigned long n;
@@ -844,7 +844,7 @@ int C_cluster_520CE0::Refill1_521F30(T5210D0Rec* rec)
 // data start (mp3: to 0, reset the decoder and clear its work buffers),
 // then clear the streamed count and end flag.
 MATCH_FUNC(0x5220B0)
-int C_cluster_520CE0::Rewind_5220B0(T5210D0Rec* rec)
+int TSound_Driver::Rewind_5220B0(T5210D0Rec* rec)
 {
     if (!rec)
         return 0;
@@ -872,7 +872,7 @@ int C_cluster_520CE0::Rewind_5220B0(T5210D0Rec* rec)
 // 0x522190 — fill n bytes at p with silence for rec's format (0x80 for
 // 8-bit samples, else 0).
 MATCH_FUNC(0x522190)
-int C_cluster_520CE0::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
+int TSound_Driver::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
 {
     if (!rec)
         return 0;
@@ -890,7 +890,7 @@ int C_cluster_520CE0::Silence_522190(T5210D0Rec* rec, void* p, unsigned long n)
 // +0x22C/+0x230/+0x240 (half 1 or 2) and returns 0; a missing decoder
 // stream returns 0; otherwise 1.
 MATCH_FUNC(0x5221D0)
-int C_cluster_520CE0::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half)
+int TSound_Driver::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n, int half)
 {
     if (!rec)
         return 0;
@@ -936,7 +936,7 @@ int C_cluster_520CE0::DecodeMp3_5221D0(T5210D0Rec* rec, void* p, unsigned long n
 // 0x522370 — read the next 0x1000 bytes of rec's file into +0x2CC, adding
 // them to +0x21C; at end of file run 0x5FFF63 on the handle. Bytes read.
 MATCH_FUNC(0x522370)
-int C_cluster_520CE0::ReadChunk_522370(T5210D0Rec* rec)
+int TSound_Driver::ReadChunk_522370(T5210D0Rec* rec)
 {
     int r = sub_5FDADE(rec->fh_214, rec->buf_2cc, 0x1000);
     if (r != -1) {
@@ -950,7 +950,7 @@ int C_cluster_520CE0::ReadChunk_522370(T5210D0Rec* rec)
 
 // 0x5223C0 — decode the next frame of rec's mp3 into buf.
 MATCH_FUNC(0x5223C0)
-int C_cluster_520CE0::DecodeFrame_5223C0(T5210D0Rec* rec, void* buf)
+int TSound_Driver::DecodeFrame_5223C0(T5210D0Rec* rec, void* buf)
 {
     return sub_5EF7A0(rec->dec_29c, buf);
 }
@@ -966,7 +966,7 @@ int C_cluster_520CE0::DecodeFrame_5223C0(T5210D0Rec* rec, void* buf)
 // shared fail tail): that copy's round-robin pick sets the "fact"-skip reads'
 // register rotation.
 MATCH_FUNC(0x5223E0)
-int C_cluster_520CE0::OpenWav_5223E0(T5210D0Rec* rec)
+int TSound_Driver::OpenWav_5223E0(T5210D0Rec* rec)
 {
     T5223E0Hdr hdr;
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
@@ -1031,7 +1031,7 @@ fail:
 // the two streaming halves (frames per half at +0x2DC/+0x2E0), rewind the
 // file and reset/close the probe decoder. 0 on any decoder failure.
 MATCH_FUNC(0x522640)
-int C_cluster_520CE0::PrimeMp3_522640(T5210D0Rec* rec)
+int TSound_Driver::PrimeMp3_522640(T5210D0Rec* rec)
 {
     if (!rec)
         return 0;
@@ -1131,7 +1131,7 @@ extern int __stdcall sub_5EE200(int a1, int a2, int a3);
 // `__asm nop` without braces runs to end of line, so `break` must be on the
 // next line.
 MATCH_FUNC(0x522920)
-int C_cluster_520CE0::OpenMp3_522920(T5210D0Rec* rec)
+int TSound_Driver::OpenMp3_522920(T5210D0Rec* rec)
 {
     rec->fh_214 = sub_5FDCD4(rec->path_10c, 0x8000, 0);
     if (rec->fh_214 == -1)
@@ -1229,7 +1229,7 @@ extern void (__stdcall *g_pfn_61c2f4)(void* a, int b, int c, int d);
 extern void (__stdcall *g_pfn_61c2ec)(void* p);
 
 MATCH_FUNC(0x522C30)
-void C_cluster_520CE0::ResetList_522C30()
+void TSound_Driver::ResetList_522C30()
 {
     void* p = list_wnd_5bc;
     if (p)
@@ -1237,7 +1237,7 @@ void C_cluster_520CE0::ResetList_522C30()
 }
 
 MATCH_FUNC(0x522C50)
-void C_cluster_520CE0::DestroyWnd_522C50()
+void TSound_Driver::DestroyWnd_522C50()
 {
     g_pfn_61c2ec(list_wnd_5bc);
     list_wnd_5bc = 0;
@@ -1248,7 +1248,7 @@ void C_cluster_520CE0::DestroyWnd_522C50()
 // Not a sound-manager method (offsets run past its 0x5C0 bytes): a local view
 // of the 0x7B0 g_6645c4+0x80 screen.
 MATCH_FUNC(0x5204C0)
-void C_cluster_520CE0::M_5204C0()
+void TSound_Driver::M_5204C0()
 {
     for (int i = 0; i < *(int*)((char*)this + 0x79c); i++)
         ((C_cluster_5207B0*)*(int**)((char*)this + 0x29c + i * 4))->Play_520A80(
@@ -1260,7 +1260,7 @@ void C_cluster_520CE0::M_5204C0()
 // +0x04 bit 1 and +0x210 byte are set, decrement +0x5B0 and pass the key to
 // 0x521470.
 MATCH_FUNC(0x521500)
-void C_cluster_520CE0::Hook_521500()
+void TSound_Driver::Hook_521500()
 {
     if (sounds_7c == 0)
         return;
@@ -1287,7 +1287,7 @@ void C_cluster_520CE0::Hook_521500()
 // a non-zero +0x2C byte and +0x08 bit 1, when 0x5217F0 rejects the +0x00 key,
 // decrement +0x5B0 and pass the key to 0x521470.
 MATCH_FUNC(0x521580)
-void C_cluster_520CE0::Hook_521580()
+void TSound_Driver::Hook_521580()
 {
     if (buffers_80 == 0)
         return;
@@ -1326,7 +1326,7 @@ public:
 };
 
 MATCH_FUNC(0x5217F0)
-int C_cluster_520CE0::IsPlaying_5217F0(int a1)
+int TSound_Driver::IsPlaying_5217F0(int a1)
 {
     unsigned int flags;
     if (disabled_0 == 0)
@@ -1353,7 +1353,7 @@ int C_cluster_520CE0::IsPlaying_5217F0(int a1)
 // dispatch (after reading its +0x298 flag) or of the +0x4C subobject's +0x3C
 // dispatch; false on every miss.
 MATCH_FUNC(0x521780)
-int C_cluster_520CE0::SetVolume_521780(int a1, int a2)
+int TSound_Driver::SetVolume_521780(int a1, int a2)
 {
     if (disabled_0 == 0)
     {
@@ -1390,7 +1390,7 @@ int C_cluster_520CE0::SetVolume_521780(int a1, int a2)
 // 0x104-byte blocks, the +0x10 0x60-byte block and the +0x70..+0x80 scalars
 // (setting +0x78 to 6), then clear the +0x598..+0x5BC counters and the key.
 MATCH_FUNC(0x520D20)
-void C_cluster_520CE0::Reset_520D20()
+void TSound_Driver::Reset_520D20()
 {
     sounds_7c = 0;
     buffers_80 = 0;
@@ -1429,7 +1429,7 @@ extern int __stdcall sub_5EE380(int a1);
 // +0x28C into +0x23C, then +0x30 and sets obj's +0x210 byte. Either success
 // path returns 1 (bit 0 set short-circuits straight to 1); every miss returns 0.
 MATCH_FUNC(0x5215F0)
-int C_cluster_520CE0::Play_5215F0(int a1)
+int TSound_Driver::Play_5215F0(int a1)
 {
     if (disabled_0 != 0)
         return 0;
@@ -1482,7 +1482,7 @@ success:
 // 0x521720 — stop one key: gate on +0x00; a +0x7C hit stops its +0x258
 // buffer, otherwise a +0x80 hit stops its +0x4C buffer. 1 when stopped.
 MATCH_FUNC(0x521720)
-int C_cluster_520CE0::Stop_521720(int a1)
+int TSound_Driver::Stop_521720(int a1)
 {
     if (disabled_0 == 0)
     {

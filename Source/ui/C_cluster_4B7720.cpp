@@ -57,7 +57,7 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
             g_6645c4->PlaySound_4222C0(a10, 0, 0);
         if (!a9)
             return;
-        C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+        TSound_Driver* snd = g_6645c4->soundManager_90;
         if (!snd)
             return;
         sub_5FCE14(buf, "scenario\\%s.mp3", a9);
@@ -162,7 +162,7 @@ void C_cluster_4B7720::Hide_4B70F0()
     field_370 = 0;
     if (soundId_384 != -1)
     {
-        C_cluster_520CE0* o = g_6645c4->soundManager_90;
+        TSound_Driver* o = g_6645c4->soundManager_90;
         if (o != 0)
             o->Release_521470(soundId_384);
         soundId_384 = -1;
@@ -190,7 +190,7 @@ extern "C" __declspec(dllimport) int __stdcall GetTextExtentPoint32A(void* dc, c
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
 extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned int fmt);
-#define P4B7170 ((C_vt621F6C*)this)
+#define P4B7170 ((TPanel*)this)
 #define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
                                              | (((unsigned long)(unsigned char)(b)) << 16)))
 MATCH_FUNC(0x4B7170)
@@ -317,7 +317,7 @@ int C_cluster_4B7720::Tick_4B7650()
         if (t - lastPoll_388 >= 1000)
         {
             lastPoll_388 = t;
-            C_cluster_520CE0* o = g_6645c4->soundManager_90;
+            TSound_Driver* o = g_6645c4->soundManager_90;
             if (o != 0)
             {
                 if (o->IsPlaying_5217F0(soundId_384) != 0)
@@ -579,7 +579,7 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
         DrawTextA(DC4B7850, text_fc, -1, rc, fmt);
         if (field_374)
         {
-            T51E7F0Entry* s = (T51E7F0Entry*)field_374;
+            TShape* s = (TShape*)field_374;
             TShapeRow* r = &s->rows_10[field_37c];
             s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + savedRect_348[0] - 4,
                            r->hotspot_y_1c + savedRect_348[1] + 6, field_37c, 0);
@@ -587,7 +587,7 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
         }
         if (field_378)
         {
-            T51E7F0Entry* s = (T51E7F0Entry*)field_378;
+            TShape* s = (TShape*)field_378;
             TShapeRow* r = &s->rows_10[field_380];
             s->Draw_51EFF0(A4B7850, r->hotspot_x_18 - r->width_10 + savedRect_348[0] - 4,
                            r->hotspot_y_1c + savedRect_348[1] + 6, field_380, 0);

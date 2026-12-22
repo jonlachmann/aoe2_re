@@ -6,13 +6,13 @@
 
 class C_cluster_483790;
 struct S4873F0Unit;   // ui/C_cluster_4872D0.cpp
-class C_vt62D238;   // ui/C_cluster_4872D0.cpp
+class RGE_Game_World;   // ui/C_cluster_4872D0.cpp
 
 class C_cluster_4872D0 {
 public:
     C_cluster_483790** items;   // +0x00
     int count;                  // +0x04
-    C_vt62D238* world;        // +0x08
+    RGE_Game_World* world;        // +0x08
 
     void Clear_487300();
     C_cluster_483790* GetQuadtree_487370(S4873F0Unit* u);

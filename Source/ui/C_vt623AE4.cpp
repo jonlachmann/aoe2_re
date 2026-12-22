@@ -29,7 +29,7 @@ public:
 
 // 0x4C9FA0 — constructor: base ctor 0x4C0AE0, then vtable 0x623AE4.
 MATCH_FUNC(0x4C9FA0)
-C_vt623AE4* C_vt623AE4::Ctor_4C9FA0(int a1, int a2, int a3, int a4)
+RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Ctor_4C9FA0(int a1, int a2, int a3, int a4)
 {
     Ctor_4C0AE0(a1, a2, a3, a4);
     *(void**)this = &g_vt_623AE4;
@@ -37,7 +37,7 @@ C_vt623AE4* C_vt623AE4::Ctor_4C9FA0(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x4C9FD0)
-C_vt623AE4* C_vt623AE4::D_4C9FD0(int flags)
+RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::D_4C9FD0(int flags)
 {
     ((Td4c9ff0*)this)->Other_4c9ff0();
     if (flags & 1)
@@ -50,7 +50,7 @@ void __cdecl sub_4C9FF0()
     sub_4C1160();
 }
 MATCH_FUNC(0x4CA000)
-C_vt623AE4* C_vt623AE4::Init_4CA000(int a1)
+RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Init_4CA000(int a1)
 {
     ((Tc4C0F90*)this)->Other_4C0F90(a1);
     *(void**)this = &g_vt_623AE4;
@@ -59,7 +59,7 @@ C_vt623AE4* C_vt623AE4::Init_4CA000(int a1)
 // 0x4CA020 — slot: run the base generator 0x4C14B0 with the 5th flag replaced
 // by "game object +0x1230 byte is clear".
 MATCH_FUNC(0x4CA020)
-char C_vt623AE4::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
+char RGE_RMM_Standard_Module::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
 {
     a5 = g_6645c4->Get_5BB0F0() == 0;
     Generate_4C14B0(a1, a2, a3, a4, a5);
@@ -67,7 +67,7 @@ char C_vt623AE4::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
 }
 
 MATCH_FUNC(0x4CA060)
-char C_vt623AE4::Reset_4CA060()
+char RGE_RMM_Standard_Module::Reset_4CA060()
 {
     this->Reset_4C1510();
     return 1;
@@ -80,7 +80,7 @@ extern int __cdecl rand_5FCA45();
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, ...);
 MATCH_FUNC(0x4CA070)
-void C_vt623AE4::InitLands_4CA070(int a1)
+void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
 {
     int i;
     InitLands_4C1910(a1);
@@ -166,7 +166,7 @@ void C_vt623AE4::InitLands_4CA070(int a1)
 // with identical bodies (VC6 cross-jumps them; `t == 10 || t == 13` swapped
 // the pointer/type registers).
 MATCH_FUNC(0x4CA390)
-void C_vt623AE4::InitTerrain_4CA390()
+void RGE_RMM_Standard_Module::InitTerrain_4CA390()
 {
     int i;
     int area = maps_571c[map_type_3c].terrain_pct_20 * h_18 * w_14 / 100;
@@ -237,7 +237,7 @@ struct T4CA540Map { int f_00; int f_04; int w_08; int h_0c; };
 // byte table): 0x3B/0x42 and 0x66 own separate heads. Reading the map or w_08 through an inline
 // accessor or a block local in one arm only (12 variants) still merges the two bodies.
 WIP_FUNC(0x4CA540)
-void C_vt623AE4::InitObjects_4CA540()
+void RGE_RMM_Standard_Module::InitObjects_4CA540()
 {
     int i;
     int k;
@@ -370,7 +370,7 @@ void C_vt623AE4::InitObjects_4CA540()
 // 0x4CAC30 — slot 0x14: base elevation setup 0x4C2360, then scale every
 // elevation amount by 70..130% (x5 on map type 7).
 MATCH_FUNC(0x4CAC30)
-void C_vt623AE4::InitElevation_4CAC30()
+void RGE_RMM_Standard_Module::InitElevation_4CAC30()
 {
     InitElevation_4C2360();
     float scale = ((float)rand_5FCA45() * 0.001831110566854477f + 70.0f) * 0.01f;
@@ -389,10 +389,10 @@ void C_vt623AE4::InitElevation_4CAC30()
 class T4C9980_4C9980 {   // local view kept: a real C++ ctor gives the new-expression EH state
 public:
     char pad_00[0x22b90];
-    T4C9980_4C9980(int map, C_vt623AE4* owner, Init623A5C* src);
+    T4C9980_4C9980(int map, RGE_RMM_Standard_Module* owner, Init623A5C* src);
 };
 MATCH_FUNC(0x4CACC0)
-void C_vt623AE4::InitShallows_4CACC0()
+void RGE_RMM_Standard_Module::InitShallows_4CACC0()
 {
     Init623A5C s;
     int i;

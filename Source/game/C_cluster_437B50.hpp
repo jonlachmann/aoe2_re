@@ -9,7 +9,7 @@
 
 #include "Function.hpp"
 
-class C_global_66451C;
+class TCommunications_Handler;
 
 struct G437B50 {
     unsigned long Data1;
@@ -32,12 +32,13 @@ struct R437B50 {
     char pad_25c[0x268 - 0x25c];
 };
 
-class C_cluster_437B50 {
+// was C_cluster_437B50
+class TSessionList {
 public:
     int count_0;                  // +0x00 last record index
     R437B50 rec[501];             // +0x04
 
-    C_cluster_437B50* Init_437B50(C_global_66451C* comm);
+    TSessionList* Init_437B50(TCommunications_Handler* comm);
     void Log_437BF0();
     void Clear_437C10();
     R437B50* Get_437C60(int i);

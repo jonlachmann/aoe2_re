@@ -21,11 +21,12 @@ public:
     short field_1fa;             // +0x1FA
 };
 
-class C_vt61CE24;
-class C_vt627094;
+class RGE_Action_Object;
+class RGE_Static_Object;
 
 // engine: TRIBE_Building_Object (type 80; 0x52F480 logs "TribeBuildingObj")
-class C_vt627428 : public C_vt627844 {
+// vtable 0x627428 (was C_vt627428)
+class TRIBE_Building_Object : public TRIBE_Combat_Object {
 public:
     // Virtual slots this level introduces (Scripts/types/vslots.py --apply; docs/unit_vtable.md)
     virtual void Slot_37C();                                                     // +0x37C 627428 52DA70
@@ -39,7 +40,7 @@ public:
     void* actions_1B8;              // +0x1B8 action list (0x52E380)
     class T406170* field_1BC;     // +0x1BC
     int field_1C0;                // +0x1C0
-    C_vt627428* field_1c4;        // +0x1C4 host building of an annex (saved as id + 1, resolved after load); footprint blocked
+    TRIBE_Building_Object* field_1c4;        // +0x1C4 host building of an annex (saved as id + 1, resolved after load); footprint blocked
     int* table[4];                // +0x1C8
     char pad_1D8[0x1DC - 0x1D8];
     short* id_1DC;                // +0x1DC
@@ -88,7 +89,7 @@ public:
     void M_52DA70();
     void M_52DB60();
     void Vt_52E380();
-    int Neighbours_52F030(C_vt627428** out);
+    int Neighbours_52F030(TRIBE_Building_Object** out);
     void Connect_52F210(int recurse);
     void SaveFacing_52F300();
     short PercentDone_52F7A0();
@@ -96,10 +97,10 @@ public:
     char FindSpot_532B80(class T532C10Proto* p, float x, float y, float dx, float dy, float* ox, float* oy);
     char SpotFree_532C10(class T532C10Proto* p, float x, float y, float* ox, float* oy);
     bool CanTakeMore_5353E0();
-    void Garrison_535440(C_vt627428* o, int a2);
+    void Garrison_535440(TRIBE_Building_Object* o, int a2);
     void Ungarrison_535480();
     void Base_434BC0();
-    void Base_435A50(C_vt627428* o, int a2);
+    void Base_435A50(TRIBE_Building_Object* o, int a2);
     void DrawFrame_527A10(int a1, int a2, int a3);
     void DrawFrame2_527A90(int a1, int a2, int a3);
     int Get_52CB50();
@@ -132,9 +133,9 @@ public:
     void StatusCheck_531120();
     void M_532C60(unsigned char v);
     char M_52F5D0(float amt);
-    bool M_534940(C_vt627094* target, int a2);
-    bool sub_434FB0(C_vt627094* target, int a2);
-    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, C_vt627094* target);
+    bool M_534940(RGE_Static_Object* target, int a2);
+    bool sub_434FB0(RGE_Static_Object* target, int a2);
+    bool sub_534C10(float x, float y, float f3, int a2, float fa, float fb, float dz, RGE_Static_Object* target);
     void Unfound_52F510();
     int Vt_52F700(short* a, short* b, short* c, char* d, int e);
     int IsVisiblePlayer_531B50(int a1);
@@ -158,24 +159,24 @@ public:
     char Guard_5377F0(void* target);
     char Alert_538150(unsigned char prio);
     void Resume_538200();
-    void Attach_537510(class C_vt627428* o);
-    void Detach_537590(class C_vt627428* o);
+    void Attach_537510(class TRIBE_Building_Object* o);
+    void Detach_537590(class TRIBE_Building_Object* o);
     void M_5339E0(int a1, char a2);
     void M_533A00(float a1, char a2);
     void M_533A30(float a1, char a2);
     int GroupId_536FF0(int a1);
     bool M_537790(unsigned char id, void* a2);
     void M_537880(void* a1, float a2, float a3, float a4, int a5, int a6);
-    char M_534E10(C_vt627428* a1, int a2, int a3, int a4, int a5, float a6);
-    float TravelFactor_534700(C_vt627428* a1);
+    char M_534E10(TRIBE_Building_Object* a1, int a2, int a3, int a4, int a5, float a6);
+    float TravelFactor_534700(TRIBE_Building_Object* a1);
     void M_534FB0(short* a, short* b);
     void M_535020(short* a, short* b);
     void M_533FC0();
-    float TravelFactor_531400(C_vt627428* a1);
-    void M_530360(C_vt627428* a1);
-    void M_5303E0(C_vt627428* a1);
+    float TravelFactor_531400(TRIBE_Building_Object* a1);
+    void M_530360(TRIBE_Building_Object* a1);
+    void M_5303E0(TRIBE_Building_Object* a1);
     void M_5306A0();
-    int M_530460(class C_vt61CE24* u, float x, float y);
+    int M_530460(class RGE_Action_Object* u, float x, float y);
     char M_52DBA0(float a1);
     void M_52F840();
     void NotifyAttrs_52DB00();
@@ -218,16 +219,16 @@ public:
     float M_5308A0(float a1, float a2, float a3);
     int UseUnit_5382B0(int id, int a2);
     int CanUse_537330(class Owner531120* p, int type, int a3);
-    void Repair_536CE0(C_vt627428* t);
-    void Work_536E80(C_vt627428* t, unsigned char mode);
-    int Scan_5362A0(C_vt627428* from, int x, int y, float x0, float y0, float x1, float y1,
-                    class Map531550* map, C_vt627428* last, float* angle, int* count);
-    int LineOfSight_536450(C_vt627428* from);
+    void Repair_536CE0(TRIBE_Building_Object* t);
+    void Work_536E80(TRIBE_Building_Object* t, unsigned char mode);
+    int Scan_5362A0(TRIBE_Building_Object* from, int x, int y, float x0, float y0, float x1, float y1,
+                    class Map531550* map, TRIBE_Building_Object* last, float* angle, int* count);
+    int LineOfSight_536450(TRIBE_Building_Object* from);
     void M_5350A0();
     void MakeAI_535EE0();
-    char Splash_536730(float x, float y, float z, int a4, C_vt627428* skip, C_vt627428* target);
+    char Splash_536730(float x, float y, float z, int a4, TRIBE_Building_Object* skip, TRIBE_Building_Object* target);
     void SetState_533B00(unsigned char state);
-    void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class C_vt61E328* a5, int a6);  // C_vt627844 slot +0x78
+    void Damage_533FF0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // C_vt627844 slot +0x78
     int M_538470(int a1, int a2);
     char Spawn_534770(float x, float y, float z, int a4);
     char Fire_435170(float x, float y, float z, int a4);
@@ -235,10 +236,10 @@ public:
     void SetOwner_52EDA0(class Owner531120* p);
     void Save_52EAF0(int fd);
     int M_538560(float a1, float a2, float a3, float a4, int a5, int a6);
-    void M_537F70(int kind, C_vt61CE24* target, float x, float y, float z);
-    C_vt627428* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
+    void M_537F70(int kind, RGE_Action_Object* target, float x, float y, float z);
+    TRIBE_Building_Object* D_52CB70(int flags);   // 0x52CB70 scalar deleting dtor
     void M_52F020(int a1);
     char FindSpot_532030(class T532C10Proto* p, float* ox, float* oy);
-    void Damage_52F8A0(int a1, int a2, float a3, class Owner531120* a4, class C_vt61E328* a5, int a6);  // slot +0x78
+    void Damage_52F8A0(int a1, int a2, float a3, class Owner531120* a4, class RGE_Combat_Object* a5, int a6);  // slot +0x78
     void M_532CC0(int a1);
 };

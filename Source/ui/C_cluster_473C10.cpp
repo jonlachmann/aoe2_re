@@ -48,17 +48,17 @@ public:
     void CopyCtor30(void* src, int copy);
     void CopyCtor40(void* src, int copy);
     void CopyCtor50(void* src, int copy);
-    void LoadCtor10(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
-    void LoadCtor20(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
-    void LoadCtor30(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
-    void LoadCtor40(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
-    void LoadCtor50(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    void LoadCtor10(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
+    void LoadCtor20(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
+    void LoadCtor30(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
+    void LoadCtor40(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
+    void LoadCtor50(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 #define TMASTER_COPY_BASE(B, FN) \
     class B { public: B(void* src) { ((TMasterCtorCalls*)this)->FN(src, 0); } ~B(); }; \
     B::~B() {}
 #define TMASTER_LOAD_BASE(B, FN) \
-    class B { public: B(int fd, C_cluster_525610** t2, C_cluster_51FB60** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
+    class B { public: B(int fd, C_cluster_525610** t2, RGE_Sound** t3) { ((TMasterCtorCalls*)this)->FN(fd, t2, t3, 0); } ~B(); }; \
     B::~B() {}
 TMASTER_COPY_BASE(TMasterCopyBase10, CopyCtor10)
 TMASTER_COPY_BASE(TMasterCopyBase20, CopyCtor20)
@@ -78,7 +78,7 @@ public:
 };
 class TMasterLoad20_474840 : public TMasterLoadBase10 {
 public:
-    TMasterLoad20_474840(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad20_474840(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 class TMasterCopy25_4766F0 : public TMasterCopyBase20 {
 public:
@@ -87,7 +87,7 @@ public:
 };
 class TMasterLoad25_476770 : public TMasterLoadBase20 {
 public:
-    TMasterLoad25_476770(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad25_476770(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 class TMasterCopy30_477240 : public TMasterCopyBase20 {
 public:
@@ -95,7 +95,7 @@ public:
 };
 class TMasterLoad30_4772F0 : public TMasterLoadBase20 {
 public:
-    TMasterLoad30_4772F0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad30_4772F0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 class TMasterCopy40_473C10 : public TMasterCopyBase30 {
 public:
@@ -104,7 +104,7 @@ public:
 };
 class TMasterLoad40_473CD0 : public TMasterLoadBase30 {
 public:
-    TMasterLoad40_473CD0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad40_473CD0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 class TMasterCopy50_474D10 : public TMasterCopyBase40 {
 public:
@@ -113,7 +113,7 @@ public:
 };
 class TMasterLoad50_474D90 : public TMasterLoadBase40 {
 public:
-    TMasterLoad50_474D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad50_474D90(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 class TMasterCopy60_476B30 : public TMasterCopyBase50 {
 public:
@@ -122,7 +122,7 @@ public:
 };
 class TMasterLoad60_476BB0 : public TMasterLoadBase50 {
 public:
-    TMasterLoad60_476BB0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load);
+    TMasterLoad60_476BB0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
 };
 
 // Text-read ctors (f, a2, a3, a4, read): 10 0x477E20, 20 0x4748B0,
@@ -183,17 +183,17 @@ TMasterCopy40_473C10::TMasterCopy40_473C10(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620c7c;
     if (copy)
-        ((C_vt620C7C*)this)->Copy_473E40((C_vt620C7C*)src);
+        ((RGE_Master_Action_Object*)this)->Copy_473E40((RGE_Master_Action_Object*)src);
 }
 
 // 0x473CD0 — type-40 load ctor (vtable 0x620C7C).
 MATCH_FUNC(0x473CD0)
-TMasterLoad40_473CD0::TMasterLoad40_473CD0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad40_473CD0::TMasterLoad40_473CD0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase30(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620c7c;
     if (load)
-        ((C_vt620C7C*)this)->Load_473EE0(fd, tbl2, tbl3);
+        ((RGE_Master_Action_Object*)this)->Load_473EE0(fd, tbl2, tbl3);
 }
 
 // 0x473D40 — type-40 text-read ctor (vtable 0x620C7C).
@@ -203,7 +203,7 @@ TMasterRead40_473D40::TMasterRead40_473D40(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620c7c;
     if (rd)
-        ((C_vt620C7C*)this)->Read_474050(f, a2, a3, a4);
+        ((RGE_Master_Action_Object*)this)->Read_474050(f, a2, a3, a4);
 }
 
 // 0x473DC0 — type-40 table-load ctor (vtable 0x620C7C).
@@ -213,13 +213,13 @@ TMasterTbl40_473DC0::TMasterTbl40_473DC0(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620c7c;
     if (ld)
-        ((C_vt620C7C*)this)->Load_474160(fd, tbl, a3, a4);
+        ((RGE_Master_Action_Object*)this)->Load_474160(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x473E40 — copy the type-40 (action) record from src after the base copy.
 MATCH_FUNC(0x473E40)
-int C_vt620C7C::Copy_473E40(C_vt620C7C* src)
+int RGE_Master_Action_Object::Copy_473E40(RGE_Master_Action_Object* src)
 {
     Copy_4774C0(src);
     type = 40;
@@ -237,7 +237,7 @@ int C_vt620C7C::Copy_473E40(C_vt620C7C* src)
 }
 
 MATCH_FUNC(0x473EE0)
-int C_vt620C7C::Load_473EE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int RGE_Master_Action_Object::Load_473EE0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short a;
@@ -279,11 +279,11 @@ int C_vt620C7C::Load_473EE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 // the action list comes from the world table, +0xfc = first entry with +4 set.
 #include "sim/S589AF0.hpp"   // the action list's entries (RGE task)
 MATCH_FUNC(0x474050)
-int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
+int RGE_Master_Action_Object::Read_474050(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short c10c, a, b, c118;
-    C_cluster_51FB60** tbl3 = (C_cluster_51FB60**)a3;
+    RGE_Sound** tbl3 = (RGE_Sound**)a3;
 
     Read_4776E0(f, a2, a3, a4);
     type = 40;
@@ -308,10 +308,10 @@ int C_vt620C7C::Read_474050(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), action list from the world
 // table, then read +0x100 and +0x104.
 MATCH_FUNC(0x474160)
-int C_vt620C7C::Load_474160(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Action_Object::Load_474160(int fd, void** tbl, int a3, int a4)
 {
     Load_4777D0(fd, tbl, a3, a4);
-    C_vt620C7C* src = (C_vt620C7C*)tbl[copy_id_12];
+    RGE_Master_Action_Object* src = (RGE_Master_Action_Object*)tbl[copy_id_12];
     type = 40;
     if (src) {
         default_task_FC = src->default_task_FC;
@@ -337,10 +337,10 @@ int C_vt620C7C::Load_474160(int fd, void** tbl, int a3, int a4)
 
 // 0x474390 — clone: new 0x11C-byte type-40 record copied from this.
 MATCH_FUNC(0x474390)
-C_vt620C7C* C_vt620C7C::Clone_474390()
+RGE_Master_Action_Object* RGE_Master_Action_Object::Clone_474390()
 {
 #ifndef MATCHED_NATIVE
-    return (C_vt620C7C*)new TMasterCopy40_473C10(this, 1);
+    return (RGE_Master_Action_Object*)new TMasterCopy40_473C10(this, 1);
 #else
     return 0;
 #endif
@@ -348,7 +348,7 @@ C_vt620C7C* C_vt620C7C::Clone_474390()
 
 // 0x474430 — find the action-list entry whose id (+6) is `id` (-1: none).
 MATCH_FUNC(0x474430)
-S589AF0* C_vt620C7C::FindAct_474430(int id)
+RGE_Task* RGE_Master_Action_Object::FindAct_474430(int id)
 {
     if (id != -1) {
         TMasterActList* l = actions_F8;
@@ -362,7 +362,7 @@ S589AF0* C_vt620C7C::FindAct_474430(int id)
 
 // 0x4745D0 — save the type-40 record after the type-30 save 0x477C60.
 MATCH_FUNC(0x4745D0)
-void C_vt620C7C::Save_4745D0(int fd)
+void RGE_Master_Action_Object::Save_4745D0(int fd)
 {
     Save_477C60(fd);
     sub_4BEBD0(fd, &search_radius_100, 4);
@@ -376,17 +376,17 @@ TMasterCopy20_474790::TMasterCopy20_474790(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620d6c;
     if (copy)
-        ((C_vt620D6C*)this)->Copy_4749B0((C_vt620D6C*)src);
+        ((RGE_Master_Animated_Object*)this)->Copy_4749B0((RGE_Master_Animated_Object*)src);
 }
 
 // 0x474840 — type-20 load ctor (vtable 0x620D6C).
 MATCH_FUNC(0x474840)
-TMasterLoad20_474840::TMasterLoad20_474840(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad20_474840::TMasterLoad20_474840(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase10(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620d6c;
     if (load)
-        ((C_vt620D6C*)this)->Load_4749E0(fd, tbl2, tbl3);
+        ((RGE_Master_Animated_Object*)this)->Load_4749E0(fd, tbl2, tbl3);
 }
 
 // 0x4748B0 — type-20 text-read ctor (vtable 0x620D6C).
@@ -396,7 +396,7 @@ TMasterRead20_4748B0::TMasterRead20_4748B0(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620d6c;
     if (rd)
-        ((C_vt620D6C*)this)->Read_474A20(f, a2, a3, a4);
+        ((RGE_Master_Animated_Object*)this)->Read_474A20(f, a2, a3, a4);
 }
 
 // 0x474930 — type-20 table-load ctor (vtable 0x620D6C).
@@ -406,13 +406,13 @@ TMasterTbl20_474930::TMasterTbl20_474930(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620d6c;
     if (ld)
-        ((C_vt620D6C*)this)->Load_474A70(fd, tbl, a3, a4);
+        ((RGE_Master_Animated_Object*)this)->Load_474A70(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x4749B0 — copy the type-20 record: base copy, then the float at +0xc4.
 MATCH_FUNC(0x4749B0)
-int C_vt620D6C::Copy_4749B0(C_vt620D6C* src)
+int RGE_Master_Animated_Object::Copy_4749B0(RGE_Master_Animated_Object* src)
 {
     Copy_477EA0(src);
     type = 20;
@@ -422,7 +422,7 @@ int C_vt620D6C::Copy_4749B0(C_vt620D6C* src)
 
 // 0x4749E0 — load the type-20 record: base load, then the float at +0xc4.
 MATCH_FUNC(0x4749E0)
-int C_vt620D6C::Load_4749E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int RGE_Master_Animated_Object::Load_4749E0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
     Load_4781E0(fd, tbl2, tbl3);
     type = 20;
@@ -432,7 +432,7 @@ int C_vt620D6C::Load_4749E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 
 // 0x474A20 — text-read the type-20 record: base read, then the float at +0xc4.
 MATCH_FUNC(0x474A20)
-int C_vt620D6C::Read_474A20(void* f, int a2, int a3, int a4)
+int RGE_Master_Animated_Object::Read_474A20(void* f, int a2, int a3, int a4)
 {
     Read_4788C0(f, a2, a3, a4);
     type = 20;
@@ -442,7 +442,7 @@ int C_vt620D6C::Read_474A20(void* f, int a2, int a3, int a4)
 
 // 0x474A70 — table-load the type-20 record: base load, then the float at +0xc4.
 MATCH_FUNC(0x474A70)
-int C_vt620D6C::Load_474A70(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Animated_Object::Load_474A70(int fd, void** tbl, int a3, int a4)
 {
     Load_478DD0(fd, tbl, a3, a4);
     type = 20;
@@ -452,10 +452,10 @@ int C_vt620D6C::Load_474A70(int fd, void** tbl, int a3, int a4)
 
 // 0x474B90 — clone: new 0xC8-byte type-20 record copied from this.
 MATCH_FUNC(0x474B90)
-C_vt620D6C* C_vt620D6C::Clone_474B90()
+RGE_Master_Animated_Object* RGE_Master_Animated_Object::Clone_474B90()
 {
 #ifndef MATCHED_NATIVE
-    return (C_vt620D6C*)new TMasterCopy20_474790(this, 1);
+    return (RGE_Master_Animated_Object*)new TMasterCopy20_474790(this, 1);
 #else
     return 0;
 #endif
@@ -463,7 +463,7 @@ C_vt620D6C* C_vt620D6C::Clone_474B90()
 
 // 0x474C00 — type-20 update-from: base update 0x479350, then the float at +0xc4.
 MATCH_FUNC(0x474C00)
-void C_vt620D6C::Update_474C00(C_vt620D6C* src)
+void RGE_Master_Animated_Object::Update_474C00(RGE_Master_Animated_Object* src)
 {
     Update_479350(src);
     speed = src->speed;
@@ -471,7 +471,7 @@ void C_vt620D6C::Update_474C00(C_vt620D6C* src)
 
 // 0x474C20 — attribute set: 5 sets the float at +0xc4, else the base.
 MATCH_FUNC(0x474C20)
-void C_vt620D6C::Set_474C20(float v, unsigned char attr)
+void RGE_Master_Animated_Object::Set_474C20(float v, unsigned char attr)
 {
     if (attr != 5) {
         Set_479760(v, attr);
@@ -482,7 +482,7 @@ void C_vt620D6C::Set_474C20(float v, unsigned char attr)
 
 // 0x474C50 — attribute add: 5 adds to the float at +0xc4, else the base.
 MATCH_FUNC(0x474C50)
-void C_vt620D6C::Add_474C50(float v, unsigned char attr)
+void RGE_Master_Animated_Object::Add_474C50(float v, unsigned char attr)
 {
     if (attr != 5) {
         Add_479830(v, attr);
@@ -493,7 +493,7 @@ void C_vt620D6C::Add_474C50(float v, unsigned char attr)
 
 // 0x474C80 — attribute multiply: 5 scales the float at +0xc4, else the base.
 MATCH_FUNC(0x474C80)
-void C_vt620D6C::Mul_474C80(float v, unsigned char attr)
+void RGE_Master_Animated_Object::Mul_474C80(float v, unsigned char attr)
 {
     if (attr != 5) {
         Mul_479910(v, attr);
@@ -509,17 +509,17 @@ TMasterCopy50_474D10::TMasterCopy50_474D10(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620e50;
     if (copy)
-        ((C_vt620E50*)this)->Copy_474F00((C_vt620E50*)src);
+        ((RGE_Master_Combat_Object*)this)->Copy_474F00((RGE_Master_Combat_Object*)src);
 }
 
 // 0x474D90 — type-50 load ctor (vtable 0x620E50).
 MATCH_FUNC(0x474D90)
-TMasterLoad50_474D90::TMasterLoad50_474D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad50_474D90::TMasterLoad50_474D90(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase40(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620e50;
     if (load)
-        ((C_vt620E50*)this)->Load_4750D0(fd, tbl2, tbl3);
+        ((RGE_Master_Combat_Object*)this)->Load_4750D0(fd, tbl2, tbl3);
 }
 
 // 0x474E00 — type-50 text-read ctor (vtable 0x620E50).
@@ -529,7 +529,7 @@ TMasterRead50_474E00::TMasterRead50_474E00(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620e50;
     if (rd)
-        ((C_vt620E50*)this)->Read_475450(f, a2, a3, a4);
+        ((RGE_Master_Combat_Object*)this)->Read_475450(f, a2, a3, a4);
 }
 
 // 0x474E80 — type-50 table-load ctor (vtable 0x620E50).
@@ -539,14 +539,14 @@ TMasterTbl50_474E80::TMasterTbl50_474E80(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620e50;
     if (ld)
-        ((C_vt620E50*)this)->Load_475720(fd, tbl, a3, a4);
+        ((RGE_Master_Combat_Object*)this)->Load_475720(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x474F00 — copy the type-50 (combat) record from src after the base copy.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x474F00)
-int C_vt620E50::Copy_474F00(C_vt620E50* src)
+int RGE_Master_Combat_Object::Copy_474F00(RGE_Master_Combat_Object* src)
 {
 #ifndef MATCHED_NATIVE
     Copy_473E40(src);
@@ -590,7 +590,7 @@ int C_vt620E50::Copy_474F00(C_vt620E50* src)
 }
 
 MATCH_FUNC(0x4750D0)
-int C_vt620E50::Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int RGE_Master_Combat_Object::Load_4750D0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short s;
@@ -682,7 +682,7 @@ int C_vt620E50::Load_4750D0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 // scalars, then the armour (+0x124) and attack (+0x12c) pair lists, then the
 // derived +0x15c/+0x15e maxima as in 0x4750D0.
 MATCH_FUNC(0x475450)
-int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
+int RGE_Master_Combat_Object::Read_475450(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short s, c120, c148, c14a, c13c;
@@ -751,11 +751,11 @@ int C_vt620E50::Read_475450(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), then read the attack/armour
 // arrays and the overrides from fd.
 MATCH_FUNC(0x475720)
-int C_vt620E50::Load_475720(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Combat_Object::Load_475720(int fd, void** tbl, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     Load_474160(fd, tbl, a3, a4);
-    C_vt620E50* src = (C_vt620E50*)tbl[copy_id_12];
+    RGE_Master_Combat_Object* src = (RGE_Master_Combat_Object*)tbl[copy_id_12];
     type_04 = 50;
     if (src) {
         attack_graphic_11c = src->attack_graphic_11c;
@@ -811,7 +811,7 @@ int C_vt620E50::Load_475720(int fd, void** tbl, int a3, int a4)
 // then run the type-40 dtor body 0x474250.
 #include "types/ui/TMasterDtorCalls.h"
 MATCH_FUNC(0x475980)
-void C_vt620E50::Dtor_475980()
+void RGE_Master_Combat_Object::Dtor_475980()
 {
     *(int*)this = 0x620e50;
     if (attacks_12c) {
@@ -827,7 +827,7 @@ void C_vt620E50::Dtor_475980()
 
 // 0x475AA0 — clone: new 0x16C-byte type-50 record copied from this.
 MATCH_FUNC(0x475AA0)
-void* C_vt620E50::Clone_475AA0()
+void* RGE_Master_Combat_Object::Clone_475AA0()
 {
 #ifndef MATCHED_NATIVE
     return new TMasterCopy50_474D10(this, 1);
@@ -845,7 +845,7 @@ void* C_vt620E50::Clone_475AA0()
 // 0x475B10 — type-50 update-from: type-40 update 0x474480, then copy the
 // type-50 fields, reallocating the attack (+0x12C) and armour (+0x124) tables.
 MATCH_FUNC(0x475B10)
-void C_vt620E50::Update_475B10(C_vt620E50* src)
+void RGE_Master_Combat_Object::Update_475B10(RGE_Master_Combat_Object* src)
 {
 #ifndef MATCHED_NATIVE
     Update_474480(src);
@@ -894,7 +894,7 @@ void C_vt620E50::Update_475B10(C_vt620E50* src)
 // id (fields as 0x475E70); ids 8/9 set the armour/attack entry indexed by the
 // next byte of (int)v to its low byte. Other ids go to the type-40 slot 0x474510.
 MATCH_FUNC(0x475D00)
-void C_vt620E50::Set_475D00(float v, int id)
+void RGE_Master_Combat_Object::Set_475D00(float v, int id)
 {
     switch ((unsigned char)id) {
     case 8: {
@@ -942,7 +942,7 @@ void C_vt620E50::Set_475D00(float v, int id)
 }
 
 MATCH_FUNC(0x475E70)
-void C_vt620E50::Add_475E70(float v, int id)
+void RGE_Master_Combat_Object::Add_475E70(float v, int id)
 {
     switch ((unsigned char)id) {
     case 8: {
@@ -1010,7 +1010,7 @@ void C_vt620E50::Add_475E70(float v, int id)
 // The float temps pct/fb give the original's fild + fmulp (no fimul) and its
 // shared tail between cases 8 and 9.
 MATCH_FUNC(0x476090)
-void C_vt620E50::Mul_476090(float v, int id)
+void RGE_Master_Combat_Object::Mul_476090(float v, int id)
 {
     int iv;
     unsigned short i;
@@ -1085,7 +1085,7 @@ void C_vt620E50::Mul_476090(float v, int id)
 // armour byte, attack and armour tables (count + entries), then the combat
 // scalars (+0x134 twice, as in the original).
 MATCH_FUNC(0x476350)
-void C_vt620E50::Write_476350(int fd)
+void RGE_Master_Combat_Object::Write_476350(int fd)
 {
     Save_4745D0(fd);
     sub_4BEBD0(fd, &base_armor_120, 1);
@@ -1112,7 +1112,7 @@ struct TMasterId72 {
     short id_72;                  // +0x72
 };
 MATCH_FUNC(0x476450)
-void C_vt620E50::Save_476450(int fd)
+void RGE_Master_Combat_Object::Save_476450(int fd)
 {
     short id;
     Save_474610(fd);
@@ -1152,7 +1152,7 @@ void C_vt620E50::Save_476450(int fd)
 // entry, (attack - matching armour, default +0x120) when positive, summed;
 // at least 1.
 MATCH_FUNC(0x476620)
-int C_vt620E50::Damage_476620(C_vt620E50* att)
+int RGE_Master_Combat_Object::Damage_476620(RGE_Master_Combat_Object* att)
 {
     float total = 0.0f;
     int n = att->attack_count_128;
@@ -1184,17 +1184,17 @@ TMasterCopy25_4766F0::TMasterCopy25_4766F0(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x620f40;
     if (copy)
-        ((C_vt620F40*)this)->Copy_4768E0((C_vt620F40*)src);
+        ((RGE_Master_Doppelganger_Object*)this)->Copy_4768E0((RGE_Master_Doppelganger_Object*)src);
 }
 
 // 0x476770 — type-25 load ctor (vtable 0x620F40).
 MATCH_FUNC(0x476770)
-TMasterLoad25_476770::TMasterLoad25_476770(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad25_476770::TMasterLoad25_476770(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase20(fd, tbl2, tbl3)
 {
     *(int*)this = 0x620f40;
     if (load)
-        ((C_vt620F40*)this)->Load_476900(fd, tbl2, tbl3);
+        ((RGE_Master_Doppelganger_Object*)this)->Load_476900(fd, tbl2, tbl3);
 }
 
 // 0x4767E0 — type-25 text-read ctor (vtable 0x620F40).
@@ -1204,7 +1204,7 @@ TMasterRead25_4767E0::TMasterRead25_4767E0(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x620f40;
     if (rd)
-        ((C_vt620F40*)this)->Read_476930(f, a2, a3, a4);
+        ((RGE_Master_Doppelganger_Object*)this)->Read_476930(f, a2, a3, a4);
 }
 
 // 0x476860 — type-25 table-load ctor (vtable 0x620F40).
@@ -1214,13 +1214,13 @@ TMasterTbl25_476860::TMasterTbl25_476860(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x620f40;
     if (ld)
-        ((C_vt620F40*)this)->Load_476970(fd, tbl, a3, a4);
+        ((RGE_Master_Doppelganger_Object*)this)->Load_476970(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x4768E0 — copy the type-25 record (type-20 copy, +0x6d forced to 3).
 MATCH_FUNC(0x4768E0)
-int C_vt620F40::Copy_4768E0(C_vt620F40* src)
+int RGE_Master_Doppelganger_Object::Copy_4768E0(RGE_Master_Doppelganger_Object* src)
 {
     Copy_4749B0(src);
     type = 25;
@@ -1230,7 +1230,7 @@ int C_vt620F40::Copy_4768E0(C_vt620F40* src)
 
 // 0x476900 — load the type-25 record (the type-20 load, retyped).
 MATCH_FUNC(0x476900)
-int C_vt620F40::Load_476900(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int RGE_Master_Doppelganger_Object::Load_476900(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
     Load_4749E0(fd, tbl2, tbl3);
     type = 25;
@@ -1239,7 +1239,7 @@ int C_vt620F40::Load_476900(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 
 // 0x476930 — text-read the type-25 record (type-20 read, +0xb0 set).
 MATCH_FUNC(0x476930)
-int C_vt620F40::Read_476930(void* f, int a2, int a3, int a4)
+int RGE_Master_Doppelganger_Object::Read_476930(void* f, int a2, int a3, int a4)
 {
     Read_474A20(f, a2, a3, a4);
     type = 25;
@@ -1249,7 +1249,7 @@ int C_vt620F40::Read_476930(void* f, int a2, int a3, int a4)
 
 // 0x476970 — table-load the type-25 record (type-20 load, +0x6d forced to 3).
 MATCH_FUNC(0x476970)
-int C_vt620F40::Load_476970(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Doppelganger_Object::Load_476970(int fd, void** tbl, int a3, int a4)
 {
     Load_474A70(fd, tbl, a3, a4);
     type = 25;
@@ -1451,7 +1451,7 @@ public:
     virtual void d184();
     virtual void d185();
     virtual void d186();
-    virtual void M_2EC(C_vt620F40* src, void* world, float x, float y, int a5, void* t); // +0x2EC
+    virtual void M_2EC(RGE_Master_Doppelganger_Object* src, void* world, float x, float y, int a5, void* t); // +0x2EC
 };
 class T4769B0Pool {
 public:
@@ -1470,7 +1470,7 @@ public:
 // 0x4769B0 — make a type-25 unit: reuse a pool object when fb0 is set via
 // 0x5EA880(type), else new the 0xCC-byte vtable-0x6205D0 unit through 0x45CEA0.
 MATCH_FUNC(0x4769B0)
-void* C_vt620F40::Make_4769B0(void* world, float x, float y, int a5, void* t)
+void* RGE_Master_Doppelganger_Object::Make_4769B0(void* world, float x, float y, int a5, void* t)
 {
     if (recyclable_b0) {
         T4769B0Obj* o = ((T4769B0World*)world)->pool_8c->Find_5EA880(type);
@@ -1484,7 +1484,7 @@ void* C_vt620F40::Make_4769B0(void* world, float x, float y, int a5, void* t)
 
 // 0x476A90 — clone: new 0xC8-byte copy via the type-25 copy ctor 0x4766F0.
 MATCH_FUNC(0x476A90)
-void* C_vt620F40::Clone_476A90()
+void* RGE_Master_Doppelganger_Object::Clone_476A90()
 {
     return new TMasterCopy25_4766F0(this, 1);
 }
@@ -1496,17 +1496,17 @@ TMasterCopy60_476B30::TMasterCopy60_476B30(void* src, int copy) : TMasterCopyBas
 {
     *(int*)this = 0x621028;
     if (copy)
-        ((C_vt621028*)this)->Copy_476D20((C_vt621028*)src);
+        ((RGE_Master_Missile_Object*)this)->Copy_476D20((RGE_Master_Missile_Object*)src);
 }
 
 // 0x476BB0 — type-60 load ctor (vtable 0x621028).
 MATCH_FUNC(0x476BB0)
-TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad60_476BB0::TMasterLoad60_476BB0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase50(fd, tbl2, tbl3)
 {
     *(int*)this = 0x621028;
     if (load)
-        ((C_vt621028*)this)->Load_476D90(fd, tbl2, tbl3);
+        ((RGE_Master_Missile_Object*)this)->Load_476D90(fd, tbl2, tbl3);
 }
 
 // 0x476C20 — type-60 text-read ctor (vtable 0x621028).
@@ -1516,7 +1516,7 @@ TMasterRead60_476C20::TMasterRead60_476C20(void* f, int a2, int a3, int a4, int 
 {
     *(int*)this = 0x621028;
     if (rd)
-        ((C_vt621028*)this)->Read_476E20(f, a2, a3, a4);
+        ((RGE_Master_Missile_Object*)this)->Read_476E20(f, a2, a3, a4);
 }
 
 // 0x476CA0 — type-60 table-load ctor (vtable 0x621028).
@@ -1526,13 +1526,13 @@ TMasterTbl60_476CA0::TMasterTbl60_476CA0(int fd, void** tbl, int a3, int a4, int
 {
     *(int*)this = 0x621028;
     if (ld)
-        ((C_vt621028*)this)->Load_476EC0(fd, tbl, a3, a4);
+        ((RGE_Master_Missile_Object*)this)->Load_476EC0(fd, tbl, a3, a4);
 }
 #endif
 
 // 0x476D20 — copy the type-60 record from src after the base copy.
 MATCH_FUNC(0x476D20)
-int C_vt621028::Copy_476D20(C_vt621028* src)
+int RGE_Master_Missile_Object::Copy_476D20(RGE_Master_Missile_Object* src)
 {
     Copy_474F00(src);
     type_04 = 60;
@@ -1547,7 +1547,7 @@ int C_vt621028::Copy_476D20(C_vt621028* src)
 
 // 0x476D90 — load the type-60 record after the base load.
 MATCH_FUNC(0x476D90)
-int C_vt621028::Load_476D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int RGE_Master_Missile_Object::Load_476D90(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
     Load_4750D0(fd, tbl2, tbl3);
     type_04 = 60;
@@ -1562,7 +1562,7 @@ int C_vt621028::Load_476D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 
 // 0x476E20 — text-read the type-60 record after the base read.
 MATCH_FUNC(0x476E20)
-int C_vt621028::Read_476E20(void* f, int a2, int a3, int a4)
+int RGE_Master_Missile_Object::Read_476E20(void* f, int a2, int a3, int a4)
 {
     short c16c, c16d, c16e, c16f, c170;
     Read_475450(f, a2, a3, a4);
@@ -1580,10 +1580,10 @@ int C_vt621028::Read_476E20(void* f, int a2, int a3, int a4)
 // 0x476EC0 — table-load the type-60 record: base load, then copy the type-60
 // fields from the same-id record in tbl (if any) and read byte +0x16d.
 MATCH_FUNC(0x476EC0)
-int C_vt621028::Load_476EC0(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Missile_Object::Load_476EC0(int fd, void** tbl, int a3, int a4)
 {
     Load_475720(fd, tbl, a3, a4);
-    C_vt621028* src = (C_vt621028*)tbl[copy_id_12];
+    RGE_Master_Missile_Object* src = (RGE_Master_Missile_Object*)tbl[copy_id_12];
     type_04 = 60;
     if (src) {
         projectile_type_16c = src->projectile_type_16c;
@@ -1599,10 +1599,10 @@ int C_vt621028::Load_476EC0(int fd, void** tbl, int a3, int a4)
 
 // 0x477040 — clone: new 0x178-byte type-60 record copied from this.
 MATCH_FUNC(0x477040)
-C_vt621028* C_vt621028::Clone_477040()
+RGE_Master_Missile_Object* RGE_Master_Missile_Object::Clone_477040()
 {
 #ifndef MATCHED_NATIVE
-    return (C_vt621028*)new TMasterCopy60_476B30(this, 1);
+    return (RGE_Master_Missile_Object*)new TMasterCopy60_476B30(this, 1);
 #else
     return 0;
 #endif
@@ -1610,7 +1610,7 @@ C_vt621028* C_vt621028::Clone_477040()
 
 // 0x4770B0 — type-60 update-from: base update 0x475B10, then the type-60 fields.
 MATCH_FUNC(0x4770B0)
-void C_vt621028::Update_4770B0(C_vt621028* src)
+void RGE_Master_Missile_Object::Update_4770B0(RGE_Master_Missile_Object* src)
 {
     Update_475B10(src);
     projectile_type_16c = src->projectile_type_16c;
@@ -1623,7 +1623,7 @@ void C_vt621028::Update_4770B0(C_vt621028* src)
 
 // 0x477110 — type-60 slot +0x08 (set): id 19 also sets byte +0x16d.
 MATCH_FUNC(0x477110)
-void C_vt621028::Set_477110(float v, int id)
+void RGE_Master_Missile_Object::Set_477110(float v, int id)
 {
     if ((unsigned char)id == 19)
         smart_mode_16d = (char)v;
@@ -1632,7 +1632,7 @@ void C_vt621028::Set_477110(float v, int id)
 
 // 0x477140 — type-60 slot +0x0C (add): id 19 also sets byte +0x16d.
 MATCH_FUNC(0x477140)
-void C_vt621028::Add_477140(float v, int id)
+void RGE_Master_Missile_Object::Add_477140(float v, int id)
 {
     if ((unsigned char)id == 19)
         smart_mode_16d = (char)v;
@@ -1641,7 +1641,7 @@ void C_vt621028::Add_477140(float v, int id)
 
 // 0x477170 — type-60 slot +0x10 (mul): id 19 also sets byte +0x16d.
 MATCH_FUNC(0x477170)
-void C_vt621028::Mul_477170(float v, int id)
+void RGE_Master_Missile_Object::Mul_477170(float v, int id)
 {
     if ((unsigned char)id == 19)
         smart_mode_16d = (char)v;
@@ -1650,7 +1650,7 @@ void C_vt621028::Mul_477170(float v, int id)
 
 // 0x4771D0 — save the type-60 record after the base save 0x476450.
 MATCH_FUNC(0x4771D0)
-void C_vt621028::Save_4771D0(int fd)
+void RGE_Master_Missile_Object::Save_4771D0(int fd)
 {
     Save_476450(fd);
     sub_4BEBD0(fd, &projectile_type_16c, 1);
@@ -1666,7 +1666,7 @@ void C_vt621028::Save_4771D0(int fd)
 MATCH_FUNC(0x477240)
 TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBase20(src)
 {
-    C_vt621110* self = (C_vt621110*)this;
+    RGE_Master_Moving_Object* self = (RGE_Master_Moving_Object*)this;
     self->turn_radius_speed_E8 = 3.402823466e+38F;
     self->max_yaw_moving_EC = 3.402823466e+38F;
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
@@ -1674,15 +1674,15 @@ TMasterCopy30_477240::TMasterCopy30_477240(void* src, int copy) : TMasterCopyBas
     self->stationary_yaw_time_F0 = 0;
     *(int*)this = 0x621110;
     if (copy)
-        self->Copy_4774C0((C_vt621110*)src);
+        self->Copy_4774C0((RGE_Master_Moving_Object*)src);
 }
 
 // 0x4772F0 — type-30 load ctor (vtable 0x621110): range defaults, then load.
 MATCH_FUNC(0x4772F0)
-TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+TMasterLoad30_4772F0::TMasterLoad30_4772F0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase20(fd, tbl2, tbl3)
 {
-    C_vt621110* self = (C_vt621110*)this;
+    RGE_Master_Moving_Object* self = (RGE_Master_Moving_Object*)this;
     self->turn_radius_speed_E8 = 3.402823466e+38F;
     self->max_yaw_moving_EC = 3.402823466e+38F;
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
@@ -1698,7 +1698,7 @@ MATCH_FUNC(0x477380)
 TMasterRead30_477380::TMasterRead30_477380(void* f, int a2, int a3, int a4, int rd)
     : TMasterReadBase20(f, a2, a3, a4)
 {
-    C_vt621110* self = (C_vt621110*)this;
+    RGE_Master_Moving_Object* self = (RGE_Master_Moving_Object*)this;
     self->turn_radius_speed_E8 = 3.402823466e+38F;
     self->max_yaw_moving_EC = 3.402823466e+38F;
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
@@ -1714,7 +1714,7 @@ MATCH_FUNC(0x477420)
 TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, int a3, int a4, int ld)
     : TMasterTblBase20(fd, tbl, a3, a4)
 {
-    C_vt621110* self = (C_vt621110*)this;
+    RGE_Master_Moving_Object* self = (RGE_Master_Moving_Object*)this;
     self->turn_radius_speed_E8 = 3.402823466e+38F;
     self->max_yaw_moving_EC = 3.402823466e+38F;
     self->max_yaw_stationary_F4 = 3.402823466e+38F;
@@ -1729,7 +1729,7 @@ TMasterTbl30_477420::TMasterTbl30_477420(int fd, void** tbl, int a3, int a4, int
 // 0x4774C0 — copy the type-30 (moving) record from src after the base copy;
 // the range floats reset to their defaults and v50 recomputes them.
 MATCH_FUNC(0x4774C0)
-int C_vt621110::Copy_4774C0(C_vt621110* src)
+int RGE_Master_Moving_Object::Copy_4774C0(RGE_Master_Moving_Object* src)
 {
     Copy_4749B0(src);
     type = 30;
@@ -1751,7 +1751,7 @@ int C_vt621110::Copy_4774C0(C_vt621110* src)
 }
 
 MATCH_FUNC(0x477570)
-int C_vt621110::Load_477570(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int RGE_Master_Moving_Object::Load_477570(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short a;
@@ -1792,7 +1792,7 @@ int C_vt621110::Load_477570(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** 
 // 0x4776E0 — text-read the type-30 (moving) record after the type-20 read;
 // the range floats reset to their defaults and v50 recomputes them.
 MATCH_FUNC(0x4776E0)
-int C_vt621110::Read_4776E0(void* f, int a2, int a3, int a4)
+int RGE_Master_Moving_Object::Read_4776E0(void* f, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     short a, b, c, d, e;
@@ -1820,10 +1820,10 @@ int C_vt621110::Read_4776E0(void* f, int a2, int a3, int a4)
 // fields from the same-id record in tbl (if any), reset the ranges, v50, then
 // read +0xd0.
 MATCH_FUNC(0x4777D0)
-int C_vt621110::Load_4777D0(int fd, void** tbl, int a3, int a4)
+int RGE_Master_Moving_Object::Load_4777D0(int fd, void** tbl, int a3, int a4)
 {
     Load_474A70(fd, tbl, a3, a4);
-    C_vt621110* src = (C_vt621110*)tbl[copy_id_12];
+    RGE_Master_Moving_Object* src = (RGE_Master_Moving_Object*)tbl[copy_id_12];
     type = 30;
     if (src) {
         walk_graphic_C8 = src->walk_graphic_C8;
@@ -1862,7 +1862,7 @@ C_vt621200* C_vt621200::Ctor_477DA0(C_vt621200* src, int copy)
 // 0x477DF0 — type-10 load ctor (vtable 0x621200): Load_4781E0 (above)
 // when `load` is set.
 MATCH_FUNC(0x477DF0)
-C_vt621200* C_vt621200::Ctor_477DF0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3, int load)
+C_vt621200* C_vt621200::Ctor_477DF0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621200;
@@ -2004,7 +2004,7 @@ extern float g_6611fc;
 #include "ui/C_vt621200.hpp"
 
 MATCH_FUNC(0x4781E0)
-int C_vt621200::Load_4781E0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3)
+int C_vt621200::Load_4781E0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
 {
 #ifndef MATCHED_NATIVE
     short len8;
@@ -2173,7 +2173,7 @@ int C_vt621200::Read_4788C0(void* f, int a2, int a3, int a4)
     short t90, cnt, e, e4, e5;
     short i;
     C_cluster_525610** tbl2 = (C_cluster_525610**)a2;
-    C_cluster_51FB60** tbl3 = (C_cluster_51FB60**)a3;
+    RGE_Sound** tbl3 = (RGE_Sound**)a3;
 
     type = 10;
     id_10 = (short)a4;

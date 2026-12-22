@@ -22,7 +22,7 @@ public:
     virtual void V_00();
     int id_04;                   // +0x04
     char pad_08[4];
-    C_vt622368* owner_0c;     // +0x0c
+    RGE_Player* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38
     char pad_44[4];
@@ -66,7 +66,7 @@ public:
     virtual void U_300(); virtual int Move_304(int id, float x, float y, float z, float r, int a, int c, int b);
     int id_04;                   // +0x04
     C_vt621200* master_08;    // +0x08
-    C_vt622368* owner_0c;     // +0x0c
+    RGE_Player* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38
     T407650AI* Act_52BDA0();
@@ -74,11 +74,11 @@ public:
     void Notify(int a, int b, int c, int d) { Notify_170(id_04, id_04, a, b, c, d); }
 };
 
-class S589AF0;   // TU-local view in app/C_vt61CD2C.cpp
+class RGE_Task;   // TU-local view in app/C_vt61CD2C.cpp
 struct M407A00;   // TU-local view in app/C_vt61CD2C.cpp
 class C_cluster_525610;   // engine-late/C_vt62D238.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CD2C_Base
-class C_vt61CD2C : public C_vt61D2C0 {
+class C_vt61CD2C : public RGE_Action {
 public:
     void Arrive_407570(int a);   // slot body (the slot is the base's)
     void SetState_4075D0(int s);   // slot body (the slot is the base's)
@@ -88,5 +88,5 @@ public:
     float range_40;              // +0x40
     C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
     C_vt61CD2C* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);
-    void Remap_407A00(M407A00* m, S589AF0* from, S589AF0* to);
+    void Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to);
 };

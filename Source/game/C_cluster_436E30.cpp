@@ -60,7 +60,7 @@ void C_cluster_436E30::Grow_436E70(int n)
 // 0x436F10 — append `o` (grow by 0x100 when full); objects at least the
 // 0x61C598 size use the 2x2 block.
 MATCH_FUNC(0x436F10)
-void C_cluster_436E30::Add_436F10(C_vt61E328* o)
+void C_cluster_436E30::Add_436F10(RGE_Combat_Object* o)
 {
     if (count_8 >= cap_4)
         Grow_436E70(cap_4 + 0x100);
@@ -79,7 +79,7 @@ void C_cluster_436E30::Add_436F10(C_vt61E328* o)
 
 // 0x436FC0 — remove `o`, moving the last entry into its place.
 MATCH_FUNC(0x436FC0)
-void C_cluster_436E30::Remove_436FC0(C_vt61E328* o)
+void C_cluster_436E30::Remove_436FC0(RGE_Combat_Object* o)
 {
     int i = -1;
     for (int k = 0; k < count_8; k++)
@@ -116,7 +116,7 @@ void C_cluster_436E30::Refresh_437030()
             bits = g_77227c[e->y][e->x];
         }
         if (bits != e->bits) {
-            C_vt61E328* o = e->obj;
+            RGE_Combat_Object* o = e->obj;
             g_772278->Update_5DCEF0(o->id_04, o->owner_0c->player_id, e->x, e->y,
                                o->field_161, ((C_vt621200*)o->master_08)->cls_16,
                                e->bits, bits, o->field_138);

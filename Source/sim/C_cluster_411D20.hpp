@@ -45,11 +45,11 @@ public:
 // The vptr slot stays a raw pad so the literal store lands on the original slot
 // order; derived classes with real virtuals still put their vptr at +0.
 // novtable: the original 0x411D20 stores only the final 0x61D890 vptr (no base store).
-class C_vt61CE24;
+class RGE_Action_Object;
 class __declspec(novtable) C_cluster_411D20Base {
 public:
     virtual void vslot_00();
-    C_vt61CE24* field_04;                 // +0x04 unit
+    RGE_Action_Object* field_04;                 // +0x04 unit
     int field_08;                 // +0x08 master
     int field_0c;                 // +0x0C class
     int field_10;                 // +0x10
@@ -71,7 +71,7 @@ public:
     int field_58;                 // +0x58
     int field_5c;                 // +0x5C
     C_cluster_411D20Base(int a, int b) {
-        field_04 = (C_vt61CE24*)a;
+        field_04 = (RGE_Action_Object*)a;
         field_08 = -1;
         field_0c = -1;
         field_10 = 0;

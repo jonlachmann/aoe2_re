@@ -17,7 +17,7 @@ int main()
     if (a->field_8 != 0) { printf("405790 field_8 %d != 0\n", a->field_8); failures++; }
     if (a->vtbl_0 != (void*)0x61cab4) { printf("405790 vtbl_0 %p != 0x61cab4\n", a->vtbl_0); failures++; }
 
-    C_cluster_40F0C0* b = (C_cluster_40F0C0*)calloc(1, sizeof(C_cluster_40F0C0));
+    TAIRuleEngine* b = (TAIRuleEngine*)calloc(1, sizeof(TAIRuleEngine));
     b->field_EA4 = 0x32;
     if (!b->Check_40F4B0()) { printf("40F4B0 true expected at 0x32\n"); failures++; }
     b->field_EA4 = 0x31;

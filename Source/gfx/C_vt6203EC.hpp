@@ -11,7 +11,8 @@
 #include "ui/C_pnl_edit.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-class C_vt6203EC : public C_vt6225E0 {
+// vtable 0x6203EC (was C_vt6203EC)
+class TRIBE_Dialog_Vote : public C_vt6225E0 {
 public:
     void* child_800;              // +0x800 child slot destroyed by 0x45C8B0
     void* child_804;              // +0x804
@@ -19,18 +20,18 @@ public:
     void* child_80c;              // +0x80C
     void* arr_810[8];             // +0x810 child slot array (dtor 0x45C8B0)
     void* arr_830[8];             // +0x830 child slot array
-    C_pnl_btn* buttons_850[8];    // +0x850 per-row vote buttons
-    C_pnl_btn* btnAbstain_870;    // +0x870 vote state 0 button
-    C_pnl_btn* btnYes_874;        // +0x874 vote state 2 button
-    C_pnl_btn* btnNo_878;         // +0x878 vote state 3 button
-    C_pnl_btn* btnDrop_87c;       // +0x87C drop-player button
+    TButtonPanel* buttons_850[8];    // +0x850 per-row vote buttons
+    TButtonPanel* btnAbstain_870;    // +0x870 vote state 0 button
+    TButtonPanel* btnYes_874;        // +0x874 vote state 2 button
+    TButtonPanel* btnNo_878;         // +0x878 vote state 3 button
+    TButtonPanel* btnDrop_87c;       // +0x87C drop-player button
     void* field_880;              // +0x880 child slot
-    C_pnl_edit* chatEdit_884;     // +0x884 chat text edit control
+    TEditPanel* chatEdit_884;     // +0x884 chat text edit control
     void* field_888;              // +0x888 child slot
     void* field_88c;              // +0x88C child slot
-    C_pnl_lst* list_890;          // +0x890 chat history list
+    TListPanel* list_890;          // +0x890 chat history list
     void* field_894;              // +0x894 child slot
-    T51E7F0Entry* entry_898;      // +0x898 vote entry shape
+    TShape* entry_898;      // +0x898 vote entry shape
     int players_89c[8];           // +0x89C per-row player index
     int voter_8bc[8];             // +0x8BC per-row player index (0 = no vote)
     unsigned long created_8dc;    // +0x8DC creation time (timeGetTime)
@@ -46,7 +47,7 @@ public:
     int status_a48;                // +0xA48 status value returned through out
     unsigned int time_a4c;        // +0xA4C last vote-row refresh time
 
-    C_vt6203EC* D_45BDA0(int flags);
+    TRIBE_Dialog_Vote* D_45BDA0(int flags);
     int User_45BDC0(unsigned msg, int player);    // 0x45BDC0 slot +0x64
     int CountHumans_45BE30();     // 0x45BE30 players in state 2
     int CountVoters_45BE60();     // 0x45BE60
@@ -55,9 +56,9 @@ public:
     void RefreshRows_45BFD0();                // 0x45BFD0 per-row latency text
     void SetVote_45C2F0(int player, int state);     // 0x45C2F0
     void Close_45C880();          // 0x45C880
-    int Notify_45CBA0(C_vt621F6C* who, int a2, int a3, int a4); // 0x45CBA0 button notify
+    int Notify_45CBA0(TPanel* who, int a2, int a3, int a4); // 0x45CBA0 button notify
     int ChatEdit_Inline_45CBA0(int a2);      // inlined chat-edit branch of 0x45CBA0
-    int VoteButtons_Inline_45CBA0(C_vt621F6C* who, int a2); // inlined button branch
+    int VoteButtons_Inline_45CBA0(TPanel* who, int a2); // inlined button branch
     int CanSave_45C6E0(char* buffer, int* out);   // 0x45C6E0 can-save status
     int IsHostOrCandidate_45C790();         // 0x45C790 host/candidate test
     void DrawRows_45CD80();              // 0x45CD80 draw the vote rows

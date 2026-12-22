@@ -117,7 +117,7 @@ C_vt6288B8_543310::C_vt6288B8_543310(void* unit, void* type, T543310Target* targ
 // 0x5433C0 — five-argument constructor wrapper with constant defaults +0x40..+0x54.
 extern char g_vt_6288B8f;
 MATCH_FUNC(0x5433C0)
-C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, S589AF0* a2, float a3, float a4, float a5)
+TRIBE_Action_Hunt* TRIBE_Action_Hunt::Init_5433C0(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     // Store order found by hill-climbing over all 12 stores (VC6's scheduler
     // reorders `this` stores freely; source order only steers it).
@@ -143,7 +143,7 @@ C_vt6288B8* C_vt6288B8::Init_5433C0(int a1, S589AF0* a2, float a3, float a4, flo
 #include "sim/Ta4098D0.hpp"
 extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 MATCH_FUNC(0x543420)
-void C_vt6288B8::Save_543420(int file)
+void TRIBE_Action_Hunt::Save_543420(int file)
 {
     Save_4098D0(file);
     sub_4BEBD0(file, &f40, 4);
@@ -157,17 +157,17 @@ void C_vt6288B8::Save_543420(int file)
 // 0x543480 — slot 7 (sub-action finished): keep the unit's task in step;
 // on success re-target a same-owner work object (state 8), else state 4/3.
 MATCH_FUNC(0x543480)
-void C_vt6288B8::Done_543480(unsigned char ok)
+void TRIBE_Action_Hunt::Done_543480(unsigned char ok)
 {
     if (actor_08->attribute_type_held_4c != task_30->resIn_14)
         actor_08->Set_52B330(task_30->resIn_14, 0);
     if (ok) {
-        C_vt61CE24* t = ((C_vt61CE24*)target_10);
+        RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         if (t) {
-            C_vt61CE24* r = t;
-            if (t->master_08->type_04 == 0x50 && ((C_vt627428*)t)->field_1c4)
-                r = ((C_vt627428*)t)->field_1c4;
-            C_vt61CE24* u = actor_08;
+            RGE_Action_Object* r = t;
+            if (t->master_08->type_04 == 0x50 && ((TRIBE_Building_Object*)t)->field_1c4)
+                r = ((TRIBE_Building_Object*)t)->field_1c4;
+            RGE_Action_Object* u = actor_08;
             if (t->owner_0c == u->owner_0c
                 && (r->master_08->id_10 == ((T6288B8Master*)u->master_08)->work_id_108
                     || r->master_08->id_10 == ((T6288B8Master*)u->master_08)->work_id_10a)
@@ -207,7 +207,7 @@ void C_vt6288B8::Done_543480(unsigned char ok)
 // WIP: 123 instructions differ (was 156; permute: if->ternary Note_170 call, return->break in case 6/10, comm swap owner !=, parens around range/size/f48, temp tmp1 o->y_3c; cleaned ternary parens and f48 paren; kept range/size parens and tmp1 for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 66/70 = codegen: the original cross-jumps repeated `slot +0x5C(0xC/0xD)` fail returns and the `+0x3D = 1, 0x405F00, 0x409E10` tail into shared blocks; ours keeps copies; call targets otherwise in the same order
 WIP_FUNC(0x543560)
-void C_vt6288B8::SetState_543560(unsigned char s)
+void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 {
     T6288B8MoveObj* mv;
     subActions_34->Clear_4058C0();
@@ -227,7 +227,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         else if (((T6288B8Master*)actor_08->master_08)->work_id_108 == -1)
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, -1);
         else {
-            C_vt61CE24* o = ((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
+            RGE_Action_Object* o = ((T6288B8Arr*)actor_08->owner_0c->list_78)->Find_49A6F0(
                 ((T6288B8Master*)actor_08->master_08)->work_id_108, ((T6288B8Master*)actor_08->master_08)->work_id_10a,
                 actor_08->world_x_38, actor_08->world_y_3c, 1, 2, actor_08);
             o ? actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, o->id_04) : actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x265, f40, 0);
@@ -259,8 +259,8 @@ void C_vt6288B8::SetState_543560(unsigned char s)
     }
     case 4: {
         timer_2C = 0;
-        C_vt61CE24* t;
-        t = ((C_vt61CE24*)target_10);
+        RGE_Action_Object* t;
+        t = ((RGE_Action_Object*)target_10);
         if (!t) {
             SetState_4015F0(0xd);
             return;
@@ -277,12 +277,12 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             }
             range = 1.5f;
         }
-        mv = new T6288B8MoveObj(actor_08, ((C_vt61CE24*)target_10), range, M_544960());
+        mv = new T6288B8MoveObj(actor_08, ((RGE_Action_Object*)target_10), range, M_544960());
         goto queue;
     }
     case 12: {
         timer_2C = 0;
-        T6288B8Attack* a = new T6288B8Attack(actor_08, ((C_vt61CE24*)target_10), M_544960(), ((int)task_30->procGfx_38), 0,
+        T6288B8Attack* a = new T6288B8Attack(actor_08, ((RGE_Action_Object*)target_10), M_544960(), ((int)task_30->procGfx_38), 0,
             ((T6288B8Master*)actor_08->master_08)->f134, *(float*)&((T6288B8Master*)actor_08->master_08)->f158,
             ((T6288B8Master*)actor_08->master_08)->w144, ((T6288B8Master*)actor_08->master_08)->w14a);
         if (!a) {
@@ -295,13 +295,13 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         return;
     }
     case 6: {
-        C_vt61CE24* t = ((C_vt61CE24*)target_10);
+        RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         if (t && t->master_08->id_10 == 0x252 && t->object_state_48 <= 2) {
             if (t->owner_0c != actor_08->owner_0c) {
                 SetState_4015F0(0xc);
                 break;
             }
-            C_vt61CE24* o;
+            RGE_Action_Object* o;
             if (f48 != -1)
                 o = actor_08->owner_0c->world_8c->GetObject_5EA420(f48);
             else
@@ -336,9 +336,9 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             SetState_4015F0(0xa);
             return;
         }
-        t = ((C_vt61CE24*)target_10);
+        t = ((RGE_Action_Object*)target_10);
         if (t && t->master_08->id_10 == 0x252) {
-            C_vt61CE24* u = actor_08;
+            RGE_Action_Object* u = actor_08;
             float dx = u->world_x_38 - t->world_x_38;
             float dy = u->world_y_3c - t->world_y_3c;
             if (dx < 0.0f)
@@ -361,12 +361,12 @@ void C_vt6288B8::SetState_543560(unsigned char s)
         return;
     }
     case 10: {
-        C_vt61CE24* t = ((C_vt61CE24*)target_10);
+        RGE_Action_Object* t = ((RGE_Action_Object*)target_10);
         w4c = 0;
         f50 = t->world_x_38;
         f54 = t->world_y_3c;
         actor_08->Turn_48CC70(t, 0, 0);
-        C_vt61CE24* u = actor_08;
+        RGE_Action_Object* u = actor_08;
         short id = u->master_08->id_10;
         if (id == 0x250)
             u->SetGraphic_52A380(((T6288B8Gfx*)u->owner_0c->world_8c->sprites_44)->f35bc);
@@ -384,7 +384,7 @@ void C_vt6288B8::SetState_543560(unsigned char s)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         return;
     case 8: {
-        C_vt61CE24* u;
+        RGE_Action_Object* u;
         u = actor_08;
         if (u->attribute_amount_held_44 > 0.0f) {
             if (!target2_14) {
@@ -447,8 +447,8 @@ void C_vt6288B8::SetState_543560(unsigned char s)
 // after case 4's Vat(4); SP5 keeps the copies and puts it after case 7's
 // Vat(8). Tried return-0 arms instead of break (worse, 1939).
 #ifndef MATCHED_NATIVE
-class C_vt62C1E0;
-extern C_vt62C1E0* g_6645c4;
+class TRIBE_Game;
+extern TRIBE_Game* g_6645c4;
 #define T543ED0_P4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define T543ED0_P16(p) T543ED0_P4(p##a) T543ED0_P4(p##b) T543ED0_P4(p##c) T543ED0_P4(p##d)
 class T543ED0Unit;
@@ -465,7 +465,7 @@ public:
     char pad_04[0x78 - 4];
     T543ED0Arr* arr_78;           // +0x78
     char pad_7c[0x8c - 0x7c];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0xa8 - 0x90];
     float* attr_a8;               // +0xA8
     int M_48F970();
@@ -538,7 +538,7 @@ public:
     virtual void Idle_2EC();  // +0x2EC
     virtual char Turn_2F0(T543ED0Unit* t, float x, float y);  // +0x2F0
     int id_04;                    // +0x04
-    C_vt620C7C* master_08;     // +0x08
+    RGE_Master_Action_Object* master_08;     // +0x08
     T543ED0Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
@@ -574,7 +574,7 @@ public:
     int target2_id_1c;            // +0x1C
     float x_20, y_24, z_28;       // +0x20
     float timer_2c;               // +0x2C
-    S589AF0* type_30;         // +0x30
+    RGE_Task* type_30;         // +0x30
     T543ED0List* actions_34;      // +0x34
     char pad_38[0x40 - 0x38];
     int f40;                      // +0x40
@@ -917,9 +917,9 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
 // 0x544960 — the type's +0x40 value while the unit works on this task with a
 // positive work rate, else its +0x34 value.
 MATCH_FUNC(0x544960)
-int C_vt6288B8::M_544960()
+int TRIBE_Action_Hunt::M_544960()
 {
-    S589AF0* t = task_30;
+    RGE_Task* t = task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == actor_08->attribute_type_held_4c
         && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
@@ -928,7 +928,7 @@ int C_vt6288B8::M_544960()
 
 // 0x544990 — vtable +0x2C: code 1 when the player's 0x48F970 is set, else 2.
 MATCH_FUNC(0x544990)
-int C_vt6288B8::Stop_544990()
+int TRIBE_Action_Hunt::Stop_544990()
 {
     if (!actor_08->owner_0c->Get_48F970()) {
         SetState_4015F0(2);
@@ -951,7 +951,7 @@ public:
     float carry_44;               // +0x44
 };
 MATCH_FUNC(0x5449D0)
-int C_vt6288B8::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
+int TRIBE_Action_Hunt::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
 {
     if (o) {
         U5449D0Obj* u = (U5449D0Obj*)actor_08;
@@ -963,11 +963,11 @@ int C_vt6288B8::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
             *(int*)&this->timer_2C = 0;
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
             return 1;
         }
-        SetTarget_402960((C_vt61CE24*)o);
+        SetTarget_402960((RGE_Action_Object*)o);
         SetTarget2_409B50(0);
         SetState_4015F0(4);
         return 1;
@@ -982,7 +982,7 @@ int C_vt6288B8::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
 
 // 0x544AB0 — slot 21 (set target): base 0x409AD0, then reset the counters.
 MATCH_FUNC(0x544AB0)
-void C_vt6288B8::SetTarget_544AB0(C_vt61CE24* t)
+void TRIBE_Action_Hunt::SetTarget_544AB0(RGE_Action_Object* t)
 {
     Hook_409AD0(t);
     f44 = 0;
@@ -1026,7 +1026,7 @@ public:
     virtual float Value_13C();                                     // +0x13C
     int id_04;                    // +0x04
     M401930* master_08;     // +0x08
-    C_vt622368* owner_0c;       // +0x0C
+    RGE_Player* owner_0c;       // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[4];
@@ -1042,7 +1042,7 @@ static inline int Seen_544AE0(int id)
     return 0;
 }
 MATCH_FUNC(0x544AE0)
-void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
+void TRIBE_Action_Hunt::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
 {
     if (u == (T544AE0Unit*)target_10)
         g_7409D4 = 0;
@@ -1057,7 +1057,7 @@ void C_vt6288B8::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
     int y = (int)u->y_3c;
     int y0 = y - 3;
     int y1 = y + 3;
-    C_vt6213C0* map = u->owner_0c->world_8c->map_34;
+    RGE_Map* map = u->owner_0c->world_8c->map_34;
     if (x0 < 0)
         x0 = 0;
     if (y0 < 0)

@@ -24,7 +24,7 @@ typedef int (__cdecl* TScan1_51FA70)(void* f, char* fmt, short* a);
 typedef int (__cdecl* TScan5_51FA70)(void* f, char* fmt, int* res, char* name, short* p, short* c, short* pl);
 #pragma intrinsic(strcat)
 MATCH_FUNC(0x51FA70)
-C_cluster_51FB60* C_cluster_51FB60::InitText_51FA70(void* f, short id)
+RGE_Sound* RGE_Sound::InitText_51FA70(void* f, short id)
 {
 #ifndef MATCHED_NATIVE
     id_0c = id;
@@ -49,7 +49,7 @@ C_cluster_51FB60* C_cluster_51FB60::InitText_51FA70(void* f, short id)
 
 // 0x51FB60 — load from the data file (constructor body).
 MATCH_FUNC(0x51FB60)
-C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)
+RGE_Sound* RGE_Sound::Init_51FB60(int fd, int a2)
 {
 #ifndef MATCHED_NATIVE
     sub_4BE980(fd, &id_0c, 2);
@@ -77,7 +77,7 @@ C_cluster_51FB60* C_cluster_51FB60::Init_51FB60(int fd, int a2)
 // 0x51FCB0 — release every item's wave and the item table.
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x51FCB0)
-void C_cluster_51FB60::Free_51FCB0()
+void RGE_Sound::Free_51FCB0()
 {
     playDelay_00 = 0;
     if (items_04) {
@@ -100,7 +100,7 @@ void C_cluster_51FB60::Free_51FCB0()
 // probability and filters).
 extern void __cdecl sub_4BEBD0(int fd, void* data, int size);
 MATCH_FUNC(0x51FD20)
-void C_cluster_51FB60::Save_51FD20(int fd)
+void RGE_Sound::Save_51FD20(int fd)
 {
     sub_4BEBD0(fd, &id_0c, 2);
     sub_4BEBD0(fd, &playDelay_00, 2);
@@ -120,7 +120,7 @@ void C_cluster_51FB60::Save_51FD20(int fd)
 // 0x51FDD0 — recreate every item's wave for sound system a2 (none when 0).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x51FDD0)
-void C_cluster_51FB60::Reload_51FDD0(int a2)
+void RGE_Sound::Reload_51FDD0(int a2)
 {
     for (int i = 0; i < count_02; i++) {
         C_cluster_520720* w = items_04[i].wave_1c;
@@ -139,7 +139,7 @@ void C_cluster_51FB60::Reload_51FDD0(int a2)
 #endif
 
 MATCH_FUNC(0x51FEB0)
-void C_cluster_51FB60::Release_51FEB0(unsigned long now)
+void RGE_Sound::Release_51FEB0(unsigned long now)
 {
     if (count_02 > 0 && cache_08 > 0) {
         for (int i = 0; i < count_02; i++) {
@@ -165,7 +165,7 @@ class TWavePlay51F { public: int Play_520A80(char a1); };
 // 0x51FF10 — pick an item by weighted random among those matching the civ /
 // player filters, set its pan and volume and play it (mode 2: don't restart).
 MATCH_FUNC(0x51FF10)
-void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, short player)
+void RGE_Sound::Play_51FF10(int mode, int pan, int volume, short civ, short player)
 {
 #ifndef MATCHED_NATIVE
     if (g_7407cc)
@@ -202,7 +202,7 @@ void C_cluster_51FB60::Play_51FF10(int mode, int pan, int volume, short civ, sho
 // 0x520030 — pick an item by weighted random (no civ / player filter);
 // 0 when the chosen item has no wave.
 MATCH_FUNC(0x520030)
-TSoundItem51F* C_cluster_51FB60::Pick_520030()
+TSoundItem51F* RGE_Sound::Pick_520030()
 {
 #ifndef MATCHED_NATIVE
     short n = count_02;
@@ -223,7 +223,7 @@ TSoundItem51F* C_cluster_51FB60::Pick_520030()
 
 // 0x5200A0 — stop every item wave that is still playing.
 MATCH_FUNC(0x5200A0)
-void C_cluster_51FB60::Stop_5200A0()
+void RGE_Sound::Stop_5200A0()
 {
     if (count_02 > 0) {
         for (int i = 0; i < count_02; i++) {

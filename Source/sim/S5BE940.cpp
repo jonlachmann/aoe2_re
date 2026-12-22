@@ -144,7 +144,7 @@ typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, int a);
 class T5BE0A0Master { public: virtual void V00(); virtual void V04(); virtual void V08();
     virtual void V0C(); virtual void V10(); virtual void V14(); virtual void V18(); virtual void V1C();
     virtual void V20();
-    virtual char Make_24(C_vt62B5A0* p, float x, float y, int a, int b, int c, int d, int e, int f,
+    virtual char Make_24(TRIBE_Player* p, float x, float y, int a, int b, int c, int d, int e, int f,
                          int g, int h, int i);   // +0x24
     int pad_04[0x34 / 4 - 1];
     float size_34;                // +0x34
@@ -158,18 +158,18 @@ class T5BE0A0AI { public: virtual void V00(); virtual void V04(); virtual void V
     virtual void Freeze_54(int on);   // +0x54
 };
 MATCH_FUNC(0x5BE0A0)
-char S5BE940::Execute_5BE0A0(C_vt62D238* world)
+char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
 {
     TB5Obj* units[300];
     char buf[100];
     TB5Obj* obj = 0;
-    C_vt62B5A0* p1 = 0;
-    C_vt62B5A0* p2 = 0;
+    TRIBE_Player* p1 = 0;
+    TRIBE_Player* p2 = 0;
     int count = 0;
     int i;
     float x, y, fx, fy;
-    if (!Valid_5BEC70(world, (C_vt61CE24**)units, &count, (C_vt61CE24**)&obj,
-                      (C_vt622368**)&p1, (C_vt622368**)&p2))
+    if (!Valid_5BEC70(world, (RGE_Action_Object**)units, &count, (RGE_Action_Object**)&obj,
+                      (RGE_Player**)&p1, (RGE_Player**)&p2))
         return 1;
     switch (type_4) {
     case 1:
@@ -179,13 +179,13 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         p1->tech_102c->Research_5904DD((short)tech_30);
         return 1;
     case 3: {
-        if (p1 != (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())
+        if (p1 != (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840())
             return 1;
         if (stringId_34 >= 0)
             g_664524->AddLine_422A80(0, g_6645c4->GetStringStatic_020(stringId_34), -1, 0);
         else
             g_664524->AddLine_422A80(0, (char*)field_6c, -1, 0);
-        C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+        TSound_Driver* snd = g_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
         ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
@@ -199,9 +199,9 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         return 1;
     }
     case 4: {
-        if (p1 != (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840())
+        if (p1 != (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840())
             return 1;
-        C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+        TSound_Driver* snd = g_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
         ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
@@ -226,10 +226,10 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
             units[i]->Lock_2DC(1);
         return 1;
     case 8:
-        ((S5BFCC0*)((C_vt62C9CC*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(1);
+        ((S5BFCC0*)((TRIBE_World*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(1);
         return 1;
     case 9:
-        ((S5BFCC0*)((C_vt62C9CC*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(0);
+        ((S5BFCC0*)((TRIBE_World*)world)->obj_298)->Get_5C06B0(triggerIndex_40)->SetState_5BFB50(0);
         return 1;
     case 10:
         p1->M_5A10E0(aiGoal_0c);
@@ -281,7 +281,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
                 }
             } else if (t == 0x46) {
                 u->Set_52C120();
-                C_vt62B5A0* o = u->owner_0c;
+                TRIBE_Player* o = u->owner_0c;
                 o->Forward_4AB020(o->player_id, u->id_04, 0x2d1, u->id_04, o->player_id,
                     (float)locX_44, (float)locY_48, 0, 1.0f, 1, 0, 0x64);
             }
@@ -290,7 +290,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
     case 18:
         for (i = 0; i < count; i++) {
             units[i]->Give_4C(p2);
-            if (p2 == (C_vt62B5A0*)g_6645c4->CurrentPlayer_41F840()) {
+            if (p2 == (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840()) {
                 if (units[i]->proto_08->type_04 != 0x50 || units[i]->f_1c4 == 0) {
                     g_6645c4->PlaySound_4222C0(0x26, 0, 0);
                     C_vt62C7CC* v = (C_vt62C7CC*)g_6645c4->slot_011();
@@ -303,12 +303,12 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
     case 19: {
         fx = (float)locX_44;
         fy = (float)locY_48;
-        ((C_vt61E8A0*)g_6645c4->world_41C->sim_68)->SendPatrol_43E0C0((TCmdObj**)units, (short)numSelected_1c, 1,
+        ((RGE_Command*)g_6645c4->world_41C->sim_68)->SendPatrol_43E0C0((TCmdObj**)units, (short)numSelected_1c, 1,
             (int*)&fx, (int*)&fy);
         return 1;
     }
     case 20: {
-        C_scr_game* scr = g_6645c4->field_149c;
+        TRIBE_Screen_Game* scr = g_6645c4->field_149c;
         if (!scr)
             return 1;
         char* text = stringId_34 >= 0 ? g_6645c4->GetStringStatic_020(stringId_34) : (char*)field_6c;
@@ -319,7 +319,7 @@ char S5BE940::Execute_5BE0A0(C_vt62D238* world)
         return 1;
     }
     case 21: {
-        C_scr_game* scr = g_6645c4->field_149c;
+        TRIBE_Screen_Game* scr = g_6645c4->field_149c;
         if (!scr)
             return 1;
         int line = 0;
@@ -445,7 +445,7 @@ void S5BE940::Clear_5BEA30()
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: T5BEA60World
-static inline C_vt62D238* W_5BEA60() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W_5BEA60() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x5BEA60)
 char S5BE940::AddUnit_5BEA60(int id)
 {
@@ -581,12 +581,12 @@ class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cl
 // 2026-12-21 (wave 5): goto-unset forms 52/65/61; `v == -1 && (i == 10 ? !f6c : (i != 11 || !f70))`
 // is 31 but materialises a sete the original does not have (not kept).
 WIP_FUNC(0x5BEC70)
-char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_vt61CE24** obj,
-                           C_vt622368** player1, C_vt622368** player2)
+char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int* count, RGE_Action_Object** obj,
+                           RGE_Player** player1, RGE_Player** player2)
 {
-    C_vt61CE24* o = 0;
-    C_vt622368* p1 = 0;
-    C_vt622368* p2 = 0;
+    RGE_Action_Object* o = 0;
+    RGE_Player* p1 = 0;
+    RGE_Player* p2 = 0;
     char optional = 0;
     int set = 0;
     int n = 0;
@@ -618,12 +618,12 @@ char S5BE940::Valid_5BEC70(C_vt62D238* world, C_vt61CE24** units, int* count, C_
                 switch (i) {
                 case 4:
                     if (v > 0) {
-                        C_vt61CE24** out = units + n;
+                        RGE_Action_Object** out = units + n;
                         char found;
                         int j = 0;
                         do {
                             found = 0;
-                            C_vt61CE24* u = world->GetObject_5EA420(((int*)field_68)[j]);
+                            RGE_Action_Object* u = world->GetObject_5EA420(((int*)field_68)[j]);
                             if (u) {
                                 if (units)
                                     *out = u;

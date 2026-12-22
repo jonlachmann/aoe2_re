@@ -4,10 +4,11 @@
 
 #include "Function.hpp"
 
-class C_vt61CE24;
+class RGE_Action_Object;
 struct S629EF4Notify;   // sim/C_vt629EF4.cpp
 
-class C_vt629EF4 {
+// vtable 0x629EF4 (was C_vt629EF4)
+class TribeBoarUnitAIModule {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
     virtual void m_10(); virtual void m_14(); virtual void m_18(); virtual void m_1C();
@@ -23,7 +24,7 @@ public:
     virtual void m_80(); virtual void m_84(); virtual void m_88();
     virtual int V_8C(float x, float y, float z, float r, int a, int b);   // +0x8C
 
-    C_vt61CE24* unit_04;             // +0x04
+    RGE_Action_Object* unit_04;             // +0x04
     char pad_08[0x30 - 8];
     int field_30;                    // +0x30
     char pad_34[0x9c - 0x34];

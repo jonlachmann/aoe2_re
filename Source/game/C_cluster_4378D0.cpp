@@ -16,7 +16,7 @@ extern void __stdcall sub_5ECE50(void* a1, void* a2);
 
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4378D0)
-C_cluster_4378D0* C_cluster_4378D0::EnumProviders_4378D0()
+TServiceProviderList* TServiceProviderList::EnumProviders_4378D0()
 {
     count_2580 = 0;
     R437990Row* e = rows;
@@ -35,13 +35,13 @@ C_cluster_4378D0* C_cluster_4378D0::EnumProviders_4378D0()
 }
 
 MATCH_FUNC(0x437950)
-int C_cluster_4378D0::GetCount_437950()
+int TServiceProviderList::GetCount_437950()
 {
     return count_2580;
 }
 
 MATCH_FUNC(0x437960)
-int C_cluster_4378D0::Inc_437960()
+int TServiceProviderList::Inc_437960()
 {
     int value = count_2580;
     ++value;
@@ -51,7 +51,7 @@ int C_cluster_4378D0::Inc_437960()
 
 // 0x437970 — record array indexed by dword stride 24.
 MATCH_FUNC(0x437970)
-int* C_cluster_4378D0::Get_437970(int a2)
+int* TServiceProviderList::Get_437970(int a2)
 {
     if (a2 < 0 || a2 > this->count_2580)
         return 0;
@@ -61,7 +61,7 @@ int* C_cluster_4378D0::Get_437970(int a2)
 
 // 0x437990/0x4379E0/0x437A70 — the same 0x60-byte row table (rows 0..+0x2580).
 MATCH_FUNC(0x437990)
-int C_cluster_4378D0::SetName_437990(int i, char* name)
+int TServiceProviderList::SetName_437990(int i, char* name)
 {
     if (i < 0 || i > count_2580)
         return 0;
@@ -71,7 +71,7 @@ int C_cluster_4378D0::SetName_437990(int i, char* name)
 
 // Out-of-range rows fall back to row 0.
 MATCH_FUNC(0x4379E0)
-G4379E0 C_cluster_4378D0::GetGuid_4379E0(int i)
+G4379E0 TServiceProviderList::GetGuid_4379E0(int i)
 {
     if (i >= 0 && i <= count_2580)
         return *rows[i].guid_50;
@@ -81,14 +81,14 @@ G4379E0 C_cluster_4378D0::GetGuid_4379E0(int i)
 // Family 0x437A40/0x437AA0: a table of 96-byte entries from +0x50 with two dword
 // fields (entry+0 -> +0x50, entry+0xC -> +0x5C). Bounded by field_2580.
 MATCH_FUNC(0x437A40)
-void C_cluster_4378D0::SetGuid_437A40(int i, int v)
+void TServiceProviderList::SetGuid_437A40(int i, int v)
 {
     if (i >= 0 && i <= count_2580)
         rows[i].guid_50 = (G4379E0*)v;
 }
 
 MATCH_FUNC(0x437A70)
-int C_cluster_4378D0::GetUsable_437A70(int i)
+int TServiceProviderList::GetUsable_437A70(int i)
 {
     if (i >= 0 && i <= count_2580)
         return rows[i].usable_5c;
@@ -96,7 +96,7 @@ int C_cluster_4378D0::GetUsable_437A70(int i)
 }
 
 MATCH_FUNC(0x437AA0)
-void C_cluster_4378D0::SetUsable_437AA0(int i, int v)
+void TServiceProviderList::SetUsable_437AA0(int i, int v)
 {
     if (i >= 0 && i <= count_2580)
         rows[i].usable_5c = v;
@@ -119,18 +119,18 @@ MATCH_FUNC(0x437AD0)
 int __stdcall Cb_437AD0(void* guid, char* name, int major, int minor, void* ctx)
 {
     IUnknown437AD0* dp;
-    int n = ((C_cluster_4378D0*)ctx)->GetCount_437950();
-    ((C_cluster_4378D0*)ctx)->SetName_437990(n, name);
-    ((C_cluster_4378D0*)ctx)->SetGuid_437A40(n, (int)guid);
+    int n = ((TServiceProviderList*)ctx)->GetCount_437950();
+    ((TServiceProviderList*)ctx)->SetName_437990(n, name);
+    ((TServiceProviderList*)ctx)->SetGuid_437A40(n, (int)guid);
     if (sub_5ECE4A(guid, &dp, 0) == 0)
     {
-        ((C_cluster_4378D0*)ctx)->SetUsable_437AA0(n, 1);
+        ((TServiceProviderList*)ctx)->SetUsable_437AA0(n, 1);
         dp->Release();
-        ((C_cluster_4378D0*)ctx)->Inc_437960();
+        ((TServiceProviderList*)ctx)->Inc_437960();
         return 1;
     }
-    ((C_cluster_4378D0*)ctx)->SetUsable_437AA0(n, 0);
-    ((C_cluster_4378D0*)ctx)->Inc_437960();
+    ((TServiceProviderList*)ctx)->SetUsable_437AA0(n, 0);
+    ((TServiceProviderList*)ctx)->Inc_437960();
     return 1;
 }
 #endif

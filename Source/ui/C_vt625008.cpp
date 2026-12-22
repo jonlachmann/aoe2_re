@@ -29,8 +29,8 @@ public:
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
-    void M_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void M_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -39,18 +39,18 @@ class C_vt625008_4EAB30 : public TScr4EAB30 {
 public:
     C_vt625008_4EAB30();
     void Fill_4EAF20();
-    C_vt621F6C* f_7e4;            // +0x7E4 title
-    C_vt621F6C* f_7e8;            // +0x7E8 caption
-    C_pnl_lst* f_7ec;             // +0x7EC game list
-    C_vt621F6C* f_7f0;            // +0x7F0 scroll bar
-    C_pnl_btn* f_7f4;             // +0x7F4 load
-    C_pnl_btn* f_7f8;             // +0x7F8 cancel
-    C_pnl_btn* f_7fc;             // +0x7FC delete
+    TPanel* f_7e4;            // +0x7E4 title
+    TPanel* f_7e8;            // +0x7E8 caption
+    TListPanel* f_7ec;             // +0x7EC game list
+    TPanel* f_7f0;            // +0x7F0 scroll bar
+    TButtonPanel* f_7f4;             // +0x7F4 load
+    TButtonPanel* f_7f8;             // +0x7F8 cancel
+    TButtonPanel* f_7fc;             // +0x7FC delete
 };
 MATCH_FUNC(0x4EAB30)
 C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
 {
-    C_vt621F6C* list[4];
+    TPanel* list[4];
     *(void**)this = &g_vt_625008;
     f_7e4 = 0;
     f_7e8 = 0;
@@ -76,7 +76,7 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
         return;
     if (!CreateList_4A5230(this, &f_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&f_7f0, f_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f0, f_7ec, 0x14))
         return;
     f_7f0->SetHelp_4A21B0(0x7670, -1);
     if (!M_4A3D40(this, &f_7f4, 0xfa1, 0, 0x5a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
@@ -87,7 +87,7 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
         return;
     f_7f4->SetHelp_4A21B0(0x7531, -1);
     f_7f8->SetHelp_4A21B0(0x7532, -1);
-    C_pnl_btn* b = f_7f8;
+    TButtonPanel* b = f_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -119,7 +119,7 @@ public:
     void Other_4eae70();
 };
 MATCH_FUNC(0x4EAE50)
-C_vt625008* C_vt625008::D_4EAE50(int flags)
+TRIBE_Screen_Load_Saved_Game* TRIBE_Screen_Load_Saved_Game::D_4EAE50(int flags)
 {
     ((Td4eae70*)this)->Other_4eae70();
     if (flags & 1)
@@ -182,7 +182,7 @@ extern "C" long __cdecl sub_5FEB15(const char* spec, T4EAF20Find* fd);   // _fin
 extern "C" int __cdecl sub_5FEBDF(long h, T4EAF20Find* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 MATCH_FUNC(0x4EAF20)
-void C_vt625008::Fill_4EAF20()
+void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
 {
     char name[0x104];
     T4EAF20Find fd;
@@ -215,7 +215,7 @@ void C_vt625008::Fill_4EAF20()
 
 // 0x4EB080 — slot +0x64 (WM_USER): message 0x17CA shows message box 0x2337.
 MATCH_FUNC(0x4EB080)
-int C_vt625008::Msg_4EB080(unsigned a4, int a5)
+int TRIBE_Screen_Load_Saved_Game::Msg_4EB080(unsigned a4, int a5)
 {
     if (a4 == 0x17ca)
         MessageBoxId_4A5CE0(0x2337, 0, 0x1c2, 0x64, 1);
@@ -239,7 +239,7 @@ public:
 };
 #pragma intrinsic(strcpy, strcmp)
 MATCH_FUNC(0x4EB0B0)
-int C_vt625008::Notify_4EB0B0(C_vt621F6C* who, int code, int id1, int id2)
+int TRIBE_Screen_Load_Saved_Game::Notify_4EB0B0(TPanel* who, int code, int id1, int id2)
 {
     char path[0x100];
     char file[0x104];

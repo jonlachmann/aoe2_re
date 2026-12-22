@@ -548,10 +548,10 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     sprintf(text, GetString_4A2180(0x3ee), g_64d4b0);
     M_4A4830(this, &field_7fc, text, 0x186, 0x1fb, 0x195, 0x5a, 10, 0, 0, 1);
     M_4A66F0(field_7fc);
-    ((C_vt6251E4*)this)->M_4ECF00();
+    ((TRIBE_Screen_Main_Menu*)this)->M_4ECF00();
     BuildResolutionPanel_4ED000();
     BuildPanel948_4ED180();
-    ((C_vt6251E4*)this)->M_4ECF80();
+    ((TRIBE_Screen_Main_Menu*)this)->M_4ECF80();
     BuildOptions_4ED280();
 
     if (!M_4A4830(this, &field_9a0, "", 0x1c2, 5, 0x144, 0x35, 0xb, 0, 0, 1))
@@ -758,7 +758,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
     field_994->Vt_05(0);
     field_998->Vt_05(0);
     field_99c->Vt_05(0);
-    ((C_vt6251E4*)this)->ShowAll_4ED360(0);
+    ((TRIBE_Screen_Main_Menu*)this)->ShowAll_4ED360(0);
     FillServiceList_4F0D70();
 
     M_4A4830(this, &field_8a4, "", 0x1b4, 0x49, 0x152, 0x199, 0xa, 0, 0, 0);
@@ -870,7 +870,7 @@ public:
     void Other_4ed7c0();
 };
 MATCH_FUNC(0x4ECE70)
-C_vt6251E4* C_vt6251E4::D_4ECE70(int flags)
+TRIBE_Screen_Main_Menu* TRIBE_Screen_Main_Menu::D_4ECE70(int flags)
 {
     ((Td4ed7c0*)this)->Other_4ed7c0();
     if (flags & 1)
@@ -881,7 +881,7 @@ C_vt6251E4* C_vt6251E4::D_4ECE70(int flags)
 // 0x4ECE90 — leave the multiplayer session state: comm level 2, free the
 // join list, clear the selection and the game object's mp flags.
 MATCH_FUNC(0x4ECE90)
-void C_vt6251E4::LeaveSession_4ECE90()
+void TRIBE_Screen_Main_Menu::LeaveSession_4ECE90()
 {
     g_664520->UnlinkToLevel_42D020(2);
     session_list_active_a00 = 0;
@@ -971,7 +971,7 @@ public:
 // (+0x10C then +0x120), then the +0xF4 subobject call only when the deep
 // +0x6645C4+0x24 object reports the word +0x8E0 equal to 2.
 MATCH_FUNC(0x4ECF00)
-void C_vt6251E4::M_4ECF00()
+void TRIBE_Screen_Main_Menu::M_4ECF00()
 {
     if (MakePicButton_10C(this, &two_button_check_934, 0x24e, 0x1cd, 0x1c, 0x1c, 0, 0) != 0)
     {
@@ -987,7 +987,7 @@ void C_vt6251E4::M_4ECF00()
 }
 
 MATCH_FUNC(0x4ECF80)
-void C_vt6251E4::M_4ECF80()
+void TRIBE_Screen_Main_Menu::M_4ECF80()
 {
     if (MakePicButton_10C(this, &garrison_check_974, 0x24e, 0x1a7, 0x1c, 0x1c, 0, 0) != 0)
     {
@@ -1006,7 +1006,7 @@ void C_vt6251E4::M_4ECF80()
 // reset the text colour (0x4BBA80: 0xFAFAFA, 0) of the label panels. The
 // +0x938/+0x958 rows and +0x980 are optional; +0x990 is recoloured twice.
 MATCH_FUNC(0x4ED360)
-void C_vt6251E4::ShowAll_4ED360(int a1)
+void TRIBE_Screen_Main_Menu::ShowAll_4ED360(int a1)
 {
     int i;
 
@@ -1243,7 +1243,7 @@ public:
     C_cluster_520120* field_80;       // +0x80
     C_cluster_498E00* field_84;         // +0x84
     char pad_88[0x90 - 0x88];
-    C_cluster_520CE0* field_90;         // +0x90
+    TSound_Driver* field_90;         // +0x90
     char pad_94[0x1c90 - 0x94];
     int field_1c90;               // +0x1C90
 };
@@ -1358,7 +1358,7 @@ public:
     void SetActive_4B9BB0(int a1);
 };
 MATCH_FUNC(0x4EDC60)
-void C_vt6251E4::M_4EDC60(int a1)
+void TRIBE_Screen_Main_Menu::M_4EDC60(int a1)
 {
     ((T4B9BB0*)this)->SetActive_4B9BB0(a1);
 }
@@ -1378,27 +1378,27 @@ public:
 // 0x4EDC70 — main-menu slot: one-shot (0x740694) refresh; restart the
 // music keys when active, hide the +0x7FC object, then the panel base 0x4A1160.
 MATCH_FUNC(0x4EDC70)
-int C_vt6251E4::M_4EDC70()
+int TRIBE_Screen_Main_Menu::M_4EDC70()
 {
     if (*(int*)ADDR(0x740694) != 0)
         return 0;
     *(int*)ADDR(0x740694) = 1;
     if (field_78 != 0)
     {
-        C_vt62C1E0* g = g_6645c4;
+        TRIBE_Game* g = g_6645c4;
         void* obj = g->soundManager_90;
         if (obj != 0)
         {
             int a = g->sound_08;
             int b = g->sound_0C;
-            if (((C_cluster_520CE0*)obj)->IsPlaying_5217F0(a) == 0)
-                ((C_cluster_520CE0*)obj)->Play_5215F0(b);
+            if (((TSound_Driver*)obj)->IsPlaying_5217F0(a) == 0)
+                ((TSound_Driver*)obj)->Play_5215F0(b);
         }
     }
-    C_vt62C1E0* gm = g_6645c4;
+    TRIBE_Game* gm = g_6645c4;
     if (*(int*)((char*)field_8f8 + 0x6c) != 0)
         ((T6251Slots*)field_7fc)->Vt_05(0);
-    C_vt62C1E0* gt = g_6645c4;
+    TRIBE_Game* gt = g_6645c4;
     if (gt->field_200 == 0)
         gt->Hook_421EC0();
     if (menu_mode_c24 == 1 && field_c25 != 0)
@@ -1408,7 +1408,7 @@ int C_vt6251E4::M_4EDC70()
             RefreshSessions_4EDD40();
     }
     *(int*)ADDR(0x740694) = 0;
-    return ((C_pnl_pic*)this)->M_4A1160();
+    return ((TPicturePanel*)this)->M_4A1160();
 }
 
 // 0x4EDD40 — refresh the session list of the selected service: create the
@@ -1418,7 +1418,7 @@ int C_vt6251E4::M_4EDC70()
 // selection, or show string 0x2403. Returns whether the list is valid.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EDD40)
-int C_vt6251E4::RefreshSessions_4EDD40()
+int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
 {
     int ok;
     char sel[0x80];
@@ -1534,7 +1534,7 @@ int C_vt6251E4::RefreshSessions_4EDD40()
 #include "ui/C_vt624614.hpp"
 extern double __cdecl CpuSpeed_4BD830();
 MATCH_FUNC(0x4EE0A0)
-int C_vt6251E4::Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift)
+int TRIBE_Screen_Main_Menu::Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift)
 {
     char buf[100];
     if (ctrl)
@@ -1558,7 +1558,7 @@ int C_vt6251E4::Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift)
             return 1;
         case 'C':
             M_4EE2D0();
-            new C_vt624614();
+            new TRIBE_Screen_Credits();
             SCREENS->SetCurrentPanel_49F770("Credits Screen", 0);
             SCREENS->DestroyPanel_49F960("Main Menu");
             return 1;
@@ -1570,7 +1570,7 @@ int C_vt6251E4::Key_4EE0A0(int key, int a2, int alt, int ctrl, int shift)
 MATCH_FUNC(0x4EE340)
 int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
 {
-    C_cluster_520CE0* sub = APP340->field_90;
+    TSound_Driver* sub = APP340->field_90;
     int musicVol = 0;
     int i;
 
@@ -1840,7 +1840,7 @@ base:
 #include "ui/C_vt621F6C_views.hpp"
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4EEC90)
-int C_vt6251E4::OptionsPanel_4EEC90()
+int TRIBE_Screen_Main_Menu::OptionsPanel_4EEC90()
 {
     T6251Ctl* list[10];
     title_8fc->SetTextId_F8(0x2522);
@@ -1862,7 +1862,7 @@ int C_vt6251E4::OptionsPanel_4EEC90()
     void* snd = g_6645c4->music_84;
     slider_904->SetPos_4B8B20(snd ? *(int*)((char*)snd + 0x254) / -100 : 99);
     void* mus = g_6645c4->soundSystem_80;
-    slider_900->SetPos_4B8B20(mus ? ((C_vt621F6C*)mus)->Get_4A2060() / -100 : 99);
+    slider_900->SetPos_4B8B20(mus ? ((TPanel*)mus)->Get_4A2060() / -100 : 99);
     SetHelp_4A6520((T6251Btn*)list_988, 0x7972, -1);
     SetHelp_4A6520((T6251Btn*)add_name_btn_994, 0x7973, -1);
     SetHelp_4A6520((T6251Btn*)change_name_btn_998, 0x7974, -1);
@@ -1898,7 +1898,7 @@ int C_vt6251E4::OptionsPanel_4EEC90()
 // 0x2545, id 0x795E) as the only tab stop and redraw.
 extern "C" long __cdecl sub_5FEB15(const char* spec, void* fd);   // _findfirst
 MATCH_FUNC(0x4EEFC0)
-int C_vt6251E4::ZonePanel_4EEFC0()
+int TRIBE_Screen_Main_Menu::ZonePanel_4EEFC0()
 {
     T6251Ctl* list;
     char fd[0x118];
@@ -1928,14 +1928,14 @@ int C_vt6251E4::ZonePanel_4EEFC0()
 #include "ui/C_pnl_lst.hpp"
 #include "gfx/T464FD0.hpp"
 MATCH_FUNC(0x4EF0D0)
-void C_vt6251E4::FillNameList_4EF0D0()
+void TRIBE_Screen_Main_Menu::FillNameList_4EF0D0()
 {
     if (menu_mode_c24 != 7)
         return;
     list_988->Clear_4BD5E0();
     int sel;
     char** names;
-    T464FD0* prof = g_6645c4->playerProfile_1C;
+    RGE_Game_Info* prof = g_6645c4->playerProfile_1C;
     names = 0;
     int n = prof->Names_464E10(&names, &sel);
     if (!n) {
@@ -1994,7 +1994,7 @@ static inline int Usable_4EF220(T6251Ctl* c)
 }
 
 MATCH_FUNC(0x4EF220)
-int C_vt6251E4::Setup_4EF220()
+int TRIBE_Screen_Main_Menu::Setup_4EF220()
 {
     T6251Ctl* list[10];
     char path[100];
@@ -2100,10 +2100,10 @@ have_scn:
 // its place. Help strings, service notify (0x4EE340), tab ring, redraw.
 #ifndef MATCHED_NATIVE
 #include "game/C_cluster_438F10.hpp"
-extern C_cluster_438F10* g_66450c;
+extern TSavedGameList* g_66450c;
 extern char g_662be0[];
 MATCH_FUNC(0x4EF780)
-int C_vt6251E4::MultiplayerPanel_4EF780()
+int TRIBE_Screen_Main_Menu::MultiplayerPanel_4EF780()
 {
     T6251Ctl* list[10];
     char name[0x104];
@@ -2176,7 +2176,7 @@ found:
 // +0x854..+0x85C in a column at x=0x1DC (strings 0x242E/0x242F/0x2431, ids
 // 0xB..0xD, help 0x7986..0x7988) as the tab order, focus +0x854, redraw.
 MATCH_FUNC(0x4EFB00)
-int C_vt6251E4::EditorPanel_4EFB00()
+int TRIBE_Screen_Main_Menu::EditorPanel_4EFB00()
 {
     T6251Ctl* list[12];
     title_8fc->SetTextId_F8(0x2520);
@@ -2210,7 +2210,7 @@ int C_vt6251E4::EditorPanel_4EFB00()
 // +0x9A0 and +0x8F4; the +0x854 list control is placed at (0x212, 0x22A, 0xF0,
 // 0x28), labelled 0x2523, configured, shown and reset; then 0x4ED630(1).
 MATCH_FUNC(0x4EFCA0)
-void C_vt6251E4::AboutPanel_4EFCA0()
+void TRIBE_Screen_Main_Menu::AboutPanel_4EFCA0()
 {
     about_text_9a4->SetTextId_F8(0x2524);
     about_text_9a4->SetActive_14(1);
@@ -2238,7 +2238,7 @@ void C_vt6251E4::AboutPanel_4EFCA0()
 // the GetNames inline wrapper, and a function defined before it in the TU
 // (as the only function in a TU, VC6 copies the EH epilogue into every exit).
 MATCH_FUNC(0x4EFD70)
-void C_vt6251E4::SetMode_4EFD70(int mode)
+void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
 {
     if (APP->field_1c->Get_5BFBF0() == -1
         && (mode == 0 || mode == 1 || mode == 5 || mode == 7))
@@ -2704,7 +2704,7 @@ class T4F0D70Reg { public: char* ReadString_4BE010(int a1, char* key); };
 #include <string.h>
 inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &b, sizeof(G4F0D70)); }
 MATCH_FUNC(0x4F0D70)
-void C_vt6251E4::FillServiceList_4F0D70()
+void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
 {
     int sel;
     int count;
@@ -2792,9 +2792,9 @@ int T6251Pic::M_4B8040(int a1, void* a2, int a3, int a4, int a5, int a6,
             }
         }
         if (f->field_204 == 0)
-            ((C_pnl_pic*)this)->FreePicture_4B83D0();
+            ((TPicturePanel*)this)->FreePicture_4B83D0();
     }
-    ((C_TRIBE_Screen_Options*)this)->Setup_4A0460(a1, (int)a2, a3, a4, a5, a6, 0);
+    ((TRIBE_Screen_Options*)this)->Setup_4A0460(a1, (int)a2, a3, a4, a5, a6, 0);
     return 1;
 }
 #pragma function(strlen)
@@ -2879,7 +2879,7 @@ extern void __cdecl sub_4EE2D0();
 // the service list, +0x854[0] unless +0x2C8, +0x8E8, +0x858, +0x85C and
 // +0x860 when active.
 MATCH_FUNC(0x4F0F70)
-void C_vt6251E4::SetTabRing_4F0F70(int a1)
+void TRIBE_Screen_Main_Menu::SetTabRing_4F0F70(int a1)
 {
     T6251Ctl* list[10];
     EnableRowButton_4F22F0(submenu_854[0], a1 == 0);
@@ -2910,7 +2910,7 @@ void C_vt6251E4::SetTabRing_4F0F70(int a1)
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4F1010)
-void C_vt6251E4::HostService_4F1010()
+void TRIBE_Screen_Main_Menu::HostService_4F1010()
 {
     field_c25 = 0;
     if (CTL340(service_list_9e8)->M_4BD5A0() == -1)
@@ -2960,7 +2960,7 @@ void C_vt6251E4::HostService_4F1010()
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy)
 MATCH_FUNC(0x4F1280)
-void C_vt6251E4::JoinNamed_4F1280(char* name)
+void TRIBE_Screen_Main_Menu::JoinNamed_4F1280(char* name)
 {
     strcpy(text_c2c, name);
     LeaveSession_4ECE90();
@@ -2984,7 +2984,7 @@ void C_vt6251E4::JoinNamed_4F1280(char* name)
 // selection is -2) to the comm object and continue through 0x4F1C80.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F1390)
-void C_vt6251E4::Join_4F1390(int a1)
+void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
 {
     LeaveSession_4ECE90();
     if (CTL340(service_list_9e8)->M_4BD5A0() != -1) {
@@ -3045,12 +3045,12 @@ struct Alias_4F1440 {
 // call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20).
 enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15, kSymPad4F1440_16, kSymPad4F1440_17, kSymPad4F1440_18, kSymPad4F1440_19 };
 WIP_FUNC(0x4F1440)
-int C_vt6251E4::JoinSession_4F1440()
+int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 {
     char name[500];
     char buf[0x400];
     R439840Hdr hdr;
-    int sel = ((C_pnl_lst*)game_list_8e8)->GetCurLine_4BCE60();
+    int sel = ((TListPanel*)game_list_8e8)->GetCurLine_4BCE60();
     int svc = CTL340(service_list_9e8)->M_4BD5A0();
     if (svc == -1)
         goto ret0;
@@ -3219,7 +3219,7 @@ public:
     char pad[0x1c24];
 };
 MATCH_FUNC(0x4F1C80)
-int C_vt6251E4::HostSavedGame_4F1C80(int a1)
+int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
 {
     T6251Guid cur;
     R439840Hdr hdr;
@@ -3293,7 +3293,7 @@ struct Alias_4F1F50
 };
 #define AL4F1F50(p) ((Alias_4F1F50*)(p))
 MATCH_FUNC(0x4F1F50)
-int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
+int TRIBE_Screen_Main_Menu::Msg_4F1F50(unsigned msg, int wp)
 {
     switch (msg)
     {
@@ -3370,16 +3370,16 @@ int C_vt6251E4::Msg_4F1F50(unsigned msg, int wp)
 #endif
 
 MATCH_FUNC(0x4F2350)
-void C_vt6251E4::M_4F2350()
+void TRIBE_Screen_Main_Menu::M_4F2350()
 {
     sub_4EE2D0();
-    ((C_TRIBE_Screen_Options*)this)->M_4A2280();
+    ((TRIBE_Screen_Options*)this)->M_4A2280();
 }
 
 #include "ui/T4A22A0.hpp"
 extern void __cdecl sub_4EE210();
 MATCH_FUNC(0x4F2370)
-void C_vt6251E4::M_4F2370()
+void TRIBE_Screen_Main_Menu::M_4F2370()
 {
     sub_4EE210();
     ((T4A22A0*)this)->AllOk_4A22A0();

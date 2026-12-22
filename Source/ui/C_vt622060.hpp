@@ -47,17 +47,18 @@ class T4A5230Lst;
 
 // engine: "panel_ez" (scoped strings panel_ez::draw_background etc.)
 class T4A3A50Shape;
-class C_vt622060 : public C_vt621F6C {
+// vtable 0x622060 (was C_vt622060)
+class TEasy_Panel : public TPanel {
 public:
     virtual void slot_61();
     virtual void slot_62();
     virtual void slot_63();
     virtual void slot_64(int w, int h);                       // +0x100 resize to (w, h)
-    virtual int slot_65(C_vt621F6C* parent, void* out, int text, int text2,
+    virtual int slot_65(TPanel* parent, void* out, int text, int text2,
                         int x, int y, int w, int h, int a9, int a10, int a11); // +0x104 (0x4A3D40)
     virtual int slot_66(int a1, int a2, int a3, int a4, int a5, int a6,
                          int a7, int a8, int a9, int a10, int a11);
-    virtual int slot_67(C_vt621F6C* parent, void* out, int x, int y, int w,
+    virtual int slot_67(TPanel* parent, void* out, int x, int y, int w,
                         int h, int font, int id);              // +0x10C (0x4A4010)
     virtual void slot_68();
     virtual void slot_69();
@@ -65,14 +66,14 @@ public:
                         int h, int* fonts, int a10, int a11, int a12, int a13); // +0x118 (0x4A4890)
     virtual int slot_71(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int* a8, int a9, int a10, int a11, int c1, int c2);
-    virtual int slot_72(C_vt621F6C* parent, void* out, int text, int x, int y,
+    virtual int slot_72(TPanel* parent, void* out, int text, int x, int y,
                         int w, int h, int a8, int a9, int a10, int a11); // +0x120 (0x4A4570)
     virtual void slot_73();
     virtual int slot_74(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                          int a8, int a9, int a10, int a11);  // +0x128 (0x4A4830)
     virtual void slot_75();                                   // +0x12C (0x4A4B20)
     virtual void slot_76();                                   // +0x130 (0x4A4CE0)
-    virtual int CreateDropDown_134(C_vt621F6C* parent, void* out, int a3, int a4, int x,
+    virtual int CreateDropDown_134(TPanel* parent, void* out, int a3, int a4, int x,
                         int y, int w, int h, int font);       // +0x134 (0x4A4ED0) create drop-down
 
     int design_w_F8;                 // +0xF8
@@ -80,8 +81,8 @@ public:
     char name_100[0x103];         // +0x100 background picture name (0x4A33C0)
     unsigned char field_203;      // +0x203 terminator
     int bg_id_204;                // +0x204 background picture id
-    T51E7F0Entry* bg_pic_208;      // +0x208 background picture (normal)
-    T51E7F0Entry* bg_pic_alt_20C;      // +0x20C background picture (alternate)
+    TShape* bg_pic_208;      // +0x208 background picture (normal)
+    TShape* bg_pic_alt_20C;      // +0x20C background picture (alternate)
     int palette_210;                // +0x210 cached palette (0x49FB60/0x49FE00)
     char name_214[0x104];         // +0x214 alternate picture name (0x4A38A0)
     int alt_bg_id_318;                // +0x318 alternate picture id
@@ -149,10 +150,10 @@ public:
     void ApplyTextColors_4A66A0(class S4BBA00* a1);   // apply text colours/style to a text panel
     void M_4A66F0(class S4BBA00* a1);   // apply the +0x330 colour pair, style 2
     int M_4A55F0(void* out, void* list, int w);   // slot +0x13C create *out (scroll bar of list, width w) + 0x4BA530 attach
-    int M_4A6730(C_vt621F6C* parent, class C_vt62C064** out, int a3, int a4,
+    int M_4A6730(TPanel* parent, class TRIBE_Panel_Timeline** out, int a3, int a4,
                  int a5, int a6, int c7, int c8, int c9, int c10, int a11,
                  int a12);                              // slot +0x154
-    void Place_4A5BB0(C_vt621F6C* child, int x, int y, int w, int h); // slot +0x158
+    void Place_4A5BB0(TPanel* child, int x, int y, int w, int h); // slot +0x158
     void MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5);   // message box by string id
     void MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5); // message box by text
     void M_4A5D40_alias(char* text, int a2, int a3, int a4, int a5); // 0x4A5D40, second name (keeps 0x4F8000's two civ checks apart)
@@ -205,9 +206,9 @@ public:
                  class T4A5480Owner* owner, int a4, int x, int y, int w,
                  int h);
     void Set_4A64F0();
-    void M_4A6520(C_vt621F6C* child, int id, int a3);
+    void M_4A6520(TPanel* child, int id, int a3);
     int CreateScrollbar_4A5640(int parent, class T4A5640Scroll** out, int a3, int a4,
                  int a5, int x, int y, int w, int h);
-    C_vt622060* D_4A23C0(int flags);   // 0x4A23C0 scalar deleting dtor (slot 0)
+    TEasy_Panel* D_4A23C0(int flags);   // 0x4A23C0 scalar deleting dtor (slot 0)
     void M_4A2F30(int a1);
 };

@@ -19,7 +19,8 @@ class C_tpnl_btn_shape;
 
 class C_cluster_5207B0;
 // engine: tpnl_btn ("tpnl_btn::draw*" asserts in 0x5A6030), a pnl_btn derivative (same layout to +0x2D4)
-class C_tpnl_btn {
+// vtable 0x62B970 (was C_tpnl_btn)
+class TRIBE_Panel_Button {
 public:
     virtual void Delete_00();
     virtual void slot_001();
@@ -187,7 +188,7 @@ public:
     int field_61c;                 // +0x61C
     int field_620;                 // +0x620
 
-    C_tpnl_btn(int area, int parent, int pal, int f0, int f1, int f2, int shape); // 0x5A5C50
+    TRIBE_Panel_Button(int area, int parent, int pal, int f0, int f1, int f2, int shape); // 0x5A5C50
     int Contains_4A1D10(int x, int y);
     int Type_4AFA00();
     int Id_4AFA10();

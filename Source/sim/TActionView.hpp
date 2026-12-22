@@ -13,6 +13,6 @@ struct TActRes {                  // player +0xA8 attribute floats
 
 #include "app/C_vt61CAB4.hpp"   // folded: TActList, T628FE4Sub, T6280B4ActionList, T402AF0List, L403250, V403FC0, T61C800List, T6288B8List, T548870List, T530A20List, T5377F0Acts, Q4015F0, T621518Queue
 
-class S589AF0;           // sim/S589AF0.hpp (RGE task)
+class RGE_Task;           // sim/S589AF0.hpp (RGE task)
 // engine: RGE_Action (base vtable 0x61D2C0)
 #include "app/C_vt61D2C0.hpp"   // folded: TActView

@@ -8,7 +8,7 @@
 #include "sim/TActionView.hpp"
 
 // Unit action 0x629374: the generic action layout (TActView) plus +0x40.
-class C_vt629374 : public C_vt61D2C0 {
+class C_vt629374 : public RGE_Action {
 public:
     int f40;                           // +0x40 owner +0x74 table index
     void SetState_54C850(unsigned char s);   // 0x54C850 slot +0x5C set state

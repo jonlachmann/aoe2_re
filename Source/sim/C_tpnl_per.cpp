@@ -36,7 +36,7 @@ C_tpnl_per_5AC0F0::C_tpnl_per_5AC0F0(int a1, int a2, int a3, int a4, int a5, int
 }
 
 MATCH_FUNC(0x5AC190)
-C_tpnl_per* C_tpnl_per::D_5AC190(int flags)
+TRIBE_Panel_Percent* TRIBE_Panel_Percent::D_5AC190(int flags)
 {
     Dtor_5AC1B0();
     if (flags & 1)
@@ -45,7 +45,7 @@ C_tpnl_per* C_tpnl_per::D_5AC190(int flags)
 }
 
 MATCH_FUNC(0x5AC1B0)
-void C_tpnl_per::Dtor_5AC1B0()
+void TRIBE_Panel_Percent::Dtor_5AC1B0()
 {
     ((T4A03B0*)this)->Init_4A03B0();
 }
@@ -53,7 +53,7 @@ void C_tpnl_per::Dtor_5AC1B0()
 // 0x5AC1C0 — set the percentage (clamped to 0..100) and resize the bar to
 // that share of the full width (0 keeps the full width), then redraw.
 MATCH_FUNC(0x5AC1C0)
-void C_tpnl_per::SetPct_5AC1C0(int pct)
+void TRIBE_Panel_Percent::SetPct_5AC1C0(int pct)
 {
     if (pct < 0)
         pct = 0;
@@ -73,7 +73,7 @@ void C_tpnl_per::SetPct_5AC1C0(int pct)
 // percentage is set and the area locks, a shadow bar then the bar in the
 // background colour; post-draw.
 MATCH_FUNC(0x5AC230)
-void C_tpnl_per::Draw_5AC230()
+void TRIBE_Panel_Percent::Draw_5AC230()
 {
     if (!render_area_20 || !visible_70 || !active_6c)
         return;

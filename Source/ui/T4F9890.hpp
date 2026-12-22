@@ -6,7 +6,7 @@
 
 #include "ui/C_vt6258F8.hpp"
 
-class T4F9890 : public C_vt6258F8 {
+class T4F9890 : public TRIBE_Screen_MP_Setup {
 public:
     void M_4F9890(int id, int player, int arg);
 };

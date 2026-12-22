@@ -9,19 +9,20 @@
 
 // The type-40 action list (vtable 0x62AA3C, made by slot +0x64 0x474260;
 // loader 0x58A160): count entries, each an RGE task (sim/S589AF0.hpp).
-class S589AF0;
+class RGE_Task;
 class TMasterActList {
 public:
     GPTR(void) vtbl;        // +0x00
-    GPTR(GPTR(S589AF0)) items; // +0x04
+    GPTR(GPTR(RGE_Task)) items; // +0x04
     short count;            // +0x08
 
     void Dtor_58A150();
-    void Load_58A160(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    void Load_58A160(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
 };
 
 // engine: RGE_Master_Action_Object (type 40; fields in DAT order, text format 0x652d88)
-class C_vt620C7C : public C_vt621110 {
+// vtable 0x620C7C (was C_vt620C7C)
+class RGE_Master_Action_Object : public RGE_Master_Moving_Object {
 public:
     GPTR(TMasterActList) actions_F8; // +0xF8 action list (world table +0x18C by id)
     short default_task_FC;               // +0xFC first action entry with +4 set
@@ -32,19 +33,19 @@ public:
     short drop_site2_10A;              // +0x10A
     char task_swap_group_10C;               // +0x10C
     char pad_10D[3];
-    GPTR(C_cluster_51FB60) attack_sound_110; // +0x110 sound manager
-    GPTR(C_cluster_51FB60) move_sound_114; // +0x114 sound manager
+    GPTR(RGE_Sound) attack_sound_110; // +0x110 sound manager
+    GPTR(RGE_Sound) move_sound_114; // +0x114 sound manager
     char run_pattern_118;               // +0x118
     char pad_119[3];
 
-    int Copy_473E40(C_vt620C7C* src);
-    int Load_473EE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    int Copy_473E40(RGE_Master_Action_Object* src);
+    int Load_473EE0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     int Read_474050(void* f, int a2, int a3, int a4);
     int Load_474160(int fd, void** tbl, int a3, int a4);
-    C_vt620C7C* Clone_474390();
-    S589AF0* FindAct_474430(int id);
+    RGE_Master_Action_Object* Clone_474390();
+    RGE_Task* FindAct_474430(int id);
     void Save_4745D0(int fd);
-    void Update_474480(C_vt620C7C* src);
+    void Update_474480(RGE_Master_Action_Object* src);
     void Set_474510(float v, char id);
     void Add_474550(float v, int id);
     void Mul_474590(float v, int id);
@@ -53,7 +54,7 @@ public:
     void* MakeActList_474260();
     void* Make_4742C0(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
     int GetAct_474400(short id);
-    C_vt620C7C* D_473CB0(int flags);   // 0x473CB0 scalar deleting dtor
+    RGE_Master_Action_Object* D_473CB0(int flags);   // 0x473CB0 scalar deleting dtor
     void Save_474610(int fd);
 };
 

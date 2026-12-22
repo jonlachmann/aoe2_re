@@ -9,7 +9,8 @@ class TPtList_4A6E60;   // ui/C_cluster_494560.hpp
 struct S62A544Notify;   // sim/C_vt629EF4.cpp
 
 #include "app/C_vt61CE24.hpp"   // folded: S4153Vec, S417A40Pt, S418930Pt, S62A544Pt, Pos55E710, Pt565B80, Int568DA0, T57C830Pt
-class C_vt62A544 {
+// vtable 0x62A544 (was C_vt62A544)
+class TribeSoldierUnitAIModule {
 public:
     virtual void m_00(); virtual void m_04(); virtual void m_08(); virtual void m_0C();
     virtual void V_10(int a, int b, int c, int d, float e, float f, float g, float h, int i, int j, int k);   // +0x10

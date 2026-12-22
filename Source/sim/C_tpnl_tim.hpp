@@ -40,7 +40,8 @@ public:
 extern C_tpnl_tim_App* g_tpnl_tim_6645C4;
 
 // engine: tpnl_tim ("tpnl_tim::draw" in 0x5AC770, "tpnl_tim::render_to_image_buffer" in 0x5ACDD0)
-class C_tpnl_tim : public C_vt621F6C {
+// vtable 0x62BEF0 (was C_tpnl_tim)
+class TRIBE_Panel_Time : public TPanel {
 public:
     struct C_tpnl_tim_Rect { int x, y, w, h; };   // the base +0x90 rect / +0x15C copy
     int font_f8;                   // +0xF8 font
@@ -76,5 +77,5 @@ public:
     void GetRect_5ACC00(C_tpnl_tim_Rect* out);
     void Draw_5AC770();                // 0x5AC770 vtable +0x30 draw
     int Render_5ACDD0();               // 0x5ACDD0 render the text into the image buffer
-    C_tpnl_tim* D_5AC3F0(int flags);   // 0x5AC3F0 scalar deleting dtor
+    TRIBE_Panel_Time* D_5AC3F0(int flags);   // 0x5AC3F0 scalar deleting dtor
 };

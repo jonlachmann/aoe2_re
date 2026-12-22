@@ -11,7 +11,7 @@
 // is what gives its inline `ret 4` on the null path (a `return 0` adds a
 // xor and shares one ret).
 MATCH_FUNC(0x593D30)
-int C_cluster_593D30::ApplyCiv_593D30(C_vt62B5A0* a1)
+int C_cluster_593D30::ApplyCiv_593D30(TRIBE_Player* a1)
 {
     if (!a1)
         return (int)a1;

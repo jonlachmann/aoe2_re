@@ -25,17 +25,18 @@ struct MapTile4BF6B0 {
     char pad_07[0x1c - 7];
 };
 
-class C_cluster_4BF6B0;
+class RGE_RANDOM_MAP_MODULE;
 
 struct GridLink4BF6B0 {
-    C_cluster_4BF6B0* obj;       // +0x00
+    RGE_RANDOM_MAP_MODULE* obj;       // +0x00
     GridLink4BF6B0* next;        // +0x04
 };
 
-class C_cluster_4BF6B0 {
+// was C_cluster_4BF6B0
+class RGE_RANDOM_MAP_MODULE {
 public:
     int field_00;                // +0x00
-    C_cluster_4BF6B0* field_04;                // +0x04
+    RGE_RANDOM_MAP_MODULE* field_04;                // +0x04
     GridLink4BF6B0* children;    // +0x08
     void* map;                   // +0x0C
     MapTile4BF6B0** tiles;       // +0x10 map tile rows (map->Get_47D9E0())
@@ -49,13 +50,13 @@ public:
     int* cells_30;               // +0x30
     GridNode4BF6B0** rows;       // +0x34
 
-    C_cluster_4BF6B0* Init_4BF1C0(int a1, int a2, char a3);
+    RGE_RANDOM_MAP_MODULE* Init_4BF1C0(int a1, int a2, char a3);
     void GetPools_4BF670(int** a1, int** a2, int** a3, GridNode4BF6B0*** a4);
-    C_cluster_4BF6B0* D_4BF280(int flags);
+    RGE_RANDOM_MAP_MODULE* D_4BF280(int flags);
     void D_4BF2A0();
     char Run_4BF310();
-    char AddChild_4BF410(C_cluster_4BF6B0* obj);
-    char Remove_4BF450(C_cluster_4BF6B0* obj);
+    char AddChild_4BF410(RGE_RANDOM_MAP_MODULE* obj);
+    char Remove_4BF450(RGE_RANDOM_MAP_MODULE* obj);
     void InitGrid_4BF4B0();
     void Clear_4BF590();
     void Propagate_4BF5F0();

@@ -7,9 +7,9 @@
 
 #include "Function.hpp"
 
-class C_vt62D238;
-class C_vt61CE24;
-class C_vt622368;
+class RGE_Game_World;
+class RGE_Action_Object;
+class RGE_Player;
 
 class S5BDBD0 {
 public:
@@ -21,9 +21,9 @@ public:
     S5BDBD0* Init_5BD520(int** table, int a2);          // ctor
     S5BDBD0* Load_5BD550(int fd, int** table, int a3);  // load ctor
     void Save_5BD600(int fd);
-    unsigned char Check_5BD640(int time, C_vt62D238* world);  // 0x5BD640 evaluate: 0 / 1 / 2 (invalid)
+    unsigned char Check_5BD640(int time, RGE_Game_World* world);  // 0x5BD640 evaluate: 0 / 1 / 2 (invalid)
     void Init_5BDBD0();
     char Set_5BDBF0(int a2, int a3);
-    char Valid_5BDC20(C_vt62D238* world, C_vt61CE24** obj1, C_vt61CE24** obj2,
-                      C_vt622368** player);  // 0x5BDC20 fields set + resolvable
+    char Valid_5BDC20(RGE_Game_World* world, RGE_Action_Object** obj1, RGE_Action_Object** obj2,
+                      RGE_Player** player);  // 0x5BDC20 fields set + resolvable
 };

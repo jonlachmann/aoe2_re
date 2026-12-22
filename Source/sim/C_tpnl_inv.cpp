@@ -73,7 +73,7 @@ public:
     C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player);
     virtual void vslot_00();
     void SetPlayer_5A70E0(void* p);
-    T51E7F0Entry* field_f8;       // +0xF8 "resico.shp"
+    TShape* field_f8;       // +0xF8 "resico.shp"
     int field_fc;                 // +0xFC player
     int field_100[7];             // +0x100 cached resources
     unsigned long field_11c;      // +0x11C
@@ -88,7 +88,7 @@ public:
     char field_13d;               // +0x13D
     char pad_13e[2];
     int rect_140[5][4];           // +0x140 row rects
-    T51E7F0Entry* field_190;      // +0x190 "pocap.shp"
+    TShape* field_190;      // +0x190 "pocap.shp"
 };
 extern C_tpnl_inv_5A68A0* g_75fc5c;
 MATCH_FUNC(0x5A68A0)
@@ -122,12 +122,12 @@ C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
         return;
     }
     SetPlayer_5A70E0(player);
-    field_f8 = new T51E7F0Entry("resico.shp", 0xc648);
+    field_f8 = new TShape("resico.shp", 0xc648);
     if (field_f8 && !field_f8->valid_14) {
         delete field_f8;
         field_f8 = 0;
     }
-    field_190 = new T51E7F0Entry("pocap.shp", 0xcf0a);
+    field_190 = new TShape("pocap.shp", 0xcf0a);
     if (field_190 && !field_190->valid_14) {
         delete field_190;
         field_190 = 0;
@@ -141,9 +141,9 @@ class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
 public:
     ~C_tpnl_inv_5A6AC0();
     virtual void vslot_00();
-    T51E7F0Entry* field_f8;       // +0xF8
+    TShape* field_f8;       // +0xF8
     char pad_fc[0x190 - 0xfc];
-    T51E7F0Entry* field_190;      // +0x190
+    TShape* field_190;      // +0x190
 };
 MATCH_FUNC(0x5A6AC0)
 C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
@@ -191,7 +191,7 @@ C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 // continue guards / `xoff = xoff - 0x43` / `+= -0x43` / unsigned i / do-while: 73..74. C2 still
 // strength-reduces xoff + K into a second IV in every form.
 WIP_FUNC(0x5A6B60)
-void C_tpnl_inv::Draw_5A6B60()
+void TRIBE_Panel_Inven::Draw_5A6B60()
 {
 #ifndef MATCHED_NATIVE
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
@@ -293,7 +293,7 @@ void C_tpnl_inv::Draw_5A6B60()
 // shadow text at +0x12C then the main text at +0x128, then SetRect the row's
 // 16-byte rect at +0x140 + a1*4.
 MATCH_FUNC(0x5A6E80)
-void C_tpnl_inv::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
+void TRIBE_Panel_Inven::DrawRow_5A6E80(int a1, int a2, int a3, char a4, int a5, int a6)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x14];
@@ -328,7 +328,7 @@ struct VT5A6AA0 {
     void (__stdcall *slot_20)(int a1);
 };
 MATCH_FUNC(0x5A6A80)
-C_tpnl_inv* C_tpnl_inv::D_5A6A80(int flags)
+TRIBE_Panel_Inven* TRIBE_Panel_Inven::D_5A6A80(int flags)
 {
     ((Td5a6ac0*)this)->Other_5a6ac0();
     if (flags & 1)
@@ -336,7 +336,7 @@ C_tpnl_inv* C_tpnl_inv::D_5A6A80(int flags)
     return this;
 }
 MATCH_FUNC(0x5A6AA0)
-void C_tpnl_inv::M_5A6AA0(int a1, int a2)
+void TRIBE_Panel_Inven::M_5A6AA0(int a1, int a2)
 {
     this->text_color_128 = a1;
     this->shadow_color_12c = a2;
@@ -347,7 +347,7 @@ void C_tpnl_inv::M_5A6AA0(int a1, int a2)
 // 4..7) with a player, toggle the blink phase every 750 ms and, every +0x120
 // ms, re-read the player's resources and redraw when any changed.
 MATCH_FUNC(0x5A6F90)
-int C_tpnl_inv::HandleIdle_5A6F90()
+int TRIBE_Panel_Inven::HandleIdle_5A6F90()
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -396,7 +396,7 @@ int C_tpnl_inv::HandleIdle_5A6F90()
 // 0x5A70E0 — set the tracked player at +0xFC, refresh the cached resource
 // values, then ask the base panel to redraw through v_020 (+0x20 vtable).
 MATCH_FUNC(0x5A70E0)
-void C_tpnl_inv::SetPlayer_5A70E0(void* p)
+void TRIBE_Panel_Inven::SetPlayer_5A70E0(void* p)
 {
     player_fc = (C_tpnl_inv_Player*)p;
     Refresh_5A7100();
@@ -407,7 +407,7 @@ void C_tpnl_inv::SetPlayer_5A70E0(void* p)
 // resource record seven times (the binary keeps each reload, no cached base)
 // into +0x100..+0x118; no player clears the path.
 MATCH_FUNC(0x5A7100)
-void C_tpnl_inv::Refresh_5A7100()
+void TRIBE_Panel_Inven::Refresh_5A7100()
 {
     if (player_fc == 0)
         return;
@@ -426,7 +426,7 @@ void C_tpnl_inv::Refresh_5A7100()
 // player's +0xA8 float record) into *text via the localized 0x1d4ee.. ids,
 // then sets *flag = -1 and returns 1.
 MATCH_FUNC(0x5A7180)
-char C_tpnl_inv::HelpAt_5A7180(char** text, int* flag, int x, int y)
+char TRIBE_Panel_Inven::HelpAt_5A7180(char** text, int* flag, int x, int y)
 {
     if (active_6c == 0)
         return 0;
@@ -458,7 +458,7 @@ char C_tpnl_inv::HelpAt_5A7180(char** text, int* flag, int x, int y)
 // Matched (wave 11): plain if/else with `blink_13c = 1; break;` in the loop and one
 // trailing SetRedraw_20(1); the two byte uses of 1 put the constant in edx.
 MATCH_FUNC(0x5A72E0)
-void C_tpnl_inv::SetRowFlag_5A72E0(unsigned int a1, char a2)
+void TRIBE_Panel_Inven::SetRowFlag_5A72E0(unsigned int a1, char a2)
 {
     unsigned char* p = &row_on_130[a1 & 0xff];
     unsigned char v0 = *p;
@@ -484,7 +484,7 @@ void C_tpnl_inv::SetRowFlag_5A72E0(unsigned int a1, char a2)
 // row under the point (0x5A73C0 with the game's +0xB48 mode) gives the help
 // id (0 when none); the page is the mode, the rest is cleared. Returns 1.
 MATCH_FUNC(0x5A7340)
-int C_tpnl_inv::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int* id, char* flag, int a8)
+int TRIBE_Panel_Inven::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int* id, char* flag, int a8)
 {
 #ifdef MATCHED_NATIVE
     return 0;
@@ -508,12 +508,12 @@ int C_tpnl_inv::GetHelp_5A7340(int x, int y, int* help, int* a4, int* page, int*
 // otherwise, and 0 when no row is hit.
 #include "ui/C_pnl_lst.hpp"   // folded: S4A1D50Fwd
 MATCH_FUNC(0x5A73C0)
-int C_tpnl_inv::RowAt_5A73C0(int x, int y, int a3)
+int TRIBE_Panel_Inven::RowAt_5A73C0(int x, int y, int a3)
 {
     int i = 0;
     int* rect = (int*)((char*)this + 0x140);
     for (; i < 5; i++, rect += 4) {
-        if (((C_pnl_lst*)this)->M_4A1D50(x, y, rect)) {
+        if (((TListPanel*)this)->M_4A1D50(x, y, rect)) {
             if (a3)
                 return i + 0xa8c1;
             return i + 0xa4d9;

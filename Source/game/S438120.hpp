@@ -5,14 +5,15 @@
 #include "Function.hpp"
 
 class S4BEF50;
-class C_global_66451C;
+class TCommunications_Handler;
 
-class S438120 {
+// was S438120
+class TCommSpeedControl {
 public:
     char pad_00[0x100];
     S4BEF50* turnTimer_100;           // +0x100
     S4BEF50* frameTimer_104;           // +0x104
-    C_global_66451C* comm_108;   // +0x108 the comm object
+    TCommunications_Handler* comm_108;   // +0x108 the comm object
     char pad_10c[0x118 - 0x10c];
     int field_118;                // +0x118 set by 0x438620
     int buf_11c;                // +0x11C
@@ -49,7 +50,7 @@ public:
     char text_564[0xd64 - 0x564]; // +0x564 settings summary (0x4382F0)
     char tmp_d64[0x1168 - 0xd64]; // +0xD64 sprintf scratch (0x4382F0)
 
-    S438120* Init_438120(C_global_66451C* a1);
+    TCommSpeedControl* Init_438120(TCommunications_Handler* a1);
     void Destroy_4382B0();
     char* Summary_4382F0();
     void SetPlayerSpeed_438550(unsigned int player, unsigned char a2, unsigned char a3);
@@ -70,7 +71,7 @@ public:
     int Latency_438910(unsigned int player); // 0x438910 [mD]
     char* MeOptimalText_438A00();               // 0x438A00 [mD]
     char* BufText_438A40(int player);     // 0x438A40 [mD]
-    S438120* LatencyText_438950();            // 0x438950 [mD]
+    TCommSpeedControl* LatencyText_438950();            // 0x438950 [mD]
     char* PlrSpeedText_438AA0();               // 0x438AA0 [mD]
     int OptimalBuf_438B80();                 // 0x438B80 [mD]
     int OptimalGran_438C10();                 // 0x438C10 [mD]

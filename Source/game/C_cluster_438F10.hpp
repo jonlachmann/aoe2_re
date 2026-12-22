@@ -87,7 +87,8 @@ struct R439840Hdr {
     int field_e44;                // +0xE44
 };
 
-class C_cluster_438F10 {
+// was C_cluster_438F10
+class TSavedGameList {
 public:
     char pad_00[0xE54];
     R438F10* records_E54;           // +0xE54 0x20-stride record array

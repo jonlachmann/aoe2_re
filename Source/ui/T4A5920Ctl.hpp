@@ -5,7 +5,7 @@
 #pragma once
 
 class T4A5920Shape;           // ui/C_pnl_pic.cpp (0x51EB40 frame size)
-class T51E7F0Entry;           // ui/T51E7F0Entry.hpp
+class TShape;           // ui/T51E7F0Entry.hpp
 
 class T4A5920Ctl {
 public:
@@ -49,5 +49,5 @@ public:
     void M_4B81A0(int a1, int a2);
     void SetFrame_4B8440(int a1);
     void M_4B84A0(int a1, int a2, int a3);
-    void M_4B84F0(T51E7F0Entry* pic);
+    void M_4B84F0(TShape* pic);
 };

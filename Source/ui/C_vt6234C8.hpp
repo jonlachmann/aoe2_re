@@ -5,7 +5,8 @@
 
 #include "Function.hpp"
 
-class C_vt6234C8 {
+// vtable 0x6234C8 (was C_vt6234C8)
+class TRIBE_Dialog_Object_List {
 public:
     virtual void Delete_00(int flags);   // +0x00 scalar deleting dtor (0x4BD990)
     virtual void slot_01();
@@ -111,7 +112,7 @@ public:
     char* records_824;              // +0x824 0x66-byte name records
     char** names_828;             // +0x828 copied names
 
-    C_vt6234C8(char* title);      // 0x4BD970 ctor (0x82C bytes)
+    TRIBE_Dialog_Object_List(char* title);      // 0x4BD970 ctor (0x82C bytes)
     int Setup_4BD9B0(int a1, int a2, int a3, int a4, int a5);
     void Destroy_4BDB20();              // 0x4BDB20 dtor body
     short Sel_4BDBB0();           // slot +0x164
@@ -121,6 +122,6 @@ public:
     void Sort_4BDDE0();
     void FindCurrent_4BDE00();
     short CurrentId_4BDE70();
-    C_vt6234C8* Init_4BD970(int a1);   // 0x4BD970 ctor: base 0x44B980, vptr 0x6234C8
-    C_vt6234C8* D_4BD990(int flags);   // 0x4BD990 scalar deleting dtor
+    TRIBE_Dialog_Object_List* Init_4BD970(int a1);   // 0x4BD970 ctor: base 0x44B980, vptr 0x6234C8
+    TRIBE_Dialog_Object_List* D_4BD990(int flags);   // 0x4BD990 scalar deleting dtor
 };

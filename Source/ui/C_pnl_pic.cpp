@@ -6,7 +6,7 @@ extern int (__cdecl *g_61C3C8)();
 // one-shot state are present, dispatching by the +0xF1 mode, then scan the
 // +0x5C chain for the first object whose slot +0x4C reports success.
 MATCH_FUNC(0x4A1160)
-int C_vt621F6C::M_4A1160()
+int TPanel::M_4A1160()
 {
     if (active_6c != 0 && mouse_action_f0 == 1)
     {
@@ -34,7 +34,7 @@ int C_vt621F6C::M_4A1160()
 // counter (wrapping at +0x224), drive slot +0x20 with one and stamp the clock
 // into +0x22C; then forward the same-object 0x4A1160 update.
 MATCH_FUNC(0x4B8510)
-void C_pnl_pic::Tick_4B8510()
+void TPicturePanel::Tick_4B8510()
 {
     if (animate_21c != 0)
     {
@@ -58,7 +58,7 @@ void C_pnl_pic::Tick_4B8510()
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.
 MATCH_FUNC(0x4B88B0)
-int C_pnl_pic::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
+int TPicturePanel::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14, int a15)
 {
@@ -74,7 +74,7 @@ int C_pnl_pic::Setup_4B88B0(int a1, int a2, int a3, int a4, int a5, int a6,
 // 0x4B8A80 — recompute the display geometry slots from the current +0x1B8 mode
 // (1 uses +0x138/+0x18/+0x170/+0x178, otherwise +0x128/+0x14/+0x174/+0x17C).
 MATCH_FUNC(0x4B8A80)
-void C_pnl_pic::UpdateGeometry_4B8A80()
+void TPicturePanel::UpdateGeometry_4B8A80()
 {
     if (field_1b8 == 1)
     {
@@ -143,7 +143,7 @@ void T4A5920Ctl::M_4B81A0(int a1, int a2)
 }
 
 MATCH_FUNC(0x4B81C0)
-int C_pnl_pic::LoadPicture_4B81C0()
+int TPicturePanel::LoadPicture_4B81C0()
 {
     char buf[80];
     FreePicture_4B83D0();
@@ -152,16 +152,16 @@ int C_pnl_pic::LoadPicture_4B81C0()
         if (sub_5FCC80((char*)&fileName_f8, ".slp") != 0)
         {
             sub_5FCE14(buf, "%s", (char*)&fileName_f8);
-            shape_214 = new T51E7F0Entry(buf, resId_1fc);
+            shape_214 = new TShape(buf, resId_1fc);
         }
         else
         {
             sub_5FCE14(buf, "%s.shp", (char*)&fileName_f8);
-            shape_214 = new T51E7F0Entry(buf, resId_1fc);
+            shape_214 = new TShape(buf, resId_1fc);
         }
     }
     if (shape_214 == 0 && resId_1fc != -1)
-        shape_214 = new T51E7F0Entry("", resId_1fc);
+        shape_214 = new TShape("", resId_1fc);
     if (shape_214 == 0)
         return 0;
     if (shape_214->valid_14 != 0)
@@ -439,7 +439,7 @@ void C_cluster_4A9AE0::Draw_4A9F30(TDrawArea* dst, int x, int y, int a4, int a5)
 }
 
 MATCH_FUNC(0x4B83D0)
-void C_pnl_pic::FreePicture_4B83D0()
+void TPicturePanel::FreePicture_4B83D0()
 {
     void* p = picture_210;
     if (p != 0)
@@ -496,7 +496,7 @@ void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
 // sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
 // slot 0x20 with the constant 1.
 MATCH_FUNC(0x4B84F0)
-void C_pnl_pic::M_4B84F0(int v)
+void TPicturePanel::M_4B84F0(int v)
 {
     field_238 = v;
     SetRedraw_20(1);
@@ -514,7 +514,7 @@ public:
                     TDrawArea* area, int a9);
 };
 MATCH_FUNC(0x4B8580)
-void C_pnl_pic::Draw_4B8580()
+void TPicturePanel::Draw_4B8580()
 {
     if (render_area_20 && visible_70 && active_6c)
     {
@@ -526,7 +526,7 @@ void C_pnl_pic::Draw_4B8580()
             if (field_23c == 0)
             {
                 if (field_238)
-                    ((T51E7F0Entry*)field_238)->Draw_51EFF0(render_area_20, 0, 0, 0, 0);
+                    ((TShape*)field_238)->Draw_51EFF0(render_area_20, 0, 0, 0, 0);
                 else if (parent_40)
                     parent_40->DrawBackground_34(clip_rect_24);
             }
@@ -566,7 +566,7 @@ void C_pnl_pic::Draw_4B8580()
 // clear the +0x200/+0x208..+0x240 block (keeping +0x204 = 1), write the
 // 0x622D6C vtable pointer, set the +0xF2 mode byte to 2 and +0x1FC to -1.
 MATCH_FUNC(0x4B7F20)
-C_pnl_pic* C_pnl_pic::Init_4B7F20()
+TPicturePanel* TPicturePanel::Init_4B7F20()
 {
     this->Hook_4A0270();
     field_204 = 1;
@@ -623,7 +623,7 @@ public:
     void Other_4b7ff0();
 };
 MATCH_FUNC(0x4B7FD0)
-C_pnl_pic* C_pnl_pic::D_4B7FD0(int flags)
+TPicturePanel* TPicturePanel::D_4B7FD0(int flags)
 {
     ((Td4b7ff0*)this)->Other_4b7ff0();
     if (flags & 1)
@@ -637,7 +637,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 #ifdef MATCHED_NATIVE
     *(int*)this = 0x622D6C;
 #endif
-    ((C_pnl_pic*)this)->FreePicture_4B83D0();
+    ((TPicturePanel*)this)->FreePicture_4B83D0();
 #ifdef MATCHED_NATIVE
     ((T4A03B0*)this)->Other_4A03B0();
 #endif
@@ -648,7 +648,7 @@ C_pnl_pic_4B7FF0::~C_pnl_pic_4B7FF0()
 // inserted at positions 8, 9, 11, 13 and 15; on success store the +0x100/
 // +0x104 pair from the middle arguments and return 1, otherwise return 0.
 MATCH_FUNC(0x4B9D80)
-int C_pnl_pic::Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
+int TPicturePanel::Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
                         int a7, int a8, int a9, int a10, int a11, int a12,
                         int a13, int a14)
 {
@@ -672,7 +672,7 @@ int C_pnl_pic::Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6,
 MATCH_FUNC(0x4AF510)
 #pragma intrinsic(strlen)
 #pragma intrinsic(strcpy)
-int C_pnl_pic::SetText_4AF510_4AF510(__int16 a2, char* Source)
+int TPicturePanel::SetText_4AF510_4AF510(__int16 a2, char* Source)
 {
     if (((int*)this)[a2 + 105])
     {
@@ -719,7 +719,7 @@ int C_pnl_pic::SetText_4AF510_4AF510(__int16 a2, char* Source)
 // 0x4AF720 — set state a1's text from string-table id stringId: look it up
 // into a 256-byte buffer through 0x4A2140, then hand it to 0x4AF510.
 MATCH_FUNC(0x4AF720)
-int C_pnl_pic::SetTextId_4AF720_4AF720(__int16 a1, int stringId)
+int TPicturePanel::SetTextId_4AF720_4AF720(__int16 a1, int stringId)
 {
     char buf[256];
     Hook_4A2140(stringId, buf, 256);

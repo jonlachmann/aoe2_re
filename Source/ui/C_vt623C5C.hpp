@@ -25,11 +25,11 @@ public:
     int GetRect_5D4190(int* x0, int* y0, int* x1, int* y1, int sort);
 };
 
-class C_vt623C5C : public C_vt621F6C {
+class C_vt623C5C : public TPanel {
 public:
     int field_f8;                 // +0xF8
     S5D40F0View* view_fc;         // +0xFC
-    C_vt621F6C* panel_100;        // +0x100
+    TPanel* panel_100;        // +0x100
     C_cluster_4AF870* obj_104;         // +0x104
     C_cluster_4AF870* object_list_btn_108;         // +0x108
     C_cluster_4AF870* obj_10c;         // +0x10C
@@ -37,10 +37,10 @@ public:
     C_cluster_4AF870* obj_114;         // +0x114
     C_cluster_4AF870* obj_118;         // +0x118
     C_cluster_4AF870* obj_11c;         // +0x11C
-    C_vt6234C8* dialog_120;       // +0x120 object/terrain list dialog
+    TRIBE_Dialog_Object_List* dialog_120;       // +0x120 object/terrain list dialog
 
     int Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift);   // slot +0xBC
-    int Notify_4CCBB0(C_vt621F6C* who, int code, int id1, int id2);   // slot +0xC4
+    int Notify_4CCBB0(TPanel* who, int code, int id1, int id2);   // slot +0xC4
     void SelectTool_4CD0F0(int a1, int a2);
     void Draw_4CD220();           // slot +0x30
     C_vt623C5C* D_4CCAD0(int flags);   // 0x4CCAD0 scalar deleting dtor

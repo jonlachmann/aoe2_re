@@ -109,9 +109,9 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 extern int g_66BDAC;
 extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
 typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
-static inline C_vt62D238* W44EF90() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W44EF90() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x44EF90)
-int C_vt61FEAC::Notify_44EF90(C_vt621F6C* who, int code, int a3, int a4)
+int C_vt61FEAC::Notify_44EF90(TPanel* who, int code, int a3, int a4)
 {
 #define CLOSE44EF90() \
             g_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \

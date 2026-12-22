@@ -6,7 +6,7 @@
 // 0x542A50 — three-argument constructor wrapper with type word 0x69.
 extern char g_vt_6287CC;
 MATCH_FUNC(0x542A50)
-C_vt6287CC* C_vt6287CC::Init_542A50(int a1, int a2)
+TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542A50(int a1, int a2)
 {
     Init_4095A0(a1, a2, 1);
     *(void**)this = &g_vt_6287CC;
@@ -55,10 +55,10 @@ C_vt6287CC_542A80::C_vt6287CC_542A80(int unit, int type, T542A80Target* target)
 // 0x542B00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6287CCf;
 MATCH_FUNC(0x542B00)
-C_vt6287CC* C_vt6287CC::Init_542B00(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Heal* TRIBE_Action_Heal::Init_542B00(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     *(void**)this = &g_vt_6287CCf;
     this->actionType_04 = 0x69;
     this->targetX_20 = a3;
@@ -71,7 +71,7 @@ C_vt6287CC* C_vt6287CC::Init_542B00(int a1, int a2, float a3, float a4, float a5
 // 0x14 / 0x16 / 0x35 keeps the code, anything else -> code 4.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x542B40)
-void C_vt6287CC::Activate_542B40(char a)
+void TRIBE_Action_Heal::Activate_542B40(char a)
 {
     if (target_10) {
         short c = target_10->master_08->cls_16;
@@ -95,18 +95,18 @@ class T542B80Master { public: char pad_00[0x18]; int task_18; };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 class T542B80Move3 {
 public:
-    T542B80Move3(C_vt61CE24* unit, float x, float y, float z, int a5, int a6);
+    T542B80Move3(RGE_Action_Object* unit, float x, float y, float z, int a5, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T542B80Move {
 public:
-    T542B80Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T542B80Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 MATCH_FUNC(0x542B80)
-void C_vt6287CC::SetState_542B80(unsigned char s)
+void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
 {
     subActions_34->Clear_4058C0();
     state_0c = s;
@@ -128,13 +128,13 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
     }
     case 4: {
         targetX_20 = (target_10)->world_x_38;
-        targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
+        targetY_24 = ((RGE_Static_Object*)((RGE_Action_Object*)target_10))->world_y_3c;
         targetZ_28 = (target_10)->world_z_40;
         float range = 0.1f;
-        T542B80Res* r = ((T542B80Player*)((C_vt627094*)actor_08)->owner_0c)->res_a8;
+        T542B80Res* r = ((T542B80Player*)((RGE_Static_Object*)actor_08)->owner_0c)->res_a8;
         if (r->range_168 != 0.0f)
             range = r->range_168;
-        T542B80Move* a = new T542B80Move(actor_08, ((C_vt61CE24*)target_10), range, ((int)task_30->moveGfx_34));
+        T542B80Move* a = new T542B80Move(actor_08, ((RGE_Action_Object*)target_10), range, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -145,7 +145,7 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
     }
     case 6:
         targetX_20 = (target_10)->world_x_38;
-        targetY_24 = ((C_vt627094*)((C_vt61CE24*)target_10))->world_y_3c;
+        targetY_24 = ((RGE_Static_Object*)((RGE_Action_Object*)target_10))->world_y_3c;
         targetZ_28 = (target_10)->world_z_40;
         actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
         return;
@@ -167,14 +167,14 @@ void C_vt6287CC::SetState_542B80(unsigned char s)
 // world dt * type rate * +0x30 rate * attribute 0x59 (slot +0x94: 1 done ->
 // 3, 2 full -> report, state 2). 13 reports 0x1F9/0x25B, state 2, ret 3.
 #ifndef MATCHED_NATIVE
-class C_vt61CE24;
+class RGE_Action_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T542E00World
 class T542E00Res { public: char pad_000[0x164]; float rate_164; float range_168; };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_vt621200.hpp"   // folded: T542E00Master
 #include "app/C_vt61CE24.hpp"   // folded: T542E00Obj
 MATCH_FUNC(0x542E00)
-char C_vt6287CC::Update_542E00()
+char TRIBE_Action_Heal::Update_542E00()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) {
         SetTarget_402960(0);
@@ -183,12 +183,12 @@ char C_vt6287CC::Update_542E00()
     }
     if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && (((C_vt61CE24*)target_10)->object_state_48 != 2 || target_10->hp_30 < 0.5f)) {
+    if (target_10 && (((RGE_Action_Object*)target_10)->object_state_48 != 2 || target_10->hp_30 < 0.5f)) {
         SetTarget_402960(0);
         SetState_4015F0(3);
         return 0;
     }
-    if (target_10 && !actor_08->owner_0c->IsSelf_4AAEE0(((C_vt61CE24*)target_10)->owner_0c->player_id)) {
+    if (target_10 && !actor_08->owner_0c->IsSelf_4AAEE0(((RGE_Action_Object*)target_10)->owner_0c->player_id)) {
         SetState_4015F0(1);
         actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x25b, 0, 0);
         return 4;
@@ -231,11 +231,11 @@ char C_vt6287CC::Update_542E00()
             SetState_4015F0(3);
             break;
         }
-        if (actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0))
+        if (actor_08->Turn_48CC70(((RGE_Action_Object*)target_10), 0, 0))
             SetState_4015F0(7);
         break;
     case 7: {
-        C_vt61CE24* t = (C_vt61CE24*)target_10;
+        RGE_Action_Object* t = (RGE_Action_Object*)target_10;
         if (!t) {
             SetState_4015F0(3);
             break;
@@ -250,11 +250,11 @@ char C_vt6287CC::Update_542E00()
                 break;
             }
             targetX_20 = target_10->world_x_38;
-            targetY_24 = ((C_vt61CE24*)target_10)->world_y_3c;
+            targetY_24 = ((RGE_Action_Object*)target_10)->world_y_3c;
             targetZ_28 = target_10->world_z_40;
-            actor_08->Turn_48CC70(((C_vt61CE24*)target_10), 0, 0);
+            actor_08->Turn_48CC70(((RGE_Action_Object*)target_10), 0, 0);
         }
-        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((C_vt620C7C*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
+        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
         float m = ((T542E00Res*)actor_08->owner_0c->attrs)->rate_164;
         if (m > 0.0f)
             amount *= m;
@@ -283,10 +283,10 @@ char C_vt6287CC::Update_542E00()
 // 0x543160 — vtable +0x34: follow target t (kept when already moving to it
 // in state 4/6/7): aim at its position, then vtable +0x1C(1).
 MATCH_FUNC(0x543160)
-int C_vt6287CC::Work_543160(C_vt61CE24* t, float x, float y, float z)
+int TRIBE_Action_Heal::Work_543160(RGE_Action_Object* t, float x, float y, float z)
 {
     if (t) {
-        if (t == ((C_vt61CE24*)target_10) && (state_0c == 4 || state_0c == 6 || state_0c == 7))
+        if (t == ((RGE_Action_Object*)target_10) && (state_0c == 4 || state_0c == 6 || state_0c == 7))
             return 1;
         SetTarget_402960(t);
         targetX_20 = t->world_x_38;

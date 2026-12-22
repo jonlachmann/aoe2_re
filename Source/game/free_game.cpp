@@ -65,7 +65,7 @@ extern Vector3 g_667958_43E7F0[0x200];
 // remove loop went with it). The own counters n/j/k and the `i++` between the two stores of each
 // edge are still needed (the earlier wave notes are in git history).
 MATCH_FUNC(0x43E7F0)
-void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, C_vt61CE24* obj,
+void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_Action_Object* obj,
                         int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
 {
     float half = step * 0.5f;
@@ -236,7 +236,7 @@ extern int g_669158[];            // id scratch list for 0x43E7F0
 extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
 extern int g_66d9cc[];            //   ids
 #include "ui/C_vt621200.hpp"   // folded: T43FAC0Master
-static inline C_vt62D238* W43FAC0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W43FAC0() { return g_6645c4->world_41C; }
 static inline float Spacing43FAC0(C_vt620A64* g) { return g->spacing_118; }
 // Through a local: the copy goes fld/fstp (0x4400F0's step), not mov.
 static inline float SpacingCopy43FAC0(C_vt620A64* g) { float s = g->spacing_118; return s; }
@@ -266,13 +266,13 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 // address-taken lo/hi (passed to 0x43E7F0); the original has no such edge.
 // Wrapping lo..end in a block: worse (4).
 WIP_FUNC(0x43FAC0)
-void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t, S43F8C0* out,
+void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, RGE_Action_Object* t, S43F8C0* out,
                                  T43FAC0Path* path, float range)
 {
     int i;
     if (!grp || !ids || n <= 0 || !t)
         return;
-    C_vt61CE24* lead = W43FAC0()->GetObject_5EA420(ids[0]);
+    RGE_Action_Object* lead = W43FAC0()->GetObject_5EA420(ids[0]);
     if (!lead)
         return;
     float ratio = g_61c584 / (float)n;
@@ -326,7 +326,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
     } else {
         int found = 0;
         for (i = 0; i < n; i++) {
-            C_vt61CE24* u = W43FAC0()->GetObject_5EA420(ids[i]);
+            RGE_Action_Object* u = W43FAC0()->GetObject_5EA420(ids[i]);
             if (u) {
                 Vector3* p = &u->Position_407CB0();
                 c.x += p->x;
@@ -371,8 +371,8 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, C_vt61CE24* t,
         grp->Sort_46FCC0(ids, n);
         int nsorted = g_66d9c8;
         for (int k = 0; k < nsorted; k++) {
-            C_vt62D238* w = g_6645c4->world_41C;
-            C_vt61CE24* u = w->GetObject_5EA420(g_66d9cc[k]);
+            RGE_Game_World* w = g_6645c4->world_41C;
+            RGE_Action_Object* u = w->GetObject_5EA420(g_66d9cc[k]);
             if (u) {
                 int best = -1;
                 float best_d = 3.4028235e38f;
@@ -433,7 +433,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     if (!grp || !tgt || !grp->form_F0 || !&T4400F0Fn::Get_440730 || grp == tgt)
         return;
     int* gi = grp->ids_D8;
-    C_vt61CE24* lead = W43FAC0()->GetObject_5EA420(gi[0]);
+    RGE_Action_Object* lead = W43FAC0()->GetObject_5EA420(gi[0]);
     float z0 = Spacing43FAC0(tgt) * tgt->form_F0->cols_14 * -0.5f;
     Vector3 lo;
     lo.x = (0.5f - tgt->form_F0->rows_18) * Spacing43FAC0(tgt);
@@ -499,8 +499,8 @@ void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
     grp->Sort_46FCC0(gids, grp->count_D0);
     int nsorted = g_66d9c8;
     for (int k = 0; k < nsorted; k++) {
-        C_vt62D238* w = g_6645c4->world_41C;
-        C_vt61CE24* u = w->GetObject_5EA420(g_66d9cc[k]);
+        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Action_Object* u = w->GetObject_5EA420(g_66d9cc[k]);
         if (u) {
             int best = -1;
             float best_d = 3.4028235e38f;
@@ -588,7 +588,7 @@ class C438120 { public: char pad[0x1168]; C438120(void* owner); };
 class C439CB0 { public: char pad[0x7f4]; C439CB0(void* owner); };
 class C423A70 { public: char pad[0x54c]; C423A70(); };
 #include "gfx/C_vt61E948.hpp"   // folded: C440C40
-extern C_vt61E948* g_669558o;
+extern TDebugLog* g_669558o;
 struct Name80 { char s[0x80]; Name80() { strcpy(s, ""); } };
 #endif
 #include "game/S47C4Screen.hpp"
@@ -667,7 +667,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* a = sub_5F8F60(0x7d0);
     void* o7d0 = 0;
     if (a != 0)
-        o7d0 = ((C_cluster_437740*)a)->Init_437100(0x7d0);
+        o7d0 = ((TCommandQueue*)a)->Init_437100(0x7d0);
     *(int*)(self + 0x15e8) = (int)(size_t)o7d0;
 #ifdef MATCHED_NATIVE
     cv_s47_15e8 = o7d0;
@@ -675,7 +675,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* b = sub_5F8F60(8);
     void* o8 = 0;
     if (b != 0)
-        o8 = ((S424BC0*)b)->Init_424BC0(hwnd);
+        o8 = ((TDPlayErrorReporter*)b)->Init_424BC0(hwnd);
     *(int*)(self + 0x1604) = (int)(size_t)o8;
 #ifdef MATCHED_NATIVE
     cv_s47_1604 = o8;
@@ -683,7 +683,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* c = sub_5F8F60(0x1168);
     void* o1168 = 0;
     if (c != 0)
-        o1168 = ((S438120*)c)->Init_438120((C_global_66451C*)self);
+        o1168 = ((TCommSpeedControl*)c)->Init_438120((TCommunications_Handler*)self);
     *(int*)(self + 0x15f8) = (int)(size_t)o1168;
 #ifdef MATCHED_NATIVE
     cv_s47_15f8 = o1168;
@@ -691,7 +691,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     void* d = sub_5F8F60(0x7f4);
     void* o7f4 = 0;
     if (d != 0)
-        o7f4 = ((Sc439CB0*)d)->Init_439CB0((int)(size_t)self);
+        o7f4 = ((TSyncChecker*)d)->Init_439CB0((int)(size_t)self);
     *(int*)(self + 0x15fc) = (int)(size_t)o7f4;
 #ifdef MATCHED_NATIVE
     cv_s47_15fc = o7f4;
@@ -746,22 +746,22 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     *(int*)(self + 0x128c) = 0;
     *(int*)(self + 0x1294) = 0;
 
-    ((C_global_66451C*)self)->ClearSerials_42AE00();
+    ((TCommunications_Handler*)self)->ClearSerials_42AE00();
     // The original 0x42AE50 walks the two row arrays owned by pointers at
     // +0x1DDC/+0x1DD8; those allocations are lifted 0x5FCE66 bodies, so the
     // reconstructed constructor leaves them null and skips the walk rather than
     // dereferencing null in the native host.
     if (*(int*)(self + 0x1ddc) != 0 && *(int*)(self + 0x1dd8) != 0)
-        ((C_global_66451C*)self)->M_42AE50();
+        ((TCommunications_Handler*)self)->M_42AE50();
     for (i = 0; i < 8; i++)
         *(int*)(self + 0x46c0 + i * 4) = 5;
     for (i = 0; i < 9; i++)
         *(int*)(self + 0x13c0 + i * 4) = 0;
     *(int*)(self + 0x34f8) = 0;
-    ((C_global_66451C*)self)->ResetSend_42FD60();
-    ((C_global_66451C*)self)->ResetRecv_42FD20();
+    ((TCommunications_Handler*)self)->ResetSend_42FD60();
+    ((TCommunications_Handler*)self)->ResetRecv_42FD20();
     *(int*)(self + 0x8) = 1;
-    ((C_global_66451C*)self)->ResetPingTimes_42D1D0();
+    ((TCommunications_Handler*)self)->ResetPingTimes_42D1D0();
     *(int*)(self + 0x1dd4) = 0;
     *(int*)(self + 0x12a8) = 0;
     *(int*)(self + 0x1ba8) = 0;
@@ -773,7 +773,7 @@ int S47C4Screen::Init_425750(int hwnd, int cfg, int obj664524,
     if (*(int*)(self + 0x15ec) != 0)
         sub_437410();
     *(int*)(self + 0x3524) = 1;
-    ((C_global_66451C*)self)->ClearRecvWindow_4308C0();
+    ((TCommunications_Handler*)self)->ClearRecvWindow_4308C0();
     *(int*)(self + 0x12b0) = *(int*)(self + 0x12b8);
     *(int*)(self + 0x12bc) = *(int*)(self + 0x12c0);
     *(int*)(self + 0x12b8) = 0;

@@ -3,7 +3,7 @@
 // 1 conflicts (docs/type_layouts.md)
 #pragma once
 
-class C_vt62B5A0;
+class TRIBE_Player;
 class EJ_Item552;
 
 class T59C600Tech {
@@ -12,7 +12,7 @@ public:
     short count_04;  // +0x4 aka count, count_4
     char pad_6[0x2];
     T59C600Tech *owner_8;  // +0x8 aka src_08
-    C_vt62B5A0 *f_c;  // +0xC aka field_0c
+    TRIBE_Player *f_c;  // +0xC aka field_0c
     char pad_10[0x48];
     void *sink_58;  // +0x58 (C_cluster_58F260_Sink *)
     // 0x58F260 Load_58F260: C_cluster_58F260 *(int, C_cluster_58F260_Owner *) __attribute__((thiscall)) (types not canonical)

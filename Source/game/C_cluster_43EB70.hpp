@@ -8,7 +8,7 @@
 #include "Function.hpp"
 
 class S440A20;
-class C_vt629C5C;
+class TribeTacticalAIModule;
 
 class T43EB70 {
 public:
@@ -31,7 +31,7 @@ public:
     void Build_43ECC0(int* ids, int n, void* target, int a4, int a5, int a6);
     // Same callee with the two point arguments as floats (0x43CEC0 passes -1.0f).
     void Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6);
-    void Cluster_43F460(S440A20* units, int keep, float radius, char usable, C_vt629C5C* ai);
+    void Cluster_43F460(S440A20* units, int keep, float radius, char usable, TribeTacticalAIModule* ai);
 };
 
 // Touched groups of the last group order (0x6670AC count, max 40; ids 0x6670B0),

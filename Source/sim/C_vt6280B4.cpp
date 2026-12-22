@@ -45,7 +45,7 @@ C_vt6280B4_53CC90::C_vt6280B4_53CC90(int unit, int type, int target)
 // 0x53CD00 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_6280B4f;
 MATCH_FUNC(0x53CD00)
-C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, S589AF0* a2, float a3, float a4, float a5)
+C_vt6280B4* C_vt6280B4::Init_53CD00(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = (a2);
@@ -104,7 +104,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
     case 4:
     {
         subActions_34->Clear_4058C0();
-        T53CD90Action4* a = new T53CD90Action4(((C_vt627094*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
+        T53CD90Action4* a = new T53CD90Action4(((RGE_Static_Object*)actor_08), targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
         if (a)
         {
             subActions_34->Prepend_405F00(a);
@@ -126,7 +126,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         targetZ_28 = target_10->world_z_40;
         if (actor_08->master_08->id_10 == 0x252 && target_10->master_08->type_04 == 0x50)
             range = 1.0f;
-        T53CD90Action5* a = new T53CD90Action5(((C_vt627094*)actor_08), target_10, range, ((int)task_30->moveGfx_34));
+        T53CD90Action5* a = new T53CD90Action5(((RGE_Static_Object*)actor_08), target_10, range, ((int)task_30->moveGfx_34));
         if (a)
         {
             subActions_34->Prepend_405F00(a);
@@ -140,7 +140,7 @@ void C_vt6280B4::SetState_53CD90(unsigned char s)
         break;
     }
     case 10:
-        if (actor_08 && ((C_vt627094*)actor_08)->owner_0c->player_id == 0)
+        if (actor_08 && ((RGE_Static_Object*)actor_08)->owner_0c->player_id == 0)
         {
             timer_2C = 0.5f;
             return;
@@ -173,7 +173,7 @@ unsigned char C_vt6280B4::Update_53CF70()
     switch (state_0c)
     {
     case 10:
-        timer_2C -= ((C_vt627094*)actor_08)->owner_0c->world_8c->delta_sec_a8;
+        timer_2C -= ((RGE_Static_Object*)actor_08)->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C <= 0.0)
         {
             SetState_4015F0(6);
@@ -194,7 +194,7 @@ unsigned char C_vt6280B4::Update_53CF70()
     }
     case 100:
         ((T6280B4UnitV*)actor_08)->Stop_B0();
-        ((T6280B4UnitV*)actor_08)->Set_4C(*((int*)((C_vt627094*)actor_08)->owner_0c->world_8c->players_4c));
+        ((T6280B4UnitV*)actor_08)->Set_4C(*((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c));
         SetState_4015F0(6);
         return 0;
     case 1:
@@ -227,13 +227,13 @@ extern float g_628114;
 MATCH_FUNC(0x53D0E0)
 int C_vt6280B4::PickEnemy_53D0E0()
 {
-    C_vt627094* u = actor_08;
+    RGE_Static_Object* u = actor_08;
     short x0 = (short)u->world_x_38 - 3;
     short cy = (short)u->world_y_3c;
     short y0 = cy - 3;
     short y1 = cy + 3;
     short x1 = (short)u->world_x_38 + 3;
-    C_vt62D238* w = u->owner_0c->world_8c;
+    RGE_Game_World* w = u->owner_0c->world_8c;
     float dist[9];
     int cnt[9];
     T6280B4Map* map = ((T6280B4Map*)w->map_34);
@@ -257,8 +257,8 @@ int C_vt6280B4::PickEnemy_53D0E0()
     for (short y = y0; y <= y1; y++) {
         for (short x = x0; x <= x1; x++) {
             for (int k = 0; k < map->rows_8e8c[y][x].count_d; k++) {
-                C_vt627094* o = map->rows_8e8c[y][x].objs_14[k];
-                C_vt622368* op = o->owner_0c;
+                RGE_Static_Object* o = map->rows_8e8c[y][x].objs_14[k];
+                RGE_Player* op = o->owner_0c;
                 int id = op->player_id;
                 if (id == 0)
                     continue;
@@ -268,7 +268,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                     continue;
                 if (o->object_state_48 != 2)
                     continue;
-                C_vt627094* self = actor_08;
+                RGE_Static_Object* self = actor_08;
                 int sp = 0;
                 if (self->master_08->id_10 == 0x252 && ((T6280B4Res*)op->attrs)->f184 > 0.0f)
                     sp = 1;
@@ -303,7 +303,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
         return 0;
     if (found_s1 == 1) {
         if (best > 0)
-            return ((int*)((C_vt627094*)actor_08)->owner_0c->world_8c->players_4c)[best];
+            return ((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
         return 0;
     }
     if (found_s1 > 1) {
@@ -317,7 +317,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
                 }
             }
             if (best > 0)
-                return ((int*)((C_vt627094*)actor_08)->owner_0c->world_8c->players_4c)[best];
+                return ((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
             return 0;
         }
         best = -1;
@@ -329,7 +329,7 @@ int C_vt6280B4::PickEnemy_53D0E0()
             }
         }
         if (best > 0)
-            return ((int*)((C_vt627094*)actor_08)->owner_0c->world_8c->players_4c)[best];
+            return ((int*)((RGE_Static_Object*)actor_08)->owner_0c->world_8c->players_4c)[best];
     }
     return 0;
 }
@@ -354,7 +354,7 @@ int C_vt6280B4::Stop_53D750()
 // 0x53D790 — vtable +0x30: attack a target object (state 5) or move to a
 // position (state 4).
 MATCH_FUNC(0x53D790)
-int C_vt6280B4::MoveTo_53D790(C_vt627094* t, float x, float y, float z)
+int C_vt6280B4::MoveTo_53D790(RGE_Static_Object* t, float x, float y, float z)
 {
     if (t)
     {
@@ -372,7 +372,7 @@ int C_vt6280B4::MoveTo_53D790(C_vt627094* t, float x, float y, float z)
 
 // 0x53D7F0 — vtable +0x34: as 0x53D790 without dropping the old target first.
 MATCH_FUNC(0x53D7F0)
-int C_vt6280B4::Work_53D7F0(C_vt627094* t, float x, float y, float z)
+int C_vt6280B4::Work_53D7F0(RGE_Static_Object* t, float x, float y, float z)
 {
     if (t)
     {

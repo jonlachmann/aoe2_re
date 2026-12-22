@@ -132,7 +132,8 @@ struct C_cluster_40E1C0_Result {
 // The rule engine (the 0x40E1C0..0x40E830 rule-set runner and the 0x40F0C0..
 // parser are one object; instance [0x7409F0], the expert-system context).
 struct E410570;
-class C_cluster_40F0C0 {
+// was C_cluster_40F0C0
+class TAIRuleEngine {
 public:
     char pad_00[0x6];
     short count_6;                // +0x06

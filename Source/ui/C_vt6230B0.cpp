@@ -15,7 +15,7 @@
 MATCH_FUNC(0x4B8910)
 void C_vt6230B0::Layout_4B8910(int a2, int a3, int a4, int a5)
 {
-    ((C_TRIBE_Screen_Options*)this)->SetPosSize_4A0630(a2, a3, a4, a5);
+    ((TRIBE_Screen_Options*)this)->SetPosSize_4A0630(a2, a3, a4, a5);
     if (field_1b8 == 1)
     {
         int v6 = y_10;
@@ -139,7 +139,7 @@ int T4A57B0Scroll::Setup_4B9E70(void* a1, int a2, int x, int y, int w, int h,
 {
     field_1c8 = a13;
     field_1cc = a14;
-    if (((C_pnl_pic*)this)->Setup_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
+    if (((TPicturePanel*)this)->Setup_4B88B0((int)a1, a2, x, y, w, h, a7, 0, 0, a8, 0,
                                      a9, 0, a10, 1) == 0)
         return 0;
     field_100 = a11;

@@ -29,7 +29,7 @@ public:
 // = 2.0f, return this. Caller allocates 0x1778 (class size).
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x4CAE20)
-C_vt623B20* C_vt623B20::Init_4CAE20(int a1, int a2, void* src)
+RGE_RMM_Terrain_Generator* RGE_RMM_Terrain_Generator::Init_4CAE20(int a1, int a2, void* src)
 {
     Init_4BF1C0(a1, a2, 1);
     *(int*)((char*)this) = 0x623b20;
@@ -45,7 +45,7 @@ C_vt623B20* C_vt623B20::Init_4CAE20(int a1, int a2, void* src)
 // 4CB4A0 by value, clear terrain 0x10 in every tile, refresh the whole map
 // through 47E630, then run 4CAF60 and return 1.
 MATCH_FUNC(0x4CAE60)
-char C_vt623B20::Build_4CAE60()
+char RGE_RMM_Terrain_Generator::Build_4CAE60()
 {
     GradeGrid_4CB2A0();
     float arr[99];
@@ -75,7 +75,7 @@ extern "C" double __cdecl sqrt(double);
 // pool_2c[y][x].
 // Plain loops over records_1140[i] (same shape as 0x4C2900) match.
 MATCH_FUNC(0x4CB2A0)
-void C_vt623B20::GradeGrid_4CB2A0()
+void RGE_RMM_Terrain_Generator::GradeGrid_4CB2A0()
 {
     memset(pool_28, 0, width * height);
     for (int y = 0; y < height; y++)
@@ -113,7 +113,7 @@ void C_vt623B20::GradeGrid_4CB2A0()
 // 4C9A70() reports as zero, mark it terrain 2 when a neighbour (above/below,
 // left and its diagonals, or right and its diagonals) is reported nonzero.
 MATCH_FUNC(0x4CAF60)
-void C_vt623B20::MarkBeach_4CAF60()
+void RGE_RMM_Terrain_Generator::MarkBeach_4CAF60()
 {
     int y = 0;
     int hm1 = height - 1;
@@ -163,7 +163,7 @@ mark:
 // wave 5: separate locals for the radius box, `radius + y` (no change).
 // wave 6 2026-12-21: all 127 subsets of {x0,y0,x1,y1,p,i,j} as separate radius-box locals: 36..40.
 WIP_FUNC(0x4CB0E0)
-unsigned char C_vt623B20::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
+unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
     int terr2, int a8, int a9, int lo, int hi, int noObj)
 {
     int count = 1;
@@ -229,7 +229,7 @@ float __stdcall Scale4_4CB3A0(int a1, int a2, int a3, int a4)
 // The walk pointer is defined before the last-node stores (that order sets
 // the scheduler's registers here and the rand loop's rotation below).
 MATCH_FUNC(0x4CB3C0)
-void C_vt623B20::LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2)
+void RGE_RMM_Terrain_Generator::LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2)
 {
     int wm1 = width - 1;
     int hm1 = height - 1;
@@ -266,7 +266,7 @@ void C_vt623B20::LinkNodes_4CB3C0(GridNode4BF6B0* head, int a2)
 #define CB_F1774 ((S5ECB623B20*)field_1774)
 #pragma intrinsic(sqrt)
 MATCH_FUNC(0x4CB4A0)
-char C_vt623B20::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
+char RGE_RMM_Terrain_Generator::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
 {
     int x, y, c;
     int n2 = 0;

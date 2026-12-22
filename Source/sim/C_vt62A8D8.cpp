@@ -7,7 +7,7 @@
 extern void __cdecl sub_5F90B0(void* p);
 #include "sim/C_cluster_585FF0.hpp"
 MATCH_FUNC(0x587A00)
-C_vt62A8D8* C_vt62A8D8::D_587A00(int flags)
+TribeBuildingUnitAIModule* TribeBuildingUnitAIModule::D_587A00(int flags)
 {
     ((C_cluster_585FF0*)this)->M_585FF0();
     if (flags & 1)
@@ -76,7 +76,7 @@ C_vt62A8D8_589520::C_vt62A8D8_589520(int a, int b) : C_cluster_411D20(a, b)
 // another player, maybe retarget (0x417250), record the caller and flag the
 // unit. 0x258 records the caller, 0x2BB forgets it. Always 2 otherwise.
 MATCH_FUNC(0x5897A0)
-int C_vt62A8D8::Notify_5897A0(S62ANote* n, unsigned long t)
+int TribeBuildingUnitAIModule::Notify_5897A0(S62ANote* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1f4: {
@@ -88,8 +88,8 @@ int C_vt62A8D8::Notify_5897A0(S62ANote* n, unsigned long t)
         unit_04->owner_0c->M_4AE900(unit_04->id_04, unit_04->id_04, 0x201, n->caller_0, 0, 0);
         if (unit_04->objects_24) {
             for (int i = 0; i < ((S62AList*)unit_04->objects_24)->n_4; i++) {
-                C_vt61CE24* m = ((S62AList*)unit_04->objects_24)->p_0[i];
-                if (((C_vt62B5A0*)m->owner_0c) != ((C_vt62B5A0*)unit_04->owner_0c))
+                RGE_Action_Object* m = ((S62AList*)unit_04->objects_24)->p_0[i];
+                if (((TRIBE_Player*)m->owner_0c) != ((TRIBE_Player*)unit_04->owner_0c))
                     m->owner_0c->M_4AE900(m->id_04, m->id_04, 0x201, n->caller_0, 0, 0);
             }
         }

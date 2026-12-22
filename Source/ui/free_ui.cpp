@@ -281,11 +281,11 @@ void T49AD80List::Remove_49AE60(int v)
 #include "ui/C_cluster_49A240.hpp"   // TCollectMaster
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x49AEB0)
-int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, C_vt61CE24** out)
+int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, RGE_Action_Object** out)
 {
     int n = 0;
     for (int i = 0; i < count_4; i++) {
-        C_vt61CE24* u = (C_vt61CE24*)data_0[i];
+        RGE_Action_Object* u = (RGE_Action_Object*)data_0[i];
         if (player >= 0 && u->state_48 != player)
             continue;
         if (id >= 0 && u->master_08->id_10 != id)

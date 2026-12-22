@@ -27,11 +27,11 @@ void C_cluster_49A240::Clear_49AC40()
 // (+0x16) / class (+0x94), owner state +0x48 and the tile rect (all -1 =
 // any) into out (may be null); returns the count.
 MATCH_FUNC(0x49AC80)
-int C_cluster_49A240::Collect_49AC80(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, C_vt61CE24** out)
+int C_cluster_49A240::Collect_49AC80(int id, int type, int player, int x0, int y0, int x1, int y1, int cls, RGE_Action_Object** out)
 {
     int n = 0;
     for (int i = 0; i < count_08; i++) {
-        C_vt61CE24* u = (C_vt61CE24*)items_04[i];
+        RGE_Action_Object* u = (RGE_Action_Object*)items_04[i];
         if (player >= 0 && u->state_48 != player)
             continue;
         if (id >= 0 && u->master_08->id_10 != id)

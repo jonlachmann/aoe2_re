@@ -7,7 +7,7 @@
 
 class DiamMapSel;   // gfx/C_diam_map_rge.cpp
 class TDrawArea;
-class C_vt62D238;   // gfx/C_diam_map_rge.cpp
+class RGE_Game_World;   // gfx/C_diam_map_rge.cpp
 struct DiamMapLine;   // gfx/C_diam_map_rge.cpp
 struct DiamMapPlayer;   // gfx/C_diam_map_rge.cpp
 class DmCol;   // gfx/C_diam_map_rge.cpp
@@ -15,7 +15,8 @@ struct DiamMapTile;   // gfx/C_diam_map_rge.cpp
 struct DiamMapWorld;   // gfx/C_diam_map_rge.cpp
 class DiamMapObj;   // gfx/C_diam_map_rge.cpp
 
-class C_diam_map_rge : public C_vt621F6C {
+// was C_diam_map_rge
+class RGE_Diamond_Map : public TPanel {
 public:
     virtual void DrawTile_f4(short x, short y, int direct, unsigned char color); // +0xF4 draw tile (0x4447D0)
     virtual void DrawSelectedArea_f8();       // +0xF8 draw_selected_area (0x444C90)
@@ -24,7 +25,7 @@ public:
     virtual void Mark_104(short x, short y, unsigned char color, short shape, void* obj); // +0x104 (0x4450E0)
     virtual void DrawView_108();       // +0x108 (0x445270)
 
-    C_vt62D238* world_f8;   // +0xF8
+    RGE_Game_World* world_f8;   // +0xF8
     DiamMapPlayer* player_fc;     // +0xFC
     DiamMapWorld* map_100;        // +0x100
     int pad_104;
@@ -61,11 +62,11 @@ public:
     int restored_168;             // +0x168 image created (resize it on layout)
     TDrawArea* area_16c;        // +0x16C offscreen image
 
-    C_diam_map_rge* Init_443970();
-    C_diam_map_rge* Delete_443A50(int flags);
+    RGE_Diamond_Map* Init_443970();
+    RGE_Diamond_Map* Delete_443A50(int flags);
     void Dtor_443A70();
     int LoadMask_443B50(char* name, int id);
-    void SetWorld_443D90(C_vt62D238* world);
+    void SetWorld_443D90(RGE_Game_World* world);
     void SetPlayer_4441C0(DiamMapPlayer* p);
     void SetRedraw_4441E0(int v);
     void ReleaseArea_444210();

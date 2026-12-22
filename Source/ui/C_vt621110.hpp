@@ -9,7 +9,7 @@
 
 struct S47A080Obj;
 struct S47A080Player;
-class C_vt621110;
+class RGE_Master_Moving_Object;
 // World argument of the master-object make slots (+0x1C, 0x4742C0..0x4778C0):
 // its +0x8C object pool hands out recycled objects by type (0x5EA880).
 class T5EA880 {
@@ -28,7 +28,7 @@ public:
 };
 struct S47ADB0Arg;
 struct S47A930Arg;
-class C_cluster_51FB60;
+class RGE_Sound;
 #include "sim/C_cluster_525610.hpp"   // folded: S4779C8
 
 // Type 30 (moving) master object record (vtable 0x621110), size 0xF8 (0x477AE0
@@ -36,7 +36,8 @@ class C_cluster_51FB60;
 // ui/C_cluster_473C10.cpp. Base = type 20 (the ctors 0x477240/0x4772F0 run the
 // type-20 ctors first); derived = type 40 (C_vt620C7C).
 // engine: RGE_Master_Moving_Object (type 30; fields in DAT order, text format 0x652e0c)
-class C_vt621110 : public C_vt620D6C {
+// vtable 0x621110 (was C_vt621110)
+class RGE_Master_Moving_Object : public RGE_Master_Animated_Object {
 public:
     GPTR(C_cluster_525610) walk_graphic_C8;       // +0xC8
     GPTR(C_cluster_525610) run_graphic_CC;       // +0xCC
@@ -55,8 +56,8 @@ public:
     float stationary_yaw_time_F0;               // +0xF0
     float max_yaw_stationary_F4;               // +0xF4
 
-    int Copy_4774C0(C_vt621110* src);
-    int Load_477570(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    int Copy_4774C0(RGE_Master_Moving_Object* src);
+    int Load_477570(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     int Read_4776E0(void* f, int a2, int a3, int a4);
     int Load_4777D0(int fd, void** tbl, int a3, int a4);
     void Save_477C60(int fd);     // 0x477C60 (body: Sb477C60::M_477C60, ui/C_vt620C7C.cpp)
@@ -67,7 +68,7 @@ public:
     float GetSpeed_477990(int unused);
     float Get_4779A0(int unused);
     float Get_4779B0(int unused);
-    void Update_477B50(C_vt621110* src);
+    void Update_477B50(RGE_Master_Moving_Object* src);
     void Set_477BD0(float v, char id);
     void Add_477C00(float v, char id);
     void Mul_477C30(float v, char id);
@@ -83,7 +84,7 @@ public:
                                char check_visible, char check_terrain, int unused6,
                                char use_alt_radius, char ignore_height, char check_objects,
                                S47A080Obj* skip, int unused11);
-    C_vt621110* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
+    RGE_Master_Moving_Object* D_4772D0(int flags);   // 0x4772D0 scalar deleting dtor (slot 0)
     void Dtor_4778B0();
     char Footprint_47AAE0(void* tbl, float x, float y, short* a, short* b, short* c, short* d,
                           short* e, short* f, short* g, short* h);   // 0x47AAE0

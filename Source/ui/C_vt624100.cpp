@@ -91,8 +91,8 @@ C_vt624100_4D3C60::C_vt624100_4D3C60() : TScr4D3C60("Aftermath Screen")
     else
         text = W4D3C60()->obj_6c->Text_4CFA00(3);
     M_4A4830(this, &field_7e8, text, 0x57, 0x57, 0x272, 0x1aa, 0xb, 0, 0, 1);
-    ((C_vt622060*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
-    ((C_vt622060*)this)->M_4A66F0((class S4BBA00*)field_7e8);
+    ((TEasy_Panel*)this)->M_4A55F0(&field_7ec, field_7e8, 0x14);
+    ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_7e8);
     field_7e8->slot_67(3, field_328[0], field_328[1], field_328[2], field_328[3],
                        field_328[4], field_328[5]);
     M_4A3D40(this, &field_7f0, 0xc352, 0, 0x131, 0x226, 0xbe, 0x25, 0, 0, 0);
@@ -106,7 +106,7 @@ public:
     void Other_4d3e70();
 };
 MATCH_FUNC(0x4D3E50)
-C_vt624100* C_vt624100::D_4D3E50(int flags)
+TRIBE_Screen_Aftermath* TRIBE_Screen_Aftermath::D_4D3E50(int flags)
 {
     ((Td4d3e70*)this)->Other_4d3e70();
     if (flags & 1)
@@ -153,7 +153,7 @@ C_vt624100_4D3E70::~C_vt624100_4D3E70()
 // 0x4D3F00 — slot +0x4C (idle): make sure the app is active, then the
 // panel base tick 0x4A1160.
 MATCH_FUNC(0x4D3F00)
-int C_vt624100::Idle_4D3F00()
+int TRIBE_Screen_Aftermath::Idle_4D3F00()
 {
     if (!g_6645c4->field_200)
         g_6645c4->Hook_421EC0();
@@ -163,7 +163,7 @@ int C_vt624100::Idle_4D3F00()
 // 0x4D3F30 — slot +0xC4 (child notify): the continue button returns to the
 // achievements screen and drops this one.
 MATCH_FUNC(0x4D3F30)
-int C_vt624100::Notify_4D3F30(void* who, int code, int a3, int a4)
+int TRIBE_Screen_Aftermath::Notify_4D3F30(void* who, int code, int a3, int a4)
 {
     if (code == 1 && who == continue_7f0)
     {

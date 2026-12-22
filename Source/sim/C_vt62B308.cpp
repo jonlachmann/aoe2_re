@@ -76,7 +76,7 @@ C_vt62B308_599220::C_vt62B308_599220(int fd, int* remap, char world)
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x599550)
-C_vt62B308* C_vt62B308::D_599550(int flags)
+TRIBE_Map* TRIBE_Map::D_599550(int flags)
 {
     Init_5995B0();
     if (flags & 1)
@@ -100,13 +100,13 @@ C_vt62B308_599570::C_vt62B308_599570(int a1, int a2, int a3, int a4, int a5, int
 #endif
 
 MATCH_FUNC(0x5995C0)
-void C_vt62B308::M_5995C0()
+void TRIBE_Map::M_5995C0()
 {
     InitOffsets_47BED0();
 }
 
 MATCH_FUNC(0x5995B0)
-void C_vt62B308::Init_5995B0()
+void TRIBE_Map::Init_5995B0()
 {
     *(int*)((char*)this) = 0x62b308;
     Dtor_47BC70();
@@ -130,12 +130,12 @@ public:
 };
 class T5995D0Self {
 public:
-    void New_47C210(int a1, C_vt62D238* w, int a3, int width, int height);
+    void New_47C210(int a1, RGE_Game_World* w, int a3, int width, int height);
     char pad_00[8];
     int w_08;                     // +0x08
     int h_0c;                     // +0x0C
     char pad_10[0x8ee8 - 0x10];
-    C_vt62D238* world_8ee8;     // +0x8EE8
+    RGE_Game_World* world_8ee8;     // +0x8EE8
 };
 extern int g_669558;
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
@@ -144,7 +144,7 @@ extern void __cdecl srand_5FCA3B(int seed);
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
 MATCH_FUNC(0x5995D0)
-void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
+void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
 {
     T5995D0Self* self = (T5995D0Self*)this;
     char mode;
@@ -202,7 +202,7 @@ void C_vt62B308::Generate_5995D0(int w, int h, char* name, int players)
 // a2 as the tile id, the unlit path uses a4.
 #include "types/sim/T59ABF0.h"
 MATCH_FUNC(0x5998F0)
-bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
+bool TRIBE_Map::M_5998F0(int a1, int a2, int a3, int a4)
 {
     int x0 = a1 - a3;
     int x1 = a1 + a3;
@@ -243,7 +243,7 @@ bool C_vt62B308::M_5998F0(int a1, int a2, int a3, int a4)
 // 0x5999F0 — clamp helper call, then normalise the two diagonal point pairs
 // around the radius a5 and forward to the 0x59B0E0 drawer (this in ecx).
 MATCH_FUNC(0x5999F0)
-bool C_vt62B308::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
+bool TRIBE_Map::M_5999F0(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     Line_47EB50(a1, a2, a3, a4, a5, a6);
 
@@ -286,7 +286,7 @@ public:
     void Dry_59B020(int x0, int y0, int x1, int y1);
 };
 MATCH_FUNC(0x599A80)
-bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
+bool TRIBE_Map::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char a6)
 {
     ((T47ED40*)this)->ElevLine_47ED40(a1, a2, a3, a4, a5, a6);
 
@@ -329,9 +329,9 @@ bool C_vt62B308::M_599A80(int a1, int a2, int a3, int a4, int a5, unsigned char 
 // (0x47E0D0 with 8, then 0), dry it (0x59B020) and redraw it (0x59B0E0).
 #include <math.h>
 MATCH_FUNC(0x599B40)
-bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
+bool TRIBE_Map::Road_599B40(int x0, int y0, int x1, int y1)
 {
-    C_vt6213C0* m = this;
+    RGE_Map* m = this;
     int minx = x0;
     int miny = y0;
     int maxx = x0;
@@ -387,7 +387,7 @@ bool C_vt62B308::Road_599B40(int x0, int y0, int x1, int y1)
 // 0x599DD0 — compute the +0x9180 table entry index from (a1..a4), then store
 // a5..a8, the float a9 at +0x91A0, a10 at +0x91A4, and a1..a4 at +0x9190..9C.
 MATCH_FUNC(0x599DD0)
-void C_vt62B308::SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
+void TRIBE_Map::SetEntry_599DD0(int a1, int a2, int a3, int a4, int a5, int a6,
                           int a7, int a8, float a9, int a10)
 {
     int i = a2 + a1 * 4;
@@ -430,7 +430,7 @@ struct S599FD0Item {
     float f_3c;
 };
 MATCH_FUNC(0x599FD0)
-TRect C_vt62B308::ItemRect_599FD0(S599FD0Item* item)
+TRect TRIBE_Map::ItemRect_599FD0(S599FD0Item* item)
 {
     TRect r;
     r.left = 0;
@@ -481,7 +481,7 @@ struct S59A0PlayerVT {
 // no change (20). Recommend park.
 // 2026-12-21 (wave 6, 20 -> 18): no v2 local, `b = (int)f2 - 1` in the loop (greedy unname sweep).
 WIP_FUNC(0x59A0C0)
-int C_vt62B308::M_59A0C0(int ax, int ay, TRect r)
+int TRIBE_Map::M_59A0C0(int ax, int ay, TRect r)
 {
     int i = r.left * 4 + r.top;
     i = r.right + i * 4;
@@ -506,7 +506,7 @@ int C_vt62B308::M_59A0C0(int ax, int ay, TRect r)
     }
     if (x >= 0)
     {
-#define W59A0 ((C_vt62C9CC*)world_8ee8)
+#define W59A0 ((TRIBE_World*)world_8ee8)
     int obj = ((S59A0PlayerVT*)W59A0->players_4c[0])->V41(x, f1, f2, 0, 0);
     int c = -1;
     int v1 = (int)f1;
@@ -534,7 +534,7 @@ int C_vt62B308::M_59A0C0(int ax, int ay, TRect r)
 // value) has a tile record: the +0x9180 record (0x28 bytes) at index
 // base-4 digits (f0..f3) + 0x55 has a non-negative first field.
 MATCH_FUNC(0x59A080)
-bool C_vt62B308::M_59A080(TRect r)
+bool TRIBE_Map::M_59A080(TRect r)
 {
     int i = r.left * 4 + r.top;
     i = r.right + i * 4;
@@ -550,7 +550,7 @@ bool C_vt62B308::M_59A080(TRect r)
 // player's +0xC0 vector, destroy the object through its slot 0, zero
 // rect[opposite-dir] and rebuild the footprint through 59A0C0(x, y, rect).
 MATCH_FUNC(0x59A240)
-void C_vt62B308::Step_59A240(int x, int y, int dir)
+void TRIBE_Map::Step_59A240(int x, int y, int dir)
 {
     switch (dir)
     {
@@ -586,7 +586,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
     {
         for (int j = -1; j < 2; j++)
         {
-            C_vt62C9CC* world = (C_vt62C9CC*)this->world_8ee8;
+            TRIBE_World* world = (TRIBE_World*)this->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
@@ -601,7 +601,7 @@ void C_vt62B308::Step_59A240(int x, int y, int dir)
 
 // 0x59A3B0 — return the opposite direction (dir + 2 modulo 4).
 MATCH_FUNC(0x59A3B0)
-int C_vt62B308::Opposite_59A3B0(int dir)
+int TRIBE_Map::Opposite_59A3B0(int dir)
 {
     int d = dir + 2;
     if (d >= 4)
@@ -615,7 +615,7 @@ int C_vt62B308::Opposite_59A3B0(int dir)
 // at most a two-sided pair), try the pair with the new side and step out
 // whatever does not fit, then rebuild the piece. Returns the side value used.
 MATCH_FUNC(0x59A3D0)
-int C_vt62B308::M_59A3D0(int x, int y, int dir, int val, int keep)
+int TRIBE_Map::M_59A3D0(int x, int y, int dir, int val, int keep)
 {
     S599FD0Item* found = FindTileObj_599E60(x, y);
     TRect rect;
@@ -638,7 +638,7 @@ int C_vt62B308::M_59A3D0(int x, int y, int dir, int val, int keep)
         {
             for (int j = -1; j < 2; j++)
             {
-                C_vt62C9CC* world = (C_vt62C9CC*)this->world_8ee8;
+                TRIBE_World* world = (TRIBE_World*)this->world_8ee8;
                 S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
                 ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                     (int)found->f_38 + i, (int)found->f_3c + j);
@@ -824,7 +824,7 @@ public:
 // every set direction of its +0x9180 tuple, enqueue its 3x3 footprint on the
 // current player's +0xC0 vector and delete it.
 MATCH_FUNC(0x59A8C0)
-void C_vt62B308::RemoveItem_59A8C0(int x, int y)
+void TRIBE_Map::RemoveItem_59A8C0(int x, int y)
 {
     S599FD0Item* found = FindTileObj_599E60(x, y);
     TRect rect = ItemRect_599FD0(found);
@@ -840,7 +840,7 @@ void C_vt62B308::RemoveItem_59A8C0(int x, int y)
     {
         for (int j = -1; j < 2; j++)
         {
-            C_vt62C9CC* world = (C_vt62C9CC*)this->world_8ee8;
+            TRIBE_World* world = (TRIBE_World*)this->world_8ee8;
             S59A0PlayerVT* player = (S59A0PlayerVT*)world->players_4c[world->curr_player_94];
             ((S4AF060Vec*)((char*)player + 0xc0))->Add_4AEF90(
                 (int)found->f_38 + i, (int)found->f_3c + j);
@@ -856,7 +856,7 @@ void C_vt62B308::RemoveItem_59A8C0(int x, int y)
 // block to the end); the "unchanged" test re-reads +0x916C so the qx = oldx
 // arm is not jump-threaded past it.
 MATCH_FUNC(0x59A9B0)
-char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
+char TRIBE_Map::M_59A9B0(int a1, int a2, int a3, int a4)
 {
     int qx = a1 / 3;
     int qy = a2 / 3;
@@ -935,7 +935,7 @@ char C_vt62B308::M_59A9B0(int a1, int a2, int a3, int a4)
 // (a1,a2) cell differs, then forward the six bounds to the inherited line
 // drawer and report success.
 MATCH_FUNC(0x59AB70)
-bool C_vt62B308::Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
+bool TRIBE_Map::Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6)
 {
     if (this->cellQx_9174 != a1 / 3 ||
         this->cellQy_9178 != a2 / 3)
@@ -971,9 +971,9 @@ char __stdcall sub_59ABF0(char a1)
 #include "types/sim/T59AC20Map.h"
 #define T59AC20(yy, xx) (map->rows[yy][xx].terrain)
 MATCH_FUNC(0x59AC20)
-void C_vt62B308::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
+void TRIBE_Map::Shore_59AC20(int x0, int y0, int x1, int y1, int terrain)
 {
-    C_vt6213C0* map = this;
+    RGE_Map* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     int hmax = map->height - 1;
     int wmax = map->width - 1;
@@ -1047,9 +1047,9 @@ struct T59AF30Tile {        // 0x1C bytes (M6213Tile)
     char pad_05[0x1c - 5];
 };
 MATCH_FUNC(0x59AF30)
-bool C_vt62B308::Free_59AF30(int x, int y)
+bool TRIBE_Map::Free_59AF30(int x, int y)
 {
-    C_vt6213C0* map = this;
+    RGE_Map* map = this;
     T59AF30Tile* t = ((T59AF30Tile**)map->rows)[y] + x;
     if (x > 0 && t[-1].f04)
         return false;
@@ -1079,9 +1079,9 @@ bool C_vt62B308::Free_59AF30(int x, int y)
 // 0x59B020 — over the clamped rect, turn every water tile (0x59ABF0) whose
 // neighbours are not all free (0x59AF30) into terrain 0 (0x481AA0).
 MATCH_FUNC(0x59B020)
-void C_vt62B308::Dry_59B020(int x0, int y0, int x1, int y1)
+void TRIBE_Map::Dry_59B020(int x0, int y0, int x1, int y1)
 {
-    C_vt6213C0* map = this;
+    RGE_Map* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     if (x0 < 0)
         x0 = 0;
@@ -1128,10 +1128,10 @@ public:
 // and x1 into eax (copied to ebx after the loop), ours t eax / x1 ebx; `row[x]` / `&rows[y][x]` per
 // iteration: 382 / 419, `x1 >= x`: 11.
 WIP_FUNC(0x59B0E0)
-void C_vt62B308::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
+void TRIBE_Map::Paint_59B0E0(int x0, int y0, int x1, int y1, int a5, int terrain)
 {
 #ifndef MATCHED_NATIVE
-    C_vt6213C0* map = this;
+    RGE_Map* map = this;
     T59AC20Map* w = (T59AC20Map*)this;
     short wd = (short)map->width;
     short o_nw = -1 - wd;
@@ -1243,9 +1243,9 @@ struct S59B730VT {
     virtual void V44(int x0, int y0, int x1, int y1, int a5);  // +0x44
 };
 MATCH_FUNC(0x59B730)
-bool C_vt62B308::M_59B730(int x0, int y0, int x1, int y1, int a5)
+bool TRIBE_Map::M_59B730(int x0, int y0, int x1, int y1, int a5)
 {
-    C_vt6213C0* map = this;
+    RGE_Map* map = this;
     if (x0 < 0)
         x0 = 0;
     if (x1 >= map->width)
@@ -1279,7 +1279,7 @@ struct S59B780Tile {        // 0x1C bytes
 };
 #endif
 MATCH_FUNC(0x59B780)
-bool C_vt62B308::M_59B780(int x0, int y0, int x1, int y1, char kind)
+bool TRIBE_Map::M_59B780(int x0, int y0, int x1, int y1, char kind)
 {
 #ifndef MATCHED_NATIVE
     int n = 0;
@@ -1307,7 +1307,7 @@ public:
     TNew599820(int a1);
 };
 MATCH_FUNC(0x599820)
-void C_vt62B308::Vt_599820(int a1)
+void TRIBE_Map::Vt_599820(int a1)
 {
     this->zone_8ee4 = (TGenVt47FD50*)new TNew599820(a1);
 }
@@ -1320,7 +1320,7 @@ public:
     TNew599880(int p2, int p3, int p4, int p1);
 };
 MATCH_FUNC(0x599880)
-void C_vt62B308::Vt_599880(int p1, int p2, int p3, int p4)
+void TRIBE_Map::Vt_599880(int p1, int p2, int p3, int p4)
 {
     this->zone_8ee4 = (TGenVt47FD50*)new TNew599880(p2, p3, p4, p1);
 }

@@ -41,7 +41,7 @@ public:
     virtual void Done_178(int tech, int unit, int a3, int a4);  // +0x178
     virtual void Done_17C(int tech, int unit, int a3);          // +0x17C
     char pad_04[0x8c - 0x04];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
     char pad_a0[0x102c - 0xa0];
@@ -76,12 +76,13 @@ public:
     virtual void u58(); virtual void u59(); virtual void u5a(); virtual void u5b();
     virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
     int id_04;                    // +0x04
-    C_vt620C7C* master_08;     // +0x08
+    RGE_Master_Action_Object* master_08;     // +0x08
     T6290C4Player* owner_0c;      // +0x0C
 };
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6290C4_Base
-class C_vt6290C4 : public C_vt61D2C0 {
+// vtable 0x6290C4 (was C_vt6290C4)
+class TRIBE_Action_Make_Tech : public RGE_Action {
 public:
     short type_40;                // +0x40 technology id
     short pad_42;
@@ -90,7 +91,7 @@ public:
     void Start_54AD30(char ok);
     char Update_54ADE0();
     int Cancel_54AF10();
-    C_vt6290C4* D_54ABC0(int flags);   // 0x54ABC0 scalar deleting dtor
+    TRIBE_Action_Make_Tech* D_54ABC0(int flags);   // 0x54ABC0 scalar deleting dtor
     void Save_54AD00(int a1);
-    C_vt6290C4* Init_54ABE0(int a1, int a2, int a3);
+    TRIBE_Action_Make_Tech* Init_54ABE0(int a1, int a2, int a3);
 };

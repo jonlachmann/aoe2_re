@@ -36,13 +36,13 @@ class C_vt626614_51BB40 : public B51BB40 {
 public:
     virtual void vslot_00(int a1);
     C_vt626614_51BB40();
-    C_vt621F6C* field_7e4;        // +0x7E4
-    C_vt621F6C* field_7e8;        // +0x7E8
-    C_pnl_lst* list_7ec;          // +0x7EC
-    C_vt621F6C* field_7f0;        // +0x7F0
-    C_pnl_btn* field_7f4;         // +0x7F4
-    C_pnl_btn* field_7f8;         // +0x7F8
-    C_pnl_btn* field_7fc;         // +0x7FC
+    TPanel* field_7e4;        // +0x7E4
+    TPanel* field_7e8;        // +0x7E8
+    TListPanel* list_7ec;          // +0x7EC
+    TPanel* field_7f0;        // +0x7F0
+    TButtonPanel* field_7f4;         // +0x7F4
+    TButtonPanel* field_7f8;         // +0x7F8
+    TButtonPanel* field_7fc;         // +0x7FC
     void Fill_51BEE0();
 };
 MATCH_FUNC(0x51BB40)
@@ -72,7 +72,7 @@ C_vt626614_51BB40::C_vt626614_51BB40()
         return;
     if (!CreateList_4A5230(this, &list_7ec, 0x46, 0x46, 0x1f4, 0x15c, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&field_7f0, list_7ec, 0x14))
         return;
     if (!M_4A3D40(this, &field_7f4, 0xfa1, 0, 0x5a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
@@ -80,7 +80,7 @@ C_vt626614_51BB40::C_vt626614_51BB40()
         return;
     if (!M_4A3D40(this, &field_7f8, 0xfa2, 0, 0x19a, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
         return;
-    C_pnl_btn* b = field_7f8;
+    TButtonPanel* b = field_7f8;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -109,7 +109,7 @@ public:
     void Other_51be40();
 };
 MATCH_FUNC(0x51BE20)
-C_vt626614* C_vt626614::D_51BE20(int flags)
+TRIBE_Screen_Edit_Scenario* TRIBE_Screen_Edit_Scenario::D_51BE20(int flags)
 {
     ((Td51be40*)this)->Other_51be40();
     if (flags & 1)
@@ -170,7 +170,7 @@ extern "C" long __cdecl sub_5FEB15(const char* spec, T51BEE0Find* fd);   // _fin
 extern "C" int __cdecl sub_5FEBDF(long h, T51BEE0Find* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
 MATCH_FUNC(0x51BEE0)
-void C_vt626614::Fill_51BEE0()
+void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
 {
     long h;
     char buf[260];
@@ -210,7 +210,7 @@ public:
     char pad_00[0xd2c];
 };
 MATCH_FUNC(0x51BFB0)
-int C_vt626614::Notify_51BFB0(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int a4)
 {
     char text[0x100];
     if (who) {

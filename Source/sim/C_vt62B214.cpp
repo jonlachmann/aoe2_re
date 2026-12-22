@@ -48,7 +48,7 @@ C_vt62B214* Create_598360()
 // The first test's last actor->owner read through an inline accessor (greedy accessor search): 177 -> 175.
 static inline TlPlayer62B214* Owner_5C2370(TlUnit62B214* u) { return u->owner; }
 WIP_FUNC(0x5C2370)
-TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master, TlUnit62B214* target,
+TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, TRIBE_Master_Building_Object* master, TlUnit62B214* target,
                                          int a4, int a5, int a6, short action, int a8)
 {
 #ifndef MATCHED_NATIVE
@@ -62,7 +62,7 @@ TlTask62B214* C_vt62B214::GetTask_5C2370(TlUnit62B214* actor, C_vt62B0A8* master
         && master->type_04 == 0x46) {
         TlUnit62B214* u = target;
         if (target->f1c4 != 0) u = target->f1c4;
-        C_vt62B0A8* um = u->master;
+        TRIBE_Master_Building_Object* um = u->master;
         if (um->garrison_capacity_30 > 0) {
             for (int i = 0; i < count; i++) {
                 TlTask62B214* t = list[i];
@@ -225,7 +225,7 @@ not_bld:
         if (actor != 0
             && (target->owner == actor->owner || target->owner->id == 0
                 || actor->owner->v1c(target->owner->id))) {
-            C_vt62B0A8* m = target->master;
+            TRIBE_Master_Building_Object* m = target->master;
             if ((m->type_04 == 0x50 || m->cls_16 == 0x14 || m->cls_16 == 0x15
                  || m->cls_16 == 0x16 || m->cls_16 == 2 || m->cls_16 == 0x35
                  || m->cls_16 == 0xd || m->cls_16 == 0x33 || m->cls_16 == 0x36
@@ -264,7 +264,7 @@ not_bld:
                 }
             }
             if (target->owner == actor->owner || actor->owner->v1c(target->owner->id)) {
-                C_vt62B0A8* m = target->master;
+                TRIBE_Master_Building_Object* m = target->master;
                 if (m->hit_points_2a > target->hp && target->state < 3) {
                     short g = m->cls_16;
                     if (g != 0x15 && g != 2 && g != 0x14 && g != 0x16 && g != 0x35 && g != 0x33

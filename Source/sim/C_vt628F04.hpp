@@ -11,23 +11,24 @@ struct T628F04Res {               // the worked resource (+0x194 user count)
     unsigned char users_194;      // +0x194
 };
 
-class C_vt628F04 : public C_vt61D2C0 {
+// vtable 0x628F04 (was C_vt628F04)
+class TRIBE_Action_Repair : public RGE_Action {
 public:
     unsigned char b40;            // +0x40 dock spot claim (target +0x134)
     char pad_41[0x3];
     int f44;                      // +0x44 1: counted in the resource's users
 
-    C_vt628F04* D_548620(int flags);   // 0x548620 scalar deleting dtor
-    C_vt628F04* Init_5486D0(int a1, int a2, float x, float y, float z);
+    TRIBE_Action_Repair* D_548620(int flags);   // 0x548620 scalar deleting dtor
+    TRIBE_Action_Repair* Init_5486D0(int a1, int a2, float x, float y, float z);
     int Load_548790(int file, int unit);
     void Save_548810(int a1);
     void Activate_548840(unsigned char v);
     void SetState_548870(unsigned char s);       // slot +0x5C
     char Update_548BC0();                        // slot +0x28
-    int MoveTo_548FF0(C_vt61CE24* t, float x, float y, float z);
-    int Work_549030(C_vt61CE24* t, float x, float y, float z);
+    int MoveTo_548FF0(RGE_Action_Object* t, float x, float y, float z);
+    int Work_549030(RGE_Action_Object* t, float x, float y, float z);
     void Aim_5490C0();
-    void SetTarget_549260(C_vt61CE24* t);          // slot +0x54
+    void SetTarget_549260(RGE_Action_Object* t);          // slot +0x54
     T628F04Res* Res_53E790();                    // 0x53E790 (C_vt62819C helper)
-    void M_409AD0(C_vt61CE24* t);                  // base action set target
+    void M_409AD0(RGE_Action_Object* t);                  // base action set target
 };

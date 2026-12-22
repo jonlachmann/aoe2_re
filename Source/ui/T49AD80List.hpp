@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-class C_vt61CE24;
+class RGE_Action_Object;
 
 class T49AD80List {
 public:
@@ -22,5 +22,5 @@ public:
     void Grow_49AE00();
     void Remove_49AE60(int v);
     int Collect_49AEB0(int id, int type, int player, int x0, int y0, int x1, int y1, int cls,
-                       C_vt61CE24** out);
+                       RGE_Action_Object** out);
 };

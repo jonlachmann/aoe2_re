@@ -8,11 +8,12 @@
 #include "game/C_cluster_438F10.hpp"
 #include "ui/C_vt6258F8.hpp"
 
-class C_pnl_btn;
+class TButtonPanel;
 class T6256Label;
 
 class C_cluster_4B2730;
-class C_vt6256F8 {
+// vtable 0x6256F8 (was C_vt6256F8)
+class TRIBE_Screen_MP_Setup_Load {
 public:
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
     virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
@@ -61,8 +62,8 @@ public:
     class T4F6850Text* color_label_900[8];    // +0x900
     class T4F6850Text* team_label_920[8];    // +0x920
     int percent_940[8];                   // +0x940
-    class C_pnl_btn* color_btn_960[8];      // +0x960
-    class C_pnl_btn* team_btn_980[8];      // +0x980
+    class TButtonPanel* color_btn_960[8];      // +0x960
+    class TButtonPanel* team_btn_980[8];      // +0x980
     int player_drop_9a0[8];                   // +0x9A0
     class T6256Label* civ_drop_9c0[8];     // +0x9C0
     int array_9e0[8];                   // +0x9E0
@@ -170,7 +171,7 @@ public:
     void SyncColor_4FA930(int index, int flag);
     void SyncTeam_4FA9E0(int index, int flag);
     void SyncCiv_4FAA80(int index, int flag);
-    C_vt6256F8* D_4F3440(int flags);   // 0x4F3440 scalar deleting dtor
+    TRIBE_Screen_MP_Setup_Load* D_4F3440(int flags);   // 0x4F3440 scalar deleting dtor
     void Load_4F3560(char* game);
     void UpdateControls_4F4300(int a1);              // slot +0x170 override
     int UserCommand_4F4420(unsigned msg, int arg); // slot +0x64 override
@@ -180,7 +181,7 @@ public:
     void RefreshPlayers_4F3B70();                    // slot +0x15C override (fillPlayers)
     int PlayCivMusic_4F6610();                     // play the selected civ's music
     // This class derives from the 0x6258F8 setup screen; its typed controls.
-    C_vt6258F8* Base() { return (C_vt6258F8*)this; }
+    TRIBE_Screen_MP_Setup* Base() { return (TRIBE_Screen_MP_Setup*)this; }
     void MessageBoxId_4A5CE0(int text, int a2, int a3, int a4, int a5);   // panel_ez message box by string id
     void UpdateControls_4FE3B0(int a1);              // base slot +0x170 (0x6258F8)
     int UserCommand_4F9AE0(unsigned msg, int arg); // base slot +0x64 (0x6258F8)

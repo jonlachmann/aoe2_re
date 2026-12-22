@@ -13,10 +13,10 @@
 #include "app/ProgInfo.hpp"
 
 // Subobject at [this+0x1b0] used by 0x4213D0.
-class C_cluster_520CE0;           // sound manager (sim/C_cluster_520CE0.hpp)
-class C_vt62D238;                 // game world (engine-late/C_vt62D238.hpp)
-class C_mouseptr;                 // mouse pointer (ui/C_mouseptr.hpp)
-class T464FD0;                    // player-profile list (gfx/T464FD0.hpp)
+class TSound_Driver;           // sound manager (sim/C_cluster_520CE0.hpp)
+class RGE_Game_World;                 // game world (engine-late/C_vt62D238.hpp)
+class TMousePointer;                 // mouse pointer (ui/C_mouseptr.hpp)
+class RGE_Game_Info;                    // player-profile list (gfx/T464FD0.hpp)
 
 class T42FAE0 {
 public:
@@ -55,8 +55,9 @@ class T4CD320;   // TU-local view in app/C_vt61DF78.cpp
 class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
 class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
 // engine: basegame / RGE_Base_Game (assert "basegame::setup_fonts" in slot +0xA4)
-class C_cluster_45DF20;
-class C_vt61DF78 {
+class TDrawSystem;
+// vtable 0x61DF78 (was C_vt61DF78)
+class RGE_Base_Game {
 public:
     virtual void DeletingDtor_000();
     virtual int Run_41CF70();
@@ -123,7 +124,7 @@ public:
     virtual void slot_047();
     virtual void slot_048();
     virtual void slot_049();
-    virtual C_vt62D238* slot50_NewWorld();  // +0xC8 create the game world (0x5B57F0)
+    virtual RGE_Game_World* slot50_NewWorld();  // +0xC8 create the game world (0x5B57F0)
     virtual int slot_051(void* msg);
     virtual int Idle_0D0();
     virtual int OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam);
@@ -169,7 +170,7 @@ public:
     int victoryMusic_10;                 // +0x10 victory music stream (-1 = not loaded; 0x4D3970)
     int defeatMusic_14;                 // +0x14 defeat music stream (-1 = not loaded)
     char pad_18[0x1C - 0x18];
-    T464FD0* playerProfile_1C;    // +0x1C player-profile list (gfx/T464FD0.hpp)
+    RGE_Game_Info* playerProfile_1C;    // +0x1C player-profile list (gfx/T464FD0.hpp)
     char pad_20[0x24 - 0x20];
     GPTR(ProgInfo) progInfo_24;   // +0x24 program-information record (app/ProgInfo.hpp)
     void* hwnd_28;               // +0x28 window handle (HWND)
@@ -184,7 +185,7 @@ public:
     int fullScreen_5C;                 // +0x5C full-screen flag (0x421F20/0x421F40)
     int errorCode_60;                 // +0x60 bring-up error code
     char pad_64[0x68 - 0x64];
-    C_cluster_45DF20* drawSystem_68;               // +0x68 map/view config (+0x2C tile divisor)
+    TDrawSystem* drawSystem_68;               // +0x68 map/view config (+0x2C tile divisor)
     int drawArea_6C;                 // +0x6C DirectDraw object
     char field_70;                // +0x70 (0x627094 compares with 3)
     char pad_71[0x74 - 0x71];
@@ -196,7 +197,7 @@ public:
     short soundCount_88;               // +0x88 sound-table count
     char pad_8a[0x8C - 0x8A];
     int sounds_8C;                 // +0x8C sound table (int* of entries)
-    C_cluster_520CE0* soundManager_90;   // +0x90 sound manager
+    TSound_Driver* soundManager_90;   // +0x90 sound manager
     char pad_94[0x1B0 - 0x94];
     void* comm_1B0;              // +0x1B0 screen/menu subobject (0x4213D0)
     char pad_1B4[0x1CC - 0x1B4];
@@ -207,7 +208,7 @@ public:
     int field_1DC;                // +0x1DC game screen/state
     int field_1E0;                // +0x1E0
     char pad_1E4[0x1E8 - 0x1E4];
-    C_mouseptr* mousePtr_1E8;        // +0x1E8 mouse pointer (cursor set)
+    TMousePointer* mousePtr_1E8;        // +0x1E8 mouse pointer (cursor set)
     char pad_1EC[0x1F4 - 0x1EC];
     int field_1f4;                // +0x1F4 cursor enable
     int field_1f8;                // +0x1F8
@@ -218,7 +219,7 @@ public:
     int fonts_20C;                // +0x20C 12-byte record table (0x41F6A0)
     char installDir_210[4];             // +0x210 install directory (length unknown)
     char pad_214[0x41C - 0x214];
-    C_vt62D238* world_41C;        // +0x41C game world
+    RGE_Game_World* world_41C;        // +0x41C game world
     int redrawPending_420;                // +0x420 redraw-pending flag (0x422420)
     short field_424;              // +0x424
     short field_426;              // +0x426 (0x4E2A50)
@@ -288,7 +289,7 @@ public:
     // sizeof == 0x10A4 (guest)
 
     // Base methods matched in sim/C_vt62C1E0.cpp / game/free_game.cpp.
-    C_vt61DF78* M_41B760(void* parent, int flag);  // base constructor body 0x41B760
+    RGE_Base_Game* M_41B760(void* parent, int flag);  // base constructor body 0x41B760
     void SetCursor_41FA40(int a1);        // 0x41FA40 set cursor
     float Get924_421750();
     int Get928_421760();
@@ -444,7 +445,7 @@ public:
     void UnpackMouse_41F780(int keys, int lParam, TMousePt41F780* pt, int* left, int* right,
                   int* ctrl, int* shift);
     int PlaySound_4222C0(int id, int a2, int a3);
-    C_vt61DF78* D_41BC60(int flags);   // 0x41BC60 scalar deleting dtor
+    RGE_Base_Game* D_41BC60(int flags);   // 0x41BC60 scalar deleting dtor
     void SetProfileName_41CE90(int idx, char* name);
     void GetProfileIndices_41CED0(int* a, int* b, int* c);
     int M_41ECF0();

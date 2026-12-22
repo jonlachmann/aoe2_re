@@ -19,7 +19,8 @@ struct Src4C0380 {
     int c;                        // +0x08
 };
 
-class C_vt6236D0 : public C_cluster_4BF6B0 {
+// vtable 0x6236D0 (was C_vt6236D0)
+class RGE_RMM_Cliff_Generator : public RGE_RANDOM_MAP_MODULE {
 public:
     int min_cliffs_38;                      // +0x38 start
     int max_cliffs_3c;                      // +0x3C range end
@@ -32,11 +33,11 @@ public:
     int avoid_count_4f8;                // +0x4F8 source-triple count
     GridNode4BF6B0 head_4fc;      // +0x4FC grid list head
 
-    C_vt6236D0* Init_4C02F0(int a1, int a2, T4C02F0Data data);
+    RGE_RMM_Cliff_Generator* Init_4C02F0(int a1, int a2, T4C02F0Data data);
     void BuildGrid_4C0380();
     void ClearArea_4C09F0(int a1, int a2, int a3);
     void PlaceCliff_4C0630();
     char Step_4C0910(int dir, int* px, int* py, int terr);
     char Generate_4C0330();
-    C_vt6236D0* D_4C25F0(int flags);   // 0x4C25F0 scalar deleting dtor
+    RGE_RMM_Cliff_Generator* D_4C25F0(int flags);   // 0x4C25F0 scalar deleting dtor
 };

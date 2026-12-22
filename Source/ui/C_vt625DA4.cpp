@@ -34,7 +34,7 @@ public:
     char pad_24[0xdc - 0x24];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x208 - 0xe0];
-    T51E7F0Entry* field_208;      // +0x208 background picture
+    TShape* field_208;      // +0x208 background picture
     char pad_20c[0x7e8 - 0x20c];
 };
 class C_vt625DA4_500940 : public B500940 {   // local view kept: one EH ctor view per ctor (0x501120 is the other)
@@ -50,7 +50,7 @@ public:
     int field_b0c;                // +0xB0C
     int field_b10;                // +0xB10
     char pad_b14[0xb28 - 0xb14];
-    T51E7F0Entry* field_b28;      // +0xB28
+    TShape* field_b28;      // +0xB28
     char pad_b2c[0xb70 - 0xb2c];
     int field_b70;                // +0xB70
     int field_b74;                // +0xB74
@@ -172,7 +172,7 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         field_b10++;
     if (!Load_502CB0())
         goto fail;
-    field_b28 = new T51E7F0Entry(name_8ec, -1);
+    field_b28 = new TShape(name_8ec, -1);
     if (!field_b28)
         return;
     SetF8_4A3410(0x320, 0x258);
@@ -208,7 +208,7 @@ public:
     void Other_501790();
 };
 MATCH_FUNC(0x501100)
-C_vt625DA4* C_vt625DA4::D_501100(int flags)
+TRIBE_Screen_Multimedia* TRIBE_Screen_Multimedia::D_501100(int flags)
 {
     ((Td501790*)this)->Other_501790();
     if (flags & 1)
@@ -234,7 +234,7 @@ public:
     int field_b0c;                // +0xB0C
     int field_b10;                // +0xB10
     char pad_b14[0xb28 - 0xb14];
-    T51E7F0Entry* field_b28;      // +0xB28
+    TShape* field_b28;      // +0xB28
     char pad_b2c[0xb70 - 0xb2c];
     int field_b70;                // +0xB70
     int field_b74;                // +0xB74
@@ -329,7 +329,7 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
         field_dc = 1;
         return;
     }
-    field_b28 = new T51E7F0Entry(name_8ec, -1);
+    field_b28 = new TShape(name_8ec, -1);
     if (!field_b28)
         return;
     SetF8_4A3410(0x320, 0x258);
@@ -364,7 +364,7 @@ int S50GetBulk::Get_501950()
 }
 
 MATCH_FUNC(0x501980)
-int C_vt625DA4::Set_501980(int a2, int a3, int a4, int a5, int a6)
+int TRIBE_Screen_Multimedia::Set_501980(int a2, int a3, int a4, int a5, int a6)
 {
     (void)a3; (void)a4; (void)a5; (void)a6;
     if (a2 == 27 || a2 == 32)
@@ -377,13 +377,13 @@ int C_vt625DA4::Set_501980(int a2, int a3, int a4, int a5, int a6)
 extern int (__cdecl *g_61C3C8)();
 
 MATCH_FUNC(0x501AF0)
-void C_vt625DA4::M_501AF0()
+void TRIBE_Screen_Multimedia::M_501AF0()
 {
     this->start_time_af4 = g_61C3C8();
 }
 
 MATCH_FUNC(0x503310)
-int C_vt625DA4::Set_503310(int a, int b, int c, int d, int e)
+int TRIBE_Screen_Multimedia::Set_503310(int a, int b, int c, int d, int e)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e;
     done_afc = 1;
@@ -397,7 +397,7 @@ public:
     int M_4A6360(int a1, int a2, int a3, int a4);
 };
 MATCH_FUNC(0x501960)
-int C_vt625DA4::Action_501960(int a1, int a2, int a3, int a4)
+int TRIBE_Screen_Multimedia::Action_501960(int a1, int a2, int a3, int a4)
 {
     return ((S4A6360Fwd*)this)->M_4A6360(a1, a2, a3, a4);
 }
@@ -418,10 +418,10 @@ public:
     virtual void vslot_00(int a1);
     ~C_vt625DA4_501790();
     void FreeList_502BA0();
-    T51E7F0Entry* field_b28;      // +0xB28
+    TShape* field_b28;      // +0xB28
     int field_b2c;                // +0xB2C
     int field_b30;                // +0xB30
-    T51E7F0Entry* field_b34;      // +0xB34
+    TShape* field_b34;      // +0xB34
     int field_b38[10];            // +0xB38
     int field_b60[4];             // +0xB60
     char pad_b70[0xb78 - 0xb70];
@@ -470,7 +470,7 @@ C_vt625DA4_501790::~C_vt625DA4_501790()
 // 0x5018A0 — reset the multimedia state (+0xB04 = 1, +0xB08 = 5000 ms,
 // +0xB60[4] = -1).
 MATCH_FUNC(0x5018A0)
-void C_vt625DA4::Reset_5018A0()
+void TRIBE_Screen_Multimedia::Reset_5018A0()
 {
     back_area_b78 = 0;
     pic_area_b7c = 0;
@@ -511,7 +511,7 @@ public:
     virtual void Delete_00(int flags);   // scalar deleting dtor
 };
 MATCH_FUNC(0x5019A0)
-int C_vt625DA4::Tick_5019A0()
+int TRIBE_Screen_Multimedia::Tick_5019A0()
 {
     if (first_tick_b0c)
     {
@@ -556,7 +556,7 @@ int C_vt625DA4::Tick_5019A0()
 // 0x501AC0 — slot +0x30 (draw): base draw on a full redraw, then the
 // sequence frame (0x501F70) with the redraw state kept; state cleared.
 MATCH_FUNC(0x501AC0)
-void C_vt625DA4::Draw_501AC0()
+void TRIBE_Screen_Multimedia::Draw_501AC0()
 {
     int state = need_redraw_38;
     if (state == 2)
@@ -596,7 +596,7 @@ struct T501B10Node {
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501B10)
-void C_vt625DA4::Step_501B10()
+void TRIBE_Screen_Multimedia::Step_501B10()
 {
     char line[0x400];
     char path[0x104];
@@ -625,7 +625,7 @@ void C_vt625DA4::Step_501B10()
             case 2: {
                 sub_5FCE14(line, "%d s-snd %d (%d)\n", n->d->id_00, n->d->start_1c, elapsed_af8);
                 OutputDebugStringA(line);
-                C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+                TSound_Driver* snd = g_6645c4->soundManager_90;
                 if (snd) {
                     sub_5FCE14(path, "campaign\\%s", n->d->name_28);
                     int h = snd->LoadEx_521090((int)path, 0, 0, 6);
@@ -648,7 +648,7 @@ void C_vt625DA4::Step_501B10()
         if (n->d->kind_04 == 2 && n->d->state_08 == 2) {
             unsigned now = timeGetTime();
             if (now - n->d->time_38 >= 1000) {
-                C_cluster_520CE0* snd = g_6645c4->soundManager_90;
+                TSound_Driver* snd = g_6645c4->soundManager_90;
                 if (snd) {
                     int h = n->d->sound_30;
                     if (h != -1 && !snd->IsPlaying_5217F0(h)) {
@@ -717,7 +717,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x501EB0)
-void C_vt625DA4::BuildCustom_501EB0()
+void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
 {
     T501EB0Node* node;
     if (seq_list_b2c && !done_afc)
@@ -730,7 +730,7 @@ void C_vt625DA4::BuildCustom_501EB0()
             {
                 if (!custom_screen_b84)
                     custom_screen_b84 = 0;
-                custom_screen_b84 = (C_vt621F6C*)new T501EB0Scr(node->data_00->text_28);
+                custom_screen_b84 = (TPanel*)new T501EB0Scr(node->data_00->text_28);
                 g_66EA48.SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
             }
             node = node->next_04;
@@ -764,7 +764,7 @@ extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
 WIP_FUNC(0x501F70)
-void C_vt625DA4::DrawSequence_501F70()
+void TRIBE_Screen_Multimedia::DrawSequence_501F70()
 {
     T501EB0Node* node;
     T501EB0Data* d;
@@ -954,7 +954,7 @@ struct T5027B0Node {
     T5027B0Node* next;            // +0x04
     T5027B0Node* prev;            // +0x08
 };
-class T5027B0 : public C_vt625DA4 {
+class T5027B0 : public TRIBE_Screen_Multimedia {
 public:
     void Add_5027B0(T501B10Data* src);
 };
@@ -1077,7 +1077,7 @@ void T5027B0::Add_5027B0(T501B10Data* src)
 // 0x502BA0 — free the sequence list from the tail back to the head: stop
 // each sound entry's sound, free each entry's buffer, entry and node.
 MATCH_FUNC(0x502BA0)
-void C_vt625DA4::FreeList_502BA0()
+void TRIBE_Screen_Multimedia::FreeList_502BA0()
 {
     if (!seq_list_b2c)
         return;
@@ -1089,7 +1089,7 @@ void C_vt625DA4::FreeList_502BA0()
         n = cur->prev_08;
         if (cur) {
             if (cur->data_00) {
-                C_cluster_520CE0* snd;
+                TSound_Driver* snd;
                 if (cur->data_00->kind_04 == 2 && cur->data_00->field_08 == 2
                     && g_6645c4 && (snd = g_6645c4->soundManager_90) != 0) {
                     int id = cur->data_00->sound_30;
@@ -1128,7 +1128,7 @@ extern void* __cdecl sub_5F8F80(int size);                              // mallo
 extern int __cdecl sub_4BE550(int tag, int id, char* name, void** out);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x502CB0)
-int C_vt625DA4::Load_502CB0()
+int TRIBE_Screen_Multimedia::Load_502CB0()
 {
     char tmp[0x104];
     void* h;
@@ -1181,7 +1181,7 @@ extern "C" int __cdecl sub_5FD072(int c);                   // isalpha
 extern int __cdecl sub_5FF460(char* a1, char* a2);          // _stricmp
 #pragma intrinsic(memset)
 MATCH_FUNC(0x502E00)
-int C_vt625DA4::Parse_502E00(char* data, int size)
+int TRIBE_Screen_Multimedia::Parse_502E00(char* data, int size)
 {
     T501B10Data d;
     char tok[512];
@@ -1345,7 +1345,7 @@ int C_vt625DA4::Parse_502E00(char* data, int size)
 // 0x5032B0 — timer: advance the running/paused time pair (+0xAF4/+0xAF8);
 // without sound-end mode, done once the elapsed time passes +0xB08.
 MATCH_FUNC(0x5032B0)
-void C_vt625DA4::Timer_5032B0()
+void TRIBE_Screen_Multimedia::Timer_5032B0()
 {
     if (timer_running_b00)
         start_time_af4 = g_61C3C8() - elapsed_af8;
@@ -1358,7 +1358,7 @@ void C_vt625DA4::Timer_5032B0()
 // 0x503320 — slot +0xD0 (focus): base handler, then pause/resume the game
 // object's sound for the active state.
 MATCH_FUNC(0x503320)
-void C_vt625DA4::Focus_503320(int on)
+void TRIBE_Screen_Multimedia::Focus_503320(int on)
 {
     Focus_4B9BB0(on);
     if (have_focus_78)

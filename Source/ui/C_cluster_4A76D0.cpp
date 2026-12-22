@@ -46,9 +46,9 @@ extern float g_61c584;
 #include "ui/C_vt6213C0.hpp"   // folded: PMap_4A7720
 struct PQuads_4A8010;
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
-struct PGame_4A7720 { char pad[0x41c]; C_vt62D238* world_41c; };
+struct PGame_4A7720 { char pad[0x41c]; RGE_Game_World* world_41c; };
 extern PGame_4A7720* g_6645c4;
-static inline C_vt62D238* World_4A7720() { return g_6645c4->world_41c; }
+static inline RGE_Game_World* World_4A7720() { return g_6645c4->world_41c; }
 struct PObs_4A7720 {
     char pad[0x1b8]; Path_496480_Sys* sys_1b8;
     int Mask_49C070(float* w);
@@ -61,7 +61,7 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
                        int* ids, int nids, int a7, int a8, PList_4A7720* path, float* weights,
                        char keepBounds, int a12)
 {
-    C_vt627094* t;
+    RGE_Static_Object* t;
     if (targetId != -1 && (t = World_4A7720()->GetObject_5EA420(targetId)) != 0
         && t->Dist_52B510(from->x, from->z, from->y) - radius <= range)
     {
@@ -76,8 +76,8 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
         return 4;
     if (a8 > 0 && !a7)
         return 4;
-    C_vt62D238* world = g_6645c4->world_41c;
-    C_vt6213C0* map = world->map_34;
+    RGE_Game_World* world = g_6645c4->world_41c;
+    RGE_Map* map = world->map_34;
     if (!map)
         return 4;
     if (from->x < 0.0f || from->z < 0.0f)
@@ -131,16 +131,16 @@ struct PQuad_4A7900 {
 struct PQuads_4A7900 { PQuad_4A7900* GetQuadtree_487370(C_vt621200* p); };
 class PFinder_4A7900 {
 public:
-    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, C_vt627094* u, float r, int a7,
+    unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Static_Object* u, float r, int a7,
                               float* a8, int a9, int a10, int a11, int a12);
 };
 extern int g_66F640[2];
 extern "C" double __cdecl sqrt(double);
 MATCH_FUNC(0x4A7900)
-int __cdecl sub_4A7900(C_vt627094* u, int id, Vector3 from, Vector3 to, float range,
+int __cdecl sub_4A7900(RGE_Static_Object* u, int id, Vector3 from, Vector3 to, float range,
                        float* len, int a7, int a8, char quick, int a9, char keepBounds)
 {
-    C_vt6213C0* map = World_4A7720()->map_34;
+    RGE_Map* map = World_4A7720()->map_34;
     if (from.x < 0.0f || from.z < 0.0)
         return 0;
     float w = (float)map->width;
@@ -156,7 +156,7 @@ int __cdecl sub_4A7900(C_vt627094* u, int id, Vector3 from, Vector3 to, float ra
     if (!(to.z < h))
         return 0;
     float dz, dx, d;
-    C_vt627094* t = 0;
+    RGE_Static_Object* t = 0;
     if (id != -1)
         t = World_4A7720()->GetObject_5EA420(id);
     PList_4A7900 pts(-1);
@@ -251,7 +251,7 @@ int __cdecl sub_4A7CC0(PUnit_4A7CC0* u, PUnit_4A7CC0* t, float x0, float z0, flo
                        float x1, float z1, float y1, float range, float* len, int a11, int a12,
                        int nblk, int* blk, PList_4A7CC0* path)
 {
-    C_vt6213C0* map = World_4A7720()->map_34;
+    RGE_Map* map = World_4A7720()->map_34;
     if (x0 < 0.0f || y0 < 0.0f)
         return 0;
     float w = (float)map->width;
@@ -339,7 +339,7 @@ MATCH_FUNC(0x4A8010)
 int __cdecl sub_4A8010(PUnit_4A8010* u, float x0, float y0, float x1, float y1, float r,
                        float* len, int a7, int a8, char quick)
 {
-    C_vt6213C0* map = World_4A7720()->map_34;
+    RGE_Map* map = World_4A7720()->map_34;
     if (x0 < 0.0f || y0 < 0.0f)
         return 0;
     float w = (float)map->width;

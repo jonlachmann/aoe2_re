@@ -22,7 +22,8 @@ public:
 };
 
 // engine: TribeMainDecisionAIModule (AI player)
-class C_vt6299CC {
+// vtable 0x6299CC (was C_vt6299CC)
+class TribeMainDecisionAIModule {
 public:
     void Wrap_56ABB0(int arg);
     void Wrap_56ABD0(int arg);
@@ -43,5 +44,5 @@ public:
     int Index_56C2B0(int type);
     void SetSlot_56C3B0(class Unit56C0A0* obj);
     class Unit56C0A0* Slot_56C3E0(int k);
-    C_vt6299CC* D_56AC10(int flags);   // 0x56AC10 scalar deleting dtor
+    TribeMainDecisionAIModule* D_56AC10(int flags);   // 0x56AC10 scalar deleting dtor
 };

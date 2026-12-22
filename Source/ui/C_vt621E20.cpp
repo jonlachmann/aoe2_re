@@ -13,7 +13,7 @@ extern float g_6611fc;
 extern int __cdecl sub_5FE1FC(void* f, char* fmt, ...);    // fscanf
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497DA0)
-C_vt621E20* C_vt621E20::Read_497DA0(void* f)
+RGE_Master_Player* RGE_Master_Player::Read_497DA0(void* f)
 {
     *(int*)this = 0x621e20;
     player_type_29 = 0;
@@ -45,7 +45,7 @@ public:
     virtual void Delete_00(int flags);
 };
 MATCH_FUNC(0x497E70)
-C_vt621E20* C_vt621E20::D_497E70(int flags)
+RGE_Master_Player* RGE_Master_Player::D_497E70(int flags)
 {
     Clear_497F40();
     if (flags & 1)
@@ -59,7 +59,7 @@ C_vt621E20* C_vt621E20::D_497E70(int flags)
 // int array from +0x20 when positive and read it, then read the +0x28 byte.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x497E90)
-C_vt621E20* C_vt621E20::LoadCtor_497E90(int fd)
+RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
 {
     *(int*)this = 0x621e20;
     sub_4BE980(fd, name_04, 0x14);
@@ -85,7 +85,7 @@ C_vt621E20* C_vt621E20::LoadCtor_497E90(int fd)
 // (+0x24 array / +0x1C object array). Each object is deleted via its slot-0
 // deleting destructor with flag 1 before its pointer slot is cleared.
 MATCH_FUNC(0x497F40)
-void C_vt621E20::Clear_497F40()
+void RGE_Master_Player::Clear_497F40()
 {
 #ifndef MATCHED_NATIVE
     *(int*)this = 0x621e20;
@@ -149,7 +149,7 @@ public:
 // the per-object type bytes from the file, then build each object through
 // the +0x08 factory with the file handle as the constructor's first argument.
 MATCH_FUNC(0x497FC0)
-void C_vt621E20::Load_497FC0(int fd, int a2, int a3)
+void RGE_Master_Player::Load_497FC0(int fd, int a2, int a3)
 {
     sub_4BE980(fd, &count_18, 2);
     if (count_18 > 0) {
@@ -170,7 +170,7 @@ void C_vt621E20::Load_497FC0(int fd, int a2, int a3)
 // 0x498320 — vtable +0x0C: store the new object count and, when positive,
 // allocate its pointer array.
 MATCH_FUNC(0x498320)
-void C_vt621E20::SetCount_498320(short n)
+void RGE_Master_Player::SetCount_498320(short n)
 {
     count_18 = n;
     if (n > 0)
@@ -181,7 +181,7 @@ void C_vt621E20::SetCount_498320(short n)
 // +0x24 buffer, then the object count and pointers, and load each object
 // through its own +0x18 slot.
 MATCH_FUNC(0x498630)
-void C_vt621E20::Load_498630(int fd)
+void RGE_Master_Player::Load_498630(int fd)
 {
     sub_4BEBD0(fd, &player_type_29, 1);
     sub_4BEBD0(fd, name_04, 0x14);
@@ -205,7 +205,7 @@ void C_vt621E20::Load_498630(int fd)
 // 0x498350 — vtable +0x10: the second object factory; same shape as 498060
 // but builds the five-argument-ctor object classes.
 MATCH_FUNC(0x498350)
-void C_vt621E20::Make2_498350(int a1, unsigned char type, int a3, int a4, int idx)
+void RGE_Master_Player::Make2_498350(int a1, unsigned char type, int a3, int a4, int idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {
@@ -235,7 +235,7 @@ void C_vt621E20::Make2_498350(int a1, unsigned char type, int a3, int a4, int id
 }
 
 MATCH_FUNC(0x498060)
-void C_vt621E20::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
+void RGE_Master_Player::Make_498060(int a1, unsigned char type, int a3, int a4, short idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {

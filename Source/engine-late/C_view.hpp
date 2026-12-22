@@ -4,7 +4,7 @@
 
 #include "Function.hpp"
 
-class T51E7F0Entry;
+class TShape;
 class C_cluster_522EB0;          // TClipSpan (sim/C_cluster_522EB0.hpp)
 struct ViewOutline;               // draw-list node outline view (C_view.cpp)
 
@@ -23,7 +23,7 @@ struct ViewTile {
     char pad_0c;
     unsigned char num_objs;       // +0x0D objects on this tile (0x5DA460)
     char pad_0e[0x10 - 0x0e];
-    T51E7F0Entry* pic;            // +0x10 cached blended tile image (0x5DA370)
+    TShape* pic;            // +0x10 cached blended tile image (0x5DA370)
     struct ViewObject** objs;     // +0x14
     char pad_18[28 - 0x18];
 };
@@ -33,7 +33,7 @@ struct ViewElevTile {
     char pad_00[4];
     unsigned char height;         // +0x04
     char pad_05[0x10 - 5];
-    T51E7F0Entry* pic;            // +0x10 cached tile image (0x483080)
+    TShape* pic;            // +0x10 cached tile image (0x483080)
 };
 
 struct ViewTileSize {
@@ -52,7 +52,7 @@ struct ViewFrameSet {
 struct ViewTerrain {              // 0x1A0 bytes
     unsigned char loaded;         // +0x00 (map+0x8C)
     char pad_01[0x20 - 0x01];
-    T51E7F0Entry* pic;            // +0x20 (map+0xAC) terrain shape
+    TShape* pic;            // +0x20 (map+0xAC) terrain shape
     char pad_24[0x28 - 0x24];
     int prio;                     // +0x28 (map+0xB4) blend priority
     int btype;                    // +0x2C (map+0xB8) blend type
@@ -96,7 +96,7 @@ struct ViewMap {
     void RefreshAll_47C850();
     void FreeShapes_483010();
     void Update_483080(ViewElevTile* t);
-    void InitShapes_482D90(class C_view* view);
+    void InitShapes_482D90(class RGE_View* view);
 };
 
 // Slot view of the map's vtable (editor brushes, 0x5DAFC0).
@@ -120,7 +120,7 @@ struct ViewRectSrc {
 
 struct ViewWorld {
     char pad_00[0x74];
-    class C_vt621110** objs_74;   // +0x74 master objects by id (0x5D5210)
+    class RGE_Master_Moving_Object** objs_74;   // +0x74 master objects by id (0x5D5210)
     char pad_78[0x88 - 0x78];
     ViewVisMap* vis;              // +0x88
     char pad_8c[0x9c - 0x8c];
@@ -163,7 +163,7 @@ struct ViewObject {
     char pad_40[0x48 - 0x40];
     unsigned char f48;            // +0x48
     char pad_49[0x1c4 - 0x49];
-    C_vt627094* f1c4;             // +0x1C4
+    RGE_Static_Object* f1c4;             // +0x1C4
 
     char Hit_52B670(short sx, short sy, short ax, short ay, short px, short py);
     char Hit_52B590(short sx, short sy, short px, short py, int slop);
@@ -344,7 +344,8 @@ struct ViewObjVt {
 
 
 class C_cluster_47DA00;
-class C_view : public C_vt621F6C {     // vtable 0x62CC3C: the panel base (0x621F6C) plus the view slots below
+// vtable 0x62CC3C (was C_view)
+class RGE_View : public TPanel {     // vtable 0x62CC3C: the panel base (0x621F6C) plus the view slots below
 public:
     // the view's own slots after the panel base's 61
     virtual int IsLocal_f4(ViewObject* obj);
@@ -398,7 +399,7 @@ public:
     void* white_pen_15c;                   // +0x15C GetStockObject(6)
     void* red_pen_160;                   // +0x160 CreatePen(0, 1, 0xFF)
     void* null_brush_164;                   // +0x164 GetStockObject(5)
-    class T51E7F0Entry* water_168;     // +0x168 "g_wtr.slp" shape
+    class TShape* water_168;     // +0x168 "g_wtr.slp" shape
     unsigned char drag_16c;       // +0x16C pending mouse action (1..9, 0x5DAE90)
     char pad_16d[3];
     int drag_x_170;               // +0x170 drag start
@@ -462,9 +463,9 @@ public:
     int row_w_7e0[49];            // +0x7E0 diamond row widths 1,5,..,97,..,5,1
     int* edge_mask_8a4;           // +0x8A4 256 bit masks of the edge shapes (0x5D2DA0)
     unsigned char* edge_list_8a8; // +0x8A8 256 x 4 edge shape ids, 0xFF = none (0x5D2DA0)
-    T51E7F0Entry* tile_8ac;       // +0x8AC scratch tile image (0x5D28D0, 0x51E9E0 over templ_39c[0])
+    TShape* tile_8ac;       // +0x8AC scratch tile image (0x5D28D0, 0x51E9E0 over templ_39c[0])
 
-    C_view* Delete_5D2210(int flags);
+    RGE_View* Delete_5D2210(int flags);
     void GetSize_5D6120(unsigned short* a, unsigned short* b);
     int Setup_5D2410(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8,
                      char* name);
@@ -472,8 +473,8 @@ public:
     void Sub_5D28D0();
     void BuildEdges_5D2DA0();     // 0x5D2DA0
     void Free_5D2FB0();           // 0x5D2FB0
-    char Blend_5D3170(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
-                      T51E7F0Entry* b, int bf, int edge, int mode, int shift);
+    char Blend_5D3170(TShape* dst, int df, TShape* a, int af,
+                      TShape* b, int bf, int edge, int mode, int shift);
     char Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
                      unsigned char** list, int n);
     char Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char* pattern,
@@ -531,8 +532,8 @@ public:
                     short* out_sx, short* out_sy);
     int Shape_5D8990(int c, int r, int w, int h, int mask, unsigned char edge);
     short Frame_5DA280(unsigned char terrain, unsigned char h, short c, short r);
-    char Blend_5D3320(T51E7F0Entry* dst, int df, T51E7F0Entry* a, int af,
-                      T51E7F0Entry* b, int bf, int edge, int mode, int shift);
+    char Blend_5D3320(TShape* dst, int df, TShape* a, int af,
+                      TShape* b, int bf, int edge, int mode, int shift);
     int DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, int y, int c, int r,
                            unsigned char vis, int a8, int a9);
     int Hit_5DA370(ViewTile* tile, short sx, short sy, short tx, short ty, int* pt);
@@ -540,7 +541,7 @@ public:
                             ViewPoint* pt, int a4, short* a8, short* a9,
                             ViewObject* prev, char flag);
     int Bounds_5D9990(int c, int r, int* idx, int* x0, int* y0, int* x1, int* y1);
-    void DrawShape_5D9410(int x, int y, T51E7F0Entry* shape, int frame, unsigned char vis,
+    void DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned char vis,
                           unsigned char flags, int fog, int lit);
     int MouseIn_5D95E0(struct ViewMousePt* pt, int dx, int dy);
     int Tile_5D9680(int x, int y, int* out_c, int* out_r);

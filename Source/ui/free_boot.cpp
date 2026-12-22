@@ -284,5 +284,5 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
 // owner class C_vt62C1E0 (vtable 0x62C1E0), keeping the call site's direct symbol.
 TWinMainObj* TWinMainObj::Init_5B0EC0(char* info, int a2)
 {
-    return (TWinMainObj*)((C_vt62C1E0*)this)->M_5B0EC0(info, a2);
+    return (TWinMainObj*)((TRIBE_Game*)this)->M_5B0EC0(info, a2);
 }

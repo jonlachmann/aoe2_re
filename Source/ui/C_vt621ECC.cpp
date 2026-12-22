@@ -187,7 +187,7 @@ void C_vt621ECC::M_49A670()
 // released through slot +0x08 (which removes them, so the index steps back);
 // every 91 elements redraw the mouse pointer (0x48B5B0).
 #include "ui/C_mouseptr.hpp"
-extern C_mouseptr* g_66db7c;
+extern TMousePointer* g_66db7c;
 MATCH_FUNC(0x49A6A0)
 void C_vt621ECC::SweepDead_49A6A0()
 {

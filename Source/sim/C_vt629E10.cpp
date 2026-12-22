@@ -21,7 +21,7 @@ int IsClass_583F60(char* p)
 #include "ui/C_vt621200.hpp"   // folded: T584300Type, T583FA0Type
 class C_vt629E10_583FA0 : public C_cluster_411D20 {
 public:
-    C_vt629E10_583FA0(C_vt61CE24* unit, int b);
+    C_vt629E10_583FA0(RGE_Action_Object* unit, int b);
     virtual void vslot_00();
     float home_y_1a4;    // +0x1A4 (f1a0 holds x)
     float home_z_1a8;    // +0x1A8
@@ -30,7 +30,7 @@ public:
 // 0x583FA0 — C_vt629E10 constructor: 28-entry type table, 4 s period,
 // home point = the unit's position; class 0x3B units get +0x169 = 0.
 MATCH_FUNC(0x583FA0)
-C_vt629E10_583FA0::C_vt629E10_583FA0(C_vt61CE24* unit, int b) : C_cluster_411D20((int)unit, b)
+C_vt629E10_583FA0::C_vt629E10_583FA0(RGE_Action_Object* unit, int b) : C_cluster_411D20((int)unit, b)
 {
     count_164 = 0x1c;
     types_160 = new int[0x1c];
@@ -80,7 +80,7 @@ struct S629E10Notify { int caller_0; int recip_4; int type_8; int p1_c; int p2_1
 // (slot +0x108) and re-runs slot +0xA0, returning 3; 0x20F returns 2; the
 // rest go to the base handler 0x417A40.
 MATCH_FUNC(0x5841C0)
-int C_vt629E10::Notify_5841C0(S629E10Notify* n, unsigned long t)
+int TribePreyUnitAIModule::Notify_5841C0(S629E10Notify* n, unsigned long t)
 {
     switch (n->type_8) {
     case 0x1f4:
@@ -108,8 +108,8 @@ int C_vt629E10::Notify_5841C0(S629E10Notify* n, unsigned long t)
 #include "sim/C_vt627094.hpp"   // folded: T584300Found
 class T584300Finder {
 public:
-    C_vt627094* Find_49A920(int kind, float x, float y, int a, int b, int c);
-    C_vt627094* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
+    RGE_Static_Object* Find_49A920(int kind, float x, float y, int a, int b, int c);
+    RGE_Static_Object* Find_49AAD0(int kind, float x, float y, int a, int b, int c);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T584300World
 class T584300Owner {
@@ -118,7 +118,7 @@ public:
     char pad_00[0x78];
     T584300Finder* finder_78;        // +0x78
     char pad_7c[0x8c - 0x7c];
-    C_vt62D238* world_8c;          // +0x8C
+    RGE_Game_World* world_8c;          // +0x8C
     char pad_90[0xa18 - 0x90];
     short count_a18;                 // +0xA18
     char pad_a1a[0xa4e - 0xa1a];
@@ -128,13 +128,13 @@ public:
 };
 extern "C" int __cdecl rand_5FCA45();
 MATCH_FUNC(0x584300)
-int C_vt629E10::Update_584300(int a1)
+int TribePreyUnitAIModule::Update_584300(int a1)
 {
     if (unit_04->master_08->cls_16 == 0x3b) {
         if (unit_04->master_08->id_10 != 0x2c0 && !unit_04->inside_obj_20 && field_28 == -1
             && unit_04->owner_0c->Get_48F970()) {
             T584300Owner* o = (T584300Owner*)unit_04->owner_0c;
-            C_vt627094* r;
+            RGE_Static_Object* r;
             if (o->count_a18 > 0)
                 r = o->finder_78->Find_49A920(0x52, unit_04->world_x_38, unit_04->world_y_alias_3c, 1, 2, 0);
             else if (o->count_a4e > 0)
@@ -149,7 +149,7 @@ int C_vt629E10::Update_584300(int a1)
     } else {
         int id = V_3C(-1, -1, -1, -1, -1, 0);
         if (id != -1) {
-            C_vt627094* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
+            RGE_Static_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(id);
             if (obj) {
                 float r = (float)unit_04->Get_48E2D0() * 3.0f;
                 float dx = obj->world_x_38 - unit_04->world_x_38;

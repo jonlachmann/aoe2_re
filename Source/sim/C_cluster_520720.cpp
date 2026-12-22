@@ -84,7 +84,7 @@ struct TWavHdr520 {
     unsigned long data, dataSize;
 };
 struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved; TWavFmt520* lpwfxFormat; };
-extern C_cluster_5200F0* g_7407E0;
+extern TSoundMixer* g_7407E0;
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 extern void* __cdecl sub_5F8F80(int size);                // malloc
 extern void __cdecl sub_5F90B0(void* p);                  // free

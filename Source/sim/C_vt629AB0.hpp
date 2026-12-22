@@ -28,16 +28,17 @@ struct Ai629AB0 {
 };
 
 // engine: TribeResourceAIModule
-class C_vt629AB0 : public C_vt61D608 {
+// vtable 0x629AB0 (was C_vt629AB0)
+class TribeResourceAIModule : public C_vt61D608 {
 public:
     Ai629AB0* ai_f0;              // +0xF0 owning AI player
     int count_f4;                 // +0xF4 resource count
 
-    C_vt629AB0* Init_56C410(int a1, int a2, int count, int a4, int a5, int a6);
+    TribeResourceAIModule* Init_56C410(int a1, int a2, int count, int a4, int a5, int a6);
     void Init_56C4F0();
     int Save_56C500(int fd);            // 0x56C500 writes the +0xF4 resource count
     int Stock_56C520(int i);
     int CanAfford_56C560(Res629AB0* cost);
     const char* Name_56C5F0(int i);
-    C_vt629AB0* D_56C450(int flags);   // 0x56C450 scalar deleting dtor
+    TribeResourceAIModule* D_56C450(int flags);   // 0x56C450 scalar deleting dtor
 };

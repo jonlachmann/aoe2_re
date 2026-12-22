@@ -126,7 +126,8 @@ struct T45DFNode {
     T45DFNode* next;              // +0x08
 };
 
-class C_cluster_45DF20 {
+// was C_cluster_45DF20
+class TDrawSystem {
 public:
     void* hinst_00;               // +0x00 hinstance
     void* hwnd_04;               // +0x04 hwnd
@@ -180,7 +181,7 @@ public:
 
     void M_5ECE5C();
     void EnumModes_45DF20(int a1);
-    static int __stdcall EnumModesCb_45DFE0(T45DFSurfDesc* sd, C_cluster_45DF20* ctx);
+    static int __stdcall EnumModesCb_45DFE0(T45DFSurfDesc* sd, TDrawSystem* ctx);
     int HasMode_45E2C0(int w, int h, int bpp);
     int Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen, char mode,
                  int w, int h, int flag);
@@ -200,7 +201,7 @@ public:
     int Err_45F3F0(int hr);
     int Nearest_45F650(int r, int g, int b);
     void Hook_45F6F0(int start, int count, PaletteEntry* pal);
-    C_cluster_45DF20* Init_45DDB0();  // 0x45DDB0
+    TDrawSystem* Init_45DDB0();  // 0x45DDB0
     void SetPaletteEntries_45F8A0();            // 0x45F8A0 push +0xB8 into the DirectDraw palette
     void SetPalette_45F5C0(void* a1);   // moved from C_cluster_45F5C0 (rename.py)
 };

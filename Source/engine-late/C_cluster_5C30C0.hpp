@@ -22,9 +22,9 @@ struct ScoreItem5C30C0 {
     ScoreItem5C30C0* next_24;     // +0x24 next item of the +0x14 list (0x5D0700)
 };
 
-class C_vt62D238;
+class RGE_Game_World;
 struct ScorePlayer5C30C0;
-class C_cluster_5C30C0;
+class RGE_Victory_Conditions;
 
 // Unit master (type record) fields the victory checks read.
 #include "ui/C_vt621200.hpp"   // folded: ScoreMaster5C30C0
@@ -35,9 +35,9 @@ class C_cluster_5C30C0;
 // Player object list (+0x78).
 struct ScoreObjList5C30C0 {
     char pad_00[4];
-    C_vt627094** objs;        // +0x04
+    RGE_Static_Object** objs;        // +0x04
     int count;                    // +0x08
-    C_vt627094* Find_49AA90(int id);   // 0x49AA90 object by id
+    RGE_Static_Object* Find_49AA90(int id);   // 0x49AA90 object by id
 };
 
 // +0x88 exploration counter (0x5DDCF0: explored / total).
@@ -59,11 +59,11 @@ struct ScoreNode5C30C0 {
     int amount_20;                // +0x20 count / threshold
     union {
         int attr_24;              // +0x24
-        C_vt627094* obj_24;
+        RGE_Static_Object* obj_24;
     };
     union {
         int attr_28;              // +0x28
-        C_vt627094* obj_28;
+        RGE_Static_Object* obj_28;
     };
     unsigned char group_2c;       // +0x2C group id (0x5D0620)
     unsigned char allied_2d;      // +0x2D allies count towards it
@@ -78,9 +78,9 @@ struct ScorePlayer5C30C0 {
     C_vt621200** masters_74; // +0x74 unit type table (0x5D15A0)
     ScoreObjList5C30C0* objects;  // +0x78
     char pad_7c[0x84 - 0x7c];
-    C_cluster_5C30C0* score;      // +0x84
+    RGE_Victory_Conditions* score;      // +0x84
     ScoreExplore5C30C0* explore;  // +0x88
-    C_vt62D238* world;      // +0x8C
+    RGE_Game_World* world;      // +0x8C
     char pad_90[0x9C - 0x90];
     int id;                       // +0x9C
     char pad_a0[0xA2 - 0xA0];
@@ -96,7 +96,8 @@ struct ScorePlayer5C30C0 {
 
 #include "engine-late/C_vt62D238.hpp"   // folded: ScoreWorld5C30C0
 
-class C_cluster_5C30C0 {
+// was C_cluster_5C30C0
+class RGE_Victory_Conditions {
 public:
     int vtbl_0;                   // +0x00
     struct ScoreNode5C30C0* head_4; // +0x04 node list (0x5D0760)
@@ -110,22 +111,22 @@ public:
     int field_20;                 // +0x20
     int field_24;                 // +0x24
 
-    C_cluster_5C30C0* Init_5D0370(ScorePlayer5C30C0* owner);
-    C_cluster_5C30C0* Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap, char has_ver); // 0x5CFFB0 load ctor
+    RGE_Victory_Conditions* Init_5D0370(ScorePlayer5C30C0* owner);
+    RGE_Victory_Conditions* Load_5CFFB0(ScorePlayer5C30C0* owner, int fd, int* remap, char has_ver); // 0x5CFFB0 load ctor
     bool Check_5D17D0();          // 0x5D17D0 state +0x10 == 2 (ui S4ACC84 view calls it)
     void Check_5D0620();
     unsigned char Refresh_5D0700();
     void Notify_5D0760(int attr);
     ScoreNode5C30C0* NewNode_5D1230(unsigned char group, unsigned char allied);
-    bool AddDestroy_5D1270(unsigned char group, C_vt627094* obj, unsigned char allied);
+    bool AddDestroy_5D1270(unsigned char group, RGE_Static_Object* obj, unsigned char allied);
     bool AddCount_5D12A0(unsigned char group, int obj_type, int count, unsigned char allied);
     bool AddCountArea_5D12D0(unsigned char group, int obj_type, int count, float x0, float y0, float x1, float y1, unsigned char allied);
-    bool AddKeep_5D1320(unsigned char group, C_vt627094* obj);
+    bool AddKeep_5D1320(unsigned char group, RGE_Static_Object* obj);
     bool AddLost_5D1350(unsigned char group, int obj_type, int count, ScorePlayer5C30C0* player);
     bool AddNoneLeft_5D1390(unsigned char group, int obj_type, ScorePlayer5C30C0* player);
     bool AddDefeated_5D13C0(unsigned char group, ScorePlayer5C30C0* player);
-    bool AddNear_5D13F0(unsigned char group, C_vt627094* a, C_vt627094* b);
-    bool AddInArea_5D1430(unsigned char group, C_vt627094* obj, float x0, float y0, float x1, float y1);
+    bool AddNear_5D13F0(unsigned char group, RGE_Static_Object* a, RGE_Static_Object* b);
+    bool AddInArea_5D1430(unsigned char group, RGE_Static_Object* obj, float x0, float y0, float x1, float y1);
     bool AddAttr_5D1470(unsigned char group, int attr, int amount, unsigned char allied);
     bool AddExplored_5D14C0(unsigned char group, int pct, unsigned char allied);
     bool AddScore_5D1510(unsigned char group, int amount, unsigned char allied);
@@ -165,14 +166,15 @@ public:
     int Last_5D1F00(char a2);
     int Best_5D1F20(unsigned char tag);
     int Get_4A2060();             // +0x1C total (ui/C_vt621F6C.cpp)
-    C_cluster_5C30C0* Init_5C3090(int a1, int a2, int a3, int a4);
-    C_cluster_5C30C0* Init_5C30C0(int a1);
+    RGE_Victory_Conditions* Init_5C3090(int a1, int a2, int a3, int a4);
+    RGE_Victory_Conditions* Init_5C30C0(int a1);
 };
 
 // C_vt62C5A4 — the tribe score object (vtable 0x62C5A4, ctors 0x5C3090 /
 // 0x5C30C0): adds node type 100 "research a tech" (bodies in
 // engine-late/C_cluster_5C30C0.cpp).
-class C_vt62C5A4 : public C_cluster_5C30C0 {
+// vtable 0x62C5A4 (was C_vt62C5A4)
+class TRIBE_Victory_Conditions : public RGE_Victory_Conditions {
 public:
     void Check_5C30E0(ScoreNode5C30C0* n);
     void Tech_5C3100(ScoreNode5C30C0* n);

@@ -56,7 +56,7 @@ public:
     void Other_4f37c0();
 };
 MATCH_FUNC(0x4F3440)
-C_vt6256F8* C_vt6256F8::D_4F3440(int flags)
+TRIBE_Screen_MP_Setup_Load* TRIBE_Screen_MP_Setup_Load::D_4F3440(int flags)
 {
     ((Td4f37c0*)this)->Other_4f37c0();
     if (flags & 1)
@@ -136,9 +136,9 @@ C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
 // name, player number and checksum, copy our civ/colour/team into the
 // screen and the game object and the controls, blank the name labels,
 // refresh, then mark every saved human/computer slot's state.
-extern C_cluster_438F10* g_66450c;
+extern TSavedGameList* g_66450c;
 MATCH_FUNC(0x4F3560)
-void C_vt6256F8::Load_4F3560(char* game)
+void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
 {
     g_66450c->Default_439410(&hdr_ddc);
     g_66450c->Load_439C90(&hdr_ddc, game);
@@ -197,7 +197,7 @@ C_vt6256F8_4F37C0::~C_vt6256F8_4F37C0()
 // 0x4F3830 — show the loaded saved game's settings in the option controls
 // (map type / scenario name, the drop-downs and check buttons), all disabled.
 MATCH_FUNC(0x4F3830)
-void C_vt6256F8::ShowSavedSettings_4F3830()
+void TRIBE_Screen_MP_Setup_Load::ShowSavedSettings_4F3830()
 {
     if (!saved_loaded_da4)
         return;
@@ -292,7 +292,7 @@ typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
 // shape in that arm (it loads the cd label's vtable into ebp before the M_421860 call, i.e. the
 // nested call), so the real lever is elsewhere; left: st in ebp+spill, p/slot roles, the arm itself.
 WIP_FUNC(0x4F3B70)
-void C_vt6256F8::RefreshPlayers_4F3B70()
+void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
 {
     char buf[500];
     if (!saved_loaded_da4)
@@ -307,7 +307,7 @@ void C_vt6256F8::RefreshPlayers_4F3B70()
         int st = g_664520->PlayerState_42D580(p);
         int mine = g_664520->GetMe_42D470() == p;
         if (st == 2) {
-            ((C_vt621F6C*)pics_dbc[i])->SetActive_14(0);
+            ((TPanel*)pics_dbc[i])->SetActive_14(0);
             int cd = g_6645c4->M_421860(i);
             Base()->cd_label_8c0[i]->SetActive_14(cd);
             char* nm = (char*)g_6645c4->M_4218A0(i);
@@ -378,7 +378,7 @@ void C_vt6256F8::RefreshPlayers_4F3B70()
             ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
             Base()->player_drop_9a0[i]->AddText_4B2910(buf, 4);
         } else {
-            ((C_vt621F6C*)pics_dbc[i])->SetActive_14(1);
+            ((TPanel*)pics_dbc[i])->SetActive_14(1);
             ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
             Base()->player_drop_9a0[i]->AddText_4B2910(buf, 0);
@@ -402,7 +402,7 @@ void C_vt6256F8::RefreshPlayers_4F3B70()
                         c = 0xff00;
                     } else {
                         ((Log5_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
-                        ((C_vt621F6C*)pics_dbc[i])->SetActive_14(1);
+                        ((TPanel*)pics_dbc[i])->SetActive_14(1);
                         ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
                         c = 0xffff;
                     }
@@ -454,12 +454,12 @@ void C_vt6256F8::RefreshPlayers_4F3B70()
 // drop-down instead of the name label when another, open (type 1/3, used)
 // slot of the saved game may be taken.
 MATCH_FUNC(0x4F4300)
-void C_vt6256F8::UpdateControls_4F4300(int a1)
+void TRIBE_Screen_MP_Setup_Load::UpdateControls_4F4300(int a1)
 {
     if (!saved_loaded_da4)
         return;
     UpdateControls_4FE3B0(a1);
-    ((C_pnl_btn*)reset_btn_d30)->SetDisabled_4AF980(1);
+    ((TButtonPanel*)reset_btn_d30)->SetDisabled_4AF980(1);
     for (int i = 0; i < 8; i++) {
         int p = i + 1;
         int slot;
@@ -491,7 +491,7 @@ extern int g_664528;
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
 MATCH_FUNC(0x4F4420)
-int C_vt6256F8::UserCommand_4F4420(unsigned msg, int arg)
+int TRIBE_Screen_MP_Setup_Load::UserCommand_4F4420(unsigned msg, int arg)
 {
     if (ignore_commands_da8)
         return 1;
@@ -515,7 +515,7 @@ int C_vt6256F8::UserCommand_4F4420(unsigned msg, int arg)
 // two humans are present and the game object accepts the human count; on
 // success close "Status Screen" and start the countdown (or launch).
 MATCH_FUNC(0x4F4500)
-int C_vt6256F8::LaunchCheck_4F4500(int a1)
+int TRIBE_Screen_MP_Setup_Load::LaunchCheck_4F4500(int a1)
 {
     int i;
     for (i = 1; i < 9; i++)
@@ -586,7 +586,7 @@ int C_vt6256F8::LaunchCheck_4F4500(int a1)
 // settings, stop the +0xB9C sound, mark the saved computer slots, start the
 // session, reset the chat and load the save (string 0x961 on failure).
 MATCH_FUNC(0x4F47C0)
-int C_vt6256F8::Launch_4F47C0()
+int TRIBE_Screen_MP_Setup_Load::Launch_4F47C0()
 {
     if (settings_dirty_d88) {
         g_6645c4->slot_019();
@@ -639,7 +639,7 @@ public:
     void Apply_465140();
 };
 MATCH_FUNC(0x4F5AB0)
-void C_vt6256F8::ResetFields_4F5AB0()
+void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
 {
     int i;
 
@@ -847,14 +847,14 @@ void C_vt6256F8::ResetFields_4F5AB0()
 // -1 block and in the same-civ arm (eax) before the shared LoadEx and the changed arm cross-jumps into
 // the -1 block's `ba0 = M()`; with a per-arm `snd = sm` (flat, 29) the hoist is lost; three LoadEx
 // copies (31), gotos into the -1 block (22..31) tried.
-static inline C_cluster_520CE0* Snd_4F6610() { return g_6645c4->soundManager_90; }
+static inline TSound_Driver* Snd_4F6610() { return g_6645c4->soundManager_90; }
 // wave 3 2026-12-21 (blk 17 -> 7): the sound manager read through an inline accessor Snd_4F6610() at
 // all seven sites (single sites 11..27). Left: the -1/changed arm layout (nested goto 32, full arms 12).
 // wave 4 2026-12-21: the per-arm `snd = sm` form (the original loads the manager in the -1 and same-civ
 // arms before the shared LoadEx) with every 2^8 accessor/direct choice over its eight manager reads:
 // 22..32 (the two IsPlaying heads are no longer hoisted above the je).
 WIP_FUNC(0x4F6610)
-int C_vt6256F8::PlayCivMusic_4F6610()
+int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
 {
     char buf[0x400];
     if (!Snd_4F6610())
@@ -900,7 +900,7 @@ int C_vt6256F8::PlayCivMusic_4F6610()
 }
 
 MATCH_FUNC(0x4F6850)
-int C_vt6256F8::Idle_4F6850()
+int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
 {
 #ifndef MATCHED_NATIVE
     unsigned long now = timeGetTime();
@@ -920,7 +920,7 @@ int C_vt6256F8::Idle_4F6850()
                 field_d64 = now;
                 for (int i = 0; i < 8; i++) {
                     char buf[20];
-                    C_global_66451C* g = g_664520;
+                    TCommunications_Handler* g = g_664520;
                     int lat = g->turnTiming_15f8->Latency_438910(i + 1);
                     if (lat >= 0 && i != g_664520->GetMe_42D470() - 1) {
                         if (latency_time_d68[i] == 0)
@@ -983,14 +983,14 @@ int C_vt6256F8::Idle_4F6850()
 }
 
 MATCH_FUNC(0x4FA920)
-int C_vt6256F8::M_4FA920(int a, int b)
+int TRIBE_Screen_MP_Setup_Load::M_4FA920(int a, int b)
 {
     (void)a; (void)b;
     return 1;
 }
 
 MATCH_FUNC(0x4FA930)
-void C_vt6256F8::SyncColor_4FA930(int index, int flag)
+void TRIBE_Screen_MP_Setup_Load::SyncColor_4FA930(int index, int flag)
 {
     if (flag == 1 && my_color_bb4 != 0)
         color_btn_960[index]->SelectById_4AF8F0(my_color_bb4);
@@ -1008,7 +1008,7 @@ void C_vt6256F8::SyncColor_4FA930(int index, int flag)
 }
 
 MATCH_FUNC(0x4FA9E0)
-void C_vt6256F8::SyncTeam_4FA9E0(int index, int flag)
+void TRIBE_Screen_MP_Setup_Load::SyncTeam_4FA9E0(int index, int flag)
 {
     if (flag == 1 && my_team_bb8 != 0) {
         team_btn_980[index]->SetState_F4(my_team_bb8 - 1);
@@ -1026,7 +1026,7 @@ void C_vt6256F8::SyncTeam_4FA9E0(int index, int flag)
 }
 
 MATCH_FUNC(0x4FAA80)
-void C_vt6256F8::SyncCiv_4FAA80(int index, int flag)
+void TRIBE_Screen_MP_Setup_Load::SyncCiv_4FAA80(int index, int flag)
 {
     if (civ_drop_9c0[index]->field_108 != 2) {
         int r;

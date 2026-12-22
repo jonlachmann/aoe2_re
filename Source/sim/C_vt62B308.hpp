@@ -21,7 +21,8 @@ struct T599220Entry {
 };
 
 // engine: TRIBE_Map
-class C_vt62B308 : public C_vt6213C0 {
+// vtable 0x62B308 (was C_vt62B308)
+class TRIBE_Map : public RGE_Map {
 public:
     char pad_9158[0x916C - 0x9158];
     int cellX_916c;               // +0x916C cell record (0x59AB70 refreshes it)
@@ -58,5 +59,5 @@ public:
     bool Line_59AB70(int a1, int a2, int a3, int a4, int a5, int a6);
     void Generate_5995D0(int w, int h, char* name, int players);
     void Shore_59AC20(int x0, int y0, int x1, int y1, int terrain);
-    C_vt62B308* D_599550(int flags);   // 0x599550 scalar deleting dtor
+    TRIBE_Map* D_599550(int flags);   // 0x599550 scalar deleting dtor
 };

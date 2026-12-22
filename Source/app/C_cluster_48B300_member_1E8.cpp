@@ -10,7 +10,7 @@ extern void (__stdcall *g_61C288)(void* a1, int a2, int a3);
 #include "types/ui/C_cluster_48B300.h"
 
 MATCH_FUNC(0x41F920)
-void C_vt61DF78::M_41F920()
+void RGE_Base_Game::M_41F920()
 {
     if (field_1f4 != 0) {
         if (customMouse_74 == 0 || field_1f8 != 0) {
@@ -29,7 +29,7 @@ void C_vt61DF78::M_41F920()
 // +0x1F4 is set, else 0x48B490); system cursor: 0x48B490, then restore the
 // latched +0x1FC cursor (or none).
 MATCH_FUNC(0x41F980)
-void C_vt61DF78::M_41F980(int show)
+void RGE_Base_Game::M_41F980(int show)
 {
     if (customMouse_74 != 0)
         field_1f8 = show;

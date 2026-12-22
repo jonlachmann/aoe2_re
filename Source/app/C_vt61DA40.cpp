@@ -155,9 +155,9 @@ int C_vt61DA40::Init_41A210(int a1, int a2, int a3, int a4, int a5)
     field_a4 = 0;
     SetSleep_52C190(0);
     if (!field_18) {
-        field_18 = (C_vt61DA40_UpdTgt*)((C_vt627094*)this)->NewSprite_238();
+        field_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
         field_10 = 0;
-        ((C_vt627094*)this)->SetGraphic_52A380(((C_vt61DA40_InitUnit*)field_08)->field_18);
+        ((RGE_Static_Object*)this)->SetGraphic_52A380(((C_vt61DA40_InitUnit*)field_08)->field_18);
     }
 #endif
     return 1;

@@ -8,10 +8,11 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-class T51E7F0Entry;
+class TShape;
 
 class C_cluster_4B8B20;
-class C_pnl_lst : public C_vt621F6C {
+// vtable 0x622B50 (was C_pnl_lst)
+class TListPanel : public TPanel {
 public:
     virtual void SetTextArray_F4(int a1, int a2);  // slot +0x0F4
     virtual void slot_62();  // slot +0x0F8
@@ -46,7 +47,7 @@ public:
     char pad_152[0x154 - 0x152];  // +0x152..+0x154
     int field_154;                // +0x154
     int field_158;                // +0x158 (int: 0x4B5DD0/0x4B6330 read it as the row height, 0x4BBD30 stores it)
-    T51E7F0Entry* bgShape_15c;    // +0x15C background shape (0x4BBAE0; pnl_txt's field)
+    TShape* bgShape_15c;    // +0x15C background shape (0x4BBAE0; pnl_txt's field)
     short bgTileW_160;            // +0x160 shape tile width
     short bgTileH_162;            // +0x162 shape tile height
     enum { kNames_158_0, kNames_158_1 };   // keeps the C1 name count of the old +0x158..+0x160 byte views
@@ -152,7 +153,7 @@ public:
     void Focus_4B67F0(int on);    // slot +0xD0
     int Char_4B5F60(int ch, int count); // slot +0x5C
     void Draw_4B6330();           // slot +0x30
-    C_pnl_lst* D_4B59D0(int flags);   // 0x4B59D0 scalar deleting dtor
+    TListPanel* D_4B59D0(int flags);   // 0x4B59D0 scalar deleting dtor
     void Destroy_4B59F0();
     void SetSeparator_4B6860(int a, unsigned char b);
 };

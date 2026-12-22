@@ -8,7 +8,7 @@
 
 // Shared shapes for the creatable-object-type placement checks
 // (0x598B10 here, 0x597230 in C_vt62B0A8).
-class C_vt622368;
+class RGE_Player;
 struct SObjType98 {
     char pad0[4];
     unsigned char kind_4;   // +0x04 object kind (0x46 creatable, 0x50 building)
@@ -30,7 +30,7 @@ struct STile98 {            // 28 bytes
     char pad0[0xd];
     unsigned char count_d;  // +0x0d
     char pade[0x14 - 0xe];
-    C_vt61CE24** objs_14;       // +0x14
+    RGE_Action_Object** objs_14;       // +0x14
     char pad18[4];
 };
 #include "ui/C_vt6213C0.hpp"   // folded: SMap98
@@ -45,8 +45,8 @@ public:
 
 class T47A080 {
 public:
-    char Check_47A080(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
-                      char a8, char a9, char a10, C_vt61CE24* skip, char mode);
+    char Check_47A080(RGE_Player* player, float x, float y, int* out, int a5, int a6, int a7,
+                      char a8, char a9, char a10, RGE_Action_Object* skip, char mode);
 };
 
 // Type 70 (creatable, type byte 0x46) master object record (vtable 0x62B198),
@@ -55,7 +55,8 @@ public:
 // derived = type 80 (C_vt62B0A8). Formerly also the view S7CE0
 // (copy 0x597BB0 / load 0x597CE0, bodies in sim/S7CE0.cpp).
 // engine: TRIBE_Master_Combat_Object (type 70)
-class C_vt62B198 : public C_vt620E50 {
+// vtable 0x62B198 (was C_vt62B198)
+class TRIBE_Master_Combat_Object : public RGE_Master_Combat_Object {
 public:
     struct Ent6 { short type; short val; char on; char pad; };
     Ent6 ent_16c[3];        // +0x16c three 6-byte cost entries (type, amount, on)
@@ -82,20 +83,20 @@ public:
     char pad1b2[2];
     GPTR(char) f1b4;        // +0x1b4 (record with its id short at +0x72)
 
-    int Copy_597BB0(C_vt62B198* src);
-    int Load_597CE0(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    int Copy_597BB0(TRIBE_Master_Combat_Object* src);
+    int Load_597CE0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     int Read_597FC0(void* f, int a2, int a3, int a4);
     int Load_5981A0(int fd, void** tbl, int a3, int a4);
     void Init_598350();
-    void Copy_5983B0(C_vt62B198* src);
+    void Copy_5983B0(TRIBE_Master_Combat_Object* src);
     void Set_5984D0(float v, int id);
     void Save_5988C0(int fd);
-    C_vt62B198* Clone_598AA0();
+    TRIBE_Master_Combat_Object* Clone_598AA0();
     void* Make_598A20(int a1, int a2, int a3, int a4);
     void Add_5985E0(float v, int id);
     void Mul_598700(float v, int id);
     void Write_598850(int a1);
-    char Check_598B10(C_vt622368* player, float x, float y, int* out, int a5, int a6, int a7,
-                      char a8, char a9, char a10, C_vt61CE24* skip, char mode);
-    C_vt62B198* D_597A20(int flags);   // 0x597A20 scalar deleting dtor
+    char Check_598B10(RGE_Player* player, float x, float y, int* out, int a5, int a6, int a7,
+                      char a8, char a9, char a10, RGE_Action_Object* skip, char mode);
+    TRIBE_Master_Combat_Object* D_597A20(int flags);   // 0x597A20 scalar deleting dtor
 };

@@ -29,7 +29,7 @@ MATCH_FUNC(0x59B890)
 void C_vt62B450::Init_59B890()
 {
     *(int*)((char*)this) = 0x62b450;
-    ((C_vt621E20*)this)->Clear_497F40();
+    ((RGE_Master_Player*)this)->Clear_497F40();
 }
 
 // 0x59B870 — the 1-arg vtable-0x62B450 constructor: base init 497E90, literal
@@ -61,7 +61,7 @@ void C_vt62B450::Make_59B8A0(int a1, unsigned char type, int a3, int a4, short i
         objs_1c[idx] = new T598FB0(a1, a3, a4, 1);
         break;
     default:
-        ((C_vt621E20*)this)->Make_498060(a1, type, a3, a4, idx);
+        ((RGE_Master_Player*)this)->Make_498060(a1, type, a3, a4, idx);
         break;
     }
 #endif

@@ -14,7 +14,7 @@ public:
 };
 
 MATCH_FUNC(0x4B2E10)
-C_pnl_edit* C_pnl_edit::D_4B2E10(int flags)
+TEditPanel* TEditPanel::D_4B2E10(int flags)
 {
     ((Td4b2e30*)this)->Other_4b2e30();
     if (flags & 1)
@@ -96,7 +96,7 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
 
 // 0x4B3740 — store two arguments then vtable call with constant one.
 MATCH_FUNC(0x4B3740)
-void C_pnl_edit::M_4B3740(int a1, int a2)
+void TEditPanel::M_4B3740(int a1, int a2)
 {
     this->field_114[1] = a1;      // +0x118
     this->field_114[2] = a2;      // +0x11C
@@ -109,7 +109,7 @@ void C_pnl_edit::M_4B3740(int a1, int a2)
 // 0/1/4 -> 1, 2/5 -> 2 and 3/6 -> 3), propagate the four +0x0C..+0x18 values
 // through slot +0x0C, then notify through slot +0x20 with 1.
 MATCH_FUNC(0x4B3760)
-void C_pnl_edit::SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4,
+void TEditPanel::SetDisplay_4B3760(int a1, unsigned char a2, unsigned char a3, unsigned char a4,
                          unsigned char a5, unsigned char a6, unsigned char a7)
 {
     field_154 = a1;
@@ -166,7 +166,7 @@ extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
 extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
 MATCH_FUNC(0x4B3220)
-void C_pnl_edit::ReadWindowText_4B3220()
+void TEditPanel::ReadWindowText_4B3220()
 {
     int end;
     int start;
@@ -189,7 +189,7 @@ void C_pnl_edit::ReadWindowText_4B3220()
 #endif
 
 MATCH_FUNC(0x4B32F0)
-void C_pnl_edit::SetActive_4B32F0(int a1)
+void TEditPanel::SetActive_4B32F0(int a1)
 {
     this->SetActive_4A07A0(a1);
     if (hwnd_f8 != 0 && active_6c == 0) {
@@ -199,18 +199,18 @@ void C_pnl_edit::SetActive_4B32F0(int a1)
 }
 
 MATCH_FUNC(0x4378C0)
-void C_pnl_edit::M_4378C0()
+void TEditPanel::M_4378C0()
 {
 }
 
 MATCH_FUNC(0x5ED9F4)
-void C_pnl_edit::ImmNotifyIME_5ED9F4()
+void TEditPanel::ImmNotifyIME_5ED9F4()
 {
     g_pfn_61c0b8();
 }
 
 MATCH_FUNC(0x5ED9FA)
-void C_pnl_edit::ImmGetDefaultIMEWnd_5ED9FA()
+void TEditPanel::ImmGetDefaultIMEWnd_5ED9FA()
 {
     g_pfn_61c0bc();
 }
@@ -222,7 +222,7 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);
 
 // 0x4B3690 — slot 8: clear the +0x6c flag then free the +0xf8 block.
 MATCH_FUNC(0x4B3690)
-void C_pnl_edit::Hide_4B3690(int a1)
+void TEditPanel::Hide_4B3690(int a1)
 {
     this->Hook_4A08C0(1);
     if (active_6c != 0 && a1 != 0 && hwnd_f8 != 0 && field_108 == 0)
@@ -236,7 +236,7 @@ void C_pnl_edit::Hide_4B3690(int a1)
 // and +0x80 = 1 come first (VC6 sinks them below the zero stores); putting
 // them at the end hoists the vtable store above the zeros instead.
 MATCH_FUNC(0x4B2D50)
-C_pnl_edit* C_pnl_edit::Init_4B2D50()
+TEditPanel* TEditPanel::Init_4B2D50()
 {
     this->Hook_4A0270();
     *(int*)((char*)this) = 0x622934;
@@ -306,7 +306,7 @@ extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
 extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4B4400)
-char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
+char* TEditPanel::GetTrimmed_4B4400(char* out, int n)
 {
     char buf[256];
     ReadWindowText_4B3220();
@@ -341,7 +341,7 @@ char* C_pnl_edit::GetTrimmed_4B4400(char* out, int n)
 extern "C" __declspec(dllimport) void* __stdcall GetFocus(void);
 extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
 MATCH_FUNC(0x4B44F0)
-void C_pnl_edit::SyncFocus_4B44F0()
+void TEditPanel::SyncFocus_4B44F0()
 {
     if (hwnd_f8 && have_focus_78)
     {
@@ -353,7 +353,7 @@ void C_pnl_edit::SyncFocus_4B44F0()
 }
 
 MATCH_FUNC(0x4B4520)
-void C_pnl_edit::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
+void TEditPanel::MouseDown_4B4520(int a1, int a2, int a3, int a4, int a5)
 {
     MouseDown_4A16C0(a1, a2, a3, a4, a5);
 }
@@ -386,7 +386,7 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 // Matched with Scripts/permute (inlined temporaries b = border_160 and
 // v8 = rect_l_90; re-read border_160/rect_l_90 directly).
 MATCH_FUNC(0x4B3580)
-int C_pnl_edit::SetPosition_4B3580(int a2, int a3, int a4, int a5)
+int TEditPanel::SetPosition_4B3580(int a2, int a3, int a4, int a5)
 {
     SetPosSize_4A0630(a2, a3, a4, a5);
     if (hwnd_f8 != 0)
@@ -447,7 +447,7 @@ extern int g_73E344;
 extern int g_73E348;
 extern int g_73E34C;
 MATCH_FUNC(0x4B3330)
-void C_pnl_edit::Focus_4B3330(int on)
+void TEditPanel::Focus_4B3330(int on)
 {
     int had = have_focus_78;
     if (!on && field_164 && field_168 && field_170)
@@ -500,7 +500,7 @@ void C_pnl_edit::Focus_4B3330(int on)
 #ifndef MATCHED_NATIVE
 
 MATCH_FUNC(0x4B2F60)
-int C_pnl_edit::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
+int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int h, int font,
                          short maxlen, char* text, int style, int a11)
 {
     editStyle_12c = style;
@@ -546,7 +546,7 @@ int C_pnl_edit::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
 // sub_4B3830 (VA 0x4B3830) - member: stores three args at +0x168, +360, +364.
 
 MATCH_FUNC(0x4B3830)
-void C_pnl_edit::M_4B3830(int a, int b, int c)
+void TEditPanel::M_4B3830(int a, int b, int c)
 {
     field_168 = a;
     field_16C = b;
@@ -564,14 +564,14 @@ void C_pnl_edit::M_4B3830(int a, int b, int c)
 //            triple and return +0x10C;
 // default -> M_4A0CD0(a1, a2, a3, a4).
 MATCH_FUNC(0x4B3860)
-int C_pnl_edit::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
+int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 {
     if (hwnd_f8 != 0 && active_6c != 0 && visible_70 != 0 && field_108 == 0)
     {
         switch (a2)
         {
         case 7:
-            return C_vt621F6C::M_4A0CD0(a1, 7, a3, a4);
+            return TPanel::M_4A0CD0(a1, 7, a3, a4);
         case 0x111:
             if (a4 == (int)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
                 g_61C278(hwnd_f8, 0, 1);
@@ -587,7 +587,7 @@ int C_pnl_edit::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
             break;
         }
     }
-    return C_vt621F6C::M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::M_4A0CD0(a1, a2, a3, a4);
 }
 
 
@@ -633,7 +633,7 @@ extern int (__stdcall *g_61C2CC)(void* hwnd);                                 //
 extern int (__stdcall *g_61C284)(void* cursor);                               // SetCursor
 
 MATCH_FUNC(0x4B3950)
-int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
+int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigned int lparam)
 {
     int pt[2];
     int a4;
@@ -747,7 +747,7 @@ int C_pnl_edit::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
     {
         int x = (unsigned short)lparam + x_0c;
         int y = (unsigned short)(lparam >> 16) + y_10;
-        C_vt621F6C* t = (C_vt621F6C*)g_66EA48.GetCurrentPanel_49F620();
+        TPanel* t = (TPanel*)g_66EA48.GetCurrentPanel_49F620();
         r = t->M_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
@@ -782,7 +782,7 @@ extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
 extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 WIP_FUNC(0x4B3DB0)
-int C_pnl_edit::FilterChar_4B3DB0(int ch)
+int TEditPanel::FilterChar_4B3DB0(int ch)
 {
     if (g_73E34C)
     {
@@ -901,7 +901,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, uns
 extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, TRect* r,
                                                            unsigned int fmt, void* params);
 MATCH_FUNC(0x4B4030)
-void C_pnl_edit::Draw_4B4030()
+void TEditPanel::Draw_4B4030()
 {
     need_redraw_38 = 0;
     if (!visible_70)

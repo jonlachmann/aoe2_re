@@ -6,16 +6,17 @@
 #include "Function.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-class T51E7F0Entry;
+class TShape;
 
-class C_pnl_scbr : public C_vt621F6C {
+// vtable 0x622E60 (was C_pnl_scbr)
+class TScrollBarPanel : public TPanel {
 public:
     int target_f8;      // +0xF8
     int range_fc;      // +0xFC
     int lineStep_100;     // +0x100
     int pageStep_104;     // +0x104
     int position_108;     // +0x108
-    T51E7F0Entry* shape_10c;  // +0x10C arrow/thumb shape
+    TShape* shape_10c;  // +0x10C arrow/thumb shape
     int bgFrame_110;     // +0x110 background frame (-1 = none)
     int field_114;     // +0x114
     int field_118;     // +0x118
@@ -49,7 +50,7 @@ public:
     int bevelStyle_1bc;               // +0x1BC
     unsigned char bevelColor0_1c0, bevelColor1_1c1, bevelColor2_1c2, bevelColor3_1c3, bevelColor4_1c4, bevelColor5_1c5;  // +0x1C0..+0x1C5
 
-    C_pnl_scbr* Init_4B8730();
+    TScrollBarPanel* Init_4B8730();
     void Scroll_4B93B0(int a1, int a2);       // unresolved callee at 0x4B93B0
     int Tick_4B8CC0();                      // slot 19 override
     void Draw_4B9470();                     // draw
@@ -62,5 +63,5 @@ public:
     void SetPos_4B8B20(int pos);              // 0x4B8B20 set position, place the thumb
     void DrawAll_4B9600();
     void Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1);
-    C_pnl_scbr* D_4B8880(int flags);   // 0x4B8880 scalar deleting dtor
+    TScrollBarPanel* D_4B8880(int flags);   // 0x4B8880 scalar deleting dtor
 };

@@ -15,7 +15,7 @@ public:
     void Other_4ba100();
 };
 MATCH_FUNC(0x4BA0E0)
-C_pnl_txt* C_pnl_txt::D_4BA0E0(int flags)
+TTextPanel* TTextPanel::D_4BA0E0(int flags)
 {
     ((Td4ba100*)this)->Other_4ba100();
     if (flags & 1)
@@ -41,7 +41,7 @@ public:
     virtual void vslot_00(int a1);
     ~C_pnl_txt_4BA100();
     char pad_04[0x15c - 4];
-    T51E7F0Entry* field_15c;       // +0x15C
+    TShape* field_15c;       // +0x15C
     char pad_160[0x194 - 0x160];
     void* field_194;               // +0x194
 };
@@ -61,10 +61,10 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 #ifdef MATCHED_NATIVE
     *(int*)((char*)this + 0) = 0x623318;
 #endif
-    ((C_pnl_inp*)this)->ClearLines_4BD5F0();
+    ((TInputPanel*)this)->ClearLines_4BD5F0();
     if (field_15c != 0)
     {
-        delete (T51E7F0Entry*)(long)field_15c;
+        delete (TShape*)(long)field_15c;
         field_15c = 0;
     }
     if (field_194 != 0)
@@ -83,7 +83,7 @@ struct T4BB930Rec {
 #ifndef MATCHED_NATIVE   // g_6645c4 is declared guest-only in this TU
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x4BB930)
-void C_pnl_txt::SetFontId_4BB930(int index)
+void TTextPanel::SetFontId_4BB930(int index)
 {
     int v[4];
     T4BB930Rec* r;
@@ -109,7 +109,7 @@ void C_pnl_txt::SetFontId_4BB930(int index)
 // 0x4BB990 — copy four dwords into +0x108, store the +0x118/+0x11C pair,
 // then drive 0x4BBD30 and vtable slot 0x20 with the constant one.
 MATCH_FUNC(0x4BB990)
-void C_pnl_txt::SetFont_4BB990(int* a1, int a2, int a3)
+void TTextPanel::SetFont_4BB990(int* a1, int a2, int a3)
 {
     int i;
     for (i = 0; i < 4; i++)
@@ -185,7 +185,7 @@ struct VT4BBAA0 {
     void (__stdcall *slot_20)(int a1);
 };
 MATCH_FUNC(0x4BBAA0)
-void C_pnl_txt::M_4BBAA0(int a1, int a2)
+void TTextPanel::M_4BBAA0(int a1, int a2)
 {
     this->field_140 = a1;
     this->field_144 = a2;
@@ -203,7 +203,7 @@ void S4BBA00::SetBackground_4BBAC0(int a, unsigned char b)
 // 0x4BC260 without the +0x6C gate, background and 0x4BC560 passes; DC marker
 // 0x653860.
 MATCH_FUNC(0x4BC170)
-void C_pnl_txt::ForceDraw_4BC170()
+void TTextPanel::ForceDraw_4BC170()
 {
     int i = 0;
     need_redraw_38 = 0;
@@ -243,7 +243,7 @@ void C_pnl_txt::ForceDraw_4BC170()
 // slot 69 (4BC750) with the DC, row counter and 1, otherwise with 0. Restore the
 // DC mapping, unbind, release the DC, then run +0x4BC560 and slot 11.
 MATCH_FUNC(0x4BC260)
-void C_pnl_txt::draw_4BC260()
+void TTextPanel::draw_4BC260()
 {
     int i = 0;
     need_redraw_38 = 0;
@@ -285,7 +285,7 @@ void C_pnl_txt::draw_4BC260()
 // draw nothing; otherwise the parent draws it (bevel types 2..7 via +0x3C, else
 // +0x34 when parent +0x84 is clear).
 MATCH_FUNC(0x4BC360)
-void C_pnl_txt::DrawBackground_4BC360()
+void TTextPanel::DrawBackground_4BC360()
 {
     if (bgShape_15c != 0)
     {
@@ -334,7 +334,7 @@ void C_pnl_txt::DrawBackground_4BC360()
     }
     else if (bgMode_164 != 2 && bgMode_164 != 3)
     {
-        C_vt621F6C* p = parent_40;
+        TPanel* p = parent_40;
         if (p != 0)
         {
             if (bevelType_188 >= 2 && bevelType_188 <= 7)
@@ -350,7 +350,7 @@ void C_pnl_txt::DrawBackground_4BC360()
 // 4/7 six-colour bevels from +0x18C..+0x191 (raised = reversed colour order).
 // Unlock runs even when Lock fails.
 MATCH_FUNC(0x4BC560)
-void C_pnl_txt::DrawBorder_4BC560()
+void TTextPanel::DrawBorder_4BC560()
 {
     if (bevelType_188 == 0)
         return;

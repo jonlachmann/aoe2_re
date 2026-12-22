@@ -10,7 +10,7 @@
 
 // Global 0x6645C4 layout used here: id fields at +0x08/+0x0C, the +0x84
 // gate object and the +0x90 subobject.
-class C_cluster_520CE0;
+class TSound_Driver;
 class T4EE210Global {
 public:
     char pad_00[8];
@@ -19,7 +19,7 @@ public:
     char pad_10[0x84 - 0x10];
     int field_84;                 // +0x84 gate object
     char pad_88[0x90 - 0x88];
-    C_cluster_520CE0* field_90;                 // +0x90 subobject
+    TSound_Driver* field_90;                 // +0x90 subobject
 };
 
 // Gate object at +0x84, read at +0x254.

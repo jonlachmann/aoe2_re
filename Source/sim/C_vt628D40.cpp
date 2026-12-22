@@ -33,7 +33,7 @@ C_vt628D40_547830::C_vt628D40_547830(int file, int unit)
 // 0x5478B0 — five-argument constructor wrapper with fields at +0x20..+0x30.
 extern char g_vt_628D40f;
 MATCH_FUNC(0x5478B0)
-C_vt628D40* C_vt628D40::Init_5478B0(int a1, S589AF0* a2, float a3, float a4, float a5)
+C_vt628D40* C_vt628D40::Init_5478B0(int a1, RGE_Task* a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
     this->task_30 = a2;
@@ -65,9 +65,9 @@ void C_vt628D40::Save_547900(int a1)
 MATCH_FUNC(0x547930)
 void C_vt628D40::Activate_547930(char a)
 {
-    short t = ((C_vt627094*)actor_08)->attribute_type_held_4c;
+    short t = ((RGE_Static_Object*)actor_08)->attribute_type_held_4c;
     if (t != 9 && t != 3) {
-        ((C_vt627094*)actor_08)->attribute_type_held_4c = 9;
+        ((RGE_Static_Object*)actor_08)->attribute_type_held_4c = 9;
         actor_08->attribute_amount_held_44 = 0.0f;
     }
     if (a) {
@@ -91,8 +91,8 @@ extern "C" int __cdecl rand();
 extern float g_61cca0;              // 1 / 32767
 extern float g_61e0d4;              // 0.1
 #define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-class C_vt627094;
-class T547980Map { public: C_vt627094* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, C_vt627094* u); };
+class RGE_Static_Object;
+class T547980Map { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, RGE_Static_Object* u); };
 class T547980Player {
 public:
     T547980_P4(p0) T547980_P4(p1) T547980_P4(p2) T547980_P4(p3) T547980_P4(p4) T547980_P4(p5)
@@ -101,22 +101,22 @@ public:
     virtual void Drop_78(int kind, float amount, int a3);    // +0x78
     char pad_04[0x78 - 4];
     T547980Map* map_78;           // +0x78
-    int Find_5A5400(C_vt61CE24* u);
+    int Find_5A5400(RGE_Action_Object* u);
     int Time_5A54A0(int id);
-    void M_5A5490(C_vt61CE24* u, int id);
-    void Apply_5A56C0(int id, C_vt61CE24* u);
+    void M_5A5490(RGE_Action_Object* u, int id);
+    void Apply_5A56C0(int id, RGE_Action_Object* u);
 };
 #include "ui/C_vt621200.hpp"   // folded: T547980Master
 #include "sim/C_vt627094.hpp"   // folded: T547980Obj
 class T547980Move {
 public:
-    T547980Move(C_vt61CE24* unit, C_vt627094* target, float range, int a4);   // 0x407460 move to an object (any object)
+    T547980Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T547980Move3 {
 public:
-    T547980Move3(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
+    T547980Move3(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
@@ -127,7 +127,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
+        ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x267, 0, 0);
         actor_08->SetGraphic_52A380(Value_547F20());
         return;
     case 2:
@@ -149,7 +149,7 @@ void C_vt628D40::SetState_547980(unsigned char s)
         return;
     }
     case 4: {
-        if (f40 >= 0 && (((C_vt627094*)actor_08)->attribute_type_held_4c != 9 || actor_08->attribute_amount_held_44 < 1.0f)) {
+        if (f40 >= 0 && (((RGE_Static_Object*)actor_08)->attribute_type_held_4c != 9 || actor_08->attribute_amount_held_44 < 1.0f)) {
             SetState_4015F0(8);
             return;
         }
@@ -163,41 +163,41 @@ void C_vt628D40::SetState_547980(unsigned char s)
         return;
     }
     case 6:
-        if (((C_vt627094*)actor_08)->attribute_type_held_4c == 3) {
+        if (((RGE_Static_Object*)actor_08)->attribute_type_held_4c == 3) {
             SetState_4015F0(8);
             return;
         }
         actor_08->SetGraphic_52A380(Value_547EF0());
         if (f40 < 0) {
-            f44 = ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Find_5A5400(actor_08);
+            f44 = ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Find_5A5400(actor_08);
             if (f44 < 0) {
                 SetState_4015F0(3);
                 return;
             }
-            timer_2C = (float)((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Time_5A54A0(f44);
+            timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f44);
             float j = ((float)rand() * timer_2C) * g_61e0d4 * g_61cca0;
             timer_2C = j + timer_2C;
         } else
-            timer_2C = (float)((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Time_5A54A0(f40);
+            timer_2C = (float)((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Time_5A54A0(f40);
         targetX_20 = actor_08->world_x_38;
-        targetY_24 = ((C_vt627094*)actor_08)->world_y_3c;
+        targetY_24 = ((RGE_Static_Object*)actor_08)->world_y_3c;
         targetZ_28 = actor_08->world_z_40;
         actor_08->Unplace_34();
         return;
     case 100:
         if (f40 < 0)
-            ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->M_5A5490(actor_08, f44);
+            ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->M_5A5490(actor_08, f44);
         else
-            ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Apply_5A56C0(f40, actor_08);
-        ((C_vt627094*)actor_08)->SetLocation_48CF00(targetX_20, targetY_24, targetZ_28);
+            ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Apply_5A56C0(f40, actor_08);
+        ((RGE_Static_Object*)actor_08)->SetLocation_48CF00(targetX_20, targetY_24, targetZ_28);
         SetState_4015F0(8);
         return;
     case 8: {
-        if (!target2_14 || target2_14->master_08->id_10 != ((C_vt620C7C*)actor_08->master_08)->drop_site_108) {
-            C_vt627094* u = actor_08;
-            short d = ((C_vt620C7C*)u->master_08)->drop_site_108;
+        if (!target2_14 || target2_14->master_08->id_10 != ((RGE_Master_Action_Object*)actor_08->master_08)->drop_site_108) {
+            RGE_Static_Object* u = actor_08;
+            short d = ((RGE_Master_Action_Object*)u->master_08)->drop_site_108;
             if (d != -1)
-                SetTarget2_409B50((C_vt61CE24*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((C_vt620C7C*)u->master_08)->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u));
+                SetTarget2_409B50((RGE_Action_Object*)((T547980Player*)u->owner_0c)->map_78->NearestReachable_49A6F0(d, ((RGE_Master_Action_Object*)u->master_08)->drop_site2_10A, u->world_x_38, u->world_y_3c, 1, 2, u));
             else
                 SetTarget2_409B50(0);
         }
@@ -211,16 +211,16 @@ void C_vt628D40::SetState_547980(unsigned char s)
             a->SetByte_409E10(1);
             return;
         }
-        ((C_vt627094*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
+        ((RGE_Static_Object*)actor_08)->M_407BF0(actor_08->id_04, actor_08->id_04, 0x203, 0x267, 0, 0);
         SetState_4015F0(2);
         return;
     }
     case 101:
-        if (((C_vt627094*)actor_08)->attribute_type_held_4c == 3) {
-            ((T547980Player*)((C_vt627094*)actor_08)->owner_0c)->Drop_78(3, actor_08->attribute_amount_held_44, 1);
+        if (((RGE_Static_Object*)actor_08)->attribute_type_held_4c == 3) {
+            ((T547980Player*)((RGE_Static_Object*)actor_08)->owner_0c)->Drop_78(3, actor_08->attribute_amount_held_44, 1);
             actor_08->attribute_amount_held_44 = 0;
         }
-        ((C_vt627094*)actor_08)->attribute_type_held_4c = 9;
+        ((RGE_Static_Object*)actor_08)->attribute_type_held_4c = 9;
         return;
     }
 }
@@ -229,8 +229,8 @@ void C_vt628D40::SetState_547980(unsigned char s)
 MATCH_FUNC(0x547EF0)
 int C_vt628D40::Value_547EF0()
 {
-    S589AF0* t = task_30;
-    if (t->resIn_14 != -1 && ((C_vt627094*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
+    RGE_Task* t = task_30;
+    if (t->resIn_14 != -1 && ((RGE_Static_Object*)actor_08)->attribute_type_held_4c == t->resIn_14 && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
     return ((int)t->moveGfx_34);
 }
@@ -238,8 +238,8 @@ int C_vt628D40::Value_547EF0()
 MATCH_FUNC(0x547F20)
 int C_vt628D40::Value_547F20()
 {
-    S589AF0* t = task_30;
-    if (t->resIn_14 != -1 && t->resIn_14 == ((C_vt627094*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
+    RGE_Task* t = task_30;
+    if (t->resIn_14 != -1 && t->resIn_14 == ((RGE_Static_Object*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
     return ((int)(C_cluster_525610*)actor_08->master_08->standing_graphic_18);
 }
@@ -249,7 +249,7 @@ int C_vt628D40::Value_547F20()
 // else move to the point (code 0xB inside the map border) / work it (4).
 #include "ui/C_vt6213C0.hpp"   // folded: U628D40Map
 #include "engine-late/C_vt62D238.hpp"   // folded: U628D40World
-class U628D40Player { public: char pad_00[0x8c]; C_vt62D238* world_8c; };
+class U628D40Player { public: char pad_00[0x8c]; RGE_Game_World* world_8c; };
 class U628D40Master { public: char pad_00[0x10]; short id_10; char pad_12[0x108 - 0x12]; short drop_108; };
 class U628D40Obj {
 public:
@@ -265,7 +265,7 @@ int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
         if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
             if (o == (U628D40Obj*)target2_14 && state_0c == 8)
                 return 1;
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
             return 1;
         }
@@ -275,7 +275,7 @@ int C_vt628D40::MoveTo_547F60(U628D40Obj* o, float x, float y, float z)
     targetZ_28 = z;
     SetTarget_402960(0);
     if (x > 2.0f && y > 2.0f) {
-        C_vt6213C0* m = actor_08->owner_0c->world_8c->map_34;
+        RGE_Map* m = actor_08->owner_0c->world_8c->map_34;
         if (m->width - 2.0f > x && m->height - 2.0f > y) {
             SetState_4015F0(0xb);
             return 1;
@@ -293,11 +293,11 @@ int C_vt628D40::Work_548060(U628D40Obj* o, float x, float y, float z)
             return 1;
         U628D40Obj* u = (U628D40Obj*)actor_08;
         if (o->player_0c == u->player_0c && o->master_08->id_10 == u->master_08->drop_108) {
-            SetTarget2_409B50((C_vt61CE24*)o);
+            SetTarget2_409B50((RGE_Action_Object*)o);
             SetState_4015F0(8);
             return 1;
         }
-        SetTarget_402960((C_vt61CE24*)o);
+        SetTarget_402960((RGE_Action_Object*)o);
         SetState_4015F0(4);
         return 1;
     }

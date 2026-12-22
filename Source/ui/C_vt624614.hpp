@@ -6,11 +6,12 @@
 #pragma once
 #include "ui/C_vt622060.hpp"
 
-class C_vt624614 : public C_vt622060 {
+// vtable 0x624614 (was C_vt624614)
+class TRIBE_Screen_Credits : public TEasy_Panel {
 public:
-    C_vt624614();                 // 0x4D6120
+    TRIBE_Screen_Credits();                 // 0x4D6120
     char pad_484[0x7e4 - 0x484];
-    C_vt621F6C* credits_7e4;        // +0x7E4 credits list (C_scr_cred)
+    TPanel* credits_7e4;        // +0x7E4 credits list (C_scr_cred)
     int field_7e8;                // +0x7E8
     int field_7ec;                // +0x7EC
     int field_7f0;                // +0x7F0
@@ -18,7 +19,7 @@ public:
     int field_7f8;                // +0x7F8
     int pal_7fc[256];             // +0x7FC palette snapshot for the fades
     unsigned char rgb_bfc[4];     // +0xBFC fade target colour (passed as a dword)
-    T51E7F0Entry* pics_c00[3];   // +0xC00 background pictures ([0] = the screen's own)
+    TShape* pics_c00[3];   // +0xC00 background pictures ([0] = the screen's own)
     int field_c0c[4];             // +0xC0C
     int field_c1c;                // +0xC1C
     int field_c20;                // +0xC20
@@ -28,8 +29,8 @@ public:
     int Idle_4D64B0();            // slot +0x4C idle: fade/picture cycle
     void Draw_4D6730();           // slot +0x30 draw
     int Key_4D67B0(int key, int a2, int alt, int ctrl, int shift); // slot +0x58
-    int Notify_4D67D0(C_vt621F6C* who, int code, int a3, int a4);  // slot +0xC4
+    int Notify_4D67D0(TPanel* who, int code, int a3, int a4);  // slot +0xC4
     void Exit_4D6810();
-    C_vt624614* D_4D63D0(int flags);   // 0x4D63D0 scalar deleting dtor
+    TRIBE_Screen_Credits* D_4D63D0(int flags);   // 0x4D63D0 scalar deleting dtor
     int M_4D64A0(int a1, int a2, int a3, int a4, int a5);
 };

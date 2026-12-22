@@ -10,18 +10,19 @@
 
 struct E5DF_Area;                 // +0x20 draw area (hwnd at +4)
 class E5DFOwner40;                // +0x40 owner panel
-class C_vt62D238;                 // +0x108 object table (world)
+class RGE_Game_World;                 // +0x108 object table (world)
 class E5E2Player;                 // +0x10C current player
-class C_vt6213C0;                   // +0x110 map
+class RGE_Map;                   // +0x110 map
 struct E5E2Obj;                   // game object
 struct E5E2Entry;                 // +0x36C 0x14-byte entries
 struct E5E2Pick;                  // 0x5E1A50 pick result
 struct E5E2Kind;                  // object master
-class C_vt621F6C;                 // RGE panel base (ui/C_vt621F6C.hpp)
+class TPanel;                 // RGE panel base (ui/C_vt621F6C.hpp)
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-class C_vt62D080 {
+// vtable 0x62D080 (was C_vt62D080)
+class TRIBE_Main_View {
 public:
     virtual void Destroy_00(); virtual void slot_01(); virtual void SetRect_08(); virtual void SetPos_0c();
     virtual void slot_04(); virtual void SetActive_14(); virtual void slot_06(); virtual void slot_07();
@@ -78,9 +79,9 @@ public:
     char pad_f1[0xf3 - 0xf1];
     unsigned char bg_color;       // +0xF3
     char pad_f4[0x108 - 0xf4];
-    C_vt62D238* table_108;         // +0x108
+    RGE_Game_World* table_108;         // +0x108
     E5E2Player* player_10c;       // +0x10C
-    C_vt6213C0* map_110;             // +0x110
+    RGE_Map* map_110;             // +0x110
     char pad_114_2[0x28];
     float f_13c;  // +0x13C
     float f_140;  // +0x140
@@ -108,7 +109,7 @@ public:
     char pad_370[0x4];
     int table_n_374;              // +0x374
     char pad_378[0x8b0 - 0x378];
-    C_vt621F6C* child_8b0;             // +0x8B0 child panel redrawn with the view
+    TPanel* child_8b0;             // +0x8B0 child panel redrawn with the view
     unsigned long last_8b4;       // +0x8B4 edge-scroll time
     int scrolling_8b8;            // +0x8B8
     int last_x_8bc;               // +0x8BC last select click
@@ -121,9 +122,9 @@ public:
     int mark_next_920;            // +0x920 next marker slot
 
     void Init_5D1F50();
-    C_vt62D080* Init_5DEF00();
+    TRIBE_Main_View* Init_5DEF00();
     void Dtor_5DEFD0();
-    C_vt62D080* Delete_5DEFB0(int flags);
+    TRIBE_Main_View* Delete_5DEFB0(int flags);
     // main game view
     int EdgeScroll_5DF040();
     int Base_4A1160();

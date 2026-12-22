@@ -60,7 +60,7 @@ C_scr_cred_4D6930::C_scr_cred_4D6930(int parent, int area, int x, int y, int w, 
 
 #include "ui/C_scr_cred.hpp"
 MATCH_FUNC(0x4D6A20)
-C_scr_cred* C_scr_cred::D_4D6A20(int flags)
+TRIBE_Panel_Credits* TRIBE_Panel_Credits::D_4D6A20(int flags)
 {
     (this)->Dtor_4D6A40();
     if (flags & 1)
@@ -75,7 +75,7 @@ public:
     void Other_4BA100();
 };
 MATCH_FUNC(0x4D6A40)
-void C_scr_cred::Dtor_4D6A40()
+void TRIBE_Panel_Credits::Dtor_4D6A40()
 {
     *(void**)this = &g_vt_624770;
     ((TD6A40*)this)->Other_4BA100();
@@ -84,7 +84,7 @@ void C_scr_cred::Dtor_4D6A40()
 // 0x4D6A90 — slot +0x4C idle: every +0x1B4 ms advance the scroll offset by
 // +0x1B8 and redraw; once the end timer expired tell the parent (code 1).
 MATCH_FUNC(0x4D6A90)
-int C_scr_cred::Idle_4D6A90()
+int TRIBE_Panel_Credits::Idle_4D6A90()
 {
     if (!tickInterval_1b0)
         tickInterval_1b0 = timeGetTime();
@@ -105,7 +105,7 @@ int C_scr_cred::Idle_4D6A90()
 // 0x4D6B20 — slot +0x30 draw: parent background, then every line with its
 // shadow in the list font, clipped to the panel.
 MATCH_FUNC(0x4D6B20)
-void C_scr_cred::Draw_4D6B20()
+void TRIBE_Panel_Credits::Draw_4D6B20()
 {
     void* dc;
     void* old;
@@ -136,7 +136,7 @@ void C_scr_cred::Draw_4D6B20()
 // helper, latch the 12 s end timer once the last line is on screen (and flag
 // +0x1A8 when it expires), then draw the text with a (-1, +1) shadow.
 MATCH_FUNC(0x4D6C00)
-void C_scr_cred::DrawLine_4D6C00(int dc, short line, short row, int color, int shadow)
+void TRIBE_Panel_Credits::DrawLine_4D6C00(int dc, short line, short row, int color, int shadow)
 {
     int rect[4];
     int len;

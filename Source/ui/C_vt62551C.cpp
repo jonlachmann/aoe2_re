@@ -29,8 +29,8 @@ public:
     int CreateList_4A5230(void* parent, void* out, int x, int y, int w, int h, int font);
     int M_4A3D40(void* parent, void* out, int a3, int a4, int a5, int a6, int a7, int a8, int a9,
                  int a10, int a11);
-    void M_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void M_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x7e4 - 0xe0];
@@ -40,20 +40,20 @@ public:
     C_vt62551C_4F25D0();
     void Fill_4F30F0();
     void Show_4F2A70(int name);
-    C_vt621F6C* f_7e4;            // +0x7E4 title
-    C_vt621F6C* f_7e8;            // +0x7E8 caption
-    C_vt621F6C* f_7ec;            // +0x7EC caption
-    C_pnl_lst* list_7f0;          // +0x7F0 saved game list
-    C_pnl_lst* list_7f4;          // +0x7F4 player list
-    C_vt621F6C* f_7f8;            // +0x7F8 scroll bar
-    C_pnl_btn* btn_7fc;           // +0x7FC load
-    C_pnl_btn* btn_800;           // +0x800 cancel
-    C_pnl_btn* btn_804;           // +0x804 delete
+    TPanel* f_7e4;            // +0x7E4 title
+    TPanel* f_7e8;            // +0x7E8 caption
+    TPanel* f_7ec;            // +0x7EC caption
+    TListPanel* list_7f0;          // +0x7F0 saved game list
+    TListPanel* list_7f4;          // +0x7F4 player list
+    TPanel* f_7f8;            // +0x7F8 scroll bar
+    TButtonPanel* btn_7fc;           // +0x7FC load
+    TButtonPanel* btn_800;           // +0x800 cancel
+    TButtonPanel* btn_804;           // +0x804 delete
 };
 MATCH_FUNC(0x4F25D0)
 C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game Screen")
 {
-    C_vt621F6C* list[4];
+    TPanel* list[4];
     *(void**)this = &g_vt_62551C;
     f_7e4 = 0;
     f_7e8 = 0;
@@ -83,7 +83,7 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
         return;
     if (!CreateList_4A5230(this, &list_7f0, 0x46, 0x46, 0x1f4, 0xc8, 0xb))
         return;
-    if (!((C_vt622060*)this)->M_4A55F0(&f_7f8, list_7f0, 0x14))
+    if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f8, list_7f0, 0x14))
         return;
     f_7f8->SetHelp_4A21B0(0x7670, -1);
     if (!CreateList_4A5230(this, &list_7f4, 0x46, 0x127, 0x1f4, 0x87, 0xb))
@@ -98,7 +98,7 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
         return;
     btn_7fc->SetHelp_4A21B0(0x7531, -1);
     btn_800->SetHelp_4A21B0(0x7532, -1);
-    C_pnl_btn* b = btn_800;
+    TButtonPanel* b = btn_800;
     b->hotkey_2a8 = 0x1b;
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
@@ -132,7 +132,7 @@ public:
     void Other_4f29a0();
 };
 MATCH_FUNC(0x4F2980)
-C_vt62551C* C_vt62551C::D_4F2980(int flags)
+TRIBE_Screen_Load_MP_Saved_Game* TRIBE_Screen_Load_MP_Saved_Game::D_4F2980(int flags)
 {
     ((Td4f29a0*)this)->Other_4f29a0();
     if (flags & 1)
@@ -188,7 +188,7 @@ C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
 // line, then the players of records 0..4 and 5..8 (0x2654) skipping the
 // ones whose +0x0C equals the header's +0x594.
 #include "game/C_cluster_438F10.hpp"
-extern C_cluster_438F10* g_66450c;
+extern TSavedGameList* g_66450c;
 extern char g_662be0[];
 struct T4F2A70Player {            // 0xA0-byte player record (R439840Player)
     int used_00;                  // +0x00
@@ -229,7 +229,7 @@ typedef int (__cdecl* Sprintf4F2A70b)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 #pragma intrinsic(strcpy, strcat)
 MATCH_FUNC(0x4F2A70)
-void C_vt62551C::Show_4F2A70(int name)
+void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
 {
     int first;
     int i;
@@ -334,9 +334,9 @@ void C_vt62551C::Show_4F2A70(int name)
 // 0x4F30F0 — refill the saved game list: every listed game (last first) whose
 // header loads with both valid flags set goes in with its index.
 #include "game/C_cluster_438F10.hpp"
-extern C_cluster_438F10* g_66450c;
+extern TSavedGameList* g_66450c;
 MATCH_FUNC(0x4F30F0)
-void C_vt62551C::Fill_4F30F0()
+void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
 {
     list_7f0->Clear_4BD5E0();
     for (int i = g_66450c->count_E58 - 1; i >= 0; i--) {
@@ -355,10 +355,10 @@ void C_vt62551C::Fill_4F30F0()
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_vt6251E4.hpp"
 MATCH_FUNC(0x4F3190)
-void C_vt62551C::Load_4F3190()
+void TRIBE_Screen_Load_MP_Saved_Game::Load_4F3190()
 {
     if (*(char*)list_7f0->GetCurLineValueThunk_4BCE80()) {
-        C_vt6251E4* menu = (C_vt6251E4*)g_66EA48.FindPanel_49F630("Main Menu");
+        TRIBE_Screen_Main_Menu* menu = (TRIBE_Screen_Main_Menu*)g_66EA48.FindPanel_49F630("Main Menu");
         if (menu) {
             menu->Join_4F1390(list_7f0->GetCurLineValueThunk_4BCE80());
             g_66EA48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
@@ -374,7 +374,7 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 #include "sim/C_vt62C1E0.hpp"
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F31E0)
-int C_vt62551C::Notify_4F31E0(C_vt621F6C* who, int code, int a3, int a4)
+int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3, int a4)
 {
     char fmt[0x100];
     char buf[0x22c];

@@ -14,8 +14,8 @@
 extern char* g_7409E4;
 extern char* g_7409EC;
 extern char* g_7409E0;
-class C_cluster_40F0C0;
-extern C_cluster_40F0C0* g_7409F0;   // the rule engine (app/C_cluster_40F0C0.hpp)
+class TAIRuleEngine;
+extern TAIRuleEngine* g_7409F0;   // the rule engine (app/C_cluster_40F0C0.hpp)
 extern char* g_664524;
 extern char* g_7409E8;
 extern int g_740AF8;
@@ -324,7 +324,7 @@ void __cdecl sub_54E4B0(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[p];
             if (!((T7409ECPlayer*)g_7409EC)->Stance_4AD440(p)
                 && !pl->Stance_4AD440(*(int*)(g_7409EC + 0x9c))
                 && *(unsigned char*)(g_7409EC + 0x154) == 1
@@ -349,7 +349,7 @@ void __cdecl sub_54E580(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[p];
             if (!((T7409ECPlayer*)g_7409EC)->Stance_4AD440(p)
                 && !pl->Stance_4AD440(*(int*)(g_7409EC + 0x9c))
                 && *(unsigned char*)(g_7409EC + 0x154) == 1
@@ -374,7 +374,7 @@ void __cdecl sub_54E680(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[p];
             if (((T7409ECPlayer*)g_7409EC)->Stance_4AD440(p)
                 || pl->Stance_4AD440(*(int*)(g_7409EC + 0x9c))
                 || *(unsigned char*)(g_7409EC + 0x154) != 1
@@ -399,7 +399,7 @@ void __cdecl sub_54E750(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[p];
             if (((T7409ECPlayer*)g_7409EC)->Stance_4AD440(p)
                 || pl->Stance_4AD440(*(int*)(g_7409EC + 0x9c))
                 || *(unsigned char*)(g_7409EC + 0x154) != 1
@@ -474,8 +474,8 @@ void __cdecl sub_54EBD0(int id, int kind)
             id = g_740B00[i].value;
     }
 done:
-    if (id < ((C_vt62D238*)g_7409F4)->player_count_48 && id >= 0
-        && ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[id]) {
+    if (id < ((RGE_Game_World*)g_7409F4)->player_count_48 && id >= 0
+        && ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[id]) {
         switch (kind) {
         case 0:
             ((T7409E4Goals*)g_7409E4)->goals_21c[id].f0 = 0;
@@ -724,7 +724,7 @@ void __cdecl sub_54EE00(int id)
 }
 
 // 0x54EF20 — AI rule action: disable the rule chain a (0x40E620 on the rule engine).
-extern C_cluster_40F0C0* g_7409F0;   // the rule engine
+extern TAIRuleEngine* g_7409F0;   // the rule engine
 #include "app/C_cluster_40E1C0.hpp"
 MATCH_FUNC(0x54EF20)
 void __cdecl sub_54EF20(int a)
@@ -744,7 +744,7 @@ void __cdecl sub_54EF40()
 // 0x54EF50 / 0x54EF90 — AI rule actions: disable / set timer a of the AI
 // player in the 0x741F58 timer table.
 #include "app/S411A40.hpp"
-extern S411A40* g_741f58;            // AI timer table
+extern TAIScriptTimers* g_741f58;            // AI timer table
 MATCH_FUNC(0x54EF50)
 void __cdecl sub_54EF50(int a)
 {
@@ -974,8 +974,8 @@ void __cdecl sub_54F200(int id, int v)
             id = g_740B00[i].value;
     }
 done:
-    if (id < ((C_vt62D238*)g_7409F4)->player_count_48 && id >= 0
-        && ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[id])
+    if (id < ((RGE_Game_World*)g_7409F4)->player_count_48 && id >= 0
+        && ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[id])
         ((T54F200Player*)g_7409EC)->Set_28(id, v);
 #endif
 }
@@ -989,7 +989,7 @@ void __cdecl sub_54F320(int kind, int v)
 #ifndef MATCHED_NATIVE
     switch (kind) {
     default:
-        ((C_vt629C5C*)g_7409E0)->SetSn_579660(kind, v);
+        ((TribeTacticalAIModule*)g_7409E0)->SetSn_579660(kind, v);
         break;
     case 0xdb:
         (*(T58E030**)(*(char**)(g_7409EC + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_7409EC + 0x9c), 4, v);
@@ -1110,8 +1110,8 @@ void __cdecl sub_54F4D0(int id, int kind, int amount)
             id = g_740B00[i].value;
     }
 done:
-    if (id < ((C_vt62D238*)g_7409F4)->player_count_48 && id >= 0
-        && ((T7409ECPlayer**)((C_vt62D238*)g_7409F4)->players_4c)[id]
+    if (id < ((RGE_Game_World*)g_7409F4)->player_count_48 && id >= 0
+        && ((T7409ECPlayer**)((RGE_Game_World*)g_7409F4)->players_4c)[id]
         && id != *(int*)(g_7409EC + 0x9c)) {
         float* res = *(float**)(g_7409EC + 0xa8);
         if (res[kind] > 0.0f && *(short*)(g_7409EC + 0xa1c) >= 1 && kind >= 0 && kind <= 3) {
@@ -1128,7 +1128,7 @@ done:
 // action (0x40ED40: name, argc, handler); entries newer than script version
 // 0.03..0.22 are gated on the loaded version at 0x741F9C.
 #include "app/C_cluster_40F0C0.hpp"
-class C_vt62C9CC;
+class TRIBE_World;
 class T40E8D0;
 class T54F640Log {
 public:
@@ -1146,17 +1146,17 @@ int __cdecl sub_54E660(int a1, int a2);
 int __cdecl sub_54E830(int a1, int a2);
 void __cdecl Nop_4378C0();                     // COMDAT-folded empty body
 MATCH_FUNC(0x54F640)
-void __cdecl sub_54F640(C_vt62C9CC* w, T40E8D0* parser)
+void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
 {
     g_7409F4 = (char*)w;
-    g_7409F0 = (C_cluster_40F0C0*)parser;
+    g_7409F0 = (TAIRuleEngine*)parser;
     if (!LOG_54F640)
         LOG_54F640 = new T54F640Log;
     LOG_54F640->Open_440D40("AILog", 1);
     LOG_54F640->SetToFile_440B40(1);
     LOG_54F640->SetToOutput_440B80(1);
     sub_4108A0(g_7409DC, "AILog LOGGING STARTED --------------------------------------------");
-    C_cluster_40F0C0* s = (C_cluster_40F0C0*)parser;
+    TAIRuleEngine* s = (TAIRuleEngine*)parser;
     s->AddAction_40ED40("acknowledge-event", 2, (int)Zero_54DDE0);
     if (g_ej_ver_741f9c >= 0.08f) {
         s->AddAction_40ED40("acknowledge-taunt", 2, (int)sub_54DE00);

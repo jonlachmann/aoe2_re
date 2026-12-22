@@ -211,7 +211,7 @@ extern int __cdecl rand_5FCA45();
 #include "gfx/C_cluster_465B10.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-static inline C_vt62D238* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
 extern void* __cdecl sub_5F8F60(int n);
 
 struct TUGVec {
@@ -277,12 +277,12 @@ public:
     M46AB90_43F8C0 saved_340;     // +0x340
     ~C_vt620A64_46AB90();
 };
-static inline int Grp46AB90(C_vt61CE24* u) { return u->group_id_78; }
+static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 MATCH_FUNC(0x46AB90)
 C_vt620A64_46AB90::~C_vt620A64_46AB90()
 {
     C_vt620A64* g = (C_vt620A64*)this;
-    C_vt61CE24* t = 0;
+    RGE_Action_Object* t = 0;
     if (g->target_34C != -1) {
         if (g->field_350 == 1)
             t = World()->GetObject_5EA420(g->target_34C);
@@ -297,7 +297,7 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
     if (g->ids_D8) {
         if (World()) {
             for (int i = 0; i < g->count_D0; i++) {
-                C_vt61CE24* u = World()->GetObject_5EA420(g->ids_D8[i]);
+                RGE_Action_Object* u = World()->GetObject_5EA420(g->ids_D8[i]);
                 if (u && Grp46AB90(u) == g->id_C4) {
                     u->group_id_78 = -1;
                     if (u->Moving_48F7F0() == 1 && g->CanJoin_46C4B0(g->ids_D8[i]) == 1) {
@@ -367,7 +367,7 @@ void C_vt620A64::SetStance_46AE50(int v)
     stance_CC = v;
     if (pending_F4 == 1) {
         for (int i = 0; i < count_D0; i++) {
-            C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+            RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u && u->AI_52BDA0())
                 u->AI_52BDA0()->SetStance_4174A0(v);
         }
@@ -389,7 +389,7 @@ void C_vt620A64::M_46AED0(int a1, int stance)
     int n2 = 0;
     int n3 = 0;
     int i;
-    C_vt61CE24* u;
+    RGE_Action_Object* u;
     for (i = 0; i < count_D0; i++) {
         u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0()) {
@@ -445,7 +445,7 @@ void C_vt620A64::Vote_46B080()
     for (i = 0; i < 9; i++)
         counts[i] = 0;
     for (i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0()) {
             unsigned char s = u->AI_52BDA0()->byte_190;
             if (s < 9)
@@ -463,7 +463,7 @@ void C_vt620A64::Vote_46B080()
     }
     ClearStance_46C950();
     for (i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0())
             u->AI_52BDA0()->byte_190 = 0;
     }
@@ -516,7 +516,7 @@ extern unsigned char g_65e3c8;
 extern int g_652bb8;
 extern int g_66e3f4;
 extern float g_620b10;
-void Scan_48BAF0(C_vt61CE24* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
+void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 static inline float Z46B270(const Vector3& v) { return v.z; }
 // WIP: 284 instructions differ (was 330; permute: comm swap dir*3.0f, temps tmp1/tmp2 e.x and tmp3 second line, swapped SaveValues/flags bit clear, parens around field_39C, split reassigned i into i_s1; cleaned dead i_s1 init/restore and Step/pending parens; kept temps and field_39C paren for gain). Left: register/scheduling differences.
@@ -627,7 +627,7 @@ int C_vt620A64::Update_46B270()
         M_46C980(-1);
     ((C_cluster_46BF90*)this)->SaveValues_472930();
     int i;
-    C_vt61CE24* u;
+    RGE_Action_Object* u;
     TFormSlot* slots;
     if (form_F0 && (slots = form_F0->slots_0c) != 0 && form_F0->count_04 > 0) {
         int i_s1;
@@ -768,7 +768,7 @@ extern int __cdecl sub_465770(void* unit, void* target);
 MATCH_FUNC(0x46BCE0)
 int C_vt620A64::Add_46BCE0(int id, int a2)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
         return 0;
     if (sub_465770(u, 0) == -1)
@@ -807,7 +807,7 @@ int C_vt620A64::Remove_46BE70(int id)
     int i = Index_472440(id);
     if (i == -1)
         return 0;
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (u && u->group_id_78 == id_C4)
         u->group_id_78 = -1;
     for (int j = i; j < count_D0 - 1; j++) {
@@ -830,7 +830,7 @@ MATCH_FUNC(0x46BF90)
 void C_vt620A64::Disband_46BF90()
 {
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->group_id_78 == id_C4) {
             u->group_id_78 = -1;
             if (u->Moving_48F7F0() == 1 && CanJoin_46C4B0(ids_D8[i]) == 1) {
@@ -874,7 +874,7 @@ MATCH_FUNC(0x46C130)
 int C_vt620A64::AllMovable_46C130()
 {
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
             short t = u->master_08->cls_16;
             if (t != 4 && t != 0x3a && t != 0x15 && t != 2 && t != 0x14 && t != 0x16 && t != 0x35)
@@ -893,7 +893,7 @@ int C_vt620A64::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
     int bestId = -1;
     float best = 3.4028235e38f;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         int r = sub_465770(u, World()->GetObject_5EA420(target_34C));
@@ -928,7 +928,7 @@ int C_vt620A64::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_
     int bestId = -1;
     float best = 3.4028235e38f;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         int r = sub_465770(u, 0);
@@ -962,7 +962,7 @@ class T5BF820 { public: int Id_5BF820(); };
 MATCH_FUNC(0x46C4B0)
 int C_vt620A64::CanJoin_46C4B0(int id)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
         return 0;
     int k = u->ActionState_408B90();
@@ -999,7 +999,7 @@ int C_vt620A64::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, floa
     int i = Index_472440(id);
     if (i == -1)
         return 0;
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
         return 0;
     if (a3 == -1) {
@@ -1081,9 +1081,9 @@ static inline int Far_46C770(float d, int st)
 WIP_FUNC(0x46C770)
 int C_vt620A64::InRange_46C770(int id, int targetId)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (u) {
-        C_vt61CE24* t = World()->GetObject_5EA420(targetId);
+        RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
         if ((t || targetId == -1) && IsIdle_46E810(1) && stance_CC != 3) {
             int k;
             if (form_F0 && (k = form_F0->Find_465BB0(id)) != -1) {
@@ -1340,10 +1340,10 @@ void C_vt620A64::Refresh_46CE10(char force)
     int busy = 0;
     target_count_480 = 0;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->AI_52BDA0() && !(u->hp_30 < 1.0f)
             && u->owner_0c->player_id == player_C8) {
-            ((C_vt61D890*)u->AI_52BDA0())->CollectTargets_417040(-1, targets_3B8, &target_count_480, 0x32);
+            ((UnitAIModule*)u->AI_52BDA0())->CollectTargets_417040(-1, targets_3B8, &target_count_480, 0x32);
             if ((force == 1 || !u->owner_0c->Get_48F970()) && form_F0) {
                 int s = form_F0->Find_465BB0(ids_D8[i]);
                 if (s != -1) {
@@ -1382,7 +1382,7 @@ void C_vt620A64::Refresh_46CE10(char force)
                 selected_398 = 1;
             if (u->Get_52BC80() == 1)
                 busy = 1;
-            if (((C_vt61D890*)u->AI_52BDA0())->Action_5BF820() == 600)
+            if (((UnitAIModule*)u->AI_52BDA0())->Action_5BF820() == 600)
                 vals_3A0[i] = 0;
             else
                 vals_3A0[i] += World()->delta_sec_a8;
@@ -1423,7 +1423,7 @@ void C_vt620A64::Refresh_46CE10(char force)
     }
     ranks_174.Update_46A570();
     if (was == 1 && field_368 == 0 && order_33C == 9 && target_34C != -1) {
-        C_vt61CE24* t = World()->GetObject_5EA420(target_34C);
+        RGE_Action_Object* t = World()->GetObject_5EA420(target_34C);
         if (t)
             M_46E2D0(t, t->world_x_38, t->world_y_3c);
     }
@@ -1441,7 +1441,7 @@ void C_vt620A64::GoNearest_46D390()
     int bestId = -1;
     float best = 3.4028235e38f;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         Vector3 d;
@@ -1452,7 +1452,7 @@ void C_vt620A64::GoNearest_46D390()
             best = d.Magnitude();
         }
     }
-    C_vt61CE24* t = World()->GetObject_5EA420(bestId);
+    RGE_Action_Object* t = World()->GetObject_5EA420(bestId);
     if (bestId != -1 && t) {
         path_130.Clear_469AB0();
         SetGoal_08(t->Position_407CB0());
@@ -1475,7 +1475,7 @@ void C_vt620A64::FaceMembers_46D500()
     TUGVec sum;
     int n = 0;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
             Add46D500(sum, u->Forward_407D00());
             n++;
@@ -1506,7 +1506,7 @@ void C_vt620A64::GoAhead_46D640(float k)
     p.z *= k;
     p += *(Vector3*)pos_04;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         Vector3 d;
@@ -1517,7 +1517,7 @@ void C_vt620A64::GoAhead_46D640(float k)
             best = d.Magnitude();
         }
     }
-    C_vt61CE24* t = World()->GetObject_5EA420(bestId);
+    RGE_Action_Object* t = World()->GetObject_5EA420(bestId);
     if (t) {
         Vector3 v;
         v = t->Position_407CB0();
@@ -1545,7 +1545,7 @@ void C_vt620A64::M_46D7B0(float k)
     p += *(Vector3*)pos_04;
     int i;
     for (i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u)
             Add46D500(sum, u->Position_407CB0());
     }
@@ -1566,7 +1566,7 @@ void C_vt620A64::M_46D7B0(float k)
     int bestId = -1;
     float best = 3.4028235e38f;
     for (i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         float off;
@@ -1591,7 +1591,7 @@ void C_vt620A64::M_46D7B0(float k)
     if (n > 0) {
         float near_ = 3.4028235e38f;
         for (i = 0; i < n; i++) {
-            C_vt61CE24* u = World()->GetObject_5EA420(g_66ccd8[i]);
+            RGE_Action_Object* u = World()->GetObject_5EA420(g_66ccd8[i]);
             if (!u)
                 continue;
             Vector3 d;
@@ -1605,7 +1605,7 @@ void C_vt620A64::M_46D7B0(float k)
             }
         }
     }
-    C_vt61CE24* t = World()->GetObject_5EA420(sel);
+    RGE_Action_Object* t = World()->GetObject_5EA420(sel);
     float m;
     if (t) {
         Vector3 d;
@@ -1629,12 +1629,12 @@ void C_vt620A64::M_46D7B0(float k)
 // W8: the default case jumps (`goto done`) past the result test to a `done:` label
 // on the final return; result then lives in the dead z home as in the original.
 MATCH_FUNC(0x46DCE0)
-int C_vt620A64::Order_46DCE0(C_vt61CE24* t, float x, float z)
+int C_vt620A64::Order_46DCE0(RGE_Action_Object* t, float x, float z)
 {
     int order = -1;
     float flag = 0;
     for (int i = 0; i < count_D0 && order == -1; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && !(u->hp_30 < 1.0f))
             order = u->TaskType_4080A0(t, x, z, 0, &flag);
     }
@@ -1735,7 +1735,7 @@ static inline float Z46DEF0(const Vector3& v) { return v.z; }
 // parentheses around it (a no-op node in the x87 scheduler window) keep z*z
 // ahead of x*x.
 MATCH_FUNC(0x46DEF0)
-int C_vt620A64::M_46DEF0(C_vt61CE24* t, float x, float z, float r, int a5)
+int C_vt620A64::M_46DEF0(RGE_Action_Object* t, float x, float z, float r, int a5)
 {
     field_350 = -1;
     target_34C = -1;
@@ -1862,10 +1862,10 @@ struct TUGRec46E2D0 {
     void Set(const Vector3& v, float r) { pos_08 = v; range_14 = r; }
 };
 MATCH_FUNC(0x46E2D0)
-int C_vt620A64::M_46E2D0(C_vt61CE24* t, float x, float z)
+int C_vt620A64::M_46E2D0(RGE_Action_Object* t, float x, float z)
 {
     if (t) {
-        C_vt61CE24* u = (C_vt61CE24*)C_cluster_46E2D0::Resolve_472420((S472420*)t);
+        RGE_Action_Object* u = (RGE_Action_Object*)C_cluster_46E2D0::Resolve_472420((S472420*)t);
         if (pending_F4 != 1 || target_34C != u->id_04) {
             if (pending_F4 == 1)
                 GoNearest_46D390();
@@ -1982,7 +1982,7 @@ struct TUGTarget {
     }
 };
 MATCH_FUNC(0x46E6D0)
-int C_vt620A64::Order_46E6D0(int order, C_vt61CE24* target, float x, float z, float range)
+int C_vt620A64::Order_46E6D0(int order, RGE_Action_Object* target, float x, float z, float range)
 {
     field_350 = -1;
     target_34C = -1;
@@ -2403,7 +2403,7 @@ int C_vt620A64::IsResponder_46F770(int id)
 // +0x3A8 list: up to three of master 0x2E and three of the 0x149/0x14A/0x11A/
 // 0x22C classes by target type, else the first rank groups (0x46A500).
 MATCH_FUNC(0x46F7B0)
-void C_vt620A64::PickResponders_46F7B0(C_vt61CE24* target)
+void C_vt620A64::PickResponders_46F7B0(RGE_Action_Object* target)
 {
     responder_count_3A4 = 0;
     if (!target)
@@ -2419,7 +2419,7 @@ void C_vt620A64::PickResponders_46F7B0(C_vt61CE24* target)
     int b[4];
     int i;
     for (i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         if (na < 3 && u->master_08->cls_16 == 0x2e)
@@ -2499,7 +2499,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
     if (!pending_F4 || busy || !IsIdle_46E810(0))
         return;
-    C_vt61CE24* t = World()->GetObject_5EA420(targetId);
+    RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
     if (!t)
         return;
     for (int i = 0; i < count_D0; i++) {
@@ -2508,7 +2508,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
         { int tid = t->id_04; int id = ids_D8[i];
         if (!InRange_46C770(id, tid))
             continue; }
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         if (u->Path_48D820(t->id_04, (u->F_474800()), 0, -1, -1, 0)) {
@@ -2585,7 +2585,7 @@ void C_vt620A64::Sort_46FCC0(int* ids, int n)
         for (int j = 0; j < n; j++) {
             if (g_66cb48[j] == -1)
                 continue;
-            C_vt61CE24* u = World()->GetObject_5EA420(g_66cb48[j]);
+            RGE_Action_Object* u = World()->GetObject_5EA420(g_66cb48[j]);
             if (!u)
                 continue;
             Vector3 d;
@@ -2609,7 +2609,7 @@ MATCH_FUNC(0x470D00)
 void C_vt620A64::HaltMembers_470D00()
 {
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
             u->StopActions_4088A0();
             u->Halt_48F170();
@@ -2667,7 +2667,7 @@ public:
 };
 class TUGFind_46FE80 {
 public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt61CE24* u, float r,
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r,
                               int target, float* len, int a9, int a10,
                               TPtList_4A6E60* path, char a12);
 };
@@ -2845,10 +2845,10 @@ struct TUGOrd46FE80 {
 };
 static inline void Assign46FE80(Vector3& d, const Vector3& s) { d = s; }
 static inline TUGOrd46FE80* Ord46FE80(C_vt620A64* g) { return (TUGOrd46FE80*)&g->target_34C; }
-static inline C_vt627094* NB46FE80(C_vt620A64* g) { return (C_vt627094*)g->nearest_B8; }
+static inline RGE_Static_Object* NB46FE80(C_vt620A64* g) { return (RGE_Static_Object*)g->nearest_B8; }
 static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b * b); }
 MATCH_FUNC(0x46FE80)
-int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
+int C_vt620A64::M_46FE80(int order, RGE_Action_Object* t, float x, float z, float flag)
 {
     Ord46FE80(this)->Reset();
     M_472970(-1);
@@ -2873,18 +2873,18 @@ int C_vt620A64::M_46FE80(int order, C_vt61CE24* t, float x, float z, float flag)
         target_radius_364 = Hyp46FE80(m->radius_x_34, m->radius_y_38);
     }
     TPtList_4A6ED0 list(-1);
-    C_vt62D238* w = World();
+    RGE_Game_World* w = World();
     C_cluster_483790* pf = ((TUGObj74_46FE80*)w->obj_74)->Find_487370(nearest_B8->master_08);
     if (pf)
         pf->FindPath_483F00((C_cluster_483790_Path*)&list, NB46FE80(this)->world_x_38, NB46FE80(this)->world_y_3c, x, z,
                             NB46FE80(this)->master_08->radius_x_34 + target_radius_364, flag, NB46FE80(this)->owner_int_0c, 0, 0);
     else {
-        C_vt627094* nb = NB46FE80(this);
-        g_66fa50.Find_4A83B0((int)nb->world_x_38, (int)nb->world_y_3c, (int)x, (int)z, (C_vt61CE24*)nb, flag,
+        RGE_Static_Object* nb = NB46FE80(this);
+        g_66fa50.Find_4A83B0((int)nb->world_x_38, (int)nb->world_y_3c, (int)x, (int)z, (RGE_Action_Object*)nb, flag,
                              target_34C, 0, -1, -1, &list, 0);
     }
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (!u)
             continue;
         TWorldPath* p = World()->AddPath_5EACE0();
@@ -2921,7 +2921,7 @@ extern float g_6209e8;   // 3.0f (a literal divisor becomes a multiply)
 extern float g_6209ec;   // 5.0f (the literal compare schedules differently)
 class TUGFind_4701F0 {
 public:
-    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, C_vt61CE24* u, float r,
+    unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r,
                               int target, float* len, int a9, int a10,
                               TWorldPath* path, char a12);
 };
@@ -2937,7 +2937,7 @@ public:
 MATCH_FUNC(0x4701F0)
 void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
 {
-    C_vt61CE24* u = World()->GetObject_5EA420(id);
+    RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
         return;
     if (!u->AI_52BDA0())
@@ -3274,9 +3274,9 @@ MATCH_FUNC(0x470EA0)
 int C_vt620A64::Step_470EA0(int* done)
 {
     if (pending_F4 != 1) {
-        C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
+        RGE_Action_Object* lead = World()->GetObject_5EA420(ids_D8[0]);
         if (lead != 0) {
-            C_vt61CE24* t;
+            RGE_Action_Object* t;
             if (field_350 == 1)
                 t = World()->GetObject_5EA420(target_34C);
             else {
@@ -3408,11 +3408,11 @@ int C_vt620A64::AttackStep_4712D0(int* done)
 {
     if (pending_F4 == 0)
         return 1;
-    C_vt61CE24* lead = World()->GetObject_5EA420(ids_D8[0]);
+    RGE_Action_Object* lead = World()->GetObject_5EA420(ids_D8[0]);
     if (!lead)
         return 0;
     C_vt620A64* e = 0;
-    C_vt61CE24* t = 0;
+    RGE_Action_Object* t = 0;
     if (field_350 == 1)
         t = World()->GetObject_5EA420(target_34C);
     if (field_350 == 2)
@@ -3439,7 +3439,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
     if (t && field_350 == 1) {
         dist = (t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - spacing_118 * 0.5f);
     } else if (e && field_350 == 2) {
-        C_vt61CE24* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
+        RGE_Action_Object* m = World()->GetObject_5EA420(e->Pick_46C1B0((Vector3*)pos_04, -1, -1, 0, 0));
         Vector3 d;
         if (m)
             d = m->Position_407CB0() - *Pos_04();
@@ -3475,7 +3475,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
             if (!e)
                 return 0;
             int id = e->ids_D8[0];
-            C_vt61CE24* m = World()->GetObject_5EA420(id);
+            RGE_Action_Object* m = World()->GetObject_5EA420(id);
             if (!m)
                 return 0;
             M_46E2D0(m, m->Position_407CB0().x, m->Position_407CB0().z);
@@ -3527,9 +3527,9 @@ int C_vt620A64::AttackStep_4712D0(int* done)
         TFormSlot* s = form_F0->slots_0c;
         if (s) {
             for (int k = 0; k < form_F0->count_04; k++) {
-                C_vt61CE24* u = World()->GetObject_5EA420(s[k].id_00);
+                RGE_Action_Object* u = World()->GetObject_5EA420(s[k].id_00);
                 if (u && u->AI_52BDA0() && CanJoin_46C4B0(s[k].id_00)
-                    && ((C_vt61D890*)u->AI_52BDA0())->AcceptsTarget_4C(t)) {
+                    && ((UnitAIModule*)u->AI_52BDA0())->AcceptsTarget_4C(t)) {
                     Vector3 d;
                     d = s[k].pos_1c - u->Position_407CB0();
                     float m = (float)sqrt(d.x * d.x + d.z * d.z);
@@ -3553,7 +3553,7 @@ MATCH_FUNC(0x471A90)
 int C_vt620A64::Attack_471A90(int* done)
 {
     float best = 3.402823466e+38F;
-    C_vt61CE24* t = World()->GetObject_5EA420(target_34C);
+    RGE_Action_Object* t = World()->GetObject_5EA420(target_34C);
     if (t != 0)
         best = ((T52B460Target*)t)->Method_52B510(*(int*)&pos_04[0], *(int*)&pos_04[2], 0);
     if (Done_488680() == 1 && (t == 0 || best > range_360)) {
@@ -3562,7 +3562,7 @@ int C_vt620A64::Attack_471A90(int* done)
     }
     if (t != 0) {
         for (int i = 0; i < count_D0; i++) {
-            C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+            RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u != 0) {
                 u->StopActions_4088A0();
                 u->Halt_48F170();
@@ -3605,7 +3605,7 @@ void C_vt620A64::StopDropped_471C30()
         if (s != 0) {
             for (int i = 0; i < form_EC->count_04; i++) {
                 if (form_F0->Find_465BB0(s[i].id_00) == -1) {
-                    C_vt61CE24* u = World()->GetObject_5EA420(s[i].id_00);
+                    RGE_Action_Object* u = World()->GetObject_5EA420(s[i].id_00);
                     if (u != 0) {
                         u->Stop_48F830();
                         u->M_4921F0();
@@ -3627,7 +3627,7 @@ void C_vt620A64::Path_471CB0()
             for (int i = 0; i < form_F0->count_04; i++) {
                 if (form_F0->Find_465BB0(s[i].id_00) == -1)
                     continue;
-                C_vt61CE24* u = World()->GetObject_5EA420(s[i].id_00);
+                RGE_Action_Object* u = World()->GetObject_5EA420(s[i].id_00);
                 if (u == 0)
                     continue;
                 TWorldPath* path = World()->AddPath_5EACE0();
@@ -3653,11 +3653,11 @@ void C_vt620A64::Path_471CB0()
 MATCH_FUNC(0x471E30)
 void C_vt620A64::Order_471E30(int* ids, int n, int targetId, int remove)
 {
-    C_vt61CE24* t = World()->GetObject_5EA420(targetId);
+    RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
     if (targetId != -1 && t != 0 && n > 0) {
         int k = n;
         do {
-            C_vt61CE24* u = World()->GetObject_5EA420(*ids);
+            RGE_Action_Object* u = World()->GetObject_5EA420(*ids);
             if (*ids != -1 && u != 0 && ((T52BDA0*)u)->Get_52BDA0() != 0) {
                 if (remove == 1)
                     Remove_46BE70(u->id_04);
@@ -3683,10 +3683,10 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
     TFormRec* r = L->recs_08;
     if (r != 0 && L->count_00 > 0) {
         for (int i = 0; i < L->count_00; i++) {
-            C_vt61CE24* u = World()->GetObject_5EA420(r[i].id_00);
+            RGE_Action_Object* u = World()->GetObject_5EA420(r[i].id_00);
             if (r[i].id_00 == -1 || u == 0)
                 continue;
-            C_vt61CE24* t = World()->GetObject_5EA420(r[i].field_04);
+            RGE_Action_Object* t = World()->GetObject_5EA420(r[i].field_04);
             if (r[i].field_04 == -1 || t == 0)
                 continue;
             u->Stop_48F830();
@@ -3723,14 +3723,14 @@ void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId,
 {
     if (f == 0)
         return;
-    C_vt61CE24* t = World()->GetObject_5EA420(targetId);
+    RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
     TFormSlot* s = f->slots_0c;
     if (s == 0)
         return;
     for (int i = 0; i < f->count_04; i++) {
         if (s[i].id_00 == -1)
             continue;
-        C_vt61CE24* u = World()->GetObject_5EA420(s[i].id_00);
+        RGE_Action_Object* u = World()->GetObject_5EA420(s[i].id_00);
         if (u == 0)
             continue;
         if (s[i].kind_2c == 3) {
@@ -3766,12 +3766,12 @@ void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId,
 // 0x472380 — hand every unit in range of target over to it (0x46BE70 +
 // slot +0xA0). Note: a missing unit does not advance i (original behaviour).
 MATCH_FUNC(0x472380)
-void C_vt620A64::HandOver_472380(C_vt61CE24* target)
+void C_vt620A64::HandOver_472380(RGE_Action_Object* target)
 {
     if (target != 0) {
         int i = 0;
         while (i < count_D0) {
-            C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+            RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
             if (u != 0) {
                 float d = u->Dist_52B460(target);
                 if (u->F_474800() >= d) {
@@ -3928,7 +3928,7 @@ void C_vt620A64::Nearest_472840()
     float best = 3.402823466e+38F;
     nearest_B8 = 0;
     for (int i = 0; i < count_D0; i++) {
-        C_vt61CE24* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u) {
             Vector3 d;
             d = u->Position_407CB0() - *(Vector3*)pos_04;
@@ -3952,7 +3952,7 @@ void C_vt620A64::M_472970(int a)
     int i;
     g_66d4bc = 0;
     for (i = 0; i < count_D0; i++) {
-        C_vt627094* u = World()->GetObject_5EA420(ids_D8[i]);
+        RGE_Static_Object* u = World()->GetObject_5EA420(ids_D8[i]);
         if (u && u->master_08->cls_16 == 13 &&
             (u->master_08->id_10 == 0x23 || u->master_08->id_10 == 0x1a6 || u->master_08->id_10 == 0x224))
             g_66d4c0[g_66d4bc++] = u->id_04;
@@ -4147,11 +4147,11 @@ extern int g_64d4e4;              // use the tile search 0x4A83B0
 extern int g_66e3fc;              // exclusion list count (0x48BD20)
 extern int g_66dfe4[128];         // exclusion list
 extern double g_61c590;           // |d| epsilon (1e-7f)
-struct THit_488930 { char pad_00[8]; C_vt61CE24* obj_08; };
+struct THit_488930 { char pad_00[8]; RGE_Action_Object* obj_08; };
 extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
 void Clear_48BD10();
-unsigned char __cdecl AddExclude_48BD20(C_vt61CE24* u);
-void Smooth_48BD90(C_vt61CE24* obj, TPtList_4A6E60* path);
+unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
+void Smooth_48BD90(RGE_Action_Object* obj, TPtList_4A6E60* path);
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
                               int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
                               int a12, int a13);
@@ -4236,7 +4236,7 @@ int C_vt620A64::M_488930(int a, int b)
             ORD->path_10 = path;
         }
         float tdist = 3.402823466e+38F;
-        C_vt61CE24* target = 0;
+        RGE_Action_Object* target = 0;
         if (ORD->target_24 > -1) {
             target = World()->GetObject_5EA420(ORD->target_24);
             if (target)
@@ -4316,7 +4316,7 @@ int C_vt620A64::M_488930(int a, int b)
         }
         if (ORD->field_1c == 2) {
             int* fp1 = &ORD->kind_0c;
-            C_vt622368* player = nearest_B8->owner_0c;
+            RGE_Player* player = nearest_B8->owner_0c;
             if (a == 1 && !player->M_4AB200(field_B4)) {
                 slot_31();
                 field_B4++;
@@ -4356,7 +4356,7 @@ int C_vt620A64::M_488930(int a, int b)
                 if (pf) {
                     float tr = 0;
                     if (ORD->target_24 != -1) {
-                        C_vt61CE24* t = World()->GetObject_5EA420(ORD->target_24);
+                        RGE_Action_Object* t = World()->GetObject_5EA420(ORD->target_24);
                         if (t)
                             tr = t->master_08->radius_x_34;
                     }
@@ -4387,7 +4387,7 @@ int C_vt620A64::M_488930(int a, int b)
                 int self = nearest_B8->id_04;
                 TUGGroup_488930* grp = (TUGGroup_488930*)World()->FindEffect_5EB0F0(NearGroup488930(this));
                 int res;
-                C_vt62D238* w = World();
+                RGE_Game_World* w = World();
                 if (grp) {
                     int n = grp->count_d0;
                     int* ids = grp->ids_d8;
@@ -4547,7 +4547,7 @@ int C_vt620A64::M_488930(int a, int b)
             int blocked = 0;
             for (int k = 0; k < g_66e3f4; k++) {
                 if (g_66e380[k]->obj_08) {
-                    C_vt61CE24* u = World()->GetObject_5EA420(g_66e380[k]->obj_08->id_04);
+                    RGE_Action_Object* u = World()->GetObject_5EA420(g_66e380[k]->obj_08->id_04);
                     if (u && path->FindIndex_4A7240(u->id_04) != 1) {
                         TPtList_4A6E60* lp = ORD->LastPath_4A6A10();
                         if (!lp || lp->FindIndex_4A7240(u->id_04) != 1) {
@@ -4577,7 +4577,7 @@ int C_vt620A64::M_488930(int a, int b)
             }
         }
         if (target) {
-            C_vt61CE24* t = World()->GetObject_5EA420(ORD->target_24);
+            RGE_Action_Object* t = World()->GetObject_5EA420(ORD->target_24);
             TUGOrder* o3 = ORD;
             if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o3->range_20) < g_61c590) {
                 o3->SetCategory_4A6B90(0, 1);

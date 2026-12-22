@@ -103,7 +103,7 @@ void T4ED280Self::BuildPanel948_4ED180()
     }
     for (k = 0; k < 3; k++)
         ((S4AF400*)field_964[k])->SetRadioGroup_4AF400((int*)field_964, 3);
-    switch (((C_vt61DF78*)*(int*)ADDR(0x6645c4))->Get_421FB0())
+    switch (((RGE_Base_Game*)*(int*)ADDR(0x6645c4))->Get_421FB0())
     {
     case 1:
         ((C_cluster_4AF870*)field_964[2])->SelectRadio_4AF870();

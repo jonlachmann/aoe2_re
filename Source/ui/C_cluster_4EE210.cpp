@@ -12,7 +12,7 @@ extern int g_740690;
 MATCH_FUNC(0x4EE210)
 void Free_4EE210()
 {
-    C_cluster_520CE0* sub = (((T4EE210Global*)ADDR(g_6645c4)))->field_90;
+    TSound_Driver* sub = (((T4EE210Global*)ADDR(g_6645c4)))->field_90;
     if (sub == 0)
         return;
     if ((((T4EE210Global*)ADDR(g_6645c4)))->field_8 == -1)
@@ -42,8 +42,8 @@ void Free_4EE210()
 MATCH_FUNC(0x4EE2D0)
 void sub_4EE2D0()
 {
-    C_vt62C1E0* g = g_6645c4;
-    C_cluster_520CE0* child = g->soundManager_90;
+    TRIBE_Game* g = g_6645c4;
+    TSound_Driver* child = g->soundManager_90;
     int a = g->sound_08;
     int b = g->sound_0C;
     if (child != 0)

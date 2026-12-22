@@ -52,11 +52,11 @@ int C_cluster_49F630::GetCurrentPanel_49F620()
 // 0x49F630 — find the registered panel by name and return the node's key
 // pointer as an int, or 0 when the scan misses.
 MATCH_FUNC(0x49F630)
-C_vt621F6C* C_cluster_49F630::FindPanel_49F630(const char* name)
+TPanel* C_cluster_49F630::FindPanel_49F630(const char* name)
 {
     S49FA50Node* n = FindNode_49FA50(name);
     if (n != 0)
-        return (C_vt621F6C*)n->panel_0;
+        return (TPanel*)n->panel_0;
     return 0;
 }
 

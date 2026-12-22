@@ -23,7 +23,7 @@ extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
 // id -1, and +0x150 = timeGetTime() - 36. Store order is load-bearing for
 // VC6's scheduler (rect block after the +0xC0 run).
 MATCH_FUNC(0x48A410)
-C_mouseptr* C_mouseptr::Init_48A410(int skip_prerender)
+TMousePointer* TMousePointer::Init_48A410(int skip_prerender)
 {
     initialised_0 = 0;
     sys_4 = 0;
@@ -87,7 +87,7 @@ C_mouseptr* C_mouseptr::Init_48A410(int skip_prerender)
 // 0x48A5D0 — release the cursor shape entry and every surface, then clear the
 // 0x66DB7C global.
 MATCH_FUNC(0x48A5D0)
-void C_mouseptr::Shutdown_48A5D0()
+void TMousePointer::Shutdown_48A5D0()
 {
     if (entry_64 != 0) {
         delete entry_64;
@@ -101,7 +101,7 @@ void C_mouseptr::Shutdown_48A5D0()
 // (+0x13C) or when the cursor is drawn without +0x140; otherwise reset
 // (0x48B530), drop the owner and surface pointers and mark detached.
 MATCH_FUNC(0x48A610)
-int C_mouseptr::Detach_48A610()
+int TMousePointer::Detach_48A610()
 {
     if (detached_13c)
         return 0;
@@ -123,7 +123,7 @@ int C_mouseptr::Detach_48A610()
 // 0x48A670 — re-attach after 0x48A610: refused unless detached; when enabled
 // (and set up) take the new owner's surfaces and reload the cursors.
 MATCH_FUNC(0x48A670)
-int C_mouseptr::Reattach_48A670(TMousePtrSys* sys)
+int TMousePointer::Reattach_48A670(TMousePtrSys* sys)
 {
     if (!detached_13c)
         return 0;
@@ -146,7 +146,7 @@ int C_mouseptr::Reattach_48A670(TMousePtrSys* sys)
 // the Win32 cursor, builds the "%s.slp" shape entry, checks 1..19 surfaces
 // cover the frame count, loads the cursors (0x48A8C0) and selects row 0.
 MATCH_FUNC(0x48A6F0)
-int C_mouseptr::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, int count)
+int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, int count)
 {
     char buf[260];
     g_66db7c = (int)this;
@@ -161,7 +161,7 @@ int C_mouseptr::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, 
     primaryArea_c = sys->inner_0->field_10;
     SetCursor(0);
     sub_5FCE14(buf, (char*)ADDR(0x653204), name);
-    entry_64 = new T51E7F0Entry(buf, id);
+    entry_64 = new TShape(buf, id);
     if (entry_64 == 0 || entry_64->valid_14 == 0)
         return 0;
     count_14 = count;
@@ -196,14 +196,14 @@ void S48SetBulk::SetHotRectActive_48A850(int v)
 
 
 MATCH_FUNC(0x48A860)
-int C_mouseptr::GetHotRect_48A860()
+int TMousePointer::GetHotRect_48A860()
 {
     return this->hotRectActive_148;
 }
 
 // 0x48A870 — both +0x144 and +0x148 set.
 MATCH_FUNC(0x48A870)
-int C_mouseptr::Both_48A870()
+int TMousePointer::Both_48A870()
 {
     if (hotRectOn_144 && hotRectActive_148)
         return 1;
@@ -211,7 +211,7 @@ int C_mouseptr::Both_48A870()
 }
 
 MATCH_FUNC(0x48A890)
-void C_mouseptr::SetHotRect_48A890(int a, int b, int c, int d)
+void TMousePointer::SetHotRect_48A890(int a, int b, int c, int d)
 {
     this->rect_118.left = a;
     this->rect_118.top = b;
@@ -225,7 +225,7 @@ void C_mouseptr::SetHotRect_48A890(int a, int b, int c, int d)
 // sure the surfaces exist (0x48AB80), select the current rows, then (unless
 // +0x68) pre-render every frame into its own +0x18 surface.
 MATCH_FUNC(0x48A8C0)
-int C_mouseptr::LoadCursors_48A8C0(char* name, int id, int keep)
+int TMousePointer::LoadCursors_48A8C0(char* name, int id, int keep)
 {
     int result = 1;
     if (keep == 0 && entry_64 != 0 && id != -1 && id == id_25c)
@@ -236,7 +236,7 @@ int C_mouseptr::LoadCursors_48A8C0(char* name, int id, int keep)
         id_25c = id;
         sub_5FCE14(name_158, (char*)ADDR(0x653204), name);
     }
-    entry_64 = new T51E7F0Entry(name_158, id_25c);
+    entry_64 = new TShape(name_158, id_25c);
     if (entry_64 == 0 || entry_64->valid_14 == 0)
         return 0;
     count_10 = entry_64->count_18;
@@ -288,7 +288,7 @@ int C_mouseptr::LoadCursors_48A8C0(char* name, int id, int keep)
 // the +0x14 per-frame +0x18 surfaces, clear the frame count and reset the
 // 0x48B530 state.
 MATCH_FUNC(0x48AB10)
-void C_mouseptr::FreeSurfaces_48AB10()
+void TMousePointer::FreeSurfaces_48AB10()
 {
     if (initialised_0 == 0)
         return;
@@ -310,7 +310,7 @@ void C_mouseptr::FreeSurfaces_48AB10()
 // (width x height on the owner's draw system), then unless +0x68 one
 // per-frame +0x18 surface per +0x14 slot, named by the 0x653224 format.
 MATCH_FUNC(0x48AB80)
-int C_mouseptr::CreateSurfaces_48AB80()
+int TMousePointer::CreateSurfaces_48AB80()
 {
     char buf[32];
     if (initialised_0 == 0)
@@ -347,7 +347,7 @@ extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, TRect*
 // else rebuild the screen rect +0xD8 and the source rects +0xF8/+0xE8 for
 // the active row, clip against the owner area and set +0x14C visible.
 MATCH_FUNC(0x48ACF0)
-int C_mouseptr::Track_48ACF0()
+int TMousePointer::Track_48ACF0()
 {
     TMousePtrPoint pt;
     if (initialised_0 == 0)
@@ -434,7 +434,7 @@ int C_mouseptr::Track_48ACF0()
 // surface) with the back buffer's clipper detached; invalidate the screen
 // rect unless the hot rect is active. DirectDraw errors land in +0x154.
 MATCH_FUNC(0x48B000)
-void C_mouseptr::Draw_48B000(int force)
+void TMousePointer::Draw_48B000(int force)
 {
     void* clip = 0;
     long hr;
@@ -514,7 +514,7 @@ void C_mouseptr::Draw_48B000(int force)
 // hot-rect mode the saved copy now belongs to the primary; otherwise
 // invalidate the rect and drop the saved state.
 MATCH_FUNC(0x48B300)
-void C_mouseptr::Erase_48B300()
+void TMousePointer::Erase_48B300()
 {
     long hr;
     if (enabled_134 == 0 || initialised_0 == 0 || field_138 == 0 || drawn_c4 == 0
@@ -577,7 +577,7 @@ public:
     void Present_45EF10(TRect* r);
 };
 MATCH_FUNC(0x48B490)
-void C_mouseptr::Disable_48B490()
+void TMousePointer::Disable_48B490()
 {
     if (detached_13c == 0) {
         if (initialised_0 && field_138 && drawn_c4) {
@@ -594,7 +594,7 @@ void C_mouseptr::Disable_48B490()
 // the arrow, unless +0x13C holds it off.
 extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
 MATCH_FUNC(0x48B4F0)
-void C_mouseptr::Enable_48B4F0()
+void TMousePointer::Enable_48B4F0()
 {
     if (detached_13c == 0) {
         if (initialised_0 == 0)
@@ -604,7 +604,7 @@ void C_mouseptr::Enable_48B4F0()
 }
 
 MATCH_FUNC(0x48B530)
-void C_mouseptr::Reset_48B530()
+void TMousePointer::Reset_48B530()
 {
     int zero = 0;
     this->drawn_c4 = zero;
@@ -615,7 +615,7 @@ void C_mouseptr::Reset_48B530()
 extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TRect* r);
 extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 MATCH_FUNC(0x48B540)
-void C_mouseptr::Center_48B540()
+void TMousePointer::Center_48B540()
 {
     TMousePtrSysInner* in = sys_4->inner_0;
     int x;
@@ -638,14 +638,14 @@ void C_mouseptr::Center_48B540()
 // background (and on the primary too when it was saved elsewhere), save the
 // new one (errors mapped through 0x48B8D0), draw the frame and reattach.
 MATCH_FUNC(0x48B5B0)
-void C_mouseptr::Poll_48B5B0()
+void TMousePointer::Poll_48B5B0()
 {
     void* clip = 0;
     long hr;
     unsigned long now = timeGetTime();
     if (field_264 != 0 && now - field_260 > 0x32) {
         field_260 = now;
-        (*(C_global_66451C**)ADDR(0x664520))->M_433320();
+        (*(TCommunications_Handler**)ADDR(0x664520))->M_433320();
     }
     if (enabled_134 == 0 || initialised_0 == 0 || hotRectOn_144 == 0 || hotRectActive_148 == 0
         || now - lastDraw_150 < 0x22)
@@ -725,7 +725,7 @@ void C_mouseptr::Poll_48B5B0()
 // 0x48B8D0 — map a DirectDraw HRESULT to the engine's small error code
 // (0 for DD_OK, -1 for anything unknown).
 MATCH_FUNC(0x48B8D0)
-int C_mouseptr::MapError_48B8D0(long hr)
+int TMousePointer::MapError_48B8D0(long hr)
 {
     switch (hr) {
     case (long)0x80004005: return 1;

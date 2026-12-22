@@ -35,7 +35,7 @@ extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
 extern int __cdecl sub_5FCD00(void* f);                    // fclose
 
 MATCH_FUNC(0x498700)
-S498DC0* S498DC0::Init_498700(char mode, int a2, int a3, int a4, int a5)
+TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int a5)
 {
     mode_104 = mode;
     field_108 = a4;
@@ -107,7 +107,7 @@ struct T4988E0Set { int cb; int fmt; int audio; };
 struct T4988E0Open { int cb; int dev; int type; char* elem; char* alias; };
 
 MATCH_FUNC(0x4988E0)
-int S498DC0::Open_4988E0()
+int TMusic_System::Open_4988E0()
 {
     T4988E0Status status;
     T4988E0Set set;
@@ -173,13 +173,13 @@ int S498DC0::Open_4988E0()
 //   4 -> same as 3 but reloads +0x258 late into eax.
 // Any other mode byte returns immediately.
 MATCH_FUNC(0x498AD0)
-void S498DC0::Close_498AD0()
+void TMusic_System::Close_498AD0()
 {
     if (active_114 == 0)
         return;
     Forget_499660();
-    C_vt62C1E0* gt = g_6645c4;
-    C_cluster_520CE0* child = gt->soundManager_90;
+    TRIBE_Game* gt = g_6645c4;
+    TSound_Driver* child = gt->soundManager_90;
     switch ((unsigned char)mode_104)
     {
     case 1:
@@ -239,7 +239,7 @@ extern "C" __declspec(dllimport) int __stdcall mixerGetControlDetailsA(int a1, i
 extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int hmx);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x498BF0)
-int S498DC0::OpenMixer_498BF0()
+int TMusic_System::OpenMixer_498BF0()
 {
     unsigned int n = mixerGetNumDevs();
     if (n <= 0)
@@ -286,7 +286,7 @@ int S498DC0::OpenMixer_498BF0()
 
 // 0x498D80 — close the mixer (+0x280) when the +0x27C open flag is set.
 MATCH_FUNC(0x498D80)
-void S498DC0::CloseMixer_498D80()
+void TMusic_System::CloseMixer_498D80()
 {
     if (mixer_open_27c == 0)
         return;
@@ -298,7 +298,7 @@ void S498DC0::CloseMixer_498D80()
 }
 
 MATCH_FUNC(0x498DC0)
-int S498DC0::SetMode_498DC0(char a1)
+int TMusic_System::SetMode_498DC0(char a1)
 {
     if (a1 == mode_104)
         return active_114;

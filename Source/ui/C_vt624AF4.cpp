@@ -57,8 +57,8 @@ public:
                  int a10, int a11);
     void SetInt_4A6500(void* list);
     void SetInt_4A6510(int v);
-    void M_4A1FF0(C_vt621F6C** list, short n);
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
+    void M_4A1FF0(TPanel** list, short n);
+    void SetCurrChild_4A1DD0(TPanel* child);
     char pad_00[0xdc];
     int field_dc;                 // +0xDC error flag
     char pad_e0[0x328 - 0xe0];
@@ -71,17 +71,17 @@ public:
     void Init_4E8880();
     void M_4E8C40();
     void M_4E8EA0();
-    C_vt621F6C* f_7e4;            // +0x7E4
+    TPanel* f_7e4;            // +0x7E4
     char pad_7e8[0x974 - 0x7e8];
     TBtn4E8620* f_974;            // +0x974
-    C_vt621F6C* f_978;            // +0x978
+    TPanel* f_978;            // +0x978
     char pad_97c[0x984 - 0x97c];
     TListPnl4E8620* f_984;        // +0x984
 };
 MATCH_FUNC(0x4E8620)
 C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
 {
-    C_vt621F6C* list[10];
+    TPanel* list[10];
     *(void**)this = &g_vt_624AF4;
     g_6645c4->M_421A50();
     Init_4E8880();
@@ -113,9 +113,9 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
     f_978->SetPositioning_18(9, 4, 4, 4, 4, 0x11, 0x11, 0x11, 0x11, 0, 0, 0, 0);
     M_4E8EA0();
     ((S4A1E50*)f_984)->M_4A1E50(1, 0);
-    list[0] = (C_vt621F6C*)f_974;
+    list[0] = (TPanel*)f_974;
     M_4A1FF0(list, 1);
-    SetCurrChild_4A1DD0((C_vt621F6C*)f_974);
+    SetCurrChild_4A1DD0((TPanel*)f_974);
 }
 #endif
 
@@ -124,7 +124,7 @@ public:
     void Other_4e8940();
 };
 MATCH_FUNC(0x4E8860)
-C_vt624AF4* C_vt624AF4::D_4E8860(int flags)
+TRIBE_Screen_Campaign_Game* TRIBE_Screen_Campaign_Game::D_4E8860(int flags)
 {
     ((Td4e8940*)this)->Other_4e8940();
     if (flags & 1)
@@ -195,7 +195,7 @@ C_vt624AF4_4E8940::~C_vt624AF4_4E8940()
 // tables, and sync the game object's +0x9BE byte from 0x422320.
 #include "sim/C_vt62C1E0.hpp"
 MATCH_FUNC(0x4E8880)
-void C_vt624AF4::Init_4E8880()
+void TRIBE_Screen_Campaign_Game::Init_4E8880()
 {
     f_7e8 = 0;
     title_7e4 = 0;
@@ -239,7 +239,7 @@ public:
 };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E8A70)
-int C_vt624AF4::Notify_4E8A70(C_vt621F6C* who, int code, int id1, int id2)
+int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, int id2)
 {
     if (who) {
         if (who == back_btn_970 && code == 1) {
@@ -290,7 +290,7 @@ extern "C" char* __cdecl sub_5FE735(char* s, char* delim);         // strtok
 extern "C" int __cdecl sub_5FD067(char* s);                        // atoi
 extern "C" int __cdecl sub_5FCC68(char* name);                     // remove
 MATCH_FUNC(0x4E8C40)
-void C_vt624AF4::M_4E8C40()
+void TRIBE_Screen_Campaign_Game::M_4E8C40()
 {
     char path[260];
     char* lines[8];
@@ -371,7 +371,7 @@ void C_vt624AF4::M_4E8C40()
 #include <stdio.h>
 #include <string.h>
 MATCH_FUNC(0x4E8EA0)
-void C_vt624AF4::M_4E8EA0()
+void TRIBE_Screen_Campaign_Game::M_4E8EA0()
 {
     char** names;
     int cur;
@@ -402,15 +402,15 @@ void C_vt624AF4::M_4E8EA0()
     {
         if (a_830[j] != -1)
         {
-            f_810[j] = (C_vt621F6C*)new C_tpnl_btn((int)render_area_20, (int)this, pal, font[0], font[1],
+            f_810[j] = (TPanel*)new TRIBE_Panel_Button((int)render_area_20, (int)this, pal, font[0], font[1],
                                                   font[2], (int)bg_pic_208);
             if (f_810[j])
             {
                 f_810[j]->slot_07(a_830[j], a_850[j], a_870[j], a_890[j]);
-                ((C_tpnl_btn*)f_810[j])->M_5A6830(j * 4 + 1);
-                ((C_tpnl_btn*)f_810[j])->M_5A67B0(j * 4 + 2);
-                ((C_tpnl_btn*)f_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);
-                ((C_tpnl_btn*)f_810[j])->M_5A67A0();
+                ((TRIBE_Panel_Button*)f_810[j])->M_5A6830(j * 4 + 1);
+                ((TRIBE_Panel_Button*)f_810[j])->M_5A67B0(j * 4 + 2);
+                ((TRIBE_Panel_Button*)f_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);
+                ((TRIBE_Panel_Button*)f_810[j])->M_5A67A0();
                 M_4A6520(f_810[j], 0x28c58 + j * 30, 0x23);
             }
         }
@@ -427,7 +427,7 @@ void C_vt624AF4::M_4E8EA0()
 // 0x4E9110 — open the "Game Mission Dialog" and drop the campaign screen.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4E9110)
-void C_vt624AF4::OpenMission_4E9110()
+void TRIBE_Screen_Campaign_Game::OpenMission_4E9110()
 {
     g_6645c4->Hook_421E60();
     new T4E91A0_4E91A0((void*)"", 0, 0, 1);

@@ -8,7 +8,8 @@
 #include "ui/C_vt620E50.hpp"
 
 // engine: RGE_Master_Missile_Object (type 60; text format 0x652df4, attribute 19 = smart mode)
-class C_vt621028 : public C_vt620E50 {
+// vtable 0x621028 (was C_vt621028)
+class RGE_Master_Missile_Object : public RGE_Master_Combat_Object {
 public:
     char projectile_type_16c;              // +0x16c
     char smart_mode_16d;              // +0x16d
@@ -18,15 +19,15 @@ public:
     char pad171[3];
     float projectile_arc_174;               // +0x174
 
-    C_vt621028* D_476B90(int flags);
-    int Copy_476D20(C_vt621028* src);
-    int Load_476D90(int fd, C_cluster_525610** tbl2, C_cluster_51FB60** tbl3);
+    RGE_Master_Missile_Object* D_476B90(int flags);
+    int Copy_476D20(RGE_Master_Missile_Object* src);
+    int Load_476D90(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
     int Read_476E20(void* f, int a2, int a3, int a4);
     int Load_476EC0(int fd, void** tbl, int a3, int a4);
     void Dtor_476F60();
     void* Make_476F70(S4778C0Arg* arg, int a2, int a3, int a4);   // +0x1C make
-    C_vt621028* Clone_477040();
-    void Update_4770B0(C_vt621028* src);
+    RGE_Master_Missile_Object* Clone_477040();
+    void Update_4770B0(RGE_Master_Missile_Object* src);
     void Set_477110(float v, int id);
     void Add_477140(float v, int id);
     void Mul_477170(float v, int id);

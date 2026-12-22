@@ -194,7 +194,7 @@ public:
     void Other_5e2cf0();
 };
 MATCH_FUNC(0x5E2CD0)
-C_vt62D238* C_vt62D238::D_5E2CD0(int flags)
+RGE_Game_World* RGE_Game_World::D_5E2CD0(int flags)
 {
     ((Td5e2cf0*)this)->Other_5e2cf0();
     if (flags & 1)
@@ -231,7 +231,7 @@ MATCH_FUNC(0x5E2CF0)
 TWorld_5E2CF0::~TWorld_5E2CF0()
 {
 #ifndef MATCHED_NATIVE
-    C_vt62D238* w = (C_vt62D238*)this;
+    RGE_Game_World* w = (RGE_Game_World*)this;
     int i;
     if (w->obj_70) {
         delete (TDel5243A0*)w->obj_70;
@@ -336,7 +336,7 @@ TWorld_5E2CF0::~TWorld_5E2CF0()
 
 // 0x5E3090 — reset the clocks, turn state and per-player times.
 MATCH_FUNC(0x5E3090)
-void C_vt62D238::Reset_5E3090()
+void RGE_Game_World::Reset_5E3090()
 {
     world_time_10 = 0;
     old_world_time_14 = 0;
@@ -352,7 +352,7 @@ void C_vt62D238::Reset_5E3090()
 }
 
 MATCH_FUNC(0x5E51F0)
-bool C_vt62D238::M_5E51F0()
+bool RGE_Game_World::M_5E51F0()
 {
     return true;
 }
@@ -553,9 +553,9 @@ public:
 };
 class TWorldSpriteNew {
 public:
-    TWorldSpriteNew(int fd, C_cluster_51FB60** sounds, C_vt61E15C** colors); // 0x525080
+    TWorldSpriteNew(int fd, RGE_Sound** sounds, C_vt61E15C** colors); // 0x525080
     TWorldSpriteNew(short id);                   // 0x525010
-    TWorldSpriteNew(void* f, short id, C_cluster_51FB60** sounds); // 0x525300
+    TWorldSpriteNew(void* f, short id, RGE_Sound** sounds); // 0x525300
     char pad_00[0x78];                        // sizeof == 0x78
 };
 // ctor-only view of the colour table C_vt61E15C (its ctors are Init_ methods there)
@@ -578,7 +578,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s1, char* s2, c
 
 // 0x5E30D0 — slot +0x108: when `on`, (re)initialise every sound (0x5200A0).
 MATCH_FUNC(0x5E30D0)
-void C_vt62D238::InitSounds_5E30D0(char on)
+void RGE_Game_World::InitSounds_5E30D0(char on)
 {
     if (on)
         for (int i = 0; i < sound_count_38; i++)
@@ -588,17 +588,17 @@ void C_vt62D238::InitSounds_5E30D0(char on)
 // 0x5E3140 — slot +0x14: sounds from a text file ("%hd %hd" count / lines,
 // then "%hd" index + the 0x51FA70 sound per line).
 MATCH_FUNC(0x5E3140)
-char C_vt62D238::LoadSoundsText_5E3140(char* name)
+char RGE_Game_World::LoadSoundsText_5E3140(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &sound_count_38, &n) != -1) {
-            sounds_3c = (C_cluster_51FB60**)calloc_5F8FF0(sound_count_38, 4);
+            sounds_3c = (RGE_Sound**)calloc_5F8FF0(sound_count_38, 4);
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    sounds_3c[id] = (C_cluster_51FB60*)new TWorldSoundNew(f, id);
+                    sounds_3c[id] = (RGE_Sound*)new TWorldSoundNew(f, id);
             }
         } else {
             sound_count_38 = 0;
@@ -613,7 +613,7 @@ char C_vt62D238::LoadSoundsText_5E3140(char* name)
 // count / width, then per row its index, column count and per column the
 // "%f" +0x60 value and the four "%d" +0x64 record ints, +4 first).
 MATCH_FUNC(0x5E3280)
-char C_vt62D238::LoadTablesText_5E3280(char* name)
+char RGE_Game_World::LoadTablesText_5E3280(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f) {
@@ -651,9 +651,9 @@ char C_vt62D238::LoadTablesText_5E3280(char* name)
 #include "engine-late/TWorldEntry.hpp"
 class TWorldMapNew {
 public:
-    TWorldMapNew(int fd, C_cluster_51FB60** sounds, int a3);                                // 0x47B730
+    TWorldMapNew(int fd, RGE_Sound** sounds, int a3);                                // 0x47B730
     TWorldMapNew(char* a1, char* a3, char* a4, short a5, short a6, short a7,
-                 C_cluster_51FB60** sounds);                                                // 0x47B840
+                 RGE_Sound** sounds);                                                // 0x47B840
     void LoadTerrainObjects_480AD0(char* name);
     char pad_00[0x9158];
 };
@@ -661,7 +661,7 @@ public:
 // 0x5E3470 — the colors from a text file ("%hd %hd" count / lines, then
 // "%hd" index + the 0x423380 color per line).
 MATCH_FUNC(0x5E3470)
-char C_vt62D238::LoadColorsText_5E3470(char* name)
+char RGE_Game_World::LoadColorsText_5E3470(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f) {
@@ -685,7 +685,7 @@ char C_vt62D238::LoadColorsText_5E3470(char* name)
 // 0x5E35B0 — the sprites from a text file (as 0x5E3470 with the 0x525300
 // sprite per line); every index left empty gets a blank 0x525010 sprite.
 MATCH_FUNC(0x5E35B0)
-char C_vt62D238::LoadSpritesText_5E35B0(char* name)
+char RGE_Game_World::LoadSpritesText_5E35B0(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f) {
@@ -713,7 +713,7 @@ char C_vt62D238::LoadSpritesText_5E35B0(char* name)
 // 0x5E37B0 — the entries from a text file ("%hd %hd" count / lines, then
 // "%hd %hd" index and flag, loaded by slot +0x20).
 MATCH_FUNC(0x5E37B0)
-char C_vt62D238::LoadEntriesText_5E37B0(char* name)
+char RGE_Game_World::LoadEntriesText_5E37B0(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f) {
@@ -737,7 +737,7 @@ char C_vt62D238::LoadEntriesText_5E37B0(char* name)
 
 // 0x5E3740 — slot +0x20: flag 0 entries are base entries (0x497DA0).
 MATCH_FUNC(0x5E3740)
-void C_vt62D238::LoadEntry_5E3740(short id, short flag, void* src)
+void RGE_Game_World::LoadEntry_5E3740(short id, short flag, void* src)
 {
     if (flag == 0)
         entries_54[id] = new TWorldEntry(src);
@@ -747,8 +747,8 @@ class T58A130 {
 public:
     T58A130();                                // 0x58A130
     virtual void v00();
-    void Load_58A160(int fd, C_cluster_525610** sprites, C_cluster_51FB60** sounds);
-    void LoadText_58A200(void* f, C_cluster_525610** sprites, C_cluster_51FB60** sounds);
+    void Load_58A160(int fd, C_cluster_525610** sprites, RGE_Sound** sounds);
+    void LoadText_58A200(void* f, C_cluster_525610** sprites, RGE_Sound** sounds);
     void Save_58A2B0(int fd);
     char pad_04[0x8];                         // sizeof == 0xC
 };
@@ -761,7 +761,7 @@ public:
 // line count, then per line "%d %d" (index, unused) and the 0x58A200 load.
 // The file is not closed.
 MATCH_FUNC(0x5E3880)
-char C_vt62D238::LoadObjsText_5E3880(char* name)
+char RGE_Game_World::LoadObjsText_5E3880(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f && fscanf_5FE1FC(f, "%d", &obj_count_190) != -1) {
@@ -785,7 +785,7 @@ char C_vt62D238::LoadObjsText_5E3880(char* name)
 // entry its index, the value for slot +0x0C, a line count and per line two
 // "%hd %hd" values handed to slot +0x10.
 MATCH_FUNC(0x5E39C0)
-char C_vt62D238::LoadEntryText_5E39C0(char* name)
+char RGE_Game_World::LoadEntryText_5E39C0(char* name)
 {
     void* f = fopen_5FCE01(name, "r");
     if (f) {
@@ -819,7 +819,7 @@ public:
     char pad_00[0xc];
 };
 MATCH_FUNC(0x5E3AF0)
-void C_vt62D238::LoadTech_5E3AF0(char* name)
+void RGE_Game_World::LoadTech_5E3AF0(char* name)
 {
 #ifndef MATCHED_NATIVE
     tech_58 = (int)new TWorldTechNew(name);
@@ -828,10 +828,10 @@ void C_vt62D238::LoadTech_5E3AF0(char* name)
 
 // 0x5E3B50 — slot +0x28: the map (0x47B840; a2 is unused), then its 0x480AD0.
 MATCH_FUNC(0x5E3B50)
-void C_vt62D238::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
-                                C_cluster_51FB60** sounds, char* a9)
+void RGE_Game_World::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5, short a6, short a7,
+                                RGE_Sound** sounds, char* a9)
 {
-    map_34 = (C_vt6213C0*)new TWorldMapNew(a1, a3, a4, a5, a6, a7, sounds);
+    map_34 = (RGE_Map*)new TWorldMapNew(a1, a3, a4, a5, a6, a7, sounds);
     map_34->LoadTerrainObjects_480AD0(a9);
 }
 
@@ -839,7 +839,7 @@ void C_vt62D238::LoadMap_5E3B50(char* a1, char* a2, char* a3, char* a4, short a5
 // shorts, then the text loaders (slots +0x04..+0x24), the map (+0x28) and
 // slot +0x2C.
 MATCH_FUNC(0x5E3C00)
-char C_vt62D238::Init_5E3C00(void* f)
+char RGE_Game_World::Init_5E3C00(void* f)
 {
     char s1[24], s2[24], s3[24], s4[24], s5[24], s6[24], s7[24], s8[24], s9[24];
     char s10[24], s11[24], s12[24], s13[24], s14[24], s15[24], s16[24], s17[24];
@@ -864,7 +864,7 @@ char C_vt62D238::Init_5E3C00(void* f)
 // then slot +0xF4 with `out_name` (the FIRST argument: the old "volatile
 // reload" diff was the original reading arg 1, not arg 2).
 MATCH_FUNC(0x5E3D90)
-char C_vt62D238::Load_5E3D90(char* out_name, char* in_name)
+char RGE_Game_World::Load_5E3D90(char* out_name, char* in_name)
 {
     void* f = fopen_5FCE01(in_name, "r");
     if (f) {
@@ -879,7 +879,7 @@ char C_vt62D238::Load_5E3D90(char* out_name, char* in_name)
 // 0x5E3DE0 — slot +0x30: flag 0 entries are base entries (0x497E90), then
 // their slot +0x04 load with the sprite and sound tables.
 MATCH_FUNC(0x5E3DE0)
-char C_vt62D238::LoadEntry_5E3DE0(int fd, short id, char flag)
+char RGE_Game_World::LoadEntry_5E3DE0(int fd, short id, char flag)
 {
     if (flag == 0) {
         entries_54[id] = new TWorldEntry(fd);
@@ -891,7 +891,7 @@ char C_vt62D238::LoadEntry_5E3DE0(int fd, short id, char flag)
 // 0x5E3E70 — slot +0x34: reads the entry count (+0x50), allocates the
 // +0x54 table and loads each entry through slot +0x30 with its flag byte.
 MATCH_FUNC(0x5E3E70)
-char C_vt62D238::LoadEntries_5E3E70(int fd)
+char RGE_Game_World::LoadEntries_5E3E70(int fd)
 {
     rge_read_4BE980(fd, &entry_count_50, 2);
     if (entry_count_50 > 0)
@@ -910,7 +910,7 @@ char C_vt62D238::LoadEntries_5E3E70(int fd)
 // 0x5E3EE0 — reads a rows x cols table pair (+0x60 dwords, +0x64 16-byte
 // records); a row is present when its stored pointer is non-zero.
 MATCH_FUNC(0x5E3EE0)
-void C_vt62D238::Load_5E3EE0(int fd)
+void RGE_Game_World::Load_5E3EE0(int fd)
 {
     rge_read_4BE980(fd, &tbl_rows_5c, 2);
     rge_read_4BE980(fd, &tbl_cols_5e, 2);
@@ -935,7 +935,7 @@ void C_vt62D238::Load_5E3EE0(int fd)
 
 // 0x5E3FD0 — reads the color count (+0x78) and builds each color (0x423260).
 MATCH_FUNC(0x5E3FD0)
-void C_vt62D238::LoadColors_5E3FD0(int fd)
+void RGE_Game_World::LoadColors_5E3FD0(int fd)
 {
     rge_read_4BE980(fd, &color_count_78, 2);
     if (color_count_78 > 0)
@@ -948,18 +948,18 @@ void C_vt62D238::LoadColors_5E3FD0(int fd)
 
 // 0x5E4070 — reads the sound count (+0x38) and builds each sound (0x51FB60).
 MATCH_FUNC(0x5E4070)
-void C_vt62D238::LoadSounds_5E4070(int fd, int a2)
+void RGE_Game_World::LoadSounds_5E4070(int fd, int a2)
 {
     rge_read_4BE980(fd, &sound_count_38, 2);
-    sounds_3c = (C_cluster_51FB60**)calloc_5F8FF0(sound_count_38, 4);
+    sounds_3c = (RGE_Sound**)calloc_5F8FF0(sound_count_38, 4);
     for (int i = 0; i < sound_count_38; i++)
-        sounds_3c[i] = (C_cluster_51FB60*)new TWorldSoundNew(fd, field_a4);
+        sounds_3c[i] = (RGE_Sound*)new TWorldSoundNew(fd, field_a4);
 }
 
 // 0x5E4110 — reads the sprite count (+0x40) and the presence table, builds
 // each present sprite (0x525080), then links them (0x525610).
 MATCH_FUNC(0x5E4110)
-void C_vt62D238::LoadSprites_5E4110(int fd)
+void RGE_Game_World::LoadSprites_5E4110(int fd)
 {
     int i;
     rge_read_4BE980(fd, &sprite_count_40, 2);
@@ -984,39 +984,39 @@ public:
     char pad_00[0x19f4];
 };
 class TWorld58New { public: TWorld58New(int fd); char pad_00[0xc]; };          // 0x462500
-class TWorldSimNew { public: TWorldSimNew(C_vt62D238* w, int a2); char pad_00[0x25c4]; }; // 0x43A380
+class TWorldSimNew { public: TWorldSimNew(RGE_Game_World* w, int a2); char pad_00[0x25c4]; }; // 0x43A380
 
 // 0x5E41F0 — slot +0x110: the +0x6C object (0x4CD5C0).
 MATCH_FUNC(0x5E41F0)
-void C_vt62D238::Init6C_5E41F0(int a1, int a2)
+void RGE_Game_World::Init6C_5E41F0(int a1, int a2)
 {
     obj_6c = (T5E5CF0Obj6C*)new TWorld6CNew(a1, a2);
 }
 
 // 0x5E4250 — slot +0x10C: the +0x6C object (0x4CD4D0).
 MATCH_FUNC(0x5E4250)
-void C_vt62D238::Init6C_5E4250(C_vt62D238* w)
+void RGE_Game_World::Init6C_5E4250(RGE_Game_World* w)
 {
     obj_6c = (T5E5CF0Obj6C*)new TWorld6CNew(w);
 }
 
 // 0x5E42B0 — slot +0x4C: the map (0x47B730) over the sound table.
 MATCH_FUNC(0x5E42B0)
-void C_vt62D238::LoadMap_5E42B0(int fd, int a2)
+void RGE_Game_World::LoadMap_5E42B0(int fd, int a2)
 {
-    map_34 = (C_vt6213C0*)new TWorldMapNew(fd, sounds_3c, 1);
+    map_34 = (RGE_Map*)new TWorldMapNew(fd, sounds_3c, 1);
 }
 
 // 0x5E4320 — slot +0x50: the +0x58 object (0x462500).
 MATCH_FUNC(0x5E4320)
-void C_vt62D238::Load58_5E4320(int fd)
+void RGE_Game_World::Load58_5E4320(int fd)
 {
     tech_58 = (int)new TWorld58New(fd);
 }
 
 // 0x5E4390 — slot +0x58: the 0x25C4-byte sim object (0x43A380).
 MATCH_FUNC(0x5E4390)
-void C_vt62D238::LoadSim_5E4390(int fd, int a2)
+void RGE_Game_World::LoadSim_5E4390(int fd, int a2)
 {
     sim_68 = (C_cluster_43D450*)new TWorldSimNew(this, a2);
 }
@@ -1025,7 +1025,7 @@ void C_vt62D238::LoadSim_5E4390(int fd, int a2)
 // sprites, map, +0x58, the +0x18C objects (0x58A160 each present one),
 // then slot +0x54 and the sim (slot +0x58) with the game object a3.
 MATCH_FUNC(0x5E43F0)
-void C_vt62D238::Load_5E43F0(int fd, int a2, int a3)
+void RGE_Game_World::Load_5E43F0(int fd, int a2, int a3)
 {
     game_0c = (T5E5CF0Game*)a3;
     Load_040(fd);
@@ -1053,7 +1053,7 @@ void C_vt62D238::Load_5E43F0(int fd, int a2, int a3)
 extern int __cdecl rge_open_4BE760(char* name, int mode);
 extern void __cdecl rge_close_4BE860(int fd);
 MATCH_FUNC(0x5E4520)
-char C_vt62D238::Load_5E4520(char* dir, int a, int b)
+char RGE_Game_World::Load_5E4520(char* dir, int a, int b)
 {
     field_a4 = a;
     next_id_80 = 0;
@@ -1074,7 +1074,7 @@ char C_vt62D238::Load_5E4520(char* dir, int a, int b)
 
 // 0x5E45E0 — slot +0xC8: initialise every sound.
 MATCH_FUNC(0x5E45E0)
-void C_vt62D238::SoundsInit_5E45E0()
+void RGE_Game_World::SoundsInit_5E45E0()
 {
     for (int i = 0; i < sound_count_38; i++)
         sounds_3c[i]->Stop_5200A0();
@@ -1083,7 +1083,7 @@ void C_vt62D238::SoundsInit_5E45E0()
 // 0x5E4610 — set the game object (+0x0C) and hand it to the sim (+0x68,
 // 0x43A410).
 MATCH_FUNC(0x5E4610)
-void C_vt62D238::SetGame_5E4610(int a1)
+void RGE_Game_World::SetGame_5E4610(int a1)
 {
     *(int*)&this->game_0c = a1;
     ((T43A410*)this->sim_68)->SetComm_43A410(a1);
@@ -1091,7 +1091,7 @@ void C_vt62D238::SetGame_5E4610(int a1)
 
 // 0x5E4630 — call 0x4AE920 on every present player.
 MATCH_FUNC(0x5E4630)
-void C_vt62D238::PlayersInit_5E4630()
+void RGE_Game_World::PlayersInit_5E4630()
 {
     for (int i = 0; i < player_count_48; i++)
     {
@@ -1105,7 +1105,7 @@ void C_vt62D238::PlayersInit_5E4630()
 // lists and id tables, init sounds, free the +0x6C object and the players,
 // clear the clocks, then reset +0x70, the map and the sim object.
 MATCH_FUNC(0x5E4660)
-void C_vt62D238::Shutdown_5E4660()
+void RGE_Game_World::Shutdown_5E4660()
 {
     int i;
     g_7726b8 = 0;
@@ -1173,8 +1173,8 @@ void C_vt62D238::Shutdown_5E4660()
 
 class TWorldPlayerNew {                       // 0x102C-byte base player
 public:
-    TWorldPlayerNew(int fd, C_vt62D238* w, short id);                  // 0x4A9FD0
-    TWorldPlayerNew(C_vt62D238* w, TWorldEntry* e, short id, char* name, char civ,
+    TWorldPlayerNew(int fd, RGE_Game_World* w, short id);                  // 0x4A9FD0
+    TWorldPlayerNew(RGE_Game_World* w, TWorldEntry* e, short id, char* name, char civ,
                     int a6);                                           // 0x4AA600
     char pad_00[0x102c];
 };
@@ -1182,10 +1182,10 @@ public:
 // 0x5E4830 — slot +0x38: type 0 players are base players (0x4A9FD0),
 // then the player's slot +0x70 load.
 MATCH_FUNC(0x5E4830)
-void C_vt62D238::LoadPlayer_5E4830(int fd, char type, short id)
+void RGE_Game_World::LoadPlayer_5E4830(int fd, char type, short id)
 {
     if (type == 0) {
-        players_4c[id] = (C_vt622368*)new TWorldPlayerNew(fd, this, id);
+        players_4c[id] = (RGE_Player*)new TWorldPlayerNew(fd, this, id);
         players_4c[id]->LoadObjs_4AB9A0(fd);
     }
 }
@@ -1208,11 +1208,11 @@ class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "types/gfx/PList_4A7900.h"
 #include "types/game/C_cluster_42E2F0.h"
 class T5E48C0Obstr { public: void Terrain_49B5E0(); };
-class C_global_66451C;
-extern C_global_66451C* g_664520;
+class TCommunications_Handler;
+extern TCommunications_Handler* g_664520;
 extern int g_66db74;
 MATCH_FUNC(0x5E48C0)
-char C_vt62D238::LoadGame_5E48C0(int fd, int full)
+char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
 {
     int seed;
     char state;
@@ -1281,7 +1281,7 @@ char C_vt62D238::LoadGame_5E48C0(int fd, int full)
     MapNotify_5EA740();
     player_index_11c = -1;
     if (player_count_48 > 0) {
-        players_4c = (C_vt622368**)calloc_5F8FF0(player_count_48, 4);
+        players_4c = (RGE_Player**)calloc_5F8FF0(player_count_48, 4);
         for (i = 0; i < player_count_48; i++) {
             rge_read_4BE980(fd, &type, 1);
             LoadPlayer_038(fd, type, i);
@@ -1383,7 +1383,7 @@ extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* h, unsigned m,
 // both failure exits goto one `fail:` return after the body; the comm object
 // is cached after M_423AC0 (eax/edx order in mode 3).
 MATCH_FUNC(0x5E4E80)
-unsigned char C_vt62D238::Load_5E4E80(char* name, int mode)
+unsigned char RGE_Game_World::Load_5E4E80(char* name, int mode)
 {
     int now;
     int hdr;
@@ -1452,26 +1452,26 @@ fail:
 
 // 0x5E5160 — set the game speed (+0x24, stored as raw dword).
 MATCH_FUNC(0x5E5160)
-void C_vt62D238::SetSpeed_5E5160(int v)
+void RGE_Game_World::SetSpeed_5E5160(int v)
 {
     *(int*)&this->game_speed_24 = v;
 }
 
 // 0x5E5170 — slot +0x60: player 0 is GAIA (0x4AA600 over entry 0).
 MATCH_FUNC(0x5E5170)
-void C_vt62D238::InitGaia_5E5170()
+void RGE_Game_World::InitGaia_5E5170()
 {
-    players_4c[0] = (C_vt622368*)new TWorldPlayerNew(this, entries_54[0], 0, "GAIA", 0, 1);
+    players_4c[0] = (RGE_Player*)new TWorldPlayerNew(this, entries_54[0], 0, "GAIA", 0, 1);
 }
 
 // 0x5E5200 — slot +0x68: players 1..n from the setup block (skipping type
 // 0xFF slots): name, civ entry and civ.
 MATCH_FUNC(0x5E5200)
-void C_vt62D238::InitPlayers_5E5200(TWorldScen* setup)
+void RGE_Game_World::InitPlayers_5E5200(TWorldScen* setup)
 {
     for (short i = 1; i < player_count_48; i++) {
         if (setup->types[i - 1] != -1)
-            players_4c[i] = (C_vt622368*)new TWorldPlayerNew(this, entries_54[setup->civs[i - 1]], i,
+            players_4c[i] = (RGE_Player*)new TWorldPlayerNew(this, entries_54[setup->civs[i - 1]], i,
                                                                 setup->names[i - 1], setup->civs[i - 1], 1);
     }
 }
@@ -1481,7 +1481,7 @@ void C_vt62D238::InitPlayers_5E5200(TWorldScen* setup)
 // color; player 0 (gaia) gets color 6. (Declaration order next/limit/n
 // fixes the prologue schedule.)
 MATCH_FUNC(0x5E52C0)
-void C_vt62D238::AssignColors_5E52C0(TWorldScen* scen)
+void RGE_Game_World::AssignColors_5E52C0(TWorldScen* scen)
 {
     int next = -1;
     int limit = scen->color_count_294;
@@ -1520,7 +1520,7 @@ void C_vt62D238::AssignColors_5E52C0(TWorldScen* scen)
 // 0x5E53F0 — give players 1..n the lowest free colors in turn; player 0
 // (gaia) gets color 6.
 MATCH_FUNC(0x5E53F0)
-void C_vt62D238::DefaultColors_5E53F0()
+void RGE_Game_World::DefaultColors_5E53F0()
 {
     int next = -1;
     char* used = (char*)calloc_5F8FF0(color_count_78, 1);
@@ -1551,7 +1551,7 @@ class T5E5450Obstr { public: void Terrain_49B5E0(); };
 extern int g_66db74;
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5E5450)
-char C_vt62D238::Start_5E5450(int a1, int a2)
+char RGE_Game_World::Start_5E5450(int a1, int a2)
 {
     TWorldScen* setup = (TWorldScen*)a1;
     int t;
@@ -1591,7 +1591,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_new_map (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
-    players_4c = (C_vt622368**)calloc_5F8FF0(player_count_48, 4);
+    players_4c = (RGE_Player**)calloc_5F8FF0(player_count_48, 4);
     InitGaia_060();
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_gaia (rand=%d)", random_seed_90);
@@ -1698,7 +1698,7 @@ char C_vt62D238::Start_5E5450(int a1, int a2)
 // assign colors and slot +0x10C; on success 0x4AE910 on every player.
 // (The if/else seed store gives the original's mov edx,eax copy.)
 MATCH_FUNC(0x5E5A00)
-char C_vt62D238::Start_5E5A00(int a1, int a2)
+char RGE_Game_World::Start_5E5A00(int a1, int a2)
 {
     TWorldScen* setup = (TWorldScen*)a1;
     g_7726b8 = 0;
@@ -1712,7 +1712,7 @@ char C_vt62D238::Start_5E5A00(int a1, int a2)
     srand_5FCA3B(random_seed_90);
     map_34->Resize_47C270(setup->width_2a2, setup->height_2a4);
     map_34->Init_47C6B0(*setup->map_29c, 1);
-    players_4c = (C_vt622368**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
+    players_4c = (RGE_Player**)calloc_5F8FF0(4, player_count_48 = setup->color_count_294 + 1);
     InitGaia_060();
     InitPlayers_068(setup);
     world_time_10 = 0;
@@ -1741,7 +1741,7 @@ char C_vt62D238::Start_5E5A00(int a1, int a2)
 // slot +0x10C, map generation (+0x34 slot +0x2C), three player-update passes
 // with the current player cleared, logging the RNG state between steps.
 MATCH_FUNC(0x5E5B30)
-char C_vt62D238::Init_5E5B30(TWorldScen* scen)
+char RGE_Game_World::Init_5E5B30(TWorldScen* scen)
 {
     g_7726b8 = 0;
     AssignColors_0bc(scen);
@@ -1776,7 +1776,7 @@ char C_vt62D238::Init_5E5B30(TWorldScen* scen)
 
 // 0x5E5C70 — tick one sound per call, round robin over +0x38 (+0x2C cursor).
 MATCH_FUNC(0x5E5C70)
-void C_vt62D238::SyncA_5E5C70(unsigned now)
+void RGE_Game_World::SyncA_5E5C70(unsigned now)
 {
     if (sound_cycle_2c >= sound_count_38)
         sound_cycle_2c = 0;
@@ -1786,7 +1786,7 @@ void C_vt62D238::SyncA_5E5C70(unsigned now)
 
 // 0x5E5CB0 — tick one sprite per call, round robin over +0x40 (+0x30 cursor).
 MATCH_FUNC(0x5E5CB0)
-void C_vt62D238::SyncB_5E5CB0(unsigned now)
+void RGE_Game_World::SyncB_5E5CB0(unsigned now)
 {
     if (sprite_cycle_30 >= sprite_count_40)
         sprite_cycle_30 = 0;
@@ -1807,7 +1807,7 @@ void C_vt62D238::SyncB_5E5CB0(unsigned now)
 // arrays sharing one slot (VC6 then cross-jumps only from `push ecx`), and
 // the comm pointer is taken into a local before 0x424A60 / 0x424AF0.
 MATCH_FUNC(0x5E5CF0)
-char C_vt62D238::Update_5E5CF0()
+char RGE_Game_World::Update_5E5CF0()
 {
     char forced = 0;
     unsigned delta;
@@ -2012,7 +2012,7 @@ char C_vt62D238::Update_5E5CF0()
     obj_70->Tick_5248F0();
     if (world_time_delta_18 > 0 || forced)
     {
-        C_vt622368** cur = &players_4c[curr_player_94];
+        RGE_Player** cur = &players_4c[curr_player_94];
         view_x_98 = (*cur)->view_x_168;
         view_y_9c = (*cur)->view_y_16c;
         tile_scale_a0 = (float)map_34->halfTileX_8eb4 * 2000.0f / g_6645c4->drawSystem_68->width_2c;
@@ -2175,7 +2175,7 @@ char C_vt62D238::Update_5E5CF0()
 // (slot +0xF0) inside the game object's 0x41F730 bracket, then re-arm the
 // timer at 300 s.
 MATCH_FUNC(0x5E6850)
-void C_vt62D238::Timeout_5E6850()
+void RGE_Game_World::Timeout_5E6850()
 {
     g_6645c4->Hook_41F730(1, 0);
     Save_0f0(autosave_120, 0, 0);
@@ -2186,13 +2186,13 @@ void C_vt62D238::Timeout_5E6850()
 // 0x5E68A0 / 0x5E68C0 — is it player id's turn (+0xD0); player id's clock
 // (+0xD4[id]).
 MATCH_FUNC(0x5E68A0)
-int C_vt62D238::IsTurn_5E68A0(int v)
+int RGE_Game_World::IsTurn_5E68A0(int v)
 {
     return turn_player_d0 == v;
 }
 
 MATCH_FUNC(0x5E68C0)
-int C_vt62D238::PlayerTime_5E68C0(int index)
+int RGE_Game_World::PlayerTime_5E68C0(int index)
 {
     return *(int*)((char*)this + 0xd4 + index * 4);
 }
@@ -2202,7 +2202,7 @@ int C_vt62D238::PlayerTime_5E68C0(int index)
 // over (0x4ACB80, +0x2A) once nobody plays or the remaining players are all
 // allied with someone who lost. A pending +0xC4 request then runs 0x41CF10.
 MATCH_FUNC(0x5E68E0)
-char C_vt62D238::CheckGameOver_5E68E0()
+char RGE_Game_World::CheckGameOver_5E68E0()
 {
     int i;
     int playing = 0;
@@ -2266,7 +2266,7 @@ char C_vt62D238::CheckGameOver_5E68E0()
 extern float g_6611fc;                        // data file version
 class T5E6A70Game { public: void M_5BCAA0(int* a, char* b, char* c); };
 MATCH_FUNC(0x5E6A70)
-void C_vt62D238::Save_5E6A70(int fd, int a2)
+void RGE_Game_World::Save_5E6A70(int fd, int a2)
 {
     int seed = rand_5FCA45();
     g_6611fc = 11.5f;
@@ -2362,7 +2362,7 @@ extern void __cdecl sub_5FCC68(char* s);                             // remove
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 class T5E6E50Hdr { public: void Default_439410(void* hdr); };
 MATCH_FUNC(0x5E6E50)
-char C_vt62D238::Save_5E6E50(char* name, int mode, char a3)
+char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
 {
     int t;
     char path[300];
@@ -2414,7 +2414,7 @@ char C_vt62D238::Save_5E6E50(char* name, int mode, char a3)
 // the +0x18C objects with presence flags, then each entry (slot +0x14).
 class T5E7060Obj58 { public: virtual void v00(); virtual void Save_004(int fd); };
 MATCH_FUNC(0x5E7060)
-void C_vt62D238::Save_5E7060(int fd)
+void RGE_Game_World::Save_5E7060(int fd)
 {
     int i;
     sub_4BEBD0(fd, (char*)"VER 5.7", 8);
@@ -2471,7 +2471,7 @@ extern void __cdecl sub_4BE860(int fd);                          // _close
 
 // 0x5E7250 — slot +0xF4: create `name` and write the world through slot +0xF8.
 MATCH_FUNC(0x5E7250)
-void C_vt62D238::Save_5E7250(char* name)
+void RGE_Game_World::Save_5E7250(char* name)
 {
     int fd = sub_4BE7E0(name, 0x8309, 0x180);
     if (fd != -1) {
@@ -2486,7 +2486,7 @@ extern int g_73fe40;
 extern void __cdecl sub_5FCC68(char* s);                         // remove
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 MATCH_FUNC(0x5E7290)
-char C_vt62D238::SaveFile_5E7290(char* name)
+char RGE_Game_World::SaveFile_5E7290(char* name)
 {
     char path[300];
     sprintf_5FCE14(path, "%s%s", (g_6645c4->progInfo_24->dir_d44), name);
@@ -2549,7 +2549,7 @@ extern int g_661450;                                             // "1.18"
 // permuter's num-first order there loaded +8 before +4). Left: only the two
 // write loops' type byte (orig cl, ours al; the temp has no colour terms).
 WIP_FUNC(0x5E7330)
-void C_vt62D238::Save_5E7330(int fd, char* name)
+void RGE_Game_World::Save_5E7330(int fd, char* name)
 {
     int n = player_count_48;
     int i;
@@ -2667,7 +2667,7 @@ extern int __cdecl sub_4BE760(char* name, int flags);              // open
 extern void __cdecl sub_4BE920(int fd, void* p, int n);           // raw read
 extern "C" void* __cdecl sub_5F8F80(int size);                   // malloc
 MATCH_FUNC(0x5E7710)
-char C_vt62D238::Load_5E7710(int a1, int a2)
+char RGE_Game_World::Load_5E7710(int a1, int a2)
 {
     int skip;
     int ver;
@@ -2762,7 +2762,7 @@ public:
     void GetProfileIndices_41CED0(int* a, int* b, int* c);        // 0x41CED0
 };
 MATCH_FUNC(0x5E7A00)
-char C_vt62D238::Load_5E7A00(int a1)
+char RGE_Game_World::Load_5E7A00(int a1)
 {
     int ver;
     g_7726b8 = 0;
@@ -2821,10 +2821,10 @@ char C_vt62D238::Load_5E7A00(int a1)
 // 0x5E7C20 — slot +0x74: type 0 adds base player `id` (0x4AA600 over the
 // civ entry).
 MATCH_FUNC(0x5E7C20)
-void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* name)
+void RGE_Game_World::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* name)
 {
     if (type == 0)
-        players_4c[id] = (C_vt622368*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
+        players_4c[id] = (RGE_Player*)new TWorldPlayerNew(this, entries_54[(unsigned char)civ], id,
                                                             name, civ, 1);
 }
 
@@ -2837,7 +2837,7 @@ void C_vt62D238::AddPlayer_5E7C20(short id, char a2, char type, char civ, char* 
 extern void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 #include "ui/S4CGetBulk.hpp"
 MATCH_FUNC(0x5E7CD0)
-void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E7CD0(int fd, void* setup)
 {
     float a;
     float b;
@@ -2891,7 +2891,7 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
     }
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.0f);
         else
@@ -2914,7 +2914,7 @@ void C_vt62D238::LoadPlayers_5E7CD0(int fd, void* setup)
 // 0x5E7FA0 — slot +0x88: 0x5E7CD0 for a v1.02/1.03 saved game (clears
 // g_7726b8 first, version 1.03, objects need only a mapped player).
 MATCH_FUNC(0x5E7FA0)
-void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E7FA0(int fd, void* setup)
 {
     float a;
     float b;
@@ -2969,7 +2969,7 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
     }
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.03f);
         else
@@ -2992,7 +2992,7 @@ void C_vt62D238::LoadPlayers_5E7FA0(int fd, void* setup)
 // 0x5E8290 — slot +0x8C: 0x5E7FA0 for a v1.04 saved game (skips a leading
 // raw block first).
 MATCH_FUNC(0x5E8290)
-void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E8290(int fd, void* setup)
 {
     float a;
     float b;
@@ -3058,7 +3058,7 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
     }
     sub_4BE980(fd, skip13, 13);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.04f);
         else
@@ -3081,7 +3081,7 @@ void C_vt62D238::LoadPlayers_5E8290(int fd, void* setup)
 // 0x5E85D0 — slot +0x90: v1.05 saved game, 0x5E88C0 without the second
 // per-player block (LoadA only, version 1.04).
 MATCH_FUNC(0x5E85D0)
-void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E85D0(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3120,7 +3120,7 @@ void C_vt62D238::LoadPlayers_5E85D0(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.04f);
         else
@@ -3171,7 +3171,7 @@ extern "C" void* __cdecl sub_5F8F80(int size);                   // malloc
 // 0x5E8C20 / 0x5E8F80 / 0x5E92E0 (slots +0x98..+0xA0) below are byte-identical
 // except the version float (1.07 / 1.08 / 1.11).
 MATCH_FUNC(0x5E88C0)
-void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E88C0(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3210,7 +3210,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.06f);
         else
@@ -3237,7 +3237,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.06f);
         else
@@ -3259,7 +3259,7 @@ void C_vt62D238::LoadPlayers_5E88C0(int fd, void* setup)
 
 // 0x5E8C20 — slot +0x98: 0x5E88C0 for a v1.07 saved game.
 MATCH_FUNC(0x5E8C20)
-void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E8C20(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3298,7 +3298,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.07f);
         else
@@ -3325,7 +3325,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.07f);
         else
@@ -3347,7 +3347,7 @@ void C_vt62D238::LoadPlayers_5E8C20(int fd, void* setup)
 
 // 0x5E8F80 — slot +0x9C: 0x5E88C0 for a v1.08 saved game.
 MATCH_FUNC(0x5E8F80)
-void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E8F80(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3386,7 +3386,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.08f);
         else
@@ -3413,7 +3413,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.08f);
         else
@@ -3435,7 +3435,7 @@ void C_vt62D238::LoadPlayers_5E8F80(int fd, void* setup)
 
 // 0x5E92E0 — slot +0xA0: 0x5E88C0 for a v1.11 saved game.
 MATCH_FUNC(0x5E92E0)
-void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E92E0(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3474,7 +3474,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.11f);
         else
@@ -3501,7 +3501,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.11f);
         else
@@ -3524,7 +3524,7 @@ void C_vt62D238::LoadPlayers_5E92E0(int fd, void* setup)
 // 0x5E9640 — slot +0xA4: 0x5E88C0 for a v1.12 saved game, plus slot +0x64
 // before the close.
 MATCH_FUNC(0x5E9640)
-void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E9640(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3561,7 +3561,7 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.12f);
         else
@@ -3588,7 +3588,7 @@ void C_vt62D238::LoadPlayers_5E9640(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.12f);
         else
@@ -3624,7 +3624,7 @@ public:
 };
 struct T5E9990List { int field_0; T5E9990Unit** items_4; int count_8; };
 MATCH_FUNC(0x5E9990)
-void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
+void RGE_Game_World::LoadPlayers_5E9990(int fd, void* setup)
 {
     int skip;
     float a;
@@ -3663,7 +3663,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.12f);
         else
@@ -3693,7 +3693,7 @@ void C_vt62D238::LoadPlayers_5E9990(int fd, void* setup)
     }
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), 1.12f);
         else
@@ -3759,7 +3759,7 @@ public:
     virtual T5E9D50Obj* Load_05c(float x, float y, float z, short a4, char a5, int a6);
 };
 MATCH_FUNC(0x5E9D50)
-void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
+void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
 {
     void* setup = (void*)a2;
     int skip;
@@ -3799,7 +3799,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
     int count;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->Load_4AB2C0(fd, map, 1.12f);
         else
@@ -3848,7 +3848,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
         vb = 1.12f;
     sub_4BE980(fd, &count, 4);
     for (i = 1; i < count; i++) {
-        C_vt622368* p;
+        RGE_Player* p;
         if (i < player_count_48 && map[i] > -1 && (p = players_4c[map[i]]) != 0)
             p->LoadGated_4AB660(fd, (short*)(map), vb);
         else
@@ -3880,7 +3880,7 @@ void C_vt62D238::Load_5E9D50(int fd, int a2, int ver)
 // 0x5EA1F0 — pick the player whose byte +0xA0 equals id: the first one when
 // +0x11C is -1, else the next one after +0x11C (wrapping).
 MATCH_FUNC(0x5EA1F0)
-void C_vt62D238::NextPlayer_5EA1F0(int id)
+void RGE_Game_World::NextPlayer_5EA1F0(int id)
 {
     int cur = player_index_11c;
     if (cur == -1) {
@@ -3909,7 +3909,7 @@ struct TWorldTileObj {
     int field_0;
     int id_4;                                 // +0x04
     C_vt621200* master_8;               // +0x08
-    C_vt622368* owner_c;                   // +0x0C
+    RGE_Player* owner_c;                   // +0x0C
 };
 struct TWorldTile {                           // 0x1C bytes
     char pad_00[0xd];
@@ -3937,7 +3937,7 @@ struct S599Obj {
 // 0..63 change nothing.
 // W8: one loop counter per loop (i/j/k/m): no change.
 WIP_FUNC(0x599E60)
-S599FD0Item* C_vt62B308::FindTileObj_599E60(int a1, int a2)
+S599FD0Item* TRIBE_Map::FindTileObj_599E60(int a1, int a2)
 {
     int row = a1 * 3 + 1;
     int col = a2 * 3 + 1;
@@ -3976,7 +3976,7 @@ S599FD0Item* C_vt62B308::FindTileObj_599E60(int a1, int a2)
 // 0x5EA290 — subtract a2 from the +0x118 ms counter, saturating at 0;
 // returns the old value when it saturates, else the new one.
 MATCH_FUNC(0x5EA290)
-unsigned C_vt62D238::SubMs_5EA290(unsigned a2)
+unsigned RGE_Game_World::SubMs_5EA290(unsigned a2)
 {
     unsigned result = (unsigned)this->scaled_ms_118;
     if (result < a2) {
@@ -3992,7 +3992,7 @@ unsigned C_vt62D238::SubMs_5EA290(unsigned a2)
 // filtered by owner (flag: only `player`'s / only others'); *count gets the
 // tile's object count. -1 when none.
 MATCH_FUNC(0x5EA2C0)
-int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag)
+int RGE_Game_World::FindObj_5EA2C0(int player, int type, int x, int y, int* count, int flag)
 {
     if (x >= 0 && y >= 0 && x < map_34->width && y < map_34->height) {
         TWorldTile* t = &((TWorldTile**)map_34->rows)[y][x];
@@ -4022,7 +4022,7 @@ int C_vt62D238::FindObj_5EA2C0(int player, int type, int x, int y, int* count, i
 // reset to -1 by 0x5E4660).
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x5EA3A0)
-int C_vt62D238::Get194_5EA3A0()
+int RGE_Game_World::Get194_5EA3A0()
 {
     if (field_194 == -1)
         field_194 = g_6645c4->Get9BE_4219E0();
@@ -4032,7 +4032,7 @@ int C_vt62D238::Get194_5EA3A0()
 // 0x5EA3D0 / 0x5EA3F0 — map flags +0x8ECD (all visible; true without a
 // map) and +0x8ECE (explored; false without a map).
 MATCH_FUNC(0x5EA3D0)
-bool C_vt62D238::AllVisible_5EA3D0()
+bool RGE_Game_World::AllVisible_5EA3D0()
 {
     char* p = (char*)this->map_34;
     if (p == 0)
@@ -4041,7 +4041,7 @@ bool C_vt62D238::AllVisible_5EA3D0()
 }
 
 MATCH_FUNC(0x5EA3F0)
-bool C_vt62D238::Explored_5EA3F0()
+bool RGE_Game_World::Explored_5EA3F0()
 {
     char* p = (char*)this->map_34;
     if (p == 0)
@@ -4050,7 +4050,7 @@ bool C_vt62D238::Explored_5EA3F0()
 }
 
 MATCH_FUNC(0x5EA410)
-int C_vt62D238::M_5EA410(int unused)
+int RGE_Game_World::M_5EA410(int unused)
 {
     (void)unused;
     return 0;
@@ -4059,22 +4059,22 @@ int C_vt62D238::M_5EA410(int unused)
 // 0x5EA420 — object registered under `id` (+0xB8[-id] for negative ids,
 // +0xAC[id] otherwise), or 0 when out of range.
 MATCH_FUNC(0x5EA420)
-C_vt61CE24* C_vt62D238::GetObject_5EA420(int id)
+RGE_Action_Object* RGE_Game_World::GetObject_5EA420(int id)
 {
     if (id < 0) {
         int n = -id;
         if (n < neg_id_count_c0)
-            return (C_vt61CE24*)neg_ids_b8[n];
+            return (RGE_Action_Object*)neg_ids_b8[n];
     }
     if (id > -1 && id < id_count_b4 && ids_ac)
-        return (C_vt61CE24*)ids_ac[id];
+        return (RGE_Action_Object*)ids_ac[id];
     return 0;
 }
 
 // 0x5EA470 — hand out the next free non-negative id (skipping used slots),
 // or the fixed id while +0x8C is set.
 MATCH_FUNC(0x5EA470)
-int C_vt62D238::NextId_5EA470()
+int RGE_Game_World::NextId_5EA470()
 {
     if (!fixed_8c) {
         while (id_count_b4 - 1 >= next_id_80 && ids_ac[next_id_80])
@@ -4087,7 +4087,7 @@ int C_vt62D238::NextId_5EA470()
 // 0x5EA4D0 — hand out the next negative id (counting down), or the fixed id
 // while +0x8C is set (keeping the counter below it).
 MATCH_FUNC(0x5EA4D0)
-int C_vt62D238::NextNegId_5EA4D0()
+int RGE_Game_World::NextNegId_5EA4D0()
 {
     if (fixed_8c) {
         if (fixed_id_88 >= next_neg_id_84)
@@ -4105,7 +4105,7 @@ int C_vt62D238::NextNegId_5EA4D0()
 #include "sim/C_vt627094.hpp"   // folded: TWorldSlotObj
 extern void* __cdecl sub_5F8F60(int n);
 MATCH_FUNC(0x5EA510)
-int C_vt62D238::Add_5EA510(C_vt627094* o)
+int RGE_Game_World::Add_5EA510(RGE_Static_Object* o)
 {
 #ifndef MATCHED_NATIVE
     int idx = o->id_04;
@@ -4127,7 +4127,7 @@ int C_vt62D238::Add_5EA510(C_vt627094* o)
             g_772274 = (int)p;
             id_count_b4 = n;
         }
-        C_vt627094* old = (C_vt627094*)ids_ac[o->id_04];
+        RGE_Static_Object* old = (RGE_Static_Object*)ids_ac[o->id_04];
         ids_ac[o->id_04] = (E5E2Obj*)(int)o;
         id_used_b0++;
         if (old && fixed_8c) {
@@ -4164,7 +4164,7 @@ int C_vt62D238::Add_5EA510(C_vt627094* o)
 // 0x5EA6E0 — slot +0x118: clear an id slot; negative ids index +0xB8
 // (count +0xC0), others +0xAC (count +0xB4). Returns 1 when in range.
 MATCH_FUNC(0x5EA6E0)
-int C_vt62D238::ClearId_5EA6E0(int id)
+int RGE_Game_World::ClearId_5EA6E0(int id)
 {
     int neg;
     if (id < 0 && (neg = -id) < neg_id_count_c0)
@@ -4182,15 +4182,15 @@ int C_vt62D238::ClearId_5EA6E0(int id)
 
 class T5EA740Mgr {
 public:
-    void Init_4A8320(int w, int h, C_vt6213C0* map, C_vt62D238* world); // 0x4A8320
+    void Init_4A8320(int w, int h, RGE_Map* map, RGE_Game_World* world); // 0x4A8320
 };
 extern T5EA740Mgr g_66FA50;
 
 // 0x5EA740 — tell the 0x66FA50 manager about the map size.
 MATCH_FUNC(0x5EA740)
-int C_vt62D238::MapNotify_5EA740()
+int RGE_Game_World::MapNotify_5EA740()
 {
-    C_vt6213C0* map = map_34;
+    RGE_Map* map = map_34;
     if (map == 0)
         return 0;
     g_66FA50.Init_4A8320(map->width, map->height, map, this);
@@ -4201,7 +4201,7 @@ int C_vt62D238::MapNotify_5EA740()
 // 0x5EA770 — push a value onto list 10/20/30/40/50/60/25 (+0xF8..+0x110);
 // 0 for any other list id.
 MATCH_FUNC(0x5EA770)
-char C_vt62D238::PushList_5EA770(unsigned char which, int v)
+char RGE_Game_World::PushList_5EA770(unsigned char which, int v)
 {
     switch (which)
     {
@@ -4219,7 +4219,7 @@ char C_vt62D238::PushList_5EA770(unsigned char which, int v)
 // 0x5EA880 — pop the head value of list 10/20/25/30/40/50/60 (+0xF8..+0x110);
 // cases in body-address order (25 last).
 MATCH_FUNC(0x5EA880)
-int C_vt62D238::PopList_5EA880(int which)
+int RGE_Game_World::PopList_5EA880(int which)
 {
     int v = 0;
     TWorldList* l;
@@ -4269,9 +4269,9 @@ public:
     virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
     virtual void Refresh_20(int what);
 };
-#define PL(i) ((C_vt622368*)players_4c[i])
+#define PL(i) ((RGE_Player*)players_4c[i])
 MATCH_FUNC(0x5EA9D0)
-void C_vt62D238::UpdateAllies_5EA9D0()
+void RGE_Game_World::UpdateAllies_5EA9D0()
 {
     int i, j, k;
     for (i = 0; i < player_count_48; i++) {
@@ -4331,7 +4331,7 @@ void C_vt62D238::UpdateAllies_5EA9D0()
 
 // 0x5EACB0 — the path with this id in the +0x19C ring, or 0.
 MATCH_FUNC(0x5EACB0)
-TWorldPath* C_vt62D238::FindPath_5EACB0(int id)
+TWorldPath* RGE_Game_World::FindPath_5EACB0(int id)
 {
     if (id != -1) {
         for (TWorldPath* p = path_head_19c; p != (TWorldPath*)&path_head_19c; p = p->next_00)
@@ -4343,7 +4343,7 @@ TWorldPath* C_vt62D238::FindPath_5EACB0(int id)
 
 // 0x5EACE0 — append a new path (id +0x1D4) to the ring at +0x19C.
 MATCH_FUNC(0x5EACE0)
-TWorldPath* C_vt62D238::AddPath_5EACE0()
+TWorldPath* RGE_Game_World::AddPath_5EACE0()
 {
     TWorldPath* p = new TWorldPath(next_path_id_1d4);
     if (p == 0)
@@ -4359,7 +4359,7 @@ TWorldPath* C_vt62D238::AddPath_5EACE0()
 }
 
 MATCH_FUNC(0x5EAD90)
-int C_vt62D238::RemovePath_5EAD90(TWorldPath* p)
+int RGE_Game_World::RemovePath_5EAD90(TWorldPath* p)
 {
     if (p == 0)
         return 0;
@@ -4371,7 +4371,7 @@ int C_vt62D238::RemovePath_5EAD90(TWorldPath* p)
 }
 
 MATCH_FUNC(0x5EADE0)
-void C_vt62D238::ClearPaths_5EADE0()
+void RGE_Game_World::ClearPaths_5EADE0()
 {
     TWorldPath* head = (TWorldPath*)&path_head_19c;
     TWorldPath* p = path_head_19c;
@@ -4388,7 +4388,7 @@ void C_vt62D238::ClearPaths_5EADE0()
 
 // 0x5EAE40 — save the effect count / next id, then each effect (slot +0xA0).
 MATCH_FUNC(0x5EAE40)
-void C_vt62D238::SaveEffects_5EAE40(int fd)
+void RGE_Game_World::SaveEffects_5EAE40(int fd)
 {
     sub_4BEBD0(fd, &effect_count_1dc, 4);
     sub_4BEBD0(fd, &field_1e0, 4);
@@ -4401,7 +4401,7 @@ extern float g_6611fc;                        // data file version
 // 0x5EAEA0 — from data version 9.64: load the effect count / next id, then
 // that many new effects (0x5EB120, slot +0xA4).
 MATCH_FUNC(0x5EAEA0)
-void C_vt62D238::LoadEffects_5EAEA0(int fd)
+void RGE_Game_World::LoadEffects_5EAEA0(int fd)
 {
     if (g_6611fc >= 9.64f) {
         rge_read_4BE980(fd, &effect_count_1dc, 4);
@@ -4415,7 +4415,7 @@ void C_vt62D238::LoadEffects_5EAEA0(int fd)
 }
 
 MATCH_FUNC(0x5EAF10)
-void C_vt62D238::ClearEffects_5EAF10()
+void RGE_Game_World::ClearEffects_5EAF10()
 {
     T5E5CF0Effect* e = effects_1d8->next_bc;
     while (e != effects_1d8) {
@@ -4441,7 +4441,7 @@ extern float g_61cda0;
 // stack); plain `d.z * d.z` gives `fmul [d.z]`.
 static inline float Z_5EAF70(const Vector3& v) { return v.z; }
 MATCH_FUNC(0x5EAF70)
-void C_vt62D238::UpdateViews_5EAF70()
+void RGE_Game_World::UpdateViews_5EAF70()
 {
     for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc) {
         if (e->field_f4 == 0 && e->count_d0 > 0) {
@@ -4469,7 +4469,7 @@ void C_vt62D238::UpdateViews_5EAF70()
 }
 
 MATCH_FUNC(0x5EB0F0)
-T5E5CF0Effect* C_vt62D238::FindEffect_5EB0F0(int id)
+T5E5CF0Effect* RGE_Game_World::FindEffect_5EB0F0(int id)
 {
     if (id != -1) {
         for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc)
@@ -4482,7 +4482,7 @@ T5E5CF0Effect* C_vt62D238::FindEffect_5EB0F0(int id)
 // 0x5EB120 — allocate an effect (0x46A700) at the tail of the +0x1D8 list;
 // with assign == 1 give it the next id (0x46AE40) and count it.
 MATCH_FUNC(0x5EB120)
-T5E5CF0Effect* C_vt62D238::NewEffect_5EB120(int assign)
+T5E5CF0Effect* RGE_Game_World::NewEffect_5EB120(int assign)
 {
     T5E5CF0Effect* e = new T5E5CF0Effect;
     if (e == 0)
@@ -4501,7 +4501,7 @@ T5E5CF0Effect* C_vt62D238::NewEffect_5EB120(int assign)
 
 // 0x5EB210 — unlink and delete the effect with this id; 1 when found.
 MATCH_FUNC(0x5EB210)
-int C_vt62D238::DeleteEffect_5EB210(int id)
+int RGE_Game_World::DeleteEffect_5EB210(int id)
 {
     for (T5E5CF0Effect* e = effects_1d8->next_bc; e != effects_1d8; e = e->next_bc) {
         if (e->field_c4 == id) {
@@ -4518,13 +4518,13 @@ int C_vt62D238::DeleteEffect_5EB210(int id)
 // 0x5EB290 — the group (+0x78) shared by every existing object in ids[n];
 // -1 when one has none or they differ.
 MATCH_FUNC(0x5EB290)
-int C_vt62D238::CommonGroup_5EB290(int* ids, int n)
+int RGE_Game_World::CommonGroup_5EB290(int* ids, int n)
 {
     if (!ids || n <= 0)
         return -1;
     int g = -1;
     for (int i = 0; i < n; i++) {
-        C_vt61CE24* o = GetObject_5EA420(ids[i]);
+        RGE_Action_Object* o = GetObject_5EA420(ids[i]);
         if (o) {
             if (o->group_id_78 == -1)
                 return -1;
@@ -4542,7 +4542,7 @@ int C_vt62D238::CommonGroup_5EB290(int* ids, int n)
 extern void* g_664534;
 extern float g_64d4bc;
 MATCH_FUNC(0x5EB2F0)
-float C_vt62D238::DeltaSec_5EB2F0()
+float RGE_Game_World::DeltaSec_5EB2F0()
 {
     if (g_664534 == 0)
         return delta_sec_a8;

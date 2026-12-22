@@ -9,7 +9,8 @@
 
 class A5872E0;   // TU-local view in sim/C_vt62A37C.cpp
 struct S62ANote;   // sim/S62AExpert.hpp
-class C_vt62A37C : public C_vt61D890 {
+// vtable 0x62A37C (was C_vt62A37C)
+class TribeTransportShipUnitAIModule : public UnitAIModule {
 public:
     int Notify_5870B0(S62ANote* n, unsigned long t);   // slot 53
     int M_5872E0(int a1);

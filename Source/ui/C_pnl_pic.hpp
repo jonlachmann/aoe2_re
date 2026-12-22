@@ -7,7 +7,8 @@
 #include "ui/C_vt621F6C.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-class C_pnl_pic : public C_vt621F6C {
+// vtable 0x622D6C (was C_pnl_pic)
+class TPicturePanel : public TPanel {
 public:
     int fileName_f8;                  // +0xF8
     int field_fc;                  // +0xFC
@@ -48,7 +49,7 @@ public:
     int ownsPicture_208;                 // +0x208 teardown gate
     int field_20c;                 // +0x20C
     class C_cluster_4A9AE0* picture_210;   // +0x210 owned bitmap (ui/C_cluster_4A9AE0.hpp)
-    T51E7F0Entry* shape_214;       // +0x214 owned shape
+    TShape* shape_214;       // +0x214 owned shape
     int frame_218;                // +0x218
     int animate_21c;                // +0x21C
     int field_220;                // +0x220
@@ -63,7 +64,7 @@ public:
     char pad_23e[0x240 - 0x23e];  // +0x23E..+0x240
     int field_240;                // +0x240
 
-    C_pnl_pic* Init_4B7F20();
+    TPicturePanel* Init_4B7F20();
     void Tick_4B8510();
     int Setup14_4B9D80(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                  int a8, int a9, int a10, int a11, int a12, int a13,
@@ -77,7 +78,7 @@ public:
     void Draw_4B8580();          // 0x4B8580 pnl_pic::draw (slot +0x30)
     int SetText_4AF510_4AF510(__int16 a2, char* Source);
     int SetTextId_4AF720_4AF720(__int16 a1, int stringId);
-    C_pnl_pic* D_4B7FD0(int flags);   // 0x4B7FD0 scalar deleting dtor
+    TPicturePanel* D_4B7FD0(int flags);   // 0x4B7FD0 scalar deleting dtor
     void SetFrame_4B8440(int frame);    // 0x4B8440 show frame (resize to it)
     void M_4B84F0(int v);        // 0x4B84F0 set the +0x238 background shape, redraw
 };

@@ -6,8 +6,8 @@
 
 #include "Function.hpp"
 
-class C_vt61E8A0;   // game/C_vt61E8A0.hpp (world +0x68 command issuer)
-class C_vt62D238;
+class RGE_Command;   // game/C_vt61E8A0.hpp (world +0x68 command issuer)
+class RGE_Game_World;
 
 class T443A70 {
 public:
@@ -124,7 +124,7 @@ public:
     virtual void Get_408BC0();
     virtual char V164();
     int id_04;                    // +0x04
-    C_vt62B0A8* master_08;          // +0x08
+    TRIBE_Master_Building_Object* master_08;          // +0x08
     DmPlayer* owner_0c;    // +0x0C
     char pad_10[0x1c - 0x10];
     void* tile_1c;              // +0x1C
@@ -188,7 +188,7 @@ public:
     DmList* list_80;              // +0x80
     char pad_84[0x88 - 0x84];
     int fog_88;                   // +0x88 (0 = everything visible)
-    C_vt62D238* world_8c;            // +0x8C
+    RGE_Game_World* world_8c;            // +0x8C
     char pad_90[0x9c - 0x90];
     int team_9c;                  // +0x9C
     char pad_a0[0xfc - 0xa0];
@@ -274,7 +274,7 @@ public:
     int active_6c;                // +0x6C
     int visible_70;               // +0x70
     char pad_074[0xf8 - 0x74];
-    C_vt62D238* world_f8;            // +0xF8
+    RGE_Game_World* world_f8;            // +0xF8
     DmPlayer* player_fc;          // +0xFC (viewing player)
     DmMap* map_100;               // +0x100
     char pad_104_2[0x4];

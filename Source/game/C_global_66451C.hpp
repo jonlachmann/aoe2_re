@@ -13,13 +13,13 @@
 #include "Function.hpp"
 #include "guest_ptr.hpp"
 
-class C_cluster_423AC0;
-class C_cluster_437740;
-class S438120;
-class Sc439CB0;
+class TCommandLog;
+class TCommandQueue;
+class TCommSpeedControl;
+class TSyncChecker;
 struct TCommGuid { int a, b, c, d; };   // 16-byte GUID passed by value (0x42F0B0)
 class S434530;
-class S424BC0;
+class TDPlayErrorReporter;
 class S422D50;
 struct D429280;
 struct P429280;
@@ -120,7 +120,8 @@ struct R3658Row {
 
 // engine: the Com_hand.cpp communications handler ("C:\age2\Com_hand.cpp" is used by its
 // ctor 0x425750; method names from its debug strings: KillAnyMissingPlayers, EvaluatePlayerMessage, ...)
-class C_global_66451C {
+// was C_global_66451C
+class TCommunications_Handler {
 public:
     char pad_00[0x4];
     GPTR(char) hostOptions_4;           // +0x04 host options block (0x42FAE0)
@@ -202,17 +203,17 @@ public:
     int state_157c[20];           // +0x157C per-player route state, 0x42 waiting / 0x45 timed out (0x431CE0)
     int field_15cc;               // +0x15CC (0x431CE0)
     unsigned long caps_15d0[6];   // +0x15D0 player caps (0x42EFD0)
-    GPTR(C_cluster_437740) cmdQueue_15e8; // +0x15E8 0x7D0 object (0x437100)
-    GPTR(C_cluster_437740) field_15ec; // +0x15EC second record table (0x425490)
+    GPTR(TCommandQueue) cmdQueue_15e8; // +0x15E8 0x7D0 object (0x437100)
+    GPTR(TCommandQueue) field_15ec; // +0x15EC second record table (0x425490)
     GPTR(S434530) lobby_15f0; // +0x15F0 game-settings source (0x434530 fills a 0x158 block)
     char pad_15f4[0x15f8 - 0x15f4];
-    GPTR(S438120) turnTiming_15f8;     // +0x15F8 0x1168 object (0x438120)
-    GPTR(Sc439CB0) syncCheck_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
+    GPTR(TCommSpeedControl) turnTiming_15f8;     // +0x15F8 0x1168 object (0x438120)
+    GPTR(TSyncChecker) syncCheck_15fc;    // +0x15FC 0x7F4 object (0x439CB0)
     char pad_1600[0x1604 - 0x1600];
-    GPTR(S424BC0) errors_1604;     // +0x1604 0x8 error reporter (0x424BC0)
+    GPTR(TDPlayErrorReporter) errors_1604;     // +0x1604 0x8 error reporter (0x424BC0)
     char pad_1608[0x160c - 0x1608];
     int log_160c;               // +0x160C log handle (0x4378C0)
-    GPTR(C_cluster_423AC0) cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
+    GPTR(TCommandLog) cmdLog_1610; // +0x1610 command log / replay recorder (0x423AC0) [mD]
     unsigned int field_1614;      // +0x1614 world time of the last settings check (0x426420)
     unsigned char field_1618;     // +0x1618
     char pad_1619[0x1650 - 0x1619];
@@ -582,4 +583,4 @@ public:
 
 // The global 0x664520 holds this object (0x41DF9A: g_664520 = app+0x1B0).
 // 0x66451C itself holds the registry object (app+0x1D4, 0x41BB96).
-extern C_global_66451C* g_664520;
+extern TCommunications_Handler* g_664520;

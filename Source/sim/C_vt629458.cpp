@@ -16,7 +16,7 @@ public:
 void __cdecl sub_4BE980(int file, void* buf, int len);
 extern float g_6611fc;                // data file version
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class T54CC60Unit { public: char pad_00[0x0c]; C_vt622368* owner_0c; };
+class T54CC60Unit { public: char pad_00[0x0c]; RGE_Player* owner_0c; };
 class T54CC60Action {
 public:
     T54CC60Action(int unit, int a2);
@@ -62,7 +62,7 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
 #endif
 
 MATCH_FUNC(0x54CD10)
-C_vt629458* C_vt629458::D_54CD10(int flags)
+TRIBE_Action_Gen_Wonder_Victory* TRIBE_Action_Gen_Wonder_Victory::D_54CD10(int flags)
 {
     ((Td54cde0*)this)->Other_54cde0();
     if (flags & 1)
@@ -100,7 +100,7 @@ C_vt629458_54CD30::C_vt629458_54CD30(int unit)
 #endif
 
 MATCH_FUNC(0x54CF90)
-void C_vt629458::Activate_54CF90(unsigned char v)
+void TRIBE_Action_Gen_Wonder_Victory::Activate_54CF90(unsigned char v)
 {
     if (v != 0)
         SetState_4015F0(2);
@@ -128,7 +128,7 @@ public:
     virtual void Unvis_F4(void* player, int a, int b, int c);   // +0xF4
     int field_04;                 // +0x04
     char pad_08[0x0c - 0x08];
-    C_vt622368* owner_0c;      // +0x0C
+    RGE_Player* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48
     char pad_49[0x21d - 0x49];
@@ -136,12 +136,12 @@ public:
 };
 #include "ui/C_vt622368.hpp"   // folded: P54D120
 MATCH_FUNC(0x54CFB0)
-void C_vt629458::SetState_54CFB0(unsigned char st)
+void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
 {
     state_0c = st;
     switch (st) {
     case 7: {
-        C_vt622368** players = g_6645c4->world_41C->players_4c;
+        RGE_Player** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
             if (i != actor_08->owner_0c->player_id) {
@@ -149,14 +149,14 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
                 ((U54CFB0*)actor_08)->Vis_F0(players[i], 0, -1, 0);
             }
         }
-        if (!((C_vt62C9CC*)g_6645c4->world_41C)->field_200)
+        if (!((TRIBE_World*)g_6645c4->world_41C)->field_200)
             g_6645c4->SetBound_422260(actor_08->owner_0c->player_id, (int)f40);
         g_6645c4->Notify_40(0x6d, actor_08->owner_0c->player_id, (int)f40,
                             actor_08->id_04, 0);
         break;
     }
     case 6: {
-        C_vt622368** players = g_6645c4->world_41C->players_4c;
+        RGE_Player** players = g_6645c4->world_41C->players_4c;
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
             if (i != actor_08->owner_0c->player_id)
@@ -174,7 +174,7 @@ void C_vt629458::SetState_54CFB0(unsigned char st)
 // 0x422260 countdown, warns at 1000 / 500 (0x82 / 0x83, once each) and ends
 // the game for the owner (0x4ACBC0, world +0x2A = 100) when it runs out.
 MATCH_FUNC(0x54D120)
-char C_vt629458::Update_54D120()
+char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
 {
     U54CFB0* u = (U54CFB0*)actor_08;
     if (u->owner_0c->b_a2)
@@ -186,7 +186,7 @@ char C_vt629458::Update_54D120()
             timer_2C = timer_2C - v->owner_0c->world_8c->delta_sec_a8 * 2.0f;
             if (timer_2C < 0.0f)
                 timer_2C = 0.0f;
-            if (((C_vt62C9CC*)g_6645c4->world_41C)->field_200)
+            if (((TRIBE_World*)g_6645c4->world_41C)->field_200)
                 break;
             g_6645c4->SetBound_422260(v->owner_0c->player_id, (int)timer_2C);
             if (timer_2C == 0.0f) {
@@ -251,12 +251,12 @@ public:
 // pickwhatif 2026-12-17: rr cursor +1 just before the Clear_422240 id load (pick 10) alone matches: one extra rr pick is enough (pure count; contra W8).
 // 2026-12-21 wave 4: the world through an inline accessor (scripted lever 2: all four sites, or only the
 // field_200 one) gives the original's Clear/SetBound picks (blk 8 -> MATCH).
-static inline C_vt62D238* World_54CDE0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World_54CDE0() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
     if (!World_54CDE0()->game_state_29) {
-        C_vt622368** players = World_54CDE0()->players_4c;
+        RGE_Player** players = World_54CDE0()->players_4c;
         int n = World_54CDE0()->player_count_48;
         int i;
         if (state_0c == 6) {
@@ -268,7 +268,7 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
             for (i = 1; i < n; i++)
                 if (i != unit_08->owner_0c->player_id)
                     ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
-            if (!((C_vt62C9CC*)World_54CDE0())->field_200) {
+            if (!((TRIBE_World*)World_54CDE0())->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
                 P54CDE0* pl = (P54CDE0*)((U54CFB0*)u)->owner_0c;
                 int found = 0;

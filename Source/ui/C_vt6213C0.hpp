@@ -22,7 +22,7 @@ struct M6213Tile {              // 0x1C bytes
     unsigned char f0e;          // +0x0E (0xFF after 0x47C800)
     unsigned char f0f;          // +0x0F
     int f10;                    // +0x10
-    class C_vt627094** objs;    // +0x14
+    class RGE_Static_Object** objs;    // +0x14
     char pad_18[4];
 };
 
@@ -46,7 +46,7 @@ public:
     virtual void Draw(int a, int b, int c, int d);  // +0x0C
     int f4;
     C_vt621200* type;            // +0x08
-    C_vt622368* owner;         // +0x0C
+    RGE_Player* owner;         // +0x0C
     char pad_10[0x26];
     char f36;                   // +0x36
     char pad_37;
@@ -105,14 +105,14 @@ struct M6213Pair {
     int b;
 };
 
-class T51E7F0Entry;
+class TShape;
 struct M6213ShapeHdr {
     unsigned char enabled;      // +0x00
     char pad_01;
     char name1_02[13];          // +0x02 (text table name, 0x480430)
     char name[13];              // +0x0F
     int slp_1c;                  // +0x1C resource id
-    T51E7F0Entry* shape_20;     // +0x20
+    TShape* shape_20;     // +0x20
     int sound_24;                 // +0x24 sound, remapped through the caller's table
 };
 // Shape frame run: count a x b, ofs = running frame offset (0x480430).
@@ -186,11 +186,12 @@ struct M6213Copy {
 // engine: RGE_Map (terrain/border records follow the DAT terrain/border layout)
 class TGenVt47FD50;
 struct M6213CNode;
-class C_vt6213C0 {
+// vtable 0x6213C0 (was C_vt6213C0)
+class RGE_Map {
 public:
     // vtable 0x6213C0 (15 slots; the bodies are the non-virtual _ADDR methods below, the tribe
     // map C_vt62B308 overrides +0x00..+0x10, +0x18..+0x20, +0x28, +0x2C, +0x38 and adds +0x3C..+0x44)
-    virtual C_vt6213C0* Delete_000(int flags);                          // +0x00 0x47B820
+    virtual RGE_Map* Delete_000(int flags);                          // +0x00 0x47B820
     virtual void Load_004(int fd);                                      // +0x04 0x47C120
     virtual void Make_008(int a1, int a2, int a3, int a4);              // +0x08 0x47C180
     virtual bool Brush_00c(int x, int y, int w, int v);                 // +0x0C 0x47EAC0
@@ -255,7 +256,7 @@ public:
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
     char pad_8ee0[4];
     TGenVt47FD50* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (C_vt6237E0, 0x47C120)
-    C_vt62D238* world_8ee8;     // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
+    RGE_Game_World* world_8ee8;     // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
     char pad_8ef4[0x4];
@@ -273,10 +274,10 @@ public:
     int tab_9048[17];           // +0x9048
     int tab_908c[17];           // +0x908C
     int tab_90d0[17];           // +0x90D0
-    T51E7F0Entry* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
+    TShape* shapes_9114[17]; // +0x9114 (block ends at 0x9158)
 
-    C_vt6213C0* Load_47B730(int fd, int* remap, char loadTiles);
-    C_vt6213C0* Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h,
+    RGE_Map* Load_47B730(int fd, int* remap, char loadTiles);
+    RGE_Map* Ctor_47B840(char* bordName, char* terrName, int unused, short w, short h,
                             short elev, int* remap);   // 0x47B840 ctor body
     void SetOff_4813D0(unsigned char i, short a, short b, short c);
     bool Brush_47EAC0(int x, int y, int w, int v);   // slot +0x0C
@@ -303,15 +304,15 @@ public:
     void Pinch_47DD60(int x0, int y0, int x1, int y1, unsigned char h);
     void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h);
     void GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter);
-    void SetTerrain_481AA0(C_vt62D238* src, short x, short y, unsigned char terr, int a5, int a6);
+    void SetTerrain_481AA0(RGE_Game_World* src, short x, short y, unsigned char terr, int a5, int a6);
     void Elevate_4817A0(short x0, short y0, short x1, short y1, unsigned char h, short delta,
                         char apply);
     // 0x47C210..0x481DA0 (bodies: ui/C_cluster_480C20.cpp)
-    int F_480F50(C_vt62D238* src, short y, short x, short only, int remove, int keepMin,
+    int F_480F50(RGE_Game_World* src, short y, short x, short only, int remove, int keepMin,
                  int keepMax);
-    void F_481100(int v, C_vt62D238* src, short y, short x, int r, int mode);
+    void F_481100(int v, RGE_Game_World* src, short y, short x, int r, int mode);
     char Slope_481DA0(short x, short y);
-    void New_47C210(class S480C20Player* pl, C_vt62D238* world, unsigned char terr, int w, int h);
+    void New_47C210(class S480C20Player* pl, RGE_Game_World* world, unsigned char terr, int w, int h);
     void Resize_47C270(int w, int h);
     void RefreshAll_47C850();
     void Paint_481BA0(class S480C20Player* pl, int a2, short x0, short y0, short x1, short y1,
@@ -356,7 +357,7 @@ public:
     void FreeShapes_483010();     // 0x483010 flush + free cache / preloads
     void CacheShape_483080(struct M6213CObj* o);
     void Touch_483470(M6213Tile* t);
-    C_vt6213C0* D_47B820(int flags);   // 0x47B820 scalar deleting dtor
+    RGE_Map* D_47B820(int flags);   // 0x47B820 scalar deleting dtor
     void Dtor_47BC70();                // 0x47BC70 destructor body
     void InitOffsets_47BED0();
     void SetByte_47C1F0(unsigned char v);

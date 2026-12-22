@@ -16,7 +16,8 @@ class T474D90 : public TObj498060 { public: T474D90(int, int, int, int); char p_
 class T476770 : public TObj498060 { public: T476770(int, int, int, int); char p_[0xc8 - 4]; };
 
 // engine: RGE_Master_Player (DAT civilization: load order 0x498630 = DAT civ struct)
-class C_vt621E20 {
+// vtable 0x621E20 (was C_vt621E20)
+class RGE_Master_Player {
 public:
     char pad_00[4];               // vtable pointer
     char name_04[0x18 - 0x04];    // +0x04..+0x18
@@ -30,13 +31,13 @@ public:
     char player_type_29;                // +0x29
     short tech_tree_2a;               // +0x2A
     short team_bonus_2c;               // +0x2C
-    C_vt621E20* Read_497DA0(void* f);
-    C_vt621E20* LoadCtor_497E90(int fd);
+    RGE_Master_Player* Read_497DA0(void* f);
+    RGE_Master_Player* LoadCtor_497E90(int fd);
     void Clear_497F40();
     void Load_497FC0(int fd, int a2, int a3);
     void SetCount_498320(short n);
     void Load_498630(int fd);
     void Make2_498350(int a1, unsigned char type, int a3, int a4, int idx);
     void Make_498060(int a1, unsigned char type, int a3, int a4, short idx);
-    C_vt621E20* D_497E70(int flags);   // 0x497E70 scalar deleting dtor
+    RGE_Master_Player* D_497E70(int flags);   // 0x497E70 scalar deleting dtor
 };

@@ -12,7 +12,7 @@
 
 #include "Function.hpp"
 
-class C_vt621F6C;
+class TPanel;
 
 #include "ui/TField20Obj.hpp"   // panel-side view of the [panel+0x20] draw area
 
@@ -20,7 +20,7 @@ class C_vt621F6C;
 // +0x08, tail at [panel+0x5C] walked back via +0x04.
 class T4A2280Node {
 public:
-    C_vt621F6C* field_0;          // +0x00 panel
+    TPanel* field_0;          // +0x00 panel
     T4A2280Node* field_4;         // +0x04 prev
     T4A2280Node* field_8;         // +0x08 next
 };
@@ -36,7 +36,8 @@ public:
 // virtual calls go through these base names.
 class T4A2280Node;   // TU-local view in ui/C_vt621F6C.cpp
 // engine: TPanel (field roles from 0x4A00E0/0x4A0630/0x4A1C70/0x4A1DD0/0x4A2040)
-class C_vt621F6C {
+// vtable 0x621F6C (was C_vt621F6C)
+class TPanel {
 public:
     virtual void Delete_00();                                          // +0x00 scalar dtor
     virtual void slot_01();
@@ -47,7 +48,7 @@ public:
     virtual void SetPositioning_18(int z0, int a1, int a2, int z1, int z2, int a3, int a3b, int a4, int a4b, int z3, int z4, int z5, int z6);
     virtual void slot_07(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
-    virtual void RedrawOverlaps_24(C_vt621F6C* item, C_vt621F6C* skip, int arg); // +0x24 (0x4A0920)
+    virtual void RedrawOverlaps_24(TPanel* item, TPanel* skip, int arg); // +0x24 (0x4A0920)
     virtual void BeginDraw_28(int a1);                                    // +0x28 pre-draw
     virtual void EndDraw_2C();                                          // +0x2C post-draw
     virtual void Draw_30();                                          // +0x30 draw
@@ -87,12 +88,12 @@ public:
     virtual int RightDblClick_B8(int x, int y, int ctrl, int shift);          // +0xB8 right double click
     virtual int OwnKey_BC(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
     virtual int OwnChar_C0(unsigned a4, int a5);                        // +0xC0 own char handler
-    virtual int Notify_C4(C_vt621F6C* who, int code, int id1, int id2); // +0xC4 child notify
+    virtual int Notify_C4(TPanel* who, int code, int id1, int id2); // +0xC4 child notify
     virtual void slot_50();
     virtual int Contains_CC(int x, int y);                               // +0xCC point-in-panel test
     virtual void SetFocus_D0(int on);                                    // +0xD0 focus
-    virtual void SetTabLinks_D4(C_vt621F6C* prev, C_vt621F6C* next);        // +0xD4 tab links
-    virtual void slot54_4A1FF0(C_vt621F6C** list, short n);        // +0xD8 link a tab ring
+    virtual void SetTabLinks_D4(TPanel* prev, TPanel* next);        // +0xD4 tab links
+    virtual void slot54_4A1FF0(TPanel** list, short n);        // +0xD8 link a tab ring
     virtual unsigned char HelpAt_DC(char** text, int* id, int x, int y); // +0xDC help text at point (0x4A21D0)
     virtual void slot_56();
     virtual int AllOk_E4();                                           // +0xE4 all children ok (0x4A22A0)
@@ -111,8 +112,8 @@ public:
     int clip_rect_24[4];              // +0x24 panel rect, swapped by 0x4A0AB0
     int position_mode_34;                 // +0x34
     int need_redraw_38;                 // +0x38 redraw state (2 = full)
-    C_vt621F6C* curr_child_3c;               // +0x3C suspended by 0x4A1EA0
-    C_vt621F6C* parent_40;         // +0x40 parent panel
+    TPanel* curr_child_3c;               // +0x3C suspended by 0x4A1EA0
+    TPanel* parent_40;         // +0x40 parent panel
     int left_border_44;                 // +0x44
     int top_border_48;                 // +0x48
     int right_border_4c;                 // +0x4C
@@ -177,7 +178,7 @@ public:
                   int a8, int a9, int a10, int a11, int a12, int a13);
     void M_4A0890(int a1, int a2, int a3, int a4);
     void Hook_4A08C0(int a1);     // slot 8 body (set redraw)
-    void RedrawOverlaps_4A0920(C_vt621F6C* item, C_vt621F6C* skip, int arg);
+    void RedrawOverlaps_4A0920(TPanel* item, TPanel* skip, int arg);
     void Draw_4A0A50();           // slot 12 (draw) base body
     void DrawRect_4A0AB0(int* a1);
     void M_4A0B10(int dx, int dy, int* rect); // slot +0x38: draw offset into rect
@@ -200,15 +201,15 @@ public:
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);
     int DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift); // slot +0x7C
-    int Forward_4A1BE0(C_vt621F6C* who, int code, int id1, int id2);
+    int Forward_4A1BE0(TPanel* who, int code, int id1, int id2);
     int CaptureMouse_4A1C70();
     void Hook_4A1CD0();           // release capture
     void Focus_4A1E20(int on);    // slot +0xD0 base body (focus)
     int Contains_4A1D10(int x, int y);
     int M_4A1D50(int x, int y, void* rect); // unresolved callee at 0x4A1D50
     int Clamp_4A1D80(int* x, int* y);       // 0x4A1D80 clamp inside the +0x24 rect
-    void SetCurrChild_4A1DD0(C_vt621F6C* child);
-    void SetChildOrder_4A1EA0(C_vt621F6C* child, unsigned char mode, short pos);
+    void SetCurrChild_4A1DD0(TPanel* child);
+    void SetChildOrder_4A1EA0(TPanel* child, unsigned char mode, short pos);
     void SetTabLinks_4A2040(int a, int b);
     void SetName_4A2070(char* a1);
     int Hook_4A2140(int a1, void* a2, int a3); // string lookup, unresolved callee at 0x4A2140
@@ -220,7 +221,7 @@ public:
     void M_4A22D0();
     void Get_4A22F0(int* out);
     int M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
-    C_vt621F6C* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
+    TPanel* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
     void M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3);
     void M_4A05D0(T4A2280Node* node);
     int Get_4A2060();   // moved from S4A2060 (rename.py)
@@ -240,7 +241,7 @@ public:
     char pad_24[0x34 - 0x24];
     int position_mode_34;                  // +0x34
     int need_redraw_38;                  // +0x38 default 2
-    C_vt621F6C* curr_child_3c;                // +0x3C
+    TPanel* curr_child_3c;                // +0x3C
     int parent_40;                  // +0x40
     int left_border_44;                  // +0x44
     int top_border_48;                  // +0x48

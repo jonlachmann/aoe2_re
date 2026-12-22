@@ -138,7 +138,7 @@ public:
     void Other_4378C0();
 };
 MATCH_FUNC(0x433750)
-void C_lobby_433550::Destroy_433750()
+void TLobbyHandler::Destroy_433750()
 {
     Release_433780();
     Tr4378C0* p = (*(Tr4378C0 **)&this->errors_1c);
@@ -158,7 +158,7 @@ public:
     virtual long __stdcall Release();
 };
 MATCH_FUNC(0x433780)
-void C_lobby_433550::Release_433780()
+void TLobbyHandler::Release_433780()
 {
     if (connSettings_14)
     {
@@ -190,7 +190,7 @@ extern void __cdecl sub_5F90B0(void* p);   // operator delete
 
 // 0x4337C0 — log and return the lobby launch status (+0x18).
 MATCH_FUNC(0x4337C0)
-int C_lobby_433550::Status_4337C0()
+int TLobbyHandler::Status_4337C0()
 {
     ((Log4Fn_433550)sub_4378C0)(log_c, 8, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
     ((Log3iFn_433550)sub_4378C0)(g_669558, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
@@ -263,7 +263,7 @@ int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned
 // Retry loop: while (1) with the ReportError/return written in both exits
 // (they cross-jump into one tail); for (;;) rotates the timeout test.
 MATCH_FUNC(0x433890)
-unsigned char C_lobby_433550::Connect_433890(void* dp_out)
+unsigned char TLobbyHandler::Connect_433890(void* dp_out)
 {
     unsigned long size = 0x29;
     unsigned long t0;
@@ -403,7 +403,7 @@ unsigned char C_lobby_433550::Connect_433890(void* dp_out)
 
 // 0x433E50 — when lobbied, bit 1 of the connection settings' +0x04 flags.
 MATCH_FUNC(0x433E50)
-unsigned char C_lobby_433550::IsHost_433E50()
+unsigned char TLobbyHandler::IsHost_433E50()
 {
     if (lobbyLaunched_18 == 0)
         return 0;
@@ -417,7 +417,7 @@ unsigned char C_lobby_433550::IsHost_433E50()
 // 0x433E70 — when lobbied, the +0x08/+0x0C dwords of the settings' +0x0C
 // block through out params.
 MATCH_FUNC(0x433E70)
-char C_lobby_433550::Get_433E70(int* a2, int* a3)
+char TLobbyHandler::Get_433E70(int* a2, int* a3)
 {
     if (!this->lobbyLaunched_18)
         return 0;
@@ -430,7 +430,7 @@ struct S433EA0Blk { int d[0x14]; };
 
 // 0x433EA0 — copy the 0x50-byte connection block (+0x14 -> +8) when lobbied.
 MATCH_FUNC(0x433EA0)
-char C_lobby_433550::GetSettings_433EA0(void* out)
+char TLobbyHandler::GetSettings_433EA0(void* out)
 {
     if (!lobbyLaunched_18)
         return 0;
@@ -459,7 +459,7 @@ typedef void (__cdecl *Log4sFn_433ED0)(int h, int lvl, const char* fmt, char* a)
 // are the else arms (emitted last), and the copy uses the checked size field
 // (constant-propagated to 0x56 dwords, but it keeps the +0x0C reload after it).
 MATCH_FUNC(0x433ED0)
-int C_lobby_433550::Receive_433ED0()
+int TLobbyHandler::Receive_433ED0()
 {
     unsigned long size;
     unsigned long flags;
@@ -570,7 +570,7 @@ int C_lobby_433550::Receive_433ED0()
 // 0x434460 — satisfyLobbyLaunchCriteria: record a player id (1) or the
 // retrieved presets (0); once both are in, launch (restore for types 4/5).
 MATCH_FUNC(0x434460)
-void C_lobby_433550::SatisfyLaunchCriteria_434460(int what)
+void TLobbyHandler::SatisfyLaunchCriteria_434460(int what)
 {
     if (g_664520->IsHost_42D490())
         playerIdSet_188 = 1;
@@ -601,7 +601,7 @@ void C_lobby_433550::SatisfyLaunchCriteria_434460(int what)
 // 0x434530 — when the presets arrived (+0x178), log and copy the 0x158-byte
 // AgePresetData block (+0x20) into the caller buffer; return 1, else 0.
 MATCH_FUNC(0x434530)
-int C_lobby_433550::Presets_434530(int* out)
+int TLobbyHandler::Presets_434530(int* out)
 {
     if (field_178 == 0)
         return 0;
@@ -612,7 +612,7 @@ int C_lobby_433550::Presets_434530(int* out)
 
 // 0x434570 — send the Zone a preset data request (message 7).
 MATCH_FUNC(0x434570)
-long C_lobby_433550::RequestPresets_434570()
+long TLobbyHandler::RequestPresets_434570()
 {
     if (!lobbyLaunched_18)
         return 0;
@@ -631,7 +631,7 @@ long C_lobby_433550::RequestPresets_434570()
 
 // 0x434640 — wrap `len` bytes in a data message (5) and send it to the Zone.
 MATCH_FUNC(0x434640)
-long C_lobby_433550::Send_434640(void* data, unsigned int len, G433550 guid)
+long TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
 {
     if (!lobbyLaunched_18)
         return 0;

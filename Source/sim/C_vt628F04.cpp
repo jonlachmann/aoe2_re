@@ -52,7 +52,7 @@ public:
     virtual int FindSpot_1DC(int* from, int* to, int* out, int a4, int a5, int a6); // +0x1DC
     int id_04;
     C_vt621200* master_08;     // +0x08
-    C_vt622368* owner_0c;      // +0x0C
+    RGE_Player* owner_0c;      // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
@@ -93,12 +93,12 @@ C_vt628F04_5485A0::C_vt628F04_5485A0(int file, int unit, int load)
 {
     f44 = 0;
     if (load)
-        ((C_vt628F04*)this)->Load_548790(file, unit);
+        ((TRIBE_Action_Repair*)this)->Load_548790(file, unit);
     code_04 = 0x6a;
 }
 #endif
 MATCH_FUNC(0x548620)
-C_vt628F04* C_vt628F04::D_548620(int flags)
+TRIBE_Action_Repair* TRIBE_Action_Repair::D_548620(int flags)
 {
     ((Td548720*)this)->Other_548720();
     if (flags & 1)
@@ -118,20 +118,20 @@ C_vt628F04_548640::C_vt628F04_548640(int unit, int target, T5485A0Obj* obj)
     code_04 = 0x6a;
     b40 = 0;
     f44 = 0;
-    ((C_vt628F04*)this)->SetTarget_549260((C_vt61CE24*)obj);
+    ((TRIBE_Action_Repair*)this)->SetTarget_549260((RGE_Action_Object*)obj);
     if (obj) {
         x_20 = obj->x_38;
         y_24 = obj->y_3c;
         z_28 = obj->z_40;
-        ((C_vt628F04*)this)->Aim_5490C0();
+        ((TRIBE_Action_Repair*)this)->Aim_5490C0();
     }
 }
 #endif
 MATCH_FUNC(0x5486D0)
-C_vt628F04* C_vt628F04::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
+TRIBE_Action_Repair* TRIBE_Action_Repair::Init_5486D0(int a1, int a2, float a3, float a4, float a5)
 {
     Init_409600(a1, 1);
-    this->task_30 = (S589AF0*)a2;
+    this->task_30 = (RGE_Task*)a2;
     *(void**)this = &g_vt_628F04f;
     this->actionType_04 = 0x6a;
     this->targetX_20 = a3;
@@ -152,7 +152,7 @@ MATCH_FUNC(0x548720)
 C_vt628F04_548720::~C_vt628F04_548720()
 {
     if (f44) {
-        T628F04Res* r = ((C_vt628F04*)this)->Res_53E790();
+        T628F04Res* r = ((TRIBE_Action_Repair*)this)->Res_53E790();
         if (r)
             r->users_194--;
         f44 = 0;
@@ -166,7 +166,7 @@ extern float g_6611fc;                // data file version
 extern void __cdecl sub_4BE980(int file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, int unit); };
 MATCH_FUNC(0x548790)
-int C_vt628F04::Load_548790(int file, int unit)
+int TRIBE_Action_Repair::Load_548790(int file, int unit)
 {
     int r = ((T548790Base*)this)->Load_409660(file, unit);
     if (g_6611fc >= 6.5f)
@@ -181,7 +181,7 @@ int C_vt628F04::Load_548790(int file, int unit)
 }
 #endif
 MATCH_FUNC(0x548810)
-void C_vt628F04::Save_548810(int a1)
+void TRIBE_Action_Repair::Save_548810(int a1)
 {
     Save_4098D0(a1);
     sub_4BEBD0(a1, (char*)this + 0x40, 1);
@@ -189,9 +189,9 @@ void C_vt628F04::Save_548810(int a1)
 }
 
 MATCH_FUNC(0x548840)
-void C_vt628F04::Activate_548840(unsigned char v)
+void TRIBE_Action_Repair::Activate_548840(unsigned char v)
 {
-    if (v != 0 && ((C_vt61CE24*)target_10) != 0)
+    if (v != 0 && ((RGE_Action_Object*)target_10) != 0)
         SetState_4015F0(4);
     else
         SetState_4015F0(3);
@@ -241,18 +241,18 @@ public:
 };
 class T548870Move {
 public:
-    T548870Move(C_vt61CE24* unit, C_vt61CE24* target, float range, int a4);
+    T548870Move(RGE_Action_Object* unit, RGE_Action_Object* target, float range, int a4);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 class T548870Move3 {
 public:
-    T548870Move3(C_vt61CE24* unit, float x, float y, float z, float range, int a6);
+    T548870Move3(RGE_Action_Object* unit, float x, float y, float z, float range, int a6);
     void SetByte_409E10(unsigned char v);
     char pad_00[0x44];
 };
 MATCH_FUNC(0x548870)
-void C_vt628F04::SetState_548870(unsigned char s)
+void TRIBE_Action_Repair::SetState_548870(unsigned char s)
 {
     if (f44) {
         T628F04Res* r = Res_53E790();
@@ -283,7 +283,7 @@ void C_vt628F04::SetState_548870(unsigned char s)
             targetY_24 = ((T548870Obj*)target_10)->y_3c;
             targetZ_28 = target_10->world_z_40;
         }
-        T548870Move* a = new T548870Move(actor_08, ((C_vt61CE24*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((int)task_30->moveGfx_34));
+        T548870Move* a = new T548870Move(actor_08, ((RGE_Action_Object*)target_10), ((T548870Obj*)actor_08)->master_08->range_134, ((int)task_30->moveGfx_34));
         if (!a) {
             SetState_4015F0(0xd);
             return;
@@ -354,7 +354,7 @@ public:
     virtual void p010(); virtual void p014(); virtual void p018();
     virtual int Ally_1C(int player);                          // +0x1C
     char pad_04[0x8c - 0x04];
-    C_vt62D238* world_8c;       // +0x8C
+    RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int id_9c;                    // +0x9C
 };
@@ -375,13 +375,13 @@ public:
     T548BC0_P4(c12) T548BC0_P4(c13) T548BC0_P4(c14) T548BC0_P4(c15) T548BC0_P4(c16) T548BC0_P4(c17)
     T548BC0_P4(c18) T548BC0_P4(c19) T548BC0_P4(c20) T548BC0_P4(c21) T548BC0_P4(c22)
     virtual void cx0(); virtual void cx1(); virtual void cx2();
-    virtual char Reach_2F0(C_vt61CE24* t, float a2, float a3);    // +0x2F0
+    virtual char Reach_2F0(RGE_Action_Object* t, float a2, float a3);    // +0x2F0
     T548BC0_P4(d0) T548BC0_P4(d1) T548BC0_P4(d2) T548BC0_P4(d3) T548BC0_P4(d4) T548BC0_P4(d5)
     T548BC0_P4(d6)
     virtual void dx0(); virtual void dx1(); virtual void dx2();
     virtual char Gather_370(float amount, T548BC0Player* pl, int a3); // +0x370
     int id_04;                    // +0x04
-    C_vt620C7C* master_08;     // +0x08
+    RGE_Master_Action_Object* master_08;     // +0x08
     T548BC0Player* player_0c;     // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -397,7 +397,7 @@ public:
     virtual unsigned char Status_10();                        // +0x10
 };
 MATCH_FUNC(0x548BC0)
-char C_vt628F04::Update_548BC0()
+char TRIBE_Action_Repair::Update_548BC0()
 {
     if (targetId_18 != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) {
         SetTarget_402960(0);
@@ -456,7 +456,7 @@ char C_vt628F04::Update_548BC0()
             SetState_4015F0(1);
             break;
         }
-        if (((T548BC0Obj*)actor_08)->Reach_2F0(((C_vt61CE24*)target_10), 0, 0))
+        if (((T548BC0Obj*)actor_08)->Reach_2F0(((RGE_Action_Object*)target_10), 0, 0))
             SetState_4015F0(7);
         break;
     case 7: {
@@ -528,7 +528,7 @@ char C_vt628F04::Update_548BC0()
 // 0x548FF0 — vtable +0x30: go to the point (x, y, z): drop the target, code 0xB.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x548FF0)
-int C_vt628F04::MoveTo_548FF0(C_vt61CE24* t, float x, float y, float z)
+int TRIBE_Action_Repair::MoveTo_548FF0(RGE_Action_Object* t, float x, float y, float z)
 {
     targetX_20 = x;
     targetY_24 = y;
@@ -541,10 +541,10 @@ int C_vt628F04::MoveTo_548FF0(C_vt61CE24* t, float x, float y, float z)
 // 0x549030 — vtable +0x30: work object t (aim 0x5490C0, code 4) or go to
 // the point (code 0xB).
 MATCH_FUNC(0x549030)
-int C_vt628F04::Work_549030(C_vt61CE24* t, float x, float y, float z)
+int TRIBE_Action_Repair::Work_549030(RGE_Action_Object* t, float x, float y, float z)
 {
     if (t) {
-        if (t == ((C_vt61CE24*)target_10) && (state_0c == 4 || state_0c == 6))
+        if (t == ((RGE_Action_Object*)target_10) && (state_0c == 4 || state_0c == 6))
             return 1;
         SetTarget_402960(t);
         targetX_20 = t->world_x_38;
@@ -566,9 +566,9 @@ int C_vt628F04::Work_549030(C_vt61CE24* t, float x, float y, float z)
 // +0x194 count, +0x44 flag), then 0x409AD0.
 #include "sim/TActionView.hpp"
 MATCH_FUNC(0x549260)
-void C_vt628F04::SetTarget_549260(C_vt61CE24* t)
+void TRIBE_Action_Repair::SetTarget_549260(RGE_Action_Object* t)
 {
-    if (t != ((C_vt61CE24*)target_10)) {
+    if (t != ((RGE_Action_Object*)target_10)) {
         if (f44) {
             T628F04Res* o = Res_53E790();
             if (o)
@@ -584,7 +584,7 @@ void C_vt628F04::SetTarget_549260(C_vt61CE24* t)
 // unit of type 0x9C already works it, then send the target there.
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5490C0)
-void C_vt628F04::Aim_5490C0()
+void TRIBE_Action_Repair::Aim_5490C0()
 {
     short k = target_10->master_08->cls_16;
     if (k != 0x14 && k != 0x15 && k != 0x16 && k != 2 && k != 0x35)

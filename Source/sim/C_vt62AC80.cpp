@@ -72,8 +72,8 @@ public:
     T58EA60Btn* p_814;            // +0x814 tab 1
     T58EA60Aux* aux_818;          // +0x818 tab shapes
     int f_81c;                    // +0x81C
-    C_vt62AC80_58EA60(C_vt621F6C* parent);
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
+    C_vt62AC80_58EA60(TPanel* parent);
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
     int Label_4A4570(void* parent, void** out, int text, int x, int y, int w, int h, int a8,
                      int a9, int a10, int a11);
     int Text_4A4830(void* parent, T58EA60List** out, char* text, int x, int y, int w, int h, int a8,
@@ -101,7 +101,7 @@ public:
 // pickwhatif 2026-12-17: rr cursor -1 just before the first Show_14 vptr (pick 10) alone matches, Font colours included (pure count).
 // WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 17 (baseline), no drop. Inverted/no-Show tail copies shift Show vptrs but copies do not merge and the extra block swaps colored p_810/p_804 registers (43-91); full-tail if/else variants 43-46.
 WIP_FUNC(0x58EA60)
-C_vt62AC80_58EA60::C_vt62AC80_58EA60(C_vt621F6C* parent)
+C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     : B58EA60_4B0F30("Objective Dialog")
 {
     int colors[4];
@@ -255,7 +255,7 @@ class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58EA60World, T58EF30World
 // The trigger loop is a do/while (no rotation, `any` kept in bl); the two
 // GetStr chains go through an inline world getter (cross-jump point).
-static inline C_vt62D238* W_58EF30() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W_58EF30() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x58EF30)
 void C_vt62AC80::M_58EF30(int mode)
 {
@@ -271,7 +271,7 @@ void C_vt62AC80::M_58EF30(int mode)
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         char any = 0;
         char is2;
-        S5BFCC0* tr = ((S5BFCC0*)((C_vt62C9CC*)g_6645c4->world_41C)->obj_298);
+        S5BFCC0* tr = ((S5BFCC0*)((TRIBE_World*)g_6645c4->world_41C)->obj_298);
         if (tr) {
             tr->flag_04 = 0;
             tr->Restart_5C0840();
@@ -304,7 +304,7 @@ void C_vt62AC80::M_58EF30(int mode)
 // (dropping "Objective Dialog"), the two mode buttons refill the list
 // (0x58EF30); the rest go to the panel_ez handler 0x4A6360.
 MATCH_FUNC(0x58F080)
-int C_vt62AC80::Action_58F080(C_vt621F6C* p, int a2, int a3, int a4)
+int C_vt62AC80::Action_58F080(TPanel* p, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     if (p->Get_4A2060() && !strcmp((char*)p->Get_4A2060(), "CloseProgramDialog")) {
@@ -351,5 +351,5 @@ int C_vt62AC80::Input_58F200(int a1, unsigned a2, unsigned a3, int a4)
         YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
         return 1;
     }
-    return C_vt621F6C::M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::M_4A0CD0(a1, a2, a3, a4);
 }

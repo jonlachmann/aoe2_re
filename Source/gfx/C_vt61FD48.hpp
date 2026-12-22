@@ -18,27 +18,27 @@ public:
     int Get_4AF9F0();
 };
 
-class C_vt61FD48 : public C_vt622060 {
+class C_vt61FD48 : public TEasy_Panel {
 public:
     char pad_484_2[0x37C];
     void *title_800;  // +0x800
-    C_vt621F6C* col_804[8];       // +0x804 per-row name text
-    C_vt621F6C* col_824[8];       // +0x824 per-row second column
-    C_pnl_btn* checkA_844[8];     // +0x844
-    C_pnl_btn* checkB_864[8];     // +0x864
-    C_pnl_btn* to_884[4];         // +0x884 recipient radio buttons (allies, enemies, all, custom)
+    TPanel* col_804[8];       // +0x804 per-row name text
+    TPanel* col_824[8];       // +0x824 per-row second column
+    TButtonPanel* checkA_844[8];     // +0x844
+    TButtonPanel* checkB_864[8];     // +0x864
+    TButtonPanel* to_884[4];         // +0x884 recipient radio buttons (allies, enemies, all, custom)
     char pad_894[0x898 - 0x894];
-    C_pnl_btn* toggle_898;        // +0x898 rows/chat toggle button
+    TButtonPanel* toggle_898;        // +0x898 rows/chat toggle button
     int no_icons_89c;                // +0x89C (no icons when set)
     char pad_8a0[0x8a4 - 0x8a0];
-    C_pnl_edit* edit_8a4;         // +0x8A4 message edit line
+    TEditPanel* edit_8a4;         // +0x8A4 message edit line
     char pad_8a8[0x8ac - 0x8a8];
-    C_pnl_lst* chat_8ac;          // +0x8AC chat history
-    C_vt621F6C* send_8b0;         // +0x8B0 send button
-    C_vt621F6C* cancel_8b4;       // +0x8B4 cancel button
-    C_vt621F6C* busy_8b8;         // +0x8B8 (shows the busy cursor, 0x4A61E0)
+    TListPanel* chat_8ac;          // +0x8AC chat history
+    TPanel* send_8b0;         // +0x8B0 send button
+    TPanel* cancel_8b4;       // +0x8B4 cancel button
+    TPanel* busy_8b8;         // +0x8B8 (shows the busy cursor, 0x4A61E0)
     char pad_8bc[0x8c0 - 0x8bc];
-    C_pnl_lst* taunts_8c0;        // +0x8C0 taunt list
+    TListPanel* taunts_8c0;        // +0x8C0 taunt list
     char pad_8c4[0x8c8 - 0x8c4];
     T44EBB0Shape* shape_8c8;      // +0x8C8 civ icon shape
     char pad_8cc[0x8d0 - 0x8cc];
@@ -52,7 +52,7 @@ public:
     void Toggle_44EA30();         // 0x44EA30 show/hide the player rows, resize the chat
     void AddChat_44EC60(int player);   // 0x44EC60
     void Send_44ED50(char* text); // 0x44ED50
-    int Notify_44E450(C_vt621F6C* who, int code, int a3, int a4);   // slot +0xC4
+    int Notify_44E450(TPanel* who, int code, int a3, int a4);   // slot +0xC4
     int Mouse_44ECF0(int a1, int x, int y, int a4, int a5);
     C_vt61FD48* D_44E2D0(int flags);   // 0x44E2D0 scalar deleting dtor (slot 0)
 };

@@ -8,7 +8,7 @@
 #include "Function.hpp"
 #include "sim/S4199Rec.hpp"   // S4199Vec / S4199Rec (+0x60 memory ring)
 
-class C_vt61CE24;                // unit (C_vt61CE24 view, app/C_vt61D890.cpp)
+class RGE_Action_Object;                // unit (C_vt61CE24 view, app/C_vt61D890.cpp)
 struct S413Note;              // notify record (0x18 bytes)
 struct S413Ord;               // order record (0x24 bytes)
 struct S413Ent { int a; unsigned int t; };
@@ -21,7 +21,8 @@ void* __cdecl sub_5F8F60(int);
 extern void __cdecl sub_5F90B0(void* p);
 
 // engine: unit AI module (object at unit +0x6C)
-class C_vt61D890 {
+// vtable 0x61D890 (was C_vt61D890)
+class UnitAIModule {
 public:
 
     virtual void m_0(); virtual void m_4(); virtual void m_8(); virtual void m_C();
@@ -37,7 +38,7 @@ public:
     virtual void m_40();
     virtual int V_44(int* x, int* y, int f);   // +0x44
     virtual void __cdecl Log_4197C0(char* fmt, int val);   // +0x48
-    virtual int AcceptsTarget_4C(C_vt61CE24* o);   // +0x4C
+    virtual int AcceptsTarget_4C(RGE_Action_Object* o);   // +0x4C
     virtual int V_50(int type);   // +0x50
     virtual void V_54(int f);   // +0x54
     virtual int Attack_58(int id, int f);   // +0x58
@@ -72,7 +73,7 @@ public:
     virtual int V_E0();   // +0xE0
     virtual int V_E4(int a);   // +0xE4
 
-    C_vt61D890* DeletingDtor_411F60(int flags);
+    UnitAIModule* DeletingDtor_411F60(int flags);
     int F_413350_413350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10, int a11);
     int F_413450_413450(int a1, int a2, int a3, int a4, int a5, int a6);
     void ForwardNotify_413510(S413Note* n);
@@ -147,7 +148,7 @@ public:
     int AddOrder_419350(int a1, int a2, int a3, int a4, float a5, float a6, float a7, float a8, int a9, int a10);
     int AddNote_4195E0(int a1, int a2, int a3, int a4, int a5, int a6);
     void F_419700(unsigned long t);
-    C_vt61CE24* Lookup_419790(int id);
+    RGE_Action_Object* Lookup_419790(int id);
     int F_414BD0(float* out);     // 0x414BD0 (slot +0x34 twin)
     int F_414CA0(float* out);     // 0x414CA0 slot +0x34
     int NearestTracked_414D30(float* out);
@@ -176,7 +177,7 @@ public:
     int M_5A4790(int unused);
 
 
-    C_vt61CE24* unit_04;                // +0x04
+    RGE_Action_Object* unit_04;                // +0x04
     int field_08;                    // +0x08
     char pad_0c[4];
     int norders_10;                      // +0x10

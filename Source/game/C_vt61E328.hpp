@@ -13,7 +13,8 @@ public:
 };
 
 struct T435AD0Type;
-class C_vt61E328 {
+// vtable 0x61E328 (was C_vt61E328)
+class RGE_Combat_Object {
 public:
     virtual void slot_000();
     virtual void slot_001();
@@ -34,7 +35,7 @@ public:
     virtual void Vat_40(int v);
     virtual void slot_017();
     virtual void slot_018();
-    virtual void SetOwner_4c(class C_vt622368* p); // +0x4C
+    virtual void SetOwner_4c(class RGE_Player* p); // +0x4C
     virtual void slot_020();
     virtual void slot_021();
     virtual void slot_022();
@@ -46,7 +47,7 @@ public:
     virtual void slot_028();
     virtual void slot_029();
     virtual void V_78(int a1, int a2, float a3, void* a4, int a5, int a6); // +0x78
-    virtual void V_7C(int a1, int a2, float a3, void* a4, C_vt61E328* a5); // +0x7C
+    virtual void V_7C(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5); // +0x7C
     virtual void Turn_80();
     virtual void slot_033();
     virtual void slot_034();
@@ -82,7 +83,7 @@ public:
     virtual void slot_064();
     virtual void slot_065();
     virtual void slot_066();
-    virtual float V_10C(C_vt61E328* a1); // +0x10C
+    virtual float V_10C(RGE_Combat_Object* a1); // +0x10C
     virtual void slot_068();
     virtual void slot_069();
     virtual void slot_070();
@@ -215,15 +216,15 @@ public:
     virtual void slot_197();
     virtual void V_318(void* task); // +0x318
     virtual void slot_199();
-    virtual int V_320(C_vt61E328* t, float x, float y, float z, int a5); // +0x320
+    virtual int V_320(RGE_Combat_Object* t, float x, float y, float z, int a5); // +0x320
     virtual void slot_201();
     virtual void slot_202();
     virtual void slot_203();
-    virtual void V_330(int a1, int a2, int a3, int a4, int a5, C_vt61E328* a6); // +0x330
+    virtual void V_330(int a1, int a2, int a3, int a4, int a5, RGE_Combat_Object* a6); // +0x330
 
     int id_04;                 // +0x04, object id
     T435AD0Type* master_08;               // +0x08, generic pointer to a subobject (T435AD0Type)
-    class C_vt622368* owner_0c; // +0x0C
+    class RGE_Player* owner_0c; // +0x0C
     int sprite_10;                 // +0x10
     char pad_14[0x1c - 0x14];
     int tile_1c;                 // +0x1C
@@ -261,9 +262,9 @@ public:
     char pad_170[0x178 - 0x170];
     int field_178;                // +0x178 credited id for kind-0x3C attackers (0x4355E0)
     char pad_17c[0x1c4 - 0x17c];
-    C_vt61E328* field_1c4;        // +0x1C4
+    RGE_Combat_Object* field_1c4;        // +0x1C4
 
-    void Damage_4355E0(int a1, int a2, float a3, void* a4, C_vt61E328* a5, int a6); // 0x4355E0 (slot +0x78)
+    void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
     float Armor_4356F0(int n, struct S436B50Ent* atk, float mult, int a4, int a5);    // 0x4356F0
     void M_436220(int a, int b);
     int Init_407E80(int a1, int a2, int a3, int a4, int a5);
@@ -284,19 +285,19 @@ public:
     void StopActions_4088A0();
     void M_434BC0();
     void SetType_408010(int a);
-    void Retype_408990(C_vt61E328* a1);
+    void Retype_408990(RGE_Combat_Object* a1);
     void M_52AE50(int a1, int a2);
     void M_434BF0(int a);
-    bool Area_434CB0(float x, float y, float z, int a4, C_vt61E328* skip, C_vt61E328* a6); // 0x434CB0 area damage
-    bool M_4354E0(C_vt61E328* target, int a2, int a3, int a4, int a5, float a6);
-    void M_435DF0(C_vt61E328* a1);
+    bool Area_434CB0(float x, float y, float z, int a4, RGE_Combat_Object* skip, RGE_Combat_Object* a6); // 0x434CB0 area damage
+    bool M_4354E0(RGE_Combat_Object* target, int a2, int a3, int a4, int a5, float a6);
+    void M_435DF0(RGE_Combat_Object* a1);
     void M_435A50(int a1, int a2);
-    void M_436BA0(C_vt61E328* target);
+    void M_436BA0(RGE_Combat_Object* target);
     int TargetId_436C70();
     float Get_436CF0();
     float Get_436D20();
-    void M_41A410(C_vt61E328* o);
-    void M_435A10(C_vt61E328* o);
+    void M_41A410(RGE_Combat_Object* o);
+    void M_435A10(RGE_Combat_Object* o);
     void M_435E30(int a1, int a2, int a3, int a4, int a5, int a6);
     int AttackPoint_436370(float a1, float a2, float a3, float a4, int a5, int a6);
     int M_436690(int a1, int a2, int a3);
@@ -320,6 +321,6 @@ public:
     float Get_436B40();
     float Get_436C50();
     float Get_436C60();
-    C_vt61E328* D_4347D0(int flags);   // 0x4347D0 scalar deleting dtor
+    RGE_Combat_Object* D_4347D0(int flags);   // 0x4347D0 scalar deleting dtor
     void M_435830();
 };

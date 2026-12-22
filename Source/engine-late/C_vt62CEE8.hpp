@@ -10,7 +10,8 @@
 class V62CEE8_Player;             // +0xFC player view (C_vt62CEE8.cpp)
 struct V62CEE8_Tile;              // map tile (opaque)
 
-class C_vt62CEE8 {
+// vtable 0x62CEE8 (was C_vt62CEE8)
+class TRIBE_Diamond_Map {
 public:
     virtual void Destroy_00(); virtual void slot_01(); virtual void SetRect_08(); virtual void SetPos_0c();
     virtual void slot_04(); virtual void SetActive_14(); virtual void slot_06(); virtual void slot_07();
@@ -41,7 +42,7 @@ public:
     char pad_100[0x158 - 0x100];
     int f_158;                    // +0x158 drag in progress
     void Init_443970();
-    C_vt62CEE8* Init_5DE810();
+    TRIBE_Diamond_Map* Init_5DE810();
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
     void CaptureMouse_4A1C70();
     void Hook_4A1CD0();

@@ -73,7 +73,7 @@ public:
     C_cluster_49F630* Init_49F4E0();  // 0x49F4E0 constructor
     void Destroy_49F570();            // 0x49F570 destructor (lifted only)
     int GetCurrentPanel_49F620();                 // 0x49F620 returns current_10
-    class C_vt621F6C* FindPanel_49F630(const char* name);   // 0x49F630 find registered panel by name
+    class TPanel* FindPanel_49F630(const char* name);   // 0x49F630 find registered panel by name
     int AddPanel_49F650(T49F650Key* key, int a2, int a3);
     int UnlinkPanel_49F6E0(const char* name);   // 0x49F6E0 unlink named node, keep panel (lifted only)
     void ForgetPanel_49F730(int panel);         // 0x49F730 forget a panel in the slots

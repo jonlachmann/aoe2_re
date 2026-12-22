@@ -9,7 +9,7 @@ extern int (__cdecl *g_61C3C8)();
 // five rectangles at +0x168..+0x1A8 through SetRect.
 extern "C" __declspec(dllimport) int __stdcall SetRect(void* rc, int l, int t, int r, int b);
 MATCH_FUNC(0x4B8730)
-C_pnl_scbr* C_pnl_scbr::Init_4B8730()
+TScrollBarPanel* TScrollBarPanel::Init_4B8730()
 {
     this->Hook_4A0270();
     target_f8 = 0;
@@ -70,7 +70,7 @@ public:
     void Other_4b88a0();
 };
 MATCH_FUNC(0x4B8880)
-C_pnl_scbr* C_pnl_scbr::D_4B8880(int flags)
+TScrollBarPanel* TScrollBarPanel::D_4B8880(int flags)
 {
     ((Td4b88a0*)this)->Other_4b88a0();
     if (flags & 1)
@@ -89,7 +89,7 @@ void S4B88A0::M_4B88A0()
 // page areas before/after it (page 2/3); on a hit, focus the target panel,
 // record the point and arm the auto-repeat.
 MATCH_FUNC(0x4B8E20)
-int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
+int TScrollBarPanel::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 {
     CaptureMouse_4A1C70();
     if (M_4A1D50(x, y, upRect_168))
@@ -128,7 +128,7 @@ int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
         pressedPart_148 = 0;
     if (pressedPart_148)
     {
-        C_vt621F6C* target = (C_vt621F6C*)target_f8;
+        TPanel* target = (TPanel*)target_f8;
         if (target && target->tab_stop_74 && target->parent_40)
             target->parent_40->SetCurrChild_4A1DD0(target);
         lastX_150 = x;
@@ -159,7 +159,7 @@ int C_pnl_scbr::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
 // original's ebp/ebx; volatile in both arms 35, in neither 50, plain `if (d > 0) thumbMinX_13c;`,
 // `lim = thumbMinX_13c` forms are all dropped by C2 (8). Left: only the x arm's dead `mov ecx,[+0x13C]`.
 WIP_FUNC(0x4B8FA0)
-int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
+int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 {
     switch (pressedPart_148)
     {
@@ -254,7 +254,7 @@ int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
                 thumbX_138 = thumbMinX_13c;
             else if (thumbX_138 > thumbMaxX_140)
                 thumbX_138 = thumbMaxX_140;
-            ((C_pnl_pic*)this)->UpdateGeometry_4B8A80();
+            ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
             SetRedraw_20(1);
             int v;
             if (thumbMinX_13c == thumbMaxX_140)
@@ -287,7 +287,7 @@ int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
                 thumbY_128 = thumbMinY_12c;
             else if (thumbY_128 > thumbMaxY_130)
                 thumbY_128 = thumbMaxY_130;
-            ((C_pnl_pic*)this)->UpdateGeometry_4B8A80();
+            ((TPicturePanel*)this)->UpdateGeometry_4B8A80();
             SetRedraw_20(1);
             int v;
             if (thumbMinY_12c == thumbMaxY_130)
@@ -325,7 +325,7 @@ int C_pnl_scbr::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
 // mode-1 handler compares the delta since +0x15C against +0x164, sets mode 2
 // and +0x15C = tick - +0x160, then falls into the shared return.
 MATCH_FUNC(0x4B8CC0)
-int C_pnl_scbr::Tick_4B8CC0()
+int TScrollBarPanel::Tick_4B8CC0()
 {
     int state = tickMode_158;
     switch (state)
@@ -394,7 +394,7 @@ int C_pnl_scbr::Tick_4B8CC0()
 // set) and the thumb (+0x188) with their frames +0x114/+0x118/+0x11C and
 // bevels (0x4B9780); unlock and post-draw (slot +0x2C).
 MATCH_FUNC(0x4B9470)
-void C_pnl_scbr::Draw_4B9470()
+void TScrollBarPanel::Draw_4B9470()
 {
     need_redraw_38 = 0;
     if (render_area_20 && visible_70 && active_6c)
@@ -425,7 +425,7 @@ void C_pnl_scbr::Draw_4B9470()
 // 0x4B9360 — mouse up: tell the parent the final position (code 5), drop
 // capture, clear the pressed part and auto-repeat, redraw.
 MATCH_FUNC(0x4B9360)
-int C_pnl_scbr::MouseUp_4B9360(int x, int y, int ctrl, int shift)
+int TScrollBarPanel::MouseUp_4B9360(int x, int y, int ctrl, int shift)
 {
     if (parent_40)
         parent_40->Notify_C4(this, 5, position_108, 0);
@@ -442,11 +442,11 @@ int C_pnl_scbr::MouseUp_4B9360(int x, int y, int ctrl, int shift)
 // clamp it to 0..+0xFC-1 and on change move the thumb (0x4B8B20) and notify
 // the parent (code 4).
 MATCH_FUNC(0x4B93B0)
-void C_pnl_scbr::Scroll_4B93B0(int a1, int a2)
+void TScrollBarPanel::Scroll_4B93B0(int a1, int a2)
 {
     if (target_f8)
     {
-        ((C_vt621F6C*)target_f8)->Notify_C4(this, a1, a2, 0);
+        ((TPanel*)target_f8)->Notify_C4(this, a1, a2, 0);
         return;
     }
     int v = position_108;
@@ -485,7 +485,7 @@ void C_pnl_scbr::Scroll_4B93B0(int a1, int a2)
 // 0x4B9600 — the unconditional draw: let the parent repaint the panel rect,
 // then the same frame/arrow/thumb passes as 0x4B9470.
 MATCH_FUNC(0x4B9600)
-void C_pnl_scbr::DrawAll_4B9600()
+void TScrollBarPanel::DrawAll_4B9600()
 {
     if (parent_40)
         parent_40->DrawBackground_3C(clip_rect_24);
@@ -513,7 +513,7 @@ void C_pnl_scbr::DrawAll_4B9600()
 
 // 0x4B9780 — bevel a rect: 0x4B97B0 with its four corners.
 MATCH_FUNC(0x4B9780)
-void C_pnl_scbr::BevelRect_4B9780(int a, int b, int* rect)
+void TScrollBarPanel::BevelRect_4B9780(int a, int b, int* rect)
 {
     Bevel_4B97B0(a, b, rect[0], rect[1], rect[2], rect[3]);
 }
@@ -522,7 +522,7 @@ void C_pnl_scbr::BevelRect_4B9780(int a, int b, int* rect)
 // (inner/outer when a), 2..4 = two/three/six-colour bevels from the
 // +0x1C0..+0x1C5 colours, reversed when pressed.
 MATCH_FUNC(0x4B97B0)
-void C_pnl_scbr::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1)
+void TScrollBarPanel::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1)
 {
     if (x0 == x1 || y0 == y1)
         return;
@@ -580,7 +580,7 @@ void C_pnl_scbr::Bevel_4B97B0(int a, int pressed, int x0, int y0, int x1, int y1
 #undef R188
 
 MATCH_FUNC(0x4B99C0)
-void C_pnl_scbr::DrawFrame_4B99C0()
+void TScrollBarPanel::DrawFrame_4B99C0()
 {
     int x0, y0, x1, y1;
     if (shape_10c && bgFrame_110 != -1)
@@ -594,7 +594,7 @@ void C_pnl_scbr::DrawFrame_4B99C0()
 // of the +0x10C shape centred in rect; with no shape or id -1 let the parent
 // redraw the background of rect (slot +0x3C).
 MATCH_FUNC(0x4B9A20)
-void C_pnl_scbr::DrawArrow_4B9A20(int id, int pressed, int* rect)
+void TScrollBarPanel::DrawArrow_4B9A20(int id, int pressed, int* rect)
 {
     int x0, y0, x1, y1;
     if (shape_10c == 0 || id == -1)

@@ -64,7 +64,7 @@ MATCH_FUNC(0x4A8320)
 bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
 {
     field_0c = a3;
-    field_10 = (C_vt62D238*)a4;
+    field_10 = (RGE_Game_World*)a4;
 
     int value;
     if (a3)
@@ -143,7 +143,7 @@ struct TPathTile_4A83B0 {         // 0x1C-byte map tile
     char pad_0c;
     unsigned char count_0d;       // +0x0D
     char pad_0e[0x14 - 0xe];
-    C_vt627094** units_14;  // +0x14
+    RGE_Static_Object** units_14;  // +0x14
     char pad_18[4];
 };
 class TPathMap_4A83B0 {
@@ -180,9 +180,9 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // Then no `m = tobj->master_08` local (tobj->master_08 at its three uses, scripted unname.py): 396 -> 394;
 // dropping the permuter's fp1 slot pointer costs 2 (kept).
 // 2026-12-21 wave 6 (394 -> 385): accgreedy: the FindObj_5EA2C0 world read through an accessor.
-static inline C_vt62D238* W4A83B0(C_vt6222D4* p) { return p->field_10; }
+static inline RGE_Game_World* W4A83B0(C_vt6222D4* p) { return p->field_10; }
 WIP_FUNC(0x4A83B0)
-unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094* u, float r,
+unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
                                       int target, float* len, int a9, int a10,
                                       TPtList_4A6E60* path, char a12)
 {
@@ -198,9 +198,9 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
         goto fail;
     {
     C_vt621200** fp1 = &u->master_08;
-    C_vt627094* tobj = 0;
+    RGE_Static_Object* tobj = 0;
     if (target != -1)
-        tobj = ((C_vt627094*)field_10->GetObject_5EA420(target));
+        tobj = ((RGE_Static_Object*)field_10->GetObject_5EA420(target));
     int goalX = gx;
     int xhi = gx;
     int goalY = gy;
@@ -254,7 +254,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
     int i;
     if (u->group_id_78 == -1) {
         for (i = 0; i < u->id_list_count_60 && nids < 0xff; i++) {
-            C_vt627094* o = ((C_vt627094*)field_10->GetObject_5EA420(u->id_list_5c[i]));
+            RGE_Static_Object* o = ((RGE_Static_Object*)field_10->GetObject_5EA420(u->id_list_5c[i]));
             if (o && o->id_04 != u->id_04 && (o->M_48E300() == 1 || o->Moving_48F7F0() == 1)) {
                 ids[nids] = o->id_04;
                 nids++;
@@ -446,7 +446,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, C_vt627094
                     TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[oy][ox];
                     int q;
                     int cnt = tile->count_0d;
-                    C_vt627094* gate;
+                    RGE_Static_Object* gate;
                     for (q = 0; q < cnt; q++) {
                         gate = tile->units_14[q];
                         if (gate->master_08->cls_16 == 0x27)
@@ -679,7 +679,7 @@ public:
     int field_04;
     int field_08;
     int field_0c;
-    C_vt62D238* field_10;
+    RGE_Game_World* field_10;
     unsigned char region_14[0xfe04];
     char region_fe18[0x3f804];
     char pad_4f61c[8];

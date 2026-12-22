@@ -54,7 +54,8 @@ struct TMousePtrSys {
     TMPSurf* field_3c;            // +0x3C
 };
 
-class C_mouseptr {
+// was C_mouseptr
+class TMousePointer {
 public:
     int initialised_0;                  // +0x00
     TMousePtrSys* sys_4;          // +0x04
@@ -63,7 +64,7 @@ public:
     int count_10;                 // +0x10 cursor frame count
     int count_14;                 // +0x14 surface count
     TDrawArea* surf_18[19];       // +0x18 per-frame draw surfaces
-    T51E7F0Entry* entry_64;       // +0x64 cursor shape
+    TShape* entry_64;       // +0x64 cursor shape
     int skipPrerender_68;                 // +0x68 skip pre-render
     int width_6c;                 // +0x6C
     int height_70;                // +0x70
@@ -92,7 +93,7 @@ public:
     int field_260;                // +0x260
     int field_264;                // +0x264
 
-    C_mouseptr* Init_48A410(int skip_prerender);
+    TMousePointer* Init_48A410(int skip_prerender);
     int Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, int count);
 
     void Shutdown_48A5D0();

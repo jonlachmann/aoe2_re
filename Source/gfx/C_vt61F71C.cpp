@@ -76,7 +76,7 @@ C_vt61F71C_44C7F0::~C_vt61F71C_44C7F0()
 #include "ui/S4AGetBulk.hpp"
 extern char g_662be0[];
 MATCH_FUNC(0x44C870)
-int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int h, char mode,
+int C_vt61F71C::Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, char mode,
                              int text, int bw, int bh, int font)
 {
     for (int k = 0; k < 3; k++)
@@ -84,7 +84,7 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
     if (!Setup_4B0FA0(parent->GetRenderArea_460650(), parent, w, h, pic, pal, 1))
         return 0;
     int c1, c2;
-    ((C_vt622060*)parent_40)->Get_4A3CF0(&c1, &c2);
+    ((TEasy_Panel*)parent_40)->Get_4A3CF0(&c1, &c2);
     Set_4A39C0(c1, c2);
     SetInt_4A39E0(((S4AGetBulk*)parent_40)->Get_4A3D10());
     button_set_800 = mode;
@@ -121,7 +121,7 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
             return 0;
         x += gap + bw;
     }
-    C_pnl_btn* esc;
+    TButtonPanel* esc;
     switch (button_set_800) {
     case 0:
         buttons_808[0]->SetTextId_4AF720(0, 0xfa1);
@@ -164,7 +164,7 @@ int C_vt61F71C::Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int 
         esc->hotkeyAlt_2b4 = 0;
         break;
     }
-    slot54_4A1FF0((C_vt621F6C**)buttons_808, n);
+    slot54_4A1FF0((TPanel**)buttons_808, n);
     SetCurrChild_4A1DD0(buttons_808[0]);
     return 1;
 }

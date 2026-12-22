@@ -14,7 +14,8 @@ struct R423670 {
     ~R423670();
     R423670* Init_423740();       // the ctor body: clear both strings
 };
-class C_cluster_423670 {
+// was C_cluster_423670
+class TLocalAddressList {
 public:
     int owner_00;                 // +0x00
     char wsa_04[0x194 - 4];       // +0x04 WSADATA
@@ -24,7 +25,7 @@ public:
     int count_21c;                // +0x21C alias count
     R423670* recs_220;            // +0x220 eight 160-byte records
     char* Entry(unsigned i) { return (char*)recs_220 + 160 * i; }
-    C_cluster_423670* Ctor_423670(int owner);
+    TLocalAddressList* Ctor_423670(int owner);
     void Reset_423A30();
     char* GetHostName_423810();
     int Resolve_423830(char* out);

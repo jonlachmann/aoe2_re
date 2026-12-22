@@ -37,7 +37,7 @@ S423A70* S423A70::Init_423A70()
 
 
 MATCH_FUNC(0x423AC0)
-void C_cluster_423AC0::Reset_423AC0()
+void TCommandLog::Reset_423AC0()
 {
     this->CloseRecord_4241B0();
     this->ClosePlayback_4242F0();
@@ -61,7 +61,7 @@ extern char g_61E1E0[];
 extern char* g_772778;
 extern char g_64DB34[];
 MATCH_FUNC(0x423AE0)
-int C_cluster_423AC0::WriteHeader_423AE0()
+int TCommandLog::WriteHeader_423AE0()
 {
     int player;
     int value;
@@ -83,7 +83,7 @@ int C_cluster_423AC0::WriteHeader_423AE0()
         CloseRecord_4241B0();
         return -1;
     }
-    C_vt62D238* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_6645c4->world_41C;
     player = w ? w->curr_player_94 : 0;
     field_534 = player;
     if (sub_5FE04F(file_8, &player, 4) <= 0) {
@@ -136,7 +136,7 @@ extern char g_64DB60[];
 extern char g_64DB50[];
 extern char g_64DB40[];
 MATCH_FUNC(0x423D70)
-int C_cluster_423AC0::ReadHeader_423D70()
+int TCommandLog::ReadHeader_423D70()
 {
     int tail;
     int mode;
@@ -226,7 +226,7 @@ int C_cluster_423AC0::ReadHeader_423D70()
 
 // 0x4240E0 — close both streams and the +0x1C log file.
 MATCH_FUNC(0x4240E0)
-void C_cluster_423AC0::Close_4240E0()
+void TCommandLog::Close_4240E0()
 {
     this->CloseRecord_4241B0();
     this->ClosePlayback_4242F0();
@@ -242,7 +242,7 @@ void C_cluster_423AC0::Close_4240E0()
 // at +0x420 and enter mode 2; 0 on failure.
 extern "C" int sub_5FDCD4(const char* name, int flags, int mode);
 MATCH_FUNC(0x424110)
-int C_cluster_423AC0::StartRecord_424110(char* name)
+int TCommandLog::StartRecord_424110(char* name)
 {
     if (recording_0 > 0 || playing_4 > 0)
     {
@@ -266,7 +266,7 @@ int C_cluster_423AC0::StartRecord_424110(char* name)
 }
 
 MATCH_FUNC(0x4241B0)
-void C_cluster_423AC0::CloseRecord_4241B0()
+void TCommandLog::CloseRecord_4241B0()
 {
     if (file_8 >= 0) {
         sub_5FDFB5(file_8, 0, 0);
@@ -278,7 +278,7 @@ void C_cluster_423AC0::CloseRecord_4241B0()
 }
 
 MATCH_FUNC(0x424200)
-void __cdecl Log_424200(C_cluster_423AC0* s, const char* fmt, ...)
+void __cdecl Log_424200(TCommandLog* s, const char* fmt, ...)
 {
     if (s->log_1c != -1) {
         int n = sub_5FD11E(s->buf_20, fmt, (char*)&fmt + 4);
@@ -291,7 +291,7 @@ void __cdecl Log_424200(C_cluster_423AC0* s, const char* fmt, ...)
 // (0x423D70), keep the name at +0x420, enter mode 2 and log it.
 extern char g_64DB6C[];
 MATCH_FUNC(0x424240)
-int C_cluster_423AC0::StartPlayback_424240(char* name)
+int TCommandLog::StartPlayback_424240(char* name)
 {
     if (recording_0 > 0 || playing_4 > 0)
     {
@@ -317,7 +317,7 @@ int C_cluster_423AC0::StartPlayback_424240(char* name)
 }
 
 MATCH_FUNC(0x4242F0)
-void C_cluster_423AC0::ClosePlayback_4242F0()
+void TCommandLog::ClosePlayback_4242F0()
 {
     if (file_8 >= 0)
         sub_5FDA2B(file_8);
@@ -326,7 +326,7 @@ void C_cluster_423AC0::ClosePlayback_4242F0()
 }
 
 MATCH_FUNC(0x424320)
-int C_cluster_423AC0::WriteSeq_424320()
+int TCommandLog::WriteSeq_424320()
 {
     if (useSeq_18) {
         seq_14++;
@@ -338,7 +338,7 @@ int C_cluster_423AC0::WriteSeq_424320()
 }
 
 MATCH_FUNC(0x424350)
-int C_cluster_423AC0::ReadSeq_424350()
+int TCommandLog::ReadSeq_424350()
 {
     unsigned char c;
     if (useSeq_18) {
@@ -353,7 +353,7 @@ int C_cluster_423AC0::ReadSeq_424350()
 }
 
 MATCH_FUNC(0x4243A0)
-int C_cluster_423AC0::WriteCommand_4243A0(int a1, int a2, unsigned int a3)
+int TCommandLog::WriteCommand_4243A0(int a1, int a2, unsigned int a3)
 {
     int r;
     int type;
@@ -375,7 +375,7 @@ int C_cluster_423AC0::WriteCommand_4243A0(int a1, int a2, unsigned int a3)
 }
 
 MATCH_FUNC(0x424430)
-int C_cluster_423AC0::ReadCommand_424430(int* a1, int* a2, int* a3)
+int TCommandLog::ReadCommand_424430(int* a1, int* a2, int* a3)
 {
     int r;
     int type;
@@ -411,7 +411,7 @@ int C_cluster_423AC0::ReadCommand_424430(int* a1, int* a2, int* a3)
 }
 
 MATCH_FUNC(0x424560)
-int C_cluster_423AC0::WriteTurn_424560(unsigned a1, unsigned a2, unsigned a3)
+int TCommandLog::WriteTurn_424560(unsigned a1, unsigned a2, unsigned a3)
 {
     int r;
     int type;
@@ -440,7 +440,7 @@ int C_cluster_423AC0::WriteTurn_424560(unsigned a1, unsigned a2, unsigned a3)
 }
 
 MATCH_FUNC(0x424620)
-int C_cluster_423AC0::ReadTurn_424620(int* a1, int* a2, int* a3)
+int TCommandLog::ReadTurn_424620(int* a1, int* a2, int* a3)
 {
     int r;
     int type;
@@ -479,7 +479,7 @@ int C_cluster_423AC0::ReadTurn_424620(int* a1, int* a2, int* a3)
 }
 
 MATCH_FUNC(0x424720)
-int C_cluster_423AC0::WriteSync_424720()
+int TCommandLog::WriteSync_424720()
 {
     int r;
     int type;
@@ -521,7 +521,7 @@ int C_cluster_423AC0::WriteSync_424720()
 }
 
 MATCH_FUNC(0x424850)
-int C_cluster_423AC0::ReadSync_424850(int dt)
+int TCommandLog::ReadSync_424850(int dt)
 {
     int r;
     int type;
@@ -584,7 +584,7 @@ int C_cluster_423AC0::ReadSync_424850(int dt)
 }
 
 MATCH_FUNC(0x424A60)
-int C_cluster_423AC0::M_424A60(int a1, int a2, int a3)
+int TCommandLog::M_424A60(int a1, int a2, int a3)
 {
     int r;
     int type;
@@ -606,7 +606,7 @@ int C_cluster_423AC0::M_424A60(int a1, int a2, int a3)
 }
 
 MATCH_FUNC(0x424AF0)
-int C_cluster_423AC0::M_424AF0(int* a1, int* a2, int* a3)
+int TCommandLog::M_424AF0(int* a1, int* a2, int* a3)
 {
     int r;
     int type;

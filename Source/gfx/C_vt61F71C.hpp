@@ -7,16 +7,16 @@
 #include "ui/C_vt622060.hpp"
 #include "ui/C_pnl_btn.hpp"
 
-class C_vt61F71C : public C_vt622060 {
+class C_vt61F71C : public TEasy_Panel {
 public:
     char pad_484[0x800 - 0x484];
     unsigned char button_set_800;      // +0x800 button set (0..4)
     char pad_801[3];
-    C_vt621F6C* text_804;        // +0x804 message text
-    C_pnl_btn* buttons_808[3];    // +0x808 buttons (parent code 0/1/2)
+    TPanel* text_804;        // +0x804 message text
+    TButtonPanel* buttons_808[3];    // +0x808 buttons (parent code 0/1/2)
 
-    int Setup_4B0FA0(void* area, C_vt621F6C* parent, int w, int h, char* pic, int pal, int a7);
-    int Setup_44C870(C_vt621F6C* parent, char* pic, int pal, int w, int h, char mode, int text,
+    int Setup_4B0FA0(void* area, TPanel* parent, int w, int h, char* pic, int pal, int a7);
+    int Setup_44C870(TPanel* parent, char* pic, int pal, int w, int h, char mode, int text,
                      int bw, int bh, int font);
 
     int Notify_44CB40(void* who, int code, int a3, int a4);

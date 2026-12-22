@@ -23,7 +23,7 @@ struct T4B77B0Msg {
 
 #include "ui/C_vt621F6C.hpp"   // folded: C_cluster_4B7720_Base
 class TDrawArea;
-class C_cluster_4B7720 : public C_vt621F6C {
+class C_cluster_4B7720 : public TPanel {
 public:
     int state_f8;                  // +0xF8 message state (1..5)
     char text_fc[0x200];           // +0xFC message text

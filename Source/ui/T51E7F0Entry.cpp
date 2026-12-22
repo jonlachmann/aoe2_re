@@ -39,7 +39,7 @@ extern int __cdecl sub_5FDA2B(int fd);                    // _close
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 #pragma intrinsic(strcpy, strlen)
 MATCH_FUNC(0x51E7F0)
-T51E7F0Entry* T51E7F0Entry::Init_51E7F0(char* name, int id)
+TShape* TShape::Init_51E7F0(char* name, int id)
 {
     char path[260];
     slp_0c = 0;
@@ -101,7 +101,7 @@ struct TShapeComment51E { int w[6]; };
 extern int g_655ad0;
 extern TShapeComment51E g_655ad8;
 MATCH_FUNC(0x51E9E0)
-T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
+TShape* TShape::Build_51E9E0(TShapeSrc51E9E0* src)
 {
     int hdr = src->height_04 * 8 + 0x40;
     char* buf = (char*)sub_5F8F80(src->data_size_10 + hdr);
@@ -134,7 +134,7 @@ T51E7F0Entry* T51E7F0Entry::Build_51E9E0(TShapeSrc51E9E0* src)
 }
 
 MATCH_FUNC(0x51EAE0)
-void T51E7F0Entry::Dtor_51EAE0()
+void TShape::Dtor_51EAE0()
 {
     if (slp_0c)
     {
@@ -153,7 +153,7 @@ void T51E7F0Entry::Dtor_51EAE0()
 
 // 0x51EB40 — width/height of frame (0, 0 and false when not loaded).
 MATCH_FUNC(0x51EB40)
-bool T51E7F0Entry::Size_51EB40(int frame, int* w, int* h)
+bool TShape::Size_51EB40(int frame, int* w, int* h)
 {
     if (valid_14) {
         *w = rows_10[frame].width_10;
@@ -170,7 +170,7 @@ bool T51E7F0Entry::Size_51EB40(int frame, int* w, int* h)
 // four caller outputs from entry +0x10/+0x14/+0x18/+0x1C with the negated and
 // span-minus-one values; every miss zero-fills the outputs and returns false.
 MATCH_FUNC(0x51EB90)
-bool T51E7F0Entry::FrameRect_51EB90(int* a1, int* a2, int* a3, int* a4, int index)
+bool TShape::FrameRect_51EB90(int* a1, int* a2, int* a3, int* a4, int index)
 {
     if (valid_14 != 0 && index >= 0 && index <= count_18)
     {
@@ -194,7 +194,7 @@ bool T51E7F0Entry::FrameRect_51EB90(int* a1, int* a2, int* a3, int* a4, int inde
 struct TShpOutline51E { unsigned short l, r; };
 int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y, char flip, char a6);
 MATCH_FUNC(0x51EC30)
-char T51E7F0Entry::Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel)
+char TShape::Hit_51EC30(int x, int y, int frame, char flip, char a5, char rel)
 {
     int dx, dy;
     if (!valid_14 || frame < 0 || frame >= count_18)
@@ -376,7 +376,7 @@ extern void __cdecl sub_619820(int a1, int a2, int a3, int a4, int a5, int a6, i
 extern void __cdecl sub_6199C0(int a1);
 extern void __cdecl sub_619BC0(void* data, int x, int y, int w, int h, int a6, int a7, int a8);
 MATCH_FUNC(0x51EFF0)
-char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int color)
+char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int color)
 {
     TArea51E* area = (TArea51E*)draw_area;
     char restore = 0;
@@ -416,7 +416,7 @@ char T51E7F0Entry::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, in
 // 0x51F1A0 — 0x51EFF0 drawn horizontally mirrored (x anchored at the right
 // edge, flags | 2).
 MATCH_FUNC(0x51F1A0)
-char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int color)
+char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int color)
 {
     TArea51E* area = (TArea51E*)draw_area;
     char restore = 0;
@@ -458,7 +458,7 @@ char T51E7F0Entry::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, in
 // cleared on first use; built by 0x51F3D0); 0 when out of range.
 extern void* __cdecl sub_5F8F60(int size);   // operator new / malloc
 MATCH_FUNC(0x51F360)
-void* T51E7F0Entry::Cache_51F360(int index)
+void* TShape::Cache_51F360(int index)
 {
     if (index < 0 || index >= count_18)
         return 0;
@@ -504,7 +504,7 @@ struct TEdge51F {
     unsigned short right;
 };
 MATCH_FUNC(0x51F3D0)
-char T51E7F0Entry::BuildCache_51F3D0(int index)
+char TShape::BuildCache_51F3D0(int index)
 {
 #ifndef MATCHED_NATIVE   // the per-row table turns pair indices into 32-bit pointers in place
     if (((void**)frame_buf_08)[index])
@@ -646,7 +646,7 @@ char T51E7F0Entry::BuildCache_51F3D0(int index)
 // 0x51F850 — advance *pos by n; opaque pixels extend (or open) the run,
 // transparent ones close it (0x51F8B0).
 MATCH_FUNC(0x51F850)
-void T51E7F0Entry::Span_51F850(char opaque, int* pos, int n)
+void TShape::Span_51F850(char opaque, int* pos, int n)
 {
     if (opaque) {
         if (!g_7407b4) {
@@ -663,7 +663,7 @@ void T51E7F0Entry::Span_51F850(char opaque, int* pos, int n)
 
 // 0x51F8B0 — close an open run into the pair list, then advance *pos by n.
 MATCH_FUNC(0x51F8B0)
-void T51E7F0Entry::FlushSpan_51F8B0(int* pos, int n)
+void TShape::FlushSpan_51F8B0(int* pos, int n)
 {
     if (g_7407b4) {
         AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
@@ -679,7 +679,7 @@ void T51E7F0Entry::FlushSpan_51F8B0(int* pos, int n)
 // 0x51F910 — append {start, end}, doubling the list when full.
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x51F910)
-void T51E7F0Entry::AddSpan_51F910(int start, int end)
+void TShape::AddSpan_51F910(int start, int end)
 {
     if (g_7407c4 >= g_7407c8) {
         int cap = g_7407c8 * 2;
@@ -696,7 +696,7 @@ void T51E7F0Entry::AddSpan_51F910(int start, int end)
 
 // 0x51F9B0 — shrink the pair list to its count.
 MATCH_FUNC(0x51F9B0)
-void T51E7F0Entry::TrimSpans_51F9B0()
+void TShape::TrimSpans_51F9B0()
 {
     if (g_7407c4 < g_7407c8) {
         TSpan51F* p = (TSpan51F*)sub_5F8F60(g_7407c4 * 8);
@@ -716,7 +716,7 @@ struct TFrameCache51FA10 {
     void* buf_10;
 };
 MATCH_FUNC(0x51FA10)
-char T51E7F0Entry::FreeCache_51FA10(int index)
+char TShape::FreeCache_51FA10(int index)
 {
     if (!frame_buf_08[index])
         return 0;
