@@ -3696,3 +3696,33 @@ force over which variable each loop uses or the order of independent increments.
   i < count; i++, frame += 4) {..} }` (the do-while form also matches; `frame = 2` at the top 26, `i * 4 + 2` 58:
   C2 then derives frame from the button pointer IV). When the original materialises a loop variable's start after
   the zero-trip test, put its init inside an explicit guard.
+- (agent A: tribe_screen_mp_setup, tribe_player, rge_player, view, tu_4927C0, tribe_building_object, tu_5680B0,
+  rge_object_manager and 12 smaller TUs) **Run the other agents' wave-8 tools over your pool: each tool had only
+  seen one fifth of the WIPs (0x568DA0, 150 -> 63).** B8's cwgreedy (contwrap + contunwrap) found that the shore
+  x-loop's `if (x >= 0 && x < map->width) { for (y ..) .. }` is `if (x < 0 || x >= map->width) continue;` in the
+  original: 150 -> 68 in one edit, after the wave-8 owner had run every older sweep on this PRIORITY WIP. Then
+  a reverse loop whose original re-tests its start (`mov eax,[f]; test eax,eax; jle; lea ebp,[eax-1]; test
+  ebp,ebp; jl`) is `if (g->f > 0) for (int j = g->f - 1; j >= 0; j--)`; the old `int j = f; if (j > 0) for (j--;
+  ..)` gives `dec; js` (68 -> 63). armswap, cwgreedy and ifswap over all 45 pool WIPs found nothing else that
+  keeps the binary's layout (0x59BC60's 26 -> 17 arm swap is the known one that puts the memset arm first).
+- **Frames over 0x80: count each variable's memory references in the original before you chase the slot order
+  (0x5D46C0, 0x4F4920; analysis).** Slots there sort by refs * 1000 / size (gta2_re regalloc README, "Slot
+  offsets"). Count the original's references per frame offset with espmap (scratchpad/A9/t/espmap_all.py prints
+  every line, not the first four) and ours from the /FAs listing (`grep -c '_dst\$\['`). 0x5D46C0's dst has 16
+  references in the original and 14 in ours, so r1 (15) sorts first; the two missing ones are reloads of
+  dst.right / src.right in the overlap test under register pressure, so the real lever is upstream register
+  roles. (An alias-breaking `((int*)&dst)[3] = ..` makes C2 reload a dst field and flips the order, 100 -> 77:
+  a diagnostic, not applied.) scratchpad/A9/t/qs.py simulates the K&R quicksort: on 0x4F4920's slotlog table it
+  reproduces our order exactly and no ref-count, membership or creation-order change of the existing slots gives
+  the original's num/spec and this/$T ties, so the table itself must differ there.
+- **Before taking a `goto` shape, check its rr phase with pickdiff (0x5DA7F0).** A case-6 compare copy with
+  `goto redraw` into case 7's tail scored 25 -> 20 with the same pick phase as before, but the original has no
+  such copy: its join compare sits after case 6 because case 8's `drag = x, y` two-store tail cross-jumped into
+  case 6's identical one (9 bytes; the merge needs > 20 including the jumps' running totals), and ours keeps both
+  copies, so dupB lays the join after case 8. Not applied; noted in the WIP.
+- Found nothing (record so nobody repeats): xshape, posret, guardmerge, sinkinc, initx, unname7, tails over the 10
+  nearest non-parked WIPs; swap2, unname7, namesub2, argloc, sinkinc, initx, loopx, tails, unmove, compound,
+  guardmerge, posret, swapadj over 0x404850, 0x5D9B00, 0x4688C0, 0x5D46C0, 0x492F80, 0x5C2370, 0x496480 and the new
+  0x568DA0; `new Node_496480` (also `[1]`) for 0x495AD0's node (2); Project_47D410 return/param types for
+  0x49F1C0's late y1 load (2); `inline` on Intersect_49CEE0 for 0x49D7E0 (inlines its other callers, 30);
+  `tx > -1` for 0x5C42D0 (7, as the old note says); clear loops for 0x5D9B00's two zero registers (41..107).
