@@ -1,7 +1,6 @@
 #include "C_vt62B4E8.hpp"
 #include "C_vt62B450.hpp"
 
-
 // 0x59B830 — the other 1-arg vtable-0x62B450 constructor: base init 497DA0,
 // literal vtable store, then +0x29 = 1; returns this.
 MATCH_FUNC(0x59B830)
@@ -106,13 +105,6 @@ class Tc49A160 {
 public:
     void Ctor_49A160(int a1, int a2);
 };
-MATCH_FUNC(0x59BB70)
-TRIBE_Master_Player* TRIBE_Master_Player::Init_59BB70(int a1, int a2)
-{
-    ((Tc49A160*)this)->Ctor_49A160(a1, a2);
-    *(void**)this = &g_vt_62B4E8;
-    return this;
-}
 
 // 0x59BB90 — vtable 0x62B4E8 factory override (void: the ctors register the
 // new objects themselves): type 0x46 builds a 0x1AC
@@ -121,19 +113,4 @@ TRIBE_Master_Player* TRIBE_Master_Player::Init_59BB70(int a1, int a2)
 #ifndef MATCHED_NATIVE
 class TMk532DE0 { public: TMk532DE0(int, int, int); char p_[0x1ac]; };
 class TMk52CD90 { public: TMk52CD90(int, int, int); char p_[0x258]; };
-MATCH_FUNC(0x59BB90)
-void C_vt62B4E8::Make_59BB90(unsigned char type, int a2, int a3)
-{
-    switch (type) {
-    case 0x46:
-        new TMk532DE0(a2, a3, 1);
-        break;
-    case 0x50:
-        new TMk52CD90(a2, a3, 1);
-        break;
-    default:
-        LoadItem_49A3A0(type, a2, a3);
-        break;
-    }
-}
 #endif

@@ -14635,7 +14635,9 @@
   "function_addrs": [
    "0x59BB70",
    "0x59BB90"
-  ]
+  ],
+  "path": "Source/sim/tribe_master_player_59BB70.cpp",
+  "path_name": "inferred: 1 of 2 functions are TRIBE_Master_Player; TU266 holds more of the class"
  },
  "TU268": {
   "kind": "game",
