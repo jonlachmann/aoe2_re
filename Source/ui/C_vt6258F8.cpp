@@ -7,7 +7,7 @@ typedef int (__cdecl *Sprintf1Fn_4FD4A0)(char*, const char*, int);
 
 #include <string.h>
 #include "globals.hpp"
-#include "game/C_global_66451C.hpp"   // g_664520
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 
 extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl *Log4Fn_4FAB10)(int, const char*, int, int);
@@ -16,7 +16,7 @@ typedef void (__cdecl *Log5Fn_4FB500)(int, int, const char*, int, int);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 #include "game/S422D50.hpp"
 #include "sim/C_cluster_520CE0.hpp"
-extern S422D50* g_664524;
+extern S422D50* g_chat_log_664524;
 extern int g_664528;
 extern unsigned char g_64d4ac;
 
@@ -278,7 +278,7 @@ public:
 // WIP: 195 instructions differ (was 197; permute: field ptr fp1=&field_20->field_00 hoisted, parens around 0x18; cleaned 0x18 parens; kept fp1 for gain). Left: register/scheduling differences.
 // big-WIP 2026-12-17: 195 -> 10 by round-robin picks (pickdiff/pickwhatif): the
 // permuter's fp1 removed (the original's first pick is g_669558); `int dd =
-// g_6645c4->drawArea_6C;` before M_4A23E0 like the sibling screen ctors (two rr
+// g_game_6645c4->drawArea_6C;` before M_4A23E0 like the sibling screen ctors (two rr
 // picks); the two `->field_2d0 = 1` stores through a block pointer local (the
 // original loads field_960[i] into the dying &field_960[i] register, no rr pick).
 // Left: frame slots (orig `this` at 0x18 and the new-T4920Per temp at 0x1C, ours
@@ -286,7 +286,7 @@ public:
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 10 (baseline), no drop.
 // Tried scoped T4920Per* p around new expression (37), p only around following calls (37),
 // scoped loop counter ii for T4920Per loop (10, shifted diff from register roles to frame slots).
-static inline int DA_4F4920() { return g_6645c4->drawArea_6C; }
+static inline int DA_4F4920() { return g_game_6645c4->drawArea_6C; }
 // wave 3 2026-12-21 (blk 10 -> 6): the T4920Per loop reads the draw area through an inline accessor
 // (a named local there 40, the y ternary as if/else 44+). Left: only frame slots (this / new-temp
 // 0x1C/0x20 and the spec/num arrays swapped).
@@ -306,11 +306,11 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     field_da4 = 0;
     field_db8 = 0;
     M_4F5AB0();
-    g_664520->cmdLog_1610->Reset_423AC0();
-    g_664524->ClearLines_422D00();
+    g_comm_handler_664520->cmdLog_1610->Reset_423AC0();
+    g_chat_log_664524->ClearLines_422D00();
     for (i = 1; i < 9; i++)
-        g_664524->SetChatTo_422D50(i, 1);
-    int dd = g_6645c4->drawArea_6C;
+        g_chat_log_664524->SetChatTo_422D50(i, 1);
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr3", 0xc385, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
         return;
@@ -322,15 +322,15 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     Make_4A4830(this, &field_7f8, g_662be0, 0x186, 0x1fa, 0x189, 0x5e, 0xb, 0, 0, 1);
     ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_7f8);
     SetInt_4A6500(field_7f8);
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (!M_4A4570(this, &field_7fc, 0x25ce, 0x64, 0xd, 0x258, 0x25, 1, 1, 0, 0))
             return;
     } else {
-        if (g_6645c4->Get928_421760())
+        if (g_game_6645c4->Get928_421760())
             GetString_4A2140(0x240e, name, 0x100);
-        else if (g_6645c4->Get_5BB150())
+        else if (g_game_6645c4->Get_5BB150())
             GetString_4A2140(0x240c, name, 0x100);
-        else if (g_6645c4->Get_5BB140())
+        else if (g_game_6645c4->Get_5BB140())
             GetString_4A2140(0x240b, name, 0x100);
         else
             GetString_4A2140(0x240a, name, 0x100);
@@ -339,10 +339,10 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     }
     if (!M_4A4570(this, &field_800, 0x25d0, 0x33, 0x36, 0xa0, 0x1e, 0, 0, 1, 0))
         return;
-    if (g_6645c4->Get9A9_4217B0()
+    if (g_game_6645c4->Get9A9_4217B0()
         && !M_4A4570(this, &field_804, 0x25d8, 0x33, 0x80, 0xa0, 0x1e, 0, 0, 1, 0))
         return;
-    if (g_6645c4->Get9AA_4217C0()
+    if (g_game_6645c4->Get9AA_4217C0()
         && !M_4A4570(this, &field_808, 0x2641, 0xb5, 0x36, 0xa0, 0x1e, 0, 0, 1, 0))
         return;
     if (!M_4A4570(this, &field_80c, 0x25d1, 0xec, 0x36, 0xa0, 0x1e, 0, 0, 1, 0))
@@ -362,14 +362,14 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 
     for (i = 0; i < 8; i++) {
         int y;
-        if (i > 0 && g_6645c4->Get9A9_4217B0())
+        if (i > 0 && g_game_6645c4->Get9A9_4217B0())
             y = 0x32;
         else
             y = 0;
         y += i * 0x18 + 0x54;
         if (!M_4A4ED0(this, &field_9a0[i], 0x9e, 0x64, 0x20, y, 0x8a, 0x18, 0xb))
             return;
-        if (g_6645c4->Get9A9_4217B0()) {
+        if (g_game_6645c4->Get9A9_4217B0()) {
             field_9a0[i]->SetTextColors_4B1AB0(field_348, field_34C);
             field_9a0[i]->M_4B1AE0(field_350);
         }
@@ -377,17 +377,17 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_9a0[i]->M_4B1B40(0);
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_9a0[i], 0x75f9, -1);
         field_9a0[i]->Clear_4B2AD0();
-        if (g_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9AA_4217C0()) {
             field_9a0[i]->AddString_4B2940(0x25d3, 4);
             field_9a0[i]->AddString_4B2940(0x25d4, 1);
             field_9a0[i]->AddString_4B2940(0x25d5, 0);
         } else {
             if (i == 0)
-                field_9a0[0]->AddText_4B2910((char*)g_6645c4->M_41CE60(), 2);
+                field_9a0[0]->AddText_4B2910((char*)g_game_6645c4->M_41CE60(), 2);
             field_9a0[i]->AddString_4B2940(0x25d3, 4);
             field_9a0[i]->SelectByValue_4B2810(0);
         }
-        if (g_6645c4->Get9A9_4217B0()) {
+        if (g_game_6645c4->Get9A9_4217B0()) {
             sub_5FCE14(spec, "ai\\*.ai");
             long h = sub_5FEB15(spec, &fd);
             if (h != -1) {
@@ -399,12 +399,12 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
                     field_9a0[i]->AddText_4B2910(text, 4);
                 } while (sub_5FEBDF(h, &fd) != -1);
             }
-            if (i > 0 && *g_6645c4->M_5BB060(i)) {
+            if (i > 0 && *g_game_6645c4->M_5BB060(i)) {
                 sub_5FCE14(text, "%s%s", GetString_4A2180(0x34bd),
-                                                 g_6645c4->M_5BB060(i));
+                                                 g_game_6645c4->M_5BB060(i));
                 field_9a0[i]->SelectByText_4B2860(text);
                 if (!field_9a0[i]->M_4B29F0())
-                    g_6645c4->SetRecord_5BB080(i, 0);
+                    g_game_6645c4->SetRecord_5BB080(i, 0);
             }
         }
         if (!M_4A4ED0(this, &field_9c0[i], 0x78, 0x64, 0xf1, y, 0x64, 0x18, 0xb))
@@ -454,7 +454,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4830(this, &field_840[i], g_662be0, 0x35, y, 0x8b, 0x18, 0xb, 0, 0, 0))
             return;
         field_840[i]->SetAlign_4BB9E0(0, 1);
-        if (g_6645c4->Get9AA_4217C0())
+        if (g_game_6645c4->Get9AA_4217C0())
             ((TEasy_Panel*)this)->M_4A66F0((class S4BBA00*)field_840[i]);
         if (!M_4A4830(this, &field_860[i], g_662be0, 0xc1, y + 3, 0x1c, 0x16, 6, 0, 0, 0))
             return;
@@ -478,13 +478,13 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 
     unsigned char color = (unsigned char)GetNearestPaletteIndex(field_20->field_00->pal_08, 0xff00);
     for (i = 0; i < 8; i++) {
-        int y = ((g_6645c4->Get9A9_4217B0() ? 0x32 : 0) + i * 0x18 + 0x69) * field_18 / field_FC;
+        int y = ((g_game_6645c4->Get9A9_4217B0() ? 0x32 : 0) + i * 0x18 + 0x69) * field_18 / field_FC;
         int x = field_14 * 0x36 / field_F8;
         field_940[i] = new T4920Per(DA_4F4920(), this, x, y, 0x8a, 5, color);
         field_940[i]->slot_05(0);
         field_940[i]->M_4A1E50(1, 0);
     }
-    if (g_6645c4->Get9A9_4217B0() || g_664520->IsHost_42D490()) {
+    if (g_game_6645c4->Get9A9_4217B0() || g_comm_handler_664520->IsHost_42D490()) {
         if (!M_4A3D40(this, &field_a10, 0x25d2, 0, 0x20d, 0x2d, 0xc8, 0x25, 0, 0, 0))
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_a10, 0x75fc, -1);
@@ -495,7 +495,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A4830(this, &field_a1c[i], g_662be0, 0x20d, i * 0x14 + 0x53, 0xdc, 0x14, 0xb, 0, 0, 0))
             return;
     }
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (!M_4A4570(this, &field_a04, 0x25d7, 0x23, 0x11b, 0x64, 0x14, 4, 0, 1, 0))
             return;
         if (!M_4A4830(this, &field_a08, g_662be0, 0x23, 0x12f, 0x1c4, 0x88, 0xa, 0, 0, 0))
@@ -512,7 +512,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         field_a08->Clear_4BD5E0();
     }
     field_d34 = 0;
-    if (g_6645c4->Get9A9_4217B0()) {
+    if (g_game_6645c4->Get9A9_4217B0()) {
         if (!M_4A3D40(this, &field_ac8, 0x25ee, 0, 0x25, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ac8, 0x75ff, -1);
@@ -520,7 +520,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A3D40(this, &field_ad4, 0xfa2, 0, 0xd8, 0x226, 0xa4, 0x25, 0, 0, 0))
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_ad4, 0x7532, -1);
-    } else if (g_664520->IsHost_42D490()) {
+    } else if (g_comm_handler_664520->IsHost_42D490()) {
         if (!M_4A4010(this, &field_adc, 0x25, 0x1e0, 0x25, 0x25, 0, 0))
             return;
         if (!M_4A4570(this, &field_ae4, 0x25bf, 0x4f, 0x1e0, 0x96, 0x25, 0, 0, 1, 0))
@@ -536,7 +536,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
         if (!M_4A3D40(this, &field_d28, 0x25ef, 0, 0x157, 0x1ea, 0x25, 0x25, 0xb, 0, 0))
             return;
         ((TEasy_Panel*)this)->M_4A6520((TPanel*)field_d28, 0x7601, -1);
-        g_664520->SetMyReadiness_42F3E0(0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+        g_comm_handler_664520->SetMyReadiness_42F3E0(0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
     } else {
         if (!M_4A4010(this, &field_adc, 0x25, 0x1e0, 0x25, 0x25, 0, 0))
             return;
@@ -557,17 +557,17 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     ok->field_2b4 = 0;
     SetTabRing_4FC3B0();
     CreateOptionRows_4FC7D0();
-    g_664520->M_432C50(0, 0);
+    g_comm_handler_664520->M_432C50(0, 0);
     sub_4378C0(g_669558, "$$$ CHAT SCREEN: UPDATE SUMMARY");
     UpdateSummary_4FB500();
-    if (g_6645c4->Get9A9_4217B0()) {
+    if (g_game_6645c4->Get9A9_4217B0()) {
         CopyPlayerSetup_4FC490();
         M_4FAB10();
     }
-    (g_664520)->ClearReceivingFile_430A70();
-    field_d94 = g_6645c4->soundSystem_80;
-    g_664520->Set1C68_4329B0(1);
-    field_da0 = g_664520->log_160c;
+    (g_comm_handler_664520)->ClearReceivingFile_430A70();
+    field_d94 = g_game_6645c4->soundSystem_80;
+    g_comm_handler_664520->Set1C68_4329B0(1);
+    field_da0 = g_comm_handler_664520->log_160c;
     sub_4378C0(g_669558, "$$$ CHAT SCREEN: CONSTRUCTOR DONE");
 }
 #endif
@@ -593,7 +593,7 @@ TRIBE_Screen_MP_Setup* TRIBE_Screen_MP_Setup::D_4F5A90(int flags)
 // (some slots twice, as in the original), free the +0xB90 button shapes
 // and run the panel_ez screen dtor 0x4B9B50. The view base gives the
 // compiler-emitted vptr store and the EH frame.
-#include "ui/C_cluster_49F630.hpp"     // g_66EA48 panel system
+#include "ui/C_cluster_49F630.hpp"     // g_panel_system_66ea48 panel system
 class SdBase4F6080 {
 public:
     virtual void Vt_00();
@@ -698,17 +698,17 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
         player_table_d18->Destroy_4(1);
         player_table_d18 = 0;
     }
-    g_664520->AbortTransfers_431680();
-    g_664520->ClearReceivingFile_430A70();
-    g_66EA48.DestroyPanel_49F960("Game Settings Screen");
-    g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
-    if (g_6645c4->Get9AA_4217C0())
-        g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
-    g_66EA48.DestroyPanel_49F960("Select Tribe Screen");
-    g_66EA48.DestroyPanel_49F960("Kick Dialog");
-    g_66EA48.DestroyPanel_49F960("SessionCancelledOKDialog");
-    g_66EA48.DestroyPanel_49F960("OKDialog");
-    g_66EA48.DestroyPanel_49F960("YesNoDialog");
+    g_comm_handler_664520->AbortTransfers_431680();
+    g_comm_handler_664520->ClearReceivingFile_430A70();
+    g_panel_system_66ea48.DestroyPanel_49F960("Game Settings Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
+    if (g_game_6645c4->Get9AA_4217C0())
+        g_panel_system_66ea48.DestroyPanel_49F960("Select Scenario Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Select Tribe Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Kick Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("SessionCancelledOKDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("OKDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
     Destroy_4A2120(&title_7f8);
     Destroy_4A2120(&field_7fc);
     Destroy_4A2120(&field_800);
@@ -805,7 +805,7 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
 MATCH_FUNC(0x4F6B70)
 void TRIBE_Screen_MP_Setup::StopCountdown_4F6B70(int a)
 {
-    if (g_664520->IsHost_42D490() && countdown_end_dac) {
+    if (g_comm_handler_664520->IsHost_42D490() && countdown_end_dac) {
         ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
         UpdateControls_4FE3B0(0);
         if (a == 1)
@@ -830,10 +830,10 @@ MATCH_FUNC(0x4F6BE0)
 void TRIBE_Screen_MP_Setup::Countdown_4F6BE0(int code)
 {
     T4F6BE0Msg msg;
-    sub_4378C0(g_664520->log_160c, 1, "Sending countdown message: secstillstart", code);
+    sub_4378C0(g_comm_handler_664520->log_160c, 1, "Sending countdown message: secstillstart", code);
     msg.type_01 = 0x37;
     msg.code_08 = code;
-    g_664520->SendGameMessage_4332E0(&msg, -1);
+    g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
     if (code == 10 || code == 5 || code == 1 || code == 0x29a)
         ShowCountdown_4F9520(code);
 }
@@ -868,17 +868,17 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
     if (who) {
         if (who->Get_4A2060()
             && !strcmp((char*)who->Get_4A2060(), "IPDialog")) {
-            g_66EA48.DestroyPanel_49F960("IPDialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("IPDialog");
             RefreshPlayers_4FAB10();
             return 1;
         }
         if (who == start_btn_ac8 && code == 1) {
-            if (g_6645c4->Get9AA_4217C0()) {
-                if (g_664520->IsHost_42D490())
-                    g_6645c4->playerProfile_1C->ReadSetup2_465120();
+            if (g_game_6645c4->Get9AA_4217C0()) {
+                if (g_comm_handler_664520->IsHost_42D490())
+                    g_game_6645c4->playerProfile_1C->ReadSetup2_465120();
             } else {
-                TSound_Driver* snd = g_6645c4->soundManager_90;
-                void* mus = g_6645c4->soundSystem_80;
+                TSound_Driver* snd = g_game_6645c4->soundManager_90;
+                void* mus = g_game_6645c4->soundSystem_80;
                 if (snd || mus) {
                     int vol = -10000;
                     if (mus)
@@ -893,26 +893,26 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                         return 1;
                     }
                 }
-                if (!g_6645c4->Get928_421760())
-                    g_6645c4->playerProfile_1C->ReadSetup_465100();
+                if (!g_game_6645c4->Get928_421760())
+                    g_game_6645c4->playerProfile_1C->ReadSetup_465100();
             }
             music_pending_7e4 = 0;
-            if (!LaunchCheck_4F8000(1) && g_664520->IsHost_42D490())
+            if (!LaunchCheck_4F8000(1) && g_comm_handler_664520->IsHost_42D490())
                 ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
             return 1;
         }
         if (who == ready_btn_adc && code == 1) {
-            if (!field_d9c && (g_664520->IsSending_431750() || g_664520->IsReceiving_431740())) {
+            if (!field_d9c && (g_comm_handler_664520->IsSending_431750() || g_comm_handler_664520->IsReceiving_431740())) {
                 UpdateControls_4FE3B0(0);
                 field_d9c = 1;
             }
             if (((TButtonPanel*)ready_btn_adc)->GetState_4AF9F0()) {
-                if (g_664520->IsReceiving_431740() || g_664520->IsSending_431750()) {
+                if (g_comm_handler_664520->IsReceiving_431740() || g_comm_handler_664520->IsSending_431750()) {
                     ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     MessageBox_4A5D40(GetString_4A2180(0x263b), 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
-                if (g_664520->field_475c) {
+                if (g_comm_handler_664520->field_475c) {
                     ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                     MessageBoxId_4A5CE0(0x3341, 0, 0x1c2, 0x64, 1);
                     return 1;
@@ -922,31 +922,31 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     MessageBox_4A5D40(GetString_4A2180(0x2f50), 0, 0x1c2, 0x64, 1);
                     return 1;
                 }
-                if (!((RGE_Action_Bird*)g_664520)->M_409A10() && !g_664520->Get26A4_432B50()) {
+                if (!((RGE_Action_Bird*)g_comm_handler_664520)->M_409A10() && !g_comm_handler_664520->Get26A4_432B50()) {
                     sub_4378C0(g_669558, "$$$ SELECTED I'M READY");
-                    if (g_664520->IsHost_42D490()) {
+                    if (g_comm_handler_664520->IsHost_42D490()) {
                         StoreSettings_4FED00();
-                        g_664520->SetMyReadiness_42F3E0(1, 0, 0, 0, 0, 0, 0, 0, 0, 1);
+                        g_comm_handler_664520->SetMyReadiness_42F3E0(1, 0, 0, 0, 0, 0, 0, 0, 0, 1);
                     } else {
-                        if ((unsigned char)g_6645c4->Get_421880(0) != g_64d4ac) {
+                        if ((unsigned char)g_game_6645c4->Get_421880(0) != g_64d4ac) {
                             ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
                             MessageBox_4A5D40(GetString_4A2180(0x25e3), 0, 0x1c2, 0x64, 1);
                             return 1;
                         }
-                        int me = g_664520->GetMe_42D470() - 1;
+                        int me = g_comm_handler_664520->GetMe_42D470() - 1;
                         sub_4378C0(g_669558, "$$$ SAVING MYCIV & MYTEAM");
                         my_civ_bac = civ_drop_9c0[me]->M_4B2A90();
                         field_bb0 = field_9e0[me]->M_4B2A90();
                         my_color_bb4 = color_btn_960[me]->GetNotifyId1_4AFA00();
                         my_team_bb8 = team_btn_980[me]->GetState_4AF9F0() + 1;
-                        if (g_6645c4->Get928_421760()) {
+                        if (g_game_6645c4->Get928_421760()) {
                             char name[260];
-                            sub_5FCE14(name, "%s.scn", g_6645c4->Ptr9A9_4217A0());
-                            field_bbc = g_6645c4->M_4221E0(name);
+                            sub_5FCE14(name, "%s.scn", g_game_6645c4->Ptr9A9_4217A0());
+                            field_bbc = g_game_6645c4->M_4221E0(name);
                         } else {
                             field_bbc = 0;
                         }
-                        g_664520->SetMyReadiness_42F3E0(1, my_civ_bac, field_bb0 + 1, g_6645c4->CheckCD_41F0C0(0) + 1,
+                        g_comm_handler_664520->SetMyReadiness_42F3E0(1, my_civ_bac, field_bb0 + 1, g_game_6645c4->CheckCD_41F0C0(0) + 1,
                                            my_color_bb4, my_team_bb8, field_bbc, g_64d4ac, 0, 0xe);
                     }
                     if (chat_input_a00 && chat_input_a00->active_6c)
@@ -956,7 +956,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     UpdateControls_4FE3B0(0);
                 } else {
                     ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
-                    if (((RGE_Action_Bird*)g_664520)->M_409A10())
+                    if (((RGE_Action_Bird*)g_comm_handler_664520)->M_409A10())
                         MessageBox_4A5D40(GetString_4A2180(0x25f4), 0, 0x1c2, 0x64, 1);
                     else
                         MessageBox_4A5D40(GetString_4A2180(0x25f5), 0, 0x1c2, 0x64, 1);
@@ -964,8 +964,8 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                 }
             } else {
                 sub_4378C0(g_669558, "$$$ SELECTED NOT READY");
-                int n = g_664520->IsHost_42D490() ? 0 : g_6645c4->CheckCD_41F0C0(0) + 1;
-                g_664520->SetMyReadiness_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
+                int n = g_comm_handler_664520->IsHost_42D490() ? 0 : g_game_6645c4->CheckCD_41F0C0(0) + 1;
+                g_comm_handler_664520->SetMyReadiness_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
                 if (chat_input_a00 && chat_input_a00->active_6c)
                     SetCurrChild_4A1DD0(chat_input_a00);
                 ready_d34 = 0;
@@ -973,10 +973,10 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             }
             StopCountdown_4F6B70(1);
             tech_tree_btn_d2c->SetDisabled_4AF980(ready_d34);
-            if (g_664520->IsHost_42D490()) {
+            if (g_comm_handler_664520->IsHost_42D490()) {
                 ((TButtonPanel*)settings_btn_a10)->SetDisabled_4AF980(ready_d34);
                 ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(ready_d34 == 0);
-                g_6645c4->slot_019();
+                g_game_6645c4->slot_019();
                 settings_dirty_d88 = 0;
             }
             return 1;
@@ -986,34 +986,34 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             return 1;
         }
         if (who == close_btn_ae0 && code == 1) {
-            if (g_6645c4->Get9AA_4217C0()) {
-                if (g_664520->IsHost_42D490())
-                    g_6645c4->playerProfile_1C->ReadSetup2_465120();
-            } else if (!g_6645c4->Get928_421760()) {
-                g_6645c4->playerProfile_1C->ReadSetup_465100();
+            if (g_game_6645c4->Get9AA_4217C0()) {
+                if (g_comm_handler_664520->IsHost_42D490())
+                    g_game_6645c4->playerProfile_1C->ReadSetup2_465120();
+            } else if (!g_game_6645c4->Get928_421760()) {
+                g_game_6645c4->playerProfile_1C->ReadSetup_465100();
             }
-            if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-                g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-                g_6645c4->soundManager_90->Release_521470(sound_b9c);
+            if (g_game_6645c4->soundManager_90 && g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+                g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+                g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
             }
-            g_664520->SendHostExit_42A990();
-            g_6645c4->M_41F5F0();
+            g_comm_handler_664520->SendHostExit_42A990();
+            g_game_6645c4->M_41F5F0();
             return 1;
         }
         if (who == cancel_btn_ad4 && code == 1) {
-            if (g_6645c4->Get9AA_4217C0()) {
-                if (g_664520->IsHost_42D490())
-                    g_6645c4->playerProfile_1C->ReadSetup2_465120();
-            } else if (!g_6645c4->Get928_421760()) {
-                g_6645c4->playerProfile_1C->ReadSetup_465100();
+            if (g_game_6645c4->Get9AA_4217C0()) {
+                if (g_comm_handler_664520->IsHost_42D490())
+                    g_game_6645c4->playerProfile_1C->ReadSetup2_465120();
+            } else if (!g_game_6645c4->Get928_421760()) {
+                g_game_6645c4->playerProfile_1C->ReadSetup_465100();
             }
-            if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-                g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-                g_6645c4->soundManager_90->Release_521470(sound_b9c);
+            if (g_game_6645c4->soundManager_90 && g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+                g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+                g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
             }
             for (int i = 0; i < 8; i++)
-                g_6645c4->SetRecord_5BB080(i, 0);
-            g_664520->SendHostExit_42A990();
+                g_game_6645c4->SetRecord_5BB080(i, 0);
+            g_comm_handler_664520->SendHostExit_42A990();
             Cancel_4F9170(0);
             return 1;
         }
@@ -1024,10 +1024,10 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
         if (who == reset_btn_d30 && code == 1)
             ResetSettings_4FDEA0();
         if (who == tech_tree_btn_d2c && code == 1) {
-            g_6645c4->Hook_421E60();
-            if (!g_6645c4->world_41C)
-                g_6645c4->CreateWorld_5B57F0();
-            int idx = g_6645c4->Get9AA_4217C0() ? g_664520->GetMe_42D470() - 1 : 0;
+            g_game_6645c4->Hook_421E60();
+            if (!g_game_6645c4->world_41C)
+                g_game_6645c4->CreateWorld_5B57F0();
+            int idx = g_game_6645c4->Get9AA_4217C0() ? g_comm_handler_664520->GetMe_42D470() - 1 : 0;
             int civ = civ_drop_9c0[idx]->M_4B2A90();
             if (civ == 30)
                 civ = 1;
@@ -1035,7 +1035,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             T6258TechTree* t = new T6258TechTree(this, 0, c);
             if (t) {
                 if (!t->field_dc) {
-                    g_66EA48.SetCurrentPanel_49F770("One Button Tech Tree Screen", 0);
+                    g_panel_system_66ea48.SetCurrentPanel_49F770("One Button Tech Tree Screen", 0);
                     return 1;
                 }
                 t->Destroy_00(1);
@@ -1045,31 +1045,31 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
         if (code == 1 || code == 4) {
             for (int i = 0; i < 8; i++) {
                 if (who == color_btn_960[i]) {
-                    g_6645c4->Set_5BB000(i, color_btn_960[i]->GetNotifyId1_4AFA00());
-                    if (g_6645c4->Get9AA_4217C0()) {
-                        if (g_664520->IsHost_42D490())
-                            g_6645c4->slot_019();
+                    g_game_6645c4->Set_5BB000(i, color_btn_960[i]->GetNotifyId1_4AFA00());
+                    if (g_game_6645c4->Get9AA_4217C0()) {
+                        if (g_comm_handler_664520->IsHost_42D490())
+                            g_game_6645c4->slot_019();
                         else
                             my_color_bb4 = color_btn_960[i]->GetNotifyId1_4AFA00();
                     }
                     T6258Msg msg;
                     msg.cmd_1 = 0x35;
                     msg.value_8 = color_btn_960[i]->GetNotifyId1_4AFA00();
-                    g_664520->SendGameMessage_4332E0(&msg, -1);
+                    g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
                     return 1;
                 }
                 if (who == team_btn_980[i]) {
-                    g_6645c4->Set_421C30(i, team_btn_980[i]->GetState_4AF9F0() + 1);
-                    if (g_6645c4->Get9AA_4217C0()) {
-                        if (g_664520->IsHost_42D490())
-                            g_6645c4->slot_019();
+                    g_game_6645c4->Set_421C30(i, team_btn_980[i]->GetState_4AF9F0() + 1);
+                    if (g_game_6645c4->Get9AA_4217C0()) {
+                        if (g_comm_handler_664520->IsHost_42D490())
+                            g_game_6645c4->slot_019();
                         else
                             my_team_bb8 = team_btn_980[i]->GetState_4AF9F0() + 1;
                     }
                     T6258Msg msg;
                     msg.cmd_1 = 0x36;
                     msg.value_8 = team_btn_980[i]->GetState_4AF9F0() + 1;
-                    g_664520->SendGameMessage_4332E0(&msg, -1);
+                    g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
                     return 1;
                 }
             }
@@ -1078,14 +1078,14 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             && *((TEditPanel*)chat_input_a00)->GetText_4B32E0()) {
             if (*((TEditPanel*)chat_input_a00)->GetText_4B32E0() == ';') {
                 for (int i = 0; i < 8; i++) {
-                    if (team_btn_980[i]->GetState_4AF9F0() + 1 == team_btn_980[g_664520->GetMe_42D470() - 1]->GetState_4AF9F0() + 1)
-                        g_664524->SetChatTo_422D50(i + 1, 1);
+                    if (team_btn_980[i]->GetState_4AF9F0() + 1 == team_btn_980[g_comm_handler_664520->GetMe_42D470() - 1]->GetState_4AF9F0() + 1)
+                        g_chat_log_664524->SetChatTo_422D50(i + 1, 1);
                     else
-                        g_664524->SetChatTo_422D50(i + 1, 0);
+                        g_chat_log_664524->SetChatTo_422D50(i + 1, 0);
                 }
-                g_664520->ChatToSelected_42A630((int)((TEditPanel*)chat_input_a00)->GetText_4B32E0());
+                g_comm_handler_664520->ChatToSelected_42A630((int)((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             } else {
-                g_664520->ChatToAll_42A6A0(((TEditPanel*)chat_input_a00)->GetText_4B32E0());
+                g_comm_handler_664520->ChatToAll_42A6A0(((TEditPanel*)chat_input_a00)->GetText_4B32E0());
             }
             ((TEditPanel*)chat_input_a00)->SetText_4B3160(g_662be0);
             return 1;
@@ -1093,9 +1093,9 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
         if (who == game_type_aec && code == 0) {
             UpdateControls_4FE3B0(0);
             if (game_type_aec->M_4B2A90() == 3) {
-                g_6645c4->Hook_421E60();
+                g_game_6645c4->Hook_421E60();
                 new T6258ScnScreen;
-                g_66EA48.SetCurrentPanel_49F770("Select Scenario Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Select Scenario Screen", 0);
                 return 1;
             }
             map_type_index_b94 = game_type_aec->M_4B2A90();
@@ -1113,14 +1113,14 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             return 1;
         }
         if (who == other_players_ac0 && code == 0) {
-            g_6645c4->Set9B3_421B90(other_players_ac0->M_4B2A90());
+            g_game_6645c4->Set9B3_421B90(other_players_ac0->M_4B2A90());
             UpdateSummary_4FB500();
             return 1;
         }
         if (who->Get_4A2060()
             && !strcmp((char*)who->Get_4A2060(), "Select Scenario Screen")) {
             if (code == 1) {
-                info_text_a14->SetTextLines_FC(g_6645c4->Ptr9A9_4217A0(), 0);
+                info_text_a14->SetTextLines_FC(g_game_6645c4->Ptr9A9_4217A0(), 0);
                 map_type_index_b94 = game_type_aec->M_4B2A90();
                 StoreSettings_4FED00();
             } else if (code == 2) {
@@ -1143,31 +1143,31 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             return 1;
         }
         if (code == 1 && who == record_b84)
-            g_6645c4->Set9D0_421B60(record_b84->GetState_4AF9F0());
+            g_game_6645c4->Set9D0_421B60(record_b84->GetState_4AF9F0());
         if (who->Get_4A2060()
             && !strcmp((char*)who->Get_4A2060(), "SessionCancelledOKDialog")) {
-            g_66EA48.DestroyPanel_49F960("SessionCancelledOKDialog");
-            g_6645c4->M_41F5F0();
+            g_panel_system_66ea48.DestroyPanel_49F960("SessionCancelledOKDialog");
+            g_game_6645c4->M_41F5F0();
             return 1;
         }
         if (who->Get_4A2060()
             && !strcmp((char*)who->Get_4A2060(), "Game Settings Screen")) {
             if (code) {
                 UpdateSummary_4FB500();
-                if (!g_6645c4->Get9A9_4217B0()) {
-                    g_6645c4->slot_019();
+                if (!g_game_6645c4->Get9A9_4217B0()) {
+                    g_game_6645c4->slot_019();
                     settings_dirty_d88 = 0;
                 }
             }
-            g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("MP Setup Screen", 0);
             return 1;
         }
         if (who->Get_4A2060()
             && !strcmp((char*)who->Get_4A2060(), "Kick Dialog")) {
             if (code == 0) {
                 int sel = player_drop_9a0[kick_player_ba4 - 1]->M_4B2A90();
-                g_664520->Kick_42F940(kick_player_ba4);
-                g_664520->SetPlayerState_42D5B0(kick_player_ba4, sel);
+                g_comm_handler_664520->Kick_42F940(kick_player_ba4);
+                g_comm_handler_664520->SetPlayerState_42D5B0(kick_player_ba4, sel);
                 player_drop_9a0[kick_player_ba4 - 1]->SelectByValue_4B2810(player_drop_9a0[kick_player_ba4 - 1]->M_4B2A10(sel));
             } else {
                 player_drop_9a0[kick_player_ba4 - 1]->SelectByValue_4B2810(0);
@@ -1176,15 +1176,15 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
             return 1;
         }
         if (code == 0) {
-            for (int i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+            for (int i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
                 if (who == player_drop_9a0[i]) {
-                    if (g_6645c4->Get9AA_4217C0()) {
-                        if (player_drop_9a0[i]->M_4B29F0() > 0 && g_664520->IsHumanPlayer_42D610(i + 1))
+                    if (g_game_6645c4->Get9AA_4217C0()) {
+                        if (player_drop_9a0[i]->M_4B29F0() > 0 && g_comm_handler_664520->IsHumanPlayer_42D610(i + 1))
                             AskKick_4FC310(i + 1);
                         else
-                            g_664520->SetPlayerState_42D5B0(i + 1, player_drop_9a0[i]->M_4B2A90());
+                            g_comm_handler_664520->SetPlayerState_42D5B0(i + 1, player_drop_9a0[i]->M_4B2A90());
                     } else {
-                        g_664520->SetPlayerState_42D5B0(i + 1, player_drop_9a0[i]->M_4B2A90());
+                        g_comm_handler_664520->SetPlayerState_42D5B0(i + 1, player_drop_9a0[i]->M_4B2A90());
                         if (player_drop_9a0[i]->M_4B2A90() == 2) {
                             color_btn_960[i]->SetActive_14(1);
                             civ_drop_9c0[i]->SetActive_14(1);
@@ -1206,49 +1206,49 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                         }
                     }
                     if (player_drop_9a0[i]->M_4B2A90() == 2) {
-                        g_6645c4->SetRecord_5BB080(i, 0);
+                        g_game_6645c4->SetRecord_5BB080(i, 0);
                     } else if (player_drop_9a0[i]->M_4B2A90() == 4) {
                         if (!strcmp(player_drop_9a0[i]->GetSelectedText_4B2A50(), GetString_4A2180(0x25d3))
                             || !strcmp(player_drop_9a0[i]->GetSelectedText_4B2A50(), GetString_4A2180(0x25d6)))
-                            g_6645c4->SetRecord_5BB080(i, 0);
+                            g_game_6645c4->SetRecord_5BB080(i, 0);
                         else
-                            g_6645c4->SetRecord_5BB080(i, player_drop_9a0[i]->GetSelectedText_4B2A50()
+                            g_game_6645c4->SetRecord_5BB080(i, player_drop_9a0[i]->GetSelectedText_4B2A50()
                                                       + strlen(GetString_4A2180(0x34bd)));
                     }
                     return 1;
                 }
                 if (who == civ_drop_9c0[i]) {
-                    g_6645c4->SetByte_5BAFA0(i, civ_drop_9c0[i]->M_4B2A90());
-                    if (g_6645c4->Get9AA_4217C0()) {
-                        if (g_664520->IsHost_42D490())
-                            g_6645c4->slot_019();
+                    g_game_6645c4->SetByte_5BAFA0(i, civ_drop_9c0[i]->M_4B2A90());
+                    if (g_game_6645c4->Get9AA_4217C0()) {
+                        if (g_comm_handler_664520->IsHost_42D490())
+                            g_game_6645c4->slot_019();
                         else
                             my_civ_bac = civ_drop_9c0[i]->M_4B2A90();
                         T6258Msg msg;
                         msg.cmd_1 = 0x34;
                         msg.value_8 = civ_drop_9c0[i]->M_4B2A90();
-                        g_664520->SendGameMessage_4332E0(&msg, -1);
+                        g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
                         return 1;
                     }
                     return 1;
                 }
                 if (who == field_9e0[i]) {
-                    if (g_6645c4->Get9AA_4217C0()) {
-                        g_6645c4->SetInt_5BAFD0(i, field_9e0[i]->M_4B2A90());
-                        if (g_664520->IsHost_42D490()) {
-                            g_6645c4->slot_019();
+                    if (g_game_6645c4->Get9AA_4217C0()) {
+                        g_game_6645c4->SetInt_5BAFD0(i, field_9e0[i]->M_4B2A90());
+                        if (g_comm_handler_664520->IsHost_42D490()) {
+                            g_game_6645c4->slot_019();
                             return 1;
                         }
                         field_bb0 = field_9e0[i]->M_4B2A90();
                         return 1;
                     }
-                    g_6645c4->SetInt_5BAFD0(0, field_9e0[0]->M_4B2A90());
+                    g_game_6645c4->SetInt_5BAFD0(0, field_9e0[0]->M_4B2A90());
                     int n = 1;
                     for (int j = 0; j < 8; j++) {
-                        if (j != g_6645c4->Get_5BAFC0(0) && player_table_d18->Get_4CEDC0(j)) {
-                            g_6645c4->SetInt_5BAFD0(n, j);
+                        if (j != g_game_6645c4->Get_5BAFC0(0) && player_table_d18->Get_4CEDC0(j)) {
+                            g_game_6645c4->SetInt_5BAFD0(n, j);
                             n++;
-                            if (n >= g_6645c4->Get9B3_4219F0())
+                            if (n >= g_game_6645c4->Get9B3_4219F0())
                                 break;
                         }
                     }
@@ -1295,35 +1295,35 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
     int k;
     int st;
     for (i = 1; i < 9; i++)
-        g_664524->SetChatTo_422D50(i, 1);
-    if (g_6645c4->Get9A9_4217B0())
+        g_chat_log_664524->SetChatTo_422D50(i, 1);
+    if (g_game_6645c4->Get9A9_4217B0())
         StoreSettings_4FED00();
     int has4;
     has4 = 0;
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); ) {
         i++;
-        if (g_664520->PlayerState_42D580(i) == 4) {
+        if (g_comm_handler_664520->PlayerState_42D580(i) == 4) {
             has4 = 1;
             break;
         }
     }
-    if (g_6645c4->Get9AA_4217C0()) {
-        if (!g_664520->IsHost_42D490())
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (!g_comm_handler_664520->IsHost_42D490())
             goto fail;
-        if (!g_664520->AllReady_42F680()) {
+        if (!g_comm_handler_664520->AllReady_42F680()) {
             MessageBoxId_4A5CE0(0x25c1, 0, 0x1c2, 0x64, 1);
             return 0;
         }
-        if (has4 && g_6645c4->IsZero928_421770()
-            && (g_6645c4->Get_5BAEA0() == 0x15 || g_6645c4->Get_5BAEA0() == 0xf)) {
+        if (has4 && g_game_6645c4->IsZero928_421770()
+            && (g_game_6645c4->Get_5BAEA0() == 0x15 || g_game_6645c4->Get_5BAEA0() == 0xf)) {
             MessageBoxId_4A5CE0(0x9cf, 0, 0x1c2, 0x64, 1);
             return 0;
         }
-        if (g_6645c4->Get928_421760()) {
+        if (g_game_6645c4->Get928_421760()) {
             for (i = 0; i < 8; i++) {
-                if (i + 1 != g_664520->GetMe_42D470() && g_664520->PlayerState_42D580(i + 1) == 2
+                if (i + 1 != g_comm_handler_664520->GetMe_42D470() && g_comm_handler_664520->PlayerState_42D580(i + 1) == 2
                     && field_d40[i] != field_bbc) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_664520->PlayerName_42DB70(i + 1));
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_comm_handler_664520->PlayerName_42DB70(i + 1));
                     M_4A5D40_alias(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
@@ -1331,50 +1331,50 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
         }
         {
             for (i = 0; i < 8; i++) {
-                if (i + 1 != g_664520->GetMe_42D470() && g_664520->PlayerState_42D580(i + 1) == 2
-                    && (unsigned char)g_6645c4->Get_421880(i) != g_64d4ac) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e2), (int)g_664520->PlayerName_42DB70(i + 1));
+                if (i + 1 != g_comm_handler_664520->GetMe_42D470() && g_comm_handler_664520->PlayerState_42D580(i + 1) == 2
+                    && (unsigned char)g_game_6645c4->Get_421880(i) != g_64d4ac) {
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e2), (int)g_comm_handler_664520->PlayerName_42DB70(i + 1));
                     MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
             }
         }
     }
-    if (g_6645c4->Get928_421760() && !player_table_d18) {
+    if (g_game_6645c4->Get928_421760() && !player_table_d18) {
         MessageBoxId_4A5CE0(0x25c2, 0, 0x1c2, 0x64, 1);
         return 0;
     }
-    if (g_6645c4->Get9AA_4217C0() && g_6645c4->Get928_421760()) {
+    if (g_game_6645c4->Get9AA_4217C0() && g_game_6645c4->Get928_421760()) {
         k = 0;
         for (i = 0; i < 8; i++) {
-            st = g_664520->PlayerState_42D580(i + 1);
+            st = g_comm_handler_664520->PlayerState_42D580(i + 1);
             if (st == 2 || st == 4) {
-                g_6645c4->SetInt_5BAFD0(i, field_9e0[0]->M_4B2AB0(k));
+                g_game_6645c4->SetInt_5BAFD0(i, field_9e0[0]->M_4B2AB0(k));
                 k++;
                 if (k >= field_9e0[0]->list_100->GetLineCount_4BCE40())
                     k = 0;
             }
         }
     }
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         for (i = 0; i < 8; i++)
             used[i] = 0;
         teams = 0;
-        for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-            st = g_664520->PlayerState_42D580(i + 1);
+        for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+            st = g_comm_handler_664520->PlayerState_42D580(i + 1);
             if (st == 2) {
-                if (!used[g_6645c4->Get_5BAFF0(i) - 1]) {
+                if (!used[g_game_6645c4->Get_5BAFF0(i) - 1]) {
                     teams++;
-                    used[g_6645c4->Get_5BAFF0(i) - 1] = 1;
+                    used[g_game_6645c4->Get_5BAFF0(i) - 1] = 1;
                 }
             } else if (st == 4)
                 teams++;
         }
-        if (g_6645c4->Get928_421760()) {
+        if (g_game_6645c4->Get928_421760()) {
             for (i = 0; i < 8; i++) {
-                if (i + 1 != g_664520->GetMe_42D470() && g_664520->PlayerState_42D580(i + 1) == 2
+                if (i + 1 != g_comm_handler_664520->GetMe_42D470() && g_comm_handler_664520->PlayerState_42D580(i + 1) == 2
                     && field_d40[i] != field_bbc) {
-                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_664520->PlayerName_42DB70(i + 1));
+                    ((Sprintf3_4F8000)sub_5FCE14)(text, GetString_4A2180(0x25e1), (int)g_comm_handler_664520->PlayerName_42DB70(i + 1));
                     MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                     return 0;
                 }
@@ -1382,20 +1382,20 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
         }
         if (teams < 2)
             goto few;
-        if (g_6645c4->Get928_421760() && teams > player_count_ba8) {
+        if (g_game_6645c4->Get928_421760() && teams > player_count_ba8) {
             ((Sprintf3_4F8000)sub_5FCE14)(msg, GetString_4A2180(0x25c3), player_count_ba8);
             MessageBox_4A5D40(msg, 0, 0x1c2, 0x64, 1);
             return 0;
         }
-        if (g_6645c4->Get928_421760() && field_d1c && teams != player_count_ba8) {
+        if (g_game_6645c4->Get928_421760() && field_d1c && teams != player_count_ba8) {
             ((Sprintf3_4F8000)sub_5FCE14)(msg, GetString_4A2180(0x25c5), player_count_ba8);
             MessageBox_4A5D40(msg, 0, 0x1c2, 0x64, 1);
             return 0;
         }
         humans = 0;
-        for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+        for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); ) {
             i++;
-            if (g_664520->PlayerState_42D580(i) == 2)
+            if (g_comm_handler_664520->PlayerState_42D580(i) == 2)
                 humans++;
         }
         if (humans < 2) {
@@ -1404,21 +1404,21 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
         fail:
             return 0;
         }
-        g_6645c4->SetBit_421BB0(g_664520->GetMe_42D470() - 1, g_6645c4->CheckCD_41F0C0(0));
-        if (!g_6645c4->CheckCD_41F0C0(humans)) {
+        g_game_6645c4->SetBit_421BB0(g_comm_handler_664520->GetMe_42D470() - 1, g_game_6645c4->CheckCD_41F0C0(0));
+        if (!g_game_6645c4->CheckCD_41F0C0(humans)) {
             MessageBoxId_4A5CE0(0x7d9, 0, 0x1c2, 0x64, 1);
             return 0;
         }
     }
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-        if (g_664520->PlayerState_42D580(i + 1) == 4 && *g_6645c4->M_5BB060(i)) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4 && *g_game_6645c4->M_5BB060(i)) {
             if (strlen(player_drop_9a0[i]->GetSelectedText_4B2A50()) - strlen(GetString_4A2180(0x34bd)) > 30) {
                 MessageBoxId_4A5CE0(0x34bc, 0, 0x1c2, 0x64, 1);
                 return 0;
             }
         }
     }
-    if (g_6645c4->Get9AA_4217C0() && a) {
+    if (g_game_6645c4->Get9AA_4217C0() && a) {
         ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(1);
         UpdateControls_4FE3B0(1);
         countdown_end_dac = timeGetTime();
@@ -1439,9 +1439,9 @@ void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
     int humans = 0;
     int i;
     int slots[8];
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); ) {
         i++;
-        int st = g_664520->PlayerState_42D580(i);
+        int st = g_comm_handler_664520->PlayerState_42D580(i);
         if (st == 2 || st == 4)
             humans++;
     }
@@ -1455,8 +1455,8 @@ void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
     }
     if (humans > free_cnt)
         return;
-    for (int k = 0; k < g_6645c4->Get9B3_4219F0(); k++) {
-        int st = g_664520->PlayerState_42D580(k + 1);
+    for (int k = 0; k < g_game_6645c4->Get9B3_4219F0(); k++) {
+        int st = g_comm_handler_664520->PlayerState_42D580(k + 1);
         if (st == 2 || st == 4) {
             int j;
             for (j = 0; j < player_count_ba8; j++)
@@ -1476,7 +1476,7 @@ void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
                     break;
                 }
             }
-            g_6645c4->SetInt_5BAFD0(k, pick);
+            g_game_6645c4->SetInt_5BAFD0(k, pick);
             slots[pick] = k;
         }
     }
@@ -1495,7 +1495,7 @@ void TRIBE_Screen_MP_Setup::ShowIP_4F8EE0()
 {
     char text[0x400];
     char line[0x100];
-    T4F8EE0Ip* ip = new T4F8EE0Ip(g_664520);
+    T4F8EE0Ip* ip = new T4F8EE0Ip(g_comm_handler_664520);
     if (!ip)
         return;
     unsigned int n = ip->count_218;
@@ -1543,55 +1543,55 @@ MATCH_FUNC(0x4F9170)
 int TRIBE_Screen_MP_Setup::Cancel_4F9170(int a)
 {
     sub_4378C0(*(int*)pad_da0, 8, "cancelScreen()");
-    if (g_6645c4->Get9A9_4217B0()) {
-        g_6645c4->Hook_421E60();
-        if (g_6645c4->Get928_421760()) {
+    if (g_game_6645c4->Get9A9_4217B0()) {
+        g_game_6645c4->Hook_421E60();
+        if (g_game_6645c4->Get928_421760()) {
             new T6258ScnScreen;
-            g_66EA48.SetCurrentPanel_49F770("Select Scenario Screen", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Select Scenario Screen", 0);
         } else {
             new T4F9170Menu;
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
         }
-        g_66EA48.DestroyPanel_49F960("MP Setup Screen");
+        g_panel_system_66ea48.DestroyPanel_49F960("MP Setup Screen");
         return 0;
     }
-    if (g_664520->IsLobbyLaunched_42DBB0()) {
+    if (g_comm_handler_664520->IsLobbyLaunched_42DBB0()) {
         sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - lobby launched");
         if (a) {
             sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - lobbyTimeout");
             T4F9170Err* e = new T4F9170Err;
             if (e && !e->field_dc) {
                 ((S4FFE00*)e)->SetTextId_4FFE00(0x96a);
-                g_66EA48.SetCurrentPanel_49F770("Main Error Screen", 0);
-                g_66EA48.DestroyPanel_49F960("MP Setup Screen");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Main Error Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("MP Setup Screen");
                 return 0;
             }
-        } else if (!g_664520->IsHost_42D490() && !ignore_commands_da8) {
+        } else if (!g_comm_handler_664520->IsHost_42D490() && !ignore_commands_da8) {
             ignore_commands_da8 = 1;
             sub_4378C0(*(int*)pad_da0, 8, "cancelScreen() - !lobbyTimeout");
-            if ((TRIBE_Screen_MP_Setup*)g_66EA48.GetCurrentPanel_49F620() != this) {
+            if ((TRIBE_Screen_MP_Setup*)g_panel_system_66ea48.GetCurrentPanel_49F620() != this) {
                 T4F9170Err* e = new T4F9170Err;
                 if (e && !e->field_dc) {
                     ((S4FFE00*)e)->SetTextId_4FFE00(0x96a);
-                    g_66EA48.SetCurrentPanel_49F770("Main Error Screen", 0);
-                    g_66EA48.DestroyPanel_49F960("MP Setup Screen");
+                    g_panel_system_66ea48.SetCurrentPanel_49F770("Main Error Screen", 0);
+                    g_panel_system_66ea48.DestroyPanel_49F960("MP Setup Screen");
                     return 1;
                 }
             } else {
-                TEasy_Panel* cur = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
+                TEasy_Panel* cur = (TEasy_Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (cur)
                     cur->MessageBoxId_4A5CE0(0x25ca, (int)"SessionCancelledOKDialog", 0x1c2, 0x64, 1);
             }
             return 1;
         }
-        g_6645c4->M_41F5F0();
+        g_game_6645c4->M_41F5F0();
         return 0;
     }
-    g_6645c4->Hook_421E60();
-    g_664520->UnlinkToLevel_42D020(5);
+    g_game_6645c4->Hook_421E60();
+    g_comm_handler_664520->UnlinkToLevel_42D020(5);
     new T4F9170Menu;
-    g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-    g_66EA48.DestroyPanel_49F960("MP Setup Screen");
+    g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+    g_panel_system_66ea48.DestroyPanel_49F960("MP Setup Screen");
     return 0;
 }
 #endif
@@ -1626,36 +1626,36 @@ void TRIBE_Screen_MP_Setup::ShowCountdown_4F9520(int secs)
 {
     char path[260];
     char text[1024];
-    sub_4378C0(g_664520->log_160c, 5, "showCountdown() - timeTillStart %d", secs);
+    sub_4378C0(g_comm_handler_664520->log_160c, 5, "showCountdown() - timeTillStart %d", secs);
     if (secs == 0x29a) {
-        if (g_664520->IsHost_42D490())
+        if (g_comm_handler_664520->IsHost_42D490())
             ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
         UpdateControls_4FE3B0(0);
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4d));
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x2f4d));
         AddChat_4F9480((int)text, 1);
     } else if (secs == 0x29b) {
-        if (g_664520->IsHost_42D490())
+        if (g_comm_handler_664520->IsHost_42D490())
             ((TButtonPanel*)start_btn_ac8)->SetDisabled_4AF980(0);
         UpdateControls_4FE3B0(0);
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x333a));
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x333a));
         AddChat_4F9480((int)text, 1);
     } else if (secs == 10) {
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4a), secs);
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x2f4a), secs);
         AddChat_4F9480((int)text, 1);
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4e));
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x2f4e));
         AddChat_4F9480((int)text, 1);
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4f));
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x2f4f));
         AddChat_4F9480((int)text, 1);
     } else if (secs > 1) {
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4a), secs);
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x2f4a), secs);
         AddChat_4F9480((int)text, 1);
     } else {
-        sub_5FCE14(text, g_6645c4->GetStringStatic_020(0x2f4b));
+        sub_5FCE14(text, g_game_6645c4->GetStringStatic_020(0x2f4b));
         AddChat_4F9480((int)text, 1);
     }
     chat_a08->Scroll_4BBF20(7, 0, 1);
-    if ((secs == 10 || secs == -1) && g_6645c4->soundManager_90) {
-        int me = g_664520->GetMe_42D470() - 1;
+    if ((secs == 10 || secs == -1) && g_game_6645c4->soundManager_90) {
+        int me = g_comm_handler_664520->GetMe_42D470() - 1;
         if (me >= 0 && me <= 7 && civ_drop_9c0[me]) {
             if (secs == -1)
                 sub_5FCE14(path, "stream\\countdwn.mp3");
@@ -1678,9 +1678,9 @@ void TRIBE_Screen_MP_Setup::ShowCountdown_4F9520(int secs)
                 default: return;
                 }
             }
-            TSound_Driver* snd = g_6645c4->soundManager_90;
+            TSound_Driver* snd = g_game_6645c4->soundManager_90;
             sound_b9c = snd->LoadEx_521090((int)path, 1, 0, 6);
-            g_6645c4->soundManager_90->Play_5215F0(sound_b9c);
+            g_game_6645c4->soundManager_90->Play_5215F0(sound_b9c);
         }
     }
 }
@@ -1700,33 +1700,33 @@ void T4F9890::M_4F9890(int id, int player, int arg)
     switch (id) {
     case 0x17d1: {
         char* line2;
-        if (g_664520->SessionStatus_42D0D0() >= 0xd)
+        if (g_comm_handler_664520->SessionStatus_42D0D0() >= 0xd)
             return;
         i = player - 1;
         team_btn_980[i]->SetState_F4(arg - 1);
         int c = team_btn_980[i]->GetState_4AF9F0();
         team_btn_980[i]->GetText_4AFA20(c, &line1, &line2);
         team_label_920[i]->SetTextLines_FC(line1, 0);
-        g_6645c4->Set_421C30(i, team_btn_980[i]->GetState_4AF9F0() + 1);
-        SyncTeam_4FA9E0(i, g_664520->GetMe_42D470() == i + 1);
+        g_game_6645c4->Set_421C30(i, team_btn_980[i]->GetState_4AF9F0() + 1);
+        SyncTeam_4FA9E0(i, g_comm_handler_664520->GetMe_42D470() == i + 1);
         break;
     }
     case 0x17d0:
-        if (g_664520->SessionStatus_42D0D0() >= 0xd)
+        if (g_comm_handler_664520->SessionStatus_42D0D0() >= 0xd)
             return;
         i = player - 1;
         civ_drop_9c0[i]->M_4B28B0(arg);
         civ_label_880[i]->SetTextLines_FC(civ_drop_9c0[i]->GetSelectedText_4B2A50(), 0);
         color_btn_960[i]->SetRedraw_20(1);
         color_label_900[i]->SetRedraw_20(1);
-        g_6645c4->SetByte_5BAFA0(i, civ_drop_9c0[i]->M_4B2A90());
-        SyncCiv_4FAA80(i, g_664520->GetMe_42D470() == i + 1);
+        g_game_6645c4->SetByte_5BAFA0(i, civ_drop_9c0[i]->M_4B2A90());
+        SyncCiv_4FAA80(i, g_comm_handler_664520->GetMe_42D470() == i + 1);
         break;
     case 0x17cf: {
         char* line2;
         int color;
         int shadow;
-        if (g_664520->SessionStatus_42D0D0() >= 0xd)
+        if (g_comm_handler_664520->SessionStatus_42D0D0() >= 0xd)
             return;
         i = player - 1;
         color_btn_960[i]->SelectById_4AF8F0(arg);
@@ -1735,8 +1735,8 @@ void T4F9890::M_4F9890(int id, int player, int arg)
         color_btn_960[i]->GetColors_4AFA60(c, &color, &shadow);
         color_label_900[i]->SetTextLines_FC(line1, 0);
         color_label_900[i]->SetTextColors_4BBA80(color, shadow);
-        g_6645c4->Set_5BB000(i, color_btn_960[i]->GetNotifyId1_4AFA00());
-        SyncColor_4FA930(i, g_664520->GetMe_42D470() == i + 1);
+        g_game_6645c4->Set_5BB000(i, color_btn_960[i]->GetNotifyId1_4AFA00());
+        SyncColor_4FA930(i, g_comm_handler_664520->GetMe_42D470() == i + 1);
         break;
     }
     }
@@ -1752,7 +1752,7 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
 {
     if (ignore_commands_da8 == 0) {
         sub_4378C0(g_669558, "$$$ USER_COMMAND: (%d,%d)", msg, arg);
-        if (g_6645c4->Get9A9_4217B0()) {
+        if (g_game_6645c4->Get9A9_4217B0()) {
             sub_4378C0(g_669558, "$$$ Single Player!!");
             return 1;
         }
@@ -1771,13 +1771,13 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             ShowCountdown_4F9520(arg);
             return 1;
         case 0x17C7:
-            g_6645c4->Set928_421A60(1);
+            g_game_6645c4->Set928_421A60(1);
             UpdateSummary_4FB500();
             return 1;
         case 0x17AB:
-            if (g_6645c4->Get928_421760()) {
+            if (g_game_6645c4->Get928_421760()) {
                 char text[1024];
-                sub_5FCE14(text, GetString_4A2180(0x3337), g_6645c4->Ptr9A9_4217A0());
+                sub_5FCE14(text, GetString_4A2180(0x3337), g_game_6645c4->Ptr9A9_4217A0());
                 MessageBox_4A5D40(text, 0, 0x1c2, 100, 1);
                 return 1;
             }
@@ -1787,15 +1787,15 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             if (arg > 0) {
                 percent_940[arg - 1]->SetPercent_5AC1C0(0);
                 percent_940[arg - 1]->SetActive_14(0);
-                sub_4378C0(g_664520->log_160c, 3, "playerPercent[%d]->set_percentage(0)", arg - 1);
+                sub_4378C0(g_comm_handler_664520->log_160c, 3, "playerPercent[%d]->set_percentage(0)", arg - 1);
             }
             UpdateSummary_4FB500();
             return 1;
         case 0x17C9:
             if (ready_d34) {
                 sub_4378C0(g_669558, "$$$ SELECTED NOT READY");
-                int n = g_664520->IsHost_42D490() ? 0 : g_6645c4->CheckCD_41F0C0(0) + 1;
-                g_664520->SetMyReadiness_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
+                int n = g_comm_handler_664520->IsHost_42D490() ? 0 : g_game_6645c4->CheckCD_41F0C0(0) + 1;
+                g_comm_handler_664520->SetMyReadiness_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
                 if (chat_input_a00 && chat_input_a00->active_6c)
                     SetCurrChild_4A1DD0(chat_input_a00);
                 ready_d34 = 0;
@@ -1805,38 +1805,38 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             UpdateSummary_4FB500();
             return 1;
         case 0x17A8:
-            if (!field_d9c && (g_664520->IsSending_431750() || g_664520->IsReceiving_431740())) {
+            if (!field_d9c && (g_comm_handler_664520->IsSending_431750() || g_comm_handler_664520->IsReceiving_431740())) {
                 UpdateControls_4FE3B0(0);
                 RefreshPlayers_4FAB10();
                 field_d9c = 1;
             }
             if (arg > 0) {
-                int pct = g_664520->GetLoadPercent_431CD0(arg);
+                int pct = g_comm_handler_664520->GetLoadPercent_431CD0(arg);
                 if (pct != -1) {
                     percent_940[arg - 1]->SetPercent_5AC1C0(pct);
                     percent_940[arg - 1]->SetActive_14(1);
-                    sub_4378C0(g_664520->log_160c, 3, "playerPercent[%d]->set_percentage(%d)", arg - 1, pct);
+                    sub_4378C0(g_comm_handler_664520->log_160c, 3, "playerPercent[%d]->set_percentage(%d)", arg - 1, pct);
                     return 1;
                 }
                 percent_940[arg - 1]->SetPercent_5AC1C0(0);
                 percent_940[arg - 1]->SetActive_14(0);
-                sub_4378C0(g_664520->log_160c, 3, "playerPercent[%d]->set_percentage(0)", arg - 1);
+                sub_4378C0(g_comm_handler_664520->log_160c, 3, "playerPercent[%d]->set_percentage(0)", arg - 1);
                 UpdateSummary_4FB500();
                 return 1;
             }
             return 1;
         case 0x17C4:
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_SHARED_DATA_SENT (%d,%d)", msg, arg);
-            if (g_664520->IsHost_42D490()) {
-                for (int i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-                    if (g_6645c4->GetId_5BAF90(i) >= 50) {
+            if (g_comm_handler_664520->IsHost_42D490()) {
+                for (int i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+                    if (g_game_6645c4->GetId_5BAF90(i) >= 50) {
                         sub_4378C0(g_669558, "$$$ HOST RESET CIV+50");
-                        g_6645c4->SetByte_5BAFA0(i, g_6645c4->GetId_5BAF90(i) - 50);
+                        g_game_6645c4->SetByte_5BAFA0(i, g_game_6645c4->GetId_5BAF90(i) - 50);
                         settings_dirty_d88 = 1;
                     }
-                    if (g_6645c4->GetIndexed9C0_421A00(i) >= 50) {
+                    if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 50) {
                         sub_4378C0(g_669558, "$$$ HOST RESET TEAM+50");
-                        g_6645c4->Set_421C30(i, g_6645c4->GetIndexed9C0_421A00(i) - 50);
+                        g_game_6645c4->Set_421C30(i, g_game_6645c4->GetIndexed9C0_421A00(i) - 50);
                         settings_dirty_d88 = 1;
                     }
                 }
@@ -1848,82 +1848,82 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
         case 0x17AC: {
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_UPDATE_PLAYERS (%d,%d)", msg, arg);
             int changed = 0;
-            if (g_664520->IsHost_42D490() && !field_d24) {
+            if (g_comm_handler_664520->IsHost_42D490() && !field_d24) {
                 field_d24 = 1;
-                if (g_6645c4->CheckCD_41F0C0(0)) {
+                if (g_game_6645c4->CheckCD_41F0C0(0)) {
                     changed = 1;
-                    g_6645c4->SetBit_421BB0(g_664520->GetMe_42D470() - 1, 1);
+                    g_game_6645c4->SetBit_421BB0(g_comm_handler_664520->GetMe_42D470() - 1, 1);
                 }
             }
-            if (g_664520->IsHost_42D490()) {
+            if (g_comm_handler_664520->IsHost_42D490()) {
                 for (int i = 0; i < 8; i++) {
                     int player = i + 1;
-                    int state = g_664520->PlayerState_42D580(player);
-                    if (g_664520->GetMe_42D470() != player && state == 2) {
+                    int state = g_comm_handler_664520->PlayerState_42D580(player);
+                    if (g_comm_handler_664520->GetMe_42D470() != player && state == 2) {
                         int a2, civ, ready, color, team, a8, a9;
                         unsigned int a4;
-                        g_664520->GetPlayerOptions_42F540(player, &a2, &civ, &a4, &ready, &color, &team, &a8, &a9);
-                        if (civ && civ != g_6645c4->GetId_5BAF90(i)) {
-                            g_6645c4->SetByte_5BAFA0(i, civ);
+                        g_comm_handler_664520->GetPlayerOptions_42F540(player, &a2, &civ, &a4, &ready, &color, &team, &a8, &a9);
+                        if (civ && civ != g_game_6645c4->GetId_5BAF90(i)) {
+                            g_game_6645c4->SetByte_5BAFA0(i, civ);
                             changed = 1;
                         }
-                        if (a4 && a4 - 1 != g_6645c4->Get_5BAFC0(i)) {
-                            g_6645c4->SetInt_5BAFD0(i, a4 - 1);
+                        if (a4 && a4 - 1 != g_game_6645c4->Get_5BAFC0(i)) {
+                            g_game_6645c4->SetInt_5BAFD0(i, a4 - 1);
                             changed = 1;
                         }
                         if (ready) {
                             if (ready == 1) {
-                                if (g_6645c4->M_421860(i) == 1) {
-                                    g_6645c4->SetBit_421BB0(i, 0);
+                                if (g_game_6645c4->M_421860(i) == 1) {
+                                    g_game_6645c4->SetBit_421BB0(i, 0);
                                     changed = 1;
                                 }
                             } else if (ready == 2) {
-                                if (!g_6645c4->M_421860(i)) {
-                                    g_6645c4->SetBit_421BB0(i, 1);
+                                if (!g_game_6645c4->M_421860(i)) {
+                                    g_game_6645c4->SetBit_421BB0(i, 1);
                                     changed = 1;
                                 }
                             }
                         }
-                        if (color && color != g_6645c4->Get_5BAFF0(i)) {
-                            g_6645c4->Set_5BB000(i, color);
-                            sub_4378C0(g_664520->log_160c, 5, "setPlayerColor(%d, %d) - readiness", i, color);
+                        if (color && color != g_game_6645c4->Get_5BAFF0(i)) {
+                            g_game_6645c4->Set_5BB000(i, color);
+                            sub_4378C0(g_comm_handler_664520->log_160c, 5, "setPlayerColor(%d, %d) - readiness", i, color);
                             changed = 1;
                         }
-                        if (team && team != g_6645c4->GetIndexed9C0_421A00(i)) {
-                            g_6645c4->Set_421C30(i, team);
+                        if (team && team != g_game_6645c4->GetIndexed9C0_421A00(i)) {
+                            g_game_6645c4->Set_421C30(i, team);
                             changed = 1;
                         }
                         if (a8)
                             field_d40[i] = a8;
                         if (a9) {
-                            g_6645c4->M_421BD0(i, a9);
+                            g_game_6645c4->M_421BD0(i, a9);
                             changed = 1;
                         }
                     } else if (state != 2 && state != 4) {
                         reset_flags_cc8[i] = 1;
-                        if (g_6645c4->GetId_5BAF90(i) != 30) {
-                            g_6645c4->SetByte_5BAFA0(i, 30);
+                        if (g_game_6645c4->GetId_5BAF90(i) != 30) {
+                            g_game_6645c4->SetByte_5BAFA0(i, 30);
                             changed = 1;
                         }
-                        if (g_6645c4->Get_5BAFC0(i) != i) {
-                            g_6645c4->SetInt_5BAFD0(i, i);
+                        if (g_game_6645c4->Get_5BAFC0(i) != i) {
+                            g_game_6645c4->SetInt_5BAFD0(i, i);
                             changed = 1;
                         }
-                        if (g_6645c4->M_421860(i)) {
-                            g_6645c4->SetBit_421BB0(i, 0);
+                        if (g_game_6645c4->M_421860(i)) {
+                            g_game_6645c4->SetBit_421BB0(i, 0);
                             changed = 1;
                         }
-                        if (g_6645c4->Get_5BAFF0(i) != default_colors_d38[i]) {
-                            g_6645c4->Set_5BB000(i, default_colors_d38[i]);
-                            sub_4378C0(g_664520->log_160c, 5, "setPlayerColor(%d, %d) - readiness - not human", i, default_colors_d38[i]);
+                        if (g_game_6645c4->Get_5BAFF0(i) != default_colors_d38[i]) {
+                            g_game_6645c4->Set_5BB000(i, default_colors_d38[i]);
+                            sub_4378C0(g_comm_handler_664520->log_160c, 5, "setPlayerColor(%d, %d) - readiness - not human", i, default_colors_d38[i]);
                             changed = 1;
                         }
-                        if (g_6645c4->GetIndexed9C0_421A00(i) != 1) {
-                            g_6645c4->Set_421C30(i, 1);
+                        if (g_game_6645c4->GetIndexed9C0_421A00(i) != 1) {
+                            g_game_6645c4->Set_421C30(i, 1);
                             changed = 1;
                         }
-                        if ((unsigned char)g_6645c4->Get_421880(i)) {
-                            g_6645c4->M_421BD0(i, 0);
+                        if ((unsigned char)g_game_6645c4->Get_421880(i)) {
+                            g_game_6645c4->M_421BD0(i, 0);
                             changed = 1;
                         }
                         field_d40[i] = 0;
@@ -1931,7 +1931,7 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
                 }
                 if (changed) {
                     StopCountdown_4F6B70(1);
-                    g_6645c4->slot_019();
+                    g_game_6645c4->slot_019();
                     settings_dirty_d88 = 0;
                 }
             }
@@ -1945,36 +1945,36 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             return 1;
         case 0x17AE: {
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_UPDATE_PARAMS (%d,%d)", msg, arg);
-            g_6645c4->LoadOptions_050();
-            for (int i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-                if (g_6645c4->GetId_5BAF90(i) >= 50) {
+            g_game_6645c4->LoadOptions_050();
+            for (int i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+                if (g_game_6645c4->GetId_5BAF90(i) >= 50) {
                     sub_4378C0(g_669558, "$$$ CIV2>50");
-                    g_6645c4->SetByte_5BAFA0(i, g_6645c4->GetId_5BAF90(i) - 50);
-                    if (i + 1 == g_664520->GetMe_42D470()) {
+                    g_game_6645c4->SetByte_5BAFA0(i, g_game_6645c4->GetId_5BAF90(i) - 50);
+                    if (i + 1 == g_comm_handler_664520->GetMe_42D470()) {
                         my_civ_bac = 0;
                         sub_4378C0(g_669558, "$$$ RESETTING MYCIV2");
                     }
                 }
-                if (g_6645c4->GetIndexed9C0_421A00(i) >= 50) {
+                if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 50) {
                     sub_4378C0(g_669558, "$$$ TEAM2>50");
-                    g_6645c4->Set_421C30(i, g_6645c4->GetIndexed9C0_421A00(i) - 50);
-                    if (i + 1 == g_664520->GetMe_42D470()) {
+                    g_game_6645c4->Set_421C30(i, g_game_6645c4->GetIndexed9C0_421A00(i) - 50);
+                    if (i + 1 == g_comm_handler_664520->GetMe_42D470()) {
                         my_team_bb8 = 0;
                         sub_4378C0(g_669558, "$$$ RESETTING MYTEAM2");
                     }
                 }
             }
-            if (field_bb0 && strcmp(name_bc0, g_6645c4->Ptr9A9_4217A0()) != 0)
+            if (field_bb0 && strcmp(name_bc0, g_game_6645c4->Ptr9A9_4217A0()) != 0)
                 field_bb0 = -1;
             UpdateSummary_4FB500();
-            if (g_664520->IsHost_42D490())
+            if (g_comm_handler_664520->IsHost_42D490())
                 return 1;
             if (field_d24 && field_bbc == field_cc4
-                && g_664520->IsReady_42F5C0(g_664520->GetMe_42D470()) == ready_d34)
+                && g_comm_handler_664520->IsReady_42F5C0(g_comm_handler_664520->GetMe_42D470()) == ready_d34)
                 return 1;
             field_d24 = 1;
             field_cc4 = field_bbc;
-            g_664520->SetMyReadiness_42F3E0(ready_d34, 0, 0, g_6645c4->CheckCD_41F0C0(0) + 1, 0, 0,
+            g_comm_handler_664520->SetMyReadiness_42F3E0(ready_d34, 0, 0, g_game_6645c4->CheckCD_41F0C0(0) + 1, 0, 0,
                                field_bbc, g_64d4ac, 0, 0xe);
             return 1;
         }
@@ -1982,16 +1982,16 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_LAUNCH_GAME (%d,%d)", msg, arg);
             {
                 for (int i = 1; i < 9; i++)
-                    g_664524->SetChatTo_422D50(i, 1);
+                    g_chat_log_664524->SetChatTo_422D50(i, 1);
             }
-            if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-                g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-                g_6645c4->soundManager_90->Release_521470(sound_b9c);
+            if (g_game_6645c4->soundManager_90 && g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+                g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+                g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
             }
-            g_664524->M_422D40(g_664528);
-            g_664520->SetWindow_42E3D0(g_664528);
-            g_6645c4->StartGame_5B7BC0(0);
-            g_664520->ResetSaveChecksum_4266D0();
+            g_chat_log_664524->M_422D40(g_664528);
+            g_comm_handler_664520->SetWindow_42E3D0(g_664528);
+            g_game_6645c4->StartGame_5B7BC0(0);
+            g_comm_handler_664520->ResetSaveChecksum_4266D0();
             return 1;
         case 0x17B1:
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_CANCEL_GAME (%d,%d)", msg, arg);
@@ -2020,20 +2020,20 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
         case 0x17C0: {
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_PLAYER_SERVICE_ERROR (%d,%d)", msg, arg);
             char text[256];
-            sub_5FCE14(text, GetString_4A2180(0x25de), g_664520->PlayerName_42DB70(arg));
+            sub_5FCE14(text, GetString_4A2180(0x25de), g_comm_handler_664520->PlayerName_42DB70(arg));
             MessageBox_4A5D40(text, 0, 0x1c2, 100, 1);
             return 1;
         }
         case 0x17BF: {
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_BAD_VERSION (%d,%d)", msg, arg);
             char text[256];
-            sub_5FCE14(text, GetString_4A2180(0x25dd), g_664520->PlayerName_42DB70(arg));
+            sub_5FCE14(text, GetString_4A2180(0x25dd), g_comm_handler_664520->PlayerName_42DB70(arg));
             MessageBox_4A5D40(text, 0, 0x1c2, 100, 1);
             return 1;
         }
         case 0x17C2:
             sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_HOST_BUSY (%d,%d)", msg, arg);
-            if (g_664520->IsLobbyLaunched_42DBB0()) {
+            if (g_comm_handler_664520->IsLobbyLaunched_42DBB0()) {
                 Cancel_4F9170(1);
                 return 1;
             }
@@ -2062,39 +2062,39 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
 {
 #ifndef MATCHED_NATIVE
     int sent = 0;
-    g_6645c4->Get9AA_4217C0();
-    if (g_6645c4->Get9AA_4217C0() && g_664520->IsHost_42D490()) {
+    g_game_6645c4->Get9AA_4217C0();
+    if (g_game_6645c4->Get9AA_4217C0() && g_comm_handler_664520->IsHost_42D490()) {
         int changed = 0;
-        for (int p = 0; p < g_6645c4->Get9B3_4219F0(); p++) {
-            if (g_664520->IsReady_42F5C0(p + 1) && name_label_840[p]->textColor_138 == 0xff) {
-                for (int q = 0; q < g_6645c4->Get9B3_4219F0(); q++) {
-                    if (p != q && g_664520->IsReady_42F5C0(q + 1)
-                        && g_6645c4->Get_5BAFF0(q) == g_6645c4->Get_5BAFF0(p)
-                        && g_664520->PlayerState_42D580(q + 1) == 2) {
+        for (int p = 0; p < g_game_6645c4->Get9B3_4219F0(); p++) {
+            if (g_comm_handler_664520->IsReady_42F5C0(p + 1) && name_label_840[p]->textColor_138 == 0xff) {
+                for (int q = 0; q < g_game_6645c4->Get9B3_4219F0(); q++) {
+                    if (p != q && g_comm_handler_664520->IsReady_42F5C0(q + 1)
+                        && g_game_6645c4->Get_5BAFF0(q) == g_game_6645c4->Get_5BAFF0(p)
+                        && g_comm_handler_664520->PlayerState_42D580(q + 1) == 2) {
                         ((Log4Fn_4FAB10)sub_4378C0)(g_669558, "$$$ SETTING CIV/TEAM+50 (%d,%d)", p, q);
-                        g_6645c4->SetByte_5BAFA0(q, g_6645c4->GetId_5BAF90(p) + 0x32);
-                        g_6645c4->Set_421C30(q, g_6645c4->GetIndexed9C0_421A00(p) + 0x32);
+                        g_game_6645c4->SetByte_5BAFA0(q, g_game_6645c4->GetId_5BAF90(p) + 0x32);
+                        g_game_6645c4->Set_421C30(q, g_game_6645c4->GetIndexed9C0_421A00(p) + 0x32);
                         changed = 1;
                     }
                 }
             }
         }
         if (changed) {
-            g_6645c4->slot_019();
+            g_game_6645c4->slot_019();
             settings_dirty_d88 = 0;
             StopCountdown_4F6B70(1);
         }
     }
 
     int i;
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
         int type;
         int isLocal;
-        if (g_6645c4->Get9AA_4217C0()) {
-            type = g_664520->PlayerState_42D580(i + 1);
+        if (g_game_6645c4->Get9AA_4217C0()) {
+            type = g_comm_handler_664520->PlayerState_42D580(i + 1);
             if (type != 2)
                 percent_940[i]->SetPercent_5AC1C0(0);
-            isLocal = g_664520->GetMe_42D470() == i + 1;
+            isLocal = g_comm_handler_664520->GetMe_42D470() == i + 1;
         } else if (i == 0 && !player_drop_9a0[0]->M_4B29F0()) {
             type = 2;
             isLocal = 1;
@@ -2103,9 +2103,9 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
             isLocal = 0;
         }
 
-        if (g_6645c4->Get9AA_4217C0() && type == 2) {
-            cd_label_8c0[i]->SetActive_14(g_6645c4->M_421860(i));
-            field_8e0[i]->SetTextLines_FC((char*)g_6645c4->M_4218A0(i), 0);
+        if (g_game_6645c4->Get9AA_4217C0() && type == 2) {
+            cd_label_8c0[i]->SetActive_14(g_game_6645c4->M_421860(i));
+            field_8e0[i]->SetTextLines_FC((char*)g_game_6645c4->M_4218A0(i), 0);
             field_8e0[i]->SetActive_14(1);
         } else {
             cd_label_8c0[i]->SetActive_14(0);
@@ -2118,43 +2118,43 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
         else
             fresh = 0;
 
-        if (i == 0 || !g_6645c4->Get9AA_4217C0() || isLocal || type != 2
-            || g_664520->IsReady_42F5C0(i + 1) || fresh)
+        if (i == 0 || !g_game_6645c4->Get9AA_4217C0() || isLocal || type != 2
+            || g_comm_handler_664520->IsReady_42F5C0(i + 1) || fresh)
             SyncColor_4FA930(i, isLocal);
         color_btn_960[i]->SetActive_14(0);
         color_label_900[i]->SetActive_14(0);
-        if ((g_6645c4->Get9AA_4217C0() && isLocal && !ready_d34)
-            || (g_6645c4->Get9A9_4217B0() && isLocal && selectable_count_d20 > 1)) {
+        if ((g_game_6645c4->Get9AA_4217C0() && isLocal && !ready_d34)
+            || (g_game_6645c4->Get9A9_4217B0() && isLocal && selectable_count_d20 > 1)) {
             color_btn_960[i]->SetActive_14(1);
             color_btn_960[i]->SetDisabled_4AF980(0);
         } else if (type == 2) {
             color_label_900[i]->SetActive_14(1);
         }
-        if (g_6645c4->Get9A9_4217B0()) {
+        if (g_game_6645c4->Get9A9_4217B0()) {
             if (type == 4)
                 color_label_900[i]->SetActive_14(0);
             else if (color_btn_960[i]->active_6c == 0)
                 color_label_900[i]->SetActive_14(1);
         }
 
-        if (i == 0 || !g_6645c4->Get9AA_4217C0() || isLocal || type != 2
-            || g_664520->IsReady_42F5C0(i + 1) || fresh)
+        if (i == 0 || !g_game_6645c4->Get9AA_4217C0() || isLocal || type != 2
+            || g_comm_handler_664520->IsReady_42F5C0(i + 1) || fresh)
             SyncTeam_4FA9E0(i, isLocal);
         team_btn_980[i]->SetActive_14(0);
         team_label_920[i]->SetActive_14(0);
-        if ((g_6645c4->Get9AA_4217C0()
+        if ((g_game_6645c4->Get9AA_4217C0()
              && ((isLocal && !ready_d34)
-                 || (g_664520->IsHost_42D490() && type == 4 && !ready_d34)))
-            || (g_6645c4->Get9A9_4217B0() && (isLocal || type == 4))) {
+                 || (g_comm_handler_664520->IsHost_42D490() && type == 4 && !ready_d34)))
+            || (g_game_6645c4->Get9A9_4217B0() && (isLocal || type == 4))) {
             team_btn_980[i]->SetActive_14(1);
             team_btn_980[i]->SetDisabled_4AF980(0);
         } else if (type == 2 || type == 4) {
             team_label_920[i]->SetActive_14(1);
         }
 
-        if (g_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9AA_4217C0()) {
             int color;
-            if (type == 2 && !g_664520->IsReady_42F5C0(i + 1))
+            if (type == 2 && !g_comm_handler_664520->IsReady_42F5C0(i + 1))
                 color = 0xff;
             else
                 color = 0xff00;
@@ -2162,49 +2162,49 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
             name_label_840[i]->SetTextColors_4BBA80(color, 0);
         }
 
-        if (g_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9AA_4217C0()) {
             if (!sent && type == 2 && player_drop_9a0[i]->M_4B2AB0(0) != 2) {
                 T6258Msg msg;
                 sent = 1;
                 msg.cmd_1 = 0x35;
                 msg.value_8 = my_color_bb4;
-                g_664520->SendGameMessage_4332E0(&msg, -1);
+                g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
             }
             if (player_drop_9a0[i]->M_4B2AB0(0) == 2)
                 player_drop_9a0[i]->M_4B29D0(0);
             if (type == 2)
-                player_drop_9a0[i]->M_4B2970(0, g_664520->PlayerName_42DB70(i + 1), type);
+                player_drop_9a0[i]->M_4B2970(0, g_comm_handler_664520->PlayerName_42DB70(i + 1), type);
             if (type != 4)
                 player_drop_9a0[i]->SelectByValue_4B2810(player_drop_9a0[i]->M_4B2A10(type));
-            else if (*g_6645c4->M_5BB060(i) == 0)
+            else if (*g_game_6645c4->M_5BB060(i) == 0)
                 player_drop_9a0[i]->SelectByValue_4B2810(player_drop_9a0[i]->M_4B2A10(4));
             else
-                player_drop_9a0[i]->SelectByText_4B2860(g_6645c4->M_5BB060(i));
+                player_drop_9a0[i]->SelectByText_4B2860(g_game_6645c4->M_5BB060(i));
             name_label_840[i]->SetTextLines_FC(player_drop_9a0[i]->GetSelectedText_4B2A50(), 0);
         } else if (isLocal == 1) {
-            name_label_840[i]->SetTextLines_FC((char*)g_6645c4->M_41CE60(), 0);
+            name_label_840[i]->SetTextLines_FC((char*)g_game_6645c4->M_41CE60(), 0);
         } else {
             name_label_840[i]->SetTextLines_FC(player_drop_9a0[i]->GetSelectedText_4B2A50(), 0);
         }
 
-        if (i == 0 || !g_6645c4->Get9AA_4217C0() || isLocal || type != 2
-            || g_664520->IsReady_42F5C0(i + 1) || fresh)
+        if (i == 0 || !g_game_6645c4->Get9AA_4217C0() || isLocal || type != 2
+            || g_comm_handler_664520->IsReady_42F5C0(i + 1) || fresh)
             SyncCiv_4FAA80(i, isLocal);
         if (field_9e0[i]->drop_state_108 != 2) {
             if (isLocal == 1 && field_bb0 != -1)
                 field_9e0[i]->SelectByValue_4B2810(field_9e0[i]->M_4B2A10(field_bb0));
             else
-                field_9e0[i]->SelectByValue_4B2810(field_9e0[i]->M_4B2A10(g_6645c4->Get_5BAFC0(i)));
+                field_9e0[i]->SelectByValue_4B2810(field_9e0[i]->M_4B2A10(g_game_6645c4->Get_5BAFC0(i)));
         }
         field_8a0[i]->SetTextLines_FC(field_9e0[i]->GetSelectedText_4B2A50(), 0);
 
-        if (g_6645c4->Get9AA_4217C0() && g_664520->IsHost_42D490() && !isLocal && !ready_d34) {
+        if (g_game_6645c4->Get9AA_4217C0() && g_comm_handler_664520->IsHost_42D490() && !isLocal && !ready_d34) {
             player_drop_9a0[i]->SetActive_14(1);
             name_label_840[i]->SetActive_14(0);
         } else {
             player_drop_9a0[i]->SetActive_14(0);
             name_label_840[i]->SetActive_14(1);
-            if (g_6645c4->Get9A9_4217B0()) {
+            if (g_game_6645c4->Get9A9_4217B0()) {
                 if ((i == 0 && player_drop_9a0[0]->M_4B26F0() < 3)
                     || (i > 0 && player_drop_9a0[i]->M_4B26F0() < 2)) {
                     player_drop_9a0[i]->SetActive_14(0);
@@ -2217,10 +2217,10 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
         }
         civ_drop_9c0[i]->SetActive_14(0);
         civ_label_880[i]->SetActive_14(0);
-        if ((g_6645c4->Get9AA_4217C0()
+        if ((g_game_6645c4->Get9AA_4217C0()
              && ((isLocal && !ready_d34)
-                 || (g_664520->IsHost_42D490() && type == 4 && !ready_d34)))
-            || (g_6645c4->Get9A9_4217B0() && (isLocal || type == 4))) {
+                 || (g_comm_handler_664520->IsHost_42D490() && type == 4 && !ready_d34)))
+            || (g_game_6645c4->Get9A9_4217B0() && (isLocal || type == 4))) {
             civ_drop_9c0[i]->SetActive_14(1);
         } else if (type == 2 || type == 4) {
             civ_label_880[i]->SetActive_14(1);
@@ -2251,7 +2251,7 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
 MATCH_FUNC(0x4FB4D0)
 void TRIBE_Screen_MP_Setup::AddChatName_4FB4D0(int a)
 {
-    AddChat_4F9480(g_664524->GetLine_422CE0(a), 0);
+    AddChat_4F9480(g_chat_log_664524->GetLine_422CE0(a), 0);
 }
 
 // 0x4FB500 — reload the scenario/player table when the scenario changed and
@@ -2263,7 +2263,7 @@ MATCH_FUNC(0x4FB500)
 void TRIBE_Screen_MP_Setup::UpdateSummary_4FB500()
 {
 #ifndef MATCHED_NATIVE
-    if (g_664520->IsSending_431750() || g_664520->IsReceiving_431740()) {
+    if (g_comm_handler_664520->IsSending_431750() || g_comm_handler_664520->IsReceiving_431740()) {
         UpdateControls_4FE3B0(0);
         field_d9c = 1;
         RefreshPlayers_4FAB10();
@@ -2278,27 +2278,27 @@ void TRIBE_Screen_MP_Setup::UpdateSummary_4FB500()
     char text[0x208];
     T6258Msg msg;
     char big[0x208];
-    if (g_6645c4->Get928_421760()) {
-        if (no_scenario_cc0 || strcmp(g_6645c4->Ptr9A9_4217A0(), name_bc0))
+    if (g_game_6645c4->Get928_421760()) {
+        if (no_scenario_cc0 || strcmp(g_game_6645c4->Ptr9A9_4217A0(), name_bc0))
             goto reload;
     } else if (!no_scenario_cc0) {
         goto reload;
     }
     if (forced) {
 reload:
-        if (g_6645c4->Get928_421760() && !g_664520->IsReceiving_431740()
-            && !g_664520->Get26A4_432B50() && !g_664520->Get352C_432CB0()) {
+        if (g_game_6645c4->Get928_421760() && !g_comm_handler_664520->IsReceiving_431740()
+            && !g_comm_handler_664520->Get26A4_432B50() && !g_comm_handler_664520->Get352C_432CB0()) {
             if (player_table_d18) {
                 ((T6258Deletable*)player_table_d18)->Destroy_4(1);
                 player_table_d18 = 0;
             }
-            sub_5FCE14(text, "%s.scn", g_6645c4->Ptr9A9_4217A0());
+            sub_5FCE14(text, "%s.scn", g_game_6645c4->Ptr9A9_4217A0());
             if (text[0] != '.')
-                player_table_d18 = (C_cluster_4CED80*)g_6645c4->LoadGame_41CB00(text, 0);
-            g_664520->M_432CC0(text);
+                player_table_d18 = (C_cluster_4CED80*)g_game_6645c4->LoadGame_41CB00(text, 0);
+            g_comm_handler_664520->M_432CC0(text);
             if (player_table_d18 == 0) {
-                g_664520->M_432C50(1, text);
-                g_6645c4->Set928_421A60(0);
+                g_comm_handler_664520->M_432C50(1, text);
+                g_game_6645c4->Set928_421A60(0);
             } else {
                 int k;
                 for (k = 0; k < 8; k++)
@@ -2311,8 +2311,8 @@ reload:
                     if (player_table_d18->Get_4CEDC0(j)) {
                         player_count_ba8++;
                         sub_5FCE14(line, "%d", j + 1);
-                        if (g_6645c4->Get9AA_4217C0()
-                            || (g_6645c4->Get9A9_4217B0() && player_table_d18->Get_4CED80(j) == 1)) {
+                        if (g_game_6645c4->Get9AA_4217C0()
+                            || (g_game_6645c4->Get9A9_4217B0() && player_table_d18->Get_4CED80(j) == 1)) {
                             selectable_count_d20++;
                             for (k = 0; k < 8; k++)
                                 field_9e0[k]->AddText_4B2910(line, j);
@@ -2327,25 +2327,25 @@ reload:
                             slot = 0;
                     } while (!player_table_d18->Get_4CEDC0(slot));
                     default_colors_d38[p] = slot + 1;
-                    g_6645c4->SetInt_5BAFD0(p, slot);
-                    g_6645c4->Set_5BB000(p, default_colors_d38[p]);
-                    ((Log5Fn_4FB500)sub_4378C0)(g_664520->log_160c, 5,
+                    g_game_6645c4->SetInt_5BAFD0(p, slot);
+                    g_game_6645c4->Set_5BB000(p, default_colors_d38[p]);
+                    ((Log5Fn_4FB500)sub_4378C0)(g_comm_handler_664520->log_160c, 5,
                         "setPlayerColor(%d, %d) - updateSummary", p, default_colors_d38[p]);
-                    g_6645c4->Set_421C30(p, 1);
+                    g_game_6645c4->Set_421C30(p, 1);
                     SyncColor_4FA930(p, 0);
                 }
-                if (!player_table_d18->Get_4CEDC0(my_color_bb4 - 1) && !g_664520->IsHost_42D490()) {
-                    my_color_bb4 = g_6645c4->Get_5BAFF0(g_664520->GetMe_42D470() - 1);
+                if (!player_table_d18->Get_4CEDC0(my_color_bb4 - 1) && !g_comm_handler_664520->IsHost_42D490()) {
+                    my_color_bb4 = g_game_6645c4->Get_5BAFF0(g_comm_handler_664520->GetMe_42D470() - 1);
                     msg.cmd_1 = 0x35;
                     msg.value_8 = my_color_bb4;
-                    g_664520->SendGameMessage_4332E0(&msg, -1);
+                    g_comm_handler_664520->SendGameMessage_4332E0(&msg, -1);
                 }
             }
-        } else if (!g_6645c4->Get928_421760()) {
-            g_664520->M_432C50(0, 0);
+        } else if (!g_game_6645c4->Get928_421760()) {
+            g_comm_handler_664520->M_432C50(0, 0);
         }
-        if (g_6645c4->IsZero928_421770() && !g_664520->IsReceiving_431740()) {
-            g_664520->M_432D30();
+        if (g_game_6645c4->IsZero928_421770() && !g_comm_handler_664520->IsReceiving_431740()) {
+            g_comm_handler_664520->M_432D30();
             for (int c = 0; c < 8; c++)
                 field_9e0[c]->Clear_4B2AD0();
             field_d1c = 0;
@@ -2354,28 +2354,28 @@ reload:
             int p;
             for (p = 0; p < 8; p++) {
                 default_colors_d38[p] = p + 1;
-                g_6645c4->SetInt_5BAFD0(p, p);
-                g_6645c4->Set_5BB000(p, default_colors_d38[p]);
-                ((Log5Fn_4FB500)sub_4378C0)(g_664520->log_160c, 5,
+                g_game_6645c4->SetInt_5BAFD0(p, p);
+                g_game_6645c4->Set_5BB000(p, default_colors_d38[p]);
+                ((Log5Fn_4FB500)sub_4378C0)(g_comm_handler_664520->log_160c, 5,
                     "setPlayerColor(%d, %d) - updateSummary", p, default_colors_d38[p]);
-                g_6645c4->Set_421C30(p, 1);
+                g_game_6645c4->Set_421C30(p, 1);
                 sub_5FCE14(line, "%d", p + 1);
                 for (int k = 0; k < 8; k++)
                     field_9e0[k]->AddText_4B2910(line, p);
             }
         }
-        if (g_6645c4->Get9A9_4217B0())
+        if (g_game_6645c4->Get9A9_4217B0())
             CopyPlayerSetup_4FC490();
-        no_scenario_cc0 = g_6645c4->IsZero928_421770();
+        no_scenario_cc0 = g_game_6645c4->IsZero928_421770();
         if (no_scenario_cc0)
             name_bc0[0] = 0;
         else
-            strcpy(name_bc0, g_6645c4->Ptr9A9_4217A0());
+            strcpy(name_bc0, g_game_6645c4->Ptr9A9_4217A0());
         for (int c = 0; c < 8; c++)
             field_d40[c] = 0;
-        if (g_6645c4->Get928_421760() && !g_664520->IsReceiving_431740()) {
-            sub_5FCE14(path, "%s.scn", g_6645c4->Ptr9A9_4217A0());
-            field_bbc = g_6645c4->M_4221E0(path);
+        if (g_game_6645c4->Get928_421760() && !g_comm_handler_664520->IsReceiving_431740()) {
+            sub_5FCE14(path, "%s.scn", g_game_6645c4->Ptr9A9_4217A0());
+            field_bbc = g_game_6645c4->M_4221E0(path);
         } else {
             field_bbc = 0;
         }
@@ -2384,21 +2384,21 @@ reload:
     int n;
     for (n = 0; n < 20; n++)
         summary_a1c[n]->SetActive_14(0);
-    if (g_6645c4->Get928_421760()) {
-        info_text_a14->SetTextLines_FC(g_6645c4->Ptr9A9_4217A0(), 0);
+    if (g_game_6645c4->Get928_421760()) {
+        info_text_a14->SetTextLines_FC(g_game_6645c4->Ptr9A9_4217A0(), 0);
         n = 3;
     } else {
-        if (g_6645c4->Get_5BB140())
+        if (g_game_6645c4->Get_5BB140())
             Hook_4A2140(0x2617, text, 0x208);
-        else if (g_6645c4->Get_5BB150())
+        else if (g_game_6645c4->Get_5BB150())
             Hook_4A2140(0x2619, text, 0x208);
         else
             Hook_4A2140(0x25b5, text, 0x208);
         info_text_a14->SetTextLines_FC(text, 0);
         n = 1;
     }
-    if (g_6645c4->IsZero928_421770()) {
-        switch (g_6645c4->Get_5BAD70()) {
+    if (g_game_6645c4->IsZero928_421770()) {
+        switch (g_game_6645c4->Get_5BAD70()) {
         case 0: strcpy(text, GetString_4A2180(0x2973)); break;
         case 1: strcpy(text, GetString_4A2180(0x2974)); break;
         case 2: strcpy(text, GetString_4A2180(0x2975)); break;
@@ -2409,11 +2409,11 @@ reload:
         sub_5FCE14(line, GetString_4A2180(0x25da), text);
         summary_a1c[n]->SetTextLines_FC(line, 0);
         n++;
-        sub_5FCE14(line, GetString_4A2180(0x25b6), g_6645c4->Get_5BAEB0());
+        sub_5FCE14(line, GetString_4A2180(0x25b6), g_game_6645c4->Get_5BAEB0());
         summary_a1c[n]->SetTextLines_FC(line, 0);
         n++;
     }
-    if (g_6645c4->Get928_421760()) {
+    if (g_game_6645c4->Get928_421760()) {
         if (field_d1c == 0 && player_count_ba8 != 2)
             sub_5FCE14(line, "%s %d - %d", GetString_4A2180(0x25b7), 2, player_count_ba8);
         else
@@ -2423,21 +2423,21 @@ reload:
     }
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    switch (g_6645c4->Get_5BAF50()) {
+    switch (g_game_6645c4->Get_5BAF50()) {
     case 1:
         strcpy(text, GetString_4A2180(0x10e1));
         sub_5FCE14(line, GetString_4A2180(0x25bc), text);
         break;
     case 7:
         strcpy(text, GetString_4A2180(0x10e9));
-        sub_5FCE14(line, GetString_4A2180(0x25be), text, g_6645c4->Get_5BAF60());
+        sub_5FCE14(line, GetString_4A2180(0x25be), text, g_game_6645c4->Get_5BAF60());
         break;
     case 8:
         strcpy(text, GetString_4A2180(0x10ea));
-        sub_5FCE14(line, GetString_4A2180(0x25be), text, g_6645c4->Get_5BAF60());
+        sub_5FCE14(line, GetString_4A2180(0x25be), text, g_game_6645c4->Get_5BAF60());
         break;
     default:
-        if (g_6645c4->IsZero928_421770())
+        if (g_game_6645c4->IsZero928_421770())
             strcpy(text, GetString_4A2180(0x10ec));
         else
             strcpy(text, GetString_4A2180(0x10e7));
@@ -2450,7 +2450,7 @@ reload:
     }
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    int v = g_6645c4->Get_5BB120();
+    int v = g_game_6645c4->Get_5BB120();
     if (v == 0)
         Hook_4A2140(0x10e7, text, 0x208);
     else if (v == 1)
@@ -2460,7 +2460,7 @@ reload:
     sub_5FCE14(line, GetString_4A2180(0x25e4), text);
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    v = g_6645c4->Get_5BB110();
+    v = g_game_6645c4->Get_5BB110();
     if (v == 0)
         Hook_4A2140(0x10e7, text, 0x208);
     else
@@ -2468,35 +2468,35 @@ reload:
     sub_5FCE14(line, GetString_4A2180(0x25e5), text);
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    g_6645c4->Get9BE_4219E0();
-    Hook_4A2140(g_6645c4->Get9BE_4219E0() + 0x2bd0, text, 0x208);
+    g_game_6645c4->Get9BE_4219E0();
+    Hook_4A2140(g_game_6645c4->Get9BE_4219E0() + 0x2bd0, text, 0x208);
     Hook_4A2140(0x25e0, line, 0x208);
     sub_5FCE14(big, line, text);
     summary_a1c[n]->SetTextLines_FC(big, 0);
     n++;
-    if (g_6645c4->Get_5BB0F0())
+    if (g_game_6645c4->Get_5BB0F0())
         Hook_4A2140(0xfa4, text, 0x208);
     else
         Hook_4A2140(0xfa3, text, 0x208);
     sub_5FCE14(line, GetString_4A2180(0x25e9), text);
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    if (g_6645c4->Get_5BAD50())
+    if (g_game_6645c4->Get_5BAD50())
         strcpy(text, GetString_4A2180(0xfa3));
     else
         strcpy(text, GetString_4A2180(0xfa4));
     sub_5FCE14(line, GetString_4A2180(0x25b8), text);
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    if (g_6645c4->Get_5BB100())
+    if (g_game_6645c4->Get_5BB100())
         Hook_4A2140(0xfa3, text, 0x208);
     else
         Hook_4A2140(0xfa4, text, 0x208);
     sub_5FCE14(line, GetString_4A2180(0x25ec), text);
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    if (g_6645c4->Get9AA_4217C0()) {
-        if (g_6645c4->Get9AE_421800())
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9AE_421800())
             strcpy(text, GetString_4A2180(0xfa3));
         else
             strcpy(text, GetString_4A2180(0xfa4));
@@ -2504,17 +2504,17 @@ reload:
         summary_a1c[n]->SetTextLines_FC(line, 0);
         n++;
     }
-    sub_5FCE14(line, GetString_4A2180(0x25f0), g_6645c4->Get_5BB160());
+    sub_5FCE14(line, GetString_4A2180(0x25f0), g_game_6645c4->Get_5BB160());
     summary_a1c[n]->SetTextLines_FC(line, 0);
     n++;
-    if (g_6645c4->Get9AA_4217C0()) {
-        if (g_6645c4->GetC9_421D50())
-            sub_5FCE14(line, GetString_4A2180(0x2643), (double)g_6645c4->Get9CC_421D20());
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->GetC9_421D50())
+            sub_5FCE14(line, GetString_4A2180(0x2643), (double)g_game_6645c4->Get9CC_421D20());
         else
-            sub_5FCE14(line, GetString_4A2180(0x2644), (double)g_6645c4->Get9CC_421D20());
+            sub_5FCE14(line, GetString_4A2180(0x2644), (double)g_game_6645c4->Get9CC_421D20());
         summary_a1c[n]->SetTextLines_FC(line, 0);
         n++;
-        if (g_6645c4->GetCA_421D60())
+        if (g_game_6645c4->GetCA_421D60())
             Hook_4A2140(0xfa4, text, 0x208);
         else
             Hook_4A2140(0xfa3, text, 0x208);
@@ -2534,7 +2534,7 @@ void TRIBE_Screen_MP_Setup::AskKick_4FC310(int player)
 {
     char buf[256];
     kick_player_ba4 = player;
-    sub_5FCE14(buf, GetString_4A2180(0x25c8), g_664520->PlayerName_42DB70(player));
+    sub_5FCE14(buf, GetString_4A2180(0x25c8), g_comm_handler_664520->PlayerName_42DB70(player));
     YesNoBox_4A5EA0(buf, "Kick Dialog", 0x1c2, 0x64);
 }
 
@@ -2545,7 +2545,7 @@ MATCH_FUNC(0x4FC370)
 void TRIBE_Screen_MP_Setup::CancelMessage_4FC370(int a)
 {
     if (!Cancel_4F9170(0)) {
-        TEasy_Panel* cur = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
+        TEasy_Panel* cur = (TEasy_Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
         if (cur)
             cur->MessageBoxId_4A5CE0(a ? 0x25c9 : 0x25ca, 0, 0x1c2, 0x64, 1);
     }
@@ -2558,7 +2558,7 @@ MATCH_FUNC(0x4FC3B0)
 void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
 {
     TPanel* list[4];
-    if (g_6645c4->Get9A9_4217B0()) {
+    if (g_game_6645c4->Get9A9_4217B0()) {
         list[0] = start_btn_ac8;
         list[1] = cancel_btn_ad4;
         list[2] = settings_btn_a10;
@@ -2587,7 +2587,7 @@ void TRIBE_Screen_MP_Setup::SetTabRing_4FC3B0()
 MATCH_FUNC(0x4FC490)
 void TRIBE_Screen_MP_Setup::CopyPlayerSetup_4FC490()
 {
-    if (g_6645c4->Get928_421760()) {
+    if (g_game_6645c4->Get928_421760()) {
         int first = -1;
         int firstCiv = -1;
         int firstColor = -1;
@@ -2595,9 +2595,9 @@ void TRIBE_Screen_MP_Setup::CopyPlayerSetup_4FC490()
             int slot = 0;
             for (int i = 0; i < 9; i++) {
                 if (player_table_d18->Get_4CEDC0(i)) {
-                    g_6645c4->SetInt_5BAFD0(slot, i);
-                    g_6645c4->SetByte_5BAFA0(slot, player_table_d18->Get_4CEDA0(i));
-                    g_6645c4->Set_5BB000(slot, i + 1);
+                    g_game_6645c4->SetInt_5BAFD0(slot, i);
+                    g_game_6645c4->SetByte_5BAFA0(slot, player_table_d18->Get_4CEDA0(i));
+                    g_game_6645c4->Set_5BB000(slot, i + 1);
                     if (player_table_d18->Get_4CED80(i) == 1 && first == -1) {
                         first = i;
                         firstCiv = player_table_d18->Get_4CEDA0(i);
@@ -2607,28 +2607,28 @@ void TRIBE_Screen_MP_Setup::CopyPlayerSetup_4FC490()
                 }
             }
         }
-        g_6645c4->Set9B3_421B90(player_count_ba8);
+        g_game_6645c4->Set9B3_421B90(player_count_ba8);
         if (first != -1) {
             for (int j = 1; j < player_count_ba8; j++) {
-                if (g_6645c4->Get_5BAFC0(j) == first) {
-                    g_6645c4->SetInt_5BAFD0(j, g_6645c4->Get_5BAFC0(0));
-                    g_6645c4->SetByte_5BAFA0(j, g_6645c4->GetId_5BAF90(0));
-                    g_6645c4->Set_5BB000(j, g_6645c4->Get_5BAFF0(0));
+                if (g_game_6645c4->Get_5BAFC0(j) == first) {
+                    g_game_6645c4->SetInt_5BAFD0(j, g_game_6645c4->Get_5BAFC0(0));
+                    g_game_6645c4->SetByte_5BAFA0(j, g_game_6645c4->GetId_5BAF90(0));
+                    g_game_6645c4->Set_5BB000(j, g_game_6645c4->Get_5BAFF0(0));
                     break;
                 }
             }
-            g_6645c4->SetInt_5BAFD0(0, first);
-            g_6645c4->SetByte_5BAFA0(0, firstCiv);
-            g_6645c4->Set_5BB000(0, firstColor);
+            g_game_6645c4->SetInt_5BAFD0(0, first);
+            g_game_6645c4->SetByte_5BAFA0(0, firstCiv);
+            g_game_6645c4->Set_5BB000(0, firstColor);
         }
     } else {
         for (int i = 0; i < 8; i++)
-            g_6645c4->Set_5BB000(i, i + 1);
+            g_game_6645c4->Set_5BB000(i, i + 1);
     }
-    g_664520->SetPlayerState_42D5B0(1, 2);
+    g_comm_handler_664520->SetPlayerState_42D5B0(1, 2);
     for (int k = 2; k <= 8; k++)
-        g_664520->SetPlayerState_42D5B0(k, 4);
-    g_664520->SetPlayerState_42D5B0(9, 0);
+        g_comm_handler_664520->SetPlayerState_42D5B0(k, 4);
+    g_comm_handler_664520->SetPlayerState_42D5B0(9, 0);
 }
 
 // 0x4FC680 — fill each of the eight colour buttons with the player numbers
@@ -2641,10 +2641,10 @@ void TRIBE_Screen_MP_Setup::FillColorButtons_4FC680()
         int i = 0;
         int n = 0;              // declared after i: VC6 zeroes esi after ebp
         for (; i < 8; i++) {
-            if (g_6645c4->Get928_421760() && player_table_d18) {
+            if (g_game_6645c4->Get928_421760() && player_table_d18) {
                 if (!player_table_d18->Get_4CEDC0(i))
                     continue;
-                if (g_6645c4->Get9A9_4217B0() && player_table_d18->Get_4CED80(i) != 1)
+                if (g_game_6645c4->Get9A9_4217B0() && player_table_d18->Get_4CED80(i) != 1)
                     continue;
             }
             char buf[16];
@@ -2685,7 +2685,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     info_text_a14->SetFrame_4BBBD0(0, bevel_colors_328[5]);
     info_text_a14->SetBevel_10C(1, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
                        bevel_colors_328[3], bevel_colors_328[4], bevel_colors_328[5]);
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &game_type_lbl_ae8, 0x34c6, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
             return;
         game_type_lbl_ae8->SetAlign_4BB9E0(0, 2);
@@ -2696,7 +2696,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
         info_text_a14->slot_07(0x1fe, y, 0x10f, 0x30);
         M_4A6520(info_text_a14, 0x7642, -1);
     } else {
-        if (g_6645c4->Get928_421760()) {
+        if (g_game_6645c4->Get928_421760()) {
             info_text_a14->slot_07(0x1fe, y, 0x10f, 0x30);
             M_4A6520(info_text_a14, 0x7642, -1);
             y += 0x3a;
@@ -2708,7 +2708,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
             return;
         M_4A6520(difficulty_b04, 0x763d, -1);
         y += 0x1d;
-        if (g_6645c4->IsZero928_421770()) {
+        if (g_game_6645c4->IsZero928_421770()) {
             if (!slot_72(this, &other_players_lbl_abc, 0x34e5, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
                 return;
             other_players_lbl_abc->SetAlign_4BB9E0(0, 2);
@@ -2718,7 +2718,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
             y += 0x1d;
         }
     }
-    if (g_6645c4->Get9AA_4217C0() || g_6645c4->IsZero928_421770()) {
+    if (g_game_6645c4->Get9AA_4217C0() || g_game_6645c4->IsZero928_421770()) {
         if (!slot_72(this, &map_type_lbl_af0, 0x34c7, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
             return;
         map_type_lbl_af0->SetAlign_4BB9E0(0, 2);
@@ -2734,7 +2734,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
         M_4A6520(map_size_afc, 0x762a, -1);
         y += 0x1d;
     }
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &difficulty_lbl_b00, 0x34c9, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
             return;
         difficulty_lbl_b00->SetAlign_4BB9E0(0, 2);
@@ -2757,7 +2757,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
         return;
     M_4A6520(population_b1c, 0x763f, -1);
     y += 0x1d;
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &game_speed_lbl_b60, 0x34cd, 0x1ea, y, 0x78, 0x18, 0xb, 0, 0, 0))
             return;
         game_speed_lbl_b60->SetAlign_4BB9E0(0, 2);
@@ -2804,7 +2804,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     score_lbl_b28->SetActive_14(0);
     score_b2c->SetActive_14(0);
     y += 0x1d;
-    int* color = (int*)g_6645c4->Font_41F6A0(0xb);
+    int* color = (int*)g_game_6645c4->Font_41F6A0(0xb);
     if (!slot_72(this, &team_together_lbl_b50, 0x34d1, 0x1ea, y, 0x78, 0x18, 0xb, 0, 1, 0))
         return;
     team_together_lbl_b50->SetAlign_4BB9E0(0, 2);
@@ -2827,7 +2827,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
         return;
     all_techs_b44->SetFont_4AF7D0(color[0], color[1], color[2]);
     M_4A6520(all_techs_b44, 0x7637, -1);
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (!slot_72(this, &lock_speed_lbl_b70, 0x34d5, 0x27e, y, 0x63, 0x18, 0xb, 0, 1, 0))
             return;
         lock_speed_lbl_b70->SetAlign_4BB9E0(0, 2);
@@ -2873,25 +2873,25 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
         game_type_aec->AddString_4B2940(0x2619, 1);
         game_type_aec->AddString_4B2940(0x2617, 2);
         game_type_aec->AddString_4B2940(0x34e4, 3);
-        if (g_6645c4->Get928_421760())
+        if (g_game_6645c4->Get928_421760())
             game_type_aec->M_4B28B0(3);
-        else if (g_6645c4->Get_5BB150())
+        else if (g_game_6645c4->Get_5BB150())
             game_type_aec->M_4B28B0(1);
-        else if (g_6645c4->Get_5BB140())
+        else if (g_game_6645c4->Get_5BB140())
             game_type_aec->M_4B28B0(2);
         else
             game_type_aec->SelectByValue_4B2810(0);
         map_type_index_b94 = game_type_aec->M_4B2A90();
     }
     if (info_text_a14)
-        info_text_a14->SetTextLines_FC(g_6645c4->Ptr9A9_4217A0(), 0);
+        info_text_a14->SetTextLines_FC(g_game_6645c4->Ptr9A9_4217A0(), 0);
     if (other_players_ac0) {
         other_players_ac0->Clear_4B2AD0();
         for (i = 2; i <= 8; i++) {
             ((Sprintf1Fn_4FD4A0)sub_5FCE14)(num1, "%d", i - 1);
             other_players_ac0->AddText_4B2910(num1, i);
         }
-        other_players_ac0->SelectByValue_4B2810(other_players_ac0->M_4B2A10(g_6645c4->Get9B3_4219F0()));
+        other_players_ac0->SelectByValue_4B2810(other_players_ac0->M_4B2A10(g_game_6645c4->Get9B3_4219F0()));
     }
     if (map_type_af4) {
         map_type_af4->Clear_4B2AD0();
@@ -2901,19 +2901,19 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
         map_type_af4->AddString_4B2940(0x2a7e, 0xc);
         map_type_af4->AddString_4B2940(0x2a7f, 0xd);
         map_type_af4->AddString_4B2940(0x2a80, 0xe);
-        if (g_6645c4->Get9AA_4217C0())
+        if (g_game_6645c4->Get9AA_4217C0())
             map_type_af4->AddString_4B2940(0x2a81, 0xf);
         map_type_af4->AddString_4B2940(0x2a82, 0x10);
         map_type_af4->AddString_4B2940(0x2a83, 0x11);
         map_type_af4->AddString_4B2940(0x2a84, 0x12);
         map_type_af4->AddString_4B2940(0x2a85, 0x13);
         map_type_af4->AddString_4B2940(0x2a86, 0x14);
-        if (g_6645c4->Get9AA_4217C0())
+        if (g_game_6645c4->Get9AA_4217C0())
             map_type_af4->AddString_4B2940(0x2a87, 0x15);
         map_type_af4->AddString_4B2940(0x2a88, 0x16);
         map_type_af4->AddString_4B2940(0x2a89, 0x17);
         map_type_af4->AddString_4B2940(0x2a8a, 0x18);
-        map_type_af4->M_4B28B0(g_6645c4->Get_5BAEA0());
+        map_type_af4->M_4B28B0(g_game_6645c4->Get_5BAEA0());
     }
     if (map_size_afc) {
         map_size_afc->Clear_4B2AD0();
@@ -2923,7 +2923,7 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
         map_size_afc->AddString_4B2940(0x2976, 3);
         map_size_afc->AddString_4B2940(0x2977, 4);
         map_size_afc->AddString_4B2940(0x2978, 5);
-        map_size_afc->SelectByValue_4B2810(map_size_afc->M_4B2A10(g_6645c4->Get_5BAD70()));
+        map_size_afc->SelectByValue_4B2810(map_size_afc->M_4B2A10(g_game_6645c4->Get_5BAD70()));
     }
     difficulty_b04->Clear_4B2AD0();
     difficulty_b04->AddString_4B2940(0x2bd4, 4);
@@ -2931,13 +2931,13 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
     difficulty_b04->AddString_4B2940(0x2bd2, 2);
     difficulty_b04->AddString_4B2940(0x2bd1, 1);
     difficulty_b04->AddString_4B2940(0x2bd0, 0);
-    difficulty_b04->M_4B28B0(g_6645c4->Get9BE_4219E0());
+    difficulty_b04->M_4B28B0(g_game_6645c4->Get9BE_4219E0());
     resources_b0c->Clear_4B2AD0();
     resources_b0c->AddString_4B2940(0x10e7, 0);
     resources_b0c->AddString_4B2940(0x2608, 1);
     resources_b0c->AddString_4B2940(0x2609, 2);
     resources_b0c->AddString_4B2940(0x260a, 3);
-    resources_b0c->SelectByValue_4B2810(resources_b0c->M_4B2A10(g_6645c4->Get_5BB110()));
+    resources_b0c->SelectByValue_4B2810(resources_b0c->M_4B2A10(g_game_6645c4->Get_5BB110()));
     start_age_b14->Clear_4B2AD0();
     start_age_b14->AddString_4B2940(0x10e7, 0);
     start_age_b14->AddString_4B2940(0x1069, 2);
@@ -2945,25 +2945,25 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
     start_age_b14->AddString_4B2940(0x106b, 4);
     start_age_b14->AddString_4B2940(0x106c, 5);
     start_age_b14->AddString_4B2940(0x106d, 6);
-    start_age_b14->SelectByValue_4B2810(start_age_b14->M_4B2A10(g_6645c4->Get_5BB120()));
+    start_age_b14->SelectByValue_4B2810(start_age_b14->M_4B2A10(g_game_6645c4->Get_5BB120()));
     reveal_map_b6c->Clear_4B2AD0();
     reveal_map_b6c->AddString_4B2940(0x261b, 0);
     reveal_map_b6c->AddString_4B2940(0x261c, 1);
     reveal_map_b6c->AddString_4B2940(0x261d, 2);
-    reveal_map_b6c->SelectByValue_4B2810(reveal_map_b6c->M_4B2A10(g_6645c4->Get_5BAD50()));
+    reveal_map_b6c->SelectByValue_4B2810(reveal_map_b6c->M_4B2A10(g_game_6645c4->Get_5BAD50()));
     population_b1c->Clear_4B2AD0();
     for (i = 0x19; i <= 0xc8; i += 0x19) {
         ((Sprintf1Fn_4FD4A0)sub_5FCE14)(num2, "%d", i);
         population_b1c->AddText_4B2910(num2, i);
     }
-    population_b1c->SelectByValue_4B2810(population_b1c->M_4B2A10(g_6645c4->Get_5BB160()));
+    population_b1c->SelectByValue_4B2810(population_b1c->M_4B2A10(g_game_6645c4->Get_5BB160()));
     if (game_speed_b64) {
         game_speed_b64->Clear_4B2AD0();
         game_speed_b64->AddString_4B2940(0x332d, 0);
         game_speed_b64->AddString_4B2940(0x332e, 1);
         game_speed_b64->AddString_4B2940(0x332f, 2);
-        float speed = g_6645c4->Get9A9_4217B0() ? g_6645c4->Get108C_421D10()
-                                                : g_6645c4->Get9CC_421D20();
+        float speed = g_game_6645c4->Get9A9_4217B0() ? g_game_6645c4->Get108C_421D10()
+                                                : g_game_6645c4->Get9CC_421D20();
         if (speed == 1.0)
             game_speed_b64->SelectByValue_4B2810(0);
         else if (speed == 1.5)
@@ -2972,7 +2972,7 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
             game_speed_b64->SelectByValue_4B2810(2);
     }
     victory_b24->Clear_4B2AD0();
-    if (g_6645c4->Get928_421760()) {
+    if (g_game_6645c4->Get928_421760()) {
         victory_b24->AddString_4B2940(0x10e7, 0);
         victory_b24->AddString_4B2940(0x10ec, 9);
     } else {
@@ -2981,7 +2981,7 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
     victory_b24->AddString_4B2940(0x10e1, 1);
     victory_b24->AddString_4B2940(0x10e9, 7);
     victory_b24->AddString_4B2940(0x10ea, 8);
-    victory_b24->SelectByValue_4B2810(victory_b24->M_4B2A10(g_6645c4->Get_5BAF50()));
+    victory_b24->SelectByValue_4B2810(victory_b24->M_4B2A10(g_game_6645c4->Get_5BAF50()));
     time_b34->Clear_4B2AD0();
     time_b34->AddString_4B2940(0x2634, 15000);
     time_b34->AddString_4B2940(0x2635, 13000);
@@ -2990,8 +2990,8 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
     time_b34->AddString_4B2940(0x2638, 7000);
     time_b34->AddString_4B2940(0x2639, 5000);
     time_b34->AddString_4B2940(0x263a, 3000);
-    if (g_6645c4->Get_5BAF50() == 7)
-        time_b34->SelectByValue_4B2810(time_b34->M_4B2A10(g_6645c4->Get_5BAF60()));
+    if (g_game_6645c4->Get_5BAF50() == 7)
+        time_b34->SelectByValue_4B2810(time_b34->M_4B2A10(g_game_6645c4->Get_5BAF60()));
     else
         time_b34->SelectByValue_4B2810(time_b34->M_4B2A10(11000));
     score_b2c->Clear_4B2AD0();
@@ -3007,23 +3007,23 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
     score_b2c->AddText_4B2910("5000", 5000);
     score_b2c->AddText_4B2910("4000", 4000);
     score_b2c->M_4B28B0(8000);
-    if (g_6645c4->Get_5BAF50() == 8)
-        score_b2c->M_4B28B0(g_6645c4->Get_5BAF60());
-    team_together_b3c->SetState_F4(!g_6645c4->Get_5BB0F0());
+    if (g_game_6645c4->Get_5BAF50() == 8)
+        score_b2c->M_4B28B0(g_game_6645c4->Get_5BAF60());
+    team_together_b3c->SetState_F4(!g_game_6645c4->Get_5BB0F0());
     if (lock_teams_b7c)
-        lock_teams_b7c->SetState_F4(g_6645c4->GetCA_421D60());
-    if (g_6645c4->Get9A9_4217B0())
-        g_6645c4->ClearC9_421D30();
+        lock_teams_b7c->SetState_F4(g_game_6645c4->GetCA_421D60());
+    if (g_game_6645c4->Get9A9_4217B0())
+        g_game_6645c4->ClearC9_421D30();
     if (lock_speed_b74)
-        lock_speed_b74->SetState_F4(g_6645c4->GetC9_421D50());
-    all_techs_b44->SetState_F4(g_6645c4->Get_5BB100());
+        lock_speed_b74->SetState_F4(g_game_6645c4->GetC9_421D50());
+    all_techs_b44->SetState_F4(g_game_6645c4->Get_5BB100());
     if (allow_cheats_b48)
-        allow_cheats_b48->SetState_F4(g_6645c4->Get9AE_421800());
+        allow_cheats_b48->SetState_F4(g_game_6645c4->Get9AE_421800());
     if (record_b84)
-        record_b84->SetState_F4(g_6645c4->Get9D0_421820());
+        record_b84->SetState_F4(g_game_6645c4->Get9D0_421820());
 }
 
-#include "game/C_global_66451C.hpp"   // g_664520
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two colour ladders apart)
 #pragma intrinsic(memset)
 
@@ -3057,60 +3057,60 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
 {
     int ready = 0;
     char flag;
-    if (g_6645c4->Get928_421760() && g_6645c4->Get_5BB0F0()) {
+    if (g_game_6645c4->Get928_421760() && g_game_6645c4->Get_5BB0F0()) {
         RandomColors_4F8D70();
-        if (g_6645c4->Get9AA_4217C0())
+        if (g_game_6645c4->Get9AA_4217C0())
             ready = 1;
     }
     flag = 0;
     int i;
     for (i = 0; i < 8; i++) {
-        int state = g_664520->PlayerState_42D580(i + 1);
+        int state = g_comm_handler_664520->PlayerState_42D580(i + 1);
         if (state == 2 || state == 4) {
-            if (g_6645c4->GetId_5BAF90(i) != 0x1e)
+            if (g_game_6645c4->GetId_5BAF90(i) != 0x1e)
                 flag = 1;
         }
     }
-    g_6645c4->Clear_5BC460();
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-        if (g_664520->PlayerState_42D580(i + 1) == 4
-            || g_664520->PlayerState_42D580(i + 1) == 2) {
-            if (g_6645c4->GetId_5BAF90(i) == 0x1e) {
+    g_game_6645c4->Clear_5BC460();
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4
+            || g_comm_handler_664520->PlayerState_42D580(i + 1) == 2) {
+            if (g_game_6645c4->GetId_5BAF90(i) == 0x1e) {
                 char dup;
                 int color;
                 for (;;) {
                     color = rand_5FCA45() % 13 + 1;
                     if (color > 13)
                         color = 1;
-                    g_6645c4->SetByte_5BAFA0(i, color);
+                    g_game_6645c4->SetByte_5BAFA0(i, color);
                     dup = 0;
                     int j;
                     for (j = 0; j < i; j++) {
                         if (flag
-                            && g_6645c4->GetIndexed9C0_421A00(i)
-                                   != g_6645c4->GetIndexed9C0_421A00(j))
+                            && g_game_6645c4->GetIndexed9C0_421A00(i)
+                                   != g_game_6645c4->GetIndexed9C0_421A00(j))
                             continue;
-                        if (g_6645c4->GetId_5BAF90(i)
-                            == g_6645c4->GetId_5BAF90(j))
+                        if (g_game_6645c4->GetId_5BAF90(i)
+                            == g_game_6645c4->GetId_5BAF90(j))
                             dup = 1;
                     }
                     if (!dup)
                         break;
                 }
             }
-            g_6645c4->SetByte2_5BB040(
-                i, g_6645c4->M_5BC3A0(g_6645c4->GetId_5BAF90(i)));
+            g_game_6645c4->SetByte2_5BB040(
+                i, g_game_6645c4->M_5BC3A0(g_game_6645c4->GetId_5BAF90(i)));
             ready = 1;
         }
     }
     int anyFour = 0;
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-        if (g_664520->PlayerState_42D580(i + 1) == 4) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4) {
             anyFour = 1;
             break;
         }
     }
-    if (g_6645c4->IsZero928_421770() && g_6645c4->Get_5BAEA0() == 0x18) {
+    if (g_game_6645c4->IsZero928_421770() && g_game_6645c4->Get_5BAEA0() == 0x18) {
         int color = 13;
         if (anyFour) {
             int rA = rand_5FCA45() % 100;
@@ -3159,36 +3159,36 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
             else if (rB < 100)
                 color = 0x17;
         }
-        g_6645c4->M_5BAEC0(color);
+        g_game_6645c4->M_5BAEC0(color);
         ready = 1;
     }
-    if (g_6645c4->Get9A9_4217B0()) {
-        int count = g_6645c4->Get9B3_4219F0();
+    if (g_game_6645c4->Get9A9_4217B0()) {
+        int count = g_game_6645c4->Get9B3_4219F0();
         if (count < 8) {
             int p = count + 1;
             do {
-                g_664520->SetPlayerState_42D5B0(p, 0);
+                g_comm_handler_664520->SetPlayerState_42D5B0(p, 0);
                 p++;
             } while (p < 9);
         }
     }
-    if (g_6645c4->Get9AA_4217C0()) {
-        for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
-            if (g_6645c4->GetId_5BAF90(i) >= 0x32) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+            if (g_game_6645c4->GetId_5BAF90(i) >= 0x32) {
                 sub_4378C0(g_669558, g_str_host_reset2_civ_50_654B3C);
-                g_6645c4->SetByte_5BAFA0(
-                    i, g_6645c4->GetId_5BAF90(i) - 0x32);
+                g_game_6645c4->SetByte_5BAFA0(
+                    i, g_game_6645c4->GetId_5BAF90(i) - 0x32);
                 ready = 1;
             }
-            if (g_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
+            if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
                 sub_4378C0(g_669558, g_str_host_reset2_team_50_654B24);
-                g_6645c4->Set_421C30(
-                    i, g_6645c4->GetIndexed9C0_421A00(i) - 0x32);
+                g_game_6645c4->Set_421C30(
+                    i, g_game_6645c4->GetIndexed9C0_421A00(i) - 0x32);
                 ready = 1;
             }
         }
     }
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         int colors[8];
         int civs[8];
         int ai[8];
@@ -3204,46 +3204,46 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
         }
         int n = 0;
         for (i = 0; i + 1 < 9; i++) {
-            int state = g_664520->PlayerState_42D580(i + 1);
+            int state = g_comm_handler_664520->PlayerState_42D580(i + 1);
             if (state == 2 || state == 4) {
-                colors[n] = g_6645c4->Get_5BAFF0(i);
-                civs[n] = g_6645c4->GetId_5BAF90(i);
-                ai[n] = g_6645c4->GetIndexed9C0_421A00(i);
+                colors[n] = g_game_6645c4->Get_5BAFF0(i);
+                civs[n] = g_game_6645c4->GetId_5BAF90(i);
+                ai[n] = g_game_6645c4->GetIndexed9C0_421A00(i);
                 n++;
             }
         }
         if (n > 0) {
             for (i = 0; i < 8; i++) {
-                g_6645c4->Set_5BB000(i, colors[i]);
-                g_6645c4->SetByte_5BAFA0(i, civs[i]);
-                g_6645c4->Set_421C30(i, ai[i]);
+                g_game_6645c4->Set_5BB000(i, colors[i]);
+                g_game_6645c4->SetByte_5BAFA0(i, civs[i]);
+                g_game_6645c4->Set_421C30(i, ai[i]);
             }
             ready = 1;
         }
     }
-    g_66EA48.DestroyPanel_49F960(g_str_status_screen_64D90C);
-    if (g_6645c4->Get9AA_4217C0()) {
-        if (g_6645c4->soundManager_90) {
-            if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-                g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-                g_6645c4->soundManager_90->Release_521470(sound_b9c);
+    g_panel_system_66ea48.DestroyPanel_49F960(g_str_status_screen_64D90C);
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->soundManager_90) {
+            if (g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+                g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+                g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
             }
         }
         if (ready || settings_dirty_d88) {
-            g_6645c4->slot_019();
+            g_game_6645c4->slot_019();
             settings_dirty_d88 = 0;
         }
-        g_664520->StartGameSession_42EE70();
-        g_664524->M_422D40(g_664528);
-        g_664520->SetWindow_42E3D0(g_664528);
+        g_comm_handler_664520->StartGameSession_42EE70();
+        g_chat_log_664524->M_422D40(g_664528);
+        g_comm_handler_664520->SetWindow_42E3D0(g_664528);
     }
-    int launched = g_6645c4->StartGame_5B7BC0(0);
+    int launched = g_game_6645c4->StartGame_5B7BC0(0);
     if (!launched) {
         MessageBoxId_4A5CE0(0x961, launched, 0x1c2, 0x64, 1);
         return 0;
     }
-    if (g_6645c4->Get9AA_4217C0())
-        g_664520->ResetSaveChecksum_4266D0();
+    if (g_game_6645c4->Get9AA_4217C0())
+        g_comm_handler_664520->ResetSaveChecksum_4266D0();
     return 1;
 }
 
@@ -3255,39 +3255,39 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
 MATCH_FUNC(0x4FDEA0)
 void TRIBE_Screen_MP_Setup::ResetSettings_4FDEA0()
 {
-    g_6645c4->Set9D0_421B60(0);
-    g_6645c4->Set9AE_421B40(0);
-    g_6645c4->M_5BAD80(1);
-    g_6645c4->M_5BAEC0(0xd);
-    g_6645c4->SetInt_5BAD60(0);
-    g_6645c4->SetInt_5BAF20(1);
-    g_6645c4->SetInt_5BAF40(1);
-    g_6645c4->Set_5BAF70(0, 0);
-    g_6645c4->SetByte_5BB170(1);
-    g_6645c4->SetByte_5BB190(0);
-    g_6645c4->SetByte_5BB1A0(0);
-    g_6645c4->SetInt_5BB1B0(0);
-    g_6645c4->SetInt_5BB1C0(0);
-    g_6645c4->SetByte_5BB1D0(0);
-    g_6645c4->SetByte_5BB200(0x4b);
-    g_6645c4->M_5BAEE0(g_662be0);
-    if (!g_6645c4->Get9AA_4217C0()) {
+    g_game_6645c4->Set9D0_421B60(0);
+    g_game_6645c4->Set9AE_421B40(0);
+    g_game_6645c4->M_5BAD80(1);
+    g_game_6645c4->M_5BAEC0(0xd);
+    g_game_6645c4->SetInt_5BAD60(0);
+    g_game_6645c4->SetInt_5BAF20(1);
+    g_game_6645c4->SetInt_5BAF40(1);
+    g_game_6645c4->Set_5BAF70(0, 0);
+    g_game_6645c4->SetByte_5BB170(1);
+    g_game_6645c4->SetByte_5BB190(0);
+    g_game_6645c4->SetByte_5BB1A0(0);
+    g_game_6645c4->SetInt_5BB1B0(0);
+    g_game_6645c4->SetInt_5BB1C0(0);
+    g_game_6645c4->SetByte_5BB1D0(0);
+    g_game_6645c4->SetByte_5BB200(0x4b);
+    g_game_6645c4->M_5BAEE0(g_662be0);
+    if (!g_game_6645c4->Get9AA_4217C0()) {
         for (int i = 0; i < 8; i++) {
-            g_6645c4->Set_421C30(i, 1);
-            g_6645c4->SetByte_5BAFA0(i, 0x1e);
+            g_game_6645c4->Set_421C30(i, 1);
+            g_game_6645c4->SetByte_5BAFA0(i, 0x1e);
         }
         color_btn_960[0]->SetState_F4(0);
-        g_6645c4->Set_5BB000(0, color_btn_960[0]->GetNotifyId1_4AFA00());
-        g_6645c4->Set9B3_421B90(3);
+        g_game_6645c4->Set_5BB000(0, color_btn_960[0]->GetNotifyId1_4AFA00());
+        g_game_6645c4->Set9B3_421B90(3);
     } else {
-        g_6645c4->Set928_421A60(0);
-        g_6645c4->M_421A80(g_662be0);
-        g_6645c4->SetByte_5BB1E0(0);
-        g_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->Set928_421A60(0);
+        g_game_6645c4->M_421A80(g_662be0);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
     }
-    g_6645c4->Set9BE_421C20(3);
-    g_6645c4->ConditionC9_421D70(0);
-    g_6645c4->ConditionCA_421D90(0);
+    g_game_6645c4->Set9BE_421C20(3);
+    g_game_6645c4->ConditionC9_421D70(0);
+    g_game_6645c4->ConditionCA_421D90(0);
     score_b2c->SetActive_14(0);
     score_lbl_b28->SetActive_14(0);
     FillOptions_4FD4A0();
@@ -3354,17 +3354,17 @@ static inline void Init4FE070(T4FF020Settings* s)
 }
 static inline int Get4FE070(T4FF020Settings* s)
 {
-    S434530* src = g_664520->lobby_15f0;
+    S434530* src = g_comm_handler_664520->lobby_15f0;
     return src->GetSettings_434530(s);
 }
 MATCH_FUNC(0x4FE070)
 void TRIBE_Screen_MP_Setup::UpdateResetButton_4FE070()
 {
     T4FF020Settings s;
-    if (g_664520->IsHost_42D490()) {
-        if (!g_664520->IsLobbyLaunched_42DBB0())
+    if (g_comm_handler_664520->IsHost_42D490()) {
+        if (!g_comm_handler_664520->IsLobbyLaunched_42DBB0())
             goto fail;
-        if (!((T4FE070Src*)(S434530*)g_664520->lobby_15f0)->field_178)
+        if (!((T4FE070Src*)(S434530*)g_comm_handler_664520->lobby_15f0)->field_178)
             goto ok;
         Init4FE070(&s);
         if (!Get4FE070(&s)) {
@@ -3394,10 +3394,10 @@ ok:
 MATCH_FUNC(0x4FE3B0)
 void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
 {
-    if (g_6645c4->Get9AA_4217C0() && (g_664520->IsSending_431750() || g_664520->IsReceiving_431740())) {
+    if (g_game_6645c4->Get9AA_4217C0() && (g_comm_handler_664520->IsSending_431750() || g_comm_handler_664520->IsReceiving_431740())) {
         if (ready_d34) {
             ((TButtonPanel*)ready_btn_adc)->SetState_F4(0);
-            g_664520->SetMyReadiness_42F3E0(0, 0, 0, g_664520->IsHost_42D490() ? 0 : g_6645c4->CheckCD_41F0C0(0) + 1,
+            g_comm_handler_664520->SetMyReadiness_42F3E0(0, 0, 0, g_comm_handler_664520->IsHost_42D490() ? 0 : g_game_6645c4->CheckCD_41F0C0(0) + 1,
                                0, 0, 0, 0, 2, 0xe);
             ready_d34 = 0;
         }
@@ -3443,7 +3443,7 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
         reset_btn_d30->SetActive_14(0);
         return;
     }
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         tech_tree_btn_d2c->SetDisabled_4AF980(ready_d34);
         game_type_aec->SetActive_14(1);
         game_type_lbl_ae8->SetActive_14(1);
@@ -3485,10 +3485,10 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
     }
 
     int v;
-    if (g_6645c4->Get9AA_4217C0())
+    if (g_game_6645c4->Get9AA_4217C0())
         v = game_type_aec->M_4B2A90() == 3;
     else
-        v = g_6645c4->Get928_421760();
+        v = g_game_6645c4->Get928_421760();
     if (info_text_a14)
         info_text_a14->SetActive_14(v);
     if (map_type_lbl_af0)
@@ -3501,18 +3501,18 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
         map_size_afc->SetActive_14(v == 0);
 
     int w;
-    if (g_6645c4->Get9AA_4217C0())
+    if (g_game_6645c4->Get9AA_4217C0())
         w = game_type_aec->M_4B2A90() == 2;
     else
-        w = g_6645c4->Get_5BB140();
+        w = g_game_6645c4->Get_5BB140();
     v = w == 0;
     resources_lbl_b08->SetActive_14(v);
     resources_b0c->SetActive_14(v);
 
-    if (g_6645c4->Get9AA_4217C0())
+    if (g_game_6645c4->Get9AA_4217C0())
         v = game_type_aec->M_4B2A90() == 1;
     else
-        v = g_6645c4->Get_5BB150();
+        v = g_game_6645c4->Get_5BB150();
     victory_lbl_b20->SetActive_14(v == 0);
     victory_b24->SetActive_14(v == 0);
     if (v) {
@@ -3529,26 +3529,26 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
         score_b2c->SetActive_14(v);
     }
 
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         int locked;
-        if (!g_664520->IsHost_42D490() || (g_664520->IsHost_42D490() && ready_d34))
+        if (!g_comm_handler_664520->IsHost_42D490() || (g_comm_handler_664520->IsHost_42D490() && ready_d34))
             locked = 1;
         else
             locked = 0;
         if (a1)
             locked = 1;
-        for (int i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+        for (int i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
             if (locked) {
                 player_drop_9a0[i]->SetActive_14(0);
                 name_label_840[i]->SetActive_14(1);
-            } else if (g_6645c4->Get9AA_4217C0() && g_664520->IsHost_42D490()
-                       && i != g_664520->GetMe_42D470() - 1) {
+            } else if (g_game_6645c4->Get9AA_4217C0() && g_comm_handler_664520->IsHost_42D490()
+                       && i != g_comm_handler_664520->GetMe_42D470() - 1) {
                 player_drop_9a0[i]->SetActive_14(1);
                 name_label_840[i]->SetActive_14(0);
             } else {
                 player_drop_9a0[i]->SetActive_14(0);
                 name_label_840[i]->SetActive_14(1);
-                if (g_6645c4->Get9A9_4217B0()) {
+                if (g_game_6645c4->Get9A9_4217B0()) {
                     if ((i == 0 && player_drop_9a0[0]->M_4B26F0() < 3)
                         || (i > 0 && player_drop_9a0[i]->M_4B26F0() < 2)) {
                         player_drop_9a0[i]->SetActive_14(0);
@@ -3600,82 +3600,82 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
 MATCH_FUNC(0x4FED00)
 void TRIBE_Screen_MP_Setup::StoreSettings_4FED00()
 {
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (game_type_aec->M_4B2A90() == 3) {
-            g_6645c4->Set928_421A60(1);
-            g_6645c4->M_421A80((char*)((TListPanel*)info_text_a14)->GetCurLineValue_4BD490());
+            g_game_6645c4->Set928_421A60(1);
+            g_game_6645c4->M_421A80((char*)((TListPanel*)info_text_a14)->GetCurLineValue_4BD490());
         } else {
-            g_6645c4->Set928_421A60(0);
-            g_6645c4->M_421A80(g_662be0);
+            g_game_6645c4->Set928_421A60(0);
+            g_game_6645c4->M_421A80(g_662be0);
         }
-        g_6645c4->SetByte_5BB1E0(game_type_aec->M_4B2A90() == 2);
-        g_6645c4->SetByte_5BB1F0(game_type_aec->M_4B2A90() == 1);
+        g_game_6645c4->SetByte_5BB1E0(game_type_aec->M_4B2A90() == 2);
+        g_game_6645c4->SetByte_5BB1F0(game_type_aec->M_4B2A90() == 1);
     }
-    if (g_6645c4->IsZero928_421770()) {
-        g_6645c4->M_5BAEE0(map_type_af4->GetSelectedText_4B2A50());
-        g_6645c4->M_5BAEC0(map_type_af4->M_4B2A90());
-        g_6645c4->M_5BAD80(map_size_afc->M_4B2A90());
+    if (g_game_6645c4->IsZero928_421770()) {
+        g_game_6645c4->M_5BAEE0(map_type_af4->GetSelectedText_4B2A50());
+        g_game_6645c4->M_5BAEC0(map_type_af4->M_4B2A90());
+        g_game_6645c4->M_5BAD80(map_size_afc->M_4B2A90());
     }
-    g_6645c4->Set9BE_421C20(difficulty_b04->M_4B2A90());
-    if (g_6645c4->Get9A9_4217B0())
-        g_6645c4->Set_422330(difficulty_b04->M_4B2A90());
-    if (g_6645c4->Get_5BB140())
-        g_6645c4->SetInt_5BB1B0(0);
+    g_game_6645c4->Set9BE_421C20(difficulty_b04->M_4B2A90());
+    if (g_game_6645c4->Get9A9_4217B0())
+        g_game_6645c4->Set_422330(difficulty_b04->M_4B2A90());
+    if (g_game_6645c4->Get_5BB140())
+        g_game_6645c4->SetInt_5BB1B0(0);
     else
-        g_6645c4->SetInt_5BB1B0(resources_b0c->M_4B2A90());
-    g_6645c4->SetInt_5BB1C0(start_age_b14->M_4B2A90());
-    g_6645c4->SetByte_5BB200(population_b1c->M_4B2A90());
+        g_game_6645c4->SetInt_5BB1B0(resources_b0c->M_4B2A90());
+    g_game_6645c4->SetInt_5BB1C0(start_age_b14->M_4B2A90());
+    g_game_6645c4->SetByte_5BB200(population_b1c->M_4B2A90());
     switch (victory_b24->M_4B2A90()) {
     case 7:
-        g_6645c4->Set_5BAF70(7, time_b34->M_4B2A90());
+        g_game_6645c4->Set_5BAF70(7, time_b34->M_4B2A90());
         break;
     case 8:
-        g_6645c4->Set_5BAF70(8, score_b2c->M_4B2A90());
+        g_game_6645c4->Set_5BAF70(8, score_b2c->M_4B2A90());
         break;
     default:
-        g_6645c4->Set_5BAF70(victory_b24->M_4B2A90(), 1);
+        g_game_6645c4->Set_5BAF70(victory_b24->M_4B2A90(), 1);
         break;
     }
-    g_6645c4->SetByte_5BB190(!team_together_b3c->GetState_4AF9F0());
-    g_6645c4->SetInt_5BAD60(reveal_map_b6c->M_4B2A90());
-    g_6645c4->SetByte_5BB1A0(all_techs_b44->GetState_4AF9F0());
+    g_game_6645c4->SetByte_5BB190(!team_together_b3c->GetState_4AF9F0());
+    g_game_6645c4->SetInt_5BAD60(reveal_map_b6c->M_4B2A90());
+    g_game_6645c4->SetByte_5BB1A0(all_techs_b44->GetState_4AF9F0());
     if (lock_teams_b7c->GetState_4AF9F0())
-        g_6645c4->SetCA_421D00();
+        g_game_6645c4->SetCA_421D00();
     else
-        g_6645c4->ClearCA_421D40();
-    if (g_6645c4->Get9AA_4217C0()) {
+        g_game_6645c4->ClearCA_421D40();
+    if (g_game_6645c4->Get9AA_4217C0()) {
         if (lock_speed_b74->GetState_4AF9F0())
-            g_6645c4->SetC9_421CF0();
+            g_game_6645c4->SetC9_421CF0();
         else
-            g_6645c4->ClearC9_421D30();
-        if (g_6645c4->Get9A9_4217B0()) {
+            g_game_6645c4->ClearC9_421D30();
+        if (g_game_6645c4->Get9A9_4217B0()) {
             switch (game_speed_b64->M_4B2A90()) {
             case 0:
-                g_6645c4->Set108C_421CE0(1.0f);
+                g_game_6645c4->Set108C_421CE0(1.0f);
                 break;
             case 1:
-                g_6645c4->Set108C_421CE0(1.5f);
+                g_game_6645c4->Set108C_421CE0(1.5f);
                 break;
             default:
-                g_6645c4->Set108C_421CE0(2.0f);
+                g_game_6645c4->Set108C_421CE0(2.0f);
                 break;
             }
         } else {
             switch (game_speed_b64->M_4B2A90()) {
             case 0:
-                g_6645c4->Set9CC_421CD0(1.0f);
+                g_game_6645c4->Set9CC_421CD0(1.0f);
                 break;
             case 1:
-                g_6645c4->Set9CC_421CD0(1.5f);
+                g_game_6645c4->Set9CC_421CD0(1.5f);
                 break;
             default:
-                g_6645c4->Set9CC_421CD0(2.0f);
+                g_game_6645c4->Set9CC_421CD0(2.0f);
                 break;
             }
         }
-        g_6645c4->Set9AE_421B40(allow_cheats_b48->GetState_4AF9F0());
+        g_game_6645c4->Set9AE_421B40(allow_cheats_b48->GetState_4AF9F0());
     }
-    g_6645c4->slot_019();
+    g_game_6645c4->slot_019();
     settings_dirty_d88 = 0;
 }
 
@@ -3696,11 +3696,11 @@ void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
     T4FF020Settings s;
     Init4FE070(&s);
 
-    if (!g_664520->lobby_15f0 || !g_664520->lobby_15f0->GetSettings_434530(&s))
+    if (!g_comm_handler_664520->lobby_15f0 || !g_comm_handler_664520->lobby_15f0->GetSettings_434530(&s))
         return;
 
     if (s.field_156 && !s.field_155)
-        g_6645c4->SetByte_5BB180(1);
+        g_game_6645c4->SetByte_5BB180(1);
 
     if (s.civs_set_0f) {
         TDropDownPanel** p = civ_drop_9c0;
@@ -3957,14 +3957,14 @@ void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
     }
 
     if (s.my_civ_set_150) {
-        int p = g_664520->GetMe_42D470() - 1;
+        int p = g_comm_handler_664520->GetMe_42D470() - 1;
         if (p >= 0 && p < 8) {
             if (civ_drop_9c0[p]->M_4B28B0(s.my_civ_14f) == 1)
                 civ_drop_9c0[p]->SetHighlight_4B2AF0(1);
         }
     }
     if (s.my_color_set_152) {
-        int p = g_664520->GetMe_42D470() - 1;
+        int p = g_comm_handler_664520->GetMe_42D470() - 1;
         if (p >= 0 && p < 8) {
             int c = s.my_color_151 - 1;
             if (c >= 0 && c < 8) {
@@ -3974,7 +3974,7 @@ void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
         }
     }
     if (s.my_team_set_154) {
-        int p = g_664520->GetMe_42D470() - 1;
+        int p = g_comm_handler_664520->GetMe_42D470() - 1;
         if (p >= 0 && p < 8) {
             int c = s.my_team_153 - 1;
             if (c >= 0 && c < 5) {

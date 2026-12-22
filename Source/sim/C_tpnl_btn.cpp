@@ -46,7 +46,7 @@ public:
 // Base-class draw (pnl_btn::draw), called non-virtually.
 #include "ui/C_pnl_btn.hpp"
 
-// Game object g_6645c4: +0x149C focus panel; 0x41F840 returns the current
+// Game object g_game_6645c4: +0x149C focus panel; 0x41F840 returns the current
 // player record (+0x158 its color shape).
 #include "sim/C_vt62C1E0.hpp"
 struct S5A6030Player {
@@ -290,7 +290,7 @@ void TRIBE_Panel_Button::draw_5A6030()
     slot_010(0);
     if (bg_shape_2e8 != 0 && running_total_2f0 != -1 && render_area_20->Lock_45FD90("tpnl_btn::draw", 1))
     {
-        if (parent_40 == (C_tpnl_btn_parent*)g_6645c4->screen_game_149c)
+        if (parent_40 == (C_tpnl_btn_parent*)g_game_6645c4->screen_game_149c)
         {
             bg_shape_2e8->Draw_51EFF0(render_area_20, x_0c - 14, y_10 - 14, running_total_2f0 + (isDown_204 != 0), 0);
             render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + 0x25, y_10 + 0x25);
@@ -334,9 +334,9 @@ void TRIBE_Panel_Button::draw_5A6030()
                 g_74079c = 1;
                 sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             }
-            if (((S5A6030Player*)g_6645c4->CurrentPlayer_41F840())->field_158 != 0)
+            if (((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->field_158 != 0)
             {
-                sub_619860(((S5A6030Player*)g_6645c4->CurrentPlayer_41F840())->field_158->field_c);
+                sub_619860(((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->field_158->field_c);
                 shapes_158->Draw_51EFF0(render_area_20, x, y, frame, player_color_2ec);
             }
             else

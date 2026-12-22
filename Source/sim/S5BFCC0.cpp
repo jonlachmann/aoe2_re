@@ -2,7 +2,7 @@
 // of free_sim.cpp. Layout and notes: sim/S5BFCC0.hpp.
 #include "Function.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/S5BFCC0.hpp"
 #include "ui/S5C07A0.hpp"
 
@@ -431,7 +431,7 @@ char* S5BFCC0::Next_5C0850(char* is2)
                         char* text;
                         int id;
                         it->M_5BFBD0(&text, &id);
-                        char* s = g_6645c4->GetStringStatic_020(id);
+                        char* s = g_game_6645c4->GetStringStatic_020(id);
                         pos_28++;
                         if (s && *s)
                             return s;

@@ -6,7 +6,7 @@
 #include "Function.hpp"
 #include "C_diam_map_rge.hpp"
 #include "ui/C_vt621F6C.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/TDrawArea.hpp"
 
 struct DiamMapObj;
@@ -448,7 +448,7 @@ void RGE_Diamond_Map::Draw_444370()
         } else
             DrawExploredTiles_444740();
         BlitImage_444690();
-        if (g_6645c4->field_1DC != 0x15)
+        if (g_game_6645c4->field_1DC != 0x15)
             DrawSelectedArea_f8();
         DrawObjects_fc();
         if (render_area_20->Lock_45FD90("diam_map::draw", 1)) {

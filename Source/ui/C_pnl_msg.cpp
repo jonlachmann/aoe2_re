@@ -132,7 +132,7 @@ public:
     char pad_00[0x90];
     TSound_Driver* field_90;       // +0x90 sound manager
 };
-extern S4B69C0Game* g_6645c4;
+extern S4B69C0Game* g_game_6645c4;
 #include "gfx/TDrawArea.hpp"   // folded: T503FE0Area, S5AC4Effect, S4B6AAEffect, S461CA0, T45EDE0Sub, S5AC4Draw, S4B69C0Draw, S4B6AADraw
 extern int (__stdcall *g_61C098)(void* a1);
 class C_pnl_msg_4B69C0 : public C_pnl_msg_Base {
@@ -163,8 +163,8 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
     }
     if (field_384 != -1)
     {
-        if (g_6645c4->field_90)
-            g_6645c4->field_90->Release_521470(field_384);
+        if (g_game_6645c4->field_90)
+            g_game_6645c4->field_90->Release_521470(field_384);
         field_384 = -1;
     }
     while (field_38c != 0)

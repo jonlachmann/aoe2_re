@@ -110,4 +110,4 @@ public:
 };
 
 // The one instance (0x66EA48).
-extern TPanelSystem g_66EA48;
+extern TPanelSystem g_panel_system_66ea48;

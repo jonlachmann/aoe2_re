@@ -151,10 +151,10 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
     char buf[260];
     mode = self->world_8ee8->game_state_29;
     self->world_8ee8->game_state_29 = 3;
-    int seed = g_6645c4->seed_48;
+    int seed = g_game_6645c4->seed_48;
     if (seed == -1)
         seed = rand_5FCA45();
-    g_6645c4->seed_50 = seed;
+    g_game_6645c4->seed_50 = seed;
     sub_4378C0(g_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = self->w_08;
@@ -164,9 +164,9 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
     self->New_47C210(0, self->world_8ee8, 0, w, h);
     srand_5FCA3B(seed);
     ((FnSpr5995D0)sprintf_5FCE14)(buf, "%s.rms", name);
-    g_6645c4->M_5BAEE0(name);
+    g_game_6645c4->M_5BAEE0(name);
     int id = -1;
-    switch (g_6645c4->Get_5BAEA0()) {
+    switch (g_game_6645c4->Get_5BAEA0()) {
     case 9: id = 0xd3b9; break;
     case 10: id = 0xd3ba; break;
     case 11: id = 0xd3bb; break;

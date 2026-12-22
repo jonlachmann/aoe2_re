@@ -111,7 +111,7 @@ public:
 };
 void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 void __cdecl sub_5F90B0(void* p);
-extern int g_66db74;
+extern int g_object_manager_66db74;
 struct S47C270Map {
     int vt_00;
     M6213Tile* tiles;         // +0x04
@@ -264,7 +264,7 @@ void RGE_Map::Resize_47C270(int w, int h)
             }
         }
         m->obst = new T49AFB0();
-        g_66db74 = (int)m->obst;
+        g_object_manager_66db74 = (int)m->obst;
         m->obst->Init_49B1D0(m->world);
         InitPools_4822E0();
     }

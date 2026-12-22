@@ -1,7 +1,7 @@
 // TRIBE_Action_Make_Obj — see C_vt628B7C.hpp.
 #include "C_vt628B7C.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x546850 — ctor (unit, type, a3, prepaid): base action 0x409600(unit, 1),
 // vptr 0x628B7C, code 0x66; tells the unit's sound object 0x2CF/0x26B.
@@ -112,7 +112,7 @@ C_vt628B7C_546900::~C_vt628B7C_546900()
 {
     TRIBE_Action_Make_Obj* self = (TRIBE_Action_Make_Obj*)this;
     if (self->state_0c == 6 || self->state_0c == 10) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         if (!w->game_state_29) {
         self->actor_08->owner_0c->Count_4AEA70(self->type_40, -1);
         ((T628B7CPlayer*)self->actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)self->actor_08->owner_0c)->Attr_5A5AD0(self->type_40, 0));
@@ -200,7 +200,7 @@ char TRIBE_Action_Make_Obj::Update_546BA0()
         return 1;
     case 6: {
         float rate;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             rate = 1000.0f;
         else
             rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104;
@@ -254,13 +254,13 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
     RGE_Action_Object* obj;
     if (!Make_546FF0((int*)&obj)) {
         SetState_4015F0(10);
-        g_6645c4->Notify_40(0x68, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
+        g_game_6645c4->Notify_40(0x68, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
         return 0;
     }
     actor_08->owner_0c->Count_4AEA70(type_40, -1);
     ((T628B7CPlayer*)actor_08->owner_0c)->AddAttr_78(0x51, -((T628B7CPlayer*)actor_08->owner_0c)->Attr_5A5AD0(type_40, 0));
     SetState_4015F0(1);
-    g_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
+    g_game_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
     ((TRIBE_Player*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
     RGE_Action_Object* u = actor_08;
@@ -358,7 +358,7 @@ int TRIBE_Action_Make_Obj::Cancel_547080()
     SetState_4015F0(1);
     if (!field_3c)
         ((T628B7CPlayer*)actor_08->owner_0c)->Release_59FA00(type_40);
-    g_6645c4->Notify_40(0x67, actor_08->owner_0c->player_id, type_40, 0, 0);
+    g_game_6645c4->Notify_40(0x67, actor_08->owner_0c->player_id, type_40, 0, 0);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26b, 0, 0);
     return 1;
 }

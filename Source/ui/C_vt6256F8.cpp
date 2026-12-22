@@ -41,11 +41,11 @@ public:
     int M_4B28B0(int v);
     int M_4B2A90();
 };
-#include "game/C_global_66451C.hpp"   // g_664520
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 #include "game/S438120.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 class T4F6850Btn { public: void SetDisabled_4AF980(int v); };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -136,28 +136,28 @@ C_vt6256F8_4F3460::C_vt6256F8_4F3460(char* game)
 // name, player number and checksum, copy our civ/colour/team into the
 // screen and the game object and the controls, blank the name labels,
 // refresh, then mark every saved human/computer slot's state.
-extern TSavedGameList* g_66450c;
+extern TSavedGameList* g_saved_game_list_66450c;
 MATCH_FUNC(0x4F3560)
 void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
 {
-    g_66450c->Default_439410(&hdr_ddc);
-    g_66450c->Load_439C90(&hdr_ddc, game);
-    g_664520->SetMyName_42E2F0(hdr_ddc.players_5c4[hdr_ddc.me_590].name_10);
-    g_664520->SetSavedPos_433520(g_664520->GetMe_42D470(), hdr_ddc.me_590);
-    g_664520->SetSaveChecksums_4329C0(hdr_ddc.field_58c + 1);
+    g_saved_game_list_66450c->Default_439410(&hdr_ddc);
+    g_saved_game_list_66450c->Load_439C90(&hdr_ddc, game);
+    g_comm_handler_664520->SetMyName_42E2F0(hdr_ddc.players_5c4[hdr_ddc.me_590].name_10);
+    g_comm_handler_664520->SetSavedPos_433520(g_comm_handler_664520->GetMe_42D470(), hdr_ddc.me_590);
+    g_comm_handler_664520->SetSaveChecksums_4329C0(hdr_ddc.field_58c + 1);
     int me = hdr_ddc.me_590;
     my_civ_bac = hdr_ddc.players_5c4[me].civ_98;
     my_color_bb4 = hdr_ddc.players_5c4[me].colour_94;
     my_team_bb8 = hdr_ddc.players_5c4[me].team_9c;
-    g_6645c4->SetByte_5BAFA0(me - 1, my_civ_bac);
-    g_6645c4->Set_5BB000(hdr_ddc.me_590 - 1, my_color_bb4);
-    g_6645c4->Set_421C30(hdr_ddc.me_590 - 1, my_team_bb8);
-    if (civ_drop_9c0[g_664520->GetMe_42D470() - 1])
-        civ_drop_9c0[g_664520->GetMe_42D470() - 1]->M_4B28B0(my_civ_bac);
-    if (color_btn_960[g_664520->GetMe_42D470() - 1])
-        color_btn_960[g_664520->GetMe_42D470() - 1]->SelectById_4AF8F0(my_color_bb4);
-    if (team_btn_980[g_664520->GetMe_42D470() - 1])
-        team_btn_980[g_664520->GetMe_42D470() - 1]->SetState_F4((short)(my_team_bb8 - 1));
+    g_game_6645c4->SetByte_5BAFA0(me - 1, my_civ_bac);
+    g_game_6645c4->Set_5BB000(hdr_ddc.me_590 - 1, my_color_bb4);
+    g_game_6645c4->Set_421C30(hdr_ddc.me_590 - 1, my_team_bb8);
+    if (civ_drop_9c0[g_comm_handler_664520->GetMe_42D470() - 1])
+        civ_drop_9c0[g_comm_handler_664520->GetMe_42D470() - 1]->M_4B28B0(my_civ_bac);
+    if (color_btn_960[g_comm_handler_664520->GetMe_42D470() - 1])
+        color_btn_960[g_comm_handler_664520->GetMe_42D470() - 1]->SelectById_4AF8F0(my_color_bb4);
+    if (team_btn_980[g_comm_handler_664520->GetMe_42D470() - 1])
+        team_btn_980[g_comm_handler_664520->GetMe_42D470() - 1]->SetState_F4((short)(my_team_bb8 - 1));
     saved_loaded_da4 = 1;
     int i;
     for (i = 0; i < 8; i++)
@@ -168,23 +168,23 @@ void TRIBE_Screen_MP_Setup_Load::Load_4F3560(char* game)
         int p = i + 1;
         if (!saved_loaded_da4)
             continue;
-        int slot = g_664520->M_4323F0((char*)&hdr_ddc, p);
+        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, p);
         if (slot == 14)
             continue;
-        int st = g_664520->PlayerState_42D580(p);
+        int st = g_comm_handler_664520->PlayerState_42D580(p);
         if (st == 2) {
-            g_664520->SetPlayerState_42D5B0(p, st);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, st);
             continue;
         }
         if (!hdr_ddc.players_5c4[slot].used_00)
             continue;
         int t = hdr_ddc.players_5c4[slot].type_04;
         if (t == 2)
-            g_664520->SetPlayerState_42D5B0(p, 3);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, 3);
         else if (t == 3)
-            g_664520->SetPlayerState_42D5B0(p, 4);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, 4);
         else if (t == 4)
-            g_664520->SetPlayerState_42D5B0(p, 3);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, 3);
     }
 }
 MATCH_FUNC(0x4F37C0)
@@ -301,16 +301,16 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         int p = i + 1;
         if (!saved_loaded_da4)
             return;
-        int slot = g_664520->M_4323F0((char*)&hdr_ddc, p);
+        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, p);
         if (slot == 14 || slot < 0 || slot > 8)
             return;
-        int st = g_664520->PlayerState_42D580(p);
-        int mine = g_664520->GetMe_42D470() == p;
+        int st = g_comm_handler_664520->PlayerState_42D580(p);
+        int mine = g_comm_handler_664520->GetMe_42D470() == p;
         if (st == 2) {
             ((TPanel*)pics_dbc[i])->SetActive_14(0);
-            int cd = g_6645c4->M_421860(i);
+            int cd = g_game_6645c4->M_421860(i);
             Base()->cd_label_8c0[i]->SetActive_14(cd);
-            char* nm = (char*)g_6645c4->M_4218A0(i);
+            char* nm = (char*)g_game_6645c4->M_4218A0(i);
             Base()->field_8e0[i]->SetTextLines_FC(nm, 0);
             Base()->field_8e0[i]->SetActive_14(1);
         } else {
@@ -359,7 +359,7 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->team_btn_980[i]->SetDisabled_4AF980(1);
         Base()->team_btn_980[i]->SetState_F4(team);
         int c;
-        if (st == 2 && !g_664520->IsReady_42F5C0(p))
+        if (st == 2 && !g_comm_handler_664520->IsReady_42F5C0(p))
             c = 0xff;
         else
             c = 0xff00;
@@ -367,7 +367,7 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->name_label_840[i]->SetTextColors_4BBA80(c, 0);
         Base()->player_drop_9a0[i]->Clear_4B2AD0();
         if (st == 2) {
-            Base()->player_drop_9a0[i]->AddText_4B2910((char*)g_664520->PlayerName_42DB70(p), st);
+            Base()->player_drop_9a0[i]->AddText_4B2910((char*)g_comm_handler_664520->PlayerName_42DB70(p), st);
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
         } else if (!REC.used_00) {
             Base()->player_drop_9a0[i]->AddString_4B2940(0x25d4, 1);
@@ -386,9 +386,9 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         Base()->player_drop_9a0[i]->SelectByValue_4B2810(Base()->player_drop_9a0[i]->M_4B2A10(REC.type_04 == 3 ? 4 : st));
         int ready = 0;
         if (REC.used_00) {
-            ((Log4_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "fillPlayers: headerIndex is valid - %d", slot);
+            ((Log4_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "fillPlayers: headerIndex is valid - %d", slot);
             if (st == 2) {
-                if (g_664520->IsReady_42F5C0(p))
+                if (g_comm_handler_664520->IsReady_42F5C0(p))
                     c = 0xff00;
                 else
                     c = 0xff;
@@ -397,29 +397,29 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
                 int t = REC.type_04;
                 if (t != 2 && t != 4) {
                     if (t == 3) {
-                        ((Log5_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
+                        ((Log5_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
                         ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
                         c = 0xff00;
                     } else {
-                        ((Log5_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
+                        ((Log5_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
                         ((TPanel*)pics_dbc[i])->SetActive_14(1);
                         ((Sprintf3s_4F3B70)sub_5FCE14)(buf, "%s", REC.name_10);
                         c = 0xffff;
                     }
                 } else {
-                    ((Log5_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
+                    ((Log5_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "mHeaderInfo.playerSave[%d].type = %d", slot, t);
                     ((Sprintf2_4F3B70)sub_5FCE14)(buf, REC.name_10);
                     ready = 1;
                     c = 0xff00;
                 }
             }
         } else {
-            ((Log4_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "fillPlayers: headerIndex is NOT valid - %d", slot);
+            ((Log4_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "fillPlayers: headerIndex is NOT valid - %d", slot);
             strcpy(buf, Base()->GetString_4A2180(0x25d4));
             c = 0xff00;
         }
         Base()->name_label_840[i]->SetTextLines_FC(buf, 0);
-        ((LogS_4F3B70)sub_4378C0)(g_664520->log_160c, 8, "playerNameText[%d]->set_text(%s)", i, buf);
+        ((LogS_4F3B70)sub_4378C0)(g_comm_handler_664520->log_160c, 8, "playerNameText[%d]->set_text(%s)", i, buf);
         Base()->player_drop_9a0[i]->SetTextColors_4B1AB0(c, 0);
         Base()->name_label_840[i]->SetTextColors_4BBA80(c, 0);
         if (ready)
@@ -435,7 +435,7 @@ void TRIBE_Screen_MP_Setup_Load::RefreshPlayers_4F3B70()
         if (st == 2 || st == 4)
             Base()->civ_label_880[i]->SetActive_14(1);
         Base()->civ_drop_9c0[i]->SetActive_14(0);
-        if (g_664520->IsHost_42D490() && !mine && !ready_d34
+        if (g_comm_handler_664520->IsHost_42D490() && !mine && !ready_d34
             && (REC.type_04 == 1 || REC.type_04 == 3) && REC.used_00) {
             Base()->player_drop_9a0[i]->SetActive_14(1);
             Base()->name_label_840[i]->SetActive_14(0);
@@ -466,10 +466,10 @@ void TRIBE_Screen_MP_Setup_Load::UpdateControls_4F4300(int a1)
         if (!saved_loaded_da4)
             slot = 14;
         else
-            slot = g_664520->M_4323F0((char*)&hdr_ddc, p);
-        g_664520->PlayerState_42D580(p);
-        int mine = g_664520->GetMe_42D470() == p;
-        if (slot != 14 && g_664520->IsHost_42D490() && !mine && !ready_d34
+            slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, p);
+        g_comm_handler_664520->PlayerState_42D580(p);
+        int mine = g_comm_handler_664520->GetMe_42D470() == p;
+        if (slot != 14 && g_comm_handler_664520->IsHost_42D490() && !mine && !ready_d34
             && (hdr_ddc.players_5c4[slot].type_04 == 1
                 || hdr_ddc.players_5c4[slot].type_04 == 3)
             && hdr_ddc.players_5c4[slot].used_00) {
@@ -486,7 +486,7 @@ void TRIBE_Screen_MP_Setup_Load::UpdateControls_4F4300(int a1)
 // game (stop the +0xB9C sound, reset the chat, load the comm object's save
 // name); everything else goes to the base handler 0x4F9AE0.
 #include "game/S422D50.hpp"
-extern S422D50* g_664524;
+extern S422D50* g_chat_log_664524;
 extern int g_664528;
 extern void __cdecl sub_4378C0(int a1, char* fmt, ...);
 typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
@@ -498,13 +498,13 @@ int TRIBE_Screen_MP_Setup_Load::UserCommand_4F4420(unsigned msg, int arg)
     if (msg != 0x17af)
         return UserCommand_4F9AE0(msg, arg);
     ((Log4_4F4420)sub_4378C0)(g_669558, "$$$ USER_COMMAND: COMM_LAUNCH_GAME (%d,%d)", 0x17af, arg);
-    if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-        g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-        g_6645c4->soundManager_90->Release_521470(sound_b9c);
+    if (g_game_6645c4->soundManager_90 && g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+        g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+        g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
     }
-    g_664524->M_422D40(g_664528);
-    g_664520->SetWindow_42E3D0(g_664528);
-    g_6645c4->LoadGame_5B7D90(g_664520->text_26cc);
+    g_chat_log_664524->M_422D40(g_664528);
+    g_comm_handler_664520->SetWindow_42E3D0(g_664528);
+    g_game_6645c4->LoadGame_5B7D90(g_comm_handler_664520->text_26cc);
     return 1;
 }
 
@@ -519,10 +519,10 @@ int TRIBE_Screen_MP_Setup_Load::LaunchCheck_4F4500(int a1)
 {
     int i;
     for (i = 1; i < 9; i++)
-        g_664524->SetChatTo_422D50(i, 1);
-    if (!g_664520->IsHost_42D490())
+        g_chat_log_664524->SetChatTo_422D50(i, 1);
+    if (!g_comm_handler_664520->IsHost_42D490())
         return 0;
-    if (!g_664520->AllReady_42F680()) {
+    if (!g_comm_handler_664520->AllReady_42F680()) {
         MessageBoxId_4A5CE0(0x25c1, 0, 0x1c2, 0x64, 1);
         return 0;
     }
@@ -530,12 +530,12 @@ int TRIBE_Screen_MP_Setup_Load::LaunchCheck_4F4500(int a1)
     int team_ai = -1;
     int team_human = -1;
     int bad_human = 0;
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
         int p = i + 1;
-        int st = g_664520->PlayerState_42D580(p);
-        g_664520->GetMe_42D470();
+        int st = g_comm_handler_664520->PlayerState_42D580(p);
+        g_comm_handler_664520->GetMe_42D470();
         int slot = p;
-        int host = g_664520->savedPos_2014[1];
+        int host = g_comm_handler_664520->savedPos_2014[1];
         if (host != 1) {
             if (i == 0)
                 slot = host;
@@ -560,22 +560,22 @@ int TRIBE_Screen_MP_Setup_Load::LaunchCheck_4F4500(int a1)
         return 0;
     }
     int humans = 0;
-    for (i = 0; i < g_6645c4->Get9B3_4219F0(); ) {
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); ) {
         i++;
-        if (g_664520->PlayerState_42D580(i) == 2)
+        if (g_comm_handler_664520->PlayerState_42D580(i) == 2)
             humans++;
     }
     if (humans < 2) {
         MessageBoxId_4A5CE0(0x25c6, 0, 0x1c2, 0x64, 1);
         return 0;
     }
-    g_6645c4->SetBit_421BB0(g_664520->GetMe_42D470() - 1, g_6645c4->CheckCD_41F0C0(0));
-    if (!g_6645c4->CheckCD_41F0C0(humans)) {
+    g_game_6645c4->SetBit_421BB0(g_comm_handler_664520->GetMe_42D470() - 1, g_game_6645c4->CheckCD_41F0C0(0));
+    if (!g_game_6645c4->CheckCD_41F0C0(humans)) {
         MessageBoxId_4A5CE0(0x7d9, 0, 0x1c2, 0x64, 1);
         return 0;
     }
-    g_66EA48.DestroyPanel_49F960("Status Screen");
-    if (g_6645c4->Get9AA_4217C0() && a1) {
+    g_panel_system_66ea48.DestroyPanel_49F960("Status Screen");
+    if (g_game_6645c4->Get9AA_4217C0() && a1) {
         countdown_end_dac = timeGetTime();
         return 1;
     }
@@ -589,36 +589,36 @@ MATCH_FUNC(0x4F47C0)
 int TRIBE_Screen_MP_Setup_Load::Launch_4F47C0()
 {
     if (settings_dirty_d88) {
-        g_6645c4->slot_019();
+        g_game_6645c4->slot_019();
         settings_dirty_d88 = 0;
     }
-    if (g_6645c4->soundManager_90 && g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-        g_6645c4->soundManager_90->Stop_521720(sound_b9c);
-        g_6645c4->soundManager_90->Release_521470(sound_b9c);
+    if (g_game_6645c4->soundManager_90 && g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+        g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+        g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
     }
     for (int i = 0; i < 8; i++) {
         int p = i + 1;
         if (!saved_loaded_da4)
             continue;
-        int slot = g_664520->M_4323F0((char*)&hdr_ddc, p);
+        int slot = g_comm_handler_664520->M_4323F0((char*)&hdr_ddc, p);
         if (slot == 14)
             continue;
-        if (g_664520->PlayerState_42D580(p) == 2)
+        if (g_comm_handler_664520->PlayerState_42D580(p) == 2)
             continue;
         if (!hdr_ddc.players_5c4[slot].used_00)
             continue;
         int t = hdr_ddc.players_5c4[slot].type_04;
         if (t == 2)
-            g_664520->SetPlayerState_42D5B0(p, 3);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, 3);
         else if (t == 3)
-            g_664520->SetPlayerState_42D5B0(p, 4);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, 4);
         else if (t == 4)
-            g_664520->SetPlayerState_42D5B0(p, 3);
+            g_comm_handler_664520->SetPlayerState_42D5B0(p, 3);
     }
-    g_664520->StartGameSession_42EE70();
-    g_664524->M_422D40(g_664528);
-    g_664520->SetWindow_42E3D0(g_664528);
-    if (!g_6645c4->LoadGame_5B7D90(g_664520->text_26cc)) {
+    g_comm_handler_664520->StartGameSession_42EE70();
+    g_chat_log_664524->M_422D40(g_664528);
+    g_comm_handler_664520->SetWindow_42E3D0(g_664528);
+    if (!g_game_6645c4->LoadGame_5B7D90(g_comm_handler_664520->text_26cc)) {
         MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
         return 0;
     }
@@ -749,7 +749,7 @@ void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
     my_team_bb8 = 0;
     field_bbc = 0;
     name_bc0 = 0;
-    no_scenario_cc0 = g_6645c4->IsZero928_421770();
+    no_scenario_cc0 = g_game_6645c4->IsZero928_421770();
     selectable_count_d20 = 8;
     player_count_ba8 = 8;
     field_cc4 = 0;
@@ -764,62 +764,62 @@ void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
         array_d40[i] = 0;
     field_d60 = 0;
     settings_dirty_d88 = 0;
-    g_6645c4->Set9D0_421B60(0);
-    if (g_6645c4->Get9AA_4217C0()) {
-        g_6645c4->Set9D4_421AB0(0);
-        g_6645c4->Set9D8_421AC0(0);
-        g_6645c4->Set928_421A60(0);
-        g_6645c4->M_421A80(g_662be0);
-        g_6645c4->playerProfile_1C->Apply_465140();
-        g_6645c4->SetInt_5BAF20(1);
-        g_6645c4->SetInt_5BAF40(1);
-        g_6645c4->Set9B3_421B90(8);
-        g_6645c4->Set9B1_421B70(1);
-        g_6645c4->Set9AE_421B40(0);
-        g_6645c4->SetByte_5BB180(0);
-        g_6645c4->SetByte_5BB170(1);
-        g_6645c4->Set9BF_421710(0);
-        g_6645c4->SetByte_5BB1D0(0);
-        g_6645c4->SetByte_5BB1E0(0);
-        g_6645c4->SetByte_5BB1F0(0);
-        g_6645c4->SetByte_5BB210(0);
-        g_6645c4->Set9AE_421B40(0);
+    g_game_6645c4->Set9D0_421B60(0);
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->Set928_421A60(0);
+        g_game_6645c4->M_421A80(g_662be0);
+        g_game_6645c4->playerProfile_1C->Apply_465140();
+        g_game_6645c4->SetInt_5BAF20(1);
+        g_game_6645c4->SetInt_5BAF40(1);
+        g_game_6645c4->Set9B3_421B90(8);
+        g_game_6645c4->Set9B1_421B70(1);
+        g_game_6645c4->Set9AE_421B40(0);
+        g_game_6645c4->SetByte_5BB180(0);
+        g_game_6645c4->SetByte_5BB170(1);
+        g_game_6645c4->Set9BF_421710(0);
+        g_game_6645c4->SetByte_5BB1D0(0);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->Set9AE_421B40(0);
         sub_5FCA3B(timeGetTime());
         for (i = 0; i < 8; i++) {
             default_colors_d38[i] = (unsigned char)(i + 1);
-            g_6645c4->SetByte_5BAFA0(i, 0x1e);
-            g_6645c4->SetInt_5BAFD0(i, i);
-            g_6645c4->SetBit_421BB0(i, 0);
-            g_6645c4->M_421BD0(i, g_64d4ac);
-            g_6645c4->Set_5BB000(i, default_colors_d38[i]);
-            g_6645c4->Set_421C30(i, 1);
-            g_6645c4->SetByte2_5BB040(i, 0);
-            g_6645c4->SetRecord_5BB080(i, 0);
+            g_game_6645c4->SetByte_5BAFA0(i, 0x1e);
+            g_game_6645c4->SetInt_5BAFD0(i, i);
+            g_game_6645c4->SetBit_421BB0(i, 0);
+            g_game_6645c4->M_421BD0(i, g_64d4ac);
+            g_game_6645c4->Set_5BB000(i, default_colors_d38[i]);
+            g_game_6645c4->Set_421C30(i, 1);
+            g_game_6645c4->SetByte2_5BB040(i, 0);
+            g_game_6645c4->SetRecord_5BB080(i, 0);
         }
-        if (g_664520->IsHost_42D490()) {
-            g_6645c4->M_421BD0(0, g_64d4ac);
-            g_6645c4->slot_019();
+        if (g_comm_handler_664520->IsHost_42D490()) {
+            g_game_6645c4->M_421BD0(0, g_64d4ac);
+            g_game_6645c4->slot_019();
             settings_dirty_d88 = 0;
         }
     } else {
         sub_5FCA3B(timeGetTime());
-        g_6645c4->playerProfile_1C->ApplySetup_465110();
-        g_6645c4->Set9D4_421AB0(0);
-        g_6645c4->Set9D8_421AC0(0);
-        g_6645c4->SetInt_5BAF20(1);
-        g_6645c4->SetInt_5BAF40(1);
-        g_6645c4->Set9B1_421B70(1);
-        g_6645c4->Set9AE_421B40(1);
-        g_6645c4->SetByte_5BB180(0);
-        g_6645c4->SetByte_5BB170(1);
-        g_6645c4->SetByte_5BB1D0(0);
-        g_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->playerProfile_1C->ApplySetup_465110();
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->SetInt_5BAF20(1);
+        g_game_6645c4->SetInt_5BAF40(1);
+        g_game_6645c4->Set9B1_421B70(1);
+        g_game_6645c4->Set9AE_421B40(1);
+        g_game_6645c4->SetByte_5BB180(0);
+        g_game_6645c4->SetByte_5BB170(1);
+        g_game_6645c4->SetByte_5BB1D0(0);
+        g_game_6645c4->SetByte_5BB210(0);
         for (i = 0; i < 8; i++) {
-            g_6645c4->SetBit_421BB0(i, 0);
-            g_6645c4->M_421BD0(i, g_64d4ac);
+            g_game_6645c4->SetBit_421BB0(i, 0);
+            g_game_6645c4->M_421BD0(i, g_64d4ac);
         }
-        if (g_6645c4->Get928_421760())
-            g_6645c4->Set_5BAF70(0, 0);
+        if (g_game_6645c4->Get928_421760())
+            g_game_6645c4->Set_5BAF70(0, 0);
     }
 }
 
@@ -847,7 +847,7 @@ void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
 // -1 block and in the same-civ arm (eax) before the shared LoadEx and the changed arm cross-jumps into
 // the -1 block's `ba0 = M()`; with a per-arm `snd = sm` (flat, 29) the hoist is lost; three LoadEx
 // copies (31), gotos into the -1 block (22..31) tried.
-static inline TSound_Driver* Snd_4F6610() { return g_6645c4->soundManager_90; }
+static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_90; }
 // wave 3 2026-12-21 (blk 17 -> 7): the sound manager read through an inline accessor Snd_4F6610() at
 // all seven sites (single sites 11..27). Left: the -1/changed arm layout (nested goto 32, full arms 12).
 // wave 4 2026-12-21: the per-arm `snd = sm` form (the original loads the manager in the -1 and same-civ
@@ -859,8 +859,8 @@ int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
     char buf[0x400];
     if (!Snd_4F6610())
         return 0;
-    g_6645c4->Hook_421E60();
-    int p = g_664520->GetMe_42D470() - 1;
+    g_game_6645c4->Hook_421E60();
+    int p = g_comm_handler_664520->GetMe_42D470() - 1;
     if (p < 0 || p > 7)
         return 0;
     if (!civ_drop_9c0[p])
@@ -904,25 +904,25 @@ int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
 {
 #ifndef MATCHED_NATIVE
     unsigned long now = timeGetTime();
-    if (music_pending_7e4 && g_6645c4->soundManager_90) {
-        if (!g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+    if (music_pending_7e4 && g_game_6645c4->soundManager_90) {
+        if (!g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
             V_c4(notify_who_7e8, notify_code_7ec, notify_id1_7f0, notify_id2_7f4);
             return 1;
         }
     } else {
-        if (!g_6645c4->field_200)
-            g_6645c4->Hook_421EC0();
-        if (g_6645c4->Get9AA_4217C0()) {
-            g_664520->M_433350();
+        if (!g_game_6645c4->field_200)
+            g_game_6645c4->Hook_421EC0();
+        if (g_game_6645c4->Get9AA_4217C0()) {
+            g_comm_handler_664520->M_433350();
             if (field_d64 == 0) {
                 field_d64 = now;
             } else if (now - field_d64 > 200) {
                 field_d64 = now;
                 for (int i = 0; i < 8; i++) {
                     char buf[20];
-                    TCommunications_Handler* g = g_664520;
+                    TCommunications_Handler* g = g_comm_handler_664520;
                     int lat = g->turnTiming_15f8->Latency_438910(i + 1);
-                    if (lat >= 0 && i != g_664520->GetMe_42D470() - 1) {
+                    if (lat >= 0 && i != g_comm_handler_664520->GetMe_42D470() - 1) {
                         if (latency_time_d68[i] == 0)
                             latency_time_d68[i] = now;
                         ((Sprintf3Fn_4F6850)sub_5FCE14)(buf, 0x64daf4, lat);
@@ -943,18 +943,18 @@ int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
                         latency_860[i]->SetText_fc(buf, 0);
                 }
             }
-            if (field_d60 && g_664520->IsHost_42D490())
-                g_664520->SendSharedData_428C20(0, 1);
+            if (field_d60 && g_comm_handler_664520->IsHost_42D490())
+                g_comm_handler_664520->SendSharedData_428C20(0, 1);
             field_d60 = now;
             if (countdown_end_dac) {
-                if (!g_664520->AllReady_42F680() && g_664520->IsHost_42D490()) {
+                if (!g_comm_handler_664520->AllReady_42F680() && g_comm_handler_664520->IsHost_42D490()) {
                     StopCountdown_4F6B70(1);
                 } else {
                     unsigned int secs = 10 - (timeGetTime() - countdown_end_dac) / 1000;
                     if (secs == 0 || secs > 10) {
                         countdown_end_dac = 0;
                         countdown_secs_db0 = 0;
-                        if (g_664520->IsHost_42D490() && !V_168(0)) {
+                        if (g_comm_handler_664520->IsHost_42D490() && !V_168(0)) {
                             start_btn_ac8->SetDisabled_4AF980(0);
                             Countdown_4F6BE0(0x29a);
                         }
@@ -962,7 +962,7 @@ int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
                     }
                     if (secs != countdown_secs_db0) {
                         countdown_secs_db0 = secs;
-                        if (g_664520->IsHost_42D490()) {
+                        if (g_comm_handler_664520->IsHost_42D490()) {
                             Countdown_4F6BE0(countdown_secs_db0);
                             return M_4A1160();
                         }
@@ -995,7 +995,7 @@ void TRIBE_Screen_MP_Setup_Load::SyncColor_4FA930(int index, int flag)
     if (flag == 1 && my_color_bb4 != 0)
         color_btn_960[index]->SelectById_4AF8F0(my_color_bb4);
     else
-        color_btn_960[index]->SelectById_4AF8F0(g_6645c4->Get_5BAFF0(index));
+        color_btn_960[index]->SelectById_4AF8F0(g_game_6645c4->Get_5BAFF0(index));
     int id = color_btn_960[index]->GetState_4AF9F0();
     char* line1;
     char* line2;
@@ -1013,7 +1013,7 @@ void TRIBE_Screen_MP_Setup_Load::SyncTeam_4FA9E0(int index, int flag)
     if (flag == 1 && my_team_bb8 != 0) {
         team_btn_980[index]->SetState_F4(my_team_bb8 - 1);
     } else {
-        int v = g_6645c4->GetIndexed9C0_421A00(index);
+        int v = g_game_6645c4->GetIndexed9C0_421A00(index);
         if (v >= 0x32)
             v -= 0x32;
         team_btn_980[index]->SetState_F4(v - 1);
@@ -1033,7 +1033,7 @@ void TRIBE_Screen_MP_Setup_Load::SyncCiv_4FAA80(int index, int flag)
         if (flag == 1 && my_civ_bac != 0)
             r = civ_drop_9c0[index]->M_4B2A10(my_civ_bac);
         else {
-            int v = g_6645c4->GetId_5BAF90(index);
+            int v = g_game_6645c4->GetId_5BAF90(index);
             if (v >= 0x32)
                 v -= 0x32;
             r = civ_drop_9c0[index]->M_4B2A10(v);

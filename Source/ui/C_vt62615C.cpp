@@ -12,7 +12,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // Only field_a08(kind) is a mem-initializer: its load then gets an earlier IL
 // seq than the zero stores (equal scheduler priority, ties keep IL order).
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 #include "ui/C_pnl_btn.hpp"
 class B504EB0 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
@@ -70,8 +70,8 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     field_a0c = a3; field_a10 = mode;
     field_a14 = mode == 2;
     if (!name && !kind)
-        name = g_6645c4->Get_5B42E0();
-    int dd = g_6645c4->drawArea_6C;
+        name = g_game_6645c4->Get_5B42E0();
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -83,7 +83,7 @@ C_vt62615C_504EB0::C_vt62615C_504EB0(int kind, char* name, int a3, int mode)
     if (!M_4A4570(this, &field_7e4, (field_a08 != 0) + 0x24c3, 0x64, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
     if (!M_4A4CE0(this, &field_7e8, name,
-                  0xf6 - strlen(g_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->installDir_210),
+                  0xf6 - strlen(g_game_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_game_6645c4->installDir_210),
                   5, 0x68, 0x46, 0x258, 0x17, 0xb, 1, field_a08 != 0, 1))
         return;
     field_7e8->SetE8_4A21B0(0x7670, -1);
@@ -169,7 +169,7 @@ public:
 MATCH_FUNC(0x5052C0)
 C_vt62615C_5052C0::~C_vt62615C_5052C0()
 {
-    g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
     Destroy_4A2120(&f_7e4);
     Destroy_4A2120(&f_7e8);
     Destroy_4A2120(&f_7ec);
@@ -183,7 +183,7 @@ C_vt62615C_5052C0::~C_vt62615C_5052C0()
 // 0x5053C0 — fill the list with the saved game ("<dir>*.gam") or, with
 // +0xA08 set, scenario ("<dir>*.scn") names without the extension.
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 typedef int (__cdecl *Sprintf2_5053C0)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
@@ -205,10 +205,10 @@ void TRIBE_Screen_Save_Game::Fill_5053C0()
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
     if (!is_scenario_a08) {
-        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", g_6645c4->progInfo_24->dir_b3a);
+        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.gam", g_game_6645c4->progInfo_24->dir_b3a);
         h = sub_5FEB15(buf, &fd);
     } else {
-        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
+        ((Sprintf2_5053C0)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
         h = sub_5FEB15(buf, &fd);
     }
     if (h != -1)
@@ -230,7 +230,7 @@ void TRIBE_Screen_Save_Game::Fill_5053C0()
 // empty or existing name, save by +0xA08 kind), cancel (back to the game or
 // the editor), the OK/yes-no message boxes; else the panel_ez handler.
 #ifndef MATCHED_NATIVE
-#include "ui/C_cluster_49F630.hpp"   // g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
 class T5054C0Who { public: char* Get_4A2060(); };
 class T5054C0Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
 extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
@@ -254,17 +254,17 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
     {
         if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "Cancel Dialog"))
         {
-            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
             if (!code)
             {
                 if (!is_scenario_a08)
                 {
-                    char* dir = g_6645c4->progInfo_24->dir_b3a;
+                    char* dir = g_game_6645c4->progInfo_24->dir_b3a;
                     ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 else
                 {
-                    char* dir = g_6645c4->progInfo_24->dir_d44;
+                    char* dir = g_game_6645c4->progInfo_24->dir_d44;
                     ((Sprintf2_5054C0)sub_5FCE14)(buf, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 sub_5FCC68(buf);
@@ -306,20 +306,20 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
             else
                 ((SprintfV_5054C0)sub_5FCE14)(name_800, "%s.scn", nm);
             if (!is_scenario_a08)
-                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_b3a, name_800);
+                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", g_game_6645c4->progInfo_24->dir_b3a, name_800);
             else
-                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_d44, name_800);
+                ((SprintfV_5054C0)sub_5FCE14)(buf, "%s%s", g_game_6645c4->progInfo_24->dir_d44, name_800);
             void* f = sub_5FCE01(buf, "rb");
             if (!f)
             {
                 if (!is_scenario_a08)
                 {
-                    if (!g_6645c4->Save_5B5860(name_800, field_a10 != 0))
+                    if (!g_game_6645c4->Save_5B5860(name_800, field_a10 != 0))
                         MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
                 }
                 else if (is_scenario_a08 == 1)
                 {
-                    if (!g_6645c4->Save_5B59C0(name_800))
+                    if (!g_game_6645c4->Save_5B59C0(name_800))
                         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
                 }
                 else if (is_scenario_a08 == 2)
@@ -337,18 +337,18 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
         }
         if ((who == cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
         {
-            if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-                g_6645c4->Hook_41F730(0, 0);
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                g_game_6645c4->Hook_41F730(0, 0);
             if (is_scenario_a08 == 2)
-                g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
             else
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Save Game Screen");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
             return 1;
         }
         if (WHO5054C0->Get_4A2060() && !strcmp(WHO5054C0->Get_4A2060(), "OKDialog"))
         {
-            g_66EA48.DestroyPanel_49F960("OKDialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("OKDialog");
             SetCurrChild_4A1DD0(name_edit_7e8);
             return 1;
         }
@@ -356,10 +356,10 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
         {
             if (!code)
             {
-                g_66EA48.DestroyPanel_49F960("YesNoDialog");
+                g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
                 if (!is_scenario_a08)
                 {
-                    if (!g_6645c4->Save_5B5860(name_800, field_a10 != 0))
+                    if (!g_game_6645c4->Save_5B5860(name_800, field_a10 != 0))
                     {
                         MessageBoxId_4A5CE0(0x962, 0, 0x1c2, 0x64, 1);
                         return 1;
@@ -367,7 +367,7 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
                 }
                 else if (is_scenario_a08 == 1)
                 {
-                    if (!g_6645c4->Save_5B59C0(name_800))
+                    if (!g_game_6645c4->Save_5B59C0(name_800))
                     {
                         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
                         return 1;
@@ -380,7 +380,7 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
                 }
                 return 1;
             }
-            g_66EA48.DestroyPanel_49F960("YesNoDialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
             SetCurrChild_4A1DD0(name_edit_7e8);
             return 1;
         }
@@ -396,7 +396,7 @@ int TRIBE_Screen_Save_Game::Notify_5054C0(TPanel* who, int code, int a3, int a4)
 // 2 the "Scenario Editor Open" screen, 3 load the game, else back to the
 // editor; finally drop the status and save screens.
 #ifndef MATCHED_NATIVE
-#include "ui/C_cluster_49F630.hpp"   // g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/S4CGetBulk.hpp"
 class T505AE0Scr {                // local view kept: real ctor (0x51BB40) for the new-expression EH state
@@ -407,32 +407,32 @@ public:
 MATCH_FUNC(0x505AE0)
 void TRIBE_Screen_Save_Game::SaveScenario_505AE0()
 {
-    g_6645c4->M_5B44D0(0x450, 0, -1, 0);
-    RGE_Game_World* w = g_6645c4->world_41C;
+    g_game_6645c4->M_5B44D0(0x450, 0, -1, 0);
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     ((S4CGetBulk*)w->obj_6c)->M_4CE380(name_800);
-    if (!g_6645c4->world_41C->Save_0fc(name_800)) {
+    if (!g_game_6645c4->world_41C->Save_0fc(name_800)) {
         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return;
     }
-    char* ed = (char*)g_66EA48.FindPanel_49F630("Scenario Editor Screen");
+    char* ed = (char*)g_panel_system_66ea48.FindPanel_49F630("Scenario Editor Screen");
     if (ed)
         ed[0x900] = 0;
     int mode = field_a0c;
     if (mode == 1) {
-        if (!g_6645c4->OpenEditor_5B50D0(1)) {
-            g_6645c4->M_41F5F0();
+        if (!g_game_6645c4->OpenEditor_5B50D0(1)) {
+            g_game_6645c4->M_41F5F0();
             return;
         }
-        g_66EA48.DestroyPanel_49F960("Scenario Editor Screen");
+        g_panel_system_66ea48.DestroyPanel_49F960("Scenario Editor Screen");
     } else if (mode == 2) {
         new T505AE0Scr;
-        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Open", 0);
     } else if (mode == 3) {
-        g_6645c4->M_5BA080(0, 0);
+        g_game_6645c4->M_5BA080(0, 0);
     } else {
-        g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
     }
-    g_66EA48.DestroyPanel_49F960("Status Screen");
-    g_66EA48.DestroyPanel_49F960("Save Game Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Status Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Save Game Screen");
 }
 #endif

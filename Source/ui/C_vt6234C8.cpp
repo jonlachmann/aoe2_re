@@ -2,7 +2,7 @@
 #include "matched_mem.h"
 
 struct T6234C8G { char pad[0x424]; short field_424; };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 #ifndef MATCHED_NATIVE   // probe TU: ctor/deleting dtor call out, guest-only
 // 0x4BD970 — construct via helper then install vtable 0x6234C8.
@@ -41,7 +41,7 @@ short TRIBE_Dialog_Object_List::CurrentId_4BDE70()
     switch (mode_81c)
     {
     case 1:
-        return ((T6234C8G*)ADDR(g_6645c4))->field_424;
+        return ((T6234C8G*)ADDR(g_game_6645c4))->field_424;
     }
     return -1;
 }
@@ -162,7 +162,7 @@ struct T4BDC00List {
 MATCH_FUNC(0x4BDC00)
 int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
 {
-    T4BDC00List* list = (T4BDC00List*)g_6645c4->CurrentPlayer_41F840();
+    T4BDC00List* list = (T4BDC00List*)g_game_6645c4->CurrentPlayer_41F840();
     if (!list)
         return 0;
     count_820 = 1;
@@ -185,7 +185,7 @@ int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
             *(short*)(records_824 + o + 0x64) = j;
             records_824[o] = 0;
             if (list->items_74[j]->str_0c > 0)
-                g_6645c4->GetMessage_01C(2, list->items_74[j]->str_0c, records_824 + o, 100);
+                g_game_6645c4->GetMessage_01C(2, list->items_74[j]->str_0c, records_824 + o, 100);
             if (records_824[o] == 0)
                 strcpy(records_824 + o, list->items_74[j]->name_08);
             k++;

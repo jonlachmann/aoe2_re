@@ -6,7 +6,7 @@
 #include "matched_mem.h"
 #include "gfx/T464FD0.hpp"
 #include "gfx/T463320.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
@@ -53,7 +53,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
         sub_4BE980(fd, &version, 4);
         if (version == g_652acc || version == g_652a64 || version == g_652a5c
             || version == g_652a54) {
-            ((Fn4378C0_3)sub_4378C0)(((S4647C0App*)g_664520)->f160c, 5, 0x652aa4);
+            ((Fn4378C0_3)sub_4378C0)(((S4647C0App*)g_comm_handler_664520)->f160c, 5, 0x652aa4);
             sub_4BE980(fd, &next_id_118, 4);
             sub_4BE980(fd, &index_0, 4);
             sub_4BE980(fd, &count_4, 4);
@@ -62,7 +62,7 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
                 items_8 = (char**)sub_5F8FF0(count_4, 4);
                 for (; i < count_4; i++)
                     items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
-                sub_4378C0(((S4647C0App*)g_664520)->f160c, 5, 0x652a84, i);
+                sub_4378C0(((S4647C0App*)g_comm_handler_664520)->f160c, 5, 0x652a84, i);
                 sub_4BE860(fd);
             } else {
                 items_8 = 0;
@@ -175,7 +175,7 @@ void RGE_Game_Info::Scan_464AF0()
     Find_464AF0 fdata;
     char path[260];
     ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, g_str_s_cpn_652AF4,
-                                          g_6645c4->progInfo_24->dir_e49);
+                                          g_game_6645c4->progInfo_24->dir_e49);
     int h = _findfirst(path, &fdata);
     count_c = 0;
     if (h != -1) {
@@ -186,7 +186,7 @@ void RGE_Game_Info::Scan_464AF0()
     if (count_c > 0) {
         tables_10 = (char**)sub_5F8FF0(count_c, 4);
         ((Sprintf1_464AF0)sub_5FCE14_sprintf)(path, g_str_s_cpn_652AF4,
-                                              g_6645c4->progInfo_24->dir_e49);
+                                              g_game_6645c4->progInfo_24->dir_e49);
         h = _findfirst(path, &fdata);
         if (h != -1) {
             int i = 0;
@@ -440,7 +440,7 @@ void RGE_Game_Info::ReadSetup2_465120()
 MATCH_FUNC(0x465140)
 void RGE_Game_Info::Apply_465140()
 {
-    ((Fn4378C0_4)sub_4378C0)(((S4647C0App*)g_664520)->f160c, 5, 0x652afc, index_0);
+    ((Fn4378C0_4)sub_4378C0)(((S4647C0App*)g_comm_handler_664520)->f160c, 5, 0x652afc, index_0);
     if (index_0 == -1) {
         T463320Slot* s = (T463320Slot*)sub_5F8F60(0x84);
         s->field_00 = 1;
@@ -467,11 +467,11 @@ void RGE_Game_Info::Apply_465140()
             s->b_4c[i] = i + 1;
             s->b_55[i] = 0;
         }
-        unsigned char b1 = g_6645c4->Get_5BB140();
-        unsigned char b2 = g_6645c4->Get_5BB150();
-        g_6645c4->M_5BAB10((int)s);
-        g_6645c4->SetByte_5BB1E0(b1);
-        g_6645c4->SetByte_5BB1F0(b2);
+        unsigned char b1 = g_game_6645c4->Get_5BB140();
+        unsigned char b2 = g_game_6645c4->Get_5BB150();
+        g_game_6645c4->M_5BAB10((int)s);
+        g_game_6645c4->SetByte_5BB1E0(b1);
+        g_game_6645c4->SetByte_5BB1F0(b2);
         sub_5F90B0(s);
         return;
     }

@@ -58,8 +58,8 @@ public:
     TDrawArea* field_b7c;         // +0xB7C
     TDrawArea* field_b80;         // +0xB80
 };
-#define CFG_500940 ((char*)g_6645c4->progInfo_24 + 0xe49)
-#define CD_500940() ((char*)((S4BE010*)g_6645c4->registry_1D4)->ReadString_4BE010(0, (int)"CDPath"))
+#define CFG_500940 ((char*)g_game_6645c4->progInfo_24 + 0xe49)
+#define CD_500940() ((char*)((S4BE010*)g_game_6645c4->registry_1D4)->ReadString_4BE010(0, (int)"CDPath"))
 typedef int (__cdecl *SpII_500940)(char*, const char*, int, int);
 typedef int (__cdecl *SpSS_500940)(char*, const char*, char*, char*);
 typedef int (__cdecl *SpSI_500940)(char*, const char*, char*, int);
@@ -127,7 +127,7 @@ C_vt625DA4_500940::C_vt625DA4_500940(int a, int b, int c)
         sub_5FDA2B(fd);
         ((SpSI_500940)sub_5FCE14)(path, "%smedia\\backgrd%d", CFG_500940, a);
     }
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, path, -1, 1))
         goto fail;
     M_4A3760(path, -1);
@@ -304,7 +304,7 @@ C_vt625DA4_501120::C_vt625DA4_501120(char* name)
         sub_5FDA2B(fd);
         ((SpSS_500940)sub_5FCE14)(path, "%smedia\\%s", CFG_500940, name);
     }
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, path, -1, 1)) {
         field_dc = 1;
         return;
@@ -537,13 +537,13 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
     }
     Timer_5032B0();
     Step_501B10();
-    if (g_6645c4->field_200 == 0)
-        g_6645c4->Hook_421EC0();
+    if (g_game_6645c4->field_200 == 0)
+        g_game_6645c4->Hook_421EC0();
     if (end_on_sound_b04 == 1 && sound_b24 && !sound_b24->IsPlaying_520C40())
         done_afc = 1;
     if (done_afc == 1 && !sub_5FF7F0(name_1c, "Custom", 6))
     {
-        g_66EA48.SetCurrentPanel_49F770("Multimedia Screen", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Multimedia Screen", 0);
         if (custom_screen_b84)
             ((T5019A0Obj*)custom_screen_b84)->Delete_00(1);
         field_b8c = 1;
@@ -625,7 +625,7 @@ void TRIBE_Screen_Multimedia::Step_501B10()
             case 2: {
                 sub_5FCE14(line, "%d s-snd %d (%d)\n", n->d->id_00, n->d->start_1c, elapsed_af8);
                 OutputDebugStringA(line);
-                TSound_Driver* snd = g_6645c4->soundManager_90;
+                TSound_Driver* snd = g_game_6645c4->soundManager_90;
                 if (snd) {
                     sub_5FCE14(path, "campaign\\%s", n->d->name_28);
                     int h = snd->LoadEx_521090((int)path, 0, 0, 6);
@@ -648,7 +648,7 @@ void TRIBE_Screen_Multimedia::Step_501B10()
         if (n->d->kind_04 == 2 && n->d->state_08 == 2) {
             unsigned now = timeGetTime();
             if (now - n->d->time_38 >= 1000) {
-                TSound_Driver* snd = g_6645c4->soundManager_90;
+                TSound_Driver* snd = g_game_6645c4->soundManager_90;
                 if (snd) {
                     int h = n->d->sound_30;
                     if (h != -1 && !snd->IsPlaying_5217F0(h)) {
@@ -731,7 +731,7 @@ void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
                 if (!custom_screen_b84)
                     custom_screen_b84 = 0;
                 custom_screen_b84 = (TPanel*)new T501EB0Scr(node->data_00->text_28);
-                g_66EA48.SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Custom Multimedia Screen", 0);
             }
             node = node->next_04;
         }
@@ -805,7 +805,7 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
                         case 0: font = 0xf; break;
                         default: font = 0xf; break;
                         }
-                        void* fh = *(void**)g_6645c4->Font_41F6A0(font);
+                        void* fh = *(void**)g_game_6645c4->Font_41F6A0(font);
                         void* dc = render_area_20->DC_38;
                         void* old = SelectObject(dc, fh);
                         SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
@@ -876,7 +876,7 @@ void TRIBE_Screen_Multimedia::DrawSequence_501F70()
                     case 0: font = 0xf; break;
                     default: font = 0xf; break;
                     }
-                    void* fh = *(void**)g_6645c4->Font_41F6A0(font);
+                    void* fh = *(void**)g_game_6645c4->Font_41F6A0(font);
                     void* old = SelectObject(pic_area_b7c->DC_38, fh);
                     SetRect(r, d->x_0c, d->y_10, d->x_0c + d->w_14 - 1, d->y_10 + d->h_18 - 1);
                     DrawTextA(pic_area_b7c->DC_38, (const char*)d->text_28, -1, r, 0x10);
@@ -1091,7 +1091,7 @@ void TRIBE_Screen_Multimedia::FreeList_502BA0()
             if (cur->data_00) {
                 TSound_Driver* snd;
                 if (cur->data_00->kind_04 == 2 && cur->data_00->field_08 == 2
-                    && g_6645c4 && (snd = g_6645c4->soundManager_90) != 0) {
+                    && g_game_6645c4 && (snd = g_game_6645c4->soundManager_90) != 0) {
                     int id = cur->data_00->sound_30;
                     if (id != -1) {
                         snd->Stop_521720(id);
@@ -1362,7 +1362,7 @@ void TRIBE_Screen_Multimedia::Focus_503320(int on)
 {
     Focus_4B9BB0(on);
     if (have_focus_78)
-        g_6645c4->M_41F920();
+        g_game_6645c4->M_41F920();
     else
-        g_6645c4->M_41F8B0();
+        g_game_6645c4->M_41F8B0();
 }

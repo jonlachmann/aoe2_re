@@ -4,7 +4,7 @@
 #include "C_vt62C47C.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_vt61C9D4.hpp"
 #include "engine-late/C_cluster_5C30C0.hpp"
 #include <math.h>
@@ -698,7 +698,7 @@ void TRIBE_Scenario::ApplyPlayerLists_5C21F0(TRIBE_Player* p)
         }
     }
     p->tech_102c->Sweep_591290();
-    if (g_6645c4->gameMode_1D8 != 7) {
+    if (g_game_6645c4->gameMode_1D8 != 7) {
         switch (f51e4[idx]) {
         case 1: p->Age_59FB00(0x19); break;
         case 2: p->Age_59FB00(0x17); break;

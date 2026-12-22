@@ -1,10 +1,10 @@
 #include "C_vt61FD48.hpp"
-#include "sim/C_vt62C1E0.hpp"          // g_6645c4
+#include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
 #include "game/S422D50.hpp"
 
 extern "C" void __cdecl sub_619860(int a1);
-extern S422D50* g_664524;
+extern S422D50* g_chat_log_664524;
 
 #ifndef MATCHED_NATIVE
 // 0x44D7E0 — constructor ("Send Message Dialog", parent screen): the two
@@ -113,7 +113,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     field_8c4 = 0;
     field_89c = g_66bda4 & 0xff;
     shape_8cc = 0;
-    RGE_Game_World* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     shape_8c8 = new TShape("dlg_plbn.shp", 0xc63a);
     if (!shape_8c8)
         return;
@@ -124,7 +124,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     }
     int count = 1;
     for (i = 0; i < 9; i++) {
-        if (g_6645c4->Get_422210(i) > 0)
+        if (g_game_6645c4->Get_422210(i) > 0)
             count++;
     }
     int y;
@@ -163,21 +163,21 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     field_8f0 = y;
     int row = 0;
     for (i = 0; i < count; i++) {
-        int p = g_6645c4->Get_422210(i);
+        int p = g_game_6645c4->Get_422210(i);
         if (p <= 0)
             continue;
         players_8d0[row] = i;
         int color;
         if (w->players_4c[p]->b_a2 == 2)
             goto eight;
-        if (!g_6645c4->Get9AA_4217C0() || g_664520->PlayerState_42D580(i) == 2
-            || g_664520->PlayerState_42D580(i) == 4)
+        if (!g_game_6645c4->Get9AA_4217C0() || g_comm_handler_664520->PlayerState_42D580(i) == 2
+            || g_comm_handler_664520->PlayerState_42D580(i) == 4)
             color = 0xb;
         else
         eight:
             color = 8;
-        if (g_664520->PlayerState_42D580(i) == 2) {
-            if (!Text_4A4830(this, &col_804[row], (char*)g_664520->PlayerName_42DB70(i), 0x4e, y, 0xbe,
+        if (g_comm_handler_664520->PlayerState_42D580(i) == 2) {
+            if (!Text_4A4830(this, &col_804[row], (char*)g_comm_handler_664520->PlayerName_42DB70(i), 0x4e, y, 0xbe,
                              0x1e, color, 0, 1, 0))
                 return;
         } else {
@@ -185,11 +185,11 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
                              y, 0xbe, 0x1e, color, 0, 1, 0))
                 return;
         }
-        g_6645c4->GetMessageText_028(0x69, w->players_4c[p]->b155, 0, (int)civ, 100);
+        g_game_6645c4->GetMessageText_028(0x69, w->players_4c[p]->b155, 0, (int)civ, 100);
         if (!Text_4A4830(this, &col_824[row], civ, 0x120, y, 0x78, 0x1e, 0xb, 0, 1, 0))
             return;
-        if (i != g_664520->GetMe_42D470()
-            && (g_664520->PlayerState_42D580(i) == 2 || g_664520->PlayerState_42D580(i) == 4)) {
+        if (i != g_comm_handler_664520->GetMe_42D470()
+            && (g_comm_handler_664520->PlayerState_42D580(i) == 2 || g_comm_handler_664520->PlayerState_42D580(i) == 4)) {
             if (!Check_4A4010(this, &checkA_844[row], 0x26, y, 0x1e, 0x1e, 0, 0))
                 return;
             checkA_844[row]->SetHelp_4A21B0(0x7855, -1);
@@ -198,11 +198,11 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
             checkB_864[row]->SetShape_4AF4D0(0, shape_8cc, 0);
             checkB_864[row]->SetShape_4AF4D0(1, shape_8cc, 2);
             checkB_864[row]->SetInt_5AED50(2);
-            if (g_664524->M_422DB0(i))
+            if (g_chat_log_664524->M_422DB0(i))
                 checkB_864[row]->SetState_F4(1);
             else
                 checkB_864[row]->SetState_F4(0);
-            if (g_664524->GetChatTo_422D70(i))
+            if (g_chat_log_664524->GetChatTo_422D70(i))
                 checkA_844[row]->SetState_F4(1);
             else
                 checkA_844[row]->SetState_F4(0);
@@ -248,7 +248,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     taunts_8c0->Clear_4BD5E0();
     y += 0x5a;
     taunts_8c0->bulkAdd_174 = 1;
-    sprintf(name, "%s*.mp3", g_6645c4->progInfo_24->dir_1776);
+    sprintf(name, "%s*.mp3", g_game_6645c4->progInfo_24->dir_1776);
     long h = _findfirst(name, &fd);
     if (h != -1) {
         do {
@@ -281,16 +281,16 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
     cancel_8b4->SetHelp_4A21B0(0x7531, -1);
     int last;
     int j;
-    if (g_664524->Get_422E10()) {
-        last = g_664524->GetBufLeft_438680();
+    if (g_chat_log_664524->Get_422E10()) {
+        last = g_chat_log_664524->GetBufLeft_438680();
         for (j = last + 1; j < 50; j++)
-            chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
+            chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(j), 0, 0);
         for (j = 0; j <= last; j++)
-            chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
+            chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(j), 0, 0);
     } else {
-        last = g_664524->GetBufLeft_438680();
+        last = g_chat_log_664524->GetBufLeft_438680();
         for (j = 0; j <= last; j++)
-            chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(j), 0, 0);
+            chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(j), 0, 0);
     }
     Toggle_44EA30();
     chat_8ac->Scroll_4BBF20(7, 0, 1);
@@ -407,7 +407,7 @@ extern char g_662be0[];
 // function-scope `char* cmd = buf` is copy-propagated (4).
 // 2026-12-21 (blk 4 -> MATCH): the world read through an inline accessor at all six sites
 // (scratchpad acc2 sweep; first site alone 2, the others alone 4).
-static inline RGE_Game_World* World44E450() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World44E450() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x44E450)
 int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int a4)
 {
@@ -431,11 +431,11 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                 if (edit_8a4->GetText_4B32E0() && *edit_8a4->GetText_4B32E0()) {
                     strcpy(buf, edit_8a4->GetText_4B32E0());
                     if (buf[0]) {
-                        if (!g_6645c4->slot_023(World44E450()->curr_player_94, buf)) {
-                            if (g_6645c4->Get9AA_4217C0())
+                        if (!g_game_6645c4->slot_023(World44E450()->curr_player_94, buf)) {
+                            if (g_game_6645c4->Get9AA_4217C0())
                                 Send_44ED50(buf);
                             else {
-                                g_6645c4->PlaySound_4222C0(2, 0, 0);
+                                g_game_6645c4->PlaySound_4222C0(2, 0, 0);
                                 Send_44ED50(buf);
                                 chat_8ac->AddLine_4BCF90((int)buf, 0, 0);
                                 chat_8ac->Scroll_4BBF20(7, 0, 1);
@@ -447,19 +447,19 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                 }
             } else if (code == 1) {
                 g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
-                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                    g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Send Message Dialog");
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                    g_game_6645c4->Hook_41F730(0, 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Send Message Dialog");
             }
             return 1;
         }
         if (who == cancel_8b4) {
             g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Send Message Dialog");
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Send Message Dialog");
             return 1;
         }
         if (who == send_8b0) {
@@ -470,17 +470,17 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                 else
                     buf[0] = 0;
                 g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
-                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                    g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Send Message Dialog");
-                if (buf[0] && !g_6645c4->slot_023(World44E450()->curr_player_94, buf)) {
-                    if (g_6645c4->Get9AA_4217C0()) {
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                    g_game_6645c4->Hook_41F730(0, 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Send Message Dialog");
+                if (buf[0] && !g_game_6645c4->slot_023(World44E450()->curr_player_94, buf)) {
+                    if (g_game_6645c4->Get9AA_4217C0()) {
                         Send_44ED50(buf);
                         return 1;
                     }
                     Send_44ED50(buf);
-                    g_664520->ChatToSelected_42A630((int)buf);
+                    g_comm_handler_664520->ChatToSelected_42A630((int)buf);
                 }
                 return 1;
             }
@@ -498,7 +498,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
             RGE_Player* me = World44E450()->players_4c[World44E450()->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
-                    int id = g_6645c4->Get_422210(players_8d0[i]);
+                    int id = g_game_6645c4->Get_422210(players_8d0[i]);
                     if (id == me->player_id || me->IsSelf_4AAEE0(id))
                         checkA_844[i]->SetState_F4(1);
                     else
@@ -511,7 +511,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
             RGE_Player* me = World44E450()->players_4c[World44E450()->curr_player_94];
             for (i = 0; i < 8; i++) {
                 if (checkA_844[i]) {
-                    int id = g_6645c4->Get_422210(players_8d0[i]);
+                    int id = g_game_6645c4->Get_422210(players_8d0[i]);
                     if (id != me->player_id && me->IsEnemy_4AAEA0(id))
                         checkA_844[i]->SetState_F4(1);
                     else
@@ -584,13 +584,13 @@ void TRIBE_Dialog_Send_Message::Apply_44EB40()
     for (int i = 0; i < 8; i++) {
         if (players_8d0[i] && checkA_844[i]) {
             if (!checkA_844[i]->GetState_4AF9F0())
-                g_664524->SetChatTo_422D50(players_8d0[i], 0);
+                g_chat_log_664524->SetChatTo_422D50(players_8d0[i], 0);
             else
-                g_664524->SetChatTo_422D50(players_8d0[i], 1);
+                g_chat_log_664524->SetChatTo_422D50(players_8d0[i], 1);
             if (!checkB_864[i]->GetState_4AF9F0())
-                g_664524->M_422D90(players_8d0[i], 0);
+                g_chat_log_664524->M_422D90(players_8d0[i], 0);
             else
-                g_664524->M_422D90(players_8d0[i], 1);
+                g_chat_log_664524->M_422D90(players_8d0[i], 1);
         }
     }
 }
@@ -610,13 +610,13 @@ void TRIBE_Dialog_Send_Message::Draw_44EBB0()
     Draw_4A2F40();
     if (!shape_8c8)
         return;
-    RGE_Game_World* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     BeginDraw_28(0);
     if (no_icons_89c)
         return;
     for (int i = 0, y = 0; y < 0xf0; i++, y += 0x1e) {
         if (players_8d0[i] > 0) {
-            int idx = g_6645c4->Get_422210(players_8d0[i]);
+            int idx = g_game_6645c4->Get_422210(players_8d0[i]);
             if (w->players_4c[idx]->color_table_158) {
                 sub_619860(((T44EBB0Civ*)w->players_4c[idx]->color_table_158)->field_0c);
                 shape_8c8->Draw_51EFF0(render_area_20, x_0c + 0x50, row_y_8f0 + y_10 + y, 0, 0);
@@ -632,7 +632,7 @@ void TRIBE_Dialog_Send_Message::Draw_44EBB0()
 MATCH_FUNC(0x44EC60)
 void TRIBE_Dialog_Send_Message::AddChat_44EC60(int player)
 {
-    if (g_6645c4->Get9A9_4217B0())
+    if (g_game_6645c4->Get9A9_4217B0())
         return;
     int n = chat_8ac->GetLineCount_4BCE40();
     int atEnd;
@@ -642,7 +642,7 @@ void TRIBE_Dialog_Send_Message::AddChat_44EC60(int player)
         atEnd = 0;
     if (n >= 100)
         chat_8ac->RemoveLine_4BD310(0);
-    chat_8ac->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(player), 0, 0);
+    chat_8ac->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(player), 0, 0);
     if (atEnd)
         chat_8ac->Scroll_4BBF20(7, 0, 1);
 }
@@ -679,16 +679,16 @@ void TRIBE_Dialog_Send_Message::Send_44ED50(char* text)
         return;
     if (*text == ';') {
         for (i = 0; i < 9; i++)
-            saved[i] = g_664524->GetChatTo_422D70(i);
+            saved[i] = g_chat_log_664524->GetChatTo_422D70(i);
         for (i = 0; i < 9; i++) {
-            int id = g_6645c4->Get_422210(i);
+            int id = g_game_6645c4->Get_422210(i);
             if (id > 0)
-                g_664524->SetChatTo_422D50(i, ((T44ED50Player*)g_6645c4->CurrentPlayer_41F840())->IsAlly_1C(id));
+                g_chat_log_664524->SetChatTo_422D50(i, ((T44ED50Player*)g_game_6645c4->CurrentPlayer_41F840())->IsAlly_1C(id));
         }
-        g_664520->ChatToSelected_42A630((int)text);
+        g_comm_handler_664520->ChatToSelected_42A630((int)text);
         for (i = 0; i < 9; i++)
-            g_664524->SetChatTo_422D50(i, saved[i]);
+            g_chat_log_664524->SetChatTo_422D50(i, saved[i]);
         return;
     }
-    g_664520->ChatToSelected_42A630((int)text);
+    g_comm_handler_664520->ChatToSelected_42A630((int)text);
 }

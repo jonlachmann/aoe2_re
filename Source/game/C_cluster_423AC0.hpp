@@ -23,7 +23,7 @@ public:
     char buf_20[0x400];           // +0x20 log line buffer
     char text_420[0x104];         // +0x420 (copied by 0x426420)
     int field_524;                // +0x524
-    int field_528;                // +0x528 (0x4F0A50 game screen, via g_664520+0x1610)
+    int field_528;                // +0x528 (0x4F0A50 game screen, via g_comm_handler_664520+0x1610)
     int field_52c;                // +0x52C
     int field_530;                // +0x530
     int field_534;                // +0x534

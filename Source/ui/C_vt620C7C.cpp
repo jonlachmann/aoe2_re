@@ -587,7 +587,7 @@ struct S47A080Obj {
     unsigned char state_48;       // +0x48
 };
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // WIP: structure matches; register allocation differs (orig keeps this in ebx /
 // tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
@@ -704,7 +704,7 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
             if (tbl[map->rows_8E8C[cy][cx].terrain_05] <= 0.05f)
                 return 2;
             if (check_visible) {
-                if (g_6645c4->gameMode_1D8 == 7 ||
+                if (g_game_6645c4->gameMode_1D8 == 7 ||
                     player->visible_88->Get_5DDB50(cx, cy))
                     visible = 1;
             }
@@ -871,7 +871,7 @@ void RGE_Master_Moving_Object::Outline_47AC40(void* area, short sx, short sy, vo
     if (!outline)
         return;
     short x0, y0, x1, y1, x2, y2, x3, y3;
-    T47AC40Map* map = ((T47AC40Map*)g_6645c4->world_41C->map_34);
+    T47AC40Map* map = ((T47AC40Map*)g_game_6645c4->world_41C->map_34);
     float w = outline_x_b8;
     float h = outline_y_bc;
     float nh = -h;

@@ -5,7 +5,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -49,7 +49,7 @@ TShape* TShape::Init_51E7F0(char* name, int id)
     frame_buf_08 = 0;
     if (id < 0)
     {
-        if (*(char*)(((int)g_6645c4->drawSystem_68) + 0x3d) == 1)
+        if (*(char*)(((int)g_game_6645c4->drawSystem_68) + 0x3d) == 1)
         {
             strcpy(path, s_655AC8);
             strcpy(path + strlen(path), name);

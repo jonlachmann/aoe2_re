@@ -10,7 +10,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // scroll bar, load/cancel/delete buttons (Esc / Del hotkeys), fill the list,
 // disable load/delete when nothing is selected, then the tab ring.
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class B51BB40 {                   // local view kept: real screen-base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     virtual void vslot_00(int a1);
@@ -57,7 +57,7 @@ C_vt626614_51BB40::C_vt626614_51BB40()
     field_7f4 = 0;
     field_7f8 = 0;
     field_7fc = 0;
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -156,7 +156,7 @@ C_vt626614_51BE40::~C_vt626614_51BE40()
 // 0x51BEE0 — fill the list with the scenario names ("<dir>*.scn" without the
 // extension).
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 typedef int (__cdecl *Sprintf2_51BEE0)(char* dst, const char* fmt, char* a);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
@@ -177,7 +177,7 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
     T51BEE0Find fd;
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
-    ((Sprintf2_51BEE0)sub_5FCE14)(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
+    ((Sprintf2_51BEE0)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -198,7 +198,7 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
 // box); cancel returns to the scenario editor or the main menu.
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 (+0x1C name)
-#include "ui/C_cluster_49F630.hpp"   // g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
 extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, unsigned long access,
     unsigned long share, void* sa, unsigned long disp, unsigned long flags, void* tmpl);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
@@ -215,9 +215,9 @@ int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int
     char text[0x100];
     if (who) {
         if (who->Get_4A2060() && !strcmp((char*)who->Get_4A2060(), "Cancel Dialog")) {
-            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
             if (!code) {
-                char* dir = g_6645c4->progInfo_24->dir_d44;
+                char* dir = g_game_6645c4->progInfo_24->dir_d44;
                 ((Sprintf3_51BFB0)sub_5FCE14)(text, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                 sub_5FCC68(text);
                 list_7ec->RemoveLine_4BD310(list_7ec->GetSelection_4BD3E0());
@@ -243,13 +243,13 @@ int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int
             if (code == 1) {
                 if (list_7ec->GetLineCount_4BCE40() > 0) {
                     char path[0x104];
-                    char* dir = g_6645c4->progInfo_24->dir_d44;
+                    char* dir = g_game_6645c4->progInfo_24->dir_d44;
                     ((Sprintf3_51BFB0)sub_5FCE14)(path, "%s%s.scn", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
                     void* h = CreateFileA(path, 0x80000000, 1, 0, 3, 0x80, 0);
                     if (h != (void*)-1) {
                         CloseHandle(h);
                         ((Sprintf2_51BEE0)sub_5FCE14)(path, "%s.scn", (char*)list_7ec->GetCurLineValueThunk_4BCE80());
-                        g_6645c4->M_5BA080(path, 0);
+                        g_game_6645c4->M_5BA080(path, 0);
                         return 1;
                     }
                     MessageBoxId_4A5CE0(0x24cf, 0, 0x1c2, 0x64, 1);
@@ -257,13 +257,13 @@ int TRIBE_Screen_Edit_Scenario::Notify_51BFB0(TPanel* who, int code, int a3, int
                 return 1;
             }
         } else if (who == cancel_btn_7f8 && code == 1) {
-            if (g_66EA48.FindPanel_49F630("Scenario Editor Screen")) {
-                g_66EA48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
+            if (g_panel_system_66ea48.FindPanel_49F630("Scenario Editor Screen")) {
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Scenario Editor Screen", 0);
                 return 1;
             }
-            if (!g_66EA48.FindPanel_49F630("Main Menu"))
+            if (!g_panel_system_66ea48.FindPanel_49F630("Main Menu"))
                 new T51BFB0Menu;
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
             return 1;
         }
     }

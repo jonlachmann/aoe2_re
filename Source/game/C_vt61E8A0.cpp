@@ -466,7 +466,7 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
 {
     switch (cmd[0]) {
     case 27:
-        if (comm_25c0->cmdLog_1610->playing_4 > 0 || g_6645c4->CurrentPlayer_41F840()->field_a2) {
+        if (comm_25c0->cmdLog_1610->playing_4 > 0 || g_game_6645c4->CurrentPlayer_41F840()->field_a2) {
             if (!cmd[1])
                 sub_5FCA3B(sub_5FCA45());
             break;
@@ -483,9 +483,9 @@ void RGE_Command::DoCommand_43A750(unsigned char* cmd)
                 break;
             }
             ((TCommunications_Handler*)comm_25c0)->SaveMultiplayerGameHeader_4322F0(0, 1);
-            TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
+            TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
             if (scr)
-                scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
+                scr->Sound_4DCB10((int)g_game_6645c4->GetStringStatic_020(0x2331), 0);
         } else
             ((TCommunications_Handler*)comm_25c0)->CloseGameScreens_431DA0((int)(cmd + 3), *(int*)(cmd + 0x108), cmd[2]);
         break;
@@ -574,8 +574,8 @@ MATCH_FUNC(0x43D180)
 void RGE_Command::Cmd_43D180(unsigned char* cmd)
 {
     world_04->DeleteEffect_5EB210(*(int*)(cmd + 4));
-    if ((short)cmd[1] == world_04->curr_player_94 && g_6645c4->screen_game_149c)
-        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
+    if ((short)cmd[1] == world_04->curr_player_94 && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43D1C0 — group *(cmd+4) takes the angle *(cmd+8) degrees (0x46E620).
@@ -617,8 +617,8 @@ void RGE_Command::Cmd_43D210(TCmdPlayerSet* cmd)
         return;
     ((TCmdPlayer**)world_04->players_4c)[cmd->player_01]->Set_24(cmd->a_04, cmd->a_08, cmd->a_0c,
         cmd->a_10, cmd->f_14, cmd->b_18);
-    if ((short)cmd->player_01 == world_04->curr_player_94 && g_6645c4->screen_game_149c)
-        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
+    if ((short)cmd->player_01 == world_04->curr_player_94 && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43D2A0 — player cmd[1] +0x34 = *(cmd+4).
@@ -1406,7 +1406,7 @@ MATCH_FUNC(0x43BCA0)
 void RGE_Command::DoAddAttribute_43BCA0(unsigned char* cmd)
 {
     if (((S48F970Get*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Get_48F970()
-        || g_6645c4->Get9AE_421800() || g_6645c4->Get9B4_421850())
+        || g_game_6645c4->Get9AE_421800() || g_game_6645c4->Get9B4_421850())
         ((TCmdPlayer**)world_04->players_4c)[cmd[1]]->Slot_078(cmd[2], *(int*)(cmd + 4), 0);
 }
 
@@ -1442,7 +1442,7 @@ void RGE_Command::Cmd_43BD10(unsigned char* cmd)
     if (from->attr_a8[c->res_03] >= c->amount_04) {
         from->Add_78(c->res_03, -c->amount_04, 0);
         ((TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->to_02])->Add_78(c->res_03, c->amount_04, 0);
-        g_6645c4->Notify_40(7, c->from_01, c->to_02, c->res_03, (int)c->amount_04);
+        g_game_6645c4->Notify_40(7, c->from_01, c->to_02, c->res_03, (int)c->amount_04);
         ((TPl43BD10*)((TCmdPlayer**)world_04->players_4c)[c->to_02])->Notify_11C(c->from_01, c->to_02, 0x20a, c->res_03, (int)c->amount_04, 0);
     }
 }
@@ -1511,30 +1511,30 @@ class TPl43C050 { public: virtual void V00(); virtual void V04(); virtual void S
 MATCH_FUNC(0x43C050)
 void RGE_Command::DoResign_43C050(unsigned char* cmd)
 {
-    g_6645c4->array_1095[cmd[2]] = 1;
-    if (g_6645c4->Get9AA_4217C0() && cmd[2] == g_6645c4->M_422440()) {
-        g_6645c4->M_421C70(1);
-        g_6645c4->M_421C90(0);
-        TView43C050* v = (TView43C050*)g_6645c4->slot_011();
+    g_game_6645c4->array_1095[cmd[2]] = 1;
+    if (g_game_6645c4->Get9AA_4217C0() && cmd[2] == g_game_6645c4->M_422440()) {
+        g_game_6645c4->M_421C70(1);
+        g_game_6645c4->M_421C90(0);
+        TView43C050* v = (TView43C050*)g_game_6645c4->slot_011();
         if (v)
             v->Refresh_20(2);
-        v = (TView43C050*)g_6645c4->slot_012();
+        v = (TView43C050*)g_game_6645c4->slot_012();
         if (v)
             v->Refresh_20(2);
     }
     int total = 0;
     int ready = 0;
     for (int i = 1; i < 9; i++) {
-        if (g_6645c4->Get_422210(i) == cmd[1]) {
+        if (g_game_6645c4->Get_422210(i) == cmd[1]) {
             total++;
-            if (g_6645c4->array_1095[i])
+            if (g_game_6645c4->array_1095[i])
                 ready++;
         }
     }
     if (total == ready)
         ((TPl43C050*)((TCmdPlayer**)world_04->players_4c)[cmd[1]])->Slot_08(cmd[3]);
     else
-        g_6645c4->Notify_40(9, cmd[1], cmd[3], cmd[2], 0);
+        g_game_6645c4->Notify_40(9, cmd[1], cmd[3], cmd[2], 0);
 }
 
 // 0x43C160 — when unit *(cmd+4) exists, player cmd[1] runs slot +0x48 with
@@ -1748,8 +1748,8 @@ void RGE_Command::DoStance_43C6E0(unsigned char* cmd)
                 changed = 1;
         }
     }
-    if (changed && g_6645c4->screen_game_149c)
-        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
+    if (changed && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 
 // 0x43C7E0 — order the cmd[1] units at cmd+8 (order 0x2BD, range 2.5) on
@@ -2054,8 +2054,8 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
             g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
     }
     g_669554++;
-    if ((short)cmd[2] == world_04->curr_player_94 && g_6645c4->screen_game_149c)
-        g_6645c4->screen_game_149c->TrackSelected_4DF6B0();
+    if ((short)cmd[2] == world_04->curr_player_94 && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
 #endif
 
@@ -2622,13 +2622,13 @@ void RGE_Command::Target_43E480(int id, int id2, float x, float y)
     p->AddSel_4AD5A0(o, changed);
     if (x >= 0.0f && y >= 0.0f)
     {
-        TCmdSnd* snd = (TCmdSnd*)g_6645c4->slot_011();
+        TCmdSnd* snd = (TCmdSnd*)g_game_6645c4->slot_011();
         if (snd)
             snd->Play_5E2760(0xb91, x, y, 0, -1, 1);
     }
     else if (id2 > -1)
     {
-        TCmdSnd* snd = (TCmdSnd*)g_6645c4->slot_011();
+        TCmdSnd* snd = (TCmdSnd*)g_game_6645c4->slot_011();
         if (snd)
             snd->Ping_5D3AA0(id2, 0x5dc, 2, 2);
     }

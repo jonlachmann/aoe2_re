@@ -156,14 +156,14 @@ public:
     virtual void v20(); virtual void v24(); virtual void v28();
     virtual void Slot_2C();
 };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
 WIP_FUNC(0x4C56B0)
 char RGE_RMM_Script_Module::Generate_4C56B0()
 {
     if (!buf_38[0])
         return 0;
-    world_140 = g_6645c4->world_41C;
+    world_140 = g_game_6645c4->world_41C;
     if (!world_140)
         return 0;
     if (Log_4C56B0())
@@ -253,7 +253,7 @@ void RGE_RMM_Script_Module::Init_4C5A50()
 extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // calloc-style allocator
 extern void __cdecl sub_5F90B0(void* p);
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_73fe44;
 extern char g_662be0[];
 extern int __cdecl rand_5FCA45();
@@ -727,7 +727,7 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             sub_5FCE14_3(line, (char*)0x64d2b8, s);
         else
             sub_5FCE14_4(line, (char*)0x64d6a4,
-                (g_6645c4->progInfo_24->dir_187b), s);
+                (g_game_6645c4->progInfo_24->dir_187b), s);
         sub_5FCE14_3(temp, (char*)0x64d2b8, s);
         tok = (char*)sub_5FCE01(line, (char*)0x64d2b4);
         slot = slot_str_289fc[slot_depth_2ef8c];
@@ -951,7 +951,7 @@ void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int
 MATCH_FUNC(0x4C7620)
 void RGE_RMM_Script_Module::AddCommand_4C7620(int a, int b, int c, int d, int e, int f)
 {
-    InsertSorted_4C7660(g_6645c4->GetStringStatic_020(a), 0, b, c, d, e, f);
+    InsertSorted_4C7660(g_game_6645c4->GetStringStatic_020(a), 0, b, c, d, e, f);
 }
 
 MATCH_FUNC(0x4C7660)
@@ -1233,7 +1233,7 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         ParseText_4C6E50(arg_str_2f7ec[0], 0);
         return 1;
     case 0x5c:
-        sub_5FCE14(path, (char*)"%s%s", g_6645c4->progInfo_24->dir_187b, arg_str_2f7ec[0]);
+        sub_5FCE14(path, (char*)"%s%s", g_game_6645c4->progInfo_24->dir_187b, arg_str_2f7ec[0]);
         LoadScript_4C6DE0(arg_int_2f7dc[1], arg_str_2f7ec[0]);
         return 1;
     case 0x0b:
@@ -1260,7 +1260,7 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         sub_4378C0(g_73fe44, "ERROR: Close Brace with no matching open brace.");
         return 1;
     case 0x5a:
-        g_6645c4->M_5BAEC0(arg_cmd_2f97c[0]->id_68);
+        g_game_6645c4->M_5BAEC0(arg_cmd_2f97c[0]->id_68);
         return 1;
     case 1:
     case 3:

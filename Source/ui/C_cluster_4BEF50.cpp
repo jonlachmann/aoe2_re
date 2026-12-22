@@ -72,7 +72,7 @@ public:
     char pad_00[0x15f8];
     T4BF040Game* field_15f8;      // +0x15F8
 };
-extern T4BF040Comm* g_664520;
+extern T4BF040Comm* g_comm_handler_664520;
 MATCH_FUNC(0x4BF040)
 int S4BEF50::Tick_4BF040()
 {
@@ -88,7 +88,7 @@ int S4BEF50::Tick_4BF040()
     max_104 = (unsigned)last_frame_108 > (unsigned)max_104 ? last_frame_108 : max_104;
     if (log_file_2b0)
         ((Fprintf3_4BF040)sub_5FD58E_fprintf)((void*)log_file_2b0, "%d\t%d\t%d\n", last_frame_108,
-                                              average_2b8, g_664520->field_15f8->Summary_4382F0());
+                                              average_2b8, g_comm_handler_664520->field_15f8->Summary_4382F0());
     return last_frame_108;
 }
 

@@ -346,7 +346,7 @@ int S412C30AI::Update_412C30(unsigned long time)
 }
 
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 extern int __cdecl rand_5FCA45();
 extern void __cdecl srand_5FCA3B(unsigned seed);
@@ -357,8 +357,8 @@ extern S413Rec* g_772260[5];
 extern int* g_77227c[5];
 extern int g_77225C;
 extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
-#include "engine-late/C_occgrid.hpp"   // g_772278 unit occupancy grid
-extern OccGrid* g_772278;
+#include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
+extern OccGrid* g_occ_grid_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
 struct S413Ord { int f_0; int type_4; int f_8; int id_c; int f_10; float x_14, y_18, z_1c, r_20; };
 class RGE_Action_Object;
@@ -785,7 +785,7 @@ void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
             if (order_28 == 0x2bd && field_4c != -1) {
                 RGE_Action_Object* obj = Lookup_419790(field_4c);
                 if (obj != 0 && obj->AI_52BDA0() != 0) {
-                    g_6642E8 = g_772278->Gather_5DD0B0((int)obj->world_x_38, (int)obj->world_y_3c, (int)obj->master_08->line_of_sight_2c,
+                    g_6642E8 = g_occ_grid_772278->Gather_5DD0B0((int)obj->world_x_38, (int)obj->world_y_3c, (int)obj->master_08->line_of_sight_2c,
                                                        obj->owner_0c->player_id, cols_160, ncols_164, unit_04->owner_0c->stance_d8);
                     goto done;
                 }
@@ -794,7 +794,7 @@ void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
             int r2 = (int)unit_04->master_08->line_of_sight_2c + 1;
             if (range < r2)
                 range = r2;
-            g_6642E8 = g_772278->Gather_5DD0B0((int)x, (int)y, range, unit_04->owner_0c->player_id, cols_160, ncols_164,
+            g_6642E8 = g_occ_grid_772278->Gather_5DD0B0((int)x, (int)y, range, unit_04->owner_0c->player_id, cols_160, ncols_164,
                                                unit_04->owner_0c->stance_d8);
             if (g_77225C > 0) {
                 flag_178 = 1;
@@ -848,7 +848,7 @@ public:
     virtual void m_A0(); virtual void m_A4(); virtual void m_A8(); virtual void m_AC(); virtual void m_B0(); virtual void m_B4(); virtual void m_B8(); virtual void m_BC();
     virtual int V_C0(int id, int f);       // +0xC0
 };
-static inline RGE_Game_World* W413810() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W413810() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x413810)
 int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char check, int* ids, int nids, char allTypes,
                          char keep)
@@ -1321,7 +1321,7 @@ float UnitAIModule::F_414AD0_414AD0()
     if (unit_04->owner_0c->Get_48F970() == 0 || n < 3)
         return unit_04->master_08->line_of_sight_2c + unit_04->master_08->line_of_sight_2c;
     int pct = 100;
-    if (g_6645c4->Get928_421760() == 1) {
+    if (g_game_6645c4->Get928_421760() == 1) {
         if (n == 3 && unit_04->owner_0c->f1024 != 100)
             pct = unit_04->owner_0c->f1024;
         else if (n == 4 && unit_04->owner_0c->f1020 != 100)
@@ -2536,7 +2536,7 @@ int UnitAIModule::F_4174F0_4174F0()
 MATCH_FUNC(0x4175E0)
 int UnitAIModule::F_4175E0_4175E0(int id)
 {
-    if (g_6645c4->world_41C->GetObject_5EA420(id) == 0 && id != -1)
+    if (g_game_6645c4->world_41C->GetObject_5EA420(id) == 0 && id != -1)
         return 0;
     if (unit_04->group_id_78 != -1) {
         S413Grp* grp = ((S413Grp*)unit_04->owner_0c->world_8c->FindEffect_5EB0F0(unit_04->group_id_78));
@@ -3246,7 +3246,7 @@ public:
     int field_78;                    // +0x78
 };
 class S418930Grp { public: int F_46E810(int a); int F_46C770(int id, int b); char pad_00[0xf4]; int field_f4; };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class S418930Map { public: float F_4A71D0(Point3i p); };
 
 // local view kept: second layout of UnitAIModule (unit view S418930Obj, not reconciled with S413Obj); used by 0x418930.
@@ -3480,7 +3480,7 @@ int UnitAIModule::Order_418930()
     }
 
     if (self->unit_04->field_78 != -1) {
-        S418930Grp* g = ((S418930Grp*)g_6645c4->world_41C->FindEffect_5EB0F0(self->unit_04->field_78));
+        S418930Grp* g = ((S418930Grp*)g_game_6645c4->world_41C->FindEffect_5EB0F0(self->unit_04->field_78));
         if (g != 0 && g->field_f4 == 1 && g->F_46E810(0) == 1
             && g->F_46C770(self->unit_04->id_04, -1) == 0 && self->field_30 != 0x25B) {
             self->V_54(1);
@@ -3568,7 +3568,7 @@ void UnitAIModule::F_419190_419190()
 {
     int i = 0;
     while (i < nevents_194) {
-        if (events_19C[i].t > g_6645c4->world_41C->world_time_10) {
+        if (events_19C[i].t > g_game_6645c4->world_41C->world_time_10) {
             i++;
         } else {
             for (int j = i; j < nevents_194 - 1; j++)

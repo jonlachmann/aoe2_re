@@ -3,7 +3,7 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 #include "ui/S498DC0.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_520CE0.hpp"
 #include <string.h>
 extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
@@ -11,7 +11,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // 0x498E00 — state-byte dispatcher on the 0x4988E0/0x498AD0 object. Clamp a1
 // to [-10000, 0]; publish it at +0x254 when a2 is nonzero; return when +0x114
-// is clear. Then load g_6645C4's +0x90 TSound_Driver and switch on the
+// is clear. Then load g_game_6645c4's +0x90 TSound_Driver and switch on the
 // +0x104 state byte:
 //   1/2 -> gate +0x27C, scale (span)*[a1+10000]/10000 from +0x3AC/+0x3A8 into
 //         +0x3F0, then run g_61C3D4(+0x280, buffer +0x3D8, 0);
@@ -29,7 +29,7 @@ void TMusic_System::SetVolume_498E00(int a1, int a2)
         volume_254 = a1;
     if (active_114 == 0)
         return;
-    TSound_Driver* obj = g_6645c4->soundManager_90;
+    TSound_Driver* obj = g_game_6645c4->soundManager_90;
     switch ((unsigned char)mode_104)
     {
     case 1:
@@ -163,7 +163,7 @@ int TMusic_System::Play_4990E0(int a1, int a2, char* name, int a4, int a5)
         else
             field_244 = a1;
     }
-    TSound_Driver* obj = g_6645c4->soundManager_90;
+    TSound_Driver* obj = g_game_6645c4->soundManager_90;
     switch ((unsigned char)mode_104) {
     case 1:
     {

@@ -117,7 +117,7 @@ public:
 MATCH_FUNC(0x54C110)
 C_vt629294_54C110::~C_vt629294_54C110()
 {
-    RGE_Game_World* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     if (!w->game_state_29 && b44 == 1) {
         RGE_Action_Object* u = unit_08;
         short id = ((M401930*)u->master_08)->id_1fa;
@@ -342,7 +342,7 @@ unsigned char TRIBE_Action_Unpack_Attack::Update_54C3D0()
     }
     case 6: {
         float d;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             d = 1000.0f;
         else
             d = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T54C3D0Unit*)actor_08)->master_08->work_rate_104;

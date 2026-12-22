@@ -1,4 +1,4 @@
-// C_occgrid — the unit occupancy grid (live instance g_772278): per-layer
+// C_occgrid — the unit occupancy grid (live instance g_occ_grid_772278): per-layer
 // occupant lists in nrows x (ncols + 1) cells, five per-class gather buffers
 // (0x772260 / counts 0x77224C) and a 32x32 distance table. Ctor 0x5DCC40,
 // free 0x5DCD10, reset 0x5DCDD0, update 0x5DCEF0, gather 0x5DD0B0. Owner

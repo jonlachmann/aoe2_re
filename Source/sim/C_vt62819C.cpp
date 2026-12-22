@@ -4,7 +4,7 @@
 #include "Function.hpp"
 #include "C_vt62819C.hpp"
 #include "globals.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x53D850 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x62819C, code 0x65; +0x40 is read from 10.47 saves on, else 0.
@@ -354,7 +354,7 @@ void TRIBE_Action_Build::SetState_53DAC0(unsigned char s)
             a->SetByte_409E10(1);
             break;
         }
-        g_6645c4->Notify_40(0x88, actor_08->owner_0c->player_id, target_10->master_08->id_10, actor_08->id_04, 0);
+        g_game_6645c4->Notify_40(0x88, actor_08->owner_0c->player_id, target_10->master_08->id_10, actor_08->id_04, 0);
         SetState_4015F0(2);
         break;
     }
@@ -372,7 +372,7 @@ void TRIBE_Action_Build::SetState_53DAC0(unsigned char s)
         }
         if (((T53DAC0Obj*)target_10)->b21d) {
             if (((T53DAC0Obj*)target_10)->master_08->Blocked_24(((T53DAC0Obj*)target_10)->player_0c, target_10->world_x_38, ((T53DAC0Obj*)target_10)->y_3c, 0, 0, 0, 0, 0, 1, 1, ((RGE_Action_Object*)target_10), 1)) {
-                g_6645c4->Notify_40(0x88, actor_08->owner_0c->player_id, target_10->master_08->id_10, actor_08->id_04, 0);
+                g_game_6645c4->Notify_40(0x88, actor_08->owner_0c->player_id, target_10->master_08->id_10, actor_08->id_04, 0);
                 SetState_4015F0(2);
                 break;
             }
@@ -549,7 +549,7 @@ char TRIBE_Action_Build::Update_53E1C0()
             }
         }
         float rate;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             rate = 1000.0f;
         else {
             rate = ((TRIBE_Building_Object*)actor_08)->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
@@ -640,7 +640,7 @@ MATCH_FUNC(0x53E790)
 T53E790Obj* TRIBE_Action_Build::Target_53E790()
 {
     if (*(T53E790Obj* volatile*)&target_10) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         T53E790Obj* t = (T53E790Obj*)target_10;
         if (((T53E790Obj*)w->GetObject_5EA420(targetId_18)) == t) {
             if (t->master_08->type_04 != 0x50)

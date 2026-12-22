@@ -95,7 +95,7 @@ public:
 // w8: the original makes one more rr pick between GetStr and Show (both
 // Show and colour picks are one ahead); == 0 test, W() getter, direct p_80c
 // stores: no gain.
-// close2: ralog -l: GetStr's g_6645c4/world loads are rr picks edx, eax
+// close2: ralog -l: GetStr's g_game_6645c4/world loads are rr picks edx, eax
 // (cursor 1 at the first Show; orig needs 0, i.e. one rr pick fewer there or
 // two more). world local (34), world + obj locals (57), `== 0` (17): no hit.
 // pickwhatif 2026-12-17: rr cursor -1 just before the first Show_14 vptr (pick 10) alone matches, Font colours included (pure count).
@@ -149,7 +149,7 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     p_810->SetRadioGroup_4AF400(&p_810, 2);
     p_814->SetRadioGroup_4AF400(&p_810, 2);
     p_810->SelectRadio_4AF870();
-    if (!((T58EA60Obj6C*)g_6645c4->world_41C->obj_6c)->GetStr_4CFA00(1)) {
+    if (!((T58EA60Obj6C*)g_game_6645c4->world_41C->obj_6c)->GetStr_4CFA00(1)) {
         p_810->Show_14(0);
         p_814->Show_14(0);
     }
@@ -158,10 +158,10 @@ C_vt62AC80_58EA60::C_vt62AC80_58EA60(TPanel* parent)
     b->f_2ac = 0;
     b->f_2b0 = 0;
     b->f_2b4 = 0;
-    colors[0] = *(int*)g_6645c4->Font_41F6A0(0x16);
-    colors[1] = *(int*)g_6645c4->Font_41F6A0(0x1c);
-    colors[2] = *(int*)g_6645c4->Font_41F6A0(0x16);
-    int* e = (int*)g_6645c4->Font_41F6A0(0x16);
+    colors[0] = *(int*)g_game_6645c4->Font_41F6A0(0x16);
+    colors[1] = *(int*)g_game_6645c4->Font_41F6A0(0x1c);
+    colors[2] = *(int*)g_game_6645c4->Font_41F6A0(0x16);
+    int* e = (int*)g_game_6645c4->Font_41F6A0(0x16);
     colors[3] = e[0];
     p_804->SetFont_4BB990(colors, e[1], e[2]);
     M_58EF30(0);
@@ -255,7 +255,7 @@ class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
 #include "engine-late/C_vt62D238.hpp"   // folded: T58EA60World, T58EF30World
 // The trigger loop is a do/while (no rotation, `any` kept in bl); the two
 // GetStr chains go through an inline world getter (cross-jump point).
-static inline RGE_Game_World* W_58EF30() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W_58EF30() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x58EF30)
 void TRIBE_Dialog_Objective::M_58EF30(int mode)
 {
@@ -271,7 +271,7 @@ void TRIBE_Dialog_Objective::M_58EF30(int mode)
         ((T58EF30Txt*)p_804)->Clear_4BD5E0();
         char any = 0;
         char is2;
-        S5BFCC0* tr = ((S5BFCC0*)((TRIBE_World*)g_6645c4->world_41C)->obj_298);
+        S5BFCC0* tr = ((S5BFCC0*)((TRIBE_World*)g_game_6645c4->world_41C)->obj_298);
         if (tr) {
             tr->flag_04 = 0;
             tr->Restart_5C0840();
@@ -308,25 +308,25 @@ int TRIBE_Dialog_Objective::Action_58F080(TPanel* p, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     if (p->Get_4A2060() && !strcmp((char*)p->Get_4A2060(), "CloseProgramDialog")) {
-        if (g_6645c4->soundManager_90)
-            g_6645c4->soundManager_90->StopAll_520F10();
+        if (g_game_6645c4->soundManager_90)
+            g_game_6645c4->soundManager_90->StopAll_520F10();
         if (!a2) {
-            g_66EA48.DestroyPanel_49F960("CloseProgramDialog");
-            g_6645c4->M_41F5F0();
+            g_panel_system_66ea48.DestroyPanel_49F960("CloseProgramDialog");
+            g_game_6645c4->M_41F5F0();
             return 1;
         }
-        g_66EA48.DestroyPanel_49F960("CloseProgramDialog");
-        if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-            g_6645c4->Hook_41F730(0, 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("CloseProgramDialog");
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            g_game_6645c4->Hook_41F730(0, 0);
         f81c = 0;
         return 1;
     }
     if (a2 == 1) {
         if (p == p_80c) {
-            if (g_6645c4->Get9A9_4217B0() == a2 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Objective Dialog");
+            if (g_game_6645c4->Get9A9_4217B0() == a2 && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Objective Dialog");
             return 1;
         }
         if (p == p_814)

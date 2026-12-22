@@ -78,25 +78,25 @@ int TCommandLog::WriteHeader_423AE0()
         CloseRecord_4241B0();
         return -1;
     }
-    field_524 = g_6645c4->Get9AA_4217C0() != 0;
+    field_524 = g_game_6645c4->Get9AA_4217C0() != 0;
     if (sub_5FE04F(file_8, &field_524, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
-    RGE_Game_World* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     player = w ? w->curr_player_94 : 0;
     field_534 = player;
     if (sub_5FE04F(file_8, &player, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
-    value = g_6645c4->Get_5BAD50();
+    value = g_game_6645c4->Get_5BAD50();
     if (sub_5FE04F(file_8, &value, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
     seq_14 = 0;
-    useSeq_18 = (unsigned char)g_6645c4->M_422180((int)g_64DB34);
+    useSeq_18 = (unsigned char)g_game_6645c4->M_422180((int)g_64DB34);
     if (sub_5FE04F(file_8, &useSeq_18, 4) <= 0)
         return -1;
     syncCountdown_c = 500;
@@ -113,7 +113,7 @@ int TCommandLog::WriteHeader_423AE0()
         }
         FindClose(h);
     }
-    char* name = g_6645c4->progInfo_24->name_1f8;
+    char* name = g_game_6645c4->progInfo_24->name_1f8;
     void* h2 = FindFirstFileA(name, &fd);
     if (h2 != (void*)-1) {
         if (sub_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
@@ -155,7 +155,7 @@ int TCommandLog::ReadHeader_423D70()
         return -1;
     if (sub_5FDADE(file_8, &field_524, 4) <= 0)
         return -1;
-    if (g_6645c4->M_422180((int)g_64DB60))
+    if (g_game_6645c4->M_422180((int)g_64DB60))
         field_538 = 1;
     if (sub_5FDADE(file_8, &player, 4) <= 0) {
         CloseRecord_4241B0();
@@ -185,10 +185,10 @@ int TCommandLog::ReadHeader_423D70()
         if (fd.size_hi != saved.size_hi)
             changed = 1;
         FindClose(h);
-        if (changed && !g_6645c4->M_422180((int)g_64DB50))
+        if (changed && !g_game_6645c4->M_422180((int)g_64DB50))
             return 5;
     }
-    char* name = g_6645c4->progInfo_24->name_1f8;
+    char* name = g_game_6645c4->progInfo_24->name_1f8;
     h = FindFirstFileA(name, &fd);
     if (h != (void*)-1) {
         if (sub_5FDADE(file_8, &saved.size_lo, 4) <= 0) {
@@ -204,19 +204,19 @@ int TCommandLog::ReadHeader_423D70()
         if (fd.size_hi != saved.size_hi)
             changed = 1;
         FindClose(h);
-        if (changed && !g_6645c4->M_422180((int)g_64DB50))
+        if (changed && !g_game_6645c4->M_422180((int)g_64DB50))
             return 5;
     }
     syncCountdown_c = syncInterval_10;
     if (field_524 == 2) {
         field_524 = 1;
-        if (!g_6645c4->M_422180((int)g_64DB40))
+        if (!g_game_6645c4->M_422180((int)g_64DB40))
             field_538 = 1;
         if (sub_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
             return -1;
     } else if (field_524 == 3) {
         field_524 = 0;
-        if (!g_6645c4->M_422180((int)g_64DB40))
+        if (!g_game_6645c4->M_422180((int)g_64DB40))
             field_538 = 1;
         if (sub_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
             return -1;
@@ -496,8 +496,8 @@ int TCommandLog::WriteSync_424720()
     c = 0;
     f2 = 0;
     t = 0;
-    g_6645c4->SumPlayers_421DB0(&a, &b, &c);
-    t = g_6645c4->world_41C->world_time_10;
+    g_game_6645c4->SumPlayers_421DB0(&a, &b, &c);
+    t = g_game_6645c4->world_41C->world_time_10;
     type = 0;
     if ((r = sub_5FE04F(file_8, &type, 4)) <= 0)
         return r;
@@ -546,8 +546,8 @@ int TCommandLog::ReadSync_424850(int dt)
     c = 0;
     f2 = 0;
     t = 0;
-    g_6645c4->SumPlayers_421DB0(&ma, &mb, &mc);
-    t0 = g_6645c4->world_41C->world_time_10 + dt;
+    g_game_6645c4->SumPlayers_421DB0(&ma, &mb, &mc);
+    t0 = g_game_6645c4->world_41C->world_time_10 + dt;
     type = -1;
     pos = sub_5FDFA4(file_8);
     if ((r = sub_5FDADE(file_8, &type, 4)) <= 0)

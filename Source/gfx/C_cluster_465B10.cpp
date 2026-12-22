@@ -7,7 +7,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern unsigned g_620978;
 // Inline world accessor (the original evaluates the game pointer before the
 // GetObject argument).
-static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -229,7 +229,7 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
                 }
                 VZero3(slots_0c[slot].pos_10);
                 VZero3(slots_0c[slot].pos_1c);
-                slots_0c[slot].stamp_28 = g_6645c4->world_41C->world_time_10;
+                slots_0c[slot].stamp_28 = g_game_6645c4->world_41C->world_time_10;
                 slots_0c[slot].kind_2c = 0;
                 slots_0c[slot].field_30 = row;
                 slots_0c[slot].used_34 = 0;
@@ -365,7 +365,7 @@ int C_cluster_465B10::Box_466430(TFormGroup* g)
             slots_0c[idx].dir_04 = g_66d7e8[j];
             VZero(slots_0c[idx].pos_10);
             VZero(slots_0c[idx].pos_1c);
-            slots_0c[idx].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[idx].stamp_28 = g_game_6645c4->world_41C->world_time_10;
             slots_0c[idx].kind_2c = 0;
             slots_0c[idx].field_30 = 0;
             slots_0c[idx].used_34 = 0;
@@ -417,7 +417,7 @@ int C_cluster_465B10::Load_466730(TFormGroup* g, TFormSaved* L, int a3)
             slots_0c[i].pos_10 = recs[i].pos_0c;
             slots_0c[i].pos_1c = recs[i].pos_0c;
             slots_0c[i].field_44 = 1;
-            slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[i].stamp_28 = g_game_6645c4->world_41C->world_time_10;
             slots_0c[i].kind_2c = 0;
             slots_0c[i].field_30 = recs[i].field_24;
             slots_0c[i].used_34 = 1;
@@ -459,7 +459,7 @@ int C_cluster_465B10::Build_4668F0(TFormGroup* g)
             slots_0c[i].pos_10 = u->Position_407CB0();
             slots_0c[i].pos_1c = u->Position_407CB0();
             slots_0c[i].field_44 = 1;
-            slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[i].stamp_28 = g_game_6645c4->world_41C->world_time_10;
             slots_0c[i].kind_2c = 0;
             slots_0c[i].field_30 = 0;
             slots_0c[i].used_34 = 1;
@@ -500,7 +500,7 @@ int C_cluster_465B10::Loose_466B00(TFormGroup* g)
             slots_0c[i].pos_10 = u->Position_407CB0();
             slots_0c[i].pos_1c = u->Position_407CB0();
             slots_0c[i].field_44 = 1;
-            slots_0c[i].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[i].stamp_28 = g_game_6645c4->world_41C->world_time_10;
             slots_0c[i].kind_2c = 0;
             slots_0c[i].field_30 = 0;
             slots_0c[i].used_34 = 1;
@@ -592,7 +592,7 @@ int C_cluster_465B10::Build_466D00(TFormGroup* g, C_cluster_465B10* prev)
             slots_0c[slot].dir_04 = pos;
             VZero3(slots_0c[slot].pos_10);
             VZero3(slots_0c[slot].pos_1c);
-            slots_0c[slot].stamp_28 = g_6645c4->world_41C->world_time_10;
+            slots_0c[slot].stamp_28 = g_game_6645c4->world_41C->world_time_10;
             slots_0c[slot].kind_2c = 0;
             slots_0c[slot].field_30 = row;
             slots_0c[slot].used_34 = 0;
@@ -902,10 +902,10 @@ int C_cluster_465B10::Layout_4678E0(TFormGroup* g, int* reassigned, int a3)
     if (field_1c)
         ax.x = -1.0f;
     float a = ((C_cluster_489C60*)g)->Turn_489D40(&ax, g->Dir_0c(),
-                                                 g_6645c4->world_41C->DeltaSec_5EB2F0(), 0);
+                                                 g_game_6645c4->world_41C->DeltaSec_5EB2F0(), 0);
     int flag = 0;
     float b = ((C_cluster_489C60*)g)->Turn_489D40(&ax, &vec_30,
-                                                 g_6645c4->world_41C->DeltaSec_5EB2F0(), 0);
+                                                 g_game_6645c4->world_41C->DeltaSec_5EB2F0(), 0);
     if (fabs(a - b) > 1.5707964f && g->ranks_174.field_0 <= 1)
         flag = 1;
     Matrix3 rot;
@@ -992,7 +992,7 @@ int C_cluster_465B10::Place_467D60(int a1, Matrix3* rot, Vector3* center, int id
     slots_0c[idx].pos_10 = *center + off;
     slots_0c[idx].pos_1c = *center + off;
     slots_0c[idx].field_44 = 1;
-    slots_0c[idx].stamp_28 = g_6645c4->world_41C->world_time_10;
+    slots_0c[idx].stamp_28 = g_game_6645c4->world_41C->world_time_10;
     sub_4655B0(&slots_0c[idx].pos_10);
     sub_4655B0(&slots_0c[idx].pos_1c);
     return 1;
@@ -1171,7 +1171,7 @@ void C_cluster_465B10::SetStamp_468530(int v)
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_494560.hpp"
 extern int g_66db5c;
-extern RGE_Object_Manager* g_66db74;
+extern RGE_Object_Manager* g_object_manager_66db74;
 extern unsigned char g_65e3c5;
 extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c9;
@@ -1214,25 +1214,25 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
             TFormPath* p = (TFormPath*)u->GetPath_407CE0();
             if (p && p->list_10 && p->field_0c == 0) {
                 for (int k = 1; k < p->list_10->count_0c; k++)
-                    g_66db74->DrawLine_49F1C0(p->list_10->GetAt_4A6EE0(k - 1).x,
+                    g_object_manager_66db74->DrawLine_49F1C0(p->list_10->GetAt_4A6EE0(k - 1).x,
                                               p->list_10->GetAt_4A6EE0(k - 1).z,
                                               p->list_10->GetAt_4A6EE0(k).x,
                                               p->list_10->GetAt_4A6EE0(k).z, g_65e3c9, 3);
             }
             Vector3 r;
             r = g->RecPos_46C6C0(u->id_04);
-            g_66db74->DrawLine_49F1C0(u->Position_407CB0().x, u->Position_407CB0().z, r.x, r.z,
+            g_object_manager_66db74->DrawLine_49F1C0(u->Position_407CB0().x, u->Position_407CB0().z, r.x, r.z,
                                       g_65e3c7, 3);
         } else {
-            g_66db74->DrawLine_49F1C0(u->Position_407CB0().x, u->Position_407CB0().z,
+            g_object_manager_66db74->DrawLine_49F1C0(u->Position_407CB0().x, u->Position_407CB0().z,
                                       slots_0c[i].pos_1c.x, slots_0c[i].pos_1c.z, g_65e3c5, 3);
         }
         if (g_66db5c != 2) {
             float z = slots_0c[i].pos_1c.z;
-            g_66db74->DrawLine_49F1C0(slots_0c[i].pos_1c.x - g_6209f8, z, g_6209f8 + slots_0c[i].pos_1c.x,
+            g_object_manager_66db74->DrawLine_49F1C0(slots_0c[i].pos_1c.x - g_6209f8, z, g_6209f8 + slots_0c[i].pos_1c.x,
                                       z, 0xff - i, 3);
             float x = slots_0c[i].pos_1c.x;
-            g_66db74->DrawLine_49F1C0(x, slots_0c[i].pos_1c.z - g_6209f8, x,
+            g_object_manager_66db74->DrawLine_49F1C0(x, slots_0c[i].pos_1c.z - g_6209f8, x,
                                       g_6209f8 + slots_0c[i].pos_1c.z, 0xff - i, 3);
         }
     }
@@ -1240,7 +1240,7 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         for (TFormPath* o = *(TFormPath**)((char*)grp + 0xa8); o; o = o->next_04) {
             if (o->list_10 && o->field_0c == 0) {
                 for (int k = 1; k < o->list_10->count_0c; k++)
-                    g_66db74->DrawLine_49F1C0(o->list_10->GetAt_4A6EE0(k - 1).x,
+                    g_object_manager_66db74->DrawLine_49F1C0(o->list_10->GetAt_4A6EE0(k - 1).x,
                                               o->list_10->GetAt_4A6EE0(k - 1).z,
                                               o->list_10->GetAt_4A6EE0(k).x,
                                               o->list_10->GetAt_4A6EE0(k).z, g_772224, 3);
@@ -1326,9 +1326,9 @@ void C_cluster_465B10::Draw3_4688C0(TFormGroup* g)
         pts[n++] = rows[(k)][0];
     for (int i = 0; i < n; i++) {
         if (i < n - 1)
-            g_66db74->DrawLine_49F1C0(pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z, 0xff, 3);
+            g_object_manager_66db74->DrawLine_49F1C0(pts[i].x, pts[i].z, pts[i + 1].x, pts[i + 1].z, 0xff, 3);
         else
-            g_66db74->DrawLine_49F1C0(pts[i].x, pts[i].z, pts[0].x, pts[0].z, 0xff, 3);
+            g_object_manager_66db74->DrawLine_49F1C0(pts[i].x, pts[i].z, pts[0].x, pts[0].z, 0xff, 3);
     }
 }
 #pragma function(memset)

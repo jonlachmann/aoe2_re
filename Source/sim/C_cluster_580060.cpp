@@ -468,7 +468,7 @@ void TribeTacticalAIModule::Send_580E70(int unused, int max, int tid)
     for (int i = 0; i < recCount_a14 && n < max; i++) {
         if (!Near_582160(i, (RGE_Action_Object*)t))
             continue;
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         RGE_Action_Object* o = w->GetObject_5EA420(recs_564[i].id);
         if (!o)
             continue;
@@ -647,7 +647,7 @@ bool TribeTacticalAIModule::M_581510(int id)
             return false;
     }
     int target = u->group_id_78;
-    T629C5CWorldGroup* g = (T629C5CWorldGroup*)g_6645c4->world_41C->FindEffect_5EB0F0(target);
+    T629C5CWorldGroup* g = (T629C5CWorldGroup*)g_game_6645c4->world_41C->FindEffect_5EB0F0(target);
     if (g && !g->IsIdle_46E810(0))
         return false;
     return true;
@@ -657,14 +657,14 @@ bool TribeTacticalAIModule::M_581510(int id)
 // defenders (candidate list +0x118, then list +0xF8), estimate the fight with
 // world +0x1E4 (0x440760) and either send everyone at the attacker or (mode 1)
 // counter-attack, sending ranged/class-4 units to the nearest type-0x6D site.
-static inline RGE_Game_World* W5815E0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5815E0() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x5815E0)
 void TribeTacticalAIModule::M_5815E0(int id, int target)
 {
 #ifndef MATCHED_NATIVE
     int ids[50];
     int foes[50];
-    T5E2CF0Obj1E4* est = g_6645c4->world_41C->obj_1e4;
+    T5E2CF0Obj1E4* est = g_game_6645c4->world_41C->obj_1e4;
     if (!est)
         return;
     T629C5CUnit* u = (T629C5CUnit*)player_f4->Get_410F20(id);
@@ -826,7 +826,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
 
 // 0x581F10 — once a minute, send idle candidates (list +0x118) to the
 // rally point (+0x1078/+0x1080) when they are far (>= 7) and reachable.
-// Growing the list first and reading g_6645c4->field_41c into a local before
+// Growing the list first and reading g_game_6645c4->field_41c into a local before
 // the data[i] deref fixed the scratch rotation; a function-scope list pointer
 // (`l = &list_118`, declared first) gives the original [offset+data] SIB order
 // (declared just before the loop it does not).
@@ -834,7 +834,7 @@ MATCH_FUNC(0x581F10)
 void TribeTacticalAIModule::Rally_581F10()
 {
     T629C5CList* l = &list_118;
-    unsigned int now = g_6645c4->world_41C->world_time_10;
+    unsigned int now = g_game_6645c4->world_41C->world_time_10;
     if (now - time_1090 < 60000)
         return;
     time_1090 = now;
@@ -844,7 +844,7 @@ void TribeTacticalAIModule::Rally_581F10()
         return;
     for (int i = 0; i < l->count; i++) {
         l->AtG(i);
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         T629C5CUnit* u = (T629C5CUnit*)w->GetObject_5EA420(l->data[i]);
         if (!u || !u->Get_52BDA0())
             continue;
@@ -896,7 +896,7 @@ int TribeTacticalAIModule::Near_582160(int i, RGE_Action_Object* target)
         return 0;
     if (!u->Get_52BDA0())
         return 0;
-    RGE_Game_World* w = g_6645c4->world_41C;
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     RGE_Action_Object* o = w->GetObject_5EA420(u->Get_52BDA0()->Target_412C00());
     if (o && o->master_08->id_10 == 0x30 && o->state_48 == 2)
         return 0;

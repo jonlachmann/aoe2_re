@@ -7,7 +7,7 @@
 // slots +0x10c/+0x110/+0x130 on this). Draws the visible terrain diamond row by
 // row (fog/explored shapes 0x5D8990, tile blit 0x5D8B30, per-tile objects
 // 0x482BB0/0x524810), the animation overlay list (+0x368), the selection/
-// overlay rects (g_66db74), mouse picking, then diffs this frame's draw list
+// overlay rects (g_object_manager_66db74), mouse picking, then diffs this frame's draw list
 // (+0x34c) against the last one (+0x348) for dirty spans and swaps them.
 // Struct names are local (V5D_*); layouts are only the fields this body uses.
 
@@ -58,11 +58,11 @@ public:
     int Enabled_48A860();
     void Set_48B420(int a);
 };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/V5D_Pick.hpp"
 #include "engine-late/V5D_Hit.hpp"
 
-extern V5D_Timer* g_66db7c;
+extern V5D_Timer* g_mouse_pointer_66db7c;
 extern int* g_77227c[];
 extern int g_77220c;
 extern int g_772210;
@@ -87,7 +87,7 @@ struct V5D_Overlay {
     int* colors[8];               // +0x48
     int counts[8];                // +0x68
 };
-extern V5D_Overlay* g_66db74;
+extern V5D_Overlay* g_object_manager_66db74;
 #include "engine-late/V5D_View.hpp"
 #include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported RGE_View methods
 
@@ -134,8 +134,8 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     for (i = 0; i < rows; i++) {
         int c = col_start;
         int r = row_start;
-        if ((i & 3) == 3 && g_66db7c)
-            g_66db7c->Tick_48B5B0();
+        if ((i & 3) == 3 && g_mouse_pointer_66db7c)
+            g_mouse_pointer_66db7c->Tick_48B5B0();
         if ((i & 1) == 1 && this->f2ec)
             Flush_5D45E0(0);
         int j;
@@ -307,8 +307,8 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
 
     while (this->f2ec)
         Flush_5D45E0(1);
-    if (g_66db7c)
-        g_66db7c->Tick_48B5B0();
+    if (g_mouse_pointer_66db7c)
+        g_mouse_pointer_66db7c->Tick_48B5B0();
 
     this->left += dx;
     this->top += dy;
@@ -318,10 +318,10 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     if (this->b16c == 2)
         this->f34c->Add_5DC8F0(4, 0x14, this->mouse_x_c8 - dx, this->mouse_y_cc - dy, this->f170 - dx,
                                this->f174 - dy, 0, 0, 0, 0, 0x28, 0xff, 0);
-    int st = g_6645c4->field_1DC;
+    int st = g_game_6645c4->field_1DC;
     if (st == 1 || (st > 6 && st <= 8))
         Hook_110();
-    if (g_6645c4->field_1DC == 0x15)
+    if (g_game_6645c4->field_1DC == 0x15)
         Hook_10C();
 
     int redraw = 0;
@@ -358,9 +358,9 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     int k;
     for (k = 0; k < 8; k++) {
         int m;
-        for (m = 0; m < g_66db74->counts[k]; m++) {
-            TRect* rc = &g_66db74->rects[k][m];
-            int color = g_66db74->colors[k][m];
+        for (m = 0; m < g_object_manager_66db74->counts[k]; m++) {
+            TRect* rc = &g_object_manager_66db74->rects[k][m];
+            int color = g_object_manager_66db74->colors[k][m];
             int l = rc->left - g_77221c;
             int t = rc->top - g_772220;
             int rr = rc->right - g_77221c;
@@ -410,12 +410,12 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         }
     }
 
-    if (g_66db7c)
-        g_66db7c->Tick_48B5B0();
+    if (g_mouse_pointer_66db7c)
+        g_mouse_pointer_66db7c->Tick_48B5B0();
     int hit_id = 0;
     int pick_a = 0;
     int pick_b = 0;
-    if (g_6645c4->gameMode_1D8 == 4 && this->f78 && g_66db7c->Enabled_48A860()) {
+    if (g_game_6645c4->gameMode_1D8 == 4 && this->f78 && g_mouse_pointer_66db7c->Enabled_48A860()) {
         unsigned long t0 = timeGetTime();
         if (Mouse_5D95E0(pt, -dx, -dy)) {
             int tile_id = Tile_5D9680(pt[0], pt[1], &tx, &ty);
@@ -445,11 +445,11 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                 }
             }
         picked:
-            g_6645c4->Add_41C800(0x11, timeGetTime() - t1);
+            g_game_6645c4->Add_41C800(0x11, timeGetTime() - t1);
             if (!found)
                 found = Find_5DA140(this->f34c, pt[0], pt[1], 10, 0x28, &hit_id);
             this->player_10c->Pick_B0(found, hit_id, tile_id, tx, ty, &pick_a, &pick_b);
-            g_66db7c->Set_48B420(pick_a);
+            g_mouse_pointer_66db7c->Set_48B420(pick_a);
             this->f350 = found;
             this->f360 = pick_b;
             if (found)

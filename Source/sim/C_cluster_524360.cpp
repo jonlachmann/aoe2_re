@@ -2,7 +2,7 @@
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/C_cluster_525610.hpp"
 #include "engine-late/T5E5CF0Map.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include <string.h>
 
 // Guest-allocated (world +0x10C object): bodies are guest-only.
@@ -125,7 +125,7 @@ T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int
         float len = sprite->count_5e * SpritePeriod(sprite);
         if (++field_108 > 100)
             field_108 = 0;
-        int r = (int)g_6645c4->world_41C->random_seed_90 + field_108;
+        int r = (int)g_game_6645c4->world_41C->random_seed_90 + field_108;
         if (r > 0x7fff)
             r = 0x7fff;
         len = len * r * 3.0518509e-05f;
@@ -495,7 +495,7 @@ void C_cluster_524360::Place_524C10(T524Node* n)
 // 0x524F30 — play an entry's sound (flag 8) panned/attenuated by its map
 // position relative to the view: pan from the screen x offset, volume from
 // the depth and the off-screen distance; inaudible below -5000.
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_525610.hpp"
 extern float g_626f8c;
 #include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
@@ -510,7 +510,7 @@ void C_cluster_524360::Play_524F30(T524Node* n)
         float vy = v->view_y_9c;
         float dy = n->y_20 - vy;
         int pan = (int)((dy + dx) * v->tile_scale_a0);
-        int d = (int)(n->field_04 * g_626f8c / g_6645c4->drawSystem_68->width_2c + (dy - dx) * v->tile_scale_a0);
+        int d = (int)(n->field_04 * g_626f8c / g_game_6645c4->drawSystem_68->width_2c + (dy - dx) * v->tile_scale_a0);
         int c;
         if (d > 0)
             c = 1000 - d;

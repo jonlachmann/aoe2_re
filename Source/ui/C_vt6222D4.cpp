@@ -164,7 +164,7 @@ struct TPathGroup_4A83B0 {
 #include "ui/C_cluster_49B030.hpp"
 #include "app/S48F970Get.hpp"
 #include <math.h>
-extern RGE_Object_Manager* g_66db74;
+extern RGE_Object_Manager* g_object_manager_66db74;
 extern int g_64d4c8;              // search budget percentage (-1 = unlimited)
 extern unsigned int g_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
@@ -243,8 +243,8 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
             path->count_0c = 0;
         return 0;
     }
-    int mask1 = g_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff;
-    int mask2 = (g_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff) | 0x4000;
+    int mask1 = g_object_manager_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff;
+    int mask2 = (g_object_manager_66db74->Mask_49C070(((float**)field_10->tbl_60)[(*fp1)->terrain_table_6E]) ^ 0xff) | 0x4000;
     id_count_ce638 = 0;
     int ids[255];
     ids[0] = u->id_04;
@@ -402,24 +402,24 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
                 nd = 0xff;
             if (nd < 8 && cost_fe18[nidx] <= nc)
                 goto next;
-            int* row = g_66db74->rows_1C[ny];
+            int* row = g_object_manager_66db74->rows_1C[ny];
             unsigned int cell = row[nx];
             if (!(mask1 & cell)) {
                 switch (dir) {
                 case 0:
-                    if ((row[nx + 1] & mask1) || (g_66db74->rows_1C[ny + 1][nx] & mask1))
+                    if ((row[nx + 1] & mask1) || (g_object_manager_66db74->rows_1C[ny + 1][nx] & mask1))
                         goto blocked;
                     break;
                 case 2:
-                    if ((g_66db74->rows_1C[ny + 1][nx] & mask1) || (row[nx - 1] & mask1))
+                    if ((g_object_manager_66db74->rows_1C[ny + 1][nx] & mask1) || (row[nx - 1] & mask1))
                         goto blocked;
                     break;
                 case 4:
-                    if ((row[nx - 1] & mask1) || (g_66db74->rows_1C[ny - 1][nx] & mask1))
+                    if ((row[nx - 1] & mask1) || (g_object_manager_66db74->rows_1C[ny - 1][nx] & mask1))
                         goto blocked;
                     break;
                 case 6:
-                    if ((g_66db74->rows_1C[ny - 1][nx] & mask1) || (row[nx + 1] & mask1))
+                    if ((g_object_manager_66db74->rows_1C[ny - 1][nx] & mask1) || (row[nx + 1] & mask1))
                         goto blocked;
                     break;
                 }
@@ -469,24 +469,24 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
             unsigned int v;
             switch (dir) {
             case 0:
-                if (g_66db74->rows_1C[ny][nx + 1] & mask2)
+                if (g_object_manager_66db74->rows_1C[ny][nx + 1] & mask2)
                     { blk = 0xfe; goto checked; }
-                v = g_66db74->rows_1C[ny + 1][nx];
+                v = g_object_manager_66db74->rows_1C[ny + 1][nx];
                 break;
             case 2:
-                if (g_66db74->rows_1C[ny + 1][nx] & mask2)
+                if (g_object_manager_66db74->rows_1C[ny + 1][nx] & mask2)
                     goto bad;
-                v = g_66db74->rows_1C[ny][nx - 1];
+                v = g_object_manager_66db74->rows_1C[ny][nx - 1];
                 break;
             case 4:
-                if (g_66db74->rows_1C[ny][nx - 1] & mask2)
+                if (g_object_manager_66db74->rows_1C[ny][nx - 1] & mask2)
                     goto bad;
-                v = g_66db74->rows_1C[ym][nx];
+                v = g_object_manager_66db74->rows_1C[ym][nx];
                 break;
             case 6:
-                if (g_66db74->rows_1C[ny - 1][nx] & mask2)
+                if (g_object_manager_66db74->rows_1C[ny - 1][nx] & mask2)
                     goto bad;
-                v = g_66db74->rows_1C[ny][nx + 1];
+                v = g_object_manager_66db74->rows_1C[ny][nx + 1];
                 break;
             default:
                 goto okD;

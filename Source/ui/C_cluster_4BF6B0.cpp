@@ -106,7 +106,7 @@ void RGE_RANDOM_MAP_MODULE::D_4BF2A0()
 // by each child's +0x24 priority (0x409DF0, ascending), log, then run every
 // child through its virtual slot +4 (pumping the comm object first); 0 as
 // soon as one fails.
-#include "game/C_global_66451C.hpp"   // g_664520
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
 class T4BF310Obj {
 public:
     virtual void slot_00(int a1);
@@ -149,8 +149,8 @@ char RGE_RANDOM_MAP_MODULE::Run_4BF310()
     ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x653a30, rand_5FCA45());
     for (T4BF310Link* l = (T4BF310Link*)children; l; l = l->next)
     {
-        if (g_664520)
-            g_664520->ReceivePump_427120();
+        if (g_comm_handler_664520)
+            g_comm_handler_664520->ReceivePump_427120();
         if (!l->obj->slot_04())
             return 0;
         ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x6539f4, rand_5FCA45());

@@ -66,7 +66,7 @@ void sub_4927C0()
 }
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
-// [index] (gfx/C_vt620A64.cpp calls it on g_66db74).
+// [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
 #include "ui/C_cluster_49B030.hpp"
 MATCH_FUNC(0x49F240)
 void RGE_Object_Manager::Zero_49F240(int index)
@@ -193,7 +193,7 @@ void S48D440::M_48D440(int a, int b, int c)
 }
 
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (was carried by the RMS section)
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (was carried by the RMS section)
 #endif
 
 // Tail-jump forwarders (address order), unclassed ui-region starts.
@@ -384,7 +384,7 @@ void __stdcall Destroy_4A2120_4A2120(void** slot)
 
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it

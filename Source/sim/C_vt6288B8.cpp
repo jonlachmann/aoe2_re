@@ -448,7 +448,7 @@ void TRIBE_Action_Hunt::SetState_543560(unsigned char s)
 // Vat(8). Tried return-0 arms instead of break (worse, 1939).
 #ifndef MATCHED_NATIVE
 class TRIBE_Game;
-extern TRIBE_Game* g_6645c4;
+extern TRIBE_Game* g_game_6645c4;
 #define T543ED0_P4(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3();
 #define T543ED0_P16(p) T543ED0_P4(p##a) T543ED0_P4(p##b) T543ED0_P4(p##c) T543ED0_P4(p##d)
 class T543ED0Unit;
@@ -778,7 +778,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             break;
         }
         float rate;
-        if (*(int*)((char*)g_6645c4 + 0x9dc))
+        if (*(int*)((char*)g_game_6645c4 + 0x9dc))
             rate = t->work_44;
         else
             rate = unit_08->owner_0c->world_8c->delta_sec_a8 * unit_08->master_08->work_rate_104 * type_30->workValue1_1c;

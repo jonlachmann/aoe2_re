@@ -1,5 +1,5 @@
 #include "C_vt61DF78.hpp"
-#include "sim/C_vt62C1E0.hpp"   // g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // g_game_6645c4
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "ui/C_cluster_49F630.hpp"
@@ -197,8 +197,8 @@ typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
 extern int __cdecl sub_5FCA14_ftol();
 extern void* g_664580;
-extern T41C330G50c* g_66450c;
-extern TChatLog* g_664524;
+extern T41C330G50c* g_saved_game_list_66450c;
+extern TChatLog* g_chat_log_664524;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
 // The +0x20C record loop reads the table through `rp`, a named field pointer
@@ -276,11 +276,11 @@ void V41C330::Dtor_41C330()
         g_664514_41C330 = 0;
     }
     {
-        T41C330Any* p = (T41C330Any*)g_66450c;
+        T41C330Any* p = (T41C330Any*)g_saved_game_list_66450c;
         if (p) {
             p->D_438F00();
             sub_5F90B0(p);
-            g_66450c = 0;
+            g_saved_game_list_66450c = 0;
         }
     }
     {
@@ -292,11 +292,11 @@ void V41C330::Dtor_41C330()
         }
     }
     {
-        T41C330Any* p = (T41C330Any*)g_664524;
+        T41C330Any* p = (T41C330Any*)g_chat_log_664524;
         if (p) {
             p->D_422A40();
             sub_5F90B0(p);
-            g_664524 = 0;
+            g_chat_log_664524 = 0;
         }
     }
     if (v->rec_20c) {
@@ -308,7 +308,7 @@ void V41C330::Dtor_41C330()
         v->rec_20c = 0;
     }
     ((RGE_Base_Game*)this)->Shutdown_41EB60();
-    g_66EA48.DestroyPanel_49F960("Blank Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Blank Screen");
     {
         T41C330Any* p = (T41C330Any*)v->map_68;
         if (p) {
@@ -323,7 +323,7 @@ void V41C330::Dtor_41C330()
     if (v->spi_58)
         SystemParametersInfoA(0x55, 1, 0, 2);
     if (v->pal_34) {
-        g_66EA48.ReleasePalette_49FE00(v->pal_34);
+        g_panel_system_66ea48.ReleasePalette_49FE00(v->pal_34);
         v->pal_34 = 0;
     }
     {
@@ -739,9 +739,9 @@ int RGE_Base_Game::OnActivateApp_420BE0(int a1, int a2, int a3, int a4)
             this->pausedByFocus_B38 = 0;
             Hook_41F730(0, 0);
         }
-        if (g_66EA48.GetCurrentPanel_49F620() != 0)
+        if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
         {
-            ((T49F620Result*)g_66EA48.GetCurrentPanel_49F620())->Vt_EC();
+            ((T49F620Result*)g_panel_system_66ea48.GetCurrentPanel_49F620())->Vt_EC();
         }
         slot_074();
         return 1;
@@ -808,7 +808,7 @@ void RGE_Base_Game::Shutdown_41EB60()
 {
     if (g_664524_41EB60)
         g_664524_41EB60->M_422DD0();
-    ((C_vt621F64*)&g_66EA48)->M_49FFD0();
+    ((C_vt621F64*)&g_panel_system_66ea48)->M_49FFD0();
     RGE_Game_World* w = world_41C;
     if (w && w->sounds_3c) {
         for (int i = 0; i < world_41C->sound_count_38; i++) {
@@ -876,8 +876,8 @@ int RGE_Base_Game::M_41ECF0()
             for (int i = 0; i < world_41C->sound_count_38; i++)
                 ((TS41ECF0**)world_41C->sounds_3c)[i]->Reload_51FDD0(soundSystem_80);
         }
-        g_66EA48.Slot01_4A0000();
-        T422DE0* o = *(T422DE0**)&g_664524;
+        g_panel_system_66ea48.Slot01_4A0000();
+        T422DE0* o = *(T422DE0**)&g_chat_log_664524;
         if (o)
             o->M_422DE0(soundSystem_80);
         slot_049();
@@ -1398,7 +1398,7 @@ void RGE_Base_Game::Hook_421E60()
 {
     if (field_1f4)
         SetCursor_41FA40(g_61c308(0, 0x7f02));
-    g_66EA48.Clear_49FFC0();
+    g_panel_system_66ea48.Clear_49FFC0();
     int v = field_204;
     field_200 = 0;
     if (v != 0)
@@ -1417,7 +1417,7 @@ void RGE_Base_Game::Hook_421EC0()
         if (g_61c324())
             g_61c320();
     }
-    g_66EA48.Set_49FFB0();
+    g_panel_system_66ea48.Set_49FFB0();
     field_200 = 1;
     if (field_1f4)
         SetCursor_41FA40(g_61c308(0, 0x7f00));
@@ -2103,7 +2103,7 @@ public:
 MATCH_FUNC(0x41D670)
 int __stdcall sub_41D670(int a1, int a2, int a3, int a4)
 {
-    T41D670Obj* p = ((T41D670Obj*)ADDR(g_6645c4));
+    T41D670Obj* p = ((T41D670Obj*)ADDR(g_game_6645c4));
     if (p != 0)
         return p->field_0->slot_08(p, a1, a2, a3, a4);
     return 0;
@@ -2235,7 +2235,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
             return 0;
         }
     }
-    g_66EA48.M_49FED0();
+    g_panel_system_66ea48.M_49FED0();
     ProgInfo* cfg = this->progInfo_24;
     char m1 = cfg->field_89c ? 2 : 1;
     char m2 = cfg->field_894 ? 2 : 1;
@@ -2274,13 +2274,13 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
             cfg->hInstance_410, ((int)this->hwnd_28), palette_34,
             m1, m2, cfg->width_8e4, cfg->height_8e8, f))
         return 0;
-    g_66EA48.ReleasePalette_49FE00(palette_34);
-    palette_34 = g_66EA48.GetPalette_49FB60(
+    g_panel_system_66ea48.ReleasePalette_49FE00(palette_34);
+    palette_34 = g_panel_system_66ea48.GetPalette_49FB60(
         (this->progInfo_24->palette_66e), 0xc544, 1);
     *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->field_0c;
     (((TDrawArea*)this->drawArea_6C))->Fill_460180(0, 0);
     ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
-    g_66EA48.M_49FF20();
+    g_panel_system_66ea48.M_49FF20();
     return 1;
 #endif
 }
@@ -2394,13 +2394,13 @@ void __cdecl Hook_422980Init(void* p, int a1)
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
 // and the operator-new/ctor/free-unwind sequence.
 #ifdef MATCHED_NATIVE
-extern void* g_664524;   // the guest declaration (T41C330G524*) is above, guest-only
+extern void* g_chat_log_664524;   // the guest declaration (T41C330G524*) is above, guest-only
 #endif
 MATCH_FUNC(0x41DBA0)
 int RGE_Base_Game::slot38_41DBA0()
 {
     T422980* p = new T422980(((int)this->hwnd_28));
-    *(int*)&g_664524 = (int)(size_t)p;
+    *(int*)&g_chat_log_664524 = (int)(size_t)p;
     return p != 0;
 }
 
@@ -2543,17 +2543,17 @@ int RGE_Base_Game::SetupComm_41DE50()
 {
 #ifndef MATCHED_NATIVE
     APPV->screen_1b0 = new T425750((int)APPV->hwnd_28, APPV->cfg_24->opt_878,
-        *(int*)&g_664524, APPV->cfg_24->r900);
+        *(int*)&g_chat_log_664524, APPV->cfg_24->r900);
     APPV->screen_1b0->M_408650((int)APPV->blk_1078);
     if (APPV->screen_1b0 == 0)
         return 0;
-    *(T438ED0**)&g_66450c = new T438ED0(APPV->screen_1b0);
+    *(T438ED0**)&g_saved_game_list_66450c = new T438ED0(APPV->screen_1b0);
     APPV->screen_1b0->M_425650(APPV->f1b4);
     APPV->screen_1b0->M_425680(APPV->f1bc);
     APPV->screen_1b0->M_408650(APPV->f1c0);
     APPV->screen_1b0->M_4256A0(APPV->f1c4);
     APPV->screen_1b0->M_408650(APPV->f1b8);
-    *(T425750**)&g_664520 = APPV->screen_1b0;
+    *(T425750**)&g_comm_handler_664520 = APPV->screen_1b0;
     if (APPV->f41c)
         APPV->f41c->SetGame_5E4610(APPV->screen_1b0);
     if (g_6645A0)
@@ -2586,7 +2586,7 @@ int RGE_Base_Game::SetupComm_41DE50()
         b3 = *(int*)(cfg + 0x90c);
     }
     ((S47C4Screen*)p)->Init_425750(hwnd, (int)(size_t)cfg,
-        *(int*)&g_664524, b0, b1, b2, b3);
+        *(int*)&g_chat_log_664524, b0, b1, b2, b3);
     this->comm_1B0 = p;
     ((S408650Nop*)p)->M_408650(
         (int)(size_t)((char*)this + 0x1078));
@@ -2595,7 +2595,7 @@ int RGE_Base_Game::SetupComm_41DE50()
     ((S408650Nop*)p)->M_408650(*(int*)((char*)this + 0x1c0));
     ((TCommunications_Handler*)p)->M_4256A0(*(int*)((char*)this + 0x1c4));
     ((S408650Nop*)p)->M_408650(*(int*)((char*)this + 0x1b8));
-    *(int*)&g_664520 = (int)(size_t)p;
+    *(int*)&g_comm_handler_664520 = (int)(size_t)p;
 #ifdef MATCHED_NATIVE
     {
         int pop = 0;
@@ -2632,18 +2632,18 @@ class T425750_41E000 { public: ~T425750_41E000(); };     // 0x426110
 MATCH_FUNC(0x41E000)
 void RGE_Base_Game::RebuildScreens_41E000()
 {
-    T438ED0_41E000* g = *(T438ED0_41E000**)&g_66450c;
+    T438ED0_41E000* g = *(T438ED0_41E000**)&g_saved_game_list_66450c;
     if (g)
     {
         delete g;
-        *(T438ED0_41E000**)&g_66450c = 0;
+        *(T438ED0_41E000**)&g_saved_game_list_66450c = 0;
     }
     T425750_41E000* s = (T425750_41E000*)comm_1B0;
     if (s)
     {
         delete s;
         comm_1B0 = 0;
-        g_664520 = 0;
+        g_comm_handler_664520 = 0;
     }
     SetupComm_41DE50();
 }
@@ -3153,9 +3153,9 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
     // 0x66EA48 and 0x61C2F4 still hold raw guest words in the native image, and
     // the 0x49F770/0x422420 matched bodies dereference guest-owned pointers; the
     // bring-up path only needs the allocated dialog and its setup call.
-    (void)&g_66EA48;
+    (void)&g_panel_system_66ea48;
 #else
-    g_66EA48.SetCurrentPanel_49F770(g_str_blank_screen_64D694, 0);
+    g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_blank_screen_64D694, 0);
     Mark_422420();
     g_61C2F4(((int)this->hwnd_28), 0xf, 0, 0);
 #endif
@@ -3294,10 +3294,10 @@ int RGE_Base_Game::OnSize_420D10(int a1, int a2, int a3, int a4)
                     (((S45EDE0 *)this->drawSystem_68))->height_30;
             }
         }
-        if (g_66EA48.GetCurrentPanel_49F620() != 0)
+        if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
         {
             T49F620Result* res =
-                (T49F620Result*)g_66EA48.GetCurrentPanel_49F620();
+                (T49F620Result*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             ProgInfo* cfg = this->progInfo_24;
             res->Vt_14(cfg->width_8e4, cfg->height_8e8);
         }
@@ -3352,7 +3352,7 @@ int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
         return drawSystem_68->Realize_45EE80((void*)hwnd, a2, a3, a4);
     }
     void* dc = GetDC((void*)hwnd);
-    T420E40Panel* p = (T420E40Panel*)g_66EA48.GetCurrentPanel_49F620();
+    T420E40Panel* p = (T420E40Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
     if (p) {
         if (p->Pal_4A3CE0())
             SelectPalette(dc, p->Pal_4A3CE0(), 0);
@@ -3512,7 +3512,7 @@ void RGE_Base_Game::Resize_421FC0(int w, int h)
             SetWindowPos(app->hwnd_28, 0, wr.left, wr.top, wr.right - wr.left - cr.right + w,
                          wr.bottom - wr.top - cr.bottom + h, 0);
     }
-    g_66EA48.DestroyPanel_49F960(g_str_status_screen_64D90C);
+    g_panel_system_66ea48.DestroyPanel_49F960(g_str_status_screen_64D90C);
 #else
     (void)w; (void)h;
 #endif
@@ -4064,7 +4064,7 @@ int RGE_Base_Game::Setup_41BC80()
         sub_5FCE14_sprintf(buf, g_str_player_d_nfo_64D5E4, v);
     else
         strcpy(buf, g_str_player_nfo_64D5D8);
-    int k160c = ((S664520App*)g_664520)->f160c;   // a local: eax, not edx
+    int k160c = ((S664520App*)g_comm_handler_664520)->f160c;   // a local: eax, not edx
     sub_4378C0(k160c, 5, g_str_creating_new_rge_game_info_64D5BC);
     APPV->f1c = new T4647C0(buf);
     sub_5FCE14_sprintf(buf, g_str_s_scenario_inf_64D5AC, APPV->cfg_24->path_d44);
@@ -4357,13 +4357,13 @@ int RGE_Base_Game::Idle_420450()
         int t = tick();
         ((TButtonPanel*)(this->soundSystem_80))->RightDblClick_5C6880(
             (int)hwnd_28, 0x113, 0, 0);
-        g_6645c4->Add_41C800(0xf, tick() - t);
+        g_game_6645c4->Add_41C800(0xf, tick() - t);
         int t2 = tick();
         if (this->soundManager_90 != 0)
             ((TSound_Driver*)(((void *)this->soundManager_90)))->M_5214E0();
-        g_6645c4->Add_41C800(0x10, tick() - t2);
+        g_game_6645c4->Add_41C800(0x10, tick() - t2);
     }
-    T49F620Result* res = (T49F620Result*)g_66EA48.GetCurrentPanel_49F620();
+    T49F620Result* res = (T49F620Result*)g_panel_system_66ea48.GetCurrentPanel_49F620();
     if (res != 0)
         res->Vt_13();
     if (this->comm_1B0 != 0)
@@ -4372,7 +4372,7 @@ int RGE_Base_Game::Idle_420450()
         {
             int t = tick();
             ((TCommunications_Handler*)(this->comm_1B0))->ReceivePump_427120();
-            g_6645c4->Add_41C800(0xe, tick() - t);
+            g_game_6645c4->Add_41C800(0xe, tick() - t);
         }
     }
     if (*(int*)((char*)this + 0x918) != 0)
@@ -4515,9 +4515,9 @@ int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
         progInfo_24->field_894 && !IsIconic(hwnd_28))
         return 0;
     if (g_664304_4206A0 == 0x1b) {
-        int p = (int)g_66EA48.FindPanel_49F630((const char*)0x64d90c);
-        if (g_66EA48.GetCurrentPanel_49F620() == p) {
-            g_66EA48.ReturnFromPanel_49F7C0(1);
+        int p = (int)g_panel_system_66ea48.FindPanel_49F630((const char*)0x64d90c);
+        if (g_panel_system_66ea48.GetCurrentPanel_49F620() == p) {
+            g_panel_system_66ea48.ReturnFromPanel_49F7C0(1);
             if (comm_1B0) {
                 ((C_global_669558*)comm_1B0)->UnlinkToLevel_42D020(5);
                 ((C_global_669558*)comm_1B0)->PostNotify_428460(0x17ac);
@@ -4601,7 +4601,7 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
         }
     }
     t = timeGetTime();
-    void* obj = g_6645c4->soundSystem_80;
+    void* obj = g_game_6645c4->soundSystem_80;
     if (obj)
     {
         ((T4208F0Upd*)obj)->M_5204C0();
@@ -4617,7 +4617,7 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     }
     unsigned long d = timeGetTime() - t3;
     unsigned long t2 = timeGetTime();
-    TSink4208F0* res = (TSink4208F0*)g_66EA48.GetCurrentPanel_49F620();
+    TSink4208F0* res = (TSink4208F0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
     if (res)
     {
         if (this->redrawPending_420)
@@ -5049,9 +5049,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
     if (*(void**)(o + 0x84) != 0)
         ((C_cluster_498F00*)*(void**)(o + 0x84))->HandleMessage_4998B0(hwnd, msg, wp, lp);
     v17 = 0;
-    if (g_66EA48.GetCurrentPanel_49F620() != 0)
+    if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
     {
-        v17 = ((TMsgSink41*)g_66EA48.GetCurrentPanel_49F620())->Vt_18(hwnd, msg, wp, lp);
+        v17 = ((TMsgSink41*)g_panel_system_66ea48.GetCurrentPanel_49F620())->Vt_18(hwnd, msg, wp, lp);
         if (v17 != 0 && msg != 0x200 && msg != 0x113)
             return v17;
     }
@@ -5100,7 +5100,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
         break;
     case 0x13:
         if (*(int*)(o + 0x2c) != 0)
-            g_66EA48.M_49FED0();
+            g_panel_system_66ea48.M_49FED0();
         break;
     case 0x100:
     case 0x104:
@@ -5131,8 +5131,8 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
         }
         break;
     case 0x105:
-        if (wp == 0x12 && g_66EA48.GetCurrentPanel_49F620() != 0)
-            ((TMsgSink41*)g_66EA48.GetCurrentPanel_49F620())->Vt_59();
+        if (wp == 0x12 && g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
+            ((TMsgSink41*)g_panel_system_66ea48.GetCurrentPanel_49F620())->Vt_59();
         break;
     case 0x1c:
         if (*(int*)(o + 0x2c) != 0)
@@ -5152,7 +5152,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
                         (*(TDraw41FA**)(o + 0x68))->Clear_45EA60();
                         a1->Mark_422420();
                     }
-                    g_66EA48.M_49FF20();
+                    g_panel_system_66ea48.M_49FF20();
                     if (*(int*)(o + 0x1d8) != 1)
                     {
                         if (*(TDraw41FA**)(o + 0x68) != 0)
@@ -5261,9 +5261,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
     if (*(void**)(o + 0x84) != 0)
         ((C_cluster_498F00*)*(void**)(o + 0x84))->HandleMessage_4998B0(hwnd, msg, wp, lp);
 
-    if (g_66EA48.GetCurrentPanel_49F620() != 0)
+    if (g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
     {
-        int v8 = g_66EA48.GetCurrentPanel_49F620();
+        int v8 = g_panel_system_66ea48.GetCurrentPanel_49F620();
         v17 = ((TMsgSink41*)v8)->Vt_18(hwnd, msg, wp, lp);
         if (v17 != 0 && msg != 512 && msg != 275)
             return v17;
@@ -5361,9 +5361,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
     case 0x105:  // WM_SYSKEYUP/CAPTURE
         if (wp == 18
-            && g_66EA48.GetCurrentPanel_49F620() != 0)
+            && g_panel_system_66ea48.GetCurrentPanel_49F620() != 0)
         {
-            int v14 = g_66EA48.GetCurrentPanel_49F620();
+            int v14 = g_panel_system_66ea48.GetCurrentPanel_49F620();
             ((TMsgSink41*)v14)->Vt_59();
         }
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
@@ -5430,7 +5430,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
                         ((S45EA60*)(size_t)v15)->Clear_45EA60();
                         a1->Mark_422420();
                     }
-                    g_66EA48.M_49FF20();
+                    g_panel_system_66ea48.M_49FF20();
                     if (*(int*)(o + 0x1d8) != 1)
                     {
                         if (*(int*)(o + 0x68) != 0)
@@ -5461,7 +5461,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
         return v17;
     case 19:  // WM_ERASEBKGND? 19
         if (*(int*)(o + 0x2c) != 0)
-            g_66EA48.M_49FED0();
+            g_panel_system_66ea48.M_49FED0();
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
     default:
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);

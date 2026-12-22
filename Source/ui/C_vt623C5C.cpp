@@ -1,6 +1,6 @@
 // C_vt623C5C — bodies; the class lives in the authoritative C_vt623C5C.hpp.
 #include "C_vt623C5C.hpp"
-#include "sim/C_vt62C1E0.hpp"     // g_6645c4 and its inherited CurrentPlayer_41F840
+#include "sim/C_vt62C1E0.hpp"     // g_game_6645c4 and its inherited CurrentPlayer_41F840
 #include "engine-late/C_vt62D238.hpp"
 
 // 0x4CC540 — constructor (13 args, ret 0x34): panel base ctor, keep the owner
@@ -148,10 +148,10 @@ C_vt623C5C_4CC540::C_vt623C5C_4CC540(TDrawArea* area, TPanel* parent, int x, int
     obj_11c->Setup_4AF3A0("Cmd", c0, c1, c2, -1, -1);
     obj_11c->SetText_4AF510(1, "<Cmd>");
     obj_11c->SetMultiState_4AF490(2);
-    ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
+    ((C_vt623C5C*)this)->SelectTool_4CD0F0(g_game_6645c4->field_1DC, g_game_6645c4->field_1DC);
 }
 
-// The player object returned by g_6645c4->CurrentPlayer_41F840 is RGE_Command; only this
+// The player object returned by g_game_6645c4->CurrentPlayer_41F840 is RGE_Command; only this
 // member is needed here (the full class lives in game/C_vt61E8A0.cpp).
 class T4AD800Player {
 public:
@@ -234,7 +234,7 @@ int C_vt623C5C::Notify_4CCBB0(TPanel* who, int code, int id1, int id2)
 {
     if (who) {
         if (who == (TPanel*)obj_104 && code == 1) {
-            g_6645c4->slot_004(0, 0);
+            g_game_6645c4->slot_004(0, 0);
             return code;
         }
         if (who == (TPanel*)object_list_btn_108 && code == 1) {
@@ -252,56 +252,56 @@ int C_vt623C5C::Notify_4CCBB0(TPanel* who, int code, int id1, int id2)
             return 1;
         }
         if (who == (TPanel*)obj_110 && code == 1) {
-            g_6645c4->slot_004(0x12, 0);
+            g_game_6645c4->slot_004(0x12, 0);
             return code;
         }
         if (who == (TPanel*)obj_10c && code == 1) {
-            g_6645c4->slot_004(0xe, 0);
+            g_game_6645c4->slot_004(0xe, 0);
             return code;
         }
         if (who == (TPanel*)obj_114 && code == 1) {
-            g_6645c4->slot_004(0x14, 0);
+            g_game_6645c4->slot_004(0x14, 0);
             return code;
         }
         if (who == (TPanel*)obj_118 && code == 1) {
-            g_6645c4->slot_004(3, 0);
+            g_game_6645c4->slot_004(3, 0);
             return code;
         }
         if (who == (TPanel*)obj_11c && code == 1) {
-            if (g_6645c4->gameMode_1D8 == 4) {
-                g_6645c4->SetGameMode_00C(6);
-                g_6645c4->world_41C->resync_28 = (char)code;
+            if (g_game_6645c4->gameMode_1D8 == 4) {
+                g_game_6645c4->SetGameMode_00C(6);
+                g_game_6645c4->world_41C->resync_28 = (char)code;
                 return code;
             }
-            g_6645c4->SetGameMode_00C(4);
+            g_game_6645c4->SetGameMode_00C(4);
             return 1;
         }
         if (who == (TPanel*)dialog_120) {
             if (strcmp((char*)((TPanel*)dialog_120)->Get_4A2060(), "Object List Dialog") == 0) {
                 if (code == 1) {
                     int sel = dialog_120->SelectedId_164();
-                    TRIBE_Game* g = g_6645c4;
+                    TRIBE_Game* g = g_game_6645c4;
                     g->field_424 = sel;
                     g->field_428 = 0;
                     g->field_426 = 0;
-                    g_6645c4->Destroy_4A2120(&dialog_120);
-                    g_6645c4->slot_004(code, 0);
-                    ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
+                    g_game_6645c4->Destroy_4A2120(&dialog_120);
+                    g_game_6645c4->slot_004(code, 0);
+                    ((T4AD800Player*)g_game_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
                     return code;
                 }
             } else if (strcmp((char*)((TPanel*)dialog_120)->Get_4A2060(), "Terrain List Dialog") == 0) {
                 if (code == 1) {
-                    g_6645c4->editorTerrain_42A = dialog_120->SelectedId_164();
-                    g_6645c4->Destroy_4A2120(&dialog_120);
-                    g_6645c4->slot_004(2, 0);
+                    g_game_6645c4->editorTerrain_42A = dialog_120->SelectedId_164();
+                    g_game_6645c4->Destroy_4A2120(&dialog_120);
+                    g_game_6645c4->slot_004(2, 0);
                     return code;
                 }
             } else {
                 return 1;
             }
             if (code == 2) {
-                g_6645c4->Destroy_4A2120(&dialog_120);
-                SelectTool_4CD0F0(g_6645c4->field_1DC, g_6645c4->field_1DC);
+                g_game_6645c4->Destroy_4A2120(&dialog_120);
+                SelectTool_4CD0F0(g_game_6645c4->field_1DC, g_game_6645c4->field_1DC);
             }
             return 1;
         }
@@ -321,15 +321,15 @@ MATCH_FUNC(0x4CCEF0)
 int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
 {
     int x0, y0, x1, y1;
-    if (g_6645c4->Hook_41F660(0))
+    if (g_game_6645c4->Hook_41F660(0))
         return 0;
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7)
         return 0;
     switch (key) {
     case 0x2e:
-        if (g_6645c4->field_1DC == 0x12) {
-            RGE_Action_Object* u = (RGE_Action_Object*)g_6645c4->CurrentPlayer_41F840()->field_1a4;
+        if (g_game_6645c4->field_1DC == 0x12) {
+            RGE_Action_Object* u = (RGE_Action_Object*)g_game_6645c4->CurrentPlayer_41F840()->field_1a4;
             if (u) {
                 unsigned char level;
                 if (u->sprite_list_18)
@@ -346,10 +346,10 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
         }
         break;
     case 0x21:
-        if (g_6645c4->field_1DC == 3) {
+        if (g_game_6645c4->field_1DC == 3) {
             view_fc->GetRect_5D4190(&y1, &x1, &y0, &x0, 1);
-            g_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, 1, 1);
-            g_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
+            g_game_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, 1, 1);
+            g_game_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
             view_fc->SetRedraw_20(2);
             if (panel_100)
                 panel_100->SetRedraw_20(2);
@@ -357,10 +357,10 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
         }
         break;
     case 0x22:
-        if (g_6645c4->field_1DC == 3) {
+        if (g_game_6645c4->field_1DC == 3) {
             view_fc->GetRect_5D4190(&y1, &x1, &y0, &x0, 1);
-            g_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, -1, 1);
-            g_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
+            g_game_6645c4->world_41C->map_34->Elevate_4817A0(y1, x1, y0, x0, 0, -1, 1);
+            g_game_6645c4->world_41C->map_34->Settle_47E0D0(y1, x1, y0, x0, 8);
             view_fc->SetRedraw_20(2);
             if (panel_100)
                 panel_100->SetRedraw_20(2);
@@ -377,10 +377,10 @@ void C_vt623C5C::SelectTool_4CD0F0(int a1, int a2)
     switch (a1)
     {
     case 1:
-        ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
+        ((T4AD800Player*)g_game_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
         break;
     case 18:
-        ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
+        ((T4AD800Player*)g_game_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
         break;
     case 2:
         view_fc->SetRect_5D40F0(-1, -1, -1, -1);
@@ -415,7 +415,7 @@ void C_vt623C5C::SelectTool_4CD0F0(int a1, int a2)
         obj_104->SelectRadio_4AF870();
         return;
     }
-    ((T4AD800Player*)g_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
+    ((T4AD800Player*)g_game_6645c4->CurrentPlayer_41F840())->ClearSel_4AD800();
 }
 
 // 0x4CD220 — slot +0x30 draw: when it has a draw area and is visible and

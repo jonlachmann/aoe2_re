@@ -154,7 +154,7 @@ void RGE_Sound::Release_51FEB0(unsigned long now)
 
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 extern unsigned char g_7407cc;
 // Second name for C_cluster_520720::Play_520A80: the original keeps the
@@ -173,7 +173,7 @@ void RGE_Sound::Play_51FF10(int mode, int pan, int volume, short civ, short play
     short n = count_02;
     if (n <= 0)
         return;
-    int r = g_6645c4->world_41C->random_seed_90 * 100 / 0x7fff;
+    int r = g_game_6645c4->world_41C->random_seed_90 * 100 / 0x7fff;
     for (int i = n - 1; i >= 0; i--) {
         TSoundItem51F* it = &items_04[i];
         if ((it->civ_16 == -1 || it->civ_16 == civ) && (it->player_18 == -1 || it->player_18 == player)) {
@@ -208,7 +208,7 @@ TSoundItem51F* RGE_Sound::Pick_520030()
     short n = count_02;
     if (n <= 0)
         return 0;
-    int r = g_6645c4->world_41C->random_seed_90 * 100 / 0x7fff;
+    int r = g_game_6645c4->world_41C->random_seed_90 * 100 / 0x7fff;
     for (int i = 0; i < n; i++) {
         r -= items_04[i].prob_14;
         if (r <= 0) {

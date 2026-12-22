@@ -20,7 +20,7 @@ C_cluster_472AA0* C_cluster_472AA0::Init_472AA0(int a1, int a2)
 // and release the file through 4BE860. Returns 0 on any failure, 1 on success.
 // The success block sits inside `if (handle > -1)` so it is laid out before
 // the shared failure epilogue.
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern void __cdecl sub_499C40(void** a1, char* a2);
 extern int __cdecl sub_4BE760(int a1, int a2);
@@ -43,8 +43,8 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     char* v7;
     char* v8;
     int v9;
-    v4 = ((RGE_Action_Bird*)g_6645c4)->M_409A10();
-    v5 = g_6645c4->playerProfile_1C;
+    v4 = ((RGE_Action_Bird*)g_game_6645c4)->M_409A10();
+    v5 = g_game_6645c4->playerProfile_1C;
     if (v5 == 0)
         goto fail;
     v6 = v5->ProfileId_464FF0();

@@ -74,7 +74,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
 {
     TPanel* list[8];
     *(void**)this = &g_vt_6242DC;
-    g_6645c4->M_421A50();
+    g_game_6645c4->M_421A50();
     field_7f0 = 0;
     field_7f8 = 0;
     field_7e8 = 0;
@@ -93,7 +93,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     field_81c = 0;
     field_820 = 0;
     field_824 = 0;
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr4", 0xc386, 1)) {
         field_dc = 1;
         return;
@@ -105,7 +105,7 @@ C_vt6242DC_4D3F90::C_vt6242DC_4D3F90() : TScr4D3F90("Campaign Editor Screen")
     M_4A4570(this, &field_7e8, 0x2bc1, 0x19, 0xc, 0x2ee, 0x25, 1, 1, 0, 0);
     M_4A4570(this, &field_7ec, 0x2bc2, 0x64, 0x64, 0x104, 0x14, 4, 0, 0, 0);
     M_4A4ED0(this, &field_828, 0x17c, 0xc8, 0x64, 0x78, 0x17c, 0x18, 0xb);
-    char* pname = g_6645c4->installDir_210;
+    char* pname = g_game_6645c4->installDir_210;
     int w = 0xf6 - strlen(pname) > 0x50 ? 0x50 : 0xf6 - strlen(pname);
     M_4A4CE0(field_828, &field_808, GetString_4A2180(0x2bca), w, 5, 0, 0, 0x168, 0x18, 0xb, 1, 1, 1);
     M_4A3D40(this, &field_814, 0x2bc4, 0, 0x1f4, 0x78, 0xc8, 0x1e, 0, 0, 0);
@@ -222,8 +222,8 @@ public:
 MATCH_FUNC(0x4D4480)
 C_vt6242DC_4D4480::~C_vt6242DC_4D4480()
 {
-    g_66EA48.DestroyPanel_49F960("Cancel Dialog");
-    g_66EA48.DestroyPanel_49F960("Load Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Load Dialog");
     if (field_7e8)
         delete field_7e8;
     if (field_7f0)
@@ -275,7 +275,7 @@ void TRIBE_Screen_Campaign_Editor::FillCampaigns_4D4600()
 
     campaign_drop_828->M_4B27F0(1);
     campaign_drop_828->Clear_4B2AD0();
-    sub_5FCE14(buf, "%s*.cpn", g_6645c4->progInfo_24->dir_e49);
+    sub_5FCE14(buf, "%s*.cpn", g_game_6645c4->progInfo_24->dir_e49);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -307,7 +307,7 @@ void TRIBE_Screen_Campaign_Editor::FillScenarios_4D4710()
 
     scenario_list_7f8->bulkAdd_174 = 1;
     scenario_list_7f8->Clear_4BD5E0();
-    sub_5FCE14(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
+    sub_5FCE14(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -377,7 +377,7 @@ void TRIBE_Screen_Campaign_Editor::Open_4D48E0()
     if (M_4D5340())
     {
         sub_499BC0(&fname, name_edit_808->GetText_4B32E0(), ".cpn");
-        sub_499BC0(&path, g_6645c4->progInfo_24->dir_e49, fname);
+        sub_499BC0(&path, g_game_6645c4->progInfo_24->dir_e49, fname);
         if (sub_5FEB15(path, &fd) != -1)
         {
             campaign_82c = (TCampaignFile*)new T4D4A30Cpn(fname);
@@ -412,7 +412,7 @@ void TRIBE_Screen_Campaign_Editor::Save_4D4A30()
     int i;
     T4D4A30Cpn* cpn;
 
-    g_6645c4->Hook_421E60();
+    g_game_6645c4->Hook_421E60();
     if (!M_4D5340())
         return;
     name = name_edit_808->GetText_4B32E0();
@@ -451,7 +451,7 @@ void TRIBE_Screen_Campaign_Editor::Save_4D4A30()
             MessageBoxId_4A5CE0(0x2bcb, 0, 0x1c2, 0x64, 1);
         sub_5F90B0(fname);
         FillCampaigns_4D4600();
-        g_6645c4->M_421A50();
+        g_game_6645c4->M_421A50();
     }
     modified_7e4 = 0;
 }
@@ -585,11 +585,11 @@ int TRIBE_Screen_Campaign_Editor::Notify_4D4EB0(TPanel* who, int code, int a3, i
                 }
                 else
                 {
-                    g_6645c4->Hook_421E60();
-                    if (!g_66EA48.FindPanel_49F630("Main Menu"))
+                    g_game_6645c4->Hook_421E60();
+                    if (!g_panel_system_66ea48.FindPanel_49F630("Main Menu"))
                         new T4D4EB0Menu;
-                    g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-                    g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
+                    g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+                    g_panel_system_66ea48.DestroyPanel_49F960("Campaign Editor Screen");
                     return 1;
                 }
             }
@@ -597,11 +597,11 @@ int TRIBE_Screen_Campaign_Editor::Notify_4D4EB0(TPanel* who, int code, int a3, i
                 Save_4D4A30();
             else if (who == exit_btn_810)
             {
-                g_6645c4->Hook_421E60();
-                if (!g_66EA48.FindPanel_49F630("Main Menu"))
+                g_game_6645c4->Hook_421E60();
+                if (!g_panel_system_66ea48.FindPanel_49F630("Main Menu"))
                     new T4D4EB0Menu;
-                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-                g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Campaign Editor Screen");
                 return 1;
             }
             else if (who == add_btn_818)
@@ -615,22 +615,22 @@ int TRIBE_Screen_Campaign_Editor::Notify_4D4EB0(TPanel* who, int code, int a3, i
         }
         if (((T4D4EB0Who*)who)->Get_4A2060() && !strcmp(((T4D4EB0Who*)who)->Get_4A2060(), "Cancel Dialog"))
         {
-            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
             if (code == 0)
                 Save_4D4A30();
             else if (code != 1)
                 goto out1;
-            g_6645c4->Hook_421E60();
-            if (!g_66EA48.FindPanel_49F630("Main Menu"))
+            g_game_6645c4->Hook_421E60();
+            if (!g_panel_system_66ea48.FindPanel_49F630("Main Menu"))
                 new T4D4EB0Menu;
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Campaign Editor Screen");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Campaign Editor Screen");
 out1:
             return 1;
         }
         if (((T4D4EB0Who*)who)->Get_4A2060() && !strcmp(((T4D4EB0Who*)who)->Get_4A2060(), "Load Dialog"))
         {
-            g_66EA48.DestroyPanel_49F960("Load Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("Load Dialog");
             if (code == 0)
                 Save_4D4A30();
             else if (code != 1)

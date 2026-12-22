@@ -242,7 +242,7 @@ unsigned char TRIBE_Action_Pickup::Update_547470()
         int id = t->master_08->id_10;
         t->Die_70();
         SetTarget_402960(0);
-        g_6645c4->Notify_40(0x8c, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
+        g_game_6645c4->Notify_40(0x8c, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
         switch (id) {
         case 0x11d: ((T547470Unit*)actor_08)->SetType_5C(((T547470Unit*)actor_08)->owner_0c->types_74[0x11e]); return 1;
         case 0x11f: ((T547470Unit*)actor_08)->SetType_5C(((T547470Unit*)actor_08)->owner_0c->types_74[0x12c]); return 1;

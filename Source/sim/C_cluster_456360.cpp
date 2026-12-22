@@ -79,7 +79,7 @@ public:
 struct EJ_Match552 { int player; int value; };
 
 extern EJ_Me552* g_ej_741f68;
-extern TAIRuleEngine* g_ej_741f6c;   // the expert-system context (0x40F0C0 cluster)
+extern TAIRuleEngine* g_ai_rule_engine_741f6c;   // the expert-system context (0x40F0C0 cluster)
 extern EJ_World552* g_ej_741f70;
 extern EJ_Match552 g_ej_740b00[11];
 
@@ -101,7 +101,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i)) {
                 g_ej_740b00[0].player = i;
-                g_ej_740b00[0].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[0].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -110,7 +110,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && cb(i)) {
                 g_ej_740b00[1].player = i;
-                g_ej_740b00[1].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[1].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -119,7 +119,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i)) {
                 g_ej_740b00[2].player = i;
-                g_ej_740b00[2].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[2].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -128,7 +128,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i)) {
                 g_ej_740b00[3].player = i;
-                g_ej_740b00[3].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[3].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -137,7 +137,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i)) {
                 g_ej_740b00[4].player = i;
-                g_ej_740b00[4].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[4].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -146,7 +146,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 3 && cb(i)) {
                 g_ej_740b00[5].player = i;
-                g_ej_740b00[5].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[5].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -155,7 +155,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && cb(i)) {
                 g_ej_740b00[6].player = i;
-                g_ej_740b00[6].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[6].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -164,7 +164,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && !g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i)) {
                 g_ej_740b00[7].player = i;
-                g_ej_740b00[7].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[7].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -173,7 +173,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i)) {
                 g_ej_740b00[8].player = i;
-                g_ej_740b00[8].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[8].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -182,7 +182,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i)) {
                 g_ej_740b00[9].player = i;
-                g_ej_740b00[9].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[9].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -191,7 +191,7 @@ extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 1 && cb(i)) {
                 g_ej_740b00[10].player = i;
-                g_ej_740b00[10].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[10].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -239,7 +239,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a)) {
                 g_ej_740b00[0].player = i;
-                g_ej_740b00[0].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[0].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -248,7 +248,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && cb(i, a)) {
                 g_ej_740b00[1].player = i;
-                g_ej_740b00[1].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[1].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -257,7 +257,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a)) {
                 g_ej_740b00[2].player = i;
-                g_ej_740b00[2].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[2].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -266,7 +266,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a)) {
                 g_ej_740b00[3].player = i;
-                g_ej_740b00[3].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[3].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -275,7 +275,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a)) {
                 g_ej_740b00[4].player = i;
-                g_ej_740b00[4].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[4].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -284,7 +284,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a)) {
                 g_ej_740b00[5].player = i;
-                g_ej_740b00[5].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[5].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -293,7 +293,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && cb(i, a)) {
                 g_ej_740b00[6].player = i;
-                g_ej_740b00[6].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[6].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -302,7 +302,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && !g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a)) {
                 g_ej_740b00[7].player = i;
-                g_ej_740b00[7].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[7].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -311,7 +311,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a)) {
                 g_ej_740b00[8].player = i;
-                g_ej_740b00[8].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[8].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -320,7 +320,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a)) {
                 g_ej_740b00[9].player = i;
-                g_ej_740b00[9].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[9].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -329,7 +329,7 @@ int ForEachPlayer_551B90(int which, EJ_Cb2 cb, int a)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a)) {
                 g_ej_740b00[10].player = i;
-                g_ej_740b00[10].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[10].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -381,7 +381,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a, b)) {
                 g_ej_740b00[0].player = i;
-                g_ej_740b00[0].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[0].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -390,7 +390,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && cb(i, a, b)) {
                 g_ej_740b00[1].player = i;
-                g_ej_740b00[1].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[1].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -399,7 +399,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a, b)) {
                 g_ej_740b00[2].player = i;
-                g_ej_740b00[2].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[2].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -408,7 +408,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a, b)) {
                 g_ej_740b00[3].player = i;
-                g_ej_740b00[3].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[3].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -417,7 +417,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a, b)) {
                 g_ej_740b00[4].player = i;
-                g_ej_740b00[4].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[4].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -426,7 +426,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a, b)) {
                 g_ej_740b00[5].player = i;
-                g_ej_740b00[5].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[5].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -435,7 +435,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && cb(i, a, b)) {
                 g_ej_740b00[6].player = i;
-                g_ej_740b00[6].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[6].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -444,7 +444,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && !g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a, b)) {
                 g_ej_740b00[7].player = i;
-                g_ej_740b00[7].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[7].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -453,7 +453,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a, b)) {
                 g_ej_740b00[8].player = i;
-                g_ej_740b00[8].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[8].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -462,7 +462,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a, b)) {
                 g_ej_740b00[9].player = i;
-                g_ej_740b00[9].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[9].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -471,7 +471,7 @@ int ForEachPlayer_552300(int which, EJ_Cb3 cb, int a, int b)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a, b)) {
                 g_ej_740b00[10].player = i;
-                g_ej_740b00[10].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[10].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -519,7 +519,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a, b, c)) {
                 g_ej_740b00[0].player = i;
-                g_ej_740b00[0].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[0].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -528,7 +528,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && cb(i, a, b, c)) {
                 g_ej_740b00[1].player = i;
-                g_ej_740b00[1].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[1].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -537,7 +537,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a, b, c)) {
                 g_ej_740b00[2].player = i;
-                g_ej_740b00[2].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[2].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -546,7 +546,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a, b, c)) {
                 g_ej_740b00[3].player = i;
-                g_ej_740b00[3].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[3].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -555,7 +555,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a, b, c)) {
                 g_ej_740b00[4].player = i;
-                g_ej_740b00[4].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[4].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -564,7 +564,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a, b, c)) {
                 g_ej_740b00[5].player = i;
-                g_ej_740b00[5].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[5].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -573,7 +573,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && cb(i, a, b, c)) {
                 g_ej_740b00[6].player = i;
-                g_ej_740b00[6].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[6].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -582,7 +582,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->id != i && !g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 0 && cb(i, a, b, c)) {
                 g_ej_740b00[7].player = i;
-                g_ej_740b00[7].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[7].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -591,7 +591,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 3 && cb(i, a, b, c)) {
                 g_ej_740b00[8].player = i;
-                g_ej_740b00[8].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[8].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -600,7 +600,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (!g_ej_741f70->players[i]->IsActive_48F970() && g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a, b, c)) {
                 g_ej_740b00[9].player = i;
-                g_ej_740b00[9].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[9].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -609,7 +609,7 @@ int ForEachPlayer_552AE0(int which, EJ_Cb4 cb, int a, int b, int c)
         for (i = 1; i < g_ej_741f70->numPlayers; i++) {
             if (g_ej_741f68->Stance_4AD440(i) == 1 && cb(i, a, b, c)) {
                 g_ej_740b00[10].player = i;
-                g_ej_740b00[10].value = g_ej_741f6c->Get_40E2A0();
+                g_ej_740b00[10].value = g_ai_rule_engine_741f6c->Get_40E2A0();
                 return 1;
             }
         }
@@ -1981,14 +1981,14 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
 {
     int i;
     int val;
-    g_741f78 = g_6645c4->Get_5BB140();
-    g_741f7c = g_6645c4->Get_5BB150();
-    g_741f80 = g_6645c4->Get_5BAD70();
-    g_741f84 = g_6645c4->Get_5BAEA0();
-    g_741f88 = g_6645c4->Get_5BB110();
-    g_741f8c = g_6645c4->Get_5BB120();
-    g_741f90 = g_6645c4->Get9AE_421800();
-    g_741f94 = g_6645c4->Get9BE_4219E0();
+    g_741f78 = g_game_6645c4->Get_5BB140();
+    g_741f7c = g_game_6645c4->Get_5BB150();
+    g_741f80 = g_game_6645c4->Get_5BAD70();
+    g_741f84 = g_game_6645c4->Get_5BAEA0();
+    g_741f88 = g_game_6645c4->Get_5BB110();
+    g_741f8c = g_game_6645c4->Get_5BB120();
+    g_741f90 = g_game_6645c4->Get9AE_421800();
+    g_741f94 = g_game_6645c4->Get9BE_4219E0();
     if (!g_741f8c)
         g_741f8c = 2;
     if (!g_741f88)
@@ -2010,8 +2010,8 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
                 continue;
             val = *(int*)(p->ai_1068 + 0x3f48);
         }
-        g_ej_741f6c->AddConst_40EC20(val, "my-player-number", (short)p->id);
-        g_ej_741f6c->AddConst_40EC20(val, "my-civ", p->b155);
+        g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-player-number", (short)p->id);
+        g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-civ", p->b155);
         int a = 0, b = 0, c = 0, d = 0;
         switch (p->b155) {
             case 1:
@@ -2093,15 +2093,15 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
                 d = -283;
                 break;
         }
-        g_ej_741f6c->AddConst_40EC20(val, "my-unique-unit", a);
-        g_ej_741f6c->AddConst_40EC20(val, "my-unique-unit-upgrade", b);
-        g_ej_741f6c->AddConst_40EC20(val, "my-elite-unique-unit", c);
-        g_ej_741f6c->AddConst_40EC20(val, "my-unique-unit-line", d);
+        g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-unique-unit", a);
+        g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-unique-unit-upgrade", b);
+        g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-elite-unique-unit", c);
+        g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-unique-unit-line", d);
     }
     if (g_741f78)
-        g_ej_741f6c->AddFlag_40EC60("DEATH-MATCH");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DEATH-MATCH");
     if (g_741f7c)
-        g_ej_741f6c->AddFlag_40EC60("REGICIDE");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("REGICIDE");
     for (i = 1; i < g_ej_741f70->numPlayers; i++) {
         EJ_Player552* p = g_ej_741f70->players[i];
         if (!p)
@@ -2119,211 +2119,211 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         }
         switch (p->b155) {
         case 0:
-            g_ej_741f6c->AddFlag_40EBE0(val, "GAIA");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "GAIA");
             break;
         case 1:
-            g_ej_741f6c->AddFlag_40EBE0(val, "BRITON-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "BRITON-CIV");
             break;
         case 7:
-            g_ej_741f6c->AddFlag_40EBE0(val, "BYZANTINE-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "BYZANTINE-CIV");
             break;
         case 13:
-            g_ej_741f6c->AddFlag_40EBE0(val, "CELTIC-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "CELTIC-CIV");
             break;
         case 6:
-            g_ej_741f6c->AddFlag_40EBE0(val, "CHINESE-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "CHINESE-CIV");
             break;
         case 2:
-            g_ej_741f6c->AddFlag_40EBE0(val, "FRANKISH-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "FRANKISH-CIV");
             break;
         case 3:
-            g_ej_741f6c->AddFlag_40EBE0(val, "GOTHIC-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "GOTHIC-CIV");
             break;
         case 5:
-            g_ej_741f6c->AddFlag_40EBE0(val, "JAPANESE-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "JAPANESE-CIV");
             break;
         case 12:
-            g_ej_741f6c->AddFlag_40EBE0(val, "MONGOL-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "MONGOL-CIV");
             break;
         case 8:
-            g_ej_741f6c->AddFlag_40EBE0(val, "PERSIAN-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "PERSIAN-CIV");
             break;
         case 9:
-            g_ej_741f6c->AddFlag_40EBE0(val, "SARACEN-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "SARACEN-CIV");
             break;
         case 4:
-            g_ej_741f6c->AddFlag_40EBE0(val, "TEUTONIC-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "TEUTONIC-CIV");
             break;
         case 10:
-            g_ej_741f6c->AddFlag_40EBE0(val, "TURKISH-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "TURKISH-CIV");
             break;
         case 11:
-            g_ej_741f6c->AddFlag_40EBE0(val, "VIKING-CIV");
+            g_ai_rule_engine_741f6c->AddFlag_40EBE0(val, "VIKING-CIV");
             break;
         }
     }
     switch (g_741f80) {
     case 0:
-        g_ej_741f6c->AddFlag_40EC60("TINY-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("TINY-MAP");
         break;
     case 1:
-        g_ej_741f6c->AddFlag_40EC60("SMALL-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("SMALL-MAP");
         break;
     case 2:
-        g_ej_741f6c->AddFlag_40EC60("MEDIUM-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("MEDIUM-MAP");
         break;
     case 3:
-        g_ej_741f6c->AddFlag_40EC60("NORMAL-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("NORMAL-MAP");
         break;
     case 4:
-        g_ej_741f6c->AddFlag_40EC60("LARGE-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("LARGE-MAP");
         break;
     case 5:
-        g_ej_741f6c->AddFlag_40EC60("GIANT-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("GIANT-MAP");
         break;
     }
     switch (g_741f84) {
     case 9:
-        g_ej_741f6c->AddFlag_40EC60("ARABIA-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("ARABIA-MAP");
         break;
     case 10:
-        g_ej_741f6c->AddFlag_40EC60("ARCHIPELAGO-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("ARCHIPELAGO-MAP");
         break;
     case 11:
-        g_ej_741f6c->AddFlag_40EC60("BALTIC-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("BALTIC-MAP");
         break;
     case 12:
-        g_ej_741f6c->AddFlag_40EC60("BLACK-FOREST-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("BLACK-FOREST-MAP");
         break;
     case 13:
-        g_ej_741f6c->AddFlag_40EC60("COASTAL-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("COASTAL-MAP");
         break;
     case 14:
-        g_ej_741f6c->AddFlag_40EC60("CONTINENTAL-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("CONTINENTAL-MAP");
         break;
     case 15:
-        g_ej_741f6c->AddFlag_40EC60("CRATER-LAKE-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("CRATER-LAKE-MAP");
         break;
     case 16:
-        g_ej_741f6c->AddFlag_40EC60("FORTRESS-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("FORTRESS-MAP");
         break;
     case 17:
-        g_ej_741f6c->AddFlag_40EC60("GOLD-RUSH-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("GOLD-RUSH-MAP");
         break;
     case 18:
-        g_ej_741f6c->AddFlag_40EC60("HIGHLAND-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("HIGHLAND-MAP");
         break;
     case 19:
-        g_ej_741f6c->AddFlag_40EC60("ISLANDS-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("ISLANDS-MAP");
         break;
     case 20:
-        g_ej_741f6c->AddFlag_40EC60("MEDITERRANEAN-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("MEDITERRANEAN-MAP");
         break;
     case 21:
-        g_ej_741f6c->AddFlag_40EC60("MIGRATION-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("MIGRATION-MAP");
         break;
     case 22:
-        g_ej_741f6c->AddFlag_40EC60("RIVERS-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("RIVERS-MAP");
         break;
     case 23:
-        g_ej_741f6c->AddFlag_40EC60("TEAM-ISLANDS-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("TEAM-ISLANDS-MAP");
         break;
     default:
-        g_ej_741f6c->AddFlag_40EC60("SCENARIO-MAP");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("SCENARIO-MAP");
         break;
     }
     switch (g_ej_741f70->f200) {
     case 0:
-        g_ej_741f6c->AddFlag_40EC60("VICTORY-STANDARD");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("VICTORY-STANDARD");
         break;
     case 1:
-        g_ej_741f6c->AddFlag_40EC60("VICTORY-CONQUEST");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("VICTORY-CONQUEST");
         break;
     case 2:
-        g_ej_741f6c->AddFlag_40EC60("VICTORY-TIME-LIMIT");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("VICTORY-TIME-LIMIT");
         break;
     case 3:
-        g_ej_741f6c->AddFlag_40EC60("VICTORY-SCORE");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("VICTORY-SCORE");
         break;
     case 4:
-        g_ej_741f6c->AddFlag_40EC60("VICTORY-CUSTOM");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("VICTORY-CUSTOM");
         break;
     }
     switch (g_741f8c) {
     case 2:
-        g_ej_741f6c->AddFlag_40EC60("DARK-AGE-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DARK-AGE-START");
         break;
     case 3:
-        g_ej_741f6c->AddFlag_40EC60("FEUDAL-AGE-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("FEUDAL-AGE-START");
         break;
     case 4:
-        g_ej_741f6c->AddFlag_40EC60("CASTLE-AGE-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("CASTLE-AGE-START");
         break;
     case 5:
-        g_ej_741f6c->AddFlag_40EC60("IMPERIAL-AGE-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("IMPERIAL-AGE-START");
         break;
     case 6:
-        g_ej_741f6c->AddFlag_40EC60("POST-IMPERIAL-AGE-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POST-IMPERIAL-AGE-START");
         break;
     }
     switch (g_741f94) {
     case 4:
-        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-EASIEST");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DIFFICULTY-EASIEST");
         break;
     case 3:
-        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-EASY");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DIFFICULTY-EASY");
         break;
     case 2:
-        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-MODERATE");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DIFFICULTY-MODERATE");
         break;
     case 1:
-        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-HARD");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DIFFICULTY-HARD");
         break;
     case 0:
-        g_ej_741f6c->AddFlag_40EC60("DIFFICULTY-HARDEST");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("DIFFICULTY-HARDEST");
         break;
     }
-    switch (g_6645c4->Get_5BB160()) {
+    switch (g_game_6645c4->Get_5BB160()) {
     case 25:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-25");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-25");
         break;
     case 50:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-50");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-50");
         break;
     case 75:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-75");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-75");
         break;
     case 100:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-100");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-100");
         break;
     case 125:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-125");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-125");
         break;
     case 150:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-150");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-150");
         break;
     case 175:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-175");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-175");
         break;
     case 200:
-        g_ej_741f6c->AddFlag_40EC60("POPULATION-CAP-200");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-200");
         break;
     }
     switch (g_741f88) {
     case 3:
-        g_ej_741f6c->AddFlag_40EC60("HIGH-RESOURCES-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("HIGH-RESOURCES-START");
         break;
     case 2:
-        g_ej_741f6c->AddFlag_40EC60("MEDIUM-RESOURCES-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("MEDIUM-RESOURCES-START");
         break;
     case 1:
-        g_ej_741f6c->AddFlag_40EC60("LOW-RESOURCES-START");
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("LOW-RESOURCES-START");
         break;
     }
-    if (g_6645c4->GetC9_421D50())
-        g_ej_741f6c->AddFlag_40EC60("GAME-SPEED-LOCKED");
-    if (g_6645c4->GetCA_421D60())
-        g_ej_741f6c->AddFlag_40EC60("TEAMS-LOCKED");
+    if (g_game_6645c4->GetC9_421D50())
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("GAME-SPEED-LOCKED");
+    if (g_game_6645c4->GetCA_421D60())
+        g_ai_rule_engine_741f6c->AddFlag_40EC60("TEAMS-LOCKED");
 }
 MATCH_FUNC(0x5575D0)
 void __cdecl Vocab_5575D0(TRIBE_World* w, TAIRuleEngine* s)
@@ -3133,7 +3133,7 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
     g_ej_741f9c = g_ej_62977c;
     g_ej_741f98 = g_ej_629780;
     g_ej_741f70 = w;
-    g_ej_741f6c = ctx;
+    g_ai_rule_engine_741f6c = ctx;
     g_ej_741f58 = (int)new EJ_Obj411A40(w);
     memset(g_ej_740b58, -1, sizeof(g_ej_740b58));
     memset(g_ej_741b58, 0, sizeof(g_ej_741b58));
@@ -3174,7 +3174,7 @@ done:
         sub_4BE980(fd, &g_ej_741f94, 4);
     }
     g_ej_741f70 = w;
-    g_ej_741f6c = ctx;
+    g_ai_rule_engine_741f6c = ctx;
     if (EJ_VER >= 0.12f)
         g_ej_741f58 = (int)new EJ_Obj411A40(fd, w);
     else

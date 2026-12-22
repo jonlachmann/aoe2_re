@@ -215,7 +215,7 @@ void T5BF470::Tick_5BF470(int n)
         if (r == 2) {
             state_0 = 3;
             if (active_5 && !OWNER_5BF470->flag_04) {
-                g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
+                g_game_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
                 OWNER_5BF470->flag_04 = 1;
             }
             break;
@@ -228,7 +228,7 @@ void T5BF470::Tick_5BF470(int n)
         if (!loop_4) {
             state_0 = 2;
             if (active_5 && !OWNER_5BF470->flag_04) {
-                g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
+                g_game_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
                 OWNER_5BF470->flag_04 = 1;
             }
         }
@@ -474,7 +474,7 @@ void T5BF470::SetState_5BFB50(int state)
     if (state_0 != state) {
         state_0 = state;
         if (active_5 && !OWNER_5BF470->flag_04) {
-            g_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
+            g_game_6645c4->Notify_40(0x8a, -1, -1, -1, 0);
             OWNER_5BF470->flag_04 = 1;
         }
     }

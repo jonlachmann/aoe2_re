@@ -98,7 +98,7 @@ char* TCommSpeedControl::Summary_4382F0()
     text_564[0] = 0;
     for (i = 1; i < 9; i++)
     {
-        if (g_664520->IsHumanPlayer_42D610(i))
+        if (g_comm_handler_664520->IsHumanPlayer_42D610(i))
         {
             sub_5FCE14_3(tmp_d64, g_str_d_650FDC, playerFrame_1bc[i]);
             strcat(text_564, tmp_d64);
@@ -106,7 +106,7 @@ char* TCommSpeedControl::Summary_4382F0()
     }
     for (i = 1; i < 9; i++)
     {
-        if (g_664520->IsHumanPlayer_42D610(i))
+        if (g_comm_handler_664520->IsHumanPlayer_42D610(i))
         {
             sub_5FCE14_3(tmp_d64, g_str_d_650FDC, latency_144[i]);
             strcat(text_564, tmp_d64);
@@ -114,7 +114,7 @@ char* TCommSpeedControl::Summary_4382F0()
     }
     for (i = 1; i < 9; i++)
     {
-        if (g_664520->IsHumanPlayer_42D610(i))
+        if (g_comm_handler_664520->IsHumanPlayer_42D610(i))
         {
             sub_5FCE14_3(tmp_d64, g_str_d_650FDC, playerLatency_1e4[i]);
             strcat(text_564, tmp_d64);
@@ -124,7 +124,7 @@ char* TCommSpeedControl::Summary_4382F0()
     strcat(text_564, tmp_d64);
     sub_5FCE14_3(tmp_d64, g_str_d_650FDC, gran_12c);
     strcat(text_564, tmp_d64);
-    sub_5FCE14_3(tmp_d64, g_str_s_64D2B8, ((C_global_665344*)g_664520)->Stats_4270D0());
+    sub_5FCE14_3(tmp_d64, g_str_s_64D2B8, ((C_global_665344*)g_comm_handler_664520)->Stats_4270D0());
     strcat(text_564, tmp_d64);
     return text_564;
 }
@@ -563,7 +563,7 @@ int TCommSpeedControl::AdjustSpeed_438C50(int* a1, int* a2, int a3)
     }
     if (span == (unsigned int)gran_12c && v1 == (unsigned int)buf_11c)
         return 0;
-    sub_4378C0_8(g_664520->log_160c, 6, g_str_otmsec_d_ntmsec_d_delta_d_sb_65109C,
+    sub_4378C0_8(g_comm_handler_664520->log_160c, 6, g_str_otmsec_d_ntmsec_d_delta_d_sb_65109C,
                  pold, pnew, delta2, v1, (int)span);
     *a1 = span;
     *a2 = v1;

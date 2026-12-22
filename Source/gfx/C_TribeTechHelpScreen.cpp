@@ -24,7 +24,7 @@ extern float g_61c584;   // 0x456840 top margin
 // WIP: 8112 vs 8110 bytes, same block structure up to scratch-register
 // rotation: from the popup's slot +0xF4 call on, the original loads the six
 // colour args through edx (ours eax), then the 0x41F6A0 font lookup, the tab
-// list, the g_6645c4+0x149C load (ours `mov eax,[g]`, one byte shorter) and
+// list, the g_game_6645c4+0x149C load (ours `mov eax,[g]`, one byte shorter) and
 // the layout block's Size_51EB40 arguments follow suit; the 600-line block
 // also computes +0xF08 as `mov ecx,eax; add ecx,edx`. Tried: x locals for the
 // button / draw-area args (fixed the first two), pointer locals, literal vs
@@ -45,7 +45,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(v
     unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-static inline RGE_Game_World* W() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
 struct TTechPal { char pad_00[8]; void* pal_08; };   // [draw area + 0] palette owner
 class TScr44F1D0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
@@ -357,7 +357,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->error_dc = 1;
         goto fail_10;
     }
-    x = (int)g_6645c4->drawSystem_68;
+    x = (int)g_game_6645c4->drawSystem_68;
     if (!da->Attach_45FB60(x, 0x64, 0x14, 0, 0)) {
         s->error_dc = 1;
         goto fail_11;
@@ -368,7 +368,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->error_dc = 1;
         goto fail_12;
     }
-    x = (int)g_6645c4->drawSystem_68;
+    x = (int)g_game_6645c4->drawSystem_68;
     if (!da->Attach_45FB60(x, 0x32, 0x14, 0, 0)) {
         s->error_dc = 1;
         goto fail_13;
@@ -379,7 +379,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->error_dc = 1;
         goto fail_14;
     }
-    x = (int)g_6645c4->drawSystem_68;
+    x = (int)g_game_6645c4->drawSystem_68;
     if (!da->Attach_45FB60(x, 0x32, 0x14, 0, 0)) {
         s->error_dc = 1;
         goto fail_15;
@@ -492,18 +492,18 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         line[0] = 0;
         if (s->player_814) {
             if (s->player_814->civ_155 == i) {
-                g_6645c4->GetString_41C920(0x4e9e, ally, 0x80);
+                g_game_6645c4->GetString_41C920(0x4e9e, ally, 0x80);
             } else {
                 for (j = 1; j < W()->player_count_48 && j < 9; j++) {
                     if (s->player_814->stance_16c6[j] == 4
                         && W()->players_4c[j]->b155 == i) {
-                        g_6645c4->GetString_41C920(0x4e9f, ally, 0x80);
+                        g_game_6645c4->GetString_41C920(0x4e9f, ally, 0x80);
                         break;
                     }
                 }
             }
         }
-        g_6645c4->GetMessageText_028(0x69, i, 0, (int)civName, 0x80);
+        g_game_6645c4->GetMessageText_028(0x69, i, 0, (int)civName, 0x80);
         ((TSprintf44)sub_5FCE14)(line, "%s%s", civName, ally);
         (*pc)->AddText_4B2910(line, i);
     }
@@ -524,10 +524,10 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     (*pp)->SetStyle_45AF70(7);
     (*pp)->M_45B520(1);
 
-    e = (int*)g_6645c4->Font_41F6A0(s->font_1c48);
+    e = (int*)g_game_6645c4->Font_41F6A0(s->font_1c48);
     if (!e) {
         s->font_1c48 = 0xa;
-        e = (int*)g_6645c4->Font_41F6A0(0xa);
+        e = (int*)g_game_6645c4->Font_41F6A0(0xa);
     }
     s->f1c40 = e[1];
     s->f1c44 = e[2];
@@ -551,7 +551,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         s->fe14 = s->player_814->f16c;
     }
 
-    game = g_6645c4->screen_game_149c;
+    game = g_game_6645c4->screen_game_149c;
     if (!game) {
         shp = new TShape("btntech.shp", 0xc629);
         s->shp_1c4c = shp;
@@ -1034,25 +1034,25 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
         return Forward_4A1BE0(0, code, a3, a4);
     if (who->Get_4A2060()
         && !strcmp((char*)who->Get_4A2060(), "CloseProgramDialog")) {
-        if (g_6645c4->soundManager_90)
-            g_6645c4->soundManager_90->StopAll_520F10();
-        g_66EA48.SetCurrentPanel_49F770("One Button Tech Tree Screen", 0);
-        g_66EA48.DestroyPanel_49F960("CloseProgramDialog");
+        if (g_game_6645c4->soundManager_90)
+            g_game_6645c4->soundManager_90->StopAll_520F10();
+        g_panel_system_66ea48.SetCurrentPanel_49F770("One Button Tech Tree Screen", 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("CloseProgramDialog");
         if (code == 0)
-            g_6645c4->M_41F5F0();
+            g_game_6645c4->M_41F5F0();
         else {
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
             fde0 = 0;
         }
         return 1;
     }
     if (code == 1) {
         if (who == btn_1c6c) {
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
-            g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
             return 1;
         }
         if (who == btn_1c70) {
@@ -1211,18 +1211,18 @@ int TribeTechHelpScreen::Move_4518E0(int x, int y, int a3, int a4)
 MATCH_FUNC(0x451970)
 int TribeTechHelpScreen::Key_451970(int key, int a2, int alt, int ctrl, int shift)
 {
-    int cmd = ((THotkeyTable*)g_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift);
+    int cmd = ((THotkeyTable*)g_game_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift);
     if (cmd == 0x2b) {
-        if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-            g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
-        g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            g_game_6645c4->Hook_41F730(0, 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (key == 0x1b && cmd != 0x2b) {
-        if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-            g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
-        g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+            g_game_6645c4->Hook_41F730(0, 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     return 0;
 }
@@ -1247,7 +1247,7 @@ int TribeTechHelpScreen::Idle_451A60()
     EdgeScroll_459400();
     Scroll_451BA0();
     GetCursorPos(&pt);
-    int x = pt.x - g_6645c4->progInfo_24->border_8c8;
+    int x = pt.x - g_game_6645c4->progInfo_24->border_8c8;
     int y = pt.y;
     if (fe28 == 0) {
         if (fe34 == x && fe38 == y) {
@@ -1911,7 +1911,7 @@ struct T453FC0Civ {
     char pad_1a[2];
     T453FC0Unit** units_1c;       // +0x1C
 };
-#define TT453_CIV(c) ((T453FC0Civ*)g_6645c4->world_41C->entries_54[c])
+#define TT453_CIV(c) ((T453FC0Civ*)g_game_6645c4->world_41C->entries_54[c])
 // WIP: 197 instructions differ (was 305; permute: field ptr fp1=&cp->units_1c, temp tmp1 obj_1f4, swapped p1/p2 reads; cleaned tmp1, kept fp1 for gain). Left: register/scheduling differences.
 // 2026-12-21 wave 6 (182 -> 176): the Find_5953D0 result as a local before the Deps_5958F0 call (argloc).
 WIP_FUNC(0x453FC0) // 5456 vs 5582 B, ~300 diff lines: column pass and the two link passes match up to stack slots; the orig frame has one more dword: in the cell pass it keeps a separate cell-offset IV ([esp+0x10], g*0xCD0+k*0x290; outer loop `cmp goff,0x4010`) beside ebx=row+cell offset and rebuilds rows+roff+celloff in the kind-3 block, ours folds it into ebx and counts g down (tried cell[0][g*5+k], store orders, permute.py)
@@ -2029,11 +2029,11 @@ int TribeTechHelpScreen::M_453FC0()
             cols_7fc[i].f288 = TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->ia4;
             cols_7fc[i].f28c = TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->ia8;
             if (cols_7fc[i].f280 > 0)
-                g_6645c4->GetString_41C920(cols_7fc[i].f280, cols_7fc[i].name_24, 0x78);
+                g_game_6645c4->GetString_41C920(cols_7fc[i].f280, cols_7fc[i].name_24, 0x78);
             if (cols_7fc[i].name_24[0] == 0)
                 strcpy(cols_7fc[i].name_24, TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->name_8);
             if (cols_7fc[i].f280 > 0)
-                g_6645c4->GetString_41C920(cols_7fc[i].f280 + 9000, cols_7fc[i].name_9c, 0x78);
+                g_game_6645c4->GetString_41C920(cols_7fc[i].f280 + 9000, cols_7fc[i].name_9c, 0x78);
             if (cols_7fc[i].name_9c[0] == 0)
                 strcpy(cols_7fc[i].name_9c, TT453_CIV(civ)->units_1c[cols_7fc[i].f18]->name_8);
         }
@@ -2095,7 +2095,7 @@ int TribeTechHelpScreen::M_453FC0()
                     } else
                         rows_804[r].cell[g][k].f1fc = 5;
                 }
-                if (g_6645c4 && b->te0[g][k] == 4 && b->t18[g][k] == 0x198 && g_6645c4->Get_5BB140() == 1)
+                if (g_game_6645c4 && b->te0[g][k] == 4 && b->t18[g][k] == 0x198 && g_game_6645c4->Get_5BB140() == 1)
                     rows_804[r].cell[g][k].f1fc = 3;
                 rows_804[r].cell[g][k].kind_204 = b->te0[g][k];
                 rows_804[r].cell[g][k].f200 = b->t20c[g][k];
@@ -2134,18 +2134,18 @@ int TribeTechHelpScreen::M_453FC0()
                         rows_804[r].cell[g][k].f278 = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->ia4;
                         rows_804[r].cell[g][k].f27c = TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->ia8;
                         if (rows_804[r].cell[g][k].f270 > 0)
-                            g_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270, rows_804[r].cell[g][k].name_14, 0x78);
+                            g_game_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270, rows_804[r].cell[g][k].name_14, 0x78);
                         if (rows_804[r].cell[g][k].name_14[0] == 0)
                             strcpy(rows_804[r].cell[g][k].name_14,
                                    TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->name_8);
                         if (rows_804[r].cell[g][k].f270 > 0)
-                            g_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270 + 9000, rows_804[r].cell[g][k].name_8c, 0x78);
+                            g_game_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270 + 9000, rows_804[r].cell[g][k].name_8c, 0x78);
                         if (rows_804[r].cell[g][k].name_8c[0] == 0)
                             strcpy(rows_804[r].cell[g][k].name_8c,
                                    TT453_CIV(civ)->units_1c[rows_804[r].cell[g][k].id_8]->name_8);
                     }
                 } else if (rows_804[r].cell[g][k].kind_204 == 4) {
-                    tbl = (C_cluster_58F260*)((TRIBE_World*)g_6645c4->world_41C)->obj_1f4;
+                    tbl = (C_cluster_58F260*)((TRIBE_World*)g_game_6645c4->world_41C)->obj_1f4;
                     recs = tbl->recs_0;
                     buf[0] = 0;
                     if (rows_804[r].cell[g][k].id_8 >= 0 && rows_804[r].cell[g][k].id_8 < tbl->count_4) {
@@ -2156,7 +2156,7 @@ int TribeTechHelpScreen::M_453FC0()
                         rows_804[r].cell[g][k].f10 = recs[rows_804[r].cell[g][k].id_8].w2c;
                         buf[0] = 0;
                         if (rows_804[r].cell[g][k].f270 > 0)
-                            g_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270, buf, 0x200);
+                            g_game_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270, buf, 0x200);
                         if (buf[0] == 0)
                             s = tbl->GetName_58FF3F((short)rows_804[r].cell[g][k].id_8);
                         if (buf[0])
@@ -2165,7 +2165,7 @@ int TribeTechHelpScreen::M_453FC0()
                             strcpy(rows_804[r].cell[g][k].name_14, s);
                         buf[0] = 0;
                         if (rows_804[r].cell[g][k].f270 > 0)
-                            g_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270 + 10000, buf, 0x200);
+                            g_game_6645c4->GetString_41C920(rows_804[r].cell[g][k].f270 + 10000, buf, 0x200);
                         if (buf[0] == 0)
                             s = tbl->GetName_58FF3F((short)rows_804[r].cell[g][k].id_8);
                         if (buf[0])
@@ -3436,7 +3436,7 @@ void TribeTechHelpScreen::Draw_457760()
         } else if (pass == 2) {
             if (!render_area_20->GetDC_45FE50("TribeTechHelpScreen::draw_node_text"))
                 continue;
-            int* font = (int*)g_6645c4->Font_41F6A0(font_1c48);
+            int* font = (int*)g_game_6645c4->Font_41F6A0(font_1c48);
             SetBkMode(render_area_20->DC_38, 1);
             oldFont = SelectObject(render_area_20->DC_38, (void*)*font);
             SetTextColor(render_area_20->DC_38, 0xffffff);
@@ -4016,8 +4016,8 @@ int TribeTechHelpScreen::EdgeScroll_459400()
     T451A60Point pt;
     int rc[4];
     if (GetForegroundWindow() != render_area_20->Wnd_4
-        || g_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
-        || (g_66EA48.GetCapturePanel_48F970() && g_66EA48.GetCapturePanel_48F970() != (int)this)
+        || g_game_6645c4->progInfo_24->scroll_8c0 == 0 || !have_focus_78
+        || (g_panel_system_66ea48.GetCapturePanel_48F970() && g_panel_system_66ea48.GetCapturePanel_48F970() != (int)this)
         || fde4
         || (curr_child_3c && curr_child_3c->Get_4A2060()
             && !strcmp((char*)curr_child_3c->Get_4A2060(), "CloseProgramDialog"))) {
@@ -4026,7 +4026,7 @@ int TribeTechHelpScreen::EdgeScroll_459400()
     }
     GetWindowRect(render_area_20->Wnd_4, rc);
     GetCursorPos(&pt);
-    ProgInfo* cfg = g_6645c4->progInfo_24;
+    ProgInfo* cfg = g_game_6645c4->progInfo_24;
     if (GetAsyncKeyState(1) < 0 || GetAsyncKeyState(2) < 0)
         goto done;
     if (pt.x < GetX_47DA00() + cfg->border_8c8)
@@ -4417,8 +4417,8 @@ MATCH_FUNC(0x45B540)
 int TribeTechHelpScreen::User_45B540(unsigned msg, int a2)
 {
     if (msg == 0x17d2) {
-        g_66EA48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
-        g_66EA48.DestroyPanel_49F960("One Button Tech Tree Screen");
+        g_panel_system_66ea48.SetCurrentPanel_49F770((char*)(panel_808)->Get_4A2060(), 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("One Button Tech Tree Screen");
     }
     if (panel_808) {
         int r = panel_808->User_64(msg, a2);

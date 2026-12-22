@@ -25,7 +25,7 @@ class Tc4C0F90 {
 public:
     void Other_4C0F90(int a1);
 };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x4C9FA0 — constructor: base ctor 0x4C0AE0, then vtable 0x623AE4.
 MATCH_FUNC(0x4C9FA0)
@@ -61,7 +61,7 @@ RGE_RMM_Standard_Module* RGE_RMM_Standard_Module::Init_4CA000(int a1)
 MATCH_FUNC(0x4CA020)
 char RGE_RMM_Standard_Module::Generate_4CA020(int a1, int a2, int a3, int a4, char a5)
 {
-    a5 = g_6645c4->Get_5BB0F0() == 0;
+    a5 = g_game_6645c4->Get_5BB0F0() == 0;
     Generate_4C14B0(a1, a2, a3, a4, a5);
     return 1;
 }
@@ -249,7 +249,7 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
 
     InitObjects_4C2210();
     rand_5FCA45();
-    if (g_6645c4->Get_5BB120() == 1) {
+    if (g_game_6645c4->Get_5BB120() == 1) {
         for (i = 0; i < object_count_4160; i++)
             if (objects_2bb8[i].f_00 == 0x53)
                 objects_2bb8[i].f_14 = 1;

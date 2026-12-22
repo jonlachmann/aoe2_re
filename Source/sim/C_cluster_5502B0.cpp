@@ -1,5 +1,5 @@
 #include "sim/C_cluster_5502B0.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61D328.hpp"   // the build-list module this list views (0x40B3B0)
 
@@ -52,9 +52,9 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
             count_f24--;
             counts_5c4[n->Type_48F970()]--;
             int r = ai_5c0->M_410F20(n->Key_47D9F0());
-            for (int i = 1; i < g_6645c4->world_41C->player_count_48; i++) {
+            for (int i = 1; i < g_game_6645c4->world_41C->player_count_48; i++) {
                 if (i != ai_5c0->diplo_f0->id_9c) {
-                    T5502B0Player* p = (T5502B0Player*)g_6645c4->world_41C->players_4c[i];
+                    T5502B0Player* p = (T5502B0Player*)g_game_6645c4->world_41C->players_4c[i];
                     if (p->Active_48F970() && ai_5c0->diplo_f0->Ally_1c(i) && p->Ally_1c(ai_5c0->diplo_f0->id_9c))
                         ((T5502B0Info*)(p->ai_1068 + 0x1658))->NoteObject_55FF90(r, 1);
                 }

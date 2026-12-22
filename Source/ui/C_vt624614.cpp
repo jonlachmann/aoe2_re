@@ -90,7 +90,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
     field_c24 = -1;
     for (i = 0; i < 7; i++)
         (&field_c00[0])[i] = 0;
-    dd = g_6645c4->drawArea_6C;
+    dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_cred", 0xc38b, 1))
     {
         field_dc = 1;
@@ -111,7 +111,7 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
         }
         sub_5FDA2B(fh);
     }
-    font = (T4D6120Font*)g_6645c4->Font_41F6A0(0x1f);
+    font = (T4D6120Font*)g_game_6645c4->Font_41F6A0(0x1f);
     delay = 0x2f;
     step = 2;
     r = ((T4D6120Reg*)g_66451c)->M_4BE080(0, "Processor Speed");
@@ -138,8 +138,8 @@ C_vt624614_4D6120::C_vt624614_4D6120() : TScr4D6120("Credits Screen")
         sub_5FCE14(name, "credits%d.slp", i + 1);
         field_c00[i] = new TShape(name, i + 0xc3eb);
     }
-    if (g_6645c4->soundManager_90)
-        field_c24 = g_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
+    if (g_game_6645c4->soundManager_90)
+        field_c24 = g_game_6645c4->soundManager_90->LoadEx_521090((int)"stream\\credits.mp3", 0, 0, 1);
 }
 #endif
 
@@ -239,8 +239,8 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* 
 MATCH_FUNC(0x4D64B0)
 int TRIBE_Screen_Credits::Idle_4D64B0()
 {
-    if (!g_6645c4->field_200)
-        g_6645c4->Hook_421EC0();
+    if (!g_game_6645c4->field_200)
+        g_game_6645c4->Hook_421EC0();
     if (field_7f8 == 1) {
         if (field_7f0) {
             if (timeGetTime() - field_7f0 >= 10000) {
@@ -297,7 +297,7 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
             field_7f0 = timeGetTime();
         }
     }
-    TSound_Driver* snd = g_6645c4->soundManager_90;
+    TSound_Driver* snd = g_game_6645c4->soundManager_90;
     if (snd && !snd->IsPlaying_5217F0(music_c24))
         snd->Play_5215F0(music_c24);
     if (!field_c20 && !((TRIBE_Panel_Credits*)credits_7e4)->timerGate_1a8)
@@ -371,24 +371,24 @@ public:
 MATCH_FUNC(0x4D6810)
 void TRIBE_Screen_Credits::Exit_4D6810()
 {
-    if (g_6645c4 && g_6645c4->soundManager_90)
-        g_6645c4->soundManager_90->Release_521470(music_c24);
-    if (g_66EA48.FindPanel_49F630("Game Screen"))
+    if (g_game_6645c4 && g_game_6645c4->soundManager_90)
+        g_game_6645c4->soundManager_90->Release_521470(music_c24);
+    if (g_panel_system_66ea48.FindPanel_49F630("Game Screen"))
     {
-        g_6645c4->Hook_421E60();
-        if (g_6645c4->music_84)
-            ((C_cluster_498F00*)g_6645c4->music_84)->Resume_4995B0();
-        if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-            g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-        g_6645c4->M_421F20();
-        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+        g_game_6645c4->Hook_421E60();
+        if (g_game_6645c4->music_84)
+            ((C_cluster_498F00*)g_game_6645c4->music_84)->Resume_4995B0();
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+            g_game_6645c4->Hook_41F730(0, 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+        g_game_6645c4->M_421F20();
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
     }
     else
     {
         new T4D6810Menu;
-        g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
     }
-    g_66EA48.DestroyPanel_49F960("Credits Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Credits Screen");
 }
 #endif

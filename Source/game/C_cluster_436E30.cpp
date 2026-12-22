@@ -117,7 +117,7 @@ void C_cluster_436E30::Refresh_437030()
         }
         if (bits != e->bits) {
             RGE_Combat_Object* o = e->obj;
-            g_772278->Update_5DCEF0(o->id_04, o->owner_0c->player_id, e->x, e->y,
+            g_occ_grid_772278->Update_5DCEF0(o->id_04, o->owner_0c->player_id, e->x, e->y,
                                o->field_161, ((RGE_Master_Static_Object*)o->master_08)->cls_16,
                                e->bits, bits, o->field_138);
             e->bits = bits;

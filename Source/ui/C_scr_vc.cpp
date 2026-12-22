@@ -58,7 +58,7 @@ public:
     char pad_801[3];
     int field_804;                // +0x804
 };
-static inline RGE_Game_World* W51E060() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W51E060() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x51E060)
 C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     : B51E060("Mission Dialog")
@@ -75,7 +75,7 @@ C_scr_vc_51E060::C_scr_vc_51E060(char* text, char fromGame, int pic)
     for (int i = 0; i < 3; i++)
         field_7f4[i] = 0;
     strcpy(bg, "scr9");
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38c, 1)) {
         field_dc = 1;
         return;
@@ -223,7 +223,7 @@ public:
     char* GetStr_4CFA00(int a1, int a2);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T51E060World, T51E690World
-static inline RGE_Game_World* W51E690() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W51E690() { return g_game_6645c4->world_41C; }
 class T51E690Txt : public TPanel {
 public:
     virtual void slot_61();
@@ -246,15 +246,15 @@ int TRIBE_Dialog_Mission::Notify_51E690(TPanel* who, int code, int a3, int a4)
         {
             if (in_game_800)
             {
-                if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-                    g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-                g_6645c4->M_421F20();
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                    g_game_6645c4->Hook_41F730(0, 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+                g_game_6645c4->M_421F20();
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             }
             else
-                g_6645c4->M_5B9430();
-            g_66EA48.DestroyPanel_49F960("Mission Dialog");
+                g_game_6645c4->M_5B9430();
+            g_panel_system_66ea48.DestroyPanel_49F960("Mission Dialog");
             return 1;
         }
     }

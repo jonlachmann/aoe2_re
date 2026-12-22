@@ -125,7 +125,7 @@ int T43EB70::AddGroup_43EC50(int* ids, int n)
 #include "ui/C_vt622368.hpp"
 #include "gfx/C_vt620A64.hpp"
 extern float g_651144;
-static inline RGE_Game_World* W43ECC0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W43ECC0() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x43ECC0)
 void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int a6)
 {

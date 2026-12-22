@@ -67,7 +67,7 @@ void TRIBE_Panel_Unit_Info::Set_523AD0(int unit, int player)
 // 3..7 and 9.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_525610.hpp"
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
@@ -201,13 +201,13 @@ __forceinline void T523B10::DrawBody_inl(int& full)
         SelectClipRgn(area_20->dc_38, clip_8c);
         void* old = SelectObject(area_20->dc_38, font_f8);
         if (player_850) {
-            g_6645c4->GetMessageText_028(0x69, player_850->id_9c, 0, (int)name, 100);
+            g_game_6645c4->GetMessageText_028(0x69, player_850->id_9c, 0, (int)name, 100);
             if (strcmp(name, "Unknown") == 0)
                 strcpy(name, "Gaia");
             TextOutA(area_20->dc_38, x_0c + 2, y_10, name, strlen(name));
         }
         if (type_968->name_id_0c > 0)
-            g_6645c4->GetString_41C920(type_968->name_id_0c, text, 100);
+            g_game_6645c4->GetString_41C920(type_968->name_id_0c, text, 100);
         else
             text[0] = 0;
         if (!text[0])
@@ -384,7 +384,7 @@ int TRIBE_Panel_Object::M_524300(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     Hook_4A1CD0();
-    int comm = (int)g_6645c4;
+    int comm = (int)g_game_6645c4;
     comm = *(volatile int*)((char*)comm + 0x1d8);
     return 1;
 }
@@ -857,18 +857,18 @@ void TRIBE_Panel_Object::Draw_5A7950()
         void* font = SelectObject(render_area_20->DC_38, font_f8);
         short sid = obj_854->master_08->lang_name_0c;
         if (sid > 0)
-            g_6645c4->GetString_41C920(sid, name, 100);
+            g_game_6645c4->GetString_41C920(sid, name, 100);
         else
             name[0] = 0;
         if (!name[0])
             strcpy(name, ((char*)obj_854->master_08->name_08));
         text[0] = 0;
-        if (g_6645c4->debugInfo_1498)
+        if (g_game_6645c4->debugInfo_1498)
             ((Sprintf5A7950b)sub_5FCE14)(text, "%d-%s", obj_854->id_04, name);
         else
             ((Sprintf5A7950a)sub_5FCE14)(text, "%s", name);
         TextOutA(render_area_20->DC_38, x_0c + 0xf, y_10 + 4, text, strlen(text));
-        TRIBE_Game* g = g_6645c4;
+        TRIBE_Game* g = g_game_6645c4;
         if (!g->debugInfo_1498 && obj_854->owner_0c->f9c && !stack) {
             O5AADPlr* owner = obj_854->owner_0c;
             if (owner != player_850 || (!busy && !idle)) {
@@ -892,7 +892,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
             }
         }
         if (obj_854->hp_30 > 0.0f) {
-            SelectObject(render_area_20->DC_38, *(void**)g_6645c4->Font_41F6A0(6));
+            SelectObject(render_area_20->DC_38, *(void**)g_game_6645c4->Font_41F6A0(6));
             ((Sprintf5A7950c)sub_5FCE14)(name, "%d/%d", (int)obj_854->hp_30, obj_854->master_08->hit_points_2a);
             TextOutA(render_area_20->DC_38, x_0c + 0x39, y_10 + 0x38, name, strlen(name));
         }
@@ -907,10 +907,10 @@ void TRIBE_Panel_Object::Draw_5A7950()
     float f20;
     float f2c;
     row = 0;
-    if (g_6645c4->debugInfo_1498) {
+    if (g_game_6645c4->debugInfo_1498) {
         O5AADObj* o = obj_854;
         TRIBE_Master_Building_Object* t = o->master_08;
-        if (g_6645c4->field_1DC == 0x14) {
+        if (g_game_6645c4->field_1DC == 0x14) {
             DrawStatRow_5A9580(row, "angl", o->fb8);
             row = 1;
             O5AADFound* f = obj_854->owner_0c->f78->Find_49A920(0x6d, -1.0f, -1.0f, 0, 2, 0);
@@ -918,7 +918,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
                 DrawStatRow_5A9580(row, "to_a", obj_854->Diff_48CBC0(f, f->f38, f->f3c));
                 row = 2;
             }
-        } else if (g_6645c4->field_1DC == 0x12) {
+        } else if (g_game_6645c4->field_1DC == 0x12) {
             DrawStatRow_5A9580(0, "x", o->world_x_38);
             DrawStatRow_5A9580(1, "y", obj_854->world_y_3c);
             DrawStatRow_5A9580(2, "radx", obj_854->master_08->radius_x_34);
@@ -939,7 +939,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
             return;
         } else if (t->type_04 >= 0x46) {
             O5AADGrp* grp;
-            if (o->group_id_78 != -1 && (grp = ((O5AADGrp*)g_6645c4->world_41C->FindEffect_5EB0F0(o->group_id_78))) != 0) {
+            if (o->group_id_78 != -1 && (grp = ((O5AADGrp*)g_game_6645c4->world_41C->FindEffect_5EB0F0(o->group_id_78))) != 0) {
                 ((Fn5A9690)sub_5A9690)(this, 0, "Group %d", grp->fc4);
                 row = 1;
             }
@@ -1242,7 +1242,7 @@ void TRIBE_Panel_Object::Draw_5A7950()
                 }
             }
             if (obj_854->owner_0c != player_850 && (obj_854->master_08->id_10 == 0x2d || obj_854->master_08->id_10 == 0x54)) {
-                int cost = ((TRIBE_Player*)g_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
+                int cost = ((TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840())->Cost_5A4A70((TB5Obj*)obj_854);
                 AddRow_f8(row, 3, 0, cost, 0, 0, 0, 0xa438);
                 EndDraw_2C();
                 M_5ABD60();
@@ -1397,7 +1397,7 @@ void TRIBE_Panel_Object::AddRow_5A92C0(int row, int icon, int mode, int a, int b
         goto done;
     }
     if (text[0] && render_area_20->GetDC_45FE50("tpnl_obj::draw_item")) {
-        void** font = (void**)g_6645c4->Font_41F6A0(6);
+        void** font = (void**)g_game_6645c4->Font_41F6A0(6);
         SetBkMode(render_area_20->DC_38, 1);
         SetTextColor(render_area_20->DC_38, 0);
         void* old = SelectObject(render_area_20->DC_38, *font);
@@ -1465,7 +1465,7 @@ void __cdecl sub_5A9690(TRIBE_Panel_Object* p, int row, const char* fmt, ...)
 #include "types/sim/T59C600Tech.h"
 class T5A9780Wld { public: char pad_0[0x1f4]; T59C600Tech* f1f4; };
 class T5A9780Scr { public: int Get_4E8530(); int Get_4E8550(); };
-static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_6645c4->world_41C; }
+static inline T5A9780Wld* W_5A9780() { return (T5A9780Wld*)g_game_6645c4->world_41C; }
 class T5A9780Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
 typedef int (__cdecl *Sprintf5A9780)(char* dst, const char* fmt, char* a, int b);
 #endif
@@ -1534,7 +1534,7 @@ void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
     if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
         void* font = font_f8;
         if (width_14 < 0x136)
-            font = *(void**)g_6645c4->Font_41F6A0(10);
+            font = *(void**)g_game_6645c4->Font_41F6A0(10);
         SetBkMode(render_area_20->DC_38, 1);
         SetTextColor(render_area_20->DC_38, 0);
         void* old = SelectObject(render_area_20->DC_38, font);
@@ -1656,7 +1656,7 @@ have:
                 continue;
             render_area_20->Unlock_45FE10("tpnl_obj::draw_research2");
             if (render_area_20->GetDC_45FE50("tpnl_obj::draw_research")) {
-                void** f = (void**)g_6645c4->Font_41F6A0(6);
+                void** f = (void**)g_game_6645c4->Font_41F6A0(6);
                 SetBkMode(render_area_20->DC_38, 1);
                 void* old = SelectObject(render_area_20->DC_38, *f);
                 SetTextColor(render_area_20->DC_38, 0xffffff);
@@ -1731,7 +1731,7 @@ have:
                 TextOutA(render_area_20->DC_38, *px + 0xa6, *py + yoff + 0x3e, name, strlen(name));
         }
         if (!wrap) {
-            SelectObject(render_area_20->DC_38, *(void**)g_6645c4->Font_41F6A0(6));
+            SelectObject(render_area_20->DC_38, *(void**)g_game_6645c4->Font_41F6A0(6));
             SetTextColor(render_area_20->DC_38, 0xffffff);
             int last = obj->carriedTotal_1E4 - 1;
             i = max - 1;
@@ -2348,7 +2348,7 @@ void TRIBE_Panel_Object::Refresh_5AB490()
 MATCH_FUNC(0x5AB7C0)
 int TRIBE_Panel_Object::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7)
         return 0;
     int r = HitRecord_5ABD90(a1, a2);
@@ -2357,7 +2357,7 @@ int TRIBE_Panel_Object::MouseDown_5AB7C0(int a1, int a2, int a3, int a4)
         return 0;
     hover_found_830 = 1;
     SetRedraw_20(1);
-    C_cluster_520720* snd = (C_cluster_520720*)g_6645c4->Sound_41F6E0(1);
+    C_cluster_520720* snd = (C_cluster_520720*)g_game_6645c4->Sound_41F6E0(1);
     if (snd)
     {
         if (snd->IsPlaying_520C40())
@@ -2656,7 +2656,7 @@ int TRIBE_Panel_Object::M_5ABE20(int a1, int a2, int* a3, int* a4, int* a5, int*
     int aa2 = a2;
     if (Contains_CC(aa1, aa2) == 0)
         return 0;
-    int help = g_6645c4->helpMode_B48;
+    int help = g_game_6645c4->helpMode_B48;
     *a5 = help;
     int r = M_5ABEA0(aa1, aa2, help, a7);
     *a6 = r;

@@ -192,7 +192,7 @@ void TRIBE_Action_Convert::Save_53F5E0(int file)
 // the target temp piece -> edx. Same 412 with u replaced by unit_08 everywhere
 // and with a named `up = u->player_0c` (orig loads it into ebx for the +0x40 test).
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T53F670Res {
 public:
     char pad_000[0x6c];
@@ -245,16 +245,16 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x79, unit_08->owner_0c->player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x79, unit_08->owner_0c->player_id, 0, 0, 0);
             return;
         }
         if (u->attribute_amount_held_44 < 100.0f) {
             SetState_5C(0xd);
             RGE_Action_Object* v = unit_08;
             if (v->master_08->cls_16 == 0x35)
-                g_6645c4->Notify_40(0x81, v->owner_0c->player_id, 0, 0, 0);
+                g_game_6645c4->Notify_40(0x81, v->owner_0c->player_id, 0, 0, 0);
             else
-                g_6645c4->Notify_40(0x76, v->owner_0c->player_id, 0, 0, 0);
+                g_game_6645c4->Notify_40(0x76, v->owner_0c->player_id, 0, 0, 0);
             return;
         }
         if ((cls == 3 || cls == 0xb || cls == 0x34 || cls == 0x36 || cls == 0x33 || id == 0x23 || id == 0x1a6 || id == 0x224)
@@ -272,7 +272,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 1, 0, 0);
+            g_game_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 1, 0, 0);
             return;
         }
         short tid = target_10->master_08->id_10;
@@ -281,7 +281,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 2, 0, 0);
+            g_game_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 2, 0, 0);
             return;
         }
         short tcls = target_10->master_08->cls_16;
@@ -290,7 +290,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 0, 0, 0);
             return;
         }
         if ((tcls == 0x36 || tcls == 0x33 || tid == 0x117 || tid == 0x21e || cls == 0xd) && res->f70 <= 0.0f) {
@@ -298,7 +298,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x87, unit_08->owner_0c->player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x87, unit_08->owner_0c->player_id, 0, 0, 0);
             return;
         }
         if ((cls == 3 || cls == 0xb || cls == 0x34) && res->f70 <= 0.0f) {
@@ -306,7 +306,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x78, unit_08->owner_0c->player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x78, unit_08->owner_0c->player_id, 0, 0, 0);
             return;
         }
         if (unit_08->master_08->cls_16 == 0x12 && res->f15c <= 0.0f
@@ -315,7 +315,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 0, 0, 0);
             return;
         }
         if (cls == 0x3b) {
@@ -323,7 +323,7 @@ void C_vt628368_53F670::Start_53F670(char ok)
                 SetState_5C(0xb);
             else
                 SetState_5C(0xd);
-            g_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x77, unit_08->owner_0c->player_id, 0, 0, 0);
             return;
         }
     }
@@ -577,11 +577,11 @@ char C_vt628368_53FE60::Update_53FE60()
             break;
         SetState_5C(7);
         if (time_48 <= 0.0f) {
-            g_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
+            g_game_6645c4->Notify_40(0x89, unit_08->owner_0c->player_id, target_10->owner_0c->player_id, target_10->id_04,
                                 (int)(time_48 * 100.0f));
             RGE_Action_Object* t = target_10;
             t->M_407BF0(unit_08->id_04, t->id_04, 0x1f4, unit_08->id_04, (int)t->hp_30, t->master_08->hit_points_2a);
-            T53FE60Ping* p = ((T53FE60Ui*)g_6645c4->screen_game_149c)->ping_1068;
+            T53FE60Ping* p = ((T53FE60Ui*)g_game_6645c4->screen_game_149c)->ping_1068;
             if (p)
                 p->AddPing_5C3260(unit_08, 1);
         }
@@ -634,7 +634,7 @@ char C_vt628368_53FE60::Update_53FE60()
         else if (!(((T53FE60Res*)up->attrs)->f[0x2c4 / 4] + tr->f[0x2cc / 4] + maxt > time_48))
             thresh = 1000;
         if (roll <= thresh) {
-            g_6645c4->Notify_40(0x7b, up->player_id, tp->player_id, tt->id_04, (int)(time_48 * 100.0f));
+            g_game_6645c4->Notify_40(0x7b, up->player_id, tp->player_id, tt->id_04, (int)(time_48 * 100.0f));
             ((TRIBE_Action_Convert*)this)->Release_540730();
             int n = 0;
             RGE_Action_Object* o = target_10;

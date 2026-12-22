@@ -445,7 +445,7 @@ void TRIBE_Master_Combat_Object::Mul_598700(float v, int id)
     }
 }
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x598850 — slot +0x14: load/serialize the combat block from st a1: first run
 // the base load 0x476350 on the parent part, then stream the three 6-byte
@@ -570,11 +570,11 @@ char TRIBE_Master_Combat_Object::Check_598B10(RGE_Player* player, float x, float
                             if (dx < orx + w && ory + h > dy) {
                                 if (out)
                                     *out = obj->id_04;
-                                if (g_6645c4->gameMode_1D8 == 7) {
-                                    SObjB98* o = ((SObjB98*)g_6645c4->world_41C->GetObject_5EA420(obj->id_04));
-                                    int idx = g_6645c4->field_424;
+                                if (g_game_6645c4->gameMode_1D8 == 7) {
+                                    SObjB98* o = ((SObjB98*)g_game_6645c4->world_41C->GetObject_5EA420(obj->id_04));
+                                    int idx = g_game_6645c4->field_424;
                                     if (idx != -1 && o->type_8->kind_4 >= 0x46
-                                        && o->CanUse_537330(g_6645c4->CurrentPlayer_41F840(), idx, 0) == 1)
+                                        && o->CanUse_537330(g_game_6645c4->CurrentPlayer_41F840(), idx, 0) == 1)
                                         return 9;
                                 }
                                 return 6;

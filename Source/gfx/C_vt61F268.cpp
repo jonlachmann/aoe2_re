@@ -1,6 +1,6 @@
 #include "C_vt61F268.hpp"
-#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
-#include "sim/C_vt62C1E0.hpp"         // g_6645c4
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
+#include "sim/C_vt62C1E0.hpp"         // g_game_6645c4
 
 extern void __cdecl sub_5F90B0(void* p);
 class Td44b470 {
@@ -89,7 +89,7 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int t
     text_908 = 0;
     strcpy(back_804, back);
     topic_800 = topic;
-    T44B500Font* font = (T44B500Font*)g_6645c4->Font_41F6A0(11);
+    T44B500Font* font = (T44B500Font*)g_game_6645c4->Font_41F6A0(11);
     if (!SetupFrame_160(parent->GetRenderArea_460650(), parent, 0x154, 0x190,
                  ((S4AGetBulk*)parent)->Get_4A3D20(), ((S4AGetBulk*)parent)->Get_4A3D30(), 1))
         return;
@@ -118,7 +118,7 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int t
     slot_07(px, py, 0x154, h);
     slot_64(field_b4, field_bc);
     text_908->slot_07(10, 10, 0x14a, font->height_8 * lines);
-    if (g_6645c4->Get9A9_4217B0() && topic >= 0) {
+    if (g_game_6645c4->Get9A9_4217B0() && topic >= 0) {
         char* s = GetString_4A2180(topic);
         if (s && *s)
             slot_65(this, &help_910, 0x243d, 0, 0x19, font->height_8 * lines + 0x14, 0x78, 0x19, 0xb, 0, 0);
@@ -155,14 +155,14 @@ int TRIBE_Dialog_Help::Notify_44B860(void* who, int code, int a3, int a4)
     int topic = topic_800;
     if (code == 1) {
         if (who == ok_90c) {
-            g_66EA48.SetCurrentPanel_49F770(back_804, 0);
-            g_66EA48.DestroyPanel_49F960("Help Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770(back_804, 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Help Dialog");
             return 1;
         }
         if (who == help_910) {
-            g_66EA48.SetCurrentPanel_49F770(back_804, 0);
-            g_66EA48.DestroyPanel_49F960("Help Dialog");
-            void* hwnd = g_6645c4->hwnd_28;
+            g_panel_system_66ea48.SetCurrentPanel_49F770(back_804, 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Help Dialog");
+            void* hwnd = g_game_6645c4->hwnd_28;
             WinHelpA(hwnd, "empires.hlp", 0x101, (unsigned long)GetString_4A2180(topic));
             return 1;
         }

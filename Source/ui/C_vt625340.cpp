@@ -40,7 +40,7 @@ C_vt625340_4F2390::C_vt625340_4F2390() : TScr4F2390("Main Error Screen")
     *(void**)this = &g_vt_625340;
     field_7e4 = 0;
     field_7e8 = 0;
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr1", 0xc383, 0)) {
         field_dc = 1;
         return;
@@ -105,7 +105,7 @@ int TRIBE_Screen_Main_Error::Notify_4F2580(TPanel* who, int code, int a3, int a4
 {
     if (who && ((who == ok_btn_7e8 && code == 1) || (who == x_btn_7ec && code == 1)))
     {
-        g_6645c4->M_41F5F0();
+        g_game_6645c4->M_41F5F0();
         return 1;
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);

@@ -256,7 +256,7 @@ public:
     struct M6213Pair** pairs_8edc; // +0x8EDC per extent: edge-tile pair set (0x47CDF0)
     char pad_8ee0[4];
     TGenVt47FD50* zone_8ee4;            // +0x8EE4 0x5720-byte zone map (RGE_RMM_Database_Module, 0x47C120)
-    RGE_Game_World* world_8ee8;     // +0x8EE8 game world (g_6645c4 +0x41C, 0x47B730)
+    RGE_Game_World* world_8ee8;     // +0x8EE8 game world (g_game_6645c4 +0x41C, 0x47B730)
     struct M6213Sub8eec* sub_8eec; // +0x8EEC
     struct M6213Sub8ef0* sub_8ef0; // +0x8EF0
     char pad_8ef4[0x4];

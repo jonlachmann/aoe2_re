@@ -1,7 +1,7 @@
 #include "C_vt629458.hpp"
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 
 // Scalar deleting destructor wrappers.
@@ -58,7 +58,7 @@ C_vt629458_54CC60::C_vt629458_54CC60(int file, int unit)
     else
         f40 = 2000.0f;
     if (state_0c == 7)
-        g_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f2c);
+        g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f2c);
 }
 #endif
 
@@ -79,7 +79,7 @@ C_vt629458_54CD30::C_vt629458_54CD30(int unit)
     code_04 = 0x78;
     b44 = 0;
     b45 = 0;
-    switch (g_6645c4->Get_5BAD70()) {
+    switch (g_game_6645c4->Get_5BAD70()) {
     case 0:
     case 1:
     case 2:
@@ -121,27 +121,27 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
     state_0c = st;
     switch (st) {
     case 7: {
-        RGE_Player** players = g_6645c4->world_41C->players_4c;
-        int n = g_6645c4->world_41C->player_count_48;
+        RGE_Player** players = g_game_6645c4->world_41C->players_4c;
+        int n = g_game_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
             if (i != actor_08->owner_0c->player_id) {
                 actor_08->Unexplore_F4(players[i], 1, -1, 0);
                 actor_08->Explore_F0(players[i], 0, -1, 0);
             }
         }
-        if (!((TRIBE_World*)g_6645c4->world_41C)->field_200)
-            g_6645c4->SetBound_422260(actor_08->owner_0c->player_id, (int)f40);
-        g_6645c4->Notify_40(0x6d, actor_08->owner_0c->player_id, (int)f40,
+        if (!((TRIBE_World*)g_game_6645c4->world_41C)->field_200)
+            g_game_6645c4->SetBound_422260(actor_08->owner_0c->player_id, (int)f40);
+        g_game_6645c4->Notify_40(0x6d, actor_08->owner_0c->player_id, (int)f40,
                             actor_08->id_04, 0);
         break;
     }
     case 6: {
-        RGE_Player** players = g_6645c4->world_41C->players_4c;
-        int n = g_6645c4->world_41C->player_count_48;
+        RGE_Player** players = g_game_6645c4->world_41C->players_4c;
+        int n = g_game_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
             if (i != actor_08->owner_0c->player_id)
                 actor_08->Explore_F0(players[i], 1, -1, 0);
-        g_6645c4->Notify_40(0x6c, actor_08->owner_0c->player_id, (int)f40,
+        g_game_6645c4->Notify_40(0x6c, actor_08->owner_0c->player_id, (int)f40,
                             actor_08->id_04, 0);
         break;
     }
@@ -166,22 +166,22 @@ char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
             timer_2C = timer_2C - v->owner_0c->world_8c->delta_sec_a8 * 2.0f;
             if (timer_2C < 0.0f)
                 timer_2C = 0.0f;
-            if (((TRIBE_World*)g_6645c4->world_41C)->field_200)
+            if (((TRIBE_World*)g_game_6645c4->world_41C)->field_200)
                 break;
-            g_6645c4->SetBound_422260(v->owner_0c->player_id, (int)timer_2C);
+            g_game_6645c4->SetBound_422260(v->owner_0c->player_id, (int)timer_2C);
             if (timer_2C == 0.0f) {
                 actor_08->owner_0c->M_4ACBC0();
-                g_6645c4->world_41C->game_over_2a = 100;
+                g_game_6645c4->world_41C->game_over_2a = 100;
                 return 0;
             }
             int t = (int)timer_2C;
             if (t < 1000 && !b44) {
-                g_6645c4->Notify_40(0x82, actor_08->owner_0c->player_id, 1000,
+                g_game_6645c4->Notify_40(0x82, actor_08->owner_0c->player_id, 1000,
                                     actor_08->id_04, 0);
                 b44 = 1;
             }
             if (t < 500 && !b45) {
-                g_6645c4->Notify_40(0x83, actor_08->owner_0c->player_id, 500,
+                g_game_6645c4->Notify_40(0x83, actor_08->owner_0c->player_id, 500,
                                     actor_08->id_04, 0);
                 b45 = 1;
             }
@@ -205,8 +205,8 @@ char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
 // it (0x422260) when the owner holds another type-0x114 unit; announce 0x6E.
 // Then the base action dtor 0x409630.
 // WIP: 2 spots: before the 0x422240 / 0x422260 calls the original loads the
-// id into edx and g_6645c4 into ecx before the push; ours loads the id into
-// ecx, pushes, then g_6645c4 (tried id/arg locals, an inline g getter).
+// id into edx and g_game_6645c4 into ecx before the push; ours loads the id into
+// ecx, pushes, then g_game_6645c4 (tried id/arg locals, an inline g getter).
 class M54CDE0 { public: char pad_00[0x10]; short id_10; };
 class G54CDE0 {
 public:
@@ -230,7 +230,7 @@ public:
 // pickwhatif 2026-12-17: rr cursor +1 just before the Clear_422240 id load (pick 10) alone matches: one extra rr pick is enough (pure count; contra W8).
 // 2026-12-21 wave 4: the world through an inline accessor (scripted lever 2: all four sites, or only the
 // field_200 one) gives the original's Clear/SetBound picks (blk 8 -> MATCH).
-static inline RGE_Game_World* World_54CDE0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World_54CDE0() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x54CDE0)
 C_vt629458_54CDE0::~C_vt629458_54CDE0()
 {
@@ -260,12 +260,12 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
                         break;
                     }
                 }
-                g_6645c4->Clear_422240(pl->player_id);
+                g_game_6645c4->Clear_422240(pl->player_id);
                 if (found)
-                    g_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
+                    g_game_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
             }
         }
-        g_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
+        g_game_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
                             ((RGE_Action_Object*)unit_08)->id_04, 0);
     }
 }

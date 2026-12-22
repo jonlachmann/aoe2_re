@@ -3,7 +3,7 @@
 // 0x43A090 on the same +0x15FC pointer).
 #include "Sc439CB0.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 #include "game/C_global_66451C.hpp"
 
@@ -11,7 +11,7 @@
 #include "app/S48F970Get.hpp"   // 0x48F970 return +4
 // world map_34 flag
 
-#define G439 ((TRIBE_Game*)ADDR(g_6645c4))
+#define G439 ((TRIBE_Game*)ADDR(g_game_6645c4))
 
 // 0x439F40 — periodic sync tick: once now passes the +0x08 deadline (advanced
 // by the +0x34 interval) gather the player totals and state bits and hand

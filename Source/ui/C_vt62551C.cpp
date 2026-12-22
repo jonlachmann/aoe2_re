@@ -64,9 +64,9 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
     btn_800 = 0;
     btn_804 = 0;
     f_7ec = 0;
-    if (g_6645c4->gameMode_1D8 == 2)
-        g_6645c4->M_421A50();
-    int dd = g_6645c4->drawArea_6C;
+    if (g_game_6645c4->gameMode_1D8 == 2)
+        g_game_6645c4->M_421A50();
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -115,7 +115,7 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
         list_7f4->Clear_4BD5E0();
     } else
         Show_4F2A70(list_7f0->GetCurLineValueThunk_4BCE80());
-    int i = list_7f0->FindText_4BD430(g_6645c4->Get_5B42E0());
+    int i = list_7f0->FindText_4BD430(g_game_6645c4->Get_5B42E0());
     if (i != -1)
         list_7f0->MoveSelection_4B60B0(1, i, 1);
     SetCurrChild_4A1DD0(list_7f0);
@@ -188,7 +188,7 @@ C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
 // line, then the players of records 0..4 and 5..8 (0x2654) skipping the
 // ones whose +0x0C equals the header's +0x594.
 #include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_66450c;
+extern TSavedGameList* g_saved_game_list_66450c;
 extern char g_662be0[];
 struct T4F2A70Player {            // 0xA0-byte player record (R439840Player)
     int used_00;                  // +0x00
@@ -239,7 +239,7 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
     T4F2A70Hdr hdr;
 
     player_list_7f4->Clear_4BD5E0();
-    if (g_66450c->Load_439C90((R439840Hdr*)&hdr, (char*)name) && hdr.field_14 && hdr.field_18) {
+    if (g_saved_game_list_66450c->Load_439C90((R439840Hdr*)&hdr, (char*)name) && hdr.field_14 && hdr.field_18) {
         ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x264a), hdr.text_120);
         player_list_7f4->AddLine_4BCF90((int)line, 0, 0);
         ((Sprintf4F2A70b)sub_5FCE14)(line, GetString_4A2180(0x264b), hdr.text_314);
@@ -334,17 +334,17 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
 // 0x4F30F0 — refill the saved game list: every listed game (last first) whose
 // header loads with both valid flags set goes in with its index.
 #include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_66450c;
+extern TSavedGameList* g_saved_game_list_66450c;
 MATCH_FUNC(0x4F30F0)
 void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
 {
     list_7f0->Clear_4BD5E0();
-    for (int i = g_66450c->count_E58 - 1; i >= 0; i--) {
+    for (int i = g_saved_game_list_66450c->count_E58 - 1; i >= 0; i--) {
         char name[260];
         R439840Hdr hdr;
-        g_66450c->GetName_4393A0(i, name);
-        g_66450c->Default_439410(&hdr);
-        int ok = g_66450c->Load_439C90(&hdr, name);
+        g_saved_game_list_66450c->GetName_4393A0(i, name);
+        g_saved_game_list_66450c->Default_439410(&hdr);
+        int ok = g_saved_game_list_66450c->Load_439C90(&hdr, name);
         if (hdr.field_14 && hdr.valid_18 && ok)
             list_7f0->AddLine_4BCF90((int)name, i, 0);
     }
@@ -358,10 +358,10 @@ MATCH_FUNC(0x4F3190)
 void TRIBE_Screen_Load_MP_Saved_Game::Load_4F3190()
 {
     if (*(char*)list_7f0->GetCurLineValueThunk_4BCE80()) {
-        TRIBE_Screen_Main_Menu* menu = (TRIBE_Screen_Main_Menu*)g_66EA48.FindPanel_49F630("Main Menu");
+        TRIBE_Screen_Main_Menu* menu = (TRIBE_Screen_Main_Menu*)g_panel_system_66ea48.FindPanel_49F630("Main Menu");
         if (menu) {
             menu->Join_4F1390(list_7f0->GetCurLineValueThunk_4BCE80());
-            g_66EA48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
+            g_panel_system_66ea48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
         }
     }
 }
@@ -382,10 +382,10 @@ int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3
     if (who) {
         if (who->Get_4A2060()
             && !strcmp((char*)who->Get_4A2060(), "Cancel Dialog")) {
-            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
             if (code)
                 return 1;
-            g_66450c->Delete_439A70((char*)list_7f0->GetCurLineValueThunk_4BCE80());
+            g_saved_game_list_66450c->Delete_439A70((char*)list_7f0->GetCurLineValueThunk_4BCE80());
             Fill_4F30F0();
             if (!*(char*)list_7f0->GetCurLineValueThunk_4BCE80()) {
                 ok_btn_7fc->SetDisabled_4AF980(1);
@@ -416,9 +416,9 @@ int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3
                 return 1;
             }
         } else if (who == cancel_btn_800 && code == 1) {
-            g_6645c4->Hook_421E60();
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
+            g_game_6645c4->Hook_421E60();
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Load Multiplayer Saved Game Screen");
             return 1;
         }
     }

@@ -16,7 +16,7 @@ extern void __cdecl sub_5F90B0(void* p);
 
 // 0x422980 — initialize the S422D50-derived grid object: zero the two 10-entry
 // arrays, `new` a 0x198 name object through the matched 0x58A780 initializer
-// (argument is g_6645C4+0x80), store it at +0x128, set +0 to the caller's
+// (argument is g_game_6645c4+0x80), store it at +0x128, set +0 to the caller's
 // context pointer, zero +0x120, clear the 51-entry +0x54 array, zero +0x124 and
 // run the matched 0x422D50(0..9, 0) seed loop. Returns this.
 class TG6645L {
@@ -38,7 +38,7 @@ TChatLog* TChatLog::Init_422980(int a1)
 {
     memset(chatTo_04, 0, sizeof(chatTo_04));
     memset(arr_2c, 0, sizeof(arr_2c));
-    S422980Name* p = new S422980Name(((TG6645L*)g_6645c4)->Get_80());
+    S422980Name* p = new S422980Name(((TG6645L*)g_game_6645c4)->Get_80());
     *(int*)((char*)this) = a1;
     display_128 = (Tr58A7E0*)p;
     wrapped_120 = 0;
@@ -94,7 +94,7 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
     char msg[0x800];
     if (*text == ';') {
         memcpy(msg, text + 1, strlen(text) - 1);
-        strcpy(prefix, g_6645c4->GetStringStatic_020(0x2f4c));
+        strcpy(prefix, g_game_6645c4->GetStringStatic_020(0x2f4c));
         msg[strlen(text) - 1] = 0;
     } else {
         strcpy(msg, text);
@@ -125,7 +125,7 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
         g_61C32C(*(void**)pad_00, 0x400, 0x17d5, lineIndex_124);
     if (display_128) {
         if (player == -1 || !arr_2c[player])
-            ((Tr58A810*)display_128)->Show_58A810(msg, player == g_664520->GetMe_42D470());
+            ((Tr58A810*)display_128)->Show_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());
     }
     return 1;
 #else

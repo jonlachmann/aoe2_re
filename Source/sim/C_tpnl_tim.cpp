@@ -80,7 +80,7 @@ MATCH_FUNC(0x5AC2E0)
 C_tpnl_tim_5AC2E0::C_tpnl_tim_5AC2E0(int a1, int a2)
 {
     field_80 = 0;
-    field_f8 = *(int*)g_6645c4->Font_41F6A0(0xb);
+    field_f8 = *(int*)g_game_6645c4->Font_41F6A0(0xb);
     field_fc = 0xffffff;
     field_100 = 0;
     field_104 = 0;
@@ -285,7 +285,7 @@ void TRIBE_Panel_Time::Draw_5AC770()
         draw_area_138->SetMode_460EC0(0, 1);
         goto done;
     }
-    if (g_6645c4->world_41C->game_speed_24 == 1.5)
+    if (g_game_6645c4->world_41C->game_speed_24 == 1.5)
     {
         __asm nop
     }
@@ -312,7 +312,7 @@ void TRIBE_Panel_Time::Draw_5AC770()
                 }
             }
             sub_5FCE14(buf, "%02ld:%02ld:%02ld (%3.1f)", h, m, s,
-                       (double)g_6645c4->world_41C->game_speed_24);
+                       (double)g_game_6645c4->world_41C->game_speed_24);
             fmt = 0x20;
         }
         else
@@ -474,15 +474,15 @@ int TRIBE_Panel_Time::Render_5ACDD0()
                 m -= h * 60;
             }
         }
-        if (g_6645c4->world_41C->game_speed_24 == 1.0)
+        if (g_game_6645c4->world_41C->game_speed_24 == 1.0)
             id = 0x332d;
-        else if (g_6645c4->world_41C->game_speed_24 == 1.5)
+        else if (g_game_6645c4->world_41C->game_speed_24 == 1.5)
             id = 0x332e;
-        else if (g_6645c4->world_41C->game_speed_24 == 2.0)
+        else if (g_game_6645c4->world_41C->game_speed_24 == 2.0)
             id = 0x332f;
         else
         {
-            speed = g_6645c4->world_41C->game_speed_24;
+            speed = g_game_6645c4->world_41C->game_speed_24;
             if (speed > 2.0)
                 num = 1;
         }
@@ -490,8 +490,8 @@ int TRIBE_Panel_Time::Render_5ACDD0()
             Hook_4A2140(id, speedText, 0x32);
         else
             sub_5FCE14(speedText, "%3.1f", speed);
-        g_6645c4->Get9A9_4217B0() ? sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s) (%s)", h, m, s, speedText,
-                       GetString_4A2180(g_6645c4->Get9BE_4219E0() + 0x2bd0)) : sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s)", h, m, s, speedText);
+        g_game_6645c4->Get9A9_4217B0() ? sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s) (%s)", h, m, s, speedText,
+                       GetString_4A2180(g_game_6645c4->Get9BE_4219E0() + 0x2bd0)) : sub_5FCE14(buf, "%02ld:%02ld:%02ld (%s)", h, m, s, speedText);
         fmt = 0x20;
     }
     else

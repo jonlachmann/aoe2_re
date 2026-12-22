@@ -25,7 +25,7 @@ public:
 };
 extern float g_61d998;   // 1e-7
 extern float g_61e0d4;   // 0.1
-static inline RGE_Game_World* W5680B0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5680B0() { return g_game_6645c4->world_41C; }
 // List55FA40::Ref with the grow test inverted (the 0x56A0A0 layout).
 static inline int& Ref5680B0(List55FA40* l, int i)
 {
@@ -171,7 +171,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt627094.hpp"   // folded: Obj5685F0
 extern float g_61d990;   // 100.0f
-static inline RGE_Game_World* W() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
 // WIP: 29 instructions differ (was 31; permute: ternary for sflag_2c = f1c == 1 ? 25.0f : 0). Left: tot stays on x87 instead of spilling to dead ai slot + colour order.
 // guided search 2026-12-17: blk 26 -> 22 via L229: ternary `c->f1c == 1 ? 25.0f : 0` -> if/else of two statements
 // 2026-12-21 wave 3 (22 -> 6): the +0x1315 test indexes ai->a1315[player] (C_cluster_55FA40 header array)
@@ -184,7 +184,7 @@ WIP_FUNC(0x5685F0)
 void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
 {
     int i = 0;
-    TRIBE_Game* g = g_6645c4;
+    TRIBE_Game* g = g_game_6645c4;
     float dx = maxx_04 - minx_00;
     float dy = maxy_0c - miny_08;
     float dz = maxz_14 - minz_10;

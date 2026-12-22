@@ -2,7 +2,7 @@
 #include "C_cluster_520170.hpp"
 #include <string.h>
 
-extern TSoundMixer* g_7407E0;    // global current object at 0x7407E0
+extern TSoundMixer* g_sound_mixer_7407e0;    // global current object at 0x7407E0
 extern "C" int cv_ui_5200f0;
 extern "C" void* cv_config_ptr;
 extern "C" int cv_ui_520410;
@@ -13,7 +13,7 @@ TSoundMixer* TSoundMixer::M_5200F0(int a1, int a2)
 #ifdef MATCHED_NATIVE
     ++cv_ui_5200f0;
 #endif
-    g_7407E0 = this;
+    g_sound_mixer_7407e0 = this;
     this->Reset_520130();
     this->Hook_520170(a1, a2);
     return this;
@@ -25,7 +25,7 @@ MATCH_FUNC(0x520120)
 void __cdecl sub_520120()
 {
     sub_520370();
-    g_7407E0 = 0;
+    g_sound_mixer_7407e0 = 0;
 }
 
 // 0x520130 — reset the scattered counters and flags; +24 is set to one.

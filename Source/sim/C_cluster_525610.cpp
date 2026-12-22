@@ -358,7 +358,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
 void __cdecl sub_5F90B0(char* p);                        // free
 void __cdecl sub_619860(int color);
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_7407a4;
 struct S7407B0 { char pad_00[0x78]; short* field_78; };
 extern S7407B0* g_7407b0;
@@ -381,7 +381,7 @@ void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal,
         sub_499BC0(&name, name_00, ".shp");
         unsigned long t0 = timeGetTime();
         entry_1c = new TShape(name, field_10);
-        g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+        g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
         sub_5F90B0(name);
     }
     field_24 = 0;
@@ -529,7 +529,7 @@ int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
             entry_1c = new TShape(name, field_10);
-            g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+            g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             sub_5F90B0(name);
         } else {
             return 0;
@@ -555,7 +555,7 @@ int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, i
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
             entry_1c = new TShape(name, field_10);
-            g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+            g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             sub_5F90B0(name);
         } else {
             return 0;
@@ -745,7 +745,7 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
             sub_499BC0(&name, name_00, ".shp");
             unsigned long t0 = timeGetTime();
             entry_1c = new TShape(name, field_10);
-            g_6645c4->Add_41C800(0xb, timeGetTime() - t0);
+            g_game_6645c4->Add_41C800(0xb, timeGetTime() - t0);
             sub_5F90B0(name);
         } else {
             return 0;

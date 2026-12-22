@@ -31,7 +31,7 @@ public:
     void Update_5DCEF0(int a, int b, int x, int y, int c, int d,
                   unsigned int o, unsigned int n, void* p);
 };
-extern T436E30Vis* g_772278;
+extern T436E30Vis* g_occ_grid_772278;
 
 class C_cluster_436E30 {
 public:

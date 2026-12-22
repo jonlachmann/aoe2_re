@@ -58,7 +58,7 @@ public:
     void Other_45c8b0();
 };
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char g_662be0[];
 // 0x503350 — options screen default constructor ("Options", "scr6"): the
 // title, the 0x3EA back button, four numbered tab buttons (+0x800..+0x80C)
@@ -155,7 +155,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     mode_7e4 = 0;
     key_list_828 = 0;
     key_bar_82c = 0;
-    hotkeys_83c = g_6645c4->hotkeys_10A4;
+    hotkeys_83c = g_game_6645c4->hotkeys_10A4;
     waiting_7e8 = 0;
     title_7ec = 0;
     field_7f4 = 0;
@@ -170,7 +170,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     caret_840 = 0;
     last_844 = 0;
     interval_848 = GetCaretBlinkTime();
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr6", 0xc3a4, 1)) {
         field_dc = 1;
         return;
@@ -251,7 +251,7 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
 #include <string.h>
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern char g_662be0[];
 extern int g_64d4b0;
 extern int g_64d4b4;
@@ -374,7 +374,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
     Text_4A4830(this, &back_828, g_662be0, 0xc, 0xc, 0x22c, 0x1aa, 4, 0, 0, 0);
     back_828->SetBackground_4BBAC0(1, 0);
     Label_4A4570(this, &title_800, 0x2419, 0x14, 0x14, 0x21c, 0x32, 4, 0, 0, 0);
-    sprintf(line, GetString_4A2180(0x241a), g_6645c4->M_4218A0(g_64d4ac));
+    sprintf(line, GetString_4A2180(0x241a), g_game_6645c4->M_4218A0(g_64d4ac));
     Text_4A4830(this, &version_804, line, 0x14, 0x46, 0x21c, 0x14, 0xb, 0, 0, 0);
     Pic_4A5920(this, &logos_838, "2logos.slp", 0xcf14, 0x15f, 0xc, 0xd9, 0x57, 0, -1, 0, 2, 0);
     GetString_4A2140(0x2424, text, 0x200);
@@ -474,7 +474,7 @@ C_vt61EAD8_447530::~C_vt61EAD8_447530()
 #ifndef MATCHED_NATIVE
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_cluster_498F00.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4D6120
 // 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
 // open the credits screen; anything else goes to the panel_ez handler.
@@ -483,24 +483,24 @@ int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
 {
     if (code == 1) {
         if (who == ok_830) {
-            if (g_66EA48.FindPanel_49F630("Game Screen")) {
-                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                    g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            if (g_panel_system_66ea48.FindPanel_49F630("Game Screen")) {
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                    g_game_6645c4->Hook_41F730(0, 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 SetActive_14(0);
             }
-            g_66EA48.DestroyPanel_49F960("About Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("About Dialog");
             return 1;
         }
         if (who == credits_82c) {
-            g_6645c4->Hook_421E60();
-            if (g_6645c4->music_84)
-                ((C_cluster_498F00*)g_6645c4->music_84)->Pause_499510();
-            g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-            g_6645c4->M_421F40();
+            g_game_6645c4->Hook_421E60();
+            if (g_game_6645c4->music_84)
+                ((C_cluster_498F00*)g_game_6645c4->music_84)->Pause_499510();
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+            g_game_6645c4->M_421F40();
             new T447650Credits;
-            g_66EA48.SetCurrentPanel_49F770("Credits Screen", 0);
-            g_66EA48.DestroyPanel_49F960("About Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Credits Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("About Dialog");
             return 1;
         }
     }
@@ -663,11 +663,11 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     }
     for (i = 0; i < 3; i++)
         speed_818[i]->SetRadioGroup_4AF400(speed_818, 3);
-    if (g_6645c4->gameMode_1D8 == 5 || g_6645c4->GetC9_421D50()) {
+    if (g_game_6645c4->gameMode_1D8 == 5 || g_game_6645c4->GetC9_421D50()) {
         for (i = 0; i < 3; i++)
             speed_818[i]->SetDisabled_4AF980(1);
     }
-    speed_8e0 = g_6645c4->world_41C->game_speed_24;
+    speed_8e0 = g_game_6645c4->world_41C->game_speed_24;
     if (speed_8e0 == 2.0f)
         speed_818[2]->SelectRadio_4AF870();
     else if (speed_8e0 == 1.5f)
@@ -683,8 +683,8 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     if (!Scroll_4A5640(this, &sound_84c, 0x64, 0xa, 0x14, 0xdc, 0x73, 0x14, 0x64))
         return;
     int dflt = 0x63;
-    if (g_6645c4->music_84)
-        sound_8d8 = ((S447E00Snd*)g_6645c4->music_84)->volume_254 / -100;
+    if (g_game_6645c4->music_84)
+        sound_8d8 = ((S447E00Snd*)g_game_6645c4->music_84)->volume_254 / -100;
     else
         sound_8d8 = dflt;
     sound_84c->SetPos_4B8B20(sound_8d8);
@@ -697,8 +697,8 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
         return;
     if (!Scroll_4A5640(this, &music_85c, 0x64, 0xa, 0x14, 0x140, 0x73, 0x14, 0x64))
         return;
-    if (g_6645c4->soundSystem_80)
-        music_8dc = ((TPanel*)g_6645c4->soundSystem_80)->Get_4A2060() / -100;
+    if (g_game_6645c4->soundSystem_80)
+        music_8dc = ((TPanel*)g_game_6645c4->soundSystem_80)->Get_4A2060() / -100;
     else
         music_8dc = dflt;
     music_85c->SetPos_4B8B20(music_8dc);
@@ -711,7 +711,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
         return;
     if (!Scroll_4A5640(this, &scroll_86c, 0x64, 0xa, 0x14, 0x1a4, 0x73, 0x14, 0x64))
         return;
-    scroll_8e4 = g_6645c4->progInfo_24->scroll_8cc;
+    scroll_8e4 = g_game_6645c4->progInfo_24->scroll_8cc;
     scroll_86c->SetPos_4B8B20(scroll_8e4 - 10);
     if (!Label_4A4570(this, &text_824[0], 0x253d, 0x203, 0x4b, 0x6e, 0x28, 0xb, 0, 1, 1))
         return;
@@ -723,7 +723,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     }
     for (i = 0; i < 3; i++)
         mouse_834[i]->SetRadioGroup_4AF400(mouse_834, 3);
-    switch (g_6645c4->Get_421FB0()) {
+    switch (g_game_6645c4->Get_421FB0()) {
     case 1:
         mouse_834[2]->SelectRadio_4AF870();
         break;
@@ -759,7 +759,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     }
     for (i = 0; i < 3; i++)
         size_884[i]->SetRadioGroup_4AF400(size_884, 3);
-    switch (g_6645c4->progInfo_24->width_8f4) {
+    switch (g_game_6645c4->progInfo_24->width_8f4) {
     case 0x320:
         size_884[0]->SelectRadio_4AF870();
         break;
@@ -792,7 +792,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
     }
     for (i = 0; i < 2; i++)
         hotkey_8a0[i]->SetRadioGroup_4AF400(hotkey_8a0, 2);
-    if (g_6645c4->progInfo_24->mode_8e0 == 2)
+    if (g_game_6645c4->progInfo_24->mode_8e0 == 2)
         hotkey_8a0[0]->SelectRadio_4AF870();
     else
         hotkey_8a0[1]->SelectRadio_4AF870();
@@ -800,7 +800,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
         return;
     if (!Label_4A4570(this, &text_8a8, 0x24ed, 0x186, 0xe4, 0xd2, 0x1c, 0xb, 0, 1, 1))
         return;
-    if (g_6645c4->field_1C90)
+    if (g_game_6645c4->field_1C90)
         check_8ac->SetState_F4(1);
     if (!Add_4A3D40(this, &ok_8cc, 0xfa1, 0, 0xaa, 0x186, 0xaa, 0x1e, 0, 0, 0))
         return;
@@ -934,18 +934,18 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
     if (who) {
         if (who == ok_8cc && code == 1) {
             if (field_800 == 0) {
-                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                    g_6645c4->Hook_41F730(0, 0);
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                    g_game_6645c4->Hook_41F730(0, 0);
                 if (hotkey_8a0[0]->GetState_4AF9F0())
-                    g_6645c4->progInfo_24->mode_8e0 = 2;
+                    g_game_6645c4->progInfo_24->mode_8e0 = 2;
                 else
-                    g_6645c4->progInfo_24->mode_8e0 = 1;
-                g_6645c4->slot86_4378C0();
+                    g_game_6645c4->progInfo_24->mode_8e0 = 1;
+                g_game_6645c4->slot86_4378C0();
                 if (check_8ac->GetState_4AF9F0())
-                    g_6645c4->field_1C90 = 1;
+                    g_game_6645c4->field_1C90 = 1;
                 else
-                    g_6645c4->field_1C90 = 0;
-                if (g_6645c4->gameMode_1D8 != 5) {
+                    g_game_6645c4->field_1C90 = 0;
+                if (g_game_6645c4->gameMode_1D8 != 5) {
                     float speed = 0;
                     if (speed_818[0]->GetState_4AF9F0())
                         speed = 1.0f;
@@ -954,39 +954,39 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                     else if (speed_818[2]->GetState_4AF9F0())
                         speed = 2.0f;
                     if (g_6542c0 && speed != 0.0f && speed != speed_8e0) {
-                        if (g_6645c4->Get9AA_4217C0()) {
+                        if (g_game_6645c4->Get9AA_4217C0()) {
                             char buf[256];
                             sprintf(buf, GetString_4A2180(0xbf3),
-                                    g_664520->PlayerName_42DB70(g_664520->GetMe_42D470()));
-                            g_664520->ChatToAll_42A6A0(buf);
+                                    g_comm_handler_664520->PlayerName_42DB70(g_comm_handler_664520->GetMe_42D470()));
+                            g_comm_handler_664520->ChatToAll_42A6A0(buf);
                         }
-                        ((TRIBE_Command*)g_6645c4->world_41C->sim_68)->SendSpeed_58DF50(*(int*)&speed);
-                        if (g_6645c4->Get9A9_4217B0())
-                            g_6645c4->Set108C_421CE0(speed);
+                        ((TRIBE_Command*)g_game_6645c4->world_41C->sim_68)->SendSpeed_58DF50(*(int*)&speed);
+                        if (g_game_6645c4->Get9A9_4217B0())
+                            g_game_6645c4->Set108C_421CE0(speed);
                     }
                 }
                 if (mouse_834[0]->GetState_4AF9F0())
-                    g_6645c4->M_421F90(3);
+                    g_game_6645c4->M_421F90(3);
                 else if (mouse_834[1]->GetState_4AF9F0())
-                    g_6645c4->M_421F90(2);
+                    g_game_6645c4->M_421F90(2);
                 else if (mouse_834[2]->GetState_4AF9F0())
-                    g_6645c4->M_421F90(1);
-                if (g_6645c4->world_41C->map_34)
-                    g_6645c4->world_41C->map_34->Flush_482F10();
-                if (g_6645c4->slot_011())
-                    ((TPanel*)g_6645c4->slot_011())->SetRedraw_20(2);
+                    g_game_6645c4->M_421F90(1);
+                if (g_game_6645c4->world_41C->map_34)
+                    g_game_6645c4->world_41C->map_34->Flush_482F10();
+                if (g_game_6645c4->slot_011())
+                    ((TPanel*)g_game_6645c4->slot_011())->SetRedraw_20(2);
                 if (sound_8e8 != sound_8d8) {
-                    ProgInfo* cfg = g_6645c4->progInfo_24;
+                    ProgInfo* cfg = g_game_6645c4->progInfo_24;
                     if (sound_8e8 >= 0x63) {
                         if (cfg->sound_8a4) {
                             cfg->sound_8a4 = 0;
-                            g_6645c4->ShutdownMusic_064();
+                            g_game_6645c4->ShutdownMusic_064();
                         }
                     } else if (!cfg->sound_8a4) {
                         cfg->sound_8a4 = 1;
                         ((S4BDF50*)g_66451c)->WriteInt_4BDF50(1, (int)"Music Volume", sound_8e8 * 100);
-                        g_6645c4->SetupMusic_41E2D0();
-                        TMusic_System* snd = (TMusic_System*)g_6645c4->music_84;
+                        g_game_6645c4->SetupMusic_41E2D0();
+                        TMusic_System* snd = (TMusic_System*)g_game_6645c4->music_84;
                         if (snd) {
                             if (snd->mode_104 == 1)
                                 snd->PlayRange_499020(2, snd->track_count_248, 1, 0, 0);
@@ -994,8 +994,8 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                                 snd->PlayRange_499020(1, snd->track_count_248, 1, 0, 0);
                         }
                     }
-                    if (g_6645c4->soundSystem_80)
-                        ((S520410*)g_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
+                    if (g_game_6645c4->soundSystem_80)
+                        ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
                 }
                 int w;
                 int h;
@@ -1012,21 +1012,21 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                     w = 0x320;
                     h = 0x258;
                 }
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 SetActive_14(0);
                 Teardown_4A2C70();
                 if (!g_6645d8) {
-                    if (w != 0x640 && !g_6645c4->M_422180((int)"FORCE800"))
-                        g_6645c4->M_421F60(w, h);
+                    if (w != 0x640 && !g_game_6645c4->M_422180((int)"FORCE800"))
+                        g_game_6645c4->M_421F60(w, h);
                     else {
-                        ProgInfo* cfg = g_6645c4->progInfo_24;
+                        ProgInfo* cfg = g_game_6645c4->progInfo_24;
                         cfg->width_8f4 = w;
                         cfg->height_8fc = h;
                     }
                 }
             } else
-                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Config Dialog");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Config Dialog");
             return 1;
         }
         if (who == speed_818[0] && code == 1)
@@ -1043,45 +1043,45 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
             return 1;
         if (who == sound_84c && code == 4) {
             sound_8e8 = a3;
-            if (g_6645c4->music_84) {
-                ((TMusic_System*)g_6645c4->music_84)->SetVolume_498E00(a3 * -100, 1);
-                if (g_6645c4->soundSystem_80)
-                    ((S520410*)g_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
+            if (g_game_6645c4->music_84) {
+                ((TMusic_System*)g_game_6645c4->music_84)->SetVolume_498E00(a3 * -100, 1);
+                if (g_game_6645c4->soundSystem_80)
+                    ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(music_8ec * -100, 1);
             }
             return 1;
         }
         if (who == music_85c && code == 4) {
             music_8ec = a3;
-            if (g_6645c4->soundSystem_80)
-                ((S520410*)g_6645c4->soundSystem_80)->M_520410(a3 * -100, 1);
+            if (g_game_6645c4->soundSystem_80)
+                ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(a3 * -100, 1);
             return 1;
         }
         if (who == scroll_86c && code == 4) {
-            ProgInfo* cfg = g_6645c4->progInfo_24;
+            ProgInfo* cfg = g_game_6645c4->progInfo_24;
             cfg->scroll_8cc = a3 + 10;
             cfg->stepDiv_8d4 = a3 + 10;
         } else if (who == cancel_8d0 && code == 1) {
-            if (g_6645c4->music_84)
-                ((TMusic_System*)g_6645c4->music_84)->SetVolume_498E00(sound_8d8 * -100, 1);
-            if (g_6645c4->soundSystem_80)
-                ((S520410*)g_6645c4->soundSystem_80)->M_520410(music_8dc * -100, 1);
-            ProgInfo* cfg = g_6645c4->progInfo_24;
+            if (g_game_6645c4->music_84)
+                ((TMusic_System*)g_game_6645c4->music_84)->SetVolume_498E00(sound_8d8 * -100, 1);
+            if (g_game_6645c4->soundSystem_80)
+                ((S520410*)g_game_6645c4->soundSystem_80)->M_520410(music_8dc * -100, 1);
+            ProgInfo* cfg = g_game_6645c4->progInfo_24;
             cfg->scroll_8cc = scroll_8e4;
             cfg->stepDiv_8d4 = scroll_8e4;
             if (field_800 == 0) {
-                if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                    g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                    g_game_6645c4->Hook_41F730(0, 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 SetActive_14(0);
             } else
-                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Config Dialog");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Config Dialog");
             return 1;
         } else if (who == help_8d4 && code == 1) {
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Config Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Config Dialog");
             new TRIBE_Screen_Options(1);
-            g_66EA48.SetCurrentPanel_49F770("Options", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Options", 0);
             return 1;
         }
     }
@@ -1143,22 +1143,22 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
     int scen = 0;
     int save = 0;
     int quit = 1;
-    if (g_6645c4->Get9AA_4217C0()) {
-        T41F840Player* p1 = g_6645c4->CurrentPlayer_41F840();
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        T41F840Player* p1 = g_game_6645c4->CurrentPlayer_41F840();
         if (!p1->field_a2)
             mp = 1;
     }
-    if (g_6645c4->Get9AA_4217C0()
-        && (g_6645c4->world_41C->game_state_29 || g_6645c4->CurrentPlayer_41F840()->field_a2
-            || g_664520->cmdLog_1610->playing_4 > 0))
+    if (g_game_6645c4->Get9AA_4217C0()
+        && (g_game_6645c4->world_41C->game_state_29 || g_game_6645c4->CurrentPlayer_41F840()->field_a2
+            || g_comm_handler_664520->cmdLog_1610->playing_4 > 0))
         scen = 1;
-    if (g_6645c4->Get9AA_4217C0()) {
-        T41F840Player* p3 = g_6645c4->CurrentPlayer_41F840();
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        T41F840Player* p3 = g_game_6645c4->CurrentPlayer_41F840();
         if (!p3->field_a2)
             save = 1;
     }
-    if (g_6645c4->Get9AA_4217C0()) {
-        T41F840Player* p4 = g_6645c4->CurrentPlayer_41F840();
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        T41F840Player* p4 = g_game_6645c4->CurrentPlayer_41F840();
         if (p4->field_a2)
             quit = 0;
     }
@@ -1169,7 +1169,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
     M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x8c, parent->GetHeight_5C05A0() / 2 - 0xa3, 0x13c, 0x146);
     int n = 0;
     int y = 0x18;
-    if (g_6645c4->Get9AA_4217C0()) {
+    if (g_game_6645c4->Get9AA_4217C0()) {
         y = mp ? 0x29 : 0x3b;
         if (!save)
             y += 0x11;
@@ -1201,7 +1201,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
             return;
         y += 0x23;
     }
-    if (g_6645c4->Get9A9_4217B0()) {
+    if (g_game_6645c4->Get9A9_4217B0()) {
         if (!Add_4A3D40(this, &f_800[n++], 0x243c, 0, 0x26, y, 0xdc, 0x1e, 0, 0, 3))
             return;
         y += 0x23;
@@ -1279,83 +1279,83 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
 {
     if (who && code == 1) {
         if (id == 1 || id == 0xd) {
-            if (g_6645c4->Get9A9_4217B0()) {
+            if (g_game_6645c4->Get9A9_4217B0()) {
                 new T44C1E0Load(0, 0, 0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Save Game Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Menu Dialog");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Save Game Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
             } else {
                 char name[260];
-                strcpy(name, g_664520->text_26cc);
+                strcpy(name, g_comm_handler_664520->text_26cc);
                 int len = strlen(name);
                 name[len - 4] = 0;
                 T44C1E0MpSave* s;
-                if (g_664520->validSave_26c8)
+                if (g_comm_handler_664520->validSave_26c8)
                     s = new T44C1E0MpSave(name, id == 0xd);
                 else
                     s = new T44C1E0MpSave(0, id == 0xd);
                 if (s) {
-                    g_66EA48.SetCurrentPanel_49F770("Multiplayer Save Game Screen", 0);
-                    g_66EA48.DestroyPanel_49F960("Menu Dialog");
+                    g_panel_system_66ea48.SetCurrentPanel_49F770("Multiplayer Save Game Screen", 0);
+                    g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
                 }
             }
             return 1;
         }
         if (id == 2) {
             new T44C1E0Load(1, 0, 0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Save Game Screen", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Save Game Screen", 0);
             return 1;
         }
         if (id == 3) {
             TPanel* p = parent_40;
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1c, "QuitAndLoadDialog", 0x1c2, 0x64);
             return 1;
         }
         if (id == 8) {
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             return 1;
         }
         if (id == 4) {
             g_74067C = 1;
             TPanel* p = parent_40;
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1d, "QuitGameDialog", 0x1c2, 0x64);
             return 1;
         }
         if (id == 5) {
             TPanel* p = parent_40;
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             new T44C1E0Opts(0, p);
             return 1;
         }
         if (id == 7) {
-            g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-            g_6645c4->M_421F40();
-            if (!g_6645c4->world_41C->slot_0d8())
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+            g_game_6645c4->M_421F40();
+            if (!g_game_6645c4->world_41C->slot_0d8())
                 new T44C1E0Ach(GetString_4A2180(0x269e), 0);
             else
                 new T44C1E0Ach(GetString_4A2180(0x269e), 1);
-            g_66EA48.SetCurrentPanel_49F770("Achievements Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Achievements Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
             return 1;
         }
         if (id == 0xa) {
             TPanel* p = parent_40;
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             new T44C1E0Help(p);
             return 1;
         }
         if (id == 0xb) {
             TPanel* p = parent_40;
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             if (((TRIBE_Screen_Game*)p)->HelpActive_4E85F0()) {
                 ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0x2f44, "RestartReplayDlg", 0x1c2, 0x64);
                 return 1;
@@ -1364,16 +1364,16 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
             return 1;
         }
         if (id == 6) {
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
             return 1;
         }
         if (id == 0xc) {
             TPanel* p = parent_40;
-            g_66EA48.DestroyPanel_49F960("Menu Dialog");
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             ((TEasy_Panel*)p)->YesNoBoxId_4A5E50(0xc1f, "ResignDialog", 0x1c2, 0x64);
             return 1;
         }
@@ -2028,7 +2028,7 @@ struct T4A3DE0Color {
     int c1;
     int c2;
 };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x4A3DE0 — panel_ez::create_button. Scale the design-space rectangle by the
 // panel size over the +0xF8/+0xFC design size, allocate a 0x2D4-byte button
@@ -2056,7 +2056,7 @@ int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
         return 0;
     }
     if (font >= 0)
-        fontObj = g_6645c4->Sound_41F6E0(font);
+        fontObj = g_game_6645c4->Sound_41F6E0(font);
     if (!(*out)->M_4AF2E0(render_area_20, parent, sx, sy, sw, sh, 3, fontObj, 1, id))
     {
         error_dc = 1;
@@ -2065,9 +2065,9 @@ int TEasy_Panel::CreateButton_4A3DE0(int parent, T4A3DE0Button** out,
     (*out)->M_4B0EA0(font);
     T4A3DE0Color* c;
     if (style >= 0)
-        c = (T4A3DE0Color*)g_6645c4->Font_41F6A0(style);
+        c = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(style);
     else
-        c = (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+        c = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
     (*out)->Setup_4AF3A0(text, c->c0, c->c1, c->c2, -1, -1);
     if (text2)
         (*out)->SetText_4AF510_4AF510(1, text2);
@@ -2184,16 +2184,16 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
         if (a2 != ((int)render_area_20->Wnd_4)
-            || g_66EA48.Get_49FFA0() == 0)
+            || g_panel_system_66ea48.Get_49FFA0() == 0)
             break;
         int pt[2];
         ((TSplit*)this)->Split_4A1C10(a4, a5, pt, &ctrl, &shift);
-        if (g_66EA48.GetCapturePanel_48F970() != 0)
-            t = (TPanel*)g_66EA48.GetCapturePanel_48F970();
-        else if (g_66EA48.Get_47D9F0() != 0)
-            t = (TPanel*)g_66EA48.Get_47D9F0();
-        else if (g_66EA48.GetFocusPanel_47DA00() != 0)
-            t = (TPanel*)g_66EA48.GetFocusPanel_47DA00();
+        if (g_panel_system_66ea48.GetCapturePanel_48F970() != 0)
+            t = (TPanel*)g_panel_system_66ea48.GetCapturePanel_48F970();
+        else if (g_panel_system_66ea48.Get_47D9F0() != 0)
+            t = (TPanel*)g_panel_system_66ea48.Get_47D9F0();
+        else if (g_panel_system_66ea48.GetFocusPanel_47DA00() != 0)
+            t = (TPanel*)g_panel_system_66ea48.GetFocusPanel_47DA00();
         else
             t = this;
         switch (msg)
@@ -2216,12 +2216,12 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x100: case 0x102: case 0x104:
     {
         if (a2 != ((int)render_area_20->Wnd_4)
-            || g_66EA48.Get_49FFA0() == 0)
+            || g_panel_system_66ea48.Get_49FFA0() == 0)
             break;
-        if (g_66EA48.Get_47D9F0() != 0)
-            t = (TPanel*)g_66EA48.Get_47D9F0();
-        else if (g_66EA48.GetFocusPanel_47DA00() != 0)
-            t = (TPanel*)g_66EA48.GetFocusPanel_47DA00();
+        if (g_panel_system_66ea48.Get_47D9F0() != 0)
+            t = (TPanel*)g_panel_system_66ea48.Get_47D9F0();
+        else if (g_panel_system_66ea48.GetFocusPanel_47DA00() != 0)
+            t = (TPanel*)g_panel_system_66ea48.GetFocusPanel_47DA00();
         else
             t = this;
         if (msg != 0x100 && msg != 0x104)
@@ -2378,12 +2378,12 @@ int TEasy_Panel::CreateShapeButton_4A4010(int a1, T4A3DE0Button** out, int x, in
         return 0;
     }
     if (font >= 0)
-        fnt = g_6645c4->Sound_41F6E0(font);
+        fnt = g_game_6645c4->Sound_41F6E0(font);
     if ((*out)->M_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 6, fnt, 1, a8))
     {
         (*out)->M_4B0EA0(font);
         (*out)->SetMultiState_4AF490(2);
-        T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(0);
+        T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
         (*out)->Setup_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
         (*out)->SetText_4AF510_4AF510(1, (int)g_653680);
         (*out)->SetInt_5AED50(3);
@@ -2425,7 +2425,7 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
         return 0;
     }
     if (font >= 0)
-        fnt = g_6645c4->Sound_41F6E0(font);
+        fnt = g_game_6645c4->Sound_41F6E0(font);
     if ((*out)->M_4AF2E0(render_area_20, a1, sx, sy, sw, sh, 2, fnt, 1, a8))
     {
         (*out)->M_4B0EA0(font);
@@ -2438,7 +2438,7 @@ int TEasy_Panel::CreateShapeButton_4A4270(int a1, T4A3DE0Button** out, int x, in
         else
         {
             (*out)->SetInt_5AED50(3);
-            T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(0);
+            T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(0);
             (*out)->Setup_4AF3A0((int)g_64DB20, f->c0, f->c1, f->c2, -1, -1);
             (*out)->SetText_4AF510_4AF510(1, (int)g_653680);
         }
@@ -2480,9 +2480,9 @@ int TEasy_Panel::CreateText_4A4600(int a1, T4A4600Txt** out, int a3, int x,
         {
             T4A3DE0Color* f;
             if (a8[i] >= 0)
-                f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(a8[i]);
+                f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(a8[i]);
             else
-                f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+                f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
             if (f)
             {
                 fonts[i] = f->c0;
@@ -2564,9 +2564,9 @@ int TEasy_Panel::M_4A4890(int a1, T4A4600Txt** out, int a3, int a4, int x,
         {
             T4A3DE0Color* f;
             if (a9[i] >= 0)
-                f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(a9[i]);
+                f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(a9[i]);
             else
-                f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+                f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
             if (f)
             {
                 fonts[i] = f->c0;
@@ -2645,9 +2645,9 @@ int TEasy_Panel::M_4A4B20(int a1, T4A4B20Txt** out, int a3, int a4, int a5,
     {
         T4A3DE0Color* f;
         if (font >= 0)
-            f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
+            f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
         else
-            f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+            f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
         if ((*out)->Setup_4B46C0(render_area_20, a1, sx, sy, sw, sh, f->c0, f->c1,
                                  f->c2, 0, 0, 0, 1, 0xff, 0xff, a4, 0, a3,
                                  a5))
@@ -2680,9 +2680,9 @@ int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
     int sw = width_14 * w / design_w_F8;
     int sh = height_18 * h / design_h_FC;
     if (font >= 0)
-        (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
+        (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
     else
-        (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+        (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
     char** list = (char**)sub_5F8FF0(1, 4);
     if (list == 0)
     {
@@ -2698,7 +2698,7 @@ int TEasy_Panel::CreateList_4A5230(int a1, T4A5230Lst** out, int x, int y,
         *out = new T4A5230Lst;
         if (*out != 0 && (*out)->field_dc == 0)
         {
-            T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
+            T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
             if ((*out)->Setup_4BA390(render_area_20, a1, sx, sy, sw, sh, f->c0,
                                      f->c1, f->c2, 0, 0, 0, 1, 0xff, 0, list, 1))
                 (*out)->MoveSelection_4B60B0(1, 0, 1);
@@ -2980,9 +2980,9 @@ int TEasy_Panel::CreateEdit_4A4CE0(int a1, T4A4CE0Edit** out, int a3,
     {
         T4A3DE0Color* f;
         if (font >= 0)
-            f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
+            f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
         else
-            f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+            f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
         if ((*out)->Setup_4B2F60(render_area_20, a1, sx, sy, sw, h, f->c0, a4, a3,
                                  a5, a5 != 7))
         {
@@ -3047,9 +3047,9 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
     int lw = width_14 * a3 / design_w_F8;
     int lh = height_18 * a4 / design_h_FC;
     if (font >= 0)
-        (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
+        (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
     else
-        (T4A3DE0Color*)g_6645c4->Font_41F6A0(10);
+        (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(10);
     char** list = (char**)sub_5F8FF0(1, 4);
     if (list == 0)
     {
@@ -3065,7 +3065,7 @@ int TEasy_Panel::CreateDropDown_4A4ED0(int a1, T4A4ED0Drop** out, int a3, int a4
         *out = new T4A4ED0Drop;
         if (*out != 0 && (*out)->field_dc == 0)
         {
-            T4A3DE0Color* f = (T4A3DE0Color*)g_6645c4->Font_41F6A0(font);
+            T4A3DE0Color* f = (T4A3DE0Color*)g_game_6645c4->Font_41F6A0(font);
             if ((*out)->Setup_4B1390(render_area_20, a1, f->c0, f->c1, f->c2, 0, 0,
                                      1, 0xff, sx, sy, sw, sh, 0, 0, ih, sh, 0,
                                      lw, lh, list, 1, ih, 0, 0, 0, 0, ih, ih))
@@ -3299,8 +3299,8 @@ void TEasy_Panel::MessageBox_4A5D40(char* text, int a2, int a3, int a4, int a5)
         strcpy(name, (char*)a2);
     else
         strcpy(name, "OKDialog");
-    if (g_66EA48.FindPanel_49F630(name))
-        g_66EA48.DestroyPanel_49F960(name);
+    if (g_panel_system_66ea48.FindPanel_49F630(name))
+        g_panel_system_66ea48.DestroyPanel_49F960(name);
     T4A5D40Dlg* d = new T4A5D40Dlg(name);
     d->Setup_44C870(this, name_354, btn_shape_id_458, a3, a4, 0, text, 0x78, 0x1e, a5);
 }
@@ -3375,19 +3375,19 @@ MATCH_FUNC(0x4A61E0)
 void TEasy_Panel::BusyOn_4A61E0()
 {
     *((unsigned char*)this + 0x470) = 1;
-    g_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
-    g_6645c4->M_41FAA0(6);
-    *(int*)((char*)this + 0x488) = g_6645c4->mousePtr_1E8->GetHotRect_48A860();
-    ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->SetInt_48A850(0);
+    g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f8b));
+    g_game_6645c4->M_41FAA0(6);
+    *(int*)((char*)this + 0x488) = g_game_6645c4->mousePtr_1E8->GetHotRect_48A860();
+    ((T4A61E0Ptr*)g_game_6645c4->mousePtr_1E8)->SetInt_48A850(0);
 }
 
 MATCH_FUNC(0x4A6240)
 void TEasy_Panel::BusyOff_4A6240()
 {
     *((unsigned char*)this + 0x470) = 0;
-    g_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
-    g_6645c4->M_41FAA0(0);
-    ((T4A61E0Ptr*)g_6645c4->mousePtr_1E8)->SetInt_48A850(*(int*)((char*)this + 0x488));
+    g_game_6645c4->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+    g_game_6645c4->M_41FAA0(0);
+    ((T4A61E0Ptr*)g_game_6645c4->mousePtr_1E8)->SetInt_48A850(*(int*)((char*)this + 0x488));
 }
 #endif  // MATCHED_NATIVE
 
@@ -3544,13 +3544,13 @@ int TPanel::Forward_4A1BE0(TPanel* who, int code, int id1, int id2)
 MATCH_FUNC(0x4A1C70)
 int TPanel::CaptureMouse_4A1C70()
 {
-    if (g_66EA48.GetCapturePanel_48F970()
-        && g_66EA48.GetCapturePanel_48F970() != (int)this)
+    if (g_panel_system_66ea48.GetCapturePanel_48F970()
+        && g_panel_system_66ea48.GetCapturePanel_48F970() != (int)this)
         return 0;
-    if (g_66EA48.GetCapturePanel_48F970() == (int)this)
+    if (g_panel_system_66ea48.GetCapturePanel_48F970() == (int)this)
         return 1;
     SetCapture(render_area_20->Wnd_4);
-    g_66EA48.SetCapturePanel_5BE8D0((int)this);
+    g_panel_system_66ea48.SetCapturePanel_5BE8D0((int)this);
     mouse_captured_68 = 1;
     return 1;
 }
@@ -3670,7 +3670,7 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     mode_7e4 = mode;
     key_list_828 = 0;
     key_bar_82c = 0;
-    hotkeys_83c = g_6645c4->hotkeys_10A4;
+    hotkeys_83c = g_game_6645c4->hotkeys_10A4;
     waiting_7e8 = 0;
     title_7ec = 0;
     field_7f4 = 0;
@@ -3685,13 +3685,13 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     caret_840 = 0;
     last_844 = 0;
     interval_848 = GetCaretBlinkTime();
-    T5038A0Dd* dd = (T5038A0Dd*)g_6645c4->drawArea_6C;
+    T5038A0Dd* dd = (T5038A0Dd*)g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr6", 0xc3a4, 0, dd->w_18 / 2 - 400, dd->h_1c / 2 - 300, 800, 600, 0)) {
         field_dc = 1;
         return;
     }
     M_4A1E50(1, 0);
-    g_66EA48.SetFocusPanel_49F850((int)this);
+    g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
     SetF8_4A3410(field_14, field_18);
     Set_4A39C0(0, 0);
     SetInt_4A39E0(0);
@@ -3817,7 +3817,7 @@ MATCH_FUNC(0x503E00)
 C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
 {
     M_5047D0();
-    T503E00Game* game = (T503E00Game*)g_66EA48.FindPanel_49F630("Game Screen");
+    T503E00Game* game = (T503E00Game*)g_panel_system_66ea48.FindPanel_49F630("Game Screen");
     if (game)
         game->RefreshHelp_4DA260();
     Destroy_4A2120(&field_7ec);
@@ -3861,8 +3861,8 @@ C_TRIBE_Screen_Options_503E00::~C_TRIBE_Screen_Options_503E00()
 MATCH_FUNC(0x503F40)
 int TRIBE_Screen_Options::Tick_503F40()
 {
-    if (g_6645c4->field_200 == 0)
-        g_6645c4->Hook_421EC0();
+    if (g_game_6645c4->field_200 == 0)
+        g_game_6645c4->Hook_421EC0();
     if (waitingForKey_7e8)
     {
         if (timeGetTime() - lastBlink_844 >= blinkInterval_848)
@@ -3960,18 +3960,18 @@ int TRIBE_Screen_Options::Notify_504110(TPanel* who, int code, int id1, int id2)
     if (who && who->panel_type_f2 == 3 && code == 1) {
         switch (id1) {
         case 0:
-            g_6645c4->M_41F5F0();
+            g_game_6645c4->M_41F5F0();
             return 1;
         case 2:
-            g_6645c4->Hook_421E60();
+            g_game_6645c4->Hook_421E60();
             if (mode_7e4 == 1) {
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Options");
-                new T44C1E0Opts(0, g_66EA48.FindPanel_49F630("Game Screen"));
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Options");
+                new T44C1E0Opts(0, g_panel_system_66ea48.FindPanel_49F630("Game Screen"));
                 return 1;
             }
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Options");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Options");
             return 1;
         case 4:
             SetRedraw_20(2);
@@ -4054,7 +4054,7 @@ void TRIBE_Screen_Options::FillKeys_504560(int group)
                     key &= 0xdfffffff;
                 if (c)
                     key &= 0xefffffff;
-                strcpy(buf, g_6645c4->Name_5BCAD0(key, a, b, c));
+                strcpy(buf, g_game_6645c4->Name_5BCAD0(key, a, b, c));
             }
             int line = Lst504560(keyList_828)->FindValue_4BD400(v);
             if (line < 0)
@@ -4241,8 +4241,8 @@ void TRIBE_Screen_Options::Bind_5049E0(int key, int a2, int a3, int ctrl,
                 reactivatePanel_830->SetActive_14(1);
         }
         hotkeys_83c->SetHotkey_472EF0(row, col, key, ctrl, a3, shift, -1);
-        g_6645c4->Hook_421E60();
-        strcpy(buf, g_6645c4->Name_5BCAD0(key, ctrl, a3, shift));
+        g_game_6645c4->Hook_421E60();
+        strcpy(buf, g_game_6645c4->Name_5BCAD0(key, ctrl, a3, shift));
         Lst5049E0(keyList_828)->ReplaceLine_4BD2B0(Lst5049E0(keyList_828)->GetSelection_4BD3E0(),
                                        Lst5049E0(keyList_828)->GetCurLineValue_4BD490(),
                                        (int)buf,
@@ -4270,7 +4270,7 @@ int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shi
         return 1;
     }
     if (key == 0x1b && waitingForKey_7e8) {
-        g_6645c4->PlaySound_4222C0(3, 0, 0);
+        g_game_6645c4->PlaySound_4222C0(3, 0, 0);
         waitingForKey_7e8 = 0;
         SetRedraw_20(1);
         return 1;
@@ -4278,9 +4278,9 @@ int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shi
     if (waitingForKey_7e8) {
         if (key == 0x11 || key == 0x12 || key == 0x10)
             return Key_4A1500(key, a5, alt, ctrl, shift);
-        strcpy(buf, g_6645c4->Name_5BCAD0(key, ctrl, alt, shift));
+        strcpy(buf, g_game_6645c4->Name_5BCAD0(key, ctrl, alt, shift));
         if (!buf[0] || key == 0x79 || (key >= 0x31 && key <= 0x39) || key == 0x30) {
-            g_6645c4->PlaySound_4222C0(3, 0, 0);
+            g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             waitingForKey_7e8 = 0;
             SetRedraw_20(1);
             return 1;
@@ -4300,11 +4300,11 @@ int TRIBE_Screen_Options::Key_504BB0(int key, int a5, int alt, int ctrl, int shi
                 keyList_828->ReplaceLine_4BD2B0(line, (int)keyList_828->GetLineText_11C(line), (int)"???", v);
             if (reactivatePanel_830) {
                 reactivatePanel_830->SetActive_14(1);
-                g_6645c4->PlaySound_4222C0(3, 0, 0);
+                g_game_6645c4->PlaySound_4222C0(3, 0, 0);
             }
         }
         hotkeys_83c->SetHotkey_472EF0(row, col, key, ctrl, alt, shift, -1);
-        g_6645c4->Hook_421E60();
+        g_game_6645c4->Hook_421E60();
         keyList_828->ReplaceLine_4BD2B0(keyList_828->GetSelection_4BD3E0(), keyList_828->GetCurLineValue_4BD490(),
                                           (int)buf, keyList_828->GetSelectedValue_4BD5A0());
         waitingForKey_7e8 = 0;

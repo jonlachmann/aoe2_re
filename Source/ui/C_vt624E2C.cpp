@@ -77,7 +77,7 @@ public:
 // zero constant's role; guided_search --prio (72 compiles, competitor sites too): no move.
 // wave 3 2026-12-21 (blk 36 -> 6): the three font values are named call results (`f0..f2`, all
 // three needed: one or two give 42/52). Left: the f1/f2 loads take eax (copy hint) where the original
-// makes rr picks (ecx, edx) and stores f1 before reloading g_6645c4.
+// makes rr picks (ecx, edx) and stores f1 before reloading g_game_6645c4.
 // wave 4 2026-12-21: each of f0..f2 as named int / direct store / `int* p` / inline `*(int*)Font()`
 // accessor (4^3 cross product): best 6, unchanged.
 WIP_FUNC(0x4EA260)
@@ -87,7 +87,7 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
     int i;
     *(void**)this = &g_vt_624E2C;
     Init_4EA730();
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr_hist", 0xc38e, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
         return;
@@ -133,13 +133,13 @@ C_vt624E2C_4EA260::C_vt624E2C_4EA260() : TScr4EA260("History Screen")
         return;
     if (!((TEasy_Panel*)this)->M_4A55F0(&f_7f4, f_7f0, 0x14))
         return;
-    int f0 = *(int*)g_6645c4->Font_41F6A0(0x1a);
+    int f0 = *(int*)g_game_6645c4->Font_41F6A0(0x1a);
     fonts[0] = f0;
-    int f1 = *(int*)g_6645c4->Font_41F6A0(0x21);
+    int f1 = *(int*)g_game_6645c4->Font_41F6A0(0x21);
     fonts[1] = f1;
-    int f2 = *(int*)g_6645c4->Font_41F6A0(0x22);
+    int f2 = *(int*)g_game_6645c4->Font_41F6A0(0x22);
     fonts[2] = f2;
-    int* e = (int*)g_6645c4->Font_41F6A0(0x23);
+    int* e = (int*)g_game_6645c4->Font_41F6A0(0x23);
     fonts[3] = e[0];
     f_7f0->SetFont_4BB990(fonts, e[1], e[2]);
     if (!M_4A3D40(this, &f_804, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
@@ -263,7 +263,7 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
     char path[0x104];
     if (who == topic_list_7e4 && code == 2)
     {
-        g_6645c4->Hook_421E60();
+        g_game_6645c4->Hook_421E60();
         int sel = ((TListPanel*)topic_list_7e4)->GetSelectedValue_4BD5A0();
         if (sel == sel_808)
             return 1;
@@ -308,15 +308,15 @@ int TRIBE_Screen_History::Notify_4EA870(TPanel* who, int code, int id1, int id2)
     }
     if (who == panel_800 && code == 1)
     {
-        g_6645c4->Hook_421E60();
+        g_game_6645c4->Hook_421E60();
         new T4EA870Menu();
-        g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-        g_66EA48.DestroyPanel_49F960("History Screen");
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("History Screen");
         return 1;
     }
     if (who == panel_804 && code == 1)
     {
-        g_6645c4->M_41F5F0();
+        g_game_6645c4->M_41F5F0();
         return 1;
     }
     return M_4A6360((class T4A6360Panel*)who, code, id1, id2);

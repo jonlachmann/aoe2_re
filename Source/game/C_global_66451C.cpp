@@ -64,23 +64,23 @@ MATCH_FUNC(0x425570)
 char* TCommunications_Handler::PlayerStateText_425570(int player)
 {
     if (IsComputerPlayer_42D650(player)) {
-        g_6645c4->GetString_41C920(0x4b1, g_665320, 0x20);
+        g_game_6645c4->GetString_41C920(0x4b1, g_665320, 0x20);
         return g_665320;
     }
     if (!IsHumanPlayer_42D610(player)) {
-        g_6645c4->GetString_41C920(0x4b2, g_665320, 0x20);
+        g_game_6645c4->GetString_41C920(0x4b2, g_665320, 0x20);
         return g_665320;
     }
     unsigned int v = playerTurn_203c[player];
     if (v < 4) {
-        g_6645c4->GetString_41C920(0x4b3, g_665320, 0x20);
+        g_game_6645c4->GetString_41C920(0x4b3, g_665320, 0x20);
         return g_665320;
     }
     if (v < turn_10c8) {
-        g_6645c4->GetString_41C920(0x4b4, g_665320, 0x20);
+        g_game_6645c4->GetString_41C920(0x4b4, g_665320, 0x20);
         return g_665320;
     }
-    g_6645c4->GetString_41C920(0x4b0, g_665320, 0x20);
+    g_game_6645c4->GetString_41C920(0x4b0, g_665320, 0x20);
     return g_665320;
 }
 
@@ -330,7 +330,7 @@ int TCommunications_Handler::CheckSettings_426420()
 #ifndef MATCHED_NATIVE
     int result = 0;
     int b = 1;
-    unsigned int t = g_6645c4->world_41C->world_time_10;
+    unsigned int t = g_game_6645c4->world_41C->world_time_10;
     char buf[260];
     if (cmdLog_1610->playing_4 > 0) {
         int d;
@@ -339,20 +339,20 @@ int TCommunications_Handler::CheckSettings_426420()
             TCommandLog* s = cmdLog_1610;
             strcpy(buf, s->text_420);
             if (r == 2) {
-                TEasy_Panel* p = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
+                TEasy_Panel* p = (TEasy_Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (p)
                     p->MessageBoxId_4A5CE0(0x2336, 0, 0x1c2, 0x64, 1);
                 cmdLog_1610->ClosePlayback_4242F0();
-                gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
+                gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r == 0) {
-                gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
+                gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             } else if (r != 4) {
                 s->ClosePlayback_4242F0();
-                gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
+                gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
                 if (gameScreen_4700)
                     *(int*)(gameScreen_4700 + 0x17a8) = 1;
             }
@@ -367,7 +367,7 @@ int TCommunications_Handler::CheckSettings_426420()
     if (result && cmdLog_1610->recording_0 > 0) {
         if (!cmdLog_1610->WriteCommand_4243A0(result, b, t)) {
             cmdLog_1610->CloseRecord_4241B0();
-            TEasy_Panel* p = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
+            TEasy_Panel* p = (TEasy_Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             if (p)
                 p->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
         }
@@ -435,18 +435,18 @@ public:
     void Default_439410(void* rec);     // 0x439410
     void SaveAuto_439BD0(void* rec);     // 0x439BD0
 };
-extern int g_66450c;
+extern int g_saved_game_list_66450c;
 typedef void (__cdecl *Log4Fn_4266D0)(int h, int lvl, const char* fmt, int v);
 MATCH_FUNC(0x4266D0)
 void TCommunications_Handler::ResetSaveChecksum_4266D0()
 {
     saveChecksum_20f8 = 0x2a;
     ((Log4Fn_4266D0)sub_4378C0)(log_160c, 6, "SaveGameChecksum set to %d", 0x2a);
-    ((T4266D0*)g_66450c)->Default_439410(block_26b0);
+    ((T4266D0*)g_saved_game_list_66450c)->Default_439410(block_26b0);
     FillSaveHeader_432470((S26B0SaveHdr*)block_26b0);
     field_26c4 = 1;
     validSave_26c8 = 0;
-    ((T4266D0*)g_66450c)->SaveAuto_439BD0(block_26b0);
+    ((T4266D0*)g_saved_game_list_66450c)->SaveAuto_439BD0(block_26b0);
 }
 
 #include "globals.hpp"
@@ -566,7 +566,7 @@ public:
 // original), `int me = GetMe()` (SIB order), the CanSave fail as an else-arm return
 // (shares the original's `return 0` block) and its out value in its own local `n`
 // (the new() temp then packs into flag's slot).
-static inline TRIBE_Screen_Game* Scr426740() { return g_6645c4->screen_game_149c; }
+static inline TRIBE_Screen_Game* Scr426740() { return g_game_6645c4->screen_game_149c; }
 MATCH_FUNC(0x426740)
 int S426740::StartTurn_426740(unsigned int arg)
 {
@@ -666,12 +666,12 @@ int S426740::StartTurn_426740(unsigned int arg)
         if (field_2070 && !field_206c && field_10c8 > 7
             && (now2 - field_2070 > 60000 || flag) && !g_75ff38) {
             int me = GetMe_42D470();
-            if (!g_6645c4->array_1095[me] && g_6645c4->world_41C && !g_6645c4->world_41C->game_state_29) {
+            if (!g_game_6645c4->array_1095[me] && g_game_6645c4->world_41C && !g_game_6645c4->world_41C->game_state_29) {
                 T426740Panel* w = (T426740Panel*)Scr426740();
                 if (w && !field_4764) {
                     field_4764 = 1;
-                    g_6645c4->UnregisterPanels_5B1560(0);
-                    g_66EA48.SetCurrentPanel_49F770((const char*)0x64e3bc, 0);
+                    g_game_6645c4->UnregisterPanels_5B1560(0);
+                    g_panel_system_66ea48.SetCurrentPanel_49F770((const char*)0x64e3bc, 0);
                     field_206c = new T426740Com(w, 1, 0, 0);
                     field_4764 = 0;
                 }
@@ -708,8 +708,8 @@ int S426740::StartTurn_426740(unsigned int arg)
         field_47b8 = 0;
     field_47bc = 0;
     if ((field_20f0 == 0 || now >= field_20f0) && field_10c8 > 7) {
-        if (field_20f0 && field_1c && !field_10e8 && g_6645c4->M_422180(0x64e3b0)
-            && !g_6645c4->CurrentPlayer_41F840()->field_a2) {
+        if (field_20f0 && field_1c && !field_10e8 && g_game_6645c4->M_422180(0x64e3b0)
+            && !g_game_6645c4->CurrentPlayer_41F840()->field_a2) {
             if (field_26c8) {
                 IssueSave_432A60(field_26cc, 0);
             } else {
@@ -774,7 +774,7 @@ void TCommunications_Handler::MakeSaveName_426F50(char* buf, char* name, int a3)
     if (name)
         ((Sprintf1_426F50)sub_5FCE14)(title, "%s", name);
     else
-        ((Sprintf1_426F50)sub_5FCE14)(title, "%s", g_6645c4->GetStringStatic_020(0x26e1));
+        ((Sprintf1_426F50)sub_5FCE14)(title, "%s", g_game_6645c4->GetStringStatic_020(0x26e1));
     if (a3)
         ((Sprintf0_426F50)sub_5FCE14)(ext, ".mgs");
     else
@@ -851,8 +851,8 @@ MATCH_FUNC(0x4271C0)
 void TCommunications_Handler::M_4271C0()
 {
     shuttingDown_12a8 = 1;
-    if (g_6645c4->world_41C && turn_10c8 > 7)
-        g_6645c4->world_41C->SendZoneScore_5CD6B0();
+    if (g_game_6645c4->world_41C && turn_10c8 > 7)
+        g_game_6645c4->world_41C->SendZoneScore_5CD6B0();
     ReceivePump_427120();
 }
 
@@ -1424,12 +1424,12 @@ int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, in
             break;
         if (data[0xc] && !closeDlg_206c && turn_10c8 > 7) {
             void* scr;
-            if (!g_75ff38 && (me = GetMe_42D470(), !g_6645c4->array_1095[me]) && g_6645c4->world_41C
-                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->screen_game_149c) != 0
+            if (!g_75ff38 && (me = GetMe_42D470(), !g_game_6645c4->array_1095[me]) && g_game_6645c4->world_41C
+                && !g_game_6645c4->world_41C->game_state_29 && (scr = g_game_6645c4->screen_game_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
-                g_6645c4->UnregisterPanels_5B1560(0);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_game_6645c4->UnregisterPanels_5B1560(0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
                 field_4764 = 0;
             }
@@ -1473,7 +1473,7 @@ int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, in
         int taunt = sub_5FD067(data + 0x11);
         for (unsigned int i = 1; i <= count_12d8; i++) {
             if ((IsComputerPlayer_42D650(i) || IsHumanPlayer_42D610(i)) && data[i + 1] == 'Y') {
-                TRIBE_World* w = (TRIBE_World*)g_6645c4->world_41C;
+                TRIBE_World* w = (TRIBE_World*)g_game_6645c4->world_41C;
                 if (w && w->script_1f8 && i) {
                     if (taunt)
                         sub_55A0E0(player, i, taunt);
@@ -1959,7 +1959,7 @@ void TCommunications_Handler::SelfDropped_429700()
     PostToWindow_428470(0x17bb, me_10e0);
     for (unsigned int i = 1; i <= count_12d8; i++)
         array_3630[i] = 1;
-    g_6645c4->GameOver_5B5360();
+    g_game_6645c4->GameOver_5B5360();
 }
 
 // 0x429770 — DropDeadPlayer: flag the slot (+0x3630, clear +0x1FDC), then
@@ -1992,7 +1992,7 @@ void TCommunications_Handler::DropPlayer_429770(int slot, int id)
     if (programState_1e38 >= 5 && turn_10c8 >= 6) {
         char fmt[0x32];
         ((Log2Fn_427550)sub_4378C0)(g_669558, "Player quit the game.");
-        g_6645c4->GetString_41C920(0x4bd, fmt, 0x32);
+        g_game_6645c4->GetString_41C920(0x4bd, fmt, 0x32);
         ((Sprintf3_429770)sub_5FCE14)(text_fc5, fmt, slot, names_12c8 + slot * 0x80);
         ((Log2Fn_427550)sub_4378C0)(g_669558, text_fc5);
         InitPlayer_42DEC0(slot, 0, (int)"Dropped", (int)" ");
@@ -2015,7 +2015,7 @@ void TCommunications_Handler::DropPlayer_429770(int slot, int id)
 // 0x429930 — send a chat line as message '{' (text at +0x11, length +0x0C,
 // at most 0xFF) to the host; in a lobby-less game (+0x1C) just print it
 // through the app's +0x1CC log.
-#define APP_LOG_429930 (((int)g_6645c4->field_1CC))
+#define APP_LOG_429930 (((int)g_game_6645c4->field_1CC))
 struct Msg429930 {
     char type;                    // +0x00 '{'
     char pad_1[0xb];
@@ -2082,7 +2082,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 static inline unsigned char Lost_429A50(TCommunications_Handler* c)
 {
     int me = c->GetMe_42D470();
-    return g_6645c4->array_1095[me];
+    return g_game_6645c4->array_1095[me];
 }
 // 2026-12-17 big-WIP wave (413, unchanged; the count is mostly the 2-byte
 // shift misaligning our switch tables): pickwhatif --scan gives MATCH at @4+1,
@@ -2202,12 +2202,12 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
         a3 = msg->id;
         slot = FindPlayer_430F40(a3);
         if (PlayerState_42D580(slot) == 2 && !stopTurn_13bc[slot] && !closeDlg_206c && turn_10c8 > 7 && !g_75ff38
-            && !Lost_429A50(this) && g_6645c4->world_41C
-            && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->screen_game_149c) != 0 && !field_4764) {
+            && !Lost_429A50(this) && g_game_6645c4->world_41C
+            && !g_game_6645c4->world_41C->game_state_29 && (scr = g_game_6645c4->screen_game_149c) != 0 && !field_4764) {
             field_4764 = 1;
             field_4734 = turn_10c8;
-            g_6645c4->UnregisterPanels_5B1560(0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_game_6645c4->UnregisterPanels_5B1560(0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
             field_4764 = 0;
         }
@@ -2224,7 +2224,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
                 for (unsigned int i = 1; i <= count_12d8; i++)
                     array_3630[i] = 1;
                 if (programState_1e38 != 3 || turn_10c8 > 7)
-                    g_6645c4->world_41C->SendZoneScore_5CD6B0();
+                    g_game_6645c4->world_41C->SendZoneScore_5CD6B0();
             } else
                 PostToWindow_428470(0x17bc, slot);
         }
@@ -2246,13 +2246,13 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
         if (programState_1e38 != 3 && turn_10c8 >= 6) {
             ((Log2Fn_429A50)sub_4378C0)(g_669558, "Assumed host");
             if (PlayerState_42D580(hostPlayer_2008) == 2 && !stopTurn_13bc[hostPlayer_2008] && !closeDlg_206c && turn_10c8 > 7
-                && !g_75ff38 && !g_6645c4->array_1095[GetMe_42D470()] && g_6645c4->world_41C
-                && !g_6645c4->world_41C->game_state_29 && (scr = g_6645c4->screen_game_149c) != 0
+                && !g_75ff38 && !g_game_6645c4->array_1095[GetMe_42D470()] && g_game_6645c4->world_41C
+                && !g_game_6645c4->world_41C->game_state_29 && (scr = g_game_6645c4->screen_game_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
                 field_4734 = turn_10c8;
-                g_6645c4->UnregisterPanels_5B1560(0);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_game_6645c4->UnregisterPanels_5B1560(0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
                 field_4764 = 0;
             }
@@ -2361,7 +2361,7 @@ long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char
     for (unsigned int i = 1; i <= count_12d8; i++) {
         if ((IsHumanPlayer_42D610(i) || IsComputerPlayer_42D650(i)) && flags[i] == 'Y') {
             msg.flags[i] = 'Y';
-            TRIBE_World* w = (TRIBE_World*)g_6645c4->world_41C;
+            TRIBE_World* w = (TRIBE_World*)g_game_6645c4->world_41C;
             if (w && w->script_1f8 && i) {
                 int f = from;
                 if (!f)
@@ -2375,8 +2375,8 @@ long TCommunications_Handler::TXChat_42A6E0(unsigned int from, char* flags, char
             msg.flags[i] = 'N';
     }
     if (!multiplayer_10e4) {
-        if (g_6645c4->CurrentPlayer_41F840()
-            && msg.flags[((RGE_Player*)g_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
+        if (g_game_6645c4->CurrentPlayer_41F840()
+            && msg.flags[((RGE_Player*)g_game_6645c4->CurrentPlayer_41F840())->player_id] == 'Y') {
             chatLog_18->AddLine_422A80(names_12c8 + from * 0x80, text, from, 0);
             ((Log3sFn_42A6E0)sub_4378C0)(g_669558, "Local chat single player add: %s", text);
             return 0;
@@ -3506,8 +3506,8 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         shuttingDown_12a8 = 0;
         break;
     case 14:
-        if (g_6645c4->world_41C && turn_10c8 > 7)
-            g_6645c4->world_41C->SendZoneScore_5CD6B0();
+        if (g_game_6645c4->world_41C && turn_10c8 > 7)
+            g_game_6645c4->world_41C->SendZoneScore_5CD6B0();
         for (i = 0; i < 20; i++)
             field_4768[i] = 0;
         field_47b8 = 0;
@@ -4020,7 +4020,7 @@ int TCommunications_Handler::CheckLobbyLaunch_42DBC0()
             playerState_1fb4[me_10e0] = 2;
             this->field_20 = 1;
             programState_1e38 = 3;
-            SetRandomSeed_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
+            SetRandomSeed_42D3F0(*(int*)((char*)g_game_6645c4 + 0x44));
             this->mySerial_1d9c = 0x7d1;
         } else
             ((Log3LFn_42DBC0)sub_4378C0)(log_160c, 8, "Lobby Launched Join.");
@@ -4102,7 +4102,7 @@ void TCommunications_Handler::M_42DFB0(char* name, void* guid, int n)
     buf[1] = 2;
     buf[2] = ',';
     buf[3] = 0;
-    ((T42DFB0Fmt*)g_66450c)->M_438FD0(tmp, guid);
+    ((T42DFB0Fmt*)g_saved_game_list_66450c)->M_438FD0(tmp, guid);
     strcat(buf, tmp);
     strcat(buf, ",");
     sub_6087FE(n, tmp, 10);
@@ -4392,7 +4392,7 @@ long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
 {
     this->field_3528 = 0;
     this->field_3524 = 1;
-    ((T42E730Fmt*)g_66450c)->M_438FA0(block_1ff0, a1);
+    ((T42E730Fmt*)g_saved_game_list_66450c)->M_438FA0(block_1ff0, a1);
     this->block_1ff0[4] = a2;
     for (int i = 0; i < 10; i++)
         savedPos_2014[i] = 0xe;
@@ -4428,7 +4428,7 @@ long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
         programState_1e38 = 1;
         return hr;
     }
-    SetRandomSeed_42D3F0(*(int*)((char*)g_6645c4 + 0x44));
+    SetRandomSeed_42D3F0(*(int*)((char*)g_game_6645c4 + 0x44));
     AddSelfPlayer_42EB70();
     GetCaps_42F7A0();
     GetSessionDesc_42F6E0();
@@ -5267,7 +5267,7 @@ int TCommunications_Handler::SendZoneMessage_42FC30(void* data, unsigned int len
     ((Log2Fn_42FC30)sub_4378C0)(g_669558, "Sending zone message.");
     ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Sending zone message.");
     long hr = ((T42FC30Lobby*)lobby_15f0)->Send_434640(data, len,
-        *(TCommGuid*)((char*)g_6645c4->progInfo_24 + 0x910));
+        *(TCommGuid*)((char*)g_game_6645c4->progInfo_24 + 0x910));
     if (!hr)
         return 1;
     ((Log3Fn_42FC30)sub_4378C0)(log_160c, 8, "Error sending zone message!!");
@@ -5429,9 +5429,9 @@ public:
     void Default_439410(void* hdr);     // 0x439410
     void Delete_439A70(char* name);    // 0x439A70
 };
-extern int g_66450c;
+extern int g_saved_game_list_66450c;
 extern int g_66451c;
-extern int g_664524;
+extern int g_chat_log_664524;
 extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);   // _lseek
 extern "C" int __cdecl sub_5FE04F(int fh, const void* buf, int n); // _write
 extern "C" int __cdecl sub_5FDADE(int fh, void* buf, int n);       // _read
@@ -5472,7 +5472,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
     recvPos_17f8 += b->len_4;
     if (r == -1) {
         if (this->f_17f4 == 1)
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, (char*)this + 0x1654);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, (char*)this + 0x1654);
         else
             ((Sprintf0Fn_4302F0)sub_5FCE14)(path, (char*)this + 0x1654);
         sub_5FCC68((int)path);
@@ -5505,12 +5505,12 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
     if (this->f_17f4 == 2) {
         strcpy(name, "multsave.tmp");
         strcpy(path, (char*)this + 0x1654);
-        if (g_6645c4->GetB44_421730()) {
+        if (g_game_6645c4->GetB44_421730()) {
             ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", "c:\\", name);
             ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", "c:\\", path);
         } else {
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", g_6645c4->progInfo_24->dir_c3f, path);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(dst, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, path);
         }
         ((Log4sFn_4302F0)sub_4378C0)(log_160c, 3, "sourcefile %s", src);
         ((Log4sFn_4302F0)sub_4378C0)(log_160c, 3, "targetfile %s", dst);
@@ -5524,7 +5524,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
             n = sub_5FDADE(in, buf, recvSize_17e8 - 0xe48);
         else
             ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _read of headerinfo - srchandle %d", in);
-        ((T4302F0Store*)g_66450c)->Default_439410(hdr);
+        ((T4302F0Store*)g_saved_game_list_66450c)->Default_439410(hdr);
         if (n != -1)
             n = sub_5FE04F(out, hdr, 0xe48);
         else
@@ -5536,12 +5536,12 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
         sub_5FDA2B(in);
         sub_5FDA2B(out);
         sub_5FCC68((int)src);
-        if (g_6645c4->GetB44_421730())
+        if (g_game_6645c4->GetB44_421730())
             ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", "c:\\", text_26cc);
         else
-            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", g_6645c4->progInfo_24->dir_c3f, text_26cc);
+            ((Sprintf2Fn_4302F0)sub_5FCE14)(src, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, text_26cc);
         if (sub_5FF460(src, dst))
-            ((T4302F0Store*)g_66450c)->Delete_439A70(text_26cc);
+            ((T4302F0Store*)g_saved_game_list_66450c)->Delete_439A70(text_26cc);
         if (n != -1) {
             saveChecksum_20f8 = this->f_17f0;
             SaveMultiplayerGameHeader_4322F0(path, 0);
@@ -5550,7 +5550,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
         ((Log4Fn_4302F0)sub_4378C0)(log_160c, 3, "ERROR: retval == -1 on _write of buf - tgthandle %d", out);
         saveChecksum_20f8 = 0;
         sub_5FCC68((int)dst);
-        ((S422D50*)g_664524)->AddLine_422A80(g_662be0, g_6645c4->GetStringStatic_020(0x2331), -1, 0);
+        ((S422D50*)g_chat_log_664524)->AddLine_422A80(g_662be0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
         return;
     }
     ((T4302F0Reg*)g_66451c)->WriteString_4BDFB0(0, 0x64fd8c, 0x64fd9c, 2);
@@ -5730,8 +5730,8 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
     time_17ec = timeGetTime();
     recvFile_17e4 = -1;
     if (a->kind_194 == 1) {
-        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, a->name_2);
-        int ck = g_6645c4->M_4221E0(path);
+        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, a->name_2);
+        int ck = g_game_6645c4->M_4221E0(path);
         recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path, 0x8101, 0x180);
         if (recvFile_17e4 != -1 && ck != a->checksum_198) {
             ((Log4Fn_430B20)sub_4378C0)(log_160c, 3, "Scenario checksum does not match local scenario by the same name", path);
@@ -5743,10 +5743,10 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
         }
     } else if (a->kind_194 == 2) {
         strcpy(name, "multsave.tmp");
-        if (g_6645c4->GetB44_421730())
+        if (g_game_6645c4->GetB44_421730())
             ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", "c:\\", name);
         else
-            ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
+            ((Sprintf2Fn_430B20)sub_5FCE14)(path2, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
         recvFile_17e4 = ((Open3Fn_430B20)sub_5FDCD4)(path2, 0x8102, 0x180);
         F430B20(int, 0x17f0) = a->checksum_198;
         if (recvFile_17e4 == -1) {
@@ -5782,7 +5782,7 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
     F430B20(int, 0x17f4) = a->kind_194;
     field_1bbc = 0;
     if (a->kind_194 == 1)
-        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, a->name_2);
+        ((Sprintf2Fn_430B20)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, a->name_2);
     else
         ((Sprintf1Fn_430B20)sub_5FCE14)(path, "%s", a->name_2);
     if (a->kind_194 != 2)
@@ -5936,8 +5936,8 @@ int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int
         pkt.kind_194 = kind;
         if (kind == 1)
         {
-            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
-            pkt.checksum_198 = g_6645c4->M_4221E0(path);
+            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
+            pkt.checksum_198 = g_game_6645c4->M_4221E0(path);
         }
         if (pkt.kind_194 == 2)
             pkt.checksum_198 = hdrChecksum_2c3c;
@@ -5949,13 +5949,13 @@ int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int
     else
     {
         if (kind == 1)
-            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, name);
+            ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, name);
         else if (kind == 2)
         {
-            if (g_6645c4->GetB44_421730())
+            if (g_game_6645c4->GetB44_421730())
                 ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", "c:\\", name);
             else
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
         }
         else
             ((Sprintf1_4312B0)sub_5FCE14)(path, "%s", name);
@@ -5977,8 +5977,8 @@ int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int
             array_1c40[player] = 0;
             if (pkt.kind_194 == 1)
             {
-                ((Sprintf2_4312B0)sub_5FCE14)(path2, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
-                pkt.checksum_198 = g_6645c4->M_4221E0(path2);
+                ((Sprintf2_4312B0)sub_5FCE14)(path2, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
+                pkt.checksum_198 = g_game_6645c4->M_4221E0(path2);
             }
             if (pkt.kind_194 == 2)
                 pkt.checksum_198 = hdrChecksum_2c3c;
@@ -6195,8 +6195,8 @@ int C66451C_431960::FileTransferTick_431960()
             array_1a8c[p] = 0;
             time_1a58 = now;
             if (pkt.kind_194 == 1) {
-                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_6645c4->progInfo_24->dir_d44, pkt.name_2);
-                pkt.checksum_198 = g_6645c4->M_4221E0(path);
+                ((Sprintf2_4312B0)sub_5FCE14)(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, pkt.name_2);
+                pkt.checksum_198 = g_game_6645c4->M_4221E0(path);
             }
             if (pkt.kind_194 == 2)
                 pkt.checksum_198 = hdrChecksum_2c3c;
@@ -6291,20 +6291,20 @@ void TCommunications_Handler::CloseGameScreens_431DA0(int a1, int a2, int player
         if (g_75ff38 != 0)
             return;
         int me = GetMe_42D470();
-        if (g_6645c4->array_1095[me] != 0)
+        if (g_game_6645c4->array_1095[me] != 0)
             return;
-        if (g_6645c4->world_41C == 0)
+        if (g_game_6645c4->world_41C == 0)
             return;
-        if (g_6645c4->world_41C->game_state_29 != 0)
+        if (g_game_6645c4->world_41C->game_state_29 != 0)
             return;
-        void* scr = g_6645c4->screen_game_149c;
+        void* scr = g_game_6645c4->screen_game_149c;
         if (scr == 0)
             return;
         if (field_4764 != 0)
             return;
         field_4764 = 1;
-        g_6645c4->UnregisterPanels_5B1560(0);
-        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+        g_game_6645c4->UnregisterPanels_5B1560(0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
         closeDlg_206c = (char*)new T45B600Dlg(scr, 0, a1, a2);
         ((Log3Fn_431DA0)sub_4378C0)(log_160c, 6, "Calling close_game_screens");
         ((T45B600Dlg*)closeDlg_206c)->SetVote_45C2F0(player, 3);
@@ -6314,7 +6314,7 @@ void TCommunications_Handler::CloseGameScreens_431DA0(int a1, int a2, int player
                 ((T45B600Dlg*)closeDlg_206c)->SetVote_45C2F0(i, array_4738[i]);
         }
         if (player == GetMe_42D470())
-            ChatToAll_42A6A0(g_6645c4->GetStringStatic_020(0x3340));
+            ChatToAll_42A6A0(g_game_6645c4->GetStringStatic_020(0x3340));
         field_4764 = 0;
     }
     else
@@ -6338,8 +6338,8 @@ void TCommunications_Handler::M_431F50(char* name, int checksum)
         M_4256A0(0);
     M_4329F0(0, PlayerName_42DB70(me_10e0));
     int ok = 0;
-    if (g_6645c4->world_41C)
-        ok = (unsigned char)g_6645c4->world_41C->Save_0f0(name, 2, 0);
+    if (g_game_6645c4->world_41C)
+        ok = (unsigned char)g_game_6645c4->world_41C->Save_0f0(name, 2, 0);
     SetSaveChecksums_4329C0(checksum);
     if (ok) {
         SaveMultiplayerGameHeader_4322F0(name, 1);
@@ -6347,9 +6347,9 @@ void TCommunications_Handler::M_431F50(char* name, int checksum)
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
+    TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
     if (scr)
-        scr->Sound_4DCB10((int)g_6645c4->GetStringStatic_020(0x2331), 0);
+        scr->Sound_4DCB10((int)g_game_6645c4->GetStringStatic_020(0x2331), 0);
     PostNotify_428460(0x17c8);
 }
 
@@ -6403,14 +6403,14 @@ public:
     void SaveAuto_439BD0(void* rec);     // 0x439BD0
     int M_439C90(void* dst, char* str); // 0x439C90
 };
-extern int g_66450c;
+extern int g_saved_game_list_66450c;
 
 // 0x432110 — set the save name in the +0x26B0 header and, when hosting a
 // started game (+0x1E31), announce the save file (kind 2) to every slot.
 MATCH_FUNC(0x432110)
 void TCommunications_Handler::M_432110(char* name)
 {
-    ((T66450C*)g_66450c)->M_439C90(block_26b0, name);
+    ((T66450C*)g_saved_game_list_66450c)->M_439C90(block_26b0, name);
     if (IsLobbyLaunched_42DBB0() && field_1e31)
     {
         char buf[0x104];
@@ -6425,7 +6425,7 @@ void TCommunications_Handler::M_432110(char* name)
 
 class T43A0C0 { public: int Compare_43A0C0(int player, int t); };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-extern int g_664524;
+extern int g_chat_log_664524;
 typedef void (__cdecl *Log8Fn_4321B0)(int h, int lvl, const char* fmt, int a, int b, int c, int d, unsigned int e);
 
 // 0x4321B0 — save the multiplayer game: fold the out-of-sync state and world
@@ -6434,23 +6434,23 @@ MATCH_FUNC(0x4321B0)
 void TCommunications_Handler::M_4321B0()
 {
     char path[0x104];
-    M_4329F0(0, (int)g_6645c4->GetStringStatic_020(0x2649));
-    RGE_Game_World* w = g_6645c4->world_41C;
+    M_4329F0(0, (int)g_game_6645c4->GetStringStatic_020(0x2649));
+    RGE_Game_World* w = g_game_6645c4->world_41C;
     int oos = syncCheck_15fc->field_30;
     ((Log8Fn_4321B0)sub_4378C0)(log_160c, 7,
         "SaveGameChecksum: %ld, Me: %ld, oosWorldTime: %d, IsPlayerOutOfSync: %d, world_time %ld",
         saveChecksum_20f8, me_10e0, oos, syncCheck_15fc->Compare_43A0C0(me_10e0, oos), w->world_time_10);
     oos = syncCheck_15fc->field_30;
-    w = g_6645c4->world_41C;
+    w = g_game_6645c4->world_41C;
     saveChecksum_20f8 += syncCheck_15fc->Compare_43A0C0(me_10e0, oos) + w->world_time_10;
-    MakeSaveName_426F50(path, g_6645c4->GetStringStatic_020(0x26e3), 1);
-    if (g_6645c4->world_41C->Save_0f0(path, 2, 0))
+    MakeSaveName_426F50(path, g_game_6645c4->GetStringStatic_020(0x26e3), 1);
+    if (g_game_6645c4->world_41C->Save_0f0(path, 2, 0))
     {
         SaveMultiplayerGameHeader_4322F0(path, 1);
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    ((TChatLog*)g_664524)->AddLine_422A80(g_str_empty_662BE0, g_6645c4->GetStringStatic_020(0x2331), -1, 0);
+    ((TChatLog*)g_chat_log_664524)->AddLine_422A80(g_str_empty_662BE0, g_game_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 
 typedef void (__cdecl *Log5Fn_4322F0)(int h, int lvl, const char* fmt, char* s, int v);
@@ -6477,9 +6477,9 @@ void TCommunications_Handler::SaveMultiplayerGameHeader_4322F0(char* name, int v
         hdrChecksum_2c3c = 0;
         ((Log4Fn_4322F0)sub_4378C0)(log_160c, 4, "SaveMultiplayerGameHeader() invalid save, checksum %ld", hdrChecksum_2c3c);
     }
-    ((T66450C*)g_66450c)->SaveAuto_439BD0(block_26b0);
+    ((T66450C*)g_saved_game_list_66450c)->SaveAuto_439BD0(block_26b0);
     if (validSave_26c8)
-        ((T66450C*)g_66450c)->DeleteTemp_439AE0(block_26b0);
+        ((T66450C*)g_saved_game_list_66450c)->DeleteTemp_439AE0(block_26b0);
 }
 
 // 0x4323F0 — map slot `n` through a save header `p` (+0x2018 is the remapped slot).
@@ -6500,13 +6500,13 @@ int TCommunications_Handler::M_4323F0(char* p, int n)
 #ifndef MATCHED_NATIVE
 // 0x432430 — reset the 0x664524 player table and refill its nine slots from
 // the saved +0x2C4C values through the 0x4323F0 slot map.
-extern int g_664524;
+extern int g_chat_log_664524;
 MATCH_FUNC(0x432430)
 void TCommunications_Handler::M_432430()
 {
-    ((S422D50*)g_664524)->ClearLines_422D00();
+    ((S422D50*)g_chat_log_664524)->ClearLines_422D00();
     for (int i = 0; i < 9; i++)
-        ((S422D50*)g_664524)->SetChatTo_422D50(i,
+        ((S422D50*)g_chat_log_664524)->SetChatTo_422D50(i,
             *(int*)((char*)this + 0x2c4c + M_4323F0((char*)block_26b0, i) * 4));
 }
 #endif
@@ -6517,8 +6517,8 @@ class T438FA0 { public: void M_438FA0(S26B0SaveHdr* hdr, int* src); };
 
 static inline RGE_Player* Player_432470(int i)
 {
-    RGE_Game_World* w = g_6645c4->world_41C;
-    return w->players_4c[g_6645c4->Get_422210(i)];
+    RGE_Game_World* w = g_game_6645c4->world_41C;
+    return w->players_4c[g_game_6645c4->Get_422210(i)];
 }
 
 // 0x432470 — fill the multiplayer save header: own name/checksum, one 0xA0
@@ -6538,15 +6538,15 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
     strcpy(hdr->name_508, text_10f8);
     hdr->checksum_58c = saveChecksum_20f8;
     hdr->me_590 = me_10e0;
-    hdr->field_594 = g_6645c4->Get_422210(me_10e0);
+    hdr->field_594 = g_game_6645c4->Get_422210(me_10e0);
     hdr->field_598 = randomSeed_1fec;
-    ((T438FA0*)g_66450c)->M_438FA0(hdr, block_1ff0);
+    ((T438FA0*)g_saved_game_list_66450c)->M_438FA0(hdr, block_1ff0);
     for (unsigned int i = 0; i <= count_12d8; ++i)
     {
         R2C74Rec* rec = &hdr->recs_5c4[i];
         if (rec->field_0 != 1
             && PlayerState_42D580(i) != 2 && PlayerState_42D580(i) != 4 && PlayerState_42D580(i) != 3
-            && g_6645c4->Get_422210(i) <= 0)
+            && g_game_6645c4->Get_422210(i) <= 0)
         {
             rec->field_0 = 0;
             rec->name_10[0] = 0;
@@ -6554,50 +6554,50 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
         else
         {
             rec->field_0 = 1;
-            if ((PlayerState_42D580(i) != 2 && PlayerState_42D580(i) != 4 || g_6645c4->array_1095[i])
+            if ((PlayerState_42D580(i) != 2 && PlayerState_42D580(i) != 4 || g_game_6645c4->array_1095[i])
                 && (PlayerState_42D580(i) == 2 || PlayerState_42D580(i) == 4 || Player_432470(i)->Get_48F970()
-                    || g_6645c4->array_1095[i]))
+                    || g_game_6645c4->array_1095[i]))
                 rec->field_4 = Player_432470(i)->Get_48F970() ? 4 : 2;
             else
                 rec->field_4 = Player_432470(i)->Get_48F970() ? 3 : 1;
             rec->field_8 = i;
-            rec->field_c = g_6645c4->Get_422210(i);
+            rec->field_c = g_game_6645c4->Get_422210(i);
             if (rec->field_4 == 3)
                 strcpy(rec->name_10, Player_432470(i)->str_98);
             else
                 strcpy(rec->name_10, (char*)PlayerName_42DB70(i));
-            rec->field_94 = g_6645c4->Get_5BAFF0(i - 1);
-            RGE_Game_World* w = g_6645c4->world_41C;
-            int idx = g_6645c4->Get_422210(i);
+            rec->field_94 = g_game_6645c4->Get_5BAFF0(i - 1);
+            RGE_Game_World* w = g_game_6645c4->world_41C;
+            int idx = g_game_6645c4->Get_422210(i);
             rec->field_98 = w->players_4c[idx]->b155;
-            rec->field_9c = g_6645c4->GetIndexed9C0_421A00(i - 1);
+            rec->field_9c = g_game_6645c4->GetIndexed9C0_421A00(i - 1);
         }
-        hdr->array_59c[i] = ((TChatLog*)g_664524)->GetChatTo_422D70(i);
+        hdr->array_59c[i] = ((TChatLog*)g_chat_log_664524)->GetChatTo_422D70(i);
     }
-    hdr->field_c04 = g_6645c4->Get928_421760();
+    hdr->field_c04 = g_game_6645c4->Get928_421760();
     if (hdr->field_c04)
-        strcpy(hdr->text_c08, g_6645c4->Ptr9A9_4217A0());
+        strcpy(hdr->text_c08, g_game_6645c4->Ptr9A9_4217A0());
     else
         strcpy(hdr->text_c08, g_str_empty_662BE0);
-    hdr->field_dfc = g_6645c4->Get_5BB140();
-    hdr->field_e00 = g_6645c4->Get_5BB150();
-    hdr->field_e04 = g_6645c4->IsZero928_421770();
-    hdr->field_e08 = g_6645c4->Get_5BAD70();
-    hdr->field_e10 = g_6645c4->Get_5BAF50();
-    hdr->field_e14 = g_6645c4->Get_5BAF60();
-    hdr->field_e18 = g_6645c4->Get_5BB120();
-    hdr->field_e1c = g_6645c4->Get_5BB110();
-    hdr->field_e20 = g_6645c4->Get9BE_4219E0();
-    hdr->field_e24 = g_6645c4->Get_5BB0F0();
-    hdr->field_e28 = g_6645c4->Get_5BAD50();
-    hdr->field_e2c = g_6645c4->Get_5BB100();
-    hdr->field_e30 = g_6645c4->Get9AE_421800();
-    hdr->field_e34 = g_6645c4->Get9AF_421A30();
-    hdr->field_e3c = g_6645c4->Get9CC_421D20();
-    hdr->field_e38 = g_6645c4->Get_5BB160();
-    hdr->field_e0c = g_6645c4->Get_5BAEA0();
-    hdr->field_e40 = g_6645c4->GetC9_421D50();
-    hdr->field_e44 = g_6645c4->GetCA_421D60();
+    hdr->field_dfc = g_game_6645c4->Get_5BB140();
+    hdr->field_e00 = g_game_6645c4->Get_5BB150();
+    hdr->field_e04 = g_game_6645c4->IsZero928_421770();
+    hdr->field_e08 = g_game_6645c4->Get_5BAD70();
+    hdr->field_e10 = g_game_6645c4->Get_5BAF50();
+    hdr->field_e14 = g_game_6645c4->Get_5BAF60();
+    hdr->field_e18 = g_game_6645c4->Get_5BB120();
+    hdr->field_e1c = g_game_6645c4->Get_5BB110();
+    hdr->field_e20 = g_game_6645c4->Get9BE_4219E0();
+    hdr->field_e24 = g_game_6645c4->Get_5BB0F0();
+    hdr->field_e28 = g_game_6645c4->Get_5BAD50();
+    hdr->field_e2c = g_game_6645c4->Get_5BB100();
+    hdr->field_e30 = g_game_6645c4->Get9AE_421800();
+    hdr->field_e34 = g_game_6645c4->Get9AF_421A30();
+    hdr->field_e3c = g_game_6645c4->Get9CC_421D20();
+    hdr->field_e38 = g_game_6645c4->Get_5BB160();
+    hdr->field_e0c = g_game_6645c4->Get_5BAEA0();
+    hdr->field_e40 = g_game_6645c4->GetC9_421D50();
+    hdr->field_e44 = g_game_6645c4->GetCA_421D60();
     return 1;
 }
 
@@ -6629,9 +6629,9 @@ class T438FA0_432970 { public: void M_438FA0(int a1, int* block); };
 MATCH_FUNC(0x432970)
 void TCommunications_Handler::M_432970(int a1, int* out)
 {
-    if (g_66450c)
+    if (g_saved_game_list_66450c)
     {
-        ((T438FA0_432970*)g_66450c)->M_438FA0(a1, block_1ff0);
+        ((T438FA0_432970*)g_saved_game_list_66450c)->M_438FA0(a1, block_1ff0);
         *out = block_1ff0[4];
         return;
     }
@@ -6659,9 +6659,9 @@ class T4DB790Scr { public: void ShowPause_4DB790(int a1, int a2); };
 MATCH_FUNC(0x4329F0)
 void TCommunications_Handler::M_4329F0(int a1, int a2)
 {
-    if (g_6645c4->CurrentPlayer_41F840()->field_a2)
+    if (g_game_6645c4->CurrentPlayer_41F840()->field_a2)
         return;
-    gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
+    gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
     if (gameScreen_4700)
         ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, a2);
     if (a1)
@@ -6669,7 +6669,7 @@ void TCommunications_Handler::M_4329F0(int a1, int a2)
         char c = 0x30;
         TxMessage_42BAF0(0, 0x7d, (int)&c, 1, 0);
     }
-    g_6645c4->M_41F8A0();
+    g_game_6645c4->M_41F8A0();
 }
 
 // 0x10C-byte command 0x1B (save request) queued through 0x426620.
@@ -6686,7 +6686,7 @@ struct Msg432A60 {
 MATCH_FUNC(0x432A60)
 int TCommunications_Handler::IssueSave_432A60(char* name, int a1)
 {
-    if (!g_6645c4->CurrentPlayer_41F840()->field_a2)
+    if (!g_game_6645c4->CurrentPlayer_41F840()->field_a2)
     {
         if (a1 == 0)
             M_4329F0(1, PlayerName_42DB70(me_10e0));
@@ -6706,9 +6706,9 @@ int TCommunications_Handler::IssueSave_432A60(char* name, int a1)
 MATCH_FUNC(0x432B70)
 void TCommunications_Handler::M_432B70(char kind, int player)
 {
-    if (kind == 0x30 && !g_6645c4->CurrentPlayer_41F840()->field_a2)
+    if (kind == 0x30 && !g_game_6645c4->CurrentPlayer_41F840()->field_a2)
     {
-        gameScreen_4700 = (char*)(int)g_6645c4->screen_game_149c;
+        gameScreen_4700 = (char*)(int)g_game_6645c4->screen_game_149c;
         if (gameScreen_4700)
             ((T4DB790Scr*)gameScreen_4700)->ShowPause_4DB790(1, PlayerName_42DB70(player));
     }
@@ -6834,7 +6834,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
                 break;
             case 4:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
+                T4F9890* p = (T4F9890*)g_panel_system_66ea48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
                 if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
@@ -6849,7 +6849,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
             }
             case 5:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
+                T4F9890* p = (T4F9890*)g_panel_system_66ea48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
                 if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
@@ -6864,7 +6864,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
             }
             case 6:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
+                T4F9890* p = (T4F9890*)g_panel_system_66ea48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
                 if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)

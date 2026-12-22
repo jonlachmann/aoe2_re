@@ -880,7 +880,7 @@ T_55B520::T_55B520(int player, int fd)
         sub_4BE980(fd, &f1330, 4);
     else
         f1330 = 0;
-    unsigned int t = g_6645c4->world_41C->world_time_10;
+    unsigned int t = g_game_6645c4->world_41C->world_time_10;
     if (g_6611fc > 10.99f) {
         sub_4BE980(fd, &f1334, 4);
         sub_4BE980(fd, table_1338, 0xcc0);
@@ -1148,7 +1148,7 @@ T_55CD10::~T_55CD10()
 // name at +0x120C from the current player profile (or the default name).
 #ifndef MATCHED_NATIVE
 #include <math.h>
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/T464FD0.hpp"
 #include <string.h>
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
@@ -1167,7 +1167,7 @@ int C_cluster_55FA40::Init_55D4E0()
     RGE_Map* m = ((Player55D4E0*)player_100)->res_f0->world_8c->map_34;
     width_2ac = m->width;
     height_2b0 = m->height;
-    RGE_Game_Info* prof = g_6645c4->playerProfile_1C;
+    RGE_Game_Info* prof = g_game_6645c4->playerProfile_1C;
     if (prof->Other_464FD0()) {
         sub_5FCE14(name_120c, g_659384, prof->Other_464FD0());
         return 1;
@@ -1217,7 +1217,7 @@ struct Own55D580 {
 };
 struct Player55D580 { char pad_00[0xf0]; Own55D580* own_f0; };
 #ifndef MATCHED_NATIVE
-static inline RGE_Game_World* W55D580() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W55D580() { return g_game_6645c4->world_41C; }
 #endif
 class V55D580 : public C_cluster_55FA40 {
 public:
@@ -1778,13 +1778,13 @@ int C_cluster_55FA40::Pick_55EB60(int k, Obj55FA40* o, float* x, float* y, int* 
                 recs_114c[k][i].b_c--;
             continue;
         }
-        if (recs_114c[k][i].f14 != -1 && g_6645c4->world_41C->world_time_10 - recs_114c[k][i].f14 < 60000)
+        if (recs_114c[k][i].f14 != -1 && g_game_6645c4->world_41C->world_time_10 - recs_114c[k][i].f14 < 60000)
             continue;
         {
         for (int j = 0; j < nskip; j++)
             if (skip[j] == recs_114c[k][i].id_0)
                 goto next;
-        Obj55EB60* t = (Obj55EB60*)g_6645c4->world_41C->GetObject_5EA420(recs_114c[k][i].id_0);
+        Obj55EB60* t = (Obj55EB60*)g_game_6645c4->world_41C->GetObject_5EA420(recs_114c[k][i].id_0);
         if (!t) {
             recs_114c[k][i].b_d = 1;
             if (ids_11cc[k] == recs_114c[k][i].id_0)
@@ -2339,7 +2339,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
             recs_2bc[i].f18 = a11;
             recs_2bc[i].f1c = a12;
             recs_2bc[i].f20 = a13;
-            recs_2bc[i].time_24 = g_6645c4->world_41C->world_time_10;
+            recs_2bc[i].time_24 = g_game_6645c4->world_41C->world_time_10;
             if (o->V218() > 0)
                 recs_2bc[i].f28 = 1;
             else
@@ -2354,7 +2354,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
         if (player_100->attrs.Get_579640(0xc9) == 1
             && (human == player_100->f0f0->id_9c || human == 0xff)
             && o->owner_c->id_9c > 0 && !o->owner_c->Active_48F970()
-            && g_6645c4->Get9A9_4217B0() == 1) {
+            && g_game_6645c4->Get9A9_4217B0() == 1) {
             int g = Group_5675E0((Obj55FA40*)obj);
             if (g != -1)
                 a11e0[g]++;
@@ -2416,7 +2416,7 @@ int C_cluster_55FA40::Add_55FA40(int id, short type, short cls, unsigned char x,
     recs_2bc[free].f18 = a11;
     recs_2bc[free].f1c = a12;
     recs_2bc[free].f20 = a13;
-    recs_2bc[free].time_24 = g_6645c4->world_41C->world_time_10;
+    recs_2bc[free].time_24 = g_game_6645c4->world_41C->world_time_10;
     if (o->V218() > 0)
         recs_2bc[free].f28 = 1;
     else
@@ -2821,7 +2821,7 @@ Node40B540* C_cluster_55FA40::Place_561340(T5502B0Node* u, int a2, int type, flo
         goto fail0;
     if ((v = ai->list_f8.Ref(0)) < 0)
         goto fail0;
-    if ((tgt = g_6645c4->world_41C->GetObject_5EA420(v)) == 0) {
+    if ((tgt = g_game_6645c4->world_41C->GetObject_5EA420(v)) == 0) {
 fail0:
         st->state_10c = 0;
         return 0;
@@ -3713,7 +3713,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
-extern RGE_Object_Manager* g_66db74;
+extern RGE_Object_Manager* g_object_manager_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
@@ -3921,7 +3921,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
         for (; st[1] <= hi[0]; st[1]++) {
             for (int y = lo[1]; y <= hi[1]; y++) {
                 unsigned char t = map->Terrain_481740((short)st[1], (short)y);
-                if (g_66db74->rows_1C[y][st[1]] & 0x4003)
+                if (g_object_manager_66db74->rows_1C[y][st[1]] & 0x4003)
                     MAP_5633D0.Set_4736C0(st[1], y, 0xff);
                 if (mode != 2 && mode != 3 && mode != 7) {
                     if (t == 1 || (t > 0x15 && t <= 0x17)) {
@@ -3960,7 +3960,7 @@ int C_cluster_55FA40::Paint_5633D0(int mode, int a2, void* a3, int* lo, int* hi,
             Clamp_564E20(b);
             if (mode == 3 || mode == 4)
                 MAP_5633D0.FillRectAt_473820(a[0], a[1], b[0], b[1], 1);
-            else if (g_6645c4->world_41C->world_time_10 - recs_f7c[i].time_10 < 300000)
+            else if (g_game_6645c4->world_41C->world_time_10 - recs_f7c[i].time_10 < 300000)
                 MAP_5633D0.Decay_4739A0(a[0], a[1], b[0], b[1], 0x10);
         }
         st[0] = 3;
@@ -4527,7 +4527,7 @@ void C_cluster_55FA40::Learn_565670(char* name)
     if (!name)
         sub_5FCE14(name_f84, g_6593A0, player_100->f0f0->id_9c);
     else {
-        RGE_Game_Info* prof = g_6645c4->playerProfile_1C;
+        RGE_Game_Info* prof = g_game_6645c4->playerProfile_1C;
         sub_5FCE14(name_f84, g_659390, name, prof->Other_464FD0(), player_100->f0f0->id_9c);
     }
     int i;
@@ -5025,7 +5025,7 @@ int C_cluster_55FA40::RecordBuilding_566500(Obj55FA40* o)
 // class can use (by building class; walls 0x6D only if walls) in o's map zone;
 // its id goes to *id (-1 if none).
 #ifndef MATCHED_NATIVE
-inline World55FA40* World_566A50() { return (World55FA40*)g_6645c4->world_41C; }
+inline World55FA40* World_566A50() { return (World55FA40*)g_game_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x566A50)
 float C_cluster_55FA40::Nearest_566A50(Obj55FA40* o, int walls, int* id)
@@ -5399,7 +5399,7 @@ public:
 };
 struct Sim5677B0 { void Note_58E080(Obj5677B0* o); };
 #ifndef MATCHED_NATIVE
-static inline RGE_Game_World* W5677B0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5677B0() { return g_game_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x5677B0)
 void C_cluster_55FA40::Hit_5677B0(int id, int other)
@@ -5442,7 +5442,7 @@ void C_cluster_55FA40::Hit_5677B0(int id, int other)
 int __cdecl sub_55A680(short a, short b);
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
-inline RGE_Game_World* World_567BF0() { return g_6645c4->world_41C; }
+inline RGE_Game_World* World_567BF0() { return g_game_6645c4->world_41C; }
 #endif
 MATCH_FUNC(0x567770)
 void C_cluster_55FA40::Set_567770(int index, unsigned char value)
@@ -5629,7 +5629,7 @@ void C_cluster_55FA40::Check_567C90()
 #ifndef MATCHED_NATIVE
 class Map567EB0 { public: int Width_47D9F0(); int Height_47DA00(); };
 struct W567EB0 { char pad_00[0x34]; Map567EB0* map_34; };
-inline W567EB0* W_567EB0() { return (W567EB0*)g_6645c4->world_41C; }
+inline W567EB0* W_567EB0() { return (W567EB0*)g_game_6645c4->world_41C; }
 #endif
 // The world getter returns a view with a typed map_34 and the body spells
 // `W_567EB0()->map_34->Width()` (a map getter put the chain in other regs).
@@ -5804,7 +5804,7 @@ extern unsigned char g_75fa50;      // their guard bits
 extern unsigned int g_6298cc[32];   // bit masks
 void Free_569C40();
 void M_569C70();
-static inline RGE_Game_World* W568DA0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W568DA0() { return g_game_6645c4->world_41C; }
 static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_6298cc[b]; }
 static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_6298cc[b]; }
 static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6298cc[b]) > 0; }

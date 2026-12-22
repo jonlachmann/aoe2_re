@@ -8,7 +8,7 @@
 #include "ui/C_vt6234C8.hpp"
 
 extern "C" long g_matched_base;
-int g_6645c4 = 0;
+int g_game_6645c4 = 0;
 
 int main()
 {
@@ -18,7 +18,7 @@ int main()
     const unsigned int VA = 0x1000;
     char* img = (char*)calloc(1, 0x2000);
     g_matched_base = (long)img - (long)VA;
-    g_6645c4 = (int)VA;
+    g_game_6645c4 = (int)VA;
     *(short*)(img + 0x424) = 0x1234;
 
     TRIBE_Dialog_Object_List* a = (TRIBE_Dialog_Object_List*)calloc(1, sizeof(TRIBE_Dialog_Object_List));

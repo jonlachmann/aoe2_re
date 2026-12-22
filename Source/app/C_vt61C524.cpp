@@ -353,7 +353,7 @@ public:
     virtual void V_44(int msg, int player);   // +0x44
 };
 class G403490;
-extern G403490* g_6645c4;   // game object (view type as at 0x403490)
+extern G403490* g_game_6645c4;   // game object (view type as at 0x403490)
 MATCH_FUNC(0x402EC0)
 void RGE_Action_Enter::M_402EC0(char a1)
 {
@@ -368,9 +368,9 @@ void RGE_Action_Enter::M_402EC0(char a1)
         return;
     }
     if (((RGE_Master_Combat_Object*)target_10->master_08)->type_04 == 0x50)
-        ((G402EC0*)g_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
+        ((G402EC0*)g_game_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
     else
-        ((G402EC0*)g_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
+        ((G402EC0*)g_game_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
     SetState_4015F0(0xb);
 }
 #endif
@@ -409,9 +409,9 @@ void RGE_Action_Enter::SetState_402F50(unsigned char st)
         if (((RGE_Action_Object*)target_10) != 0 && !target_10->CanAttach_DC())
         {
             if (is50)
-                ((G402EC0*)g_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
+                ((G402EC0*)g_game_6645c4)->V_44(0xbf9, actor_08->owner_0c->player_id);
             else
-                ((G402EC0*)g_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
+                ((G402EC0*)g_game_6645c4)->V_44(0xbfa, actor_08->owner_0c->player_id);
             SetState_4015F0(0xb);
             return;
         }
@@ -691,7 +691,7 @@ public:
     virtual void V_44(int msg, int player);
     H403490* CurrentPlayer_41F840();
 };
-extern G403490* g_6645c4;
+extern G403490* g_game_6645c4;
 MATCH_FUNC(0x403490)
 int RGE_Action_Enter::Complete_403490()
 {
@@ -718,7 +718,7 @@ int RGE_Action_Enter::Complete_403490()
     RGE_Static_Object* t = target_10;
     if (t->master_08->type_04 == 0x50 && t->master_08->hit_points_2a * 0.2f >= t->hp_30)
     {
-        g_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
+        g_game_6645c4->V_44(0xbeb, actor_08->owner_0c->player_id);
         if (!field_3c)
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x269, 0, 0);
         SetState_4015F0(0xd);
@@ -739,16 +739,16 @@ int RGE_Action_Enter::Complete_403490()
         SetState_4015F0(1);
         if (flags & 1)
         {
-            H403490* h = g_6645c4->CurrentPlayer_41F840();
+            H403490* h = g_game_6645c4->CurrentPlayer_41F840();
             if (h->field_24c == 0)
                 h->SelectAdd_4AD680(target_10, 1);
         }
         return 1;
     }
     if (target_10->master_08->type_04 == 0x50)
-        g_6645c4->V_44(0xbf9, actor_08->owner_0c->player_id);
+        g_game_6645c4->V_44(0xbf9, actor_08->owner_0c->player_id);
     else
-        g_6645c4->V_44(0xbfa, actor_08->owner_0c->player_id);
+        g_game_6645c4->V_44(0xbfa, actor_08->owner_0c->player_id);
     SetTarget_402960(0);
     SetState_4015F0(0xd);
     return 0;
@@ -1505,7 +1505,7 @@ int RGE_Action_Attack::M_402230(int* out)
                 {
                     for (int i = 0; i < 2; i++)
                     {
-                        W401930* w = ((G402230*)g_6645c4)->world_41c;
+                        W401930* w = ((G402230*)g_game_6645c4)->world_41c;
                         U401930* u = w->Get_5EA420(TGT->V_2E4(i));
                         if (u)
                         {

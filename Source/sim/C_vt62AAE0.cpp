@@ -5,7 +5,7 @@
 
 // ---- 0x58A780-0x58A9D0: the taunt/chat sound helper (S58A780, at the game
 // object +0x?) and the 0x58AA50 constructor (formerly in sim/free_sim.cpp).
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "C_cluster_520720.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 // 0x58A780 — copy the 0x6645C4-derived name at +0x1776 into +0x113, then run
@@ -16,7 +16,7 @@
 MATCH_FUNC(0x58A780)
 S58A780* S58A780::Init_58A780(int a1)
 {
-    strcpy(name_113, g_6645c4->progInfo_24->dir_1776);
+    strcpy(name_113, g_game_6645c4->progInfo_24->dir_1776);
     M_58A9D0(a1);
     M_58A7F0(0);
     return this;
@@ -71,7 +71,7 @@ int S58A780::Chat_58A810(char* text, char cmd)
 #pragma function(strlen)
 
 // 0x58A8B0 — play taunt n: find "<name>NN*.mp3" and hand "<name><file>" to the
-// sound manager (g_6645C4+0x90: 0x521090 then 0x5215F0).
+// sound manager (g_game_6645c4+0x90: 0x521090 then 0x5215F0).
 MATCH_FUNC(0x58A8B0)
 int S58A780::Play_58A8B0(int n)
 {
@@ -82,7 +82,7 @@ int S58A780::Play_58A8B0(int n)
         sub_5FCE14(spec, "%s%.2d*.mp3", name_113, n);
         if (sub_5FEB15(spec, &fd) != -1) {
             sub_5FCE14(buf, "%s%s", name_113, fd.name);
-            TSound_Driver* s = g_6645c4->soundManager_90;
+            TSound_Driver* s = g_game_6645c4->soundManager_90;
             if (s)
                 return s->Play_5215F0(s->LoadEx_521090((int)buf, 1, 1, 2));
         }
@@ -527,7 +527,7 @@ found:
 
 // ---- packet executors 0x58B870-0x58D8B0 and senders 0x58D950-0x58E3E0 (formerly
 // C_vt62AAE0_exec.cpp); the view class T62AAE0X mirrors TRIBE_Command (+0x04 world).
-#include "sim/C_vt62C1E0.hpp"   // g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // g_game_6645c4
 
 #define VD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); virtual void p##4(); \
     virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
@@ -692,8 +692,8 @@ public:
     int M_422210(int i);
 };
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-#define g_6645c4X ((T62AAE0XGame*)g_6645c4)   // view of the game object (C_vt62C1E0.hpp)
-extern TChatLog* g_664524;
+#define g_6645c4X ((T62AAE0XGame*)g_game_6645c4)   // view of the game object (C_vt62C1E0.hpp)
+extern TChatLog* g_chat_log_664524;
 extern void __cdecl sub_5F90B0(void* p);
 
 // Packet views (kind byte at +0).
@@ -976,30 +976,30 @@ void TRIBE_Command::Do67_58BA90(T62AAE0Cmd67* c)
     }
     case 1:
         ((TRIBE_World*)world_4)->SetSpeed_5E5160(c->i8);
-        if (g_6645c4->Get9A9_4217B0())
-            g_6645c4->Set108C_421CE0(*(float*)&c->i8);
+        if (g_game_6645c4->Get9A9_4217B0())
+            g_game_6645c4->Set108C_421CE0(*(float*)&c->i8);
         else
-            g_6645c4->Set9CC_421CD0(*(float*)&c->i8);
+            g_game_6645c4->Set9CC_421CD0(*(float*)&c->i8);
         break;
     case 8: {
         g_6645b4 = 1;
         new T58BA90Screen("Temp Screen", g_662be0, 0, -1, 0);
-        g_66EA48.SetCurrentPanel_49F770("Temp Screen", 0);
-        g_6645c4->UnregisterPanels_5B1560(1);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Temp Screen", 0);
+        g_game_6645c4->UnregisterPanels_5B1560(1);
         char buf[260];
-        sub_5FCE14(buf, "syncerr%d.gam", g_664520->GetMe_42D470());
-        g_6645c4->Save_5B5860(buf, 0);
+        sub_5FCE14(buf, "syncerr%d.gam", g_comm_handler_664520->GetMe_42D470());
+        g_game_6645c4->Save_5B5860(buf, 0);
         RGE_Game_World* w = (RGE_Game_World*)world_4;
         w->players_4c[w->curr_player_94]->SetTwo_4ACBA0();
-        g_6645c4->QuitGame_5B8800();
+        g_game_6645c4->QuitGame_5B8800();
         break;
     }
     case 2:
         ((C_vt622368_VT*)((RGE_Game_World*)world_4)->players_4c[c->a])->V78(c->b, c->i8, 0);
         break;
     case 4:
-        if (g_6645c4->Get9AE_421800())
-            g_6645c4->field_9DC = c->a;
+        if (g_game_6645c4->Get9AE_421800())
+            g_game_6645c4->field_9DC = c->a;
         break;
     case 6:
         ((TRIBE_World*)world_4)->Cheat_5CD1C0(c->a, (unsigned char)c->b);
@@ -1615,7 +1615,7 @@ void TRIBE_Command::Do115_58D040(unsigned char* cc)
                 r = world_4x->players_4c[i]->VA4(0x112, o->x_38, o->y_3c, o->z_40, 0);
             else
                 r = world_4x->players_4c[i]->VA4(0x112, c->x, c->y, 0, 0);
-            if (r && i == world_4x->player_94 && !g_664524->M_422DB0(c->snd)) {
+            if (r && i == world_4x->player_94 && !g_chat_log_664524->M_422DB0(c->snd)) {
                 g_6645c4X->PlaySound_4222C0(0x11, 0, 0);
                 T62AAE0XView* v = g_6645c4X->V30();
                 if (v)
@@ -2510,7 +2510,7 @@ void TRIBE_Command::Send115_58E700(unsigned char player, unsigned char snd, int 
         p->on[i] = 0;
     for (i = 1; i < 9; i++) {
         int k = g_6645c4X->M_422210(i);
-        if (k > 0 && g_664524->GetChatTo_422D70(i))
+        if (k > 0 && g_chat_log_664524->GetChatTo_422D70(i))
             p->on[k] = 1;
     }
     T62AAE0XObj* o = world_4x->Get_5EA420(id);

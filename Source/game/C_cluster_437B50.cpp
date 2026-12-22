@@ -60,7 +60,7 @@ struct S437B50Comm {
     G437B50 guid_12ec;            // +0x12EC
 };
 
-extern TCommunications_Handler* g_665378;
+extern TCommunications_Handler* g_comm_handler_665378;
 extern IDirectPlay4_437B50* g_66537c;
 extern G437B50 g_665380;
 extern G437B50 g_665390;
@@ -73,10 +73,10 @@ MATCH_FUNC(0x437B50)
 TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 {
     sub_4378C0_2(g_669558, g_str_sessions_created_650ECC);
-    g_665378 = comm;
+    g_comm_handler_665378 = comm;
     g_66537c = (IDirectPlay4_437B50*)((V437B50Comm*)comm)->Get_42F0A0();
-    g_665390 = ((S437B50Comm*)g_665378)->guid_12dc;
-    g_665380 = ((S437B50Comm*)g_665378)->guid_12ec;
+    g_665390 = ((S437B50Comm*)g_comm_handler_665378)->guid_12dc;
+    g_665380 = ((S437B50Comm*)g_comm_handler_665378)->guid_12ec;
     count_0 = 0;
     Clear_437C10();
     return this;
@@ -168,7 +168,7 @@ int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
         strcpy(rec[count_0].password_ff, password);
     if (rec[count_0].name_0[0] == 3 && rec[count_0].name_0[1] == 2)
     {
-        (g_665378)->M_42E120(name, rec[count_0].text_228,
+        (g_comm_handler_665378)->M_42E120(name, rec[count_0].text_228,
                                        &rec[count_0].field_204, buf);
         rec[count_0].field_200 = 1;
         strcpy(rec[count_0].name_0, buf);

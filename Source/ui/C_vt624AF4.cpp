@@ -83,10 +83,10 @@ C_vt624AF4_4E8620::C_vt624AF4_4E8620() : TScr4E8620("Campaign Game Screen")
 {
     TPanel* list[10];
     *(void**)this = &g_vt_624AF4;
-    g_6645c4->M_421A50();
+    g_game_6645c4->M_421A50();
     Init_4E8880();
     M_4E8C40();
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "cam", 0xc45b, 1)) {
         field_dc = 1;
         return;
@@ -211,7 +211,7 @@ void TRIBE_Screen_Campaign_Game::Init_4E8880()
     x_btn_978 = 0;
     panel_97c = 0;
     panel_980 = 0;
-    g_6645c4->Set9BE_421C20(g_6645c4->Get_422320());
+    g_game_6645c4->Set9BE_421C20(g_game_6645c4->Get_422320());
     for (int i = 0; i < 8; i++) {
         panel_button_810[i] = 0;
         a_830[i] = -1;
@@ -247,25 +247,25 @@ int TRIBE_Screen_Campaign_Game::Notify_4E8A70(TPanel* who, int code, int id1, in
             return 1;
         }
         if (who == main_menu_btn_974 && code == 1) {
-            g_6645c4->SetByte_5BC9F0(0);
-            g_6645c4->Hook_421E60();
+            g_game_6645c4->SetByte_5BC9F0(0);
+            g_game_6645c4->Hook_421E60();
             new T4E8A70Menu();
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Campaign Game Screen");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Campaign Game Screen");
             return 1;
         }
         if (who == x_btn_978 && code == 1) {
-            g_6645c4->SetByte_5BC9F0(0);
-            g_6645c4->M_41F5F0();
+            g_game_6645c4->SetByte_5BC9F0(0);
+            g_game_6645c4->M_41F5F0();
             return 1;
         }
         if ((code == 1 || code == 7) && (unsigned)id1 >= 1 && (unsigned)id1 <= 8) {
             int idx = id1 - 1;
-            g_6645c4->playerProfile_1C->SelectCampaign_464DB0(scen_8b0[idx]);
-            g_6645c4->playerProfile_1C->M_464FB0(idx + 1);
-            g_6645c4->SetByte_5B4550((unsigned char)(idx + 1));
+            g_game_6645c4->playerProfile_1C->SelectCampaign_464DB0(scen_8b0[idx]);
+            g_game_6645c4->playerProfile_1C->M_464FB0(idx + 1);
+            g_game_6645c4->SetByte_5B4550((unsigned char)(idx + 1));
             SetRedraw_20(1);
-            g_6645c4->M_41F8A0();
+            g_game_6645c4->M_41F8A0();
             OpenMission_4E9110();
             return 1;
         }
@@ -377,7 +377,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
     int cur;
     int i, j;
     char buf[8];
-    int n = g_6645c4->playerProfile_1C->GetTables(&names, &cur);
+    int n = g_game_6645c4->playerProfile_1C->GetTables(&names, &cur);
     if (!n)
         return;
     for (i = 0; i < n; i++)
@@ -395,8 +395,8 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
     for (i = 0; i < n; i++)
         sub_5F90B0(names[i]);
     sub_5F90B0(names);
-    int* font = (int*)g_6645c4->Font_41F6A0(6);
-    int pal = g_6645c4->Sound_41F6E0(0);
+    int* font = (int*)g_game_6645c4->Font_41F6A0(6);
+    int pal = g_game_6645c4->Sound_41F6E0(0);
     Set_4A64F0();
     for (j = 0; j < 8; j++)
     {
@@ -429,9 +429,9 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
 MATCH_FUNC(0x4E9110)
 void TRIBE_Screen_Campaign_Game::OpenMission_4E9110()
 {
-    g_6645c4->Hook_421E60();
+    g_game_6645c4->Hook_421E60();
     new T4E91A0_4E91A0((void*)"", 0, 0, 1);
-    g_66EA48.SetCurrentPanel_49F770("Game Mission Dialog", 0);
-    g_66EA48.DestroyPanel_49F960("Campaign Game Screen");
+    g_panel_system_66ea48.SetCurrentPanel_49F770("Game Mission Dialog", 0);
+    g_panel_system_66ea48.DestroyPanel_49F960("Campaign Game Screen");
 }
 #endif

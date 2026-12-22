@@ -94,7 +94,7 @@ C_vt628E24_548220::C_vt628E24_548220(T548120Unit* unit, int target)
 // +0x44 is 1, clear it, restore the type's +0x18 graphic and recreate the
 // four +0x1C8 attachments from the type's +0x1D0 ids at the +0x1D8/+0x1E8
 // offsets; then the base action dtor 0x409630.
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 class K5482B0 {
 public:
@@ -152,7 +152,7 @@ public:
     char pad_44[0x1c8 - 0x44];
     K5482B0* att_1c8[4];          // +0x1C8
 };
-static inline RGE_Game_World* W5482B0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W5482B0() { return g_game_6645c4->world_41C; }
 class C_vt628E24_5482B0 : public T548120Action {
 public:
     ~C_vt628E24_5482B0();
@@ -240,14 +240,14 @@ void TRIBE_Action_Pack::SetCode_548440(unsigned char c)
 // 0x548490 — vtable +0x28 update: state 6 accumulates progress (instant
 // with the cheat flag) and, once the type's time is reached, stops (state 1)
 // and turns the unit into the type's +0x1FA successor.
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x548490)
 char TRIBE_Action_Pack::Update_548490()
 {
     switch (state_0c) {
     case 6: {
         float rate;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             rate = 1000.0f;
         else
             rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((TRIBE_Master_Building_Object*)actor_08->master_08)->work_rate_104;

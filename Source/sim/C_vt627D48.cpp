@@ -5,12 +5,12 @@
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 
 // 0x539A60 — constructor of the 0x627D48 sim object: run the base 0x472AA0
 // initializer with the two arguments, install the derived vtable, hand
-// g_6645C4+0x41C to the 0x539B00 helper, then clear through 0x472B20(0,0).
+// g_game_6645c4+0x41C to the 0x539B00 helper, then clear through 0x472B20(0,0).
 #include "ui/C_cluster_472AA0.hpp"
 #include "sim/C_539A60.hpp"
 S472AA0Base::~S472AA0Base()
@@ -24,7 +24,7 @@ MATCH_FUNC(0x539A60)
 C_539A60::C_539A60(int a1, int a2) : S472AA0Base(a1, a2)
 {
     *(int*)((char*)this) = 0x627d48;
-    int v = ((int)g_6645c4->world_41C);
+    int v = ((int)g_game_6645c4->world_41C);
     InitHotkeys_539B00(v);
     ((C_cluster_472AA0*)this)->LoadPlayer_472B20(0, 0);
 }

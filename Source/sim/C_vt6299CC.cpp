@@ -916,7 +916,7 @@ int TribeMainDecisionAIModule::Notify_56BE30(int a1, int kind, int a3, int a4, i
         case 2:
             d->Set_40CE70(a3, 2, 0x64);
             d->M_408050(a3, 0);
-            if (g_6645c4->Get9BE_4219E0() == 4) {
+            if (g_game_6645c4->Get9BE_4219E0() == 4) {
                 if (self->player_f0->world_8c->players_4c[a3]->Get_48F970() == 0) {
                     Player56BE30* p = self->player_f0;
                     ((Dip2_56BE30*)p->world_8c->sim_68)->Send103Sub5_58DE30((short)p->id_9c, 1);

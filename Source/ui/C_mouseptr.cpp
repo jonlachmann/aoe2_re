@@ -8,7 +8,7 @@
 
 // 0x48B530 reset helper (body below on this TMousePointer view).
 
-extern int g_66db7c;
+extern int g_mouse_pointer_66db7c;
 
 // 0x433320 — game-clock tick on the 0x664520 world object.
 #include "game/C_global_66451C.hpp"
@@ -95,7 +95,7 @@ void TMousePointer::Shutdown_48A5D0()
         entry_64 = 0;
     }
     FreeSurfaces_48AB10();
-    g_66db7c = 0;
+    g_mouse_pointer_66db7c = 0;
 }
 
 // 0x48A610 — detach from the draw system: refused while already detached
@@ -150,7 +150,7 @@ MATCH_FUNC(0x48A6F0)
 int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int id, int count)
 {
     char buf[260];
-    g_66db7c = (int)this;
+    g_mouse_pointer_66db7c = (int)this;
     initialised_0 = enable;
     sys_4 = sys;
     if (enable == 0)
@@ -646,7 +646,7 @@ void TMousePointer::Poll_48B5B0()
     unsigned long now = timeGetTime();
     if (field_264 != 0 && now - field_260 > 0x32) {
         field_260 = now;
-        g_664520->M_433320();
+        g_comm_handler_664520->M_433320();
     }
     if (enabled_134 == 0 || initialised_0 == 0 || hotRectOn_144 == 0 || hotRectActive_148 == 0
         || now - lastDraw_150 < 0x22)

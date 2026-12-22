@@ -79,9 +79,9 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     if (!name) {
         owned = 1;
         name = (char*)sub_5F8F80(0x104);
-        g_664520->MakeSaveName_426F50(name, 0, 0);
+        g_comm_handler_664520->MakeSaveName_426F50(name, 0, 0);
     }
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -92,7 +92,7 @@ C_vt625C48_4FFE70::C_vt625C48_4FFE70(char* name, int a2) : TScr4FFE70("Multiplay
     SetF8_4A3410(0x280, 0x1e0);
     if (!M_4A4570(this, &field_7e4, 0x24c3, 0x14, 0x14, 0x258, 0x1e, 1, 1, 0, 0))
         return;
-    int len = 0xf6 - strlen(g_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_6645c4->installDir_210);
+    int len = 0xf6 - strlen(g_game_6645c4->installDir_210) > 0x50 ? 0x50 : 0xf6 - strlen(g_game_6645c4->installDir_210);
     if (!M_4A4CE0(this, &field_7e8, name, len, 5, 0x14, 0x46, 0x258, 0x17, 0xb, 1, 1, 1))
         return;
     field_7e8->SetHelp_4A21B0(0x7670, -1);
@@ -170,7 +170,7 @@ public:
 MATCH_FUNC(0x500210)
 C_vt625C48_500210::~C_vt625C48_500210()
 {
-    g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
     Destroy_4A2120(&field_7e4[0]);
     Destroy_4A2120(&field_7e4[1]);
     Destroy_4A2120(&field_7e4[2]);
@@ -199,7 +199,7 @@ struct T5002D0Find {
 extern "C" long __cdecl sub_5FEB15(const char* spec, T5002D0Find* fd);   // _findfirst
 extern "C" int __cdecl sub_5FEBDF(long h, T5002D0Find* fd);              // _findnext
 extern "C" char* __cdecl sub_5FCB40(char* d, const char* s, unsigned n); // strncpy
-extern TSavedGameList* g_66450c;
+extern TSavedGameList* g_saved_game_list_66450c;
 MATCH_FUNC(0x5002D0)
 void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
 {
@@ -209,17 +209,17 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
     R439840Hdr hdr;
     game_list_7ec->Clear_4BD5E0();
     game_list_7ec->bulkAdd_174 = 1;
-    if (g_6645c4->GetB44_421730())
+    if (g_game_6645c4->GetB44_421730())
         ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", "c:\\", "*.mgs");
     else
-        ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_c3f, "*.mgs");
+        ((Sprintf3_5002D0)sub_5FCE14)(buf, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, "*.mgs");
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
         do
         {
-            g_66450c->Default_439410(&hdr);
-            int ok = g_66450c->Load_439C90(&hdr, fd.name);
+            g_saved_game_list_66450c->Default_439410(&hdr);
+            int ok = g_saved_game_list_66450c->Load_439C90(&hdr, fd.name);
             if (hdr.valid_18 && ok)
             {
                 int len = strlen(fd.name) - 4;
@@ -241,7 +241,7 @@ void TRIBE_Screen_MP_Save_Game::Fill_5002D0()
 #ifndef MATCHED_NATIVE
 class T500410Who { public: char* Get_4A2060(); };
 class T500410Edit { public: void GetTrimmed_4B4400(char* buf, int len); void Set_4B3160(char* t); };
-class T500410Log { public: void M_4378C0(); };   // 0x4378C0 (empty) on g_664520
+class T500410Log { public: void M_4378C0(); };   // 0x4378C0 (empty) on g_comm_handler_664520
 extern "C" int __cdecl sub_5FCC68(const char* name);                   // _unlink
 extern void* __cdecl sub_5FCE01(const char* name, const char* mode);   // fopen
 extern int __cdecl sub_5FCD00(void* f);                                 // fclose
@@ -258,14 +258,14 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
     {
         if (WHO500410->Get_4A2060() && !strcmp(WHO500410->Get_4A2060(), "Cancel Dialog"))
         {
-            g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
             if (!code)
             {
-                if (g_6645c4->GetB44_421730())
+                if (g_game_6645c4->GetB44_421730())
                     ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", "c:\\", (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
                 else
                 {
-                    char* dir = g_6645c4->progInfo_24->dir_c3f;
+                    char* dir = g_game_6645c4->progInfo_24->dir_c3f;
                     ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s.mgs", dir, (char*)game_list_7ec->GetCurLineValueThunk_4BCE80());
                 }
                 sub_5FCC68(buf);
@@ -298,16 +298,16 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
                 return 1;
             }
             ((Sprintf1_500410)sub_5FCE14)(file_800, "%s.mgs", nm);
-            if (g_6645c4->GetB44_421730())
+            if (g_game_6645c4->GetB44_421730())
                 ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", "c:\\", file_800);
             else
-                ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", g_6645c4->progInfo_24->dir_c3f, file_800);
+                ((Sprintf2_500410)sub_5FCE14)(buf, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, file_800);
             void* f = sub_5FCE01(buf, "rb");
             if (!f)
             {
-                g_664520->IssueSave_432A60(file_800, save_arg_a0c);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+                g_comm_handler_664520->IssueSave_432A60(file_800, save_arg_a0c);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Multiplayer Save Game Screen");
             }
             else
             {
@@ -318,16 +318,16 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
         }
         if ((who == cancel_btn_7f8 && code == 1) || (who == name_edit_7e8 && code == 1))
         {
-            if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-            g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
-            ((T500410Log*)g_664520)->M_4378C0();
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+            ((T500410Log*)g_comm_handler_664520)->M_4378C0();
             return 1;
         }
         if (WHO500410->Get_4A2060() && !strcmp(WHO500410->Get_4A2060(), "OKDialog"))
         {
-            g_66EA48.DestroyPanel_49F960("OKDialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("OKDialog");
             SetCurrChild_4A1DD0(name_edit_7e8);
             return 1;
         }
@@ -335,13 +335,13 @@ int TRIBE_Screen_MP_Save_Game::Notify_500410(TPanel* who, int code, int a3, int 
         {
             if (!code)
             {
-                g_66EA48.DestroyPanel_49F960("YesNoDialog");
-                g_664520->IssueSave_432A60(file_800, save_arg_a0c);
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Multiplayer Save Game Screen");
+                g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
+                g_comm_handler_664520->IssueSave_432A60(file_800, save_arg_a0c);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Multiplayer Save Game Screen");
                 return 1;
             }
-            g_66EA48.DestroyPanel_49F960("YesNoDialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
             SetCurrChild_4A1DD0(name_edit_7e8);
             return 1;
         }

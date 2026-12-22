@@ -581,6 +581,6 @@ public:
     }
 };
 
-// The global 0x664520 holds this object (0x41DF9A: g_664520 = app+0x1B0).
+// The global 0x664520 holds this object (0x41DF9A: g_comm_handler_664520 = app+0x1B0).
 // 0x66451C itself holds the registry object (app+0x1D4, 0x41BB96).
-extern TCommunications_Handler* g_664520;
+extern TCommunications_Handler* g_comm_handler_664520;

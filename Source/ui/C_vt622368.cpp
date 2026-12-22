@@ -63,24 +63,24 @@ void RGE_Player::SetState_4AACE0(char a1)
     if (a1 != 2)
         goto done;
     if (!guard) {
-        g_6645c4->Notify_40(6, player_id, 0, 0, 0);
+        g_game_6645c4->Notify_40(6, player_id, 0, 0, 0);
         for (int i = 0; i < 9; i++) {
-            if (g_6645c4->Get_422210(i) == player_id) {
-                g_6645c4->array_1095[i] = 1;
-                if (g_6645c4->Get9AA_4217C0() && i == g_6645c4->M_422440()) {
-                    g_6645c4->M_421C70(1);
-                    g_6645c4->M_421C90(0);
-                    S4AACE0ObjVT* s = (S4AACE0ObjVT*)g_6645c4->slot_011();
+            if (g_game_6645c4->Get_422210(i) == player_id) {
+                g_game_6645c4->array_1095[i] = 1;
+                if (g_game_6645c4->Get9AA_4217C0() && i == g_game_6645c4->M_422440()) {
+                    g_game_6645c4->M_421C70(1);
+                    g_game_6645c4->M_421C90(0);
+                    S4AACE0ObjVT* s = (S4AACE0ObjVT*)g_game_6645c4->slot_011();
                     if (s)
                         s->V20(2);
-                    s = (S4AACE0ObjVT*)g_6645c4->slot_012();
+                    s = (S4AACE0ObjVT*)g_game_6645c4->slot_012();
                     if (s)
                         s->V20(2);
                 }
             }
         }
     }
-    if (!g_6645c4->Get9A9_4217B0() && world_8c->world_time_10 <= 0xea60)
+    if (!g_game_6645c4->Get9A9_4217B0() && world_8c->world_time_10 <= 0xea60)
         goto done;
     if (!list_78)
         goto done;
@@ -1436,8 +1436,8 @@ bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
     *outCount = found;
     return true;
 }
-extern S622368View* g_66db7c;
-extern TRIBE_Game* g_6645c4;
+extern S622368View* g_mouse_pointer_66db7c;
+extern TRIBE_Game* g_game_6645c4;
 
 // 0x4AAE60 — flag the +0xA3 guard, reset through the +4 vtable slot, and when
 // the guard was previously clear notify game message 5 with the player and arg.
@@ -1448,7 +1448,7 @@ void RGE_Player::M_4AAE60(int a1)
     b_a3 = 1;
     this->SetState_4AACE0(2);
     if (old == 0)
-        g_6645c4->Notify_40(5, player_id, a1, 0, 0);
+        g_game_6645c4->Notify_40(5, player_id, a1, 0, 0);
 }
 
 MATCH_FUNC(0x4AAEA0)
@@ -1628,20 +1628,20 @@ void RGE_Player::Load_4AB2C0(int fd, int* players, float a3)
     sub_4BE980(fd, &view_170, 2);
     sub_4BE980(fd, &view_172, 2);
     int flag = 0;
-    if (g_6645c4->gameMode_1D8 != 7) {
+    if (g_game_6645c4->gameMode_1D8 != 7) {
         i = 1;
         while (i < 9) {
-            if (g_6645c4->Get_422210(i) == player_id) {
-                if (g_664520->PlayerState_42D580(i) == 2)
+            if (g_game_6645c4->Get_422210(i) == player_id) {
+                if (g_comm_handler_664520->PlayerState_42D580(i) == 2)
                     goto found;
-                if (g_664520->PlayerState_42D580(i) == 4)
+                if (g_comm_handler_664520->PlayerState_42D580(i) == 4)
                     goto found;
             }
             i++;
         }
         goto after;
     found:
-        if (g_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
+        if (g_game_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
             flag = 1;
     after:;
     }
@@ -1779,20 +1779,20 @@ void RGE_Player::LoadGated_4AB660(int fd, short* players, float a3)
     sub_4BE980(fd, &view_170, 2);
     sub_4BE980(fd, &view_172, 2);
     int flag = 0;
-    if (g_6645c4->gameMode_1D8 != 7) {
+    if (g_game_6645c4->gameMode_1D8 != 7) {
         int i = 1;
         while (i < 9) {
-            if (g_6645c4->Get_422210(i) == player_id) {
-                if (g_664520->PlayerState_42D580(i) == 2)
+            if (g_game_6645c4->Get_422210(i) == player_id) {
+                if (g_comm_handler_664520->PlayerState_42D580(i) == 2)
                     goto found;
-                if (g_664520->PlayerState_42D580(i) == 4)
+                if (g_comm_handler_664520->PlayerState_42D580(i) == 4)
                     goto found;
             }
             i++;
         }
         goto after;
     found:
-        if (g_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
+        if (g_game_6645c4->GetIndexed9C0_421A00(i - 1) > 1)
             flag = 1;
     after:;
     }
@@ -2049,8 +2049,8 @@ void RGE_Player::M_4AC420(short id, int v)
 MATCH_FUNC(0x4AC440)
 void RGE_Player::M_4AC440()
 {
-    if (g_66db7c)
-        g_66db7c->Poll_48B5B0();
+    if (g_mouse_pointer_66db7c)
+        g_mouse_pointer_66db7c->Poll_48B5B0();
     Step_4AEE80();
     field_10 = 0;
     list_78->SweepDead_49A6A0();
@@ -2066,8 +2066,8 @@ void RGE_Player::M_4AC440()
 MATCH_FUNC(0x4AC4B0)
 void RGE_Player::M_4AC4B0()
 {
-    if (g_66db7c)
-        g_66db7c->Poll_48B5B0();
+    if (g_mouse_pointer_66db7c)
+        g_mouse_pointer_66db7c->Poll_48B5B0();
     list_80->SweepDead_49A6A0();
     field_90->Update_45DB50();
 }

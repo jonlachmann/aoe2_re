@@ -4,7 +4,7 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 #include "sim/C_cluster_520CE0.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern "C" int __cdecl Strncmp_5FF7F0(const char* a, const char* b, unsigned int n);
 extern "C" char* __cdecl Hook_5FCB40(char* dst, char* src, int n);
@@ -54,10 +54,10 @@ void C_cluster_4B7720::M_4B6C60(int state, char* text, unsigned char color, unsi
         if (this->parent_40)
             this->parent_40->SetRedraw_20(1);
         if (a10 > -1)
-            g_6645c4->PlaySound_4222C0(a10, 0, 0);
+            g_game_6645c4->PlaySound_4222C0(a10, 0, 0);
         if (!a9)
             return;
-        TSound_Driver* snd = g_6645c4->soundManager_90;
+        TSound_Driver* snd = g_game_6645c4->soundManager_90;
         if (!snd)
             return;
         sub_5FCE14(buf, "scenario\\%s.mp3", a9);
@@ -162,7 +162,7 @@ void C_cluster_4B7720::Hide_4B70F0()
     field_370 = 0;
     if (soundId_384 != -1)
     {
-        TSound_Driver* o = g_6645c4->soundManager_90;
+        TSound_Driver* o = g_game_6645c4->soundManager_90;
         if (o != 0)
             o->Release_521470(soundId_384);
         soundId_384 = -1;
@@ -231,9 +231,9 @@ void C_cluster_4B7720::Draw_4B7170()
             unsigned long shadow;
             if (playerColors_318)
             {
-                GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), color_314, 1, pe);
+                GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), color_314, 1, pe);
                 color = RGB_4B7170(pe[0], pe[1], pe[2]);
-                GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
+                GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
                 shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
             }
             else
@@ -297,7 +297,7 @@ void C_cluster_4B7720::Draw_4B7170()
 // 0x4B7650 — pnl_msg vtable slot +0x4C (idle tick). While the panel is
 // active (+0x6C, +0x2FC) with no pending id and in state 1/3/4, fire 0x4B70F0
 // once the +0x300/+0x304 timer expires. With a pending id at +0x384, poll the
-// g_6645C4+0x90 object once per second: if 0x5217F0 rejects the id, release
+// g_game_6645c4+0x90 object once per second: if 0x5217F0 rejects the id, release
 // it through 0x521470 and clear it; a cleared id runs 0x4B7730.
 MATCH_FUNC(0x4B7650)
 int C_cluster_4B7720::Tick_4B7650()
@@ -317,7 +317,7 @@ int C_cluster_4B7720::Tick_4B7650()
         if (t - lastPoll_388 >= 1000)
         {
             lastPoll_388 = t;
-            TSound_Driver* o = g_6645c4->soundManager_90;
+            TSound_Driver* o = g_game_6645c4->soundManager_90;
             if (o != 0)
             {
                 if (o->IsPlaying_5217F0(soundId_384) != 0)
@@ -453,9 +453,9 @@ int C_cluster_4B7720::RenderToImageBuffer_4B7850()
     unsigned long shadow;
     if (playerColors_318)
     {
-        GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), color_314, 1, pe);
+        GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), color_314, 1, pe);
         color = RGB_4B7170(pe[0], pe[1], pe[2]);
-        GetPaletteEntries(*(void**)((char*)g_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
+        GetPaletteEntries(*(void**)((char*)g_game_6645c4->drawSystem_68 + 8), shadow_315, 1, pe);
         shadow = RGB_4B7170(pe[0], pe[1], pe[2]);
     }
     else

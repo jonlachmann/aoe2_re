@@ -520,7 +520,7 @@ class T5E5CF0Path1C { public: char* M_464FD0(); };
 #include "types/ui/C_cluster_4A5CE0.h"
 #include "ui/C_cluster_49F630.hpp"
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_664530;
 extern int g_64d4b8;
 extern int g_664570;
@@ -528,7 +528,7 @@ extern int g_7726b4;
 extern int g_7726b8;
 extern void* g_7726bc;
 extern unsigned g_7726c0;
-extern T5E5CF0Obj7DB* g_66db7c;
+extern T5E5CF0Obj7DB* g_mouse_pointer_66db7c;
 
 // ---- world loaders / helpers (0x5E3E70..0x5E5CB0) ----
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
@@ -1209,8 +1209,8 @@ class T5E48C0Game { public: void M_5BCA60(int a, char b, char c); };
 #include "types/game/C_cluster_42E2F0.h"
 class T5E48C0Obstr { public: void Terrain_49B5E0(); };
 class TCommunications_Handler;
-extern TCommunications_Handler* g_664520;
-extern int g_66db74;
+extern TCommunications_Handler* g_comm_handler_664520;
+extern int g_object_manager_66db74;
 MATCH_FUNC(0x5E48C0)
 char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
 {
@@ -1260,11 +1260,11 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
     if (g_6611fc >= 9.43f) {
         if (field_c4 >= 0) {
             field_c4--;
-            g_6645c4->SelectProfiles_41CF10(field_c4, field_c8, field_cc);
-            ((T5E48C0Game*)g_6645c4)->M_5BCA60(opt, opt_b, opt_c);
-            g_6645c4->Set9D4_421AB0(1);
+            g_game_6645c4->SelectProfiles_41CF10(field_c4, field_c8, field_cc);
+            ((T5E48C0Game*)g_game_6645c4)->M_5BCA60(opt, opt_b, opt_c);
+            g_game_6645c4->Set9D4_421AB0(1);
         } else
-            g_6645c4->Set9D4_421AB0(0);
+            g_game_6645c4->Set9D4_421AB0(0);
     }
     rge_read_4BE980(fd, &turn_player_d0, 4);
     for (i = 0; i < 9; i++)
@@ -1296,7 +1296,7 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
     if (g_6611fc >= 7.16f) {
         rge_read_4BE980(fd, &field_194, 4);
         if (field_194 != -1)
-            g_6645c4->Set9BE_421C20(field_194);
+            g_game_6645c4->Set9BE_421C20(field_194);
     } else
         field_194 = -1;
     if (g_6611fc >= 10.23f)
@@ -1304,9 +1304,9 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
     else
         field_198 = 0;
     if (field_198)
-        g_6645c4->SetCA_421D00();
+        g_game_6645c4->SetCA_421D00();
     else
-        g_6645c4->ClearCA_421D40();
+        g_game_6645c4->ClearCA_421D40();
     if (g_6611fc >= 11.32f) {
         for (i = 0; i < 9; i++) {
             int v;
@@ -1319,10 +1319,10 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
             if (len > 0)
                 rge_read_4BE980(fd, name, len);
             name[len] = 0;
-            if (g_6645c4->Get9A9_4217B0()) {
-                g_6645c4->Set_422220(i, v);
-                g_664520->SetName_42E360(i, name);
-                g_664520->SetPlayerState_42D5B0(i, st);
+            if (g_game_6645c4->Get9A9_4217B0()) {
+                g_game_6645c4->Set_422220(i, v);
+                g_comm_handler_664520->SetName_42E360(i, name);
+                g_comm_handler_664520->SetPlayerState_42D5B0(i, st);
             }
         }
     }
@@ -1330,14 +1330,14 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
         for (i = 0; i < 9; i++) {
             int b;
             rge_read_4BE980(fd, &b, 4);
-            if (g_6645c4->Get9A9_4217B0())
-                g_6645c4->array_1095[i] = (unsigned char)b;
+            if (g_game_6645c4->Get9A9_4217B0())
+                g_game_6645c4->array_1095[i] = (unsigned char)b;
         }
     }
     if (g_6611fc >= 11.36f) {
         int v2;
         rge_read_4BE980(fd, &v2, 4);
-        g_6645c4->Set9B3_421B90(v2);
+        g_game_6645c4->Set9B3_421B90(v2);
     }
     if (g_6611fc >= 11.38f)
         sim_68->Load_43A4E0(fd);
@@ -1356,7 +1356,7 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
     next_path_id_1d4 = mx + 1;
     LoadEffects_5EAEA0(fd);
     game_state_29 = state;
-    ((T5E48C0Obstr*)g_66db74)->Terrain_49B5E0();
+    ((T5E48C0Obstr*)g_object_manager_66db74)->Terrain_49B5E0();
     return 1;
 }
 
@@ -1398,12 +1398,12 @@ unsigned char RGE_Game_World::Load_5E4E80(char* name, int mode)
     memset(g_772680, 0, sizeof(g_772680));
     Shutdown_0cc();
     if (mode == 5) {
-        if (g_6645c4->GetB44_421730())
+        if (g_game_6645c4->GetB44_421730())
             sprintf_5FCE14(path, "c:\\%s", name);
         else
-            sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
+            sprintf_5FCE14(path, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
     } else
-        sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_b3a, name);
+        sprintf_5FCE14(path, "%s%s", g_game_6645c4->progInfo_24->dir_b3a, name);
     int fd = open_4BE760(path, 0x8000);
     if (fd == -1)
         goto fail;
@@ -1426,7 +1426,7 @@ unsigned char RGE_Game_World::Load_5E4E80(char* name, int mode)
         autosave_n_184++;
         sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
                        autosave_n_184);
-        sprintf_5FCE14(next, "%s%s", g_6645c4->progInfo_24->dir_b3a, autosave_120);
+        sprintf_5FCE14(next, "%s%s", g_game_6645c4->progInfo_24->dir_b3a, autosave_120);
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
     if (mode == 3) {
@@ -1548,7 +1548,7 @@ void RGE_Game_World::DefaultColors_5E53F0()
 struct T5E5450Game { char pad_00[0x44]; int seed_44; char pad_48[4]; int seed_4c; };
 #include "types/ui/C_cluster_4AD450.h"
 class T5E5450Obstr { public: void Terrain_49B5E0(); };
-extern int g_66db74;
+extern int g_object_manager_66db74;
 #pragma intrinsic(memset)
 MATCH_FUNC(0x5E5450)
 char RGE_Game_World::Start_5E5450(int a1, int a2)
@@ -1567,23 +1567,23 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
     int a;
     int b;
     g_7726b8 = 0;
-    g_6645c4->Hook_41F730(0, 0);
+    g_game_6645c4->Hook_41F730(0, 0);
     ClearPaths_5EADE0();
     ClearEffects_5EAF10();
     player_index_11c = -1;
     memset(g_772680, 0, sizeof(g_772680));
     Shutdown_0cc();
     game_state_29 = 3;
-    field_198 = g_6645c4->GetCA_421D60();
+    field_198 = g_game_6645c4->GetCA_421D60();
     curr_player_94 = (short)a2;
-    if (g_6645c4->Get9AA_4217C0())
+    if (g_game_6645c4->Get9AA_4217C0())
         random_seed_90 = sim_68->path_25c0->GetRandomSeed_42D440();
-    else if (((T5E5450Game*)g_6645c4)->seed_44 != -1)
-        random_seed_90 = ((T5E5450Game*)g_6645c4)->seed_44;
+    else if (((T5E5450Game*)g_game_6645c4)->seed_44 != -1)
+        random_seed_90 = ((T5E5450Game*)g_game_6645c4)->seed_44;
     else
         random_seed_90 = rand_5FCA45();
     srand_5FCA3B(random_seed_90);
-    ((T5E5450Game*)g_6645c4)->seed_4c = random_seed_90;
+    ((T5E5450Game*)g_game_6645c4)->seed_4c = random_seed_90;
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "World: new_game (rand=%d)", random_seed_90);
     player_count_48 = setup->color_count_294 + 1;
@@ -1598,22 +1598,22 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
     InitPlayers_068(setup);
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: after_players (rand=%d)", random_seed_90);
-    if (g_6645c4->IsZero928_421770() ||
-        (g_6645c4->Get928_421760() &&
-         (g_6645c4->Get9AA_4217C0() || (g_6645c4->Get9B4_421850() && !g_6645c4->Get9D4_421780())))) {
+    if (g_game_6645c4->IsZero928_421770() ||
+        (g_game_6645c4->Get928_421760() &&
+         (g_game_6645c4->Get9AA_4217C0() || (g_game_6645c4->Get9B4_421850() && !g_game_6645c4->Get9D4_421780())))) {
         any = 0;
         for (i = 1; i < 9; i++) {
             st = sim_68->path_25c0->PlayerState_42D580(i);
             if (st == 2 || st == 4) {
-                team = g_6645c4->GetIndexed9C0_421A00(i - 1);
+                team = g_game_6645c4->GetIndexed9C0_421A00(i - 1);
                 if (st == 2 || team > 1) {
                     any = 1;
                     if (team > 1) {
                         for (j = 1; j < 9; j++) {
                             st = sim_68->path_25c0->PlayerState_42D580(j);
-                            if ((st == 2 || st == 4) && g_6645c4->GetIndexed9C0_421A00(j - 1) == team) {
-                                a = g_6645c4->Get_422210(i);
-                                b = g_6645c4->Get_422210(j);
+                            if ((st == 2 || st == 4) && g_game_6645c4->GetIndexed9C0_421A00(j - 1) == team) {
+                                a = g_game_6645c4->Get_422210(i);
+                                b = g_game_6645c4->Get_422210(j);
                                 if (a != b && a > 0 && b > 0) {
                                     players_4c[a]->SetDiplomacy_4AD450(b, 0);
                                     players_4c[a]->ResetStance_4AD420(1);
@@ -1626,13 +1626,13 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
         }
         if (any) {
             for (i = 1; i < 9; i++) {
-                if (sim_68->path_25c0->PlayerState_42D580(i) == 4 && g_6645c4->GetIndexed9C0_421A00(i - 1) <= 1) {
+                if (sim_68->path_25c0->PlayerState_42D580(i) == 4 && g_game_6645c4->GetIndexed9C0_421A00(i - 1) <= 1) {
                     for (j = 1; j < 9; j++) {
                         st = sim_68->path_25c0->PlayerState_42D580(j);
-                        a = g_6645c4->Get_422210(i);
-                        b = g_6645c4->Get_422210(j);
+                        a = g_game_6645c4->Get_422210(i);
+                        b = g_game_6645c4->Get_422210(j);
                         if ((st == 4 || st == 2) && a != b && a > 0 && b > 0 && st == 4 &&
-                            g_6645c4->GetIndexed9C0_421A00(j - 1) <= 1) {
+                            g_game_6645c4->GetIndexed9C0_421A00(j - 1) <= 1) {
                             players_4c[a]->SetDiplomacy_4AD450(b, 0);
                             players_4c[a]->ResetStance_4AD420(1);
                         }
@@ -1645,10 +1645,10 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
     old_world_time_14 = 0;
     world_time_delta_18 = 0;
     last_tick_20 = 0;
-    if (g_6645c4->Get9AA_4217C0())
-        game_speed_24 = g_6645c4->Get9CC_421D20();
+    if (g_game_6645c4->Get9AA_4217C0())
+        game_speed_24 = g_game_6645c4->Get9CC_421D20();
     else
-        game_speed_24 = g_6645c4->Get108C_421D10();
+        game_speed_24 = g_game_6645c4->Get108C_421D10();
     resync_28 = 0;
     delta_sec_a8 = 0;
     char r;
@@ -1670,7 +1670,7 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
         game_state_29 = 0;
     random_seed_90 = rand_5FCA45();
     ((TWorldLogFn)sub_4378C0)(g_669558, "  World: end_of_new_game (rand=%d)", random_seed_90);
-    g_6645c4->GetString_41C920(0x277b, ai, 0x100);
+    g_game_6645c4->GetString_41C920(0x277b, ai, 0x100);
     if (gen == 1) {
         for (i = 1; i < player_count_48; i++) {
             if (players_4c[i])
@@ -1683,10 +1683,10 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
         autosave_n_184++;
         sprintf_5FCE14(autosave_120, "Auto-save %2d-%2d-%2d %d.gam", tm[4], tm[3], tm[5],
                        autosave_n_184);
-        sprintf_5FCE14(next, "%s%s", g_6645c4->progInfo_24->dir_b3a, autosave_120);
+        sprintf_5FCE14(next, "%s%s", g_game_6645c4->progInfo_24->dir_b3a, autosave_120);
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
-    ((T5E5450Obstr*)g_66db74)->Terrain_49B5E0();
+    ((T5E5450Obstr*)g_object_manager_66db74)->Terrain_49B5E0();
     return r;
 }
 #pragma function(memset)
@@ -1825,7 +1825,7 @@ char RGE_Game_World::Update_5E5CF0()
     scaled_ms_118 = (int)(base_ms_114 * game_speed_24);
     unsigned t0 = timeGetTime();
     turn = sim_68->path_25c0->StartTurn_426740(world_time_10);
-    g_6645c4->Add_41C800(0xe, timeGetTime() - t0);
+    g_game_6645c4->Add_41C800(0xe, timeGetTime() - t0);
     if (turn == 0 && g_664530 == 0)
     {
         world_time_delta_18 = 0;
@@ -1882,7 +1882,7 @@ char RGE_Game_World::Update_5E5CF0()
         }
         if (res != 1)
         {
-            C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             if (chat)
                 chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
             game_0c->comm_1610->CloseRecord_4241B0();
@@ -1891,7 +1891,7 @@ char RGE_Game_World::Update_5E5CF0()
         i = curr_player_94;
         if (comm->M_424A60(players_4c[i]->view_x_168, players_4c[i]->view_y_16c, i) != 1)
         {
-            C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+            C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             if (chat)
                 chat->MessageBoxId_4A5CE0(0x2333, 0, 0x1c2, 0x64, 1);
             game_0c->comm_1610->CloseRecord_4241B0();
@@ -1910,7 +1910,7 @@ char RGE_Game_World::Update_5E5CF0()
         if (stop_time_1f0 > 0 && world_time_10 >= stop_time_1f0)
         {
             stop_time_1f0 = 0;
-            g_6645c4->M_41F710();
+            g_game_6645c4->M_41F710();
             return game_state_29;
         }
         if (game_0c->comm_1610->field_548 != 0)
@@ -1934,12 +1934,12 @@ char RGE_Game_World::Update_5E5CF0()
         {
             if (res == 3)
             {
-                g_6645c4->M_41F710();
-                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+                g_game_6645c4->M_41F710();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (chat)
                 {
                     char text[500];
-                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetStringStatic_020(0x2335), world_time_10);
+                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_game_6645c4->GetStringStatic_020(0x2335), world_time_10);
                     chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
                 game_0c->comm_1610->ClosePlayback_4242F0();
@@ -1947,12 +1947,12 @@ char RGE_Game_World::Update_5E5CF0()
             }
             if (res == 2)
             {
-                g_6645c4->M_41F710();
-                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+                g_game_6645c4->M_41F710();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (chat)
                 {
                     char text[500];
-                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetStringStatic_020(0x2336), world_time_10);
+                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_game_6645c4->GetStringStatic_020(0x2336), world_time_10);
                     chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
                 game_0c->comm_1610->ClosePlayback_4242F0();
@@ -1965,8 +1965,8 @@ char RGE_Game_World::Update_5E5CF0()
             }
             if (res != 4)
             {
-                g_6645c4->M_41F710();
-                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+                g_game_6645c4->M_41F710();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (chat)
                     chat->MessageBoxId_4A5CE0(0x2334, 0, 0x1c2, 0x64, 1);
                 game_0c->comm_1610->ClosePlayback_4242F0();
@@ -1982,12 +1982,12 @@ char RGE_Game_World::Update_5E5CF0()
         {
             if (res == 2)
             {
-                g_6645c4->M_41F710();
-                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_66EA48.GetCurrentPanel_49F620();
+                g_game_6645c4->M_41F710();
+                C_cluster_4A5CE0* chat = (C_cluster_4A5CE0*)g_panel_system_66ea48.GetCurrentPanel_49F620();
                 if (chat)
                 {
                     char text[500];
-                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_6645c4->GetStringStatic_020(0x2336), world_time_10);
+                    sprintf_5FCE14(text, "%s - worldtime: %ld", g_game_6645c4->GetStringStatic_020(0x2336), world_time_10);
                     chat->MessageBox_4A5D40(text, 0, 0x1c2, 0x64, 1);
                 }
                 game_0c->comm_1610->ClosePlayback_4242F0();
@@ -2015,7 +2015,7 @@ char RGE_Game_World::Update_5E5CF0()
         RGE_Player** cur = &players_4c[curr_player_94];
         view_x_98 = (*cur)->view_x_168;
         view_y_9c = (*cur)->view_y_16c;
-        tile_scale_a0 = (float)map_34->halfTileX_8eb4 * 2000.0f / g_6645c4->drawSystem_68->width_2c;
+        tile_scale_a0 = (float)map_34->halfTileX_8eb4 * 2000.0f / g_game_6645c4->drawSystem_68->width_2c;
         delta_sec_a8 = world_time_delta_18 * 0.001f;
         sim_68->Poll_43A720();
         obj_6c->M_4CEDE0();
@@ -2083,8 +2083,8 @@ char RGE_Game_World::Update_5E5CF0()
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
                 players_4c[i]->obj_94->Refresh_437030();
-        if (g_66db7c)
-            g_66db7c->Poll_48B5B0();
+        if (g_mouse_pointer_66db7c)
+            g_mouse_pointer_66db7c->Poll_48B5B0();
         int seed = rand_5FCA45();
         for (i = 0; i < player_count_48; i++)
             if (players_4c[i])
@@ -2110,7 +2110,7 @@ char RGE_Game_World::Update_5E5CF0()
             if (f == 0)
             {
                 char path[500];
-                sprintf_5FCE14(path, "AILog\\%s.log", g_6645c4->playerProfile_1C->Other_464FD0());
+                sprintf_5FCE14(path, "AILog\\%s.log", g_game_6645c4->playerProfile_1C->Other_464FD0());
                 f = fopen_5FCE01(path, "a");
                 g_7726bc = f;
                 if (f == 0)
@@ -2162,7 +2162,7 @@ char RGE_Game_World::Update_5E5CF0()
         fclose_5FCD00(g_7726bc);
         g_7726bc = 0;
     }
-    if (g_6645c4->Get9A9_4217B0() && g_6645c4->autoSave_B4C)
+    if (g_game_6645c4->Get9A9_4217B0() && g_game_6645c4->autoSave_B4C)
     {
         timeout_188 -= real_elapsed;
         if (timeout_188 <= 0)
@@ -2177,10 +2177,10 @@ char RGE_Game_World::Update_5E5CF0()
 MATCH_FUNC(0x5E6850)
 void RGE_Game_World::Timeout_5E6850()
 {
-    g_6645c4->Hook_41F730(1, 0);
+    g_game_6645c4->Hook_41F730(1, 0);
     Save_0f0(autosave_120, 0, 0);
     timeout_188 = 300000;
-    g_6645c4->Hook_41F730(0, 0);
+    g_game_6645c4->Hook_41F730(0, 0);
 }
 
 // 0x5E68A0 / 0x5E68C0 — is it player id's turn (+0xD0); player id's clock
@@ -2244,9 +2244,9 @@ char RGE_Game_World::CheckGameOver_5E68E0()
         }
     }
     if (game_state_29 == 1 && field_c4 >= 0) {
-        if (g_6645c4->SelectProfiles_41CF10(field_c4, field_c8, field_cc)) {
+        if (g_game_6645c4->SelectProfiles_41CF10(field_c4, field_c8, field_cc)) {
             if (players_4c[curr_player_94]->b_a2 == 1) {
-                g_6645c4->M_41CF60();
+                g_game_6645c4->M_41CF60();
                 return game_state_29;
             }
         } else
@@ -2286,7 +2286,7 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
     sub_4BEBD0(fd, &player_count_48, 2);
     sub_4BEBD0(fd, &game_state_29, 1);
     srand_5FCA3B(seed);
-    if (g_6645c4->Get9D4_421780())
+    if (g_game_6645c4->Get9D4_421780())
         field_c4++;
     sub_4BEBD0(fd, &field_c4, 4);
     sub_4BEBD0(fd, &field_c8, 4);
@@ -2294,11 +2294,11 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
     int opt;
     char opt_b;
     char opt_c;
-    ((T5E6A70Game*)g_6645c4)->M_5BCAA0(&opt, &opt_b, &opt_c);
+    ((T5E6A70Game*)g_game_6645c4)->M_5BCAA0(&opt, &opt_b, &opt_c);
     sub_4BEBD0(fd, &opt, 4);
     sub_4BEBD0(fd, &opt_b, 1);
     sub_4BEBD0(fd, &opt_c, 1);
-    if (g_6645c4->Get9D4_421780())
+    if (g_game_6645c4->Get9D4_421780())
         field_c4--;
     sub_4BEBD0(fd, &turn_player_d0, 4);
     int i;
@@ -2319,13 +2319,13 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
         players_4c[i]->Call_4AC9F0(fd);
     obj_6c->Save_00c(fd);
     if (field_194 == -1)
-        field_194 = g_6645c4->Get9BE_4219E0();
+        field_194 = g_game_6645c4->Get9BE_4219E0();
     sub_4BEBD0(fd, &field_194, 4);
     sub_4BEBD0(fd, &field_198, 4);
     for (i = 0; i < 9; i++) {
-        int v = g_6645c4->Get_422210(i);
-        int state = g_664520->PlayerState_42D580(i);
-        char* name = (char*)g_664520->PlayerName_42DB70(i);
+        int v = g_game_6645c4->Get_422210(i);
+        int state = g_comm_handler_664520->PlayerState_42D580(i);
+        char* name = (char*)g_comm_handler_664520->PlayerName_42DB70(i);
         int len = 0;
         if (name)
             len = strlen(name);
@@ -2336,10 +2336,10 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
             sub_4BEBD0(fd, name, len);
     }
     for (i = 0; i < 9; i++) {
-        int b = g_6645c4->array_1095[i];
+        int b = g_game_6645c4->array_1095[i];
         sub_4BEBD0(fd, &b, 4);
     }
-    int v2 = g_6645c4->Get9B3_4219F0();
+    int v2 = g_game_6645c4->Get9B3_4219F0();
     sub_4BEBD0(fd, &v2, 4);
     sim_68->Save_43A450(fd);
     sub_4BEBD0(fd, &path_count_1d0, 4);
@@ -2354,7 +2354,7 @@ void RGE_Game_World::Save_5E6A70(int fd, int a2)
 // 11.5 and the world (slot +0x70). An I/O error (0x73FE40) deletes the file;
 // mode 1 then opens it for recording (0x424110).
 extern int g_73fe40;
-extern int g_66450c;
+extern int g_saved_game_list_66450c;
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);   // _open
 extern void __cdecl sub_4BE860(int fd);                          // _close
 extern int __cdecl sub_5FE04F(int fd, void* buf, int n);              // _write
@@ -2371,12 +2371,12 @@ char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
     if (a3)
         sprintf_5FCE14(path, "c:\\%s", name);
     else if (mode == 2) {
-        if (g_6645c4->GetB44_421730())
+        if (g_game_6645c4->GetB44_421730())
             sprintf_5FCE14(path, "c:\\%s", name);
         else
-            sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_c3f, name);
+            sprintf_5FCE14(path, "%s%s", g_game_6645c4->progInfo_24->dir_c3f, name);
     } else
-        sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_b3a, name);
+        sprintf_5FCE14(path, "%s%s", g_game_6645c4->progInfo_24->dir_b3a, name);
     int fd = sub_4BE7E0(path, 0x8309, 0x180);
     if (fd != -1) {
         g_73fe40 = 0;
@@ -2384,7 +2384,7 @@ char RGE_Game_World::Save_5E6E50(char* name, int mode, char a3)
         if (mode == 1 || mode == 7)
             sub_5FE04F(fd, &t, 4);
         if (mode == 2) {
-            ((T5E6E50Hdr*)g_66450c)->Default_439410(head);
+            ((T5E6E50Hdr*)g_saved_game_list_66450c)->Default_439410(head);
             sub_5FE04F(fd, head, 0xe48);
         }
         sub_4BEBD0(fd, (char*)"VER 9.3", 8);
@@ -2489,7 +2489,7 @@ MATCH_FUNC(0x5E7290)
 char RGE_Game_World::SaveFile_5E7290(char* name)
 {
     char path[300];
-    sprintf_5FCE14(path, "%s%s", (g_6645c4->progInfo_24->dir_d44), name);
+    sprintf_5FCE14(path, "%s%s", (g_game_6645c4->progInfo_24->dir_d44), name);
     int fd = sub_4BE7E0(path, 0x8301, 0x180);
     if (fd != -1) {
         Save_100(fd, name);
@@ -2556,7 +2556,7 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
     float hp;
     g_73fe40 = 0;
     sub_4BE950(fd, &g_661450, 4);
-    g_6645c4->Save_41CCC0(fd);
+    g_game_6645c4->Save_41CCC0(fd);
     sub_4BEBD0(fd, &next_id_80, 4);
     obj_6c->Save_00c(fd);
     map_34->SaveTiles_47D7E0(fd);
@@ -2674,7 +2674,7 @@ char RGE_Game_World::Load_5E7710(int a1, int a2)
     char path[300];
     g_7726b8 = 0;
     AssignColors_0bc((TWorldScen*)a2);
-    sprintf_5FCE14(path, "%s%s", g_6645c4->progInfo_24->dir_d44, (char*)a1);
+    sprintf_5FCE14(path, "%s%s", g_game_6645c4->progInfo_24->dir_d44, (char*)a1);
     if (a1) {
         int fd = sub_4BE760(path, 0x8000);
         if (fd != -1) {
@@ -2767,7 +2767,7 @@ char RGE_Game_World::Load_5E7A00(int a1)
     int ver;
     g_7726b8 = 0;
     AssignColors_0bc((TWorldScen*)a1);
-    int fd = ((T5E7A00Game*)g_6645c4)->M_421CC0();
+    int fd = ((T5E7A00Game*)g_game_6645c4)->M_421CC0();
     if (fd != -1) {
         sub_4BE920(fd, &ver, 4);
         if (ver == g_652acc)
@@ -2810,7 +2810,7 @@ char RGE_Game_World::Load_5E7A00(int a1)
             Load_0ac(fd, a1, ver);
         else
             goto fail;
-        g_6645c4->GetProfileIndices_41CED0(&field_c4, &field_c8, &field_cc);
+        g_game_6645c4->GetProfileIndices_41CED0(&field_c4, &field_c8, &field_cc);
         return 1;
     fail:
         sub_4BE860(fd);
@@ -4008,12 +4008,12 @@ int RGE_Game_World::FindObj_5EA2C0(int player, int type, int x, int y, int* coun
 // 0x5EA3A0 — +0x194 cached on first use (-1 = unset) from the game object's
 // +0x9BE (0x4219E0). Moved from C_view.cpp (world method: field +0x194 is
 // reset to -1 by 0x5E4660).
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x5EA3A0)
 int RGE_Game_World::Get194_5EA3A0()
 {
     if (field_194 == -1)
-        field_194 = g_6645c4->Get9BE_4219E0();
+        field_194 = g_game_6645c4->Get9BE_4219E0();
     return field_194;
 }
 
@@ -4307,10 +4307,10 @@ void RGE_Game_World::UpdateAllies_5EA9D0()
             }
         }
     }
-    T5EA9D0Obj* o = (T5EA9D0Obj*)g_6645c4->slot_011();
+    T5EA9D0Obj* o = (T5EA9D0Obj*)g_game_6645c4->slot_011();
     if (o)
         o->Refresh_20(2);
-    o = (T5EA9D0Obj*)g_6645c4->slot_012();
+    o = (T5EA9D0Obj*)g_game_6645c4->slot_012();
     if (o)
         o->Refresh_20(2);
 }

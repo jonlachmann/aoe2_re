@@ -65,9 +65,9 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     *(void**)this = &g_vt_624CD0;
     Init_4E9BD0();
     ReadButtonTable_4E9F80();
-    int camp = g_6645c4->Get_5B4560();
+    int camp = g_game_6645c4->Get_5B4560();
     sprintf(name, "cam%d", camp);
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, name, camp + 0xc44a, 1)) {
         field_dc = 1;
         return;
@@ -75,7 +75,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     SetupShadowArea_4A2D50(0);
     SetF8_4A3410(0x320, 0x258);
     f_874 = 0;
-    if (g_6645c4->Get_5B4560() == 8) {
+    if (g_game_6645c4->Get_5B4560() == 8) {
         if (!M_4A4570(this, &f_810, 0x2894a, 0x19, 4, 0x2ee, 0xc8, 1, 1, 0, 0))
             return;
         f_810->M_4BBA40(0);
@@ -94,7 +94,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     }
     f_80c = a4;
     int text;
-    if (g_6645c4->Get_5B4560() == 8 && !a4)
+    if (g_game_6645c4->Get_5B4560() == 8 && !a4)
         text = 0x2bf4;
     else
         text = 0x2bf3;
@@ -104,7 +104,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     b->hotkeyShift_2ac = 0;
     b->hotkeyCtrl_2b0 = 0;
     b->hotkeyAlt_2b4 = 0;
-    if (g_6645c4->Get_5B4560() != 8) {
+    if (g_game_6645c4->Get_5B4560() != 8) {
         if (!M_4A4570(this, &f_86c, 0x2bcf, 0x25a, 0x1a4, 0xbe, 0x14, 0, 0, 0, 0))
             return;
         if (!M_4A4ED0(this, &f_870, 0x82, 0x64, 0x25f, 0x1bc, 0x82, 0x18, 0xb))
@@ -115,12 +115,12 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
         f_870->AddString_4B2940(0x2bd2, 2);
         f_870->AddString_4B2940(0x2bd1, 1);
         f_870->AddString_4B2940(0x2bd0, 0);
-        int d = g_6645c4->Get_422320();
+        int d = g_game_6645c4->Get_422320();
         if (d < 0 || d > 4) {
             d = 3;
-            g_6645c4->Set_422330(3);
+            g_game_6645c4->Set_422330(3);
         }
-        g_6645c4->Set9BE_421C20(d);
+        g_game_6645c4->Set9BE_421C20(d);
         f_870->SelectByValue_4B2810(f_870->M_4B2A10(d));
     }
     if (!M_4A3D40(this, &f_868, 0x3ea, 0, 0, 0, 0, 0, -1, -1, 0))
@@ -137,7 +137,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     M_4A1FF0(list, n);
     SetCurrChild_4A1DD0(f_824);
     g_75ff40 = 0;
-    g_6645c4->SetByte_5BC9F0(3);
+    g_game_6645c4->SetByte_5BC9F0(3);
 }
 #endif
 
@@ -220,17 +220,17 @@ MATCH_FUNC(0x4E96A0)
 int TRIBE_Dialog_Game_Mission::Notify_4E96A0(TPanel* who, int code, int id1, int id2)
 {
     if (who == cancel_btn_824 && code == 1) {
-        if (g_6645c4->Get_5B4560() == 8 && !f_80c) {
-            g_6645c4->SetByte_5BC9F0(0);
-            g_6645c4->Hook_421E60();
+        if (g_game_6645c4->Get_5B4560() == 8 && !f_80c) {
+            g_game_6645c4->SetByte_5BC9F0(0);
+            g_game_6645c4->Hook_421E60();
             new T4E96A0Menu();
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
         } else {
-            g_6645c4->Hook_421E60();
+            g_game_6645c4->Hook_421E60();
             new T4E96A0Camp();
-            g_66EA48.SetCurrentPanel_49F770("Campaign Game Screen", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Campaign Game Screen", 0);
         }
-        g_66EA48.DestroyPanel_49F960("Game Mission Dialog");
+        g_panel_system_66ea48.DestroyPanel_49F960("Game Mission Dialog");
         return 1;
     }
     if (who == start_btn_820 && code == 1) {
@@ -238,14 +238,14 @@ int TRIBE_Dialog_Game_Mission::Notify_4E96A0(TPanel* who, int code, int id1, int
         return 1;
     }
     if (who == quit_btn_868 && code == 1) {
-        g_6645c4->SetByte_5BC9F0(0);
-        g_6645c4->M_41F5F0();
+        g_game_6645c4->SetByte_5BC9F0(0);
+        g_game_6645c4->M_41F5F0();
         return 1;
     }
     if (who && (code == 1 || code == 7) && (unsigned)id1 >= 0x65 && (unsigned)id1 <= 0x6c) {
         int idx = id1 - 0x65;
-        g_6645c4->SetInt_5B4530(1);
-        g_6645c4->SetByte_5B4570((unsigned char)(idx + 1));
+        g_game_6645c4->SetInt_5B4530(1);
+        g_game_6645c4->SetByte_5B4570((unsigned char)(idx + 1));
         scen_7e4 = idx + 1;
         StartScenario_4E98A0();
         return 1;
@@ -276,37 +276,37 @@ void TRIBE_Dialog_Game_Mission::StartScenario_4E98A0()
 {
     int i;
     int n;
-    RGE_Game_Info* list = g_6645c4->playerProfile_1C;
-    list->SelectScenario_464DE0(g_6645c4->Get_5B4580() - 1, 1);
-    g_6645c4->playerProfile_1C->GetScenario_464F50();
-    g_6645c4->Set928_421A60(1);
-    g_6645c4->Set9D4_421AB0(1);
-    g_6645c4->Set9D8_421AC0(0);
-    g_6645c4->Set_5BAF70(0, 0);
+    RGE_Game_Info* list = g_game_6645c4->playerProfile_1C;
+    list->SelectScenario_464DE0(g_game_6645c4->Get_5B4580() - 1, 1);
+    g_game_6645c4->playerProfile_1C->GetScenario_464F50();
+    g_game_6645c4->Set928_421A60(1);
+    g_game_6645c4->Set9D4_421AB0(1);
+    g_game_6645c4->Set9D8_421AC0(0);
+    g_game_6645c4->Set_5BAF70(0, 0);
     if (difficulty_870)
     {
-        g_6645c4->Set9BE_421C20(((TDropDownPanel*)difficulty_870)->M_4B2A90());
-        g_6645c4->Set_422330(((TDropDownPanel*)difficulty_870)->M_4B2A90());
+        g_game_6645c4->Set9BE_421C20(((TDropDownPanel*)difficulty_870)->M_4B2A90());
+        g_game_6645c4->Set_422330(((TDropDownPanel*)difficulty_870)->M_4B2A90());
     }
-    g_6645c4->SetByte_5BB1E0(0);
-    g_6645c4->SetByte_5BB210(0);
-    g_6645c4->SetInt_5BAF20(1);
-    g_6645c4->SetInt_5BAF40(1);
-    g_6645c4->SetInt_5BAD60(0);
-    g_6645c4->Set9B1_421B70(1);
-    g_6645c4->Set9AE_421B40(1);
-    g_6645c4->SetByte_5BB190(0);
-    g_6645c4->SetByte_5BB180(0);
-    g_6645c4->SetByte_5BB170(1);
-    g_6645c4->SetByte_5BB1A0(0);
-    g_6645c4->SetInt_5BB1B0(0);
-    g_6645c4->SetInt_5BB1C0(0);
-    g_6645c4->SetByte_5BB1D0(0);
-    g_6645c4->SetByte_5BC9F0(3);
-    g_6645c4->SetByte_5BB200(0x4b);
+    g_game_6645c4->SetByte_5BB1E0(0);
+    g_game_6645c4->SetByte_5BB210(0);
+    g_game_6645c4->SetInt_5BAF20(1);
+    g_game_6645c4->SetInt_5BAF40(1);
+    g_game_6645c4->SetInt_5BAD60(0);
+    g_game_6645c4->Set9B1_421B70(1);
+    g_game_6645c4->Set9AE_421B40(1);
+    g_game_6645c4->SetByte_5BB190(0);
+    g_game_6645c4->SetByte_5BB180(0);
+    g_game_6645c4->SetByte_5BB170(1);
+    g_game_6645c4->SetByte_5BB1A0(0);
+    g_game_6645c4->SetInt_5BB1B0(0);
+    g_game_6645c4->SetInt_5BB1C0(0);
+    g_game_6645c4->SetByte_5BB1D0(0);
+    g_game_6645c4->SetByte_5BC9F0(3);
+    g_game_6645c4->SetByte_5BB200(0x4b);
     int human = -1;
     int humanId = 0;
-    C_cluster_4CED80* info = (C_cluster_4CED80*)g_6645c4->LoadGame_41CB00(0, 1);
+    C_cluster_4CED80* info = (C_cluster_4CED80*)g_game_6645c4->LoadGame_41CB00(0, 1);
     if (!info)
     {
         MessageBoxId_4A5CE0(0x9ca, 0, 0x1c2, 0x64, 1);
@@ -317,9 +317,9 @@ void TRIBE_Dialog_Game_Mission::StartScenario_4E98A0()
     {
         if (info->Get_4CEDC0(i))
         {
-            g_6645c4->SetInt_5BAFD0(n, i);
-            g_6645c4->Set_5BB000(n, i + 1);
-            g_6645c4->Set_421C30(n, 1);
+            g_game_6645c4->SetInt_5BAFD0(n, i);
+            g_game_6645c4->Set_5BB000(n, i + 1);
+            g_game_6645c4->Set_421C30(n, 1);
             n++;
             if (human == -1 && info->Get_4CED80(i) == 1)
             {
@@ -331,28 +331,28 @@ void TRIBE_Dialog_Game_Mission::StartScenario_4E98A0()
     ((T4E98A0Info*)info)->Delete_04(1);
     if (!n)
         return;
-    g_6645c4->Set9B3_421B90(n);
+    g_game_6645c4->Set9B3_421B90(n);
     if (human != -1)
     {
         for (i = 1; i < n; i++)
         {
-            if (g_6645c4->Get_5BAFC0(i) == human)
+            if (g_game_6645c4->Get_5BAFC0(i) == human)
             {
-                g_6645c4->SetInt_5BAFD0(i, g_6645c4->Get_5BAFC0(0));
-                g_6645c4->Set_5BB000(i, g_6645c4->Get_5BAFF0(0));
+                g_game_6645c4->SetInt_5BAFD0(i, g_game_6645c4->Get_5BAFC0(0));
+                g_game_6645c4->Set_5BB000(i, g_game_6645c4->Get_5BAFF0(0));
                 break;
             }
         }
-        g_6645c4->SetInt_5BAFD0(0, human);
-        g_6645c4->Set_5BB000(0, humanId);
+        g_game_6645c4->SetInt_5BAFD0(0, human);
+        g_game_6645c4->Set_5BB000(0, humanId);
     }
-    g_664520->SetPlayerState_42D5B0(1, 2);
+    g_comm_handler_664520->SetPlayerState_42D5B0(1, 2);
     for (i = 1; i < n; i++)
-        g_664520->SetPlayerState_42D5B0(i + 1, 4);
+        g_comm_handler_664520->SetPlayerState_42D5B0(i + 1, 4);
     for (i = n; i < 9; i++)
-        g_664520->SetPlayerState_42D5B0(i + 1, 0);
-    g_66EA48.DestroyPanel_49F960("Game Mission Dialog");
-    if (!g_6645c4->StartGame_5B7BC0(0))
+        g_comm_handler_664520->SetPlayerState_42D5B0(i + 1, 0);
+    g_panel_system_66ea48.DestroyPanel_49F960("Game Mission Dialog");
+    if (!g_game_6645c4->StartGame_5B7BC0(0))
         MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
 }
 #endif
@@ -385,7 +385,7 @@ void TRIBE_Dialog_Game_Mission::Init_4E9BD0()
 // caption id in ebx instead of ebp. Tried: frame as i*4+2 / own counter,
 // id operand order, permute.py --climb 8 (no gain). Wave 5: ours pushes ebx
 // late (shrink-wrapped past the n <= 0 return), the original saves all four
-// at entry; an inline getter for g_6645c4->field_1C gives 87 -> 77 lines.
+// at entry; an inline getter for g_game_6645c4->field_1C gives 87 -> 77 lines.
 // w11: ralog: camp's split piece (prio 58) takes ebp, count only gets a
 // late ecx piece (prio 24); the original gives count ebp pieces, camp ebx.
 // f_808 = count / count <= 0: copy-propagated, no change.
@@ -404,7 +404,7 @@ static inline int Missions_4E9C20(RGE_Game_Info* t, char*** out, int* sel)
     return t->ScenarioNames_464F00((int)out, sel);
 }
 // wave 3 2026-12-21 (blk 42 -> 38): the player profile through an inline accessor at all three sites.
-static inline RGE_Game_Info* PP_4E9C20() { return g_6645c4->playerProfile_1C; }
+static inline RGE_Game_Info* PP_4E9C20() { return g_game_6645c4->playerProfile_1C; }
 // wave 6 2026-12-21: the `n <= 0` exit as `if (n > 0) {..}` or a goto to the end gives the same code
 // (the late ebx save stays): 38.
 WIP_FUNC(0x4E9C20)
@@ -414,7 +414,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
     int sel;
     int i;
     RGE_Game_Info* list = PP_4E9C20();
-    int camp = g_6645c4->Get_5B4560();
+    int camp = g_game_6645c4->Get_5B4560();
     int n = Missions_4E9C20(list, &names, &sel);
     int count = n;
     f_808 = n;
@@ -422,8 +422,8 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
         return;
     if (camp == 8)
         count = 7;
-    int* font = (int*)g_6645c4->Font_41F6A0(6);
-    int pal = g_6645c4->Sound_41F6E0(0);
+    int* font = (int*)g_game_6645c4->Font_41F6A0(6);
+    int pal = g_game_6645c4->Sound_41F6E0(0);
     int shape = ((S4AGetBulk*)this)->Get_4A3CD0();
     PP_4E9C20()->GetScenario_464F50();
     int frame = 2;
@@ -521,7 +521,7 @@ void TRIBE_Dialog_Game_Mission::ReadButtonTable_4E9F80()
     char sp[2] = " ";
     path[0] = 0;
     buf = 0;
-    int camp = g_6645c4->playerProfile_1C->ScenarioCount_464F90();
+    int camp = g_game_6645c4->playerProfile_1C->ScenarioCount_464F90();
     if (!sub_4BE550(0x62696e61, camp + 0xc4a8, path, &tmp))
         goto fail;
     sub_5FCD00(tmp);

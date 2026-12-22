@@ -2,7 +2,7 @@
 #include "sim/C_vt62C1E0.hpp"   // structure pass 2: the global
 #include "matched_mem.h"
 
-extern int g_664524;
+extern int g_chat_log_664524;
 extern void __cdecl sub_5F90B0(void* p);
 extern int __cdecl sub_5FF460(char* a1, char* a2);
 
@@ -24,7 +24,7 @@ void T4ED280Self::BuildOptions_4ED280()
     if (Vt_72((__int16**)this, (__int16**)field_978, 0x2536, 0x272, 0x17E, 0x9E, 0x26, 0xB,
               0, 1, 1) == 0)
         return;
-    T4ED280Global* g = ((T4ED280Global*)ADDR(g_664524));
+    T4ED280Global* g = ((T4ED280Global*)ADDR(g_chat_log_664524));
     if (g == 0)
         return;
     int r = g->GetDisplay_422A70();
@@ -59,7 +59,7 @@ void T4ED280Self::BuildResolutionPanel_4ED000()
     }
     for (k = 0; k < 3; k++)
         ((S4AF400*)resRadios_958[k])->SetRadioGroup_4AF400((int*)resRadios_958, 3);
-    switch (*(int*)(*(char**)((char*)g_6645c4 + 0x24) + 0x8f4))
+    switch (*(int*)(*(char**)((char*)g_game_6645c4 + 0x24) + 0x8f4))
     {
     case 0x400:
         ((C_cluster_4AF870*)resRadios_958[1])->SelectRadio_4AF870();
@@ -104,7 +104,7 @@ void T4ED280Self::BuildPanel948_4ED180()
     }
     for (k = 0; k < 3; k++)
         ((S4AF400*)field_964[k])->SetRadioGroup_4AF400((int*)field_964, 3);
-    switch (((RGE_Base_Game*)g_6645c4)->Get_421FB0())
+    switch (((RGE_Base_Game*)g_game_6645c4)->Get_421FB0())
     {
     case 1:
         ((C_cluster_4AF870*)field_964[2])->SelectRadio_4AF870();

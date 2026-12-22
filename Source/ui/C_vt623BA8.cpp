@@ -47,34 +47,34 @@ void __cdecl sub_4CBD80()
 // then #define the game-setting labels: map size (strings 0x21FC..0x2201 by
 // 0x5BAD70), 0x2202 unless 0x5BB0F0, then 0x2208 / 0x2203 / the 0x5BB110
 // victory label (1 -> 0x2206, 2 -> 0x2205, 3 -> 0x2204, else 0x2207).
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x4CBD90)
 void TRIBE_RMM_Script_Module::DefineCommands_4CBD90()
 {
     DefineCommands_4C65B0();
-    switch (g_6645c4->Get_5BAD70())
+    switch (g_game_6645c4->Get_5BAD70())
     {
-    case 0: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x21fc), 1, 0, 0, 0, 0, 0); break;
-    case 1: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x21fd), 1, 0, 0, 0, 0, 0); break;
-    case 2: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x21fe), 1, 0, 0, 0, 0, 0); break;
-    case 3: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x21ff), 1, 0, 0, 0, 0, 0); break;
-    case 4: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2200), 1, 0, 0, 0, 0, 0); break;
-    case 5: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2201), 1, 0, 0, 0, 0, 0); break;
+    case 0: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x21fc), 1, 0, 0, 0, 0, 0); break;
+    case 1: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x21fd), 1, 0, 0, 0, 0, 0); break;
+    case 2: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x21fe), 1, 0, 0, 0, 0, 0); break;
+    case 3: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x21ff), 1, 0, 0, 0, 0, 0); break;
+    case 4: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2200), 1, 0, 0, 0, 0, 0); break;
+    case 5: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2201), 1, 0, 0, 0, 0, 0); break;
     }
-    if (!g_6645c4->Get_5BB0F0())
-        DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2202), 1, 0, 0, 0, 0, 0);
-    if (g_6645c4->Get_5BB150())
-        DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2208), 1, 0, 0, 0, 0, 0);
-    else if (g_6645c4->Get_5BB140())
-        DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2203), 1, 0, 0, 0, 0, 0);
+    if (!g_game_6645c4->Get_5BB0F0())
+        DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2202), 1, 0, 0, 0, 0, 0);
+    if (g_game_6645c4->Get_5BB150())
+        DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2208), 1, 0, 0, 0, 0, 0);
+    else if (g_game_6645c4->Get_5BB140())
+        DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2203), 1, 0, 0, 0, 0, 0);
     else
     {
-        switch (g_6645c4->Get_5BB110())
+        switch (g_game_6645c4->Get_5BB110())
         {
-        case 1: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2206), 1, 0, 0, 0, 0, 0); break;
-        case 2: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2205), 1, 0, 0, 0, 0, 0); break;
-        case 3: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2204), 1, 0, 0, 0, 0, 0); break;
-        default: DefineLabel_4C7540(g_6645c4->GetStringStatic_020(0x2207), 1, 0, 0, 0, 0, 0); break;
+        case 1: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2206), 1, 0, 0, 0, 0, 0); break;
+        case 2: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2205), 1, 0, 0, 0, 0, 0); break;
+        case 3: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2204), 1, 0, 0, 0, 0, 0); break;
+        default: DefineLabel_4C7540(g_game_6645c4->GetStringStatic_020(0x2207), 1, 0, 0, 0, 0, 0); break;
         }
     }
 }
@@ -112,7 +112,7 @@ char TRIBE_RMM_Script_Module::PlaceLands_4CBFC0()
                 break;
         }
     }
-    if (g_6645c4->Get_5BB0F0())
+    if (g_game_6645c4->Get_5BB0F0())
         return PlaceLands_4C6240();
     int minX = width;
     int minY = height;

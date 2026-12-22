@@ -1,12 +1,12 @@
 #include "C_vt62B5A0.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "engine-late/C_objlists.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
 class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
-extern TGlobal66DB74* g_66db74;
+extern TGlobal66DB74* g_object_manager_66db74;
 extern float g_61d990;          // 0.0f
 extern float g_61c584;          // x87 scale threshold
 extern double g_61c690;         // tech-tree output clamp threshold
@@ -359,7 +359,7 @@ char TB5Tech::Research_5904DD(short idx)
         {
             if (field_0c->Get_48F970())
             {
-                if (g_6645c4->Get9BE_4219E0() == 0)
+                if (g_game_6645c4->Get9BE_4219E0() == 0)
                 {
                     field_0c->AddAttr_4AC310(0 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
                     field_0c->AddAttr_4AC310(1 + (idx == 0x68 ? 0x5B : 0), 500.0f, 0);
@@ -631,11 +631,11 @@ char TB5Tech::Sweep_591290()
         for (id = 0; id < count_04; id++) {
             if (((short*)(table_00 + (id << 4)))[2] < 2 && ((short*)(table_00 + (id << 4)))[2] > -1) {
                 if (file[id].w12 > 0 && (file[id].w12 != ((unsigned char*)field_0c)[0x155]
-                                         || (g_6645c4->Get_5BB100() && file[id].w14 == 0))) {
+                                         || (g_game_6645c4->Get_5BB100() && file[id].w14 == 0))) {
                     ((short*)(table_00 + (id << 4)))[2] = -1;
                     continue;
                 }
-                if (id == 0x198 && (g_6645c4->Get_5BB150() || g_6645c4->Get_5BB140())) {
+                if (id == 0x198 && (g_game_6645c4->Get_5BB150() || g_game_6645c4->Get_5BB140())) {
                     ((short*)(table_00 + (id << 4)))[2] = -1;
                     continue;
                 }
@@ -1292,7 +1292,7 @@ C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3,
     {
         b_a0 = 3;
         f_04 = 1;
-        if (g_664520->IsHost_42D490() == 1)
+        if (g_comm_handler_664520->IsHost_42D490() == 1)
             view_1068 = new T59C600Ai(0, id_9c, name_98, this, a8, a9, a10);
     }
     srand_5FCA3B(seed);
@@ -1375,9 +1375,9 @@ C_vt62B5A0_59C600::C_vt62B5A0_59C600(T59C600World* w, T59C600Info* info, int a3,
         ((int*)buf_1bae)[i] = 0;
     for (i = 0; i < 5; i++)
         ((int*)buf_1bc2)[i] = 0;
-    if (full != 0 && info->civ_2a >= 0 && !g_6645c4->Get_5BB100())
+    if (full != 0 && info->civ_2a >= 0 && !g_game_6645c4->Get_5BB100())
         world_8c->civ_58->M_595B60(info->civ_2a, this);
-    if (!g_6645c4->Get9D4_421780() && !g_6645c4->Get928_421760())
+    if (!g_game_6645c4->Get9D4_421780() && !g_game_6645c4->Get928_421760())
         tech_102c->Sweep_591290();
     obj_16c0->ApplyCiv_593D30(this);
     set_1c00 = new T59C600Set();
@@ -1597,7 +1597,7 @@ void TRIBE_Player::Save_59CE70(int fd)
     if (*(int*)P59CE70(4) == 1)
     {
         int hasAi;
-        if (view_1068 && g_664520->IsHost_42D490() == 1)
+        if (view_1068 && g_comm_handler_664520->IsHost_42D490() == 1)
         {
             hasAi = 1;
             sub_4BEBD0(fd, &hasAi, 4);
@@ -1630,8 +1630,8 @@ public:
     virtual void V20(); virtual void V24(); virtual void V28(); virtual void V2C();
     virtual void EndTurn_30(int a);
 };
-extern T59D370Chat* g_664524;
-extern T59D370Mouse* g_66db7c;
+extern T59D370Chat* g_chat_log_664524;
+extern T59D370Mouse* g_mouse_pointer_66db7c;
 extern int __cdecl rand_5FCA45();
 extern void __cdecl srand_5FCA3B(int seed);
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
@@ -1643,9 +1643,9 @@ void TRIBE_Player::Update_59D370()
     while (time_1064 >= 1.0f) {
         time_1064 -= 1.0f;
         res_1674->Update_538F90();
-        if (g_6645c4->Get_5BAD50() == 1)
+        if (g_game_6645c4->Get_5BAD50() == 1)
             attrs[0x58 / 4] = 100.0f;
-        else if (g_6645c4->Get_5BAD50() == 2)
+        else if (g_game_6645c4->Get_5BAD50() == 2)
             attrs[0x58 / 4] = 100.0f;
         else
             attrs[0x58 / 4] = ((VisGrid*)visible_88)->Ratio_5DDCF0() * 100.0f;
@@ -1664,20 +1664,20 @@ void TRIBE_Player::Update_59D370()
                 TB5Obj* o = ((TB5Obj*)world_8c->GetObject_5EA420((*pp)->id_00));
                 if (o) {
                     if ((*pp)->flags_14 & 1)
-                        g_6645c4->PlaySound_4222C0(0x10, 0, 0);
+                        g_game_6645c4->PlaySound_4222C0(0x10, 0, 0);
                     else if ((*pp)->flags_14 & 8)
-                        g_6645c4->PlaySound_4222C0(0x2f, 0, 0);
+                        g_game_6645c4->PlaySound_4222C0(0x2f, 0, 0);
                     else
-                        g_6645c4->PlaySound_4222C0(0xf, 0, 0);
-                    if (g_6645c4->screen_game_149c->map_1068)
-                        ((T59D370View*)g_6645c4->screen_game_149c->map_1068)->AddPing_5C3260(o, 1);
-                    if (g_6645c4->helpMode_B48 && g_664524) {
+                        g_game_6645c4->PlaySound_4222C0(0xf, 0, 0);
+                    if (g_game_6645c4->screen_game_149c->map_1068)
+                        ((T59D370View*)g_game_6645c4->screen_game_149c->map_1068)->AddPing_5C3260(o, 1);
+                    if (g_game_6645c4->helpMode_B48 && g_chat_log_664524) {
                         if ((*pp)->flags_14 & 8)
-                            sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x2912d));
+                            sprintf_5FCE14(buf, g_game_6645c4->GetStringStatic_020(0x2912d));
                         else
-                            sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x29128),
+                            sprintf_5FCE14(buf, g_game_6645c4->GetStringStatic_020(0x29128),
                                            world_8c->players_4c[(*pp)->player_08]->str_98);
-                        g_664524->AddLine_422A80(0, buf, (*pp)->player_08, 1);
+                        g_chat_log_664524->AddLine_422A80(0, buf, (*pp)->player_08, 1);
                     }
                 }
                 (*pp)->flags_14 -= 4;
@@ -1711,7 +1711,7 @@ void TRIBE_Player::Update_59D370()
             }
             goto lost;
         found:
-            if (!g_6645c4->Get_5BB150() || type_count_2d0[434] != 0)
+            if (!g_game_6645c4->Get_5BB150() || type_count_2d0[434] != 0)
                 continue;
         lost:
             this->SetState_4AACE0(2);
@@ -1723,12 +1723,12 @@ void TRIBE_Player::Update_59D370()
     int cur = world_8c->player_index_11c;
     if (cur == -1 || (cur == player_id && (!view_1068 || b_a2)))
         world_8c->NextPlayer_5EA1F0(3);
-    if (view_1068 && g_664520->IsHost_42D490() && g_664520->M_42F5F0() == 1
-        && g_664520->cmdLog_1610->playing_4 <= 0 && !b_a2)
+    if (view_1068 && g_comm_handler_664520->IsHost_42D490() && g_comm_handler_664520->M_42F5F0() == 1
+        && g_comm_handler_664520->cmdLog_1610->playing_4 <= 0 && !b_a2)
         ((T59D370ViewVt*)view_1068)->EndTurn_30(0);
     srand_5FCA3B(seed);
-    if (g_66db7c)
-        g_66db7c->Poll_48B5B0();
+    if (g_mouse_pointer_66db7c)
+        g_mouse_pointer_66db7c->Poll_48B5B0();
 }
 MATCH_FUNC(0x59D7F0)
 void __cdecl sub_59D7F0()
@@ -1796,10 +1796,10 @@ void TRIBE_Player::Load_59D890(int fd, int a2, float ver)
         tech_102c = (TB5Tech*)new T59D890Tech(fd, ((T59D890World*)world_8c)->techsrc_1f4, this, 0);
     } else {
         tech_102c = (TB5Tech*)new T59D890Tech(((T59D890World*)world_8c)->techsrc_1f4, this, 0);
-        if (f_15c >= 0 && !g_6645c4->Get_5BB100() && !((T59D890World*)world_8c)->scen_6c->M_5C1A30(2))
+        if (f_15c >= 0 && !g_game_6645c4->Get_5BB100() && !((T59D890World*)world_8c)->scen_6c->M_5C1A30(2))
             ((T59D890World*)world_8c)->civ_58->M_595B60((short)f_15c, this);
         obj_16c0->ApplyCiv_593D30(this);
-        if (g_6645c4->field_1DC != 7)
+        if (g_game_6645c4->field_1DC != 7)
             ((T59D890World*)world_8c)->scen_6c->ApplyPlayerLists_5C21F0(this);
     }
     tech_102c->Sweep_591290();
@@ -2093,7 +2093,7 @@ TB5Obj* TRIBE_Player::Make_59E600(int a1, float a2, float a3, float a4, int a5)
             if (obj->proto_08->type_04 == 0x50)
                 obj->M_52F5D0(10000.0f);
         }
-        if (g_6645c4->gameMode_1D8 == 7) {
+        if (g_game_6645c4->gameMode_1D8 == 7) {
             short c = obj->proto_08->class_16;
             if ((c == 5 || c == 0x21 || c == 0x1f) && obj->sub_18)
                 obj->sub_18->Notify_1C(obj->f_10, 5);
@@ -2279,7 +2279,7 @@ char TRIBE_Player::Build_59EC80(TB5Obj* o, int a2, int a3)
         short why;
         if (CanAfford_59F7F0(t, &why, 1.0f, 0, 0, 0))
             return Cmd_59ED30(t, o->x_38, o->y_3c, 0);
-        g_6645c4->Notify_40(0x7e, player_id, o->id_04, 0, 0);
+        g_game_6645c4->Notify_40(0x7e, player_id, o->id_04, 0, 0);
         return 0;
     }
     return CmdOrder_4AE130(o, a2, a3);
@@ -2861,8 +2861,8 @@ void TRIBE_Player::Start_59FD70()
         Set_4ACA10((int)o->x_38, (int)o->y_3c);
         SetPos_4ACA30(o->x_38, o->y_3c, 0);
     }
-    if (player_id == 1 && g_6645c4->Get9A9_4217B0()
-        && (g_6645c4->Get928_421760() || g_6645c4->Get9D4_421780())) {
+    if (player_id == 1 && g_game_6645c4->Get9A9_4217B0()
+        && (g_game_6645c4->Get928_421760() || g_game_6645c4->Get9D4_421780())) {
         TB5Scen* sc = ((TB5Scen*)world_8c->obj_6c);
         if (sc) {
             int sx = sc->x_61f0;
@@ -2991,8 +2991,8 @@ void Cv_5A02F0::MakeAi_5A02F0()
     b_a0 = 3;
     f_04 = 1;
     ai_1068 = new T5A02F0Ai(0, id_9c, name_98, this, g_662be0, g_662be0, g_662be0);
-    g_6645c4->GetString_41C920(0x277b, buf, 0x100);
-    Name_2C(buf, buf, buf, 0, g_6645c4->Get_5BAEA0());
+    g_game_6645c4->GetString_41C920(0x277b, buf, 0x100);
+    Name_2C(buf, buf, buf, 0, g_game_6645c4->Get_5BAEA0());
     int x = -1;
     int y = -1;
     if (list_78) {
@@ -3412,8 +3412,8 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
     char tmp[256];
     int seed = rand_5FCA45();
     if (view_1068) {
-        g_6645c4->GetString_41C920(0x2775, noplan, 256);
-        g_6645c4->GetString_41C920(0x277b, none, 256);
+        g_game_6645c4->GetString_41C920(0x2775, noplan, 256);
+        g_game_6645c4->GetString_41C920(0x277b, none, 256);
         strcpy(tmp, g_662be0);
         strcpy(sel, g_662be0);
         if (plan) {
@@ -3432,30 +3432,30 @@ void TRIBE_Player::InitAI_5A13A0(int a1, char* plan, char* rules, int a4, int a5
         view_1068->obj_1658.M_55F940();
         strcpy(path, g_662be0);
         strcpy(rname, g_662be0);
-        if (*g_6645c4->M_5BB060(player_id - 1)) {
-            ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_6645c4->M_5BB060(player_id - 1));
-            char* dir = g_6645c4->progInfo_24->dir_156c;
-            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", dir, g_6645c4->M_5BB060(player_id - 1));
-            view_1068->plan_3818.SetNames_56F350(0, path, g_6645c4->M_5BB060(player_id - 1));
+        if (*g_game_6645c4->M_5BB060(player_id - 1)) {
+            ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", g_game_6645c4->M_5BB060(player_id - 1));
+            char* dir = g_game_6645c4->progInfo_24->dir_156c;
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", dir, g_game_6645c4->M_5BB060(player_id - 1));
+            view_1068->plan_3818.SetNames_56F350(0, path, g_game_6645c4->M_5BB060(player_id - 1));
         } else if (rules && strcmp(rules, none) != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading rule set=%s.", rules);
-            TB5Scen* sc = ((TB5Scen*)g_6645c4->world_41C->obj_6c);
+            TB5Scen* sc = ((TB5Scen*)g_game_6645c4->world_41C->obj_6c);
             if (sc) {
                 ((FnSpr5A13A0_3)sprintf_5FCE14)(rname, "%s", sc->aiNames_1398[player_id]);
-                ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, rname);
+                ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, rname);
             }
             if (strcmp(rname, g_662be0) != 0)
                 view_1068->plan_3818.SetNames_56F350(rules, path, rname);
         } else if (strcmp(sel, "RandomGameSpecialized") != 0) {
             ((FnLog5A13A0_3)log_411630)(view_1068, "Loading random game selected rule set=%s.", sel);
-            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, "RandomGame");
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, "RandomGame");
             view_1068->plan_3818.SetNames_56F350(sel, path, "RandomGame");
         } else {
             ((FnLog5A13A0_2)log_411630)(view_1068, "Rule set has been initialized with code-controlled options.");
-            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, "RandomGame");
+            ((FnSpr5A13A0_4)sprintf_5FCE14)(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, "RandomGame");
             view_1068->plan_3818.SetNames_56F350(0, path, "RandomGame");
         }
-        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", g_6645c4->Get9BE_4219E0());
+        ((FnLog5A13A0_3i)log_411630)(view_1068, "Setting difficulty level to %d.", g_game_6645c4->Get9BE_4219E0());
         ((TribeMainDecisionAIModule*)view_1068)->Refresh_56BCD0();
         int i;
         for (i = 1; i < world_8c->player_count_48; i++) {
@@ -3592,7 +3592,7 @@ void TRIBE_Player::Dump_5A1FC0(void* f, int detail)
         return;
     ((Fn5A1FC0P3)sub_5FD58E)(f, "Player %d:\n", player_id);
     if (detail == 1) {
-        g_6645c4->GetString_41C920(b155 + 0x27f6, buf, 0x100);
+        g_game_6645c4->GetString_41C920(b155 + 0x27f6, buf, 0x100);
         if (!view_1068) {
             ((Fn5A1FC0P3s)sub_5FD58E)(f, "  Human Player, %s.\n", buf);
         } else {
@@ -3660,7 +3660,7 @@ void TRIBE_Player::SetAttr_5A2410(short attr, float v)
     RGE_Player::SetAttr_4AC250(attr, v);
     if (attr == 0xb7) {
         world_8c->UpdateAllies_5EA9D0();
-        g_6645c4->Notify_40(0x8b, player_id, 0, 0, 0);
+        g_game_6645c4->Notify_40(0x8b, player_id, 0, 0, 0);
     }
 }
 
@@ -3689,15 +3689,15 @@ void TRIBE_Player::AddAttr_5A2480(short attr, float v, char flag)
         world_8c->UpdateAllies_5EA9D0();
     } else if (attr == 0xb7) {
         world_8c->UpdateAllies_5EA9D0();
-        g_6645c4->Notify_40(0x8b, player_id, 0, 0, 0);
+        g_game_6645c4->Notify_40(0x8b, player_id, 0, 0, 0);
     }
     float old = attrs[attr];
     RGE_Player::AddAttr_4AC310(attr, v, flag);
     if (attr == 1 || attr == 0 || attr == 2 || attr == 0x38) {
         if ((old >= g_61d990 && attrs[attr] < g_61d990) || (old < g_61d990 && attrs[attr] >= g_61d990))
-            g_6645c4->Notify_40(0x80, attr, 0, 0, 0);
+            g_game_6645c4->Notify_40(0x80, attr, 0, 0, 0);
     } else if (attr == 3) {
-        g_6645c4->Notify_40(0x80, 3, 0, 0, 0);
+        g_game_6645c4->Notify_40(0x80, 3, 0, 0, 0);
     }
 }
 
@@ -4433,13 +4433,13 @@ void TRIBE_Player::Notify_5A19C0(int a1, int a2, int code, int a4, int a5, int a
         break;
     case 0x20c:
         if (a4 == 0x267)
-            g_6645c4->Notify_40(3, player_id, 0, 0, 0);
+            g_game_6645c4->Notify_40(3, player_id, 0, 0, 0);
         break;
     case 0x207:
-        g_6645c4->Notify_40(1, player_id, 0, 0, 0);
+        g_game_6645c4->Notify_40(1, player_id, 0, 0, 0);
         break;
     case 0x206:
-        g_6645c4->Notify_40(2, player_id, 0, 0, 0);
+        g_game_6645c4->Notify_40(2, player_id, 0, 0, 0);
         break;
     }
     int seed = rand_5FCA45();
@@ -4568,7 +4568,7 @@ void TRIBE_Player::TownBell_5A38C0(int id)
         int b;
         bld[i]->M_52C240(&a, &b);
         if (b > -3000)
-            g_6645c4->PlaySound_4222C0(0x27, a, b);
+            g_game_6645c4->PlaySound_4222C0(0x27, a, b);
         bld[i]->b_184 = 1;
     }
     for (i = 0; i < nu; i++) {
@@ -4650,7 +4650,7 @@ void TRIBE_Player::AllClear_5A3C10(int id)
         int b;
         found[i]->M_52C240(&a, &b);
         if (b > -3000)
-            g_6645c4->PlaySound_4222C0(0x28, a, b);
+            g_game_6645c4->PlaySound_4222C0(0x28, a, b);
         found[i]->b_184 = 0;
         if (found[i]->kids_24) {
             for (int j = found[i]->kids_24->count_04 - 1; j >= 0; j--) {
@@ -4752,10 +4752,10 @@ void TRIBE_Player::Reveal_5A3F60()
 #ifndef MATCHED_NATIVE
     if (attrs[3] < 400.0f)
         return;
-    if (!g_6645c4->Get_5BB150())
+    if (!g_game_6645c4->Get_5BB150())
         return;
     attrs[3] -= 400.0f;
-    g_6645c4->Notify_40(0x91, player_id, 0, 0, 0);
+    g_game_6645c4->Notify_40(0x91, player_id, 0, 0, 0);
     for (int i = 1; i < world_8c->player_count_48; i++) {
         if (this->IsSelf_4AAEE0(i))
             continue;
@@ -4768,8 +4768,8 @@ void TRIBE_Player::Reveal_5A3F60()
             if (this->IsSelf_4AAEE0(j)) {
                 ((TB5Obj*)world_8c->players_4c[j]->M_4AD4F0(0x2b9, o->x_38, o->y_3c, o->z_40, 0));
                 if (j == world_8c->curr_player_94)
-                    g_6645c4->PlaySound_4222C0(0x11, 0, 0);
-                TB5Map30* m = (TB5Map30*)g_6645c4->slot_012();
+                    g_game_6645c4->PlaySound_4222C0(0x11, 0, 0);
+                TB5Map30* m = (TB5Map30*)g_game_6645c4->slot_012();
                 if (m)
                     m->AddPing_5C3260(o, 1);
             }
@@ -4779,14 +4779,14 @@ void TRIBE_Player::Reveal_5A3F60()
 }
 
 // 0x5A5190 / 0x5A51E0 — bump the +0x1C04 counter and re-run 0x49BBB0 /
-// 0x49B660 on g_66db74 for every +0x1C00 object whose slot +0x2E0 accepts a1.
+// 0x49B660 on g_object_manager_66db74 for every +0x1C00 object whose slot +0x2E0 accepts a1.
 MATCH_FUNC(0x5A5190)
 void TRIBE_Player::Inc_5A5190(int a1)
 {
     count_1c04++;
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
-            g_66db74->Remove_49BBB0(n->obj_00);
+            g_object_manager_66db74->Remove_49BBB0(n->obj_00);
 }
 
 MATCH_FUNC(0x5A51E0)
@@ -4795,7 +4795,7 @@ void TRIBE_Player::Dec_5A51E0(int a1)
     count_1c04--;
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
-            g_66db74->Add_49B660(n->obj_00);
+            g_object_manager_66db74->Add_49B660(n->obj_00);
 }
 
 MATCH_FUNC(0x5A4800)
@@ -4866,9 +4866,9 @@ int TRIBE_Player::DiploMessage_5A4840(short player, unsigned char seq, char a, u
     if (a == 0) {
         other->slots_16e4[player_id].flag_7c = 2;
         if (world_8c->curr_player_94 == player) {
-            TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
+            TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
             if (scr) {
-                g_6645c4->PlaySound_4222C0(4, 0, 0);
+                g_game_6645c4->PlaySound_4222C0(4, 0, 0);
                 scr->M_4E63F0(1);
                 return 1;
             }
@@ -5095,7 +5095,7 @@ void TRIBE_Player::Upgrade_5A5340(TB5Obj* o)
                     if (c)
                         c->Vb5_1d();
                 }
-                o->time_114 = g_6645c4->world_41C->world_time_10;
+                o->time_114 = g_game_6645c4->world_41C->world_time_10;
             }
         }
     }
@@ -5186,7 +5186,7 @@ char TRIBE_Player::Tribute_5A4E90(int to, int res, float amount, int a4, float r
         break;
     }
     int n = (int)give;
-    g_6645c4->Notify_40(7, player_id, to, res, n);
+    g_game_6645c4->Notify_40(7, player_id, to, res, n);
     world_8c->players_4c[to]->M_4AE900(player_id, to, 0x20a, res, n, 0);
     return 1;
 }

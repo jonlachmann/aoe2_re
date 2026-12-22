@@ -21,7 +21,7 @@ void RGE_Player::Set_4ACA10(unsigned short a, unsigned short b)
 MATCH_FUNC(0x4ACA30)
 void RGE_Player::SetPos_4ACA30(float x, float y, int force)
 {
-    TCommandLog* s = g_664520->cmdLog_1610;
+    TCommandLog* s = g_comm_handler_664520->cmdLog_1610;
     if (s->playing_4 > 0 && s->field_528 != 0 && force == 0 && world_8c->game_state_29 == 0)
         return;
     view_x_168 = x;

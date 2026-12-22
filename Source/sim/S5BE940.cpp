@@ -136,7 +136,7 @@ void S5BE940::Save_5BDFB0(int fd)
 #include "ui/C_vt622368.hpp"
 #include "ui/C_scr_game.hpp"
 #include "app/C_vt61CE24.hpp"
-extern S422D50* g_664524;
+extern S422D50* g_chat_log_664524;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 typedef int (__cdecl* Sprintf3_5BE0A0)(char* dst, char* fmt, int a);
 // local view kept: the master's +0x24 create slot (TB5Proto has no vtable) and
@@ -179,13 +179,13 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         p1->tech_102c->Research_5904DD((short)tech_30);
         return 1;
     case 3: {
-        if (p1 != (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840())
+        if (p1 != (TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840())
             return 1;
         if (stringId_34 >= 0)
-            g_664524->AddLine_422A80(0, g_6645c4->GetStringStatic_020(stringId_34), -1, 0);
+            g_chat_log_664524->AddLine_422A80(0, g_game_6645c4->GetStringStatic_020(stringId_34), -1, 0);
         else
-            g_664524->AddLine_422A80(0, (char*)field_6c, -1, 0);
-        TSound_Driver* snd = g_6645c4->soundManager_90;
+            g_chat_log_664524->AddLine_422A80(0, (char*)field_6c, -1, 0);
+        TSound_Driver* snd = g_game_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
         ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
@@ -199,9 +199,9 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         return 1;
     }
     case 4: {
-        if (p1 != (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840())
+        if (p1 != (TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840())
             return 1;
-        TSound_Driver* snd = g_6645c4->soundManager_90;
+        TSound_Driver* snd = g_game_6645c4->soundManager_90;
         if (!snd || !field_70)
             return 1;
         ((Sprintf3_5BE0A0)sub_5FCE14)(buf, "scenario\\%s.wav", (int)field_70);
@@ -290,10 +290,10 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
     case 18:
         for (i = 0; i < count; i++) {
             units[i]->Give_4C(p2);
-            if (p2 == (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840()) {
+            if (p2 == (TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840()) {
                 if (units[i]->proto_08->type_04 != 0x50 || units[i]->f_1c4 == 0) {
-                    g_6645c4->PlaySound_4222C0(0x26, 0, 0);
-                    C_vt62C7CC* v = (C_vt62C7CC*)g_6645c4->slot_011();
+                    g_game_6645c4->PlaySound_4222C0(0x26, 0, 0);
+                    C_vt62C7CC* v = (C_vt62C7CC*)g_game_6645c4->slot_011();
                     if (v)
                         v->Flash_5D3AA0(units[i]->id_04, 0x5dc, 2, 4);
                 }
@@ -303,15 +303,15 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
     case 19: {
         fx = (float)locX_44;
         fy = (float)locY_48;
-        ((RGE_Command*)g_6645c4->world_41C->sim_68)->SendPatrol_43E0C0((TCmdObj**)units, (short)numSelected_1c, 1,
+        ((RGE_Command*)g_game_6645c4->world_41C->sim_68)->SendPatrol_43E0C0((TCmdObj**)units, (short)numSelected_1c, 1,
             (int*)&fx, (int*)&fy);
         return 1;
     }
     case 20: {
-        TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
+        TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
         if (!scr)
             return 1;
-        char* text = stringId_34 >= 0 ? g_6645c4->GetStringStatic_020(stringId_34) : (char*)field_6c;
+        char* text = stringId_34 >= 0 ? g_game_6645c4->GetStringStatic_020(stringId_34) : (char*)field_6c;
         int line = 0;
         if (panel_64 >= 0 && panel_64 <= 2)
             line = panel_64;
@@ -319,7 +319,7 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
         return 1;
     }
     case 21: {
-        TRIBE_Screen_Game* scr = g_6645c4->screen_game_149c;
+        TRIBE_Screen_Game* scr = g_game_6645c4->screen_game_149c;
         if (!scr)
             return 1;
         int line = 0;
@@ -336,9 +336,9 @@ char S5BE940::Execute_5BE0A0(RGE_Game_World* world)
             }
         return 1;
     case 23:
-        g_6645c4->field_1C8C = 1;
-        if (g_6645c4->screen_game_149c)
-            g_6645c4->screen_game_149c->M_4E8570();
+        g_game_6645c4->field_1C8C = 1;
+        if (g_game_6645c4->screen_game_149c)
+            g_game_6645c4->screen_game_149c->M_4E8570();
         return 1;
     }
     return 1;
@@ -445,7 +445,7 @@ void S5BE940::Clear_5BEA30()
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: T5BEA60World
-static inline RGE_Game_World* W_5BEA60() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W_5BEA60() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x5BEA60)
 char S5BE940::AddUnit_5BEA60(int id)
 {

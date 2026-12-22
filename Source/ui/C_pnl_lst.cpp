@@ -735,8 +735,8 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
         this->SetCurrChild_4A1DD0(text_f8);
         if (old == 2)
         {
-            if (g_66EA48.FocusChild_49F910() == 0)
-                g_66EA48.SetFocusPanel_49F850(0);
+            if (g_panel_system_66ea48.FocusChild_49F910() == 0)
+                g_panel_system_66ea48.SetFocusPanel_49F850(0);
             if (parent_40 != 0)
                 ((T4B1E60Pnl*)parent_40)->slot_49(this, 2, 0, 0);
             ((T4B1E60Pnl*)this)->M_4A1E50(2, 0);
@@ -868,7 +868,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
         ((T4B1E60Pnl*)this)->slot_08(1);
         ((T4B1E60Pnl*)this)->M_4A1E50(1, 0);
         this->SetCurrChild_4A1DD0(list_100);
-        g_66EA48.SetFocusPanel_49F850((int)this);
+        g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
         if (parent_40 != 0)
             ((T4B1E60Pnl*)parent_40)->slot_49(this, 1, 0, 0);
     }

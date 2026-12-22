@@ -14,7 +14,7 @@
 // 0x542410 — work rate for a carrying class-4 unit by resource (+0x4C):
 // the world rate table (+0x44) has one column set for the listed builder /
 // shore types and one for the rest; 0 when not carrying or no match.
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T542410Rates {
 public:
     char pad_0000[0x1904];
@@ -37,7 +37,7 @@ public:
     char pad_48[0x4c - 0x48];
     short res_4c;                 // +0x4C
 };
-static inline T542410Rates* Rates542410() { return ((T542410Rates*)g_6645c4->world_41C->sprites_44); }
+static inline T542410Rates* Rates542410() { return ((T542410Rates*)g_game_6645c4->world_41C->sprites_44); }
 MATCH_FUNC(0x542410)
 int C_cluster_542410::Rate_542410()
 {

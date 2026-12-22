@@ -211,7 +211,7 @@ extern int __cdecl rand_5FCA45();
 #include "gfx/C_cluster_465B10.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
-static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 extern void* __cdecl sub_5F8F60(int n);
 
 struct TUGVec {
@@ -508,7 +508,7 @@ int RGE_Unit_Group::Drop_46B230(int id)
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_46BF90.hpp"
 #include <math.h>
-extern RGE_Object_Manager* g_66db74;
+extern RGE_Object_Manager* g_object_manager_66db74;
 extern int g_66db5c;
 extern int g_64d4d8;
 extern unsigned char g_65e3c7;
@@ -552,15 +552,15 @@ int RGE_Unit_Group::Update_46B270()
     if ((g_620958[8] & flags_FC) > 0) {
         if (pending_F4 == 0) {
             if (g_66db5c) {
-                g_66db74->Zero_49F240(6);
+                g_object_manager_66db74->Zero_49F240(6);
                 Vector3 e;
                 e = dir * 3.0f + *(Vector3*)pos_04;
                 float tmp2 = e.x;
-                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp2, e.z, g_65e3c7, 6);
+                g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp2, e.z, g_65e3c7, 6);
                 Vector3 tmp3 = 5.0f * dir_10 + *(Vector3*)pos_04;
                 e = tmp3;
                 float tmp1 = e.x;
-                g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp1, e.z, g_65e3c8, 6);
+                g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp1, e.z, g_65e3c8, 6);
             }
             if (fabs((&dir_10)->Angle(dir)) > g_620b10) {
                 path_130.Clear_469AB0();
@@ -708,7 +708,7 @@ int RGE_Unit_Group::Update_46B270()
 MATCH_FUNC(0x46BB90)
 int RGE_Unit_Group::M_46BB90()
 {
-    return g_6645c4->world_41C->players_4c[player_C8]->Get_48F970();
+    return g_game_6645c4->world_41C->players_4c[player_C8]->Get_48F970();
 }
 
 #ifndef MATCHED_NATIVE
@@ -748,13 +748,13 @@ void RGE_Unit_Group::DebugDraw_46BC20()
         return;
     if (!form_F0)
         return;
-    g_66db74->Zero_49F240(3);
+    g_object_manager_66db74->Zero_49F240(3);
     form_F0->M_468560((TFormGroup*)this);
     if (g_66db5c == 3)
         return;
     Vector3 p = dir_10;
     AddXZ46BC20(p, pos_04);
-    g_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p.x, p.z, 0xfe, 3);
+    g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], p.x, p.z, 0xfe, 3);
 }
 #endif
 

@@ -12,7 +12,7 @@ public:
     void Add_482860(T627094Tile* t, RGE_Static_Object* o);
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T627094GroupWorld, T627094World, World52C240
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class T49B660 {
 public:
     void Add_49B660(RGE_Static_Object* o);
@@ -20,7 +20,7 @@ public:
     void UnlinkAll_49C1D0(RGE_Static_Object* o);
     void DrawShape_49EAE0(struct T627094Shape* s, int y, int color, int a4);
 };
-extern T49B660* g_66db74;
+extern T49B660* g_object_manager_66db74;
 
 extern int g_7407a8;
 extern int g_7407a0;
@@ -166,13 +166,13 @@ C_vt627094_526980::~C_vt627094_526980()
         t->owner_0c = 0;
     }
     if (t->tile_1c && !t->tile_1c->field_0f) {
-        ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(t->tile_1c, t);
+        ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(t->tile_1c, t);
         t->tile_1c = 0;
     }
     if (t->master_08 && t->master_08->height_3c > g_61c584 && !t->field_7c)
-        g_66db74->Remove_49BBB0(t);
+        g_object_manager_66db74->Remove_49BBB0(t);
     if (t->field_54)
-        g_66db74->UnlinkAll_49C1D0(t);
+        g_object_manager_66db74->UnlinkAll_49C1D0(t);
     if (t->inside_obj_20) {
         t->inside_obj_20->objects_24->Remove_49AE60((int)t);
         t->inside_obj_20 = 0;
@@ -184,7 +184,7 @@ C_vt627094_526980::~C_vt627094_526980()
         t->objects_24 = 0;
     }
     if (t->group_id_78 != -1) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         C_cluster_46BE70* g = ((C_cluster_46BE70*)w->FindEffect_5EB0F0(t->group_id_78));
         if (g)
             g->Remove_46BE70(t->id_04);
@@ -273,7 +273,7 @@ void RGE_Static_Object::Destroy_526CA0()
             owner_0c = 0;
         }
         if (tile_1c && !tile_1c->field_0f) {
-            ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
+            ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
             tile_1c = 0;
         }
         if (inside_obj_20) {
@@ -292,9 +292,9 @@ void RGE_Static_Object::Destroy_526CA0()
         }
         Set_52C120();
         if (master_08 && master_08->height_3c > g_61c584)
-            g_66db74->Remove_49BBB0(this);
+            g_object_manager_66db74->Remove_49BBB0(this);
         if (field_54)
-            g_66db74->UnlinkAll_49C1D0(this);
+            g_object_manager_66db74->UnlinkAll_49C1D0(this);
         master_08 = 0;
     } else {
         if (this)
@@ -595,8 +595,8 @@ void RGE_Static_Object::Draw_5276E0(int area, short x, short y, int d)
             g_7407a8 = -1;
     }
     if (tile_1c && object_state_48 < 7) {
-        if (selected_36 || g_6645c4->field_70 == 3 ||
-            ((master_08->selection_effect_b4 & 1) == 1 && g_6645c4->gameMode_1D8 == 7))
+        if (selected_36 || g_game_6645c4->field_70 == 3 ||
+            ((master_08->selection_effect_b4 & 1) == 1 && g_game_6645c4->gameMode_1D8 == 7))
             DrawOutline_527AE0(area, x, y);
         g_7407a0 = shadow_y_offset_2e + y;
         if (sprite_list_18)
@@ -634,7 +634,7 @@ void RGE_Static_Object::Draw_527940(int a1, short x, short y)
     if (!tile_1c || object_state_48 >= 7)
         return;
     char hl;
-    if (!selected_36 && g_6645c4->field_70 != 3)
+    if (!selected_36 && g_game_6645c4->field_70 != 3)
         hl = 0;
     else
     {
@@ -664,9 +664,9 @@ void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
 {
     if (!g_7407ac)
         return;
-    if (g_6645c4->field_1DC == 1)
+    if (g_game_6645c4->field_1DC == 1)
         return;
-    switch ((unsigned char)g_6645c4->field_70) {
+    switch ((unsigned char)g_game_6645c4->field_70) {
     case 0:
         ((S527AE0Hooks*)this)->Hook0_409CB0(area, x, y);
         break;
@@ -743,7 +743,7 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
 #endif
     float w, h, z;
     unsigned char color;
-    if (g_6645c4->field_70 == 3)
+    if (g_game_6645c4->field_70 == 3)
     {
         w = master_08->radius_x_34;
         h = master_08->radius_y_38;
@@ -762,9 +762,9 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
         else
             color = g_65e3c4;
     }
-    else if (g_6645c4->field_70 == 3)
+    else if (g_game_6645c4->field_70 == 3)
         color = g_65e3c5;
-    else if ((master_08->selection_effect_b4 & 1) == 1 && g_6645c4->gameMode_1D8 == 7)
+    else if ((master_08->selection_effect_b4 & 1) == 1 && g_game_6645c4->gameMode_1D8 == 7)
         color = master_08->editor_color_b5;
     else
         color = g_65e3c4;
@@ -799,7 +799,7 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
         float r = outline_shape_50->field_28;
         if (master_08->outline_x_b8 > 0.0f)
             outline_shape_50->field_28 = master_08->outline_x_b8;
-        g_66db74->DrawShape_49EAE0(outline_shape_50, y, color, g_7407a8);
+        g_object_manager_66db74->DrawShape_49EAE0(outline_shape_50, y, color, g_7407a8);
         outline_shape_50->field_28 = r;
     }
     else
@@ -813,7 +813,7 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
     if ((selected_36 & 1) && !(selected_36 & 8) && sel_group_37 > 0 && sel_group_37 < 10
         && owner_0c->player_id == owner_0c->world_8c->curr_player_94)
     {
-        TShape* sh = (TShape*)g_6645c4->Shape_41F6C0(0);
+        TShape* sh = (TShape*)g_game_6645c4->Shape_41F6C0(0);
         if (sh)
             g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
                                0, 0, 0, 0x1e, g_7407a8, 0, 0);
@@ -865,9 +865,9 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
     }
     sx1 = tx;
     sy1 = ty;
-    if (g_6645c4->array_9E4[9] == 1)
+    if (g_game_6645c4->array_9E4[9] == 1)
     {
-        TShape* sh = (TShape*)g_6645c4->Shape_41F6C0(0);
+        TShape* sh = (TShape*)g_game_6645c4->Shape_41F6C0(0);
         id = id_04;
         n = id < 0 ? -id : id;
         digits[0] = n / 10000;
@@ -902,9 +902,9 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
                 g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
         }
     }
-    else if (g_6645c4->array_9E4[10] == 1 && group_id_78 != -1)
+    else if (g_game_6645c4->array_9E4[10] == 1 && group_id_78 != -1)
     {
-        TShape* sh = (TShape*)g_6645c4->Shape_41F6C0(0);
+        TShape* sh = (TShape*)g_game_6645c4->Shape_41F6C0(0);
         id = group_id_78;
         n = group_id_78;
         digits[0] = n / 10000;
@@ -952,7 +952,7 @@ void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
-    TPanel* view = (TPanel*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_game_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10("stat_obj::draw_frame_3d_square_back");
@@ -1008,7 +1008,7 @@ void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
     float w = master_08->outline_x_b8;
     float h = master_08->outline_y_bc;
     float z = master_08->height_3c;
-    TPanel* view = (TPanel*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_game_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10("stat_obj::draw_frame_3d_square_front");
@@ -1062,7 +1062,7 @@ void RGE_Static_Object::DrawFrame3DBack_5287F0(TDrawArea* area, short x, short y
     float hk = master_08->outline_y_bc * 0.25f;
     float zk = master_08->outline_z_c0 * 0.25f;
     float zk2 = master_08->outline_z_c0 * 0.75f;
-    TPanel* view = (TPanel*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_game_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10(0);
@@ -1117,7 +1117,7 @@ void RGE_Static_Object::DrawFrame3D_528BB0(TDrawArea* area, short x, short y)
     float hk = master_08->outline_y_bc * 0.25f;
     float zk = master_08->outline_z_c0 * 0.25f;
     float zk2 = master_08->outline_z_c0 * 0.75f;
-    TPanel* view = (TPanel*)g_6645c4->slot_011();
+    TPanel* view = (TPanel*)g_game_6645c4->slot_011();
     if (!view)
         return;
     area->Unlock_45FE10(0);
@@ -1522,10 +1522,10 @@ void RGE_Static_Object::Unplace_529DB0()
     if (!tile_1c)
         return;
     if (master_08->height_3c > g_61c584)
-        g_66db74->Remove_49BBB0(this);
+        g_object_manager_66db74->Remove_49BBB0(this);
     if (field_54)
-        g_66db74->UnlinkAll_49C1D0(this);
-    ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
+        g_object_manager_66db74->UnlinkAll_49C1D0(this);
+    ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
     Unexplore_F4(owner_0c, 0, -1, 0);
     tile_1c = 0;
     world_x_38 = -1.0f;
@@ -1565,8 +1565,8 @@ float RGE_Static_Object::SetLocation_529E50(float x, float y, float z)
     T627094Tile* tile = &map->field_8e8c[iy][ix];
     if (tile != tile_1c) {
         if (tile_1c)
-            ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
-        ((T627094Grid*)g_6645c4->world_41C->map_34)->Add_482860(tile, this);
+            ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
+        ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Add_482860(tile, this);
         if (tile_1c)
             Unexplore_F4(owner_0c, 0, -1, 0);
         world_x_38 = x;
@@ -1581,7 +1581,7 @@ float RGE_Static_Object::SetLocation_529E50(float x, float y, float z)
         world_z_40 = z;
     }
     if (master_08->height_3c > 0.0f)
-        g_66db74->Add_49B660(this);
+        g_object_manager_66db74->Add_49B660(this);
     float v = 0;
     switch (tile->field_04) {
     case 0:
@@ -1857,13 +1857,13 @@ void RGE_Static_Object::SetType_52A7A0(RGE_Master_Static_Object* t)
         Unexplore_F4(owner_0c, 0, -1, 0);
     owner_0c->Count_4AEA70(master_08->id_10, -1);
     owner_0c->Count_4AEB80(master_08->id_10, -1);
-    g_66db74->Remove_49BBB0(this);
+    g_object_manager_66db74->Remove_49BBB0(this);
     master_08 = t;
     owner_0c->Count_4AEA70(t->id_10, 1);
     owner_0c->Count_4AEB80(master_08->id_10, 1);
     if (tile_1c)
         Explore_F0(owner_0c, 0, -1, 0);
-    g_66db74->Add_49B660(this);
+    g_object_manager_66db74->Add_49B660(this);
     SetGraphic_52A380(((int)(RGE_Sprite*)t->standing_graphic_18));
     hp_30 = t->hit_points_2a * frac;
     if (object_state_48 == 2)
@@ -2090,12 +2090,12 @@ void RGE_Static_Object::Attach_52AE50(RGE_Static_Object* o, char force)
         inside_obj_20->M_52AF30();
     if (tile_1c) {
         Unexplore_F4(owner_0c, 0, -1, 0);
-        ((T627094Grid*)g_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
+        ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(tile_1c, this);
         tile_1c = 0;
     }
-    g_66db74->Remove_49BBB0(this);
+    g_object_manager_66db74->Remove_49BBB0(this);
     if (field_54)
-        g_66db74->UnlinkAll_49C1D0(this);
+        g_object_manager_66db74->UnlinkAll_49C1D0(this);
     if (group_id_78 != -1) {
         C_cluster_46BE70* g = ((C_cluster_46BE70*)owner_0c->world_8c->FindEffect_5EB0F0(group_id_78));
         if (g)
@@ -2829,7 +2829,7 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
 {
     int tx = (int)world_x_38;
     int ty = (int)world_y_3c;
-    Player52C240* p = (Player52C240*)g_6645c4->CurrentPlayer_41F840();
+    Player52C240* p = (Player52C240*)g_game_6645c4->CurrentPlayer_41F840();
     if (!p || !p->vis_88)
         return 0;
     if (tx < 0 || ty < 0) {
@@ -2862,7 +2862,7 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
     float py = p->y_16c;
     float dy = world_y_3c - py;
     *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
-    int d = (int)(screen_y_offset_2a * g_626f8c / g_6645c4->drawSystem_68->width_2c +
+    int d = (int)(screen_y_offset_2a * g_626f8c / g_game_6645c4->drawSystem_68->width_2c +
                   (dy - dx) * owner_0c->world_8c->tile_scale_a0);
     if (d > 0)
         *y = 1000 - d;

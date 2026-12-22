@@ -4,7 +4,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (base RGE_Base_Game)
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (base RGE_Base_Game)
 extern "C" void* cv_s47_15e8;
 extern "C" void* cv_s47_15f8;
 extern "C" void* cv_s47_15fc;
@@ -236,7 +236,7 @@ extern int g_669158[];            // id scratch list for 0x43E7F0
 extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
 extern int g_66d9cc[];            //   ids
 #include "ui/C_vt621200.hpp"   // folded: T43FAC0Master
-static inline RGE_Game_World* W43FAC0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W43FAC0() { return g_game_6645c4->world_41C; }
 static inline float Spacing43FAC0(RGE_Unit_Group* g) { return g->spacing_118; }
 // Through a local: the copy goes fld/fstp (0x4400F0's step), not mov.
 static inline float SpacingCopy43FAC0(RGE_Unit_Group* g) { float s = g->spacing_118; return s; }
@@ -371,7 +371,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
         grp->Sort_46FCC0(ids, n);
         int nsorted = g_66d9c8;
         for (int k = 0; k < nsorted; k++) {
-            RGE_Game_World* w = g_6645c4->world_41C;
+            RGE_Game_World* w = g_game_6645c4->world_41C;
             RGE_Action_Object* u = w->GetObject_5EA420(g_66d9cc[k]);
             if (u) {
                 int best = -1;
@@ -499,7 +499,7 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
     grp->Sort_46FCC0(gids, grp->count_D0);
     int nsorted = g_66d9c8;
     for (int k = 0; k < nsorted; k++) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         RGE_Action_Object* u = w->GetObject_5EA420(g_66d9cc[k]);
         if (u) {
             int best = -1;

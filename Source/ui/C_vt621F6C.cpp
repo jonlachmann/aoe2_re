@@ -112,9 +112,9 @@ C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
     TPanel* p = (TPanel*)this;
     field_00 = 0x621f6c;
     p->Hook_4A1CD0();
-    if (p->name_1c != 0 && g_66EA48.HasPanel_49F9C0((T49F650Key*)p) != 0)
-        g_66EA48.UnlinkPanel_49F6E0((const char*)p->Get_4A2060());
-    g_66EA48.ForgetPanel_49F730((int)p);
+    if (p->name_1c != 0 && g_panel_system_66ea48.HasPanel_49F9C0((T49F650Key*)p) != 0)
+        g_panel_system_66ea48.UnlinkPanel_49F6E0((const char*)p->Get_4A2060());
+    g_panel_system_66ea48.ForgetPanel_49F730((int)p);
     if (p->node_54 != 0) {
         if (p->parent_40 != 0) {
             p->parent_40->Unlink_4A05D0(p->node_54);
@@ -603,7 +603,7 @@ void TEasy_Panel::Teardown_4A2C70()
         bg_pic_alt_20C = 0;
     }
     if (palette_210 != 0) {
-        g_66EA48.ReleasePalette_49FE00(palette_210);
+        g_panel_system_66ea48.ReleasePalette_49FE00(palette_210);
         palette_210 = 0;
     }
     if (bg_remap_460 != 0) {
@@ -1421,9 +1421,9 @@ int TEasy_Panel::M_4A55F0(void* out, void* list, int w)
 
 // T4A5C10: ui/C_vt621F6C.hpp
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 // Helpers for 0x4A5C10; the palette/mixer subobjects are reached through the
-// object at +0x20 and the g_6645C4 app fields at +0x1E8/+0x34.
+// object at +0x20 and the g_game_6645c4 app fields at +0x1E8/+0x34.
 #include "ui/C_TribePopUpHelp.hpp"
 class T48A8C0Call {
 public:
@@ -1440,9 +1440,9 @@ public:
 // (ui/C_vt621F6C_views.hpp; native forwarding aliases in host/matched_pe_aliases.cpp).
 
 // 0x4A5C10 — refresh the pop-up help state through 4A1E20, then when +0x78 is
-// set optionally reload the cursor set (g_6645C4+0x1E8 through 48A8C0 when the
+// set optionally reload the cursor set (g_game_6645c4+0x1E8 through 48A8C0 when the
 // +0x214 flag or +0x318 index permits), and repaint the +0x20 draw object: if
-// the palette at +0x210 (or g_6645C4+0x34 fallback) differs from the draw
+// the palette at +0x210 (or g_game_6645c4+0x34 fallback) differs from the draw
 // object's current +0x08 palette, run 460180(rect), 45EF10(release), 45F5C0
 // (set palette) and vtable slot +0x20 with 2. Finally return the +0x46C result:
 // when set and +0x78 is set the 49FE90 manager call, otherwise 49FE60; zero
@@ -1458,7 +1458,7 @@ void* T4A5C10::Other_4A5C10(int a2)
         if (*(unsigned char*)(self + 0x214) != 0
             || *(int*)(self + 0x318) >= 0)
         {
-            int v3 = ((int)g_6645c4->mousePtr_1E8);
+            int v3 = ((int)g_game_6645c4->mousePtr_1E8);
             if (v3 != 0)
                 ((T48A8C0Call*)(size_t)v3)->LoadCursors_48A8C0(
                     (self + 0x214), *(int*)(self + 0x318), 0);
@@ -1467,7 +1467,7 @@ void* T4A5C10::Other_4A5C10(int a2)
         {
             void* v5 = *(void**)(self + 0x210);
             if (v5 == 0)
-                v5 = ((void*)g_6645c4->palette_34);
+                v5 = ((void*)g_game_6645c4->palette_34);
             if (v5 != 0 && *(void**)(**(int**)(self + 0x20) + 8) != v5)
             {
                 (*(TDrawArea**)(self + 0x20))->Fill_460180(0, 0);
@@ -1481,8 +1481,8 @@ void* T4A5C10::Other_4A5C10(int a2)
     if (result != 0)
     {
         if (*(int*)(self + 0x78) != 0)
-            return (void*)(size_t)((T4A5C10Panels*)&g_66EA48)->ReleaseHandle_49FE90();
-        return (void*)(size_t)((T4A5C10Panels*)&g_66EA48)->M_49FE60();
+            return (void*)(size_t)((T4A5C10Panels*)&g_panel_system_66ea48)->ReleaseHandle_49FE90();
+        return (void*)(size_t)((T4A5C10Panels*)&g_panel_system_66ea48)->M_49FE60();
     }
     return result;
 }
@@ -1511,9 +1511,9 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     p = buf;
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
-        ((RGE_Base_Game*)g_6645c4)->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
-        ((RGE_Base_Game*)g_6645c4)->M_41FAA0(0);
-        (*(T4A62901E8**)((char*)g_6645c4 + 0x1e8))
+        ((RGE_Base_Game*)g_game_6645c4)->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+        ((RGE_Base_Game*)g_game_6645c4)->M_41FAA0(0);
+        (*(T4A62901E8**)((char*)g_game_6645c4 + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {
             if (this->HelpAt_DC(&p, &n, a2, a3))
@@ -1540,17 +1540,17 @@ int TEasy_Panel::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {
             if (a2 == 0 || a2 == 1)
-                g_66EA48.DestroyPanel_49F960("OKDialog");
+                g_panel_system_66ea48.DestroyPanel_49F960("OKDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoDialog")) {
             if (a2 == 0 || a2 == 1)
-                g_66EA48.DestroyPanel_49F960("YesNoDialog");
+                g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoCancelDialog")) {
             if (a2 == 0 || a2 == 1 || a2 == 2)
-                g_66EA48.DestroyPanel_49F960("YesNoCancelDialog");
+                g_panel_system_66ea48.DestroyPanel_49F960("YesNoCancelDialog");
             return 1;
         }
     }
@@ -1666,7 +1666,7 @@ int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
                     break;
                 s->field_7e0 = s->field_498[i];
                 if (s->field_6c8[i] != -1)
-                    ((T4A6570App*)g_6645c4)->PlaySound_4222C0(s->field_6c8[i], 0, 0);
+                    ((T4A6570App*)g_game_6645c4)->PlaySound_4222C0(s->field_6c8[i], 0, 0);
                 if (s->field_490 && s->field_5b0[i] != -1) {
                     s->field_490->SetStringId_104(s->field_5b0[i], 0, 0);
                     if (s->field_490->field_6c == 0)
@@ -1730,10 +1730,10 @@ int TEasy_Panel::M_4A6730(TPanel* parent, TRIBE_Panel_Timeline** out, int a3, in
         error_dc = 1;
         return 0;
     }
-    void* e7 = c7 >= 0 ? g_6645c4->Font_41F6A0(c7) : g_6645c4->Font_41F6A0(13);
-    void* e8 = c8 >= 0 ? g_6645c4->Font_41F6A0(c8) : g_6645c4->Font_41F6A0(13);
-    void* e9 = c9 >= 0 ? g_6645c4->Font_41F6A0(c9) : g_6645c4->Font_41F6A0(13);
-    void* e10 = c10 >= 0 ? g_6645c4->Font_41F6A0(c10) : g_6645c4->Font_41F6A0(13);
+    void* e7 = c7 >= 0 ? g_game_6645c4->Font_41F6A0(c7) : g_game_6645c4->Font_41F6A0(13);
+    void* e8 = c8 >= 0 ? g_game_6645c4->Font_41F6A0(c8) : g_game_6645c4->Font_41F6A0(13);
+    void* e9 = c9 >= 0 ? g_game_6645c4->Font_41F6A0(c9) : g_game_6645c4->Font_41F6A0(13);
+    void* e10 = c10 >= 0 ? g_game_6645c4->Font_41F6A0(c10) : g_game_6645c4->Font_41F6A0(13);
     if (!(*out)->Setup_5AD5E0(parent->GetRenderArea_460650(), parent, a3, a4, a5, a6,
                               e7, e8, e9, e10, 0, 0, 0, 0, 0, 0, 0)) {
         error_dc = 1;

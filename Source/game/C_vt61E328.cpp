@@ -62,10 +62,10 @@ public:
     void Update_412C30(int v);
     void F_416D20();
 };
-#include "engine-late/C_occgrid.hpp"   // g_772278 unit occupancy grid
+#include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
 class T435AD0Snd { public: void Flash_5D3AA0(int a, int b, int c, int d); };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-extern OccGrid* g_772278;
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+extern OccGrid* g_occ_grid_772278;
 extern unsigned int* g_77227c[];
 
 // Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
@@ -193,7 +193,7 @@ MATCH_FUNC(0x434860)
 C_vt61E328_434860::~C_vt61E328_434860()
 {
     if (field_04 >= 0)
-        g_772278->Update_5DCEF0(field_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
+        g_occ_grid_772278->Update_5DCEF0(field_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
                            field_08->w_16, vis_15c, 0, (OccEntry**)field_138);
 }
 #endif
@@ -317,11 +317,11 @@ void RGE_Combat_Object::M_434BF0(int a)
 {
 #ifndef MATCHED_NATIVE
     if (id_04 >= 0)
-        g_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
+        g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
                            master_08->w_16, vis_15c, 0, (OccEntry**)field_138);
     SetType_408010(a);
     if (id_04 >= 0)
-        g_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
+        g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
                            master_08->w_16, 0, vis_15c, (OccEntry**)field_138);
 #endif
 }
@@ -755,7 +755,7 @@ void RGE_Combat_Object::M_435A50(int a1, int a2)
 #ifndef MATCHED_NATIVE
     M_52AE50(a1, a2);
     if (inside_obj_20 && id_04 >= 0) {
-        g_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
+        g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, (int)x_38, (int)y_3c, field_161,
                            master_08->w_16, vis_15c, 0, (OccEntry**)field_138);
         vis_15c = 0;
     }
@@ -811,7 +811,7 @@ unsigned char RGE_Combat_Object::M_435AD0()
         }
         unsigned int nv = vis_15c;
         if (nv != old) {
-            g_772278->Update_5DCEF0(id_04, owner_0c->player_id, x, y, field_161,
+            g_occ_grid_772278->Update_5DCEF0(id_04, owner_0c->player_id, x, y, field_161,
                                master_08->w_16, old, nv, (OccEntry**)field_138);
             if (field_16c) {
                 RGE_Game_World* w = owner_0c->world_8c;
@@ -826,10 +826,10 @@ unsigned char RGE_Combat_Object::M_435AD0()
                 if (found >= 0 && !w->players_4c[found]->Get_48F970()) {
                     RGE_Player* pl = owner_0c->world_8c->players_4c[found];
                     SetOwner_4c(pl);
-                    if (pl == (RGE_Player*)g_6645c4->CurrentPlayer_41F840()) {
+                    if (pl == (RGE_Player*)g_game_6645c4->CurrentPlayer_41F840()) {
                         if (master_08->kind_4 != 0x50 || field_1c4 == 0) {
-                            g_6645c4->PlaySound_4222C0(0x26, 0, 0);
-                            T435AD0Snd* s = (T435AD0Snd*)g_6645c4->slot_011();
+                            g_game_6645c4->PlaySound_4222C0(0x26, 0, 0);
+                            T435AD0Snd* s = (T435AD0Snd*)g_game_6645c4->slot_011();
                             if (s)
                                 s->Flash_5D3AA0(id_04, 0x5dc, 2, 4);
                         }

@@ -63,7 +63,7 @@ TRIBE_Action_Make_Tech* TRIBE_Action_Make_Tech::Init_54ABE0(int a1, int a2, int 
 // in the tech tree (0x5910EE), reported (0x65) and refunded (owner slot
 // +0x178); cancel sound; base action dtor 0x409630.
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 class C_vt6290C4_54AC20 : public T54AB40Action {
 public:
@@ -74,10 +74,10 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
 {
     TRIBE_Action_Make_Tech* self = (TRIBE_Action_Make_Tech*)this;
     if (self->state_0c != 1) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         if (!w->game_state_29) {
             ((T6290C4Player*)self->actor_08->owner_0c)->tech_102c->Cancel_5910EE(self->type_40, 1);
-            g_6645c4->Notify_40(0x65, self->actor_08->owner_0c->player_id, self->type_40, 0, 0);
+            g_game_6645c4->Notify_40(0x65, self->actor_08->owner_0c->player_id, self->type_40, 0, 0);
             ((T6290C4Player*)self->actor_08->owner_0c)->Done_178(self->type_40, self->actor_08->id_04, -1, self->f44);
             self->actor_08->M_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         }
@@ -125,7 +125,7 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
         return 1;
     case 6: {
         float rate;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             rate = 1000.0f;
         else {
             rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104;
@@ -139,7 +139,7 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
         }
         if (!((T6290C4Player*)actor_08->owner_0c)->tech_102c->Research_590793(type_40, rate)) {
             SetState_4015F0(1);
-            g_6645c4->Notify_40(0x64, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
+            g_game_6645c4->Notify_40(0x64, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
             ((T6290C4Player*)actor_08->owner_0c)->Done_17C(type_40, actor_08->id_04, f44);
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26c, 0, 0);
             return 1;
@@ -157,7 +157,7 @@ int TRIBE_Action_Make_Tech::Cancel_54AF10()
 {
     SetState_4015F0(1);
     ((T6290C4Player*)actor_08->owner_0c)->tech_102c->Cancel_5910EE(type_40, 1);
-    g_6645c4->Notify_40(0x65, actor_08->owner_0c->player_id, type_40, 0, 0);
+    g_game_6645c4->Notify_40(0x65, actor_08->owner_0c->player_id, type_40, 0, 0);
     ((T6290C4Player*)actor_08->owner_0c)->Done_178(type_40, actor_08->id_04, -1, f44);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
     return 1;

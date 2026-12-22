@@ -19,7 +19,7 @@ void __cdecl sub_49F4A0()
 MATCH_FUNC(0x49F4B0)
 void __cdecl sub_49F4B0()
 {
-    g_66EA48.Init_49F4E0();
+    g_panel_system_66ea48.Init_49F4E0();
 }
 
 extern void __cdecl sub_5FD62D(void* fn);   // atexit
@@ -35,5 +35,5 @@ void __cdecl sub_49F4C0()
 MATCH_FUNC(0x49F4D0)
 void __cdecl sub_49F4D0()
 {
-    g_66EA48.Destroy_49F570();
+    g_panel_system_66ea48.Destroy_49F570();
 }

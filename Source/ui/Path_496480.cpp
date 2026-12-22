@@ -3,7 +3,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern float g_61c584;
 
@@ -1059,7 +1059,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
     Obj_496480* target;
     float distSq;
     if (targetId >= 0)
-        target = ((Obj_496480*)g_6645c4->world_41C->GetObject_5EA420(targetId));
+        target = ((Obj_496480*)g_game_6645c4->world_41C->GetObject_5EA420(targetId));
     else
         target = 0;
     if (target) {

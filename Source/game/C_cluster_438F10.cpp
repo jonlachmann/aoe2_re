@@ -62,7 +62,7 @@ extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);           // _open
 extern int __cdecl sub_5FDADE(int fh, void* buf, int n);           // _read
 extern int __cdecl sub_5FDA2B(int a1);                             // _close
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 
 // sub_438FA0 (VA 0x438FA0) - stdcall: copies a 16-byte (four dword) struct.
@@ -123,7 +123,7 @@ void TSavedGameList::Scan_439030()
     int count = 0;
 
     M_438F10();
-    if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+    if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", "*.mgs");
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), "*.mgs");
@@ -155,7 +155,7 @@ void TSavedGameList::Scan_439030()
             r->fileName_0[strlen(path)] = 0;
             ((unsigned long*)&r->time_8)[1] = fd.ftLastWriteTimeHi;
             ((unsigned long*)&r->time_8)[0] = fd.ftLastWriteTimeLo;
-            if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+            if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
                 sub_5FCE14(path, "%s%s", "c:\\", fd.cFileName);
             else
                 sub_5FCE14(path, "%s%s", Dir_439610(), fd.cFileName);
@@ -292,7 +292,7 @@ int TSavedGameList::FindText_439530(char* text, int v, char* out)
 MATCH_FUNC(0x439610)
 char* TSavedGameList::Dir_439610()
 {
-    return ((char*)*(int**)(((char*)ADDR(g_6645c4)) + 0x24) + 0xc3f);
+    return ((char*)*(int**)(((char*)ADDR(g_game_6645c4)) + 0x24) + 0xc3f);
 }
 
 extern "C" int __cdecl sub_5FDFB5(int fh, int off, int whence);    // _lseek
@@ -304,7 +304,7 @@ int TSavedGameList::Save_439620(R439840Hdr* h, char* name)
 {
     char path[260];
     h->version_10 = 0x11;
-    if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+    if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", name);
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), name);
@@ -365,7 +365,7 @@ int TSavedGameList::Load_439840(R439840Hdr* h, char* name)
         return 0;
     Default_439410(h);
     if (!sub_5FCC80(name, "\\")) {
-        if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+        if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
             sub_5FCE14(path, "%s%s", "c:\\", name);
         else
             sub_5FCE14(path, "%s%s", Dir_439610(), name);
@@ -410,7 +410,7 @@ int TSavedGameList::FreeSlot_439980(char* out)
     int i;
     for (i = 0; i < 30; i++)
     {
-        if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+        if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
             sub_5FCE14(path, g_str_s_tempsave_d_mgs_651114, "c:\\", i);
         else
             sub_5FCE14(path, g_str_s_tempsave_d_mgs_651114, Dir_439610(), i);
@@ -444,7 +444,7 @@ MATCH_FUNC(0x439A70)
 void TSavedGameList::Delete_439A70(char* name)
 {
     char path[260];
-    if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+    if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
         sub_5FCE14(path, "%s%s", "c:\\", name);
     else
         sub_5FCE14(path, "%s%s", Dir_439610(), name);
@@ -466,7 +466,7 @@ void TSavedGameList::DeleteTemp_439AE0(G4396F0* guid)
         if (GuidEq_4396F0((G4396F0*)&records_E54[i].data_10, guid))
         {
             Load_439840(&h, records_E54[i].fileName_0);
-            if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
+            if (((TRIBE_Game*)ADDR(g_game_6645c4))->GetB44_421730())
                 sub_5FCE14(path, "%s%s", "c:\\", records_E54[i].fileName_0);
             else
                 sub_5FCE14(path, "%s%s", Dir_439610(), records_E54[i].fileName_0);

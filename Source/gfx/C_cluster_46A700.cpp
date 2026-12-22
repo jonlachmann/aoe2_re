@@ -34,7 +34,7 @@ S46A260_46A280::~S46A260_46A280()
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #include "app/C_vt61CE24.hpp"
-static inline RGE_Game_World* World() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* World() { return g_game_6645c4->world_41C; }
 extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern void* __cdecl sub_5F8F60(int n);                    // operator new
 

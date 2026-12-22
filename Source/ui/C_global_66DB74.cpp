@@ -23,8 +23,8 @@ struct S48BOwn { char pad[0x8c]; S48BTab* f8c; };
 struct S48BObj { int pad0; int f4; RGE_Master_Static_Object* type; S48BOwn* owner; };
 #include "ui/C_vt6213C0.hpp"   // folded: S48BMap
 #include "engine-late/C_vt62D238.hpp"   // folded: S48BWorld
-extern C_global_66DB74* g_66db74;
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+extern C_global_66DB74* g_object_manager_66db74;
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_66e1e4;
 extern int g_66e1f0[];
 extern S48BHit* g_66e380[];
@@ -67,15 +67,15 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         return;
     g_66e3f4 = 0;
     g_66e3f8 = 0;
-    g_66db74->Set_49C2C0(g_66e1f0, &g_66e3f8, 0x19);
+    g_object_manager_66db74->Set_49C2C0(g_66e1f0, &g_66e3f8, 0x19);
     if (list && count > 0) {
-        g_66db74->Set_49C270(1, list, count);
+        g_object_manager_66db74->Set_49C270(1, list, count);
     } else {
         g_66e1e4 = obj->f4;
-        g_66db74->Set_49C270(1, &g_66e1e4, 1);
+        g_object_manager_66db74->Set_49C270(1, &g_66e1e4, 1);
     }
-    g_66db74->Set_49C2F0(1, scale * obj->type->radius_x_34);
-    RGE_Map* map = g_6645c4->world_41C->map_34;
+    g_object_manager_66db74->Set_49C2F0(1, scale * obj->type->radius_x_34);
+    RGE_Map* map = g_game_6645c4->world_41C->map_34;
     float x0, y0, x1, y1;
     if (p0[0] < 0.0f)
         x0 = 0.0f;
@@ -101,13 +101,13 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
         y1 = map->height - g_61c59c;
     else
         y1 = p1[2];
-    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
+    int color = g_object_manager_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
     if (draw == 1)
-        g_66db74->Line_49BF00(x0, y0, x1, y1, color);
-    g_66db74->Scan_49CF60(x0, y0, x1, y1, 0x10, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
-    g_66db74->Set_49C2F0(0, 0);
+        g_object_manager_66db74->Line_49BF00(x0, y0, x1, y1, color);
+    g_object_manager_66db74->Scan_49CF60(x0, y0, x1, y1, 0x10, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_object_manager_66db74->Set_49C2F0(0, 0);
     if (draw == 1)
-        g_66db74->Reset_49BCC0();
+        g_object_manager_66db74->Reset_49BCC0();
 }
 
 extern int g_66e3fc;
@@ -167,20 +167,20 @@ void Smooth_48BD90(S48BObj* obj, S48BPath* path)
     if (!obj || !path || path->count_0c <= 2)
         return;
     g_66dfdc = obj->f4;
-    g_66db74->Set_49C270(1, &g_66dfdc, 1);
-    g_66db74->Set_49C2F0(1, obj->type->radius_x_34);
-    int color = g_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
+    g_object_manager_66db74->Set_49C270(1, &g_66dfdc, 1);
+    g_object_manager_66db74->Set_49C2F0(1, obj->type->radius_x_34);
+    int color = g_object_manager_66db74->Color_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
     int i = 1;
     while (i + 1 < path->count_0c) {
-        g_66db74->Line_49BF00(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,
+        g_object_manager_66db74->Line_49BF00(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,
                               path->GetAt_4A6EE0(i + 1).x, path->GetAt_4A6EE0(i + 1).z, color);
-        if (g_66db74->Blocked_49C310(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,
+        if (g_object_manager_66db74->Blocked_49C310(path->GetAt_4A6EE0(i - 1).x, path->GetAt_4A6EE0(i - 1).z,
                                      path->GetAt_4A6EE0(i + 1).x, path->GetAt_4A6EE0(i + 1).z,
                                      0x40, -2, 0, 0) == 1)
             i++;
         else
             path->RemoveAt_4A7060(i);
     }
-    g_66db74->Set_49C2F0(0, 0);
-    g_66db74->Reset_49BCC0();
+    g_object_manager_66db74->Set_49C2F0(0, 0);
+    g_object_manager_66db74->Reset_49BCC0();
 }

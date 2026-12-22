@@ -8,7 +8,7 @@
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5DE810 — constructor body of the 0x62CEE8 minimap (between the RGE
 // diam_map 0x61E9CC and the game minimap 0x62C634): RGE init 0x443970,
@@ -43,7 +43,7 @@ public:
     void SelectClear_4AD800();
 };
 #undef V4
-static inline ProgInfo* Cfg62CEE8() { return g_6645c4->progInfo_24; }
+static inline ProgInfo* Cfg62CEE8() { return g_game_6645c4->progInfo_24; }
 
 // 0x5DE850 — slot 28 mouse down: only over a map tile, then the panel base.
 MATCH_FUNC(0x5DE850)
@@ -61,10 +61,10 @@ int TRIBE_Diamond_Map::Slot28_5DE850(int button, int x, int y, int ctrl, int shi
 MATCH_FUNC(0x5DE8A0)
 int TRIBE_Diamond_Map::Slot37_5DE8A0(int x, int y, int c, int d)
 {
-    if (!g_6645c4->Hook_41F660(0)) {
-        int mode = g_6645c4->gameMode_1D8;
+    if (!g_game_6645c4->Hook_41F660(0)) {
+        int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-            int st = g_6645c4->field_1DC;
+            int st = g_game_6645c4->field_1DC;
             if (st != 0x6f && st != 0x6d && st != 0x82 && st != 0x83 && st != 0x84
                 && st != 0x85 && st != 0x86 && st != 0x87 && st != 0x88
                 && Cfg62CEE8()->mode_8e0 == 2) {
@@ -83,9 +83,9 @@ int TRIBE_Diamond_Map::Slot37_5DE8A0(int x, int y, int c, int d)
 MATCH_FUNC(0x5DE970)
 int TRIBE_Diamond_Map::Slot39_5DE970(int x, int y, int c, int d)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-        if (g_6645c4->Hook_41F660(0)) {
+        if (g_game_6645c4->Hook_41F660(0)) {
             if (f_158)
                 Release_4457F0();
             else
@@ -105,7 +105,7 @@ int TRIBE_Diamond_Map::Slot39_5DE970(int x, int y, int c, int d)
 MATCH_FUNC(0x5DE9E0)
 int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
         if (f_158) {
             Release_4457F0();
@@ -114,9 +114,9 @@ int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
         Hook_4A1CD0();
         short col, row;
         V62CEE8_Tile* tile;
-        if (!g_6645c4->Hook_41F660(0) && g_6645c4->gameMode_1D8 != 5
+        if (!g_game_6645c4->Hook_41F660(0) && g_game_6645c4->gameMode_1D8 != 5
             && Pick_445560(x, y, &col, &row, &tile)) {
-            switch (g_6645c4->field_1DC) {
+            switch (g_game_6645c4->field_1DC) {
             case 5:
                 Slot69(x, y);
                 return 1;
@@ -138,8 +138,8 @@ int TRIBE_Diamond_Map::Slot40_5DE9E0(int x, int y, int c, int d)
 MATCH_FUNC(0x5DEB00)
 int TRIBE_Diamond_Map::Slot42_5DEB00(int x, int y, int c, int d)
 {
-    if (!g_6645c4->Hook_41F660(0)) {
-        int mode = g_6645c4->gameMode_1D8;
+    if (!g_game_6645c4->Hook_41F660(0)) {
+        int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
             if (Cfg62CEE8()->mode_8e0 == 2) {
                 if (mode == 4 || mode == 6 || mode == 7)
@@ -159,18 +159,18 @@ int TRIBE_Diamond_Map::Slot42_5DEB00(int x, int y, int c, int d)
 MATCH_FUNC(0x5DEB80)
 int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
         if (f_158) {
             Release_4457F0();
             return 1;
         }
         Hook_4A1CD0();
-        if (g_6645c4->Hook_41F660(0))
+        if (g_game_6645c4->Hook_41F660(0))
             return 0;
         if (b_f0 == 1 || b_f0 == 2) {
             if (Cfg62CEE8()->mode_8e0 == 2) {
-                if (!g_6645c4->field_1DC && g_6645c4->gameMode_1D8 != 5) {
+                if (!g_game_6645c4->field_1DC && g_game_6645c4->gameMode_1D8 != 5) {
                     if (!d) {
                         if (Slot67(x, y))
                             return 1;
@@ -182,9 +182,9 @@ int TRIBE_Diamond_Map::Slot45_5DEB80(int x, int y, int c, int d)
                         return 1;
                     }
                 }
-            } else if (g_6645c4->gameMode_1D8 != 7) {
-                if (g_6645c4->field_1DC) {
-                    g_6645c4->slot_004(0, 0);
+            } else if (g_game_6645c4->gameMode_1D8 != 7) {
+                if (g_game_6645c4->field_1DC) {
+                    g_game_6645c4->slot_004(0, 0);
                     return 0;
                 }
                 player_fc->SelectClear_4AD800();
@@ -203,7 +203,7 @@ void C_diam_map::Draw_5DED00()
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
     Draw_444370();
-    g_6645c4->Add_41C800(7, timeGetTime() - t0);
+    g_game_6645c4->Add_41C800(7, timeGetTime() - t0);
 #endif
 }
 
@@ -235,7 +235,7 @@ int TRIBE_Diamond_Map::Slot68_5DEDC0(int x, int y)
     V62CEE8_Tile* tile;
     if (Pick_445560(x, y, &col, &row, &tile))
         r = player_fc->Cmd_B4(r, (float)col + 0.5f, (float)row + 0.5f);
-    g_6645c4->slot_004(0, 0);
+    g_game_6645c4->slot_004(0, 0);
     return r;
 }
 
@@ -250,7 +250,7 @@ int TRIBE_Diamond_Map::Slot69_5DEE60(int x, int y)
     V62CEE8_Tile* tile;
     if (Pick_445560(x, y, &col, &row, &tile))
         r = player_fc->Cmd_B8(r, (float)col + 0.5f, (float)row + 0.5f);
-    g_6645c4->slot_004(0, 0);
+    g_game_6645c4->slot_004(0, 0);
     return r;
 }
 #endif

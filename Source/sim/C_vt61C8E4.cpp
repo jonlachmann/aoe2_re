@@ -370,7 +370,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         targetY_24 = t->y_3c;
         targetZ_28 = t->z_40;
         N4073F0* a;
-        if (field_44 == 1 || g_6645c4->field_9DC) {
+        if (field_44 == 1 || g_game_6645c4->field_9DC) {
             a = (N4073F0*)new N407460(actor_08, (int)target_10, task_30->workRange_24, M_4053A0());
         } else {
             RGE_Master_Action_Object* m = t->master_08;
@@ -548,7 +548,7 @@ char RGE_Action_Gather::Update_404850()
             return 0;
         case 3:
             if (state_0c == 0xf2)
-                g_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
+                g_game_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
             if (actor_08->owner_0c->Get_48F970() == 1) {
                 SetState_4015F0(0xd);
                 return 0;
@@ -561,7 +561,7 @@ char RGE_Action_Gather::Update_404850()
             return 0;
         case 1: case 2: case 5:
             if (state_0c == 0xf2)
-                g_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
+                g_game_6645c4->Notify_40(0x7f, actor_08->owner_0c->player_id, actor_08->id_04, 0, 0);
             if (state_0c == 0xb) {
                 SetState_4015F0(3);
                 return 0;
@@ -642,7 +642,7 @@ char RGE_Action_Gather::Update_404850()
         return 0;
     case 7: {
         float amount, scale, cap, gain, total, diff;
-        if (field_44 > 1 && field_44 > field_45 + 1 && g_6645c4->field_9DC == 0) {
+        if (field_44 > 1 && field_44 > field_45 + 1 && g_game_6645c4->field_9DC == 0) {
             field_4c += actor_08->owner_0c->world_8c->delta_sec_a8;
             if (!(field_4c < field_48)) {
                 field_45++;
@@ -659,7 +659,7 @@ char RGE_Action_Gather::Update_404850()
             SetState_4015F0(3);
             return 0;
         }
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             amount = t->field_44;
         else
             amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((U403FC0*)actor_08)->master_08->work_rate_104 *

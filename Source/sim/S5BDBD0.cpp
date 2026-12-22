@@ -105,7 +105,7 @@ public:
     T5BD640Sel* CurrentPlayer_41F840();
 };
 extern "C" int __cdecl sub_55A0C0(int id);
-#define APP_5BD640 ((T5BD640App*)g_6645c4)
+#define APP_5BD640 ((T5BD640App*)g_game_6645c4)
 MATCH_FUNC(0x5BD640)
 unsigned char S5BDBD0::Check_5BD640(int time, RGE_Game_World* world)
 {

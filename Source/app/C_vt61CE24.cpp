@@ -1553,7 +1553,7 @@ float RGE_Action_Object::SetZ_48D400(float z)
 }
 
 // 0x48D550 — after the update: mark this unit in the obstruction map
-// (g_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
+// (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
 class T48D550Map {
@@ -1572,14 +1572,14 @@ public:
     char pad_20[0x1b8 - 0x20];
     class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
 };
-extern T48D550Map* g_66db74;
+extern T48D550Map* g_object_manager_66db74;
 MATCH_FUNC(0x48D550)
 void RGE_Action_Object::Post_48D550()
 {
     if (Moving_48F7F0() == 1)
-        g_66db74->Mark_49BCA0(this, 0x10);
+        g_object_manager_66db74->Mark_49BCA0(this, 0x10);
     else
-        g_66db74->Mark_49BCA0(this, 0);
+        g_object_manager_66db74->Mark_49BCA0(this, 0);
 }
 
 // 0x48D580 — vtable +0x134: can this unit stand at (x, y)? The tile must be
@@ -1606,17 +1606,17 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
 {
     int ix = (int)x;
     int iy = (int)y;
-    if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
+    if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->w_08 || iy >= g_object_manager_66db74->h_0c)
         return 0;
     RGE_Game_World* pl = owner_0c->world_8c;
-    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
-    if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
+    int c = g_object_manager_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
+    if (g_object_manager_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
-    g_66db74->Set_49C2F0(1, master_08->radius_x_34);
+    g_object_manager_66db74->Set_49C2F0(1, master_08->radius_x_34);
     g_66dfd4 = id_04;
-    g_66db74->Set_49C270(1, &g_66dfd4, 1);
-    g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
-    g_66db74->Set_49C2F0(0, 0);
+    g_object_manager_66db74->Set_49C270(1, &g_66dfd4, 1);
+    g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_object_manager_66db74->Set_49C2F0(0, 0);
     return g_66e3f4 <= 0;
 }
 
@@ -1631,21 +1631,21 @@ int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
 {
     int ix = (int)x;
     int iy = (int)y;
-    if (ix < 0 || iy < 0 || ix >= g_66db74->w_08 || iy >= g_66db74->h_0c)
+    if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->w_08 || iy >= g_object_manager_66db74->h_0c)
         return 0;
     RGE_Game_World* pl = owner_0c->world_8c;
-    int c = g_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
-    if (g_66db74->rows_1c[iy][ix] & (c ^ 0xff))
+    int c = g_object_manager_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
+    if (g_object_manager_66db74->rows_1c[iy][ix] & (c ^ 0xff))
         return 0;
-    g_66db74->Set_49C2F0(1, master_08->radius_x_34);
+    g_object_manager_66db74->Set_49C2F0(1, master_08->radius_x_34);
     if (ids && n > 0) {
-        g_66db74->Set_49C270(1, ids, n);
+        g_object_manager_66db74->Set_49C270(1, ids, n);
     } else {
         g_66dfcc = id_04;
-        g_66db74->Set_49C270(1, &g_66dfcc, 1);
+        g_object_manager_66db74->Set_49C270(1, &g_66dfcc, 1);
     }
-    g_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
-    g_66db74->Set_49C2F0(0, 0);
+    g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_object_manager_66db74->Set_49C2F0(0, 0);
     return g_66e3f4 <= 0;
 }
 #endif
@@ -1715,9 +1715,9 @@ int RGE_Action_Object::Path_48D8D0(int id, float a2, float* out)
         return 0;
     T48D8D0Pts pts(-1);
     g_66dfc0 = id;
-    int c = g_66db74->Color_49C070(((void**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
-    g_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
-    int r = g_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
+    int c = g_object_manager_66db74->Color_49C070(((void**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
+    g_object_manager_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
+    int r = g_object_manager_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
                                              u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
                                              owner_0c->player_id, 0, 0, 1);
     if (r != 0 && r != 1)
@@ -2081,8 +2081,8 @@ int RGE_Action_Object::GrowWaypoints_48E4F0(int n)
 // 0x48E6A0 / 0x48E710 — vtable +0x204/+0x200: distance from vec_E4 (or the
 // given point) along the current path's point list (by id when not cached).
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-#include "engine-late/C_vt62D238.hpp"   // game world (g_6645c4 +0x41C)
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #endif
 #include "ui/C_cluster_4A6990.hpp"
 class T48E6A0Pts {
@@ -2106,7 +2106,7 @@ void* RGE_Action_Object::CopyPath_48E5C0(int* out)
         return 0;
     T48E5C0Pts* p = (T48E5C0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         p = (T48E5C0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0());
         if (!p)
             return 0;
@@ -2133,7 +2133,7 @@ float RGE_Action_Object::PathDist_48E6A0()
         return g_61C584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
             return g_61C584;
@@ -2152,7 +2152,7 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
         return g_61C584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
             return g_61C584;
@@ -2266,8 +2266,8 @@ int RGE_Action_Object::PathTime_48E9F0()
 // plus edx/ecx swaps in the second GetAt call and the flag updates. Tried: a
 // float dz local, field = g | field forms, volatile flags.
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
-#include "engine-late/C_vt62D238.hpp"   // game world (g_6645c4 +0x41C)
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+#include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 struct T48EAE0Flags {
     unsigned int v;
     void Clr(unsigned int m) { v &= ~m; }
@@ -2332,10 +2332,10 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5,
     } else {
         path_108->Reset_4A6990();
     }
-    T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->world_41C->AddPath_5EACE0();
+    T48EAE0Pts* p = (T48EAE0Pts*)g_game_6645c4->world_41C->AddPath_5EACE0();
     if (!p)
         return 0;
-    p->time_1c = g_6645c4->world_41C->world_time_10;
+    p->time_1c = g_game_6645c4->world_41C->world_time_10;
     if (pendingPath_10C && pendingPath_10C->pts_10 && pendingPath_10C->state_1c == 2) {
         Vector3 d;
         d = position_E4 - pendingPath_10C->pts_10->GetAt_4A6EE0(0);
@@ -2448,11 +2448,11 @@ int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
         pendingPath_10C->Reset_4A6990();
     }
     if (mode != 2) {
-        T48EAE0Pts* p = (T48EAE0Pts*)g_6645c4->world_41C->AddPath_5EACE0();
+        T48EAE0Pts* p = (T48EAE0Pts*)g_game_6645c4->world_41C->AddPath_5EACE0();
         if (p) {
             p->PushFront_4A6F50(((T48EAE0Pts*)pts)->GetAt_4A6EE0(0));
             p->Append_4A6FF0(((T48EAE0Pts*)pts)->GetAt_4A6EE0(((T48EAE0Pts*)pts)->count_0c - 1));
-            p->time_1c = g_6645c4->world_41C->world_time_10;
+            p->time_1c = g_game_6645c4->world_41C->world_time_10;
             np = new T48EAE0Path;
             if (np) {
                 np->mode_0c = 2;
@@ -2460,7 +2460,7 @@ int RGE_Action_Object::SetPending_48EFC0(void* pts, int a2, int a3, int mode)
                 np->f20 = a3;
                 np->f24 = a2;
             } else {
-                g_6645c4->world_41C->RemovePath_5EAD90((class TWorldPath*)pts);
+                g_game_6645c4->world_41C->RemovePath_5EAD90((class TWorldPath*)pts);
             }
         }
     }
@@ -2792,7 +2792,7 @@ int __cdecl sub_48BF10(int a1);
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
-static inline RGE_Game_World* W48() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W48() { return g_game_6645c4->world_41C; }
 static inline Vector3* Last48(T48EAE0Pts* p)
 {
     if (p->count_0c >= 2)

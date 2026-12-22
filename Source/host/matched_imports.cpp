@@ -518,7 +518,7 @@ extern "C" int cv_ui_520f50;
 extern "C" int cv_ui_520ed0;
 extern "C" int cv_ui_521090;
 extern "C" int Native_MenuIdleTicks(void* obj, int count);
-extern "C" void* g_6645c4;
+extern "C" void* g_game_6645c4;
 extern "C" int g_cvt_idle_hits;
 extern "C" int matched_winmain(void)
 {
@@ -535,7 +535,7 @@ extern "C" int matched_winmain(void)
             cv_win_class, cv_win_handle,
             cv_de50_hits, cv_e070_hits);
     {
-        int idle = Native_MenuIdleTicks(g_6645c4, 8);
+        int idle = Native_MenuIdleTicks(g_game_6645c4, 8);
         fprintf(stderr, "[matched-imports] menu idle ticks from matched 0x5BB2D0: %d (body hits %d)\n",
                 idle, g_cvt_idle_hits);
     }

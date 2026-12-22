@@ -10,7 +10,7 @@
 // lookup key on the +0x90 TSound_Driver child.
 #include "types/ui/C_cluster_498AD0.h"
 extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_520CE0.hpp"
 
 // 0x498700 — music player constructor (0x41DAA0-area caller `new`s it as
@@ -64,24 +64,24 @@ TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int
     field_3f4 = 0;
     lookup_key_258 = -1;
     name_129 = 0;
-    ((T498700App*)g_6645c4)->field_1d4->ReadString_4BE010(0, (int)g_str_cdpath_64D83C);
+    ((T498700App*)g_game_6645c4)->field_1d4->ReadString_4BE010(0, (int)g_str_cdpath_64D83C);
     switch ((unsigned char)mode_104) {
     case 1:
         break;
     case 2:
-        sub_5FCE14(pad_00, g_str_s_s_midi_653314, g_6645c4->installDir_210,
-                   ((T498700App*)g_6645c4)->field_24 + 0xf4e);
+        sub_5FCE14(pad_00, g_str_s_s_midi_653314, g_game_6645c4->installDir_210,
+                   ((T498700App*)g_game_6645c4)->field_24 + 0xf4e);
         break;
     case 3:
-        sub_5FCE14(pad_00, g_str_s_s_64D854, g_6645c4->installDir_210,
-                   ((T498700App*)g_6645c4)->field_24 + 0x1362);
+        sub_5FCE14(pad_00, g_str_s_s_64D854, g_game_6645c4->installDir_210,
+                   ((T498700App*)g_game_6645c4)->field_24 + 0x1362);
         break;
     case 4:
-        sub_5FCE14(pad_00, g_str_s_s_64D854, g_6645c4->installDir_210,
-                   ((T498700App*)g_6645c4)->field_24 + 0x1362);
+        sub_5FCE14(pad_00, g_str_s_s_64D854, g_game_6645c4->installDir_210,
+                   ((T498700App*)g_game_6645c4)->field_24 + 0x1362);
         break;
     default:
-        sub_5FCE14(pad_00, ((T498700App*)g_6645c4)->field_24 + 0xf4e);
+        sub_5FCE14(pad_00, ((T498700App*)g_game_6645c4)->field_24 + 0xf4e);
         break;
     }
     Open_4988E0();
@@ -176,7 +176,7 @@ void TMusic_System::Close_498AD0()
     if (active_114 == 0)
         return;
     Forget_499660();
-    TRIBE_Game* gt = g_6645c4;
+    TRIBE_Game* gt = g_game_6645c4;
     TSound_Driver* child = gt->soundManager_90;
     switch ((unsigned char)mode_104)
     {

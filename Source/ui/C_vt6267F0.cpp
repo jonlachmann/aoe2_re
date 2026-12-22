@@ -137,8 +137,8 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
 {
     Reset_51C790();
     field_850 = 0;
-    field_834 = g_66EA48.FindPanel_49F630("MP Setup Screen");
-    int dd = g_6645c4->drawArea_6C;
+    field_834 = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4A23E0(dd, 0, "scr2", 0xc384, 1, 0, 0, 0, 0, 1)) {
         field_dc = 1;
         return;
@@ -152,7 +152,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
     field_7f8 = 0x1f4;
     field_7f0 = 0x46;
     field_7f4 = 0x46;
-    if (g_6645c4->Get9A9_4217B0())
+    if (g_game_6645c4->Get9A9_4217B0())
         field_7fc = 0x122;
     else
         field_7fc = 0x15c;
@@ -165,7 +165,7 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
     ((T51C320Panel*)field_804)->SetHelp_4A21B0(-1, -1);
     if (!M_4A4570(this, &field_7e8, 0x25fe, field_7f0, field_7f4 - 0x14, 0x12c, 0x14, 4, 0, 0, 0))
         return;
-    if (g_6645c4->Get9A9_4217B0()) {
+    if (g_game_6645c4->Get9A9_4217B0()) {
         if (!M_4A4570(this, &field_848, 0x2bcf, 0x41, 0x172, 0xc8, 0x14, 4, 0, 0, 0))
             return;
         if (!M_4A4ED0(this, &field_84c, 0x82, 0x64, 0x46, 0x186, 0x82, 0x18, 0xb))
@@ -176,12 +176,12 @@ C_vt6267F0_51C320::C_vt6267F0_51C320()
         field_84c->AddString_4B2940(0x2bd2, 2);
         field_84c->AddString_4B2940(0x2bd1, 1);
         field_84c->AddString_4B2940(0x2bd0, 0);
-        int level = g_6645c4->Get_422320();
+        int level = g_game_6645c4->Get_422320();
         if (level < 0 || level > 4) {
             level = 3;
-            g_6645c4->Set_422330(level);
+            g_game_6645c4->Set_422330(level);
         }
-        g_6645c4->Set9BE_421C20(level);
+        g_game_6645c4->Set9BE_421C20(level);
         field_84c->SelectByValue_4B2810(field_84c->M_4B2A10(level));
     }
     if (!M_4A3D40(this, &field_838, 0xfa1, 0, 0xaa, 0x1b8, 0x8c, 0x1e, 0, 0, 0))
@@ -336,12 +336,12 @@ int TRIBE_Screen_Select_Scenario::Tick_51C990()
         Tabs_51CF50();
         SetCurrChild_4A1DD0(scenario_list_800);
     }
-    if (g_6645c4->field_200 == 0)
-        g_6645c4->Hook_421EC0();
+    if (g_game_6645c4->field_200 == 0)
+        g_game_6645c4->Hook_421EC0();
     if (mp_setup_834 && relookup_850)
     {
         relookup_850 = 0;
-        mp_setup_834 = g_66EA48.FindPanel_49F630("MP Setup Screen");
+        mp_setup_834 = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
     }
     if (mp_setup_834)
         mp_setup_834->slot_19();
@@ -377,42 +377,42 @@ int TRIBE_Screen_Select_Scenario::Notify_51CA70(TPanel* who, int code, int a3, i
         {
             SetCurrChild_4A1DD0(scenario_list_800);
             Apply_51CEC0();
-            if (g_6645c4->Get9AA_4217C0())
+            if (g_game_6645c4->Get9AA_4217C0())
             {
-                g_6645c4->Hook_421E60();
-                TPanel* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
+                g_game_6645c4->Hook_421E60();
+                TPanel* mp = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
                     mp->Notify_C4(this, 1, 0, 0);
-                g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Select Scenario Screen");
                 return 1;
             }
-            g_6645c4->ClearCA_421D40();
-            if (g_6645c4->M_5B8260(g_6645c4->Ptr9A9_4217A0(), 0))
-                g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+            g_game_6645c4->ClearCA_421D40();
+            if (g_game_6645c4->M_5B8260(g_game_6645c4->Ptr9A9_4217A0(), 0))
+                g_panel_system_66ea48.DestroyPanel_49F960("Select Scenario Screen");
             return 1;
         }
         if (who == cancel_btn_83c && code == 1)
         {
-            g_6645c4->Hook_421E60();
-            if (g_6645c4->Get9AA_4217C0())
+            g_game_6645c4->Hook_421E60();
+            if (g_game_6645c4->Get9AA_4217C0())
             {
-                TPanel* mp = g_66EA48.FindPanel_49F630("MP Setup Screen");
+                TPanel* mp = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
                 if (mp)
                     mp->Notify_C4(this, 2, 0, 0);
-                g_66EA48.SetCurrentPanel_49F770("MP Setup Screen", 0);
-                g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("MP Setup Screen", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("Select Scenario Screen");
                 return 1;
             }
             SetCurrChild_4A1DD0(scenario_list_800);
             new T51CA70Menu;
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("Select Scenario Screen");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("Select Scenario Screen");
             return 1;
         }
         if (who == help_btn_840 && code == 1)
         {
-            g_6645c4->M_41F5F0();
+            g_game_6645c4->M_41F5F0();
             return 1;
         }
         if (who == scenario_list_800)
@@ -443,7 +443,7 @@ void TRIBE_Screen_Select_Scenario::Fill_51CD10()
     T51CD10Find fd;
     scenario_list_800->Clear_4BD5E0();
     scenario_list_800->bulkAdd_174 = 1;
-    ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", g_6645c4->progInfo_24->dir_d44);
+    ((Sprintf2_51CD10)sub_5FCE14)(buf, "%s*.scn", g_game_6645c4->progInfo_24->dir_d44);
     h = sub_5FEB15(buf, &fd);
     if (h != -1)
     {
@@ -472,7 +472,7 @@ MATCH_FUNC(0x51CE60)
 void TRIBE_Screen_Select_Scenario::Select_51CE60()
 {
     selected_844 = -1;
-    int i = scenario_list_800->FindText_4BD430(g_6645c4->Ptr9A9_4217A0());
+    int i = scenario_list_800->FindText_4BD430(g_game_6645c4->Ptr9A9_4217A0());
     if (i != -1)
     {
         scenario_list_800->MoveSelection_4B60B0(1, i, 1);
@@ -487,15 +487,15 @@ void TRIBE_Screen_Select_Scenario::Select_51CE60()
 MATCH_FUNC(0x51CEC0)
 void TRIBE_Screen_Select_Scenario::Apply_51CEC0()
 {
-    g_6645c4->M_421A80((char*)scenario_list_800->GetCurLineValue_4BD490());
-    if (g_6645c4->Get9A9_4217B0())
+    g_game_6645c4->M_421A80((char*)scenario_list_800->GetCurLineValue_4BD490());
+    if (g_game_6645c4->Get9A9_4217B0())
     {
-        g_6645c4->Set9BE_421C20(difficulty_drop_84c->M_4B2A90());
-        g_6645c4->Set_422330(difficulty_drop_84c->M_4B2A90());
-        g_6645c4->Set928_421A60(1);
-        g_6645c4->SetByte_5BB1E0(0);
-        g_6645c4->SetByte_5BB1F0(0);
-        g_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9BE_421C20(difficulty_drop_84c->M_4B2A90());
+        g_game_6645c4->Set_422330(difficulty_drop_84c->M_4B2A90());
+        g_game_6645c4->Set928_421A60(1);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->Set9D4_421AB0(0);
     }
 }
 

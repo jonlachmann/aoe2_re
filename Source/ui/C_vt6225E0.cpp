@@ -87,7 +87,7 @@ MATCH_FUNC(0x4B0FA0)
 int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
                              char* pic, int picId, int a7)
 {
-    TDropDownPanel* drop = (TDropDownPanel*)g_66EA48.GetFocusPanel_47DA00();
+    TDropDownPanel* drop = (TDropDownPanel*)g_panel_system_66ea48.GetFocusPanel_47DA00();
     if (drop && drop->panel_type_f2 == 6)
         drop->SetDropState_4B1E60(1);
     owner_7ec = owner;
@@ -112,7 +112,7 @@ int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
         parent_40->SetCurrChild_4A1DD0(this);
     }
     ((S4A1E50*)this)->M_4A1E50(1, 0);
-    g_66EA48.SetFocusPanel_49F850((int)this);
+    g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
     return 1;
 }
 
@@ -138,7 +138,7 @@ int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
     }
     slot_04(*(unsigned char*)&a5);
     ((S4A1E50*)this)->M_4A1E50(1, 0);
-    g_66EA48.SetFocusPanel_49F850((int)this);
+    g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
     if (parent_40) {
         prev_focus_7e8 = parent_40->curr_child_3c;
         parent_40->SetCurrChild_4A1DD0(this);
@@ -151,8 +151,8 @@ int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
 MATCH_FUNC(0x4B11A0)
 C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
 {
-    if (!g_66EA48.FocusChild_49F910())
-        g_66EA48.SetFocusPanel_49F850(0);
+    if (!g_panel_system_66ea48.FocusChild_49F910())
+        g_panel_system_66ea48.SetFocusPanel_49F850(0);
     if (field_40)
     {
         field_40->SetRedraw_20(2);

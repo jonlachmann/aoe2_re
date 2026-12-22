@@ -122,7 +122,7 @@ int TribePredatorUnitAIModule::Notify_584AC0(Msg584AC0* m, int a2)
 // else 5.
 #ifndef MATCHED_NATIVE
 #include "app/C_vt61CE24.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x584B90)
 int TribePredatorUnitAIModule::Update_584B90(int a1)
 {
@@ -131,7 +131,7 @@ int TribePredatorUnitAIModule::Update_584B90(int a1)
     int saved = f1a0;
     float range = -1.0f;
     int id = V_3C(4, 2, 2, -1, -1, 0);
-    switch (g_6645c4->Get9BE_4219E0()) {
+    switch (g_game_6645c4->Get9BE_4219E0()) {
     case 4:
         range = unit_04->master_08->line_of_sight_2c * 0.33333334f;
         break;

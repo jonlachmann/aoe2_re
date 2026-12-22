@@ -6,7 +6,7 @@
 #include "C_lobby_433550.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/C_global_66451C.hpp"
 
 // 16-byte GUID copied by value.
@@ -514,7 +514,7 @@ int TLobbyHandler::Receive_433ED0()
     }
     ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Got a propertyresponse message", lobbyLaunched_18);
     M433ED0Msg* m = (M433ED0Msg*)buf;
-    guid = *(G433550*)((char*)g_6645c4->progInfo_24 + 0x920);
+    guid = *(G433550*)((char*)g_game_6645c4->progInfo_24 + 0x920);
     if (!memcmp(&m->guid_18, &guid, 16))
     {
         if (m->hr_28 == 0)
@@ -572,7 +572,7 @@ int TLobbyHandler::Receive_433ED0()
 MATCH_FUNC(0x434460)
 void TLobbyHandler::SatisfyLaunchCriteria_434460(int what)
 {
-    if (g_664520->IsHost_42D490())
+    if (g_comm_handler_664520->IsHost_42D490())
         playerIdSet_188 = 1;
     if (what == 1)
     {
@@ -590,11 +590,11 @@ void TLobbyHandler::SatisfyLaunchCriteria_434460(int what)
         if (gameType_30 != 4 && gameType_30 != 5)
         {
             ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: Launching regular");
-            g_6645c4->LobbyLaunch_5BB930(0);
+            g_game_6645c4->LobbyLaunch_5BB930(0);
             return;
         }
         ((Log3Fn_433550)sub_4378C0)(log_c, 8, "satisfyLobbyLaunchCriteria: Launching restore");
-        g_6645c4->LobbyLaunch_5BB930(1);
+        g_game_6645c4->LobbyLaunch_5BB930(1);
     }
 }
 
@@ -620,7 +620,7 @@ long TLobbyHandler::RequestPresets_434570()
     msg.type_0 = 7;
     msg.field_4 = 0;
     msg.app_8 = g_642f88;
-    msg.guid_18 = *(G433550*)((char*)g_6645c4->progInfo_24 + 0x920);
+    msg.guid_18 = *(G433550*)((char*)g_game_6645c4->progInfo_24 + 0x920);
     long r = lobby_8->SendLobbyMessage(0, 0, &msg, 0x28);
     if (r == 0)
         ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");

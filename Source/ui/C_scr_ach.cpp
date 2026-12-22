@@ -20,7 +20,7 @@
 // "restart" button (+0xACC), the player name/team rows, the column labels and
 // the 8x8 value table; then open page 1. Written over an address-suffixed
 // view so the real screen-base ctor/dtor give the EH frame.
-// A local for g_6645c4->field_90 gives the original's eax for the +0xC84 store.
+// A local for g_game_6645c4->field_90 gives the original's eax for the +0xC84 store.
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C064.hpp"
 #include "ui/C_pnl_btn.hpp"
@@ -118,7 +118,7 @@ public:
     TTextPanel* field_c94;         // +0xC94
     int field_c98;                // +0xC98
 };
-#define ACH_CW() ((TAchWorld*)g_6645c4->world_41C)
+#define ACH_CW() ((TAchWorld*)g_game_6645c4->world_41C)
 MATCH_FUNC(0x4CFC10)
 C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievements Screen")
 {
@@ -162,14 +162,14 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     field_c60 = 0;
     field_c88 = 0;
     field_c8c = 0;
-    TSound_Driver* snd = g_6645c4->soundManager_90;
+    TSound_Driver* snd = g_game_6645c4->soundManager_90;
     field_c84 = snd;
     field_c98 = 0;
     g_74067C = 0;
     field_81c = 8;
     field_820 = 0xc;
     {
-        int* e = (int*)g_6645c4->Font_41F6A0(0x1d);
+        int* e = (int*)g_game_6645c4->Font_41F6A0(0x1d);
         if (e) {
             int w = e[1];
             field_81c = w;
@@ -196,7 +196,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     field_c10 = 0;
     strcpy(bg, "scr10");
     SetF8_4A3410(0x320, 0x258);
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, bg, 0xc38d, 1)) {
         field_dc = 1;
         return;
@@ -308,7 +308,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         field_ab0[i]->SetActive_14(1);
     }
     field_c80 = 1;
-    field_c7c = g_6645c4->Sound_41F6E0(1);
+    field_c7c = g_game_6645c4->Sound_41F6E0(1);
     if (!CreateButton_4A3DE0(this, &field_ac8, g_662be0, 0, 0x282, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
         field_dc = 1;
         return;
@@ -323,12 +323,12 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
         field_7ec = 1;
     } else {
         field_c60->SetActive_14(1);
-        if (g_6645c4->Get9A9_4217B0() != 1) {
+        if (g_game_6645c4->Get9A9_4217B0() != 1) {
             if (field_7e4 == 1) {
                 field_ac8->SetTextId_4AF720(0, 0x2699);
                 field_ac8->SetHelp_4A21B0(0xa4f3, -1);
                 field_7ec = 2;
-            } else if (g_664520 && g_664520->IsLobbyLaunched_42DBB0() == 1) {
+            } else if (g_comm_handler_664520 && g_comm_handler_664520->IsLobbyLaunched_42DBB0() == 1) {
                 field_ac8->SetTextId_4AF720(0, 0x269c);
                 field_ac8->SetHelp_4A21B0(0xa4f6, -1);
                 field_7ec = 3;
@@ -337,7 +337,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
                 field_ac8->SetHelp_4A21B0(0xa4f5, -1);
                 field_7ec = 4;
             }
-        } else if (g_6645c4->Get9D4_421780() == 1 && g_6645c4->IsZero928_421770() != 1) {
+        } else if (g_game_6645c4->Get9D4_421780() == 1 && g_game_6645c4->IsZero928_421770() != 1) {
             if (field_7e4 == 1) {
                 field_ac8->SetTextId_4AF720(0, 0x2699);
                 field_ac8->SetHelp_4A21B0(0xa4f3, -1);
@@ -347,7 +347,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
                 field_ac8->SetHelp_4A21B0(0xa4f4, -1);
                 field_7ec = 5;
             }
-        } else if (g_6645c4->Get9D4_421780() == 1 && g_6645c4->Get9D8_421790() == 1) {
+        } else if (g_game_6645c4->Get9D4_421780() == 1 && g_game_6645c4->Get9D8_421790() == 1) {
             field_ac8->SetTextId_4AF720(0, 0x269b);
             field_ac8->SetHelp_4A21B0(0xa4f4, -1);
             field_7ec = 5;
@@ -361,7 +361,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
             field_7ec = 4;
         }
     }
-    if (field_7e4 && g_6645c4->Get9A9_4217B0()) {
+    if (field_7e4 && g_game_6645c4->Get9A9_4217B0()) {
         if (!Button_4A3D40(this, &field_acc, 0x26da, 0, 0x1fe, 0x1ee, 0x89, 0x28, 0x1e, 0, 0)) {
             field_dc = 1;
             return;
@@ -528,7 +528,7 @@ C_scr_ach_4D0AF0::~C_scr_ach_4D0AF0()
     int j;
 
     StopMusic_4D3A70();
-    g_66EA48.DestroyPanel_49F960("YesNoDialog");
+    g_panel_system_66ea48.DestroyPanel_49F960("YesNoDialog");
     if (field_c64)
     {
         delete field_c64;
@@ -602,8 +602,8 @@ extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
 struct AchBest { unsigned max; unsigned v[8]; };
 
-#define ACH_WORLD() ((TRIBE_World*)g_6645c4->world_41C)
-#define ACH_PLAYER(i) ((TRIBE_Player*)g_6645c4->world_41C->players_4c[i])
+#define ACH_WORLD() ((TRIBE_World*)g_game_6645c4->world_41C)
+#define ACH_PLAYER(i) ((TRIBE_Player*)g_game_6645c4->world_41C->players_4c[i])
 #define ACH_SCORE(pl) ((RGE_Victory_Conditions*)(pl)->score_84)
 
 // Largest positive value wins column c.
@@ -703,8 +703,8 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
     numbuf[0] = 0;
     pctbuf[0] = 0;
     line[0] = 0;
-    g_6645c4->Hook_421E60();
-    n = g_6645c4->world_41C->player_count_48;
+    g_game_6645c4->Hook_421E60();
+    n = g_game_6645c4->world_41C->player_count_48;
     page_7e8 = page;
     panel_c90->SetActive_14(0);
     title_828->SetActive_14(1);
@@ -1011,16 +1011,16 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
         if (end_mode_7e4)
         {
             StopMusic_4D3A70();
-            g_6645c4->GameOver_5B5360();
-            g_66EA48.DestroyPanel_49F960("Achievements Screen");
+            g_game_6645c4->GameOver_5B5360();
+            g_panel_system_66ea48.DestroyPanel_49F960("Achievements Screen");
             return;
         }
-        if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-            g_6645c4->Hook_41F730(0, 0);
-        g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-        g_6645c4->M_421F20();
-        g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-        g_66EA48.DestroyPanel_49F960("Achievements Screen");
+        if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+            g_game_6645c4->Hook_41F730(0, 0);
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+        g_game_6645c4->M_421F20();
+        g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+        g_panel_system_66ea48.DestroyPanel_49F960("Achievements Screen");
         return;
     }
     panel_c34->SetActive_14(0);
@@ -1064,7 +1064,7 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
 struct TAchDrawColor { int f0; int index_4; };
 #include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 class TAchDrawTxt { public: char* GetCurLineValue_4BD490(); };
-#define ACH_DPL(i) ((RGE_Player*)g_6645c4->world_41C->players_4c[i])
+#define ACH_DPL(i) ((RGE_Player*)g_game_6645c4->world_41C->players_4c[i])
 #define ACH_AREA() (((TPanel*)this)->render_area_20)
 // The j == 6 marker indexes [j - 1]/[j]: VC6 folds j to 6 there, after
 // strength reduction gave strlen's [5] its own pointer (two IVs, as orig).
@@ -1085,7 +1085,7 @@ void TRIBE_Screen_Achievements::Draw_4D2900()
 
     Draw_4B9B90();
     this->BeginDraw_28(0);
-    n = g_6645c4->world_41C->player_count_48;
+    n = g_game_6645c4->world_41C->player_count_48;
     if (ACH_AREA()->Lock_45FD90("scr_ach::draw", 1))
     {
         if (tab_shape_c70)
@@ -1123,7 +1123,7 @@ void TRIBE_Screen_Achievements::Draw_4D2900()
                 if (pl && pl->color_table_158)
                 {
                     color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_table_158->type_04, 0);
-                    int team = ((TRIBE_World*)g_6645c4->world_41C)->Get_5CF980(i);
+                    int team = ((TRIBE_World*)g_game_6645c4->world_41C)->Get_5CF980(i);
                     if (team > 1 && team <= 5)
                         team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);
                     else
@@ -1277,7 +1277,7 @@ int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4
         if (who == back_btn_c60)
         {
             StopMusic_4D3A70();
-            g_6645c4->M_41F5F0();
+            g_game_6645c4->M_41F5F0();
             return 1;
         }
         if (who == tabs_ab0[6])
@@ -1285,36 +1285,36 @@ int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4
             switch (exit_kind_7ec)
             {
             case 1:
-                if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-                    g_6645c4->Hook_41F730(0, 0);
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                    g_game_6645c4->Hook_41F730(0, 0);
             case 2:
-                g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-                g_6645c4->M_421F20();
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+                g_game_6645c4->M_421F20();
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 break;
             case 3:
                 StopMusic_4D3A70();
-                g_6645c4->M_41F5F0();
+                g_game_6645c4->M_41F5F0();
                 break;
             case 4:
             case 5:
                 StopMusic_4D3A70();
-                g_6645c4->GameOver_5B5360();
+                g_game_6645c4->GameOver_5B5360();
                 break;
             }
-            g_66EA48.DestroyPanel_49F960("Achievements Screen");
+            g_panel_system_66ea48.DestroyPanel_49F960("Achievements Screen");
             return 1;
         }
         if (who == panel_acc)
         {
-            TRIBE_Screen_Game* game = (TRIBE_Screen_Game*)g_66EA48.FindPanel_49F630("Game Screen");
+            TRIBE_Screen_Game* game = (TRIBE_Screen_Game*)g_panel_system_66ea48.FindPanel_49F630("Game Screen");
             if (game && game->HelpActive_4E85F0())
             {
-                g_6645c4->SetGameMode_00C(5);
-                g_664520->PostNotify_428460(0x17cb);
+                g_game_6645c4->SetGameMode_00C(5);
+                g_comm_handler_664520->PostNotify_428460(0x17cb);
                 return 1;
             }
-            g_6645c4->Restart_5B55A0();
+            g_game_6645c4->Restart_5B55A0();
             return 1;
         }
     }
@@ -1324,8 +1324,8 @@ int TRIBE_Screen_Achievements::Notify_4D2EF0(void* who, int code, int a3, int a4
 MATCH_FUNC(0x4D3070)
 int TRIBE_Screen_Achievements::Idle_4D3070()
 {
-    if (!g_6645c4->field_200)
-        g_6645c4->Hook_421EC0();
+    if (!g_game_6645c4->field_200)
+        g_game_6645c4->Hook_421EC0();
     if (!music_started_c98 && have_focus_78 && end_mode_7e4)
         PlayMusic_4D3970();
     return Sub_4A1160();
@@ -1484,33 +1484,33 @@ int TRIBE_Screen_Achievements::Mouse_4D3270(int x, int y, int a3, int a4)
                 {
                 case 1:
                     if (i < 5)
-                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
+                        g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 case 2:
                     if (i < 6)
-                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
+                        g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 case 3:
                     if (i < 6)
                     {
-                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
+                        g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                         if (i == 5)
                         {
                             t1[0] = 0;
                             t2[0] = 0;
-                            g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[5]), t1, 0xff);
-                            g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[6]), t2, 0xff);
+                            g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[5]), t1, 0xff);
+                            g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[6]), t2, 0xff);
                             sub_5FCE14(buf, "%s / %s", t1, t2);
                         }
                     }
                     break;
                 case 4:
                     if (i < 6)
-                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
+                        g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 case 5:
                     if (i < 6)
-                        g_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
+                        g_game_6645c4->GetString_41C920(ACH_HELP(col_headers_bd0[i]), buf, 0xff);
                     break;
                 }
                 ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
@@ -1520,25 +1520,25 @@ int TRIBE_Screen_Achievements::Mouse_4D3270(int x, int y, int a3, int a4)
         if (panel_c10->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(panel_c10), buf, 0xff);
+            g_game_6645c4->GetString_41C920(ACH_HELP(panel_c10), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
         else if (panel_c94->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(panel_c94), buf, 0xff);
+            g_game_6645c4->GetString_41C920(ACH_HELP(panel_c94), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
         else if (tabs_ab0[6]->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(tabs_ab0[6]), buf, 0xff);
+            g_game_6645c4->GetString_41C920(ACH_HELP(tabs_ab0[6]), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
         else if (panel_acc && ((TPanel*)panel_acc)->Contains_CC(x, y))
         {
             buf[0] = 0;
-            g_6645c4->GetString_41C920(ACH_HELP(panel_acc), buf, 0xff);
+            g_game_6645c4->GetString_41C920(ACH_HELP(panel_acc), buf, 0xff);
             ACH_STATUS()->SetMarkupText_108(buf, 0, 0);
         }
     }
@@ -1554,22 +1554,22 @@ public:
 MATCH_FUNC(0x4D3870)
 int TRIBE_Screen_Achievements::Key_4D3870(int key, int a2, int alt, int ctrl, int shift)
 {
-    if (((T4D3870Keys*)g_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift) != 0x2c)
+    if (((T4D3870Keys*)g_game_6645c4->Get_5BC9B0())->Find_472FB0(1, key, ctrl, alt, shift) != 0x2c)
     {
         if (key == 0x1b)
         {
             if (!end_mode_7e4)
             {
-                if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-                    g_6645c4->Hook_41F730(0, 0);
-                g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-                g_6645c4->M_421F20();
-                g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+                if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                    g_game_6645c4->Hook_41F730(0, 0);
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+                g_game_6645c4->M_421F20();
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             }
             else
             {
                 StopMusic_4D3A70();
-                g_6645c4->GameOver_5B5360();
+                g_game_6645c4->GameOver_5B5360();
             }
         }
         else
@@ -1580,18 +1580,18 @@ int TRIBE_Screen_Achievements::Key_4D3870(int key, int a2, int alt, int ctrl, in
         if (end_mode_7e4)
         {
             StopMusic_4D3A70();
-            g_6645c4->GameOver_5B5360();
+            g_game_6645c4->GameOver_5B5360();
         }
         else
         {
-            if (g_6645c4->Get9A9_4217B0() == 1 && g_6645c4->field_B3C == 0)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Blank Screen", 0);
-            g_6645c4->M_421F20();
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && g_game_6645c4->field_B3C == 0)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Blank Screen", 0);
+            g_game_6645c4->M_421F20();
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
         }
     }
-    g_66EA48.DestroyPanel_49F960("Achievements Screen");
+    g_panel_system_66ea48.DestroyPanel_49F960("Achievements Screen");
     return 1;
 }
 
@@ -1603,26 +1603,26 @@ void TRIBE_Screen_Achievements::PlayMusic_4D3970()
 {
     if (music_started_c98 == 0)
     {
-        sound_mgr_c84 = g_6645c4->soundManager_90;
+        sound_mgr_c84 = g_game_6645c4->soundManager_90;
         if (sound_mgr_c84)
         {
-            if (g_6645c4->CurrentPlayer_41F840()->field_a2 == 1)
+            if (g_game_6645c4->CurrentPlayer_41F840()->field_a2 == 1)
             {
-                if (g_6645c4->victoryMusic_10 == -1)
+                if (g_game_6645c4->victoryMusic_10 == -1)
                 {
-                    char k = g_6645c4->world_41C->game_over_2a;
+                    char k = g_game_6645c4->world_41C->game_over_2a;
                     if (k == 0x64 || k == 0x65)
-                        g_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won2.mp3", 0, 0, 6);
+                        g_game_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won2.mp3", 0, 0, 6);
                     else
-                        g_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won1.mp3", 0, 0, 6);
+                        g_game_6645c4->victoryMusic_10 = sound_mgr_c84->LoadEx_521090((int)"stream\\won1.mp3", 0, 0, 6);
                 }
-                sound_mgr_c84->Play_5215F0(g_6645c4->victoryMusic_10);
+                sound_mgr_c84->Play_5215F0(g_game_6645c4->victoryMusic_10);
             }
             else
             {
-                if (g_6645c4->defeatMusic_14 == -1)
-                    g_6645c4->defeatMusic_14 = sound_mgr_c84->LoadEx_521090((int)"stream\\lost.mp3", 0, 0, 6);
-                sound_mgr_c84->Play_5215F0(g_6645c4->defeatMusic_14);
+                if (g_game_6645c4->defeatMusic_14 == -1)
+                    g_game_6645c4->defeatMusic_14 = sound_mgr_c84->LoadEx_521090((int)"stream\\lost.mp3", 0, 0, 6);
+                sound_mgr_c84->Play_5215F0(g_game_6645c4->defeatMusic_14);
             }
         }
         music_started_c98 = 1;
@@ -1632,15 +1632,15 @@ void TRIBE_Screen_Achievements::PlayMusic_4D3970()
 MATCH_FUNC(0x4D3A70)
 void TRIBE_Screen_Achievements::StopMusic_4D3A70()
 {
-    sound_mgr_c84 = g_6645c4->soundManager_90;
+    sound_mgr_c84 = g_game_6645c4->soundManager_90;
     if (sound_mgr_c84)
     {
-        sound_mgr_c84->Stop_521720(g_6645c4->victoryMusic_10);
-        sound_mgr_c84->Release_521470(g_6645c4->victoryMusic_10);
-        g_6645c4->victoryMusic_10 = -1;
-        sound_mgr_c84->Stop_521720(g_6645c4->defeatMusic_14);
-        sound_mgr_c84->Release_521470(g_6645c4->defeatMusic_14);
-        g_6645c4->defeatMusic_14 = -1;
+        sound_mgr_c84->Stop_521720(g_game_6645c4->victoryMusic_10);
+        sound_mgr_c84->Release_521470(g_game_6645c4->victoryMusic_10);
+        g_game_6645c4->victoryMusic_10 = -1;
+        sound_mgr_c84->Stop_521720(g_game_6645c4->defeatMusic_14);
+        sound_mgr_c84->Release_521470(g_game_6645c4->defeatMusic_14);
+        g_game_6645c4->defeatMusic_14 = -1;
     }
     music_started_c98 = 0;
 }
@@ -1701,6 +1701,6 @@ MATCH_FUNC(0x4D3C30)
 int TRIBE_Screen_Achievements::M_4D3C30()
 {
     if (sound_id_c80 != -1)
-        sound_C7C = (C_cluster_520720*)g_6645c4->Sound_41F6E0(sound_id_c80);
+        sound_C7C = (C_cluster_520720*)g_game_6645c4->Sound_41F6E0(sound_id_c80);
     return Sub_4A22A0();
 }

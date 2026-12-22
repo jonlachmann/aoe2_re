@@ -128,7 +128,7 @@ int TRIBE_Building_Object::Get_52CB60()
     return this->field_23C;
 }
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x527A10 — vtable +0x18: game-screen gate. If the game object is in state
 // 1 (or the +0x70 mode is 1) forward to 0x528BB0; mode 0 forwards through this
@@ -145,11 +145,11 @@ public:
 MATCH_FUNC(0x527A10)
 void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 {
-    if (g_6645c4->field_1DC == 1) {
+    if (g_game_6645c4->field_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
         return;
     }
-    switch ((unsigned char)g_6645c4->field_70) {
+    switch ((unsigned char)g_game_6645c4->field_70) {
     case 0:
         this->DrawBox_20(a1, a2, a3);
         return;
@@ -169,11 +169,11 @@ void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
 MATCH_FUNC(0x527A90)
 void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
 {
-    if (g_6645c4->field_1DC == 1) {
+    if (g_game_6645c4->field_1DC == 1) {
         ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
         return;
     }
-    switch ((unsigned char)g_6645c4->field_70) {
+    switch ((unsigned char)g_game_6645c4->field_70) {
     case 1:
         ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
         return;
@@ -756,7 +756,7 @@ int TRIBE_Building_Object::Init_52D2E0(Master52D2E0* m, Owner531120* o, float x,
     field_240 = 1;
     field_244 = 0;
     if (owner_0C->id_9c && owner_0c->world_8c->game_state_29 == 3
-        && g_6645c4->Get928_421760() && g_6645c4->Get9A9_4217B0() && g_6645c4->gameMode_1D8 != 7) {
+        && g_game_6645c4->Get928_421760() && g_game_6645c4->Get9A9_4217B0() && g_game_6645c4->gameMode_1D8 != 7) {
         int t = master_08->id_10;
         if (t == 0x75 || t == 0x9b || t == 0x46)
             M_532C60(1);
@@ -930,13 +930,13 @@ void TRIBE_Building_Object::StatusCheck_531120()
             if (field_1EE == mode)
                 return;
             if (field_1EE != -1)
-                g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+                g_game_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = mode;
-            g_6645c4->Notify_40(0x7c, owner_0C->id_9c, mode, 0, 0);
+            g_game_6645c4->Notify_40(0x7c, owner_0C->id_9c, mode, 0, 0);
             return;
         }
         if (field_1EE != -1) {
-            g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+            g_game_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = -1;
         }
         Act531120* n = new Act531120(this, *id_1DC, -1, 0);
@@ -1437,7 +1437,7 @@ void TRIBE_Building_Object::DrainCarried_531050()
             -owner_0C->Sum_5A5AD0(type) * amount, 0);
     }
     if (field_1EE != -1) {
-        g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+        g_game_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
         field_1EE = -1;
     }
     carriedCount_1E2 = 0;
@@ -1490,7 +1490,7 @@ found:
     }
     if (i == 0) {
         if (field_1EE != -1) {
-            g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+            g_game_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = -1;
         }
         acts_1E8->Clear_4058C0();
@@ -1543,7 +1543,7 @@ found:
     }
     if (index == 0) {
         if (field_1EE != -1) {
-            g_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
+            g_game_6645c4->Notify_40(0x7d, owner_0C->id_9c, field_1EE, 0, 0);
             field_1EE = -1;
         }
         acts_1E8->Clear_4058C0();
@@ -1610,7 +1610,7 @@ class KindDel52F510 { public: virtual ~KindDel52F510(); };
 struct Map52F480 { int Add_45DA00(void* o, int* cell); void Remove_45DAB0(void* o); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 class Obs52F480 { public: void Add_49B660(void* o); void Remove_49BBB0(void* o); };
-extern Obs52F480* g_66db74;
+extern Obs52F480* g_object_manager_66db74;
 class C_vt627428_52F480 {
 public:
     VF52F16(0) VF52F16(1) VF52F16(2) VF52F16(3) VF52F16(4)
@@ -1792,7 +1792,7 @@ void C_vt627428_52F480::Found_52F480()
 {
     if (!field_195 && field_218 == g_61C584 && !field_21d) {
         Log_168(&g_655c58);
-        g_66db74->Remove_49BBB0(this);
+        g_object_manager_66db74->Remove_49BBB0(this);
         field_08 = field_08->Clone_20();
         field_195 = 1;
         field_08->f3c = 0;
@@ -1819,7 +1819,7 @@ void C_vt627428_52F480::Unfound_52F510()
             int x = (int)field_38;
             field_254 = ((Map52F480*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
         }
-        g_66db74->Add_49B660(this);
+        g_object_manager_66db74->Add_49B660(this);
         field_114 = field_0c->world_8c->world_time_10;
     }
 }
@@ -2034,7 +2034,7 @@ char TRIBE_Building_Object::M_534E10(TRIBE_Building_Object* a1, int a2, int a3, 
 {
     if (!a1)
         return false;
-    if (g_6645c4->field_9DC != 0) {
+    if (g_game_6645c4->field_9DC != 0) {
         if (master_08->id_10 == 0x7a ||
             master_08->id_10 == 0x7b) {
             this->M_407BF0(id_04, id_04, 0x200, 0x258, a1->id_04, 0);
@@ -2643,8 +2643,8 @@ MATCH_FUNC(0x5317D0)
 void TRIBE_Building_Object::Vt_5317D0(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_61C584
-        || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
-            && ((Owner531120*)g_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c))) {
+        || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
+            && ((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c))) {
         M_531720();
         Draw_5276E0(a1, (short)a2, (short)a3, a4);
     }
@@ -2655,8 +2655,8 @@ MATCH_FUNC(0x531860)
 void TRIBE_Building_Object::M_531860(int a1, int a2, int a3, int a4)
 {
     if (object_state_48 || build_218 != g_61C584
-        || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
-            && ((Owner531120*)g_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
+        || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
+            && ((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
         Draw_5278A0(a1, a2, a3, a4);
 }
 
@@ -2664,8 +2664,8 @@ MATCH_FUNC(0x5318E0)
 void TRIBE_Building_Object::M_5318E0(int a1, int a2, int a3)
 {
     if (object_state_48 || build_218 != g_61C584
-        || (owner_0C->Vt_1c(((Owner531120*)g_6645c4->CurrentPlayer_41F840())->id_9c)
-            && ((Owner531120*)g_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
+        || (owner_0C->Vt_1c(((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->id_9c)
+            && ((Owner531120*)g_game_6645c4->CurrentPlayer_41F840())->Vt_1c(owner_0C->id_9c)))
         Draw_527940(a1, a2, a3);
 }
 
@@ -2687,14 +2687,14 @@ void TRIBE_Building_Object::M_531BC0(int a1)
 {
     field_23C = a1;
     if (a1 == 1)
-        moveTime_114 = ((S531BC0Lookup*)g_6645c4->world_41C)->f10;
+        moveTime_114 = ((S531BC0Lookup*)g_game_6645c4->world_41C)->f10;
 }
 
 // 0x531BF0 / 0x531D80 — two-ended (gate/wall-pair) open/close logic: the two
 // +0x1C8/+0x1CC end objects' positions are cached at +0x224/+0x230 when
 // +0x240 is set; 0x531D80 scans the obstruction grid between the ends
 // (skipping this and both ends, margin 0.4) for live units and counts those
-// the owner treats as allied (vtable +0x1C == 1). Guest-only (g_66db74 view).
+// the owner treats as allied (vtable +0x1C == 1). Guest-only (g_object_manager_66db74 view).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
@@ -2750,11 +2750,11 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
     g_7408ec[0] = id_04;
     g_7408ec[1] = ((RGE_Static_Object*)table[0])->id_04;
     g_7408ec[2] = ((RGE_Static_Object*)table[1])->id_04;
-    ((T531D80Obs*)g_66db74)->SetSkip_49C270(1, g_7408ec, 3);
-    ((T531D80Obs*)g_66db74)->Set_49C2F0(1, 0.4f);
+    ((T531D80Obs*)g_object_manager_66db74)->SetSkip_49C270(1, g_7408ec, 3);
+    ((T531D80Obs*)g_object_manager_66db74)->Set_49C2F0(1, 0.4f);
     int n;
     H531D80* hits[10];
-    ((T531D80Obs*)g_66db74)->Scan_49CF60(((RGE_Static_Object*)table[0])->world_x_38, ((RGE_Static_Object*)table[0])->world_y_3c,
+    ((T531D80Obs*)g_object_manager_66db74)->Scan_49CF60(((RGE_Static_Object*)table[0])->world_x_38, ((RGE_Static_Object*)table[0])->world_y_3c,
         ((RGE_Static_Object*)table[1])->world_x_38, ((RGE_Static_Object*)table[1])->world_y_3c, 0x10, &n, hits, 10, -2, 0, 0);
     *count = 0;
     *allied = 0;
@@ -2776,7 +2776,7 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
             }
         }
     }
-    ((T531D80Obs*)g_66db74)->Set_49C2F0(0, 0);
+    ((T531D80Obs*)g_object_manager_66db74)->Set_49C2F0(0, 0);
 }
 #endif
 // Slot +0x378 init override. The +0x170 triple is an (unrolled) 3-step loop:
@@ -3919,7 +3919,7 @@ void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
         if (M52DD40->b1c0)
             Connect_52F210(1);
         if (M52DD40->type_1c6 > -1) {
-            g_66db74->Remove_49BBB0(this);
+            g_object_manager_66db74->Remove_49BBB0(this);
             if (tile_1c && !field_1c4) {
                 int x0 = (int)(world_x_38 - M52DD40->f34);
                 int y0 = (int)(world_y_3c - M52DD40->f38);
@@ -3939,7 +3939,7 @@ void TRIBE_Building_Object::SetState_52DD40(unsigned char st)
             if (M52DD40->sound_1b8 && O52DD40->id_9c == O52DD40->world_8c->f94)
                 M52DD40->sound_1b8->Play_51FF10(1, 0, 0, -1, -1);
             if (M52DD40->class_16 != 0x33 && !field_1c4 && M52DD40->type_1c6 == -1)
-                g_6645c4->Notify_40(0x69, O52DD40->id_9c, M52DD40->f10, id_04, 0);
+                g_game_6645c4->Notify_40(0x69, O52DD40->id_9c, M52DD40->f10, id_04, 0);
         }
         VO52DD40->Vt_164(this, field_24C);
         Master52DD40* m = M52DD40;
@@ -4026,7 +4026,7 @@ void TRIBE_Building_Object::Vt_52E380()
 {
 #ifndef MATCHED_NATIVE
     RGE_Action_Object::Relink_407FB0();
-    if (g_6645c4->Get9D8_421790()) {
+    if (g_game_6645c4->Get9D8_421790()) {
         if (field_1c4) {
             int id = (int)field_1c4 - 1;
             field_1c4 = (TRIBE_Building_Object*)GetObject_529B40(id);
@@ -5436,7 +5436,7 @@ MATCH_FUNC(0x530AD0)
 void TRIBE_Building_Object::AddCarried_530AD0(short type, short amt)
 {
     if (carriedTotal_1E4 >= 15) {
-        g_6645c4->Notify_40(0x84, owner_0C->id_9c, type, 0, 0);
+        g_game_6645c4->Notify_40(0x84, owner_0C->id_9c, type, 0, 0);
         return;
     }
     if (carriedTotal_1E4 + amt > 15)
@@ -5525,7 +5525,7 @@ int TRIBE_Building_Object::M_531380(short* b, short* c)
 WIP_FUNC(0x531470)
 void TRIBE_Building_Object::M_531470(char terrain)
 {
-    if (g_6645c4->gameMode_1D8 == 7 && master_08->id_10 != 0x32)
+    if (g_game_6645c4->gameMode_1D8 == 7 && master_08->id_10 != 0x32)
         return;
     RGE_Game_World* w = (RGE_Game_World*)owner_0C->map_8c;
     RGE_Player* p = w->players_4c[w->curr_player_94];
@@ -6080,14 +6080,14 @@ int TRIBE_Building_Object::M_537C50()
 }
 
 // 0x530770 — leave the master's corpse object (+0x20C type of the gaia
-// player, created at the unit's position into g_74098c) holding 30% (+0.5)
+// player, created at the unit's position into g_object_74098c) holding 30% (+0.5)
 // of each cost resource; with nothing to hold it is removed again (slot
 // +0x70). Then the 0x538140 base step.
 // WIP: the original keeps the world in eax and reloads world->list[0] for the
 // Make_1c owner argument (ours caches the gaia player), and its cost loop
 // uses a 0-based i*6 induction with +0x16C/+0x16E displacements and r in bx
 // (ours CSEs field_08 + i). Tried: Master cost[i], short[9] view, inline getter;
-// (w4_08) *(int*)/`*list` arg, direct types_74 lookup, re-reading g_6645c4,
+// (w4_08) *(int*)/`*list` arg, direct types_74 lookup, re-reading g_game_6645c4,
 // (i + 0x16C) grouping, Cost627428 cast. Fixed: Done_360 was declared at +0x364.
 class T530770Type {
 public:
@@ -6095,22 +6095,22 @@ public:
     virtual RGE_Action_Object* Make_1c(void* owner, float x, float y, float z);  // +0x1C
 };
 struct T530770Game { char pad_00[0x41c]; RGE_Game_World* world_41c; };
-extern RGE_Action_Object* g_74098c;
+extern RGE_Action_Object* g_object_74098c;
 class T538140Call { public: void M_538140(); };
 static inline T530770Type* Type530770(RGE_Game_World* w, short id) { return ((T530770Type**)w->players_4c[0]->masters_74)[id]; }
 // W10: typed cost[i] with .type read twice (no r local) gives the original
-// loop shape; computing t directly from g_6645c4 while keeping the local w for
+// loop shape; computing t directly from g_game_6645c4 while keeping the local w for
 // Make_1c's first arg stops the list_4c[0] CSE and gives the original reload.
 MATCH_FUNC(0x530770)
 void TRIBE_Building_Object::M_530770()
 {
     short id = *(short*)((char*)master_08 + 0x20c);
     if (id != -1 && !field_1A4) {
-        RGE_Game_World* w = g_6645c4->world_41C;
-        T530770Type* t = ((T530770Type**)g_6645c4->world_41C->players_4c[0]->masters_74)[id];
+        RGE_Game_World* w = g_game_6645c4->world_41C;
+        T530770Type* t = ((T530770Type**)g_game_6645c4->world_41C->players_4c[0]->masters_74)[id];
         if (t) {
-            g_74098c = t->Make_1c(w->players_4c[0], world_x_38, world_y_3c, world_z_40);
-            if (g_74098c) {
+            g_object_74098c = t->Make_1c(w->players_4c[0], world_x_38, world_y_3c, world_z_40);
+            if (g_object_74098c) {
                 short total = 0;
                 for (int i = 0; i < 3; i++) {
                     if (((Master627428*)master_08)->cost[i].type != -1 && ((Master627428*)master_08)->cost[i].amount > 0) {
@@ -6118,17 +6118,17 @@ void TRIBE_Building_Object::M_530770()
                         if (k != -1) {
                             short v = (short)(((Master627428*)master_08)->cost[i].amount * 0.3f + 0.5f);
                             total += v;
-                            ((TRIBE_Combat_Object*)g_74098c)->carried_170[k] = v;
+                            ((TRIBE_Combat_Object*)g_object_74098c)->carried_170[k] = v;
                         }
                     }
                 }
                 if (total > 0) {
-                    g_74098c->Set_52B330(12, (float)total);
-                    ((TRIBE_Combat_Object*)g_74098c)->Slot_360();
+                    g_object_74098c->Set_52B330(12, (float)total);
+                    ((TRIBE_Combat_Object*)g_object_74098c)->Slot_360();
                     ((T538140Call*)this)->M_538140();
                     return;
                 }
-                g_74098c->Kill_408030();
+                g_object_74098c->Kill_408030();
             }
         }
     }

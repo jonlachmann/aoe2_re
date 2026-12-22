@@ -2,7 +2,7 @@
 #include "matched_mem.h"
 #include "ui/C_pnl_txt.hpp"
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int (__stdcall *g_61C2A0)(int a1);
 
 MATCH_FUNC(0x407C20)
@@ -142,10 +142,10 @@ int TribePopUpHelp::Setup_45A670(int a1, int a2, int a3, int a4, int w, int h, i
     int b = h - 0xd;
     if (b < y)
         b = h;
-    fonts[0] = *(int*)g_6645c4->Font_41F6A0(10);
-    fonts[1] = *(int*)g_6645c4->Font_41F6A0(0x11);
-    fonts[2] = *(int*)g_6645c4->Font_41F6A0(0x12);
-    fonts[3] = *(int*)g_6645c4->Font_41F6A0(0x13);
+    fonts[0] = *(int*)g_game_6645c4->Font_41F6A0(10);
+    fonts[1] = *(int*)g_game_6645c4->Font_41F6A0(0x11);
+    fonts[2] = *(int*)g_game_6645c4->Font_41F6A0(0x12);
+    fonts[3] = *(int*)g_game_6645c4->Font_41F6A0(0x13);
     if (!txt_188->Setup16_4BA190((void*)a1, (int)this, x, y, r, b, fonts, a8, a9, 0, 0, 0, 0, 0, 0, a14))
         return 0;
     width_184 = r - x;
@@ -195,12 +195,12 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
         return 0;
     }
     buf[0] = 0;
-    g_6645c4->GetString_41C920(0x65, buf, 10);
+    g_game_6645c4->GetString_41C920(0x65, buf, 10);
     if (buf[0])
         sub_5FD067(buf);
     for (int i = 0; i < 14; i++)
         ((int*)&tm)[i] = 0;
-    int* f = (int*)g_6645c4->Font_41F6A0(font);
+    int* f = (int*)g_game_6645c4->Font_41F6A0(font);
     if (f) {
         (*o)->field_180 = font;
         (*o)->field_178 = f[1];
@@ -218,7 +218,7 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
             ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
         }
     } else {
-        f = (int*)g_6645c4->Font_41F6A0(10);
+        f = (int*)g_game_6645c4->Font_41F6A0(10);
         (*o)->field_180 = 10;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
@@ -618,7 +618,7 @@ void TPopDraw_45AFE0::Draw_45AFE0()
                 DrawSpot& sp = spot_100[i];
                 if (!sp.cell)
                     continue;
-                int* font = (int*)g_6645c4->Font_41F6A0(font_180);
+                int* font = (int*)g_game_6645c4->Font_41F6A0(font_180);
                 SetBkMode(field_20->DC_38, 1);
                 void* old = SelectObject(field_20->DC_38, (void*)*font);
                 SetTextColor(field_20->DC_38, 0xffffff);
@@ -724,7 +724,7 @@ int TribePopUpHelp::M_4A1440()
 {
     if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
         return 0;
-    if (*(int*)(((char*)ADDR(g_6645c4)) + 0x30) == 0)
+    if (*(int*)(((char*)ADDR(g_game_6645c4)) + 0x30) == 0)
         return 0;
     if (g_61C2A0(((T4A1440Field20*)render_area_20)->field_4) != 0)
         return 0;

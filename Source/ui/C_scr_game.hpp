@@ -121,7 +121,7 @@ public:
 struct SGPoint { int x; int y; };
 
 
-#include "game/C_global_66451C.hpp"   // g_664520 (SGWorld view merged)
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520 (SGWorld view merged)
 #include "game/C_cluster_423AC0.hpp"   // its +0x1610 object (SGPly2 view merged)
 #include "game/S438120.hpp"            // its +0x15F8 object (SGTbl view merged)
 
@@ -312,9 +312,9 @@ public:
     TListPanel* field_100;              // +0x100 row owner
 };
 
-#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_6542C4;
 extern int g_740684;
 extern int g_6645B4;

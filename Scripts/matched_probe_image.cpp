@@ -9,7 +9,7 @@
 #include "matched_mem.h"
 
 extern char g_61C000[0x1000];
-extern char g_6645c4[0x1000];
+extern char g_game_6645c4[0x1000];
 extern char g_vt_62AAE0[0x1000];
 
 static int checkEqual(const char* label, char* sym, unsigned va)
@@ -37,7 +37,7 @@ int main()
     SyncGuestGlobals();
 
     failures += checkEqual("g_61C000", g_61C000, 0x61C000);
-    failures += checkEqual("g_6645c4", g_6645c4, 0x6645C4);
+    failures += checkEqual("g_game_6645c4", g_game_6645c4, 0x6645C4);
     failures += checkEqual("g_vt_62AAE0", g_vt_62AAE0, 0x62AAE0);
 
     // ADDR must leave a pointer already inside the image unchanged.

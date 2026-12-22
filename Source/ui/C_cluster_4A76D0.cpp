@@ -36,7 +36,7 @@ void __cdecl sub_4A7710()
 
 #ifndef MATCHED_NATIVE
 // 0x4A7720 — cdecl path request through the obstruction map's path finder
-// (g_66db74+0x1B8): 0 when the target object is already within range of
+// (g_object_manager_66db74+0x1B8): 0 when the target object is already within range of
 // `from` (clearing the path), 4 on bad arguments or off-map points; else
 // stamps the world time into the path, sets the ignore list for the terrain
 // mask of `weights` and returns Find_496480's verdict. Points use +0/+8 as
@@ -47,13 +47,13 @@ extern float g_61c584;
 struct PQuads_4A8010;
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 struct PGame_4A7720 { char pad[0x41c]; RGE_Game_World* world_41c; };
-extern PGame_4A7720* g_6645c4;
-static inline RGE_Game_World* World_4A7720() { return g_6645c4->world_41c; }
+extern PGame_4A7720* g_game_6645c4;
+static inline RGE_Game_World* World_4A7720() { return g_game_6645c4->world_41c; }
 struct PObs_4A7720 {
     char pad[0x1b8]; Path_496480_Sys* sys_1b8;
     int Mask_49C070(float* w);
 };
-extern PObs_4A7720* g_66db74;
+extern PObs_4A7720* g_object_manager_66db74;
 struct PList_4A7720 { char pad[0xc]; int count; char pad10[0xc]; int field_1c; };
 
 MATCH_FUNC(0x4A7720)
@@ -76,7 +76,7 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
         return 4;
     if (a8 > 0 && !a7)
         return 4;
-    RGE_Game_World* world = g_6645c4->world_41c;
+    RGE_Game_World* world = g_game_6645c4->world_41c;
     RGE_Map* map = world->map_34;
     if (!map)
         return 4;
@@ -95,9 +95,9 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
     if (!(to->z < h))
         return 4;
     path->field_1c = world->world_time_10;
-    int mask = g_66db74->Mask_49C070(weights);
-    g_66db74->sys_1b8->Ignore_494A80(1, ids, nids, mask);
-    return g_66db74->sys_1b8->Find_496480(from->x, from->z, radius, to->x, to->z, targetId, range,
+    int mask = g_object_manager_66db74->Mask_49C070(weights);
+    g_object_manager_66db74->sys_1b8->Ignore_494A80(1, ids, nids, mask);
+    return g_object_manager_66db74->sys_1b8->Find_496480(from->x, from->z, radius, to->x, to->z, targetId, range,
         mask, (Path_496480*)path, keepBounds, a12, a7, a8, 0);
 }
 

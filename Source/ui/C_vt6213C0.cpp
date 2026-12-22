@@ -11,8 +11,8 @@
 extern void __cdecl sub_5F90B0(void* p);
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern int g_66db74;
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+extern int g_object_manager_66db74;
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x47B730 — load constructor: read the 0x9158-byte map block from fd, then
 // reset the runtime pointers (+0x8E8C rows etc.), take the world from the
@@ -26,14 +26,14 @@ RGE_Map* RGE_Map::Load_47B730(int fd, int* remap, char loadTiles)
     *(int*)this = 0x6213c0;
     this->sub_8eec = 0;
     sub_4BE980(fd, this, 0x9158);
-    this->world_8ee8 = g_6645c4->world_41C;
+    this->world_8ee8 = g_game_6645c4->world_41C;
     this->tiles_04 = 0;
     *(int*)((char*)this + 0x8ec4) = 0;
     rows = 0;
     this->field_9150 = 0;
     this->shadeRows = 0;
     *(int*)((char*)this + 0x8ee0) = 0;
-    g_66db74 = 0;
+    g_object_manager_66db74 = 0;
     this->poolsInit_8efc = 0;
     cls_8f00 = 0;
     LoadTerrainShapes_480360(remap);
@@ -85,7 +85,7 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short 
     sub_8eec = 0;
     zone_8ee4 = 0;
     field_9150 = 0;
-    world_8ee8 = g_6645c4->world_41C;
+    world_8ee8 = g_game_6645c4->world_41C;
     S8(0x8eae) = w;
     S8(0x8eb0) = h;
     halfTileX_8eb4 = w / 2;
@@ -164,7 +164,7 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short 
     sub_8ef0 = 0;
     I8(0x8ef4) = 0;
     I8(0x8ee0) = 0;
-    g_66db74 = 0;
+    g_object_manager_66db74 = 0;
     cache_903c = 0;
     cap_9040 = 0;
     n_9044 = 0;
@@ -195,7 +195,7 @@ RGE_Map* RGE_Map::Ctor_47B840(char* bordName, char* terrName, int unused, short 
 #include "engine-late/C_occgrid.hpp"
 #include "ui/C_cluster_49B030.hpp"
 class TZone_47BC70 { public: virtual void Delete(int flags); };
-extern int g_66db74;
+extern int g_object_manager_66db74;
 // The tile test reads t->f10 and only then loads it into o (`if (t->f10) { o =
 // t->f10; ...}`): that keeps &rows[y][x] unfolded and y in ecx.
 MATCH_FUNC(0x47BC70)
@@ -268,7 +268,7 @@ void RGE_Map::Dtor_47BC70()
     if (ob) {
         ob->Dtor_49B030();
         sub_5F90B0(ob);
-        g_66db74 = 0;
+        g_object_manager_66db74 = 0;
     }
     if (field_9150) {
         if (field_9150->objs)
@@ -1448,10 +1448,10 @@ void RGE_Map::RandomMap_47FC30(int w, int h, int a3, int a4)
     RGE_Game_World* wd = world_8ee8;
     char old = wd->game_state_29;
     wd->game_state_29 = 3;
-    int seed = g_6645c4->seed_48;
+    int seed = g_game_6645c4->seed_48;
     if (seed == -1)
         seed = rand_5FCA45();
-    g_6645c4->seed_50 = seed;
+    g_game_6645c4->seed_50 = seed;
     sub_4378C0(g_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = width;
@@ -1490,10 +1490,10 @@ void RGE_Map::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     RGE_Game_World* wd = world_8ee8;
     char old = wd->game_state_29;
     wd->game_state_29 = 3;
-    int seed = g_6645c4->seed_48;
+    int seed = g_game_6645c4->seed_48;
     if (seed == -1)
         seed = rand_5FCA45();
-    g_6645c4->seed_50 = seed;
+    g_game_6645c4->seed_50 = seed;
     sub_4378C0(g_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = width;

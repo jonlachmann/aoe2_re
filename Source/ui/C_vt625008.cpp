@@ -59,9 +59,9 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
     f_7f4 = 0;
     f_7f8 = 0;
     f_7fc = 0;
-    if (g_6645c4->gameMode_1D8 == 2)
-        g_6645c4->M_421A50();
-    int dd = g_6645c4->drawArea_6C;
+    if (g_game_6645c4->gameMode_1D8 == 2)
+        g_game_6645c4->M_421A50();
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr2", 0xc384, 1)) {
         field_dc = 1;
         return;
@@ -102,7 +102,7 @@ C_vt625008_4EAB30::C_vt625008_4EAB30() : TScr4EAB30("Load Saved Game Screen")
         f_7f4->SetDisabled_4AF980(1);
         f_7fc->SetDisabled_4AF980(1);
     }
-    int i = f_7ec->FindText_4BD430(g_6645c4->Get_5B42E0());
+    int i = f_7ec->FindText_4BD430(g_game_6645c4->Get_5B42E0());
     if (i != -1)
         f_7ec->MoveSelection_4B60B0(1, i, 1);
     SetCurrChild_4A1DD0(f_7ec);
@@ -190,7 +190,7 @@ void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
     int n;
     list_7ec->Clear_4BD5E0();
     list_7ec->bulkAdd_174 = 1;
-    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", g_6645c4->progInfo_24->dir_b3a);
+    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.gam", g_game_6645c4->progInfo_24->dir_b3a);
     h = sub_5FEB15(name, &fd);
     if (h != -1) {
         do {
@@ -200,7 +200,7 @@ void TRIBE_Screen_Load_Saved_Game::Fill_4EAF20()
             list_7ec->AddLine_4BCF90((int)name, 0, 0);
         } while (sub_5FEBDF(h, &fd) != -1);
     }
-    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", g_6645c4->progInfo_24->dir_b3a);
+    ((Sprintf1_4EAF20)sub_5FCE14)(name, "%s*.mgl", g_game_6645c4->progInfo_24->dir_b3a);
     h = sub_5FEB15(name, &fd);
     if (h != -1) {
         do {
@@ -250,17 +250,17 @@ int TRIBE_Screen_Load_Saved_Game::Notify_4EB0B0(TPanel* who, int code, int id1, 
     if (who->Get_4A2060()
         && strcmp((char*)who->Get_4A2060(), "Cancel Dialog") == 0)
     {
-        g_66EA48.DestroyPanel_49F960("Cancel Dialog");
+        g_panel_system_66ea48.DestroyPanel_49F960("Cancel Dialog");
         if (code == 0)
         {
             if (list_7ec->GetLineValue_4BD5B0(list_7ec->GetCurLine_4BCE60()) == 1)
             {
-                char* dir = g_6645c4->progInfo_24->dir_b3a;
+                char* dir = g_game_6645c4->progInfo_24->dir_b3a;
                 sub_5FCE14(path, "%s%s.mgl", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
             else
             {
-                char* dir = g_6645c4->progInfo_24->dir_b3a;
+                char* dir = g_game_6645c4->progInfo_24->dir_b3a;
                 sub_5FCE14(path, "%s%s.gam", dir, (char*)list_7ec->GetCurLineValueThunk_4BCE80());
             }
             sub_5FCC68(path);
@@ -297,11 +297,11 @@ int TRIBE_Screen_Load_Saved_Game::Notify_4EB0B0(TPanel* who, int code, int id1, 
                 if (list_7ec->GetLineValue_4BD5B0(list_7ec->GetCurLine_4BCE60()) == 1)
                 {
                     sub_5FCE14(file, "%s.mgl", name);
-                    g_6645c4->M_5B84F0(file, 3);
+                    g_game_6645c4->M_5B84F0(file, 3);
                     return 1;
                 }
                 sub_5FCE14(file, "%s.gam", name);
-                if (!g_6645c4->M_5B84F0(file, 0))
+                if (!g_game_6645c4->M_5B84F0(file, 0))
                     MessageBoxId_4A5CE0(0x2501, 0, 0x1c2, 0x64, 1);
             }
             return 1;
@@ -309,19 +309,19 @@ int TRIBE_Screen_Load_Saved_Game::Notify_4EB0B0(TPanel* who, int code, int id1, 
     }
     else if (who == cancel_btn_7f8 && code == 1)
     {
-        if (g_66EA48.FindPanel_49F630("Game Screen"))
+        if (g_panel_system_66ea48.FindPanel_49F630("Game Screen"))
         {
-            if (g_6645c4->Get9A9_4217B0() == code && !g_6645c4->field_B3C)
-                g_6645c4->Hook_41F730(0, 0);
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
+            if (g_game_6645c4->Get9A9_4217B0() == code && !g_game_6645c4->field_B3C)
+                g_game_6645c4->Hook_41F730(0, 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
         }
         else
         {
-            g_6645c4->Hook_421E60();
+            g_game_6645c4->Hook_421E60();
             new T4EB0B0Menu();
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
         }
-        g_66EA48.DestroyPanel_49F960("Load Saved Game Screen");
+        g_panel_system_66ea48.DestroyPanel_49F960("Load Saved Game Screen");
         return 1;
     }
 base:

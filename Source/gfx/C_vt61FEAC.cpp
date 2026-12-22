@@ -109,16 +109,16 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 extern int g_66BDAC;
 extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
 typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
-static inline RGE_Game_World* W44EF90() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W44EF90() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x44EF90)
 int TRIBE_Dialog_Send_Quick_Message::Notify_44EF90(TPanel* who, int code, int a3, int a4)
 {
 #define CLOSE44EF90() \
             g_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \
-            if (g_6645c4->Get9A9_4217B0() == 1 && !g_6645c4->field_B3C) \
-                g_6645c4->Hook_41F730(0, 0); \
-            g_66EA48.SetCurrentPanel_49F770("Game Screen", 0); \
-            g_66EA48.DestroyPanel_49F960("Send Quick Message Dialog"); \
+            if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C) \
+                g_game_6645c4->Hook_41F730(0, 0); \
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0); \
+            g_panel_system_66ea48.DestroyPanel_49F960("Send Quick Message Dialog"); \
             return 1;
     if (who && who == edit_800) {
         if (code == 0) {
@@ -126,16 +126,16 @@ int TRIBE_Dialog_Send_Quick_Message::Notify_44EF90(TPanel* who, int code, int a3
                 char buf[68];
                 strcpy(buf, edit_800->GetText_4B32E0());
                 if (!mode_808) {
-                    if (!g_6645c4->slot_023(W44EF90()->curr_player_94, buf)) {
-                        if (g_6645c4->Get9AA_4217C0())
+                    if (!g_game_6645c4->slot_023(W44EF90()->curr_player_94, buf)) {
+                        if (g_game_6645c4->Get9AA_4217C0())
                             Send_44ED50(buf);
                         else
                             Send_44ED50(buf);
                     }
-                } else if (g_6645c4->Get9AA_4217C0()) {
-                    g_664520->SendChat_429930(buf);
+                } else if (g_game_6645c4->Get9AA_4217C0()) {
+                    g_comm_handler_664520->SendChat_429930(buf);
                 } else {
-                    ((Fn44EF90Log)sub_4378C0)(g_6645c4->field_1CC, "%s", buf);
+                    ((Fn44EF90Log)sub_4378C0)(g_game_6645c4->field_1CC, "%s", buf);
                 }
                 CLOSE44EF90()
             }

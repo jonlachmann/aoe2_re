@@ -1,0 +1,131 @@
+[
+ {
+  "addr": "0x66EA48",
+  "old": [
+   "g_66EA48"
+  ],
+  "new": "g_panel_system_66ea48",
+  "why": "declared as TPanelSystem"
+ },
+ {
+  "addr": "0x664520",
+  "old": [
+   "g_664520"
+  ],
+  "new": "g_comm_handler_664520",
+  "why": "declared as TCommunications_Handler"
+ },
+ {
+  "addr": "0x66DB74",
+  "old": [
+   "g_66db74"
+  ],
+  "new": "g_object_manager_66db74",
+  "why": "declared as RGE_Object_Manager"
+ },
+ {
+  "addr": "0x664524",
+  "old": [
+   "g_664524"
+  ],
+  "new": "g_chat_log_664524",
+  "why": "declared as TChatLog"
+ },
+ {
+  "addr": "0x66450C",
+  "old": [
+   "g_66450c"
+  ],
+  "new": "g_saved_game_list_66450c",
+  "why": "declared as TSavedGameList"
+ },
+ {
+  "addr": "0x73E350",
+  "old": [
+   "g_73E350"
+  ],
+  "new": "g_screen_panel_73e350",
+  "why": "declared as TScreenPanel"
+ },
+ {
+  "addr": "0x66DB7C",
+  "old": [
+   "g_66db7c"
+  ],
+  "new": "g_mouse_pointer_66db7c",
+  "why": "declared as TMousePointer"
+ },
+ {
+  "addr": "0x772278",
+  "old": [
+   "g_772278"
+  ],
+  "new": "g_occ_grid_772278",
+  "why": "declared as OccGrid"
+ },
+ {
+  "addr": "0x665378",
+  "old": [
+   "g_665378"
+  ],
+  "new": "g_comm_handler_665378",
+  "why": "declared as TCommunications_Handler"
+ },
+ {
+  "addr": "0x7407E0",
+  "old": [
+   "g_7407E0"
+  ],
+  "new": "g_sound_mixer_7407e0",
+  "why": "declared as TSoundMixer"
+ },
+ {
+  "addr": "0x7409EC",
+  "old": [
+   "g_7409EC"
+  ],
+  "new": "g_player_7409ec",
+  "why": "declared as RGE_Player"
+ },
+ {
+  "addr": "0x7409F0",
+  "old": [
+   "g_7409F0"
+  ],
+  "new": "g_ai_rule_engine_7409f0",
+  "why": "declared as TAIRuleEngine"
+ },
+ {
+  "addr": "0x7409F4",
+  "old": [
+   "g_7409F4"
+  ],
+  "new": "g_world_7409f4",
+  "why": "declared as RGE_Game_World"
+ },
+ {
+  "addr": "0x74098C",
+  "old": [
+   "g_74098c"
+  ],
+  "new": "g_object_74098c",
+  "why": "declared as RGE_Action_Object"
+ },
+ {
+  "addr": "0x741F6C",
+  "old": [
+   "g_ej_741f6c"
+  ],
+  "new": "g_ai_rule_engine_741f6c",
+  "why": "declared as TAIRuleEngine"
+ },
+ {
+  "addr": "0x6645C4",
+  "old": [
+   "g_6645c4",
+   "g_6645C4"
+  ],
+  "new": "g_game_6645c4",
+  "why": "declared as TRIBE_Game* (and views of the game object); the app/game singleton"
+ }
+]

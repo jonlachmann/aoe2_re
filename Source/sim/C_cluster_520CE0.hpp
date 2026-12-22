@@ -1,5 +1,5 @@
 // TSound_Driver — the sound manager (sim region 0x520CC0..0x522C50).
-// Authoritative declaration; every TU that touches g_6645c4+0x90 uses it.
+// Authoritative declaration; every TU that touches g_game_6645c4+0x90 uses it.
 #pragma once
 
 #include "Function.hpp"
@@ -71,7 +71,7 @@ struct T5210D0Node {
 };
 
 // The sound manager: one 0x5C0 object, created by 0x41E070 (`new`, 0x520CC0)
-// into g_6645c4+0x90. Former per-TU views merged here: S52SetBulk (name/
+// into g_game_6645c4+0x90. Former per-TU views merged here: S52SetBulk (name/
 // setter block), T4EE210Obj (+0x78/+0x5B0), S520F60 (id counter), S520CC0 /
 // T520CC0 (ctor), plus the method-only views in ui/ and app/.
 // Lists at +0x7C (loaded sounds, T5210D0Node/T5210D0Rec) and +0x80 (a second

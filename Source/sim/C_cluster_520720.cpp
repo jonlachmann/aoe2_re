@@ -84,7 +84,7 @@ struct TWavHdr520 {
     unsigned long data, dataSize;
 };
 struct TDSBufDesc520 { unsigned long dwSize, dwFlags, dwBufferBytes, dwReserved; TWavFmt520* lpwfxFormat; };
-extern TSoundMixer* g_7407E0;
+extern TSoundMixer* g_sound_mixer_7407e0;
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 extern void* __cdecl sub_5F8F80(int size);                // malloc
 extern void __cdecl sub_5F90B0(void* p);                  // free
@@ -116,7 +116,7 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
     {
         if (field_0)
             return field_0->Load_5207B0(a1, -1, 0);
-        if (g_7407E0)
+        if (g_sound_mixer_7407e0)
         {
             if (field_4)
                 Release_520A40();
@@ -149,7 +149,7 @@ int C_cluster_520720::Load_5207B0(int a1, int a2, int a3)
                     desc.dwBufferBytes = hdr.dataSize;
                     desc.dwReserved = 0;
                     desc.lpwfxFormat = wfx;
-                    if (g_7407E0->dsound_0c->lpVtbl->CreateSoundBuffer(g_7407E0->dsound_0c, &desc, &field_1C, 0) != 0)
+                    if (g_sound_mixer_7407e0->dsound_0c->lpVtbl->CreateSoundBuffer(g_sound_mixer_7407e0->dsound_0c, &desc, &field_1C, 0) != 0)
                     {
                         field_5 = 1;
                         field_1C = 0;
@@ -219,7 +219,7 @@ int C_cluster_520720::Play_520A80(char a1)
     unsigned long status;
     if (!s)
         s = this;
-    if (g_7407E0 && g_7407E0->flag_04 && !g_7407E0->flag_05)
+    if (g_sound_mixer_7407e0 && g_sound_mixer_7407e0->flag_04 && !g_sound_mixer_7407e0->flag_05)
     {
         if (!s->field_4 && !s->Load_5207B0(0, -1, 0))
             return 0;
@@ -255,7 +255,7 @@ void C_cluster_520720::Stop_520BA0()
     C_cluster_520720* s = this;
     while (s->field_0)
         s = s->field_0;
-    if (g_7407E0 && g_7407E0->flag_04 && s->field_4 && s->field_1C)
+    if (g_sound_mixer_7407e0 && g_sound_mixer_7407e0->flag_04 && s->field_4 && s->field_1C)
         s->field_1C->lpVtbl->Stop(s->field_1C);
 }
 
@@ -292,7 +292,7 @@ int C_cluster_520720::IsPlaying_520C40()
     C_cluster_520720* s = field_0;
     if (!s)
         s = this;
-    if (g_7407E0 && s->field_4 && s->field_1C
+    if (g_sound_mixer_7407e0 && s->field_4 && s->field_1C
         && s->field_1C->lpVtbl->GetStatus(s->field_1C, &status) == 0
         && (status == 1 || status == 4))
         return 1;
@@ -304,7 +304,7 @@ int C_cluster_520720::IsPlaying_520C40()
 MATCH_FUNC(0x520C90)
 int C_cluster_520720::Play_520C90(int a)
 {
-    if (g_7407E0 && !g_7407E0->flag_05)
-        return g_7407E0->QueueSound_520470(this, a);
+    if (g_sound_mixer_7407e0 && !g_sound_mixer_7407e0->flag_05)
+        return g_sound_mixer_7407e0->QueueSound_520470(this, a);
     return 0;
 }

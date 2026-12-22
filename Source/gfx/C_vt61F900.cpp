@@ -102,7 +102,7 @@ C_vt61F900_44CBD0::C_vt61F900_44CBD0(TPanel* parent, int text, int mode, int a4)
     esc->hotkeyCtrl_2b0 = 0;
     esc->hotkeyAlt_2b4 = 0;
     if (mode_800 == 2)
-        edit_820->SetText_4B3160((char*)g_6645c4->M_41CE60());
+        edit_820->SetText_4B3160((char*)g_game_6645c4->M_41CE60());
     list[0] = edit_820;
     list[1] = ok_818;
     list[2] = cancel_81c;
@@ -202,18 +202,18 @@ int TRIBE_Dialog_Player_Name::Notify_44CFD0(TPanel* who, int code, int a3, int a
         if (mode_800 == 0) {
             if (who == ok_818) {
                 if (delete_index_804 != -1) {
-                    g_6645c4->playerProfile_1C->Remove_465090(delete_index_804);
-                    g_6645c4->M_5B1CD0();
+                    g_game_6645c4->playerProfile_1C->Remove_465090(delete_index_804);
+                    g_game_6645c4->M_5B1CD0();
                 }
                 parent_808->FillNameList_4EF0D0();
-                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-                g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("PlayerName Dialog");
                 return 1;
             }
             if (who == cancel_81c) {
                 parent_808->FillNameList_4EF0D0();
-                g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-                g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
+                g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+                g_panel_system_66ea48.DestroyPanel_49F960("PlayerName Dialog");
                 return 1;
             }
         }
@@ -226,26 +226,26 @@ int TRIBE_Dialog_Player_Name::Notify_44CFD0(TPanel* who, int code, int a3, int a
             }
             switch (mode_800) {
             case 1:
-                g_6645c4->playerProfile_1C->Add_464CA0(name);
-                g_6645c4->M_5B1CD0();
+                g_game_6645c4->playerProfile_1C->Add_464CA0(name);
+                g_game_6645c4->M_5B1CD0();
                 break;
             case 2:
-                g_6645c4->playerProfile_1C->SetName_464D70(name);
+                g_game_6645c4->playerProfile_1C->SetName_464D70(name);
                 break;
             }
             parent_808->FillNameList_4EF0D0();
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
             TRIBE_Screen_Main_Menu* menu = (TRIBE_Screen_Main_Menu*)parent_40;
             int mode = mode_800;
             int back = return_mode_824;
-            g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
+            g_panel_system_66ea48.DestroyPanel_49F960("PlayerName Dialog");
             if (mode == 1 && back != -1)
                 menu->SetMode_4EFD70(back);
             return 1;
         }
         if ((who == cancel_81c && code == 1) || (who == edit_820 && code == 1)) {
-            g_66EA48.SetCurrentPanel_49F770("Main Menu", 0);
-            g_66EA48.DestroyPanel_49F960("PlayerName Dialog");
+            g_panel_system_66ea48.SetCurrentPanel_49F770("Main Menu", 0);
+            g_panel_system_66ea48.DestroyPanel_49F960("PlayerName Dialog");
             return 1;
         }
     }

@@ -1,6 +1,6 @@
 // TRIBE_Dialog_Vote — the "Vote System Dialog" (vtable 0x6203EC; scalar deleting dtor
 // 0x45BDA0 lives in ui/C_TRIBE_Screen_Options.cpp). Vote bookkeeping over the
-// comm object g_664520 and the debug sink 0x4378C0.
+// comm object g_comm_handler_664520 and the debug sink 0x4378C0.
 #include "Function.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "sim/C_vt62C1E0.hpp"
@@ -21,7 +21,7 @@ extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" void __cdecl sub_619860(int a1);
 extern void __cdecl sub_5F90B0(void* p);
-extern S422D50* g_664524;
+extern S422D50* g_chat_log_664524;
 extern char g_662be0[];
 
 // Local views of the world's per-player record and its palette entry at
@@ -35,7 +35,7 @@ extern char g_662be0[];
 // the title (0x23C5 when player_940 is set, else 0x23C7) and the three column
 // headers; one name/latency/vote row per human player 1..8; the abstain/yes/no
 // radio buttons, the drop button (only with player_940), the chat history list
-// (+0x890, filled from the g_664524 chat ring) and the chat edit (+0x884);
+// (+0x890, filled from the g_chat_log_664524 chat ring) and the chat edit (+0x884);
 // stamp the creation time; a spectator (state 3) gets abstain/yes disabled
 // and no relabelled "Exit"; then reset the eight vote rows (0x45C2F0).
 // Original quirk kept: the -1 loop writes voter_8bc[1..8], so index 8 lands
@@ -126,7 +126,7 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     player_940 = player;
     status_a48 = status;
     time_a4c = 0;
-    log_93c = (void*)g_664520->log_160c;
+    log_93c = (void*)g_comm_handler_664520->log_160c;
     if (name)
         strcpy(name_944, name);
     else
@@ -169,15 +169,15 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     int row = 0;
     int y = 0x41;
     for (i = 1; i < 9; i++) {
-        int id = g_6645c4->Get_422210(i);
+        int id = g_game_6645c4->Get_422210(i);
         if (id > 0) {
             int st = 0;
-            for (int j = 1; j <= g_6645c4->Get9B3_4219F0(); j++) {
-                if (g_6645c4->Get_422210(j) == id)
-                    st = g_664520->PlayerState_42D580(j);
+            for (int j = 1; j <= g_game_6645c4->Get9B3_4219F0(); j++) {
+                if (g_game_6645c4->Get_422210(j) == id)
+                    st = g_comm_handler_664520->PlayerState_42D580(j);
             }
             if (st == 2) {
-                if (!Label_4A4830(this, &arr_810[row], (char*)g_664520->PlayerName_42DB70(i), 0x32, y,
+                if (!Label_4A4830(this, &arr_810[row], (char*)g_comm_handler_664520->PlayerName_42DB70(i), 0x32, y,
                                   0xbe, 0x1e, 0xb, 0, 1, 0))
                     return;
                 if (!Label_4A4830(this, &arr_830[row], "--", 0xf0, y, 0xbe, 0x1e, 0xb, 0, 1, 0))
@@ -225,22 +225,22 @@ C_vt6203EC_45B600::C_vt6203EC_45B600(TPanel* parent, int player, char* name, int
     chatEdit_884->SetHelp_4A21B0(0x7850, -1);
     int n;
     int k;
-    if (g_664524->Get_422E10()) {
-        n = g_664524->GetBufLeft_438680();
+    if (g_chat_log_664524->Get_422E10()) {
+        n = g_chat_log_664524->GetBufLeft_438680();
         for (k = n + 1; k < 0x32; k++)
-            list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
+            list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(k), 0, 0);
         for (k = 0; k <= n; k++)
-            list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
+            list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(k), 0, 0);
     } else {
-        n = g_664524->GetBufLeft_438680();
+        n = g_chat_log_664524->GetBufLeft_438680();
         for (k = 0; k <= n; k++)
-            list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(k), 0, 0);
+            list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(k), 0, 0);
     }
     list_890->Scroll_4BBF20(7, 0, 1);
     SetCurrChild_4A1DD0(chatEdit_884);
     created_8dc = timeGetTime();
     sub_4378C0(log_93c, 1, "Vote Dialog - mCreationTime %ld", created_8dc);
-    if (g_664520->PlayerState_42D580(g_664520->GetMe_42D470()) == 3) {
+    if (g_comm_handler_664520->PlayerState_42D580(g_comm_handler_664520->GetMe_42D470()) == 3) {
         btnAbstain_870->SetDisabled_4AF980(1);
         btnYes_874->SetDisabled_4AF980(1);
         btnNo_878->SetText_4AF510(0, "Exit");
@@ -269,7 +269,7 @@ int TRIBE_Dialog_Vote::CountHumans_45BE30()
 {
     int n = 0;
     for (int i = 0; i < 8; i++) {
-        if (g_664520->PlayerState_42D580(i) == 2)
+        if (g_comm_handler_664520->PlayerState_42D580(i) == 2)
             n++;
     }
     return n;
@@ -282,14 +282,14 @@ int TRIBE_Dialog_Vote::CountVoters_45BE60()
 {
     int n = 0;
     for (int i = 0; i < 8; i++) {
-        int idx = g_6645c4->Get_422210(i);
+        int idx = g_game_6645c4->Get_422210(i);
         if (idx > 0) {
-            if (g_664520->PlayerState_42D580(i) == 2) {
+            if (g_comm_handler_664520->PlayerState_42D580(i) == 2) {
                 n++;
             } else {
-                RGE_Game_World* world = g_6645c4->world_41C;
+                RGE_Game_World* world = g_game_6645c4->world_41C;
                 if (!world->players_4c[idx]->Get_48F970()
-                    && !g_6645c4->array_1095[i] && !g_664520->Get_428AE0(i)) {
+                    && !g_game_6645c4->array_1095[i] && !g_comm_handler_664520->Get_428AE0(i)) {
                     n++;
                 }
             }
@@ -305,8 +305,8 @@ int TRIBE_Dialog_Vote::DropRecommended_45BEE0(int player)
 {
     int now = timeGetTime();
     if (now - created_8dc > 60000) {
-        int last = g_664520->time_1344[player];
-        if (timeGetTime() - last > 60000 && g_664520->PlayerState_42D580(player) == 2) {
+        int last = g_comm_handler_664520->time_1344[player];
+        if (timeGetTime() - last > 60000 && g_comm_handler_664520->PlayerState_42D580(player) == 2) {
             sub_4378C0(log_93c, 1, "getDropRecommended() = TRUE - Player %d", player);
             sub_4378C0(log_93c, 1, "  mCreationTime %ld, timeGetTime() %ld", created_8dc, timeGetTime());
             return 1;
@@ -331,7 +331,7 @@ void TRIBE_Dialog_Vote::SendVote_45BF80(int status)
     m.type = 0x38;
     m.status = status;
     m.player = player_940;
-    g_664520->M_431D60((char*)&m);
+    g_comm_handler_664520->M_431D60((char*)&m);
     sub_4378C0(log_93c, 1, "VoteDialog sendVoteMessage - status %d", status);
 }
 
@@ -348,9 +348,9 @@ void TRIBE_Dialog_Vote::SendVote_45BF80(int status)
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 typedef int (__cdecl* Sprintf2_45BFD0)(char*, int);
 typedef int (__cdecl* Sprintf3_45BFD0)(char*, int, int);
-// pickwhatif 2026-12-17: only rr cursor -1 just before the sprintf lea buf (pick 3) matches: two hidden rr picks after the g_664520 load (pure count).
+// pickwhatif 2026-12-17: only rr cursor -1 just before the sprintf lea buf (pick 3) matches: two hidden rr picks after the g_comm_handler_664520 load (pure count).
 // 2026-12-21 (wave 4, 2): pickdiff: the extra pick is a `gone` eax pick on the Latency line; switch on
-// the state (16), tt/pid/split locals, inline accessors for g_664520 / turnTiming, a slot pointer: 2..6.
+// the state (16), tt/pid/split locals, inline accessors for g_comm_handler_664520 / turnTiming, a slot pointer: 2..6.
 // 2026-12-21 wave 6 (2): pickdiff: our extra rr pick is merged away on the Latency line; st/pid locals, an
 // `int* sp` state pointer, `1 + i`, a turnTiming local: 2..6.
 WIP_FUNC(0x45BFD0)
@@ -364,11 +364,11 @@ void TRIBE_Dialog_Vote::RefreshRows_45BFD0()
         char buf[20];
         if (arr_830[i] == 0)
             continue;
-        int lat = g_664520->turnTiming_15f8->Latency_438910(i + 1);
+        int lat = g_comm_handler_664520->turnTiming_15f8->Latency_438910(i + 1);
         if (state_8e4[i + 1] == 5) {
             ((Sprintf2_45BFD0)sub_5FCE14)(&buf[0], 0x6527b8);
             ((TTextPanel*)arr_830[i])->SetActive_14(1);
-        } else if (lat >= 0 && i != g_664520->GetMe_42D470() - 1) {
+        } else if (lat >= 0 && i != g_comm_handler_664520->GetMe_42D470() - 1) {
             ((Sprintf3_45BFD0)sub_5FCE14)(buf, 0x64daf4, lat);
             ((TTextPanel*)arr_830[i])->SetActive_14(1);
         } else {
@@ -419,20 +419,20 @@ void TRIBE_Dialog_Vote::Tick_45C100()
     RefreshRows_45BFD0();
     int i;
     for (i = 1; i < 9; i++) {
-        if (i == g_664520->GetMe_42D470())
+        if (i == g_comm_handler_664520->GetMe_42D470())
             continue;
-        if (g_664520->PlayerState_42D580(i) != 2 || g_6645c4->array_1095[i] || g_664520->Get_428AE0(i))
+        if (g_comm_handler_664520->PlayerState_42D580(i) != 2 || g_game_6645c4->array_1095[i] || g_comm_handler_664520->Get_428AE0(i))
             ok = 0;
     }
     if (!ok && player_940 && CountHumans_45BE30() == humans_938
-        && g_664520->AllReachedTurn_42AAF0()) {
+        && g_comm_handler_664520->AllReachedTurn_42AAF0()) {
         Close_45C880();
         return;
     }
     for (i = 1; i < 9; i++) {
-        unsigned long last = g_664520->time_1344[i];
-        if (timeGetTime() - last > 20000 && g_664520->PlayerState_42D580(i) == 2
-            && i != g_664520->GetMe_42D470() && state_8e4[i] != 4 && state_8e4[i] != 5) {
+        unsigned long last = g_comm_handler_664520->time_1344[i];
+        if (timeGetTime() - last > 20000 && g_comm_handler_664520->PlayerState_42D580(i) == 2
+            && i != g_comm_handler_664520->GetMe_42D470() && state_8e4[i] != 4 && state_8e4[i] != 5) {
             int k = Row_45C100(i);
             if (k == -1)
                 continue;
@@ -444,9 +444,9 @@ void TRIBE_Dialog_Vote::Tick_45C100()
             state_8e4[i] = 5;
             sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to PROBLEM", i);
         } else {
-            unsigned long last2 = g_664520->time_1344[i];
-            if (timeGetTime() - last2 <= 20000 && g_664520->PlayerState_42D580(i) == 2
-                && i != g_664520->GetMe_42D470() && state_8e4[i] == 5) {
+            unsigned long last2 = g_comm_handler_664520->time_1344[i];
+            if (timeGetTime() - last2 <= 20000 && g_comm_handler_664520->PlayerState_42D580(i) == 2
+                && i != g_comm_handler_664520->GetMe_42D470() && state_8e4[i] == 5) {
                 SetVote_45C2F0(i, saved_90c[i]);
                 sub_4378C0(log_93c, 1, "VoteDialog - setting player %d to %d", i,
                            saved_90c[i]);
@@ -485,23 +485,23 @@ int TRIBE_Dialog_Vote::CanContinue_45C4E0()
     }
     sub_4378C0(log_93c, 1, "UpdateStatus - getGameCanContinue returns TRUE");
     int bad = 0;
-    if (g_6645c4->world_41C) {
+    if (g_game_6645c4->world_41C) {
         for (i = 1; i < 9; i++) {
             if (state_8e4[i] != 2)
                 continue;
-            int a = g_6645c4->Get_422210(i);
-            if (a <= 0 || a >= g_6645c4->world_41C->player_count_48)
+            int a = g_game_6645c4->Get_422210(i);
+            if (a <= 0 || a >= g_game_6645c4->world_41C->player_count_48)
                 continue;
-            RGE_Player* pa = g_6645c4->world_41C->players_4c[a];
+            RGE_Player* pa = g_game_6645c4->world_41C->players_4c[a];
             if (!pa)
                 continue;
             for (int j = 1; j < 9; j++) {
                 if (state_8e4[j] != 2)
                     continue;
-                int b = g_6645c4->Get_422210(j);
-                if (b <= 0 || a == b || b >= g_6645c4->world_41C->player_count_48)
+                int b = g_game_6645c4->Get_422210(j);
+                if (b <= 0 || a == b || b >= g_game_6645c4->world_41C->player_count_48)
                     continue;
-                RGE_Player* pb = g_6645c4->world_41C->players_4c[b];
+                RGE_Player* pb = g_game_6645c4->world_41C->players_4c[b];
                 if (!pb)
                     continue;
                 if (!pa->IsSelf_4AAEE0(b) || !pb->IsSelf_4AAEE0(a) || !pa->b154 || !pb->b154)
@@ -511,8 +511,8 @@ int TRIBE_Dialog_Vote::CanContinue_45C4E0()
         if (bad)
             return 1;
     }
-    if (g_6645c4->screen_game_149c)
-        g_6645c4->screen_game_149c->SetInt_4E8610(0);
+    if (g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->SetInt_4E8610(0);
     return 1;
 }
 
@@ -532,7 +532,7 @@ int TRIBE_Dialog_Vote::CanSave_45C6E0(char* buffer, int* out)
     if (name_944[0] != 0) {
         strcpy(buffer, name_944);
     } else {
-        g_664520->MakeSaveName_426F50(buffer, g_6645c4->GetStringStatic_020(0x26e2), 1);
+        g_comm_handler_664520->MakeSaveName_426F50(buffer, g_game_6645c4->GetStringStatic_020(0x26e2), 1);
     }
     *out = status_a48;
     return 1;
@@ -545,30 +545,30 @@ MATCH_FUNC(0x45C790)
 int TRIBE_Dialog_Vote::IsHostOrCandidate_45C790()
 {
     int rec = -1;
-    int h = g_664520->GetHostPlayer_42FBC0();
-    if (h == g_664520->GetMe_42D470()) {
+    int h = g_comm_handler_664520->GetHostPlayer_42FBC0();
+    if (h == g_comm_handler_664520->GetMe_42D470()) {
         sub_4378C0(log_93c, 1, "UpdateStatus - IAmHostOrHostCanidate returns TRUE");
         return 1;
     }
     for (int i = 0; i < 9; i++) {
-        if (g_664520->GetHostPlayer_42FBC0() == i) {
+        if (g_comm_handler_664520->GetHostPlayer_42FBC0() == i) {
             int j = i;
             for (; j < 9; j++) {
-                if (g_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))
+                if (g_comm_handler_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))
                     rec = j;
             }
             if (j == 9) {
                 j = 0;
                 if (i > 0) {
                     for (; j < i; j++) {
-                        if (g_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))
+                        if (g_comm_handler_664520->PlayerState_42D580(j) == 2 && !DropRecommended_45BEE0(j))
                             rec = j;
                     }
                 }
             }
         }
     }
-    if (rec == g_664520->GetMe_42D470()) {
+    if (rec == g_comm_handler_664520->GetMe_42D470()) {
         sub_4378C0(log_93c, 1, "UpdateStatus - IAmHostOrHostCanidate returns TRUE");
         return 1;
     }
@@ -622,17 +622,17 @@ MATCH_FUNC(0x45C8B0)
 C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
 {
     int found;
-    g_664520->IncrementVoteCount_426F10();
+    g_comm_handler_664520->IncrementVoteCount_426F10();
     found = 0;
-    RGE_Game_World* world = g_6645c4->world_41C;
+    RGE_Game_World* world = g_game_6645c4->world_41C;
     if (world) {
         for (int i = 1; i < 9; i++) {
             if (state_8e4[i] == 5 || state_8e4[i] == 1 || state_8e4[i] == 4)
                 continue;
-            int idx = g_6645c4->Get_422210(i);
+            int idx = g_game_6645c4->Get_422210(i);
             if (idx <= 0)
                 continue;
-            RGE_Game_World* world = g_6645c4->world_41C;
+            RGE_Game_World* world = g_game_6645c4->world_41C;
             if (idx >= world->player_count_48)
                 continue;
             RGE_Player* rec = world->players_4c[idx];
@@ -641,10 +641,10 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             for (int j = 1; j < 9; j++) {
                 if (state_8e4[j] == 5 || state_8e4[j] == 1 || state_8e4[j] == 4)
                     continue;
-                int other = g_6645c4->Get_422210(j);
+                int other = g_game_6645c4->Get_422210(j);
                 if (other <= 0 || idx == other)
                     continue;
-                RGE_Game_World* w2 = g_6645c4->world_41C;
+                RGE_Game_World* w2 = g_game_6645c4->world_41C;
                 if (other >= w2->player_count_48)
                     continue;
                 RGE_Player* rec2 = w2->players_4c[other];
@@ -656,10 +656,10 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
             }
         }
     }
-    if (!found && g_6645c4->screen_game_149c)
-        g_6645c4->screen_game_149c->SetInt_4E8610(0);
-    if (g_664520)
-        g_664520->Clear206C_431D90();
+    if (!found && g_game_6645c4->screen_game_149c)
+        g_game_6645c4->screen_game_149c->SetInt_4E8610(0);
+    if (g_comm_handler_664520)
+        g_comm_handler_664520->Clear206C_431D90();
     Destroy_4A2120(&child_800);
     Destroy_4A2120(&child_80c);
     Destroy_4A2120(&child_804);
@@ -692,10 +692,10 @@ C_vt6203EC_45C8B0::~C_vt6203EC_45C8B0()
 MATCH_FUNC(0x45C880)
 void TRIBE_Dialog_Vote::Close_45C880()
 {
-    g_66EA48.SetCurrentPanel_49F770("Game Screen", 0);
-    g_66EA48.DestroyPanel_49F960("Vote System Dialog");
-    if (g_664520)
-        g_664520->Clear206C_431D90();
+    g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
+    g_panel_system_66ea48.DestroyPanel_49F960("Vote System Dialog");
+    if (g_comm_handler_664520)
+        g_comm_handler_664520->Clear206C_431D90();
 }
 
 // The chat-edit branch body lives in an inline member helper: in the original
@@ -714,12 +714,12 @@ inline int TRIBE_Dialog_Vote::ChatEdit_Inline_45CBA0(int a2)
     strcpy(buf, (char*)((C_cluster_4B3220*)chatEdit_884)->M_4B32E0());
     if (buf[0] == 0)
         return 1;
-    RGE_Game_World* world = g_6645c4->world_41C;
-    if (g_6645c4->slot_023(world->curr_player_94, buf) != 0)
+    RGE_Game_World* world = g_game_6645c4->world_41C;
+    if (g_game_6645c4->slot_023(world->curr_player_94, buf) != 0)
         goto done;
-    if (g_6645c4->Get9AA_4217C0() != 0) {
-        if (g_6645c4->gameMode_1D8 != 5)
-            g_664520->ChatToAll_42A6A0(buf);
+    if (g_game_6645c4->Get9AA_4217C0() != 0) {
+        if (g_game_6645c4->gameMode_1D8 != 5)
+            g_comm_handler_664520->ChatToAll_42A6A0(buf);
     } else {
         parent->Sound_4DCB10((int)buf, 0);
     }
@@ -739,28 +739,28 @@ inline int TRIBE_Dialog_Vote::VoteButtons_Inline_45CBA0(TPanel* who, int a2)
     if (who == btnAbstain_870) {
         if (a2 == r) {
             SendVote_45BF80(0);
-            SetVote_45C2F0(g_664520->GetMe_42D470(), 0);
+            SetVote_45C2F0(g_comm_handler_664520->GetMe_42D470(), 0);
         }
         return r;
     }
     if (who == btnDrop_87c) {
         if (a2 == r) {
-            g_664520->M_433500(g_664520->GetMe_42D470(), 2);
-            g_6645c4->QuitGame_5B8800();
+            g_comm_handler_664520->M_433500(g_comm_handler_664520->GetMe_42D470(), 2);
+            g_game_6645c4->QuitGame_5B8800();
         }
         return r;
     }
     if (who == btnYes_874) {
         if (a2 == r) {
             SendVote_45BF80(2);
-            SetVote_45C2F0(g_664520->GetMe_42D470(), 2);
+            SetVote_45C2F0(g_comm_handler_664520->GetMe_42D470(), 2);
         }
         return r;
     }
     if (who == btnNo_878) {
         if (a2 == r) {
             SendVote_45BF80(3);
-            SetVote_45C2F0(g_664520->GetMe_42D470(), 3);
+            SetVote_45C2F0(g_comm_handler_664520->GetMe_42D470(), 3);
         }
         return r;
     }
@@ -866,9 +866,9 @@ void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
     if (player < 0)
         return;
 
-    if (g_664520->PlayerState_42D580(player) == 2
-        && !g_6645c4->array_1095[player]
-        && g_664520->Get_428AE0(player) == 0) {
+    if (g_comm_handler_664520->PlayerState_42D580(player) == 2
+        && !g_game_6645c4->array_1095[player]
+        && g_comm_handler_664520->Get_428AE0(player) == 0) {
 
         switch (state) {
         case 0:
@@ -881,7 +881,7 @@ void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x23c1);
             break;
         case 3:
-            g_664520->M_433500(player, 3);
+            g_comm_handler_664520->M_433500(player, 3);
             ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x3333);
             break;
         case 4:
@@ -892,7 +892,7 @@ void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
             break;
         }
         state_8e4[player] = state;
-        if (player == g_664520->GetMe_42D470()) {
+        if (player == g_comm_handler_664520->GetMe_42D470()) {
             TButtonPanel* btn;
             switch (state) {
             case 0:
@@ -900,8 +900,8 @@ void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
                 break;
             case 2:
                 if (player_940 == 0) {
-                    char* s = g_6645c4->GetStringStatic_020(0x3342);
-                    g_664520->ChatToAll_42A6A0(s);
+                    char* s = g_game_6645c4->GetStringStatic_020(0x3342);
+                    g_comm_handler_664520->ChatToAll_42A6A0(s);
                 }
                 btn = btnYes_874;
                 break;
@@ -917,7 +917,7 @@ void TRIBE_Dialog_Vote::SetVote_45C2F0(int player, int state)
         sub_4378C0(log_93c, 1, "UpdateStatus - player %d - status %d", player, state);
     } else {
         ((B45C2F0*)buttons_850[idx])->F8_45C2F0(0x3333);
-        g_664520->M_433500(player, 2);
+        g_comm_handler_664520->M_433500(player, 2);
         state_8e4[player] = 4;
         sub_4378C0(log_93c, 1, "UpdateStatus - player %d - status %d", player, 1);
     }
@@ -932,7 +932,7 @@ void TRIBE_Dialog_Vote::DrawRows_45CD80()
     Draw_4A2F40();
     if (entry_898 == 0)
         return;
-    RGE_Game_World* world = g_6645c4->world_41C;
+    RGE_Game_World* world = g_game_6645c4->world_41C;
     BeginDraw_28(0);
     int y = 0;
     int* p = voter_8bc;
@@ -956,7 +956,7 @@ void TRIBE_Dialog_Vote::DrawRows_45CD80()
 MATCH_FUNC(0x45CE10)
 void TRIBE_Dialog_Vote::AddChat_45CE10(int a1)
 {
-    if (g_6645c4->Get9A9_4217B0() != 0)
+    if (g_game_6645c4->Get9A9_4217B0() != 0)
         return;
     int c = list_890->GetLineCount_4BCE40();
     int flag;
@@ -966,7 +966,7 @@ void TRIBE_Dialog_Vote::AddChat_45CE10(int a1)
         flag = 0;
     if (c >= 0x64)
         list_890->RemoveLine_4BD310(0);
-    list_890->WordWrapAppend_4BA810(g_664524->GetLine_422CE0(a1), 0, 0);
+    list_890->WordWrapAppend_4BA810(g_chat_log_664524->GetLine_422CE0(a1), 0, 0);
     if (flag)
         list_890->Scroll_4BBF20(7, 0, 1);
 }

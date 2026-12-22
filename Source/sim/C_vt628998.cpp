@@ -1,6 +1,6 @@
 #include "C_vt628998.hpp"
 #include "sim/C_vt627844.hpp"   // downcasts of folded views
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 
 extern float g_6289F8;
@@ -74,7 +74,7 @@ MATCH_FUNC(0x544DB0)
 C_vt628998_544DB0::~C_vt628998_544DB0()
 {
     if (State() == 6) {
-        RGE_Game_World* w = g_6645c4->world_41C;
+        RGE_Game_World* w = g_game_6645c4->world_41C;
         if (!w->game_state_29)
             ((TRIBE_Action_Housing*)this)->Stop_544FD0();
     }
@@ -128,7 +128,7 @@ char TRIBE_Action_Housing::Update_544EA0()
         return 3;
     case 6: {
         float rate;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             rate = 1000.0f;
         else {
             RGE_Action_Object* u = actor_08;
@@ -153,7 +153,7 @@ char TRIBE_Action_Housing::Update_544EA0()
             SetState_4015F0(1);
             RGE_Player* p = actor_08->owner_0c;
             if (p->player_id == p->world_8c->curr_player_94)
-                g_6645c4->PlaySound_4222C0(0x13, 0, 0);
+                g_game_6645c4->PlaySound_4222C0(0x13, 0, 0);
             return 1;
         }
         break;

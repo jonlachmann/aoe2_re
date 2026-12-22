@@ -464,11 +464,11 @@ int TPlayerProfile::OpenScenario_464580()
 }
 
 // ---- 0x4645A0 / 0x464610: game-setup read-back / apply through the game
-// object g_6645c4 (formerly matched as THotkeyTable methods in
+// object g_game_6645c4 (formerly matched as THotkeyTable methods in
 // game/C_global_6645C4.cpp; RGE_Game_Info calls them on its TPlayerProfile items).
 // Guest-only: slot_134 is passed to the game object as a 32-bit int.
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x4645A0 — read-back counterpart of 0x464610: run 0x5BAC30 on +0x134, then
 // copy the game object's +0x9B3/+0x9BE ints, the nine +0x9C0 bytes and
@@ -476,14 +476,14 @@ int TPlayerProfile::OpenScenario_464580()
 MATCH_FUNC(0x4645A0)
 void TPlayerProfile::Other_4645A0()
 {
-    g_6645c4->ReadSettings_5BAC30((int)slot_134);
-    field_11c = g_6645c4->Get9B3_4219F0();
-    field_120 = g_6645c4->Get9BE_4219E0();
+    g_game_6645c4->ReadSettings_5BAC30((int)slot_134);
+    field_11c = g_game_6645c4->Get9B3_4219F0();
+    field_120 = g_game_6645c4->Get9BE_4219E0();
     for (int i = 0; i < 9; i++)
     {
-        flags_128[i] = g_6645c4->GetIndexed9C0_421A00(i);
+        flags_128[i] = g_game_6645c4->GetIndexed9C0_421A00(i);
     }
-    b_13c = g_6645c4->GetCA_421D60();
+    b_13c = g_game_6645c4->GetCA_421D60();
 }
 
 // 0x464610 — sync the game object's read/write bytes and nine-cell table:
@@ -494,18 +494,18 @@ void TPlayerProfile::Other_4645A0()
 MATCH_FUNC(0x464610)
 void TPlayerProfile::Other_464610()
 {
-    unsigned char a = g_6645c4->Get_5BB140();
-    unsigned char b = g_6645c4->Get_5BB150();
-    g_6645c4->M_5BAB10((int)slot_134);
-    g_6645c4->SetByte_5BB1E0(a);
-    g_6645c4->SetByte_5BB1F0(b);
-    g_6645c4->Set9B3_421B90(field_11c);
-    g_6645c4->Set9BE_421C20(field_120);
+    unsigned char a = g_game_6645c4->Get_5BB140();
+    unsigned char b = g_game_6645c4->Get_5BB150();
+    g_game_6645c4->M_5BAB10((int)slot_134);
+    g_game_6645c4->SetByte_5BB1E0(a);
+    g_game_6645c4->SetByte_5BB1F0(b);
+    g_game_6645c4->Set9B3_421B90(field_11c);
+    g_game_6645c4->Set9BE_421C20(field_120);
     for (int i = 0; i < 9; i++)
     {
-        g_6645c4->Set_421C30(i, (unsigned char)flags_128[i]);
+        g_game_6645c4->Set_421C30(i, (unsigned char)flags_128[i]);
     }
-    g_6645c4->ConditionCA_421D90(b_13c);
+    g_game_6645c4->ConditionCA_421D90(b_13c);
 }
 
 // 0x4646D0 — read back the second setup slot: run 0x5BAC30 on +0x138, then
@@ -513,10 +513,10 @@ void TPlayerProfile::Other_464610()
 MATCH_FUNC(0x4646D0)
 void TPlayerProfile::Other_4646D0()
 {
-    g_6645c4->ReadSettings_5BAC30((int)slot_138);
-    field_124 = g_6645c4->Get9BE_4219E0();
-    b_13d = g_6645c4->GetCA_421D60();
-    b_13e = g_6645c4->GetC9_421D50();
+    g_game_6645c4->ReadSettings_5BAC30((int)slot_138);
+    field_124 = g_game_6645c4->Get9BE_4219E0();
+    b_13d = g_game_6645c4->GetCA_421D60();
+    b_13e = g_game_6645c4->GetC9_421D50();
 }
 
 // 0x464720 — apply the second setup slot (+0x138) like 0x464610: keep the
@@ -525,13 +525,13 @@ void TPlayerProfile::Other_4646D0()
 MATCH_FUNC(0x464720)
 void TPlayerProfile::M_464720()
 {
-    unsigned char a = g_6645c4->Get_5BB140();
-    unsigned char b = g_6645c4->Get_5BB150();
-    g_6645c4->M_5BAB10((int)slot_138);
-    g_6645c4->SetByte_5BB1E0(a);
-    g_6645c4->SetByte_5BB1F0(b);
-    g_6645c4->Set9BE_421C20(field_124);
-    g_6645c4->ConditionC9_421D70(b_13e);
-    g_6645c4->ConditionCA_421D90(b_13d);
+    unsigned char a = g_game_6645c4->Get_5BB140();
+    unsigned char b = g_game_6645c4->Get_5BB150();
+    g_game_6645c4->M_5BAB10((int)slot_138);
+    g_game_6645c4->SetByte_5BB1E0(a);
+    g_game_6645c4->SetByte_5BB1F0(b);
+    g_game_6645c4->Set9BE_421C20(field_124);
+    g_game_6645c4->ConditionC9_421D70(b_13e);
+    g_game_6645c4->ConditionCA_421D90(b_13d);
 }
 #endif

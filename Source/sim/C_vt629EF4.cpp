@@ -466,7 +466,7 @@ int TribeSoldierUnitAIModule::Update_588090(int a1)
                             return 5;
                         }
                     }
-                } else if ((g_6645c4->Get9A9_4217B0() != 1 || g_664520->cmdLog_1610->field_524 == 1
+                } else if ((g_game_6645c4->Get9A9_4217B0() != 1 || g_comm_handler_664520->cmdLog_1610->field_524 == 1
                             || unit_04->owner_0c->f1028) && field_28 != 0x2bd) {
                     int tgt = V_3C(-1, 3, -1, -1, -1, 0);
                     if (tgt != -1) {

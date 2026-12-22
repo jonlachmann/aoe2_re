@@ -3,7 +3,7 @@
 #include "Function.hpp"
 #include "C_cluster_4A6990.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4 (world list at +0x41C)
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (world list at +0x41C)
 #include "engine-late/C_vt62D238.hpp"   // game world (path list)
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -154,7 +154,7 @@ int C_cluster_4A6990::HasMoreSteps_4A6A50()
         p = p->field_04;
     }
     if (e == 0) {
-        e = (S4A6Child*)g_6645c4->world_41C->FindPath_5EACB0(id);
+        e = (S4A6Child*)g_game_6645c4->world_41C->FindPath_5EACB0(id);
         if (e == 0)
             return 0;
     }
@@ -315,12 +315,12 @@ void C_cluster_4A6990::ReleaseEntry_4A6DD0()
         return;
     if (!entry_10)
         return;
-    if (*((char*)((T4A6World *)g_6645c4->world_41C) + 0x29))
+    if (*((char*)((T4A6World *)g_game_6645c4->world_41C) + 0x29))
         return;
     entry_10->field_28--;
     if (entry_10->field_28 > 0)
         return;
-    (((T4A6World *)g_6645c4->world_41C))->RemovePath_5EAD90(entry_10);
+    (((T4A6World *)g_game_6645c4->world_41C))->RemovePath_5EAD90(entry_10);
     entry_10 = 0;
     entryId_14 = -1;
 }

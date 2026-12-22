@@ -1,5 +1,5 @@
 #include "C_vt61ECBC.hpp"
-#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "ui/C_pnl_edit.hpp"
 #include "ui/C_pnl_lst.hpp"
 
@@ -154,7 +154,7 @@ TRIBE_Dialog_Address_List* TRIBE_Dialog_Address_List::D_447BE0(int flags)
 MATCH_FUNC(0x447C00)
 void TRIBE_Dialog_Address_List::M_447C00()
 {
-    g_66EA48.DestroyPanel_49F960((const char*)&g_652304);
+    g_panel_system_66ea48.DestroyPanel_49F960((const char*)&g_652304);
 }
 
 #ifndef MATCHED_NATIVE

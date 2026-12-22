@@ -271,7 +271,7 @@ void S538660::Update_538F90()
 {
     int on = 0;
     f18++;
-    int n = ((TRIBE_World*)g_6645c4->world_41C)->file_26c[0];
+    int n = ((TRIBE_World*)g_game_6645c4->world_41C)->file_26c[0];
     if (f18 < n)
         return;
     f18 -= n;
@@ -427,7 +427,7 @@ void S538660::AddSite_5397F0(char mode, float a2, float a3, unsigned char a4)
         S539870Node* n = (S539870Node*)sub_5F8FF0(1, 0x1c);
         n->field_18 = f04;
         n->id_04 = count_10;
-        int t = g_6645c4->world_41C->world_time_10;
+        int t = g_game_6645c4->world_41C->world_time_10;
         n->f0c = a2;
         n->f10 = a3;
         n->time_08 = t;

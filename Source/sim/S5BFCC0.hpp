@@ -1,5 +1,5 @@
 // S5BFCC0 — scenario trigger system (0x30 bytes, no vtable): the world's
-// +0x298 object (callers load g_6645c4->+0x41C->+0x298; the world ticks it
+// +0x298 object (callers load g_game_6645c4->+0x41C->+0x298; the world ticks it
 // from 0x5CE62F with its +0xA8 game-speed rate). +0x08 / +0x0C the condition
 // (20 types x 16 bytes) and effect (24 types x 23 bytes) field-used tables,
 // +0x10/+0x14/+0x18/+0x1C the T5BF470 trigger array / display order / count

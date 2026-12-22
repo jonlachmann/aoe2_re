@@ -5,7 +5,7 @@
 #ifndef MATCHED_NATIVE
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5DF040 — main game view (vtable 0x62D080, called from its slot-19 update
 // 0x5DF020): mouse edge-scrolling. In game modes 4..7 with edge scroll enabled
@@ -214,10 +214,10 @@ MATCH_FUNC(0x5DF040)
 int TRIBE_Main_View::EdgeScroll_5DF040()
 {
 #ifndef MATCHED_NATIVE
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if ((mode == 4 || mode == 6 || mode == 7 || mode == 5)
-        && !g_6645c4->Hook_41F660(0)
-        && g_6645c4->progInfo_24->scroll_8c0
+        && !g_game_6645c4->Hook_41F660(0)
+        && g_game_6645c4->progInfo_24->scroll_8c0
         && GetForegroundWindow() == this->area_20->hwnd_4
         && !((TPanelSystem*)0x66ea48)->GetFocusPanel_47DA00()
         && (!((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() || ((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
@@ -228,7 +228,7 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
         GetCursorPos(&pt);
         short dx = 0;
         short dy = 0;
-        ProgInfo* cfg = g_6645c4->progInfo_24;
+        ProgInfo* cfg = g_game_6645c4->progInfo_24;
         if (GetAsyncKeyState(1) >= 0 && GetAsyncKeyState(2) >= 0) {
             if (pt.x < r.left + cfg->border_8c8)
                 dx = -1;
@@ -416,8 +416,8 @@ int E5DF_KView::KeyScroll_5DF370()
 {
     int moved = 0;
     int mode;
-    if (!g_6645c4->Hook_41F660(0)
-        && ((mode = g_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)
+    if (!g_game_6645c4->Hook_41F660(0)
+        && ((mode = g_game_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)
         && GetForegroundWindow() == this->area->hwnd_4
         && this->f78) {
     {
@@ -425,8 +425,8 @@ int E5DF_KView::KeyScroll_5DF370()
         GetKeyboardState(keys);
         short dx = 0;
         short dy = 0;
-        ProgInfo* cfg = g_6645c4->progInfo_24;
-        if (g_6645c4->field_1DC == 0x12 && this->world && this->world->obj_1a4) {
+        ProgInfo* cfg = g_game_6645c4->progInfo_24;
+        if (g_game_6645c4->field_1DC == 0x12 && this->world && this->world->obj_1a4) {
             E5DF_KObj* o = this->world->obj_1a4;
             if (keys[0x26] > 1) {
                 this->world->obj_1a4->Move(o->x + cfg->objStep_8dc, o->y - cfg->objStep_8dc, 0);
@@ -511,7 +511,7 @@ int TRIBE_Main_View::Slot30_5DF750(int a, int b, int c, int d, int e)
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
     int r = MouseUp_4A19E0(a, b, c, d, e);
-    g_6645c4->Add_41C800(0xd, timeGetTime() - t0);
+    g_game_6645c4->Add_41C800(0xd, timeGetTime() - t0);
     return r;
 #else
     return 0;
@@ -522,10 +522,10 @@ int TRIBE_Main_View::Slot30_5DF750(int a, int b, int c, int d, int e)
 MATCH_FUNC(0x5DF7A0)
 int TRIBE_Main_View::Slot36_5DF7A0(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
-    int s = g_6645c4->field_1DC;
+    int s = g_game_6645c4->field_1DC;
     if (s == 1 || (s > 6 && s <= 8))
         Redraw_20(1);
     return 1;
@@ -540,10 +540,10 @@ int TRIBE_Main_View::Slot36_5DF7A0(int a, int b, int c, int d)
 MATCH_FUNC(0x5DFE40)
 int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
-    if (g_6645c4->Hook_41F660(0)) {
+    if (g_game_6645c4->Hook_41F660(0)) {
         if (drag_16c)
             Cancel_104();
         else
@@ -554,7 +554,7 @@ int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
         Slot64(a, b);
         return 1;
     }
-    switch (g_6645c4->field_1DC) {
+    switch (g_game_6645c4->field_1DC) {
     case 0:
         Hook_4A1CD0();
         Slot63(2, mouse_x_c8, mouse_y_cc, c, d);
@@ -576,17 +576,17 @@ int TRIBE_Main_View::Slot39_5DFE40(int a, int b, int c, int d)
 MATCH_FUNC(0x5E0B60)
 int TRIBE_Main_View::Slot42_5E0B60(int a, int b, int c, int d)
 {
-    if (!g_6645c4->Hook_41F660(0)) {
-        int mode = g_6645c4->gameMode_1D8;
+    if (!g_game_6645c4->Hook_41F660(0)) {
+        int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 4 || mode == 6 || mode == 7 || mode == 5) {
-            if (g_6645c4->field_1DC != 0x13)
+            if (g_game_6645c4->field_1DC != 0x13)
                 CaptureMouse_4A1C70();
             else {
                 if (player_10c->sel_1a4) {
                     player_10c->Unsel_4AD800();
                     Redraw_20(1);
                 }
-                g_6645c4->slot_004(0x13, 1);
+                g_game_6645c4->slot_004(0x13, 1);
                 Slot63(9, a, b, c, d);
             }
             return 1;
@@ -599,10 +599,10 @@ int TRIBE_Main_View::Slot42_5E0B60(int a, int b, int c, int d)
 MATCH_FUNC(0x5E0C10)
 int TRIBE_Main_View::Slot44_5E0C10(int a, int b, int c, int d)
 {
-    int mode = g_6645c4->gameMode_1D8;
+    int mode = g_game_6645c4->gameMode_1D8;
     if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
         return 0;
-    if (g_6645c4->Hook_41F660(0)) {
+    if (g_game_6645c4->Hook_41F660(0)) {
         if (drag_16c)
             Cancel_104();
         else
@@ -648,7 +648,7 @@ void TRIBE_Main_View::Draw_5E0FC0()
 {
 #ifndef MATCHED_NATIVE
     unsigned long t0 = timeGetTime();
-    int s0 = g_6645c4->M_41C8C0(11);
+    int s0 = g_game_6645c4->M_41C8C0(11);
     if (this->table_108 && this->player_10c)
         Draw_5D46C0();
     else {
@@ -656,10 +656,10 @@ void TRIBE_Main_View::Draw_5E0FC0()
         this->area_20->Fill_460180(&this->rect_24, this->bg_color);
         EndDraw_2c();
     }
-    int d = g_6645c4->M_41C8C0(11) - s0;
-    g_6645c4->Add_41C800(6, timeGetTime() - d - t0);
-    g_6645c4->Inc_41C850();
-    g_6645c4->Add_41C800(12, d);
+    int d = g_game_6645c4->M_41C8C0(11) - s0;
+    g_game_6645c4->Add_41C800(6, timeGetTime() - d - t0);
+    g_game_6645c4->Inc_41C850();
+    g_game_6645c4->Add_41C800(12, d);
 #endif
 }
 
@@ -683,7 +683,7 @@ MATCH_FUNC(0x5C5500)
 void TRIBE_Main_View::ClearMarkers_5C5500()
 {
     ClearMarks_5E2850();
-    g_6645c4->slot_004(0, 0);
+    g_game_6645c4->slot_004(0, 0);
 }
 
 // 0x5E2690 — clamp a map point into [0, size - 1].
@@ -823,9 +823,9 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
     tagPOINT_5DF7 pt;
     E5E2Pick pick;
     int mode;
-    if (!g_6645c4->Hook_41F660(0)
-        && ((mode = g_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)) {
-    int screen = g_6645c4->field_1DC;
+    if (!g_game_6645c4->Hook_41F660(0)
+        && ((mode = g_game_6645c4->gameMode_1D8) == 4 || mode == 6 || mode == 7 || mode == 5)) {
+    int screen = g_game_6645c4->field_1DC;
     switch (screen) {
     case 18:
         if (Pick_5E1A50(0x29, 0, a, b, &pick, player_10c->sel_1a4, 1) == 0x34) {
@@ -847,7 +847,7 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
     case 1:
         if (Pick_5E1A50(0x28, 0, a, b, &pick, 0, 1) == 0x33) {
             Clamp_5E2690(&pick.x);
-            int pl = g_6645c4->field_424;
+            int pl = g_game_6645c4->field_424;
             if (pl != -1) {
                 T5DF7Ctl* ctl = CTLS_5DF7F0(player_10c)[pl];
                 if (ctl) {
@@ -872,7 +872,7 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
             Redraw_20(1);
         }
         if (screen == 0x13)
-            g_6645c4->slot_004(screen, 0);
+            g_game_6645c4->slot_004(screen, 0);
         Slot63(9, a, b, c, d);
         return 1;
     case 2:
@@ -897,22 +897,22 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
             }
             Redraw_20(1);
         }
-        g_6645c4->slot_004(0, 0);
+        g_game_6645c4->slot_004(0, 0);
         return 1;
     }
     case 15:
         if (Pick_5E1A50(0x29, 0, a, b, &pick, player_10c->sel_1a4, 1) == 0x34
             && pick.obj->kind_8->id_16 != 0x22) {
             unsigned char lv = Level_5DF7F0(pick.obj);
-            f8cc = (E5E2Obj*)g_6645c4->CurrentPlayer_41F840();
-            g_6645c4->SelectPlayer_014(((T5DF7Owner*)pick.obj->owner_c)->w9c);
-            ((T5DF7Sel*)g_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
+            f8cc = (E5E2Obj*)g_game_6645c4->CurrentPlayer_41F840();
+            g_game_6645c4->SelectPlayer_014(((T5DF7Owner*)pick.obj->owner_c)->w9c);
+            ((T5DF7Sel*)g_game_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
             preview_178 = pick.obj;
             pick.obj->b48 = 7;
             for (int i = 0; i < 4; i++)
                 f17c[i] = 0;
             if (preview_178->kind_8->kind_4 == 0x50) {
-                ((T5DF7Sel*)g_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
+                ((T5DF7Sel*)g_game_6645c4)->Set(pick.obj->kind_8->w10, 0, 0);
                 E5E2Obj** out = f17c;
                 E5E2Obj** src = preview_178->sub_1c8;
                 for (int k = 0; k < 4; k++, src++, out++) {
@@ -933,7 +933,7 @@ int TRIBE_Main_View::Slot37_5DF7F0(int a, int b, int c, int d)
             }
             if (lv == 0)
                 Redraw_20(2);
-            g_6645c4->slot_004(8, 1);
+            g_game_6645c4->slot_004(8, 1);
             if (preview_178->attr_10) {
                 ((T5DF7Unit*)preview_178)->Box_52AD70(&x0, &y0, &x1, &y1);
                 pt.x = pick.sx - x0;
@@ -996,21 +996,21 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
 {
     E5E2Pick pick;
     {
-        int mode = g_6645c4->gameMode_1D8;
+        int mode = g_game_6645c4->gameMode_1D8;
         if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
             return 0;
     }
-    int screen = g_6645c4->field_1DC;
+    int screen = g_game_6645c4->field_1DC;
     if (drag_16c) {
         Cancel_104();
-        if (g_6645c4->field_1DC == 0x15)
+        if (g_game_6645c4->field_1DC == 0x15)
             Box_12c(box_148[0], box_148[1], box_148[2], box_148[3],
                                      c == 0 && d == 0);
         if (screen != 0) {
             if (screen != 8)
                 return 1;
             Click_11c(x, y, 1);
-            if (g_6645c4->field_1E0 == 1) {
+            if (g_game_6645c4->field_1E0 == 1) {
                 preview_178->b48 = 2;
                 preview_178 = 0;
                 for (int i = 0; i < 4; i++) {
@@ -1019,27 +1019,27 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                         f17c[i] = 0;
                     }
                 }
-                g_6645c4->slot_004(0xf, 0);
+                g_game_6645c4->slot_004(0xf, 0);
                 if (f8cc) {
-                    g_6645c4->SelectPlayer_014(f8cc->w9c);
+                    g_game_6645c4->SelectPlayer_014(f8cc->w9c);
                     f8cc = 0;
                     return 1;
                 }
             }
             return 1;
         }
-        if (g_6645c4->field_1E0 == 5) {
+        if (g_game_6645c4->field_1E0 == 5) {
             if (owner_40) {
                 owner_40->Notify_c4(this, 0, 0, 0);
                 Redraw_20(1);
             }
-            g_6645c4->slot_004(0, 5);
+            g_game_6645c4->slot_004(0, 5);
             return 1;
         }
         return 1;
     }
     Hook_4A1CD0();
-    if (g_6645c4->Hook_41F660(0))
+    if (g_game_6645c4->Hook_41F660(0))
         return 0;
     int alt = GetKeyState(0x12) < 0;
     if ((d || c) && screen != 7 && screen != 0x15) {
@@ -1062,8 +1062,8 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             }
             Redraw_20(1);
         }
-        if (c || d || g_6645c4->progInfo_24->mode_8e0 == 2) {
-            if (g_6645c4->field_1E0 != 5)
+        if (c || d || g_game_6645c4->progInfo_24->mode_8e0 == 2) {
+            if (g_game_6645c4->field_1E0 != 5)
                 return 1;
             if (!owner_40)
                 goto state5;
@@ -1086,7 +1086,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             player_10c->Unsel_4AD800();
             player_10c->Add_4AD680(pick.obj, 0);
         }
-        if (g_6645c4->field_1E0 == 1) {
+        if (g_game_6645c4->field_1E0 == 1) {
             preview_178->b48 = 2;
             preview_178 = 0;
             for (int i = 0; i < 4; i++) {
@@ -1095,9 +1095,9 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                     f17c[i] = 0;
                 }
             }
-            g_6645c4->slot_004(0xf, 0);
+            g_game_6645c4->slot_004(0xf, 0);
             if (f8cc) {
-                g_6645c4->SelectPlayer_014(f8cc->w9c);
+                g_game_6645c4->SelectPlayer_014(f8cc->w9c);
                 f8cc = 0;
                 return 1;
             }
@@ -1113,7 +1113,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             lvl = pick.obj->attr_10->MinType_526430();
         else
             lvl = 0x14;
-        if (g_6645c4->gameMode_1D8 == 7) {
+        if (g_game_6645c4->gameMode_1D8 == 7) {
             if (pick.obj->kind_8->kind_4 == 0x50) {
                 E5E2Obj** pp = pick.obj->sub_1c8;
                 for (int k = 0; k < 4; k++) {
@@ -1170,7 +1170,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             player_10c->Add_4AD680(pick.obj, 1);
             Redraw_20(1);
         }
-        g_6645c4->slot_004(0, 0);
+        g_game_6645c4->slot_004(0, 0);
         return 1;
     case 20:
         if (Pick_5E1A50(0x29, 0, x, y, &pick, 0, 1) != 0x34)
@@ -1184,9 +1184,9 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
     case 0:
     case 6: {
         if (screen == 6)
-            g_6645c4->slot_004(0, 0);
+            g_game_6645c4->slot_004(0, 0);
         char r;
-        if (g_6645c4->progInfo_24->mode_8e0 == 2) {
+        if (g_game_6645c4->progInfo_24->mode_8e0 == 2) {
             if (x == last_x_8bc && y == last_y_8c0)
                 r = Pick_5E1A50(0x29, 2, x, y, &pick, player_10c->sel_1a4, 0);
             else
@@ -1215,14 +1215,14 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                 player_10c->Unsel_4AD800();
                 Redraw_20(1);
             }
-            if (g_6645c4->field_1E0 == 5) {
+            if (g_game_6645c4->field_1E0 == 5) {
                 if (owner_40) {
                 notify5:
                     owner_40->Notify_c4(this, 0, 0, 0);
                     Redraw_20(1);
                 }
             state5:
-                g_6645c4->slot_004(0, 5);
+                g_game_6645c4->slot_004(0, 5);
                 return 1;
             }
             return 1;
@@ -1239,7 +1239,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
         last_x_8bc = -1;
         last_y_8c0 = -1;
         if (r == 0x34) {
-            int mode = g_6645c4->gameMode_1D8;
+            int mode = g_game_6645c4->gameMode_1D8;
             if (mode != 5 && player_10c->nsel_24c > 0 && mode != 7) {
                 if (Select_120(x, y, 0, -1, alt))
                     return 1;
@@ -1255,7 +1255,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
                 return 1;
             }
             if (pick.obj->owner_c != player_10c && player_10c->nsel_24c) {
-                mode = g_6645c4->gameMode_1D8;
+                mode = g_game_6645c4->gameMode_1D8;
                 if (mode != 5 && mode != 7) {
                     if (Select_120(x, y, 1, -1, alt))
                         return 1;
@@ -1285,7 +1285,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             return 1;
         }
         if (r == 0x33) {
-            int mode = g_6645c4->gameMode_1D8;
+            int mode = g_game_6645c4->gameMode_1D8;
             if (mode == 5 || mode == 7)
                 return 1;
             if (!d) {
@@ -1325,11 +1325,11 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
 #ifndef MATCHED_NATIVE
     E5E2Pick pick;
     {
-        int mode = g_6645c4->gameMode_1D8;
+        int mode = g_game_6645c4->gameMode_1D8;
         if (mode != 4 && mode != 6 && mode != 7 && mode != 5)
             return 0;
     }
-    int screen = g_6645c4->field_1DC;
+    int screen = g_game_6645c4->field_1DC;
     if (drag_16c) {
         Cancel_104();
         return 1;
@@ -1340,16 +1340,16 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
             ((E5E0Obj*)pick.obj)->Act_80(-1);
         return 1;
     }
-    if (g_6645c4->Hook_41F660(0))
+    if (g_game_6645c4->Hook_41F660(0))
         return 0;
     int alt = GetKeyState(0x12) < 0;
     if (mouse_f0 != 1 && mouse_f0 != 2)
         return 0;
-    if (g_6645c4->progInfo_24->mode_8e0 == 2) {
-        int mode = g_6645c4->gameMode_1D8;
+    if (g_game_6645c4->progInfo_24->mode_8e0 == 2) {
+        int mode = g_game_6645c4->gameMode_1D8;
         if (mode == 5 || mode == 7)
             return 1;
-        screen = g_6645c4->field_1DC;
+        screen = g_game_6645c4->field_1DC;
         if (screen == 0) {
             if (!shift) {
                 Select_120(x, y, 1, -1, alt);
@@ -1369,14 +1369,14 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
             SetRect_5D40F0(-1, -1, -1, -1);
             Redraw_20(1);
         }
-        g_6645c4->slot_004(0, 0);
+        g_game_6645c4->slot_004(0, 0);
         return 1;
     }
-    if (g_6645c4->gameMode_1D8 == 7)
+    if (g_game_6645c4->gameMode_1D8 == 7)
         return 1;
     ClearMarks_5E2850();
-    if (g_6645c4->field_1DC) {
-        g_6645c4->slot_004(0, 0);
+    if (g_game_6645c4->field_1DC) {
+        g_game_6645c4->slot_004(0, 0);
         return 1;
     }
     player_10c->Unsel_4AD800();
@@ -1469,7 +1469,7 @@ struct T5E10Sel {
     void Set(short a, short b, unsigned char c) { a_424 = a; c_428 = c; b_426 = b; }
 };
 // Inline world getter: loads the id into edx ahead of the world (orig order).
-static inline RGE_Game_World* W_5E1070() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W_5E1070() { return g_game_6645c4->world_41C; }
 extern int __cdecl rand_5FCA45();
 static inline unsigned char Level_5E1070(T5E10Unit* u)
 {
@@ -1479,7 +1479,7 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
         return u->attr_10->MinType_526430();
     return 0x14;
 }
-#define GAME_5E1070 ((T5E10Game*)g_6645c4->CurrentPlayer_41F840())
+#define GAME_5E1070 ((T5E10Game*)g_game_6645c4->CurrentPlayer_41F840())
 MATCH_FUNC(0x5E1070)
 unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
 {
@@ -1491,33 +1491,33 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
     if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33)
         return 0;
     Clamp_5E2690(&pick.x);
-    int pl = g_6645c4->field_424;
+    int pl = g_game_6645c4->field_424;
     if (pl == -1)
         return 0;
     if (GAME_5E1070->ctls_74[pl] == 0)
         return 0;
     T5E10Ctl* ctl = GAME_5E1070->ctls_74[pl];
     int flag = 1;
-    if (g_6645c4->field_1E0 == 3)
+    if (g_game_6645c4->field_1E0 == 3)
         flag = 0;
     ctl->Prep_28(&pick.x, &pick.y, table_108, flag);
-    if (g_6645c4->field_1DC == 8)
+    if (g_game_6645c4->field_1DC == 8)
         sel = 0;
-    int r = ctl->Cmd_24(g_6645c4->CurrentPlayer_41F840(), pick.x, pick.y, &id, sel, ctl->b6c,
+    int r = ctl->Cmd_24(g_game_6645c4->CurrentPlayer_41F840(), pick.x, pick.y, &id, sel, ctl->b6c,
                                   0, 1, 1, 1, 0, 0);
     if (r == 0) {
-        int screen = g_6645c4->field_1DC;
+        int screen = g_game_6645c4->field_1DC;
         if (screen == 1) {
             if (!GAME_5E1070->Place_c8(pl, pick.x, pick.y, 0))
                 return 0;
             if (notify)
-                g_6645c4->slot_004(0, 0);
+                g_game_6645c4->slot_004(0, 0);
             return 1;
         }
         if (screen != 8)
             return 0;
         T5E10Unit* u;
-        if (g_6645c4->field_1E0 == 1) {
+        if (g_game_6645c4->field_1E0 == 1) {
             for (int i = 0; i < 4; i++) {
                 T5E10Unit* v = (T5E10Unit*)f17c[i];
                 if (v)
@@ -1530,7 +1530,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
             if (!u)
                 return 0;
             if (ctl && ctl->type_18 && (ctl->type_18->fly_mode_70 & 4)) {
-                short v = g_6645c4->field_426;
+                short v = g_game_6645c4->field_426;
                 short n;
                 if (ctl->type_18->foundation_a_60 == 1) {
                     if (u->attr_18)
@@ -1548,7 +1548,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
                     if (n >= m)
                         n = m - 1;
                 }
-                ((T5E10Sel*)g_6645c4)->Set(pl, n, g_6645c4->field_428);
+                ((T5E10Sel*)g_game_6645c4)->Set(pl, n, g_game_6645c4->field_428);
             }
         }
         if (!u)
@@ -1560,7 +1560,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
         Redraw_20(1);
         return 1;
     }
-    if (r == 9 && g_6645c4->field_1DC == 8) {
+    if (r == 9 && g_game_6645c4->field_1DC == 8) {
         T5E10Unit* t = ((T5E10Unit*)W_5E1070()->GetObject_5EA420(id));
         if (!t)
             return 0;
@@ -1650,7 +1650,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
     list = 0;
     if (!player_10c->Mouse_a8((short*)&list, &count, -1, -1, -1, -1, 0, 0))
         return 0;
-    if (g_6645c4->field_1C90)
+    if (g_game_6645c4->field_1C90)
         a5 = 1;
     E5E2Obj* o = Find_130(x, y, &out, a4, 0, 0, 0, a5);
     if (o || (g_65e578 != -1 && abs(g_772240 - x) < 20 && abs(g_772244 - y) < 20 &&
@@ -1663,12 +1663,12 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
                     E5E2Kind* sk = ((E5E2Obj*)s)->kind_8;
                     float d = s->Dist_52B460(o);
                     if (d < sk->f158) {
-                        g_6645c4->slot_017(0xbfb, player_10c->id_9c);
+                        g_game_6645c4->slot_017(0xbfb, player_10c->id_9c);
                         goto picked;
                     } else {
                         if (d > sk->f134 && s->Range_118() == 0.0f) {
                             {
-                                if (g_6645c4->progInfo_24->mode_8e0 != 2)
+                                if (g_game_6645c4->progInfo_24->mode_8e0 != 2)
                                     goto bad;
                                 char any = 0;
                                 for (short q = 0; q < count; q++) {
@@ -1688,7 +1688,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
                                     player_10c->List_59E910(&buf, &n2, list[r]->kind_8->w10);
                                     if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
                                         ok = 1;
-                                        g_6645c4->slot_004(0x6f, 1);
+                                        g_game_6645c4->slot_004(0x6f, 1);
                                         M_5C56B0(0, x, y, 0, 0);
                                         break;
                                     }
@@ -1706,7 +1706,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
         }
         goto picked;
     bad:
-        g_6645c4->slot_017(0xbfc, player_10c->id_9c);
+        g_game_6645c4->slot_017(0xbfc, player_10c->id_9c);
     picked:
         if (o) {
             int r;
@@ -1735,7 +1735,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
             if (list[q]->kind_8->b95 != 3)
                 goto move;
     }
-    if (g_6645c4->progInfo_24->mode_8e0 != 2) {
+    if (g_game_6645c4->progInfo_24->mode_8e0 != 2) {
     none:
         return 0;
     }
@@ -1747,7 +1747,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
             short n2;
             player_10c->List_59E910(&buf, &n2, list[r]->kind_8->w10);
             if (n2 > 0 || (list[r]->kind_8->b30 > 0 && list[r]->kind_8->b200)) {
-                g_6645c4->slot_004(0x6f, 1);
+                g_game_6645c4->slot_004(0x6f, 1);
                 M_5C56B0(0, x, y, 0, 0);
                 break;
             }
@@ -1910,7 +1910,7 @@ int TRIBE_Main_View::Cmd_5E2370(int x, int y)
             if (r)
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
         }
-        g_6645c4->slot_004(0, 0);
+        g_game_6645c4->slot_004(0, 0);
         return r;
     }
     return 0;
@@ -1938,7 +1938,7 @@ int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
                     id = o->ref_1c4->id_4;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             }
-            g_6645c4->slot_004(0, 0);
+            g_game_6645c4->slot_004(0, 0);
             return r;
         }
         if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
@@ -1947,10 +1947,10 @@ int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
             if (r)
                 Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
             Redraw_20(1);
-            g_6645c4->slot_004(0, 0);
+            g_game_6645c4->slot_004(0, 0);
             return r;
         }
-        g_6645c4->slot_004(0, 0);
+        g_game_6645c4->slot_004(0, 0);
     }
     return 0;
 }

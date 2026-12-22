@@ -26,7 +26,7 @@ typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
 
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
@@ -269,7 +269,7 @@ int RGE_Master_Action_Object::Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound**
             sub_5F90B0(p);
         }
     }
-    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
     return 1;
 #else
     return 1;
@@ -293,7 +293,7 @@ int RGE_Master_Action_Object::Read_474050(void* f, int a2, int a3, int a4)
     run_pattern_118 = (char)c118;
     attack_sound_110 = a >= 0 ? tbl3[a] : 0;
     move_sound_114 = b >= 0 ? tbl3[b] : 0;
-    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
     default_task_FC = -1;
     for (int i = 0; i < actions_F8->count; i++) {
         if (actions_F8->items[i]->isDefault_04) {
@@ -327,9 +327,9 @@ int RGE_Master_Action_Object::Load_474160(int fd, void** tbl, int a3, int a4)
     }
 #ifdef MATCHED_NATIVE
     // world (app +0x41C) action-list table +0x18C, 4-byte guest pointers
-    actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(((unsigned int)g_6645c4->world_41C)) + 0x18c)))[id_10];
+    actions_F8.va = ((unsigned int*)ADDR(*(unsigned int*)((char*)ADDR(((unsigned int)g_game_6645c4->world_41C)) + 0x18c)))[id_10];
 #else
-    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_6645c4->world_41C) + 0x18c))[id_10];
+    actions_F8 = ((TMasterActList**)*(char**)(((char *)g_game_6645c4->world_41C) + 0x18c))[id_10];
 #endif
     sub_4BE980(fd, &search_radius_100, 4);
     sub_4BE980(fd, &work_rate_104, 4);

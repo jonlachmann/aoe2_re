@@ -19,7 +19,7 @@ public:
 };
 
 extern char g_vt_621F64f;
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int (__stdcall *g_61C098)(void* a1);
 extern int (__stdcall *g_61C378)(int a1);
 extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
@@ -152,7 +152,7 @@ int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
     palettes_20[slot] = (int)sub_4461F0(path, id, flag);
     if (palettes_20[slot] == 0)
         return 0;
-    int rec = *(int*)((char*)ADDR(g_6645c4) + 0x68);
+    int rec = *(int*)((char*)ADDR(g_game_6645c4) + 0x68);
     if (rec != 0 && ((char*)ADDR(rec))[0x3d] == 2) {
         void* tmp = sub_4461F0(path, id, 0);
         if (tmp != 0) {
@@ -186,7 +186,7 @@ void TPanelSystem::M_49FED0()
 {
     if (field_acc != 0)
         return;
-    void* r = (((T6645Slot*)ADDR(g_6645c4)))->Vt_08(0x64);
+    void* r = (((T6645Slot*)ADDR(g_game_6645c4)))->Vt_08(0x64);
     if (r != 0 && *(char*)r == '1') {
         g_61C2F8(0x6e, 0, &field_ad0, 0);
         field_acc = 1;

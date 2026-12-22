@@ -80,17 +80,17 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
 struct T4BB930Rec {
     int c0, c1, c2;
 };
-#ifndef MATCHED_NATIVE   // g_6645c4 is declared guest-only in this TU
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#ifndef MATCHED_NATIVE   // g_game_6645c4 is declared guest-only in this TU
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x4BB930)
 void TTextPanel::SetFontId_4BB930(int index)
 {
     int v[4];
     T4BB930Rec* r;
     if (index >= 0)
-        r = (T4BB930Rec*)g_6645c4->Font_41F6A0(index);
+        r = (T4BB930Rec*)g_game_6645c4->Font_41F6A0(index);
     else
-        r = (T4BB930Rec*)g_6645c4->Font_41F6A0(10);
+        r = (T4BB930Rec*)g_game_6645c4->Font_41F6A0(10);
     int a = 0, b = 0, c = 0;
     if (r)
     {

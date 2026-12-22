@@ -1169,6 +1169,6 @@ MATCH_FUNC(0x4B0F00)
 int TButtonPanel::LoadSound_4B0F00()
 {
     if (soundId_2cc != -1)
-        sound_154 = g_6645c4->Sound_41F6E0(soundId_2cc);
+        sound_154 = g_game_6645c4->Sound_41F6E0(soundId_2cc);
     return 1;
 }

@@ -25,7 +25,7 @@ public:
     void SetMode_4DF1A0(int old_state, int new_state);  // 0x5B2CC0 state change
 };
 
-// engine: TRIBE_Game (game/application object g_6645C4)
+// engine: TRIBE_Game (game/application object g_game_6645c4)
 class SGNameTbl;
 // vtable 0x62C1E0 (was C_vt62C1E0)
 class TRIBE_Game : public RGE_Base_Game {
@@ -179,7 +179,7 @@ public:
     unsigned char Get_5BCA00();
     int StartVideo_5BC550();
     int M_5B9430();              // returns 1 on success (0x5B7BC0 returns it)
-    void M_5B4520();             // 0x5B4520 g_66EA48.M_49F7C0(1)
+    void M_5B4520();             // 0x5B4520 g_panel_system_66ea48.M_49F7C0(1)
     char* Name_5BCAD0(int id, int a, int b, int c); // hotkey name text
     void SetByte_5BC9F0(int v);        // 0x5BC9F0
     void PackOptions_5BA220();             // 0x5BA220 slot +0x4C: pack options+settings to +0x1B0
@@ -254,4 +254,4 @@ public:
 };
 
 // The game/application object (0x6645C4).
-extern TRIBE_Game* g_6645c4;
+extern TRIBE_Game* g_game_6645c4;

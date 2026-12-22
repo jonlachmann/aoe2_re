@@ -9,7 +9,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // address-suffixed views over a local vptr-carrying screen base (ctor 0x4B9B30
 // / dtor 0x4B9B50) so the vtable and EH-state stores are compiler-emitted.
 #ifndef MATCHED_NATIVE
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 class P51CFE0;
 class B51CFE0 {
 public:
@@ -60,7 +60,7 @@ C_vt62694C_51CFE0::C_vt62694C_51CFE0(char* name, char* text, int a3, int a4, int
     text_7e4 = 0;
     for (int i = 0; i < 20; i++)
         rows_7e8[i] = 0;
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, "scr_stms", 0xc3a5, 0)) {
         field_dc = 1;
         return;
@@ -109,9 +109,9 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
     text_7e4 = 0;
     for (int i = 0; i < 20; i++)
         rows_7e8[i] = 0;
-    S4AGetBulk* cur = (S4AGetBulk*)g_66EA48.GetCurrentPanel_49F620();
+    S4AGetBulk* cur = (S4AGetBulk*)g_panel_system_66ea48.GetCurrentPanel_49F620();
     if (pic == 0 && picId == -1) {
-        if (cur && (int)cur != (int)g_66EA48.FindPanel_49F630("Achievements Screen")) {
+        if (cur && (int)cur != (int)g_panel_system_66ea48.FindPanel_49F630("Achievements Screen")) {
             strcpy(buf, cur->Get_4A3CB0());
             id = cur->Get_4A3CC0();
         } else {
@@ -122,7 +122,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
         id = picId;
     }
     if (buf[0] == 0) {
-        if (g_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9AA_4217C0()) {
             strcpy(buf, "scr3");
             id = 0xc385;
         } else {
@@ -130,7 +130,7 @@ C_vt62694C_51D140::C_vt62694C_51D140(char* name, char* text, char* pic, int picI
             id = 0xc384;
         }
     }
-    int dd = g_6645c4->drawArea_6C;
+    int dd = g_game_6645c4->drawArea_6C;
     if (!M_4B9B60(dd, buf, id, 0)) {
         field_dc = 1;
         return;
@@ -206,21 +206,21 @@ void C_vt62694C::Refresh_51D500()
     TPanel* self = (TPanel*)this;
     for (int i = 0; i < 20; i++)
         rows_7e8[i]->SetActive_14(0);
-    if (g_6645c4->Get928_421760()) {
-        sprintf(out, self->GetString_4A2180(0x25ed), g_6645c4->Ptr9A9_4217A0());
+    if (g_game_6645c4->Get928_421760()) {
+        sprintf(out, self->GetString_4A2180(0x25ed), g_game_6645c4->Ptr9A9_4217A0());
         row = 3;
     } else {
-        if (g_6645c4->Get_5BB140())
+        if (g_game_6645c4->Get_5BB140())
             self->Hook_4A2140(0x2617, a, 500);
-        else if (g_6645c4->Get_5BB150())
+        else if (g_game_6645c4->Get_5BB150())
             self->Hook_4A2140(0x2619, a, 500);
         else
             self->Hook_4A2140(0x25b5, a, 500);
         sprintf(out, self->GetString_4A2180(0x25ed), a);
         row = 1;
     }
-    if (g_6645c4->IsZero928_421770()) {
-        switch (g_6645c4->Get_5BAD70()) {
+    if (g_game_6645c4->IsZero928_421770()) {
+        switch (g_game_6645c4->Get_5BAD70()) {
         case 0: strcpy(a, self->GetString_4A2180(0x2973)); break;
         case 1: strcpy(a, self->GetString_4A2180(0x2974)); break;
         case 2: strcpy(a, self->GetString_4A2180(0x2975)); break;
@@ -230,30 +230,30 @@ void C_vt62694C::Refresh_51D500()
         }
         sprintf(out, self->GetString_4A2180(0x25da), a);
         ROW51D500();
-        switch (g_6645c4->Get_5BAEA0()) {
-        case 9: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7b)); break;
-        case 10: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7c)); break;
-        case 11: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7d)); break;
-        case 12: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7e)); break;
-        case 13: strcpy(a, g_6645c4->GetStringStatic_020(0x2a7f)); break;
-        case 14: strcpy(a, g_6645c4->GetStringStatic_020(0x2a80)); break;
-        case 15: strcpy(a, g_6645c4->GetStringStatic_020(0x2a81)); break;
-        case 16: strcpy(a, g_6645c4->GetStringStatic_020(0x2a82)); break;
-        case 17: strcpy(a, g_6645c4->GetStringStatic_020(0x2a83)); break;
-        case 18: strcpy(a, g_6645c4->GetStringStatic_020(0x2a84)); break;
-        case 19: strcpy(a, g_6645c4->GetStringStatic_020(0x2a85)); break;
-        case 20: strcpy(a, g_6645c4->GetStringStatic_020(0x2a86)); break;
-        case 21: strcpy(a, g_6645c4->GetStringStatic_020(0x2a87)); break;
-        case 22: strcpy(a, g_6645c4->GetStringStatic_020(0x2a88)); break;
-        case 23: strcpy(a, g_6645c4->GetStringStatic_020(0x2a89)); break;
-        case 24: strcpy(a, g_6645c4->GetStringStatic_020(0x2a8a)); break;
-        default: strcpy(a, g_6645c4->Get_5BAEB0()); break;
+        switch (g_game_6645c4->Get_5BAEA0()) {
+        case 9: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a7b)); break;
+        case 10: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a7c)); break;
+        case 11: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a7d)); break;
+        case 12: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a7e)); break;
+        case 13: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a7f)); break;
+        case 14: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a80)); break;
+        case 15: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a81)); break;
+        case 16: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a82)); break;
+        case 17: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a83)); break;
+        case 18: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a84)); break;
+        case 19: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a85)); break;
+        case 20: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a86)); break;
+        case 21: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a87)); break;
+        case 22: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a88)); break;
+        case 23: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a89)); break;
+        case 24: strcpy(a, g_game_6645c4->GetStringStatic_020(0x2a8a)); break;
+        default: strcpy(a, g_game_6645c4->Get_5BAEB0()); break;
         }
         sprintf(out, self->GetString_4A2180(0x25b6), a);
         ROW51D500();
     }
-    if (!g_6645c4->Get_5BB150()) {
-        switch (g_6645c4->Get_5BAF50()) {
+    if (!g_game_6645c4->Get_5BB150()) {
+        switch (g_game_6645c4->Get_5BAF50()) {
         case 1:
             strcpy(a, self->GetString_4A2180(0x10e1));
             sprintf(out, self->GetString_4A2180(0x25bc), a);
@@ -261,12 +261,12 @@ void C_vt62694C::Refresh_51D500()
             break;
         case 7:
             strcpy(a, self->GetString_4A2180(0x10e9));
-            sprintf(out, self->GetString_4A2180(0x25be), a, g_6645c4->Get_5BAF60() / 10);
+            sprintf(out, self->GetString_4A2180(0x25be), a, g_game_6645c4->Get_5BAF60() / 10);
             ROW51D500();
             break;
         case 8:
             strcpy(a, self->GetString_4A2180(0x10ea));
-            sprintf(out, self->GetString_4A2180(0x25be), a, g_6645c4->Get_5BAF60());
+            sprintf(out, self->GetString_4A2180(0x25be), a, g_game_6645c4->Get_5BAF60());
             ROW51D500();
             break;
         case 9:
@@ -275,7 +275,7 @@ void C_vt62694C::Refresh_51D500()
             ROW51D500();
             break;
         default:
-            if (g_6645c4->IsZero928_421770())
+            if (g_game_6645c4->IsZero928_421770())
                 strcpy(a, self->GetString_4A2180(0x10ec));
             else
                 strcpy(a, self->GetString_4A2180(0x10e7));
@@ -284,7 +284,7 @@ void C_vt62694C::Refresh_51D500()
             break;
         }
     }
-    int v = g_6645c4->Get_5BB120();
+    int v = g_game_6645c4->Get_5BB120();
     if (v == 0)
         self->Hook_4A2140(0x10e7, a, 500);
     else if (v == 1)
@@ -293,54 +293,54 @@ void C_vt62694C::Refresh_51D500()
         self->Hook_4A2140(v + 0x1067, a, 500);
     sprintf(out, self->GetString_4A2180(0x25e4), a);
     ROW51D500();
-    v = g_6645c4->Get_5BB110();
+    v = g_game_6645c4->Get_5BB110();
     if (v == 0)
         self->Hook_4A2140(0x10e7, a, 500);
     else
         self->Hook_4A2140(v + 0x25e5, a, 500);
     sprintf(out, self->GetString_4A2180(0x25e5), a);
     ROW51D500();
-    if (g_6645c4->Get_5BB0F0())
+    if (g_game_6645c4->Get_5BB0F0())
         self->Hook_4A2140(0xfa4, a, 500);
     else
         self->Hook_4A2140(0xfa3, a, 500);
     sprintf(out, self->GetString_4A2180(0x25e9), a);
     ROW51D500();
-    if (g_6645c4->Get_5BAD50())
+    if (g_game_6645c4->Get_5BAD50())
         strcpy(a, self->GetString_4A2180(0xfa3));
     else
         strcpy(a, self->GetString_4A2180(0xfa4));
     sprintf(out, self->GetString_4A2180(0x25b8), a);
     ROW51D500();
-    if (g_6645c4->Get_5BB100())
+    if (g_game_6645c4->Get_5BB100())
         self->Hook_4A2140(0xfa3, a, 500);
     else
         self->Hook_4A2140(0xfa4, a, 500);
     sprintf(out, self->GetString_4A2180(0x25ec), a);
     ROW51D500();
-    if (g_6645c4->Get9AA_4217C0()) {
-        if (g_6645c4->Get9AE_421800())
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9AE_421800())
             strcpy(a, self->GetString_4A2180(0xfa3));
         else
             strcpy(a, self->GetString_4A2180(0xfa4));
         sprintf(out, self->GetString_4A2180(0x25bb), a);
         ROW51D500();
     }
-    sprintf(out, self->GetString_4A2180(0x25f0), g_6645c4->Get_5BB160());
+    sprintf(out, self->GetString_4A2180(0x25f0), g_game_6645c4->Get_5BB160());
     ROW51D500();
-    if (g_6645c4->Get9AA_4217C0()) {
-        if (g_6645c4->Get9CC_421D20() == 1.0f)
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->Get9CC_421D20() == 1.0f)
             self->Hook_4A2140(0x332d, c, 500);
-        else if (g_6645c4->Get9CC_421D20() == 1.5f)
+        else if (g_game_6645c4->Get9CC_421D20() == 1.5f)
             self->Hook_4A2140(0x332e, c, 500);
         else
             self->Hook_4A2140(0x332f, c, 500);
-        if (g_6645c4->GetC9_421D50())
+        if (g_game_6645c4->GetC9_421D50())
             sprintf(out, self->GetString_4A2180(0x2643), c);
         else
             sprintf(out, self->GetString_4A2180(0x2644), c);
         ROW51D500();
-        if (g_6645c4->GetCA_421D60())
+        if (g_game_6645c4->GetCA_421D60())
             self->Hook_4A2140(0xfa3, a, 500);
         else
             self->Hook_4A2140(0xfa4, a, 500);
@@ -360,11 +360,11 @@ void C_vt62694C::Refresh_51D500()
 MATCH_FUNC(0x51DFC0)
 int C_vt62694C::Msg_51DFC0(unsigned a4, int a5)
 {
-    TPanel* p = g_66EA48.FindPanel_49F630("MP Setup Screen");
-    if (p && ((g_664520->IsLobbyLaunched_42DBB0() && *(int*)((char*)g_664520->lobby_15f0 + 0x17c) == 1)
-              || g_664520->IsLobbyLaunched_42DBB0()))
+    TPanel* p = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
+    if (p && ((g_comm_handler_664520->IsLobbyLaunched_42DBB0() && *(int*)((char*)g_comm_handler_664520->lobby_15f0 + 0x17c) == 1)
+              || g_comm_handler_664520->IsLobbyLaunched_42DBB0()))
         return p->User_64(a4, a5);
-    p = g_66EA48.FindPanel_49F630("Main Menu");
+    p = g_panel_system_66ea48.FindPanel_49F630("Main Menu");
     if (p)
         return p->User_64(a4, a5);
     return 0;

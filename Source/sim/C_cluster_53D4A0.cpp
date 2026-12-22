@@ -111,7 +111,7 @@ public:
 
 #include "game/C_cluster_422A40.hpp"
 
-extern int g_664524;
+extern int g_chat_log_664524;
 
 // 0x53D4C0 — reachable-unit lookup and a 7x7 tile scan for the same type,
 // then a recursive notification pass over matching cell objects.
@@ -123,18 +123,18 @@ void C_cluster_53D4A0::NotifyNearby_53D4C0(T53Obj* a1, TRIBE_Player* a2, int a3)
     if (a2->Get_48F970() && a2->view_1068)
         ((T53AI*)((char*)a2->view_1068 + 0x1658))->NoteObject_55FF90(a1, 0);
 
-    if (a2 == (TRIBE_Player*)g_6645c4->CurrentPlayer_41F840()) {
-        void* flash = g_6645c4->slot_011();
+    if (a2 == (TRIBE_Player*)g_game_6645c4->CurrentPlayer_41F840()) {
+        void* flash = g_game_6645c4->slot_011();
         if (flash)
             ((T53Flash*)flash)->Flash_5D3AA0(a1->id_4, 0x5dc, 2, 4);
         if (a3 && a1->type_8->id_10 == 0x252) {
-            g_6645c4->PlaySound_4222C0(0x25, 0, 0);
-            void* view = g_6645c4->slot_012();
+            g_game_6645c4->PlaySound_4222C0(0x25, 0, 0);
+            void* view = g_game_6645c4->slot_012();
             if (view)
                 ((T53View5C*)view)->AddPing_5C3260(a1, 1);
-            if (g_6645c4->helpMode_B48 && g_664524)
-                ((TChatLog*)g_664524)->AddLine_422A80(
-                    0, g_6645c4->GetStringStatic_020(0x29129), -1, 1);
+            if (g_game_6645c4->helpMode_B48 && g_chat_log_664524)
+                ((TChatLog*)g_chat_log_664524)->AddLine_422A80(
+                    0, g_game_6645c4->GetStringStatic_020(0x29129), -1, 1);
         }
     }
 

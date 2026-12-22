@@ -464,7 +464,7 @@ char TRIBE_Action_Repair::Update_548BC0()
         }
         if (r == 2) {
             actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x26a, 0, 0);
-            g_6645c4->Notify_40(0x6b, actor_08->owner_0c->player_id, target_10->id_04, 0, 0);
+            g_game_6645c4->Notify_40(0x6b, actor_08->owner_0c->player_id, target_10->id_04, 0, 0);
             SetState_4015F0(2);
         }
         break;

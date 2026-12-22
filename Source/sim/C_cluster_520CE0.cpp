@@ -1244,9 +1244,9 @@ void TSound_Driver::DestroyWnd_522C50()
 }
 
 // 0x5204C0 — walk the +0x79C count, +0x29C pointer table and +0x69C byte
-// table on the object pointed to by g_6645c4+0x80, dispatching each entry.
+// table on the object pointed to by g_game_6645c4+0x80, dispatching each entry.
 // Not a sound-manager method (offsets run past its 0x5C0 bytes): a local view
-// of the 0x7B0 g_6645c4+0x80 screen.
+// of the 0x7B0 g_game_6645c4+0x80 screen.
 MATCH_FUNC(0x5204C0)
 void TSound_Driver::M_5204C0()
 {

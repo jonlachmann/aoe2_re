@@ -227,7 +227,7 @@ int TacticalAIGroup::Save_56FF90(int fd)
 
 // ---- unit group methods (0x570790..) ----
 #include "sim/C_vt629C5C.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 
 // 0x570150 — per-tick group refresh: drop dead/foreign members, average the
@@ -285,8 +285,8 @@ int __cdecl sub_4A7CC0(T570150U* a, T570150U* b, Vector3 pa, Vector3 pb, float r
 static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_629bb8[b]; }
 static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_629bb8[b]; }
 // The world getter must be an inline call: it fixes the load order of
-// g_6645c4 vs the id at every GetObject call.
-static inline RGE_Game_World* W570150() { return g_6645c4->world_41C; }
+// g_game_6645c4 vs the id at every GetObject call.
+static inline RGE_Game_World* W570150() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x570150)
 void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
 {
@@ -314,7 +314,7 @@ void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
                 flags_1a0.bits |= g_629bb8[2];
             if (!ai->M_581510(u->id_4)) {
                 flags_1a0.bits &= ~g_629bb8[0];
-                f1a4[i] = g_6645c4->world_41C->world_time_10;
+                f1a4[i] = g_game_6645c4->world_41C->world_time_10;
                 if (u->Act_52BDA0()->Target_412C00() != -1 && u->Act_52BDA0()->Kind_5BF820() == 600
                     && cnt < 5) {
                     for (j = 0; j < cnt; j++)
@@ -336,12 +336,12 @@ void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
     *(Vector3*)&f194 = sum / (float)n;
     unsigned int f = flags_1a0.bits;
     if (!((f & g_629bb8[0]) > 0u))
-        time_130 = g_6645c4->world_41C->world_time_10;
+        time_130 = g_game_6645c4->world_41C->world_time_10;
     if ((type_48 == 100 || type_48 == 0x66) && !((f & g_629bb8[1]) > 0u) && cnt > 0) {
         for (i = 0; i < count_f0; i++) {
             T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
             if (u && u->Act_52BDA0() && ai->M_581510(u->id_4)
-                && g_6645c4->world_41C->world_time_10 - f1a4[i] >= 3000 && cnt > 0) {
+                && g_game_6645c4->world_41C->world_time_10 - f1a4[i] >= 3000 && cnt > 0) {
                 for (j = 0; j < cnt; j++) {
                     T570150U* t = (T570150U*)W570150()->GetObject_5EA420(g_75fad8[j]);
                     if (t
@@ -398,7 +398,7 @@ int TacticalAIGroup::AddUnit_570790(int id)
         return 0;
     units_50[count_f0] = id;
     count_f0++;
-    time_190 = g_6645c4->world_41C->world_time_10;
+    time_190 = g_game_6645c4->world_41C->world_time_10;
     return 1;
 }
 
@@ -552,7 +552,7 @@ const char* TacticalAIGroup::TaskName_570AF0()
 // block t is live through (73 -> 72); the tie then favours the sites temp.
 #ifndef MATCHED_NATIVE
 #define OWN570BF0(u) ((C_vt629C5C_World*)(u)->owner_int_0c)
-static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->world_41C->sim_68; }
+static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_game_6645c4->world_41C->sim_68; }
 #endif
 MATCH_FUNC(0x570BF0)
 int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force)
@@ -639,7 +639,7 @@ int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* pl
                     ai->Log_4378C0(id_40, "      Unit %d is busy with action=%d, skipping.", units_50[i],
                                    u->Get_52BDA0()->Id_5BF820());
                 } else {
-                    ai->Log_4378C0(id_40, "      Tasking at %ld.", g_6645c4->world_41C->world_time_10);
+                    ai->Log_4378C0(id_40, "      Tasking at %ld.", g_game_6645c4->world_41C->world_time_10);
                     ai->Mark_57D2A0(units_50[i], 0);
                 }
             }

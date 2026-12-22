@@ -1104,7 +1104,7 @@ struct T4BAFB0Player {
     char pad_78[0x102c - 0x78];
     T59C600Tech* techs_102c;
 };
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern "C" int __cdecl Mbscmp_5FF828(const char* a, const char* b);
 extern "C" unsigned int __cdecl Mbslen_5FF6C5(const char* s);
 extern "C" char* __cdecl Mbsinc_5FF5E6(const char* p);
@@ -1170,15 +1170,15 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
     stone = 0;
     gold = 0;
     T4BAFB0Obj* o = 0;
-    T4BAFB0Player* player = (T4BAFB0Player*)g_6645c4->CurrentPlayer_41F840();
+    T4BAFB0Player* player = (T4BAFB0Player*)g_game_6645c4->CurrentPlayer_41F840();
     if (player == 0)
     {
         if (mode == 1)
         {
-            if (g_6645c4->world_41C != 0 && ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4 != 0 &&
-                id >= 0 && id < ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->count_04)
+            if (g_game_6645c4->world_41C != 0 && ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4 != 0 &&
+                id >= 0 && id < ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4->count_04)
             {
-                ((T4BAFB0Master*)g_6645c4->world_41C)->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0],
+                ((T4BAFB0Master*)g_game_6645c4->world_41C)->techs_1f4->GetCosts_58FFB4(id, &type[0], &amount[0],
                     &type[1], &amount[1], &type[2], &amount[2]);
                 short wood_s2 = wood;
                 for (i = 0; i < 3; i++)
@@ -1194,9 +1194,9 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 wood = wood_s2;
             }
         }
-        else if (g_6645c4->world_41C != 0)
+        else if (g_game_6645c4->world_41C != 0)
         {
-            T4BAFB0ObjList* l = *((T4BAFB0Master*)g_6645c4->world_41C)->lists_54;
+            T4BAFB0ObjList* l = *((T4BAFB0Master*)g_game_6645c4->world_41C)->lists_54;
             if (id >= 0 && id < l->count_18)
                 o = l->objs_1c[id];
             else

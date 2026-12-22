@@ -4,7 +4,7 @@
 #include "matched_mem.h"
 #include <math.h>
 #include "sim/C_vt629C5C.hpp"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 
 extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
@@ -710,12 +710,12 @@ int TribeTacticalAIModule::Update_573760(int unused)
 // 0x573CC0 — every 10 s: drop dead entries from +0x1054 and flag +0x1074
 // when one is near a 0x6D target; then update every group.
 // The world getter is an inline call (fixes the GetObject_5EA420 load order).
-static inline RGE_Game_World* W573CC0() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x573CC0)
 void TribeTacticalAIModule::Refresh_573CC0()
 {
 #ifndef MATCHED_NATIVE
-    unsigned int now = g_6645c4->world_41C->world_time_10;
+    unsigned int now = g_game_6645c4->world_41C->world_time_10;
     if (now - time_1094 > 10000) {
         time_1094 = now;
         RGE_Static_Object* tgt = player_f4->Find_410F40(-1, 0x6d, -1, -1, -1, -1, -1, -1, -1, -1);
@@ -1060,7 +1060,7 @@ int S574CA0::Update_574CA0()
                 Plan_575F30();
             break;
         case 2:
-            if ((g_6645c4->world_41C)->world_time_10 > 5000) {
+            if ((g_game_6645c4->world_41C)->world_time_10 > 5000) {
                 Update_576120(start, slice);
                 if (fea0 != -1)
                     advance = 0;
@@ -1112,7 +1112,7 @@ int S574CA0::Update_574CA0()
             Gatherers_5767F0();
             break;
         case 11:
-            if ((g_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
+            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
                 int n;
                 int have = CountTraders_583510(&n);
                 int count = player_f4->ids_1990.count;
@@ -1141,7 +1141,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 12:
-            if ((g_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
+            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     S574CA0Obj* obj;
                     if (fd34 != 1 || (obj = player_f4->Find_4111E0(3, 0x114, 1)) == 0) {
@@ -1164,7 +1164,7 @@ int S574CA0::Update_574CA0()
             }
             break;
         case 13:
-            if ((g_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
+            if ((g_game_6645c4->world_41C)->world_time_10 >= 90000 || M_580BA0()) {
                 if (player_f4->Count_410E10(0x25a) < limit_1b8 || fd30 || fd34) {
                     if (!fd30) {
                         int r = player_f4->sub_104.Next_54FED0(0);
@@ -1695,7 +1695,7 @@ void TribeTacticalAIModule::Gatherers_5767F0()
             }
             int found = 1;
             int ok = 0;
-            RGE_Game_World* w = g_6645c4->world_41C;
+            RGE_Game_World* w = g_game_6645c4->world_41C;
             T629C5CSite* r = (T629C5CSite*)((C_cluster_55FA40*)&player_f4->sites_1658)->Find_568DA0(list_c98.At(0), g, w->world_time_10,
                                                                &found, 1, 1, &ok);
             if (!r || found == 1 || !ok)
@@ -1768,7 +1768,7 @@ void TribeTacticalAIModule::Update_576B40(unsigned int start, unsigned int budge
         }
         {
             for (int k = 0; k < g->count_f0; k++) {
-                RGE_Game_World* w = g_6645c4->world_41C;
+                RGE_Game_World* w = g_game_6645c4->world_41C;
                 RGE_Action_Object* o = w->GetObject_5EA420(g->NthUnit_570AA0(k));
                 if (o)
                     Order_57BE80(o->id_04, 100);
@@ -2223,7 +2223,7 @@ void TribeTacticalAIModule::Task_577890(T629C5CGroup* g)
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.
 #include "types/game/M401930.h"
 #include "sim/C_vt627094.hpp"   // folded: T406830, T52AF30Sub, T5409A0Obj, Tg403250, A405710, T52AF50Self, T577A90Obj, T57CCA0Obj
-static inline RGE_Game_World* W577A90() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* W577A90() { return g_game_6645c4->world_41C; }
 static inline RGE_Action_Object* Obj577A90(int id) { return W577A90()->GetObject_5EA420(id); }
 
 // 0x577A90 — task 0x13: a member of class 0x2B moves the group to task
@@ -2285,7 +2285,7 @@ void TribeTacticalAIModule::Retask_577C00(T629C5CGroup* g)
         if ((player_f4->info_f0->clock_8c->time_10 - g->time_130) / 1000 > (unsigned)f2d8) {
             g->sub_f8 = 6;
             g->Task_570BF0(this, player_f4, 6, 1);
-            g->time_130 = g_6645c4->world_41C->world_time_10;
+            g->time_130 = g_game_6645c4->world_41C->world_time_10;
         }
     }
 }
@@ -2414,7 +2414,7 @@ void TribeTacticalAIModule::Task_577F10(T629C5CGroup* g, int start)
         return;
     }
     if (!r) {
-        if ((unsigned)(g_6645c4->world_41C->world_time_10 - g->time_130) > 5000) {
+        if ((unsigned)(g_game_6645c4->world_41C->world_time_10 - g->time_130) > 5000) {
             if (g->flags_1a0.Test_578230(5))
                 *(Vector3*)&g->f244 = *(Vector3*)&g->f194;
             g->f250 = W577A90()->world_time_10;
@@ -3054,7 +3054,7 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
         float fd = 1.0f;          // 0xE3, 0xE4
         switch (player_f4->info_f0->clock_8c->Difficulty_5EA3A0()) {
         case 1:
-            if (g_6645c4->Get928_421760() == 1) {
+            if (g_game_6645c4->Get928_421760() == 1) {
                 fb = 0.8f;
                 fa = 0.8f;
                 fc = 0.8f;
@@ -3064,21 +3064,21 @@ void TribeTacticalAIModule::SetSn_579660(int i, int v)
             fb = 0.75f;
             fa = 0.6f;
             fc = 0.6f;
-            add = g_6645c4->Get928_421760() == 1 ? 600 : 240;
+            add = g_game_6645c4->Get928_421760() == 1 ? 600 : 240;
             fd = 0.75f;
             break;
         case 3:
             fb = 0.5f;
             fa = 0.4f;
             fc = 0.4f;
-            add = g_6645c4->Get928_421760() == 1 ? 1200 : 900;
+            add = g_game_6645c4->Get928_421760() == 1 ? 1200 : 900;
             fd = 0.5f;
             break;
         case 4:
             fb = 0.25f;
             fa = 0.2f;
             fc = 0.2f;
-            add = g_6645c4->Get928_421760() == 1 ? 1800 : 1260;
+            add = g_game_6645c4->Get928_421760() == 1 ? 1800 : 1260;
             fd = 0.25f;
             break;
         }
@@ -4640,7 +4640,7 @@ int TribeTacticalAIModule::Collect_57E4E0()
         T577D20Obj* o = (T577D20Obj*)W573CC0()->GetObject_5EA420(list_118.AtG(i));
         if (!o || o->type_8->cls_16 == 0x2b)
             continue;
-        if (g_6645c4->Get9BE_4219E0() > 2 && o->type_8->cls_16 == 0x12)
+        if (g_game_6645c4->Get9BE_4219E0() > 2 && o->type_8->cls_16 == 0x12)
             continue;
         if (FindGroup_5800B0(list_118.AtG(i)))
             continue;

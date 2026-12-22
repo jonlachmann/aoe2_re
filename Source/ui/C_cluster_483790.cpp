@@ -260,24 +260,24 @@ void C_cluster_483790::Update_483970(unsigned char level, int x, int y, unsigned
 }
 
 // 0x483D70 — level-0 cell edge bits: 0 unless the tile is passable and not
-// blocked (0x4000 in g_66db74+0x1C rows); then +2 left, +1 up, +4 right,
+// blocked (0x4000 in g_object_manager_66db74+0x1C rows); then +2 left, +1 up, +4 right,
 // +8 down for each passable, unblocked neighbour.
 struct S483D70Vis { char pad0[0x1c]; int** rows; };
 extern float g_61c584;  // 0.0f
-extern S483D70Vis* g_66db74;
+extern S483D70Vis* g_object_manager_66db74;
 
 MATCH_FUNC(0x483D70)
 void C_cluster_483790::Leaf_483D70(int x, int y, Cell483790* cell)
 {
-    if (terrainCost[rows[y][x].terrain] > g_61c584 && !(g_66db74->rows[y][x] & 0x4000)) {
+    if (terrainCost[rows[y][x].terrain] > g_61c584 && !(g_object_manager_66db74->rows[y][x] & 0x4000)) {
         cell->a = 0;
-        if (x > 0 && terrainCost[rows[y][x - 1].terrain] > g_61c584 && !(g_66db74->rows[y][x - 1] & 0x4000))
+        if (x > 0 && terrainCost[rows[y][x - 1].terrain] > g_61c584 && !(g_object_manager_66db74->rows[y][x - 1] & 0x4000))
             cell->a = 2;
-        if (y > 0 && terrainCost[rows[y - 1][x].terrain] > g_61c584 && !(g_66db74->rows[y - 1][x] & 0x4000))
+        if (y > 0 && terrainCost[rows[y - 1][x].terrain] > g_61c584 && !(g_object_manager_66db74->rows[y - 1][x] & 0x4000))
             cell->a++;
-        if (x < maxX && terrainCost[rows[y][x + 1].terrain] > g_61c584 && !(g_66db74->rows[y][x + 1] & 0x4000))
+        if (x < maxX && terrainCost[rows[y][x + 1].terrain] > g_61c584 && !(g_object_manager_66db74->rows[y][x + 1] & 0x4000))
             cell->a += 4;
-        if (y < maxY && terrainCost[rows[y + 1][x].terrain] > g_61c584 && !(g_66db74->rows[y + 1][x] & 0x4000))
+        if (y < maxY && terrainCost[rows[y + 1][x].terrain] > g_61c584 && !(g_object_manager_66db74->rows[y + 1][x] & 0x4000))
             cell->a += 8;
     } else {
         cell->a = 0;

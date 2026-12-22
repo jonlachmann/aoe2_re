@@ -1,7 +1,7 @@
 #include "C_cluster_4EE210.hpp"
 #include "matched_mem.h"
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_740690;
 
 // 0x4EE210 — do nothing when the +0x90 subobject is null; otherwise fill the
@@ -12,24 +12,24 @@ extern int g_740690;
 MATCH_FUNC(0x4EE210)
 void Free_4EE210()
 {
-    TSound_Driver* sub = (((T4EE210Global*)ADDR(g_6645c4)))->field_90;
+    TSound_Driver* sub = (((T4EE210Global*)ADDR(g_game_6645c4)))->field_90;
     if (sub == 0)
         return;
-    if ((((T4EE210Global*)ADDR(g_6645c4)))->field_8 == -1)
-        (((T4EE210Global*)ADDR(g_6645c4)))->field_8 = sub->LoadEx_521090(0x654658, 0, 0, 8);
-    if ((((T4EE210Global*)ADDR(g_6645c4)))->field_c == -1)
-        (((T4EE210Global*)ADDR(g_6645c4)))->field_c = sub->LoadEx_521090(0x654648, 0, 0, 8);
+    if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 == -1)
+        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8 = sub->LoadEx_521090(0x654658, 0, 0, 8);
+    if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_c == -1)
+        (((T4EE210Global*)ADDR(g_game_6645c4)))->field_c = sub->LoadEx_521090(0x654648, 0, 0, 8);
     if (g_740690 != 0)
         return;
-    if ((((T4EE210Global*)ADDR(g_6645c4)))->field_84 != 0)
+    if ((((T4EE210Global*)ADDR(g_game_6645c4)))->field_84 != 0)
     {
-        int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_6645c4)))->field_84)->field_254;
+        int v = ((T4EE210Gate*)(((T4EE210Global*)ADDR(g_game_6645c4)))->field_84)->field_254;
         if (v > -0x2328)
         {
-            (((T4EE210Global*)ADDR(g_6645c4)))->field_90->SetVolume_521780(
-                (((T4EE210Global*)ADDR(g_6645c4)))->field_8, v);
-            (((T4EE210Global*)ADDR(g_6645c4)))->field_90->Play_5215F0(
-                (((T4EE210Global*)ADDR(g_6645c4)))->field_8);
+            (((T4EE210Global*)ADDR(g_game_6645c4)))->field_90->SetVolume_521780(
+                (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8, v);
+            (((T4EE210Global*)ADDR(g_game_6645c4)))->field_90->Play_5215F0(
+                (((T4EE210Global*)ADDR(g_game_6645c4)))->field_8);
         }
     }
     g_740690 = 1;
@@ -42,7 +42,7 @@ void Free_4EE210()
 MATCH_FUNC(0x4EE2D0)
 void sub_4EE2D0()
 {
-    TRIBE_Game* g = g_6645c4;
+    TRIBE_Game* g = g_game_6645c4;
     TSound_Driver* child = g->soundManager_90;
     int a = g->sound_08;
     int b = g->sound_0C;
@@ -53,8 +53,8 @@ void sub_4EE2D0()
         if (child->IsPlaying_5217F0(b) != 0)
             child->Stop_521720(b);
         child->Release_521470(a);
-        g_6645c4->sound_08 = -1;
+        g_game_6645c4->sound_08 = -1;
         child->Release_521470(b);
-        g_6645c4->sound_0C = -1;
+        g_game_6645c4->sound_0C = -1;
     }
 }

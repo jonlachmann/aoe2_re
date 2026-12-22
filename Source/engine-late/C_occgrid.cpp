@@ -1,4 +1,4 @@
-// C_occgrid — the unit occupancy grid (live instance g_772278): per-layer
+// C_occgrid — the unit occupancy grid (live instance g_occ_grid_772278): per-layer
 // occupant lists in nrows x (ncols + 1) cells, five per-class gather buffers
 // (0x772260 / counts 0x77224C) and a 32x32 distance table. Ctor 0x5DCC40,
 // free 0x5DCD10, reset 0x5DCDD0, update 0x5DCEF0, gather 0x5DD0B0 (moved out of
@@ -22,7 +22,7 @@ extern void* __cdecl sub_5F8FF0(unsigned n, unsigned size);   // calloc
 
 extern int g_77224c[5];
 extern void* g_772260[5];
-extern OccGrid* g_772278;         // 0x772278 the live grid
+extern OccGrid* g_occ_grid_772278;         // 0x772278 the live grid
 #include "engine-late/VisSpan.hpp"
 #include <math.h>
 
@@ -50,7 +50,7 @@ OccGrid* OccGrid::Init_5DCC40(int nrows, int ncols)
         g_77224c[k] = 0;
     }
     Reset_5DCDD0();
-    g_772278 = this;
+    g_occ_grid_772278 = this;
     return this;
 }
 
@@ -77,7 +77,7 @@ void OccGrid::Free_5DCD10()
     }
     if (dist_20)
         sub_5F90B0(dist_20);
-    g_772278 = 0;
+    g_occ_grid_772278 = 0;
 }
 
 // 0x5DCDD0 — 32x32 distance table: span-table radius where a circle covers

@@ -3,13 +3,13 @@
 #include "ui/T51E7F0Entry.hpp"
 #include "gfx/TDrawArea.hpp"
 #include "sim/C_cluster_522EB0.hpp"   // TClipSpan
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
 extern "C" __declspec(dllimport) void* __stdcall CreatePen(int style, int width, unsigned long color);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
-extern struct ViewMousePtr* g_66db7c;
+extern struct ViewMousePtr* g_mouse_pointer_66db7c;
 
 // 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
 // vtable 0x62CC3C, clear the view state (scroll mirrored to g_77221c/g_772220,
@@ -347,9 +347,9 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
     for (int i = 0; i < 5; i++)
         if (hit_pool[i])
             sub_5F90B0(hit_pool[i]);
-    if (g_66db7c) {
-        g_66db7c->SetHotRectOn_48A840(0);
-        g_66db7c->SetHotRectActive_48A850(0);
+    if (g_mouse_pointer_66db7c) {
+        g_mouse_pointer_66db7c->SetHotRectOn_48A840(0);
+        g_mouse_pointer_66db7c->SetHotRectActive_48A850(0);
     }
     if (f36c)
         sub_5F90B0(f36c);
@@ -397,8 +397,8 @@ MATCH_FUNC(0x5D2590)
 void RGE_View::Focus_5D2590(int on)
 {
     this->Focus_4A1E20(on);
-    if (g_66db7c)
-        g_66db7c->SetHotRectActive_48A850(this->have_focus_78);
+    if (g_mouse_pointer_66db7c)
+        g_mouse_pointer_66db7c->SetHotRectActive_48A850(this->have_focus_78);
 }
 
 // 0x5D25C0 — load DATA\TILEEDGE.DAT (+0x198: 17 tables of 47 {rows, f4}
@@ -1447,9 +1447,9 @@ void RGE_View::SetPos_5D3B30(int x, int y, int w, int h)
     this->clip_18c = (int)new TClipSpan(w, h);
     this->clip_span_190 = (int)new TClipSpan(w, h);
     this->clip_span_194 = (int)new TClipSpan(w, h);
-    if (g_66db7c && w > 0 && h > 0) {
-        g_66db7c->SetHotRect_48A890(x, y, x + w, y + h);
-        g_66db7c->SetHotRectOn_48A840(1);
+    if (g_mouse_pointer_66db7c && w > 0 && h > 0) {
+        g_mouse_pointer_66db7c->SetHotRect_48A890(x, y, x + w, y + h);
+        g_mouse_pointer_66db7c->SetHotRectOn_48A840(1);
     }
     this->SetRedraw_20(2);
 }
@@ -1568,13 +1568,13 @@ void RGE_View::SetWorld_5D40C0(ViewWorld* w)
 MATCH_FUNC(0x5D40F0)
 void RGE_View::SetRect_5D40F0(int x0, int y0, int x1, int y1)
 {
-    if (this->map && g_6645c4->field_1DC != 0x15)
+    if (this->map && g_game_6645c4->field_1DC != 0x15)
         this->map->Fill_47C740(this->map_left_148, this->map_top_14c, this->map_right_150, this->map_bottom_154, 0);
     this->map_left_148 = x0;
     this->map_top_14c = y0;
     this->map_right_150 = x1;
     this->map_bottom_154 = y1;
-    if (this->map && g_6645c4->field_1DC != 0x15)
+    if (this->map && g_game_6645c4->field_1DC != 0x15)
         this->map->Fill_47C740(x0, y0, x1, y1, 0x10);
     this->SetRedraw_20(1);
 }
@@ -1770,8 +1770,8 @@ extern int g_74079c;
 
 extern int g_77222c;
 extern int g_772228;
-extern ViewMousePtr* g_66db7c;
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+extern ViewMousePtr* g_mouse_pointer_66db7c;
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5D46C0 — view::draw: redraw the map view. With nothing cached (+0x108 == 0)
 // just clears the panel. Otherwise re-centres (0x5D4DC0) and, when the cached
@@ -1883,8 +1883,8 @@ void RGE_View::Draw_5D46C0()
 
                 if (((ViewDrawSys*)this->render_area_20->DrawSystem_0)->f3c != 1 && this->render_area_20->InVideoMem_E8 != 0) {
                     this->Sub_5D42B0(&dst, &src, dx, dy);
-                    if (g_66db7c != 0)
-                        g_66db7c->Sub_48B5B0();
+                    if (g_mouse_pointer_66db7c != 0)
+                        g_mouse_pointer_66db7c->Sub_48B5B0();
                     if (this->f2ec != 0)
                         this->Sub_5D45E0(0);
                 } else {
@@ -2003,11 +2003,11 @@ void RGE_View::Draw_5D46C0()
         }
     }
 
-    if (g_66db7c != 0)
-        g_66db7c->Sub_48B5B0();
+    if (g_mouse_pointer_66db7c != 0)
+        g_mouse_pointer_66db7c->Sub_48B5B0();
     if (this->f2ec != 0)
         this->Sub_5D45E0(0);
-    switch (g_6645c4->field_1DC) {
+    switch (g_game_6645c4->field_1DC) {
     case 9:
     case 10:
     case 19:
@@ -2156,7 +2156,7 @@ void RGE_View::DrawView_5D5050(unsigned char fn, TDrawArea* area)
     this->area_100 = 0;
 }
 
-// 0x5D5210 — placement preview of the master object g_6645c4+0x424 at the
+// 0x5D5210 — placement preview of the master object g_game_6645c4+0x424 at the
 // tile under the mouse. A wall (class 0x27) outside the editor (mode 7) counts
 // walls/gates in the four 5-tile lines through the tile (rows, columns, both
 // diagonals; three offsets each) and swaps in the matching gate (0x1E7, 0x1EA,
@@ -2190,14 +2190,14 @@ static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p
 WIP_FUNC(0x5D5210)
 void RGE_View::Preview_5D5210()
 {
-    short id = g_6645c4->field_424;
+    short id = g_game_6645c4->field_424;
     if (id == -1)
         return;
-    RGE_Master_Moving_Object* m = ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->objs_74[id];
+    RGE_Master_Moving_Object* m = ((ViewWorld*)g_game_6645c4->CurrentPlayer_41F840())->objs_74[id];
     if (!m)
         return;
     TMousePt41F780 pt;
-    g_6645c4->M_41F7F0(&pt);
+    g_game_6645c4->M_41F7F0(&pt);
     if (pt.x < rect_l_90 || pt.x > rect_r_98 || pt.y < rect_t_94 || pt.y > rect_b_9c)
         return;
     ViewPick pk;
@@ -2206,7 +2206,7 @@ void RGE_View::Preview_5D5210()
     short x, y, x0, y0, x1, y1, fg, fh;
     int k;
     int pass;
-    if (g_6645c4->gameMode_1D8 != 7 && m->cls_16 == 0x27) {
+    if (g_game_6645c4->gameMode_1D8 != 7 && m->cls_16 == 0x27) {
         short cnt0 = 0;
         pass = 0;
         short fx = (short)pk.x;
@@ -2348,10 +2348,10 @@ void RGE_View::Preview_5D5210()
                 gate = 0x2a1;
             else
                 goto place;
-            g_6645c4->field_424 = gate;
-            g_6645c4->field_428 = 0;
-            g_6645c4->field_426 = 0;
-            m = ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->objs_74[gate];
+            g_game_6645c4->field_424 = gate;
+            g_game_6645c4->field_428 = 0;
+            g_game_6645c4->field_426 = 0;
+            m = ((ViewWorld*)g_game_6645c4->CurrentPlayer_41F840())->objs_74[gate];
             if (!m)
                 return;
         }
@@ -2365,8 +2365,8 @@ place:
     m->Footprint_47AAE0(table_108, pk.x, pk.y, &x, &y, &x0, &y0, &x1, &y1, &fg, &fh);
     unsigned char tm = TMode_5D5210(m);
     char ok = ((C_vt621110_VT*)m)->CheckPlacement_24(
-        (S47A080Player*)g_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, tm, 0, 1, 1, 1,
-        (S47A080Obj*)(g_6645c4->field_428 ? world->sel_1a4 : 0), 0);
+        (S47A080Player*)g_game_6645c4->CurrentPlayer_41F840(), pk.x, pk.y, 0, 1, tm, 0, 1, 1, 1,
+        (S47A080Obj*)(g_game_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
         g_74079C = 5;
@@ -2377,7 +2377,7 @@ place:
         else
             f = 0x2a - f;
         g_74079C = (f << 4) | 9;
-        if (res == 9 && g_6645c4->gameMode_1D8 == 7 && g_6645c4->field_1DC == 8) {
+        if (res == 9 && g_game_6645c4->gameMode_1D8 == 7 && g_game_6645c4->field_1DC == 8) {
             unsigned f2 = (table_108->f10 >> 8) & 3;
             if (f2 < 4)
                 f2 += 0x33;
@@ -2394,7 +2394,7 @@ place:
         char col = g_65E3C5;
         if (res)
             col = g_65E3C7;
-        if (g_6645c4->field_1DC == 8 && g_6645c4->field_1E0 == 1 && preview_178) {
+        if (g_game_6645c4->field_1DC == 8 && g_game_6645c4->field_1E0 == 1 && preview_178) {
             ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy, preview_178->owner_0c->f158, preview_178->f35,
                                             0, fl, col);
         } else {
@@ -2402,12 +2402,12 @@ place:
             int a5 = 0;
             if (m->standing_graphic_18 && (m->standing_graphic_18->field_70 & 4)) {
                 if (m->standing_graphic_18->count_60 == 1)
-                    a6 = g_6645c4->field_426;
+                    a6 = g_game_6645c4->field_426;
                 else
-                    a5 = g_6645c4->field_426;
+                    a5 = g_game_6645c4->field_426;
             }
             ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy,
-                                            ((ViewWorld*)g_6645c4->CurrentPlayer_41F840())->f158, a5, a6,
+                                            ((ViewWorld*)g_game_6645c4->CurrentPlayer_41F840())->f158, a5, a6,
                                             fl, col);
         }
     }
@@ -2425,16 +2425,16 @@ void RGE_View::Sub_5D5AB0()
     TMousePt41F780 pt;
     ViewPick pk;
     SetRect_5D40F0(-1, -1, -1, -1);
-    g_6645c4->M_41F7F0(&pt);
+    g_game_6645c4->M_41F7F0(&pt);
     if (pt.x >= rect_l_90 && pt.x <= rect_r_98 && pt.y >= rect_t_94 && pt.y <= rect_b_9c &&
         Pick_5D5BD0(0x28, 0, pt.x, pt.y, &pk, 0) == 0x33) {
         short size;
-        if (g_6645c4->field_1DC == 0x13) {
+        if (g_game_6645c4->field_1DC == 0x13) {
             pk.x = (float)((int)(pk.x * 0.33333334f) * 3) + 1.0f;
             pk.y = (float)((int)(pk.y * 0.33333334f) * 3) + 1.0f;
             size = 3;
         } else
-            size = g_6645c4->editorBrushSize_42E;
+            size = g_game_6645c4->editorBrushSize_42E;
         int x = (int)pk.x;
         int y = (int)pk.y;
         int h = size >> 1;
@@ -3284,7 +3284,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
     } else if (shp)
         tile->pic = shp;
 
-    if (g_772208 > 0 && !(flags & 0xdf) && g_6645c4->gameMode_1D8 == 7) {
+    if (g_772208 > 0 && !(flags & 0xdf) && g_game_6645c4->gameMode_1D8 == 7) {
         if (c % g_772208 == 0)
             flags |= 0x20;
         if (r % g_772208 == 0)
@@ -4031,7 +4031,7 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
     CaptureMouse_4A1C70();
     unsigned char m = drag_16c;
     if (m == 1 || m == 2 || m == 6 || m == 7 || m == 8)
-        g_6645c4->M_41F920();
+        g_game_6645c4->M_41F920();
     if (drag_16c == 2) {
         if ((!a5 && !a4) || (world->sel_1a4 && world->sel_1a4->M_52C040()))
             world->Unsel_4AD800();
@@ -4317,7 +4317,7 @@ void RGE_View::MouseUp_5DAE90()
     }
     unsigned char m = drag_16c;
     if (m == 1 || m == 2 || m == 6 || m == 7 || m == 8)
-        g_6645c4->M_41F8B0();
+        g_game_6645c4->M_41F8B0();
     Hook_4A1CD0();
     drag_16c = 0;
 }
@@ -4336,18 +4336,18 @@ int RGE_View::EditDrag_5DAFC0(int x0, int y0, int x1, int y1, int down)
     int tx = (int)pick.x;
     int ty = (int)pick.y;
     Pick_5D5BD0(0x28, 0, x0, y0, &pick, 0);
-    short brush = g_6645c4->editorBrushSize_42E;
-    switch (g_6645c4->field_1DC) {
+    short brush = g_game_6645c4->editorBrushSize_42E;
+    switch (g_game_6645c4->field_1DC) {
     case 9:
-        if (down && g_6645c4->editorTerrain_42A != -1)
-            ((ViewMapVt*)map)->Terrain_10(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->editorTerrain_42A);
+        if (down && g_game_6645c4->editorTerrain_42A != -1)
+            ((ViewMapVt*)map)->Terrain_10(drag_tx_308, drag_ty_30c, tx, ty, brush, g_game_6645c4->editorTerrain_42A);
         break;
     case 10:
-        if (down && g_6645c4->editorElevation_42C != -1)
-            ((ViewMapVt*)map)->Elev_18(drag_tx_308, drag_ty_30c, tx, ty, brush, g_6645c4->editorElevation_42C);
+        if (down && g_game_6645c4->editorElevation_42C != -1)
+            ((ViewMapVt*)map)->Elev_18(drag_tx_308, drag_ty_30c, tx, ty, brush, g_game_6645c4->editorElevation_42C);
         break;
     case 19:
-        if (g_6645c4->field_1E0 == 1)
+        if (g_game_6645c4->field_1E0 == 1)
             ((ViewMapVt*)map)->Cliff_20(drag_tx_308, drag_ty_30c, tx, ty, 0, 1);
         else
             ((ViewMapVt*)map)->Cliff_20(drag_tx_308, drag_ty_30c, tx, ty, 0, 0);

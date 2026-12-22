@@ -8,7 +8,7 @@
 #include "globals.hpp"   // structure pass 2: named guest data
 #include "C_cluster_49B030.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"            // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"            // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"    // game world (world_time_10)
 #include "C_cluster_49F3A0.hpp"          // authoritative TObPool / TObPoolNode
 #include "C_cluster_494560.hpp"          // TPtList_4A6E60 arrays at +0xC0/+0xC4
@@ -334,7 +334,7 @@ RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
     memset(bufB_48, 0, sizeof(bufB_48));
     Reset_49B060();
     log_1C0 = 0;
-    if (g_6645c4->M_422180((int)(size_t)g_str_logobmanager_653394))   // "LOGOBMANAGER"
+    if (g_game_6645c4->M_422180((int)(size_t)g_str_logobmanager_653394))   // "LOGOBMANAGER"
         g_66E840 = 1;
     else if (!g_66E840)
         return this;
@@ -631,7 +631,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
     n->idx_14 = idx;
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_uo_id_d_d_t_d_n_d_p_d_world_653494, n->id_18, u->id_4, cls, cell, idx,
-                           g_6645c4->world_41C->world_time_10);
+                           g_game_6645c4->world_41C->world_time_10);
     switch (cls) {
     case 5:
         n->shape_0 = 2;
@@ -700,7 +700,7 @@ char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
         return 0;
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_id_d_d_t_d_world_time_d_6534C4, node->id_18, u->id_4, cls,
-                           g_6645c4->world_41C->world_time_10);
+                           g_game_6645c4->world_41C->world_time_10);
     Unlink_49C210(node);
     u->node_50 = 0;
     return 1;
@@ -2023,7 +2023,7 @@ void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int colo
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and
 // queue it on the global obstruction manager's line list.
 #include "ui/C_vt6213C0.hpp"
-extern RGE_Object_Manager* g_66db74;
+extern RGE_Object_Manager* g_object_manager_66db74;
 // WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
 // tried param-home outputs, an inline map getter, a map local, permute.py.
 // W4-03: split/joined sx/sy declarations, int s[4], `false` a5: no change.
@@ -2034,7 +2034,7 @@ WIP_FUNC(0x49F1C0)
 void __stdcall DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list)
 {
     int sx0, sy0, sx1, sy1;
-    g_66db74->world_4->map_34->Project_47D410(x0, y0, &sx0, &sy0, 0);
-    g_66db74->world_4->map_34->Project_47D410(x1, y1, &sx1, &sy1, 0);
-    g_66db74->AddLine_49F150(sx0, sy0, sx1, sy1, color, list);
+    g_object_manager_66db74->world_4->map_34->Project_47D410(x0, y0, &sx0, &sy0, 0);
+    g_object_manager_66db74->world_4->map_34->Project_47D410(x1, y1, &sx1, &sy1, 0);
+    g_object_manager_66db74->AddLine_49F150(sx0, sy0, sx1, sy1, color, list);
 }

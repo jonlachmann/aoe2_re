@@ -4,7 +4,7 @@
 #include "Function.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621F6C.hpp"    // panel base Hook_4A1CD0
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -97,7 +97,7 @@ int __stdcall sub_5955E0(char* a1)
     return result;
 }
 
-#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "sim/C_vt62C1E0.hpp"
 
 // 0x59A3B0 (opposite direction) is TRIBE_Map::Opposite_59A3B0 in sim/C_vt62B308.cpp.

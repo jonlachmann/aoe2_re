@@ -856,7 +856,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
     int edge;
     unsigned int r = GetNearestPaletteIndex(*(void**)(((int)b->render_area_20->DrawSystem_0) + 8), 0xffffff);
     if (player >= 0 && player <= lastPlayer_1c8) {
-        RGE_Player* p = g_6645c4->world_41C->players_4c[player];
+        RGE_Player* p = g_game_6645c4->world_41C->players_4c[player];
         if (p) {
             Colors_5B0DB0(p->color_table_158->type_04, &fill, &edge);
             int c;
@@ -888,7 +888,7 @@ unsigned int TRIBE_Panel_Timeline::PalColor_5AED70(int player, int which, int a3
 #ifndef MATCHED_NATIVE
 #include "sim/S538660.hpp"
 #include "ui/C_vt622368.hpp"   // folded: T5AED70Player, T5AEE00Player, T5AF540Player, T5B0530Player
-static inline RGE_Game_World* T5AEE00W() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* T5AEE00W() { return g_game_6645c4->world_41C; }
 struct T5AEE00Groups { char pad_00[0x1a8]; int groups_1a8; };   // +0x1A8 columns per label group (header pad)
 // 2026-12-21 (wave 6): MATCH. No wait0 local (`wait = si - 1` written at both sites; unname.py, 24 -> 2:
 // the named local was the wait0 web that took eax), and the double-step decrement as
@@ -987,7 +987,7 @@ public:
     T5AF080Ev();                   // 0x5B0800
     ~T5AF080Ev();                  // 0x4378C0 (folded empty dtor)
 };
-static inline RGE_Game_World* T5AF080W() { return g_6645c4->world_41C; }
+static inline RGE_Game_World* T5AF080W() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x5AF080)
 void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
 {
@@ -1285,7 +1285,7 @@ int TRIBE_Panel_Timeline::MarkerLabels_5AF760(S5B0870* mk)
         sub_5FCE14(m->text_40, "%ld", m->value_18);
         m->len_3c = strlen(m->text_40);
         int h = 0;
-        int t = ((TRIBE_World*)g_6645c4->world_41C)->file_26c[0] * m->time_04;
+        int t = ((TRIBE_World*)g_game_6645c4->world_41C)->file_26c[0] * m->time_04;
         int mn = 0;
         if (t > 59) {
             mn = t / 60;
@@ -2010,9 +2010,9 @@ int TRIBE_Panel_Timeline::MakeText_5B0A90(int a1, TTextPanel** out, int a3, int 
         for (int i = 0; i < 4; i++) {
             int* f;
             if (ids[i] >= 0)
-                f = (int*)g_6645c4->Font_41F6A0(ids[i]);
+                f = (int*)g_game_6645c4->Font_41F6A0(ids[i]);
             else
-                f = (int*)g_6645c4->Font_41F6A0(10);
+                f = (int*)g_game_6645c4->Font_41F6A0(10);
             if (f) {
                 fonts[i] = f[0];
                 if (m4 <= f[1])
@@ -2057,9 +2057,9 @@ void TRIBE_Panel_Timeline::PlaceNames_5B0C30()
         char name[128];
         civ[0] = 0;
         name[0] = 0;
-        RGE_Player* p = g_6645c4->world_41C->players_4c[i];
+        RGE_Player* p = g_game_6645c4->world_41C->players_4c[i];
         if (p) {
-            g_6645c4->GetMessageText_028(0x69, p->b155, 0, (int)civ, 0x80);
+            g_game_6645c4->GetMessageText_028(0x69, p->b155, 0, (int)civ, 0x80);
             strcpy(name, p->str_98);
             S5B0910* r = items_1e0[cols_1d8 * (i - 1)];
             int h = r->rec_20->field_8;

@@ -615,10 +615,10 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
 // Guest-only: the callees (0x4A1C10 as thiscall, 0x4B3220, 0x4B3DB0) and the
 // USER32 slots are not in the native link, and nothing native calls it.
 #ifndef MATCHED_NATIVE
-#include "ui/C_cluster_49F630.hpp"   // the panel system g_66EA48
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_664508;
 extern int g_73E348;
 extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
@@ -703,10 +703,10 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
             }
             return 0;
         case 0x200:
-            if (g_6645c4->field_1f8 == 0)
+            if (g_game_6645c4->field_1f8 == 0)
             {
                 g_664508 = 1;
-                g_6645c4->M_41F920();
+                g_game_6645c4->M_41F920();
             }
             if (parent_40 != 0)
             {
@@ -740,14 +740,14 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
     if (msg == 0x302)
     {
         ReadWindowText_4B3220();
-        if (g_6645c4->field_1f8 == 0 && g_664508 == 0)
+        if (g_game_6645c4->field_1f8 == 0 && g_664508 == 0)
             g_61C284(0);
     }
     else if (msg == 0x201 || msg == 0x202 || msg == 0x204 || msg == 0x205)
     {
         int x = (unsigned short)lparam + x_0c;
         int y = (unsigned short)(lparam >> 16) + y_10;
-        TPanel* t = (TPanel*)g_66EA48.GetCurrentPanel_49F620();
+        TPanel* t = (TPanel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
         r = t->M_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }

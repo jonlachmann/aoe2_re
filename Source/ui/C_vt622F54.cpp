@@ -82,14 +82,14 @@ int TScreenPanel::M_4B9BA0()
 
 // 0x4B9BB0 — panel_ez (vtable 0x622F54) slot 52 (+0xD0), the set-active
 // override around the base 0x4A5C10. When the panel is not the current
-// g_73E350 one, a1 is set and the +0x20 draw area's surface is in mode
+// g_screen_panel_73e350 one, a1 is set and the +0x20 draw area's surface is in mode
 // +0x3D == 2 (or +0x3C == 1), fade it out first: snapshot the palette (the
 // +0x210 HPALETTE through GetPaletteEntries, else the area's own 0x461C70
 // copy), 0x422FF0(black, 0.13) then clear (0x460180) and release (0x45EF10).
 // After the base call, fade back in: 0x422FF0(mode 2 with the snapshot),
 // redraw through slot +0x54, 0x422FF0(mode 1), release, 0x422FF0(mode 2, 0.13).
 // Finally, when a1 differs from the old +0x78 and +0x78 is now set, record
-// this panel in g_73E350. Locals are written colour-first, then the
+// this panel in g_screen_panel_73e350. Locals are written colour-first, then the
 // not-current flag, then the old +0x78 (that order fixes the prologue).
 // Guest-only: GetPaletteEntries is a GDI32 import.
 #ifndef MATCHED_NATIVE
@@ -110,7 +110,7 @@ public:
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
 class TScreenPanel;
-extern TScreenPanel* g_73E350;
+extern TScreenPanel* g_screen_panel_73e350;
 MATCH_FUNC(0x4B9BB0)
 void TScreenPanel::SetActive_4B9BB0(int a1)
 {
@@ -122,7 +122,7 @@ void TScreenPanel::SetActive_4B9BB0(int a1)
     c.peGreen = 0;
     c.peBlue = 0;
     c.peFlags = 0;
-    notFocus = (this != g_73E350);
+    notFocus = (this != g_screen_panel_73e350);
     old78 = active_78;
     if (render_area_20 != 0 && render_area_20->field_0 != 0 && a1 != 0 && notFocus
         && (render_area_20->field_0->field_3d == 2 || render_area_20->field_0->field_3c == 1))
@@ -149,6 +149,6 @@ void TScreenPanel::SetActive_4B9BB0(int a1)
         sub_422FF0(render_area_20, c, 0.13f, 2, pal, -1, -1);
     }
     if (a1 != old78 && active_78 != 0)
-        g_73E350 = this;
+        g_screen_panel_73e350 = this;
 }
 #endif

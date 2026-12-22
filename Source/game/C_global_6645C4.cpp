@@ -1,6 +1,6 @@
 #include "C_global_6645C4.hpp"
 
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_cluster_472E50.hpp"  // hotkey grid view (0x53B9E0)
 extern "C" void* sub_5F8FF0(unsigned int a1, int a2);   // array allocator
 extern void __cdecl Free_5F90B0(void* p);
@@ -27,7 +27,7 @@ void THotkeyTable::SetHotkey_472EF0(int a1, int a2, int a3, int a4, int a5, int 
     if (a7 > -1)
     {
         char buf[0x20];
-        g_6645c4->GetString_41C920(a7, buf, 0x20);
+        g_game_6645c4->GetString_41C920(a7, buf, 0x20);
         if (buf[0] != 0)
         {
             int r = sub_5FCFDC(buf);
@@ -78,7 +78,7 @@ char THotkeyTable::Name_473010(int row, int col, char* out)
     if (row >= 0 && row < rowCount_8 && col >= 0 && col < rowCap_10[row] && out != 0) {
         int id = ((T472FB0Cell*)rows_c[row])[col].id;
         if (id >= 0) {
-            g_6645c4->GetString_41C920(id, buf, 0x100);
+            g_game_6645c4->GetString_41C920(id, buf, 0x100);
             strcpy(out, buf);
             return 1;
         }
@@ -127,7 +127,7 @@ void THotkeyTable::M_4B0EA0(int a1)
     if (a1 == -1) {
         field_154 = 0;
     } else {
-        field_154 = g_6645c4->Sound_41F6E0(a1);
+        field_154 = g_game_6645c4->Sound_41F6E0(a1);
     }
 }
 
@@ -149,7 +149,7 @@ char THotkeyTable::Name_473140(int i, char* out)
     if (i >= 0 && i < groupCount_4 && out != 0) {
         int id = groupNames_18[i];
         if (id >= 0) {
-            g_6645c4->GetString_41C920(id, buf, 0x100);
+            g_game_6645c4->GetString_41C920(id, buf, 0x100);
             strcpy(out, buf);
             return 1;
         }

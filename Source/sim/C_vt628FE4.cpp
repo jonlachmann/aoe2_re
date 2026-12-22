@@ -433,7 +433,7 @@ char TRIBE_Action_Shear::Update_549B20()
             return 0;
         }
         float amt;
-        if (g_6645c4->field_9DC)
+        if (g_game_6645c4->field_9DC)
             amt = t->f44;
         else
             amt = pl->world_8c->delta_sec_a8 * u->master_08->work_rate_104 * task_30->workValue1_1c;

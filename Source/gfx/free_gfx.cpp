@@ -97,11 +97,11 @@ int __cdecl sub_4654F0(RGE_Static_Object** units, int n)
 #include "engine-late/C_vt62D238.hpp"   // folded: S4655B0World, T440760World
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 class TRIBE_Game;
-extern TRIBE_Game* g_6645c4;
+extern TRIBE_Game* g_game_6645c4;
 MATCH_FUNC(0x4655B0)
 void __cdecl sub_4655B0(float* p)
 {
-    RGE_Map* m = g_6645c4->world_41C->map_34;
+    RGE_Map* m = g_game_6645c4->world_41C->map_34;
     if (!m)
         return;
     if (p[0] < 0.0f)
@@ -806,7 +806,7 @@ struct TPalFix44 {
     unsigned char r, g, b, pad;
 };
 extern TPalFix44 g_6521d8[];
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern "C" __declspec(dllimport) void* __stdcall CreatePalette(const TLogPal44* pal);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
@@ -910,7 +910,7 @@ void* sub_4461F0(char* name, int id, int remap)
                 }
                 hpal = CreatePalette(pal);
                 if (remap != 0) {
-                    char* app = (char*)ADDR(*(int*)((char*)ADDR(g_6645c4) + 0x68));
+                    char* app = (char*)ADDR(*(int*)((char*)ADDR(g_game_6645c4) + 0x68));
                     if (app[0x3c] == 1 || app[0x3d] == 1)
                         sub_446D50(hpal);
                 }
@@ -1030,13 +1030,13 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
     float sumA = 0.0f;
     float hpB = 0.0f;
     for (i = 0; i < nB; i++) {
-        RGE_Game_World* wi = g_6645c4->world_41C;
+        RGE_Game_World* wi = g_game_6645c4->world_41C;
         T440760Unit* b = ((T440760Unit*)wi->GetObject_5EA420(idsB[i]));
         if (b == 0)
             continue;
         hpB += b->field_30;
         for (j = 0; j < nA; j++) {
-            RGE_Game_World* wj = g_6645c4->world_41C;
+            RGE_Game_World* wj = g_game_6645c4->world_41C;
             T440760Unit* a = ((T440760Unit*)wj->GetObject_5EA420(idsA[j]));
             if (a == 0 || a->AI_52BDA0() == 0)
                 continue;
@@ -1055,13 +1055,13 @@ void __stdcall sub_440760(int* idsA, int nA, int* idsB, int nB, float* outA, flo
     float sumB = 0.0f;
     float hpA = 0.0f;
     for (i = 0; i < nA; i++) {
-        RGE_Game_World* wi = g_6645c4->world_41C;
+        RGE_Game_World* wi = g_game_6645c4->world_41C;
         T440760Unit* b = ((T440760Unit*)wi->GetObject_5EA420(idsA[i]));
         if (b == 0)
             continue;
         hpA += b->field_30;
         for (j = 0; j < nB; j++) {
-            RGE_Game_World* wj = g_6645c4->world_41C;
+            RGE_Game_World* wj = g_game_6645c4->world_41C;
             T440760Unit* a = ((T440760Unit*)wj->GetObject_5EA420(idsB[j]));
             if (a == 0 || a->AI_52BDA0() == 0)
                 continue;

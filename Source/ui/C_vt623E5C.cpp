@@ -75,7 +75,7 @@ RGE_Scenario* RGE_Scenario::D_4CD5A0(int flags)
 // (0x4A9B30, ver >= 1.1), the three 16-entry name tables, the per-player data
 // blocks, the +0x13DC flags; finally re-resolve the string ids (ver >= 1.16).
 // local view kept: constructor (match.py needs the address in the class name).
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 class T4CD5C0Sub {
@@ -342,38 +342,38 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
         {
             if (ids_1010[i] >= 0)
             {
-                g_6645c4->GetString_41C920(ids_1010[i], buf, 0xff);
+                g_game_6645c4->GetString_41C920(ids_1010[i], buf, 0xff);
                 if (buf[0])
                     strcpy(rows_0d[i], buf);
             }
         }
         if (slots_1068[0] >= 0)
         {
-            g_6645c4->GetString_41C920(slots_1068[0], buf, 0x1000);
+            g_game_6645c4->GetString_41C920(slots_1068[0], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 0);
         }
         if (slots_1068[1] >= 0)
         {
-            g_6645c4->GetString_41C920(slots_1068[1], buf, 0x1000);
+            g_game_6645c4->GetString_41C920(slots_1068[1], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 1);
         }
         if (slots_1068[2] >= 0)
         {
-            g_6645c4->GetString_41C920(slots_1068[2], buf, 0x1000);
+            g_game_6645c4->GetString_41C920(slots_1068[2], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 2);
         }
         if (slots_1068[3] >= 0)
         {
-            g_6645c4->GetString_41C920(slots_1068[3], buf, 0x1000);
+            g_game_6645c4->GetString_41C920(slots_1068[3], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 3);
         }
         if (slots_1068[4] >= 0)
         {
-            g_6645c4->GetString_41C920(slots_1068[4], buf, 0x1000);
+            g_game_6645c4->GetString_41C920(slots_1068[4], buf, 0x1000);
             if (buf[0])
                 SetStr_4CF740(buf, 4);
         }
@@ -389,7 +389,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
 // zeroed 0xE0-byte +0x1050 buffer, copy string 0xFAE into the four +0x156C
 // names, then per slot clear the counters, the row name byte, allocate three
 // 0xE0-byte names (0xFAF, 0xFAE, 0x65407C) and mark the slot enabled.
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern void* __cdecl sub_5F8F60(int n);
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4CE130)
@@ -397,8 +397,8 @@ void RGE_Scenario::Reset_4CE130()
 {
     char str1[0x20];
     char str2[0x20];
-    g_6645c4->GetString_41C920(0xfae, str1, 0x1e);
-    g_6645c4->GetString_41C920(0xfaf, str2, 0x1e);
+    g_game_6645c4->GetString_41C920(0xfae, str1, 0x1e);
+    g_game_6645c4->GetString_41C920(0xfaf, str2, 0x1e);
     str_1054 = 0;
     str_1058 = 0;
     str_105c = 0;
@@ -495,7 +495,7 @@ extern "C" int __cdecl sub_5FDFA4(int fh);
 extern "C" int __cdecl sub_5FDADE(int fh, void* buf, int n);
 extern "C" int __cdecl sub_5FDA2B(int fh);
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
-#include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 MATCH_FUNC(0x4CEDF0)
 void RGE_Scenario::Save_4CEDF0(int fd)
 {
@@ -612,7 +612,7 @@ void RGE_Scenario::Save_4CEDF0(int fd)
         }
     for (i = 0; i < 16; i++) {
         if (str_131c[i]) {
-            sub_5FCE14(path, "%s%s.ai", g_6645c4->progInfo_24->dir_156c, str_131c[i]);
+            sub_5FCE14(path, "%s%s.ai", g_game_6645c4->progInfo_24->dir_156c, str_131c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
                 sub_5FDFB5(fh, 0, 2);
@@ -626,7 +626,7 @@ void RGE_Scenario::Save_4CEDF0(int fd)
             }
         }
         if (str_135c[i]) {
-            sub_5FCE14(path, "%s%s.cty", g_6645c4->progInfo_24->dir_156c, str_135c[i]);
+            sub_5FCE14(path, "%s%s.cty", g_game_6645c4->progInfo_24->dir_156c, str_135c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
                 sub_5FDFB5(fh, 0, 2);
@@ -640,7 +640,7 @@ void RGE_Scenario::Save_4CEDF0(int fd)
             }
         }
         if (str_139c[i]) {
-            sub_5FCE14(path, "%s%s.per", g_6645c4->progInfo_24->dir_156c, str_139c[i]);
+            sub_5FCE14(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, str_139c[i]);
             int fh = sub_5FDCD4(path, 0x8000);
             if (fh > -1) {
                 sub_5FDFB5(fh, 0, 2);

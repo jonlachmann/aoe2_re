@@ -328,7 +328,7 @@ int TribeStrategyAIModule::Update_56E5E0(int a1)
     if (this->rules_72c) {
         if (this->failed_73c) {
             this->failed_73c = 0;
-            TEasy_Panel* panel = (TEasy_Panel*)g_66EA48.GetCurrentPanel_49F620();
+            TEasy_Panel* panel = (TEasy_Panel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
             if (!panel)
                 return 1;
             switch (this->err_8c8) {
@@ -471,7 +471,7 @@ char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
 #ifndef MATCHED_NATIVE
     if (g_75fad4 == 0) {
         ((Sprintf4_629B74)sub_5FCE14)(out, "%s%s.per",
-            g_6645c4->progInfo_24->dir_156c, name);
+            g_game_6645c4->progInfo_24->dir_156c, name);
         void* f = sub_5FCE01(out, "rb");
         if (f) {
             sub_5FCD00(f);
