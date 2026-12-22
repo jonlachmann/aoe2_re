@@ -277,7 +277,7 @@ TEditPanel* TEditPanel::Init_4B2D50()
     hwnd_f8 = 0;
     text_100 = 0;
     maxLen_fc = 0;
-    field_10C = 0;
+    stock_object_10C = 0;
     field_114[0] = 0;
     field_114[1] = 0;
     field_114[2] = 0;
@@ -383,7 +383,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
     textLen_104 = 0;
     if (text != 0 && *text != 0)
         SetText_4B3160(text);
-    field_10C = (int)GetStockObject(4);
+    stock_object_10C = (int)GetStockObject(4);
     field_114[1] = 0xffffff;
     field_114[3] = 0xffffff;
     field_114[5] = 0;
@@ -698,12 +698,12 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
                 g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
             break;
         case 0x133:
-            if (field_10C != 0 && a4 == (int)hwnd_f8)
+            if (stock_object_10C != 0 && a4 == (int)hwnd_f8)
             {
                 g_iat_SetBkColor_61C084(a3, field_114[5]);
                 g_iat_SetBkMode_61C074(a3, 2);
                 g_iat_SetTextColor_61C07C(a3, field_114[3]);
-                return field_10C;
+                return stock_object_10C;
             }
             break;
         }
@@ -763,12 +763,12 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
             g_iat_InvalidateRect_61C278(hwnd, 0, 1);
             break;
         case 0x14:
-            if (field_10C != 0)
+            if (stock_object_10C != 0)
             {
                 void* dc = (void*)wparam;
-                g_iat_SelectObject_61C038(dc, field_10C);
+                g_iat_SelectObject_61C038(dc, stock_object_10C);
                 g_iat_GetClientRect_61C2C4(hwnd, &rc);
-                g_iat_FillRect_61C294(dc, &rc, field_10C);
+                g_iat_FillRect_61C294(dc, &rc, stock_object_10C);
                 return 1;
             }
             break;
@@ -949,7 +949,7 @@ void TEditPanel::Draw_4B4030()
     if (!visible_70)
         return;
     BeginDraw_28(0);
-    if (field_10C && active_6c && have_focus_78)
+    if (stock_object_10C && active_6c && have_focus_78)
     {
         unsigned char c = (unsigned char)GetNearestPaletteIndex(
             ((int*)render_area_20->DrawSystem_0)[2], field_114[5]);

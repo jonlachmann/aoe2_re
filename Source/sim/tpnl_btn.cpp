@@ -250,7 +250,7 @@ int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
             if (enabled_5fc && !reset_5fe)
                 SetFrame_5A6870(base_frame_600 + 1);
             if (field_61c)
-                SetFrame_5A6870(field_620 + 1);
+                SetFrame_5A6870(running_total_620 + 1);
             return 1;
         }
     }
@@ -260,7 +260,7 @@ int TRIBE_Panel_Button::HoverHit_5A5EF0(int x, int y)
     {
         if (field_618)
         {
-            SetFrame_5A6870(field_620);
+            SetFrame_5A6870(running_total_620);
             return 0;
         }
         SetFrame_5A6870(base_frame_600);
@@ -496,7 +496,7 @@ void TRIBE_Panel_Button::M_5A67B0(int v)
 {
     if (v < 0)
         v = base_frame_600;
-    field_620 = v;
+    running_total_620 = v;
 }
 
 // 0x5A67D0 — switch the background frame between the +0x600 base and the
@@ -507,7 +507,7 @@ void TRIBE_Panel_Button::SetDragFrame_5A67D0(int a1)
     if (a1)
     {
         field_618 = 1;
-        running_total_2f0 = field_620;
+        running_total_2f0 = running_total_620;
     }
     else
     {

@@ -222,11 +222,11 @@ public:
     int recvFile_17e4;               // +0x17E4 file handle (-1 = closed)
     unsigned int recvSize_17e8;      // +0x17E8 size of the file being received (0x431760)
     unsigned long time_17ec;      // +0x17EC last receive time (0x430060)
-    int f_17f0;  // +0x17F0
+    int save_checksum_17f0;  // +0x17F0
     int f_17f4;  // +0x17F4
     int recvPos_17f8;               // +0x17F8 receive position
     char pad_17fc[0x1820 - 0x17fc];
-    int field_1820;               // +0x1820 last acknowledged position (0x430170)
+    int recv_pos_1820;               // +0x1820 last acknowledged position (0x430170)
     char pad_1824[0x1870 - 0x1824];
     int array_1870[10];           // +0x1870 per player (0xC800 after an unlink, 0x42C2A0)
     char pad_1898[0x18c0 - 0x1898];
@@ -236,7 +236,7 @@ public:
     unsigned int sendSize_1a54;      // +0x1A54 size of the file being sent (0x4317A0)
     unsigned long time_1a58;      // +0x1A58 announce time (0x4312B0)
     char pad_1a5c[0x1a60 - 0x1a5c];
-    int field_1a60;               // +0x1A60 send kind (1/2 clear the +0x267C slot, 0x430F40)
+    int kind_1a60;               // +0x1A60 send kind (1/2 clear the +0x267C slot, 0x430F40)
     int array_1a64[10];           // +0x1A64 per-player send position
     int array_1a8c[10];           // +0x1A8C per-player last acknowledged position (0x430F40)
     int array_1ab4[10];           // +0x1AB4 per-player send state (4 idle, 5 announced, 6 done; 0x4317A0)
@@ -274,7 +274,7 @@ public:
     char pad_1e32[0x1e34 - 0x1e32];
     unsigned long sharedSentTime_1e34;      // +0x1E34 last shared-data send (0x428C20)
     int programState_1e38;               // +0x1E38 (3 = state checked by 0x42D5B0)
-    int field_1e3c;               // +0x1E3C settings turn (0x427600)
+    int turn_1e3c;               // +0x1E3C settings turn (0x427600)
     char pad_1e40[0x1e44 - 0x1e40];
     int dpId_1e44[10];           // +0x1E44
     int field_1e6c;               // +0x1E6C (0x427600)
@@ -308,7 +308,7 @@ public:
     char pad_20C0[0x2C];
     int f_20ec;  // +0x20EC
     int field_20f0;               // +0x20F0
-    unsigned int field_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
+    unsigned int turn_20f4;      // +0x20F4 turn of the last save header (0x4322F0)
     int saveChecksum_20f8;               // +0x20F8 save checksum (0x4329C0)
     char pad_20fc[0x2100 - 0x20fc];
     int field_2100;               // +0x2100
@@ -352,7 +352,7 @@ public:
     int f_4728;  // +0x4728
     int f_472c;  // +0x472C
     int field_4730;               // +0x4730
-    unsigned int field_4734;      // +0x4734 turn the close-game dialog opened (0x429A50)
+    unsigned int turn_4734;      // +0x4734 turn the close-game dialog opened (0x429A50)
     int array_4738[9];            // +0x4738 per-player dialog state, [1..8] (0x431DA0)
     int field_475c;               // +0x475C (0x432BD0)
     char pad_4760[0x4764 - 0x4760];

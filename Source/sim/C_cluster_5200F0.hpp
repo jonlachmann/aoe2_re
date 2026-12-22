@@ -56,7 +56,7 @@ public:
     int field_08;                 // +8
     TDSound* dsound_0c;            // +12 IDirectSound
     TDSoundBuf* primary_buf_10;         // +16 primary IDirectSoundBuffer
-    int field_14;                 // +20
+    int sound_buffer_14;                 // +20
     int field_18;                 // +24
     int field_1C;                 // +28
     unsigned char flag_20;        // +32

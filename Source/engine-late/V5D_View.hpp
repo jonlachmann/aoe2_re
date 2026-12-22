@@ -74,7 +74,7 @@ public:
     char pad_178[0x14];
     V5D_Clip* f18c;               // +0x18c
     V5D_Clip* f190;               // +0x190
-    V5D_Clip* f194;               // +0x194
+    V5D_Clip* cur_clip_spans_194;               // +0x194
     V5D_Pair** f198;              // +0x198
     int** f19c;                   // +0x19c
     char pad_1a0[0x114];
@@ -96,11 +96,11 @@ public:
     int f340;                     // +0x340 row pointer table
     int f344;                     // +0x344 its row count
     V5D_List* f348;               // +0x348
-    V5D_List* f34c;               // +0x34c
+    V5D_List* draw_list_34c;               // +0x34c
     int f350;                     // +0x350
-    int f354;                     // +0x354
+    int last_clicked_id_354;                     // +0x354
     char pad_358[8];
-    int f360;                     // +0x360
+    int pick_360;                     // +0x360
     char pad_364[4];
     V5D_AnimNode* f368;           // +0x368
     char pad_36c[4];

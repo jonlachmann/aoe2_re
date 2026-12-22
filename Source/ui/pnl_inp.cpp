@@ -31,7 +31,7 @@ class C_pnl_inp_4B4570 : public C_pnl_txt_4B9F70 {
 public:
     unsigned char field_1a8;      // +0x1A8
     char pad_1a9[0x1ac - 0x1a9];
-    unsigned int field_1ac;       // +0x1AC
+    unsigned int caret_blink_time_1ac;       // +0x1AC
     int field_1b0;                // +0x1B0
     int field_1b4;                // +0x1B4
     int field_1b8;                // +0x1B8
@@ -199,7 +199,7 @@ MATCH_FUNC(0x4B4570)
 C_pnl_inp_4B4570::C_pnl_inp_4B4570()
 {
     field_1a8 = 0;
-    field_1ac = GetCaretBlinkTime();
+    caret_blink_time_1ac = GetCaretBlinkTime();
     field_1b4 = 1;
     field_1d0 = 1;
     handle_mouse_80 = 1;

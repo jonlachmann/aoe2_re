@@ -301,7 +301,7 @@ int TSoundMixer::Reset_520130()
     this->field_08 = 0;
     this->dsound_0c = 0;
     this->primary_buf_10 = 0;
-    this->field_14 = 0;
+    this->sound_buffer_14 = 0;
     this->flag_05 = 0;
     this->field_79C = 0;
     this->field_1C = 0;
@@ -324,7 +324,7 @@ int TSoundMixer::Hook_520170(int a1, int a2)
     else
         ((char*)this)[0x20] = 0;
     this->field_08 = a1;
-    this->field_14 = 0;
+    this->sound_buffer_14 = 0;
     this->flag_04 = 1;
     return this->flag_04;
 #else
@@ -335,20 +335,20 @@ int TSoundMixer::Hook_520170(int a1, int a2)
     ((C_cluster_520170*)this)->SetName_5203C0((char*)(size_t)a2);
     field_08 = a1;
     flag_04 = 0;
-    field_14 = sub_5ECE56(0, &dsound_0c, 0);
-    if (field_14 != 0)
+    sound_buffer_14 = sub_5ECE56(0, &dsound_0c, 0);
+    if (sound_buffer_14 != 0)
         return 0;
     caps.dwSize = 0x60;
     dsound_0c->lpVtbl->GetCaps(dsound_0c, &caps);
     int bits16 = 0;
     stereo = 0;
     if ((caps.dwFlags & 0xa) == 0)
-        field_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 1);
+        sound_buffer_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 1);
     else
     {
-        field_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 2);
-        if (field_14 != 0)
-            field_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 1);
+        sound_buffer_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 2);
+        if (sound_buffer_14 != 0)
+            sound_buffer_14 = dsound_0c->lpVtbl->SetCooperativeLevel(dsound_0c, field_08, 1);
         else
         {
             if (caps.dwFlags & 8)
@@ -357,7 +357,7 @@ int TSoundMixer::Hook_520170(int a1, int a2)
                 stereo = 1;
         }
     }
-    if (field_14 != 0)
+    if (sound_buffer_14 != 0)
     {
         dsound_0c->lpVtbl->Release(dsound_0c);
         dsound_0c = 0;
@@ -366,8 +366,8 @@ int TSoundMixer::Hook_520170(int a1, int a2)
     memset(&desc, 0, sizeof(desc));
     desc.dwSize = 0x14;
     desc.dwFlags = 1;
-    field_14 = dsound_0c->lpVtbl->CreateSoundBuffer(dsound_0c, &desc, &primary_buf_10, 0);
-    if (field_14 != 0)
+    sound_buffer_14 = dsound_0c->lpVtbl->CreateSoundBuffer(dsound_0c, &desc, &primary_buf_10, 0);
+    if (sound_buffer_14 != 0)
     {
         dsound_0c->lpVtbl->Release(dsound_0c);
         dsound_0c = 0;
@@ -384,10 +384,10 @@ int TSoundMixer::Hook_520170(int a1, int a2)
         wfx.nBlockAlign = bits * ch / 8;
         wfx.nAvgBytesPerSec = wfx.nBlockAlign * 22050;
         wfx.wBitsPerSample = bits;
-        field_14 = primary_buf_10->lpVtbl->SetFormat(primary_buf_10, &wfx);
+        sound_buffer_14 = primary_buf_10->lpVtbl->SetFormat(primary_buf_10, &wfx);
     }
-    field_14 = primary_buf_10->lpVtbl->Play(primary_buf_10, 0, 0, 1);
-    if (field_14 != 0)
+    sound_buffer_14 = primary_buf_10->lpVtbl->Play(primary_buf_10, 0, 0, 1);
+    if (sound_buffer_14 != 0)
     {
         dsound_0c->lpVtbl->Release(dsound_0c);
         dsound_0c = 0;

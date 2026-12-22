@@ -310,7 +310,7 @@ void TRIBE_Panel_Credits::DrawLine_4D6C00(int dc, short line, short row, int col
     MeasureRow_4BCBC0(dc, line, row, rect, 0, 0);
     x = rect[0];
     y = height_18 - lastTick_1ac + rect[1];
-    if (drawHighlight_1bc && timeGetTime() - field_1c0 > 12000)
+    if (drawHighlight_1bc && timeGetTime() - time_1c0 > 12000)
         timerGate_1a8 = 1;
     if (y + lineHeight_11c > height_18 + y_10 - 1 || y < y_10)
         return;
@@ -322,7 +322,7 @@ void TRIBE_Panel_Credits::DrawLine_4D6C00(int dc, short line, short row, int col
     if (r == lineCount_fc - 1 && drawHighlight_1bc == 0)
     {
         drawHighlight_1bc = 1;
-        field_1c0 = timeGetTime();
+        time_1c0 = timeGetTime();
     }
     SetTextColor((void*)dc, shadow);
     TextOutA((void*)dc, x - 1, y + 1, text, (short)len);

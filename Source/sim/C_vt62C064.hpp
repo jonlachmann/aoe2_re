@@ -150,20 +150,20 @@ public:
     int top_190;                   // +0x190
     int right_194;                 // +0x194
     int bottom_198;                // +0x198
-    int field_19c;                 // +0x19C
-    int field_1a0;                 // +0x1A0
+    int width_19c;                 // +0x19C
+    int height_1a0;                 // +0x1A0
     float scale_1a4;               // +0x1A4 pixels per step (>= 1.0)
     int groups_1a8;                // +0x1A8 columns per label group (0x5AEE00)
     int steps_1ac;                 // +0x1AC columns drawn
     int max_1b0;                   // +0x1B0 longest history
     int field_1b4;                 // +0x1B4
-    int field_1b8;                 // +0x1B8
+    int entry_1b8;                 // +0x1B8
     unsigned char f_1bc;  // +0x1BC aka f1bc
     char pad_1BD[0x3];
     int enabled_1c0;               // +0x1C0
     int mode_1c4;                  // +0x1C4
     int lastPlayer_1c8;   // +0x1C8 last player index (0x5AED70)
-    int field_1cc;                 // +0x1CC
+    int cols_1cc;                 // +0x1CC
     int skip_1d0;                  // +0x1D0 history entries dropped
     float skip_1d4;                // +0x1D4
     int cols_1d8;                  // +0x1D8 entries per player row

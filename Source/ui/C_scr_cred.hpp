@@ -15,7 +15,7 @@ public:
     int autoScrollUp_1b4;   // +0x1B4 (own field; was read through the TListPanel view)
     int autoScrollDown_1b8;   // +0x1B8 (own field; was read through the TListPanel view)
     int drawHighlight_1bc;   // +0x1BC (own field; was read through the TListPanel view)
-    int field_1c0;   // +0x1C0 (own field; was read through the TListPanel view)
+    int time_1c0;   // +0x1C0 (own field; was read through the TListPanel view)
     int Idle_4D6A90();            // slot +0x4C scroll tick
     void Draw_4D6B20();           // slot +0x30 "scr_cred::draw"
     void DrawLine_4D6C00(int dc, short line, short row, int color, int shadow);

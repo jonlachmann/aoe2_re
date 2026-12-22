@@ -16,7 +16,7 @@ public:
     char* text_100;              // +0x100 text buffer
     int textLen_104;                // +0x104 text length
     int field_108;                // +0x108
-    int field_10C;                // +0x10C
+    int stock_object_10C;                // +0x10C
     char pad_110[0x114 - 0x110];
     int field_114[6];             // +0x114..+0x12C
     int editStyle_12c;                // +0x12C edit style (7 = multi-line)

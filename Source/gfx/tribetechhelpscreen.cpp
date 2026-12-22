@@ -562,7 +562,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     s->rowCount_800 = 0;
     s->rows_804 = 0;
     s->tech_80c = 0;
-    s->f810 = 0;
+    s->tech_810 = 0;
     s->player_814 = 0;
     s->civ_818 = -1;
     s->headA_81c = 0;
@@ -601,7 +601,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     s->fe18 = 0;
     s->fe1c = 0;
     s->fe20 = 0;
-    s->fe24 = 0;
+    s->time_e24 = 0;
     s->fe28 = 0;
     s->fe2c = 0x113;
     s->fe30 = 0x28;
@@ -719,7 +719,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
         t->SetAll_5946C0(5, 3);
         s->civ_818 = civ;
     }
-    s->f810 = 0;
+    s->tech_810 = 0;
     for (i = 0; i < 50; i++)
         s->vals_840[i] = 0;
     for (i = 0; i < 150; i++)
@@ -1539,8 +1539,8 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
             if (player_814) {
                 int pc = player_814->civ_155;
                 if (pc == civ) {
-                    f810 = (C_cluster_5942E0*)(int)((TRIBE_World*)W())->Copy29C_5CF620(pc);
-                    if (f810) {
+                    tech_810 = (C_cluster_5942E0*)(int)((TRIBE_World*)W())->Copy29C_5CF620(pc);
+                    if (tech_810) {
                         if (tech_80c) {
                             t = tech_80c;
                             t->Free_592960();
@@ -1548,13 +1548,13 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
                             tech_80c = 0;
                         }
                         civ_818 = player_814->civ_155;
-                        tech_80c = f810;
-                        f810->Apply_5940C0(player_814);
-                        f810 = 0;
+                        tech_80c = tech_810;
+                        tech_810->Apply_5940C0(player_814);
+                        tech_810 = 0;
                     }
                 } else {
-                    f810 = (C_cluster_5942E0*)(int)((TRIBE_World*)W())->Copy29C_5CF620(civ);
-                    if (f810) {
+                    tech_810 = (C_cluster_5942E0*)(int)((TRIBE_World*)W())->Copy29C_5CF620(civ);
+                    if (tech_810) {
                         if (tech_80c) {
                             t = tech_80c;
                             t->Free_592960();
@@ -1562,14 +1562,14 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
                             tech_80c = 0;
                         }
                         civ_818 = civ;
-                        tech_80c = f810;
-                        f810->SetAll_5946C0(5, 3);
-                        f810 = 0;
+                        tech_80c = tech_810;
+                        tech_810->SetAll_5946C0(5, 3);
+                        tech_810 = 0;
                     }
                 }
             } else {
-                f810 = (C_cluster_5942E0*)(int)((TRIBE_World*)W())->Copy29C_5CF620(civ);
-                if (f810) {
+                tech_810 = (C_cluster_5942E0*)(int)((TRIBE_World*)W())->Copy29C_5CF620(civ);
+                if (tech_810) {
                     if (tech_80c) {
                         t = tech_80c;
                         t->Free_592960();
@@ -1577,9 +1577,9 @@ int TribeTechHelpScreen::Notify_451440(TPanel* who, int code, int a3, int a4)
                         tech_80c = 0;
                     }
                     civ_818 = civ;
-                    tech_80c = f810;
-                    f810->SetAll_5946C0(5, 3);
-                    f810 = 0;
+                    tech_80c = tech_810;
+                    tech_810->SetAll_5946C0(5, 3);
+                    tech_810 = 0;
                 }
             }
             ff10 = SelectCiv_451DE0();
@@ -1659,14 +1659,14 @@ int TribeTechHelpScreen::Idle_451A60()
     if (fe28 == 0) {
         if (fe34 == x && fe38 == y) {
             if (fe20 != 1 && HitTest_4596A0(x, y)) {
-                fe24 = timeGetTime();
+                time_e24 = timeGetTime();
                 fe28 = 1;
             }
         } else {
             fe34 = x;
             fe38 = y;
         }
-    } else if (fe28 == 1 && timeGetTime() - fe24 >= 500) {
+    } else if (fe28 == 1 && timeGetTime() - time_e24 >= 500) {
         M_4598F0(x, y);
         fe20 = 1;
         fe40 = 1;

@@ -50,7 +50,7 @@ public:
     int pick_mode_8d4;                // +0x8D4 map pick mode
     int tab_8d8;                // +0x8D8 current tab (1..10)
     int gen_mode_8dc;                // +0x8DC map generation mode
-    int field_8e0;                // +0x8E0
+    int mode_8e0;                // +0x8E0
     int brush_size_8e4;                // +0x8E4 brush size button (1..5)
     int list_mode_8e8;                // +0x8E8 list mode
     int unit_list_kind_8ec;                // +0x8EC unit list kind

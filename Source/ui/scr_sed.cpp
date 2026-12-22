@@ -2747,7 +2747,7 @@ void TRIBE_Screen_Sed::M_507F10(int tab)
             if (show)
             {
                 LoadVictory_50D960();
-                M_5091B0(field_8e0, 1);
+                M_5091B0(mode_8e0, 1);
             }
             else
             {
@@ -3096,7 +3096,7 @@ void TRIBE_Screen_Sed::M_5091B0(int mode, int show)
         int i;
         if (pass == 0)
         {
-            m = field_8e0;
+            m = mode_8e0;
             on = 0;
         }
         else
@@ -3138,7 +3138,7 @@ void TRIBE_Screen_Sed::M_5091B0(int mode, int show)
             break;
         }
     }
-    field_8e0 = mode;
+    mode_8e0 = mode;
     field_b9c[mode - 1]->SelectRadio_4AF870();
     panel_908->SetRedraw_20(2);
     ctl_parent_914->SetRedraw_20(1);
@@ -5076,7 +5076,7 @@ void TRIBE_Screen_Sed::New_50D6D0()
 MATCH_FUNC(0x50D710)
 void TRIBE_Screen_Sed::SaveVictory_50D710()
 {
-    switch (field_8e0)
+    switch (mode_8e0)
     {
     case 1:
         world_eb4->scn_6c->SetMode_5C13A0(0);
@@ -5144,19 +5144,19 @@ void TRIBE_Screen_Sed::LoadVictory_50D960()
     switch (world_eb4->scn_6c->Mode_5C13C0())
     {
     case 0:
-        field_8e0 = 1;
+        mode_8e0 = 1;
         break;
     case 1:
-        field_8e0 = 2;
+        mode_8e0 = 2;
         break;
     case 2:
-        field_8e0 = 3;
+        mode_8e0 = 3;
         break;
     case 3:
-        field_8e0 = 4;
+        mode_8e0 = 4;
         break;
     default:
-        field_8e0 = 5;
+        mode_8e0 = 5;
         break;
     }
     int v = world_eb4->scn_6c->Score_5C13E0();

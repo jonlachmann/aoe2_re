@@ -186,7 +186,7 @@ public:
     int field_614;                 // +0x614
     int field_618;                 // +0x618
     int field_61c;                 // +0x61C
-    int field_620;                 // +0x620
+    int running_total_620;                 // +0x620
 
     TRIBE_Panel_Button(int area, int parent, int pal, int f0, int f1, int f2, int shape); // 0x5A5C50
     int Contains_4A1D10(int x, int y);

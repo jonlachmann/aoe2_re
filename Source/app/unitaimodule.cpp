@@ -119,7 +119,7 @@ public:
     char pad_38[4];
     float tx_3c, ty_40, tz_44;       // +0x3c
     char pad_48[8];
-    int field_50;                    // +0x50
+    int order_50;                    // +0x50
     char pad_54[0x48];
     S412C30List ids_9c;              // +0x9c
     char pad_ac[0x88];
@@ -861,12 +861,12 @@ int S412C30AI::Update_412C30(unsigned long time)
                             ClearTarget_416D20();
                             V_54(1);
                         } else {
-                            field_50 = order_28;
+                            order_50 = order_28;
                             order_28 = -1;
                             field_2c = -1;
                         }
                     } else {
-                        field_50 = order_28;
+                        order_50 = order_28;
                         order_28 = -1;
                         field_2c = -1;
                     }

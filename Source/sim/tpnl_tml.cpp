@@ -879,13 +879,13 @@ void TRIBE_Panel_Timeline::DrawAxis_5AE770()
     char buf[100];
     if (b->render_area_20->Lock_45FD90("tpnl_tml::draw_axis", 1)) {
         b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19, line_140);
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + field_1a0 + 0x19, line_140);
-        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + field_1a0 + 0x15,
-                                     v->GetX_47DA00() + field_19c + 0x22, v->GetCurrentPanel_49F620() + field_1a0 + 0x19, f->line_141);
+                                     v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19, line_140);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + 0x19,
+                                     v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + height_1a0 + 0x19, line_140);
+        b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + height_1a0 + 0x15,
+                                     v->GetX_47DA00() + width_19c + 0x22, v->GetCurrentPanel_49F620() + height_1a0 + 0x19, f->line_141);
         b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x19,
-                                     v->GetX_47DA00() + 0x27, v->GetCurrentPanel_49F620() + field_1a0 + 0x19, f->line_141);
+                                     v->GetX_47DA00() + 0x27, v->GetCurrentPanel_49F620() + height_1a0 + 0x19, f->line_141);
         b->render_area_20->FillRect_461490(v->GetX_47DA00() + 0xa, v->GetCurrentPanel_49F620() + 0x19,
                                      v->GetX_47DA00() + 0x23, v->GetCurrentPanel_49F620() + 0x1a, f->line_141);
         b->render_area_20->Unlock_45FE10("tpnl_tml::draw_axis");
@@ -895,13 +895,13 @@ void TRIBE_Panel_Timeline::DrawAxis_5AE770()
         void* old = SelectObject(b->render_area_20->DC_38, f->font_100);
         if (Hook_4A2140(0x2c57, buf, 100)) {
             int x = v->GetX_47DA00() + 8;
-            int y = v->GetCurrentPanel_49F620() + field_1a0 + 0x1d;
+            int y = v->GetCurrentPanel_49F620() + height_1a0 + 0x1d;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
         if (Hook_4A2140(0x2c56, buf, 100)) {
             int x = v->GetX_47DA00() + 8;
-            int y = v->GetCurrentPanel_49F620() + field_1a0 + 0x2c;
+            int y = v->GetCurrentPanel_49F620() + height_1a0 + 0x2c;
             SetTextColor(b->render_area_20->DC_38, text_color_144);
             TextOutA(b->render_area_20->DC_38, x, y, buf, strlen(buf));
         }
@@ -1089,7 +1089,7 @@ void TRIBE_Panel_Timeline::FillColumns_5AEE00()
     int i = 0;
     int col = 0;
     for (; i < max_1b0; i++) {
-        if (col >= field_1cc)
+        if (col >= cols_1cc)
             break;
         int any = 0;
         for (int p = 1; p < lastPlayer_1c8; p++) {
@@ -1146,7 +1146,7 @@ void TRIBE_Panel_Timeline::FillColumn_5AF080(int entry, int col, int first)
     }
     if (total > field_1b4) {
         field_1b4 = total;
-        field_1b8 = entry;
+        entry_1b8 = entry;
     }
     for (p = 1; p < lastPlayer_1c8; p++) {
         int ix = (p - 1) * cols_1d8 + col;
@@ -1786,10 +1786,10 @@ void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
                 int dy = m->rec_00->f08 ? -2 : 5;
                 SetTextColor(b->render_area_20->DC_38, text_color_144);
                 int x = m->x_08 - strlen(m->text_40) / 2 * line_h_104 + dy;
-                int y = b->GetY_49F620() + field_1a0 + 0x1d;
+                int y = b->GetY_49F620() + height_1a0 + 0x1d;
                 if (x > 0xb0) {
                     TextOutA(b->render_area_20->DC_38, x, y, m->text_40, strlen(m->text_40));
-                    int y2 = b->GetY_49F620() + field_1a0 + 0x2c;
+                    int y2 = b->GetY_49F620() + height_1a0 + 0x2c;
                     TextOutA(b->render_area_20->DC_38, x, y2, m->text_78, strlen(m->text_78));
                 }
             }
@@ -1834,14 +1834,14 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
     }
     lastPlayer_1c8 = T5AEE00W()->player_count_48;
     field_1b4 = 0;
-    field_1b8 = 0;
+    entry_1b8 = 0;
     int w = b->GetWidth_5C07A0() - 0x3d;
     left_18c = b->GetX_47DA00() + 0x28;
     top_190 = b->GetY_49F620() + 0x1a;
-    field_19c = b->GetWidth_5C07A0() - 0x37;
-    field_1a0 = b->GetHeight_5C05A0() - 0x62;
-    bottom_198 = field_1a0 - 5;
-    right_194 = field_19c - 6;
+    width_19c = b->GetWidth_5C07A0() - 0x37;
+    height_1a0 = b->GetHeight_5C05A0() - 0x62;
+    bottom_198 = height_1a0 - 5;
+    right_194 = width_19c - 6;
     max_1b0 = 0;
     for (int k = 1; k < lastPlayer_1c8; k++) {
         int n = ((TPanel*)((TRIBE_Player*)T5AEE00W()->players_4c[k])->res_1674)->GetY_49F620();
@@ -1865,7 +1865,7 @@ void TRIBE_Panel_Timeline::Rebuild_5B0530()
     }
     cols_1d8 = steps_1ac;
     count_1dc = (lastPlayer_1c8 - 1) * steps_1ac;
-    field_1cc = cols_1d8;
+    cols_1cc = cols_1d8;
     items_1e0 = (S5B0910**)new_5F8F60(count_1dc * 4);
     for (int m = 0; m < count_1dc; m++)
         items_1e0[m] = new S5B0910;

@@ -235,8 +235,8 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
     if (!g_game_6645c4->field_200)
         g_game_6645c4->Hook_421EC0();
     if (field_7f8 == 1) {
-        if (field_7f0) {
-            if (timeGetTime() - field_7f0 >= 10000) {
+        if (time_7f0) {
+            if (timeGetTime() - time_7f0 >= 10000) {
                 T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
                 if (dd->field_3d == 2 || dd->field_3c == 1) {
                     field_7f8 = 2;
@@ -253,19 +253,19 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
                 }
             }
         } else {
-            field_7f0 = timeGetTime();
+            time_7f0 = timeGetTime();
         }
     } else if (field_7f8 == 2) {
         if (FadeStep_4D6E50()) {
             field_7f8 = 4;
-            field_7f4 = 0;
+            time_7f4 = 0;
             SetRedraw_20(1);
             slot_21();
             ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
         }
     } else if (field_7f8 == 4) {
-        if (!field_7f4) {
-            field_7f4 = timeGetTime();
+        if (!time_7f4) {
+            time_7f4 = timeGetTime();
         } else {
             timeGetTime();
             field_7f8 = 5;
@@ -281,19 +281,19 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
                                  (PaletteEntry*)pal_7fc, 0xff, -1);
             } else {
                 field_7f8 = 1;
-                field_7f0 = timeGetTime();
+                time_7f0 = timeGetTime();
             }
         }
     } else if (field_7f8 == 5) {
         if (FadeStep_4D6E50()) {
             field_7f8 = 1;
-            field_7f0 = timeGetTime();
+            time_7f0 = timeGetTime();
         }
     }
     TSound_Driver* snd = g_game_6645c4->soundManager_90;
     if (snd && !snd->IsPlaying_5217F0(music_c24))
         snd->Play_5215F0(music_c24);
-    if (!field_c20 && !((TRIBE_Panel_Credits*)credits_7e4)->timerGate_1a8)
+    if (!code_c20 && !((TRIBE_Panel_Credits*)credits_7e4)->timerGate_1a8)
         return M_4A1160();
     Exit_4D6810();
     return 1;
@@ -346,7 +346,7 @@ int TRIBE_Screen_Credits::Notify_4D67D0(TPanel* who, int code, int a3, int a4)
 {
     if (who && who == credits_7e4 && code == 1)
     {
-        field_c20 = code;
+        code_c20 = code;
         return code;
     }
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);

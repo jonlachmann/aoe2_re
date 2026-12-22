@@ -162,7 +162,7 @@ public:
     int field_10e8;
     unsigned int field_10ec;
     char pad_10f0[0x12d0 - 0x10f0];
-    unsigned long field_12d0;
+    unsigned long time_12d0;
     char pad_12d4[0x12d8 - 0x12d4];
     unsigned short field_12d8;
     char pad_12da[0x1344 - 0x12da];
@@ -2369,13 +2369,13 @@ int S426740::StartTurn_426740(unsigned int arg)
                     Kick_42F940(i);
             }
         }
-        unsigned long t = field_12d0;
+        unsigned long t = time_12d0;
         if (last > t)
             t = last;
         unsigned long dt = now2 - t;
         if (dt > 40000) {
             PingIdlePlayers_427410(1);
-            field_12d0 = timeGetTime();
+            time_12d0 = timeGetTime();
         }
         field_15f8->M_438820();
         if (field_2070 && !field_206c && field_10c8 > 7
@@ -2751,7 +2751,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
                         SetHostOptions_42FAE0(h.data + 0x20c, hostOptionsSize_2010);
                     PostNotify_428460(0x17ae);
                 }
-                turn_10c8 = field_1e3c;
+                turn_10c8 = turn_1e3c;
                 field_10dc = field_1e6c;
                 SetSelfId_429650();
                 if (field_200c) {
@@ -2879,7 +2879,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
                 field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
-                if (field_20f4 == 0)
+                if (turn_20f4 == 0)
                     turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_last_recv_time_772a80 = timeGetTime();
@@ -2944,7 +2944,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
                 field_47c0 = field_47c0 < 200 ? field_47c0 : 200;
                 field_47c0 = (field_47c0 + 5) / 10;
                 pkt.a += (unsigned char)field_47c0;
-                if (field_20f4 == 0)
+                if (turn_20f4 == 0)
                     turnTiming_15f8->SetPlayerSpeed_438550(me_10e0, pkt.b, pkt.a);
             }
             g_last_recv_time_772a80 = timeGetTime();
@@ -2953,7 +2953,7 @@ int TCommunications_Handler::HandleMessage_427600(unsigned long size, char* buf,
             TxMessage_42BAF0(0, 0x44, (int)&pkt, 12, 0);
         }
         ((LL5_427600)sub_4378C0)(log_160c, 7, "RX PONG P#%d (Elapsed=%d msec)", p, el);
-        if (field_20f4)
+        if (turn_20f4)
             return 1;
         turnTiming_15f8->SetLatency_438590(p, el);
         return 1;
@@ -3069,7 +3069,7 @@ int TCommunications_Handler::EvaluatePlayerMessage_4284B0(unsigned long size, in
         break;
     }
     case 'D':
-        if (!field_20f4)
+        if (!turn_20f4)
             turnTiming_15f8->SetPlayerSpeed_438550(player, data[9], data[8]);
         if ((programState_1e38 < 5 || turn_10c8 < 6) && *(unsigned int*)(data + 4) < turn_10c8) {
             ((Log4Fn_4284B0)sub_4378C0)(g_debug_log_669558, "+++REGRESSION WARNING, Current=%d  ExecuteOnTurn=%d",
@@ -3691,7 +3691,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
             && !Lost_429A50(this) && g_game_6645c4->world_41C
             && !g_game_6645c4->world_41C->game_state_29 && (scr = g_game_6645c4->screen_game_149c) != 0 && !field_4764) {
             field_4764 = 1;
-            field_4734 = turn_10c8;
+            turn_4734 = turn_10c8;
             g_game_6645c4->UnregisterPanels_5B1560(0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
             closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
@@ -3736,7 +3736,7 @@ void TCommunications_Handler::HandleSystemMessage_429A50(unsigned long size, cha
                 && !g_game_6645c4->world_41C->game_state_29 && (scr = g_game_6645c4->screen_game_149c) != 0
                 && !field_4764) {
                 field_4764 = 1;
-                field_4734 = turn_10c8;
+                turn_4734 = turn_10c8;
                 g_game_6645c4->UnregisterPanels_5B1560(0);
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
                 closeDlg_206c = (char*)new T45B600Dlg(scr, 1, 0, 0);
@@ -4807,12 +4807,12 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_20 = 0;
         cmdTurnOffset_1e70 = 2;
         turn_10c8 = 4;
-        field_1e3c = 4;
+        turn_1e3c = 4;
         sharedDirty_1e30 = 0;
         field_14ac = 0;
         me_10e0 = 0;
         field_20bc = 0;
-        field_20f4 = 0;
+        turn_20f4 = 0;
         field_10dc = 0x32;
         multiplayer_10e4 = 0;
         field_128c = 0;
@@ -4916,12 +4916,12 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         field_20 = 0;
         cmdTurnOffset_1e70 = 2;
         turn_10c8 = 4;
-        field_1e3c = 4;
+        turn_1e3c = 4;
         sharedDirty_1e30 = 0;
         field_14ac = 0;
         me_10e0 = 0;
         field_20bc = 0;
-        field_20f4 = 0;
+        turn_20f4 = 0;
         field_10dc = 0x32;
         multiplayer_10e4 = 0;
         field_128c = 0;
@@ -4962,7 +4962,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         CoCreateGuid(block_1ff0);
         ClearRecvWindow_4308C0();
         me_10e0 = 1;
-        field_4734 = 0;
+        turn_4734 = 0;
         playerState_1fb4[1] = 2;
         break;
     case 4:
@@ -5001,10 +5001,10 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         programState_1e38 = 3;
         cmdTurnOffset_1e70 = 2;
         turn_10c8 = 4;
-        field_1e3c = 4;
+        turn_1e3c = 4;
         me_10e0 = 0;
         g_dp_player_id_665348 = 0;
-        field_20f4 = 0;
+        turn_20f4 = 0;
         ClearSerials_42AE00();
         field_200c = 0;
         shuttingDown_12a8 = 0;
@@ -5027,7 +5027,7 @@ int TCommunications_Handler::UnlinkLevel_42C2A0()
         programState_1e38 = 3;
         cmdTurnOffset_1e70 = 2;
         turn_10c8 = 4;
-        field_1e3c = 4;
+        turn_1e3c = 4;
         hostPlayer_2008 = 0;
         field_20 = 0;
         CloseSession_42F820();
@@ -5827,7 +5827,7 @@ long TCommunications_Handler::HostSession_42E730(int a1, int a2, int a3)
     this->field_20 = 0;
     cmdTurnOffset_1e70 = 2;
     turn_10c8 = 4;
-    this->field_1e3c = 4;
+    this->turn_1e3c = 4;
     chatLog_18->ClearLines_422D00();
     long hr = CreateDirectPlay_42E650();
     errors_1604->ReportError_424C20(hr, "DPCreateConv");
@@ -6677,7 +6677,7 @@ void TCommunications_Handler::SendRecvAck_430170(int force)
             return;
         }
     }
-    if (recvPos_17f8 - field_1820 <= 0x800 && !force)
+    if (recvPos_17f8 - recv_pos_1820 <= 0x800 && !force)
         return;
     buf[0] = 0x5e;
     buf[1] = 0x30;
@@ -6687,7 +6687,7 @@ void TCommunications_Handler::SendRecvAck_430170(int force)
     field_1bbc = 0;
     ((Log6Fn_430170)sub_4378C0)(log_160c, 3, "Sending ACK at Pos %ld - Recv Rate %ld - mAnyRecvFileErrors %d",
                                 *(int*)(buf + 4), *(int*)(buf + 8), field_1bb4);
-    field_1820 = recvPos_17f8;
+    recv_pos_1820 = recvPos_17f8;
     time_17ec = timeGetTime();
 }
 #endif
@@ -6787,7 +6787,7 @@ void TCommunications_Handler::WriteRecvBlock_4302F0(void* msg)
         if (strcmpi_5FF460(src, dst))
             ((T4302F0Store*)g_saved_game_list_66450c)->Delete_439A70(text_26cc);
         if (n != -1) {
-            saveChecksum_20f8 = this->f_17f0;
+            saveChecksum_20f8 = this->save_checksum_17f0;
             SaveMultiplayerGameHeader_4322F0(path, 0);
             return;
         }
@@ -6990,7 +6990,7 @@ void TCommunications_Handler::RecvFileAnnounce_430B20(char* msg, int from)
     strcpy((char*)this + 0x1654, a->name_2);
     recvSize_17e8 = a->size_19c;
     recvPos_17f8 = 0;
-    field_1820 = 0;
+    recv_pos_1820 = 0;
     F430B20(int, 0x17f4) = a->kind_194;
     field_1bbc = 0;
     if (a->kind_194 == 1)
@@ -7036,9 +7036,9 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
     case 2:
         field_1be8 += sendSize_1a54 - array_1a8c[p];
         array_1ab4[p] = 4;
-        if (field_1a60 == 2)
+        if (kind_1a60 == 2)
             array_267C[FindPlayer_430F40(from)] = 0;
-        else if (field_1a60 == 1)
+        else if (kind_1a60 == 1)
             array_267C[FindPlayer_430F40(from)] = 0;
         ((Log5sFn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Received FILEACK_EXISTS from player %i - %s", p, text_18c0);
         break;
@@ -7047,9 +7047,9 @@ int TCommunications_Handler::HandleFileAck_430F40(char* msg, int from, int a3)
         if (array_1ab4[p] != 6)
             ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "ERROR: Got FILEACK_DONE when not waiting for done from player %i", p);
         array_1ab4[p] = 4;
-        if (field_1a60 == 2)
+        if (kind_1a60 == 2)
             array_267C[FindPlayer_430F40(from)] = 0;
-        else if (field_1a60 == 1)
+        else if (kind_1a60 == 1)
             array_267C[FindPlayer_430F40(from)] = 0;
         ((Log4Fn_430F40)sub_4378C0)(log_160c, 3, "Received FILEACK_DONE from player %i", p);
         return 1;
@@ -7120,7 +7120,7 @@ int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int
         array_1c40[player] = 0;
         array_1ab4[player] = 5;
         array_1a8c[player] = 0;
-        field_1a60 = kind;
+        kind_1a60 = kind;
         pkt.kind_194 = kind;
         if (kind == 1)
         {
@@ -7150,7 +7150,7 @@ int TCommunications_Handler::SendFileAnnounce_4312B0(int player, char* name, int
         fh = ((Open2_4312B0)sub_5FDCD4)(path, 0x8002);
         if (fh != -1)
         {
-            field_1a60 = kind;
+            kind_1a60 = kind;
             pkt.kind_194 = kind;
             pkt.type_0 = 0x23;
             pkt.sub_1 = 1;
@@ -7345,7 +7345,7 @@ int C66451C_431960::FileTransferTick_431960()
         if (array_1ab4[p] == 5 && announce) {
             Pkt4312B0 pkt;
             char path[0x104];
-            pkt.kind_194 = field_1a60;
+            pkt.kind_194 = kind_1a60;
             pkt.type_0 = 0x23;
             pkt.sub_1 = 1;
             strcpy(pkt.name_2, text_18c0);
@@ -7618,7 +7618,7 @@ void TCommunications_Handler::M_4321B0()
 MATCH_FUNC(0x4322F0)
 void TCommunications_Handler::SaveMultiplayerGameHeader_4322F0(char* name, int valid)
 {
-    field_20f4 = turn_10c8;
+    turn_20f4 = turn_10c8;
     if (valid)
         FillSaveHeader_432470((S26B0SaveHdr*)block_26b0);
     field_26c4 = 1;

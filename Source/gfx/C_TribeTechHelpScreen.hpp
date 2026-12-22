@@ -252,7 +252,7 @@ public:
     TTechRow* rows_804;           // +0x804
     TPanel* panel_808;                  // +0x808 the panel to return to
     C_cluster_5942E0* tech_80c;   // +0x80C tech tree data
-    C_cluster_5942E0* f810;                     // +0x810
+    C_cluster_5942E0* tech_810;                     // +0x810
     TTechPlayer* player_814;      // +0x814
     int civ_818;                  // +0x818
     TTechNodeA* headA_81c;        // +0x81C
@@ -294,7 +294,7 @@ public:
     int fe18;                     // +0xE18 hovered item
     int fe1c;                     // +0xE1C
     int fe20;                     // +0xE20 hover popup armed
-    unsigned long fe24;           // +0xE24 hover start time
+    unsigned long time_e24;           // +0xE24 hover start time
     int fe28;                     // +0xE28
     int fe2c;                     // +0xE2C popup width
     int fe30;                     // +0xE30 popup height
