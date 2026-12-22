@@ -1,8 +1,8 @@
 # 5_start_game_to_match
 
-2549 functions called (1955 first seen in this phase): 2182 matched, 96 left to match (91 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
+2549 functions called (1955 first seen in this phase): 2183 matched, 95 left to match (90 of them WIP), 271 CRT/library. `#` is first-entry order within the phase; `count` is entries during it.
 
-## Left to match (96)
+## Left to match (95)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -38,7 +38,6 @@
 | 1026 | `sub_480C20` | 20736 | WIP | 5_start_game_to_match | RGE_Map::PlaceUnits_480C20 |
 | 1027 | `sub_47A080` | 5902 | WIP | 5_start_game_to_match | RGE_Master_Moving_Object::CheckPlacement_47A080 |
 | 1062 | `sub_52CB90` | 12 | WIP | 5_start_game_to_match | U_52CB90::U_52CB90 |
-| 1079 | `sub_47CDF0` | 28 | WIP | 5_start_game_to_match | RGE_Map::AddExtent_47CDF0 |
 | 1086 | `sub_411D20` | 77 | WIP | 5_start_game_to_match | C_cluster_411D20::C_cluster_411D20 |
 | 1101 | `sub_52B110` | 802 | WIP | 5_start_game_to_match | RGE_Static_Object::Unexplore_52B110 |
 | 1113 | `sub_531470` | 3 | WIP | 5_start_game_to_match | TRIBE_Building_Object::M_531470 |
@@ -103,7 +102,7 @@
 | 2531 | `sub_534940` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LaunchProjectile_534940 |
 | 2536 | `sub_536450` | 1 | WIP | 5_start_game_to_match | TRIBE_Building_Object::LineOfSight_536450 |
 
-## Matched (2182)
+## Matched (2183)
 
 | # | function | count | status | first seen in | name |
 |---|---|---|---|---|---|
@@ -999,6 +998,7 @@
 | 1076 | `sub_52EA20` | 26 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::Reveal_52EA20 |
 | 1077 | `sub_5DE120` | 90 | MATCH | 5_start_game_to_match | VisGrid::ExploreRect_5DE120 |
 | 1078 | `sub_47C990` | 14 | MATCH | 5_start_game_to_match | RGE_Map::Place_47C990 |
+| 1079 | `sub_47CDF0` | 28 | MATCH | 5_start_game_to_match | RGE_Map::AddExtent_47CDF0 |
 | 1080 | `sub_47D1C0` | 12 | MATCH | 5_start_game_to_match | RGE_Map::AddPair_47D1C0 |
 | 1081 | `sub_533510` | 155 | MATCH | 5_start_game_to_match | TRIBE_Building_Object::Make_533510 |
 | 1082 | `sub_545050` | 155 | MATCH | 5_start_game_to_match | C_vt6289FC::Init_545050 |
