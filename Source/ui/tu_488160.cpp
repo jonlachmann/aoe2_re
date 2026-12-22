@@ -538,6 +538,8 @@ static inline int NearGroup488930(RGE_Unit_Group* t) { return t->nearest_B8->gro
 // accessors (accgreedy).
 static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
 static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
+// 2026-12-22 wave 7 (224 -> 212): the permuter's fp1 slot pointer declared after the new order node, right
+// before AddPath (declmove sweep; still not in the original, which reloads ORD->kind_0c).
 #undef ORD
 #undef POS
 #endif
@@ -948,7 +950,6 @@ int RGE_Unit_Group::M_488930(int a, int b)
             }
         }
         if (ORD->field_1c == 2) {
-            int* fp1 = &ORD->kind_0c;
             RGE_Player* player = nearest_B8->owner_0c;
             if (a == 1 && !player->M_4AB200(field_B4)) {
                 slot_31();
@@ -971,6 +972,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
             TUGOrder* no = new TUGOrder;
             if (!no)
                 goto fail_ret0;
+            int* fp1 = &ORD->kind_0c;
             TUGPath_488930* np = (TUGPath_488930*)World()->AddPath_5EACE0();
             if (!np) {
                 delete no;
