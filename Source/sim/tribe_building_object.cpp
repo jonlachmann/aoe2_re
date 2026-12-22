@@ -1981,7 +1981,9 @@ void TRIBE_Building_Object::Delete_52F300()
 // early `return 0` (43): no.
 // 2026-12-22 wave 7: `float frac = 0.0f;` with no else (the zero store is not sunk into the else
 // edge: 5), the init after SelectRemove (7), a function-scope t, braces/`0` literal/unsigned test: 3.
-WIP_FUNC(0x52F320)
+// 2026-12-22 wave 8: MATCH with the clamp after the if/else (the zero arm's clamp test is
+// jump-threaded away, which puts the zero block out of line after the +0x21D block).
+MATCH_FUNC(0x52F320)
 void TRIBE_Building_Object::Cancel_52F320()
 {
     float frac;
@@ -1991,10 +1993,10 @@ void TRIBE_Building_Object::Cancel_52F320()
     if ((unsigned char)object_state_48 < 2 && hp_30 >= 1.0f) {
         float t = (float)((TRIBE_Master_Building_Object*)master_08)->train_time_17e;
         frac = (t - build_218) / t;
-        if (frac > 1.0f)
-            frac = 1.0f;
     } else
         frac = 0.0f;
+    if (frac > 1.0f)
+        frac = 1.0f;
     if (field_21D && hp_30 > 0.0f)
         frac = 1.0f;
     if (frac > 0.0f) {
