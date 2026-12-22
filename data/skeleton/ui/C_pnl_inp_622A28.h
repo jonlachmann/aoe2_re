@@ -11,9 +11,9 @@ public:
     virtual void slot_000();  // slot +0x000: sub_4B4610 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_003();  // slot +0x00C: sub_4BA410 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_003();  // slot +0x00C: sub_4BA410 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_004();  // slot +0x010: sub_4A0780 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_005();  // slot +0x014: sub_4BBCE0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_005();  // slot +0x014: sub_4BBCE0 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_007();  // slot +0x01C: sub_4A0890 [matched] — Source/ui/tpanel.cpp
     virtual void slot_008();  // slot +0x020: sub_4A08C0 [matched] — Source/ui/tpanel.cpp
@@ -45,7 +45,7 @@ public:
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/tpanel.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_036();  // slot +0x090: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_037();  // slot +0x094: sub_4BCE20 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_037();  // slot +0x094: sub_4BCE20 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_039();  // slot +0x09C: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_040();  // slot +0x0A0: sub_407C10 [matched] — Source/app/rge_action_object.cpp
@@ -57,7 +57,7 @@ public:
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_047();  // slot +0x0BC: sub_4B4B00 [matched] — Source/ui/pnl_inp.cpp
     virtual void slot_048();  // slot +0x0C0: sub_4B48B0 [matched] — Source/ui/pnl_inp.cpp
-    virtual void slot_049();  // slot +0x0C4: sub_4BC0B0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_049();  // slot +0x0C4: sub_4BC0B0 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_052();  // slot +0x0D0: sub_4B4820 [matched] — Source/ui/pnl_inp.cpp
@@ -70,16 +70,16 @@ public:
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
     virtual void slot_061();  // slot +0x0F4: sub_408050 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_062();  // slot +0x0F8: sub_4BADD0 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_063();  // slot +0x0FC: sub_4BA5C0 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_064();  // slot +0x100: sub_4BAF60 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_065();  // slot +0x104: sub_4BAF10 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_067();  // slot +0x10C: sub_4BBC20 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_062();  // slot +0x0F8: sub_4BADD0 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_063();  // slot +0x0FC: sub_4BA5C0 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_064();  // slot +0x100: sub_4BAF60 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_065();  // slot +0x104: sub_4BAF10 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_067();  // slot +0x10C: sub_4BBC20 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/pnl_inp.cpp
-    virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/pnl_txt.cpp
+    virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_072();  // slot +0x120: sub_4BD5F0 [matched] — Source/ui/C_pnl_inp.cpp
     virtual void slot_073();  // slot +0x124: sub_4B5190 [matched] — Source/ui/pnl_inp.cpp
 };

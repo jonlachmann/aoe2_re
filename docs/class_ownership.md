@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 287 have split owner files.
+- 531 classes in the map; 286 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -84,7 +84,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62AAE0` | game | 0x62AAE0 | Source/sim/tribe_command.cpp | Source/game/rge_command.cpp | 8/8 |
 | `C_TribePopUpHelp` | gfx | 0x620274 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp | 62/62 |
 | `C_TribeTechHelpScreen` | gfx | 0x620090 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/ui/panel_ez.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 92/92 |
-| `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/C_vt62D080.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/engine-late/view.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/pnl_btn.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
+| `C_cluster_443970` | gfx | — | Source/ui/tu_4B9D20.cpp | Source/engine-late/C_vt62D080.cpp, Source/engine-late/tribe_diamond_map.cpp, Source/engine-late/view.cpp, Source/gfx/diam_map.cpp, Source/gfx/tribetechhelpscreen.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tpnl_obj.cpp, Source/sim/tpnl_per.cpp, Source/sim/tpnl_tim.cpp, Source/sim/tpnl_tml.cpp, Source/sim/tribe_panel_inven.cpp, Source/sim/tu_5C3170.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_msg.cpp, Source/ui/pnl_btn.cpp, Source/ui/pnl_edit.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_pic.cpp, Source/ui/pnl_scbr.cpp, Source/ui/pnl_txt.cpp, Source/ui/scr_cred.cpp, Source/ui/tpanel.cpp, Source/ui/tscrollbuttonpanel.cpp, Source/ui/tu_4CC540.cpp | 29/29 |
 | `C_cluster_443B00` | gfx | — | Source/gfx/diam_map.cpp | Source/ui/pnl_scbr.cpp, Source/ui/tpanel.cpp | 3/3 |
 | `C_cluster_456360` | gfx | — | Source/gfx/tribetechhelpscreen.cpp | Source/sim/tu_551480.cpp | 2/2 |
 | `C_cluster_46A700` | gfx | — | Source/gfx/rge_unit_group.cpp | Source/ui/tu_488160.cpp | 2/2 |
@@ -229,7 +229,6 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4AD450` | ui | — | Source/ui/rge_player.cpp | Source/sim/tribe_player.cpp | 2/2 |
 | `C_cluster_4B2730` | ui | — | Source/ui/C_cluster_4B2730.cpp | Source/ui/C_pnl_lst.cpp | 2/2 |
 | `C_cluster_4B4550` | ui | — | Source/ui/pnl_edit.cpp | Source/ui/C_cluster_4B4550.cpp | 2/2 |
-| `C_cluster_4BAE20` | ui | — | Source/ui/C_cluster_4BAE20.cpp | Source/ui/C_pnl_lst.cpp | 3/3 |
 | `C_cluster_4BE550` | ui | — | Source/ui/tu_4BE0F0.cpp | Source/ui/tribe_screen_campaign_game.cpp | 2/2 |
 | `C_cluster_4BE650` | ui | — | Source/engine-late/tribe_world.cpp | Source/sim/tu_551480.cpp, Source/ui/tu_4BE0F0.cpp | 4/4 |
 | `C_cluster_4BF6B0` | ui | — | Source/ui/rge_random_map_module.cpp | Source/ui/rge_rmm_elevation_generator.cpp, Source/ui/rge_rmm_object_generator.cpp | 6/6 |
@@ -240,14 +239,14 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_pnl_btn` | ui | 0x6224E4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp | 63/63 |
 | `C_pnl_btn` | ui | 0x622838 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
 | `C_pnl_edit` | ui | 0x622934 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/pnl_edit.cpp | 66/66 |
-| `C_pnl_inp` | ui | 0x622A28 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/pnl_inp.cpp | 74/74 |
-| `C_pnl_lst` | ui | 0x622B50 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_panel_inven.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_scbr.cpp, Source/ui/scr_cred.cpp | 87/87 |
+| `C_pnl_inp` | ui | 0x622A28 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_txt.cpp | 74/74 |
+| `C_pnl_lst` | ui | 0x622B50 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tribe_panel_inven.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_lst.cpp, Source/ui/pnl_scbr.cpp, Source/ui/pnl_txt.cpp, Source/ui/scr_cred.cpp | 87/87 |
 | `C_pnl_msg` | ui | 0x622C74 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_cluster_4B7720.cpp, Source/ui/C_pnl_msg.cpp | 63/63 |
 | `C_pnl_pic` | ui | 0x622D6C | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/pnl_pic.cpp | 61/61 |
 | `C_pnl_scbr` | ui | 0x622E60 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/pnl_scbr.cpp | 62/62 |
-| `C_pnl_txt` | ui | 0x623318 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/C_pnl_txt.cpp, Source/ui/pnl_inp.cpp | 73/73 |
+| `C_pnl_txt` | ui | 0x623318 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_txt.cpp | 73/73 |
 | `C_scr_ach` | ui | 0x623F24 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_ach.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
-| `C_scr_cred` | ui | 0x624770 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/C_pnl_lst.cpp, Source/ui/pnl_inp.cpp, Source/ui/scr_cred.cpp | 74/74 |
+| `C_scr_cred` | ui | 0x624770 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_pnl_inp.cpp, Source/ui/pnl_inp.cpp, Source/ui/pnl_txt.cpp, Source/ui/scr_cred.cpp | 74/74 |
 | `C_scr_game` | ui | 0x624914 | Source/ui/panel_ez.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/C_scr_game.cpp, Source/ui/scr_sed.cpp, Source/ui/tpanel.cpp, Source/ui/tribe_dialog_about.cpp | 88/88 |
 | `C_scr_sed` | ui | 0x626338 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_sed.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tscreenpanel.cpp | 89/89 |
 | `C_scr_vc` | ui | 0x626B28 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/game/rge_combat_object.cpp, Source/game/tlocaladdresslist.cpp, Source/sim/tu_5C5330.cpp, Source/ui/panel_ez.cpp, Source/ui/scr_vc.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tscreenpanel.cpp | 88/88 |

@@ -6,6 +6,6 @@
 
 class C_cluster_4BA190 {
 public:
-    void method_000();  // sub_4BA190 [matched] — Source/ui/C_pnl_lst.cpp
-    void method_001();  // sub_4BA310 [matched] — Source/ui/C_pnl_lst.cpp
+    void method_000();  // sub_4BA190 [matched] — Source/ui/pnl_txt.cpp
+    void method_001();  // sub_4BA310 [matched] — Source/ui/pnl_txt.cpp
 };

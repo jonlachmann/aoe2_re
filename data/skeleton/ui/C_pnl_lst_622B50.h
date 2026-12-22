@@ -13,9 +13,9 @@ public:
     virtual void slot_000();  // slot +0x000: sub_4B59D0 [matched] — Source/ui/pnl_lst.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_003();  // slot +0x00C: sub_4BA410 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_003();  // slot +0x00C: sub_4BA410 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_004();  // slot +0x010: sub_4A0780 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_005();  // slot +0x014: sub_4BBCE0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_005();  // slot +0x014: sub_4BBCE0 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_006();  // slot +0x018: sub_4A07E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_007();  // slot +0x01C: sub_4A0890 [matched] — Source/ui/tpanel.cpp
     virtual void slot_008();  // slot +0x020: sub_4A08C0 [matched] — Source/ui/tpanel.cpp
@@ -71,25 +71,25 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_4BAE20 [matched] — Source/ui/C_pnl_lst.cpp
-    virtual void slot_062();  // slot +0x0F8: sub_4BADD0 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_063();  // slot +0x0FC: sub_4BA5C0 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_064();  // slot +0x100: sub_4BAF60 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_065();  // slot +0x104: sub_4BAF10 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_4BAE20 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_062();  // slot +0x0F8: sub_4BADD0 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_063();  // slot +0x0FC: sub_4BA5C0 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_064();  // slot +0x100: sub_4BAF60 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_065();  // slot +0x104: sub_4BAF10 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_066();  // slot +0x108: sub_4BAE80 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_067();  // slot +0x10C: sub_4B5A10 [matched] — Source/ui/pnl_lst.cpp
     virtual void slot_068();  // slot +0x110: sub_4B4600 [matched] — Source/ui/pnl_inp.cpp
-    virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/C_pnl_inp.cpp
-    virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/C_pnl_inp.cpp
+    virtual void slot_069();  // slot +0x114: sub_4BC750 [wip] — Source/ui/pnl_txt.cpp
+    virtual void slot_070();  // slot +0x118: sub_4BD030 [matched] — Source/ui/pnl_txt.cpp
+    virtual void slot_071();  // slot +0x11C: sub_4BD4B0 [matched] — Source/ui/pnl_txt.cpp
     virtual void slot_072();  // slot +0x120: sub_4BD5F0 [matched] — Source/ui/C_pnl_inp.cpp
     void method_000();  // sub_4B5690 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_inp.cpp
     void method_001();  // sub_4B6840 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_lst.cpp
-    void method_002();  // sub_4BBD30 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
-    void method_003();  // sub_4BBF20 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
-    void method_004();  // sub_4BCE70 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
-    void method_005();  // sub_4BCEB0 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
-    void method_006();  // sub_4BCF50 [matched]: same object, connected by this-edge call sites — Source/ui/C_pnl_lst.cpp
+    void method_002();  // sub_4BBD30 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_txt.cpp
+    void method_003();  // sub_4BBF20 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_txt.cpp
+    void method_004();  // sub_4BCE70 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_txt.cpp
+    void method_005();  // sub_4BCEB0 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_txt.cpp
+    void method_006();  // sub_4BCF50 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_txt.cpp
     void method_007();  // sub_4D6A50 [matched]: same object, connected by this-edge call sites — Source/ui/scr_cred.cpp
     void method_008();  // sub_4A1C70 [matched]: same object, connected by this-edge call sites — Source/ui/tpanel.cpp
     void method_009();  // sub_4A1D50 [matched]: same object, connected by this-edge call sites — Source/ui/tpanel.cpp

@@ -8261,6 +8261,20 @@
    "0x4BD7C0",
    "0x4BD7E0",
    "0x4BD830"
+  ],
+  "path": "Source/ui/pnl_txt.cpp",
+  "path_name": "stem",
+  "path_left": [
+   "0x4BD5E0",
+   "0x4BD5F0",
+   "0x4BD680",
+   "0x4BD6A0",
+   "0x4BD710",
+   "0x4BD760",
+   "0x4BD7A0",
+   "0x4BD7C0",
+   "0x4BD7E0",
+   "0x4BD830"
   ]
  },
  "TU140": {

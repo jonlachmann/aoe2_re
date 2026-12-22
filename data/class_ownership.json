@@ -2217,8 +2217,9 @@
     "Source/app/rge_action_object.cpp": 12,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
-    "Source/ui/C_pnl_inp.cpp": 15,
+    "Source/ui/C_pnl_inp.cpp": 2,
     "Source/ui/pnl_inp.cpp": 8,
+    "Source/ui/pnl_txt.cpp": 13,
     "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
@@ -2226,7 +2227,8 @@
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_inp.cpp",
-    "Source/ui/pnl_inp.cpp"
+    "Source/ui/pnl_inp.cpp",
+    "Source/ui/pnl_txt.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2246,11 +2248,11 @@
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tribe_panel_inven.cpp": 1,
-    "Source/ui/C_pnl_inp.cpp": 11,
-    "Source/ui/C_pnl_lst.cpp": 6,
+    "Source/ui/C_pnl_inp.cpp": 1,
     "Source/ui/pnl_inp.cpp": 2,
     "Source/ui/pnl_lst.cpp": 17,
     "Source/ui/pnl_scbr.cpp": 1,
+    "Source/ui/pnl_txt.cpp": 16,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 36
    },
@@ -2260,10 +2262,10 @@
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tribe_panel_inven.cpp",
     "Source/ui/C_pnl_inp.cpp",
-    "Source/ui/C_pnl_lst.cpp",
     "Source/ui/pnl_inp.cpp",
     "Source/ui/pnl_lst.cpp",
     "Source/ui/pnl_scbr.cpp",
+    "Source/ui/pnl_txt.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -2451,10 +2453,9 @@
     "Source/app/rge_action_object.cpp": 12,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
-    "Source/ui/C_pnl_inp.cpp": 15,
-    "Source/ui/C_pnl_lst.cpp": 2,
-    "Source/ui/C_pnl_txt.cpp": 2,
+    "Source/ui/C_pnl_inp.cpp": 2,
     "Source/ui/pnl_inp.cpp": 1,
+    "Source/ui/pnl_txt.cpp": 17,
     "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
@@ -2462,9 +2463,8 @@
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_inp.cpp",
-    "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_pnl_txt.cpp",
-    "Source/ui/pnl_inp.cpp"
+    "Source/ui/pnl_inp.cpp",
+    "Source/ui/pnl_txt.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2951,9 +2951,9 @@
     "Source/app/rge_action_object.cpp": 12,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
-    "Source/ui/C_pnl_inp.cpp": 15,
-    "Source/ui/C_pnl_lst.cpp": 2,
+    "Source/ui/C_pnl_inp.cpp": 2,
     "Source/ui/pnl_inp.cpp": 1,
+    "Source/ui/pnl_txt.cpp": 15,
     "Source/ui/scr_cred.cpp": 4,
     "Source/ui/tpanel.cpp": 35
    },
@@ -2962,8 +2962,8 @@
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_inp.cpp",
-    "Source/ui/C_pnl_lst.cpp",
     "Source/ui/pnl_inp.cpp",
+    "Source/ui/pnl_txt.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -7473,13 +7473,13 @@
     "Source/sim/tu_5C5330.cpp": 2,
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1,
     "Source/ui/pnl_btn.cpp": 1,
     "Source/ui/pnl_edit.cpp": 1,
     "Source/ui/pnl_inp.cpp": 1,
     "Source/ui/pnl_lst.cpp": 1,
     "Source/ui/pnl_pic.cpp": 1,
     "Source/ui/pnl_scbr.cpp": 1,
+    "Source/ui/pnl_txt.cpp": 1,
     "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tpanel.cpp": 1,
     "Source/ui/tscrollbuttonpanel.cpp": 1,
@@ -7502,13 +7502,13 @@
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/pnl_btn.cpp",
     "Source/ui/pnl_edit.cpp",
     "Source/ui/pnl_inp.cpp",
     "Source/ui/pnl_lst.cpp",
     "Source/ui/pnl_pic.cpp",
     "Source/ui/pnl_scbr.cpp",
+    "Source/ui/pnl_txt.cpp",
     "Source/ui/scr_cred.cpp",
     "Source/ui/tpanel.cpp",
     "Source/ui/tscrollbuttonpanel.cpp",
@@ -9446,9 +9446,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_pnl_lst.cpp",
+   "primary_file": "Source/ui/pnl_txt.cpp",
    "owner_files": {
-    "Source/ui/C_pnl_lst.cpp": 2
+    "Source/ui/pnl_txt.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9463,9 +9463,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_pnl_lst.cpp",
+   "primary_file": "Source/ui/pnl_txt.cpp",
    "owner_files": {
-    "Source/ui/C_pnl_lst.cpp": 2
+    "Source/ui/pnl_txt.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9480,16 +9480,13 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4BAE20.cpp",
+   "primary_file": "Source/ui/pnl_txt.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4BAE20.cpp": 2,
-    "Source/ui/C_pnl_lst.cpp": 1
+    "Source/ui/pnl_txt.cpp": 3
    },
-   "other_files": [
-    "Source/ui/C_pnl_lst.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_cluster_4BCFE0",
@@ -9500,9 +9497,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4BAE20.cpp",
+   "primary_file": "Source/ui/pnl_txt.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4BAE20.cpp": 2
+    "Source/ui/pnl_txt.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -9517,9 +9514,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4BD5A0.cpp",
+   "primary_file": "Source/ui/pnl_txt.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4BD5A0.cpp": 2
+    "Source/ui/pnl_txt.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

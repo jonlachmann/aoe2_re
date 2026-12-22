@@ -6,6 +6,6 @@
 
 class C_cluster_4BCFE0 {
 public:
-    void method_000();  // sub_4BCFE0 [matched] — Source/ui/C_cluster_4BAE20.cpp
-    void method_001();  // sub_4BD260 [matched] — Source/ui/C_cluster_4BAE20.cpp
+    void method_000();  // sub_4BCFE0 [matched] — Source/ui/pnl_txt.cpp
+    void method_001();  // sub_4BD260 [matched] — Source/ui/pnl_txt.cpp
 };
