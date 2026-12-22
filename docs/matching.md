@@ -3785,3 +3785,19 @@ force over which variable each loop uses or the order of independent increments.
   on 19): the two levers above plus prioscan's known 0x52B110 `o` row; prioscan "closer" only for 0x534940
   (the spawn loop's master_08 CSE temps 84 -> 118 give 35: target must lose ebp to them) and 0x4E03B0
   (lagFrame 62 -> 51: 15).
+- (agent E, later) **Run the wave 8 shape tools over the WIPs their authors did not own (0x47E630 97 -> MATCH,
+  0x4BAFB0 138 -> 97, 0x48F990 488 -> 482).** B8's contwrap (`if (X) continue;` -> the rest of the body in `if (!X) {..}`) and D8's
+  armswap had each been run only over their own wave-8 pool. On this pool contwrap took the terrain-grow loop's
+  `if (t->terrain == ter) continue;` to `if (t->terrain != ter) {..}` (97 -> 11, the whole register story of the
+  wave 3..8 notes); the rest was source order the binary shows directly: ul, up, ur, dl, dr (the matched 0x47DD60's
+  order, 11 -> 4) and the eight flag zero stores in the original's store order (read the `_n$` .. `_se$` offsets
+  from the /FAs listing, map them to the original's `mov [esp+X],reg` sequence: 4 -> 0). armswap's only hit was the
+  last arm of a tag `else if` chain in 0x4BAFB0 (`else if (mbsicmp(tag, "i") != 0) <unknown>; else {..; goto
+  addRun;}`). The other agents' pools have not had both tools either (scratchpad/E9/w8/sweep.sh runs armswap
+  greedy + contwrap + ifswap over a list).
+- Found nothing (record so nobody repeats): prioscan over 0x43CEC0, 0x427600, 0x431960, 0x4BF9D0, 0x53FE60, 0x588560,
+  0x4312B0 (all "no"); armswap/contwrap/ifswap over every WIP of this pool (hits above only); a dead-init sweep
+  (each `T v = K;` dropped singly, E9/tools/dropinit.py: no hit that keeps the logic); an explicit-guard sweep
+  (E9/tools/guardx.py: the previous statement of each `for` moved inside `i = a; if (c) {..}`: no hit beyond
+  0x4E9C20); `new T[n]` on 0x427600/0x42BAF0; `float**` tbl_60 without the cast for 0x48D580 (2); hand tries in
+  the WIP notes (0x47E0D0, 0x43CEC0, 0x427600, 0x42BAF0, 0x431960, 0x429A50, 0x48D580).
