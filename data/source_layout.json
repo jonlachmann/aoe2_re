@@ -13511,7 +13511,9 @@
    "0x585BB0",
    "0x585C50",
    "0x585DC0"
-  ]
+  ],
+  "path": "Source/sim/tribecivilianunitaimodule.cpp",
+  "path_name": "inferred: core vt:0x62A0C0 TribeCivilianUnitAIModule"
  },
  "TU243": {
   "kind": "game",

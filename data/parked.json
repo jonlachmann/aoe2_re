@@ -424,7 +424,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x585060": {
-  "file": "Source/sim/C_vt62A0C0.cpp",
+  "file": "Source/sim/tribecivilianunitaimodule.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "scratch round-robin offset only (eax/edx vptr picks)",
