@@ -639,7 +639,7 @@ void TRIBE_Screen_Multimedia::Draw_501AC0()
 MATCH_FUNC(0x501AF0)
 void TRIBE_Screen_Multimedia::M_501AF0()
 {
-    this->start_time_af4 = g_61C3C8();
+    this->start_time_af4 = g_iat_timeGetTime_61C3C8();
 }
 
 #ifndef MATCHED_NATIVE
@@ -1331,9 +1331,9 @@ MATCH_FUNC(0x5032B0)
 void TRIBE_Screen_Multimedia::Timer_5032B0()
 {
     if (timer_running_b00)
-        start_time_af4 = g_61C3C8() - elapsed_af8;
+        start_time_af4 = g_iat_timeGetTime_61C3C8() - elapsed_af8;
     else
-        elapsed_af8 = g_61C3C8() - start_time_af4;
+        elapsed_af8 = g_iat_timeGetTime_61C3C8() - start_time_af4;
     if (!end_on_sound_b04 && elapsed_af8 > duration_b08)
         done_afc = 1;
 }

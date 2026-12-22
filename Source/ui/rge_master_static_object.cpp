@@ -227,7 +227,7 @@ extern char g_vt_621028;
 
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
-extern float g_62117c;
+extern float g_flt_two_pi_62117c;
 
 #include "ui/C_vt620D6C.hpp"
 
@@ -250,8 +250,8 @@ struct S47A930Arg {
     char pad_00[0x34];
     S47A930Grid* grid_34;         // +0x34
 };
-extern float g_62128c;
-extern float g_61c598;
+extern float g_flt_1em5_62128c;
+extern float g_flt_1_61c598;
 
 // sub_47A080 (vtable slot +0x24): placement check for this master at (x, y).
 // Returns 0 = ok, 1 = foundation/border terrain missing, 2 = impassable terrain,
@@ -326,15 +326,15 @@ extern T47AC40List* g_7407b0;
 
 // 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C
 // array (stride 4, starting +2) when the +0x128 count is positive, keeping only
-// entries above g_61c690; clamp to 1.0 when below g_61c948, return (int)total.
+// entries above g_dbl_0_61c690; clamp to 1.0 when below g_dbl_1_61c948, return (int)total.
 struct S47ADB0Arg {
     char pad_00[0x128];
     short field_128;              // +0x128 count
     char pad_12A[0x12C - 0x12A];
     int* field_12C;               // +0x12C array
 };
-extern double g_61c690;
-extern double g_61c948;
+extern double g_dbl_0_61c690;
+extern double g_dbl_1_61c948;
 
 // ---- from Source/ui/free_boot.cpp
 // free_boot — boot-path free functions recovered from the WinMain init chain.
@@ -352,14 +352,14 @@ typedef int (__stdcall *TLoadLibrary)(char* name);
 typedef TExport (__stdcall *TGetProcAddress)(int module, char* name);
 typedef void (__stdcall *TFreeLibrary)(int module);
 
-extern TLoadLibrary g_61c110;
-extern TGetProcAddress g_61c0d8;
+extern TLoadLibrary g_iat_LoadLibraryA_61c110;
+extern TGetProcAddress g_iat_GetProcAddress_61c0d8;
 // FreeLibrary is a real dllimport in the original: VC6 caches the IAT slot in
 // ebx for the two closing calls (a plain pointer variable is reloaded). The
-// native matched build keeps calling through the patched IAT slot g_61c1a0.
+// native matched build keeps calling through the patched IAT slot g_iat_FreeLibrary_61c1a0.
 #if defined(MATCHED_NATIVE)
-extern TFreeLibrary g_61c1a0;
-#define FreeLibrary_61C1A0 g_61c1a0
+extern TFreeLibrary g_iat_FreeLibrary_61c1a0;
+#define FreeLibrary_61C1A0 g_iat_FreeLibrary_61c1a0
 #else
 #define FreeLibrary_61C1A0 FreeLibrary
 #endif
@@ -368,7 +368,7 @@ extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
 extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);
 
 typedef void (__stdcall *TTimeEndPeriod)(int p);
-extern TTimeEndPeriod g_61c3c4;
+extern TTimeEndPeriod g_iat_timeEndPeriod_61c3c4;
 extern int g_621310;
 extern int g_621314;
 extern int g_621318;
@@ -396,8 +396,8 @@ typedef void* (__cdecl *TMalloc)(int n);
 typedef int (__stdcall *TTimePeriod)(int p);
 typedef unsigned int (__stdcall *TTimeGet)(void);
 typedef int (__stdcall *TMessageBoxA)(int hwnd, char* text, char* cap, int type);
-extern TTimePeriod g_61c3d8;
-extern TMessageBoxA g_61c37c;
+extern TTimePeriod g_iat_timeBeginPeriod_61c3d8;
+extern TMessageBoxA g_iat_MessageBoxA_61c37c;
 
 #include "sim/C_vt62C1E0.hpp"
 
@@ -1493,14 +1493,14 @@ char RGE_Master_Moving_Object::Snap_47A930(float* px, float* py, S47A930Arg* arg
     float top_x = *px + radius_x_34;
     float top_y = radius_y_38 + *py;
     S47A930Grid* q = arg->grid_34;
-    float bound_x = (float)q->f8 - g_62128c;
-    float bound_y = (float)q->fc - g_62128c;
-    if (dx < g_61c584) {
+    float bound_x = (float)q->f8 - g_flt_1em5_62128c;
+    float bound_y = (float)q->fc - g_flt_1em5_62128c;
+    if (dx < g_flt_0_61c584) {
         float nd = -dx;
         top_x += nd;
         *px += nd;
     }
-    if (dy < g_61c584) {
+    if (dy < g_flt_0_61c584) {
         float nd = -dy;
         top_y += nd;
         *py += nd;
@@ -1510,20 +1510,20 @@ char RGE_Master_Moving_Object::Snap_47A930(float* px, float* py, S47A930Arg* arg
     if (top_y >= bound_y)
         *py += bound_y - top_y;
     if (flag) {
-        if (radius_x_34 - (short)radius_x_34 == g_61c584) {
+        if (radius_x_34 - (short)radius_x_34 == g_flt_0_61c584) {
             short r2 = (short)*px;
             float v = (float)r2;
             if (*px - v > g_flt_0_5_61C588)
-                v += g_61c598;
+                v += g_flt_1_61c598;
             *px = v;
         } else {
             *px = (float)((short)*px) + g_flt_0_5_61C588;
         }
-        if (radius_y_38 - (short)radius_y_38 == g_61c584) {
+        if (radius_y_38 - (short)radius_y_38 == g_flt_0_61c584) {
             short r2 = (short)*py;
             float v = (float)r2;
             if (*py - v > g_flt_0_5_61C588)
-                v += g_61c598;
+                v += g_flt_1_61c598;
             *py = v;
         } else {
             *py = (float)((short)*py) + g_flt_0_5_61C588;
@@ -1594,7 +1594,7 @@ int S47GetBulk::Get_47ADA0()
 MATCH_FUNC(0x47ADB0)
 int RGE_Master_Moving_Object::Damage_47ADB0(S47ADB0Arg* arg)
 {
-    float total = g_61c584;
+    float total = g_flt_0_61c584;
     int count = arg->field_128;
     int* values = arg->field_12C;
     if (values && count > 0) {
@@ -1602,13 +1602,13 @@ int RGE_Master_Moving_Object::Damage_47ADB0(S47ADB0Arg* arg)
         do {
             int v = *(short*)q;
             float f = (float)v;
-            if (f > g_61c690)
+            if (f > g_dbl_0_61c690)
                 total += f;
             q = (int*)((char*)q + 4);
         } while (--count);
     }
-    if (total < g_61c948)
-        total = g_61c598;
+    if (total < g_dbl_1_61c948)
+        total = g_flt_1_61c598;
     return (int)total;
 }
 
@@ -1626,8 +1626,8 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
     cv_boot_info = info;
 #endif
 
-    g_61c3d8(1);
-    srand_5FCA3B(g_61C3C8());
+    g_iat_timeBeginPeriod_61c3d8(1);
+    srand_5FCA3B(g_iat_timeGetTime_61C3C8());
     buf = (char*)new_5F8F60(rand_5FCA45() % 0x1000);
 
     if (!sub_47B620(g_str_language_dll_64D58C))
@@ -1743,19 +1743,19 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
             obj->Vt_24(0x7d1, caption, 0x100);
             obj->Vt_28(1, r18, 0, text, 0x100);
             obj->Vt_00(1);
-            g_61c37c(0, text, caption, 0x10);
+            g_iat_MessageBoxA_61c37c(0, text, caption, 0x10);
         }
     }
 
     sub_473BF0();
     if (buf != 0)
         free_5F90B0(buf);
-    g_61c3c4(1);
+    g_iat_timeEndPeriod_61c3c4(1);
     return result;
 }
 
 #if (((defined(MATCHED_NATIVE))))
-#define FreeLibrary_61C1A0 g_61c1a0
+#define FreeLibrary_61C1A0 g_iat_FreeLibrary_61c1a0
 #endif
 #if ((!(defined(MATCHED_NATIVE))))
 #define FreeLibrary_61C1A0 FreeLibrary
@@ -1766,13 +1766,13 @@ int __cdecl sub_47B620(char* a1)
     char block[0x104];
     char lang[0x104];
 
-    TLoadLibrary loadlib = g_61c110;
+    TLoadLibrary loadlib = g_iat_LoadLibraryA_61c110;
 
     int module = loadlib(g_str_ebueula_dll_6530B4);
     if (module == 0)
         return 0;
 
-    TExport fn = g_61c0d8(module, g_str_ebueula_6530AC);
+    TExport fn = g_iat_GetProcAddress_61c0d8(module, g_str_ebueula_6530AC);
     if (fn == 0)
     {
         FreeLibrary_61C1A0(module);

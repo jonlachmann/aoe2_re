@@ -27,7 +27,7 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09(); virtual void s0a(); virtual void s0b(); virtual void s0c(); virtual void s0d(); virtual void s0e(); virtual void s0f(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s1a(); virtual void s1b(); virtual void s1c(); virtual void s1d(); virtual void s1e(); virtual void s1f(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s2a(); virtual void s2b(); virtual void s2c(); virtual void s2d(); virtual void s2e(); virtual void s2f();
     virtual int Knows_C0(int id, int a2);   // +0xC0
 };
-extern float g_61d998;   // 1e-7
+extern float g_flt_1em7_61d998;   // 1e-7
 static inline RGE_Game_World* W5680B0() { return g_game_6645c4->world_41C; }
 // List55FA40::Ref with the grow test inverted (the 0x56A0A0 layout).
 static inline int& Ref5680B0(List55FA40* l, int i)
@@ -76,7 +76,7 @@ static inline int& Ref5680B0(List55FA40* l, int i)
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 #include "sim/C_vt627094.hpp"   // folded: Obj5685F0
-extern float g_61d990;   // 100.0f
+extern float g_flt_100_61d990;   // 100.0f
 static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
 #endif
 
@@ -712,12 +712,12 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
         if (!first)
             first = u;
         float d = o->Get_4747F0((int)u);
-        if (d <= g_61d998 && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
+        if (d <= g_flt_1em7_61d998 && ((AI5680B0*)u->AI_52BDA0())->Knows_C0(o->id_04, 0) == 1)
             sum += o->hp_30 * 0.1f;
         else
             sum += d / u->GetReloadTime_474800();
     }
-    if (sum < g_61d998)
+    if (sum < g_flt_1em7_61d998)
         cands_18[count_d018].x_10 = 3.4028235e+38f;
     else
         cands_18[count_d018].x_10 = o->hp_30 / sum;
@@ -736,18 +736,18 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
             if (!v || !v->AI_52BDA0())
                 continue;
             float d = u->Get_4747F0((int)v);
-            if (d <= g_61d998 && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
+            if (d <= g_flt_1em7_61d998 && ((AI5680B0*)v->AI_52BDA0())->Knows_C0(u->id_04, 0) == 1)
                 s += u->hp_30 * 0.1f;
             else
                 s += d / v->GetReloadTime_474800();
         }
-        if (s < g_61d998) {
+        if (s < g_flt_1em7_61d998) {
             cands_18[count_d018].y_14 = 3.4028235e+38f;
             break;
         }
         cands_18[count_d018].y_14 += u->hp_30 / s;
     }
-    if (cands_18[count_d018].y_14 < g_61d998 && list->count <= 0)
+    if (cands_18[count_d018].y_14 < g_flt_1em7_61d998 && list->count <= 0)
         cands_18[count_d018].y_14 = 3.4028235e+38f;
     if (cands_18[count_d018].y_14 < miny_08)
         miny_08 = cands_18[count_d018].y_14;
@@ -835,7 +835,7 @@ void C_global_751A28::Score_5685F0(C_cluster_55FA40* ai)
         tot += c->sflag_2c;
         tot += c->sy_24;
         c->total_30 = tot;
-        if (o->master_08->cls_16 == 0x1b && tot >= g_61d990)
+        if (o->master_08->cls_16 == 0x1b && tot >= g_flt_100_61d990)
             c->total_30 = 99.0f;
 next:
         i++;

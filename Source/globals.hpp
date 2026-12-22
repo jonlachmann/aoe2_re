@@ -4,13 +4,13 @@
 // local declaration under a different name or a cast).
 #pragma once
 
-extern char g_61c2dc[0x1000];
-extern char g_61c2e0[0x1000];
-extern char g_61c2e4[0x1000];
-extern char g_61c2e8[0x1000];
+extern char g_iat_DispatchMessageA_61c2dc[0x1000];
+extern char g_iat_TranslateMessage_61c2e0[0x1000];
+extern char g_iat_GetMessageA_61c2e4[0x1000];
+extern char g_iat_PeekMessageA_61c2e8[0x1000];
 extern int g_66e3e8;
 extern int g_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
-extern float g_61d998;
+extern float g_flt_1em7_61d998;
 extern char g_7519A0;
 extern char g_7519F0;
 extern char g_7519C8;
@@ -353,7 +353,7 @@ class TMousePointer;
 extern TMousePointer* g_mouse_pointer_66db7c;                 // 0x66DB7C mouse pointer (ui/C_mouseptr.hpp)
 class Vector3;
 extern Vector3 g_66d7e8[0x28];                               // 0x66D7E8 formation scratch directions (gfx/C_cluster_465B10.cpp, cleared by 0x4654A0)
-extern float g_61c584;
+extern float g_flt_0_61c584;
 extern int g_6542c0;
 extern int g_7407a8;
 extern unsigned char g_6645d8;
@@ -372,7 +372,7 @@ extern int g_741758[256];
 extern int g_740b54[];
 extern int g_740af8;
 extern int g_6642ec;
-extern float g_6289f8;
+extern float g_flt_50_6289f8;
 extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c5;
 class RGE_Player;

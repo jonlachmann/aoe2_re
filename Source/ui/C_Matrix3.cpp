@@ -3,7 +3,7 @@
 // 0x487580 is the identity reset.
 #include "app/C_vt61CE24.hpp"
 
-extern float g_61c598;  // 1.0f
+extern float g_flt_1_61c598;  // 1.0f
 
 // 0x487580 — reset to the identity (3x3 part 1.0 on the diagonal, the
 // translation column zeroed); returns 0.
@@ -33,7 +33,7 @@ MATCH_FUNC(0x4875B0)
 void Matrix3::Rotation_4875B0(float angle, Vector3* axis)
 {
     float c = (float)cos(angle);
-    float t = g_61c598 - c;
+    float t = g_flt_1_61c598 - c;
     float s = (float)sin(angle);
     float x = axis->x;
     float y = axis->y;

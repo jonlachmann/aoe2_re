@@ -766,7 +766,7 @@ void TRIBE_Command::DoAttackGround_58BEA0(unsigned char* c)
 // 0x9C..), notifies the game (msg 7) and the receiver (slot +0x11C).
 // The two fee products take their operand order from inline accessors:
 // amt * Rate() loads rate first, Val(have) * rate loads *have first.
-extern double g_61c690;
+extern double g_dbl_0_61c690;
 struct T58BF30Cmd {               // command 108 (0x6C): tribute
     char kind;                    // +0x00
     unsigned char from;           // +0x01
@@ -799,11 +799,11 @@ void Cv_58BF30::Do108_58BF30(T58BF30Cmd* c)
 {
     float tax = 0.0f;
     float amt;
-    if (c->amount >= g_61c584)
+    if (c->amount >= g_flt_0_61c584)
         amt = c->amount;
     else
         amt = 0.0f;
-    if (amt > g_61c690)
+    if (amt > g_dbl_0_61c690)
         tax = amt * Rate_58BF30(c);
     float* have = &world_4->players_4c[c->from]->attr_a8[c->res];
     if (amt + tax > *have) {

@@ -1391,7 +1391,7 @@ int TRIBE_Game::SetupGame_5B17D0()
         CV_U8(0x1c68 + i) = 0;
         CV_I32(0x1c70 + i * 4) = 0;
     }
-    CV_I32(0x204) = g_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
+    CV_I32(0x204) = g_iat_CreateWindowExA_61C398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
                              0, 0, 1, 1, CV_I32(0x28), 0, *(int*)(CV_CFG() + 0x410), 0);
     g_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
     if (CV_REGCTX()->ReadInt_4BE080(1, g_str_advanced_buttons_65D570) == 1)
@@ -1434,7 +1434,7 @@ int TRIBE_Game::SetupGame_5B17D0()
         else
         {
             CV_I32(0x1c58) = 1;
-            CV_I32(0x1c5c) = g_61C3C8();
+            CV_I32(0x1c5c) = g_iat_timeGetTime_61C3C8();
             if (((T1B0*)CV_PTR(0x1b0))->Get15F0()->field_17c == 1)
             {
                 ((S4320E0*)(size_t)g_comm_handler_664520)->M_4320E0(0);
@@ -4071,7 +4071,7 @@ fail:
     if (g_game_6645c4->Get9AA_4217C0())
         srand_5FCA3B(g_comm_handler_664520->GetRandomSeed_42D440());
     else
-        srand_5FCA3B(g_61C3C8());
+        srand_5FCA3B(g_iat_timeGetTime_61C3C8());
     Clear_5BC460();
     anyHuman = 0;
     for (i = 0; i < 8; i++)
@@ -5203,7 +5203,7 @@ int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5
         break;
     case 0x200:
         if (a1->gameMode_1D8 == 1)
-            g_61C284(0);
+            g_iat_SetCursor_61C284(0);
         break;
     }
     return sub_41FAC0(a1, a2, a3, a4, a5);
@@ -5239,7 +5239,7 @@ int TRIBE_Game::Idle_5BB2D0()
 
     if (*(int*)(self + 0x1c58) != 0)
     {
-        if ((int)g_61C3C8() - *(int*)(self + 0x1c5c) <= 0x7530)
+        if ((int)g_iat_timeGetTime_61C3C8() - *(int*)(self + 0x1c5c) <= 0x7530)
         {
             S434530* cfg = g_comm_handler_664520 != 0 ? g_comm_handler_664520->lobby_15f0 : 0;
             if (cfg != 0)
@@ -5281,7 +5281,7 @@ int TRIBE_Game::Idle_5BB2D0()
                 {
                     Hook_5B9DF0(this);
                 }
-                else if ((int)g_61C3C8() - g_75ff50 >= 0x1f4)
+                else if ((int)g_iat_timeGetTime_61C3C8() - g_75ff50 >= 0x1f4)
                 {
                     char v17[2304];
                     ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetString_41C920(
@@ -5301,7 +5301,7 @@ int TRIBE_Game::Idle_5BB2D0()
                     void* v7 = FindPanel_49F630(*(int*)g_str_multiplayer_wait_screen_655084);
                     if (v7 != 0)
                         ((S4FFDE0*)v7)->SetText_4FFDE0((int)(size_t)v17);
-                    g_75ff50 = (int)g_61C3C8();
+                    g_75ff50 = (int)g_iat_timeGetTime_61C3C8();
                 }
             }
             else if ((v6 == 4 || v6 == 6 || v6 == 5)
@@ -5362,7 +5362,7 @@ int TRIBE_Game::Idle_5BB2D0()
         }
         else
         {
-            if ((int)g_61C3C8() - *(int*)(self + 0x1470) >= 0x3e8)
+            if ((int)g_iat_timeGetTime_61C3C8() - *(int*)(self + 0x1470) >= 0x3e8)
             {
                 char lParam[100];
                 void* hwnd = *(void**)(self + 0x1460);
@@ -5376,10 +5376,10 @@ int TRIBE_Game::Idle_5BB2D0()
                          && strcmp(lParam, (char*)GuestPtr(0x65dbc8)) == 0)
                 {
                     Hook_SendMessageA(hwnd, 0x855, 0, 0);
-                    *(int*)(self + 0x1470) = (int)g_61C3C8();
+                    *(int*)(self + 0x1470) = (int)g_iat_timeGetTime_61C3C8();
                     goto idle_done;
                 }
-                *(int*)(self + 0x1470) = (int)g_61C3C8();
+                *(int*)(self + 0x1470) = (int)g_iat_timeGetTime_61C3C8();
             }
         }
     idle_done:
@@ -5552,14 +5552,14 @@ int TRIBE_Game::OnActivateApp_5BB8A0(int a1, int a2, int a3, int a4)
     {
         if (field_146c == 0)
             return 1;
-        g_61C2F4(videoWnd_1460, 0x855, 0, 0);
+        g_iat_SendMessageA_61C2F4(videoWnd_1460, 0x855, 0, 0);
         field_146c = 0;
     }
     else
     {
         if (field_146c != 0)
             return 1;
-        g_61C2F4(videoWnd_1460, 0x809, 0, 0);
+        g_iat_SendMessageA_61C2F4(videoWnd_1460, 0x809, 0, 0);
         field_146c = 1;
     }
     return 1;
@@ -6036,7 +6036,7 @@ void TRIBE_Game::EndVideo_5BC7C0()
     InvalidateRect(hwnd_28, 0, 1);
     SetGameMode_00C(2);
     slot_047();
-    SetCursor_41FA40(g_61C308(0, 0x7f00));
+    SetCursor_41FA40(g_iat_LoadCursorA_61C308(0, 0x7f00));
     M_41F8B0();
     videoPlaying_1474 = 0;
 }

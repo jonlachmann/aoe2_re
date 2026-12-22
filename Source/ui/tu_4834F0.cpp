@@ -268,15 +268,15 @@ void C_cluster_483790::Update_483970(unsigned char level, int x, int y, unsigned
 MATCH_FUNC(0x483D70)
 void C_cluster_483790::Leaf_483D70(int x, int y, Cell483790* cell)
 {
-    if (terrainCost[rows[y][x].terrain] > g_61c584 && !(g_object_manager_66db74->rows_1C[y][x] & 0x4000)) {
+    if (terrainCost[rows[y][x].terrain] > g_flt_0_61c584 && !(g_object_manager_66db74->rows_1C[y][x] & 0x4000)) {
         cell->a = 0;
-        if (x > 0 && terrainCost[rows[y][x - 1].terrain] > g_61c584 && !(g_object_manager_66db74->rows_1C[y][x - 1] & 0x4000))
+        if (x > 0 && terrainCost[rows[y][x - 1].terrain] > g_flt_0_61c584 && !(g_object_manager_66db74->rows_1C[y][x - 1] & 0x4000))
             cell->a = 2;
-        if (y > 0 && terrainCost[rows[y - 1][x].terrain] > g_61c584 && !(g_object_manager_66db74->rows_1C[y - 1][x] & 0x4000))
+        if (y > 0 && terrainCost[rows[y - 1][x].terrain] > g_flt_0_61c584 && !(g_object_manager_66db74->rows_1C[y - 1][x] & 0x4000))
             cell->a++;
-        if (x < maxX && terrainCost[rows[y][x + 1].terrain] > g_61c584 && !(g_object_manager_66db74->rows_1C[y][x + 1] & 0x4000))
+        if (x < maxX && terrainCost[rows[y][x + 1].terrain] > g_flt_0_61c584 && !(g_object_manager_66db74->rows_1C[y][x + 1] & 0x4000))
             cell->a += 4;
-        if (y < maxY && terrainCost[rows[y + 1][x].terrain] > g_61c584 && !(g_object_manager_66db74->rows_1C[y + 1][x] & 0x4000))
+        if (y < maxY && terrainCost[rows[y + 1][x].terrain] > g_flt_0_61c584 && !(g_object_manager_66db74->rows_1C[y + 1][x] & 0x4000))
             cell->a += 8;
     } else {
         cell->a = 0;

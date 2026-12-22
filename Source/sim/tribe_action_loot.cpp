@@ -448,7 +448,7 @@ void TRIBE_Action_Loot::Activate_541440(char a)
             }
             if (o->owner_0c == unit->owner_0c) {
                 int tid = p->master_08->id_10;
-                if ((tid == 0x6d || tid == id) && unit->f44 > g_61c584) {
+                if ((tid == 0x6d || tid == id) && unit->f44 > g_flt_0_61c584) {
                     SetTarget2_409B50((RGE_Action_Object*)o);
                     SetTarget_402960(0);
                     targetX_20 = -1.0f;

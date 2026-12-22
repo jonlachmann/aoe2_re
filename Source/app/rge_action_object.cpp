@@ -17,8 +17,8 @@
 #include "C_vt61CE24.hpp"
 #include "globals.hpp"
 
-extern float g_61c598;
-extern float g_61c5a8;
+extern float g_flt_1_61c598;
+extern float g_flt_neg1_61c5a8;
 extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
@@ -594,7 +594,7 @@ MATCH_FUNC(0x407B90)
 float RGE_Action_Object::TravelFactor_407B90(int unused)
 {
     (void)unused;
-    return g_61c598;
+    return g_flt_1_61c598;
 }
 
 MATCH_FUNC(0x407BA0)
@@ -606,7 +606,7 @@ int RGE_Action_Object::TargetId_407BA0()
 MATCH_FUNC(0x407BB0)
 float RGE_Action_Object::TargetX_407BB0()
 {
-    return g_61c5a8;
+    return g_flt_neg1_61c5a8;
 }
 
 MATCH_FUNC(0x407BC0)
@@ -878,7 +878,7 @@ int RGE_Action_Object::TaskType_4080A0(void* a1, float a2, float a3, float a4, f
         if (task) {
             if (task->type_06 == 0x68) {
                 short c = ((RGE_Action_Object*)a1)->master_08->cls_16;
-                if ((c == 3 || c == 0x34) && ((T4080A0Diplo*)owner_0c->attrs)->f70 <= g_61c598) {
+                if ((c == 3 || c == 0x34) && ((T4080A0Diplo*)owner_0c->attrs)->f70 <= g_flt_1_61c598) {
                     *a5 = 1.0f;
                     return task->type_06;
                 }
@@ -986,7 +986,7 @@ void RGE_Action_Object::Order_408370(void* a1, float a2, float a3, float a4, int
             return;
         }
     }
-    if (((T408370Master*)master_08)->range_c4 > g_61c584) {
+    if (((T408370Master*)master_08)->range_c4 > g_flt_0_61c584) {
         NotifyAI_408C40(1, target, a2, a3, a4);
         MoveTo_408200(target, a2, a3, a4);
     }
@@ -1158,7 +1158,7 @@ bool RGE_Action_Object::IsIdle_408A00()
         int s = e->byte_0c;
         if (s == 0 || s == 1 || s == 2 || s == 13 || s == 3 || s == 14)
             return 1;
-        if (e->type_04 == 0x6b && !e->Target_4C() && e->Time_409DE0() == g_61c5a8)
+        if (e->type_04 == 0x6b && !e->Target_4C() && e->Time_409DE0() == g_flt_neg1_61c5a8)
             return 1;
         return 0;
     }

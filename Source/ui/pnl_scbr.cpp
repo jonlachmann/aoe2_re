@@ -413,7 +413,7 @@ int TScrollBarPanel::Tick_4B8CC0()
             int z = 0;
             if (autoRepeat_14c == 0)
                 break;
-            int t = g_61C3C8();
+            int t = g_iat_timeGetTime_61C3C8();
             if ((unsigned int)(t - lastTick_15c) < (unsigned int)firstDelay_160)
                 break;
             lastTick_15c = t;
@@ -450,7 +450,7 @@ int TScrollBarPanel::Tick_4B8CC0()
         break;
     case 1:
         {
-            int t = g_61C3C8();
+            int t = g_iat_timeGetTime_61C3C8();
             if ((unsigned int)(t - lastTick_15c) < (unsigned int)repeatDelay_164)
                 break;
             int span = firstDelay_160;
@@ -512,7 +512,7 @@ int TScrollBarPanel::MouseDown_4B8E20(int x, int y, int ctrl, int shift)
         lastX_150 = x;
         lastY_154 = y;
         tickMode_158 = 1;
-        lastTick_15c = g_61C3C8();
+        lastTick_15c = g_iat_timeGetTime_61C3C8();
         SetRedraw_20(1);
     }
     return 0;
@@ -542,7 +542,7 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
             {
                 autoRepeat_14c = 1;
                 tickMode_158 = 2;
-                lastTick_15c = g_61C3C8();
+                lastTick_15c = g_iat_timeGetTime_61C3C8();
                 Scroll_4B93B0(0, 0);
                 SetRedraw_20(1);
             }
@@ -561,7 +561,7 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
             {
                 autoRepeat_14c = 1;
                 tickMode_158 = 2;
-                lastTick_15c = g_61C3C8();
+                lastTick_15c = g_iat_timeGetTime_61C3C8();
                 Scroll_4B93B0(1, 0);
                 SetRedraw_20(1);
             }
@@ -580,7 +580,7 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
             {
                 autoRepeat_14c = 1;
                 tickMode_158 = 2;
-                lastTick_15c = g_61C3C8();
+                lastTick_15c = g_iat_timeGetTime_61C3C8();
                 Scroll_4B93B0(2, 0);
                 SetRedraw_20(1);
             }
@@ -599,7 +599,7 @@ int TScrollBarPanel::MouseMove_4B8FA0(int x, int y, int ctrl, int shift)
             {
                 autoRepeat_14c = 1;
                 tickMode_158 = 2;
-                lastTick_15c = g_61C3C8();
+                lastTick_15c = g_iat_timeGetTime_61C3C8();
                 Scroll_4B93B0(3, 0);
                 SetRedraw_20(1);
             }

@@ -1,0 +1,1322 @@
+[
+ {
+  "addr": "0x61C000",
+  "old": [
+   "g_61C000"
+  ],
+  "new": "g_iat_RegSetValueExA_61C000",
+  "why": "import address table slot of ADVAPI32.dll!RegSetValueExA"
+ },
+ {
+  "addr": "0x61C004",
+  "old": [
+   "g_61C004"
+  ],
+  "new": "g_iat_RegQueryValueExA_61C004",
+  "why": "import address table slot of ADVAPI32.dll!RegQueryValueExA"
+ },
+ {
+  "addr": "0x61C008",
+  "old": [
+   "g_61C008"
+  ],
+  "new": "g_iat_RegCreateKeyExA_61C008",
+  "why": "import address table slot of ADVAPI32.dll!RegCreateKeyExA"
+ },
+ {
+  "addr": "0x61C00C",
+  "old": [
+   "g_61C00C"
+  ],
+  "new": "g_iat_RegCloseKey_61C00C",
+  "why": "import address table slot of ADVAPI32.dll!RegCloseKey"
+ },
+ {
+  "addr": "0x61C020",
+  "old": [
+   "g_61C020"
+  ],
+  "new": "g_iat_DPLAYX_ord2_61C020",
+  "why": "import address table slot of DPLAYX.dll!ord2"
+ },
+ {
+  "addr": "0x61C02C",
+  "old": [
+   "g_61C02C"
+  ],
+  "new": "g_iat_DSOUND_ord1_61C02C",
+  "why": "import address table slot of DSOUND.dll!ord1"
+ },
+ {
+  "addr": "0x61C038",
+  "old": [
+   "g_61C038"
+  ],
+  "new": "g_iat_SelectObject_61C038",
+  "why": "import address table slot of GDI32.dll!SelectObject"
+ },
+ {
+  "addr": "0x61C03C",
+  "old": [
+   "g_61C03C"
+  ],
+  "new": "g_iat_CreateFontIndirectA_61C03C",
+  "why": "import address table slot of GDI32.dll!CreateFontIndirectA"
+ },
+ {
+  "addr": "0x61C040",
+  "old": [
+   "g_61C040"
+  ],
+  "new": "g_iat_GetStockObject_61C040",
+  "why": "import address table slot of GDI32.dll!GetStockObject"
+ },
+ {
+  "addr": "0x61C05C",
+  "old": [
+   "g_61C05C"
+  ],
+  "new": "g_iat_GetPaletteEntries_61C05C",
+  "why": "import address table slot of GDI32.dll!GetPaletteEntries"
+ },
+ {
+  "addr": "0x61C06C",
+  "old": [
+   "g_61C06C"
+  ],
+  "new": "g_iat_SelectClipRgn_61C06C",
+  "why": "import address table slot of GDI32.dll!SelectClipRgn"
+ },
+ {
+  "addr": "0x61C074",
+  "old": [
+   "g_61C074"
+  ],
+  "new": "g_iat_SetBkMode_61C074",
+  "why": "import address table slot of GDI32.dll!SetBkMode"
+ },
+ {
+  "addr": "0x61C078",
+  "old": [
+   "g_61C078"
+  ],
+  "new": "g_iat_TextOutA_61C078",
+  "why": "import address table slot of GDI32.dll!TextOutA"
+ },
+ {
+  "addr": "0x61C07C",
+  "old": [
+   "g_61C07C"
+  ],
+  "new": "g_iat_SetTextColor_61C07C",
+  "why": "import address table slot of GDI32.dll!SetTextColor"
+ },
+ {
+  "addr": "0x61C080",
+  "old": [
+   "g_61C080"
+  ],
+  "new": "g_iat_GetTextExtentPoint32A_61C080",
+  "why": "import address table slot of GDI32.dll!GetTextExtentPoint32A"
+ },
+ {
+  "addr": "0x61C084",
+  "old": [
+   "g_61C084"
+  ],
+  "new": "g_iat_SetBkColor_61C084",
+  "why": "import address table slot of GDI32.dll!SetBkColor"
+ },
+ {
+  "addr": "0x61C088",
+  "old": [
+   "g_61C088"
+  ],
+  "new": "g_iat_CreateRectRgn_61C088",
+  "why": "import address table slot of GDI32.dll!CreateRectRgn"
+ },
+ {
+  "addr": "0x61C090",
+  "old": [
+   "g_61C090"
+  ],
+  "new": "g_iat_SetTextAlign_61C090",
+  "why": "import address table slot of GDI32.dll!SetTextAlign"
+ },
+ {
+  "addr": "0x61C098",
+  "old": [
+   "g_61C098"
+  ],
+  "new": "g_iat_DeleteObject_61C098",
+  "why": "import address table slot of GDI32.dll!DeleteObject"
+ },
+ {
+  "addr": "0x61C0A0",
+  "old": [
+   "g_61C0A0"
+  ],
+  "new": "g_iat_GetTextMetricsA_61C0A0",
+  "why": "import address table slot of GDI32.dll!GetTextMetricsA"
+ },
+ {
+  "addr": "0x61C0AC",
+  "old": [
+   "g_61C0AC"
+  ],
+  "new": "g_iat_ImmGetContext_61C0AC",
+  "why": "import address table slot of IMM32.dll!ImmGetContext"
+ },
+ {
+  "addr": "0x61C0B4",
+  "old": [
+   "g_61C0B4"
+  ],
+  "new": "g_iat_ImmSetOpenStatus_61C0B4",
+  "why": "import address table slot of IMM32.dll!ImmSetOpenStatus"
+ },
+ {
+  "addr": "0x61C0C0",
+  "old": [
+   "g_61C0C0"
+  ],
+  "new": "g_iat_ImmReleaseContext_61C0C0",
+  "why": "import address table slot of IMM32.dll!ImmReleaseContext"
+ },
+ {
+  "addr": "0x61C0D8",
+  "old": [
+   "g_61c0d8"
+  ],
+  "new": "g_iat_GetProcAddress_61c0d8",
+  "why": "import address table slot of KERNEL32.dll!GetProcAddress"
+ },
+ {
+  "addr": "0x61C110",
+  "old": [
+   "g_61c110"
+  ],
+  "new": "g_iat_LoadLibraryA_61c110",
+  "why": "import address table slot of KERNEL32.dll!LoadLibraryA"
+ },
+ {
+  "addr": "0x61C11C",
+  "old": [
+   "g_61C11C"
+  ],
+  "new": "g_iat_VirtualFree_61C11C",
+  "why": "import address table slot of KERNEL32.dll!VirtualFree"
+ },
+ {
+  "addr": "0x61C14C",
+  "old": [
+   "g_61C14C"
+  ],
+  "new": "g_iat_SetUnhandledExceptionFilter_61C14C",
+  "why": "import address table slot of KERNEL32.dll!SetUnhandledExceptionFilter"
+ },
+ {
+  "addr": "0x61C168",
+  "old": [
+   "g_61C168"
+  ],
+  "new": "g_iat_GlobalFree_61C168",
+  "why": "import address table slot of KERNEL32.dll!GlobalFree"
+ },
+ {
+  "addr": "0x61C1A0",
+  "old": [
+   "g_61c1a0"
+  ],
+  "new": "g_iat_FreeLibrary_61c1a0",
+  "why": "import address table slot of KERNEL32.dll!FreeLibrary"
+ },
+ {
+  "addr": "0x61C1A4",
+  "old": [
+   "g_61C1A4"
+  ],
+  "new": "g_iat_MulDiv_61C1A4",
+  "why": "import address table slot of KERNEL32.dll!MulDiv"
+ },
+ {
+  "addr": "0x61C1B4",
+  "old": [
+   "g_61C1B4"
+  ],
+  "new": "g_iat_GetCurrentDirectoryA_61C1B4",
+  "why": "import address table slot of KERNEL32.dll!GetCurrentDirectoryA"
+ },
+ {
+  "addr": "0x61C224",
+  "old": [
+   "g_61C224"
+  ],
+  "new": "g_iat_RtlUnwind_61C224",
+  "why": "import address table slot of KERNEL32.dll!RtlUnwind"
+ },
+ {
+  "addr": "0x61C268",
+  "old": [
+   "g_61C268"
+  ],
+  "new": "g_iat_ICInfo_61C268",
+  "why": "import address table slot of MSVFW32.dll!ICInfo"
+ },
+ {
+  "addr": "0x61C26C",
+  "old": [
+   "g_61C26C"
+  ],
+  "new": "g_iat_MCIWndCreateA_61C26C",
+  "why": "import address table slot of MSVFW32.dll!MCIWndCreateA"
+ },
+ {
+  "addr": "0x61C278",
+  "old": [
+   "g_61C278"
+  ],
+  "new": "g_iat_InvalidateRect_61C278",
+  "why": "import address table slot of USER32.dll!InvalidateRect"
+ },
+ {
+  "addr": "0x61C280",
+  "old": [
+   "g_61C280"
+  ],
+  "new": "g_iat_GetWindowTextA_61C280",
+  "why": "import address table slot of USER32.dll!GetWindowTextA"
+ },
+ {
+  "addr": "0x61C284",
+  "old": [
+   "g_61C284"
+  ],
+  "new": "g_iat_SetCursor_61C284",
+  "why": "import address table slot of USER32.dll!SetCursor"
+ },
+ {
+  "addr": "0x61C288",
+  "old": [
+   "g_61C288"
+  ],
+  "new": "g_iat_SetClassLongA_61C288",
+  "why": "import address table slot of USER32.dll!SetClassLongA"
+ },
+ {
+  "addr": "0x61C294",
+  "old": [
+   "g_61C294"
+  ],
+  "new": "g_iat_FillRect_61C294",
+  "why": "import address table slot of USER32.dll!FillRect"
+ },
+ {
+  "addr": "0x61C298",
+  "old": [
+   "g_61C298"
+  ],
+  "new": "g_iat_ValidateRect_61C298",
+  "why": "import address table slot of USER32.dll!ValidateRect"
+ },
+ {
+  "addr": "0x61C29C",
+  "old": [
+   "g_61C29C"
+  ],
+  "new": "g_iat_GetUpdateRect_61C29C",
+  "why": "import address table slot of USER32.dll!GetUpdateRect"
+ },
+ {
+  "addr": "0x61C2A0",
+  "old": [
+   "g_61C2A0"
+  ],
+  "new": "g_iat_IsIconic_61C2A0",
+  "why": "import address table slot of USER32.dll!IsIconic"
+ },
+ {
+  "addr": "0x61C2B0",
+  "old": [
+   "g_61C2B0"
+  ],
+  "new": "g_iat_GetDC_61C2B0",
+  "why": "import address table slot of USER32.dll!GetDC"
+ },
+ {
+  "addr": "0x61C2B4",
+  "old": [
+   "g_61C2B4"
+  ],
+  "new": "g_iat_ReleaseDC_61C2B4",
+  "why": "import address table slot of USER32.dll!ReleaseDC"
+ },
+ {
+  "addr": "0x61C2C0",
+  "old": [
+   "g_61C2C0"
+  ],
+  "new": "g_iat_GetKeyState_61C2C0",
+  "why": "import address table slot of USER32.dll!GetKeyState"
+ },
+ {
+  "addr": "0x61C2C4",
+  "old": [
+   "g_61C2C4"
+  ],
+  "new": "g_iat_GetClientRect_61C2C4",
+  "why": "import address table slot of USER32.dll!GetClientRect"
+ },
+ {
+  "addr": "0x61C2CC",
+  "old": [
+   "g_61C2CC"
+  ],
+  "new": "g_iat_UpdateWindow_61C2CC",
+  "why": "import address table slot of USER32.dll!UpdateWindow"
+ },
+ {
+  "addr": "0x61C2D8",
+  "old": [
+   "g_61C2D8"
+  ],
+  "new": "g_iat_CharUpperA_61C2D8",
+  "why": "import address table slot of USER32.dll!CharUpperA"
+ },
+ {
+  "addr": "0x61C2DC",
+  "old": [
+   "g_61C2DC"
+  ],
+  "new": "g_iat_DispatchMessageA_61C2DC",
+  "why": "import address table slot of USER32.dll!DispatchMessageA"
+ },
+ {
+  "addr": "0x61C2DC",
+  "old": [
+   "g_61c2dc"
+  ],
+  "new": "g_iat_DispatchMessageA_61c2dc",
+  "why": "import address table slot of USER32.dll!DispatchMessageA"
+ },
+ {
+  "addr": "0x61C2E0",
+  "old": [
+   "g_61C2E0"
+  ],
+  "new": "g_iat_TranslateMessage_61C2E0",
+  "why": "import address table slot of USER32.dll!TranslateMessage"
+ },
+ {
+  "addr": "0x61C2E0",
+  "old": [
+   "g_61c2e0"
+  ],
+  "new": "g_iat_TranslateMessage_61c2e0",
+  "why": "import address table slot of USER32.dll!TranslateMessage"
+ },
+ {
+  "addr": "0x61C2E4",
+  "old": [
+   "g_61c2e4"
+  ],
+  "new": "g_iat_GetMessageA_61c2e4",
+  "why": "import address table slot of USER32.dll!GetMessageA"
+ },
+ {
+  "addr": "0x61C2E8",
+  "old": [
+   "g_61C2E8"
+  ],
+  "new": "g_iat_PeekMessageA_61C2E8",
+  "why": "import address table slot of USER32.dll!PeekMessageA"
+ },
+ {
+  "addr": "0x61C2E8",
+  "old": [
+   "g_61c2e8"
+  ],
+  "new": "g_iat_PeekMessageA_61c2e8",
+  "why": "import address table slot of USER32.dll!PeekMessageA"
+ },
+ {
+  "addr": "0x61C2EC",
+  "old": [
+   "g_61C2EC"
+  ],
+  "new": "g_iat_DestroyWindow_61C2EC",
+  "why": "import address table slot of USER32.dll!DestroyWindow"
+ },
+ {
+  "addr": "0x61C2F4",
+  "old": [
+   "g_61C2F4"
+  ],
+  "new": "g_iat_SendMessageA_61C2F4",
+  "why": "import address table slot of USER32.dll!SendMessageA"
+ },
+ {
+  "addr": "0x61C2F8",
+  "old": [
+   "g_61C2F8"
+  ],
+  "new": "g_iat_SystemParametersInfoA_61C2F8",
+  "why": "import address table slot of USER32.dll!SystemParametersInfoA"
+ },
+ {
+  "addr": "0x61C2FC",
+  "old": [
+   "g_61C2FC"
+  ],
+  "new": "g_iat_ShowWindow_61C2FC",
+  "why": "import address table slot of USER32.dll!ShowWindow"
+ },
+ {
+  "addr": "0x61C300",
+  "old": [
+   "g_61C300"
+  ],
+  "new": "g_iat_SetFocus_61C300",
+  "why": "import address table slot of USER32.dll!SetFocus"
+ },
+ {
+  "addr": "0x61C304",
+  "old": [
+   "g_61C304"
+  ],
+  "new": "g_iat_SetTimer_61C304",
+  "why": "import address table slot of USER32.dll!SetTimer"
+ },
+ {
+  "addr": "0x61C308",
+  "old": [
+   "g_61C308"
+  ],
+  "new": "g_iat_LoadCursorA_61C308",
+  "why": "import address table slot of USER32.dll!LoadCursorA"
+ },
+ {
+  "addr": "0x61C30C",
+  "old": [
+   "g_61C30C"
+  ],
+  "new": "g_iat_IsWindow_61C30C",
+  "why": "import address table slot of USER32.dll!IsWindow"
+ },
+ {
+  "addr": "0x61C314",
+  "old": [
+   "g_61C314"
+  ],
+  "new": "g_iat_KillTimer_61C314",
+  "why": "import address table slot of USER32.dll!KillTimer"
+ },
+ {
+  "addr": "0x61C318",
+  "old": [
+   "g_61C318"
+  ],
+  "new": "g_iat_SetWindowTextA_61C318",
+  "why": "import address table slot of USER32.dll!SetWindowTextA"
+ },
+ {
+  "addr": "0x61C31C",
+  "old": [
+   "g_61C31C"
+  ],
+  "new": "g_iat_SetCapture_61C31C",
+  "why": "import address table slot of USER32.dll!SetCapture"
+ },
+ {
+  "addr": "0x61C320",
+  "old": [
+   "g_61C320"
+  ],
+  "new": "g_iat_ReleaseCapture_61C320",
+  "why": "import address table slot of USER32.dll!ReleaseCapture"
+ },
+ {
+  "addr": "0x61C324",
+  "old": [
+   "g_61C324"
+  ],
+  "new": "g_iat_GetCapture_61C324",
+  "why": "import address table slot of USER32.dll!GetCapture"
+ },
+ {
+  "addr": "0x61C32C",
+  "old": [
+   "g_61C32C"
+  ],
+  "new": "g_iat_PostMessageA_61C32C",
+  "why": "import address table slot of USER32.dll!PostMessageA"
+ },
+ {
+  "addr": "0x61C364",
+  "old": [
+   "g_61C364"
+  ],
+  "new": "g_iat_CallWindowProcA_61C364",
+  "why": "import address table slot of USER32.dll!CallWindowProcA"
+ },
+ {
+  "addr": "0x61C370",
+  "old": [
+   "g_61C370"
+  ],
+  "new": "g_iat_GetWindowLongA_61C370",
+  "why": "import address table slot of USER32.dll!GetWindowLongA"
+ },
+ {
+  "addr": "0x61C378",
+  "old": [
+   "g_61C378"
+  ],
+  "new": "g_iat_GetSysColor_61C378",
+  "why": "import address table slot of USER32.dll!GetSysColor"
+ },
+ {
+  "addr": "0x61C37C",
+  "old": [
+   "g_61c37c"
+  ],
+  "new": "g_iat_MessageBoxA_61c37c",
+  "why": "import address table slot of USER32.dll!MessageBoxA"
+ },
+ {
+  "addr": "0x61C384",
+  "old": [
+   "g_61C384"
+  ],
+  "new": "g_iat_SetRect_61C384",
+  "why": "import address table slot of USER32.dll!SetRect"
+ },
+ {
+  "addr": "0x61C398",
+  "old": [
+   "g_61C398"
+  ],
+  "new": "g_iat_CreateWindowExA_61C398",
+  "why": "import address table slot of USER32.dll!CreateWindowExA"
+ },
+ {
+  "addr": "0x61C39C",
+  "old": [
+   "g_61C39C"
+  ],
+  "new": "g_iat_GetFocus_61C39C",
+  "why": "import address table slot of USER32.dll!GetFocus"
+ },
+ {
+  "addr": "0x61C3A8",
+  "old": [
+   "g_61C3A8"
+  ],
+  "new": "g_iat_GetFileVersionInfoA_61C3A8",
+  "why": "import address table slot of VERSION.dll!GetFileVersionInfoA"
+ },
+ {
+  "addr": "0x61C3AC",
+  "old": [
+   "g_61C3AC"
+  ],
+  "new": "g_iat_GetFileVersionInfoSizeA_61C3AC",
+  "why": "import address table slot of VERSION.dll!GetFileVersionInfoSizeA"
+ },
+ {
+  "addr": "0x61C3B0",
+  "old": [
+   "g_61C3B0"
+  ],
+  "new": "g_iat_VerQueryValueA_61C3B0",
+  "why": "import address table slot of VERSION.dll!VerQueryValueA"
+ },
+ {
+  "addr": "0x61C3C4",
+  "old": [
+   "g_61c3c4"
+  ],
+  "new": "g_iat_timeEndPeriod_61c3c4",
+  "why": "import address table slot of WINMM.dll!timeEndPeriod"
+ },
+ {
+  "addr": "0x61C3C8",
+  "old": [
+   "g_61C3C8"
+  ],
+  "new": "g_iat_timeGetTime_61C3C8",
+  "why": "import address table slot of WINMM.dll!timeGetTime"
+ },
+ {
+  "addr": "0x61C3D4",
+  "old": [
+   "g_61C3D4"
+  ],
+  "new": "g_iat_mixerSetControlDetails_61C3D4",
+  "why": "import address table slot of WINMM.dll!mixerSetControlDetails"
+ },
+ {
+  "addr": "0x61C3D8",
+  "old": [
+   "g_61c3d8"
+  ],
+  "new": "g_iat_timeBeginPeriod_61c3d8",
+  "why": "import address table slot of WINMM.dll!timeBeginPeriod"
+ },
+ {
+  "addr": "0x61C3EC",
+  "old": [
+   "g_61C3EC"
+  ],
+  "new": "g_iat_gethostname_61C3EC",
+  "why": "import address table slot of WSOCK32.dll!gethostname"
+ },
+ {
+  "addr": "0x61C3F0",
+  "old": [
+   "g_61C3F0"
+  ],
+  "new": "g_iat_WSAStartup_61C3F0",
+  "why": "import address table slot of WSOCK32.dll!WSAStartup"
+ },
+ {
+  "addr": "0x61C3F4",
+  "old": [
+   "g_61C3F4"
+  ],
+  "new": "g_iat_gethostbyname_61C3F4",
+  "why": "import address table slot of WSOCK32.dll!gethostbyname"
+ },
+ {
+  "addr": "0x61C3F8",
+  "old": [
+   "g_61C3F8"
+  ],
+  "new": "g_iat_WSACleanup_61C3F8",
+  "why": "import address table slot of WSOCK32.dll!WSACleanup"
+ },
+ {
+  "addr": "0x61C404",
+  "old": [
+   "g_61C404"
+  ],
+  "new": "g_iat_CoCreateGuid_61C404",
+  "why": "import address table slot of ole32.dll!CoCreateGuid"
+ },
+ {
+  "addr": "0x61C584",
+  "old": [
+   "g_61c584"
+  ],
+  "new": "g_flt_0_61c584",
+  "why": ".rdata float constant 0"
+ },
+ {
+  "addr": "0x61C590",
+  "old": [
+   "g_61c590"
+  ],
+  "new": "g_dbl_1em7_61c590",
+  "why": ".rdata double constant 1.000000012e-07"
+ },
+ {
+  "addr": "0x61C598",
+  "old": [
+   "g_61c598"
+  ],
+  "new": "g_flt_1_61c598",
+  "why": ".rdata float constant 1"
+ },
+ {
+  "addr": "0x61C59C",
+  "old": [
+   "g_61c59c"
+  ],
+  "new": "g_flt_0_1_61c59c",
+  "why": ".rdata float constant 0.1"
+ },
+ {
+  "addr": "0x61C5A4",
+  "old": [
+   "g_61c5a4"
+  ],
+  "new": "g_flt_neg0_5_61c5a4",
+  "why": ".rdata float constant -0.5"
+ },
+ {
+  "addr": "0x61C5A8",
+  "old": [
+   "g_61c5a8"
+  ],
+  "new": "g_flt_neg1_61c5a8",
+  "why": ".rdata float constant -1"
+ },
+ {
+  "addr": "0x61C690",
+  "old": [
+   "g_61c690"
+  ],
+  "new": "g_dbl_0_61c690",
+  "why": ".rdata double constant 0"
+ },
+ {
+  "addr": "0x61C718",
+  "old": [
+   "g_61c718"
+  ],
+  "new": "g_flt_9_92_61c718",
+  "why": ".rdata float constant 9.9200001"
+ },
+ {
+  "addr": "0x61C948",
+  "old": [
+   "g_61c948"
+  ],
+  "new": "g_dbl_1_61c948",
+  "why": ".rdata double constant 1"
+ },
+ {
+  "addr": "0x61C950",
+  "old": [
+   "g_61c950"
+  ],
+  "new": "g_flt_0_01_61c950",
+  "why": ".rdata float constant 0.0099999998"
+ },
+ {
+  "addr": "0x61CCA0",
+  "old": [
+   "g_61cca0"
+  ],
+  "new": "g_flt_inv_32767_61cca0",
+  "why": ".rdata float constant 3.0518509e-05"
+ },
+ {
+  "addr": "0x61CCA4",
+  "old": [
+   "g_61cca4"
+  ],
+  "new": "g_flt_inv_pi_61cca4",
+  "why": ".rdata float constant 0.31830987"
+ },
+ {
+  "addr": "0x61CDA0",
+  "old": [
+   "g_61cda0"
+  ],
+  "new": "g_flt_3_61cda0",
+  "why": ".rdata float constant 3"
+ },
+ {
+  "addr": "0x61D23C",
+  "old": [
+   "g_61d23c"
+  ],
+  "new": "g_flt_2_61d23c",
+  "why": ".rdata float constant 2"
+ },
+ {
+  "addr": "0x61D880",
+  "old": [
+   "g_61D880"
+  ],
+  "new": "g_flt_5_61D880",
+  "why": ".rdata float constant 5"
+ },
+ {
+  "addr": "0x61D884",
+  "old": [
+   "g_61D884"
+  ],
+  "new": "g_flt_10_61D884",
+  "why": ".rdata float constant 10"
+ },
+ {
+  "addr": "0x61D888",
+  "old": [
+   "g_61D888"
+  ],
+  "new": "g_flt_75_61D888",
+  "why": ".rdata float constant 75"
+ },
+ {
+  "addr": "0x61D88C",
+  "old": [
+   "g_61D88C"
+  ],
+  "new": "g_flt_10_61D88C",
+  "why": ".rdata float constant 10"
+ },
+ {
+  "addr": "0x61D974",
+  "old": [
+   "g_61d974"
+  ],
+  "new": "g_flt_11_44_61d974",
+  "why": ".rdata float constant 11.44"
+ },
+ {
+  "addr": "0x61D978",
+  "old": [
+   "g_61d978"
+  ],
+  "new": "g_flt_11_14_61d978",
+  "why": ".rdata float constant 11.14 (read as float)"
+ },
+ {
+  "addr": "0x61D97C",
+  "old": [
+   "g_61d97c"
+  ],
+  "new": "g_flt_11_05_61d97c",
+  "why": ".rdata float constant 11.05 (read as float)"
+ },
+ {
+  "addr": "0x61D980",
+  "old": [
+   "g_61d980"
+  ],
+  "new": "g_flt_11_04_61d980",
+  "why": ".rdata float constant 11.04 (read as float)"
+ },
+ {
+  "addr": "0x61D984",
+  "old": [
+   "g_61d984"
+  ],
+  "new": "g_flt_10_5_61d984",
+  "why": ".rdata float constant 10.5 (read as float)"
+ },
+ {
+  "addr": "0x61D988",
+  "old": [
+   "g_61d988"
+  ],
+  "new": "g_flt_10_48_61d988",
+  "why": ".rdata float constant 10.48 (read as float)"
+ },
+ {
+  "addr": "0x61D98C",
+  "old": [
+   "g_61d98c"
+  ],
+  "new": "g_flt_10_85_61d98c",
+  "why": ".rdata float constant 10.85 (read as float)"
+ },
+ {
+  "addr": "0x61D990",
+  "old": [
+   "g_61d990"
+  ],
+  "new": "g_flt_100_61d990",
+  "why": ".rdata float constant 100"
+ },
+ {
+  "addr": "0x61D998",
+  "old": [
+   "g_61d998"
+  ],
+  "new": "g_flt_1em7_61d998",
+  "why": ".rdata float constant 1e-07"
+ },
+ {
+  "addr": "0x61D9A0",
+  "old": [
+   "g_61d9a0"
+  ],
+  "new": "g_flt_0_01_61d9a0",
+  "why": ".rdata float constant 0.0099999998 (read as float)"
+ },
+ {
+  "addr": "0x61DD2C",
+  "old": [
+   "g_61dd2c"
+  ],
+  "new": "g_flt_flt_max_61dd2c",
+  "why": ".rdata float constant 3.4028235e+38"
+ },
+ {
+  "addr": "0x61DEB0",
+  "old": [
+   "g_61deb0"
+  ],
+  "new": "g_dbl_0_001_61deb0",
+  "why": ".rdata double constant 0.001"
+ },
+ {
+  "addr": "0x61E158",
+  "old": [
+   "g_61e158"
+  ],
+  "new": "g_flt_0_001_61e158",
+  "why": ".rdata float constant 0.001"
+ },
+ {
+  "addr": "0x61E690",
+  "old": [
+   "g_61e690"
+  ],
+  "new": "g_flt_6_61e690",
+  "why": ".rdata float constant 6"
+ },
+ {
+  "addr": "0x6209D8",
+  "old": [
+   "g_6209d8"
+  ],
+  "new": "g_flt_2_6209d8",
+  "why": ".rdata float constant 2"
+ },
+ {
+  "addr": "0x6209E4",
+  "old": [
+   "g_6209e4"
+  ],
+  "new": "g_flt_1_2_6209e4",
+  "why": ".rdata float constant 1.2"
+ },
+ {
+  "addr": "0x6209E8",
+  "old": [
+   "g_6209e8"
+  ],
+  "new": "g_flt_3_6209e8",
+  "why": ".rdata float constant 3"
+ },
+ {
+  "addr": "0x6209EC",
+  "old": [
+   "g_6209ec"
+  ],
+  "new": "g_flt_5_6209ec",
+  "why": ".rdata float constant 5"
+ },
+ {
+  "addr": "0x6209F0",
+  "old": [
+   "g_6209f0"
+  ],
+  "new": "g_flt_5_6209f0",
+  "why": ".rdata float constant 5"
+ },
+ {
+  "addr": "0x6209F4",
+  "old": [
+   "g_6209f4"
+  ],
+  "new": "g_flt_3_6209f4",
+  "why": ".rdata float constant 3"
+ },
+ {
+  "addr": "0x6209F8",
+  "old": [
+   "g_6209f8"
+  ],
+  "new": "g_flt_0_15_6209f8",
+  "why": ".rdata float constant 0.15000001"
+ },
+ {
+  "addr": "0x620B10",
+  "old": [
+   "g_620b10"
+  ],
+  "new": "g_flt_quarter_pi_620b10",
+  "why": ".rdata float constant 0.78539819"
+ },
+ {
+  "addr": "0x621178",
+  "old": [
+   "g_621178"
+  ],
+  "new": "g_flt_neg_flt_max_621178",
+  "why": ".rdata float constant -3.4028235e+38"
+ },
+ {
+  "addr": "0x62117C",
+  "old": [
+   "g_62117c"
+  ],
+  "new": "g_flt_two_pi_62117c",
+  "why": ".rdata float constant 6.2831855"
+ },
+ {
+  "addr": "0x62128C",
+  "old": [
+   "g_62128c"
+  ],
+  "new": "g_flt_1em5_62128c",
+  "why": ".rdata float constant 9.9999997e-06"
+ },
+ {
+  "addr": "0x621400",
+  "old": [
+   "g_621400"
+  ],
+  "new": "g_flt_half_pi_621400",
+  "why": ".rdata float constant 1.5707964"
+ },
+ {
+  "addr": "0x621404",
+  "old": [
+   "g_621404"
+  ],
+  "new": "g_flt_pi_621404",
+  "why": ".rdata float constant 3.1415927"
+ },
+ {
+  "addr": "0x621494",
+  "old": [
+   "g_621494"
+  ],
+  "new": "g_flt_1_1_621494",
+  "why": ".rdata float constant 1.1"
+ },
+ {
+  "addr": "0x621D30",
+  "old": [
+   "g_621d30"
+  ],
+  "new": "g_dbl_two_pi_621d30",
+  "why": ".rdata double constant 6.2831853"
+ },
+ {
+  "addr": "0x621D48",
+  "old": [
+   "g_621d48"
+  ],
+  "new": "g_flt_inv_two_pi_621d48",
+  "why": ".rdata float constant 0.15915494"
+ },
+ {
+  "addr": "0x621D4C",
+  "old": [
+   "g_621d4c"
+  ],
+  "new": "g_flt_neg_pi_621d4c",
+  "why": ".rdata float constant -3.1415927"
+ },
+ {
+  "addr": "0x621DD0",
+  "old": [
+   "g_621dd0"
+  ],
+  "new": "g_flt_0_0001_621dd0",
+  "why": ".rdata float constant 9.9999997e-05"
+ },
+ {
+  "addr": "0x621E08",
+  "old": [
+   "g_621e08"
+  ],
+  "new": "g_flt_0_5_621e08",
+  "why": ".rdata float constant 0.5"
+ },
+ {
+  "addr": "0x622358",
+  "old": [
+   "g_622358"
+  ],
+  "new": "g_flt_11_45_622358",
+  "why": ".rdata float constant 11.45"
+ },
+ {
+  "addr": "0x62235C",
+  "old": [
+   "g_62235c"
+  ],
+  "new": "g_flt_10_51_62235c",
+  "why": ".rdata float constant 10.51"
+ },
+ {
+  "addr": "0x622360",
+  "old": [
+   "g_622360"
+  ],
+  "new": "g_flt_10_81_622360",
+  "why": ".rdata float constant 10.81"
+ },
+ {
+  "addr": "0x622364",
+  "old": [
+   "g_622364"
+  ],
+  "new": "g_flt_10_55_622364",
+  "why": ".rdata float constant 10.55"
+ },
+ {
+  "addr": "0x6224B8",
+  "old": [
+   "g_6224b8"
+  ],
+  "new": "g_dbl_1_08_6224b8",
+  "why": ".rdata double constant 1.08"
+ },
+ {
+  "addr": "0x6224C0",
+  "old": [
+   "g_6224c0"
+  ],
+  "new": "g_dbl_1_05_6224c0",
+  "why": ".rdata double constant 1.05"
+ },
+ {
+  "addr": "0x6224C8",
+  "old": [
+   "g_6224c8"
+  ],
+  "new": "g_dbl_1_09_6224c8",
+  "why": ".rdata double constant 1.09"
+ },
+ {
+  "addr": "0x6224D0",
+  "old": [
+   "g_6224d0"
+  ],
+  "new": "g_flt_1_13_6224d0",
+  "why": ".rdata float constant 1.13"
+ },
+ {
+  "addr": "0x6224D8",
+  "old": [
+   "g_6224d8"
+  ],
+  "new": "g_dbl_1_06_6224d8",
+  "why": ".rdata double constant 1.06"
+ },
+ {
+  "addr": "0x623E70",
+  "old": [
+   "g_623e70"
+  ],
+  "new": "g_flt_1_2_623e70",
+  "why": ".rdata float constant 1.2"
+ },
+ {
+  "addr": "0x626F8C",
+  "old": [
+   "g_626f8c"
+  ],
+  "new": "g_flt_2000_626f8c",
+  "why": ".rdata float constant 2000"
+ },
+ {
+  "addr": "0x6277BC",
+  "old": [
+   "g_6277bc"
+  ],
+  "new": "g_flt_0_909091_6277bc",
+  "why": ".rdata float constant 0.90909088"
+ },
+ {
+  "addr": "0x6277C0",
+  "old": [
+   "g_6277c0"
+  ],
+  "new": "g_flt_0_833333_6277c0",
+  "why": ".rdata float constant 0.83333331"
+ },
+ {
+  "addr": "0x627C00",
+  "old": [
+   "g_627c00"
+  ],
+  "new": "g_flt_0_99_627c00",
+  "why": ".rdata float constant 0.99000001"
+ },
+ {
+  "addr": "0x627C04",
+  "old": [
+   "g_627c04"
+  ],
+  "new": "g_flt_51_627c04",
+  "why": ".rdata float constant 51"
+ },
+ {
+  "addr": "0x627C08",
+  "old": [
+   "g_627c08"
+  ],
+  "new": "g_flt_26_627c08",
+  "why": ".rdata float constant 26"
+ },
+ {
+  "addr": "0x627C0C",
+  "old": [
+   "g_627c0c"
+  ],
+  "new": "g_flt_2_5_627c0c",
+  "why": ".rdata float constant 2.5"
+ },
+ {
+  "addr": "0x628114",
+  "old": [
+   "g_628114"
+  ],
+  "new": "g_flt_999_628114",
+  "why": ".rdata float constant 999"
+ },
+ {
+  "addr": "0x6289F8",
+  "old": [
+   "g_6289f8"
+  ],
+  "new": "g_flt_50_6289f8",
+  "why": ".rdata float constant 50"
+ },
+ {
+  "addr": "0x629D80",
+  "old": [
+   "g_629d80"
+  ],
+  "new": "g_flt_3_629d80",
+  "why": ".rdata float constant 3"
+ },
+ {
+  "addr": "0x629D84",
+  "old": [
+   "g_629d84"
+  ],
+  "new": "g_flt_4_629d84",
+  "why": ".rdata float constant 4"
+ },
+ {
+  "addr": "0x629D88",
+  "old": [
+   "g_629d88"
+  ],
+  "new": "g_flt_8_629d88",
+  "why": ".rdata float constant 8"
+ },
+ {
+  "addr": "0x62C9A0",
+  "old": [
+   "g_62c9a0"
+  ],
+  "new": "g_flt_0_5_62c9a0",
+  "why": ".rdata float constant 0.5 (read as float)"
+ },
+ {
+  "addr": "0x62C9A4",
+  "old": [
+   "g_62c9a4"
+  ],
+  "new": "g_flt_0_2_62c9a4",
+  "why": ".rdata float constant 0.2 (read as float)"
+ },
+ {
+  "addr": "0x62C9B0",
+  "old": [
+   "g_62c9b0"
+  ],
+  "new": "g_flt_0_03_62c9b0",
+  "why": ".rdata float constant 0.029999999"
+ },
+ {
+  "addr": "0x62C9C8",
+  "old": [
+   "g_62c9c8"
+  ],
+  "new": "g_flt_1_62c9c8",
+  "why": ".rdata float constant 1"
+ }
+]

@@ -21,7 +21,7 @@ extern int g_66e1e4;
 extern int g_66e1f0[];
 extern int g_66e3f4;
 extern int g_66e3f8;
-extern float g_61c59c;
+extern float g_flt_0_1_61c59c;
 
 // 0x48BAC0/0x48BAD0 — this TU's static initializer: the (0, 1, 0) float
 // triple at 0x66E3E8 next to the scan globals.
@@ -198,25 +198,25 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
     if (p0[0] < 0.0f)
         x0 = 0.0f;
     else if (map->width <= p0[0])
-        x0 = map->width - g_61c59c;
+        x0 = map->width - g_flt_0_1_61c59c;
     else
         x0 = p0[0];
     if (p0[2] < 0.0f)
         y0 = 0.0f;
     else if (map->height <= p0[2])
-        y0 = map->height - g_61c59c;
+        y0 = map->height - g_flt_0_1_61c59c;
     else
         y0 = p0[2];
     if (p1[0] < 0.0f)
         x1 = 0.0f;
     else if (map->width <= p1[0])
-        x1 = map->width - g_61c59c;
+        x1 = map->width - g_flt_0_1_61c59c;
     else
         x1 = p1[0];
     if (p1[2] < 0.0f)
         y1 = 0.0f;
     else if (map->height <= p1[2])
-        y1 = map->height - g_61c59c;
+        y1 = map->height - g_flt_0_1_61c59c;
     else
         y1 = p1[2];
     int color = g_object_manager_66db74->Mask_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);

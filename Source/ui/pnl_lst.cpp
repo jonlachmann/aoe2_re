@@ -183,7 +183,7 @@ int TListPanel::Tick_4B5AB0()
     M_4A1160();
     if (autoScrollUp_1b4 == 0 && autoScrollDown_1b8 == 0)
         return 0;
-    unsigned int now = (unsigned int)g_61C3C8();
+    unsigned int now = (unsigned int)g_iat_timeGetTime_61C3C8();
     if ((now - (unsigned int)lastTick_1ac) < (unsigned int)tickInterval_1b0)
         return 0;
     lastTick_1ac = (int)now;
@@ -534,9 +534,9 @@ void TListPanel::Draw_4B6330()
     int dc = render_area_20->GetDC_45FE50("pnl_lst::draw");
     if (dc != 0)
     {
-        g_61C06C(dc, clip_rgn_8c);
-        int saved = g_61C038((void*)dc, font_108);
-        g_61C074(dc, 1);
+        g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
+        int saved = g_iat_SelectObject_61C038((void*)dc, font_108);
+        g_iat_SetBkMode_61C074(dc, 1);
         short bx = topLine_100;
         while (bx <= bottomLine_102)
         {
@@ -548,8 +548,8 @@ void TListPanel::Draw_4B6330()
             bx++;
             i++;
         }
-        g_61C038((void*)dc, saved);
-        g_61C06C(dc, 0);
+        g_iat_SelectObject_61C038((void*)dc, saved);
+        g_iat_SelectClipRgn_61C06C(dc, 0);
         render_area_20->ReleaseDC_45FEA0("pnl_lst::draw");
     }
     if (field_1c0 != 0)

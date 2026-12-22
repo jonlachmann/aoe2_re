@@ -247,7 +247,7 @@ public:
     virtual void g10(); virtual void g14(); virtual void g18();
     virtual void SetFrame_1C(RGE_Sprite* s, int frame);              // +0x1C
 };
-extern float g_61cca4;   // 1/pi
+extern float g_flt_inv_pi_61cca4;   // 1/pi
 class C_vt61CC40_406830 : public RGE_Action_Missile {
 public:
     void SetState_406830(unsigned char s);
@@ -457,7 +457,7 @@ struct CC40Node {
     CC40Node* next;               // +0x10
 };
 
-extern float g_61cca4;   // 1/pi
+extern float g_flt_inv_pi_61cca4;   // 1/pi
 MATCH_FUNC(0x406B70)
 char RGE_Action_Missile::Update_406B70()
 {
@@ -509,7 +509,7 @@ char RGE_Action_Missile::Update_406B70()
         RGE_Sprite* s = actor_08->sprite_10;
         if (s->count_5e > 1 && (s->sequence_type_70 & 1) != 1) {
             ((CC40Obj*)actor_08)->gfx_18->SetFrame_1C(s, (int)((float)atan2(((CC40Obj*)actor_08)->master_08->b16c == 0 ? step : sqrt(dy * dy + dx * dx),
-                                                         dz * 0.5f) * s->count_5e * g_61cca4));
+                                                         dz * 0.5f) * s->count_5e * g_flt_inv_pi_61cca4));
         }
         if (remaining_dist_54 > 0.1f)
             ((CC40Obj*)actor_08)->b174 = 1;

@@ -234,7 +234,7 @@ C_pnl_msg_4B69C0::~C_pnl_msg_4B69C0()
 {
     if (field_330 != 0)
     {
-        g_61C098((void*)field_330);
+        g_iat_DeleteObject_61C098((void*)field_330);
         field_330 = 0;
     }
     TDrawArea* d = (TDrawArea*)field_334;
@@ -270,7 +270,7 @@ void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
         areaWidth_368 + a1 < render_area_20->Width)
         goto tail;
     if (gdiObject_330 != 0) {
-        g_61C098((void*)gdiObject_330);
+        g_iat_DeleteObject_61C098((void*)gdiObject_330);
         gdiObject_330 = 0;
     }
     old = drawArea_334;
@@ -288,7 +288,7 @@ void TMessagePanel::SetPosition_4B6AA0(int a1, int a2, int a3, int a4)
     field_33c = 0;
     field_340 = width_14 - 1;
     field_344 = height_18 - 1;
-    gdiObject_330 = g_61C088(0, 0, field_340, field_344);
+    gdiObject_330 = g_iat_CreateRectRgn_61C088(0, 0, field_340, field_344);
 tail:
     if (drawArea_334 != 0) {
         *(TRect*)&savedRect_348 = *(TRect*)&field_338;

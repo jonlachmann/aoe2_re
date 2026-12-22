@@ -139,7 +139,7 @@ MATCH_FUNC(0x440C40)
 void TDebugLog::LogTime_440C40()
 {
     int v5;
-    unsigned int v2 = g_61C3C8();
+    unsigned int v2 = g_iat_timeGetTime_61C3C8();
     time_5FD3A5(&v5);
     TTm* v3 = localtime_5FD245(&v5);
     unsigned int delta = v2 - (unsigned int)start_ms_24;
@@ -203,7 +203,7 @@ void TDebugLog::Open_440D40(char* a1, int a2)
         strcpy(v4, a1);
     if (to_file_0c != 0 && (opened_1c == 0 || fallback_20 != 0))
     {
-        start_ms_24 = (int)g_61C3C8();
+        start_ms_24 = (int)g_iat_timeGetTime_61C3C8();
         for (int i = 1; i <= 25; i++)
         {
             if (a2 != 0)

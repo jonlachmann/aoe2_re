@@ -447,7 +447,7 @@ void sub_473BF0()
 {
     if (g_66db6c != 0)
     {
-        g_61C168((void*)g_66db6c);
+        g_iat_GlobalFree_61C168((void*)g_66db6c);
         g_66db6c = 0;
     }
 }

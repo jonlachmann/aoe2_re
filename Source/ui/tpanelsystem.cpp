@@ -26,8 +26,8 @@ public:
 
 extern char g_vt_621F64f;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int (__stdcall *g_61C378)(int a1);
-extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
+extern int (__stdcall *g_iat_GetSysColor_61C378)(int a1);
+extern void (__stdcall *g_iat_SystemParametersInfoA_61C2F8)(int a1, int a2, void* a3, int a4);
 #include "crt/win32_imports.hpp"
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
@@ -170,9 +170,9 @@ void TPanelSystem::SetCapturePanel_5BE8D0(int index)
 // third element of a seven-int local block, then loop transforming the block
 // through the two 0x61C2E0/0x61C2DC calls until enumeration stops, and finally
 // publish +0xAD0 through 0x61C2F8.
-extern int (__stdcall *g_61C2E8)(void* a1, int a2, int a3, int a4, int a5);
-extern int (__stdcall *g_61C2E0)(void* a1);
-extern int (__stdcall *g_61C2DC)(void* a1);
+extern int (__stdcall *g_iat_PeekMessageA_61C2E8)(void* a1, int a2, int a3, int a4, int a5);
+extern int (__stdcall *g_iat_TranslateMessage_61C2E0)(void* a1);
+extern int (__stdcall *g_iat_DispatchMessageA_61C2DC)(void* a1);
 
 // 0x4A0040 — restore the window/text system colours captured at init
 // (+0xADC/+0xAE0) when they changed.
@@ -370,7 +370,7 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
             current_10 = (int)p;
             p->Vt_52(1);
             ((T49FPanel*)current_10)->Vt_08(2);
-            g_61C2CC((void*)g_664528);
+            g_iat_UpdateWindow_61C2CC((void*)g_664528);
             return 1;
         }
     }
@@ -474,7 +474,7 @@ int TPanelSystem::AllocList_49F9F0()
     if (!head_14)
         return 0;
     head_14->panel_0 = 0;
-    int (__stdcall *fn)(int) = g_61C378;
+    int (__stdcall *fn)(int) = g_iat_GetSysColor_61C378;
     head_14->prev_4 = head_14;
     head_14->next_8 = head_14;
     field_adc = fn(5);
@@ -512,7 +512,7 @@ void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
     current_10 = (int)obj;
     obj->Vt_52(1);
     ((T49FB00Obj*)current_10)->Vt_08(2);
-    g_61C2CC((void*)g_664528);
+    g_iat_UpdateWindow_61C2CC((void*)g_664528);
     if (a2)
         RefreshFocus_49F8E0();
 }
@@ -592,7 +592,7 @@ void TPanelSystem::ReleasePalette_49FE00(int a1)
     for (int i = 0; i < 10; i++) {
         if (palettes_20[i] == a1) {
             if (--paletteRefs_a70[i] == 0) {
-                g_61C098((void*)palettes_20[i]);
+                g_iat_DeleteObject_61C098((void*)palettes_20[i]);
                 palettes_20[i] = 0;
                 palettePaths_48[i * 0x104] = 0;
             }
@@ -629,7 +629,7 @@ void TPanelSystem::M_49FED0()
         return;
     void* r = (((T6645Slot*)ADDR(g_game_6645c4)))->Vt_08(0x64);
     if (r != 0 && *(char*)r == '1') {
-        g_61C2F8(0x6e, 0, &field_ad0, 0);
+        g_iat_SystemParametersInfoA_61C2F8(0x6e, 0, &field_ad0, 0);
         field_acc = 1;
     }
 }
@@ -641,19 +641,19 @@ void TPanelSystem::M_49FF20()
     if (field_acc == 0)
         return;
     int local[7];
-    int (__stdcall *pEnum)(void*, int, int, int, int) = g_61C2E8;
+    int (__stdcall *pEnum)(void*, int, int, int, int) = g_iat_PeekMessageA_61C2E8;
     field_acc = 0;
     if (pEnum(&local[0], 0, 0, 0, 1) != 0)
     {
-        int (__stdcall *pE0)(void*) = g_61C2E0;
-        int (__stdcall *pDC)(void*) = g_61C2DC;
+        int (__stdcall *pE0)(void*) = g_iat_TranslateMessage_61C2E0;
+        int (__stdcall *pDC)(void*) = g_iat_DispatchMessageA_61C2DC;
         do
         {
             pE0(&local[0]);
             pDC(&local[0]);
         } while (pEnum(&local[0], 0, 0, 0, 1) != 0);
     }
-    g_61C2F8(0x6f, field_ad0, 0, 0);
+    g_iat_SystemParametersInfoA_61C2F8(0x6f, field_ad0, 0, 0);
 }
 
 MATCH_FUNC(0x49FFA0)

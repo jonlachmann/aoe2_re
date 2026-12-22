@@ -130,7 +130,7 @@ MATCH_FUNC(0x5AC410)
 C_tpnl_tim_5AC410::~C_tpnl_tim_5AC410()
 {
     if (field_134) {
-        g_61C098((void*)field_134);
+        g_iat_DeleteObject_61C098((void*)field_134);
         field_134 = 0;
     }
     TDrawArea* d = field_138;
@@ -155,7 +155,7 @@ void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
         edge_x_170 + a1 < render_area_20->Width)
         goto tail;
     if (old_draw_134 != 0) {
-        g_61C098((void*)old_draw_134);
+        g_iat_DeleteObject_61C098((void*)old_draw_134);
         old_draw_134 = 0;
     }
     old = (int)draw_area_138;
@@ -173,7 +173,7 @@ void TRIBE_Panel_Time::SetPosSize_5AC4A0(int a1, int a2, int a3, int a4)
     rect_y_140 = 0;
     rect_w_144 = width_14 - 1;
     rect_h_148 = height_18 - 1;
-    old_draw_134 = g_61C088(0, 0, rect_w_144, rect_h_148);
+    old_draw_134 = g_iat_CreateRectRgn_61C088(0, 0, rect_w_144, rect_h_148);
 tail:
     if (draw_area_138 != 0) {
         *(TRect*)&rect_14c = *(TRect*)&rect_x_13c;
@@ -190,7 +190,7 @@ MATCH_FUNC(0x5AC630)
 void TRIBE_Panel_Time::Refresh_5AC630()
 {
     clock_118 = (C_tpnl_tim_Clock*)g_game_6645c4->world_41C;
-    start_time_120 = g_61C3C8();
+    start_time_120 = g_iat_timeGetTime_61C3C8();
 }
 
 // 0x5AC660 — select the display mode and player index: refresh +0x104/+0x11C,

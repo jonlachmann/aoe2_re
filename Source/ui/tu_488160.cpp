@@ -198,7 +198,7 @@ extern int g_64d4d8;
 extern unsigned char g_65e3c8;
 extern int g_652bb8;
 extern int g_66e3f4;
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 static inline float Z46B270(const Vector3& v) { return v.z; }
@@ -284,7 +284,7 @@ extern unsigned int g_620960;
 // groups (0x46A570) and the vote (0x46B080).
 #include "app/C_vt61D890.hpp"
 static inline void Div46CE10(Vector3& v, float d) { v.x /= d; v.y /= d; v.z /= d; }
-extern float g_6209e4;   // 1.2f
+extern float g_flt_1_2_6209e4;   // 1.2f
 static inline void Add46CE10(Vector3& s, const Vector3& v) { float a = v.x; s.x += a; float b = v.y; s.y += b; float c = v.z; s.z += c; }
 
 // 0x46D390 — head for the member nearest (x/z) to the goal +0x100 (or the
@@ -394,13 +394,13 @@ static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b *
 extern int g_66d650;
 extern int g_66d654[];
 extern char g_66FA50;
-extern float g_6209e8;   // 3.0f (a literal divisor becomes a multiply)
-extern float g_6209ec;   // 5.0f (the literal compare schedules differently)
+extern float g_flt_3_6209e8;   // 3.0f (a literal divisor becomes a multiply)
+extern float g_flt_5_6209ec;   // 5.0f (the literal compare schedules differently)
 #endif
 
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
-extern float g_6209d8;
+extern float g_flt_2_6209d8;
 extern int g_66d4c0[];
 
 // 0x4712D0 — per-tick attack step (slot +0xA8 caller 0x46B270, `done` set when
@@ -480,7 +480,7 @@ extern int g_64d4e0;              // use the quadtree planner 0x483F00
 extern int g_64d4e4;              // use the tile search 0x4A83B0
 extern int g_66e3fc;              // exclusion list count (0x48BD20)
 extern int g_66dfe4[128];         // exclusion list
-extern double g_61c590;           // |d| epsilon (1e-7f)
+extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
 void Smooth_48BD90(RGE_Action_Object* obj, TPtList_4A6E60* path);
@@ -550,7 +550,7 @@ static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; 
 // ---- from Source/ui/C_cluster_489C60.cpp
 #include "C_cluster_489C60.hpp"
 
-extern double g_61c590;           // |d| epsilon (1e-7f)
+extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 
 // Copy a by-value vector into *d (gives the original's load-then-store copy).
 static inline void CopyV(Vector3* d, Vector3 s) { *d = s; }
@@ -1214,7 +1214,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
         if (target) {
             RGE_Action_Object* t = World()->GetObject_5EA420(ORD->target_24);
             TUGOrder* o3 = ORD;
-            if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o3->range_20) < g_61c590) {
+            if (fabs(t->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o3->range_20) < g_dbl_1em7_61c590) {
                 o3->SetCategory_4A6B90(0, 1);
 
                 continue;
@@ -1328,7 +1328,7 @@ double C_cluster_489C60::MultiplyAdd_489EE0(float addend, float factorA,
 MATCH_FUNC(0x489EF0)
 void C_cluster_489C60::Move_489EF0(float d)
 {
-    if (fabs(d) > g_61c590) {
+    if (fabs(d) > g_dbl_1em7_61c590) {
         pos_34 += d * axis_40;
         Changed_98(0, 1);
     }
@@ -1337,7 +1337,7 @@ void C_cluster_489C60::Move_489EF0(float d)
 MATCH_FUNC(0x489F50)
 void C_cluster_489C60::Move_489F50(float d)
 {
-    if (fabs(d) > g_61c590) {
+    if (fabs(d) > g_dbl_1em7_61c590) {
         pos_34 += d * axis_4c;
         Changed_98(0, 1);
     }
@@ -1346,7 +1346,7 @@ void C_cluster_489C60::Move_489F50(float d)
 MATCH_FUNC(0x489FB0)
 void C_cluster_489C60::Move_489FB0(float d)
 {
-    if (fabs(d) > g_61c590) {
+    if (fabs(d) > g_dbl_1em7_61c590) {
         pos_34 += d * axis_58;
         Changed_98(0, 1);
     }
@@ -1356,7 +1356,7 @@ void C_cluster_489C60::Move_489FB0(float d)
 MATCH_FUNC(0x48A010)
 void C_cluster_489C60::Rotate_48A010(float angle)
 {
-    if (fabs(angle) > g_61c590) {
+    if (fabs(angle) > g_dbl_1em7_61c590) {
         Matrix3 m;
         m.Rotation_4875B0(angle, &axis_4c);
         axis_40 = m * axis_40;

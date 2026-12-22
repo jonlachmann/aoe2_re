@@ -143,7 +143,7 @@ int TTextPanel::GetTextRect_4BD6A0(int a1)
     void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50("pnl_txt::get_text_rect");
     if (found != 0)
     {
-        int (__stdcall *fn)(void*, int) = g_61C038;
+        int (__stdcall *fn)(void*, int) = g_iat_SelectObject_61C038;
         int saved = fn(found, font_108);
         MeasureRow_4BCBC0((int)found, 0, 0, (void*)a1, 0, 0);
         fn(found, saved);

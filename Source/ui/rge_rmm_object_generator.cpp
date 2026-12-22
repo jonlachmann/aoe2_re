@@ -336,7 +336,7 @@ public:
 // place one of four corner types (0x29B/0x293/0x40/0x58, each at most once)
 // at the region's middle.
 #include "ui/C_vt623920.hpp"
-extern float g_61c598;           // 1.0f
+extern float g_flt_1_61c598;           // 1.0f
 struct S4C52D0Node {
     char pad_00[4];
     char on_04;                  // +0x04
@@ -640,7 +640,7 @@ void RGE_RMM_Object_Generator::PaintSquare_4C3FD0(int x, int y, int r, unsigned 
             if (farr != 0)
             {
                 unsigned char terr = tiles[yy][xi].terrain;
-                if (farr[terr] > g_61c584)
+                if (farr[terr] > g_flt_0_61c584)
                     ((unsigned char**)(void*)pool_2c)[yy][xi] = colour;
             }
         }
@@ -706,13 +706,13 @@ void RGE_RMM_Object_Generator::PlaceScattered_4C41A0(S4C3Row* row, int a3)
                 {
                     float fx = (float)x;
                     float fy = (float)y;
-                    if (ty->f34 - (short)ty->f34 > g_61c584)
+                    if (ty->f34 - (short)ty->f34 > g_flt_0_61c584)
                     {
                         float t = fx;
                         t += g_flt_0_5_61C588;
                         fx = t;
                     }
-                    if (ty->f38 - (short)ty->f38 > g_61c584)
+                    if (ty->f38 - (short)ty->f38 > g_flt_0_61c584)
                     {
                         float t = fy;
                         t += g_flt_0_5_61C588;
@@ -776,13 +776,13 @@ void RGE_RMM_Object_Generator::PlaceRandom_4C4460(S4C3Row* row)
                 {
                     float fx = (float)x;
                     float fy = (float)y;
-                    if (ty->f34 - (short)ty->f34 > g_61c584)
+                    if (ty->f34 - (short)ty->f34 > g_flt_0_61c584)
                     {
                         float t = fx;
                         t += g_flt_0_5_61C588;
                         fx = t;
                     }
-                    if (ty->f38 - (short)ty->f38 > g_61c584)
+                    if (ty->f38 - (short)ty->f38 > g_flt_0_61c584)
                     {
                         float t = fy;
                         t += g_flt_0_5_61C588;
@@ -879,13 +879,13 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
             continue;
         float fx = (float)px;
         float fy = (float)py;
-        if (ty->f34 - (short)ty->f34 > g_61c584)
+        if (ty->f34 - (short)ty->f34 > g_flt_0_61c584)
         {
             float t = fx;
             t += g_flt_0_5_61C588;
             fx = t;
         }
-        if (ty->f38 - (short)ty->f38 > g_61c584)
+        if (ty->f38 - (short)ty->f38 > g_flt_0_61c584)
         {
             float t = fy;
             t += g_flt_0_5_61C588;
@@ -906,7 +906,7 @@ void RGE_RMM_Object_Generator::PlaceAround_4C4700(S4C3Row* row, int x, int y, in
             case 0:
             {
                 int t = row->type_00;
-                if (t == 0x6d && pl->attrs_a8->f148 > g_61c584 && !pl->Get_48F970())
+                if (t == 0x6d && pl->attrs_a8->f148 > g_flt_0_61c584 && !pl->Get_48F970())
                     t = 0x1bc;
                 if (row->type_00 == 0x53 && rand_5FCA45() > 0x3fff)
                     t = 0x125;
@@ -963,13 +963,13 @@ void RGE_RANDOM_MAP_MODULE::M_4C4C00(int a1, int a2, int a3, int a4)
                 float fa = (float)a;
                 float fb = (float)b;
                 S4C4C00Tile* tile = obj->tiles_74[tgt->index_00];
-                if (tile->f34 - (short)tile->f34 > g_61c584)
+                if (tile->f34 - (short)tile->f34 > g_flt_0_61c584)
                 {
                     float t = fa;
                     t += g_flt_0_5_61C588;
                     fa = t;
                 }
-                if (tile->f38 - (short)tile->f38 > g_61c584)
+                if (tile->f38 - (short)tile->f38 > g_flt_0_61c584)
                 {
                     float t = fb;
                     t += g_flt_0_5_61C588;
@@ -1029,13 +1029,13 @@ void RGE_RANDOM_MAP_MODULE::PlaceClump_4C4DD0(int a1, int a2, int a3, int a4)
         S4C4C00Tile* tile = obj->tiles_74[tgt->index_00];
         fx = (float)x;
         fy = (float)y;
-        if (tile->f34 - (short)tile->f34 > g_61c584)
+        if (tile->f34 - (short)tile->f34 > g_flt_0_61c584)
         {
             float t = fx;
             t += g_flt_0_5_61C588;
             fx = t;
         }
-        if (tile->f38 - (short)tile->f38 > g_61c584)
+        if (tile->f38 - (short)tile->f38 > g_flt_0_61c584)
         {
             float t = fy;
             t += g_flt_0_5_61C588;
@@ -1136,8 +1136,8 @@ void RGE_RMM_Object_Generator::M_4C52D0(S4C3Row* row, int r, int a5, int pi)
                 int k, type;
                 float fx, fy;
                 if (n->y_0c > n->y2_14) {
-                    fx = (n->x2_10 - n->x_08) / 2 + n->x_08 + g_61c598;
-                    fy = (n->y_0c - n->y2_14) / 2 + n->y2_14 + g_61c598;
+                    fx = (n->x2_10 - n->x_08) / 2 + n->x_08 + g_flt_1_61c598;
+                    fy = (n->y_0c - n->y2_14) / 2 + n->y2_14 + g_flt_1_61c598;
                     k = 0;
                     type = 0x29b;
                 } else if (n->x_08 < n->x2_10 && n->y_0c < n->y2_14) {

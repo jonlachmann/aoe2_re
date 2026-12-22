@@ -129,7 +129,7 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 // 0x9C..), notifies the game (msg 7) and the receiver (slot +0x11C).
 // The two fee products take their operand order from inline accessors:
 // amt * Rate() loads rate first, Val(have) * rate loads *have first.
-extern double g_61c690;
+extern double g_dbl_0_61c690;
 
 #endif
 

@@ -17,7 +17,7 @@
 #include "engine-late/T55A110.hpp"   // T55A110
 
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
-extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
+extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_flt_1_62c9c8;
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
@@ -132,8 +132,8 @@ void __cdecl sub_556D50(int a, int b, int c);
 // 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
 // The reset arm has its own notify call (VC6 merges it into the shared tail,
 // but its register pick sets the round-robin cursor for the 0x5CE560 args).
-extern float g_62c9a0, g_62c9a4, g_62c9a8, g_62c9ac, g_62c9b0;
-extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
+extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_62c9a8, g_62c9ac, g_flt_0_03_62c9b0;
+extern float g_flt_100_61d990, g_flt_0_01_61d9a0, g_flt_neg1_61c5a8, g_flt_0_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
 // with +0x06 == a and +0x08 == b.

@@ -94,8 +94,8 @@ public:
 #include "C_vt61CE24.hpp"
 #include "globals.hpp"
 
-extern float g_61c598;
-extern float g_61c5a8;
+extern float g_flt_1_61c598;
+extern float g_flt_neg1_61c5a8;
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 
 #include "app/S40GetBulk.hpp"
@@ -146,8 +146,8 @@ class T408370Master;
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern double g_621d30;
-extern float g_62117c;
+extern double g_dbl_two_pi_621d30;
+extern float g_flt_two_pi_62117c;
 
 // 0x48C430 — vtable load slot (base load of the 0x48C860 save): reset via
 // 0x492340, base load 0x41A280, +0x4E = 0x1E, the movement fields, the +0x108
@@ -178,17 +178,17 @@ public:
 // 0x48CBC0 — facing delta in facing units: angle of (t - this) [or the given
 // point] normalized into (-pi,pi] after subtracting the current facing +0xB8,
 // scaled by the type's facing count (min 8) and 1/(2*pi).
-extern float g_621404;
-extern float g_621d4c;
-extern float g_621d48;
+extern float g_flt_pi_621404;
+extern float g_flt_neg_pi_621d4c;
+extern float g_flt_inv_two_pi_621d48;
 
 struct T48CC70Type { char pad_00[0xd0]; float rate_d0; };
-extern float g_61c5a4;
-extern float g_61e158;
+extern float g_flt_neg0_5_61c5a4;
+extern float g_flt_0_001_61e158;
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 
 #define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)
@@ -901,7 +901,7 @@ void RGE_Moving_Object::Set_48CB50(int a1)
 MATCH_FUNC(0x48CB90)
 unsigned char RGE_Action_Object::M_48CB90()
 {
-    if (field_A4 > g_61c584)
+    if (field_A4 > g_flt_0_61c584)
         return 1;
     return 0;
 }
@@ -940,14 +940,14 @@ float RGE_Action_Object::Diff_48CBC0(RGE_Action_Object* t, float x, float y)
     }
     dy -= world_y_alias_3c;
     a = (float)atan2(dy, dx);
-    if (a < g_61c584)
-        a += g_62117c;
+    if (a < g_flt_0_61c584)
+        a += g_flt_two_pi_62117c;
     a -= angle_B8;
-    if (a > g_621404)
-        a -= g_62117c;
-    if (a < g_621d4c)
-        a += g_62117c;
-    return a * n * g_621d48;
+    if (a > g_flt_pi_621404)
+        a -= g_flt_two_pi_62117c;
+    if (a < g_flt_neg_pi_621d4c)
+        a += g_flt_two_pi_62117c;
+    return a * n * g_flt_inv_two_pi_621d48;
 }
 
 // Bucket X87 (docs/wip_analysis.md). Scripts/permute.py: no exact form.
@@ -1006,9 +1006,9 @@ void RGE_Action_Object::SyncFacing_48CE80()
         n = 8;
     if (g != 0 && g->count_60 > 0) {
         float fn = (float)n;
-        float v = (angle_B8 - g_620b10) * fn;
-        v = v * g_621d48 + g_flt_0_5_61C588;
-        if (v < g_61c584)
+        float v = (angle_B8 - g_flt_quarter_pi_620b10) * fn;
+        v = v * g_flt_inv_two_pi_621d48 + g_flt_0_5_61C588;
+        if (v < g_flt_0_61c584)
             v += fn;
         SetFacing_52C200((int)v);
     } else {
@@ -1672,13 +1672,13 @@ float RGE_Action_Object::PathDist_48E6A0()
 {
 #ifndef MATCHED_NATIVE
     if (!path_108)
-        return g_61c584;
+        return g_flt_0_61c584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
-            return g_61c584;
+            return g_flt_0_61c584;
     }
     return p->Dist_4A71D0(position_E4);
 #else
@@ -1691,13 +1691,13 @@ float RGE_Action_Object::PathDist_48E710(Vector3 pos)
 {
 #ifndef MATCHED_NATIVE
     if (!path_108)
-        return g_61c584;
+        return g_flt_0_61c584;
     T48E6A0Pts* p = (T48E6A0Pts*)((S4A69F0*)path_108)->M_4A6A10();
     if (!p) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
         p = ((T48E6A0Pts*)w->FindPath_5EACB0(((S4A69F0*)path_108)->M_4A69F0()));
         if (!p)
-            return g_61c584;
+            return g_flt_0_61c584;
     }
     return p->Dist_4A71D0(pos);
 #else
@@ -1986,7 +1986,7 @@ MATCH_FUNC(0x48F2A0)
 void RGE_Action_Object::SetPathPos_48F2A0(Vector3* v)
 {
     if (!mover_110) {
-        if (v->Magnitude() == g_61c584)
+        if (v->Magnitude() == g_flt_0_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2011,7 +2011,7 @@ MATCH_FUNC(0x48F3C0)
 void RGE_Action_Object::SetPathVel_48F3C0(Vector3* v)
 {
     if (!mover_110) {
-        if (v->Magnitude() == g_61c584)
+        if (v->Magnitude() == g_flt_0_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2025,7 +2025,7 @@ float RGE_Action_Object::PathZ_48F470()
 {
     if (mover_110 != 0)
         return *(float*)((char*)mover_110 + 8);
-    return g_61c584;
+    return g_flt_0_61c584;
 }
 
 // 0x48F490 / 0x48F540 — vtable +0x274/+0x27C: store into the +0x110 movement
@@ -2034,7 +2034,7 @@ MATCH_FUNC(0x48F490)
 void RGE_Action_Object::SetPathZ_48F490(float a)
 {
     if (!mover_110) {
-        if (a == g_61c584)
+        if (a == g_flt_0_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2048,14 +2048,14 @@ float RGE_Action_Object::PathSpeed_48F520()
 {
     if (mover_110 != 0)
         return *(float*)((char*)mover_110 + 0x14);
-    return g_61c584;
+    return g_flt_0_61c584;
 }
 
 MATCH_FUNC(0x48F540)
 void RGE_Action_Object::SetSpeed_48F540(float speed)
 {
     if (!mover_110) {
-        if (speed == g_61c584)
+        if (speed == g_flt_0_61c584)
             return;
         mover_110 = new T48F490Path;
         if (!mover_110)
@@ -2069,7 +2069,7 @@ void RGE_Action_Object::SetSpeed_48F540(float speed)
 MATCH_FUNC(0x48F5D0)
 void RGE_Action_Object::Advance_48F5D0(float t)
 {
-    if (fabsf(t) >= g_61d998) {
+    if (fabsf(t) >= g_flt_1em7_61d998) {
         Vector3 p = position_E4;
         p += t * forward_F0;
         SetLocation_48CF00(p.x, p.z, p.y);
@@ -2113,7 +2113,7 @@ void RGE_Action_Object::Rotate_48F6A0(float angle)
 MATCH_FUNC(0x48F7F0)
 int RGE_Action_Object::Moving_48F7F0()
 {
-    if (mover_110 != 0 && ((Vector3*)mover_110)->Magnitude() > g_61c584)
+    if (mover_110 != 0 && ((Vector3*)mover_110)->Magnitude() > g_flt_0_61c584)
         return 1;
     return 0;
 }
@@ -2143,7 +2143,7 @@ float RGE_Action_Object::Range_48F860(float a1, float a2, float a3, int a4)
         if (t->Kind_78() == 1 || !t->M_46C0E0(id_04))
         {
             if (t->M_46C690(id_04) == 2)
-                return g_61c584;
+                return g_flt_0_61c584;
             if (t->M_46C690(id_04) != -1)
                 return t->field_b0;
             if (a2 < 10.0f)
@@ -2158,8 +2158,8 @@ float RGE_Action_Object::Range_48F860(float a1, float a2, float a3, int a4)
         range = ((RGE_Master_Animated_Object*)master_08)->speed;
     if (a2 > range)
         return range;
-    if (a2 < g_61c584)
-        return g_61c584;
+    if (a2 < g_flt_0_61c584)
+        return g_flt_0_61c584;
     return a2;
 }
 
@@ -2767,7 +2767,7 @@ int RGE_Action_Object::FollowPath_48F990()
         if (IsMode_52C620(3) || IsMode_52C620(4)) {
             double m = sqrt(fwd.x * fwd.x + fwd.z * fwd.z);
             fwd.x /= m;
-            fwd.y = g_61c584 / m;
+            fwd.y = g_flt_0_61c584 / m;
             fwd.z /= m;
         }
         int clamped = 0;
@@ -2823,7 +2823,7 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
             continue;
         d = p - position_E4;
         float len = d.Magnitude();
-        if (len < g_61d998) {
+        if (len < g_flt_1em7_61d998) {
             *pos = position_E4;
             return hits;
         }
@@ -2836,32 +2836,32 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
         else
             ov.z = ohi.z - lo.z;
         float tx, tz, t;
-        if (d.x > g_61c584)
+        if (d.x > g_flt_0_61c584)
             tx = ov.x * len / (float)fabs(d.x);
         else
-            tx = g_61c584;
-        if (d.z > g_61c584)
+            tx = g_flt_0_61c584;
+        if (d.z > g_flt_0_61c584)
             tz = ov.z * len / (float)fabs(d.z);
         else
             tz = 0;
-        if (tx < g_61d998 && tz < g_61d998)
+        if (tx < g_flt_1em7_61d998 && tz < g_flt_1em7_61d998)
             continue;
-        if ((tx < tz && tx > g_61d998) || tz < g_61d998)
+        if ((tx < tz && tx > g_flt_1em7_61d998) || tz < g_flt_1em7_61d998)
             t = tx;
-        else if (tz > g_61d998)
+        else if (tz > g_flt_1em7_61d998)
             t = tz;
         else
             continue;
         t /= len;
         hits++;
-        if (t <= g_61c584) {
+        if (t <= g_flt_0_61c584) {
             p = position_E4;
         } else {
             p.x = p.x - t * d.x;
             p.z = p.z - t * d.z;
         }
         e = *pos - p;
-        if (e.Magnitude() < g_61d998)
+        if (e.Magnitude() < g_flt_1em7_61d998)
             break;
     }
     if (hits > 0)
@@ -2934,7 +2934,7 @@ int RGE_Action_Object::Classify_491B50(Vector3* a, Vector3* b, Vector3* c)
     }
     float lab = ab.Magnitude();
     float lac = ac.Magnitude();
-    if (lac < g_61d998)
+    if (lac < g_flt_1em7_61d998)
         return 1;
     float lcb = cb.Magnitude();
     if (lcb > lab) {
@@ -2949,7 +2949,7 @@ MATCH_FUNC(0x491CA0)
 float RGE_Action_Object::Speed_491CA0()
 {
     if (mover_110 == 0)
-        return g_61c584;
+        return g_flt_0_61c584;
     return ((T491CA0Unit*)master_08)->V48() * ((float*)mover_110)[2] / ((T491CA0Unit*)master_08)->V4C();
 }
 
@@ -2980,11 +2980,11 @@ int RGE_Action_Object::UpdateSpeed_491CF0(Vector3* target, int atEnd, int mode)
         SetPathZ_48F490(0);
         return 1;
     }
-    if (((TPath492040*)mover_110)->pos.z > g_61c584 && fabs(ang) > 0.0000001f) {
+    if (((TPath492040*)mover_110)->pos.z > g_flt_0_61c584 && fabs(ang) > 0.0000001f) {
         Vector3 c;
         c = dir.Cross(forward_F0);
         Vector3 u = side_FC;
-        if (c.y > g_61c584)
+        if (c.y > g_flt_0_61c584)
             u = -u;
         u.x *= speed;
         u.y *= speed;

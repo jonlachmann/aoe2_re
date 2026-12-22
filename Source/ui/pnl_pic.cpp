@@ -543,7 +543,7 @@ void T4A5920Ctl::M_4B84A0(int a1, int a2, int a3)
     animate_21c = 1;
     frameDelay_228 = a3;
     SetRedraw_20(1);
-    lastTick_22c = g_61C3C8();
+    lastTick_22c = g_iat_timeGetTime_61C3C8();
 }
 
 // sub_4B84F0 (VA 0x4B84F0) - member: stores the arg at +0x238 then calls the virtual
@@ -564,7 +564,7 @@ void TPicturePanel::Tick_4B8510()
 {
     if (animate_21c != 0)
     {
-        int t = g_61C3C8();
+        int t = g_iat_timeGetTime_61C3C8();
         unsigned int diff = (unsigned int)(t - lastTick_22c);
         if (diff >= (unsigned int)frameDelay_228)
         {

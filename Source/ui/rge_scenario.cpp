@@ -245,7 +245,7 @@ static inline char* RulesFileBody_4CEAF0(S4CGetBulk* self, int index, int build_
     return self->path_123c;
 }
 
-extern float g_623e70;
+extern float g_flt_1_2_623e70;
 
 // 0x4CF740 — replace owned string `which` (0..4 = +0x1054..+0x1064) with a
 // calloc'd copy of s (null for a null/empty s); the copy is freed again for
@@ -822,7 +822,7 @@ char* S4CGetBulk::CityFile_4CE8D0(int index, int build_list)
 MATCH_FUNC(0x4CEAD0)
 float Get_4CEAD0()
 {
-    return g_623e70;
+    return g_flt_1_2_623e70;
 }
 
 MATCH_FUNC(0x4CEAE0)

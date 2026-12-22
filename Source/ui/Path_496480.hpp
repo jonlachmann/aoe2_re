@@ -9,8 +9,8 @@
 #include "Function.hpp"
 #include "ui/Obs_496480.hpp"
 
-extern float g_621e08;
-extern float g_621dd0;
+extern float g_flt_0_5_621e08;
+extern float g_flt_0_0001_621dd0;
 
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 
@@ -187,7 +187,7 @@ public:
     {
         float dx = n->x - g->x;
         float dy = n->y - g->y;
-        return dx * dx + dy * dy <= r * r + g_621dd0;
+        return dx * dx + dy * dy <= r * r + g_flt_0_0001_621dd0;
     }
     int FindObs(Pt2_496480* p)
     {

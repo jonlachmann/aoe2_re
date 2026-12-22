@@ -16,7 +16,7 @@
 #pragma intrinsic(abs)
 #endif
 
-extern float g_61e690;   // 0x456840 line-height factor
+extern float g_flt_6_61e690;   // 0x456840 line-height factor
 #include "globals.hpp"
 
 // 0x44F1D0 — constructor ("One Button Tech Tree Screen", vtable 0x620090,
@@ -1352,9 +1352,9 @@ C_TribeTechHelpScreen_4511A0::~C_TribeTechHelpScreen_4511A0()
     TribeTechHelpScreen* s = (TribeTechHelpScreen*)this;
     if (s->player_814) {
         float vx = s->fe10;
-        if (vx >= g_61c584) {
+        if (vx >= g_flt_0_61c584) {
             float vy = s->fe14;
-            if (vy >= g_61c584)
+            if (vy >= g_flt_0_61c584)
                 ((SGPlayer*)s->player_814)->SetPos_4ACA30(vx, vy, 0);
         }
     }
@@ -2735,7 +2735,7 @@ void TribeTechHelpScreen::M_455930()
     for (i = 0; i < colCount_7f8; i++) {
         if (cols_7fc[i].f2a0 == 1) {
             int c = ColumnOf_456B10((int*)tech_80c->Find_595380(cols_7fc[i].f8));
-            cols_7fc[i].f294 = (int)(((c < 0 ? g_61c584 : (float)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_61e690) * fdd8 + feec[c]);
+            cols_7fc[i].f294 = (int)(((c < 0 ? g_flt_0_61c584 : (float)((cols_7fc[i].f204 - 1) * (fe48 + 8))) + g_flt_6_61e690) * fdd8 + feec[c]);
         }
     }
     for (i = 0; i < rowCount_800; i++) {
@@ -2751,7 +2751,7 @@ void TribeTechHelpScreen::M_455930()
                 int kind = rows_804[i].cell[r][k_s1].kind_204;
                 if (kind == 4 || kind == 3 || kind == 5) {
                     int c2 = ColumnOf_456B10((int*)tech_80c->Find_595380(rows_804[i].cell[r][k_s1].f1f8));
-                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_61c584 : (float)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_61e690) * Scale455930(this) + feec[c2]);
+                    rows_804[i].cell[r][k_s1].f284 = (int)(((c2 < 0 ? g_flt_0_61c584 : (float)((rows_804[i].cell[r][k_s1].f1f4 - 1) * (fe50 + 8)) + off) + g_flt_6_61e690) * Scale455930(this) + feec[c2]);
                 }
             }
             k = k_s1;
@@ -3246,8 +3246,8 @@ void TribeTechHelpScreen::M_456840()
     float scale = (fdd8);
     int idx = 0;
     float step = fdd8;
-    step *= g_61e690;
-    double y = g_61c584;
+    step *= g_flt_6_61e690;
+    double y = g_flt_0_61c584;
     for (; idx < tech_80c->count_0; idx++) {
         float base = step + scale + y;
         int* rec = (int*)&tech_80c->arr_4[idx];

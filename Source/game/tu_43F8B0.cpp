@@ -256,7 +256,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
     RGE_Action_Object* lead = W43FAC0()->GetObject_5EA420(ids[0]);
     if (!lead)
         return;
-    float ratio = g_61c584 / (float)n;
+    float ratio = g_flt_0_61c584 / (float)n;
     out->Empty_43F9B0();
     RGE_Master_Static_Object* m = t->master_08;
     float z0 = t->world_y_alias_3c - m->radius_y_38;
@@ -318,7 +318,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
         }
         double f = found;
         c.x /= f;
-        c.y = g_61c584 / f;
+        c.y = g_flt_0_61c584 / f;
         c.z /= f;
     }
     memcpy(g_669158, ids, n * 4);

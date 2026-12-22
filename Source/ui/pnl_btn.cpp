@@ -783,9 +783,9 @@ void TButtonPanel::draw_4AFAC0()
         int dc = render_area_20->GetDC_45FE50("pnl_btn::draw");
         if (dc != 0)
         {
-            g_61C06C(dc, clip_rgn_8c);
-            oldFont = g_61C038((void*)dc, font_1f4);
-            g_61C074(dc, 1);
+            g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
+            oldFont = g_iat_SelectObject_61C038((void*)dc, font_1f4);
+            g_iat_SetBkMode_61C074(dc, 1);
             cx = textX_1ec == -1 ? width_14 / 2 : textX_1ec;
             cy = textY_1f0 == -1 ? height_18 / 2 : textY_1f0;
             text = text1_1a4[curState_202];
@@ -794,7 +794,7 @@ void TButtonPanel::draw_4AFAC0()
             if (text != 0)
             {
                 len = (short)strlen(text);
-                g_61C080(dc, text, len, size);
+                g_iat_GetTextExtentPoint32A_61C080(dc, text, len, size);
                 int x = x_0c - size[0] / 2 + cx;
                 int y;
                 if (text2_1c8[curState_202] != 0)
@@ -808,25 +808,25 @@ void TButtonPanel::draw_4AFAC0()
                 }
                 if (disabled_2c8 != 0)
                 {
-                    g_61C07C(dc, textColor_214[curState_202]);
-                    g_61C078(dc, x, y, text, len);
+                    g_iat_SetTextColor_61C07C(dc, textColor_214[curState_202]);
+                    g_iat_TextOutA_61C078(dc, x, y, text, len);
                 }
                 else if (have_focus_78 != 0)
                 {
-                    g_61C07C(dc, hiShadowColor_280[curState_202]);
-                    g_61C078(dc, x - 1, y + 1, text, len);
-                    g_61C07C(dc, hiTextColor_25c[curState_202]);
-                    g_61C078(dc, x, y, text, len);
+                    g_iat_SetTextColor_61C07C(dc, hiShadowColor_280[curState_202]);
+                    g_iat_TextOutA_61C078(dc, x - 1, y + 1, text, len);
+                    g_iat_SetTextColor_61C07C(dc, hiTextColor_25c[curState_202]);
+                    g_iat_TextOutA_61C078(dc, x, y, text, len);
                 }
                 else
                 {
                     if (field_2a4 == 2)
                     {
-                        g_61C07C(dc, shadowColor_238[curState_202]);
-                        g_61C078(dc, x - 1, y + 1, text, len);
+                        g_iat_SetTextColor_61C07C(dc, shadowColor_238[curState_202]);
+                        g_iat_TextOutA_61C078(dc, x - 1, y + 1, text, len);
                     }
-                    g_61C07C(dc, textColor_214[curState_202]);
-                    g_61C078(dc, x, y, text, len);
+                    g_iat_SetTextColor_61C07C(dc, textColor_214[curState_202]);
+                    g_iat_TextOutA_61C078(dc, x, y, text, len);
                 }
 
                 text2 = text2_1c8[curState_202];
@@ -835,7 +835,7 @@ void TButtonPanel::draw_4AFAC0()
                 if (text2 != 0)
                 {
                     len2 = (short)strlen(text2);
-                    g_61C080(dc, text2, len2, size);
+                    g_iat_GetTextExtentPoint32A_61C080(dc, text2, len2, size);
                     x = x_0c - size[0] / 2 + cx;
                     y = y_10 + cy;
                     if ((invertBevel_1a0 == 0 && isDown_204 != 0) || (invertBevel_1a0 != 0 && isDown_204 == 0))
@@ -845,30 +845,30 @@ void TButtonPanel::draw_4AFAC0()
                     }
                     if (disabled_2c8 != 0)
                     {
-                        g_61C07C(dc, textColor_214[curState_202]);
-                        g_61C078(dc, x, y, text2, len2);
+                        g_iat_SetTextColor_61C07C(dc, textColor_214[curState_202]);
+                        g_iat_TextOutA_61C078(dc, x, y, text2, len2);
                     }
                     else if (have_focus_78 != 0)
                     {
-                        g_61C07C(dc, hiShadowColor_280[curState_202]);
-                        g_61C078(dc, x - 1, y + 1, text2, len2);
-                        g_61C07C(dc, hiTextColor_25c[curState_202]);
-                        g_61C078(dc, x, y, text2, len2);
+                        g_iat_SetTextColor_61C07C(dc, hiShadowColor_280[curState_202]);
+                        g_iat_TextOutA_61C078(dc, x - 1, y + 1, text2, len2);
+                        g_iat_SetTextColor_61C07C(dc, hiTextColor_25c[curState_202]);
+                        g_iat_TextOutA_61C078(dc, x, y, text2, len2);
                     }
                     else
                     {
                         if (field_2a4 == 2)
                         {
-                            g_61C07C(dc, shadowColor_238[curState_202]);
-                            g_61C078(dc, x - 1, y + 1, text2, len2);
+                            g_iat_SetTextColor_61C07C(dc, shadowColor_238[curState_202]);
+                            g_iat_TextOutA_61C078(dc, x - 1, y + 1, text2, len2);
                         }
-                        g_61C07C(dc, textColor_214[curState_202]);
-                        g_61C078(dc, x, y, text2, len2);
+                        g_iat_SetTextColor_61C07C(dc, textColor_214[curState_202]);
+                        g_iat_TextOutA_61C078(dc, x, y, text2, len2);
                     }
                 }
             }
-            g_61C038((void*)dc, oldFont);
-            g_61C06C(dc, 0);
+            g_iat_SelectObject_61C038((void*)dc, oldFont);
+            g_iat_SelectClipRgn_61C06C(dc, 0);
             render_area_20->ReleaseDC_45FEA0("pnl_btn::draw");
         }
     }
@@ -1029,7 +1029,7 @@ int TButtonPanel::LeftUp_4B0590(int a1, int a2, int a3, int a4)
         if (buttonType_148 != 2)
             isDown_204 = 0;
         SetRedraw_20(1);
-        g_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
+        g_iat_SendMessageA_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
         Fire_4B0C30(a4);
         return 1;
     }
@@ -1096,7 +1096,7 @@ int TButtonPanel::RightUp_4B0790(int a1, int a2, int a3, int a4)
         if (buttonType_148 != 2)
             isDown_204 = 0;
         SetRedraw_20(1);
-        g_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
+        g_iat_SendMessageA_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
         RightFire_4B0D30(a4);
         return 1;
     }
@@ -1207,8 +1207,8 @@ int TButtonPanel::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
                 if (state != 2)
                     isDown_204 = 0;
                 SetRedraw_20(1);
-                g_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
-                int less = g_61C2C0(0x10) < 0;
+                g_iat_SendMessageA_61C2F4(render_area_20->Wnd_4, 0xF, 0, 0);
+                int less = g_iat_GetKeyState_61C2C0(0x10) < 0;
                 Fire_4B0C30(less);
                 return 1;
             }
@@ -1279,7 +1279,7 @@ void TButtonPanel::Fire_4B0C30(int a1)
     }
     if (id1 != 0 || id2 != 0)
     {
-        g_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
+        g_iat_SendMessageA_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
     }
 }
 
@@ -1318,7 +1318,7 @@ void TButtonPanel::RightFire_4B0D30(int a1)
     }
     if (notifyId1_f8[curState_202] != 0 || notifyId2_11c[curState_202] != 0)
     {
-        g_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
+        g_iat_SendMessageA_61C2F4(render_area_20->Wnd_4, 0x111, id1, id2);
     }
 }
 

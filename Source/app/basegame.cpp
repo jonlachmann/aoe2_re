@@ -1651,7 +1651,7 @@ public:
     virtual int Vt_67(int hwnd, int msg, int wp, int lp);  // +0x10C destroy
 };
 
-static int WinTime() { return g_61C3C8 != 0 ? (int)g_61C3C8() : 0; }
+static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGetTime_61C3C8() : 0; }
 
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
 // object. The 0x66EA48 accessor's +0x48 slot gets first refusal (it consumes
@@ -1715,10 +1715,10 @@ struct S41C800Stats {
 // 0x41EFE0 — six-argument dialog font setup. Retrieve the dialog text into
 // buf[0x100] through vtable slot +0x24 (0x65,buf,0x100), convert its charset
 // byte via the matched 0x5FD067, build the 0x3C-byte LOGFONT-like font
-// (height = -g_61C1A4(a3,0x60,0x48); width/escapement/orientation 0; weight
+// (height = -g_iat_MulDiv_61C1A4(a3,0x60,0x48); width/escapement/orientation 0; weight
 // a4; italic a6; underline 0; strikeout a5; charset the converted byte;
 // out/clip precision 0; quality/pitch 2; facename copied from a2), then pass
-// &font to g_61C03C.
+// &font to g_iat_CreateFontIndirectA_61C03C.
 class T41EFE0Font {
 public:
     int lfHeight;                 // +0x00
@@ -1769,8 +1769,8 @@ public:
 // path switches on (0x45E930 & 0xff): 1 returns 0, 2 runs the matched
 // 0x45EA60 clear + 0x422420 mark and returns 1, 3 releases +0x28 and 0x61C2EC,
 // and any other value returns 1.
-extern void (__stdcall *g_61C298)(void* a1, int a2);
-extern int (__stdcall *g_61C29C)(void* a1, void* a2, int a3);
+extern void (__stdcall *g_iat_ValidateRect_61C298)(void* a1, int a2);
+extern int (__stdcall *g_iat_GetUpdateRect_61C29C)(void* a1, void* a2, int a3);
 #include "gfx/C_cluster_45DF20.hpp"   // +0x68 DirectDraw device (ctor 0x45DDB0)
 
 // ---- from Source/app/C_cluster_48B300_member_1E8.cpp
@@ -1918,10 +1918,10 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
     CV_I32(0x1f0) = 0;
     CV_I32(0x1f4) = 1;
     CV_I32(0x1f8) = 1;
-    CV_I32(0x1fc) = g_61C308(0, 0x7f00);
+    CV_I32(0x1fc) = g_iat_LoadCursorA_61C308(0, 0x7f00);
     CV_U16(0x208) = 0;
     CV_I32(0x20c) = 0;
-    g_61C1B4(0x105, this->installDir_210);
+    g_iat_GetCurrentDirectoryA_61C1B4(0x105, this->installDir_210);
     strcpy((char*)this + 0x315, g_str_language_dll_64D58C);
     CV_I32(0x41c) = 0;
     CV_I32(0x420) = 1;
@@ -2256,7 +2256,7 @@ int RGE_Base_Game::Setup_41BC80()
     ++g_cvt_41bc80_hits;
 #endif
     // timeGetTime -> 0x5FCA3B seed
-    srand_5FCA3B(g_61C3C8());
+    srand_5FCA3B(g_iat_timeGetTime_61C3C8());
 
     // resolution selection from the registry "+0x???" key
     int res = RegGet(1, g_str_screen_size_64D67C);
@@ -3005,9 +3005,9 @@ int RGE_Base_Game::Run_41CF70()
 #else
     ++g_cvt_slot04_hits;
     int (__stdcall *translate)(void*) =
-        *(int (__stdcall**)(void*))g_61c2e0;
+        *(int (__stdcall**)(void*))g_iat_TranslateMessage_61c2e0;
     int (__stdcall *dispatch)(void*) =
-        *(int (__stdcall**)(void*))g_61c2dc;
+        *(int (__stdcall**)(void*))g_iat_DispatchMessageA_61c2dc;
     int zero = 0;
     int msg[7];
     msg[0] = zero; msg[1] = zero; msg[2] = zero; msg[3] = zero;
@@ -3029,7 +3029,7 @@ int RGE_Base_Game::Run_41CF70()
                     goto peek;
             }
         }
-        if (!(*(int (__stdcall**)(void*, int, int, int))g_61c2e4)(
+        if (!(*(int (__stdcall**)(void*, int, int, int))g_iat_GetMessageA_61c2e4)(
                 msg, 0, 0, 0))
             return msg[2];
         translate(msg);
@@ -3037,7 +3037,7 @@ int RGE_Base_Game::Run_41CF70()
         continue;
 
     peek:
-        if ((*(int (__stdcall**)(void*, int, int, int, int))g_61c2e8)(
+        if ((*(int (__stdcall**)(void*, int, int, int, int))g_iat_PeekMessageA_61c2e8)(
                 msg, 0, 0, 0, 1) == 0)
             goto idle;
         if (*(int*)((char*)msg + 4) == 0x12)
@@ -3084,7 +3084,7 @@ int RGE_Base_Game::ParseCommandLine_41D070()
     char* p;
     strncpy_5FCB40(buf, (this->progInfo_24->str_518), 0xff);
     buf[0xff] = 0;
-    g_61C2D8(buf);
+    g_iat_CharUpperA_61C2D8(buf);
     strncpy_5FCB40(copy, buf, 0xff);
     this->autoSave_B4C = 0;
     if (strstr_5FCC80(buf, g_str_autosave_64D80C) || strstr_5FCC80(buf, g_str_auto_save_64D800)
@@ -3450,7 +3450,7 @@ int RGE_Base_Game::slot37_41DC80()
 #ifdef MATCHED_NATIVE
     strncpy_5FCB40(buf, (char*)(cv_config_ptr != 0 ? cv_config_ptr : 0) + 0x518, 0xff);
     buf[0xff] = 0;
-    g_61C2D8(buf);
+    g_iat_CharUpperA_61C2D8(buf);
 #else
     strncpy_5FCB40(buf, progInfo_24->str_518, 0xff);
     buf[0xff] = 0;
@@ -4088,7 +4088,7 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
 #else
     g_panel_system_66ea48.SetCurrentPanel_49F770(g_str_blank_screen_64D694, 0);
     Mark_422420();
-    g_61C2F4(this->hwnd_28, 0xf, 0, 0);
+    g_iat_SendMessageA_61C2F4(this->hwnd_28, 0xf, 0, 0);
 #endif
     return 1;
 }
@@ -4267,7 +4267,7 @@ int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5,
     GetString_41C920(0x65, buf, 0x100);
     unsigned char charset = (unsigned char)atoi_5FD067(buf);
     memset(&font, 0, 0x3c);
-    font.lfHeight = -g_61C1A4(a3, 0x60, 0x48);
+    font.lfHeight = -g_iat_MulDiv_61C1A4(a3, 0x60, 0x48);
     font.lfWidth = 0;
     font.lfEscapement = 0;
     font.lfOrientation = 0;
@@ -4281,7 +4281,7 @@ int RGE_Base_Game::CreateFontEx_41EFE0(int a1, char* a2, int a3, int a4, int a5,
     font.lfQuality = 2;
     font.lfPitchAndFamily = 2;
     strcpy(font.lfFaceName, a2);
-    return g_61C03C(&font);
+    return g_iat_CreateFontIndirectA_61C03C(&font);
 }
 
 #pragma function(memset)
@@ -4444,20 +4444,20 @@ int RGE_Base_Game::M_41F470()
     if (field_2C == 0)
     {
         M_41F540();
-        g_61C298(hwnd_28, 0);
+        g_iat_ValidateRect_61C298(hwnd_28, 0);
         return 0;
     }
-    if (g_61C2A0((int)hwnd_28) != 0)
+    if (g_iat_IsIconic_61C2A0((int)hwnd_28) != 0)
     {
-        g_61C298(hwnd_28, 0);
+        g_iat_ValidateRect_61C298(hwnd_28, 0);
         return 0;
     }
     if (appActive_30 == 0)
     {
         int local[4];
-        if (g_61C29C(hwnd_28, local, 0) != 0)
+        if (g_iat_GetUpdateRect_61C29C(hwnd_28, local, 0) != 0)
             drawSystem_68->Present_45EF10((TRect*)local);
-        g_61C298(hwnd_28, 0);
+        g_iat_ValidateRect_61C298(hwnd_28, 0);
         return 0;
     }
     switch (drawSystem_68->Restore_45E930() & 0xff)
@@ -4469,8 +4469,8 @@ int RGE_Base_Game::M_41F470()
         Mark_422420();
         break;
     case 3:
-        g_61C298(hwnd_28, 0);
-        g_61C2EC(hwnd_28);
+        g_iat_ValidateRect_61C298(hwnd_28, 0);
+        g_iat_DestroyWindow_61C2EC(hwnd_28);
         return 0;
     }
     return 1;
@@ -4480,12 +4480,12 @@ MATCH_FUNC(0x41F540)
 void RGE_Base_Game::M_41F540()
 {
     if (hwnd_28) {
-        void* got = g_61C2B0(hwnd_28);
+        void* got = g_iat_GetDC_61C2B0(hwnd_28);
         char buf[16];
-        g_61C2C4(hwnd_28, buf);
-        int size = g_61C040(4);
-        g_61C294(got, buf, size);
-        g_61C2B4(hwnd_28, got);
+        g_iat_GetClientRect_61C2C4(hwnd_28, buf);
+        int size = g_iat_GetStockObject_61C040(4);
+        g_iat_FillRect_61C294(got, buf, size);
+        g_iat_ReleaseDC_61C2B4(hwnd_28, got);
     }
 }
 
@@ -4501,7 +4501,7 @@ T5E28B0* RGE_Base_Game::Make_41F590()
 MATCH_FUNC(0x41F5F0)
 void RGE_Base_Game::M_41F5F0()
 {
-    g_61C2F4(this->hwnd_28, 0x10, 0, 0);
+    g_iat_SendMessageA_61C2F4(this->hwnd_28, 0x10, 0, 0);
 }
 
 #pragma intrinsic(strcpy)
@@ -4652,7 +4652,7 @@ int RGE_Base_Game::Find_41F880(int value)
 MATCH_FUNC(0x41F8A0)
 int RGE_Base_Game::M_41F8A0()
 {
-    return g_61C2CC(this->hwnd_28);
+    return g_iat_UpdateWindow_61C2CC(this->hwnd_28);
 }
 
 MATCH_FUNC(0x41F8B0)
@@ -4664,8 +4664,8 @@ void RGE_Base_Game::M_41F8B0()
         mousePtr_1E8->Enable_48B4F0();
     else
     {
-        g_61C284(field_1fc);
-        g_61C288(hwnd_28, -0xc, field_1fc);
+        g_iat_SetCursor_61C284(field_1fc);
+        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, field_1fc);
     }
     field_1f4 = 1;
 }
@@ -4676,8 +4676,8 @@ void RGE_Base_Game::M_41F920()
 {
     if (field_1f4 != 0) {
         if (customMouse_74 == 0 || field_1f8 != 0) {
-            g_61C284(0);
-            g_61C288(hwnd_28, -0xc, 0);
+            g_iat_SetCursor_61C284(0);
+            g_iat_SetClassLongA_61C288(hwnd_28, -0xc, 0);
         } else {
             mousePtr_1E8->Disable_48B490();
         }
@@ -4698,8 +4698,8 @@ void RGE_Base_Game::M_41F980(int show)
     else
         field_1f8 = 1;
     if (customMouse_74 != 0 && field_1f8 == 0) {
-        g_61C284(0);
-        g_61C288(hwnd_28, -0xc, 0);
+        g_iat_SetCursor_61C284(0);
+        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, 0);
         if (field_1f4 != 0)
             mousePtr_1E8->Enable_48B4F0();
         else
@@ -4708,11 +4708,11 @@ void RGE_Base_Game::M_41F980(int show)
     }
     mousePtr_1E8->Disable_48B490();
     if (field_1f4 != 0) {
-        g_61C284(field_1fc);
-        g_61C288(hwnd_28, -0xc, field_1fc);
+        g_iat_SetCursor_61C284(field_1fc);
+        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, field_1fc);
     } else {
-        g_61C284(0);
-        g_61C288(hwnd_28, -0xc, 0);
+        g_iat_SetCursor_61C284(0);
+        g_iat_SetClassLongA_61C288(hwnd_28, -0xc, 0);
     }
 }
 
@@ -4724,8 +4724,8 @@ void RGE_Base_Game::SetCursor_41FA40(int a1)
         g_66459C = a1;
     if (field_1f4 != 0) {
         if (customMouse_74 == 0 || field_1f8 != 0) {
-            g_61C284(field_1fc);
-            g_61C288(hwnd_28, -0xc, field_1fc);
+            g_iat_SetCursor_61C284(field_1fc);
+            g_iat_SetClassLongA_61C288(hwnd_28, -0xc, field_1fc);
         }
     }
 }
@@ -5186,7 +5186,7 @@ int RGE_Base_Game::Idle_420450()
     int (__stdcall *tick)();
     if (this->field_2C == 0 || hwnd_28 == 0)
         return 0;
-    tick = g_61C3C8;
+    tick = g_iat_timeGetTime_61C3C8;
     if (appActive_30 != 0)
     {
         if (this->gameMode_1D8 != 1)
@@ -6207,15 +6207,15 @@ MATCH_FUNC(0x421E60)
 void RGE_Base_Game::Hook_421E60()
 {
     if (field_1f4)
-        SetCursor_41FA40(g_61C308(0, 0x7f02));
+        SetCursor_41FA40(g_iat_LoadCursorA_61C308(0, 0x7f02));
     g_panel_system_66ea48.Clear_49FFC0();
     int v = field_204;
     field_200 = 0;
     if (v != 0)
     {
-        if (g_61C324())
-            g_61C320();
-        g_61C31C(field_204);
+        if (g_iat_GetCapture_61C324())
+            g_iat_ReleaseCapture_61C320();
+        g_iat_SetCapture_61C31C(field_204);
     }
 }
 
@@ -6224,13 +6224,13 @@ void RGE_Base_Game::Hook_421EC0()
 {
     if (field_204)
     {
-        if (g_61C324())
-            g_61C320();
+        if (g_iat_GetCapture_61C324())
+            g_iat_ReleaseCapture_61C320();
     }
     g_panel_system_66ea48.Set_49FFB0();
     field_200 = 1;
     if (field_1f4)
-        SetCursor_41FA40(g_61C308(0, 0x7f00));
+        SetCursor_41FA40(g_iat_LoadCursorA_61C308(0, 0x7f00));
 }
 
 MATCH_FUNC(0x421F20)
@@ -6336,7 +6336,7 @@ bool RGE_Base_Game::M_422180(const char* a1)
     char buf[0x100];
     strncpy_5FCB40(buf, progInfo_24->str_518, 0xff);
     buf[0xff] = 0;
-    g_61C2D8(buf);
+    g_iat_CharUpperA_61C2D8(buf);
     if (strstr_5FCC80(buf, a1))
         return 1;
     return 0;

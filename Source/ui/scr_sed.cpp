@@ -3597,7 +3597,7 @@ int TRIBE_Screen_Sed::Tick_50A1F0()
             M_515120();
             M_515F00();
         }
-        unsigned now = g_61C3C8();
+        unsigned now = g_iat_timeGetTime_61C3C8();
         if (field_ebc - now >= field_eb8 && !g_panel_system_66ea48.GetFocusPanel_47DA00())
         {
             panel_908->SetRedraw_20(1);

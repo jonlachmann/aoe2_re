@@ -627,7 +627,7 @@ void TInputPanel::Draw_4B5040()
         int dc = render_area_20->GetDC_45FE50("pnl_inp::draw");
         if (dc)
         {
-            int (__stdcall *fn)(void*, int) = g_61C038;
+            int (__stdcall *fn)(void*, int) = g_iat_SelectObject_61C038;
             int old = fn((void*)dc, (int)&font_108);
             MeasureRow_4BCBC0(dc, caretLine_104 - topLine_100, caretLine_104, rect, (int)&w, 0);
             fn((void*)dc, old);

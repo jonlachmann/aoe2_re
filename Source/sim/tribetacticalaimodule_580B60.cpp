@@ -174,9 +174,9 @@ struct T583930InfoW { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0
 // Matched by re-reading the class field in each select (a shared `c` local
 // let VC6 thread the second `c == 0x2d` test into the first) and reading the
 // 3/4/8 ranges from their rdata globals.
-extern float g_629d80;    // 3.0f
-extern float g_629d84;    // 4.0f
-extern float g_629d88;    // 8.0f
+extern float g_flt_3_629d80;    // 3.0f
+extern float g_flt_4_629d84;    // 4.0f
+extern float g_flt_8_629d88;    // 8.0f
 
 // ---- from Source/sim/C_vt629C5C.cpp
 // TribeTacticalAIModule — tactical AI module (vtable 0x629C5C). Methods in address order;
@@ -1444,8 +1444,8 @@ void TribeTacticalAIModule::Scatter_583DD0(int id)
     if (!o)
         return;
     T629C5CList* list = o->master_08->id_10 == 0x2d ? &list_148 : &list_118;
-    float d = o->master_08->id_10 == 0x2d ? g_629d88 : g_629d84;
-    Scatter_583C40(o, list, g_629d80, d);
+    float d = o->master_08->id_10 == 0x2d ? g_flt_8_629d88 : g_flt_4_629d84;
+    Scatter_583C40(o, list, g_flt_3_629d80, d);
 }
 
 // 0x583E60 — at most every 3 s: when the map (+0x34, 0x481740) reports 2 at

@@ -9,16 +9,16 @@
 // 0x5DF040 (main game view edge scroll) lives in C_vt62D080.cpp.
 
 // 0x5ECE26.. — function-pointer global thunks.
-extern void (__cdecl *g_61C3B0)();
-extern void (__cdecl *g_61C3A8)();
-extern void (__cdecl *g_61C3AC)();
-extern void (__cdecl *g_61C268)();
-extern void (__cdecl *g_61C26C)();
-extern void (__cdecl *g_61C020)();
-extern void (__cdecl *g_61C02C)();
-extern void (__cdecl *g_61C0B4)();
-extern void (__cdecl *g_61C0AC)();
-extern void (__cdecl *g_61C0C0)();
+extern void (__cdecl *g_iat_VerQueryValueA_61C3B0)();
+extern void (__cdecl *g_iat_GetFileVersionInfoA_61C3A8)();
+extern void (__cdecl *g_iat_GetFileVersionInfoSizeA_61C3AC)();
+extern void (__cdecl *g_iat_ICInfo_61C268)();
+extern void (__cdecl *g_iat_MCIWndCreateA_61C26C)();
+extern void (__cdecl *g_iat_DPLAYX_ord2_61C020)();
+extern void (__cdecl *g_iat_DSOUND_ord1_61C02C)();
+extern void (__cdecl *g_iat_ImmSetOpenStatus_61C0B4)();
+extern void (__cdecl *g_iat_ImmGetContext_61C0AC)();
+extern void (__cdecl *g_iat_ImmReleaseContext_61C0C0)();
 
 
 MATCH_FUNC(0x5DCC30)
@@ -37,25 +37,25 @@ void M_5EC8EE()
 }
 
 MATCH_FUNC(0x5ECE26)
-void __cdecl sub_5ECE26() { g_61C3B0(); }
+void __cdecl sub_5ECE26() { g_iat_VerQueryValueA_61C3B0(); }
 
 MATCH_FUNC(0x5ECE2C)
-void __cdecl sub_5ECE2C() { g_61C3A8(); }
+void __cdecl sub_5ECE2C() { g_iat_GetFileVersionInfoA_61C3A8(); }
 
 MATCH_FUNC(0x5ECE32)
-void __cdecl sub_5ECE32() { g_61C3AC(); }
+void __cdecl sub_5ECE32() { g_iat_GetFileVersionInfoSizeA_61C3AC(); }
 
 MATCH_FUNC(0x5ECE38)
-void __cdecl sub_5ECE38() { g_61C268(); }
+void __cdecl sub_5ECE38() { g_iat_ICInfo_61C268(); }
 
 MATCH_FUNC(0x5ECE3E)
-void __cdecl sub_5ECE3E() { g_61C26C(); }
+void __cdecl sub_5ECE3E() { g_iat_MCIWndCreateA_61C26C(); }
 
 MATCH_FUNC(0x5ECE50)
-void __cdecl sub_5ECE50() { g_61C020(); }
+void __cdecl sub_5ECE50() { g_iat_DPLAYX_ord2_61C020(); }
 
 MATCH_FUNC(0x5ECE56)
-void __cdecl sub_5ECE56() { g_61C02C(); }
+void __cdecl sub_5ECE56() { g_iat_DSOUND_ord1_61C02C(); }
 
 MATCH_FUNC(0x5ED915)
 int M_5ED915()
@@ -64,10 +64,10 @@ int M_5ED915()
 }
 
 MATCH_FUNC(0x5ED9DC)
-void __cdecl sub_5ED9DC() { g_61C0B4(); }
+void __cdecl sub_5ED9DC() { g_iat_ImmSetOpenStatus_61C0B4(); }
 
 MATCH_FUNC(0x5ED9E2)
-void __cdecl sub_5ED9E2() { g_61C0AC(); }
+void __cdecl sub_5ED9E2() { g_iat_ImmGetContext_61C0AC(); }
 
 MATCH_FUNC(0x5ED9EE)
-void __cdecl sub_5ED9EE() { g_61C0C0(); }
+void __cdecl sub_5ED9EE() { g_iat_ImmReleaseContext_61C0C0(); }

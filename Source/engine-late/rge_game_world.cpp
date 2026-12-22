@@ -612,7 +612,7 @@ public:
 #undef PL
 
 extern float g_651144;
-extern float g_61cda0;
+extern float g_flt_3_61cda0;
 
 // 0x5EAF70 — merge nearby effect groups: for each live group, every linked id
 // whose group is close enough (same-height test for +0x3C players, XZ distance
@@ -1266,7 +1266,7 @@ extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
 extern "C" void __stdcall sub_48A610(void);
 extern "C" void __stdcall sub_461CE0(int a1, int a2);
 
-static int WinTime() { return g_61C3C8 != 0 ? (int)g_61C3C8() : 0; }
+static int WinTime() { return g_iat_timeGetTime_61C3C8 != 0 ? (int)g_iat_timeGetTime_61C3C8() : 0; }
 
 // 0x41FAC0 — window-procedure message dispatcher for the 0x61DF78/0x62C1E0
 // object. The 0x66EA48 accessor's +0x48 slot gets first refusal (it consumes
@@ -1326,7 +1326,7 @@ extern int g_6645b0;
 #include "engine-late/T40E8D0.hpp"   // T40E8D0
 
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
-extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
+extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_flt_1_62c9c8;
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, char* s);
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, int* a, int* b, int* c, int* d,
@@ -1451,8 +1451,8 @@ static inline void KillAll_5CD1C0(T5CD1C0List* l)
 // 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
 // The reset arm has its own notify call (VC6 merges it into the shared tail,
 // but its register pick sets the round-robin cursor for the 0x5CE560 args).
-extern float g_62c9a0, g_62c9a4, g_62c9a8, g_62c9ac, g_62c9b0;
-extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
+extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_62c9a8, g_62c9ac, g_flt_0_03_62c9b0;
+extern float g_flt_100_61d990, g_flt_0_01_61d9a0, g_flt_neg1_61c5a8, g_flt_0_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
 // with +0x06 == a and +0x08 == b.
@@ -5288,7 +5288,7 @@ void RGE_Game_World::UpdateViews_5EAF70()
                             || (float)fabs(e->field_b0 - o->field_b0) <= g_651144) {
                             Vector3 d;
                             d = e->Pos_004() - o->Pos_004();
-                            if ((float)sqrt(d.x * d.x + Z_5EAF70(d) * Z_5EAF70(d)) < g_61cda0) {
+                            if ((float)sqrt(d.x * d.x + Z_5EAF70(d) * Z_5EAF70(d)) < g_flt_3_61cda0) {
                                 while (o->count_d0 > 0)
                                     e->Add_46BCE0(o->list_d8[0], -1);
                                 e->Vote_46B080();

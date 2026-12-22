@@ -6,12 +6,12 @@
 #include <math.h>
 
 extern int g_7715f0;              // temp vector (x; y at +4, z at +8)
-extern double g_61c590;           // |dot| epsilon
-extern float g_61c598;            // dot upper clamp
-extern float g_61c5a8;            // dot lower clamp
+extern double g_dbl_1em7_61c590;           // |dot| epsilon
+extern float g_flt_1_61c598;            // dot upper clamp
+extern float g_flt_neg1_61c5a8;            // dot lower clamp
 #include "globals.hpp"
-extern float g_621400;            // angle for |dot| < epsilon
-extern float g_621404;            // angle for dot <= lower
+extern float g_flt_half_pi_621400;            // angle for |dot| < epsilon
+extern float g_flt_pi_621404;            // angle for dot <= lower
 
 
 #define VEC_TMP (*(C_cluster_5CFC50*)&g_7715f0)
@@ -152,11 +152,11 @@ MATCH_FUNC(0x5CFF30)
 float C_cluster_5CFC50::Angle_5CFF30(const C_cluster_5CFC50& b) const
 {
     float d = b.z * z + b.y * y + b.x * x;
-    if (fabs(d) < g_61c590)
-        return g_621400;
-    if (!(d < g_61c598))
-        return g_61c584;
-    if (d <= g_61c5a8)
-        return g_621404;
+    if (fabs(d) < g_dbl_1em7_61c590)
+        return g_flt_half_pi_621400;
+    if (!(d < g_flt_1_61c598))
+        return g_flt_0_61c584;
+    if (d <= g_flt_neg1_61c5a8)
+        return g_flt_pi_621404;
     return (float)acos(d);
 }

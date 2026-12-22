@@ -162,9 +162,9 @@ int TChatLog::AddLine_422A80(const char* from, const char* text, int player, int
     else
         ((Sprintf2_422A80)sub_5FCE14)(lines_54[lineIndex_124], "%s%s", prefix, msg);
     if (priv)
-        g_61C32C((void*)window_00, 0x400, 0x17d6, lineIndex_124);
+        g_iat_PostMessageA_61C32C((void*)window_00, 0x400, 0x17d6, lineIndex_124);
     else
-        g_61C32C((void*)window_00, 0x400, 0x17d5, lineIndex_124);
+        g_iat_PostMessageA_61C32C((void*)window_00, 0x400, 0x17d5, lineIndex_124);
     if (display_128) {
         if (player == -1 || !hidden_2c[player])
             display_128->Chat_58A810(msg, player == g_comm_handler_664520->GetMe_42D470());

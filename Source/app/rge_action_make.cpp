@@ -224,7 +224,7 @@ class U401930;
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_61c718;
+extern float g_flt_9_92_61c718;
 extern float g_6611fc;
 #include "sim/C_vt627094.hpp"   // folded: W409600
 

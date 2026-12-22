@@ -496,7 +496,7 @@ void C_cluster_524360::Place_524C10(T524Node* n)
 // the depth and the off-screen distance; inaudible below -5000.
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_525610.hpp"
-extern float g_626f8c;
+extern float g_flt_2000_626f8c;
 #include "gfx/C_cluster_45DF20.hpp"   // folded: Cfg524F30, Cfg52C240, T5E5CF0Cfg, S45DDB0, C_cluster_45F8A0
 MATCH_FUNC(0x524F30)
 void C_cluster_524360::Play_524F30(T524Node* n)
@@ -509,7 +509,7 @@ void C_cluster_524360::Play_524F30(T524Node* n)
         float vy = v->view_y_9c;
         float dy = n->y_20 - vy;
         int pan = (int)((dy + dx) * v->tile_scale_a0);
-        int d = (int)(n->field_04 * g_626f8c / g_game_6645c4->drawSystem_68->width_2c + (dy - dx) * v->tile_scale_a0);
+        int d = (int)(n->field_04 * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c + (dy - dx) * v->tile_scale_a0);
         int c;
         if (d > 0)
             c = 1000 - d;

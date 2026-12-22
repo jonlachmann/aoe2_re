@@ -60,7 +60,7 @@ public:
 class T627094Cells { public: void Notify_5D0760(RGE_Static_Object* o); };
 #include "ui/T49AD80List.hpp"   // +0x24 attached-object list (unit pointers)
 class T627094Del { public: virtual ~T627094Del(); };
-extern float g_61c598;              // 1.0f
+extern float g_flt_1_61c598;              // 1.0f
 
 // 0x526980 — destructor body (vtable 0x627094 re-installed by the compiler):
 // 0x52AA10 teardown, return carried attributes, delete the sprite, detach
@@ -331,7 +331,7 @@ public:
 // visibility tests); ours folds the !vis path into the tx<0 copy at the end.
 // Tried: goto/|| forms (fail block lands after the 0x80 arm), nested ifs,
 // inline helper, if(vis) arms, permute.py (no gain).
-extern float g_626f8c;
+extern float g_flt_2000_626f8c;
 #include "engine-late/C_visgrid.hpp"
 struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x8c]; float x_168; float y_16c; };
 #include "ui/C_vt6213C0.hpp"   // folded: Map52C240
@@ -356,7 +356,7 @@ struct Player52C240 { char pad_00[0x88]; VisGrid* vis_88; char pad_8c[0x168 - 0x
 #include "app/C_vt61CE24.hpp"
 #include "globals.hpp"
 
-extern float g_61c5a8;
+extern float g_flt_neg1_61c5a8;
 
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
@@ -405,22 +405,22 @@ class T408370Master;
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern double g_621d30;
-extern float g_62117c;
+extern double g_dbl_two_pi_621d30;
+extern float g_flt_two_pi_62117c;
 
 // 0x48CBC0 — facing delta in facing units: angle of (t - this) [or the given
 // point] normalized into (-pi,pi] after subtracting the current facing +0xB8,
 // scaled by the type's facing count (min 8) and 1/(2*pi).
-extern float g_621404;
-extern float g_621d4c;
-extern float g_621d48;
+extern float g_flt_pi_621404;
+extern float g_flt_neg_pi_621d4c;
+extern float g_flt_inv_two_pi_621d48;
 
-extern float g_61c5a4;
-extern float g_61e158;
+extern float g_flt_neg0_5_61c5a4;
+extern float g_flt_0_001_61e158;
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 
 #define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)
@@ -710,13 +710,13 @@ class T548220;
     VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 #include "sim/C_vt627428.hpp"   // folded: Vt627428G
 
-extern float g_61c950;
-extern float g_61d23c;  // distance threshold
-extern float g_623e70;
-extern float g_61e690;   // 0x434FB0 distance bias
-extern float g_621494;
-extern float g_6277c0;
-extern float g_6277bc;
+extern float g_flt_0_01_61c950;
+extern float g_flt_2_61d23c;  // distance threshold
+extern float g_flt_1_2_623e70;
+extern float g_flt_6_61e690;   // 0x434FB0 distance bias
+extern float g_flt_1_1_621494;
+extern float g_flt_0_833333_6277c0;
+extern float g_flt_0_909091_6277bc;
 
 class RGE_Action_Object;
 #include "game/Handler530460.hpp"   // Handler530460
@@ -755,10 +755,10 @@ extern char g_655c58;
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
 #include "game/Map531550.hpp"   // Map531550
-extern double g_61deb0;  // 0.001
+extern double g_dbl_0_001_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
-extern float g_627c00;   // 0.99f
+extern float g_flt_0_99_627c00;   // 0.99f
 
 // 0x534580 — change owner (TRIBE_Combat_Object slot +0x4C): recolour the attached
 // sprites, leave the old owner's tables, rejoin the new owner's, refresh the
@@ -768,7 +768,7 @@ extern float g_627c00;   // 0.99f
 // Helpers for 0x534940.
 #include "ui/C_vt621200.hpp"   // folded: Unit627428, GarMaster52E420, Item537510Master, S534940Gfx, S537150Master, S537C90Kind, Master537610
 
-extern float g_61cca0;
+extern float g_flt_inv_32767_61cca0;
 
 // 0x5350A0 — drop this unit on the nearest free tile around its container
 // (+0x20) or itself: grow a square ring tile by tile, skip tiles whose
@@ -788,7 +788,7 @@ extern float g_61cca0;
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
-extern float g_61d998;
+extern float g_flt_1em7_61d998;
 extern int g_7408ec[3];
 extern int g_7408fc[];
 
@@ -887,13 +887,13 @@ extern unsigned char g_740960;
 // 0x5371A0 — gather rate: the carried-resource amounts (kind 3; any kind for
 // class 4) of the +0x1A8 master (own master for class 4 / no link: kinds 4
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
-extern float g_627c0c;  // 2.5f
+extern float g_flt_2_5_627c0c;  // 2.5f
 
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
 // 0x627C04/08 thresholds, then store at +0x35 when below the +0x10 target's
 // +0x60 count and changed.
-extern float g_627c08;
-extern float g_627c04;
+extern float g_flt_26_627c08;
+extern float g_flt_51_627c04;
 
 // 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
@@ -990,7 +990,7 @@ extern RGE_Action_Object* g_object_74098c;
 #include "app/C_vt61CE24.hpp"
 #include "app/C_vt61DA40.hpp"
 
-extern float g_61dd2c;
+extern float g_flt_flt_max_61dd2c;
 
 #ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
@@ -1098,7 +1098,7 @@ C_vt627094_526980::~C_vt627094_526980()
         ((T627094Grid*)g_game_6645c4->world_41C->map_34)->Remove_482760(t->tile_1c, t);
         t->tile_1c = 0;
     }
-    if (t->master_08 && t->master_08->height_3c > g_61c584 && !t->field_7c)
+    if (t->master_08 && t->master_08->height_3c > g_flt_0_61c584 && !t->field_7c)
         g_object_manager_66db74->Remove_49BBB0(t);
     if (t->node2_54)
         g_object_manager_66db74->UnlinkAll_49C1D0(t);
@@ -1220,7 +1220,7 @@ void RGE_Static_Object::Destroy_526CA0()
             ai_6c = 0;
         }
         Set_52C120();
-        if (master_08 && master_08->height_3c > g_61c584)
+        if (master_08 && master_08->height_3c > g_flt_0_61c584)
             g_object_manager_66db74->Remove_49BBB0(this);
         if (node2_54)
             g_object_manager_66db74->UnlinkAll_49C1D0(this);
@@ -2364,7 +2364,7 @@ void RGE_Static_Object::Unplace_529DB0()
 {
     if (!tile_1c)
         return;
-    if (master_08->height_3c > g_61c584)
+    if (master_08->height_3c > g_flt_0_61c584)
         g_object_manager_66db74->Remove_49BBB0(this);
     if (node2_54)
         g_object_manager_66db74->UnlinkAll_49C1D0(this);
@@ -2840,11 +2840,11 @@ void RGE_Static_Object::SetState_52AC50(unsigned char s)
         NotifyVis_68();
     if ((s >= 3 || s == 0) && object_state_48 == 2 && tile_1c) {
         Unexplore_F4(owner_0c, 0, -1, 0);
-        if (master_08->line_of_sight_2c > g_61c584)
+        if (master_08->line_of_sight_2c > g_flt_0_61c584)
             Explore_F0(owner_0c, 1, -1, 0);
     }
     if (object_state_48 < 7 && s == 7 && tile_1c) {
-        if (master_08->line_of_sight_2c > g_61c584)
+        if (master_08->line_of_sight_2c > g_flt_0_61c584)
             Unexplore_F4(owner_0c, 1, -1, 0);
     }
     object_state_48 = s;
@@ -3034,7 +3034,7 @@ MATCH_FUNC(0x52B220)
 void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4, int a5, int a6)
 {
     hp_30 = hp_30 - Sum_7C(n, p, scale, a4, a5);
-    if (hp_30 < g_61c598) {
+    if (hp_30 < g_flt_1_61c598) {
         hp_30 = 0;
         SetSleep_52C190(0);
     }
@@ -3051,7 +3051,7 @@ void RGE_Static_Object::Damage_52B220(int n, T52B2C0Pair* p, float scale, int a4
 MATCH_FUNC(0x52B2C0)
 float RGE_Static_Object::Sum_52B2C0(int n, T52B2C0Pair* p, float scale, int a4, int a5)
 {
-    float sum = g_61c584;
+    float sum = g_flt_0_61c584;
     if (p && n > 0)
     {
         for (int i = 0; i < n; i++)
@@ -3103,7 +3103,7 @@ MATCH_FUNC(0x52B3A0)
 char RGE_Static_Object::Heal_52B3A0(float v)
 {
     hp_30 += v;
-    if (v < g_61c584 && hp_30 < g_61c598)
+    if (v < g_flt_0_61c584 && hp_30 < g_flt_1_61c598)
         hp_30 = 1.0f;
     float hp = master_08->hit_points_2a;
     if (hp <= hp_30)
@@ -3133,7 +3133,7 @@ void RGE_Static_Object::Tick_52B420(int a)
         worker_num_4f--;
     if (worker_num_4f == 0)
     {
-        if ((object_state_48 == 2 && hp_30 >= g_61c584) || object_state_48 == 6)
+        if ((object_state_48 == 2 && hp_30 >= g_flt_0_61c584) || object_state_48 == 6)
             SetSleep_52C190(1);
     }
 }
@@ -3670,7 +3670,7 @@ char RGE_Static_Object::SoundPos_52C240(int* x, int* y)
     float py = p->y_16c;
     float dy = world_y_3c - py;
     *x = (int)((dy + dx) * owner_0c->world_8c->tile_scale_a0);
-    int d = (int)(screen_y_offset_2a * g_626f8c / g_game_6645c4->drawSystem_68->width_2c +
+    int d = (int)(screen_y_offset_2a * g_flt_2000_626f8c / g_game_6645c4->drawSystem_68->width_2c +
                   (dy - dx) * owner_0c->world_8c->tile_scale_a0);
     if (d > 0)
         *y = 1000 - d;

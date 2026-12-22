@@ -16,7 +16,7 @@ struct S595E20Node { char pad_00[0x2c]; int next_2c; };
 // 0x595FC0 — advance every record of the +0x08 chain whose start time lies
 // in (previous computed time, current computed time], clearing stale
 // u1c/u24 references to objects in state >= 8 first.
-extern float g_61e158;
+extern float g_flt_0_001_61e158;
 class S595FC0Unit;
 struct S595FC0Rec {
     float start_0;                // +0x00
@@ -232,7 +232,7 @@ void C_vt62B024::Save_595E70(int fd)
 WIP_FUNC(0x595FC0)
 void C_vt62B024::Update_595FC0()
 {
-    float t = (float)((unsigned __int64)owner_4->world_time_10) * g_61e158;
+    float t = (float)((unsigned __int64)owner_4->world_time_10) * g_flt_0_001_61e158;
     S595FC0Rec* r = (S595FC0Rec*)field_8;
     S595FC0Rec* pick = 0;
     if (r == 0)

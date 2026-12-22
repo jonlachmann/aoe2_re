@@ -566,7 +566,7 @@ struct S47C270Map {
 // fadd after the width store) and width = w moves before fh1 (hill-climb).
 // Left: the delete blocks above (caching both again: 56), and the shade alloc
 // loads height before width (swapping the operands changes nothing).
-extern float g_61c598;            // 1.0f
+extern float g_flt_1_61c598;            // 1.0f
 // WIP: 38 instructions differ (was 40; permute: field pointer f10p = &t->f10 for the zero store). Left: delete-block cached pointers and shade alloc load order.
 // 2026-12-21 wave 3: both last deletes cached (`T* p = m->s8ef4/obst`): 28 (orig shape for the
 // deletes, but #-1 -8 takes ebx over #1 -9: #1 is live through the rows/elev/Refresh blocks and
@@ -967,9 +967,9 @@ void RGE_Map::Resize_47C270(int w, int h)
             free_5F90B0(m->shadeRows);
         m->fw = (float)w;
         m->fh = (float)h;
-        m->fw1 = m->fw + g_61c598;
+        m->fw1 = m->fw + g_flt_1_61c598;
         m->width = w;
-        m->fh1 = m->fh + g_61c598;
+        m->fh1 = m->fh + g_flt_1_61c598;
         m->height = h;
         m->f8e90 = 0;
         m->f8e94 = 0;
@@ -2173,7 +2173,7 @@ char RGE_Map::Paste_47F030(int x, int y, int* minx, int* miny, int* maxx, int* m
         M6213CopyObj* o = &COPY_8EF8->objs[i];
         float px = (float)x0 + o->x;
         float py = (float)y0 + o->y;
-        if (px >= g_61c584 && width > px && py >= g_61c584 && height > py)
+        if (px >= g_flt_0_61c584 && width > px && py >= g_flt_0_61c584 && height > py)
             ((M6213CopyWorld*)world_8ee8)->Make(o->owner, px, py, o);
     }
     return 1;

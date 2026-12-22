@@ -104,8 +104,8 @@ struct U407A00 { char pad_00[8]; M407A00* master_08; };
 #include "C_vt61CE24.hpp"
 #include "globals.hpp"
 
-extern float g_61c598;
-extern float g_61c5a8;
+extern float g_flt_1_61c598;
+extern float g_flt_neg1_61c5a8;
 extern void __stdcall sub_48CB50(int a1);
 extern void __stdcall sub_48C860(void* a1);
 extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
@@ -160,22 +160,22 @@ class T408370Master;
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern double g_621d30;
-extern float g_62117c;
+extern double g_dbl_two_pi_621d30;
+extern float g_flt_two_pi_62117c;
 
 // 0x48CBC0 — facing delta in facing units: angle of (t - this) [or the given
 // point] normalized into (-pi,pi] after subtracting the current facing +0xB8,
 // scaled by the type's facing count (min 8) and 1/(2*pi).
-extern float g_621404;
-extern float g_621d4c;
-extern float g_621d48;
+extern float g_flt_pi_621404;
+extern float g_flt_neg_pi_621d4c;
+extern float g_flt_inv_two_pi_621d48;
 
-extern float g_61c5a4;
-extern float g_61e158;
+extern float g_flt_neg0_5_61c5a4;
+extern float g_flt_0_001_61e158;
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 
 #define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)

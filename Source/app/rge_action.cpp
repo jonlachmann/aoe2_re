@@ -144,7 +144,7 @@ class D61C524 { public: virtual void Delete(int flags); };
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_61c718;
+extern float g_flt_9_92_61c718;
 extern float g_6611fc;
 // Nested lookup behind the +0x08 unit: unit->field_08->field_f8->field_04[idx].
 class W409600C {
@@ -320,7 +320,7 @@ int RGE_Action::Load_409660(int fd, int a2)
     sub_4BE980(fd, &this->targetY_24, 4);
     sub_4BE980(fd, &this->targetZ_28, 4);
     sub_4BE980(fd, &this->timer_2C, 4);
-    if (g_6611fc >= g_61c718)
+    if (g_6611fc >= g_flt_9_92_61c718)
         sub_4BE980(fd, &this->field_3d, 1);
     else
         this->field_3d = 0;

@@ -9,8 +9,8 @@
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
-extern float g_61d990;          // 0.0f
-extern double g_61c690;         // tech-tree output clamp threshold
+extern float g_flt_100_61d990;          // 0.0f
+extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt

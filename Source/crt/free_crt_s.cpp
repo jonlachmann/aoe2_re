@@ -21,14 +21,14 @@ char* mbsinc_5FF5E6(char* p)
     return p;
 }
 
-extern double g_61c690;
+extern double g_dbl_0_61c690;
 
 // CRT code (0x5FE000+) is size-optimized: sahf/jb and `push 1; pop eax`.
 
 MATCH_FUNC(0x600FB9)
 int Cmp_600FB9(double* value)
 {
-    if (*value >= g_61c690)
+    if (*value >= g_dbl_0_61c690)
         return 1;
     return 0;
 }
@@ -78,11 +78,11 @@ void __cdecl sub_607A35(int a1) { x_ismbbtype_607A46(a1, 0, 4); }
 
 // 0x6068C6 — call the function pointer global with the global argument.
 extern int g_772A34;
-extern void (__stdcall *g_61C14C)(int a1);
+extern void (__stdcall *g_iat_SetUnhandledExceptionFilter_61C14C)(int a1);
 MATCH_FUNC(0x6068C6)
 void __cdecl sub_6068C6()
 {
-    g_61C14C(g_772A34);
+    g_iat_SetUnhandledExceptionFilter_61C14C(g_772A34);
 }
 
 // 0x606BCF — zero three dwords through a pointer argument.
@@ -93,21 +93,21 @@ void __cdecl sub_606BCF(int* p)
 }
 
 // 0x6087E0.. — function-pointer global thunks.
-extern void (__cdecl *g_61C3F0)();
-extern int (__stdcall *g_61C3F8)();   // WSACleanup
-extern void (__cdecl *g_61C3EC)();
-extern void (__cdecl *g_61C3F4)();
-extern void (__cdecl *g_61C224)();
+extern void (__cdecl *g_iat_WSAStartup_61C3F0)();
+extern int (__stdcall *g_iat_WSACleanup_61C3F8)();   // WSACleanup
+extern void (__cdecl *g_iat_gethostname_61C3EC)();
+extern void (__cdecl *g_iat_gethostbyname_61C3F4)();
+extern void (__cdecl *g_iat_RtlUnwind_61C224)();
 MATCH_FUNC(0x6087E0)
-void __cdecl sub_6087E0() { g_61C3F0(); }
+void __cdecl sub_6087E0() { g_iat_WSAStartup_61C3F0(); }
 MATCH_FUNC(0x6087E6)
-int __stdcall sub_6087E6() { return g_61C3F8(); }
+int __stdcall sub_6087E6() { return g_iat_WSACleanup_61C3F8(); }
 MATCH_FUNC(0x6087EC)
-void __cdecl sub_6087EC() { g_61C3EC(); }
+void __cdecl sub_6087EC() { g_iat_gethostname_61C3EC(); }
 MATCH_FUNC(0x6087F2)
-void __cdecl sub_6087F2() { g_61C3F4(); }
+void __cdecl sub_6087F2() { g_iat_gethostbyname_61C3F4(); }
 MATCH_FUNC(0x6087F8)
-void __cdecl sub_6087F8() { g_61C224(); }
+void __cdecl sub_6087F8() { g_iat_RtlUnwind_61C224(); }
 
 // 0x603B83 — call the helper then forward when the global flag is set.
 extern unsigned char g_772780;

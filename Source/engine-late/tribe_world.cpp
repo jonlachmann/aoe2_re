@@ -63,7 +63,7 @@ struct TWorldPlayerSetup {
     char civs[9];                 // +0x252
 };
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
-extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_62c9c8;
+extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_flt_1_62c9c8;
 // CRT, fixed-arity views (so VC6 can merge the stack pops).
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a);
@@ -394,8 +394,8 @@ class TZoneName { public: char* Name_4CE680(); };   // local view kept: obj_6c n
 // 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
 // The reset arm has its own notify call (VC6 merges it into the shared tail,
 // but its register pick sets the round-robin cursor for the 0x5CE560 args).
-extern float g_62c9a0, g_62c9a4, g_62c9a8, g_62c9ac, g_62c9b0;
-extern float g_61d990, g_61d9a0, g_61c5a8, g_61c584;
+extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_62c9a8, g_62c9ac, g_flt_0_03_62c9b0;
+extern float g_flt_100_61d990, g_flt_0_01_61d9a0, g_flt_neg1_61c5a8, g_flt_0_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
 // with +0x06 == a and +0x08 == b.
@@ -1023,7 +1023,7 @@ C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
     f_228 = g_62c9bc;
     f_22c = g_62c9c0;
     f_230 = g_62c9c4;
-    f_234 = g_62c9c8;
+    f_234 = g_flt_1_62c9c8;
     f_25c = 2000;
     f_260 = 2000;
     f_264 = 2000;
@@ -1184,7 +1184,7 @@ char TRIBE_World::Init_5C8B90(void* f)
     rate_218[4] = g_62c9bc;
     rate_218[5] = g_62c9c0;
     rate_218[6] = g_62c9c4;
-    rate_218[7] = g_62c9c8;
+    rate_218[7] = g_flt_1_62c9c8;
     field_25c[0] = 2000;
     field_25c[1] = 2000;
     field_25c[2] = 2000;
@@ -1301,7 +1301,7 @@ void TRIBE_World::Load_5C8FF0(int fd, int a2, int a3)
     rate_218[4] = g_62c9bc;
     rate_218[5] = g_62c9c0;
     rate_218[6] = g_62c9c4;
-    rate_218[7] = g_62c9c8;
+    rate_218[7] = g_flt_1_62c9c8;
     field_25c[0] = 2000;
     field_25c[1] = 2000;
     field_25c[2] = 2000;
@@ -1873,7 +1873,7 @@ char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
     rate_218[4] = g_62c9bc;
     rate_218[5] = g_62c9c0;
     rate_218[6] = g_62c9c4;
-    rate_218[7] = g_62c9c8;
+    rate_218[7] = g_flt_1_62c9c8;
     field_238[0] = 0;
     field_238[1] = 0;
     field_238[2] = 0;
@@ -2955,7 +2955,7 @@ void TRIBE_World::RateUp_5CE280(unsigned char kind)
         val = &rate_218[6];
         break;
     case 56:
-        base = g_62c9c8;
+        base = g_flt_1_62c9c8;
         cnt = &field_238[6];
         acc = (float*)&field_238[7];
         val = &rate_218[7];
@@ -3011,7 +3011,7 @@ void TRIBE_World::RateDown_5CE3F0(unsigned char kind)
         val = &rate_218[6];
         break;
     case 56:
-        base = g_62c9c8;
+        base = g_flt_1_62c9c8;
         cnt = &field_238[6];
         acc = (float*)&field_238[7];
         val = &rate_218[7];
@@ -3046,18 +3046,18 @@ MATCH_FUNC(0x5CE560)
 int TRIBE_World::Step_5CE560(int n, float t, float* t_out, float* step_out)
 {
     float k;
-    if (g_61d990 * g_62c9a0 > t)
+    if (g_flt_100_61d990 * g_flt_0_5_62c9a0 > t)
         k = g_62c9a8;
-    else if ((g_62c9a4 + g_62c9a0) * g_61d990 > t)
+    else if ((g_flt_0_2_62c9a4 + g_flt_0_5_62c9a0) * g_flt_100_61d990 > t)
         k = g_62c9ac;
     else
-        k = g_62c9b0;
-    float nt = k * g_61d990 + t;
+        k = g_flt_0_03_62c9b0;
+    float nt = k * g_flt_100_61d990 + t;
     *t_out = nt;
     float d = nt - t;
-    if (d < g_61c584)
-        d *= g_61c5a8;
-    *step_out = (int)d * g_61d9a0;
+    if (d < g_flt_0_61c584)
+        d *= g_flt_neg1_61c5a8;
+    *step_out = (int)d * g_flt_0_01_61d9a0;
     return 1;
 }
 

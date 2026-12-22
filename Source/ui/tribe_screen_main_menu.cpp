@@ -1602,7 +1602,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
         gt->Hook_421EC0();
     if (menu_mode_c24 == 1 && field_c25 != 0)
     {
-        unsigned int t = (unsigned int)g_61C3C8();
+        unsigned int t = (unsigned int)g_iat_timeGetTime_61C3C8();
         if (t - clock_base_c08 > 0x1388)
             RefreshSessions_4EDD40();
     }
@@ -1621,7 +1621,7 @@ int TRIBE_Screen_Main_Menu::RefreshSessions_4EDD40()
     char sel[0x80];
     char line[0x80];
     char fmt[0x400];
-    clock_base_c08 = (unsigned int)g_61C3C8();
+    clock_base_c08 = (unsigned int)g_iat_timeGetTime_61C3C8();
     ok = 1;
     g_game_6645c4->Hook_421E60();
     g_game_6645c4->M_41F8A0();

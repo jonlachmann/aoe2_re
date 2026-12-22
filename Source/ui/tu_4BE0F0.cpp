@@ -47,7 +47,7 @@ extern int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5,
 // then fclose. tag == 1 frees the record; returns whether the file opened.
 
 // 0x4BE6D0 — guarded indirect call through the global 0x61C11C function pointer.
-extern int (__stdcall* g_61C11C)(int a1, int a2, int a3);
+extern int (__stdcall* g_iat_VirtualFree_61C11C)(int a1, int a2, int a3);
 
 // 0x4BE760 — allocate the +0x73FE18..+0x73FE3C global table: reserve a1/a2
 // bytes, install the two 0x10000-byte blocks, zero the counters and return the
@@ -297,7 +297,7 @@ MATCH_FUNC(0x4BE6D0)
 int __cdecl sub_4BE6D0(int a1, int a2)
 {
     if (a1 && a2 > 0)
-        return g_61C11C(a1, a2, 0x4000);
+        return g_iat_VirtualFree_61C11C(a1, a2, 0x4000);
     return 0;
 }
 

@@ -629,7 +629,7 @@ C_pnl_txt_4BA100::~C_pnl_txt_4BA100()
     }
     if (field_194 != 0)
     {
-        g_61C098((void*)(long)field_194);
+        g_iat_DeleteObject_61C098((void*)(long)field_194);
         field_194 = 0;
     }
 }
@@ -743,7 +743,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
     {
         if (this->field_194 != 0)
         {
-            g_61C098((void*)this->field_194);
+            g_iat_DeleteObject_61C098((void*)this->field_194);
             this->field_194 = 0;
         }
         if (this->visible_70 != 0)
@@ -752,7 +752,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
             r.r = this->rect_l_90 + this->array_158[8] - 0xa;
             if (r.r > this->clip_rect_24[2])
                 r.r = this->clip_rect_24[2];
-            this->field_194 = g_61C088(r.l, r.t, r.r, r.b);
+            this->field_194 = g_iat_CreateRectRgn_61C088(r.l, r.t, r.r, r.b);
         }
     }
 }
@@ -967,21 +967,21 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     int hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50("pnl_txt::word_wrap_append");
     if (hdc == 0)
     {
-        hdc = (int)g_61C2B0(0);
+        hdc = (int)g_iat_GetDC_61C2B0(0);
         if (hdc == 0)
             return 0;
         ownDC = 1;
     }
-    int oldFont = g_61C038((void*)hdc, I32(0x108));
+    int oldFont = g_iat_SelectObject_61C038((void*)hdc, I32(0x108));
     T4BA810Metrics tm;
-    g_61C0A0(hdc, &tm);
+    g_iat_GetTextMetricsA_61C0A0(hdc, &tm);
     int dbcs = tm.charset == 0x80;
     if (a2)
     {
         if (I32(0x1a4))
-            g_61C038((void*)hdc, I32(0x10c));
+            g_iat_SelectObject_61C038((void*)hdc, I32(0x10c));
         else
-            g_61C038((void*)hdc, I32(0x108));
+            g_iat_SelectObject_61C038((void*)hdc, I32(0x108));
     }
     char* s = a1;
     int size[2];
@@ -1015,7 +1015,7 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
         if (len > 0x100)
             size[0] = limit;
         else
-            g_61C080(hdc, s, len, size);
+            g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
         prev = 0;
         while (i <= n && size[0] >= 0 && size[0] < width)
         {
@@ -1034,13 +1034,13 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             if (len > 0x100)
                 size[0] = limit;
             else
-                g_61C080(hdc, s, len, size);
+                g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
         }
         len = strlen(s);
         if (len > 0x100)
             size[0] = limit;
         else
-            g_61C080(hdc, s, len, size);
+            g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
         if (size[0] >= 0 && size[0] <= width)
             break;
         i = 1;
@@ -1052,7 +1052,7 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
             if (len > 0x100)
                 size[0] = limit;
             else
-                g_61C080(hdc, s, len, size);
+                g_iat_GetTextExtentPoint32A_61C080(hdc, s, len, size);
             if (size[0] < 0 || size[0] > width)
                 break;
             i = j - 1;
@@ -1160,9 +1160,9 @@ copy:
         ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);
     else
         ((C_cluster_4BAE20*)this)->AddLine_4BCF90((int)s, 0, r);
-    g_61C038((void*)hdc, oldFont);
+    g_iat_SelectObject_61C038((void*)hdc, oldFont);
     if (ownDC)
-        g_61C2B4(0, (void*)hdc);
+        g_iat_ReleaseDC_61C2B4(0, (void*)hdc);
     else
         ((TDrawArea*)I32(0x20))->ReleaseDC_45FEA0("pnl_txt::word_wrap_append");
     g_73F35C = (int)timeGetTime() - t0;
@@ -1973,9 +1973,9 @@ void TTextPanel::ForceDraw_4BC170()
     int dc = render_area_20->GetDC_45FE50("pnl_txt::force_draw");
     if (dc != 0)
     {
-        g_61C06C(dc, clip_rgn_8c);
-        int saved = g_61C038((void*)dc, font_108);
-        g_61C074(dc, 1);
+        g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
+        int saved = g_iat_SelectObject_61C038((void*)dc, font_108);
+        g_iat_SetBkMode_61C074(dc, 1);
         short bx = topLine_100;
         while (bx <= bottomLine_102)
         {
@@ -1986,8 +1986,8 @@ void TTextPanel::ForceDraw_4BC170()
             bx++;
             i++;
         }
-        g_61C038((void*)dc, saved);
-        g_61C06C(dc, 0);
+        g_iat_SelectObject_61C038((void*)dc, saved);
+        g_iat_SelectClipRgn_61C06C(dc, 0);
         render_area_20->ReleaseDC_45FEA0("pnl_txt::force_draw");
     }
     EndDraw_2C();
@@ -2016,9 +2016,9 @@ void TTextPanel::draw_4BC260()
     int dc = render_area_20->GetDC_45FE50("pnl_txt::draw");
     if (dc != 0)
     {
-        g_61C06C(dc, clip_rgn_8c);
-        int saved = g_61C038((void*)dc, font_108);
-        g_61C074(dc, 1);
+        g_iat_SelectClipRgn_61C06C(dc, clip_rgn_8c);
+        int saved = g_iat_SelectObject_61C038((void*)dc, font_108);
+        g_iat_SetBkMode_61C074(dc, 1);
         short bx = topLine_100;
         while (bx <= bottomLine_102)
         {
@@ -2029,8 +2029,8 @@ void TTextPanel::draw_4BC260()
             bx++;
             i++;
         }
-        g_61C038((void*)dc, saved);
-        g_61C06C(dc, 0);
+        g_iat_SelectObject_61C038((void*)dc, saved);
+        g_iat_SelectClipRgn_61C06C(dc, 0);
         render_area_20->ReleaseDC_45FEA0("pnl_txt::draw");
     }
     DrawBorder_4BC560();
@@ -2195,7 +2195,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     int x2 = I32(0x178) + x0;
     int y = pt.t;
     if (I32(0x194) != 0)
-        g_61C06C(dc, I32(0x194));
+        g_iat_SelectClipRgn_61C06C(dc, I32(0x194));
     if (str1 != 0)
     {
         char* p = str1;
@@ -2204,7 +2204,7 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
         int off = 0;
         if (runs != 0)
         {
-            g_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
+            g_iat_SelectObject_61C038((void*)dc, I32(0x108 + runs->font_4 * 4));
             run = runs->next_8;
         }
         char simple = 0;
@@ -2229,27 +2229,27 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
             switch (style)
             {
             case 0:
-                g_61C07C(dc, c1);
-                g_61C078(dc, x, y, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c1);
+                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
                 break;
             case 1:
-                g_61C07C(dc, c1);
-                g_61C078(dc, x - 1, y + 1, p, cnt);
-                g_61C07C(dc, c2);
-                g_61C078(dc, x, y, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c1);
+                g_iat_TextOutA_61C078(dc, x - 1, y + 1, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c2);
+                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
                 break;
             case 2:
-                g_61C07C(dc, c2);
-                g_61C078(dc, x - 1, y + 1, p, cnt);
-                g_61C07C(dc, c1);
-                g_61C078(dc, x, y, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c2);
+                g_iat_TextOutA_61C078(dc, x - 1, y + 1, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c1);
+                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
                 break;
             case 3:
-                g_61C07C(dc, c2);
-                g_61C078(dc, x - 1, y + 1, p, cnt);
-                g_61C078(dc, x + 1, y - 1, p, cnt);
-                g_61C07C(dc, c1);
-                g_61C078(dc, x, y, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c2);
+                g_iat_TextOutA_61C078(dc, x - 1, y + 1, p, cnt);
+                g_iat_TextOutA_61C078(dc, x + 1, y - 1, p, cnt);
+                g_iat_SetTextColor_61C07C(dc, c1);
+                g_iat_TextOutA_61C078(dc, x, y, p, cnt);
                 break;
             }
             if (simple)
@@ -2263,11 +2263,11 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
                 p = mbsinc_5FF5E6(p);
                 --n;
             }
-            g_61C080(dc, start, p - start, size);
+            g_iat_GetTextExtentPoint32A_61C080(dc, start, p - start, size);
             x += size[0];
             if (run != 0)
             {
-                g_61C038((void*)dc, I32(0x108 + run->font_4 * 4));
+                g_iat_SelectObject_61C038((void*)dc, I32(0x108 + run->font_4 * 4));
                 run = run->next_8;
             }
         }
@@ -2282,31 +2282,31 @@ void TInputPanel::DrawRow_4BC750(int dc, int a2, short row, unsigned char flag)
     if (0 == str2)
         return;
     if (I32(0x194) != 0)
-        g_61C06C(dc, I32(0x8c));
+        g_iat_SelectClipRgn_61C06C(dc, I32(0x8c));
     switch (style)
     {
     case 0:
-        g_61C07C(dc, c1);
-        g_61C078(dc, x2, y, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c1);
+        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
         break;
     case 1:
-        g_61C07C(dc, c1);
-        g_61C078(dc, x2 - 1, y + 1, str2, len2);
-        g_61C07C(dc, c2);
-        g_61C078(dc, x2, y, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c1);
+        g_iat_TextOutA_61C078(dc, x2 - 1, y + 1, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c2);
+        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
         break;
     case 2:
-        g_61C07C(dc, c2);
-        g_61C078(dc, x2 - 1, y + 1, str2, len2);
-        g_61C07C(dc, c1);
-        g_61C078(dc, x2, y, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c2);
+        g_iat_TextOutA_61C078(dc, x2 - 1, y + 1, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c1);
+        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
         break;
     case 3:
-        g_61C07C(dc, c2);
-        g_61C078(dc, x2 - 1, y + 1, str2, len2);
-        g_61C078(dc, x2 + 1, y - 1, str2, len2);
-        g_61C07C(dc, c1);
-        g_61C078(dc, x2, y, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c2);
+        g_iat_TextOutA_61C078(dc, x2 - 1, y + 1, str2, len2);
+        g_iat_TextOutA_61C078(dc, x2 + 1, y - 1, str2, len2);
+        g_iat_SetTextColor_61C07C(dc, c1);
+        g_iat_TextOutA_61C078(dc, x2, y, str2, len2);
         break;
     }
 }
@@ -2344,19 +2344,19 @@ void TInputPanel::MeasureRow_4BCBC0(int dc, short a2, short row, void* rect, int
         {
             short n = mbslen_5FF6C5(str);
             if (*(short*)((char*)this + 0x106) > n)
-                g_61C080(dc, str, (short)strlen(str), size);
+                g_iat_GetTextExtentPoint32A_61C080(dc, str, (short)strlen(str), size);
             else
             {
                 memset(buf, 0, sizeof(buf));
                 mbsncpy_5FF645(buf, str, *(short*)((char*)this + 0x106));
-                g_61C080(dc, str, (short)strlen(buf), size);
+                g_iat_GetTextExtentPoint32A_61C080(dc, str, (short)strlen(buf), size);
             }
             w1 = size[0];
         }
         else
             w1 = 0;
         short n2 = mbslen_5FF6C5(str);
-        g_61C080(dc, str, (short)strlen(str), size);
+        g_iat_GetTextExtentPoint32A_61C080(dc, str, (short)strlen(str), size);
         w2 = size[0];
     }
     else

@@ -188,7 +188,7 @@ extern int g_64d4d8;
 extern unsigned char g_65e3c8;
 extern int g_652bb8;
 extern int g_66e3f4;
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
 static inline float Z46B270(const Vector3& v) { return v.z; }
@@ -301,7 +301,7 @@ extern unsigned int g_620960;
 // groups (0x46A570) and the vote (0x46B080).
 #include "app/C_vt61D890.hpp"
 static inline void Div46CE10(Vector3& v, float d) { v.x /= d; v.y /= d; v.z /= d; }
-extern float g_6209e4;   // 1.2f
+extern float g_flt_1_2_6209e4;   // 1.2f
 static inline void Add46CE10(Vector3& s, const Vector3& v) { float a = v.x; s.x += a; float b = v.y; s.y += b; float c = v.z; s.z += c; }
 
 // 0x46D390 — head for the member nearest (x/z) to the goal +0x100 (or the
@@ -664,8 +664,8 @@ static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b *
 extern int g_66d650;
 extern int g_66d654[];
 extern char g_66FA50;
-extern float g_6209e8;   // 3.0f (a literal divisor becomes a multiply)
-extern float g_6209ec;   // 5.0f (the literal compare schedules differently)
+extern float g_flt_3_6209e8;   // 3.0f (a literal divisor becomes a multiply)
+extern float g_flt_5_6209ec;   // 5.0f (the literal compare schedules differently)
 class TUGFind_4701F0 {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Action_Object* u, float r,
@@ -752,7 +752,7 @@ public:
     virtual void q62();
     virtual char M_fc(int a);
 };
-extern float g_6209d8;
+extern float g_flt_2_6209d8;
 extern int g_66d4c0[];
 
 // 0x4712D0 — per-tick attack step (slot +0xA8 caller 0x46B270, `done` set when
@@ -827,7 +827,7 @@ extern int g_64d4e0;              // use the quadtree planner 0x483F00
 extern int g_64d4e4;              // use the tile search 0x4A83B0
 extern int g_66e3fc;              // exclusion list count (0x48BD20)
 extern int g_66dfe4[128];         // exclusion list
-extern double g_61c590;           // |d| epsilon (1e-7f)
+extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
                               int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
@@ -1306,7 +1306,7 @@ int RGE_Unit_Group::Update_46B270()
                 e = 5.0f * dir_10 + *(Vector3*)pos_04;
                 g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c8, 6);
             }
-            if ((float)fabs((&dir_10)->Angle(dir)) > g_620b10) {
+            if ((float)fabs((&dir_10)->Angle(dir)) > g_flt_quarter_pi_620b10) {
                 path_130.Clear_469AB0();
                 M_46D7B0(100.0f);
                 M_46C980(-1);
@@ -2081,7 +2081,7 @@ void RGE_Unit_Group::Refresh_46CE10(char force)
     path_130.max_40 = (float)count_D0 * size;
     unsigned* f = &flags_FC;
     if ((g_620958[9] & *f) > 0)
-        SetPathZ_2C(speed / g_6209e4);
+        SetPathZ_2C(speed / g_flt_1_2_6209e4);
     else
         SetPathZ_2C(speed);
     if (busy == 1)
@@ -3365,7 +3365,7 @@ void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
         u->UseC8_4921D0();
     } else {
         flags_FC |= g_620958[9];
-        if (dist < g_6209ec) {
+        if (dist < g_flt_5_6209ec) {
             float sp;
             if (dist < 3.0f) {
                 float t = (float)u->GetSpeed_48E2D0() * 1.2f - (float)u->GetSpeed_48E2D0();
@@ -3495,7 +3495,7 @@ int RGE_Unit_Group::Step_470EA0(int* done)
                     C_cluster_469D80* rk = ranks_174.Find_46A500(k);
                     if (rk == 0 || rk->count_C <= 0 || !(rk->radius_1c > 0.0f))
                         continue;
-                    if (rk->InRange_469E10(t, (rk->radius_1c), g_6209d8) == 0)
+                    if (rk->InRange_469E10(t, (rk->radius_1c), g_flt_2_6209d8) == 0)
                         continue;
                     int n = rk->count_C;
                     memcpy(g_66d4c0, rk->ids_14, n * 4);

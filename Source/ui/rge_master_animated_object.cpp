@@ -175,8 +175,8 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 #include "app/C_vt61CE24.hpp"
 #include "globals.hpp"
 
-extern float g_61c598;
-extern float g_61c5a8;
+extern float g_flt_1_61c598;
+extern float g_flt_neg1_61c5a8;
 
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
@@ -223,22 +223,22 @@ class T408370Master;
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern double g_621d30;
-extern float g_62117c;
+extern double g_dbl_two_pi_621d30;
+extern float g_flt_two_pi_62117c;
 
 // 0x48CBC0 — facing delta in facing units: angle of (t - this) [or the given
 // point] normalized into (-pi,pi] after subtracting the current facing +0xB8,
 // scaled by the type's facing count (min 8) and 1/(2*pi).
-extern float g_621404;
-extern float g_621d4c;
-extern float g_621d48;
+extern float g_flt_pi_621404;
+extern float g_flt_neg_pi_621d4c;
+extern float g_flt_inv_two_pi_621d48;
 
-extern float g_61c5a4;
-extern float g_61e158;
+extern float g_flt_neg0_5_61c5a4;
+extern float g_flt_0_001_61e158;
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 
 #define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)
@@ -392,7 +392,7 @@ class TRIBE_Combat_Object;
 #include "app/C_vt61CE24.hpp"
 #include "app/C_vt61DA40.hpp"
 
-extern float g_61dd2c;
+extern float g_flt_flt_max_61dd2c;
 
 #ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
@@ -476,7 +476,7 @@ public:
 
 #include "ui/C_vt621200.hpp"
 
-extern float g_62128c;
+extern float g_flt_1em5_62128c;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -486,8 +486,8 @@ extern float g_62128c;
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
-extern double g_61c690;
-extern double g_61c948;
+extern double g_dbl_0_61c690;
+extern double g_dbl_1_61c948;
 
 #ifndef MATCHED_NATIVE
 // 0x474790 — type-20 copy ctor (vtable 0x620D6C).
@@ -504,19 +504,19 @@ MATCH_FUNC(0x4747F0)
 float RGE_Action_Object::Get_4747F0(int unused)
 {
     (void)unused;
-    return g_61c584;
+    return g_flt_0_61c584;
 }
 
 MATCH_FUNC(0x474800)
 float RGE_Action_Object::GetReloadTime_474800()
 {
-    return g_61c584;
+    return g_flt_0_61c584;
 }
 
 MATCH_FUNC(0x474810)
 float RGE_Animated_Object::Get_474810()
 {
-    return g_61dd2c;
+    return g_flt_flt_max_61dd2c;
 }
 
 MATCH_FUNC(0x474820)

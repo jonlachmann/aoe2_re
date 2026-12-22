@@ -37,9 +37,9 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
-extern float g_61d990;          // 0.0f
+extern float g_flt_100_61d990;          // 0.0f
 #include "globals.hpp"
-extern double g_61c690;         // tech-tree output clamp threshold
+extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
@@ -704,7 +704,7 @@ char TB5Tech::Research_5904DD(short idx)
 
 // 0x590793 — when entry idx has status 2 and its output float at +0x00, add v;
 // then scale the record's +0x26 value by the world sound factor at
-// [field_0c+0xA8]->[0x158] (only when above g_61c584) and compare
+// [field_0c+0xA8]->[0x158] (only when above g_flt_0_61c584) and compare
 // outputFloat[idx] against slot6 + scale: 1 when it is smaller, else clear
 // through Research_5904DD and report 0. Bad idx or status != 2 reports 0.
 // Built without optimisation ("" off): the /Od stack slots follow the
@@ -721,7 +721,7 @@ char TB5Tech::M_590793(short idx, float v)
         *(float*)(table_00 + (idx << 4)) += v;
         mul = (float)src_08->recs_0[idx].w26;
         x = *(float*)(((char *)field_0c->attrs) + 0x158);
-        if (x > g_61c584)
+        if (x > g_flt_0_61c584)
             mul *= x;
         if (!(*(float*)(table_00 + (idx << 4)) < (float)((short*)(table_00 + (idx << 4)))[6] + mul)) {
             Research_5904DD(idx);
@@ -752,7 +752,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
             n = 1;
         if (n > 0x96)
             n = 0x96;
-        if (f <= g_61c584)
+        if (f <= g_flt_0_61c584)
             f = 1.0f;
         f = n * f;
     }
@@ -769,7 +769,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
         *k0 = r->a16[0];
         if (*k0 >= 0) {
             *a0 = r->a1c[0] + ((short*)(table_00 + (id << 4)))[3];
-            if (f > g_61c584)
+            if (f > g_flt_0_61c584)
                 *a0 = (short)(*a0 * f);
         }
     }
@@ -777,7 +777,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
         *k1 = r->a16[1];
         if (*k1 >= 0) {
             *a1 = r->a1c[1] + ((short*)(table_00 + (id << 4)))[4];
-            if (f > g_61c584)
+            if (f > g_flt_0_61c584)
                 *a1 = (short)(*a1 * f);
         }
     }
@@ -785,7 +785,7 @@ void TB5Tech::Costs_59088F(short id, short* k0, short* a0, short* k1, short* a1,
         *k2 = r->a16[2];
         if (*k2 >= 0) {
             *a2 = r->a1c[2] + ((short*)(table_00 + (id << 4)))[5];
-            if (f > g_61c584)
+            if (f > g_flt_0_61c584)
                 *a2 = (short)(*a2 * f);
         }
     }
@@ -827,7 +827,7 @@ int TB5Tech::CanAfford_590AFF(short id, short* miss, int sub40, int sub50)
             n = 1;
         if (n > 0x96)
             n = 0x96;
-        if (ratio <= g_61c584)
+        if (ratio <= g_flt_0_61c584)
             ratio = 1.0f;
         ratio = n * ratio;
     }
@@ -836,7 +836,7 @@ int TB5Tech::CanAfford_590AFF(short id, short* miss, int sub40, int sub50)
             k = pr->a16[kk];
             if (k >= 0 && pr->a22[kk]) {
                 price = (float)(pr->a1c[kk] + ((short*)(table_00 + (id << 4)))[kk + 3]);
-                if (ratio > g_61c584)
+                if (ratio > g_flt_0_61c584)
                     price = (short)(ratio * price);
                 avail = field_0c->attrs[k];
                 if (k == 0 || k == 1 || k == 2 || k == 3) {
@@ -930,7 +930,7 @@ char TB5Tech::Start_590E73(short id, int pay, short* miss, int civ)
             n = 1;
         if (n > 0x96)
             n = 0x96;
-        if (ratio <= g_61c584)
+        if (ratio <= g_flt_0_61c584)
             ratio = 1.0f;
         ratio = n * ratio;
     }
@@ -940,7 +940,7 @@ char TB5Tech::Start_590E73(short id, int pay, short* miss, int civ)
                 k = pr->a16[kk];
                 if (k >= 0 && pr->a22[kk]) {
                     price = (float)(pr->a1c[kk] + ((short*)(table_00 + (id << 4)))[kk + 3]);
-                    if (ratio > g_61c584)
+                    if (ratio > g_flt_0_61c584)
                         price = (short)(ratio * price);
                     if (field_0c->attrs[k] < price) {
                         field_0c->attrs[3] = field_0c->attrs[3] - (price - field_0c->attrs[k]);
@@ -979,7 +979,7 @@ char TB5Tech::Refund_5910EE(short id, int refund)
             for (kk = 0; kk < 3; kk++) {
                 if (pr->a16[kk] >= 0 && pr->a22[kk]) {
                     price = (float)(pr->a1c[kk] + ((short*)(table_00 + (id << 4)))[kk + 3]);
-                    if (ratio > g_61c584)
+                    if (ratio > g_flt_0_61c584)
                         price = (short)(ratio * price);
                     field_0c->attrs[pr->a16[kk]] = price + field_0c->attrs[pr->a16[kk]];
                 }
@@ -1000,7 +1000,7 @@ char TB5Tech::Refund_5910EE(short id, int refund)
 // (status 3): too few drop the status to 0, else when w26 + slot3 exceeds the
 // entry float the status becomes at least 1, otherwise research completes
 // (0x5904DD). Status 2 entries count too. With none counted, the player
-// attribute 0x27 resets to 1.0 when it equals g_61c690. Reports 1.
+// attribute 0x27 resets to 1.0 when it equals g_dbl_0_61c690. Reports 1.
 // Built without optimisation: /Od stack slots follow the local names' hash
 // buckets (file, id, kk, num, cnt2, total, flag).
 MATCH_FUNC(0x591290)
@@ -1057,7 +1057,7 @@ char TB5Tech::Sweep_591290()
         }
     } while (flag);
     if (total == 0) {
-        if (field_0c->attrs[0x27] == g_61c690)
+        if (field_0c->attrs[0x27] == g_dbl_0_61c690)
             field_0c->attrs[0x27] = 1.0f;
     }
     return 1;

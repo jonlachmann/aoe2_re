@@ -135,7 +135,7 @@ MATCH_FUNC(0x403C90)
 int RGE_Action_Explore::M_403C90(float unused, float a1, float a2, float a3)
 {
     (void)unused;
-    if (a1 >= g_61c584 && a2 >= g_61c584)
+    if (a1 >= g_flt_0_61c584 && a2 >= g_flt_0_61c584)
     {
         this->targetX_20 = a1;
         this->targetY_24 = a2;

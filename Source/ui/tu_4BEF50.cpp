@@ -40,7 +40,7 @@ S4BEF50* S4BEF50::Init_4BEF50()
     min_100 = 0x1869f;
     max_104 = 0;
     ring_pos_2a0 = 0;
-    int v = g_61C3C8();
+    int v = g_iat_timeGetTime_61C3C8();
     field_2a8 = v;
     field_2ac = v;
     baseline_2a4 = v;
@@ -88,7 +88,7 @@ int S4BEF50::Elapsed_4BF020()
 MATCH_FUNC(0x4BF040)
 int S4BEF50::Tick_4BF040()
 {
-    int now = g_61C3C8();
+    int now = g_iat_timeGetTime_61C3C8();
     if (baseline_2a4 == now)
         return 0;
     last_frame_108 = now - baseline_2a4;
@@ -107,7 +107,7 @@ int S4BEF50::Tick_4BF040()
 MATCH_FUNC(0x4BF110)
 void S4BEF50::Restamp_4BF110()
 {
-    baseline_2a4 = g_61C3C8();
+    baseline_2a4 = g_iat_timeGetTime_61C3C8();
 }
 
 MATCH_FUNC(0x4BF130)

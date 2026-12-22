@@ -89,7 +89,7 @@ extern void __stdcall sub_4A6E60(int a1);
 #include "globals.hpp"
 extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
-extern float g_61d998;
+extern float g_flt_1em7_61d998;
 
 // 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
 // when full. 0 when an allocation fails.
@@ -559,7 +559,7 @@ int TPtList_4A6E60::SetIndex_4A7270(int* src, int count)
 }
 
 // 0x4A72F0 — append every point of this list to other, then copy the length
-// (recomputing it on other when this length is not above g_61d998), the +0x1c
+// (recomputing it on other when this length is not above g_flt_1em7_61d998), the +0x1c
 // field and flags, and the secondary index buffer.
 MATCH_FUNC(0x4A72F0)
 void TPtList_4A6E60::AppendTo_4A72F0(TPtList_4A6E60* other)
@@ -568,7 +568,7 @@ void TPtList_4A6E60::AppendTo_4A72F0(TPtList_4A6E60* other)
         return;
     for (int i = 0; i < count_0c; i++)
         other->Append_4A6FF0(data_14[i]);
-    if (length_18 > g_61d998)
+    if (length_18 > g_flt_1em7_61d998)
         other->length_18 = length_18;
     else
         other->ComputeLength_4A70C0();

@@ -430,7 +430,7 @@ int TRIBE_Panel_Button::Tick_5A6680()
         return 0;
     if (reset_5fe == 0)
         return 0;
-    int (__stdcall *now)() = g_61C3C8;
+    int (__stdcall *now)() = g_iat_timeGetTime_61C3C8;
     if ((unsigned int)(now() - last_time_610) <= elapsed_threshold_60c)
         return 0;
     running_total_2f0 = base_frame_600 + tick_count_608;

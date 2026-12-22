@@ -613,7 +613,7 @@ void S45EDE0::Resize_45EDE0(int a1, int a2, int a3, int a4)
     if (draw_type_3c == 1 || screen_mode_3d == 1)
     {
         int data[4];
-        g_61C2C4(hwnd_04, data);
+        g_iat_GetClientRect_61C2C4(hwnd_04, data);
         width_2c = data[2];
         height_30 = data[3];
     }

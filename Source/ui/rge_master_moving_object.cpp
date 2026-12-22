@@ -168,9 +168,9 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 // ---- from Source/ui/C_vt621110.cpp
 #include "C_vt621110.hpp"
 
-extern float g_61dd2c;
-extern float g_621178;
-extern float g_62117c;
+extern float g_flt_flt_max_61dd2c;
+extern float g_flt_neg_flt_max_621178;
+extern float g_flt_two_pi_62117c;
 
 // 0x4778C0 — vtable +0x1C: ask the arg's +0x8C service for a placement object
 // when +0xB0 is set; if found, run its +4 slot with (this, arg, a2..a4) and
@@ -252,8 +252,8 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 
 #include "ui/C_vt621200.hpp"
 
-extern float g_62128c;
-extern float g_61c598;
+extern float g_flt_1em5_62128c;
+extern float g_flt_1_61c598;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -263,8 +263,8 @@ extern float g_61c598;
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
-extern double g_61c690;
-extern double g_61c948;
+extern double g_dbl_0_61c690;
+extern double g_dbl_1_61c948;
 
 #ifndef MATCHED_NATIVE
 // 0x477240 — type-30 copy ctor (vtable 0x621110): range defaults, then copy.
@@ -496,14 +496,14 @@ MATCH_FUNC(0x4779A0)
 float RGE_Master_Moving_Object::Get_4779A0(int unused)
 {
     (void)unused;
-    return g_61dd2c;
+    return g_flt_flt_max_61dd2c;
 }
 
 MATCH_FUNC(0x4779B0)
 float RGE_Master_Moving_Object::Get_4779B0(int unused)
 {
     (void)unused;
-    return g_621178;
+    return g_flt_neg_flt_max_621178;
 }
 
 // 0x4779C0 — vtable +0x50: reset the four radius floats when +0xD0 is zero;
@@ -512,7 +512,7 @@ float RGE_Master_Moving_Object::Get_4779B0(int unused)
 MATCH_FUNC(0x4779C0)
 int RGE_Master_Moving_Object::InitTurning_4779C0()
 {
-    if (turn_speed_D0 == g_61c584) {
+    if (turn_speed_D0 == g_flt_0_61c584) {
         turn_radius_E4 = 0.0f;
         turn_radius_speed_E8 = 3.40282347e38f;
         max_yaw_moving_EC = 3.40282347e38f;
@@ -529,17 +529,17 @@ int RGE_Master_Moving_Object::InitTurning_4779C0()
 }
 
 // 0x477A40 — vtable +0x54: rejects a==0/b==0 (x87 C3 test), stores both raw
-// values at +0xE4/+0xE8 and derives +0xEC = g_62117c / (a*g_62117c/b).
+// values at +0xE4/+0xE8 and derives +0xEC = g_flt_two_pi_62117c / (a*g_flt_two_pi_62117c/b).
 MATCH_FUNC(0x477A40)
 int RGE_Master_Moving_Object::SetTurnRadius_477A40(float a, float b)
 {
-    if (a == g_61c584 || b == g_61c584)
+    if (a == g_flt_0_61c584 || b == g_flt_0_61c584)
         return 0;
     float t = a;
-    t *= g_62117c;
+    t *= g_flt_two_pi_62117c;
     turn_radius_E4 = a;
     turn_radius_speed_E8 = b;
-    max_yaw_moving_EC = g_62117c / (t / b);
+    max_yaw_moving_EC = g_flt_two_pi_62117c / (t / b);
     return 1;
 }
 

@@ -201,7 +201,7 @@ extern char g_vt_621028;
 
 // 0x477C60 — helper call then three-argument call on the subobject at +0xd0.
 
-extern float g_62117c;
+extern float g_flt_two_pi_62117c;
 
 #include "ui/C_vt620D6C.hpp"
 
@@ -224,8 +224,8 @@ public:
 
 #include "ui/C_vt621200.hpp"
 
-extern float g_62128c;
-extern float g_61c598;
+extern float g_flt_1em5_62128c;
+extern float g_flt_1_61c598;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -235,8 +235,8 @@ extern float g_61c598;
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
-extern double g_61c690;
-extern double g_61c948;
+extern double g_dbl_0_61c690;
+extern double g_dbl_1_61c948;
 
 #ifndef MATCHED_NATIVE
 // 0x476B30 — type-60 copy ctor (vtable 0x621028).

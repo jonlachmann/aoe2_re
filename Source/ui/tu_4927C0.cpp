@@ -216,7 +216,7 @@ extern void __stdcall sub_4A6E60(int a1);
 // instance is built by 0x494560. Ctor named by class suffix for match.py.
 extern unsigned int g_6221c0;
 extern unsigned int g_6221c4;
-extern float g_61d998;
+extern float g_flt_1em7_61d998;
 
 // 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
 // when full. 0 when an allocation fails.
@@ -1878,7 +1878,7 @@ Obs_496480* Path_496480_Sys::NewObs_495A40(int* idx)
 // colours obsI web 1/2 (prio -2) before vert (-8); orig needs vert first
 // (equal prio would do: vert's tie 49 > 48). Nested ifs/continue/re-indexed
 // m: no change. W10: SymPad scan 0..63 flat. (match.py counts the 4 masked
-// `fcomp [g_61d998]` lines as diffs: capstone prints the zero disp as "[0]".)
+// `fcomp [g_flt_1em7_61d998]` lines as diffs: capstone prints the zero disp as "[0]".)
 WIP_FUNC(0x495AD0)
 Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2_496480* p, Pt2_496480* goal, int obsI, int vert, int c, char d)
 {
@@ -1903,7 +1903,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
         if (b) {
             float f = h + g;
             for (n = open[a].lnext; n != 0; n = n->lnext) {
-                if (Abs_495AD0(p->x - n->x) < g_61d998 && Abs_495AD0(p->y - n->y) < g_61d998) {
+                if (Abs_495AD0(p->x - n->x) < g_flt_1em7_61d998 && Abs_495AD0(p->y - n->y) < g_flt_1em7_61d998) {
                     if (n->g_18 <= g)
                         return 0;
                     Remove_495F80(a, n);
@@ -1918,7 +1918,7 @@ Node_496480* Path_496480_Sys::Add_495AD0(int a, char b, Node_496480* parent, Pt2
                     Node_496480** e = &closed[a].data[last];
                     for (Node_496480** it = closed[a].data; it != e; it++) {
                         Node_496480* m = *it;
-                        if (Abs_495AD0(p->x - m->x) < g_61d998 && Abs_495AD0(p->y - m->y) < g_61d998 && m->g_18 <= g)
+                        if (Abs_495AD0(p->x - m->x) < g_flt_1em7_61d998 && Abs_495AD0(p->y - m->y) < g_flt_1em7_61d998 && m->g_18 <= g)
                             return 0;
                     }
                 }
@@ -2156,8 +2156,8 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
         return 0;
 
     Clear_494D00(0x100);
-    if (radius > g_61c584)
-        (*pp_map)->Set_49C2F0(1, g_621e08 * radius);
+    if (radius > g_flt_0_61c584)
+        (*pp_map)->Set_49C2F0(1, g_flt_0_5_621e08 * radius);
     else
         map->Set_49C2F0(0, 0.0f);
     map->Reset_49BCC0();
@@ -2368,7 +2368,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             }
             Remove_495F80(0, node);
             if (target) {
-                if (target->Dist_52B510(node->x, node->y, 0) - radius <= g_621dd0 + range) {
+                if (target->Dist_52B510(node->x, node->y, 0) - radius <= g_flt_0_0001_621dd0 + range) {
                     if (target && targetId >= 0)
                         found = 1;
                     goto finish;
@@ -2376,7 +2376,7 @@ int Path_496480_Sys::Find_496480(float sx, float sy, float radius, float gx, flo
             } else {
                 float ex = NX496480(node) - goal.x;
                 float ey = node->y - goal.y;
-                if (ex * ex + ey * ey <= (radius + range) * (radius + range) + g_621dd0) {
+                if (ex * ex + ey * ey <= (radius + range) * (radius + range) + g_flt_0_0001_621dd0) {
                     found = 1;
                     goto finish;
                 }
@@ -2473,10 +2473,10 @@ finish:
             Vector3* last = &path->pts[path->count - 1];
             float t = last->x - start.x;
             *(int*)&t &= 0x7fffffff;
-            if (t < g_61d998) {
+            if (t < g_flt_1em7_61d998) {
                 t = last->z - start.y;
                 *(int*)&t &= 0x7fffffff;
-                if (t < g_61d998) {
+                if (t < g_flt_1em7_61d998) {
                     path->count = 0;
                     result = 3;
                 }
@@ -2556,7 +2556,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
             break;
         if (t != 0) {
             float dd = t->Dist_52B510(nx, ny, 0) - r;
-            if (dd <= g_621dd0 + range) {
+            if (dd <= g_flt_0_0001_621dd0 + range) {
                 found = node;
                 break;
             }
@@ -2564,7 +2564,7 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
             float dx = node->x - g->x;
             float dy = node->y - g->y;
             float rr = r + range;
-            if (dx * dx + dy * dy <= rr * rr + g_621dd0) {
+            if (dx * dx + dy * dy <= rr * rr + g_flt_0_0001_621dd0) {
                 found = node;
                 break;
             }

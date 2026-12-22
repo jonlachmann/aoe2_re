@@ -319,7 +319,7 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
 #endif
     if (field_f8 != 0 && field_108 == 0)
     {
-        g_61C2FC(field_f8, 0);
+        g_iat_ShowWindow_61C2FC(field_f8, 0);
         field_108 = 1;
     }
     if (field_100 != 0)
@@ -337,8 +337,8 @@ C_pnl_edit_4B2E30::~C_pnl_edit_4B2E30()
                 sub_5ED9EE(field_f8, field_164);
             field_164 = 0;
         }
-        if (g_61C30C(field_f8))
-            g_61C2EC(field_f8);
+        if (g_iat_IsWindow_61C30C(field_f8))
+            g_iat_DestroyWindow_61C2EC(field_f8);
         field_f8 = 0;
     }
 #ifdef MATCHED_NATIVE
@@ -352,7 +352,7 @@ void __cdecl sub_4B2F30(void* a1, int a2)
 {
     void* p = (void*)sub_5ED9FA((int)a1);
     if (p != 0)
-        g_61C2F4(p, 0x282, (a2 != 0) + 1, 0);
+        g_iat_SendMessageA_61C2F4(p, 0x282, (a2 != 0) + 1, 0);
 }
 
 #ifndef MATCHED_NATIVE
@@ -404,7 +404,7 @@ int TEditPanel::Setup_4B2F60(void* area, void* parent, int x, int y, int w, int 
 MATCH_FUNC(0x4B3120)
 void* __stdcall sub_4B3120(int a1, int a2, int a3, int a4)
 {
-    void* p = g_61C370(a1, -0x15);
+    void* p = g_iat_GetWindowLongA_61C370(a1, -0x15);
     if (p)
         return ((T4B3120Target*)p)->WndProc_4B3950(a1, a2, a3, a4);
     return 0;
@@ -433,7 +433,7 @@ void TInputPanel::SetText_4B3160(char* a2)
             *field_100 = 0;
             field_104 = 0;
         }
-        g_61C318((int)lines_f8, field_100);
+        g_iat_SetWindowTextA_61C318((int)lines_f8, field_100);
         field_150 = 0;
     }
     SetRedraw_20(1);
@@ -448,12 +448,12 @@ void TEditPanel::ReadWindowText_4B3220()
     int start;
     if (hwnd_f8)
     {
-        g_61C280(hwnd_f8, (int)text_100, maxLen_fc + 1);
+        g_iat_GetWindowTextA_61C280(hwnd_f8, (int)text_100, maxLen_fc + 1);
         textLen_104 = strlen(text_100);
         text_100[maxLen_fc - 1] = 0;
         if (textLen_104 > maxLen_fc - 1)
         {
-            g_61C318((int)hwnd_f8, text_100);
+            g_iat_SetWindowTextA_61C318((int)hwnd_f8, text_100);
             MessageBeep(0xffffffff);
         }
         start = 0;
@@ -476,7 +476,7 @@ void TEditPanel::SetActive_4B32F0(int a1)
 {
     this->SetActive_4A07A0(a1);
     if (hwnd_f8 != 0 && active_6c == 0) {
-        g_61C2FC(hwnd_f8, 0);
+        g_iat_ShowWindow_61C2FC(hwnd_f8, 0);
         field_108 = 1;
     }
 }
@@ -490,10 +490,10 @@ void TEditPanel::Focus_4B3330(int on)
         field_16C = sub_5ED9E8(field_164);
     Focus_4A1E20(on);
     if (hwnd_f8) {
-        void* f = g_61C39C();
+        void* f = g_iat_GetFocus_61C39C();
         if (have_focus_78) {
             if (f != hwnd_f8)
-                g_61C300(hwnd_f8);
+                g_iat_SetFocus_61C300(hwnd_f8);
             if (!field_164) {
                 if (field_168)
                     field_164 = sub_5ED9E2(hwnd_f8);
@@ -505,7 +505,7 @@ void TEditPanel::Focus_4B3330(int on)
                     g_73E344 = sub_5ED9DC(field_164, 1);
                 else
                     g_73E344 = sub_5ED9DC(field_164, 0);
-                g_61C304(hwnd_f8, 0xF029, 1, (void*)sub_4B3550);
+                g_iat_SetTimer_61C304(hwnd_f8, 0xF029, 1, (void*)sub_4B3550);
                 sub_5ED9F4(field_164, 0x15, 4, 0);
             }
         } else if (f == hwnd_f8 && f != render_area_20->Wnd_4) {
@@ -513,7 +513,7 @@ void TEditPanel::Focus_4B3330(int on)
                 sub_5ED9F4(field_164, 0x15, 4, 0);
                 sub_4B2F30(hwnd_f8, 0);
             }
-            g_61C300(render_area_20->Wnd_4);
+            g_iat_SetFocus_61C300(render_area_20->Wnd_4);
         }
     }
     if (had && !have_focus_78) {
@@ -521,9 +521,9 @@ void TEditPanel::Focus_4B3330(int on)
         SetRedraw_20(1);
     }
     if (hwnd_f8 && have_focus_78 && !had && field_14c)
-        g_61C2F4(hwnd_f8, 0xB1, 0, -1);
+        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xB1, 0, -1);
     if (!g_73E348 && hwnd_f8 && !have_focus_78 && !field_108) {
-        g_61C2FC(hwnd_f8, 0);
+        g_iat_ShowWindow_61C2FC(hwnd_f8, 0);
         field_108 = 1;
     }
     if (have_focus_78) {
@@ -538,7 +538,7 @@ void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4)
 {
     if (a3 == 0xF029)
     {
-        g_61C314(a1, 0xF029);
+        g_iat_KillTimer_61C314(a1, 0xF029);
         sub_4B2F30(a1, 1);
     }
 }
@@ -591,7 +591,7 @@ void TEditPanel::Hide_4B3690(int a1)
 {
     this->Hook_4A08C0(1);
     if (active_6c != 0 && a1 != 0 && hwnd_f8 != 0 && field_108 == 0)
-        g_61C278(hwnd_f8, 0, 1);
+        g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
 }
 
 // 0x4B36D0 — replace the +0x100 text buffer for a requested capacity a2.
@@ -679,9 +679,9 @@ void TEditPanel::M_4B3830(int a, int b, int c)
 //   7     -> return M_4A0CD0(a1, 7, a3, a4);
 //   0x111 -> when a4 equals +0xF8 and HIWORD(a3) is 0x400 (the WORD cast
 //            keeps shr+cmp; a bare (a3>>16)==0x400 folds to and/cmp), replay
-//            g_61C278(+0xF8, 0, 1) and fall through to the default;
+//            g_iat_InvalidateRect_61C278(+0xF8, 0, 1) and fall through to the default;
 //   0x133 -> when +0x10C is set and a4 equals +0xF8, replay the
-//            g_61C084(+0x128, a3), g_61C074(a3, 2), g_61C07C(a3, +0x120)
+//            g_iat_SetBkColor_61C084(+0x128, a3), g_iat_SetBkMode_61C074(a3, 2), g_iat_SetTextColor_61C07C(a3, +0x120)
 //            triple and return +0x10C;
 // default -> M_4A0CD0(a1, a2, a3, a4).
 MATCH_FUNC(0x4B3860)
@@ -695,14 +695,14 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
             return TPanel::M_4A0CD0(a1, 7, a3, a4);
         case 0x111:
             if (a4 == (int)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
-                g_61C278(hwnd_f8, 0, 1);
+                g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
             break;
         case 0x133:
             if (field_10C != 0 && a4 == (int)hwnd_f8)
             {
-                g_61C084(a3, field_114[5]);
-                g_61C074(a3, 2);
-                g_61C07C(a3, field_114[3]);
+                g_iat_SetBkColor_61C084(a3, field_114[5]);
+                g_iat_SetBkMode_61C074(a3, 2);
+                g_iat_SetTextColor_61C07C(a3, field_114[3]);
                 return field_10C;
             }
             break;
@@ -745,13 +745,13 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
                 if (wparam == 0x1b)
                 {
                     if (parent_40->Notify_C4(this, 1, 0, 0) == 0)
-                        g_61C2F4(hwnd_f8, 0xc7, 0, 0);
+                        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xc7, 0, 0);
                     return 0;
                 }
             }
             else if (wparam == 0x1b)
             {
-                g_61C2F4(hwnd_f8, 0xc7, 0, 0);
+                g_iat_SendMessageA_61C2F4(hwnd_f8, 0xc7, 0, 0);
                 return 0;
             }
             break;
@@ -760,15 +760,15 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
                 return 0;
             break;
         case 0xf:
-            g_61C278(hwnd, 0, 1);
+            g_iat_InvalidateRect_61C278(hwnd, 0, 1);
             break;
         case 0x14:
             if (field_10C != 0)
             {
                 void* dc = (void*)wparam;
-                g_61C038(dc, field_10C);
-                g_61C2C4(hwnd, &rc);
-                g_61C294(dc, &rc, field_10C);
+                g_iat_SelectObject_61C038(dc, field_10C);
+                g_iat_GetClientRect_61C2C4(hwnd, &rc);
+                g_iat_FillRect_61C294(dc, &rc, field_10C);
                 return 1;
             }
             break;
@@ -779,8 +779,8 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         case 0x104:
             if (field_164 == 0 || field_168 == 0)
             {
-                g_61C300(render_area_20->Wnd_4);
-                g_61C32C(render_area_20->Wnd_4, 0x104, wparam, lparam);
+                g_iat_SetFocus_61C300(render_area_20->Wnd_4);
+                g_iat_PostMessageA_61C32C(render_area_20->Wnd_4, 0x104, wparam, lparam);
             }
             return 0;
         case 0x200:
@@ -806,23 +806,23 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
     if (hwnd_f8 != 0 && msg != 0xb0)
     {
         sel = 1;
-        g_61C2F4(hwnd_f8, 0xb0, (int)&s1, (int)&e1);
+        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (int)&s1, (int)&e1);
     }
-    int r = g_61C364(field_114[0], hwnd, msg, wparam, lparam);
+    int r = g_iat_CallWindowProcA_61C364(field_114[0], hwnd, msg, wparam, lparam);
     if (sel)
     {
-        g_61C2F4(hwnd_f8, 0xb0, (int)&s2, (int)&e2);
+        g_iat_SendMessageA_61C2F4(hwnd_f8, 0xb0, (int)&s2, (int)&e2);
         if (s2 != s1 || e2 != e1)
         {
-            g_61C278(hwnd_f8, 0, 1);
-            g_61C2CC(hwnd_f8);
+            g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
+            g_iat_UpdateWindow_61C2CC(hwnd_f8);
         }
     }
     if (msg == 0x302)
     {
         ReadWindowText_4B3220();
         if (g_game_6645c4->field_1f8 == 0 && g_664508 == 0)
-            g_61C284(0);
+            g_iat_SetCursor_61C284(0);
     }
     else if (msg == 0x201 || msg == 0x202 || msg == 0x204 || msg == 0x205)
     {
@@ -1012,8 +1012,8 @@ void TEditPanel::Draw_4B4030()
         {
             if (field_108)
             {
-                g_61C2FC(hwnd_f8, 5);
-                g_61C278(hwnd_f8, 0, 1);
+                g_iat_ShowWindow_61C2FC(hwnd_f8, 5);
+                g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
                 field_108 = 0;
             }
         }
@@ -1021,7 +1021,7 @@ void TEditPanel::Draw_4B4030()
         {
             if (!field_108)
             {
-                g_61C2FC(hwnd_f8, 0);
+                g_iat_ShowWindow_61C2FC(hwnd_f8, 0);
                 field_108 = 1;
             }
             int dc = render_area_20->GetDC_45FE50("pnl_edit::draw");

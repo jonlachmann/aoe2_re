@@ -167,8 +167,8 @@ extern void __cdecl sub_465630(int n, int* cols, int* rows);
 void __cdecl sub_4656D0(int n, int* rows, int* cols);   // defined below
 extern void __cdecl sub_4656D0(int n, int* rows, int* cols);
 extern int g_66d3e4[50];
-extern const float g_6209f0;   // 5.0
-extern const float g_6209f4;   // 3.0
+extern const float g_flt_5_6209f0;   // 5.0
+extern const float g_flt_3_6209f4;   // 3.0
 #define RankW(p) ((p)->speed_20)
 static inline void VZero3(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 static inline void VSub(Vector3& a, const Vector3& b) { a.x -= b.x; a.y -= b.y; a.z -= b.z; }
@@ -263,7 +263,7 @@ extern void __cdecl sub_4655B0(Vector3* p);
 extern int g_66db5c;
 extern unsigned char g_65e3c9;
 extern unsigned char g_772224;
-extern float g_6209f8;   // 0.15f
+extern float g_flt_0_15_6209f8;   // 0.15f
 struct TFormPathList {
     char pad_00[0x0c];
     int count_0c;                 // +0x0C
@@ -762,7 +762,7 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
                 slots_0c[slot].id_00 = -1;
                 slots_0c[slot].dir_04 = pos;
                 if (a6 == 1) {
-                    float d = g_6209f0 * 0.5f - (g_6209f0 - g_6209f4) * row * 0.5f / total;
+                    float d = g_flt_5_6209f0 * 0.5f - (g_flt_5_6209f0 - g_flt_3_6209f4) * row * 0.5f / total;
                     if (slots_0c[slot].dir_04.z < 0.0f)
                         slots_0c[slot].dir_04.z -= d;
                     else
@@ -1658,11 +1658,11 @@ void C_cluster_465B10::M_468560(TFormGroup* grp)
         }
         if (g_66db5c != 2) {
             float z = slots_0c[i].pos_1c.z;
-            g_object_manager_66db74->DrawLine_49F1C0(slots_0c[i].pos_1c.x - g_6209f8, z, g_6209f8 + slots_0c[i].pos_1c.x,
+            g_object_manager_66db74->DrawLine_49F1C0(slots_0c[i].pos_1c.x - g_flt_0_15_6209f8, z, g_flt_0_15_6209f8 + slots_0c[i].pos_1c.x,
                                       z, 0xff - i, 3);
             float x = slots_0c[i].pos_1c.x;
-            g_object_manager_66db74->DrawLine_49F1C0(x, slots_0c[i].pos_1c.z - g_6209f8, x,
-                                      g_6209f8 + slots_0c[i].pos_1c.z, 0xff - i, 3);
+            g_object_manager_66db74->DrawLine_49F1C0(x, slots_0c[i].pos_1c.z - g_flt_0_15_6209f8, x,
+                                      g_flt_0_15_6209f8 + slots_0c[i].pos_1c.z, 0xff - i, 3);
         }
     }
     if (g_66db5c == 1) {

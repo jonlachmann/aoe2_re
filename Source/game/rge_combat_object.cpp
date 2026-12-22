@@ -7,8 +7,8 @@
 #include "crt/crt_callees.hpp"
 #include <math.h>
 
-extern float g_61c598;
-extern float g_61c5a8;
+extern float g_flt_1_61c598;
+extern float g_flt_neg1_61c5a8;
 
 // Helper views used by 0x435AD0 (visibility/conversion tick).
 struct T435AD0Tbl { int count; int pad; int xy[1]; };
@@ -442,13 +442,13 @@ class T548220;
     VS627428(p##5) VS627428(p##6) VS627428(p##7) VS627428(p##8) VS627428(p##9)
 #include "sim/C_vt627428.hpp"   // folded: Vt627428G
 
-extern float g_61c950;
-extern float g_61d23c;  // distance threshold
-extern float g_623e70;
-extern float g_61e690;   // 0x434FB0 distance bias
-extern float g_621494;
-extern float g_6277c0;
-extern float g_6277bc;
+extern float g_flt_0_01_61c950;
+extern float g_flt_2_61d23c;  // distance threshold
+extern float g_flt_1_2_623e70;
+extern float g_flt_6_61e690;   // 0x434FB0 distance bias
+extern float g_flt_1_1_621494;
+extern float g_flt_0_833333_6277c0;
+extern float g_flt_0_909091_6277bc;
 
 class RGE_Action_Object;
 #include "game/Handler530460.hpp"   // Handler530460
@@ -487,10 +487,10 @@ extern char g_655c58;
 #define IS_SET_52F8A0(id) ((id) == 0x2a || (id) == 0x14b || (id) == 0x2aa || (id) == 0x2da || (id) == 0x2ab || (id) == 0x2d9)
 
 #include "game/Map531550.hpp"   // Map531550
-extern double g_61deb0;  // 0.001
+extern double g_dbl_0_001_61deb0;  // 0.001
 
 // 0x534E10 — vtable +0x??; ...
-extern float g_627c00;   // 0.99f
+extern float g_flt_0_99_627c00;   // 0.99f
 
 // 0x534580 — change owner (TRIBE_Combat_Object slot +0x4C): recolour the attached
 // sprites, leave the old owner's tables, rejoin the new owner's, refresh the
@@ -507,7 +507,7 @@ public:
 
 #include "game/rge_combat_object_tribe_combat_object_shared.hpp"   // VtMFB0
 
-extern float g_61cca0;
+extern float g_flt_inv_32767_61cca0;
 
 // 0x5350A0 — drop this unit on the nearest free tile around its container
 // (+0x20) or itself: grow a square ring tile by tile, skip tiles whose
@@ -526,7 +526,7 @@ extern float g_61cca0;
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-extern float g_61d998;
+extern float g_flt_1em7_61d998;
 extern int g_7408ec[3];
 extern int g_7408fc[];
 
@@ -565,7 +565,7 @@ class Del535EE0 { public: virtual ~Del535EE0(); };
 #include "game/TaskList627428.hpp"   // TaskList627428
 
 extern Dir655C70 g_655c70[];
-extern float g_62117c;  // 2*pi
+extern float g_flt_two_pi_62117c;  // 2*pi
 
 // ---- batch 17: further 0x627428 slots ----
 extern unsigned char g_740960;
@@ -626,13 +626,13 @@ extern unsigned char g_740960;
 // 0x5371A0 — gather rate: the carried-resource amounts (kind 3; any kind for
 // class 4) of the +0x1A8 master (own master for class 4 / no link: kinds 4
 // and 3) divided by the +0x140 rate; class 4 without a link is 2.5.
-extern float g_627c0c;  // 2.5f
+extern float g_flt_2_5_627c0c;  // 2.5f
 
 // 0x537150 — class-0x28 stance: pick 2/1/0 from the +0x44 float vs the two
 // 0x627C04/08 thresholds, then store at +0x35 when below the +0x10 target's
 // +0x60 count and changed.
-extern float g_627c08;
-extern float g_627c04;
+extern float g_flt_26_627c08;
+extern float g_flt_51_627c04;
 
 // 0x532EB0 — 0x627844 destructor: vtable store, refresh type pointer
 // (0x537C90), credit -1.0 (0x532F10), then base destructor 0x434860.
@@ -1066,7 +1066,7 @@ MATCH_FUNC(0x434BE0)
 float RGE_Combat_Object::TravelFactor_434BE0(int unused)
 {
     (void)unused;
-    return g_61c598;
+    return g_flt_1_61c598;
 }
 
 MATCH_FUNC(0x434BF0)
@@ -1857,14 +1857,14 @@ float RGE_Combat_Object::GetReloadTime_436B40()
 MATCH_FUNC(0x436B50)
 float RGE_Combat_Object::Sum_436B50()
 {
-    float r = g_61c584;
+    float r = g_flt_0_61c584;
     T435AD0Type* t = master_08;
     S436B50Ent* e = t->ents_12c;
     int n;
     if (e && (n = t->count_128) > 0) {
         for (int i = 0; i < n; i++) {
             float v = (float)e[i].v;
-            if (v > g_61c584)
+            if (v > g_flt_0_61c584)
                 r += v;
         }
     }

@@ -583,7 +583,7 @@ MATCH_FUNC(0x54A3E0)
 int C_cluster_54A3E0::Other_54A3E0()
 {
     U54A3E0* u = (U54A3E0*)((char *)this->field_08);
-    if (u->f44 > g_61c584) {
+    if (u->f44 > g_flt_0_61c584) {
         u = u->master_08;
         if (((M54A3E0*)u)->class_16 == 4) {
             if (((M54A3E0*)u)->id_10 == 0x250)

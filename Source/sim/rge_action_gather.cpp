@@ -405,7 +405,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
         return;
     case 8:
         field_45 = 0;
-        if (actor_08->attribute_amount_held_44 > g_61c584) {
+        if (actor_08->attribute_amount_held_44 > g_flt_0_61c584) {
             if (!target2_14) {
                 if (((U403FC0*)actor_08)->master_08->drop_site_108 != -1) {
                     if (((U403FC0*)actor_08)->V_15C() == 1) {
@@ -437,7 +437,7 @@ void RGE_Action_Gather::SetState_4040D0(unsigned char st)
             SetState_4015F0(0xd);
             return;
         }
-        if (target_10 && target_10->attribute_amount_held_44 <= g_61c584 &&
+        if (target_10 && target_10->attribute_amount_held_44 <= g_flt_0_61c584 &&
             !((U403FC0*)actor_08)->V_154(target_10->master_08->id_10))
             SetTarget_402960(0);
         SetState_4015F0(3);
@@ -776,7 +776,7 @@ int RGE_Action_Gather::M_4053A0()
         if (data->attribute_type_u_4c == id)
         {
             int value = (int)data->attribute_amount_held_44;
-            if (value > g_61c584)
+            if (value > g_flt_0_61c584)
             {
                 if (((int)node->carryGfx_40) != 0)
                     return ((int)node->carryGfx_40);
@@ -797,7 +797,7 @@ int RGE_Action_Gather::M_4053F0()
         if (id == *(unsigned short*)((char*)data + 0x4c))
         {
             int value = (int)*(float*)((char*)data + 0x44);
-            if (value > g_61c584)
+            if (value > g_flt_0_61c584)
             {
                 if (((int)node->carryGfx_40) != 0)
                     return ((int)node->carryGfx_40);

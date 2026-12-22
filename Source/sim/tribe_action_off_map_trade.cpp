@@ -48,7 +48,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 // a carried kind-3 load.
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl rand();
-extern float g_61cca0;              // 1 / 32767
+extern float g_flt_inv_32767_61cca0;              // 1 / 32767
 #include "globals.hpp"
 #define T547980_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 class RGE_Static_Object;

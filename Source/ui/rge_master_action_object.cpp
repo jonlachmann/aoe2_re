@@ -173,9 +173,9 @@ typedef int (__cdecl* TMasterScan8s)(void* f, char* fmt, short*, short*, short*,
 // ---- from Source/ui/C_vt621110.cpp
 #include "C_vt621110.hpp"
 
-extern float g_61dd2c;
-extern float g_621178;
-extern float g_62117c;
+extern float g_flt_flt_max_61dd2c;
+extern float g_flt_neg_flt_max_621178;
+extern float g_flt_two_pi_62117c;
 
 // Local virtual view of the +0x60 slot for 4779C0.
 #define V_V620(n) virtual void v620_##n();
@@ -256,8 +256,8 @@ extern void sub_4791D0();
 
 #include "ui/C_vt621200.hpp"
 
-extern float g_62128c;
-extern float g_61c598;
+extern float g_flt_1em5_62128c;
+extern float g_flt_1_61c598;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: S47A080World, T47AC40World
 #include "engine-late/C_visgrid.hpp"   // folded: E5DFMap88, Map5671F0, S47A080Visible, T436DD0Vis, T544AE0Vis, T5A02F0Vis, ZMap55F200, Zone55D580, Zone55E710
@@ -267,8 +267,8 @@ extern float g_61c598;
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
 extern T47AC40List* g_7407b0;
 
-extern double g_61c690;
-extern double g_61c948;
+extern double g_dbl_0_61c690;
+extern double g_dbl_1_61c948;
 
 #ifndef MATCHED_NATIVE
 // 0x473C10 — type-40 copy ctor (vtable 0x620C7C).

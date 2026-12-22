@@ -565,9 +565,9 @@ class T583930Obj;
 // Matched by re-reading the class field in each select (a shared `c` local
 // let VC6 thread the second `c == 0x2d` test into the first) and reading the
 // 3/4/8 ranges from their rdata globals.
-extern float g_629d80;    // 3.0f
-extern float g_629d84;    // 4.0f
-extern float g_629d88;    // 8.0f
+extern float g_flt_3_629d80;    // 3.0f
+extern float g_flt_4_629d84;    // 4.0f
+extern float g_flt_8_629d88;    // 8.0f
 
 // ---- from Source/sim/C_vt62B5A0.cpp
 #include "C_vt62B5A0.hpp"
@@ -577,8 +577,8 @@ extern float g_629d88;    // 8.0f
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
-extern float g_61d990;          // 0.0f
-extern double g_61c690;         // tech-tree output clamp threshold
+extern float g_flt_100_61d990;          // 0.0f
+extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 

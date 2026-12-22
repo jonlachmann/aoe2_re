@@ -69,7 +69,7 @@ void C_cluster_436E30::Add_436F10(RGE_Combat_Object* o)
     ents_c[count_8].y = (int)o->world_y_3c;
     ents_c[count_8].bits = o->vis_15c;
     int big;
-    if (((RGE_Master_Static_Object*)o->master_08)->radius_x_34 >= g_61c598)
+    if (((RGE_Master_Static_Object*)o->master_08)->radius_x_34 >= g_flt_1_61c598)
         big = 1;
     else
         big = 0;

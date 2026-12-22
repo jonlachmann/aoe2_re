@@ -26,27 +26,27 @@ extern "C" {
 extern long g_matched_base;
 
 /* Generated guest-slot storage (Scripts/matched_globals.cpp). */
-extern char g_61c110[0x1000];   /* LoadLibraryA */
-extern char g_61c0d8[0x1000];   /* GetProcAddress */
-extern char g_61c1a0[0x1000];   /* FreeLibrary */
-extern char g_61c3d8[0x1000];   /* timeBeginPeriod */
-extern char g_61C3C8[0x1000];   /* timeGetTime */
-extern char g_61C168[0x1000];   /* GlobalFree */
-extern char g_61c37c[0x1000];   /* MessageBoxA */
-extern char g_61c3c4[0x1000];   /* timeEndPeriod */
-extern char g_61C008[0x1000];   /* RegCreateKeyExA (9-arg slot 0x61C008) */
-extern char g_61C004[0x1000];   /* RegQueryValueExA (6-arg slot 0x61C004) */
-extern char g_61C000[0x1000];   /* RegSetValueExA (6-arg slot 0x61C000) */
+extern char g_iat_LoadLibraryA_61c110[0x1000];   /* LoadLibraryA */
+extern char g_iat_GetProcAddress_61c0d8[0x1000];   /* GetProcAddress */
+extern char g_iat_FreeLibrary_61c1a0[0x1000];   /* FreeLibrary */
+extern char g_iat_timeBeginPeriod_61c3d8[0x1000];   /* timeBeginPeriod */
+extern char g_iat_timeGetTime_61C3C8[0x1000];   /* timeGetTime */
+extern char g_iat_GlobalFree_61C168[0x1000];   /* GlobalFree */
+extern char g_iat_MessageBoxA_61c37c[0x1000];   /* MessageBoxA */
+extern char g_iat_timeEndPeriod_61c3c4[0x1000];   /* timeEndPeriod */
+extern char g_iat_RegCreateKeyExA_61C008[0x1000];   /* RegCreateKeyExA (9-arg slot 0x61C008) */
+extern char g_iat_RegQueryValueExA_61C004[0x1000];   /* RegQueryValueExA (6-arg slot 0x61C004) */
+extern char g_iat_RegSetValueExA_61C000[0x1000];   /* RegSetValueExA (6-arg slot 0x61C000) */
 /* Win32 window/user slots reached by the native 0x41BC80 bring-up. */
-extern char g_61C2D8[0x1000];   /* CharUpperA (slot 0x61C2D8) */
+extern char g_iat_CharUpperA_61C2D8[0x1000];   /* CharUpperA (slot 0x61C2D8) */
 /* Lowercase image-slot arrays used by the RGE_Base_Game message pump. */
-extern char g_61c2dc[0x1000];
-extern char g_61c2e0[0x1000];
-extern char g_61c2e4[0x1000];
-extern char g_61c2e8[0x1000];
+extern char g_iat_DispatchMessageA_61c2dc[0x1000];
+extern char g_iat_TranslateMessage_61c2e0[0x1000];
+extern char g_iat_GetMessageA_61c2e4[0x1000];
+extern char g_iat_PeekMessageA_61c2e8[0x1000];
 /* Slots reached by the matched 0x41B760 app constructor (via 0x5B0EC0). */
-extern char g_61C308[0x1000];   /* LoadCursorA */
-extern char g_61C1B4[0x1000];   /* GetCurrentDirectoryA */
+extern char g_iat_LoadCursorA_61C308[0x1000];   /* LoadCursorA */
+extern char g_iat_GetCurrentDirectoryA_61C1B4[0x1000];   /* GetCurrentDirectoryA */
 
 
 
@@ -440,24 +440,24 @@ static int __stdcall get_last_error(void)
 
 extern "C" void InstallMatchedImports(void)
 {
-    *(void**)g_61c110 = (void*)load_library_a;
-    *(void**)g_61c0d8 = (void*)get_proc_address;
-    *(void**)g_61c1a0 = (void*)free_library;
-    *(void**)g_61c3d8 = (void*)time_begin_period;
-    *(void**)g_61C3C8 = (void*)time_get_time;
-    *(void**)g_61C168 = (void*)global_free;
-    *(void**)g_61c37c = (void*)message_box_a;
-    *(void**)g_61c3c4 = (void*)time_end_period;
-    *(void**)g_61C008 = (void*)reg_create_key_ex_a;
-    *(void**)g_61C004 = (void*)reg_query_value_ex_a;
-    *(void**)g_61C000 = (void*)reg_set_value_ex_a;
-    *(void**)g_61C2D8 = (void*)char_upper_a;
-    *(void**)g_61c2dc = (void*)dispatch_message_a;
-    *(void**)g_61c2e0 = (void*)translate_message;
-    *(void**)g_61c2e4 = (void*)get_message_a;
-    *(void**)g_61c2e8 = (void*)peek_message_a;
-    *(void**)g_61C308 = (void*)load_cursor_a;
-    *(void**)g_61C1B4 = (void*)get_current_directory_a;
+    *(void**)g_iat_LoadLibraryA_61c110 = (void*)load_library_a;
+    *(void**)g_iat_GetProcAddress_61c0d8 = (void*)get_proc_address;
+    *(void**)g_iat_FreeLibrary_61c1a0 = (void*)free_library;
+    *(void**)g_iat_timeBeginPeriod_61c3d8 = (void*)time_begin_period;
+    *(void**)g_iat_timeGetTime_61C3C8 = (void*)time_get_time;
+    *(void**)g_iat_GlobalFree_61C168 = (void*)global_free;
+    *(void**)g_iat_MessageBoxA_61c37c = (void*)message_box_a;
+    *(void**)g_iat_timeEndPeriod_61c3c4 = (void*)time_end_period;
+    *(void**)g_iat_RegCreateKeyExA_61C008 = (void*)reg_create_key_ex_a;
+    *(void**)g_iat_RegQueryValueExA_61C004 = (void*)reg_query_value_ex_a;
+    *(void**)g_iat_RegSetValueExA_61C000 = (void*)reg_set_value_ex_a;
+    *(void**)g_iat_CharUpperA_61C2D8 = (void*)char_upper_a;
+    *(void**)g_iat_DispatchMessageA_61c2dc = (void*)dispatch_message_a;
+    *(void**)g_iat_TranslateMessage_61c2e0 = (void*)translate_message;
+    *(void**)g_iat_GetMessageA_61c2e4 = (void*)get_message_a;
+    *(void**)g_iat_PeekMessageA_61c2e8 = (void*)peek_message_a;
+    *(void**)g_iat_LoadCursorA_61C308 = (void*)load_cursor_a;
+    *(void**)g_iat_GetCurrentDirectoryA_61C1B4 = (void*)get_current_directory_a;
 
 }
 

@@ -7,7 +7,7 @@
 #include "crt/crt_callees.hpp"
 #include "C_vt61DA40.hpp"
 
-extern float g_61dd2c;
+extern float g_flt_flt_max_61dd2c;
 
 #ifndef MATCHED_NATIVE
 // 0x419FA0 — constructor: base 0x526890(a1..a5, 0), then this class's vtable
@@ -101,8 +101,8 @@ public:
 #include "C_vt61CE24.hpp"
 #include "globals.hpp"
 
-extern float g_61c598;
-extern float g_61c5a8;
+extern float g_flt_1_61c598;
+extern float g_flt_neg1_61c5a8;
 
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
@@ -161,15 +161,15 @@ class T408370Master;
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
-extern double g_621d30;
-extern float g_62117c;
+extern double g_dbl_two_pi_621d30;
+extern float g_flt_two_pi_62117c;
 
 // 0x48CBC0 — facing delta in facing units: angle of (t - this) [or the given
 // point] normalized into (-pi,pi] after subtracting the current facing +0xB8,
 // scaled by the type's facing count (min 8) and 1/(2*pi).
-extern float g_621404;
-extern float g_621d4c;
-extern float g_621d48;
+extern float g_flt_pi_621404;
+extern float g_flt_neg_pi_621d4c;
+extern float g_flt_inv_two_pi_621d48;
 
 // 0x48CC70 — vtable +0x2F0: turn toward a unit / point. True when already
 // facing it (delta within [c5a4, c588]). With no turn rate (type +0xD0) snap
@@ -188,12 +188,12 @@ extern float g_621d48;
 // step; float/double step locals spill d to memory. Park.
 struct T48CC70Gfx { char pad_00[0x60]; short field_60; };
 struct T48CC70Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
-extern float g_61c5a4;
-extern float g_61e158;
+extern float g_flt_neg0_5_61c5a4;
+extern float g_flt_0_001_61e158;
 
 // 0x48CE80 — vtable +0x2F4: derive the facing index from the facing angle
 // field_B8 for the graphic's facing count (min 8); 0 without a graphic.
-extern float g_620b10;
+extern float g_flt_quarter_pi_620b10;
 
 #define UNIT ((T48CF00Unit*)master_08)
 #define OWNER ((T48CF00Owner*)owner_0c)
@@ -464,14 +464,14 @@ MATCH_FUNC(0x41A090)
 float RGE_Animated_Object::Get_41A090(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
-    return g_61dd2c;
+    return g_flt_flt_max_61dd2c;
 }
 
 MATCH_FUNC(0x41A0A0)
 float RGE_Action_Object::Get_41A0A0(float a, float b, float c, float d)
 {
     (void)a; (void)b; (void)c; (void)d;
-    return g_61c584;
+    return g_flt_0_61c584;
 }
 
 MATCH_FUNC(0x41A0B0)

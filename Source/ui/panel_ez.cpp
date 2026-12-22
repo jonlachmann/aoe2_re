@@ -1404,7 +1404,7 @@ void TEasy_Panel::M_4A3710(int a1, int a2)
     this->slot_04(*(unsigned char*)&a1);
     fill_color_468 = a1;
     fill_color_alt_469 = a2;
-    edit_color_478 = g_61C040(4);
+    edit_color_478 = g_iat_GetStockObject_61C040(4);
     field_474 = 1;
     edit_color2_47C = 0;
 }
@@ -1439,7 +1439,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
     this->palette_210 = v;
     if (v != 0 && *(int*)((char*)this + 0x464) > 0)
     {
-        if (g_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
+        if (g_iat_GetPaletteEntries_61C05C((void*)v, 0, 0x100, pPalEntries) != 0)
         {
             T4233E0_4233E0* obj =
                 new T4233E0_4233E0(((int)this->render_area_20),
@@ -1596,7 +1596,7 @@ void C_cluster_4A3BB0::SetCount_4A3BB0(int a1)
     }
     if (field_210 != 0 && count_464 > 0)
     {
-        if (g_61C05C(field_210, 0, 0x100, buf) != 0)
+        if (g_iat_GetPaletteEntries_61C05C(field_210, 0, 0x100, buf) != 0)
         {
             T4233E0_4233E0* obj = new T4233E0_4233E0(field_20, count_464, 0, buf);
             owned_460 = obj;

@@ -1008,13 +1008,13 @@ void TPanel::SetPosSize_4A0630(int a1, int a2, int a3, int a4)
         clip_rect_24[3] = render_area_20->Height - 1;
     if (clip_rgn_8c != 0)
     {
-        g_61C098((void*)clip_rgn_8c);
+        g_iat_DeleteObject_61C098((void*)clip_rgn_8c);
         clip_rgn_8c = 0;
     }
     if (clip_rect_24[2] >= clip_rect_24[0] && clip_rect_24[3] >= clip_rect_24[1])
     {
         visible_70 = 1;
-        clip_rgn_8c = g_61C088(clip_rect_24[0], clip_rect_24[1], clip_rect_24[2],
+        clip_rgn_8c = g_iat_CreateRectRgn_61C088(clip_rect_24[0], clip_rect_24[1], clip_rect_24[2],
                             clip_rect_24[3]);
     }
     else
@@ -1105,9 +1105,9 @@ void TPanel::Hook_4A08C0(int a1)
     if (active_6c == 0)
         return;
     int* p = (int*)render_area_20;
-    if (g_61C30C(*(void**)((char*)p + 4)) == 0)
+    if (g_iat_IsWindow_61C30C(*(void**)((char*)p + 4)) == 0)
         return;
-    g_61C278(render_area_20->Wnd_4, (int)((char*)this + 0x24), 0);
+    g_iat_InvalidateRect_61C278(render_area_20->Wnd_4, (int)((char*)this + 0x24), 0);
 }
 
 // 0x4A0920 (slot +0x24) — walk the +0x58 chain and dispatch slot +0x20 on
@@ -1213,7 +1213,7 @@ void S4A0C10::M_4A0C10(int a1)
     int* p = (int*)field_20;
     int v = *(int*)((char*)p + 0x38);
     if (v)
-        g_61C06C(v, field_8c);
+        g_iat_SelectClipRgn_61C06C(v, field_8c);
     ((T4A0C20*)field_20)->SetClipRect_460660(node_24);
     if (a1)
         ((T4A0C20*)field_20)->Fill_460180(node_24, field_f3);
@@ -1225,7 +1225,7 @@ void TPanel::M_4A0C60()
     TDrawArea* sub = render_area_20;
     need_redraw_38 = 0;
     if (sub->DC_38)
-        g_61C06C((int)sub->DC_38, 0);
+        g_iat_SelectClipRgn_61C06C((int)sub->DC_38, 0);
     render_area_20->SetClipRect_460660(0);
     need_restore_f7 = 0;
 }
@@ -1351,7 +1351,7 @@ int TPanel::M_4A1160()
 {
     if (active_6c != 0 && mouse_action_f0 == 1)
     {
-        int t = g_61C3C8();
+        int t = g_iat_timeGetTime_61C3C8();
         if ((t - down_time_d8) >= hold_interval_c0)
         {
             mouse_action_f0 = 2;
@@ -1500,7 +1500,7 @@ int TribePopUpHelp::M_4A1440()
         return 0;
     if (*(int*)(((char*)ADDR(g_game_6645c4)) + 0x30) == 0)
         return 0;
-    if (g_61C2A0(((T4A1440Field20*)render_area_20)->field_4) != 0)
+    if (g_iat_IsIconic_61C2A0(((T4A1440Field20*)render_area_20)->field_4) != 0)
         return 0;
     if (need_redraw_38 != 0)
     {

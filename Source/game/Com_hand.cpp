@@ -1902,7 +1902,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     *(C433550**)((char*)this + 0x15f0) = new C433550(hwnd, *(C43E740**)((char*)this + 0x160c));
     *(C438120**)((char*)this + 0x15f8) = new C438120(this);
     *(C439CB0**)((char*)this + 0x15fc) = new C439CB0(this);
-    unsigned long t = g_61C3C8();
+    unsigned long t = g_iat_timeGetTime_61C3C8();
     I32(0x34fc) = 0;
     I32(0x4704) = 0;
     I32(0x4708) = 0;
@@ -2007,7 +2007,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     if (*(C437100**)((char*)this + 0x15ec) != 0)
         (*(C437100**)((char*)this + 0x15ec))->M_437410();
     I32(0x3524) = 1;
-    g_61C404((char*)this + 0x1ff0);
+    g_iat_CoCreateGuid_61C404((char*)this + 0x1ff0);
     ClearRecvWindow_4308C0();
     I32(0x12b0) = I32(0x12b8);
     I32(0x12bc) = (unsigned)I32(0x12b8) > (unsigned)I32(0x12bc) ? I32(0x12b8) : I32(0x12bc);
@@ -3031,7 +3031,7 @@ MATCH_FUNC(0x428470)
 void TCommunications_Handler::PostToWindow_428470(int a1, int a2)
 {
     int hwnd = hwnd_130c;
-    g_61C32C((void*)hwnd, 0x400, a1, a2);
+    g_iat_PostMessageA_61C32C((void*)hwnd, 0x400, a1, a2);
     sub_4378C0(g_669558, 0x64db80, a1, a2);
 }
 
@@ -5156,7 +5156,7 @@ int TCommunications_Handler::SessionStatus_42D0D0()
 MATCH_FUNC(0x42D1D0)
 void TCommunications_Handler::ResetPingTimes_42D1D0()
 {
-    int v = g_61C3C8();
+    int v = g_iat_timeGetTime_61C3C8();
     for (int i = 1; i <= count_12d8; i++)
     {
         arr_1348[i - 1] = v;
@@ -5288,7 +5288,7 @@ void TCommunications_Handler::SetRandomSeed_42D3F0(int seed)
     {
         if (seed == -1)
         {
-            srand_5FCA3B(g_61C3C8());
+            srand_5FCA3B(g_iat_timeGetTime_61C3C8());
             seed = rand_5FCA45();
         }
         randomSeed_1fec = seed;
@@ -5304,7 +5304,7 @@ int TCommunications_Handler::GetRandomSeed_42D440()
 {
     if (multiplayer_10e4 == 0)
     {
-        srand_5FCA3B(g_61C3C8());
+        srand_5FCA3B(g_iat_timeGetTime_61C3C8());
         randomSeed_1fec = rand_5FCA45();
     }
     return randomSeed_1fec;

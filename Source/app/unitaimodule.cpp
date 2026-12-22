@@ -215,13 +215,13 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 // 0x412530 — load the unit AI from fd (0x4BE980 reads), the
 // mirror of 0x412080 with data-version gates: the scalar state, the order and
 // notify lists (re-added through 0x419310 / 0x4195B0), the +0x9C ids (added
-// once each), an obsolete 0x1C8-byte record before g_61d98c, the path list
+// once each), an obsolete 0x1C8-byte record before g_flt_10_85_61d98c, the path list
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
 #ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern float g_6611fc;
-extern float g_61d98c, g_61d988, g_61d984, g_61d980, g_61d97c, g_61d978, g_61d974;
+extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"
 class T412530 : public UnitAIModule {
 public:
@@ -255,10 +255,10 @@ static inline RGE_Game_World* W413810() { return g_game_6645c4->world_41C; }
 class T662AI;
 #include "types/game/M401930.h"
 #include "app/T662Obj.hpp"   // T662Obj
-extern const float g_61D880;   // 5.0
-extern const float g_61D884;   // 10.0
-extern const float g_61D888;   // 75.0
-extern const float g_61D88C;   // 10.0
+extern const float g_flt_5_61D880;   // 5.0
+extern const float g_flt_10_61D884;   // 10.0
+extern const float g_flt_75_61D888;   // 75.0
+extern const float g_flt_10_61D88C;   // 10.0
 #include "app/C_global_662C70.hpp"   // static target scorer (was view C_global_662C70)
 
 // 0x414720 — rank the scored records into sorted_146c (best total first,
@@ -704,7 +704,7 @@ void T412530::Load_412530(int fd)
             AddUnique(v);
         }
     }
-    if (g_6611fc < g_61d98c) {
+    if (g_6611fc < g_flt_10_85_61d98c) {
         int old;
         sub_4BE980(fd, &old, 4);
         if (old == 1) {
@@ -730,7 +730,7 @@ void T412530::Load_412530(int fd)
     }
     sub_4BE980(fd, &field_184, 4);
     ClearRing_419F20();
-    if (g_6611fc >= g_61d988) {
+    if (g_6611fc >= g_flt_10_48_61d988) {
         int n;
         sub_4BE980(fd, &n, 4);
         for (int i = 0; i < n; i++) {
@@ -741,7 +741,7 @@ void T412530::Load_412530(int fd)
                 sub_4BE980(fd, &r->time_8, 4);
                 sub_4BE980(fd, &r->pos_c, 0xc);
                 sub_4BE980(fd, &r->target_18, 4);
-                if (g_6611fc >= g_61d984)
+                if (g_6611fc >= g_flt_10_5_61d984)
                     sub_4BE980(fd, &r->class_1c, 4);
                 else
                     r->class_1c = -1;
@@ -750,15 +750,15 @@ void T412530::Load_412530(int fd)
             }
         }
     }
-    if (g_6611fc >= g_61d984)
+    if (g_6611fc >= g_flt_10_5_61d984)
         sub_4BE980(fd, &field_98, 4);
     else
         field_98 = 0;
-    if (g_6611fc >= g_61d980)
+    if (g_6611fc >= g_flt_11_04_61d980)
         sub_4BE980(fd, &field_188, 4);
     else
         F_416E90_416E90(1000);
-    if (g_6611fc >= g_61d97c) {
+    if (g_6611fc >= g_flt_11_05_61d97c) {
         sub_4BE980(fd, &ne, 4);
         for (int i = 0; i < ne; i++) {
             int a, t;
@@ -767,11 +767,11 @@ void T412530::Load_412530(int fd)
             AddEvent_419200(a, t);
         }
     }
-    if (g_6611fc >= g_61d978)
+    if (g_6611fc >= g_flt_11_14_61d978)
         sub_4BE980(fd, &field_18c, 4);
     else
         field_18c = -1;
-    if (g_6611fc >= g_61d974)
+    if (g_6611fc >= g_flt_11_44_61d974)
         sub_4BE980(fd, &flag_190, 1);
     else
         flag_190 = 0;
@@ -1348,7 +1348,7 @@ void C_global_662C70::Add_414310(T662Obj* src, T662Obj* tgt, float dist, int idx
     if (recs_68[count_1468].a_8 > maxA_0c)
         maxA_0c = recs_68[count_1468].a_8;
     if (src->AI_52BDA0()->Target_412C00() == tgt->id_04)
-        recs_68[count_1468].s4_20 = g_61D880;
+        recs_68[count_1468].s4_20 = g_flt_5_61D880;
     else
         recs_68[count_1468].s4_20 = 0.0f;
     if (tgt->V_118() > 0.0f) {
@@ -1375,25 +1375,25 @@ void C_global_662C70::Score_4145D0(float* w)
     for (int i = 0; i < count_1468; i++) {
         if (recs_68[i].flag_4 == 1) {
             if (dA2 < 0.0000001f)
-                recs_68[i].s1_14 = g_61D884;
+                recs_68[i].s1_14 = g_flt_10_61D884;
             else
-                recs_68[i].s1_14 = g_61D884 - (recs_68[i].a_8 - minA2_18) / dA2 * g_61D884;
+                recs_68[i].s1_14 = g_flt_10_61D884 - (recs_68[i].a_8 - minA2_18) / dA2 * g_flt_10_61D884;
             if (dD2 < 0.0000001f)
-                recs_68[i].s2_18 = g_61D888;
+                recs_68[i].s2_18 = g_flt_75_61D888;
             else
-                recs_68[i].s2_18 = g_61D888 - (recs_68[i].dist_c - minD2_10) / dD2 * g_61D888;
+                recs_68[i].s2_18 = g_flt_75_61D888 - (recs_68[i].dist_c - minD2_10) / dD2 * g_flt_75_61D888;
         } else {
             if (dA < 0.0000001f)
-                recs_68[i].s1_14 = g_61D884;
+                recs_68[i].s1_14 = g_flt_10_61D884;
             else
-                recs_68[i].s1_14 = g_61D884 - (recs_68[i].a_8 - minA_08) / dA * g_61D884;
+                recs_68[i].s1_14 = g_flt_10_61D884 - (recs_68[i].a_8 - minA_08) / dA * g_flt_10_61D884;
             if (dD < 0.0000001f)
-                recs_68[i].s2_18 = g_61D888;
+                recs_68[i].s2_18 = g_flt_75_61D888;
             else
-                recs_68[i].s2_18 = g_61D888 - (recs_68[i].dist_c - minD_00) / dD * g_61D888;
+                recs_68[i].s2_18 = g_flt_75_61D888 - (recs_68[i].dist_c - minD_00) / dD * g_flt_75_61D888;
         }
         if (recs_68[i].idx_10 != -1)
-            recs_68[i].s3_1c = g_61D88C * w[recs_68[i].idx_10];
+            recs_68[i].s3_1c = g_flt_10_61D88C * w[recs_68[i].idx_10];
         else
             recs_68[i].s3_1c = 0.0f;
         recs_68[i].total_24 = recs_68[i].s4_20 + recs_68[i].s1_14 + recs_68[i].s3_1c + recs_68[i].s2_18;

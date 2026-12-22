@@ -90,11 +90,11 @@ void TRIBE_Action_Housing::Activate_544E20(char a)
     if (!a)
         return;
     TActRes* r = ((TActRes*)actor_08->owner_0c->attrs);
-    if (r->f[1] < g_6289f8) {
+    if (r->f[1] < g_flt_50_6289f8) {
         SetState_4015F0(0xd);
         return;
     }
-    r->f[1] = r->f[1] - g_6289f8;
+    r->f[1] = r->f[1] - g_flt_50_6289f8;
     SetState_4015F0(6);
 }
 
@@ -169,7 +169,7 @@ int TRIBE_Action_Housing::Stop_544FD0()
     SetState_4015F0(1);
     C544FD0* c = ((C544FD0*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
     float t = c->field_4;
-    t += g_6289f8;
+    t += g_flt_50_6289f8;
     c->field_4 = t;
     return 1;
 }

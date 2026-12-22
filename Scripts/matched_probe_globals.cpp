@@ -1,6 +1,6 @@
 // Native execution probe over matched bodies that read guest globals. The
 // globals are initialized from the reference binary's data image, so values
-// like g_61c598=1.0, g_61c584=0.0 and g_61dd2c=FLT_MAX come from the original
+// like g_flt_1_61c598=1.0, g_flt_0_61c584=0.0 and g_flt_flt_max_61dd2c=FLT_MAX come from the original
 // process, not from appended defaults.
 #include <cstdio>
 #include <cstdlib>

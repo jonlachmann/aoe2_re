@@ -20,7 +20,7 @@
 // is clear. Then load g_game_6645c4's +0x90 TSound_Driver and switch on the
 // +0x104 state byte:
 //   1/2 -> gate +0x27C, scale (span)*[a1+10000]/10000 from +0x3AC/+0x3A8 into
-//         +0x3F0, then run g_61C3D4(+0x280, buffer +0x3D8, 0);
+//         +0x3F0, then run g_iat_mixerSetControlDetails_61C3D4(+0x280, buffer +0x3D8, 0);
 //   3   -> gate the +0x90 object and run SetVolume_521780(+0x258, a1), resetting +0x258;
 //   4   -> same call, written so VC6 reloads +0x258 late into eax.
 
@@ -74,7 +74,7 @@ void TMusic_System::SetVolume_498E00(int a1, int a2)
         unsigned int scaled = (unsigned int)(vol_max_3ac - vol_min_3a8) *
                               (unsigned int)(a1 + 0x2710) / 0x2710u;
         level_3f0 = scaled;
-        g_61C3D4(hmixer_280, (&this->details_cb_3d8), 0);
+        g_iat_mixerSetControlDetails_61C3D4(hmixer_280, (&this->details_cb_3d8), 0);
         return;
     }
     case 3:

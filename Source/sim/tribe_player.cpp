@@ -15,8 +15,8 @@
 #include "game/C_cluster_423AC0.hpp"
 
 #include "ui/C_cluster_49B030.hpp"
-extern float g_61d990;          // 0.0f
-extern double g_61c690;         // tech-tree output clamp threshold
+extern float g_flt_100_61d990;          // 0.0f
+extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 // Types used by 0x5A0F60.
@@ -1267,12 +1267,12 @@ extern int __cdecl Classify_411C30(int id, int kind);
 // 0x412530 — load the unit AI from fd (0x4BE980 reads), the
 // mirror of 0x412080 with data-version gates: the scalar state, the order and
 // notify lists (re-added through 0x419310 / 0x4195B0), the +0x9C ids (added
-// once each), an obsolete 0x1C8-byte record before g_61d98c, the path list
+// once each), an obsolete 0x1C8-byte record before g_flt_10_85_61d98c, the path list
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
 #ifndef MATCHED_NATIVE
 extern float g_6611fc;
-extern float g_61d98c, g_61d988, g_61d984, g_61d980, g_61d97c, g_61d978, g_61d974;
+extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"
 #endif
 
@@ -1292,10 +1292,10 @@ static inline RGE_Game_World* W413810() { return g_game_6645c4->world_41C; }
 class T662AI;
 #include "types/game/M401930.h"
 #include "app/T662Obj.hpp"   // T662Obj
-extern const float g_61D880;   // 5.0
-extern const float g_61D884;   // 10.0
-extern const float g_61D888;   // 75.0
-extern const float g_61D88C;   // 10.0
+extern const float g_flt_5_61D880;   // 5.0
+extern const float g_flt_10_61D884;   // 10.0
+extern const float g_flt_75_61D888;   // 75.0
+extern const float g_flt_10_61D88C;   // 10.0
 #include "app/C_global_662C70.hpp"   // static target scorer (was view C_global_662C70)
 
 // 0x414720 — rank the scored records into sorted_146c (best total first,
@@ -1391,12 +1391,12 @@ class S418930Obj;
 #include "sim/C_cluster_48F830.hpp"
 #include "game/C_global_66451C.hpp"
 
-extern double g_6224c0;           // +0x4AB2C0 lower gate
-extern double g_61c948;           // +0x4AB2C0 second gate
-extern double g_6224b8;           // +0x4AB2C0/4AB660 stance gate
-extern double g_6224d8;           // +0x4AB660 attribute gate
-extern double g_6224c8;           // +0x4AB660 tail gate
-extern float g_6224d0;           // +0x4AB660 tab gate
+extern double g_dbl_1_05_6224c0;           // +0x4AB2C0 lower gate
+extern double g_dbl_1_61c948;           // +0x4AB2C0 second gate
+extern double g_dbl_1_08_6224b8;           // +0x4AB2C0/4AB660 stance gate
+extern double g_dbl_1_06_6224d8;           // +0x4AB660 attribute gate
+extern double g_dbl_1_09_6224c8;           // +0x4AB660 tail gate
+extern float g_flt_1_13_6224d0;           // +0x4AB660 tab gate
 
 // 0x4ACB60 owner node view (shared authoritative header; body in ui/C_cluster_4ACA10.cpp).
 #include "ui/S4ACB60.hpp"
@@ -1502,10 +1502,10 @@ extern void __cdecl sub_499C40(void** a1, char* a2);
 extern "C" void* __cdecl memcpy(void* d, const void* s, unsigned int n);
 extern "C" void* __cdecl memset(void* d, int c, unsigned int n);
 #endif
-extern float g_622364;
-extern float g_622360;
-extern float g_62235c;
-extern float g_622358;
+extern float g_flt_10_55_622364;
+extern float g_flt_10_81_622360;
+extern float g_flt_10_51_62235c;
+extern float g_flt_11_45_622358;
 
 #include "types/engine-late/C_cluster_5D03A0.h"
 #include "engine-late/C_visgrid.hpp"
@@ -2513,7 +2513,7 @@ void TRIBE_Player::List_59E910(T59E740Item** out, short* count, short kind)
         if (m && m->type_04 >= 0x46 && m->b_5a && m->w_180 == kind && !m->b_5b)
             n++;
     }
-    if (kind == 0x76 && attrs[0x30] == g_61c584 && !P59E910(0x26d)->b_5b &&
+    if (kind == 0x76 && attrs[0x30] == g_flt_0_61c584 && !P59E910(0x26d)->b_5b &&
         obj_count > 0x26d && P59E910(0x26d) && !P59E910(0x26d)->b_5a) {
         flag = 1;
         for (int k = 0; k < list_78->count; k++) {
@@ -3107,7 +3107,7 @@ MATCH_FUNC(0x59FCF0)
 void TRIBE_Player::Res_59FCF0()
 {
     float* attr = attrs;
-    if (attr[0x2c / 4] < g_61c584)
+    if (attr[0x2c / 4] < g_flt_0_61c584)
         res_1674->Add_539720(0, 0, 0);
     else
         res_1674->Add_539720(0, (float)(short)attr[0x94 / 4], (float)(short)attr[0xa0 / 4]);
@@ -3946,7 +3946,7 @@ void TRIBE_Player::AddAttr_5A2480(short attr, float v, char flag)
     float old = attrs[attr];
     RGE_Player::AddAttr_4AC310(attr, v, flag);
     if (attr == 1 || attr == 0 || attr == 2 || attr == 0x38) {
-        if ((old >= g_61d990 && attrs[attr] < g_61d990) || (old < g_61d990 && attrs[attr] >= g_61d990))
+        if ((old >= g_flt_100_61d990 && attrs[attr] < g_flt_100_61d990) || (old < g_flt_100_61d990 && attrs[attr] >= g_flt_100_61d990))
             g_game_6645c4->Notify_40(0x80, attr, 0, 0, 0);
     } else if (attr == 3) {
         g_game_6645c4->Notify_40(0x80, 3, 0, 0, 0);
@@ -3972,12 +3972,12 @@ void TRIBE_Player::Flags_5A2640()
                         field_248 |= 0x116;
                         g_75FC54++;
                         g_75FC50 = ((TB5Obj*)ADDR(sel_list_1a8[i]))->id_04;
-                        if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 >= g_61d990)
+                        if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 >= g_flt_100_61d990)
                             field_248 |= 0x80;
                     } else {
                         field_248 |= g_65c930[cls];
                         if (cls == 4) {
-                            if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 > g_61c584) {
+                            if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 > g_flt_0_61c584) {
                                 switch (((TB5Obj*)ADDR(sel_list_1a8[i]))->civ_4c) {
                                 case 2: case 3:
                                     field_248 |= 0x2000;
@@ -3991,7 +3991,7 @@ void TRIBE_Player::Flags_5A2640()
                                 }
                             }
                         } else if (((TB5Obj*)ADDR(sel_list_1a8[i]))->proto_08->id_10 == 0xd) {
-                            if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 > g_61c584)
+                            if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 > g_flt_0_61c584)
                                 field_248 |= 0x4000;
                         } else if (cls == 0x2b) {
                             field_248 |= 0x8000;

@@ -14,7 +14,7 @@
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
-extern float g_61c718;            // 9.92
+extern float g_flt_9_92_61c718;            // 9.92
 // Action base: 0x4095A0 load ctor.
 #include "app/BActApp.hpp"
 // 0x402D50 — load ctor: base 0x4095A0(fd, a2, 1); the +0x40 flag is saved
@@ -294,7 +294,7 @@ class U401930;
 // 0x409600 — base constructor: default fields, vtable, optional hook.
 extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_61c718;
+extern float g_flt_9_92_61c718;
 extern float g_6611fc;
 #include "sim/C_vt627094.hpp"   // folded: W409600
 
@@ -317,7 +317,7 @@ MATCH_FUNC(0x402D50)
 T_402D50::T_402D50(int fd, int a2) : BActApp(fd, a2, 1)
 {
     this->type_04 = 3;
-    if (g_6611fc >= g_61c718)
+    if (g_6611fc >= g_flt_9_92_61c718)
     {
         sub_4BE980(fd, &this->field_40, 4);
         return;

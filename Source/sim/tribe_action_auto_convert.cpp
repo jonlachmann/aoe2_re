@@ -49,7 +49,7 @@ public:
 // WIP: control flow, fills and stack frame shape match; register allocation
 // differs (original keeps x0 in ebp and the map in ebx->[esp+0x28], `mov di,ax`
 // for the x ftol; ours puts the map in ebp, y1 in bx, slots shifted by 4).
-extern float g_628114;
+extern float g_flt_999_628114;
 
 // ---- from Source/sim/C_cluster_53D4A0.cpp
 // C_cluster_53D4A0 — bodies moved out of free_sim.cpp by owner evidence
@@ -434,7 +434,7 @@ int TRIBE_Action_Auto_Convert::PickEnemy_53D0E0()
     }
     if (found_s1 > 1) {
         if (!special) {
-            float m = g_628114;
+            float m = g_flt_999_628114;
             best = -1;
             for (i = 1; i < n; i++) {
                 if (dist[i] < m) {

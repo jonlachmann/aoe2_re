@@ -307,7 +307,7 @@ extern float g_6611fc;
 #include "app/C_vt61CE24.hpp"
 #include "app/C_vt61DA40.hpp"
 
-extern float g_61dd2c;
+extern float g_flt_flt_max_61dd2c;
 
 #ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
