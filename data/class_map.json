@@ -70486,7 +70486,7 @@
     "address": "0x439CB0",
     "name": "sub_439CB0",
     "state": "matched",
-    "file": "Source/game/C_global_669558.cpp"
+    "file": "Source/game/tsyncchecker_439CB0.cpp"
    }
   ],
   "extra_methods": []
@@ -73192,13 +73192,13 @@
     "address": "0x439D70",
     "name": "sub_439D70",
     "state": "matched",
-    "file": "Source/game/C_global_669558.cpp"
+    "file": "Source/game/tsyncchecker_439CB0.cpp"
    },
    {
     "address": "0x439E50",
     "name": "sub_439E50",
     "state": "matched",
-    "file": "Source/game/C_global_669558.cpp"
+    "file": "Source/game/tsyncchecker_439CB0.cpp"
    }
   ],
   "extra_methods": []

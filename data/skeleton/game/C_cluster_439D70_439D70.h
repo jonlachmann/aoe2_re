@@ -6,6 +6,6 @@
 
 class C_cluster_439D70 {
 public:
-    void method_000();  // sub_439D70 [matched] — Source/game/C_global_669558.cpp
-    void method_001();  // sub_439E50 [matched] — Source/game/C_global_669558.cpp
+    void method_000();  // sub_439D70 [matched] — Source/game/tsyncchecker_439CB0.cpp
+    void method_001();  // sub_439E50 [matched] — Source/game/tsyncchecker_439CB0.cpp
 };

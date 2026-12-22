@@ -5583,8 +5583,9 @@
     "Source/game/C_cluster_424BC0.cpp": 1,
     "Source/game/C_cluster_438ED0.cpp": 1,
     "Source/game/C_global_66451C.cpp": 5,
-    "Source/game/C_global_669558.cpp": 3,
+    "Source/game/C_global_669558.cpp": 2,
     "Source/game/tlobbyhandler.cpp": 1,
+    "Source/game/tsyncchecker_439CB0.cpp": 1,
     "Source/ui/C_vt6251E4.cpp": 1
    },
    "other_files": [
@@ -5592,6 +5593,7 @@
     "Source/game/C_cluster_438ED0.cpp",
     "Source/game/C_global_669558.cpp",
     "Source/game/tlobbyhandler.cpp",
+    "Source/game/tsyncchecker_439CB0.cpp",
     "Source/ui/C_vt6251E4.cpp"
    ],
    "staged_files": [],
@@ -7015,9 +7017,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_global_669558.cpp",
+   "primary_file": "Source/game/tsyncchecker_439CB0.cpp",
    "owner_files": {
-    "Source/game/C_global_669558.cpp": 2
+    "Source/game/tsyncchecker_439CB0.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

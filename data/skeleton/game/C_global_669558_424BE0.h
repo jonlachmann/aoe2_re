@@ -17,5 +17,5 @@ public:
     void method_008();  // sub_433800 [matched] — Source/game/tlobbyhandler.cpp
     void method_009();  // sub_437C40 [matched] — Source/ui/C_vt6251E4.cpp
     void method_010();  // sub_438EB0 [matched] — Source/game/C_cluster_438ED0.cpp
-    void method_011();  // sub_439CB0 [matched] — Source/game/C_global_669558.cpp
+    void method_011();  // sub_439CB0 [matched] — Source/game/tsyncchecker_439CB0.cpp
 };

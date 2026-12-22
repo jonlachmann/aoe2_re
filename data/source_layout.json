@@ -3070,7 +3070,9 @@
    "0x439D40",
    "0x439D70",
    "0x439E50"
-  ]
+  ],
+  "path": "Source/game/tsyncchecker_439CB0.cpp",
+  "path_name": "inferred: 4 of 4 functions are TSyncChecker; TU054 holds more of the class"
  },
  "TU054": {
   "kind": "game",
