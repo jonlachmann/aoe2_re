@@ -272,7 +272,6 @@ extern TObDrawList* g_7407b0;
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and
 // queue it on the global obstruction manager's line list.
 #include "ui/C_vt6213C0.hpp"
-extern RGE_Object_Manager* g_object_manager_66db74;
 
 #undef OB_V4
 #undef TOBHELPER_FIELDS

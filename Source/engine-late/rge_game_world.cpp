@@ -417,9 +417,8 @@ extern int g_661200;                          // 0x274C marker read back
 #include "types/game/C_cluster_43D450.h"   // folded: T5E48C0Sim
 #include "types/gfx/PList_4A7900.h"
 #include "types/game/C_cluster_42E2F0.h"
-class T5E48C0Obstr { public: void Terrain_49B5E0(); };
 class TCommunications_Handler;
-extern int g_object_manager_66db74;
+#include "ui/C_cluster_49B030.hpp"
 
 // 0x5E4E80 — slot +0xE4: load the saved game `name` (mode 5: the scenario
 // test file, 3/4: with a leading time stamp): reset the load globals, shut
@@ -446,8 +445,6 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a, int b, int 
 // between steps.
 #ifndef MATCHED_NATIVE
 #include "types/ui/C_cluster_4AD450.h"
-class T5E5450Obstr { public: void Terrain_49B5E0(); };
-extern int g_object_manager_66db74;
 #endif
 
 // 0x5E6A70 — slot +0x70: save the world state: clocks, speed, RNG seed
@@ -2727,7 +2724,7 @@ char RGE_Game_World::LoadGame_5E48C0(int fd, int full)
     next_path_id_1d4 = mx + 1;
     LoadEffects_5EAEA0(fd);
     game_state_29 = state;
-    ((T5E48C0Obstr*)g_object_manager_66db74)->Terrain_49B5E0();
+    g_object_manager_66db74->Terrain_49B5E0();
     return 1;
 }
 
@@ -3036,7 +3033,7 @@ char RGE_Game_World::Start_5E5450(int a1, int a2)
         sprintf_5FCE14(next, "%s%s", g_game_6645c4->progInfo_24->dir_b3a, autosave_120);
     } while (findfirst_5FEB15(next, found) > -1);
     timeout_188 = 0;
-    ((T5E5450Obstr*)g_object_manager_66db74)->Terrain_49B5E0();
+    g_object_manager_66db74->Terrain_49B5E0();
     return r;
 }
 #pragma function(memset)

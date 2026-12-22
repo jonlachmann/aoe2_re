@@ -61,7 +61,6 @@ void sub_4A76E0()
 #include "ui/C_cluster_49B030.hpp"
 #include "app/S48F970Get.hpp"
 #include <math.h>
-extern RGE_Object_Manager* g_object_manager_66db74;
 extern int g_64d4c8;              // search budget percentage (-1 = unlimited)
 extern unsigned int g_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost

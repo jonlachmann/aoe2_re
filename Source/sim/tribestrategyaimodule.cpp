@@ -412,7 +412,6 @@ extern char g_7519F0;
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
-extern RGE_Object_Manager* g_object_manager_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 
 // 0x565670 — load the learn file (learn\<name><profile>.<player>, or

@@ -12,14 +12,6 @@ public:
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T627094GroupWorld, T627094World, World52C240
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-class T49B660 {
-public:
-    void Add_49B660(RGE_Static_Object* o);
-    void Remove_49BBB0(RGE_Static_Object* o);
-    void UnlinkAll_49C1D0(RGE_Static_Object* o);
-    void DrawShape_49EAE0(struct TObNode* s, int y, int color, int a4);
-};
-extern T49B660* g_object_manager_66db74;
 
 extern char g_772214;
 extern char g_772215;

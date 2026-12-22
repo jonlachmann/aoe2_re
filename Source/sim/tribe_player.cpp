@@ -14,8 +14,7 @@
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
-class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
-extern TGlobal66DB74* g_object_manager_66db74;
+#include "ui/C_cluster_49B030.hpp"
 extern float g_61d990;          // 0.0f
 extern double g_61c690;         // tech-tree output clamp threshold
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
@@ -5664,7 +5663,7 @@ void TRIBE_Player::Inc_5A5190(int a1)
     count_1c04++;
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
-            g_object_manager_66db74->Remove_49BBB0(n->obj_00);
+            g_object_manager_66db74->Remove_49BBB0((RGE_Static_Object*)n->obj_00);
 }
 
 MATCH_FUNC(0x5A51E0)
@@ -5673,7 +5672,7 @@ void TRIBE_Player::Dec_5A51E0(int a1)
     count_1c04--;
     for (TB5Node* n = set_1c00->head_04; n; n = n->next_04)
         if (n->obj_00->Test_2E0(a1))
-            g_object_manager_66db74->Add_49B660(n->obj_00);
+            g_object_manager_66db74->Add_49B660((RGE_Static_Object*)n->obj_00);
 }
 
 // 0x5A5230 — run 0x5A5310 on object id (when the id is valid and live): 1,

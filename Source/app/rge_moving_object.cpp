@@ -224,27 +224,9 @@ extern float g_620b10;
 // (g_object_manager_66db74, matched as stdcall sub_49BCA0 in ui/C_cluster_49B030.cpp) with 0x10 while
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
-class T48D550Map {
-public:
-    int Mark_49BCA0(RGE_Action_Object* u, char v);
-    int Color_49C070(void* p);                          // 0x48D580
-    void Set_49C270(unsigned char a, int* b, int c);    // 0x48D580
-    void Set_49C2F0(unsigned char on, float v);         // 0x48D580
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     void** hits, int max, int p9, int p10, int p11);
-    char pad_00[8];
-    int w_08;                     // +0x08 map width
-    int h_0c;                     // +0x0C map height
-    char pad_10[0x1c - 0x10];
-    unsigned int** rows_1c;       // +0x1C per-tile visibility bits
-    char pad_20[0x1b8 - 0x20];
-    class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
-};
-extern T48D550Map* g_object_manager_66db74;
 
 extern int g_66dfd4;
 extern int g_66e3f4;
-extern void* g_66e380[];
 
 // 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
 // (ids, n), else just the unit's owner.
@@ -466,7 +448,7 @@ struct T48F990Obj {               // object found by the obstruction scan
     int id_04;                    // +0x04
     RGE_Master_Static_Object* master_08;     // +0x08
 };
-struct T48F990Hit { char pad_00[8]; T48F990Obj* obj_08; };
+#include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 class T48F990Quad {
 public:
     unsigned char FindPath_483F00(T48EAE0Pts* path, float sx, float sy, float gx, float gy,
@@ -525,7 +507,7 @@ struct V48F990 : Vector3 {
 // last obstruction scan (g_66e380[0..g_66e3f4)) along the line from the
 // unit's position (+0xE4); returns the number of pushes (*pos updated when > 0).
 struct T4915B0Node { char pad_00[4]; int id_04; };
-struct T4915B0Hit { char pad_00[8]; T4915B0Node* node_08; };
+#include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 #endif
 
 // Unit direction from a to b in the ground plane (y dropped); the facing
@@ -1314,17 +1296,17 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
 {
     int ix = (int)x;
     int iy = (int)y;
-    if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->w_08 || iy >= g_object_manager_66db74->h_0c)
+    if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->width_8 || iy >= g_object_manager_66db74->height_C)
         return 0;
     RGE_Game_World* pl = owner_0c->world_8c;
-    int c = g_object_manager_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
-    if (g_object_manager_66db74->rows_1c[iy][ix] & (c ^ 0xff))
+    int c = g_object_manager_66db74->Mask_49C070(((float**)pl->tbl_60)[master_08->terrain_table_6E]);
+    if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
         return 0;
-    g_object_manager_66db74->Set_49C2F0(1, master_08->radius_x_34);
+    g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
     g_66dfd4 = id_04;
-    g_object_manager_66db74->Set_49C270(1, &g_66dfd4, 1);
+    g_object_manager_66db74->SetSkip_49C270(1, &g_66dfd4, 1);
     g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
-    g_object_manager_66db74->Set_49C2F0(0, 0);
+    g_object_manager_66db74->SetMargin_49C2F0(0, 0);
     return g_66e3f4 <= 0;
 }
 #endif
@@ -1335,21 +1317,21 @@ int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
 {
     int ix = (int)x;
     int iy = (int)y;
-    if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->w_08 || iy >= g_object_manager_66db74->h_0c)
+    if (ix < 0 || iy < 0 || ix >= g_object_manager_66db74->width_8 || iy >= g_object_manager_66db74->height_C)
         return 0;
     RGE_Game_World* pl = owner_0c->world_8c;
-    int c = g_object_manager_66db74->Color_49C070(((void**)pl->tbl_60)[master_08->terrain_table_6E]);
-    if (g_object_manager_66db74->rows_1c[iy][ix] & (c ^ 0xff))
+    int c = g_object_manager_66db74->Mask_49C070(((float**)pl->tbl_60)[master_08->terrain_table_6E]);
+    if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
         return 0;
-    g_object_manager_66db74->Set_49C2F0(1, master_08->radius_x_34);
+    g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
     if (ids && n > 0) {
-        g_object_manager_66db74->Set_49C270(1, ids, n);
+        g_object_manager_66db74->SetSkip_49C270(1, ids, n);
     } else {
         g_66dfcc = id_04;
-        g_object_manager_66db74->Set_49C270(1, &g_66dfcc, 1);
+        g_object_manager_66db74->SetSkip_49C270(1, &g_66dfcc, 1);
     }
     g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
-    g_object_manager_66db74->Set_49C2F0(0, 0);
+    g_object_manager_66db74->SetMargin_49C2F0(0, 0);
     return g_66e3f4 <= 0;
 }
 #endif
@@ -1392,9 +1374,9 @@ int RGE_Action_Object::Path_48D8D0(int id, float a2, float* out)
         return 0;
     T48D8D0Pts pts(-1);
     g_66dfc0 = id;
-    int c = g_object_manager_66db74->Color_49C070(((void**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
-    g_object_manager_66db74->obst_1b8->Set_494A80(1, &g_66dfc0, 2, c);
-    int r = g_object_manager_66db74->obst_1b8->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
+    int c = g_object_manager_66db74->Mask_49C070(((float**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
+    ((T48D8D0Obst*)g_object_manager_66db74->helper_1B8)->Set_494A80(1, &g_66dfc0, 2, c);
+    int r = ((T48D8D0Obst*)g_object_manager_66db74->helper_1B8)->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
                                              u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
                                              owner_0c->player_id, 0, 0, 1);
     if (r != 0 && r != 1)
@@ -2755,7 +2737,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     int added = 0;
                     int hitTarget = 0;
                     for (int i = 0; i < g_66e3f4; i++) {
-                        T48F990Obj* ho = ((T48F990Hit*)g_66e380[i])->obj_08;
+                        T48F990Obj* ho = ((T48F990Obj*)g_66e380[i]->unit_8);
                         if (!ho)
                             continue;
                         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
@@ -2771,7 +2753,7 @@ int RGE_Action_Object::FollowPath_48F990()
                         if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
                             hitTarget = 1;
                         if (grp && !grp->M_46C690(id_04)) {
-                            short c = ((T48F990Hit*)g_66e380[i])->obj_08->master_08->cls_16;
+                            short c = g_66e380[i]->unit_8->master_08->cls_16;
                             if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
                                 continue;
                         }
@@ -2791,7 +2773,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     }
                     if (added > 0) {
                         for (int j = 0; j < g_66e3f4; j++) {
-                            T48F990Obj* ho = ((T48F990Hit*)g_66e380[j])->obj_08;
+                            T48F990Obj* ho = ((T48F990Obj*)g_66e380[j]->unit_8);
                             if (!ho)
                                 continue;
                             if (P48->field_24 >= 0 && ho->id_04 == P48->field_24)
@@ -2888,12 +2870,12 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
     Vector3 p = *pos;
     for (int i = 0; i < g_66e3f4; i++) {
         Vector3 lo, hi, olo, ohi, ov, d, e;
-        T4915B0Hit* h = (T4915B0Hit*)g_66e380[i];
+        TObNode* h = g_66e380[i];
         lo.x = p.x - master_08->radius_x_34;
         lo.z = p.z - master_08->radius_y_38;
         hi.x = p.x + master_08->radius_x_34;
         hi.z = p.z + master_08->radius_y_38;
-        T4915B0Node* n = h->node_08;
+        T4915B0Node* n = ((T4915B0Node*)h->unit_8);
         if (n == 0)
             continue;
         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)owner_0c->world_8c->GetObject_5EA420(n->id_04));

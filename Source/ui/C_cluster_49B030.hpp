@@ -68,8 +68,8 @@ public:
     int** rows_1C;                        // +0x1C
     int field_20;                         // +0x20
     int field_24;                         // +0x24 count of kind-0xED nodes
-    void* bufA_28[8];                     // +0x28
-    void* bufB_48[8];                     // +0x48
+    TRect* rects_28[8];                   // +0x28 per draw layer: overlay rects (0x4000-byte blocks)
+    int* colors_48[8];                    // +0x48 their colours (0x1000-byte blocks)
     int count_68[8];                      // +0x68
     int field_88;                         // +0x88
     int levelCount_8C;                    // +0x8C
@@ -160,3 +160,5 @@ public:
     void DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list);
     void Zero_49F240(int index);
 };
+extern TObNode* g_66e380[];
+extern RGE_Object_Manager* g_object_manager_66db74;   // 0x66DB74 the obstruction / object manager

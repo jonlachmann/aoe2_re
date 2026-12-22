@@ -611,8 +611,6 @@ public:
 class KindDel52F510 { public: virtual ~KindDel52F510(); };
 struct Map52F480 { int Add_45DA00(void* o, unsigned int* cell); void Remove_45DAB0(void* o); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class Obs52F480 { public: void Add_49B660(void* o); void Remove_49BBB0(void* o); };
-extern Obs52F480* g_object_manager_66db74;
 class C_vt627428_52F480 {
 public:
     VF52F16(0) VF52F16(1) VF52F16(2) VF52F16(3) VF52F16(4)
@@ -737,14 +735,7 @@ struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct H531D80 { char pad_00[8]; RGE_Static_Object* unit_08; };
-class T531D80Obs {
-public:
-    void SetSkip_49C270(unsigned char on, int* skip, int count);
-    void Set_49C2F0(unsigned char on, float v);
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     H531D80** hits, int max, int p10, int p11, int p12);
-};
+#include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern float g_61d998;
 extern int g_7408ec[3];
 extern int g_7408fc[];
@@ -2373,7 +2364,7 @@ void C_vt627428_52F480::Found_52F480()
 {
     if (!field_195 && field_218 == g_61c584 && !field_21d) {
         Log_168(&g_655c58);
-        g_object_manager_66db74->Remove_49BBB0(this);
+        g_object_manager_66db74->Remove_49BBB0((RGE_Static_Object*)this);
         field_08 = field_08->Clone_20();
         field_195 = 1;
         field_08->f3c = 0;
@@ -2402,7 +2393,7 @@ void C_vt627428_52F480::Unfound_52F510()
             int x = (int)field_38;
             field_254 = ((Map52F480*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
         }
-        g_object_manager_66db74->Add_49B660(this);
+        g_object_manager_66db74->Add_49B660((RGE_Static_Object*)this);
         field_114 = field_0c->world_8c->world_time_10;
     }
 }
@@ -3388,11 +3379,11 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
     g_7408ec[0] = id_04;
     g_7408ec[1] = ((RGE_Static_Object*)table[0])->id_04;
     g_7408ec[2] = ((RGE_Static_Object*)table[1])->id_04;
-    ((T531D80Obs*)g_object_manager_66db74)->SetSkip_49C270(1, g_7408ec, 3);
-    ((T531D80Obs*)g_object_manager_66db74)->Set_49C2F0(1, 0.4f);
+    g_object_manager_66db74->SetSkip_49C270(1, g_7408ec, 3);
+    g_object_manager_66db74->SetMargin_49C2F0(1, 0.4f);
     int n;
-    H531D80* hits[10];
-    ((T531D80Obs*)g_object_manager_66db74)->Scan_49CF60(((RGE_Static_Object*)table[0])->world_x_38, ((RGE_Static_Object*)table[0])->world_y_3c,
+    TObNode* hits[10];
+    g_object_manager_66db74->Scan_49CF60(((RGE_Static_Object*)table[0])->world_x_38, ((RGE_Static_Object*)table[0])->world_y_3c,
         ((RGE_Static_Object*)table[1])->world_x_38, ((RGE_Static_Object*)table[1])->world_y_3c, 0x10, &n, hits, 10, -2, 0, 0);
     *count = 0;
     *allied = 0;
@@ -3400,21 +3391,21 @@ void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* alli
         for (int i = 0; i < n; i++) {
             if (*count >= max)
                 break;
-            if (hits[i]->unit_08) {
-                short c = hits[i]->unit_08->master_08->cls_16;
+            if (hits[i]->unit_8) {
+                short c = hits[i]->unit_8->master_08->cls_16;
                 if (c != 0x1b && c != 3 && c != 0x27 && c != 0x34) {
-                    if (hits[i]->unit_08->Get_48E2D0() >= g_61d998
-                        || hits[i]->unit_08->owner_0c->player_id != 0) {
-                        ids[*count] = hits[i]->unit_08->id_04;
+                    if (hits[i]->unit_8->Get_48E2D0() >= g_61d998
+                        || hits[i]->unit_8->owner_0c->player_id != 0) {
+                        ids[*count] = hits[i]->unit_8->id_04;
                         (*count)++;
-                        if (owner_0C->Vt_1c(hits[i]->unit_08->owner_0c->player_id) == 1)
+                        if (owner_0C->Vt_1c(hits[i]->unit_8->owner_0c->player_id) == 1)
                             (*allied)++;
                     }
                 }
             }
         }
     }
-    ((T531D80Obs*)g_object_manager_66db74)->Set_49C2F0(0, 0);
+    g_object_manager_66db74->SetMargin_49C2F0(0, 0);
 }
 #endif
 

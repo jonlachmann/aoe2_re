@@ -37,8 +37,6 @@ void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include "game/C_global_66451C.hpp"
 #include "game/C_cluster_423AC0.hpp"
 
-class TGlobal66DB74 { public: void Add_49B660(TB5Obj* o); void Remove_49BBB0(TB5Obj* o); };
-extern TGlobal66DB74* g_object_manager_66db74;
 extern float g_61d990;          // 0.0f
 #include "globals.hpp"
 extern double g_61c690;         // tech-tree output clamp threshold

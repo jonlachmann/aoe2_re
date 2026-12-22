@@ -328,11 +328,9 @@ public:
     char pad_20[0x1b8 - 0x20];
     class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
 };
-extern T48D550Map* g_object_manager_66db74;
 
 extern int g_66dfd4;
 extern int g_66e3f4;
-extern void* g_66e380[];
 
 // 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
 // (ids, n), else just the unit's owner.

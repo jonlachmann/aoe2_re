@@ -235,7 +235,6 @@ struct TObLine { int x0, y0, x1, y1; };
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and
 // queue it on the global obstruction manager's line list.
 #include "ui/C_vt6213C0.hpp"
-extern RGE_Object_Manager* g_object_manager_66db74;
 
 #undef OB_V4
 #undef TOBHELPER_FIELDS
@@ -357,8 +356,8 @@ MATCH_FUNC(0x49AFB0)
 RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
 {
     filter_1FC = -2;
-    memset(bufA_28, 0, sizeof(bufA_28));
-    memset(bufB_48, 0, sizeof(bufB_48));
+    memset(rects_28, 0, sizeof(rects_28));
+    memset(colors_48, 0, sizeof(colors_48));
     Reset_49B060();
     log_1C0 = 0;
     if (g_game_6645c4->M_422180(g_str_logobmanager_653394))   // "LOGOBMANAGER"
@@ -406,10 +405,10 @@ void RGE_Object_Manager::Reset_49B060()
     SetHits_49C2C0(0, 0, 0);
     SetMargin_49C2F0(0, 0);
     for (int i = 0; i < 8; i++) {
-        if (bufA_28[i] == 0)
-            bufA_28[i] = new_5F8F60(0x4000);
-        if (bufB_48[i] == 0)
-            bufB_48[i] = new_5F8F60(0x1000);
+        if (rects_28[i] == 0)
+            rects_28[i] = (TRect*)new_5F8F60(0x4000);
+        if (colors_48[i] == 0)
+            colors_48[i] = (int*)new_5F8F60(0x1000);
         count_68[i] = 0;
     }
     marked_1F8 = 0;
@@ -541,10 +540,10 @@ char RGE_Object_Manager::Free_49B4D0()
         free_5F90B0(cells_90);
     Reset_49B060();
     for (i = 0; i < 8; i++) {
-        free_5F90B0(bufA_28[i]);
-        bufA_28[i] = 0;
-        free_5F90B0(bufB_48[i]);
-        bufB_48[i] = 0;
+        free_5F90B0(rects_28[i]);
+        rects_28[i] = 0;
+        free_5F90B0(colors_48[i]);
+        colors_48[i] = 0;
         count_68[i] = 0;
     }
     return 1;
@@ -1990,11 +1989,11 @@ void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int colo
 {
     int n = count_68[list];
     if (n < 0x3ff) {
-        ((TObLine*)bufA_28[list])[n].x0 = x0;
-        ((TObLine*)bufA_28[list])[n].y0 = y0;
-        ((TObLine*)bufA_28[list])[n].x1 = x1;
-        ((TObLine*)bufA_28[list])[n].y1 = y1;
-        ((int*)bufB_48[list])[n] = color;
+        ((TObLine*)rects_28[list])[n].x0 = x0;
+        ((TObLine*)rects_28[list])[n].y0 = y0;
+        ((TObLine*)rects_28[list])[n].x1 = x1;
+        ((TObLine*)rects_28[list])[n].y1 = y1;
+        colors_48[list][n] = color;
         count_68[list]++;
     }
 }

@@ -16,7 +16,6 @@
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern int g_object_manager_66db74;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x47B730 — load constructor: read the 0x9158-byte map block from fd, then
@@ -48,7 +47,6 @@ extern int g_object_manager_66db74;
 #include "engine-late/C_occgrid.hpp"
 #include "ui/C_cluster_49B030.hpp"
 class TZone_47BC70 { public: virtual void Delete(int flags); };
-extern int g_object_manager_66db74;
 
 #endif
 
@@ -1018,7 +1016,7 @@ void RGE_Map::Resize_47C270(int w, int h)
             }
         }
         m->obst = new T49AFB0();
-        g_object_manager_66db74 = (int)m->obst;
+        g_object_manager_66db74 = (RGE_Object_Manager*)m->obst;
         m->obst->Init_49B1D0(m->world);
         InitPools_4822E0();
     }

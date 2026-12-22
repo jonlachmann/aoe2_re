@@ -8,8 +8,7 @@
 
 struct S4873F0Unit { char pad[0x6e]; short kind_6e; };
 #include "engine-late/C_vt62D238.hpp"   // folded: S4873F0World
-class S4873F0Sink { public: void Set_49C1B0(void* cb, void* ctx); };
-extern S4873F0Sink* g_object_manager_66db74;
+#include "ui/C_cluster_49B030.hpp"
 
 
 // 0x4872D0 — ctor: empty array for the given world (+0x08).
@@ -48,7 +47,7 @@ void C_cluster_4872D0::Clear_487300()
         items = 0;
     }
     if (g_object_manager_66db74)
-        g_object_manager_66db74->Set_49C1B0((void*)Notify_487550, 0);
+        g_object_manager_66db74->SetCallback_49C1B0((TObCallback)Notify_487550, 0);
     count = 0;
 }
 
@@ -93,7 +92,7 @@ void C_cluster_4872D0::Add_487420(int a, int b)
     }
     n[count - 1] = new C_cluster_483790(world, a, b);
     items = n;
-    g_object_manager_66db74->Set_49C1B0((void*)Notify_487550, this);
+    g_object_manager_66db74->SetCallback_49C1B0((TObCallback)Notify_487550, (int)this);
 }
 
 MATCH_FUNC(0x487510)

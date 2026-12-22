@@ -47,11 +47,7 @@ struct PQuads_4A8010;
 #include "engine-late/C_vt62D238.hpp"   // folded: DmWorld, PWorld_4A7720, S481AA0World, S574CA0World, World52F510, World5677B0, World569DD0, World_9710, T580BF0World, World_55CD10
 #include "sim/C_vt62C1E0.hpp"   // folded: G402EC0, PGame_4A7720, C_tpnl_inv_App, T5AB8B0Game, TApp6299, G403490, O5AADG, T498700App
 static inline RGE_Game_World* World_4A7720() { return g_game_6645c4->world_41C; }
-struct PObs_4A7720 {
-    char pad[0x1b8]; Path_496480_Sys* sys_1b8;
-    int Mask_49C070(float* w);
-};
-extern PObs_4A7720* g_object_manager_66db74;
+#include "ui/C_cluster_49B030.hpp"   // folded: S483D70Vis, T49B660, PObs_4A7720
 struct PList_4A7720 { char pad[0xc]; int count; char pad10[0xc]; int field_1c; };
 
 MATCH_FUNC(0x4A7720)
@@ -94,8 +90,8 @@ int __cdecl sub_4A7720(Vector3* from, Vector3* to, float radius, float range, in
         return 4;
     path->field_1c = world->world_time_10;
     int mask = g_object_manager_66db74->Mask_49C070(weights);
-    g_object_manager_66db74->sys_1b8->Ignore_494A80(1, ids, nids, mask);
-    return g_object_manager_66db74->sys_1b8->Find_496480(from->x, from->z, radius, to->x, to->z, targetId, range,
+    ((Path_496480_Sys*)g_object_manager_66db74->helper_1B8)->Ignore_494A80(1, ids, nids, mask);
+    return ((Path_496480_Sys*)g_object_manager_66db74->helper_1B8)->Find_496480(from->x, from->z, radius, to->x, to->z, targetId, range,
         mask, (Path_496480*)path, keepBounds, a12, a7, a8, 0);
 }
 

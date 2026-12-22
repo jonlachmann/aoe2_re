@@ -681,8 +681,6 @@ public:
 class KindDel52F510 { public: virtual ~KindDel52F510(); };
 struct Map52F480 { int Add_45DA00(void* o, unsigned int* cell); void Remove_45DAB0(void* o); };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class Obs52F480 { public: void Add_49B660(void* o); void Remove_49BBB0(void* o); };
-extern Obs52F480* g_object_manager_66db74;
 class C_vt627428_52F480 {
 public:
     VF52F16(0) VF52F16(1) VF52F16(2) VF52F16(3) VF52F16(4)
@@ -859,14 +857,7 @@ struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
-struct H531D80 { char pad_00[8]; RGE_Static_Object* unit_08; };
-class T531D80Obs {
-public:
-    void SetSkip_49C270(unsigned char on, int* skip, int count);
-    void Set_49C2F0(unsigned char on, float v);
-    void Scan_49CF60(float x0, float y0, float x1, float y1, int flags, int* n,
-                     H531D80** hits, int max, int p10, int p11, int p12);
-};
+#include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern float g_61d998;
 extern int g_7408ec[3];
 extern int g_7408fc[];

@@ -221,8 +221,7 @@ public:
     ~T621518List();
     void Add_52BC40(RGE_Missile_Object* o, int a, int b, int c);
 };
-struct T621518Hit { char pad[8]; RGE_Missile_Object* obj; };
-extern T621518Hit* g_66e380[];
+#include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern int g_66e3f4;
 void Scan_48BAF0(RGE_Missile_Object* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
 
@@ -293,7 +292,7 @@ T621518List* RGE_Missile_Object::LineHits_487E90(float x, float y, float z)
     p1[2] = y;
     Scan_48BAF0(this, p1, p0, 0, 0, 0, 1.0f);
     for (int i = 0; i < g_66e3f4; i++) {
-        RGE_Missile_Object* o = g_66e380[i]->obj;
+        RGE_Missile_Object* o = ((RGE_Missile_Object*)g_66e380[i]->unit_8);
         if (o) {
             float dz = o->z_40 - z_40;
             if (dz >= -o->master_08->f3c && dz <= master_08->f3c)

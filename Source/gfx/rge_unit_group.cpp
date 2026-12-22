@@ -246,7 +246,6 @@ struct TUGAI169 {
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_46BF90.hpp"
 #include <math.h>
-extern RGE_Object_Manager* g_object_manager_66db74;
 extern int g_66db5c;
 extern int g_64d4d8;
 extern unsigned char g_65e3c8;
@@ -929,8 +928,7 @@ extern int g_64d4e4;              // use the tile search 0x4A83B0
 extern int g_66e3fc;              // exclusion list count (0x48BD20)
 extern int g_66dfe4[128];         // exclusion list
 extern double g_61c590;           // |d| epsilon (1e-7f)
-struct THit_488930 { char pad_00[8]; RGE_Action_Object* obj_08; };
-extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
+#include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, float r, float range, int target,
                               int* ids, int nids, int a8, int a9, TPtList_4A6E60* path, int* a11,
                               int a12, int a13);

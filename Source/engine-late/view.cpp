@@ -559,13 +559,7 @@ extern int g_65e578;
 extern unsigned long g_77223c;
 extern int g_772240;
 extern int g_772244;
-struct V5D_Overlay {
-    char pad_00[0x28];
-    TRect* rects[8];           // +0x28
-    int* colors[8];               // +0x48
-    int counts[8];                // +0x68
-};
-extern V5D_Overlay* g_object_manager_66db74;
+#include "ui/C_cluster_49B030.hpp"
 #include "engine-late/V5D_View.hpp"
 #include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported RGE_View methods
 
@@ -3343,9 +3337,9 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     int k;
     for (k = 0; k < 8; k++) {
         int m;
-        for (m = 0; m < g_object_manager_66db74->counts[k]; m++) {
-            TRect* rc = &g_object_manager_66db74->rects[k][m];
-            int color = g_object_manager_66db74->colors[k][m];
+        for (m = 0; m < g_object_manager_66db74->count_68[k]; m++) {
+            TRect* rc = &g_object_manager_66db74->rects_28[k][m];
+            int color = g_object_manager_66db74->colors_48[k][m];
             int l = rc->left - g_77221c;
             int t = rc->top - g_772220;
             int rr = rc->right - g_77221c;

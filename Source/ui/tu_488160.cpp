@@ -260,7 +260,6 @@ static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_46BF90.hpp"
 #include <math.h>
-extern RGE_Object_Manager* g_object_manager_66db74;
 extern int g_66db5c;
 extern int g_64d4d8;
 extern unsigned char g_65e3c8;
@@ -593,8 +592,6 @@ extern int g_64d4e4;              // use the tile search 0x4A83B0
 extern int g_66e3fc;              // exclusion list count (0x48BD20)
 extern int g_66dfe4[128];         // exclusion list
 extern double g_61c590;           // |d| epsilon (1e-7f)
-struct THit_488930 { char pad_00[8]; RGE_Action_Object* obj_08; };
-extern THit_488930* g_66e380[];   // scan hits (count g_66e3f4)
 void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
 void Smooth_48BD90(RGE_Action_Object* obj, TPtList_4A6E60* path);
@@ -1293,8 +1290,8 @@ int RGE_Unit_Group::M_488930(int a, int b)
             int hitTarget = 0;
             int blocked = 0;
             for (int k = 0; k < g_66e3f4; k++) {
-                if (g_66e380[k]->obj_08) {
-                    RGE_Action_Object* u = World()->GetObject_5EA420(g_66e380[k]->obj_08->id_04);
+                if (g_66e380[k]->unit_8) {
+                    RGE_Action_Object* u = World()->GetObject_5EA420(g_66e380[k]->unit_8->id_04);
                     if (u && path->FindIndex_4A7240(u->id_04) != 1) {
                         TPtList_4A6E60* lp = ORD->LastPath_4A6A10();
                         if (!lp || lp->FindIndex_4A7240(u->id_04) != 1) {
