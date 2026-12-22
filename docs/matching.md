@@ -3530,3 +3530,29 @@ force over which variable each loop uses or the order of independent increments.
   0x4B8FA0 without the volatile (d-first / nested / else-if guard forms: 29..50); 0x5F8460's chosen-synth
   ternaries (19..58); 0x5AA870 with SR `row * 42 + 4` (25..34); 0x5CF1F0 pl[0] reuse and increment
   placement (8..41); 0x4DD780's `mode_540` spellings (17..44: the original reloads it after each team store).
+- (agent B: unitaimodule, rge_moving_object, tpnl_tml, tribe_map, tribe_world, rmm script, diplomacy, small TUs)
+  **Hand-written countdown loops are the compiler's output; write the plain `for` with the original's counter
+  type (0x5AEAA0 parked 3 -> MATCH, 0x48CF00 parked 5 -> MATCH).** Both originals run a counter that is
+  incremented and a second one that is `dec`-ed to zero (`dec ebx; jne`). The sources had spelled that out
+  (`int left = (short)rows; do { .. row++; left--; } while (left);`, `int i = n; do {..} while (--i);`) behind
+  an explicit `> 0` guard. VC6 builds the down-counter itself from `for (short row = 0; row < (short)rows;
+  row++)`; with the hand form C2 jump-threaded the `rows = 1` else arm past the guard (0x5AEAA0) and coalesced
+  a CSE into the wrong dying register (0x48CF00). The counter type matters: `int` counters 35..51, `short`
+  (like the count) 0. In 0x48CF00 the plain loop then let the old slot fix (`fn` declared before px/py/pz)
+  work without rotating the loads, which an earlier wave had rejected for that reason: re-try rejected
+  edits after a shape fix.
+- **`if (c) continue;` at the top of a loop body and `if (!c) { body }` are different code (0x5CA7E0 36 ->
+  28, 0x59B0E0 9 -> 6).** The wrapped form changed which pieces of the compared variable (`me`) and the
+  row pointer stay in registers at the loop head (the original compares me with its stack home / reloads t
+  at the head through a jump past the reload). scratchpad/B8/tools/contwrap.py wraps the rest of the block
+  for every `if (X) continue;`, contunwrap.py does the reverse for a loop body ending in `if (X) {..}`,
+  cwgreedy.py chains both (over 47 WIPs: these two hits and 0x48F990 488 -> 482).
+- **Arm order of an `if (x <= 0) error; else work;` inside a switch case (0x4C7900 97 -> 88).** The original
+  falls into the work path for case 6 and jumps to the error print shared with cases 4/5 (which keep the
+  error arm first). tools/ifswap.py (every `if (C) A else B` as `if (!C) B else A`) found it; read the
+  original's fall-through per case before accepting such a swap.
+- Rejected: sinkinc moving `if_depth_289f8++` below the stores that index with it (0x4C7900 97 -> 80: a
+  logic change, the tool did not see the uses inside `if (..) x[if_depth] = ..` lines); typesw's `short` for
+  a variable filled by a 4-byte read (0x412530); declmoveg's loads moved across calls/tests (0x417A40 165).
+- Unifying 0x449290's two 0x4AD440 symbols (agent D's lever) left 0x449290/0x44A440 at 160/64: the
+  remaining diff there is colour order, not the merged call.
