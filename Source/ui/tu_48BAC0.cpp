@@ -25,9 +25,9 @@ extern float g_flt_0_1_61c59c;
 
 // 0x48BAC0/0x48BAD0 — this TU's static initializer: the (0, 1, 0) float
 // triple at 0x66E3E8 next to the scan globals.
-extern int g_66e3e8;
-extern int g_66e3ec;
-extern int g_66e3f0;
+extern int g_up_vec_66e3e8;
+extern int g_up_vec_y_66e3ec;
+extern int g_up_vec_z_66e3f0;
 void sub_48BAD0();
 
 extern int g_exclude_count_66e3fc;
@@ -167,9 +167,9 @@ void sub_48BAC0()
 MATCH_FUNC(0x48BAD0)
 void Init_48BAD0()
 {
-    *(volatile float*)&g_66e3e8 = 0.0f;
-    *(volatile float*)&g_66e3ec = 1.0f;
-    *(volatile float*)&g_66e3f0 = 0.0f;
+    *(volatile float*)&g_up_vec_66e3e8 = 0.0f;
+    *(volatile float*)&g_up_vec_y_66e3ec = 1.0f;
+    *(volatile float*)&g_up_vec_z_66e3f0 = 0.0f;
 }
 
 // 0x48BAF0 — scan the map along p0->p1 for obj: reset the 25-slot hit list,

@@ -283,7 +283,7 @@ struct TUGA8_46C980 {
 };
 static inline float Z46C980(const Vector3& v) { return v.z; }
 struct TUGPlayer46C980 { char pad_00[0x2c]; int near_2c; int far_30; };
-extern Vector3 g_66f630;
+extern Vector3 g_zero_vec_66f630;
 extern unsigned int g_group_flag_bit2_620960;
 #endif
 
@@ -1886,7 +1886,7 @@ void RGE_Unit_Group::M_46C980(int stance)
     } else {
         TUGPath46C980* path = (TUGPath46C980*)World()->FindPath_5EACB0(((TUGA8_46C980*)orders_A8)->M_4A69F0());
         if (path || (path = ((TUGA8_46C980*)orders_A8)->path_10) != 0) {
-            Vector3* end = path->count_0c >= 2 ? &path->pts_14[path->count_0c - 1] : &g_66f630;
+            Vector3* end = path->count_0c >= 2 ? &path->pts_14[path->count_0c - 1] : &g_zero_vec_66f630;
             Vector3 d;
             d = *end - *(Vector3*)pos_04;
             TUGPlayer46C980* pl = (TUGPlayer46C980*)World()->players_4c[player_C8];

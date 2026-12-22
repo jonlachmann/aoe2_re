@@ -11,9 +11,9 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 
-extern int g_66d4b0;
-extern int g_66d4b4;
-extern int g_66d4b8;
+extern int g_up_vec_66d4b0;
+extern int g_up_vec_y_66d4b4;
+extern int g_up_vec_z_66d4b8;
 
 // 0x4654A0 — clear 0x28 records of three dwords (stride 12) at 0x66d7e8.
 

@@ -8,7 +8,7 @@ extern char g_iat_DispatchMessageA_61c2dc[0x1000];
 extern char g_iat_TranslateMessage_61c2e0[0x1000];
 extern char g_iat_GetMessageA_61c2e4[0x1000];
 extern char g_iat_PeekMessageA_61c2e8[0x1000];
-extern int g_66e3e8;
+extern int g_up_vec_66e3e8;
 extern int g_debug_log_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
 extern float g_flt_1em7_61d998;
 extern char g_ai_grid_a_7519A0;

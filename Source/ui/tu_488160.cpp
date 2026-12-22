@@ -266,7 +266,7 @@ static inline int Far_46C770(float d, int st)
 
 #ifndef MATCHED_NATIVE
 static inline float Z46C980(const Vector3& v) { return v.z; }
-extern Vector3 g_66f630;
+extern Vector3 g_zero_vec_66f630;
 extern unsigned int g_group_flag_bit2_620960;
 #endif
 

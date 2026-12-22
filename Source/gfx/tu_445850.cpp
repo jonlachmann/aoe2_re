@@ -12,9 +12,9 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 
-extern int g_66d4b0;
-extern int g_66d4b4;
-extern int g_66d4b8;
+extern int g_up_vec_66d4b0;
+extern int g_up_vec_y_66d4b4;
+extern int g_up_vec_z_66d4b8;
 
 #include "sim/C_vt627094.hpp"   // folded: S4654F0Unit
 

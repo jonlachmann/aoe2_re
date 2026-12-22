@@ -546,7 +546,7 @@ extern float g_path_leg_threshold_653268;
 extern int g_exclude_count_66e3fc;
 extern int g_exclude_ids_66dfe4[128];
 extern int g_block_ids_66dbc0[256];
-extern Vector3 g_66f630;
+extern Vector3 g_zero_vec_66f630;
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
 #define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)

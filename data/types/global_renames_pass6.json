@@ -3656,6 +3656,30 @@
   "why": ".data int[50] per-class counts of C_cluster_465B10::Line_465BE0"
  },
  {
+  "addr": "0x66D4B0",
+  "old": [
+   "g_66d4b0"
+  ],
+  "new": "g_up_vec_66d4b0",
+  "why": ".data float (0, 1, 0) vector Init_4654D0 sets, x"
+ },
+ {
+  "addr": "0x66D4B4",
+  "old": [
+   "g_66d4b4"
+  ],
+  "new": "g_up_vec_y_66d4b4",
+  "why": ".data float, y of g_up_vec_66d4b0 (Init_4654D0 sets 1)"
+ },
+ {
+  "addr": "0x66D4B8",
+  "old": [
+   "g_66d4b8"
+  ],
+  "new": "g_up_vec_z_66d4b8",
+  "why": ".data float, z of g_up_vec_66d4b0 (Init_4654D0 sets 0)"
+ },
+ {
   "addr": "0x66D4BC",
   "old": [
    "g_66d4bc"
@@ -3816,6 +3840,30 @@
   "why": ".data TObNode*[] nodes RGE_Object_Manager::Scan_49CF60 returns (count g_scan_count_66e3f4)"
  },
  {
+  "addr": "0x66E3E8",
+  "old": [
+   "g_66e3e8"
+  ],
+  "new": "g_up_vec_66e3e8",
+  "why": ".data Vector3 (0, 1, 0) Init_48BAD0 sets; the axis RGE_Action_Object::Rotate_48F6A0 rotates about"
+ },
+ {
+  "addr": "0x66E3EC",
+  "old": [
+   "g_66e3ec"
+  ],
+  "new": "g_up_vec_y_66e3ec",
+  "why": ".data float, y of g_up_vec_66e3e8 (Init_48BAD0 sets 1)"
+ },
+ {
+  "addr": "0x66E3F0",
+  "old": [
+   "g_66e3f0"
+  ],
+  "new": "g_up_vec_z_66e3f0",
+  "why": ".data float, z of g_up_vec_66e3e8 (Init_48BAD0 sets 0)"
+ },
+ {
   "addr": "0x66E3F4",
   "old": [
    "g_66e3f4"
@@ -3966,6 +4014,30 @@
   ],
   "new": "g_obmanager_log_66E840",
   "why": ".data char, obstruction-manager logging enabled (RGE_Object_Manager Ctor / Add / Remove log when set)"
+ },
+ {
+  "addr": "0x66F630",
+  "old": [
+   "g_66f630"
+  ],
+  "new": "g_zero_vec_66f630",
+  "why": ".data Vector3 (0, 0, 0) Init_4A6E40 sets; the default end point inline accessors return (&g)"
+ },
+ {
+  "addr": "0x66F634",
+  "old": [
+   "g_66f634"
+  ],
+  "new": "g_zero_vec_y_66f634",
+  "why": ".data float, y of g_zero_vec_66f630 (Init_4A6E40 sets 0)"
+ },
+ {
+  "addr": "0x66F638",
+  "old": [
+   "g_66f638"
+  ],
+  "new": "g_zero_vec_z_66f638",
+  "why": ".data float, z of g_zero_vec_66f630 (Init_4A6E40 sets 0)"
  },
  {
   "addr": "0x66F63C",

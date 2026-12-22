@@ -11,9 +11,9 @@
 #include "Function.hpp"
 #include "matched_mem.h"
 
-extern int g_66d4b0;
-extern int g_66d4b4;
-extern int g_66d4b8;
+extern int g_up_vec_66d4b0;
+extern int g_up_vec_y_66d4b4;
+extern int g_up_vec_z_66d4b8;
 
 // 0x4654A0 — clear the 0x28 vectors at 0x66d7e8 (the formation scratch directions).
 #include "app/C_vt61CE24.hpp"   // Vector3
@@ -315,9 +315,9 @@ void sub_4654C0()
 MATCH_FUNC(0x4654D0)
 void Init_4654D0()
 {
-    *(volatile float*)&g_66d4b0 = 0.0f;
-    *(volatile float*)&g_66d4b4 = 1.0f;
-    *(volatile float*)&g_66d4b8 = 0.0f;
+    *(volatile float*)&g_up_vec_66d4b0 = 0.0f;
+    *(volatile float*)&g_up_vec_y_66d4b4 = 1.0f;
+    *(volatile float*)&g_up_vec_z_66d4b8 = 0.0f;
 }
 
 #pragma intrinsic(memset)

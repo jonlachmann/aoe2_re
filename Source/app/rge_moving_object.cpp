@@ -399,7 +399,7 @@ extern float g_path_leg_threshold_653268;
 extern int g_exclude_count_66e3fc;
 extern int g_exclude_ids_66dfe4[128];
 extern int g_block_ids_66dbc0[256];
-extern Vector3 g_66f630;
+extern Vector3 g_zero_vec_66f630;
 void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
 void Smooth_48BD90(RGE_Action_Object* obj, T48EAE0Pts* path);
@@ -417,7 +417,7 @@ static inline Vector3* Last48(T48EAE0Pts* p)
 {
     if (p->count_0c >= 2)
         return &p->data_14[p->count_0c - 1];
-    return &g_66f630;
+    return &g_zero_vec_66f630;
 }
 struct V48F990 : Vector3 {
     V48F990() { x = 0.0f; y = 0.0f; z = 0.0f; }
@@ -2090,12 +2090,12 @@ MATCH_FUNC(0x48F6A0)
 void RGE_Action_Object::Rotate_48F6A0(float angle)
 {
     Matrix3 rot;
-    rot.Rotation_4875B0(angle, (Vector3*)&g_66e3e8);
+    rot.Rotation_4875B0(angle, (Vector3*)&g_up_vec_66e3e8);
     forward_F0 = rot * forward_F0;
     side_FC = rot * side_FC;
     forward_F0.Normalize();
     side_FC.Normalize();
-    Face_48F190(&forward_F0, (Vector3*)&g_66e3e8);
+    Face_48F190(&forward_F0, (Vector3*)&g_up_vec_66e3e8);
     int n;
     RGE_Sprite* sub = sprite_10;
     if (sub != 0 && sub->count_60 > 8)

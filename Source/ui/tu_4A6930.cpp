@@ -67,9 +67,9 @@ extern float g_save_version_6611fc;
 
 // 0x4A6E30/0x4A6E40 — static initializer of the zero float triple at
 // 0x66F630 (next to the 0x66F63C id counter used by 0x4A6930).
-extern int g_66f630;
-extern int g_66f634;
-extern int g_66f638;
+extern int g_zero_vec_66f630;
+extern int g_zero_vec_y_66f634;
+extern int g_zero_vec_z_66f638;
 void sub_4A6E40();
 
 // ---- from Source/ui/C_cluster_494560.cpp
@@ -374,9 +374,9 @@ void sub_4A6E30()
 MATCH_FUNC(0x4A6E40)
 void Init_4A6E40()
 {
-    *(volatile float*)&g_66f630 = 0.0f;
-    *(volatile float*)&g_66f634 = 0.0f;
-    *(volatile float*)&g_66f638 = 0.0f;
+    *(volatile float*)&g_zero_vec_66f630 = 0.0f;
+    *(volatile float*)&g_zero_vec_y_66f634 = 0.0f;
+    *(volatile float*)&g_zero_vec_z_66f638 = 0.0f;
 }
 
 // 0x4A6E60 — constructor: empty array (grow step 4), flags from the three

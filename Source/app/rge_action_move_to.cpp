@@ -306,7 +306,7 @@ extern float g_path_leg_threshold_653268;
 extern int g_exclude_count_66e3fc;
 extern int g_exclude_ids_66dfe4[128];
 extern int g_block_ids_66dbc0[256];
-extern Vector3 g_66f630;
+extern Vector3 g_zero_vec_66f630;
 void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
 void Smooth_48BD90(RGE_Action_Object* obj, T48EAE0Pts* path);
@@ -324,7 +324,7 @@ static inline Vector3* Last48(T48EAE0Pts* p)
 {
     if (p->count_0c >= 2)
         return &p->data_14[p->count_0c - 1];
-    return &g_66f630;
+    return &g_zero_vec_66f630;
 }
 #undef P48
 #undef OW48
