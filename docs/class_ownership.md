@@ -185,8 +185,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62A8D8` | sim | 0x62A8D8 | Source/app/C_vt61D890.cpp | Source/app/rge_action_object.cpp, Source/engine-late/C_vt62D238.cpp, Source/sim/C_vt62A0C0.cpp, Source/sim/C_vt62A8D8.cpp | 57/57 |
 | `C_vt62AC80` | sim | 0x62AC80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/sim/tribe_dialog_objective.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_pnl_pic.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tdialogpanel.cpp | 90/90 |
 | `C_vt62AF98` | sim | 0x62AF98 | Source/sim/tribe_tech.cpp | Source/gfx/C_vt62094C.cpp | 4/4 |
-| `C_vt62B0A8` | sim | 0x62B0A8 | Source/sim/tribe_master_building_object.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 28/28 |
-| `C_vt62B198` | sim | 0x62B198 | Source/sim/C_vt62B198.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 27/27 |
+| `C_vt62B0A8` | sim | 0x62B0A8 | Source/sim/tribe_master_building_object.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp | 28/28 |
+| `C_vt62B198` | sim | 0x62B198 | Source/sim/C_vt62B198.cpp | Source/sim/C_vt62B214.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp | 27/27 |
 | `C_vt62B214` | sim | 0x62B214 | Source/sim/rge_task_list.cpp | Source/sim/C_vt62B214.cpp | 4/4 |
 | `C_vt62B224` | sim | 0x62B224 | Source/ui/C_cluster_473C10.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/C_vt620C7C.cpp | 26/26 |
 | `C_vt62B308` | sim | 0x62B308 | Source/sim/tribe_map.cpp | Source/ui/C_vt6213C0.cpp | 19/19 |
@@ -200,9 +200,9 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt62C9CC` | sim | 0x62C9CC | Source/engine-late/C_vt62C9CC.cpp | Source/engine-late/C_vt62D238.cpp | 72/72 |
 | `C_TRIBE_Screen_Options` | ui | 0x625F80 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/C_vt622F54.cpp, Source/ui/tribe_screen_options.cpp | 90/90 |
 | `C_cluster_472E50` | ui | — | Source/game/C_global_6645C4.cpp | Source/ui/C_cluster_472E50.cpp | 4/4 |
-| `C_cluster_473C10` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/S7CE0.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp | 19/19 |
-| `C_cluster_473D40` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp | 10/10 |
-| `C_cluster_473DC0` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp | 10/10 |
+| `C_cluster_473C10` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/S7CE0.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp | 19/19 |
+| `C_cluster_473D40` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp | 10/10 |
+| `C_cluster_473DC0` | ui | — | Source/ui/C_cluster_473C10.cpp | Source/sim/C_vt62B198.cpp, Source/sim/tribe_master_building_object.cpp, Source/sim/tu_598F10.cpp, Source/ui/rge_master_combat_object.cpp, Source/ui/rge_master_doppelganger_object.cpp, Source/ui/rge_master_missile_object.cpp | 10/10 |
 | `C_cluster_47DA00` | ui | — | Source/ui/C_cluster_47DA00.cpp | Source/sim/tpnl_tml.cpp | 2/2 |
 | `C_cluster_48CB20` | ui | — | Source/app/C_vt61CE24.cpp | Source/sim/C_vt627094.cpp | 2/2 |
 | `C_cluster_48D790` | ui | — | Source/app/C_vt61CE24.cpp | Source/ui/C_cluster_4A76D0.cpp | 2/2 |
@@ -261,9 +261,9 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_tpnl_btn` | ui | 0x62B970 | Source/ui/C_TRIBE_Screen_Options.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_btn.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TribePopUpHelp.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/C_vt621F6C.cpp | 63/63 |
 | `C_vt620C7C` | ui | 0x620C7C | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp | 26/26 |
 | `C_vt620D6C` | ui | 0x620D6C | Source/ui/C_vt620C7C.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/ui/C_cluster_473C10.cpp | 26/26 |
-| `C_vt620E50` | ui | 0x620E50 | Source/ui/C_vt620C7C.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt621110.cpp | 26/26 |
+| `C_vt620E50` | ui | 0x620E50 | Source/ui/rge_master_combat_object.cpp | Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 26/26 |
 | `C_vt620F40` | ui | 0x620F40 | Source/ui/rge_master_doppelganger_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp | 27/27 |
-| `C_vt621028` | ui | 0x621028 | Source/ui/rge_master_missile_object.cpp | Source/ui/C_cluster_473C10.cpp, Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp | 27/27 |
+| `C_vt621028` | ui | 0x621028 | Source/ui/rge_master_missile_object.cpp | Source/ui/C_vt620C7C.cpp, Source/ui/C_vt621110.cpp, Source/ui/rge_master_combat_object.cpp | 27/27 |
 | `C_vt621110` | ui | 0x621110 | Source/ui/C_vt621110.cpp | Source/app/rge_action_object.cpp, Source/ui/C_vt620C7C.cpp | 26/26 |
 | `C_vt621200` | ui | 0x621200 | Source/ui/C_cluster_473C10.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/ui/C_vt620C7C.cpp | 26/26 |
 | `C_vt621518` | ui | 0x621518 | Source/app/C_vt61CE24.cpp | Source/app/C_vt61DA40.cpp, Source/app/rge_action_object.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/rge_missile_object.cpp | 214/214 |

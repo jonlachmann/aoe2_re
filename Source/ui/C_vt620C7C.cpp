@@ -288,15 +288,6 @@ void Sb474CE0::M_474CE0(int a1)
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
-MATCH_FUNC(0x474D70)
-RGE_Master_Combat_Object* RGE_Master_Combat_Object::D_474D70(int flags)
-{
-    Dtor_475980();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
 // 0x4759D0 — vtable +0x1C (make): pooled object when +0xB0 is set, else new
 // the 0x170-byte object through its ctor 0x434740.
 class SNew4759D0 {
@@ -306,18 +297,6 @@ public:
     char pad_04[0x170 - 4];
 };
 
-MATCH_FUNC(0x4759D0)
-void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int a4)
-{
-    if (recyclable_b0) {
-        T4778C0Ret* r = (T4778C0Ret*)arg->pool_8c->GetFree_5EA880(type_04);
-        if (r) {
-            r->V_4(this, arg, a2, a3, a4);
-            return r;
-        }
-    }
-    return new SNew4759D0(this, arg, a2, a3, a4, 1);
-}
 #include "ui/C_vt620F40.hpp"
 
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.

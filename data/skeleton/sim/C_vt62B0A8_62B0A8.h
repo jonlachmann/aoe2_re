@@ -20,7 +20,7 @@ public:
     virtual void slot_008();  // slot +0x020: sub_596F50 [matched] — Source/sim/tribe_master_building_object.cpp
     virtual void slot_009();  // slot +0x024: sub_597230 [matched] — Source/sim/tribe_master_building_object.cpp
     virtual void slot_010();  // slot +0x028: sub_597210 [matched] — Source/sim/tribe_master_building_object.cpp
-    virtual void slot_011();  // slot +0x02C: sub_476620 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_011();  // slot +0x02C: sub_476620 [matched] — Source/ui/rge_master_combat_object.cpp
     virtual void slot_012();  // slot +0x030: sub_4746F0 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_013();  // slot +0x034: sub_474740 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_014();  // slot +0x038: sub_596FC0 [wip] — Source/sim/tribe_master_building_object.cpp

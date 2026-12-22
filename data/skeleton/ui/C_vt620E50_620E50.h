@@ -7,18 +7,18 @@
 
 class C_vt620E50 {
 public:
-    virtual void slot_000();  // slot +0x000: sub_474D70 [matched] — Source/ui/C_vt620C7C.cpp
-    virtual void slot_001();  // slot +0x004: sub_475B10 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_002();  // slot +0x008: sub_475D00 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_003();  // slot +0x00C: sub_475E70 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_004();  // slot +0x010: sub_476090 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_005();  // slot +0x014: sub_476350 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_006();  // slot +0x018: sub_476450 [matched] — Source/ui/C_cluster_473C10.cpp
-    virtual void slot_007();  // slot +0x01C: sub_4759D0 [matched] — Source/ui/C_vt620C7C.cpp
-    virtual void slot_008();  // slot +0x020: sub_475AA0 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_000();  // slot +0x000: sub_474D70 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_001();  // slot +0x004: sub_475B10 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_002();  // slot +0x008: sub_475D00 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_003();  // slot +0x00C: sub_475E70 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_004();  // slot +0x010: sub_476090 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_005();  // slot +0x014: sub_476350 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_006();  // slot +0x018: sub_476450 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_007();  // slot +0x01C: sub_4759D0 [matched] — Source/ui/rge_master_combat_object.cpp
+    virtual void slot_008();  // slot +0x020: sub_475AA0 [matched] — Source/ui/rge_master_combat_object.cpp
     virtual void slot_009();  // slot +0x024: sub_47A080 [wip] — Source/ui/C_vt620C7C.cpp
     virtual void slot_010();  // slot +0x028: sub_47A930 [matched] — Source/ui/C_vt620C7C.cpp
-    virtual void slot_011();  // slot +0x02C: sub_476620 [matched] — Source/ui/C_cluster_473C10.cpp
+    virtual void slot_011();  // slot +0x02C: sub_476620 [matched] — Source/ui/rge_master_combat_object.cpp
     virtual void slot_012();  // slot +0x030: sub_4746F0 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_013();  // slot +0x034: sub_474740 [matched] — Source/ui/C_vt620C7C.cpp
     virtual void slot_014();  // slot +0x038: sub_47AC40 [wip] — Source/ui/C_vt620C7C.cpp

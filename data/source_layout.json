@@ -5279,7 +5279,9 @@
    "0x476350",
    "0x476450",
    "0x476620"
-  ]
+  ],
+  "path": "Source/ui/rge_master_combat_object.cpp",
+  "path_name": "inferred: core vt:0x620E50 RGE_Master_Combat_Object"
  },
  "TU097": {
   "kind": "game",
