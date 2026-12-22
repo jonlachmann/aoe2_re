@@ -6,6 +6,6 @@
 
 class C_cluster_531550 {
 public:
-    void method_000();  // sub_531550 [matched] — Source/sim/C_vt627428.cpp
-    void method_001();  // sub_531720 [matched] — Source/sim/C_vt627428.cpp
+    void method_000();  // sub_531550 [matched] — Source/sim/tribe_building_object.cpp
+    void method_001();  // sub_531720 [matched] — Source/sim/tribe_building_object.cpp
 };

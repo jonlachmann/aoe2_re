@@ -144,7 +144,7 @@ public:
     virtual void slot_134();  // slot +0x218: sub_52C6A0 [matched] — Source/app/C_vt61CE24.cpp
     virtual void slot_135();  // slot +0x21C: sub_537D50 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_136();  // slot +0x220: sub_537D70 [matched] — Source/sim/C_vt627428.cpp
-    virtual void slot_137();  // slot +0x224: sub_52CB50 [matched] — Source/sim/C_vt627428.cpp
+    virtual void slot_137();  // slot +0x224: sub_52CB50 [matched] — Source/sim/tribe_building_object.cpp
     virtual void slot_138();  // slot +0x228: sub_41A0A0 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_139();  // slot +0x22C: sub_533170 [matched] — Source/sim/C_vt627428.cpp
     virtual void slot_140();  // slot +0x230: sub_526E10 [matched] — Source/sim/C_vt627094.cpp

@@ -147,8 +147,8 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_tpnl_per` | sim | 0x62BD70 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_per.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |
 | `C_tpnl_tim` | sim | 0x62BEF0 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tpnl_tim.cpp, Source/ui/C_TRIBE_Screen_Options.cpp | 62/62 |
 | `C_vt627094` | sim | 0x627094 | Source/app/rge_action_object.cpp | Source/app/C_vt61CE24.cpp, Source/app/C_vt61DA40.cpp, Source/app/rge_action.cpp, Source/app/rge_animated_object.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_action_off_map_trade.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/rge_master_animated_object.cpp | 186/186 |
-| `C_vt627428` | sim | 0x627428 | Source/sim/C_vt627428.cpp | Source/app/C_vt61CE24.cpp, Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 230/230 |
-| `C_vt627844` | sim | 0x627844 | Source/app/C_vt61CE24.cpp | Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 223/223 |
+| `C_vt627428` | sim | 0x627428 | Source/app/C_vt61CE24.cpp | Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_building_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 230/230 |
+| `C_vt627844` | sim | 0x627844 | Source/app/C_vt61CE24.cpp | Source/app/rge_action_object.cpp, Source/app/rge_animated_object.cpp, Source/game/C_vt61E328.cpp, Source/sim/C_vt627094.cpp, Source/sim/C_vt627428.cpp, Source/sim/tribe_building_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp | 223/223 |
 | `C_vt62819C` | sim | 0x62819C | Source/app/rge_action.cpp | Source/sim/tribe_action_build.cpp, Source/sim/tribe_action_trade.cpp | 24/24 |
 | `C_vt628280` | sim | 0x628280 | Source/app/rge_action.cpp | Source/sim/tribe_action_auto_convert.cpp, Source/sim/tribe_action_kidnap.cpp | 25/25 |
 | `C_vt628368` | sim | 0x628368 | Source/app/rge_action.cpp | Source/sim/tribe_action_convert.cpp, Source/sim/tu_5C5330.cpp | 24/24 |
@@ -247,7 +247,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_cluster_4CED80` | ui | — | Source/ui/C_cluster_4CED80.cpp | Source/sim/tribe_scenario.cpp | 7/7 |
 | `C_cluster_4DF1A0` | ui | — | Source/ui/C_scr_game.cpp | Source/ui/C_cluster_4DF1A0.cpp | 3/3 |
 | `C_cluster_4DF990` | ui | — | Source/ui/C_cluster_4DF990.cpp | Source/ui/C_scr_game.cpp | 2/2 |
-| `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/sim/C_vt627428.cpp, Source/ui/tu_48BAC0.cpp | 5/5 |
+| `C_global_66DB74` | ui | — | Source/sim/C_vt62B5A0.cpp | Source/app/C_vt61CE24.cpp, Source/sim/tribe_building_object.cpp, Source/ui/tu_48BAC0.cpp | 5/5 |
 | `C_pnl_btn` | ui | 0x6224E4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp | 63/63 |
 | `C_pnl_btn` | ui | 0x622838 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_btn.cpp, Source/ui/tscrollbuttonpanel.cpp | 63/63 |
 | `C_pnl_edit` | ui | 0x622934 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_edit.cpp, Source/ui/pnl_edit.cpp | 66/66 |

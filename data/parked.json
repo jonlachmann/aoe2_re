@@ -514,7 +514,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52CD90": {
-  "file": "Source/sim/C_vt627428.cpp",
+  "file": "Source/sim/tribe_building_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "ctor Pentium pairing plateau: sub-object stores tie the xor; 4 sessions",
@@ -523,7 +523,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52CB90": {
-  "file": "Source/sim/C_vt627428.cpp",
+  "file": "Source/sim/tribe_building_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "close wave 2 2026-12-17: same T52C930 sub-object 4 -> 2; left: same loop-xor tie as 0x52C930. same ctor scheduling plateau as 0x52CD90",
@@ -532,7 +532,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52C930": {
-  "file": "Source/sim/C_vt627428.cpp",
+  "file": "Source/sim/tribe_building_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "close wave 2 2026-12-17: +0x20C/+0x210 as sub-object T52C930::Reset() 4 -> 2; left: f1c8 loop xor edx ties at prio 32 with the B52CD90x +0x23C store, loses on IL order. same ctor scheduling plateau as 0x52CD90",
@@ -568,7 +568,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x531470": {
-  "file": "Source/sim/C_vt627428.cpp",
+  "file": "Source/sim/tribe_building_object.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "VC6 inverts the 0x80 test; 4 sessions",

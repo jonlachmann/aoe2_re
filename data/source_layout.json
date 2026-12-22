@@ -11211,7 +11211,9 @@
    "0x532C10",
    "0x532C60",
    "0x532CC0"
-  ]
+  ],
+  "path": "Source/sim/tribe_building_object.cpp",
+  "path_name": "inferred: core vt:0x627428 TRIBE_Building_Object"
  },
  "TU195": {
   "kind": "game",

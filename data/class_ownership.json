@@ -3604,23 +3604,25 @@
    "methods": 230,
    "owned_methods": 230,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt627428.cpp",
+   "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 65,
     "Source/app/rge_action_object.cpp": 35,
     "Source/app/rge_animated_object.cpp": 1,
     "Source/game/C_vt61E328.cpp": 29,
     "Source/sim/C_vt627094.cpp": 11,
-    "Source/sim/C_vt627428.cpp": 87,
+    "Source/sim/C_vt627428.cpp": 39,
+    "Source/sim/tribe_building_object.cpp": 48,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61CE24.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/game/C_vt61E328.cpp",
     "Source/sim/C_vt627094.cpp",
+    "Source/sim/C_vt627428.cpp",
+    "Source/sim/tribe_building_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -3643,7 +3645,8 @@
     "Source/app/rge_animated_object.cpp": 3,
     "Source/game/C_vt61E328.cpp": 31,
     "Source/sim/C_vt627094.cpp": 16,
-    "Source/sim/C_vt627428.cpp": 57,
+    "Source/sim/C_vt627428.cpp": 56,
+    "Source/sim/tribe_building_object.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 1
    },
@@ -3653,6 +3656,7 @@
     "Source/game/C_vt61E328.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
+    "Source/sim/tribe_building_object.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -5913,13 +5917,13 @@
    "primary_file": "Source/sim/C_vt62B5A0.cpp",
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 1,
-    "Source/sim/C_vt627428.cpp": 1,
     "Source/sim/C_vt62B5A0.cpp": 2,
+    "Source/sim/tribe_building_object.cpp": 1,
     "Source/ui/tu_48BAC0.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/sim/C_vt627428.cpp",
+    "Source/sim/tribe_building_object.cpp",
     "Source/ui/tu_48BAC0.cpp"
    ],
    "staged_files": [],
@@ -6137,9 +6141,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt627428.cpp",
+   "primary_file": "Source/sim/tribe_building_object.cpp",
    "owner_files": {
-    "Source/sim/C_vt627428.cpp": 1
+    "Source/sim/tribe_building_object.cpp": 1
    },
    "other_files": [],
    "staged_files": [],
@@ -10114,9 +10118,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt627428.cpp",
+   "primary_file": "Source/sim/tribe_building_object.cpp",
    "owner_files": {
-    "Source/sim/C_vt627428.cpp": 2
+    "Source/sim/tribe_building_object.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -10131,9 +10135,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt627428.cpp",
+   "primary_file": "Source/sim/tribe_building_object.cpp",
    "owner_files": {
-    "Source/sim/C_vt627428.cpp": 2
+    "Source/sim/tribe_building_object.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
