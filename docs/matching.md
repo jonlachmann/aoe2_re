@@ -3032,3 +3032,10 @@ force over which variable each loop uses or the order of independent increments.
 - Sweeps that found nothing in this pool (39 open + parked WIPs): tails (A5), argloc beyond 0x501F70 (86 -> 85),
   accx5 both modes and the chain mode (one 1-point accessor in 0x4E6C30), swapadj/slotcombo/dupx, zero-test
   spellings (`!E` <-> `E == 0`, `E` <-> `E != 0`, scratchpad/B6/tools/zsweep.py), mergeloc.
+- (agent A, later the same wave) **The wave-5 sweeps pay off on the big WIPs too, and again after every accepted
+  edit.** accgreedy (E5) over blk 105..450: 0x429A50 92 -> 50 (the "Rejecting player" log handle through an
+  accessor at one site), 0x488930 248 -> 224 (path->count_0c and path->flags_20, two sites each), 0x46B270
+  196 -> 170 (ids_D8 / recs_DC at one site each); namesub2: 0x449290 264 -> 160 (`int k2 = k + 2;` for the third
+  stance button). Re-running unname after removing 0x445270's `fp1` slot pointer found the `left`/`right` locals
+  that the pointer had hidden: written out like the middle rows' tests, 67 -> 41. Keep a per-WIP loop: accept,
+  re-run the cheap sweeps (namesub2, unname, argloc, swapadj, cmpflip), then accgreedy.
