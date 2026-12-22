@@ -1,3 +1,8 @@
+// tribe_screen_load_mp_saved_game.cpp: TU172 of the original link order (0x4F25D0-0x4F3460), medium confidence; name: inferred: core vt:0x62551C TRIBE_Screen_Load_MP_Saved_Game.
+// Classes: vt:0x62551C; "Load Multiplayer Saved Game Screen"
+// Assembled by Scripts/tu_move.py from Source/ui/C_vt62551C.cpp, Source/ui/C_vt6256F8.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/ui/C_vt62551C.cpp
 // TRIBE_Screen_Load_MP_Saved_Game — panel_ez screen with vtable 0x62551C (87 slots). Deleting dtor
 // 0x4F2980 (slot 0) runs the dtor body 0x4F29A0.
 #include "Function.hpp"
@@ -50,6 +55,135 @@ public:
     TButtonPanel* btn_800;           // +0x800 cancel
     TButtonPanel* btn_804;           // +0x804 delete
 };
+#endif
+
+class Td4f29a0 {
+public:
+    void Other_4f29a0();
+};
+
+// 0x4F29A0 — dtor: release the child panels (0x4A2120), then the screen base
+// dtor 0x4B9B50 (address-suffixed dtor view, like 0x503E00).
+
+class B4F29A0 {
+public:
+    virtual void vslot_00(int a1);
+    ~B4F29A0();                   // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7e4 - 4];
+};
+class C_vt62551C_4F29A0 : public B4F29A0 {
+public:
+    virtual void vslot_00(int a1);
+    ~C_vt62551C_4F29A0();
+    void* f_7e4;                  // +0x7E4
+    void* f_7e8;                  // +0x7E8
+    void* f_7ec;                  // +0x7EC
+    void* f_7f0;                  // +0x7F0
+    void* f_7f4;                  // +0x7F4
+    void* f_7f8;                  // +0x7F8
+    void* f_7fc;                  // +0x7FC
+    void* f_800;                  // +0x800
+    void* f_804;                  // +0x804
+};
+#ifndef MATCHED_NATIVE
+
+// 0x4F2A70 — show the saved game `name` in the player list (+0x7F4): its
+// header (0x439C90) must load with both valid flags, else string 0x2655.
+// Lines: the three header names (0x264A..0x264C), the game kind
+// (0x264D + 0x264E/0x2650/0x2651/0x264F), the scenario (0x2F58) or map
+// type/size (0x2652/0x2653, 0x2973.. sizes, 0x2A7B.. map types), a blank
+// line, then the players of records 0..4 and 5..8 (0x2654) skipping the
+// ones whose +0x0C equals the header's +0x594.
+#include "game/C_cluster_438F10.hpp"
+extern TSavedGameList* g_saved_game_list_66450c;
+extern char g_662be0[];
+struct T4F2A70Player {            // 0xA0-byte player record (R439840Player)
+    int used_00;                  // +0x00
+    int field_04;                 // +0x04
+    int field_08;                 // +0x08
+    int field_0c;                 // +0x0C
+    char name_10[0x84];           // +0x10
+    int field_94;                 // +0x94
+    int field_98;                 // +0x98
+    int field_9c;                 // +0x9C
+};
+struct T4F2A70Hdr {               // R439840Hdr (0xE48 bytes)
+    char pad_00[0x14];
+    int field_14;                 // +0x014 valid
+    int field_18;                 // +0x018 valid
+    char pad_1c[0x120 - 0x1c];
+    char text_120[0x1f4];         // +0x120
+    char text_314[0x1f4];         // +0x314
+    char text_508[0x58c - 0x508]; // +0x508
+    int field_58c;                // +0x58C
+    int field_590;                // +0x590
+    int field_594;                // +0x594
+    char pad_598[0x5c4 - 0x598];
+    T4F2A70Player players[9];     // +0x5C4
+    char pad_b64[0xc04 - 0xb64];
+    int field_c04;                // +0xC04 scenario game
+    char text_c08[0xdfc - 0xc08]; // +0xC08 scenario name
+    int field_dfc;                // +0xDFC
+    int field_e00;                // +0xE00
+    int field_e04;                // +0xE04
+    int field_e08;                // +0xE08 map size
+    int field_e0c;                // +0xE0C map type
+    char pad_e10[0xe48 - 0xe10];
+};
+#include "types/ui/C_cluster_4BCFE0.h"
+typedef int (__cdecl* Sprintf4F2A70a)(char* dst, const char* fmt);
+typedef int (__cdecl* Sprintf4F2A70b)(char* dst, const char* fmt, char* a);
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+#endif
+
+// 0x4F30F0 — refill the saved game list: every listed game (last first) whose
+// header loads with both valid flags set goes in with its index.
+#include "game/C_cluster_438F10.hpp"
+extern TSavedGameList* g_saved_game_list_66450c;
+
+// 0x4F3190 — with a saved game selected, hand its name to the main menu's
+// join path (0x4F1390) and drop this screen.
+#include "ui/C_cluster_49F630.hpp"
+#include "ui/C_vt6251E4.hpp"
+
+// 0x4F31E0 — slot +0xC4 child notify. "Cancel Dialog" answers (yes deletes
+// the selected game and refills the list), delete asks first (string 0x24CA),
+// list double click = load, load / cancel buttons.
+#include "ui/C_vt621F6C_views.hpp"
+extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+#include "sim/C_vt62C1E0.hpp"
+
+// ---- from Source/ui/C_vt6256F8.cpp
+#include "C_vt6256F8.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
+#include "globals.hpp"
+#include "C_pnl_btn.hpp"
+
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
+#include "game/S438120.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+class Td4f37c0 {
+public:
+    void Other_4f37c0();
+};
+
+#define REC hdr_ddc.players_5c4[slot]
+
+#undef REC
+
+// 0x4F4420 — slot +0x64 override: COMM_LAUNCH_GAME (0x17AF) starts the saved
+// game (stop the +0xB9C sound, reset the chat, load the comm object's save
+// name); everything else goes to the base handler 0x4F9AE0.
+#include "game/S422D50.hpp"
+
+#include "ui/C_cluster_49F630.hpp"
+
+#undef REC
+
+#ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F25D0)
 C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game Screen")
 {
@@ -127,10 +261,6 @@ C_vt62551C_4F25D0::C_vt62551C_4F25D0() : TScr4F25D0("Load Multiplayer Saved Game
 }
 #endif
 
-class Td4f29a0 {
-public:
-    void Other_4f29a0();
-};
 MATCH_FUNC(0x4F2980)
 TRIBE_Screen_Load_MP_Saved_Game* TRIBE_Screen_Load_MP_Saved_Game::D_4F2980(int flags)
 {
@@ -140,31 +270,6 @@ TRIBE_Screen_Load_MP_Saved_Game* TRIBE_Screen_Load_MP_Saved_Game::D_4F2980(int f
     return this;
 }
 
-
-// 0x4F29A0 — dtor: release the child panels (0x4A2120), then the screen base
-// dtor 0x4B9B50 (address-suffixed dtor view, like 0x503E00).
-
-class B4F29A0 {
-public:
-    virtual void vslot_00(int a1);
-    ~B4F29A0();                   // 0x4B9B50
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x7e4 - 4];
-};
-class C_vt62551C_4F29A0 : public B4F29A0 {
-public:
-    virtual void vslot_00(int a1);
-    ~C_vt62551C_4F29A0();
-    void* f_7e4;                  // +0x7E4
-    void* f_7e8;                  // +0x7E8
-    void* f_7ec;                  // +0x7EC
-    void* f_7f0;                  // +0x7F0
-    void* f_7f4;                  // +0x7F4
-    void* f_7f8;                  // +0x7F8
-    void* f_7fc;                  // +0x7FC
-    void* f_800;                  // +0x800
-    void* f_804;                  // +0x804
-};
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F29A0)
 C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
@@ -179,54 +284,9 @@ C_vt62551C_4F29A0::~C_vt62551C_4F29A0()
     Destroy_4A2120(&f_804);
     Destroy_4A2120(&f_7ec);
 }
+#endif
 
-// 0x4F2A70 — show the saved game `name` in the player list (+0x7F4): its
-// header (0x439C90) must load with both valid flags, else string 0x2655.
-// Lines: the three header names (0x264A..0x264C), the game kind
-// (0x264D + 0x264E/0x2650/0x2651/0x264F), the scenario (0x2F58) or map
-// type/size (0x2652/0x2653, 0x2973.. sizes, 0x2A7B.. map types), a blank
-// line, then the players of records 0..4 and 5..8 (0x2654) skipping the
-// ones whose +0x0C equals the header's +0x594.
-#include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_saved_game_list_66450c;
-extern char g_662be0[];
-struct T4F2A70Player {            // 0xA0-byte player record (R439840Player)
-    int used_00;                  // +0x00
-    int field_04;                 // +0x04
-    int field_08;                 // +0x08
-    int field_0c;                 // +0x0C
-    char name_10[0x84];           // +0x10
-    int field_94;                 // +0x94
-    int field_98;                 // +0x98
-    int field_9c;                 // +0x9C
-};
-struct T4F2A70Hdr {               // R439840Hdr (0xE48 bytes)
-    char pad_00[0x14];
-    int field_14;                 // +0x014 valid
-    int field_18;                 // +0x018 valid
-    char pad_1c[0x120 - 0x1c];
-    char text_120[0x1f4];         // +0x120
-    char text_314[0x1f4];         // +0x314
-    char text_508[0x58c - 0x508]; // +0x508
-    int field_58c;                // +0x58C
-    int field_590;                // +0x590
-    int field_594;                // +0x594
-    char pad_598[0x5c4 - 0x598];
-    T4F2A70Player players[9];     // +0x5C4
-    char pad_b64[0xc04 - 0xb64];
-    int field_c04;                // +0xC04 scenario game
-    char text_c08[0xdfc - 0xc08]; // +0xC08 scenario name
-    int field_dfc;                // +0xDFC
-    int field_e00;                // +0xE00
-    int field_e04;                // +0xE04
-    int field_e08;                // +0xE08 map size
-    int field_e0c;                // +0xE0C map type
-    char pad_e10[0xe48 - 0xe10];
-};
-#include "types/ui/C_cluster_4BCFE0.h"
-typedef int (__cdecl* Sprintf4F2A70a)(char* dst, const char* fmt);
-typedef int (__cdecl* Sprintf4F2A70b)(char* dst, const char* fmt, char* a);
-extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
+#ifndef MATCHED_NATIVE
 #pragma intrinsic(strcpy, strcat)
 MATCH_FUNC(0x4F2A70)
 void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
@@ -331,10 +391,8 @@ void TRIBE_Screen_Load_MP_Saved_Game::Show_4F2A70(int name)
 #pragma function(strcpy, strcat)
 #endif
 
-// 0x4F30F0 — refill the saved game list: every listed game (last first) whose
-// header loads with both valid flags set goes in with its index.
-#include "game/C_cluster_438F10.hpp"
-extern TSavedGameList* g_saved_game_list_66450c;
+#pragma function(strcat)
+#pragma function(strcpy)
 MATCH_FUNC(0x4F30F0)
 void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
 {
@@ -349,11 +407,11 @@ void TRIBE_Screen_Load_MP_Saved_Game::Fill_4F30F0()
             list_7f0->AddLine_4BCF90((int)name, i, 0);
     }
 }
+#pragma intrinsic(strcat)
+#pragma intrinsic(strcpy)
 
-// 0x4F3190 — with a saved game selected, hand its name to the main menu's
-// join path (0x4F1390) and drop this screen.
-#include "ui/C_cluster_49F630.hpp"
-#include "ui/C_vt6251E4.hpp"
+#pragma function(strcat)
+#pragma function(strcpy)
 MATCH_FUNC(0x4F3190)
 void TRIBE_Screen_Load_MP_Saved_Game::Load_4F3190()
 {
@@ -365,13 +423,11 @@ void TRIBE_Screen_Load_MP_Saved_Game::Load_4F3190()
         }
     }
 }
+#pragma intrinsic(strcat)
+#pragma intrinsic(strcpy)
 
-// 0x4F31E0 — slot +0xC4 child notify. "Cancel Dialog" answers (yes deletes
-// the selected game and refills the list), delete asks first (string 0x24CA),
-// list double click = load, load / cancel buttons.
-#include "ui/C_vt621F6C_views.hpp"
-extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
-#include "sim/C_vt62C1E0.hpp"
+#pragma function(strcat)
+#pragma function(strcpy)
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F31E0)
 int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3, int a4)
@@ -425,3 +481,14 @@ int TRIBE_Screen_Load_MP_Saved_Game::Notify_4F31E0(TPanel* who, int code, int a3
     return M_4A6360((T4A6360Panel*)who, code, a3, a4);
 }
 #endif
+#pragma intrinsic(strcat)
+#pragma intrinsic(strcpy)
+
+MATCH_FUNC(0x4F3440)
+TRIBE_Screen_MP_Setup_Load* TRIBE_Screen_MP_Setup_Load::D_4F3440(int flags)
+{
+    ((Td4f37c0*)this)->Other_4f37c0();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
+}

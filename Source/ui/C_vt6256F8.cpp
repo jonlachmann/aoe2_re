@@ -47,7 +47,6 @@ public:
 class T4F6850Btn { public: void SetDisabled_4AF980(int v); };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 
@@ -55,14 +54,6 @@ class Td4f37c0 {
 public:
     void Other_4f37c0();
 };
-MATCH_FUNC(0x4F3440)
-TRIBE_Screen_MP_Setup_Load* TRIBE_Screen_MP_Setup_Load::D_4F3440(int flags)
-{
-    ((Td4f37c0*)this)->Other_4f37c0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x4F37C0 — destructor: release the eight +0xDBC controls (0x4A2120), then
 // the setup-screen base dtor 0x4F6080 (shadow base for the compiler-emitted

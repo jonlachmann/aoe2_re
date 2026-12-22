@@ -9646,7 +9646,9 @@
    "0x4F3190",
    "0x4F31E0",
    "0x4F3440"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_load_mp_saved_game.cpp",
+  "path_name": "inferred: core vt:0x62551C TRIBE_Screen_Load_MP_Saved_Game"
  },
  "TU173": {
   "kind": "game",
