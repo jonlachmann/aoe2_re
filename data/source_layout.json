@@ -14156,7 +14156,9 @@
    "0x589B70",
    "0x589D90",
    "0x589F20"
-  ]
+  ],
+  "path": "Source/sim/rge_task.cpp",
+  "path_name": "inferred: 4 of 5 functions are RGE_Task"
  },
  "TU253": {
   "kind": "game",

@@ -61,7 +61,7 @@ public:
     virtual void slot_051();  // slot +0x0CC: sub_407BA0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_052();  // slot +0x0D0: sub_417690 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_053();  // slot +0x0D4: sub_5897A0 [matched] — Source/sim/tribebuildingunitaimodule.cpp
-    virtual void slot_054();  // slot +0x0D8: sub_589AE0 [matched] — Source/sim/C_vt62A0C0.cpp
+    virtual void slot_054();  // slot +0x0D8: sub_589AE0 [matched] — Source/sim/rge_task.cpp
     virtual void slot_055();  // slot +0x0DC: sub_418930 [matched] — Source/app/C_vt61D890.cpp
     virtual void slot_056();  // slot +0x0E0: sub_419120 [matched] — Source/app/C_vt61D890.cpp
 };
