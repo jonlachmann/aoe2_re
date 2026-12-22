@@ -281,7 +281,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt623A5C` | ui | 0x623A5C | Source/ui/C_vt6236D0.cpp | Source/ui/rge_rmm_connection_generator.cpp | 2/2 |
 | `C_vt623AE4` | ui | 0x623AE4 | Source/ui/rge_rmm_standard_module.cpp | Source/ui/rge_rmm_database_module.cpp | 9/9 |
 | `C_vt623B20` | ui | 0x623B20 | Source/ui/rge_rmm_terrain_generator.cpp | Source/ui/C_vt6236D0.cpp | 3/3 |
-| `C_vt623BA8` | ui | 0x623BA8 | Source/ui/C_vt6239A8.cpp | Source/ui/C_vt623BA8.cpp | 14/14 |
+| `C_vt623BA8` | ui | 0x623BA8 | Source/ui/C_vt6239A8.cpp | Source/ui/tribe_rmm_script_module.cpp | 14/14 |
 | `C_vt623C5C` | ui | 0x623C5C | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/tu_4CC540.cpp | 62/62 |
 | `C_vt624100` | ui | 0x624100 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tscreenpanel.cpp | 88/88 |
 | `C_vt6242DC` | ui | 0x6242DC | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_screen_aftermath.cpp, Source/ui/tribe_screen_campaign_editor.cpp, Source/ui/tscreenpanel.cpp | 88/88 |

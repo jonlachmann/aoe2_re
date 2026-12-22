@@ -162,7 +162,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4CBFC0": {
-  "file": "Source/ui/C_vt623BA8.cpp",
+  "file": "Source/ui/tribe_rmm_script_module.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "CSE register priority left_20 vs top_24; 324 combos + SymPad 0..63",

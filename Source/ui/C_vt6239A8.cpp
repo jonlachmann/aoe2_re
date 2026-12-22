@@ -4,7 +4,6 @@
 #include "matched_mem.h"
 #include "C_vt6239A8.hpp"
 
-
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
 extern int g_73fe44;                                       // RmsParser log handle
@@ -1337,23 +1336,6 @@ void RGE_RMM_Script_Module::SetFrame_4C81C0(int id)
     }
 }
 
-// 0x4CC4F0 — after the 4C8B20 state update, mark the current 0x2C-byte record
-// (indexed by +0x2F44C) when not inside a brace and the command id is 0x2B.
-// Returns the base handler's char result (kept in eax throughout, which is why
-// the original never touches eax).
-MATCH_FUNC(0x4CC4F0)
-char RGE_RMM_Script_Module::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
-{
-    char r = TerrainGeneration_4C8B20(c);
-    if (in_brace_28864 != 0)
-        return r;
-    if (c->id_68 != 0x2b)
-        return r;
-    char* rec = (char*)this + terrain_cur_2f44c * 0x2c;
-    if (*(int*)(rec + 0x23c3c) == 1)
-        *(int*)(rec + 0x23c5c) = 1;
-    return r;
-}
 #endif // MATCHED_NATIVE
 
 // --- interior alias fragments ---------------------------------------------
@@ -1361,14 +1343,12 @@ char RGE_RMM_Script_Module::TerrainGeneration_4CC4F0(RmsCmd_4C7900* c)
 // They are not independent starts; these markers are retained only to keep the
 // historical suite count after clearing the staging file.
 
-
 MATCH_FUNC(0x4C8204)
 void RGE_RMM_Script_Module::Init_4C8204(int unused)
 {
     this->terrain_cur_2f44c = -1;
     this->use_terrain_2884e = 1;
 }
-
 
 MATCH_FUNC(0x4C8222)
 void RGE_RMM_Script_Module::Init_4C8222(int unused)

@@ -8878,7 +8878,9 @@
    "0x4CBD90",
    "0x4CBFC0",
    "0x4CC4F0"
-  ]
+  ],
+  "path": "Source/ui/tribe_rmm_script_module.cpp",
+  "path_name": "inferred: core vt:0x623BA8 TRIBE_RMM_Script_Module"
  },
  "TU156": {
   "kind": "game",
