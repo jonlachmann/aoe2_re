@@ -127,6 +127,7 @@ fi
 import subprocess, glob, sys, re, os
 root, B = sys.argv[1], sys.argv[2]
 names = set()
+defined = set()
 for o in glob.glob(B + "/*.o"):
     base = o.rsplit("/", 1)[-1]
     if base.startswith(("va_", "probe_", "matched_globals", "matched_guest", "matched_pe_aliases")):
@@ -135,6 +136,12 @@ for o in glob.glob(B + "/*.o"):
         s = l.strip()
         if s.startswith("_g_") and not s.startswith(("_g_matched_image", "_g_matched_base")):
             names.add(s[1:])
+    # a g_* some matched TU defines itself (native counters) is not guest storage
+    for l in subprocess.run(["nm", "-g", "--defined-only", o], capture_output=True, text=True).stdout.splitlines():
+        p = l.split()
+        if len(p) >= 3 and p[2].startswith("_g_"):
+            defined.add(p[2][1:])
+names -= defined
 
 pe = None
 bin_path = os.environ.get("AOE_BIN")
