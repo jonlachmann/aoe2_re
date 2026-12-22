@@ -152,7 +152,7 @@ static inline int Ally577890(C_vt629C5C_Owner* p, RGE_Action_Object* o)
     return p->info_f0->Rel_1c(o->owner_0c->player_id);
 }
 static inline float Hp577890(RGE_Action_Object* o) { return o->hp_30; }
-static inline T577890Type* Type577890(RGE_Action_Object* o) { return (T577890Type*)o->master_08; }
+static inline RGE_Master_Static_Object* Type577890(RGE_Action_Object* o) { return o->master_08; }
 #endif
 
 // Local view of a Get_410F20 result for the class tests of 0x577A90/0x577B30.

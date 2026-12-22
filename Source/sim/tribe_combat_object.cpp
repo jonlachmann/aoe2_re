@@ -432,7 +432,7 @@ class T408200Call { public: void MoveTo_408200(int a1, int a2, int a3, int a4); 
 struct Tgt52E420 { char pad_00[0x5e]; short frames_5e; short icons_60; };
 #include "game/Master52E420.hpp"   // Master52E420
 struct OwnA2_52E420 { char pad_00[0x8c]; RGE_Game_World* world_8c; char pad_90[0xa2 - 0x90]; char fA2; };
-#define M52E420 ((Master52E420*)master_08)
+#define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 #undef M52E420
 

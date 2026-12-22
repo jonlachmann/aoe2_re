@@ -858,7 +858,7 @@ extern unsigned char g_740960;
 #include "sim/C_vt627094.hpp"
 
 #include "game/Master52E420.hpp"   // Master52E420
-#define M52E420 ((Master52E420*)master_08)
+#define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 #undef M52E420
 
 #include "sim/C_vt627428.hpp"

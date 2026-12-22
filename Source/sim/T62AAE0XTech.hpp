@@ -2,4 +2,4 @@
 // one definition, included where each file had its first copy).
 #pragma once
 
-struct T62AAE0XTech { char pad_00[0x5a]; char on_5a; char pad_5b[0x180 - 0x5b]; short w180; };
+#include "sim/C_vt62B0A8.hpp"   // folded: Master52E420, T62AAE0XTech

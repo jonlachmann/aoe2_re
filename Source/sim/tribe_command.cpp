@@ -1117,8 +1117,8 @@ void TRIBE_Command::Do119_58CBB0(unsigned char* c)
     T62AAE0XObj* o = world_4x->Get_5EA420(PI(4));
     if (!o)
         return;
-    T62AAE0XTech* t = o->owner_c->techs_74[PS(8)];
-    if (o->state_48 == 2 && t && t->on_5a && t->w180 == o->type_8->id_10) {
+    TRIBE_Master_Building_Object* t = o->owner_c->techs_74[PS(8)];
+    if (o->state_48 == 2 && t && t->enabled_5a && t->train_location_180 == o->type_8->id_10) {
         if (PS(0xa) > 0)
             o->AddCarried_530AD0(PS(8), PS(0xa));
         else

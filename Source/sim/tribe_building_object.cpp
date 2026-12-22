@@ -686,7 +686,7 @@ public:
 };
 #include "game/Master52E420.hpp"   // Master52E420
 class List52E420 { public: char pad_00[8]; int f8; void Clear_4058C0(); char Purge_546180(); };
-#define M52E420 ((Master52E420*)master_08)
+#define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 static inline int Cnt52E420(T49AD80List* l) { if (!l) return 0; return l->count_4; }
 #undef M52E420
 
@@ -1574,7 +1574,7 @@ void TRIBE_Building_Object::Relink_52E380()
 #endif
 }
 
-#define M52E420 ((Master52E420*)master_08)
+#define M52E420 ((TRIBE_Master_Building_Object*)master_08)
 MATCH_FUNC(0x52E420)
 char TRIBE_Building_Object::Update_52E420()
 {
@@ -1587,23 +1587,23 @@ char TRIBE_Building_Object::Update_52E420()
         }
         return 0;
     }
-    if (M52E420->class_16 == 0x1b || M52E420->f10 == 0x46) {
+    if (M52E420->cls_16 == 0x1b || M52E420->id_10 == 0x46) {
         if (object_state_48 == 0) {
-            short build = M52E420->build_17e;
+            short build = M52E420->train_time_17e;
             if (build > 0 && sprite_list_18 && sprite_10) {
                 short frames = sprite_10->count_5e;
                 short f = (unsigned char)(int)(frames * build_218 / build);
                 if (f < frames && f != ((Spr52E420*)sprite_list_18)->Frame_04(sprite_10)) {
                     ((Spr52E420*)sprite_list_18)->SetFrame_1C(sprite_10, f);
-                    int x0 = (int)(world_x_38 - M52E420->f34 - g_61c598);
-                    int y0 = (int)(world_y_3c - M52E420->f38 - g_61c598);
-                    int x1 = (int)(M52E420->f34 + world_x_38);
-                    int y1 = (int)(M52E420->f38 + world_y_3c);
+                    int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_61c598);
+                    int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_61c598);
+                    int x1 = (int)(M52E420->radius_x_34 + world_x_38);
+                    int y1 = (int)(M52E420->radius_y_38 + world_y_3c);
                     owner_0c->world_8c->map_34->Fill_47C740(x0, y0, x1, y1, 0);
                 }
             }
         }
-        if (M52E420->build_17e <= build_218)
+        if (M52E420->train_time_17e <= build_218)
             this->SetState_52AC50(2);
         return this->Update_5336C0();
     }
@@ -1612,26 +1612,26 @@ char TRIBE_Building_Object::Update_52E420()
     for (int i = 0; i < 4; i++)
         if (table[i] && (unsigned char)((TRIBE_Building_Object*)table[i])->object_state_48 >= 7)
             table[i] = 0;
-    if (M52E420->class_16 == 0x27)
+    if (M52E420->cls_16 == 0x27)
         this->M_531BF0();
     switch ((unsigned char)object_state_48) {
     case 0: {
-        short build = M52E420->build_17e;
+        short build = M52E420->train_time_17e;
         if (build > 0) {
-            if (M52E420->class_16 == 0x1b) {
+            if (M52E420->cls_16 == 0x1b) {
                 if (sprite_list_18 && sprite_10) {
                     short frames = sprite_10->count_5e;
                     short f = (unsigned char)(int)(frames * build_218 / build);
                     if (f < frames && f != ((Spr52E420*)sprite_list_18)->Frame_04(sprite_10)) {
                         ((Spr52E420*)sprite_list_18)->SetFrame_1C(sprite_10, f);
-                        int x0 = (int)(world_x_38 - M52E420->f34 - g_61c598);
-                        int y0 = (int)(world_y_3c - M52E420->f38 - g_61c598);
-                        int x1 = (int)(M52E420->f34 + world_x_38);
-                        int y1 = (int)(M52E420->f38 + world_y_3c);
+                        int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_61c598);
+                        int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_61c598);
+                        int x1 = (int)(M52E420->radius_x_34 + world_x_38);
+                        int y1 = (int)(M52E420->radius_y_38 + world_y_3c);
                         owner_0c->world_8c->map_34->Fill_47C740(x0, y0, x1, y1, 0);
                     }
                 }
-            } else if (M52E420->f10 == 0x32) {
+            } else if (M52E420->id_10 == 0x32) {
                 unsigned char n = (unsigned char)(int)(build_218 * 3.0f / build);
                 if (n > 2)
                     n = 2;
@@ -1641,21 +1641,21 @@ char TRIBE_Building_Object::Update_52E420()
                 unsigned char n = (unsigned char)(int)(icons * build_218 / build);
                 if ((short)n < icons && n != facet_35) {
                     facet_35 = n;
-                    int x0 = (int)(world_x_38 - M52E420->f34 - g_61c598);
-                    int y0 = (int)(world_y_3c - M52E420->f38 - g_61c598);
-                    int x1 = (int)(M52E420->f34 + world_x_38);
-                    int y1 = (int)(M52E420->f38 + world_y_3c);
+                    int x0 = (int)(world_x_38 - M52E420->radius_x_34 - g_61c598);
+                    int y0 = (int)(world_y_3c - M52E420->radius_y_38 - g_61c598);
+                    int x1 = (int)(M52E420->radius_x_34 + world_x_38);
+                    int y1 = (int)(M52E420->radius_y_38 + world_y_3c);
                     owner_0c->world_8c->map_34->Fill_47C740(x0, y0, x1, y1, 0);
                 }
             }
         }
-        if (M52E420->build_17e <= build_218)
+        if (M52E420->train_time_17e <= build_218)
             this->SetState_52AC50(2);
         break;
     }
     case 2: {
         int k;
-        if (M52E420->hp_2a * 0.2f >= hp_30 && objects_24) {
+        if (M52E420->hit_points_2a * 0.2f >= hp_30 && objects_24) {
             for (k = objects_24->count_4 - 1; k >= 0; k--)
                 EjectUnit_530460(((RGE_Action_Object**)objects_24->data_0)[k], -1.0f, -1.0f);
             for (k = objects_24->count_4 - 1; k >= 0; k--) {
@@ -1669,7 +1669,7 @@ char TRIBE_Building_Object::Update_52E420()
             ((Ext52D630*)this)->f1d8 += ticks * 1000;
             if (field_68 > 0)
                 field_68--;
-            if (M52E420->f10 == 0x68 && !owner_0c->b_a2) {
+            if (M52E420->id_10 == 0x68 && !owner_0c->b_a2) {
                 float v = (float)(field_1F0 + field_1F4 * 2) * ticks * 0.25f;
                 owner_0C->Vt_78(3, v, 1);
                 owner_0C->Vt_78(0x64, v, 1);
@@ -1687,11 +1687,11 @@ char TRIBE_Building_Object::Update_52E420()
                 }
             }
             if (objects_24 && objects_24->count_4 > 0) {
-                int heal = M52E420->heal_204 > 0.0f ? 1 : 0;
+                int heal = M52E420->garrison_heal_rate_204 > 0.0f ? 1 : 0;
                 for (int j = 0; j < objects_24->count_4; j++) {
                     RGE_Action_Object* u = ((RGE_Action_Object**)objects_24->data_0)[j];
                     if (heal && u->master_08->hit_points_2a > u->hp_30)
-                        u->Heal_94(M52E420->heal_204);
+                        u->Heal_94(M52E420->garrison_heal_rate_204);
                 }
             }
         }
