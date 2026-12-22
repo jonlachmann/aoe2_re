@@ -1039,7 +1039,7 @@ void TEditPanel::Draw_4B4030()
                 r.bottom = field_144 + 1;
                 DrawTextExA(dc, text_100, -1, &r, formatFlags_148, 0);
                 SetTextColor(dc, field_114[1]);
-                DrawTextExA(dc, text_100, -1, (TRect*)&field_138, formatFlags_148, 0);
+                DrawTextExA(dc, text_100, -1, &field_138, formatFlags_148, 0);
                 SelectObject(dc, old);
                 SelectClipRgn(dc, 0);
                 render_area_20->ReleaseDC_45FEA0("pnl_edit::draw");

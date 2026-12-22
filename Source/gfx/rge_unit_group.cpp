@@ -2462,12 +2462,12 @@ int RGE_Unit_Group::M_46DEF0(RGE_Action_Object* t, float x, float z, float r, in
         }
     }
     p->ComputeLength_4A70C0();
-    ((TUGA8_46DEF0*)orders_A8)->Reset_4A6990();
+    orders_A8->Reset_4A6990();
     if (t)
         ((TUGA8_46DEF0*)orders_A8)->Add_4A6AC0(p, r, t->id_04);
     else
         ((TUGA8_46DEF0*)orders_A8)->Add_4A6AC0(p, r, -1);
-    ((TUGA8_46DEF0*)orders_A8)->kind_0c = 2;
+    orders_A8->field_0c = 2;
     HaltMembers_470D00();
     pos_354[0] = x;
     order_33C = 1;

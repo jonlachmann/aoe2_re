@@ -34,7 +34,8 @@ struct ProgInfo {
     short month_880;              // +0x880 build date
     short day_882;                // +0x882
     short year_884;               // +0x884
-    char pad_886[0x88C - 0x886];
+    char pad_886[0x888 - 0x886];
+    int field_888;                // +0x888 (0x4D70C0 copies it to the game screen's +0x1204)
     int field_88c;                // +0x88C
     int field_890;                // +0x890
     int field_894;                // +0x894

@@ -1513,7 +1513,7 @@ void RGE_Static_Object::UpdateDamage_529870()
                                         + (world_x_38 - (short)world_x_38);
                                     float ay = rand_5FCA45() * master_08->radius_y_38 * (2.0f / 32767.0f) - master_08->radius_y_38
                                         + (world_y_3c - (short)world_y_3c);
-                                    ((T627094Map*)owner_0c->world_8c->map_34)->ToScreen_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
+                                    owner_0c->world_8c->map_34->ToScreen_482270(&sx, &sy, ax, ay, world_z_40, 0, 0);
                                     sprite_list_18->Add_41A760(((T627094DamageGfx*)(S4781E0Entry*)master_08->damage_graphics_9c)[newIdx].field_00, 0x5a, sx, sy, 0);
                                 }
                                 break;
@@ -2805,7 +2805,7 @@ MATCH_FUNC(0x52C130)
 void RGE_Static_Object::Set_52C130()
 {
     RGE_Master_Static_Object* u = master_08;
-    ((T627094Map*)owner_0c->world_8c->map_34)->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
+    owner_0c->world_8c->map_34->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
         (int)(world_y_3c - u->radius_y_38) - (int)u->height_3c - 1,
         (int)(u->radius_x_34 + world_x_38), (int)(u->radius_y_38 + world_y_3c), 0);
 }

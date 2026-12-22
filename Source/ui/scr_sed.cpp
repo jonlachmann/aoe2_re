@@ -1474,35 +1474,9 @@ extern int g_740680;
 extern unsigned char g_6645d8;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
-struct G4D70Player { char pad_00[0x9c]; int f_9c; };
 
-class A4D70 {                     // the game object g_game_6645c4 as seen here
-public:
-    virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c();
-    virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
-    virtual char* GetString_20(int id);
-    void* Entry_41F6A0(int index);
-    int Sound_41F6E0(int i);
-    G4D70Player* CurrentPlayer_41F840();
-    void Set9D0_421B60(unsigned char v);
-    char pad_04[0x24 - 4];
-    char* f_24;                   // +0x24
-    char pad_28[0x6c - 0x28];
-    int f_6c;                     // +0x6C
-    char pad_70[0x41c - 0x70];
-    RGE_Game_World* f_41c;            // +0x41C
-    char pad_420[0x914 - 0x420];
-    int f_914;                    // +0x914
-    char pad_918[0xb48 - 0x918];
-    int f_b48;                    // +0xB48
-    char pad_b4c[0x10a0 - 0xb4c];
-    int f_10a0;                   // +0x10A0
-    char pad_10a4[0x1c8c - 0x10a4];
-    int f_1c8c;                   // +0x1C8C
-};
 
-#define APP4D70 ((A4D70*)g_game_6645c4)
-#define PLAYER4D70 (APP4D70->CurrentPlayer_41F840())
+#define PLAYER4D70 (g_game_6645c4->CurrentPlayer_41F840())
 
 #pragma intrinsic(memset)
 #endif
@@ -9700,7 +9674,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
     }
     for (i = 0; i < W519B40()->trig_298->Count_5C05A0(); i++)
     {
-        t = (TSedTrig*)W519B40()->trig_298->Get_5C06B0(i);
+        t = W519B40()->trig_298->Get_5C06B0(i);
         if (!t)
             continue;
         text[0] = 0;
@@ -9758,7 +9732,7 @@ int TRIBE_Screen_Sed::DumpTriggers_51A120()
 // the three exits (12 combinations): no change.
 // wave 6 2026-12-21: the natural chain (abe0 arm first) with all 2^3 return/goto spellings of the three
 // exits and SymPad +0..23 extra enumerators: best 11 (the two inline `return 0` epilogues merge).
-enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7, kSymPad51A2E0_8, kSymPad51A2E0_9, kSymPad51A2E0_10, kSymPad51A2E0_11, kSymPad51A2E0_12, kSymPad51A2E0_13 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 14 after T627094Shape left sim/C_vt627094.hpp, runs 6, 13-15, 36, 53, 55; 12 after tu_prune.py dropped the TU's unused copies, runs 1, 4, 11-13, 22, 31, 33, 41; 60 after the IAT-slot pointers moved to crt/win32_imports.hpp, runs 6, 15, 17, 25, 48-49, 52, 59-61; 4 after g_saved_game_list_66450c's local declaration left, runs 3-4, 11, 13, 34, 51, 53, 60; 14 after the chat-log view T4DCB10Snd left the TU, runs 6, 13-15, 36, 53, 55; 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
+enum { kSymPad51A2E0_0, kSymPad51A2E0_1, kSymPad51A2E0_2, kSymPad51A2E0_3, kSymPad51A2E0_4, kSymPad51A2E0_5, kSymPad51A2E0_6, kSymPad51A2E0_7 };   // keeps 0x51A2E0 at its best C1 symbol numbering (structure pass 4: 14 after T627094Shape left sim/C_vt627094.hpp, runs 6, 13-15, 36, 53, 55; 12 after tu_prune.py dropped the TU's unused copies, runs 1, 4, 11-13, 22, 31, 33, 41; 60 after the IAT-slot pointers moved to crt/win32_imports.hpp, runs 6, 15, 17, 25, 48-49, 52, 59-61; 4 after g_saved_game_list_66450c's local declaration left, runs 3-4, 11, 13, 34, 51, 53, 60; 14 after the chat-log view T4DCB10Snd left the TU, runs 6, 13-15, 36, 53, 55; 5 after crt/crt_callees.hpp replaced the CRT prototypes, runs 4-6, 15, 24, 26, 34, 57-58, 61; 30 after crt/win32_imports.hpp replaced its prototypes, runs 5, 7, 22, 29-31; 46 after globals.hpp entered the TU; wave 6 2026-12-21: 10 after 0x50A8A0's `v5` local; 91 instructions; wave 5 2026-12-21: 11 (also 19) after 0x511830's index loop and 0x50A8A0's two accessors; wave 4 2026-12-21: 5 (also 0, 14, 16, 17) without the pad1..pad3 locals; wave 3 2026-12-21: 7 (also 6, 13, 14, 18, 21, 22) after W5064B0(), 8 after W50A8A0(), before that 5 (also 4, 11, 12, 14, 15, 20, 23, 25, 32, 36, 37, 40) after 0x51A120's function-scope t/j/i; wave 2 2026-12-21: 21 after the named call results of 0x518C20/0x507F10 added ten names, also 2/3/9/10/12/13/18/23/30) after the type-cleanup header edits (batch 9: 25, 26, 29, 30 give 91; batch 7: 20, 24, 25 or 32 enumerators give 91; batch 4: 9/10 or 26..29; docs/type_consolidation.md)
 WIP_FUNC(0x51A2E0)
 int TRIBE_Screen_Sed::ExportStrings_51A2E0()
 {

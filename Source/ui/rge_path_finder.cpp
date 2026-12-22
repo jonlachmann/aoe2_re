@@ -368,7 +368,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
     RGE_Master_Static_Object** fp1 = &u->master_08;
     RGE_Static_Object* tobj = 0;
     if (target != -1)
-        tobj = ((RGE_Static_Object*)field_10->GetObject_5EA420(target));
+        tobj = field_10->GetObject_5EA420(target);
     int goalX = gx;
     int xhi = gx;
     int goalY = gy;
@@ -422,7 +422,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
     int i;
     if (u->group_id_78 == -1) {
         for (i = 0; i < u->id_list_count_60 && nids < 0xff; i++) {
-            RGE_Static_Object* o = ((RGE_Static_Object*)field_10->GetObject_5EA420(u->id_list_5c[i]));
+            RGE_Static_Object* o = field_10->GetObject_5EA420(u->id_list_5c[i]);
             if (o && o->id_04 != u->id_04 && (o->M_48E300() == 1 || o->Moving_48F7F0() == 1)) {
                 ids[nids] = o->id_04;
                 nids++;

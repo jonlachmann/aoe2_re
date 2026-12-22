@@ -1050,7 +1050,7 @@ int TSavedGameList::FreeSlot_439980(char* out)
             sub_5FCE14(path, g_str_s_tempsave_d_mgs_651114, "c:\\", i);
         else
             sub_5FCE14(path, g_str_s_tempsave_d_mgs_651114, Dir_439610(), i);
-        void* h = FindFirstFileA(path, (WIN32_FIND_DATAA_439030*)&fd);
+        void* h = FindFirstFileA(path, &fd);
         if (h == (void*)-1)
             break;
                 if (t == 0)

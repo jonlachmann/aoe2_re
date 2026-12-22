@@ -1164,7 +1164,7 @@ copy:
             }
         }
         int t = (int)timeGetTime();
-        int r = SliceStyleRuns_4BA6E0((char*)a1, s, k, (int)a2, offset);
+        int r = SliceStyleRuns_4BA6E0(a1, s, k, (int)a2, offset);
         g_73F360 += (int)timeGetTime() - t;
         if (a3)
         {
@@ -1188,7 +1188,7 @@ copy:
         }
     }
     int t = (int)timeGetTime();
-    int r = SliceStyleRuns_4BA6E0((char*)a1, s, n, (int)a2, offset);
+    int r = SliceStyleRuns_4BA6E0(a1, s, n, (int)a2, offset);
     g_73F360 += (int)timeGetTime() - t;
     if (a3)
         ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);

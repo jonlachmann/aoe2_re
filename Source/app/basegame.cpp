@@ -3168,7 +3168,7 @@ T41CB00Saved* RGE_Base_Game::LoadGame_41CB00(char* name, int a2)
     int fd;
     sub_5FCE14(path, (char*)0x64d6a4, progInfo_24->dir_d44, name);
     if (a2)
-        fd = ((T41CC10List*)playerProfile_1C)->OpenScenario_465070();
+        fd = playerProfile_1C->OpenScenario_465070();
     else {
         if (!name)
             return 0;
@@ -3203,7 +3203,7 @@ void* RGE_Base_Game::M_41CC10(char* name, int a2)
     int fd;
     sub_5FCE14(path, (char*)0x64d6a4, progInfo_24->dir_d44, name);
     if (a2)
-        fd = ((T41CC10List*)playerProfile_1C)->OpenScenario_465070();
+        fd = playerProfile_1C->OpenScenario_465070();
     else {
         if (!name)
             return 0;
@@ -4502,7 +4502,7 @@ void RGE_Base_Game::Shutdown_41EB60()
     }
     ResetSounds();
     if (soundSystem_80) {
-        ((T41EB60Reg*)registry_1D4)->WriteInt_4BDF50(1, (const char*)0x64d844,
+        registry_1D4->WriteInt_4BDF50(1, (const char*)0x64d844,
                                            -((T41EB60Scr*)soundSystem_80)->Get_4A2060());
         T41EB60Scr* scr = (T41EB60Scr*)soundSystem_80;
         if (scr)
@@ -5033,7 +5033,7 @@ void RGE_Base_Game::M_41F920()
             g_61C284(0);
             g_61C288(hwnd_28, -0xc, 0);
         } else {
-            ((C_cluster_48B300*)mousePtr_1E8)->Disable_48B490();
+            mousePtr_1E8->Disable_48B490();
         }
         field_1f4 = 0;
     }
@@ -5055,12 +5055,12 @@ void RGE_Base_Game::M_41F980(int show)
         g_61C284(0);
         g_61C288(hwnd_28, -0xc, 0);
         if (field_1f4 != 0)
-            ((C_cluster_48B300*)mousePtr_1E8)->Enable_48B4F0();
+            mousePtr_1E8->Enable_48B4F0();
         else
-            ((C_cluster_48B300*)mousePtr_1E8)->Disable_48B490();
+            mousePtr_1E8->Disable_48B490();
         return;
     }
-    ((C_cluster_48B300*)mousePtr_1E8)->Disable_48B490();
+    mousePtr_1E8->Disable_48B490();
     if (field_1f4 != 0) {
         g_61C284(field_1fc);
         g_61C288(hwnd_28, -0xc, field_1fc);

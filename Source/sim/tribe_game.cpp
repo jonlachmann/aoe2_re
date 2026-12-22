@@ -3847,7 +3847,7 @@ fail:
     next:;
     }
     SelectPlayer_014(((C_cluster_42E2F0*)comm_1B0)->Get2C44_432060());
-    ((C_cluster_42E2F0*)g_comm_handler_664520)->M_432430();
+    g_comm_handler_664520->M_432430();
     g_75ff35 = 1;
     strcpy(buf, name);
     char* dot = mbschr_5FF4EC(buf, '.');
@@ -5818,7 +5818,7 @@ void TRIBE_Game::LobbyLaunch_5BB930(char restore)
         s.field_154 = 0;
         COMM_5BB930->field_15f0->Presets_434530(&s);
         ((Log5BB930b)sub_4378C0)(COMM_5BB930->field_160c, 8, "Attempting to load header %s", s.name_12);
-        int ok = ((TSavedGameList*)g_saved_game_list_66450c)->Load_439C90(&hdr, s.name_12);
+        int ok = g_saved_game_list_66450c->Load_439C90(&hdr, s.name_12);
         if (!hdr.field_14 || !ok) {
             ((Log5BB930c)sub_4378C0)(COMM_5BB930->field_160c, 8, "Failed: hi.valid %d, hi.validSaveGame %d, retval %d",
                 hdr.field_14, hdr.valid_18, ok);

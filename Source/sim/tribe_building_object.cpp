@@ -1486,7 +1486,7 @@ void TRIBE_Building_Object::Reset_52D170()
     if (actions_1B8)
         ((T52D170List*)actions_1B8)->Clear_4058C0();
     if (action_list_1bc)
-        ((T52D170List*)action_list_1bc)->Clear_4058C0();
+        action_list_1bc->Clear_4058C0();
     DrainCarried_531050();
     if (acts_1E8)
         acts_1E8->Clear_4058C0();
@@ -2784,7 +2784,7 @@ char TRIBE_Building_Object::Research_530A20(int tech, int a2)
 {
     T530A20Act* a = new T530A20Act(this, tech, a2);
     if (a) {
-        ((RGE_Action_List*)action_list_1bc)->Clear_4058C0();
+        action_list_1bc->Clear_4058C0();
         ((RGE_Action_List*)action_list_1bc)->Prepend_405F00(a);
         return 1;
     }

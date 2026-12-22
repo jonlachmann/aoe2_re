@@ -1830,7 +1830,7 @@ void TRIBE_World::InitPlayers_5C9900(TWorldPlayerSetup* setup)
                 players_4c[i] = (RGE_Player*)new TTribePlayer(this, entries_54[setup->civs[i - 1]], i,
                     setup->names[i - 1], setup->civs[i - 1], 0, 1, 0, 0, 0);
             } else {
-                if (!scripts && ((TTribeSimView*)sim_68)->obj_25c0->IsHost_42D490()) {
+                if (!scripts && sim_68->path_25c0->IsHost_42D490()) {
                     scripts = 1;
                     InitScripts_5C9A50();
                 }

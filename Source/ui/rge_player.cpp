@@ -1561,12 +1561,12 @@ void RGE_Player::SetPos_4ACA30(float x, float y, int force)
     view_y_16c = y;
     if (x < 0.0f)
         view_x_168 = 0.0f;
-    else if (x > (float)(((S622368Map34*)world_8c->map_34)->w_08 - 1))
-        view_x_168 = (float)(((S622368Map34*)world_8c->map_34)->w_08 - 1);
+    else if (x > (float)(world_8c->map_34->width - 1))
+        view_x_168 = (float)(world_8c->map_34->width - 1);
     if (y < 0.0f)
         view_y_16c = 0.0f;
-    else if (y > (float)(((S622368Map34*)world_8c->map_34)->h_0c - 1))
-        view_y_16c = (float)(((S622368Map34*)world_8c->map_34)->h_0c - 1);
+    else if (y > (float)(world_8c->map_34->height - 1))
+        view_y_16c = (float)(world_8c->map_34->height - 1);
 }
 
 #pragma function(memcpy)
@@ -2949,13 +2949,13 @@ void RGE_Player::ScrollTo_4AED80(float x, float y)
     scroll_end_x_17c = x;
     if (x < 0.0f)
         scroll_end_x_17c = 0;
-    if ((float)((S622368Map34*)world_8c->map_34)->w_08 <= scroll_end_x_17c)
-        scroll_end_x_17c = (float)((S622368Map34*)world_8c->map_34)->w_08 - 1.0f;
+    if ((float)world_8c->map_34->width <= scroll_end_x_17c)
+        scroll_end_x_17c = (float)world_8c->map_34->width - 1.0f;
     scroll_end_y_180 = y;
     if (y < 0.0f)
         scroll_end_y_180 = 0;
-    if ((float)((S622368Map34*)world_8c->map_34)->h_0c <= scroll_end_y_180)
-        scroll_end_y_180 = (float)((S622368Map34*)world_8c->map_34)->h_0c - 1.0f;
+    if ((float)world_8c->map_34->height <= scroll_end_y_180)
+        scroll_end_y_180 = (float)world_8c->map_34->height - 1.0f;
     scroll_elapsed_190 = 0;
     float dx = scroll_dx_174 = scroll_end_x_17c - view_x_168;
     float dy = scroll_dy_178 = scroll_end_y_180 - view_y_16c;

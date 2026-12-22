@@ -33,7 +33,7 @@ public:
 // Record returned by 0x41CB00 (defined where it is used, sim/C_vt62C1E0.cpp).
 class T41CB00Saved;
 // Object returned by 0x41F840 (current player); +0xA2 is its type byte.
-class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0xa2 - 0x74]; unsigned char field_a2; char pad_a3[0xa8 - 0xa3]; float* attrs_a8; char pad_ac[0x1a4 - 0xac]; int field_1a4; };
+class T41F840Player { public: char pad_00[0x70]; int field_70; char pad_74[0x9c - 0x74]; int player_id_9c; char pad_a0[0xa2 - 0xa0]; unsigned char field_a2; char pad_a3[0xa8 - 0xa3]; float* attrs_a8; char pad_ac[0x1a4 - 0xac]; int field_1a4; };
 
 // 32-byte per-slot timing record at +0x554 + 32*slot (0x41C800 accumulates,
 // 0x41C860 writes +0x14, 0x41C880/0x41C8A0/0x41C8C0 read).
@@ -56,6 +56,7 @@ class T4CD5C0;   // TU-local view in app/C_vt61DF78.cpp
 class T5E28B0;   // TU-local view in app/C_vt61DF78.cpp
 // engine: basegame / RGE_Base_Game (assert "basegame::setup_fonts" in slot +0xA4)
 class TDrawSystem;
+class TDrawArea;                 // gfx/TDrawArea.hpp
 class TRegistry;                 // ui/C_cluster_4BDE90.hpp
 // vtable 0x61DF78 (was C_vt61DF78)
 class RGE_Base_Game {
@@ -286,7 +287,8 @@ public:
     float field_108C;             // +0x108C user speed (0x41BC80 fstp, 0x421D10 fld)
     int field_1090;               // +0x1090
     unsigned char field_1094;     // +0x1094
-    unsigned char array_1095[0x10A4 - 0x1095]; // +0x1095 per-player bytes
+    unsigned char array_1095[0x10A0 - 0x1095]; // +0x1095 per-player bytes
+    TDrawArea* mapSaveArea_10A0;  // +0x10A0 diamond-map save area (0x422340 creates it)
     // sizeof == 0x10A4 (guest)
 
     // Base methods matched in sim/C_vt62C1E0.cpp / game/free_game.cpp.
