@@ -1891,15 +1891,18 @@ void RGE_Map::Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned char h)
 // edi. Logic and block layout follow the original.
 // WIP: 109 instructions differ (was 114; permute: reordered ur/up declarations, swapped n/ne/est init order; cleaned parens). Left: register roles/scheduling differences.
 // 2026-12-21 wave 5: dl/dr named offsets as in the matched 0x47DD60: 101 -> 97.
-WIP_FUNC(0x47E630)
+// 2026-12-22 wave 9: MATCH: the tile loop's `if (t->terrain == ter) continue;` as `if (t->terrain != ter) {..}`
+// (B8 contwrap: 97 -> 11; the wave 8 continue/wrap lesson), then ul, up, ur, dl, dr in the original's order
+// (11 -> 4) and the flag zeroing in the binary's store order nw, n, ne, est, se, s (4 -> 0).
+MATCH_FUNC(0x47E630)
 void RGE_Map::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char ter)
 {
     short w = (short)width;
     short ul = -1 - w;
+    short up = -w;
     short ur = 1 - w;
     short dl = w - 1;
     short dr = w + 1;
-    short up = -w;
     char changed;
     if (x0 < 0)
         x0 = 0;
@@ -1923,48 +1926,48 @@ void RGE_Map::GrowTerrain_47E630(int x0, int y0, int x1, int y1, unsigned char t
             for (int y = y0; y <= y1; y++) {
                 M6213Tile* t = &rows[y][x0];
                 for (int x = x0; x <= x1; t++, x++) {
-                    if (t->terrain == ter)
-                        continue;
-                    short n, s, wst, est, nw, ne, sw, se;
-                    nw = 0;
-                    est = 0;
-                    ne = 0;
-                    n = 0;
-                    se = 0;
-                    s = 0;
-                    sw = 0;
-                    wst = 0;
-                    if (y > 0 && t[up].terrain == ter) n = 1;
-                    if (y < height - 1 && t[w].terrain == ter) s = 1;
-                    if (x > 0 && t[-1].terrain == ter) wst = 1;
-                    if (x < width - 1 && t[1].terrain == ter) est = 1;
-                    if (pass == 1) {
-                        if (y > 0) {
-                            if (x > 0 && t[ul].terrain == ter) nw = 1;
-                            if (x < width - 1 && t[ur].terrain == ter) ne = 1;
+                    if (t->terrain != ter) {
+                        short n, s, wst, est, nw, ne, sw, se;
+                        nw = 0;
+                        n = 0;
+                        ne = 0;
+                        est = 0;
+                        se = 0;
+                        s = 0;
+                        sw = 0;
+                        wst = 0;
+                        if (y > 0 && t[up].terrain == ter) n = 1;
+                        if (y < height - 1 && t[w].terrain == ter) s = 1;
+                        if (x > 0 && t[-1].terrain == ter) wst = 1;
+                        if (x < width - 1 && t[1].terrain == ter) est = 1;
+                        if (pass == 1) {
+                            if (y > 0) {
+                                if (x > 0 && t[ul].terrain == ter) nw = 1;
+                                if (x < width - 1 && t[ur].terrain == ter) ne = 1;
+                            }
+                            if (y < height - 1) {
+                                if (x > 0 && t[dl].terrain == ter) sw = 1;
+                                if (x < width - 1 && t[dr].terrain == ter) se = 1;
+                            }
                         }
-                        if (y < height - 1) {
-                            if (x > 0 && t[dl].terrain == ter) sw = 1;
-                            if (x < width - 1 && t[dr].terrain == ter) se = 1;
+                        char f = 0;
+                        if (pass == 0) {
+                            if ((n && s) || (est && wst))
+                                f = 1;
+                        } else {
+                            if (nw && ((ne && !n) || (est && !ne) || (sw && !wst) || (s && !sw) || (se && !s && !est)))
+                                f = 1;
+                            if (ne && !f && ((nw && !n) || (wst && !nw) || (se && !est) || (s && !se) || (sw && !wst && !s)))
+                                f = 1;
+                            if (se && !f && ((ne && !est) || (n && !ne) || (sw && !s) || (wst && !sw) || (nw && !wst && !n)))
+                                f = 1;
+                            if (sw && !f && ((nw && !wst) || (n && !nw) || (se && !s) || (est && !se) || (ne && !est && !n)))
+                                f = 1;
                         }
-                    }
-                    char f = 0;
-                    if (pass == 0) {
-                        if ((n && s) || (est && wst))
-                            f = 1;
-                    } else {
-                        if (nw && ((ne && !n) || (est && !ne) || (sw && !wst) || (s && !sw) || (se && !s && !est)))
-                            f = 1;
-                        if (ne && !f && ((nw && !n) || (wst && !nw) || (se && !est) || (s && !se) || (sw && !wst && !s)))
-                            f = 1;
-                        if (se && !f && ((ne && !est) || (n && !ne) || (sw && !s) || (wst && !sw) || (nw && !wst && !n)))
-                            f = 1;
-                        if (sw && !f && ((nw && !wst) || (n && !nw) || (se && !s) || (est && !se) || (ne && !est && !n)))
-                            f = 1;
-                    }
-                    if (f) {
-                        SetTerrain_481AA0(world_8ee8, x, y, ter, 0, 0);
-                        changed = 1;
+                        if (f) {
+                            SetTerrain_481AA0(world_8ee8, x, y, ter, 0, 0);
+                            changed = 1;
+                        }
                     }
                 }
             }
