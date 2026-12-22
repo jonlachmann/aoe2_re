@@ -2820,7 +2820,9 @@
    "0x436D20",
    "0x436D50",
    "0x436DD0"
-  ]
+  ],
+  "path": "Source/game/rge_combat_object.cpp",
+  "path_name": "inferred: core vt:0x61E328 RGE_Combat_Object"
  },
  "TU049": {
   "kind": "game",

@@ -1135,57 +1135,6 @@ public:
     virtual void* V_1C(Owner531120* o, float x, float y, float z);
 };
 
-// 0x434FB0 — stance update of a target command: for a master with a negative
-// +0x144 row, call this's +0x33C slot with the order record and return; else
-// compute the rotated spawn position/radius from the master's +0x14C/+0x150/
-// +0x154/+0x34/+0x38/+0x134 vectors, spawn via the owner's +0x74 type entry
-// (+0x1C), hand it the counter/order (0x487C50), and report the target's
-// +0x170; when the master's +0x134 is positive and the target's player check
-// passes, report damage at 0x20F.
-MATCH_FUNC(0x434FB0)
-bool TRIBE_Building_Object::sub_434FB0(RGE_Static_Object* target, int a2)
-{
-    if (!target)
-        return false;
-    field_164 = field_164 + 1;
-    Master627428* m = (Master627428*)master_08;
-    short w = m->f144;
-    if (w >= 0) {
-        float c = cos(angle_B8);
-        float s = sin(angle_B8);
-        float x = (-s) * m->f14c + c * m->f150 + world_x_38;
-        float y = s * m->f150 + c * m->f14c + world_y_3c;
-        float z = m->f154 + world_z_40;
-        float b = m->f38;
-        float a = m->f34;
-        float sq = a * a + b * b;
-        float r = sqrt(sq);
-        float d = r + m->field_134 + g_61e690;
-        Owner531120* o = owner_0C;
-        Master627428* t = o->types_74[w];
-        if (!t)
-            return false;
-        void* ob = ((VtMFB0*)t)->V_1C(o, x, y, z);
-        if (!ob)
-            return false;
-        ((T434FB0Obj*)ob)->TargetObj_487C50(a2, target, d, field_164);
-        if (master_08->id_10 != 0x49
-            && master_08->id_10 != 0x22f)
-            this->M_407BF0(id_04, id_04, 0x200, 0x258, target->id_04, 0);
-        if (((Master627428*)master_08)->field_134 > g_61c598) {
-            if (target->owner_0C->F_48F970() == 1) {
-                short maxhp = target->master_08->hit_points_2a;
-                target->M_407BF0(id_04, target->id_04, 0x20f, id_04,
-                                          (int)target->hp_30, maxhp);
-                return true;
-            }
-        }
-    } else {
-        ((Vt531120*)this)->V_33C(target, a2, world_x_38, world_y_3c, world_z_40, 1.0f);
-    }
-    return true;
-}
-
 extern float g_61cca0;
 extern float g_61c584;
 extern int __cdecl sub_5FCA45();       // rand

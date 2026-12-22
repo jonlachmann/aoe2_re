@@ -18432,7 +18432,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4347D0",
@@ -18448,7 +18448,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4347F0",
@@ -18462,7 +18462,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434860",
@@ -18476,7 +18476,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434900",
@@ -18495,7 +18495,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434970",
@@ -18513,7 +18513,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4349F0",
@@ -18529,7 +18529,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434B20",
@@ -18545,7 +18545,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434BC0",
@@ -18563,7 +18563,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434BE0",
@@ -18580,7 +18580,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434BF0",
@@ -18597,7 +18597,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434CB0",
@@ -18614,7 +18614,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x434FB0",
@@ -18631,7 +18631,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/sim/C_vt627428.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435170",
@@ -18648,7 +18648,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4354E0",
@@ -18665,7 +18665,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4355E0",
@@ -18682,7 +18682,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4356F0",
@@ -18701,7 +18701,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435810",
@@ -18720,7 +18720,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435830",
@@ -18734,7 +18734,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435840",
@@ -18751,7 +18751,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435900",
@@ -18770,7 +18770,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4359B0",
@@ -18789,7 +18789,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4359E0",
@@ -18808,7 +18808,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435A10",
@@ -18827,7 +18827,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435A50",
@@ -18844,7 +18844,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435AD0",
@@ -18860,7 +18860,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435DF0",
@@ -18877,7 +18877,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435E30",
@@ -18896,7 +18896,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x435EB0",
@@ -18913,7 +18913,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4360A0",
@@ -18932,7 +18932,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436220",
@@ -18949,7 +18949,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436240",
@@ -18968,7 +18968,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436370",
@@ -18985,7 +18985,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4364F0",
@@ -19074,7 +19074,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436500",
@@ -19093,7 +19093,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436690",
@@ -19112,7 +19112,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4367C0",
@@ -19131,7 +19131,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436900",
@@ -19150,7 +19150,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x4369F0",
@@ -19169,7 +19169,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436AF0",
@@ -19188,7 +19188,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436B20",
@@ -19207,7 +19207,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436B40",
@@ -19226,7 +19226,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436B50",
@@ -19245,7 +19245,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436BA0",
@@ -19264,7 +19264,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436BE0",
@@ -19283,7 +19283,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436C50",
@@ -19302,7 +19302,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436C60",
@@ -19321,7 +19321,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436C70",
@@ -19340,7 +19340,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436CC0",
@@ -19359,7 +19359,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436CF0",
@@ -19378,7 +19378,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436D20",
@@ -19397,7 +19397,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436D50",
@@ -19415,7 +19415,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436DD0",
@@ -19434,7 +19434,7 @@
   "module": "game",
   "region": "game",
   "state": "matched",
-  "file": "Source/game/C_vt61E328.cpp"
+  "file": "Source/game/rge_combat_object.cpp"
  },
  {
   "address": "0x436E30",

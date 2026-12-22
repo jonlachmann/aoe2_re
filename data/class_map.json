@@ -4020,7 +4020,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407B80",
@@ -6978,13 +6978,13 @@
     "address": "0x4347D0",
     "name": "sub_4347D0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x434900",
     "name": "sub_434900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407E30",
@@ -7032,7 +7032,7 @@
     "address": "0x435AD0",
     "name": "sub_435AD0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x529870",
@@ -7050,7 +7050,7 @@
     "address": "0x434B20",
     "name": "sub_434B20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x529DB0",
@@ -7062,7 +7062,7 @@
     "address": "0x436D50",
     "name": "sub_436D50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D400",
@@ -7116,13 +7116,13 @@
     "address": "0x434BF0",
     "name": "sub_434BF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435DF0",
     "name": "sub_435DF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52AC50",
@@ -7158,13 +7158,13 @@
     "address": "0x4355E0",
     "name": "sub_4355E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4356F0",
     "name": "sub_4356F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E940",
@@ -7176,7 +7176,7 @@
     "address": "0x435810",
     "name": "sub_435810",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52B330",
@@ -7242,7 +7242,7 @@
     "address": "0x434BC0",
     "name": "sub_434BC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x408650",
@@ -7290,7 +7290,7 @@
     "address": "0x435A10",
     "name": "sub_435A10",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48CB90",
@@ -7314,7 +7314,7 @@
     "address": "0x435A50",
     "name": "sub_435A50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52AF30",
@@ -7356,7 +7356,7 @@
     "address": "0x436DD0",
     "name": "sub_436DD0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407B80",
@@ -7380,7 +7380,7 @@
     "address": "0x434BE0",
     "name": "sub_434BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C70",
@@ -7404,31 +7404,31 @@
     "address": "0x436B40",
     "name": "sub_436B40",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BA0",
     "name": "sub_436BA0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B50",
     "name": "sub_436B50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C50",
     "name": "sub_436C50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C60",
     "name": "sub_436C60",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D680",
@@ -7446,25 +7446,25 @@
     "address": "0x436C70",
     "name": "sub_436C70",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CC0",
     "name": "sub_436CC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CF0",
     "name": "sub_436CF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436D20",
     "name": "sub_436D20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E330",
@@ -7530,43 +7530,43 @@
     "address": "0x435E30",
     "name": "sub_435E30",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435EB0",
     "name": "sub_435EB0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436370",
     "name": "sub_436370",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436240",
     "name": "sub_436240",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436220",
     "name": "sub_436220",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C00",
@@ -7578,7 +7578,7 @@
     "address": "0x436500",
     "name": "sub_436500",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C00",
@@ -7608,37 +7608,37 @@
     "address": "0x436690",
     "name": "sub_436690",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4369F0",
     "name": "sub_4369F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436900",
     "name": "sub_436900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436AF0",
     "name": "sub_436AF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B20",
     "name": "sub_436B20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D820",
@@ -7812,7 +7812,7 @@
     "address": "0x4349F0",
     "name": "sub_4349F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x526E10",
@@ -8202,61 +8202,61 @@
     "address": "0x434CB0",
     "name": "sub_434CB0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435170",
     "name": "sub_435170",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x434FB0",
     "name": "sub_434FB0",
     "state": "matched",
-    "file": "Source/sim/C_vt627428.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4354E0",
     "name": "sub_4354E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435840",
     "name": "sub_435840",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435900",
     "name": "sub_435900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359B0",
     "name": "sub_4359B0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359E0",
     "name": "sub_4359E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BE0",
     "name": "sub_436BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x434970",
     "name": "sub_434970",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    }
   ],
   "extra_methods": []
@@ -8526,25 +8526,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -8943,25 +8943,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -9492,25 +9492,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -10049,25 +10049,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -10598,25 +10598,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -11155,25 +11155,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x44B920",
@@ -11712,25 +11712,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -12281,25 +12281,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -12830,25 +12830,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -13387,25 +13387,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -13944,25 +13944,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -14501,25 +14501,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x44ECF0",
@@ -15050,25 +15050,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x44F170",
@@ -15608,7 +15608,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x45B540",
@@ -15620,13 +15620,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x451860",
@@ -16181,25 +16181,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -16568,7 +16568,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x45BDC0",
@@ -16580,13 +16580,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -19833,7 +19833,7 @@
     "address": "0x434900",
     "name": "sub_434900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x487A30",
@@ -19911,7 +19911,7 @@
     "address": "0x436D50",
     "name": "sub_436D50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x488000",
@@ -19965,13 +19965,13 @@
     "address": "0x434BF0",
     "name": "sub_434BF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435DF0",
     "name": "sub_435DF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52AC50",
@@ -20007,13 +20007,13 @@
     "address": "0x4355E0",
     "name": "sub_4355E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4356F0",
     "name": "sub_4356F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E940",
@@ -20025,7 +20025,7 @@
     "address": "0x435810",
     "name": "sub_435810",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52B330",
@@ -20091,7 +20091,7 @@
     "address": "0x434BC0",
     "name": "sub_434BC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x408650",
@@ -20139,7 +20139,7 @@
     "address": "0x435A10",
     "name": "sub_435A10",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48CB90",
@@ -20163,7 +20163,7 @@
     "address": "0x435A50",
     "name": "sub_435A50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52AF30",
@@ -20205,7 +20205,7 @@
     "address": "0x436DD0",
     "name": "sub_436DD0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407B80",
@@ -20229,7 +20229,7 @@
     "address": "0x434BE0",
     "name": "sub_434BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C70",
@@ -20253,31 +20253,31 @@
     "address": "0x436B40",
     "name": "sub_436B40",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BA0",
     "name": "sub_436BA0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B50",
     "name": "sub_436B50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C50",
     "name": "sub_436C50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C60",
     "name": "sub_436C60",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D680",
@@ -20295,25 +20295,25 @@
     "address": "0x436C70",
     "name": "sub_436C70",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CC0",
     "name": "sub_436CC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CF0",
     "name": "sub_436CF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436D20",
     "name": "sub_436D20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E330",
@@ -20379,43 +20379,43 @@
     "address": "0x435E30",
     "name": "sub_435E30",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435EB0",
     "name": "sub_435EB0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436370",
     "name": "sub_436370",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436240",
     "name": "sub_436240",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436220",
     "name": "sub_436220",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C00",
@@ -20427,7 +20427,7 @@
     "address": "0x436500",
     "name": "sub_436500",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C00",
@@ -20457,37 +20457,37 @@
     "address": "0x436690",
     "name": "sub_436690",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4369F0",
     "name": "sub_4369F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436900",
     "name": "sub_436900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436AF0",
     "name": "sub_436AF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B20",
     "name": "sub_436B20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D820",
@@ -21051,55 +21051,55 @@
     "address": "0x434CB0",
     "name": "sub_434CB0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435170",
     "name": "sub_435170",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x434FB0",
     "name": "sub_434FB0",
     "state": "matched",
-    "file": "Source/sim/C_vt627428.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4354E0",
     "name": "sub_4354E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435840",
     "name": "sub_435840",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x435900",
     "name": "sub_435900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359B0",
     "name": "sub_4359B0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359E0",
     "name": "sub_4359E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BE0",
     "name": "sub_436BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x487A50",
@@ -22838,25 +22838,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -23219,25 +23219,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -24324,25 +24324,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4B0390",
@@ -24468,7 +24468,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A1BE0",
@@ -24717,25 +24717,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -25264,25 +25264,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4B17C0",
@@ -25660,25 +25660,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4B0390",
@@ -25804,7 +25804,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A1BE0",
@@ -26053,25 +26053,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4B4520",
@@ -26470,25 +26470,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -26929,25 +26929,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -27481,25 +27481,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407C40",
@@ -27876,25 +27876,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -28257,25 +28257,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -28646,25 +28646,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -29181,25 +29181,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -29568,25 +29568,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -29957,25 +29957,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -30410,25 +30410,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -31532,25 +31532,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -32006,25 +32006,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4D2DB0",
@@ -32558,25 +32558,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -33103,25 +33103,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -33648,25 +33648,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -34185,25 +34185,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4D64A0",
@@ -34737,25 +34737,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -35199,7 +35199,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4DC7B0",
@@ -35211,13 +35211,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4DC330",
@@ -35343,7 +35343,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4DD780",
@@ -35744,25 +35744,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -36281,25 +36281,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -36818,25 +36818,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -37355,7 +37355,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4EB080",
@@ -37367,13 +37367,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -37892,7 +37892,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4F1F50",
@@ -37904,13 +37904,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -38451,25 +38451,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -38988,7 +38988,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4EB080",
@@ -39000,13 +39000,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -39525,7 +39525,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4F4420",
@@ -39543,7 +39543,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -40098,7 +40098,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4F9AE0",
@@ -40116,7 +40116,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -40671,25 +40671,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -41208,25 +41208,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -41753,25 +41753,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x503310",
@@ -42299,25 +42299,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x504810",
@@ -42858,25 +42858,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -43404,25 +43404,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -43956,25 +43956,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -44493,7 +44493,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x51CA30",
@@ -44505,13 +44505,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -45030,7 +45030,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x51DFC0",
@@ -45042,13 +45042,13 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -45568,25 +45568,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -46113,25 +46113,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -47501,7 +47501,7 @@
     "address": "0x434900",
     "name": "sub_434900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52D170",
@@ -47681,7 +47681,7 @@
     "address": "0x4356F0",
     "name": "sub_4356F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52F850",
@@ -47693,7 +47693,7 @@
     "address": "0x435810",
     "name": "sub_435810",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52B330",
@@ -47807,7 +47807,7 @@
     "address": "0x435A10",
     "name": "sub_435A10",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48CB90",
@@ -47873,7 +47873,7 @@
     "address": "0x436DD0",
     "name": "sub_436DD0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407B80",
@@ -47921,31 +47921,31 @@
     "address": "0x436B40",
     "name": "sub_436B40",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BA0",
     "name": "sub_436BA0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B50",
     "name": "sub_436B50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C50",
     "name": "sub_436C50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C60",
     "name": "sub_436C60",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D680",
@@ -47963,25 +47963,25 @@
     "address": "0x436C70",
     "name": "sub_436C70",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CC0",
     "name": "sub_436CC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CF0",
     "name": "sub_436CF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436D20",
     "name": "sub_436D20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E330",
@@ -48047,13 +48047,13 @@
     "address": "0x435E30",
     "name": "sub_435E30",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x5382B0",
@@ -48071,7 +48071,7 @@
     "address": "0x436240",
     "name": "sub_436240",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x538470",
@@ -48083,7 +48083,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x5354D0",
@@ -48095,7 +48095,7 @@
     "address": "0x436500",
     "name": "sub_436500",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x535660",
@@ -48125,37 +48125,37 @@
     "address": "0x436690",
     "name": "sub_436690",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4369F0",
     "name": "sub_4369F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436900",
     "name": "sub_436900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436AF0",
     "name": "sub_436AF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B20",
     "name": "sub_436B20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D820",
@@ -48749,31 +48749,31 @@
     "address": "0x435900",
     "name": "sub_435900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359B0",
     "name": "sub_4359B0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359E0",
     "name": "sub_4359E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BE0",
     "name": "sub_436BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x434970",
     "name": "sub_434970",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52F300",
@@ -48899,7 +48899,7 @@
     "address": "0x434900",
     "name": "sub_434900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407E30",
@@ -48977,7 +48977,7 @@
     "address": "0x436D50",
     "name": "sub_436D50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D400",
@@ -49079,7 +49079,7 @@
     "address": "0x4356F0",
     "name": "sub_4356F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E940",
@@ -49091,7 +49091,7 @@
     "address": "0x435810",
     "name": "sub_435810",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52B330",
@@ -49157,7 +49157,7 @@
     "address": "0x434BC0",
     "name": "sub_434BC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x408650",
@@ -49205,7 +49205,7 @@
     "address": "0x435A10",
     "name": "sub_435A10",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48CB90",
@@ -49271,7 +49271,7 @@
     "address": "0x436DD0",
     "name": "sub_436DD0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x407B80",
@@ -49319,31 +49319,31 @@
     "address": "0x436B40",
     "name": "sub_436B40",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BA0",
     "name": "sub_436BA0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B50",
     "name": "sub_436B50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C50",
     "name": "sub_436C50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436C60",
     "name": "sub_436C60",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D680",
@@ -49361,25 +49361,25 @@
     "address": "0x436C70",
     "name": "sub_436C70",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CC0",
     "name": "sub_436CC0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436CF0",
     "name": "sub_436CF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436D20",
     "name": "sub_436D20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48E330",
@@ -49445,13 +49445,13 @@
     "address": "0x435E30",
     "name": "sub_435E30",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4360A0",
     "name": "sub_4360A0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x5382B0",
@@ -49469,7 +49469,7 @@
     "address": "0x436240",
     "name": "sub_436240",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x538470",
@@ -49481,7 +49481,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x5354D0",
@@ -49493,7 +49493,7 @@
     "address": "0x436500",
     "name": "sub_436500",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x535660",
@@ -49523,37 +49523,37 @@
     "address": "0x436690",
     "name": "sub_436690",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4367C0",
     "name": "sub_4367C0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4369F0",
     "name": "sub_4369F0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436900",
     "name": "sub_436900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436AF0",
     "name": "sub_436AF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436B20",
     "name": "sub_436B20",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x48D820",
@@ -50147,31 +50147,31 @@
     "address": "0x435900",
     "name": "sub_435900",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359B0",
     "name": "sub_4359B0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4359E0",
     "name": "sub_4359E0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x436BE0",
     "name": "sub_436BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x434970",
     "name": "sub_434970",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x533FC0",
@@ -61101,25 +61101,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A3370",
@@ -63752,25 +63752,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4B0390",
@@ -63896,7 +63896,7 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A1BE0",
@@ -64145,25 +64145,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -64534,25 +64534,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -64949,25 +64949,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -65338,25 +65338,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -65725,25 +65725,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -67290,25 +67290,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x5DE850",
@@ -67723,25 +67723,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -68698,25 +68698,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -69154,25 +69154,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x5DE850",
@@ -69595,25 +69595,25 @@
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4364F0",
     "name": "sub_4364F0",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x4A16C0",
@@ -70754,7 +70754,7 @@
     "address": "0x435DF0",
     "name": "sub_435DF0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    }
   ],
   "extra_methods": []
@@ -72374,7 +72374,7 @@
     "address": "0x435A10",
     "name": "sub_435A10",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    }
   ],
   "extra_methods": []
@@ -72940,7 +72940,7 @@
     "address": "0x435A50",
     "name": "sub_435A50",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x535440",
@@ -72966,7 +72966,7 @@
     "address": "0x436BE0",
     "name": "sub_436BE0",
     "state": "matched",
-    "file": "Source/game/C_vt61E328.cpp"
+    "file": "Source/game/rge_combat_object.cpp"
    },
    {
     "address": "0x52B460",

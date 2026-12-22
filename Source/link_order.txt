@@ -52,7 +52,7 @@ TU044  423670-423A70  low     Source/game/tlocaladdresslist.cpp  [inferred: core
 TU045  423A70-425490  low     Source/game/tcommandlog.cpp (edge functions left in place: 424BC0 C_cluster_424BC0.cpp, 424BE0 C_cluster_424BC0.cpp, 424C20 C_cluster_424BC0.cpp)  [inferred: core nv:0x423AC0 TCommandLog]
 TU046  425490-433550  low     Source/game/C_global_66451C.cpp(195), Source/game/C_cluster_42AEE0.cpp(8), Source/game/C_cluster_42A9F0.cpp(2), Source/game/C_global_669558.cpp(2), Source/game/C_cluster_4328E0.cpp(1), Source/game/free_game.cpp(1)  [current]
 TU047  433550-434740  low     Source/game/tlobbyhandler.cpp  [inferred: 12 of 14 functions are TLobbyHandler]
-TU048  434740-436E30  low     Source/game/C_vt61E328.cpp(51), Source/ui/C_TRIBE_Screen_Options.cpp(1), Source/sim/C_vt627428.cpp(1)  [current]
+TU048  434740-436E30  low     Source/game/rge_combat_object.cpp  [inferred: core vt:0x61E328 RGE_Combat_Object]
 TU049  436E30-437100  low     Source/game/tu_436E30.cpp  [placeholder]
 TU050  437100-4378D0  low     Source/game/tcommandqueue.cpp (edge functions left in place: 4378C0 C_pnl_edit.cpp)  [inferred: core nv:0x437740 TCommandQueue]
 TU051  4378D0-438120  low     Source/game/tu_4378D0.cpp (edge functions left in place: 4378D0 C_cluster_4378D0.cpp, 437950 C_cluster_4378D0.cpp, 437960 C_cluster_4378D0.cpp, 437970 C_cluster_4378D0.cpp, 437990 C_cluster_4378D0.cpp, 4379E0 C_vt6251E4.cpp, 437A40 C_cluster_4378D0.cpp, 437A70 C_cluster_4378D0.cpp, 437AA0 C_cluster_4378D0.cpp, 437AD0 C_cluster_4378D0.cpp)  [placeholder]

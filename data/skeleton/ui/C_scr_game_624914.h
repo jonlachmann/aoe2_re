@@ -34,10 +34,10 @@ public:
     virtual void slot_021();  // slot +0x054: sub_4DB5A0 [matched] — Source/ui/C_scr_game.cpp
     virtual void slot_022();  // slot +0x058: sub_4A1500 [wip] — Source/ui/tpanel.cpp
     virtual void slot_023();  // slot +0x05C: sub_4A15B0 [wip] — Source/ui/tpanel.cpp
-    virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_024();  // slot +0x060: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_025();  // slot +0x064: sub_4DC7B0 [matched] — Source/ui/C_scr_game.cpp
-    virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
+    virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_028();  // slot +0x070: sub_4DC330 [matched] — Source/ui/C_scr_game.cpp
     virtual void slot_029();  // slot +0x074: sub_4A6570 [matched] — Source/ui/panel_ez.cpp
     virtual void slot_030();  // slot +0x078: sub_4DC3A0 [matched] — Source/ui/C_scr_game.cpp
@@ -58,7 +58,7 @@ public:
     virtual void slot_045();  // slot +0x0B4: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_047();  // slot +0x0BC: sub_4DCBF0 [matched] — Source/ui/C_scr_game.cpp
-    virtual void slot_048();  // slot +0x0C0: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_048();  // slot +0x0C0: sub_4364F0 [matched] — Source/game/rge_combat_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_4DD780 [wip] — Source/ui/C_scr_game.cpp
     virtual void slot_050();  // slot +0x0C8: sub_4A22F0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_051();  // slot +0x0CC: sub_4A1D10 [matched] — Source/ui/tpanel.cpp
