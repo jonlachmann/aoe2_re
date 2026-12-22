@@ -3747,3 +3747,41 @@ force over which variable each loop uses or the order of independent increments.
   to blk 29; dupobj over the 19 TUs (only matched bodies); goto from case 12's null-target arm into case 10's
   SetState(3) copy in 0x543ED0 (7..16); base/f20 locals and k spellings in 0x5F3740 (17, and they break a later
   MATCH in the VC5 TU); inline call helpers for 0x45BFD0's Latency/GetMe/timeGetTime ($T ranges: 2).
+- (agent B: tu_551480, xaudio_kernels, tribe_combat_object, tribeconstructionaimodule, C_scr_game, stat_obj,
+  tribetacticalaimodule, tzonemapdata, tu_445850, tsound_driver and small ui/sim TUs) **A guard-then-tail-call
+  as a ternary return moves a priority by the join (0x5539E0 and its twin 0x553A80, 4 -> MATCH).** Both had
+  `if (!s) return 0; EJ_Me552* g = g_ej_741f68; return (unsigned char)g->Can(t, 0, (float)s->f14, 1, 1, x);`,
+  where the named `g` was the wave-6 lever (one more range in the Can block lifts t over i) but pins the this-load
+  in ecx before the float slot's `push ecx` (the original loads ecx after it). `return s ? (unsigned char)
+  g_ej_741f68->Can(..) : 0;` with no `g` matched on the first compile: the select's join changes the block the
+  tail lives in, t gets the priority g used to add, and the this-load stays a temp. When a named local is
+  only there for its priority and costs a scheduling diff, try the guard as a ternary/select before helpers.
+- **`if (!match) continue;` -> `if (match) { rest }` fixed a frame-slot tie (0x550C70, 4 -> MATCH).** The last
+  diff was `this` and `obj` (refs=2 each) in swapped frame slots. reflog's walk showed obj reaching its second
+  reference (the CanPlace this-load in the inner loop) before `this` reached its second (the outer latch's
+  reload), and the tie in the slot list goes to whoever reaches its final count first. B8's cwgreedy found the
+  fix: wrapping the rest of the outer loop body after the type test in `if (type == u || type == -1) { .. }`
+  changes the walk order without changing a byte of code. Slot ties between same-count locals are worth a
+  contwrap/cwgreedy run even when no register differs.
+- **Tool pitfall (scratchpad/B9/t/elsewrap.py, fixed): an arm "ending in goto" is not an unconditional jump.**
+  The first version accepted `if (C) { ..; if (!V24(..)) goto place; }` as a jumping arm and wrapped the rest in
+  `else`, a logic change that scored 5 -> 3 on 0x5350A0. Check that the arm's last top-level statement is the
+  jump before moving code into an `else`.
+- **ralog's `only ebx+200 area@L` term is a lever of its own (0x52B110, diagnosis).** A `char` parameter live
+  across a call can only use bl, so every range coloured before it pays +100*w on ebx; that is what sends `o`
+  to ebp where the original has o = ebx, vis = ebp (prioscan's other fix: o 26 -> 24). An `int` copy of the
+  char (`int a = area; if (..) a = 0; .. if (!a)`, homed in area's slot) drops the term and gives the
+  original's roles at once (8 -> 5) but costs a movsx and dword store/test; a spelling that keeps the byte
+  in memory without the term is still open. Read the `terms:` lines of the rows that land wrong before
+  chasing priorities: a neighbour's "only" preference decides ties as much as the order does.
+- **Home store at the definition vs a conversion temp at the use (0x575F30, 0x536450; open).** In both the
+  original's int value lives in a register and is written to the stack only where an x87 `fimul`/`fild`
+  needs it (0x536450: into a temp slot shared with ay/angle), while ours stores the variable's home right
+  after its def (0x546CC0 is the mirror case: the original has the extra home store). Toy TUs
+  compiled with `c2.py raw stock`: a named local, a CSE'd field read, an inline accessor or an int-parameter inline helper all
+  give the store at the def; no spelling found yet that defers it. Worth one toy session before the next
+  wave touches these.
+- Sweeps over this pool (B8 cwgreedy/ifswap, D8 armswap, guardwrap, elsewrap, ternret over 44 WIPs; prioscan
+  on 19): the two levers above plus prioscan's known 0x52B110 `o` row; prioscan "closer" only for 0x534940
+  (the spawn loop's master_08 CSE temps 84 -> 118 give 35: target must lose ebp to them) and 0x4E03B0
+  (lagFrame 62 -> 51: 15).
