@@ -451,6 +451,26 @@ def tidy(lines):
     return out
 
 
+INCLUDE = re.compile(r'^(\s*#\s*include\s*)"([^"/]+)"')
+
+
+def fix_includes(lines, srcdir, destdir):
+    """A quoted include found next to its source (same directory) is spelled from Source/
+    when the line moves to another directory (VC6 looks in the including file's directory
+    and in /I Source only)."""
+    if os.path.abspath(srcdir) == os.path.abspath(destdir):
+        return lines
+    out = []
+    for l in lines:
+        m = INCLUDE.match(l)
+        if m and os.path.exists(os.path.join(srcdir, m.group(2))) \
+                and not os.path.exists(os.path.join(destdir, m.group(2))):
+            sub = os.path.relpath(srcdir, os.path.join(ROOT, 'Source'))
+            l = '%s"%s/%s"%s' % (m.group(1), sub, m.group(2), l[m.end():])
+        out.append(l)
+    return out
+
+
 def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
     """Returns (moved count, warnings)."""
     warn = []
@@ -487,21 +507,10 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
     pre = []
     moved = []
     seen = {}                                  # (cond key, normalized text) of emitted decl items
-    # CRT callees declared differently by two sources: the shared header replaces the local
-    # prototypes it covers (an overload set keeps the TUs' parameter lists apart)
-    crt = crt_header()
-    sigs = {}
-    for s, ch, mv in plan:
-        inside = set()
-        for _, a, b in ch:
-            inside.update(range(a, b + 1))
-        for kind, idx, key in decl_items(s, [k for k in range(len(s.lines)) if k not in inside]):
-            if kind == 'decl':
-                pr = proto_of(' '.join(s.code[k] for k in idx))
-                if pr and pr[0] in crt:
-                    sigs.setdefault(pr[0], set()).add(pr[1:])
-    clash = {n for n, v in sigs.items() if len(v) > 1}
-    used_header = False
+    # a prototype (name, parameter list) already emitted under the same or an enclosing
+    # condition is dropped: two sources declaring one callee, once extern "C" and once not
+    # (or with another spelling of the return type), contradict each other in one TU (C2732)
+    protos = {}
     for s, ch, mv in plan:
         inside = set()
         for _, a, b in ch:
@@ -524,7 +533,7 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
                     head += ['#pragma %s(%s)' % (st.intr[nm], nm) for nm in odd]
                     tail = ['#undef %s' % d for d in st.defs] + (['#pragma optimize("", on)'] if st.opts else []) \
                         + ['#pragma %s(%s)' % (default_intr(nm), nm) for nm in odd]
-                    body = wrap(s.lines[a:b + 1], st.key())
+                    body = wrap(fix_includes(s.lines[a:b + 1], os.path.dirname(s.path), os.path.dirname(destabs)), st.key())
                     moved.append((addrs[0], '\n'.join(head + body + tail)))
                 for kk in range(a, b + 1):
                     st.step(s, kk, True)
@@ -550,10 +559,17 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
                 out.append(l)
                 continue
             if kind == 'decl':
-                pr = proto_of(' '.join(s.code[k] for k in idx)) if clash else None
-                if pr and pr[0] in clash and crt[pr[0]].get(pr[3]) == pr[2]:
-                    used_header = True
-                    continue
+                pr = proto_of(' '.join(s.code[k] for k in idx))
+                if pr:
+                    prev = protos.get((pr[0], pr[3]))
+                    if prev and key[:len(prev[0])] == prev[0] and prev[1] != os.path.abspath(s.path):
+                        if prev[2] != pr[2]:
+                            warn.append('%s: %s(%s) declared returning %s and %s'
+                                        % (os.path.relpath(s.path, ROOT), pr[0], ', '.join(pr[3]), prev[2][0], pr[2][0]))
+                        else:
+                            continue
+                    elif not prev:
+                        protos[(pr[0], pr[3])] = (key, os.path.abspath(s.path), pr[2])
                 if not consumed and has_external_storage(s, idx):
                     warn.append('%s:%d: external definition stays in the source: %s'
                                 % (os.path.relpath(s.path, ROOT), idx[0] + 1, s.lines[idx[0]].strip()[:80]))
@@ -565,14 +581,11 @@ def move(dest, lo, hi, sources, banner=None, dry=False, quiet=False):
             out.extend(s.lines[k] for k in idx)
         if macros:
             out.append('#undef ' + '\n#undef '.join(macros))
-        pre.extend(out)
+        pre.extend(fix_includes(out, os.path.dirname(s.path), os.path.dirname(destabs)))
     moved.sort(key=lambda t: t[0])
     text = []
     if banner:
         text += banner
-    if used_header:
-        text += ['#include "%s"   // CRT callees the merged files declared differently' % CRT_HEADER]
-        warn.append('CRT prototypes unified through %s: %s' % (CRT_HEADER, ' '.join(sorted(clash))))
     text += tidy(pre)
     text += ['']
     for _, t in moved:
