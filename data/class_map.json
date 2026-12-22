@@ -70480,7 +70480,7 @@
     "address": "0x438EB0",
     "name": "sub_438EB0",
     "state": "matched",
-    "file": "Source/game/C_cluster_438ED0.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    },
    {
     "address": "0x439CB0",
@@ -73082,19 +73082,19 @@
     "address": "0x438A00",
     "name": "sub_438A00",
     "state": "matched",
-    "file": "Source/game/S438120.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    },
    {
     "address": "0x438B80",
     "name": "sub_438B80",
     "state": "matched",
-    "file": "Source/game/S438120.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    },
    {
     "address": "0x438C10",
     "name": "sub_438C10",
     "state": "matched",
-    "file": "Source/game/S438120.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    }
   ],
   "extra_methods": []
@@ -73114,13 +73114,13 @@
     "address": "0x438ED0",
     "name": "sub_438ED0",
     "state": "matched",
-    "file": "Source/game/C_cluster_438ED0.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    },
    {
     "address": "0x439950",
     "name": "sub_439950",
     "state": "matched",
-    "file": "Source/game/C_cluster_438ED0.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    }
   ],
   "extra_methods": []
@@ -73140,13 +73140,13 @@
     "address": "0x438F10",
     "name": "sub_438F10",
     "state": "matched",
-    "file": "Source/game/C_cluster_438F10.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    },
    {
     "address": "0x439030",
     "name": "sub_439030",
     "state": "wip",
-    "file": "Source/game/C_cluster_438F10.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    }
   ],
   "extra_methods": []
@@ -73166,13 +73166,13 @@
     "address": "0x439840",
     "name": "sub_439840",
     "state": "matched",
-    "file": "Source/game/C_cluster_438F10.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    },
    {
     "address": "0x439C90",
     "name": "sub_439C90",
     "state": "matched",
-    "file": "Source/game/C_cluster_439840.cpp"
+    "file": "Source/game/tcommspeedcontrol.cpp"
    }
   ],
   "extra_methods": []

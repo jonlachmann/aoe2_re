@@ -3065,7 +3065,9 @@
    "0x439AE0",
    "0x439BD0",
    "0x439C90"
-  ]
+  ],
+  "path": "Source/game/tcommspeedcontrol.cpp",
+  "path_name": "inferred: 26 of 49 functions are TCommSpeedControl"
  },
  "TU053": {
   "kind": "game",

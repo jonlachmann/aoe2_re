@@ -352,7 +352,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x439030": {
-  "file": "Source/game/C_cluster_438F10.cpp",
+  "file": "Source/game/tcommspeedcontrol.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "64-bit CSE / spill; 3 sessions",

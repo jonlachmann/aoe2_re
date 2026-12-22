@@ -56,7 +56,7 @@ TU048  434740-436E30  low     Source/game/C_vt61E328.cpp(51), Source/ui/C_TRIBE_
 TU049  436E30-437100  low     Source/game/tu_436E30.cpp  [placeholder]
 TU050  437100-4378D0  low     Source/game/tcommandqueue.cpp (edge functions left in place: 4378C0 C_pnl_edit.cpp)  [inferred: core nv:0x437740 TCommandQueue]
 TU051  4378D0-438120  low     Source/game/tu_4378D0.cpp (edge functions left in place: 4378D0 C_cluster_4378D0.cpp, 437950 C_cluster_4378D0.cpp, 437960 C_cluster_4378D0.cpp, 437970 C_cluster_4378D0.cpp, 437990 C_cluster_4378D0.cpp, 4379E0 C_vt6251E4.cpp, 437A40 C_cluster_4378D0.cpp, 437A70 C_cluster_4378D0.cpp, 437AA0 C_cluster_4378D0.cpp, 437AD0 C_cluster_4378D0.cpp)  [placeholder]
-TU052  438120-439CB0  low     Source/game/S438120.cpp(26), Source/game/C_cluster_438F10.cpp(18), Source/game/C_cluster_438ED0.cpp(3), Source/game/C_cluster_438A00.cpp(1), Source/game/C_cluster_439840.cpp(1)  [current]
+TU052  438120-439CB0  low     Source/game/tcommspeedcontrol.cpp  [inferred: 26 of 49 functions are TCommSpeedControl]
 TU053  439CB0-439F40  low     Source/game/tsyncchecker_439CB0.cpp  [inferred: 4 of 4 functions are TSyncChecker; TU054 holds more of the class]
 TU054  439F40-43A380  low     Source/game/tsyncchecker.cpp  [inferred: 9 of 9 functions are TSyncChecker]
 TU055  43A380-43E740  low     Source/game/rge_command.cpp  [inferred: core vt:0x61E8A0 RGE_Command]

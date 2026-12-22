@@ -6,7 +6,7 @@
 
 class C_cluster_438A00 {
 public:
-    void method_000();  // sub_438A00 [matched] — Source/game/S438120.cpp
-    void method_001();  // sub_438B80 [matched] — Source/game/S438120.cpp
-    void method_002();  // sub_438C10 [matched] — Source/game/S438120.cpp
+    void method_000();  // sub_438A00 [matched] — Source/game/tcommspeedcontrol.cpp
+    void method_001();  // sub_438B80 [matched] — Source/game/tcommspeedcontrol.cpp
+    void method_002();  // sub_438C10 [matched] — Source/game/tcommspeedcontrol.cpp
 };
