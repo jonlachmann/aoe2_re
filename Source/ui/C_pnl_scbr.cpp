@@ -1,7 +1,7 @@
 #include "C_pnl_scbr.hpp"
 #include "ui/T51E7F0Entry.hpp"
 
-extern int (__cdecl *g_61C3C8)();
+extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4B8730 — scrollbar constructor: run the base 0x4A0270 init, clear the
 // +0xF8..+0x15C state (intervals +0x160 = 100, +0x164 = 250 ms), set mode

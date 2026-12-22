@@ -374,7 +374,7 @@ int TRIBE_Screen_Multimedia::Set_501980(int a2, int a3, int a4, int a5, int a6)
 
 // sub_501AF0 (VA 0x501AF0, 0x15 bytes) - member: field_af4 <- global function
 // pointer 0x61C3C8's result.
-extern int (__cdecl *g_61C3C8)();
+extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 MATCH_FUNC(0x501AF0)
 void TRIBE_Screen_Multimedia::M_501AF0()

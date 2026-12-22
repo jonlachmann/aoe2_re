@@ -1,6 +1,6 @@
 #include "C_pnl_pic.hpp"
 
-extern int (__cdecl *g_61C3C8)();
+extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4A1160 — advance the +0xF0 state machine when the +0x6C subobject and
 // one-shot state are present, dispatching by the +0xF1 mode, then scan the
@@ -93,7 +93,7 @@ public:
     char Size_51EB40(int frame, int* w, int* h);   // 0x51EB40 frame size
 };
 #include "ui/T4A5920Ctl.hpp"
-extern int (__cdecl *g_61C3C8)();
+extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
 // 0x4B83D0 — release the owned +0x210/+0x214 objects when the +0x208 gate is
 // set, then clear all three.
