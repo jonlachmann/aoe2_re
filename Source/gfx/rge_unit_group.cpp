@@ -199,6 +199,13 @@ static inline float Z46B270(const Vector3& v) { return v.z; }
 // (block-scope hoist sweep); the permuter's i_s1/tmp1/tmp2 are still gains (203..229 without).
 // 2026-12-21 wave 6 (196 -> 170): ids_D8 in the Scan_48BAF0 arguments and the recs_DC store's base read
 // through inline accessors (accgreedy, two sites).
+// 2026-12-22 wave 7 (170 -> 52): undid the permuter's "kept for gain" edits that contradict the binary:
+// `3.0f * dir` (the original calls the same cdecl scalar*vector operator as the 5.0f line), no
+// tmp1/tmp2/tmp3 copies (both DrawLine blocks now byte-identical), SaveValues right after Refresh(1)
+// and the bit-9 clear after the relayout (the binary's order). `(float)fabs(..) > g` gives fcomp [g];
+// the bit-7 and bit-9 clears through `unsigned* f = &flags_FC` keep the original's reloads. Left: the
+// slot loop's i*0x30 offset IV is in ebp in the original (k in a slot), ours gives ebp to k; one `i`
+// for both loops (no i_s1) has the original's slot for i but costs 9.
 static inline int* Ids46B270(RGE_Unit_Group* p) { return p->ids_D8; }
 static inline TUGRec* Recs46B270(RGE_Unit_Group* p) { return p->recs_DC; }
 #endif
@@ -1294,15 +1301,12 @@ int RGE_Unit_Group::Update_46B270()
             if (g_66db5c) {
                 g_object_manager_66db74->Zero_49F240(6);
                 Vector3 e;
-                e = dir * 3.0f + *(Vector3*)pos_04;
-                float tmp2 = e.x;
-                g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp2, e.z, g_65e3c7, 6);
-                Vector3 tmp3 = 5.0f * dir_10 + *(Vector3*)pos_04;
-                e = tmp3;
-                float tmp1 = e.x;
-                g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], tmp1, e.z, g_65e3c8, 6);
+                e = 3.0f * dir + *(Vector3*)pos_04;
+                g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c7, 6);
+                e = 5.0f * dir_10 + *(Vector3*)pos_04;
+                g_object_manager_66db74->DrawLine_49F1C0(pos_04[0], pos_04[2], e.x, e.z, g_65e3c8, 6);
             }
-            if (fabs((&dir_10)->Angle(dir)) > g_620b10) {
+            if ((float)fabs((&dir_10)->Angle(dir)) > g_620b10) {
                 path_130.Clear_469AB0();
                 M_46D7B0(100.0f);
                 M_46C980(-1);
@@ -1326,7 +1330,7 @@ int RGE_Unit_Group::Update_46B270()
     }
     int oldCount = count_D0;
     Refresh_46CE10(1);
-    flags_FC &= ~g_620958[9];
+    ((C_cluster_46BF90*)this)->SaveValues_472930();
     if (form_F0)
         form_F0->MinRange_467EB0();
     int refill = 0;
@@ -1341,7 +1345,10 @@ int RGE_Unit_Group::Update_46B270()
     }
     if ((g_620958[7] & flags_FC) > 0 && (field_39C) > 6.0f) {
         relayout = 1;
-        flags_FC &= ~g_620958[7];
+        {
+            unsigned* f = &flags_FC;
+            *f &= ~g_620958[7];
+        }
         flags_FC &= ~g_620958[1];
     }
     if ((g_620958[1] & flags_FC) > 0 && field_39C > 6.0f && IsIdle_46E810(0) == 1) {
@@ -1365,7 +1372,10 @@ int RGE_Unit_Group::Update_46B270()
         form_F0->Refill_4677C0((TFormGroup*)this);
     else if (relayout == 1)
         M_46C980(-1);
-    ((C_cluster_46BF90*)this)->SaveValues_472930();
+    {
+        unsigned* f = &flags_FC;
+        *f &= ~g_620958[9];
+    }
     int i;
     RGE_Action_Object* u;
     TFormSlot* slots;
