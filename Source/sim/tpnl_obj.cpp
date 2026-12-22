@@ -188,7 +188,7 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 #ifndef MATCHED_NATIVE
 #include "globals.hpp"
 class T5A9040Color { public: char pad_0[4]; int index_4; };
-class T5A9040Plr { public: char pad_0[0x84]; O5AADPc* f84; char pad_88[0x158 - 0x88]; T5A9040Color* f158; };
+#include "ui/C_vt622368.hpp"   // folded: O5AADPe, T5A9040Plr
 #endif
 
 // 0x5A92C0 — slot +0xF8: stat row `row` (0..3) of the object panel: the
@@ -1065,9 +1065,9 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
             int p = g_game_6645c4->Get_422210(i);
             if (p <= 0 || p >= g_game_6645c4->world_41C->player_count_48)
                 continue;
-            T5A9040Plr* pl = (T5A9040Plr*)((O5AADWs*)g_game_6645c4->world_41C)->f4c[p];
+            RGE_Player* pl = g_game_6645c4->world_41C->players_4c[p];
             unsigned long color;
-            switch (pl->f158->index_4) {
+            switch (pl->color_table_158->type_04) {
             case 0: color = 0xff0000; break;
             case 1: color = 0x2139c6; break;
             case 2: color = 0xffff; break;
@@ -1082,7 +1082,7 @@ void TRIBE_Panel_Object::DrawScore_5A9040()
             strcpy(name, g_comm_handler_664520->PlayerName_42DB70(i));
             int ty = y + off;
             TextOutA(render_area_20->DC_38, x1, ty, name, strlen(name));
-            ((Sprintf524130a)sub_5FCE14)(name, "%d", pl->f84->Get_4A2060());
+            ((Sprintf524130a)sub_5FCE14)(name, "%d", ((O5AADPc*)pl->score_84)->Get_4A2060());
             SetRect(rect, x2, y + off, width_14 + x_0c - 3, ty + 0xe);
             DrawTextA(render_area_20->DC_38, name, -1, rect, 0x22);
             off += 0xe;
@@ -1783,8 +1783,8 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
     if (mode_864 == 2) {
         for (int i = 1; i < 9; i++) {
             int p = g_game_6645c4->Get_422210(i);
-            O5AADWs* ws;
-            if (p > 0 && f92c[p] != (ws = ((O5AADWs*)g_game_6645c4->world_41C), ws->f4c[p]->f84->Get_4A2060())) {
+            RGE_Game_World* ws;
+            if (p > 0 && f92c[p] != (ws = g_game_6645c4->world_41C, ((O5AADPc*)ws->players_4c[p]->score_84)->Get_4A2060())) {
                 if (!need_redraw_38)
                     SetRedraw_20(1);
                 Refresh_5AB490();
@@ -1972,7 +1972,7 @@ void TRIBE_Panel_Object::Refresh_5AB490()
         for (int i = 1; i < 9; i++) {
             int p = g_game_6645c4->Get_422210(i);
             if (p > 0 && p < g_game_6645c4->world_41C->player_count_48)
-                f92c[p] = ((O5AADWs*)g_game_6645c4->world_41C)->f4c[p]->f84->Get_4A2060();
+                f92c[p] = ((O5AADPc*)g_game_6645c4->world_41C->players_4c[p]->score_84)->Get_4A2060();
         }
         return;
     }

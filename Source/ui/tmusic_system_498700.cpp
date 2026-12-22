@@ -60,18 +60,18 @@ TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int
         break;
     case 2:
         sub_5FCE14(pad_00, g_str_s_s_midi_653314, g_game_6645c4->installDir_210,
-                   ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0xf4e);
+                   g_game_6645c4->progInfo_24->dir_f4e);
         break;
     case 3:
         sub_5FCE14(pad_00, g_str_s_s_64D854, g_game_6645c4->installDir_210,
-                   ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0x1362);
+                   g_game_6645c4->progInfo_24->dir_1362);
         break;
     case 4:
         sub_5FCE14(pad_00, g_str_s_s_64D854, g_game_6645c4->installDir_210,
-                   ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0x1362);
+                   g_game_6645c4->progInfo_24->dir_1362);
         break;
     default:
-        sub_5FCE14(pad_00, ((char*)(ProgInfo*)g_game_6645c4->progInfo_24) + 0xf4e);
+        sub_5FCE14(pad_00, g_game_6645c4->progInfo_24->dir_f4e);
         break;
     }
     Open_4988E0();

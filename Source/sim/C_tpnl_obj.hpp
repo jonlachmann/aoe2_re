@@ -319,8 +319,7 @@ public:
     virtual int IsAlly_1c(int id);    // +0x1C
     virtual int IsEnemy_20(int id);   // +0x20
 };
-class O5AADPe { public: char pad_0[0x84]; O5AADPc* f84; };
-class O5AADWs { public: char pad_0[0x48]; short w48; char pad_4a[2]; O5AADPe** f4c; };
+#include "ui/C_vt622368.hpp"   // folded: O5AADPe, T5A9040Plr
 class TRIBE_Panel_Object;
 class O5AADScr {
 public:
