@@ -2545,9 +2545,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt623920.cpp",
+   "primary_file": "Source/ui/rge_rmm_object_generator.cpp",
    "owner_files": {
-    "Source/ui/C_vt623920.cpp": 3
+    "Source/ui/rge_rmm_object_generator.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
@@ -9459,11 +9459,13 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/C_cluster_4BF6B0.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4BF6B0.cpp": 5,
-    "Source/ui/rge_rmm_elevation_generator.cpp": 1
+    "Source/ui/C_cluster_4BF6B0.cpp": 3,
+    "Source/ui/rge_rmm_elevation_generator.cpp": 1,
+    "Source/ui/rge_rmm_object_generator.cpp": 2
    },
    "other_files": [
-    "Source/ui/rge_rmm_elevation_generator.cpp"
+    "Source/ui/rge_rmm_elevation_generator.cpp",
+    "Source/ui/rge_rmm_object_generator.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -9514,9 +9516,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4C5170.cpp",
+   "primary_file": "Source/ui/rge_rmm_object_generator.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4C5170.cpp": 2
+    "Source/ui/rge_rmm_object_generator.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

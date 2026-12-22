@@ -6,6 +6,6 @@
 
 class C_cluster_4C5170 {
 public:
-    void method_000();  // sub_4C5170 [matched] — Source/ui/C_cluster_4C5170.cpp
-    void method_001();  // sub_4C5280 [matched] — Source/ui/C_cluster_4C5170.cpp
+    void method_000();  // sub_4C5170 [matched] — Source/ui/rge_rmm_object_generator.cpp
+    void method_001();  // sub_4C5280 [matched] — Source/ui/rge_rmm_object_generator.cpp
 };

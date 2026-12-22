@@ -8672,7 +8672,9 @@
    "0x4C5170",
    "0x4C5280",
    "0x4C52D0"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_object_generator.cpp",
+  "path_name": "inferred: core vt:0x623920 RGE_RMM_Object_Generator"
  },
  "TU151": {
   "kind": "game",
