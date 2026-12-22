@@ -7,6 +7,6 @@
 class C_cluster_443B00 {
 public:
     void method_000();  // sub_443B00 [matched] — Source/game/C_vt61E9CC.cpp
-    void method_001();  // sub_4A0460 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    void method_001();  // sub_4A0460 [matched] — Source/ui/tpanel.cpp
     void method_002();  // sub_4B88B0 [matched] — Source/ui/C_pnl_pic.cpp
 };

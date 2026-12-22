@@ -8,7 +8,7 @@ class C_cluster_443970 {
 public:
     void method_000();  // sub_443970 [matched] — Source/gfx/C_diam_map_rge.cpp
     void method_001();  // sub_45A510 [matched] — Source/ui/C_TribePopUpHelp.cpp
-    void method_002();  // sub_4A0270 [matched] — Source/ui/C_vt621F6C.cpp
+    void method_002();  // sub_4A0270 [matched] — Source/ui/tpanel.cpp
     void method_003();  // sub_4AF0E0 [matched] — Source/ui/C_pnl_btn.cpp
     void method_004();  // sub_4B1230 [matched] — Source/ui/C_pnl_lst.cpp
     void method_005();  // sub_4B2C00 [matched] — Source/ui/C_pnl_btn.cpp

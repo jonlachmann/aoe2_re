@@ -541,7 +541,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4A15B0": {
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+  "file": "Source/ui/tpanel.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "parameter register tie-break; 3 sessions",
@@ -550,7 +550,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4A1500": {
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+  "file": "Source/ui/tpanel.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 10 (see the WIP note)",
   "remaining": "parameter register tie-break; 3 sessions",

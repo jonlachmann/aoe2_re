@@ -2,33 +2,6 @@
 
 extern int (__stdcall *g_61C3C8)();   // timeGetTime
 
-// 0x4A1160 — advance the +0xF0 state machine when the +0x6C subobject and
-// one-shot state are present, dispatching by the +0xF1 mode, then scan the
-// +0x5C chain for the first object whose slot +0x4C reports success.
-MATCH_FUNC(0x4A1160)
-int TPanel::M_4A1160()
-{
-    if (active_6c != 0 && mouse_action_f0 == 1)
-    {
-        int t = g_61C3C8();
-        if ((t - down_time_d8) >= hold_interval_c0)
-        {
-            mouse_action_f0 = 2;
-            if (down_button_f1 == 1)
-                slot_38(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
-            else
-                slot_43(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
-        }
-    }
-    for (T4A2280Node* n = last_child_5c; n; n = n->field_4)
-    {
-        int r = n->field_0->slot_19();
-        if (r != 0)
-            return r;
-    }
-    return 0;
-}
-
 // 0x4B88B0 — configure the display geometry: the +0x1B8 mode, the +0x120/
 // +0x124 slot pair, the +0xF8/+0xFC range pair, then dispatch the seven
 // plus-zero arguments to the +0x00 base initialiser 0x4A0460.

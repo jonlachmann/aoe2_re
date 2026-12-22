@@ -6800,7 +6800,9 @@
    "0x4A22D0",
    "0x4A22F0",
    "0x4A2320"
-  ]
+  ],
+  "path": "Source/ui/tpanel.cpp",
+  "path_name": "inferred: core vt:0x621F6C TPanel"
  },
  "TU122": {
   "kind": "game",

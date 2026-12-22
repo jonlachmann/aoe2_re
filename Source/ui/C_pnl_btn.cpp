@@ -85,12 +85,6 @@ void TButtonPanel::Destroy_4AF270()
     ((T4A03B0*)this)->Other_4A03B0();
 }
 
-MATCH_FUNC(0x4A0750)
-void TPanel::slot02_4A0750(TRect r)
-{
-    this->SetPosSize_0C(r.left, r.top, r.right - r.left + 1, r.bottom - r.top + 1);
-}
-
 // C_pnl_btn_4AF0E0 — the pnl_btn constructor at 0x4AF0E0. Derives from the
 // 0x621F6C base object (base ctor 0x4A0270), extends the layout from +0xF8 to
 // +0x2D4, installs the pnl_btn vtable 0x6224E4 at +0 and sets +0xF2 = 3. The

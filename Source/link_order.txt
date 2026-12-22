@@ -125,7 +125,7 @@ TU117  49AFB0-49F250  low     Source/ui/C_cluster_49B030.cpp(39), Source/ui/free
 TU118  49F250-49F4A0  low     Source/ui/tobpool.cpp  [inferred: 6 of 6 functions are TObPool]
 TU119  49F4A0-49F4E0  low     Source/ui/tu_49F4A0.cpp  [placeholder]
 TU120  49F4E0-4A00E0  low     Source/ui/C_cluster_49F630.cpp(22), Source/ui/C_vt621F64.cpp(6), Source/ui/C_cluster_49FE60.cpp(2)  [current]
-TU121  4A00E0-4A2370  medium  Source/ui/C_TRIBE_Screen_Options.cpp(37), Source/ui/C_vt621F6C.cpp(14), Source/ui/C_TribePopUpHelp.cpp(3), Source/ui/C_cluster_4A2140.cpp(2), Source/ui/C_pnl_lst.cpp(2), Source/ui/C_pnl_btn.cpp(1), Source/ui/C_pnl_pic.cpp(1), Source/ui/free_ui.cpp(1)  [current]
+TU121  4A00E0-4A2370  medium  Source/ui/tpanel.cpp  [inferred: core vt:0x621F6C TPanel]
 TU122  4A2370-4A6930  low     Source/ui/C_vt621F6C.cpp(46), Source/ui/C_TRIBE_Screen_Options.cpp(33), Source/ui/S4A68A0.cpp(2), Source/ui/C_cluster_4A3BB0.cpp(1)  [current]
 TU123  4A6930-4A8240  low     Source/ui/C_cluster_4A6990.cpp(18), Source/ui/C_cluster_494560.cpp(16), Source/ui/C_cluster_4A76D0.cpp(7), Source/ui/C_vt6222D4.cpp(1)  [current]
 TU124  4A8240-4A9AE0  low     Source/ui/C_vt6222D4.cpp(8), Source/ui/free_ui.cpp(1)  [current]

@@ -2185,39 +2185,6 @@ __int16 TListPanel::MoveSelection_4B60B0(int a1, short a2, int a3)
 }
 #undef Owner40
 
-// 0x4A1D50 — inclusive rectangle containment test. The third stack argument is
-// the rect/box pointer holding left/right at +0/+8 and top/bottom at +4/+0xC.
-// Returns 1 when x is between the first pair and y between the second; each
-// comparison short-circuits to 0 on failure. Three stack arguments keep the
-// tail `ret 0xC`.
-MATCH_FUNC(0x4A1D50)
-int __stdcall sub_4A1D50(int a1, int a2, int* a3)
-{
-    return a1 >= a3[0] && a1 <= a3[2] && a2 >= a3[1] && a2 <= a3[3];
-}
-
-// 0x4A1D80 — clamp (*x, *y) strictly inside the panel rect (+0x24..+0x30);
-// 1 when either moved.
-MATCH_FUNC(0x4A1D80)
-int TPanel::Clamp_4A1D80(int* x, int* y)
-{
-    int r = 0;
-    int v;
-    if (*x < (v = clip_rect_24[0] + 1) || *x > (v = clip_rect_24[2] - 1)) {
-        *x = v;
-        r = 1;
-    }
-    if (*y < (v = clip_rect_24[1] + 1)) {
-        *y = v;
-        return 1;
-    }
-    if (*y > (v = clip_rect_24[3] - 1)) {
-        *y = v;
-        r = 1;
-    }
-    return r;
-}
-
 class S4BD7C0 {
 public:
     int field_0;

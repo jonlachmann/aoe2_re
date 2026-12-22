@@ -6,6 +6,6 @@
 
 class C_cluster_4A0C10 {
 public:
-    void method_000();  // sub_4A0C10 [matched] — Source/ui/C_TribePopUpHelp.cpp
+    void method_000();  // sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     void method_001();  // sub_4A2F30 [matched] — Source/ui/C_vt621F6C.cpp
 };

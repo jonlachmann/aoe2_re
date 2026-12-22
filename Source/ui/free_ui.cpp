@@ -369,15 +369,6 @@ class T4A2120Obj {
 public:
     virtual void Vt_00(int a1);
 };
-MATCH_FUNC(0x4A2120)
-void __stdcall Destroy_4A2120_4A2120(void** slot)
-{
-    if (*slot != 0)
-    {
-        ((T4A2120Obj*)*slot)->Vt_00(1);
-        *slot = 0;
-    }
-}
 
 // 0x49F730 / 0x49F960 (TPanelSystem) live in ui/C_cluster_49F630.cpp.
 

@@ -12,86 +12,6 @@ class Td4a03b0 {
 public:
     void Other_4a03b0();
 };
-MATCH_FUNC(0x4A0250)
-TPanel* TPanel::D_4A0250(int flags)
-{
-    ((Td4a03b0*)this)->Other_4a03b0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
-
-// 0x4A0270 — default constructor of the 0x621F6C base object. Zero every
-// scalar in the binary store order, set +0x38 = 2, +0x6C/+0x7C/+0x80/+0x88 = 1,
-// +0xC0 = 0xFA, install the vtable word 0x621F6C at +0, then set
-// +0xE8/+0xEC = -1 and return this. The +0x90..+0x9C block and the +0xF0..+0xF6
-// bytes are stored out of numeric order (as observed).
-MATCH_FUNC(0x4A0270)
-C_vt621F6C_4A0270::C_vt621F6C_4A0270()
-{
-    prev_panel_04 = 0;
-    prev_modal_08 = 0;
-    x_0c = 0;
-    y_10 = 0;
-    width_14 = 0;
-    height_18 = 0;
-    name_1c = 0;
-    render_area_20 = 0;
-    position_mode_34 = 0;
-    need_redraw_38 = 2;
-    curr_child_3c = 0;
-    parent_40 = 0;
-    left_border_44 = 0;
-    top_border_48 = 0;
-    right_border_4c = 0;
-    bottom_border_50 = 0;
-    node_54 = 0;
-    first_child_58 = 0;
-    last_child_5c = 0;
-    tab_prev_60 = 0;
-    tab_next_64 = 0;
-    mouse_captured_68 = 0;
-    active_6c = 1;
-    visible_70 = 0;
-    tab_stop_74 = 0;
-    have_focus_78 = 0;
-    overlap_children_7c = 1;
-    handle_mouse_80 = 1;
-    field_88 = 1;
-    clip_rgn_8c = 0;
-    field_a0 = 0;
-    field_a4 = 0;
-    field_a8 = 0;
-    field_ac = 0;
-    field_b0 = 0;
-    field_b4 = 0;
-    field_b8 = 0;
-    field_bc = 0;
-    move_tolerance_c4 = 0;
-    down_x_c8 = 0;
-    down_y_cc = 0;
-    down_ctrl_d0 = 0;
-    down_shift_d4 = 0;
-    down_time_d8 = 0;
-    error_dc = 0;
-    z_order_e0 = 0;
-    field_e4 = 0;
-    mouse_action_f0 = 0;
-    down_button_f1 = 0;
-    panel_type_f2 = 0;
-    color_f3 = 0;
-    fill_bg_f4 = 0;
-    clip_to_parent_f5 = 0;
-    draw_rect2_f6 = 0;
-    rect_l_90 = 0;
-    rect_t_94 = 0;
-    rect_r_98 = 0;
-    rect_b_9c = 0;
-    hold_interval_c0 = 0xfa;
-    field_00 = 0x621f6c;
-    help_string_e8 = -1;
-    help_page_ec = -1;
-}
 
 // 0x4A03B0 — panel base destructor body. Reinstall the 0x621F6C vtable word,
 // release mouse capture (0x4A1CD0), drop the panel from the panel system
@@ -106,100 +26,11 @@ public:
     int field_00;
     ~C_vt621F6C_4A03B0();
 };
-MATCH_FUNC(0x4A03B0)
-C_vt621F6C_4A03B0::~C_vt621F6C_4A03B0()
-{
-    TPanel* p = (TPanel*)this;
-    field_00 = 0x621f6c;
-    p->Hook_4A1CD0();
-    if (p->name_1c != 0 && g_panel_system_66ea48.HasPanel_49F9C0((T49F650Key*)p) != 0)
-        g_panel_system_66ea48.UnlinkPanel_49F6E0((const char*)p->Get_4A2060());
-    g_panel_system_66ea48.ForgetPanel_49F730((int)p);
-    if (p->node_54 != 0) {
-        if (p->parent_40 != 0) {
-            p->parent_40->Unlink_4A05D0(p->node_54);
-            p->parent_40 = 0;
-        }
-        sub_5F90B0(p->node_54);
-        p->node_54 = 0;
-    }
-    p->first_child_58 = 0;
-    if (p->clip_rgn_8c != 0) {
-        DeleteObject((void*)p->clip_rgn_8c);
-        p->clip_rgn_8c = 0;
-    }
-    if (p->parent_40 != 0)
-        p->parent_40->SetRedraw_20(2);
-    if (p->name_1c != 0)
-        sub_5F90B0(p->name_1c);
-}
 
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
 // it is either end, relink its neighbours, clear the +0x3C owner slot when it
 // matches, then zero the node's own links.
 #include "ui/C_vt621F6C.hpp"   // folded: T4A05D0Node, T4A1440Node
-
-// 0x4A0530 — link a node: append at the +0x5C tail when no anchor, otherwise
-// insert after/before the anchor by the mode, then fix head/tail when the new
-// node is either end.
-MATCH_FUNC(0x4A0530)
-void TPanel::M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3)
-{
-    if (a2 == 0)
-    {
-        if ((first_child_58) == 0)
-        {
-            a1->field_4 = 0;
-            a1->field_8 = 0;
-        }
-        else
-        {
-            T4A2280Node* node = (first_child_58);
-            while (node->field_8)
-                node = node->field_8;
-            node->field_8 = a1;
-            a1->field_4 = node;
-            a1->field_8 = 0;
-        }
-    }
-    else if (a3 != 0)
-    {
-        a1->field_4 = a2;
-        a1->field_8 = a2->field_8;
-        a2->field_8 = a1;
-        if (a1->field_8)
-            a1->field_8->field_4 = a1;
-    }
-    else
-    {
-        a1->field_4 = a2->field_4;
-        a1->field_8 = a2;
-        a2->field_4 = a1;
-        if (a1->field_4)
-            a1->field_4->field_8 = a1;
-    }
-    if (a1->field_4 == 0)
-        (first_child_58) = a1;
-    if (a1->field_8 == 0)
-        (last_child_5c) = a1;
-}
-
-MATCH_FUNC(0x4A05D0)
-void TPanel::M_4A05D0(T4A2280Node* node)
-{
-    if (node == (first_child_58))
-        (first_child_58) = node->field_8;
-    if (node == (last_child_5c))
-        (last_child_5c) = node->field_4;
-    if (node->field_4)
-        node->field_4->field_8 = node->field_8;
-    if (node->field_8)
-        node->field_8->field_4 = node->field_4;
-    node->field_4 = 0;
-    node->field_8 = 0;
-    if (curr_child_3c == node->field_0)
-        curr_child_3c = 0;
-}
 
 // 0x4A08C0 — mode store at +0x38 with guarded 0x61C30C/0x61C278 replays only
 // when the +0x20 subtree and the +0x6C/+0x70 pair are all present.
@@ -207,96 +38,10 @@ extern int (__stdcall *g_61c30c)(int a1);
 extern void (__stdcall *g_61c278)(int a1, int a2, int a3);
 #include "ui/C_vt621F6C.hpp"
 
-MATCH_FUNC(0x4A08C0)
-void TPanel::Hook_4A08C0(int a1)
-{
-    if (a1 == 1 && need_redraw_38 == 2)
-        return;
-    need_redraw_38 = a1;
-    if (a1 == 0)
-        return;
-    if (render_area_20 == 0)
-        return;
-    if (visible_70 == 0)
-        return;
-    if (active_6c == 0)
-        return;
-    int* p = (int*)render_area_20;
-    if (g_61c30c(*(int*)((char*)p + 4)) == 0)
-        return;
-    g_61c278(((int)render_area_20->Wnd_4), (int)((char*)this + 0x24), 0);
-}
-
-// 0x4A0A50 — panel base slot 12 (draw): clear the redraw state, then, when the
-// panel has a draw area and is visible and active, erase its rect: through
-// the parent's background slot (+0x3C with +0xF6 set, else +0x34) unless
-// +0xF4 is set or there is no parent, else by filling it with colour +0xF3.
-MATCH_FUNC(0x4A0A50)
-void TPanel::Draw_4A0A50()
-{
-    need_redraw_38 = 0;
-    if (render_area_20 == 0 || visible_70 == 0 || active_6c == 0)
-        return;
-    if (fill_bg_f4 == 0 && parent_40 != 0) {
-        if (draw_rect2_f6 != 0)
-            parent_40->DrawBackground_3C(clip_rect_24);
-        else
-            parent_40->DrawBackground_34(clip_rect_24);
-        return;
-    }
-    render_area_20->Fill_460180(clip_rect_24, color_f3);
-}
-
-// 0x4A1AF0 — slot +0x7C double click: active panels without capture test the
-// point and offer it to the children (tail first); then, when mouse input is
-// enabled, button 1/2 go to slots +0xA4/+0xB8 and anything unhandled falls
-// back to the +0x70 mouse-down slot.
-MATCH_FUNC(0x4A1AF0)
-int TPanel::DblClick_4A1AF0(char button, int x, int y, int ctrl, int shift)
-{
-    if (active_6c == 0)
-        return 0;
-    if (field_88 == 0)
-        return 0;
-    if (mouse_captured_68 == 0) {
-        if (Contains_CC(x, y) == 0)
-            return 0;
-        for (T4A2280Node* n = last_child_5c; n != 0; n = n->field_4) {
-            int r = n->field_0->DblClick_7C(button, x, y, ctrl, shift);
-            if (r != 0)
-                return r;
-        }
-    }
-    if (handle_mouse_80 == 0)
-        return 0;
-    int r = 0;
-    if (button == 1)
-        r = LeftDblClick_A4(x, y, ctrl, shift);
-    else if (button == 2)
-        r = RightDblClick_B8(x, y, ctrl, shift);
-    if (r != 0)
-        return r;
-    return MouseDown_70(button, x, y, ctrl, shift);
-}
-
 // 0x4A1CD0 — if the +0x68 registration is set, detach it from the manager at
 // 0x66EA48 only when that manager reports this exact object, then clear it.
 extern void (*g_pfn_61c320)();
 #include "ui/C_TRIBE_Screen_Options.hpp"
-
-MATCH_FUNC(0x4A1CD0)
-void TPanel::Hook_4A1CD0()
-{
-    if (mouse_captured_68 != 0)
-    {
-        if (((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
-        {
-            ((TPanelSystem*)0x66ea48)->SetCapturePanel_5BE8D0(0);
-            g_pfn_61c320();
-        }
-        mouse_captured_68 = 0;
-    }
-}
 
 // 0x4A1E50 — when the +0x40 subobject exists, forward through its 0x4A1EA0
 // method; otherwise map the masked a1 selector to the +0xE0 value.
@@ -306,51 +51,10 @@ public:
 };
 // S4A1E50: ui/C_vt621F6C.hpp
 
-MATCH_FUNC(0x4A1E50)
-void S4A1E50::M_4A1E50(int a1, short a2)
-{
-    if (parent_40)
-    {
-        ((T4A1EA0*)parent_40)->SetChildOrder_4A1EA0(this, a1, a2);
-        return;
-    }
-    int sel = a1 & 0xff;
-    switch (sel)
-    {
-    case 0:
-        z_order_e0 = a2;
-        break;
-    case 1:
-        z_order_e0 = 0;
-        break;
-    case 2:
-        z_order_e0 = 0;
-        break;
-    }
-}
-
 // 0x4A2060 — panel name pointer (+0x1C).
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 / T4A5C10Panels
-MATCH_FUNC(0x4A2060)
-int TPanel::Get_4A2060()
-{
-    return ((int)this->name_1c);
-}
-
-MATCH_FUNC(0x4A21A0)
-int S4AGetBulk::Get_4A21A0()
-{
-    return *(int*)((char*)this + 0xe8);
-}
 
 // S4A2100: ui/C_vt621F6C.hpp
-
-MATCH_FUNC(0x4A21B0)
-void S4A2100::SetE8_4A21B0(int a, int b)
-{
-    help_string_e8 = a;
-    help_page_ec = b;
-}
 
 // 0x4B9F70 — TTextPanel constructor. Call the base ctor at 0x4A0270 (installing
 // the 0x621F6C base vtable), zero the +0xF8..+0x1A4 extension in the observed
@@ -419,83 +123,6 @@ C_pnl_txt_4B9F70::C_pnl_txt_4B9F70()
 // needed here so the relocatable calls resolve.
 #include "ui/C_vt622060.hpp"
 #include "C_cluster_49F630.hpp"
-
-// 0x4A00E0 — one-argument constructor of the 0x621F6C base object. Same
-// zero-init sequence and defaults as the default ctor, but also clears +0x84,
-// installs the vtable at +0, calls M_4A2070(a1) on this object, sets
-// +0xE8/+0xEC = -1 and +0xF7 = 0, then, when the +0x1C name pointer is
-// non-empty, inserts this object into the 0x66EA48 list through 0x49F650.
-MATCH_FUNC(0x4A00E0)
-C_vt621F6C_4A00E0::C_vt621F6C_4A00E0(char* a1)
-{
-    prev_panel_04 = 0;
-    prev_modal_08 = 0;
-    x_0c = 0;
-    y_10 = 0;
-    width_14 = 0;
-    height_18 = 0;
-    name_1c = 0;
-    render_area_20 = 0;
-    position_mode_34 = 0;
-    need_redraw_38 = 2;
-    curr_child_3c = 0;
-    parent_40 = 0;
-    left_border_44 = 0;
-    top_border_48 = 0;
-    right_border_4c = 0;
-    bottom_border_50 = 0;
-    node_54 = 0;
-    first_child_58 = 0;
-    last_child_5c = 0;
-    tab_prev_60 = 0;
-    tab_next_64 = 0;
-    mouse_captured_68 = 0;
-    active_6c = 1;
-    visible_70 = 0;
-    tab_stop_74 = 0;
-    have_focus_78 = 0;
-    overlap_children_7c = 1;
-    handle_mouse_80 = 1;
-    just_drawn_84 = 0;
-    field_88 = 1;
-    clip_rgn_8c = 0;
-    field_a0 = 0;
-    field_a4 = 0;
-    field_a8 = 0;
-    field_ac = 0;
-    field_b0 = 0;
-    field_b4 = 0;
-    field_b8 = 0;
-    field_bc = 0;
-    hold_interval_c0 = 0xfa;
-    move_tolerance_c4 = 0;
-    down_x_c8 = 0;
-    down_y_cc = 0;
-    down_ctrl_d0 = 0;
-    down_shift_d4 = 0;
-    down_time_d8 = 0;
-    error_dc = 0;
-    z_order_e0 = 0;
-    field_e4 = 0;
-    mouse_action_f0 = 0;
-    down_button_f1 = 0;
-    panel_type_f2 = 0;
-    color_f3 = 0;
-    fill_bg_f4 = 0;
-    clip_to_parent_f5 = 0;
-    draw_rect2_f6 = 0;
-    field_00 = 0x621f6c;
-    rect_l_90 = 0;
-    rect_t_94 = 0;
-    rect_r_98 = 0;
-    rect_b_9c = 0;
-    ((TPanel*)this)->SetName_4A2070(a1);
-    help_string_e8 = -1;
-    help_page_ec = -1;
-    need_restore_f7 = 0;
-    if (name_1c != 0 && *(char*)name_1c != 0)
-        ((TPanelSystem*)0x66ea48)->AddPanel_49F650((T49F650Key*)this, 0, 0);
-}
 
 #include "ui/T45F5C0Entry.hpp"
 

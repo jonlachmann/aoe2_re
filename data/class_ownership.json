@@ -1008,23 +1008,17 @@
    "methods": 67,
    "owned_methods": 67,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/C_diam_map_rge.cpp": 11,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/C_diam_map_rge.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1038,22 +1032,18 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 60,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 31,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 1,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tdialogpanel.cpp"
@@ -1070,24 +1060,20 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_address_list.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 1,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_address_list.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tdialogpanel.cpp"
@@ -1104,22 +1090,18 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
     "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_config.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_config.cpp"
@@ -1136,23 +1118,19 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_diplomacy.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_diplomacy.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1168,25 +1146,21 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_diplomacy.cpp": 1,
     "Source/gfx/tribe_dialog_help.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/gfx/tribe_dialog_help.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1202,25 +1176,21 @@
    "methods": 92,
    "owned_methods": 92,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44B980.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tu_44B980.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1236,22 +1206,18 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
     "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_menu.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_menu.cpp"
@@ -1268,24 +1234,22 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44C790.cpp": 3,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
     "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_screen_aftermath.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tu_44C790.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_screen_aftermath.cpp"
@@ -1302,23 +1266,19 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_player_name.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_player_name.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1334,23 +1294,19 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_scenario_menu.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_scenario_menu.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1366,23 +1322,19 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_send_message.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 6,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_send_message.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1398,23 +1350,19 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/tribe_dialog_send_quick_message.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tribe_dialog_send_quick_message.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1430,19 +1378,19 @@
    "methods": 92,
    "owned_methods": 92,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/C_TribeTechHelpScreen.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 56,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 5,
-    "Source/ui/C_vt622F54.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
+    "Source/ui/C_vt621F6C.cpp": 3,
+    "Source/ui/C_vt622F54.cpp": 2,
+    "Source/ui/tpanel.cpp": 31
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/C_TribeTechHelpScreen.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp"
    ],
@@ -1458,21 +1406,17 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 36,
-    "Source/ui/C_TribePopUpHelp.cpp": 7,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TribePopUpHelp.cpp": 4,
+    "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_TribePopUpHelp.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -1486,23 +1430,19 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/gfx/C_vt6203EC.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/C_vt6203EC.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -1982,21 +1922,15 @@
    "methods": 61,
    "owned_methods": 61,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 4
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 41
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2010,20 +1944,16 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 13
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 11,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp"
    ],
    "staged_files": [],
@@ -2087,23 +2017,19 @@
    "methods": 63,
    "owned_methods": 63,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 32,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 19,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
+    "Source/ui/C_pnl_btn.cpp": 18,
+    "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2117,21 +2043,17 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 9,
-    "Source/ui/tdialogpanel.cpp": 4
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/tdialogpanel.cpp": 4,
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -2147,25 +2069,19 @@
    "methods": 63,
    "owned_methods": 63,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 30,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_lst.cpp": 10,
-    "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_scr_game.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_scr_game.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_scr_game.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2179,23 +2095,19 @@
    "methods": 63,
    "owned_methods": 63,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 31,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 20,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
+    "Source/ui/C_pnl_btn.cpp": 19,
+    "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2209,24 +2121,18 @@
    "methods": 66,
    "owned_methods": 66,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 31,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_edit.cpp": 3,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1,
-    "Source/ui/pnl_edit.cpp": 12
+    "Source/ui/pnl_edit.cpp": 12,
+    "Source/ui/tpanel.cpp": 31
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -2241,21 +2147,17 @@
    "methods": 74,
    "owned_methods": 74,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_inp.cpp": 23,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_inp.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_pnl_inp.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2269,28 +2171,24 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 7,
     "Source/sim/tribe_panel_inven.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_inp.cpp": 12,
-    "Source/ui/C_pnl_lst.cpp": 25,
+    "Source/ui/C_pnl_lst.cpp": 24,
     "Source/ui/C_pnl_scbr.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2,
-    "Source/ui/scr_cred.cpp": 1
+    "Source/ui/scr_cred.cpp": 1,
+    "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tribe_panel_inven.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -2305,23 +2203,19 @@
    "methods": 63,
    "owned_methods": 63,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 18,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 32,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_cluster_4B7720.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 5,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_cluster_4B7720.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_msg.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_pnl_msg.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2335,20 +2229,16 @@
    "methods": 61,
    "owned_methods": 61,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2,
-    "Source/ui/pnl_pic.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/pnl_pic.cpp": 3,
+    "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/pnl_pic.cpp"
    ],
    "staged_files": [],
@@ -2363,22 +2253,18 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 36,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_scbr.cpp": 7,
-    "Source/ui/C_vt621F6C.cpp": 2,
-    "Source/ui/C_vt6230B0.cpp": 1
+    "Source/ui/C_vt6230B0.cpp": 1,
+    "Source/ui/tpanel.cpp": 37
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt6230B0.cpp"
    ],
    "staged_files": [],
@@ -2393,19 +2279,17 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
-    "Source/ui/C_vt622F54.cpp": 4
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_vt622F54.cpp": 4,
+    "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp"
    ],
@@ -2421,22 +2305,18 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 36,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_scbr.cpp": 4,
-    "Source/ui/C_vt621F6C.cpp": 2,
+    "Source/ui/tpanel.cpp": 37,
     "Source/ui/tu_4B9D20.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tu_4B9D20.cpp"
    ],
    "staged_files": [],
@@ -2451,22 +2331,18 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 36,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_scbr.cpp": 4,
-    "Source/ui/C_vt621F6C.cpp": 2,
+    "Source/ui/tpanel.cpp": 37,
     "Source/ui/tu_4B9D20.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tu_4B9D20.cpp"
    ],
    "staged_files": [],
@@ -2481,27 +2357,21 @@
    "methods": 73,
    "owned_methods": 73,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_inp.cpp": 16,
     "Source/ui/C_pnl_lst.cpp": 2,
-    "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_pnl_txt.cpp": 2,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_pnl_txt.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_pnl_txt.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2515,26 +2385,22 @@
    "methods": 94,
    "owned_methods": 94,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/gfx/tu_44B980.cpp": 2,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
     "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_object_list.cpp": 5
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/gfx/tu_44B980.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp",
     "Source/ui/tribe_dialog_object_list.cpp"
@@ -2753,22 +2619,16 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 36,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 38,
     "Source/ui/tu_4CC540.cpp": 5
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/tu_4CC540.cpp"
    ],
    "staged_files": [],
@@ -2822,18 +2682,18 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 55,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 3,
     "Source/ui/C_vt622F54.cpp": 2,
-    "Source/ui/scr_ach.cpp": 12
+    "Source/ui/scr_ach.cpp": 12,
+    "Source/ui/tpanel.cpp": 29
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/scr_ach.cpp"
@@ -2850,18 +2710,18 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp"
@@ -2878,19 +2738,19 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_campaign_editor.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -2908,18 +2768,18 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_campaign_selection.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_campaign_selection.cpp"
@@ -2936,18 +2796,18 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 4,
     "Source/ui/C_vt622F54.cpp": 2,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_credits.cpp": 8
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_credits.cpp"
@@ -2964,24 +2824,20 @@
    "methods": 74,
    "owned_methods": 74,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_inp.cpp": 16,
     "Source/ui/C_pnl_lst.cpp": 2,
-    "Source/ui/C_vt621F6C.cpp": 2,
-    "Source/ui/scr_cred.cpp": 4
+    "Source/ui/scr_cred.cpp": 4,
+    "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
@@ -2999,16 +2855,16 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 13,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 50,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
     "Source/ui/C_scr_game.cpp": 19,
-    "Source/ui/C_vt621F6C.cpp": 5
+    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/tpanel.cpp": 23
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_scr_game.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/tpanel.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3022,19 +2878,19 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_campaign_game.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -3052,19 +2908,19 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_game_mission.cpp": 2,
     "Source/ui/tribe_screen_aftermath.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_dialog_game_mission.cpp",
@@ -3082,19 +2938,19 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_history.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -3112,19 +2968,19 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_load_saved_game.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -3142,20 +2998,20 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 55,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
     "Source/ui/C_cluster_4EE210.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 1,
-    "Source/ui/C_vt6251E4.cpp": 11
+    "Source/ui/C_vt6251E4.cpp": 11,
+    "Source/ui/tpanel.cpp": 30
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_cluster_4EE210.cpp",
-    "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/C_vt6251E4.cpp"
@@ -3172,19 +3028,19 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_main_error.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -3202,20 +3058,20 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_load_mp_saved_game.cpp": 2,
     "Source/ui/tribe_screen_load_saved_game.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -3234,14 +3090,14 @@
    "methods": 93,
    "owned_methods": 93,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 56,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_load_mp_saved_game.cpp": 1,
     "Source/ui/tribe_screen_mp_setup.cpp": 4,
     "Source/ui/tribe_screen_mp_setup_load.cpp": 6
@@ -3249,7 +3105,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_load_mp_saved_game.cpp",
@@ -3268,20 +3124,20 @@
    "methods": 93,
    "owned_methods": 93,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 56,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 27,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_mp_setup.cpp": 11
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_mp_setup.cpp"
@@ -3298,19 +3154,19 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1,
     "Source/ui/tribe_screen_mp_wait.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_aftermath.cpp",
@@ -3328,20 +3184,18 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_screen_mp_save_game.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_mp_save_game.cpp"
@@ -3358,19 +3212,19 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
     "Source/ui/C_pnl_lst.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_vt621F6C.cpp": 3,
     "Source/ui/C_vt6251E4.cpp": 1,
-    "Source/ui/scr_multim.cpp": 8
+    "Source/ui/scr_multim.cpp": 8,
+    "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt6251E4.cpp",
@@ -3392,18 +3246,18 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 55,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 4,
     "Source/ui/C_vt622F54.cpp": 2,
+    "Source/ui/tpanel.cpp": 28,
     "Source/ui/tribe_screen_options.cpp": 14
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
+    "Source/ui/tpanel.cpp",
     "Source/ui/tribe_screen_options.cpp"
    ],
    "staged_files": [],
@@ -3418,20 +3272,18 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_screen_save_game.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_save_game.cpp"
@@ -3448,19 +3300,19 @@
    "methods": 89,
    "owned_methods": 89,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
     "Source/ui/C_scr_game.cpp": 1,
     "Source/ui/C_scr_sed.cpp": 9,
-    "Source/ui/C_vt621F6C.cpp": 6,
-    "Source/ui/C_vt622F54.cpp": 1
+    "Source/ui/C_vt621F6C.cpp": 4,
+    "Source/ui/C_vt622F54.cpp": 1,
+    "Source/ui/tpanel.cpp": 31
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_scr_game.cpp",
     "Source/ui/C_scr_sed.cpp",
     "Source/ui/C_vt621F6C.cpp",
@@ -3478,20 +3330,18 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_screen_edit_scenario.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_edit_scenario.cpp"
@@ -3508,18 +3358,18 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 2,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_select_scenario.cpp": 5
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tribe_screen_select_scenario.cpp"
@@ -3536,20 +3386,20 @@
    "methods": 87,
    "owned_methods": 87,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 28,
+    "Source/ui/C_vt621F6C.cpp": 6,
     "Source/ui/C_vt622F54.cpp": 3,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tu_51CFE0.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/tu_51CFE0.cpp"
@@ -3566,21 +3416,21 @@
    "methods": 88,
    "owned_methods": 88,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 7,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 5,
     "Source/ui/C_vt622F54.cpp": 2,
     "Source/ui/scr_vc.cpp": 4,
+    "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_screen_aftermath.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_pnl_btn.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt622F54.cpp",
     "Source/ui/scr_vc.cpp",
@@ -3598,23 +3448,19 @@
    "methods": 64,
    "owned_methods": 64,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/sim/C_tpnl_obj.cpp": 4,
     "Source/sim/tpnl_obj.cpp": 5,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/C_tpnl_obj.cpp",
     "Source/sim/tpnl_obj.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5022,23 +4868,19 @@
    "methods": 90,
    "owned_methods": 90,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/sim/tribe_dialog_objective.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 57,
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 8,
-    "Source/ui/tdialogpanel.cpp": 3
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 29,
+    "Source/ui/C_vt621F6C.cpp": 6,
+    "Source/ui/tdialogpanel.cpp": 3,
+    "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tribe_dialog_objective.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/tdialogpanel.cpp"
    ],
@@ -5312,23 +5154,21 @@
    "methods": 63,
    "owned_methods": 63,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
     "Source/sim/tpnl_btn.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 31,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 17,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
+    "Source/ui/C_pnl_btn.cpp": 16,
+    "Source/ui/tpanel.cpp": 30
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_pnl_btn.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5342,21 +5182,17 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/sim/tribe_panel_inven.cpp": 6,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tribe_panel_inven.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5370,23 +5206,19 @@
    "methods": 66,
    "owned_methods": 66,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
     "Source/sim/C_tpnl_obj.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 10,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/C_tpnl_obj.cpp",
     "Source/sim/tpnl_obj.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5400,23 +5232,17 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/sim/tpnl_per.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 39
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tpnl_per.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5430,21 +5256,17 @@
    "methods": 62,
    "owned_methods": 62,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/sim/tpnl_tim.cpp": 6,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tpnl_tim.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5458,23 +5280,17 @@
    "methods": 63,
    "owned_methods": 63,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/sim/tpnl_tml.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 37,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 39
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/sim/tpnl_tml.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5570,18 +5386,15 @@
    "methods": 70,
    "owned_methods": 70,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
     "Source/engine-late/C_vt62CEE8.cpp": 9,
     "Source/gfx/C_diam_map_rge.cpp": 5,
     "Source/sim/C_diam_map.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 6,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -5589,10 +5402,7 @@
     "Source/gfx/C_diam_map_rge.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5606,25 +5416,21 @@
    "methods": 79,
    "owned_methods": 79,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
     "Source/engine-late/C_view.cpp": 6,
     "Source/engine-late/C_vt62D080.cpp": 11,
     "Source/sim/tu_5C5330.cpp": 20,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 33,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
     "Source/sim/tu_5C5330.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5675,27 +5481,21 @@
    "methods": 73,
    "owned_methods": 73,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/engine-late/C_view.cpp": 16,
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 35,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_edit.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D238.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_edit.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5709,18 +5509,15 @@
    "methods": 71,
    "owned_methods": 71,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
     "Source/engine-late/C_vt62CEE8.cpp": 11,
     "Source/gfx/C_diam_map_rge.cpp": 9,
     "Source/sim/C_diam_map.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 34,
-    "Source/ui/C_TribePopUpHelp.cpp": 3,
-    "Source/ui/C_pnl_btn.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -5728,10 +5525,7 @@
     "Source/gfx/C_diam_map_rge.cpp",
     "Source/sim/C_diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_pic.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5745,27 +5539,23 @@
    "methods": 78,
    "owned_methods": 78,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 8,
     "Source/engine-late/C_view.cpp": 10,
     "Source/engine-late/C_vt62D080.cpp": 21,
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 33,
-    "Source/ui/C_TribePopUpHelp.cpp": 2,
-    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_edit.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
     "Source/engine-late/C_vt62D238.cpp",
-    "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
-    "Source/ui/C_pnl_edit.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_TRIBE_Screen_Options.cpp",
+    "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7468,7 +7258,7 @@
    "methods": 29,
    "owned_methods": 29,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt621F6C.cpp",
+   "primary_file": "Source/ui/C_pnl_btn.cpp",
    "owner_files": {
     "Source/engine-late/C_view.cpp": 1,
     "Source/engine-late/C_vt62CEE8.cpp": 1,
@@ -7489,10 +7279,11 @@
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/C_pnl_msg.cpp": 1,
     "Source/ui/C_pnl_scbr.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2,
+    "Source/ui/C_vt621F6C.cpp": 1,
     "Source/ui/pnl_edit.cpp": 1,
     "Source/ui/pnl_pic.cpp": 1,
     "Source/ui/scr_cred.cpp": 1,
+    "Source/ui/tpanel.cpp": 1,
     "Source/ui/tu_4B9D20.cpp": 2,
     "Source/ui/tu_4CC540.cpp": 1
    },
@@ -7511,14 +7302,15 @@
     "Source/sim/tu_5C3170.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
-    "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_msg.cpp",
     "Source/ui/C_pnl_scbr.cpp",
+    "Source/ui/C_vt621F6C.cpp",
     "Source/ui/pnl_edit.cpp",
     "Source/ui/pnl_pic.cpp",
     "Source/ui/scr_cred.cpp",
+    "Source/ui/tpanel.cpp",
     "Source/ui/tu_4B9D20.cpp",
     "Source/ui/tu_4CC540.cpp"
    ],
@@ -7537,12 +7329,12 @@
    "primary_file": "Source/game/C_vt61E9CC.cpp",
    "owner_files": {
     "Source/game/C_vt61E9CC.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_pnl_pic.cpp": 1
+    "Source/ui/C_pnl_pic.cpp": 1,
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
-    "Source/ui/C_pnl_pic.cpp"
+    "Source/ui/C_pnl_pic.cpp",
+    "Source/ui/tpanel.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -8810,10 +8602,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_pnl_btn.cpp": 1
+    "Source/ui/C_pnl_btn.cpp": 1,
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
     "Source/ui/C_pnl_btn.cpp"
@@ -8830,10 +8622,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TribePopUpHelp.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 1
+    "Source/ui/C_vt621F6C.cpp": 1,
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
     "Source/ui/C_vt621F6C.cpp"
@@ -8850,10 +8642,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TribePopUpHelp.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_TribePopUpHelp.cpp": 1,
-    "Source/ui/C_vt622F54.cpp": 1
+    "Source/ui/C_vt622F54.cpp": 1,
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
     "Source/ui/C_vt622F54.cpp"
@@ -8870,10 +8662,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_pnl_lst.cpp": 1
+    "Source/ui/C_pnl_lst.cpp": 1,
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
     "Source/ui/C_pnl_lst.cpp"
@@ -8890,10 +8682,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
-    "Source/ui/C_scr_game.cpp": 1
+    "Source/ui/C_scr_game.cpp": 1,
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [
     "Source/ui/C_scr_game.cpp"
@@ -8910,11 +8702,11 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_cluster_4A2140.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/sim/tpnl_btn.cpp": 2,
-    "Source/ui/C_cluster_4A2140.cpp": 2,
-    "Source/ui/C_scr_sed.cpp": 1
+    "Source/ui/C_scr_sed.cpp": 1,
+    "Source/ui/tpanel.cpp": 2
    },
    "other_files": [
     "Source/sim/tpnl_btn.cpp",
@@ -11494,9 +11286,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+   "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1
+    "Source/ui/tpanel.cpp": 1
    },
    "other_files": [],
    "staged_files": [],
