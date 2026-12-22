@@ -847,7 +847,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x447E00": {
-  "file": "Source/ui/C_TRIBE_Screen_Options.cpp",
+  "file": "Source/ui/tribe_dialog_config.cpp",
   "parked": "2026-12-15",
   "attempts": "16",
   "remaining": "2 instructions differ (mov edi,0x73 order vs lea ebx)",

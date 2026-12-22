@@ -3712,7 +3712,9 @@
    "0x448940",
    "0x448960",
    "0x448B70"
-  ]
+  ],
+  "path": "Source/ui/tribe_dialog_config.cpp",
+  "path_name": "inferred: core vt:0x61EEA0 TRIBE_Dialog_Config"
  },
  "TU068": {
   "kind": "game",

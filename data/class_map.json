@@ -9905,7 +9905,7 @@
     "address": "0x448940",
     "name": "sub_448940",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_config.cpp"
    },
    {
     "address": "0x4A0460",
@@ -10199,7 +10199,7 @@
     "address": "0x448B70",
     "name": "sub_448B70",
     "state": "matched",
-    "file": "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "file": "Source/ui/tribe_dialog_config.cpp"
    },
    {
     "address": "0x4A22F0",
