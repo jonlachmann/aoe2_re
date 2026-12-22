@@ -51,10 +51,10 @@ public:
     virtual void slot_041();  // slot +0x0A4: sub_41A040 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_042();  // slot +0x0A8: sub_41A050 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_043();  // slot +0x0AC: sub_41A030 [matched] — Source/app/rge_animated_object.cpp
-    virtual void slot_044();  // slot +0x0B0: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_044();  // slot +0x0B0: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_045();  // slot +0x0B4: sub_407C50 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_046();  // slot +0x0B8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_046();  // slot +0x0B8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
+    virtual void slot_047();  // slot +0x0BC: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_048();  // slot +0x0C0: sub_408650 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_529AB0 [matched] — Source/sim/C_vt627094.cpp
     virtual void slot_050();  // slot +0x0C8: sub_41A060 [matched] — Source/app/rge_animated_object.cpp
@@ -131,8 +131,8 @@ public:
     virtual void slot_121();  // slot +0x1E4: sub_407BA0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_122();  // slot +0x1E8: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_123();  // slot +0x1EC: sub_407C20 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_124();  // slot +0x1F0: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_125();  // slot +0x1F4: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_124();  // slot +0x1F0: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
+    virtual void slot_125();  // slot +0x1F4: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_126();  // slot +0x1F8: sub_407B40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_127();  // slot +0x1FC: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_128();  // slot +0x200: sub_41A090 [matched] — Source/app/rge_animated_object.cpp
@@ -157,7 +157,7 @@ public:
     virtual void slot_147();  // slot +0x24C: sub_407C40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_148();  // slot +0x250: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_149();  // slot +0x254: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_150();  // slot +0x258: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_150();  // slot +0x258: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_151();  // slot +0x25C: sub_52C470 [matched] — Source/app/C_vt61DA40.cpp
     virtual void slot_152();  // slot +0x260: sub_41A110 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_153();  // slot +0x264: sub_407C50 [matched] — Source/app/rge_action_object.cpp
@@ -171,7 +171,7 @@ public:
     virtual void slot_161();  // slot +0x284: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_162();  // slot +0x288: sub_407C50 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_163();  // slot +0x28C: sub_407B40 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_164();  // slot +0x290: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_164();  // slot +0x290: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_165();  // slot +0x294: sub_41A0A0 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_166();  // slot +0x298: sub_407B40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_167();  // slot +0x29C: sub_407C50 [matched] — Source/app/rge_action_object.cpp

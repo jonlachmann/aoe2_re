@@ -2373,7 +2373,9 @@
    "0x423900",
    "0x423930",
    "0x423A30"
-  ]
+  ],
+  "path": "Source/game/tlocaladdresslist.cpp",
+  "path_name": "inferred: core nv:0x423670 TLocalAddressList"
  },
  "TU045": {
   "kind": "game",

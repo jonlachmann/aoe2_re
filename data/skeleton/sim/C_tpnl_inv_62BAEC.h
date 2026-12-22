@@ -68,7 +68,7 @@ public:
     virtual void slot_055();  // slot +0x0DC: sub_5A7180 [matched] — Source/sim/tribe_panel_inven.cpp
     virtual void slot_056();  // slot +0x0E0: sub_4A2280 [matched] — Source/ui/tpanel.cpp
     virtual void slot_057();  // slot +0x0E4: sub_4A22A0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_5A7340 [matched] — Source/sim/tribe_panel_inven.cpp
     void method_000();  // sub_5A6AC0 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_panel_inven.cpp

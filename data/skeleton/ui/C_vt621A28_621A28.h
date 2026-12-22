@@ -51,10 +51,10 @@ public:
     virtual void slot_041();  // slot +0x0A4: sub_41A040 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_042();  // slot +0x0A8: sub_41A050 [matched] — Source/app/rge_animated_object.cpp
     virtual void slot_043();  // slot +0x0AC: sub_41A030 [matched] — Source/app/rge_animated_object.cpp
-    virtual void slot_044();  // slot +0x0B0: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_044();  // slot +0x0B0: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_045();  // slot +0x0B4: sub_407C50 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_046();  // slot +0x0B8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_047();  // slot +0x0BC: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_046();  // slot +0x0B8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
+    virtual void slot_047();  // slot +0x0BC: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_048();  // slot +0x0C0: sub_48D470 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_049();  // slot +0x0C4: sub_48CB20 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_050();  // slot +0x0C8: sub_41A060 [matched] — Source/app/rge_animated_object.cpp

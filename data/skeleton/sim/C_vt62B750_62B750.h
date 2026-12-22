@@ -12,7 +12,7 @@ public:
     virtual void slot_000();  // slot +0x000: sub_5A4330 [matched] — Source/sim/C_vt62B750.cpp
     virtual void slot_001();  // slot +0x004: sub_59E1F0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_002();  // slot +0x008: sub_4AAE60 [matched] — Source/ui/rge_player.cpp
-    virtual void slot_003();  // slot +0x00C: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_003();  // slot +0x00C: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_004();  // slot +0x010: sub_5A02F0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_005();  // slot +0x014: sub_5A0640 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_006();  // slot +0x018: sub_4AAEA0 [matched] — Source/ui/rge_player.cpp

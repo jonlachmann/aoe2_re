@@ -194,11 +194,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 extern int g_74067C;
 #endif
 
-MATCH_FUNC(0x4237A0)
-void TRIBE_Screen_Options::Nop_4237A0()
-{
-}
-
 MATCH_FUNC(0x4364F0)
 int TRIBE_Screen_Options::Nop_4364F0(int a, int b)
 {

@@ -67,7 +67,7 @@ public:
     virtual void slot_055();  // slot +0x0DC: sub_5E25F0 [matched] — Source/engine-late/C_vt62D080.cpp
     virtual void slot_056();  // slot +0x0E0: sub_4A2280 [matched] — Source/ui/tpanel.cpp
     virtual void slot_057();  // slot +0x0E4: sub_4A22A0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_5DB170 [matched] — Source/engine-late/C_view.cpp
     virtual void slot_061();  // slot +0x0F4: sub_5C7C90 [matched] — Source/sim/tu_5C5330.cpp

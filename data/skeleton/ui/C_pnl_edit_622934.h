@@ -68,7 +68,7 @@ public:
     virtual void slot_055();  // slot +0x0DC: sub_4A21D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_056();  // slot +0x0E0: sub_4A2280 [matched] — Source/ui/tpanel.cpp
     virtual void slot_057();  // slot +0x0E4: sub_4A22A0 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
+    virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4B44F0 [matched] — Source/ui/pnl_edit.cpp
     virtual void slot_060();  // slot +0x0F0: sub_4A2320 [matched] — Source/ui/tpanel.cpp
     void method_000();  // sub_4B2E30 [matched]: same object, connected by this-edge call sites — Source/ui/pnl_edit.cpp

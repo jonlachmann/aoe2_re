@@ -775,11 +775,11 @@
     "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 88,
     "Source/app/rge_animated_object.cpp": 25,
+    "Source/game/tlocaladdresslist.cpp": 7,
     "Source/gfx/rge_doppelganger_object.cpp": 1,
     "Source/sim/C_vt627094.cpp": 37,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 12
    },
@@ -788,11 +788,11 @@
     "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/rge_doppelganger_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/rge_master_animated_object.cpp"
    ],
@@ -1004,12 +1004,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/diam_map.cpp": 11,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/diam_map.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -1028,7 +1030,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1037,6 +1040,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
@@ -1058,8 +1062,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_address_list.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1068,6 +1073,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_address_list.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1090,7 +1096,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1099,6 +1106,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
@@ -1120,8 +1128,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_diplomacy.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1129,6 +1138,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1150,9 +1160,10 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_diplomacy.cpp": 1,
     "Source/gfx/tribe_dialog_help.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1160,6 +1171,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/gfx/tribe_dialog_help.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -1182,9 +1194,10 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tu_44B980.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1192,6 +1205,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tu_44B980.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -1214,7 +1228,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1223,6 +1238,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
@@ -1244,9 +1260,10 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tu_44C790.cpp": 3,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 33,
@@ -1255,6 +1272,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tu_44C790.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -1278,8 +1296,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_player_name.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1287,6 +1306,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_player_name.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1308,8 +1328,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_scenario_menu.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1317,6 +1338,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_scenario_menu.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1338,8 +1360,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_send_message.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1347,6 +1370,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_send_message.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1368,8 +1392,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_send_quick_message.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1377,6 +1402,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_send_quick_message.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1398,8 +1424,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribetechhelpscreen.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/panel_ez.cpp": 25,
     "Source/ui/tpanel.cpp": 31,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -1407,6 +1434,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribetechhelpscreen.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1428,12 +1456,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribetechhelpscreen.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribetechhelpscreen.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -1452,8 +1482,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tribe_dialog_vote.cpp": 5,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -1461,6 +1492,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tribe_dialog_vote.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -1486,11 +1518,11 @@
     "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 88,
     "Source/app/rge_animated_object.cpp": 22,
+    "Source/game/tlocaladdresslist.cpp": 7,
     "Source/gfx/rge_doppelganger_object.cpp": 8,
     "Source/sim/C_vt627094.cpp": 36,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 12
    },
@@ -1499,11 +1531,11 @@
     "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/rge_doppelganger_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/rge_master_animated_object.cpp"
    ],
@@ -1851,9 +1883,9 @@
     "Source/app/rge_action_object.cpp": 60,
     "Source/app/rge_animated_object.cpp": 9,
     "Source/app/rge_moving_object.cpp": 73,
+    "Source/game/tlocaladdresslist.cpp": 3,
     "Source/sim/C_vt627094.cpp": 31,
     "Source/sim/C_vt627428.cpp": 2,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 5
    },
@@ -1863,9 +1895,9 @@
     "Source/app/rge_action.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/rge_animated_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/rge_master_animated_object.cpp"
    ],
@@ -1952,11 +1984,13 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 41
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
    "staged_files": [],
@@ -1974,13 +2008,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 33,
     "Source/ui/tpanel.cpp": 34,
     "Source/ui/tribe_dialog_about.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp"
@@ -2019,9 +2055,9 @@
     "Source/app/C_vt61DF78.cpp": 4,
     "Source/app/rge_action_object.cpp": 12,
     "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/game/tlocaladdresslist.cpp": 2,
     "Source/sim/C_vt62B5A0.cpp": 1,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 3,
     "Source/ui/rge_player.cpp": 61
    },
@@ -2029,9 +2065,9 @@
     "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_vt62D238.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/C_vt62B5A0.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -2049,13 +2085,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_btn.cpp": 18,
     "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_btn.cpp"
@@ -2075,7 +2113,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 29,
     "Source/ui/tdialogpanel.cpp": 4,
     "Source/ui/tpanel.cpp": 34,
@@ -2083,6 +2122,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tdialogpanel.cpp",
@@ -2103,13 +2143,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_lst.cpp": 10,
     "Source/ui/C_scr_game.cpp": 1,
     "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_scr_game.cpp"
@@ -2129,14 +2171,16 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_btn.cpp": 17,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tscrollbuttonpanel.cpp": 2
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_btn.cpp",
@@ -2157,13 +2201,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 3,
     "Source/ui/pnl_edit.cpp": 12,
     "Source/ui/tpanel.cpp": 31
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/pnl_edit.cpp"
@@ -2183,13 +2229,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_inp.cpp": 15,
     "Source/ui/pnl_inp.cpp": 8,
     "Source/ui/tpanel.cpp": 34
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/pnl_inp.cpp"
@@ -2209,8 +2257,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 7,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tribe_panel_inven.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_inp.cpp": 11,
     "Source/ui/C_pnl_lst.cpp": 6,
     "Source/ui/pnl_inp.cpp": 2,
@@ -2221,6 +2270,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tribe_panel_inven.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
@@ -2245,13 +2295,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 18,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_cluster_4B7720.cpp": 2,
     "Source/ui/C_pnl_msg.cpp": 5,
     "Source/ui/tpanel.cpp": 33
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_cluster_4B7720.cpp",
     "Source/ui/C_pnl_msg.cpp"
@@ -2271,12 +2323,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/pnl_pic.cpp": 3,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/pnl_pic.cpp"
    ],
@@ -2295,12 +2349,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/pnl_scbr.cpp": 8,
     "Source/ui/tpanel.cpp": 37
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/pnl_scbr.cpp"
    ],
@@ -2319,7 +2375,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/pnl_scbr.cpp": 1,
     "Source/ui/tpanel.cpp": 33,
@@ -2328,6 +2385,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/pnl_scbr.cpp",
@@ -2349,13 +2407,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/pnl_scbr.cpp": 4,
     "Source/ui/tpanel.cpp": 37,
     "Source/ui/tu_4B9D20.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/pnl_scbr.cpp",
     "Source/ui/tu_4B9D20.cpp"
@@ -2375,13 +2435,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/pnl_scbr.cpp": 4,
     "Source/ui/tpanel.cpp": 37,
     "Source/ui/tu_4B9D20.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/pnl_scbr.cpp",
     "Source/ui/tu_4B9D20.cpp"
@@ -2401,7 +2463,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_inp.cpp": 15,
     "Source/ui/C_pnl_lst.cpp": 2,
     "Source/ui/C_pnl_txt.cpp": 2,
@@ -2410,6 +2473,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
@@ -2431,9 +2495,10 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/tu_44B980.cpp": 2,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 34,
@@ -2442,6 +2507,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/tu_44B980.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -2670,12 +2736,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 38,
     "Source/ui/tu_4CC540.cpp": 5
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/tu_4CC540.cpp"
    ],
@@ -2711,12 +2779,12 @@
    "primary_file": "Source/ui/rge_scenario.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/ui/rge_scenario.cpp": 3
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp"
+    "Source/game/tlocaladdresslist.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2733,7 +2801,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 25,
     "Source/ui/scr_ach.cpp": 12,
     "Source/ui/tpanel.cpp": 29,
@@ -2742,6 +2811,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/scr_ach.cpp",
@@ -2763,7 +2833,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2772,6 +2843,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -2793,7 +2865,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2803,6 +2876,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -2825,7 +2899,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2834,6 +2909,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -2855,7 +2931,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2864,6 +2941,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -2885,7 +2963,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_inp.cpp": 15,
     "Source/ui/C_pnl_lst.cpp": 2,
     "Source/ui/pnl_inp.cpp": 1,
@@ -2894,6 +2973,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
@@ -2915,7 +2995,8 @@
    "primary_file": "Source/ui/panel_ez.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 13,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_scr_game.cpp": 18,
     "Source/ui/panel_ez.cpp": 26,
     "Source/ui/scr_sed.cpp": 1,
@@ -2924,6 +3005,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_scr_game.cpp",
     "Source/ui/scr_sed.cpp",
@@ -2945,7 +3027,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2955,6 +3038,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -2977,7 +3061,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -2987,6 +3072,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3009,7 +3095,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3019,6 +3106,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3041,7 +3129,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3051,6 +3140,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3073,7 +3163,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/C_vt6251E4.cpp": 2,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 30,
@@ -3083,6 +3174,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_vt6251E4.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3105,7 +3197,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3115,6 +3208,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3137,7 +3231,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3148,6 +3243,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3171,8 +3267,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 2,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3183,6 +3280,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3207,8 +3305,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 2,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3217,6 +3316,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3239,7 +3339,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3249,6 +3350,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3271,7 +3373,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3280,6 +3383,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3301,7 +3405,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_lst.cpp": 1,
     "Source/ui/panel_ez.cpp": 25,
     "Source/ui/scr_multim.cpp": 8,
@@ -3311,6 +3416,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3333,8 +3439,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 26,
     "Source/ui/tpanel.cpp": 28,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3343,6 +3450,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3365,7 +3473,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3374,6 +3483,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3395,7 +3505,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 26,
     "Source/ui/scr_sed.cpp": 10,
     "Source/ui/tpanel.cpp": 31,
@@ -3404,6 +3515,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/scr_sed.cpp",
@@ -3425,7 +3537,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 33,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3434,6 +3547,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3455,7 +3569,8 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3464,6 +3579,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
     "Source/ui/tribe_dialog_about.cpp",
@@ -3485,8 +3601,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tpanel.cpp": 32,
     "Source/ui/tribe_dialog_about.cpp": 2,
@@ -3495,6 +3612,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3517,8 +3635,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 14,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 27,
     "Source/ui/scr_vc.cpp": 4,
     "Source/ui/tpanel.cpp": 32,
@@ -3528,6 +3647,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -3551,13 +3671,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 5,
     "Source/sim/tribe_panel_unit_info.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_obj.cpp",
     "Source/sim/tribe_panel_unit_info.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -3581,10 +3703,10 @@
     "Source/app/rge_action.cpp": 2,
     "Source/app/rge_action_object.cpp": 87,
     "Source/app/rge_animated_object.cpp": 17,
+    "Source/game/tlocaladdresslist.cpp": 7,
     "Source/sim/C_vt627094.cpp": 45,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 13
    },
@@ -3593,10 +3715,10 @@
     "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/rge_master_animated_object.cpp"
    ],
@@ -3709,11 +3831,11 @@
     "Source/app/rge_action_object.cpp": 87,
     "Source/app/rge_animated_object.cpp": 17,
     "Source/app/tu_53CBC0.cpp": 1,
+    "Source/game/tlocaladdresslist.cpp": 7,
     "Source/gfx/rge_doppelganger_object.cpp": 1,
     "Source/sim/C_vt627094.cpp": 43,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 7,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/rge_master_animated_object.cpp": 13
    },
@@ -3723,11 +3845,11 @@
     "Source/app/rge_action.cpp",
     "Source/app/rge_animated_object.cpp",
     "Source/app/tu_53CBC0.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/rge_doppelganger_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp",
     "Source/ui/rge_master_animated_object.cpp"
    ],
@@ -4965,8 +5087,9 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tribe_dialog_objective.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/panel_ez.cpp": 28,
     "Source/ui/tdialogpanel.cpp": 3,
     "Source/ui/tpanel.cpp": 33,
@@ -4974,6 +5097,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tribe_dialog_objective.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/panel_ez.cpp",
@@ -5195,17 +5319,17 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/C_vt62B5A0.cpp": 61,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/rge_player.cpp": 35
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/rge_player.cpp"
    ],
    "staged_files": [],
@@ -5225,19 +5349,19 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/C_vt62B5A0.cpp": 54,
     "Source/sim/C_vt62B750.cpp": 7,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 1,
     "Source/ui/rge_player.cpp": 35
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/C_vt62B750.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
-    "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/rge_player.cpp"
    ],
    "staged_files": [],
@@ -5255,15 +5379,17 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 5,
     "Source/sim/tu_5C5330.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 6,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/C_pnl_btn.cpp": 15,
     "Source/ui/tpanel.cpp": 30,
     "Source/ui/tscrollbuttonpanel.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_btn.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -5285,12 +5411,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tribe_panel_inven.cpp": 6,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tribe_panel_inven.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -5309,13 +5437,15 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 12,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_obj.cpp": 10,
     "Source/sim/tribe_panel_unit_info.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 38
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_obj.cpp",
     "Source/sim/tribe_panel_unit_info.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -5335,12 +5465,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_per.cpp": 3,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 39
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_per.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -5359,12 +5491,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_tim.cpp": 6,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 36
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_tim.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -5383,12 +5517,14 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tpnl_tml.cpp": 4,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 39
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tpnl_tml.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -5495,14 +5631,16 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
     "Source/engine-late/tribe_diamond_map.cpp": 10,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/diam_map.cpp": 5,
     "Source/sim/tu_5C3170.cpp": 6,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/tribe_diamond_map.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -5524,14 +5662,16 @@
     "Source/app/rge_action_object.cpp": 5,
     "Source/engine-late/C_view.cpp": 6,
     "Source/engine-late/C_vt62D080.cpp": 11,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/tu_5C5330.cpp": 20,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 32
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tu_5C5330.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -5591,7 +5731,8 @@
     "Source/app/rge_action_object.cpp": 15,
     "Source/engine-late/C_view.cpp": 16,
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/tpanel.cpp": 35
    },
@@ -5599,6 +5740,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D238.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -5618,14 +5760,16 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
     "Source/engine-late/tribe_diamond_map.cpp": 12,
+    "Source/game/tlocaladdresslist.cpp": 1,
     "Source/gfx/diam_map.cpp": 9,
     "Source/sim/tu_5C3170.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/tribe_diamond_map.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/gfx/diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
@@ -5648,7 +5792,8 @@
     "Source/engine-late/C_view.cpp": 10,
     "Source/engine-late/C_vt62D080.cpp": 21,
     "Source/engine-late/C_vt62D238.cpp": 1,
-    "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
+    "Source/game/tlocaladdresslist.cpp": 1,
+    "Source/ui/C_TRIBE_Screen_Options.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 1,
     "Source/ui/tpanel.cpp": 32
    },
@@ -5657,6 +5802,7 @@
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
     "Source/engine-late/C_vt62D238.cpp",
+    "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -6788,9 +6934,9 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/game/C_cluster_423670.cpp",
+   "primary_file": "Source/game/tlocaladdresslist.cpp",
    "owner_files": {
-    "Source/game/C_cluster_423670.cpp": 3
+    "Source/game/tlocaladdresslist.cpp": 3
    },
    "other_files": [],
    "staged_files": [],
