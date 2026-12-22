@@ -13,7 +13,7 @@
 // +0x244..+0x24C is an int triple with its own zeroing inline ctor: that
 // sub-object places its stores before the six -1.0f floats.
 #ifndef MATCHED_NATIVE
-extern unsigned int g_629bb8[32];
+extern unsigned int g_ai_group_bit_masks_629bb8[32];
 class TPt_56F9C0 { public: TPt_56F9C0(int a); char pad[0x34]; };   // 0x4A6E60
 class TFl_56F9C0 { public: unsigned int bits; TFl_56F9C0() : bits(0) {} void Set(unsigned int m) { bits |= m; } };
 class C_vt629C38_56F9C0 {
@@ -54,7 +54,7 @@ C_vt629C38_56F9C0::C_vt629C38_56F9C0()
     for (i = 0; i < 20; i++)
         f13c[i] = -1;
     flags_1a0.bits = 0;
-    flags_1a0.Set(g_629bb8[5]);
+    flags_1a0.Set(g_ai_group_bit_masks_629bb8[5]);
 }
 #endif
 
@@ -89,10 +89,10 @@ C_vt629C38_56FAF0::~C_vt629C38_56FAF0()
 #endif
 
 // 0x56FB00 — load a group from a saved game; the layout depends on the save
-// version g_6611fc (dropped pre-10.86 fields are read into dummies).
+// version g_save_version_6611fc (dropped pre-10.86 fields are read into dummies).
 #include <string.h>
-extern float g_6611fc;
-extern int g_75faf0[60];
+extern float g_save_version_6611fc;
+extern int g_group_load_buf_75faf0[60];
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #pragma intrinsic(memset)
@@ -104,27 +104,27 @@ int TacticalAIGroup::Load_56FB00(int fd)
     int i;
     sub_4BE980(fd, &id_40, 4);
     sub_4BE980(fd, &f44, 4);
-    if (g_6611fc >= 10.62f) {
+    if (g_save_version_6611fc >= 10.62f) {
         for (i = 0; i < 40; i++) {
             sub_4BE980(fd, &units_50[i], 4);
-            if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+            if (g_save_version_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
         }
     } else {
         for (i = 0; i < 25; i++) {
             sub_4BE980(fd, &units_50[i], 4);
-            if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+            if (g_save_version_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
         }
         for (i = 25; i < 40; i++)
             units_50[i] = -1;
     }
     sub_4BE980(fd, &count_f0, 4);
     sub_4BE980(fd, &count_f4, 4);
-    if (g_6611fc < 10.86f) {
+    if (g_save_version_6611fc < 10.86f) {
         int d;
         sub_4BE980(fd, &d, 4);
         sub_4BE980(fd, &d, 4);
         sub_4BE980(fd, &d, 4);
-        if (g_6611fc < 10.86f)
+        if (g_save_version_6611fc < 10.86f)
             sub_4BE980(fd, buf, 16);
     }
     sub_4BE980(fd, &sub_f8, 4);
@@ -132,20 +132,20 @@ int TacticalAIGroup::Load_56FB00(int fd)
     sub_4BE980(fd, &f100, 4);
     sub_4BE980(fd, &target_x_104, 16);
     sub_4BE980(fd, &x_114, 16);
-    if (g_6611fc < 10.86f)
+    if (g_save_version_6611fc < 10.86f)
         sub_4BE980(fd, buf, 16);
     sub_4BE980(fd, &f124, 4);
-    if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+    if (g_save_version_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
     sub_4BE980(fd, &f128, 4);
     sub_4BE980(fd, &f12c, 4);
     sub_4BE980(fd, &type_48, 4);
     sub_4BE980(fd, &f4c, 4);
     sub_4BE980(fd, &time_130, 4);
-    if (g_6611fc < 10.86f) {
+    if (g_save_version_6611fc < 10.86f) {
         int d;
         sub_4BE980(fd, &d, 4);
         sub_4BE980(fd, &d, 4);
-        sub_4BE980(fd, g_75faf0, 0xf0);
+        sub_4BE980(fd, g_group_load_buf_75faf0, 0xf0);
         sub_4BE980(fd, &tmp10, 4);
     }
     if (g_6611fc >= 6.94f)
@@ -156,23 +156,23 @@ int TacticalAIGroup::Load_56FB00(int fd)
         sub_4BE980(fd, &f138, 4);
         sub_4BE980(fd, f13c, 0x50);
         sub_4BE980(fd, &f18c, 4);
-        if (g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+        if (g_save_version_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
     }
-    if (g_6611fc >= 7.14f && g_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
-    if (g_6611fc >= 7.2f)
+    if (g_save_version_6611fc >= 7.14f && g_save_version_6611fc < 10.86f) { int d; sub_4BE980(fd, &d, 4); }
+    if (g_save_version_6611fc >= 7.2f)
         sub_4BE980(fd, &time_190, 4);
-    if (g_6611fc >= 10.86f)
+    if (g_save_version_6611fc >= 10.86f)
         sub_4BE980(fd, &f194, 12);
     else {
         f194 = 0; f198 = 0; f19c = 0;
     }
-    if (g_6611fc >= 10.87f) {
+    if (g_save_version_6611fc >= 10.87f) {
         int d;
         sub_4BE980(fd, &d, 4);
         flags_1a0.bits = d;
     } else
         flags_1a0.bits = 0;
-    if (g_6611fc >= 10.92f) {
+    if (g_save_version_6611fc >= 10.92f) {
         sub_4BE980(fd, f1a4, 0xa0);
         sub_4BE980(fd, &random_x_244, 12);
         sub_4BE980(fd, &f250, 4);
@@ -181,7 +181,7 @@ int TacticalAIGroup::Load_56FB00(int fd)
         random_x_244 = 0; f248 = 0; random_y_24c = 0; f250 = 0;
     }
     f254 = 0;
-    if (g_6611fc >= 11.18f)
+    if (g_save_version_6611fc >= 11.18f)
         ((TPtList_4A6E60*)pad_04)->Load_4A7440(fd);
     else
         f10 = 0;
@@ -234,9 +234,9 @@ int TacticalAIGroup::Save_56FF90(int fd)
 // member positions into +0x194, collect up to five targets the members are
 // attacking (600 = attack action) and, for attack groups (type 100/0x66),
 // send idle members after them; then prune the +0x13C target table.
-extern unsigned int g_629bb8[32];
+extern unsigned int g_ai_group_bit_masks_629bb8[32];
 #ifndef MATCHED_NATIVE
-extern int g_75fad8[5];
+extern int g_group_targets_75fad8[5];
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 class T570150Act {
@@ -282,8 +282,8 @@ int __cdecl sub_4A7CC0(T570150U* a, T570150U* b, Vector3 pa, Vector3 pb, float r
                        int c, int d, int e, int f, int g, int h);
 #endif
 
-static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_629bb8[b]; }
-static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_629bb8[b]; }
+static inline void Set570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_ai_group_bit_masks_629bb8[b]; }
+static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_ai_group_bit_masks_629bb8[b]; }
 // The world getter must be an inline call: it fixes the load order of
 // g_game_6645c4 vs the id at every GetObject call.
 static inline RGE_Game_World* W570150() { return g_game_6645c4->world_41C; }
@@ -311,22 +311,22 @@ void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
             sum += u->U()->Position_407CB0();
             n++;
             if (u->b36 == 1)
-                flags_1a0.bits |= g_629bb8[2];
+                flags_1a0.bits |= g_ai_group_bit_masks_629bb8[2];
             if (!ai->M_581510(u->id_4)) {
-                flags_1a0.bits &= ~g_629bb8[0];
+                flags_1a0.bits &= ~g_ai_group_bit_masks_629bb8[0];
                 f1a4[i] = g_game_6645c4->world_41C->world_time_10;
                 if (u->Act_52BDA0()->Target_412C00() != -1 && u->Act_52BDA0()->Kind_5BF820() == 600
                     && cnt < 5) {
                     for (j = 0; j < cnt; j++)
-                        if (g_75fad8[j] == u->Act_52BDA0()->Target_412C00())
+                        if (g_group_targets_75fad8[j] == u->Act_52BDA0()->Target_412C00())
                             break;
                     if (j >= cnt) {
-                        g_75fad8[cnt] = u->Act_52BDA0()->Target_412C00();
+                        g_group_targets_75fad8[cnt] = u->Act_52BDA0()->Target_412C00();
                         cnt++;
                     }
                 }
             } else {
-                flags_1a0.bits &= ~g_629bb8[1];
+                flags_1a0.bits &= ~g_ai_group_bit_masks_629bb8[1];
             }
         } else {
             Remove_570850(i);
@@ -335,15 +335,15 @@ void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
     }
     *(Vector3*)&f194 = sum / (float)n;
     unsigned int f = flags_1a0.bits;
-    if (!((f & g_629bb8[0]) > 0u))
+    if (!((f & g_ai_group_bit_masks_629bb8[0]) > 0u))
         time_130 = g_game_6645c4->world_41C->world_time_10;
-    if ((type_48 == 100 || type_48 == 0x66) && !((f & g_629bb8[1]) > 0u) && cnt > 0) {
+    if ((type_48 == 100 || type_48 == 0x66) && !((f & g_ai_group_bit_masks_629bb8[1]) > 0u) && cnt > 0) {
         for (i = 0; i < count_f0; i++) {
             T570150U* u = (T570150U*)W570150()->GetObject_5EA420(units_50[i]);
             if (u && u->Act_52BDA0() && ai->M_581510(u->id_4)
                 && g_game_6645c4->world_41C->world_time_10 - f1a4[i] >= 3000 && cnt > 0) {
                 for (j = 0; j < cnt; j++) {
-                    T570150U* t = (T570150U*)W570150()->GetObject_5EA420(g_75fad8[j]);
+                    T570150U* t = (T570150U*)W570150()->GetObject_5EA420(g_group_targets_75fad8[j]);
                     if (t
                         && (u->type_8->cls_16 != 0x12 || u->Act_52BDA0()->CanAttack_c0(t->id_4, 0))
                         && u->Act_52BDA0()->CanTarget_4c(t)

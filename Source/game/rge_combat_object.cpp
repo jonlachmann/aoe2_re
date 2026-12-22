@@ -178,7 +178,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 // 0x4349F0 — load (base 0x407ED0): clear the sprite slots and visibility,
 // then read the +0x16D.. state by save version.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
-extern float g_6611fc;                                       // save-file version
+extern float g_save_version_6611fc;                                       // save-file version
 
 // 0x434CB0 — vtable +0x330: area damage around (x, y) with the type's blast
 // radius (+0x138): every other object on the map tiles under the circle
@@ -465,7 +465,7 @@ class RGE_Action_Object;
 // restores the owner's type (+0x74[id]) and re-registers the map cell.
 // Local vptr-carrying view (the shared header has no vtable); guest-only.
 #ifndef MATCHED_NATIVE
-extern char g_655c58;
+extern char g_str_tribebuildingobj_roo_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -527,8 +527,8 @@ extern float g_flt_inv_32767_61cca0;
 #include "sim/C_vt62B0A8.hpp"   // folded: M531BF0, M5482B0, M548440, T628E24Master, T54C3D0Master
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 extern float g_flt_1em7_61d998;
-extern int g_7408ec[3];
-extern int g_7408fc[];
+extern int g_skip_ids_7408ec[3];
+extern int g_scan_ids_7408fc[];
 
 #endif
 
@@ -538,7 +538,7 @@ extern int g_7408fc[];
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;                                         // save version
+extern float g_save_version_6611fc;                                         // save version
 #endif
 
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
@@ -564,7 +564,7 @@ class Del535EE0 { public: virtual ~Del535EE0(); };
 #endif
 #include "game/TaskList627428.hpp"   // TaskList627428
 
-extern Dir655C70 g_655c70[];
+extern Dir655C70 g_build_dirs_655c70[];
 extern float g_flt_two_pi_62117c;  // 2*pi
 
 // ---- batch 17: further 0x627428 slots ----
@@ -759,8 +759,8 @@ extern RGE_Action_Object* g_object_74098c;
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
@@ -834,7 +834,7 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-extern int g_74067C;
+extern int g_close_requested_74067C;
 #endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -854,7 +854,7 @@ extern int g_74067C;
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_653680[];           // 0x653680
+extern char g_str_empty_653680[];           // 0x653680
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
@@ -1024,11 +1024,11 @@ int RGE_Combat_Object::Load_4349F0(int fd, int a2)
     sub_4BE980(fd, &reload_timer_168, 4);
     if (g_6611fc >= 2.01f)
         sub_4BE980(fd, &field_16c, 1);
-    if (g_6611fc >= 9.09f) {
+    if (g_save_version_6611fc >= 9.09f) {
         sub_4BE980(fd, &radius_160, 1);
         sub_4BE980(fd, &field_161, 1);
     }
-    if (g_6611fc >= 10.02f)
+    if (g_save_version_6611fc >= 10.02f)
         sub_4BE980(fd, &field_164, 4);
 #endif
     return 1;
@@ -1489,14 +1489,14 @@ unsigned char RGE_Combat_Object::Update_435AD0()
             x = (int)p->world_x_38;
             y = (int)p->world_y_3c;
             old = vis_15c;
-            vis_15c = g_77227c[y][x];
+            vis_15c = g_vis_rows_77227c[y][x];
             if (p->radius_160 > 0) {
                 T435AD0Tbl* t = ((T435AD0Tbl**)owner_0c->world_8c->map_34->pairs_8edc)[p->radius_160 - 1];
                 int n = t->count;
                 if (n >= 1) {
                     int* q = t->xy;
                     do {
-                        vis_15c |= g_77227c[q[1] + y][q[0] + x];
+                        vis_15c |= g_vis_rows_77227c[q[1] + y][q[0] + x];
                         q += 2;
                     } while (--n);
                 }
@@ -1505,14 +1505,14 @@ unsigned char RGE_Combat_Object::Update_435AD0()
             x = (int)world_x_38;
             y = (int)world_y_3c;
             old = vis_15c;
-            vis_15c = g_77227c[y][x];
+            vis_15c = g_vis_rows_77227c[y][x];
             if (radius_160 > 0) {
                 T435AD0Tbl* t = ((T435AD0Tbl**)owner_0c->world_8c->map_34->pairs_8edc)[radius_160 - 1];
                 int n = t->count;
                 if (n >= 1) {
                     int* q = t->xy;
                     do {
-                        vis_15c |= g_77227c[q[1] + y][q[0] + x];
+                        vis_15c |= g_vis_rows_77227c[q[1] + y][q[0] + x];
                         q += 2;
                     } while (--n);
                 }

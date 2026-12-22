@@ -172,8 +172,8 @@ typedef int (__cdecl *Sprintf3_4A2D50)(char* dst, const char* fmt, int a1);
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "types/game/C_cluster_421880.h"
@@ -247,7 +247,7 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-extern int g_74067C;
+extern int g_close_requested_74067C;
 #endif
 
 class T4A0C90Surface {
@@ -274,7 +274,7 @@ struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int*
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_653680[];           // 0x653680
+extern char g_str_empty_653680[];           // 0x653680
 
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
 // (ctors 0x4B9D20 / 0x4B9E20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
@@ -574,8 +574,8 @@ public:
 // three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
-extern float g_621ddc[3];   // view scale x, y, z
-extern float g_653290[24];  // derived scale table
+extern float g_view_scale_621ddc[3];   // view scale x, y, z
+extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -589,7 +589,7 @@ extern float g_653290[24];  // derived scale table
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
 // The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
 // with xchg); the native build keeps the C equivalent.
-extern int g_66f64c[];
+extern int g_path_cost_table_66f64c[];
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 #include "ui/S4A9F20.hpp"
@@ -636,7 +636,7 @@ public:
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_66db6c;
+extern int g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -649,17 +649,17 @@ extern int g_66db6c;
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
-extern PaletteEntry g_740260[256];  // start palette
-extern PaletteEntry g_73fe60[256];  // blended palette
-extern char g_740660;                 // fade in
-extern int g_740664;                  // target colour
-extern float g_73fe58;                // duration (s)
-extern int g_73fe4c;                  // kept entry 1
-extern int g_73fe48;                  // kept entry 2
-extern S4D6D40Area* g_740668;         // draw area
-extern int g_73fe5c;                  // start time
-extern float g_73fe54;                // duration squared
-extern int g_73fe50;                  // percent
+extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
+extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
+extern char g_fade_in_740660;                 // fade in
+extern int g_fade_target_740664;                  // target colour
+extern float g_fade_duration_73fe58;                // duration (s)
+extern int g_fade_arg5_73fe4c;                  // kept entry 1
+extern int g_fade_arg6_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_fade_area_740668;         // draw area
+extern int g_fade_start_73fe5c;                  // start time
+extern float g_fade_duration_sq_73fe54;                // duration squared
+extern int g_fade_percent_73fe50;                  // percent
 
 #endif
 

@@ -17,13 +17,13 @@
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 
 // 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
-// vtable 0x62CC3C, clear the view state (scroll mirrored to g_77221c/g_772220,
+// vtable 0x62CC3C, clear the view state (scroll mirrored to g_scroll_x_77221c/g_scroll_y_772220,
 // last cursor -9999.0f, rect -1 via 0x5D40F0), 8-entry +0x36C table
 // (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor whose
 // clears sit in an inline Mid ctor (so the EH state store lands late).
 #ifndef MATCHED_NATIVE
-extern int g_77221c;
-extern int g_772220;
+extern int g_scroll_x_77221c;
+extern int g_scroll_y_772220;
 class C_view_CtorBase {
 public:
     C_view_CtorBase();                // 0x4A0270
@@ -59,8 +59,8 @@ public:
         f_138 = 0;
         f_f8 = 0;
         f_fc = 0;
-        g_77221c = f_f8;
-        g_772220 = f_fc;
+        g_scroll_x_77221c = f_f8;
+        g_scroll_y_772220 = f_fc;
         f_13c = -9999.0f;
         f_140 = -9999.0f;
         f_144 = 0;
@@ -185,8 +185,8 @@ public:
 // panel-base cleanup 0x4A03B0 (called explicitly, then again as the automatic
 // base dtor). Shadow classes give the automatic vptr store + EH frame.
 #ifndef MATCHED_NATIVE
-extern int g_772238;
-extern unsigned char** g_771600;
+extern int g_remap_dirty_772238;
+extern unsigned char** g_icm_tables_771600;
 class C_view_DtorBase {
 public:
     virtual void Vt_00();
@@ -235,7 +235,7 @@ public:
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 
 // 0x5D28D0 — load the terrain blend data files through a 0x4BEC90 reader:
-// VIEW_ICM (9 remap tables, published as g_771600), STEMPLET (17 templates,
+// VIEW_ICM (9 remap tables, published as g_icm_tables_771600), STEMPLET (17 templates,
 // offsets +0x14/+0x18 relocated), FilterMaps, LightMaps, PatternMasks,
 // blendomatic (4 modes: size, bit table, 31 optional tiles) and LoqMaps
 // (length-prefixed, 0 = none); then the diamond row widths, the edge tables
@@ -259,8 +259,8 @@ class ViewTileImage : public TShape {
 public:
     ViewTileImage(ViewTemplate* src);   // 0x51E9E0
 };
-extern int g_772238;
-extern unsigned char** g_771600;
+extern int g_remap_dirty_772238;
+extern unsigned char** g_icm_tables_771600;
 
 // 0x5D3170 — blend two terrain tiles into dst frame df: per diamond row, take
 // tile b's pixel where the blend-mode bit mask (+0x550 mode .bits) shares a
@@ -285,11 +285,11 @@ extern unsigned char** g_771600;
 // (accessor sweep: the row-start loads then schedule as the original's, 10 -> 0).
 static inline char* Slp_5D3170(TShape* e) { return e->slp_0c; }
 
-extern int g_66c1b0[];
+extern int g_pal_rgb_66c1b0[];
 
-extern unsigned char g_771604[];
-extern int g_66bdb0[];
-extern unsigned char* g_772230;
+extern unsigned char g_icm_palette_771604[];
+extern int g_pal_rgb555_66bdb0[];
+extern unsigned char* g_elev_remap_772230;
 
 // 0x5D3A00 — advance the running flashes: a record whose object is gone or
 // whose period ran out ends (clearing its bit); otherwise its bit blinks
@@ -334,12 +334,12 @@ struct ViewScroll {               // 32 bytes, +0x2F0 table
 struct ViewSurface;
 #include "engine-late/tribe_main_view_view_shared.hpp"   // ViewSurfaceVt, ViewSurface, ViewNb, ViewHOff
 
-extern int g_77222c;
-extern int g_772228;
+extern int g_terrain_draw_count_77222c;
+extern int g_view_draw_count_772228;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern int g_77221c;
-extern int g_772220;
+extern int g_scroll_x_77221c;
+extern int g_scroll_y_772220;
 
 // 0x5D5210 — placement preview of the master object g_game_6645c4+0x424 at the
 // tile under the mouse. A wall (class 0x27) outside the editor (mode 7) counts
@@ -389,22 +389,22 @@ struct ViewOutline {              // outline view of a draw-list node
 
 // 0x5D8650 — draw a draw-list outline node into `da` (0x460FC0 lines): 1 four-
 // point outline, 2 the two-colour hatched box (+0x3A/+0x3E enable the halves),
-// 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
+// 4 a rectangle in g_color_frame_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
 // polyline of +0x2D points (x[8] then y[8]). Twin of the clip-span pass 0x5D8340.
-extern unsigned char g_65e3c4;
-extern int g_65e3c8;
+extern unsigned char g_color_frame_65e3c4;
+extern int g_color_fill_65e3c8;
 
 // 0x5D8990 — fog/explored edge shape of tile (c, r): one bit per 8-neighbour
-// whose g_77227c[row][col] lacks `mask` (0x80 N/up row, 0x40 right, 0x20 down
+// whose g_vis_rows_77227c[row][col] lacks `mask` (0x80 N/up row, 0x40 right, 0x20 down
 // row, 0x10 left, 8/4/2/1 diagonals); off-map neighbours count when `edge`.
 // Interior tiles take a straight-line fast path. Returns the shape index from
 // the byte table at +0x1B4.
 #include "globals.hpp"
 
-extern ViewNb g_65e4d8[8];
-extern int g_65e474[][5];
-extern ViewHOff g_65e3ec[];
-extern int g_772208;
+extern ViewNb g_terrain_neighbours_65e4d8[8];
+extern int g_terrain_blend_table_65e474[][5];
+extern ViewHOff g_terrain_height_offsets_65e3ec[];
+extern int g_sed_cycle_772208;
 
 // 0x5D9410 — draw one shape frame at (x, y). Flag 0x10: hotspot-adjusted
 // draw under the 0x28 tint; else optional 0x20 / 0x80 tints, then the +0x190
@@ -537,13 +537,13 @@ extern "C" void __cdecl sub_61B1E0(int a1, int a2, int a3, int a4, int a5, int a
 
 #include "globals.hpp"
 #include "crt/win32_imports.hpp"
-extern int g_77220c;
-extern V5D_List* g_7407b0;
+extern int g_explored_mask_77220c;
+extern V5D_List* g_draw_list_7407b0;
 extern int g_772248;
-extern int g_65e578;
-extern unsigned long g_77223c;
-extern int g_772240;
-extern int g_772244;
+extern int g_last_clicked_id_65e578;
+extern unsigned long g_last_click_time_77223c;
+extern int g_last_click_x_772240;
+extern int g_last_click_y_772244;
 #include "ui/C_cluster_49B030.hpp"
 #include "engine-late/V5D_View.hpp"
 #include "engine-late/C_view.hpp"   // 0x5D8280/0x5D8340 are ported RGE_View methods
@@ -653,8 +653,8 @@ C_view_Dtor_5D2230::~C_view_Dtor_5D2230()
         DeleteObject(f160);
         f160 = 0;
     }
-    g_772238 = 0;
-    g_771600 = 0;
+    g_remap_dirty_772238 = 0;
+    g_icm_tables_771600 = 0;
     Sub_5D2FB0();
     if (f340)
         free_5F90B0(f340);
@@ -957,8 +957,8 @@ void RGE_View::Sub_5D28D0()
     }
     BuildEdges_5D2DA0();
     tile_8ac = new ViewTileImage(templ_39c[0]);
-    g_772238 = 1;
-    g_771600 = icm_378;
+    g_remap_dirty_772238 = 1;
+    g_icm_tables_771600 = icm_378;
 done:
     delete f;
 #endif
@@ -1219,9 +1219,9 @@ char RGE_View::Blend_5D3320(TShape* dst, int df, TShape* a, int af,
                     mov esi, pa
                     xor edx, edx
                     mov dl, [esi]
-                    mov eax, g_66c1b0[edx*8]
+                    mov eax, g_pal_rgb_66c1b0[edx*8]
                     mov ebx, wa
-                    mov ecx, g_66c1b0[edx*8 + 4]
+                    mov ecx, g_pal_rgb_66c1b0[edx*8 + 4]
                     mul ebx
                     mov ebx, eax
                     shr eax, 0x10
@@ -1234,9 +1234,9 @@ char RGE_View::Blend_5D3320(TShape* dst, int df, TShape* a, int af,
                     mov esi, pb
                     xor edx, edx
                     mov dl, [esi]
-                    mov eax, g_66c1b0[edx*8]
+                    mov eax, g_pal_rgb_66c1b0[edx*8]
                     mov ebx, wb
-                    mov ecx, g_66c1b0[edx*8 + 4]
+                    mov ecx, g_pal_rgb_66c1b0[edx*8 + 4]
                     mul ebx
                     mov ebx, eax
                     shr eax, 0x10
@@ -1302,7 +1302,7 @@ char RGE_View::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char*
     int r;
     int g;
     int b;
-    g_772230 = remap;
+    g_elev_remap_772230 = remap;
     rm = remap;
     icm = icm_378;
     light = light_468;
@@ -1353,8 +1353,8 @@ char RGE_View::Elev_5D3630(ViewElevTile* t, unsigned char* remap, unsigned char*
         xor edx, edx
         and eax, 0x7fff
         mov dl, [ebx + eax]
-        mov eax, g_66c1b0[edx*8]
-        mov ecx, g_66c1b0[edx*8 + 4]
+        mov eax, g_pal_rgb_66c1b0[edx*8]
+        mov ecx, g_pal_rgb_66c1b0[edx*8 + 4]
         mov edx, [esi]
         and edx, 0x1ff
         mul edx
@@ -1455,7 +1455,7 @@ char RGE_View::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char*
     int cnt;
     int off;
     int span;
-    g_772230 = remap;
+    g_elev_remap_772230 = remap;
     rm = remap;
     icm = icm_378;
     light = light_468;
@@ -1503,7 +1503,7 @@ char RGE_View::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char*
         add esi, edx
         mov cl, [ebx + eax]
         and ecx, 0xff
-        mov eax, g_66bdb0[ecx*4]
+        mov eax, g_pal_rgb555_66bdb0[ecx*4]
         push eax
         mov ebx, pattern
         mov edx, off
@@ -1559,7 +1559,7 @@ char RGE_View::Elev_5D37E0(ViewElevTile* t, unsigned char* remap, unsigned char*
 // 0x5D3930 — build the tile's cached image (+0x10, 0x483080) as an RLE copy
 // of the elevation LoqMap (+0x424[height]): each run's pixels are tile colours
 // (remap[offset]) lit through the 0x771604 table. remap is published as
-// g_772230. Hand-written asm in the original.
+// g_elev_remap_772230. Hand-written asm in the original.
 MATCH_FUNC(0x5D3930)
 char RGE_View::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
 {
@@ -1573,7 +1573,7 @@ char RGE_View::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
     void* loq = loq_424[idx];
     unsigned char* rm;
     int cnt;
-    g_772230 = remap;
+    g_elev_remap_772230 = remap;
     rm = remap;
     __asm {
         push esi
@@ -1612,7 +1612,7 @@ char RGE_View::Elev_5D3930(ViewElevTile* t, unsigned char* remap, int a3)
         and eax, 0xffff
         add esi, 3
         mov cl, [ebx + eax]
-        mov dl, g_771604[ecx]
+        mov dl, g_icm_palette_771604[ecx]
         mov [edi], dl
         inc edi
         dec cnt
@@ -2002,7 +2002,7 @@ void RGE_View::Draw_5D46C0()
     TRect r1;
     TRect dst;
 
-    g_77222c = 0;
+    g_terrain_draw_count_77222c = 0;
     if (this->table_108 == 0) {
         this->BeginDraw_28(0);
         this->render_area_20->Fill_460180(this->clip_rect_24, this->color_f3);
@@ -2234,12 +2234,12 @@ void RGE_View::Draw_5D46C0()
     this->DrawView_5D5050(10, this->back);
     this->scroll_cache_ok_146 = 1;
     this->EndDraw_2C();
-    g_772228++;
+    g_view_draw_count_772228++;
 }
 
 // 0x5D4DC0 — re-centre the view when the world view centre (world+0x168/0x16C)
 // moved: centre tile (+0x12E/+0x130), its screen origin (+0x126..+0x12C),
-// scroll offset (+0xF8/+0xFC, mirrored to g_77221c/g_772220) and the top-left
+// scroll offset (+0xF8/+0xFC, mirrored to g_scroll_x_77221c/g_scroll_y_772220) and the top-left
 // tile/pixel the diamond walk starts from (+0x132..+0x138).
 // WIP: register allocation. The original keeps half_w/half_h in edi/ebx (ours
 // bx/bp) and applies the start_ty -= a, -= b updates as separate memory RMWs.
@@ -2295,8 +2295,8 @@ void RGE_View::Sub_5D4DC0()
     ViewTile* t = &this->map->rows[this->centre_ty][this->centre_tx];
     this->scroll_x = t->sx - this->org_x;
     this->scroll_y = this->elev_h * t->elevation + t->sy - this->org_y;
-    g_77221c = this->scroll_x;
-    g_772220 = this->scroll_y;
+    g_scroll_x_77221c = this->scroll_x;
+    g_scroll_y_772220 = this->scroll_y;
     short hw = this->half_w;
     short hh = this->half_h;
     this->centre_sx = (this->centre_ty + this->centre_tx) * hw + ox;
@@ -2338,8 +2338,8 @@ void RGE_View::DrawView_5D5050(unsigned char fn, TDrawArea* area)
         this->rect_r_98 -= r.left;
         this->scroll_x += r.left;
         this->scroll_y += r.top;
-        g_77221c = this->scroll_x;
-        g_772220 = this->scroll_y;
+        g_scroll_x_77221c = this->scroll_x;
+        g_scroll_y_772220 = this->scroll_y;
     }
     if (this->area_100->Lock_45FD90("view::draw_view", 1)) {
         if (fn == 10)
@@ -2357,8 +2357,8 @@ void RGE_View::DrawView_5D5050(unsigned char fn, TDrawArea* area)
         this->start_y += r.top;
         this->scroll_x -= r.left;
         this->scroll_y -= r.top;
-        g_77221c = this->scroll_x;
-        g_772220 = this->scroll_y;
+        g_scroll_x_77221c = this->scroll_x;
+        g_scroll_y_772220 = this->scroll_y;
     }
     this->area_100 = 0;
 }
@@ -2552,31 +2552,31 @@ place:
         (S47A080Obj*)(g_game_6645c4->field_428 ? world->sel_1a4 : 0), 0);
     short res = (unsigned char)ok;
     if (res == 0) {
-        g_74079c = 5;
+        g_shape_draw_flags_74079c = 5;
     } else {
         unsigned f = (table_108->f10 >> 7) & 7;
         if (f < 4)
             f += 0x22;
         else
             f = 0x2a - f;
-        g_74079c = (f << 4) | 9;
+        g_shape_draw_flags_74079c = (f << 4) | 9;
         if (res == 9 && g_game_6645c4->gameMode_1D8 == 7 && g_game_6645c4->field_1DC == 8) {
             unsigned f2 = (table_108->f10 >> 8) & 3;
             if (f2 < 4)
                 f2 += 0x33;
             else
                 f2 = 0x37 - f2;
-            g_74079c = (f2 << 4) | 9;
+            g_shape_draw_flags_74079c = (f2 << 4) | 9;
         }
     }
     sx += (x - x1) / 2 + x1;
     sy += (y0 - fh) / 2 + fh;
     if (m->standing_graphic_18) {
-        g_7407a0 = sy;
+        g_shape_draw_key_7407a0 = sy;
         int fl = m->selection_effect_b4 & 1;
         char col = g_65e3c5;
         if (res)
-            col = g_65e3c7;
+            col = g_color_background_65e3c7;
         if (g_game_6645c4->field_1DC == 8 && g_game_6645c4->field_1E0 == 1 && preview_178) {
             ((C_vt621110_VT*)m)->Outline_38(render_area_20, sx, sy, preview_178->owner_0c->f158, preview_178->f35,
                                             0, fl, col);
@@ -2594,7 +2594,7 @@ place:
                                             fl, col);
         }
     }
-    g_74079c = 0;
+    g_shape_draw_flags_74079c = 0;
 }
 #endif
 
@@ -2661,9 +2661,9 @@ char RGE_View::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
     int i;
     ViewObject* obj;
     for (i = 0; i < count; i++) {
-        if (g_771f08[i].id == -1)
+        if (g_view_hits_771f08[i].id == -1)
             continue;
-        obj = table_108->objs[g_771f08[i].id];
+        obj = table_108->objs[g_view_hits_771f08[i].id];
         if (obj == 0 || obj->f48 >= 7)
             continue;
         if (obj->f8->type_04 == 0x50 && obj->f1c4 != 0)
@@ -2686,15 +2686,15 @@ char RGE_View::Select_5D5C70(int a1, int x0, int y0, int x1, int y1)
         ViewObject* best = 0;
         int best_score = 0;
         for (i = 0; i < count; i++) {
-            if (g_771f08[i].id < 0)
+            if (g_view_hits_771f08[i].id < 0)
                 continue;
-            obj = table_108->objs[g_771f08[i].id];
+            obj = table_108->objs[g_view_hits_771f08[i].id];
             if (obj == 0 || obj->f48 >= 7 || obj->f8->interaction_mode_95 < 2)
                 continue;
             if (map->f8ecd == 0 && this->IsLocal_f4(obj) == 0 &&
                 world->vis->Get_5DDB50((int)obj->f38, (int)obj->f3c) != 0xf)
                 continue;
-            int s = this->Score_f8(obj, g_771f08[i].level);
+            int s = this->Score_f8(obj, g_view_hits_771f08[i].level);
             if (obj->owner_0c == world)
                 s += 5;
             if (s > best_score) {
@@ -2952,20 +2952,20 @@ int RGE_View::Pick_5D6140(unsigned char mode_, unsigned char mode2_, ViewPoint* 
                     if (this->mode == 0x1e || this->mode == 0x1f || this->mode == 0x20 || this->mode == 0x15) {
                         if (this->mode == 0x1e) {
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_span_190);
-                            g_74079c = 1;
+                            g_shape_draw_flags_74079c = 1;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
-                            g_74079c = 0;
+                            g_shape_draw_flags_74079c = 0;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x1f) {
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_span_190);
-                            g_74079c = 1;
+                            g_shape_draw_flags_74079c = 1;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(this->clip_18c);
-                            g_74079c = 0;
+                            g_shape_draw_flags_74079c = 0;
                             this->area_100->CurClipSpans_D0 = (TClipSpan*)(((int)this->area_100->ClipSpans_CC));
                         }
                         if (this->mode == 0x20 || this->mode == 0x15)
-                            g_74079c = 0;
+                            g_shape_draw_flags_74079c = 0;
                     }
                 }
                 continue;
@@ -3085,9 +3085,9 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
 
     int emask = this->player_10c->f120;
     int vmask = this->player_10c->f124;
-    g_77220c = emask;
-    g_772210 = vmask;
-    g_7407b0 = this->f34c;
+    g_explored_mask_77220c = emask;
+    g_visible_mask_772210 = vmask;
+    g_draw_list_7407b0 = this->f34c;
     this->f34c->Clear_5DCBB0();
 
     int last_clip = -1;
@@ -3120,7 +3120,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
             int y = tile->sy - this->origin_y;
             int x2 = this->tile_w + x;
             int y2 = this->map->elev[tile->height].c + y;
-            int vbits = g_77227c[r][c];
+            int vbits = g_vis_rows_77227c[r][c];
             unsigned char vis;
             if (vbits & vmask)
                 vis = 15;
@@ -3248,24 +3248,24 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     tile->be = (unsigned char)shape_b;
                     tile->ba &= 0xbf;
                     ((RGE_View*)this)->DrawTerrain_5D8B30((ViewTile*)tile, terrain, x, y, c, r, vis, drawA, drawB);
-                    g_77222c++;
+                    g_terrain_draw_count_77222c++;
                 }
             }
         objects:
             if (tile) {
-                g_7407ac = 1;
+                g_drawing_terrain_7407ac = 1;
                 if (vis == 0)
                     this->f34c->Prep_5DC550(0, 5);
                 if (vis != 15)
-                    g_74079c = 1;
+                    g_shape_draw_flags_74079c = 1;
                 this->map->DrawTile_482BB0(tile, this->f338, x, y + tile->b6 * this->tile_hh,
                                            this->f34c, vis);
                 this->f34c->Prep_5DC550(0, 0x28);
-                g_74079c = 0;
+                g_shape_draw_flags_74079c = 0;
                 if (tile->objs)
                     this->table_108->f70->Draw_524810(tile->objs, x, y + tile->b6 * this->tile_hh,
                                                  this->f338, vis);
-                g_7407ac = 0;
+                g_drawing_terrain_7407ac = 0;
             }
         }
         if ((i & 1) != 1)
@@ -3283,7 +3283,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     this->top += dy;
     this->right += dx;
     this->bottom += dy;
-    g_7407ac = 1;
+    g_drawing_terrain_7407ac = 1;
     if (this->b16c == 2)
         this->f34c->Add_5DC8F0(4, 0x14, this->mouse_x_c8 - dx, this->mouse_y_cc - dy, this->f170 - dx,
                                this->f174 - dy, 0, 0, 0, 0, 0x28, 0xff, 0);
@@ -3315,8 +3315,8 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     n->last += n->rate;
                 }
             }
-            g_7407a4 = n->f14;
-            g_7407a8 = -1;
+            g_shape_draw_arg_7407a4 = n->f14;
+            g_shape_draw_id_7407a8 = -1;
             n->gfx->Draw_51EFF0(this->render_area_20, n->x - this->origin_x, n->y - this->origin_y,
                                 n->frame, n->f24);
         }
@@ -3330,15 +3330,15 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
         for (m = 0; m < g_object_manager_66db74->count_68[k]; m++) {
             TRect* rc = &g_object_manager_66db74->rects_28[k][m];
             int color = g_object_manager_66db74->colors_48[k][m];
-            int l = rc->left - g_77221c;
-            int t = rc->top - g_772220;
-            int rr = rc->right - g_77221c;
-            int b = rc->bottom - g_772220;
-            g_7407b0->Add_5DC8F0(5, (t + b) >> 1, l, t, rr, b, 0, 0, 0, 0, 0xb, color, -1);
+            int l = rc->left - g_scroll_x_77221c;
+            int t = rc->top - g_scroll_y_772220;
+            int rr = rc->right - g_scroll_x_77221c;
+            int b = rc->bottom - g_scroll_y_772220;
+            g_draw_list_7407b0->Add_5DC8F0(5, (t + b) >> 1, l, t, rr, b, 0, 0, 0, 0, 0xb, color, -1);
         }
     }
 
-    g_7407ac = 0;
+    g_drawing_terrain_7407ac = 0;
     this->left -= dx;
     this->top -= dy;
     this->right -= dx;
@@ -3400,10 +3400,10 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
                     goto picked;
                 }
                 if (g_772248) {
-                    g_65e578 = this->f354;
-                    g_77223c = t0;
-                    g_772240 = pt[0] + dx;
-                    g_772244 = pt[1] + dy;
+                    g_last_clicked_id_65e578 = this->f354;
+                    g_last_click_time_77223c = t0;
+                    g_last_click_x_772240 = pt[0] + dx;
+                    g_last_click_y_772244 = pt[1] + dy;
                     g_772248 = 0;
                 }
             }
@@ -3532,7 +3532,7 @@ int V5D_View::DrawTerrain_5D6B70(unsigned char flag, int dx, int dy, int a4, int
     V5D_Clip* cl = this->f194;
     sub_619820(this->f340, cl->f3c, cl->f40, cl->f58, cl->f60, cl->f5c, cl->f64);
     this->render_area_20->cur_clip_spans_d0 = this->f194;
-    sub_619940(g_65e3c7, (unsigned char)g_65e3c8);
+    sub_619940(g_color_background_65e3c7, (unsigned char)g_color_fill_65e3c8);
     sub_619980(0, 0);
 
     for (k = 6; k <= 40; k++) {
@@ -3695,15 +3695,15 @@ void RGE_View::Outline_5D8650(ViewOutline* s, TDrawArea* da)
     } else if (k == 2) {
         for (int y = s->v[1]; y <= s->v[3]; y++) {
             if (s->v[5])
-                da->Line_460FC0(s->v[0], y, s->v[4], y, (unsigned char)g_65e3c8);
+                da->Line_460FC0(s->v[0], y, s->v[4], y, (unsigned char)g_color_fill_65e3c8);
             if (s->v[7])
-                da->Line_460FC0(s->v[6], y, s->v[2], y, g_65e3c7);
+                da->Line_460FC0(s->v[6], y, s->v[2], y, g_color_background_65e3c7);
         }
     } else if (k == 4) {
-        da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[1], g_65e3c4);
-        da->Line_460FC0(s->v[0], s->v[3], s->v[2], s->v[3], g_65e3c4);
-        da->Line_460FC0(s->v[0], s->v[1], s->v[0], s->v[3], g_65e3c4);
-        da->Line_460FC0(s->v[2], s->v[1], s->v[2], s->v[3], g_65e3c4);
+        da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[1], g_color_frame_65e3c4);
+        da->Line_460FC0(s->v[0], s->v[3], s->v[2], s->v[3], g_color_frame_65e3c4);
+        da->Line_460FC0(s->v[0], s->v[1], s->v[0], s->v[3], g_color_frame_65e3c4);
+        da->Line_460FC0(s->v[2], s->v[1], s->v[2], s->v[3], g_color_frame_65e3c4);
     } else if (k == 5) {
         da->Line_460FC0(s->v[0], s->v[1], s->v[2], s->v[3], s->color);
     } else if (k == 6) {
@@ -3731,28 +3731,28 @@ int RGE_View::Shape_5D8990(int x, int y, int w, int h, int mask, unsigned char e
 #ifndef MATCHED_NATIVE
     int r = 0;
     if (x > 0 && y > 0 && x < w - 1 && y < h - 1) {
-        r = (g_77227c[y - 1][x] & mask) ? r : 0x80;
-        if (!(g_77227c[y][x + 1] & mask)) r |= 0x40;
-        if (!(g_77227c[y + 1][x] & mask)) r |= 0x20;
-        if (!(g_77227c[y][x - 1] & mask)) r |= 0x10;
-        if (!(g_77227c[y - 1][x + 1] & mask)) r |= 8;
-        if (!(g_77227c[y + 1][x + 1] & mask)) r |= 4;
-        if (!(g_77227c[y + 1][x - 1] & mask)) r |= 2;
-        if (!(g_77227c[y - 1][x - 1] & mask)) r |= 1;
+        r = (g_vis_rows_77227c[y - 1][x] & mask) ? r : 0x80;
+        if (!(g_vis_rows_77227c[y][x + 1] & mask)) r |= 0x40;
+        if (!(g_vis_rows_77227c[y + 1][x] & mask)) r |= 0x20;
+        if (!(g_vis_rows_77227c[y][x - 1] & mask)) r |= 0x10;
+        if (!(g_vis_rows_77227c[y - 1][x + 1] & mask)) r |= 8;
+        if (!(g_vis_rows_77227c[y + 1][x + 1] & mask)) r |= 4;
+        if (!(g_vis_rows_77227c[y + 1][x - 1] & mask)) r |= 2;
+        if (!(g_vis_rows_77227c[y - 1][x - 1] & mask)) r |= 1;
         return (&span_set)[r];
     }
-    if (x > 0) { if (!(g_77227c[y][x - 1] & mask)) r = 0x10; }
+    if (x > 0) { if (!(g_vis_rows_77227c[y][x - 1] & mask)) r = 0x10; }
     else if (edge) r = 0x10;
-    if (x < w - 1) { if (!(g_77227c[y][x + 1] & mask)) r |= 0x40; }
+    if (x < w - 1) { if (!(g_vis_rows_77227c[y][x + 1] & mask)) r |= 0x40; }
     else if (edge) r |= 0x40;
-    if (y > 0) { if (!(g_77227c[y - 1][x] & mask)) r |= 0x80; }
+    if (y > 0) { if (!(g_vis_rows_77227c[y - 1][x] & mask)) r |= 0x80; }
     else if (edge) r |= 0x80;
-    if (y < h - 1) { if (!(g_77227c[y + 1][x] & mask)) r |= 0x20; }
+    if (y < h - 1) { if (!(g_vis_rows_77227c[y + 1][x] & mask)) r |= 0x20; }
     else if (edge) r |= 0x20;
-    if (x > 0 && y > 0 && !(g_77227c[y - 1][x - 1] & mask)) r |= 1;
-    if (x > 0 && y < h - 1 && !(g_77227c[y + 1][x - 1] & mask)) r |= 2;
-    if (x < w - 1 && y > 0 && !(g_77227c[y - 1][x + 1] & mask)) r |= 8;
-    if (x < w - 1 && y < h - 1 && !(g_77227c[y + 1][x + 1] & mask)) r |= 4;
+    if (x > 0 && y > 0 && !(g_vis_rows_77227c[y - 1][x - 1] & mask)) r |= 1;
+    if (x > 0 && y < h - 1 && !(g_vis_rows_77227c[y + 1][x - 1] & mask)) r |= 2;
+    if (x < w - 1 && y > 0 && !(g_vis_rows_77227c[y - 1][x + 1] & mask)) r |= 8;
+    if (x < w - 1 && y < h - 1 && !(g_vis_rows_77227c[y + 1][x + 1] & mask)) r |= 4;
     return (&span_set)[r];
 #else
     return 0;
@@ -3802,8 +3802,8 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
         int* pl = list;
         int count = 0;
         for (k = 0; k < 8; k++) {
-            int nx = g_65e4d8[k].dx + c;
-            int ny = g_65e4d8[k].dy + r;
+            int nx = g_terrain_neighbours_65e4d8[k].dx + c;
+            int ny = g_terrain_neighbours_65e4d8[k].dy + r;
             if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
                 ViewTile* nt = &this->map->rows[ny][nx];
                 int nter = nt->f5;
@@ -3844,15 +3844,15 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             int bits = 0;
             int bt = *pb & 0xff;
             for (k = 0; k < 8; k++) {
-                int nx = g_65e4d8[k].dx + c;
-                int ny = g_65e4d8[k].dy + r;
+                int nx = g_terrain_neighbours_65e4d8[k].dx + c;
+                int ny = g_terrain_neighbours_65e4d8[k].dy + r;
                 if (ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height) {
                     int nter = this->map->rows[ny][nx].f5;
                     short a = this->map->terrains[nter].f14c;
                     if (a != -1)
                         nter = a;
                     if (nter == bt)
-                        bits |= g_65e4d8[k].bit;
+                        bits |= g_terrain_neighbours_65e4d8[k].bit;
                 }
             }
             TShape* pa;
@@ -3866,7 +3866,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
             }
             TShape* pbp = this->map->terrains[bt].pic;
             int fb = Frame_5DA280(bt, 0, c, r);
-            int bl = g_65e474[this->map->terrains[t].btype][this->map->terrains[bt].btype];
+            int bl = g_terrain_blend_table_65e474[this->map->terrains[t].btype][this->map->terrains[bt].btype];
             int found = 0;
             unsigned char* p = ((unsigned char (*)[4])this->edge_list_8a8)[bits];
             int m_s1;
@@ -3897,17 +3897,17 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
         unsigned char* data = (unsigned char*)pic->slp_0c
             + *(int*)(pic->slp_0c + pic->rows_10[frame].field_00);
         int cnt = 0;
-        if (g_65e3c0 >= 2) {
+        if (g_terrain_draw_mode_65e3c0 >= 2) {
             if (tile->terrain) {
                 volatile int v;
-                v = g_65e3ec[tile->terrain].b + r;
-                v = g_65e3ec[tile->terrain].a + c;
-                v = r - g_65e3ec[tile->terrain].b;
-                v = c - g_65e3ec[tile->terrain].a;
+                v = g_terrain_height_offsets_65e3ec[tile->terrain].b + r;
+                v = g_terrain_height_offsets_65e3ec[tile->terrain].a + c;
+                v = r - g_terrain_height_offsets_65e3ec[tile->terrain].b;
+                v = c - g_terrain_height_offsets_65e3ec[tile->terrain].a;
             }
             for (k = 0; k < 8; k++) {
-                int ny = g_65e4d8[k].dy + r;
-                int nx = g_65e4d8[k].dx + c;
+                int ny = g_terrain_neighbours_65e4d8[k].dy + r;
+                int nx = g_terrain_neighbours_65e4d8[k].dx + c;
                 heights[k] = ny >= 0 && nx >= 0 && nx < this->map->width && ny < this->map->height ? this->map->rows[ny][nx].terrain : -1;
             }
             switch (tile->terrain) {
@@ -3939,7 +3939,7 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
                 }
             }
         }
-        switch (g_65e3c0) {
+        switch (g_terrain_draw_mode_65e3c0) {
         case 0: Elev_5D3930((ViewElevTile*)tile, data, 1); break;
         case 1: Elev_5D3930((ViewElevTile*)tile, data, 0); break;
         case 2: Elev_5D37E0((ViewElevTile*)tile, data, this->pattern_4b0[kind], out, cnt); break;
@@ -3948,10 +3948,10 @@ int RGE_View::DrawTerrain_5D8B30(ViewTile* tile, unsigned char terrain, int x, i
     } else if (shp)
         tile->pic = shp;
 
-    if (g_772208 > 0 && !(flags & 0xdf) && g_game_6645c4->gameMode_1D8 == 7) {
-        if (c % g_772208 == 0)
+    if (g_sed_cycle_772208 > 0 && !(flags & 0xdf) && g_game_6645c4->gameMode_1D8 == 7) {
+        if (c % g_sed_cycle_772208 == 0)
             flags |= 0x20;
-        if (r % g_772208 == 0)
+        if (r % g_sed_cycle_772208 == 0)
             flags |= 0x20;
         if (!(flags & 0xa0) && (char)((r + c) & 1) == 1)
             flags |= 0x81;
@@ -3985,11 +3985,11 @@ void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned
         int dx = x - shape->rows_10[frame].hotspot_x_18;
         int dy = y - shape->rows_10[frame].hotspot_y_1c;
         if ((flags & 0x10) == 0x10) {
-            g_74079c = 1;
+            g_shape_draw_flags_74079c = 1;
             sub_619780(0xff00ff, 0x28002800, 0xff00ff00, 0x280028);
             shape->Draw_51EFF0(area_100, dx, dy, frame, 0);
             sub_619780(0xff00ff, 0, 0xff00ff00, 0);
-            g_74079c = 0;
+            g_shape_draw_flags_74079c = 0;
             return;
         } else {
             if ((flags & 0x20) == 0x20)
@@ -3999,22 +3999,22 @@ void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned
                 sub_619780(0xff00ff, t, 0xff00ff00, t);
             }
             if (map->f8ece && vis == 0x80)
-                g_74079c = 1;
+                g_shape_draw_flags_74079c = 1;
             if (lit) {
                 area_100->CurClipSpans_D0 = (TClipSpan*)(clip_span_190);
-                g_74079c = 1;
+                g_shape_draw_flags_74079c = 1;
                 shape->Draw_51EFF0(area_100, x, y, frame, 0);
-                g_74079c = 0;
+                g_shape_draw_flags_74079c = 0;
             }
             if (flags & 0xa0)
-                g_74079c = 1;
+                g_shape_draw_flags_74079c = 1;
             if (fog) {
                 area_100->CurClipSpans_D0 = (TClipSpan*)(clip_18c);
                 shape->Draw_51EFF0(area_100, x, y, frame, 0);
             }
             area_100->CurClipSpans_D0 = (TClipSpan*)(((int)area_100->ClipSpans_CC));
             sub_619780(0xff00ff, 0, 0xff00ff00, 0);
-            g_74079c = 0;
+            g_shape_draw_flags_74079c = 0;
             return;
         }
     }
@@ -4388,11 +4388,11 @@ int RGE_View::Hits_5D9B00(int x, int y, int lo, int hi, int slop, int max_level,
         int count_s1 = count;
         for (ViewHit* e = head[k]; e; e = e->next)
         {
-            g_771f08[count_s1].id = e->id;
-            g_771f08[count_s1].level = e->level;
-            g_771f08[count_s1].prio = e->prio;
-            g_771f08[count_s1].s8 = e->s8;
-            g_771f08[count_s1].sa = e->sa;
+            g_view_hits_771f08[count_s1].id = e->id;
+            g_view_hits_771f08[count_s1].level = e->level;
+            g_view_hits_771f08[count_s1].prio = e->prio;
+            g_view_hits_771f08[count_s1].s8 = e->s8;
+            g_view_hits_771f08[count_s1].sa = e->sa;
             count_s1++;
             if (count_s1 >= 64)
                 return 64;
@@ -4443,18 +4443,18 @@ int RGE_View::Collect_5D9F20(int x0, int y0, int x1, int y1, int lo, int hi, int
                 obj->f8->interaction_mode_95 >= min_level) {
                 if (count > 0) {
                     for (int k = 0; k < count; k++) {
-                        if (g_771f08[k].id == id) {
-                            if (g_771f08[k].level > 1)
-                                g_771f08[k].level = 1;
+                        if (g_view_hits_771f08[k].id == id) {
+                            if (g_view_hits_771f08[k].level > 1)
+                                g_view_hits_771f08[k].level = 1;
                             goto check;
                         }
                     }
                 }
-                g_771f08[count].id = id;
-                g_771f08[count].level = 1;
-                g_771f08[count].prio = 1;
-                g_771f08[count].s8 = o->w14;
-                g_771f08[count].sa = o->w18;
+                g_view_hits_771f08[count].id = id;
+                g_view_hits_771f08[count].level = 1;
+                g_view_hits_771f08[count].prio = 1;
+                g_view_hits_771f08[count].s8 = o->w14;
+                g_view_hits_771f08[count].sa = o->w18;
                 count++;
             check:
                 if (count >= 64)

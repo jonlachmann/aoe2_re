@@ -88,7 +88,7 @@ public:
 #endif
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x408770 — vtable +0x30C: look up object type id in the unit's owner list
 // (field_08 +0x474400); if the +0x130 list doesn't hold its class yet, add it
@@ -794,7 +794,7 @@ int RGE_Action_Object::Load_407ED0(int fd, int a2)
     Load_48C430(fd, a2);
     byte_4e = 0x28;
     sub_4BE980(fd, &byte_12c, 1);
-    if (g_6611fc >= 6.5f)
+    if (g_save_version_6611fc >= 6.5f)
         sub_4BE980(fd, &orders_134, 1);
     else
         orders_134 = 0;

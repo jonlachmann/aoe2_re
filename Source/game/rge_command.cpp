@@ -30,7 +30,7 @@ struct T43A420Tail {
 
 // The RGE command object (vtable 0x61E8A0): queues outgoing player commands,
 // suppresses repeats within 500 ms and batches identical unit orders.
-extern int g_665638;              // batch flush in progress
+extern int g_cmd_flush_busy_665638;              // batch flush in progress
 
 class TCmdComm {                  // the comm object at +0x25C0
 public:
@@ -196,9 +196,9 @@ public:
     void DropTarget_46E620(float a);
 };
 #include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC
-extern T43EB70 g_665660;          // unit grouping helper
-extern T6670AC g_6670ac;
-extern int g_669554;              // group order stamp
+extern T43EB70 g_unit_grouper_665660;          // unit grouping helper
+extern T6670AC g_order_group_ids_6670ac;
+extern int g_group_order_stamp_669554;              // group order stamp
 class TCmdPlayer {                // player object (selection / view)
 public:
     virtual void V_000();
@@ -264,7 +264,7 @@ struct TCmd02 {                   // kind 2 command: header + unit ids
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);    // read
-extern float g_6611fc;                                       // save-file version
+extern float g_save_version_6611fc;                                       // save-file version
 
 // 0x43A580 — selection memory for unit commands: when the selection repeats
 // the remembered one (+0x28 count, +0x30 ids, +0x2C sent) the ids are left
@@ -578,7 +578,7 @@ MATCH_FUNC(0x43A4E0)
 void RGE_Command::Load_43A4E0(int fd)
 {
     sub_4BE980(fd, &w_28, 2);
-    if (g_6611fc >= 11.39f)
+    if (g_save_version_6611fc >= 11.39f)
         sub_4BE980(fd, &i_2c, 4);
     int i;
     for (i = 0; i < 40; i++)
@@ -790,13 +790,13 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
     if (!Get_43A700(ids[0]))
         return;
     Target_43E710(ids, n, cmd->target_04, -1.0f, -1.0f);
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0(ids, n, target, cmd->x_0c, cmd->y_10, 0);
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0(ids, n, target, cmd->x_0c, cmd->y_10, 0);
     int i;
-    for (i = 0; i < g_665660.groupCount_A8; i++)
+    for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -813,28 +813,28 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
-        g->stamp_e0 = g_669554;
+        g->stamp_e0 = g_group_order_stamp_669554;
         g->Order_46DCE0(target, *(int*)&cmd->x_0c, *(int*)&cmd->y_10);
     }
-    for (i = 0; i < g_6670ac.count; i++)
+    for (i = 0; i < g_order_group_ids_6670ac.count; i++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[i]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
-    if (g_665660.unitCount_04 > 1) {
+    g_group_order_stamp_669554++;
+    if (g_unit_grouper_665660.unitCount_04 > 1) {
         float minX = 10000.0f;
         float maxX = 0.0f;
         float minY = 10000.0f;
@@ -842,9 +842,9 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
         float cx = 0.0f;
         float cy = 0.0f;
         int cnt = 0;
-        for (i = 0; i < g_665660.unitCount_04; i++)
+        for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
         {
-            TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+            TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
             if (u == 0)
                 continue;
             if (u->group_78 != -1)
@@ -872,9 +872,9 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
                 cx /= cnt;
                 cy /= cnt;
             }
-            for (i = 0; i < g_665660.unitCount_04; i++)
+            for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
             {
-                TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+                TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
                 if (u == 0)
                     continue;
                 if (u->group_78 != -1)
@@ -890,10 +890,10 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
                 }
                 u->M_52C120();
                 u->SetF_148(1);
-                for (int k = 0; k < g_665660.unitCount_04; k++)
+                for (int k = 0; k < g_unit_grouper_665660.unitCount_04; k++)
                 {
                     if (k != i)
-                        u->Link_52C080(g_665660.Unit_43EBB0(k));
+                        u->Link_52C080(g_unit_grouper_665660.Unit_43EBB0(k));
                 }
                 float x = u->x_38 - cx + cmd->x_0c;
                 float y = u->y_3c - cy + cmd->y_10;
@@ -916,9 +916,9 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
             return;
         }
     }
-    for (i = 0; i < g_665660.unitCount_04; i++)
+    for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
     {
-        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
         if (u == 0)
             continue;
         if (u->group_78 != -1)
@@ -934,10 +934,10 @@ void RGE_Command::DoOrder_43AB50(unsigned char* p)
         }
         u->M_52C120();
         u->SetF_148(1);
-        for (int k = 0; k < g_665660.unitCount_04; k++)
+        for (int k = 0; k < g_unit_grouper_665660.unitCount_04; k++)
         {
             if (k != i)
-                u->Link_52C080(g_665660.Unit_43EBB0(k));
+                u->Link_52C080(g_unit_grouper_665660.Unit_43EBB0(k));
         }
         u->Order_0A0(target, cmd->x_0c, cmd->y_10, 0);
     }
@@ -986,13 +986,13 @@ void RGE_Command::Group_43B200(TCmd02* cmd)
     int* ids = cmd->ids_14;
     void* target = Get_43A700(cmd->a_04);
     Target_43E710(ids, n, cmd->a_04, -1.0f, -1.0f);
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0(ids, n, target, cmd->a_0c, cmd->a_10, 0);
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0(ids, n, target, cmd->a_0c, cmd->a_10, 0);
     int i;
-    for (i = 0; i < g_665660.groupCount_A8; i++)
+    for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -1003,30 +1003,30 @@ void RGE_Command::Group_43B200(TCmd02* cmd)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
-        g->stamp_e0 = g_669554;
+        g->stamp_e0 = g_group_order_stamp_669554;
         g->Order_46DCE0(target, cmd->a_0c, cmd->a_10);
     }
-    for (i = 0; i < g_6670ac.count; i++)
+    for (i = 0; i < g_order_group_ids_6670ac.count; i++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[i]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
-    for (int j = 0; j < g_665660.unitCount_04; j++)
+    g_group_order_stamp_669554++;
+    for (int j = 0; j < g_unit_grouper_665660.unitCount_04; j++)
     {
-        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(j)));
+        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(j)));
         if (u == 0)
             continue;
         if (u->group_78 != -1)
@@ -1037,10 +1037,10 @@ void RGE_Command::Group_43B200(TCmd02* cmd)
         }
         u->M_52C120();
         u->SetF_148(1);
-        for (int k = 0; k < g_665660.unitCount_04; k++)
+        for (int k = 0; k < g_unit_grouper_665660.unitCount_04; k++)
         {
             if (k != j)
-                u->Link_52C080(g_665660.Unit_43EBB0(k));
+                u->Link_52C080(g_unit_grouper_665660.Unit_43EBB0(k));
         }
         u->Move_0AC(target, cmd->a_0c, cmd->a_10, 0);
     }
@@ -1073,13 +1073,13 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
             Target_43E480(first->id_04, -1, x, y);
         }
     }
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0(ids, n, target, cmd->x_0c, cmd->y_10, 1);
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0(ids, n, target, cmd->x_0c, cmd->y_10, 1);
     int i;
-    for (i = 0; i < g_665660.groupCount_A8; i++)
+    for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -1096,28 +1096,28 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
-        g->stamp_e0 = g_669554;
+        g->stamp_e0 = g_group_order_stamp_669554;
         g->Order_46DEF0(target, cmd->x_0c, cmd->y_10, 0, 0);
     }
-    for (i = 0; i < g_6670ac.count; i++)
+    for (i = 0; i < g_order_group_ids_6670ac.count; i++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[i]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
-    if (g_665660.unitCount_04 > 1) {
+    g_group_order_stamp_669554++;
+    if (g_unit_grouper_665660.unitCount_04 > 1) {
         float minX = 10000.0f;
         float maxX = 0.0f;
         float minY = 10000.0f;
@@ -1125,9 +1125,9 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
         float cx = 0.0f;
         float cy = 0.0f;
         int cnt = 0;
-        for (i = 0; i < g_665660.unitCount_04; i++)
+        for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
         {
-            TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+            TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
             if (u == 0)
                 continue;
             if (u->group_78 != -1)
@@ -1155,9 +1155,9 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
                 cx /= cnt;
                 cy /= cnt;
             }
-            for (i = 0; i < g_665660.unitCount_04; i++)
+            for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
             {
-                TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+                TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
                 if (u == 0)
                     continue;
                 if (u->group_78 != -1)
@@ -1170,10 +1170,10 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
                     continue;
                 u->M_52C120();
                 u->SetF_148(1);
-                for (int k = 0; k < g_665660.unitCount_04; k++)
+                for (int k = 0; k < g_unit_grouper_665660.unitCount_04; k++)
                 {
                     if (k != i)
-                        u->Link_52C080(g_665660.Unit_43EBB0(k));
+                        u->Link_52C080(g_unit_grouper_665660.Unit_43EBB0(k));
                 }
                 float x = u->x_38 - cx + cmd->x_0c;
                 float y = u->y_3c - cy + cmd->y_10;
@@ -1207,9 +1207,9 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
             return;
         }
     }
-    for (i = 0; i < g_665660.unitCount_04; i++)
+    for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
     {
-        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+        TCmdObj* u = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
         if (u == 0)
             continue;
         if (u->group_78 != -1)
@@ -1222,10 +1222,10 @@ void RGE_Command::DoMove_43B4A0(TCmd03* cmd)
             continue;
         u->M_52C120();
         u->SetF_148(1);
-        for (int k = 0; k < g_665660.unitCount_04; k++)
+        for (int k = 0; k < g_unit_grouper_665660.unitCount_04; k++)
         {
             if (k != i)
-                u->Link_52C080(g_665660.Unit_43EBB0(k));
+                u->Link_52C080(g_unit_grouper_665660.Unit_43EBB0(k));
         }
         char r = u->Move_0A8(target, cmd->x_0c, cmd->y_10, 0);
         if (u->Act_52BDA0()) {
@@ -1403,13 +1403,13 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
 {
     int* ids = Ids_43A660(cmd[1], cmd + 2, cmd, 5);
     int n = cmd[2];
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0(ids, n, 0, -1.0f, -1.0f, 0);
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0(ids, n, 0, -1.0f, -1.0f, 0);
     int i;
-    for (i = 0; i < g_665660.groupCount_A8; i++)
+    for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -1426,31 +1426,31 @@ void RGE_Command::DoWaypoint_43C1A0(unsigned char* cmd)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
-        g->stamp_e0 = g_669554;
+        g->stamp_e0 = g_group_order_stamp_669554;
         g->AddWaypoint_46E1B0((float)cmd[3] + 0.5f, (float)cmd[4] + 0.5f);
     }
-    for (i = 0; i < g_6670ac.count; i++)
+    for (i = 0; i < g_order_group_ids_6670ac.count; i++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[i]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
-    for (i = 0; i < g_665660.unitCount_04; i++)
+    g_group_order_stamp_669554++;
+    for (i = 0; i < g_unit_grouper_665660.unitCount_04; i++)
     {
         unsigned char pt[3];
-        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(i)));
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(i)));
         if (o == 0)
             continue;
         if (o->group_78 != -1)
@@ -1497,12 +1497,12 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
     int m = cmd[2];
     unsigned char* xs = cmd + 3 + n * 4;
     unsigned char* ys = cmd + 3 + n * 4 + cmd[2];
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
-    for (int i = 0; i < g_665660.groupCount_A8; i++)
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 3), n, 0, -1.0f, -1.0f, 0);
+    for (int i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -1513,32 +1513,32 @@ void RGE_Command::Cmd_43C410(unsigned char* cmd)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
-        g->stamp_e0 = g_669554;
+        g->stamp_e0 = g_group_order_stamp_669554;
         for (int j = 0; j < m; j++)
             g->AddWaypoint_46E1B0((float)xs[j] + 0.5f, (float)ys[j] + 0.5f);
     }
-    for (int l = 0; l < g_6670ac.count; l++)
+    for (int l = 0; l < g_order_group_ids_6670ac.count; l++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[l]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[l]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
-    for (int u = 0; u < g_665660.unitCount_04; u++)
+    g_group_order_stamp_669554++;
+    for (int u = 0; u < g_unit_grouper_665660.unitCount_04; u++)
     {
         unsigned char pt[3];
-        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(u)));
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(u)));
         if (o == 0)
             continue;
         if (o->group_78 != -1)
@@ -1659,12 +1659,12 @@ void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
 {
     TCmdPatrol* c = (TCmdPatrol*)cmd;
     int n = c->count_01;
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0(c->ids_54, n, 0, c->xs_04[c->points_02 - 1], c->ys_2c[c->points_02 - 1], 1);
-    for (int i = 0; i < g_665660.groupCount_A8; i++)
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0(c->ids_54, n, 0, c->xs_04[c->points_02 - 1], c->ys_2c[c->points_02 - 1], 1);
+    for (int i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -1681,19 +1681,19 @@ void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
                 g->Add_46BCE0(gids[k], -1);
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
         int* st = &g->stamp_e0;
-        *st = g_669554;
+        *st = g_group_order_stamp_669554;
         float px[10];
         float py[10];
         int cnt = 0;
@@ -1718,16 +1718,16 @@ void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
             g->Order_46DEF0(0, px[cnt - 1], py[cnt - 1], 0, 1);
         }
     }
-    for (int l = 0; l < g_6670ac.count; l++)
+    for (int l = 0; l < g_order_group_ids_6670ac.count; l++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[l]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[l]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
-    for (int u = 0; u < g_665660.unitCount_04; u++)
+    g_group_order_stamp_669554++;
+    for (int u = 0; u < g_unit_grouper_665660.unitCount_04; u++)
     {
-        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_665660.Unit_43EBB0(u)));
+        TCmdObj* o = ((TCmdObj*)world_04->GetObject_5EA420(g_unit_grouper_665660.Unit_43EBB0(u)));
         if (o == 0)
             continue;
         if (o->group_78 != -1)
@@ -1740,9 +1740,9 @@ void RGE_Command::DoPatrol_43C9B0(unsigned char* cmd)
         o->M_52C120();
         o->SetF_148(1);
         int k;
-        for (k = 0; k < g_665660.unitCount_04; k++)
+        for (k = 0; k < g_unit_grouper_665660.unitCount_04; k++)
             if (k != u)
-                o->Link_52C080(g_665660.Unit_43EBB0(k));
+                o->Link_52C080(g_unit_grouper_665660.Unit_43EBB0(k));
         float px[10];
         float py[10];
         int cnt = 0;
@@ -1841,12 +1841,12 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
         }
         ids++;
     }
-    g_6670ac.count = 0;
-    g_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
-    for (i = 0; i < g_665660.groupCount_A8; i++)
+    g_order_group_ids_6670ac.count = 0;
+    g_unit_grouper_665660.Build_43ECC0((int*)(cmd + 8), n, 0, -1.0f, -1.0f, 1);
+    for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++)
     {
-        int* gids = g_665660.Ids_43EC20(i);
-        int gcnt = g_665660.Count_43EC00(i);
+        int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+        int gcnt = g_unit_grouper_665660.Count_43EC00(i);
         if (gids == 0 || gcnt <= 0)
             continue;
         TCmdGroup* g;
@@ -1857,7 +1857,7 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
             continue;
         if (g->Reset_94(1) == 1)
         {
-            g->field_c8 = g_665660.field_00;
+            g->field_c8 = g_unit_grouper_665660.field_00;
             for (int k = 0; k < gcnt; k++)
             {
                 g->Add_46BCE0(gids[k], -1);
@@ -1876,21 +1876,21 @@ void RGE_Command::DoFormation_43CEC0(unsigned char* cmd)
             g->Refresh_46CE10(0);
             g->GoNearest_46D390();
         }
-        if (g_6670ac.count < 40)
+        if (g_order_group_ids_6670ac.count < 40)
         {
-            g_6670ac.ids[g_6670ac.count] = g->id_c4;
-            g_6670ac.count++;
+            g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+            g_order_group_ids_6670ac.count++;
         }
-        g->stamp_e0 = g_669554;
+        g->stamp_e0 = g_group_order_stamp_669554;
         g->AdoptStance_46C910(*(int*)(cmd + 4));
     }
-    for (i = 0; i < g_6670ac.count; i++)
+    for (i = 0; i < g_order_group_ids_6670ac.count; i++)
     {
-        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_6670ac.ids[i]));
+        TCmdGroup* g = ((TCmdGroup*)world_04->FindEffect_5EB0F0(g_order_group_ids_6670ac.ids[i]));
         if (g)
-            g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+            g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
     }
-    g_669554++;
+    g_group_order_stamp_669554++;
     if ((short)cmd[2] == world_04->curr_player_94 && g_game_6645c4->screen_game_149c)
         g_game_6645c4->screen_game_149c->TrackSelected_4DF6B0();
 }
@@ -2271,9 +2271,9 @@ MATCH_FUNC(0x43DAD0)
 void RGE_Command::Flush_43DAD0()
 {
     int ids[200];
-    if (batch_count_25bc == 0 || g_665638)
+    if (batch_count_25bc == 0 || g_cmd_flush_busy_665638)
         return;
-    g_665638 = 1;
+    g_cmd_flush_busy_665638 = 1;
     int n = 0;
     for (int i = 0; i < batch_count_25bc; i++) {
         TCmdBatchEntry* e = &batch_67c[i];
@@ -2298,7 +2298,7 @@ void RGE_Command::Flush_43DAD0()
         n = 0;
     }
     batch_count_25bc = 0;
-    g_665638 = 0;
+    g_cmd_flush_busy_665638 = 0;
 }
 
 // 0x43DC40 — send a kind-0xB command.

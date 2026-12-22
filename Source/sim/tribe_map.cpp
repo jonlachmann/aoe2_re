@@ -71,7 +71,7 @@ public:
     char pad_10[0x8ee8 - 0x10];
     RGE_Game_World* world_8ee8;     // +0x8EE8
 };
-extern int g_669558;
+extern int g_debug_log_669558;
 #include "globals.hpp"
 extern int __cdecl sprintf_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl* FnSpr5995D0)(char* buf, const char* fmt, char* a);
@@ -356,7 +356,7 @@ struct S599Obj {
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 // 0x5EA510 — vtable slot +0x114: register object `o` under its id (+0x04).
-// Ids >= 0 go to +0xAC[id] (mirrored to g_772274), negative ids to
+// Ids >= 0 go to +0xAC[id] (mirrored to g_object_table_772274), negative ids to
 // +0xB8[-id]; each table grows to max(2*cap, 1.1*id) via new/copy/
 // zero-fill/delete. Replacing an existing id-slot with +0x8C set clears it and
 // calls the old object's 0x527430. Returns 0 only when the allocation fails.
@@ -458,7 +458,7 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
     if (seed == -1)
         seed = rand_5FCA45();
     g_game_6645c4->seed_50 = seed;
-    sub_4378C0(g_669558, "Random Map Seed = %d", seed);
+    sub_4378C0(g_debug_log_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = self->w_08;
     if (h < 0)
@@ -496,7 +496,7 @@ void TRIBE_Map::Generate_5995D0(int w, int h, char* name, int players)
         self->world_8ee8->player_count_48 = (short)old;
     if (r)
         delete r;
-    sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     self->world_8ee8->game_state_29 = mode;
 }
 #endif

@@ -23,9 +23,9 @@ void C_cluster_522D20::Grow_522D20(int a1)
     }
 }
 
-extern char g_772214;
-extern char g_772215;
-extern int g_772218;
+extern char g_draw_flag_a_772214;
+extern char g_draw_flag_b_772215;
+extern int g_draw_player_color_772218;
 
 // 0x522D90 — pop the next record pointer. Empty queue first appends one via
 // 0x522D20(field_24); a +0x10 head node is unlinked and returned; otherwise

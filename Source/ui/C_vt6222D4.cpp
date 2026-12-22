@@ -61,8 +61,8 @@ void sub_4A76E0()
 #include "ui/C_cluster_49B030.hpp"
 #include "app/S48F970Get.hpp"
 #include <math.h>
-extern int g_64d4c8;              // search budget percentage (-1 = unlimited)
-extern unsigned int g_6536b0[9];  // directions to skip per arrival direction
+extern int g_path_search_budget_64d4c8;              // search budget percentage (-1 = unlimited)
+extern unsigned int g_path_skip_dirs_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
 // WIP: 541 instructions differ (was 553; permute: field ptr fp1=&u->master_08, decl reorders, comm swap field_0c+0x8e8c, swapped heap/dx/dy and cx/nx/cy/ny/ex/ey decl order, ++nx, compound bit<<1, comm swap ==; rejected candidate 450 that moved v=dir_14[idx] after use (used outer v=dir_14[nidx]) and cost write before check; restored add block). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0x478 vs 0x474 = codegen: frame size, ours one dword slot fewer

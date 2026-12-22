@@ -111,7 +111,7 @@ extern void sub_409630();
 #include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
@@ -231,7 +231,7 @@ class U401930;
 extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #include "sim/C_vt627094.hpp"   // folded: W409600
 
 // 0x409880 — slot +0x10: rebuild the +0x10 / +0x14 object pointers from the

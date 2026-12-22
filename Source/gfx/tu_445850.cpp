@@ -26,7 +26,7 @@ extern int g_66d4b8;
 
 #include "crt/win32_imports.hpp"
 #include "gfx/tribetechhelpscreen_shared.hpp"   // TPalFix446D50, TPalFix44
-extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
+extern TPalFix446D50 g_6521d8_446D50[];   // = g_palette_fixes_6521d8 (typed TPalFix44 further down)
 
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
@@ -50,7 +50,7 @@ struct Mask446090 {
     Span446090* rows;             // +0x14 one span per row
 };
 #ifndef MATCHED_NATIVE
-extern int g_66a9a4[];            // per-column source x of a scaled blit
+extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
 
@@ -60,7 +60,7 @@ struct TLogPal44 {
     unsigned short count;
     PaletteEntry entries[1];
 };
-extern TPalFix44 g_6521d8[];
+extern TPalFix44 g_palette_fixes_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 extern int __cdecl sub_4BE490(int a1, int a2, int* a3, int* a4);
@@ -212,13 +212,13 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
     if (!flipx) {
         acc = sx;
         for (i = 0; i < w; i++) {
-            g_66a9a4[i] = acc >> 8;
+            g_blit_src_x_66a9a4[i] = acc >> 8;
             acc += xs;
         }
     } else {
         acc = sx;
         for (i = w - 1; i > -1; i--) {
-            g_66a9a4[i] = acc >> 8;
+            g_blit_src_x_66a9a4[i] = acc >> 8;
             acc += xs;
         }
     }
@@ -232,7 +232,7 @@ void __cdecl Blit_445850(int dbmp, unsigned char* dbits, TRect* clip, int x, int
             srow = sheight - (fy >> 8) - 1;
         unsigned char* s = sbits + srow * sstride + sx;
         for (int j = 0; j < w; j++)
-            d[j] = s[g_66a9a4[j]];
+            d[j] = s[g_blit_src_x_66a9a4[j]];
         d += dstride;
         fy += ys;
     }
@@ -287,12 +287,12 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
     int i;
     if (!flipx) {
         for (i = 0; i < w; i++) {
-            g_66a9a4[i] = acc >> 8;
+            g_blit_src_x_66a9a4[i] = acc >> 8;
             acc += xs;
         }
     } else {
         for (i = w - 1; i > -1; i--) {
-            g_66a9a4[i] = acc >> 8;
+            g_blit_src_x_66a9a4[i] = acc >> 8;
             acc += xs;
         }
     }
@@ -325,7 +325,7 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
                         memcpy_5FE400(d + a, s + a, b - a);
                     else
                         for (i = a; i < b; i++) {
-                            c = s[g_66a9a4[i]];
+                            c = s[g_blit_src_x_66a9a4[i]];
                             if (c != transp)
                                 d[i] = c;
                         }
@@ -346,7 +346,7 @@ extern "C" void __cdecl sub_445AC0(int dbmp, unsigned char* dbits, TRect* clip, 
             srow = sheight - (fy >> 8) - 1;
         unsigned char* s = sbits + srow * sstride + sx;
         for (i = 0; i < w; i++) {
-            c = s[g_66a9a4[i]];
+            c = s[g_blit_src_x_66a9a4[i]];
             if (c != transp)
                 d[i] = c;
         }
@@ -589,7 +589,7 @@ void* sub_4461F0(char* name, int id, int remap)
             if (complete) {
                 if (count == 0x100) {
                     if (remap) {
-                        TPalFix44* f = g_6521d8;
+                        TPalFix44* f = g_palette_fixes_6521d8;
                         int idx = f->index;
                         while (idx >= 0) {
                             pal->entries[idx].peRed = f->r;

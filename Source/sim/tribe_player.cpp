@@ -77,7 +77,7 @@ extern void __cdecl sub_55A0D0(int a1);
 
 #ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
-// then the tribe fields read from fd gated by the data version g_6611fc,
+// then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
 // (0x591BC0), the AI (0x56AC30, computer players only) and two object sets.
 // Local views kept: the EH load ctor needs a polymorphic base view with a
@@ -90,7 +90,7 @@ extern void __cdecl sub_55A0D0(int a1);
 // is scheduled earlier). Tried: block-scoped loop index, float / inline-helper
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
-extern char g_75fc58;
+extern char g_save_marker_75fc58;
 struct T59BC60Game { char pad_00[0x1f4]; void* techsrc_1f4; };
 class T59BC60Tech { public: T59BC60Tech(int fd, void* src, void* player, int flag); char pad_00[0x10]; };  // 0x5900E6
 class T59BC60Res { public: T59BC60Res(void* owner, int fd); char pad_00[0xcc]; };                         // 0x538660
@@ -343,7 +343,7 @@ public:
     virtual void V30(); virtual void V34(); virtual void V38();
     virtual void Save_3C(int fd);    // +0x3C
 };
-extern char g_65ca24;              // save section marker
+extern char g_save_marker_0b_65ca24;              // save section marker
 #define P59CE70(o) ((char*)this + (o))
 #undef P59CE70
 
@@ -391,8 +391,8 @@ struct T59D890World {
 // then each present master through 0x59DF30), the +0x88 / +0x164 helpers,
 // the three object lists (+0x78/+0x7C/+0x80, sized by gaia or not) and the
 // +0x1C00 set of finished buildings with a +0x1FA link. Files from version
-// 10.55 carry a marker byte (g_75fc58) between the sections.
-extern char g_75fc58;
+// 10.55 carry a marker byte (g_save_marker_75fc58) between the sections.
+extern char g_save_marker_75fc58;
 class T59DB40Obj88 { public: T59DB40Obj88(int fd, RGE_Game_World* w); char pad_00[0x38]; };     // 0x5DD960
 class T59DB40Obj164 { public: T59DB40Obj164(int fd, TRIBE_Player* p); char pad_00[0x14]; };  // 0x5DD310
 class T59DB40List {
@@ -401,7 +401,7 @@ public:
     void Load_49A1A0(int fd, RGE_Game_World* w);
     char pad_00[0x18];
 };
-#define B5_MARK(fd) if (g_6611fc >= 10.55f) sub_4BE980(fd, &g_75fc58, 1)
+#define B5_MARK(fd) if (g_save_version_6611fc >= 10.55f) sub_4BE980(fd, &g_save_marker_75fc58, 1)
 #undef B5_MARK
 
 // 0x59DF30 — load master i of the given kind: buildings (0x50), living
@@ -632,11 +632,11 @@ typedef int (__cdecl* Fn5A1FC0P3s)(void* f, const char* fmt, char* a);
 typedef int (__cdecl* Fn5A1FC0P7)(void* f, const char* fmt, int a, int b, int c, int d, int e);
 
 // 0x5A2640: rebuild the +0x248 selection-flag mask from the 40 selected units
-// (+0x1A8, +0x24C non-null count); g_75FC54/g_75FC50 count/remember class-0x12 units.
-extern int g_75FC50;
-extern int g_75FC54;
-extern int g_65ca20;              // class flag table size
-extern int g_65c930[];            // per-class flag bits
+// (+0x1A8, +0x24C non-null count); g_help_unit_count_75FC54/g_help_unit_id_75FC50 count/remember class-0x12 units.
+extern int g_help_unit_id_75FC50;
+extern int g_help_unit_count_75FC54;
+extern int g_class_flags_count_65ca20;              // class flag table size
+extern int g_class_flags_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
 
@@ -673,8 +673,8 @@ struct T5A2800Obj {
 
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
-extern int g_75FC50;
-extern int g_75FC54;
+extern int g_help_unit_id_75FC50;
+extern int g_help_unit_count_75FC54;
 
 struct T5A2800Res {
     char pad_00[0x6C];
@@ -735,7 +735,7 @@ class TB5Map30 { public: void AddPing_5C3260(TB5Obj* o, int notify); };
 // 0x5A5340 — upgrade an object to its +0x1FA type (slot +0x5C); live
 // objects (+0x3C > 0) then refresh (slot +0x74) the up to 25 objects 0x531D80
 // lists and stamp +0x114 with the world time.
-extern int g_75fbec[25];
+extern int g_upgrade_scan_ids_75fbec[25];
 
 #undef P59CE70
 #undef B5_MARK
@@ -949,12 +949,12 @@ static inline int PlayerCount974_554110(int player, int id, int op, int x)
     EJ_CMP(v, op, x)
 }
 
-extern int g_741f90;
+extern int g_ai_game_val_421800_741f90;
 
 #include "matched_mem.h"
 extern int* g_741f68;
 
-extern int g_741f78;
+extern int g_ai_game_val_5BB140_741f78;
 
 // sub_5548B0 (VA 0x5548B0) - cdecl: whether the dword at [global 0x741F60 +
 // 0x104] equals the arg.
@@ -962,8 +962,8 @@ extern char* g_741F60;
 
 extern S5549A0Global* g_741f60;
 
-extern int g_741f80;
-extern int g_741f84;
+extern int g_ai_game_val_5BAD70_741f80;
+extern int g_ai_game_val_5BAEA0_741f84;
 
 extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb);
 
@@ -1032,7 +1032,7 @@ static inline int PlayerCount974_555CB0(int player, int id, int op, int x)
     EJ_CMP(v, op, x)
 }
 
-extern int g_741f7c;
+extern int g_ai_game_val_5BB150_741f7c;
 
 // sub_5562A0 (VA 0x5562A0) - cdecl: whether global table 0x740B54[id]
 // equals the second arg, for id in [1,0x100].
@@ -1040,7 +1040,7 @@ extern int g_741f7c;
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
 #include "app/S411A40.hpp"   // folded: EJ_Obj55A440, S5566D0Table
-extern TAIScriptTimers* g_741f58;
+extern TAIScriptTimers* g_ai_timers_741f58;
 
 extern int* g_741f5c;
 
@@ -1063,7 +1063,7 @@ extern "C" bool __cdecl sub_555010(int v); // sim/C_cluster_551480.cpp
 // resources and lock flags. With useTable the player contexts come from
 // table[] (a guest pointer, -1 = none), otherwise from each active AI player (+0x3F48).
 #include "sim/C_vt62C1E0.hpp"
-extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90, g_741f94;
+extern int g_ai_game_val_5BB140_741f78, g_ai_game_val_5BB150_741f7c, g_ai_game_val_5BAD70_741f80, g_ai_game_val_5BAEA0_741f84, g_ai_game_val_5BB110_741f88, g_ai_game_val_5BB120_741f8c, g_ai_game_val_421800_741f90, g_ai_game_val_4219E0_741f94;
 #ifdef MATCHED_NATIVE
 #define TBL_556D50(t) ((int*)ADDR(t))
 #else
@@ -1088,7 +1088,7 @@ class EJ_Ctx55A110;
 
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
 // (gated on the save version and the stored engine version 0x741F98).
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 
@@ -1124,7 +1124,7 @@ public:
     void MoveAfter_49A0E0(S622368Ent* data, int index);
 };
 extern "C" int __cdecl rand(void);
-extern int g_62B570;
+extern int g_flt_40_62B570;
 
 // 0x5A4350 — vtable-0x62B750 constructor: the TRIBE_Player base ctor with ten
 // args, then the +0x1C34 tail (five 0x10-byte list records, timing fields,
@@ -1151,7 +1151,7 @@ public:
     int field_1C90;               // +0x1C90 0
     int field_1C94;               // +0x1C94 1000
     int field_1C98;               // +0x1C98 random timing
-    int field_1C9C;               // +0x1C9C g_62B570
+    int field_1C9C;               // +0x1C9C g_flt_40_62B570
     float arr_1CA0[18];           // +0x1CA0..+0x1CE8 all -1.0f
     int field_1CE8;               // +0x1CE8 0
     char pad_1CEC[0x1D14 - 0x1CEC];
@@ -1179,7 +1179,7 @@ public:
 
 // 0x5A40D0 — vtable-0x62B750 load constructor: the TRIBE_Player load ctor
 // (0x59BC60), then the +0x1C34 tail read field by field, gated by the data
-// file version g_6611fc (<= 9.07: two dropped dwords and zeroed records;
+// file version g_save_version_6611fc (<= 9.07: two dropped dwords and zeroed records;
 // >= 9.97: timing block and the -1 table; > 9.98: the +0x1CE8.. block).
 class B5A40D0 {
 public:
@@ -1231,8 +1231,8 @@ public:
 // this). The catalog cuts it at 0x412D99 (361 bytes); the real body runs to
 // 0x4132B7 plus two switch tables (0x4132B8/0x4132D8).
 extern int g_6642E0;
-extern int g_6642E4;
-extern int g_6642E8;
+extern int g_gathered_6642E4;
+extern int g_gather_count_6642E8;
 
 class S412C30Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: S412C30World, S417A40World, S418930List, T662World
@@ -1244,10 +1244,10 @@ class S412C30Obj;
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern unsigned int g_61D804;
-extern S413Rec* g_772260[5];
-extern int g_77225C;
-extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
+extern unsigned int g_path_flag_bit1_61D804;
+extern S413Rec* g_occ_buckets_772260[5];
+extern int g_occ_row_count_77225C;
+extern int* g_occ_pairs_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
 #include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
 extern OccGrid* g_occ_grid_772278;
 class RGE_Action_Object;
@@ -1271,14 +1271,14 @@ extern int __cdecl Classify_411C30(int id, int kind);
 // (new 0x4A6E60, then 0x4A7440) when present, the +0x60 memory ring (rebuilt
 // through 0x419EB0), and the later fields with their defaults.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"
 #endif
 
 // 0x413810 — pick a target near pt: score the remembered enemies (+0x60 ring,
 // last 60 s) per class, feed the current target, the given ids and the
-// g_772260 rows (classes 4..2, or 4..0 for a computer player) through the
+// g_occ_buckets_772260 rows (classes 4..2, or 4..0 for a computer player) through the
 // static scorer, then try the best few (keep the current target, the nearest
 // attacker, or the top 3 by score). -1 when nothing qualifies.
 #pragma intrinsic(memset)
@@ -1310,7 +1310,7 @@ extern const float g_flt_10_61D88C;   // 10.0
 // W9-3: function-scope i / best / bv: same 65; explicit r++ record pointer: 74.
 // 2026-12-21 wave 4 (22 -> MATCH): the world read through the file's W413810() getter at all
 // three GetObject sites (acc2.py; first site alone 8, the others alone 18).
-extern unsigned char g_662BF0[0x80];
+extern unsigned char g_sort_taken_662BF0[0x80];
 
 #include "engine-late/C_objlists.hpp"   // unit owner +0x164 tile-object lists
 
@@ -1337,9 +1337,9 @@ static inline RGE_Game_World* W419B20(RGE_Action_Object* u) { return u->owner_0c
 // +0xA0); then move 2 * speed (10 for a class-0x14 human player unit) the
 // other way, random when the sum is ~0, or toward the +0x16C home when it's
 // more than 5 away in mode 1 (slot +0x98).
-extern int g_772250[5];
+extern int g_occ_counts2_772250[5];
 #include "sim/T586330Row.hpp"
-extern T586330Row* g_772264[5];
+extern T586330Row* g_occ_rows_772264[5];
 
 class S417A40Obj;
 #include "app/S417A40Obj.hpp"   // S417A40Obj
@@ -1403,10 +1403,10 @@ extern float g_flt_1_13_6224d0;           // +0x4AB660 tab gate
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 
-extern unsigned char g_6536d4;
-extern unsigned char g_6536d5;
-extern unsigned char g_6536d6;
-extern int g_73e29c[];            // 4ADD70 collected-entry table
+extern unsigned char g_save_marker_0b_6536d4;
+extern unsigned char g_save_marker_16_6536d5;
+extern unsigned char g_save_marker_21_6536d6;
+extern int g_selected_ids_73e29c[];            // 4ADD70 collected-entry table
 
 // 0x4AB240 — increment the dword at +0x10.
 
@@ -1519,7 +1519,7 @@ extern float g_flt_11_45_622358;
 #include "ui/C_cluster_51FB60.hpp"
 #include "ui/C_vt621200.hpp"   // folded: S622368QRec
 extern int g_772248;
-extern int g_65e578;
+extern int g_last_clicked_id_65e578;
 
 // 0x4AED80 — start a view scroll from the current point (+0x168/+0x16C) to
 // (x, y) clamped to the map: start, end, delta, distance, elapsed = 0.
@@ -1564,12 +1564,12 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     : B59BC60(fd, g, a3), view_1068(0)
 {
     int i;
-    if (g_6611fc >= 10.55f)
-        sub_4BE980(fd, &g_75fc58, 1);
+    if (g_save_version_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_save_marker_75fc58, 1);
     sub_4BE980(fd, &b_a0, 1);
     sub_4BE980(fd, &f_1034, 4);
     sub_4BE980(fd, &f_1060, 4);
-    if (g_6611fc >= 10.02f) {
+    if (g_save_version_6611fc >= 10.02f) {
         sub_4BE980(fd, &f_1038, 4);
         sub_4BE980(fd, &f_103c, 4);
         sub_4BE980(fd, &b_1040, 1);
@@ -1583,23 +1583,23 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
     sub_4BE980(fd, &f_1030, 4);
     sub_4BE980(fd, &f_1064, 4);
     tech_102c = new T59BC60Tech(fd, g->techsrc_1f4, this, 0);
-    if (g_6611fc > 5.0f) {
+    if (g_save_version_6611fc > 5.0f) {
         sub_4BE980(fd, &f_1678, 4);
         res_1674 = new T59BC60Res(this, fd);
     } else {
         f_1678 = 0;
         res_1674 = new T59BC60Res(this, -1);
     }
-    if (g_6611fc >= 5.3f) {
+    if (g_save_version_6611fc >= 5.3f) {
         sub_4BE980(fd, &f_166c, 4);
         sub_4BE980(fd, &f_1670, 4);
     } else {
         f_166c = -1.0f;
         f_1670 = -1.0f;
     }
-    if (g_6611fc >= 10.55f)
-        sub_4BE980(fd, &g_75fc58, 1);
-    if (g_6611fc >= 9.13f) {
+    if (g_save_version_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_save_marker_75fc58, 1);
+    if (g_save_version_6611fc >= 9.13f) {
         for (i = 0; i < 9; i++) {
             unsigned char len;
             sub_4BE980(fd, &stance_16c6[i], 1);
@@ -1632,24 +1632,24 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         memset(slots_16e4, 0, sizeof(slots_16e4));
         ally_1bac = 0;
     }
-    if (g_6611fc >= 10.55f)
-        sub_4BE980(fd, &g_75fc58, 1);
-    if (g_6611fc >= 9.17f)
+    if (g_save_version_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_save_marker_75fc58, 1);
+    if (g_save_version_6611fc >= 9.17f)
         sub_4BE980(fd, buf_1bae, 0x14);
     else
     {
         memset(buf_1bae, 0, 0x14);
     }
-    if (g_6611fc >= 9.18f)
+    if (g_save_version_6611fc >= 9.18f)
         sub_4BE980(fd, buf_1bc2, 0x14);
     else
     {
         for (i = 0; i < 5; i++)
             ((int*)buf_1bc2)[i] = 0;
     }
-    if (g_6611fc >= 10.55f)
-        sub_4BE980(fd, &g_75fc58, 1);
-    if (g_6611fc >= 9.22f) {
+    if (g_save_version_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_save_marker_75fc58, 1);
+    if (g_save_version_6611fc >= 9.22f) {
         sub_4BE980(fd, &f_1c08, 4);
         sub_4BE980(fd, &f_1c0c, 4);
         sub_4BE980(fd, &f_1c10, 4);
@@ -1674,22 +1674,22 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         f_1c28 = 0.1f;
         f_1c2c = 501;
     }
-    if (g_6611fc >= 9.67f)
+    if (g_save_version_6611fc >= 9.67f)
         sub_4BE980(fd, &b_1bfc, 1);
     else
         b_1bfc = 1;
-    if (g_6611fc >= 9.9f) {
+    if (g_save_version_6611fc >= 9.9f) {
         sub_4BE980(fd, &b_16c4, 1);
         sub_4BE980(fd, &b_16c5, 1);
     } else {
         b_16c4 = 100;
         b_16c5 = 100;
     }
-    if (g_6611fc >= 11.42f)
+    if (g_save_version_6611fc >= 11.42f)
         sub_4BE980(fd, &count_1c04, 4);
     else
         count_1c04 = 0;
-    if (g_6611fc >= 9.3f) {
+    if (g_save_version_6611fc >= 9.3f) {
         sub_4BE980(fd, &f_167c, 4);
         sub_4BE980(fd, &f_1684, 4);
         sub_4BE980(fd, &f_1688, 4);
@@ -1704,36 +1704,36 @@ C_vt62B5A0_59BC60::C_vt62B5A0_59BC60(int fd, T59BC60Game* g, int a3)
         f_1690 = 0;
         f_1698 = 0;
     }
-    if (g_6611fc >= 9.31f) {
+    if (g_save_version_6611fc >= 9.31f) {
         sub_4BE980(fd, &f_1680, 4);
         sub_4BE980(fd, &f_1694, 4);
     } else {
         f_1680 = 0;
         f_1694 = 0;
     }
-    if (g_6611fc >= 9.32f) {
+    if (g_save_version_6611fc >= 9.32f) {
         for (i = 0; i < 9; i++)
             sub_4BE980(fd, &arr_169c[i], 4);
     } else {
         for (i = 0; i < 9; i++)
             arr_169c[i] = 0;
     }
-    if (g_6611fc >= 9.38f)
+    if (g_save_version_6611fc >= 9.38f)
         obj_16c0 = new TRIBE_Tech_Tree(fd, 0);
     else
         obj_16c0 = 0;
-    if (g_6611fc >= 10.55f)
-        sub_4BE980(fd, &g_75fc58, 1);
+    if (g_save_version_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_save_marker_75fc58, 1);
     if (b_a0 == 3) {
         int flag = 1;
-        if (g_6611fc >= 7.03f)
+        if (g_save_version_6611fc >= 7.03f)
             sub_4BE980(fd, &flag, 4);
         if (flag == 1)
             view_1068 = new T59BC60Ai(id_9c, name_98, this, fd);
         f_04 = 1;
     }
-    if (g_6611fc >= 10.55f)
-        sub_4BE980(fd, &g_75fc58, 1);
+    if (g_save_version_6611fc >= 10.55f)
+        sub_4BE980(fd, &g_save_marker_75fc58, 1);
     set_1bd8 = new T59BC60Set();
     set_1c00 = new T59BC60Set();
     alerts_105c = 0;
@@ -1940,7 +1940,7 @@ void TRIBE_Player::Save_59CE70(int fd)
 {
 #ifndef MATCHED_NATIVE
     this->RGE_Player::Save_4AC4E0(fd);
-    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0xa0), 1);
     sub_4BEBD0(fd, P59CE70(0x1034), 4);
     sub_4BEBD0(fd, P59CE70(0x1060), 4);
@@ -1960,7 +1960,7 @@ void TRIBE_Player::Save_59CE70(int fd)
     res_1674->Save_5387F0(fd);
     sub_4BEBD0(fd, P59CE70(0x166c), 4);
     sub_4BEBD0(fd, P59CE70(0x1670), 4);
-    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     int i;
     for (i = 0; i < 9; i++)
     {
@@ -1986,10 +1986,10 @@ void TRIBE_Player::Save_59CE70(int fd)
         sub_4BEBD0(fd, &slots_16e4[i].flag_7c, 1);
     }
     sub_4BEBD0(fd, &ally_1bac, 2);
-    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0x1bae), 0x14);
     sub_4BEBD0(fd, slots_1bc2, 0x14);
-    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     sub_4BEBD0(fd, P59CE70(0x1c08), 4);
     sub_4BEBD0(fd, P59CE70(0x1c0c), 4);
     sub_4BEBD0(fd, P59CE70(0x1c10), 4);
@@ -2016,7 +2016,7 @@ void TRIBE_Player::Save_59CE70(int fd)
     for (i = 0; i < 9; i++)
         sub_4BEBD0(fd, (int*)P59CE70(0x169c) + i, 4);
     ((T59CE70Links*)obj_16c0)->Save_593590(fd);
-    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
     if (*(int*)P59CE70(4) == 1)
     {
         int hasAi;
@@ -2032,7 +2032,7 @@ void TRIBE_Player::Save_59CE70(int fd)
             sub_4BEBD0(fd, &hasAi, 4);
         }
     }
-    sub_4BEBD0(fd, &g_65ca24, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_65ca24, 1);
 #endif
 }
 
@@ -2205,14 +2205,14 @@ void TRIBE_Player::LoadGated_59DAC0(int a1, int a2, int a3)
     }
 }
 
-#define B5_MARK(fd) if (g_6611fc >= 10.55f) sub_4BE980(fd, &g_75fc58, 1)
+#define B5_MARK(fd) if (g_save_version_6611fc >= 10.55f) sub_4BE980(fd, &g_save_marker_75fc58, 1)
 MATCH_FUNC(0x59DB40)
 void TRIBE_Player::LoadObjs_59DB40(int fd)
 {
 #ifndef MATCHED_NATIVE
     int kind;
     B5_MARK(fd);
-    if (g_6611fc >= 9.28f) {
+    if (g_save_version_6611fc >= 9.28f) {
         sub_4BE980(fd, &obj_count, 4);
     } else {
         short n;
@@ -2264,7 +2264,7 @@ MATCH_FUNC(0x59DF30)
 void TRIBE_Player::LoadMaster_59DF30(int fd, short i, char kind, int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    if (g_6611fc >= 10.8f) {
+    if (g_save_version_6611fc >= 10.8f) {
         switch (kind) {
         case 0x46:
             ((TB5Proto**)masters_74)[i] = (TB5Proto*)new T59DF30Unit(fd, ((T59DF30Civ**)world_8c->entries_54)[((unsigned char*)this)[0x155]]->set_1c, a, b, 1);
@@ -3956,7 +3956,7 @@ void TRIBE_Player::AddAttr_5A2480(short attr, float v, char flag)
 MATCH_FUNC(0x5A2640)
 void TRIBE_Player::Flags_5A2640()
 {
-    g_75FC54 = 0;
+    g_help_unit_count_75FC54 = 0;
     field_248 = 0;
     if (sel_count_24c == 0)
         return;
@@ -3967,15 +3967,15 @@ void TRIBE_Player::Flags_5A2640()
         if (sel_list_1a8[i]) {
             if (((TB5Obj*)ADDR(sel_list_1a8[i]))->owner_0c->player_id == player_id) {
                 int cls = ((TB5Obj*)ADDR(sel_list_1a8[i]))->proto_08->class_16;
-                if (cls >= 0 && cls < g_65ca20) {
+                if (cls >= 0 && cls < g_class_flags_count_65ca20) {
                     if (cls == 0x12) {
                         field_248 |= 0x116;
-                        g_75FC54++;
-                        g_75FC50 = ((TB5Obj*)ADDR(sel_list_1a8[i]))->id_04;
+                        g_help_unit_count_75FC54++;
+                        g_help_unit_id_75FC50 = ((TB5Obj*)ADDR(sel_list_1a8[i]))->id_04;
                         if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 >= g_flt_100_61d990)
                             field_248 |= 0x80;
                     } else {
-                        field_248 |= g_65c930[cls];
+                        field_248 |= g_class_flags_65c930[cls];
                         if (cls == 4) {
                             if (((TB5Obj*)ADDR(sel_list_1a8[i]))->f44 > g_flt_0_61c584) {
                                 switch (((TB5Obj*)ADDR(sel_list_1a8[i]))->civ_4c) {
@@ -4262,7 +4262,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
             break;
         case 4:
             if (self->flags_248 & 0x10) {
-                if (g_75FC54 == 1 && a2 == g_75FC50)
+                if (g_help_unit_count_75FC54 == 1 && a2 == g_help_unit_id_75FC50)
                     break;
                 int n = (int)amount;
                 if (n > 0 && n < maxHp) {
@@ -4816,13 +4816,13 @@ C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, int a2, int a3)
     b_1C8C = 0;
     sub_4BE980(fd, &time_1C34, 4);
     sub_4BE980(fd, &field_1C38, 4);
-    if (g_6611fc <= 9.07f) {
+    if (g_save_version_6611fc <= 9.07f) {
         sub_4BE980(fd, &a2, 4);
         sub_4BE980(fd, &a2, 4);
     }
     for (int i = 0; i < 5; i++) {
         recs_1C3C[i].list_0 = new T62B750List();
-        if (g_6611fc > 9.07f) {
+        if (g_save_version_6611fc > 9.07f) {
             sub_4BE980(fd, &recs_1C3C[i].one_4, 4);
             sub_4BE980(fd, &recs_1C3C[i].zero_8, 4);
             sub_4BE980(fd, &recs_1C3C[i].lim_c, 4);
@@ -4831,7 +4831,7 @@ C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, int a2, int a3)
             recs_1C3C[i].lim_c = 0;
         }
     }
-    if (g_6611fc >= 9.97f) {
+    if (g_save_version_6611fc >= 9.97f) {
         sub_4BE980(fd, &field_1C90, 4);
         sub_4BE980(fd, &field_1C94, 4);
         sub_4BE980(fd, &field_1C98, 4);
@@ -4842,7 +4842,7 @@ C_vt62B750_5A40D0::C_vt62B750_5A40D0(int fd, int a2, int a3)
         field_1D14 = -1;
         field_1EAC = -1;
     }
-    if (g_6611fc > 9.98f) {
+    if (g_save_version_6611fc > 9.98f) {
         sub_4BE980(fd, &field_1CE8, 4);
         sub_4BE980(fd, buf_1CEC, 0x28);
         sub_4BE980(fd, &field_1D14, 4);
@@ -4886,7 +4886,7 @@ C_vt62B750_5A4350::C_vt62B750_5A4350(int a1, int a2, int a3, int a4, int a5)
     field_1C90 = 0;
     field_1C94 = 1000;
     field_1C98 = (rand() * 360 / 32767 + 0x528) * 1000;
-    field_1C9C = g_62B570;
+    field_1C9C = g_flt_40_62B570;
     float* p = (&this->arr_1CA0[9]);
     int n = 9;
     do
@@ -4931,7 +4931,7 @@ void TRIBE_Gaia::Save_5A4530(int fd)
         sub_4BEBD0(fd, (char*)this + 0x1c44 + i * 0x10, 4);
         sub_4BEBD0(fd, (char*)this + 0x1c48 + i * 0x10, 4);
     }
-    if (g_6611fc >= 9.97f) {
+    if (g_save_version_6611fc >= 9.97f) {
         sub_4BEBD0(fd, &field_1C90, 4);
         sub_4BEBD0(fd, &field_1C94, 4);
         sub_4BEBD0(fd, &field_1C98, 4);
@@ -4939,7 +4939,7 @@ void TRIBE_Gaia::Save_5A4530(int fd)
         sub_4BEBD0(fd, arr_1CA0, 0x24);
         sub_4BEBD0(fd, arr_1CC4, 0x24);
     }
-    if (g_6611fc > 9.98f) {
+    if (g_save_version_6611fc > 9.98f) {
         sub_4BEBD0(fd, &field_1CE8, 4);
         sub_4BEBD0(fd, buf_1CEC, 0x28);
         sub_4BEBD0(fd, &field_1D14, 4);
@@ -5416,9 +5416,9 @@ void TRIBE_Player::Upgrade_5A5340(TB5Obj* o)
             if (o->proto_08->f3c > 0.0f) {
                 int n;
                 int m;
-                o->Scan_531D80(g_75fbec, &n, 0x19, &m);
+                o->Scan_531D80(g_upgrade_scan_ids_75fbec, &n, 0x19, &m);
                 for (int i = 0; i < n; i++) {
-                    TB5Obj* c = ((TB5Obj*)world_8c->GetObject_5EA420(g_75fbec[i]));
+                    TB5Obj* c = ((TB5Obj*)world_8c->GetObject_5EA420(g_upgrade_scan_ids_75fbec[i]));
                     if (c)
                         c->Vb5_1d();
                 }

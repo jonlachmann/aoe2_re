@@ -18,26 +18,26 @@ extern char SegIsect_492890(S492890Seg* a, S492890Seg* b, S492890Pt* out);
 
 #ifndef MATCHED_NATIVE
 // 0x4929C0 — obstacle polygon ctor (new'd 0x2C bytes by 0x495A40): 16
-// points + 16 values, 8 boxes; counts the live obstacles in g_66e800.
-extern int g_66e800;
+// points + 16 values, 8 boxes; counts the live obstacles in g_obstacle_count_66e800.
+extern int g_obstacle_count_66e800;
 
 // 0x492A30 — obstacle polygon dtor: free the boxes, points and values; the
-// last live obstacle also frees the shared g_66e804 scratch buffer.
-extern Pt2_496480* g_66e804;
-extern int g_66e808;
+// last live obstacle also frees the shared g_obstacle_pts_66e804 scratch buffer.
+extern Pt2_496480* g_obstacle_pts_66e804;
+extern int g_obstacle_pts_cap_66e808;
 #endif // MATCHED_NATIVE
 
 // 0x492F80 — add n points to the polygon and rebuild it as their convex hull
 // (gift wrapping on a pseudo-angle, starting from the max-y/max-x point);
 // points within 1e-7 of an existing vertex are dropped. Scratch buffer
-// g_66e804 (capacity g_66e808) is shared by all obstacles.
+// g_obstacle_pts_66e804 (capacity g_obstacle_pts_cap_66e808) is shared by all obstacles.
 // WIP: logic and frame shape match; register allocation differs: the
-// original keeps the running count in ebp and never caches g_66e804 (reloads
+// original keeps the running count in ebp and never caches g_obstacle_pts_66e804 (reloads
 // it at every use), the end pointer spilled to p's slot; ours caches
-// g_66e804 in ebp and spills the count, which shifts every later block.
+// g_obstacle_pts_66e804 in ebp and spills the count, which shifts every later block.
 // Tried: separate m vs reusing n, decl order, volatile buffer + locals.
-extern Pt2_496480* g_66e804;
-extern int g_66e808;
+extern Pt2_496480* g_obstacle_pts_66e804;
+extern int g_obstacle_pts_cap_66e808;
 static inline float Angle_492F80(float dy, float dx)
 {
     float ax = dx;
@@ -59,15 +59,15 @@ static inline float Angle_492F80(float dy, float dx)
 #pragma intrinsic(memcpy)
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // Sweep 2: permute.py (bestD before bestA, bestAng == a2) 304 -> 292 diff
-// lines. Root: VC6 enregisters g_66e804 in ebp across the dedup loop and
+// lines. Root: VC6 enregisters g_obstacle_pts_66e804 in ebp across the dedup loop and
 // spills the count; orig keeps the count in ebp and reloads the global after
 // each int store. A fresh count local instead of reusing n changes nothing.
-// W3-H: the two dedup appends through a volatile view of g_66e804 (GV_492F80)
+// W3-H: the two dedup appends through a volatile view of g_obstacle_pts_66e804 (GV_492F80)
 // stop the global's register range: count in ebp like the orig, 292 -> 259.
 // Left: orig frame 0x28 (ours 0x24; ours re-spills n to its param home after
 // the loop), the start scan re-runs `fld r->y; fcomp start.y` for `>` (ours
 // reuses the flags), and the later loops' scheduling.
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
+#define GV_492F80 (*(Pt2_496480* volatile*)&g_obstacle_pts_66e804)
 
 #undef GV_492F80
 #pragma intrinsic(memcpy)
@@ -91,20 +91,20 @@ static inline float Angle_492F80(float dy, float dx)
 #include <string.h>
 #pragma intrinsic(memset)
 
-extern char g_66E840;                     // obmanager logging enabled
-extern float g_66E810;
-extern float g_66E814;
-extern float g_66E818;
-extern float g_66E81C;
-extern float g_66E820;
-extern float g_66E824;
-extern float g_66E828;
-extern float g_66E82C;
-extern float g_66E830;
-extern float g_66E834;
-extern float g_66E838;
-extern float g_66E83C;
-extern unsigned char g_653360[];          // terrain -> obstruction class
+extern char g_obmanager_log_66E840;                     // obmanager logging enabled
+extern float g_box_x1_66E810;
+extern float g_box_x0_66E814;
+extern float g_box_y1_66E818;
+extern float g_box_y0_66E81C;
+extern float g_seg_max_x_66E820;
+extern float g_seg_min_x_66E824;
+extern float g_seg_max_y_66E828;
+extern float g_seg_min_y_66E82C;
+extern float g_seg_x0_66E830;
+extern float g_seg_y0_66E834;
+extern float g_seg_x1_66E838;
+extern float g_seg_y1_66E83C;
+extern unsigned char g_terrain_obstruction_653360[];          // terrain -> obstruction class
 
 // Node pool: authoritative TObPool / TObPoolNode live in ui/C_cluster_49F3A0.hpp
 // and its .cpp (ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410, free 0x49F480).
@@ -189,7 +189,7 @@ public:
     return 0; \
 }
 
-extern TObDrawList* g_7407b0;
+extern TObDrawList* g_draw_list_7407b0;
 
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and
 // queue it on the global obstruction manager's line list.
@@ -214,14 +214,14 @@ extern void __stdcall sub_4A6E60(int a1);
 // 0x4A6E60.. — a growable array of 12-byte (x, y, z) float points that is
 // also the head of a ring (+0/+4 point at itself when empty). The static
 // instance is built by 0x494560. Ctor named by class suffix for match.py.
-extern unsigned int g_6221c0;
-extern unsigned int g_6221c4;
+extern unsigned int g_ptlist_flag_bit1_6221c0;
+extern unsigned int g_ptlist_flag_bit2_6221c4;
 extern float g_flt_1em7_61d998;
 
 // 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
 // when full. 0 when an allocation fails.
 
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // ---- from Source/ui/Path_496480.cpp
 // Path_496480 — path finder system (Path_496480_Sys, 0x494680..0x497D60 and
@@ -289,8 +289,8 @@ static inline void SetCost_497620(Path_496480* q, float c)
 {
     q->cost = c;
 }
-extern Pt2_496480 g_653270[16];
-extern Pt2_496480 g_621de8[4];
+extern Pt2_496480 g_trace_dirs_653270[16];
+extern Pt2_496480 g_trace_offsets_621de8[4];
 
 inline float D2P_496480(Vector3* p, Pt2_496480* g)
 {
@@ -398,7 +398,7 @@ Obs_496480* Obs_496480::Init_4929C0()
     nBoxes = 0;
     capBoxes = 8;
     boxes = (Box_4954F0*)operator new(0xa0);
-    g_66e800++;
+    g_obstacle_count_66e800++;
     return this;
 }
 #endif
@@ -413,12 +413,12 @@ void Obs_496480::Dtor_492A30()
         operator delete(pts);
     if (vals)
         operator delete(vals);
-    if (--g_66e800 == 0) {
-        if (g_66e804) {
-            operator delete(g_66e804);
-            g_66e804 = 0;
+    if (--g_obstacle_count_66e800 == 0) {
+        if (g_obstacle_pts_66e804) {
+            operator delete(g_obstacle_pts_66e804);
+            g_obstacle_pts_66e804 = 0;
         }
-        g_66e808 = 0;
+        g_obstacle_pts_cap_66e808 = 0;
     }
 }
 #endif
@@ -559,37 +559,37 @@ char Obs_496480::AddBox_492EC0(Box_4954F0* b, char f)
     return 1;
 }
 
-#define GV_492F80 (*(Pt2_496480* volatile*)&g_66e804)
+#define GV_492F80 (*(Pt2_496480* volatile*)&g_obstacle_pts_66e804)
 // WIP: 130 instructions differ (was 165; permute: swapped count++/bestD init, pre/post ++d, comm swaps sizeof/c and carry/a, swapped bestD/bestA, comm swap bestAng==a2, temp tmp1=360-bestA; kept tmp1 because inlining loses gain). Left: register/scheduling differences.
 // WIP: 122 instructions differ (was 130; permute: split reassigned cur loop into cur_s1 for gain; removed neutral tmp2 temp and restored a2 compound op). Left: register/scheduling differences.
 // 2026-12-21 wave 4: without the volatile 129: slot pointer `(*pg)[n]` reloads after the stores but keeps the
 // global in ebp across the loop (129); struct copy, inline setters, an inline Find() of the dedup loop,
-// abs through an inline helper: 129-137. The original never promotes g_66e804 in the dedup loop.
+// abs through an inline helper: 129-137. The original never promotes g_obstacle_pts_66e804 in the dedup loop.
 // 2026-12-21 wave 5: `last = n - 1` before the hi updates (statement permutation): 117 -> 113. Int-punned
-// appends (`*(int*)&g_66e804[n].x = *(int*)&q->x`, or through int*) instead of the volatile view: 129.
+// appends (`*(int*)&g_obstacle_pts_66e804[n].x = *(int*)&q->x`, or through int*) instead of the volatile view: 129.
 // 2026-12-22 wave 7 (113): plain / int-punned / struct-copy / int* appends and a {buf, cap} struct view of the
 // globals instead of the volatile: all 129 (the global stays promoted in ebp, reloaded after each store).
 WIP_FUNC(0x492F80)
 void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
 {
     int total = count + n;
-    if (g_66e808 < total) {
+    if (g_obstacle_pts_cap_66e808 < total) {
         int c = total + 16;
-        if (g_66e804)
-            operator delete(g_66e804);
-        g_66e804 = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
-        g_66e808 = c;
+        if (g_obstacle_pts_66e804)
+            operator delete(g_obstacle_pts_66e804);
+        g_obstacle_pts_66e804 = (Pt2_496480*)operator new(c * sizeof(Pt2_496480));
+        g_obstacle_pts_cap_66e808 = c;
     }
-    memcpy(g_66e804, pts, count * sizeof(Pt2_496480));
+    memcpy(g_obstacle_pts_66e804, pts, count * sizeof(Pt2_496480));
     Pt2_496480* end = &p[n - 1];
     n = count;
     for (Pt2_496480* q = p; q <= end; q++) {
         int i;
         for (i = 0; i < count; i++) {
-            float dx = q->x - g_66e804[i].x;
+            float dx = q->x - g_obstacle_pts_66e804[i].x;
             *(int*)&dx &= 0x7fffffff;
             if (dx < 1e-7f) {
-                float dy = q->y - g_66e804[i].y;
+                float dy = q->y - g_obstacle_pts_66e804[i].y;
                 *(int*)&dy &= 0x7fffffff;
                 if (dy < 1e-7f)
                     break;
@@ -611,11 +611,11 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
         vals = (int*)operator new(c * 4);
         cap = c;
     }
-    Pt2_496480 start = g_66e804[0];
+    Pt2_496480 start = g_obstacle_pts_66e804[0];
     int cur = 0;
     int i = 0;
     int cur_s1 = cur;
-    for (Pt2_496480* r = g_66e804; r <= &g_66e804[n - 1]; r++, i++) {
+    for (Pt2_496480* r = g_obstacle_pts_66e804; r <= &g_obstacle_pts_66e804[n - 1]; r++, i++) {
         if (r->y >= start.y && (r->y > start.y || r->x > start.x)) {
             start = *r;
             cur_s1 = i;
@@ -623,13 +623,13 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
     }
     cur = cur_s1;
     float carry = 0.0f;
-    lo.x = hi.x = g_66e804[cur].x;
+    lo.x = hi.x = g_obstacle_pts_66e804[cur].x;
     float bestA = 0.0f;
-    lo.y = hi.y = g_66e804[cur].y;
+    lo.y = hi.y = g_obstacle_pts_66e804[cur].y;
     count = 0;
     Pt2_496480* d = pts;
     for (;;) {
-        *d = g_66e804[cur];
+        *d = g_obstacle_pts_66e804[cur];
         lo.x = lo.x < d->x ? lo.x : d->x;
         lo.y = d->y > lo.y ? lo.y : d->y;
         int last = n - 1;
@@ -637,14 +637,14 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
         hi.y = d->y < hi.y ? hi.y : d->y;
         float bestD = -1.0f;
         if (cur < last)
-            g_66e804[cur] = g_66e804[n - 1];
+            g_obstacle_pts_66e804[cur] = g_obstacle_pts_66e804[n - 1];
         if (last == 0)
             return;
         count++;
         float bestAng = -1.0f;
         int best = -1;
         for (int k = 0; k < last; k++) {
-            float a = Angle_492F80(g_66e804[k].y - d->y, g_66e804[k].x - d->x);
+            float a = Angle_492F80(g_obstacle_pts_66e804[k].y - d->y, g_obstacle_pts_66e804[k].x - d->x);
             float a2 = carry + a;
             if (a2 > 360.0f)
                 a2 -= 360.0f;
@@ -652,14 +652,14 @@ void Obs_496480::AddPts_492F80(Pt2_496480* p, int n)
                 continue;
             if (a2 > bestAng) {
                 bestAng = a2;
-                float ex = d->x - g_66e804[k].x;
-                float ey = d->y - g_66e804[k].y;
+                float ex = d->x - g_obstacle_pts_66e804[k].x;
+                float ey = d->y - g_obstacle_pts_66e804[k].y;
                 best = k;
                 bestD = ey * ey + ex * ex;
                 bestA = a;
             } else {
-                float ex = d->x - g_66e804[k].x;
-                float ey = d->y - g_66e804[k].y;
+                float ex = d->x - g_obstacle_pts_66e804[k].x;
+                float ey = d->y - g_obstacle_pts_66e804[k].y;
                 float dd = ey * ey + ex * ex;
                 if (dd > bestD) {
                     best = k;
@@ -2522,8 +2522,8 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
         char any = 0;
         for (int k = 0; k < 16; k++) {
             Pt2_496480 q;
-            q.x = r * g_653270[k].x * 2.0f + p->x;
-            q.y = r * g_653270[k].y * 2.0f + p->y;
+            q.x = r * g_trace_dirs_653270[k].x * 2.0f + p->x;
+            q.y = r * g_trace_dirs_653270[k].y * 2.0f + p->y;
             if (!o->InBox_4942C0(&q)) {
                 Add_495AD0(1, 1, node, &q, g, -1, -1, -1, 0);
                 any = 1;
@@ -2604,8 +2604,8 @@ int Path_496480_Sys::Trace_497620(Obs_496480* o, Pt2_496480* p, Pt2_496480* g, O
                 if (*cnt >= max)
                     continue;
                 if ((char)a) {
-                    out.x += g_621de8[i].x * 0.001f;
-                    out.y += g_621de8[i].y * 0.001f;
+                    out.x += g_trace_offsets_621de8[i].x * 0.001f;
+                    out.y += g_trace_offsets_621de8[i].y * 0.001f;
                 }
                 node = Add_495AD0(1, 0, node, &out, 0, -1, -1, -1, 0);
                 int n = *cnt;

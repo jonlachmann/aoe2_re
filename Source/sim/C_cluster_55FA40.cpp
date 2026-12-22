@@ -9,7 +9,7 @@
 // 0x55B520 — load constructor of the AI player's +0x1658 object (vtable
 // 0x62983C, base AI module 0x4107F0): builds the member lists and the +0x300
 // byte grid, then reads the saved state from fd, gated on the data file
-// version g_6611fc. One-function ctor view (match.py needs the address in the
+// version g_save_version_6611fc. One-function ctor view (match.py needs the address in the
 // class name); field offsets as in C_cluster_55FA40.
 // WIP (6128 vs 6127 bytes; EH states, member order, version gates and the
 // inlined list adds all line up): (1) frame is 0x130 vs 0x12C, so every local
@@ -25,10 +25,10 @@
 // cnt/val in the k-loop alone: 155.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern char g_659370[];
-extern char g_741fa0[];
+extern char g_str_learn_default_uh_659370[];
+extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #endif
@@ -66,7 +66,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
 #include "gfx/T464FD0.hpp"
 #include <string.h>
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
-extern char g_659384[];
+extern char g_str_learn_s_uh_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 #pragma intrinsic(strcpy)
@@ -208,7 +208,7 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 #include "app/C_vt61D460.hpp"
-extern char g_7519F0;
+extern char g_ai_map_grid_7519F0;
 #endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
@@ -262,11 +262,11 @@ static inline int AcG561340_15(Place55FA40* p) { return p->cx_130; }
 // loop test edx/eax vs ours eax/edx. (2) frame slots: original w at [esp+0x6c],
 // ry [0x28]; ours packs w/ry at [0x20] (tried w/h order, rx inline). (3) phase 0
 // `lea eax,[ecx-5]` vs ours `add ecx,-5` (tried `w - 5 < x`, `-5 + w`).
-extern char g_7519F0;
+extern char g_ai_map_grid_7519F0;
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
+#define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
 static inline Rec55FA40* Recs_5633D0(C_cluster_55FA40* p) { return p->recs_2bc; }
@@ -277,8 +277,8 @@ static inline Rec55FA40* Recs_5633D0(C_cluster_55FA40* p) { return p->recs_2bc; 
 // +0x114C record arrays, then the +0x2E0 and +0x2F0 id lists.
 #ifndef MATCHED_NATIVE
 extern int __cdecl sub_4BE760(char* path, int mode);
-extern char g_6593A0[];   // "learn\\default.%d"
-extern char g_659390[];   // "learn\\%s%s.%d"
+extern char g_str_learn_default_d_6593A0[];   // "learn\\default.%d"
+extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
 #endif
 
 // 0x567A50 — clear the per-player tables and re-add every record not owned by
@@ -291,8 +291,8 @@ extern char g_659390[];   // "learn\\%s%s.%d"
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt620BF8.hpp"
-extern char g_7519A0;
-extern char g_7519C8;
+extern char g_ai_grid_a_7519A0;
+extern char g_ai_grid_b_7519C8;
 #endif
 // 0x565E30 — landing tile for a transport: around record `id`'s tile (box of
 // radius r, clamped) pick the passable tile (terrain 2, explored, same zones as
@@ -357,16 +357,16 @@ inline RGE_Game_World* W_567EB0() { return g_game_6645c4->world_41C; }
 #include "sim/C_cluster_55FA40_tu_5680B0_shared2.hpp"   // Unit568DA0
 int __cdecl sub_4A7CC0(Unit568DA0* u, Unit568DA0* t, Vec568DA0 from, Vec568DA0 to, float range,
                        float* len, int a11, int a12, int nblk, Rec751A28* blk, void* path);
-extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
-extern List55FA40 g_751a18;         // function-local static of 0x568DA0
-extern unsigned char g_75fa50;      // their guard bits
-extern unsigned int g_6298cc[32];   // bit masks
+extern C_global_751A28 g_find_cands_751a28;    // function-local static of 0x568DA0
+extern List55FA40 g_find_list_751a18;         // function-local static of 0x568DA0
+extern unsigned char g_find_statics_guard_75fa50;      // their guard bits
+extern unsigned int g_ai_bit_masks_6298cc[32];   // bit masks
 void Free_569C40();
 void M_569C70();
 static inline RGE_Game_World* W568DA0() { return g_game_6645c4->world_41C; }
-static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_6298cc[b]; }
-static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_6298cc[b]; }
-static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6298cc[b]) > 0; }
+static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_ai_bit_masks_6298cc[b]; }
+static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_ai_bit_masks_6298cc[b]; }
+static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_ai_bit_masks_6298cc[b]) > 0; }
 #pragma intrinsic(memset)
 #endif
 // logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
@@ -385,7 +385,7 @@ static inline Player55FA40* AcG568DA0_30(C_cluster_55FA40* p) { return p->player
 #endif
 
 // 0x569C40 — free the static id list at 0x751A18 (atexit cleanup).
-extern List55FA40 g_751a18;
+extern List55FA40 g_find_list_751a18;
 void Free_569C40();   // moved to Source/sim/tu_5680B0.cpp
 
 void M_569C70();   // moved to Source/sim/tu_5680B0.cpp

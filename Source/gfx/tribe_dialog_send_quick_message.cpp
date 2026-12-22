@@ -12,7 +12,7 @@
 // gives the original's eax/ecx picks in the label call.
 // local view kept: an EH ctor needs a real base class with the 0x4B0F30 ctor.
 class S44EE00Area { public: int GetPitch_460650(); int M_4A3D20(int v); int M_4A3D30(int v); };
-extern int g_66BDAC;
+extern int g_quick_msg_ime_66BDAC;
 class B44EE00_4B0F30 {
 public:
     B44EE00_4B0F30(char* name);   // 0x4B0F30
@@ -47,7 +47,7 @@ C_vt61FEAC_44EE00::C_vt61FEAC_44EE00(S44EE00Area* area, int mode)
     if (!AddLabel_4A4570(this, &label_804, text, 5, 5, 0x78, 0x19, 4, 1, 1, 0))
         return;
     if (!AddEdit_4A4CE0(this, &edit_800, (void*)0x662be0, 0x41, 0, 0x82, 5, 0x195, 0x19, 0xb, 1,
-                        g_66BDAC, 1))
+                        g_quick_msg_ime_66BDAC, 1))
         return;
     Focus_4A1DD0(edit_800);
 }
@@ -107,14 +107,14 @@ C_vt61FEAC_44EF20::~C_vt61FEAC_44EF20()
 #include "game/C_global_66451C.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include <string.h>
-extern int g_66BDAC;
+extern int g_quick_msg_ime_66BDAC;
 typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
 static inline RGE_Game_World* W44EF90() { return g_game_6645c4->world_41C; }
 MATCH_FUNC(0x44EF90)
 int TRIBE_Dialog_Send_Quick_Message::Notify_44EF90(TPanel* who, int code, int a3, int a4)
 {
 #define CLOSE44EF90() \
-            g_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \
+            g_quick_msg_ime_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \
             if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C) \
                 g_game_6645c4->Hook_41F730(0, 0); \
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0); \

@@ -46,17 +46,17 @@ int M_5F9100()
 
 #include "app/C_vt61CE24.hpp"
 
-extern int g_661c14;
+extern int g_rand_seed_661c14;
 
 extern int g_77279c;
 
-// 0x5FCA45 — LCG rand: seed state kept in g_661C14.
+// 0x5FCA45 — LCG rand: seed state kept in g_rand_seed_661C14.
 LIBRARY_FUNC(0x5FCA45)
 int __cdecl rand_5FCA45()
 {
-    int s = g_661c14;
+    int s = g_rand_seed_661c14;
     s = s * 214013 + 2531011;
-    g_661c14 = s;
+    g_rand_seed_661c14 = s;
     return (s >> 16) & 0x7fff;
 }
 
@@ -90,13 +90,13 @@ int __cdecl sub_5FCE14(char* dst, char* fmt, ...)
 }
 
 // 0x5FC8D4 — CRT init/refresh sequence.
-extern int g_772704;
+extern int g_fdiv_bug_772704;
 void Init_5FC8EC();   // defined below
 LIBRARY_FUNC(0x5FC8D4)
 void __cdecl sub_5FC8D4()
 {
     Init_5FC8EC();
-    g_772704 = ms_p5_mp_test_fdiv_600EE8();
+    g_fdiv_bug_772704 = ms_p5_mp_test_fdiv_600EE8();
     setdefaultprecision_600E98();
 }
 
@@ -325,7 +325,7 @@ void Init_5FC8EC()
 MATCH_FUNC(0x5FCA3B)
 void srand_5FCA3B(unsigned int v)
 {
-    g_661c14 = v;
+    g_rand_seed_661c14 = v;
 }
 
 // 0x5FD518 — cdecl helper call with constant one.

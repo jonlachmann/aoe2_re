@@ -4,7 +4,7 @@
 #include "sim/S5BDBD0.hpp"
 #include "app/C_vt61CE24.hpp"
 
-extern double g_65dcf8;                                   // scenario file version
+extern double g_scenario_version_65dcf8;                                   // scenario file version
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 
@@ -32,7 +32,7 @@ S5BDBD0* S5BDBD0::Load_5BD550(int fd, int** table, int a3)
     for (int i = 0; i < 0x10; ++i)
         field_0c[i] = -1;
     sub_4BE980(fd, &field_4, 4);
-    if (g_65dcf8 <= 1.0) {
+    if (g_scenario_version_65dcf8 <= 1.0) {
         sub_4BE980(fd, field_0c, 0x34);
         return this;
     }

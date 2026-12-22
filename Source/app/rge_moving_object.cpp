@@ -129,7 +129,7 @@ extern void __cdecl sub_4BEBD0(void* a1, void* a2, int a3);
 #endif
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
 // id itself as the class key.
@@ -201,15 +201,15 @@ extern float g_flt_quarter_pi_620b10;
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
 
-extern int g_66dfd4;
-extern int g_66e3f4;
+extern int g_skip_id_66dfd4;
+extern int g_scan_count_66e3f4;
 
 // 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
 // (ids, n), else just the unit's owner.
 // Remaining diff: same as 0x48D580 (the original loads the colour index
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
-extern int g_66dfcc;
+extern int g_skip_id_66dfcc;
 #endif
 
 // 0x48D790 — vtable +0x1C0: path from the unit's position (+0xE4) to the tile
@@ -224,7 +224,7 @@ extern int __cdecl Path_4A7900(RGE_Action_Object* u, int a5, Vector3 from, Vecto
 #include "app/C_vt61CE24_shared5.hpp"   // T48D8D0Pts
 #include "app/rge_moving_object_tribe_combat_object_shared.hpp"   // T48D8D0Obst
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
-extern int g_66dfc0;
+extern int g_path_ignore_id_66dfc0;
 static inline float LenP_48D8D0(T48D8D0Pts* p) { return p->len_18; }
 
 class T48DA30Zone {
@@ -239,11 +239,11 @@ public:
 };
 struct T48DA30Out { int f0; int f4; };
 #include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
-extern T4A83B0Finder g_66FA50;
+extern T4A83B0Finder g_path_finder_66FA50;
 
-extern int g_73e28c;
-extern int g_73e290;
-extern int g_73e294;
+extern int g_path_arg7_73e28c;
+extern int g_path_arg8_73e290;
+extern int g_path_arg9_73e294;
 
 #endif
 
@@ -325,8 +325,8 @@ public:
     void Set_4A6B10(T48EAE0Pts* p);
     void M_4A6B50(int a, int b);
 };
-extern unsigned int g_6219a8;
-extern unsigned int g_6219ac;
+extern unsigned int g_path_category_bit0_6219a8;
+extern unsigned int g_path_category_bit1_6219ac;
 #endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
@@ -390,15 +390,15 @@ public:
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
 #include "app/T48F990Finder.hpp"   // T48F990Finder
-extern T48F990Finder g_66fa50;
-extern unsigned int g_6219b0;
-extern int g_64d4dc;
-extern int g_64d4e0;
-extern int g_64d4e4;
-extern float g_653268;
-extern int g_66e3fc;
-extern int g_66dfe4[128];
-extern int g_66dbc0[256];
+extern T48F990Finder g_path_finder_66fa50;
+extern unsigned int g_path_category_bit2_6219b0;
+extern int g_use_short_path_64d4dc;
+extern int g_use_quadtree_path_64d4e0;
+extern int g_use_tile_search_64d4e4;
+extern float g_path_leg_threshold_653268;
+extern int g_exclude_count_66e3fc;
+extern int g_exclude_ids_66dfe4[128];
+extern int g_block_ids_66dbc0[256];
 extern Vector3 g_66f630;
 void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
@@ -429,7 +429,7 @@ struct V48F990 : Vector3 {
 
 #ifndef MATCHED_NATIVE
 // 0x4915B0 — push the candidate position *pos out of every unit found by the
-// last obstruction scan (g_66e380[0..g_66e3f4)) along the line from the
+// last obstruction scan (g_scan_nodes_66e380[0..g_scan_count_66e3f4)) along the line from the
 // unit's position (+0xE4); returns the number of pushes (*pos updated when > 0).
 struct T4915B0Node { char pad_00[4]; int id_04; };
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
@@ -523,8 +523,8 @@ class TRIBE_Combat_Object;
 // three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
-extern float g_621ddc[3];   // view scale x, y, z
-extern float g_653290[24];  // derived scale table
+extern float g_view_scale_621ddc[3];   // view scale x, y, z
+extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -538,7 +538,7 @@ extern float g_653290[24];  // derived scale table
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
 // The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
 // with xchg); the native build keeps the C equivalent.
-extern int g_66f64c[];
+extern int g_path_cost_table_66f64c[];
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 #include "ui/S4A9F20.hpp"
@@ -590,7 +590,7 @@ extern int __stdcall sub_492210();
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_66db6c;
+extern int g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -603,17 +603,17 @@ extern int g_66db6c;
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
-extern PaletteEntry g_740260[256];  // start palette
-extern PaletteEntry g_73fe60[256];  // blended palette
-extern char g_740660;                 // fade in
-extern int g_740664;                  // target colour
-extern float g_73fe58;                // duration (s)
-extern int g_73fe4c;                  // kept entry 1
-extern int g_73fe48;                  // kept entry 2
-extern S4D6D40Area* g_740668;         // draw area
-extern int g_73fe5c;                  // start time
-extern float g_73fe54;                // duration squared
-extern int g_73fe50;                  // percent
+extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
+extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
+extern char g_fade_in_740660;                 // fade in
+extern int g_fade_target_740664;                  // target colour
+extern float g_fade_duration_73fe58;                // duration (s)
+extern int g_fade_arg5_73fe4c;                  // kept entry 1
+extern int g_fade_arg6_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_fade_area_740668;         // draw area
+extern int g_fade_start_73fe5c;                  // start time
+extern float g_fade_duration_sq_73fe54;                // duration squared
+extern int g_fade_percent_73fe50;                  // percent
 
 #endif
 
@@ -733,7 +733,7 @@ int RGE_Action_Object::Load_48C430(int fd, int a2)
     sub_4BE980(fd, &field_D0, 4);
     sub_4BE980(fd, &byte_D4, 1);
     sub_4BE980(fd, &byte_D5, 1);
-    if (g_6611fc >= 9.58f)
+    if (g_save_version_6611fc >= 9.58f)
         sub_4BE980(fd, &onGround_C0, 1);
     int n;
     T48C860Path* prev = 0;
@@ -747,7 +747,7 @@ int RGE_Action_Object::Load_48C430(int fd, int a2)
         prev = p;
     }
     path_108 = (T48EAE0Path*)prev;
-    if (g_6611fc >= 10.1f) {
+    if (g_save_version_6611fc >= 10.1f) {
         int has;
         sub_4BE980(fd, &has, 4);
         if (has == 1) {
@@ -784,10 +784,10 @@ int RGE_Action_Object::Load_48C430(int fd, int a2)
         }
     }
     waypointCount_DC = cnt;
-    if (g_6611fc >= 10.05f) {
+    if (g_save_version_6611fc >= 10.05f) {
         sub_4BE980(fd, &field_118, 4);
         sub_4BE980(fd, field_11C, 12);
-        if (g_6611fc >= 10.06f)
+        if (g_save_version_6611fc >= 10.06f)
             sub_4BE980(fd, &field_128, 4);
         else
             field_128 = 0;
@@ -795,7 +795,7 @@ int RGE_Action_Object::Load_48C430(int fd, int a2)
         field_118 = 0;
         field_128 = 0;
     }
-    if (g_6611fc == 10.64f) {
+    if (g_save_version_6611fc == 10.64f) {
         int tmp;
         sub_4BE980(fd, &tmp, 4);
     }
@@ -1229,11 +1229,11 @@ int RGE_Action_Object::CanStand_48D580(float x, float y)
     if (g_object_manager_66db74->rows_1C[iy][ix] & (c ^ 0xff))
         return 0;
     g_object_manager_66db74->SetMargin_49C2F0(1, master_08->radius_x_34);
-    g_66dfd4 = id_04;
-    g_object_manager_66db74->SetSkip_49C270(1, &g_66dfd4, 1);
-    g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_skip_id_66dfd4 = id_04;
+    g_object_manager_66db74->SetSkip_49C270(1, &g_skip_id_66dfd4, 1);
+    g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_scan_count_66e3f4, g_scan_nodes_66e380, 0x19, -2, 0, 0);
     g_object_manager_66db74->SetMargin_49C2F0(0, 0);
-    return g_66e3f4 <= 0;
+    return g_scan_count_66e3f4 <= 0;
 }
 #endif
 
@@ -1255,12 +1255,12 @@ int RGE_Action_Object::CanStand_48D680(float x, float y, int* ids, int n)
     if (ids && n > 0) {
         g_object_manager_66db74->SetSkip_49C270(1, ids, n);
     } else {
-        g_66dfcc = id_04;
-        g_object_manager_66db74->SetSkip_49C270(1, &g_66dfcc, 1);
+        g_skip_id_66dfcc = id_04;
+        g_object_manager_66db74->SetSkip_49C270(1, &g_skip_id_66dfcc, 1);
     }
-    g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_object_manager_66db74->Scan_49CF60(x, y, 0, 0, 0x20, &g_scan_count_66e3f4, g_scan_nodes_66e380, 0x19, -2, 0, 0);
     g_object_manager_66db74->SetMargin_49C2F0(0, 0);
-    return g_66e3f4 <= 0;
+    return g_scan_count_66e3f4 <= 0;
 }
 #endif
 
@@ -1301,9 +1301,9 @@ int RGE_Action_Object::Path_48D8D0(int id, float a2, float* out)
     if (!u)
         return 0;
     T48D8D0Pts pts(-1);
-    g_66dfc0 = id;
+    g_path_ignore_id_66dfc0 = id;
     int c = g_object_manager_66db74->Mask_49C070(((float**)owner_0c->world_8c->tbl_60)[master_08->terrain_table_6E]);
-    ((T48D8D0Obst*)g_object_manager_66db74->helper_1B8)->Set_494A80(1, &g_66dfc0, 2, c);
+    ((T48D8D0Obst*)g_object_manager_66db74->helper_1B8)->Set_494A80(1, &g_path_ignore_id_66dfc0, 2, c);
     int r = ((T48D8D0Obst*)g_object_manager_66db74->helper_1B8)->Find_496480(world_x_38, world_y_alias_3c, master_08->radius_x_34,
                                              u->world_x_38, u->world_y_alias_3c, id, a2, c, &pts, 0,
                                              owner_0c->player_id, 0, 0, 1);
@@ -1350,10 +1350,10 @@ int RGE_Action_Object::Path_48DA30(int id, int a2, int a3, int a4, int a5, void*
     }
     T48D8D0Pts pts(-1);
     ((T48DA30Out*)a6)->f4 = 0;
-    int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, (int)u->world_x_38, (int)u->world_y_alias_3c,
+    int r = g_path_finder_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, (int)u->world_x_38, (int)u->world_y_alias_3c,
                                  this, a2, id, a3, a4, a5, &pts, 0);
     if (a5 != -1)
-        g_66FA50.CopyIds_4A9A00(a6);
+        g_path_finder_66FA50.CopyIds_4A9A00(a6);
     return r;
 }
 #endif
@@ -1369,13 +1369,13 @@ int RGE_Action_Object::Path_48DC00(Point3i pos, int a4, int a5, int a6, int a7, 
     RGE_Map* m = owner_0c->world_8c->map_34;
     if (pos.x >= m->width || pos.y >= m->height || !a12)
         return 0;
-    g_73e28c = a7;
-    g_73e290 = a8;
-    g_73e294 = a9;
-    int r = g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pos.x, pos.y, this, a4, a5, a6, a10, a11, a12, 0);
-    g_73e28c = -1;
-    g_73e290 = -1;
-    g_73e294 = -1;
+    g_path_arg7_73e28c = a7;
+    g_path_arg8_73e290 = a8;
+    g_path_arg9_73e294 = a9;
+    int r = g_path_finder_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pos.x, pos.y, this, a4, a5, a6, a10, a11, a12, 0);
+    g_path_arg7_73e28c = -1;
+    g_path_arg8_73e290 = -1;
+    g_path_arg9_73e294 = -1;
     return r;
 }
 #endif
@@ -1734,7 +1734,7 @@ void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, int a3)
     T48D8D0Pts* l = new T48D8D0Pts(-1);
     if (!l)
         return 0;
-    g_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pt[0], pt[1], this, a2, a3, 0, -1, -1, l, 0);
+    g_path_finder_66FA50.Find_4A83B0((int)world_x_38, (int)world_y_alias_3c, pt[0], pt[1], this, a2, a3, 0, -1, -1, l, 0);
     return l;
 #else
     return 0;
@@ -1860,13 +1860,13 @@ int RGE_Action_Object::SetPath_48EAE0(int a1, float x, float y, float z, int a5,
             path_108->f18 = a8;
     }
     if (a6 == 1)
-        p->flags_20.Set(g_6219a8);
+        p->flags_20.Set(g_path_category_bit0_6219a8);
     else
-        p->flags_20.Clr(g_6219a8);
+        p->flags_20.Clr(g_path_category_bit0_6219a8);
     if (a7 == 1)
-        p->flags_20.Set(g_6219ac);
+        p->flags_20.Set(g_path_category_bit1_6219ac);
     else
-        p->flags_20.Clr(g_6219ac);
+        p->flags_20.Clr(g_path_category_bit1_6219ac);
 #endif
     return 1;
 }
@@ -2270,8 +2270,8 @@ int RGE_Action_Object::FollowPath_48F990()
                 }
             }
         }
-        if ((P48->categoryMask_30 & g_6219a8) > 0) {
-            if ((P48->categoryMask_30 & g_6219ac) > 0) {
+        if ((P48->categoryMask_30 & g_path_category_bit0_6219a8) > 0) {
+            if ((P48->categoryMask_30 & g_path_category_bit1_6219ac) > 0) {
                 if (P48->step_18 < AcG48F990_11(pts))
                     SetLocation_48CF00(pts->GetAt_4A6EE0(P48->step_18).x,
                                        pts->GetAt_4A6EE0(P48->step_18).z,
@@ -2287,7 +2287,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     || pts->GetAt_4A6EE0(P48->step_18).z > OW48->map_34->height - master_08->radius_y_38)
                     P48->step_18++;
             }
-            if (!((pts->flags_20.v & g_6219a8) > 0)) {
+            if (!((pts->flags_20.v & g_path_category_bit0_6219a8) > 0)) {
                 float d10 = Dist_52B510(pts->GetAt_4A6EE0(P48->step_18 - 1).x,
                                         pts->GetAt_4A6EE0(P48->step_18 - 1).z, 0);
                 float d14;
@@ -2303,7 +2303,7 @@ int RGE_Action_Object::FollowPath_48F990()
                             }
                         }
                     }
-                    if ((P48->categoryMask_30 & g_6219b0) > 0) {
+                    if ((P48->categoryMask_30 & g_path_category_bit2_6219b0) > 0) {
                         d14 = 0.0f;
                         P48->SetCategory_4A6B90(2, 0);
                     }
@@ -2353,7 +2353,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 delete P48;
                 path_108 = (T48EAE0Path*)next;
                 next->state_1c = 2;
-                if (P48->entry_10 && (((T48EAE0Pts*)P48->entry_10)->flags_20.v & g_6219a8) > 0)
+                if (P48->entry_10 && (((T48EAE0Pts*)P48->entry_10)->flags_20.v & g_path_category_bit0_6219a8) > 0)
                     P48->step_18 = ((T48EAE0Pts*)P48->entry_10)->M_4A7140(P48->step_18, 1);
                 continue;
             } else if (kind == 3) {
@@ -2379,7 +2379,7 @@ int RGE_Action_Object::FollowPath_48F990()
             T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
             if (!lp)
                 lp = (T48EAE0Pts*)W48()->FindPath_5EACB0(((S4A69F0*)P48)->M_4A69F0());
-            if (!lp || !((lp->flags_20.v & g_6219a8) > 0)) {
+            if (!lp || !((lp->flags_20.v & g_path_category_bit0_6219a8) > 0)) {
                 if (P48->M_4A6A90(1) <= 0) {
                     P48->M_4A6B70();
                     Stop_48F830();
@@ -2415,7 +2415,7 @@ int RGE_Action_Object::FollowPath_48F990()
             float best2;
             d = pts->GetAt_4A6EE0(P48->step_18) - position_E4;
             legDist = (float)sqrt((d.z * d.z + d.x * d.x));
-            if (P48->field_0c == 2 && 1 == g_64d4e0 && legDist > g_653268) {
+            if (P48->field_0c == 2 && 1 == g_use_quadtree_path_64d4e0 && legDist > g_path_leg_threshold_653268) {
                 T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(master_08);
                 if (quad) {
                     float tr = 0.0f;
@@ -2452,7 +2452,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 nl->time_1c = OW48->world_time_10;
             }
             best2 = 3.4028235e38f;
-            if ((!planned || nl->count_0c <= 2) && g_64d4dc == 1 && legDist <= 10.0f) {
+            if ((!planned || nl->count_0c <= 2) && g_use_short_path_64d4dc == 1 && legDist <= 10.0f) {
                 planned = 0;
                 linked = 0;
                 nl->count_0c = 0;
@@ -2462,7 +2462,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     AddExclude_48BD20(target);
                 planned = sub_4A7720(position_E4, pts->GetAt_4A6EE0(P48->step_18),
                                      master_08->radius_x_34, P48->range_20, P48->field_24,
-                                     g_66dfe4, g_66e3fc, g_66dbc0, nblk, nl,
+                                     g_exclude_ids_66dfe4, g_exclude_count_66e3fc, g_block_ids_66dbc0, nblk, nl,
                                      OW48->tbl_60[master_08->terrain_table_6E], 0, owner_0c->player_id);
                 nl->ComputeLength_4A70C0();
                 nl->time_1c = OW48->world_time_10;
@@ -2486,8 +2486,8 @@ int RGE_Action_Object::FollowPath_48F990()
                     AddExclude_48BD20(this);
                     if (target)
                         AddExclude_48BD20(target);
-                    Scan_48BAF0(this, position_E4, pts->GetAt_4A6EE0(P48->step_18), g_66dfe4, g_66e3fc, 1, 1.0f);
-                    if (g_66e3f4 == 0) {
+                    Scan_48BAF0(this, position_E4, pts->GetAt_4A6EE0(P48->step_18), g_exclude_ids_66dfe4, g_exclude_count_66e3fc, 1, 1.0f);
+                    if (g_scan_count_66e3f4 == 0) {
                         nl->count_0c = 0;
                         nl->PushFront_4A6F50(position_E4);
                         nl->Append_4A6FF0(pts->GetAt_4A6EE0(P48->step_18));
@@ -2500,10 +2500,10 @@ int RGE_Action_Object::FollowPath_48F990()
             if (!planned || nl->count_0c < 2 || nl->length_18 < 0.01f) {
                 if (!target ? legDist >= 1.0f
                             : Dist_52B460(target) >= 1.0f || target->master_08->id_10 == 0x2d) {
-                    if (g_64d4e4 == 1) {
+                    if (g_use_tile_search_64d4e4 == 1) {
                         nl->count_0c = 0;
                         linked = 0;
-                        planned = g_66fa50.Find_4A83B0((int)position_E4.x, (int)position_E4.z,
+                        planned = g_path_finder_66fa50.Find_4A83B0((int)position_E4.x, (int)position_E4.z,
                                                        (int)pts->GetAt_4A6EE0(P48->step_18).x,
                                                        (int)pts->GetAt_4A6EE0(P48->step_18).z,
                                                        this, P48->range_20, P48->field_24, 0, -1, -1, nl, 0);
@@ -2527,7 +2527,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 }
             }
             if (!planned || nl->count_0c < 2 || nl->length_18 < 0.01f) {
-                if (P48->field_0c == 2 && g_64d4e0 == 1 && legDist < g_653268) {
+                if (P48->field_0c == 2 && g_use_quadtree_path_64d4e0 == 1 && legDist < g_path_leg_threshold_653268) {
                     T48F990Quad* quad = ((T48F990Quads*)W48()->obj_74)->GetQuadtree_487370(AcG48F990_31(this));
                     T48EAE0Pts tmp(-1);
                     if (quad) {
@@ -2552,7 +2552,7 @@ int RGE_Action_Object::FollowPath_48F990()
                                 Smooth_48BD90(this, nl);
                                 nl->ComputeLength_4A70C0();
                                 nl->time_1c = OW48->world_time_10;
-                                if (nl->length_18 < g_653268) {
+                                if (nl->length_18 < g_path_leg_threshold_653268) {
                                     planned = 0;
                                     nl->count_0c = 0;
                                 }
@@ -2576,7 +2576,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     np->field_24 = P48->field_24;
                     path_108 = (T48EAE0Path*)np;
                     pts = nl;
-                    if (g_64d4dc == 1 || g_64d4e4 == 1)
+                    if (g_use_short_path_64d4dc == 1 || g_use_tile_search_64d4e4 == 1)
                         continue;
                 } else {
                     np->M_4A6B10((S4A6Child*)nl);
@@ -2595,11 +2595,11 @@ int RGE_Action_Object::FollowPath_48F990()
                 Dist_52B510(tmp7, tmp8, 0);
                 if (target) {
                     Dist_52B460(target);
-                    if ((P48->categoryMask_30 & g_6219b0) > 0)
+                    if ((P48->categoryMask_30 & g_path_category_bit2_6219b0) > 0)
                         P48->SetCategory_4A6B90(2, 0);
                 }
                 if (planned == 1 && dist <= P48->range_20) {
-                    if (!((pts->flags_20.v & g_6219a8) > 0)) {
+                    if (!((pts->flags_20.v & g_path_category_bit0_6219a8) > 0)) {
                         Stop_48F830();
                         return 2;
                     }
@@ -2615,7 +2615,7 @@ int RGE_Action_Object::FollowPath_48F990()
                     Stop_48F830();
                     return 0;
                 }
-                if ((pts->flags_20.v & g_6219a8) > 0) {
+                if ((pts->flags_20.v & g_path_category_bit0_6219a8) > 0) {
                     SetWait_48F950(0.5f);
                     return 0;
                 }
@@ -2664,12 +2664,12 @@ int RGE_Action_Object::FollowPath_48F990()
             if (IsMode_52C620(1)) {
                 Clear_48BD10();
                 AddExclude_48BD20(this);
-                Scan_48BAF0(this, position_E4, to, g_66dfe4, g_66e3fc, 0, 1.0f);
-                if (g_66e3f4 > 0) {
+                Scan_48BAF0(this, position_E4, to, g_exclude_ids_66dfe4, g_exclude_count_66e3fc, 0, 1.0f);
+                if (g_scan_count_66e3f4 > 0) {
                     int added = 0;
                     int hitTarget = 0;
-                    for (int i = 0; i < g_66e3f4; i++) {
-                        T48F990Obj* ho = ((T48F990Obj*)g_66e380[i]->unit_8);
+                    for (int i = 0; i < g_scan_count_66e3f4; i++) {
+                        T48F990Obj* ho = ((T48F990Obj*)g_scan_nodes_66e380[i]->unit_8);
                         if (!ho)
                             continue;
                         RGE_Action_Object* o = (RGE_Action_Object*)sub_48BF10((int)OW48->GetObject_5EA420(ho->id_04));
@@ -2685,27 +2685,27 @@ int RGE_Action_Object::FollowPath_48F990()
                         if (P48->field_24 >= 0 && o->id_04 == P48->field_24)
                             hitTarget = 1;
                         if (grp && !grp->M_46C690(id_04)) {
-                            short c = g_66e380[i]->unit_8->master_08->cls_16;
+                            short c = g_scan_nodes_66e380[i]->unit_8->master_08->cls_16;
                             if (c != 3 && c != 0x1b && c != 0x27 && c != 0x34)
                                 continue;
                         }
                         if (pts->time_1c < (unsigned int)o->MoveTime_407CF0()) {
                             added++;
                             if (nblk < 256) {
-                                g_66dbc0[nblk] = o->id_04;
+                                g_block_ids_66dbc0[nblk] = o->id_04;
                                 nblk++;
                             }
                         }
                     }
                     Avoid_4915B0(&to);
-                    if (g_66e3f4 == 1 && hitTarget == 1) {
+                    if (g_scan_count_66e3f4 == 1 && hitTarget == 1) {
                         P48->SetCategory_4A6B90(0, 1);
                         P48->SetCategory_4A6B90(2, 1);
                         continue;
                     }
                     if (added > 0) {
-                        for (int j = 0; j < g_66e3f4; j++) {
-                            T48F990Obj* ho = ((T48F990Obj*)g_66e380[j]->unit_8);
+                        for (int j = 0; j < g_scan_count_66e3f4; j++) {
+                            T48F990Obj* ho = ((T48F990Obj*)g_scan_nodes_66e380[j]->unit_8);
                             if (!ho)
                                 continue;
                             if (P48->field_24 >= 0 && ho->id_04 == P48->field_24)
@@ -2746,7 +2746,7 @@ int RGE_Action_Object::FollowPath_48F990()
                 P48->SetCategory_4A6B90(0, 1);
                 continue;
             }
-        } else if (!((pts->flags_20.v & g_6219a8) > 0) && P48->range_20 > 0.1f) {
+        } else if (!((pts->flags_20.v & g_path_category_bit0_6219a8) > 0) && P48->range_20 > 0.1f) {
             T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
             if (lp) {
                 int cnt = lp->count_0c;
@@ -2772,7 +2772,7 @@ int RGE_Action_Object::FollowPath_48F990()
         }
         int clamped = 0;
         float ang = TurnAngle_491AA0(&fwd, &dir, dt, &clamped);
-        if (!((P48->categoryMask_30 & g_6219a8) > 0))
+        if (!((P48->categoryMask_30 & g_path_category_bit0_6219a8) > 0))
             Rotate_48F6A0(ang);
         T48EAE0Pts* lp = (T48EAE0Pts*)((S4A69F0*)P48)->M_4A6A10();
         if (lp && fabs(Last48(lp)->x - goal.x) < 0.5 && fabs(Last48(lp)->z - goal.z) < 0.5)
@@ -2800,9 +2800,9 @@ int RGE_Action_Object::Avoid_4915B0(Vector3* pos)
 {
     int hits = 0;
     Vector3 p = *pos;
-    for (int i = 0; i < g_66e3f4; i++) {
+    for (int i = 0; i < g_scan_count_66e3f4; i++) {
         Vector3 lo, hi, olo, ohi, ov, d, e;
-        TObNode* h = g_66e380[i];
+        TObNode* h = g_scan_nodes_66e380[i];
         lo.x = p.x - master_08->radius_x_34;
         lo.z = p.z - master_08->radius_y_38;
         hi.x = p.x + master_08->radius_x_34;
@@ -3028,7 +3028,7 @@ int RGE_Action_Object::PathFlag_492180()
 {
 #ifndef MATCHED_NATIVE
     if (path_108 && path_108->pts_10)
-        return 0u < (path_108->pts_10->flags_20.v & g_6219a8);
+        return 0u < (path_108->pts_10->flags_20.v & g_path_category_bit0_6219a8);
 #endif
     return 0;
 }

@@ -8,7 +8,7 @@
 
 #include "crt/win32_imports.hpp"
 
-extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
+extern int g_close_requested_74067C;          // close-request latch (WM_CLOSE seen once)
 
 // 0x4DA4B0 — a panel's rect changed: when the focused panel of the 0x66EA48
 // panel system overlaps it (either rect has an edge inside or spanning the
@@ -34,9 +34,9 @@ public:
 #include <stdio.h>
 #include <string.h>
 extern char g_vt_624914;
-extern unsigned g_740674;
-extern int g_740678;
-extern int g_740680;
+extern unsigned g_tooltip_time_740674;
+extern int g_tooltip_force_740678;
+extern int g_game_sound_id_740680;
 
 class G4D70Pnl {                  // panels / buttons built by the game screen
 public:
@@ -513,7 +513,7 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 // register-rotation phase: from +0x1B2 on the original picks eax where we pick
 // edx (first temp after the +0xD0 virtual call), and the vptr/temp registers
 // of every later virtual call / time compare alternate the other way round.
-// The third `new` uses g_6543C4 (the same "lost.wav") so VC6 does not
+// The third `new` uses g_str_lost_wav_6543C4 (the same "lost.wav") so VC6 does not
 // cross-jump it into the first one; the original keeps the three apart.
 // Also tried (identical output): nested `if (won||st==4) { if (52c) }`,
 // unsigned char st, dropping the `now` block, an SGRpt* local for field_90.
@@ -625,7 +625,7 @@ static inline int GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
 static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_1610; }
 
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
-// arguments a, b). With g_6542c0 clear only the map, score, speed, chat and
+// arguments a, b). With g_commands_enabled_6542c0 clear only the map, score, speed, chat and
 // menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
 // logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
 // the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
@@ -649,13 +649,13 @@ public:
 #endif
 
 typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
-extern char g_654448[];
-extern char g_654438[];
-extern char g_654428[];
-extern char g_654418[];
-extern char g_654408[];
-extern char g_6543f8[];
-extern char g_6543e8[];
+extern char g_str_btnbrda_d_shp_654448[];
+extern char g_str_btnbrdb_d_shp_654438[];
+extern char g_str_btnbrdc_d_shp_654428[];
+extern char g_str_game_d_d_slp_654418[];
+extern char g_str_game_c_d_slp_654408[];
+extern char g_str_game_b_d_slp_6543f8[];
+extern char g_str_game_a_d_slp_6543e8[];
 
 // 0x4DF6B0 - track the current player's selected object (+0x1214, player
 // +0x1A4) and +0x1218; on a change leave the 0x15 state's view mode, drop
@@ -669,7 +669,7 @@ extern char g_6543e8[];
 // if/else vs early return, a separate `sel` copy, an inline getter
 // (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
 // in the condition, `changed` reused as the pointer (second def): no change.
-extern int g_740680;
+extern int g_game_sound_id_740680;
 
 // 0x4DFA70 — button label: the object's name (string `id`) followed by its
 // cost "(food: n  wood: n  stone: n)" from the three type/amount pairs of the
@@ -681,19 +681,19 @@ struct SGCost3 {                  // three resource cost slots at +0x8
 
 typedef int (__cdecl* Sprintf3_4DFDB0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf4_4DFDB0)(char*, const char*, const char*, const char*);
-extern char g_64e428[];
+extern char g_str_fmt_s_s_64e428[];
 
 // 0x4E00D0 — reset the tooltip tracking: position -1/-1, timer and hovered
 // panel cleared, force the next tooltip check and invalidate the cached
 // help id/word.
-extern int g_740678;
-extern short g_6542c8;
-extern int g_6542cc;
+extern int g_tooltip_force_740678;
+extern short g_tooltip_id_6542c8;
+extern int g_tooltip_obj_6542cc;
 
 // 0x4E0330 — qsort comparator (latches both pointers in 0x74066C/0x740670):
 // orders records by +0x10, +0x8, +0xC, +0x4, larger first.
-extern void* g_74066C;
-extern void* g_740670;
+extern void* g_compare_a_74066C;
+extern void* g_compare_b_740670;
 struct SGSortRec_4E0330 { int f0; int f4; int f8; int fc; int f10; };
 
 // 0x4E03B0 — the in-game score list (rows +0x11B0): one record per player
@@ -872,10 +872,10 @@ public:
 class T4E8510Player { public: char pad_00[0xa1]; unsigned char field_a1; };
 
 extern "C" int __cdecl abs(int);
-extern unsigned g_740674;     // last tooltip show time
+extern unsigned g_tooltip_time_740674;     // last tooltip show time
 typedef int (__cdecl* Sprintf3_4E1FD0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf3_4E1E10)(char*, const char*, char*);
-extern int g_75FF18;
+extern int g_no_music_75FF18;
 
 // 0x4E1850 — refresh the resource readout `res` (0 food .. 2 stone; 0x38
 // ignored) of the selected trade object: its stock button (count, enabled,
@@ -967,7 +967,7 @@ class T4E3020App { public: void M_421C70(char v); void M_421C90(char v); };
 
 // 0x4E30C0 — toggle the game object's +0x914 flag (first toggle-off only
 // arms 0x75FF48) and swap the +0x11AC / +0x106C panels.
-extern int g_75FF48;
+extern int g_timing_stats_75FF48;
 
 // 0x4E3440 — unless vetoed, run the current player's 0x59F0A0.
 class T4E3440Player { public: void Cmd_59F0A0(); };
@@ -1327,8 +1327,8 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     f_1300 = -1;
     f_1304 = -1;
     f_1308[0] = 0;
-    g_740678 = 0;
-    g_740674 = 0;
+    g_tooltip_force_740678 = 0;
+    g_tooltip_time_740674 = 0;
     f_1708 = 0;
     f_170c = -1;
     f_1710 = 0;
@@ -1927,7 +1927,7 @@ C_scr_game_4D70C0::C_scr_game_4D70C0() : TScr4D70("Game Screen")
     }
     f_180e = f_180d + f_180c;
     g_game_6645c4->Set9D0_421B60(0);
-    g_740680 = ((G4D70Snd*)f_1200->obj_70)->AddId_524690(0xb92, 0, 0, 0, 0, 0x13, 0);
+    g_game_sound_id_740680 = ((G4D70Snd*)f_1200->obj_70)->AddId_524690(0xb92, 0, 0, 0, 0, 0x13, 0);
     M_4E8570();
     return;
 fail:
@@ -1951,9 +1951,9 @@ C_scr_game_4D9B10::~C_scr_game_4D9B10()
 {
     int i;
 
-    if (g_740680) {
-        game_1200->cmd_70->Remove_5246F0(g_740680);
-        g_740680 = 0;
+    if (g_game_sound_id_740680) {
+        game_1200->cmd_70->Remove_5246F0(g_game_sound_id_740680);
+        g_game_sound_id_740680 = 0;
     }
     g_panel_system_66ea48.DestroyPanel_49F960("Config Dialog");
     if (sound_17ac) {
@@ -2565,7 +2565,7 @@ void TRIBE_Screen_Game::Tick_4DB890()
                                 else if (((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->type_a2 == 1)
                                     sound_17ac = new SGSound(SndSys_4DB890(), "won.wav", 0xc490);
                                 else
-                                    sound_17ac = new SGSound(SndSys_4DB890(), g_6543C4, 0xc491);
+                                    sound_17ac = new SGSound(SndSys_4DB890(), g_str_lost_wav_6543C4, 0xc491);
                                 if (sound_17ac) {
                                     sound_17ac->Play_5207B0(0, -1, 0);
                                     sound_17ac->Set_520A80(1);
@@ -2658,8 +2658,8 @@ int TRIBE_Screen_Game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, i
             if (!alt && !ctrl && !shift)
                 TogglePause_4E3850();
         }
-    } else if (msg == 0x10 && !g_74067C) {
-        g_74067C = 1;
+    } else if (msg == 0x10 && !g_close_requested_74067C) {
+        g_close_requested_74067C = 1;
         int mode = g_game_6645c4->gameMode_1D8;
         if ((mode == 5 || mode == 4 || mode == 6 || mode == 7) && !IsIconic(render_area_20->Wnd_4)) {
             YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 100);
@@ -3044,7 +3044,7 @@ int TRIBE_Screen_Game::KeyDown_4DCBF0(int key, int count, int alt, int ctrl, int
     }
     if (player_1214 &&
         ((THotkeyTable*)g_game_6645c4->Get_5BC9B0())->Find_472FB0(0, key, ctrl, alt, shift) == 0xc) {
-        if (!mp && g_6542c0)
+        if (!mp && g_commands_enabled_6542c0)
             M_4E2CD0();
         return 1;
     }
@@ -3275,7 +3275,7 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
                 g_game_6645c4->QuitGame_5B8800();
                 return 1;
             }
-            g_74067C = 0;
+            g_close_requested_74067C = 0;
             if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             return 1;
@@ -3289,7 +3289,7 @@ int TRIBE_Screen_Game::Action_4DD780(SGPnl* who, int code, int a, int b)
                 g_game_6645c4->M_41F5F0();
                 return 1;
             }
-            g_74067C = 0;
+            g_close_requested_74067C = 0;
             if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             return 1;
@@ -3337,7 +3337,7 @@ WIP_FUNC(0x4DE050)
 void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    if (g_6542c0) {
+    if (g_commands_enabled_6542c0) {
         switch (cmd) {
         case 1: M_4E41A0(); return;
         case 2: M_4E3760(); return;
@@ -3421,8 +3421,8 @@ void TRIBE_Screen_Game::Command_4DE050(int cmd, int a, int b)
         case 152: {
             view_1064->FreeAnims_5DB200();
             view_1064->V_20(1);
-            if (g_740680)
-                game_1200->cmd_70->M_5247E0(g_740680, 0);
+            if (g_game_sound_id_740680)
+                game_1200->cmd_70->M_5247E0(g_game_sound_id_740680, 0);
             T62AAE0XObj** objs;
             int n;
             if (((SGPlayer*)g_game_6645c4->CurrentPlayer_41F840())->V_A8((int*)&objs, &n, 3, -1, -1, -1, 0, 0)) {
@@ -3624,37 +3624,37 @@ void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
                 }
                 if (shape_100c)
                     delete shape_100c;
-                ((Sprintf1_4DF230)sub_5FCE14)(name, g_654448, 2);
+                ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_btnbrda_d_shp_654448, 2);
                 shape_100c = new TShape(name, 0xc61b);
                 if (shape_1014)
                     delete shape_1014;
-                ((Sprintf1_4DF230)sub_5FCE14)(name, g_654438, 2);
+                ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_btnbrdb_d_shp_654438, 2);
                 shape_1014 = new TShape(name, 0xc61f);
                 if (shape_1018)
                     delete shape_1018;
-                ((Sprintf1_4DF230)sub_5FCE14)(name, g_654428, 2);
+                ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_btnbrdc_d_shp_654428, 2);
                 shape_1018 = new TShape(name, 0xc63d);
                 if (shape_1008)
                     delete shape_1008;
                 int res = civ_170c;
                 if (width_14 >= 0x640 && height_18 >= 0x4b0)
                 {
-                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_654418, res);
+                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_game_d_d_slp_654418, res);
                     res += 0xc7ce;
                 }
                 else if (width_14 >= 0x500 && height_18 >= 0x400)
                 {
-                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_654408, p->b155);
+                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_game_c_d_slp_654408, p->b155);
                     res = p->b155 + 0xc7c4;
                 }
                 else if (width_14 >= 0x400 && height_18 >= 0x300)
                 {
-                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_6543f8, p->b155);
+                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_game_b_d_slp_6543f8, p->b155);
                     res = p->b155 + 0xc7b0;
                 }
                 else
                 {
-                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_6543e8, p->b155);
+                    ((Sprintf1_4DF230)sub_5FCE14)(name, g_str_game_a_d_slp_6543e8, p->b155);
                     res = p->b155 + 0xc79c;
                 }
                 shape_1008 = new TShape(name, res);
@@ -3701,14 +3701,14 @@ void TRIBE_Screen_Game::TrackSelected_4DF6B0()
             ((SGSelObj*)player_1214)->master_8->type_4 == 0x50 && ((SGSelObj*)player_1214)->f1fc &&
             ((SGSelObj*)player_1214)->f20c != ((SGSelObj*)player_1214)->f4)
         {
-            game_1200->cmd_70->Move_5247B0(g_740680, ((SGSelObj*)player_1214)->f200,
+            game_1200->cmd_70->Move_5247B0(g_game_sound_id_740680, ((SGSelObj*)player_1214)->f200,
                                            ((SGSelObj*)player_1214)->f204, ((SGSelObj*)player_1214)->f208);
-            game_1200->cmd_70->M_5247E0(g_740680, 1);
+            game_1200->cmd_70->M_5247E0(g_game_sound_id_740680, 1);
             M_4E4CE0();
         }
         else
         {
-            game_1200->cmd_70->M_5247E0(g_740680, 0);
+            game_1200->cmd_70->M_5247E0(g_game_sound_id_740680, 0);
             M_4E4CE0();
         }
     }
@@ -3957,7 +3957,7 @@ int TRIBE_Screen_Game::SetButton_4DFDB0(TRIBE_Panel_Button* btn, int a2, int typ
     {
         self->GetString_4A2140(0x4d13, fmt, 0x100);
         ((Sprintf3_4DFDB0)sub_5FCE14)(tmp, fmt, extra);
-        ((Sprintf4_4DFDB0)sub_5FCE14)(full, g_64e428, name, tmp);
+        ((Sprintf4_4DFDB0)sub_5FCE14)(full, g_str_fmt_s_s_64e428, name, tmp);
         btn->SetText_5A5DD0(full);
     }
     btn->hotkey_2a8 = v;
@@ -4022,9 +4022,9 @@ void TRIBE_Screen_Game::ResetTooltip_4E00D0()
     tip_y_12dc = -1;
     tip_time_12e0 = 0;
     help_obj_12e8 = 0;
-    g_740678 = 1;
-    g_6542c8 = -1;
-    g_6542cc = -1;
+    g_tooltip_force_740678 = 1;
+    g_tooltip_id_6542c8 = -1;
+    g_tooltip_obj_6542cc = -1;
 }
 
 // 0x4E0110 — fill the ten +0x113C score rows: mode 2 shows row kind 3 only;
@@ -4097,8 +4097,8 @@ void TRIBE_Screen_Game::FillScores_4E0110()
 MATCH_FUNC(0x4E0330)
 int __cdecl Compare_4E0330(const void* a, const void* b)
 {
-    g_740670 = (void*)b;
-    g_74066C = (void*)a;
+    g_compare_b_740670 = (void*)b;
+    g_compare_a_74066C = (void*)a;
     const SGSortRec_4E0330* pa = (const SGSortRec_4E0330*)a;
     const SGSortRec_4E0330* pb = (const SGSortRec_4E0330*)b;
     if (pb->f10 > pa->f10) return 1;
@@ -4635,7 +4635,7 @@ MATCH_FUNC(0x4E1E10)
 void TRIBE_Screen_Game::TerrainMusic_4E1E10()
 {
 #ifndef MATCHED_NATIVE
-    if (g_game_6645c4->progInfo_24->field_8a8 == 0 || g_game_6645c4->soundSystem_80 == 0 || g_75FF18 != 0)
+    if (g_game_6645c4->progInfo_24->field_8a8 == 0 || g_game_6645c4->soundSystem_80 == 0 || g_no_music_75FF18 != 0)
         return;
     unsigned now = timeGetTime();
     if (playing_12d0) {
@@ -4695,8 +4695,8 @@ MATCH_FUNC(0x4E1FD0)
 void TRIBE_Screen_Game::UpdateTip_4E1FD0()
 {
 #ifndef MATCHED_NATIVE
-    int force = g_740678;
-    g_740678 = 0;
+    int force = g_tooltip_force_740678;
+    g_tooltip_force_740678 = 0;
     void* hwnd = g_game_6645c4->hwnd_28;
     if (GetForegroundWindow() != hwnd)
         return;
@@ -4723,7 +4723,7 @@ void TRIBE_Screen_Game::UpdateTip_4E1FD0()
         pnl_1128->Hide_4B70F0();
         pnl_1130->V_14(0);
         if (!force && (old_obj == 0 || old_obj == view_1064 || old_obj == map_1068 || !tip_shown_12e4) &&
-            now - g_740674 > 0x7d) {
+            now - g_tooltip_time_740674 > 0x7d) {
             tip_time_12e0 = now;
             tip_x_12d8 = pt.x;
             tip_y_12dc = pt.y;
@@ -4766,7 +4766,7 @@ void TRIBE_Screen_Game::UpdateTip_4E1FD0()
         pnl_1130->V_14(0);
         return;
     }
-    g_740674 = timeGetTime();
+    g_tooltip_time_740674 = timeGetTime();
     if (help_mode_12f4) {
         pnl_1128->V_14(0);
         pnl_1130->V_108(help_text_1308, help_id_12f8, help_12fc);
@@ -4909,7 +4909,7 @@ void TRIBE_Screen_Game::GetHelpInfo_4E2370(int x, int y)
         }
         GetString_4A2140(0x4d14, fmt, 256);
         ((Sprintf3_4E2370)sub_5FCE14)(tmp, fmt, extra);
-        ((Sprintf4_4E2370)sub_5FCE14)(help_text_1308, g_64e428, s, tmp);
+        ((Sprintf4_4E2370)sub_5FCE14)(help_text_1308, g_str_fmt_s_s_64e428, s, tmp);
         return;
     }
     help_mode_12f4 = g_game_6645c4->helpMode_B48;
@@ -5137,15 +5137,15 @@ void TRIBE_Screen_Game::M_4E30C0()
 #ifndef MATCHED_NATIVE
     TRIBE_Game* g = g_game_6645c4;
     if (g->field_914 != 0) {
-        if (g_75FF48 == 0) {
-            g_75FF48 = 1;
+        if (g_timing_stats_75FF48 == 0) {
+            g_timing_stats_75FF48 = 1;
             return;
         }
         g->field_914 = 0;
         pnl_11ac->V_14(0);
         pnl_106c->V_14(1);
     } else {
-        g_75FF48 = 0;
+        g_timing_stats_75FF48 = 0;
         g->field_914 = 1;
         pnl_11ac->V_14(1);
         pnl_106c->V_14(0);

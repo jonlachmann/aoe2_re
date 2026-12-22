@@ -19,9 +19,9 @@ public:
 #include "engine-late/C_vt62D238.hpp"   // folded: T627094GroupWorld, T627094World, World52C240
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern char g_772214;
-extern char g_772215;
-extern int g_772218;
+extern char g_draw_flag_a_772214;
+extern char g_draw_flag_b_772215;
+extern int g_draw_player_color_772218;
 #include "globals.hpp"
 
 // Scalar deleting destructor wrappers.
@@ -74,11 +74,11 @@ public:
     ~C_vt627094_526980();
 };
 
-// 0x526FD0 — load from a saved game (versioned by g_6611fc): owner player,
+// 0x526FD0 — load from a saved game (versioned by g_save_version_6611fc): owner player,
 // unit type, sprite record, sub-action index, position/state bytes, the
 // dropped pre-10.85 fields, the pushed values, the linked object id, then the
 // sprite object and the owner's object lists.
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class T526FD0Proto {              // local view kept: the world's +0x8C object is non-polymorphic in T627094Proto
 public:
@@ -134,13 +134,13 @@ public:
 // from the x/y adds to the end (the toggles then reload color as a dword +
 // `and eax,0xff` where the original zero-extends the global byte in edx: the
 // only diff left up there; one toggle in that form, an `off` local for
-// g_65e3c7, a named byte local, or `c` first: worse). `sy0 = sy1 - 1` puts
+// g_color_background_65e3c7, a named byte local, or `c` first: worse). `sy0 = sy1 - 1` puts
 // bx/by in the original's slots; left in the hp block: sy1/sy0 as dec edx
 // (orig lea eax,[edx-1] / lea edx,[eax-1]), the early `cmp hp,max`, and the
 // sx1 reload in the hp==max arm (`sx2 = sx1` reloads it but re-rotates: 147).
 // 2026-12-17 (20 -> 9): each toggle reads the global twice (`color = g;
 // int c = g;`: the byte is zero-extended from al like the original) and
-// stores g_772218 in both arms (if/else), which restores the rr phase for the
+// stores g_draw_player_color_772218 in both arms (if/else), which restores the rr phase for the
 // x/y adds. Left: the hp block only (sy1/sy0 via dec edx vs the original's
 // lea eax,[edx-1] / lea edx,[eax-1], and the early `cmp hp,max`); `sx2 = sx1`
 // now 21, sy0 = by - 2 18, sy1 before sx1 10.
@@ -152,11 +152,11 @@ public:
 // instead (21, hp/max colours swap). Store orders of the 4 statements 10-15, sx1 = bx + 11 64, arm reorder 33.
 #include "engine-late/V5D_List.hpp"
 #include "ui/T51E7F0Entry.hpp"
-extern int g_655bc0;
-extern unsigned char g_65e3c4;
-extern unsigned char g_65e3c8;
+extern int g_debug_sel_id_655bc0;
+extern unsigned char g_color_frame_65e3c4;
+extern unsigned char g_color_fill_65e3c8;
 extern unsigned char g_65e3c9;
-extern V5D_List* g_7407b0;
+extern V5D_List* g_draw_list_7407b0;
 
 // 0x5283B0 — stat_obj::draw_frame_3d_square_back: with the game's main view
 // panel, draw the two back edges of the unit's +0xB8/+0xBC footprint square
@@ -168,7 +168,7 @@ extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* ob
 
 // 0x5294D0 — draw the selection frame around the frame box at (x, y) and,
 // for live objects (state <= 2) whose type has hit points, a 26x5 hp bar
-// above it (frame g_65E3C4, background g_65e3c7, fill g_65E3C8).
+// above it (frame g_color_frame_65E3C4, background g_color_background_65e3c7, fill g_color_fill_65E3C8).
 #include "types/gfx/C_cluster_461130.h"
 class T5294D0Box { public: int Box_52AD70(short* x0, short* y0, short* x1, short* y1); };
 class T5294D0Sprite {
@@ -309,8 +309,8 @@ typedef int (__cdecl* Fn627094Printf3)(void* f, const char* fmt, int a);
 typedef int (__cdecl* Fn627094Printf5)(void* f, const char* fmt, int a, int b, char* c);
 extern "C" int __cdecl sub_5FD58E(void* f, const char* fmt, ...);
 extern int g_664560;
-extern int g_64d4d4;
-extern void* g_7408e4;
+extern int g_debug_object_id_64d4d4;
+extern void* g_unit_log_file_7408e4;
 #endif
 
 // 0x52BDB0 — test the unit's terrain sound at (a, b); the sound handle is
@@ -433,15 +433,15 @@ extern float g_flt_quarter_pi_620b10;
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
 
-extern int g_66dfd4;
-extern int g_66e3f4;
+extern int g_skip_id_66dfd4;
+extern int g_scan_count_66e3f4;
 
 // 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
 // (ids, n), else just the unit's owner.
 // Remaining diff: same as 0x48D580 (the original loads the colour index
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
-extern int g_66dfcc;
+extern int g_skip_id_66dfcc;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -449,14 +449,14 @@ extern int g_66dfcc;
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
-extern int g_66dfc0;
+extern int g_path_ignore_id_66dfc0;
 
 #include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
-extern T4A83B0Finder g_66FA50;
+extern T4A83B0Finder g_path_finder_66FA50;
 
-extern int g_73e28c;
-extern int g_73e290;
-extern int g_73e294;
+extern int g_path_arg7_73e28c;
+extern int g_path_arg8_73e290;
+extern int g_path_arg9_73e294;
 
 #endif
 
@@ -495,8 +495,8 @@ extern int g_73e294;
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
-extern unsigned int g_6219a8;
-extern unsigned int g_6219ac;
+extern unsigned int g_path_category_bit0_6219a8;
+extern unsigned int g_path_category_bit1_6219ac;
 #endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
@@ -537,15 +537,15 @@ static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
 #include "app/T48F990Finder.hpp"   // T48F990Finder
-extern T48F990Finder g_66fa50;
-extern unsigned int g_6219b0;
-extern int g_64d4dc;
-extern int g_64d4e0;
-extern int g_64d4e4;
-extern float g_653268;
-extern int g_66e3fc;
-extern int g_66dfe4[128];
-extern int g_66dbc0[256];
+extern T48F990Finder g_path_finder_66fa50;
+extern unsigned int g_path_category_bit2_6219b0;
+extern int g_use_short_path_64d4dc;
+extern int g_use_quadtree_path_64d4e0;
+extern int g_use_tile_search_64d4e4;
+extern float g_path_leg_threshold_653268;
+extern int g_exclude_count_66e3fc;
+extern int g_exclude_ids_66dfe4[128];
+extern int g_block_ids_66dbc0[256];
 extern Vector3 g_66f630;
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
@@ -733,7 +733,7 @@ class RGE_Action_Object;
 // restores the owner's type (+0x74[id]) and re-registers the map cell.
 // Local vptr-carrying view (the shared header has no vtable); guest-only.
 #ifndef MATCHED_NATIVE
-extern char g_655c58;
+extern char g_str_tribebuildingobj_roo_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -789,8 +789,8 @@ extern float g_flt_inv_32767_61cca0;
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern float g_flt_1em7_61d998;
-extern int g_7408ec[3];
-extern int g_7408fc[];
+extern int g_skip_ids_7408ec[3];
+extern int g_scan_ids_7408fc[];
 
 #endif
 
@@ -800,7 +800,7 @@ extern int g_7408fc[];
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;                                         // save version
+extern float g_save_version_6611fc;                                         // save version
 #endif
 
 // 0x535EE0 — (re)build the unit's AI object at +0x6C: delete the old one,
@@ -826,7 +826,7 @@ class Del535EE0 { public: virtual ~Del535EE0(); };
 #endif
 #include "game/TaskList627428.hpp"   // TaskList627428
 
-extern Dir655C70 g_655c70[];
+extern Dir655C70 g_build_dirs_655c70[];
 
 // ---- batch 17: further 0x627428 slots ----
 extern unsigned char g_740960;
@@ -1314,7 +1314,7 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
     sub_4BE980(fd, &hp_30, 4);
     sub_4BE980(fd, &object_state_48, 1);
     sub_4BE980(fd, &sleep_flag_49, 1);
-    if (g_6611fc >= 7.09f)
+    if (g_save_version_6611fc >= 7.09f)
         sub_4BE980(fd, &dopple_flag_4a, 1);
     sub_4BE980(fd, &goto_sleep_flag_4b, 1);
     if (goto_sleep_flag_4b)
@@ -1333,18 +1333,18 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
     sub_4BE980(fd, &attribute_amount_held_44, 4);
     sub_4BE980(fd, &worker_num_4f, 1);
     sub_4BE980(fd, &curr_damage_percent_34, 1);
-    if (g_6611fc >= 9.85f)
+    if (g_save_version_6611fc >= 9.85f)
         sub_4BE980(fd, &field_68, 1);
     else
         field_68 = 0;
     sub_4BE980(fd, &field_76, 1);
     tile_1c = 0;
-    if (g_6611fc < 10.85f) {
+    if (g_save_version_6611fc < 10.85f) {
         int d;
         sub_4BE980(fd, &d, 4);
         sub_4BE980(fd, &d, 4);
     }
-    if (g_6611fc == 6.991f) {
+    if (g_save_version_6611fc == 6.991f) {
         int d;
         sub_4BE980(fd, &d, 4);
         sub_4BE980(fd, &d, 4);
@@ -1354,7 +1354,7 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
         sub_4BE980(fd, &t2, 4);
     }
     int i;
-    if (g_6611fc < 10.85f) {
+    if (g_save_version_6611fc < 10.85f) {
         sub_4BE980(fd, &n, 4);
         for (i = 0; i < n; i++) {
             int d;
@@ -1367,15 +1367,15 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
         sub_4BE980(fd, &v, 4);
         Push_52C080(v);
     }
-    if (g_6611fc >= 9.11f && g_6611fc <= 9.62f)
+    if (g_save_version_6611fc >= 9.11f && g_save_version_6611fc <= 9.62f)
         sub_4BE980(fd, &t3, 4);
-    if (g_6611fc >= 9.66f)
+    if (g_save_version_6611fc >= 9.66f)
         sub_4BE980(fd, &group_id_78, 4);
-    if (g_6611fc >= 11.33f)
+    if (g_save_version_6611fc >= 11.33f)
         sub_4BE980(fd, &field_7c, 1);
     else
         field_7c = 0;
-    if (g_6611fc >= 11.11f) {
+    if (g_save_version_6611fc >= 11.11f) {
         unsigned char has;
         sub_4BE980(fd, &has, 1);
         if (has) {
@@ -1484,39 +1484,39 @@ void RGE_Static_Object::TakeMode2Attrs_527680()
 MATCH_FUNC(0x5276E0)
 void RGE_Static_Object::Draw_5276E0(int area, short x, short y, int d)
 {
-    g_7407a8 = id_04;
+    g_shape_draw_id_7407a8 = id_04;
     if (master_08->occlusion_mode_a0 & 1) {
-        g_772214 = 1;
-        g_772218 = owner_0c->color_table_158->f_10;
+        g_draw_flag_a_772214 = 1;
+        g_draw_player_color_772218 = owner_0c->color_table_158->f_10;
     }
     if ((master_08->occlusion_mode_a0 & 4) && object_state_48 < 2) {
-        g_772214 = 1;
-        g_772218 = owner_0c->color_table_158->f_10;
+        g_draw_flag_a_772214 = 1;
+        g_draw_player_color_772218 = owner_0c->color_table_158->f_10;
     }
     if (master_08->occlusion_mode_a0 & 2)
-        g_772215 = 1;
+        g_draw_flag_b_772215 = 1;
     if (type_4e == 0x19) {
         if (((T5276E0Ext*)this)->field_c0 & (1 << owner_0c->world_8c->curr_player_94))
             goto done;
         if (((T5276E0Ext*)this)->field_a8)
-            g_7407a8 = ((T5276E0Ext*)this)->field_a8->field_04;
+            g_shape_draw_id_7407a8 = ((T5276E0Ext*)this)->field_a8->field_04;
         else
-            g_7407a8 = -1;
+            g_shape_draw_id_7407a8 = -1;
     }
     if (tile_1c && object_state_48 < 7) {
         if (selected_36 || g_game_6645c4->field_70 == 3 ||
             ((master_08->selection_effect_b4 & 1) == 1 && g_game_6645c4->gameMode_1D8 == 7))
             DrawOutline_527AE0(area, x, y);
-        g_7407a0 = shadow_y_offset_2e + y;
+        g_shape_draw_key_7407a0 = shadow_y_offset_2e + y;
         if (sprite_list_18)
             sprite_list_18->Draw(facet_35, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, d, area);
         else if (sprite_10)
             sprite_10->Draw_525D20(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, (RGE_Color_Table*)d, (TDrawArea*)area, 0);
     }
 done:
-    g_7407a8 = -1;
-    g_772214 = 0;
-    g_772215 = 0;
+    g_shape_draw_id_7407a8 = -1;
+    g_draw_flag_a_772214 = 0;
+    g_draw_flag_b_772215 = 0;
 }
 
 // 0x5278A0 — vtable +0x10: draw pass through the sprite player (+0x14) or
@@ -1603,7 +1603,7 @@ void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
 MATCH_FUNC(0x527AE0)
 void RGE_Static_Object::DrawOutline_527AE0(int area, short x, short y)
 {
-    if (!g_7407ac)
+    if (!g_drawing_terrain_7407ac)
         return;
     if (g_game_6645c4->field_1DC == 1)
         return;
@@ -1629,7 +1629,7 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
     int digits[6];
     int id, n;
     T627094Map* map = ((T627094Map*)owner_0c->world_8c->map_34);
-    if (id_04 == g_655bc0)
+    if (id_04 == g_debug_sel_id_655bc0)
 #ifndef MATCHED_NATIVE
         __asm int 3
 #else
@@ -1654,31 +1654,31 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
         if (selected_36 & 8)
             color = 0xf3;
         else
-            color = g_65e3c4;
+            color = g_color_frame_65e3c4;
     }
     else if (g_game_6645c4->field_70 == 3)
         color = g_65e3c5;
     else if ((master_08->selection_effect_b4 & 1) == 1 && g_game_6645c4->gameMode_1D8 == 7)
         color = master_08->editor_color_b5;
     else
-        color = g_65e3c4;
+        color = g_color_frame_65e3c4;
     if (selected_36 & 2)
     {
-        color = g_65e3c8;
-        int c = g_65e3c8;
-        if (g_772218 == c)
-            g_772218 = g_65e3c7;
+        color = g_color_fill_65e3c8;
+        int c = g_color_fill_65e3c8;
+        if (g_draw_player_color_772218 == c)
+            g_draw_player_color_772218 = g_color_background_65e3c7;
         else
-            g_772218 = c;
+            g_draw_player_color_772218 = c;
     }
     if (selected_36 & 4)
     {
         color = g_65e3c9;
         int c = g_65e3c9;
-        if (g_772218 == c)
-            g_772218 = g_65e3c7;
+        if (g_draw_player_color_772218 == c)
+            g_draw_player_color_772218 = g_color_background_65e3c7;
         else
-            g_772218 = c;
+            g_draw_player_color_772218 = c;
     }
     x += screen_x_offset_28;
     y += screen_y_offset_2a;
@@ -1688,12 +1688,12 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
     map->ToScreen_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
     if (outline_shape_50 && outline_shape_50->cls_4 >= 5)
     {
-        if (color == g_65e3c4 && !selected_36)
+        if (color == g_color_frame_65e3c4 && !selected_36)
             color = g_65e3c5;
         float r = outline_shape_50->x1_28;
         if (master_08->outline_x_b8 > 0.0f)
             outline_shape_50->x1_28 = master_08->outline_x_b8;
-        g_object_manager_66db74->DrawShape_49EAE0(outline_shape_50, y, color, g_7407a8);
+        g_object_manager_66db74->DrawShape_49EAE0(outline_shape_50, y, color, g_shape_draw_id_7407a8);
         outline_shape_50->x1_28 = r;
     }
     else
@@ -1702,15 +1702,15 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
         map->ToScreen_482270(&sx1, &sy1, w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx2, &sy2, -w, h, 0.0f, x, y);
         map->ToScreen_482270(&sx3, &sy3, -w, -h, 0.0f, x, y);
-        g_7407b0->Add_5DC8F0(1, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0xb, color, g_7407a8);
+        g_draw_list_7407b0->Add_5DC8F0(1, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0xb, color, g_shape_draw_id_7407a8);
     }
     if ((selected_36 & 1) && !(selected_36 & 8) && sel_group_37 > 0 && sel_group_37 < 10
         && owner_0c->player_id == owner_0c->world_8c->curr_player_94)
     {
         TShape* sh = (TShape*)g_game_6645c4->Shape_41F6C0(0);
         if (sh)
-            g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
-                               0, 0, 0, 0x1e, g_7407a8, 0, 0);
+            g_draw_list_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + sel_group_37 * 32, y, sx3 - 6, sy3 - 8,
+                               0, 0, 0, 0x1e, g_shape_draw_id_7407a8, 0, 0);
     }
     short tx = sx1;
     short ty = sy1;
@@ -1753,7 +1753,7 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
                     sy3 = 1;
                 }
                 if ((selected_36 & 1) == 1 && !(master_08->selection_effect_b4 & 2))
-                    g_7407b0->Add_5DC8F0(2, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0x1e, color, g_7407a8);
+                    g_draw_list_7407b0->Add_5DC8F0(2, y, sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3, 0x1e, color, g_shape_draw_id_7407a8);
             }
         }
     }
@@ -1784,16 +1784,16 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
         if (id < 0)
         {
             sx1 += 7;
-            g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1 + 3, sx1 + 5, sy1 + 3, 0, 0, 0, 0, 0x1e, g_65e3c7, g_7407a8);
+            g_draw_list_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1 + 3, sx1 + 5, sy1 + 3, 0, 0, 0, 0, 0x1e, g_color_background_65e3c7, g_shape_draw_id_7407a8);
         }
         for (; i <= 4; i++)
         {
             sx1 += 7;
             if (digits[i])
-                g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + digits[i] * 32, y, sx1, sy1,
-                                   0, 0, 0, 0x1e, g_7407a8, 0, 0);
+                g_draw_list_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + digits[i] * 32, y, sx1, sy1,
+                                   0, 0, 0, 0x1e, g_shape_draw_id_7407a8, 0, 0);
             else
-                g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
+                g_draw_list_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_color_frame_65e3c4, g_shape_draw_id_7407a8);
         }
     }
     else if (g_game_6645c4->array_9E4[10] == 1 && group_id_78 != -1)
@@ -1822,10 +1822,10 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
         {
             sx1 += 7;
             if (digits[i])
-                g_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + digits[i] * 32, y, sx1, sy1,
-                                   0, 0, 0, 0x1e, g_7407a8, 0, 0);
+                g_draw_list_7407b0->Add_5DC6D0(sh->slp_0c, sh->slp_0c + digits[i] * 32, y, sx1, sy1,
+                                   0, 0, 0, 0x1e, g_shape_draw_id_7407a8, 0, 0);
             else
-                g_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_65e3c4, g_7407a8);
+                g_draw_list_7407b0->Add_5DC8F0(4, y, sx1 + 1, sy1, sx1 + 5, sy1 + 5, 0, 0, 0, 0, 0x1e, g_color_frame_65e3c4, g_shape_draw_id_7407a8);
         }
     }
 }
@@ -1925,9 +1925,9 @@ void RGE_Static_Object::DrawFrameFront_528570(TDrawArea* area, short x, short y)
         if (max > 0) {
             int by = sy0 - 1;
             int half = 12;
-            area->FillRect_461490(sx0 - half, by - 1, sx0 - half + 24, by, g_65e3c7);
+            area->FillRect_461490(sx0 - half, by - 1, sx0 - half + 24, by, g_color_background_65e3c7);
             by = sy0 - 1;
-            area->FillRect_461490(sx0 - 12, by - 1, hp * 24 / max + sx0 - 12, by, g_65e3c8);
+            area->FillRect_461490(sx0 - 12, by - 1, hp * 24 / max + sx0 - 12, by, g_color_fill_65e3c8);
         }
     }
 }
@@ -2108,7 +2108,7 @@ void RGE_Static_Object::DrawBox_5294D0(int area, short x, short y)
     int left = x0 + x + screen_x_offset_28 - 1;
     int top = y0 + y + screen_y_offset_2a - 1;
     ((TDrawArea*)area)->FrameRect_461130(left, top, x1 + x + screen_x_offset_28 + 1,
-        y1 + y + screen_y_offset_2a + 1, g_65e3c4);
+        y1 + y + screen_y_offset_2a + 1, g_color_frame_65e3c4);
     if (object_state_48 <= 2) {
         int hp = (int)hp_30;
         if (hp < 1)
@@ -2118,11 +2118,11 @@ void RGE_Static_Object::DrawBox_5294D0(int area, short x, short y)
             top -= 6;
             int right = left + 0x1a;
             int bottom = top + 5;
-            ((TDrawArea*)area)->FrameRect_461130(left, top, right, bottom, g_65e3c4);
+            ((TDrawArea*)area)->FrameRect_461130(left, top, right, bottom, g_color_frame_65e3c4);
             int bx = left + 1;
             int by = top + 1;
-            ((TDrawArea*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_65e3c7);
-            ((TDrawArea*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_65e3c8);
+            ((TDrawArea*)area)->FillRect_461490(bx, by, right - 2, bottom - 2, g_color_background_65e3c7);
+            ((TDrawArea*)area)->FillRect_461490(bx, by, hp * 25 / max + bx - 1, by + 3, g_color_fill_65e3c8);
         }
     }
 }
@@ -2772,7 +2772,7 @@ void RGE_Static_Object::NotifyVis_52AA10()
         return;
     if (!master_08->doppelganger_b2 && !master_08->auto_gather_b1)
         return;
-    unsigned int v = g_77227c[(int)world_y_3c][(int)world_x_38];
+    unsigned int v = g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38];
     unsigned int hi = v >> 16;
     v &= 0xffff;
     for (int i = 0; hi > 0; i++, v >>= 1, hi >>= 1) {
@@ -2808,7 +2808,7 @@ void RGE_Static_Object::TrackVis_52AB60()
         return;
     if (master_08->doppelganger_b2 != 2)
         return;
-    unsigned int v = g_77227c[(int)world_y_3c][(int)world_x_38];
+    unsigned int v = g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38];
     unsigned int hi = v >> 16;
     unsigned int lo = v & 0xffff;
     for (int i = 0; hi > 0; i++, lo >>= 1, hi >>= 1) {
@@ -2819,7 +2819,7 @@ void RGE_Static_Object::TrackVis_52AB60()
             ((T627094PlayerSub*)p->masters_74)->field_3cc->V64(p, world_x_38, world_y_3c, world_z_40, this);
         }
     }
-    ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_77227c[(int)world_y_3c][(int)world_x_38]);
+    ((T627094Notify*)owner_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[(int)world_y_3c][(int)world_x_38]);
 }
 
 // 0x52AC50 — vtable +0x64: state change with the enter-dying / visibility
@@ -3425,19 +3425,19 @@ void RGE_Static_Object::Log_52BCA0(char* fmt, ...)
     char buf[0x400];
     if (!g_664560)
         return;
-    if (g_64d4d4 != -1 && g_64d4d4 != id_04)
+    if (g_debug_object_id_64d4d4 != -1 && g_debug_object_id_64d4d4 != id_04)
         return;
-    if (!g_7408e4) {
-        g_7408e4 = fopen_5FCE01("c:\\aoeunit.txt", "w");
-        if (!g_7408e4)
+    if (!g_unit_log_file_7408e4) {
+        g_unit_log_file_7408e4 = fopen_5FCE01("c:\\aoeunit.txt", "w");
+        if (!g_unit_log_file_7408e4)
             return;
-        ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "WORLD TIME: %ld\n", owner_0c->world_8c->world_time_10);
+        ((Fn627094Printf3)sub_5FD58E)(g_unit_log_file_7408e4, "WORLD TIME: %ld\n", owner_0c->world_8c->world_time_10);
     }
     vsprintf_5FD11E(buf, fmt, (char*)&fmt + 4);
     if (strlen(buf) != 0 && owner_0c && owner_0c->world_8c)
-        ((Fn627094Printf5)sub_5FD58E)(g_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
+        ((Fn627094Printf5)sub_5FD58E)(g_unit_log_file_7408e4, "UNIT #%5d (U=%ld): %s\n", id_04, owner_0c->world_8c->world_time_10, buf);
     else
-        ((Fn627094Printf3)sub_5FD58E)(g_7408e4, "UNIT #%5d\n", id_04);
+        ((Fn627094Printf3)sub_5FD58E)(g_unit_log_file_7408e4, "UNIT #%5d\n", id_04);
 #endif
 }
 

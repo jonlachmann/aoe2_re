@@ -24,20 +24,20 @@
 
 extern int __cdecl sub_5FD58E_fprintf(void* f, const char* fmt, ...);   // fprintf
 
-extern char g_66E840;                     // obmanager logging enabled
-extern float g_66E810;
-extern float g_66E814;
-extern float g_66E818;
-extern float g_66E81C;
-extern float g_66E820;
-extern float g_66E824;
-extern float g_66E828;
-extern float g_66E82C;
-extern float g_66E830;
-extern float g_66E834;
-extern float g_66E838;
-extern float g_66E83C;
-extern unsigned char g_653360[];          // terrain -> obstruction class
+extern char g_obmanager_log_66E840;                     // obmanager logging enabled
+extern float g_box_x1_66E810;
+extern float g_box_x0_66E814;
+extern float g_box_y1_66E818;
+extern float g_box_y0_66E81C;
+extern float g_seg_max_x_66E820;
+extern float g_seg_min_x_66E824;
+extern float g_seg_max_y_66E828;
+extern float g_seg_min_y_66E82C;
+extern float g_seg_x0_66E830;
+extern float g_seg_y0_66E834;
+extern float g_seg_x1_66E838;
+extern float g_seg_y1_66E83C;
+extern unsigned char g_terrain_obstruction_653360[];          // terrain -> obstruction class
 
 // Node pool: authoritative TObPool / TObPoolNode live in ui/C_cluster_49F3A0.hpp
 // and its .cpp (ctor 0x49F250, dtor 0x49F2A0, alloc 0x49F410, free 0x49F480).
@@ -148,7 +148,7 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
            Ccw_49D690(b1, b2, a2) * Ccw_49D690(b1, b2, a1) <= 0.0f;
 }
 
-extern TObDrawList* g_7407b0;
+extern TObDrawList* g_draw_list_7407b0;
 
 // 0x49F150 — append a screen line (16-byte record) and its colour to debug
 // line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
@@ -180,8 +180,8 @@ struct TObLine { int x0, y0, x1, y1; };
 // three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
-extern float g_621ddc[3];   // view scale x, y, z
-extern float g_653290[24];  // derived scale table
+extern float g_view_scale_621ddc[3];   // view scale x, y, z
+extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -195,7 +195,7 @@ extern float g_653290[24];  // derived scale table
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
 // The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
 // with xchg); the native build keeps the C equivalent.
-extern int g_66f64c[];
+extern int g_path_cost_table_66f64c[];
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 #include "ui/S4A9F20.hpp"
@@ -236,7 +236,7 @@ extern int g_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_66db6c;
+extern int g_galloc_buf_66db6c;
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
 // buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into
@@ -255,17 +255,17 @@ extern int g_66db6c;
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
-extern PaletteEntry g_740260[256];  // start palette
-extern PaletteEntry g_73fe60[256];  // blended palette
-extern char g_740660;                 // fade in
-extern int g_740664;                  // target colour
-extern float g_73fe58;                // duration (s)
-extern int g_73fe4c;                  // kept entry 1
-extern int g_73fe48;                  // kept entry 2
-extern S4D6D40Area* g_740668;         // draw area
-extern int g_73fe5c;                  // start time
-extern float g_73fe54;                // duration squared
-extern int g_73fe50;                  // percent
+extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
+extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
+extern char g_fade_in_740660;                 // fade in
+extern int g_fade_target_740664;                  // target colour
+extern float g_fade_duration_73fe58;                // duration (s)
+extern int g_fade_arg5_73fe4c;                  // kept entry 1
+extern int g_fade_arg6_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_fade_area_740668;         // draw area
+extern int g_fade_start_73fe5c;                  // start time
+extern float g_fade_duration_sq_73fe54;                // duration squared
+extern int g_fade_percent_73fe50;                  // percent
 
 #endif
 
@@ -279,8 +279,8 @@ RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
     Reset_49B060();
     log_1C0 = 0;
     if (g_game_6645c4->M_422180(g_str_logobmanager_653394))   // "LOGOBMANAGER"
-        g_66E840 = 1;
-    else if (!g_66E840)
+        g_obmanager_log_66E840 = 1;
+    else if (!g_obmanager_log_66E840)
         return this;
     log_1C0 = fopen_5FCE01(g_str_c_aoeobmanager_txt_653380, g_str_w_64D5A8);
     return this;
@@ -291,7 +291,7 @@ MATCH_FUNC(0x49B030)
 void RGE_Object_Manager::Dtor_49B030()
 {
     Free_49B4D0();
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         fclose_5FCD00(log_1C0);
 }
 
@@ -335,18 +335,18 @@ void RGE_Object_Manager::Reset_49B060()
     field_1BC = 0;
     log_1C0 = 0;
     field_88 = 0;
-    g_66E830 = 0;
-    g_66E834 = 0;
-    g_66E838 = 0;
-    g_66E83C = 0;
-    g_66E82C = 0;
-    g_66E828 = 0;
-    g_66E824 = 0;
-    g_66E820 = 0;
-    g_66E81C = 0;
-    g_66E818 = 0;
-    g_66E814 = 0;
-    g_66E810 = 0;
+    g_seg_x0_66E830 = 0;
+    g_seg_y0_66E834 = 0;
+    g_seg_x1_66E838 = 0;
+    g_seg_y1_66E83C = 0;
+    g_seg_min_y_66E82C = 0;
+    g_seg_max_y_66E828 = 0;
+    g_seg_min_x_66E824 = 0;
+    g_seg_max_x_66E820 = 0;
+    g_box_y0_66E81C = 0;
+    g_box_y1_66E818 = 0;
+    g_box_x0_66E814 = 0;
+    g_box_x1_66E810 = 0;
 }
 
 // 0x49B1D0 — size the tile grid from the world map, build the node pool, the
@@ -477,7 +477,7 @@ char RGE_Object_Manager::Terrain_49B5E0()
         TObTile* t = ((TObTile**)map->rows)[y];
         int* row = rows_1C[y];
         for (int x = 0; x < width_8; x++)
-            row[x] = (row[x] & 0xFFFFFF00) | g_653360[t[x].terrain_05];
+            row[x] = (row[x] & 0xFFFFFF00) | g_terrain_obstruction_653360[t[x].terrain_05];
     }
     return 1;
 }
@@ -573,7 +573,7 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
     n->cls_4 = cls;
     n->cell_10 = cell;
     n->idx_14 = idx;
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_uo_id_d_d_t_d_n_d_p_d_world_653494, n->id_18, u->id_04, cls, cell, idx,
                            g_game_6645c4->world_41C->world_time_10);
     switch (cls) {
@@ -583,14 +583,14 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
         n->y0_24 = u->world_y_3c;
         n->x1_28 = u->master_08->radius_x_34;
         n->y1_2C = n->x1_28 * n->x1_28;
-        if (g_66E840 && log_1C0)
+        if (g_obmanager_log_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_circle_x_f_y_f_r_f_r2_f_worl_653454, (double)n->x0_20, (double)n->y0_24,
                                (double)n->x1_28, (double)n->y1_2C, (double)u->world_x_38, (double)u->world_y_3c);
         n->fx0_30 = fx0;
         n->fy0_34 = fy0;
         n->fx1_38 = fx1;
         n->fy1_3C = fy1;
-        if (g_66E840 && log_1C0)
+        if (g_obmanager_log_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_circle_x1_f_y1_f_x2_f_y2_f_65342C, (double)fx0, (double)fy0,
                                (double)fx1, (double)fy1);
         return 1;
@@ -600,7 +600,7 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
         n->y0_24 = fy0;
         n->x1_28 = fx1;
         n->y1_2C = fy1;
-        if (g_66E840 && log_1C0)
+        if (g_obmanager_log_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_square_x1_f_y1_f_x2_f_y2_f_w_6533EC, (double)fx0, (double)fy0,
                                (double)fx1, (double)fy1, (double)u->world_x_38, (double)u->world_y_3c);
         return 1;
@@ -610,7 +610,7 @@ char RGE_Object_Manager::Add_49B660(RGE_Static_Object* u)
         n->y0_24 = fy0;
         n->x1_28 = fx1;
         n->y1_2C = fy1;
-        if (g_66E840 && log_1C0)
+        if (g_obmanager_log_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_solid_square_x1_f_y1_f_x2_f_6533A4, (double)fx0, (double)fy0,
                                (double)fx1, (double)fy1, (double)u->world_x_38, (double)u->world_y_3c);
         return 1;
@@ -625,7 +625,7 @@ MATCH_FUNC(0x49BBB0)
 char RGE_Object_Manager::Remove_49BBB0(RGE_Static_Object* u)
 {
     int cls = u->master_08->obstruction_type_a1;
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_roo_6534E8);   // "ROO "
     if (cls <= 0)
         return 0;
@@ -642,7 +642,7 @@ char RGE_Object_Manager::Remove_49BBB0(RGE_Static_Object* u)
     TObNode* node = u->outline_shape_50;
     if (node == 0)
         return 0;
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_id_d_d_t_d_world_time_d_6534C4, node->id_18, u->id_04, cls,
                            g_game_6645c4->world_41C->world_time_10);
     Unlink_49C210(node);
@@ -668,20 +668,20 @@ MATCH_FUNC(0x49BCC0)
 void RGE_Object_Manager::ClearMarks_49BCC0()
 {
     TObNode* p = marked_1F8;
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_rto_653500);
     while (p) {
         unsigned int id = p->id_18;
         rows_1C[id & 0xFF][(id >> 8) & 0xFF] ^= 0x80;
         TObNode* next = p->next_C;
-        if (g_66E840 && log_1C0)
+        if (g_obmanager_log_66E840 && log_1C0)
             sub_5FD58E_fprintf(log_1C0, g_str_del_id_d_6534F0, p->id_18);
         Unlink_49C210(p);
         field_20--;
         p = next;
     }
     marked_1F8 = 0;
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_x_652D84);
 }
 
@@ -690,7 +690,7 @@ void RGE_Object_Manager::ClearMarks_49BCC0()
 MATCH_FUNC(0x49BD80)
 void RGE_Object_Manager::Mark_49BD80(int x, int y)
 {
-    if (g_66E840 && log_1C0)
+    if (g_obmanager_log_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, g_str_ato_x_d_y_d_653508, x, y);
     rows_1C[y][x] ^= 0x80;
     TObNode* n = (TObNode*)pool_1C4->Alloc_49F410();
@@ -780,7 +780,7 @@ int RGE_Object_Manager::Mask_49C070(float* w)
     int mask = 0;
     for (int i = 0; i < 32; i++)
         if (w[i] > 0.0f)
-            mask |= g_653360[i];
+            mask |= g_terrain_obstruction_653360[i];
     return mask;
 }
 
@@ -907,34 +907,34 @@ char RGE_Object_Manager::Blocked_49C310(float x0, float y0, float x1, float y1, 
     useIds_1E9 = (flags >> 6) & 1;
     if (flag_1E8)
         *hitCount_1E0 = 0;
-    g_66E830 = x0;
-    g_66E834 = y0;
+    g_seg_x0_66E830 = x0;
+    g_seg_y0_66E834 = y0;
     if (point) {
-        g_66E838 = x0;
-        g_66E83C = y0;
-        g_66E824 = x0;
-        g_66E820 = x0;
-        g_66E82C = y0;
-        g_66E828 = y0;
+        g_seg_x1_66E838 = x0;
+        g_seg_y1_66E83C = y0;
+        g_seg_min_x_66E824 = x0;
+        g_seg_max_x_66E820 = x0;
+        g_seg_min_y_66E82C = y0;
+        g_seg_max_y_66E828 = y0;
     } else {
-        g_66E838 = x1;
-        g_66E83C = y1;
-        g_66E824 = (x0 < x1) ? x0 : x1;
-        g_66E820 = (x0 > x1) ? x0 : x1;
-        g_66E82C = (y0 < y1) ? y0 : y1;
-        g_66E828 = (y0 > y1) ? y0 : y1;
+        g_seg_x1_66E838 = x1;
+        g_seg_y1_66E83C = y1;
+        g_seg_min_x_66E824 = (x0 < x1) ? x0 : x1;
+        g_seg_max_x_66E820 = (x0 > x1) ? x0 : x1;
+        g_seg_min_y_66E82C = (y0 < y1) ? y0 : y1;
+        g_seg_max_y_66E828 = (y0 > y1) ? y0 : y1;
     }
     float lx, ly, hx, hy;
     if (useMargin_1EA) {
-        lx = g_66E824 - margin_1EC;
-        ly = g_66E82C - margin_1EC;
-        hx = g_66E820 + margin_1EC;
-        hy = g_66E828 + margin_1EC;
+        lx = g_seg_min_x_66E824 - margin_1EC;
+        ly = g_seg_min_y_66E82C - margin_1EC;
+        hx = g_seg_max_x_66E820 + margin_1EC;
+        hy = g_seg_max_y_66E828 + margin_1EC;
     } else {
-        lx = g_66E824;
-        ly = g_66E82C;
-        hx = g_66E820;
-        hy = g_66E828;
+        lx = g_seg_min_x_66E824;
+        ly = g_seg_min_y_66E82C;
+        hx = g_seg_max_x_66E820;
+        hy = g_seg_max_y_66E828;
     }
     int ix0 = (int)lx;
     int iy0 = (int)ly;
@@ -1024,12 +1024,12 @@ char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids
         g_66E818 = it->v_20[it->min_x_idx_1F];
         g_66E81C = it->v_20[it->max_y_idx_1D];
         if (this->useMargin_1EA) {
-            g_66E810 += this->margin_1EC;
-            g_66E814 -= this->margin_1EC;
-            g_66E818 += this->margin_1EC;
-            g_66E81C -= this->margin_1EC;
+            g_box_x1_66E810 += this->margin_1EC;
+            g_box_x0_66E814 -= this->margin_1EC;
+            g_box_y1_66E818 += this->margin_1EC;
+            g_box_y0_66E81C -= this->margin_1EC;
         }
-        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+        if (g_seg_min_x_66E824 > g_box_x1_66E810 || g_seg_max_x_66E820 < g_box_x0_66E814 || g_seg_min_y_66E82C > g_box_y1_66E818 || g_seg_max_y_66E828 < g_box_y0_66E81C)
             continue;
         if (this->useSkip_1D0) {
             int id = it->id_18;
@@ -1092,7 +1092,7 @@ char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int
             g_66E818 = it->v_20[it->min_x_idx_1F];
             g_66E81C = it->v_20[it->max_y_idx_1D];
         }
-        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+        if (g_seg_min_x_66E824 > g_box_x1_66E810 || g_seg_max_x_66E820 < g_box_x0_66E814 || g_seg_min_y_66E82C > g_box_y1_66E818 || g_seg_max_y_66E828 < g_box_y0_66E81C)
             continue;
         if (this->useSkip_1D0) {
             int id = it->id_18;
@@ -1265,34 +1265,34 @@ char RGE_Object_Manager::Scan_49CF60(float x0, float y0, float x1, float y1, uns
     *n = 0;
     if (this->flag_1E8)
         *this->hitCount_1E0 = 0;
-    g_66E830 = x0;
-    g_66E834 = y0;
+    g_seg_x0_66E830 = x0;
+    g_seg_y0_66E834 = y0;
     if (point) {
-        g_66E838 = x0;
-        g_66E83C = y0;
-        g_66E824 = x0;
-        g_66E820 = x0;
-        g_66E82C = y0;
-        g_66E828 = y0;
+        g_seg_x1_66E838 = x0;
+        g_seg_y1_66E83C = y0;
+        g_seg_min_x_66E824 = x0;
+        g_seg_max_x_66E820 = x0;
+        g_seg_min_y_66E82C = y0;
+        g_seg_max_y_66E828 = y0;
     } else {
-        g_66E838 = x1;
-        g_66E83C = y1;
-        g_66E824 = (x0 < x1) ? x0 : x1;
-        g_66E820 = x0 > x1 ? x0 : x1;
-        g_66E82C = (y0 < y1) ? y0 : y1;
-        g_66E828 = (y0 > y1) ? y0 : y1;
+        g_seg_x1_66E838 = x1;
+        g_seg_y1_66E83C = y1;
+        g_seg_min_x_66E824 = (x0 < x1) ? x0 : x1;
+        g_seg_max_x_66E820 = x0 > x1 ? x0 : x1;
+        g_seg_min_y_66E82C = (y0 < y1) ? y0 : y1;
+        g_seg_max_y_66E828 = (y0 > y1) ? y0 : y1;
     }
     float lx, ly, hx, hy;
     if (this->useMargin_1EA) {
-        lx = g_66E824 - this->margin_1EC;
-        ly = g_66E82C - this->margin_1EC;
-        hx = g_66E820 + this->margin_1EC;
-        hy = g_66E828 + this->margin_1EC;
+        lx = g_seg_min_x_66E824 - this->margin_1EC;
+        ly = g_seg_min_y_66E82C - this->margin_1EC;
+        hx = g_seg_max_x_66E820 + this->margin_1EC;
+        hy = g_seg_max_y_66E828 + this->margin_1EC;
     } else {
-        lx = g_66E824;
-        ly = g_66E82C;
-        hx = g_66E820;
-        hy = g_66E828;
+        lx = g_seg_min_x_66E824;
+        ly = g_seg_min_y_66E82C;
+        hx = g_seg_max_x_66E820;
+        hy = g_seg_max_y_66E828;
     }
     int ix0 = (int)lx;
     int iy0 = (int)ly;
@@ -1383,12 +1383,12 @@ char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, 
         g_66E818 = it->v_20[it->min_x_idx_1F];
         g_66E81C = it->v_20[it->max_y_idx_1D];
         if (this->useMargin_1EA) {
-            g_66E810 += this->margin_1EC;
-            g_66E814 -= this->margin_1EC;
-            g_66E818 += this->margin_1EC;
-            g_66E81C -= this->margin_1EC;
+            g_box_x1_66E810 += this->margin_1EC;
+            g_box_x0_66E814 -= this->margin_1EC;
+            g_box_y1_66E818 += this->margin_1EC;
+            g_box_y0_66E81C -= this->margin_1EC;
         }
-        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+        if (g_seg_min_x_66E824 > g_box_x1_66E810 || g_seg_max_x_66E820 < g_box_x0_66E814 || g_seg_min_y_66E82C > g_box_y1_66E818 || g_seg_max_y_66E828 < g_box_y0_66E81C)
             continue;
         if (this->useSkip_1D0) {
             int id = it->id_18;
@@ -1487,17 +1487,17 @@ char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObN
     S49D460Pt p;
     p.x = 0.0f;
     p.y = 0.0f;
-    char hit = SegsCross_49D7E0(S49D460Pt(g_66E838, g_66E83C), S49D460Pt(g_66E830, g_66E834),
+    char hit = SegsCross_49D7E0(S49D460Pt(g_seg_x1_66E838, g_seg_y1_66E83C), S49D460Pt(g_seg_x0_66E830, g_seg_y0_66E834),
                                 S49D460Pt(x2, y2), S49D460Pt(x1, y1));
     if (hit) {
         if (this->flag_1E8) {
             float dx = it->v_20[2] - it->v_20[0];
-            float gdx = g_66E838 - g_66E830;
+            float gdx = g_seg_x1_66E838 - g_seg_x0_66E830;
             float dy = it->v_20[3] - it->v_20[1];
-            float gdy = g_66E83C - g_66E834;
-            double t = ((g_66E834 - it->v_20[1]) * dx - (g_66E830 - it->v_20[0]) * dy) / (gdx * dy - gdy * dx);
-            p.x = (float)(gdx * t + g_66E830);
-            p.y = (float)(gdy * t + g_66E834);
+            float gdy = g_seg_y1_66E83C - g_seg_y0_66E834;
+            double t = ((g_seg_y0_66E834 - it->v_20[1]) * dx - (g_seg_x0_66E830 - it->v_20[0]) * dy) / (gdx * dy - gdy * dx);
+            p.x = (float)(gdx * t + g_seg_x0_66E830);
+            p.y = (float)(gdy * t + g_seg_y0_66E834);
             this->AddHit_49D770(it, (TObPoint*)&p);
         }
     }
@@ -1541,8 +1541,8 @@ char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
                 float y0 = miny - margin_1EC;
                 float x1 = maxx + margin_1EC;
                 float y1 = maxy + margin_1EC;
-                if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
-                    (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+                if ((g_seg_x0_66E830 >= x0 && g_seg_x0_66E830 <= x1 && g_seg_y0_66E834 >= y0 && g_seg_y0_66E834 <= y1) ||
+                    (g_seg_x1_66E838 >= x0 && g_seg_x1_66E838 <= x1 && g_seg_y1_66E83C >= y0 && g_seg_y1_66E83C <= y1))
                     return 1;
             }
         } else
@@ -1556,8 +1556,8 @@ char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
             hit = 1;
         if (!Hit_49D7E0(it->v_20[0], it->v_20[3], it->v_20[0], it->v_20[1], it)) {
             if (!hit) {
-                if ((g_66E830 >= minx && g_66E830 <= maxx && g_66E834 >= miny && g_66E834 <= maxy) ||
-                    (g_66E838 >= minx && g_66E838 <= maxx && g_66E83C >= miny && g_66E83C <= maxy))
+                if ((g_seg_x0_66E830 >= minx && g_seg_x0_66E830 <= maxx && g_seg_y0_66E834 >= miny && g_seg_y0_66E834 <= maxy) ||
+                    (g_seg_x1_66E838 >= minx && g_seg_x1_66E838 <= maxx && g_seg_y1_66E83C >= miny && g_seg_y1_66E83C <= maxy))
                     return 1;
             }
         } else
@@ -1597,8 +1597,8 @@ char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
         float y0 = miny - margin_1EC;
         float x1 = maxx + margin_1EC;
         float y1 = maxy + margin_1EC;
-        if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
-            (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+        if ((g_seg_x0_66E830 >= x0 && g_seg_x0_66E830 <= x1 && g_seg_y0_66E834 >= y0 && g_seg_y0_66E834 <= y1) ||
+            (g_seg_x1_66E838 >= x0 && g_seg_x1_66E838 <= x1 && g_seg_y1_66E83C >= y0 && g_seg_y1_66E83C <= y1))
             return 1;
     } else {
         if (Hit_49D7E0(it->v_20[0], it->v_20[1], it->v_20[2], it->v_20[1], it))
@@ -1609,8 +1609,8 @@ char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
             return 1;
         if (Hit_49D7E0(it->v_20[0], it->v_20[3], it->v_20[0], it->v_20[1], it))
             return 1;
-        if ((g_66E830 >= minx && g_66E830 <= maxx && g_66E834 >= miny && g_66E834 <= maxy) ||
-            (g_66E838 >= minx && g_66E838 <= maxx && g_66E83C >= miny && g_66E83C <= maxy))
+        if ((g_seg_x0_66E830 >= minx && g_seg_x0_66E830 <= maxx && g_seg_y0_66E834 >= miny && g_seg_y0_66E834 <= maxy) ||
+            (g_seg_x1_66E838 >= minx && g_seg_x1_66E838 <= maxx && g_seg_y1_66E83C >= miny && g_seg_y1_66E83C <= maxy))
             return 1;
     }
     return 0;
@@ -1647,8 +1647,8 @@ char RGE_Object_Manager::HitBox_49E290(TObNode* it)
                 float y0 = it->fy0_34 - margin_1EC;
                 float x1 = it->fx1_38 + margin_1EC;
                 float y1 = margin_1EC + it->fy1_3C;
-                if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
-                    (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+                if ((g_seg_x0_66E830 >= x0 && g_seg_x0_66E830 <= x1 && g_seg_y0_66E834 >= y0 && g_seg_y0_66E834 <= y1) ||
+                    (g_seg_x1_66E838 >= x0 && g_seg_x1_66E838 <= x1 && g_seg_y1_66E83C >= y0 && g_seg_y1_66E83C <= y1))
                     return 1;
             }
         } else
@@ -1662,10 +1662,10 @@ char RGE_Object_Manager::HitBox_49E290(TObNode* it)
             hit = 1;
         if (!Hit_49D7E0(it->fx0_30, it->fy1_3C, it->fx0_30, it->fy0_34, it)) {
             if (!hit) {
-                if ((g_66E830 >= it->fx0_30 && g_66E830 <= it->fx1_38 &&
-                     g_66E834 >= it->fy0_34 && g_66E834 <= it->fy1_3C) ||
-                    (g_66E838 >= it->fx0_30 && g_66E838 <= it->fx1_38 &&
-                     g_66E83C >= it->fy0_34 && g_66E83C <= it->fy1_3C))
+                if ((g_seg_x0_66E830 >= it->fx0_30 && g_seg_x0_66E830 <= it->fx1_38 &&
+                     g_seg_y0_66E834 >= it->fy0_34 && g_seg_y0_66E834 <= it->fy1_3C) ||
+                    (g_seg_x1_66E838 >= it->fx0_30 && g_seg_x1_66E838 <= it->fx1_38 &&
+                     g_seg_y1_66E83C >= it->fy0_34 && g_seg_y1_66E83C <= it->fy1_3C))
                     return 1;
             }
         } else
@@ -1700,8 +1700,8 @@ char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
         float y0 = it->fy0_34 - margin_1EC;
         float x1 = it->fx1_38 + margin_1EC;
         float y1 = margin_1EC + it->fy1_3C;
-        if ((g_66E830 >= x0 && g_66E830 <= x1 && g_66E834 >= y0 && g_66E834 <= y1) ||
-            (g_66E838 >= x0 && g_66E838 <= x1 && g_66E83C >= y0 && g_66E83C <= y1))
+        if ((g_seg_x0_66E830 >= x0 && g_seg_x0_66E830 <= x1 && g_seg_y0_66E834 >= y0 && g_seg_y0_66E834 <= y1) ||
+            (g_seg_x1_66E838 >= x0 && g_seg_x1_66E838 <= x1 && g_seg_y1_66E83C >= y0 && g_seg_y1_66E83C <= y1))
             return 1;
     } else {
         if (Hit_49D7E0(it->fx0_30, it->fy0_34, it->fx1_38, it->fy0_34, it))
@@ -1712,10 +1712,10 @@ char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
             return 1;
         if (Hit_49D7E0(it->fx0_30, it->fy1_3C, it->fx0_30, it->fy0_34, it))
             return 1;
-        if ((g_66E830 >= it->fx0_30 && g_66E830 <= it->fx1_38 &&
-             g_66E834 >= it->fy0_34 && g_66E834 <= it->fy1_3C) ||
-            (g_66E838 >= it->fx0_30 && g_66E838 <= it->fx1_38 &&
-             g_66E83C >= it->fy0_34 && g_66E83C <= it->fy1_3C))
+        if ((g_seg_x0_66E830 >= it->fx0_30 && g_seg_x0_66E830 <= it->fx1_38 &&
+             g_seg_y0_66E834 >= it->fy0_34 && g_seg_y0_66E834 <= it->fy1_3C) ||
+            (g_seg_x1_66E838 >= it->fx0_30 && g_seg_x1_66E838 <= it->fx1_38 &&
+             g_seg_y1_66E83C >= it->fy0_34 && g_seg_y1_66E83C <= it->fy1_3C))
             return 1;
     }
     return 0;
@@ -1758,7 +1758,7 @@ char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode**
             g_66E818 = it->v_20[it->min_x_idx_1F];
             g_66E81C = it->v_20[it->max_y_idx_1D];
         }
-        if (g_66E824 > g_66E810 || g_66E820 < g_66E814 || g_66E82C > g_66E818 || g_66E828 < g_66E81C)
+        if (g_seg_min_x_66E824 > g_box_x1_66E810 || g_seg_max_x_66E820 < g_box_x0_66E814 || g_seg_min_y_66E82C > g_box_y1_66E818 || g_seg_max_y_66E828 < g_box_y0_66E81C)
             continue;
         if (useSkip_1D0) {
             int id = it->id_18;
@@ -1803,7 +1803,7 @@ char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id
         map->Project_47D410(s->x0_20, s->y1_2C, &x1, &y1, 1);
         map->Project_47D410(s->x1_28, s->y1_2C, &x2, &y2, 1);
         map->Project_47D410(s->x1_28, s->y0_24, &x3, &y3, 1);
-        g_7407b0->Add_5DC8F0(1, key, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, id);
+        g_draw_list_7407b0->Add_5DC8F0(1, key, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, id);
         break;
     case 5: {
         float x = s->x0_20;
@@ -1816,7 +1816,7 @@ char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id
             map->Project_47D410(x + d, y - d, &x1, &y1, 1);
             map->Project_47D410(x + r, y, &x2, &y2, 1);
             map->Project_47D410(x + d, y + d, &x3, &y3, 1);
-            n = g_7407b0->Add_5DC8F0(6, key, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, id);
+            n = g_draw_list_7407b0->Add_5DC8F0(6, key, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, id);
             if (!n) {
                 ret = 0;
                 break;
@@ -1837,7 +1837,7 @@ char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id
         }
         d = r * 0.5f;
         float b = r * 0.866f;
-        n = g_7407b0->Add_5DC8F0(7, key, 0, 0, 0, 0, 0, 0, 0, 0, 0xb, color, id);
+        n = g_draw_list_7407b0->Add_5DC8F0(7, key, 0, 0, 0, 0, 0, 0, 0, 0, 0xb, color, id);
         if (!n) {
             ret = 0;
             break;
@@ -1864,7 +1864,7 @@ char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id
         n->px_30[6] = x3;
         n->py_40[6] = y3;
         n->n_2D = 6;
-        n = g_7407b0->Add_5DC8F0(7, key, 0, 0, 0, 0, 0, 0, 0, 0, 0xb, color, id);
+        n = g_draw_list_7407b0->Add_5DC8F0(7, key, 0, 0, 0, 0, 0, 0, 0, 0, 0xb, color, id);
         if (!n) {
             ret = 0;
             break;

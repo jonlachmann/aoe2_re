@@ -76,7 +76,7 @@ char RGE_RMM_Standard_Module::Reset_4CA060()
 // 0x4CA070 — slot 8: base land setup 0x4C1910, then randomise the land
 // corner/edge anchors (types < 5 and 8), the teams (types 2..6 and 8) and
 // the per-land size (types 5 and 8: 70% of the inner map area split evenly).
-extern int g_669558;
+extern int g_debug_log_669558;
 #include "globals.hpp"
 MATCH_FUNC(0x4CA070)
 void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
@@ -153,7 +153,7 @@ void RGE_RMM_Standard_Module::InitLands_4CA070(int a1)
         for (i = 0; i < land_count_1460; i++)
             land_44[i].size_00 = total / land_count_1460;
     }
-    sub_4378C0(g_669558, "Random Map land initilization, rand: %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "Random Map land initilization, rand: %d", rand_5FCA45());
 }
 
 // 0x4CA390 — slot 0xC: base terrain setup 0x4C2050, scale every non-water
@@ -214,7 +214,7 @@ void RGE_RMM_Standard_Module::InitTerrain_4CA390()
                 r->f_1c = 2;
         }
     }
-    sub_4378C0(g_669558, "Random Map terrain initilization, rand: %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "Random Map terrain initilization, rand: %d", rand_5FCA45());
 }
 
 // 0x4CA540 — slot 0x10: base object setup 0x4C2210; in some game modes force
@@ -363,7 +363,7 @@ void RGE_RMM_Standard_Module::InitObjects_4CA540()
             }
         }
     }
-    sub_4378C0(g_669558, "Random Map object initilization, rand: %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "Random Map object initilization, rand: %d", rand_5FCA45());
 }
 
 // 0x4CAC30 — slot 0x14: base elevation setup 0x4C2360, then scale every
@@ -377,7 +377,7 @@ void RGE_RMM_Standard_Module::InitElevation_4CAC30()
         scale *= 5.0f;
     for (int i = 0; i < elev_count_50e0; i++)
         elev_4798[i].f_00 = (int)((float)elev_4798[i].f_00 * scale);
-    sub_4378C0(g_669558, "Random Map elevation initilization, rand: %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "Random Map elevation initilization, rand: %d", rand_5FCA45());
 }
 
 // 0x4CACC0 — build the land-connection generator: one group holding every
@@ -417,5 +417,5 @@ void RGE_RMM_Standard_Module::InitShallows_4CACC0()
         s.pos_00[i].y = land_44[i].y_0c;
     }
     new T4C9980_4C9980(map_0c, this, &s);
-    sub_4378C0(g_669558, "Random Map shallows initilization, rand: %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "Random Map shallows initilization, rand: %d", rand_5FCA45());
 }

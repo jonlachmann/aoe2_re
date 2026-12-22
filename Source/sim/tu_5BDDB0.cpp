@@ -9,7 +9,7 @@
 
 extern void __cdecl sub_499C40(void** dst, char* src);   // replace heap string
 
-extern double g_65dcf8;                                   // scenario file version
+extern double g_scenario_version_65dcf8;                                   // scenario file version
 extern void __cdecl sub_4BE980(int fd, void* p, int n);    // read
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 
@@ -42,7 +42,7 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
     for (int i = 0; i < 0x17; i++)
         ((int*)this)[3 + i] = -1;
     sub_4BE980(fd, &type_4, 4);
-    if (g_65dcf8 <= 1.0) {
+    if (g_scenario_version_65dcf8 <= 1.0) {
         sub_4BE980(fd, (int*)this + 3, 0x40);
     } else {
         int n;
@@ -63,7 +63,7 @@ S5BE940* S5BE940::Load_5BDDF0(int fd, int** table, int a3)
         field_70 = (void*)(int)calloc_5F8FF0(1, len);
         sub_4BE980(fd, field_70, len);
     }
-    if (g_65dcf8 <= 1.1f) {
+    if (g_scenario_version_65dcf8 <= 1.1f) {
         if (numSelected_1c > -1) {
             AddUnit_5BEA60(numSelected_1c);
             numSelected_1c = 1;

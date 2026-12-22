@@ -42,7 +42,7 @@ typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 // fields, a byte, and +0xB0 (from 10.87). Only entries whose Get_40A330 value
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #endif
 
 // 0x40AAA0 — "Build AI" module destructor: vtable 0x61D328, delete the build
@@ -95,9 +95,9 @@ MATCH_FUNC(0x4114F0)
 void AIModule::Dtor_4114F0()
 {
     this->vtbl_00 = (void*)0x61d608;
-    if (this->field_9c != 0 && g_662BE8 != 0) {
-        fclose_5FCD00(g_662BE8);
-        g_662BE8 = 0;
+    if (this->field_9c != 0 && g_ai_log_file_662BE8 != 0) {
+        fclose_5FCD00(g_ai_log_file_662BE8);
+        g_ai_log_file_662BE8 = 0;
     }
     this->field_a0 = 0;
     this->named_04.SetVt_411420();
@@ -126,8 +126,8 @@ void AIModule::SetLog_4115A0(int a1)
 {
     this->field_9c = a1;
     if (a1 != 0) {
-        if (g_662BE8 == 0) {
-            g_662BE8 = fopen_5FCE01(g_str_c_aoeai_txt_64D428, g_str_wa_64D438);
+        if (g_ai_log_file_662BE8 == 0) {
+            g_ai_log_file_662BE8 = fopen_5FCE01(g_str_c_aoeai_txt_64D428, g_str_wa_64D438);
             int t;
             time_5FD3A5(&t);
             char* s = asctime_5FD16F(localtime_5FD245(&t));
@@ -135,9 +135,9 @@ void AIModule::SetLog_4115A0(int a1)
             ((FnLog411630_2)AIModule::Log_411630)(this, g_str_empty_662BE0);
         }
     } else {
-        if (g_662BE8 != 0) {
-            fclose_5FCD00(g_662BE8);
-            g_662BE8 = 0;
+        if (g_ai_log_file_662BE8 != 0) {
+            fclose_5FCD00(g_ai_log_file_662BE8);
+            g_ai_log_file_662BE8 = 0;
         }
     }
 }

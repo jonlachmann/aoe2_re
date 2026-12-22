@@ -68,9 +68,9 @@ struct S437B50Comm {
 };
 
 extern TCommunications_Handler* g_comm_handler_665378;
-extern IDirectPlay4_437B50* g_66537c;
-extern G437B50 g_665380;
-extern G437B50 g_665390;
+extern IDirectPlay4_437B50* g_session_dp_66537c;
+extern G437B50 g_session_app_guid_665380;
+extern G437B50 g_session_guid_665390;
 
 extern int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
                                unsigned long flags, void* ctx);
@@ -98,8 +98,8 @@ extern int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout
 typedef void* HKEY_;
 
 extern char g_vt_6251E4;
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -153,7 +153,7 @@ inline int operator==(const T6251Guid& x, const T6251Guid& y)
 {
     return !memcmp(&x, &y, sizeof(T6251Guid));
 }
-extern T6251Guid g_62e3a8;
+extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 
 #include "game/tu_4378D0_tribe_screen_main_menu_shared.hpp"   // T4EE340Join
 
@@ -223,8 +223,8 @@ typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 // browser command line (+0xA08).
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
-extern T6251Guid g_62e3b8;
-extern T6251Guid g_62e3d8;
+extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
+extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 
 class T4F0480Net {
 public:
@@ -250,8 +250,8 @@ inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern double g_73fac0;
-extern char g_73fac8;
+extern double g_cpu_speed_73fac0;
+extern char g_cpu_speed_done_73fac8;
 
 // 0x4F1010 — host a game on the selected service: the matchmaking service
 // (guid 0x62E3B8) opens its 0x4477D0 dialog instead; otherwise reset the
@@ -331,11 +331,11 @@ int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout, unsig
 MATCH_FUNC(0x437B50)
 TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 {
-    sub_4378C0_2(g_669558, g_str_sessions_created_650ECC);
+    sub_4378C0_2(g_debug_log_669558, g_str_sessions_created_650ECC);
     g_comm_handler_665378 = comm;
-    g_66537c = (IDirectPlay4_437B50*)((V437B50Comm*)comm)->Get_42F0A0();
-    g_665390 = ((S437B50Comm*)g_comm_handler_665378)->guid_12dc;
-    g_665380 = ((S437B50Comm*)g_comm_handler_665378)->guid_12ec;
+    g_session_dp_66537c = (IDirectPlay4_437B50*)((V437B50Comm*)comm)->Get_42F0A0();
+    g_session_guid_665390 = ((S437B50Comm*)g_comm_handler_665378)->guid_12dc;
+    g_session_app_guid_665380 = ((S437B50Comm*)g_comm_handler_665378)->guid_12ec;
     count_0 = 0;
     Clear_437C10();
     return this;
@@ -345,14 +345,14 @@ TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 MATCH_FUNC(0x437BF0)
 void TSessionList::Log_437BF0()
 {
-    sub_4378C0_2(g_669558, g_str_sessions_deleted_650EE0);
+    sub_4378C0_2(g_debug_log_669558, g_str_sessions_deleted_650EE0);
 }
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x437C10)
 void TSessionList::Clear_437C10()
 {
-    sub_4378C0_2(g_669558, g_str_sessions_clear_650EF4);
+    sub_4378C0_2(g_debug_log_669558, g_str_sessions_clear_650EF4);
     count_0 = 0;
     memset(rec, 0, sizeof(rec));
 }
@@ -363,7 +363,7 @@ void TSessionList::Clear_437C10()
 MATCH_FUNC(0x437C40)
 int T4EE340Join::M_437C40()
 {
-    sub_4378C0(g_669558, (char*)0x650f04, *(int*)this);
+    sub_4378C0(g_debug_log_669558, (char*)0x650f04, *(int*)this);
     return *(int*)this;
 }
 #endif
@@ -374,7 +374,7 @@ R437B50* TSessionList::Get_437C60(int i)
     if (i < 0 || i > count_0)
         return 0;
     R437B50* r = &rec[i];
-    sub_4378C0_4(g_669558, g_str_sessions_namereq_d_s_650F1C, i, (int)r);
+    sub_4378C0_4(g_debug_log_669558, g_str_sessions_namereq_d_s_650F1C, i, (int)r);
     return r;
 }
 
@@ -404,14 +404,14 @@ G437B50* TSessionList::GetInst_437D00(int i)
     if (i < 0 || i > count_0)
         return 0;
     G437B50* g = &rec[i].inst_218;
-    sub_4378C0_G(g_669558, g_str_sessions_get_guid_guid_data1_650F38, *g);
+    sub_4378C0_G(g_debug_log_669558, g_str_sessions_get_guid_guid_data1_650F38, *g);
     return g;
 }
 
 MATCH_FUNC(0x437D60)
 int TSessionList::Inc_437D60()
 {
-    sub_4378C0_3(g_669558, g_str_count_d_650F5C, ++count_0);
+    sub_4378C0_3(g_debug_log_669558, g_str_count_d_650F5C, ++count_0);
     return count_0;
 }
 
@@ -421,8 +421,8 @@ int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
                                  int u1, int u2, int u3, int u4)
 {
     char buf[100];
-    sub_4378C0_4(g_669558, g_str_add_session_d_s_650F8C, count_0, (int)name);
-    sub_4378C0_4(g_669558, g_str_players_current_max_d_d_650F68, max, cur);
+    sub_4378C0_4(g_debug_log_669558, g_str_add_session_d_s_650F8C, count_0, (int)name);
+    sub_4378C0_4(g_debug_log_669558, g_str_players_current_max_d_d_650F68, max, cur);
     rec[count_0].app_208 = app;
     rec[count_0].inst_218 = inst;
     rec[count_0].max_254 = max;
@@ -454,13 +454,13 @@ void TSessionList::Enum_437FD0(int all, int fast)
     Clear_437C10();
     memset(&sd, 0, sizeof(sd));
     sd.dwSize = 0x50;
-    sd.guidApplication = g_665380;
+    sd.guidApplication = g_session_app_guid_665380;
     unsigned long timeout = fast ? 500 : 4000;
-    sub_4378C0_2(g_669558, g_str_sessions_enumerate_available_650FA8);
+    sub_4378C0_2(g_debug_log_669558, g_str_sessions_enumerate_available_650FA8);
     unsigned long fl = 1;
     if (!all)
         fl = 0x11;
-    g_66537c->EnumSessions(&sd, timeout, (void*)Cb_438080, this, fl);
+    g_session_dp_66537c->EnumSessions(&sd, timeout, (void*)Cb_438080, this, fl);
 }
 
 #pragma function(memset)
@@ -470,7 +470,7 @@ int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
 {
     if (flags & 1)
         return 0;
-    sub_4378C0_3(g_669558, g_str_session_s_650FD0, (int)sd->lpszSessionName);
+    sub_4378C0_3(g_debug_log_669558, g_str_session_s_650FD0, (int)sd->lpszSessionName);
     ((TSessionList*)ctx)->Add_437D90(sd->guidInstance, sd->guidApplication,
         sd->dwMaxPlayers, sd->dwCurrentPlayers, sd->lpszSessionName,
         sd->lpszPassword, sd->dwUser1, sd->dwUser2, sd->dwUser3, sd->dwUser4);

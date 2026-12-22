@@ -13,7 +13,7 @@ public:
 
 // The 0x440F90-0x443800 band is one compressor module (deflate-style LZ77 +
 // Huffman, 32K window, 258-byte max match). Every function is a plain cdecl
-// global working on the state block published in g_66A478 (sub_4437F0 sets
+// global working on the state block published in g_comp_state_66A478 (sub_4437F0 sets
 // it). CompState is the guest layout (pointer fields are 32-bit guest
 // pointers): bodies using it stay under #ifndef MATCHED_NATIVE.
 #pragma pack(push, 1)
@@ -75,34 +75,34 @@ struct CompState {
 };
 #pragma pack(pop)
 
-extern CompState* g_66A478;
-extern unsigned char* g_66A48C;
-extern unsigned short* g_66A99C;
-extern unsigned short* g_6696EC;
-extern unsigned short* g_6696E8;
-extern int g_669660;
-extern int g_66A514;
-extern int g_66A9A0;
-extern int g_66A484;
-extern int g_6696f0;
-extern int g_66A47C;
-extern int g_66A488;
-extern int g_66A480;
+extern CompState* g_comp_state_66A478;
+extern unsigned char* g_comp_window_66A48C;
+extern unsigned short* g_comp_head_66A99C;
+extern unsigned short* g_comp_prev_6696EC;
+extern unsigned short* g_comp_link_6696E8;
+extern int g_comp_max_chain_669660;
+extern int g_comp_match_len_66A514;
+extern int g_comp_match_dist_66A9A0;
+extern int g_comp_bitbuf_66A484;
+extern int g_comp_bitcount_6696f0;
+extern int g_comp_flush_failed_66A47C;
+extern int g_comp_outptr_66A488;
+extern int g_comp_out_room_66A480;
 
-extern unsigned short g_651520[];
-extern unsigned char g_651720[];
-extern unsigned char g_651820[];
-extern unsigned char g_651920[];
-extern unsigned char g_651B20[];
-extern unsigned char g_651D20[];
-extern unsigned char g_651F20[];
-extern unsigned char g_651FA0[];
-extern unsigned short g_652020[];
-extern int g_669FF4;
-extern unsigned char g_65150C[];   // bit-length code order
-extern int g_66A490[];
-extern int g_6696F4[];
-extern int g_669B74[];
-extern int g_669664[];
-extern int g_669FF8[];
-extern int g_66A518[];
+extern unsigned short g_length_code_651520[];
+extern unsigned char g_length_extra_bits_651720[];
+extern unsigned char g_length_extra_mask_651820[];
+extern unsigned char g_dist_code_651920[];
+extern unsigned char g_dist_extra_bits_651B20[];
+extern unsigned char g_dist_extra_mask_651D20[];
+extern unsigned char g_dist_code_hi_651F20[];
+extern unsigned char g_dist_hi_extra_bits_651FA0[];
+extern unsigned short g_dist_hi_extra_mask_652020[];
+extern int g_comp_used_count_669FF4;
+extern unsigned char g_bl_order_65150C[];   // bit-length code order
+extern int g_comp_bl_count_66A490[];
+extern int g_comp_sorted_lens_6696F4[];
+extern int g_comp_sorted_syms_669B74[];
+extern int g_comp_next_code_669664[];
+extern int g_comp_tree_link_669FF8[];
+extern int g_comp_heap_66A518[];

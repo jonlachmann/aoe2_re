@@ -370,7 +370,7 @@ int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
             current_10 = (int)p;
             p->Vt_52(1);
             ((T49FPanel*)current_10)->Vt_08(2);
-            g_iat_UpdateWindow_61C2CC((void*)g_664528);
+            g_iat_UpdateWindow_61C2CC((void*)g_main_hwnd_664528);
             return 1;
         }
     }
@@ -512,7 +512,7 @@ void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
     current_10 = (int)obj;
     obj->Vt_52(1);
     ((T49FB00Obj*)current_10)->Vt_08(2);
-    g_iat_UpdateWindow_61C2CC((void*)g_664528);
+    g_iat_UpdateWindow_61C2CC((void*)g_main_hwnd_664528);
     if (a2)
         RefreshFocus_49F8E0();
 }
@@ -605,7 +605,7 @@ MATCH_FUNC(0x49FE60)
 void TPanelSystem::M_49FE60()
 {
     if (field_ac4 != 0) {
-        field_ac0 = sub_5ED9D6(g_664528, 0);
+        field_ac0 = sub_5ED9D6(g_main_hwnd_664528, 0);
         field_ac4 = 0;
     }
 }
@@ -615,7 +615,7 @@ MATCH_FUNC(0x49FE90)
 void TPanelSystem::ReleaseHandle_49FE90()
 {
     if (field_ac0 != 0 && field_ac4 == 0) {
-        sub_5ED9D6(g_664528, field_ac0);
+        sub_5ED9D6(g_main_hwnd_664528, field_ac0);
         field_ac0 = 0;
         field_ac4 = 1;
     }

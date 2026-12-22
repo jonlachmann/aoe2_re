@@ -23,16 +23,16 @@ extern "C" int cv_ui_425680;
 extern "C" int cv_ui_4256a0;
 
 #include "game/Com_hand_shared.hpp"   // S43E7D0, R43E7F0
-extern S43E7D0 g_667958[0x200];
+extern S43E7D0 g_formation_points_667958[0x200];
 
 #ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_cluster_5CFC50.hpp"
-extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
+extern int g_formation_point_count_667150;              // points in g_formation_points_667958 (0x43E7F0 fills them)
 
 // 0x43E7F0 — ring of points around the box a1..a2 (expanded by margin, one
-// point per `step`), walked bottom/right/top/left into g_667958 (count
-// g_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
+// point per `step`), walked bottom/right/top/left into g_formation_points_667958 (count
+// g_formation_point_count_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
 // points its +0x130 test rejects are removed.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 extern Vector3 g_667958_43E7F0[0x200];
@@ -62,9 +62,9 @@ int __cdecl sub_43EA90(C_cluster_5CFC50* p);   // moved to Source/game/tu_43E7C0
 #include "gfx/C_cluster_465B10.hpp"
 #include "ui/C_cluster_489C60.hpp"
 #include "game/T5E2CF0Obj1E4.hpp"
-extern int g_669158[];            // id scratch list for 0x43E7F0
-extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
-extern int g_66d9cc[];            //   ids
+extern int g_formation_ids_669158[];            // id scratch list for 0x43E7F0
+extern int g_sorted_count_66d9c8;              // ids sorted by distance (0x46FCC0): count
+extern int g_sorted_ids_66d9cc[];            //   ids
 #include "ui/C_vt621200.hpp"   // folded: T43FAC0Master
 static inline RGE_Game_World* W43FAC0() { return g_game_6645c4->world_41C; }
 static inline float Spacing43FAC0(RGE_Unit_Group* g) { return g->spacing_118; }
@@ -321,39 +321,39 @@ void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action
         c.y = g_flt_0_61c584 / f;
         c.z /= f;
     }
-    memcpy(g_669158, ids, n * 4);
-    g_669158[n] = t->id_04;
+    memcpy(g_formation_ids_669158, ids, n * 4);
+    g_formation_ids_669158[n] = t->id_04;
     int cnt = n + 1;
     if (t->master_08->cls_16 == 0x27) {
         if (t->M_407C60(0) != -1)
-            g_669158[cnt++] = t->M_407C60(0);
+            g_formation_ids_669158[cnt++] = t->M_407C60(0);
         if (t->M_407C60(1) != -1)
-            g_669158[cnt++] = t->M_407C60(1);
+            g_formation_ids_669158[cnt++] = t->M_407C60(1);
     }
     R43E7F0 rot;
     rot.Reset_487580();
     Vector3 off;
-    sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, lead, (int)g_669158, cnt, &rot, off, 0);
+    sub_43E7F0(&lo, &hi, Spacing43FAC0(grp), range, lead, (int)g_formation_ids_669158, cnt, &rot, off, 0);
     int start = sub_43EA90((C_cluster_5CFC50*)&c) - n / 2;
     if (start < 0) {
-        start += g_667150;
+        start += g_formation_point_count_667150;
         if (start < 0)
             start = 0;
     }
     int placed = 0;
     if (ratio < 0.75f) {
-        for (; placed < n && placed < g_667150; placed++) {
+        for (; placed < n && placed < g_formation_point_count_667150; placed++) {
             out->Add_43F8F0(-1, t->id_04, 0, 0, (V43F8C0*)&g_667958_43E7F0[start],
                             (V43F8C0*)&(g_667958_43E7F0[start] - t->Position_407CB0()));
-            if (++start >= g_667150)
+            if (++start >= g_formation_point_count_667150)
                 start = 0;
         }
         R43F8C0* recs = out->data_08;
         grp->Sort_46FCC0(ids, n);
-        int nsorted = g_66d9c8;
+        int nsorted = g_sorted_count_66d9c8;
         for (int k = 0; k < nsorted; k++) {
             RGE_Game_World* w = g_game_6645c4->world_41C;
-            RGE_Action_Object* u = w->GetObject_5EA420(g_66d9cc[k]);
+            RGE_Action_Object* u = w->GetObject_5EA420(g_sorted_ids_66d9cc[k]);
             if (u) {
                 int best = -1;
                 float best_d = 3.4028235e38f;
@@ -428,9 +428,9 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
                 c.z += 1.0f;
         }
     }
-    memcpy(g_669158, grp->ids_D8, grp->count_D0 * 4);
+    memcpy(g_formation_ids_669158, grp->ids_D8, grp->count_D0 * 4);
     for (i = 0; i < tgt->count_D0; i++)
-        g_669158[grp->count_D0 + i] = tgt->ids_D8[i];
+        g_formation_ids_669158[grp->count_D0 + i] = tgt->ids_D8[i];
     static V4400F0 axis(1.0f, 0, 0);
     axis.x = 1.0f;
     if (&T4400F0Fn::Get_440720)
@@ -443,27 +443,27 @@ void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C
     float step = SpacingCopy43FAC0(grp);
     int n1 = grp->count_D0;
     n2 = tgt->count_D0;
-    sub_43E7F0(&lo, &hi, step, range, lead, (int)g_669158,
+    sub_43E7F0(&lo, &hi, step, range, lead, (int)g_formation_ids_669158,
                n1 + n2, &rot, *tgt->Pos_04(), 1);
     int start = sub_43EA90((C_cluster_5CFC50*)&c);
     start -= grp->count_D0 / 2;
     if (start < 0)
-        start += g_667150;
+        start += g_formation_point_count_667150;
     int placed = 0;
     int* gids = grp->ids_D8;
-    for (; placed < grp->count_D0 && placed < g_667150; placed++) {
+    for (; placed < grp->count_D0 && placed < g_formation_point_count_667150; placed++) {
         int tid = tgt->id_C4;
         out->Add_43F8F0(-1, tid, 0, 0, (V43F8C0*)&g_667958_43E7F0[start],
                         (V43F8C0*)&(g_667958_43E7F0[start] - *tgt->Pos_04()));
-        if (++start >= g_667150)
+        if (++start >= g_formation_point_count_667150)
             start = 0;
     }
     R43F8C0* recs = out->data_08;
     grp->Sort_46FCC0(gids, grp->count_D0);
-    int nsorted = g_66d9c8;
+    int nsorted = g_sorted_count_66d9c8;
     for (int k = 0; k < nsorted; k++) {
         RGE_Game_World* w = g_game_6645c4->world_41C;
-        RGE_Action_Object* u = w->GetObject_5EA420(g_66d9cc[k]);
+        RGE_Action_Object* u = w->GetObject_5EA420(g_sorted_ids_66d9cc[k]);
         if (u) {
             int best = -1;
             float best_d = 3.4028235e38f;

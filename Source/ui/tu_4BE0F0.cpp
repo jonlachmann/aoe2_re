@@ -4,7 +4,7 @@
 #include <string.h>
 #include "matched_mem.h"
 
-extern T4BE3B0Node* g_73facc;
+extern T4BE3B0Node* g_io_nodes_73facc;
 
 #include "crt/win32_imports.hpp"
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
@@ -18,18 +18,18 @@ struct TDrsHeader4BE0F0 {
 extern int __cdecl sub_5ED915();
 extern int __cdecl sub_5ED91B(int src, int srcoff, int* srclen, int dst, int dstoff,
                               int* dstlen, int work, int flag);
-extern int g_6539ac;
+extern int g_io_check_off_6539ac;
 extern int g_6539b0;
-extern int g_73fe18;
-extern int g_73fe1c;
-extern int g_73fe20;
-extern int g_73fe24;
-extern int g_73fe28;
-extern int g_73fe2c;
-extern unsigned char g_73fe30;
-extern int g_73fe34;
-extern int g_73fe38;
-extern int g_73fe3c;
+extern int g_io_read_total_73fe18;
+extern int g_io_fd_73fe1c;
+extern int g_io_src_pos_73fe20;
+extern int g_io_comp_73fe24;
+extern int g_io_buf_pos_73fe28;
+extern int g_io_buf_ptr_73fe2c;
+extern unsigned char g_io_mode_73fe30;
+extern int g_io_buf_73fe34;
+extern int g_io_src_buf_73fe38;
+extern int g_io_remaining_73fe3c;
 extern int g_73fe40;
 
 int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6);   // defined below
@@ -133,11 +133,11 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
         if (read_5FDADE(fd, node->header_8, hdr.first_3c) != hdr.first_3c)
             return;
     }
-    if (g_73facc == 0)
-        g_73facc = node;
+    if (g_io_nodes_73facc == 0)
+        g_io_nodes_73facc = node;
     else
     {
-        T4BE3B0Node* p = g_73facc;
+        T4BE3B0Node* p = g_io_nodes_73facc;
         while (p->next_c != 0)
             p = p->next_c;
         p->next_c = node;
@@ -153,7 +153,7 @@ MATCH_FUNC(0x4BE300)
 void __cdecl sub_4BE300(char* name)
 {
     T4BE3B0Node* prev = 0;
-    for (T4BE3B0Node* n = g_73facc; n; n = n->next_c)
+    for (T4BE3B0Node* n = g_io_nodes_73facc; n; n = n->next_c)
     {
         if (strcmp(name, n->name_10) == 0)
         {
@@ -162,7 +162,7 @@ void __cdecl sub_4BE300(char* name)
             if (prev)
                 prev->next_c = n->next_c;
             else
-                g_73facc = n->next_c;
+                g_io_nodes_73facc = n->next_c;
             if (n->field_4 != -1)
                 close_5FDA2B(n->field_4);
             if (n->field_0)
@@ -181,7 +181,7 @@ void __cdecl sub_4BE300(char* name)
 MATCH_FUNC(0x4BE3B0)
 int __cdecl sub_4BE3B0(int a1, int a2, int* a3, int* a4, int* a5, int* a6)
 {
-    T4BE3B0Node* node = g_73facc;
+    T4BE3B0Node* node = g_io_nodes_73facc;
     *a3 = -1;
     *a4 = 0;
     *a5 = 0;
@@ -306,15 +306,15 @@ int __cdecl sub_4BE700(int fd, int size)
 {
     if (fd < 0)
         return fd;
-    g_73fe30 = 2;
-    g_73fe28 = 0;
+    g_io_mode_73fe30 = 2;
+    g_io_buf_pos_73fe28 = 0;
     void* h = calloc_5F8FF0(0x10000, 1);
-    g_73fe34 = (int)h;
-    g_73fe2c = (int)h;
-    g_73fe38 = 0;
-    g_73fe24 = 0;
-    g_73fe1c = fd;
-    g_73fe3c = size;
+    g_io_buf_73fe34 = (int)h;
+    g_io_buf_ptr_73fe2c = (int)h;
+    g_io_src_buf_73fe38 = 0;
+    g_io_comp_73fe24 = 0;
+    g_io_fd_73fe1c = fd;
+    g_io_remaining_73fe3c = size;
     return fd;
 }
 
@@ -324,18 +324,18 @@ int __cdecl sub_4BE760(int a1, int a2)
     int r = sub_5FDCD4(a1, a2);
     if (r < 0)
         return r;
-    g_73fe30 = 2;
-    g_73fe28 = 0;
+    g_io_mode_73fe30 = 2;
+    g_io_buf_pos_73fe28 = 0;
     void* h = calloc_5F8FF0(0x10000, 1);
-    g_73fe34 = (int)h;
-    g_73fe2c = (int)h;
-    g_73fe38 = 0;
-    g_73fe24 = 0;
-    g_73fe1c = r;
+    g_io_buf_73fe34 = (int)h;
+    g_io_buf_ptr_73fe2c = (int)h;
+    g_io_src_buf_73fe38 = 0;
+    g_io_comp_73fe24 = 0;
+    g_io_fd_73fe1c = r;
     lseek_5FDFB5(r, 0, 2);
     int v = tell_5FDFA4(r);
-    g_73fe3c = v;
-    g_73fe18 = 0;
+    g_io_remaining_73fe3c = v;
+    g_io_read_total_73fe18 = 0;
     lseek_5FDFB5(r, 0, 0);
     return r;
 }
@@ -346,18 +346,18 @@ int __cdecl sub_4BE7E0(int a1, int a2, int a3)
     int r = sub_5FDCD4(a1, a2, a3);
     if (r < 0)
         return r;
-    g_73fe30 = 2;
-    g_73fe28 = 0;
+    g_io_mode_73fe30 = 2;
+    g_io_buf_pos_73fe28 = 0;
     void* h = calloc_5F8FF0(0x10000, 1);
-    g_73fe34 = (int)h;
-    g_73fe2c = (int)h;
-    g_73fe38 = 0;
-    g_73fe24 = 0;
-    g_73fe1c = r;
+    g_io_buf_73fe34 = (int)h;
+    g_io_buf_ptr_73fe2c = (int)h;
+    g_io_src_buf_73fe38 = 0;
+    g_io_comp_73fe24 = 0;
+    g_io_fd_73fe1c = r;
     lseek_5FDFB5(r, 0, 2);
     int v = tell_5FDFA4(r);
-    g_73fe3c = v;
-    g_73fe18 = 0;
+    g_io_remaining_73fe3c = v;
+    g_io_read_total_73fe18 = 0;
     lseek_5FDFB5(r, 0, 0);
     return r;
 }
@@ -365,35 +365,35 @@ int __cdecl sub_4BE7E0(int a1, int a2, int a3)
 MATCH_FUNC(0x4BE860)
 int __cdecl sub_4BE860(int a1)
 {
-    extern unsigned char g_73fe30;
-    extern int g_73fe24;
-    extern int g_73fe34;
-    extern int g_73fe38;
-    extern int g_73fe1c;
+    extern unsigned char g_io_mode_73fe30;
+    extern int g_io_comp_73fe24;
+    extern int g_io_buf_73fe34;
+    extern int g_io_src_buf_73fe38;
+    extern int g_io_fd_73fe1c;
     if (a1 >= 0)
     {
-        if (g_73fe30 == 1 && g_73fe24 != 0)
+        if (g_io_mode_73fe30 == 1 && g_io_comp_73fe24 != 0)
         {
-            int r = sub_440F90(g_73fe24, 0, 0, 1);
+            int r = sub_440F90(g_io_comp_73fe24, 0, 0, 1);
             if (r == 2)
                 g_73fe40 = 1;
-            sub_4437F0(g_73fe24);
+            sub_4437F0(g_io_comp_73fe24);
         }
-        g_73fe1c = -1;
-        if (g_73fe34 != 0)
+        g_io_fd_73fe1c = -1;
+        if (g_io_buf_73fe34 != 0)
         {
-            free_5F90B0(g_73fe34);
-            g_73fe34 = 0;
+            free_5F90B0(g_io_buf_73fe34);
+            g_io_buf_73fe34 = 0;
         }
-        if (g_73fe24 != 0)
+        if (g_io_comp_73fe24 != 0)
         {
-            free_5F90B0(g_73fe24);
-            g_73fe24 = 0;
+            free_5F90B0(g_io_comp_73fe24);
+            g_io_comp_73fe24 = 0;
         }
-        if (g_73fe38 != 0)
+        if (g_io_src_buf_73fe38 != 0)
         {
-            free_5F90B0(g_73fe38);
-            g_73fe38 = 0;
+            free_5F90B0(g_io_src_buf_73fe38);
+            g_io_src_buf_73fe38 = 0;
         }
         return close_5FDA2B(a1);
     }
@@ -408,7 +408,7 @@ void __cdecl sub_4BE920(int fd, void* buf, int n)
     if (fd < 0)
         return;
     read_5FDADE(fd, buf, n);
-    g_73fe3c -= n;
+    g_io_remaining_73fe3c -= n;
 }
 
 // 0x4BE950 — plain _write of n bytes; a nonpositive result sets the
@@ -433,14 +433,14 @@ MATCH_FUNC(0x4BE980)
 void __cdecl sub_4BE980(int fd, void* buf, int n)
 {
     char* dst = (char*)buf;
-    if (g_6539ac == 0)
+    if (g_io_check_off_6539ac == 0)
     {
-        if (fd < 0 || fd != g_73fe1c)
+        if (fd < 0 || fd != g_io_fd_73fe1c)
             return;
         read_5FDADE(fd, buf, n);
-        g_73fe3c -= n;
-        g_73fe18 += n;
-        if (g_73fe18 > g_6539b0 && g_73fe18 <= g_6539b0 + n)
+        g_io_remaining_73fe3c -= n;
+        g_io_read_total_73fe18 += n;
+        if (g_io_read_total_73fe18 > g_6539b0 && g_io_read_total_73fe18 <= g_6539b0 + n)
         {
 #ifdef MATCHED_NATIVE
             __builtin_trap();
@@ -450,41 +450,41 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
         }
         return;
     }
-    if (fd < 0 || fd != g_73fe1c)
+    if (fd < 0 || fd != g_io_fd_73fe1c)
         return;
     int srclen;
     int dstlen;
-    if (g_73fe30)
+    if (g_io_mode_73fe30)
     {
         int work = sub_5ED915();
-        g_73fe24 = (int)calloc_5F8FF0(work, 1);
-        g_73fe38 = (int)calloc_5F8FF0(g_73fe3c, 1);
-        read_5FDADE(fd, g_73fe38, g_73fe3c);
-        srclen = g_73fe3c;
-        g_73fe20 = 0;
+        g_io_comp_73fe24 = (int)calloc_5F8FF0(work, 1);
+        g_io_src_buf_73fe38 = (int)calloc_5F8FF0(g_io_remaining_73fe3c, 1);
+        read_5FDADE(fd, g_io_src_buf_73fe38, g_io_remaining_73fe3c);
+        srclen = g_io_remaining_73fe3c;
+        g_io_src_pos_73fe20 = 0;
         dstlen = 0x10000;
-        sub_5ED91B(g_73fe38, g_73fe20, &srclen, g_73fe34, 0, &dstlen, g_73fe24, 1);
-        g_73fe20 += srclen;
-        g_73fe30 = 0;
+        sub_5ED91B(g_io_src_buf_73fe38, g_io_src_pos_73fe20, &srclen, g_io_buf_73fe34, 0, &dstlen, g_io_comp_73fe24, 1);
+        g_io_src_pos_73fe20 += srclen;
+        g_io_mode_73fe30 = 0;
     }
-    while (g_73fe28 + n >= 0x10000)
+    while (g_io_buf_pos_73fe28 + n >= 0x10000)
     {
-        int chunk = 0x10000 - g_73fe28;
-        memcpy(dst, (void*)g_73fe2c, chunk);
-        srclen = g_73fe3c;
+        int chunk = 0x10000 - g_io_buf_pos_73fe28;
+        memcpy(dst, (void*)g_io_buf_ptr_73fe2c, chunk);
+        srclen = g_io_remaining_73fe3c;
         dstlen = 0x10000;
-        sub_5ED91B(g_73fe38, g_73fe20, &srclen, g_73fe34, 0, &dstlen, g_73fe24, 1);
-        g_73fe20 += srclen;
-        g_73fe28 = 0;
+        sub_5ED91B(g_io_src_buf_73fe38, g_io_src_pos_73fe20, &srclen, g_io_buf_73fe34, 0, &dstlen, g_io_comp_73fe24, 1);
+        g_io_src_pos_73fe20 += srclen;
+        g_io_buf_pos_73fe28 = 0;
         n -= chunk;
         dst += chunk;
-        g_73fe2c = g_73fe34;
+        g_io_buf_ptr_73fe2c = g_io_buf_73fe34;
     }
     if (n > 0)
     {
-        memcpy(dst, (void*)g_73fe2c, n);
-        g_73fe28 += n;
-        g_73fe2c += n;
+        memcpy(dst, (void*)g_io_buf_ptr_73fe2c, n);
+        g_io_buf_pos_73fe28 += n;
+        g_io_buf_ptr_73fe2c += n;
     }
 }
 
@@ -493,7 +493,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n)
 MATCH_FUNC(0x4BEBA0)
 int __cdecl sub_4BEBA0(void* buf, int n)
 {
-    if (write_5FE04F(g_73fe1c, buf, n) <= 0)
+    if (write_5FE04F(g_io_fd_73fe1c, buf, n) <= 0)
         g_73fe40 = 1;
     return 0;
 }
@@ -501,23 +501,23 @@ int __cdecl sub_4BEBA0(void* buf, int n)
 MATCH_FUNC(0x4BEBD0)
 void __cdecl sub_4BEBD0(int fd, void* buf, int n)
 {
-    if (g_6539ac == 0)
+    if (g_io_check_off_6539ac == 0)
     {
-        if (fd < 0 || fd != g_73fe1c)
+        if (fd < 0 || fd != g_io_fd_73fe1c)
             return;
         if (write_5FE04F(fd, buf, n) <= 0)
             g_73fe40 = 1;
         return;
     }
-    if (fd < 0 || fd != g_73fe1c)
+    if (fd < 0 || fd != g_io_fd_73fe1c)
         return;
-    if (g_73fe30 != 1)
+    if (g_io_mode_73fe30 != 1)
     {
-        g_73fe30 = 1;
+        g_io_mode_73fe30 = 1;
         int size = sub_443960();
-        g_73fe24 = (int)calloc_5F8FF0(size, 1);
-        sub_443810(g_73fe24, 0x4b, 2, 1, g_73fe34, 0x10000, sub_4BEBA0);
+        g_io_comp_73fe24 = (int)calloc_5F8FF0(size, 1);
+        sub_443810(g_io_comp_73fe24, 0x4b, 2, 1, g_io_buf_73fe34, 0x10000, sub_4BEBA0);
     }
-    if (sub_440F90(g_73fe24, buf, n, 0) == 2)
+    if (sub_440F90(g_io_comp_73fe24, buf, n, 0) == 2)
         g_73fe40 = 1;
 }

@@ -11,7 +11,7 @@
 #include "sim/T5BF470.hpp"
 
 class T5BFCC0Owner { public: char pad_00[0xa8]; float rate_a8; };
-extern double g_65dcf8;
+extern double g_scenario_version_65dcf8;
 class S5BFCC0 {
 public:
     T5BFCC0Owner* owner_00;  // +0x00

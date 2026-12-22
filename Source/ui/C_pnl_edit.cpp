@@ -111,8 +111,8 @@ extern int __stdcall sub_5ED9D6(int hwnd, int himc);        // ImmAssociateConte
 extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
 extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
 extern int g_73E344;
-extern int g_73E348;
-extern int g_73E34C;
+extern int g_edit_in_wndproc_73E348;
+extern int g_edit_char_filtered_73E34C;
 
 // sub_4B3830 (VA 0x4B3830) - member: stores three args at +0x168, +360, +364.
 
@@ -145,7 +145,7 @@ extern int g_73E34C;
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_664508;
-extern int g_73E348;
+extern int g_edit_in_wndproc_73E348;
 
 #endif  // MATCHED_NATIVE
 
@@ -169,7 +169,7 @@ extern int g_73E348;
 // case 4/5 jumps into case 6's '|' test) but keeps four in-switch beep/return-0
 // copies unmerged. A single `accept:` label there (117) cross-jumps those beeps;
 // an inline Beep0() helper for them: identical code (63).
-extern int g_73E34C;
+extern int g_edit_char_filtered_73E34C;
 extern char s_10_653700[];                                  // "10"
 #endif  // MATCHED_NATIVE
 

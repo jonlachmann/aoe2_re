@@ -105,7 +105,7 @@ public:
 // 0x548790 — load: base action load 0x409660, then the +0x40 flag (data
 // version >= 6.5) and the +0x44 claim (>= 10.47); older files clear them.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;                // data file version
+extern float g_save_version_6611fc;                // data file version
 extern void __cdecl sub_4BE980(int file, void* buf, int len);
 class T548790Base { public: int Load_409660(int file, int unit); };
 #endif
@@ -177,7 +177,7 @@ public:
 // SetState(6) tails. Matches the 0x46/0x50 arms only after 0x548870 in this
 // TU (the FPO/SIB size estimate).
 #define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
-extern float g_7409d8;
+extern float g_repair_dist_7409d8;
 class RGE_Action_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T548BC0World
 class T548BC0Player {
@@ -283,7 +283,7 @@ MATCH_FUNC(0x548790)
 int TRIBE_Action_Repair::Load_548790(int file, int unit)
 {
     int r = ((T548790Base*)this)->Load_409660(file, unit);
-    if (g_6611fc >= 6.5f)
+    if (g_save_version_6611fc >= 6.5f)
         sub_4BE980(file, &b40, 1);
     else
         b40 = 0;
@@ -443,8 +443,8 @@ char TRIBE_Action_Repair::Update_548BC0()
         case 1:
         case 2:
         case 3:
-            g_7409d8 = actor_08->Dist_52B460((RGE_Action_Object*)target_10) - 2.0f;
-            if (g_7409d8 <= 0.1f) {
+            g_repair_dist_7409d8 = actor_08->Dist_52B460((RGE_Action_Object*)target_10) - 2.0f;
+            if (g_repair_dist_7409d8 <= 0.1f) {
                 SetState_4015F0(6);
                 break;
             }
@@ -467,8 +467,8 @@ char TRIBE_Action_Repair::Update_548BC0()
             break;
         }
         if (t->world_x_38 != targetX_20 || targetY_24 != t->world_y_3c) {
-            g_7409d8 = actor_08->Dist_52B460(t) - 2.0f;
-            if (g_7409d8 > 0.1f) {
+            g_repair_dist_7409d8 = actor_08->Dist_52B460(t) - 2.0f;
+            if (g_repair_dist_7409d8 > 0.1f) {
                 SetState_4015F0(3);
                 break;
             }
@@ -507,8 +507,8 @@ char TRIBE_Action_Repair::Update_548BC0()
         timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C > 0.0f)
             break;
-        g_7409d8 = actor_08->Dist_52B460(t) - 2.0f;
-        if (g_7409d8 <= 0.1f) {
+        g_repair_dist_7409d8 = actor_08->Dist_52B460(t) - 2.0f;
+        if (g_repair_dist_7409d8 <= 0.1f) {
             SetState_4015F0(6);
             return 0;
         }

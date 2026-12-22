@@ -31,7 +31,7 @@ struct S4C2610Map { void Settle_47E0D0(int x0, int y0, int x1, int y1, unsigned 
 // child through its virtual slot +4 (pumping the comm object first); 0 as
 // soon as one fails.
 #include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 // 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to

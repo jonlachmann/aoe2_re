@@ -296,5 +296,5 @@ MATCH_FUNC(0x54DDE0)
 void Zero_54DDE0(int unused, int index)
 {
     if (index >= 0 && index < 0x100)
-        g_741758[index] = 0;
+        g_ai_fact_values_741758[index] = 0;
 }

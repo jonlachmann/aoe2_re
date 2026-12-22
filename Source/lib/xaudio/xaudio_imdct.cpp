@@ -30,8 +30,8 @@ struct XiSynth {                  // polyphase synthesis state (XaSynth in xaudi
     int shift_14;                 // +0x14
     int bo_18;                    // +0x18 ring offset
 };
-extern float* g_637cc8[4];        // IMDCT windows per block type (even subbands)
-extern float* g_637cd8[4];        // the same with odd-sample signs flipped
+extern float* g_xa_imdct_windows_637cc8[4];        // IMDCT windows per block type (even subbands)
+extern float* g_xa_imdct_windows_odd_637cd8[4];        // the same with odd-sample signs flipped
 
 // mpg123 COS6_1/COS6_2 (cos(pi/6), cos(pi/3)); XAudio uses literals.
 #define COS6_1 0.8660254f
@@ -164,7 +164,7 @@ void __cdecl XaDct36_5F0E20(XiHybrid* h, int sb, int type)
     {
         float* ts = &h->b[0][sb];
         float* out1 = h->c[sb];
-        float* w = (sb & 1) ? g_637cd8[type] : g_637cc8[type];
+        float* w = (sb & 1) ? g_xa_imdct_windows_odd_637cd8[type] : g_xa_imdct_windows_637cc8[type];
         float* out2 = h->c[sb];
         DCT36_OUT(0, 17)
         DCT36_OUT(1, 16)
@@ -221,7 +221,7 @@ void __cdecl XaDct12_5F16A0(XiHybrid* h, int sb)
     float* in = h->a[sb];
     float* out1 = h->c[sb];
     float* ts = &h->b[0][sb];
-    float* wi = (sb & 1) ? g_637cd8[2] : g_637cc8[2];
+    float* wi = (sb & 1) ? g_xa_imdct_windows_odd_637cd8[2] : g_xa_imdct_windows_637cc8[2];
     float tmp0, tmp1, tmp2;
     {
         float in0, in1, in2, in3, in4, in5;

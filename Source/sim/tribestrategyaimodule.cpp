@@ -10,7 +10,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include <string.h>
 
-extern int g_75fad4;              // the script being loaded is "RandomGame"
+extern int g_loading_random_game_75fad4;              // the script being loaded is "RandomGame"
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 typedef int (__cdecl *Sprintf3_629B74)(char*, char*, char*);
 typedef int (__cdecl *Sprintf4_629B74)(char*, char*, char*, char*);
@@ -86,7 +86,7 @@ public:
 // from the save file; the three number lists are rebuilt through their Add
 // paths (the first two inline, the third via 0x440A20).
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class B56E030 {
 public:
@@ -218,7 +218,7 @@ static inline int& At2_56EF40(List55FA40& l, int i)
 // 0x55B520 — load constructor of the AI player's +0x1658 object (vtable
 // 0x62983C, base AI module 0x4107F0): builds the member lists and the +0x300
 // byte grid, then reads the saved state from fd, gated on the data file
-// version g_6611fc. One-function ctor view (match.py needs the address in the
+// version g_save_version_6611fc. One-function ctor view (match.py needs the address in the
 // class name); field offsets as in C_cluster_55FA40.
 // WIP (6128 vs 6127 bytes; EH states, member order, version gates and the
 // inlined list adds all line up): (1) frame is 0x130 vs 0x12C, so every local
@@ -234,8 +234,8 @@ static inline int& At2_56EF40(List55FA40& l, int i)
 // cnt/val in the k-loop alone: 155.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern char g_659370[];
-extern char g_741fa0[];
+extern char g_str_learn_default_uh_659370[];
+extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #endif
@@ -269,7 +269,7 @@ extern char g_741fa0[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/T464FD0.hpp"
 #include <string.h>
-extern char g_659384[];
+extern char g_str_learn_s_uh_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 #endif
@@ -359,7 +359,7 @@ extern char g_659384[];
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 #include "app/C_vt61D460.hpp"
-extern char g_7519F0;
+extern char g_ai_map_grid_7519F0;
 #endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
@@ -408,19 +408,19 @@ extern char g_7519F0;
 // loop test edx/eax vs ours eax/edx. (2) frame slots: original w at [esp+0x6c],
 // ry [0x28]; ours packs w/ry at [0x20] (tried w/h order, rx inline). (3) phase 0
 // `lea eax,[ecx-5]` vs ours `add ecx,-5` (tried `w - 5 < x`, `-5 + w`).
-extern char g_7519F0;
+extern char g_ai_map_grid_7519F0;
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
+#define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
 
 // 0x565670 — load the learn file (learn\<name><profile>.<player>, or
 // learn\default.<player> for a null name): map size, the +0xF7C rectangles
 // (0x5654B0) and +0x2BC records (0x55FA40, ids also into +0x2D0), the four
 // +0x114C record arrays, then the +0x2E0 and +0x2F0 id lists.
 #ifndef MATCHED_NATIVE
-extern char g_6593A0[];   // "learn\\default.%d"
-extern char g_659390[];   // "learn\\%s%s.%d"
+extern char g_str_learn_default_d_6593A0[];   // "learn\\default.%d"
+extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
 #endif
 
 // 0x567A50 — clear the per-player tables and re-add every record not owned by
@@ -433,8 +433,8 @@ extern char g_659390[];   // "learn\\%s%s.%d"
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt620BF8.hpp"
-extern char g_7519A0;
-extern char g_7519C8;
+extern char g_ai_grid_a_7519A0;
+extern char g_ai_grid_b_7519C8;
 #endif
 // 0x565E30 — landing tile for a transport: around record `id`'s tile (box of
 // radius r, clamped) pick the passable tile (terrain 2, explored, same zones as
@@ -480,10 +480,10 @@ extern char g_7519C8;
 #include "ui/C_vt621ECC.hpp"      // TArrPath (0x4A6E60 point list)
 #include "engine-late/T5E5CF0Map.hpp"
 #include "ui/C_vt622368.hpp"   // folded: S412C30Player, T662Player, T53F670Player, Info62A1AC, Owner568DA0
-extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
-extern List55FA40 g_751a18;         // function-local static of 0x568DA0
-extern unsigned char g_75fa50;      // their guard bits
-extern unsigned int g_6298cc[32];   // bit masks
+extern C_global_751A28 g_find_cands_751a28;    // function-local static of 0x568DA0
+extern List55FA40 g_find_list_751a18;         // function-local static of 0x568DA0
+extern unsigned char g_find_statics_guard_75fa50;      // their guard bits
+extern unsigned int g_ai_bit_masks_6298cc[32];   // bit masks
 #endif
 // logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
 // 2026-12-17 big-WIP wave: `sub eax,900000` still not reproduced: 900000u,
@@ -491,7 +491,7 @@ extern unsigned int g_6298cc[32];   // bit masks
 // literal all give add -900000.
 
 // 0x569C40 — free the static id list at 0x751A18 (atexit cleanup).
-extern List55FA40 g_751a18;
+extern List55FA40 g_find_list_751a18;
 
 // 0x569DD0 — remember an attack: a ring node (+0x2094 sentinel) with the
 // object's position, the target's id/class/size (min 4) and position (or -1,
@@ -551,7 +551,7 @@ C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
     sub_4BE980(fd, &f32c, 4);
     sub_4BE980(fd, &f330, 4);
     sub_4BE980(fd, &f334, 4);
-    if (g_6611fc >= 1.5f)
+    if (g_save_version_6611fc >= 1.5f)
         sub_4BE980(fd, &f728, 4);
     int v;
     sub_4BE980(fd, &v, 4);
@@ -576,7 +576,7 @@ C_vt629B74_56E030::C_vt629B74_56E030(int id, int fd)
         sub_4BE980(fd, &v, 4);
         rest_358.Add(v);
     }
-    if (g_6611fc >= 9.71f)
+    if (g_save_version_6611fc >= 9.71f)
         sub_4BE980(fd, &ctx_730, 4);
     f734 = 0;
     f736 = 0;
@@ -772,7 +772,7 @@ MATCH_FUNC(0x56F2E0)
 char* __cdecl TribeStrategyAIModule::Resolve_56F2E0(char* out, char* name)
 {
 #ifndef MATCHED_NATIVE
-    if (g_75fad4 == 0) {
+    if (g_loading_random_game_75fad4 == 0) {
         ((Sprintf4_629B74)sub_5FCE14)(out, "%s%s.per",
             g_game_6645c4->progInfo_24->dir_156c, name);
         void* f = fopen_5FCE01(out, "rb");

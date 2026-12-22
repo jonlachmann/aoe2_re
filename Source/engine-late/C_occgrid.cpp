@@ -15,10 +15,10 @@ public:
     OccEntry* slot_138[16];       // +0x138 per-layer back pointer
 };
 struct V5DD_Src;
-extern V5DD_Src** g_772274;       // 0x772274 object table by id
+extern V5DD_Src** g_object_table_772274;       // 0x772274 object table by id
 
 #include "globals.hpp"
-extern void* g_772260[5];
+extern void* g_occ_buckets_772260[5];
 extern OccGrid* g_occ_grid_772278;         // 0x772278 the live grid
 #include "engine-late/VisSpan.hpp"
 #include <math.h>
@@ -43,8 +43,8 @@ OccGrid* OccGrid::Init_5DCC40(int nrows, int ncols)
     }
     for (int k = 0; k < 5; k++) {
         buckets_04[k] = malloc_5F8F80(0x800);
-        g_772260[k] = buckets_04[k];
-        g_77224c[k] = 0;
+        g_occ_buckets_772260[k] = buckets_04[k];
+        g_occ_counts_77224c[k] = 0;
     }
     Reset_5DCDD0();
     g_occ_grid_772278 = this;
@@ -69,8 +69,8 @@ void OccGrid::Free_5DCD10()
     for (int k = 0; k < 5; k++) {
         if (buckets_04[k])
             free_5F90B0(buckets_04[k]);
-        g_772260[k] = 0;
-        g_77224c[k] = 0;
+        g_occ_buckets_772260[k] = 0;
+        g_occ_counts_77224c[k] = 0;
     }
     if (dist_20)
         free_5F90B0(dist_20);
@@ -80,7 +80,7 @@ void OccGrid::Free_5DCD10()
 // 0x5DCDD0 — 32x32 distance table: span-table radius where a circle covers
 // the cell, else the rounded Euclidean distance.
 // WIP: register allocation. The original keeps r in memory ([esp+0x10], also
-// the byte stored) and the g_661154 cursor in ebp; ours keeps r in a register.
+// the byte stored) and the g_circle_spans_661154 cursor in ebp; ours keeps r in a register.
 // Second pass: written with a per-row index (i = y * 32, i++) and a cell
 // pointer it now has the original's shape (row index rebuilt per row, no
 // 0x400 bound); left: the original holds `this` in ebx through pass 1 (cursor
@@ -104,7 +104,7 @@ void OccGrid::Reset_5DCDD0()
     memset(dist_20, 0xff, 0x400);
     int r;
     for (r = 0; r <= 20; r++) {
-        for (VisSpan* s = g_661154[r]; s->dy != 999; s++) {
+        for (VisSpan* s = g_circle_spans_661154[r]; s->dy != 999; s++) {
             int dy = s->dy;
             int x0 = s->x0;
             int x1 = s->x1;
@@ -155,7 +155,7 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
                     cell->items = items;
                     cell->cap = n * 2;
                     for (int i = 0; i < cell->count; i++) {
-                        OccObj* o = (OccObj*)g_772274[items[i].id];
+                        OccObj* o = (OccObj*)g_object_table_772274[items[i].id];
                         if (o)
                             o->slot_138[row] = &items[i];
                     }
@@ -173,7 +173,7 @@ void OccGrid::Update_5DCEF0(int id, int b5, int b6, int b7,
                 OccEntry* last = &cell->items[cell->count - 1];
                 if (last != cur) {
                     *cur = *last;
-                    OccObj* o = (OccObj*)g_772274[cur->id];
+                    OccObj* o = (OccObj*)g_object_table_772274[cur->id];
                     if (o)
                         o->slot_138[row] = cur;
                 }
@@ -212,11 +212,11 @@ int OccGrid::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, i
     OccCell** rows = rows_00;
     rowp = rows[row];
     row = (int)dist_20;
-    g_77224c[0] = 0;
-    g_77224c[1] = 0;
-    g_77224c[2] = 0;
-    g_77224c[3] = 0;
-    g_77224c[4] = 0;
+    g_occ_counts_77224c[0] = 0;
+    g_occ_counts_77224c[1] = 0;
+    g_occ_counts_77224c[2] = 0;
+    g_occ_counts_77224c[3] = 0;
+    g_occ_counts_77224c[4] = 0;
     x_lo = x - range - 7;
     x_hi = x + range + 7;
     y_lo = y - range - 7;
@@ -291,14 +291,14 @@ int OccGrid::Gather_5DD0B0(int x, int y, int range, int row, int* cols, int n, i
         mov al, [esi + 5]
         mov edi, kinds
         mov eax, [edi + eax*4]
-        mov ecx, dword ptr g_77224c[eax*4]
+        mov ecx, dword ptr g_occ_counts_77224c[eax*4]
         cmp ecx, 0x100
         jge skip
-        mov edi, dword ptr g_772260[eax*4]
+        mov edi, dword ptr g_occ_buckets_772260[eax*4]
         mov ebx, count
         lea edi, [edi + ecx*8]
         inc ecx
-        mov dword ptr g_77224c[eax*4], ecx
+        mov dword ptr g_occ_counts_77224c[eax*4], ecx
         mov eax, [esi + 4]
         mov ecx, [esi]
         mov al, dl

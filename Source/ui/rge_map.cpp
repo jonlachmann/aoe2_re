@@ -74,8 +74,8 @@ public:
 // the root packed through the 0x653108 / 0x6530C0 tables. False when the
 // root lies outside the rectangle or the rectangle misses the map.
 #ifndef MATCHED_NATIVE
-extern int g_6530c0[16];
-extern signed char g_653108[];
+extern int g_link_delta_6530c0[16];
+extern signed char g_link_nibble_653108[];
 #endif
 
 // 0x47CC40 — follow the tile links (+0x0B kind 0x20, steps from +0x0C via
@@ -96,8 +96,8 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 // the far corner), then project like 0x482270 onto the tile's screen origin
 // (+0x00/+0x02); rel subtracts the view scroll. Reading t->elev twice (not
 // one float local) keeps the original's spilled elevation and early z.
-extern int g_77221c;
-extern int g_772220;
+extern int g_scroll_x_77221c;
+extern int g_scroll_y_772220;
 
 // 0x47D8B0 — load what 0x47D7E0 saved: resize (0x47C270), read the tile
 // bytes, then re-derive the elevation shading (0x4817A0) and repaint
@@ -294,7 +294,7 @@ struct M6213CopyWorld {
 
 #endif
 
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x4802A0 — save the whole map block (0x9158 bytes) with each enabled
 // terrain's / border's sound pointer (+0x24) replaced by its id (+0x0C) or -1,
@@ -329,7 +329,7 @@ typedef int (__cdecl* M6213Scan16)(void* f, char* fmt, short*, char*, char*, int
 // (at most 30 each). fclose runs even when fopen failed (original).
 typedef int (__cdecl* M6213Scan4)(void* f, char* fmt, short* a, short* b, short* c, short* d);
 
-extern int g_77220c;
+extern int g_explored_mask_77220c;
 
 // Object-list block pool (size classes at +0x8F24, class table at +0x8F00).
 // The pool helpers ignore `this`; callers still pass the map in ecx.
@@ -1195,8 +1195,8 @@ bool RGE_Map::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
             dy = -8;
         else if (dy > 7)
             dy = 7;
-        unsigned char hi = g_653108[dy] << 4;
-        if (g_6530c0[hi >> 4] != dy)
+        unsigned char hi = g_link_nibble_653108[dy] << 4;
+        if (g_link_delta_6530c0[hi >> 4] != dy)
             __asm int 3
         for (int xx = x0; xx <= x1; xx++, tile++) {
             int dx = xx - x;
@@ -1204,8 +1204,8 @@ bool RGE_Map::Place_47C990(int x, int y, int x0, int y0, int x1, int y1)
                 dx = -8;
             else if (dx > 7)
                 dx = 7;
-            unsigned char lo = g_653108[dx];
-            if (g_6530c0[lo] != dx)
+            unsigned char lo = g_link_nibble_653108[dx];
+            if (g_link_delta_6530c0[lo] != dx)
                 __asm int 3
             if (yy == y && xx == x) {
                 tile->link_0c = AddExtent_47CDF0(x, y, x0, y0, x1, y1);
@@ -1273,8 +1273,8 @@ bool RGE_Map::Root_47CC40(int x, int y, int* ox, int* oy)
         int dx;
         int dy;
         if (c == 0x20) {
-            dx = g_6530c0[t->link_0c & 0xf];
-            dy = g_6530c0[t->link_0c >> 4];
+            dx = g_link_delta_6530c0[t->link_0c & 0xf];
+            dy = g_link_delta_6530c0[t->link_0c >> 4];
         } else {
             dx = 0;
             dy = 0;
@@ -1318,8 +1318,8 @@ bool RGE_Map::Extent_47CCF0(int x, int y, int* ox0, int* oy0, int* ox1, int* oy1
         int dx;
         int dy;
         if (c == 0x20) {
-            dx = g_6530c0[t->link_0c & 0xf];
-            dy = g_6530c0[t->link_0c >> 4];
+            dx = g_link_delta_6530c0[t->link_0c & 0xf];
+            dy = g_link_delta_6530c0[t->link_0c >> 4];
         } else {
             dx = 0;
             dy = 0;
@@ -1574,8 +1574,8 @@ char RGE_Map::Project_47D410(float x, float y, int* sx, int* sy, char rel)
     *sx = (int)((fy + fx) * halfTileX_8eb4) + t->f00;
     *sy = (int)((yy - z) * halfTileY_8eb2) + t->f02;
     if (rel) {
-        *sx -= g_77221c;
-        *sy -= g_772220;
+        *sx -= g_scroll_x_77221c;
+        *sy -= g_scroll_y_772220;
     }
     return 1;
 }
@@ -2386,7 +2386,7 @@ void RGE_Map::RandomMap_47FC30(int w, int h, int a3, int a4)
     if (seed == -1)
         seed = rand_5FCA45();
     g_game_6645c4->seed_50 = seed;
-    sub_4378C0(g_669558, "Random Map Seed = %d", seed);
+    sub_4378C0(g_debug_log_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = width;
     if (h < 0)
@@ -2398,7 +2398,7 @@ void RGE_Map::RandomMap_47FC30(int w, int h, int a3, int a4)
     g->Run_04();
     if (g)
         delete g;
-    sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     world_8ee8->game_state_29 = old;
 }
 #endif
@@ -2416,7 +2416,7 @@ void RGE_Map::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     if (seed == -1)
         seed = rand_5FCA45();
     g_game_6645c4->seed_50 = seed;
-    sub_4378C0(g_669558, "Random Map Seed = %d", seed);
+    sub_4378C0(g_debug_log_669558, "Random Map Seed = %d", seed);
     if (w < 0)
         w = width;
     if (h < 0)
@@ -2428,7 +2428,7 @@ void RGE_Map::RandomMap_47FD50(void* world, int w, int h, int a4, int a5)
     srand_5FCA3B(seed);
     zone_8ee4->Run_04();
     zone_8ee4->Finish_1c();
-    sub_4378C0(g_669558, "After Random Map Generation random number is %d", rand_5FCA45());
+    sub_4378C0(g_debug_log_669558, "After Random Map Generation random number is %d", rand_5FCA45());
     world_8ee8->game_state_29 = old;
 }
 #endif
@@ -2441,7 +2441,7 @@ void RGE_Map::Save_480180(int fd)
     sub_8eec->Save_5EC470(fd);
     sub_4BEBD0(fd, &all_visible_8ecd, 1);
     sub_4BEBD0(fd, &no_fog_8ece, 1);
-    if (g_6611fc >= 7.0f) {
+    if (g_save_version_6611fc >= 7.0f) {
         for (int y = 0; y < height; y++) {
             M6213Tile* t = rows[y];
             for (int x = 0; x < width; x++) {
@@ -3617,10 +3617,10 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
         char fog = 0;
         char shade = 0;
         if (mode != 15 && u->type->type_04 >= 0x32 && u->f160) {
-            if (u->mask & g_772210) {
+            if (u->mask & g_visible_mask_772210) {
                 lit = 1;
                 shade = 1;
-            } else if (g_77220c & u->mask) {
+            } else if (g_explored_mask_77220c & u->mask) {
                 fog = 1;
                 shade = 1;
             }
@@ -3635,12 +3635,12 @@ void RGE_Map::DrawList_482BB0(M6213List* list, int a2, int a3, int a4, M6213Surf
             surf->Prep_5DC550(0, 0x28);
         if ((mode == 15 || lit) && kind != 3) {
             if (mode != 15) {
-                saved = g_74079c;
-                g_74079c = 0;
+                saved = g_shape_draw_flags_74079c;
+                g_shape_draw_flags_74079c = 0;
             }
             u->Draw(a2, a3, a4, (int)p->color_table_158);
             if (mode != 15)
-                g_74079c = saved;
+                g_shape_draw_flags_74079c = saved;
         } else {
             if (mode == 0x80 || fog) {
                 if (kind == 3) {

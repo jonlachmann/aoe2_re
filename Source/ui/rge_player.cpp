@@ -46,10 +46,10 @@ public:
 
 // 0x4BEBD0 — stream read helper (stream, dst, size).
 extern void __cdecl sub_4BEBD0(int stream, void* dst, int size);
-extern unsigned char g_6536d4;
-extern unsigned char g_6536d5;
-extern unsigned char g_6536d6;
-extern int g_73e29c[];            // 4ADD70 collected-entry table
+extern unsigned char g_save_marker_0b_6536d4;
+extern unsigned char g_save_marker_16_6536d5;
+extern unsigned char g_save_marker_21_6536d6;
+extern int g_selected_ids_73e29c[];            // 4ADD70 collected-entry table
 
 // 0x4AB240 — increment the dword at +0x10.
 
@@ -193,7 +193,7 @@ public:
     C622368_VIEW_FIELDS
     C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char id);
 };
-extern float g_6611fc;            // loaded save version
+extern float g_save_version_6611fc;            // loaded save version
 extern float g_flt_10_55_622364;
 extern float g_flt_10_81_622360;
 extern float g_flt_10_51_62235c;
@@ -280,7 +280,7 @@ struct S622368QOwner {
     unsigned char civ_155;           // +0x155
 };
 extern int g_772248;
-extern int g_65e578;
+extern int g_last_clicked_id_65e578;
 
 // 0x4AED80 — start a view scroll from the current point (+0x168/+0x16C) to
 // (x, y) clamped to the map: start, end, delta, distance, elapsed = 0.
@@ -375,7 +375,7 @@ struct T4ABBD0Civ { char pad_00[0x1c]; int set_1c; };
 // 0x4A9FD0 — player load constructor (fd, world, id): the same mem-init,
 // vtable and +0x90/+0x94 helpers as 0x4AA600, then read the diplomacy,
 // stance, name, attribute, view, count and group-setting blocks, gated on
-// the save version (g_6611fc); a version-marker byte (0x73E33C) sits between
+// the save version (g_save_version_6611fc); a version-marker byte (0x73E33C) sits between
 // the blocks.
 MATCH_FUNC(0x4A9FD0)
 C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char id)
@@ -393,7 +393,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     ((RGE_Player*)this)->ResetSelection_4AD530();
     field_90 = new T4AA600Obj_45D960(this, 100);
     field_94 = new T4AA600Obj_436E30(this);
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     diplomacy = (char*)calloc_5F8FF0(1, world_8c->player_count_48);
     sub_4BE980(fd, diplomacy, world_8c->player_count_48);
@@ -406,10 +406,10 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
         sub_4BE980(fd, str_98, len);
     } else
         str_98 = 0;
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &attr_count, 4);
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     if (attr_count > 0) {
         int n = world_8c->defs_54[0]->attr_count_20;
@@ -422,7 +422,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
             attr_count = n;
     } else
         attrs = 0;
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &view_x_168, 4);
     sub_4BE980(fd, &view_y_16c, 4);
@@ -432,11 +432,11 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     sub_4BE980(fd, &civ_155, 1);
     sub_4BE980(fd, &b_a2, 1);
     sub_4BE980(fd, &b_a3, 1);
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &tab, 1);
     ((RGE_Player*)this)->SetTab_4ACB40(tab);
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &field_8, 4);
     sub_4BE980(fd, &field_c, 4);
@@ -454,14 +454,14 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     sub_4BE980(fd, &field_30, 4);
     sub_4BE980(fd, &field_34, 4);
     sub_4BE980(fd, &field_38, 4);
-    if (g_6611fc >= g_flt_10_81_622360)
+    if (g_save_version_6611fc >= g_flt_10_81_622360)
         sub_4BE980(fd, &field_3c, 4);
     else
         field_3c = 0;
     sub_4BE980(fd, field_40, 0x10);
     sub_4BE980(fd, field_50, 0x10);
     sub_4BE980(fd, field_60, 0x10);
-    if (g_6611fc >= g_flt_10_51_62235c) {
+    if (g_save_version_6611fc >= g_flt_10_51_62235c) {
         sub_4BE980(fd, &scroll_dx_174, 4);
         sub_4BE980(fd, &scroll_dy_178, 4);
         sub_4BE980(fd, &scroll_end_x_17c, 4);
@@ -472,12 +472,12 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
         sub_4BE980(fd, &scroll_elapsed_190, 4);
     } else
         scroll_time_18c = 0;
-    if (g_6611fc >= g_flt_11_45_622358) {
+    if (g_save_version_6611fc >= g_flt_11_45_622358) {
         sub_4BE980(fd, &f1020, 4);
         sub_4BE980(fd, &f1024, 4);
         sub_4BE980(fd, &f1028, 1);
     }
-    if (g_6611fc >= g_flt_10_55_622364)
+    if (g_save_version_6611fc >= g_flt_10_55_622364)
         sub_4BE980(fd, &g_read_skip_73E33C, 1);
     totals_valid_20 = 0;
     total_14 = 0;
@@ -1206,7 +1206,7 @@ void RGE_Player::LoadObjs_4AB9A0(int fd)
 MATCH_FUNC(0x4ABBD0)
 void RGE_Player::LoadRec_4ABBD0(int fd, short i, unsigned char kind, int a, int b)
 {
-    if (g_6611fc >= 10.8f) {
+    if (g_save_version_6611fc >= 10.8f) {
         switch (kind) {
         case 10:
             masters_74[i] = (S622368Obj*)new N_477E60(fd, ((T4ABBD0Civ**)world_8c->entries_54)[civ_155]->set_1c, a, b, 1);
@@ -1409,7 +1409,7 @@ MATCH_FUNC(0x4AC4E0)
 void RGE_Player::Save_4AC4E0(int stream)
 {
     sub_4BEBD0(stream, (char*)this + 0xA0, 1);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     sub_4BEBD0(stream, diplomacy, world_8c->player_count_48);
     sub_4BEBD0(stream, (char*)this + 0xD8, 0x24);
     sub_4BEBD0(stream, (char*)this + 0x150, 4);
@@ -1418,12 +1418,12 @@ void RGE_Player::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &n, 2);
     if (n > 0)
         sub_4BEBD0(stream, str_98, n);
-    sub_4BEBD0(stream, &g_6536d5, 1);
+    sub_4BEBD0(stream, &g_save_marker_16_6536d5, 1);
     sub_4BEBD0(stream, &attr_count, 4);
-    sub_4BEBD0(stream, &g_6536d6, 1);
+    sub_4BEBD0(stream, &g_save_marker_21_6536d6, 1);
     if (attr_count > 0)
         sub_4BEBD0(stream, attrs, attr_count * 4);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     sub_4BEBD0(stream, &view_x_168, 4);
     sub_4BEBD0(stream, &view_y_16c, 4);
     sub_4BEBD0(stream, &view_170, 2);
@@ -1432,14 +1432,14 @@ void RGE_Player::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, (char*)this + 0x155, 1);
     sub_4BEBD0(stream, (char*)this + 0xA2, 1);
     sub_4BEBD0(stream, (char*)this + 0xA3, 1);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     unsigned char owner;
     if (color_table_158)
         owner = (unsigned char)color_table_158->type_04;
     else
         owner = 0;
     sub_4BEBD0(stream, &owner, 1);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     sub_4BEBD0(stream, &field_8, 4);
     sub_4BEBD0(stream, &field_c, 4);
     sub_4BEBD0(stream, type_count_2d0, 0x5dc);
@@ -1471,7 +1471,7 @@ void RGE_Player::Save_4AC4E0(int stream)
     sub_4BEBD0(stream, &f1020, 4);
     sub_4BEBD0(stream, &f1024, 4);
     sub_4BEBD0(stream, &f1028, 1);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
 }
 
 // 0x4AC890 — stream-load the +0x70 object table (each slot becomes 1 when the
@@ -1480,7 +1480,7 @@ void RGE_Player::Save_4AC4E0(int stream)
 MATCH_FUNC(0x4AC890)
 void RGE_Player::LoadObjTable_4AC890(int stream)
 {
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     sub_4BEBD0(stream, &obj_count, 4);
     if (obj_count > 0) {
         int i;
@@ -1491,26 +1491,26 @@ void RGE_Player::LoadObjTable_4AC890(int stream)
                 v = 1;
             sub_4BEBD0(stream, &v, 4);
         }
-        sub_4BEBD0(stream, &g_6536d4, 1);
+        sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
         short k;
         for (k = 0; k < obj_count; k++) {
             if (masters_74[k]) {
-                sub_4BEBD0(stream, &g_6536d5, 1);
+                sub_4BEBD0(stream, &g_save_marker_16_6536d5, 1);
                 ((S622368ObjVT*)masters_74[k])->V14(stream);
-                sub_4BEBD0(stream, &g_6536d6, 1);
+                sub_4BEBD0(stream, &g_save_marker_21_6536d6, 1);
             }
         }
     }
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     visible_88->Save_5DDAC0(stream);
     map_164->Save_5DD490(stream);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     list_78->Save_49A610(stream);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     list_7c->Save_49A610(stream);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
     list_80->Save_49A610(stream);
-    sub_4BEBD0(stream, &g_6536d4, 1);
+    sub_4BEBD0(stream, &g_save_marker_0b_6536d4, 1);
 }
 
 MATCH_FUNC(0x4AC9F0)
@@ -1988,7 +1988,7 @@ int RGE_Player::SelectAdd_4AD680(S622368Item* item, int restart)
 {
     RGE_Static_Object* o = (RGE_Static_Object*)item;
     if (o) {
-        g_65e578 = -1;
+        g_last_clicked_id_65e578 = -1;
         g_772248 = 0;
         if (o->selected_36 & 1) {
             if (o->selected_36 & 8) {
@@ -2085,7 +2085,7 @@ void RGE_Player::SelectDrop_4AD8B0(short i)
     int e = sel_list_1a8[i];
     if (e == 0)
         return;
-    g_65e578 = 0;
+    g_last_clicked_id_65e578 = 0;
     ((char*)ADDR(sel_list_1a8[i]))[0x36] = 0;
     sel_list_1a8[i] = 0;
     sel_count_24c--;
@@ -2344,7 +2344,7 @@ bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
                     break;
                 if (a8 == 2 && ((RGE_Static_Object*)s)->HasGroup_52C040())
                     break;
-                g_73e29c[found] = sel_list_1a8[j];
+                g_selected_ids_73e29c[found] = sel_list_1a8[j];
                 found++;
             } while (0);
             seen++;
@@ -2352,7 +2352,7 @@ bool RGE_Player::GetSelected_4ADD70(int* outArr, short* outCount, short a3, shor
     }
     if (found == 0)
         return false;
-    *outArr = (int)(g_73e29c);
+    *outArr = (int)(g_selected_ids_73e29c);
     *outCount = found;
     return true;
 }

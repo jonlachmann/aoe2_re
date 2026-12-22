@@ -6,7 +6,7 @@
 // RGE_Doppelganger_Object — 190-slot unit class (kind byte +0x4E = 0x19) derived from the
 // sim base RGE_Animated_Object (dtor 0x45D0F0 -> 0x41A150, init 0x41A210, update
 // 0x41A2C0). It tracks which players can see its tile: +0xB8 points at its
-// cell in the visibility bitmask map g_77227c[y][x].
+// cell in the visibility bitmask map g_vis_rows_77227c[y][x].
 #include "Function.hpp"
 #include "crt/crt_callees.hpp"
 #include "C_vt6205D0.hpp"
@@ -75,7 +75,7 @@ struct T6205D0Target {
     short M_52AE00();
 };
 
-extern unsigned char g_7407cc;
+extern unsigned char g_sound_muted_7407cc;
 
 #ifndef MATCHED_NATIVE
 // 0x45CEA0 — constructor: base 0x419FA0(a1..a5, 0) (dtor 0x41A150), clear the
@@ -99,7 +99,7 @@ public:
 // colour bytes, type, owner, and (data 7.06 / 9.09 on) the mask and radius.
 #include "gfx/C_vt6205D0_Ctor_45D110.hpp"
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #endif
 
 // 0x45D280 — re-init (slot): clear the fields, base init 0x41A1D0, kind 0x19,
@@ -301,7 +301,7 @@ public:
 // 0x45D7A0 — save: base save 0x41A3B0, the target id (or -1 - owner when
 // gone), colour bytes, type id, owner, (7.06+) mask and the radius.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // ---- from Source/app/C_vt61DA40.cpp
 #include "app/C_vt61CE24.hpp"
@@ -361,8 +361,8 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
             self->sprite_10 = ((int)t->owner_0c->masters_74[t->type_08->head_unit_1f8]->standing_graphic_18);
             master = 1;
         }
-        unsigned char saved = g_7407cc;
-        g_7407cc = 1;
+        unsigned char saved = g_sound_muted_7407cc;
+        g_sound_muted_7407cc = 1;
         if (self->target_a8->sprite_18 != 0 && master == 0)
             self->sprite_18->Set_41A740(self->target_a8->sprite_18->Take_41A6F0());
         else {
@@ -370,7 +370,7 @@ C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a
             if (self->sprite_10 != 0)
                 self->sprite_18->Add_41A760(self->sprite_10, 0, 0, 0, 0);
         }
-        g_7407cc = saved;
+        g_sound_muted_7407cc = saved;
         self->color_35 = self->target_a8->color_35;
         self->SetColor_52ADE0(self->target_a8->M_52AE00());
         T6205D0Target* tg = self->target_a8;
@@ -437,9 +437,9 @@ C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     sub_4BE980(fd, &v, 4);
     self->type_b0 = (TRIBE_Master_Building_Object*)v;
     sub_4BE980(fd, &self->owner_b4, 4);
-    if (g_6611fc >= 7.06f)
+    if (g_save_version_6611fc >= 7.06f)
         sub_4BE980(fd, &self->mask_c0, 4);
-    if (g_6611fc >= 9.09f)
+    if (g_save_version_6611fc >= 9.09f)
         sub_4BE980(fd, &self->radius_c6, 1);
 }
 #endif
@@ -472,8 +472,8 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
             sprite_10 = ((int)(RGE_Sprite*)t->owner_0c->masters_74[t->type_08->head_unit_1f8]->standing_graphic_18);
             master = 1;
         }
-        unsigned char saved = g_7407cc;
-        g_7407cc = 1;
+        unsigned char saved = g_sound_muted_7407cc;
+        g_sound_muted_7407cc = 1;
         if (target_a8->sprite_18 != 0 && master == 0)
             sprite_18->Set_41A740(target_a8->sprite_18->Take_41A6F0());
         else {
@@ -481,7 +481,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
             if (sprite_10 != 0)
                 sprite_18->Add_41A760(sprite_10, 0, 0, 0, 0);
         }
-        g_7407cc = saved;
+        g_sound_muted_7407cc = saved;
         color_35 = target_a8->color_35;
         SetColor_52ADE0(target_a8->M_52AE00());
         T6205D0Target* tg = target_a8;
@@ -491,7 +491,7 @@ void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, in
             color_c5 = tg->type_08->minimap_color_98;
         else
             color_c5 = tg->owner_0c->civ_158->color_1c;
-        vis_b8 = &g_77227c[(int)y][(int)x];
+        vis_b8 = &g_vis_rows_77227c[(int)y][(int)x];
         seen_bc = 0;
         mask_c0 = 0;
         if (type_b0->type_04 >= 0x32)
@@ -515,7 +515,7 @@ int RGE_Doppelganger_Object::Init_45D4B0(int a1, int a2, float x, float y, int a
 {
     Init_41A210(a1, a2, x, y, a5);
     kind_4e = 0x19;
-    vis_b8 = &g_77227c[(int)y][(int)x];
+    vis_b8 = &g_vis_rows_77227c[(int)y][(int)x];
     seen_bc = 0;
     mask_c0 = 0;
     return 1;
@@ -527,7 +527,7 @@ int RGE_Doppelganger_Object::Load_45D520(int a1, int a2)
 {
     Load_41A280(a1, a2);
     kind_4e = 0x19;
-    vis_b8 = &g_77227c[(int)y_3c][(int)x_38];
+    vis_b8 = &g_vis_rows_77227c[(int)y_3c][(int)x_38];
     seen_bc = 0;
     mask_c0 = 0;
     return 1;
@@ -594,7 +594,7 @@ char RGE_Doppelganger_Object::Update_45D630()
         int x = (int)x_38;
         int y = (int)y_3c;
         for (int i = 1; i <= ((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->count_00; i++)
-            vis |= g_77227c[((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dy + y]
+            vis |= g_vis_rows_77227c[((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dy + y]
                            [((T6205D0LosOffsets**)owner_0c->world_8c->map_34->pairs_8edc)[radius_c6 - 1]->cell_08[i - 1].dx + x];
     }
     if (vis != seen_bc) {
@@ -639,7 +639,7 @@ void RGE_Doppelganger_Object::Save_45D7A0(int fd)
         v = -1;
     sub_4BEBD0(fd, &v, 4);
     sub_4BEBD0(fd, &owner_b4, 4);
-    if (g_6611fc >= 7.06f)
+    if (g_save_version_6611fc >= 7.06f)
         sub_4BEBD0(fd, &mask_c0, 4);
     sub_4BEBD0(fd, &radius_c6, 1);
 }

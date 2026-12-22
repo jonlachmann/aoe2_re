@@ -7,7 +7,7 @@
 #include "C_cluster_437740.hpp"
 #include <string.h>
 #include "globals.hpp"
-extern int g_66536c;              // 0x66536C last taken message buffer
+extern int g_last_pending_msg_66536c;              // 0x66536C last taken message buffer
 extern void __cdecl Hook_4378C0_V(int a1, ...);
 
 // 0x437520 — store a message in the next ring slot (+0x8EC wraps at count):
@@ -15,7 +15,7 @@ extern void __cdecl Hook_4378C0_V(int a1, ...);
 // +0x8FC and track its maximum (+0x980/+0x984/+0x988); +0 = slot used.
 
 class T4378C0Hook { public: void Hook_4378C0(); };
-extern int g_665368;              // 0x665368 last taken message buffer (by turn)
+extern int g_last_turn_msg_665368;              // 0x665368 last taken message buffer (by turn)
 
 // 36-byte record row (ctor 0x4373F0, dtor 0x4371D0); the _4371D0 suffix
 // names the dtor for match.py.
@@ -210,12 +210,12 @@ int C_cluster_437410::M_437420(unsigned int a1, unsigned int a2)
 MATCH_FUNC(0x437490)
 void TCommandQueue::FlushPlayer_437490(int key)
 {
-    Hook_4378C0_V(g_669558, 0x650EAC, key);
+    Hook_4378C0_V(g_debug_log_669558, 0x650EAC, key);
     for (unsigned int i = 0; i <= field_4; i++)
     {
         if (records[i].player_10 == key && records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            Hook_4378C0_V(g_669558, 0x650E64, i, records[i].seq_8, records[i].turn_4,
+            Hook_4378C0_V(g_debug_log_669558, 0x650E64, i, records[i].seq_8, records[i].turn_4,
                           records[i].player_10, records[i].size_14, records[i].field_18,
                           records[i].order_0);
             this->MarkRecord_437740(i);
@@ -312,10 +312,10 @@ int TCommandQueue::NextPending_437760(int* a1)
     {
         if (records[i].size_14 > 0 && records[i].state_1c == -1)
         {
-            g_66536c = (int)records[i].data_c;
+            g_last_pending_msg_66536c = (int)records[i].data_c;
             *a1 = records[i].size_14;
             MarkRecord_437740(i);
-            return g_66536c;
+            return g_last_pending_msg_66536c;
         }
     }
     return 0;
@@ -347,9 +347,9 @@ int TCommandQueue::NextForTurn_4377C0(unsigned int t, int* a2)
         return 0;
     if (*a2)
         *a2 = records[found].size_14;
-    g_665368 = (int)records[found].data_c;
+    g_last_turn_msg_665368 = (int)records[found].data_c;
     MarkRecord_437740(found);
-    return g_665368;
+    return g_last_turn_msg_665368;
 }
 
 // 0x437880 — repeat counter: a new key restarts it at 1 (returns 1); the

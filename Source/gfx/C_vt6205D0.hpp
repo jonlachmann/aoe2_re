@@ -42,7 +42,7 @@ public:
     T6205D0Civ* civ_ac;           // +0xAC
     TRIBE_Master_Building_Object* type_b0;         // +0xB0 target's type
     int owner_b4;                 // +0xB4 target's owner id
-    unsigned int* vis_b8;              // +0xB8 own cell in g_77227c
+    unsigned int* vis_b8;              // +0xB8 own cell in g_vis_rows_77227c
     int seen_bc;                  // +0xBC last visibility seen
     int mask_c0;                  // +0xC0 players that know of it
     unsigned char minimap_mode_c4;           // +0xC4

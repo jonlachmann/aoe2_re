@@ -4,7 +4,7 @@
 #include "C_vt62B198.hpp"
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x596C30 — thiscall forwarder to 0x598700 with two stacked arguments.
 class T598700 {
@@ -253,7 +253,7 @@ int TRIBE_Master_Building_Object::Copy_596320(TRIBE_Master_Building_Object* src)
 
 // 0x596480 — load the type-0x50 object-type record from fd: the type-0x46
 // base part via 0x597CE0, then the +0x1B8..+0x213 fields. Fields gated on the
-// data version float g_6611fc; the 9.06..9.26 format carries five unused
+// data version float g_save_version_6611fc; the 9.06..9.26 format carries five unused
 // short pairs. Called by the load ctor 0x5961B0.
 MATCH_FUNC(0x596480)
 int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
@@ -558,7 +558,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     if (stack_unit_1c6 != -1 && *(T596FC0Sprite**)((char*)this + 0x18)) {
         short n = (*(T596FC0Sprite**)((char*)this + 0x18))->count_36;
         if (n > 1) {
-            int save = g_7407a0;
+            int save = g_shape_draw_key_7407a0;
             for (short i = 0; i < n; i++) {
                 T596FC0Sprite* s = *(T596FC0Sprite**)((char*)this + 0x18);
                 T596FC0Part* p = s->Part(i);
@@ -567,11 +567,11 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
                 int dy = p->dy_a;
                 if (!dy)
                     continue;
-                g_7407a0 = save + dy;
+                g_shape_draw_key_7407a0 = save + dy;
                 int y = dy + sy;
                 p->sprite_4->Draw_525D20(f, a6, p->dx_8 + sx, y, p->dx_8 + sx, y, pal, area, 10);
             }
-            g_7407a0 = save;
+            g_shape_draw_key_7407a0 = save;
         }
     }
     if (outline) {
@@ -584,7 +584,7 @@ void TRIBE_Master_Building_Object::Draw_596FC0(void* area, short sx, short sy, v
     map->ToScreen_482270(&x1, &y1, w, radius_y_38, 0.0f, sx, sy);
     map->ToScreen_482270(&x2, &y2, nw, radius_y_38, 0.0f, sx, sy);
     map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
-    g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8);
+    g_7407b0_596FC0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_shape_draw_id_7407a8);
     }
 }
 

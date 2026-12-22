@@ -10,7 +10,7 @@ struct T473390Key {
     int id;                       // +0x04 always -1
     unsigned char f8, f9, fa, fb; // +0x08 flags from bits 30/29/28
 };
-extern T473390Key g_66db60;
+extern T473390Key g_hotkey_key_66db60;
 
 // was C_global_6645C4
 class THotkeyTable {

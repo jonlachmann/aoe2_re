@@ -1,7 +1,7 @@
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
-extern unsigned char g_73e355;
+extern unsigned char g_str_empty_73e355;
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -56,7 +56,7 @@ void __cdecl Append_4BAF80(char** out, char* s);   // moved to Source/ui/pnl_txt
 // 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
 // the shared 0x73E358 buffer, or a heap buffer of twice the length when that
 // would not fit, and hand the result plus its style-run list to slot +0xFC.
-extern char g_73E358[];
+extern char g_markup_buf_73E358[];
 extern void* __cdecl New_5F8F60_inp(unsigned int n);
 
 #include "types/sim/T59C600Tech.h"
@@ -81,8 +81,8 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 
 #include "ui/C_cluster_4BAE20.hpp"
 
-extern int g_73F360;
-extern int g_73F35C;
+extern int g_wrap_time_sum_73F360;
+extern int g_wrap_time_73F35C;
 #include "globals.hpp"
 
 #define I32(o) (*(int*)((char*)this + o))

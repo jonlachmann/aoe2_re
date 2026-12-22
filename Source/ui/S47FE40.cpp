@@ -19,7 +19,7 @@ public:
     char pad_00[0xc];
 };
 #include "engine-late/C_visgrid.hpp"
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 // The `height * width` operand order (imul) is exact only when this is the
 // first function compiled in its TU (any earlier function, even an empty one,
 // flips it; no spelling of the product does), so it starts a TU of its own:
@@ -38,11 +38,11 @@ void RGE_Map::Load_47FE40(int fd)
     sub_8eec = (M6213Sub8eec*)new T8eec_47FE40(fd, this);
     sub_4BE980(fd, &all_visible_8ecd, 1);
     sub_4BE980(fd, &no_fog_8ece, 1);
-    if (g_6611fc >= 7.0f) {
+    if (g_save_version_6611fc >= 7.0f) {
         for (y = 0; y < height; y++) {
             M6213Tile* t = rows[y];
             for (x = 0; x < width; x++) {
-                if (g_6611fc < 10.8f) {
+                if (g_save_version_6611fc < 10.8f) {
                     sub_4BE980(fd, &t->f00, 2);
                     sub_4BE980(fd, &t->f02, 2);
                     sub_4BE980(fd, &t->shade, 1);
@@ -53,11 +53,11 @@ void RGE_Map::Load_47FE40(int fd)
                 t->elev = b;
                 t->f00 = (short)((y + x) * halfTileX_8eb4);
                 t->f02 = (short)((y - x) * halfTileY_8eb2 - t->elev * this->elevScale_8eb6);
-                if (g_6611fc < 10.65f) {
+                if (g_save_version_6611fc < 10.65f) {
                     sub_4BE980(fd, &b, 1);
                     sub_4BE980(fd, &b, 1);
                 }
-                if (g_6611fc >= 10.69f && g_6611fc < 10.8f) {
+                if (g_save_version_6611fc >= 10.69f && g_save_version_6611fc < 10.8f) {
                     sub_4BE980(fd, &b, 1);
                     t->flags = b & 1;
                 } else {
@@ -85,10 +85,10 @@ void RGE_Map::Load_47FE40(int fd)
             }
         }
     }
-    if (g_6611fc >= 9.09f)
+    if (g_save_version_6611fc >= 9.09f)
         Load_47D2C0(fd);
     ((VisBits*)sub_8ef0)->Load_5DE690(fd);
-    if (g_6611fc >= 10.8f) {
+    if (g_save_version_6611fc >= 10.8f) {
         this->Elevate_4817A0(0, 0, width - 1, height - 1, 0, 0, 0);
         this->Paint_481BA0(0, (int)world_8ee8, 0, 0, width - 1, height - 1, 0, 0, 0);
     }

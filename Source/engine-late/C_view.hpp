@@ -188,7 +188,7 @@ struct ViewHitOut {
     short s8;
     short sa;
 };
-extern ViewHitOut g_771f08[64];
+extern ViewHitOut g_view_hits_771f08[64];
 
 struct ViewPick {
     float x;                      // +0x00

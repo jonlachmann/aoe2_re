@@ -110,10 +110,10 @@ void C_cluster_436E30::Refresh_437030()
     for (int i = 0; i < count_8; i++, e++) {
         unsigned int bits;
         if (block_10[i]) {
-            bits = g_77227c[e->y - 1][e->x - 1] | g_77227c[e->y - 1][e->x]
-                 | g_77227c[e->y][e->x - 1] | g_77227c[e->y][e->x];
+            bits = g_vis_rows_77227c[e->y - 1][e->x - 1] | g_vis_rows_77227c[e->y - 1][e->x]
+                 | g_vis_rows_77227c[e->y][e->x - 1] | g_vis_rows_77227c[e->y][e->x];
         } else {
-            bits = g_77227c[e->y][e->x];
+            bits = g_vis_rows_77227c[e->y][e->x];
         }
         if (bits != e->bits) {
             RGE_Combat_Object* o = e->obj;

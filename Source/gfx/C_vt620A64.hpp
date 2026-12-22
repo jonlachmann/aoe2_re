@@ -103,7 +103,7 @@ public:
     int cap_D4;                   // +0xD4 capacity of the three arrays below
     int* ids_D8;                  // +0xD8 unit ids
     TUGRec* recs_DC;              // +0xDC per-unit 0x30-byte records
-    int serial_E0;                 // +0xE0 (0x46ECF0: bumps g_669554)
+    int serial_E0;                 // +0xE0 (0x46ECF0: bumps g_group_order_stamp_669554)
     int* ids_E4;                  // +0xE4 copied id list (0x46B1B0)
     int count_E4;                 // +0xE8 its length
     C_cluster_465B10* form_EC;    // +0xEC formation layout

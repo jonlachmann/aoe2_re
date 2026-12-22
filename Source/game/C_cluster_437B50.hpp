@@ -1,7 +1,7 @@
 // TSessionList — DirectPlay session list (0x4B58C bytes): a count at +0
 // and 501 0x268-byte session records filled by the EnumSessions callback
 // 0x438080 -> Add_437D90. Constructor 0x437B50 also caches the comm object
-// (g_comm_handler_665378), its IDirectPlay4 (g_66537C) and its two GUIDs (+0x12DC ->
+// (g_comm_handler_665378), its IDirectPlay4 (g_session_dp_66537C) and its two GUIDs (+0x12DC ->
 // 0x665390, +0x12EC -> 0x665380, the application GUID used by 0x437FD0).
 // Accessors 0x437CA0/0x437CC0/0x437CE0 (free_game.cpp S437CA0) read
 // records' +0x200/+0x204/+0x228 fields.

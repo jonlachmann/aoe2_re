@@ -8,7 +8,7 @@
 #pragma optimize("s", on)
 #pragma intrinsic(memset)
 
-extern unsigned char g_772bc1[256];   // _mbctype + 1
+extern unsigned char g_mbctype_plus1_772bc1[256];   // _mbctype + 1
 
 // _mbsinc: skip a lead byte's trail byte. CRT code is size-optimized (movzx
 // instead of xor+mov).
@@ -16,7 +16,7 @@ extern unsigned char g_772bc1[256];   // _mbctype + 1
 MATCH_FUNC(0x5FF5E6)
 char* mbsinc_5FF5E6(char* p)
 {
-    if (g_772bc1[(unsigned char)*p++] & 4)
+    if (g_mbctype_plus1_772bc1[(unsigned char)*p++] & 4)
         ++p;
     return p;
 }
@@ -238,14 +238,14 @@ int __cdecl mbsninc_5FD7A5(int a1, int a2)
 
 // 0x5FD0C8 — table lookup fallback for the 0x662160 gate; otherwise probe
 // the 0x661F54 pair table and mask bit 8.
-extern int g_662160;
-extern int g_661f54;
+extern int g_mb_cur_max_662160;
+extern int g_pctype_661f54;
 MATCH_FUNC(0x5FD0C8)
 int __cdecl sub_5FD0C8(int a1)
 {
-    if (g_662160 > 1)
+    if (g_mb_cur_max_662160 > 1)
         return isctype_603310(a1, 8);
-    unsigned char v = *(unsigned char*)(g_661f54 + a1 * 2);
+    unsigned char v = *(unsigned char*)(g_pctype_661f54 + a1 * 2);
     return v & 8;
 }
 

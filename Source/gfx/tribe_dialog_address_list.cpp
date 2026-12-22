@@ -4,7 +4,7 @@
 #include "ui/C_pnl_edit.hpp"
 #include "ui/C_pnl_lst.hpp"
 
-extern int g_652304;
+extern int g_str_address_list_dialog_652304;
 
 
 // Scalar deleting destructor wrappers.
@@ -21,9 +21,9 @@ extern int g_652304;
 #include "ui/C_pnl_btn.hpp"
 class TRegistry;
 #include "globals.hpp"
-extern char g_6522f0[];
-extern char g_6522dc[];
-extern char g_6522d4[];
+extern char g_str_recentgamename_d_6522f0[];
+extern char g_str_recentgameaddr_d_6522dc[];
+extern char g_str_fmt_s_dash_s_6522d4[];
 typedef int(__cdecl* Fn4477D0Sprintf1)(char* dst, char* fmt, int a);
 typedef int(__cdecl* Fn4477D0Sprintf2)(char* dst, char* fmt, char* a, char* b);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
@@ -65,7 +65,7 @@ public:
 };
 MATCH_FUNC(0x4477D0)
 C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
-    : B4477D0_4B0F30((char*)&g_652304)
+    : B4477D0_4B0F30((char*)&g_str_address_list_dialog_652304)
 {
     *(int*)this = 0x61ecbc;
     f_808 = 0;
@@ -112,15 +112,15 @@ C_vt61ECBC_4477D0::C_vt61ECBC_4477D0(TPanel* parent)
     char** p = &buf_830[9];
     for (i = 9; i >= 0; i--, p--) {
         have_824[i] = 0;
-        ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522f0, i);
+        ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_str_recentgamename_d_6522f0, i);
         if (!g_registry_66451C->ReadString_4BE010(1, key))
             continue;
         strcpy(*p, (char*)g_registry_66451C->ReadString_4BE010(1, key));
-        ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_6522dc, i);
+        ((Fn4477D0Sprintf1)sub_5FCE14)(key, g_str_recentgameaddr_d_6522dc, i);
         if (!g_registry_66451C->ReadString_4BE010(1, key))
             continue;
         strcpy(p[10], (char*)g_registry_66451C->ReadString_4BE010(1, key));
-        ((Fn4477D0Sprintf2)sub_5FCE14)(key, g_6522d4, p[0], p[10]);
+        ((Fn4477D0Sprintf2)sub_5FCE14)(key, g_str_fmt_s_dash_s_6522d4, p[0], p[10]);
         list_814->AddLine_4BCF90((int)key, i, 0);
         have_824[i] = 1;
     }
@@ -151,7 +151,7 @@ TRIBE_Dialog_Address_List* TRIBE_Dialog_Address_List::D_447BE0(int flags)
 MATCH_FUNC(0x447C00)
 void TRIBE_Dialog_Address_List::M_447C00()
 {
-    g_panel_system_66ea48.DestroyPanel_49F960((const char*)&g_652304);
+    g_panel_system_66ea48.DestroyPanel_49F960((const char*)&g_str_address_list_dialog_652304);
 }
 
 #ifndef MATCHED_NATIVE

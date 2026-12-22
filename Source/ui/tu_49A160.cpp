@@ -12,7 +12,7 @@
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
-extern float g_6611fc;                                      // save-file version
+extern float g_save_version_6611fc;                                      // save-file version
 
 // authoritative class/struct views now in C_vt621ECC.hpp
 #include "C_vt621ECC.hpp"
@@ -83,7 +83,7 @@ C_vt621ECC* C_vt621ECC::Ctor_49A160(int cap, int grow)
 MATCH_FUNC(0x49A1A0)
 void C_vt621ECC::Load_49A1A0(int fd, int arg)
 {
-    if (g_6611fc >= 10.98f) {
+    if (g_save_version_6611fc >= 10.98f) {
         sub_4BE980(fd, &cap_C, 4);
         sub_4BE980(fd, &grow_10, 4);
         if (items_4)

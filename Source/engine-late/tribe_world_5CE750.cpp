@@ -17,7 +17,7 @@
 #include "engine-late/T55A110.hpp"   // T55A110
 
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
-extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_flt_1_62c9c8;
+extern float g_flt_1_62c984, g_flt_0_01_62c988, g_flt_0_2_62c98c, g_flt_99_99_62c990, g_flt_1_62c9bc, g_flt_1_62c9c0, g_flt_1_3_62c9c4, g_flt_1_62c9c8;
 void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #include <string.h>
 #include "sim/C_vt62C1E0.hpp"
@@ -55,7 +55,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* s);
 #include "engine-late/T5C9E10Map.hpp"   // T5C9E10Map
 
 #include "types/ui/C_cluster_4873F0.h"
-extern float g_6611fc;                    // save-game version
+extern float g_save_version_6611fc;                    // save-game version
 extern "C" void sub_556D50(int a1, int a2, int a3);
 
 // 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
@@ -132,7 +132,7 @@ void __cdecl sub_556D50(int a, int b, int c);
 // 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
 // The reset arm has its own notify call (VC6 merges it into the shared tail,
 // but its register pick sets the round-robin cursor for the 0x5CE560 args).
-extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_62c9a8, g_62c9ac, g_flt_0_03_62c9b0;
+extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_flt_0_03_62c9a8, g_flt_0_03_62c9ac, g_flt_0_03_62c9b0;
 extern float g_flt_100_61d990, g_flt_0_01_61d9a0, g_flt_neg1_61c5a8, g_flt_0_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
@@ -156,9 +156,9 @@ public:
     int Parse_40EEA0(int ctx, char* name, char* (__cdecl* fn)(char* out, char* name), T5CE750Buf* buf);
 };
 struct T5CE750Obj6C { char pad_00[0x139c]; char* names_139c[8]; char pad_13bc[0x13dc - 0x13bc]; unsigned char types_13dc[8]; };
-extern char** g_7715e0;
-extern int g_7715e4;
-extern int g_7715e8;
+extern char** g_ai_file_names_7715e0;
+extern int g_ai_file_count_7715e4;
+extern int g_ai_file_cap_7715e8;
 extern int g_664578;
 char* __cdecl AiPath_5CEC20(char* out, char* name);
 void __cdecl sub_556D50(int skip, int useTable, int table);
@@ -174,7 +174,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // embedded AI scripts: each one is written out as data\load\<name>.per
 // (skipped in game mode 7), or skipped byte by byte when out of memory.
 class TWorld298Load { public: TWorld298Load(int fd, TRIBE_World* w); char pad_00[0x30]; };  // 0x5BFD10
-extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290;   // "1.14".."1.17" (compared as dwords)
+extern int g_ver_1_14_65e2a8, g_ver_1_15_65e2a0, g_ver_1_16_65e298, g_ver_1_17_65e290;   // "1.14".."1.17" (compared as dwords)
 void __cdecl sub_4BE860(int fd);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 
@@ -244,7 +244,7 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
     int i;
     RGE_Game_World::Save_5E7330(fd, name);
     ((T5C92D0Obj298*)obj_298)->Save_5BFF00(fd);
-    g_7715e4 = 0;
+    g_ai_file_count_7715e4 = 0;
     failed = 0;
     buf.name_00[0] = 0;
     buf.f104 = 0;
@@ -256,9 +256,9 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
         sub_5575D0(this, script_1f8);
         sub_54F640(this, script_1f8);
         script_1f8->M_40E2B0();
-        g_7715e8 = 100;
-        g_7715e0 = (char**)calloc_5F8FF0(100, 4);
-        if (g_7715e0) {
+        g_ai_file_cap_7715e8 = 100;
+        g_ai_file_names_7715e0 = (char**)calloc_5F8FF0(100, 4);
+        if (g_ai_file_names_7715e0) {
             for (i = 1; i < player_count_48; i++) {
                 T5CE750Obj6C* o = (T5CE750Obj6C*)obj_6c;
                 if (*o->names_139c[i - 1] && o->types_13dc[i - 1] != 2 && o->types_13dc[i - 1] != 1)
@@ -287,19 +287,19 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
         }
     }
     has = 1;
-    if (!g_7715e4)
+    if (!g_ai_file_count_7715e4)
         has = 0;
     sub_4BEBD0(fd, &has, 4);
     sub_4BEBD0(fd, &failed, 4);
     if (failed)
         sub_4BEBD0(fd, &buf, 0x18c);
     if (has) {
-        sub_4BEBD0(fd, &g_7715e4, 4);
-        for (i = 0; i < g_7715e4; i++) {
-            int len = strlen(g_7715e0[i]) + 1;
+        sub_4BEBD0(fd, &g_ai_file_count_7715e4, 4);
+        for (i = 0; i < g_ai_file_count_7715e4; i++) {
+            int len = strlen(g_ai_file_names_7715e0[i]) + 1;
             sub_4BEBD0(fd, &len, 4);
-            sub_4BEBD0(fd, g_7715e0[i], len);
-            sprintf_5FCE14(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, g_7715e0[i]);
+            sub_4BEBD0(fd, g_ai_file_names_7715e0[i], len);
+            sprintf_5FCE14(path, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, g_ai_file_names_7715e0[i]);
             void* f = fopen_5FCE01(path, "rb");
             size = 0;
             if (f) {
@@ -324,10 +324,10 @@ void TRIBE_World::Save_5CE750(int fd, char* name)
                 fclose_5FCD00(f);
         }
     }
-    if (g_7715e0) {
-        for (i = 0; i < g_7715e4; i++)
-            free_5F90B0(g_7715e0[i]);
-        free_5F90B0(g_7715e0);
+    if (g_ai_file_names_7715e0) {
+        for (i = 0; i < g_ai_file_count_7715e4; i++)
+            free_5F90B0(g_ai_file_names_7715e0[i]);
+        free_5F90B0(g_ai_file_names_7715e0);
     }
     if (g_664578 == 1)
         SaveExplore_5CF1F0(name);
@@ -339,13 +339,13 @@ MATCH_FUNC(0x5CEC20)
 char* __cdecl AiPath_5CEC20(char* out, char* name)
 {
     sprintf_5FCE14(out, "%s%s.per", g_game_6645c4->progInfo_24->dir_156c, name);
-    for (int i = 0; i < g_7715e4; i++)
-        if (strcmp(g_7715e0[i], name) == 0)
+    for (int i = 0; i < g_ai_file_count_7715e4; i++)
+        if (strcmp(g_ai_file_names_7715e0[i], name) == 0)
             return out;
-    if (g_7715e4 < g_7715e8) {
-        g_7715e0[g_7715e4] = (char*)calloc_5F8FF0(0x105, 1);
-        strcpy(g_7715e0[g_7715e4], name);
-        g_7715e4++;
+    if (g_ai_file_count_7715e4 < g_ai_file_cap_7715e8) {
+        g_ai_file_names_7715e0[g_ai_file_count_7715e4] = (char*)calloc_5F8FF0(0x105, 1);
+        strcpy(g_ai_file_names_7715e0[g_ai_file_count_7715e4], name);
+        g_ai_file_count_7715e4++;
     }
     return out;
 }
@@ -401,15 +401,15 @@ void TRIBE_World::Load_5CEFB0(int fd, int a2, int ver)
     if (obj_298)
         delete obj_298;
     obj_298 = (TWorld298*)new TWorld298Load(fd, this);
-    if (ver == g_65e2a8 || ver == g_65e2a0 || ver == g_65e298 || ver == g_65e290)
+    if (ver == g_ver_1_14_65e2a8 || ver == g_ver_1_15_65e2a0 || ver == g_ver_1_16_65e298 || ver == g_ver_1_17_65e290)
         goto done;
     sub_4BE980(fd, &has, 4);
     sub_4BE980(fd, &x2, 4);
     if (x2)
         sub_4BE980(fd, buf, 0x18c);
     if (has) {
-        sub_4BE980(fd, &g_7715e4, 4);
-        for (int i = 0; i < g_7715e4; i++) {
+        sub_4BE980(fd, &g_ai_file_count_7715e4, 4);
+        for (int i = 0; i < g_ai_file_count_7715e4; i++) {
             int size;
             char c;
             int len;

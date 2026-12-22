@@ -277,7 +277,7 @@ public:
 // Bucket SCHED (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // WIP: 195 instructions differ (was 197; permute: field ptr fp1=&field_20->field_00 hoisted, parens around 0x18; cleaned 0x18 parens; kept fp1 for gain). Left: register/scheduling differences.
 // big-WIP 2026-12-17: 195 -> 10 by round-robin picks (pickdiff/pickwhatif): the
-// permuter's fp1 removed (the original's first pick is g_669558); `int dd =
+// permuter's fp1 removed (the original's first pick is g_debug_log_669558); `int dd =
 // g_game_6645c4->drawArea_6C;` before M_4A23E0 like the sibling screen ctors (two rr
 // picks); the two `->field_2d0 = 1` stores through a block pointer local (the
 // original loads field_960[i] into the dying &field_960[i] register, no rr pick).
@@ -649,7 +649,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     char num[256];
     char spec[260];
 
-    sub_4378C0(g_669558, "$$$ CHAT SCREEN: CONSTRUCTOR BEGIN");
+    sub_4378C0(g_debug_log_669558, "$$$ CHAT SCREEN: CONSTRUCTOR BEGIN");
     field_d9c = 0;
     field_da4 = 0;
     field_db8 = 0;
@@ -906,7 +906,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     SetTabRing_4FC3B0();
     CreateOptionRows_4FC7D0();
     g_comm_handler_664520->M_432C50(0, 0);
-    sub_4378C0(g_669558, "$$$ CHAT SCREEN: UPDATE SUMMARY");
+    sub_4378C0(g_debug_log_669558, "$$$ CHAT SCREEN: UPDATE SUMMARY");
     UpdateSummary_4FB500();
     if (g_game_6645c4->Get9A9_4217B0()) {
         CopyPlayerSetup_4FC490();
@@ -916,7 +916,7 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
     field_d94 = g_game_6645c4->soundSystem_80;
     g_comm_handler_664520->Set1C68_4329B0(1);
     field_da0 = g_comm_handler_664520->log_160c;
-    sub_4378C0(g_669558, "$$$ CHAT SCREEN: CONSTRUCTOR DONE");
+    sub_4378C0(g_debug_log_669558, "$$$ CHAT SCREEN: CONSTRUCTOR DONE");
 }
 #endif
 
@@ -1449,7 +1449,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     return 1;
                 }
                 if (!((RGE_Action_Bird*)g_comm_handler_664520)->M_409A10() && !g_comm_handler_664520->Get26A4_432B50()) {
-                    sub_4378C0(g_669558, "$$$ SELECTED I'M READY");
+                    sub_4378C0(g_debug_log_669558, "$$$ SELECTED I'M READY");
                     if (g_comm_handler_664520->IsHost_42D490()) {
                         StoreSettings_4FED00();
                         g_comm_handler_664520->SetMyReadiness_42F3E0(1, 0, 0, 0, 0, 0, 0, 0, 0, 1);
@@ -1460,7 +1460,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                             return 1;
                         }
                         int me = g_comm_handler_664520->GetMe_42D470() - 1;
-                        sub_4378C0(g_669558, "$$$ SAVING MYCIV & MYTEAM");
+                        sub_4378C0(g_debug_log_669558, "$$$ SAVING MYCIV & MYTEAM");
                         my_civ_bac = civ_drop_9c0[me]->M_4B2A90();
                         field_bb0 = field_9e0[me]->M_4B2A90();
                         my_color_bb4 = color_btn_960[me]->GetNotifyId1_4AFA00();
@@ -1489,7 +1489,7 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
                     return 1;
                 }
             } else {
-                sub_4378C0(g_669558, "$$$ SELECTED NOT READY");
+                sub_4378C0(g_debug_log_669558, "$$$ SELECTED NOT READY");
                 int n = g_comm_handler_664520->IsHost_42D490() ? 0 : g_game_6645c4->CheckCD_41F0C0(0) + 1;
                 g_comm_handler_664520->SetMyReadiness_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
                 if (chat_input_a00 && chat_input_a00->active_6c)
@@ -2090,13 +2090,13 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
     if (g_game_6645c4->Get9AA_4217C0()) {
         for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
             if (g_game_6645c4->GetId_5BAF90(i) >= 0x32) {
-                sub_4378C0(g_669558, g_str_host_reset2_civ_50_654B3C);
+                sub_4378C0(g_debug_log_669558, g_str_host_reset2_civ_50_654B3C);
                 g_game_6645c4->SetByte_5BAFA0(
                     i, g_game_6645c4->GetId_5BAF90(i) - 0x32);
                 ready = 1;
             }
             if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
-                sub_4378C0(g_669558, g_str_host_reset2_team_50_654B24);
+                sub_4378C0(g_debug_log_669558, g_str_host_reset2_team_50_654B24);
                 g_game_6645c4->Set_421C30(
                     i, g_game_6645c4->GetIndexed9C0_421A00(i) - 0x32);
                 ready = 1;
@@ -2149,8 +2149,8 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
             settings_dirty_d88 = 0;
         }
         g_comm_handler_664520->StartGameSession_42EE70();
-        g_chat_log_664524->SetWindow_422D40(g_664528);
-        g_comm_handler_664520->SetWindow_42E3D0(g_664528);
+        g_chat_log_664524->SetWindow_422D40(g_main_hwnd_664528);
+        g_comm_handler_664520->SetWindow_42E3D0(g_main_hwnd_664528);
     }
     int launched = g_game_6645c4->StartGame_5B7BC0(0);
     if (!launched) {
@@ -2449,9 +2449,9 @@ MATCH_FUNC(0x4F9AE0)
 int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
 {
     if (ignore_commands_da8 == 0) {
-        sub_4378C0(g_669558, "$$$ USER_COMMAND: (%d,%d)", msg, arg);
+        sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: (%d,%d)", msg, arg);
         if (g_game_6645c4->Get9A9_4217B0()) {
-            sub_4378C0(g_669558, "$$$ Single Player!!");
+            sub_4378C0(g_debug_log_669558, "$$$ Single Player!!");
             return 1;
         }
         switch (msg) {
@@ -2491,7 +2491,7 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             return 1;
         case 0x17C9:
             if (ready_d34) {
-                sub_4378C0(g_669558, "$$$ SELECTED NOT READY");
+                sub_4378C0(g_debug_log_669558, "$$$ SELECTED NOT READY");
                 int n = g_comm_handler_664520->IsHost_42D490() ? 0 : g_game_6645c4->CheckCD_41F0C0(0) + 1;
                 g_comm_handler_664520->SetMyReadiness_42F3E0(0, 0, 0, n, 0, 0, 0, 0, 2, 0xe);
                 if (chat_input_a00 && chat_input_a00->active_6c)
@@ -2524,16 +2524,16 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             }
             return 1;
         case 0x17C4:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_SHARED_DATA_SENT (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_SHARED_DATA_SENT (%d,%d)", msg, arg);
             if (g_comm_handler_664520->IsHost_42D490()) {
                 for (int i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
                     if (g_game_6645c4->GetId_5BAF90(i) >= 50) {
-                        sub_4378C0(g_669558, "$$$ HOST RESET CIV+50");
+                        sub_4378C0(g_debug_log_669558, "$$$ HOST RESET CIV+50");
                         g_game_6645c4->SetByte_5BAFA0(i, g_game_6645c4->GetId_5BAF90(i) - 50);
                         settings_dirty_d88 = 1;
                     }
                     if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 50) {
-                        sub_4378C0(g_669558, "$$$ HOST RESET TEAM+50");
+                        sub_4378C0(g_debug_log_669558, "$$$ HOST RESET TEAM+50");
                         g_game_6645c4->Set_421C30(i, g_game_6645c4->GetIndexed9C0_421A00(i) - 50);
                         settings_dirty_d88 = 1;
                     }
@@ -2544,7 +2544,7 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             StopCountdown_4F6B70(2);
             return 1;
         case 0x17AC: {
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_UPDATE_PLAYERS (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_UPDATE_PLAYERS (%d,%d)", msg, arg);
             int changed = 0;
             if (g_comm_handler_664520->IsHost_42D490() && !field_d24) {
                 field_d24 = 1;
@@ -2638,27 +2638,27 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             return 1;
         }
         case 0x17D5:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: CHAT_RECEIVED (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: CHAT_RECEIVED (%d,%d)", msg, arg);
             AddChatName_4FB4D0(arg);
             return 1;
         case 0x17AE: {
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_UPDATE_PARAMS (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_UPDATE_PARAMS (%d,%d)", msg, arg);
             g_game_6645c4->LoadOptions_050();
             for (int i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
                 if (g_game_6645c4->GetId_5BAF90(i) >= 50) {
-                    sub_4378C0(g_669558, "$$$ CIV2>50");
+                    sub_4378C0(g_debug_log_669558, "$$$ CIV2>50");
                     g_game_6645c4->SetByte_5BAFA0(i, g_game_6645c4->GetId_5BAF90(i) - 50);
                     if (i + 1 == g_comm_handler_664520->GetMe_42D470()) {
                         my_civ_bac = 0;
-                        sub_4378C0(g_669558, "$$$ RESETTING MYCIV2");
+                        sub_4378C0(g_debug_log_669558, "$$$ RESETTING MYCIV2");
                     }
                 }
                 if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 50) {
-                    sub_4378C0(g_669558, "$$$ TEAM2>50");
+                    sub_4378C0(g_debug_log_669558, "$$$ TEAM2>50");
                     g_game_6645c4->Set_421C30(i, g_game_6645c4->GetIndexed9C0_421A00(i) - 50);
                     if (i + 1 == g_comm_handler_664520->GetMe_42D470()) {
                         my_team_bb8 = 0;
-                        sub_4378C0(g_669558, "$$$ RESETTING MYTEAM2");
+                        sub_4378C0(g_debug_log_669558, "$$$ RESETTING MYTEAM2");
                     }
                 }
             }
@@ -2677,7 +2677,7 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             return 1;
         }
         case 0x17AF:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_LAUNCH_GAME (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_LAUNCH_GAME (%d,%d)", msg, arg);
             {
                 for (int i = 1; i < 9; i++)
                     g_chat_log_664524->SetChatTo_422D50(i, 1);
@@ -2686,51 +2686,51 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
                 g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
                 g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
             }
-            g_chat_log_664524->SetWindow_422D40(g_664528);
-            g_comm_handler_664520->SetWindow_42E3D0(g_664528);
+            g_chat_log_664524->SetWindow_422D40(g_main_hwnd_664528);
+            g_comm_handler_664520->SetWindow_42E3D0(g_main_hwnd_664528);
             g_game_6645c4->StartGame_5B7BC0(0);
             g_comm_handler_664520->ResetSaveChecksum_4266D0();
             return 1;
         case 0x17B1:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_CANCEL_GAME (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_CANCEL_GAME (%d,%d)", msg, arg);
             StopCountdown_4F6B70(1);
             CancelMessage_4FC370(0);
             return 1;
         case 0x17B2:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_HOST_EXITED (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_HOST_EXITED (%d,%d)", msg, arg);
             CancelMessage_4FC370(0);
             return 1;
         case 0x17BB:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_PLAYER_DROPPED (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_PLAYER_DROPPED (%d,%d)", msg, arg);
             StopCountdown_4F6B70(1);
             CancelMessage_4FC370(1);
             return 1;
         case 0x17B3:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_PLAYER_KICKED (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_PLAYER_KICKED (%d,%d)", msg, arg);
             StopCountdown_4F6B70(1);
             CancelMessage_4FC370(1);
             return 1;
         case 0x17BC:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_OTHER_PLAYER_DROPPED (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_OTHER_PLAYER_DROPPED (%d,%d)", msg, arg);
             StopCountdown_4F6B70(1);
             RefreshPlayers_4FAB10();
             return 1;
         case 0x17C0: {
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_PLAYER_SERVICE_ERROR (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_PLAYER_SERVICE_ERROR (%d,%d)", msg, arg);
             char text[256];
             sub_5FCE14(text, GetString_4A2180(0x25de), g_comm_handler_664520->PlayerName_42DB70(arg));
             MessageBox_4A5D40(text, 0, 0x1c2, 100, 1);
             return 1;
         }
         case 0x17BF: {
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_BAD_VERSION (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_BAD_VERSION (%d,%d)", msg, arg);
             char text[256];
             sub_5FCE14(text, GetString_4A2180(0x25dd), g_comm_handler_664520->PlayerName_42DB70(arg));
             MessageBox_4A5D40(text, 0, 0x1c2, 100, 1);
             return 1;
         }
         case 0x17C2:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_HOST_BUSY (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_HOST_BUSY (%d,%d)", msg, arg);
             if (g_comm_handler_664520->IsLobbyLaunched_42DBB0()) {
                 Cancel_4F9170(1);
                 return 1;
@@ -2738,11 +2738,11 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
             CancelMessage_4FC370(0);
             return 1;
         case 0x17B7:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: COMM_NO_LINK (%d,%d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: COMM_NO_LINK (%d,%d)", msg, arg);
             Cancel_4F9170(0);
             return 1;
         default:
-            sub_4378C0(g_669558, "$$$ USER_COMMAND: UNKNOWN (%d, %d)", msg, arg);
+            sub_4378C0(g_debug_log_669558, "$$$ USER_COMMAND: UNKNOWN (%d, %d)", msg, arg);
             break;
         case 0x17A6:
         case 0x17B0:
@@ -2829,7 +2829,7 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
                     if (p != q && g_comm_handler_664520->IsReady_42F5C0(q + 1)
                         && g_game_6645c4->Get_5BAFF0(q) == g_game_6645c4->Get_5BAFF0(p)
                         && g_comm_handler_664520->PlayerState_42D580(q + 1) == 2) {
-                        ((Log4Fn_4FAB10)sub_4378C0)(g_669558, "$$$ SETTING CIV/TEAM+50 (%d,%d)", p, q);
+                        ((Log4Fn_4FAB10)sub_4378C0)(g_debug_log_669558, "$$$ SETTING CIV/TEAM+50 (%d,%d)", p, q);
                         g_game_6645c4->SetByte_5BAFA0(q, g_game_6645c4->GetId_5BAF90(p) + 0x32);
                         g_game_6645c4->Set_421C30(q, g_game_6645c4->GetIndexed9C0_421A00(p) + 0x32);
                         changed = 1;

@@ -52,7 +52,7 @@ void TZoneMapData::Push_5EB360(TZoneNode** head, TZoneNode** tail, int a, int b)
 
 extern void __cdecl rge_read_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int size);
-extern float g_6611fc;                        // data file version
+extern float g_save_version_6611fc;                        // data file version
 
 // 0x5EB3A0 — load a zone map from a saved game: the zone table, counts, grid
 // and cost table; from data version 11.0 also the zone count, else it is
@@ -74,7 +74,7 @@ TZoneMap_5EB3A0::TZoneMap_5EB3A0(int fd, TZoneWorldMap* map)
         rge_read_4BE980(fd, costs_510, cost_count_514 * 4);
     } else
         costs_510 = 0;
-    if (g_6611fc > 11.0f) {
+    if (g_save_version_6611fc > 11.0f) {
         rge_read_4BE980(fd, &zone_count_51c, 4);
         Compute_5EB8F0();
     } else {

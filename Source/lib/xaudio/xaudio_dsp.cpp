@@ -17,7 +17,7 @@ struct XaDspSynth {               // polyphase synthesis state (XaSynth in xaudi
     int stride_20;                // +0x20
 };
 
-extern float g_630fd0[];
+extern float g_xa_synth_window_630fd0[];
 
 // 0x5F2C80 — polyphase window + output for the down-sampled path (mpg123
 // synth_1to1 shape; skips the output slots masked out by the shift).
@@ -39,7 +39,7 @@ WIP_FUNC(0x5F2C80)
 void __cdecl XaSynthOutSub_5F2C80(XaDspSynth* s)
 {
     float* b0 = (float*)s->f8;
-    float* w = &g_630fd0[16 - s->f18];
+    float* w = &g_xa_synth_window_630fd0[16 - s->f18];
     short* out = s->out_1c;
     int mask = (1 << s->f14) - 1;
     int x;

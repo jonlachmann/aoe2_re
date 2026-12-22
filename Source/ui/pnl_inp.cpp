@@ -6,7 +6,7 @@
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
-extern unsigned char g_73e355;
+extern unsigned char g_str_empty_73e355;
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -100,7 +100,7 @@ static inline short Caret_4B5320(TInputPanel* p) { return p->caret_1d4; }
 // 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
 // the shared 0x73E358 buffer, or a heap buffer of twice the length when that
 // would not fit, and hand the result plus its style-run list to slot +0xFC.
-extern char g_73E358[];
+extern char g_markup_buf_73E358[];
 
 #include "types/sim/T59C600Tech.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -121,8 +121,8 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 
 #include "ui/C_cluster_4BAE20.hpp"
 
-extern int g_73F360;
-extern int g_73F35C;
+extern int g_wrap_time_sum_73F360;
+extern int g_wrap_time_73F35C;
 
 #define I32(o) (*(int*)((char*)this + o))
 

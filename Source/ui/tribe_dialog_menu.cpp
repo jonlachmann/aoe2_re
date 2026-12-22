@@ -122,7 +122,7 @@ public:
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-extern int g_74067C;
+extern int g_close_requested_74067C;
 class T44C1E0Load { public: T44C1E0Load(int a1, int a2, int a3, int a4); char pad_00[0xa18]; };  // 0x504EB0
 #include "ui/tribe_dialog_menu_tribe_screen_options_shared.hpp"   // T44C1E0Opts
 class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; };              // 0x4CFC10
@@ -359,7 +359,7 @@ int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
             return 1;
         }
         if (id == 4) {
-            g_74067C = 1;
+            g_close_requested_74067C = 1;
             TPanel* p = parent_40;
             g_panel_system_66ea48.DestroyPanel_49F960("Menu Dialog");
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);

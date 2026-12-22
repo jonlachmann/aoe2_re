@@ -18,7 +18,7 @@ extern void __cdecl sub_4A6990();
 
 // 0x4A6930 — constructor of the C_cluster_4A6990 path object below (same +0x14/+0x24
 // = -1, +0x2C = 10 defaults as the 0x4A6990 reset), stamping a running id.
-extern int g_66f63c;
+extern int g_ptlist_next_id_66f63c;
 // Both +0x30 stores survive in the original and the counter bump is
 // load/inc/store rather than `inc [mem]`: a volatile field_30 reproduces both
 // (dead-store elimination and the read-modify-write fold both stop at it).
@@ -63,7 +63,7 @@ public:
 // the +0x30 category mask.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x4A6E30/0x4A6E40 — static initializer of the zero float triple at
 // 0x66F630 (next to the 0x66F63C id counter used by 0x4A6930).
@@ -87,8 +87,8 @@ extern void __stdcall sub_4A6E60(int a1);
 // also the head of a ring (+0/+4 point at itself when empty). The static
 // instance is built by 0x494560. Ctor named by class suffix for match.py.
 #include "globals.hpp"
-extern unsigned int g_6221c0;
-extern unsigned int g_6221c4;
+extern unsigned int g_ptlist_flag_bit1_6221c0;
+extern unsigned int g_ptlist_flag_bit2_6221c4;
 extern float g_flt_1em7_61d998;
 
 // 0x4A6F50 — insert p at index 0, growing (first to grow_24, then doubling)
@@ -97,7 +97,7 @@ extern float g_flt_1em7_61d998;
 MATCH_FUNC(0x4A6930)
 S4A6930* S4A6930::Init_4A6930()
 {
-    id_0 = g_66f63c;
+    id_0 = g_ptlist_next_id_66f63c;
     field_4[0] = 0;
     field_4[1] = 0;
     field_4[2] = 0;
@@ -111,7 +111,7 @@ S4A6930* S4A6930::Init_4A6930()
     field_4[10] = 10;
     field_30 = 0;
     field_30 = 0;
-    g_66f63c++;
+    g_ptlist_next_id_66f63c++;
     return this;
 }
 
@@ -278,12 +278,12 @@ void C_cluster_4A6990::SetCategory_4A6B90(int a, int b)
         if (mode == 1)
         {
             if (cat >= 0 && cat < 0x20)
-                p->categoryMask_30 |= g_6221bc[cat];
+                p->categoryMask_30 |= g_category_bit_masks_6221bc[cat];
         }
         else
         {
             if (cat >= 0 && cat < 0x20)
-                p->categoryMask_30 &= ~g_6221bc[cat];
+                p->categoryMask_30 &= ~g_category_bit_masks_6221bc[cat];
         }
         p = p->field_04;
         if (!p || cat != 2)
@@ -316,7 +316,7 @@ MATCH_FUNC(0x4A6C90)
 void C_cluster_4A6990::Load_4A6C90(int fd)
 {
     int v;
-    if (g_6611fc >= 9.44f)
+    if (g_save_version_6611fc >= 9.44f)
         sub_4BE980(fd, this, 4);
     else
         *(int*)this = -1;
@@ -324,10 +324,10 @@ void C_cluster_4A6990::Load_4A6C90(int fd)
     sub_4BE980(fd, &field_0c, 4);
     sub_4BE980(fd, &entryId_14, 4);
     sub_4BE980(fd, &step_18, 4);
-    if (g_6611fc <= 10.24f) {
+    if (g_save_version_6611fc <= 10.24f) {
         sub_4BE980(fd, &v, 4);
         SetCategory_4A6B90(0, v);
-        if (g_6611fc >= 10.2f) {
+        if (g_save_version_6611fc >= 10.2f) {
             sub_4BE980(fd, &v, 4);
             SetCategory_4A6B90(1, v);
         }
@@ -338,7 +338,7 @@ void C_cluster_4A6990::Load_4A6C90(int fd)
     sub_4BE980(fd, &field_24, 4);
     sub_4BE980(fd, &field_28, 4);
     sub_4BE980(fd, &field_2c, 4);
-    if (g_6611fc >= 10.25f) {
+    if (g_save_version_6611fc >= 10.25f) {
         sub_4BE980(fd, &v, 4);
         categoryMask_30 = v;
     }
@@ -388,9 +388,9 @@ TPtList_4A6E60::TPtList_4A6E60(int a1)
       grow_24(4), field_28(0), indexCount_2c(0), index_30(0)
 {
     flags_20.v = 0;
-    flags_20.Clr(g_6221bc[0]);
-    flags_20.Set(g_6221c0);
-    flags_20.Set(g_6221c4);
+    flags_20.Clr(g_category_bit_masks_6221bc[0]);
+    flags_20.Set(g_ptlist_flag_bit1_6221c0);
+    flags_20.Set(g_ptlist_flag_bit2_6221c4);
     next_00 = this;
     prev_04 = this;
 }
@@ -484,27 +484,27 @@ void TPtList_4A6E60::ComputeLength_4A70C0()
 }
 
 // 0x4A7140 — advance an index a1 one step depending on the +0x20 flag group:
-// the g_6221bc verdict, then the c0/c4 categories steer the clamp and the flag
+// the g_category_bit_masks_6221bc verdict, then the c0/c4 categories steer the clamp and the flag
 // clear/set when a2 is 1; returns the new index (-1 when no bc bit).
 // Matched with the unsigned flag tests spelled `> 0` / `<= 0` (test; ja/jbe)
 // and the TFlags20 Clr/Set helpers (the original reloads +0x20 and +0x0C).
 MATCH_FUNC(0x4A7140)
 int TPtList_4A6E60::M_4A7140(int a1, int a2)
 {
-    if ((flags_20.v & g_6221bc[0]) <= 0)
+    if ((flags_20.v & g_category_bit_masks_6221bc[0]) <= 0)
         return -1;
-    if ((g_6221c0 & flags_20.v) > 0) {
-        if ((g_6221c4 & flags_20.v) > 0) {
+    if ((g_ptlist_flag_bit1_6221c0 & flags_20.v) > 0) {
+        if ((g_ptlist_flag_bit2_6221c4 & flags_20.v) > 0) {
             if (a1 + 1 < count_0c)
                 return a1 + 1;
             if (a2 == 1)
-                flags_20.Clr(g_6221c4);
+                flags_20.Clr(g_ptlist_flag_bit2_6221c4);
             return count_0c - 2;
         }
         if (a1 - 1 >= 0)
             return a1 - 1;
         if (a2 == 1)
-            flags_20.Set(g_6221c4);
+            flags_20.Set(g_ptlist_flag_bit2_6221c4);
         return 1;
     }
     if (a1 + 1 < count_0c)
@@ -613,11 +613,11 @@ void TPtList_4A6E60::Load_4A7440(int fd)
     unsigned int f;
     sub_4BE980(fd, &f, 4);
     flags_20.v = f;
-    if (g_6611fc >= 10.1f)
+    if (g_save_version_6611fc >= 10.1f)
         sub_4BE980(fd, &field_28, 4);
     else
         field_28 = 1;
-    if (g_6611fc >= 10.15f) {
+    if (g_save_version_6611fc >= 10.15f) {
         int m;
         sub_4BE980(fd, &m, 4);
         if (m > 0) {

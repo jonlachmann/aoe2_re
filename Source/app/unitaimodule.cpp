@@ -36,8 +36,8 @@ struct T411Rec8 { int f_0, f_4; };
 // this). The catalog cuts it at 0x412D99 (361 bytes); the real body runs to
 // 0x4132B7 plus two switch tables (0x4132B8/0x4132D8).
 extern int g_6642E0;
-extern int g_6642E4;
-extern int g_6642E8;
+extern int g_gathered_6642E4;
+extern int g_gather_count_6642E8;
 
 struct S412C30E24 { char pad[0x24]; };
 struct S412C30E18 { char pad[0x18]; };
@@ -142,11 +142,11 @@ public:
 // ---- 0x413350..0x417690: unit-AI slots (UnitAIModule is a view of UnitAIModule) ----
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern unsigned int g_61D804;
-extern S413Rec* g_772260[5];
+extern unsigned int g_path_flag_bit1_61D804;
+extern S413Rec* g_occ_buckets_772260[5];
 #include "globals.hpp"
-extern int g_77225C;
-extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
+extern int g_occ_row_count_77225C;
+extern int* g_occ_pairs_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
 #include "engine-late/C_occgrid.hpp"   // g_occ_grid_772278 unit occupancy grid
 extern OccGrid* g_occ_grid_772278;
 struct S413Note { int caller_0; int recip_4; int type_8; int p1_c; int p2_10; int p3_14; };
@@ -220,7 +220,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int len);
 // through 0x419EB0), and the later fields with their defaults.
 #ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern float g_flt_10_85_61d98c, g_flt_10_48_61d988, g_flt_10_5_61d984, g_flt_11_04_61d980, g_flt_11_05_61d97c, g_flt_11_14_61d978, g_flt_11_44_61d974;
 #include "app/S4116E0_4116E0.hpp"
 class T412530 : public UnitAIModule {
@@ -231,7 +231,7 @@ public:
 
 // 0x413810 — pick a target near pt: score the remembered enemies (+0x60 ring,
 // last 60 s) per class, feed the current target, the given ids and the
-// g_772260 rows (classes 4..2, or 4..0 for a computer player) through the
+// g_occ_buckets_772260 rows (classes 4..2, or 4..0 for a computer player) through the
 // static scorer, then try the best few (keep the current target, the nearest
 // attacker, or the top 3 by score). -1 when nothing qualifies.
 #pragma intrinsic(memset)
@@ -273,7 +273,7 @@ extern const float g_flt_10_61D88C;   // 10.0
 // W9-3: function-scope i / best / bv: same 65; explicit r++ record pointer: 74.
 // 2026-12-21 wave 4 (22 -> MATCH): the world read through the file's W413810() getter at all
 // three GetObject sites (acc2.py; first site alone 8, the others alone 18).
-extern unsigned char g_662BF0[0x80];
+extern unsigned char g_sort_taken_662BF0[0x80];
 
 // 0x415160 — search the tile-object map around the unit (or around object
 // `id` when it shares the unit's zone) for up to 30 candidates of class a1,
@@ -316,9 +316,9 @@ static inline RGE_Game_World* W419B20(RGE_Action_Object* u) { return u->owner_0c
 // +0xA0); then move 2 * speed (10 for a class-0x14 human player unit) the
 // other way, random when the sum is ~0, or toward the +0x16C home when it's
 // more than 5 away in mode 1 (slot +0x98).
-extern int g_772250[5];
+extern int g_occ_counts2_772250[5];
 #include "sim/T586330Row.hpp"
-extern T586330Row* g_772264[5];
+extern T586330Row* g_occ_rows_772264[5];
 class T416610Act { public: int Get_5BF820(); };
 
 // 0x417250 — call for help against object `id`: every idle, uncommitted,
@@ -704,7 +704,7 @@ void T412530::Load_412530(int fd)
             AddUnique(v);
         }
     }
-    if (g_6611fc < g_flt_10_85_61d98c) {
+    if (g_save_version_6611fc < g_flt_10_85_61d98c) {
         int old;
         sub_4BE980(fd, &old, 4);
         if (old == 1) {
@@ -730,7 +730,7 @@ void T412530::Load_412530(int fd)
     }
     sub_4BE980(fd, &field_184, 4);
     ClearRing_419F20();
-    if (g_6611fc >= g_flt_10_48_61d988) {
+    if (g_save_version_6611fc >= g_flt_10_48_61d988) {
         int n;
         sub_4BE980(fd, &n, 4);
         for (int i = 0; i < n; i++) {
@@ -741,7 +741,7 @@ void T412530::Load_412530(int fd)
                 sub_4BE980(fd, &r->time_8, 4);
                 sub_4BE980(fd, &r->pos_c, 0xc);
                 sub_4BE980(fd, &r->target_18, 4);
-                if (g_6611fc >= g_flt_10_5_61d984)
+                if (g_save_version_6611fc >= g_flt_10_5_61d984)
                     sub_4BE980(fd, &r->class_1c, 4);
                 else
                     r->class_1c = -1;
@@ -750,15 +750,15 @@ void T412530::Load_412530(int fd)
             }
         }
     }
-    if (g_6611fc >= g_flt_10_5_61d984)
+    if (g_save_version_6611fc >= g_flt_10_5_61d984)
         sub_4BE980(fd, &field_98, 4);
     else
         field_98 = 0;
-    if (g_6611fc >= g_flt_11_04_61d980)
+    if (g_save_version_6611fc >= g_flt_11_04_61d980)
         sub_4BE980(fd, &field_188, 4);
     else
         F_416E90_416E90(1000);
-    if (g_6611fc >= g_flt_11_05_61d97c) {
+    if (g_save_version_6611fc >= g_flt_11_05_61d97c) {
         sub_4BE980(fd, &ne, 4);
         for (int i = 0; i < ne; i++) {
             int a, t;
@@ -767,11 +767,11 @@ void T412530::Load_412530(int fd)
             AddEvent_419200(a, t);
         }
     }
-    if (g_6611fc >= g_flt_11_14_61d978)
+    if (g_save_version_6611fc >= g_flt_11_14_61d978)
         sub_4BE980(fd, &field_18c, 4);
     else
         field_18c = -1;
-    if (g_6611fc >= g_flt_11_44_61d974)
+    if (g_save_version_6611fc >= g_flt_11_44_61d974)
         sub_4BE980(fd, &flag_190, 1);
     else
         flag_190 = 0;
@@ -832,8 +832,8 @@ WIP_FUNC(0x412C30)
 int S412C30AI::Update_412C30(unsigned long time)
 {
     g_6642E0 = 0;
-    g_6642E4 = 0;
-    g_6642E8 = 0;
+    g_gathered_6642E4 = 0;
+    g_gather_count_6642E8 = 0;
     g_6642ec = 0;
     timer_174 += unit_04->owner_0c->world_8c->delta_sec_a8;
     field_18c = -1;
@@ -1046,13 +1046,13 @@ MATCH_FUNC(0x4135D0)
 void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
 {
     int seed = rand_5FCA45();
-    if (g_6642E4 != 1) {
-        g_6642E4 = 1;
+    if (g_gathered_6642E4 != 1) {
+        g_gathered_6642E4 = 1;
         if (cols_160 != 0) {
             if (order_28 == 0x2bd && field_4c != -1) {
                 RGE_Action_Object* obj = Lookup_419790(field_4c);
                 if (obj != 0 && obj->AI_52BDA0() != 0) {
-                    g_6642E8 = g_occ_grid_772278->Gather_5DD0B0((int)obj->world_x_38, (int)obj->world_y_3c, (int)obj->master_08->line_of_sight_2c,
+                    g_gather_count_6642E8 = g_occ_grid_772278->Gather_5DD0B0((int)obj->world_x_38, (int)obj->world_y_3c, (int)obj->master_08->line_of_sight_2c,
                                                        obj->owner_0c->player_id, cols_160, ncols_164, unit_04->owner_0c->stance_d8);
                     goto done;
                 }
@@ -1061,9 +1061,9 @@ void UnitAIModule::F_4135D0_4135D0(float x, float y, char f)
             int r2 = (int)unit_04->master_08->line_of_sight_2c + 1;
             if (range < r2)
                 range = r2;
-            g_6642E8 = g_occ_grid_772278->Gather_5DD0B0((int)x, (int)y, range, unit_04->owner_0c->player_id, cols_160, ncols_164,
+            g_gather_count_6642E8 = g_occ_grid_772278->Gather_5DD0B0((int)x, (int)y, range, unit_04->owner_0c->player_id, cols_160, ncols_164,
                                                unit_04->owner_0c->stance_d8);
-            if (g_77225C > 0) {
+            if (g_occ_row_count_77225C > 0) {
                 flag_178 = 1;
                 if (f == 1) {
                     if (timer_174 > 10.0f)
@@ -1179,10 +1179,10 @@ int UnitAIModule::PickTarget_413810(Vector3 pt, float range, char noCur, char ch
     for (pass = 4; pass >= lo; pass--) {
         if (s.count_1468 >= 0x80)
             break;
-        for (i = 0; i < g_77224c[pass]; i++) {
+        for (i = 0; i < g_occ_counts_77224c[pass]; i++) {
             if (s.count_1468 >= 0x80)
                 break;
-            int pid = g_772260[pass][i].id;
+            int pid = g_occ_buckets_772260[pass][i].id;
             if (pid == target_34)
                 continue;
             for (k = 0; k < nids; k++)
@@ -1405,13 +1405,13 @@ MATCH_FUNC(0x414720)
 void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
 {
     int n = 0;
-    memset(g_662BF0, 0, sizeof(g_662BF0));
+    memset(g_sort_taken_662BF0, 0, sizeof(g_sort_taken_662BF0));
     if (flagged == 1) {
         for (; n < n_24; n++) {
             int best = -1;
             float bv = 0.0f;
             for (int i = 0; i < count_1468; i++) {
-                if (g_662BF0[i] == 1 || !recs_68[i].flag_4)
+                if (g_sort_taken_662BF0[i] == 1 || !recs_68[i].flag_4)
                     continue;
                 if (bv < recs_68[i].total_24 || best == -1) {
                     bv = recs_68[i].total_24;
@@ -1421,7 +1421,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             if (best == -1)
                 break;
             sorted_146c[n] = best;
-            g_662BF0[best] = 1;
+            g_sort_taken_662BF0[best] = 1;
         }
     }
     if (u->Owner()->Get_48F970() == 1) {
@@ -1429,7 +1429,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             int best = -1;
             float bv = 0.0f;
             for (int i = 0; i < count_1468; i++) {
-                if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
+                if (g_sort_taken_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                     continue;
                 T662Obj* o = ((T662Obj*)W413810()->GetObject_5EA420(recs_68[i].id_0));
                 if (o->V_128() < 0.0000001f)
@@ -1442,14 +1442,14 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             if (best == -1)
                 break;
             sorted_146c[n] = best;
-            g_662BF0[best] = 1;
+            g_sort_taken_662BF0[best] = 1;
         }
     }
     for (; n < count_1468; n++) {
         int best = -1;
         float bv = 0.0f;
         for (int i = 0; i < count_1468; i++) {
-            if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
+            if (g_sort_taken_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                 continue;
             T662Obj* o = ((T662Obj*)W413810()->GetObject_5EA420(recs_68[i].id_0));
             if (o->master_08->class_16 == 0x31)
@@ -1462,13 +1462,13 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
         if (best == -1)
             break;
         sorted_146c[n] = best;
-        g_662BF0[best] = 1;
+        g_sort_taken_662BF0[best] = 1;
     }
     for (; n < count_1468; n++) {
         int best = -1;
         float bv = 0.0f;
         for (int i = 0; i < count_1468; i++) {
-            if (g_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
+            if (g_sort_taken_662BF0[i] == 1 || recs_68[i].flag_4 == 1)
                 continue;
             T662Obj* o = ((T662Obj*)W413810()->GetObject_5EA420(recs_68[i].id_0));
             if (o->master_08->class_16 != 0x31)
@@ -1481,14 +1481,14 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
         if (best == -1)
             break;
         sorted_146c[n] = best;
-        g_662BF0[best] = 1;
+        g_sort_taken_662BF0[best] = 1;
     }
     if (flagged == 0) {
         for (; n < n_24; n++) {
             int best = -1;
             float bv = 0.0f;
             for (int i = 0; i < count_1468; i++) {
-                if (g_662BF0[i] == 1 || !recs_68[i].flag_4)
+                if (g_sort_taken_662BF0[i] == 1 || !recs_68[i].flag_4)
                     continue;
                 if (bv < recs_68[i].total_24 || best == -1) {
                     bv = recs_68[i].total_24;
@@ -1498,7 +1498,7 @@ void C_global_662C70::Sort_414720(T662Obj* u, char flagged)
             if (best == -1)
                 break;
             sorted_146c[n] = best;
-            g_662BF0[best] = 1;
+            g_sort_taken_662BF0[best] = 1;
         }
     }
 }
@@ -1528,7 +1528,7 @@ float UnitAIModule::F_414AD0_414AD0()
     return r;
 }
 
-// 0x414BD0 — slot +0x34 twin: reset the unit position, then scan g_77225C rows and
+// 0x414BD0 — slot +0x34 twin: reset the unit position, then scan g_occ_row_count_77225C rows and
 // for each live object compute the unit's V_10C/V_7C distance pair, keeping the
 // first/nearest row id (bestRec) by that distance. The out pointer receives the
 // best distance; the winner row id is returned.
@@ -1538,14 +1538,14 @@ int UnitAIModule::FindStrongest_414BD0(float* out)
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     float best = 0;
     int bestRec = -1;
-    for (int i = 0; i < g_77225C; i++) {
-        S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_772270[i * 2]);
+    for (int i = 0; i < g_occ_row_count_77225C; i++) {
+        S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_occ_pairs_772270[i * 2]);
         if (o != 0) {
             float d = ((S412C30Obj*)unit_04)->V_7C(o->master_08->attack_count_128, ((int)(TMasterAttack*)o->master_08->attacks_12c),
                                     ((S412C30Obj*)unit_04)->V_10C(o, o->owner_0c, o));
             if (bestRec == -1 || d > best) {
                 best = d;
-                bestRec = g_772270[i * 2];
+                bestRec = g_occ_pairs_772270[i * 2];
             }
         }
     }
@@ -1554,8 +1554,8 @@ int UnitAIModule::FindStrongest_414BD0(float* out)
     return bestRec;
 }
 
-// 0x414CA0 — slot +0x34: reset the unit position, then scan g_77225C rows of the
-// g_772270 pair table, keeping the first/nearest row id (bestRec) by the object's
+// 0x414CA0 — slot +0x34: reset the unit position, then scan g_occ_row_count_77225C rows of the
+// g_occ_pairs_772270 pair table, keeping the first/nearest row id (bestRec) by the object's
 // +0x30 range. When the out pointer is non-null the best range goes there; the
 // winner row id is returned.
 MATCH_FUNC(0x414CA0)
@@ -1564,12 +1564,12 @@ int UnitAIModule::FindClosest_414CA0(float* out)
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     float best = 0;
     int bestRec = -1;
-    for (int i = 0; i < g_77225C; i++) {
-        S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_772270[i * 2]);
+    for (int i = 0; i < g_occ_row_count_77225C; i++) {
+        S412C30Obj* o = (S412C30Obj*)Lookup_419790(g_occ_pairs_772270[i * 2]);
         if (o != 0) {
             if (bestRec == -1 || o->r_30 < best) {
                 best = o->r_30;
-                bestRec = g_772270[i * 2];
+                bestRec = g_occ_pairs_772270[i * 2];
             }
         }
     }
@@ -1619,11 +1619,11 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
     for (int k = 0; k < 9; k++)
         seen[k] = 0;
     for (int i = 0; i <= 4; i++) {
-        for (int j = 0; j < g_77224c[i]; j++) {
-            seen[g_772260[i][j].kind_5] = 1;
-            if (unit_04->id_04 == g_772260[i][j].id)
+        for (int j = 0; j < g_occ_counts_77224c[i]; j++) {
+            seen[g_occ_buckets_772260[i][j].kind_5] = 1;
+            if (unit_04->id_04 == g_occ_buckets_772260[i][j].id)
                 continue;
-            RGE_Action_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(g_772260[i][j].id);
+            RGE_Action_Object* obj = unit_04->owner_0c->world_8c->GetObject_5EA420(g_occ_buckets_772260[i][j].id);
             if (obj == 0 || obj->object_state_48 >= 7)
                 continue;
             if (side == 0) {
@@ -1653,9 +1653,9 @@ int UnitAIModule::F_414F00_414F00(int type, int side, int state, int id, int hp,
                 if (unit_04->Path_48D820(obj->id_04, 0, 0, -1, -1, 0) == 0)
                     continue;
             }
-            if (bestId == -1 || g_772260[i][j].val_4 < best) {
-                bestId = g_772260[i][j].id;
-                best = g_772260[i][j].val_4;
+            if (bestId == -1 || g_occ_buckets_772260[i][j].val_4 < best) {
+                bestId = g_occ_buckets_772260[i][j].id;
+                best = g_occ_buckets_772260[i][j].val_4;
             }
         }
     }
@@ -2330,8 +2330,8 @@ int UnitAIModule::Flee_416610(int a, int id)
         type != 0x14 && type != 0x16 && type != 0x35 && type != 3 && type != 0x34 && type != 0x1b &&
         type != 0x27 && type != 0x36 && flag == 1 && id == -1) {
         V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
-        for (int j = 0; j < g_772250[0]; j++) {
-            int oid = g_772264[0][j].id;
+        for (int j = 0; j < g_occ_counts2_772250[0]; j++) {
+            int oid = g_occ_rows_772264[0][j].id;
             if (unit_04->id_04 != oid) {
                 RGE_Action_Object* p = Lookup_419790(oid);
                 if (p != 0) {
@@ -2522,13 +2522,13 @@ int UnitAIModule::F_416DE0(int v)
     return 0;
 }
 
-// 0x416E20 — relation flags for (x, y) from the g_77227c[y][x] table; 0xF when
+// 0x416E20 — relation flags for (x, y) from the g_vis_rows_77227c[y][x] table; 0xF when
 // the +0x124 mask matches, 0x80 when the +0x120 mask matches, else 0.
 // Returns unsigned char (the original masks with `and edx, 0x80`, not -0x80).
 MATCH_FUNC(0x416E20)
 unsigned char UnitAIModule::TileVisibility_416E20(int a, int x, int y)
 {
-    int v = g_77227c[y][x];
+    int v = g_vis_rows_77227c[y][x];
     if (unit_04->owner_0c->mask_124 & v)
         return 0xf;
     if (unit_04->owner_0c->mask_120 & v)
@@ -2573,15 +2573,15 @@ void UnitAIModule::F_416EE0_416EE0()
     int me = unit_04->id_04;
     int player = unit_04->owner_0c->player_id;
     RGE_Game_World* world = unit_04->owner_0c->world_8c;
-    for (j = 0; j < g_77224c[0]; j++) {
-        RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[0][j].id);
+    for (j = 0; j < g_occ_counts_77224c[0]; j++) {
+        RGE_Action_Object* obj = world->GetObject_5EA420(g_occ_buckets_772260[0][j].id);
         if (obj != 0 && obj->master_08->cls_16 != 0xf)
             unit_04->owner_0c->Notify_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
     }
     int n = unit_04->owner_0c->Get_48F970() ? 2 : 3;
     for (i = 4; i >= n; i--) {
-        for (j = 0; j < g_77224c[i]; j++) {
-            RGE_Action_Object* obj = world->GetObject_5EA420(g_772260[i][j].id);
+        for (j = 0; j < g_occ_counts_77224c[i]; j++) {
+            RGE_Action_Object* obj = world->GetObject_5EA420(g_occ_buckets_772260[i][j].id);
             if (obj != 0 && obj->object_state_48 <= 2)
                 unit_04->owner_0c->Notify_4AE900(me, player, 0x20d, obj->id_04, 0, 0);
         }
@@ -2603,27 +2603,27 @@ void UnitAIModule::CollectTargets_417040(int player, int* ids, int* count, int m
     int start = *count;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     if (player == 0) {
-        for (int i = 0; i < g_77224c[0]; i++) {
-            RGE_Action_Object* o = w->GetObject_5EA420(g_772260[0][i].id);
+        for (int i = 0; i < g_occ_counts_77224c[0]; i++) {
+            RGE_Action_Object* o = w->GetObject_5EA420(g_occ_buckets_772260[0][i].id);
             if (o == 0 || o->object_state_48 > 2 || o->master_08->cls_16 != 10)
                 continue;
             if (start > 0) {
                 int j;
                 for (j = 0; j < *count; j++)
-                    if (ids[j] == g_772260[0][i].id)
+                    if (ids[j] == g_occ_buckets_772260[0][i].id)
                         break;
                 if (j < *count)
                     continue;
             }
-            ids[*count] = g_772260[0][i].id;
+            ids[*count] = g_occ_buckets_772260[0][i].id;
             if (++*count >= max)
                 return;
         }
         return;
     }
     for (int k = 4; k > 1; k--) {
-        for (int i = 0; i < g_77224c[k]; i++) {
-            RGE_Action_Object* o = w->GetObject_5EA420(g_772260[k][i].id);
+        for (int i = 0; i < g_occ_counts_77224c[k]; i++) {
+            RGE_Action_Object* o = w->GetObject_5EA420(g_occ_buckets_772260[k][i].id);
             if (o == 0 || o->object_state_48 > 2)
                 continue;
             if (player != -1 && o->owner_0c->player_id != player)
@@ -2633,12 +2633,12 @@ void UnitAIModule::CollectTargets_417040(int player, int* ids, int* count, int m
             if (start > 0) {
                 int j;
                 for (j = 0; j < *count; j++)
-                    if (ids[j] == g_772260[k][i].id)
+                    if (ids[j] == g_occ_buckets_772260[k][i].id)
                         break;
                 if (j < *count)
                     continue;
             }
-            ids[*count] = g_772260[k][i].id;
+            ids[*count] = g_occ_buckets_772260[k][i].id;
             if (++*count >= max)
                 return;
         }
@@ -2667,10 +2667,10 @@ void UnitAIModule::CallForHelp_417250(int id)
         return;
     V_20(unit_04->world_x_38, unit_04->world_y_3c, 1);
     for (int i = 1; i <= 2; i++) {
-        for (int j = 0; j < g_77224c[i]; j++) {
-            if (unit_04->id_04 == g_772260[i][j].id)
+        for (int j = 0; j < g_occ_counts_77224c[i]; j++) {
+            if (unit_04->id_04 == g_occ_buckets_772260[i][j].id)
                 continue;
-            RGE_Action_Object* o = Lookup_419790(g_772260[i][j].id);
+            RGE_Action_Object* o = Lookup_419790(g_occ_buckets_772260[i][j].id);
             if (o == 0 || o->AI_52BDA0() == 0 || o->owner_0c == 0 || o->object_state_48 > 2)
                 continue;
             short type = o->master_08->cls_16;
@@ -3710,7 +3710,7 @@ int UnitAIModule::ReplayPath_419850()
 MATCH_FUNC(0x419960)
 int UnitAIModule::PathHasFlags_419960()
 {
-    if (path_180 != 0 && (g_61D804 & path_180->flags_20.v) > 0)
+    if (path_180 != 0 && (g_path_flag_bit1_61D804 & path_180->flags_20.v) > 0)
         return 1;
     return 0;
 }

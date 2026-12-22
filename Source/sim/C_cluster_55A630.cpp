@@ -25,7 +25,7 @@ void __cdecl sub_55A630()
 MATCH_FUNC(0x55A640)
 void __cdecl sub_55A640()
 {
-    ((T473410*)&g_7519A0)->Init_473410(0x32, 0x32, 0);
+    ((T473410*)&g_ai_grid_a_7519A0)->Init_473410(0x32, 0x32, 0);
 }
 
 void __cdecl sub_55A670();
@@ -41,5 +41,5 @@ void __cdecl sub_55A660()
 MATCH_FUNC(0x55A670)
 void __cdecl sub_55A670()
 {
-    ((T4734D0*)&g_7519A0)->Dtor_4734D0();
+    ((T4734D0*)&g_ai_grid_a_7519A0)->Dtor_4734D0();
 }

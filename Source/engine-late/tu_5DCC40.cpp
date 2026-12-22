@@ -8,7 +8,7 @@
 
 #include "engine-late/VisSpan.hpp"
 #include "engine-late/C_visgrid.hpp"
-extern int g_77267c;
+extern int g_vis_off_77267c;
 
 #include "globals.hpp"
 struct VisTile { char pad_00[9]; unsigned char b9; char pad_0a[0x1c - 0xa]; };  // 28 bytes
@@ -59,7 +59,7 @@ public:
 
 // 0x5DD960 — load ctor: grid size, explored count (save version >= 6.7),
 // player id (2 bytes) and the counter grid; then the player's bit masks.
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
@@ -110,7 +110,7 @@ VisGrid* VisGrid::Load_5DD960(int fd, VisPlayer* world)
     explored_1c = 0;
     sub_4BE980(fd, &w_14, 4);
     sub_4BE980(fd, &h_18, 4);
-    if (g_6611fc >= 6.7f)
+    if (g_save_version_6611fc >= 6.7f)
         sub_4BE980(fd, &explored_1c, 4);
     sub_4BE980(fd, &id, 2);
     size_20 = w_14 * h_18;
@@ -152,7 +152,7 @@ void VisGrid::Save_5DDAC0(int fd)
 {
     sub_4BEBD0(fd, &w_14, 4);
     sub_4BEBD0(fd, &h_18, 4);
-    if (g_6611fc >= 6.7f)
+    if (g_save_version_6611fc >= 6.7f)
         sub_4BEBD0(fd, &explored_1c, 4);
     sub_4BEBD0(fd, &player_08->id_9c, 2);
     if (w_14 > 0 && h_18 > 0)
@@ -164,7 +164,7 @@ void VisGrid::Save_5DDAC0(int fd)
 MATCH_FUNC(0x5DDB50)
 unsigned char VisGrid::Get_5DDB50(int x, int y)
 {
-    int v = g_77227c[y][x];
+    int v = g_vis_rows_77227c[y][x];
     VisPlayer* m = player_08;
     if (v & m->visible_124)
         return 0xf;
@@ -185,14 +185,14 @@ void VisGrid::Fill_5DDB90(unsigned char v)
         int m = or_2c | or_24;
         for (y = 0; y < h_18; y++)
             for (x = 0; x < w_14; x++)
-                g_77227c[y][x] |= m;
+                g_vis_rows_77227c[y][x] |= m;
     } else {
         int m = and_28;
         if (v == 0xff)
             m &= and_30;
         for (y = 0; y < h_18; y++)
             for (x = 0; x < w_14; x++)
-                g_77227c[y][x] &= m;
+                g_vis_rows_77227c[y][x] &= m;
     }
     if (v == 0xff)
         explored_1c = 0;
@@ -210,7 +210,7 @@ void VisGrid::ExploreAll_5DDC60()
             if (rows_00[y][x] == 0xff) {
                 rows_00[y][x] = 0;
                 explored_1c++;
-                g_77227c[y][x] |= or_2c;
+                g_vis_rows_77227c[y][x] |= or_2c;
                 player_08->explore_ac.Mark_4AEF90(x, y);
             }
     player_08->explore_ac.dirty_c = 1;
@@ -232,8 +232,8 @@ VisSpan* VisGrid::Spans_5DDD00(int r, int square)
     else if (r < 0)
         r = 0;
     if (square)
-        return g_6611a8[r];
-    return g_661154[r];
+        return g_square_spans_6611a8[r];
+    return g_circle_spans_661154[r];
 }
 
 // 0x5DDD40 — explore/see the tiles of span table r (circle or square) around
@@ -245,7 +245,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
 {
     int col, row;
     int count = 0;
-    if (g_77267c != 0)
+    if (g_vis_off_77267c != 0)
         return 0;
     int shared;
     short ally = player_04->ally_94;
@@ -261,9 +261,9 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
         r = 20;
     VisSpan* sp;
     if (square)
-        sp = g_6611a8[r];
+        sp = g_square_spans_6611a8[r];
     else
-        sp = g_661154[r];
+        sp = g_circle_spans_661154[r];
     for (; sp->dy != 999; sp++) {
         int ty = sp->dy + y;
         if (ty < 0 || ty >= h_18)
@@ -275,7 +275,7 @@ int VisGrid::Explore_5DDD40(int x, int y, int r, int square, int flag, int a6, i
         if (x1 >= w_14)
             x1 = w_14 - 1;
         unsigned char* p = rows_00[ty] + tx;
-        unsigned int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_vis_rows_77227c[ty][tx];
         VisTile* t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; p++, v++, tx++, t++) {
             unsigned char c = *p + 1;
@@ -318,15 +318,15 @@ MATCH_FUNC(0x5DE000)
 void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, int a7)
 {
     VisTile* t = 0;
-    if (g_77267c != 0)
+    if (g_vis_off_77267c != 0)
         return;
     if (r > 20)
         r = 20;
     VisSpan* sp;
     if (square)
-        sp = g_6611a8[r];
+        sp = g_square_spans_6611a8[r];
     else
-        sp = g_661154[r];
+        sp = g_circle_spans_661154[r];
     for (; sp->dy != 999; sp++) {
         int ty = sp->dy + y;
         if (ty < 0 || ty >= h_18)
@@ -338,7 +338,7 @@ void VisGrid::Unsee_5DE000(int x, int y, int r, int square, int flag, int a6, in
         if (x1 >= w_14)
             x1 = w_14 - 1;
         unsigned char* p = rows_00[ty] + tx;
-        unsigned int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_vis_rows_77227c[ty][tx];
         if (flag)
             t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; tx++) {
@@ -376,7 +376,7 @@ MATCH_FUNC(0x5DE120)
 int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
 {
     int count = 0;
-    if (g_77267c != 0)
+    if (g_vis_off_77267c != 0)
         return 0;
     int shared = 0;
     short ally = player_04->ally_94;
@@ -399,7 +399,7 @@ int VisGrid::ExploreRect_5DE120(int x0, int y0, int x1, int y1, int flag, int a6
     for (int ty = y0; ty <= y1; ty++) {
         int tx = x0;
         unsigned char* p = rows_00[ty] + tx;
-        unsigned int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_vis_rows_77227c[ty][tx];
         if (flag)
             t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; tx++) {
@@ -434,7 +434,7 @@ MATCH_FUNC(0x5DE320)
 void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6, int a7)
 {
     VisTile* t = 0;
-    if (g_77267c != 0)
+    if (g_vis_off_77267c != 0)
         return;
     if (x0 >= w_14 || x1 < 0 || y0 >= h_18 || y1 < 0)
         return;
@@ -448,7 +448,7 @@ void VisGrid::UnseeRect_5DE320(int x0, int y0, int x1, int y1, int flag, int a6,
         y1 = h_18 - 1;
     for (int ty = y0; ty <= y1; ty++) {
         unsigned char* p = rows_00[ty] + x0;
-        unsigned int* v = &g_77227c[ty][x0];
+        unsigned int* v = &g_vis_rows_77227c[ty][x0];
         if (flag)
             t = &map_0c->rows_8e8c[ty][x0];
         for (int tx = x0; tx <= x1; tx++) {
@@ -483,7 +483,7 @@ MATCH_FUNC(0x5DE450)
 int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
 {
     int count = 0;
-    if (g_77267c != 0)
+    if (g_vis_off_77267c != 0)
         return 0;
     int shared;
     short ally = player_04->ally_94;
@@ -507,7 +507,7 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
     for (int ty = y0; ty <= y1; ty++) {
         int tx = x0;
         unsigned char* p = rows_00[ty] + tx;
-        unsigned int* v = &g_77227c[ty][tx];
+        unsigned int* v = &g_vis_rows_77227c[ty][tx];
         VisTile* t = &map_0c->rows_8e8c[ty][tx];
         for (; tx <= x1; tx++) {
             if (*p == 0xff) {
@@ -529,13 +529,13 @@ int VisGrid::ExploreNew_5DE450(int x0, int y0, int x1, int y1, int flag, int a6)
     return count;
 }
 
-// 0x5DE630 — the global w x h visibility bit words (g_77267c cleared).
+// 0x5DE630 — the global w x h visibility bit words (g_vis_off_77267c cleared).
 MATCH_FUNC(0x5DE630)
 VisBits* VisBits::Init_5DE630(int w, int h)
 {
     w_0 = w;
     h_4 = h;
-    g_77267c = 0;
+    g_vis_off_77267c = 0;
     if (h_4 > 0 && w_0 > 0) {
         bits_8 = (unsigned int*)calloc_5F8FF0(w_0 * h_4, 4);
         Clear_5DE7B0();
@@ -589,21 +589,21 @@ void VisBits::Save_5DE760(int fd)
         sub_4BEBD0(fd, bits_8, w_0 * h_4 * 4);
 }
 
-// 0x5DE7B0 — point g_77227c[y] at row y of the bits; zero the rest of the
+// 0x5DE7B0 — point g_vis_rows_77227c[y] at row y of the bits; zero the rest of the
 // 256-entry row table.
 MATCH_FUNC(0x5DE7B0)
 void VisBits::Clear_5DE7B0()
 {
     int i;
     for (i = 0; i < h_4; i++)
-        g_77227c[i] = bits_8 + w_0 * i;
+        g_vis_rows_77227c[i] = bits_8 + w_0 * i;
     for (i = h_4; i < 256; i++)
-        g_77227c[i] = 0;
+        g_vis_rows_77227c[i] = 0;
 }
 
-// 0x5DE800 — set the visibility flag g_77267c.
+// 0x5DE800 — set the visibility flag g_vis_off_77267c.
 MATCH_FUNC(0x5DE800)
 void VisBits::Set_5DE800(int v)
 {
-    g_77267c = v;
+    g_vis_off_77267c = v;
 }

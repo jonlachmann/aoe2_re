@@ -9,7 +9,7 @@
 
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 
-extern float g_6611fc;                                      // data file version
+extern float g_save_version_6611fc;                                      // data file version
 void __cdecl sub_4BE980(int fd, void* p, int n);           // read
 
 void __cdecl sub_4BEBD0(int fd, void* p, int n);           // write
@@ -565,21 +565,21 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
     sub_4BE980(fd, &n_08, 1);
     sub_4BE980(fd, &n_10, 1);
     sub_4BE980(fd, &n_18, 1);
-    if (g_6611fc >= 9.39f)
+    if (g_save_version_6611fc >= 9.39f)
         sub_4BE980(fd, &f_28, 4);
     sz = 0;
     cnt = 10;
-    if (g_6611fc < 10.38f) {
+    if (g_save_version_6611fc < 10.38f) {
         sz = 0x28;
         cnt = 3;
-    } else if (g_6611fc < 10.84f) {
+    } else if (g_save_version_6611fc < 10.84f) {
         sz = 0x64;
     }
     r0_04 = (T591BC0Rec0*)calloc_5F8FF0(n_00, 0x90);
     for (i = 0; i < n_00; i++) {
         sub_4BE980(fd, &r0_04[i].f_00, 4);
         sub_4BE980(fd, &r0_04[i].c_04, 1);
-        if (g_6611fc >= 10.84f) {
+        if (g_save_version_6611fc >= 10.84f) {
             sub_4BE980(fd, &r0_04[i].n_0c, 1);
             if (r0_04[i].n_0c > 0) {
                 r0_04[i].p_10 = (int*)calloc_5F8FF0(r0_04[i].n_0c, 4);
@@ -607,20 +607,20 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
             sub_4BE980(fd, r0_04[i].p_20, sz * 4);
         }
         sub_4BE980(fd, r0_04[i].blk_24, 0x54);
-        if (g_6611fc >= 9.39f) {
+        if (g_save_version_6611fc >= 9.39f) {
             sub_4BE980(fd, &r0_04[i].c_78, 1);
             sub_4BE980(fd, r0_04[i].a_79, cnt);
             sub_4BE980(fd, r0_04[i].a_83, cnt);
             sub_4BE980(fd, &r0_04[i].c_8d, 1);
         }
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BE980(fd, &r0_04[i].f_08, 4);
     }
     r1_0c = (T591BC0Rec1*)calloc_5F8FF0(n_08, 0x88);
     for (i = 0; i < n_08; i++) {
         sub_4BE980(fd, &r1_0c[i].f_00, 4);
         sub_4BE980(fd, &r1_0c[i].c_08, 1);
-        if (g_6611fc >= 10.84f) {
+        if (g_save_version_6611fc >= 10.84f) {
             sub_4BE980(fd, &r1_0c[i].n_10, 1);
             if (r1_0c[i].n_10 > 0) {
                 r1_0c[i].p_14 = (int*)calloc_5F8FF0(r1_0c[i].n_10, 4);
@@ -648,15 +648,15 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
             sub_4BE980(fd, r1_0c[i].p_24, sz * 4);
         }
         sub_4BE980(fd, r1_0c[i].blk_28, 0x54);
-        if (g_6611fc >= 9.39f) {
+        if (g_save_version_6611fc >= 9.39f) {
             sub_4BE980(fd, &r1_0c[i].c_7c, 1);
             sub_4BE980(fd, r1_0c[i].a_7d, 5);
         }
-        if (g_6611fc >= 9.42f)
+        if (g_save_version_6611fc >= 9.42f)
             sub_4BE980(fd, r1_0c[i].a_82, 5);
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BE980(fd, &r1_0c[i].f_0c, 4);
-        if (g_6611fc >= 9.91f)
+        if (g_save_version_6611fc >= 9.91f)
             sub_4BE980(fd, &r1_0c[i].f_04, 4);
     }
     r2_14 = (T591BC0Rec2*)calloc_5F8FF0(n_10, 0x7c);
@@ -665,9 +665,9 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
         sub_4BE980(fd, &r2_14[i].c_08, 1);
         sub_4BE980(fd, &r2_14[i].f_10, 4);
         sub_4BE980(fd, r2_14[i].blk_20, 0x54);
-        if (g_6611fc >= 9.39f) {
+        if (g_save_version_6611fc >= 9.39f) {
             sub_4BE980(fd, &r2_14[i].f_74, 4);
-            if (g_6611fc >= 10.84f) {
+            if (g_save_version_6611fc >= 10.84f) {
                 sub_4BE980(fd, &r2_14[i].n_18, 1);
                 if (r2_14[i].n_18 > 0) {
                     r2_14[i].p_1c = (int*)calloc_5F8FF0(r2_14[i].n_18, 4);
@@ -679,13 +679,13 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
                 sub_4BE980(fd, r2_14[i].p_1c, sz * 4);
             }
         }
-        if (g_6611fc >= 9.46f)
+        if (g_save_version_6611fc >= 9.46f)
             sub_4BE980(fd, &r2_14[i].f_78, 4);
-        if (g_6611fc >= 9.5f)
+        if (g_save_version_6611fc >= 9.5f)
             sub_4BE980(fd, &r2_14[i].f_14, 4);
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BE980(fd, &r2_14[i].f_0c, 4);
-        if (g_6611fc >= 9.91f)
+        if (g_save_version_6611fc >= 9.91f)
             sub_4BE980(fd, &r2_14[i].f_04, 4);
     }
     r3_1c = (T591BC0Rec3*)calloc_5F8FF0(n_18, 0x84);
@@ -693,7 +693,7 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
         sub_4BE980(fd, &r3_1c[i].f_00, 4);
         sub_4BE980(fd, &r3_1c[i].c_04, 1);
         sub_4BE980(fd, &r3_1c[i].f_0c, 4);
-        if (g_6611fc >= 10.84f) {
+        if (g_save_version_6611fc >= 10.84f) {
             sub_4BE980(fd, &r3_1c[i].n_10, 1);
             if (r3_1c[i].n_10 > 0) {
                 r3_1c[i].p_14 = (int*)calloc_5F8FF0(r3_1c[i].n_10, 4);
@@ -721,17 +721,17 @@ void TRIBE_Tech_Tree::Load_592AF0(int fd)
             sub_4BE980(fd, r3_1c[i].p_24, sz * 4);
         }
         sub_4BE980(fd, r3_1c[i].blk_28, 0x54);
-        if (g_6611fc >= 9.39f)
+        if (g_save_version_6611fc >= 9.39f)
             sub_4BE980(fd, &r3_1c[i].f_7c, 4);
-        if (g_6611fc >= 9.46f)
+        if (g_save_version_6611fc >= 9.46f)
             sub_4BE980(fd, &r3_1c[i].f_80, 4);
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BE980(fd, &r3_1c[i].f_08, 4);
     }
 }
 
 // 0x593590 — write the four record arrays (the counted-list layout of
-// 0x592AF0's >= 10.84 path); the version-gated fields follow g_6611fc.
+// 0x592AF0's >= 10.84 path); the version-gated fields follow g_save_version_6611fc.
 MATCH_FUNC(0x593590)
 void TRIBE_Tech_Tree::Save_593590(int fd)
 {
@@ -754,13 +754,13 @@ void TRIBE_Tech_Tree::Save_593590(int fd)
         if (r0_04[i].n_1c > 0)
             sub_4BEBD0(fd, r0_04[i].p_20, r0_04[i].n_1c * 4);
         sub_4BEBD0(fd, r0_04[i].blk_24, 0x54);
-        if (g_6611fc >= 9.39f) {
+        if (g_save_version_6611fc >= 9.39f) {
             sub_4BEBD0(fd, &r0_04[i].c_78, 1);
             sub_4BEBD0(fd, r0_04[i].a_79, 10);
             sub_4BEBD0(fd, r0_04[i].a_83, 10);
             sub_4BEBD0(fd, &r0_04[i].c_8d, 1);
         }
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BEBD0(fd, &r0_04[i].f_08, 4);
     }
     for (i = 0; i < n_08; i++) {
@@ -776,15 +776,15 @@ void TRIBE_Tech_Tree::Save_593590(int fd)
         if (r1_0c[i].n_20 > 0)
             sub_4BEBD0(fd, r1_0c[i].p_24, r1_0c[i].n_20 * 4);
         sub_4BEBD0(fd, r1_0c[i].blk_28, 0x54);
-        if (g_6611fc >= 9.39f) {
+        if (g_save_version_6611fc >= 9.39f) {
             sub_4BEBD0(fd, &r1_0c[i].c_7c, 1);
             sub_4BEBD0(fd, r1_0c[i].a_7d, 5);
         }
-        if (g_6611fc >= 9.42f)
+        if (g_save_version_6611fc >= 9.42f)
             sub_4BEBD0(fd, r1_0c[i].a_82, 5);
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BEBD0(fd, &r1_0c[i].f_0c, 4);
-        if (g_6611fc >= 9.91f)
+        if (g_save_version_6611fc >= 9.91f)
             sub_4BEBD0(fd, &r1_0c[i].f_04, 4);
     }
     for (i = 0; i < n_10; i++) {
@@ -792,19 +792,19 @@ void TRIBE_Tech_Tree::Save_593590(int fd)
         sub_4BEBD0(fd, &r2_14[i].c_08, 1);
         sub_4BEBD0(fd, &r2_14[i].f_10, 4);
         sub_4BEBD0(fd, r2_14[i].blk_20, 0x54);
-        if (g_6611fc >= 9.39f) {
+        if (g_save_version_6611fc >= 9.39f) {
             sub_4BEBD0(fd, &r2_14[i].f_74, 4);
             sub_4BEBD0(fd, &r2_14[i].n_18, 1);
             if (r2_14[i].n_18 > 0)
                 sub_4BEBD0(fd, r2_14[i].p_1c, r2_14[i].n_18 * 4);
         }
-        if (g_6611fc >= 9.46f)
+        if (g_save_version_6611fc >= 9.46f)
             sub_4BEBD0(fd, &r2_14[i].f_78, 4);
-        if (g_6611fc >= 9.5f)
+        if (g_save_version_6611fc >= 9.5f)
             sub_4BEBD0(fd, &r2_14[i].f_14, 4);
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BEBD0(fd, &r2_14[i].f_0c, 4);
-        if (g_6611fc >= 9.91f)
+        if (g_save_version_6611fc >= 9.91f)
             sub_4BEBD0(fd, &r2_14[i].f_04, 4);
     }
     for (i = 0; i < n_18; i++) {
@@ -821,11 +821,11 @@ void TRIBE_Tech_Tree::Save_593590(int fd)
         if (r3_1c[i].n_20 > 0)
             sub_4BEBD0(fd, r3_1c[i].p_24, r3_1c[i].n_20 * 4);
         sub_4BEBD0(fd, r3_1c[i].blk_28, 0x54);
-        if (g_6611fc >= 9.39f)
+        if (g_save_version_6611fc >= 9.39f)
             sub_4BEBD0(fd, &r3_1c[i].f_7c, 4);
-        if (g_6611fc >= 9.46f)
+        if (g_save_version_6611fc >= 9.46f)
             sub_4BEBD0(fd, &r3_1c[i].f_80, 4);
-        if (g_6611fc >= 9.51f)
+        if (g_save_version_6611fc >= 9.51f)
             sub_4BEBD0(fd, &r3_1c[i].f_08, 4);
     }
 }

@@ -12,18 +12,18 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4 (base RGE_Base_Game)
 
 #include "game/Com_hand_shared.hpp"   // S43E7D0, R43E7F0
-extern S43E7D0 g_667958[0x200];
+extern S43E7D0 g_formation_points_667958[0x200];
 
 void sub_43E7D0();
 
 #ifndef MATCHED_NATIVE
 #include <math.h>
 #include "sim/C_cluster_5CFC50.hpp"
-extern int g_667150;              // points in g_667958 (0x43E7F0 fills them)
+extern int g_formation_point_count_667150;              // points in g_formation_points_667958 (0x43E7F0 fills them)
 
 // 0x43E7F0 — ring of points around the box a1..a2 (expanded by margin, one
-// point per `step`), walked bottom/right/top/left into g_667958 (count
-// g_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
+// point per `step`), walked bottom/right/top/left into g_formation_points_667958 (count
+// g_formation_point_count_667150); mode 1 rotates them by `rot` and offsets them; with `obj` the
 // points its +0x130 test rejects are removed.
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 extern Vector3 g_667958_43E7F0[0x200];
@@ -104,7 +104,7 @@ MATCH_FUNC(0x43E7D0)
 void sub_43E7D0()
 {
     int n = 0x200;
-    S43E7D0* p = &g_667958[0];
+    S43E7D0* p = &g_formation_points_667958[0];
     do {
         p->field_00 = 0;
         p->field_04 = 0;
@@ -125,7 +125,7 @@ void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_
                         int a6, int a7, R43E7F0* rot, Vector3 d, int mode)
 {
     float half = step * 0.5f;
-    g_667150 = 0;
+    g_formation_point_count_667150 = 0;
     if (margin < 0.0f)
         margin = 0;
     g_667958_43E7F0[0].x = lo->x - half - margin;
@@ -159,9 +159,9 @@ void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_
         g_667958_43E7F0[k].x = lo->x - half - margin;
         g_667958_43E7F0[k].z = g_667958_43E7F0[k - 1].z - step;
     }
-    g_667150 = k;
+    g_formation_point_count_667150 = k;
     if (mode == 1) {
-        for (int j = 0; j < g_667150; j++) {
+        for (int j = 0; j < g_formation_point_count_667150; j++) {
             g_667958_43E7F0[j] = rot->Mul_487670(g_667958_43E7F0[j]);
             g_667958_43E7F0[j].x = d.x + g_667958_43E7F0[j].x;
             g_667958_43E7F0[j].y = d.y + g_667958_43E7F0[j].y;
@@ -169,11 +169,11 @@ void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_
         }
     }
     if (obj) {
-        for (int k = 0; k < g_667150; ) {
+        for (int k = 0; k < g_formation_point_count_667150; ) {
             if (!obj->CanStand_48D680(g_667958_43E7F0[k].x, g_667958_43E7F0[k].z, (int*)a6, a7)) {
-                for (int m = k + 1; m < g_667150; m++)
+                for (int m = k + 1; m < g_formation_point_count_667150; m++)
                     g_667958_43E7F0[m - 1] = g_667958_43E7F0[m];
-                g_667150--;
+                g_formation_point_count_667150--;
             } else {
                 k++;
             }
@@ -183,15 +183,15 @@ void __cdecl sub_43E7F0(Vector3* lo, Vector3* hi, float step, float margin, RGE_
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x43EA90 — index of the g_667958 point nearest to *p (-1 when none).
+// 0x43EA90 — index of the g_formation_points_667958 point nearest to *p (-1 when none).
 MATCH_FUNC(0x43EA90)
 int __cdecl sub_43EA90(C_cluster_5CFC50* p)
 {
     int best = -1;
     float best_d = 3.4028235e38f;
-    for (int i = 0; i < g_667150; i++) {
+    for (int i = 0; i < g_formation_point_count_667150; i++) {
         C_cluster_5CFC50 d;
-        d = p->Sub_5CFC50(*(C_cluster_5CFC50*)&g_667958[i]);
+        d = p->Sub_5CFC50(*(C_cluster_5CFC50*)&g_formation_points_667958[i]);
         float len = (float)sqrt(d.x * d.x + d.z * d.z + d.y * d.y);
         if (len < best_d) {
             best_d = len;

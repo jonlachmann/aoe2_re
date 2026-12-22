@@ -8,7 +8,7 @@
 // +0x48 = -1, +0x5C = -1.
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
-extern float g_6611fc;                // data file version
+extern float g_save_version_6611fc;                // data file version
 class T53F310Target { public: char pad_00[0x38]; float x_38, y_3c, z_40; };
 class T53F310Action {
 public:
@@ -48,14 +48,14 @@ C_vt628368_53F310::C_vt628368_53F310(int file, int unit)
     code_04 = 0x68;
     sub_4BE980(file, &b40, 1);
     sub_4BE980(file, &f44, 4);
-    if (g_6611fc >= 9.53f)
+    if (g_save_version_6611fc >= 9.53f)
         sub_4BE980(file, &f48, 4);
-    if (g_6611fc >= 9.54f) {
+    if (g_save_version_6611fc >= 9.54f) {
         sub_4BE980(file, &b4c, 1);
         sub_4BE980(file, &b4d, 1);
         sub_4BE980(file, &f50, 4);
     }
-    if (g_6611fc >= 10.33f) {
+    if (g_save_version_6611fc >= 10.33f) {
         sub_4BE980(file, &seen_x_54, 4);
         sub_4BE980(file, &seen_y_58, 4);
         sub_4BE980(file, &target_id_5c, 4);

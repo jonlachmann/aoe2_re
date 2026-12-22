@@ -64,7 +64,7 @@ struct TAchColor { int f0; int index_4; };
 struct TAchPl { char pad_00[0x98]; char* name_98; char pad_9c[0x158 - 0x9c]; TAchColor* color_158; };
 struct TAchWorld { char pad_00[0x10]; unsigned time_10; char pad_14[0x48 - 0x14]; short count_48;
                    char pad_4a[2]; TAchPl** players_4c; };
-extern int g_74067C;
+extern int g_close_requested_74067C;
 typedef int (__cdecl *AchCtorSprintf)(char* dst, const char* fmt, int a, int b, int c);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 class C_scr_ach_4CFC10 : public B4CFC10 {
@@ -168,7 +168,7 @@ C_scr_ach_4CFC10::C_scr_ach_4CFC10(char* title, int mode) : B4CFC10("Achievement
     TSound_Driver* snd = g_game_6645c4->soundManager_90;
     field_c84 = snd;
     field_c98 = 0;
-    g_74067C = 0;
+    g_close_requested_74067C = 0;
     field_81c = 8;
     field_820 = 0xc;
     {

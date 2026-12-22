@@ -84,7 +84,7 @@ static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
 // then six passes over the +0x1C / +0x0C / +0x08 flag combinations, each pass
 // picking the best remaining total until none qualifies.
 #include <string.h>
-extern char g_75fa54[0x80];   // per-candidate "already ordered" flags
+extern char g_cand_ordered_75fa54[0x80];   // per-candidate "already ordered" flags
 
 // ---- from Source/sim/C_cluster_55FA40.cpp
 #include "C_cluster_55FA40.hpp"
@@ -96,7 +96,7 @@ extern char g_75fa54[0x80];   // per-candidate "already ordered" flags
 // 0x55B520 — load constructor of the AI player's +0x1658 object (vtable
 // 0x62983C, base AI module 0x4107F0): builds the member lists and the +0x300
 // byte grid, then reads the saved state from fd, gated on the data file
-// version g_6611fc. One-function ctor view (match.py needs the address in the
+// version g_save_version_6611fc. One-function ctor view (match.py needs the address in the
 // class name); field offsets as in C_cluster_55FA40.
 // WIP (6128 vs 6127 bytes; EH states, member order, version gates and the
 // inlined list adds all line up): (1) frame is 0x130 vs 0x12C, so every local
@@ -112,9 +112,9 @@ extern char g_75fa54[0x80];   // per-candidate "already ordered" flags
 // cnt/val in the k-loop alone: 155.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern float g_6611fc;
-extern char g_659370[];
-extern char g_741fa0[];
+extern float g_save_version_6611fc;
+extern char g_str_learn_default_uh_659370[];
+extern char g_ai_load_buf_741fa0[];
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 #endif
@@ -148,7 +148,7 @@ extern char g_741fa0[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "gfx/T464FD0.hpp"
 #include <string.h>
-extern char g_659384[];
+extern char g_str_learn_s_uh_659384[];
 #include "ui/C_vt6213C0.hpp"   // folded: Map55D4E0
 #include "engine-late/C_vt62D238.hpp"   // folded: GWorld55D580, World2_55F200, World55D4E0, World55D580, World55F200, World55F850, World5671F0
 #pragma intrinsic(strcpy)
@@ -272,7 +272,7 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 #ifndef MATCHED_NATIVE
 #include "sim/C_cluster_5502B0.hpp"
 #include "app/C_vt61D460.hpp"
-extern char g_7519F0;
+extern char g_ai_map_grid_7519F0;
 #endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
@@ -321,19 +321,19 @@ extern char g_7519F0;
 // loop test edx/eax vs ours eax/edx. (2) frame slots: original w at [esp+0x6c],
 // ry [0x28]; ours packs w/ry at [0x20] (tried w/h order, rx inline). (3) phase 0
 // `lea eax,[ecx-5]` vs ours `add ecx,-5` (tried `w - 5 < x`, `-5 + w`).
-extern char g_7519F0;
+extern char g_ai_map_grid_7519F0;
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
-#define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
+#define MAP_5633D0 (*(Grid55FA40*)&g_ai_map_grid_7519F0)
 
 // 0x565670 — load the learn file (learn\<name><profile>.<player>, or
 // learn\default.<player> for a null name): map size, the +0xF7C rectangles
 // (0x5654B0) and +0x2BC records (0x55FA40, ids also into +0x2D0), the four
 // +0x114C record arrays, then the +0x2E0 and +0x2F0 id lists.
 #ifndef MATCHED_NATIVE
-extern char g_6593A0[];   // "learn\\default.%d"
-extern char g_659390[];   // "learn\\%s%s.%d"
+extern char g_str_learn_default_d_6593A0[];   // "learn\\default.%d"
+extern char g_str_learn_s_s_d_659390[];   // "learn\\%s%s.%d"
 #endif
 
 // 0x567A50 — clear the per-player tables and re-add every record not owned by
@@ -346,8 +346,8 @@ extern char g_659390[];   // "learn\\%s%s.%d"
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt620BF8.hpp"
-extern char g_7519A0;
-extern char g_7519C8;
+extern char g_ai_grid_a_7519A0;
+extern char g_ai_grid_b_7519C8;
 #endif
 // 0x565E30 — landing tile for a transport: around record `id`'s tile (box of
 // radius r, clamped) pick the passable tile (terrain 2, explored, same zones as
@@ -451,15 +451,15 @@ struct Ids568DA0 : List55FA40 {
 };
 int __cdecl sub_4A7CC0(Unit568DA0* u, Unit568DA0* t, Vec568DA0 from, Vec568DA0 to, float range,
                        float* len, int a11, int a12, int nblk, Rec751A28* blk, void* path);
-extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
-extern List55FA40 g_751a18;         // function-local static of 0x568DA0
-extern unsigned char g_75fa50;      // their guard bits
-extern unsigned int g_6298cc[32];   // bit masks
+extern C_global_751A28 g_find_cands_751a28;    // function-local static of 0x568DA0
+extern List55FA40 g_find_list_751a18;         // function-local static of 0x568DA0
+extern unsigned char g_find_statics_guard_75fa50;      // their guard bits
+extern unsigned int g_ai_bit_masks_6298cc[32];   // bit masks
 void Free_569C40();
 void M_569C70();
 static inline RGE_Game_World* W568DA0() { return g_game_6645c4->world_41C; }
-static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_6298cc[b]; }
-static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_6298cc[b]; }
+static inline void Clr568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits &= ~g_ai_bit_masks_6298cc[b]; }
+static inline void Set568DA0(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32) f->bits |= g_ai_bit_masks_6298cc[b]; }
 #pragma intrinsic(memset)
 #endif
 // logic-check 2026-12-16: imms 0/1 = codegen: -0xDBBA0 is our add eax,0xFFF24460 for the original's sub eax,900000
@@ -478,7 +478,7 @@ static inline Player55FA40* AcG568DA0_30(C_cluster_55FA40* p) { return p->player
 #endif
 
 // 0x569C40 — free the static id list at 0x751A18 (atexit cleanup).
-extern List55FA40 g_751a18;
+extern List55FA40 g_find_list_751a18;
 
 // 0x569C80 — average position of a group of objects (ids[0..n)): all must
 // exist and share one zone and water/land kind (0x560620); *all12 stays 1
@@ -848,13 +848,13 @@ MATCH_FUNC(0x568840)
 void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
 {
     int j = 0;
-    memset(g_75fa54, 0, sizeof(g_75fa54));
+    memset(g_cand_ordered_75fa54, 0, sizeof(g_cand_ordered_75fa54));
     while (j < count_d018) {
         float best = 0.0f;
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->total_30 < 100.0f)
+            if (g_cand_ordered_75fa54[k] == 1 || c->total_30 < 100.0f)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -864,7 +864,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
     while (j < count_d018) {
@@ -872,7 +872,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 1 || c->f8 == 0)
+            if (g_cand_ordered_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 1 || c->f8 == 0)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -882,7 +882,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
     while (j < count_d018) {
@@ -890,7 +890,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 1 || c->f8 == 1)
+            if (g_cand_ordered_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 1 || c->f8 == 1)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -900,7 +900,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
     while (j < count_d018) {
@@ -908,7 +908,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 0 || c->f8 == 0)
+            if (g_cand_ordered_75fa54[k] == 1 || c->f1c == 0 || c->flag_c == 0 || c->f8 == 0)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -918,7 +918,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
     while (j < count_d018) {
@@ -926,7 +926,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 1 || c->f8 == 0)
+            if (g_cand_ordered_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 1 || c->f8 == 0)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -936,7 +936,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
     while (j < count_d018) {
@@ -944,7 +944,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 1 || c->f8 == 1)
+            if (g_cand_ordered_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 1 || c->f8 == 1)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -954,7 +954,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
     while (j < count_d018) {
@@ -962,7 +962,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         int bi = -1;
         for (int k = 0; k < count_d018; k++) {
             Cand751A28* c = &cands_18[k];
-            if (g_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 0 || c->f8 == 0)
+            if (g_cand_ordered_75fa54[k] == 1 || c->f1c == 1 || c->flag_c == 0 || c->f8 == 0)
                 continue;
             if (best < c->total_30 || bi == -1) {
                 best = c->total_30;
@@ -972,7 +972,7 @@ void C_global_751A28::Order_568840(C_cluster_55FA40* ai)
         if (bi == -1)
             break;
         order_d01c[j] = bi;
-        g_75fa54[bi] = 1;
+        g_cand_ordered_75fa54[bi] = 1;
         j++;
     }
 }
@@ -1034,15 +1034,15 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
     Unit568DA0* leader = (Unit568DA0*)player_100->Get_410F20(g->NthUnit_570AA0(0));
     if (!leader)
         goto fail;
-    if (!(g_75fa50 & 1)) {
-        g_75fa50 |= 1;
-        S569BC0* c = (S569BC0*)g_751a28.cands_18;
+    if (!(g_find_statics_guard_75fa50 & 1)) {
+        g_find_statics_guard_75fa50 |= 1;
+        S569BC0* c = (S569BC0*)g_find_cands_751a28.cands_18;
         for (int cn = 0x400; cn; cn--, c++)
             c->Reset_569BC0();
-        ((S569C00*)&g_751a28)->Reset_569C00();
+        ((S569C00*)&g_find_cands_751a28)->Reset_569C00();
         atexit_5FD62D(M_569C70);
     }
-    if (!((AcG568DA0_2(g).bits & g_6298cc[6]) > 0)) {
+    if (!((AcG568DA0_2(g).bits & g_ai_bit_masks_6298cc[6]) > 0)) {
         int zone = -1;
         int first = -1;
         int water = 1;
@@ -1069,15 +1069,15 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 }
             }
         }
-        g_751a28.miny_08 = 3.402823466e+38f;
-        g_751a28.minx_00 = 3.402823466e+38f;
-        g_751a28.minz_10 = 3.402823466e+38f;
-        g_751a28.maxy_0c = -1.0f;
-        g_751a28.maxx_04 = -1.0f;
-        g_751a28.maxz_14 = -1.0f;
-        memset(g_751a28.cands_18, 0, sizeof(g_751a28.cands_18));
-        g_751a28.count_d018 = 0;
-        g_751a28.count_e020 = 0;
+        g_find_cands_751a28.miny_08 = 3.402823466e+38f;
+        g_find_cands_751a28.minx_00 = 3.402823466e+38f;
+        g_find_cands_751a28.minz_10 = 3.402823466e+38f;
+        g_find_cands_751a28.maxy_0c = -1.0f;
+        g_find_cands_751a28.maxx_04 = -1.0f;
+        g_find_cands_751a28.maxz_14 = -1.0f;
+        memset(g_find_cands_751a28.cands_18, 0, sizeof(g_find_cands_751a28.cands_18));
+        g_find_cands_751a28.count_d018 = 0;
+        g_find_cands_751a28.count_e020 = 0;
         for (int i = 0; i < count_2b8; i++) {
             Rec55FA40* r = &recs_2bc[i];
             if (r->id_0 == -1)
@@ -1134,20 +1134,20 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 continue;
             if (all12 == 1 && u12 && u12->AI_52BDA0() && !u12->AI_52BDA0()->Knows_C0(AcG568DA0_7(o), 1))
                 continue;
-            if (!(g_75fa50 & 2)) {
-                g_75fa50 |= 2;
-                g_751a18.data = 0;
-                g_751a18.count = 0;
-                g_751a18.limit = 0;
-                g_751a18.cap = 0;
+            if (!(g_find_statics_guard_75fa50 & 2)) {
+                g_find_statics_guard_75fa50 |= 2;
+                g_find_list_751a18.data = 0;
+                g_find_list_751a18.count = 0;
+                g_find_list_751a18.limit = 0;
+                g_find_list_751a18.cap = 0;
                 atexit_5FD62D(Free_569C40);
             }
-            ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_751a18);
-            g_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_751a18, &sum.x, zone, (RGE_Action_Object*)o, i);
+            ((Ai568DA0*)this)->Collect_567070(o->Pos_23C(), &g_find_list_751a18);
+            g_find_cands_751a28.Add_5680B0(g->units_50, AcG568DA0_1(g), &g_find_list_751a18, &sum.x, zone, (RGE_Action_Object*)o, i);
         }
-        g_751a28.Score_5685F0(this);
-        g_751a28.Order_568840(this);
-        if (g_751a28.count_d018 <= 0)
+        g_find_cands_751a28.Score_5685F0(this);
+        g_find_cands_751a28.Order_568840(this);
+        if (g_find_cands_751a28.count_d018 <= 0)
             goto fail;
         for (Track55FA40* t = tracks_2094.next_2c; t != &tracks_2094; t = t->next_2c) {
             if (t->f14 == player) {
@@ -1162,7 +1162,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                         int y0 = y - r;
                         int x1 = x + r;
                         int y1 = r + y;
-                        g_751a28.Add_568C30(x0, y0, x1, y1);
+                        g_find_cands_751a28.Add_568C30(x0, y0, x1, y1);
                     }
                 }
             }
@@ -1175,26 +1175,26 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
             if (u && u->Radius_128() < best)
                 best = u->Radius_128();
         }
-        int from = (g->flags_1a0.bits & g_6298cc[6]) > 0 ? g->f254 : 0;
-        for (int n = from; n < g_751a28.count_d018; n++) {
+        int from = (g->flags_1a0.bits & g_ai_bit_masks_6298cc[6]) > 0 ? g->f254 : 0;
+        for (int n = from; n < g_find_cands_751a28.count_d018; n++) {
             if (n > from && timeGetTime() - start >= player_100->f0f0->world_8c->budget_118) {
                 Set568DA0(&g->flags_1a0, 6);
                 g->f254 = n;
                 return 0;
             }
             Unit568DA0* o = (Unit568DA0*)W568DA0()->GetObject_5EA420(
-                g_751a28.cands_18[g_751a28.order_d01c[n]].id_0);
+                g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].id_0);
             if (!o)
                 continue;
             g->f10 = 0;
             if (sub_4A7CC0(leader, o, leader->Pos_23C(), o->Pos_23C(), best, 0, -1, -1,
-                           g_751a28.count_e020, g_751a28.recs_e01c, g->pad_04) == 1) {
-                *found = g_751a28.cands_18[g_751a28.order_d01c[n]].f1c;
+                           g_find_cands_751a28.count_e020, g_find_cands_751a28.recs_e01c, g->pad_04) == 1) {
+                *found = g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].f1c;
                 *ok = 0;
                 Clr568DA0(&g->flags_1a0, 6);
                 g->f254 = 0;
-                recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4].f10++;
-                return &recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4];
+                recs_2bc[g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].id_4].f10++;
+                return &recs_2bc[g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].id_4];
             }
             g->f10 = 0;
             if (boat == 1) {
@@ -1204,7 +1204,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                 tile.z = (int)o->z_40;
                 TArrPath path(-1);
                 if (leader->Path_1CC(tile, best, o->id_4, 0, 1, 0x16, 0x17, -1, -1, &path) == 1) {
-                    *found = g_751a28.cands_18[g_751a28.order_d01c[n]].f1c;
+                    *found = g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].f1c;
                     *ok = 1;
                     if (*found) {
                         float lx, ly;
@@ -1216,12 +1216,12 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                     }
                     Clr568DA0(&g->flags_1a0, 6);
                     g->f254 = 0;
-                    recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4].f10++;
-                    return &recs_2bc[g_751a28.cands_18[g_751a28.order_d01c[n]].id_4];
+                    recs_2bc[g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].id_4].f10++;
+                    return &recs_2bc[g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].id_4];
                 }
             }
             Ids568DA0 ids;
-            if (g_751a28.cands_18[g_751a28.order_d01c[n]].f1c == 1
+            if (g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].f1c == 1
                 && leader->Path_1C8(o->id_4, best, 0, o->info_c->player_id, 0x1b, &ids) == 1) {
                 g->f138 = 0;
                 for (int m = 0; m < ids.count; m++) {
@@ -1232,7 +1232,7 @@ Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigne
                     }
                 }
                 g->Add_5716C0(o->id_4);
-                *found = g_751a28.cands_18[g_751a28.order_d01c[n]].f1c;
+                *found = g_find_cands_751a28.cands_18[g_find_cands_751a28.order_d01c[n]].f1c;
                 *ok = 0;
                 Clr568DA0(&g->flags_1a0, 6);
                 g->f254 = 0;
@@ -1292,13 +1292,13 @@ void S569C00::Reset_569C00()
 MATCH_FUNC(0x569C40)
 void Free_569C40()
 {
-    if (g_751a18.data) {
-        free_5F90B0(g_751a18.data);
-        g_751a18.data = 0;
+    if (g_find_list_751a18.data) {
+        free_5F90B0(g_find_list_751a18.data);
+        g_find_list_751a18.data = 0;
     }
-    g_751a18.count = 0;
-    g_751a18.limit = 0;
-    g_751a18.cap = 0;
+    g_find_list_751a18.count = 0;
+    g_find_list_751a18.limit = 0;
+    g_find_list_751a18.cap = 0;
 }
 
 // 0x569C70 — empty static helper of this TU (bare ret, no code/data refs;

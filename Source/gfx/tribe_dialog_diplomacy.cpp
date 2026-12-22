@@ -527,7 +527,7 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
     if (who && code == 1) {
         if (who == btn_994) {
             sim = (TRIBE_Command*)g_game_6645c4->world_41C->sim_68;
-            if (g_6542c0) {
+            if (g_commands_enabled_6542c0) {
                 unsigned char cheat = ((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD430();
                 if (btn_990->GetState_4AF9F0() != cheat)
                     sim->Send103Sub5_58DE30(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c,
@@ -540,7 +540,7 @@ int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id
                         st = 0;
                     else
                         st = stance_930[k + 1]->GetState_4AF9F0() == 1 ? 1 : 3;
-                    if (g_6542c0) {
+                    if (g_commands_enabled_6542c0) {
                         if (((T449290Player*)g_game_6645c4->CurrentPlayer_41F840())->M_4AD440(i) != st)
                             sim->SendStance_58DE90(g_game_6645c4->CurrentPlayer_41F840()->player_id_9c, i,
                                           (unsigned char)st);

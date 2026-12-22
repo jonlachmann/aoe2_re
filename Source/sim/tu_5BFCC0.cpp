@@ -19,7 +19,7 @@ S5BFCC0* S5BFCC0::Init_5BFCC0(T5BFCC0Owner* owner)
     accum_20 = 0;
     flag_04 = 0;
     Init_5C0000();
-    g_65dcf8 = 1.6;
+    g_scenario_version_65dcf8 = 1.6;
     return this;
 }
 
@@ -63,8 +63,8 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     accum_20 = 0;
     flag_04 = 0;
     Init_5C0000();
-    sub_4BE980(fd, &g_65dcf8, 8);
-    if (g_65dcf8 >= 1.5)
+    sub_4BE980(fd, &g_scenario_version_65dcf8, 8);
+    if (g_scenario_version_65dcf8 >= 1.5)
         sub_4BE980(fd, &flag_04, 1);
     sub_4BE980(fd, &count_18, 4);
     if (count_18 >= 1) {
@@ -75,7 +75,7 @@ S5BFCC0* S5BFCC0::Load_5BFD10(int fd, T5BFCC0Owner* owner)
     int i;
     for (i = 0; i < count_18; i++)
         items_10[i] = new Trig_5BEF80(fd, this);
-    if (g_65dcf8 >= 1.4) {
+    if (g_scenario_version_65dcf8 >= 1.4) {
         for (i = 0; i < count_18; i++)
             sub_4BE980(fd, &order_14[i], 4);
     } else {
@@ -111,8 +111,8 @@ extern void __cdecl sub_4BEBD0(int fd, void* p, int n);    // write
 MATCH_FUNC(0x5BFF00)
 void S5BFCC0::Save_5BFF00(int fd)
 {
-    g_65dcf8 = 1.6;
-    sub_4BEBD0(fd, &g_65dcf8, 8);
+    g_scenario_version_65dcf8 = 1.6;
+    sub_4BEBD0(fd, &g_scenario_version_65dcf8, 8);
     sub_4BEBD0(fd, &flag_04, 1);
     sub_4BEBD0(fd, &count_18, 4);
     int i;

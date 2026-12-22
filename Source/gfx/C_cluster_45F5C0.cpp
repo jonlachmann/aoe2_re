@@ -40,11 +40,11 @@ struct T45F6F0Rgb { int rg; int b; };
 extern int g_75ff1c;
 extern int g_75ff20;
 extern int g_75ff24;
-extern T45F6F0Rgb g_66c1b0[0x100];   // (r << 16 | g, b) per entry
-extern int g_66bdb0[0x100];          // RGB555 per entry
-extern int g_772238;                 // nonzero: rebuild the remap tables
-extern unsigned char** g_771600;     // 9 remap tables indexed by RGB555
-extern unsigned char g_771604[9][0x100];
+extern T45F6F0Rgb g_pal_rgb_66c1b0[0x100];   // (r << 16 | g, b) per entry
+extern int g_pal_rgb555_66bdb0[0x100];          // RGB555 per entry
+extern int g_remap_dirty_772238;                 // nonzero: rebuild the remap tables
+extern unsigned char** g_icm_tables_771600;     // 9 remap tables indexed by RGB555
+extern unsigned char g_icm_palette_771604[9][0x100];
 
 typedef void (__stdcall *T45F6F0Slot18)(void* self, int flags, int start,
                                         int count, PaletteEntry* entries);
@@ -65,15 +65,15 @@ void TDrawSystem::Hook_45F6F0(int start, int count, PaletteEntry* pal)
         pal_entries_b8[i] = pal[i - start];
     for (i = start; i < start + count; i++)
     {
-        g_66c1b0[i].rg = (pal[i - start].peRed << 16) | pal[i - start].peGreen;
-        g_66c1b0[i].b = pal[i - start].peBlue;
+        g_pal_rgb_66c1b0[i].rg = (pal[i - start].peRed << 16) | pal[i - start].peGreen;
+        g_pal_rgb_66c1b0[i].b = pal[i - start].peBlue;
         int c = ((pal[i - start].peRed >> 3) << 10) | ((pal[i - start].peGreen >> 3) << 5) | (pal[i - start].peBlue >> 3);
-        g_66bdb0[i] = c;
-        if (g_772238)
+        g_pal_rgb555_66bdb0[i] = c;
+        if (g_remap_dirty_772238)
         {
             for (int j = 0; j < 9; j++)
                 for (int k = 0; k < 0x100; k++)
-                    g_771604[j][i] = g_771600[j][g_66bdb0[i]];
+                    g_icm_palette_771604[j][i] = g_icm_tables_771600[j][g_pal_rgb555_66bdb0[i]];
         }
     }
     if (draw_type_3c != 1 && palette_24 != 0)

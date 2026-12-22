@@ -117,7 +117,7 @@ public:
 // as a stdcall free function; the main view calls both as thiscall members.
 #include "types/sim/C_cluster_5247B0.h"
 #include "engine-late/C_vt62D238.hpp"   // folded: G68A0Map
-#include "engine-late/C_view.hpp"   // ViewHitOut, g_771f08
+#include "engine-late/C_view.hpp"   // ViewHitOut, g_view_hits_771f08
 
 // 0x5C56B0 — main view command click (callers 0x5C55D0/0x5C5640 pass code 1):
 // in game modes 4..7 (and 0x41F660 clear), by the app screen +0x1DC: issue the
@@ -134,7 +134,7 @@ public:
 // the `special:` tail needs them in scope). Case 0xC exists (inner jump table
 // starts at 0xC).
 #ifndef MATCHED_NATIVE
-extern int g_740680;
+extern int g_game_sound_id_740680;
 #include "app/C_vt61CE24.hpp"
 #include "game/C_global_66451C.hpp"
 // WIP: 361 instructions differ (was 371; permute: temp tmp1=pick.x kept for gain (Cmd takes args by value), duplicated merged case 0xc body, paren remove obj->f36 & 1). Left: register/scheduling differences.
@@ -144,7 +144,7 @@ extern int g_740680;
 // pushes ebp,ebp and jumps into the shared sound-3 tail (0x5C64A6). Writing it as the
 // else-arm loses the ebp zero register (536). Removing the tmp1 temp costs 9.
 // logic-check 2026-12-16: imms 0/2, calls 116/118 = codegen: 0x28 is frame size (orig 0x20), 0xD is table data past the end; the `0x4222C0(3,..) + app slot +0x10; return 1` error tail is shared in the original (push ebp x2; jmp), inlined once more in ours
-// 2026-12-21 (wave 3): the hit level is read once into an int (`int lv = g_771f08[i].level`):
+// 2026-12-21 (wave 3): the hit level is read once into an int (`int lv = g_view_hits_771f08[i].level`):
 // the original's `movsx eax,word ptr [..]; cmp eax,1; je; cmp eax,2` (ours compared the short
 // twice, `cmp ax,1`), 225 -> 218.
 // 2026-12-21 (wave 5, 218 -> 201): unlisted modes `default: return 0;` and a `return 1` after the
@@ -174,7 +174,7 @@ struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
 // 0x5C68A0 — slot 68 (overlay draw): the RGE_View 0x5D5210, then the building
 // placement preview: for the type being placed (app +0x424, a building, master
 // type 0x50) under the mouse, adjust/test the tile (slots 10/9), set the cursor
-// (g_74079c: 5 = blocked, else 9 | facing<<4), centre on its footprint
+// (g_shape_draw_flags_74079c: 5 = blocked, else 9 | facing<<4), centre on its footprint
 // (0x47AAE0) and draw each annex (+0x1D0 ids, +0x1D8/+0x1E8 tile offsets) with
 // its slot 14. The `float a/b` partial sums stop VC6 factoring w*(dx+dy); the
 // second loop indexes t->annex_1d0 directly (Scripts/permute.py), which keeps
@@ -1041,12 +1041,12 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     if (cnt > 0) {
                         int selId = world_10c->f1a4->id_04;
                         for (int i = 0; i < cnt; i++) {
-                            int id = g_771f08[i].id;
+                            int id = g_view_hits_771f08[i].id;
                             RGE_Action_Object* o = map_108->GetObject_5EA420(id);
                             if (o && ((RGE_Master_Combat_Object*)o->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->host_1c4)
                                 id = ((TRIBE_Building_Object*)o)->host_1c4->id_04;
                             if (id == selId) {
-                                int lv = g_771f08[i].level;
+                                int lv = g_view_hits_771f08[i].level;
                                 if (lv == 1 || lv == 2)
                                     obj = world_10c->f1a4;
                                 break;
@@ -1068,9 +1068,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                         }
                         ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, -1, pick.x, pick.y);
                         Mark_5E2760(0xb91, pick.x, pick.y, 0, -1, 1);
-                        if (g_740680) {
-                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_740680, pick.x, pick.y, -1.0f);
-                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_740680, 1);
+                        if (g_game_sound_id_740680) {
+                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_game_sound_id_740680, pick.x, pick.y, -1.0f);
+                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 1);
                         }
                     common:
                         g_game_6645c4->PlaySound_4222C0(0x1a, 0, 0);
@@ -1087,10 +1087,10 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     } else {
                         ((G7840Cmd*)map_108->sim_68)->SendGatherPoint_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
                         Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
-                        if (g_740680) {
-                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_740680, obj->world_x_38, obj->world_y_3c,
+                        if (g_game_sound_id_740680) {
+                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_game_sound_id_740680, obj->world_x_38, obj->world_y_3c,
                                                            obj->world_z_40);
-                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_740680, 1);
+                            ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_game_sound_id_740680, 1);
                         }
                     }
                     goto common;
@@ -1209,16 +1209,16 @@ void C_vt62C7CC::Draw_5C68A0()
     int b2c, b30;
     t->Bounds_47AAE0(map_108, pick.x, pick.y, &b10, &b1a, &b18, &b12, &b2c, &b16, &b14, &b30);
     short ok = t->Slot9(g_game_6645c4->CurrentPlayer_41F840(), pick.x, pick.y, 0, 1, t->f6c, 0, 1, 1, 1, 0, 0);
-    g_74079c = 1;
+    g_shape_draw_flags_74079c = 1;
     if (!ok)
-        g_74079c = 5;
+        g_shape_draw_flags_74079c = 5;
     else {
         unsigned int v = (map_108->world_time_10 >> 7) & 7;
         if (v < 4)
             v += 0x24;
         else
             v = 0x2c - v;
-        g_74079c = (v << 4) | 9;
+        g_shape_draw_flags_74079c = (v << 4) | 9;
     }
     sx += (b10 - (short)b2c) / 2 + b2c;
     sy += (b12 - (short)b30) / 2 + b30;
@@ -1234,10 +1234,10 @@ void C_vt62C7CC::Draw_5C68A0()
         int h = tile_h_11a;
         float b = -h * t->annex_dx_1d8[i];
         int y = (int)(b + h * t->annex_dy_1e8[i] + (short)sy);
-        g_7407a0 = (short)y;
+        g_shape_draw_key_7407a0 = (short)y;
         at->Slot14(area_20, x, y, ((G68A0Player*)g_game_6645c4->CurrentPlayer_41F840())->f158, 0, 0, 0, 0);
     }
-    g_74079c = 0;
+    g_shape_draw_flags_74079c = 0;
 }
 
 // 0x5C6BD0 — C_vt62C7CC (main view) draw: the main-game-view draw 0x5E0FC0,
@@ -1397,30 +1397,30 @@ int C_vt62C7CC::Ghost_5C7220(int tx, int ty, G68A0Type* t, int frame)
         y = ty + 0.5f;
         t->Bounds_47AAE0(map_108, x, y, &b10, &b1a, &b18, &b12, &b2c, &b16, &b14, &b30);
         if (!t->Slot9(world_10c, x, y, 0, 1, t->f6c, 0, 1, 1, 1, 0, 0))
-            g_74079c = 5;
+            g_shape_draw_flags_74079c = 5;
         else {
             unsigned int v = (map_108->world_time_10 >> 7) & 7;
             if (v < 4)
                 v += 0x24;
             else
                 v = 0x2c - v;
-            g_74079c = (v << 4) | 9;
+            g_shape_draw_flags_74079c = (v << 4) | 9;
         }
         if (t->master_18) {
             sx += (b10 - (short)b2c) / 2 + b2c;
             sy += (b12 - (short)b30) / 2 + b30;
-            g_7407a0 = (short)sy;
+            g_shape_draw_key_7407a0 = (short)sy;
             t->Slot14(area_20, sx, sy, ((G68A0Player*)g_game_6645c4->CurrentPlayer_41F840())->f158, frame + 1, 0, 0, 0);
         }
     }
-    g_74079c = 0;
+    g_shape_draw_flags_74079c = 0;
     return 1;
 }
 
 MATCH_FUNC(0x5C73C0)
 char C_vt62C7CC::Place_5C73C0(int x, int y, int force)
 {
-    if (g_6542c0) {
+    if (g_commands_enabled_6542c0) {
         if (g_game_6645c4->field_1DC != 7)
             return Click_5E1070(x, y, 1);
         G62C7CCPick pick;
@@ -1462,7 +1462,7 @@ MATCH_FUNC(0x5C7570)
 int C_vt62C7CC::Wall_5C7570(int x0, int y0, int x1, int y1, int reset)
 {
     int result = 0;
-    if (!g_6542c0)
+    if (!g_commands_enabled_6542c0)
         return 0;
     short id = g_game_6645c4->field_424;
     if (g_game_6645c4->gameMode_1D8 == 7) {
@@ -1540,7 +1540,7 @@ MATCH_FUNC(0x5C7840)
 int C_vt62C7CC::Click_5C7840(int x, int y)
 {
     ClearMarks_5E2850();
-    if (!g_6542c0) {
+    if (!g_commands_enabled_6542c0) {
         g_game_6645c4->slot_004(0, 0);
         return 0;
     }
@@ -1579,11 +1579,11 @@ int C_vt62C7CC::Hits_5C7A00(int x, int y, int lo, int hi, int slop, int max_leve
     if (n < 64) {
         G7AB0Obj* o = FindNear_5C7AB0(x, y);
         if (o) {
-            g_771f08[n].id = o->id_4;
-            g_771f08[n].level = 4;
-            g_771f08[n].prio = 10;
-            g_771f08[n].s8 = 0;
-            g_771f08[n].sa = 0;
+            g_view_hits_771f08[n].id = o->id_4;
+            g_view_hits_771f08[n].level = 4;
+            g_view_hits_771f08[n].prio = 10;
+            g_view_hits_771f08[n].s8 = 0;
+            g_view_hits_771f08[n].sa = 0;
             n++;
         }
     }

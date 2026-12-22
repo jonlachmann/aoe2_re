@@ -39,8 +39,8 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 // 0x440F70 — stdcall: the log-format table for flag (0x6514FC set / 0x6514E4
 // clear) passed to the 0x4378C0 logger by the probe members above.
-extern int g_6514FC;
-extern int g_6514E4;
+extern int g_str_is_now_active_6514FC;
+extern int g_str_has_been_deactivated_6514E4;
 
 // 0x440A90 — constructor body of the 0xCEC logging/device object (vtable
 // 0x61E948). It clears the +0x04/+0x10/+0x1C/+0x20/+0x24/+0x28/+0x2C scalars and
@@ -211,20 +211,20 @@ void TDebugLog::Open_440D40(char* a1, int a2)
                 if (i == 1)
                     sub_5FCE14(probe_path, "%s%s%s.txt",
                                g_str_c_651164, v4,
-                               g_66955C);
+                               g_log_name_66955C);
                 else
                     sub_5FCE14(probe_path, "%s%s%s%.2d.txt",
                                g_str_c_651164, v4,
-                               g_66955C, i - 1);
+                               g_log_name_66955C, i - 1);
             }
             else
             {
                 if (i == 1)
                     sub_5FCE14(probe_path, "%s%s.txt", v4,
-                               g_66955C);
+                               g_log_name_66955C);
                 else
                     sub_5FCE14(probe_path, "%s%s%.2d.txt", v4,
-                               g_66955C, i - 1);
+                               g_log_name_66955C, i - 1);
             }
             void* p = fopen_5FCE01(probe_path, g_str_wt_651488);
             file_ce8 = p;
@@ -285,5 +285,5 @@ void TDebugLog::Close_440F00()
 MATCH_FUNC(0x440F70)
 extern "C" int* __stdcall sub_440F70(int flag)
 {
-    return flag ? &g_6514FC : &g_6514E4;
+    return flag ? &g_str_is_now_active_6514FC : &g_str_has_been_deactivated_6514E4;
 }

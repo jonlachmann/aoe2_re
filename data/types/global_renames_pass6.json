@@ -816,6 +816,14 @@
   "why": ".rdata float constant 2"
  },
  {
+  "addr": "0x61D804",
+  "old": [
+   "g_61D804"
+  ],
+  "new": "g_path_flag_bit1_61D804",
+  "why": ".rdata 2, masked with the path's flags_20 (UnitAIModule::PathHasFlags_419960)"
+ },
+ {
   "addr": "0x61D880",
   "old": [
    "g_61D880"
@@ -952,12 +960,84 @@
   "why": ".rdata float constant 0.001"
  },
  {
+  "addr": "0x61E1E0",
+  "old": [
+   "g_61E1E0"
+  ],
+  "new": "g_cmdlog_version_61E1E0",
+  "why": ".rdata int 500, the 4 bytes TCommandLog::WriteHeader_423AE0 writes first"
+ },
+ {
   "addr": "0x61E690",
   "old": [
    "g_61e690"
   ],
   "new": "g_flt_6_61e690",
   "why": ".rdata float constant 6"
+ },
+ {
+  "addr": "0x620958",
+  "old": [
+   "g_620958"
+  ],
+  "new": "g_group_bit_masks_620958",
+  "why": ".rdata (1 << i) table [32], RGE_Unit_Group mask_AC / flags_FC bit tests"
+ },
+ {
+  "addr": "0x620960",
+  "old": [
+   "g_620960"
+  ],
+  "new": "g_group_flag_bit2_620960",
+  "why": ".rdata 4, RGE_Unit_Group flags_FC bit"
+ },
+ {
+  "addr": "0x620964",
+  "old": [
+   "g_620964"
+  ],
+  "new": "g_group_flag_bit3_620964",
+  "why": ".rdata 8, RGE_Unit_Group flags_FC bit"
+ },
+ {
+  "addr": "0x620968",
+  "old": [
+   "g_620968"
+  ],
+  "new": "g_group_flag_bit4_620968",
+  "why": ".rdata 16, RGE_Unit_Group flags_FC bit"
+ },
+ {
+  "addr": "0x62096C",
+  "old": [
+   "g_62096c"
+  ],
+  "new": "g_group_flag_bit5_62096c",
+  "why": ".rdata 32, RGE_Unit_Group flags_FC bit (set by Disband_46BF90, tested by IsIdle_46E810)"
+ },
+ {
+  "addr": "0x620970",
+  "old": [
+   "g_620970"
+  ],
+  "new": "g_group_flag_bit6_620970",
+  "why": ".rdata 64, RGE_Unit_Group flags_FC bit"
+ },
+ {
+  "addr": "0x620978",
+  "old": [
+   "g_620978"
+  ],
+  "new": "g_group_flag_bit8_620978",
+  "why": ".rdata 256, RGE_Unit_Group flags_FC bit"
+ },
+ {
+  "addr": "0x620980",
+  "old": [
+   "g_620980"
+  ],
+  "new": "g_group_flag_bit10_620980",
+  "why": ".rdata 1024, RGE_Unit_Group flags_FC bit (GoNearest_46D390)"
  },
  {
   "addr": "0x6209D8",
@@ -1048,6 +1128,102 @@
   "why": ".rdata float constant 9.9999997e-06"
  },
  {
+  "addr": "0x621310",
+  "old": [
+   "g_621310"
+  ],
+  "new": "g_master_info_900_621310",
+  "why": ".rdata dword copied to the master info +0x900 by 0x47AE20"
+ },
+ {
+  "addr": "0x621314",
+  "old": [
+   "g_621314"
+  ],
+  "new": "g_master_info_904_621314",
+  "why": ".rdata dword copied to the master info +0x904 by 0x47AE20"
+ },
+ {
+  "addr": "0x621318",
+  "old": [
+   "g_621318"
+  ],
+  "new": "g_master_info_908_621318",
+  "why": ".rdata dword copied to the master info +0x908 by 0x47AE20"
+ },
+ {
+  "addr": "0x62131C",
+  "old": [
+   "g_62131c"
+  ],
+  "new": "g_master_info_90c_62131c",
+  "why": ".rdata dword copied to the master info +0x90C by 0x47AE20"
+ },
+ {
+  "addr": "0x621320",
+  "old": [
+   "g_621320"
+  ],
+  "new": "g_master_info_910_621320",
+  "why": ".rdata dword copied to the master info +0x910 by 0x47AE20"
+ },
+ {
+  "addr": "0x621324",
+  "old": [
+   "g_621324"
+  ],
+  "new": "g_master_info_914_621324",
+  "why": ".rdata dword copied to the master info +0x914 by 0x47AE20"
+ },
+ {
+  "addr": "0x621328",
+  "old": [
+   "g_621328"
+  ],
+  "new": "g_master_info_918_621328",
+  "why": ".rdata dword copied to the master info +0x918 by 0x47AE20"
+ },
+ {
+  "addr": "0x62132C",
+  "old": [
+   "g_62132c"
+  ],
+  "new": "g_master_info_91c_62132c",
+  "why": ".rdata dword copied to the master info +0x91C by 0x47AE20"
+ },
+ {
+  "addr": "0x621330",
+  "old": [
+   "g_621330"
+  ],
+  "new": "g_master_info_920_621330",
+  "why": ".rdata dword copied to the master info +0x920 by 0x47AE20"
+ },
+ {
+  "addr": "0x621334",
+  "old": [
+   "g_621334"
+  ],
+  "new": "g_master_info_924_621334",
+  "why": ".rdata dword copied to the master info +0x924 by 0x47AE20"
+ },
+ {
+  "addr": "0x621338",
+  "old": [
+   "g_621338"
+  ],
+  "new": "g_master_info_928_621338",
+  "why": ".rdata dword copied to the master info +0x928 by 0x47AE20"
+ },
+ {
+  "addr": "0x62133C",
+  "old": [
+   "g_62133c"
+  ],
+  "new": "g_master_info_92c_62133c",
+  "why": ".rdata dword copied to the master info +0x92C by 0x47AE20"
+ },
+ {
   "addr": "0x621400",
   "old": [
    "g_621400"
@@ -1070,6 +1246,54 @@
   ],
   "new": "g_flt_1_1_621494",
   "why": ".rdata float constant 1.1"
+ },
+ {
+  "addr": "0x62187C",
+  "old": [
+   "g_62187c"
+  ],
+  "new": "g_order_category_bit0_62187c",
+  "why": ".rdata 1, order category bit (path / order flags_30, RGE_Unit_Group::M_488930)"
+ },
+ {
+  "addr": "0x621880",
+  "old": [
+   "g_621880"
+  ],
+  "new": "g_order_category_bit1_621880",
+  "why": ".rdata 2, order category bit"
+ },
+ {
+  "addr": "0x621884",
+  "old": [
+   "g_621884"
+  ],
+  "new": "g_order_category_bit2_621884",
+  "why": ".rdata 4, order category bit"
+ },
+ {
+  "addr": "0x6219A8",
+  "old": [
+   "g_6219a8"
+  ],
+  "new": "g_path_category_bit0_6219a8",
+  "why": ".rdata 1, path flags_20 / categoryMask_30 bit (RGE_Action_Object::SetPath_48EAE0, FollowPath_48F990)"
+ },
+ {
+  "addr": "0x6219AC",
+  "old": [
+   "g_6219ac"
+  ],
+  "new": "g_path_category_bit1_6219ac",
+  "why": ".rdata 2, path flags_20 / categoryMask_30 bit"
+ },
+ {
+  "addr": "0x6219B0",
+  "old": [
+   "g_6219b0"
+  ],
+  "new": "g_path_category_bit2_6219b0",
+  "why": ".rdata 4, path categoryMask_30 bit (FollowPath_48F990)"
  },
  {
   "addr": "0x621D30",
@@ -1104,12 +1328,52 @@
   "why": ".rdata float constant 9.9999997e-05"
  },
  {
+  "addr": "0x621DDC",
+  "old": [
+   "g_621ddc"
+  ],
+  "new": "g_view_scale_621ddc",
+  "why": ".rdata float[3] (0.7071..), the view scale x, y, z copied into g_653290 by 0x4927D0"
+ },
+ {
+  "addr": "0x621DE8",
+  "old": [
+   "g_621de8"
+  ],
+  "new": "g_trace_offsets_621de8",
+  "why": ".rdata Pt2[4], neighbour offsets Path_496480_Sys::Trace_497620 adds (x 0.001)"
+ },
+ {
   "addr": "0x621E08",
   "old": [
    "g_621e08"
   ],
   "new": "g_flt_0_5_621e08",
   "why": ".rdata float constant 0.5"
+ },
+ {
+  "addr": "0x6221BC",
+  "old": [
+   "g_6221bc"
+  ],
+  "new": "g_category_bit_masks_6221bc",
+  "why": ".rdata (1 << i) table [32], categoryMask_30 / flags_20 bits (C_cluster_4A6990::SetCategory_4A6B90)"
+ },
+ {
+  "addr": "0x6221C0",
+  "old": [
+   "g_6221c0"
+  ],
+  "new": "g_ptlist_flag_bit1_6221c0",
+  "why": ".rdata 2, TPtList_4A6E60 flags_20 bit"
+ },
+ {
+  "addr": "0x6221C4",
+  "old": [
+   "g_6221c4"
+  ],
+  "new": "g_ptlist_flag_bit2_6221c4",
+  "why": ".rdata 4, TPtList_4A6E60 flags_20 bit"
  },
  {
   "addr": "0x622358",
@@ -1264,6 +1528,38 @@
   "why": ".rdata float constant 50"
  },
  {
+  "addr": "0x6298CC",
+  "old": [
+   "g_6298cc"
+  ],
+  "new": "g_ai_bit_masks_6298cc",
+  "why": ".rdata (1 << i) table [32], AI group flags bits (0x568DA0)"
+ },
+ {
+  "addr": "0x629BB8",
+  "old": [
+   "g_629bb8"
+  ],
+  "new": "g_ai_group_bit_masks_629bb8",
+  "why": ".rdata (1 << i) table [32], TacticalAIGroup flags_1a0 bits"
+ },
+ {
+  "addr": "0x629CF8",
+  "old": [
+   "g_629cf8"
+  ],
+  "new": "g_ai_group_ready_flag_629cf8",
+  "why": ".rdata 1, TacticalAIGroup flags_1a0 ready bit (TribeTacticalAIModule::Groups_5787C0)"
+ },
+ {
+  "addr": "0x629D04",
+  "old": [
+   "g_629d04"
+  ],
+  "new": "g_ai_group_busy_flag_629d04",
+  "why": ".rdata 8, TacticalAIGroup flags_1a0 busy bit (Regroup / Assign / Fill stop on it)"
+ },
+ {
   "addr": "0x629D80",
   "old": [
    "g_629d80"
@@ -1288,6 +1584,54 @@
   "why": ".rdata float constant 8"
  },
  {
+  "addr": "0x62AADC",
+  "old": [
+   "g_62aadc"
+  ],
+  "new": "g_flt_400_62aadc",
+  "why": ".rdata float constant 400 (read as float by TRIBE_Command::Do67_58BA90)"
+ },
+ {
+  "addr": "0x62B570",
+  "old": [
+   "g_62B570"
+  ],
+  "new": "g_flt_40_62B570",
+  "why": ".rdata float constant 40 (copied to TRIBE_Player +0x1C9C)"
+ },
+ {
+  "addr": "0x62C984",
+  "old": [
+   "g_62c984"
+  ],
+  "new": "g_flt_1_62c984",
+  "why": ".rdata float constant 1 (TRIBE_World rate_218[0])"
+ },
+ {
+  "addr": "0x62C988",
+  "old": [
+   "g_62c988"
+  ],
+  "new": "g_flt_0_01_62c988",
+  "why": ".rdata float constant 0.01 (TRIBE_World rate_218[3])"
+ },
+ {
+  "addr": "0x62C98C",
+  "old": [
+   "g_62c98c"
+  ],
+  "new": "g_flt_0_2_62c98c",
+  "why": ".rdata float constant 0.2 (TRIBE_World rate_218[1])"
+ },
+ {
+  "addr": "0x62C990",
+  "old": [
+   "g_62c990"
+  ],
+  "new": "g_flt_99_99_62c990",
+  "why": ".rdata float constant 99.99 (TRIBE_World rate_218[2])"
+ },
+ {
   "addr": "0x62C9A0",
   "old": [
    "g_62c9a0"
@@ -1304,6 +1648,22 @@
   "why": ".rdata float constant 0.2 (read as float)"
  },
  {
+  "addr": "0x62C9A8",
+  "old": [
+   "g_62c9a8"
+  ],
+  "new": "g_flt_0_03_62c9a8",
+  "why": ".rdata float constant 0.03"
+ },
+ {
+  "addr": "0x62C9AC",
+  "old": [
+   "g_62c9ac"
+  ],
+  "new": "g_flt_0_03_62c9ac",
+  "why": ".rdata float constant 0.03"
+ },
+ {
   "addr": "0x62C9B0",
   "old": [
    "g_62c9b0"
@@ -1312,11 +1672,3611 @@
   "why": ".rdata float constant 0.029999999"
  },
  {
+  "addr": "0x62C9BC",
+  "old": [
+   "g_62c9bc"
+  ],
+  "new": "g_flt_1_62c9bc",
+  "why": ".rdata float constant 1 (TRIBE_World rate_218[4])"
+ },
+ {
+  "addr": "0x62C9C0",
+  "old": [
+   "g_62c9c0"
+  ],
+  "new": "g_flt_1_62c9c0",
+  "why": ".rdata float constant 1 (TRIBE_World rate_218[5])"
+ },
+ {
+  "addr": "0x62C9C4",
+  "old": [
+   "g_62c9c4"
+  ],
+  "new": "g_flt_1_3_62c9c4",
+  "why": ".rdata float constant 1.3 (TRIBE_World rate_218[6])"
+ },
+ {
   "addr": "0x62C9C8",
   "old": [
    "g_62c9c8"
   ],
   "new": "g_flt_1_62c9c8",
   "why": ".rdata float constant 1"
+ },
+ {
+  "addr": "0x62E378",
+  "old": [
+   "g_62E378"
+  ],
+  "new": "g_IID_IDirectPlay4A_62E378",
+  "why": ".rdata GUID {0AB1C530-4745-11D1-A7A1-0000F803ABFC} = IID_IDirectPlay4A (QueryInterface arg)"
+ },
+ {
+  "addr": "0x62E378",
+  "old": [
+   "g_62e378"
+  ],
+  "new": "g_IID_IDirectPlay4A_62e378",
+  "why": ".rdata GUID {0AB1C530-4745-11D1-A7A1-0000F803ABFC} = IID_IDirectPlay4A (QueryInterface arg)"
+ },
+ {
+  "addr": "0x62E398",
+  "old": [
+   "g_62E398"
+  ],
+  "new": "g_CLSID_DirectPlay_62E398",
+  "why": ".rdata GUID {D1EB6D20-8923-11D0-9D97-00A0C90A43CB} = CLSID_DirectPlay (CoCreateInstance arg)"
+ },
+ {
+  "addr": "0x62E3A8",
+  "old": [
+   "g_62e3a8"
+  ],
+  "new": "g_DPSPGUID_IPX_62e3a8",
+  "why": ".rdata GUID {685BC400-9D2C-11CF-A9CD-00AA006886E3} = DPSPGUID_IPX (compared with the selected service)"
+ },
+ {
+  "addr": "0x62E3B8",
+  "old": [
+   "g_62e3b8"
+  ],
+  "new": "g_DPSPGUID_TCPIP_62e3b8",
+  "why": ".rdata GUID {36E95EE0-8577-11CF-960C-0080C7534E82} = DPSPGUID_TCPIP"
+ },
+ {
+  "addr": "0x62E3D8",
+  "old": [
+   "g_62e3d8"
+  ],
+  "new": "g_DPSPGUID_MODEM_62e3d8",
+  "why": ".rdata GUID {44EAA760-CB68-11CF-9C4E-00A0C905425E} = DPSPGUID_MODEM"
+ },
+ {
+  "addr": "0x62E3E8",
+  "old": [
+   "g_62E3E8"
+  ],
+  "new": "g_IID_IDirectPlay_62E3E8",
+  "why": ".rdata GUID {5454E9A0-DB65-11CE-921C-00AA006C4972} = IID_IDirectPlay (QueryInterface arg)"
+ },
+ {
+  "addr": "0x62E428",
+  "old": [
+   "g_62E428"
+  ],
+  "new": "g_IID_IDirectPlayLobby2A_62E428",
+  "why": ".rdata GUID {1BB4AF80-A303-11D0-9C4F-00A0C905425E} = IID_IDirectPlayLobby2A"
+ },
+ {
+  "addr": "0x62E448",
+  "old": [
+   "g_62E448"
+  ],
+  "new": "g_IID_IDirectPlayLobby3A_62E448",
+  "why": ".rdata GUID {2DB72491-652C-11D1-A7A8-0000F803ABFC} = IID_IDirectPlayLobby3A"
+ },
+ {
+  "addr": "0x62E518",
+  "old": [
+   "g_62E518"
+  ],
+  "new": "g_DPAID_INet_62E518",
+  "why": ".rdata GUID {C4A54DA0-E0AF-11CF-9C4E-00A0C905425E} = DPAID_INet (CreateAddress data type)"
+ },
+ {
+  "addr": "0x62ECF8",
+  "old": [
+   "g_62ecf8"
+  ],
+  "new": "g_xa_getbits_masks_62ecf8",
+  "why": ".rdata unsigned[] masks XaGetBits_5F32C0 ands the read bits with (indexed by n)"
+ },
+ {
+  "addr": "0x62FD60",
+  "old": [
+   "g_62fd60"
+  ],
+  "new": "g_xa_ulaw_table_62fd60",
+  "why": ".rdata byte table XaToULaw_5F3F10 maps samples / 32 through"
+ },
+ {
+  "addr": "0x630E20",
+  "old": [
+   "g_630e20"
+  ],
+  "new": "g_xa_bitrate_table_630e20",
+  "why": ".rdata int[][16] indexed by MPEG id / layer / bitrate index (XaHeaderInfo_5F3E20 bitrate, frame sizes)"
+ },
+ {
+  "addr": "0x630FA0",
+  "old": [
+   "g_630fa0"
+  ],
+  "new": "g_xa_samplerate_table_630fa0",
+  "why": ".rdata int[][4] (22050, ...) indexed by MPEG id / rate index (XaHeaderInfo_5F3E20 rate)"
+ },
+ {
+  "addr": "0x630FD0",
+  "old": [
+   "g_630fd0"
+  ],
+  "new": "g_xa_synth_window_630fd0",
+  "why": ".rdata float[] synthesis window (XaSynthOut_5F4280)"
+ },
+ {
+  "addr": "0x631850",
+  "old": [
+   "g_631850"
+  ],
+  "new": "g_xa_scalefactors_631850",
+  "why": ".rdata float[] (2.0, ...) indexed by a 6-bit scalefactor index (0x5F5C60)"
+ },
+ {
+  "addr": "0x631950",
+  "old": [
+   "g_631950"
+  ],
+  "new": "g_xa_dequant_c_631950",
+  "why": ".rdata float[] dequantisation factor per allocation (XaL1ReadSamples_5F8B00 multiplies)"
+ },
+ {
+  "addr": "0x631990",
+  "old": [
+   "g_631990"
+  ],
+  "new": "g_xa_dequant_d_631990",
+  "why": ".rdata float[] dequantisation offset per allocation (XaL1ReadSamples_5F8B00 adds)"
+ },
+ {
+  "addr": "0x635150",
+  "old": [
+   "g_635150"
+  ],
+  "new": "g_xa_l2_sblimit_635150",
+  "why": ".rdata byte[] layer II sblimit per table (XaL2Alloc_5F71D0)"
+ },
+ {
+  "addr": "0x635C00",
+  "old": [
+   "g_635c00"
+  ],
+  "new": "g_xa_l2_alloc_635c00",
+  "why": ".rdata byte*[] layer II allocation rows (XaL2Alloc_5F71D0)"
+ },
+ {
+  "addr": "0x635C78",
+  "old": [
+   "g_635c78"
+  ],
+  "new": "g_xa_l2_alloc_tables_635c78",
+  "why": ".rdata byte**[] layer II allocation tables (XaL2Alloc_5F71D0)"
+ },
+ {
+  "addr": "0x635D00",
+  "old": [
+   "g_635d00"
+  ],
+  "new": "g_xa_l3_slen_635d00",
+  "why": ".rdata int[][2] layer III slen1 / slen2 per scalefac_compress (XaL3Scale_5F50C0)"
+ },
+ {
+  "addr": "0x635D80",
+  "old": [
+   "g_635d80"
+  ],
+  "new": "g_xa_l3_long_bands_635d80",
+  "why": ".rdata XkSfb[][23] long scalefactor bands per sample rate (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x635D8C",
+  "old": [
+   "g_635d8c"
+  ],
+  "new": "g_xa_l3_sfb_long_lsf_635d8c",
+  "why": ".rdata XaSfb[][23] band starts indexed by id * 3 + rate (XaL3SideInfo2_5F4B20 region bounds)"
+ },
+ {
+  "addr": "0x6360C8",
+  "old": [
+   "g_6360c8"
+  ],
+  "new": "g_xa_l3_sfb_long_6360c8",
+  "why": ".rdata XaSfb[][23] band starts indexed by rate (XaL3SideInfo1_5F4850 region bounds)"
+ },
+ {
+  "addr": "0x636738",
+  "old": [
+   "g_636738"
+  ],
+  "new": "g_xa_l3_short_bands_636738",
+  "why": ".rdata XkSfb[][40] short scalefactor bands per sample rate (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x637818",
+  "old": [
+   "g_637818"
+  ],
+  "new": "g_xa_l3_pretab_637818",
+  "why": ".rdata int[] pretab, used when preflag is set (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x637870",
+  "old": [
+   "g_637870"
+  ],
+  "new": "g_xa_l3_no_pretab_637870",
+  "why": ".rdata int[] zeros, used without preflag (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x6378C8",
+  "old": [
+   "g_6378c8"
+  ],
+  "new": "g_xa_l3_antialias_cs_6378c8",
+  "why": ".rdata float[8] (0.857..) alias-reduction cs (XaL3Hybrid_5F7010 butterflies)"
+ },
+ {
+  "addr": "0x6378E8",
+  "old": [
+   "g_6378e8"
+  ],
+  "new": "g_xa_l3_antialias_ca_6378e8",
+  "why": ".rdata float[8] (-0.514..) alias-reduction ca (XaL3Hybrid_5F7010 butterflies)"
+ },
+ {
+  "addr": "0x637CC8",
+  "old": [
+   "g_637cc8"
+  ],
+  "new": "g_xa_imdct_windows_637cc8",
+  "why": ".rdata float*[4] IMDCT window per block type (XaDct36_5F0E20 / XaDct12_5F16A0, even subbands)"
+ },
+ {
+  "addr": "0x637CD8",
+  "old": [
+   "g_637cd8"
+  ],
+  "new": "g_xa_imdct_windows_odd_637cd8",
+  "why": ".rdata float*[4] IMDCT window per block type, odd subbands (XaDct36_5F0E20)"
+ },
+ {
+  "addr": "0x637CE8",
+  "old": [
+   "g_637ce8"
+  ],
+  "new": "g_xa_l3_lsf_nr_637ce8",
+  "why": ".rdata int[][4] LSF scalefactor band counts (XaL3ScaleLsf_5F5A20)"
+ },
+ {
+  "addr": "0x637D18",
+  "old": [
+   "g_637d18"
+  ],
+  "new": "g_xa_l3_lsf_nr_is_637d18",
+  "why": ".rdata int[][4] LSF scalefactor band counts, intensity-stereo channel (XaL3ScaleLsf_5F5A20)"
+ },
+ {
+  "addr": "0x637E08",
+  "old": [
+   "g_637e08"
+  ],
+  "new": "g_xa_l3_lsf_tab_637e08",
+  "why": ".rdata byte[][6] LSF scalefac_compress table (XaL3ScaleLsf_5F5A20)"
+ },
+ {
+  "addr": "0x638A08",
+  "old": [
+   "g_638a08"
+  ],
+  "new": "g_xa_l3_lsf_tab_is_638a08",
+  "why": ".rdata byte[][6] LSF scalefac_compress table, intensity-stereo channel (XaL3ScaleLsf_5F5A20)"
+ },
+ {
+  "addr": "0x639808",
+  "old": [
+   "g_639808"
+  ],
+  "new": "g_xa_l3_gain_pow_639808",
+  "why": ".rdata float* into a 2^(-x/4) table indexed back from the global gain (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x639810",
+  "old": [
+   "g_639810"
+  ],
+  "new": "g_xa_pow43_639810",
+  "why": ".rdata float[] x^(4/3) table (XaL3Huffman_5F5C60 requantisation)"
+ },
+ {
+  "addr": "0x642E78",
+  "old": [
+   "g_642e78"
+  ],
+  "new": "g_xa_l3_huff_big_642e78",
+  "why": ".rdata XkHuff[] big-value Huffman tables indexed by table_select (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x642F78",
+  "old": [
+   "g_642f78"
+  ],
+  "new": "g_xa_l3_huff_count1_642f78",
+  "why": ".rdata XkHuff[] count1 Huffman tables (XaL3Huffman_5F5C60)"
+ },
+ {
+  "addr": "0x642F88",
+  "old": [
+   "g_642f88"
+  ],
+  "new": "g_GUID_NULL_642f88",
+  "why": ".rdata 16 zero bytes, GUID_NULL (the lobby messages' application GUID)"
+ },
+ {
+  "addr": "0x64D4B0",
+  "old": [
+   "g_64d4b0"
+  ],
+  "new": "g_str_ptr_1997_1999_64d4b0",
+  "why": ".data char* to \"1997-1999\", the copyright years the about dialog / main menu format (string 0x241C)"
+ },
+ {
+  "addr": "0x64D4B4",
+  "old": [
+   "g_64d4b4"
+  ],
+  "new": "g_str_ptr_1995_1999_64d4b4",
+  "why": ".data char* to \"1995-1999\", the copyright years the about dialog / main menu format (string 0x2423)"
+ },
+ {
+  "addr": "0x64D4BC",
+  "old": [
+   "g_64d4bc"
+  ],
+  "new": "g_delta_sec_64d4bc",
+  "why": ".data float 0.1, what RGE_Game_World::DeltaSec_5EB2F0 returns"
+ },
+ {
+  "addr": "0x64D4C8",
+  "old": [
+   "g_64d4c8"
+  ],
+  "new": "g_path_search_budget_64d4c8",
+  "why": ".data int 2500, RGE_Path_Finder::Find_4A83B0 iteration budget percentage (-1 unlimited; LoadGame sets 5000 / 7500)"
+ },
+ {
+  "addr": "0x64D4D4",
+  "old": [
+   "g_64d4d4"
+  ],
+  "new": "g_debug_object_id_64d4d4",
+  "why": ".data int -1, the object id RGE_Static_Object::Log_52BCA0 filters on (-1 = all)"
+ },
+ {
+  "addr": "0x64D4D8",
+  "old": [
+   "g_64d4d8"
+  ],
+  "new": "g_debug_group_id_64d4d8",
+  "why": ".data int -1, the group id RGE_Unit_Group::DebugDraw_46BC20 filters on (-1 = all)"
+ },
+ {
+  "addr": "0x64D4DC",
+  "old": [
+   "g_64d4dc"
+  ],
+  "new": "g_use_short_path_64d4dc",
+  "why": ".data int 1, enables the short-range planner 0x4A7720 (FollowPath_48F990, M_488930)"
+ },
+ {
+  "addr": "0x64D4E0",
+  "old": [
+   "g_64d4e0"
+  ],
+  "new": "g_use_quadtree_path_64d4e0",
+  "why": ".data int 1, enables the quadtree planner 0x483F00 (FollowPath_48F990, M_488930)"
+ },
+ {
+  "addr": "0x64D4E4",
+  "old": [
+   "g_64d4e4"
+  ],
+  "new": "g_use_tile_search_64d4e4",
+  "why": ".data int 1, enables the tile search 0x4A83B0 (FollowPath_48F990, M_488930)"
+ },
+ {
+  "addr": "0x64D4EC",
+  "old": [
+   "g_64D4EC"
+  ],
+  "new": "g_screenshot_info_64D4EC",
+  "why": ".data int record passed to the screenshot writer 0x461CE0 by the window procedure 0x41FAC0"
+ },
+ {
+  "addr": "0x64DB34",
+  "old": [
+   "g_64DB34"
+  ],
+  "new": "g_str_lc_sequence_64DB34",
+  "why": ".data string \"LC_SEQUENCE\" (command-line switch read by TCommandLog::WriteHeader_423AE0)"
+ },
+ {
+  "addr": "0x64DB40",
+  "old": [
+   "g_64DB40"
+  ],
+  "new": "g_str_dontignoresync_64DB40",
+  "why": ".data string \"DONTIGNORESYNC\" (TCommandLog::ReadHeader_423D70)"
+ },
+ {
+  "addr": "0x64DB50",
+  "old": [
+   "g_64DB50"
+  ],
+  "new": "g_str_forcereplayload_64DB50",
+  "why": ".data string \"FORCEREPLAYLOAD\" (TCommandLog::ReadHeader_423D70)"
+ },
+ {
+  "addr": "0x64DB60",
+  "old": [
+   "g_64DB60"
+  ],
+  "new": "g_str_ignore_sync_64DB60",
+  "why": ".data string \"IGNORE_SYNC\" (TCommandLog::ReadHeader_423D70)"
+ },
+ {
+  "addr": "0x64DB6C",
+  "old": [
+   "g_64DB6C"
+  ],
+  "new": "g_str_replaying_started_64DB6C",
+  "why": ".data string \"Replaying Started\\n\" (TCommandLog::StartPlayback_424240 log)"
+ },
+ {
+  "addr": "0x64E428",
+  "old": [
+   "g_64e428"
+  ],
+  "new": "g_str_fmt_s_s_64e428",
+  "why": ".data string \"%s %s\" (sprintf format, TRIBE_Screen_Game::SetButton_4DFDB0)"
+ },
+ {
+  "addr": "0x651144",
+  "old": [
+   "g_651144"
+  ],
+  "new": "g_flt_0_2_651144",
+  "why": ".data float 0.2 (height tolerance compared with fabs differences)"
+ },
+ {
+  "addr": "0x6514E4",
+  "old": [
+   "g_6514E4"
+  ],
+  "new": "g_str_has_been_deactivated_6514E4",
+  "why": ".data string \" has been deactivated.\" (sub_440F70)"
+ },
+ {
+  "addr": "0x6514FC",
+  "old": [
+   "g_6514FC"
+  ],
+  "new": "g_str_is_now_active_6514FC",
+  "why": ".data string \" is now ACTIVE.\" (sub_440F70)"
+ },
+ {
+  "addr": "0x65150C",
+  "old": [
+   "g_65150C"
+  ],
+  "new": "g_bl_order_65150C",
+  "why": ".data byte[] deflate bit-length code order (sub_442630 sends lengths in it)"
+ },
+ {
+  "addr": "0x651520",
+  "old": [
+   "g_651520"
+  ],
+  "new": "g_length_code_651520",
+  "why": ".data ushort[] match length -> length code (sub_441940, literal frequencies sub_441E00)"
+ },
+ {
+  "addr": "0x651720",
+  "old": [
+   "g_651720"
+  ],
+  "new": "g_length_extra_bits_651720",
+  "why": ".data byte[] extra-bit count per length (sub_441940 send_bits count)"
+ },
+ {
+  "addr": "0x651820",
+  "old": [
+   "g_651820"
+  ],
+  "new": "g_length_extra_mask_651820",
+  "why": ".data byte[] extra-bit mask per length (sub_441940 send_bits value)"
+ },
+ {
+  "addr": "0x651920",
+  "old": [
+   "g_651920"
+  ],
+  "new": "g_dist_code_651920",
+  "why": ".data byte[] distance -> distance code for distances < 256 (sub_441940, sub_441E00)"
+ },
+ {
+  "addr": "0x651B20",
+  "old": [
+   "g_651B20"
+  ],
+  "new": "g_dist_extra_bits_651B20",
+  "why": ".data byte[] extra-bit count per short distance (sub_441940)"
+ },
+ {
+  "addr": "0x651D20",
+  "old": [
+   "g_651D20"
+  ],
+  "new": "g_dist_extra_mask_651D20",
+  "why": ".data byte[] extra-bit mask per short distance (sub_441940)"
+ },
+ {
+  "addr": "0x651F20",
+  "old": [
+   "g_651F20"
+  ],
+  "new": "g_dist_code_hi_651F20",
+  "why": ".data byte[] distance >> 8 -> distance code (sub_441940, sub_441E00)"
+ },
+ {
+  "addr": "0x651FA0",
+  "old": [
+   "g_651FA0"
+  ],
+  "new": "g_dist_hi_extra_bits_651FA0",
+  "why": ".data byte[] extra-bit count per long distance (sub_441940)"
+ },
+ {
+  "addr": "0x652020",
+  "old": [
+   "g_652020"
+  ],
+  "new": "g_dist_hi_extra_mask_652020",
+  "why": ".data ushort[] extra-bit mask per long distance (sub_441940)"
+ },
+ {
+  "addr": "0x6521D8",
+  "old": [
+   "g_6521d8"
+  ],
+  "new": "g_palette_fixes_6521d8",
+  "why": ".data TPalFix44[] table sub_4461F0 walks"
+ },
+ {
+  "addr": "0x6522D4",
+  "old": [
+   "g_6522d4"
+  ],
+  "new": "g_str_fmt_s_dash_s_6522d4",
+  "why": ".data string \"%s - %s\" (address-list dialog 0x4477D0)"
+ },
+ {
+  "addr": "0x6522DC",
+  "old": [
+   "g_6522dc"
+  ],
+  "new": "g_str_recentgameaddr_d_6522dc",
+  "why": ".data string \"RecentGameAddr%d\" (registry key, 0x4477D0)"
+ },
+ {
+  "addr": "0x6522F0",
+  "old": [
+   "g_6522f0"
+  ],
+  "new": "g_str_recentgamename_d_6522f0",
+  "why": ".data string \"RecentGameName%d\" (registry key, 0x4477D0)"
+ },
+ {
+  "addr": "0x652304",
+  "old": [
+   "g_652304"
+  ],
+  "new": "g_str_address_list_dialog_652304",
+  "why": ".data string \"Address List Dialog\" (panel name, TRIBE_Dialog_Address_List)"
+ },
+ {
+  "addr": "0x65299C",
+  "old": [
+   "g_65299c"
+  ],
+  "new": "g_no_mfill_65299c",
+  "why": ".data int, = no \"mfill\" on the command line (ParseCommandLine_41D070); TDrawArea::Fill_460180 tests it"
+ },
+ {
+  "addr": "0x652A54",
+  "old": [
+   "g_652a54"
+  ],
+  "new": "g_ver_1_04_652a54",
+  "why": ".data 4-char version tag \"1.04\" (RGE_Game_World::Load_5E7710, TPlayerProfile::Init_463320)"
+ },
+ {
+  "addr": "0x652A5C",
+  "old": [
+   "g_652a5c"
+  ],
+  "new": "g_ver_1_03_652a5c",
+  "why": ".data 4-char version tag \"1.03\""
+ },
+ {
+  "addr": "0x652A64",
+  "old": [
+   "g_652a64"
+  ],
+  "new": "g_ver_1_02_652a64",
+  "why": ".data 4-char version tag \"1.02\""
+ },
+ {
+  "addr": "0x652ACC",
+  "old": [
+   "g_652acc"
+  ],
+  "new": "g_ver_1_01_652acc",
+  "why": ".data 4-char version tag \"1.01\""
+ },
+ {
+  "addr": "0x652BB8",
+  "old": [
+   "g_652bb8"
+  ],
+  "new": "g_group_update_unit_652bb8",
+  "why": ".data int -1, the unit id RGE_Unit_Group::Update_46B270 is working on (-1 between)"
+ },
+ {
+  "addr": "0x6530C0",
+  "old": [
+   "g_6530c0"
+  ],
+  "new": "g_link_delta_6530c0",
+  "why": ".data int[16] nibble -> dx / dy of a map link (RGE_Map::Root_47CC40, Extent_47CCF0)"
+ },
+ {
+  "addr": "0x653108",
+  "old": [
+   "g_653108"
+  ],
+  "new": "g_link_nibble_653108",
+  "why": ".data signed char[] dx / dy -> link nibble (RGE_Map::Place_47C990)"
+ },
+ {
+  "addr": "0x653268",
+  "old": [
+   "g_653268"
+  ],
+  "new": "g_path_leg_threshold_653268",
+  "why": ".data float 5, leg distance threshold of RGE_Action_Object::FollowPath_48F990"
+ },
+ {
+  "addr": "0x653270",
+  "old": [
+   "g_653270"
+  ],
+  "new": "g_trace_dirs_653270",
+  "why": ".data Pt2[16] directions Path_496480_Sys::Trace_497620 steps along"
+ },
+ {
+  "addr": "0x653290",
+  "old": [
+   "g_653290"
+  ],
+  "new": "g_view_scale_table_653290",
+  "why": ".data float[24] scale table 0x4927D0 derives from g_view_scale_621ddc"
+ },
+ {
+  "addr": "0x653360",
+  "old": [
+   "g_653360"
+  ],
+  "new": "g_terrain_obstruction_653360",
+  "why": ".data byte[] terrain -> obstruction class (RGE_Object_Manager::Terrain_49B5E0 / Mask_49C070)"
+ },
+ {
+  "addr": "0x653680",
+  "old": [
+   "g_653680"
+  ],
+  "new": "g_str_empty_653680",
+  "why": ".data string passed as a shape button's text (TEasy_Panel::CreateShapeButton_4A4010)"
+ },
+ {
+  "addr": "0x6536B0",
+  "old": [
+   "g_6536b0"
+  ],
+  "new": "g_path_skip_dirs_6536b0",
+  "why": ".data unsigned[9] directions to skip per arrival direction (RGE_Path_Finder::Find_4A83B0)"
+ },
+ {
+  "addr": "0x6536D4",
+  "old": [
+   "g_6536d4"
+  ],
+  "new": "g_save_marker_0b_6536d4",
+  "why": ".data byte 0x0B written / read as a 1-byte section marker (RGE_Player::Save_4AC4E0 / LoadObjTable_4AC890)"
+ },
+ {
+  "addr": "0x6536D5",
+  "old": [
+   "g_6536d5"
+  ],
+  "new": "g_save_marker_16_6536d5",
+  "why": ".data byte 0x16 section marker (RGE_Player::Save_4AC4E0 / LoadObjTable_4AC890)"
+ },
+ {
+  "addr": "0x6536D6",
+  "old": [
+   "g_6536d6"
+  ],
+  "new": "g_save_marker_21_6536d6",
+  "why": ".data byte 0x21 section marker (RGE_Player::Save_4AC4E0 / LoadObjTable_4AC890)"
+ },
+ {
+  "addr": "0x6539AC",
+  "old": [
+   "g_6539ac"
+  ],
+  "new": "g_io_check_off_6539ac",
+  "why": ".data int; sub_4BE980 / sub_4BEBD0 check only while it is 0; TRIBE_Game Save / LoadGame set 1"
+ },
+ {
+  "addr": "0x6542C0",
+  "old": [
+   "g_6542c0"
+  ],
+  "new": "g_commands_enabled_6542c0",
+  "why": ".data int 1; with it clear TRIBE_Screen_Game::Command_4DE050 runs only the map, score, speed, chat and menu commands (also KeyDown_4DCBF0, TRIBE_Dialog_Config speed)"
+ },
+ {
+  "addr": "0x6542C8",
+  "old": [
+   "g_6542c8"
+  ],
+  "new": "g_tooltip_id_6542c8",
+  "why": ".data short, reset to -1 by TRIBE_Screen_Game::ResetTooltip_4E00D0"
+ },
+ {
+  "addr": "0x6542CC",
+  "old": [
+   "g_6542cc"
+  ],
+  "new": "g_tooltip_obj_6542cc",
+  "why": ".data int, reset to -1 by TRIBE_Screen_Game::ResetTooltip_4E00D0"
+ },
+ {
+  "addr": "0x6543C4",
+  "old": [
+   "g_6543C4"
+  ],
+  "new": "g_str_lost_wav_6543C4",
+  "why": ".data string \"lost.wav\" (TRIBE_Screen_Game::Tick_4DB890 sound)"
+ },
+ {
+  "addr": "0x6543E8",
+  "old": [
+   "g_6543e8"
+  ],
+  "new": "g_str_game_a_d_slp_6543e8",
+  "why": ".data string \"game_a%d.slp\" (TRIBE_Screen_Game::SetPlayer_4DF230)"
+ },
+ {
+  "addr": "0x6543F8",
+  "old": [
+   "g_6543f8"
+  ],
+  "new": "g_str_game_b_d_slp_6543f8",
+  "why": ".data string \"game_b%d.slp\""
+ },
+ {
+  "addr": "0x654408",
+  "old": [
+   "g_654408"
+  ],
+  "new": "g_str_game_c_d_slp_654408",
+  "why": ".data string \"game_c%d.slp\""
+ },
+ {
+  "addr": "0x654418",
+  "old": [
+   "g_654418"
+  ],
+  "new": "g_str_game_d_d_slp_654418",
+  "why": ".data string \"game_d%d.slp\""
+ },
+ {
+  "addr": "0x654428",
+  "old": [
+   "g_654428"
+  ],
+  "new": "g_str_btnbrdc_d_shp_654428",
+  "why": ".data string \"btnbrdc%d.shp\""
+ },
+ {
+  "addr": "0x654438",
+  "old": [
+   "g_654438"
+  ],
+  "new": "g_str_btnbrdb_d_shp_654438",
+  "why": ".data string \"btnbrdb%d.shp\""
+ },
+ {
+  "addr": "0x654448",
+  "old": [
+   "g_654448"
+  ],
+  "new": "g_str_btnbrda_d_shp_654448",
+  "why": ".data string \"btnbrda%d.shp\""
+ },
+ {
+  "addr": "0x655AD0",
+  "old": [
+   "g_655ad0"
+  ],
+  "new": "g_slp_version_655ad0",
+  "why": ".data 4 bytes \"2.0N\", the SLP header version TShape::Build_51E9E0 writes"
+ },
+ {
+  "addr": "0x655AD8",
+  "old": [
+   "g_655ad8"
+  ],
+  "new": "g_slp_comment_655ad8",
+  "why": ".data \"Dynamically GeneratedSLP\", the SLP header comment TShape::Build_51E9E0 writes"
+ },
+ {
+  "addr": "0x655BC0",
+  "old": [
+   "g_655bc0"
+  ],
+  "new": "g_debug_sel_id_655bc0",
+  "why": ".data int -9999999, the object id RGE_Static_Object::DrawSel_527B60 compares with"
+ },
+ {
+  "addr": "0x655C58",
+  "old": [
+   "g_655c58"
+  ],
+  "new": "g_str_tribebuildingobj_roo_655c58",
+  "why": ".data string \"TribeBuildingObj ROO 1.\" (log line, 0x52F480)"
+ },
+ {
+  "addr": "0x655C70",
+  "old": [
+   "g_655c70"
+  ],
+  "new": "g_build_dirs_655c70",
+  "why": ".data Dir655C70[] direction rows (offsets, angle ranges) TRIBE_Building_Object::Scan_5362A0 walks"
+ },
+ {
+  "addr": "0x655F90",
+  "old": [
+   "g_655f90"
+  ],
+  "new": "g_save_marker_0b_655f90",
+  "why": ".data byte 0x0B section marker (S538660::Save_5387F0)"
+ },
+ {
+  "addr": "0x655F91",
+  "old": [
+   "g_655f91"
+  ],
+  "new": "g_save_marker_16_655f91",
+  "why": ".data byte 0x16 section marker (S538660::Save_5387F0)"
+ },
+ {
+  "addr": "0x655F92",
+  "old": [
+   "g_655f92"
+  ],
+  "new": "g_save_marker_21_655f92",
+  "why": ".data byte 0x21 section marker (S538660::Save_5387F0)"
+ },
+ {
+  "addr": "0x659370",
+  "old": [
+   "g_659370"
+  ],
+  "new": "g_str_learn_default_uh_659370",
+  "why": ".data string \"learn\\\\Default.uh\" (AI learn file name)"
+ },
+ {
+  "addr": "0x659384",
+  "old": [
+   "g_659384"
+  ],
+  "new": "g_str_learn_s_uh_659384",
+  "why": ".data string \"learn\\\\%s.uh\""
+ },
+ {
+  "addr": "0x659390",
+  "old": [
+   "g_659390"
+  ],
+  "new": "g_str_learn_s_s_d_659390",
+  "why": ".data string \"learn\\\\%s%s.%d\""
+ },
+ {
+  "addr": "0x6593A0",
+  "old": [
+   "g_6593A0"
+  ],
+  "new": "g_str_learn_default_d_6593A0",
+  "why": ".data string \"learn\\\\default.%d\""
+ },
+ {
+  "addr": "0x659C64",
+  "old": [
+   "g_659c64"
+  ],
+  "new": "g_str_no_target_659c64",
+  "why": ".data string \"No Target\""
+ },
+ {
+  "addr": "0x659FE0",
+  "old": [
+   "g_659FE0"
+  ],
+  "new": "g_cursor_help_table_a_659FE0",
+  "why": ".data TCursorHelpEntry[] first table TRIBE_Game::M_5BC500 installs (Set_5BC4D0)"
+ },
+ {
+  "addr": "0x65AA30",
+  "old": [
+   "g_65AA30"
+  ],
+  "new": "g_cursor_help_table_b_65AA30",
+  "why": ".data TCursorHelpEntry[] second table of the first Set_5BC4D0 call"
+ },
+ {
+  "addr": "0x65B480",
+  "old": [
+   "g_65B480"
+  ],
+  "new": "g_cursor_help_count_a_65B480",
+  "why": ".data int 60, the count of g_cursor_help_table_a_659FE0"
+ },
+ {
+  "addr": "0x65B484",
+  "old": [
+   "g_65B484"
+  ],
+  "new": "g_cursor_help_count_b_65B484",
+  "why": ".data int 60, the count of g_cursor_help_table_b_65AA30"
+ },
+ {
+  "addr": "0x65B488",
+  "old": [
+   "g_65B488"
+  ],
+  "new": "g_cursor_help_table_c_65B488",
+  "why": ".data TCursorHelpEntry[] first table of the second Set_5BC4D0 call"
+ },
+ {
+  "addr": "0x65BED8",
+  "old": [
+   "g_65BED8"
+  ],
+  "new": "g_cursor_help_table_d_65BED8",
+  "why": ".data TCursorHelpEntry[] second table of the second Set_5BC4D0 call"
+ },
+ {
+  "addr": "0x65C928",
+  "old": [
+   "g_65C928"
+  ],
+  "new": "g_cursor_help_count_c_65C928",
+  "why": ".data int 60, the count of g_cursor_help_table_c_65B488"
+ },
+ {
+  "addr": "0x65C92C",
+  "old": [
+   "g_65C92C"
+  ],
+  "new": "g_cursor_help_count_d_65C92C",
+  "why": ".data int 60, the count of g_cursor_help_table_d_65BED8"
+ },
+ {
+  "addr": "0x65C930",
+  "old": [
+   "g_65c930"
+  ],
+  "new": "g_class_flags_65c930",
+  "why": ".data int[] per-class flag bits TRIBE_Player::Flags_5A2640 ors into +0x248"
+ },
+ {
+  "addr": "0x65CA20",
+  "old": [
+   "g_65ca20"
+  ],
+  "new": "g_class_flags_count_65ca20",
+  "why": ".data int 60, the size of g_class_flags_65c930"
+ },
+ {
+  "addr": "0x65CA24",
+  "old": [
+   "g_65ca24"
+  ],
+  "new": "g_save_marker_0b_65ca24",
+  "why": ".data byte 0x0B section marker (TRIBE_Player::Save_59CE70)"
+ },
+ {
+  "addr": "0x65DCF8",
+  "old": [
+   "g_65dcf8"
+  ],
+  "new": "g_scenario_version_65dcf8",
+  "why": ".data double, the scenario file version (Load_5BFD10 reads it; triggers compare with 1.3 / 1.6)"
+ },
+ {
+  "addr": "0x65DD04",
+  "old": [
+   "g_65DD04"
+  ],
+  "new": "g_minimap_color_65DD04",
+  "why": ".data byte, a minimap palette colour (C_diam_map::Mark_5C40B0)"
+ },
+ {
+  "addr": "0x65DD05",
+  "old": [
+   "g_65DD05"
+  ],
+  "new": "g_minimap_color_65DD05",
+  "why": ".data byte, a minimap palette colour (C_diam_map::DrawObjects_5C3730)"
+ },
+ {
+  "addr": "0x65DD06",
+  "old": [
+   "g_65DD06"
+  ],
+  "new": "g_minimap_color_65DD06",
+  "why": ".data byte, a minimap palette colour (C_diam_map::DrawObjects_5C3730)"
+ },
+ {
+  "addr": "0x65DD15",
+  "old": [
+   "g_65DD15"
+  ],
+  "new": "g_minimap_color_65DD15",
+  "why": ".data byte, a minimap object colour (DrawObj_5C4880)"
+ },
+ {
+  "addr": "0x65DD16",
+  "old": [
+   "g_65DD16"
+  ],
+  "new": "g_minimap_color_65DD16",
+  "why": ".data byte, a minimap object colour (DrawObj_5C4880)"
+ },
+ {
+  "addr": "0x65DD17",
+  "old": [
+   "g_65DD17"
+  ],
+  "new": "g_minimap_color_65DD17",
+  "why": ".data byte, a minimap object colour (DrawObj_5C4880)"
+ },
+ {
+  "addr": "0x65DD18",
+  "old": [
+   "g_65DD18"
+  ],
+  "new": "g_minimap_color_65DD18",
+  "why": ".data byte, a minimap object colour (DrawObj_5C4880)"
+ },
+ {
+  "addr": "0x65DD19",
+  "old": [
+   "g_65DD19"
+  ],
+  "new": "g_minimap_color_65DD19",
+  "why": ".data byte, a minimap object colour (DrawObj_5C4880)"
+ },
+ {
+  "addr": "0x65E290",
+  "old": [
+   "g_65e290"
+  ],
+  "new": "g_ver_1_17_65e290",
+  "why": ".data 4-char version tag \"1.17\" (RGE_Game_World::Load_5E7710)"
+ },
+ {
+  "addr": "0x65E298",
+  "old": [
+   "g_65e298"
+  ],
+  "new": "g_ver_1_16_65e298",
+  "why": ".data 4-char version tag \"1.16\""
+ },
+ {
+  "addr": "0x65E2A0",
+  "old": [
+   "g_65e2a0"
+  ],
+  "new": "g_ver_1_15_65e2a0",
+  "why": ".data 4-char version tag \"1.15\""
+ },
+ {
+  "addr": "0x65E2A8",
+  "old": [
+   "g_65e2a8"
+  ],
+  "new": "g_ver_1_14_65e2a8",
+  "why": ".data 4-char version tag \"1.14\""
+ },
+ {
+  "addr": "0x65E3C0",
+  "old": [
+   "g_65e3c0"
+  ],
+  "new": "g_terrain_draw_mode_65e3c0",
+  "why": ".data int 3, the terrain draw mode RGE_View::DrawTerrain_5D8B30 switches on (Setup_41BC80 / ParseCommandLine_41D070 set it)"
+ },
+ {
+  "addr": "0x65E3C4",
+  "old": [
+   "g_65E3C4"
+  ],
+  "new": "g_color_frame_65E3C4",
+  "why": ".data byte, the frame colour (the selection bar's frame, RGE_Static_Object::DrawSel_527B60)"
+ },
+ {
+  "addr": "0x65E3C4",
+  "old": [
+   "g_65e3c4"
+  ],
+  "new": "g_color_frame_65e3c4",
+  "why": ".data byte, the frame colour (RGE_View::Outline_5D8650 rectangles, the selection bar's frame)"
+ },
+ {
+  "addr": "0x65E3C7",
+  "old": [
+   "g_65e3c7"
+  ],
+  "new": "g_color_background_65e3c7",
+  "why": ".data byte, the background colour (selection bar background, RGE_View::Outline_5D8650)"
+ },
+ {
+  "addr": "0x65E3C8",
+  "old": [
+   "g_65E3C8"
+  ],
+  "new": "g_color_fill_65E3C8",
+  "why": ".data byte, the fill colour (selection bar fill)"
+ },
+ {
+  "addr": "0x65E3C8",
+  "old": [
+   "g_65e3c8"
+  ],
+  "new": "g_color_fill_65e3c8",
+  "why": ".data byte, the fill colour (selection bar fill)"
+ },
+ {
+  "addr": "0x65E3EC",
+  "old": [
+   "g_65e3ec"
+  ],
+  "new": "g_terrain_height_offsets_65e3ec",
+  "why": ".data ViewHOff[] per-terrain offsets RGE_View::DrawTerrain_5D8B30 adds"
+ },
+ {
+  "addr": "0x65E474",
+  "old": [
+   "g_65e474"
+  ],
+  "new": "g_terrain_blend_table_65e474",
+  "why": ".data int[][5] blend type per (border type, border type) (RGE_View::DrawTerrain_5D8B30)"
+ },
+ {
+  "addr": "0x65E4D8",
+  "old": [
+   "g_65e4d8"
+  ],
+  "new": "g_terrain_neighbours_65e4d8",
+  "why": ".data ViewNb[8] neighbour (dx, dy, bit) rows (RGE_View::DrawTerrain_5D8B30)"
+ },
+ {
+  "addr": "0x65E578",
+  "old": [
+   "g_65e578"
+  ],
+  "new": "g_last_clicked_id_65e578",
+  "why": ".data int, the last clicked object id (TRIBE_Main_View::Order_5E1470; RGE_Player selection resets it)"
+ },
+ {
+  "addr": "0x661154",
+  "old": [
+   "g_661154"
+  ],
+  "new": "g_circle_spans_661154",
+  "why": ".data VisSpan*[] circle spans by radius 0..20 (VisGrid::Explore_5DDD40, OccGrid::Reset_5DCDD0)"
+ },
+ {
+  "addr": "0x6611A8",
+  "old": [
+   "g_6611a8"
+  ],
+  "new": "g_square_spans_6611a8",
+  "why": ".data VisSpan*[] square spans by radius (VisGrid::Spans_5DDD00 / Explore_5DDD40 / Unsee_5DE000)"
+ },
+ {
+  "addr": "0x6611FC",
+  "old": [
+   "g_6611fc"
+  ],
+  "new": "g_save_version_6611fc",
+  "why": ".data float, the version of the save / data file being loaded (every Load gates on it: 7.09, 10.37, ...)"
+ },
+ {
+  "addr": "0x661200",
+  "old": [
+   "g_661200"
+  ],
+  "new": "g_save_marker_661200",
+  "why": ".data int, the 0x274C marker RGE_Game_World::LoadGame_5E48C0 reads back"
+ },
+ {
+  "addr": "0x661450",
+  "old": [
+   "g_661450"
+  ],
+  "new": "g_ver_1_18_661450",
+  "why": ".data 4-char version tag \"1.18\" (RGE_Game_World::Save_5E7330 writes it)"
+ },
+ {
+  "addr": "0x661458",
+  "old": [
+   "g_661458"
+  ],
+  "new": "g_ver_1_10_661458",
+  "why": ".data 4-char version tag \"1.10\""
+ },
+ {
+  "addr": "0x661460",
+  "old": [
+   "g_661460"
+  ],
+  "new": "g_ver_1_13_661460",
+  "why": ".data 4-char version tag \"1.13\""
+ },
+ {
+  "addr": "0x661468",
+  "old": [
+   "g_661468"
+  ],
+  "new": "g_ver_1_12_661468",
+  "why": ".data 4-char version tag \"1.12\""
+ },
+ {
+  "addr": "0x661470",
+  "old": [
+   "g_661470"
+  ],
+  "new": "g_ver_1_11_661470",
+  "why": ".data 4-char version tag \"1.11\""
+ },
+ {
+  "addr": "0x661478",
+  "old": [
+   "g_661478"
+  ],
+  "new": "g_ver_1_09_661478",
+  "why": ".data 4-char version tag \"1.09\""
+ },
+ {
+  "addr": "0x661480",
+  "old": [
+   "g_661480"
+  ],
+  "new": "g_ver_1_08_661480",
+  "why": ".data 4-char version tag \"1.08\""
+ },
+ {
+  "addr": "0x661488",
+  "old": [
+   "g_661488"
+  ],
+  "new": "g_ver_1_07_661488",
+  "why": ".data 4-char version tag \"1.07\""
+ },
+ {
+  "addr": "0x661490",
+  "old": [
+   "g_661490"
+  ],
+  "new": "g_ver_1_06_661490",
+  "why": ".data 4-char version tag \"1.06\""
+ },
+ {
+  "addr": "0x661498",
+  "old": [
+   "g_661498"
+  ],
+  "new": "g_ver_1_05_661498",
+  "why": ".data 4-char version tag \"1.05\""
+ },
+ {
+  "addr": "0x661C14",
+  "old": [
+   "g_661C14"
+  ],
+  "new": "g_rand_seed_661C14",
+  "why": ".data int, the LCG state of rand_5FCA45"
+ },
+ {
+  "addr": "0x661C14",
+  "old": [
+   "g_661c14"
+  ],
+  "new": "g_rand_seed_661c14",
+  "why": ".data int, the LCG state of rand_5FCA45 (srand_5FCA3B stores it)"
+ },
+ {
+  "addr": "0x661F54",
+  "old": [
+   "g_661f54"
+  ],
+  "new": "g_pctype_661f54",
+  "why": ".data pointer to the CRT ctype word table (sub_5FD0C8 reads entry a1 * 2)"
+ },
+ {
+  "addr": "0x662160",
+  "old": [
+   "g_662160"
+  ],
+  "new": "g_mb_cur_max_662160",
+  "why": ".data int 1, the CRT's multibyte maximum (sub_5FD0C8 takes the slow path when > 1)"
+ },
+ {
+  "addr": "0x662BE4",
+  "old": [
+   "g_662BE4"
+  ],
+  "new": "g_str_empty_662BE4",
+  "why": ".data empty string TAIRuleEngine::Item_40E270 returns"
+ },
+ {
+  "addr": "0x662BE8",
+  "old": [
+   "g_662BE8"
+  ],
+  "new": "g_ai_log_file_662BE8",
+  "why": ".data FILE* of fopen(\"c:\\\\aoeai.txt\") (AIModule::SetLog_4115A0; Dtor_4114F0 closes it)"
+ },
+ {
+  "addr": "0x662BF0",
+  "old": [
+   "g_662BF0"
+  ],
+  "new": "g_sort_taken_662BF0",
+  "why": ".data byte[0x80] \"already taken\" marks of C_global_662C70::Sort_414720"
+ },
+ {
+  "addr": "0x6642E4",
+  "old": [
+   "g_6642E4"
+  ],
+  "new": "g_gathered_6642E4",
+  "why": ".data int, set once UnitAIModule::F_4135D0 has gathered the visible objects this update (S412C30AI::Update_412C30 clears it)"
+ },
+ {
+  "addr": "0x6642E8",
+  "old": [
+   "g_6642E8"
+  ],
+  "new": "g_gather_count_6642E8",
+  "why": ".data int, the count g_occ_grid_772278->Gather_5DD0B0 returned (UnitAIModule::F_4135D0)"
+ },
+ {
+  "addr": "0x6642F0",
+  "old": [
+   "g_6642f0"
+  ],
+  "new": "g_str_empty_6642f0",
+  "why": ".data empty string RGE_Base_Game::ClearGlobal_421A40 clears and returns"
+ },
+ {
+  "addr": "0x664528",
+  "old": [
+   "g_664528"
+  ],
+  "new": "g_main_hwnd_664528",
+  "why": ".data int, the main window handle (0x41D6A0 stores hwnd_28; handed to SetWindow_422D40 / SetWindow_42E3D0)"
+ },
+ {
+  "addr": "0x664538",
+  "old": [
+   "g_664538"
+  ],
+  "new": "g_low_memory_664538",
+  "why": "same address as g_low_memory_664538 (globals.hpp): set when available memory < 64 MB"
+ },
+ {
+  "addr": "0x664550",
+  "old": [
+   "g_664550"
+  ],
+  "new": "g_last_tick_664550",
+  "why": ".data int, the last accepted tick stamp (RGE_Base_Game::Idle_420450 acts every 0xFA ms)"
+ },
+ {
+  "addr": "0x66459C",
+  "old": [
+   "g_66459C"
+  ],
+  "new": "g_cursor_id_66459C",
+  "why": ".data int, the cursor RGE_Base_Game::SetCursor_41FA40 stores"
+ },
+ {
+  "addr": "0x6645AC",
+  "old": [
+   "g_6645AC"
+  ],
+  "new": "g_repaint_pending_6645AC",
+  "why": ".data int, set by the window procedure / Resize_421FC0 / EndVideo_5BC7C0, cleared by OnPaint_4208F0"
+ },
+ {
+  "addr": "0x6646E0",
+  "old": [
+   "g_6646e0"
+  ],
+  "new": "g_comm_debug_lines_6646e0",
+  "why": ".data char[7][0x100] lines TCommunications_Handler::DebugLine_42D6C0 formats (\"SinglePlayer> T#%d\", commands/sec)"
+ },
+ {
+  "addr": "0x664EE0",
+  "old": [
+   "g_664EE0"
+  ],
+  "new": "g_ready_string_664EE0",
+  "why": ".data char[] \"Ready=\" line TCommunications_Handler::ReadyString_42D4B0 builds"
+ },
+ {
+  "addr": "0x664F18",
+  "old": [
+   "g_664f18"
+  ],
+  "new": "g_ping_msg_664f18",
+  "why": ".data Msg664F18 ('1', time) TCommunications_Handler::SendPing_427490 sends"
+ },
+ {
+  "addr": "0x664F20",
+  "old": [
+   "g_664F20"
+  ],
+  "new": "g_comm_stats_text_664F20",
+  "why": ".data char[] \"%ld,%ld,...\" line TCommunications_Handler::Stats_4270D0 returns"
+ },
+ {
+  "addr": "0x665320",
+  "old": [
+   "g_665320"
+  ],
+  "new": "g_player_state_text_665320",
+  "why": ".data char[0x20] string TCommunications_Handler::PlayerStateText_425570 loads (0x4B1..) and returns"
+ },
+ {
+  "addr": "0x665340",
+  "old": [
+   "g_665340"
+  ],
+  "new": "g_direct_play_665340",
+  "why": ".data int holding the IDirectPlay interface (QueryInterface of IID_IDirectPlay4A, 0x42E650)"
+ },
+ {
+  "addr": "0x665348",
+  "old": [
+   "g_665348"
+  ],
+  "new": "g_dp_player_id_665348",
+  "why": ".data int, the DirectPlay local player id (0x42EB70 creates it)"
+ },
+ {
+  "addr": "0x665354",
+  "old": [
+   "g_665354"
+  ],
+  "new": "g_last_turn_log_time_665354",
+  "why": ".data unsigned long, time of the last S426740::StartTurn_426740 log (every 5000 ms)"
+ },
+ {
+  "addr": "0x665358",
+  "old": [
+   "g_665358"
+  ],
+  "new": "g_msg_data_665358",
+  "why": ".data char*, the current message's data (TCommunications_Handler::HandleMessage_427600)"
+ },
+ {
+  "addr": "0x66535C",
+  "old": [
+   "g_66535c"
+  ],
+  "new": "g_msg_length_66535c",
+  "why": ".data int, the current message's length (TCommunications_Handler::HandleMessage_427600)"
+ },
+ {
+  "addr": "0x665360",
+  "old": [
+   "g_665360"
+  ],
+  "new": "g_cmd_seq_665360",
+  "why": ".data int, the command sequence number (low byte printed as Seq# by CommandsPerTurn_42BA80)"
+ },
+ {
+  "addr": "0x665364",
+  "old": [
+   "g_665364"
+  ],
+  "new": "g_cmd_last_seq_665364",
+  "why": ".data int, the last sequence number CommandsPerTurn_42BA80 counted"
+ },
+ {
+  "addr": "0x665368",
+  "old": [
+   "g_665368"
+  ],
+  "new": "g_last_turn_msg_665368",
+  "why": ".data int, the last message buffer TCommandQueue::NextForTurn_4377C0 took"
+ },
+ {
+  "addr": "0x66536C",
+  "old": [
+   "g_66536c"
+  ],
+  "new": "g_last_pending_msg_66536c",
+  "why": ".data int, the last message buffer TCommandQueue::NextPending_437760 took"
+ },
+ {
+  "addr": "0x66537C",
+  "old": [
+   "g_66537C"
+  ],
+  "new": "g_session_dp_66537C",
+  "why": ".data IDirectPlay4* of the session list (TSessionList::Init_437B50)"
+ },
+ {
+  "addr": "0x66537C",
+  "old": [
+   "g_66537c"
+  ],
+  "new": "g_session_dp_66537c",
+  "why": ".data IDirectPlay4* of the session list (TSessionList::Init_437B50; EnumSessions)"
+ },
+ {
+  "addr": "0x665380",
+  "old": [
+   "g_665380"
+  ],
+  "new": "g_session_app_guid_665380",
+  "why": ".data GUID copied from the comm handler's guid_12ec, the session descriptor's guidApplication (TSessionList::Enum_437FD0)"
+ },
+ {
+  "addr": "0x665390",
+  "old": [
+   "g_665390"
+  ],
+  "new": "g_session_guid_665390",
+  "why": ".data GUID copied from the comm handler's guid_12dc (TSessionList::Init_437B50)"
+ },
+ {
+  "addr": "0x665638",
+  "old": [
+   "g_665638"
+  ],
+  "new": "g_cmd_flush_busy_665638",
+  "why": ".data int, set while RGE_Command::Flush_43DAD0 flushes a batch"
+ },
+ {
+  "addr": "0x665660",
+  "old": [
+   "g_665660"
+  ],
+  "new": "g_unit_grouper_665660",
+  "why": ".data T43EB70, the unit grouping helper RGE_Command's orders build groups with (Build_43ECC0)"
+ },
+ {
+  "addr": "0x6670AC",
+  "old": [
+   "g_6670ac"
+  ],
+  "new": "g_order_group_ids_6670ac",
+  "why": ".data T6670AC (count, ids[40]) of the groups an order touched (RGE_Command::DoOrder_43AB50)"
+ },
+ {
+  "addr": "0x667150",
+  "old": [
+   "g_667150"
+  ],
+  "new": "g_formation_point_count_667150",
+  "why": ".data int, the number of points in g_formation_points_667958 (0x43E7F0 fills them)"
+ },
+ {
+  "addr": "0x667958",
+  "old": [
+   "g_667958"
+  ],
+  "new": "g_formation_points_667958",
+  "why": ".data S43E7D0[0x200] formation points 0x43E7F0 walks out"
+ },
+ {
+  "addr": "0x669158",
+  "old": [
+   "g_669158"
+  ],
+  "new": "g_formation_ids_669158",
+  "why": ".data int[] id scratch list Plan_43FAC0 hands to 0x43E7F0"
+ },
+ {
+  "addr": "0x669554",
+  "old": [
+   "g_669554"
+  ],
+  "new": "g_group_order_stamp_669554",
+  "why": ".data int, the group order stamp (copied to a group's stamp_e0, then incremented)"
+ },
+ {
+  "addr": "0x669558",
+  "old": [
+   "g_669558"
+  ],
+  "new": "g_debug_log_669558",
+  "why": ".data int, the debug logger handle (app +0x1C8; the first argument of every sub_4378C0 log call)"
+ },
+ {
+  "addr": "0x66955C",
+  "old": [
+   "g_66955C"
+  ],
+  "new": "g_log_name_66955C",
+  "why": ".data char[] name RGE_Base_Game::slot37_41DC80 builds and TDebugLog::Open_440D40 uses"
+ },
+ {
+  "addr": "0x669660",
+  "old": [
+   "g_669660"
+  ],
+  "new": "g_comp_max_chain_669660",
+  "why": ".data int, the compressor's hash-chain limit (< 4: only the hash head is tried, 0x442F60)"
+ },
+ {
+  "addr": "0x669664",
+  "old": [
+   "g_669664"
+  ],
+  "new": "g_comp_next_code_669664",
+  "why": ".data int[] per-length running offsets / next codes (sub_441C40, sub_441CE0)"
+ },
+ {
+  "addr": "0x6696E8",
+  "old": [
+   "g_6696E8"
+  ],
+  "new": "g_comp_link_6696E8",
+  "why": ".data ushort*, the compressor's link table (CompState link)"
+ },
+ {
+  "addr": "0x6696EC",
+  "old": [
+   "g_6696EC"
+  ],
+  "new": "g_comp_prev_6696EC",
+  "why": ".data ushort*, the compressor's prev table (CompState prev)"
+ },
+ {
+  "addr": "0x6696F0",
+  "old": [
+   "g_6696f0"
+  ],
+  "new": "g_comp_bitcount_6696f0",
+  "why": ".data int, the number of bits in g_comp_bitbuf_66A484 (F_441330 shifts by it)"
+ },
+ {
+  "addr": "0x6696F4",
+  "old": [
+   "g_6696F4"
+  ],
+  "new": "g_comp_sorted_lens_6696F4",
+  "why": ".data int[] code length per sorted symbol (sub_441CE0)"
+ },
+ {
+  "addr": "0x669B74",
+  "old": [
+   "g_669B74"
+  ],
+  "new": "g_comp_sorted_syms_669B74",
+  "why": ".data int[] used symbols sorted by length (sub_441C40)"
+ },
+ {
+  "addr": "0x669FF4",
+  "old": [
+   "g_669FF4"
+  ],
+  "new": "g_comp_used_count_669FF4",
+  "why": ".data int, the number of used symbols in g_comp_sorted_syms_669B74"
+ },
+ {
+  "addr": "0x669FF8",
+  "old": [
+   "g_669FF8"
+  ],
+  "new": "g_comp_tree_link_669FF8",
+  "why": ".data int[] link list of the Huffman build sub_441FD0"
+ },
+ {
+  "addr": "0x66A478",
+  "old": [
+   "g_66A478"
+  ],
+  "new": "g_comp_state_66A478",
+  "why": ".data CompState*, the current compressor state (sub_440F90 caches its fields in the globals below)"
+ },
+ {
+  "addr": "0x66A47C",
+  "old": [
+   "g_66A47C"
+  ],
+  "new": "g_comp_flush_failed_66A47C",
+  "why": ".data int, 1 when an output flush failed (F_441330 then only counts bits)"
+ },
+ {
+  "addr": "0x66A480",
+  "old": [
+   "g_66A480"
+  ],
+  "new": "g_comp_out_room_66A480",
+  "why": ".data int, bytes left in the output buffer (decremented per byte; flush when negative)"
+ },
+ {
+  "addr": "0x66A484",
+  "old": [
+   "g_66A484"
+  ],
+  "new": "g_comp_bitbuf_66A484",
+  "why": ".data int, the compressor's bit buffer (F_441330 ors codes into it)"
+ },
+ {
+  "addr": "0x66A488",
+  "old": [
+   "g_66A488"
+  ],
+  "new": "g_comp_outptr_66A488",
+  "why": ".data int, the output byte pointer"
+ },
+ {
+  "addr": "0x66A48C",
+  "old": [
+   "g_66A48C"
+  ],
+  "new": "g_comp_window_66A48C",
+  "why": ".data byte*, the compressor's window (CompState window)"
+ },
+ {
+  "addr": "0x66A490",
+  "old": [
+   "g_66A490"
+  ],
+  "new": "g_comp_bl_count_66A490",
+  "why": ".data int[] number of codes per length (sub_441C40, sub_441CE0)"
+ },
+ {
+  "addr": "0x66A514",
+  "old": [
+   "g_66A514"
+  ],
+  "new": "g_comp_match_len_66A514",
+  "why": ".data int, the current match length"
+ },
+ {
+  "addr": "0x66A518",
+  "old": [
+   "g_66A518"
+  ],
+  "new": "g_comp_heap_66A518",
+  "why": ".data int[] the Huffman build heap (sub_441FD0, sub_442100)"
+ },
+ {
+  "addr": "0x66A99C",
+  "old": [
+   "g_66A99C"
+  ],
+  "new": "g_comp_head_66A99C",
+  "why": ".data ushort*, the hash head table (CompState head)"
+ },
+ {
+  "addr": "0x66A9A0",
+  "old": [
+   "g_66A9A0"
+  ],
+  "new": "g_comp_match_dist_66A9A0",
+  "why": ".data int, the current match distance"
+ },
+ {
+  "addr": "0x66A9A4",
+  "old": [
+   "g_66a9a4"
+  ],
+  "new": "g_blit_src_x_66a9a4",
+  "why": ".data int[] per-column source x of a scaled blit (Blit_445850)"
+ },
+ {
+  "addr": "0x66BDA8",
+  "old": [
+   "g_66bda8"
+  ],
+  "new": "g_send_msg_ime_66bda8",
+  "why": ".data int, the IME open status the send-message dialog saves (GetImeOpenStatus_4B4550)"
+ },
+ {
+  "addr": "0x66BDAC",
+  "old": [
+   "g_66BDAC"
+  ],
+  "new": "g_quick_msg_ime_66BDAC",
+  "why": ".data int, the IME open status the quick-message dialog saves"
+ },
+ {
+  "addr": "0x66BDB0",
+  "old": [
+   "g_66bdb0"
+  ],
+  "new": "g_pal_rgb555_66bdb0",
+  "why": ".data int[0x100] RGB555 per palette entry (TDrawSystem::Hook_45F6F0)"
+ },
+ {
+  "addr": "0x66C1B0",
+  "old": [
+   "g_66c1b0"
+  ],
+  "new": "g_pal_rgb_66c1b0",
+  "why": ".data (r << 16 | g, b) per palette entry (TDrawSystem::Hook_45F6F0)"
+ },
+ {
+  "addr": "0x66C9B0",
+  "old": [
+   "g_66c9b0"
+  ],
+  "new": "g_blt_result_66c9b0",
+  "why": ".data int, the last blit result (TDrawArea::Blt_460880)"
+ },
+ {
+  "addr": "0x66C9B4",
+  "old": [
+   "g_66c9b4"
+  ],
+  "new": "g_draw_error_66c9b4",
+  "why": ".data int, the last DirectDraw error (Error_45F1A0 of the result; TDrawArea::Blt_460880 / SetClipBounds_460740)"
+ },
+ {
+  "addr": "0x66C9B8",
+  "old": [
+   "g_66c9b8"
+  ],
+  "new": "g_order_pair_ids_66c9b8",
+  "why": ".data int[2] (unit, target) ids RGE_Unit_Group::Order_471F60 passes"
+ },
+ {
+  "addr": "0x66CB48",
+  "old": [
+   "g_66cb48"
+  ],
+  "new": "g_sort_ids_66cb48",
+  "why": ".data int[] scratch copy of the ids RGE_Unit_Group::Sort_46FCC0 sorts"
+ },
+ {
+  "addr": "0x66CCD8",
+  "old": [
+   "g_66ccd8"
+  ],
+  "new": "g_side_ids_66ccd8",
+  "why": ".data int[] units across the heading's main axis (RGE_Unit_Group::M_46D7B0)"
+ },
+ {
+  "addr": "0x66CDA0",
+  "old": [
+   "g_66CDA0"
+  ],
+  "new": "g_count_types_66CDA0",
+  "why": ".data int[50] master ids C_cluster_469D80::CountTypes_46A190 collects"
+ },
+ {
+  "addr": "0x66CE68",
+  "old": [
+   "g_66CE68"
+  ],
+  "new": "g_count_type_counts_66CE68",
+  "why": ".data int[50] counts per collected master id (CountTypes_46A190)"
+ },
+ {
+  "addr": "0x66CF30",
+  "old": [
+   "g_66cf30"
+  ],
+  "new": "g_refill_taken_ids_66cf30",
+  "why": ".data int[] ids C_cluster_465B10::Refill_4677C0 already placed"
+ },
+ {
+  "addr": "0x66D250",
+  "old": [
+   "g_66d250"
+  ],
+  "new": "g_refill_taken_count_66d250",
+  "why": ".data int, the count of g_refill_taken_ids_66cf30"
+ },
+ {
+  "addr": "0x66D254",
+  "old": [
+   "g_66d254"
+  ],
+  "new": "g_assign_ids_66d254",
+  "why": ".data int[50] ids C_cluster_465B10::Assign_467310 collects"
+ },
+ {
+  "addr": "0x66D31C",
+  "old": [
+   "g_66d31c"
+  ],
+  "new": "g_assign_slot_ids_66d31c",
+  "why": ".data int[50] slot ids C_cluster_465B10::Assign_467110 collects"
+ },
+ {
+  "addr": "0x66D3E4",
+  "old": [
+   "g_66d3e4"
+  ],
+  "new": "g_line_class_counts_66d3e4",
+  "why": ".data int[50] per-class counts of C_cluster_465B10::Line_465BE0"
+ },
+ {
+  "addr": "0x66D4BC",
+  "old": [
+   "g_66d4bc"
+  ],
+  "new": "g_pick_count_66d4bc",
+  "why": ".data int, the count of g_pick_ids_66d4c0 (RGE_Unit_Group::M_472970)"
+ },
+ {
+  "addr": "0x66D4C0",
+  "old": [
+   "g_66d4c0"
+  ],
+  "new": "g_pick_ids_66d4c0",
+  "why": ".data int[] unit ids RGE_Unit_Group orders hand on (Step_470EA0, M_472970)"
+ },
+ {
+  "addr": "0x66D650",
+  "old": [
+   "g_66d650"
+  ],
+  "new": "g_saved_count_66d650",
+  "why": ".data int, count C_cluster_46BF90::SaveValues_472930 saves"
+ },
+ {
+  "addr": "0x66D654",
+  "old": [
+   "g_66d654"
+  ],
+  "new": "g_saved_ids_66d654",
+  "why": ".data int[] ids C_cluster_46BF90::SaveValues_472930 saves"
+ },
+ {
+  "addr": "0x66D7E8",
+  "old": [
+   "g_66d7e8"
+  ],
+  "new": "g_formation_dirs_66d7e8",
+  "why": ".data Vector3[0x28] formation scratch directions (cleared by 0x4654A0)"
+ },
+ {
+  "addr": "0x66D9C8",
+  "old": [
+   "g_66d9c8"
+  ],
+  "new": "g_sorted_count_66d9c8",
+  "why": ".data int, the count of g_sorted_ids_66d9cc (RGE_Unit_Group::Sort_46FCC0)"
+ },
+ {
+  "addr": "0x66D9CC",
+  "old": [
+   "g_66d9cc"
+  ],
+  "new": "g_sorted_ids_66d9cc",
+  "why": ".data int[] ids sorted by distance (RGE_Unit_Group::Sort_46FCC0)"
+ },
+ {
+  "addr": "0x66DB5C",
+  "old": [
+   "g_66db5c"
+  ],
+  "new": "g_formation_debug_66db5c",
+  "why": ".data int, the debug draw mode of C_cluster_465B10::M_468560 (0 off, 1..3)"
+ },
+ {
+  "addr": "0x66DB60",
+  "old": [
+   "g_66db60"
+  ],
+  "new": "g_hotkey_key_66db60",
+  "why": ".data T473390Key THotkeyTable::Decode_473390 decodes into"
+ },
+ {
+  "addr": "0x66DB6C",
+  "old": [
+   "g_66db6c"
+  ],
+  "new": "g_galloc_buf_66db6c",
+  "why": ".data int, the GlobalAlloc'd buffer of sub_473AE0 (grown to g_galloc_size_66DB70)"
+ },
+ {
+  "addr": "0x66DB70",
+  "old": [
+   "g_66DB70"
+  ],
+  "new": "g_galloc_size_66DB70",
+  "why": ".data int, the size of g_galloc_buf_66db6c"
+ },
+ {
+  "addr": "0x66DBC0",
+  "old": [
+   "g_66dbc0"
+  ],
+  "new": "g_block_ids_66dbc0",
+  "why": ".data int[256] blocking object ids of RGE_Action_Object::FollowPath_48F990"
+ },
+ {
+  "addr": "0x66DFC0",
+  "old": [
+   "g_66dfc0"
+  ],
+  "new": "g_path_ignore_id_66dfc0",
+  "why": ".data int, the id RGE_Action_Object::Path_48D8D0 hands to the obstruction helper (Set_494A80)"
+ },
+ {
+  "addr": "0x66DFCC",
+  "old": [
+   "g_66dfcc"
+  ],
+  "new": "g_skip_id_66dfcc",
+  "why": ".data int, the unit id RGE_Action_Object::CanStand_48D680 hands to SetSkip_49C270"
+ },
+ {
+  "addr": "0x66DFD4",
+  "old": [
+   "g_66dfd4"
+  ],
+  "new": "g_skip_id_66dfd4",
+  "why": ".data int, the unit id RGE_Action_Object::CanStand_48D580 hands to SetSkip_49C270"
+ },
+ {
+  "addr": "0x66DFDC",
+  "old": [
+   "g_66dfdc"
+  ],
+  "new": "g_skip_id_66dfdc",
+  "why": ".data int, the unit id Smooth_48BD90 hands to SetSkip_49C270"
+ },
+ {
+  "addr": "0x66DFE4",
+  "old": [
+   "g_66dfe4"
+  ],
+  "new": "g_exclude_ids_66dfe4",
+  "why": ".data int[128] exclusion list (AddExclude_48BD20; Scan_48BAF0 argument)"
+ },
+ {
+  "addr": "0x66E1E4",
+  "old": [
+   "g_66e1e4"
+  ],
+  "new": "g_skip_id_66e1e4",
+  "why": ".data int, the unit id Scan_48BAF0 hands to SetSkip_49C270"
+ },
+ {
+  "addr": "0x66E1F0",
+  "old": [
+   "g_66e1f0"
+  ],
+  "new": "g_scan_hits_66e1f0",
+  "why": ".data hit buffer Scan_48BAF0 hands to SetHits_49C2C0"
+ },
+ {
+  "addr": "0x66E380",
+  "old": [
+   "g_66e380"
+  ],
+  "new": "g_scan_nodes_66e380",
+  "why": ".data TObNode*[] nodes RGE_Object_Manager::Scan_49CF60 returns (count g_scan_count_66e3f4)"
+ },
+ {
+  "addr": "0x66E3F4",
+  "old": [
+   "g_66e3f4"
+  ],
+  "new": "g_scan_count_66e3f4",
+  "why": ".data int, the number of g_scan_nodes_66e380 (Scan_49CF60 output count)"
+ },
+ {
+  "addr": "0x66E3F8",
+  "old": [
+   "g_66e3f8"
+  ],
+  "new": "g_scan_hit_count_66e3f8",
+  "why": ".data int, the count SetHits_49C2C0 fills for g_scan_hits_66e1f0"
+ },
+ {
+  "addr": "0x66E3FC",
+  "old": [
+   "g_66e3fc"
+  ],
+  "new": "g_exclude_count_66e3fc",
+  "why": ".data int, the count of g_exclude_ids_66dfe4 (max 0x80)"
+ },
+ {
+  "addr": "0x66E800",
+  "old": [
+   "g_66e800"
+  ],
+  "new": "g_obstacle_count_66e800",
+  "why": ".data int, the number of live obstacles (Obs_496480 Init / Dtor; the last one frees the shared scratch)"
+ },
+ {
+  "addr": "0x66E804",
+  "old": [
+   "g_66e804"
+  ],
+  "new": "g_obstacle_pts_66e804",
+  "why": ".data Pt2*, the scratch point buffer all obstacles share (capacity g_obstacle_pts_cap_66e808)"
+ },
+ {
+  "addr": "0x66E808",
+  "old": [
+   "g_66e808"
+  ],
+  "new": "g_obstacle_pts_cap_66e808",
+  "why": ".data int, the capacity of g_obstacle_pts_66e804 (Obs_496480::AddPts_492F80)"
+ },
+ {
+  "addr": "0x66E810",
+  "old": [
+   "g_66E810"
+  ],
+  "new": "g_box_x1_66E810",
+  "why": ".data float, the queried box's right edge plus margin (RGE_Object_Manager::Any_49C760)"
+ },
+ {
+  "addr": "0x66E814",
+  "old": [
+   "g_66E814"
+  ],
+  "new": "g_box_x0_66E814",
+  "why": ".data float, the queried box's left edge minus margin (Any_49C760)"
+ },
+ {
+  "addr": "0x66E818",
+  "old": [
+   "g_66E818"
+  ],
+  "new": "g_box_y1_66E818",
+  "why": ".data float, the queried box's bottom edge plus margin (Any_49C760)"
+ },
+ {
+  "addr": "0x66E81C",
+  "old": [
+   "g_66E81C"
+  ],
+  "new": "g_box_y0_66E81C",
+  "why": ".data float, the queried box's top edge minus margin (Any_49C760)"
+ },
+ {
+  "addr": "0x66E820",
+  "old": [
+   "g_66E820"
+  ],
+  "new": "g_seg_max_x_66E820",
+  "why": ".data float, max(x0, x1) of the tested segment (RGE_Object_Manager::Blocked_49C310)"
+ },
+ {
+  "addr": "0x66E824",
+  "old": [
+   "g_66E824"
+  ],
+  "new": "g_seg_min_x_66E824",
+  "why": ".data float, min(x0, x1) of the tested segment (Blocked_49C310)"
+ },
+ {
+  "addr": "0x66E828",
+  "old": [
+   "g_66E828"
+  ],
+  "new": "g_seg_max_y_66E828",
+  "why": ".data float, max(y0, y1) of the tested segment (Blocked_49C310)"
+ },
+ {
+  "addr": "0x66E82C",
+  "old": [
+   "g_66E82C"
+  ],
+  "new": "g_seg_min_y_66E82C",
+  "why": ".data float, min(y0, y1) of the tested segment (Blocked_49C310)"
+ },
+ {
+  "addr": "0x66E830",
+  "old": [
+   "g_66E830"
+  ],
+  "new": "g_seg_x0_66E830",
+  "why": ".data float, the tested segment's start x (Blocked_49C310, Scan_49CF60, Hit_49D7E0)"
+ },
+ {
+  "addr": "0x66E834",
+  "old": [
+   "g_66E834"
+  ],
+  "new": "g_seg_y0_66E834",
+  "why": ".data float, the tested segment's start y"
+ },
+ {
+  "addr": "0x66E838",
+  "old": [
+   "g_66E838"
+  ],
+  "new": "g_seg_x1_66E838",
+  "why": ".data float, the tested segment's end x"
+ },
+ {
+  "addr": "0x66E83C",
+  "old": [
+   "g_66E83C"
+  ],
+  "new": "g_seg_y1_66E83C",
+  "why": ".data float, the tested segment's end y"
+ },
+ {
+  "addr": "0x66E840",
+  "old": [
+   "g_66E840"
+  ],
+  "new": "g_obmanager_log_66E840",
+  "why": ".data char, obstruction-manager logging enabled (RGE_Object_Manager Ctor / Add / Remove log when set)"
+ },
+ {
+  "addr": "0x66F63C",
+  "old": [
+   "g_66f63c"
+  ],
+  "new": "g_ptlist_next_id_66f63c",
+  "why": ".data int, the next id S4A6930::Init_4A6930 hands out"
+ },
+ {
+  "addr": "0x66F640",
+  "old": [
+   "g_66F640"
+  ],
+  "new": "g_path_pair_ids_66F640",
+  "why": ".data int[2] (unit, target) ids sub_4A7900 passes to the planner 0x4A7720"
+ },
+ {
+  "addr": "0x66F64C",
+  "old": [
+   "g_66f64c"
+  ],
+  "new": "g_path_cost_table_66f64c",
+  "why": ".data int[256] table RGE_Path_Finder::Hook_4A8240 fills (i * 16.0 ...)"
+ },
+ {
+  "addr": "0x66FA50",
+  "old": [
+   "g_66FA50"
+  ],
+  "new": "g_path_finder_66FA50",
+  "why": ".data the RGE_Path_Finder object (Init_4A8320 by RGE_Game_World::MapNotify_5EA740; Find_4A83B0)"
+ },
+ {
+  "addr": "0x66FA50",
+  "old": [
+   "g_66fa50"
+  ],
+  "new": "g_path_finder_66fa50",
+  "why": ".data the RGE_Path_Finder object (Find_4A83B0)"
+ },
+ {
+  "addr": "0x73E28C",
+  "old": [
+   "g_73e28c"
+  ],
+  "new": "g_path_arg7_73e28c",
+  "why": ".data int, RGE_Action_Object::Path_48DC00's 7th argument kept for the search (-1 after)"
+ },
+ {
+  "addr": "0x73E290",
+  "old": [
+   "g_73e290"
+  ],
+  "new": "g_path_arg8_73e290",
+  "why": ".data int, RGE_Action_Object::Path_48DC00's 8th argument kept for the search (-1 after)"
+ },
+ {
+  "addr": "0x73E294",
+  "old": [
+   "g_73e294"
+  ],
+  "new": "g_path_arg9_73e294",
+  "why": ".data int, RGE_Action_Object::Path_48DC00's 9th argument kept for the search (-1 after)"
+ },
+ {
+  "addr": "0x73E29C",
+  "old": [
+   "g_73e29c"
+  ],
+  "new": "g_selected_ids_73e29c",
+  "why": ".data int[] ids RGE_Player::GetSelected_4ADD70 collects and returns"
+ },
+ {
+  "addr": "0x73E348",
+  "old": [
+   "g_73E348"
+  ],
+  "new": "g_edit_in_wndproc_73E348",
+  "why": ".data int, set while TEditPanel::WndProc_4B3950 runs (Focus_4B3330 skips then)"
+ },
+ {
+  "addr": "0x73E34C",
+  "old": [
+   "g_73E34C"
+  ],
+  "new": "g_edit_char_filtered_73E34C",
+  "why": ".data int, TEditPanel::FilterChar_4B3DB0's pending-filter flag (Focus_4B3330 clears it)"
+ },
+ {
+  "addr": "0x73E354",
+  "old": [
+   "g_73e354"
+  ],
+  "new": "g_str_empty_73e354",
+  "why": ".data empty string C_cluster_4BD5A0::GetLineText2_4BD560 returns"
+ },
+ {
+  "addr": "0x73E355",
+  "old": [
+   "g_73e355"
+  ],
+  "new": "g_str_empty_73e355",
+  "why": ".data empty string TInputPanel::GetLineText_4BD4B0 returns"
+ },
+ {
+  "addr": "0x73E358",
+  "old": [
+   "g_73E358"
+  ],
+  "new": "g_markup_buf_73E358",
+  "why": ".data char[] buffer TInputPanel::SetMarkupText_4BAE80 expands markup into"
+ },
+ {
+  "addr": "0x73F35C",
+  "old": [
+   "g_73F35C"
+  ],
+  "new": "g_wrap_time_73F35C",
+  "why": ".data int, the time TInputPanel::WordWrapAppend_4BA810 took (timeGetTime delta)"
+ },
+ {
+  "addr": "0x73F360",
+  "old": [
+   "g_73F360"
+  ],
+  "new": "g_wrap_time_sum_73F360",
+  "why": ".data int, the summed inner time of TInputPanel::WordWrapAppend_4BA810"
+ },
+ {
+  "addr": "0x73FAC0",
+  "old": [
+   "g_73fac0"
+  ],
+  "new": "g_cpu_speed_73fac0",
+  "why": ".data double, the cached CPU speed CpuSpeed_4BD830 measures"
+ },
+ {
+  "addr": "0x73FAC8",
+  "old": [
+   "g_73fac8"
+  ],
+  "new": "g_cpu_speed_done_73fac8",
+  "why": ".data char, set once CpuSpeed_4BD830 has measured"
+ },
+ {
+  "addr": "0x73FACC",
+  "old": [
+   "g_73facc"
+  ],
+  "new": "g_io_nodes_73facc",
+  "why": ".data T4BE3B0Node* list head (sub_4BE0F0 adds, sub_4BE300 removes)"
+ },
+ {
+  "addr": "0x73FCD8",
+  "old": [
+   "g_73fcd8"
+  ],
+  "new": "g_find_data_73fcd8",
+  "why": ".data WIN32_FIND_DATA buffer of FindFirstFileA (sub_4BEF00)"
+ },
+ {
+  "addr": "0x73FE18",
+  "old": [
+   "g_73fe18"
+  ],
+  "new": "g_io_read_total_73fe18",
+  "why": ".data int, bytes read since the file was opened (sub_4BE980)"
+ },
+ {
+  "addr": "0x73FE1C",
+  "old": [
+   "g_73fe1c"
+  ],
+  "new": "g_io_fd_73fe1c",
+  "why": ".data int, the file descriptor the compressed I/O works on (sub_4BE700 / 4BE760 / 4BE7E0 open, sub_4BE860 resets to -1)"
+ },
+ {
+  "addr": "0x73FE20",
+  "old": [
+   "g_73fe20"
+  ],
+  "new": "g_io_src_pos_73fe20",
+  "why": ".data int, read position in the compressed source buffer (sub_4BE980)"
+ },
+ {
+  "addr": "0x73FE24",
+  "old": [
+   "g_73fe24"
+  ],
+  "new": "g_io_comp_73fe24",
+  "why": ".data int, the compressor / inflater handle (sub_440F90 on close)"
+ },
+ {
+  "addr": "0x73FE28",
+  "old": [
+   "g_73fe28"
+  ],
+  "new": "g_io_buf_pos_73fe28",
+  "why": ".data int, position in the 0x10000-byte buffer (sub_4BE980)"
+ },
+ {
+  "addr": "0x73FE2C",
+  "old": [
+   "g_73fe2c"
+  ],
+  "new": "g_io_buf_ptr_73fe2c",
+  "why": ".data int, the read pointer into the buffer (sub_4BE980 memcpy source)"
+ },
+ {
+  "addr": "0x73FE30",
+  "old": [
+   "g_73fe30"
+  ],
+  "new": "g_io_mode_73fe30",
+  "why": ".data byte, the I/O mode (2 after open; 1 = compressing)"
+ },
+ {
+  "addr": "0x73FE34",
+  "old": [
+   "g_73fe34"
+  ],
+  "new": "g_io_buf_73fe34",
+  "why": ".data int, the allocated output buffer (freed by sub_4BE860)"
+ },
+ {
+  "addr": "0x73FE38",
+  "old": [
+   "g_73fe38"
+  ],
+  "new": "g_io_src_buf_73fe38",
+  "why": ".data int, the allocated source buffer (freed by sub_4BE860)"
+ },
+ {
+  "addr": "0x73FE3C",
+  "old": [
+   "g_73fe3c"
+  ],
+  "new": "g_io_remaining_73fe3c",
+  "why": ".data int, bytes left (sub_4BE920 / sub_4BE980 subtract)"
+ },
+ {
+  "addr": "0x73FE44",
+  "old": [
+   "g_73fe44"
+  ],
+  "new": "g_rms_log_73fe44",
+  "why": ".data int, the random-map script parser's log handle (sub_4378C0 first argument)"
+ },
+ {
+  "addr": "0x73FE48",
+  "old": [
+   "g_73fe48"
+  ],
+  "new": "g_fade_arg6_73fe48",
+  "why": ".data int, FadeStart_4D6D40's 6th argument (Blend_422E20 last argument)"
+ },
+ {
+  "addr": "0x73FE4C",
+  "old": [
+   "g_73fe4c"
+  ],
+  "new": "g_fade_arg5_73fe4c",
+  "why": ".data int, FadeStart_4D6D40's 5th argument (Blend_422E20 argument)"
+ },
+ {
+  "addr": "0x73FE50",
+  "old": [
+   "g_73fe50"
+  ],
+  "new": "g_fade_percent_73fe50",
+  "why": ".data int, the fade percentage FadeStep_4D6E50 computes"
+ },
+ {
+  "addr": "0x73FE54",
+  "old": [
+   "g_73fe54"
+  ],
+  "new": "g_fade_duration_sq_73fe54",
+  "why": ".data float, the fade duration squared"
+ },
+ {
+  "addr": "0x73FE58",
+  "old": [
+   "g_73fe58"
+  ],
+  "new": "g_fade_duration_73fe58",
+  "why": ".data float, the fade duration in seconds"
+ },
+ {
+  "addr": "0x73FE5C",
+  "old": [
+   "g_73fe5c"
+  ],
+  "new": "g_fade_start_73fe5c",
+  "why": ".data int, timeGetTime() when the fade started"
+ },
+ {
+  "addr": "0x73FE60",
+  "old": [
+   "g_73fe60"
+  ],
+  "new": "g_fade_palette_73fe60",
+  "why": ".data PaletteEntry[256], the blended palette FadeStep_4D6E50 sets"
+ },
+ {
+  "addr": "0x740260",
+  "old": [
+   "g_740260"
+  ],
+  "new": "g_fade_start_palette_740260",
+  "why": ".data PaletteEntry[256], the start palette FadeStart_4D6D40 copies from the area"
+ },
+ {
+  "addr": "0x740660",
+  "old": [
+   "g_740660"
+  ],
+  "new": "g_fade_in_740660",
+  "why": ".data char, FadeStart_4D6D40's fade_in argument"
+ },
+ {
+  "addr": "0x740664",
+  "old": [
+   "g_740664"
+  ],
+  "new": "g_fade_target_740664",
+  "why": ".data int, FadeStart_4D6D40's target colour"
+ },
+ {
+  "addr": "0x740668",
+  "old": [
+   "g_740668"
+  ],
+  "new": "g_fade_area_740668",
+  "why": ".data the draw area FadeStart_4D6D40 fades (SetPalette_461CA0)"
+ },
+ {
+  "addr": "0x74066C",
+  "old": [
+   "g_74066C"
+  ],
+  "new": "g_compare_a_74066C",
+  "why": ".data void*, the first operand Compare_4E0330 keeps"
+ },
+ {
+  "addr": "0x740670",
+  "old": [
+   "g_740670"
+  ],
+  "new": "g_compare_b_740670",
+  "why": ".data void*, the second operand Compare_4E0330 keeps"
+ },
+ {
+  "addr": "0x740674",
+  "old": [
+   "g_740674"
+  ],
+  "new": "g_tooltip_time_740674",
+  "why": ".data unsigned, the last tooltip show time (TRIBE_Screen_Game::UpdateTip_4E1FD0, 0x7D ms)"
+ },
+ {
+  "addr": "0x740678",
+  "old": [
+   "g_740678"
+  ],
+  "new": "g_tooltip_force_740678",
+  "why": ".data int, set by ResetTooltip_4E00D0, consumed by UpdateTip_4E1FD0"
+ },
+ {
+  "addr": "0x74067C",
+  "old": [
+   "g_74067C"
+  ],
+  "new": "g_close_requested_74067C",
+  "why": ".data int, close-request latch (WM_CLOSE seen once, TRIBE_Screen_Game::HandleInput_4DC1E0)"
+ },
+ {
+  "addr": "0x740680",
+  "old": [
+   "g_740680"
+  ],
+  "new": "g_game_sound_id_740680",
+  "why": ".data int, the sound id the game screen adds (AddId_524690(0xB92 ...)) and removes"
+ },
+ {
+  "addr": "0x740698",
+  "old": [
+   "g_740698"
+  ],
+  "new": "g_default_scn_name_740698",
+  "why": ".data char[] \"default%d.scn\" name TRIBE_Screen_Sed::SaveDefault_5142F0 builds and returns"
+ },
+ {
+  "addr": "0x74079C",
+  "old": [
+   "g_74079c"
+  ],
+  "new": "g_shape_draw_flags_74079c",
+  "why": ".data int, the draw flags TShape::Draw_51EFF0 passes / tests (bits 0..3, colour << 4)"
+ },
+ {
+  "addr": "0x7407A0",
+  "old": [
+   "g_7407a0"
+  ],
+  "new": "g_shape_draw_key_7407a0",
+  "why": ".data int, the sort key (screen y) the shape draws add with (RGE_Static_Object::Draw_5276E0 sets it)"
+ },
+ {
+  "addr": "0x7407A4",
+  "old": [
+   "g_7407a4"
+  ],
+  "new": "g_shape_draw_arg_7407a4",
+  "why": ".data int, the value the shape draws pass after sub_6198E0 (RGE_Sprite::Draw_525B00 sets it)"
+ },
+ {
+  "addr": "0x7407A8",
+  "old": [
+   "g_7407a8"
+  ],
+  "new": "g_shape_draw_id_7407a8",
+  "why": ".data int, the object id the shape draws carry (RGE_Static_Object::Draw_5276E0 sets id_04; -1 for terrain)"
+ },
+ {
+  "addr": "0x7407AC",
+  "old": [
+   "g_7407ac"
+  ],
+  "new": "g_drawing_terrain_7407ac",
+  "why": ".data int, set while V5D_View::DrawTerrain_5D6B70 draws (TShape::Draw tests it)"
+ },
+ {
+  "addr": "0x7407B0",
+  "old": [
+   "g_7407B0"
+  ],
+  "new": "g_draw_list_7407B0",
+  "why": ".data the draw list the shape draws add to (Add_5DC6D0)"
+ },
+ {
+  "addr": "0x7407B0",
+  "old": [
+   "g_7407b0"
+  ],
+  "new": "g_draw_list_7407b0",
+  "why": ".data the draw list the shape / outline draws add to (Add_5DC6D0, Add_5DC8F0)"
+ },
+ {
+  "addr": "0x7407B4",
+  "old": [
+   "g_7407b4"
+  ],
+  "new": "g_span_open_7407b4",
+  "why": ".data byte, a span run is open (TShape::Span_51F850 / FlushSpan_51F8B0)"
+ },
+ {
+  "addr": "0x7407B8",
+  "old": [
+   "g_7407b8"
+  ],
+  "new": "g_span_start_7407b8",
+  "why": ".data int, the open run's start (TShape::Span_51F850)"
+ },
+ {
+  "addr": "0x7407BC",
+  "old": [
+   "g_7407bc"
+  ],
+  "new": "g_span_length_7407bc",
+  "why": ".data int, the open run's length (TShape::Span_51F850)"
+ },
+ {
+  "addr": "0x7407C0",
+  "old": [
+   "g_7407c0"
+  ],
+  "new": "g_span_pairs_7407c0",
+  "why": ".data TSpan51F*, the span pair list TShape::BuildCache_51F3D0 builds"
+ },
+ {
+  "addr": "0x7407C4",
+  "old": [
+   "g_7407c4"
+  ],
+  "new": "g_span_pair_count_7407c4",
+  "why": ".data int, the count of g_span_pairs_7407c0"
+ },
+ {
+  "addr": "0x7407C8",
+  "old": [
+   "g_7407c8"
+  ],
+  "new": "g_span_pair_cap_7407c8",
+  "why": ".data int, the capacity of g_span_pairs_7407c0 (TShape::AddSpan_51F910 doubles it)"
+ },
+ {
+  "addr": "0x7407CC",
+  "old": [
+   "g_7407cc"
+  ],
+  "new": "g_sound_muted_7407cc",
+  "why": ".data byte, RGE_Sound::Play_51FF10 returns early when set (doppelganger ctor / Reinit set it around their work)"
+ },
+ {
+  "addr": "0x7408E4",
+  "old": [
+   "g_7408e4"
+  ],
+  "new": "g_unit_log_file_7408e4",
+  "why": ".data FILE* of fopen(\"c:\\\\aoeunit.txt\") (RGE_Static_Object::Log_52BCA0)"
+ },
+ {
+  "addr": "0x7408EC",
+  "old": [
+   "g_7408ec"
+  ],
+  "new": "g_skip_ids_7408ec",
+  "why": ".data int[3] ids TRIBE_Building_Object::Scan_531D80 hands to SetSkip_49C270"
+ },
+ {
+  "addr": "0x7408FC",
+  "old": [
+   "g_7408fc"
+  ],
+  "new": "g_scan_ids_7408fc",
+  "why": ".data int[] ids TRIBE_Building_Object::M_531BF0 collects with Scan_531D80"
+ },
+ {
+  "addr": "0x740990",
+  "old": [
+   "g_740990"
+  ],
+  "new": "g_load_marker_740990",
+  "why": ".data char, the 1-byte marker S538660::Load_538B50 reads"
+ },
+ {
+  "addr": "0x740994",
+  "old": [
+   "g_740994"
+  ],
+  "new": "g_hunt_ids_740994",
+  "why": ".data int[16] ids TRIBE_Action_Hunt::Collect_544AE0 collects"
+ },
+ {
+  "addr": "0x7409D4",
+  "old": [
+   "g_7409D4"
+  ],
+  "new": "g_hunt_count_7409D4",
+  "why": ".data int, the count of g_hunt_ids_740994"
+ },
+ {
+  "addr": "0x7409D8",
+  "old": [
+   "g_7409d8"
+  ],
+  "new": "g_repair_dist_7409d8",
+  "why": ".data float, the actor-to-target distance minus 2 (TRIBE_Action_Repair::Update_548BC0)"
+ },
+ {
+  "addr": "0x7409DC",
+  "old": [
+   "g_7409DC"
+  ],
+  "new": "g_ai_log_7409DC",
+  "why": ".data char*, the AI log object (sub_4108A0 first argument, 0x54F000)"
+ },
+ {
+  "addr": "0x7409E0",
+  "old": [
+   "g_7409E0"
+  ],
+  "new": "g_ai_tactical_7409E0",
+  "why": ".data char*, the AI tactical module (SetSn_579660; = ai +0x1068 -> +0x40E4)"
+ },
+ {
+  "addr": "0x7409E4",
+  "old": [
+   "g_7409E4"
+  ],
+  "new": "g_ai_build_7409E4",
+  "why": ".data char*, the AI build / strategy object (Upgrade_5612F0, Class_5606C0)"
+ },
+ {
+  "addr": "0x7409E8",
+  "old": [
+   "g_7409E8"
+  ],
+  "new": "g_ai_build_list_7409E8",
+  "why": ".data char*, the AI build list (Add_550870; = ai +0x1068 -> +0x104)"
+ },
+ {
+  "addr": "0x7409F8",
+  "old": [
+   "g_7409F8"
+  ],
+  "new": "g_ai_chat_buf_7409F8",
+  "why": ".data char[0x100] chat string buffer (GetString_41C920 for TXChat_42A6E0)"
+ },
+ {
+  "addr": "0x740AF8",
+  "old": [
+   "g_740af8"
+  ],
+  "new": "g_ai_rule_fired_740af8",
+  "why": ".data int, set by sub_54DF40 once a rule action ran (tested by the facts 0x553840 / 0x553B20)"
+ },
+ {
+  "addr": "0x740B00",
+  "old": [
+   "g_740B00"
+  ],
+  "new": "g_ai_string_table_740B00",
+  "why": ".data T740B00Rec[11] (key, value) rows sub_54DE00 / 0x54E850 look the rule engine's key up in"
+ },
+ {
+  "addr": "0x740B54",
+  "old": [
+   "g_740b54"
+  ],
+  "new": "g_ai_set_values_740b54",
+  "why": ".data int[] values Set_54F1C0 stores and sub_5562A0 compares"
+ },
+ {
+  "addr": "0x740E58",
+  "old": [
+   "g_740E58"
+  ],
+  "new": "g_ai_signal_bits_740E58",
+  "why": ".data byte[][0x100] per-player bit sets sub_54DE00 clears"
+ },
+ {
+  "addr": "0x741758",
+  "old": [
+   "g_741758"
+  ],
+  "new": "g_ai_fact_values_741758",
+  "why": ".data int[256] values Fact_554AB0 reads (saved / loaded by C_cluster_456360)"
+ },
+ {
+  "addr": "0x741B58",
+  "old": [
+   "g_741b58"
+  ],
+  "new": "g_ai_saved_values_741b58",
+  "why": ".data int[256] values Get_55A0C0 reads (saved / loaded by C_cluster_456360)"
+ },
+ {
+  "addr": "0x741F58",
+  "old": [
+   "g_741f58"
+  ],
+  "new": "g_ai_timers_741f58",
+  "why": ".data TAIScriptTimers*, the AI timer table (Enable / Disable / TimerTriggered)"
+ },
+ {
+  "addr": "0x741F78",
+  "old": [
+   "g_741f78"
+  ],
+  "new": "g_ai_game_val_5BB140_741f78",
+  "why": ".data int, cached g_game_6645c4->Get_5BB140() (sub_556D50; Get_5546C0)"
+ },
+ {
+  "addr": "0x741F7C",
+  "old": [
+   "g_741f7c"
+  ],
+  "new": "g_ai_game_val_5BB150_741f7c",
+  "why": ".data int, cached g_game_6645c4->Get_5BB150() (sub_556D50; Get_5561B0)"
+ },
+ {
+  "addr": "0x741F80",
+  "old": [
+   "g_741f80"
+  ],
+  "new": "g_ai_game_val_5BAD70_741f80",
+  "why": ".data int, cached g_game_6645c4->Get_5BAD70() (sub_556D50; IsFirst_554E50)"
+ },
+ {
+  "addr": "0x741F84",
+  "old": [
+   "g_741f84"
+  ],
+  "new": "g_ai_game_val_5BAEA0_741f84",
+  "why": ".data int, cached g_game_6645c4->Get_5BAEA0() (sub_556D50; IsSecond_554E70)"
+ },
+ {
+  "addr": "0x741F88",
+  "old": [
+   "g_741f88"
+  ],
+  "new": "g_ai_game_val_5BB110_741f88",
+  "why": ".data int, cached g_game_6645c4->Get_5BB110() (sub_556D50, default 1)"
+ },
+ {
+  "addr": "0x741F8C",
+  "old": [
+   "g_741f8c"
+  ],
+  "new": "g_ai_game_val_5BB120_741f8c",
+  "why": ".data int, cached g_game_6645c4->Get_5BB120() (sub_556D50, default 2)"
+ },
+ {
+  "addr": "0x741F90",
+  "old": [
+   "g_741f90"
+  ],
+  "new": "g_ai_game_val_421800_741f90",
+  "why": ".data int, cached g_game_6645c4->Get9AE_421800() (sub_556D50; Get_5542B0)"
+ },
+ {
+  "addr": "0x741F94",
+  "old": [
+   "g_741f94"
+  ],
+  "new": "g_ai_game_val_4219E0_741f94",
+  "why": ".data int, cached g_game_6645c4->Get9BE_4219E0() (sub_556D50)"
+ },
+ {
+  "addr": "0x741FA0",
+  "old": [
+   "g_741fa0"
+  ],
+  "new": "g_ai_load_buf_741fa0",
+  "why": ".data char[0xFA00] block T_55B520 reads"
+ },
+ {
+  "addr": "0x7519A0",
+  "old": [
+   "g_7519A0"
+  ],
+  "new": "g_ai_grid_a_7519A0",
+  "why": ".data grid object (Init_473410(0x32, 0x32); C_cluster_55FA40::Land_565E30 / Paint_5663C0)"
+ },
+ {
+  "addr": "0x7519C8",
+  "old": [
+   "g_7519C8"
+  ],
+  "new": "g_ai_grid_b_7519C8",
+  "why": ".data grid object (Init_473410(0x32, 0x32); C_cluster_55FA40::Land_565E30 / Paint_5662B0)"
+ },
+ {
+  "addr": "0x7519F0",
+  "old": [
+   "g_7519F0"
+  ],
+  "new": "g_ai_map_grid_7519F0",
+  "why": ".data grid object (Init_473410(0xFF, 0xFF); C_cluster_55FA40::Place_561340)"
+ },
+ {
+  "addr": "0x751A18",
+  "old": [
+   "g_751a18"
+  ],
+  "new": "g_find_list_751a18",
+  "why": ".data List55FA40, function-local static of C_cluster_55FA40::Find_568DA0"
+ },
+ {
+  "addr": "0x751A28",
+  "old": [
+   "g_751a28"
+  ],
+  "new": "g_find_cands_751a28",
+  "why": ".data C_global_751A28, function-local static of C_cluster_55FA40::Find_568DA0 (candidates)"
+ },
+ {
+  "addr": "0x75FA50",
+  "old": [
+   "g_75fa50"
+  ],
+  "new": "g_find_statics_guard_75fa50",
+  "why": ".data byte, the guard bits of Find_568DA0's two function-local statics"
+ },
+ {
+  "addr": "0x75FA54",
+  "old": [
+   "g_75fa54"
+  ],
+  "new": "g_cand_ordered_75fa54",
+  "why": ".data char[0x80] per-candidate \"already ordered\" flags (C_global_751A28::Order_568840)"
+ },
+ {
+  "addr": "0x75FAD4",
+  "old": [
+   "g_75fad4"
+  ],
+  "new": "g_loading_random_game_75fad4",
+  "why": ".data int, the script being loaded is \"RandomGame\" (TribeStrategyAIModule::Load_56F3B0)"
+ },
+ {
+  "addr": "0x75FAD8",
+  "old": [
+   "g_75fad8"
+  ],
+  "new": "g_group_targets_75fad8",
+  "why": ".data int[5] target ids TacticalAIGroup::Update_570150 collects"
+ },
+ {
+  "addr": "0x75FAF0",
+  "old": [
+   "g_75faf0"
+  ],
+  "new": "g_group_load_buf_75faf0",
+  "why": ".data int[60] block TacticalAIGroup::Load_56FB00 reads (0xF0 bytes)"
+ },
+ {
+  "addr": "0x75FBEC",
+  "old": [
+   "g_75fbec"
+  ],
+  "new": "g_upgrade_scan_ids_75fbec",
+  "why": ".data int[25] ids TRIBE_Player::Upgrade_5A5340 collects with Scan_531D80"
+ },
+ {
+  "addr": "0x75FC50",
+  "old": [
+   "g_75FC50"
+  ],
+  "new": "g_help_unit_id_75FC50",
+  "why": ".data int, the id of the remembered class-0x12 unit (TRIBE_Player::Flags_5A2640; GetHelp_5A2800 compares)"
+ },
+ {
+  "addr": "0x75FC54",
+  "old": [
+   "g_75FC54"
+  ],
+  "new": "g_help_unit_count_75FC54",
+  "why": ".data int, the count of class-0x12 units TRIBE_Player::Flags_5A2640 counts"
+ },
+ {
+  "addr": "0x75FC58",
+  "old": [
+   "g_75fc58"
+  ],
+  "new": "g_save_marker_75fc58",
+  "why": ".data char, the marker byte between player sections (version >= 10.55)"
+ },
+ {
+  "addr": "0x75FC5C",
+  "old": [
+   "g_75fc5c"
+  ],
+  "new": "g_inventory_panel_75fc5c",
+  "why": ".data the inventory panel TRIBE_Game::SetViewPlayer_5B2D00 / Notify_5B5D00 set row flags on (SetRowFlag_5A72E0)"
+ },
+ {
+  "addr": "0x75FC60",
+  "old": [
+   "g_75fc60"
+  ],
+  "new": "g_key_name_75fc60",
+  "why": ".data char[] key name Cv_5BCAD0::KeyName_5BCAD0 builds (\"%s%s%s%s\") and returns"
+ },
+ {
+  "addr": "0x75FCC4",
+  "old": [
+   "g_75fcc4"
+  ],
+  "new": "g_title_75fcc4",
+  "why": ".data char[0x100] title string TRIBE_Game::Title_5BC350 loads (0x47E / 0x47F) and returns"
+ },
+ {
+  "addr": "0x75FDC4",
+  "old": [
+   "g_75fdc4"
+  ],
+  "new": "g_str_empty_75fdc4",
+  "why": ".data empty string TRIBE_Game::Clear_5BB230 clears and returns"
+ },
+ {
+  "addr": "0x75FDD0",
+  "old": [
+   "g_75fdd0"
+  ],
+  "new": "g_video_hwnd_75fdd0",
+  "why": ".data int, a window CvApp_5B1190 destroys (DestroyWindow)"
+ },
+ {
+  "addr": "0x75FDE0",
+  "old": [
+   "g_75fde0"
+  ],
+  "new": "g_notified_a_75fde0",
+  "why": ".data byte[9] per-player \"already notified\" marks (TRIBE_Game::Notify_5B5D00)"
+ },
+ {
+  "addr": "0x75FDEC",
+  "old": [
+   "g_75fdec"
+  ],
+  "new": "g_notified_b_75fdec",
+  "why": ".data byte[9] per-player \"already notified\" marks (TRIBE_Game::Notify_5B5D00)"
+ },
+ {
+  "addr": "0x75FDF8",
+  "old": [
+   "g_75fdf8"
+  ],
+  "new": "g_notified_c_75fdf8",
+  "why": ".data byte[9] per-player \"already notified\" marks (TRIBE_Game::Notify_5B5D00)"
+ },
+ {
+  "addr": "0x75FE04",
+  "old": [
+   "g_75fe04"
+  ],
+  "new": "g_notified_d_75fe04",
+  "why": ".data int[9] per-player \"already notified\" marks (TRIBE_Game::Notify_5B5D00, CommNotify_5BBD40)"
+ },
+ {
+  "addr": "0x75FF18",
+  "old": [
+   "g_75FF18"
+  ],
+  "new": "g_no_music_75FF18",
+  "why": ".data int, set by TRIBE_Game::CmdLine_5B1D40; TerrainMusic_4E1E10 plays nothing when set"
+ },
+ {
+  "addr": "0x75FF18",
+  "old": [
+   "g_75ff18"
+  ],
+  "new": "g_no_music_75ff18",
+  "why": ".data int, set by TRIBE_Game::CmdLine_5B1D40 (command-line switch)"
+ },
+ {
+  "addr": "0x75FF38",
+  "old": [
+   "g_75ff38"
+  ],
+  "new": "g_comm_quiet_75ff38",
+  "why": ".data int; the comm handler skips its drop / timeout handling when set (StartTurn_426740, HandleSystemMessage_429A50, CloseGameScreens_431DA0)"
+ },
+ {
+  "addr": "0x75FF3C",
+  "old": [
+   "g_75ff3c"
+  ],
+  "new": "g_movie_75ff3c",
+  "why": ".data the media object TRIBE_Game::StartMovie_5B4590 news (T5B4590Media \"intro\" ...)"
+ },
+ {
+  "addr": "0x75FF40",
+  "old": [
+   "g_75ff40"
+  ],
+  "new": "g_movie_8_1_played_75ff40",
+  "why": ".data int, set once movie (8, 1) has played (TRIBE_Game::Hook_5B4B10)"
+ },
+ {
+  "addr": "0x75FF44",
+  "old": [
+   "g_75ff44"
+  ],
+  "new": "g_have_codec_75ff44",
+  "why": ".data int, ICInfo('vidc', 'iv50') result (TRIBE_Game::SetupGame_5B17D0); StartMovie_5B4590 skips without it"
+ },
+ {
+  "addr": "0x75FF48",
+  "old": [
+   "g_75FF48"
+  ],
+  "new": "g_timing_stats_75FF48",
+  "why": ".data int, the timing-stats toggle (TRIBE_Screen_Game::M_4E30C0 flips it; TRIBE_Game::TimingStats_5B5AB0)"
+ },
+ {
+  "addr": "0x75FF50",
+  "old": [
+   "g_75ff50"
+  ],
+  "new": "g_idle_time_75ff50",
+  "why": ".data unsigned, the last 500 ms idle stamp (TRIBE_Game::Idle_5BB2D0)"
+ },
+ {
+  "addr": "0x7715E0",
+  "old": [
+   "g_7715e0"
+  ],
+  "new": "g_ai_file_names_7715e0",
+  "why": ".data char**, the AI (.per) file names TRIBE_World::Save_5CE750 writes (calloc(100, 4))"
+ },
+ {
+  "addr": "0x7715E4",
+  "old": [
+   "g_7715e4"
+  ],
+  "new": "g_ai_file_count_7715e4",
+  "why": ".data int, the count of g_ai_file_names_7715e0"
+ },
+ {
+  "addr": "0x7715E8",
+  "old": [
+   "g_7715e8"
+  ],
+  "new": "g_ai_file_cap_7715e8",
+  "why": ".data int 100, the capacity of g_ai_file_names_7715e0 (AiPath_5CEC20)"
+ },
+ {
+  "addr": "0x7715F0",
+  "old": [
+   "g_7715f0"
+  ],
+  "new": "g_vec_tmp_x_7715f0",
+  "why": ".data float, the shared temp vector's x (zeroed by Init_5CFAF0)"
+ },
+ {
+  "addr": "0x7715F4",
+  "old": [
+   "g_7715f4"
+  ],
+  "new": "g_vec_tmp_y_7715f4",
+  "why": ".data float, the shared temp vector's y"
+ },
+ {
+  "addr": "0x7715F8",
+  "old": [
+   "g_7715f8"
+  ],
+  "new": "g_vec_tmp_z_7715f8",
+  "why": ".data float, the shared temp vector's z"
+ },
+ {
+  "addr": "0x771600",
+  "old": [
+   "g_771600"
+  ],
+  "new": "g_icm_tables_771600",
+  "why": ".data byte**, the 9 VIEW_ICM remap tables indexed by RGB555 (RGE_View::Sub_5D28D0)"
+ },
+ {
+  "addr": "0x771604",
+  "old": [
+   "g_771604"
+  ],
+  "new": "g_icm_palette_771604",
+  "why": ".data byte[9][0x100] remap per palette entry (TDrawSystem::Hook_45F6F0)"
+ },
+ {
+  "addr": "0x771F08",
+  "old": [
+   "g_771f08"
+  ],
+  "new": "g_view_hits_771f08",
+  "why": ".data ViewHitOut[64] pick hits (RGE_View::Pick_5E1A50)"
+ },
+ {
+  "addr": "0x772208",
+  "old": [
+   "g_772208"
+  ],
+  "new": "g_sed_cycle_772208",
+  "why": ".data int, the value the scenario editor's B key cycles 0..8 (TRIBE_Screen_Sed::Key_50A3E0)"
+ },
+ {
+  "addr": "0x77220C",
+  "old": [
+   "g_77220c"
+  ],
+  "new": "g_explored_mask_77220c",
+  "why": ".data int, the explored mask V5D_View::DrawTerrain_5D6B70 sets (RGE_Map::DrawList_482BB0)"
+ },
+ {
+  "addr": "0x772210",
+  "old": [
+   "g_772210"
+  ],
+  "new": "g_visible_mask_772210",
+  "why": ".data int, the visible mask V5D_View::DrawTerrain_5D6B70 sets (RGE_Map::DrawList_482BB0)"
+ },
+ {
+  "addr": "0x772214",
+  "old": [
+   "g_772214"
+  ],
+  "new": "g_draw_flag_a_772214",
+  "why": ".data char, set around RGE_Static_Object::Draw_5276E0's adds (TDrawList5DC::Add_5DC6D0 tests)"
+ },
+ {
+  "addr": "0x772215",
+  "old": [
+   "g_772215"
+  ],
+  "new": "g_draw_flag_b_772215",
+  "why": ".data char, set around RGE_Static_Object::Draw_5276E0's adds (TDrawList5DC::Add_5DC6D0 tests)"
+ },
+ {
+  "addr": "0x772218",
+  "old": [
+   "g_772218"
+  ],
+  "new": "g_draw_player_color_772218",
+  "why": ".data int, the owner's colour (color_table_158->f_10) RGE_Static_Object::Draw_5276E0 sets"
+ },
+ {
+  "addr": "0x77221C",
+  "old": [
+   "g_77221c"
+  ],
+  "new": "g_scroll_x_77221c",
+  "why": ".data int, the view's scroll x mirrored by RGE_View::DrawView_5D5050 (RGE_Map::Project_47D410 subtracts it)"
+ },
+ {
+  "addr": "0x772220",
+  "old": [
+   "g_772220"
+  ],
+  "new": "g_scroll_y_772220",
+  "why": ".data int, the view's scroll y mirrored by RGE_View::DrawView_5D5050"
+ },
+ {
+  "addr": "0x772224",
+  "old": [
+   "g_772224"
+  ],
+  "new": "g_status_color_772224",
+  "why": ".data byte, the status text's second colour (SetStatusText_4DF960)"
+ },
+ {
+  "addr": "0x772228",
+  "old": [
+   "g_772228"
+  ],
+  "new": "g_view_draw_count_772228",
+  "why": ".data int, incremented per RGE_View::Draw_5D46C0"
+ },
+ {
+  "addr": "0x77222C",
+  "old": [
+   "g_77222c"
+  ],
+  "new": "g_terrain_draw_count_77222c",
+  "why": ".data int, incremented per V5D_View::DrawTerrain_5D6B70 (reset by Draw_5D46C0)"
+ },
+ {
+  "addr": "0x772230",
+  "old": [
+   "g_772230"
+  ],
+  "new": "g_elev_remap_772230",
+  "why": ".data byte*, the remap table the elevation blits use (RGE_View::Elev_5D3630 / 5D37E0 / 5D3930)"
+ },
+ {
+  "addr": "0x772238",
+  "old": [
+   "g_772238"
+  ],
+  "new": "g_remap_dirty_772238",
+  "why": ".data int, nonzero: rebuild the remap tables (TDrawSystem::Hook_45F6F0)"
+ },
+ {
+  "addr": "0x77223C",
+  "old": [
+   "g_77223c"
+  ],
+  "new": "g_last_click_time_77223c",
+  "why": ".data unsigned long, the last click time (TRIBE_Main_View::Order_5E1470, 300 ms)"
+ },
+ {
+  "addr": "0x772240",
+  "old": [
+   "g_772240"
+  ],
+  "new": "g_last_click_x_772240",
+  "why": ".data int, the last click x"
+ },
+ {
+  "addr": "0x772244",
+  "old": [
+   "g_772244"
+  ],
+  "new": "g_last_click_y_772244",
+  "why": ".data int, the last click y"
+ },
+ {
+  "addr": "0x77224C",
+  "old": [
+   "g_77224c"
+  ],
+  "new": "g_occ_counts_77224c",
+  "why": ".data int[5] row counts per bucket OccGrid::Gather_5DD0B0 fills"
+ },
+ {
+  "addr": "0x772250",
+  "old": [
+   "g_772250"
+  ],
+  "new": "g_occ_counts2_772250",
+  "why": ".data int[5] row counts per level (UnitAIModule::Flee_416610, TribeMonkUnitAIModule::Repair_586330)"
+ },
+ {
+  "addr": "0x77225C",
+  "old": [
+   "g_77225C"
+  ],
+  "new": "g_occ_row_count_77225C",
+  "why": ".data int, the number of rows in g_occ_pairs_772270 (UnitAIModule::F_414BD0)"
+ },
+ {
+  "addr": "0x772260",
+  "old": [
+   "g_772260"
+  ],
+  "new": "g_occ_buckets_772260",
+  "why": ".data rows per bucket OccGrid::Init_5DCC40 publishes (UnitAIModule::PickTarget_413810)"
+ },
+ {
+  "addr": "0x772264",
+  "old": [
+   "g_772264"
+  ],
+  "new": "g_occ_rows_772264",
+  "why": ".data T586330Row*[5] rows per level (UnitAIModule::Flee_416610, Repair_586330)"
+ },
+ {
+  "addr": "0x772270",
+  "old": [
+   "g_772270"
+  ],
+  "new": "g_occ_pairs_772270",
+  "why": ".data int*, 8-byte rows (id, count byte, player byte) UnitAIModule::F_414BD0 scans"
+ },
+ {
+  "addr": "0x772274",
+  "old": [
+   "g_772274"
+  ],
+  "new": "g_object_table_772274",
+  "why": ".data the world's object table by id (mirrors +0xAC; C_objlists::Add_5DD5F0)"
+ },
+ {
+  "addr": "0x77227C",
+  "old": [
+   "g_77227c"
+  ],
+  "new": "g_vis_rows_77227c",
+  "why": ".data unsigned*[256] per-row visibility bit words (VisBits)"
+ },
+ {
+  "addr": "0x77267C",
+  "old": [
+   "g_77267c"
+  ],
+  "new": "g_vis_off_77267c",
+  "why": ".data int; VisGrid Explore / Unsee do nothing while it is set (Set_5DE800)"
+ },
+ {
+  "addr": "0x772680",
+  "old": [
+   "g_772680"
+  ],
+  "new": "g_world_stats_772680",
+  "why": ".data int[13] RGE_Game_World::Load_5E4E80 / Start_5E5450 clear"
+ },
+ {
+  "addr": "0x7726B8",
+  "old": [
+   "g_7726b8"
+  ],
+  "new": "g_world_counter_7726b8",
+  "why": ".data int, RGE_Game_World counter reset by Load / Start / Shutdown"
+ },
+ {
+  "addr": "0x7726BC",
+  "old": [
+   "g_7726bc"
+  ],
+  "new": "g_world_log_file_7726bc",
+  "why": ".data FILE* RGE_Game_World::Update_5E5CF0 writes (closed by 0x5E2CF0)"
+ },
+ {
+  "addr": "0x7726C0",
+  "old": [
+   "g_7726c0"
+  ],
+  "new": "g_world_log_time_7726c0",
+  "why": ".data unsigned, the world time of the last 30 s log (RGE_Game_World::Update_5E5CF0)"
+ },
+ {
+  "addr": "0x772704",
+  "old": [
+   "g_772704"
+  ],
+  "new": "g_fdiv_bug_772704",
+  "why": ".data int, the Pentium FDIV test result (ms_p5_mp_test_fdiv_600EE8)"
+ },
+ {
+  "addr": "0x772778",
+  "old": [
+   "g_772778"
+  ],
+  "new": "g_find_pattern_772778",
+  "why": ".data char*, the file pattern TCommandLog::WriteHeader_423AE0 / ReadHeader_423D70 pass to FindFirstFileA"
+ },
+ {
+  "addr": "0x772A80",
+  "old": [
+   "g_772a80"
+  ],
+  "new": "g_last_recv_time_772a80",
+  "why": ".data unsigned long, timeGetTime() of the last turn start / handled message (TCommunications_Handler::HandleMessage_427600)"
+ },
+ {
+  "addr": "0x772BC1",
+  "old": [
+   "g_772bc1"
+  ],
+  "new": "g_mbctype_plus1_772bc1",
+  "why": ".data byte[256] the CRT's _mbctype + 1 (mbsinc_5FF5E6 tests the lead-byte bit)"
  }
 ]

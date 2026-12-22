@@ -1791,7 +1791,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
         && player_850->f8c->map_34->no_fog_8ece
         && player_850->f88->Get_5DDB50((int)obj_854->world_x_38, (int)obj_854->world_y_3c) != 0xf) {
         O5AADObj* o = obj_854;
-        if (o->master_08->type_04 < 0x32 || !o->b160 || !(g_772210 & o->f15c)) {
+        if (o->master_08->type_04 < 0x32 || !o->b160 || !(g_visible_mask_772210 & o->f15c)) {
             player_850->Select_4AD860(o);
             return 0;
         }

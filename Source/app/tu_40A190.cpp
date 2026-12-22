@@ -27,7 +27,7 @@
 // fields, a byte, and +0xB0 (from 10.87). Only entries whose Get_40A330 value
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 #endif
 

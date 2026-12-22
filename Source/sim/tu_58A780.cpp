@@ -109,14 +109,14 @@ class T62AAE0XGroup;
 // +0x78, 4 set the game's +0x9DC, 5 player 0x4AD420 (+0x16C6 table), 6
 // world 0x5CD1C0, 8 sync error (temp screen + save "syncerr%d.gam"), 9
 // player +0x1BFC and cancel its type-0x50 units' +0x1EE (notify 0x7D), 10
-// player 0x5A3810(3, g_62aadc), 11 player AI settings (+0x16C4.. by +4).
+// player 0x5A3810(3, g_flt_400_62aadc), 11 player AI settings (+0x16C4.. by +4).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "game/C_global_66451C.hpp"
 #include "ui/C_vt622368.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // C_TribeWorld
-extern int g_62aadc;
+extern int g_flt_400_62aadc;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 #include "engine-late/C_vt62D238.hpp"   // folded: T58BA90World
 #endif
@@ -135,9 +135,9 @@ extern double g_dbl_0_61c690;
 
 #include "sim/T62AAE0XGroup.hpp"   // T62AAE0XGroup
 #include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC
-extern T43EB70 g_665660;          // unit grouping helper
-extern T6670AC g_6670ac;
-extern int g_669554;              // group order stamp
+extern T43EB70 g_unit_grouper_665660;          // unit grouping helper
+extern T6670AC g_order_group_ids_6670ac;
+extern int g_group_order_stamp_669554;              // group order stamp
 // Remaining diff: register allocation from the top: the original keeps n in
 // ebx up to the 0x43ECC0 call and starts the group loop counter there; ours
 // spills n after the kind-6 check and hoists `i = 0` into ebx as a zero

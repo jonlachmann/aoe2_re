@@ -29,7 +29,7 @@ struct G41ADD0 { char pad_00[0x72]; short id_72; };
 // 0x41A740 — call the thiscall helper then store the argument at +4.
 #include "app/C_vt61DDB0.hpp"
 
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x41B000 / 0x41B010 — sprite accessors through the +0x04 graphic object
 // (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a

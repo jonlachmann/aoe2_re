@@ -26,19 +26,19 @@ extern int g_66d4b8;
 #include "sim/C_vt62C1E0.hpp"   // folded: S4655B0Game, SGApp_4E3960, T509F70Game, T5CD1C0App, TSedGame
 
 #include "gfx/tribetechhelpscreen_shared.hpp"   // TPalFix446D50, TPalFix44
-extern TPalFix446D50 g_6521d8_446D50[];   // = g_6521d8 (typed TPalFix44 further down)
+extern TPalFix446D50 g_6521d8_446D50[];   // = g_palette_fixes_6521d8 (typed TPalFix44 further down)
 
 // 0x445850..0x446090: 8-bit DIB blit helpers (bitmap header: +4 width,
 // +8 height, negative = top-down; 0x446050 gives stride/height/direction).
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 
 #ifndef MATCHED_NATIVE
-extern int g_66a9a4[];            // per-column source x of a scaled blit
+extern int g_blit_src_x_66a9a4[];            // per-column source x of a scaled blit
 
 #endif
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-extern TPalFix44 g_6521d8[];
+extern TPalFix44 g_palette_fixes_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 class S44GetBulk {

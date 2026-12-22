@@ -99,8 +99,8 @@ public:
 typedef void* HKEY_;
 
 extern char g_vt_6251E4;
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -160,7 +160,7 @@ public:
 #include "sim/S58A780.hpp"   // folded: T4EE340Svc
 
 #include "game/tu_4378D0_shared.hpp"   // T6251Guid
-extern T6251Guid g_62e3a8;
+extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 
 #include "gfx/C_vt61F900.hpp"   // the PlayerName dialog (0x44CFC0)
 
@@ -228,8 +228,8 @@ typedef int (__cdecl* Sprintf4EF220)(char* dst, const char* fmt, char* a1);
 // browser command line (+0xA08).
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
-extern T6251Guid g_62e3b8;
-extern T6251Guid g_62e3d8;
+extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
+extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 
 class T4F0480Net {
 public:
@@ -265,8 +265,8 @@ struct T6251PicF {
     T51EB40* field_214;           // +0x214
 };
 
-extern double g_73fac0;
-extern char g_73fac8;
+extern double g_cpu_speed_73fac0;
+extern char g_cpu_speed_done_73fac8;
 
 // 0x4F1010 — host a game on the selected service: the matchmaking service
 // (guid 0x62E3B8) opens its 0x4477D0 dialog instead; otherwise reset the

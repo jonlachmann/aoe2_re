@@ -266,11 +266,11 @@ public:
 extern TRIBE_Game* g_game_6645c4;
 
 // The two cursor / help table pairs 0x5BC500 chooses from, with their row counts.
-extern TCursorHelpEntry g_65B488[];
-extern int g_65C928;
-extern TCursorHelpEntry g_65BED8[];
-extern int g_65C92C;
-extern TCursorHelpEntry g_659FE0[];
-extern int g_65B480;
-extern TCursorHelpEntry g_65AA30[];
-extern int g_65B484;
+extern TCursorHelpEntry g_cursor_help_table_c_65B488[];
+extern int g_cursor_help_count_c_65C928;
+extern TCursorHelpEntry g_cursor_help_table_d_65BED8[];
+extern int g_cursor_help_count_d_65C92C;
+extern TCursorHelpEntry g_cursor_help_table_a_659FE0[];
+extern int g_cursor_help_count_a_65B480;
+extern TCursorHelpEntry g_cursor_help_table_b_65AA30[];
+extern int g_cursor_help_count_b_65B484;

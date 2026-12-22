@@ -112,11 +112,11 @@ void TCampaignProgress::Free_462F00()
 // 0x462F30 — log and write the record to fd (the 0x462C10 layout).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
-extern int g_669558;
+extern int g_debug_log_669558;
 MATCH_FUNC(0x462F30)
 void TCampaignProgress::Save_462F30(int fd)
 {
-    ((Fn4378C0_4)sub_4378C0)(g_669558, (int)"  (PIF)Saving campaign - (%d) %s",
+    ((Fn4378C0_4)sub_4378C0)(g_debug_log_669558, (int)"  (PIF)Saving campaign - (%d) %s",
                              unlocked_10c, (int)name_00);
     sub_4BEBD0(fd, name_00, 0xff);
     sub_4BEBD0(fd, &selected_100, 4);

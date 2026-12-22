@@ -21,8 +21,8 @@ typedef void* HKEY_;
 #include "crt/win32_imports.hpp"
 
 extern char g_vt_6251E4;
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -76,7 +76,7 @@ inline int operator==(const T6251Guid& x, const T6251Guid& y)
 {
     return !memcmp(&x, &y, sizeof(T6251Guid));
 }
-extern T6251Guid g_62e3a8;
+extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 #include "ui/C_vt6251E4_tribe_screen_main_menu_shared2.hpp"   // T4EE340Svcs
 
 // 0x4379E0 — copy the 0x10-byte guid of row i (stride 0x60) from this+0x50;
@@ -173,8 +173,8 @@ static inline int Usable_4EF220(T6251Ctl* c)
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
-extern T6251Guid g_62e3b8;
-extern T6251Guid g_62e3d8;
+extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
+extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 
 class T4F0480Net {
 public:
@@ -228,14 +228,14 @@ void __cdecl ReadTsc_4BD7E0(__int64* out)
 // ticks * 2e-7.
 
 extern void __cdecl ReadTsc_4BD7E0(__int64* out);
-extern double g_73fac0;
-extern char g_73fac8;
+extern double g_cpu_speed_73fac0;
+extern char g_cpu_speed_done_73fac8;
 
 MATCH_FUNC(0x4BD830)
 double __cdecl CpuSpeed_4BD830()
 {
-    if (g_73fac8 && g_73fac0 > 0.0)
-        return g_73fac0;
+    if (g_cpu_speed_done_73fac8 && g_cpu_speed_73fac0 > 0.0)
+        return g_cpu_speed_73fac0;
     void* old = SetCursor(LoadCursorA(0, (const char*)0x7f02));
     void* thread = GetCurrentThread();
     void* process = GetCurrentProcess();
@@ -254,10 +254,10 @@ double __cdecl CpuSpeed_4BD830()
     SetThreadPriority(thread, prio);
     ReleaseSemaphore(sem, 0, 0);
     CloseHandle(sem);
-    g_73fac8 = 1;
-    g_73fac0 = (double)(t1 - t0) * 0.0000002;
+    g_cpu_speed_done_73fac8 = 1;
+    g_cpu_speed_73fac0 = (double)(t1 - t0) * 0.0000002;
     SetCursor(old);
-    return g_73fac0;
+    return g_cpu_speed_73fac0;
 }
 
 // 0x4F2350 — two chained helper calls.

@@ -262,7 +262,7 @@ void C_cluster_524360::Draw_524810(T524Node* n, int x, int y, TDrawArea* area, u
             }
             if (frame < n->sprite_28->count_5e) {
                 sub_619860(0x10);
-                g_7407a0 = sy;
+                g_shape_draw_key_7407a0 = sy;
                 n->sprite_28->Draw_525D20(n->field_0c, frame, sx, sy, sx, sy, 0, area, 0);
             }
         }
@@ -340,7 +340,7 @@ void C_cluster_524360::Save_5249E0(int fd)
 // 0x524AB0 — load what 0x5249E0 saved, re-adding each entry (the flags byte
 // exists from data version 9.57 on; real-time entries are rebased).
 void __cdecl sub_4BE980(int fd, void* p, int n);           // read
-extern float g_6611fc;                                      // data file version
+extern float g_save_version_6611fc;                                      // data file version
 MATCH_FUNC(0x524AB0)
 void C_cluster_524360::Load_524AB0(int fd)
 {
@@ -362,7 +362,7 @@ void C_cluster_524360::Load_524AB0(int fd)
         sub_4BE980(fd, &x, 4);
         sub_4BE980(fd, &y, 4);
         sub_4BE980(fd, &z, 4);
-        if (g_6611fc >= 9.57f)
+        if (g_save_version_6611fc >= 9.57f)
             sub_4BE980(fd, &flags, 1);
         if (flags & 0x20) {
             t = timeGetTime();

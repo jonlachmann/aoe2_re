@@ -143,11 +143,11 @@ public:
 };
 extern EJ_Info553* g_ej_741f60;
 extern EJ_Ctx553* g_ej_741f64;
-extern int g_740af8;
+extern int g_ai_rule_fired_740af8;
 extern int g_ej_741f88;
 extern int g_ej_741f94;
 extern int g_ej_741f8c;
-extern int g_741758[256];
+extern int g_ai_fact_values_741758[256];
 extern unsigned char g_ej_740e58[][256];
 
 int Fact_553F20(int player, int id, int op, int x);
@@ -215,12 +215,12 @@ static inline int PlayerCount974_554110(int player, int id, int op, int x)
     EJ_CMP(v, op, x)
 }
 
-extern int g_741f90;
+extern int g_ai_game_val_421800_741f90;
 
 #include "matched_mem.h"
 extern int* g_741f68;
 
-extern int g_741f78;
+extern int g_ai_game_val_5BB140_741f78;
 
 // sub_5548B0 (VA 0x5548B0) - cdecl: whether the dword at [global 0x741F60 +
 // 0x104] equals the arg.
@@ -228,8 +228,8 @@ extern char* g_741F60;
 
 extern S5549A0Global* g_741f60;
 
-extern int g_741f80;
-extern int g_741f84;
+extern int g_ai_game_val_5BAD70_741f80;
+extern int g_ai_game_val_5BAEA0_741f84;
 
 extern "C" int __cdecl sub_551480(int which, EJ_Cb1 cb);
 
@@ -298,16 +298,16 @@ static inline int PlayerCount974_555CB0(int player, int id, int op, int x)
     EJ_CMP(v, op, x)
 }
 
-extern int g_741f7c;
+extern int g_ai_game_val_5BB150_741f7c;
 
 // sub_5562A0 (VA 0x5562A0) - cdecl: whether global table 0x740B54[id]
 // equals the second arg, for id in [1,0x100].
-extern int g_740b54[];
+extern int g_ai_set_values_740b54[];
 
 // 0x5566D0 — AI script fact: entry (current player id +0x9C, b) of the
 // 0x741F58 table (0x411B40).
 #include "app/S411A40.hpp"   // folded: EJ_Obj55A440, S5566D0Table
-extern TAIScriptTimers* g_741f58;
+extern TAIScriptTimers* g_ai_timers_741f58;
 
 extern int* g_741f5c;
 
@@ -330,7 +330,7 @@ extern "C" bool __cdecl sub_555010(int v); // sim/C_cluster_551480.cpp
 // resources and lock flags. With useTable the player contexts come from
 // table[] (a guest pointer, -1 = none), otherwise from each active AI player (+0x3F48).
 #include "sim/C_vt62C1E0.hpp"
-extern int g_741f78, g_741f7c, g_741f80, g_741f84, g_741f88, g_741f8c, g_741f90, g_741f94;
+extern int g_ai_game_val_5BB140_741f78, g_ai_game_val_5BB150_741f7c, g_ai_game_val_5BAD70_741f80, g_ai_game_val_5BAEA0_741f84, g_ai_game_val_5BB110_741f88, g_ai_game_val_5BB120_741f8c, g_ai_game_val_421800_741f90, g_ai_game_val_4219E0_741f94;
 #ifdef MATCHED_NATIVE
 #define TBL_556D50(t) ((int*)ADDR(t))
 #else
@@ -344,7 +344,7 @@ extern int g_ej_629780;
 extern int g_ej_62977c;
 extern int g_ej_740b58[256];
 extern int g_ej_740f58[512];
-extern int g_741b58[256];
+extern int g_ai_saved_values_741b58[256];
 
 // 0x559DE0 — offer a map position to the AI players: for up to six probe
 // offsets around (x, y) (steps d1/d2), query the per-player hit lists
@@ -372,7 +372,7 @@ public:
 
 // 0x55A1D0 — load constructor: read the rule-engine globals and fact tables
 // (gated on the save version and the stored engine version 0x741F98).
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 #define EJ_VER (*(float*)&g_ej_741f98)
 
@@ -1104,7 +1104,7 @@ int Fact_5537F0(int id)
 MATCH_FUNC(0x553840)
 int Fact_553840(int id)
 {
-    if (g_740af8)
+    if (g_ai_rule_fired_740af8)
         return 0;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return 0;
@@ -1215,7 +1215,7 @@ int Fact_553A80(int index, int id)
 MATCH_FUNC(0x553B20)
 int Fact_553B20(int id)
 {
-    if (g_740af8)
+    if (g_ai_rule_fired_740af8)
         return 0;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return 0;
@@ -1357,7 +1357,7 @@ int Fact_554110(int player, int id, int op, int x)
 MATCH_FUNC(0x5542B0)
 int Get_5542B0()
 {
-    return g_741f90;
+    return g_ai_game_val_421800_741f90;
 }
 
 MATCH_FUNC(0x5542C0)
@@ -1430,7 +1430,7 @@ int Fact_554630(int op, int x)
 MATCH_FUNC(0x5546C0)
 int Get_5546C0()
 {
-    return g_741f78;
+    return g_ai_game_val_5BB140_741f78;
 }
 
 MATCH_FUNC(0x5546D0)
@@ -1501,7 +1501,7 @@ MATCH_FUNC(0x554AB0)
 int Fact_554AB0(int unused, int i)
 {
     if (i >= 0 && i <= 255)
-        return g_741758[i];
+        return g_ai_fact_values_741758[i];
     return 0;
 }
 
@@ -1560,13 +1560,13 @@ int Fact_554DC0(int op, int x)
 MATCH_FUNC(0x554E50)
 bool IsFirst_554E50(int value)
 {
-    return value == g_741f80;
+    return value == g_ai_game_val_5BAD70_741f80;
 }
 
 MATCH_FUNC(0x554E70)
 bool IsSecond_554E70(int value)
 {
-    return value == g_741f84;
+    return value == g_ai_game_val_5BAEA0_741f84;
 }
 
 MATCH_FUNC(0x554E90)
@@ -1855,7 +1855,7 @@ int Fact_556130(int op, int x)
 MATCH_FUNC(0x5561B0)
 int Get_5561B0()
 {
-    return g_741f7c;
+    return g_ai_game_val_5BB150_741f7c;
 }
 
 MATCH_FUNC(0x5561C0)
@@ -1891,7 +1891,7 @@ extern "C" int __cdecl sub_5562A0(int id, int v)
 {
     if (id < 1 || id > 0x100)
         return 0;
-    return g_740b54[id] == v;
+    return g_ai_set_values_740b54[id] == v;
 }
 
 MATCH_FUNC(0x5562D0)
@@ -1967,7 +1967,7 @@ MATCH_FUNC(0x5566D0)
 int Get_5566D0(int b)
 {
 #ifndef MATCHED_NATIVE
-    return g_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
+    return g_ai_timers_741f58->TimerTriggered_411B40(*(int*)((char*)g_741f68 + 0x9c), b);
 #else
     return 0;
 #endif
@@ -2094,18 +2094,18 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
 {
     int i;
     int val;
-    g_741f78 = g_game_6645c4->Get_5BB140();
-    g_741f7c = g_game_6645c4->Get_5BB150();
-    g_741f80 = g_game_6645c4->Get_5BAD70();
-    g_741f84 = g_game_6645c4->Get_5BAEA0();
-    g_741f88 = g_game_6645c4->Get_5BB110();
-    g_741f8c = g_game_6645c4->Get_5BB120();
-    g_741f90 = g_game_6645c4->Get9AE_421800();
-    g_741f94 = g_game_6645c4->Get9BE_4219E0();
-    if (!g_741f8c)
-        g_741f8c = 2;
-    if (!g_741f88)
-        g_741f88 = 1;
+    g_ai_game_val_5BB140_741f78 = g_game_6645c4->Get_5BB140();
+    g_ai_game_val_5BB150_741f7c = g_game_6645c4->Get_5BB150();
+    g_ai_game_val_5BAD70_741f80 = g_game_6645c4->Get_5BAD70();
+    g_ai_game_val_5BAEA0_741f84 = g_game_6645c4->Get_5BAEA0();
+    g_ai_game_val_5BB110_741f88 = g_game_6645c4->Get_5BB110();
+    g_ai_game_val_5BB120_741f8c = g_game_6645c4->Get_5BB120();
+    g_ai_game_val_421800_741f90 = g_game_6645c4->Get9AE_421800();
+    g_ai_game_val_4219E0_741f94 = g_game_6645c4->Get9BE_4219E0();
+    if (!g_ai_game_val_5BB120_741f8c)
+        g_ai_game_val_5BB120_741f8c = 2;
+    if (!g_ai_game_val_5BB110_741f88)
+        g_ai_game_val_5BB110_741f88 = 1;
     if (skip)
         return;
     for (i = 1; i < g_ej_741f70->numPlayers; i++) {
@@ -2211,9 +2211,9 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-elite-unique-unit", c);
         g_ai_rule_engine_741f6c->AddConst_40EC20(val, "my-unique-unit-line", d);
     }
-    if (g_741f78)
+    if (g_ai_game_val_5BB140_741f78)
         g_ai_rule_engine_741f6c->AddFlag_40EC60("DEATH-MATCH");
-    if (g_741f7c)
+    if (g_ai_game_val_5BB150_741f7c)
         g_ai_rule_engine_741f6c->AddFlag_40EC60("REGICIDE");
     for (i = 1; i < g_ej_741f70->numPlayers; i++) {
         EJ_Player552* p = g_ej_741f70->players[i];
@@ -2275,7 +2275,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
             break;
         }
     }
-    switch (g_741f80) {
+    switch (g_ai_game_val_5BAD70_741f80) {
     case 0:
         g_ai_rule_engine_741f6c->AddFlag_40EC60("TINY-MAP");
         break;
@@ -2295,7 +2295,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         g_ai_rule_engine_741f6c->AddFlag_40EC60("GIANT-MAP");
         break;
     }
-    switch (g_741f84) {
+    switch (g_ai_game_val_5BAEA0_741f84) {
     case 9:
         g_ai_rule_engine_741f6c->AddFlag_40EC60("ARABIA-MAP");
         break;
@@ -2362,7 +2362,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         g_ai_rule_engine_741f6c->AddFlag_40EC60("VICTORY-CUSTOM");
         break;
     }
-    switch (g_741f8c) {
+    switch (g_ai_game_val_5BB120_741f8c) {
     case 2:
         g_ai_rule_engine_741f6c->AddFlag_40EC60("DARK-AGE-START");
         break;
@@ -2379,7 +2379,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         g_ai_rule_engine_741f6c->AddFlag_40EC60("POST-IMPERIAL-AGE-START");
         break;
     }
-    switch (g_741f94) {
+    switch (g_ai_game_val_4219E0_741f94) {
     case 4:
         g_ai_rule_engine_741f6c->AddFlag_40EC60("DIFFICULTY-EASIEST");
         break;
@@ -2422,7 +2422,7 @@ void __cdecl sub_556D50(int skip, int useTable, int table)
         g_ai_rule_engine_741f6c->AddFlag_40EC60("POPULATION-CAP-200");
         break;
     }
-    switch (g_741f88) {
+    switch (g_ai_game_val_5BB110_741f88) {
     case 3:
         g_ai_rule_engine_741f6c->AddFlag_40EC60("HIGH-RESOURCES-START");
         break;
@@ -3187,7 +3187,7 @@ void SetPlayer_55A060(EJ_Player552* p)
 MATCH_FUNC(0x55A0C0)
 int Get_55A0C0(int index)
 {
-    return g_741b58[index];
+    return g_ai_saved_values_741b58[index];
 }
 
 MATCH_FUNC(0x55A0D0)
@@ -3216,8 +3216,8 @@ C_cluster_456360* C_cluster_456360::Init_55A110(EJ_World552* w, TAIRuleEngine* c
     g_ai_rule_engine_741f6c = ctx;
     g_ej_741f58 = (int)new EJ_Obj411A40(w);
     memset(g_ej_740b58, -1, sizeof(g_ej_740b58));
-    memset(g_741b58, 0, sizeof(g_741b58));
-    memset(g_741758, 0, sizeof(g_741758));
+    memset(g_ai_saved_values_741b58, 0, sizeof(g_ai_saved_values_741b58));
+    memset(g_ai_fact_values_741758, 0, sizeof(g_ai_fact_values_741758));
     memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
 #endif
     return this;
@@ -3228,7 +3228,7 @@ MATCH_FUNC(0x55A1D0)
 C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, TAIRuleEngine* ctx)
 {
 #ifndef MATCHED_NATIVE
-    if (g_6611fc >= 10.82f) {
+    if (g_save_version_6611fc >= 10.82f) {
         sub_4BE980(fd, &g_ej_741f98, 4);
         if (EJ_VER >= 0.13f) {
             sub_4BE980(fd, &g_ej_741f9c, 4);
@@ -3240,13 +3240,13 @@ C_cluster_456360* C_cluster_456360::Load_55A1D0(int fd, EJ_World552* w, TAIRuleE
     g_ej_741f9c = g_ej_741f98;
 done:
     if (EJ_VER >= 0.14f) {
-        sub_4BE980(fd, &g_741f78, 4);
-        sub_4BE980(fd, &g_741f7c, 4);
-        sub_4BE980(fd, &g_741f80, 4);
-        sub_4BE980(fd, &g_741f84, 4);
+        sub_4BE980(fd, &g_ai_game_val_5BB140_741f78, 4);
+        sub_4BE980(fd, &g_ai_game_val_5BB150_741f7c, 4);
+        sub_4BE980(fd, &g_ai_game_val_5BAD70_741f80, 4);
+        sub_4BE980(fd, &g_ai_game_val_5BAEA0_741f84, 4);
         sub_4BE980(fd, &g_ej_741f88, 4);
         sub_4BE980(fd, &g_ej_741f8c, 4);
-        sub_4BE980(fd, &g_741f90, 4);
+        sub_4BE980(fd, &g_ai_game_val_421800_741f90, 4);
         sub_4BE980(fd, &g_ej_741f94, 4);
     }
     g_ej_741f70 = w;
@@ -3264,15 +3264,15 @@ done:
     }
     if (EJ_VER >= 0.08f) {
         for (i = 0; i < 256; i++)
-            sub_4BE980(fd, &g_741b58[i], 4);
+            sub_4BE980(fd, &g_ai_saved_values_741b58[i], 4);
         for (i = 0; i < 256; i++)
-            sub_4BE980(fd, &g_741758[i], 4);
+            sub_4BE980(fd, &g_ai_fact_values_741758[i], 4);
         for (i = 0; i < 8; i++)
             for (int j = 0; j < 256; j++)
                 sub_4BE980(fd, &((unsigned char (*)[256])g_ej_740f58)[i][j], 1);
     } else {
-        memset(g_741b58, 0, sizeof(g_741b58));
-        memset(g_741758, 0, sizeof(g_741758));
+        memset(g_ai_saved_values_741b58, 0, sizeof(g_ai_saved_values_741b58));
+        memset(g_ai_fact_values_741758, 0, sizeof(g_ai_fact_values_741758));
         memset(g_ej_740f58, 0, sizeof(g_ej_740f58));
     }
 #endif
@@ -3299,22 +3299,22 @@ int C_cluster_456360::Save_55A460(int fd)
     g_ej_741f98 = g_ej_629780;
     sub_4BEBD0(fd, &g_ej_741f98, 4);
     sub_4BEBD0(fd, &g_ej_741f9c, 4);
-    sub_4BEBD0(fd, &g_741f78, 4);
-    sub_4BEBD0(fd, &g_741f7c, 4);
-    sub_4BEBD0(fd, &g_741f80, 4);
-    sub_4BEBD0(fd, &g_741f84, 4);
+    sub_4BEBD0(fd, &g_ai_game_val_5BB140_741f78, 4);
+    sub_4BEBD0(fd, &g_ai_game_val_5BB150_741f7c, 4);
+    sub_4BEBD0(fd, &g_ai_game_val_5BAD70_741f80, 4);
+    sub_4BEBD0(fd, &g_ai_game_val_5BAEA0_741f84, 4);
     sub_4BEBD0(fd, &g_ej_741f88, 4);
     sub_4BEBD0(fd, &g_ej_741f8c, 4);
-    sub_4BEBD0(fd, &g_741f90, 4);
+    sub_4BEBD0(fd, &g_ai_game_val_421800_741f90, 4);
     sub_4BEBD0(fd, &g_ej_741f94, 4);
     ((TAIScriptTimers*)g_ej_741f58)->Save_411AB0(fd);
     int i;
     for (i = 0; i < 256; i++)
         sub_4BEBD0(fd, &g_ej_740b58[i], 4);
     for (i = 0; i < 256; i++)
-        sub_4BEBD0(fd, &g_741b58[i], 4);
+        sub_4BEBD0(fd, &g_ai_saved_values_741b58[i], 4);
     for (i = 0; i < 256; i++)
-        sub_4BEBD0(fd, &g_741758[i], 4);
+        sub_4BEBD0(fd, &g_ai_fact_values_741758[i], 4);
     for (i = 0; i < 8; i++)
         for (int j = 0; j < 256; j++)
             sub_4BEBD0(fd, &((unsigned char (*)[256])g_ej_740f58)[i][j], 1);

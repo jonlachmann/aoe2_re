@@ -46,8 +46,8 @@ public:
 #include "ui/S4AGetBulk.hpp"
 #include "ui/T4A5920Ctl.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 class T446EA0Panel {
@@ -222,7 +222,7 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 // screen built with new (EH states 0..7).
 #include "ui/C_cluster_49F630.hpp"
 #include "ui/C_scr_game.hpp"
-extern int g_74067C;
+extern int g_close_requested_74067C;
 #endif
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -234,7 +234,7 @@ extern int g_74067C;
 // +0x18/+0xFC, news the child panel into *out and configures it from the
 // screen's colour/font fields (+0x320..+0x350, +0x45C). Any failure sets the
 // +0xDC error flag and returns 0.
-extern char g_653680[];           // 0x653680
+extern char g_str_empty_653680[];           // 0x653680
 
 // 0x1C8-byte scrollbar panel (ctor 0x4B8730) and its 0x1D0-byte siblings
 // (ctors 0x4B9D20 / 0x4B9E20) sharing the 0x4B8C30 shape / 0x4B8C70 bevel setters.
@@ -337,7 +337,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
                 circle_834->Setup_4B8040(area_20, this, rect.right - x_0c + 6, 0x61, 0xc, 0xc,
                                          "circlep", 0xc4e0, 0, 1);
                 circle_834->M_4B81A0(2, 0);
-                sprintf(line, GetString_4A2180(0x241c), g_64d4b0);
+                sprintf(line, GetString_4A2180(0x241c), g_str_ptr_1997_1999_64d4b0);
                 Text_4A4830(this, &pidText_80c, line,
                             circle_834->GetX_47DA00() - x_0c + circle_834->GetWidth_5C07A0(),
                             0x5f, 0x21c, 0x14, 10, 0, 0, 0);
@@ -351,7 +351,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
         Text_4A4830(this, &pidLabel_808, text, 0x14, 0x5f, 0x21c, 0x14, 10, 0, 0, 0);
     }
     Label_4A4570(this, &label_810, 0x241d, 0x14, 0x73, 0x21c, 0x14, 10, 0, 0, 0);
-    sprintf(line, GetString_4A2180(0x2423), g_64d4b4);
+    sprintf(line, GetString_4A2180(0x2423), g_str_ptr_1995_1999_64d4b4);
     Text_4A4830(this, &text_814, line, 0x14, 0x87, 0x21c, 0x64, 10, 0, 0, 1);
     Label_4A4570(this, &label_818, 0x241e, 0x14, 0xf0, 0x5f, 0x14, 10, 0, 0, 0);
     if (label_818 && label_818->GetTextRect_4BD6A0(&rect)) {

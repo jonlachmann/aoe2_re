@@ -70,7 +70,7 @@ struct XaFrameInfo {
     int rate_10;                  // +0x10
     int mode_14;                  // +0x14
 };
-extern int g_630fa0[][4];
+extern int g_xa_samplerate_table_630fa0[][4];
 extern void* __cdecl sub_5F8F80(int size);
 extern void __cdecl sub_5F3D90(unsigned h, XaHeader* o);
 extern int __cdecl sub_5F3CE0(XaHeader* h);
@@ -110,7 +110,7 @@ int __cdecl XaParseXing_5F38D0(unsigned size, unsigned char* buf, XaFrameInfo* f
         unsigned flags = sub_5F3A80(buf);
         buf += 4;
         if (flags & 1) {
-            *dur = sub_5F3A80(buf) * 1152 / g_630fa0[hd.id_0][hd.rate_10];
+            *dur = sub_5F3A80(buf) * 1152 / g_xa_samplerate_table_630fa0[hd.id_0][hd.rate_10];
             buf += 4;
             if (*dur)
                 fi->bitrate_c = size / *dur * 8 / 1000;
@@ -1981,8 +1981,8 @@ struct XaSynth {                  // polyphase synthesis state (XaWin view)
     short* out_1c;                // +0x1C
     int stride_20;                // +0x20
 };
-extern int g_630e20[][16];
-extern int g_630fa0[][4];
+extern int g_xa_bitrate_table_630e20[][16];
+extern int g_xa_samplerate_table_630fa0[][4];
 extern int __cdecl sub_5F4850(int a, XaL3* s);
 extern int __cdecl sub_5F4B20(int a, XaL3* s);
 extern int __cdecl sub_5F50C0(int a, XaL3* s, int c, int e);
@@ -2152,7 +2152,7 @@ void __cdecl XaBitsSkip_5F3290(XaBits* b, int n)
 
 // 0x5F38C0 — cdecl forwarder to 0x5F46A0 with one argument.
 extern int __cdecl sub_5F46A0(int a1);
-extern unsigned g_62ecf8[];
+extern unsigned g_xa_getbits_masks_62ecf8[];
 
 // 0x5F32C0 — read n bits (MSB first) from the 32-bit word stream.
 MATCH_FUNC(0x5F32C0)
@@ -2160,15 +2160,15 @@ unsigned __cdecl XaGetBits_5F32C0(XaBits* b, int n)
 {
     b->bits_1c -= n;
     if (b->bits_1c > 0)
-        return (*(unsigned*)b->rd_8 >> b->bits_1c) & g_62ecf8[n];
+        return (*(unsigned*)b->rd_8 >> b->bits_1c) & g_xa_getbits_masks_62ecf8[n];
     if (b->bits_1c == 0) {
         b->bits_1c = 32;
-        return *(unsigned*)b->rd_8++ & g_62ecf8[n];
+        return *(unsigned*)b->rd_8++ & g_xa_getbits_masks_62ecf8[n];
     }
     b->bits_1c += 32;
     b->rd_8++;
     return ((((unsigned*)b->rd_8)[-1] << (32 - b->bits_1c))
-            | (*(unsigned*)b->rd_8 >> b->bits_1c)) & g_62ecf8[n];
+            | (*(unsigned*)b->rd_8 >> b->bits_1c)) & g_xa_getbits_masks_62ecf8[n];
 }
 
 extern int __cdecl sub_5F3380(void* a, void* b);
@@ -2437,7 +2437,7 @@ int __cdecl XaDecode_5F3AB0(XaBits* b, XaSynth* l, XaSynth* r, XaChanCfg* cfg,
     int e = sub_5F3340(b, h);
     if (e != 0)
         return e;
-    int rate = g_630fa0[h->id_0][h->rate_10];
+    int rate = g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
     int shift = 0;
     out->f14 = rate;
     switch (cfg->down_4) {
@@ -2613,8 +2613,8 @@ void __cdecl XaHeaderInfo_5F3E20(XaHeader* h, XaFrameInfo* o)
     o->f4 = 2 - h->id_0;
     o->f8 = 4 - h->layer_4;
     o->mode_14 = h->mode_1c;
-    o->bitrate_c = g_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c];
-    o->rate_10 = g_630fa0[h->id_0][h->rate_10];
+    o->bitrate_c = g_xa_bitrate_table_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c];
+    o->rate_10 = g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
 }
 
 // 0x5F3E80 — 16-bit samples to unsigned 8-bit, in place.
@@ -2640,7 +2640,7 @@ void __cdecl XaTo8Bit_5F3E80(short* buf, int n, int stereo)
     }
 }
 
-extern unsigned char g_62fd60[];
+extern unsigned char g_xa_ulaw_table_62fd60[];
 
 // 0x5F3F10 — 16-bit samples to 8-bit u-law (table), in place.
 MATCH_FUNC(0x5F3F10)
@@ -2652,16 +2652,16 @@ void __cdecl XaToULaw_5F3F10(short* buf, int n, int stereo)
         unsigned char* l = (unsigned char*)buf;
         unsigned char* r = (unsigned char*)buf + 1;
         for (i = 0; i < n / 2; i++) {
-            *l = g_62fd60[*in++ / 32];
+            *l = g_xa_ulaw_table_62fd60[*in++ / 32];
             l += 2;
-            *r = g_62fd60[*in++ / 32];
+            *r = g_xa_ulaw_table_62fd60[*in++ / 32];
             r += 2;
         }
     } else {
         short* in = buf;
         unsigned char* o = (unsigned char*)buf;
         for (i = 0; i < n; i++)
-            o[i] = g_62fd60[*in++ / 32];
+            o[i] = g_xa_ulaw_table_62fd60[*in++ / 32];
     }
 }
 
@@ -2748,7 +2748,7 @@ void __cdecl XaRingRead_5F4130(XaRing* r, void* dst, unsigned n)
         r->rd_c = r->base_0;
 }
 
-extern float g_630fd0[];
+extern float g_xa_synth_window_630fd0[];
 
 // 0x5F4280 — polyphase window + output of 32 PCM samples. The inner loops
 // are inline assembly (hand-written in the original: fistp through the
@@ -2764,7 +2764,7 @@ void __cdecl XaSynthOut_5F4280(XaSynth* s)
     int step;
     int strideA;
     buf = (float*)s->f8;
-    win = &g_630fd0[16 - s->f18];
+    win = &g_xa_synth_window_630fd0[16 - s->f18];
     strideA = s->stride_20 * 2;
     step = s->f18 * 2 * 4 - 0xc0;
     flag = s->f8 == s->f0;
@@ -3142,8 +3142,8 @@ void __cdecl XaL3Clear_5F46A0(XaL3* s)
 MATCH_FUNC(0x5F46D0)
 int __cdecl XaL3FrameSize_5F46D0(XaHeader* h)
 {
-    int n = g_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 144000
-            / g_630fa0[h->id_0][h->rate_10];
+    int n = g_xa_bitrate_table_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 144000
+            / g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
     if (h->id_0 == 0 || h->id_0 == 2)
         n /= 2;
     if (h->rate_10 == 0 && h->f14 != 0)
@@ -3209,7 +3209,7 @@ struct XaSfb {
     int f4;
     int f8;
 };
-extern XaSfb g_6360c8[][23];
+extern XaSfb g_xa_l3_sfb_long_6360c8[][23];
 extern void __cdecl sub_5EDA00(void* d);
 
 // 0x5F4850 — Layer III side info, MPEG-1.
@@ -3271,9 +3271,9 @@ void __cdecl XaL3SideInfo1_5F4850(XaBits* b, XaL3* s)
                 g->tsel_20[1] = sub_5F32C0(b, 5);
                 g->tsel_20[2] = sub_5F32C0(b, 5);
                 g->r0_38 = sub_5F32C0(b, 4);
-                g->reg1_40 = g_6360c8[s->hdr.rate_10][g->r0_38].start_0;
+                g->reg1_40 = g_xa_l3_sfb_long_6360c8[s->hdr.rate_10][g->r0_38].start_0;
                 g->r1_3c = sub_5F32C0(b, 3);
-                g->reg2_44 = g_6360c8[s->hdr.rate_10][g->r0_38 + g->r1_3c + 1].start_0;
+                g->reg2_44 = g_xa_l3_sfb_long_6360c8[s->hdr.rate_10][g->r0_38 + g->r1_3c + 1].start_0;
             }
             g->pre_48 = sub_5F32C0(b, 1);
             g->sfs_4c = sub_5F32C0(b, 1);
@@ -3282,7 +3282,7 @@ void __cdecl XaL3SideInfo1_5F4850(XaBits* b, XaL3* s)
     }
 }
 
-extern XaSfb g_635d8c[][23];
+extern XaSfb g_xa_l3_sfb_long_lsf_635d8c[][23];
 
 // 0x5F4B20 — Layer III side info, MPEG-2/2.5 (one granule).
 MATCH_FUNC(0x5F4B20)
@@ -3341,9 +3341,9 @@ void __cdecl XaL3SideInfo2_5F4B20(XaBits* b, XaL3* s)
             g->tsel_20[1] = sub_5F32C0(b, 5);
             g->tsel_20[2] = sub_5F32C0(b, 5);
             g->r0_38 = sub_5F32C0(b, 4);
-            g->reg1_40 = g_635d8c[s->hdr.id_0 * 3 + s->hdr.rate_10][g->r0_38].start_0;
+            g->reg1_40 = g_xa_l3_sfb_long_lsf_635d8c[s->hdr.id_0 * 3 + s->hdr.rate_10][g->r0_38].start_0;
             g->r1_3c = sub_5F32C0(b, 3);
-            g->reg2_44 = g_635d8c[s->hdr.id_0 * 3 + s->hdr.rate_10][g->r0_38 + g->r1_3c + 1].start_0;
+            g->reg2_44 = g_xa_l3_sfb_long_lsf_635d8c[s->hdr.id_0 * 3 + s->hdr.rate_10][g->r0_38 + g->r1_3c + 1].start_0;
         }
         g->sfs_4c = sub_5F32C0(b, 1);
         g->c1t_50 = sub_5F32C0(b, 1);
@@ -3508,14 +3508,14 @@ void __cdecl XaL3Hybrid_5F7010(XaL3* s, int gr, int ch)
 }
 
 extern void __cdecl sub_5F1E90(void* s);
-extern float g_6378c8[8];
-extern float g_6378e8[8];
+extern float g_xa_l3_antialias_cs_6378c8[8];
+extern float g_xa_l3_antialias_ca_6378e8[8];
 
 #define XA_BFLY(i) \
     bd = x[i]; \
     bu = x[-1 - (i)]; \
-    x[-1 - (i)] = bu * g_6378c8[i] - bd * g_6378e8[i]; \
-    x[i] = bd * g_6378c8[i] + bu * g_6378e8[i];
+    x[-1 - (i)] = bu * g_xa_l3_antialias_cs_6378c8[i] - bd * g_xa_l3_antialias_ca_6378e8[i]; \
+    x[i] = bd * g_xa_l3_antialias_cs_6378c8[i] + bu * g_xa_l3_antialias_ca_6378e8[i];
 
 // 0x5F6DB0 — Layer III alias reduction (8 butterflies per subband border).
 // WIP: the 8 butterflies are unrolled in the original; neither block-scope nor function-scope float temps nor a t-form reproduce its memory reloads and stray `fst [esp+0x10]`.
@@ -3559,8 +3559,8 @@ void __cdecl XaL3Silence_5F70C0(XaL3* s, void* a, void* b)
 MATCH_FUNC(0x5F7120)
 int __cdecl XaL2FrameSize_5F7120(XaHeader* h)
 {
-    int n = g_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 144000
-            / g_630fa0[h->id_0][h->rate_10];
+    int n = g_xa_bitrate_table_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 144000
+            / g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
     if (h->rate_10 == 0 && h->f14 != 0)
         n++;
     return n;
@@ -3585,9 +3585,9 @@ void __cdecl XaL2Decode_5F7170(int a, XaL2* s, void* c, void* e)
     sub_5F8460(s, c, e);
 }
 
-extern unsigned char* g_635c00[];
-extern unsigned char g_635150[];
-extern unsigned char** g_635c78[];
+extern unsigned char* g_xa_l2_alloc_635c00[];
+extern unsigned char g_xa_l2_sblimit_635150[];
+extern unsigned char** g_xa_l2_alloc_tables_635c78[];
 extern void __cdecl sub_5EDA00(void* d);
 
 // 0x5F71D0 — Layer II: pick the allocation table, sblimit and jsbound.
@@ -3606,13 +3606,13 @@ void __cdecl XaL2Alloc_5F71D0(XaL2* s)
     if (s->hdr.id_0 == 0) {
         s->sblimit_34 = 30;
         for (i = 0; i < s->sblimit_34; i++) {
-            sb->alloc_0 = g_635c00[i];
+            sb->alloc_0 = g_xa_l2_alloc_635c00[i];
             sb++;
         }
     } else {
         int k = br + s->hdr.rate_10 * 11;
-        s->sblimit_34 = g_635150[k];
-        unsigned char** t = g_635c78[k];
+        s->sblimit_34 = g_xa_l2_sblimit_635150[k];
+        unsigned char** t = g_xa_l2_alloc_tables_635c78[k];
         for (i = 0; i < s->sblimit_34; i++) {
             sb->alloc_0 = *t++;
             sb++;
@@ -3708,9 +3708,9 @@ struct XaL1 {                     // Layer I state
     float out_e34[32];            // +0xE34 synthesis input
     XaDecoder* dec_eb4;           // +0xEB4
 };
-extern float g_631850[];
-extern float g_631950[];
-extern float g_631990[];
+extern float g_xa_scalefactors_631850[];
+extern float g_xa_dequant_c_631950[];
+extern float g_xa_dequant_d_631990[];
 
 // 0x5F87D0 — Layer I: read the bit allocation (15 is invalid).
 // Code byte-exact; the 3-byte filler before the jump table differs (original 8d 49 00, VC5 emits 90 8b ff): the one tolerated difference (match.py analyze()).
@@ -3766,13 +3766,13 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[0] = g_631850[v];
+                sb->scf_8[0] = g_xa_scalefactors_631850[v];
             }
             if (sb->bits_0[1]) {
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[1] = g_631850[v];
+                sb->scf_8[1] = g_xa_scalefactors_631850[v];
             }
         }
         break;
@@ -3782,13 +3782,13 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[0] = g_631850[v];
+                sb->scf_8[0] = g_xa_scalefactors_631850[v];
             }
             if (sb->bits_0[1]) {
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[1] = g_631850[v];
+                sb->scf_8[1] = g_xa_scalefactors_631850[v];
             }
         }
         for (i = s->jsbound_30; i < 32; i++, sb++) {
@@ -3796,11 +3796,11 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[0] = g_631850[v];
+                sb->scf_8[0] = g_xa_scalefactors_631850[v];
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[1] = g_631850[v];
+                sb->scf_8[1] = g_xa_scalefactors_631850[v];
             }
         }
         break;
@@ -3810,7 +3810,7 @@ void __cdecl XaL1ReadScf_5F8900(void* b, XaL1* s)
                 v = sub_5F32C0(b, 6);
                 if (v == 63)
                     sub_5EDA00(s->dec_eb4);
-                sb->scf_8[0] = g_631850[v];
+                sb->scf_8[0] = g_xa_scalefactors_631850[v];
             }
         }
         break;
@@ -3843,12 +3843,12 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
             for (i = 0; i < 32; i++, sb++) {
                 if (sb->bits_0[0]) {
                     unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    sb->smp_10[0][j] = (g_xa_dequant_d_631990[sb->bits_0[0]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[0]] * sb->scf_8[0];
                 } else
                     sb->smp_10[0][j] = 0;
                 if (sb->bits_0[1]) {
                     unsigned u = sub_5F32C0(b, sb->bits_0[1] + 1);
-                    sb->smp_10[1][j] = (g_631990[sb->bits_0[1]] + (float)u) * g_631950[sb->bits_0[1]] * sb->scf_8[1];
+                    sb->smp_10[1][j] = (g_xa_dequant_d_631990[sb->bits_0[1]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[1]] * sb->scf_8[1];
                 } else
                     sb->smp_10[1][j] = 0;
             }
@@ -3860,20 +3860,20 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
             for (i = 0; i < s->jsbound_30; i++, sb++) {
                 if (sb->bits_0[0]) {
                     unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    sb->smp_10[0][j] = (g_xa_dequant_d_631990[sb->bits_0[0]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[0]] * sb->scf_8[0];
                 } else
                     sb->smp_10[0][j] = 0;
                 if (sb->bits_0[1]) {
                     unsigned u = sub_5F32C0(b, sb->bits_0[1] + 1);
-                    sb->smp_10[1][j] = (g_631990[sb->bits_0[1]] + (float)u) * g_631950[sb->bits_0[1]] * sb->scf_8[1];
+                    sb->smp_10[1][j] = (g_xa_dequant_d_631990[sb->bits_0[1]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[1]] * sb->scf_8[1];
                 } else
                     sb->smp_10[1][j] = 0;
             }
             for (i = s->jsbound_30; i < 32; i++, sb++) {
                 if (sb->bits_0[0]) {
                     unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
-                    sb->smp_10[1][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[1];
+                    sb->smp_10[0][j] = (g_xa_dequant_d_631990[sb->bits_0[0]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    sb->smp_10[1][j] = (g_xa_dequant_d_631990[sb->bits_0[0]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[0]] * sb->scf_8[1];
                 } else {
                     sb->smp_10[1][j] = 0;
                     sb->smp_10[0][j] = 0;
@@ -3887,7 +3887,7 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
             for (i = 0; i < 32; i++, sb++) {
                 if (sb->bits_0[0]) {
                     unsigned u = sub_5F32C0(b, sb->bits_0[0] + 1);
-                    sb->smp_10[0][j] = (g_631990[sb->bits_0[0]] + (float)u) * g_631950[sb->bits_0[0]] * sb->scf_8[0];
+                    sb->smp_10[0][j] = (g_xa_dequant_d_631990[sb->bits_0[0]] + (float)u) * g_xa_dequant_c_631950[sb->bits_0[0]] * sb->scf_8[0];
                 } else
                     sb->smp_10[0][j] = 0;
             }
@@ -3900,8 +3900,8 @@ void __cdecl XaL1ReadSamples_5F8B00(void* b, XaL1* s)
 MATCH_FUNC(0x5F8710)
 int __cdecl XaL1FrameSize_5F8710(XaHeader* h)
 {
-    int n = g_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 12000
-            / g_630fa0[h->id_0][h->rate_10];
+    int n = g_xa_bitrate_table_630e20[h->id_0 * 3 - h->layer_4][h->bitrate_c] * 12000
+            / g_xa_samplerate_table_630fa0[h->id_0][h->rate_10];
     if (h->rate_10 == 0 && h->f14 != 0)
         n++;
     return n * 4;

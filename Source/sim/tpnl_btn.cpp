@@ -365,7 +365,7 @@ void TRIBE_Panel_Button::draw_5A6030()
             }
             if (disabled_2c8 != 0 || field_3f8 != 0)
             {
-                g_74079c = 1;
+                g_shape_draw_flags_74079c = 1;
                 sub_619780(0xff00ff, 0, 0xff00ff00, 0);
             }
             if (((S5A6030Player*)g_game_6645c4->CurrentPlayer_41F840())->field_158 != 0)
@@ -378,7 +378,7 @@ void TRIBE_Panel_Button::draw_5A6030()
                 shapes_158->Draw_51EFF0(render_area_20, x, y, frame, 0);
             }
             if (disabled_2c8 != 0 || field_3f8 != 0)
-                g_74079c = 0;
+                g_shape_draw_flags_74079c = 0;
             render_area_20->Unlock_45FE10("tpnl_btn::draw3");
         }
     }

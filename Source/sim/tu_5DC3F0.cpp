@@ -7,9 +7,9 @@
 #include "C_cluster_522D20.hpp"
 #include "crt/crt_callees.hpp"
 
-extern char g_772214;
-extern char g_772215;
-extern int g_772218;
+extern char g_draw_flag_a_772214;
+extern char g_draw_flag_b_772215;
+extern int g_draw_player_color_772218;
 
 // 0x5DC3F0 — initialise the draw list: the base block (stride a3, grow
 // increment a2), bucket range [a4,a5] (+0x64 bias, +0x68 count), up to 0x28
@@ -223,7 +223,7 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
     n->y3a = (short)y2;
     n->w3c = 0;
     n->w3e = 0;
-    if (g_772215)
+    if (g_draw_flag_b_772215)
     {
         n->shape = shape;
         n->frame = frame;
@@ -233,7 +233,7 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
         n->shape = 0;
         n->frame = 0;
     }
-    if (g_772214)
+    if (g_draw_flag_a_772214)
     {
         if (count >= cap)
         {
@@ -243,7 +243,7 @@ void TDrawList5DC::Add_5DC6D0(void* data, TDrawRow5DC* row, int a3, int x, int y
             free_5F90B0(list);
             list = nl;
         }
-        n->f48 = g_772218;
+        n->f48 = g_draw_player_color_772218;
         list[count] = n;
         count++;
     }

@@ -48,7 +48,7 @@ public:
 #include "matched_mem.h"
 #include "C_vt6239A8.hpp"
 
-extern int g_73fe44;                                       // RmsParser log handle
+extern int g_rms_log_73fe44;                                       // RmsParser log handle
 
 // Object read by 4C82B0/4C8E20: the +0x68 category/reference dword (S4C82Arg
 // is in the authoritative header).
@@ -70,7 +70,7 @@ extern int g_73fe44;                                       // RmsParser log hand
 #ifndef MATCHED_NATIVE
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_73fe44;
+extern int g_rms_log_73fe44;
 
 #endif // MATCHED_NATIVE
 

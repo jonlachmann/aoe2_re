@@ -9,7 +9,7 @@ void __cdecl sub_43EB50();   // defined below
 void __cdecl sub_43EB50();
 
 // 0x43EB40 — forward through the global object at 0x665660.
-extern char g_665660;
+extern char g_unit_grouper_665660;
 
 void sub_43EB60();   // defined below
 // 0x43EB50 — register the thunk at 0x43EB60 with the CRT callback helper.
@@ -25,7 +25,7 @@ extern void sub_43EB60();
 #include "engine-late/C_vt62D238.hpp"
 #include "ui/C_vt622368.hpp"
 #include "gfx/C_vt620A64.hpp"
-extern float g_651144;
+extern float g_flt_0_2_651144;
 static inline RGE_Game_World* W43ECC0() { return g_game_6645c4->world_41C; }
 
 // 0x43F460 — group a growable id list by proximity: drop dead ids (and, with
@@ -48,7 +48,7 @@ void __cdecl sub_43EB30()
 MATCH_FUNC(0x43EB40)
 int __cdecl sub_43EB40()
 {
-    return ((T43EB70*)&g_665660)->Other_43EB70();
+    return ((T43EB70*)&g_unit_grouper_665660)->Other_43EB70();
 }
 
 MATCH_FUNC(0x43EB50)

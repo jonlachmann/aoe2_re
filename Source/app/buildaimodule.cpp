@@ -44,7 +44,7 @@ public:
 // fields, a byte, and +0xB0 (from 10.87). Only entries whose Get_40A330 value
 // is 0 are rebuilt (new 0x40A220 node + setters) and linked at the tail.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 class N40A5E0 {
 public:
@@ -286,7 +286,7 @@ T_40A5E0::T_40A5E0(int a1, int fd)
     sub_4BE980(fd, name_4ab, len);
     name_4ab[len] = 0;
     sub_4BE980(fd, &field_5ac, 4);
-    if (g_6611fc > 11.02)
+    if (g_save_version_6611fc > 11.02)
         sub_4BE980(fd, &count, 4);
     else
         count = field_1a4;
@@ -318,7 +318,7 @@ T_40A5E0::T_40A5E0(int a1, int fd)
         sub_4BE980(fd, &f430, 4);
         sub_4BE980(fd, &fada0, 4);
         sub_4BE980(fd, &cb, 1);
-        if (g_6611fc > 10.87)
+        if (g_save_version_6611fc > 10.87)
             sub_4BE980(fd, &fb0, 4);
         else
             fb0 = 0;

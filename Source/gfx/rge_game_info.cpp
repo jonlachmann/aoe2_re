@@ -18,10 +18,10 @@ extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_499C40(int* slot, char* src);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
-extern int g_669558;
-extern int g_652a54;   // "1.04"
-extern int g_652a5c;   // "1.03"
-extern int g_652a64;   // "1.02"
+extern int g_debug_log_669558;
+extern int g_ver_1_04_652a54;   // "1.04"
+extern int g_ver_1_03_652a5c;   // "1.03"
+extern int g_ver_1_02_652a64;   // "1.02"
 // 0x43FAB0 — the folded "return this" getter, used as a record's name.
 #include "game/S43FAB0.hpp"   // T43FAB0
 
@@ -34,7 +34,7 @@ extern int g_652a64;   // "1.02"
 extern int __cdecl sub_4BE760(char* name, int mode);
 extern int __cdecl sub_4BE860(int fd, ...);
 typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
-extern int g_652acc;
+extern int g_ver_1_01_652acc;
 
 // ---- RGE_Game_Info (profile list at app +0x1C): 0x464980..0x465070 ----
 // Records are TPlayerProfile (0x140 bytes), campaign files are 0x20c-byte objects
@@ -94,7 +94,7 @@ extern int g_6645c8;
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
 // TRegistry in ui/C_cluster_4BDE90.hpp (included above).
 
-extern unsigned char g_6642f0;
+extern unsigned char g_str_empty_6642f0;
 
 // 0x41C330 — base game destructor body: save the options to the registry,
 // close the profile log, delete the owned subsystems, restore the screen-saver
@@ -386,8 +386,8 @@ typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared a
 // 4.8+, 4.7 > .0.177, 4.6 >= .3.516, or exactly 1.2.3.12. Releases the
 // queried interface and returns the flag.
 #ifndef MATCHED_NATIVE
-extern TGuid465 g_642f88;      // GUID_NULL
-extern TGuid465 g_62e378;      // DirectPlay interface IID probed
+extern TGuid465 g_GUID_NULL_642f88;      // GUID_NULL
+extern TGuid465 g_IID_IDirectPlay4A_62e378;      // DirectPlay interface IID probed
 #include "engine-late/rge_game_world_rge_game_info_shared.hpp"   // TDPlay465
 struct TFixedFileInfo465 {
     unsigned long sig, strucVer, fileVerMS, fileVerLS;
@@ -404,7 +404,7 @@ extern "C" int __stdcall VerQueryValueA(void* block, char* sub, void** buf, unsi
 // Support for 0x420450: callees already matched in other TUs (duplicated as
 // minimal declarations so the mangled symbols resolve), the guest tick stamp,
 // the guest stats-table pointer and the 0x66EA48 accessor owner.
-extern int g_664550;                  // last accepted tick stamp (0xFA gate)
+extern int g_last_tick_664550;                  // last accepted tick stamp (0xFA gate)
 #include "ui/C_pnl_btn.hpp"   // TButtonPanel::M_5C6880
 
 #ifndef MATCHED_NATIVE
@@ -510,11 +510,11 @@ extern int g_6645b0;
 MATCH_FUNC(0x464A30)
 void RGE_Game_Info::Save_464A30(char* name)
 {
-    ((Fn4378C0_2)sub_4378C0)(g_669558, 0x652ad4);
+    ((Fn4378C0_2)sub_4378C0)(g_debug_log_669558, 0x652ad4);
     strcpy(name_14, name);
     int fd = sub_4BE7E0(name, 0x8309, 0x180);
     if (fd != -1) {
-        sub_4BEBD0(fd, &g_652a54, 4);
+        sub_4BEBD0(fd, &g_ver_1_04_652a54, 4);
         sub_4BEBD0(fd, &next_id_118, 4);
         sub_4BEBD0(fd, &index_0, 4);
         sub_4BEBD0(fd, &count_4, 4);
@@ -859,12 +859,12 @@ int sub_465270()
     char text[0x100];
 
     dp2 = 0;
-    guid = g_642f88;
+    guid = g_GUID_NULL_642f88;
     if (DirectPlayCreate(&guid, &dp, 0) != 0)
         return 0;
     if (dp != 0)
     {
-        if (dp->QueryInterface(&g_62e378, (void**)&dp2) != 0)
+        if (dp->QueryInterface(&g_IID_IDirectPlay4A_62e378, (void**)&dp2) != 0)
             return 0;
         dp->Release();
     }

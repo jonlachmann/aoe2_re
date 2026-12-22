@@ -39,7 +39,7 @@ extern int (__stdcall *g_iat_SetTextAlign_61C090)(void* dc, int align);         
 
 #ifndef MATCHED_NATIVE
 // 0x5A68A0 — constructor: panel base (0x4A0270), vtable 0x62BAEC, publish
-// itself in g_75fc5c, clear the cached resources (poll every 500 ms, font
+// itself in g_inventory_panel_75fc5c, clear the cached resources (poll every 500 ms, font
 // a3, white text), five empty row rects, base setup 0x4A0460(a1, a2) (failure
 // sets +0xDC), track player a4 and load "resico.shp" / "pocap.shp" (each
 // dropped again when it did not load).
@@ -76,9 +76,9 @@ public:
     int rect_140[5][4];           // +0x140 row rects
     TShape* field_190;      // +0x190 "pocap.shp"
 };
-extern C_tpnl_inv_5A68A0* g_75fc5c;
+extern C_tpnl_inv_5A68A0* g_inventory_panel_75fc5c;
 
-// 0x5A6AC0 — destructor: unpublish g_75fc5c, free the two shapes, run the
+// 0x5A6AC0 — destructor: unpublish g_inventory_panel_75fc5c, free the two shapes, run the
 // panel teardown 0x4A03B0, then the panel-base dtor.
 #include "ui/T4A03B0.hpp"
 class C_tpnl_inv_5A6AC0 : public C_tpnl_inv_Base {
@@ -114,7 +114,7 @@ struct VT5A6AA0 {
 MATCH_FUNC(0x5A68A0)
 C_tpnl_inv_5A68A0::C_tpnl_inv_5A68A0(int a1, int a2, int font, void* player)
 {
-    g_75fc5c = this;
+    g_inventory_panel_75fc5c = this;
     field_f8 = 0;
     field_11c = 0;
     field_120 = 500;
@@ -176,7 +176,7 @@ void TRIBE_Panel_Inven::M_5A6AA0(int a1, int a2)
 MATCH_FUNC(0x5A6AC0)
 C_tpnl_inv_5A6AC0::~C_tpnl_inv_5A6AC0()
 {
-    g_75fc5c = 0;
+    g_inventory_panel_75fc5c = 0;
     if (field_f8) {
         delete field_f8;
         field_f8 = 0;

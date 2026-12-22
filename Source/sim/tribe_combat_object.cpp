@@ -110,11 +110,11 @@ class T548220;
 #include "ui/C_vt622368.hpp"   // folded: Own52D2E0, T538150Own, Own5371A0, S537710Owner
 
 // 0x52D630 — vtable +0x22C: load (fd, a2). Base 0x533170, then the state
-// 0x52EAF0 saves, gated on the save version g_6611fc: the +0x1C4/+0x1C8
+// 0x52EAF0 saves, gated on the save version g_save_version_6611fc: the +0x1C4/+0x1C8
 // links come back as id + 1 (0 = none) for a later fix-up, the three action
 // lists are rebuilt (slot +0x32C) and load themselves (0x4057F0), the carried
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
-extern float g_6611fc;                                         // save version
+extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 
 // 0x530A20 — start researching: queue a 0x48 research action (ctor
@@ -178,7 +178,7 @@ class T531050Acts { public: void Clear_4058C0(); };
 // restores the owner's type (+0x74[id]) and re-registers the map cell.
 // Local vptr-carrying view (the shared header has no vtable); guest-only.
 #ifndef MATCHED_NATIVE
-extern char g_655c58;
+extern char g_str_tribebuildingobj_roo_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -277,8 +277,8 @@ public:
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern float g_flt_1em7_61d998;
-extern int g_7408ec[3];
-extern int g_7408fc[];
+extern int g_skip_ids_7408ec[3];
+extern int g_scan_ids_7408fc[];
 
 #endif
 
@@ -288,7 +288,7 @@ extern int g_7408fc[];
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;                                         // save version
+extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 class T533170Master70 {           // local view kept: real load ctor (0x597A40) for the new-expression EH state
 public:
@@ -353,7 +353,7 @@ public:
     virtual char V_DC();                                            // +0xDC
 };
 
-extern Dir655C70 g_655c70[];
+extern Dir655C70 g_build_dirs_655c70[];
 extern float g_flt_two_pi_62117c;  // 2*pi
 extern int __cdecl sub_5532F0(float x0, float y0, float x1, float y1,
                               float bx0, float by0, float bx1, float by1);
@@ -890,15 +890,15 @@ public:
     class T48D8D0Obst* obst_1b8;  // +0x1B8 (0x48D8D0)
 };
 
-extern int g_66dfd4;
-extern int g_66e3f4;
+extern int g_skip_id_66dfd4;
+extern int g_scan_count_66e3f4;
 
 // 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
 // (ids, n), else just the unit's owner.
 // Remaining diff: same as 0x48D580 (the original loads the colour index
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
-extern int g_66dfcc;
+extern int g_skip_id_66dfcc;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -908,14 +908,14 @@ extern int g_66dfcc;
 #include "app/C_vt61CE24_shared5.hpp"   // T48D8D0Pts
 #include "app/rge_moving_object_tribe_combat_object_shared.hpp"   // T48D8D0Obst
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
-extern int g_66dfc0;
+extern int g_path_ignore_id_66dfc0;
 
 #include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
-extern T4A83B0Finder g_66FA50;
+extern T4A83B0Finder g_path_finder_66FA50;
 
-extern int g_73e28c;
-extern int g_73e290;
-extern int g_73e294;
+extern int g_path_arg7_73e28c;
+extern int g_path_arg8_73e290;
+extern int g_path_arg9_73e294;
 
 #endif
 
@@ -954,8 +954,8 @@ extern int g_73e294;
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
-extern unsigned int g_6219a8;
-extern unsigned int g_6219ac;
+extern unsigned int g_path_category_bit0_6219a8;
+extern unsigned int g_path_category_bit1_6219ac;
 #endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
@@ -996,15 +996,15 @@ static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
 #include "app/T48F990Finder.hpp"   // T48F990Finder
-extern T48F990Finder g_66fa50;
-extern unsigned int g_6219b0;
-extern int g_64d4dc;
-extern int g_64d4e0;
-extern int g_64d4e4;
-extern float g_653268;
-extern int g_66e3fc;
-extern int g_66dfe4[128];
-extern int g_66dbc0[256];
+extern T48F990Finder g_path_finder_66fa50;
+extern unsigned int g_path_category_bit2_6219b0;
+extern int g_use_short_path_64d4dc;
+extern int g_use_quadtree_path_64d4e0;
+extern int g_use_tile_search_64d4e4;
+extern float g_path_leg_threshold_653268;
+extern int g_exclude_count_66e3fc;
+extern int g_exclude_ids_66dfe4[128];
+extern int g_block_ids_66dbc0[256];
 extern Vector3 g_66f630;
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
@@ -1239,7 +1239,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         sub_4BE980(fd, &field_19C, 1);
     else
         field_19C = 0;
-    if (g_6611fc >= 9.25f)
+    if (g_save_version_6611fc >= 9.25f)
         sub_4BE980(fd, &overlayShown_19D, 1);
     else
         overlayShown_19D = 0;
@@ -1254,10 +1254,10 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
             master_08 = (RGE_Master_Static_Object*)new T533170Master80(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
                                            ((void*)((RGE_Game_World*)owner_0C->map_8c)->sounds_3c), 1);
     }
-    if (g_6611fc >= 9.26f) {
+    if (g_save_version_6611fc >= 9.26f) {
         for (int i = 0; i < 6; i++)
             sub_4BE980(fd, (short*)&carried_170 + i, 2);
-    } else if (g_6611fc >= 9.06f) {
+    } else if (g_save_version_6611fc >= 9.06f) {
         for (int i = 0; i < 5; i++)
             sub_4BE980(fd, (short*)&carried_170 + i, 2);
         ((short*)&carried_170)[5] = 0;
@@ -1265,11 +1265,11 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         for (int i = 0; i < 3; i++)
             ((int*)&carried_170)[i] = 0;
     }
-    if (g_6611fc >= 9.16f)
+    if (g_save_version_6611fc >= 9.16f)
         sub_4BE980(fd, &decayTimer_17C, 2);
     else
         decayTimer_17C = (short)(owner_0C->res_a8->f[0x104 / 4] * 1000.0f);
-    if (g_6611fc >= 9.61f)
+    if (g_save_version_6611fc >= 9.61f)
         sub_4BE980(fd, &field_180, 4);
     else
         field_180 = 0;
@@ -1284,7 +1284,7 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         if (ai_int_6c)
             ((Load6C533170*)unit_ai_6c)->Load(fd);
     }
-    if (g_6611fc >= 10.30f) {
+    if (g_save_version_6611fc >= 10.30f) {
         sub_4BE980(fd, &field_184, 1);
         sub_4BE980(fd, &id_188, 4);
         sub_4BE980(fd, &field_18C, 4);
@@ -1295,11 +1295,11 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         field_18C = -1.0f;
         field_190 = -1.0f;
     }
-    if (g_6611fc >= 10.42f)
+    if (g_save_version_6611fc >= 10.42f)
         sub_4BE980(fd, &regenCarry_1A8, 4);
     else
         regenCarry_1A8 = 0.0f;
-    if (g_6611fc >= 10.46f)
+    if (g_save_version_6611fc >= 10.46f)
         sub_4BE980(fd, &field_194, 1);
     else
         field_194 = 0;
@@ -2398,10 +2398,10 @@ int TRIBE_Building_Object::Scan_5362A0(TRIBE_Building_Object* from, int x, int y
                 *angle += g_flt_two_pi_62117c;
         }
         int k = o->facet_35;
-        if (sub_5532F0(x0, y0, x1, y1, x0 + g_655c70[k].off[0], y0 + g_655c70[k].off[1],
-                       x1 + g_655c70[k].off[2], y1 + g_655c70[k].off[3])) {
-            if (k < 0x19 && *angle >= g_655c70[k].a0 && *angle <= g_655c70[k].a1 ||
-                *angle >= g_655c70[k].b0 && *angle <= g_655c70[k].b1) {
+        if (sub_5532F0(x0, y0, x1, y1, x0 + g_build_dirs_655c70[k].off[0], y0 + g_build_dirs_655c70[k].off[1],
+                       x1 + g_build_dirs_655c70[k].off[2], y1 + g_build_dirs_655c70[k].off[3])) {
+            if (k < 0x19 && *angle >= g_build_dirs_655c70[k].a0 && *angle <= g_build_dirs_655c70[k].a1 ||
+                *angle >= g_build_dirs_655c70[k].b0 && *angle <= g_build_dirs_655c70[k].b1) {
                 (*count)++;
                 return 1;
             }

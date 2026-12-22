@@ -48,9 +48,9 @@ struct FindData_423AE0 {
     char rest[0x140 - 0x24];
 };
 #include "crt/win32_imports.hpp"
-extern char g_61E1E0[];
-extern char* g_772778;
-extern char g_64DB34[];
+extern char g_cmdlog_version_61E1E0[];
+extern char* g_find_pattern_772778;
+extern char g_str_lc_sequence_64DB34[];
 MATCH_FUNC(0x423AE0)
 int TCommandLog::WriteHeader_423AE0()
 {
@@ -65,7 +65,7 @@ int TCommandLog::WriteHeader_423AE0()
     write_5FE04F(file_8, &zero, 4);
     field_544 = pos;
     lseek_5FDFB5(file_8, pos, 0);
-    if (write_5FE04F(file_8, g_61E1E0, 4) <= 0) {
+    if (write_5FE04F(file_8, g_cmdlog_version_61E1E0, 4) <= 0) {
         CloseRecord_4241B0();
         return -1;
     }
@@ -87,12 +87,12 @@ int TCommandLog::WriteHeader_423AE0()
         return -1;
     }
     seq_14 = 0;
-    useSeq_18 = (unsigned char)g_game_6645c4->M_422180(g_64DB34);
+    useSeq_18 = (unsigned char)g_game_6645c4->M_422180(g_str_lc_sequence_64DB34);
     if (write_5FE04F(file_8, &useSeq_18, 4) <= 0)
         return -1;
     syncCountdown_c = 500;
     syncInterval_10 = 500;
-    void* h = FindFirstFileA(g_772778, &fd);
+    void* h = FindFirstFileA(g_find_pattern_772778, &fd);
     if (h != (void*)-1) {
         if (write_5FE04F(file_8, &fd.size_lo, 4) <= 0) {
             FindClose(h);
@@ -123,9 +123,9 @@ int TCommandLog::WriteHeader_423AE0()
 // 0x423D70 — read the recording header back (inverse of 0x423AE0); 5 when
 // a scenario file's size differs and 0x422180 does not accept it, -1 on a
 // short read, else 1.
-extern char g_64DB60[];
-extern char g_64DB50[];
-extern char g_64DB40[];
+extern char g_str_ignore_sync_64DB60[];
+extern char g_str_forcereplayload_64DB50[];
+extern char g_str_dontignoresync_64DB40[];
 MATCH_FUNC(0x423D70)
 int TCommandLog::ReadHeader_423D70()
 {
@@ -146,7 +146,7 @@ int TCommandLog::ReadHeader_423D70()
         return -1;
     if (read_5FDADE(file_8, &field_524, 4) <= 0)
         return -1;
-    if (g_game_6645c4->M_422180(g_64DB60))
+    if (g_game_6645c4->M_422180(g_str_ignore_sync_64DB60))
         field_538 = 1;
     if (read_5FDADE(file_8, &player, 4) <= 0) {
         CloseRecord_4241B0();
@@ -161,7 +161,7 @@ int TCommandLog::ReadHeader_423D70()
     seq_14 = 0;
     if (read_5FDADE(file_8, &useSeq_18, 4) <= 0)
         return -1;
-    void* h = FindFirstFileA(g_772778, &fd);
+    void* h = FindFirstFileA(g_find_pattern_772778, &fd);
     if (h != (void*)-1) {
         if (read_5FDADE(file_8, &saved.size_lo, 4) <= 0) {
             FindClose(h);
@@ -176,7 +176,7 @@ int TCommandLog::ReadHeader_423D70()
         if (fd.size_hi != saved.size_hi)
             changed = 1;
         FindClose(h);
-        if (changed && !g_game_6645c4->M_422180(g_64DB50))
+        if (changed && !g_game_6645c4->M_422180(g_str_forcereplayload_64DB50))
             return 5;
     }
     char* name = g_game_6645c4->progInfo_24->name_1f8;
@@ -195,19 +195,19 @@ int TCommandLog::ReadHeader_423D70()
         if (fd.size_hi != saved.size_hi)
             changed = 1;
         FindClose(h);
-        if (changed && !g_game_6645c4->M_422180(g_64DB50))
+        if (changed && !g_game_6645c4->M_422180(g_str_forcereplayload_64DB50))
             return 5;
     }
     syncCountdown_c = syncInterval_10;
     if (field_524 == 2) {
         field_524 = 1;
-        if (!g_game_6645c4->M_422180(g_64DB40))
+        if (!g_game_6645c4->M_422180(g_str_dontignoresync_64DB40))
             field_538 = 1;
         if (read_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
             return -1;
     } else if (field_524 == 3) {
         field_524 = 0;
-        if (!g_game_6645c4->M_422180(g_64DB40))
+        if (!g_game_6645c4->M_422180(g_str_dontignoresync_64DB40))
             field_538 = 1;
         if (read_5FDADE(file_8, &syncCountdown_c, 4) <= 0)
             return -1;
@@ -280,7 +280,7 @@ void __cdecl Log_424200(TCommandLog* s, const char* fmt, ...)
 
 // 0x424240 — open `name` for playback (O_RDONLY|O_BINARY), read the header
 // (0x423D70), keep the name at +0x420, enter mode 2 and log it.
-extern char g_64DB6C[];
+extern char g_str_replaying_started_64DB6C[];
 MATCH_FUNC(0x424240)
 int TCommandLog::StartPlayback_424240(char* name)
 {
@@ -303,7 +303,7 @@ int TCommandLog::StartPlayback_424240(char* name)
     }
     strcpy(text_420, name);
     playing_4 = 2;
-    Log_424200(this, g_64DB6C);
+    Log_424200(this, g_str_replaying_started_64DB6C);
     return 1;
 }
 

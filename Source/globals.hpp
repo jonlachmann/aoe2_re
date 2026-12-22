@@ -9,11 +9,11 @@ extern char g_iat_TranslateMessage_61c2e0[0x1000];
 extern char g_iat_GetMessageA_61c2e4[0x1000];
 extern char g_iat_PeekMessageA_61c2e8[0x1000];
 extern int g_66e3e8;
-extern int g_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
+extern int g_debug_log_669558;                   // 0x669558 logger handle (app +0x1C8; 0x4378C0 arg)
 extern float g_flt_1em7_61d998;
-extern char g_7519A0;
-extern char g_7519F0;
-extern char g_7519C8;
+extern char g_ai_grid_a_7519A0;
+extern char g_ai_map_grid_7519F0;
+extern char g_ai_grid_b_7519C8;
 
 // Structure pass 2: guest data the reconstructed bodies reached through ADDR(0x...), named from their use
 // (string contents, callers); the address stays in the name (check_calls, the native guest-global sync).
@@ -38,7 +38,7 @@ extern char g_str_wa_64D438[];                               // 0x64D438 string 
 extern char g_str_resource_ai_64D460[];                      // 0x64D460 string "Resource AI"
 extern char g_str_strategy_ai_64D46C[];                      // 0x64D46C string "Strategy AI"
 extern char g_str_tacai_64D478[];                            // 0x64D478 string "TacAI"
-extern int g_64D4EC[];                                       // 0x64D4EC int record passed to the screenshot writer 0x461CE0
+extern int g_screenshot_info_64D4EC[];                                       // 0x64D4EC int record passed to the screenshot writer 0x461CE0
 extern char g_str_language_dll_64D58C[];                     // 0x64D58C string "language.dll"
 extern char g_str_c_fps_txt_64D59C[];                        // 0x64D59C string "c:\\fps.txt"
 extern char g_str_w_64D5A8[];                                // 0x64D5A8 string "w"
@@ -158,7 +158,7 @@ extern char g_str_aoelog_6514A8[];                           // 0x6514A8 string 
 extern char g_str_log_file_is_closed_6514B0[];               // 0x6514B0 string "Log file is closed"
 extern char g_str_closing_debug_log_file_s_6514C4[];         // 0x6514C4 string "Closing debug log file '%s'."
 extern char g_str_main_menu_652338[];                        // 0x652338 string "Main Menu"
-extern int g_65299c;                                         // 0x65299C read as int
+extern int g_no_mfill_65299c;                                         // 0x65299C read as int
 extern char g_str_s_s_s_652A28[];                            // 0x652A28 string "%s%s%s"
 extern char g_str_s_cpn_652AF4[];                            // 0x652AF4 string "%s*.cpn"
 extern char g_str_dplay_version_found_d_d_d_d_652B3C[];      // 0x652B3C string "DPlay Version found: %d.%d.%d.%d. Version Required: 4.7.0.17"
@@ -295,7 +295,7 @@ extern char g_str_data_load_petersen_deathmatc_65E190[];     // 0x65E190 string 
 extern char g_str_data_load_ai_petersen_rules_65E1B4[];      // 0x65E1B4 string "data\\load\\ai petersen rules.per"
 extern char g_str_l_661200[];                                // 0x661200 string "L'"
 extern char g_str_empty_662BE0[];                            // 0x662BE0 empty string
-extern void* g_662BE8;                                       // 0x662BE8 read as void*
+extern void* g_ai_log_file_662BE8;                                       // 0x662BE8 read as void*
 extern int g_664508;                                         // 0x664508 read as int
 extern int g_lang_dll_664510;                                // 0x664510 LoadLibraryA(app language DLL name)
 extern int g_664514;                                         // 0x664514 object made by the app init (T462B50)
@@ -305,7 +305,7 @@ extern TRegistry* g_registry_66451C;                         // 0x66451C registr
 extern int g_low_memory_664538;                              // 0x664538 set when available memory < 64 MB (0x41EB10); shows the low-memory message
 extern unsigned char g_664544;                               // 0x664544 read as unsigned char
 extern int g_66454C;                                         // 0x66454C read as int
-extern int g_664550;                                         // 0x664550 read as int
+extern int g_last_tick_664550;                                         // 0x664550 read as int
 extern int g_66456C;                                         // 0x66456C read as int
 extern int g_log_fps_66457C;                                 // 0x66457C set by the LOGFPS / LOG FPS / LOG_FPS command-line switches
 extern void* g_fps_log_664580;                               // 0x664580 FILE* of fopen("c:\\fps.txt", "w") when LOGFPS is on
@@ -316,7 +316,7 @@ extern int g_664594;                                         // 0x664594 read as
 extern int g_6645A0;                                         // 0x6645A0 read as int
 extern int g_6645A4;                                         // 0x6645A4 read as int
 extern int g_6645A8;                                         // 0x6645A8 read as int
-extern int g_6645AC;                                         // 0x6645AC read as int
+extern int g_repaint_pending_6645AC;                                         // 0x6645AC read as int
 extern int g_6645b4;                                         // 0x6645B4 read as int
 extern int g_6645C0;                                         // 0x6645C0 read as int
 extern int g_6645c8;                                         // 0x6645C8 read as int
@@ -327,22 +327,22 @@ extern unsigned int g_665350;                                         // 0x66535
 extern char g_plr_speed_text_6653A0[];                       // 0x6653A0 text built by TCommSpeedControl::PlrSpeedText_438AA0 ("PlrSpeed> ...")
 extern char g_comm_turn_text_6654A0[];                       // 0x6654A0 text built from "Buf=%3d / %3d * Gran=%3dms = turn %4dms   %s"
 extern char g_comm_optimal_text_6655A0[];                    // 0x6655A0 text built from "MeOptimal: Buf=%3d Gran=%3d  Target FPS=..."
-extern char g_66955C[];                                      // 0x66955C char buffer
-extern int g_66DB70;                                         // 0x66DB70 read as int
-extern int g_66f64c[];                                       // 0x66F64C 256-entry table filled by the path finder ctor 0x4A9710
+extern char g_log_name_66955C[];                                      // 0x66955C char buffer
+extern int g_galloc_size_66DB70;                                         // 0x66DB70 read as int
+extern int g_path_cost_table_66f64c[];                                       // 0x66F64C 256-entry table filled by the path finder ctor 0x4A9710
 extern char g_read_skip_73E33C;                              // 0x73E33C one-byte read target for skipped bytes in the player load (0x4A9FD0)
 extern int g_73fe40;                                         // 0x73FE40 read as int
 extern int g_in_refresh_740694;                              // 0x740694 reentrancy guard of TRIBE_Screen_Main_Menu::M_4EDC70
 extern unsigned char g_75ff35;                               // 0x75FF35 read as unsigned char
-extern int g_75FF48;                                         // 0x75FF48 read as int
-extern unsigned g_75ff50;                                         // 0x75FF50 read as int
+extern int g_timing_stats_75FF48;                                         // 0x75FF48 read as int
+extern unsigned g_idle_time_75ff50;                                         // 0x75FF50 read as int
 extern float g_flt_0_1_61E0D4;                                // 0x61E0D4 .rdata float constant 0.1
 extern float g_flt_0_5_61C588;                                // 0x61C588 .rdata float constant 0.5
 extern float g_flt_16_6201EC;                                 // 0x6201EC .rdata float constant 16.0
 extern float g_flt_1_4142_6222D0;                             // 0x6222D0 .rdata float constant 1.4142
-extern int g_664528;                                        // 0x664528 main window handle (HWND; 0x41D6A0 stores hwnd_28)
-extern unsigned int g_6221bc[32];                           // 0x6221BC bit-mask table indexed by category (1 << i)
-extern unsigned int* g_77227c[256];                                   // 0x77227C per-row visibility bit words (VisBits, engine-late/C_visgrid.hpp)
+extern int g_main_hwnd_664528;                                        // 0x664528 main window handle (HWND; 0x41D6A0 stores hwnd_28)
+extern unsigned int g_category_bit_masks_6221bc[32];                           // 0x6221BC bit-mask table indexed by category (1 << i)
+extern unsigned int* g_vis_rows_77227c[256];                                   // 0x77227C per-row visibility bit words (VisBits, engine-late/C_visgrid.hpp)
 class TChatLog;
 extern TChatLog* g_chat_log_664524;                         // 0x664524 chat log (game/C_cluster_422A40.hpp)
 class TCommunications_Handler;
@@ -352,28 +352,28 @@ extern TSavedGameList* g_saved_game_list_66450c;             // 0x66450C saved-g
 class TMousePointer;
 extern TMousePointer* g_mouse_pointer_66db7c;                 // 0x66DB7C mouse pointer (ui/C_mouseptr.hpp)
 class Vector3;
-extern Vector3 g_66d7e8[0x28];                               // 0x66D7E8 formation scratch directions (gfx/C_cluster_465B10.cpp, cleared by 0x4654A0)
+extern Vector3 g_formation_dirs_66d7e8[0x28];                               // 0x66D7E8 formation scratch directions (gfx/C_cluster_465B10.cpp, cleared by 0x4654A0)
 extern float g_flt_0_61c584;
-extern int g_6542c0;
-extern int g_7407a8;
+extern int g_commands_enabled_6542c0;
+extern int g_shape_draw_id_7407a8;
 extern unsigned char g_6645d8;
-extern int g_74079c;
-extern int g_7407a0;
-extern unsigned g_620978;
-extern int g_741b58[256];
-extern int g_65e3c0;
-extern unsigned g_629d04;
-extern unsigned g_621880;
-extern int g_7407ac;
-extern int g_7407a4;
-extern int g_77224c[5];
-extern int g_772210;
-extern int g_741758[256];
-extern int g_740b54[];
-extern int g_740af8;
+extern int g_shape_draw_flags_74079c;
+extern int g_shape_draw_key_7407a0;
+extern unsigned g_group_flag_bit8_620978;
+extern int g_ai_saved_values_741b58[256];
+extern int g_terrain_draw_mode_65e3c0;
+extern unsigned g_ai_group_busy_flag_629d04;
+extern unsigned g_order_category_bit1_621880;
+extern int g_drawing_terrain_7407ac;
+extern int g_shape_draw_arg_7407a4;
+extern int g_occ_counts_77224c[5];
+extern int g_visible_mask_772210;
+extern int g_ai_fact_values_741758[256];
+extern int g_ai_set_values_740b54[];
+extern int g_ai_rule_fired_740af8;
 extern int g_6642ec;
 extern float g_flt_50_6289f8;
-extern unsigned char g_65e3c7;
+extern unsigned char g_color_background_65e3c7;
 extern unsigned char g_65e3c5;
 class RGE_Player;
 class RGE_Game_World;

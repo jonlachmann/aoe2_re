@@ -16,7 +16,7 @@ struct ViewSurface {
 
 // 0x5D8B30 — draw one terrain tile: blends the neighbouring higher-priority
 // terrains into a cached tile image (+0x10), builds the elevation shape list
-// (switch on tile height, mode g_65e3c0), grid overlay, then blits (0x5D9410).
+// (switch on tile height, mode g_terrain_draw_mode_65e3c0), grid overlay, then blits (0x5D9410).
 struct ViewNb { int dx, dy, bit; };
 
 struct ViewHOff { int a, b; };

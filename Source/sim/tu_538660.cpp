@@ -77,27 +77,27 @@ void S538660::Free_5387B0()
 // counters and per-resource tables, marker.
 #ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n); // write
-extern float g_6611fc;                                      // data file version
-extern char g_655f90;
-extern char g_655f91;
-extern char g_655f92;
+extern float g_save_version_6611fc;                                      // data file version
+extern char g_save_marker_0b_655f90;
+extern char g_save_marker_16_655f91;
+extern char g_save_marker_21_655f92;
 #endif
 MATCH_FUNC(0x5387F0)
 void S538660::Save_5387F0(int fd)
 {
 #ifndef MATCHED_NATIVE
-    sub_4BEBD0(fd, &g_655f90, 1);
+    sub_4BEBD0(fd, &g_save_marker_0b_655f90, 1);
     sub_4BEBD0(fd, &count_10, 4);
     sub_4BEBD0(fd, &f0c, 4);
     sub_4BEBD0(fd, &cap_14, 4);
-    sub_4BEBD0(fd, &g_655f91, 1);
+    sub_4BEBD0(fd, &g_save_marker_16_655f91, 1);
     int i;
-    if (g_6611fc >= 10.57f) {
+    if (g_save_version_6611fc >= 10.57f) {
         for (i = 0; i < count_10; i++) {
             sub_4BEBD0(fd, &pts_00[i].x, 2);
             sub_4BEBD0(fd, &pts_00[i].y, 2);
         }
-    } else if (g_6611fc >= 9.83f) {
+    } else if (g_save_version_6611fc >= 9.83f) {
         for (i = 0; i < count_10; i++)
             sub_4BEBD0(fd, &pts_00[i], 2);
     } else {
@@ -114,11 +114,11 @@ void S538660::Save_5387F0(int fd)
         sub_4BEBD0(fd, &p->id_04, 4);
         sub_4BEBD0(fd, &p->f0c, 4);
         sub_4BEBD0(fd, &p->f10, 4);
-        if (g_6611fc >= 9.35f)
+        if (g_save_version_6611fc >= 9.35f)
             sub_4BEBD0(fd, &p->f14, 4);
         else
             sub_4BEBD0(fd, &p->f14, 1);
-        if (g_6611fc >= 9.83f)
+        if (g_save_version_6611fc >= 9.83f)
             sub_4BEBD0(fd, &p->time_08, 4);
         else
             sub_4BEBD0(fd, &p->time_08, 4);
@@ -153,7 +153,7 @@ void S538660::Save_5387F0(int fd)
     sub_4BEBD0(fd, &fc4, 4);
     sub_4BEBD0(fd, &wc8, 2);
     sub_4BEBD0(fd, &wca, 2);
-    sub_4BEBD0(fd, &g_655f92, 1);
+    sub_4BEBD0(fd, &g_save_marker_21_655f92, 1);
 #endif
 }
 
@@ -164,27 +164,27 @@ void S538660::Save_5387F0(int fd)
 // in its first element, an original bug).
 #ifndef MATCHED_NATIVE
 extern void __cdecl sub_4BE980(int fd, void* buf, int n); // read
-extern char g_740990;
+extern char g_load_marker_740990;
 #endif
 MATCH_FUNC(0x538B50)
 void S538660::Load_538B50(int fd)
 {
 #ifndef MATCHED_NATIVE
-    if (g_6611fc >= 9.28f)
-        sub_4BE980(fd, &g_740990, 1);
+    if (g_save_version_6611fc >= 9.28f)
+        sub_4BE980(fd, &g_load_marker_740990, 1);
     sub_4BE980(fd, &count_10, 4);
     sub_4BE980(fd, &f0c, 4);
     sub_4BE980(fd, &cap_14, 4);
-    if (g_6611fc >= 9.28f)
-        sub_4BE980(fd, &g_740990, 1);
+    if (g_save_version_6611fc >= 9.28f)
+        sub_4BE980(fd, &g_load_marker_740990, 1);
     pts_00 = (Pt538660*)calloc_5F8FF0(cap_14, 4);
     int i;
-    if (g_6611fc >= 10.57f) {
+    if (g_save_version_6611fc >= 10.57f) {
         for (i = 0; i < count_10; i++) {
             sub_4BE980(fd, &pts_00[i].x, 2);
             sub_4BE980(fd, &pts_00[i].y, 2);
         }
-    } else if (g_6611fc >= 9.83f) {
+    } else if (g_save_version_6611fc >= 9.83f) {
         for (i = 0; i < count_10; i++)
             sub_4BE980(fd, &pts_00[i], 2);
     } else {
@@ -198,29 +198,29 @@ void S538660::Load_538B50(int fd)
         S539870Node* p = (S539870Node*)calloc_5F8FF0(1, 0x1c);
         sub_4BE980(fd, &p->key_0, 1);
         sub_4BE980(fd, &p->id_04, 4);
-        if (g_6611fc >= 9.32f) {
+        if (g_save_version_6611fc >= 9.32f) {
             sub_4BE980(fd, &p->f0c, 4);
             sub_4BE980(fd, &p->f10, 4);
         } else {
             p->f0c = 0;
             p->f10 = 0;
         }
-        if (g_6611fc >= 9.35f)
+        if (g_save_version_6611fc >= 9.35f)
             sub_4BE980(fd, &p->f14, 4);
-        else if (g_6611fc >= 9.34f)
+        else if (g_save_version_6611fc >= 9.34f)
             sub_4BE980(fd, &p->f14, 1);
         else
             p->f14 = 0;
-        if (g_6611fc >= 9.83f)
+        if (g_save_version_6611fc >= 9.83f)
             sub_4BE980(fd, &p->time_08, 4);
-        else if (g_6611fc >= 9.37f)
+        else if (g_save_version_6611fc >= 9.37f)
             sub_4BE980(fd, &p->time_08, 4);
         else
             p->time_08 = 0;
         *pp = p;
         pp = &p->field_18;
     }
-    if (g_6611fc >= 10.57f) {
+    if (g_save_version_6611fc >= 10.57f) {
         sub_4BE980(fd, &f1c, 4);
         sub_4BE980(fd, &f20, 4);
         sub_4BE980(fd, &f24, 4);
@@ -237,7 +237,7 @@ void S538660::Load_538B50(int fd)
         sub_4BE980(fd, &f50, 4);
         sub_4BE980(fd, &f18, 4);
     }
-    if (g_6611fc >= 10.83f) {
+    if (g_save_version_6611fc >= 10.83f) {
         sub_4BE980(fd, &f54, 4);
         sub_4BE980(fd, &f58, 4);
         for (i = 0; i < 8; i++)
@@ -254,8 +254,8 @@ void S538660::Load_538B50(int fd)
         sub_4BE980(fd, &wc8, 2);
         sub_4BE980(fd, &wca, 2);
     }
-    if (g_6611fc >= 9.28f)
-        sub_4BE980(fd, &g_740990, 1);
+    if (g_save_version_6611fc >= 9.28f)
+        sub_4BE980(fd, &g_load_marker_740990, 1);
 #endif
 }
 

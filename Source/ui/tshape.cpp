@@ -43,8 +43,8 @@ struct TShapeSrc51E9E0 {
     int* outline_14;              // +0x14 per-row outline offsets
     int* cmd_18;                  // +0x18 per-row command offsets
 };
-extern int g_655ad0;
-extern TShapeComment51E g_655ad8;
+extern int g_slp_version_655ad0;
+extern TShapeComment51E g_slp_comment_655ad8;
 MATCH_FUNC(0x51E9E0)
 TShape* TShape::Build_51E9E0(TShapeSrc51E9E0* src)
 {
@@ -58,8 +58,8 @@ TShape* TShape::Build_51E9E0(TShapeSrc51E9E0* src)
     malloced_00 = 1;
     size_04 = src->data_size_10 + hdr;
     ((int*)buf)[1] = 1;
-    *(int*)slp_0c = g_655ad0;
-    *(TShapeComment51E*)(slp_0c + 8) = g_655ad8;
+    *(int*)slp_0c = g_slp_version_655ad0;
+    *(TShapeComment51E*)(slp_0c + 8) = g_slp_comment_655ad8;
     rows_10->field_00 = src->height_04 * 4 + 0x40;
     rows_10->field_04 = 0x40;
     rows_10->field_08 = 0;
@@ -300,7 +300,7 @@ int __cdecl ShapeHit_51ECE0(unsigned char* data, TShpRow51E* row, int px, int y,
 }
 
 #include "ui/tshape_tshape_51E7F0_shared2.hpp"   // TDrawSys51E
-extern TDrawSys51E* g_7407B0;
+extern TDrawSys51E* g_draw_list_7407B0;
 extern int __cdecl sub_6198E0();
 extern void __cdecl sub_619780(int a1, int a2, int a3, int a4);
 extern void __cdecl sub_619820(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
@@ -314,20 +314,20 @@ char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int colo
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
     TShpRow51E* row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
-    if (g_7407ac)
+    if (g_drawing_terrain_7407ac)
     {
-        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407a0, x - row->hx18, y - row->hy1c, g_74079c, color,
-                           sub_6198E0(), g_7407a4, g_7407a8, this, frame);
+        g_draw_list_7407B0->Add_5DC6D0(slp_0c, row, g_shape_draw_key_7407a0, x - row->hx18, y - row->hy1c, g_shape_draw_flags_74079c, color,
+                           sub_6198E0(), g_shape_draw_arg_7407a4, g_shape_draw_id_7407a8, this, frame);
         return 1;
     }
-    if ((g_74079c & 4) == 4)
+    if ((g_shape_draw_flags_74079c & 4) == 4)
     {
         sub_619780(0xffffff, 0, 0xffff00ff, 0);
         restore = 1;
     }
-    if ((g_74079c & 8) == 8)
+    if ((g_shape_draw_flags_74079c & 8) == 8)
     {
-        int c = (g_74079c >> 4) & 0xff;
+        int c = (g_shape_draw_flags_74079c >> 4) & 0xff;
         int v = c << 16 | c;
         sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
         restore = 1;
@@ -338,7 +338,7 @@ char TShape::Draw_51EFF0(TDrawArea* draw_area, int x, int y, int frame, int colo
     if (color)
         sub_6199C0(color);
     row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
-    sub_619BC0(slp_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_74079c & 3);
+    sub_619BC0(slp_0c, x - row->hx18, y - row->hy1c, row->w10, row->h14, row->f00, row->f04, g_shape_draw_flags_74079c & 3);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
     return 1;
@@ -354,20 +354,20 @@ char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int colo
     if (frame < 0 || frame >= count_18 || !valid_14)
         return 0;
     TShpRow51E* row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
-    if (g_7407ac)
+    if (g_drawing_terrain_7407ac)
     {
-        g_7407B0->Add_5DC6D0(slp_0c, row, g_7407a0, row->hx18 - row->w10 + x, y - row->hy1c, g_74079c | 2,
-                           color, sub_6198E0(), g_7407a4, g_7407a8, this, frame);
+        g_draw_list_7407B0->Add_5DC6D0(slp_0c, row, g_shape_draw_key_7407a0, row->hx18 - row->w10 + x, y - row->hy1c, g_shape_draw_flags_74079c | 2,
+                           color, sub_6198E0(), g_shape_draw_arg_7407a4, g_shape_draw_id_7407a8, this, frame);
         return 1;
     }
-    if ((g_74079c & 4) == 4)
+    if ((g_shape_draw_flags_74079c & 4) == 4)
     {
         sub_619780(0xffffff, 0, 0xffff00ff, 0);
         restore = 1;
     }
-    if ((g_74079c & 8) == 8)
+    if ((g_shape_draw_flags_74079c & 8) == 8)
     {
-        int c = (g_74079c >> 4) & 0xff;
+        int c = (g_shape_draw_flags_74079c >> 4) & 0xff;
         int v = c << 16 | c;
         sub_619780(0xff00ff00, v, 0xff00ff, v << 8);
         restore = 1;
@@ -379,7 +379,7 @@ char TShape::Draw_51F1A0(TDrawArea* draw_area, int x, int y, int frame, int colo
         sub_6199C0(color);
     row = (TShpRow51E*)(slp_0c + (frame + 1) * 0x20);
     sub_619BC0(slp_0c, row->hx18 - row->w10 + x, y - row->hy1c, row->w10, row->h14, row->f00, row->f04,
-               (g_74079c & 1) | 2);
+               (g_shape_draw_flags_74079c & 1) | 2);
     if (restore)
         sub_619780(0xff00ff, 0, 0xff00ff00, 0);
     return 1;
@@ -402,12 +402,12 @@ void* TShape::Cache_51F360(int index)
     return ((void**)frame_buf_08)[index];
 }
 
-extern unsigned char g_7407b4;        // run open
-extern int g_7407b8;                  // run start
-extern int g_7407bc;                  // run length
-extern TSpan51F* g_7407c0;            // pair list
-extern int g_7407c4;                  // pair count
-extern int g_7407c8;                  // pair capacity
+extern unsigned char g_span_open_7407b4;        // run open
+extern int g_span_start_7407b8;                  // run start
+extern int g_span_length_7407bc;                  // run length
+extern TSpan51F* g_span_pairs_7407c0;            // pair list
+extern int g_span_pair_count_7407c4;                  // pair count
+extern int g_span_pair_cap_7407c8;                  // pair capacity
 // The recorder entry points are TShape thiscall members that never use
 // `this` (0x51F3D0 passes its ecx through, which shapes the register choice).
 
@@ -443,12 +443,12 @@ char TShape::BuildCache_51F3D0(int index)
     int n = rows + 1;
     int* rowbuf = (int*)new_5F8F60(n * 4);
     rec->rows_0c = rowbuf;
-    g_7407c8 = (width / 100 + 1) * rows * 4;
-    g_7407c0 = (TSpan51F*)new_5F8F60(g_7407c8 * 8);
-    g_7407c4 = 0;
-    g_7407b4 = 0;
-    g_7407b8 = 0;
-    g_7407bc = 0;
+    g_span_pair_cap_7407c8 = (width / 100 + 1) * rows * 4;
+    g_span_pairs_7407c0 = (TSpan51F*)new_5F8F60(g_span_pair_cap_7407c8 * 8);
+    g_span_pair_count_7407c4 = 0;
+    g_span_open_7407b4 = 0;
+    g_span_start_7407b8 = 0;
+    g_span_length_7407bc = 0;
     TEdge51F* edge = (TEdge51F*)(shp + rows_10[index].field_04);
     int* cmds = (int*)(shp + rows_10[index].field_00);
     int y;
@@ -457,7 +457,7 @@ char TShape::BuildCache_51F3D0(int index)
         int end = width - edge[y].right - 1;
         pos = edge[y].left;
         unsigned char* p = shp + cmds[y];
-        rowbuf[y] = g_7407c4;
+        rowbuf[y] = g_span_pair_count_7407c4;
         AddSpan_51F910(-1, -1);
         char opaque = 1;
         char cont = 1;
@@ -545,21 +545,21 @@ char TShape::BuildCache_51F3D0(int index)
             }
             opaque = 1;
         }
-        if (g_7407b4) {
-            AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
-            g_7407b4 = 0;
-            g_7407b8 = 0;
-            g_7407bc = 0;
+        if (g_span_open_7407b4) {
+            AddSpan_51F910(g_span_start_7407b8, g_span_start_7407b8 + g_span_length_7407bc - 1);
+            g_span_open_7407b4 = 0;
+            g_span_start_7407b8 = 0;
+            g_span_length_7407bc = 0;
         }
     }
-    rowbuf[rows] = g_7407c4;
+    rowbuf[rows] = g_span_pair_count_7407c4;
     AddSpan_51F910(-1, -1);
     TrimSpans_51F9B0();
     for (y = 0; y <= rows; y++)
-        rowbuf[y] = (int)&g_7407c0[rowbuf[y]];
-    rec->spans_10 = g_7407c0;
-    rec->count_08 = g_7407c4;
-    g_7407c0 = 0;
+        rowbuf[y] = (int)&g_span_pairs_7407c0[rowbuf[y]];
+    rec->spans_10 = g_span_pairs_7407c0;
+    rec->count_08 = g_span_pair_count_7407c4;
+    g_span_pairs_7407c0 = 0;
     return 1;
 #else
     return 0;
@@ -572,12 +572,12 @@ MATCH_FUNC(0x51F850)
 void TShape::Span_51F850(char opaque, int* pos, int n)
 {
     if (opaque) {
-        if (!g_7407b4) {
-            g_7407b4 = 1;
-            g_7407b8 = *pos;
-            g_7407bc = 0;
+        if (!g_span_open_7407b4) {
+            g_span_open_7407b4 = 1;
+            g_span_start_7407b8 = *pos;
+            g_span_length_7407bc = 0;
         }
-        g_7407bc += n;
+        g_span_length_7407bc += n;
         *pos += n;
         return;
     }
@@ -588,11 +588,11 @@ void TShape::Span_51F850(char opaque, int* pos, int n)
 MATCH_FUNC(0x51F8B0)
 void TShape::FlushSpan_51F8B0(int* pos, int n)
 {
-    if (g_7407b4) {
-        AddSpan_51F910(g_7407b8, g_7407b8 + g_7407bc - 1);
-        g_7407b4 = 0;
-        g_7407b8 = 0;
-        g_7407bc = 0;
+    if (g_span_open_7407b4) {
+        AddSpan_51F910(g_span_start_7407b8, g_span_start_7407b8 + g_span_length_7407bc - 1);
+        g_span_open_7407b4 = 0;
+        g_span_start_7407b8 = 0;
+        g_span_length_7407bc = 0;
         *pos += n;
         return;
     }
@@ -604,29 +604,29 @@ void TShape::FlushSpan_51F8B0(int* pos, int n)
 MATCH_FUNC(0x51F910)
 void TShape::AddSpan_51F910(int start, int end)
 {
-    if (g_7407c4 >= g_7407c8) {
-        int cap = g_7407c8 * 2;
+    if (g_span_pair_count_7407c4 >= g_span_pair_cap_7407c8) {
+        int cap = g_span_pair_cap_7407c8 * 2;
         TSpan51F* p = (TSpan51F*)new_5F8F60(cap * 8);
-        memcpy(p, g_7407c0, g_7407c4 * 8);
-        free_5F90B0(g_7407c0);
-        g_7407c0 = p;
-        g_7407c8 = cap;
+        memcpy(p, g_span_pairs_7407c0, g_span_pair_count_7407c4 * 8);
+        free_5F90B0(g_span_pairs_7407c0);
+        g_span_pairs_7407c0 = p;
+        g_span_pair_cap_7407c8 = cap;
     }
-    g_7407c0[g_7407c4].start = start;
-    g_7407c0[g_7407c4].end = end;
-    g_7407c4++;
+    g_span_pairs_7407c0[g_span_pair_count_7407c4].start = start;
+    g_span_pairs_7407c0[g_span_pair_count_7407c4].end = end;
+    g_span_pair_count_7407c4++;
 }
 
 // 0x51F9B0 — shrink the pair list to its count.
 MATCH_FUNC(0x51F9B0)
 void TShape::TrimSpans_51F9B0()
 {
-    if (g_7407c4 < g_7407c8) {
-        TSpan51F* p = (TSpan51F*)new_5F8F60(g_7407c4 * 8);
-        memcpy(p, g_7407c0, g_7407c4 * 8);
-        free_5F90B0(g_7407c0);
-        g_7407c0 = p;
-        g_7407c8 = g_7407c4;
+    if (g_span_pair_count_7407c4 < g_span_pair_cap_7407c8) {
+        TSpan51F* p = (TSpan51F*)new_5F8F60(g_span_pair_count_7407c4 * 8);
+        memcpy(p, g_span_pairs_7407c0, g_span_pair_count_7407c4 * 8);
+        free_5F90B0(g_span_pairs_7407c0);
+        g_span_pairs_7407c0 = p;
+        g_span_pair_cap_7407c8 = g_span_pair_count_7407c4;
     }
 }
 #pragma function(memcpy)

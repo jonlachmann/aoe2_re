@@ -18,7 +18,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;                     // data file version
+extern float g_save_version_6611fc;                     // data file version
 
 #ifndef MATCHED_NATIVE
 // 0x46A700 — unit group (vtable 0x620A64) constructor: base 0x488160, then
@@ -61,8 +61,8 @@ S4A6930::S4A6930()
 // three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
-extern float g_621ddc[3];   // view scale x, y, z
-extern float g_653290[24];  // derived scale table
+extern float g_view_scale_621ddc[3];   // view scale x, y, z
+extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -76,7 +76,7 @@ extern float g_653290[24];  // derived scale table
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
 // The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
 // with xchg); the native build keeps the C equivalent.
-extern int g_66f64c[];
+extern int g_path_cost_table_66f64c[];
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 #include "ui/S4A9F20.hpp"
@@ -115,7 +115,7 @@ extern int g_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_66db6c;
+extern int g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -128,17 +128,17 @@ extern int g_66db6c;
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
-extern PaletteEntry g_740260[256];  // start palette
-extern PaletteEntry g_73fe60[256];  // blended palette
-extern char g_740660;                 // fade in
-extern int g_740664;                  // target colour
-extern float g_73fe58;                // duration (s)
-extern int g_73fe4c;                  // kept entry 1
-extern int g_73fe48;                  // kept entry 2
-extern S4D6D40Area* g_740668;         // draw area
-extern int g_73fe5c;                  // start time
-extern float g_73fe54;                // duration squared
-extern int g_73fe50;                  // percent
+extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
+extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
+extern char g_fade_in_740660;                 // fade in
+extern int g_fade_target_740664;                  // target colour
+extern float g_fade_duration_73fe58;                // duration (s)
+extern int g_fade_arg5_73fe4c;                  // kept entry 1
+extern int g_fade_arg6_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_fade_area_740668;         // draw area
+extern int g_fade_start_73fe5c;                  // start time
+extern float g_fade_duration_sq_73fe54;                // duration squared
+extern int g_fade_percent_73fe50;                  // percent
 
 #endif
 
@@ -170,7 +170,7 @@ public:
 #include "gfx/C_vt620A64.hpp"
 
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
-extern unsigned int g_620958[32];
+extern unsigned int g_group_bit_masks_620958[32];
 
 class TUGOrder;
 
@@ -193,11 +193,11 @@ static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_46BF90.hpp"
 #include <math.h>
-extern int g_66db5c;
-extern int g_64d4d8;
-extern unsigned char g_65e3c8;
-extern int g_652bb8;
-extern int g_66e3f4;
+extern int g_formation_debug_66db5c;
+extern int g_debug_group_id_64d4d8;
+extern unsigned char g_color_fill_65e3c8;
+extern int g_group_update_unit_652bb8;
+extern int g_scan_count_66e3f4;
 extern float g_flt_quarter_pi_620b10;
 void Scan_48BAF0(RGE_Action_Object* obj, const Vector3& p0, const Vector3& p1, int* list, int count,
                  char draw, float scale);
@@ -233,7 +233,7 @@ static inline void AddXZ46BC20(Vector3& p, const float* a) { p.x += a[0]; p.z +=
 // doubled speed at +0x118 and raise mask bit 1 of +0xFC.
 extern float __cdecl sub_465860(void* u);
 
-extern unsigned int g_62096c;
+extern unsigned int g_group_flag_bit5_62096c;
 
 // 0x46C130 — 0 when a member's master type is not one of 4, 0x3A, 0x15, 2,
 // 0x14, 0x16, 0x35.
@@ -267,7 +267,7 @@ static inline int Far_46C770(float d, int st)
 #ifndef MATCHED_NATIVE
 static inline float Z46C980(const Vector3& v) { return v.z; }
 extern Vector3 g_66f630;
-extern unsigned int g_620960;
+extern unsigned int g_group_flag_bit2_620960;
 #endif
 
 // 0x46CE10 — recompute the group statistics. Members that are gone, have no
@@ -290,7 +290,7 @@ static inline void Add46CE10(Vector3& s, const Vector3& v) { float a = v.x; s.x 
 // 0x46D390 — head for the member nearest (x/z) to the goal +0x100 (or the
 // goal itself when there is none): clear the path, set it through slot
 // +0x08, re-aim (0x46D500) and flag 0x620980.
-extern unsigned int g_620980;
+extern unsigned int g_group_flag_bit10_620980;
 
 // 0x46D500 — face the group along the members' mean +0xF0 direction
 // (slot +0x2C8), normalized, with up (0, 1, 0), through slot +0x18.
@@ -301,19 +301,19 @@ static inline void Add46D500(TUGVec& s, const Vector3& v) { s.x += v.x; s.y += v
 // 0x46D7B0 — head for a member ahead of the group: the point k along the
 // heading +0x10 from +0x04; members within half the largest member size
 // (+0x118) of the centre (mean position, or +0x04 when slot +0x94 says no)
-// across the heading's main axis are collected in g_66ccd8, the one nearest
+// across the heading's main axis are collected in g_side_ids_66ccd8, the one nearest
 // to the point wins (else the overall nearest); a lone stance-8 leader
 // that can stand at the centre (unit slot +0x130) just goes there.
-extern int g_66ccd8[];
+extern int g_side_ids_66ccd8[];
 
-extern unsigned int g_620960;
+extern unsigned int g_group_flag_bit2_620960;
 // Unit view for the float-returning slot +0x118 (RGE_Action_Object declares double).
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
 
 extern int __cdecl sub_4A7720(const Vector3& from, Vector3* to, int a3, int a4, int target,
                               int* ids, int nids, int a8, int a9, TWorldPath* path, int a11,
                               int a12, int a13);
-extern int g_66c9b8[2];
+extern int g_order_pair_ids_66c9b8[2];
 
 #include "gfx/TUGPoint.hpp"   // TUGPoint
 
@@ -334,8 +334,8 @@ static inline float Z46DEF0(const Vector3& v) { return v.z; }
 // order record (lea of the point, as the original); the mask clear goes
 // through a pointer so the +0xFC load stays after the radius.
 #include "ui/C_cluster_46E2D0.hpp"
-extern unsigned int g_620964;
-extern unsigned int g_620968;
+extern unsigned int g_group_flag_bit3_620964;
+extern unsigned int g_group_flag_bit4_620968;
 
 // 0x46E470 — drop the target and reset the members; with more than one rank
 // queue four re-lay events (0x2712, pi/4) one second apart, else turn by pi
@@ -347,10 +347,10 @@ static inline Vector3* ZeroP_46E470(Vector3& p) { p.x = 0; p.y = 0; p.z = 0; ret
 #include <stddef.h>
 
 // 0x46ECF0 — vtable slot +0xA4: load the group from a save file. Versioned by
-// the data-file version g_6611fc; files older than 9.73 go through 0x46F530.
+// the data-file version g_save_version_6611fc; files older than 9.73 go through 0x46F530.
 #include "ui/C_cluster_489C60.hpp"
 #include "host/matched_pe_aliases.hpp"
-extern int g_669554;
+extern int g_group_order_stamp_669554;
 
 // Unit slot +0x1BC (RGE_Action_Object::Path_48D820) with its range passed as float.
 // local view kept: the owner declares that slot with int parameters.
@@ -359,9 +359,9 @@ extern int g_669554;
 // 0x46FCC0 — order ids by repeatedly taking the one nearest (x/z plane) to
 // the group position +0x04: the work copy is 0x66CB48 (-1 = taken), the
 // result 0x66D9CC with its count in 0x66D9C8.
-extern int g_66cb48[];
-extern int g_66d9c8;
-extern int g_66d9cc[];
+extern int g_sort_ids_66cb48[];
+extern int g_sorted_count_66d9c8;
+extern int g_sorted_ids_66d9cc[];
 
 #ifndef MATCHED_NATIVE
 // 0x46FE80 — order the whole group (order, target t or point (x, z), range
@@ -374,9 +374,9 @@ extern int g_66d9cc[];
 #include "ui/C_cluster_483790.hpp"
 #include "gfx/TUGObj74_46FE80.hpp"   // TUGObj74_46FE80
 #include "gfx/TUGFind_46FE80.hpp"   // TUGFind_46FE80
-extern TUGFind_46FE80 g_66fa50;
+extern TUGFind_46FE80 g_path_finder_66fa50;
 #include "ui/C_vt621200.hpp"   // folded: M403490, T4075D0Master, M4093F0, M408F90, S417A40Master, S418930Master, S413Master, TrkType45DB, TUGType_46FE80, T472970Master, T53Type, Type55D580, Type568DA0, Type569F40, T582730Type, T583930Type, Type5685F0, T52CF70Kind, T6280B4Proto, T6280B4TargetProto, T53E790Master, T540E70Master, U6286E8Master, T5464C0Master, T628D40Master, T5485A0Master, T54C850Master, Type56C0A0, T570150Type, T577D20Type, S57BAC0Type, T629C5CType, Type584AC0, T585060Type, Type62A1AC, T58AD40Type, T5B5D00Master, T5BD640Type, PProto_4A7900, TArrInfo, TPathMaster_4A83B0
-extern unsigned int g_620970;
+extern unsigned int g_group_flag_bit6_620970;
 #include "gfx/TUGOrd46FE80.hpp"   // TUGOrd46FE80
 static inline void Assign46FE80(Vector3& d, const Vector3& s) { d = s; }
 static inline TUGOrd46FE80* Ord46FE80(RGE_Unit_Group* g) { return (TUGOrd46FE80*)&g->target_34C; }
@@ -389,11 +389,11 @@ static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b *
 // when it is on the point, drop units that can't join (0x46C4B0 == 0), path
 // it there (0x4A7720 to the point, then up to 4 steps further along the
 // heading, then the group position, then the 0x66FA50 tile search) and hand
-// the path to the unit; with no pathing (g_66e3f4 <= 0) turn and step it
+// the path to the unit; with no pathing (g_scan_count_66e3f4 <= 0) turn and step it
 // directly (0x489DD0) and set its speed by the remaining distance.
-extern int g_66d650;
-extern int g_66d654[];
-extern char g_66FA50;
+extern int g_saved_count_66d650;
+extern int g_saved_ids_66d654[];
+extern char g_path_finder_66FA50;
 extern float g_flt_3_6209e8;   // 3.0f (a literal divisor becomes a multiply)
 extern float g_flt_5_6209ec;   // 5.0f (the literal compare schedules differently)
 #endif
@@ -401,7 +401,7 @@ extern float g_flt_5_6209ec;   // 5.0f (the literal compare schedules differentl
 #include "ui/C_cluster_4A6990.hpp"   // folded: T48E5C0Node, TUGA8
 #include "game/T5E2CF0Obj1E4.hpp"   // world +0x1E4 formation planner
 extern float g_flt_2_6209d8;
-extern int g_66d4c0[];
+extern int g_pick_ids_66d4c0[];
 
 // 0x4712D0 — per-tick attack step (slot +0xA8 caller 0x46B270, `done` set when
 // finished). Target: object +0x34C (+0x350 == 1) or group +0x34C (== 2). With
@@ -428,7 +428,7 @@ extern int g_66d4c0[];
 // W9 (119 -> 108): a `lost:` label on the clear arm's tail with `goto lost` from
 // the walk arm (layout now clear / walk / tail; orig clear / tail / walk-jmp-back);
 // `if (count <= 0) goto walk` with walk after the tail gets inverted by VC6 (123).
-// A dead early `unsigned gm = g_620964;` does not flip the `test` operand order.
+// A dead early `unsigned gm = g_group_flag_bit3_620964;` does not flip the `test` operand order.
 // Walk arm first with its own full tail (`if (count <= 0) {...return 0;}`): no merge, 203.
 // W11 (108 -> 106): the 0x469E10 radius arg as a parenthesised member `(rk->radius_1c)`
 // instead of the `* 1.0` stand-in (same lever closed 0x470EA0's slips).
@@ -450,11 +450,11 @@ extern int g_66d4c0[];
 static inline int Target4712D0(RGE_Unit_Group* p) { return p->target_34C; }
 
 // 0x472970 — collect the members whose master type is class 13 with id
-// 0x23/0x1A6/0x224 into g_66d4c0 (count g_66d4bc); unless the first one's
+// 0x23/0x1A6/0x224 into g_pick_ids_66d4c0 (count g_pick_count_66d4bc); unless the first one's
 // rank group state (+0x174, 0x46A4B0) vetoes it, run 0x46BE70 then
 // 0x46BCE0(id, a) on each.
 #include "ui/C_vt621200.hpp"   // native (the include above is guest-only)
-extern int g_66d4bc;
+extern int g_pick_count_66d4bc;
 
 // Views of the +0xA8 order list moved to the authoritative ui/TUGOrder.hpp.
 #include "ui/TUGOrder.hpp"
@@ -473,13 +473,13 @@ struct TUG30 { int v[12]; };
 // straight line when the way is clear, else the 0x66FA50 tile search) into a
 // new order node pushed in front. Then steer one step towards the waypoint:
 // scan the line for blocking units (0x48BAF0) and turn the heading.
-extern unsigned int g_62187c;     // order category bit 0 (1)
-extern unsigned int g_621884;     // order category bit 2 (4)
-extern int g_64d4dc;              // use the short-range planner 0x4A7720
-extern int g_64d4e0;              // use the quadtree planner 0x483F00
-extern int g_64d4e4;              // use the tile search 0x4A83B0
-extern int g_66e3fc;              // exclusion list count (0x48BD20)
-extern int g_66dfe4[128];         // exclusion list
+extern unsigned int g_order_category_bit0_62187c;     // order category bit 0 (1)
+extern unsigned int g_order_category_bit2_621884;     // order category bit 2 (4)
+extern int g_use_short_path_64d4dc;              // use the short-range planner 0x4A7720
+extern int g_use_quadtree_path_64d4e0;              // use the quadtree planner 0x483F00
+extern int g_use_tile_search_64d4e4;              // use the tile search 0x4A83B0
+extern int g_exclude_count_66e3fc;              // exclusion list count (0x48BD20)
+extern int g_exclude_ids_66dfe4[128];         // exclusion list
 extern double g_dbl_1em7_61c590;           // |d| epsilon (1e-7f)
 void Clear_48BD10();
 unsigned char __cdecl AddExclude_48BD20(RGE_Action_Object* u);
@@ -612,7 +612,7 @@ B46A700_488160::B46A700_488160()
     a.x = 1.0f; a.y = 0.0f; a.z = 0.0f;
     b.x = 0.0f; b.y = 1.0f; b.z = 0.0f;
     M_488380(a, b, 1);
-    { unsigned int* p = (unsigned int*)&r_98.flags_ac; *p |= g_621880; }
+    { unsigned int* p = (unsigned int*)&r_98.flags_ac; *p |= g_order_category_bit1_621880; }
 }
 #endif
 
@@ -877,16 +877,16 @@ int RGE_Unit_Group::M_488930(int a, int b)
             if (target)
                 tdist = target->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]);
         }
-        int last = (ORD->flags_30 & g_621884) > 0;
-        if ((g_62187c & ORD->flags_30) > 0) {
-            if ((g_621880 & ORD->flags_30) > 0) {
+        int last = (ORD->flags_30 & g_order_category_bit2_621884) > 0;
+        if ((g_order_category_bit0_62187c & ORD->flags_30) > 0) {
+            if ((g_order_category_bit1_621880 & ORD->flags_30) > 0) {
                 if (PathCount488930(path) > ORD->field_18)
                     SetGoal_08(path->At_4A6EE0(ORD->field_18));
                 ORD->SetCategory_4A6B90(1, 0);
             }
             ORD->SetCategory_4A6B90(0, 0);
             ORD->field_18++;
-            if (!((g_62187c & path->flags_20.v) > 0)) {
+            if (!((g_order_category_bit0_62187c & path->flags_20.v) > 0)) {
                 Vector3 d;
                 d = POS - path->At_4A6EE0(ORD->field_18 - 1);
                 float dist = d.Magnitude();
@@ -894,7 +894,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 if (target) {
                     TUGOrder* o2 = ORD;
                     r = target->Dist_52B510(pos_04[0], pos_04[2], pos_04[1]) - o2->range_20 - 0.1f;
-                    if ((g_621884 & o2->flags_30) > 0) {
+                    if ((g_order_category_bit2_621884 & o2->flags_30) > 0) {
                         r = 0;
                         o2->SetCategory_4A6B90(2, 0);
                     }
@@ -937,7 +937,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 orders_A8 = (C_cluster_4A6990*)nx;
                 nx->field_1c = 2;
                 TPtList_4A6E60* p = ORD->path_10;
-                if (p && (g_62187c & p->flags_20.v) > 0)
+                if (p && (g_order_category_bit0_62187c & p->flags_20.v) > 0)
                     ORD->field_18 = p->M_4A7140(ORD->field_18, 1);
                 continue;
             }
@@ -961,7 +961,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
             TPtList_4A6E60* lp = ORD->LastPath_4A6A10();
             if (!lp)
                 lp = (TPtList_4A6E60*)World()->FindPath_5EACB0(ORD->PathId_4A69F0());
-            if (!lp || !((g_62187c & lp->flags_20.v) > 0)) {
+            if (!lp || !((g_order_category_bit0_62187c & lp->flags_20.v) > 0)) {
                 if (ORD->Retry_4A6A90(1) <= 0) {
                     ORD->Fail_4A6B70();
                     ORD->Reset_4A6990();
@@ -986,7 +986,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
             Vector3 d2;
             d2 = path->At_4A6EE0(ORD->field_18) - POS;
             float dist2 = (float)sqrt(d2.x * d2.x + d2.z * d2.z);
-            if ((*fp1) == 2 && g_64d4e0 == 1 && dist2 > 5.0f) {
+            if ((*fp1) == 2 && g_use_quadtree_path_64d4e0 == 1 && dist2 > 5.0f) {
                 C_cluster_483790* pf = ((TUGObj74_46FE80*)World()->obj_74)->Find_487370(nearest_B8->master_08);
                 if (pf) {
                     float tr = 0;
@@ -1016,7 +1016,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 if (ok && np->count_0c > 2)
                     goto have;
             }
-            if (g_64d4dc == 1 && dist2 <= 10.0f) {
+            if (g_use_short_path_64d4dc == 1 && dist2 <= 10.0f) {
                 quad = 0;
                 np->count_0c = 0;
                 int self = nearest_B8->id_04;
@@ -1055,7 +1055,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                         Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), ids, n, 1, 1.0f);
                     } else
                         Scan_48BAF0(nearest_B8, POS, path->At_4A6EE0(ORD->field_18), &self2, 1, 1, 1.0f);
-                    if (g_66e3f4 == 0) {
+                    if (g_scan_count_66e3f4 == 0) {
                         np->count_0c = 0;
                         np->PushFrontV_4A6F50(POS);
                         np->AppendV_4A6FF0(path->At_4A6EE0(ORD->field_18));
@@ -1071,9 +1071,9 @@ int RGE_Unit_Group::M_488930(int a, int b)
             if (np->count_0c >= 2 && np->length_18 >= 0.01f)
                 goto done;
         tile:
-            if (g_64d4e4 == 1) {
+            if (g_use_tile_search_64d4e4 == 1) {
                 np->count_0c = 0;
-                ok = g_66fa50.Find_4A83B0((int)pos_04[0], (int)pos_04[2],
+                ok = g_path_finder_66fa50.Find_4A83B0((int)pos_04[0], (int)pos_04[2],
                                           (int)path->At_4A6EE0(ORD->field_18).x,
                                           (int)path->At_4A6EE0(ORD->field_18).z, nearest_B8,
                                           ORD->range_20, ORD->target_24, 0, -1, -1, np, 0);
@@ -1095,7 +1095,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 delete no;
                 World()->RemovePath_5EAD90((TWorldPath*)np);
                 if (ok == 1) {
-                    if (!((g_62187c & PathFlags488930(path).v) > 0)) {
+                    if (!((g_order_category_bit0_62187c & PathFlags488930(path).v) > 0)) {
                         slot_31();
                         ORD->Reset_4A6990();
                         return 1;
@@ -1111,7 +1111,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                     slot_31();
                     return 0;
                 }
-                if ((g_62187c & path->flags_20.v) > 0) {
+                if ((g_order_category_bit0_62187c & path->flags_20.v) > 0) {
                     ORD->timer_28 = 0.5f;
                     return 0;
                 }
@@ -1133,7 +1133,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                 no->target_24 = ORD->target_24;
                 orders_A8 = (C_cluster_4A6990*)no;
                 path = np;
-                if (g_64d4dc == 1 || g_64d4e4 == 1)
+                if (g_use_short_path_64d4dc == 1 || g_use_tile_search_64d4e4 == 1)
                     continue;
             } else {
                 no->SetPathOnly_4A6B10(np);
@@ -1176,13 +1176,13 @@ int RGE_Unit_Group::M_488930(int a, int b)
             for (int i = 0; i < grp->count_d0; i++)
                 AddExclude_48BD20(World()->GetObject_5EA420(ids[i]));
         }
-        Scan_48BAF0(nearest_B8, POS, next, g_66dfe4, g_66e3fc, 0, 1.0f);
-        if (g_66e3f4 > 0) {
+        Scan_48BAF0(nearest_B8, POS, next, g_exclude_ids_66dfe4, g_exclude_count_66e3fc, 0, 1.0f);
+        if (g_scan_count_66e3f4 > 0) {
             int hitTarget = 0;
             int blocked = 0;
-            for (int k = 0; k < g_66e3f4; k++) {
-                if (g_66e380[k]->unit_8) {
-                    RGE_Action_Object* u = World()->GetObject_5EA420(g_66e380[k]->unit_8->id_04);
+            for (int k = 0; k < g_scan_count_66e3f4; k++) {
+                if (g_scan_nodes_66e380[k]->unit_8) {
+                    RGE_Action_Object* u = World()->GetObject_5EA420(g_scan_nodes_66e380[k]->unit_8->id_04);
                     if (u && path->FindIndex_4A7240(u->id_04) != 1) {
                         TPtList_4A6E60* lp = ORD->LastPath_4A6A10();
                         if (!lp || lp->FindIndex_4A7240(u->id_04) != 1) {
@@ -1195,7 +1195,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
                     }
                 }
             }
-            if (g_66e3f4 == 1 && hitTarget == 1) {
+            if (g_scan_count_66e3f4 == 1 && hitTarget == 1) {
                 ORD->SetCategory_4A6B90(0, 1);
                 ORD->SetCategory_4A6B90(2, 1);
                 continue;
@@ -1219,7 +1219,7 @@ int RGE_Unit_Group::M_488930(int a, int b)
 
                 continue;
             }
-        } else if (!((g_62187c & PathFlags488930(path).v) > 0) && ORD->range_20 > 0.1f) {
+        } else if (!((g_order_category_bit0_62187c & PathFlags488930(path).v) > 0) && ORD->range_20 > 0.1f) {
             TUGPath_488930* lp = (TUGPath_488930*)ORD->LastPath_4A6A10();
             if (lp) {
                 Vector3 d6;
@@ -1428,7 +1428,7 @@ void C_cluster_489C60::Load_48A260(int fd)
     sub_4BE980(fd, &v, 4);
     *(int*)(b + 0xac) = v;
     sub_4BE980(fd, b + 0xb0, 4);
-    if (g_6611fc >= 10.6f)
+    if (g_save_version_6611fc >= 10.6f)
         sub_4BE980(fd, b + 0xb4, 4);
     else
         *(int*)(b + 0xb4) = 0;

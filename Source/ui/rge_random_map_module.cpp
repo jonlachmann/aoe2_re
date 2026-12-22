@@ -24,7 +24,7 @@ public:
     float Get_409DF0();
 };
 struct T4BF310Link { T4BF310Obj* obj; T4BF310Link* next; };
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef void (__cdecl* Log3_4BF310)(int, char*, int);
 
 // 0x4BF9D0 — A* search on the byte state grid (+0x2C rows) from (a1,a2) to
@@ -188,14 +188,14 @@ char RGE_RANDOM_MAP_MODULE::Run_4BF310()
         n = next;
     }
     children = (GridLink4BF6B0*)sorted;
-    ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x653a30, rand_5FCA45());
+    ((Log3_4BF310)sub_4378C0)(g_debug_log_669558, (char*)0x653a30, rand_5FCA45());
     for (T4BF310Link* l = (T4BF310Link*)children; l; l = l->next)
     {
         if (g_comm_handler_664520)
             g_comm_handler_664520->ReceivePump_427120();
         if (!l->obj->slot_04())
             return 0;
-        ((Log3_4BF310)sub_4378C0)(g_669558, (char*)0x6539f4, rand_5FCA45());
+        ((Log3_4BF310)sub_4378C0)(g_debug_log_669558, (char*)0x6539f4, rand_5FCA45());
     }
     return 1;
 }

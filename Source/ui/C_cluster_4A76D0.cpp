@@ -26,12 +26,12 @@ void __cdecl sub_4A7700()
 }
 
 // 0x4A7710 — forward through the global object at 0x66FA50.
-extern char g_66FA50;
+extern char g_path_finder_66FA50;
 #include "ui/C_vt6222D4.hpp"
 MATCH_FUNC(0x4A7710)
 void __cdecl sub_4A7710()
 {
-    ((RGE_Path_Finder*)&g_66FA50)->SetVt_4A8310();
+    ((RGE_Path_Finder*)&g_path_finder_66FA50)->SetVt_4A8310();
 }
 
 #ifndef MATCHED_NATIVE
@@ -128,7 +128,7 @@ public:
     unsigned char Find_4A83B0(int x0, int y0, int x1, int y1, RGE_Static_Object* u, float r, int a7,
                               float* a8, int a9, int a10, int a11, int a12);
 };
-extern int g_66F640[2];
+extern int g_path_pair_ids_66F640[2];
 extern "C" double __cdecl sqrt(double);
 MATCH_FUNC(0x4A7900)
 int __cdecl sub_4A7900(RGE_Static_Object* u, int id, Vector3 from, Vector3 to, float range,
@@ -178,14 +178,14 @@ int __cdecl sub_4A7900(RGE_Static_Object* u, int id, Vector3 from, Vector3 to, f
     if ((float)sqrt(dx * dx + dz * dz) <= 10.0f)
     {
         pts.count_0c = 0;
-        g_66F640[0] = u->id_04;
+        g_path_pair_ids_66F640[0] = u->id_04;
         int n = 1;
         if (id != -1)
         {
-            g_66F640[1] = id;
+            g_path_pair_ids_66F640[1] = id;
             n = 2;
         }
-        int res = sub_4A7720(&from, &to, u->master_08->radius_x_34, range, id, g_66F640, n, 0, 0,
+        int res = sub_4A7720(&from, &to, u->master_08->radius_x_34, range, id, g_path_pair_ids_66F640, n, 0, 0,
                              (PList_4A7720*)&pts,
                              ((float**)u->owner_0c->world_8c->tbl_60)[u->master_08->terrain_table_6E], keepBounds,
                              u->owner_0c->player_id);

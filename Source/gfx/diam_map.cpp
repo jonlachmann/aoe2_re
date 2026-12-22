@@ -683,7 +683,7 @@ void RGE_Diamond_Map::DrawTile_4447D0(short x, short y, int direct, unsigned cha
     DiamMapWorld* map = map_100;
     DiamMapTile** rows = map->rows_8e8c;
     DiamMapTile* tile = &rows[y][x];
-    if (!map->all_visible_8ecd && !(g_77227c[y][x] & player_fc->explored_120))
+    if (!map->all_visible_8ecd && !(g_vis_rows_77227c[y][x] & player_fc->explored_120))
         return;
     short pos;
     if (x < y)
@@ -924,7 +924,7 @@ void RGE_Diamond_Map::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsig
         if (all && !m->no_fog_8ece)
             vis = 0xf;
         else {
-            unsigned int bit = g_77227c[y][x];
+            unsigned int bit = g_vis_rows_77227c[y][x];
             vis = 0;
             if (p->explored_120 & bit)
                 vis = 0x80;

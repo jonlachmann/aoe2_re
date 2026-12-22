@@ -13,7 +13,7 @@
 // Genie master object-type record loaders (DAT unit-type chain), cluster
 // C_cluster_473C10. Each derived Load_ calls its base loader, then sets the
 // type byte (+4) and reads its own fields from fd via sub_4BE980; fields are
-// gated on the data version float g_6611fc. Type 20 = 0x4749E0, type 10 =
+// gated on the data version float g_save_version_6611fc. Type 20 = 0x4749E0, type 10 =
 // 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
@@ -29,7 +29,7 @@ typedef int (__cdecl* TMasterScan18)(void* f, char* fmt, short*, short*, short*,
                                      float*, float*, float*, short*, float*, float*);
 typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, float*);
 #include "matched_mem.h"
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
 #include "crt/win32_imports.hpp"
@@ -322,7 +322,7 @@ public:
     void ToScreen_482270(short* sx, short* sy, float x, float y, float z, short ox, short oy);
 };
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
-extern T47AC40List* g_7407b0;
+extern T47AC40List* g_draw_list_7407b0;
 
 // 0x47ADB0 — vtable +0x2C: sum the signed 16-bit values in the arg's +0x12C
 // array (stride 4, starting +2) when the +0x128 count is positive, keeping only
@@ -369,18 +369,18 @@ extern int __cdecl sub_5FDCD4(char* a1, int a2, int a3);
 
 typedef void (__stdcall *TTimeEndPeriod)(int p);
 extern TTimeEndPeriod g_iat_timeEndPeriod_61c3c4;
-extern int g_621310;
-extern int g_621314;
-extern int g_621318;
-extern int g_62131c;
-extern int g_621320;
-extern int g_621324;
-extern int g_621328;
-extern int g_62132c;
-extern int g_621330;
-extern int g_621334;
-extern int g_621338;
-extern int g_62133c;
+extern int g_master_info_900_621310;
+extern int g_master_info_904_621314;
+extern int g_master_info_908_621318;
+extern int g_master_info_90c_62131c;
+extern int g_master_info_910_621320;
+extern int g_master_info_914_621324;
+extern int g_master_info_918_621328;
+extern int g_master_info_91c_62132c;
+extern int g_master_info_920_621330;
+extern int g_master_info_924_621334;
+extern int g_master_info_928_621338;
+extern int g_master_info_92c_62133c;
 // 0x47AE20 — WinMain.
 // Frame 0x1B88 = result (+0), the rand()-sized buffer (+4), the 0x1980-byte
 // game-info block (+8) passed to the 0x5B0EC0 constructor, and two 0x100
@@ -388,7 +388,7 @@ extern int g_62133c;
 // Vt_04 result, left uninitialised on the other paths in the original too
 // (its slot doubles as the strcpy-destination spill). Matching notes: the
 // three floats must be float stores (int 0x3f800000 gets CSE'd into a
-// register); the 12 g_621310.. copies go last; the 0x320/0x258 dwords are
+// register); the 12 g_master_info_900_621310.. copies go last; the 0x320/0x258 dwords are
 // written in (w,h) pair order 8e4/8e8, 8f4/8fc, 8ec/8f0; hInstance before
 // hPrevInstance; 0/1/3 first. VC6's scheduler then reproduces the original
 // interleaving.
@@ -603,7 +603,7 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &len8, 2);
     sub_4BE980(fd, &id_10, 2);
     sub_4BE980(fd, &lang_name_0c, 2);
-    if (g_6611fc >= 10.34f)
+    if (g_save_version_6611fc >= 10.34f)
         sub_4BE980(fd, &lang_creation_0e, 2);
     else
         lang_creation_0e = -1;
@@ -628,7 +628,7 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &hide_in_editor_56, 1);
     sub_4BE980(fd, &portrait_58, 2);
     sub_4BE980(fd, &enabled_5a, 1);
-    if (g_6611fc >= 11.48f)
+    if (g_save_version_6611fc >= 11.48f)
         sub_4BE980(fd, &disabled_5b, 1);
     else
         disabled_5b = 0;
@@ -658,19 +658,19 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &auto_gather_b1, 1);
     sub_4BE980(fd, &doppelganger_b2, 1);
     sub_4BE980(fd, &gather_group_b3, 1);
-    if (g_6611fc >= 9.15f)
+    if (g_save_version_6611fc >= 9.15f)
         sub_4BE980(fd, &occlusion_mode_a0, 1);
     else
         occlusion_mode_a0 = 0;
-    if (g_6611fc >= 9.53f)
+    if (g_save_version_6611fc >= 9.53f)
         sub_4BE980(fd, &obstruction_type_a1, 1);
     else
         obstruction_type_a1 = 0;
-    if (g_6611fc >= 9.56f)
+    if (g_save_version_6611fc >= 9.56f)
         sub_4BE980(fd, &obstruction_class_a2, 1);
     else
         obstruction_class_a2 = 0;
-    if (g_6611fc >= 7.04f) {
+    if (g_save_version_6611fc >= 7.04f) {
         sub_4BE980(fd, &selection_effect_b4, 1);
         sub_4BE980(fd, &editor_color_b5, 1);
         sub_4BE980(fd, &outline_x_b8, 4);
@@ -710,11 +710,11 @@ int RGE_Master_Static_Object::Load_4781E0(int fd, RGE_Sprite** tbl2, RGE_Sound**
     } else {
         name_08 = 0;
     }
-    if (g_6611fc >= 7.12f)
+    if (g_save_version_6611fc >= 7.12f)
         sub_4BE980(fd, &copy_id_12, 2);
     else
         copy_id_12 = id_10;
-    if (g_6611fc >= 9.49f)
+    if (g_save_version_6611fc >= 9.49f)
         sub_4BE980(fd, &base_id_14, 2);
     else
         base_id_14 = id_10;
@@ -927,7 +927,7 @@ int RGE_Master_Static_Object::Load_478DD0(int fd, void** tbl, int a3, int a4)
     sub_4BE980(fd, &radius_y_38, 4);
     sub_4BE980(fd, &resource_capacity_84, 2);
     sub_4BE980(fd, &resource_amount_78[0], 4);
-    if (g_6611fc >= 11.48f)
+    if (g_save_version_6611fc >= 11.48f)
         sub_4BE980(fd, &disabled_5b, 1);
     else
         disabled_5b = 0;
@@ -1582,7 +1582,7 @@ void RGE_Master_Moving_Object::Outline_47AC40(void* area, short sx, short sy, vo
     map->ToScreen_482270(&x1, &y1, w, h, 0.0f, sx, sy);
     map->ToScreen_482270(&x2, &y2, nw, h, 0.0f, sx, sy);
     map->ToScreen_482270(&x3, &y3, nw, nh, 0.0f, sx, sy);
-    g_7407b0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_7407a8);
+    g_draw_list_7407b0->Add_5DC8F0(1, sy, x0, y0, x1, y1, x2, y2, x3, y3, 0xb, color, g_shape_draw_id_7407a8);
 }
 
 MATCH_FUNC(0x47ADA0)
@@ -1691,18 +1691,18 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
     *(int*)(info + 0x8b4) = 0;
     *(int*)(info + 0x8b8) = 0;
     *(short*)(info + 0x8f8) = 3;
-    *(int*)(info + 0x900) = g_621310;
-    *(int*)(info + 0x904) = g_621314;
-    *(int*)(info + 0x908) = g_621318;
-    *(int*)(info + 0x90c) = g_62131c;
-    *(int*)(info + 0x910) = g_621320;
-    *(int*)(info + 0x914) = g_621324;
-    *(int*)(info + 0x918) = g_621328;
-    *(int*)(info + 0x91c) = g_62132c;
-    *(int*)(info + 0x920) = g_621330;
-    *(int*)(info + 0x924) = g_621334;
-    *(int*)(info + 0x928) = g_621338;
-    *(int*)(info + 0x92c) = g_62133c;
+    *(int*)(info + 0x900) = g_master_info_900_621310;
+    *(int*)(info + 0x904) = g_master_info_904_621314;
+    *(int*)(info + 0x908) = g_master_info_908_621318;
+    *(int*)(info + 0x90c) = g_master_info_90c_62131c;
+    *(int*)(info + 0x910) = g_master_info_910_621320;
+    *(int*)(info + 0x914) = g_master_info_914_621324;
+    *(int*)(info + 0x918) = g_master_info_918_621328;
+    *(int*)(info + 0x91c) = g_master_info_91c_62132c;
+    *(int*)(info + 0x920) = g_master_info_920_621330;
+    *(int*)(info + 0x924) = g_master_info_924_621334;
+    *(int*)(info + 0x928) = g_master_info_928_621338;
+    *(int*)(info + 0x92c) = g_master_info_92c_62133c;
 
     strcpy(info + 0x930, g_str_data_652FC8);  // data
     strcpy(info + 0xf4e, g_str_sound_652FC0);  // sound

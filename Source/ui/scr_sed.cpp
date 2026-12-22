@@ -931,9 +931,9 @@ public:
 
 // 0x50A3E0 — key handler (slot +0x58): ignored while a panel slot is open
 // or with Alt; Ctrl+letter switches tabs (M..R, A toggles the game mode
-// 0/3, B cycles g_772208, X/Y/Z run the editor-only tools); digits pick the
+// 0/3, B cycles g_sed_cycle_772208, X/Y/Z run the editor-only tools); digits pick the
 // player / list row of the current tab, Tab focuses +0xA54, Esc resets the view.
-extern int g_772208;
+extern int g_sed_cycle_772208;
 
 // 0x50A8A0 — child notify of the editor screen (vtable +0xC4): map-view picks
 // (codes 0x10, 0x11, 0x19, 0x1A, 0), the tab buttons, then the controls of the
@@ -1077,7 +1077,7 @@ typedef int (__cdecl *Sprintf1_514260)(char* dst, const char* fmt, int a);
 // 0x5142F0 — save the scenario as "default%d.scn" (the game counter) and
 // return its "default%d" name in the shared 0x740698 buffer; 0 on failure.
 #ifndef MATCHED_NATIVE
-extern char g_740698[];
+extern char g_default_scn_name_740698[];
 #endif
 
 // 0x514980 — fill the +0xC58 (available) and +0xC50 (disabled) lists of
@@ -1451,7 +1451,7 @@ typedef int (__cdecl *Fprintf51A2E0c)(void* f, const char* fmt, int id, char* s)
 #include "C_pnl_lst.hpp"
 #include "sim/C_vt62AAE0.hpp"
 
-extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
+extern int g_close_requested_74067C;          // close-request latch (WM_CLOSE seen once)
 
 // 0x4DA4B0 — a panel's rect changed: when the focused panel of the 0x66EA48
 // panel system overlaps it (either rect has an edge inside or spanning the
@@ -1467,9 +1467,9 @@ extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
 #include <stdio.h>
 #include <string.h>
 extern char g_vt_624914;
-extern unsigned g_740674;
-extern int g_740678;
-extern int g_740680;
+extern unsigned g_tooltip_time_740674;
+extern int g_tooltip_force_740678;
+extern int g_game_sound_id_740680;
 
 #include "engine-late/C_vt62D238.hpp"   // folded: G4D70World, SGGame_4E43A0
 
@@ -1498,7 +1498,7 @@ extern int g_740680;
 // register-rotation phase: from +0x1B2 on the original picks eax where we pick
 // edx (first temp after the +0xD0 virtual call), and the vptr/temp registers
 // of every later virtual call / time compare alternate the other way round.
-// The third `new` uses g_6543C4 (the same "lost.wav") so VC6 does not
+// The third `new` uses g_str_lost_wav_6543C4 (the same "lost.wav") so VC6 does not
 // cross-jump it into the first one; the original keeps the three apart.
 // Also tried (identical output): nested `if (won||st==4) { if (52c) }`,
 // unsigned char st, dropping the `now` block, an SGRpt* local for field_90.
@@ -1565,7 +1565,7 @@ static inline int GM_4DD780() { return g_game_6645c4->gameMode_1D8; }
 static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_1610; }
 
 // 0x4DE050 - game-screen command dispatcher (button / hotkey command cmd with
-// arguments a, b). With g_6542c0 clear only the map, score, speed, chat and
+// arguments a, b). With g_commands_enabled_6542c0 clear only the map, score, speed, chat and
 // menu commands run. Command 168 news the 0x820-byte 0x58EA60 record.
 // logic-check 2026-12-17: callee flags are false positives; 0x58EA60 x1 is
 // the same single `new SGRec820(this)` call ours makes (our ctor symbol has no
@@ -1581,13 +1581,13 @@ static inline TCommandLog* CL_4DD780() { return g_comm_handler_664520->cmdLog_16
 // this function do happen); the operand mismatch is not visible in the log.
 
 typedef int (__cdecl* Sprintf1_4DF230)(char*, const char*, int);
-extern char g_654448[];
-extern char g_654438[];
-extern char g_654428[];
-extern char g_654418[];
-extern char g_654408[];
-extern char g_6543f8[];
-extern char g_6543e8[];
+extern char g_str_btnbrda_d_shp_654448[];
+extern char g_str_btnbrdb_d_shp_654438[];
+extern char g_str_btnbrdc_d_shp_654428[];
+extern char g_str_game_d_d_slp_654418[];
+extern char g_str_game_c_d_slp_654408[];
+extern char g_str_game_b_d_slp_6543f8[];
+extern char g_str_game_a_d_slp_6543e8[];
 
 // 0x4DF6B0 - track the current player's selected object (+0x1214, player
 // +0x1A4) and +0x1218; on a change leave the 0x15 state's view mode, drop
@@ -1601,23 +1601,23 @@ extern char g_6543e8[];
 // if/else vs early return, a separate `sel` copy, an inline getter
 // (w6); permute.py --climb 6: no change. w8: field test then `(o = ...)->`
 // in the condition, `changed` reused as the pointer (second def): no change.
-extern int g_740680;
+extern int g_game_sound_id_740680;
 
 typedef int (__cdecl* Sprintf3_4DFDB0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf4_4DFDB0)(char*, const char*, const char*, const char*);
-extern char g_64e428[];
+extern char g_str_fmt_s_s_64e428[];
 
 // 0x4E00D0 — reset the tooltip tracking: position -1/-1, timer and hovered
 // panel cleared, force the next tooltip check and invalidate the cached
 // help id/word.
-extern int g_740678;
-extern short g_6542c8;
-extern int g_6542cc;
+extern int g_tooltip_force_740678;
+extern short g_tooltip_id_6542c8;
+extern int g_tooltip_obj_6542cc;
 
 // 0x4E0330 — qsort comparator (latches both pointers in 0x74066C/0x740670):
 // orders records by +0x10, +0x8, +0xC, +0x4, larger first.
-extern void* g_74066C;
-extern void* g_740670;
+extern void* g_compare_a_74066C;
+extern void* g_compare_b_740670;
 
 // 0x4E0A40 — minimap mode 2 info: count the current player's objects by
 // class/id into 13 buckets, show the three resource rows (+0x11E8/+0x11E4/
@@ -1666,10 +1666,10 @@ typedef int (__cdecl* Sprintf4_4E0A40)(char* dst, char* fmt, int a, int b);
 // 0x4E82B0 — scroll the chat window by six lines (dir < 0 up, > 0 down) and
 // redraw its eight lines from the comm object's chat ring.
 
-extern unsigned g_740674;     // last tooltip show time
+extern unsigned g_tooltip_time_740674;     // last tooltip show time
 typedef int (__cdecl* Sprintf3_4E1FD0)(char*, const char*, const char*);
 typedef int (__cdecl* Sprintf3_4E1E10)(char*, const char*, char*);
-extern int g_75FF18;
+extern int g_no_music_75FF18;
 
 // 0x4E1850 — refresh the resource readout `res` (0 food .. 2 stone; 0x38
 // ignored) of the selected trade object: its stock button (count, enabled,
@@ -1704,7 +1704,7 @@ class SGPly_4E2CD0;
 
 // 0x4E30C0 — toggle the game object's +0x914 flag (first toggle-off only
 // arms 0x75FF48) and swap the +0x11AC / +0x106C panels.
-extern int g_75FF48;
+extern int g_timing_stats_75FF48;
 
 // 0x4E3960 — (0x421800) player 0x4AD800, refresh, (screen 6 / +0x1E0 == 1:
 // command 0) then game-object slot +0x14(a).
@@ -3715,14 +3715,14 @@ int TRIBE_Screen_Sed::Key_50A3E0(unsigned key, int a5, int alt, int ctrl, int sh
             M_507F10(10);
             return 0;
         case 'B':
-            g_772208++;
+            g_sed_cycle_772208++;
             if (g_game_6645c4->Get9B4_421850())
             {
-                if (g_772208 > 8)
-                    g_772208 = 0;
+                if (g_sed_cycle_772208 > 8)
+                    g_sed_cycle_772208 = 0;
             }
-            else if (g_772208 > 1)
-                g_772208 = 0;
+            else if (g_sed_cycle_772208 > 1)
+                g_sed_cycle_772208 = 0;
             panel_908->SetRedraw_20(2);
             return 0;
         case 'X':
@@ -7152,14 +7152,14 @@ char* TRIBE_Screen_Sed::SaveDefault_5142F0()
         return 0;
     }
     g_game_6645c4->M_5B44D0(0x450, 0, -1, 0);
-    ((Sprintf1_513EE0)sub_5FCE14)(g_740698, "default%d.scn", ((T513EE0Game*)g_game_6645c4)->M_409A10());
-    if (!((RGE_Game_World*)world_eb4)->Save_0fc(g_740698)) {
+    ((Sprintf1_513EE0)sub_5FCE14)(g_default_scn_name_740698, "default%d.scn", ((T513EE0Game*)g_game_6645c4)->M_409A10());
+    if (!((RGE_Game_World*)world_eb4)->Save_0fc(g_default_scn_name_740698)) {
         g_game_6645c4->M_5B4520();
         MessageBoxId_4A5CE0(0x963, 0, 0x1c2, 0x64, 1);
         return 0;
     }
-    ((Sprintf1_513EE0)sub_5FCE14)(g_740698, "default%d", ((T513EE0Game*)g_game_6645c4)->M_409A10());
-    return g_740698;
+    ((Sprintf1_513EE0)sub_5FCE14)(g_default_scn_name_740698, "default%d", ((T513EE0Game*)g_game_6645c4)->M_409A10());
+    return g_default_scn_name_740698;
 }
 #endif
 

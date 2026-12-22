@@ -23,7 +23,7 @@ extern int __cdecl sub_465770(void* unit, void* target);   // free_gfx.cpp
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;                     // data file version
+extern float g_save_version_6611fc;                     // data file version
 
 #ifndef MATCHED_NATIVE
 // 0x46A700 — unit group (vtable 0x620A64) constructor: base 0x488160, then
@@ -193,7 +193,7 @@ void S46A260::Save_46A590(int fd)
 MATCH_FUNC(0x46A5D0)
 void S46A260::Load_46A5D0(int fd)
 {
-    if (g_6611fc >= 9.88f) {
+    if (g_save_version_6611fc >= 9.88f) {
         sub_4BE980(fd, this, 4);
         for (int i = 0; i < field_0; i++) {
             C_cluster_469D80* mem = (C_cluster_469D80*)new_5F8F60(0x1b8);
@@ -227,7 +227,7 @@ void S46A650::Load_46A6A0(int fd)
     sub_4BE980(fd, &target_00, 4);
     sub_4BE980(fd, &field_04, 4);
     sub_4BE980(fd, pos_08, 12);
-    if (g_6611fc >= 9.94f) {
+    if (g_save_version_6611fc >= 9.94f) {
         sub_4BE980(fd, &range_14, 4);
         sub_4BE980(fd, &field_18, 4);
     }

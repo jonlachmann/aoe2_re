@@ -52,7 +52,7 @@ static inline ProgInfo* Cfg62CEE8() { return g_game_6645c4->progInfo_24; }
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_diam_map_rge.hpp"
 #include "crt/win32_imports.hpp"
-extern int g_740680;
+extern int g_game_sound_id_740680;
 
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally
 // re-target the command issuer, refresh the active ping if it is the same
@@ -64,14 +64,14 @@ extern int g_740680;
 // prologue, where one shared block got it shrink-wrapped.
 
 #ifndef MATCHED_NATIVE
-extern unsigned char g_65DD04;    // minimap palette bytes
-extern unsigned char g_65DD05;
-extern unsigned char g_65DD06;
-extern unsigned char g_65DD15;
-extern unsigned char g_65DD16;
-extern unsigned char g_65DD17;
-extern unsigned char g_65DD18;
-extern unsigned char g_65DD19;
+extern unsigned char g_minimap_color_65DD04;    // minimap palette bytes
+extern unsigned char g_minimap_color_65DD05;
+extern unsigned char g_minimap_color_65DD06;
+extern unsigned char g_minimap_color_65DD15;
+extern unsigned char g_minimap_color_65DD16;
+extern unsigned char g_minimap_color_65DD17;
+extern unsigned char g_minimap_color_65DD18;
+extern unsigned char g_minimap_color_65DD19;
 #endif
 
 // 0x5C42D0 — draw one map tile (x, y) into the minimap: pick the terrain colour
@@ -305,7 +305,7 @@ void C_diam_map::Draw_5DED00()
 MATCH_FUNC(0x5DED30)
 int TRIBE_Diamond_Map::Slot67_5DED30(int x, int y)
 {
-    if (!g_6542c0)
+    if (!g_commands_enabled_6542c0)
         return 0;
     int r = 0;
     short col, row;
@@ -321,7 +321,7 @@ int TRIBE_Diamond_Map::Slot67_5DED30(int x, int y)
 MATCH_FUNC(0x5DEDC0)
 int TRIBE_Diamond_Map::Slot68_5DEDC0(int x, int y)
 {
-    if (!g_6542c0)
+    if (!g_commands_enabled_6542c0)
         return 0;
     int r = 0;
     short col, row;
@@ -338,7 +338,7 @@ int TRIBE_Diamond_Map::Slot68_5DEDC0(int x, int y)
 MATCH_FUNC(0x5DEE60)
 int TRIBE_Diamond_Map::Slot69_5DEE60(int x, int y)
 {
-    if (!g_6542c0)
+    if (!g_commands_enabled_6542c0)
         return 0;
     int r = 0;
     short col, row;

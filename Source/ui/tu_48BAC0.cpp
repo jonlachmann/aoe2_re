@@ -17,10 +17,10 @@ struct S48BObj { int pad0; int f4; RGE_Master_Static_Object* type; S48BOwn* owne
 #include "ui/C_vt6213C0.hpp"   // folded: S48BMap
 #include "engine-late/C_vt62D238.hpp"   // folded: S48BWorld
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_66e1e4;
-extern int g_66e1f0[];
-extern int g_66e3f4;
-extern int g_66e3f8;
+extern int g_skip_id_66e1e4;
+extern int g_scan_hits_66e1f0[];
+extern int g_scan_count_66e3f4;
+extern int g_scan_hit_count_66e3f8;
 extern float g_flt_0_1_61c59c;
 
 // 0x48BAC0/0x48BAD0 — this TU's static initializer: the (0, 1, 0) float
@@ -30,7 +30,7 @@ extern int g_66e3ec;
 extern int g_66e3f0;
 void sub_48BAD0();
 
-extern int g_66e3fc;
+extern int g_exclude_count_66e3fc;
 
 // 0x48BD20 — append the unit id (+0x04) to the 128-entry exclusion list
 // 0x66DFE4 (count 0x66E3FC); a type-0x50 unit also appends its four
@@ -43,7 +43,7 @@ struct S48BD20Unit {
     char pad_4f[0x1c8 - 0x4f];
     S48BD20Unit* slots_1c8[4];    // +0x1C8
 };
-extern int g_66dfe4[128];
+extern int g_exclude_ids_66dfe4[128];
 
 // 0x48BD90 — string-pull obj's path: for each middle point i draw and test
 // the segment (i-1) -> (i+1) against the obstruction map (obj's own id
@@ -57,7 +57,7 @@ public:
     Vector3 GetAt_4A6EE0(int i);
     void RemoveAt_4A7060(int i);
 };
-extern int g_66dfdc;
+extern int g_skip_id_66dfdc;
 
 // ---- from Source/ui/free_ui.cpp
 // free_ui — ui-region free functions migrated from Source/simple.
@@ -76,8 +76,8 @@ extern int g_66dfdc;
 // three 0x621DDC scale floats (x, y, z), some entries negated. Called once by
 // the matched 0x4927C0 forwarder. Each entry reads the source directly (no
 // locals) so VC6 interleaves the integer copies with the fchs/fst chain.
-extern float g_621ddc[3];   // view scale x, y, z
-extern float g_653290[24];  // derived scale table
+extern float g_view_scale_621ddc[3];   // view scale x, y, z
+extern float g_view_scale_table_653290[24];  // derived scale table
 
 // 0x49F240 — obstruction manager (RGE_Object_Manager): clear +0x68 counter
 // [index] (gfx/C_vt620A64.cpp calls it on g_object_manager_66db74).
@@ -91,7 +91,7 @@ extern float g_653290[24];  // derived scale table
 // smaller and larger leg, then table[smaller & 0xff] + (larger-small)*16.
 // The original is an inline-asm block (it saves ebx/ecx/edx itself and swaps
 // with xchg); the native build keeps the C equivalent.
-extern int g_66f64c[];
+extern int g_path_cost_table_66f64c[];
 
 // 0x4A9F20 — round a byte field up to a multiple of four.
 #include "ui/S4A9F20.hpp"
@@ -130,7 +130,7 @@ extern int g_66f64c[];
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
-extern int g_66db6c;
+extern int g_galloc_buf_66db6c;
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -143,17 +143,17 @@ extern int g_66db6c;
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
-extern PaletteEntry g_740260[256];  // start palette
-extern PaletteEntry g_73fe60[256];  // blended palette
-extern char g_740660;                 // fade in
-extern int g_740664;                  // target colour
-extern float g_73fe58;                // duration (s)
-extern int g_73fe4c;                  // kept entry 1
-extern int g_73fe48;                  // kept entry 2
-extern S4D6D40Area* g_740668;         // draw area
-extern int g_73fe5c;                  // start time
-extern float g_73fe54;                // duration squared
-extern int g_73fe50;                  // percent
+extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
+extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
+extern char g_fade_in_740660;                 // fade in
+extern int g_fade_target_740664;                  // target colour
+extern float g_fade_duration_73fe58;                // duration (s)
+extern int g_fade_arg5_73fe4c;                  // kept entry 1
+extern int g_fade_arg6_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_fade_area_740668;         // draw area
+extern int g_fade_start_73fe5c;                  // start time
+extern float g_fade_duration_sq_73fe54;                // duration squared
+extern int g_fade_percent_73fe50;                  // percent
 
 #endif
 
@@ -176,21 +176,21 @@ void Init_48BAD0()
 // select either the caller's id list or obj's own id, set the radius from
 // scale * type+0x34, clamp both endpoints (x/+0, y/+8) to [0, size - eps),
 // optionally draw the line in the owner's colour, run the scan into
-// g_66e380/g_66e3f4, and clear the radius again. Clamps are written as
+// g_scan_nodes_66e380/g_scan_count_66e3f4, and clear the radius again. Clamps are written as
 // `size <= v ? size - eps : v` (the other order inverts the branches).
 MATCH_FUNC(0x48BAF0)
 void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char draw, float scale)
 {
     if (!obj)
         return;
-    g_66e3f4 = 0;
-    g_66e3f8 = 0;
-    g_object_manager_66db74->SetHits_49C2C0((TObHit*)g_66e1f0, &g_66e3f8, 0x19);
+    g_scan_count_66e3f4 = 0;
+    g_scan_hit_count_66e3f8 = 0;
+    g_object_manager_66db74->SetHits_49C2C0((TObHit*)g_scan_hits_66e1f0, &g_scan_hit_count_66e3f8, 0x19);
     if (list && count > 0) {
         g_object_manager_66db74->SetSkip_49C270(1, list, count);
     } else {
-        g_66e1e4 = obj->f4;
-        g_object_manager_66db74->SetSkip_49C270(1, &g_66e1e4, 1);
+        g_skip_id_66e1e4 = obj->f4;
+        g_object_manager_66db74->SetSkip_49C270(1, &g_skip_id_66e1e4, 1);
     }
     g_object_manager_66db74->SetMargin_49C2F0(1, scale * obj->type->radius_x_34);
     RGE_Map* map = g_game_6645c4->world_41C->map_34;
@@ -222,7 +222,7 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
     int color = g_object_manager_66db74->Mask_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
     if (draw == 1)
         g_object_manager_66db74->MarkRect_49BF00(x0, y0, x1, y1, color);
-    g_object_manager_66db74->Scan_49CF60(x0, y0, x1, y1, 0x10, &g_66e3f4, g_66e380, 0x19, -2, 0, 0);
+    g_object_manager_66db74->Scan_49CF60(x0, y0, x1, y1, 0x10, &g_scan_count_66e3f4, g_scan_nodes_66e380, 0x19, -2, 0, 0);
     g_object_manager_66db74->SetMargin_49C2F0(0, 0);
     if (draw == 1)
         g_object_manager_66db74->ClearMarks_49BCC0();
@@ -231,22 +231,22 @@ void Scan_48BAF0(S48BObj* obj, float* p0, float* p1, int* list, int count, char 
 MATCH_FUNC(0x48BD10)
 void Clear_48BD10()
 {
-    g_66e3fc = 0;
+    g_exclude_count_66e3fc = 0;
 }
 
 MATCH_FUNC(0x48BD20)
 unsigned char __cdecl AddExclude_48BD20(S48BD20Unit* u)
 {
-    if (g_66e3fc >= 0x80 || !u)
+    if (g_exclude_count_66e3fc >= 0x80 || !u)
         return 0;
-    g_66dfe4[g_66e3fc++] = u->id_4;
+    g_exclude_ids_66dfe4[g_exclude_count_66e3fc++] = u->id_4;
     if (u->type_4e != 0x50)
         return 1;
     for (int i = 0; i < 4; i++) {
         S48BD20Unit* c = u->slots_1c8[i];
         if (c) {
-            g_66dfe4[g_66e3fc++] = c->id_4;
-            if (g_66e3fc >= 0x80)
+            g_exclude_ids_66dfe4[g_exclude_count_66e3fc++] = c->id_4;
+            if (g_exclude_count_66e3fc >= 0x80)
                 return 0;
         }
     }
@@ -258,8 +258,8 @@ void Smooth_48BD90(S48BObj* obj, S48BPath* path)
 {
     if (!obj || !path || path->count_0c <= 2)
         return;
-    g_66dfdc = obj->f4;
-    g_object_manager_66db74->SetSkip_49C270(1, &g_66dfdc, 1);
+    g_skip_id_66dfdc = obj->f4;
+    g_object_manager_66db74->SetSkip_49C270(1, &g_skip_id_66dfdc, 1);
     g_object_manager_66db74->SetMargin_49C2F0(1, obj->type->radius_x_34);
     int color = g_object_manager_66db74->Mask_49C070(obj->owner->f8c->tab[obj->type->terrain_table_6E]);
     int i = 1;

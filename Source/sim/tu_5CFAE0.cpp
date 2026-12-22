@@ -1,11 +1,11 @@
 // C_cluster_5CFC50 — 3-float vector {x, y, z}. The operators build their
-// result in the shared temp at g_7715f0..f8 (zeroed by 0x5CFAF0) and return
+// result in the shared temp at g_vec_tmp_x_7715f0..f8 (zeroed by 0x5CFAF0) and return
 // a copy of it by value.
 #include "Function.hpp"
 #include "C_cluster_5CFC50.hpp"
 #include <math.h>
 
-extern int g_7715f0;              // temp vector (x; y at +4, z at +8)
+extern int g_vec_tmp_x_7715f0;              // temp vector (x; y at +4, z at +8)
 extern double g_dbl_1em7_61c590;           // |dot| epsilon
 extern float g_flt_1_61c598;            // dot upper clamp
 extern float g_flt_neg1_61c5a8;            // dot lower clamp
@@ -14,11 +14,11 @@ extern float g_flt_half_pi_621400;            // angle for |dot| < epsilon
 extern float g_flt_pi_621404;            // angle for dot <= lower
 
 
-#define VEC_TMP (*(C_cluster_5CFC50*)&g_7715f0)
+#define VEC_TMP (*(C_cluster_5CFC50*)&g_vec_tmp_x_7715f0)
 
 // 0x5CFAE0 — this TU's static initializer: zero the shared temp vector.
-extern int g_7715f4;
-extern int g_7715f8;
+extern int g_vec_tmp_y_7715f4;
+extern int g_vec_tmp_z_7715f8;
 void Init_5CFAF0();
 MATCH_FUNC(0x5CFAE0)
 void sub_5CFAE0()
@@ -29,9 +29,9 @@ void sub_5CFAE0()
 MATCH_FUNC(0x5CFAF0)
 void Init_5CFAF0()
 {
-    *(volatile float*)&g_7715f0 = 0.0f;
-    *(volatile float*)&g_7715f4 = 0.0f;
-    *(volatile float*)&g_7715f8 = 0.0f;
+    *(volatile float*)&g_vec_tmp_x_7715f0 = 0.0f;
+    *(volatile float*)&g_vec_tmp_y_7715f4 = 0.0f;
+    *(volatile float*)&g_vec_tmp_z_7715f8 = 0.0f;
 }
 
 // 0x5CFB10 — vector * scalar.

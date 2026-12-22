@@ -27,7 +27,7 @@ TSyncChecker* TSyncChecker::Init_439CB0(int a1)
     comm_0 = (TCommunications_Handler*)a1;
     field_4 = 0x3e8;
     nextCheck_8 = 0xa;
-    Hook_439CB0_log(g_669558, 0x651134, 0xa);
+    Hook_439CB0_log(g_debug_log_669558, 0x651134, 0xa);
     int v = 1;
     field_c = v;
     enabled_24 = v;

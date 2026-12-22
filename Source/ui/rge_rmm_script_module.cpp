@@ -6,7 +6,7 @@
 #include "C_vt6239A8.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
-extern int g_73fe44;                                       // RmsParser log handle
+extern int g_rms_log_73fe44;                                       // RmsParser log handle
 extern void __cdecl sub_4378C0_2(int, const char*);         // empty debug log
 
 // Object read by 4C82B0/4C8E20: the +0x68 category/reference dword (S4C82Arg
@@ -107,7 +107,7 @@ public:
     virtual void Slot_2C();
 };
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
+static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_rms_log_73fe44; }
 
 // RMS parser bodies (moved from ui/free_ui.cpp): they keep the /Oi default
 // intrinsic strcpy, which 0x4C5540 above switched off.
@@ -124,7 +124,7 @@ static inline T4C56B0Log*& Log_4C56B0() { return *(T4C56B0Log**)&g_73fe44; }
 #ifndef MATCHED_NATIVE
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern int g_73fe44;
+extern int g_rms_log_73fe44;
 #include "globals.hpp"
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern int __cdecl sub_5FCE14_3(char* dst, char* fmt, char* a3);   // fixed arity
@@ -236,7 +236,7 @@ char RGE_RMM_Script_Module::Generate_4C56B0()
         Log_4C56B0()->Del(1);
     Log_4C56B0() = new T4C56B0Log();
     Log_4C56B0()->Open_440D40("aoe_rmap", 0);
-    sub_4378C0_2(g_73fe44, "Initiating random map Script generation.");
+    sub_4378C0_2(g_rms_log_73fe44, "Initiating random map Script generation.");
     SetMap_4BF610(world_140->map_34);
     Clear_4BF590();
     InitGrid_4BF4B0();
@@ -740,7 +740,7 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             found = true;
     }
     if (found)
-        sub_4378C0_3(g_73fe44, (char*)0x653c8c, s);
+        sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c8c, s);
     else
     {
         if (a != 0)
@@ -754,9 +754,9 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
         strcpy(slot, s);
         if (tok != 0)
         {
-            sub_4378C0_2(g_73fe44, (char*)0x662be0);
-            sub_4378C0_3(g_73fe44, (char*)0x653c70, s);
-            sub_4378C0_2(g_73fe44, (char*)0x662be0);
+            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
+            sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c70, s);
+            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
             cmd = 0;
             while (ReadLabel_4C70E0(tok, &cmd))
             {
@@ -766,15 +766,15 @@ int RGE_RMM_Script_Module::ParseText_4C6E50(char* s, char a)
             fclose_5FCD00(tok);
             if (remark_depth_28860 > 0)
             {
-                sub_4378C0_2(g_73fe44, (char*)0x653c44);
+                sub_4378C0_2(g_rms_log_73fe44, (char*)0x653c44);
                 remark_depth_28860 = 0;
             }
-            sub_4378C0_2(g_73fe44, (char*)0x662be0);
-            sub_4378C0_3(g_73fe44, (char*)0x653c28, temp);
-            sub_4378C0_2(g_73fe44, (char*)0x662be0);
+            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
+            sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c28, temp);
+            sub_4378C0_2(g_rms_log_73fe44, (char*)0x662be0);
         }
         else
-            sub_4378C0_3(g_73fe44, (char*)0x653c04, s);
+            sub_4378C0_3(g_rms_log_73fe44, (char*)0x653c04, s);
     }
     return --slot_depth_2ef8c;
 }
@@ -809,7 +809,7 @@ char RGE_RMM_Script_Module::ReadLabel_4C70E0(char* tok, RmsCmd_4C7900** out)
     }
     *out = label_28858;
     if (!label_28858 && !remark_depth_28860)
-        sub_4378C0(g_73fe44, (char*)0x653cb4, buf);
+        sub_4378C0(g_rms_log_73fe44, (char*)0x653cb4, buf);
     label_28858 = 0;
     return 1;
 }
@@ -959,7 +959,7 @@ void RGE_RMM_Script_Module::DefineLabel_4C7540(char* s, int a, int b, int c, int
     while (p) {
         int r = CompareNames_4C77F0(p->name_00, s);
         if (r == 0) {
-            sub_4378C0(g_73fe44, "ERROR: label (%s) allready defined.", s);
+            sub_4378C0(g_rms_log_73fe44, "ERROR: label (%s) allready defined.", s);
             return;
         }
         if (r > 0) {
@@ -1180,18 +1180,18 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         switch (cmd->id_68) {
         case 9:
             if (random_depth_2ef90 <= 0) {
-                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching start_random command");
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching start_random command");
             } else {
-                sub_4378C0(g_73fe44, "%s", text);
+                sub_4378C0(g_rms_log_73fe44, "%s", text);
                 random_depth_2ef90--;
             }
             break;
         case 8:
             if (random_depth_2ef90 <= 0) {
-                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching start_random command");
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching start_random command");
             } else if (random_state_2f124[random_depth_2ef90] == 1) {
                 if (random_pct_2ef94[random_depth_2ef90] <= arg_int_2f7dc[0]) {
-                    sub_4378C0(g_73fe44, "%s", text);
+                    sub_4378C0(g_rms_log_73fe44, "%s", text);
                     random_state_2f124[random_depth_2ef90] = 2;
                 } else {
                     random_pct_2ef94[random_depth_2ef90] -= arg_int_2f7dc[0];
@@ -1223,10 +1223,10 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             break;
         case 4:
             if (if_depth_289f8 <= 0) {
-                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching if command");
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
             } else if (state == 1) {
                 if (arg_cmd_2f97c[0] != 0) {
-                    sub_4378C0(g_73fe44, "%s", text);
+                    sub_4378C0(g_rms_log_73fe44, "%s", text);
                     if_state_28868[if_depth_289f8] = 2;
                 }
             } else {
@@ -1235,9 +1235,9 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             break;
         case 5:
             if (if_depth_289f8 <= 0) {
-                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching if command");
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
             } else if (state == 1) {
-                sub_4378C0(g_73fe44, "%s", text);
+                sub_4378C0(g_rms_log_73fe44, "%s", text);
                 if_state_28868[if_depth_289f8] = 2;
             } else {
                 if_state_28868[if_depth_289f8] = 3;
@@ -1245,11 +1245,11 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             break;
         case 6:
             if (if_depth_289f8 <= 0) {
-                sub_4378C0(g_73fe44, "ERROR: Syntax error. no matching if command");
+                sub_4378C0(g_rms_log_73fe44, "ERROR: Syntax error. no matching if command");
             } else {
                 if_depth_289f8--;
                 if (if_state_28868[if_depth_289f8] == 2)
-                    sub_4378C0(g_73fe44, "%s", text);
+                    sub_4378C0(g_rms_log_73fe44, "%s", text);
             }
             break;
         }
@@ -1271,7 +1271,7 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
         remark_depth_28860++;
         return 1;
     case 0x46:
-        sub_4378C0(g_73fe44, "ERROR: end remark without begining remark");
+        sub_4378C0(g_rms_log_73fe44, "ERROR: end remark without begining remark");
         return 1;
     case 10:
         ParseText_4C6E50(arg_str_2f7ec[0], 0);
@@ -1294,14 +1294,14 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             in_brace_28864 = 1;
             return 1;
         }
-        sub_4378C0(g_73fe44, "ERROR: Braces can not be nested.");
+        sub_4378C0(g_rms_log_73fe44, "ERROR: Braces can not be nested.");
         return 1;
     case 0x44:
         if (in_brace_28864 != 0) {
             in_brace_28864 = 0;
             return 1;
         }
-        sub_4378C0(g_73fe44, "ERROR: Close Brace with no matching open brace.");
+        sub_4378C0(g_rms_log_73fe44, "ERROR: Close Brace with no matching open brace.");
         return 1;
     case 0x5a:
         g_game_6645c4->M_5BAEC0(arg_cmd_2f97c[0]->id_68);
@@ -1339,7 +1339,7 @@ char RGE_RMM_Script_Module::ParseCommand_4C7900(int tok, RmsCmd_4C7900* cmd)
             ((RmsVt6239A8*)this)->Cmd28(cmd);
             return 1;
         default:
-            sub_4378C0(g_73fe44, "ERROR: Command is not valid in this frame of referance.");
+            sub_4378C0(g_rms_log_73fe44, "ERROR: Command is not valid in this frame of referance.");
             break;
         }
         break;
@@ -1404,7 +1404,7 @@ char RGE_RMM_Script_Module::PlayerSetup_4C82B0(RmsCmd_4C7900* a1)
 {
     int v = a1->id_68;
     if (v < 0xc || v > 0x10)
-        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
     return 1;
 }
 
@@ -1439,14 +1439,14 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             base_terrain_28834 = (unsigned char)arg_cmd_2f97c[0]->id_68;
             return 1;
         default:
-            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
             return 1;
         }
     }
     int last;
     if (land_first_2f2b4 < 0 || (last = land_last_2f2b8) < 0)
     {
-        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
         return 1;
     }
     switch (c->id_68)
@@ -1458,7 +1458,7 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             land_27414[land_first_2f2b4].y_0c = arg_int_2f7dc[1] * height / 100;
             return 1;
         }
-        sub_4378C0_2(g_73fe44, (const char*)0x653ed8);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653ed8);
         return 1;
     case 0x12:
         for (i = land_first_2f2b4; i <= last; i++, last = land_last_2f2b8)
@@ -1537,12 +1537,12 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
             int v = arg_int_2f7dc[0];
             if (v < 0 && v > 9)
             {
-                sub_4378C0_2(g_73fe44, (const char*)0x653eb4);
+                sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653eb4);
                 return 1;
             }
             if (v >= world_140->player_count_48)
             {
-                sub_4378C0_2(g_73fe44, (const char*)0x653e84);
+                sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e84);
                 if (single_land_2f2bd)
                 {
                     land_count_28830--;
@@ -1556,10 +1556,10 @@ char RGE_RMM_Script_Module::LandGeneration_4C82E0(RmsCmd_4C7900* c)
                 pos_2691c[land_first_2f2b4].land_id_08 = 1;
             return 1;
         }
-        sub_4378C0_2(g_73fe44, (const char*)0x653e58);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e58);
         return 1;
     default:
-        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
         return 1;
     }
 }
@@ -1622,7 +1622,7 @@ char RGE_RMM_Script_Module::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
         }
     }
     else if (terrain_cur_2f44c < 0)
-        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
     else
         switch (a1->id_68)
         {
@@ -1661,7 +1661,7 @@ char RGE_RMM_Script_Module::TerrainGeneration_4C8B20(RmsCmd_4C7900* a1)
             terr_23c34[terrain_cur_2f44c].flat_only_28 = 1;
             break;
         default:
-            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
             break;
         }
     return ok;
@@ -1686,7 +1686,7 @@ char RGE_RMM_Script_Module::CliffGeneration_4C8E20(RmsCmd_4C7900* a1)
     case 5: this->cliff_spacing_26f68 = b[0]; return 1;
     case 6: this->cliff_terrain_dist_26f64 = b[0]; return 1;
     default:
-        sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
         return 1;
     }
 }
@@ -1723,7 +1723,7 @@ char RGE_RMM_Script_Module::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
         }
     }
     else if (terrain_cur_2f44c < 0)
-        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
     else
         switch (a1->id_68)
         {
@@ -1801,7 +1801,7 @@ char RGE_RMM_Script_Module::ObjectGeneration_4C8EF0(RmsCmd_4C7900* a1)
             obj_25370[obj_cur_2f648].f34 = arg_int_2f7dc[0];
             break;
         default:
-            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
             break;
         }
     return ok;
@@ -1836,7 +1836,7 @@ char RGE_RMM_Script_Module::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
     char ok = 1;
     if (in_brace_28864 == 0) {
         if (a1->id_68 < 0x3f || a1->id_68 > 0x42)
-            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
         else {
             connect_cur_2f64c = connect_count_23c30++;
             for (int i = 0; i < 40; i++) {
@@ -1849,7 +1849,7 @@ char RGE_RMM_Script_Module::ConnectionGeneration_4C94B0(RmsCmd_4C7900* a1)
         }
     }
     else if (connect_cur_2f64c < 0)
-        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
     else
         switch (a1->id_68 - 0x52) {
         case 0: {
@@ -1916,7 +1916,7 @@ char RGE_RMM_Script_Module::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         }
     }
     else if (this->elev_first_2f4b4 < 0 || this->elev_last_2f4b8 < 0)
-        sub_4378C0_2(g_73fe44, (const char*)0x653e28);
+        sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653e28);
     else
         switch (a1->id_68 - 0x13)
         {
@@ -1950,7 +1950,7 @@ char RGE_RMM_Script_Module::ElevationGeneration_4C96D0(RmsCmd_4C7900* a1)
         case 58:
             break;
         default:
-            sub_4378C0_2(g_73fe44, (const char*)0x653d04);
+            sub_4378C0_2(g_rms_log_73fe44, (const char*)0x653d04);
             break;
         }
     return ok;

@@ -7,7 +7,7 @@
 // object 0x2DB/0x277. Saves before 10.27 lack the +0x2C progress.
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
-extern float g_6611fc;                // data file version
+extern float g_save_version_6611fc;                // data file version
 class T548120Sound {
 public:
     void SetOrder_412BE0(int id);
@@ -43,7 +43,7 @@ C_vt628E24_548120::C_vt628E24_548120(int file, int unit)
     code_04 = 0x7c;
     sub_4BE980(file, &target_40, 4);
     sub_4BE980(file, &b44, 1);
-    if (g_6611fc >= 10.27f)
+    if (g_save_version_6611fc >= 10.27f)
         sub_4BE980(file, &progress_2c, 4);
     else
         progress_2c = 0.0f;

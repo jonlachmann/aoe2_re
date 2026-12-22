@@ -216,26 +216,26 @@ bool THotkeyTable::ReserveRow_4732E0(int a1, int a2)
 MATCH_FUNC(0x473390)
 T473390Key* __stdcall THotkeyTable::Decode_473390(int v)
 {
-    g_66db60.f8 = 0;
-    g_66db60.f9 = 0;
-    g_66db60.fa = 0;
-    g_66db60.value = v;
-    g_66db60.fb = 0;
-    g_66db60.id = -1;
+    g_hotkey_key_66db60.f8 = 0;
+    g_hotkey_key_66db60.f9 = 0;
+    g_hotkey_key_66db60.fa = 0;
+    g_hotkey_key_66db60.value = v;
+    g_hotkey_key_66db60.fb = 0;
+    g_hotkey_key_66db60.id = -1;
     if (v & 0x40000000) {
         v &= ~0x40000000;
-        g_66db60.f8 = 1;
-        g_66db60.value = v;
+        g_hotkey_key_66db60.f8 = 1;
+        g_hotkey_key_66db60.value = v;
     }
     if (v & 0x20000000) {
         v &= ~0x20000000;
-        g_66db60.f9 = 1;
-        g_66db60.value = v;
+        g_hotkey_key_66db60.f9 = 1;
+        g_hotkey_key_66db60.value = v;
     }
     if (v & 0x10000000) {
         v &= ~0x10000000;
-        g_66db60.fa = 1;
-        g_66db60.value = v;
+        g_hotkey_key_66db60.fa = 1;
+        g_hotkey_key_66db60.value = v;
     }
-    return &g_66db60;
+    return &g_hotkey_key_66db60;
 }

@@ -17,10 +17,10 @@
 // sub_4BE980 = read(fd, buf, size), cdecl.
 extern void __cdecl sub_4BE980(int fd, void* buf, int size);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
-extern int g_669558;
-extern int g_652a54;   // "1.04"
-extern int g_652a5c;   // "1.03"
-extern int g_652a64;   // "1.02"
+extern int g_debug_log_669558;
+extern int g_ver_1_04_652a54;   // "1.04"
+extern int g_ver_1_03_652a5c;   // "1.03"
+extern int g_ver_1_02_652a64;   // "1.02"
 
 // 0x463AC0 — empty campaign record named `name`: no progress records and
 // both slot blocks at their defaults (as 0x463320 does for old files).
@@ -63,7 +63,7 @@ typedef void (__cdecl *Fn4378C0_4)(int a1, int a2, int a3, int a4);
 extern int __cdecl sub_4BE760(char* name, int mode);
 extern int __cdecl sub_4BE860(int fd, ...);
 typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
-extern int g_652acc;
+extern int g_ver_1_01_652acc;
 
 typedef void (__cdecl *Fn4378C0_2)(int a1, int a2);
 extern int __cdecl sub_4BE7E0(char* name, int flags, int mode);
@@ -96,7 +96,7 @@ TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
     }
     slot_134 = new T463320Slot;
     slot_138 = new T463320Slot;
-    if (version == g_652a64 || version == g_652a5c || version == g_652a54) {
+    if (version == g_ver_1_02_652a64 || version == g_ver_1_03_652a5c || version == g_ver_1_04_652a54) {
         sub_4BE980(fd, &slot_134->field_00, 4);
         sub_4BE980(fd, &slot_134->field_04, 4);
         sub_4BE980(fd, &slot_134->field_08, 4);
@@ -124,7 +124,7 @@ TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
         }
         sub_4BE980(fd, &field_11c, 4);
         sub_4BE980(fd, &field_120, 4);
-        if (version == g_652a54)
+        if (version == g_ver_1_04_652a54)
             sub_4BE980(fd, &b_13c, 1);
         else
             b_13d = 0;
@@ -152,11 +152,11 @@ TPlayerProfile* TPlayerProfile::Init_463320(int fd, int a2, int a3, int version)
             sub_4BE980(fd, &slot_138->b_4c[j], 1);
             sub_4BE980(fd, &slot_138->b_55[j], 1);
         }
-        if (version == g_652a5c || version == g_652a54)
+        if (version == g_ver_1_03_652a5c || version == g_ver_1_04_652a54)
             sub_4BE980(fd, &field_124, 4);
         else
             field_124 = 3;
-        if (version == g_652a54) {
+        if (version == g_ver_1_04_652a54) {
             sub_4BE980(fd, &b_13d, 1);
             sub_4BE980(fd, &b_13e, 1);
         } else {
@@ -314,7 +314,7 @@ void TPlayerProfile::Free_463D60()
 MATCH_FUNC(0x463DF0)
 void TPlayerProfile::Save_463DF0(int fd)
 {
-    ((Fn4378C0_3s)sub_4378C0)(g_669558, 0x652a6c, name_00);
+    ((Fn4378C0_3s)sub_4378C0)(g_debug_log_669558, 0x652a6c, name_00);
     sub_4BEBD0(fd, name_00, 0xff);
     sub_4BEBD0(fd, &profile_id_118, 4);
     sub_4BEBD0(fd, &selected_100, 4);
@@ -601,8 +601,8 @@ RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
     int fd = sub_4BE760(name, 0x8000);
     if (fd > -1) {
         sub_4BE980(fd, &version, 4);
-        if (version == g_652acc || version == g_652a64 || version == g_652a5c
-            || version == g_652a54) {
+        if (version == g_ver_1_01_652acc || version == g_ver_1_02_652a64 || version == g_ver_1_03_652a5c
+            || version == g_ver_1_04_652a54) {
             ((Fn4378C0_3)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652aa4);
             sub_4BE980(fd, &next_id_118, 4);
             sub_4BE980(fd, &index_0, 4);

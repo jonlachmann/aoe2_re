@@ -15,7 +15,7 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 
-extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
+extern unsigned int g_ai_group_bit_masks_629bb8[32];   // 0x629BB8 single-bit masks
 #include "crt/win32_imports.hpp"
 
 // 0x571760 — default constructor of the tactical AI module (vtable 0x629C5C,
@@ -31,13 +31,13 @@ extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 // the +0x104C/+0x1050 edx stores (sched: edx stores lack the ebp->pop edge).
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern char g_659c64[];
+extern char g_str_no_target_659c64[];
 #endif
 
 // 0x571B70 — load constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): builds the id lists, the group ring sentinel
 // (+0xA1C) and the +0xF30 node sentinel, then reads the saved state from fd,
-// gated on the data file version g_6611fc. One-function ctor view (match.py
+// gated on the data file version g_save_version_6611fc. One-function ctor view (match.py
 // needs the address in the class name); offsets as in TribeTacticalAIModule.
 // WIP (39 bytes, all in the member-init prologue): the original hoists
 // `or ecx,-1; lea edx,[ebx+0xF30]` right after the +0xD08 store (ours after
@@ -53,7 +53,7 @@ extern char g_659c64[];
 // and +0xD0C not, which no count gives here; the node strcpy setup is unchanged.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 #endif
 
@@ -178,7 +178,7 @@ static inline int Has2B_577B30(TribeTacticalAIModule* ai, T629C5CGroup* g)
 
 #include "app/C_vt61CE24.hpp"   // folded: C_cluster_483790_Pt, P3_9710, Pt3_496480, S413Pt, S48BPt, S4A68C0Vec, TPt48DCD0, Vec532CD0, P43E7F0, T577F10Vec, T582250Pt, Three46, V3_531BF0
 // The tile is taken from three by-value copies of the centre (x, then z, then y: sic).
-static inline void Set577F10(C_vt629C38_Flags* f, int bit) { f->bits |= g_629bb8[bit]; }
+static inline void Set577F10(C_vt629C38_Flags* f, int bit) { f->bits |= g_ai_group_bit_masks_629bb8[bit]; }
 static inline Vector3 Centre_577F10(T629C5CGroup* g) { return *(Vector3*)&g->f194; }
 
 static inline void Wait5782D0(T629C5CGroup* g, unsigned int t) { g->sub_f8 = 1; g->time_130 = t; }
@@ -206,7 +206,7 @@ int __cdecl sub_4A7CC0(RGE_Action_Object* a, RGE_Action_Object* b, Vector3 pa, V
 // reloads sub_f8 for the 0x570BF0 call (ours pushes 6; a volatile read
 // reproduces it, so something in the original defeats store forwarding);
 // (4) frame 0x68 vs 0x70 (two dword slots missing).
-extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
+extern unsigned int g_ai_group_ready_flag_629cf8;   // 0x629CF8 group-ready flag mask
 // logic-check 2026-12-16: imms 1/0 = codegen: frame size (0x70 vs ours 0x68)
 // 2026-12-21 wave 3 (158 -> 122): the Pick_55EB60 a/b out-params are floats (header said int*).
 // 2026-12-21 wave 3 (122 -> 98): (3) fixed: `g->sub_f8 = 6` through an inline setter; C2 then reloads sub_f8
@@ -358,7 +358,7 @@ static inline void AddU_57D850(T629C5CList& l, int v)
 // group per unit in +0xCB8, then grow/shrink the 0x65 groups to
 // ceil(candidates / sn[43]) (max sn[42]) and the 0x64 groups to
 // ceil(rest / sn[16]) (max sn[36]; size sn[16] + rand % (sn[98] + 1),
-// max sn[26]). A busy 0x64 group (flags & g_629d04) stops the shrink.
+// max sn[26]). A busy 0x64 group (flags & g_ai_group_busy_flag_629d04) stops the shrink.
 // Matched with the 0x57E780 shapes: Add copies its argument into a local
 // before the Contains call (scratch rotation), the target copy goes through
 // an inline float setter (fld/fstp for y/z), each ceil is an inline helper
@@ -400,8 +400,8 @@ static inline int CeilDiv_57E780(int a, const int& b)
 
 // Unit-grouping helper object at 0x665660 (0x43EC00/0x43EC20/0x43F460).
 #include "game/C_cluster_43EB70.hpp"
-extern T43EB70 g_665660;
-extern int g_6670ac;
+extern T43EB70 g_unit_grouper_665660;
+extern int g_order_group_ids_6670ac;
 
 // Group deletion goes through the group's virtual deleting destructor (slot 0).
 class T57FCD0Del { public: virtual void Delete(int flags); };
@@ -587,7 +587,7 @@ extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 
 #ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
-// then the tribe fields read from fd gated by the data version g_6611fc,
+// then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
 // (0x591BC0), the AI (0x56AC30, computer players only) and two object sets.
 // Local views kept: the EH load ctor needs a polymorphic base view with a
@@ -600,7 +600,7 @@ extern double g_dbl_0_61c690;         // tech-tree output clamp threshold
 // is scheduled earlier). Tried: block-scoped loop index, float / inline-helper
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
-extern char g_75fc58;
+extern char g_save_marker_75fc58;
 #endif
 
 // 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
@@ -610,7 +610,7 @@ extern char g_75fc58;
 // computer player, whether an AI follows plus the AI itself (slot +0x3C).
 // Sections are separated by the marker byte at 0x65CA24.
 #include "ui/C_vt622368.hpp"
-extern char g_65ca24;              // save section marker
+extern char g_save_marker_0b_65ca24;              // save section marker
 #define P59CE70(o) ((char*)this + (o))
 #undef P59CE70
 
@@ -628,9 +628,9 @@ extern char g_65ca24;              // save section marker
 // then each present master through 0x59DF30), the +0x88 / +0x164 helpers,
 // the three object lists (+0x78/+0x7C/+0x80, sized by gaia or not) and the
 // +0x1C00 set of finished buildings with a +0x1FA link. Files from version
-// 10.55 carry a marker byte (g_75fc58) between the sections.
-extern char g_75fc58;
-#define B5_MARK(fd) if (g_6611fc >= 10.55f) sub_4BE980(fd, &g_75fc58, 1)
+// 10.55 carry a marker byte (g_save_marker_75fc58) between the sections.
+extern char g_save_marker_75fc58;
+#define B5_MARK(fd) if (g_save_version_6611fc >= 10.55f) sub_4BE980(fd, &g_save_marker_75fc58, 1)
 #undef B5_MARK
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
@@ -700,18 +700,18 @@ typedef int (__cdecl* Fn5A1FC0P3s)(void* f, const char* fmt, char* a);
 typedef int (__cdecl* Fn5A1FC0P7)(void* f, const char* fmt, int a, int b, int c, int d, int e);
 
 // 0x5A2640: rebuild the +0x248 selection-flag mask from the 40 selected units
-// (+0x1A8, +0x24C non-null count); g_75FC54/g_75FC50 count/remember class-0x12 units.
-extern int g_75FC50;
-extern int g_75FC54;
-extern int g_65ca20;              // class flag table size
-extern int g_65c930[];            // per-class flag bits
+// (+0x1A8, +0x24C non-null count); g_help_unit_count_75FC54/g_help_unit_id_75FC50 count/remember class-0x12 units.
+extern int g_help_unit_id_75FC50;
+extern int g_help_unit_count_75FC54;
+extern int g_class_flags_count_65ca20;              // class flag table size
+extern int g_class_flags_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
 
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
-extern int g_75FC50;
-extern int g_75FC54;
+extern int g_help_unit_id_75FC50;
+extern int g_help_unit_count_75FC54;
 
 #endif
 
@@ -726,7 +726,7 @@ extern int g_75FC54;
 // 0x5A5340 — upgrade an object to its +0x1FA type (slot +0x5C); live
 // objects (+0x3C > 0) then refresh (slot +0x74) the up to 25 objects 0x531D80
 // lists and stamp +0x114 with the world time.
-extern int g_75fbec[25];
+extern int g_upgrade_scan_ids_75fbec[25];
 
 #undef P59CE70
 #undef B5_MARK
@@ -2028,7 +2028,7 @@ void TribeTacticalAIModule::Regroup_57DE40()
         g = Find_57FDA0(-1, 0x64, -1, -1);
         if (!g)
             break;
-        if ((g->flags_1a0.bits & g_629d04) > 0u)
+        if ((g->flags_1a0.bits & g_ai_group_busy_flag_629d04) > 0u)
             break;
         Disband_57FCD0(g->id_40);
         n64--;
@@ -2059,7 +2059,7 @@ void TribeTacticalAIModule::Assign_57E250()
             }
             if (g->count_f0 >= g->count_f4)
                 continue;
-            if ((g->flags_1a0.bits & g_629d04) > 0u) {
+            if ((g->flags_1a0.bits & g_ai_group_busy_flag_629d04) > 0u) {
                 g->count_f4 = g->count_f0;
                 continue;
             }
@@ -2078,13 +2078,13 @@ void TribeTacticalAIModule::Assign_57E250()
                 if (g->count_f0 > 0)
                     continue;
             }
-            g_6670ac = 0;
+            g_order_group_ids_6670ac = 0;
             if (g->type_48 == 0x65)
-                g_665660.Cluster_43F460((S440A20*)&list_cb8, g->count_f4, (float)Sn(230), 1, this);
+                g_unit_grouper_665660.Cluster_43F460((S440A20*)&list_cb8, g->count_f4, (float)Sn(230), 1, this);
             else
-                g_665660.Cluster_43F460((S440A20*)&list_cb8, g->count_f4, (float)Sn(230), 0, this);
-            int* ids = g_665660.Ids_43EC20(0);
-            int cnt = g_665660.Count_43EC00(0);
+                g_unit_grouper_665660.Cluster_43F460((S440A20*)&list_cb8, g->count_f4, (float)Sn(230), 0, this);
+            int* ids = g_unit_grouper_665660.Ids_43EC20(0);
+            int cnt = g_unit_grouper_665660.Count_43EC00(0);
             if (ids && cnt > 0) {
                 for (int k = 0; k < cnt && k < g->count_f4; k++)
                     g->AddUnit_570790(ids[k]);
@@ -2230,7 +2230,7 @@ void TribeTacticalAIModule::Regroup_57E780()
             if (!g)
                 break;
         }
-        if ((g->flags_1a0.bits & g_629d04) > 0u)
+        if ((g->flags_1a0.bits & g_ai_group_busy_flag_629d04) > 0u)
             break;
         int gid = g->id_40;
         Disband_57FCD0(gid);
@@ -2271,7 +2271,7 @@ void TribeTacticalAIModule::Fill_57EDF0()
         for (g = groups_a1c.next_38; g != &groups_a1c && g; g = g->next_38) {
             if (g->type_48 != type || g->count_f0 >= g->count_f4)
                 continue;
-            if ((g->flags_1a0.bits & g_629d04) > 0u) {
+            if ((g->flags_1a0.bits & g_ai_group_busy_flag_629d04) > 0u) {
                 g->count_f4 = g->count_f0;
                 continue;
             }
@@ -2525,7 +2525,7 @@ T629C5CGroup* TribeTacticalAIModule::Nearest_57FF60(int type, int maxd, int* pt)
             continue;
         if (!g->Check_571540(this, player_f4))
             continue;
-        if (!((g_629cf8 & g->flags_1a0.bits) > 0u))
+        if (!((g_ai_group_ready_flag_629cf8 & g->flags_1a0.bits) > 0u))
             continue;
         int dy = pt[1] - (int)g->y_118;
         int dx = pt[0] - (int)g->x_114;

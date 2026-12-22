@@ -321,18 +321,18 @@ int TribeSoldierUnitAIModule::CanTarget_587A20(T62A544U* o)
     return 1;
 }
 
-extern int g_77225C;
-extern int* g_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
+extern int g_occ_row_count_77225C;
+extern int* g_occ_pairs_772270;            // 8-byte rows (id at +0, value at +4), indexed i*2
 
-// 0x587D20 — nearest live object (nonzero +0x11C) of the g_772270 row table;
+// 0x587D20 — nearest live object (nonzero +0x11C) of the g_occ_pairs_772270 row table;
 // its id, or -1.
 MATCH_FUNC(0x587D20)
 int TribeSoldierUnitAIModule::Nearest_587D20()
 {
     int bestId = -1;
     float best = 0;
-    for (int i = 0; i < g_77225C; i++) {
-        T62A544U* o = (T62A544U*)unit_04->owner_0c->world_8c->GetObject_5EA420(g_772270[i * 2]);
+    for (int i = 0; i < g_occ_row_count_77225C; i++) {
+        T62A544U* o = (T62A544U*)unit_04->owner_0c->world_8c->GetObject_5EA420(g_occ_pairs_772270[i * 2]);
         if (o != 0 && o->Get_11C() != 0.0f) {
             float d = unit_04->Dist_52B460(o);
             if (bestId == -1 || d < best) {

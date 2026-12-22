@@ -184,14 +184,14 @@ typedef void (__cdecl *Log4Fn_433550)(int h, int lvl, const char* fmt, int a);
 typedef void (__cdecl *Log2Fn_433550)(int h, const char* fmt);
 typedef void (__cdecl *Log3iFn_433550)(int h, const char* fmt, int a);
 typedef void (__cdecl *Log4iFn_433550)(int h, const char* fmt, int a, int b);
-extern G433550 g_642f88;                   // 0x642F88 application GUID
+extern G433550 g_GUID_NULL_642f88;                   // 0x642F88 application GUID
 
 // 0x4337C0 — log and return the lobby launch status (+0x18).
 MATCH_FUNC(0x4337C0)
 int TLobbyHandler::Status_4337C0()
 {
     ((Log4Fn_433550)sub_4378C0)(log_c, 8, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
-    ((Log3iFn_433550)sub_4378C0)(g_669558, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
+    ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "LOBBY GAME LAUNCH STATUS = %d", lobbyLaunched_18);
     return lobbyLaunched_18;
 }
 
@@ -202,13 +202,13 @@ MATCH_FUNC(0x433800)
 int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name,
                                 unsigned int flags, void* ctx)
 {
-    ((Log3iFn_433550)sub_4378C0)(g_669558, "ENUMPLAYER: DPID = %ld", dpid);
-    ((Log3iFn_433550)sub_4378C0)(g_669558, "ENUMPLAYER: NAME = %s", (int)name->short_8);
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "+++ Enumeration not done");
+    ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "ENUMPLAYER: DPID = %ld", dpid);
+    ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "ENUMPLAYER: NAME = %s", (int)name->short_8);
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "+++ Enumeration not done");
     if (flags & 0x10)
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "Remote Player");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Remote Player");
     if (flags & 8)
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "Local Player");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Local Player");
     return 1;
 }
 
@@ -251,8 +251,8 @@ public:
 };
 #include "ui/C_vt62694C.hpp"
 extern T433890Panels g_66EA48_433890;
-extern char g_62E448[];                        // IID_IDirectPlayLobby3A
-extern char g_62E378[];                        // IID_IDirectPlay3A
+extern char g_IID_IDirectPlayLobby3A_62E448[];                        // IID_IDirectPlayLobby3A
+extern char g_IID_IDirectPlay4A_62E378[];                        // IID_IDirectPlay3A
 extern "C" long __stdcall sub_5ECE44(void* guid, void* out, void* outer, void* data, unsigned long size); // DirectPlayLobbyCreateA
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2Fn_433890)(char* buf, const char* fmt, int a, unsigned int b);
@@ -275,10 +275,10 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "LOBBY CREATE FATAL WITH %ld code", hr);
         return 0;
     }
-    hr = ((IUnk433890*)field_4)->QueryInterface(g_62E448, &lobby_8);
+    hr = ((IUnk433890*)field_4)->QueryInterface(g_IID_IDirectPlayLobby3A_62E448, &lobby_8);
     if (field_4) {
         int rc = ((IUnk433890*)field_4)->Release();
-        ((Log3iFn_433550)sub_4378C0)(g_669558, "Release count = %d", rc);
+        ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "Release count = %d", rc);
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Release count = %d", rc);
     }
     if (!lobby_8) {
@@ -336,12 +336,12 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         return 0;
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "LOBBY LAUNCHED GAME.");
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "LOBBY LAUNCHED GAME.");
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "LOBBY LAUNCHED GAME.");
     *(int*)(connSettings_14[2] + 4) = 0x44;
     *(int*)(connSettings_14[2] + 0x28) = 9;
     ((ILobby433890*)lobby_8)->SetConnectionSettings(0, 0, connSettings_14);
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Pre-connect");
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "Pre-connect");
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Pre-connect");
     hr = ((ILobby433890*)lobby_8)->Connect(0, &field_10, 0);
     panel = g_66EA48_433890.FindPanel_49F630("Status Screen");
     t0 = timeGetTime();
@@ -363,36 +363,36 @@ unsigned char TLobbyHandler::Connect_433890(void* dp_out)
         }
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post Connect");
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "Post Connect");
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Post Connect");
     if (hr < 0) {
         if (hr == 0x887700f0) {
             ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Failed to connect due to timeout");
             return 0xff;
         }
         ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Failed to connect!");
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "Failed to connect!");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Failed to connect!");
         errors_1c->ReportError_424C20(hr, "Connect");
         return 0xff;
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Pre QI");
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "Pre QI");
-    hr = ((IUnk433890*)field_10)->QueryInterface(g_62E378, dp);
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Pre QI");
+    hr = ((IUnk433890*)field_10)->QueryInterface(g_IID_IDirectPlay4A_62E378, dp);
     errors_1c->ReportError_424C20(hr, "Lobby QI");
     if (field_10) {
         int rc = ((IUnk433890*)field_10)->Release();
-        ((Log3iFn_433550)sub_4378C0)(g_669558, "Release count = %d", rc);
+        ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "Release count = %d", rc);
         ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Release count = %d", rc);
     }
     if (hr < 0) {
         ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Queryinterface failed.");
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "Queryinterface failed.");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Queryinterface failed.");
         return 0xff;
     }
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Calling enumeration of players.");
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "Calling enumeration of players.");
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Calling enumeration of players.");
     ((IDP433890*)*dp)->EnumPlayers(0, EnumPlayer_433800, this, 0);
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Post ENUMP");
-    ((Log2Fn_433550)sub_4378C0)(g_669558, "Post ENUMP");
+    ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Post ENUMP");
     field_17c = *(int*)(connSettings_14[2] + 0x40) != 1;
     lobbyLaunched_18 = 1;
     return 1;
@@ -482,30 +482,30 @@ int TLobbyHandler::Receive_433ED0()
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "RX zone message.");
     if (flags == 1)
     {
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "LOBBY: System Message");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "LOBBY: System Message");
         switch (*(int*)buf)
         {
         case 4:
-            ((Log2Fn_433550)sub_4378C0)(g_669558, "!!! Lobby: Application has been terminated.");
+            ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "!!! Lobby: Application has been terminated.");
             ((Log4Fn_433550)sub_4378C0)(log_c, 8, "!!! Lobby: Application has been terminated.", lobbyLaunched_18);
             return 0;
         case 1:
-            ((Log2Fn_433550)sub_4378C0)(g_669558, "Lobby connection settings read.");
+            ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Lobby connection settings read.");
             ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Lobby connection settings read.", lobbyLaunched_18);
             return 0;
         case 2:
-            ((Log2Fn_433550)sub_4378C0)(g_669558, "!!! Lobby: Connection failed.");
+            ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "!!! Lobby: Connection failed.");
             ((Log4Fn_433550)sub_4378C0)(log_c, 8, "!!! Lobby: Connection failed.", lobbyLaunched_18);
             return 0;
         case 3:
-            ((Log2Fn_433550)sub_4378C0)(g_669558, "Lobby: Connection successful.");
+            ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "Lobby: Connection successful.");
             ((Log4Fn_433550)sub_4378C0)(log_c, 8, "Lobby: Connection successful.", lobbyLaunched_18);
             return 0;
         case 10:
             field_18c = 0;
             return 0;
         default:
-            ((Log3iFn_433550)sub_4378C0)(g_669558, "!!! Lobby: Unknown message from lobby. %d", *(int*)buf);
+            ((Log3iFn_433550)sub_4378C0)(g_debug_log_669558, "!!! Lobby: Unknown message from lobby. %d", *(int*)buf);
             return 0;
         }
     }
@@ -616,11 +616,11 @@ long TLobbyHandler::RequestPresets_434570()
     struct { int type_0; int field_4; G433550 app_8; G433550 guid_18; } msg;
     msg.type_0 = 7;
     msg.field_4 = 0;
-    msg.app_8 = g_642f88;
+    msg.app_8 = g_GUID_NULL_642f88;
     msg.guid_18 = *(G433550*)((char*)g_game_6645c4->progInfo_24 + 0x920);
     long r = lobby_8->SendLobbyMessage(0, 0, &msg, 0x28);
     if (r == 0)
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "SendLobbyMessage returns OK");
     errors_1c->ReportError_424C20(r, "Send Lobby Msg");
     ((Log3Fn_433550)sub_4378C0)(log_c, 8, "Sent zone preset data request.");
     return r;
@@ -632,18 +632,18 @@ long TLobbyHandler::Send_434640(void* data, unsigned int len, G433550 guid)
 {
     if (!lobbyLaunched_18)
         return 0;
-    ((Log4iFn_433550)sub_4378C0)(g_669558, "Sending %d bytes to the Zone (Total message size %d).", len, len + 0x30);
+    ((Log4iFn_433550)sub_4378C0)(g_debug_log_669558, "Sending %d bytes to the Zone (Total message size %d).", len, len + 0x30);
     M433550Msg* m = (M433550Msg*)new_5F8F60(len + 0x30);
     m->type_0 = 5;
     m->field_4 = 0;
-    m->app_8 = g_642f88;
+    m->app_8 = g_GUID_NULL_642f88;
     m->size_28 = len + 0x30;
     m->guid_18 = guid;
     memcpy(m->data_2c, data, len);
     long r = lobby_8->SendLobbyMessage(0, 0, m, len + 0x30);
     free_5F90B0(m);
     if (r == 0)
-        ((Log2Fn_433550)sub_4378C0)(g_669558, "SendLobbyMessage returns OK");
+        ((Log2Fn_433550)sub_4378C0)(g_debug_log_669558, "SendLobbyMessage returns OK");
     errors_1c->ReportError_424C20(r, "Send Lobby Msg");
     return r;
 }

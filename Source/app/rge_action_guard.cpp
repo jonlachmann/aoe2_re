@@ -19,7 +19,7 @@ RGE_Action_Guard* RGE_Action_Guard::Init_405680(int a1, int a2)
 
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
 // 0x4056B0 — type-0xD action ctor: base 0x409600(unit, 1), target a2.

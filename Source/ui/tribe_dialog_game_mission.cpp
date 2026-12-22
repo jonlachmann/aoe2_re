@@ -20,7 +20,7 @@
 #include "ui/C_vt6258F8.hpp"
 #include "globals.hpp"
 extern char g_vt_624CD0;
-extern int g_75ff40;
+extern int g_movie_8_1_played_75ff40;
 class TScr4E91A0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
 public:
     TScr4E91A0(char* name);
@@ -137,7 +137,7 @@ C_vt624CD0_4E91A0::C_vt624CD0_4E91A0(void* a1, int a2, int a3, int a4)
     n++;
     M_4A1FF0(list, n);
     SetCurrChild_4A1DD0(f_824);
-    g_75ff40 = 0;
+    g_movie_8_1_played_75ff40 = 0;
     g_game_6645c4->SetByte_5BC9F0(3);
 }
 #endif

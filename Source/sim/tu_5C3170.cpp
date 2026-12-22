@@ -14,7 +14,7 @@
 #include "sim/C_cluster_524360.hpp"
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_diam_map_rge.hpp"
-extern int g_740680;
+extern int g_game_sound_id_740680;
 
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally
 // re-target the command issuer, refresh the active ping if it is the same
@@ -26,14 +26,14 @@ extern int g_740680;
 // prologue, where one shared block got it shrink-wrapped.
 
 #ifndef MATCHED_NATIVE
-extern unsigned char g_65DD04;    // minimap palette bytes
-extern unsigned char g_65DD05;
-extern unsigned char g_65DD06;
-extern unsigned char g_65DD15;
-extern unsigned char g_65DD16;
-extern unsigned char g_65DD17;
-extern unsigned char g_65DD18;
-extern unsigned char g_65DD19;
+extern unsigned char g_minimap_color_65DD04;    // minimap palette bytes
+extern unsigned char g_minimap_color_65DD05;
+extern unsigned char g_minimap_color_65DD06;
+extern unsigned char g_minimap_color_65DD15;
+extern unsigned char g_minimap_color_65DD16;
+extern unsigned char g_minimap_color_65DD17;
+extern unsigned char g_minimap_color_65DD18;
+extern unsigned char g_minimap_color_65DD19;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -294,38 +294,38 @@ void C_diam_map::DrawObjects_5C3730()
             case 2:
                 switch (obj->master_08->cls_16) {
                 case 8:
-                    DrawObj_5C4880(obj, g_65DD16, g_65DD16, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD16, g_minimap_color_65DD16, 1);
                     break;
                 case 0x2a:
-                    DrawObj_5C4880(obj, g_65DD19, g_65DD19, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD19, g_minimap_color_65DD19, 1);
                     break;
                 case 0x20:
-                    DrawObj_5C4880(obj, g_65DD15, g_65DD15, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD15, g_minimap_color_65DD15, 1);
                     break;
                 case 7: case 9: case 0x3a:
-                    DrawObj_5C4880(obj, g_65DD18, g_65DD18, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD18, g_minimap_color_65DD18, 1);
                     break;
                 case 5: case 0x1f: case 0x21:
-                    DrawObj_5C4880(obj, g_65DD17, g_65DD17, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD17, g_minimap_color_65DD17, 1);
                     break;
                 }
                 break;
             case 0:
                 switch (obj->master_08->cls_16) {
                 case 7: case 9: case 0xa: case 0x3a:
-                    DrawObj_5C4880(obj, g_65DD18, g_65DD18, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD18, g_minimap_color_65DD18, 1);
                     break;
                 case 5: case 0x1f: case 0x21:
-                    DrawObj_5C4880(obj, g_65DD17, g_65DD17, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD17, g_minimap_color_65DD17, 1);
                     break;
                 case 8:
-                    DrawObj_5C4880(obj, g_65DD16, g_65DD16, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD16, g_minimap_color_65DD16, 1);
                     break;
                 case 0x2a:
-                    DrawObj_5C4880(obj, g_65DD19, g_65DD19, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD19, g_minimap_color_65DD19, 1);
                     break;
                 case 0x20:
-                    DrawObj_5C4880(obj, g_65DD15, g_65DD15, 1);
+                    DrawObj_5C4880(obj, g_minimap_color_65DD15, g_minimap_color_65DD15, 1);
                     break;
                 default:
                     DrawObj_5C4880(obj, 0xff, 0xff, 0);
@@ -507,9 +507,9 @@ void C_diam_map::DrawObjects_5C3730()
         if (obj->master_08->id_10 == 0x112) {
             int c;
             if (blink_17c)
-                c = g_65DD05;
+                c = g_minimap_color_65DD05;
             else
-                c = g_65DD06;
+                c = g_minimap_color_65DD06;
             DrawX_5C41F0((int)obj->x_38, (int)obj->y_3c, c, 4);
         }
     }
@@ -535,12 +535,12 @@ void C_diam_map::Mark_5C40B0(short x, short y, unsigned char color, short shape,
         if (blink_17c)
             color = ((DmPlayer**)world_f8->players_4c)[obj->owner_0c->team_9c]->color_158->color_1c;
         else
-            color = g_65DD04;
+            color = g_minimap_color_65DD04;
     } else if (pass_160 == 100) {
         if (blink_17c)
-            color = g_65DD05;
+            color = g_minimap_color_65DD05;
         else
-            color = g_65DD06;
+            color = g_minimap_color_65DD06;
     }
     short id = obj->master_08->id_10;
     short sh = 4;
@@ -581,7 +581,7 @@ void C_diam_map::DrawTile_5C42D0(short x, short y, int direct, unsigned char col
         return;
     DmTile** rows = map_100->rows_8e8c;
     DmTile* tile = &rows[y][x];
-    if (!map_100->all_visible_8ecd && !(player_fc->vis_mask_120 & g_77227c[y][x]))
+    if (!map_100->all_visible_8ecd && !(player_fc->vis_mask_120 & g_vis_rows_77227c[y][x]))
         return;
     short n = (x < y) ? x : y;
     short off;
@@ -739,7 +739,7 @@ void C_diam_map::DrawObj_5C4880(DmObj* obj, unsigned char c1, unsigned char c2, 
         if (map_100->all_visible_8ecd && !map_100->explored_8ece) {
             vis = 0xf;
         } else {
-            int bits = g_77227c[py][px];
+            int bits = g_vis_rows_77227c[py][px];
             vis = 0;
             if (pl->vis_mask_120 & bits)
                 vis = 0x80;

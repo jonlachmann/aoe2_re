@@ -31,7 +31,7 @@ TRIBE_Action_Unpack_Attack* TRIBE_Action_Unpack_Attack::D_54C040(int flags)
 // before it gives the original's shared exit).
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
-extern float g_6611fc;                // data file version
+extern float g_save_version_6611fc;                // data file version
 #include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
@@ -76,11 +76,11 @@ C_vt629294_54BF70::C_vt629294_54BF70(int file, int unit)
     code_04 = 0x7d;
     sub_4BE980(file, &f40, 4);
     sub_4BE980(file, &b44, 1);
-    if (g_6611fc >= 9.4f)
+    if (g_save_version_6611fc >= 9.4f)
         sub_4BE980(file, &f48, 4);
     else
         f48 = 0;
-    if (g_6611fc >= 10.27f)
+    if (g_save_version_6611fc >= 10.27f)
         sub_4BE980(file, &f2c, 4);
     else
         f2c = 0;

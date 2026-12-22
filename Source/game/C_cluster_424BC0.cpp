@@ -17,13 +17,13 @@ TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
 #ifndef MATCHED_NATIVE
 // 0x424BE0 — post WM_USER (msg, param) to the window and log it.
 #include "globals.hpp"
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);
 MATCH_FUNC(0x424BE0)
 void TDPlayErrorReporter::Post_424BE0(int msg, int param)
 {
     PostMessageA((void*)hwnd_0, 0x400, msg, param);
-    ((Log4Fn_424BE0)sub_4378C0)(g_669558,
+    ((Log4Fn_424BE0)sub_4378C0)(g_debug_log_669558,
         "COMM: Send msg to window WM_USER  Msg=%d  Param=%d ", msg, param);
 }
 
@@ -40,192 +40,192 @@ void TDPlayErrorReporter::ReportError_424C20(long hr, const char* where)
 {
     if (hr == 0)
         return;
-    ((Log4Fn_424C20)sub_4378C0)(g_669558, "+++COMM______DP CALL FAILED_(Code %u)_____ %s____", hr, where);
+    ((Log4Fn_424C20)sub_4378C0)(g_debug_log_669558, "+++COMM______DP CALL FAILED_(Code %u)_____ %s____", hr, where);
     lastError_4 = hr;
     switch (hr) {
     case 0:     // DP_OK: unreachable after the early return, but counts in the case tree
         return;
     case (long)0x80004002:
         Post_424BE0(0x17b5, 0);
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No Interface");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! No Interface");
         return;
     case (long)0x80004001:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unsupported.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Unsupported.");
         return;
     case (long)0x8000000A:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Error pending");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "COM Error pending");
         return;
     case (long)0x80004003:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Invalid Pointer");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "COM Invalid Pointer");
         return;
     case (long)0x80040110:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! COMM: CLASS NO AGGREGATION.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! COMM: CLASS NO AGGREGATION.");
         return;
     case (long)0x80004005:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! GENERIC (Undefined) ERROR ");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! GENERIC (Undefined) ERROR ");
         Post_424BE0(0x17b5, 0);
         return;
     case (long)0x80004004:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Aborted");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "COM Aborted");
         return;
     case (long)0x80070005:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM error Access Denied");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "COM error Access Denied");
         Post_424BE0(0x17b7, 0);
         break;
     case (long)0x80070057:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Params");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Invalid Params");
         return;
     case (long)0x8007000E:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Out Of Memory");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Out Of Memory");
         return;
     case (long)0x80070006:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "COM Invalid Handle");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "COM Invalid Handle");
         return;
     case (long)0x88770005:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Already Initialized");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Already Initialized");
         return;
     case (long)0x88770014:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Active Players - command invalid with active players.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Active Players - command invalid with active players.");
         return;
     case (long)0x8877000A:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Access Denied - busy service or invalid use of host commands.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Access Denied - busy service or invalid use of host commands.");
         Post_424BE0(0x17b7, 0);
         return;
     case (long)0x8877001E:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Buffer size failure (SMALL)");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Buffer size failure (SMALL)");
         return;
     case (long)0x88770028:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't Add Player");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't Add Player");
         Post_424BE0(0x17b4, 0);
         return;
     case (long)0x88770032:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't Create Group");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't Create Group");
         return;
     case (long)0x8877003C:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't create player.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't create player.");
         return;
     case (long)0x88770046:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't create session.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't create session.");
         return;
     case (long)0x88770050:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Device caps are not available.");
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! ERROR!");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Device caps are not available.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! ERROR!");
         return;
     case (long)0x8877005A:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Exception Raised");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Exception Raised");
         return;
     case (long)0x88770078:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Flags");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Invalid Flags");
         return;
     case (long)0x8877009B:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Group");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Invalid Group");
         return;
     case (long)0x88770082:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Object");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Invalid Object");
         return;
     case (long)0x88770096:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Invalid Player");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Invalid Player");
         return;
     case (long)0x887700A0:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Not able to do multipayer!");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Not able to do multipayer!");
         return;
     case (long)0x887700AA:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No Connection");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! No Connection");
         return;
     case (long)0x887700BE:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No messages");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! No messages");
         return;
     case (long)0x887700C8:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No name server running!");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! No name server running!");
         return;
     case (long)0x8877010E:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Busy Rcvd");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Busy Rcvd");
         return;
     case (long)0x88770122:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unable to create server");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Unable to create server");
         return;
     case (long)0x8877015E:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The session is in the process of connecting");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! The session is in the process of connecting");
         return;
     case (long)0x88770154:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The secure password is invalid.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! The secure password is invalid.");
         return;
     case (long)0x8877014A:
         Post_424BE0(0x17b4, 0);
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The session is in the process of connecting");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! The session is in the process of connecting");
         return;
     case (long)0x887700D2:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No players are connected!");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! No players are connected!");
         return;
     case (long)0x887700DC:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! No sessions are available");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! No sessions are available");
         return;
     case (long)0x8877012C:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Player Lost connection.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Player Lost connection.");
         return;
     case (long)0x887700E6:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Send overflow!");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Send overflow!");
         return;
     case (long)0x88770136:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Lost connection to session.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Lost connection to session.");
         Post_424BE0(0x17b1, 0);
         return;
     case (long)0x887700F0:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! COMM TIMEOUT Rcvd from HOST connection.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! COMM TIMEOUT Rcvd from HOST connection.");
         Post_424BE0(0x17c2, 0);
         return;
     case (long)0x887700FA:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Communications / Session is Unavailable");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Communications / Session is Unavailable");
         Post_424BE0(0x17b4, 0);
         return;
     case (long)0x88770140:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unknown application specified");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Unknown application specified");
         Post_424BE0(0x17b7, 0);
         return;
     case (long)0x88770118:
         Post_424BE0(0x17b7, 0);
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! User Cancel");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! User Cancel");
         return;
     case (long)0x887703E8:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Buffer size failure (LARGE)");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Buffer size failure (LARGE)");
         return;
     case (long)0x88770410:
         return;
     case (long)0x887703FC:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Application has not been started yet.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Application has not been started yet.");
         return;
     case (long)0x887703F2:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't start the application.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't start the application.");
         return;
     case (long)0x8877041A:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Unknown application specified");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Unknown application specified");
         return;
     case (long)0x887707D0:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Security authentify failed.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Security authentify failed.");
         return;
     case (long)0x8877042E:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Not A Lobby Session");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Not A Lobby Session");
         return;
     case (long)0x887707DA:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't load security SSPI package.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't load security SSPI package.");
         return;
     case (long)0x887707F8:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't load security package.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't load security package.");
         return;
     case (long)0x887707EE:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The security sign failed.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! The security sign failed.");
         return;
     case (long)0x887707E4:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The encryption failed.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! The encryption failed.");
         return;
     case (long)0x8877080C:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! Can't load CAPI");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! Can't load CAPI");
         return;
     default:
-        ((Log5Fn_424C20)sub_4378C0)(g_669558, "!!! %s: Unhandled DP ERROR/exception in call.  Result=%ld  (%d)", where, hr, hr);
+        ((Log5Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! %s: Unhandled DP ERROR/exception in call.  Result=%ld  (%d)", where, hr, hr);
         return;
     case (long)0x88770820:
-        ((Log2Fn_424C20)sub_4378C0)(g_669558, "!!! The secure logon failed.");
+        ((Log2Fn_424C20)sub_4378C0)(g_debug_log_669558, "!!! The secure logon failed.");
         return;
     }
 }

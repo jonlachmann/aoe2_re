@@ -50,7 +50,7 @@ struct T5812A0Type { char pad_00[0x1b1]; char f1b1; };
 // type 102 from 0x57F0E0's at sn[228]%): split list +0xCB8 with the grouping
 // helper (0x43F460, radius sn[230]) and fill one numbered group per split.
 #include "game/C_cluster_43EB70.hpp"
-extern T43EB70 g_665660;
+extern T43EB70 g_unit_grouper_665660;
 extern int g_6670ac_581340;
 #include "globals.hpp"
 
@@ -188,7 +188,7 @@ extern float g_flt_8_629d88;    // 8.0f
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 
-extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
+extern unsigned int g_ai_group_bit_masks_629bb8[32];   // 0x629BB8 single-bit masks
 
 // 0x571760 — default constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): empty id lists, the group ring and +0xF30 node
@@ -203,13 +203,13 @@ extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
 // the +0x104C/+0x1050 edx stores (sched: edx stores lack the ebp->pop edge).
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern char g_659c64[];
+extern char g_str_no_target_659c64[];
 #endif
 
 // 0x571B70 — load constructor of the tactical AI module (vtable 0x629C5C,
 // base AI module 0x4119E0): builds the id lists, the group ring sentinel
 // (+0xA1C) and the +0xF30 node sentinel, then reads the saved state from fd,
-// gated on the data file version g_6611fc. One-function ctor view (match.py
+// gated on the data file version g_save_version_6611fc. One-function ctor view (match.py
 // needs the address in the class name); offsets as in TribeTacticalAIModule.
 // WIP (39 bytes, all in the member-init prologue): the original hoists
 // `or ecx,-1; lea edx,[ebx+0xF30]` right after the +0xD08 store (ours after
@@ -225,7 +225,7 @@ extern char g_659c64[];
 // and +0xD0C not, which no count gives here; the node strcpy setup is unchanged.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #endif
 
 // 0x573360 — destructor of the tactical AI module: disband every group
@@ -298,7 +298,7 @@ static inline RGE_Game_World* W577A90() { return g_game_6645c4->world_41C; }
 // reloads sub_f8 for the 0x570BF0 call (ours pushes 6; a volatile read
 // reproduces it, so something in the original defeats store forwarding);
 // (4) frame 0x68 vs 0x70 (two dword slots missing).
-extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
+extern unsigned int g_ai_group_ready_flag_629cf8;   // 0x629CF8 group-ready flag mask
 
 static inline int ContainsRef(T629C5CList& l, const int& v)
 {
@@ -361,7 +361,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 // group per unit in +0xCB8, then grow/shrink the 0x65 groups to
 // ceil(candidates / sn[43]) (max sn[42]) and the 0x64 groups to
 // ceil(rest / sn[16]) (max sn[36]; size sn[16] + rand % (sn[98] + 1),
-// max sn[26]). A busy 0x64 group (flags & g_629d04) stops the shrink.
+// max sn[26]). A busy 0x64 group (flags & g_ai_group_busy_flag_629d04) stops the shrink.
 // Matched with the 0x57E780 shapes: Add copies its argument into a local
 // before the Contains call (scratch rotation), the target copy goes through
 // an inline float setter (fld/fstp for y/z), each ceil is an inline helper
@@ -371,7 +371,7 @@ typedef void (__cdecl *FnLog579600)(void* self, const char* fmt, int id);
 
 // Unit-grouping helper object at 0x665660 (0x43EC00/0x43EC20/0x43F460).
 #include "game/C_cluster_43EB70.hpp"
-extern int g_6670ac;
+extern int g_order_group_ids_6670ac;
 
 #undef Own579AF0
 #undef Type579AF0
@@ -634,9 +634,9 @@ void TribeTacticalAIModule::Form_581340()
         g_6670ac_581340 = 0;
         g_665660.Cluster_43F460((S440A20*)&list_cb8, n, (float)sn_group_form_distance_540, 0, this);
         int done = 0;
-        for (int i = 0; i < g_665660.groupCount_A8; i++) {
-            int* ids = g_665660.Ids_43EC20(i);
-            int cnt = g_665660.Count_43EC00(i);
+        for (int i = 0; i < g_unit_grouper_665660.groupCount_A8; i++) {
+            int* ids = g_unit_grouper_665660.Ids_43EC20(i);
+            int cnt = g_unit_grouper_665660.Count_43EC00(i);
             if (!ids || cnt <= 0)
                 continue;
             T629C5CGroup* g = NewGroup_57FC20(1);
@@ -650,7 +650,7 @@ void TribeTacticalAIModule::Form_581340()
             g->target_id_fc = -1;
             g->f100 = -1;
             g->f44 = 0;
-            { unsigned* p = &g->flags_1a0.bits; *p |= g_629d04; }
+            { unsigned* p = &g->flags_1a0.bits; *p |= g_ai_group_busy_flag_629d04; }
             for (int j = 0; j < cnt; j++) {
                 if (done >= n)
                     break;

@@ -549,7 +549,7 @@ int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
                         speed = 1.5f;
                     else if (speed_818[2]->GetState_4AF9F0())
                         speed = 2.0f;
-                    if (g_6542c0 && speed != 0.0f && speed != speed_8e0) {
+                    if (g_commands_enabled_6542c0 && speed != 0.0f && speed != speed_8e0) {
                         if (g_game_6645c4->Get9AA_4217C0()) {
                             char buf[256];
                             sprintf(buf, GetString_4A2180(0xbf3),

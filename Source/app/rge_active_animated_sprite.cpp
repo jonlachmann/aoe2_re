@@ -606,7 +606,7 @@ void RGE_Active_Animated_Sprite::Update_41B2C0(float dt, float spd)
 }
 
 // Draw the current frame at the given offset (owner-only when field_16), then
-// redraw the shadow/trail once after a frame change (unless g_74079c).
+// redraw the shadow/trail once after a frame change (unless g_shape_draw_flags_74079c).
 MATCH_FUNC(0x41B4D0)
 void RGE_Active_Animated_Sprite::Draw_41B4D0(short facing, int x, int y, int a4, int a5,
                              int a6, int a7, C_vt61DEB8_View* view)

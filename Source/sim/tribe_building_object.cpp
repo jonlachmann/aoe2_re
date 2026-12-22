@@ -324,11 +324,11 @@ class Base52D2E0 { public: int Setup_532FB0(Master52D2E0* m, Owner531120* o, flo
 class Found52D2E0 { public: void Found_52F480(); };
 
 // 0x52D630 — vtable +0x22C: load (fd, a2). Base 0x533170, then the state
-// 0x52EAF0 saves, gated on the save version g_6611fc: the +0x1C4/+0x1C8
+// 0x52EAF0 saves, gated on the save version g_save_version_6611fc: the +0x1C4/+0x1C8
 // links come back as id + 1 (0 = none) for a later fix-up, the three action
 // lists are rebuilt (slot +0x32C) and load themselves (0x4057F0), the carried
 // pairs are reallocated; v10.64 has an extra block that is read and dropped.
-extern float g_6611fc;                                         // save version
+extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 struct Ext52D630 {
     char pad_00[0x1ac];
@@ -439,7 +439,7 @@ class T530CA0Owner { public: void AddCost_59FA00(short type); };
 // restores the owner's type (+0x74[id]) and re-registers the map cell.
 // Local vptr-carrying view (the shared header has no vtable); guest-only.
 #ifndef MATCHED_NATIVE
-extern char g_655c58;
+extern char g_str_tribebuildingobj_roo_655c58;
 #define VF52F(n) virtual void vf_##n();
 #define VF52F16(p) VF52F(p##0) VF52F(p##1) VF52F(p##2) VF52F(p##3) VF52F(p##4) VF52F(p##5) VF52F(p##6) VF52F(p##7) VF52F(p##8) VF52F(p##9) VF52F(p##a) VF52F(p##b) VF52F(p##c) VF52F(p##d) VF52F(p##e) VF52F(p##f)
 class Kind52F480 {
@@ -563,8 +563,8 @@ struct S531BC0Lookup { char pad_00[0x10]; int f10; };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
 extern float g_flt_1em7_61d998;
-extern int g_7408ec[3];
-extern int g_7408fc[];
+extern int g_skip_ids_7408ec[3];
+extern int g_scan_ids_7408fc[];
 
 #endif
 
@@ -574,7 +574,7 @@ extern int g_7408fc[];
 // (0x5961B0) master against the owner's tables, a set +0x6C flag re-inits
 // the AI (slot +0x374) and loads it.
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;                                         // save version
+extern float g_save_version_6611fc;                                         // save version
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);      // read
 #endif
 
@@ -607,7 +607,7 @@ class Del535EE0 { public: virtual ~Del535EE0(); };
 #endif
 #include "game/TaskList627428.hpp"   // TaskList627428
 
-extern Dir655C70 g_655c70[];
+extern Dir655C70 g_build_dirs_655c70[];
 extern float g_flt_two_pi_62117c;  // 2*pi
 
 // ---- batch 17: further 0x627428 slots ----
@@ -970,7 +970,7 @@ U_52C930::U_52C930(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
     if (k != 0x33 && k != 0x36 && !f21d && !f1c4) {
         int y = (int)f3c;
         int x = (int)f38;
-        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
+        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
     }
 }
 #endif
@@ -1016,7 +1016,7 @@ U_52CB90::U_52CB90(int a1, int a2, int a3, int a4, int a5, int a6)
     if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
-        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
+        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
     }
 }
 #endif
@@ -1059,7 +1059,7 @@ U_52CD90::U_52CD90(int a1, int a2, int a3)
     if (k != 0x33 && k != 0x36 && !f21d && (!f1c4 || k == 0x27)) {
         int y = (int)f3c;
         int x = (int)f38;
-        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
+        f254 = ((Map52C930*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
     }
 }
 #endif
@@ -1271,7 +1271,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
     sub_4BE980(fd, &rally_target_20C, 4);
     sub_4BE980(fd, &s->f210, 2);
     sub_4BE980(fd, &field_21D, 1);
-    if (g_6611fc >= 10.54f)
+    if (g_save_version_6611fc >= 10.54f)
         sub_4BE980(fd, &s->f220, 4);
     int id;
     sub_4BE980(fd, &id, 4);
@@ -1310,7 +1310,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
         if (g)
             group_214 = g->AddHead_499D90(this);
     }
-    if (g_6611fc == 10.64f) {
+    if (g_save_version_6611fc == 10.64f) {
         int n = 0;
         int skip;
         sub_4BE980(fd, &n, 4);
@@ -1320,13 +1320,13 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
         sub_4BE980(fd, &old, 12);
         sub_4BE980(fd, &old, 12);
     }
-    if (g_6611fc >= 10.65f) {
+    if (g_save_version_6611fc >= 10.65f) {
         sub_4BE980(fd, field_224, 12);
         sub_4BE980(fd, field_224, 12);
         sub_4BE980(fd, &locked_23C, 4);
         sub_4BE980(fd, &field_240, 4);
     }
-    if (g_6611fc >= 10.65f)
+    if (g_save_version_6611fc >= 10.65f)
         sub_4BE980(fd, &field_244, 4);
     else
         field_244 = 0;
@@ -1335,7 +1335,7 @@ int TRIBE_Building_Object::Load_52D630(int fd, int a2)
     else
         pending_terrain_248 = (char)0xff;
     unsigned char flag;
-    if (g_6611fc >= 11.43f)
+    if (g_save_version_6611fc >= 11.43f)
         sub_4BE980(fd, &flag, 1);
     else
         flag = 0;
@@ -2018,7 +2018,7 @@ MATCH_FUNC(0x52F480)
 void C_vt627428_52F480::Found_52F480()
 {
     if (!field_195 && field_218 == g_flt_0_61c584 && !field_21d) {
-        Log_168(&g_655c58);
+        Log_168(&g_str_tribebuildingobj_roo_655c58);
         g_object_manager_66db74->Remove_49BBB0((RGE_Static_Object*)this);
         field_08 = field_08->Clone_20();
         field_195 = 1;
@@ -2046,7 +2046,7 @@ void C_vt627428_52F480::Unfound_52F510()
         if (k != 0x33 && k != 0x36 && (!host_1c4 || k == 0x27)) {
             int y = (int)field_3c;
             int x = (int)field_38;
-            field_254 = ((Map52F480*)field_0c->field_90)->Add_45DA00(this, &g_77227c[y][x]);
+            field_254 = ((Map52F480*)field_0c->field_90)->Add_45DA00(this, &g_vis_rows_77227c[y][x]);
         }
         g_object_manager_66db74->Add_49B660((RGE_Static_Object*)this);
         field_114 = field_0c->world_8c->world_time_10;
@@ -3033,10 +3033,10 @@ void TRIBE_Building_Object::UpdateGate_531BF0()
 MATCH_FUNC(0x531D80)
 void TRIBE_Building_Object::Scan_531D80(int* ids, int* count, int max, int* allied)
 {
-    g_7408ec[0] = id_04;
-    g_7408ec[1] = ((RGE_Static_Object*)table[0])->id_04;
-    g_7408ec[2] = ((RGE_Static_Object*)table[1])->id_04;
-    g_object_manager_66db74->SetSkip_49C270(1, g_7408ec, 3);
+    g_skip_ids_7408ec[0] = id_04;
+    g_skip_ids_7408ec[1] = ((RGE_Static_Object*)table[0])->id_04;
+    g_skip_ids_7408ec[2] = ((RGE_Static_Object*)table[1])->id_04;
+    g_object_manager_66db74->SetSkip_49C270(1, g_skip_ids_7408ec, 3);
     g_object_manager_66db74->SetMargin_49C2F0(1, 0.4f);
     int n;
     TObNode* hits[10];

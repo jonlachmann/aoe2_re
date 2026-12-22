@@ -52,7 +52,7 @@ struct V5DD_Src {
     float x_38;                   // +0x38
     float y_3c;                   // +0x3C
 };
-extern V5DD_Src** g_772274;
+extern V5DD_Src** g_object_table_772274;
 
 
 // 0x5DD260 — n per-class entry lists of 32 entries each.
@@ -80,12 +80,12 @@ C_objlists* C_objlists::Init_5DD260(V5DD_Player* player, int n)
 
 // 0x5DD310 — load ctor: the class count (5 before save version 7.11), each
 // class's capacity and count, then the live entries.
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);   // read
 MATCH_FUNC(0x5DD310)
 C_objlists* C_objlists::Load_5DD310(int fd, V5DD_Player* player)
 {
-    if (g_6611fc >= 7.11f)
+    if (g_save_version_6611fc >= 7.11f)
         sub_4BE980(fd, &enabled_10, 4);
     else
         enabled_10 = 5;
@@ -168,7 +168,7 @@ void C_objlists::Add_5DD5F0(int id, int cls)
 {
     if (enabled_10 == 0)
         return;
-    V5DD_Src* s = g_772274[id];
+    V5DD_Src* s = g_object_table_772274[id];
     if (s == 0)
         return;
     if (count_8[cls] == cap_4[cls])

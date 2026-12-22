@@ -3,7 +3,7 @@
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x497DA0 — text construction: vtable, then from the open file: name
 // block +0x04, +0x2A, +0x2C, the +0x20 count (calloc'd float array +0x24),
@@ -98,7 +98,7 @@ RGE_Master_Player* RGE_Master_Player::LoadCtor_497E90(int fd)
     sub_4BE980(fd, name_04, 0x14);
     sub_4BE980(fd, &attr_count_20, 2);
     sub_4BE980(fd, &tech_tree_2a, 2);
-    if (g_6611fc >= 10.38f)
+    if (g_save_version_6611fc >= 10.38f)
         sub_4BE980(fd, &team_bonus_2c, 2);
     else
         team_bonus_2c = -1;

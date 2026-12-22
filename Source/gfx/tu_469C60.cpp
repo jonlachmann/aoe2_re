@@ -150,7 +150,7 @@ void C_cluster_469D80::Save_469F30(int fd)
 }
 
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;                     // data file version
+extern float g_save_version_6611fc;                     // data file version
 #pragma intrinsic(memset)
 MATCH_FUNC(0x469FE0)
 void C_cluster_469D80::Load_469FE0(int fd)
@@ -164,11 +164,11 @@ void C_cluster_469D80::Load_469FE0(int fd)
             sub_4BE980(fd, &ids_14[i], 4);
     }
     sub_4BE980(fd, &field_18, 4);
-    if (g_6611fc >= 10.71f)
+    if (g_save_version_6611fc >= 10.71f)
         sub_4BE980(fd, &radius_1c, 4);
     else
         radius_1c = 0;
-    if (g_6611fc >= 10.75f) {
+    if (g_save_version_6611fc >= 10.75f) {
         sub_4BE980(fd, &speed_20, 4);
         sub_4BE980(fd, &type_count_24, 4);
         sub_4BE980(fd, types_28, 200);
@@ -205,35 +205,35 @@ int C_cluster_469D80::Grow_46A100(int n)
 
 // 0x46A190 — tally member unit types (+8 proto, +0x10 short) into the
 // shared 0x66CDA0 types / 0x66CE68 counts tables, then copy them in.
-extern int g_66CDA0[50];
-extern int g_66CE68[50];
+extern int g_count_types_66CDA0[50];
+extern int g_count_type_counts_66CE68[50];
 #include "ui/C_vt621200.hpp"   // folded: T46A190Proto
 #pragma intrinsic(memset)
 MATCH_FUNC(0x46A190)
 void C_cluster_469D80::CountTypes_46A190()
 {
-    memset(g_66CE68, 0, sizeof(g_66CE68));
+    memset(g_count_type_counts_66CE68, 0, sizeof(g_count_type_counts_66CE68));
     int n = 0;
     for (int i = 0; i < count_C; i++) {
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_14[i]);
         if (u) {
             int j;
             for (j = 0; j < n; j++) {
-                if (g_66CDA0[j] == u->master_08->id_10)
+                if (g_count_types_66CDA0[j] == u->master_08->id_10)
                     break;
             }
             if (j >= n) {
-                g_66CDA0[n] = u->master_08->id_10;
-                g_66CE68[n] = 1;
+                g_count_types_66CDA0[n] = u->master_08->id_10;
+                g_count_type_counts_66CE68[n] = 1;
                 n++;
                 if (n > 50)
                     break;
             } else {
-                g_66CE68[j]++;
+                g_count_type_counts_66CE68[j]++;
             }
         }
     }
-    memcpy(types_28, g_66CDA0, sizeof(types_28));
-    memcpy(type_counts_f0, g_66CE68, sizeof(type_counts_f0));
+    memcpy(types_28, g_count_types_66CDA0, sizeof(types_28));
+    memcpy(type_counts_f0, g_count_type_counts_66CE68, sizeof(type_counts_f0));
     type_count_24 = n;
 }

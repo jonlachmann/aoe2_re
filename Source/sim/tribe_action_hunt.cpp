@@ -45,12 +45,12 @@ public:
 };
 // 0x5431C0 — ctor from a saved game (file, unit): base action 0x4095A0,
 // vptr 0x6288B8, code 0x6E; the +0x44..+0x54 block depends on the data
-// version (g_6611fc). Matches only when another function is compiled before
+// version (g_save_version_6611fc). Matches only when another function is compiled before
 // it in the TU (as the first function VC6 gives the 10.53 read branch its own
 // EH epilogue): that is the class's empty destructor below, which the linker
 // folded (ICF) into the shared action-dtor jmp (cf. 0x540780 / ??_G 0x403DC0,
 // vtable slot 0), so it has no address of its own.
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 void __cdecl sub_4BE980(int file, void* buf, int len);
 class C_vt6288B8_Dtor : public T409600Action {
 public:
@@ -69,17 +69,17 @@ C_vt6288B8_5431C0::C_vt6288B8_5431C0(int file, int unit)
 {
     code_04 = 0x6e;
     sub_4BE980(file, &f40, 4);
-    if (g_6611fc >= 10.56f)
+    if (g_save_version_6611fc >= 10.56f)
         sub_4BE980(file, &f44, 4);
-    else if (g_6611fc >= 10.53f) {
+    else if (g_save_version_6611fc >= 10.53f) {
         unsigned char b;
         sub_4BE980(file, &b, 1);
         f44 = b;
-    } else if (g_6611fc >= 10.31f)
+    } else if (g_save_version_6611fc >= 10.31f)
         sub_4BE980(file, &f44, 4);
     else
         f44 = 0;
-    if (g_6611fc >= 10.53f) {
+    if (g_save_version_6611fc >= 10.53f) {
         sub_4BE980(file, &w4c, 2);
         sub_4BE980(file, &f50, 4);
         sub_4BE980(file, &f54, 4);
@@ -985,7 +985,7 @@ void TRIBE_Action_Hunt::SetTarget_544AB0(RGE_Action_Object* t)
 
 // 0x544AE0 — gather up to 16 connected objects of type 0x252 (same owner,
 // state 2, idle, slot +0x13C == -1) visible within 3 tiles, recursively,
-// telling each one about `origin` (slot +0xA8). Ids go to g_740994[g_7409D4].
+// telling each one about `origin` (slot +0xA8). Ids go to g_hunt_ids_740994[g_hunt_count_7409D4].
 #ifndef MATCHED_NATIVE
 #include "types/game/M401930.h"
 class T544AE0Unit;
@@ -1024,12 +1024,12 @@ public:
     char pad_44[4];
     unsigned char state_48;       // +0x48
 };
-extern int g_7409D4;
-extern int g_740994[16];
+extern int g_hunt_count_7409D4;
+extern int g_hunt_ids_740994[16];
 static inline int Seen_544AE0(int id)
 {
-    for (int n = 0; n < g_7409D4; n++)
-        if (id == g_740994[n])
+    for (int n = 0; n < g_hunt_count_7409D4; n++)
+        if (id == g_hunt_ids_740994[n])
             return 1;
     return 0;
 }
@@ -1037,11 +1037,11 @@ MATCH_FUNC(0x544AE0)
 void TRIBE_Action_Hunt::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
 {
     if (u == (T544AE0Unit*)target_10)
-        g_7409D4 = 0;
+        g_hunt_count_7409D4 = 0;
     else
         u->Notify_A8(origin, origin->x_38, origin->y_3c, origin->z_40);
-    g_740994[g_7409D4++] = u->id_04;
-    if (g_7409D4 >= 16)
+    g_hunt_ids_740994[g_hunt_count_7409D4++] = u->id_04;
+    if (g_hunt_count_7409D4 >= 16)
         return;
     int x = (int)u->x_38;
     int x1 = x + 3;
@@ -1073,7 +1073,7 @@ void TRIBE_Action_Hunt::Collect_544AE0(T544AE0Unit* u, T544AE0Unit* origin)
                     if (Seen_544AE0(o->id_04))
                         continue;
                     Collect_544AE0(o, origin);
-                    if (g_7409D4 >= 16)
+                    if (g_hunt_count_7409D4 >= 16)
                         return;
                 }
             }

@@ -1,7 +1,7 @@
 // TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
 #include "Function.hpp"
-#include "engine-late/C_view.hpp"   // ViewHitOut, g_771f08
+#include "engine-late/C_view.hpp"   // ViewHitOut, g_view_hits_771f08
 #include "crt/crt_callees.hpp"
 #include "C_vt62D080.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -228,10 +228,10 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
 #include "engine-late/E5E1Unit.hpp"   // E5E1Unit
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
-extern int g_65e578;              // last clicked object id
-extern int g_772240;              // last click x
-extern int g_772244;              // last click y
-extern unsigned long g_77223c;    // last click time
+extern int g_last_clicked_id_65e578;              // last clicked object id
+extern int g_last_click_x_772240;              // last click x
+extern int g_last_click_y_772244;              // last click y
+extern unsigned long g_last_click_time_77223c;    // last click time
 #endif
 
 #include "engine-late/E5E1Task.hpp"   // E5E1Task

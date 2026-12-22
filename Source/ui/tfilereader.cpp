@@ -138,7 +138,7 @@ char TFileReader::Read_4BEEB0(void* buf, int n)
 // find-data block, then FindClose)? A miss runs the empty debug hook 0x4378C0.
 #include "crt/win32_imports.hpp"
 typedef void (__cdecl *Log0_4BEF00)();
-extern char g_73fcd8[];
+extern char g_find_data_73fcd8[];
 MATCH_FUNC(0x4BEF00)
 char __cdecl sub_4BEF00(char* path)
 {
@@ -147,7 +147,7 @@ char __cdecl sub_4BEF00(char* path)
         return 0;
     if (*path == 0)
         return 0;
-    void* h = FindFirstFileA(path, g_73fcd8);
+    void* h = FindFirstFileA(path, g_find_data_73fcd8);
     if (h != (void*)-1 && FindClose(h))
         ok = 1;
     else

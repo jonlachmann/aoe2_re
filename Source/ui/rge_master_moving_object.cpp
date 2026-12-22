@@ -13,7 +13,7 @@
 // Genie master object-type record loaders (DAT unit-type chain), cluster
 // C_cluster_473C10. Each derived Load_ calls its base loader, then sets the
 // type byte (+4) and reads its own fields from fd via sub_4BE980; fields are
-// gated on the data version float g_6611fc. Type 20 = 0x4749E0, type 10 =
+// gated on the data version float g_save_version_6611fc. Type 20 = 0x4749E0, type 10 =
 // 0x4781E0 (S4781E0, below). Callers: load ctors 0x474D10 / 0x476D20 /
 // 0x597CE0.
 
@@ -28,7 +28,7 @@ typedef int (__cdecl* TMasterScan18)(void* f, char* fmt, short*, short*, short*,
                                      float*, float*, float*, short*, float*, float*);
 typedef int (__cdecl* TMasterScan6)(void* f, char* fmt, short*, short*, short*, short*, short*, float*);
 #include "matched_mem.h"
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
 
@@ -261,7 +261,7 @@ extern float g_flt_1_61c598;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
 #include "ui/rge_master_action_object_shared2.hpp"   // T47AC40List
-extern T47AC40List* g_7407b0;
+extern T47AC40List* g_draw_list_7407b0;
 
 extern double g_dbl_0_61c690;
 extern double g_dbl_1_61c948;
@@ -389,7 +389,7 @@ int RGE_Master_Moving_Object::Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound**
     sub_4BE980(fd, &old_move_algorithm_E0, 1);
     walk_graphic_C8 = a >= 0 ? tbl2[a] : 0;
     run_graphic_CC = b >= 0 ? tbl2[b] : 0;
-    if (g_6611fc >= 10.28f) {
+    if (g_save_version_6611fc >= 10.28f) {
         sub_4BE980(fd, &turn_radius_E4, 4);
         sub_4BE980(fd, &turn_radius_speed_E8, 4);
         sub_4BE980(fd, &max_yaw_moving_EC, 4);

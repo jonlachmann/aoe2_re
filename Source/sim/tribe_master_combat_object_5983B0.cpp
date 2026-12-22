@@ -34,7 +34,7 @@ public:
 // 0x5981A0 — table-load: base load 0x475720, then copy the combat block from
 // the template tbl[+0x12] when present, then read the entries, +0x17E, +0x194
 // and (version >= 11.49) the byte +0x198.
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x598700 — slot +0x10, the scaled counterpart of 5985E0: multiply the
 // selected combat entry by v, add the 0.5 rounding constant g_flt_0_5_61C588 and

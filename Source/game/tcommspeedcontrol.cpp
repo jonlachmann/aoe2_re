@@ -699,7 +699,7 @@ int TCommSpeedControl::AdjustSpeed_438C50(int* a1, int* a2, int a3)
 MATCH_FUNC(0x438EB0)
 void C_cluster_438ED0::M_438EB0(int a1)
 {
-    sub_4378C0_3(g_669558, g_str_speed_set_v1_d_6510D0, a1);
+    sub_4378C0_3(g_debug_log_669558, g_str_speed_set_v1_d_6510D0, a1);
 }
 
 MATCH_FUNC(0x438ED0)

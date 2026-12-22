@@ -23,7 +23,7 @@ extern void sub_409630();
 #include "sim/C_vt627094.hpp"   // folded: T406330Data, U_409BD0
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 // The move-to actor as the load ctor 0x401000 sees it: its master record and 0x529B60.
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
@@ -145,7 +145,7 @@ class D61C524 { public: virtual void Delete(int flags); };
 extern char g_vt_61D2C0f;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_flt_9_92_61c718;
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 // Nested lookup behind the +0x08 unit: unit->field_08->field_f8->field_04[idx].
 class W409600C {
 public:
@@ -320,7 +320,7 @@ int RGE_Action::Load_409660(int fd, int a2)
     sub_4BE980(fd, &this->targetY_24, 4);
     sub_4BE980(fd, &this->targetZ_28, 4);
     sub_4BE980(fd, &this->timer_2C, 4);
-    if (g_6611fc >= g_flt_9_92_61c718)
+    if (g_save_version_6611fc >= g_flt_9_92_61c718)
         sub_4BE980(fd, &this->field_3d, 1);
     else
         this->field_3d = 0;

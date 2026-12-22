@@ -107,8 +107,8 @@ extern int __stdcall sub_5ED9D6(int hwnd, int himc);        // ImmAssociateConte
 extern int __stdcall sub_5ED9DC(int himc, int open);        // ImmSetOpenStatus
 extern void __stdcall sub_4B3550(void* a1, int a2, int a3, int a4);
 extern int g_73E344;
-extern int g_73E348;
-extern int g_73E34C;
+extern int g_edit_in_wndproc_73E348;
+extern int g_edit_char_filtered_73E34C;
 
 // sub_4B3830 (VA 0x4B3830) - member: stores three args at +0x168, +360, +364.
 
@@ -141,7 +141,7 @@ extern int g_73E34C;
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_664508;
-extern int g_73E348;
+extern int g_edit_in_wndproc_73E348;
 
 #endif  // MATCHED_NATIVE
 
@@ -165,7 +165,7 @@ extern int g_73E348;
 // case 4/5 jumps into case 6's '|' test) but keeps four in-switch beep/return-0
 // copies unmerged. A single `accept:` label there (117) cross-jumps those beeps;
 // an inline Beep0() helper for them: identical code (63).
-extern int g_73E34C;
+extern int g_edit_char_filtered_73E34C;
 extern char s_10_653700[];                                  // "10"
 #endif  // MATCHED_NATIVE
 
@@ -190,7 +190,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, uns
 // ---- from Source/ui/C_pnl_inp.cpp
 #include "C_pnl_inp.hpp"
 
-extern unsigned char g_73e355;
+extern unsigned char g_str_empty_73e355;
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -213,7 +213,7 @@ extern char s_10_653700[];                                  // "10"
 // 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
 // the shared 0x73E358 buffer, or a heap buffer of twice the length when that
 // would not fit, and hand the result plus its style-run list to slot +0xFC.
-extern char g_73E358[];
+extern char g_markup_buf_73E358[];
 
 #include "types/sim/T59C600Tech.h"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -230,8 +230,8 @@ typedef int (__cdecl *Sprintf1_4BAFB0)(char* dst, const char* fmt, int v);
 
 #include "ui/C_cluster_4BAE20.hpp"
 
-extern int g_73F360;
-extern int g_73F35C;
+extern int g_wrap_time_sum_73F360;
+extern int g_wrap_time_73F35C;
 
 #define I32(o) (*(int*)((char*)this + o))
 
@@ -522,12 +522,12 @@ void TEditPanel::Focus_4B3330(int on)
     }
     if (hwnd_f8 && have_focus_78 && !had && field_14c)
         g_iat_SendMessageA_61C2F4(hwnd_f8, 0xB1, 0, -1);
-    if (!g_73E348 && hwnd_f8 && !have_focus_78 && !field_108) {
+    if (!g_edit_in_wndproc_73E348 && hwnd_f8 && !have_focus_78 && !field_108) {
         g_iat_ShowWindow_61C2FC(hwnd_f8, 0);
         field_108 = 1;
     }
     if (have_focus_78) {
-        g_73E34C = 0;
+        g_edit_char_filtered_73E34C = 0;
         parent_40->Notify_C4(this, 3, 0, 0);
     } else
         parent_40->Notify_C4(this, 4, 0, 0);
@@ -732,9 +732,9 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
                     int alt = GetKeyState(0x12) < 0;
                     int ctrl = GetKeyState(0x11) < 0;
                     int shift = GetKeyState(0x10) < 0;
-                    g_73E348 = 1;
+                    g_edit_in_wndproc_73E348 = 1;
                     Key_58(9, lparam, alt, ctrl, shift);
-                    g_73E348 = 0;
+                    g_edit_in_wndproc_73E348 = 0;
                     return 0;
                 }
                 if (wparam == 0xd)
@@ -847,9 +847,9 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 WIP_FUNC(0x4B3DB0)
 int TEditPanel::FilterChar_4B3DB0(int ch)
 {
-    if (g_73E34C)
+    if (g_edit_char_filtered_73E34C)
     {
-        g_73E34C = 0;
+        g_edit_char_filtered_73E34C = 0;
         return 0;
     }
     if (ch == 9)
@@ -866,7 +866,7 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
         goto reject;
     if (!field_150 && textLen_104 >= maxLen_fc - 2 && IsDBCSLeadByte(ch))
     {
-        g_73E34C = 1;
+        g_edit_char_filtered_73E34C = 1;
         MessageBeep(0xffffffff);
         return 0;
     }

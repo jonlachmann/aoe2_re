@@ -602,14 +602,14 @@ void TRIBE_Command::DoExplore_58BA00(T62AAE0XIds* c)
 // +0x78, 4 set the game's +0x9DC, 5 player 0x4AD420 (+0x16C6 table), 6
 // world 0x5CD1C0, 8 sync error (temp screen + save "syncerr%d.gam"), 9
 // player +0x1BFC and cancel its type-0x50 units' +0x1EE (notify 0x7D), 10
-// player 0x5A3810(3, g_62aadc), 11 player AI settings (+0x16C4.. by +4).
+// player 0x5A3810(3, g_flt_400_62aadc), 11 player AI settings (+0x16C4.. by +4).
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_cluster_49F630.hpp"
 #include "game/C_global_66451C.hpp"
 #include "ui/C_vt622368.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // C_TribeWorld
-extern int g_62aadc;
+extern int g_flt_400_62aadc;
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
 class T58BA90Screen {
 public:
@@ -701,7 +701,7 @@ void TRIBE_Command::DoGame_58BA90(T62AAE0Cmd67* c)
         break;
     }
     case 10:
-        ((TRIBE_Player*)((RGE_Game_World*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_62aadc);
+        ((TRIBE_Player*)((RGE_Game_World*)world_4)->players_4c[c->a])->Sub_5A3810(3, *(float*)&g_flt_400_62aadc);
         ((TRIBE_Player*)((RGE_Game_World*)world_4)->players_4c[c->a])->Reveal_5A3F60();
         break;
     case 11: {
@@ -894,9 +894,9 @@ void TRIBE_Command::DoWork_58C3C0(unsigned char* c)
 
 #include "sim/T62AAE0XGroup.hpp"   // T62AAE0XGroup
 #include "game/C_cluster_43EB70.hpp"   // T43EB70 unit-grouping helper, T6670AC
-extern T43EB70 g_665660;          // unit grouping helper
-extern T6670AC g_6670ac;
-extern int g_669554;              // group order stamp
+extern T43EB70 g_unit_grouper_665660;          // unit grouping helper
+extern T6670AC g_order_group_ids_6670ac;
+extern int g_group_order_stamp_669554;              // group order stamp
 class T62AAE0XAct548220 { public: T62AAE0XAct548220(T62AAE0XObj* o, int a); char pad[0x48]; };
 class T62AAE0XAct54C060 { public: T62AAE0XAct54C060(T62AAE0XObj* o, T62AAE0XObj* t, float x, float y, int a); char pad[0x4c]; };
 class T62AAE0XAct544D80 { public: T62AAE0XAct544D80(T62AAE0XObj* o, int a); char pad[0x44]; };
@@ -940,12 +940,12 @@ go:
     if (PI(4) != -1)
         target = world_4x->Get_5EA420(PI(4));
     if (PB(8) == 5 && target) {
-        g_6670ac.count = 0;
-        g_665660.Build_43ECC0((int*)(c + 0x18), n, target, target->x_38, target->y_3c, 0);
+        g_order_group_ids_6670ac.count = 0;
+        g_unit_grouper_665660.Build_43ECC0((int*)(c + 0x18), n, target, target->x_38, target->y_3c, 0);
         int i;
-        for (i = 0; i < g_665660.groupCount_A8; i++) {
-            int* gids = g_665660.Ids_43EC20(i);
-            int gcnt = g_665660.Count_43EC00(i);
+        for (i = 0; i < g_unit_grouper_665660.groupCount_A8; i++) {
+            int* gids = g_unit_grouper_665660.Ids_43EC20(i);
+            int gcnt = g_unit_grouper_665660.Count_43EC00(i);
             if (gids == 0 || gcnt <= 0)
                 continue;
             T62AAE0XGroup* g;
@@ -961,27 +961,27 @@ go:
             if (g == 0)
                 continue;
             if (g->Reset_94(1) == 1) {
-                g->field_c8 = g_665660.field_00;
+                g->field_c8 = g_unit_grouper_665660.field_00;
                 for (int k = 0; k < gcnt; k++)
                     g->Add_46BCE0(gids[k], -1);
                 g->Refresh_46CE10(0);
                 g->GoNearest_46D390();
             }
-            if (g_6670ac.count < 40) {
-                g_6670ac.ids[g_6670ac.count] = g->id_c4;
-                g_6670ac.count++;
+            if (g_order_group_ids_6670ac.count < 40) {
+                g_order_group_ids_6670ac.ids[g_order_group_ids_6670ac.count] = g->id_c4;
+                g_order_group_ids_6670ac.count++;
             }
-            g->stamp_e0 = g_669554;
+            g->stamp_e0 = g_group_order_stamp_669554;
             g->Order_46E6D0(0x2713, target, target->x_38, target->y_3c, 0);
         }
-        for (i = 0; i < g_6670ac.count; i++) {
-            T62AAE0XGroup* g = world_4x->Group_5EB0F0(g_6670ac.ids[i]);
+        for (i = 0; i < g_order_group_ids_6670ac.count; i++) {
+            T62AAE0XGroup* g = world_4x->Group_5EB0F0(g_order_group_ids_6670ac.ids[i]);
             if (g)
-                g->Link_46B1B0(g_6670ac.ids, g_6670ac.count);
+                g->Link_46B1B0(g_order_group_ids_6670ac.ids, g_order_group_ids_6670ac.count);
         }
-        g_669554++;
-        for (int j = 0; j < g_665660.unitCount_04; j++) {
-            T62AAE0XObj* u = world_4x->Get_5EA420(g_665660.Unit_43EBB0(j));
+        g_group_order_stamp_669554++;
+        for (int j = 0; j < g_unit_grouper_665660.unitCount_04; j++) {
+            T62AAE0XObj* u = world_4x->Get_5EA420(g_unit_grouper_665660.Unit_43EBB0(j));
             if (u == 0)
                 continue;
             if (u->group_78 != -1) {
@@ -1854,7 +1854,7 @@ void TRIBE_Command::SendSpies_58DFD0(short a)
     p->sub = 0xa;
 #ifndef MATCHED_NATIVE
     if (Submit_43D4A0(p, 0x10, a))
-        world_4x->players_4c[a]->Add_5A3760(3, g_62aadc);
+        world_4x->players_4c[a]->Add_5A3760(3, g_flt_400_62aadc);
 #else
     Submit_43D4A0(p, 0x10, a);
 #endif

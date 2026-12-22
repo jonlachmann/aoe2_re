@@ -7,7 +7,7 @@
 // TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
 #include "Function.hpp"
-#include "engine-late/C_view.hpp"   // ViewHitOut, g_771f08
+#include "engine-late/C_view.hpp"   // ViewHitOut, g_view_hits_771f08
 #include "crt/crt_callees.hpp"
 #include "C_vt62D080.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -258,10 +258,10 @@ static inline unsigned char Level_5E1070(T5E10Unit* u)
 #include "engine-late/E5E1Unit.hpp"   // E5E1Unit
 #ifndef MATCHED_NATIVE
 extern "C" int __cdecl abs(int v);
-extern int g_65e578;              // last clicked object id
-extern int g_772240;              // last click x
-extern int g_772244;              // last click y
-extern unsigned long g_77223c;    // last click time
+extern int g_last_clicked_id_65e578;              // last clicked object id
+extern int g_last_click_x_772240;              // last click x
+extern int g_last_click_y_772244;              // last click y
+extern unsigned long g_last_click_time_77223c;    // last click time
 #endif
 
 // 0x5E1F30 — base of slot +0x130: the object under (x, y) that the actor (or
@@ -305,13 +305,13 @@ extern "C" char* __cdecl strcpy(char*, const char*);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 
 // 0x5D1F50 — RGE_View constructor: panel-base ctor 0x4A0270 (EH-protected),
-// vtable 0x62CC3C, clear the view state (scroll mirrored to g_77221c/g_772220,
+// vtable 0x62CC3C, clear the view state (scroll mirrored to g_scroll_x_77221c/g_scroll_y_772220,
 // last cursor -9999.0f, rect -1 via 0x5D40F0), 8-entry +0x36C table
 // (calloc 8 x 0x14), clear the hit/level tables. Written as a real ctor whose
 // clears sit in an inline Mid ctor (so the EH state store lands late).
 #ifndef MATCHED_NATIVE
-extern int g_77221c;
-extern int g_772220;
+extern int g_scroll_x_77221c;
+extern int g_scroll_y_772220;
 #endif
 
 // 0x5D2230 — RGE_View destructor (vtable 0x62CC3C): release the water shape,
@@ -321,8 +321,8 @@ extern int g_772220;
 // panel-base cleanup 0x4A03B0 (called explicitly, then again as the automatic
 // base dtor). Shadow classes give the automatic vptr store + EH frame.
 #ifndef MATCHED_NATIVE
-extern int g_772238;
-extern unsigned char** g_771600;
+extern int g_remap_dirty_772238;
+extern unsigned char** g_icm_tables_771600;
 
 #endif
 
@@ -334,7 +334,7 @@ extern unsigned char** g_771600;
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 
 // 0x5D28D0 — load the terrain blend data files through a 0x4BEC90 reader:
-// VIEW_ICM (9 remap tables, published as g_771600), STEMPLET (17 templates,
+// VIEW_ICM (9 remap tables, published as g_icm_tables_771600), STEMPLET (17 templates,
 // offsets +0x14/+0x18 relocated), FilterMaps, LightMaps, PatternMasks,
 // blendomatic (4 modes: size, bit table, 31 optional tiles) and LoqMaps
 // (length-prefixed, 0 = none); then the diamond row widths, the edge tables
@@ -345,8 +345,8 @@ extern int __cdecl sub_5FDCD4(char* path, int flags);
 // (Separate per-loop counters + the v/tmp row loop fixed the f=edi/i=ebp roles
 // and the 25-step down-counter.)
 #include "ui/C_cluster_4BEC90.hpp"
-extern int g_772238;
-extern unsigned char** g_771600;
+extern int g_remap_dirty_772238;
+extern unsigned char** g_icm_tables_771600;
 
 // 0x5D3170 — blend two terrain tiles into dst frame df: per diamond row, take
 // tile b's pixel where the blend-mode bit mask (+0x550 mode .bits) shares a
@@ -371,11 +371,11 @@ extern unsigned char** g_771600;
 // (accessor sweep: the row-start loads then schedule as the original's, 10 -> 0).
 static inline char* Slp_5D3170(TShape* e) { return e->slp_0c; }
 
-extern int g_66c1b0[];
+extern int g_pal_rgb_66c1b0[];
 
-extern unsigned char g_771604[];
-extern int g_66bdb0[];
-extern unsigned char* g_772230;
+extern unsigned char g_icm_palette_771604[];
+extern int g_pal_rgb555_66bdb0[];
+extern unsigned char* g_elev_remap_772230;
 
 // 0x5D45E0 — run the next queued scroll blit (0x5D42B0) on the render
 // area's DirectDraw surface (BltFast onto itself, DDBLTFAST_WAIT) unless
@@ -398,12 +398,12 @@ extern unsigned char* g_772230;
 struct ViewSurface;
 #include "engine-late/tribe_main_view_view_shared.hpp"   // ViewSurfaceVt, ViewSurface, ViewNb, ViewHOff
 
-extern int g_77222c;
-extern int g_772228;
+extern int g_terrain_draw_count_77222c;
+extern int g_view_draw_count_772228;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern int g_77221c;
-extern int g_772220;
+extern int g_scroll_x_77221c;
+extern int g_scroll_y_772220;
 
 // 0x5D5210 — placement preview of the master object g_game_6645c4+0x424 at the
 // tile under the mouse. A wall (class 0x27) outside the editor (mode 7) counts
@@ -442,22 +442,22 @@ static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p
 
 // 0x5D8650 — draw a draw-list outline node into `da` (0x460FC0 lines): 1 four-
 // point outline, 2 the two-colour hatched box (+0x3A/+0x3E enable the halves),
-// 4 a rectangle in g_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
+// 4 a rectangle in g_color_frame_65e3c4, 5 one line, 6 an octagon, 7/8 an open/closed
 // polyline of +0x2D points (x[8] then y[8]). Twin of the clip-span pass 0x5D8340.
-extern unsigned char g_65e3c4;
-extern int g_65e3c8;
+extern unsigned char g_color_frame_65e3c4;
+extern int g_color_fill_65e3c8;
 
 // 0x5D8990 — fog/explored edge shape of tile (c, r): one bit per 8-neighbour
-// whose g_77227c[row][col] lacks `mask` (0x80 N/up row, 0x40 right, 0x20 down
+// whose g_vis_rows_77227c[row][col] lacks `mask` (0x80 N/up row, 0x40 right, 0x20 down
 // row, 0x10 left, 8/4/2/1 diagonals); off-map neighbours count when `edge`.
 // Interior tiles take a straight-line fast path. Returns the shape index from
 // the byte table at +0x1B4.
 #include "globals.hpp"
 
-extern ViewNb g_65e4d8[8];
-extern int g_65e474[][5];
-extern ViewHOff g_65e3ec[];
-extern int g_772208;
+extern ViewNb g_terrain_neighbours_65e4d8[8];
+extern int g_terrain_blend_table_65e474[][5];
+extern ViewHOff g_terrain_height_offsets_65e3ec[];
+extern int g_sed_cycle_772208;
 
 // 0x5D9410 — draw one shape frame at (x, y). Flag 0x10: hotspot-adjusted
 // draw under the 0x28 tint; else optional 0x20 / 0x80 tints, then the +0x190
@@ -1188,7 +1188,7 @@ int TRIBE_Main_View::Slot40_5DFF50(int x, int y, int c, int d)
             }
             short m0[2];
             short m1;
-            if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_6542c0) {
+            if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_commands_enabled_6542c0) {
                 Clamp_5E2690(&pick.x);
                 player_10c->Goto_dc(pick.x, pick.y, 1.0f);
                 Mark_5E2760(0xb92, pick.x, pick.y, 0, 0, 0);
@@ -1289,7 +1289,7 @@ int TRIBE_Main_View::Slot45_5E0C90(int x, int y, int ctrl, int shift)
             }
             short m0[2];
             short m1;
-            if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_6542c0 &&
+            if (player_10c->Mouse_a8(&m0[0], &m1, -1, -1, -1, -1, 0, 0) && g_commands_enabled_6542c0 &&
                 Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                 Clamp_5E2690(&pick.x);
                 player_10c->Goto_dc(pick.x, pick.y, 1.0f);
@@ -1376,7 +1376,7 @@ unsigned char TRIBE_Main_View::Click_5E1070(int x, int y, int notify)
     char sel = 1;
     int id = -1;
     E5E2Pick pick;
-    if (!g_6542c0)
+    if (!g_commands_enabled_6542c0)
         return 0;
     if (Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) != 0x33)
         return 0;
@@ -1494,7 +1494,7 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
     int out;
     E5E2Pick pick;
     ClearMarks_5E2850();
-    if (!g_6542c0)
+    if (!g_commands_enabled_6542c0)
         return 0;
     list = 0;
     if (!player_10c->Mouse_a8((short*)&list, &count, -1, -1, -1, -1, 0, 0))
@@ -1502,9 +1502,9 @@ int TRIBE_Main_View::Order_5E1470(int x, int y, int a3, int a4, int a5)
     if (g_game_6645c4->field_1C90)
         a5 = 1;
     E5E2Obj* o = Find_130(x, y, &out, a4, 0, 0, 0, a5);
-    if (o || (g_65e578 != -1 && abs(g_772240 - x) < 20 && abs(g_772244 - y) < 20 &&
-              timeGetTime() - g_77223c <= 300 &&
-              (o = ((E5E2Obj*)table_108->GetObject_5EA420(g_65e578))) != 0 && ((E5E1Unit*)o)->Ok_d4())) {
+    if (o || (g_last_clicked_id_65e578 != -1 && abs(g_last_click_x_772240 - x) < 20 && abs(g_last_click_y_772244 - y) < 20 &&
+              timeGetTime() - g_last_click_time_77223c <= 300 &&
+              (o = ((E5E2Obj*)table_108->GetObject_5EA420(g_last_clicked_id_65e578))) != 0 && ((E5E1Unit*)o)->Ok_d4())) {
         if (out) {
             for (int k = 0; k < player_10c->nsel_24c; k++) {
                 E5E1Unit* s = (E5E1Unit*)player_10c->sels_1a8[k];
@@ -1657,23 +1657,23 @@ char RGE_View::Pick_5E1A50(unsigned char mode, unsigned char level, int x, int y
         return 0x32;
 
     for (i = 0; i < count; i++) {
-        if (g_771f08[i].id >= 0) {
-            obj = this->table_108->objs[g_771f08[i].id];
+        if (g_view_hits_771f08[i].id >= 0) {
+            obj = this->table_108->objs[g_view_hits_771f08[i].id];
             if (obj != 0 && obj->f8->type_04 == 0x50 && obj->f1c4 != 0)
-                g_771f08[i].id = obj->f1c4->id_04;
+                g_view_hits_771f08[i].id = obj->f1c4->id_04;
         }
     }
 
     j = 0;
     k = count - 1;
     for (i = count - 1; i >= 0; i--) {
-        if (g_771f08[i].id >= 0 &&
-            (obj = this->table_108->objs[g_771f08[j].id]) != 0 &&
+        if (g_view_hits_771f08[i].id >= 0 &&
+            (obj = this->table_108->objs[g_view_hits_771f08[j].id]) != 0 &&
             obj->f8->cls_16 == 0xf) {
-            memcpy(&list[j], &g_771f08[i], sizeof(ViewPick));
+            memcpy(&list[j], &g_view_hits_771f08[i], sizeof(ViewPick));
             j++;
         } else {
-            memcpy(&list[k], &g_771f08[i], sizeof(ViewPick));
+            memcpy(&list[k], &g_view_hits_771f08[i], sizeof(ViewPick));
             k--;
         }
     }
@@ -1776,11 +1776,11 @@ E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int sco
     int back = n - 1;
     for (i = n - 1; i >= 0; i--) {
         E5E2Obj* o;
-        if (g_771f08[i].id >= 0 && (o = table_108->ids_ac[g_771f08[front].id]) != 0 &&
+        if (g_view_hits_771f08[i].id >= 0 && (o = table_108->ids_ac[g_view_hits_771f08[front].id]) != 0 &&
             o->kind_8->id_16 == 0xf)
-            *(E5E1Hit20*)&recs[front++] = *(E5E1Hit20*)&g_771f08[i];
+            *(E5E1Hit20*)&recs[front++] = *(E5E1Hit20*)&g_view_hits_771f08[i];
         else
-            *(E5E1Hit20*)&recs[back--] = *(E5E1Hit20*)&g_771f08[i];
+            *(E5E1Hit20*)&recs[back--] = *(E5E1Hit20*)&g_view_hits_771f08[i];
     }
     if (kind)
         count = 1;
@@ -1861,7 +1861,7 @@ int TRIBE_Main_View::Cmd_5E2370(int x, int y)
     short mx[2];
     short my[2];
     E5E2Pick pick;
-    if (g_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
+    if (g_commands_enabled_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
         int r = 0;
         if (Pick_5E1A50(0x2a, 1, x, y, &pick, 0, 1) != 0x32) {
             Clamp_5E2690(&pick.x);
@@ -1889,7 +1889,7 @@ int TRIBE_Main_View::Cmd_5E2450(int x, int y, int a3)
     short my[2];
     int out;
     E5E2Pick pick;
-    if (g_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
+    if (g_commands_enabled_6542c0 && player_10c->Mouse_a8(&my[0], &mx[1], -1, -1, -1, -1, 0, 0)) {
         E5E2Obj* o = Find_130(x, y, &out, -1, 0, 0, 0, a3);
         if (o) {
             int r = player_10c->Cmd_b8(o, o->x_38, o->y_3c);

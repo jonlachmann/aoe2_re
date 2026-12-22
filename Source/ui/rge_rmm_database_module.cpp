@@ -438,7 +438,7 @@ struct T4C1560Rec {
     int x_14;                     // +0x14
     int y_18;                     // +0x18
 };
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef void (__cdecl* Log4C1560_2)(int, char*);
 typedef void (__cdecl* Log4C1560_3)(int, char*, int);
 typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
@@ -452,7 +452,7 @@ typedef void (__cdecl* Log4C1560_5)(int, char*, int, int, int);
 MATCH_FUNC(0x4C1560)
 void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count, S6237E0MapLand* rec)
 {
-    ((Log4C1560_3)sub_4378C0)(g_669558, "********Random Map calc land start, rand: %d", rand_5FCA45());
+    ((Log4C1560_3)sub_4378C0)(g_debug_log_669558, "********Random Map calc land start, rand: %d", rand_5FCA45());
     float d = (right_14 - border * 2) / sqrt((double)count);
     if (count > 3 && count < 7)
         d *= 0.9f;
@@ -477,7 +477,7 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
     int i, j, x, y;
     switch (rec->b_11) {
     case 2:
-        ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point3) ");
+        ((Log4C1560_2)sub_4378C0)(g_debug_log_669558, "********Random Map calc land end (point3) ");
         for (i = first; i < first + count; i++) {
             int bad;
             do {
@@ -497,7 +497,7 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
                         if (j == i - 1) {
                             land_44[j].y_0c = y;
                             land_44[j].x_08 = x;
-                            ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", j, x, y);
+                            ((Log4C1560_5)sub_4378C0)(g_debug_log_669558, "********Random Map calc land xy player %d (%d, %d)", j, x, y);
                         }
                         bad = 1;
                         break;
@@ -506,25 +506,25 @@ void RGE_RMM_Database_Module::CalcLands_4C1560(int first, int border, int count,
             } while (bad);
             land_44[i].x_08 = x;
             land_44[i].y_0c = y;
-            ((Log4C1560_5)sub_4378C0)(g_669558, "********Random Map calc land xy player %d (%d, %d)", i, x, y);
+            ((Log4C1560_5)sub_4378C0)(g_debug_log_669558, "********Random Map calc land xy player %d (%d, %d)", i, x, y);
         }
         break;
     case 1:
-        ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point2) ");
+        ((Log4C1560_2)sub_4378C0)(g_debug_log_669558, "********Random Map calc land end (point2) ");
         for (i = first; i < first + count; i++) {
             land_44[i].x_08 = rec->f_14;
             land_44[i].y_0c = rec->f_18;
         }
         break;
     case 0:
-        ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end (point1) ");
+        ((Log4C1560_2)sub_4378C0)(g_debug_log_669558, "********Random Map calc land end (point1) ");
         for (i = first; i < first + count; i++) {
             land_44[i].x_08 = rand_5FCA45() * (right_14 - border * 2) / 32767 + border;
             land_44[i].y_0c = rand_5FCA45() * (h_18 - border * 2) / 32767 + border;
         }
         break;
     }
-    ((Log4C1560_2)sub_4378C0)(g_669558, "********Random Map calc land end, rand:");
+    ((Log4C1560_2)sub_4378C0)(g_debug_log_669558, "********Random Map calc land end, rand:");
 }
 #pragma function(sqrt)
 

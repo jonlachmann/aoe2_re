@@ -61,7 +61,7 @@ void RGE_Active_Sprite_List::Load_41A480(int fd, int a2)
 // local view kept: the sprite load ctors need real C++ ctors for the new EH states.
 class S41A4E0Plain { public: S41A4E0Plain(int fd, int a2); char pad_00[0x18]; };
 class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A4E0)
 char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
@@ -75,7 +75,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
         n = (N41AAC0*)calloc_5F8FF0(0xc, 1);
         n->obj_0 = (T41AAC0*)new S41A4E0Plain(fd, a2);
         n->next_8 = list_4;
-        if (g_6611fc >= 9.23)
+        if (g_save_version_6611fc >= 9.23)
         {
             sub_4BE980(fd, &n->group_4, 1);
             sub_4BE980(fd, &n->flags_5, 1);
@@ -87,7 +87,7 @@ char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
         n = (N41AAC0*)calloc_5F8FF0(0xc, 1);
         n->obj_0 = (T41AAC0*)new S41A4E0Anim(fd, a2);
         n->next_8 = list_4;
-        if (g_6611fc >= 9.23)
+        if (g_save_version_6611fc >= 9.23)
         {
             sub_4BE980(fd, &n->group_4, 1);
             sub_4BE980(fd, &n->flags_5, 1);

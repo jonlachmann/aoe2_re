@@ -17,15 +17,15 @@
 
 // sub_54F160 (VA 0x54F160, 0x11 bytes) - cdecl: stores the arg at
 // [global 0x7409E4 + 0x104].
-extern char* g_7409E4;
-extern char* g_7409E0;
+extern char* g_ai_build_7409E4;
+extern char* g_ai_tactical_7409E0;
 class TAIRuleEngine;
 extern TAIRuleEngine* g_ai_rule_engine_7409f0;   // the rule engine (app/C_cluster_40F0C0.hpp)
 #include "globals.hpp"
-extern char* g_7409E8;
+extern char* g_ai_build_list_7409E8;
 
-// AI rule globals as typed views (g_7409E4 = AI build/strategy object,
-// g_player_7409ec = the AI player, g_7409E8 = AI build list).
+// AI rule globals as typed views (g_ai_build_7409E4 = AI build/strategy object,
+// g_player_7409ec = the AI player, g_ai_build_list_7409E8 = AI build list).
 #define T7409_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class T7409E4Ai {
@@ -66,7 +66,7 @@ public:
     void Add_550870(int id, int a2);
 };
 // Views for the 0x54E010..0x54ED50 rule actions.
-extern char g_7409F8[];               // 256-byte chat string buffer
+extern char g_ai_chat_buf_7409F8[];               // 256-byte chat string buffer
 class T5628D0Slot {
 public:
     char pad_00[4];
@@ -106,7 +106,7 @@ extern void __cdecl sub_54E9D0(int a, int b);
 // group expander; 101..111 map to the 0x740B00 table (valid only for the
 // current 0x40E2A0 value).
 struct T740B00Rec { int value; int key; };
-extern T740B00Rec g_740B00[11];
+extern T740B00Rec g_ai_string_table_740B00[11];
 extern void __cdecl sub_54D2C0(int id, void (__cdecl* fn)(int, int), int kind);
 struct T7409E4Goal { int f0; int f1; int f2; int f3; };
 class T7409E4Goals {
@@ -117,7 +117,7 @@ public:
 
 // 0x54DE00 — AI rule action: clear player id's bit in the AI player's
 // 256-entry flag row (index v, 1..256). Ids expand as in 0x54EBD0.
-extern unsigned char g_740E58[][0x100];
+extern unsigned char g_ai_signal_bits_740E58[][0x100];
 
 // 0x54ED50 — AI rule action: when the player owns at least one id, select a
 // unit of type id (or of its 0x5606C0/0x560BE0 upgrade) via 0x59EF50.
@@ -143,11 +143,11 @@ public:
 // 0x54EF50 / 0x54EF90 — AI rule actions: disable / set timer a of the AI
 // player in the 0x741F58 timer table.
 #include "app/S411A40.hpp"
-extern TAIScriptTimers* g_741f58;            // AI timer table
+extern TAIScriptTimers* g_ai_timers_741f58;            // AI timer table
 
 // 0x54F000 / 0x54F030 — AI rule actions: log string id / "Trace %d" to the
-// AI log object at g_7409DC (0x4108A0).
-extern char* g_7409DC;
+// AI log object at g_ai_log_7409DC (0x4108A0).
+extern char* g_ai_log_7409DC;
 extern void __cdecl sub_4108A0(char* log, char* fmt, ...);
 
 // 0x54F050 — one-argument global-object forwarder.
@@ -198,7 +198,7 @@ public:
 };
 
 // 0x54F320 — AI rule action: kinds 0x8F/0xDA/0xDB go to 0x58E030 as 5/3/4,
-// everything else to the AI object at g_7409E0 (0x579660).
+// everything else to the AI object at g_ai_tactical_7409E0 (0x579660).
 #include "sim/C_vt629C5C.hpp"
 
 // 0x54F380 — AI rule action: when the player's +0xA18 count >= 1 and
@@ -244,7 +244,7 @@ public:
     void SetToOutput_440B80(int on);                     // 0x440B80
     char pad[0x10d4];
 };
-#define LOG_54F640 (*(T54F640Log**)&g_7409DC)   // g_7409DC is declared char*
+#define LOG_54F640 (*(T54F640Log**)&g_ai_log_7409DC)   // g_ai_log_7409DC is declared char*
 extern float g_ej_ver_741f9c;
 void Zero_54DDE0(int unused, int index);
 void __cdecl sub_54E490(int a1, int a2);   // defined below
@@ -318,21 +318,21 @@ void __cdecl sub_54DE00(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
+        if (g_ai_string_table_740B00[i].key == -1 || g_ai_string_table_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
             return;
-        id = g_740B00[i].value;
+        id = g_ai_string_table_740B00[i].value;
         if (id == -1)
             return;
     }
     if (v >= 1 && v <= 0x100)
-        g_740E58[g_player_7409ec->player_id][v - 1] &= ~(1 << (id - 1));
+        g_ai_signal_bits_740E58[g_player_7409ec->player_id][v - 1] &= ~(1 << (id - 1));
 #endif
 }
 
 MATCH_FUNC(0x54DF30)
 void __cdecl sub_54DF30()
 {
-    (((C_cluster_57E250*)ADDR(g_7409E0)))->Form_581340();
+    (((C_cluster_57E250*)ADDR(g_ai_tactical_7409E0)))->Form_581340();
 }
 
 // 0x54DF40 — AI rule action (once per tick): queue id in the build list
@@ -342,23 +342,23 @@ void __cdecl sub_54DF40(int id)
 {
 #ifndef MATCHED_NATIVE
     int t = id;
-    if (g_740af8)
+    if (g_ai_rule_fired_740af8)
         return;
-    g_740af8 = 1;
+    g_ai_rule_fired_740af8 = 1;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return;
     if (id < -397 && id > -400) {
-        t = ((T7409E4Ai*)g_7409E4)->Upgrade_5612F0(id);
+        t = ((T7409E4Ai*)g_ai_build_7409E4)->Upgrade_5612F0(id);
         if (t == -1)
             return;
     } else if (!((T7409ECPlayer*)g_player_7409ec)->M_4AB180(id))
         return;
     if (!((T7409ECPlayer*)g_player_7409ec)->CanAfford_59F7F0(t, 0, 1.0f, 1, 1, 1))
         return;
-    int r = ((T7409E4Ai*)g_7409E4)->Class_5606C0(t);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Class_5606C0(t);
     if (r != -1)
-        t = ((T7409E4Ai*)g_7409E4)->Map_560BE0(r);
-    ((T7409E8List*)g_7409E8)->Add_550870(t, 0);
+        t = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
+    ((T7409E8List*)g_ai_build_list_7409E8)->Add_550870(t, 0);
 #endif
 }
 
@@ -369,23 +369,23 @@ void __cdecl sub_54E010(int id)
 {
 #ifndef MATCHED_NATIVE
     int t = id;
-    if (g_740af8)
+    if (g_ai_rule_fired_740af8)
         return;
-    g_740af8 = 1;
+    g_ai_rule_fired_740af8 = 1;
     if (id == 0x48 || id == 0x75 || id == 0x9b || id == 0x1e7 || id == -399)
         return;
     if (id < -397 && id > -400) {
-        t = ((T7409E4Ai*)g_7409E4)->Upgrade_5612F0(id);
+        t = ((T7409E4Ai*)g_ai_build_7409E4)->Upgrade_5612F0(id);
         if (t == -1)
             return;
     } else if (!((T7409ECPlayer*)g_player_7409ec)->M_4AB180(id))
         return;
     if (!((T7409ECPlayer*)g_player_7409ec)->CanAfford_59F7F0(t, 0, 1.0f, 1, 1, 1))
         return;
-    int r = ((T7409E4Ai*)g_7409E4)->Class_5606C0(t);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Class_5606C0(t);
     if (r != -1)
-        t = ((T7409E4Ai*)g_7409E4)->Map_560BE0(r);
-    ((T7409E8List*)g_7409E8)->Add_550870(t, 1);
+        t = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
+    ((T7409E8List*)g_ai_build_list_7409E8)->Add_550870(t, 1);
 #endif
 }
 
@@ -407,7 +407,7 @@ void __cdecl sub_54E0E0(int a1)
         return;
     if (!((T7409ECPlayer*)g_player_7409ec)->CanAfford_59F7F0(0x1e7, 0, 1.0f, 1, 1, 1))
         return;
-    int r = ((T7409E4Ai*)g_7409E4)->Pick_562920(a1, &v, &x, &y, 1);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Pick_562920(a1, &v, &x, &y, 1);
     if (r == -1)
         return;
     ((T7409ECPlayer*)g_player_7409ec)->Build_158(-1, r, x, y, v + (a1 + 1) * 10000);
@@ -428,17 +428,17 @@ void __cdecl sub_54E190(int a1, int id)
     if (id != 0x48 && id != 0x75 && id != 0x9b && id != -399)
         return;
     if (id == -399) {
-        id = ((T7409E4Ai*)g_7409E4)->Upgrade_5612F0(-399);
+        id = ((T7409E4Ai*)g_ai_build_7409E4)->Upgrade_5612F0(-399);
         if (id == -1)
             return;
     } else if (!((T7409ECPlayer*)g_player_7409ec)->M_4AB180(id))
         return;
-    T5628D0Slot* s = ((T7409E4Ai*)g_7409E4)->Open_5628D0(a1);
+    T5628D0Slot* s = ((T7409E4Ai*)g_ai_build_7409E4)->Open_5628D0(a1);
     if (!s)
         return;
-    int r = ((T7409E4Ai*)g_7409E4)->Class_5606C0(id);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Class_5606C0(id);
     if (r != -1)
-        id = ((T7409E4Ai*)g_7409E4)->Map_560BE0(r);
+        id = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     ((T7409ECPlayer*)g_player_7409ec)->Place_15C(-1, id, s->x0_18, s->y0_1c, s->x1_20, s->y1_24, -1);
     s->id_04 = id;
 #endif
@@ -479,7 +479,7 @@ void __cdecl sub_54E2E0(int id)
 {
 #ifndef MATCHED_NATIVE
     g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98,
-        g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
+        g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100), -1, 0);
 #endif
 }
 
@@ -490,7 +490,7 @@ void __cdecl sub_54E320(int a, int b)
 #ifndef MATCHED_NATIVE
     int id = rand() % b + a;
     g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98,
-        g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
+        g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100), -1, 0);
 #endif
 }
 
@@ -528,7 +528,7 @@ void __cdecl sub_54E420(int id)
         return;
     char to[10];
     memset(to, 'Y', 10);
-    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100));
 #endif
 }
 
@@ -587,7 +587,7 @@ void __cdecl sub_54E580(int id)
                 to[i] = 'Y';
         }
     }
-    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100));
 #endif
 }
 
@@ -645,7 +645,7 @@ void __cdecl sub_54E750(int id)
                 to[i] = 'Y';
         }
     }
-    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(id, g_ai_chat_buf_7409F8, 0x100));
 #endif
 }
 
@@ -683,9 +683,9 @@ void __cdecl sub_54E850(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
+        if (g_ai_string_table_740B00[i].key == -1 || g_ai_string_table_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
             return;
-        id = g_740B00[i].value;
+        id = g_ai_string_table_740B00[i].value;
         if (id == -1)
             return;
     }
@@ -725,9 +725,9 @@ void __cdecl sub_54E9D0(int id, int v)
         case 0x6f: i = 10; break;
         default: return;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
+        if (g_ai_string_table_740B00[i].key == -1 || g_ai_string_table_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
             return;
-        id = g_740B00[i].value;
+        id = g_ai_string_table_740B00[i].value;
         if (id == -1)
             return;
     }
@@ -739,7 +739,7 @@ void __cdecl sub_54E9D0(int id, int v)
     for (int j = 0; j < 9; j++)
         if (id > 0 && g_game_6645c4->Get_422210(j) == id)
             to[j] = 'Y';
-    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(v, g_7409F8, 0x100));
+    g_comm_handler_664520->TXChat_42A6E0(me, to, g_game_6645c4->GetString_41C920(v, g_ai_chat_buf_7409F8, 0x100));
 #endif
 }
 
@@ -785,26 +785,26 @@ void __cdecl sub_54EBD0(int id, int kind)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
+        if (g_ai_string_table_740B00[i].key == -1 || g_ai_string_table_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
             id = -1;
         else
-            id = g_740B00[i].value;
+            id = g_ai_string_table_740B00[i].value;
     }
 done:
     if (id < (g_world_7409f4)->player_count_48 && id >= 0
         && ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[id]) {
         switch (kind) {
         case 0:
-            ((T7409E4Goals*)g_7409E4)->goals_21c[id].f0 = 0;
+            ((T7409E4Goals*)g_ai_build_7409E4)->goals_21c[id].f0 = 0;
             break;
         case 3:
-            ((T7409E4Goals*)g_7409E4)->goals_21c[id].f3 = 0;
+            ((T7409E4Goals*)g_ai_build_7409E4)->goals_21c[id].f3 = 0;
             break;
         case 2:
-            ((T7409E4Goals*)g_7409E4)->goals_21c[id].f2 = 0;
+            ((T7409E4Goals*)g_ai_build_7409E4)->goals_21c[id].f2 = 0;
             break;
         case 1:
-            ((T7409E4Goals*)g_7409E4)->goals_21c[id].f1 = 0;
+            ((T7409E4Goals*)g_ai_build_7409E4)->goals_21c[id].f1 = 0;
             break;
         }
     }
@@ -821,9 +821,9 @@ void __cdecl sub_54ED50(int id)
     if (((T7409ECPlayer*)g_player_7409ec)->counts_974[id] < 1)
         return;
     int t = id;
-    int r = ((T7409E4Ai*)g_7409E4)->Class_5606C0(id);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Class_5606C0(id);
     if (r != -1)
-        t = ((T7409E4Ai*)g_7409E4)->Map_560BE0(r);
+        t = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     T54ED50Unit* u;
     int i;
     for (i = 0; i < count; i++) {
@@ -874,9 +874,9 @@ void __cdecl sub_54EE00(int id)
     if (((T7409ECPlayer*)g_player_7409ec)->counts_974[id] < 1)
         return;
     int t = id;
-    int r = ((T7409E4Ai*)g_7409E4)->Class_5606C0(id);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Class_5606C0(id);
     if (r != -1)
-        t = ((T7409E4Ai*)g_7409E4)->Map_560BE0(r);
+        t = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     T54ED50Unit* u;
     for (i = 0; i < count; i++) {
         u = items[i];
@@ -916,7 +916,7 @@ MATCH_FUNC(0x54EF50)
 void __cdecl sub_54EF50(int a)
 {
 #ifndef MATCHED_NATIVE
-    g_741f58->DisableTimer_411AF0(g_player_7409ec->player_id, a);
+    g_ai_timers_741f58->DisableTimer_411AF0(g_player_7409ec->player_id, a);
 #endif
 }
 
@@ -933,7 +933,7 @@ MATCH_FUNC(0x54EF90)
 void __cdecl sub_54EF90(int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    g_741f58->EnableTimer_411B10(g_player_7409ec->player_id, a, b);
+    g_ai_timers_741f58->EnableTimer_411B10(g_player_7409ec->player_id, a, b);
 #endif
 }
 
@@ -946,15 +946,15 @@ void __cdecl sub_54EFC0(int a1)
         return;
     if (a1 >= 2)
         return;
-    ((T7409E4Ai*)g_7409E4)->SetSlot_562520(a1);
+    ((T7409E4Ai*)g_ai_build_7409E4)->SetSlot_562520(a1);
 }
 
-// 0x54EFE0 — AI rule action: [g_7409E4 + 0x1A8] = random 1..n.
+// 0x54EFE0 — AI rule action: [g_ai_build_7409E4 + 0x1A8] = random 1..n.
 MATCH_FUNC(0x54EFE0)
 void __cdecl sub_54EFE0(int n)
 {
 #ifndef MATCHED_NATIVE
-    char* g = g_7409E4;
+    char* g = g_ai_build_7409E4;
     *(int*)(g + 0x1a8) = rand() % n + 1;
 #endif
 }
@@ -963,7 +963,7 @@ MATCH_FUNC(0x54F000)
 void __cdecl sub_54F000(int id)
 {
 #ifndef MATCHED_NATIVE
-    sub_4108A0(g_7409DC, "%s", g_ai_rule_engine_7409f0->Item_40E270(id));
+    sub_4108A0(g_ai_log_7409DC, "%s", g_ai_rule_engine_7409f0->Item_40E270(id));
 #endif
 }
 
@@ -971,7 +971,7 @@ MATCH_FUNC(0x54F030)
 void __cdecl sub_54F030(int v)
 {
 #ifndef MATCHED_NATIVE
-    sub_4108A0(g_7409DC, "Trace %d", v);
+    sub_4108A0(g_ai_log_7409DC, "Trace %d", v);
 #endif
 }
 
@@ -987,7 +987,7 @@ void __cdecl sub_54F070(int id)
 #ifndef MATCHED_NATIVE
     T54F070Tech* t = **(T54F070Tech***)((char*)g_player_7409ec + 0x102c);
     if (t[id].state_4 == 1 && ((T54F070Player*)g_player_7409ec)->M_59FA60(id, 0, 1, 1)) {
-        int b = ((T54F070Ai*)g_7409E4)->Find_55F1B0(id);
+        int b = ((T54F070Ai*)g_ai_build_7409E4)->Find_55F1B0(id);
         if (b != -1)
             ((T54F070Player*)g_player_7409ec)->Research_174(id, b, -1);
     }
@@ -1032,7 +1032,7 @@ void __cdecl sub_54F120(int kind, int v)
 MATCH_FUNC(0x54F160)
 extern "C" void __cdecl sub_54F160(int v)
 {
-    *(int*)(g_7409E4 + 0x104) = v;
+    *(int*)(g_ai_build_7409E4 + 0x104) = v;
 }
 
 // 0x54F180 — AI rule action: two-argument player forwarder (0x4AECF0).
@@ -1048,21 +1048,21 @@ void __cdecl sub_54F180(int a, int b)
 MATCH_FUNC(0x54F1A0)
 void __cdecl sub_54F1A0(int a1, int a2)
 {
-    ((T7409E4Ai*)g_7409E4)->M_562F00(a1 - 1, a2);
+    ((T7409E4Ai*)g_ai_build_7409E4)->M_562F00(a1 - 1, a2);
 }
 
 MATCH_FUNC(0x54F1C0)
 void Set_54F1C0(int index, int value)
 {
     if (index >= 1 && index <= 0x100)
-        g_740b54[index] = value;
+        g_ai_set_values_740b54[index] = value;
 }
 
 MATCH_FUNC(0x54F1E0)
 void Set_54F1E0(int index)
 {
     if (index >= 0 && index < 0x100)
-        g_741b58[index] = 1;
+        g_ai_saved_values_741b58[index] = 1;
 }
 
 MATCH_FUNC(0x54F200)
@@ -1089,10 +1089,10 @@ void __cdecl sub_54F200(int id, int v)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
+        if (g_ai_string_table_740B00[i].key == -1 || g_ai_string_table_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
             id = -1;
         else
-            id = g_740B00[i].value;
+            id = g_ai_string_table_740B00[i].value;
     }
 done:
     if (id < (g_world_7409f4)->player_count_48 && id >= 0
@@ -1107,7 +1107,7 @@ void __cdecl sub_54F320(int kind, int v)
 #ifndef MATCHED_NATIVE
     switch (kind) {
     default:
-        ((TribeTacticalAIModule*)g_7409E0)->SetSn_579660(kind, v);
+        ((TribeTacticalAIModule*)g_ai_tactical_7409E0)->SetSn_579660(kind, v);
         break;
     case 0xdb:
         ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 4, v);
@@ -1135,8 +1135,8 @@ MATCH_FUNC(0x54F3B0)
 void __cdecl sub_54F3B0(int v)
 {
 #ifndef MATCHED_NATIVE
-    sprintf(g_7409F8, "%d", v);
-    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_7409F8, -1, 0);
+    sprintf(g_ai_chat_buf_7409F8, "%d", v);
+    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_ai_chat_buf_7409F8, -1, 0);
 #endif
 }
 
@@ -1144,8 +1144,8 @@ MATCH_FUNC(0x54F3F0)
 void __cdecl sub_54F3F0(int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    sprintf(g_7409F8, "%d", rand() % b + a);
-    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_7409F8, -1, 0);
+    sprintf(g_ai_chat_buf_7409F8, "%d", rand() % b + a);
+    g_chat_log_664524->AddLine_422A80(g_str_empty_662BE0, g_ai_chat_buf_7409F8, -1, 0);
 #endif
 }
 
@@ -1156,19 +1156,19 @@ void __cdecl sub_54F430(int id)
 {
 #ifndef MATCHED_NATIVE
     if (id < -270 && id > -300) {
-        id = ((T7409E4Ai*)g_7409E4)->Upgrade_5612F0(id);
+        id = ((T7409E4Ai*)g_ai_build_7409E4)->Upgrade_5612F0(id);
         if (id == -1)
             return;
     } else if (!((T7409ECPlayer*)g_player_7409ec)->M_4AB180(id))
         return;
     if (!((T7409ECPlayer*)g_player_7409ec)->CanAfford_59F7F0(id, 0, 1.0f, 0, 1, 1))
         return;
-    int b = ((T7409E4Ai*)g_7409E4)->Find_55F170(id);
+    int b = ((T7409E4Ai*)g_ai_build_7409E4)->Find_55F170(id);
     if (b == -1)
         return;
-    int r = ((T7409E4Ai*)g_7409E4)->Class_5606C0(id);
+    int r = ((T7409E4Ai*)g_ai_build_7409E4)->Class_5606C0(id);
     if (r != -1)
-        id = ((T7409E4Ai*)g_7409E4)->Map_560BE0(r);
+        id = ((T7409E4Ai*)g_ai_build_7409E4)->Map_560BE0(r);
     ((T7409ECPlayer*)g_player_7409ec)->Train_168(id, b, -1);
 #endif
 }
@@ -1197,10 +1197,10 @@ void __cdecl sub_54F4D0(int id, int kind, int amount)
         case 0x6f: i = 10; break;
         default: id = -1; goto done;
         }
-        if (g_740B00[i].key == -1 || g_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
+        if (g_ai_string_table_740B00[i].key == -1 || g_ai_string_table_740B00[i].key != g_ai_rule_engine_7409f0->Get_40E2A0())
             id = -1;
         else
-            id = g_740B00[i].value;
+            id = g_ai_string_table_740B00[i].value;
     }
 done:
     if (id < (g_world_7409f4)->player_count_48 && id >= 0
@@ -1215,7 +1215,7 @@ done:
 #endif
 }
 
-#define LOG_54F640 (*(T54F640Log**)&g_7409DC)   // g_7409DC is declared char*
+#define LOG_54F640 (*(T54F640Log**)&g_ai_log_7409DC)   // g_ai_log_7409DC is declared char*
 MATCH_FUNC(0x54F640)
 void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
 {
@@ -1226,7 +1226,7 @@ void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
     LOG_54F640->Open_440D40("AILog", 1);
     LOG_54F640->SetToFile_440B40(1);
     LOG_54F640->SetToOutput_440B80(1);
-    sub_4108A0(g_7409DC, "AILog LOGGING STARTED --------------------------------------------");
+    sub_4108A0(g_ai_log_7409DC, "AILog LOGGING STARTED --------------------------------------------");
     TAIRuleEngine* s = (TAIRuleEngine*)parser;
     s->AddAction_40ED40("acknowledge-event", 2, (int)Zero_54DDE0);
     if (g_ej_ver_741f9c >= 0.08f) {
@@ -1337,9 +1337,9 @@ void __cdecl sub_54FCF0(char* ai)
 {
 #ifndef MATCHED_NATIVE
     g_player_7409ec = (RGE_Player*)ai;
-    g_7409E8 = *(char**)(ai + 0x1068) + 0x104;
-    g_7409E4 = *(char**)(ai + 0x1068) + 0x1658;
-    g_7409E0 = *(char**)(ai + 0x1068) + 0x40e4;
-    g_740af8 = 0;
+    g_ai_build_list_7409E8 = *(char**)(ai + 0x1068) + 0x104;
+    g_ai_build_7409E4 = *(char**)(ai + 0x1068) + 0x1658;
+    g_ai_tactical_7409E0 = *(char**)(ai + 0x1068) + 0x40e4;
+    g_ai_rule_fired_740af8 = 0;
 #endif
 }

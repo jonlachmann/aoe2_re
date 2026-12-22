@@ -12,9 +12,9 @@
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/T5BB.hpp"
 
-extern unsigned char g_75fdc4;
+extern unsigned char g_str_empty_75fdc4;
 
-extern int g_66459C;
+extern int g_cursor_id_66459C;
 extern void __stdcall Hook_421FC0(int a1, int a2);
 extern int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5);
 
@@ -65,7 +65,7 @@ static void* GuestPtr(unsigned va)
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 #include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
-extern T5B2D00Panel* g_75fc5c;
+extern T5B2D00Panel* g_inventory_panel_75fc5c;
 #endif
 
 // 0x5B2F20 — slot +0x28 override: text for (kind, id) into buf. Kinds 1 and
@@ -109,7 +109,7 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // remember <name> minus its 4-char extension (0x5B2EA0) and go back to the
 // "Game Screen".
 #ifndef MATCHED_NATIVE
-extern int g_6539ac;
+extern int g_io_check_off_6539ac;
 
 // 0x5B59C0 — save the game through world slot +0xFC (modes 4..7 only):
 // progress string 0x450, mark every non-gaia player (0x4CE590), then back
@@ -150,9 +150,9 @@ class T5B5D00Player;
 #include "app/T5B5D00Set.hpp"   // T5B5D00Set
 #include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-extern int g_75fe04[9];
-extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern unsigned char g_772224;
+extern int g_notified_d_75fe04[9];
+extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
+extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
@@ -174,7 +174,7 @@ extern unsigned char g_772224;
 
 // 0x5BC350 — string 0x47E (current player resigned, +0xA2 == 1) or 0x47F
 // into the shared 0x75FCC4 buffer.
-extern char g_75fcc4[0x100];
+extern char g_title_75fcc4[0x100];
 #include "ui/C_vt622368.hpp"   // folded: T5B7D90Player, T5BC350Player, T5B9DF0Player
 
 // 0x5BC3A0 — pick a random unused name index for a civ: string
@@ -192,7 +192,7 @@ extern char g_75fcc4[0x100];
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -212,7 +212,7 @@ typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 // string 0x4C0 and pump the comm object (0x4271C0) until the world reaches
 // state 1, nobody is left (0x42AF40, checked every 500 ms) or 15 s pass;
 // then 0x425490 and 0x42D020(5). Without the +0x9AA flag only 0x425490.
-extern int g_75ff38;
+extern int g_comm_quiet_75ff38;
 // The pump loop is `while (1)` with a top test and `continue` back edges (a
 // `while (cond)` loop gets rotated).
 
@@ -228,7 +228,7 @@ extern int g_75ff38;
 // the digit/letter itself. Returns the buffer ("" for unknown keys).
 #ifndef MATCHED_NATIVE
 extern int g_65d3e4;
-extern char g_75fc60[];
+extern char g_key_name_75fc60[];
 #endif // !MATCHED_NATIVE
 
 int __stdcall sub_5BB240(TRIBE_Game* a1, int a2, unsigned int a3, int a4, int a5);   // moved to Source/sim/tribe_game.cpp
@@ -243,7 +243,7 @@ extern "C" int g_cvt_slot18_hits = 0;
 extern "C" int g_cvt_slot24_hits = 0;
 extern "C" int g_cvt_slot00_hits = 0;
 #endif
-extern int g_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
+extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 extern int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);
 
 #ifdef MATCHED_NATIVE
@@ -339,11 +339,11 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 #include "types/ui/C_cluster_4A5CE0.h"
 
 extern int g_664514, g_664518, g_66452c;
-extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
+extern int g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
 extern unsigned char g_75ff35;
-extern int g_75fe04[9];
-extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern int g_75ff44, g_65d3e4, g_664538;
+extern int g_notified_d_75fe04[9];
+extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
+extern int g_have_codec_75ff44, g_65d3e4, g_low_memory_664538;
 extern "C" void __cdecl sub_4BE0F0(char* a1, char* a2, char* a3, int a4);    // registry write
 extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
 extern "C" int __stdcall ICInfo_5ECE38(int fccType, int fccHandler, void* info); // MSVFW32 thunk
@@ -446,9 +446,9 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, int mode);  // _open
 extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, long lp);
 class T5B4B10Obj;
-extern T5B4B10Obj* g_75ff3c;
-extern int g_75ff40;
-extern int g_75ff44;
+extern T5B4B10Obj* g_movie_75ff3c;
+extern int g_movie_8_1_played_75ff40;
+extern int g_have_codec_75ff44;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "app/T5B4590View.hpp"   // T5B4590View
 #define PANELS_5B4590 (&g_panel_system_66ea48)
@@ -473,8 +473,8 @@ extern int g_75ff44;
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
 #ifndef MATCHED_NATIVE
 #include "app/T5B4B10Obj.hpp"   // T5B4B10Obj
-extern T5B4B10Obj* g_75ff3c;
-extern int g_75ff40;
+extern T5B4B10Obj* g_movie_75ff3c;
+extern int g_movie_8_1_played_75ff40;
 #define PANELS_5B4B10 (&g_panel_system_66ea48)
 
 #undef PANELS_5B4B10
@@ -500,7 +500,7 @@ extern int g_75ff40;
 // (0x4222C0 id 3) and goes to the game screen's chat box (0x4DF960) in the
 // 0x65E3C7 / 0x772224 colours.
 #ifndef MATCHED_NATIVE
-extern unsigned char g_772224;
+extern unsigned char g_status_color_772224;
 #endif
 
 // 0x5B7BC0 — start a game: pick the scr2/scr3 background (+ string base) from
@@ -510,7 +510,7 @@ extern unsigned char g_772224;
 // 3 with the world's +0x6C name. Returns 0 on failure.
 #ifndef MATCHED_NATIVE
 extern unsigned char g_75ff34;
-extern int g_75ff38;
+extern int g_comm_quiet_75ff38;
 #endif // !MATCHED_NATIVE
 
 // 0x5B7D90 — load the saved game <name> as a restored multiplayer game: like
@@ -521,12 +521,12 @@ extern int g_75ff38;
 // Starts through 0x5B9430. Failure goes back to the previous screen.
 #ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
-extern int g_75ff38;
-extern int g_6539ac;
-extern int g_64d4c8;
+extern int g_comm_quiet_75ff38;
+extern int g_io_check_off_6539ac;
+extern int g_path_search_budget_64d4c8;
 extern int g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
-extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
+extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
 #endif // !MATCHED_NATIVE
 
 // 0x5B81B0 — start the scenario <name> (copied into +0x1254): drop the
@@ -546,8 +546,8 @@ extern int g_65d3f8;
 #include "game/C_cluster_423AC0.hpp"
 typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 
-extern int g_6539ac;
-extern int g_64d4c8;
+extern int g_io_check_off_6539ac;
+extern int g_path_search_budget_64d4c8;
 #endif // !MATCHED_NATIVE
 
 // 0x5B8800 — quit the running game: stop the scenario sound, leave the
@@ -565,7 +565,7 @@ extern int g_64d4c8;
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 #include "engine-late/C_visgrid.hpp"
 #include "game/C_cluster_423AC0.hpp"
-extern int g_664568, g_64d4c8, g_75ff4c;
+extern int g_664568, g_path_search_budget_64d4c8, g_75ff4c;
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 #define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
 #define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
@@ -673,7 +673,7 @@ typedef void (__cdecl *Log5BB930c)(int h, int lvl, char* fmt, int a, int b, int 
 // message box (0x25C9 / 0x25F6); in game modes 4/5/6 it routes chat, sync and
 // player-drop notifications to the +0x149C game screen.
 #ifndef MATCHED_NATIVE
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef int (__cdecl *Fn5BBD40Sprintf)(char* dst, char* fmt, char* a);
 typedef void (__cdecl *Fn5BBD40Log)(int h, char* fmt, char* a);
 #include "types/game/C_global_664524.h"

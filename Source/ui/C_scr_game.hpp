@@ -317,7 +317,7 @@ public:
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_6542C4;
 extern int g_740684;
-extern const char g_6543C4[];       // "lost.wav" (same literal; see 0x4DB890)
+extern const char g_str_lost_wav_6543C4[];       // "lost.wav" (same literal; see 0x4DB890)
 
 // The +0x10A4 string-table object of the game object (0x539A60 class).
 struct T473390Key;

@@ -5,7 +5,7 @@
 #include "crt/win32_imports.hpp"
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
-extern float g_6611fc;                                // data file version
+extern float g_save_version_6611fc;                                // data file version
 
 // 0x525010 — default constructor: empty record with sprite id `id`.
 MATCH_FUNC(0x525010)
@@ -359,7 +359,7 @@ void __cdecl sub_619860(int color);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "globals.hpp"
 struct S7407B0 { char pad_00[0x78]; short* field_78; };
-extern S7407B0* g_7407b0;
+extern S7407B0* g_draw_list_7407b0;
 #endif
 
 // 0x525B00 — draw the record: lazily load <name>.shp (timed into app stat

@@ -7,7 +7,7 @@
 
 #include "Function.hpp"
 
-extern float g_6611fc;                     // data file version
+extern float g_save_version_6611fc;                     // data file version
 void __cdecl sub_4BE980(int fd, void* buf, int n);
 
 struct C_cluster_58F260_Rec {

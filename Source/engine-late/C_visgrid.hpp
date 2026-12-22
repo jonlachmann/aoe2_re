@@ -1,7 +1,7 @@
 // C_visgrid — fog-of-war visibility (0x5DD890..0x5DE800). Owner header created
 // by the S7 structure pass from the TU-local classes of C_visgrid.cpp:
 // VisGrid, the per-player tile counter grid (0x34 bytes, ctor 0x5DD890), and
-// VisBits, the global w x h visibility bit words behind g_77227c (0x5DE630).
+// VisBits, the global w x h visibility bit words behind g_vis_rows_77227c (0x5DE630).
 // VisPlayer / VisMap are TU-local views of the player and the map.
 #pragma once
 
@@ -52,5 +52,5 @@ public:
     void Free_5DE730();
     void Save_5DE760(int fd);
     void Clear_5DE7B0();
-    void Set_5DE800(int v);       // g_77267c = v
+    void Set_5DE800(int v);       // g_vis_off_77267c = v
 };

@@ -11,7 +11,7 @@
 // BActApp view of the 0x409600 action base; formerly app/free_app.cpp).
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 // Action base: 0x4095A0 load ctor, 0x409600 ctor, 0x409630 dtor.
 #include "app/BActApp.hpp"
 #include "ui/C_cluster_51FB60.hpp"
@@ -156,7 +156,7 @@ T_403CF0::T_403CF0(int fd, int a2) : BActApp(fd, a2, 1)
 {
     this->type_04 = 5;
     sub_4BE980(fd, &this->field_40, 4);
-    if (g_6611fc >= 9.01f)
+    if (g_save_version_6611fc >= 9.01f)
     {
         sub_4BE980(fd, &this->field_44, 1);
         sub_4BE980(fd, &this->field_45, 1);

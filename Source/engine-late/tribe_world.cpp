@@ -63,7 +63,7 @@ struct TWorldPlayerSetup {
     char civs[9];                 // +0x252
 };
 // Tribe world default rates (rdata 0x62C984..0x62C9C8).
-extern float g_62c984, g_62c988, g_62c98c, g_62c990, g_62c9bc, g_62c9c0, g_62c9c4, g_flt_1_62c9c8;
+extern float g_flt_1_62c984, g_flt_0_01_62c988, g_flt_0_2_62c98c, g_flt_99_99_62c990, g_flt_1_62c9bc, g_flt_1_62c9c0, g_flt_1_3_62c9c4, g_flt_1_62c9c8;
 // CRT, fixed-arity views (so VC6 can merge the stack pops).
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt);
 extern int __cdecl fprintf_5FD58E(void* f, const char* fmt, int a);
@@ -217,7 +217,7 @@ class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s
 class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
 class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
-extern float g_6611fc;                    // save-game version
+extern float g_save_version_6611fc;                    // save-game version
 extern "C" void sub_556D50(int a1, int a2, int a3);
 
 // 0x5CA7E0 — slot +0xE8: start a new game world. Reset the rate table and the
@@ -394,7 +394,7 @@ class TZoneName { public: char* Name_4CE680(); };   // local view kept: obj_6c n
 // 0x5CE560 step clamped to +0x220 (max) / +0x21C (min); notify 0x80 on change.
 // The reset arm has its own notify call (VC6 merges it into the shared tail,
 // but its register pick sets the round-robin cursor for the 0x5CE560 args).
-extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_62c9a8, g_62c9ac, g_flt_0_03_62c9b0;
+extern float g_flt_0_5_62c9a0, g_flt_0_2_62c9a4, g_flt_0_03_62c9a8, g_flt_0_03_62c9ac, g_flt_0_03_62c9b0;
 extern float g_flt_100_61d990, g_flt_0_01_61d9a0, g_flt_neg1_61c5a8, g_flt_0_61c584;
 
 // 0x5CE6E0 — does player's object index (+0x74) list (+0xF8) hold an entry
@@ -405,9 +405,9 @@ class T5CE6E0List { public: char pad_00[4]; T5CE6E0Entry** items_4; short count_
 class T5CE6E0Obj { public: char pad_00[0xf8]; T5CE6E0List* list_f8; };
 #endif
 
-extern char** g_7715e0;
-extern int g_7715e4;
-extern int g_7715e8;
+extern char** g_ai_file_names_7715e0;
+extern int g_ai_file_count_7715e4;
+extern int g_ai_file_cap_7715e8;
 extern int g_664578;
 void __cdecl sub_556D50(int skip, int useTable, int table);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
@@ -417,7 +417,7 @@ extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 // jmp test` and puts the write block at the end. Tried && / do-while / goto /
 // ?: (gives neg/sbb) / helper / long size / separate fread local; permute: none.
 
-extern int g_65e2a8, g_65e2a0, g_65e298, g_65e290;   // "1.14".."1.17" (compared as dwords)
+extern int g_ver_1_14_65e2a8, g_ver_1_15_65e2a0, g_ver_1_16_65e298, g_ver_1_17_65e290;   // "1.14".."1.17" (compared as dwords)
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 
 // 0x5CF1F0 — write C:\<name up to '.'>.exp: map size, version 0x20, the
@@ -469,9 +469,9 @@ class Tc5E3100;
 #include "engine-late/C_vt62D238.hpp"
 #include "sim/T5BB.hpp"
 
-extern unsigned char g_75fdc4;
+extern unsigned char g_str_empty_75fdc4;
 
-extern int g_66459C;
+extern int g_cursor_id_66459C;
 
 // Menu-idle tick 0x5BB2D0 (vtable slot +0xD0) dependencies.
 #include "ui/S50GetBulk.hpp"
@@ -500,7 +500,7 @@ extern "C" int g_cvt_idle_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 #include "app/basegame_shared.hpp"   // T5B2D00Panel, T5B5D00Map, T5B88C0Player, T5B88C0World, T5B9430Game, T5BA220Nib, T5BA220Pack, T5BB930Settings
-extern T5B2D00Panel* g_75fc5c;
+extern T5B2D00Panel* g_inventory_panel_75fc5c;
 #endif
 
 // 0x62C1E0 accessors (the TRIBE game object).
@@ -538,7 +538,7 @@ typedef int (__cdecl* Fn5B5360Sprintf)(char*, const char*, char*);
 // remember <name> minus its 4-char extension (0x5B2EA0) and go back to the
 // "Game Screen".
 #ifndef MATCHED_NATIVE
-extern int g_6539ac;
+extern int g_io_check_off_6539ac;
 
 // 0x5B59C0 — save the game through world slot +0xFC (modes 4..7 only):
 // progress string 0x450, mark every non-gaia player (0x4CE590), then back
@@ -576,9 +576,9 @@ class T5B5D00Player;
 #include "app/T5B5D00Set.hpp"   // T5B5D00Set
 #include "app/T5B5D00Comm.hpp"   // T5B5D00Comm
 #include "game/C_cluster_422A40.hpp"   // folded: T422A80, T422D70, T42A6E0Log, T5B5D00Log, T62AAE0XCfg
-extern int g_75fe04[9];
-extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern unsigned char g_772224;
+extern int g_notified_d_75fe04[9];
+extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
+extern unsigned char g_status_color_772224;
 #define PL_5B5D00(i) (((T5B5D00Player**)world_41C->players_4c)[i])
 #define SCR_5B5D00 ((T5B5D00Scr*)screen_game_149c)
 #define COMM_5B5D00 ((T5B5D00Comm*)g_comm_handler_664520)
@@ -600,7 +600,7 @@ extern unsigned char g_772224;
 
 // 0x5BC350 — string 0x47E (current player resigned, +0xA2 == 1) or 0x47F
 // into the shared 0x75FCC4 buffer.
-extern char g_75fcc4[0x100];
+extern char g_title_75fcc4[0x100];
 #include "ui/C_vt622368.hpp"   // folded: T5B7D90Player, T5BC350Player, T5B9DF0Player
 
 // 0x5BC3A0 — pick a random unused name index for a civ: string
@@ -618,7 +618,7 @@ extern char g_75fcc4[0x100];
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern int g_669558;
+extern int g_debug_log_669558;
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #define DRAW_5BC550 ((TDrawSystem*)drawSystem_68)
 #undef DRAW_5BC550
@@ -638,7 +638,7 @@ typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 // string 0x4C0 and pump the comm object (0x4271C0) until the world reaches
 // state 1, nobody is left (0x42AF40, checked every 500 ms) or 15 s pass;
 // then 0x425490 and 0x42D020(5). Without the +0x9AA flag only 0x425490.
-extern int g_75ff38;
+extern int g_comm_quiet_75ff38;
 // The pump loop is `while (1)` with a top test and `continue` back edges (a
 // `while (cond)` loop gets rotated).
 
@@ -654,7 +654,7 @@ extern int g_75ff38;
 // the digit/letter itself. Returns the buffer ("" for unknown keys).
 #ifndef MATCHED_NATIVE
 extern int g_65d3e4;
-extern char g_75fc60[];
+extern char g_key_name_75fc60[];
 #endif // !MATCHED_NATIVE
 
 #ifdef MATCHED_NATIVE
@@ -667,7 +667,7 @@ extern "C" int g_cvt_slot18_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot24_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 extern "C" int g_cvt_slot00_hits;   // defined in Source/sim/C_vt62C1E0.cpp
 #endif
-extern int g_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
+extern int g_debug_log_669558;                   // 0x669558 logger handle (receives the 0x41DC80 object)
 
 // 0x41B700 — copy a string while expanding each 0x41..0x5F byte through the
 // 0x64D3F4 word table until the destination count reaches the limit.
@@ -697,11 +697,11 @@ extern "C" void* cv_regctx;            // native registry context (+0x1D4), C_vt
 #include "types/ui/C_cluster_4A5CE0.h"
 
 extern int g_664514, g_664518, g_66452c;
-extern int g_64d4c0, g_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_75fdd0;
+extern int g_64d4c0, g_no_music_75ff18, g_6645b0, g_6645b4, g_75fddc, g_75fdd8, g_75fdd4, g_video_hwnd_75fdd0;
 extern unsigned char g_75ff35;
-extern int g_75fe04[9];
-extern unsigned char g_75fdf8[9], g_75fdec[9], g_75fde0[9];
-extern int g_75ff44, g_65d3e4, g_664538;
+extern int g_notified_d_75fe04[9];
+extern unsigned char g_notified_c_75fdf8[9], g_notified_b_75fdec[9], g_notified_a_75fde0[9];
+extern int g_have_codec_75ff44, g_65d3e4, g_low_memory_664538;
 extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // animation-name registry
 
 #ifdef _MSC_VER
@@ -770,9 +770,9 @@ extern "C" void __cdecl sub_4BE650(int tag, int id, char* name);          // ani
 // Guest-only (Win32 IAT, guest globals/screens).
 #ifndef MATCHED_NATIVE
 class T5B4B10Obj;
-extern T5B4B10Obj* g_75ff3c;
-extern int g_75ff40;
-extern int g_75ff44;
+extern T5B4B10Obj* g_movie_75ff3c;
+extern int g_movie_8_1_played_75ff40;
+extern int g_have_codec_75ff44;
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 #include "app/T5B4590View.hpp"   // T5B4590View
 #define PANELS_5B4590 (&g_panel_system_66ea48)
@@ -829,7 +829,7 @@ extern int g_75ff44;
 // 3 with the world's +0x6C name. Returns 0 on failure.
 #ifndef MATCHED_NATIVE
 extern unsigned char g_75ff34;
-extern int g_75ff38;
+extern int g_comm_quiet_75ff38;
 #endif // !MATCHED_NATIVE
 
 // 0x5B7D90 — load the saved game <name> as a restored multiplayer game: like
@@ -840,7 +840,7 @@ extern int g_75ff38;
 // Starts through 0x5B9430. Failure goes back to the previous screen.
 #ifndef MATCHED_NATIVE
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
-extern int g_64d4c8;
+extern int g_path_search_budget_64d4c8;
 extern int g_6645b0, g_6645b4;
 extern unsigned char g_75ff35;
 #endif // !MATCHED_NATIVE
@@ -879,7 +879,7 @@ typedef int (__cdecl* Fn5B8260Sprintf)(char*, const char*, char*);
 #include "types/game/C_cluster_42E2F0.h"   // folded: T5B7D90Comm, T5B88C0Slots
 #include "engine-late/C_visgrid.hpp"
 #include "game/C_cluster_423AC0.hpp"
-extern int g_664568, g_64d4c8, g_75ff4c;
+extern int g_664568, g_path_search_budget_64d4c8, g_75ff4c;
 typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 #define SLOTS_5B88C0 ((C_cluster_42E2F0*)CV_PTR(0x1b0))
 #define WORLD_5B88C0 ((T5B88C0World*)CV_PTR(0x41c))
@@ -1016,13 +1016,13 @@ C_TribeWorld_5C85D0* C_TribeWorld_5C85D0::Init_5C85D0()
     b_215 = 0;
     f_2a4 = 0;
     f_08 = 0;
-    f_218 = g_62c984;
-    f_21c = g_62c98c;
-    f_220 = g_62c990;
-    f_224 = g_62c988;
-    f_228 = g_62c9bc;
-    f_22c = g_62c9c0;
-    f_230 = g_62c9c4;
+    f_218 = g_flt_1_62c984;
+    f_21c = g_flt_0_2_62c98c;
+    f_220 = g_flt_99_99_62c990;
+    f_224 = g_flt_0_01_62c988;
+    f_228 = g_flt_1_62c9bc;
+    f_22c = g_flt_1_62c9c0;
+    f_230 = g_flt_1_3_62c9c4;
     f_234 = g_flt_1_62c9c8;
     f_25c = 2000;
     f_260 = 2000;
@@ -1177,13 +1177,13 @@ char TRIBE_World::Init_5C8B90(void* f)
     field_210 = 0;
     field_214 = 0;
     field_215 = 0;
-    rate_218[0] = g_62c984;
-    rate_218[1] = g_62c98c;
-    rate_218[2] = g_62c990;
-    rate_218[3] = g_62c988;
-    rate_218[4] = g_62c9bc;
-    rate_218[5] = g_62c9c0;
-    rate_218[6] = g_62c9c4;
+    rate_218[0] = g_flt_1_62c984;
+    rate_218[1] = g_flt_0_2_62c98c;
+    rate_218[2] = g_flt_99_99_62c990;
+    rate_218[3] = g_flt_0_01_62c988;
+    rate_218[4] = g_flt_1_62c9bc;
+    rate_218[5] = g_flt_1_62c9c0;
+    rate_218[6] = g_flt_1_3_62c9c4;
     rate_218[7] = g_flt_1_62c9c8;
     field_25c[0] = 2000;
     field_25c[1] = 2000;
@@ -1294,13 +1294,13 @@ void TRIBE_World::Load_5C8FF0(int fd, int a2, int a3)
     field_210 = 0;
     field_214 = 0;
     field_215 = 0;
-    rate_218[0] = g_62c984;
-    rate_218[1] = g_62c98c;
-    rate_218[2] = g_62c990;
-    rate_218[3] = g_62c988;
-    rate_218[4] = g_62c9bc;
-    rate_218[5] = g_62c9c0;
-    rate_218[6] = g_62c9c4;
+    rate_218[0] = g_flt_1_62c984;
+    rate_218[1] = g_flt_0_2_62c98c;
+    rate_218[2] = g_flt_99_99_62c990;
+    rate_218[3] = g_flt_0_01_62c988;
+    rate_218[4] = g_flt_1_62c9bc;
+    rate_218[5] = g_flt_1_62c9c0;
+    rate_218[6] = g_flt_1_3_62c9c4;
     rate_218[7] = g_flt_1_62c9c8;
     field_25c[0] = 2000;
     field_25c[1] = 2000;
@@ -1773,21 +1773,21 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
     sub_4BE980(fd, &field_25c[1], 4);
     sub_4BE980(fd, &field_25c[2], 4);
     sub_4BE980(fd, &field_25c[3], 4);
-    if (g_6611fc >= 10.52f) {
+    if (g_save_version_6611fc >= 10.52f) {
         int v;
         sub_4BE980(fd, &v, 1);
         g_game_6645c4->SetByte_5BB1E0(v);
         sub_4BE980(fd, &v, 1);
         g_game_6645c4->SetByte_5BB1F0(v);
     }
-    if (g_6611fc >= 11.23f) {
+    if (g_save_version_6611fc >= 11.23f) {
         sub_4BE980(fd, &field_288, 1);
         sub_4BE980(fd, &field_289, 1);
     } else {
         field_288 = 0;
         field_289 = 0;
     }
-    if (g_6611fc >= 11.31f) {
+    if (g_save_version_6611fc >= 11.31f) {
         sub_4BE980(fd, &field_294, 1);
         sub_4BE980(fd, &field_295, 1);
     } else {
@@ -1797,14 +1797,14 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
     if (obj_298)
         delete obj_298;
     obj_298 = (TWorld298*)new T5CA230Obj298(fd, this);
-    if (g_6611fc >= 11.28f) {
+    if (g_save_version_6611fc >= 11.28f) {
         for (i = 0; i < 9; i++)
             sub_4BE980(fd, &flags_28b[i], 1);
     } else {
         for (i = 0; i < 9; i++)
             flags_28b[i] = 1;
     }
-    if (g_6611fc >= 11.46f) {
+    if (g_save_version_6611fc >= 11.46f) {
         int v;
         int w;
         sub_4BE980(fd, &v, 4);
@@ -1815,12 +1815,12 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
         g_game_6645c4->SetInt_5BAD60(map_34->all_visible_8ecd);
         ((T5CA230App*)g_game_6645c4)->Set9B1_421B70(map_34->no_fog_8ece);
     }
-    if (g_6611fc >= 11.47f) {
+    if (g_save_version_6611fc >= 11.47f) {
         int v;
         sub_4BE980(fd, &v, 4);
         g_game_6645c4->M_5BAD80(v);
     }
-    if (g_6611fc >= 11.5f) {
+    if (g_save_version_6611fc >= 11.5f) {
         int b;
         sub_4BE980(fd, &b, 4);
         g_game_6645c4->SetByte_5BB200(b);
@@ -1866,13 +1866,13 @@ char TRIBE_World::NewGame_5CA7E0(int a1, int a2)
     int v;
     char ok;
 
-    rate_218[0] = g_62c984;
-    rate_218[1] = g_62c98c;
-    rate_218[2] = g_62c990;
-    rate_218[3] = g_62c988;
-    rate_218[4] = g_62c9bc;
-    rate_218[5] = g_62c9c0;
-    rate_218[6] = g_62c9c4;
+    rate_218[0] = g_flt_1_62c984;
+    rate_218[1] = g_flt_0_2_62c98c;
+    rate_218[2] = g_flt_99_99_62c990;
+    rate_218[3] = g_flt_0_01_62c988;
+    rate_218[4] = g_flt_1_62c9bc;
+    rate_218[5] = g_flt_1_62c9c0;
+    rate_218[6] = g_flt_1_3_62c9c4;
     rate_218[7] = g_flt_1_62c9c8;
     field_238[0] = 0;
     field_238[1] = 0;
@@ -2937,19 +2937,19 @@ void TRIBE_World::RateUp_5CE280(unsigned char kind)
     float* val;
     switch (kind) {
     case 1:
-        base = g_62c9bc;
+        base = g_flt_1_62c9bc;
         cnt = &field_238[0];
         acc = (float*)&field_238[1];
         val = &rate_218[4];
         break;
     case 0:
-        base = g_62c9c0;
+        base = g_flt_1_62c9c0;
         cnt = &field_238[4];
         acc = (float*)&field_238[5];
         val = &rate_218[5];
         break;
     case 2:
-        base = g_62c9c4;
+        base = g_flt_1_3_62c9c4;
         cnt = &field_238[2];
         acc = (float*)&field_238[3];
         val = &rate_218[6];
@@ -2993,19 +2993,19 @@ void TRIBE_World::RateDown_5CE3F0(unsigned char kind)
     float* val;
     switch (kind) {
     case 1:
-        base = g_62c9bc;
+        base = g_flt_1_62c9bc;
         cnt = &field_238[0];
         acc = (float*)&field_238[1];
         val = &rate_218[4];
         break;
     case 0:
-        base = g_62c9c0;
+        base = g_flt_1_62c9c0;
         cnt = &field_238[4];
         acc = (float*)&field_238[5];
         val = &rate_218[5];
         break;
     case 2:
-        base = g_62c9c4;
+        base = g_flt_1_3_62c9c4;
         cnt = &field_238[2];
         acc = (float*)&field_238[3];
         val = &rate_218[6];
@@ -3047,9 +3047,9 @@ int TRIBE_World::Step_5CE560(int n, float t, float* t_out, float* step_out)
 {
     float k;
     if (g_flt_100_61d990 * g_flt_0_5_62c9a0 > t)
-        k = g_62c9a8;
+        k = g_flt_0_03_62c9a8;
     else if ((g_flt_0_2_62c9a4 + g_flt_0_5_62c9a0) * g_flt_100_61d990 > t)
-        k = g_62c9ac;
+        k = g_flt_0_03_62c9ac;
     else
         k = g_flt_0_03_62c9b0;
     float nt = k * g_flt_100_61d990 + t;

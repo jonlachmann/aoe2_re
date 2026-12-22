@@ -113,7 +113,7 @@ int RGE_Missile_Object::Init_487A50(int a1, int a2, int a3, int a4, int a5)
 #endif
 
 #ifndef MATCHED_NATIVE
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x487AA0)
 int RGE_Missile_Object::Load_487AA0(int fd, int a2)
@@ -121,15 +121,15 @@ int RGE_Missile_Object::Load_487AA0(int fd, int a2)
     field_174 = 1;
     Load_4349F0(fd, a2);
     f4e = 0x3c;
-    if (g_6611fc > 7.09f)
+    if (g_save_version_6611fc > 7.09f)
         sub_4BE980(fd, &field_170, 4);
     else
         field_170 = (*(T487AA0MasterView **)&master_08)->f134;
-    if (g_6611fc >= 10.37f)
+    if (g_save_version_6611fc >= 10.37f)
         sub_4BE980(fd, &target_178, 4);
     else
         target_178 = -1;
-    if (g_6611fc >= 10.37f)
+    if (g_save_version_6611fc >= 10.37f)
         sub_4BE980(fd, &own_master_17c, 1);
     else
         own_master_17c = 0;
@@ -222,7 +222,7 @@ public:
     void Add_52BC40(RGE_Missile_Object* o, int a, int b, int c);
 };
 #include "ui/C_cluster_49B030.hpp"   // folded: H531D80, THit_488930, T621518Hit, T48F990Hit, T4915B0Hit
-extern int g_66e3f4;
+extern int g_scan_count_66e3f4;
 void Scan_48BAF0(RGE_Missile_Object* obj, float* p0, float* p1, int* list, int count, char draw, float scale);
 
 
@@ -291,8 +291,8 @@ T621518List* RGE_Missile_Object::LineHits_487E90(float x, float y, float z)
     p0[2] = Y();
     p1[2] = y;
     Scan_48BAF0(this, p1, p0, 0, 0, 0, 1.0f);
-    for (int i = 0; i < g_66e3f4; i++) {
-        RGE_Missile_Object* o = ((RGE_Missile_Object*)g_66e380[i]->unit_8);
+    for (int i = 0; i < g_scan_count_66e3f4; i++) {
+        RGE_Missile_Object* o = ((RGE_Missile_Object*)g_scan_nodes_66e380[i]->unit_8);
         if (o) {
             float dz = o->z_40 - z_40;
             if (dz >= -o->master_08->f3c && dz <= master_08->f3c)

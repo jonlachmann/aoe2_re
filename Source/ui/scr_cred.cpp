@@ -181,17 +181,17 @@ public:
 #include "app/rge_moving_object_shared.hpp"   // S4D6D40Area
 extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int target,
                                  int percent, int a5, int a6);
-extern PaletteEntry g_740260[256];  // start palette
-extern PaletteEntry g_73fe60[256];  // blended palette
-extern char g_740660;                 // fade in
-extern int g_740664;                  // target colour
-extern float g_73fe58;                // duration (s)
-extern int g_73fe4c;                  // kept entry 1
-extern int g_73fe48;                  // kept entry 2
-extern S4D6D40Area* g_740668;         // draw area
-extern int g_73fe5c;                  // start time
-extern float g_73fe54;                // duration squared
-extern int g_73fe50;                  // percent
+extern PaletteEntry g_fade_start_palette_740260[256];  // start palette
+extern PaletteEntry g_fade_palette_73fe60[256];  // blended palette
+extern char g_fade_in_740660;                 // fade in
+extern int g_fade_target_740664;                  // target colour
+extern float g_fade_duration_73fe58;                // duration (s)
+extern int g_fade_arg5_73fe4c;                  // kept entry 1
+extern int g_fade_arg6_73fe48;                  // kept entry 2
+extern S4D6D40Area* g_fade_area_740668;         // draw area
+extern int g_fade_start_73fe5c;                  // start time
+extern float g_fade_duration_sq_73fe54;                // duration squared
+extern int g_fade_percent_73fe50;                  // percent
 
 #endif
 
@@ -339,40 +339,40 @@ void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, cha
 {
     int i;
 
-    g_740668 = area;
-    g_740664 = target;
-    g_73fe58 = duration;
-    g_740660 = fade_in;
-    g_73fe4c = a5;
-    g_73fe48 = a6;
+    g_fade_area_740668 = area;
+    g_fade_target_740664 = target;
+    g_fade_duration_73fe58 = duration;
+    g_fade_in_740660 = fade_in;
+    g_fade_arg5_73fe4c = a5;
+    g_fade_arg6_73fe48 = a6;
     for (i = 0; i < 256; i++)
     {
-        g_740260[i].peRed = 0;
-        g_73fe60[i].peRed = 0;
-        g_740260[i].peBlue = 0;
-        g_73fe60[i].peBlue = 0;
-        g_740260[i].peGreen = 0;
-        g_73fe60[i].peGreen = 0;
-        g_740260[i].peFlags = 0;
-        g_73fe60[i].peFlags = 0;
+        g_fade_start_palette_740260[i].peRed = 0;
+        g_fade_palette_73fe60[i].peRed = 0;
+        g_fade_start_palette_740260[i].peBlue = 0;
+        g_fade_palette_73fe60[i].peBlue = 0;
+        g_fade_start_palette_740260[i].peGreen = 0;
+        g_fade_palette_73fe60[i].peGreen = 0;
+        g_fade_start_palette_740260[i].peFlags = 0;
+        g_fade_palette_73fe60[i].peFlags = 0;
     }
     if (src == 0)
     {
-        area->CopyPalette_461C70(g_740260);
+        area->CopyPalette_461C70(g_fade_start_palette_740260);
     }
     else
     {
         for (i = 0; i < 256; i++)
         {
-            g_740260[i].peRed = src[i].peRed;
-            g_740260[i].peBlue = src[i].peBlue;
-            g_740260[i].peGreen = src[i].peGreen;
-            g_740260[i].peFlags = src[i].peFlags;
+            g_fade_start_palette_740260[i].peRed = src[i].peRed;
+            g_fade_start_palette_740260[i].peBlue = src[i].peBlue;
+            g_fade_start_palette_740260[i].peGreen = src[i].peGreen;
+            g_fade_start_palette_740260[i].peFlags = src[i].peFlags;
         }
     }
-    g_73fe5c = timeGetTime();
-    g_73fe54 = g_73fe58 * g_73fe58;
-    g_73fe50 = g_740660 == 1 ? 0 : 100;
+    g_fade_start_73fe5c = timeGetTime();
+    g_fade_duration_sq_73fe54 = g_fade_duration_73fe58 * g_fade_duration_73fe58;
+    g_fade_percent_73fe50 = g_fade_in_740660 == 1 ? 0 : 100;
 }
 #endif
 
@@ -383,28 +383,28 @@ int __cdecl FadeStep_4D6E50()
     unsigned char done = 0;
     float t;
 
-    if (g_740660 == 1)
+    if (g_fade_in_740660 == 1)
     {
-        t = (float)(int)(timeGetTime() - g_73fe5c) * 0.001f;
-        if (g_73fe58 <= 0.0 || t > g_73fe58 || t < 0.0f ||
-            (g_73fe50 = (int)(t * t / g_73fe54 * 100.0f)) >= 100)
+        t = (float)(int)(timeGetTime() - g_fade_start_73fe5c) * 0.001f;
+        if (g_fade_duration_73fe58 <= 0.0 || t > g_fade_duration_73fe58 || t < 0.0f ||
+            (g_fade_percent_73fe50 = (int)(t * t / g_fade_duration_sq_73fe54 * 100.0f)) >= 100)
         {
-            g_73fe50 = 100;
+            g_fade_percent_73fe50 = 100;
             done = 1;
         }
     }
     else
     {
-        t = g_73fe58 - (float)(int)(timeGetTime() - g_73fe5c) * 0.001f;
-        if (g_73fe58 <= 0.0 || t > g_73fe58 || t < 0.0f ||
-            (g_73fe50 = (int)(t * t / g_73fe54 * 100.0f)) <= 0)
+        t = g_fade_duration_73fe58 - (float)(int)(timeGetTime() - g_fade_start_73fe5c) * 0.001f;
+        if (g_fade_duration_73fe58 <= 0.0 || t > g_fade_duration_73fe58 || t < 0.0f ||
+            (g_fade_percent_73fe50 = (int)(t * t / g_fade_duration_sq_73fe54 * 100.0f)) <= 0)
         {
-            g_73fe50 = 0;
+            g_fade_percent_73fe50 = 0;
             done = 1;
         }
     }
-    Blend_422E20(g_740260, g_73fe60, g_740664, g_73fe50, g_73fe4c, g_73fe48);
-    g_740668->SetPalette_461CA0(g_73fe60);
+    Blend_422E20(g_fade_start_palette_740260, g_fade_palette_73fe60, g_fade_target_740664, g_fade_percent_73fe50, g_fade_arg5_73fe4c, g_fade_arg6_73fe48);
+    g_fade_area_740668->SetPalette_461CA0(g_fade_palette_73fe60);
     return done;
 }
 #endif

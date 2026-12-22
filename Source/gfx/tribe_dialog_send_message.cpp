@@ -24,7 +24,7 @@ extern "C" void __cdecl sub_619860(int a1);
 #include <stdio.h>
 #include <stdlib.h>
 extern int g_66bda4;
-extern int g_66bda8;
+extern int g_send_msg_ime_66bda8;
 class B44D7E0_4B0F30 {
 public:
     B44D7E0_4B0F30(char* name);   // 0x4B0F30
@@ -234,7 +234,7 @@ C_vt61FD48_44D7E0::C_vt61FD48_44D7E0(TPanel* parent)
         return;
     y += 5;
     if (!Edit_4A4CE0(this, &edit_8a4, g_str_empty_662BE0, 0x41, 0, 0x7f, y, 0x183, 0x17, 0xb, 1,
-                     g_66bda8, 1))
+                     g_send_msg_ime_66bda8, 1))
         return;
     edit_8a4->SetHelp_4A21B0(0x7850, -1);
     if (!Add_4A3D40(this, &toggle_898, 0x266f, 0, 0x202, y, 0x17, 0x17, 10, 0, 0))
@@ -388,7 +388,7 @@ C_vt61FD48_44E2F0::~C_vt61FD48_44E2F0()
 // allies/enemies/all radio buttons tick the matching rows; a row box selects
 // the custom radio button. Then the rows go into the 0x664524 table.
 #include "ui/C_cluster_49F630.hpp"
-extern int g_66bda8;
+extern int g_send_msg_ime_66bda8;
 #include "ui/C_vt622368.hpp"   // folded: T44E450Player
 // WIP: 1504/1504 B, layout, calls and frame exact; two instructions differ
 // twice: the &buf argument of the chat-command call (game slot +0x5C, both
@@ -444,7 +444,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                     }
                 }
             } else if (code == 1) {
-                g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
+                g_send_msg_ime_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
                 if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
                     g_game_6645c4->Hook_41F730(0, 0);
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
@@ -453,7 +453,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
             return 1;
         }
         if (who == cancel_8b4) {
-            g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
+            g_send_msg_ime_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
             if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
                 g_game_6645c4->Hook_41F730(0, 0);
             g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);
@@ -467,7 +467,7 @@ int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int 
                     strcpy(buf, edit_8a4->GetText_4B32E0());
                 else
                     buf[0] = 0;
-                g_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
+                g_send_msg_ime_66bda8 = edit_8a4->GetImeOpenStatus_4B4550();
                 if (g_game_6645c4->Get9A9_4217B0() == 1 && !g_game_6645c4->field_B3C)
                     g_game_6645c4->Hook_41F730(0, 0);
                 g_panel_system_66ea48.SetCurrentPanel_49F770("Game Screen", 0);

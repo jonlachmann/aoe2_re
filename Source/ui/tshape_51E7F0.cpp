@@ -28,18 +28,18 @@ extern char __cdecl sub_4BEF00(char* path);
 extern int __cdecl sub_5FDCD4(char* path, int flags);     // _open
 extern int __cdecl sub_4BE490(int type, int id, int* owned, int* size);
 
-extern int g_655ad0;
-extern TShapeComment51E g_655ad8;
+extern int g_slp_version_655ad0;
+extern TShapeComment51E g_slp_comment_655ad8;
 
 #include "ui/tshape_tshape_51E7F0_shared2.hpp"   // TDrawSys51E
-extern TDrawSys51E* g_7407B0;
+extern TDrawSys51E* g_draw_list_7407B0;
 
-extern unsigned char g_7407b4;        // run open
-extern int g_7407b8;                  // run start
-extern int g_7407bc;                  // run length
-extern TSpan51F* g_7407c0;            // pair list
-extern int g_7407c4;                  // pair count
-extern int g_7407c8;                  // pair capacity
+extern unsigned char g_span_open_7407b4;        // run open
+extern int g_span_start_7407b8;                  // run start
+extern int g_span_length_7407bc;                  // run length
+extern TSpan51F* g_span_pairs_7407c0;            // pair list
+extern int g_span_pair_count_7407c4;                  // pair count
+extern int g_span_pair_cap_7407c8;                  // pair capacity
 // The recorder entry points are TShape thiscall members that never use
 // `this` (0x51F3D0 passes its ecx through, which shapes the register choice).
 

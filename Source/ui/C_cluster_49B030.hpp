@@ -160,5 +160,5 @@ public:
     void DrawLine_49F1C0(float x0, float y0, float x1, float y1, int color, int list);
     void Zero_49F240(int index);
 };
-extern TObNode* g_66e380[];
+extern TObNode* g_scan_nodes_66e380[];
 extern RGE_Object_Manager* g_object_manager_66db74;   // 0x66DB74 the obstruction / object manager

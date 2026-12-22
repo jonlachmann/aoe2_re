@@ -155,7 +155,7 @@ void RGE_Sound::Release_51FEB0(unsigned long now)
 #ifndef MATCHED_NATIVE
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
-extern unsigned char g_7407cc;
+extern unsigned char g_sound_muted_7407cc;
 // Second name for C_cluster_520720::Play_520A80: the original keeps the
 // mode-0 call site separate from the identical one VC6 would merge it with.
 class TWavePlay51F { public: int Play_520A80(char a1); };
@@ -167,7 +167,7 @@ MATCH_FUNC(0x51FF10)
 void RGE_Sound::Play_51FF10(int mode, int pan, int volume, short civ, short player)
 {
 #ifndef MATCHED_NATIVE
-    if (g_7407cc)
+    if (g_sound_muted_7407cc)
         return;
     short n = count_02;
     if (n <= 0)

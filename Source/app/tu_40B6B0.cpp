@@ -154,7 +154,7 @@ extern float g_flt_neg1_61c5a8;
 #include "app/T_407D50.hpp"
 #endif
 
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 
 // 0x4087D0 — vtable +0x310: as 0x408770 but by type id (0x474430) and the
 // id itself as the class key.
@@ -199,15 +199,15 @@ extern float g_flt_quarter_pi_620b10;
 // it is moving (+0x28C), else 0. Two call sites, as in the original.
 #ifndef MATCHED_NATIVE
 
-extern int g_66dfd4;
-extern int g_66e3f4;
+extern int g_skip_id_66dfd4;
+extern int g_scan_count_66e3f4;
 
 // 0x48D680 — vtable +0x130: 0x48D580 with a caller-supplied ignore list
 // (ids, n), else just the unit's owner.
 // Remaining diff: same as 0x48D580 (the original loads the colour index
 // before the owner chain); the rest matches.
 // W8: not retried (scheduler priority, see 0x48D580). Park with 0x48D580.
-extern int g_66dfcc;
+extern int g_skip_id_66dfcc;
 #endif
 
 #ifndef MATCHED_NATIVE
@@ -215,14 +215,14 @@ extern int g_66dfcc;
 #include "ui/C_vt6213C0.hpp"   // folded: T48D4MapDims, T48E120Map, T4926B0Map
 
 #include "ui/C_vt622368.hpp"   // folded: T48D8D0Owner
-extern int g_66dfc0;
+extern int g_path_ignore_id_66dfc0;
 
 #include "app/T4A83B0Finder.hpp"   // T4A83B0Finder
-extern T4A83B0Finder g_66FA50;
+extern T4A83B0Finder g_path_finder_66FA50;
 
-extern int g_73e28c;
-extern int g_73e290;
-extern int g_73e294;
+extern int g_path_arg7_73e28c;
+extern int g_path_arg8_73e290;
+extern int g_path_arg9_73e294;
 
 #endif
 
@@ -255,8 +255,8 @@ extern int g_73e294;
 #include "engine-late/C_vt62D238.hpp"   // game world (g_game_6645c4 +0x41C)
 #include "app/C_vt61CE24_shared2.hpp"   // T48EAE0Flags
 #include "app/T48EAE0Pts.hpp"   // T48EAE0Pts
-extern unsigned int g_6219a8;
-extern unsigned int g_6219ac;
+extern unsigned int g_path_category_bit0_6219a8;
+extern unsigned int g_path_category_bit1_6219ac;
 #endif
 // x87 shape: `double dz` keeps d.z on the stack for the first length, an
 // inline Z() accessor called twice gives the second square from the stack,
@@ -297,15 +297,15 @@ static inline float Z_48EAE0(const Vector3& v) { return v.z; }
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
 #include "app/T48F990Finder.hpp"   // T48F990Finder
-extern T48F990Finder g_66fa50;
-extern unsigned int g_6219b0;
-extern int g_64d4dc;
-extern int g_64d4e0;
-extern int g_64d4e4;
-extern float g_653268;
-extern int g_66e3fc;
-extern int g_66dfe4[128];
-extern int g_66dbc0[256];
+extern T48F990Finder g_path_finder_66fa50;
+extern unsigned int g_path_category_bit2_6219b0;
+extern int g_use_short_path_64d4dc;
+extern int g_use_quadtree_path_64d4e0;
+extern int g_use_tile_search_64d4e4;
+extern float g_path_leg_threshold_653268;
+extern int g_exclude_count_66e3fc;
+extern int g_exclude_ids_66dfe4[128];
+extern int g_block_ids_66dbc0[256];
 extern Vector3 g_66f630;
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)

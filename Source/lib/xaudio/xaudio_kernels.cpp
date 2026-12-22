@@ -54,11 +54,11 @@ struct XkL3 {
     XkChan ch[2];                 // +0x58C
 };
 extern unsigned __cdecl sub_5F32C0(XkBits* b, int n);
-extern unsigned char g_637e08[][6];
-extern unsigned char g_638a08[][6];
-extern int g_637ce8[][4];
-extern int g_637d18[][4];
-extern int g_635d00[][2];
+extern unsigned char g_xa_l3_lsf_tab_637e08[][6];
+extern unsigned char g_xa_l3_lsf_tab_is_638a08[][6];
+extern int g_xa_l3_lsf_nr_637ce8[][4];
+extern int g_xa_l3_lsf_nr_is_637d18[][4];
+extern int g_xa_l3_slen_635d00[][2];
 
 // 0x5F50C0 — Layer III scale factors, MPEG-1 (scfsi reuse from granule 0).
 // Source shape is literal straight-line reads (VC5 never unrolls).
@@ -68,8 +68,8 @@ MATCH_FUNC(0x5F50C0)
 void __cdecl XaL3Scale_5F50C0(XkBits* b, XkL3* s, int gr, int ch)
 {
     XkGr* g = &s->gr[gr][ch];
-    int slen1 = g_635d00[g->sfc_10][0];
-    int slen2 = g_635d00[g->sfc_10][1];
+    int slen1 = g_xa_l3_slen_635d00[g->sfc_10][0];
+    int slen2 = g_xa_l3_slen_635d00[g->sfc_10][1];
     if (g->win_14 != 0 && g->type_18 == 2) {
         if (g->mixed_1c != 0) {
             g->sfl_f0[0] = sub_5F32C0(b, slen1);
@@ -254,18 +254,18 @@ void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
     unsigned char* tab;
     int i, j;
     if (ch == 1 && s->is_588 != 0) {
-        tab = g_638a08[g->sfc_10 >> 1];
+        tab = g_xa_l3_lsf_tab_is_638a08[g->sfc_10 >> 1];
         is = 1;
     } else {
         is = 0;
-        tab = g_637e08[g->sfc_10];
+        tab = g_xa_l3_lsf_tab_637e08[g->sfc_10];
     }
     g->part2_4 = 0;
     g->pre_48 = tab[4];
     if (g->type_18 == 2) {
         if (g->mixed_1c != 0)
             return;
-        int* nr = g_637d18[is * 9 + tab[5]];
+        int* nr = g_xa_l3_lsf_nr_is_637d18[is * 9 + tab[5]];
         for (i = 0; i < 4; i++) {
             int slen = tab[i];
             int num = nr[i];
@@ -286,7 +286,7 @@ void __cdecl XaL3ScaleLsf_5F5A20(XkBits* b, XkL3* s, int ch)
         }
         g->sfs_54[12][0] = g->sfs_54[12][1] = g->sfs_54[12][2] = 0;
     } else {
-        int* nr = g_637ce8[is * 9 + tab[5]];
+        int* nr = g_xa_l3_lsf_nr_637ce8[is * 9 + tab[5]];
         int i_s1 = i;
         for (i_s1 = 0; i_s1 < 4; i_s1++) {
             int slen = tab[i_s1];
@@ -328,14 +328,14 @@ struct XkSfb {                    // scale-factor band (12 bytes)
 };
 extern void __cdecl sub_5F3290(XkBitsIn* b, int n);
 extern unsigned __cdecl sub_5F32C0(XkBitsIn* b, int n);
-extern float* g_639808;           // 2^(-x/4) table, indexed back from the global gain
-extern float g_639810[];          // x^(4/3)
-extern XkHuff g_642e78[];         // big-value tables
-extern XkHuff g_642f78[];         // count1 tables
-extern XkSfb g_635d80[][23];      // long bands per sample rate
-extern XkSfb g_636738[][40];      // short bands (13 x 3 windows + end) per sample rate
-extern int g_637818[];            // pretab
-extern int g_637870[];            // zeros (no preflag)
+extern float* g_xa_l3_gain_pow_639808;           // 2^(-x/4) table, indexed back from the global gain
+extern float g_xa_pow43_639810[];          // x^(4/3)
+extern XkHuff g_xa_l3_huff_big_642e78[];         // big-value tables
+extern XkHuff g_xa_l3_huff_count1_642f78[];         // count1 tables
+extern XkSfb g_xa_l3_long_bands_635d80[][23];      // long bands per sample rate
+extern XkSfb g_xa_l3_short_bands_636738[][40];      // short bands (13 x 3 windows + end) per sample rate
+extern int g_xa_l3_pretab_637818[];            // pretab
+extern int g_xa_l3_no_pretab_637870[];            // zeros (no preflag)
 
 // get1bit as a statement: "if (next bit) T else F". The original tests the bit
 // in each of the two refill paths and runs its own copy of T/F there (the
@@ -396,7 +396,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
     count = &s->ch[ch].count_1b00;
     *count = 0;
     if (g->type_18 == 2) {
-        float* gain = g_639808 - g->gain_c;
+        float* gain = g_xa_l3_gain_pow_639808 - g->gain_c;
         int lwin = 0;
         int cb = 0;
         int lim, step, isshort;
@@ -405,14 +405,14 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
             lim = 8;
             step = 1;
             isshort = 0;
-            m = g_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
+            m = g_xa_l3_long_bands_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
             scf = g->sfl_f0;
         } else {
             lim = 0;
             step = 3;
             isshort = 1;
             scf = g->sfs_54[0];
-            m = g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10];
+            m = g_xa_l3_short_bands_636738[s->hdr.id_0 * 3 + s->hdr.rate_10];
         }
         if (s->ms_584 != 0)
             gain += 2;
@@ -420,7 +420,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
         fg[1] = gain + (g->subgain_2c[1] << 3);
         fg[2] = gain + (g->subgain_2c[2] << 3);
         for (i = 0; i < 2; i++) {
-            XkHuff* h = &g_642e78[g->tsel_20[i]];
+            XkHuff* h = &g_xa_l3_huff_big_642e78[g->tsel_20[i]];
             int lp;
             for (lp = (int)l[i] / 2; lp != 0; lp--) {
                 int x, y;
@@ -429,7 +429,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                 if (mc-- == 0) {
                     if (!isshort && cb == lim) {
                         isshort = 1;
-                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                        m = &g_xa_l3_short_bands_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
                         scf = g->sfs_54[3];
                     }
                     if (isshort) {
@@ -455,7 +455,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         x += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XK_IFBIT(b, *xrpnt = -(g_639810[x] * v), *xrpnt = g_639810[x] * v)
+                    XK_IFBIT(b, *xrpnt = -(g_xa_pow43_639810[x] * v), *xrpnt = g_xa_pow43_639810[x] * v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
@@ -465,7 +465,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XK_IFBIT(b, *xrpnt = -(g_639810[y] * v), *xrpnt = g_639810[y] * v)
+                    XK_IFBIT(b, *xrpnt = -(g_xa_pow43_639810[y] * v), *xrpnt = g_xa_pow43_639810[y] * v)
                     part2remain--;
                 } else
                     *xrpnt = 0;
@@ -473,7 +473,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
             }
         }
         {
-            XkHuff* h = &g_642f78[g->c1t_50];
+            XkHuff* h = &g_xa_l3_huff_count1_642f78[g->c1t_50];
             for (i = l[3] / 4; i != 0 && part2remain > 0; i--) {
                 int a;
                 short* val = h->table_4;
@@ -485,7 +485,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                     if (!isshort && cb == lim) {
                         isshort = 1;
                         scf = g->sfs_54[3];
-                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                        m = &g_xa_l3_short_bands_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
                     }
                     if (isshort) {
                         v = fg[lwin][*scf++ << shift];
@@ -513,7 +513,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                 if (mc-- == 0) {
                     if (!isshort && cb == lim) {
                         isshort = 1;
-                        m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                        m = &g_xa_l3_short_bands_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
                         scf = g->sfs_54[3];
                     }
                     if (isshort) {
@@ -545,7 +545,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
             if (mc-- == 0) {
                 if (!isshort && cb == lim) {
                     isshort = 1;
-                    m = &g_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
+                    m = &g_xa_l3_short_bands_636738[s->hdr.id_0 * 3 + s->hdr.rate_10][9];
                 }
                 if (m->start_0 < 0)
                     break;
@@ -560,15 +560,15 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
             xrpnt += step;
         }
     } else {
-        pretab = g->pre_48 != 0 ? g_637818 : g_637870;
+        pretab = g->pre_48 != 0 ? g_xa_l3_pretab_637818 : g_xa_l3_no_pretab_637870;
         scf = g->sfl_f0;
-        float* gain = g_639808 - g->gain_c;
+        float* gain = g_xa_l3_gain_pow_639808 - g->gain_c;
         XkSfb* m;
         if (s->ms_584 != 0)
             gain += 2;
-        m = g_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
+        m = g_xa_l3_long_bands_635d80[s->hdr.id_0 * 3 + s->hdr.rate_10];
         for (i = 0; i < 3; i++) {
-            XkHuff* h = &g_642e78[g->tsel_20[i]];
+            XkHuff* h = &g_xa_l3_huff_big_642e78[g->tsel_20[i]];
             int lp;
             for (lp = (int)l[i] / 2; lp != 0; lp--) {
                 int x, y;
@@ -591,7 +591,7 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         x += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XK_IFBIT(b, *xrpnt++ = -(g_639810[x] * v), *xrpnt++ = g_639810[x] * v)
+                    XK_IFBIT(b, *xrpnt++ = -(g_xa_pow43_639810[x] * v), *xrpnt++ = g_xa_pow43_639810[x] * v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
@@ -600,14 +600,14 @@ void __cdecl XaL3Huffman_5F5C60(XkBitsIn* b, XkL3* s, int gr, int ch)
                         y += sub_5F32C0(b, h->linbits_0);
                         part2remain -= h->linbits_0;
                     }
-                    XK_IFBIT(b, *xrpnt++ = -(g_639810[y] * v), *xrpnt++ = g_639810[y] * v)
+                    XK_IFBIT(b, *xrpnt++ = -(g_xa_pow43_639810[y] * v), *xrpnt++ = g_xa_pow43_639810[y] * v)
                     part2remain--;
                 } else
                     *xrpnt++ = 0;
             }
         }
         {
-            XkHuff* h = &g_642f78[g->c1t_50];
+            XkHuff* h = &g_xa_l3_huff_count1_642f78[g->c1t_50];
             int i_s1;
             for (i_s1 = l[3] / 4; i_s1 != 0 && part2remain > 0; i_s1--) {
                 int a;
@@ -709,25 +709,25 @@ struct XkSynth {                  // polyphase synthesis state (XaSynth in xaudi
 };
 extern void __cdecl sub_5F1ED0(XkSynth* s);
 
-extern float g_631850[];
+extern float g_xa_scalefactors_631850[];
 
 #define XK_SF(c) \
     switch (p->scfsi_2c[c]) { \
     case 0: \
-        p->sf_34[c][0] = g_631850[sub_5F32C0(b, 6)]; \
-        p->sf_34[c][1] = g_631850[sub_5F32C0(b, 6)]; \
-        p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][0] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][1] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][2] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
         break; \
     case 1: \
-        p->sf_34[c][0] = p->sf_34[c][1] = g_631850[sub_5F32C0(b, 6)]; \
-        p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][0] = p->sf_34[c][1] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][2] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
         break; \
     case 2: \
-        p->sf_34[c][0] = p->sf_34[c][1] = p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][0] = p->sf_34[c][1] = p->sf_34[c][2] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
         break; \
     case 3: \
-        p->sf_34[c][0] = g_631850[sub_5F32C0(b, 6)]; \
-        p->sf_34[c][1] = p->sf_34[c][2] = g_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][0] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
+        p->sf_34[c][1] = p->sf_34[c][2] = g_xa_scalefactors_631850[sub_5F32C0(b, 6)]; \
         break; \
     }
 

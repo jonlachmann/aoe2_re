@@ -45,8 +45,8 @@ typedef void* HKEY_;
 #include "crt/win32_imports.hpp"
 
 extern char g_vt_6251E4;
-extern int g_64d4b0;
-extern int g_64d4b4;
+extern int g_str_ptr_1997_1999_64d4b0;
+extern int g_str_ptr_1995_1999_64d4b4;
 extern unsigned char g_64d4ac;
 
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
@@ -393,7 +393,7 @@ inline int operator==(const T6251Guid& x, const T6251Guid& y)
 {
     return !memcmp(&x, &y, sizeof(T6251Guid));
 }
-extern T6251Guid g_62e3a8;
+extern T6251Guid g_DPSPGUID_IPX_62e3a8;
 #include "ui/C_vt6251E4_tribe_screen_main_menu_shared2.hpp"   // T4EE340Svcs
 
 #include "game/tu_4378D0_tribe_screen_main_menu_shared.hpp"   // T4EE340Join
@@ -522,8 +522,8 @@ static inline int Usable_4EF220(T6251Ctl* c)
 // browser command line (+0xA08).
 #ifndef MATCHED_NATIVE
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
-extern T6251Guid g_62e3b8;
-extern T6251Guid g_62e3d8;
+extern T6251Guid g_DPSPGUID_TCPIP_62e3b8;
+extern T6251Guid g_DPSPGUID_MODEM_62e3d8;
 
 class T4F0480Net {
 public:
@@ -600,8 +600,8 @@ inline int operator==(const G4F0D70& a, const G4F0D70& b) { return !memcmp(&a, &
 #pragma intrinsic(strcpy)
 #pragma intrinsic(strlen)
 
-extern double g_73fac0;
-extern char g_73fac8;
+extern double g_cpu_speed_73fac0;
+extern char g_cpu_speed_done_73fac8;
 
 // 0x4F2350 — two chained helper calls.
 extern void __cdecl sub_4EE2D0();
@@ -849,7 +849,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         return;
     }
 
-    sprintf(text, GetString_4A2180(0x3ee), g_64d4b0);
+    sprintf(text, GetString_4A2180(0x3ee), g_str_ptr_1997_1999_64d4b0);
     M_4A4830(this, &field_7fc, text, 0x186, 0x1fb, 0x195, 0x5a, 10, 0, 0, 1);
     M_4A66F0(field_7fc);
     ((TRIBE_Screen_Main_Menu*)this)->M_4ECF00();
@@ -1081,7 +1081,7 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
             {
                 field_8cc->M_4B8040(field_20, this, rect.right - field_c + 6, 0x77, 0xf, 0xe,
                                     "circlep", 0xc4e0, 0, 1);
-                sprintf(line, GetString_4A2180(0x241c), g_64d4b0);
+                sprintf(line, GetString_4A2180(0x241c), g_str_ptr_1997_1999_64d4b0);
                 M_4A4830(this, &field_8b4, line,
                          field_8cc->GetX_47DA00() - field_c + field_8cc->Get_5C07A0(),
                          0x74, 0x14a, 0x14, 0xa, 0, 0, 0);
@@ -1093,12 +1093,12 @@ C_vt6251E4_4EB4B0::C_vt6251E4_4EB4B0() : TScreen6251("Main Menu")
         strcpy(text, GetString_4A2180(0x241b));
         strcat(text, GetString_4A2180(0x2424));
         strcat(text, " ");
-        sprintf(line, GetString_4A2180(0x241c), g_64d4b0);
+        sprintf(line, GetString_4A2180(0x241c), g_str_ptr_1997_1999_64d4b0);
         strcat(text, line);
         M_4A4830(this, &field_8b0, text, 0x1b8, 0x96, 0x14a, 0x14, 0xa, 0, 0, 0);
     }
     M_4A4570(this, &field_8b8, 0x241d, 0x1b8, 0x88, 0x14a, 0x14, 0xa, 0, 0, 0);
-    sprintf(line, GetString_4A2180(0x2423), g_64d4b4);
+    sprintf(line, GetString_4A2180(0x2423), g_str_ptr_1995_1999_64d4b4);
     M_4A4830(this, &field_8bc, line, 0x1b8, 0x9c, 0x14a, 0x66, 0xa, 0, 0, 1);
     M_4A4570(this, &field_8c0, 0x241e, 0x1b8, 0x107, 0x5f, 0x14, 0xa, 0, 0, 0);
     if (field_8c0 && field_8c0->M_4BD6A0(&rect))
@@ -1861,7 +1861,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
             LeaveSession_4ECE90();
             if (CTL340(field_9e8)->M_4BD5A0() == -2
                 || (CTL340(field_9e8)->M_4BD5A0() != -1
-                    && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3a8))
+                    && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_DPSPGUID_IPX_62e3a8))
             {
                 SetTabRing_4F0F70(0);
                 HostService_4F1010();
@@ -2750,7 +2750,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
             SCREENS->SetCurrentPanel_49F770("Main Menu", 0);
             g_game_6645c4->M_41F8A0();
             T6251Guid cur = NET480->field_12dc;
-            if (cur == g_62e3b8)
+            if (cur == g_DPSPGUID_TCPIP_62e3b8)
                 g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
             else
                 g_game_6645c4->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
@@ -2762,7 +2762,7 @@ void C_vt6251E4_4EE340::M_4F0480(int a1)
             CoCreateGuid(&guid);
             int ok = NET480->HostSession_42E730(&guid, 0,
                 CTL340(field_9e8)->M_4BD5A0() >= 0
-                && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_62e3d8);
+                && ((T4EE340Svcs*)field_9f8)->M_4379E0(CTL340(field_9e8)->M_4BD5A0()) == g_DPSPGUID_MODEM_62e3d8);
             void* wnd = FindWindowA("closedpw", "closedpw");
             if (wnd)
                 SendMessageA(wnd, 0x10, 0, 0);
@@ -2867,7 +2867,7 @@ void TRIBE_Screen_Main_Menu::HostService_4F1010()
     if (CTL340(service_list_9e8)->M_4BD5A0() == -1)
         return;
     if (CTL340(service_list_9e8)->M_4BD5A0() != -2
-        && services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3b8)
+        && services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_DPSPGUID_TCPIP_62e3b8)
     {
         new T4477D0_4477D0(this);
         return;
@@ -2888,7 +2888,7 @@ void TRIBE_Screen_Main_Menu::HostService_4F1010()
     {
         if (CTL340(service_list_9e8)->M_4BD5A0() == -2)
             return;
-        if (services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3a8)
+        if (services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_DPSPGUID_IPX_62e3a8)
         {
             field_c25 = 1;
             g_comm_handler_664520->SetGuid_42F0B0(
@@ -2964,9 +2964,9 @@ void TRIBE_Screen_Main_Menu::Join_4F1390(int a1)
 // logic-check 2026-12-17: +0xc field flag is false positive; original copies
 // 16-byte field_12dc Guid to stack (0xc is its fourth dword), ours compares
 // the same 16 bytes directly via lea edi,[eax+0x12dc] and repe cmpsd.
-// WIP: 116 instructions differ (was 166; permute: removed temp cur=NET480->field_12dc in both blocks, comm swap g_62e3b8==field kept in both for gain; removed neutral fp1 and formatted if/else normally; parked entry removed). Left: register/scheduling differences.
+// WIP: 116 instructions differ (was 166; permute: removed temp cur=NET480->field_12dc in both blocks, comm swap g_DPSPGUID_TCPIP_62e3b8==field kept in both for gain; removed neutral fp1 and formatted if/else normally; parked entry removed). Left: register/scheduling differences.
 // big-WIP 2026-12-17 (no change, 116): the original does copy the Guid to the stack
-// (`T6251Guid cur = NET480->field_12dc; if (cur == g_62e3b8)` with the if/else call:
+// (`T6251Guid cur = NET480->field_12dc; if (cur == g_DPSPGUID_TCPIP_62e3b8)` with the if/else call:
 // right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
 // wave 3 2026-12-21 (blk 97 -> 90): the registry/join-list strings copied into names[]/addrs[] are named
 // call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20). Structure pass 2: 0..19 flat at 109 / 90, 20+ worse after the TU gained globals.hpp: 16.
@@ -2983,7 +2983,7 @@ int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
         goto ret0;
     {
         
-        if (g_62e3b8 == NET480->field_12dc)
+        if (g_DPSPGUID_TCPIP_62e3b8 == NET480->field_12dc)
             g_game_6645c4->M_5B44D0(0x4c5, "scr3", 0xc385, 0);
         else
             g_game_6645c4->M_5B44D0(0x4c4, "scr3", 0xc385, 0);
@@ -3061,7 +3061,7 @@ join:
     }
     {
         
-        if (g_62e3b8 == NET480->field_12dc && svc != -2) {
+        if (g_DPSPGUID_TCPIP_62e3b8 == NET480->field_12dc && svc != -2) {
             char flags[10];
             char* names[10];
             char* addrs[10];
@@ -3145,7 +3145,7 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
     SCREENS->SetCurrentPanel_49F770("Join Screen", 0);
     g_game_6645c4->M_41F8A0();
     cur = NET480->field_12dc;
-    if (cur == g_62e3b8)
+    if (cur == g_DPSPGUID_TCPIP_62e3b8)
         g_game_6645c4->M_5B44D0(0x4c3, "scr3", 0xc385, 0);
     else
         g_game_6645c4->M_5B44D0(0x4c2, "scr3", 0xc385, 0);
@@ -3161,7 +3161,7 @@ int TRIBE_Screen_Main_Menu::HostSavedGame_4F1C80(int a1)
     g_comm_handler_664520->M_42DFB0((char*)&hdr + 0x120, &hdr, hdr.field_58c);
     int ok = NET480->HostSession_42E730((T6251Guid*)&hdr, hdr.field_58c,
         CTL340(service_list_9e8)->M_4BD5A0() >= 0
-        && services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_62e3d8);
+        && services_9f8->M_4379E0(CTL340(service_list_9e8)->M_4BD5A0()) == g_DPSPGUID_MODEM_62e3d8);
     void* wnd = FindWindowA("closedpw", "closedpw");
     if (wnd)
         SendMessageA(wnd, 0x10, 0, 0);

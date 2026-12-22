@@ -138,7 +138,7 @@ TribeMainDecisionAIModule* TribeMainDecisionAIModule::D_56AC10(int flags)
 // the version-dependent tail fields.
 #ifndef MATCHED_NATIVE
 #include <string.h>
-extern float g_6611fc;
+extern float g_save_version_6611fc;
 extern int g_664554;
 extern void __cdecl sub_4BE980(int fd, void* p, int n);
 class A56AC30 {
@@ -220,7 +220,7 @@ C_vt6299CC_56AC30::C_vt6299CC_56AC30(int id, char* name, void* player, int fd)
     sub_4BE980(fd, &id_5284, 4);
     sub_4BE980(fd, &f5288, 4);
     sub_4BE980(fd, &f528c, 4);
-    if (g_6611fc >= 1.2f) {
+    if (g_save_version_6611fc >= 1.2f) {
         sub_4BE980(fd, &f5290[0], 4);
         sub_4BE980(fd, &f5290[1], 4);
         sub_4BE980(fd, &f5290[2], 4);
@@ -228,14 +228,14 @@ C_vt6299CC_56AC30::C_vt6299CC_56AC30(int id, char* name, void* player, int fd)
         sub_4BE980(fd, &f5290[4], 4);
         sub_4BE980(fd, &f5290[5], 4);
     }
-    if (g_6611fc >= 7.08f) {
+    if (g_save_version_6611fc >= 7.08f) {
         sub_4BE980(fd, &f52a8, 4);
         sub_4BE980(fd, &f52ac, 4);
         sub_4BE980(fd, f52b0, 0x24);
     } else
         memset(f52b0, 0, sizeof(f52b0));
     int i;
-    if (g_6611fc >= 10.89f) {
+    if (g_save_version_6611fc >= 10.89f) {
         for (i = 0; i < 10; i++)
             sub_4BE980(fd, &f52d4[i], 4);
     } else {

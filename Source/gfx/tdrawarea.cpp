@@ -100,7 +100,7 @@ struct TDrawSysList {
 };
 
 // MFILL switch (0x65299C): nonzero = fill here, 0 = defer to 0x460360.
-extern int g_65299c;
+extern int g_no_mfill_65299c;
 
 // Fills rect a1 (inclusive {l,t,r,b}, whole area when 0) with colour a2: a
 // GDI (type-1) area memsets its DIB rows clipped to the area, a DirectDraw
@@ -132,8 +132,8 @@ extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, i
 extern "C" void sub_445850(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
                            int w, int h, int* sblk, unsigned char* sbits,
                            int sl, int st, int sw, int sh, int a14, int a15, int a16);
-extern int g_66c9b0;
-extern int g_66c9b4;
+extern int g_blt_result_66c9b0;
+extern int g_draw_error_66c9b4;
 
 // One opaque run of a row's span list: inclusive [start, end] columns.
 struct TSpan {
@@ -528,7 +528,7 @@ MATCH_FUNC(0x460180)
 void TDrawArea::Fill_460180(int* a1, int a2)
 {
     DDBltFx fx;
-    if (g_65299c == 0) {
+    if (g_no_mfill_65299c == 0) {
         Fill_460360(a1, a2);
         return;
     }
@@ -828,8 +828,8 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 
 }
 
-// 2026-12-20 MATCH: the GDI branch `goto done` to one shared final `g_66c9b4 = 0` (VC6 tail-copies it into
-// both GDI arms) plus `g_66c9b4 = 0; if (hr && (g_66c9b4 = Error(hr))) return;` before it. The old form (each
+// 2026-12-20 MATCH: the GDI branch `goto done` to one shared final `g_draw_error_66c9b4 = 0` (VC6 tail-copies it into
+// both GDI arms) plus `g_draw_error_66c9b4 = 0; if (hr && (g_draw_error_66c9b4 = Error(hr))) return;` before it. The old form (each
 // path its own store) split the #0 web and hoisted 0 into edi.
 MATCH_FUNC(0x460880)
 void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
@@ -922,18 +922,18 @@ void TDrawArea::Blt_460880(TDrawArea* dst, int x, int y, int* rect, int trans)
     }
     if (d.left >= d.right || d.top >= d.bottom || s.left >= s.right || s.top >= s.bottom)
         return;
-    g_66c9b0 = 1;
+    g_blt_result_66c9b0 = 1;
     int hr;
     if (ColorKeyOn_EC != 0 && trans != 0)
         hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1008000, 0);
     else
         hr = dst->Surface_3C->lpVtbl->fn_14(dst->Surface_3C, &d, Surface_3C, &s, 0x1000000, 0);
-    g_66c9b0 = hr;
-    g_66c9b4 = 0;
-    if (hr != 0 && (g_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) != 0)
+    g_blt_result_66c9b0 = hr;
+    g_draw_error_66c9b4 = 0;
+    if (hr != 0 && (g_draw_error_66c9b4 = DrawSystem_0->Error_45F1A0(hr)) != 0)
         return;
 done:
-    g_66c9b4 = 0;
+    g_draw_error_66c9b4 = 0;
 }
 
 // 0x460BF0 — copy the source rect to dst at (dx, dy), only the columns listed

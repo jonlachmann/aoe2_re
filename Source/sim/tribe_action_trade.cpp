@@ -19,7 +19,7 @@ extern char g_vt_6291ACf;
 // (saves >= 10.07) and +0x48..+0x50 (saves >= 10.04) default to -1.
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int file, void* buf, int len);
-extern float g_6611fc;                // data file version
+extern float g_save_version_6611fc;                // data file version
 class T54AFE0Obj {
 public:
     char pad_00[0x0c];
@@ -286,7 +286,7 @@ C_vt6291AC_54AFE0::C_vt6291AC_54AFE0(int file, int unit)
     : T54AFE0Action(file, unit, 1)
 {
     code_04 = 0x6f;
-    if (g_6611fc >= 10.04f) {
+    if (g_save_version_6611fc >= 10.04f) {
         sub_4BE980(file, &b48, 1);
         sub_4BE980(file, &f4c, 4);
         sub_4BE980(file, &f50, 4);
@@ -295,7 +295,7 @@ C_vt6291AC_54AFE0::C_vt6291AC_54AFE0(int file, int unit)
         f4c = 0;
         f50 = 0;
     }
-    if (g_6611fc >= 10.07f) {
+    if (g_save_version_6611fc >= 10.07f) {
         sub_4BE980(file, &f40, 4);
         sub_4BE980(file, &f44, 4);
     } else {

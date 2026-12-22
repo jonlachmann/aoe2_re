@@ -310,7 +310,7 @@ struct R4BBAE0 { int l, t, r, b; };
 #include "C_pnl_inp.hpp"
 #include "crt/crt_callees.hpp"
 
-extern unsigned char g_73e355;
+extern unsigned char g_str_empty_73e355;
 
 #include "ui/T51E7F0Entry.hpp"
 
@@ -342,7 +342,7 @@ extern char s_10_653700[];                                  // "10"
 // 0x4BAE80 — slot +0x108: expand the <tag> markup of `text` (0x4BAFB0) into
 // the shared 0x73E358 buffer, or a heap buffer of twice the length when that
 // would not fit, and hand the result plus its style-run list to slot +0xFC.
-extern char g_73E358[];
+extern char g_markup_buf_73E358[];
 extern void* __cdecl New_5F8F60_inp(unsigned int n);
 
 // 0x4BAFB0 — tooltip markup expander. Copies `src` into `dst`, replacing
@@ -450,8 +450,8 @@ struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
     unsigned char pad[3];
 };
 
-extern int g_73F360;
-extern int g_73F35C;
+extern int g_wrap_time_sum_73F360;
+extern int g_wrap_time_73F35C;
 #include "globals.hpp"
 
 #define I32(o) (*(int*)((char*)this + o))
@@ -530,7 +530,7 @@ void C_cluster_4BAE20::Other_4A2140(int a1, char* a2, int a3)
 // 0x4BD560 — walk the +0xF8 node chain for index a1 and return its +0x04 slot
 // value; when absent, clear the first byte of the 0x73E354 fallback and return
 // its address.
-extern char g_73e354[];
+extern char g_str_empty_73e354[];
 struct T4BD560Node {
     int field_00;
     int field_04;                 // +0x04 returned slot
@@ -951,15 +951,15 @@ int TInputPanel::WordWrapAppend_4BA810(char* a1, void* a2, int a3)
     int t0 = (int)timeGetTime();
     int offset = 0;
     int cnt = 0;
-    g_73F360 = 0;
+    g_wrap_time_sum_73F360 = 0;
     if (a1 == 0)
     {
-        g_73F35C = (int)timeGetTime() - t0;
+        g_wrap_time_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
     if (*a1 == 0)
     {
-        g_73F35C = (int)timeGetTime() - t0;
+        g_wrap_time_73F35C = (int)timeGetTime() - t0;
         return 1;
     }
     int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
@@ -1131,7 +1131,7 @@ copy:
         }
         int t = (int)timeGetTime();
         int r = SliceStyleRuns_4BA6E0(a1, s, k, (int)a2, offset);
-        g_73F360 += (int)timeGetTime() - t;
+        g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
         if (a3)
         {
             ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)buf, 0, r);
@@ -1155,7 +1155,7 @@ copy:
     }
     int t = (int)timeGetTime();
     int r = SliceStyleRuns_4BA6E0(a1, s, n, (int)a2, offset);
-    g_73F360 += (int)timeGetTime() - t;
+    g_wrap_time_sum_73F360 += (int)timeGetTime() - t;
     if (a3)
         ((C_cluster_4BAE20*)this)->InsertLineText_4BD000(cnt, (int)s, 0, r);
     else
@@ -1165,7 +1165,7 @@ copy:
         g_iat_ReleaseDC_61C2B4(0, (void*)hdc);
     else
         ((TDrawArea*)I32(0x20))->ReleaseDC_45FEA0("pnl_txt::word_wrap_append");
-    g_73F35C = (int)timeGetTime() - t0;
+    g_wrap_time_73F35C = (int)timeGetTime() - t0;
     return 1;
 }
 #pragma function(memset)
@@ -1212,8 +1212,8 @@ void TInputPanel::SetMarkupText_4BAE80(char* text, int id, int mode)
     int len = strlen(text) * 2;
     if (len < 0x1000)
     {
-        int runs = ExpandMarkup_4BAFB0(text, g_73E358, id, mode);
-        SetTextLines_FC(g_73E358, runs);
+        int runs = ExpandMarkup_4BAFB0(text, g_markup_buf_73E358, id, mode);
+        SetTextLines_FC(g_markup_buf_73E358, runs);
         return;
     }
     char* buf = (char*)New_5F8F60_inp(len);
@@ -2773,8 +2773,8 @@ char* TInputPanel::GetLineText_4BD4B0(int index)
             return node->field_0;
         i++;
     }
-    g_73e355 = 0;
-    return (char*)&g_73e355;
+    g_str_empty_73e355 = 0;
+    return (char*)&g_str_empty_73e355;
 }
 
 // 0x4BD4E0 — walk the +0xF8 indexed node chain to the matching index and copy
@@ -2818,8 +2818,8 @@ int C_cluster_4BD5A0::GetLineText2_4BD560(int a1)
     for (T4BD560Node* n = (*(T4BD560Node **)&list_F8); n; n = n->next, i++)
         if (i == a1)
             return n->field_04;
-    g_73e354[0] = 0;
-    return (int)g_73e354;
+    g_str_empty_73e354[0] = 0;
+    return (int)g_str_empty_73e354;
 }
 
 MATCH_FUNC(0x4BD5A0)

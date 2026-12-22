@@ -45,7 +45,7 @@ void TB5View40E4::AddSN_580B30(int a1, int a2, int a3)
 
 #ifndef MATCHED_NATIVE
 // 0x59BC60 — tribe player load constructor: base player load ctor 0x4A9FD0,
-// then the tribe fields read from fd gated by the data version g_6611fc,
+// then the tribe fields read from fd gated by the data version g_save_version_6611fc,
 // a new tech tree (0x5900E6), resource tracker (0x538660), tech-link object
 // (0x591BC0), the AI (0x56AC30, computer players only) and two object sets.
 // Local views kept: the EH load ctor needs a polymorphic base view with a
@@ -58,7 +58,7 @@ void TB5View40E4::AddSN_580B30(int a1, int a2, int a3)
 // is scheduled earlier). Tried: block-scoped loop index, float / inline-helper
 // clears, memset forms.
 #include "sim/C_cluster_591BC0.hpp"
-extern char g_75fc58;
+extern char g_save_marker_75fc58;
 #endif
 
 // 0x59CE70 — TRIBE_Player save: the base player save (0x4AC4E0), then the
@@ -68,7 +68,7 @@ extern char g_75fc58;
 // computer player, whether an AI follows plus the AI itself (slot +0x3C).
 // Sections are separated by the marker byte at 0x65CA24.
 #include "ui/C_vt622368.hpp"
-extern char g_65ca24;              // save section marker
+extern char g_save_marker_0b_65ca24;              // save section marker
 #define P59CE70(o) ((char*)this + (o))
 #undef P59CE70
 
@@ -90,9 +90,9 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 // then each present master through 0x59DF30), the +0x88 / +0x164 helpers,
 // the three object lists (+0x78/+0x7C/+0x80, sized by gaia or not) and the
 // +0x1C00 set of finished buildings with a +0x1FA link. Files from version
-// 10.55 carry a marker byte (g_75fc58) between the sections.
-extern char g_75fc58;
-#define B5_MARK(fd) if (g_6611fc >= 10.55f) sub_4BE980(fd, &g_75fc58, 1)
+// 10.55 carry a marker byte (g_save_marker_75fc58) between the sections.
+extern char g_save_marker_75fc58;
+#define B5_MARK(fd) if (g_save_version_6611fc >= 10.55f) sub_4BE980(fd, &g_save_marker_75fc58, 1)
 #undef B5_MARK
 
 #include "engine-late/C_vt62D238.hpp"   // folded: T59DF30World, T5A02F0World, T5A2800World
@@ -186,18 +186,18 @@ typedef int (__cdecl* Fn5A1FC0P3s)(void* f, const char* fmt, char* a);
 typedef int (__cdecl* Fn5A1FC0P7)(void* f, const char* fmt, int a, int b, int c, int d, int e);
 
 // 0x5A2640: rebuild the +0x248 selection-flag mask from the 40 selected units
-// (+0x1A8, +0x24C non-null count); g_75FC54/g_75FC50 count/remember class-0x12 units.
-extern int g_75FC50;
-extern int g_75FC54;
-extern int g_65ca20;              // class flag table size
-extern int g_65c930[];            // per-class flag bits
+// (+0x1A8, +0x24C non-null count); g_help_unit_count_75FC54/g_help_unit_id_75FC50 count/remember class-0x12 units.
+extern int g_help_unit_id_75FC50;
+extern int g_help_unit_count_75FC54;
+extern int g_class_flags_count_65ca20;              // class flag table size
+extern int g_class_flags_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
 
 #include "app/ProgInfo.hpp"   // folded: T5A2800Opts
 
-extern int g_75FC50;
-extern int g_75FC54;
+extern int g_help_unit_id_75FC50;
+extern int g_help_unit_count_75FC54;
 
 inline TCursorHelpEntry* FindEntry5A2800(TCursorHelpEntry* arr, int cnt, int id)
 {
@@ -224,4 +224,4 @@ inline TCursorHelpEntry* FindEntry5A2800(TCursorHelpEntry* arr, int cnt, int id)
 // 0x5A5340 — upgrade an object to its +0x1FA type (slot +0x5C); live
 // objects (+0x3C > 0) then refresh (slot +0x74) the up to 25 objects 0x531D80
 // lists and stamp +0x114 with the world time.
-extern int g_75fbec[25];
+extern int g_upgrade_scan_ids_75fbec[25];

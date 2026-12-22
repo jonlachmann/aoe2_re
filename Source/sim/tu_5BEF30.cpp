@@ -63,7 +63,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     rge_read_4BE980(fd, &textId_10, 4);
     rge_read_4BE980(fd, &active_5, 1);
     rge_read_4BE980(fd, &order_8, 4);
-    if (g_65dcf8 >= 1.6)
+    if (g_scenario_version_65dcf8 >= 1.6)
         rge_read_4BE980(fd, &timer_38, 4);
     int len;
     rge_read_4BE980(fd, &len, 4);
@@ -85,7 +85,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     field_34 = count_30;
     for (i = 0; i < count_30; i++)
         array_28[i] = (int)new T5BDDF0Eff(fd, owner_3c->Names0C_47DA00(), i);
-    if (g_65dcf8 >= 1.3) {
+    if (g_scenario_version_65dcf8 >= 1.3) {
         for (i = 0; i < count_30; i++)
             rge_read_4BE980(fd, &effOrder_2c[i], 4);
     } else {
@@ -100,7 +100,7 @@ Trig_5BEF80::Trig_5BEF80(int fd, S5BFCC0* owner)
     field_24 = count_20;
     for (i = 0; i < count_20; i++)
         array_18[i] = (int)new T5BD550Cond(fd, owner_3c->Names08_47D9F0(), i);
-    if (g_65dcf8 >= 1.3) {
+    if (g_scenario_version_65dcf8 >= 1.3) {
         for (i = 0; i < count_20; i++)
             rge_read_4BE980(fd, &condOrder_1c[i], 4);
     } else {
