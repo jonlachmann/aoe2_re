@@ -375,3 +375,7 @@ extern int g_6642ec;
 extern float g_6289f8;
 extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c5;
+class RGE_Player;
+class RGE_Game_World;
+extern RGE_Player* g_player_7409ec;          // 0x7409EC the AI player the script runs for (0x54F640 sets the world)
+extern RGE_Game_World* g_world_7409f4;       // 0x7409F4 its world

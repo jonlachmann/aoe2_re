@@ -18,7 +18,6 @@
 // sub_54F160 (VA 0x54F160, 0x11 bytes) - cdecl: stores the arg at
 // [global 0x7409E4 + 0x104].
 extern char* g_7409E4;
-extern char* g_player_7409ec;
 extern char* g_7409E0;
 class TAIRuleEngine;
 extern TAIRuleEngine* g_ai_rule_engine_7409f0;   // the rule engine (app/C_cluster_40F0C0.hpp)
@@ -67,7 +66,6 @@ public:
     void Add_550870(int id, int a2);
 };
 // Views for the 0x54E010..0x54ED50 rule actions.
-extern char* g_world_7409f4;                // game world (players at +0x4C)
 extern char g_7409F8[];               // 256-byte chat string buffer
 class T5628D0Slot {
 public:
@@ -327,7 +325,7 @@ void __cdecl sub_54DE00(int id, int v)
             return;
     }
     if (v >= 1 && v <= 0x100)
-        g_740E58[*(int*)(g_player_7409ec + 0x9c)][v - 1] &= ~(1 << (id - 1));
+        g_740E58[g_player_7409ec->player_id][v - 1] &= ~(1 << (id - 1));
 #endif
 }
 
@@ -450,7 +448,7 @@ MATCH_FUNC(0x54E260)
 void __cdecl sub_54E260(int a)
 {
 #ifndef MATCHED_NATIVE
-    if (*(short*)(g_player_7409ec + 0xa1c) >= 1)
+    if (g_player_7409ec->type_count2_974[0x54] >= 1)
         ((T54E260Player*)g_player_7409ec)->Cmd_59F750(a);
 #endif
 }
@@ -471,7 +469,7 @@ MATCH_FUNC(0x54E2B0)
 void __cdecl sub_54E2B0(int id)
 {
 #ifndef MATCHED_NATIVE
-    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(id), -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98, g_ai_rule_engine_7409f0->Item_40E270(id), -1, 0);
 #endif
 }
 
@@ -480,7 +478,7 @@ MATCH_FUNC(0x54E2E0)
 void __cdecl sub_54E2E0(int id)
 {
 #ifndef MATCHED_NATIVE
-    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98),
+    g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98,
         g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
@@ -491,7 +489,7 @@ void __cdecl sub_54E320(int a, int b)
 {
 #ifndef MATCHED_NATIVE
     int id = rand() % b + a;
-    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98),
+    g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98,
         g_game_6645c4->GetString_41C920(id, g_7409F8, 0x100), -1, 0);
 #endif
 }
@@ -500,8 +498,8 @@ MATCH_FUNC(0x54E370)
 void __cdecl sub_54E370(int a)
 {
 #ifndef MATCHED_NATIVE
-    if ((char*)g_game_6645c4->CurrentPlayer_41F840() == g_player_7409ec)
-        g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), g_ai_rule_engine_7409f0->Item_40E270(a), -1, 0);
+    if ((char*)g_game_6645c4->CurrentPlayer_41F840() == (char*)g_player_7409ec)
+        g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98, g_ai_rule_engine_7409f0->Item_40E270(a), -1, 0);
 #endif
 }
 
@@ -511,7 +509,7 @@ MATCH_FUNC(0x54E3C0)
 void __cdecl sub_54E3C0(int id)
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -525,7 +523,7 @@ MATCH_FUNC(0x54E420)
 void __cdecl sub_54E420(int id)
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -548,7 +546,7 @@ MATCH_FUNC(0x54E4B0)
 void __cdecl sub_54E4B0(int id)
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -556,10 +554,10 @@ void __cdecl sub_54E4B0(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_game_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[p];
             if (!((T7409ECPlayer*)g_player_7409ec)->Stance_4AD440(p)
-                && !pl->Stance_4AD440(*(int*)(g_player_7409ec + 0x9c))
-                && *(unsigned char*)(g_player_7409ec + 0x154) == 1
+                && !pl->Stance_4AD440(g_player_7409ec->player_id)
+                && g_player_7409ec->b154 == 1
                 && pl->b154 == 1)
                 to[i] = 'Y';
         }
@@ -573,7 +571,7 @@ MATCH_FUNC(0x54E580)
 void __cdecl sub_54E580(int id)
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -581,10 +579,10 @@ void __cdecl sub_54E580(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_game_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[p];
             if (!((T7409ECPlayer*)g_player_7409ec)->Stance_4AD440(p)
-                && !pl->Stance_4AD440(*(int*)(g_player_7409ec + 0x9c))
-                && *(unsigned char*)(g_player_7409ec + 0x154) == 1
+                && !pl->Stance_4AD440(g_player_7409ec->player_id)
+                && g_player_7409ec->b154 == 1
                 && pl->b154 == 1)
                 to[i] = 'Y';
         }
@@ -606,7 +604,7 @@ MATCH_FUNC(0x54E680)
 void __cdecl sub_54E680(int id)
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -614,10 +612,10 @@ void __cdecl sub_54E680(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_game_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[p];
             if (((T7409ECPlayer*)g_player_7409ec)->Stance_4AD440(p)
-                || pl->Stance_4AD440(*(int*)(g_player_7409ec + 0x9c))
-                || *(unsigned char*)(g_player_7409ec + 0x154) != 1
+                || pl->Stance_4AD440(g_player_7409ec->player_id)
+                || g_player_7409ec->b154 != 1
                 || pl->b154 != 1)
                 to[i] = 'Y';
         }
@@ -631,7 +629,7 @@ MATCH_FUNC(0x54E750)
 void __cdecl sub_54E750(int id)
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -639,10 +637,10 @@ void __cdecl sub_54E750(int id)
     for (int i = 0; i < 9; i++) {
         int p = g_game_6645c4->Get_422210(i);
         if (p > 0) {
-            T7409ECPlayer* pl = ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[p];
+            T7409ECPlayer* pl = ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[p];
             if (((T7409ECPlayer*)g_player_7409ec)->Stance_4AD440(p)
-                || pl->Stance_4AD440(*(int*)(g_player_7409ec + 0x9c))
-                || *(unsigned char*)(g_player_7409ec + 0x154) != 1
+                || pl->Stance_4AD440(g_player_7409ec->player_id)
+                || g_player_7409ec->b154 != 1
                 || pl->b154 != 1)
                 to[i] = 'Y';
         }
@@ -691,7 +689,7 @@ void __cdecl sub_54E850(int id, int v)
         if (id == -1)
             return;
     }
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -733,7 +731,7 @@ void __cdecl sub_54E9D0(int id, int v)
         if (id == -1)
             return;
     }
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me == -1)
         return;
     char to[10];
@@ -759,7 +757,7 @@ void __cdecl sub_54EB80(int v)
 #ifndef MATCHED_NATIVE
     char buf[256];
     sprintf(buf, "Trace %d", v);
-    g_chat_log_664524->AddLine_422A80(*(char**)(g_player_7409ec + 0x98), buf, -1, 0);
+    g_chat_log_664524->AddLine_422A80(g_player_7409ec->str_98, buf, -1, 0);
 #endif
 }
 
@@ -793,8 +791,8 @@ void __cdecl sub_54EBD0(int id, int kind)
             id = g_740B00[i].value;
     }
 done:
-    if (id < ((RGE_Game_World*)g_world_7409f4)->player_count_48 && id >= 0
-        && ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[id]) {
+    if (id < (g_world_7409f4)->player_count_48 && id >= 0
+        && ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[id]) {
         switch (kind) {
         case 0:
             ((T7409E4Goals*)g_7409E4)->goals_21c[id].f0 = 0;
@@ -856,7 +854,7 @@ void __cdecl sub_54EE00(int id)
     int count = list->count_08;
     int i;
     if (id == 0x53) {
-        if (*(short*)(g_player_7409ec + 0xf58) < 1)
+        if (g_player_7409ec->class_count2_f50[4] < 1)
             return;
         T54EE00Unit* last = 0;
         for (i = 0; i < count; i++) {
@@ -918,7 +916,7 @@ MATCH_FUNC(0x54EF50)
 void __cdecl sub_54EF50(int a)
 {
 #ifndef MATCHED_NATIVE
-    g_741f58->DisableTimer_411AF0(*(int*)(g_player_7409ec + 0x9c), a);
+    g_741f58->DisableTimer_411AF0(g_player_7409ec->player_id, a);
 #endif
 }
 
@@ -935,7 +933,7 @@ MATCH_FUNC(0x54EF90)
 void __cdecl sub_54EF90(int a, int b)
 {
 #ifndef MATCHED_NATIVE
-    g_741f58->EnableTimer_411B10(*(int*)(g_player_7409ec + 0x9c), a, b);
+    g_741f58->EnableTimer_411B10(g_player_7409ec->player_id, a, b);
 #endif
 }
 
@@ -987,7 +985,7 @@ MATCH_FUNC(0x54F070)
 void __cdecl sub_54F070(int id)
 {
 #ifndef MATCHED_NATIVE
-    T54F070Tech* t = **(T54F070Tech***)(g_player_7409ec + 0x102c);
+    T54F070Tech* t = **(T54F070Tech***)((char*)g_player_7409ec + 0x102c);
     if (t[id].state_4 == 1 && ((T54F070Player*)g_player_7409ec)->M_59FA60(id, 0, 1, 1)) {
         int b = ((T54F070Ai*)g_7409E4)->Find_55F1B0(id);
         if (b != -1)
@@ -1000,7 +998,7 @@ MATCH_FUNC(0x54F0D0)
 void __cdecl sub_54F0D0()
 {
 #ifndef MATCHED_NATIVE
-    int me = g_game_6645c4->Find_41F880(*(int*)(g_player_7409ec + 0x9c));
+    int me = g_game_6645c4->Find_41F880(g_player_7409ec->player_id);
     if (me != -1)
         ((T54F0D0Player*)g_player_7409ec)->Slot_D8(me, 0);
 #endif
@@ -1011,7 +1009,7 @@ MATCH_FUNC(0x54F100)
 void __cdecl sub_54F100(int a)
 {
 #ifndef MATCHED_NATIVE
-    if (*(short*)(g_player_7409ec + 0xa1c) >= 1)
+    if (g_player_7409ec->type_count2_974[0x54] >= 1)
         ((T54E260Player*)g_player_7409ec)->Cmd_59F6B0(a);
 #endif
 }
@@ -1022,10 +1020,10 @@ void __cdecl sub_54F120(int kind, int v)
 #ifndef MATCHED_NATIVE
     switch (kind) {
     case 1:
-        (*(T58E030**)(*(char**)(g_player_7409ec + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_player_7409ec + 0x9c), 2, v);
+        ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 2, v);
         break;
     case 0:
-        (*(T58E030**)(*(char**)(g_player_7409ec + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_player_7409ec + 0x9c), 1, v);
+        ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 1, v);
         break;
     }
 #endif
@@ -1097,8 +1095,8 @@ void __cdecl sub_54F200(int id, int v)
             id = g_740B00[i].value;
     }
 done:
-    if (id < ((RGE_Game_World*)g_world_7409f4)->player_count_48 && id >= 0
-        && ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[id])
+    if (id < (g_world_7409f4)->player_count_48 && id >= 0
+        && ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[id])
         ((T54F200Player*)g_player_7409ec)->Set_28(id, v);
 #endif
 }
@@ -1112,13 +1110,13 @@ void __cdecl sub_54F320(int kind, int v)
         ((TribeTacticalAIModule*)g_7409E0)->SetSn_579660(kind, v);
         break;
     case 0xdb:
-        (*(T58E030**)(*(char**)(g_player_7409ec + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_player_7409ec + 0x9c), 4, v);
+        ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 4, v);
         break;
     case 0xda:
-        (*(T58E030**)(*(char**)(g_player_7409ec + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_player_7409ec + 0x9c), 3, v);
+        ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 3, v);
         break;
     case 0x8f:
-        (*(T58E030**)(*(char**)(g_player_7409ec + 0x8c) + 0x68))->SendAISettings_58E030(*(short*)(g_player_7409ec + 0x9c), 5, v);
+        ((T58E030*)g_player_7409ec->world_8c->sim_68)->SendAISettings_58E030(*(short*)&g_player_7409ec->player_id, 5, v);
         break;
     }
 #endif
@@ -1128,7 +1126,7 @@ MATCH_FUNC(0x54F380)
 void __cdecl sub_54F380()
 {
 #ifndef MATCHED_NATIVE
-    if (*(short*)(g_player_7409ec + 0xa18) >= 1 && ((T54E260Player*)g_player_7409ec)->M_59FA90(1, 1))
+    if (g_player_7409ec->type_count2_974[0x52] >= 1 && ((T54E260Player*)g_player_7409ec)->M_59FA90(1, 1))
         ((T54F380Player*)g_player_7409ec)->Slot_180();
 #endif
 }
@@ -1205,11 +1203,11 @@ void __cdecl sub_54F4D0(int id, int kind, int amount)
             id = g_740B00[i].value;
     }
 done:
-    if (id < ((RGE_Game_World*)g_world_7409f4)->player_count_48 && id >= 0
-        && ((T7409ECPlayer**)((RGE_Game_World*)g_world_7409f4)->players_4c)[id]
-        && id != *(int*)(g_player_7409ec + 0x9c)) {
-        float* res = *(float**)(g_player_7409ec + 0xa8);
-        if (res[kind] > 0.0f && *(short*)(g_player_7409ec + 0xa1c) >= 1 && kind >= 0 && kind <= 3) {
+    if (id < (g_world_7409f4)->player_count_48 && id >= 0
+        && ((T7409ECPlayer**)(g_world_7409f4)->players_4c)[id]
+        && id != g_player_7409ec->player_id) {
+        float* res = g_player_7409ec->attrs;
+        if (res[kind] > 0.0f && g_player_7409ec->type_count2_974[0x54] >= 1 && kind >= 0 && kind <= 3) {
             float v = res[0x2e];
             ((T54F4D0Player*)g_player_7409ec)->Tribute_14C(id, kind, (float)amount, v);
         }
@@ -1221,7 +1219,7 @@ done:
 MATCH_FUNC(0x54F640)
 void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)
 {
-    g_world_7409f4 = (char*)w;
+    g_world_7409f4 = (RGE_Game_World*)w;
     g_ai_rule_engine_7409f0 = (TAIRuleEngine*)parser;
     if (!LOG_54F640)
         LOG_54F640 = new T54F640Log;
@@ -1338,7 +1336,7 @@ MATCH_FUNC(0x54FCF0)
 void __cdecl sub_54FCF0(char* ai)
 {
 #ifndef MATCHED_NATIVE
-    g_player_7409ec = ai;
+    g_player_7409ec = (RGE_Player*)ai;
     g_7409E8 = *(char**)(ai + 0x1068) + 0x104;
     g_7409E4 = *(char**)(ai + 0x1068) + 0x1658;
     g_7409E0 = *(char**)(ai + 0x1068) + 0x40e4;

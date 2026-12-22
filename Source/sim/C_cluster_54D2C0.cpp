@@ -1,6 +1,7 @@
 // C_cluster_54D2C0 — bodies moved out of free_sim.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "globals.hpp"
 #include "matched_mem.h"
 #include "C_cluster_520720.hpp"
 #include <math.h>
@@ -13,8 +14,6 @@
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"   // folded: T54D820Player
 #include "engine-late/C_vt62D238.hpp"   // folded: T54D820World
-extern RGE_Player* g_player_7409ec;
-extern RGE_Game_World* g_world_7409f4;
 typedef void (__cdecl* T54D2C0Fn)(int player, int a);
 // 0x54D2C0 — two-argument twin of 0x54D820 below: fn(player, a) for the
 // first (-101..-111) or every (-201..-205) matching player.
