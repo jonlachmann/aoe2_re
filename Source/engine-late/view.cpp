@@ -2365,6 +2365,8 @@ void RGE_View::DrawView_5D5050(unsigned char fn, TDrawArea* area)
 // (argg.py, greedy argloc; both are evaluated in that order anyway). Rejected: unnamed fx/fx0 (185) and
 // fy before fx (214) convert pk.y before pk.x (the original's ftol order is x, y); `(short)` on the
 // unsigned f/f2 steps (225).
+// 2026-12-22 (wave 7, 237 -> 231): logic fix: the fourth search loop set `x1 = x0 + 5` after the x1
+// clamp (a permuter "store swap"); the binary computes x1, clamps x0/x1, then y1 = y0 - 5 and clamps.
 WIP_FUNC(0x5D5210)
 void RGE_View::Preview_5D5210()
 {
@@ -2490,12 +2492,12 @@ void RGE_View::Preview_5D5210()
                 x0--;
             else if (pass == 2)
                 y0++;
-            y1 = y0 - 5;
+            x1 = x0 + 5;
             if (x0 < 0)
                 x0 = 0;
             if (x1 >= map->width)
                 x1 = map->width - 1;
-            x1 = x0 + 5;
+            y1 = y0 - 5;
             if (y1 < 0)
                 y1 = 0;
             if (y0 >= map->height)
