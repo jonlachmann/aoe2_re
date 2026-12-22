@@ -149,7 +149,7 @@ extern void __cdecl sub_499BC0(char** p, char* old, char* s);
 // +0x131C name in map mode 7; with build_list == 1 the embedded build list
 // written to "<temp>temp_buildlist<n>.tmp", else "<ai dir><name>.ai" unless
 // the name is the "none"/"random" string; otherwise the name itself.
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTempPathA(unsigned long n, char* buf);
+#include "crt/win32_imports.hpp"
 extern int __cdecl sub_5FCE14_sdd(char* dst, char* fmt, char* a3, int a4);    // sprintf
 extern int __cdecl sub_5FCE14_sss(char* dst, char* fmt, char* a3, char* a4);  // sprintf
 extern int __cdecl sub_5FCE14_ss(char* dst, char* fmt, char* a3);             // sprintf

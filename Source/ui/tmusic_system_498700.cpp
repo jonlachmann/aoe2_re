@@ -9,7 +9,7 @@
 // through 499660 and the device close helper 498D80, while 521470 releases the
 // lookup key on the +0x90 TSound_Driver child.
 #include "types/ui/C_cluster_498AD0.h"
-extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
+#include "crt/win32_imports.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -229,12 +229,6 @@ void TMusic_System::Close_498AD0()
 // 0x498BF0 — find a mixer whose line (+0x104 mode 1: MIDI synth 0x1005,
 // else wave out 0x1004) has a volume control; leave it open at +0x280 with
 // the control details window at +0x3D8 and set +0x27C. Returns 1 on success.
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetNumDevs();
-extern "C" __declspec(dllimport) int __stdcall mixerOpen(int* a1, unsigned int a2, int a3, int a4, int a5);
-extern "C" __declspec(dllimport) int __stdcall mixerGetLineInfoA(int a1, int* a2, int a3);
-extern "C" __declspec(dllimport) int __stdcall mixerGetLineControlsA(int a1, int* a2, int a3);
-extern "C" __declspec(dllimport) int __stdcall mixerGetControlDetailsA(int a1, int* a2, int a3);
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int hmx);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x498BF0)
 int TMusic_System::OpenMixer_498BF0()

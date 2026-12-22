@@ -95,12 +95,7 @@ extern int g_66db6c;
 // the destination, terminate, and DBCS-scan: truncate a dangling lead byte and
 // return the scanned length. Matched once the Win32 calls were dllimport (VC6
 // caches SetLastError in edi, then reuses edi for IsDBCSLeadByte).
-extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
-extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int, unsigned long);
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void*);
-extern "C" __declspec(dllimport) int __stdcall LoadStringA(int, unsigned int, char*, int);
-extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char);
+#include "crt/win32_imports.hpp"
 
 #include "sim/C_cluster_520CE0.hpp"
 

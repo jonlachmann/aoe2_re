@@ -122,7 +122,7 @@ extern void* __cdecl sub_5F8F60(int size);
 // tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
 
 #include "ui/S498DC0.hpp"
-extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
+#include "crt/win32_imports.hpp"
 
 // 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
 // the calloc); the old *dst is freed.
@@ -182,12 +182,6 @@ extern int g_66db6c;
 // the destination, terminate, and DBCS-scan: truncate a dangling lead byte and
 // return the scanned length. Matched once the Win32 calls were dllimport (VC6
 // caches SetLastError in edi, then reuses edi for IsDBCSLeadByte).
-extern "C" __declspec(dllimport) void __stdcall SetLastError(unsigned long);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetLastError();
-extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int, unsigned long);
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void*);
-extern "C" __declspec(dllimport) int __stdcall LoadStringA(int, unsigned int, char*, int);
-extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char);
 
 #include "sim/C_cluster_520CE0.hpp"
 
@@ -199,7 +193,6 @@ extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char);
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
 #include "game/PalEntry422FF0.hpp"
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 class S4D6D40Area {
 public:
     void CopyPalette_461C70(PaletteEntry* dest);

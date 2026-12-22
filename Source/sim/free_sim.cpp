@@ -10,7 +10,7 @@
 #include <math.h>
 extern void __cdecl sub_5F90B0(void* p);
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 // 0x5CF9B0 — order the rect corners, reject it when it misses the bounds,
 // else clamp it to them (int corners).

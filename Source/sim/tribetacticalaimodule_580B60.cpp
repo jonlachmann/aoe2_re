@@ -15,7 +15,7 @@
 #include "sim/C_vt62C1E0.hpp"
 #include "engine-late/C_vt62D238.hpp"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 typedef void (__cdecl *Log0Fn_629C5C)(void*, const char*);
 
 // A player of the world (the AI's info +0xF0 is one): slot +0x1C ally test,

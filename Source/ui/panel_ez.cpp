@@ -21,7 +21,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // unlink and free its node in the parent chain, delete the clip region, ask
 // the parent for a full redraw and free the name. No members with dtors, so
 // no EH frame; the raw vtable store keeps the native layout (see 0x4A2C00).
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
+#include "crt/win32_imports.hpp"
 
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
 // it is either end, relink its neighbours, clear the +0x3C owner slot when it
@@ -337,7 +337,6 @@ public:
     void SetInt_48A850(int v);
 };
 // The 0x622060 vtable as seen by 0x4A6290 (+0xDC builds the pending text).
-extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
 
 // Owners of the 0x4A6360 callees: the panel name accessor 0x4A2060 and the
 // 0x66EA48 screen registry's remove-by-name 0x49F960.

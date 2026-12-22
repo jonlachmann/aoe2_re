@@ -942,9 +942,7 @@ void RGE_Static_Object::DrawSel_527B60(int area, short x, short y)
 #include "ui/C_vt621F6C.hpp"   // TField20Obj draw area, main view panel
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
-extern "C" __declspec(dllimport) int __stdcall MoveToEx(void* dc, int x, int y, void* pt);
-extern "C" __declspec(dllimport) int __stdcall LineTo(void* dc, int x, int y);
+#include "crt/win32_imports.hpp"
 MATCH_FUNC(0x5283B0)
 void RGE_Static_Object::DrawFrameBack_5283B0(TDrawArea* area, short x, short y)
 {

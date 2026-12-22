@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_pnl_edit.cpp
 #include "C_pnl_edit.hpp"
+#include "crt/win32_imports.hpp"
 
 extern void (*g_pfn_61c0b8)();
 extern void (*g_pfn_61c0bc)();
@@ -70,7 +71,6 @@ public:
 extern int (__stdcall *g_61C280)(void* hwnd, int buf, int n);
 extern void (__stdcall *g_61C318)(int a1, char* a2);
 extern int (__stdcall *g_61C2F4_e)(void* hwnd, int msg, int* w, int* l);
-extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
 #endif
 
 extern void (__stdcall *g_61C278)(void* a1, int a2, int a3);
@@ -90,20 +90,10 @@ extern void (__stdcall *cv_61C07C)(int a1, int a2);
 // stays because the if/else assigns in both arms). Returns 1, 0 on failure.
 // Guest-only: the USER32/GDI32 imports are not in the native link.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(unsigned long ex, const char* cls,
-    const char* name, unsigned long style, int x, int y, int w, int h, void* parent, void* menu,
-    void* inst, void* param);
-extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* hwnd, int index, long v);
-extern "C" __declspec(dllimport) long __stdcall GetWindowLongA(void* hwnd, int index);
-extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
-extern "C" __declspec(dllimport) long __stdcall SendMessageA(void* hwnd, unsigned msg, unsigned w, long l);
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);   // calloc
 extern char s_edit_6536F8[];                                 // "edit"
 extern long __stdcall WndProc_4B3120(void* hwnd, unsigned msg, unsigned w, long l);
 
-extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hwnd, int x, int y, int w,
-    int h, int repaint);
-extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
 
 // 0x4B4400 — copy the window text (0x4B3220) into out (n bytes, cleared)
 // without leading and trailing (multi-byte) spaces; returns out.
@@ -115,8 +105,6 @@ extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
 extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 
 // 0x4B44F0 — give the edit window the keyboard focus when this panel has it.
-extern "C" __declspec(dllimport) void* __stdcall GetFocus(void);
-extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
 
 #endif
 
@@ -180,7 +168,6 @@ extern int g_73E34C;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 extern int g_664508;
 extern int g_73E348;
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 extern int (__stdcall *g_61C2F4)(void* hwnd, int msg, void* w, void* l);  // SendMessageA
 extern int (__stdcall *cv_61C038)(int dc, int obj);                    // SelectObject
 extern int (__stdcall *g_61C2C4)(void* hwnd, TRect* r);                 // GetClientRect
@@ -214,7 +201,6 @@ extern int (__stdcall *g_61C284)(void* cursor);                               //
 // copies unmerged. A single `accept:` label there (117) cross-jumps those beeps;
 // an inline Beep0() helper for them: identical code (63).
 extern int g_73E34C;
-extern "C" __declspec(dllimport) int __stdcall IsDBCSLeadByte(unsigned char c);
 extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
 extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
@@ -236,8 +222,6 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(int dc, int rgn);
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(int dc, int mode);
 extern "C" __declspec(dllimport) unsigned int __stdcall SetTextColor(int dc, unsigned int color);
-extern "C" __declspec(dllimport) int __stdcall DrawTextExA(int dc, char* text, int n, TRect* r,
-                                                           unsigned int fmt, void* params);
 #endif  // MATCHED_NATIVE
 
 // ---- from Source/ui/C_pnl_inp.cpp
@@ -1072,7 +1056,7 @@ void TEditPanel::Draw_4B4030()
         render_area_20->Fill_460180(clip_rect_24, color_f3);
     if (field_154)
     {
-        if (render_area_20->Lock_45FD90(0x653704, 1))
+        if (render_area_20->Lock_45FD90("pnl_edit::draw", 1))
         {
             switch (field_154)
             {
@@ -1110,7 +1094,7 @@ void TEditPanel::Draw_4B4030()
                 break;
             }
         }
-        render_area_20->Unlock_45FE10(0x653704);
+        render_area_20->Unlock_45FE10("pnl_edit::draw");
     }
     if (hwnd_f8 && active_6c)
     {
@@ -1130,7 +1114,7 @@ void TEditPanel::Draw_4B4030()
                 g_61C2FC(hwnd_f8, 0);
                 field_108 = 1;
             }
-            int dc = render_area_20->GetDC_45FE50(0x653704);
+            int dc = render_area_20->GetDC_45FE50("pnl_edit::draw");
             if (dc)
             {
                 SelectClipRgn(dc, clip_rgn_8c);
@@ -1147,7 +1131,7 @@ void TEditPanel::Draw_4B4030()
                 DrawTextExA(dc, text_100, -1, (TRect*)&field_138, formatFlags_148, 0);
                 SelectObject(dc, old);
                 SelectClipRgn(dc, 0);
-                render_area_20->ReleaseDC_45FEA0(0x653704);
+                render_area_20->ReleaseDC_45FEA0("pnl_edit::draw");
             }
         }
     }

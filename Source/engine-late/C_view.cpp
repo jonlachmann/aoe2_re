@@ -5,8 +5,7 @@
 #include "sim/C_cluster_522EB0.hpp"   // TClipSpan
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-extern "C" __declspec(dllimport) void* __stdcall GetStockObject(int i);
-extern "C" __declspec(dllimport) void* __stdcall CreatePen(int style, int width, unsigned long color);
+#include "crt/win32_imports.hpp"
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* s);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern struct ViewMousePtr* g_mouse_pointer_66db7c;
@@ -258,7 +257,6 @@ C_view_Ctor_5D1F50::C_view_Ctor_5D1F50()
 // base dtor). Shadow classes give the automatic vptr store + EH frame.
 extern void __cdecl sub_5F90B0(void* p);
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
 extern int g_772238;
 extern unsigned char** g_771600;
 class C_view_DtorBase {
@@ -1375,7 +1373,6 @@ struct ViewFlash {                // 20 bytes, +0x36C table
     int ms;                       // +0x0C period
     int kind;                     // +0x10
 };
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 MATCH_FUNC(0x5D3A00)
 void RGE_View::FlashTick_5D3A00()
 {
@@ -3367,8 +3364,6 @@ void RGE_View::DrawShape_5D9410(int x, int y, TShape* shape, int frame, unsigned
 // 0x5D95E0 — cursor position (client coords when windowed, 16-bit wrapped),
 // offset by (dx, dy); 1 when it lies inside the clip rect +0x90..+0x9C.
 struct ViewMousePt { int x; int y; };
-extern "C" __declspec(dllimport) int __stdcall GetCursorPos(ViewMousePt* pt);
-extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, ViewMousePt* pt);
 MATCH_FUNC(0x5D95E0)
 int RGE_View::MouseIn_5D95E0(ViewMousePt* pt, int dx, int dy)
 {
@@ -4062,8 +4057,6 @@ int RGE_View::MouseDown_5DA620(unsigned char action, int x, int y, int a4, int a
 // in the original; ours spills it (frame 0x28 vs 0x24).
 #ifndef MATCHED_NATIVE
 struct ViewPOINT { int x; int y; };
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, ViewPOINT* pt);
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 extern "C" int __cdecl abs(int);
 #include "app/C_vt61DDB0.hpp"
 #include "sim/C_cluster_525610.hpp"

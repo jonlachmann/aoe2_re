@@ -212,7 +212,7 @@ void TTextPanel::ForceDraw_4BC170()
     if (visible_70 == 0)
         return;
     BeginDraw_28(i);
-    int dc = render_area_20->GetDC_45FE50(0x653860);
+    int dc = render_area_20->GetDC_45FE50("pnl_txt::force_draw");
     if (dc != 0)
     {
         cv_61c06c(dc, clip_rgn_8c);
@@ -230,7 +230,7 @@ void TTextPanel::ForceDraw_4BC170()
         }
         cv_61C038((void*)dc, saved);
         cv_61c06c(dc, 0);
-        render_area_20->ReleaseDC_45FEA0(0x653860);
+        render_area_20->ReleaseDC_45FEA0("pnl_txt::force_draw");
     }
     EndDraw_2C();
 }
@@ -255,7 +255,7 @@ void TTextPanel::draw_4BC260()
         return;
     BeginDraw_28(i);
     DrawBackground_4BC360();
-    int dc = render_area_20->GetDC_45FE50(0x653874);
+    int dc = render_area_20->GetDC_45FE50("pnl_txt::draw");
     if (dc != 0)
     {
         cv_61c06c(dc, clip_rgn_8c);
@@ -273,7 +273,7 @@ void TTextPanel::draw_4BC260()
         }
         cv_61C038((void*)dc, saved);
         cv_61c06c(dc, 0);
-        render_area_20->ReleaseDC_45FEA0(0x653874);
+        render_area_20->ReleaseDC_45FEA0("pnl_txt::draw");
     }
     DrawBorder_4BC560();
     EndDraw_2C();
@@ -294,7 +294,7 @@ void TTextPanel::DrawBackground_4BC360()
         int c2 = render_area_20->ClipRight;
         int c3 = render_area_20->ClipBottom;
         render_area_20->SetClipBounds_460740(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1);
-        if (render_area_20->Lock_45FD90(0x6538a0, 1))
+        if (render_area_20->Lock_45FD90("pnl_txt::draw_background", 1))
         {
             short cols;
             short rows;
@@ -317,7 +317,7 @@ void TTextPanel::DrawBackground_4BC360()
             for (short r = 0; r < rows; r++)
                 for (short c = 0; c < cols; c++)
                     bgShape_15c->Draw_51EFF0(render_area_20, x_0c + bgTileW_160 * c, y_10 + bgTileH_162 * r, 0, 0);
-            render_area_20->Unlock_45FE10(0x6538a0);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_background");
         }
         render_area_20->ClipLeft = c0;
         render_area_20->ClipTop = c1;
@@ -326,10 +326,10 @@ void TTextPanel::DrawBackground_4BC360()
     }
     else if (bgMode_164 == 1)
     {
-        if (render_area_20->Lock_45FD90(0x653884, 1))
+        if (render_area_20->Lock_45FD90("pnl_txt::draw_background2", 1))
         {
             render_area_20->FillRect_461490(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, fillColor_168);
-            render_area_20->Unlock_45FE10(0x653884);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_background2");
         }
     }
     else if (bgMode_164 != 2 && bgMode_164 != 3)
@@ -354,37 +354,37 @@ void TTextPanel::DrawBorder_4BC560()
 {
     if (bevelType_188 == 0)
         return;
-    if (render_area_20->Lock_45FD90(0x6538bc, 1))
+    if (render_area_20->Lock_45FD90("pnl_txt::draw_border", 1))
     {
         switch (bevelType_188)
         {
         case 1:
             render_area_20->FrameRect_461130(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, frameColor_170);
-            render_area_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_border");
             return;
         case 2:
             render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor0_18c);
-            render_area_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_border");
             return;
         case 3:
             render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor4_190, bevelColor1_18d, bevelColor0_18c);
-            render_area_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_border");
             return;
         case 4:
             render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor5_191, bevelColor4_190, bevelColor3_18f, bevelColor2_18e, bevelColor1_18d, bevelColor0_18c);
             break;
         case 5:
             render_area_20->Bevel2_461590(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor5_191);
-            render_area_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_border");
             return;
         case 6:
             render_area_20->Bevel4_461640(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor1_18d, bevelColor4_190, bevelColor5_191);
-            render_area_20->Unlock_45FE10(0x6538bc);
+            render_area_20->Unlock_45FE10("pnl_txt::draw_border");
             return;
         case 7:
             render_area_20->Bevel6_461760(x_0c, y_10, x_0c + width_14 - 1, y_10 + height_18 - 1, bevelColor0_18c, bevelColor1_18d, bevelColor2_18e, bevelColor3_18f, bevelColor4_190, bevelColor5_191);
             break;
         }
     }
-    render_area_20->Unlock_45FE10(0x6538bc);
+    render_area_20->Unlock_45FE10("pnl_txt::draw_border");
 }

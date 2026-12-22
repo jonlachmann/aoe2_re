@@ -8,7 +8,7 @@
 
 class TPanelSystem;
 
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
+#include "crt/win32_imports.hpp"
 class T5BB_Cfg { public: void Receive_433ED0(); };
 class T5BB_Game { public: int M_42D490(); };
 class T5BB_Text { public: void SetText_4FFDE0(char* text); };

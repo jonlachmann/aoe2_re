@@ -4,6 +4,7 @@
 
 // ---- from Source/ui/C_TRIBE_Screen_Options.cpp
 #include "globals.hpp"   // structure pass 2: named guest data
+#include "crt/win32_imports.hpp"
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "gfx/C_vt61F900.hpp"
@@ -108,7 +109,6 @@ public:
     unsigned last_844;            // +0x844
     unsigned interval_848;        // +0x848
 };
-extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
 #define CTL503350(p) ((T503350Ctl*)(p))
 
 // 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
@@ -276,7 +276,6 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 
 extern "C" __declspec(dllimport) int __stdcall SelectObject(int dc, int obj);
 
@@ -790,22 +789,22 @@ void TRIBE_Screen_Options::Draw_503FE0()
     if (render_area_20 && visible_70 && active_6c && waitingForKey_7e8 == 1 && caretOn_840)
     {
         BeginDraw_28(0);
-        int dc = render_area_20->GetDC_45FE50(0x6553b0);
+        int dc = render_area_20->GetDC_45FE50("TRIBE_Screen_Options::draw");
         if (dc)
         {
             int old = SelectObject(dc, ((T503FE0Txt*)keyList_828)->GetFont());
             keyList_828->MeasureRow_4BCBC0(dc, keyList_828->curLine_104 - keyList_828->topLine_100,
                                 keyList_828->curLine_104, rect, 0, 1);
             SelectObject(dc, old);
-            render_area_20->ReleaseDC_45FEA0(0x6553b0);
-            if (render_area_20->Lock_45FD90(0x6553b0, 1))
+            render_area_20->ReleaseDC_45FEA0("TRIBE_Screen_Options::draw");
+            if (render_area_20->Lock_45FD90("TRIBE_Screen_Options::draw", 1))
             {
                 int x = rect[2] - 6;
                 int y = rect[3] - 1;
                 render_area_20->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
                 y++;
                 render_area_20->HLine_461370(x, y, 14, caretOn_840 ? 0xff : 0);
-                render_area_20->Unlock_45FE10(0x6553b0);
+                render_area_20->Unlock_45FE10("TRIBE_Screen_Options::draw");
             }
         }
         EndDraw_2C();

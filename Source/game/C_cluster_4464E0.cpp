@@ -2,6 +2,7 @@
 // ReadDibBitmapInfo): a .bmp file, else an RT_BITMAP resource of that name.
 // Both return a locked BITMAPINFOHEADER* (GlobalHandle recovers the handle).
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
 struct TBmpInfoHdr {              // BITMAPINFOHEADER
@@ -37,20 +38,6 @@ struct TRgbQuad { unsigned char rgbBlue, rgbGreen, rgbRed, rgbReserved; };
 struct TRgbTriple { unsigned char rgbtBlue, rgbtGreen, rgbtRed; };
 struct TOfStruct { unsigned char cBytes, fFixedDisk; unsigned short nErrCode, r1, r2; char szPathName[128]; };
 
-extern "C" __declspec(dllimport) int __stdcall OpenFile(const char* name, TOfStruct* of, unsigned int style);
-extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(const char* name);
-extern "C" __declspec(dllimport) void* __stdcall FindResourceA(void* mod, const char* name, const char* type);
-extern "C" __declspec(dllimport) void* __stdcall LoadResource(void* mod, void* res);
-extern "C" __declspec(dllimport) void* __stdcall LockResource(void* h);
-extern "C" __declspec(dllimport) void* __stdcall GlobalHandle(const void* p);
-extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
-extern "C" __declspec(dllimport) void* __stdcall GlobalReAlloc(void* h, unsigned long n, unsigned int flags);
-extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* h);
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* h);
-extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int flags, unsigned long n);
-extern "C" __declspec(dllimport) long __stdcall _hread(int fh, void* buf, long n);
-extern "C" __declspec(dllimport) long __stdcall _llseek(int fh, long off, int origin);
-extern "C" __declspec(dllimport) int __stdcall _lclose(int fh);
 
 static inline unsigned long DibNumColors(TBmpInfoHdr* p)
 {
@@ -162,10 +149,7 @@ TBmpInfoHdr* __cdecl ReadDibBitmapInfo_446610(int fh)
     return lpbi;
 }
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-extern "C" __declspec(dllimport) int __stdcall GetObjectA(void* h, int n, void* out);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal, unsigned long color);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
-                                                                         unsigned int n, PaletteEntry* out);
 void __cdecl Remap_446C30(unsigned char* p, unsigned int n, unsigned char* table);
 void __cdecl Remap4_446C60(unsigned char* p, unsigned int n, unsigned char* table);
 void __cdecl RemapRle_446CA0(unsigned char* src, int unused, unsigned char* table);

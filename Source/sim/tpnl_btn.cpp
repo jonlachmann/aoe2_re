@@ -1,4 +1,5 @@
 #include "C_tpnl_btn.hpp"
+#include "crt/win32_imports.hpp"
 #include "ui/C_TribePopUpHelp.hpp"
 #include <string.h>
 
@@ -59,7 +60,6 @@ extern int g_74079c;
 // TextOutA in ebx/ebp (function-pointer variables are reloaded per call).
 extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, char* s, int n);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 #define SelectObject_61C06C SelectObject
 #define SetBkMode_61C074 SetBkMode

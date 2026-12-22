@@ -9,6 +9,7 @@
 #include "ui/C_vt622060.hpp"
 #include "game/S438120.hpp"
 #include "game/Sc439CB0.hpp"
+#include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
 // 0x425490 — reset both record tables (0x437410), clear the turn, close the
@@ -215,7 +216,6 @@ struct D433750 { ~D433750(); };
 struct D4382B0 { ~D4382B0(); };
 struct D439D40 { ~D439D40(); };
 struct D4378C0 { ~D4378C0(); };
-extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 typedef void (__cdecl *Log13Fn_426110)(int h, const char* s, int i, int ser, int len,
@@ -450,7 +450,6 @@ void TCommunications_Handler::ResetSaveChecksum_4266D0()
 }
 
 #include "globals.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl *Log2Fn_426740)(int, int);
 typedef void (__cdecl *Log4Fn_426740)(int, int, int, int);
@@ -754,10 +753,6 @@ typedef int (__cdecl *Sprintf0_426F50)(char* buf, const char* fmt);
 typedef int (__cdecl *Sprintf1_426F50)(char* buf, const char* fmt, char* a);
 typedef int (__cdecl *Sprintf2_426F50)(char* buf, const char* fmt, char* a, char* b);
 typedef int (__cdecl *Sprintf4_426F50)(char* buf, const char* fmt, char* a, char* b, char* c, char* d);
-extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long lcid, unsigned long flags,
-    const void* date, const char* fmt, char* out, int n);
-extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long lcid, unsigned long flags,
-    const void* time, const char* fmt, char* out, int n);
 MATCH_FUNC(0x426F50)
 void TCommunications_Handler::MakeSaveName_426F50(char* buf, char* name, int a3)
 {
@@ -877,7 +872,6 @@ struct IDP427200 {
     virtual void __stdcall V60();
     virtual long __stdcall Receive(int* from, int* to, unsigned long flags, void* data, unsigned long* size);
 };
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #define DP_427200 (*(IDP427200**)&g_665340)
 extern int g_669558;
 typedef void (__cdecl *Log3Fn_427200)(int h, const char* fmt, unsigned long v);
@@ -2073,7 +2067,6 @@ typedef void (__cdecl *Log4Fn_429A50)(int h, const char* fmt, int a, int b);
 typedef void (__cdecl *Log3LFn_429A50)(int h, int lvl, const char* fmt);
 typedef void (__cdecl *Log5Fn_429A50)(int h, int lvl, const char* fmt, int a, int b);
 typedef void (__cdecl *Log5SFn_429A50)(int h, int lvl, const char* fmt, char* a, int b);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // 0x429A50 — DirectPlay system message: create player (pick/validate the
 // slot from the long name, register it, send the shared data), destroy
@@ -3012,7 +3005,6 @@ tail:
 // player list (0x42DEC0 per slot), the per-player tables (10 slots) and the
 // receive windows, and make a fresh session GUID (+0x1FF0).
 #include "gfx/C_vt61E948.hpp"
-extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
 typedef void (__cdecl *Log2Fn_42BF00)(int h, const char* s);
 #define F42BF00(T, o) (*(T*)((char*)this + (o)))
 MATCH_FUNC(0x42BF00)
@@ -3155,7 +3147,6 @@ int TCommunications_Handler::UpdateSessionStatus_42C290()
 // after it).
 #ifndef MATCHED_NATIVE
 #include "gfx/C_vt61E948.hpp"
-extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(void* guid);
 class C438120_42C2A0 { public: char pad[0x1168]; C438120_42C2A0(TCommunications_Handler* owner); };  // 0x438120
 class C439CB0_42C2A0 { public: char pad[0x7f4]; C439CB0_42C2A0(TCommunications_Handler* owner); };  // 0x439CB0
 typedef void (__cdecl *Log2Fn_42C2A0)(int h, const char* s);
@@ -4235,9 +4226,6 @@ struct IDP42E3E0 : IUnk42E3E0 {
     virtual long __stdcall InitializeConnection(void* addr, unsigned long flags);   // +0x98
 };
 extern "C" long __stdcall sub_5ECE44(void* guid, IUnk42E3E0** out, void* outer, void* data, unsigned long size);
-extern "C" __declspec(dllimport) long __stdcall CoInitialize(void* reserved);
-extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(void* clsid, void* outer, unsigned long ctx,
-                                                                 void* iid, void* out);
 extern void* __cdecl calloc_5F8FF0(int n, int size);
 extern void __cdecl free_5F90B0(void* p);
 extern char g_62E428[];           // IID_IDirectPlayLobby2A
@@ -5288,7 +5276,6 @@ void TCommunications_Handler::M_42FD00(int a1)
 #ifndef MATCHED_NATIVE
 #include <string.h>
 #include "matched_mem.h"
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl *Log3Fn_430060)(int h, int lvl, const char* fmt);
 typedef void (__cdecl *Log4Fn_430060)(int h, int lvl, const char* fmt, unsigned int v);
@@ -6789,7 +6776,6 @@ void TCommunications_Handler::M_432D30()
         AbortTransfers_431680();
 }
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // '5' game message: subtype digit at +1, arguments at +8/+0xC.
 struct Msg432D70 {
@@ -6918,7 +6904,6 @@ int TCommunications_Handler::SendGameMessage_4332E0(void* msg, int to)
     return 0;
 }
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 // 0x433320 — from turn 7 on, pump messages and stamp this player's receive time.
 MATCH_FUNC(0x433320)

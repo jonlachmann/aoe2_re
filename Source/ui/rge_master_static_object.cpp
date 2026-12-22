@@ -33,6 +33,7 @@ extern "C" void __cdecl sub_5F90B0(void* p);
 extern float g_6611fc;
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "ui/C_vt621200.hpp"       // type-10 base record (vtable 0x621200)
+#include "crt/win32_imports.hpp"
 
 // Type 30 (moving) = RGE_Master_Moving_Object (ui/C_vt621110.hpp), type 40 (action) =
 // RGE_Master_Action_Object (ui/C_vt620C7C.hpp, with its action list TMasterActList).
@@ -406,7 +407,6 @@ extern TGetProcAddress g_61c0d8;
 extern TFreeLibrary g_61c1a0;
 #define FreeLibrary_61C1A0 g_61c1a0
 #else
-extern "C" __declspec(dllimport) void __stdcall FreeLibrary(int module);
 #define FreeLibrary_61C1A0 FreeLibrary
 #endif
 

@@ -16,7 +16,6 @@
     virtual void p##7(); virtual void p##8(); virtual void p##9();
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 extern "C" void __cdecl sub_6199C0(int a1);
@@ -64,6 +63,7 @@ public:
 
 extern V5D_Timer* g_mouse_pointer_66db7c;
 #include "globals.hpp"
+#include "crt/win32_imports.hpp"
 extern int g_77220c;
 extern int g_772210;
 extern V5D_List* g_7407b0;

@@ -1,8 +1,8 @@
 // TRIBE_Panel_Time — in-game timer/clock panel (tpnl_tim). Idle tick at 0x5ACC70.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 #include "sim/C_tpnl_tim.hpp"
@@ -244,9 +244,6 @@ extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-extern "C" __declspec(dllimport) int __stdcall SetRect(int* r, int l, int t, int rr, int b);
-extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* r,
-                                                       unsigned fmt);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 
 // 0x5AC770 — tpnl_tim::draw: re-render the text image when the value, mode

@@ -4,6 +4,7 @@
 
 // ---- from Source/sim/C_diam_map.cpp
 #include "C_diam_map.hpp"
+#include "crt/win32_imports.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "game/C_vt61E8A0.hpp"
@@ -16,7 +17,6 @@
 extern int g_740680;
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally

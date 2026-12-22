@@ -177,14 +177,14 @@ void T4A1CD0::Other_4A1CD0()
 void T48B3C0::Other_48B3C0(int a1)
 { this->Other_48B3C0(a1); }
 
-void* T4BD6A0Registry::GetDC_45FE50(int a1)
-{ return (void*)(size_t)(unsigned int)((TDrawArea*)this)->GetDC_45FE50(a1); }
+void* T4BD6A0Registry::GetDC_45FE50(const char* who)
+{ return (void*)(size_t)(unsigned int)((TDrawArea*)this)->GetDC_45FE50(who); }
 
 int T464290::Other_464290()
 { return this->Other_464290(); }
 
-void T4BD6A0Registry::ReleaseDC_45FEA0(int a1)
-{ this->ReleaseDC_45FEA0(a1); }
+void T4BD6A0Registry::ReleaseDC_45FEA0(const char* who)
+{ this->ReleaseDC_45FEA0(who); }
 
 bool S4ACC84::Check_5D17D0()
 { return this->Check_5D17D0(); }

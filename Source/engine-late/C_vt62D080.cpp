@@ -3,7 +3,6 @@
 #include "Function.hpp"
 #include "C_vt62D080.hpp"
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -15,11 +14,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
 struct tagPOINT_ { long x, y; };
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* h, TRect* r);
-extern "C" __declspec(dllimport) int __stdcall GetCursorPos(tagPOINT_* p);
-extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int k);
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int k);
 #endif
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
@@ -65,6 +59,7 @@ class E5E2Player;
 #include "sim/C_cluster_525610.hpp"   // folded: E5DFAttr10, T48C330Gfx, T48CE80Gfx, T52F850Target, T53ECA0Task
 // 0x526430
 #include "app/C_vt61DDB0.hpp"   // folded: E5DFAttr18, Spr533A80, T5336C0Sprites
+#include "crt/win32_imports.hpp"
 // 0x41ABD0
 struct E5E2Obj {
     char pad_00[4];
@@ -363,7 +358,6 @@ S5DEF00_5DEFD0::~S5DEF00_5DEFD0()
 // time step clamped to cfg+0x8D8 (double for vertical), as 0x5DF040 does for
 // the mouse. Redraws this view and +0x8B0 when anything moved.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
 class E5DF_KObj {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -780,8 +774,6 @@ public:
     virtual void Prep_28(float* x, float* y, void* table, int flag);  // +0x28
 };
 struct tagPOINT_5DF7 { long x, y; };
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* h, tagPOINT_5DF7* p);
-extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* h, tagPOINT_5DF7* p);
 static inline unsigned char Level_5DF7F0(E5E2Obj* u)
 {
     if (u->attr_18)

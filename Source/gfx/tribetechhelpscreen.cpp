@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_TribeTechHelpScreen.cpp
 #include "C_TribeTechHelpScreen.hpp"
+#include "crt/win32_imports.hpp"
 #include "sim/C_cluster_456360.hpp"
 #include <stdlib.h>
 #include "ui/C_vt621F6C.hpp"
@@ -49,7 +50,6 @@ typedef int (__cdecl* TSprintf44i)(char* buf, const char* fmt, int a);
 extern "C" __declspec(dllimport) unsigned int __stdcall GetNearestPaletteIndex(void* pal,
     unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 static inline RGE_Game_World* W() { return g_game_6645c4->world_41C; }
 struct TTechPal { char pad_00[8]; void* pal_08; };   // [draw area + 0] palette owner
 class TScr44F1D0 {               // local view kept: real screen base ctor/dtor (0x4B9B30/0x4B9B50) for the EH frame
@@ -127,9 +127,6 @@ public:
 #include <string.h>
 struct T451A60Point { int x, y; };
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
-extern "C" __declspec(dllimport) int __stdcall GetCursorPos(T451A60Point* pt);
-extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow();
-extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
 extern "C" int __cdecl sub_5FCA14();
 
 #endif
@@ -304,7 +301,6 @@ extern "C" void __cdecl sub_619860(int a1);
 // `h = h - 2`, h declared before w / x0 / y / after the check (16..34): the
 // load still folds into the post-check sub whenever h has one use.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 #endif
 
 // 0x459400 — mouse-edge scrolling (option +0x8C0 of the app's +0x24 config):
@@ -316,14 +312,11 @@ extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, 
 // VC6 calls the two pure getters of `width - edge + x` in the other order
 // (check_calls KNOWN, like 0x44B500); forcing the order swaps cfg/IAT regs.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, int* rect);
-extern "C" __declspec(dllimport) short __stdcall GetAsyncKeyState(int key);
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 #endif
 
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt622368.hpp"
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 #endif
 
 #undef TT4522
@@ -5347,7 +5340,7 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
         (*o)->field_180 = font;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50("TribePopUpHelp::popup_text");
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {
@@ -5357,14 +5350,14 @@ int TribePopUpHelp::Create_45A820(int parent, int out, int a3, int a4, int w, in
                     ext = 1;
                 (*o)->field_17c = ext + h;
             }
-            ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0((const char*)0x652724);
+            ((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->ReleaseDC_45FEA0("TribePopUpHelp::popup_text");
         }
     } else {
         f = (int*)g_game_6645c4->Font_41F6A0(10);
         (*o)->field_180 = 10;
         (*o)->field_178 = f[1];
         (*o)->field_17c = f[2];
-        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50((const char*)0x652724);
+        void* dc = (void*)((TDrawArea*)((TPanel*)parent)->GetRenderArea_460650())->GetDC_45FE50("TribePopUpHelp::popup_text");
         if (dc) {
             SelectObject(dc, (void*)f[0]);
             if (GetTextMetricsA(dc, &tm) == 1) {

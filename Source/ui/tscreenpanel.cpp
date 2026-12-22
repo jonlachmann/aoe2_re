@@ -10,6 +10,7 @@
 // address run; 0x4B9B90/0x4B9BA0/0x4B9BB0 are slots that many later screens
 // inherit (0x4B9BB0 is slot 52, the fading set-active override).
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "C_vt622F54.hpp"
 #include "ui/C_vt622060.hpp"   // panel_ez TEasy_Panel (0x4B9B60 forwards to M_4A23E0)
 
@@ -59,7 +60,6 @@ public:
     void Fill_460180(int a1, int a2);
 };
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
 class TScreenPanel;
 extern TScreenPanel* g_screen_panel_73e350;
 #endif

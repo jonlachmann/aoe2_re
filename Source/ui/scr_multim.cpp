@@ -1,4 +1,5 @@
 #include "C_vt625DA4.hpp"
+#include "crt/win32_imports.hpp"
 #include "ui/S50GetBulk.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
@@ -572,8 +573,6 @@ void TRIBE_Screen_Multimedia::Draw_501AC0()
 // (text/picture: fade out) and update the fade levels (redraw on change).
 // Each step is logged through OutputDebugStringA.
 #include "sim/C_cluster_520CE0.hpp"
-extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 struct T501B10Data {
     int id_00;                    // +0x00
     int kind_04;                  // +0x04 0 text, 1 picture, 2 sound
@@ -755,12 +754,9 @@ void TRIBE_Screen_Multimedia::BuildCustom_501EB0()
 // matches. `(unsigned)draw_mode_b74 == 1u`: no change (226).
 // wave 3 2026-12-21 (blk 98 -> 86): both SelectObject font handles named (`fh`, only both at once
 // move it: 99/100 one at a time). prioscan (old source): _y1$=12 with _x1$=892 gives 54.
-extern "C" __declspec(dllimport) void __stdcall OutputDebugStringA(const char* s);
-extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned fmt);
 #ifndef MATCHED_NATIVE
 // wave 6 2026-12-21 (blk 86 -> 85): the first SelectObject's DC as a named argument local (D5 argloc.py).
 WIP_FUNC(0x501F70)

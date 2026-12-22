@@ -1,5 +1,6 @@
 #include "C_cluster_55FA40.hpp"
 #include "engine-late/C_vt62C9CC.hpp"   // downcasts of folded views
+#include "crt/win32_imports.hpp"
 
 // This object is the AI player's +0x1658 sub-object (vtable 0x62983C, ctor
 // 0x55B520); 0x55A087 stores its address in the global 0x741F60.
@@ -2787,7 +2788,6 @@ public:
     char pad_00[0x80];
 };
 extern char g_7519F0;
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" void __cdecl sub_5FCB40(char* dst, char* src, int n);       // strncpy
 extern int __cdecl sub_5FCA45();                                       // rand
 #endif
@@ -3709,7 +3709,6 @@ int C_cluster_55FA40::Note_562F20(Obj55FA40* o)
 // ry [0x28]; ours packs w/ry at [0x20] (tried w/h order, rx inline). (3) phase 0
 // `lea eax,[ecx-5]` vs ours `add ecx,-5` (tried `w - 5 < x`, `-5 + w`).
 extern char g_7519F0;
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
@@ -5749,7 +5748,6 @@ public:
 };
 int __cdecl sub_4A7CC0(Unit568DA0* u, Unit568DA0* t, Vec568DA0 from, Vec568DA0 to, float range,
                        float* len, int a11, int a12, int nblk, Rec751A28* blk, void* path);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern void __cdecl sub_5FD62D(void (__cdecl* fn)());   // atexit
 extern C_global_751A28 g_751a28;    // function-local static of 0x568DA0
 extern List55FA40 g_751a18;         // function-local static of 0x568DA0

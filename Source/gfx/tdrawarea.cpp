@@ -156,8 +156,7 @@ struct DANode {
     DANode* next_8;           // +0x08
 };
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
-extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
+#include "crt/win32_imports.hpp"
 
 // Destructor body: unlinks the draw-system list node, releases the GDI DIB
 // (type 1) or the DirectDraw surface, frees the descriptor, row tables, clip
@@ -813,7 +812,6 @@ void TDrawArea::SetClipBounds_460740(int left, int top, int right, int bottom)
 // (x, y). A GDI pair (type 1) goes through the software blitters 0x445850 /
 // 0x445AC0 (transparent when field_EC && trans); otherwise both surfaces are
 // clipped by hand and IDirectDrawSurface::Blt'd (DDBLT_WAIT, +KEYSRC).
-extern "C" __declspec(dllimport) int __stdcall SetRect(TRect* r, int l, int t, int rr, int b);
 extern "C" void sub_445AC0(int* dblk, unsigned char* dbits, int* dclip, int x, int y,
                            int w, int h, int* sblk, unsigned char* sbits, int a10,
                            int sl, int st, int sw, int sh, int a15, int a16, int a17,
@@ -957,7 +955,7 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
     if (dy + h > dst->Height)
         h = dst->Height - dy;
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2) {
-        if (!dst->Lock_45FD90(0x6529c8, 1))
+        if (!dst->Lock_45FD90("PtrSpanCopy", 1))
             return;
     }
     int srcX = rect[0];
@@ -1037,13 +1035,15 @@ void TDrawArea::CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpa
 // 2026-12-20: slotlog refs: rows 9 (each asm operand counts 2, `dec rows` 4 per block), step/srcRow/dstRow 7,
 // so rows sorts first and takes src's dead home; the original needs rows after step and dstRow. Statement
 // order (96 scripted combinations of the setup) leaves every count and the blk (35) unchanged.
-WIP_FUNC(0x460D40)
+// Structure pass 4: MATCH once the Lock tag is the string "OverlayMemCopy" (the int-address overload
+// of Lock_45FD90 is gone): the stack homes follow.
+MATCH_FUNC(0x460D40)
 void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff)
 {
     if (dx == 0 && dy == 0)
         return;
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2) {
-        if (!Lock_45FD90(0x6529d4, 1))
+        if (!Lock_45FD90("OverlayMemCopy", 1))
             return;
     }
     int dwords;
@@ -1133,7 +1133,7 @@ void TDrawArea::Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int 
     }
 #endif
     if (DrawSystem_0 && DrawSystem_0->type_3C == 2)
-        Unlock_45FE10(0x6529d4);
+        Unlock_45FE10("OverlayMemCopy");
 }
 
 // Writes one clipped pixel. Returns void.

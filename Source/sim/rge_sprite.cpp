@@ -1,6 +1,7 @@
 #include "C_cluster_525610.hpp"
 #include "ui/C_cluster_51FB60.hpp"
 #include "game/C_vt61E15C.hpp"
+#include "crt/win32_imports.hpp"
 
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
 void* __cdecl sub_5F8FF0(int n, int size);            // calloc
@@ -354,7 +355,6 @@ bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
 }
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void __cdecl sub_499BC0(char** dst, char* a, char* b);   // *dst = a + b (allocated)
 void __cdecl sub_5F90B0(char* p);                        // free
 void __cdecl sub_619860(int color);

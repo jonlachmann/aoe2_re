@@ -78,12 +78,12 @@ void TRIBE_Panel_Percent::Draw_5AC230()
     if (!render_area_20 || !visible_70 || !active_6c)
         return;
     BeginDraw_28(0);
-    if (pct_f8 && render_area_20->Lock_45FD90(0x65d2a0, 1)) {
+    if (pct_f8 && render_area_20->Lock_45FD90("tpnl_per::draw", 1)) {
         render_area_20->FillRect_461490(x_0c + 2, y_10 + 2, full_width_fc + x_0c - 1,
                                   height_18 + y_10 - 1, 0);
         render_area_20->FillRect_461490(x_0c, y_10, width_14 + x_0c - 3,
                                   height_18 + y_10 - 3, color_f3);
-        render_area_20->Unlock_45FE10(0x65d2a0);
+        render_area_20->Unlock_45FE10("tpnl_per::draw");
     }
     EndDraw_2C();
 }

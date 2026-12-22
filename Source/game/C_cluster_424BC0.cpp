@@ -4,6 +4,7 @@
 // C_global_66451C.cpp / C_cluster_42AEE0.cpp) and the lobby (TLobbyHandler +0x1C).
 // The lobby still uses its T433550Node / T433550Rep views.
 #include "game/C_cluster_424BC0.hpp"
+#include "crt/win32_imports.hpp"
 
 MATCH_FUNC(0x424BC0)
 TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
@@ -15,7 +16,6 @@ TDPlayErrorReporter* TDPlayErrorReporter::Init_424BC0(int v)
 
 #ifndef MATCHED_NATIVE
 // 0x424BE0 — post WM_USER (msg, param) to the window and log it.
-extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* hwnd, unsigned int msg, unsigned int wp, long lp);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 typedef void (__cdecl *Log4Fn_424BE0)(int h, const char* s, int a, int b);

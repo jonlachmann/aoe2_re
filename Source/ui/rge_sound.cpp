@@ -1,5 +1,6 @@
 #include "C_cluster_51FB60.hpp"
 #include "sim/C_cluster_520720.hpp"
+#include "crt/win32_imports.hpp"
 
 #ifndef MATCHED_NATIVE
 void __cdecl sub_4BE980(int fd, void* buf, int n);   // read n bytes from fd
@@ -153,7 +154,6 @@ void RGE_Sound::Release_51FEB0(unsigned long now)
 }
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"
 extern unsigned char g_7407cc;

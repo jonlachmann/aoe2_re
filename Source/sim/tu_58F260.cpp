@@ -14,6 +14,7 @@
 // TU compiles with optimisation off. Its authoritative header is
 // Source/sim/C_cluster_58F260.hpp.
 #include "sim/C_cluster_58F260.hpp"
+#include "crt/win32_imports.hpp"
 
 // 0x58F65D — text form of 0x58F260: "%d %d" record count / entry count,
 // then per entry its index, name ('_' read as ' ') and fields.
@@ -243,7 +244,6 @@ extern int g_65ca20;              // class flag table size
 extern int g_65c930[];            // per-class flag bits
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 
 struct T5A2800Entry {             // 0x2C bytes
     int id_00;
@@ -292,7 +292,6 @@ extern void* __cdecl new_5F8F60(int size);
 // sequence and copy it into the sender's slot of player; a = 0 answers it at
 // once (flag 2, local sound + screen refresh), else 0x5A4A60 with code 3.
 #include "ui/C_scr_game.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 #include <math.h>
 

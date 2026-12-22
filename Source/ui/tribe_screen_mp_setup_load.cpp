@@ -8,7 +8,7 @@
 #include "globals.hpp"
 #include "C_pnl_btn.hpp"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+#include "crt/win32_imports.hpp"
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);
 typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, int, int);
 

@@ -68,6 +68,7 @@ static void* GuestPtr(unsigned va)
 
 // 0x421DB0 — sum the three per-player totals (player 0x4AC180) over the world.
 #include "types/ui/C_cluster_4AC180.h"
+#include "crt/win32_imports.hpp"
 
 // 0x5B2C60 — slot +0xC8 override: new the 0x2A8-byte tribe world (ctor 0x5C85D0).
 class C_World5C85D0 {
@@ -81,7 +82,6 @@ public:
 // (stamping +0x1C70 with timeGetTime), push the flags to the 0x75FC5C panel
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 class T5B2D00Unit {
 public:
@@ -171,7 +171,6 @@ extern int g_6539ac;
 
 // 0x5B5AB0 — format the frame-timing stats: +0x19B8 gets the avg (0x75FF48 == 0,
 // sums / +0x534 count) or max line, +0x430 the avg view time (+0x618 / +0x538).
-extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 #define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
 #undef U_5B5AB0
 
@@ -321,8 +320,6 @@ extern "C" int __cdecl sub_5FCA45();             // rand
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
-extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, unsigned wp, long lp);
 #endif
 
 extern int g_65C928;
@@ -343,7 +340,6 @@ extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall SetClassLongA(void* hwnd, int index, long v);
 extern int g_669558;
 extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
@@ -357,7 +353,6 @@ typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rc, int erase);
 extern int (__stdcall *g_61c308)(int a1, int a2);                         // LoadCursorA
 #endif
 
@@ -420,9 +415,6 @@ public:
 // table (always for F1..F24 and 0xFB..0xFF, or when 0x65D3E4 is set), else
 // the digit/letter itself. Returns the buffer ("" for unknown keys).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetKeyNameTextA(long lparam, char* buf, int size);
-extern "C" __declspec(dllimport) unsigned int __stdcall MapVirtualKeyA(unsigned int code, unsigned int type);
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* buf, const char* fmt, ...);
 extern int g_65d3e4;
 extern char g_75fc60[];
 extern char g_662be0[];
@@ -584,8 +576,6 @@ public:
 // Written as a real C++ dtor of a view whose base dtor is the external
 // 0x41C330 so VC6 emits the EH frame (state 0 = base subobject).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall IsWindow(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* hwnd);
 void __cdecl sub_4BE300(char* name);
 class CvAppBase_41C330 { public: virtual void v00(); ~CvAppBase_41C330(); };   // 0x41C330 base dtor
 // local view kept: the +0x10A4 object's deleting-dtor slot (T5B1CD0Field comes later in the TU)
@@ -618,7 +608,6 @@ public:
 // line, expands it through 0x41B700, writes a "c:\\<n>.id" marker on a hidden
 // switch, NOTERRAINSOUND -> 0x75FF18, a "...=N" speed clamped to 25..200 into
 // 0x5BB200, then runs the base parser.
-extern "C" __declspec(dllimport) char* __stdcall CharUpperA(char* s);
 extern int __cdecl sub_41B700(char* a1, char* a2, int a3);
 extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fopen
 extern int __cdecl sub_6001EB(int c, void* f);                           // fputc
@@ -627,7 +616,6 @@ extern int __cdecl sub_5FCD00(void* f);                                  // fclo
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
 #endif
 
 // 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
@@ -690,10 +678,6 @@ extern int __cdecl sub_41DA70();
 // 0x5B4B10(1) and returns 0.
 // Guest-only (Win32 IAT, guest globals/screens).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) long __stdcall GetWindowLongA(void* hwnd, int index);
-extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* hwnd, int index, long v);
-extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, void* rc);
-extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hwnd, int x, int y, int w, int h, int repaint);
 extern "C" void* __cdecl MCIWndCreate_5ECE3E(void* parent, int inst, int style, char* file); // MSVFW32 thunk
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, int mode);  // _open
 extern "C" long __stdcall WndProc_5B4AE0(void* hwnd, unsigned msg, unsigned wp, long lp);
@@ -992,10 +976,6 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 // +0xE4, mode 4 or 6) with +0x9D8 raised, else delete the file.
 // W8: the Save_F0 failure exit is an explicit copy of the `fail` tail; VC6
 // cross-jumps it away, but its register pick lines up the round-robin.
-extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long locale, unsigned long flags,
-    const void* date, const char* fmt, char* out, int len);
-extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long locale, unsigned long flags,
-    const void* time, const char* fmt, char* out, int len);
 extern int g_664530;
 extern int g_64d4b8;
 extern "C" long __cdecl time_5FD3A5(long* t);
@@ -1080,7 +1060,6 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 #ifndef MATCHED_NATIVE
 #include "game/S422D50.hpp"
 #include "ui/C_mouseptr.hpp"
-extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
 class T5B9DF0Snd {
 public:
     char pad_00[0x104];

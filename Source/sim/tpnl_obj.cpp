@@ -5,10 +5,10 @@
 // ---- from Source/sim/C_tpnl_obj.cpp
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
+#include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
@@ -35,7 +35,6 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);          // sprintf
 extern "C" void __cdecl sub_619860(int pal);
 #include "types/ui/C_cluster_4AD860.h"
@@ -52,7 +51,6 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 
 // 0x524320 — first matching word pair in a small tag list.
 
@@ -188,9 +186,6 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
 // score (+0x84 0x4A2060) right-aligned through DrawTextA.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rect,
-                                                         unsigned int fmt);
-extern "C" __declspec(dllimport) int __stdcall SetRect(int* rect, int l, int t, int r, int b);
 class T5A9040Comm { public: char* Name_42DB70(int player); };
 extern T5A9040Comm* g_5A9040_664520;
 class T5A9040Color { public: char pad_0[4]; int index_4; };

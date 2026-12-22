@@ -30,11 +30,9 @@ extern int (__stdcall *g_61C378)(int a1);
 extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
 extern void* __cdecl sub_5F8FF0(int a1, int a2);
 extern void __cdecl sub_5F90B0(void* p);
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
+#include "crt/win32_imports.hpp"
 
 #include "gfx/PaletteEntry.hpp"   // folded: T45F5C0Entry, TPalEntry446840, DAPalEntry, PalEntry422FF0, T4B9BB0Rgb, TPalEntry44, TPalEntry49
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, PaletteEntry* entries);
-extern "C" __declspec(dllimport) unsigned int __stdcall SetPaletteEntries(void* pal, unsigned int start, unsigned int count, const PaletteEntry* entries);
 extern char* __cdecl sub_5FEE50(char* a1, int a2);
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 extern char* __cdecl sub_608887(char* s);
@@ -185,8 +183,6 @@ extern int (__stdcall *g_61C2DC)(void* a1);
 
 // 0x4A0040 — restore the window/text system colours captured at init
 // (+0xADC/+0xAE0) when they changed.
-extern "C" __declspec(dllimport) unsigned long __stdcall GetSysColor(int index);
-extern "C" __declspec(dllimport) int __stdcall SetSysColors(int n, const int* elems, const unsigned long* vals);
 
 class S4A00B0Inner {
 public:

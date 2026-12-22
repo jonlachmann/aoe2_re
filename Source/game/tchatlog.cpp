@@ -70,7 +70,7 @@ extern void __cdecl Blend_422E20(PaletteEntry* from, PaletteEntry* out, int targ
 
 // 0x422E20/0x422FF0 — palette blend and timed fade helpers (0x4233E0 below
 // blends through 0x422E20).
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+#include "crt/win32_imports.hpp"
 
 // 0x4233E0 — ctor of the vtable-0x61E15C colour-remap object (dtor 0x423360):
 // take the palette from `src` (or the draw area via 0x461C70), blend it toward

@@ -23,7 +23,7 @@
 #include "game/S422D50.hpp"
 
 extern "C" void __cdecl sub_4378C0(void* self, int level, const char* fmt, ...);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+#include "crt/win32_imports.hpp"
 extern "C" void __cdecl sub_619860(int a1);
 extern void __cdecl sub_5F90B0(void* p);
 extern S422D50* g_chat_log_664524;

@@ -71,7 +71,7 @@ public:
 #undef S16
 #undef I32
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 // 0x4B5F60 — char (slot +0x5C): type-ahead. Find the next line after the
 // selection (else the first one before it) whose text starts with the
@@ -590,7 +590,7 @@ void TListPanel::Draw_4B6330()
         return;
     ((TTextPanel*)this)->DrawBackground_4BC360();
     BeginDraw_28(i);
-    int dc = render_area_20->GetDC_45FE50(0x653724);
+    int dc = render_area_20->GetDC_45FE50("pnl_lst::draw");
     if (dc != 0)
     {
         cv_61c06c(dc, clip_rgn_8c);
@@ -609,7 +609,7 @@ void TListPanel::Draw_4B6330()
         }
         cv_61C038((void*)dc, saved);
         cv_61c06c(dc, 0);
-        render_area_20->ReleaseDC_45FEA0(0x653724);
+        render_area_20->ReleaseDC_45FEA0("pnl_lst::draw");
     }
     if (field_1c0 != 0)
     {
@@ -622,7 +622,7 @@ void TListPanel::Draw_4B6330()
                 continue;
             if (!locked)
             {
-                if (!render_area_20->Lock_45FD90(0x653724, 1))
+                if (!render_area_20->Lock_45FD90("pnl_lst::draw", 1))
                     goto done;
                 locked = 1;
             }
@@ -637,7 +637,7 @@ void TListPanel::Draw_4B6330()
             render_area_20->HLine_461370(x, y, len, separatorColor_1c4);
         }
         if (locked)
-            render_area_20->Unlock_45FE10(0x653724);
+            render_area_20->Unlock_45FE10("pnl_lst::draw");
     }
 done:
     ((TTextPanel*)this)->DrawBorder_4BC560();
@@ -660,12 +660,12 @@ void TListPanel::DrawHighlightBar_4B6560()
     int rect[4];
     if (drawHighlight_1bc && curLine_104 >= topLine_100 && curLine_104 <= bottomLine_102)
     {
-        int dc = render_area_20->GetDC_45FE50(0x653734);
+        int dc = render_area_20->GetDC_45FE50("pnl_lst::draw_highlight_bar");
         if (dc)
         {
             MeasureRow_4BCBC0(dc, curLine_104 - topLine_100, curLine_104, rect, 0, 0);
-            render_area_20->ReleaseDC_45FEA0(0x653734);
-            if (render_area_20->Lock_45FD90(0x653734, 1))
+            render_area_20->ReleaseDC_45FEA0("pnl_lst::draw_highlight_bar");
+            if (render_area_20->Lock_45FD90("pnl_lst::draw_highlight_bar", 1))
             {
                 int x0 = x_0c + borderWidth_198;
                 int x1 = width_14 - borderWidth_198 + x_0c - 1;
@@ -700,7 +700,7 @@ void TListPanel::DrawHighlightBar_4B6560()
                 }
             }
         }
-        render_area_20->Unlock_45FE10(0x653734);
+        render_area_20->Unlock_45FE10("pnl_lst::draw_highlight_bar");
     }
 }
 

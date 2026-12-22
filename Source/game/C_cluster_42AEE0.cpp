@@ -1,6 +1,7 @@
 // Comm-object (TCommunications_Handler) row-table bodies; the class-map cluster
 // "C_cluster_42AEE0" is the same object (0x425750 calls 0x42AE50 on itself).
 #include "C_global_66451C.hpp"
+#include "crt/win32_imports.hpp"
 
 extern void __cdecl Free_5F90B0(void* p);
 
@@ -99,7 +100,6 @@ extern "C" void* __cdecl sub_5F8F60(unsigned int n);
 extern void __cdecl sub_4378C0(int a1, ...);
 extern int g_669558;
 extern int g_665348;
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 typedef void (__cdecl *Log2Fn_42AFB0)(int h, const char* s);
 
 // 0x42AFB0 — store a copy of a guaranteed-delivery block in the first free

@@ -1541,7 +1541,7 @@ int TListPanel::UpdateScroll_4BBD30(int v)
 #undef S16
 #undef I32
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 // 0x4B5F60 — char (slot +0x5C): type-ahead. Find the next line after the
 // selection (else the first one before it) whose text starts with the

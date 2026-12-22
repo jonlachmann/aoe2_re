@@ -75,6 +75,7 @@ extern OccGrid* g_occ_grid_772278;
 
 // Views for the task queue at +0x130 and its current task (0x4363xx-0x436Cxx).
 #include "game/C_vt61E328.hpp"   // folded: S436C70Res
+#include "crt/win32_imports.hpp"
 // +0x04 result id
 class T406170Task {
 public:
@@ -2066,7 +2067,6 @@ public:
     void M_4BBA00(int v);
     void M_4BD680(int v);
 };
-extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
 #define CTL503350(p) ((T503350Ctl*)(p))
 
 // 0x446EA0 — TRIBE_Dialog_About constructor ("About Dialog"): a 580x502 frame with
@@ -2210,7 +2210,6 @@ C_vt61F5B8_44C170::~C_vt61F5B8_44C170();   // moved to Source/ui/tribe_dialog_me
 extern int g_74067C;
 #endif
 
-extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rect);
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -2224,7 +2223,6 @@ extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rec
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #include "ui/C_cluster_49F630.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 
 // ---- 0x4A4010 / 0x4A4270 / 0x4A4600 / 0x4A5230: scaled child-panel creators.
 // Each scales the (x, y, w, h) design rectangle by +0x14/+0xF8 and
@@ -2249,12 +2247,9 @@ extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
 #ifndef MATCHED_NATIVE
 
-extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
 
 #endif  // MATCHED_NATIVE
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" int __cdecl abs(int v);
 #pragma intrinsic(abs)
 

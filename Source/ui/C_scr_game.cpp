@@ -3,10 +3,8 @@
 #include "C_pnl_lst.hpp"
 #include "sim/C_vt62AAE0.hpp"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
-extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 extern int g_74067C;          // close-request latch (WM_CLOSE seen once)
 
 // 0x4B28B0 — validate the requested row against the +0x100 owner's chain, then
@@ -5012,7 +5010,6 @@ void TRIBE_Screen_Game::M_4E8570()
     M_4E8180();
 }
 
-extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern "C" int __cdecl abs(int);
 extern unsigned g_740674;     // last tooltip show time

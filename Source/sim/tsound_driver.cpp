@@ -63,12 +63,6 @@ extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 // the +0x124 gate and store the value as a -10000..0 attenuation in +0x18 and
 // +0x1C, returning 1; otherwise close the device and try the next one.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetNumDevs();
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerOpen(int* ph, unsigned int id, unsigned long cb, unsigned long inst, unsigned long fl);
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetLineInfoA(int h, TMixLine* ml, unsigned long fl);
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetLineControlsA(int h, TMixLineCtrls* mlc, unsigned long fl);
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerGetControlDetailsA(int h, TMixCtrlDetails* d, unsigned long fl);
-extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int h);
 #endif
 
 // ---- from Source/sim/C_cluster_520CE0.cpp
@@ -76,6 +70,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall mixerClose(int h);
 #include "sim/C_cluster_5207B0.hpp"
 #include "sim/C_cluster_5200F0.hpp"
 #include <string.h>
+#include "crt/win32_imports.hpp"
 #pragma intrinsic(memset)
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf

@@ -74,16 +74,12 @@ public:
     void SetClipRect_460660(const int* rect);
     void SetClipBounds_460740(int left, int top, int right, int bottom);
     void Scroll_460D40(int* src, int* dst, int dx, int dy, int xoff, int yoff);
-    // `who` is the caller's debug tag (a string literal); the int overloads take its guest address
+    // `who` is the caller's debug tag (a "class::method" string)
     int Lock_45FD90(const char* who, int flags);
-    int Lock_45FD90(int who, int flags);
     void CopySpans_460BF0(TDrawArea* dst, int dx, int dy, int* rect, TSpan** spans);
     int GetDC_45FE50(const char* who);
-    int GetDC_45FE50(int who);
     void Unlock_45FE10(const char* who);
-    void Unlock_45FE10(int who);
     void ReleaseDC_45FEA0(const char* who);
-    void ReleaseDC_45FEA0(int who);
     void Set_461B40(int v);
     void CopyPalette_461C70(int* dest);
     void SetPalette_461CA0(char* pal);

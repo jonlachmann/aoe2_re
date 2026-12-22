@@ -46,6 +46,7 @@ public:
 
 
 #include <string.h>
+#include "crt/win32_imports.hpp"
 #pragma intrinsic(strcpy)   // T433550Opts inline ctor (0x433550)
 // 0x433550 — constructor of the object 0x433750 tears down: +0 = a1, +0xC = a2,
 // +0x1C = new 0x424BC0 node(a1), +0x17C = 1, the rest zeroed; the +0x20 block
@@ -256,7 +257,6 @@ extern T433890Panels g_66EA48_433890;
 extern char g_62E448[];                        // IID_IDirectPlayLobby3A
 extern char g_62E378[];                        // IID_IDirectPlay3A
 extern "C" long __stdcall sub_5ECE44(void* guid, void* out, void* outer, void* data, unsigned long size); // DirectPlayLobbyCreateA
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern "C" int __cdecl sub_5FCE14(char* buf, const char* fmt, ...);
 typedef int (__cdecl *Sprintf2Fn_433890)(char* buf, const char* fmt, int a, unsigned int b);
 int __stdcall EnumPlayer_433800(int dpid, int type, DPName433800* name, unsigned int flags, void* ctx);

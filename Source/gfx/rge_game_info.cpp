@@ -72,6 +72,7 @@ extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
 #include "globals.hpp"
 #include "matched_mem.h"
 #include "ui/C_cluster_49F630.hpp"
+#include "crt/win32_imports.hpp"
 
 // Side globals are compiled in both the VC6 match TU and the native host TU so
 // the WIP bodies can use the full host pointers the 32-bit guest fields cannot
@@ -534,13 +535,6 @@ extern "C" unsigned long __stdcall GetFileVersionInfoSizeA(char* file, unsigned 
 extern "C" int __stdcall GetFileVersionInfoA(char* file, unsigned long handle,
                                              unsigned long len, void* data);
 extern "C" int __stdcall VerQueryValueA(void* block, char* sub, void** buf, unsigned int* len);
-extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(char* name);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* mod, char* buf,
-                                                                          unsigned long size);
-extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int flags, unsigned long size);
-extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* mem);
-extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* mem);
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* mem);
 #endif
 
 // Support for 0x420450: callees already matched in other TUs (duplicated as

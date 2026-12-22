@@ -1,6 +1,7 @@
 // TRIBE_Screen_Edit_Scenario — panel_ez screen with vtable 0x626614 (87 slots). Deleting dtor
 // 0x51BE20 (slot 0) runs the dtor body 0x51BE40.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "C_vt626614.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -199,9 +200,6 @@ void TRIBE_Screen_Edit_Scenario::Fill_51BEE0()
 #ifndef MATCHED_NATIVE
 #include "ui/C_vt621F6C_views.hpp"   // S4A2060 (+0x1C name)
 #include "ui/C_cluster_49F630.hpp"   // g_panel_system_66ea48
-extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, unsigned long access,
-    unsigned long share, void* sa, unsigned long disp, unsigned long flags, void* tmpl);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 extern "C" int __cdecl sub_5FCC68(const char* path);              // _unlink
 typedef int (__cdecl *Sprintf3_51BFB0)(char* dst, const char* fmt, char* a, char* b);
 class T51BFB0Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state

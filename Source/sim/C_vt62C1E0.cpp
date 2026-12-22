@@ -32,6 +32,7 @@ extern unsigned int (__stdcall *cv_61c3c8)(); // timeGetTime trampoline
 #include "game/C_cluster_42A9F0.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
 #include "app/S48F970Get.hpp"
+#include "crt/win32_imports.hpp"
 
 extern "C" void __stdcall Hook_5F8F60(int size);
 extern "C" void __stdcall Receive_433ED0(void* obj);
@@ -194,7 +195,6 @@ int RGE_Base_Game::Get_422320() { return field_1090; }
 // (stamping +0x1C70 with timeGetTime), push the flags to the 0x75FC5C panel
 // (0x5A72E0) and tell the game screen the old / new player (0x4DF230).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 #include "ui/C_vt621200.hpp"   // folded: T5B2D00Master
 class T5B2D00Panel { public: void SetRowFlag_5A72E0(int k, int on); };
 extern T5B2D00Panel* g_75fc5c;
@@ -252,7 +252,6 @@ extern int g_6539ac;
 
 // 0x5B5AB0 — format the frame-timing stats: +0x19B8 gets the avg (0x75FF48 == 0,
 // sums / +0x534 count) or max line, +0x430 the avg view time (+0x618 / +0x538).
-extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // sprintf
 #define U_5B5AB0(o) (*(unsigned long*)((char*)this + (o)))
 #undef U_5B5AB0
@@ -369,8 +368,6 @@ extern "C" int __cdecl sub_5FCA45();             // rand
 // 0x5BC480 — subclassed video window proc: hide the cursor on mouse move,
 // end the video on a click, else chain to the saved +0x1468 WndProc.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
-extern "C" __declspec(dllimport) long __stdcall CallWindowProcA(void* prev, void* hwnd, unsigned msg, unsigned wp, long lp);
 #endif
 
 extern int g_65C928;
@@ -391,7 +388,6 @@ extern void __cdecl sub_5FCB40(char* dst, char* src, int n);
 #ifndef MATCHED_NATIVE
 #include "ui/C_mouseptr.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall SetClassLongA(void* hwnd, int index, long v);
 extern int g_669558;
 extern "C" void __cdecl sub_4378C0(int h, char* fmt, ...);   // debug log
 typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
@@ -405,7 +401,6 @@ typedef void (__cdecl *Fn5BC550Log)(int h, char* fmt, int a, int b);
 #ifndef MATCHED_NATIVE
 #include "gfx/C_cluster_45DF20.hpp"
 #include "gfx/C_cluster_45F5C0.hpp"
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rc, int erase);
 extern int (__stdcall *g_61c308)(int a1, int a2);                         // LoadCursorA
 #endif
 
@@ -430,9 +425,6 @@ extern int g_75ff38;
 // table (always for F1..F24 and 0xFB..0xFF, or when 0x65D3E4 is set), else
 // the digit/letter itself. Returns the buffer ("" for unknown keys).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetKeyNameTextA(long lparam, char* buf, int size);
-extern "C" __declspec(dllimport) unsigned int __stdcall MapVirtualKeyA(unsigned int code, unsigned int type);
-extern "C" __declspec(dllimport) int __cdecl wsprintfA(char* buf, const char* fmt, ...);
 extern int g_65d3e4;
 extern char g_75fc60[];
 extern char g_662be0[];
@@ -783,8 +775,6 @@ extern "C" void __cdecl sub_5F90B0(void* p);   // free (C linkage as declared be
 // Written as a real C++ dtor of a view whose base dtor is the external
 // 0x41C330 so VC6 emits the EH frame (state 0 = base subobject).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall IsWindow(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* hwnd);
 void __cdecl sub_4BE300(char* name);
 #endif
 
@@ -804,7 +794,6 @@ void __cdecl sub_4BE300(char* name);
 // line, expands it through 0x41B700, writes a "c:\\<n>.id" marker on a hidden
 // switch, NOTERRAINSOUND -> 0x75FF18, a "...=N" speed clamped to 25..200 into
 // 0x5BB200, then runs the base parser.
-extern "C" __declspec(dllimport) char* __stdcall CharUpperA(char* s);
 extern int __cdecl sub_41B700(char* a1, char* a2, int a3);
 extern int __cdecl sub_5FCFDC(char* s);                                  // atoi
 extern void* __cdecl sub_5FCE01_fopen(const char* name, const char* mode); // fopen
@@ -815,7 +804,6 @@ extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);      // spri
 // 0x5BB840 — slot +0x104 override: in video mode 1 repaint the MCI window
 // (0x476) unless +0x1480 is set and swallow the call; else the base 0x420E40.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
 #endif
 
 // 0x5B0EC0 — derived (vtable 0x62C1E0) constructor. Written as a real C++
@@ -890,15 +878,6 @@ extern int __cdecl sub_41DA70();
 // 0x5B4B10(1) and returns 0.
 // Guest-only (Win32 IAT, guest globals/screens).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rc, int erase);
-extern "C" __declspec(dllimport) long __stdcall GetWindowLongA(void* hwnd, int index);
-extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* hwnd, int index, long v);
-extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, void* rc);
-extern "C" __declspec(dllimport) int __stdcall MoveWindow(void* hwnd, int x, int y, int w, int h, int repaint);
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetClassLongA(void* hwnd, int index, long v);
-extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 extern "C" void* __cdecl MCIWndCreate_5ECE3E(void* parent, int inst, int style, char* file); // MSVFW32 thunk
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern "C" int __cdecl sub_5FDCD4(const char* path, int flags, int mode);  // _open
@@ -930,8 +909,6 @@ class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1);
 // Guest-only (Win32 IAT, guest globals/screens): the native build keeps the
 // weak no-op stub for Hook_5B4B10 from Scripts/matched_stubs.cpp.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const void* rc, int erase);
 class T5B4B10Obj { public: virtual ~T5B4B10Obj(); };                     // *0x75FF3C
 extern T5B4B10Obj* g_75ff3c;
 extern int g_75ff40;
@@ -1058,10 +1035,6 @@ typedef int (__cdecl *Fn5B88C0Sprintf)(char* dst, const char* fmt, char* a);
 // +0xE4, mode 4 or 6) with +0x9D8 raised, else delete the file.
 // W8: the Save_F0 failure exit is an explicit copy of the `fail` tail; VC6
 // cross-jumps it away, but its register pick lines up the round-robin.
-extern "C" __declspec(dllimport) int __stdcall GetDateFormatA(unsigned long locale, unsigned long flags,
-    const void* date, const char* fmt, char* out, int len);
-extern "C" __declspec(dllimport) int __stdcall GetTimeFormatA(unsigned long locale, unsigned long flags,
-    const void* time, const char* fmt, char* out, int len);
 extern int g_664530;
 extern int g_64d4b8;
 extern char g_662be0[];
@@ -1135,7 +1108,6 @@ int __cdecl sub_41B700(char* a1, char* a2, int a3);
 #ifndef MATCHED_NATIVE
 #include "game/S422D50.hpp"
 #include "ui/C_mouseptr.hpp"
-extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
 extern unsigned char g_75ff34;
 class T5B9DF0Set { public: int field_0; int count_4; };
 // The comm object (game/C_global_66451C.hpp; g_comm_handler_664520 is an int slot here).

@@ -2559,7 +2559,7 @@ M6213Unit* RGE_Map::Find_482B60(M6213List* list, int id)
 // W5-04: no `cap` local -- the else-arm stores 400 again (VC6 merges the two
 // stores); a ternary copied into a local took a copy-hint pick and shifted the
 // scratch-register round robin of both later arms.
-extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(void* ms);
+#include "crt/win32_imports.hpp"
 struct M6213MemStatus {
     unsigned long dwLength;
     unsigned long dwMemoryLoad;

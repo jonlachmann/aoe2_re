@@ -12,8 +12,7 @@
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 #include "sim/C_cluster_520CE0.hpp"
 #include <string.h>
-extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 // 0x498E00 — state-byte dispatcher on the 0x4988E0/0x498AD0 object. Clamp a1
 // to [-10000, 0]; publish it at +0x254 when a2 is nonzero; return when +0x114
@@ -29,7 +28,6 @@ extern int (__stdcall *g_61C3D4)(int a1, int* a2, int a3);
 // CD tracks [a1, a2] (1: seek to a5, MCI_PLAY from/to as TMSF), open and play
 // a MIDI file named `name` or music<a1>.mid (2), or stream music<N>.wav/.mp3
 // through the +0x90 sound object (3/4). a4 overrides the current track.
-extern "C" __declspec(dllimport) unsigned int __stdcall mciGetErrorStringA(int err, char* buf, unsigned int len);
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern char* __cdecl sub_5FEE50(char* a1, int a2);                    // strchr
 extern int __cdecl sub_5FDCD4(char* path, int flags);                 // _open

@@ -12,7 +12,7 @@ extern int (__stdcall *g_61C3C8)();   // timeGetTime
 // +0xF8..+0x15C state (intervals +0x160 = 100, +0x164 = 250 ms), set mode
 // +0x1BC = 1, install vtable 0x622E60 with panel kind 5 at +0xF2, and empty the
 // five rectangles at +0x168..+0x1A8 through SetRect.
-extern "C" __declspec(dllimport) int __stdcall SetRect(void* rc, int l, int t, int r, int b);
+#include "crt/win32_imports.hpp"
 
 // 0x49ADC0 — pass the dword at +0 to the CRT-backed helper.
 extern void __cdecl sub_5F90B0(void* p);
@@ -155,7 +155,6 @@ public:
     void Fill_460180(int a1, int a2);
 };
 extern void __cdecl sub_422FF0(T4B9BB0Area* area, PaletteEntry c, float f, int mode, void* pal, int a6, int a7);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, void* out);
 class TScreenPanel;
 extern TScreenPanel* g_screen_panel_73e350;
 #endif
@@ -793,7 +792,7 @@ void TScrollBarPanel::Draw_4B9470()
     if (render_area_20 && visible_70 && active_6c)
     {
         BeginDraw_28(0);
-        if (render_area_20->Lock_45FD90(0x6537d0, 1))
+        if (render_area_20->Lock_45FD90("pnl_scbr::draw", 1))
         {
             DrawFrame_4B99C0();
             BevelRect_4B9780(0, 1, &rect_l_90);
@@ -809,7 +808,7 @@ void TScrollBarPanel::Draw_4B9470()
             }
             DrawArrow_4B9A20(field_11c, 0, R188);
             BevelRect_4B9780(1, 0, R188);
-            render_area_20->Unlock_45FE10(0x6537d0);
+            render_area_20->Unlock_45FE10("pnl_scbr::draw");
         }
         EndDraw_2C();
     }
@@ -829,7 +828,7 @@ void TScrollBarPanel::DrawAll_4B9600()
     if (parent_40)
         parent_40->DrawBackground_3C(clip_rect_24);
     BeginDraw_28(0);
-    if (render_area_20->Lock_45FD90(0x6537d0, 1))
+    if (render_area_20->Lock_45FD90("pnl_scbr::draw", 1))
     {
         DrawFrame_4B99C0();
         BevelRect_4B9780(0, 1, &rect_l_90);
@@ -845,7 +844,7 @@ void TScrollBarPanel::DrawAll_4B9600()
         }
         DrawArrow_4B9A20(field_11c, 0, R188);
         BevelRect_4B9780(1, 0, R188);
-        render_area_20->Unlock_45FE10(0x6537d0);
+        render_area_20->Unlock_45FE10("pnl_scbr::draw");
     }
     EndDraw_2C();
 }

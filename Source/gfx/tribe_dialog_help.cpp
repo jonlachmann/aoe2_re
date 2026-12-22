@@ -54,11 +54,10 @@ public:
 #include "ui/S4AGetBulk.hpp"
 #include <stdlib.h>
 #include <string.h>
+#include "crt/win32_imports.hpp"
 struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* file,
-                                                          unsigned int cmd, unsigned long data);
 
 #endif
 

@@ -24,7 +24,7 @@ public:
 // unlink and free its node in the parent chain, delete the clip region, ask
 // the parent for a full redraw and free the name. No members with dtors, so
 // no EH frame; the raw vtable store keeps the native layout (see 0x4A2C00).
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
+#include "crt/win32_imports.hpp"
 class C_vt621F6C_4A03B0 {
 public:
     int field_00;
@@ -339,7 +339,6 @@ class T4A0C90Surface {
 public:
     void Present_45EF10(int* rect);
 };
-extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rect);
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -353,7 +352,6 @@ extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, int* rec
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);
 #include "ui/C_cluster_49F630.hpp"
 // 0x48F970 (return +0x04) is COMDAT-folded; not a RGE_Action_Object view here.
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 // 0x4A1C10 is called as a thiscall member here (ecx = this, unused by it).
 struct TSplit { int Split_4A1C10(int flags, int packed, int* pt, int* ctrl, int* shift); };
 
@@ -374,8 +372,6 @@ extern char g_653680[];           // 0x653680
 // 0x244-byte value control created by 0x4A5920/0x4A5A60 (ctor 0x4B7F20).
 #include "ui/T4A5920Ctl.hpp"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) void* __stdcall SetCapture(void* hwnd);
 extern "C" int __cdecl abs(int v);
 #pragma intrinsic(abs)
 

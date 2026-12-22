@@ -1,7 +1,7 @@
 #include "C_cluster_4B7720.hpp"
 #include "ui/C_vt621F6C.hpp"
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 #include "sim/C_cluster_520CE0.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
@@ -182,14 +182,8 @@ void C_cluster_4B7720::Hide_4B70F0()
 #include <string.h>
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, int rgn);
 extern "C" __declspec(dllimport) int __stdcall SelectObject(void* dc, int obj);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
-                                                                          unsigned int n, unsigned char* out);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetBkColor(void* dc, unsigned long c);
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
-extern "C" __declspec(dllimport) int __stdcall GetTextExtentPoint32A(void* dc, const char* s, int n, int* size);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-extern "C" __declspec(dllimport) int __stdcall SetRect(int* rc, int l, int t, int r, int b);
-extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rc, unsigned int fmt);
 #define P4B7170 ((TPanel*)this)
 #define RGB_4B7170(r, g, b) ((unsigned long)(((unsigned char)(r) | ((unsigned short)((unsigned char)(g)) << 8)) \
                                              | (((unsigned long)(unsigned char)(b)) << 16)))

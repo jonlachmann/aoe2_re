@@ -18,7 +18,7 @@ extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl *Log4Fn_4FAB10)(int, const char*, int, int);
 typedef void (__cdecl *Log5Fn_4FB500)(int, int, const char*, int, int);
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+#include "crt/win32_imports.hpp"
 #include "game/S422D50.hpp"
 #include "sim/C_cluster_520CE0.hpp"
 extern S422D50* g_chat_log_664524;

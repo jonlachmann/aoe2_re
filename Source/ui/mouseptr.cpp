@@ -15,8 +15,7 @@ extern int g_mouse_pointer_66db7c;
 
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
+#include "crt/win32_imports.hpp"
 
 // 0x48A410 — mouseptr constructor (`new` from 0x41DAA0 with one argument,
 // stored at +0x68: skip the per-frame pre-render). Zeroes the state, seeds
@@ -271,11 +270,11 @@ int TMousePointer::LoadCursors_48A8C0(char* name, int id, int keep)
             surf_18[i]->Fill_460180(0, 0);
             surf_18[i]->SetMode_460EC0(1, 0);
             if (i < count_10) {
-                if (surf_18[i]->Lock_45FD90((int)g_str_mouseptr_loadcursors_65320C, 1)) {
+                if (surf_18[i]->Lock_45FD90(g_str_mouseptr_loadcursors_65320C, 1)) {
                     surf_18[i]->FillRect_461490(0, 0, width_6c, height_70, 0);
                     entry_64->Draw_51EFF0(surf_18[i], entry_64->rows_10[i].hotspot_x_18,
                                           entry_64->rows_10[i].hotspot_y_1c, i, 0);
-                    surf_18[i]->Unlock_45FE10((int)g_str_mouseptr_loadcursors_65320C);
+                    surf_18[i]->Unlock_45FE10(g_str_mouseptr_loadcursors_65320C);
                 } else {
                     result = 0;
                 }
@@ -338,9 +337,6 @@ int TMousePointer::CreateSurfaces_48AB80()
     return 1;
 }
 
-extern "C" __declspec(dllimport) int __stdcall GetCursorPos(TMousePtrPoint* pt);
-extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, TMousePtrPoint* pt);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, TRect* rect, int erase);
 
 // 0x48ACF0 — poll the cursor: GetCursorPos (client-mapped and sign-wrapped
 // when the draw system is windowed), pick the alternate row while the
@@ -479,11 +475,11 @@ void TMousePointer::Draw_48B000(int force)
                 }
             }
         }
-        if (skipPrerender_68 == 1 && ((TDrawArea*)sys_4)->Lock_45FD90((int)g_str_mouseptr_draw_653248, 1) != 0) {
+        if (skipPrerender_68 == 1 && ((TDrawArea*)sys_4)->Lock_45FD90(g_str_mouseptr_draw_653248, 1) != 0) {
             TShapeRow* row = &entry_64->rows_10[field_9c];
             entry_64->Draw_51EFF0((TDrawArea*)sys_4, row->hotspot_x_18 + rect_d8.left,
                                   row->hotspot_y_1c + rect_d8.top, field_9c, 0);
-            ((TDrawArea*)sys_4)->Unlock_45FE10((int)g_str_mouseptr_draw_653248);
+            ((TDrawArea*)sys_4)->Unlock_45FE10(g_str_mouseptr_draw_653248);
         }
         if (skipPrerender_68 == 0) {
             surf_18[field_9c]->SetMode_460EC0(1, 0);
@@ -593,7 +589,6 @@ void TMousePointer::Disable_48B490()
 
 // 0x48B4F0 — enable the pointer; without a custom cursor (+0x00) fall back to
 // the arrow, unless +0x13C holds it off.
-extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
 MATCH_FUNC(0x48B4F0)
 void TMousePointer::Enable_48B4F0()
 {
@@ -613,8 +608,6 @@ void TMousePointer::Reset_48B530()
 }
 
 // 0x48B540 — centre the system cursor on the window (windowed) or screen.
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TRect* r);
-extern "C" __declspec(dllimport) int __stdcall SetCursorPos(int x, int y);
 MATCH_FUNC(0x48B540)
 void TMousePointer::Center_48B540()
 {
@@ -703,11 +696,11 @@ void TMousePointer::Poll_48B5B0()
                 return;
             }
         }
-        if (skipPrerender_68 == 1 && primaryArea_c->Lock_45FD90((int)g_str_mouseptr_poll_653258, 1) != 0) {
+        if (skipPrerender_68 == 1 && primaryArea_c->Lock_45FD90(g_str_mouseptr_poll_653258, 1) != 0) {
             TShapeRow* row = &entry_64->rows_10[field_9c];
             entry_64->Draw_51EFF0(primaryArea_c, row->hotspot_x_18 + rect_d8.left,
                                   row->hotspot_y_1c + rect_d8.top, field_9c, 0);
-            primaryArea_c->Unlock_45FE10((int)g_str_mouseptr_poll_653258);
+            primaryArea_c->Unlock_45FE10(g_str_mouseptr_poll_653258);
         }
         field_a0 = field_9c;
     } else {

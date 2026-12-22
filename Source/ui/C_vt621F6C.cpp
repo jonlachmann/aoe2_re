@@ -15,7 +15,7 @@ extern void __cdecl sub_5F90B0(void* p);
 // unlink and free its node in the parent chain, delete the clip region, ask
 // the parent for a full redraw and free the name. No members with dtors, so
 // no EH frame; the raw vtable store keeps the native layout (see 0x4A2C00).
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
+#include "crt/win32_imports.hpp"
 extern void __cdecl sub_5F90B0(void* p);
 
 // 0x4A05D0 — detach a doubly-linked node: fix the +0x58/+0x5C head/tail when
@@ -192,7 +192,6 @@ extern int (__stdcall *g_61C040)(int a1);
 // its +0x1E8 object (0x48A850 stores the +0x488 cursor id).
 #include "app/C_vt61DF78.hpp"   // basegame object (0x6645C4)
 // The 0x622060 vtable as seen by 0x4A6290 (+0xDC builds the pending text).
-extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
 
 // pnl_txt setter view (bodies 0x4BBA00..0x4BBAC0 in ui/C_pnl_txt.cpp), kept
 // here for 0x4A66F0.

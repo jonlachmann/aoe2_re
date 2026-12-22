@@ -473,7 +473,7 @@ void TButtonPanel::draw_4AFAC0()
     if (drawMode_14c == 2 || drawMode_14c == 7 || drawMode_14c == 4 || drawMode_14c == 6 ||
         drawMode_14c == 9 || drawMode_14c == 8 || drawMode_14c == 10)
     {
-        if (render_area_20->Lock_45FD90(0x6536e8, 1))
+        if (render_area_20->Lock_45FD90("pnl_btn::draw", 1))
         {
             if (shapes_158[curState_202] != 0)
             {
@@ -497,13 +497,13 @@ void TButtonPanel::draw_4AFAC0()
                 else
                     shapes_158[curState_202]->Draw_51EFF0(render_area_20, x, y, shapeFrames_17c[curState_202], 0);
             }
-            render_area_20->Unlock_45FE10(0x6536e8);
+            render_area_20->Unlock_45FE10("pnl_btn::draw");
         }
     }
 
     if (drawMode_14c == 3 || drawMode_14c == 4 || drawMode_14c == 5 || drawMode_14c == 10)
     {
-        int dc = render_area_20->GetDC_45FE50(0x6536e8);
+        int dc = render_area_20->GetDC_45FE50("pnl_btn::draw");
         if (dc != 0)
         {
             cv_61c06c(dc, clip_rgn_8c);
@@ -592,14 +592,14 @@ void TButtonPanel::draw_4AFAC0()
             }
             cv_61C038((void*)dc, oldFont);
             cv_61c06c(dc, 0);
-            render_area_20->ReleaseDC_45FEA0(0x6536e8);
+            render_area_20->ReleaseDC_45FEA0("pnl_btn::draw");
         }
     }
 
     if (drawMode_14c == 3 || drawMode_14c == 4 || drawMode_14c == 5 || drawMode_14c == 6 ||
         drawMode_14c == 9 || drawMode_14c == 10)
     {
-        if (render_area_20->Lock_45FD90(0x6536d8, 1))
+        if (render_area_20->Lock_45FD90("pnl_btn::draw2", 1))
         {
             if (disabled_2c8 != 0)
             {
@@ -664,7 +664,7 @@ void TButtonPanel::draw_4AFAC0()
                     break;
                 }
             }
-            render_area_20->Unlock_45FE10(0x6536d8);
+            render_area_20->Unlock_45FE10("pnl_btn::draw2");
         }
     }
     EndDraw_2C();
@@ -697,7 +697,7 @@ int TButtonPanel::LeftDblClick_4B03F0(int a1, int a2, int a3, int a4)
 
 #include "sim/C_cluster_520720.hpp"   // the +0x154 sound
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 // 0x4B0430 — press: unless +0x2C8, restart the +0x154 sound, capture (0x4A1C70),
 // mark pressed with the time, redraw, notify the parent with code 2.

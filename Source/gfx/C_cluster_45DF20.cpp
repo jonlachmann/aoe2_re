@@ -1,9 +1,7 @@
 #include "C_cluster_45DF20.hpp"
 
 extern void (*g_pfn_61c014)();
-extern "C" __declspec(dllimport) void* __stdcall CreateICA(const char* driver, const char* device, const char* output, const void* mode);
-extern "C" __declspec(dllimport) int __stdcall GetDeviceCaps(void* dc, int index);
-extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
+#include "crt/win32_imports.hpp"
 extern int __stdcall Hook_5ECE5C(int a1, int a2, int a3);
 
 
@@ -313,9 +311,6 @@ int TDrawSystem::HasMode_45E2C0(int w, int h, int bpp)
     return 0;
 }
 
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int n, PaletteEntry* pe);
-extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, TRect* r);
-extern "C" __declspec(dllimport) int __stdcall ClientToScreen(void* hwnd, int* pt);
 
 // 0x45E4C0 — open the DirectDraw device: store the arguments, refuse
 // fullscreen==1, create IDirectDraw (+0x18) through the 0x5ECE5C thunk, enumerate
@@ -443,7 +438,6 @@ int TDrawSystem::Open_45E4C0(void* inst, void* hwnd, void* pal, char fullscreen,
     return 1;
 }
 
-extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned int msg, unsigned int wp, int lp);
 
 // 0x45E7E0 — fullscreen mode 2 only: clear the primary, switch the display
 // mode to w x h x bpp (restoring +0x2C/+0x30 on failure), drop the primary
@@ -637,11 +631,6 @@ int TDrawSystem::CreateSurfaces_45EAE0()
     return 1;
 }
 
-extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hwnd, void* dc);
-extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
-extern "C" __declspec(dllimport) unsigned int __stdcall RealizePalette(void* dc);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, const TRect* r, int erase);
 
 // 0x45EE50 — WM_PALETTECHANGED: realize unless the change came from our window.
 MATCH_FUNC(0x45EE50)

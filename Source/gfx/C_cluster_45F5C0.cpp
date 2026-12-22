@@ -1,7 +1,7 @@
 #include "C_cluster_45F5C0.hpp"
 #include "gfx/C_cluster_45DF20.hpp"
 
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start, unsigned int count, PaletteEntry* entries);
+#include "crt/win32_imports.hpp"
 
 // 0x45F5C0 — store the palette handle at +0x08; with a nonzero handle read its
 // 256 entries via GetPaletteEntries (IAT 0x61C05C), otherwise zero all 256

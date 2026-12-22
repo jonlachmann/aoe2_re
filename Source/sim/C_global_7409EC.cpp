@@ -1141,9 +1141,9 @@ public:
 #define LOG_54F640 (*(T54F640Log**)&g_7409DC)   // g_7409DC is declared char*
 extern float g_ej_ver_741f9c;
 void Zero_54DDE0(int unused, int index);
-int __cdecl sub_54E490(int a1, int a2);
-int __cdecl sub_54E660(int a1, int a2);
-int __cdecl sub_54E830(int a1, int a2);
+void __cdecl sub_54E490(int a1, int a2);
+void __cdecl sub_54E660(int a1, int a2);
+void __cdecl sub_54E830(int a1, int a2);
 void __cdecl Nop_4378C0();                     // COMDAT-folded empty body
 MATCH_FUNC(0x54F640)
 void __cdecl sub_54F640(TRIBE_World* w, T40E8D0* parser)

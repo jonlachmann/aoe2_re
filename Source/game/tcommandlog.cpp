@@ -55,8 +55,7 @@ struct FindData_423AE0 {
     unsigned size_lo;             // +0x20
     char rest[0x140 - 0x24];
 };
-extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, FindData_423AE0* data);
-extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
+#include "crt/win32_imports.hpp"
 extern char g_61E1E0[];
 extern char* g_772778;
 extern char g_64DB34[];

@@ -1,4 +1,5 @@
 #include "C_vt6234C8.hpp"
+#include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
 struct T6234C8G { char pad[0x424]; short field_424; };
@@ -195,8 +196,6 @@ int TRIBE_Dialog_Object_List::LoadUnitTypes_4BDC00()
 }
 #pragma function(strcpy)
 
-extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid, unsigned long flags,
-    const char* s1, int n1, const char* s2, int n2);
 MATCH_FUNC(0x4BDDB0)
 int __cdecl TRIBE_Dialog_Object_List::Cmp_4BDDB0(const void* a, const void* b)
 {

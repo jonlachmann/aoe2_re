@@ -184,7 +184,7 @@ public:
 class EJ_Player552;
 void SetPlayer_55A060(EJ_Player552* p);
 void __cdecl sub_54FCF0(char* ai);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 typedef int (__cdecl *Sprintf10_629B74)(char*, char*, char*, char*, int, char*, char*, char*, int, char*);
 typedef int (__cdecl *Sprintf8_629B74)(char*, char*, char*, char*, int, char*, char*, char*);
 // List55FA40::Ref with the original's [index + data] address order (the

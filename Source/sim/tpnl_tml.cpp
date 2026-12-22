@@ -12,6 +12,7 @@
 // base ctor 0x4A0270, zero/default the screen fields, install vtable 0x62C064,
 // clear the two 10-entry and two 8-entry pointer tables, marker size 16x16.
 #include "ui/C_vt621F6C.hpp"
+#include "crt/win32_imports.hpp"
 class C_vt62C064_5AD270 : public C_vt621F6C_4A0270 {
 public:
     char pad_f8[0x100 - 0xf8];
@@ -669,7 +670,6 @@ void TRIBE_Panel_Timeline::Draw_5AE710()
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 class T5AE770View {
 public:
     int GetX_47DA00();   // +0x0C x
@@ -1653,7 +1653,6 @@ void TRIBE_Panel_Timeline::DrawTimeline_5AFE40()
 extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long c);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 MATCH_FUNC(0x5B0220)
 void TRIBE_Panel_Timeline::DrawSpecialEvent_5B0220()
 {

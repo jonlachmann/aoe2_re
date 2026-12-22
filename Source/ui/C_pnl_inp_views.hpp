@@ -9,7 +9,7 @@
 
 class T4BD6A0Registry {
 public:
-    void* GetDC_45FE50(int a1);
-    void ReleaseDC_45FEA0(int a1);
+    void* GetDC_45FE50(const char* who);
+    void ReleaseDC_45FEA0(const char* who);
 };
 class TPnlInpParent49F620 { public: int GetY_49F620(); };

@@ -54,12 +54,7 @@ public:
 #include <stdio.h>
 
 typedef void* HKEY_;
-extern "C" __declspec(dllimport) long __stdcall RegCreateKeyExA(HKEY_ key, const char* sub,
-    unsigned long res, char* cls, unsigned long opt, unsigned long sam, void* sa,
-    HKEY_* out, unsigned long* disp);
-extern "C" __declspec(dllimport) long __stdcall RegQueryValueExA(HKEY_ key, const char* name,
-    unsigned long* res, unsigned long* type, unsigned char* data, unsigned long* cb);
-extern "C" __declspec(dllimport) long __stdcall RegCloseKey(HKEY_ key);
+#include "crt/win32_imports.hpp"
 
 extern char g_vt_6251E4;
 extern int g_64d4b0;
@@ -314,11 +309,6 @@ extern char g_662be0[];
 // closedpw.exe, then "MP Setup Screen" or "Create Dialog"), or launch the
 // browser command line (+0xA08).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned int __stdcall WinExec(const char* cmd, unsigned int show);
-extern "C" __declspec(dllimport) long __stdcall CoCreateGuid(T6251Guid* guid);
-extern "C" __declspec(dllimport) void* __stdcall FindWindowA(const char* cls, const char* name);
-extern "C" __declspec(dllimport) long __stdcall SendMessageA(void* wnd, unsigned int msg,
-    unsigned int wp, long lp);
 typedef int (__cdecl* Sprintf4F0480)(char* dst, const char* fmt, char* a1);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);
 extern T6251Guid g_62e3b8;
@@ -396,19 +386,6 @@ void __cdecl ReadTsc_4BD7E0(__int64* out)
 // cursor, raise the process/thread to realtime/time-critical, sample the TSC
 // (0x4BD7E0) around a 5 s semaphore wait, restore priorities, and store
 // ticks * 2e-7.
-extern "C" __declspec(dllimport) void* __stdcall LoadCursorA(void* inst, const char* name);
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
-extern "C" __declspec(dllimport) void* __stdcall GetCurrentThread();
-extern "C" __declspec(dllimport) void* __stdcall GetCurrentProcess();
-extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* sa, long init, long max,
-                                                                   const char* name);
-extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
-extern "C" __declspec(dllimport) int __stdcall GetThreadPriority(void* thread);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetPriorityClass(void* process);
-extern "C" __declspec(dllimport) int __stdcall SetPriorityClass(void* process, unsigned long cls);
-extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void* thread, int prio);
-extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* h, long n, long* prev);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
 
 extern void __cdecl ReadTsc_4BD7E0(__int64* out);
 extern double g_73fac0;
@@ -469,7 +446,6 @@ extern void __cdecl sub_4EE2D0();
 // in the registry's ten RecentGameName/Addr slots (newest last), then pass
 // the session name to the comm object and wait for the launch (+0xC0C/+0xC10).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 typedef void (__cdecl* Log4F1440a)(int h, int lvl, const char* fmt, int a, int b, int c);
 typedef void (__cdecl* Log4F1440b)(int h, int lvl, const char* fmt, char* a, int b);
 typedef int (__cdecl* Sprintf4F1440)(char* dst, const char* fmt, int a);

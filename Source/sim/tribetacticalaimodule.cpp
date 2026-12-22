@@ -14,7 +14,7 @@
 #include "engine-late/C_vt62D238.hpp"
 
 extern unsigned int g_629bb8[32];   // 0x629BB8 single-bit masks
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 extern void __cdecl sub_5F90B0(void* p);
 // 0x571760 — default constructor of the tactical AI module (vtable 0x629C5C,
@@ -338,7 +338,6 @@ static inline RGE_Game_World* W573CC0() { return g_game_6645c4->world_41C; }
 // WIP: 1983/1983 bytes, one SIB byte off: inline At's data[i] read gives
 // [edx+ecx] where the original has [ecx+edx] (0x574F98, case 11 loop).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 #include "app/C_vt61D5A8.hpp"   // folded: S574CA0Game, T410BA0

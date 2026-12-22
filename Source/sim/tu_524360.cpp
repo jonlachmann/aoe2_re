@@ -71,7 +71,7 @@ void C_cluster_524360::Grow_5243D0()
 // free node, stamp it, move it onto the live list, then file it in the bucket
 // `count` seconds ahead (count < 0: the sprite's own duration; flag 4 sprites
 // get a random start offset). Real-time (0x20) entries never expire.
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 static inline float SpritePeriod(RGE_Sprite* s) { return s->field_68; }
 MATCH_FUNC(0x524420)
 T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
@@ -241,7 +241,6 @@ int __stdcall sub_5247E0(int a1, int a2)
 
 // 0x524810 — draw an owner chain of entries at (x, y): the frame comes from
 // the elapsed (world or real) time over the frame period, wrapped when looping.
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 void __cdecl sub_619860(int color);
 extern int g_7407a0;
 MATCH_FUNC(0x524810)

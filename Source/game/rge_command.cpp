@@ -57,6 +57,7 @@ void RGE_Command::Dtor_43A3F0()
 
 // 0x43A410 — set the comm object pointer (+0x25C0, RGE_Command::comm_25c0).
 #include "game/T43A410.hpp"
+#include "crt/win32_imports.hpp"
 MATCH_FUNC(0x43A410)
 void T43A410::SetComm_43A410(int v)
 {
@@ -92,7 +93,6 @@ void RGE_Command::ResetBatch_43A440()
 // The RGE command object (vtable 0x61E8A0): queues outgoing player commands,
 // suppresses repeats within 500 ms and batches identical unit orders.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 extern void* __cdecl sub_5F8FF0(unsigned int num, int size);   // calloc
 extern int g_665638;              // batch flush in progress

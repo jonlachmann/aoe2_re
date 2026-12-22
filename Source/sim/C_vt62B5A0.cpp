@@ -68,6 +68,7 @@ extern void* __cdecl sub_5F8FF0(int a1, int a2);
 
 // 0x580B20 — the dword at +0x3F8 (argument unused).
 #include "ui/C_cluster_4ED280.hpp"
+#include "crt/win32_imports.hpp"
 
 MATCH_FUNC(0x580B20)
 int T4ED280Bulk::Get_580B20(int unused)
@@ -2985,7 +2986,6 @@ void TRIBE_Player::Flags_5A2640()
 }
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
 
 struct T5A2800Player {
     char pad_00[0x9C];
@@ -4033,7 +4033,6 @@ void TRIBE_Player::SetB_5A4820(short index, unsigned char v)
 // sequence and copy it into the sender's slot of player; a = 0 answers it at
 // once (flag 2, local sound + screen refresh), else 0x5A4A60 with code 3.
 #include "ui/C_scr_game.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern char g_662be0[];
 MATCH_FUNC(0x5A4840)
 int TRIBE_Player::DiploMessage_5A4840(short player, unsigned char seq, char a, unsigned char b,

@@ -9,9 +9,9 @@
 #pragma optimize("s", on)
 // 0x54E490 — remainder plus first argument forwarded to the helper.
 extern int __cdecl sub_5FCA45();
-extern int __cdecl sub_54E420(int a1);
+extern void __cdecl sub_54E420(int a1);
 MATCH_FUNC(0x54E490)
-int __cdecl sub_54E490(int a1, int a2)
+void __cdecl sub_54E490(int a1, int a2)
 {
-    return sub_54E420(sub_5FCA45() % a2 + a1);
+    sub_54E420(sub_5FCA45() % a2 + a1);
 }

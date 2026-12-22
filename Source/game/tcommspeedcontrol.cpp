@@ -76,9 +76,7 @@ struct WIN32_FIND_DATAA_439030 {
     char cFileName[260];                // +0x2C
     char cAlternateFileName[14];
 };
-extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char*, WIN32_FIND_DATAA_439030*);
-extern "C" __declspec(dllimport) int __stdcall FindNextFileA(void*, WIN32_FIND_DATAA_439030*);
-extern "C" __declspec(dllimport) int __stdcall FindClose(void*);
+#include "crt/win32_imports.hpp"
 
 extern void* __cdecl sub_5F8FF0(unsigned int a1, int a2);          // calloc
 extern int __cdecl sub_5FCE14(char* dst, char* fmt, ...);          // sprintf
@@ -142,7 +140,6 @@ struct WIN32_FIND_DATAA_439980 {
 };
 #pragma pack(pop)
 
-extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char*);
 
 // ---- from Source/game/C_cluster_439840.cpp
 // C_cluster_439840 — bodies moved out of free_game.cpp by owner evidence

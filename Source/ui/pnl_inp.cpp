@@ -31,7 +31,6 @@ extern int (__stdcall *g_61C038)(void* a1, int a2);
 // 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
 // empty text state, then the 0x622A28 vtable word, panel kind 7 and +0x124 = 5.
 // The class name carries the address for the ctor symbol.
-extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
 class C_pnl_inp_4B4570 : public C_pnl_txt_4B9F70 {
 public:
     unsigned char field_1a8;      // +0x1A8
@@ -75,14 +74,7 @@ public:
 #endif
 
 #include "sim/C_cluster_520720.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
-extern "C" __declspec(dllimport) int __stdcall IsClipboardFormatAvailable(unsigned int fmt);
-extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* hwnd);
-extern "C" __declspec(dllimport) void* __stdcall GetClipboardData(unsigned int fmt);
-extern "C" __declspec(dllimport) int __stdcall CloseClipboard();
-extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* h);
-extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
+#include "crt/win32_imports.hpp"
 extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 extern "C" char* __cdecl Mbsninc_5FD7A5(const char* p, unsigned int n);
 extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
@@ -171,7 +163,6 @@ struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
 };
 
 extern int (__stdcall *g_61C3C8)();                                 // timeGetTime
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);                // SelectObject
 extern void* (__stdcall *g_61C2B0)(void* a1);                       // GetDC
 extern void (__stdcall *g_61C2B4)(void* a1, void* a2);              // ReleaseDC
@@ -706,15 +697,15 @@ void TInputPanel::Draw_4B5040()
         && caretLine_104 >= topLine_100 && caretLine_104 <= bottomLine_102)
     {
         BeginDraw_28(0);
-        int dc = render_area_20->GetDC_45FE50(0x653714);
+        int dc = render_area_20->GetDC_45FE50("pnl_inp::draw");
         if (dc)
         {
             int (__stdcall *fn)(void*, int) = g_61C038;
             int old = fn((void*)dc, (int)&font_108);
             MeasureRow_4BCBC0(dc, caretLine_104 - topLine_100, caretLine_104, rect, (int)&w, 0);
             fn((void*)dc, old);
-            render_area_20->ReleaseDC_45FEA0(0x653714);
-            if (render_area_20->Lock_45FD90(0x653714, 1))
+            render_area_20->ReleaseDC_45FEA0("pnl_inp::draw");
+            if (render_area_20->Lock_45FD90("pnl_inp::draw", 1))
             {
                 int x = rect[0] + w;
                 int y = rect[1];
@@ -724,7 +715,7 @@ void TInputPanel::Draw_4B5040()
                     render_area_20->VLine_461400(x, y, len, field_1a8);
                     render_area_20->VLine_461400(x + 1, y, len, field_1a8);
                 }
-                render_area_20->Unlock_45FE10(0x653714);
+                render_area_20->Unlock_45FE10("pnl_inp::draw");
             }
         }
         EndDraw_2C();

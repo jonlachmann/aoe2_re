@@ -4,6 +4,7 @@
 
 // ---- from Source/gfx/C_vt61F084.cpp
 #include "C_vt61F084.hpp"
+#include "crt/win32_imports.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
 
@@ -200,8 +201,6 @@ C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_h
 #include <string.h>
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* file,
-                                                          unsigned int cmd, unsigned long data);
 
 #endif
 

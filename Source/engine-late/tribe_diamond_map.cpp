@@ -11,7 +11,6 @@
 #include "Function.hpp"
 #include "C_vt62CEE8.hpp"
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
@@ -55,6 +54,7 @@ extern int g_6542c0;
 #include "sim/C_cluster_524360.hpp"
 #include "game/C_global_66451C.hpp"
 #include "gfx/C_diam_map_rge.hpp"
+#include "crt/win32_imports.hpp"
 extern int g_740680;
 
 // 0x5C3260 — add a map ping for an object (attack/flare signal): optionally

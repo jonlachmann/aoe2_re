@@ -129,7 +129,7 @@ int S4BEF50::Stats_4BF130(int n)
     return (int)this;
 }
 
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
+#include "crt/win32_imports.hpp"
 
 // 0x4BF020 — ms elapsed since the +0x2A4 baseline.
 MATCH_FUNC(0x4BF020)

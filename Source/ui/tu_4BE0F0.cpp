@@ -5,13 +5,7 @@
 
 extern T4BE3B0Node* g_73facc;
 
-extern "C" __declspec(dllimport) void* __stdcall CreateFileA(const char* name, unsigned long access,
-    unsigned long share, void* sa, unsigned long disp, unsigned long flags, void* tmpl);
-extern "C" __declspec(dllimport) void* __stdcall CreateFileMappingA(void* file, void* sa,
-    unsigned long prot, unsigned long hi, unsigned long lo, const char* name);
-extern "C" __declspec(dllimport) void* __stdcall MapViewOfFile(void* map, unsigned long access,
-    unsigned long hi, unsigned long lo, unsigned long n);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
+#include "crt/win32_imports.hpp"
 extern "C" int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);   // sprintf
 extern int __cdecl sub_5FDCD4(char* path, int flags);                  // _open
 extern void* __cdecl sub_5F8F80(int size);                            // malloc
@@ -101,7 +95,6 @@ void __cdecl sub_4BE0F0(char* name, char* ftype, char* dir, int use_file)
 // unmap a mapped view and free the node.
 extern void __cdecl sub_5F90B0(void* p);
 extern int __cdecl sub_5FDA2B(int a1);                                // _close
-extern "C" __declspec(dllimport) int __stdcall UnmapViewOfFile(const void* p);
 MATCH_FUNC(0x4BE300)
 void __cdecl sub_4BE300(char* name)
 {
@@ -228,9 +221,6 @@ extern void __cdecl sub_5F90B0(void* p);
 // build a temp name (GetTempPathA, falling back to 0x6539A8) with
 // GetTempFileNameA into `name`, fopen it into *out, write the record and
 // rewind; an allocated record is freed. Returns whether the file opened.
-extern "C" __declspec(dllimport) unsigned long __stdcall GetTempPathA(unsigned long n, char* buf);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetTempFileNameA(const char* path,
-    const char* prefix, unsigned int unique, char* name);
 extern void* __cdecl sub_5FCE01(char* name, char* mode);   // fopen
 extern int __cdecl sub_5FFC19(void* buf, int size, int count, void* f);
 extern int __cdecl sub_5FFB8D(void* f, int offset, int origin);

@@ -1,9 +1,9 @@
 // TRIBE_Panel_Object bodies, moved out of sim/free_sim.cpp (cycle 54).
 #include "C_tpnl_obj.hpp"
+#include "crt/win32_imports.hpp"
 #include "matched_mem.h"
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 // ---- 0x523A40-0x523AD0: the unit-info panel (vtable 0x626E04, derived from
@@ -73,7 +73,6 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 extern int __cdecl sub_5FCE14(char* dst, const char* fmt, ...);          // sprintf
 typedef int (__cdecl *Sprintf523B10a)(char* dst, const char* fmt, char* s);
 typedef int (__cdecl *Sprintf523B10b)(char* dst, const char* fmt, int a, int b);
@@ -81,10 +80,10 @@ extern "C" void __cdecl sub_619860(int pal);
 class T523B10Area {
 public:
     void Fill_460180(void* rect, int a2);
-    int Lock_45FD90(int who, int flags);
-    void Unlock_45FE10(int who);
-    int GetDC_45FE50(int who);
-    void ReleaseDC_45FEA0(int who);
+    int Lock_45FD90(const char* who, int flags);
+    void Unlock_45FE10(const char* who);
+    int GetDC_45FE50(const char* who);
+    void ReleaseDC_45FEA0(const char* who);
     char pad_00[0x38];
     void* dc_38;                  // +0x38
 };
@@ -326,7 +325,6 @@ extern "C" __declspec(dllimport) int __stdcall SetBkMode(void* dc, int mode);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetTextColor(void* dc, unsigned long color);
 extern "C" __declspec(dllimport) int __stdcall SelectClipRgn(void* dc, void* rgn);
 extern "C" __declspec(dllimport) void* __stdcall SelectObject(void* dc, void* obj);
-extern "C" __declspec(dllimport) int __stdcall TextOutA(void* dc, int x, int y, const char* s, int n);
 MATCH_FUNC(0x524130)
 void TRIBE_Panel_Unit_Info::DrawLine_524130(int row, int icon, int mode, int a, int b)
 {
@@ -477,9 +475,6 @@ typedef int (__cdecl *Sprintf5A7950c)(char* dst, const char* fmt, int a, int b);
 // comm object 0x664520) in the player's colour (+0x158 +0x04 index) and the
 // score (+0x84 0x4A2060) right-aligned through DrawTextA.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall DrawTextA(void* dc, const char* s, int n, int* rect,
-                                                         unsigned int fmt);
-extern "C" __declspec(dllimport) int __stdcall SetRect(int* rect, int l, int t, int r, int b);
 class T5A9040Comm { public: char* Name_42DB70(int player); };
 extern T5A9040Comm* g_5A9040_664520;
 #endif

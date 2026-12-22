@@ -105,7 +105,7 @@ extern char* __cdecl sub_5FD66E(char* a1, char* a2, int a3);
 // Subobject at 0x110 built by 0x4BDE90 (handles +0x00/+0x04/+0x08/+0x0C):
 // S4BDE90 in ui/C_cluster_4BDE90.hpp (included above).
 
-extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void* hwnd, char* text);
+#include "crt/win32_imports.hpp"
 extern unsigned char g_6642f0;
 extern "C" int __stdcall Hook_473AE0(int a1, int a2, char* a3, int a4);   // unresolved callee at 0x473AE0
 
@@ -178,13 +178,6 @@ public:
     char* Str_41C920(int id, char* buf, int len);   // 0x41C920 (slot +0x24, called directly)
     void Dtor_41C330();
 };
-extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* h);
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* h);
-extern "C" __declspec(dllimport) int __stdcall DestroyWindow(void* h);
-extern "C" __declspec(dllimport) void* __stdcall FindWindowA(const char* cls, const char* name);
-extern "C" __declspec(dllimport) long __stdcall SendMessageA(void* h, unsigned int msg, unsigned int w, long l);
-extern "C" __declspec(dllimport) int __stdcall FreeLibrary(void* h);
-extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned int a, unsigned int b, void* c, unsigned int d);
 extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 typedef int (__cdecl *Sprintf3_41C330)(char* buf, const char* fmt, int n);
 extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 0x5FCE14
@@ -341,7 +334,7 @@ void V41C330::Dtor_41C330()
             SendMessageA(h, 0x10, 0, 0);
     }
     if (g_lang_dll_664510 && g_lang_dll_664510 != v->cfg_24->hInstance_410) {
-        FreeLibrary((void*)g_lang_dll_664510);
+        FreeLibrary(g_lang_dll_664510);
         g_lang_dll_664510 = 0;
     }
     if (v->obj_1c8) {
@@ -1651,7 +1644,6 @@ extern int g_664540;
 // the S440B40 ctor stays defined in this TU (inlined `new`; with an
 // out-of-TU ctor VC6 duplicates the epilogue into the `return 0` path).
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) char* __stdcall CharUpperA(char* s);
 #endif
 MATCH_FUNC(0x41DC80)
 int RGE_Base_Game::slot37_41DC80()
@@ -1758,10 +1750,6 @@ struct TMsg41CF70 {
     int ptx;
     int pty;
 };
-extern "C" __declspec(dllimport) int __stdcall GetMessageA(TMsg41CF70* msg, void* hwnd, unsigned lo, unsigned hi);
-extern "C" __declspec(dllimport) int __stdcall PeekMessageA(TMsg41CF70* msg, void* hwnd, unsigned lo, unsigned hi, unsigned remove);
-extern "C" __declspec(dllimport) int __stdcall TranslateMessage(TMsg41CF70* msg);
-extern "C" __declspec(dllimport) int __stdcall DispatchMessageA(TMsg41CF70* msg);
 #endif
 MATCH_FUNC(0x41CF70)
 int RGE_Base_Game::Run_41CF70()
@@ -2007,8 +1995,6 @@ int RGE_Base_Game::ParseCommandLine_41D070()
 #endif
 }
 
-extern "C" __declspec(dllimport) int __stdcall LoadIconA(int inst, void* name);      // structure pass 2: the IAT
-extern "C" __declspec(dllimport) short __stdcall RegisterClassA(void* wc);           // calls of the window-class setup
 // 0x41D5D0 — register the window class. The guest-exact VC6 branch reads the
 // +0x24 block through its guest pointer, builds the WNDCLASS-style block, and
 // invokes the 0x61C2D0/0x61C2D4 slots as absolute guest IAT memory operands
@@ -2111,18 +2097,6 @@ int __stdcall sub_41D670(int a1, int a2, int a3, int a4)
 extern void __cdecl Hook_49FE60Noop();
 #ifndef MATCHED_NATIVE
 #include "gfx/TRect.hpp"   // folded: DARect460180, DARect460880, E5E0_Rect, R446EA0Rect, R6251Rect, Rect445E70, S4B6AARect, S4B75E0Rect, S59A0Rect, S5AC4Rect, SGOvRect_4DA4B0, T45DFRect, T4B3950Rect, T4B4030Rect, T5AC2E0Rect, T5B4590Rect, TMousePtrRect, TObRect, TPanelRect, TRect41D6A0, V5D_Rect, ViewRect, tagRECT_
-extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int index);
-extern "C" __declspec(dllimport) void* __stdcall CreateWindowExA(
-    unsigned exstyle, const char* cls, const char* title, unsigned style,
-    int x, int y, int w, int h, void* parent, void* menu, void* inst,
-    void* param);
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void* hwnd, TRect* r);
-extern "C" __declspec(dllimport) int __stdcall GetClientRect(void* hwnd, TRect* r);
-extern "C" __declspec(dllimport) int __stdcall SetWindowPos(void* hwnd, void* after,
-    int x, int y, int w, int h, unsigned flags);
-extern "C" __declspec(dllimport) int __stdcall ShowWindow(void* hwnd, int cmd);
-extern "C" __declspec(dllimport) int __stdcall UpdateWindow(void* hwnd);
-extern "C" __declspec(dllimport) void* __stdcall SetFocus(void* hwnd);
 #define CFG41D6A0 ((char*)progInfo_24)
 #define CI41D6A0(o) (*(int*)(CFG41D6A0 + (o)))
 #endif
@@ -2202,9 +2176,6 @@ T41D7F0Draw::T41D7F0Draw()
 {
     ((TDrawSystem*)this)->Init_45DDB0();
 }
-extern "C" __declspec(dllimport) void* __stdcall GetDC(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall GetDeviceCaps(void* dc, int index);
-extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* hwnd, void* dc);
 #endif
 MATCH_FUNC(0x41D7F0)
 int RGE_Base_Game::SetupDrawSystem_41D7F0()
@@ -2436,11 +2407,6 @@ class T462B50 { public: char pad[0x274]; T462B50(); };
 class T4647C0 { public: char pad[0x11c]; T4647C0(char* s); };
 class T4CFAC0 { public: char pad[0x10c]; T4CFAC0(char* s); };
 struct MemStatApp { unsigned long dwLength, dwMemoryLoad, dwTotalPhys, dwAvailPhys, dwTotalPageFile, dwAvailPageFile, dwTotalVirtual, dwAvailVirtual; };
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
-extern "C" __declspec(dllimport) void __stdcall GlobalMemoryStatus(void* ms);
-extern "C" __declspec(dllimport) int __stdcall SystemParametersInfoA(unsigned int a, unsigned int b, void* c, unsigned int d);
-extern "C" __declspec(dllimport) unsigned int __stdcall SetTimer(void* h, unsigned int id, unsigned int ms, void* proc);
 extern double __cdecl CpuSpeed_4BD830();                           // 0x4BD830, returns in ST0
 // CRT entry points are extern "C": under /GX VC6 assumes they cannot throw,
 // so 0x41BC80 keeps the EH state at 2 across fopen and stores the -1 resets
@@ -3183,7 +3149,7 @@ int RGE_Base_Game::SetupFonts_41E760()
     this->fonts_20C = (int)(size_t)sub_5F8FF0(*(short*)((char*)this + 0x208), sizeof(TFontEntry41E));
     if (this->fonts_20C == 0)
         return 0;
-    int dc = (((TDrawArea*)this->drawArea_6C))->GetDC_45FE50((int)(size_t)g_str_basegame_setup_fonts_64D8C0);
+    int dc = (((TDrawArea*)this->drawArea_6C))->GetDC_45FE50(g_str_basegame_setup_fonts_64D8C0);
     if (dc == 0)
         return 0;
     for (i = 0; i < *(short*)((char*)this + 0x208); i++)
@@ -3240,7 +3206,7 @@ int RGE_Base_Game::SetupFonts_41E760()
             SelectObject(dc, old);
         }
     }
-    (((TDrawArea*)this->drawArea_6C))->ReleaseDC_45FEA0((int)(size_t)g_str_basegame_setup_fonts_64D8C0);
+    (((TDrawArea*)this->drawArea_6C))->ReleaseDC_45FEA0(g_str_basegame_setup_fonts_64D8C0);
     return 1;
 #endif
 }
@@ -3321,9 +3287,6 @@ int RGE_Base_Game::OnPaletteChanged_420DB0(int a1, int a2, int a3, int a4)
 // InvalidateRect; else realize the current panel's (or the +0x34) palette on
 // the window DC, repaint when it changed, then forward to the device.
 class T420E40Panel { public: void* Pal_4A3CE0(); };
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
-extern "C" __declspec(dllimport) void* __stdcall SelectPalette(void* dc, void* pal, int bg);
-extern "C" __declspec(dllimport) unsigned __stdcall RealizePalette(void* dc);
 MATCH_FUNC(0x420E40)
 int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
 {
@@ -3366,8 +3329,6 @@ int RGE_Base_Game::OnClose_420F20(int a1, int a2, int a3, int a4)
 
 // 0x420F60 — WM_DESTROY: inactive, kill timer 1 when +0x64 is set, drop the
 // window handle and post the quit message.
-extern "C" __declspec(dllimport) int __stdcall KillTimer(void* hwnd, unsigned int id);
-extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int code);
 MATCH_FUNC(0x420F60)
 int RGE_Base_Game::OnDestroy_420F60(int a1, int a2, int a3, int a4)
 {
@@ -3418,11 +3379,6 @@ void T422340Screen::M_45FA20()
 // window by the non-client border until the client rect is w x h. Both paths
 // end in the 0x66EA48 0x49F960 notification.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* c);
-extern "C" __declspec(dllimport) int __stdcall SetClassLongA(void* hwnd, int index, int value);
-extern "C" __declspec(dllimport) void* __stdcall CreateICA(const char* d, const char* dev, const char* o, const void* dm);
-extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
-extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* h, int i, long v);
 typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
 struct TDimFC0 { char pad0[0x18]; int w; int h; };
 class T48A610 { public: void Detach_48A610(); };
@@ -3552,13 +3508,6 @@ int RGE_Base_Game::SetupMapSaveArea_422340()
     return 1;
 }
 
-extern "C" __declspec(dllimport) int __stdcall CreateMutexA(int attrs, int owner, int name);   // structure pass 2: the
-extern "C" __declspec(dllimport) int __stdcall GetLastError();                               // IAT calls of 0x41F3A0
-extern "C" __declspec(dllimport) int __stdcall ReleaseMutex(int h);
-extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall SetForegroundWindow(int hwnd);
-extern "C" __declspec(dllimport) int __stdcall GetLastActivePopup(int hwnd);
-extern "C" __declspec(dllimport) int __stdcall BringWindowToTop(int hwnd);
 // 0x41F200 / 0x41F3A0 / 0x41F0C0 / 0x465270 — startup gates. The native build
 // keeps their old success contracts (return 1); the VC6 bodies are the
 // original logic.
@@ -3691,10 +3640,6 @@ int RGE_Base_Game::M_41F3A0()
 #ifndef MATCHED_NATIVE
 class S42D580 { public: int M_42D580(int a1); };
 extern int __cdecl sub_5FF460(char* a1, char* a2);
-extern "C" __declspec(dllimport) unsigned int __stdcall GetDriveTypeA(char* root);
-extern "C" __declspec(dllimport) int __stdcall GetVolumeInformationA(char* root,
-    char* volName, unsigned int volNameSize, unsigned long* serial,
-    unsigned long* maxLen, unsigned long* flags, char* fsName, unsigned int fsNameSize);
 #endif
 MATCH_FUNC(0x41F0C0)
 int RGE_Base_Game::CheckCD_41F0C0(int a1)
@@ -3761,13 +3706,6 @@ extern "C" unsigned long __stdcall GetFileVersionInfoSizeA(char* file, unsigned 
 extern "C" int __stdcall GetFileVersionInfoA(char* file, unsigned long handle,
                                              unsigned long len, void* data);
 extern "C" int __stdcall VerQueryValueA(void* block, char* sub, void** buf, unsigned int* len);
-extern "C" __declspec(dllimport) void* __stdcall GetModuleHandleA(char* name);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void* mod, char* buf,
-                                                                          unsigned long size);
-extern "C" __declspec(dllimport) void* __stdcall GlobalAlloc(unsigned int flags, unsigned long size);
-extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* mem);
-extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* mem);
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* mem);
 #endif
 int sub_465270();   // moved to Source/gfx/rge_game_info.cpp
 
@@ -3872,7 +3810,7 @@ int RGE_Base_Game::Setup_41BC80()
         APPV->field_60 = 2;
         return 0;
     }
-    g_lang_dll_664510 = (int)LoadLibraryA(APPV->dll_315);
+    g_lang_dll_664510 = LoadLibraryA(APPV->dll_315);
     if (g_lang_dll_664510 == 0)
     {
         APPV->field_60 = 1;
@@ -4352,8 +4290,6 @@ int RGE_Base_Game::OnMouseMove_4205E0(int hwnd, int msg, int wParam, int lParam)
 // states; Alt+Alt/Space/F10 on our window is eaten while not minimized
 // (option +0x894); Esc on the named top panel returns to the capture panel
 // and resets the comm object's screens; then slot +0x118 handles the key.
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
-extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
 extern int g_664304_4206A0;       // 0x664304 key
 extern int g_664300_4206A0;       // 0x664300 repeat count
 extern int g_6642fc_4206A0;       // 0x6642FC Ctrl down
@@ -4424,8 +4360,6 @@ int RGE_Base_Game::OnKeyDown_4206A0(int hwnd, int msg, int wParam, int lParam)
 // the 0x6645AC cursor-change flag re-applies the pointer/class cursor.
 // ---- 0x4208F0 paint/frame handler ----------------------------------------
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall ValidateRect(void* hwnd, void* rect);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
 class T4208F0Upd { public: void M_5204C0(); void Set_520500(); };   // +0x80 child of 0x6645C4
 class T4208F0Ptr { public: void Erase_48B300(); void Draw_48B000(int a1); void Reattach_48A670(int a1); void Enable_48B4F0(); };   // +0x1E8 mouse pointer
 class TDDSurf4208F0 {
@@ -4709,31 +4643,9 @@ class S45EA60 { public: void Clear_45EA60(); };
 #endif
 #include "ui/C_cluster_498F00.hpp"
 
-#ifdef MATCHED_NATIVE
-extern "C" int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, int lp);
-extern "C" int __stdcall IsIconic(void* hwnd);
-extern "C" int __stdcall IsWindow(void* hwnd);
-extern "C" void* __stdcall GetFocus();
-extern "C" void* __stdcall GetParent(void* hwnd);
-extern "C" int __stdcall GetKeyState(int vk);
-#else
-// The VC6 body calls these through the IAT (and caches the
-// GetWindowThreadProcessId slot in ebp), so they need dllimport.
-extern "C" __declspec(dllimport) int __stdcall DefWindowProcA(void* hwnd, unsigned msg, int wp, int lp);
-extern "C" __declspec(dllimport) int __stdcall IsIconic(void* hwnd);
-extern "C" __declspec(dllimport) int __stdcall IsWindow(void* hwnd);
-extern "C" __declspec(dllimport) void* __stdcall GetFocus();
-extern "C" __declspec(dllimport) void* __stdcall GetParent(void* hwnd);
-extern "C" __declspec(dllimport) short __stdcall GetKeyState(int vk);
-#endif
-extern "C" __declspec(dllimport) void* __stdcall SetCursor(void* cursor);
-extern "C" __declspec(dllimport) int __stdcall SetClassLongA(void* hwnd, int index, int value);
-extern "C" __declspec(dllimport) int __stdcall InvalidateRect(void* hwnd, void* rect, int erase);
-#ifdef MATCHED_NATIVE
-extern "C" int __stdcall GetWindowThreadProcessId(void* hwnd, int* pid);
-#else
-extern "C" __declspec(dllimport) int __stdcall GetWindowThreadProcessId(void* hwnd, int* pid);
-#endif
+// DefWindowProcA, IsIconic, IsWindow, GetFocus, GetParent, GetKeyState, GetWindowThreadProcessId:
+// crt/win32_imports.hpp (the VC6 body calls them through the IAT and caches the
+// GetWindowThreadProcessId slot in ebp, so they are dllimport).
 extern "C" void __stdcall sub_45E930(void* obj);
 extern "C" void __stdcall sub_45E8F0(void);
 extern "C" void __stdcall sub_45F6F0(int a1, int a2, int a3);
@@ -5400,8 +5312,6 @@ void RGE_Base_Game::Hook_41F730(int a1, int a2)
 }
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetCursorPos(TMousePt41F780* pt);
-extern "C" __declspec(dllimport) int __stdcall ScreenToClient(void* hwnd, TMousePt41F780* pt);
 #endif
 MATCH_FUNC(0x41F7F0)
 void RGE_Base_Game::M_41F7F0(TMousePt41F780* pt)

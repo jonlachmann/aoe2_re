@@ -11,9 +11,9 @@
 extern int __cdecl sub_5FCA45();
 
 // 0x54E660 — remainder plus first argument forwarded to the helper.
-extern int __cdecl sub_54E580(int a1);
+extern void __cdecl sub_54E580(int a1);
 MATCH_FUNC(0x54E660)
-int __cdecl sub_54E660(int a1, int a2)
+void __cdecl sub_54E660(int a1, int a2)
 {
-    return sub_54E580(sub_5FCA45() % a2 + a1);
+    sub_54E580(sub_5FCA45() % a2 + a1);
 }

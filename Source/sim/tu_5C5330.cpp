@@ -34,7 +34,7 @@ public:
 #include <math.h>
 
 extern void __cdecl sub_5F90B0(void* p);
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 class Td5c53a0 {
 public:
@@ -301,8 +301,6 @@ struct G7AB0Tile {          // 28 bytes
 // the mov lands right (after both loads) but the sub sinks; local copies of
 // both fields, a volatile 8c8, `now -= last` forms: no exact form.
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) int __stdcall GetKeyboardState(unsigned char* keys);
-extern "C" __declspec(dllimport) void* __stdcall GetForegroundWindow(void);
 #endif
 #include "app/ProgInfo.hpp"   // folded: G7E60World
 struct G7E60Wnd {

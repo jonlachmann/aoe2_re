@@ -232,9 +232,7 @@ class S4D6D40Area;
 extern void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, char fade_in,
                                      PaletteEntry* src, int a5, int a6);
 extern int __cdecl FadeStep_4D6E50();
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) unsigned int __stdcall GetPaletteEntries(void* pal, unsigned int start,
-                                                                          unsigned int n, void* out);
+#include "crt/win32_imports.hpp"
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4D64B0)
 int TRIBE_Screen_Credits::Idle_4D64B0()

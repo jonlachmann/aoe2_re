@@ -357,7 +357,7 @@ bool RGE_Game_World::InitGaia_5E51F0()
 }
 
 // ---- support for 0x5E5CF0 (world update) ----
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+#include "crt/win32_imports.hpp"
 
 // CRT (0x5FCxxx), fixed-arity views so VC6 can merge stack pops.
 extern void __cdecl srand_5FCA3B(unsigned seed);
@@ -1374,7 +1374,6 @@ extern int* __cdecl localtime_5FD245(int* t);
 extern int __cdecl findfirst_5FEB15(char* spec, void* data);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, char* a, char* b);
 extern int __cdecl sprintf_5FCE14(char* dst, const char* fmt, int a, int b, int c, int d);
-extern "C" __declspec(dllimport) int __stdcall PostMessageA(void* h, unsigned m, unsigned w, long l);
 #pragma intrinsic(memset, strcmp)
 // Two time words: `hdr` (the mode 3/4 header read) and `now` (time/localtime);
 // both failure exits goto one `fail:` return after the body; the comm object

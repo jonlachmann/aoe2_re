@@ -23,7 +23,6 @@ extern int (__stdcall *g_61C038)(void* a1, int a2);
 // 0x4B4570 — pnl_inp constructor: pnl_txt ctor 0x4B9F70, caret blink time,
 // empty text state, then the 0x622A28 vtable word, panel kind 7 and +0x124 = 5.
 // The class name carries the address for the ctor symbol.
-extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
 #endif
 
 // 0x4B4630 — pnl_inp destructor: reinstall the 0x622A28 vtable, free both text
@@ -31,14 +30,6 @@ extern "C" __declspec(dllimport) unsigned int __stdcall GetCaretBlinkTime();
 // mouse (+0x80 = 1), then the pnl_txt dtor 0x4BA100 (shadow base B4B4630).
 
 #include "sim/C_cluster_520720.hpp"
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" __declspec(dllimport) int __stdcall MessageBeep(unsigned int type);
-extern "C" __declspec(dllimport) int __stdcall IsClipboardFormatAvailable(unsigned int fmt);
-extern "C" __declspec(dllimport) int __stdcall OpenClipboard(void* hwnd);
-extern "C" __declspec(dllimport) void* __stdcall GetClipboardData(unsigned int fmt);
-extern "C" __declspec(dllimport) int __stdcall CloseClipboard();
-extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* h);
-extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
 extern "C" char* __cdecl Mbsnbcpy_5FF645(char* dst, const char* src, unsigned int n);
 extern "C" char* __cdecl Mbsninc_5FD7A5(const char* p, unsigned int n);
 extern "C" char* __cdecl Mbsdec_5FF5FD(const char* start, const char* p);
@@ -48,6 +39,7 @@ extern "C" int __cdecl Mbscmp_5FF55F(const char* a, const char* b);
 extern "C" char* __cdecl Mbschr_5FF4EC(const char* s, unsigned int c);
 extern char s_10_653700[];                                  // "10"
 #include "ui/C_pnl_txt.hpp"
+#include "crt/win32_imports.hpp"
 
 // 0x4B5320 — delete the character at the caret (a CR/LF pair as one; a LF
 // preceded by CR also removes the CR and steps the caret back). 0 when the
@@ -114,14 +106,14 @@ void TTextPanel::M_4BD680(int v)
 MATCH_FUNC(0x4BD6A0)
 int TTextPanel::GetTextRect_4BD6A0(int a1)
 {
-    void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50(0x6538d4);
+    void* found = ((T4BD6A0Registry*)render_area_20)->GetDC_45FE50("pnl_txt::get_text_rect");
     if (found != 0)
     {
         int (__stdcall *fn)(void*, int) = g_61C038;
         int saved = fn(found, font_108);
         MeasureRow_4BCBC0((int)found, 0, 0, (void*)a1, 0, 0);
         fn(found, saved);
-        render_area_20->ReleaseDC_45FEA0(0x6538d4);
+        render_area_20->ReleaseDC_45FEA0("pnl_txt::get_text_rect");
         return 1;
     }
     return 0;
@@ -1019,7 +1011,6 @@ struct T4BA810Metrics {           // TEXTMETRICA (0x38 bytes)
 };
 
 extern int (__stdcall *g_61C3C8)();                                 // timeGetTime
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 extern int (__stdcall *cv_61C038)(void* a1, int a2);                // SelectObject
 extern void* (__stdcall *g_61C2B0)(void* a1);                       // GetDC
 extern void (__stdcall *g_61C2B4)(void* a1, void* a2);              // ReleaseDC
@@ -1075,7 +1066,7 @@ int TInputPanel::WordWrapAppend_4BA810(void* a1, void* a2, int a3)
     }
     int width = (I32(0x14c) ? I32(0x17c) - I32(0x180) : I32(0x14)) - 10;
     char ownDC = 0;
-    int hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50(0x6537e0);
+    int hdc = ((TDrawArea*)I32(0x20))->GetDC_45FE50("pnl_txt::word_wrap_append");
     if (hdc == 0)
     {
         hdc = (int)g_61C2B0(0);
@@ -1275,7 +1266,7 @@ copy:
     if (ownDC)
         g_61C2B4(0, (void*)hdc);
     else
-        ((TDrawArea*)I32(0x20))->ReleaseDC_45FEA0(0x6537e0);
+        ((TDrawArea*)I32(0x20))->ReleaseDC_45FEA0("pnl_txt::word_wrap_append");
     g_73F35C = (int)timeGetTime() - t0;
     return 1;
 }
@@ -1579,8 +1570,6 @@ struct T4BD030Node {
     char pad_11[0x24 - 0x11];
     T4BD030Node* next_24;         // +0x24
 };
-extern "C" __declspec(dllimport) int __stdcall CompareStringA(unsigned long lcid, unsigned long flags,
-                                                              const char* s1, int n1, const char* s2, int n2);
 
 MATCH_FUNC(0x4BD030)
 int TInputPanel::InsertLine_4BD030(int index, char* text, char* text2, int a4, int a5)

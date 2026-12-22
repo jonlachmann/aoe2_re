@@ -5,6 +5,7 @@
 // ---- from Source/sim/C_global_751A28.cpp
 // C_global_751A28 — global object at 0x751A28 (see the header).
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "sim/C_global_751A28.hpp"
 
 extern void* __cdecl sub_5F8F60(int size);   // operator new
@@ -275,7 +276,6 @@ static inline int H_55F200(VisGrid* g) { return g->h_18; }
 #include "sim/C_cluster_5502B0.hpp"
 #include "app/C_vt61D460.hpp"
 extern char g_7519F0;
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 // logic-check 2026-12-16: calls 62/63 = codegen: the original cross-jumps the three name-copy paths into one strncpy (0x5FCB40) call site; ours keeps two
 // 2026-12-18 slot wave (blk 467, no change): frame size already equal (0x170); the slot order follows the
@@ -325,7 +325,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 // ry [0x28]; ours packs w/ry at [0x20] (tried w/h order, rx inline). (3) phase 0
 // `lea eax,[ecx-5]` vs ours `add ecx,-5` (tried `w - 5 < x`, `-5 + w`).
 extern char g_7519F0;
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"

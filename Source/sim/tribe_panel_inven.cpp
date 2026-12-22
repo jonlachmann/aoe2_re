@@ -1,10 +1,10 @@
 // TRIBE_Panel_Inven — in-game inventory/resource panel (tpnl_inv). Idle tick at 0x5A6F90.
 #include "Function.hpp"
+#include "crt/win32_imports.hpp"
 #include "C_tpnl_inv.hpp"
 #include "ui/C_vt621F6C.hpp"    // TField20Obj draw area, TPanel parent panel
 
 #ifndef MATCHED_NATIVE
-extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #endif
 
 struct C_tpnl_inv_Res {

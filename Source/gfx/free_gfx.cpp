@@ -330,13 +330,7 @@ void __cdecl CopyBack_446D20(char* dst, char* src, int n)
         *d-- = *s--;
 }
 
-extern "C" __declspec(dllimport) void* __stdcall GetActiveWindow();
-extern "C" __declspec(dllimport) void* __stdcall GetDC(void* wnd);
-extern "C" __declspec(dllimport) int __stdcall ReleaseDC(void* wnd, void* dc);
-extern "C" __declspec(dllimport) unsigned __stdcall GetSystemPaletteEntries(void* dc, unsigned start, unsigned n, void* out);
-extern "C" __declspec(dllimport) unsigned __stdcall GetPaletteEntries(void* pal, unsigned start, unsigned n, void* out);
-extern "C" __declspec(dllimport) unsigned __stdcall SetPaletteEntries(void* pal, unsigned start, unsigned n, const void* in);
-extern "C" __declspec(dllimport) int __stdcall ResizePalette(void* pal, unsigned n);
+#include "crt/win32_imports.hpp"
 struct TPalFix446D50 {
     int index;
     unsigned char r, g, b, pad;
@@ -386,9 +380,6 @@ void __cdecl sub_446D50(void* hpal)
 }
 
 // 0x446E70 — release a GlobalAlloc'd block from its locked pointer.
-extern "C" __declspec(dllimport) void* __stdcall GlobalHandle(const void* p);
-extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* h);
-extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* h);
 MATCH_FUNC(0x446E70)
 void __cdecl FreeGlobal_446E70(void* p)
 {
@@ -793,7 +784,6 @@ struct TPalFix44 {
 };
 extern TPalFix44 g_6521d8[];
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
-extern "C" __declspec(dllimport) void* __stdcall CreatePalette(const TLogPal44* pal);
 extern int __cdecl sub_5FDCD4(char* path, int flags);
 extern int __cdecl sub_5FDFB5(int fh, int off, int whence);
 extern int __cdecl sub_5FDFA4(int fh);

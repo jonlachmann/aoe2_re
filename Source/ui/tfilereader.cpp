@@ -139,8 +139,7 @@ char TFileReader::Read_4BEEB0(void* buf, int n)
 
 // 0x4BEF00 — does the file `path` exist (FindFirstFileA into the 0x73FCD8
 // find-data block, then FindClose)? A miss runs the empty debug hook 0x4378C0.
-extern "C" __declspec(dllimport) void* __stdcall FindFirstFileA(const char* name, void* data);
-extern "C" __declspec(dllimport) int __stdcall FindClose(void* h);
+#include "crt/win32_imports.hpp"
 extern void __cdecl sub_4378C0(int a1, ...);
 typedef void (__cdecl *Log0_4BEF00)();
 extern char g_73fcd8[];
