@@ -1,5 +1,6 @@
 // TRIBE_Action_Make_Obj — see C_vt628B7C.hpp.
 #include "C_vt628B7C.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
 // 0x546850 — ctor (unit, type, a3, prepaid): base action 0x409600(unit, 1),
@@ -233,76 +234,24 @@ char TRIBE_Action_Make_Obj::Update_546BA0()
 // one int variable, u reused as v: both still ebp-only (VC6 splits the webs).
 // The store looks like the write-back of a memory-homed local cached in ebp.
 #ifndef MATCHED_NATIVE
-class T546CC0Obj;
-class T546CC0Sites { public: T546CC0Obj* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
+class RGE_Action_Object;
+class T546CC0Sites { public: RGE_Action_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
 class T546CC0Lists { public: char pad_00[0x78]; T546CC0Sites* sites_78; T546CC0Sites* sites_7c; };
 #include "engine-late/C_vt62D238.hpp"   // folded: T546CC0World
 #include "sim/C_vt62B5A0.hpp"   // folded: T546CC0Player, T53Plr, T5C2100Player, S593D30Arg, T590AFFPlayer, T59D370Self, T59EF90Vt, T59F2A0Vt, T5A0F60Self, T5A13A0Self, T5A19C0Vt
 class T546CC0Garrison {
 public:
     virtual void s00();
-    virtual int Accept_04(T546CC0Obj* o, void* master, T546CC0Obj* t, float x, float y, int a6, int a7, int a8);
+    virtual int Accept_04(RGE_Action_Object* o, void* master, RGE_Action_Object* t, float x, float y, int a6, int a7, int a8);
 };
 #include "ui/C_vt620C7C.hpp"   // folded: T546CC0Master
-class T546CC0Obj {
-public:
-    virtual void o000(); virtual void o004(); virtual void o008(); virtual void o00c(); virtual void o010(); virtual void o014();
-    virtual void o018(); virtual void o01c(); virtual void o020(); virtual void o024(); virtual void o028(); virtual void o02c();
-    virtual void o030(); virtual void o034(); virtual void o038(); virtual void o03c(); virtual void o040(); virtual void o044();
-    virtual void o048(); virtual void o04c(); virtual void o050(); virtual void o054(); virtual void o058(); virtual void o05c();
-    virtual void o060(); virtual void o064(); virtual void o068(); virtual void o06c(); virtual void o070(); virtual void o074();
-    virtual void o078(); virtual void o07c(); virtual void o080(); virtual void o084(); virtual void o088(); virtual void o08c();
-    virtual void o090(); virtual void o094(); virtual void o098(); virtual void o09c();
-    virtual void Place_A0(T546CC0Obj* t, float x, float y, float a4);   // +0xA0
-    virtual void o0a4(); virtual void o0a8(); virtual void o0ac(); virtual void o0b0(); virtual void o0b4(); virtual void o0b8();
-    virtual void o0bc(); virtual void o0c0(); virtual void o0c4(); virtual void o0c8(); virtual void o0cc(); virtual void o0d0();
-    virtual void o0d4(); virtual void o0d8(); virtual void o0dc();
-    virtual void Attach_E0(void* by, int a2);   // +0xE0
-    virtual void o0e4(); virtual void o0e8(); virtual void o0ec(); virtual void o0f0(); virtual void o0f4(); virtual void o0f8();
-    virtual void o0fc(); virtual void o100(); virtual void o104(); virtual void o108(); virtual void o10c(); virtual void o110();
-    virtual void o114(); virtual void o118(); virtual void o11c(); virtual void o120(); virtual void o124(); virtual void o128();
-    virtual void o12c(); virtual void o130(); virtual void o134(); virtual void o138(); virtual void o13c(); virtual void o140();
-    virtual void o144();
-    virtual void Show_148(int a);   // +0x148
-    virtual void o14c(); virtual void o150(); virtual void o154(); virtual void o158(); virtual void o15c(); virtual void o160();
-    virtual void o164(); virtual void o168(); virtual void o16c(); virtual void o170(); virtual void o174(); virtual void o178();
-    virtual void o17c(); virtual void o180(); virtual void o184(); virtual void o188(); virtual void o18c(); virtual void o190();
-    virtual void o194(); virtual void o198(); virtual void o19c(); virtual void o1a0(); virtual void o1a4(); virtual void o1a8();
-    virtual void o1ac(); virtual void o1b0(); virtual void o1b4(); virtual void o1b8(); virtual void o1bc(); virtual void o1c0();
-    virtual void o1c4(); virtual void o1c8(); virtual void o1cc(); virtual void o1d0(); virtual void o1d4(); virtual void o1d8();
-    virtual void o1dc(); virtual void o1e0(); virtual void o1e4(); virtual void o1e8(); virtual void o1ec(); virtual void o1f0();
-    virtual void o1f4(); virtual void o1f8(); virtual void o1fc(); virtual void o200(); virtual void o204(); virtual void o208();
-    virtual void o20c(); virtual void o210(); virtual void o214();
-    virtual int Count_218();   // +0x218
-    virtual void o21c(); virtual void o220(); virtual void o224(); virtual void o228(); virtual void o22c(); virtual void o230();
-    virtual void o234(); virtual void o238(); virtual void o23c(); virtual void o240(); virtual void o244(); virtual void o248();
-    virtual void o24c(); virtual void o250(); virtual void o254(); virtual void o258(); virtual void o25c(); virtual void o260();
-    virtual void o264(); virtual void o268(); virtual void o26c(); virtual void o270(); virtual void o274(); virtual void o278();
-    virtual void o27c(); virtual void o280(); virtual void o284(); virtual void o288(); virtual void o28c(); virtual void o290();
-    virtual void o294(); virtual void o298(); virtual void o29c(); virtual void o2a0(); virtual void o2a4(); virtual void o2a8();
-    virtual void o2ac(); virtual void o2b0(); virtual void o2b4(); virtual void o2b8(); virtual void o2bc(); virtual void o2c0();
-    virtual void o2c4(); virtual void o2c8(); virtual void o2cc(); virtual void o2d0(); virtual void o2d4(); virtual void o2d8();
-    virtual void o2dc(); virtual void o2e0(); virtual void o2e4(); virtual void o2e8(); virtual void o2ec(); virtual void o2f0();
-    virtual void o2f4(); virtual void o2f8(); virtual void o2fc(); virtual void o300(); virtual void o304();
-    virtual void Garrison_308(T546CC0Obj* t, float x, float y, float a4, int a5, int a6);   // +0x308
-    int id_04;                    // +0x04
-    RGE_Master_Action_Object* master_08;     // +0x08
-    TRIBE_Player* owner_0c;      // +0x0C
-    char pad_10[0x38 - 0x10];
-    float x_38, y_3c;             // +0x38
-    char pad_40[0x1fc - 0x40];
-    int gather_1fc;               // +0x1FC
-    float gx_200, gy_204;         // +0x200
-    int pad_208;
-    int gather_id_20c;            // +0x20C
-    short gather_type_210;        // +0x210
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 // 2026-12-21 wave 3: the extra store is `v` written to [esp+0x20] (the slot `type` uses later) while v
 // also sits in ebp; reusing u for v or an if(0) arm: no change.
 WIP_FUNC(0x546CC0)
 char TRIBE_Action_Make_Obj::Finish_546CC0()
 {
-    T546CC0Obj* obj;
+    RGE_Action_Object* obj;
     if (!Make_546FF0((int*)&obj)) {
         SetState_4015F0(10);
         g_6645c4->Notify_40(0x68, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
@@ -314,50 +263,50 @@ char TRIBE_Action_Make_Obj::Finish_546CC0()
     g_6645c4->Notify_40(0x66, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
     ((TRIBE_Player*)actor_08->owner_0c)->M_5A1270(type_40, actor_08->id_04, f48, obj->id_04);
     actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26b, 0, 0);
-    T546CC0Obj* u = (T546CC0Obj*)actor_08;
-    if (u->gather_1fc) {
-        int id = u->gather_id_20c;
-        float x = u->gx_200;
-        float y = u->gy_204;
-        T546CC0Obj* t = 0;
+    RGE_Action_Object* u = actor_08;
+    if (((TRIBE_Building_Object*)u)->rallySet_1FC) {
+        int id = ((TRIBE_Building_Object*)u)->field_20C;
+        float x = ((TRIBE_Building_Object*)u)->rallyX_200;
+        float y = ((TRIBE_Building_Object*)u)->rallyY_204;
+        RGE_Action_Object* t = 0;
         if (id != -1)
-            t = ((T546CC0Obj*)u->owner_0c->world_8c->GetObject_5EA420(id));
-        if (t == (T546CC0Obj*)actor_08) {
+            t = u->owner_0c->world_8c->GetObject_5EA420(id);
+        if (t == actor_08) {
             if (actor_08->Get_52C6A0() < 10) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }
-            T546CC0Obj* v = (T546CC0Obj*)actor_08;
-            if (v->Count_218() < v->master_08->garrison_capacity_30) {
+            RGE_Action_Object* v = actor_08;
+            if (v->Get_52C6A0() < v->master_08->garrison_capacity_30) {
                 obj->Attach_E0(actor_08, 1);
                 return 1;
             }
         }
         if (id != -1 && !t) {
-            int type = ((T546CC0Obj*)actor_08)->gather_type_210;
+            int type = ((TRIBE_Building_Object*)actor_08)->f_210;
             t = (*((T546CC0Lists**)actor_08->owner_0c->world_8c->players_4c))->sites_78->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
-                float dx = t->x_38 - x;
-                float dy = t->y_3c - y;
+                float dx = t->world_x_38 - x;
+                float dy = t->world_y_3c - y;
                 if (dx >= -3.0f && dx <= 3.0f && dy >= -3.0f && dy <= 3.0f)
                     goto found;
             }
             t = (*((T546CC0Lists**)actor_08->owner_0c->world_8c->players_4c))->sites_7c->NearestReachable_49A6F0(type, -1, x, y, 0, 0, 0);
             if (t) {
-                float dx = t->x_38 - x;
-                float dy = t->y_3c - y;
+                float dx = t->world_x_38 - x;
+                float dy = t->world_y_3c - y;
                 if (dx < -3.0f || dx > 3.0f || dy < -3.0f || dy > 3.0f)
                     t = 0;
             }
         }
     found:
-        obj->Show_148(1);
-        if (t && t->master_08->type_04 == 0x50
-            && ((T546CC0Garrison*)obj->master_08->actions_F8)->Accept_04(obj, obj->master_08, t, x, y, 0, 3, 0)) {
-            obj->Garrison_308(t, x, y, 0, 0, 3);
+        obj->SetByte_48E330(1);
+        if (t && ((RGE_Master_Action_Object*)t->master_08)->type_04 == 0x50
+            && ((T546CC0Garrison*)((RGE_Master_Action_Object*)obj->master_08)->actions_F8)->Accept_04(obj, obj->master_08, t, x, y, 0, 3, 0)) {
+            obj->Order_408370(t, x, y, 0, 0, 3);
             return 1;
         }
-        obj->Place_A0(t, x, y, 0);
+        obj->OrderTask_408060(t, x, y, 0);
     }
     return 1;
 }

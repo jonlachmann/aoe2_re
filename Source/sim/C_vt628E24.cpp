@@ -250,17 +250,17 @@ char TRIBE_Action_Pack::Update_548490()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else
-            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T628E24Unit*)actor_08)->master_08->work_rate_104;
+            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((TRIBE_Master_Building_Object*)actor_08->master_08)->work_rate_104;
         timer_2C += rate;
-        if (timer_2C >= ((T628E24Unit*)actor_08)->master_08->f17e) {
+        if (timer_2C >= ((TRIBE_Master_Building_Object*)actor_08->master_08)->f17e) {
             SetState_4015F0(1);
-            T628E24Unit* u = ((T628E24Unit*)actor_08);
-            short id = u->master_08->f1fa;
+            RGE_Action_Object* u = actor_08;
+            short id = ((TRIBE_Master_Building_Object*)u->master_08)->f1fa;
             if (id != -1) {
                 void* t = ((void**)u->owner_0c->masters_74)[id];
                 if (t) {
                     b44 = 2;
-                    u->Morph_5C(t);
+                    u->SetType_408010((RGE_Master_Static_Object*)(t));
                 }
             }
             return 1;
@@ -282,5 +282,5 @@ void TRIBE_Action_Pack::Percent_548550(short* pct)
         *pct = 100;
         return;
     }
-    *pct = (short)(timer_2C * 100.0f / ((T628E24Unit*)actor_08)->master_08->f17e);
+    *pct = (short)(timer_2C * 100.0f / ((TRIBE_Master_Building_Object*)actor_08->master_08)->f17e);
 }

@@ -62,7 +62,7 @@ class L54C6B0 : public TObj545850 { public: L54C6B0(int file, int unit); char pa
 class L53E820 : public TObj545850 { public: L53E820(int file, int unit); char pad_[0x40 - 4]; };
 class L5492A0 : public TObj545850 { public: L5492A0(int file, int unit); char pad_[0x40 - 4]; };
 class L5461F0 : public TObj545850 { public: L5461F0(int file, int unit); char pad_[0x40 - 4]; };
-class B4058E0 { public: TObj545850* Load_4058E0(int file, short type); };
+#include "app/C_vt61CAB4.hpp"   // folded: L4090D0, B4058E0
 MATCH_FUNC(0x5450A0)
 TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
 {
@@ -118,7 +118,7 @@ TObj545850* C_vt6289FC::Load_5450A0(int file, short type)
     case 136:
         return new L5461F0(file, this->field_4);
     default:
-        return ((B4058E0*)this)->Load_4058E0(file, type);
+        return ((TObj545850*)((RGE_Action_List*)this)->Make_4058E0(file, type));
     }
 }
 #endif

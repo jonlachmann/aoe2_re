@@ -942,32 +942,25 @@ int TRIBE_Action_Hunt::Stop_544990()
 // unit type's +0x108/+0x10A resources while carrying (code 8 via slot
 // +0x58); another object to work (code 4); else move to the point (0xF).
 #include "types/game/M401930.h"
-class U5449D0Obj {
-public:
-    char pad_00[8];
-    M401930* master_08;     // +0x08
-    void* player_0c;              // +0x0C
-    char pad_10[0x44 - 0x10];
-    float carry_44;               // +0x44
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 MATCH_FUNC(0x5449D0)
-int TRIBE_Action_Hunt::Work_5449D0(U5449D0Obj* o, float x, float y, float z)
+int TRIBE_Action_Hunt::Work_5449D0(RGE_Action_Object* o, float x, float y, float z)
 {
     if (o) {
-        U5449D0Obj* u = (U5449D0Obj*)actor_08;
-        if (o->player_0c == u->player_0c
-            && (o->master_08->id_10 == u->master_08->work_id_108 || o->master_08->id_10 == u->master_08->work_id_10a)
-            && u->carry_44 > 0.0f) {
+        RGE_Action_Object* u = actor_08;
+        if (((void*)o->owner_0c) == ((void*)u->owner_0c)
+            && (o->master_08->id_10 == ((M401930*)u->master_08)->work_id_108 || o->master_08->id_10 == ((M401930*)u->master_08)->work_id_10a)
+            && u->attribute_amount_held_44 > 0.0f) {
             SetTarget_402960(0);
             targetX_20 = -1.0f;
             targetY_24 = -1.0f;
             targetZ_28 = -1.0f;
             *(int*)&this->timer_2C = 0;
-            SetTarget2_409B50((RGE_Action_Object*)o);
+            SetTarget2_409B50(o);
             SetState_4015F0(8);
             return 1;
         }
-        SetTarget_402960((RGE_Action_Object*)o);
+        SetTarget_402960(o);
         SetTarget2_409B50(0);
         SetState_4015F0(4);
         return 1;

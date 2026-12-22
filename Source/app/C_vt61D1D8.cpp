@@ -104,11 +104,7 @@ void RGE_Action_Transport::SetState_408F90(unsigned char st)
 // +0x60 with 0x52B840) and notifies the owner 0x206/0x207, 13 notifies 0x1F9.
 #define V8(p, n) virtual void p##n##_0(); virtual void p##n##_1(); virtual void p##n##_2(); virtual void p##n##_3(); \
     virtual void p##n##_4(); virtual void p##n##_5(); virtual void p##n##_6(); virtual void p##n##_7();
-class L4090D0 {
-public:
-    virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3();
-    virtual unsigned char Poll_10();      // +0x10
-};
+#include "app/C_vt61CAB4.hpp"   // folded: L4090D0, B4058E0
 #include "ui/C_vt6213C0.hpp"   // folded: MapT4093F0, Map4090D0
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
@@ -133,13 +129,13 @@ char RGE_Action_Transport::Update_4090D0()
 {
     switch (state_0c) {
     case 11: {
-        unsigned char r = ((L4090D0*)subActions_34)->Poll_10();
+        unsigned char r = subActions_34->Status_10();
         if (r > 0 && r <= 5)
             SetState_4015F0(2);
         break;
     }
     case 4: {
-        unsigned char r = ((L4090D0*)subActions_34)->Poll_10();
+        unsigned char r = subActions_34->Status_10();
         if (r > 0 && r <= 5) {
             SetState_4015F0(6);
             return 0;

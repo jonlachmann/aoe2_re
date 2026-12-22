@@ -57,11 +57,7 @@ struct N41AAC0 {
 
 // Graphic the list adds sprites for: 0x5267D0 tests whether it covers an
 // area to refresh, 0x526710 makes the sprite object.
-class G41A760 {
-public:
-    int Small_5267D0();
-    T41AAC0* Make_526710(int owner, int a2);
-};
+#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 
 class RGE_Static_Object;
 // vtable 0x61DDB0 (was C_vt61DDB0)
@@ -78,7 +74,7 @@ public:
     void Save_41A630(int fd);
     void Clear_41A690();
     N41AAC0* Rebuild_41A6F0();
-    void Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5);
+    void Add_41A760(RGE_Sprite* g, unsigned char group, int a3, int a4, int a5);
     void Remove_41A820(int id);
     void Update_41A890(float dt, float speed);
     void Draw_41A910(short facing, short x, short y, short a4, short a5, int a6,

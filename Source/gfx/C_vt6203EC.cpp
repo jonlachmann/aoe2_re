@@ -27,11 +27,7 @@ extern char g_662be0[];
 // Local views of the world's per-player record and its palette entry at
 // +0x158, exactly as the tpnl button draw uses them.
 #include "game/C_vt61E15C.hpp"   // folded: Pal6203EC, T44B330Civ
-class P6203EC {
-public:
-    char pad_158[0x158];
-    RGE_Color_Table* field_158;         // +0x158 palette record
-};
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 
 // 0x45B600 — constructor (parent, player, name, status): screen base
 // 0x4B0F30 "Vote System Dialog", vtable 0x6203EC, clear the child slots,
@@ -292,7 +288,7 @@ int TRIBE_Dialog_Vote::CountVoters_45BE60()
                 n++;
             } else {
                 RGE_Game_World* world = g_6645c4->world_41C;
-                if (!((S48F970Get*)world->players_4c[idx])->Get_48F970()
+                if (!world->players_4c[idx]->Get_48F970()
                     && !g_6645c4->array_1095[i] && !g_664520->Get_428AE0(i)) {
                     n++;
                 }
@@ -944,7 +940,7 @@ void TRIBE_Dialog_Vote::DrawRows_45CD80()
         int idx = *p;
         if (idx <= 0)
             continue;
-        P6203EC* player = (P6203EC*)world->players_4c[idx];
+        RGE_Player* player = world->players_4c[idx];
         RGE_Color_Table* pal = player->field_158;
         if (pal == 0)
             continue;

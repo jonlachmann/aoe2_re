@@ -79,7 +79,7 @@ public:
     TRIBE_Action_Hunt* Init_5433C0(int a1, RGE_Task* a2, float x, float y, float z);
     void Save_543420(int file);                  // slot +0x14
     int Stop_544990();                              // slot +0x2C
-    int Work_5449D0(class U5449D0Obj* o, float x, float y, float z);   // slot +0x30
+    int Work_5449D0(class RGE_Action_Object* o, float x, float y, float z);   // slot +0x30
     void Hook_409AD0(RGE_Action_Object* t);
     void Done_543480(unsigned char ok);
     int M_544960();

@@ -128,10 +128,10 @@ class T41C330Log { public: void D_4CFB00(); };
 class T41C330Help { public: void D_45FA20(); };
 class T41C330Mouse { public: void D_48A5D0(); };
 #include "game/C_global_66451C.hpp"
-class T41C330Map { public: void D_45DE90(); };
+#include "gfx/C_cluster_45DF20.hpp"   // folded: T41C330Map, TDraw4208F0, TDrawFC0
 class T41C330Snd { public: void D_51EAE0(); };
 class T41C330G50c { public: void D_438F00(); };
-class T41C330G524 { public: void D_422A40(); };
+#include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 class T41C330Any { public: void D_4CFB00(); void D_464980(); void D_45FA20(); void D_48A5D0();
     void D_438F00(); void D_426110(); void D_422A40(); void D_45DE90(); void D_4BDF10(); void D_51EAE0(); };
 struct T41C330Rec { int obj; int a; int b; };
@@ -150,7 +150,7 @@ public:
     int spi_54;                   // +0x54
     int spi_58;                   // +0x58
     char pad_5c[0x68 - 0x5c];
-    T41C330Map* map_68;           // +0x68
+    TDrawSystem* map_68;           // +0x68
     int dd_6c;                    // +0x6C
     char pad_70[0x78 - 0x70];
     short nsnd_78;                // +0x78
@@ -198,7 +198,7 @@ extern "C" int __cdecl sub_5FCE14_sprintf(char* buf, const char* fmt, ...);  // 
 extern int __cdecl sub_5FCA14_ftol();
 extern void* g_664580;
 extern T41C330G50c* g_66450c;
-extern T41C330G524* g_664524;
+extern TChatLog* g_664524;
 extern void* g_664514_41C330;
 extern void* g_6645c4_41C330;
 // The +0x20C record loop reads the table through `rp`, a named field pointer
@@ -790,7 +790,7 @@ void RGE_Base_Game::Init_41EB30()
 // system, the world's sounds (0x51FDD0(0)), the +0x8C sound table, slot
 // +0x64, the +0x90 sound manager (its 5-entry name list first), the five
 // sound ids, and the +0x80 screen (registry value saved, then deleted).
-class T41EB60Obj { public: void M_422DD0(); };
+#include "game/C_cluster_422A40.hpp"   // folded: T41C330G524, T41EB60Obj
 #include "types/ui/C_vt621F64.h"
 #include "ui/C_cluster_51FB60.hpp"
 #include "engine-late/C_vt62D238.hpp"   // folded: M6213PlayerInfo, PTab_4A7900, S5EA3D0, S5EA3F0, T41C330World, T421CB0, T426740Opt, T4284B0Opt, T531BF0Map, TWorld43A750, TWorld8C6299, View524F30, W403490, W4090D0, W4093F0, W41CCC0, W41EB60, W41ECF0, W41F630
@@ -802,7 +802,7 @@ public:
 };
 class T41EB60Scr { public: ~T41EB60Scr(); int Get_4A2060(); };   // 0x520120
 class T41EB60Reg { public: void WriteInt_4BDF50(int a, const char* s, int v); };
-extern T41EB60Obj* g_664524_41EB60;   // 0x664524
+extern TChatLog* g_664524_41EB60;   // 0x664524
 MATCH_FUNC(0x41EB60)
 void RGE_Base_Game::Shutdown_41EB60()
 {
@@ -3440,13 +3440,6 @@ extern "C" __declspec(dllimport) void* __stdcall CreateICA(const char* d, const 
 extern "C" __declspec(dllimport) int __stdcall DeleteDC(void* dc);
 extern "C" __declspec(dllimport) long __stdcall SetWindowLongA(void* h, int i, long v);
 typedef TRect RectFC0;    // GetWindowRect/GetClientRect/SetWindowPos declared above
-class TDrawFC0 {
-public:
-    char pad0[0x3c]; char b3c; char b3d;
-    void SetMode_45E7E0(int w, int h, int bpp);
-    void Restore_45E930();
-    void Clear_45EA60();
-};
 struct TDimFC0 { char pad0[0x18]; int w; int h; };
 class T48A610 { public: void Detach_48A610(); };
 class AppFC0 {
@@ -3457,7 +3450,7 @@ public:
     char pad2c[0x3c - 0x2c];
     long style_3c;                  // +0x3C
     char pad40[0x68 - 0x40];
-    TDrawFC0* draw_68;              // +0x68
+    TDrawSystem* draw_68;              // +0x68
     TDimFC0* dim_6c;                // +0x6C
     char pad70[0x1e8 - 0x70];
     T48A610* f1e8;                  // +0x1E8
@@ -3470,7 +3463,7 @@ void RGE_Base_Game::Resize_421FC0(int w, int h)
     AppFC0* app = (AppFC0*)this;
     if (app->dim_6c->w == w && app->dim_6c->h == h)
         return;
-    if (app->draw_68->b3c == 2 && app->draw_68->b3d == 2)
+    if (app->draw_68->draw_type_3c == 2 && app->draw_68->screen_mode_3d == 2)
     {
         SetCursor(0);
         SetClassLongA(app->hwnd_28, -12, 0);
@@ -4554,7 +4547,6 @@ public:
     virtual void __stdcall Vt_0C();
     virtual long __stdcall GetBltStatus(unsigned long flags);
 };
-struct TDraw4208F0 { char pad[0x1c]; TDDSurf4208F0* surf; char pad20[0x3c - 0x20]; char flag_3c; };
 class TSink4208F0 {
 public:
     virtual void Vt_00(); virtual void Vt_01(); virtual void Vt_02(); virtual void Vt_03();
@@ -4584,15 +4576,15 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
         return 0;
     int st = gameMode_1D8;
     if ((st == 4 || st == 6 || st == 7)
-        && (((TDraw4208F0 *)this->drawSystem_68))->flag_3c != 1
+        && (this->drawSystem_68)->draw_type_3c != 1
         && this->customMouse_74 != 0
         && *(int*)((char*)this + 0x1f0) != 0)
     {
-        long hr = (((TDraw4208F0 *)this->drawSystem_68))->surf->GetBltStatus(1);
+        long hr = ((TDDSurf4208F0*)(this->drawSystem_68)->primary_1c)->GetBltStatus(1);
         unsigned long deadline = timeGetTime() + 100;
         while (hr == (long)0x8876021c)
         {
-            hr = (((TDraw4208F0 *)this->drawSystem_68))->surf->GetBltStatus(1);
+            hr = ((TDDSurf4208F0*)(this->drawSystem_68)->primary_1c)->GetBltStatus(1);
             if (timeGetTime() > deadline)
             {
                 *(int*)((char*)this + 0x1f0) = 0;

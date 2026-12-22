@@ -27,9 +27,9 @@ void UnitAIModule::F_416D50(int id, float x, float y, float z)
     tx_3c = x;
     ty_40 = y;
     tz_44 = z;
-    O416D50* o = ((O416D50*)((RGE_Static_Object*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id));
+    RGE_Action_Object* o = ((RGE_Static_Object*)unit_04)->owner_0c->world_8c->GetObject_5EA420(id);
     if (o != 0)
-        targetType_38 = o->master_08->field_16;
+        targetType_38 = o->master_08->cls_16;
 }
 #include "../sim/C_cluster_411D20.hpp"
 #include "../sim/S62AExpert.hpp"
@@ -214,7 +214,7 @@ int C_vt62A628_588330::Notify_588560(S62ANote* n, unsigned long t)
         RGE_Action_Object* o = field_04->owner_0c->world_8c->GetObject_5EA420(field_34);
         if (o != 0) {
             int x = (int)o->world_x_38;
-            if (((S62AMap*)field_04->owner_0c->visible_88)->Get_5DDB50(x, (int)o->world_y_3c) == 0xf)
+            if (((VisGrid*)field_04->owner_0c->visible_88)->Get_5DDB50(x, (int)o->world_y_3c) == 0xf)
                 return 2;
         }
         ((UnitAIModule*)this)->F_416D20();
@@ -277,9 +277,9 @@ int C_vt62A628::M_588830(int)
     if (r == -1) {
         return 5;
     }
-    O416D50* o = ((O416D50*)field_04->owner_0c->world_8c->GetObject_5EA420(r));
-    if (o != 0 && field_04->owner_0c != o->field_0c) {
-        field_04->ChangeOwner_408960(o->field_0c);
+    RGE_Action_Object* o = field_04->owner_0c->world_8c->GetObject_5EA420(r);
+    if (o != 0 && field_04->owner_0c != o->owner_0c) {
+        field_04->ChangeOwner_408960(o->owner_0c);
         return 6;
     }
     return 5;

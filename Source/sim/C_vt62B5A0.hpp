@@ -359,7 +359,7 @@ public:
 };
 
 
-class TB5Obj88 { public: float Ratio_5DDCF0(); };
+#include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 // 0x1C-byte alert node list at player +0x105C (0x59D370).
 struct TB5Alert {
     int id_00;                    // +0x00 object id

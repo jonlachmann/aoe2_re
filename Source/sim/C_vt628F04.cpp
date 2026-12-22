@@ -1,4 +1,5 @@
 #include "C_vt628F04.hpp"
+#include "sim/C_vt627844.hpp"   // downcasts of folded views
 
 
 // Scalar deleting destructor wrappers.
@@ -264,8 +265,8 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
     state_0c = s;
     switch (s) {
     case 3:
-        ((T548870Obj*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x202, 0x26a, 0, 0);
-        ((T548870Obj*)actor_08)->SetTask_40(((T548870Obj*)actor_08)->master_08->task_18);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x26a, 0, 0);
+        actor_08->SetGraphic_52A380(((T548870Obj*)actor_08)->master_08->task_18);
         return;
     case 11: {
         T548870Move3* a = new T548870Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
@@ -293,7 +294,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         return;
     }
     case 10: {
-        ((T548870Obj*)actor_08)->SetTask_40(((T548870Obj*)actor_08)->master_08->task_18);
+        actor_08->SetGraphic_52A380(((T548870Obj*)actor_08)->master_08->task_18);
         timer_2C = 1.0f;
         T548870Obj* t = (T548870Obj*)target_10;
         if (!t)
@@ -309,10 +310,10 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
         targetX_20 = target_10->world_x_38;
         targetY_24 = ((T548870Obj*)target_10)->y_3c;
         targetZ_28 = target_10->world_z_40;
-        ((T548870Obj*)actor_08)->SetTask_40(((int)task_30->moveGfx_34));
+        actor_08->SetGraphic_52A380(((int)task_30->moveGfx_34));
         return;
     case 7:
-        ((T548870Obj*)actor_08)->SetTask_40(((int)task_30->procGfx_38));
+        actor_08->SetGraphic_52A380(((int)task_30->procGfx_38));
         if (task_30->gatherSnd_44)
             task_30->gatherSnd_44->Play_51FF10(1, 0, 0, -1, -1);
         if (!f44) {
@@ -326,9 +327,9 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
     case 1:
         SetTarget_402960(0);
         if (!field_3c)
-            ((T548870Obj*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26a, 0, 0);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26a, 0, 0);
     case 2:
-        ((T548870Obj*)actor_08)->SetTask_40(((T548870Obj*)actor_08)->master_08->task_18);
+        actor_08->SetGraphic_52A380(((T548870Obj*)actor_08)->master_08->task_18);
         return;
     }
 }
@@ -346,7 +347,7 @@ void TRIBE_Action_Repair::SetState_548870(unsigned char s)
 // TU (the FPO/SIB size estimate).
 #define T548BC0_P4(p) virtual void p##_0(); virtual void p##_1(); virtual void p##_2(); virtual void p##_3();
 extern float g_7409d8;
-class T548BC0Obj;
+class RGE_Action_Object;
 #include "engine-late/C_vt62D238.hpp"   // folded: T548BC0World
 class T548BC0Player {
 public:
@@ -359,38 +360,7 @@ public:
     int id_9c;                    // +0x9C
 };
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-class T548BC0Obj {
-public:
-    T548BC0_P4(a0) T548BC0_P4(a1) T548BC0_P4(a2) T548BC0_P4(a3) T548BC0_P4(a4) T548BC0_P4(a5)
-    T548BC0_P4(a6) T548BC0_P4(a7) T548BC0_P4(a8)
-    virtual void ax0();
-    virtual char Work_94(float amount);                       // +0x94
-    T548BC0_P4(b0) T548BC0_P4(b1) T548BC0_P4(b2) T548BC0_P4(b3) T548BC0_P4(b4) T548BC0_P4(b5)
-    T548BC0_P4(b6) T548BC0_P4(b7) T548BC0_P4(b8) T548BC0_P4(b9) T548BC0_P4(b10) T548BC0_P4(b11)
-    T548BC0_P4(b14)
-    virtual void bx0(); virtual void bx1();
-    virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
-    T548BC0_P4(c0) T548BC0_P4(c1) T548BC0_P4(c2) T548BC0_P4(c3) T548BC0_P4(c4) T548BC0_P4(c5)
-    T548BC0_P4(c6) T548BC0_P4(c7) T548BC0_P4(c8) T548BC0_P4(c9) T548BC0_P4(c10) T548BC0_P4(c11)
-    T548BC0_P4(c12) T548BC0_P4(c13) T548BC0_P4(c14) T548BC0_P4(c15) T548BC0_P4(c16) T548BC0_P4(c17)
-    T548BC0_P4(c18) T548BC0_P4(c19) T548BC0_P4(c20) T548BC0_P4(c21) T548BC0_P4(c22)
-    virtual void cx0(); virtual void cx1(); virtual void cx2();
-    virtual char Reach_2F0(RGE_Action_Object* t, float a2, float a3);    // +0x2F0
-    T548BC0_P4(d0) T548BC0_P4(d1) T548BC0_P4(d2) T548BC0_P4(d3) T548BC0_P4(d4) T548BC0_P4(d5)
-    T548BC0_P4(d6)
-    virtual void dx0(); virtual void dx1(); virtual void dx2();
-    virtual char Gather_370(float amount, T548BC0Player* pl, int a3); // +0x370
-    int id_04;                    // +0x04
-    RGE_Master_Action_Object* master_08;     // +0x08
-    T548BC0Player* player_0c;     // +0x0C
-    char pad_10[0x30 - 0x10];
-    float hp_30;                  // +0x30
-    char pad_34[0x38 - 0x34];
-    float x_38, y_3c, z_40;       // +0x38
-    char pad_44[0x48 - 0x44];
-    unsigned char state_48;       // +0x48
-    float Dist_52B460(T548BC0Obj* o);
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 class T548BC0List {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -406,12 +376,12 @@ char TRIBE_Action_Repair::Update_548BC0()
     }
     if (target2Id_1C != -1 && !actor_08->owner_0c->world_8c->GetObject_5EA420(target2Id_1C))
         SetTarget2_409B50(0);
-    if (target_10 && (((T548BC0Obj*)target_10)->state_48 != 2 || target_10->hp_30 < 0.5f)) {
+    if (target_10 && (((RGE_Action_Object*)target_10)->object_state_48 != 2 || target_10->hp_30 < 0.5f)) {
         SetTarget_402960(0);
         SetState_4015F0(1);
         return 0;
     }
-    if (target_10 && !((T548BC0Obj*)actor_08)->player_0c->Ally_1C(target_10->owner_0c->player_id)
+    if (target_10 && !((T548BC0Player*)actor_08->owner_0c)->Ally_1C(target_10->owner_0c->player_id)
         && target_10->owner_0c->player_id) {
         SetTarget_402960(0);
         SetState_4015F0(1);
@@ -442,7 +412,7 @@ char TRIBE_Action_Repair::Update_548BC0()
         case 1:
         case 2:
         case 3:
-            g_7409d8 = ((T548BC0Obj*)actor_08)->Dist_52B460((T548BC0Obj*)target_10) - 2.0f;
+            g_7409d8 = actor_08->Dist_52B460((RGE_Action_Object*)target_10) - 2.0f;
             if (g_7409d8 <= 0.1f) {
                 SetState_4015F0(6);
                 break;
@@ -456,57 +426,57 @@ char TRIBE_Action_Repair::Update_548BC0()
             SetState_4015F0(1);
             break;
         }
-        if (((T548BC0Obj*)actor_08)->Reach_2F0(((RGE_Action_Object*)target_10), 0, 0))
+        if (actor_08->Turn_48CC70(((RGE_Action_Object*)target_10), 0, 0))
             SetState_4015F0(7);
         break;
     case 7: {
-        T548BC0Obj* t = (T548BC0Obj*)target_10;
+        RGE_Action_Object* t = (RGE_Action_Object*)target_10;
         if (!t) {
             SetState_4015F0(1);
             break;
         }
-        if (t->x_38 != targetX_20 || targetY_24 != t->y_3c) {
-            g_7409d8 = ((T548BC0Obj*)actor_08)->Dist_52B460(t) - 2.0f;
+        if (t->world_x_38 != targetX_20 || targetY_24 != t->world_y_3c) {
+            g_7409d8 = actor_08->Dist_52B460(t) - 2.0f;
             if (g_7409d8 > 0.1f) {
                 SetState_4015F0(3);
                 break;
             }
             targetX_20 = target_10->world_x_38;
-            targetY_24 = ((T548BC0Obj*)target_10)->y_3c;
+            targetY_24 = ((RGE_Action_Object*)target_10)->world_y_3c;
             targetZ_28 = target_10->world_z_40;
             break;
         }
-        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T548BC0Obj*)actor_08)->master_08->work_rate_104 * task_30->workValue1_1c;
+        float amount = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104 * task_30->workValue1_1c;
         float n = Res_53E790()->users_194;
         if (n > 1.0f)
             amount = ((n - 1.0f) * 0.5f + 1.0f) / n * amount;
         char r;
-        unsigned char k = ((T548BC0Obj*)target_10)->master_08->type_04;
+        unsigned char k = ((RGE_Master_Action_Object*)target_10->master_08)->type_04;
         if (k == 0x46)
-            r = ((T548BC0Obj*)target_10)->Gather_370(amount, ((T548BC0Obj*)actor_08)->player_0c, 1);
+            r = ((TRIBE_Combat_Object*)target_10)->Slot_370(amount, actor_08->owner_0c, 1);
         else if (k == 0x50)
-            r = ((T548BC0Obj*)target_10)->Gather_370(amount, ((T548BC0Obj*)actor_08)->player_0c, 1);
+            r = ((TRIBE_Combat_Object*)target_10)->Slot_370(amount, actor_08->owner_0c, 1);
         else
-            r = ((T548BC0Obj*)target_10)->Work_94(amount);
+            r = target_10->Heal_94(amount);
         if (r == 1) {
             SetState_4015F0(1);
             break;
         }
         if (r == 2) {
-            ((T548BC0Obj*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1fb, 0x26a, 0, 0);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fb, 0x26a, 0, 0);
             g_6645c4->Notify_40(0x6b, actor_08->owner_0c->player_id, target_10->id_04, 0, 0);
             SetState_4015F0(2);
         }
         break;
     }
     case 10: {
-        T548BC0Obj* t = (T548BC0Obj*)target_10;
+        RGE_Action_Object* t = (RGE_Action_Object*)target_10;
         if (!t)
             break;
         timer_2C -= actor_08->owner_0c->world_8c->delta_sec_a8;
         if (timer_2C > 0.0f)
             break;
-        g_7409d8 = ((T548BC0Obj*)actor_08)->Dist_52B460(t) - 2.0f;
+        g_7409d8 = actor_08->Dist_52B460(t) - 2.0f;
         if (g_7409d8 <= 0.1f) {
             SetState_4015F0(6);
             return 0;
@@ -517,7 +487,7 @@ char TRIBE_Action_Repair::Update_548BC0()
     case 1:
         return 1;
     case 13:
-        ((T548BC0Obj*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26a, 0, 0);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26a, 0, 0);
         SetState_4015F0(2);
         return 3;
     }
@@ -594,7 +564,7 @@ void TRIBE_Action_Repair::Aim_5490C0()
         T5485A0Obj* o = *items;
         if (o != (T5485A0Obj*)actor_08 && o->master_08->id_10 == 0x9c && o->Target_D8() == (T5485A0Obj*)target_10
             && o->State_150() != 2) {
-            if (((T5485A0Obj*)target_10)->State_150() == 0xb) {
+            if (target_10->ActionState_408B90() == 0xb) {
                 targetX_20 = ((T5485A0Obj*)target_10)->link_130->CurrentAction_406170()->X_409DE0();
                 targetY_24 = ((T5485A0Obj*)target_10)->link_130->CurrentAction_406170()->Y_409DF0();
                 return;

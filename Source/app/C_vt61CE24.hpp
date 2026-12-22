@@ -74,10 +74,7 @@ struct TPath492040 {
     Vector3 vel;                  // +0x0C
 };
 // Subobject at [this+0x10] read by 0x48F6A0.
-struct T48F6A0Sub {
-    char pad_00[0x60];
-    short f60;                    // +0x60
-};
+#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 
 // Subobject at [this+0x08] used by the 0x408660/0x408670 forwarders.
 class S408660Target {
@@ -114,10 +111,7 @@ public:
 };
 
 // Subobject at [this+0x18] forwarded to by 0x52A440.
-class T41A820 {
-public:
-    void Remove_41A820(int v);
-};
+#include "app/C_vt61DDB0.hpp"   // folded: T41A820
 
 // Subobjects used by the inlined compare in 0x52AE20.
 class S52AE20A {
@@ -169,10 +163,7 @@ public:
 #include "app/T4058C0Target.hpp"   // forward target of the 0x407E30/407FB0/408010/408030 wrappers
 
 // Target object at [*[a1+0x88]] used by 0x407B50.
-class T5DDB50Target {
-public:
-    void Hook_5DDB50(int a1, int a2);  // unresolved callee at 0x5DDB50
-};
+#include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 
 // Subobject at [this+0x08] used by 0x4079B0.
 class T52B460Target {
@@ -265,10 +256,6 @@ public:
 struct T48F860Owner {
     char pad_00[0x8c];
     RGE_Game_World* world_8c;       // +0x8C
-};
-struct T48F860Sub {               // [this+0x10]
-    char pad_00[0x64];
-    float scale_64;               // +0x64
 };
 
 // engine: type-40 action object (RGE_Action_Object: master-object factories, type byte 0x28)

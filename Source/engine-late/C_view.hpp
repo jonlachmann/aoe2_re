@@ -110,9 +110,7 @@ struct ViewMapVt {
     virtual void slot_24();
     virtual void Line_28(int x0, int y0, int x1, int y1);
 };
-struct ViewVisMap {
-    char Get_5DDB50(int x, int y);
-};
+#include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 
 struct ViewRectSrc {
     void Get_4AF0B0(int* a, int* b);
@@ -122,7 +120,7 @@ struct ViewWorld {
     char pad_00[0x74];
     class RGE_Master_Moving_Object** objs_74;   // +0x74 master objects by id (0x5D5210)
     char pad_78[0x88 - 0x78];
-    ViewVisMap* vis;              // +0x88
+    VisGrid* vis;              // +0x88
     char pad_8c[0x9c - 0x8c];
     int f9c;                      // +0x9C (0x5D5C70 slot +0x118 arg)
     char pad_a0[0xac - 0xa0];

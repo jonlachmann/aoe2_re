@@ -88,8 +88,8 @@ void TRIBE_Action_Heal::Activate_542B40(char a)
 // set the unit's task from the type (+0x34 / +0x38) and 7 pings +0x44.
 #ifndef MATCHED_NATIVE
 class T542B80Res { public: char pad_000[0x168]; float range_168; };
-class T542B80Player { public: char pad_00[0xa8]; T542B80Res* res_a8; };
-class T542B80Master { public: char pad_00[0x18]; int task_18; };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
+#include "ui/C_vt621200.hpp"   // folded: T542B80Master, T48CAE0Unit
 #include "sim/C_vt627094.hpp"   // folded: T542B80Obj
 #include "ui/C_cluster_51FB60.hpp"   // folded: X403490, T4355E0Snd, T51FF10Snd541, T5464C0Snd, T6288B8Snd, T51FF10Snd53D, T543ED0Snd, T54B2B0Snd, T548870Ping, T542B80Ping, T53FB30Snd
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
@@ -114,7 +114,7 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
     case 3:
         actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x202, 0x25b, 0, 0);
     case 2:
-        actor_08->SetGraphic_52A380(((T542B80Master*)actor_08->master_08)->task_18);
+        actor_08->SetGraphic_52A380(((int)actor_08->master_08->standing_graphic_18));
         return;
     case 11: {
         T542B80Move3* a = new T542B80Move3(actor_08, targetX_20, targetY_24, targetZ_28, 0, ((int)task_30->moveGfx_34));
@@ -131,7 +131,7 @@ void TRIBE_Action_Heal::SetState_542B80(unsigned char s)
         targetY_24 = ((RGE_Static_Object*)((RGE_Action_Object*)target_10))->world_y_3c;
         targetZ_28 = (target_10)->world_z_40;
         float range = 0.1f;
-        T542B80Res* r = ((T542B80Player*)((RGE_Static_Object*)actor_08)->owner_0c)->res_a8;
+        T542B80Res* r = ((T542B80Res*)((RGE_Static_Object*)actor_08)->owner_0c->attrs);
         if (r->range_168 != 0.0f)
             range = r->range_168;
         T542B80Move* a = new T542B80Move(actor_08, ((RGE_Action_Object*)target_10), range, ((int)task_30->moveGfx_34));

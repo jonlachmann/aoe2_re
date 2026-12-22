@@ -561,7 +561,7 @@ void S5BE940::Adjust_5BEC40(int limit)
 #include "ui/C_cluster_49A240.hpp"
 extern void __cdecl sub_5F90B0(void* p);
 // local view kept: the player's +0x78 / +0x7C unit lists (T5E5CF0Player is TU-local in engine-late)
-class T5BEC70Player { public: char pad_00[0x78]; C_cluster_49A240* list_78; C_cluster_49A240* list_7c; };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #define F_5BEC70(i) (((&this->aiGoal_0c))[i])
 // WIP: structure matches; VC6 rotates the registers (ours ebx=0/ebp=n/edi=i, original
 // edi=0/ebx=n/ebp=i), so the frame slots shift, and it moves the i==11 test of
@@ -686,10 +686,10 @@ char S5BE940::Valid_5BEC70(RGE_Game_World* world, RGE_Action_Object** units, int
     if (player2)
         *player2 = p2;
     if (array_0[type_4]->flag_4 && n == 0 && units && player1) {
-        T5BEC70Player* pl = (T5BEC70Player*)p1;
-        n = pl->list_78->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
+        RGE_Player* pl = p1;
+        n = ((C_cluster_49A240*)pl->list_78)->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
                                         unitType_60, units);
-        n += pl->list_7c->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
+        n += ((C_cluster_49A240*)pl->list_7c)->Collect_49AC80(unitConst_24, unitGroup_5c, 2, areaX1_4c, areaY1_50, areaX2_54, areaY2_58,
                                          unitType_60, units + n);
     }
     if (count)

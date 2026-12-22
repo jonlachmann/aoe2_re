@@ -35,17 +35,6 @@ public:
 };
 
 // Subobject at [TInputPanel+0x148] used by 0x4BBCE0; it dispatches +0x14 (slot 5).
-class T4BBCE0Sub {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vat_14(int v);        // slot +0x14 (index 5)
-    virtual void Vt_05();              // slot +0x18 (index 6)
-    virtual void Vat_1c(int a1, int a2, int a3, int a4);  // slot +0x1C (index 7)
-};
 
 // vtable 0x622A28 (was C_pnl_inp)
 class TInputPanel : public TPanel {
@@ -94,7 +83,7 @@ public:
     int f_13c;  // +0x13C
     int f_140;  // +0x140
     int f_144;  // +0x144
-    T4BBCE0Sub* scrollbar_148;        // +0x148 subobject dispatched by 0x4BBCE0
+    TPanel* scrollbar_148;        // +0x148 subobject dispatched by 0x4BBCE0
     int field_14c;                // +0x14C gate
     int field_150;                // +0x150 text flag
     char pad_154[0x158 - 0x154];  // +0x154..+0x158

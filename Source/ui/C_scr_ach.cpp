@@ -1062,9 +1062,9 @@ void TRIBE_Screen_Achievements::ShowPage_4D0D60(int page)
 // swatch (+0xC68) and team badge (+0xC74), and the best-value markers
 // (+0xC64) next to the team leader / winner names and the winning cells.
 struct TAchDrawColor { int f0; int index_4; };
-struct TAchDrawPl { char pad_00[0xa2]; char b_a2; char pad_a3[0x158 - 0xa3]; TAchDrawColor* color_158; };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 class TAchDrawTxt { public: char* GetCurLineValue_4BD490(); };
-#define ACH_DPL(i) ((TAchDrawPl*)g_6645c4->world_41C->players_4c[i])
+#define ACH_DPL(i) ((RGE_Player*)g_6645c4->world_41C->players_4c[i])
 #define ACH_AREA() (((TPanel*)this)->render_area_20)
 // The j == 6 marker indexes [j - 1]/[j]: VC6 folds j to 6 there, after
 // strength reduction gave strlen's [5] its own pointer (two IVs, as orig).
@@ -1081,7 +1081,7 @@ void TRIBE_Screen_Achievements::Draw_4D2900()
     int len;
     int mark;
     int lead;
-    TAchDrawPl* pl;
+    RGE_Player* pl;
 
     Draw_4B9B90();
     this->BeginDraw_28(0);
@@ -1120,9 +1120,9 @@ void TRIBE_Screen_Achievements::Draw_4D2900()
             {
                 y = (i - 1) * 0x34 + 0x52;
                 pl = ACH_DPL(i);
-                if (pl && pl->color_158)
+                if (pl && pl->field_158)
                 {
-                    color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->color_158->index_4, 0);
+                    color_shape_c68->Draw_51EFF0(ACH_AREA(), 0, y - 8, pl->field_158->type_04, 0);
                     int team = ((TRIBE_World*)g_6645c4->world_41C)->Get_5CF980(i);
                     if (team > 1 && team <= 5)
                         team_shape_c74->Draw_51EFF0(ACH_AREA(), 0x2da, y, team - 2, 0);

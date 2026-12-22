@@ -731,9 +731,9 @@ int TribePopUpHelp::M_4A1440()
     if (need_redraw_38 != 0)
     {
         for (T4A2280Node* n = first_child_58; n; n = n->field_8)
-            ((T4A1440Obj*)n->field_0)->Vt_08(need_redraw_38);
+            n->field_0->SetRedraw_20(need_redraw_38);
         if (((int)parent_40) != 0 && parent_40->overlap_children_7c != 0)
-            ((T4A1440Field40*)parent_40)->Vt_09((int)this, (int)this, need_redraw_38);
+            parent_40->RedrawOverlaps_24((TPanel*)((int)this), (TPanel*)((int)this), need_redraw_38);
         this->Draw_30();
         need_redraw_38 = 0;
         just_drawn_84 = 1;

@@ -11,7 +11,7 @@ class RGE_Game_World;   // TU-local view in sim/C_vt62C7CC.cpp
 struct G62C7CCPick;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCMap;   // TU-local view in sim/C_vt62C7CC.cpp
 class G62C7CCWorld;   // TU-local view in sim/C_vt62C7CC.cpp
-struct G62C7CCObj;   // TU-local view in sim/C_vt62C7CC.cpp
+class RGE_Action_Object;   // TU-local view in sim/C_vt62C7CC.cpp
 class TDrawArea;
 class C_vt62C7CC {
 public:
@@ -42,7 +42,7 @@ public:
     virtual void v70(); virtual void v71();
     virtual int Order_120(int x, int y, int a3, int a4, int a5);              // +0x120
     virtual void v73(); virtual void v74(); virtual void v75();
-    virtual G62C7CCObj* Find_130(int x, int y, int* out, int a4, int a5, void* type, void* sel,
+    virtual RGE_Action_Object* Find_130(int x, int y, int* out, int a4, int a5, void* type, void* sel,
                                  int a8);                                   // +0x130
     char pad_4[0x1c];
     TDrawArea* area_20;                // +0x20
@@ -106,15 +106,15 @@ public:
     int Slot45_5E0C90(int a, int b, int c, int d);
     int M_5C56B0(int code, int a, int b, int c, int d);
     int Find_5E1F30(int a, int b, int c, int d, int e, int f, int g, int h);
-    int Base_5EA410(G62C7CCObj* o);
+    int Base_5EA410(RGE_Action_Object* o);
     int Order_5E1470(int a, int b, int c, int d, int e);
     int EditDrag_5DAFC0(int a, int b, int c, int d, int e);
     int Slot37_5C5520(int a, int b, int c, int d);
     int Slot40_5C55D0(int a, int b, int c, int d);
     int Slot45_5C5640(int a, int b, int c, int d);
     int Thunk_5C7A80(int a, int b, int c, int d, int e, int f, int g, int h);
-    int Slot61_5C7C90(G62C7CCObj* o);
-    int Slot62_5C7CE0(G62C7CCObj* o, int m);
+    int Slot61_5C7C90(RGE_Action_Object* o);
+    int Slot62_5C7CE0(RGE_Action_Object* o, int m);
     int Thunk_5C7E30(int a, int b, int c, int d, int e);
     int Slot66_5C84F0(int a, int b, int c, int d, int e);
     int Slot41_5C66F0(int x, int y, int ctrl, int shift);   // 0x5C66F0 double-click select

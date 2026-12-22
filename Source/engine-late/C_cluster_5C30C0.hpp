@@ -41,9 +41,7 @@ struct ScoreObjList5C30C0 {
 };
 
 // +0x88 exploration counter (0x5DDCF0: explored / total).
-struct ScoreExplore5C30C0 {
-    float Ratio_5DDCF0();
-};
+#include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 
 // Victory-condition node of the +0x04 list (0x5D0820 switch on type).
 struct ScoreNode5C30C0 {
@@ -79,7 +77,7 @@ struct ScorePlayer5C30C0 {
     ScoreObjList5C30C0* objects;  // +0x78
     char pad_7c[0x84 - 0x7c];
     RGE_Victory_Conditions* score;      // +0x84
-    ScoreExplore5C30C0* explore;  // +0x88
+    VisGrid* explore;  // +0x88
     RGE_Game_World* world;      // +0x8C
     char pad_90[0x9C - 0x90];
     int id;                       // +0x9C

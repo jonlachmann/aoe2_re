@@ -2022,8 +2022,6 @@ int UnitAIModule::F_416090_416090(float x, float y, float z, int a4, int a5, int
 // random nudges (+-0..3 tiles) until the unit's slot +0x134 accepts it, then
 // order slot +0x17C and remember it (0x262, 0x416D50).
 struct M416100 { char pad_00[8]; int w_08; int h_0c; };
-struct W416100 { char pad_00[0x34]; M416100* map_34; };
-struct P416100 { char pad_00[0x8c]; W416100* world_8c; };
 MATCH_FUNC(0x416100)
 int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
 {
@@ -2031,12 +2029,12 @@ int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
         return 0;
     if (x < 0.0f)
         x = 0.0f;
-    else if (x >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08)
-        x = ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08 - 1.0f;
+    else if (x >= ((M416100*)unit_04->owner_0c->world_8c->map_34)->w_08)
+        x = ((M416100*)unit_04->owner_0c->world_8c->map_34)->w_08 - 1.0f;
     if (y < 0.0f)
         y = 0.0f;
-    else if (y >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c)
-        y = ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c - 1.0f;
+    else if (y >= ((M416100*)unit_04->owner_0c->world_8c->map_34)->h_0c)
+        y = ((M416100*)unit_04->owner_0c->world_8c->map_34)->h_0c - 1.0f;
     for (int i = 0; i < 5; i++) {
         if (unit_04->CanStand_48D580(x, y) == 1)
             break;
@@ -2050,12 +2048,12 @@ int UnitAIModule::MoveTo_416100(float x, float y, float z, int a4)
             y -= rand_5FCA45() % 4;
         if (x < 0.0f)
             x = 0.0f;
-        else if (x >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08)
-            x = ((P416100*)unit_04->owner_0c)->world_8c->map_34->w_08 - 1.0f;
+        else if (x >= ((M416100*)unit_04->owner_0c->world_8c->map_34)->w_08)
+            x = ((M416100*)unit_04->owner_0c->world_8c->map_34)->w_08 - 1.0f;
         if (y < 0.0f)
             y = 0.0f;
-        else if (y >= ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c)
-            y = ((P416100*)unit_04->owner_0c)->world_8c->map_34->h_0c - 1.0f;
+        else if (y >= ((M416100*)unit_04->owner_0c->world_8c->map_34)->h_0c)
+            y = ((M416100*)unit_04->owner_0c->world_8c->map_34)->h_0c - 1.0f;
     }
     if (unit_04->M_407C30(x, y, z, 0, a4, 0) == 1) {
         SetAction_412BF0(0x262);

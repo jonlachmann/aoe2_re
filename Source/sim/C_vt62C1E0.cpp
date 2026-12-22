@@ -1143,18 +1143,14 @@ struct T5B5CB0Entry {
     char pad_00[0xc];
     short name_c;                 // +0x0C
 };
-struct T5B5CB0Player {
-    char pad_00[0x70];
-    int count_70;                 // +0x70
-    T5B5CB0Entry** entries_74;    // +0x74
-};
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 MATCH_FUNC(0x5B5CB0)
 char* TRIBE_Game::Name_5B5CB0(int i)
 {
     if (world_41C != 0 && world_41C->curr_player_94 != 0) {
-        T5B5CB0Player* p = (T5B5CB0Player*)world_41C->players_4c[world_41C->curr_player_94];
-        if (i < p->count_70 && i > -1 && p->entries_74 != 0)
-            return GetStringStatic_020(p->entries_74[i]->name_c);
+        RGE_Player* p = world_41C->players_4c[world_41C->curr_player_94];
+        if (i < p->obj_count && i > -1 && ((T5B5CB0Entry**)p->masters_74) != 0)
+            return GetStringStatic_020(((T5B5CB0Entry**)p->masters_74)[i]->name_c);
     }
     return 0;
 }

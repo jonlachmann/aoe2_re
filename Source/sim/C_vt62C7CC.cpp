@@ -1,6 +1,7 @@
 // C_vt62C7CC — main game view (vtable 0x62C7CC, derives the 0x62D080 game
 // view): scalar deleting dtor, dtor and slot overrides 0x5C5380..0x5C84F0.
 #include "Function.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "C_vt62C7CC.hpp"
 #include "globals.hpp"
 #include "matched_mem.h"
@@ -28,21 +29,7 @@ C_vt62C7CC* C_vt62C7CC::D_5C5380(int flags)
 // C_vt62C7CC (main view, derives the 0x62D080 game view) slot overrides: one
 // local view. Slots 8 (+0x20 set redraw), 63 (+0xFC), +0x10C world, +0x110 map.
 #include "ui/C_vt620E50.hpp"   // folded: G62C7CCType
-struct G62C7CCObj {
-    char pad0[4];
-    int id_4;                     // +0x04
-    RGE_Master_Combat_Object* type_8;          // +0x08
-    char padc[0x36 - 0xc];
-    unsigned char f36;            // +0x36
-    char pad37;
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
-    char pad44[0x48 - 0x44];
-    unsigned char f48;            // +0x48
-    char pad49[0x1c4 - 0x49];
-    G62C7CCObj* f1c4;             // +0x1C4 (type 0x50)
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 class G62C7CCMap {
 public:
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
@@ -65,8 +52,8 @@ public:
     V4_7CCW(8) V4_7CCW(9) V4_7CCW(a) V4_7CCW(b) V4_7CCW(c) V4_7CCW(d)
 #undef V4_7CCW
     virtual void w_e0();
-    virtual char Cmd_E4(G62C7CCObj* o);                           // +0xE4
-    virtual char Cmd_E8(G62C7CCObj* o);                           // +0xE8
+    virtual char Cmd_E4(RGE_Action_Object* o);                           // +0xE4
+    virtual char Cmd_E8(RGE_Action_Object* o);                           // +0xE8
     virtual bool Path_EC(unsigned char n, float* xs, float* ys);  // +0xEC
     virtual char Cmd_F0(float x, float y);                        // +0xF0
     char pad_04[0x74 - 4];
@@ -78,16 +65,16 @@ public:
     float x_168;                  // +0x168 view position
     float y_16c;                  // +0x16C
     char pad_170[0x1a4 - 0x170];
-    G62C7CCObj* f1a4;                     // +0x1A4 selected object
-    G62C7CCObj* sel_1a8[40];      // +0x1A8
+    RGE_Action_Object* f1a4;                     // +0x1A4 selected object
+    RGE_Action_Object* sel_1a8[40];      // +0x1A8
     int f248;                     // +0x248
     int count_24c;                // +0x24C
     void SelectClear_4AD800();
     char Cmd_59F030(float x, float y);
-    char Cmd_59F2A0(G62C7CCObj* o);
-    char Cmd_59F400(G62C7CCObj* o);
+    char Cmd_59F2A0(RGE_Action_Object* o);
+    char Cmd_59F400(RGE_Action_Object* o);
     char Cmd_59F490(float x, float y);
-    char Cmd_59F500(G62C7CCObj* o);
+    char Cmd_59F500(RGE_Action_Object* o);
     void Add_4AD680(struct G66F0Obj* o, int a2);
     char Place_59ED30(int id, float x, float y, short frame);
     char Wall_59EE50(short id, int x0, int y0, int x1, int y1);
@@ -232,8 +219,8 @@ extern int g_740680;
 // accessors (accessor sweep + cross product of the x/y/z sites): 204 -> 131; the selection read of
 // the alt2 Find_130 through a world accessor (greedy accessor search): 131 -> 122. Left: the sound-3 tails
 // still cross-jump into more copies than the original's three; 0x64's Pick failure as an else arm.
-static inline float X_5C56B0(G62C7CCObj* o) { return o->x_38; }
-static inline float Y_5C56B0(G62C7CCObj* o) { return o->y_3c; }
+static inline float X_5C56B0(RGE_Action_Object* o) { return o->world_x_38; }
+static inline float Y_5C56B0(RGE_Action_Object* o) { return o->world_y_3c; }
 static inline G62C7CCWorld* World_5C56B0(C_vt62C7CC* t) { return t->world_10c; }
 // 2026-12-21 (wave 6, 122 -> 96): no `sel` local in case 0x6f: `world_10c->f1a4` read at the test, the
 // type switch and the first Find_130 (greedy unname sweep; the later Finds already read it so).
@@ -247,7 +234,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
         return 0;
     int scr = g_6645c4->field_1DC;
     G62C7CCPick pick;
-    G62C7CCObj* obj;
+    RGE_Action_Object* obj;
     switch (scr) {
     case 7:
         if (g_6645c4->field_1E0 != 0x65)
@@ -271,14 +258,14 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             Snap_5E2690(&pick);
             for (int i = 0; i < world_10c->count_24c; i++) {
                 obj = world_10c->sel_1a8[i];
-                if (obj && obj->type_8->type_04 >= 0x46 && ((RGE_Action_Object*)obj)->AI_52BDA0()) {
-                    RGE_Master_Combat_Object* t = obj->type_8;
-                    float dist = ((RGE_Action_Object*)obj)->Dist_52B510(pick.x, pick.y, 0);
+                if (obj && ((RGE_Master_Combat_Object*)obj->master_08)->type_04 >= 0x46 && obj->AI_52BDA0()) {
+                    RGE_Master_Combat_Object* t = ((RGE_Master_Combat_Object*)obj->master_08);
+                    float dist = obj->Dist_52B510(pick.x, pick.y, 0);
                     if (dist < t->min_range_158) {
                         g_6645c4->slot_017(0xbfb, world_10c->id_9c);
                         break;
                     }
-                    if (dist > t->max_range_134 && (float)((RGE_Action_Object*)obj)->Get_48E2D0() == 0.0f) {
+                    if (dist > t->max_range_134 && (float)obj->Get_48E2D0() == 0.0f) {
                         g_6645c4->slot_017(0xbfc, world_10c->id_9c);
                         break;
                     }
@@ -325,9 +312,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, -1, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F500(obj)) {
-                int id = obj->id_4;
-                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
-                    id = obj->id_4;
+                int id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                    id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -340,9 +327,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 0x6a, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_59F2A0(obj)) {
-                int id = obj->id_4;
-                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
-                    id = obj->id_4;
+                int id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                    id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -355,10 +342,10 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 3, 0, 0, 0, 0);
             if (obj) {
-                if (obj->type_8->type_04 == 0x50 && obj->f1c4)
-                    obj = obj->f1c4;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
+                    obj = ((TRIBE_Building_Object*)obj)->field_1c4;
                 if (world_10c->Cmd_59F400(obj))
-                    Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
+                    Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
                 else
                     g_6645c4->PlaySound_4222C0(3, 0, 0);
             } else
@@ -434,9 +421,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 0xd, 0, 0, 0, 0);
             if (obj && world_10c->Cmd_E4(obj)) {
-                int id = obj->id_4;
-                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
-                    id = obj->id_4;
+                int id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                    id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -449,9 +436,9 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
             ClearMarks_5E2850();
             obj = Find_130(x, y, 0, 2, 1, 0, 0, 0);
             if (obj && world_10c->Cmd_E8(obj)) {
-                int id = obj->id_4;
-                if (obj->type_8->type_04 == 0x50 && (obj = obj->f1c4) != 0)
-                    id = obj->id_4;
+                int id = obj->id_04;
+                if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && (obj = ((TRIBE_Building_Object*)obj)->field_1c4) != 0)
+                    id = obj->id_04;
                 Flash_5D3AA0(id, 0x5dc, 2, 2);
             } else
                 g_6645c4->PlaySound_4222C0(3, 0, 0);
@@ -502,7 +489,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 void* alt1 = 0;
                 void* alt2 = 0;
                 int hit;
-                switch (world_10c->f1a4->type_8->id_10) {
+                switch (world_10c->f1a4->master_08->id_10) {
                 case 0x6d: t = world_10c->types_74[0x53]; break;
                 case 0x2d:
                     t = world_10c->types_74[0xd];
@@ -524,17 +511,17 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                 if (!obj && alt2)
                     obj = Find_130(x, y, &hit, -1, 0, alt2, World_5C56B0(this)->f1a4, 1);
                 if (obj) {
-                    if (obj->type_8->type_04 == 0x50 && obj->f1c4)
-                        obj = obj->f1c4;
+                    if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
+                        obj = ((TRIBE_Building_Object*)obj)->field_1c4;
                 } else {
                     int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
                     if (cnt > 0) {
-                        int selId = world_10c->f1a4->id_4;
+                        int selId = world_10c->f1a4->id_04;
                         for (int i = 0; i < cnt; i++) {
                             int id = g_771f08[i].id;
-                            G62C7CCObj* o = ((G62C7CCObj*)map_108->GetObject_5EA420(id));
-                            if (o && o->type_8->type_04 == 0x50 && o->f1c4)
-                                id = o->f1c4->id_4;
+                            RGE_Action_Object* o = map_108->GetObject_5EA420(id);
+                            if (o && ((RGE_Master_Combat_Object*)o->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)o)->field_1c4)
+                                id = ((TRIBE_Building_Object*)o)->field_1c4->id_04;
                             if (id == selId) {
                                 int lv = g_771f08[i].level;
                                 if (lv == 1 || lv == 2)
@@ -550,7 +537,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     Snap_5E2690(&pick);
                     if (((C_vt622368_VT*)world_10c)->GetSelected_A8(&objs, &n, 3, -1, -1, -1, 0, 0)) {
                         if (obj) {
-                            if (!hit || (float)((RGE_Action_Object*)obj)->Get_48E2D0() <= 0.0f)
+                            if (!hit || (float)obj->Get_48E2D0() <= 0.0f)
                                 goto special;
                             pick.x = X_5C56B0(obj);
                             pick.y = Y_5C56B0(obj);
@@ -569,16 +556,16 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     g_6645c4->slot_004(0, 0);
                     return 1;
                 special:
-                    if (g_6645c4->field_1E0 == 1 && obj->f36 & 1) {
+                    if (g_6645c4->field_1E0 == 1 && obj->selected_36 & 1) {
                         ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, -1, -1.0f, -1.0f);
                         if (g_740680)
                             ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_740680, 0);
                     } else {
-                        ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, obj->id_4, obj->x_38, obj->y_3c);
-                        Flash_5D3AA0(obj->id_4, 0x5dc, 2, 2);
+                        ((G7840Cmd*)map_108->sim_68)->Send120_58E7D0((void**)objs, n, obj->id_04, obj->world_x_38, obj->world_y_3c);
+                        Flash_5D3AA0(obj->id_04, 0x5dc, 2, 2);
                         if (g_740680) {
-                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_740680, obj->x_38, obj->y_3c,
-                                                           obj->z_40);
+                            ((C_cluster_5247B0*)map_108->obj_70)->Move_5247B0(g_740680, obj->world_x_38, obj->world_y_3c,
+                                                           obj->world_z_40);
                             ((C_cluster_5247B0*)map_108->obj_70)->M_5247E0(g_740680, 1);
                         }
                     }
@@ -1239,12 +1226,12 @@ G7AB0Obj* C_vt62C7CC::FindNear_5C7AB0(int x, int y)
 // 0x5C7C90 — slot 61 (can select object?): always when the map's +0x8ECE flag
 // is clear or the object type is 0x2D/0x54, else the base 0x5EA410.
 MATCH_FUNC(0x5C7C90)
-int C_vt62C7CC::Slot61_5C7C90(G62C7CCObj* o)
+int C_vt62C7CC::Slot61_5C7C90(RGE_Action_Object* o)
 {
     if (!map_110->f8ece)
         return 1;
     if (o) {
-        short id = o->type_8->id_10;
+        short id = o->master_08->id_10;
         if (id == 0x2d || id == 0x54)
             return 1;
     }
@@ -1256,9 +1243,9 @@ int C_vt62C7CC::Slot61_5C7C90(G62C7CCObj* o)
 // count as 3), the object's +0x48 state and the type's +0x97 byte. Switch
 // cases in body order (4, 3, 2); case 2 falls into the default `r = 1`.
 MATCH_FUNC(0x5C7CE0)
-int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
+int C_vt62C7CC::Slot62_5C7CE0(RGE_Action_Object* o, int m)
 {
-    RGE_Master_Combat_Object* t = o->type_8;
+    RGE_Master_Combat_Object* t = ((RGE_Master_Combat_Object*)o->master_08);
     short id = t->id_10;
     if (id == 0x32 || id == 0x165)
         return 2;
@@ -1277,7 +1264,7 @@ int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
             r = 3;
         break;
     case 3:
-        if (!o->f48) {
+        if (!o->object_state_48) {
             if (m == 1 || m == 2)
                 r = 2;
             else if (m == 3)
@@ -1290,7 +1277,7 @@ int C_vt62C7CC::Slot62_5C7CE0(G62C7CCObj* o, int m)
         }
         break;
     case 2:
-        if (o->f48 > 2) {
+        if (o->object_state_48 > 2) {
             if (m == 1)
                 r = 4;
             else if (m == 2)
@@ -1339,14 +1326,8 @@ struct G7E60Wnd {
     int f0;
     void* hwnd_4;           // +0x4
 };
-struct G7E60Game {
-    char pad0[0x24];
-    ProgInfo* world_24;   // +0x24
-    char pad28[0x1d8 - 0x28];
-    int state_1d8;          // +0x1d8
-    int M_41F660(int a);
-};
-extern G7E60Game* g_G7E60_6645C4;
+#include "app/C_vt61DF78.hpp"   // folded: G7E60Game
+extern RGE_Base_Game* g_G7E60_6645C4;
 extern int g_G7E60_7715D8;   // 0x7715D8 edge-scroll active
 extern int g_G7E60_7715DC;   // 0x7715DC edge-scroll direction
 
@@ -1361,10 +1342,10 @@ int C_vt62C7CC::KeyScroll_5C7E60()
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    if (g_G7E60_6645C4->M_41F660(0) == 1)
+    if (g_G7E60_6645C4->Hook_41F660(0) == 1)
         goto fail;
     {
-        int st = g_G7E60_6645C4->state_1d8;
+        int st = g_G7E60_6645C4->gameMode_1D8;
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
@@ -1376,7 +1357,7 @@ int C_vt62C7CC::KeyScroll_5C7E60()
         short dx = 0;
         short dy = 0;
         int result = 0;
-        ProgInfo* world = g_G7E60_6645C4->world_24;
+        ProgInfo* world = g_G7E60_6645C4->progInfo_24;
         if (world_10c) {
             if (Key_5C84A0(2, 0, keys))
                 dx = -1;
@@ -1463,17 +1444,17 @@ int C_vt62C7CC::Scroll_5C81F0(int dir)
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    if (g_G7E60_6645C4->M_41F660(0))
+    if (g_G7E60_6645C4->Hook_41F660(0))
         goto fail;
     {
-        int st = g_G7E60_6645C4->state_1d8;
+        int st = g_G7E60_6645C4->gameMode_1D8;
         if (st != 4 && st != 6 && st != 7 && st != 5)
             goto fail;
     }
     if (GetForegroundWindow() != area_20->Wnd_4 || !active_78)
         goto fail;
     {
-        ProgInfo* world = g_G7E60_6645C4->world_24;
+        ProgInfo* world = g_G7E60_6645C4->progInfo_24;
         int result = 0;
         short dx = 0;
         short dy = 0;

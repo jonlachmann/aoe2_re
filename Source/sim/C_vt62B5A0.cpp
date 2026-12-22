@@ -1620,7 +1620,7 @@ void TRIBE_Player::Save_59CE70(int fd)
 // defeat test over the object list; afterwards the base update, the
 // current-player check and the end-of-turn view notification.
 class T59D370View { public: void AddPing_5C3260(TB5Obj* o, int a2); };
-struct T59D370Main { char pad_00[0x1068]; T59D370View* view_1068; };
+#include "ui/C_scr_game.hpp"   // folded: T59D370Main
 class T59D370Chat { public: void AddLine_422A80(int a1, char* text, int player, int a4); };
 class T59D370Mouse { public: void Poll_48B5B0(); };
 class T59D370ViewVt {
@@ -1648,7 +1648,7 @@ void TRIBE_Player::Update_59D370()
         else if (g_6645c4->Get_5BAD50() == 2)
             attrs[0x58 / 4] = 100.0f;
         else
-            attrs[0x58 / 4] = ((TB5Obj88*)visible_88)->Ratio_5DDCF0() * 100.0f;
+            attrs[0x58 / 4] = ((VisGrid*)visible_88)->Ratio_5DDCF0() * 100.0f;
         attrs[0xb0 / 4] = attrs[0x50 / 4] - (attrs[0x4c / 4] - attrs[0x2c / 4]);
         if (attrs[0xb0 / 4] < 0.0f)
             attrs[0xb0 / 4] = 0.0f;
@@ -1669,8 +1669,8 @@ void TRIBE_Player::Update_59D370()
                         g_6645c4->PlaySound_4222C0(0x2f, 0, 0);
                     else
                         g_6645c4->PlaySound_4222C0(0xf, 0, 0);
-                    if (((T59D370Main*)g_6645c4->field_149c)->view_1068)
-                        ((T59D370Main*)g_6645c4->field_149c)->view_1068->AddPing_5C3260(o, 1);
+                    if (g_6645c4->field_149c->map_1068)
+                        ((T59D370View*)g_6645c4->field_149c->map_1068)->AddPing_5C3260(o, 1);
                     if (g_6645c4->helpMode_B48 && g_664524) {
                         if ((*pp)->flags_14 & 8)
                             sprintf_5FCE14(buf, g_6645c4->GetStringStatic_020(0x2912d));
@@ -1852,7 +1852,7 @@ void TRIBE_Player::LoadObjs_59DB40(int fd)
         masters_74 = 0;
     }
     B5_MARK(fd);
-    visible_88 = (T5DDB90*)((TB5Obj88*)new T59DB40Obj88(fd, world_8c));
+    visible_88 = (T5DDB90*)((VisGrid*)new T59DB40Obj88(fd, world_8c));
     map_164 = (S622368Map*)(new T59DB40Obj164(fd, this));
     B5_MARK(fd);
     list_78 = (S622368List*)((TB5ObjList*)new T59DB40List(0x800, 0x200));

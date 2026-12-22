@@ -1557,7 +1557,7 @@ void TRIBE_Panel_Object::DrawProgress_5A9780(int act, int x, int y)
 // 4/0x20) and "<verb> - y%" plus the item name through GDI.
 #ifndef MATCHED_NATIVE
 class T5A9C40Scr { public: int Get_4E8540(); };
-class T5A9C40Plr { public: char pad_0[0x74]; TRIBE_Master_Building_Object** f74; };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "sim/C_vt627428.hpp"   // folded: T5A9C40Obj
 typedef int (__cdecl *Sprintf5A9C40a)(char* dst, const char* fmt);
 typedef int (__cdecl *Sprintf5A9C40b)(char* dst, const char* fmt, char* a);
@@ -1617,7 +1617,7 @@ have:
             short t = obj->CarriedType_530F40(i);
             if (t == -1)
                 continue;
-            TRIBE_Master_Building_Object* type = ((T5A9C40Plr*)obj->owner_0c)->f74[t];
+            TRIBE_Master_Building_Object* type = ((TRIBE_Master_Building_Object**)obj->owner_0c->masters_74)[t];
             int str;
             if (!type)
                 continue;

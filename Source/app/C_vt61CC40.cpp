@@ -241,40 +241,12 @@ struct M406830 {
     char pad_16e[0x174 - 0x16e];
     float arc_174;                // +0x174
 };
-struct S406830 {
-    char pad_00[0x5e];
-    short frames_5e;              // +0x5E
-    char pad_60[0x70 - 0x60];
-    unsigned char flags_70;       // +0x70
-};
+#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 class G406830 {
 public:
     virtual void g00(); virtual void g04(); virtual void g08(); virtual void g0C();
     virtual void g10(); virtual void g14(); virtual void g18();
-    virtual void SetFrame_1C(S406830* s, int frame);              // +0x1C
-};
-class U406830 {
-public:
-    virtual void u_000(); virtual void u_004(); virtual void u_008(); virtual void u_00C(); virtual void u_010(); virtual void u_014();
-    virtual void u_018(); virtual void u_01C(); virtual void u_020(); virtual void u_024(); virtual void u_028(); virtual void u_02C();
-    virtual void u_030(); virtual void u_034(); virtual void u_038(); virtual void u_03C(); virtual void u_040(); virtual void u_044();
-    virtual void u_048(); virtual void u_04C(); virtual void u_050(); virtual void u_054(); virtual void u_058(); virtual void u_05C();
-    virtual void u_060(); virtual void u_064(); virtual void u_068(); virtual void u_06C(); virtual void u_070();
-    virtual void Stop_74();                                      // +0x74
-    virtual void u_078(); virtual void u_07C(); virtual void u_080(); virtual void u_084(); virtual void u_088(); virtual void u_08C();
-    virtual void u_090(); virtual void u_094(); virtual void u_098(); virtual void u_09C(); virtual void u_0A0(); virtual void u_0A4();
-    virtual void u_0A8(); virtual void u_0AC(); virtual void u_0B0(); virtual void u_0B4(); virtual void u_0B8(); virtual void u_0BC();
-    virtual void Face_C0(float a);                               // +0xC0
-    char pad_04[4];
-    M406830* master_08;           // +0x08
-    char pad_0c[4];
-    S406830* sprite_10;           // +0x10
-    char pad_14[4];
-    G406830* gfx_18;              // +0x18
-    char pad_1c[0x38 - 0x1c];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;                   // +0x40
+    virtual void SetFrame_1C(RGE_Sprite* s, int frame);              // +0x1C
 };
 extern float g_61cca4;   // 1/pi
 class C_vt61CC40_406830 : public RGE_Action_Missile {
@@ -290,24 +262,24 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
     state_0c = s;
     switch (s) {
     case 1:
-        ((U406830*)actor_08)->Stop_74();
+        actor_08->ZeroHp_74();
         break;
     case 3: {
         float x, y, z;
         GetAim_4066B0(&x, &y, &z);
-        U406830* u = (U406830*)actor_08;
-        float dx = x - u->x_38;
-        float dy = y - u->y_3c;
-        float dz = z - u->z_40;
+        RGE_Action_Object* u = actor_08;
+        float dx = x - u->world_x_38;
+        float dy = y - u->world_y_3c;
+        float dz = z - u->world_z_40;
         float dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
         field_54 = dist;
-        if (u->master_08->lead_16d == 1 && ((CC40Obj*)target_10) != 0 && target_10->Get_407C70() > 0.0) {
+        if (((M406830*)u->master_08)->lead_16d == 1 && ((CC40Obj*)target_10) != 0 && target_10->Get_407C70() > 0.0) {
             float speed = target_10->Get_407C70();
             if (speed > 1.15f)
                 speed = 1.15f;
             float vx = (float)cos(target_10->Angle_407C80()) * speed;
             double vy = (float)sin(target_10->Angle_407C80()) * speed;
-            M406830* m = ((U406830*)actor_08)->master_08;
+            M406830* m = ((M406830*)actor_08->master_08);
             double nx = vx + dx;
             double ny = vy;
             ny += dy;
@@ -320,13 +292,13 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
                 dist = (float)sqrt(dy * dy + dx * dx + dz * dz);
             }
         }
-        U406830* v = (U406830*)actor_08;
-        switch (v->master_08->arc_16c) {
+        RGE_Action_Object* v = actor_08;
+        switch (((M406830*)v->master_08)->arc_16c) {
         case 0:
             field_40 = dx / dist;
             field_44 = dy / dist;
             field_48 = dz / dist;
-            v->Face_C0((float)atan2(field_44, field_40));
+            v->SetAngle_48D470((float)atan2(field_44, field_40));
             timer_2C = 0;
             break;
         case 1:
@@ -339,11 +311,11 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
             field_40 = dx;
             field_44 = dy;
             field_48 = dz;
-            v->Face_C0((float)atan2(dy, dx));
+            v->SetAngle_48D470((float)atan2(dy, dx));
             break;
         }
-        v = (U406830*)actor_08;
-        M406830* m = v->master_08;
+        v = actor_08;
+        M406830* m = ((M406830*)v->master_08);
         if (m->arc_174 != 0.0f) {
             double ht = (m->speed_c4 > 0.0f ? dist / m->speed_c4 : 0.0f) * 0.5f;
             double h = m->arc_174 > 0.0f ? -(dist * m->arc_174) : dist * m->arc_174 * dist;
@@ -353,10 +325,10 @@ void C_vt61CC40_406830::SetState_406830(unsigned char s)
             field_4c = 0;
             field_50 = 0;
         }
-        S406830* sp = v->sprite_10;
-        if (sp->frames_5e > 1 && (sp->flags_70 & 1) != 1)
-            v->gfx_18->SetFrame_1C(sp, (int)((float)atan2(v->master_08->speed_c4,
-                                         (field_48 + field_4c) * 0.5f) * sp->frames_5e * g_61cca4));
+        RGE_Sprite* sp = v->sprite_10;
+        if (sp->count_5e > 1 && (sp->field_70 & 1) != 1)
+            ((G406830*)v->sprite_list_18)->SetFrame_1C(sp, (int)((float)atan2(((M406830*)v->master_08)->speed_c4,
+                                         (field_48 + field_4c) * 0.5f) * sp->count_5e * g_61cca4));
         SetState_4015F0(4);
         break;
     }
@@ -406,17 +378,12 @@ struct CC40Master {
     char pad_170[4];
     float f174;                   // +0x174
 };
-struct CC40Sprite {
-    char pad_00[0x5e];
-    short frames_5e;              // +0x5E
-    char pad_60[0x70 - 0x60];
-    unsigned char flags_70;       // +0x70
-};
+#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 class CC40Gfx {
 public:
     virtual void g00(); virtual void g01(); virtual void g02(); virtual void g03();
     virtual void g04(); virtual void g05(); virtual void g06();
-    virtual void SetFrame_1C(CC40Sprite* s, int frame);              // +0x1C
+    virtual void SetFrame_1C(RGE_Sprite* s, int frame);              // +0x1C
 };
 struct CC40Node;
 struct CC40HitList {
@@ -467,7 +434,7 @@ public:
     char pad_04[4];
     CC40Master* master_08;        // +0x08
     CC40Player* owner_0c;         // +0x0C
-    CC40Sprite* sprite_10;        // +0x10
+    RGE_Sprite* sprite_10;        // +0x10
     char pad_14[4];
     CC40Gfx* gfx_18;              // +0x18
     char pad_1c[0x35 - 0x1c];
@@ -540,10 +507,10 @@ char RGE_Action_Missile::Update_406B70()
             field_4c += a;
         }
         ((CC40Obj*)actor_08)->M_48D440(dx, dy, dz);
-        CC40Sprite* s = ((CC40Obj*)actor_08)->sprite_10;
-        if (s->frames_5e > 1 && (s->flags_70 & 1) != 1) {
+        RGE_Sprite* s = actor_08->sprite_10;
+        if (s->count_5e > 1 && (s->field_70 & 1) != 1) {
             ((CC40Obj*)actor_08)->gfx_18->SetFrame_1C(s, (int)((float)atan2(((CC40Obj*)actor_08)->master_08->b16c == 0 ? step : sqrt(dy * dy + dx * dx),
-                                                         dz * 0.5f) * s->frames_5e * g_61cca4));
+                                                         dz * 0.5f) * s->count_5e * g_61cca4));
         }
         if (field_54 > 0.1f)
             ((CC40Obj*)actor_08)->b174 = 1;
@@ -674,7 +641,7 @@ char RGE_Action_Missile::Update_406B70()
                 else
                     ((CC40Obj*)actor_08)->V_330(actor_08->world_x_38, ((CC40Obj*)actor_08)->y_3c, actor_08->world_z_40, ((CC40Obj*)actor_08), 0, 0);
                 SetState_4015F0(1);
-                ((CC40Obj*)actor_08)->V_70();
+                actor_08->Kill_408030();
             }
         }
         break;

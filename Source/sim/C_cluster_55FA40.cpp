@@ -1512,7 +1512,7 @@ void C_cluster_55FA40::Mark_55E640(int x0, int y0, int x1, int y1)
     hi[0] = x1;
     hi[1] = y1;
     Clamp_564E20(hi);
-    Map55E640* map = player_100->f0f0->map_88;
+    VisGrid* map = player_100->f0f0->map_88;
     for (int x = lo[0]; x <= hi[0]; x++) {
         for (int y = lo[1]; y <= hi[1]; y++) {
             if (grid_300.Get_473690(x, y) != 0xff && map->Get_5DDB50(x, y) != 0xf)
@@ -2180,14 +2180,14 @@ int C_cluster_55FA40::Nearest_55F700(int x, int y)
 
 // 0x55F850 — whether one of the 8 tiles around (x, y) has terrain byte +5 == v.
 struct Tile55F850 { char pad_00[5]; unsigned char b5; char pad_06[0x1c - 6]; };
-struct Map55F850 { char pad_00[8]; int w_8; int h_c; char pad_10[0x8e8c - 0x10]; Tile55F850** rows_8e8c; };
+#include "ui/C_vt6213C0.hpp"   // folded: Map531470, Map531960, Map55F850, T48DA30Map
 struct Ctx55F850 { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct Player55F850 { char pad_00[0x5278]; Ctx55F850* ctx_5278; };
 MATCH_FUNC(0x55F850)
 int C_cluster_55FA40::Near_55F850(int x, int y, int v)
 {
 #ifndef MATCHED_NATIVE
-    Map55F850* m = ((Map55F850*)((Player55F850*)player_100)->ctx_5278->world_8c->map_34);
+    RGE_Map* m = ((RGE_Map*)((Player55F850*)player_100)->ctx_5278->world_8c->map_34);
     int cx = x;
     int cy = y;
     for (int i = 0; i < 8; i++) {
@@ -2198,7 +2198,7 @@ int C_cluster_55FA40::Near_55F850(int x, int y, int v)
         case 5: case 6: cx--; break;
         case 7: cy--; break;
         }
-        if (cx >= 0 && cy >= 0 && cx <= m->w_8 - 1 && cy <= m->h_c - 1 && m->rows_8e8c[cy][cx].b5 == v)
+        if (cx >= 0 && cy >= 0 && cx <= m->width - 1 && cy <= m->height - 1 && ((Tile55F850**)m->rows)[cy][cx].b5 == v)
             return 1;
     }
     return 0;
@@ -4725,7 +4725,7 @@ int C_cluster_55FA40::Land_565E30(int x, int y, int* out, int id, int r, int uni
     int m1;
     int m2;
     int best;
-    Map55E640* vis;
+    VisGrid* vis;
     Map565E30* map;
     unsigned char tt;
     int ok;
@@ -5641,7 +5641,7 @@ void C_cluster_55FA40::MarkZone_567EB0(int id)
     if (!o)
         return;
     char zone = o->Zone_52BEA0();
-    Map55E640* map = player_100->f0f0->map_88;
+    VisGrid* map = player_100->f0f0->map_88;
     for (int x = 0; x < W_567EB0()->map_34->Width_47D9F0(); x++) {
         for (int y = 0; y < W_567EB0()->map_34->Height_47DA00(); y++) {
             if (o->ZoneAt_52BDB0(x, y) == zone && grid_300.Get_473690(x, y) != 0xff

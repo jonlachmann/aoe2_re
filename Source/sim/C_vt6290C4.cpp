@@ -76,10 +76,10 @@ C_vt6290C4_54AC20::~C_vt6290C4_54AC20()
     if (self->state_0c != 1) {
         RGE_Game_World* w = g_6645c4->world_41C;
         if (!w->game_state_29) {
-            ((T6290C4Unit*)self->actor_08)->owner_0c->tech_102c->Cancel_5910EE(self->type_40, 1);
+            ((T6290C4Player*)self->actor_08->owner_0c)->tech_102c->Cancel_5910EE(self->type_40, 1);
             g_6645c4->Notify_40(0x65, self->actor_08->owner_0c->player_id, self->type_40, 0, 0);
-            ((T6290C4Unit*)self->actor_08)->owner_0c->Done_178(self->type_40, self->actor_08->id_04, -1, self->f44);
-            ((T6290C4Unit*)self->actor_08)->Sound_170(self->actor_08->id_04, self->actor_08->id_04, 0x1f9, 0x26c, 0, 0);
+            ((T6290C4Player*)self->actor_08->owner_0c)->Done_178(self->type_40, self->actor_08->id_04, -1, self->f44);
+            self->actor_08->M_407BF0(self->actor_08->id_04, self->actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         }
     }
 }
@@ -104,12 +104,12 @@ void TRIBE_Action_Make_Tech::Start_54AD30(char ok)
 {
     if (ok && type_40 >= 0) {
         short cost;
-        if (((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Start_590E73(type_40, 1, &cost, actor_08->master_08->id_10) == 1) {
+        if (((T6290C4Player*)actor_08->owner_0c)->tech_102c->Start_590E73(type_40, 1, &cost, actor_08->master_08->id_10) == 1) {
             SetState_4015F0(6);
             return;
         }
-        ((T6290C4Unit*)actor_08)->owner_0c->Done_178(cost, type_40, actor_08->id_04, f44);
-        ((T6290C4Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
+        ((T6290C4Player*)actor_08->owner_0c)->Done_178(cost, type_40, actor_08->id_04, f44);
+        actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
         SetState_4015F0(1);
     }
 }
@@ -128,7 +128,7 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
         if (g_6645c4->field_9DC)
             rate = 1000.0f;
         else {
-            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((T6290C4Unit*)actor_08)->master_08->work_rate_104;
+            rate = actor_08->owner_0c->world_8c->delta_sec_a8 * ((RGE_Master_Action_Object*)actor_08->master_08)->work_rate_104;
             if (actor_08->owner_0c->Get_48F970()) {
                 int d = actor_08->owner_0c->world_8c->Get194_5EA3A0();
                 if (d == 3)
@@ -137,11 +137,11 @@ char TRIBE_Action_Make_Tech::Update_54ADE0()
                     rate *= 0.5f;
             }
         }
-        if (!((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Research_590793(type_40, rate)) {
+        if (!((T6290C4Player*)actor_08->owner_0c)->tech_102c->Research_590793(type_40, rate)) {
             SetState_4015F0(1);
             g_6645c4->Notify_40(0x64, actor_08->owner_0c->player_id, type_40, actor_08->id_04, 0);
-            ((T6290C4Unit*)actor_08)->owner_0c->Done_17C(type_40, actor_08->id_04, f44);
-            ((T6290C4Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26c, 0, 0);
+            ((T6290C4Player*)actor_08->owner_0c)->Done_17C(type_40, actor_08->id_04, f44);
+            actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1fa, 0x26c, 0, 0);
             return 1;
         }
         break;
@@ -156,10 +156,10 @@ MATCH_FUNC(0x54AF10)
 int TRIBE_Action_Make_Tech::Cancel_54AF10()
 {
     SetState_4015F0(1);
-    ((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Cancel_5910EE(type_40, 1);
+    ((T6290C4Player*)actor_08->owner_0c)->tech_102c->Cancel_5910EE(type_40, 1);
     g_6645c4->Notify_40(0x65, actor_08->owner_0c->player_id, type_40, 0, 0);
-    ((T6290C4Unit*)actor_08)->owner_0c->Done_178(type_40, actor_08->id_04, -1, f44);
-    ((T6290C4Unit*)actor_08)->Sound_170(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
+    ((T6290C4Player*)actor_08->owner_0c)->Done_178(type_40, actor_08->id_04, -1, f44);
+    actor_08->M_407BF0(actor_08->id_04, actor_08->id_04, 0x1f9, 0x26c, 0, 0);
     return 1;
 }
 #endif
@@ -174,5 +174,5 @@ void TRIBE_Action_Make_Tech::Progress_54AFA0(short* type, short* pct, int a3, in
         *pct = 100;
         return;
     }
-    *pct = ((T6290C4Unit*)actor_08)->owner_0c->tech_102c->Progress_59167D(type_40);
+    *pct = ((T6290C4Player*)actor_08->owner_0c)->tech_102c->Progress_59167D(type_40);
 }

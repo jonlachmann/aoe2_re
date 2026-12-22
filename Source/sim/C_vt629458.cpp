@@ -1,4 +1,5 @@
 #include "C_vt629458.hpp"
+#include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 
@@ -112,28 +113,7 @@ void TRIBE_Action_Gen_Wonder_Victory::Activate_54CF90(unsigned char v)
 // 6 reveals it to the others and announces 0x6C (both with the +0x40 time).
 #ifndef MATCHED_NATIVE
 #include "engine-late/C_vt62D238.hpp"
-class U54CFB0 {
-public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a(); virtual void v0b();
-    virtual void v0c(); virtual void v0d(); virtual void v0e(); virtual void v0f(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v1a(); virtual void v1b(); virtual void v1c(); virtual void Update_74();
-    virtual void v1e(); virtual void v1f(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v2a(); virtual void v2b(); virtual void v2c(); virtual void v2d(); virtual void v2e(); virtual void v2f();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
-    virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v3a(); virtual void v3b();
-    virtual void Vis_F0(void* player, int a, int b, int c);   // +0xF0
-    virtual void Unvis_F4(void* player, int a, int b, int c);   // +0xF4
-    int field_04;                 // +0x04
-    char pad_08[0x0c - 0x08];
-    RGE_Player* owner_0c;      // +0x0C
-    char pad_10[0x48 - 0x10];
-    unsigned char state_48;       // +0x48
-    char pad_49[0x21d - 0x49];
-    char b21d;                    // +0x21D
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 #include "ui/C_vt622368.hpp"   // folded: P54D120
 MATCH_FUNC(0x54CFB0)
 void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
@@ -145,8 +125,8 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++) {
             if (i != actor_08->owner_0c->player_id) {
-                ((U54CFB0*)actor_08)->Unvis_F4(players[i], 1, -1, 0);
-                ((U54CFB0*)actor_08)->Vis_F0(players[i], 0, -1, 0);
+                actor_08->Unexplore_F4(players[i], 1, -1, 0);
+                actor_08->Explore_F0(players[i], 0, -1, 0);
             }
         }
         if (!((TRIBE_World*)g_6645c4->world_41C)->field_200)
@@ -160,7 +140,7 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
         int n = g_6645c4->world_41C->player_count_48;
         for (int i = 1; i < n; i++)
             if (i != actor_08->owner_0c->player_id)
-                ((U54CFB0*)actor_08)->Vis_F0(players[i], 1, -1, 0);
+                actor_08->Explore_F0(players[i], 1, -1, 0);
         g_6645c4->Notify_40(0x6c, actor_08->owner_0c->player_id, (int)f40,
                             actor_08->id_04, 0);
         break;
@@ -176,13 +156,13 @@ void TRIBE_Action_Gen_Wonder_Victory::SetState_54CFB0(unsigned char st)
 MATCH_FUNC(0x54D120)
 char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
 {
-    U54CFB0* u = (U54CFB0*)actor_08;
+    RGE_Action_Object* u = actor_08;
     if (u->owner_0c->b_a2)
-        u->Update_74();
+        u->ZeroHp_74();
     switch (state_0c) {
     case 7:
         if (timer_2C > 0.0f) {
-            U54CFB0* v = (U54CFB0*)actor_08;
+            RGE_Action_Object* v = actor_08;
             timer_2C = timer_2C - v->owner_0c->world_8c->delta_sec_a8 * 2.0f;
             if (timer_2C < 0.0f)
                 timer_2C = 0.0f;
@@ -208,11 +188,11 @@ char TRIBE_Action_Gen_Wonder_Victory::Update_54D120()
         }
         break;
     case 6:
-        if (((U54CFB0*)actor_08)->state_48 == 2)
+        if (actor_08->object_state_48 == 2)
             SetState_4015F0(7);
         break;
     case 2:
-        if (!((U54CFB0*)actor_08)->b21d)
+        if (!((TRIBE_Building_Object*)actor_08)->field_21D)
             SetState_4015F0(6);
         break;
     }
@@ -236,7 +216,6 @@ public:
     unsigned char state_48;       // +0x48
 };
 struct L54CDE0 { char pad_00[4]; G54CDE0** items_4; int count_8; };
-class P54CDE0 { public: char pad_00[0x78]; L54CDE0* units_78; char pad_7c[0x9c - 0x7c]; int id_9c; };
 class C_vt629458_54CDE0 : public T54CC60Action {
 public:
     ~C_vt629458_54CDE0();
@@ -262,18 +241,18 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
         if (state_0c == 6) {
             for (i = 1; i < n; i++)
                 if (i != unit_08->owner_0c->player_id)
-                    ((U54CFB0*)unit_08)->Unvis_F4(players[i], 1, -1, 0);
+                    ((RGE_Action_Object*)unit_08)->Unexplore_F4(players[i], 1, -1, 0);
         }
         if (state_0c == 7) {
             for (i = 1; i < n; i++)
                 if (i != unit_08->owner_0c->player_id)
-                    ((U54CFB0*)unit_08)->Unvis_F4(players[i], 0, -1, 0);
+                    ((RGE_Action_Object*)unit_08)->Unexplore_F4(players[i], 0, -1, 0);
             if (!((TRIBE_World*)World_54CDE0())->field_200) {
                 G54CDE0* u = (G54CDE0*)unit_08;
-                P54CDE0* pl = (P54CDE0*)((U54CFB0*)u)->owner_0c;
+                RGE_Player* pl = ((RGE_Action_Object*)u)->owner_0c;
                 int found = 0;
-                G54CDE0** items = pl->units_78->items_4;
-                int cnt = pl->units_78->count_8;
+                G54CDE0** items = ((L54CDE0*)pl->list_78)->items_4;
+                int cnt = pl->list_78->count;
                 for (int j = 0; j < cnt; j++) {
                     G54CDE0* o = items[j];
                     if (o != u && o->master_08->id_10 == 0x114 && o->state_48 >= 2) {
@@ -281,13 +260,13 @@ C_vt629458_54CDE0::~C_vt629458_54CDE0()
                         break;
                     }
                 }
-                g_6645c4->Clear_422240(pl->id_9c);
+                g_6645c4->Clear_422240(pl->player_id);
                 if (found)
                     g_6645c4->SetBound_422260(unit_08->owner_0c->player_id, (int)f40);
             }
         }
         g_6645c4->Notify_40(0x6e, unit_08->owner_0c->player_id, 0,
-                            ((U54CFB0*)unit_08)->field_04, 0);
+                            ((RGE_Action_Object*)unit_08)->id_04, 0);
     }
 }
 #endif

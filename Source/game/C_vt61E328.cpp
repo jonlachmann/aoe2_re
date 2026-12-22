@@ -441,7 +441,6 @@ public:
     virtual void s4(); virtual void s5(); virtual void s6();
     virtual T435170Proj* Make_1C(void* owner, float x, float y, float z); // +0x1C
 };
-struct T435170Owner { char pad_00[0x74]; T435170Proto** protos_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
 class T435170Obj : public RGE_Combat_Object {
 public:
     bool Fire_435170(float x, float y, float z, int a4);
@@ -463,7 +462,7 @@ bool T435170Obj::Fire_435170(float x, float y, float z, int a4)
     float h = t->f38;
     float w = t->f34;
     float r = (float)sqrt((w * w) + h * h) + t->f134 + 0.5f;
-    T435170Proj* p = ((T435170Owner*)owner_0c)->protos_74[k]->Make_1C(owner_0c, px, py, pz);
+    T435170Proj* p = ((T435170Proto**)owner_0c->masters_74)[k]->Make_1C(owner_0c, px, py, pz);
     RGE_Map* map = owner_0c->world_8c->map_34;
     if (y >= 0.0f && x >= 0.0f && map->width > x && map->height > y)
         z = ((T435170Tile**)map->rows)[(int)y][(int)x].h_06;

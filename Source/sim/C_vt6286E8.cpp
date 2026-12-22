@@ -299,7 +299,7 @@ void TRIBE_Action_Loot::Activate_541440(char a)
 // report 0x203/0x261, state 2; empty-handed -> state 3).
 class RGE_Static_Object;
 class T5415A0Sites { public: RGE_Static_Object* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
-class T5415A0Player { public: char pad_00[0x78]; T5415A0Sites* sites_78; };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 #include "ui/C_vt621200.hpp"   // folded: T541250Master, T5415A0Master
 #include "sim/C_vt627094.hpp"   // folded: T5415A0Obj
 class T5415A0Move {
@@ -395,7 +395,7 @@ void TRIBE_Action_Loot::SetState_5415A0(unsigned char s)
                 site = 0x44;
                 break;
             }
-            SetTarget2_409B50((RGE_Action_Object*)((T5415A0Player*)u->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, site, u->world_x_38, u->world_y_3c, 1, 2, 0));
+            SetTarget2_409B50((RGE_Action_Object*)((T5415A0Sites*)u->owner_0c->list_78)->NearestReachable_49A6F0(0x6d, site, u->world_x_38, u->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T5415A0Move* a = new T5415A0Move(actor_08, target2_14, task_30->workRange_24, Task_542660());
                 if (!a) {

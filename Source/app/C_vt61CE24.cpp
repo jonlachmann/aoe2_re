@@ -38,7 +38,7 @@ void RGE_Action_Object::M_407B50(void* a1)
 {
     int x = (int)this->world_y_alias_3c;
     int y = (int)this->world_x_38;
-    ((T5DDB50Target*)*(void**)((char*)a1 + 0x88))->Hook_5DDB50(y, x);
+    ((VisGrid*)*(void**)((char*)a1 + 0x88))->Get_5DDB50(y, x);
 }
 #include "app/S40GetBulk.hpp"
 #include "app/S40SetBulk.hpp"
@@ -637,11 +637,7 @@ public:
     char pad_fc[0x10c - 0xfc];
     char b_10c;                   // +0x10C
 };
-struct T408370Owner {
-    char pad_00[0x70];
-    int count_70;                 // +0x70
-    T408370Master** types_74;     // +0x74
-};
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 MATCH_FUNC(0x408370)
 void RGE_Action_Object::Order_408370(void* a1, float a2, float a3, float a4, int a5, int a6)
 {
@@ -653,7 +649,7 @@ void RGE_Action_Object::Order_408370(void* a1, float a2, float a3, float a4, int
         T408370Task* first = task;
         if (((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < owner_0c->obj_count; i++) {
-                T408370Master* o = ((T408370Owner*)owner_0c)->types_74[i];
+                T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
                 if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
@@ -704,10 +700,6 @@ struct T4080A0Diplo {
     char pad_00[0x70];
     float f70;                    // +0x70
 };
-struct T4080A0Owner {
-    char pad_00[0xa8];
-    T4080A0Diplo* f_a8;           // +0xA8
-};
 struct T4080A0Task {
     char pad_00[6];
     short type_06;                // +0x06
@@ -724,7 +716,7 @@ int RGE_Action_Object::TaskType_4080A0(void* a1, float a2, float a3, float a4, f
         T4080A0Task* task = (T4080A0Task*)((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
         if (!task && ((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < owner_0c->obj_count; i++) {
-                T408370Master* o = ((T408370Owner*)owner_0c)->types_74[i];
+                T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
                 if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = (T4080A0Task*)o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
@@ -736,7 +728,7 @@ int RGE_Action_Object::TaskType_4080A0(void* a1, float a2, float a3, float a4, f
         if (task) {
             if (task->type_06 == 0x68) {
                 short c = ((RGE_Action_Object*)a1)->master_08->cls_16;
-                if ((c == 3 || c == 0x34) && ((T4080A0Owner*)owner_0c)->f_a8->f70 <= g_61c598) {
+                if ((c == 3 || c == 0x34) && ((T4080A0Diplo*)owner_0c->attrs)->f70 <= g_61c598) {
                     *a5 = 1.0f;
                     return task->type_06;
                 }
@@ -760,7 +752,7 @@ void* RGE_Action_Object::TaskMaster_408680(void* a1, float a2, float a3, float a
             return master_08;
         if (((T408370Master*)master_08)->b_10c) {
             for (int i = 0; i < owner_0c->obj_count; i++) {
-                T408370Master* o = ((T408370Owner*)owner_0c)->types_74[i];
+                T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
                 if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     if (o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0))
@@ -780,7 +772,7 @@ void* RGE_Action_Object::MakeTask_408AB0(void* a1, float a2, float a3, float a4,
     T408370Task* task = ((T408370Master*)master_08)->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, a5, 0);
     if (!task && ((T408370Master*)master_08)->b_10c) {
         for (int i = 0; i < owner_0c->obj_count; i++) {
-            T408370Master* o = ((T408370Owner*)owner_0c)->types_74[i];
+            T408370Master* o = ((T408370Master**)owner_0c->masters_74)[i];
             if (o && o->id_16 == master_08->cls_16 && o->b_04 == master_08->type
                 && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                 task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
@@ -1234,15 +1226,11 @@ void RGE_Action_Object::Save_48C860(void* fd)
 
 // 0x48CAE0 — vtable +0x40: set the graphic (null = the unit's default at
 // [+0x08]+0x18), remembering the previous one, then resync the facing.
-struct T48CAE0Unit {
-    char pad_00[0x18];
-    void* field_18;               // +0x18 default graphic
-};
 MATCH_FUNC(0x48CAE0)
 void RGE_Action_Object::SetGraphic_48CAE0(void* p)
 {
     if (!p)
-        p = ((T48CAE0Unit*)master_08)->field_18;
+        p = ((void*)(RGE_Sprite*)master_08->standing_graphic_18);
     if (sprite_10 != p) {
         old_sprite_14 = sprite_10;
         RGE_Static_Object::SetGraphic_52A380((int)p);
@@ -1751,7 +1739,6 @@ public:
     void Make_5EC5D0(void* p, int a2, int* out);
     T48DA30Zone* Get_5EC6E0(int id);
 };
-struct T48DA30Map { char pad_00[0x8eec]; T48DA30Zones* zones_8eec; };
 struct T48DA30Owner { char pad_00[0x8c]; RGE_Game_World* world_8c; };
 struct T48DA30Out { int f0; int f4; };
 class T4A83B0Finder {
@@ -1777,9 +1764,9 @@ int RGE_Action_Object::Path_48DA30(int id, int a2, int a3, int a4, int a5, void*
         RGE_Game_World* w = owner_0c->world_8c;
         void* t = ((void**)w->tbl_60)[master_08->terrain_table_6E];
         int f = w->tbl_cols_5e;
-        ((T48DA30Map*)w->map_34)->zones_8eec->Make_5EC5D0(t, f, zid);
+        ((T48DA30Zones*)w->map_34->sub_8eec)->Make_5EC5D0(t, f, zid);
     }
-    T48DA30Zone* z = ((T48DA30Map*)owner_0c->world_8c->map_34)->zones_8eec->Get_5EC6E0(*zid);
+    T48DA30Zone* z = ((T48DA30Zones*)owner_0c->world_8c->map_34->sub_8eec)->Get_5EC6E0(*zid);
     if (!z)
         return 0;
     int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
@@ -2190,9 +2177,9 @@ void* RGE_Action_Object::PathTo_48E790(int* pt, int a2, int a3)
         RGE_Game_World* w = owner_0c->world_8c;
         void* t = ((void**)w->tbl_60)[master_08->terrain_table_6E];
         int f = w->tbl_cols_5e;
-        ((T48DA30Map*)w->map_34)->zones_8eec->Make_5EC5D0(t, f, zid);
+        ((T48DA30Zones*)w->map_34->sub_8eec)->Make_5EC5D0(t, f, zid);
     }
-    T48DA30Zone* z = ((T48DA30Map*)owner_0c->world_8c->map_34)->zones_8eec->Get_5EC6E0(*zid);
+    T48DA30Zone* z = ((T48DA30Zones*)owner_0c->world_8c->map_34->sub_8eec)->Get_5EC6E0(*zid);
     int za = z->Get_5EC090((int)world_x_38, (int)world_y_alias_3c);
     if (z->Get_5EC090(pt[0], pt[1]) != za) {
         int x0 = (int)world_x_38;
@@ -2641,9 +2628,9 @@ void RGE_Action_Object::Rotate_48F6A0(float angle)
     side_FC.Normalize();
     Face_48F190(&forward_F0, (Vector3*)&g_66e3e8);
     int n;
-    T48F6A0Sub* sub = (T48F6A0Sub*)sprite_10;
-    if (sub != 0 && sub->f60 > 8)
-        n = sub->f60;
+    RGE_Sprite* sub = sprite_10;
+    if (sub != 0 && sub->count_60 > 8)
+        n = sub->count_60;
     else
         n = 8;
     if (byte_35 >= n) {
@@ -2695,9 +2682,9 @@ float RGE_Action_Object::Range_48F860(float a1, float a2, float a3, int a4)
         }
     }
     float range;
-    T48F860Sub* sub = (T48F860Sub*)sprite_10;
-    if (sub && sub->scale_64 > 0.0)
-        range = ((RGE_Master_Animated_Object*)master_08)->speed * sub->scale_64;
+    RGE_Sprite* sub = sprite_10;
+    if (sub && sub->field_64 > 0.0)
+        range = ((RGE_Master_Animated_Object*)master_08)->speed * sub->field_64;
     else
         range = ((RGE_Master_Animated_Object*)master_08)->speed;
     if (a2 > range)

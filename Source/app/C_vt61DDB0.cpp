@@ -142,7 +142,7 @@ N41AAC0* RGE_Active_Sprite_List::Rebuild_41A6F0()
     N41AAC0* old = list_4;
     list_4 = 0;
     for (N41AAC0* n = old; n; n = n->next_8)
-        Add_41A760((G41A760*)n->obj_0->id_04, n->group_4, n->obj_0->x_0c,
+        Add_41A760((RGE_Sprite*)n->obj_0->id_04, n->group_4, n->obj_0->x_0c,
                    n->obj_0->y_10, 0);
     N41AAC0* r = list_4;
     list_4 = old;
@@ -160,7 +160,7 @@ void RGE_Active_Sprite_List::M_41A740(int a1)
 // the list ordered by draw group. One cursor p for both walks (head read
 // twice); the insert walk is `while (1) { if (...) break; ... }`, unrotated.
 MATCH_FUNC(0x41A760)
-void RGE_Active_Sprite_List::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
+void RGE_Active_Sprite_List::Add_41A760(RGE_Sprite* g, unsigned char group, int a3, int a4, int a5)
 {
     if (g == 0)
         return;
@@ -182,7 +182,7 @@ void RGE_Active_Sprite_List::Add_41A760(G41A760* g, unsigned char group, int a3,
         p = p->next_8;
     }
     N41AAC0* node = (N41AAC0*)sub_5F8FF0(0xc, 1);
-    node->obj_0 = g->Make_526710((int)field_8, a5);
+    node->obj_0 = ((T41AAC0*)g->MakeSprite_526710((int)field_8, a5));
     node->obj_0->Init_04(a3, a4);
     node->group_4 = group;
     node->next_8 = *link;
@@ -387,13 +387,13 @@ char RGE_Active_Sprite_List::M_41AC30(int id)
 // (0x526430 byte, 20 when absent; 0x5267D0 int, 0 when absent). +0x04 holds a
 // guest pointer in an int field, so the bodies are guest-only.
 #ifndef MATCHED_NATIVE
-class T526430 { public: char MinType_526430(); };
+#include "sim/C_cluster_525610.hpp"   // folded: CC40Sprite, G41A760, S406830, T48F6A0Sub, T48F860Sub, T526430
 #include "sim/C_cluster_525610.hpp"
 MATCH_FUNC(0x41B000)
 unsigned char T41AAC0::M_41B000()
 {
     if (id_04)
-        return ((T526430*)id_04)->MinType_526430();
+        return ((RGE_Sprite*)id_04)->MinType_526430();
     return 20;
 }
 

@@ -950,7 +950,6 @@ class T5CA230Script { public: T5CA230Script(int fd); virtual ~T5CA230Script(); c
 class T5CA230Script2 { public: T5CA230Script2(int fd, TRIBE_World* w, T40E8D0* s); };  // 0x55A1D0
 class T5CA230Obj298 { public: T5CA230Obj298(int fd, TRIBE_World* w); char pad_00[0x30]; };   // 0x5BFD10
 struct T5CA230Map { char pad_00[0x8ecd]; unsigned char b8ecd; unsigned char b8ece; };
-struct T5CA230Player { char pad_00[0x74]; int* masters_74; };
 class T5CA230App { public: void Set9B1_421B70(int v); };
 #include "types/ui/C_cluster_4873F0.h"
 extern float g_6611fc;                    // save-game version
@@ -1060,8 +1059,8 @@ char TRIBE_World::LoadGame_5CA230(int fd, int full)
         sub_4BE980(fd, &b, 4);
         g_6645c4->SetByte_5BB200(b);
     }
-    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[83]);
-    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((T5CA230Player*)players_4c[0])->masters_74[535]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((int*)players_4c[0]->masters_74)[83]);
+    ((C_cluster_4873F0*)obj_74)->Init_4873F0(((int*)players_4c[0]->masters_74)[535]);
     return 1;
 #endif
 }
@@ -2551,11 +2550,10 @@ int TRIBE_World::GetLimit_5CE640(unsigned char kind)
 class T5CE6E0Entry { public: char pad_00[6]; short a_6; short b_8; };
 class T5CE6E0List { public: char pad_00[4]; T5CE6E0Entry** items_4; short count_8; };
 class T5CE6E0Obj { public: char pad_00[0xf8]; T5CE6E0List* list_f8; };
-class T5CE6E0Player { public: char pad_00[0x74]; T5CE6E0Obj** objs_74; };
 MATCH_FUNC(0x5CE6E0)
 int TRIBE_World::HasEntry_5CE6E0(int player, int index, unsigned char a, unsigned char b)
 {
-    T5CE6E0Obj* o = ((T5CE6E0Player*)players_4c[player])->objs_74[index];
+    T5CE6E0Obj* o = ((T5CE6E0Obj**)players_4c[player]->masters_74)[index];
     for (int i = 0; i < o->list_f8->count_8; i++) {
         T5CE6E0Entry* e = o->list_f8->items_4[i];
         if (e->a_6 == a && e->b_8 == b)

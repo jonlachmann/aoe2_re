@@ -3746,18 +3746,6 @@ struct T5E9D50Obj {
     unsigned char hp_35;         // +0x35
     void SetFacing_52C200(short v);
 };
-class T5E9D50Player {
-public:
-    virtual void slot_000(); virtual void slot_004(); virtual void slot_008();
-    virtual void slot_00c(); virtual void slot_010(); virtual void slot_014();
-    virtual void slot_018(); virtual void slot_01c(); virtual void slot_020();
-    virtual void slot_024(); virtual void slot_028(); virtual void slot_02c();
-    virtual void slot_030(); virtual void slot_034(); virtual void slot_038();
-    virtual void slot_03c(); virtual void slot_040(); virtual void slot_044();
-    virtual void slot_048(); virtual void slot_04c(); virtual void slot_050();
-    virtual void slot_054(); virtual void slot_058();
-    virtual T5E9D50Obj* Load_05c(float x, float y, float z, short a4, char a5, int a6);
-};
 MATCH_FUNC(0x5E9D50)
 void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
 {
@@ -3828,7 +3816,7 @@ void RGE_Game_World::Load_5E9D50(int fd, int a2, int ver)
             if (map[k] >= 0 && players_4c[map[k]] != 0) {
                 fixed_id_88 = id;
                 fixed_8c = 1;
-                T5E9D50Obj* o = ((T5E9D50Player*)players_4c[map[k]])->Load_05c(x, y, z, f28, f24, f20);
+                T5E9D50Obj* o = ((T5E9D50Obj*)players_4c[map[k]]->M_4AB250(x, y, z, f28, f24, f20));
                 fixed_8c = 0;
                 if (o) {
                     if (attr != -1) {

@@ -72,48 +72,8 @@ public:
 // at +0x08. The object dispatches one-argument slot +0x20 and plain slot +0x54.
 #include "ui/C_vt621F6C.hpp"   // folded: T4A05D0Node, T4A1440Node
 
-class T4A1440Obj {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08(int v);    // +0x20
-    virtual void Vt_09();
-    virtual void Vt_10();
-    virtual void Vt_11();
-    virtual void Vt_12();
-    virtual void Vt_13();
-    virtual void Vt_14();
-    virtual void Vt_15();
-    virtual void Vt_16();
-    virtual void Vt_17();
-    virtual void Vt_18();
-    virtual void Vt_19();
-    virtual void Vt_20();
-    virtual void Vt_21();         // +0x54
-};
 
 // Object at +0x40: +0x7C gate and a three-argument slot +0x24 (index 9).
-class T4A1440Field40 {
-public:
-    virtual void Vt_00();
-    virtual void Vt_01();
-    virtual void Vt_02();
-    virtual void Vt_03();
-    virtual void Vt_04();
-    virtual void Vt_05();
-    virtual void Vt_06();
-    virtual void Vt_07();
-    virtual void Vt_08();
-    virtual void Vt_09(int a1, int a2, int a3);  // +0x24
-    char pad_04[0x7c - 0x04];
-    int field_7c;                 // +0x7C
-};
 
 // Object at +0x20 with the gate word at +0x04.
 struct T4A1440Field20 {

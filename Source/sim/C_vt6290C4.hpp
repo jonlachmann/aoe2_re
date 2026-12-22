@@ -49,36 +49,7 @@ public:
     int IsHuman_48F970();
 };
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
-class T6290C4Unit {
-public:
-    virtual void u00(); virtual void u01(); virtual void u02(); virtual void u03();
-    virtual void u04(); virtual void u05(); virtual void u06(); virtual void u07();
-    virtual void u08(); virtual void u09(); virtual void u0a(); virtual void u0b();
-    virtual void u0c(); virtual void u0d(); virtual void u0e(); virtual void u0f();
-    virtual void u10(); virtual void u11(); virtual void u12(); virtual void u13();
-    virtual void u14(); virtual void u15(); virtual void u16(); virtual void u17();
-    virtual void u18(); virtual void u19(); virtual void u1a(); virtual void u1b();
-    virtual void u1c(); virtual void u1d(); virtual void u1e(); virtual void u1f();
-    virtual void u20(); virtual void u21(); virtual void u22(); virtual void u23();
-    virtual void u24(); virtual void u25(); virtual void u26(); virtual void u27();
-    virtual void u28(); virtual void u29(); virtual void u2a(); virtual void u2b();
-    virtual void u2c(); virtual void u2d(); virtual void u2e(); virtual void u2f();
-    virtual void u30(); virtual void u31(); virtual void u32(); virtual void u33();
-    virtual void u34(); virtual void u35(); virtual void u36(); virtual void u37();
-    virtual void u38(); virtual void u39(); virtual void u3a(); virtual void u3b();
-    virtual void u3c(); virtual void u3d(); virtual void u3e(); virtual void u3f();
-    virtual void u40(); virtual void u41(); virtual void u42(); virtual void u43();
-    virtual void u44(); virtual void u45(); virtual void u46(); virtual void u47();
-    virtual void u48(); virtual void u49(); virtual void u4a(); virtual void u4b();
-    virtual void u4c(); virtual void u4d(); virtual void u4e(); virtual void u4f();
-    virtual void u50(); virtual void u51(); virtual void u52(); virtual void u53();
-    virtual void u54(); virtual void u55(); virtual void u56(); virtual void u57();
-    virtual void u58(); virtual void u59(); virtual void u5a(); virtual void u5b();
-    virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
-    int id_04;                    // +0x04
-    RGE_Master_Action_Object* master_08;     // +0x08
-    T6290C4Player* owner_0c;      // +0x0C
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt6290C4_Base
 // vtable 0x6290C4 (was C_vt6290C4)

@@ -33,22 +33,17 @@ extern float g_6611fc;                // data file version
 #include "types/game/M401930.h"
 class T54C060Type { public: char pad_000[0x134]; float f134; };   // +0x134 work range (float)
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
-class T54C060Unit {
-public:
-    char pad_00[8];
-    M401930* master_08;     // +0x08
-    RGE_Player* owner_0c;      // +0x0C
-};
+#include "app/C_vt61CE24.hpp"   // folded: O416D50, T54C060Unit, T548BC0Obj, T628E24Unit, U54CFB0, U5449D0Obj, U406830, T53F670Obj, T546CC0Obj, T6290C4Unit, G62C7CCObj
 class T54BF70Action {
 public:
-    T54BF70Action(T54C060Unit* unit, int a2);
+    T54BF70Action(RGE_Action_Object* unit, int a2);
     T54BF70Action(int file, int unit, int a3);
     ~T54BF70Action();
     virtual void V0();
     void SetTarget_409AD0(void* obj);
     short code_04;                // +0x04
     short pad_06;
-    T54C060Unit* unit_08;         // +0x08
+    RGE_Action_Object* unit_08;         // +0x08
     char pad_0c[0x20 - 0x0c];
     int x_20;                     // +0x20
     int y_24;                     // +0x24
@@ -66,7 +61,7 @@ public:
 };
 class C_vt629294_54C060 : public T54BF70Action {
 public:
-    C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y, int a5);
+    C_vt629294_54C060(RGE_Action_Object* unit, void* obj, int x, int y, int a5);
     int f40;                      // +0x40
     unsigned char b44;            // +0x44
     char pad_45[3];
@@ -90,7 +85,7 @@ C_vt629294_54BF70::C_vt629294_54BF70(int file, int unit)
 }
 
 MATCH_FUNC(0x54C060)
-C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y, int a5)
+C_vt629294_54C060::C_vt629294_54C060(RGE_Action_Object* unit, void* obj, int x, int y, int a5)
     : T54BF70Action(unit, 1), f40(a5)
 {
     code_04 = 0x7d;
@@ -101,7 +96,7 @@ C_vt629294_54C060::C_vt629294_54C060(T54C060Unit* unit, void* obj, int x, int y,
     f48 = 0;
     f2c = 0;
     if (obj) {
-        short id = unit_08->master_08->id_1fa;
+        short id = ((M401930*)unit_08->master_08)->id_1fa;
         if (id != -1) {
             T54C060Type* t = ((T54C060Type**)unit_08->owner_0c->masters_74)[id];
             if (t)
@@ -124,13 +119,13 @@ C_vt629294_54C110::~C_vt629294_54C110()
 {
     RGE_Game_World* w = g_6645c4->world_41C;
     if (!w->game_state_29 && b44 == 1) {
-        T54C060Unit* u = unit_08;
-        short id = u->master_08->id_1fa;
+        RGE_Action_Object* u = unit_08;
+        short id = ((M401930*)u->master_08)->id_1fa;
         if (id != -1) {
             T54C060Type* t = ((T54C060Type**)u->owner_0c->masters_74)[id];
             if (t) {
                 b44 = 0;
-                ((RGE_Action_Object*)u)->SetType_408010((RGE_Master_Static_Object*)t);
+                u->SetType_408010((RGE_Master_Static_Object*)t);
             }
         }
     }

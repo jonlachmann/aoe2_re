@@ -109,7 +109,7 @@ void TRIBE_Action_Kidnap::Activate_53E8E0(char ok)
 #define V53E9B0_10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
 class T53E9B0Sites { public: void* NearestReachable_49A6F0(int type, int a2, float x, float y, int a5, int a6, int a7); };
-class T53E9B0Player { public: char pad_00[0x78]; T53E9B0Sites* sites_78; };
+#include "ui/C_vt622368.hpp"   // folded: P6203EC, S537C90Owner, T4080A0Owner, T435170Owner, T53E9B0Player, T5415A0Player, T542B80Player, T5A9C40Plr, T5CE6E0Player, T5E9D50Player, TAchDrawPl, Own532F10, P54CDE0, T585C50Owner, T5B5CB0Player, T5BEC70Player, T5CA230Player, T408370Owner, P416100
 class T53E9B0Move {
 public:
     T53E9B0Move(RGE_Action_Object* unit, RGE_Static_Object* target, float range, int a4);   // 0x407460 move to an object (any object)
@@ -148,7 +148,7 @@ void TRIBE_Action_Kidnap::SetState_53E9B0(unsigned char s)
     case 8:
         SetTarget_402960(0);
         if (((RGE_Static_Object*)actor_08)->attribute_type_held_4c == 0x39) {
-            SetTarget2_409B50((RGE_Action_Object*)((T53E9B0Player*)((RGE_Static_Object*)actor_08)->owner_0c)->sites_78->NearestReachable_49A6F0(0x6d, -1, actor_08->world_x_38, ((RGE_Static_Object*)actor_08)->world_y_3c, 1, 2, 0));
+            SetTarget2_409B50((RGE_Action_Object*)((T53E9B0Sites*)((RGE_Static_Object*)actor_08)->owner_0c->list_78)->NearestReachable_49A6F0(0x6d, -1, actor_08->world_x_38, ((RGE_Static_Object*)actor_08)->world_y_3c, 1, 2, 0));
             if (target2_14) {
                 T53E9B0Move* a = new T53E9B0Move(actor_08, target2_14, 0.2f, this->M_53F020());
                 if (a) {

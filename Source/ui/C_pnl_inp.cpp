@@ -910,11 +910,11 @@ void TInputPanel::SetActive_4BBCE0(int a1)
 {
     this->SetActive_4A07A0(a1);
     if (field_14c != 0 && scrollbar_148 != 0) {
-        T4BBCE0Sub* sub = scrollbar_148;
+        TPanel* sub = scrollbar_148;
         if (active_6c != 0)
-            sub->Vat_14(field_184);
+            sub->SetActive_14(field_184);
         else
-            sub->Vat_14(0);
+            sub->SetActive_14(0);
     }
 }
 
@@ -923,7 +923,7 @@ void TInputPanel::SetActive_4BBCE0(int a1)
 MATCH_FUNC(0x4BC0B0)
 int TInputPanel::Notify_4BC0B0(TPanel* who, int code, int id1, int id2)
 {
-    if (scrollbar_148 != 0 && who == (TPanel*)scrollbar_148)
+    if (scrollbar_148 != 0 && who == scrollbar_148)
     {
         switch (code)
         {
@@ -1635,7 +1635,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
     *(int*)((char*)this + 0x17c) = this->width_14;
     if (field_14c != 0 && scrollbar_148 != 0)
     {
-        scrollbar_148->Vat_14(0);
+        scrollbar_148->SetActive_14(0);
         this->field_184 = 0;
         int d0c;
         int d10;
@@ -1652,7 +1652,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
             d10 = this->y_10;
         }
         int base = *(int*)((char*)this + 0x180);
-        scrollbar_148->Vat_1c(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
+        scrollbar_148->slot_07(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
                           this->height_18);
     }
     UpdateScroll_4BBD30(1);

@@ -244,10 +244,7 @@ struct Slot55FA40 {
     GPTR(Entry55FA40) entries_28; // +28
 };
 // The grid at +0x300 (byte cells, 0xFF = empty).
-class Map55E640 {
-public:
-    char Get_5DDB50(int x, int y);
-};
+#include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 class Grid55FA40 {
 public:
     int Get_473690(int x, int y);
@@ -296,7 +293,7 @@ public:
     char pad_04[0x74 - 4];
     class Obj55FA40Type** types_74; // +74 unit types
     char pad_78[0x88 - 0x78];
-    class Map55E640* map_88; // +88 terrain map (0x5DDB50)
+    class VisGrid* map_88; // +88 terrain map (0x5DDB50)
     World55FA40* world_8c;  // +8C
     char pad_90[0x9c - 0x90];
     int id_9c;              // +9C

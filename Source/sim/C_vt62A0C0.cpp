@@ -632,13 +632,6 @@ public:
     RGE_Action_Object* Find_49A920(int type, float x, float y, int a, int b, void* self);
     RGE_Action_Object* Find_49AAD0(int type, float x, float y, int a, int b, void* self);
 };
-struct T585C50Owner {
-    char pad_00[0x78];
-    T585C50Objs* objs_78;         // +0x78
-    char pad_7c[0x9c - 0x7c];
-    int id_9c;                    // +0x9C
-    int M_48F970();
-};
 struct T585C50Load { int f0; int count_4; };
 // local view kept: the expert's unit (+0x04) is only modelled as Unit584F20, which has no
 // vptr; this call needs the +0x308 order slot and the transport fields.
@@ -655,7 +648,7 @@ int TribeCivilianUnitAIModule::Board_585C50(int a)
             return 0;
         float best = 10.0f;
         RGE_Action_Object* pick = 0;
-        RGE_Action_Object* o = ((T585C50Owner*)((RGE_Action_Object*)unit_04)->owner_0c)->objs_78->Find_49A920(
+        RGE_Action_Object* o = ((T585C50Objs*)((RGE_Action_Object*)unit_04)->owner_0c->list_78)->Find_49A920(
             0x6d, unit_04->world_x_38, ((RGE_Action_Object*)unit_04)->world_y_3c, 1, 2, unit_04);
         if (o) {
             float dx = o->world_x_38 - unit_04->world_x_38;
@@ -666,7 +659,7 @@ int TribeCivilianUnitAIModule::Board_585C50(int a)
                 pick = o;
             }
         }
-        o = ((T585C50Owner*)((RGE_Action_Object*)unit_04)->owner_0c)->objs_78->Find_49AAD0(
+        o = ((T585C50Objs*)((RGE_Action_Object*)unit_04)->owner_0c->list_78)->Find_49AAD0(
             0x34, unit_04->world_x_38, ((RGE_Action_Object*)unit_04)->world_y_3c, 1, 2, unit_04);
         if (o) {
             float dx = o->world_x_38 - unit_04->world_x_38;

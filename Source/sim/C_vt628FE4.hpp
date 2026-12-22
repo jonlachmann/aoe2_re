@@ -25,7 +25,7 @@ public:
 };
 class T628FE4Obj;
 #include "engine-late/C_vt62D238.hpp"   // folded: T628FE4World
-class T628FE4Vis { public: char Get_5DDB50(int x, int y); };
+#include "engine-late/C_visgrid.hpp"   // folded: Map55E640, S62AMap, ScoreExplore5C30C0, T5DDB50Target, T628FE4Vis, TB5Obj88, ViewVisMap
 class T628FE4List {
 public:
     T628FE4Obj* Find_49A6F0(int a1, int id, float x, float y, int a5, int a6, int a7);
@@ -42,7 +42,7 @@ public:
     char pad_04[0x78 - 0x04];
     T628FE4List* objects_78;      // +0x78
     char pad_7c[0x88 - 0x7c];
-    T628FE4Vis* vis_88;           // +0x88
+    VisGrid* vis_88;           // +0x88
     RGE_Game_World* world_8c;       // +0x8C
     char pad_90[0x9c - 0x90];
     int f9c;                      // +0x9C

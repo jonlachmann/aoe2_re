@@ -1672,7 +1672,6 @@ extern unsigned int g_62096c;
 class T416E90 { public: void M_416E90(int ms); };
 // Unit view for the float-returning slot +0x118 (RGE_Action_Object declares double).
 #include "sim/C_vt627094.hpp"   // folded: T472970Unit, TUGNear_46FE80, TUnitSpeed
-class T52BDA0 { public: T416E90* Get_52BDA0(); };
 
 struct TUGMaster {
     char pad_00[0x34];
@@ -3658,7 +3657,7 @@ void RGE_Unit_Group::Order_471E30(int* ids, int n, int targetId, int remove)
         int k = n;
         do {
             RGE_Action_Object* u = World()->GetObject_5EA420(*ids);
-            if (*ids != -1 && u != 0 && ((T52BDA0*)u)->Get_52BDA0() != 0) {
+            if (*ids != -1 && u != 0 && ((T416E90*)u->GetAI_52BDA0()) != 0) {
                 if (remove == 1)
                     Remove_46BE70(u->id_04);
                 u->Stop_48F830();
@@ -3666,7 +3665,7 @@ void RGE_Unit_Group::Order_471E30(int* ids, int n, int targetId, int remove)
                 if (IsResponder_46F770(u->id_04) == 1 && u->Get_48E2D0() > 1e-07f) {
                     float d = u->Dist_52B460(t);
                     int ms = (int)(d / u->Get_48E2D0()) * 1000;
-                    ((T52BDA0*)u)->Get_52BDA0()->M_416E90(ms + ms);
+                    ((T416E90*)u->GetAI_52BDA0())->M_416E90(ms + ms);
                 }
             }
             ids++;
@@ -3710,7 +3709,7 @@ void RGE_Unit_Group::Order_471F60(TFormSaved* L, int* ids, int n)
                 float d = path != 0 ? (((TUGPath*)path)->ComputeLength_4A70C0(), ((TUGPath*)path)->dist_18)
                                     : u->Dist_52B460(t);
                 int ms = (int)(d / u->Get_48E2D0()) * 1000;
-                ((T52BDA0*)u)->Get_52BDA0()->M_416E90(ms + ms);
+                ((T416E90*)u->GetAI_52BDA0())->M_416E90(ms + ms);
             }
         }
     }
