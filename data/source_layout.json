@@ -4902,7 +4902,9 @@
    "0x46A5D0",
    "0x46A650",
    "0x46A6A0"
-  ]
+  ],
+  "path": "Source/gfx/tu_46A260.cpp",
+  "path_name": "placeholder"
  },
  "TU090": {
   "kind": "game",

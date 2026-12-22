@@ -93,7 +93,7 @@ TU085  464A30-465490  medium  Source/gfx/rge_game_info.cpp  [inferred: 24 of 25 
 TU086  465490-469570  low     Source/gfx/C_cluster_465B10.cpp(27), Source/gfx/free_gfx.cpp(10), Source/gfx/C_cluster_465940.cpp(8)  [current]
 TU087  469570-469C60  low     Source/gfx/tu_469570.cpp  [placeholder]
 TU088  469C60-46A260  low     Source/gfx/tu_469C60.cpp  [placeholder]
-TU089  46A260-46A700  low     Source/gfx/C_cluster_46A700.cpp(13)  [current]
+TU089  46A260-46A700  low     Source/gfx/tu_46A260.cpp  [placeholder]
 TU090  46A700-472AA0  low     Source/gfx/C_vt620A64.cpp(106), Source/ui/C_cluster_46BF90.cpp(2), Source/ui/C_cluster_46E2D0.cpp(1), Source/gfx/C_cluster_46A700.cpp(1)  [current]
 TU091  472AA0-472EF0  low     Source/ui/C_cluster_472AA0.cpp(7), Source/ui/C_vt620B74.cpp(2), Source/ui/C_cluster_472E50.cpp(1)  [current]
 TU092  472EF0-473410  low     Source/game/thotkeytable.cpp  [inferred: 11 of 11 functions are THotkeyTable]
