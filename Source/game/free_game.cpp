@@ -835,7 +835,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     typedef void (__cdecl *L4)(int, int, int, int);
     ((L3)sub_4378C0)(g_669558, 0x64e29c, 0x64e2d0);
     ((L4)sub_4378C0)(g_669558, 0x64e264, 0x64e2d0, 0x64e280);
-    strcpy(buf, (char*)ADDR(0x64e258));
+    strcpy(buf, g_str_23_13_05_64E258);
     for (i = 0; buf[i] != 0; i++)
         if (buf[i] == ':')
             buf[i] = '0';
@@ -901,9 +901,9 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     I32(0x12a0) = 0;
     I32(0x1288) = 0;
     I32(0x1dd0) = 0;
-    strcpy((char*)this + 0x11fa, (char*)ADDR(0x64db20));
-    strcpy((char*)this + 0x10f8, (char*)ADDR(0x64db20));
-    strcpy((char*)this + 0x1179, (char*)ADDR(0x64db20));
+    strcpy((char*)this + 0x11fa, g_str_x_64DB20);
+    strcpy((char*)this + 0x10f8, g_str_x_64DB20);
+    strcpy((char*)this + 0x1179, g_str_x_64DB20);
     I32(0x0c) = 0;
     I32(0x10) = 0;
     I32(0x12d0) = 0;
@@ -928,7 +928,7 @@ S47C4Screen* S47C4Screen::Init_425750(int hwnd, unsigned char nplayers, int obj6
     I32(0x1294) = 0;
     sub_4378C0(g_669558, 0x64e240);
     for (int k = 1; k <= U16(0x12d8); k++)
-        InitPlayer_42DEC0(k, 0, (char*)ADDR(0x64db20), (char*)ADDR(0x64db20));
+        InitPlayer_42DEC0(k, 0, g_str_x_64DB20, g_str_x_64DB20);
     U8(0x1e30) = 0;
     I32(0x1e34) = 0;
     for (i = 0; i < 8; i++)

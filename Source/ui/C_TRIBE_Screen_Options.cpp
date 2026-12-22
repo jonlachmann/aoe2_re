@@ -1,3 +1,4 @@
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "gfx/C_vt6203EC.hpp"
 #include "gfx/C_vt61FB64.hpp"
 #include "gfx/C_vt61F900.hpp"
@@ -2183,16 +2184,16 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
         if (a2 != ((int)render_area_20->Wnd_4)
-            || ((TPanelSystem*)ADDR(0x66ea48))->Get_49FFA0() == 0)
+            || g_66EA48.Get_49FFA0() == 0)
             break;
         int pt[2];
         ((TSplit*)this)->Split_4A1C10(a4, a5, pt, &ctrl, &shift);
-        if (((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970() != 0)
-            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970();
-        else if (((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0();
-        else if (((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
-            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
+        if (g_66EA48.GetCapturePanel_48F970() != 0)
+            t = (TPanel*)g_66EA48.GetCapturePanel_48F970();
+        else if (g_66EA48.Get_47D9F0() != 0)
+            t = (TPanel*)g_66EA48.Get_47D9F0();
+        else if (g_66EA48.GetFocusPanel_47DA00() != 0)
+            t = (TPanel*)g_66EA48.GetFocusPanel_47DA00();
         else
             t = this;
         switch (msg)
@@ -2215,12 +2216,12 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x100: case 0x102: case 0x104:
     {
         if (a2 != ((int)render_area_20->Wnd_4)
-            || ((TPanelSystem*)ADDR(0x66ea48))->Get_49FFA0() == 0)
+            || g_66EA48.Get_49FFA0() == 0)
             break;
-        if (((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0();
-        else if (((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
-            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
+        if (g_66EA48.Get_47D9F0() != 0)
+            t = (TPanel*)g_66EA48.Get_47D9F0();
+        else if (g_66EA48.GetFocusPanel_47DA00() != 0)
+            t = (TPanel*)g_66EA48.GetFocusPanel_47DA00();
         else
             t = this;
         if (msg != 0x100 && msg != 0x104)
@@ -2926,7 +2927,7 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
         Free_5F90B0(old);
         btn_shape_45C = 0;
     }
-    if (name != 0 && *name != 0 && sub_5FF460(name, (char*)ADDR(0x653520)) != 0)
+    if (name != 0 && *name != 0 && sub_5FF460(name, g_str_none_653520) != 0)
     {
         if (sub_5FEE50(name, '.') == 0)
             sub_5FCE14(buf, "%s.shp", name);
@@ -2936,7 +2937,7 @@ void TEasy_Panel::LoadButtonShape_4A3A50(char* name, int id)
     }
     else if (id != -1)
     {
-        btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape((char*)ADDR(0x662be0), id);
+        btn_shape_45C = (T4A3A50Shape*)(int)new T4A3A50Shape(g_str_empty_662BE0, id);
     }
     if (btn_shape_45C != 0 && btn_shape_45C->field_14 == 0)
     {
@@ -3543,13 +3544,13 @@ int TPanel::Forward_4A1BE0(TPanel* who, int code, int id1, int id2)
 MATCH_FUNC(0x4A1C70)
 int TPanel::CaptureMouse_4A1C70()
 {
-    if (((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970()
-        && ((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970() != (int)this)
+    if (g_66EA48.GetCapturePanel_48F970()
+        && g_66EA48.GetCapturePanel_48F970() != (int)this)
         return 0;
-    if (((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970() == (int)this)
+    if (g_66EA48.GetCapturePanel_48F970() == (int)this)
         return 1;
     SetCapture(render_area_20->Wnd_4);
-    ((TPanelSystem*)ADDR(0x66ea48))->SetCapturePanel_5BE8D0((int)this);
+    g_66EA48.SetCapturePanel_5BE8D0((int)this);
     mouse_captured_68 = 1;
     return 1;
 }

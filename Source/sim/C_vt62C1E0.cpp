@@ -1,4 +1,5 @@
 #include "C_vt62C1E0.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
 #include "sim/C_vt627428.hpp"   // downcasts of folded views
 #include "engine-late/C_vt62C9CC.hpp"
@@ -1099,21 +1100,21 @@ void TRIBE_Game::TimingStats_5B5AB0()
     unsigned long n = U_5B5AB0(0x534);
     if (n == 0)
         n = 1;
-    if (*(int*)ADDR(0x75ff48) == 0)
-        sub_5FCE14((char*)this + 0x19b8, (char*)ADDR(0x65d95c), U_5B5AB0(0x54c), U_5B5AB0(0x550),
+    if (g_75FF48 == 0)
+        sub_5FCE14((char*)this + 0x19b8, g_str_t_u_f_u_avg_r_v_u_m_u_o_u_s_65D95C, U_5B5AB0(0x54c), U_5B5AB0(0x550),
             U_5B5AB0(0x618) / n, U_5B5AB0(0x638) / n, U_5B5AB0(0x7f8) / n, U_5B5AB0(0x5b8) / n,
             U_5B5AB0(0x578) / n, U_5B5AB0(0x718) / n, U_5B5AB0(0x6d8) / n, U_5B5AB0(0x698) / n,
             U_5B5AB0(0x738) / n, U_5B5AB0(0x758) / n, U_5B5AB0(0x6f8) / n, U_5B5AB0(0x5d8) / n,
             U_5B5AB0(0x778) / n);
     else
-        sub_5FCE14((char*)this + 0x19b8, (char*)ADDR(0x65d904), U_5B5AB0(0x54c), U_5B5AB0(0x550),
+        sub_5FCE14((char*)this + 0x19b8, g_str_t_u_f_u_max_r_v_u_m_u_o_u_s_65D904, U_5B5AB0(0x54c), U_5B5AB0(0x550),
             U_5B5AB0(0x630), U_5B5AB0(0x650), U_5B5AB0(0x810), U_5B5AB0(0x5d0), U_5B5AB0(0x590),
             U_5B5AB0(0x730), U_5B5AB0(0x6f0), U_5B5AB0(0x6b0), U_5B5AB0(0x750), U_5B5AB0(0x770),
             U_5B5AB0(0x710), U_5B5AB0(0x5f0), U_5B5AB0(0x790));
     n = U_5B5AB0(0x538);
     if (n == 0)
         n = 1;
-    sub_5FCE14(this->text_430, (char*)ADDR(0x65d8e4), U_5B5AB0(0x618) / n, U_5B5AB0(0x538));
+    sub_5FCE14(this->text_430, g_str_avg_view_time_u_count_u_65D8E4, U_5B5AB0(0x618) / n, U_5B5AB0(0x538));
 #endif
 }
 #undef U_5B5AB0
@@ -2461,7 +2462,7 @@ void TRIBE_Game::EndVideo_5BC7C0()
         drawSystem_68->Restore_45E930();
         drawSystem_68->Clear_45EA60();
         M_41F470();
-        *(int*)ADDR(0x6645ac) = 1;
+        g_6645AC = 1;
     }
     drawSystem_68->Clear_45E8F0();
     drawSystem_68->SetPalette_45F5C0(savedPalette_148c);
@@ -3271,7 +3272,7 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
     Set1094_421C50(2);
     Set_421C60(2);
     Set9B3_421B90(4);
-    M_421A80((char*)ADDR(0x662be0));
+    M_421A80(g_str_empty_662BE0);
 
     g_6645c4 = (TRIBE_Game*)this;
     *(void**)&this->progInfo_24 = parent;
@@ -3334,7 +3335,7 @@ RGE_Base_Game* RGE_Base_Game::M_41B760(void* parent, int flag)
     CV_U16(0x208) = 0;
     CV_I32(0x20c) = 0;
     g_61c1b4(0x105, this->installDir_210);
-    strcpy((char*)this + 0x315, (char*)ADDR(0x64d58c));
+    strcpy((char*)this + 0x315, g_str_language_dll_64D58C);
     CV_I32(0x41c) = 0;
     CV_I32(0x420) = 1;
     this->field_424 = -1;
@@ -3531,7 +3532,7 @@ CvApp_5B1190::~CvApp_5B1190()
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
 // Guest-only (guest panel list); native keeps the lifted/stub resolution.
 #ifndef MATCHED_NATIVE
-#define PANELS_5B1560 ((TPanelSystem*)ADDR(0x66ea48))
+#define PANELS_5B1560 (&g_66EA48)
 MATCH_FUNC(0x5B1560)
 void TRIBE_Game::UnregisterPanels_5B1560(int a1)
 {
@@ -3608,11 +3609,11 @@ int TRIBE_Game::SetupGame_5B17D0()
 #endif
     if (CV_I32(0x60) != 0)
         return 0;
-    sub_4BE0F0((char*)ADDR(0x65d43c), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 1);
-    sub_4BE0F0((char*)ADDR(0x65d42c), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
-    sub_4BE0F0((char*)ADDR(0x65d420), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
-    sub_4BE0F0((char*)ADDR(0x65d410), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
-    sub_4BE0F0((char*)ADDR(0x65d400), (char*)ADDR(0x65d5d8), CV_CFG() + 0x1467, 0);
+    sub_4BE0F0(g_str_sounds_drs_65D43C, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 1);
+    sub_4BE0F0(g_str_graphics_drs_65D42C, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 0);
+    sub_4BE0F0(g_str_terrain_drs_65D420, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 0);
+    sub_4BE0F0(g_str_interfac_drs_65D410, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 0);
+    sub_4BE0F0(g_str_gamedata_drs_65D400, g_str_tribe_65D5D8, CV_CFG() + 0x1467, 0);
     if (!((RGE_Base_Game*)(void*)this)->RGE_Base_Game::Setup_41BC80())
         return 0;
     for (i = 0; i < 7; i++)
@@ -3620,31 +3621,31 @@ int TRIBE_Game::SetupGame_5B17D0()
         CV_U8(0x1c68 + i) = 0;
         CV_I32(0x1c70 + i * 4) = 0;
     }
-    CV_I32(0x204) = g_61c398(0, (char*)ADDR(0x65d5bc), (char*)ADDR(0x65d5c4), 0x40000000,
+    CV_I32(0x204) = g_61c398(0, g_str_static_65D5BC, g_str_inputdisabledwindow_65D5C4, 0x40000000,
                              0, 0, 1, 1, CV_I32(0x28), 0, *(int*)(CV_CFG() + 0x410), 0);
     g_75ff44 = ICInfo_5ECE38(0x63646976, 0x30357669, info);
-    if (CV_REGCTX()->ReadInt_4BE080(1, (int)(size_t)ADDR(0x65d570)) == 1)
+    if (CV_REGCTX()->ReadInt_4BE080(1, (int)(size_t)g_str_advanced_buttons_65D570) == 1)
         CV_I32(0x1c8c) = 1;
     else
         CV_I32(0x1c8c) = 0;
-    if (CV_REGCTX()->ReadInt_4BE080(1, (int)(size_t)ADDR(0x65d558)) == 1)
+    if (CV_REGCTX()->ReadInt_4BE080(1, (int)(size_t)g_str_one_click_garrisoning_65D558) == 1)
         CV_I32(0x1c90) = 1;
     else
         CV_I32(0x1c90) = 0;
     char* s = GetStringStatic_020(0x63);
     if (s != 0 && *s == '0')
         g_65d3e4 = 0;
-    if (sub_5FCC80(CV_CFG() + 0x518, (char*)ADDR(0x65d5b4)) != 0
-        || sub_5FCC80(CV_CFG() + 0x518, (char*)ADDR(0x65d5ac)) != 0)
+    if (sub_5FCC80(CV_CFG() + 0x518, g_str_loaddb_65D5B4) != 0
+        || sub_5FCC80(CV_CFG() + 0x518, g_str_loaddb_65D5AC) != 0)
     {
         TestLoadWorld_5B5740();
         CV_I32(0x60) = 4;
         return 0;
     }
-    if (M_422180((int)(size_t)ADDR(0x64d8e8)))
+    if (M_422180((int)(size_t)g_str_lobby_64D8E8))
     {
-        new T51D140((int)(size_t)ADDR(0x64d90c), 0x4bf, (int)(size_t)ADDR(0x6547ac), 0xc383, 0);
-        ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d90c), 0);
+        new T51D140((int)(size_t)g_str_status_screen_64D90C, 0x4bf, (int)(size_t)g_str_scr1_6547AC, 0xc383, 0);
+        g_66EA48.SetCurrentPanel_49F770(g_str_status_screen_64D90C, 0);
         r = ((T42DBC0*)CV_PTR(0x1b0))->CheckLobbyLaunch_42DBC0();
         if (r == -1)
         {
@@ -3652,8 +3653,8 @@ int TRIBE_Game::SetupGame_5B17D0()
             if (p == 0 || p->field_dc != 0)
                 return 0;
             ((S4FFE00*)p)->SetTextId_4FFE00(0x96a);
-            ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
-            ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+            g_66EA48.SetCurrentPanel_49F770(g_str_main_error_screen_6547B4, 0);
+            g_66EA48.DestroyPanel_49F960(g_str_status_screen_64D90C);
         }
         else if (r != 1)
         {
@@ -3700,7 +3701,7 @@ int TRIBE_Game::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((TPanelSystem*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)g_66EA48.FindPanel_49F630(g_str_main_menu_652338);
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3711,7 +3712,7 @@ int TRIBE_Game::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((TPanelSystem*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)g_66EA48.FindPanel_49F630(g_str_main_menu_652338);
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3722,13 +3723,13 @@ int TRIBE_Game::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((TPanelSystem*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)g_66EA48.FindPanel_49F630(g_str_main_menu_652338);
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
         }
         else if (*(int*)(CV_CFG() + 0x890) == 0)
-            StartMovie_5B4590(0, (char*)ADDR(0x65d5a4));
+            StartMovie_5B4590(0, g_str_mslogo_65D5A4);
         else if (!OpenEditor_5B50D0(0))
             return 0;
     }
@@ -3782,19 +3783,19 @@ int TRIBE_Game::CmdLine_5B1D40()
     buf[0xff] = 0;
     CharUpperA(buf);
     sub_41B700(buf, dec, 0x200);
-    if (sub_5FCC80(dec, (char*)ADDR(0x65d60c)))
+    if (sub_5FCC80(dec, g_str_a_m_tamhx_j_1_am_jm_65D60C))
     {
-        sub_5FCE14(name, (char*)ADDR(0x65d5fc), 'c', ':', '\\', *(int*)ADDR(0x661200), 'i', 'd');
-        void* f = sub_5FCE01_fopen(name, (char*)ADDR(0x64d5a8));
+        sub_5FCE14(name, g_str_c_c_c_d_c_c_65D5FC, 'c', ':', '\\', *(int*)g_str_l_661200, 'i', 'd');
+        void* f = sub_5FCE01_fopen(name, g_str_w_64D5A8);
         if (f != 0)
         {
             sub_6001EB(10, f);
             sub_5FCD00(f);
         }
     }
-    if (sub_5FCC80(buf, (char*)ADDR(0x65d5ec)))
+    if (sub_5FCC80(buf, g_str_noterrainsound_65D5EC))
         g_75ff18 = 1;
-    char* p = sub_5FCC80(dec, (char*)ADDR(0x65d5e0));
+    char* p = sub_5FCC80(dec, g_str_l_c_l_65D5E0);
     if (p != 0)
     {
         while (*p != '=')
@@ -3860,16 +3861,16 @@ int TRIBE_Game::Idle_5BB2D0()
             int cfg = g_664520 != 0 ? *(int*)(g_664520 + 1404 * 4) : 0;
             if (cfg != 0 && *(int*)(cfg + 380) == 0)
                 Hook_5F8F60(2032);
-            ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)*(int*)ADDR(0x6504e8), 0);
-            ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)*(int*)ADDR(0x64d90c));
-            if (*(int*)ADDR(0x664538) != 0)
+            g_66EA48.SetCurrentPanel_49F770((const char*)*(int*)g_str_mp_setup_screen_6504E8, 0);
+            g_66EA48.DestroyPanel_49F960((const char*)*(int*)g_str_status_screen_64D90C);
+            if (g_low_memory_664538 != 0)
             {
-                if (((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+                if (g_66EA48.GetCurrentPanel_49F620() != 0)
                 {
                     char* v3 = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetStringStatic_41C900((int)(size_t)this);
                     MessageBox_4A5D40((int)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
                 }
-                *(int*)ADDR(0x664538) = 0;
+                g_low_memory_664538 = 0;
             }
         }
     }
@@ -3890,35 +3891,35 @@ int TRIBE_Game::Idle_5BB2D0()
                 {
                     Hook_5B9DF0(this);
                 }
-                else if ((int)cv_61c3c8() - *(int*)ADDR(0x75ff50) >= 0x1f4)
+                else if ((int)cv_61c3c8() - g_75FF50 >= 0x1f4)
                 {
                     char v17[2304];
                     ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetString_41C920(
                         1108, v17, 2304);
-                    strcat(v17, (char*)ADDR(0x652d84));
+                    strcat(v17, g_str_x_652D84);
                     do
                     {
                         void* sub = *(void**)(self + 0x1b0);
                         if (v2 != ((C_cluster_42A9F0*)sub)->GetMe_42D470()
                             && IsHumanPlayer_42D610(sub, v2) != 0)
                         {
-                            strcat(v17, (char*)ADDR(0x652d84));
+                            strcat(v17, g_str_x_652D84);
                             strcat(v17, PlayerLabel_425530(sub, v2));
                         }
                         ++v2;
                     } while (v2 < 9);
-                    void* v7 = FindPanel_49F630(*(int*)ADDR(0x655084));
+                    void* v7 = FindPanel_49F630(*(int*)g_str_multiplayer_wait_screen_655084);
                     if (v7 != 0)
                         ((S4FFDE0*)v7)->SetText_4FFDE0((int)(size_t)v17);
-                    *(int*)ADDR(0x75ff50) = (int)cv_61c3c8();
+                    g_75FF50 = (int)cv_61c3c8();
                 }
             }
             else if ((v6 == 4 || v6 == 6 || v6 == 5)
-                     && *(int*)ADDR(0x6645b4) == 0)
+                     && g_6645B4 == 0)
             {
-                if (*(unsigned char*)ADDR(0x75ff35) != 0)
+                if (g_75ff35 != 0)
                 {
-                    *(unsigned char*)ADDR(0x75ff35) = 0;
+                    g_75ff35 = 0;
                     int base = g_664520;
                     if (base != 0 && ((S42D490*)base)->IsHost_42D490() != 0)
                     {
@@ -4011,14 +4012,14 @@ int TRIBE_Game::Idle_5BB2D0()
                 if (p != 0 && p->field_dc == 0)
                 {
                     ((S4FFE00*)p)->SetTextId_4FFE00(0x3338);
-                    ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
-                    ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+                    g_66EA48.SetCurrentPanel_49F770(g_str_main_error_screen_6547B4, 0);
+                    g_66EA48.DestroyPanel_49F960(g_str_status_screen_64D90C);
                 }
             }
             else
             {
-                ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6504e8), 0);
-                ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+                g_66EA48.SetCurrentPanel_49F770(g_str_mp_setup_screen_6504E8, 0);
+                g_66EA48.DestroyPanel_49F960(g_str_status_screen_64D90C);
                 if (g_664538 != 0)
                 {
                     T4A5D40* scr = (T4A5D40*)PANELS_5BB->GetCurrentPanel_49F620();
@@ -4048,9 +4049,9 @@ int TRIBE_Game::Idle_5BB2D0()
         {
             char reply[100];
             SendMessageA(videoWnd_1460, 0x46a, 100, (int)reply);
-            if (reply[0] == 0 || strcmp(reply, (char*)ADDR(0x65d8bc)) == 0)
+            if (reply[0] == 0 || strcmp(reply, g_str_stopped_65D8BC) == 0)
                 Hook_5B4B10(1);
-            else if (field_146c == 0 && strcmp(reply, (char*)ADDR(0x65dbc8)) == 0)
+            else if (field_146c == 0 && strcmp(reply, g_str_paused_65DBC8) == 0)
             {
                 SendMessageA(videoWnd_1460, 0x855, 0, 0);
                 pollStamp_1470 = timeGetTime();
@@ -4067,17 +4068,17 @@ int TRIBE_Game::Idle_5BB2D0()
         {
             char text[2304];
             GetString_41C920(0x454, text, 0x900);
-            strcat(text, (char*)ADDR(0x652d84));
+            strcat(text, g_str_x_652D84);
             do
             {
                 if (i != MENU_5BB->Get_42D470() && MENU_5BB->IsHumanPlayer_42D610(i) != 0)
                 {
-                    strcat(text, (char*)ADDR(0x652d84));
+                    strcat(text, g_str_x_652D84);
                     strcat(text, MENU_5BB->PlayerLabel_425530(i));
                 }
                 i++;
             } while (i < 9);
-            T5BB_Text* t = (T5BB_Text*)PANELS_5BB->FindPanel_49F630((char*)ADDR(0x655084));
+            T5BB_Text* t = (T5BB_Text*)PANELS_5BB->FindPanel_49F630(g_str_multiplayer_wait_screen_655084);
             if (t != 0)
                 t->SetText_4FFDE0(text);
             g_75ff50 = timeGetTime();
@@ -4221,7 +4222,7 @@ CvApp_5B0EC0::CvApp_5B0EC0(void* parent, int flag) : CvAppBase(parent, 0)
     self->M_5BAD80(1);
     self->M_5BAEC0(2);
     self->SetInt_5BAD60(0);
-    self->M_5BAEE0((char*)ADDR(0x662be0));
+    self->M_5BAEE0(g_str_empty_662BE0);
     self->SetInt_5BAF20(1);
     self->SetInt_5BAF40(1);
     self->Set_5BAF70(1, 1);
@@ -4449,7 +4450,7 @@ public:
 };
 class T5B4590Reg { public: char* M_4BE010(int a1, char* name); };   // [this+0x1D4]
 class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1); };   // [this+0x68]
-#define PANELS_5B4590 ((TPanelSystem*)ADDR(0x66ea48))
+#define PANELS_5B4590 (&g_66EA48)
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
 
 MATCH_FUNC(0x5B4590)
@@ -4606,7 +4607,7 @@ class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void PlayMusic_4D39
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int a4); };
-#define PANELS_5B4B10 ((TPanelSystem*)ADDR(0x66ea48))
+#define PANELS_5B4B10 (&g_66EA48)
 
 MATCH_FUNC(0x5B4B10)
 void TRIBE_Game::Hook_5B4B10(int a1)
@@ -4639,7 +4640,7 @@ void TRIBE_Game::Hook_5B4B10(int a1)
         if (Get_5B4560() == 8 && Get_5B4580() == 1 && g_75ff40 == 0)
         {
             g_75ff40 = 1;
-            StartMovie_5B4590(3, (char*)ADDR(0x662be0));
+            StartMovie_5B4590(3, g_str_empty_662BE0);
             return;
         }
         if (Get_5BCA00() == 4)
@@ -4797,8 +4798,8 @@ public:
     T5B50D0List(char* a1, int a2, int a3, int a4);
 };
 class T5B50D0Save : public T5B50D0Screen { public: char pad_e0[0x838 - 0xe0]; T5B50D0Save(); };      // 0x4D53F0
-#define PANELS_5B50D0 ((TPanelSystem*)ADDR(0x66ea48))
-#define PANELREM_5B50D0 ((TPanelSystem*)ADDR(0x66ea48))
+#define PANELS_5B50D0 (&g_66EA48)
+#define PANELREM_5B50D0 (&g_66EA48)
 
 MATCH_FUNC(0x5B50D0)
 int TRIBE_Game::OpenEditor_5B50D0(int a1)
@@ -5505,7 +5506,7 @@ int TRIBE_Game::LaunchGame_5B88C0(int a1)
     {
         if (!Ptr9A9_4217A0())
             return 0;
-        ((Fn5B88C0Sprintf)sub_5FCE14)(file, (char*)ADDR(0x654adc), Ptr9A9_4217A0());
+        ((Fn5B88C0Sprintf)sub_5FCE14)(file, g_str_s_scn_654ADC, Ptr9A9_4217A0());
         setup.file = file;
     }
     else
@@ -6887,33 +6888,33 @@ void __cdecl sub_5BD510()
 MATCH_FUNC(0x5C9B90)
 void T5BB_Scene::RegisterAnims_5C9B90()
 {
-    sub_4BE650(0x62696e61, 0xea61, (char*)ADDR(0x65e1b4));
-    sub_4BE650(0x62696e61, 0xea62, (char*)ADDR(0x65e190));
-    sub_4BE650(0x62696e61, 0xea63, (char*)ADDR(0x65e170));
-    sub_4BE650(0x62696e61, 0xea64, (char*)ADDR(0x65e150));
-    sub_4BE650(0x62696e61, 0xea65, (char*)ADDR(0x65e130));
-    sub_4BE650(0x62696e61, 0xea66, (char*)ADDR(0x65e110));
-    sub_4BE650(0x62696e61, 0xea67, (char*)ADDR(0x65e0ec));
-    sub_4BE650(0x62696e61, 0xea68, (char*)ADDR(0x65e0c4));
-    sub_4BE650(0x62696e61, 0xea69, (char*)ADDR(0x65e0a0));
-    sub_4BE650(0x62696e61, 0xea6a, (char*)ADDR(0x65e07c));
-    sub_4BE650(0x62696e61, 0xea6b, (char*)ADDR(0x65e058));
-    sub_4BE650(0x62696e61, 0xea6c, (char*)ADDR(0x65e038));
-    sub_4BE650(0x62696e61, 0xea6d, (char*)ADDR(0x65e014));
-    sub_4BE650(0x62696e61, 0xea6e, (char*)ADDR(0x65dff4));
-    sub_4BE650(0x62696e61, 0xea6f, (char*)ADDR(0x65dfd4));
-    sub_4BE650(0x62696e61, 0xea70, (char*)ADDR(0x65dfb4));
-    sub_4BE650(0x62696e61, 0xea71, (char*)ADDR(0x65df94));
-    sub_4BE650(0x62696e61, 0xea72, (char*)ADDR(0x65df70));
-    sub_4BE650(0x62696e61, 0xea73, (char*)ADDR(0x65df50));
-    sub_4BE650(0x62696e61, 0xea74, (char*)ADDR(0x65df2c));
-    sub_4BE650(0x62696e61, 0xea75, (char*)ADDR(0x65df0c));
-    sub_4BE650(0x62696e61, 0xea76, (char*)ADDR(0x65dee8));
-    sub_4BE650(0x62696e61, 0xea77, (char*)ADDR(0x65dec4));
-    sub_4BE650(0x62696e61, 0xea78, (char*)ADDR(0x65de9c));
-    sub_4BE650(0x62696e61, 0xea79, (char*)ADDR(0x65de80));
-    sub_4BE650(0x62696e61, 0xea7a, (char*)ADDR(0x65de64));
-    sub_4BE650(0x62696e61, 0xea7b, (char*)ADDR(0x65de40));
+    sub_4BE650(0x62696e61, 0xea61, g_str_data_load_ai_petersen_rules_65E1B4);
+    sub_4BE650(0x62696e61, 0xea62, g_str_data_load_petersen_deathmatc_65E190);
+    sub_4BE650(0x62696e61, 0xea63, g_str_data_load_petersen_upgrades_65E170);
+    sub_4BE650(0x62696e61, 0xea64, g_str_data_load_petersen_fishboat_65E150);
+    sub_4BE650(0x62696e61, 0xea65, g_str_data_load_petersen_dip_liar_65E130);
+    sub_4BE650(0x62696e61, 0xea66, g_str_data_load_petersen_warboat_p_65E110);
+    sub_4BE650(0x62696e61, 0xea67, g_str_data_load_petersen_supplemen_65E0EC);
+    sub_4BE650(0x62696e61, 0xea68, g_str_data_load_petersen_difficult_65E0C4);
+    sub_4BE650(0x62696e61, 0xea69, g_str_data_load_petersen_full_tech_65E0A0);
+    sub_4BE650(0x62696e61, 0xea6a, g_str_data_load_petersen_map_loads_65E07C);
+    sub_4BE650(0x62696e61, 0xea6b, g_str_data_load_petersen_civ_loads_65E058);
+    sub_4BE650(0x62696e61, 0xea6c, g_str_data_load_petersen_tower_per_65E038);
+    sub_4BE650(0x62696e61, 0xea6d, g_str_data_load_petersen_diplomacy_65E014);
+    sub_4BE650(0x62696e61, 0xea6e, g_str_data_load_petersen_castle_pe_65DFF4);
+    sub_4BE650(0x62696e61, 0xea6f, g_str_data_load_petersen_resign_pe_65DFD4);
+    sub_4BE650(0x62696e61, 0xea70, g_str_data_load_petersen_wonder_pe_65DFB4);
+    sub_4BE650(0x62696e61, 0xea71, g_str_data_load_petersen_market_pe_65DF94);
+    sub_4BE650(0x62696e61, 0xea72, g_str_data_load_petersen_dip_boome_65DF70);
+    sub_4BE650(0x62696e61, 0xea73, g_str_data_load_petersen_gather_pe_65DF50);
+    sub_4BE650(0x62696e61, 0xea74, g_str_data_load_petersen_dip_feede_65DF2C);
+    sub_4BE650(0x62696e61, 0xea75, g_str_data_load_petersen_groups_pe_65DF0C);
+    sub_4BE650(0x62696e61, 0xea76, g_str_data_load_petersen_dip_insul_65DEE8);
+    sub_4BE650(0x62696e61, 0xea77, g_str_data_load_petersen_dip_bully_65DEC4);
+    sub_4BE650(0x62696e61, 0xea78, g_str_data_load_petersen_warboat_i_65DE9C);
+    sub_4BE650(0x62696e61, 0xea79, g_str_data_load_petersen_rush_per_65DE80);
+    sub_4BE650(0x62696e61, 0xea7a, g_str_data_load_randomgame_per_65DE64);
+    sub_4BE650(0x62696e61, 0xea7b, g_str_data_load_petersen_constants_65DE40);
 }
 
 // 0x5C9DC0 — scene 0x41C hook helper: reset the 0x556D50 dynamic state, run

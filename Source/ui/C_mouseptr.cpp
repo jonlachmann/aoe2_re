@@ -1,4 +1,5 @@
 #include "C_mouseptr.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 // Row selectors 0x48B3C0/0x48B420 (bodies below on this S48B3C0 view of
@@ -160,7 +161,7 @@ int TMousePointer::Setup_48A6F0(int enable, TMousePtrSys* sys, char* name, int i
     primary_130 = sys->inner_0->field_1c;
     primaryArea_c = sys->inner_0->field_10;
     SetCursor(0);
-    sub_5FCE14(buf, (char*)ADDR(0x653204), name);
+    sub_5FCE14(buf, g_str_s_slp_653204, name);
     entry_64 = new TShape(buf, id);
     if (entry_64 == 0 || entry_64->valid_14 == 0)
         return 0;
@@ -234,7 +235,7 @@ int TMousePointer::LoadCursors_48A8C0(char* name, int id, int keep)
         delete entry_64;
     if (keep == 0) {
         id_25c = id;
-        sub_5FCE14(name_158, (char*)ADDR(0x653204), name);
+        sub_5FCE14(name_158, g_str_s_slp_653204, name);
     }
     entry_64 = new TShape(name_158, id_25c);
     if (entry_64 == 0 || entry_64->valid_14 == 0)
@@ -270,11 +271,11 @@ int TMousePointer::LoadCursors_48A8C0(char* name, int id, int keep)
             surf_18[i]->Fill_460180(0, 0);
             surf_18[i]->SetMode_460EC0(1, 0);
             if (i < count_10) {
-                if (surf_18[i]->Lock_45FD90((int)ADDR(0x65320c), 1)) {
+                if (surf_18[i]->Lock_45FD90((int)g_str_mouseptr_loadcursors_65320C, 1)) {
                     surf_18[i]->FillRect_461490(0, 0, width_6c, height_70, 0);
                     entry_64->Draw_51EFF0(surf_18[i], entry_64->rows_10[i].hotspot_x_18,
                                           entry_64->rows_10[i].hotspot_y_1c, i, 0);
-                    surf_18[i]->Unlock_45FE10((int)ADDR(0x65320c));
+                    surf_18[i]->Unlock_45FE10((int)g_str_mouseptr_loadcursors_65320C);
                 } else {
                     result = 0;
                 }
@@ -316,7 +317,7 @@ int TMousePointer::CreateSurfaces_48AB80()
     if (initialised_0 == 0)
         return 1;
     if (surf_8 == 0 && width_6c > 0 && height_70 > 0) {
-        surf_8 = new TDrawArea((char*)ADDR(0x653238), 0);
+        surf_8 = new TDrawArea(g_str_mouse_save_area_653238, 0);
         if (surf_8 == 0)
             return 0;
         if (surf_8->Attach_45FB60(*(int*)sys_4, width_6c, height_70, 0, 0) == 0)
@@ -325,7 +326,7 @@ int TMousePointer::CreateSurfaces_48AB80()
     if (skipPrerender_68 == 0) {
         for (int i = 0; i < count_14; i++) {
             if (surf_18[i] == 0) {
-                sub_5FCE14(buf, (char*)ADDR(0x653224), i);
+                sub_5FCE14(buf, g_str_mouse_cursor_d_653224, i);
                 surf_18[i] = new TDrawArea(buf, 0);
                 if (surf_18[i] == 0)
                     return 0;
@@ -478,11 +479,11 @@ void TMousePointer::Draw_48B000(int force)
                 }
             }
         }
-        if (skipPrerender_68 == 1 && ((TDrawArea*)sys_4)->Lock_45FD90((int)ADDR(0x653248), 1) != 0) {
+        if (skipPrerender_68 == 1 && ((TDrawArea*)sys_4)->Lock_45FD90((int)g_str_mouseptr_draw_653248, 1) != 0) {
             TShapeRow* row = &entry_64->rows_10[field_9c];
             entry_64->Draw_51EFF0((TDrawArea*)sys_4, row->hotspot_x_18 + rect_d8.left,
                                   row->hotspot_y_1c + rect_d8.top, field_9c, 0);
-            ((TDrawArea*)sys_4)->Unlock_45FE10((int)ADDR(0x653248));
+            ((TDrawArea*)sys_4)->Unlock_45FE10((int)g_str_mouseptr_draw_653248);
         }
         if (skipPrerender_68 == 0) {
             surf_18[field_9c]->SetMode_460EC0(1, 0);
@@ -645,7 +646,7 @@ void TMousePointer::Poll_48B5B0()
     unsigned long now = timeGetTime();
     if (field_264 != 0 && now - field_260 > 0x32) {
         field_260 = now;
-        (*(TCommunications_Handler**)ADDR(0x664520))->M_433320();
+        g_664520->M_433320();
     }
     if (enabled_134 == 0 || initialised_0 == 0 || hotRectOn_144 == 0 || hotRectActive_148 == 0
         || now - lastDraw_150 < 0x22)
@@ -702,11 +703,11 @@ void TMousePointer::Poll_48B5B0()
                 return;
             }
         }
-        if (skipPrerender_68 == 1 && primaryArea_c->Lock_45FD90((int)ADDR(0x653258), 1) != 0) {
+        if (skipPrerender_68 == 1 && primaryArea_c->Lock_45FD90((int)g_str_mouseptr_poll_653258, 1) != 0) {
             TShapeRow* row = &entry_64->rows_10[field_9c];
             entry_64->Draw_51EFF0(primaryArea_c, row->hotspot_x_18 + rect_d8.left,
                                   row->hotspot_y_1c + rect_d8.top, field_9c, 0);
-            primaryArea_c->Unlock_45FE10((int)ADDR(0x653258));
+            primaryArea_c->Unlock_45FE10((int)g_str_mouseptr_poll_653258);
         }
         field_a0 = field_9c;
     } else {

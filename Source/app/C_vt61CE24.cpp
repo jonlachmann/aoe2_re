@@ -425,7 +425,7 @@ void S40SetBulk::SetInt_40CBC0(int v)
 MATCH_FUNC(0x4107F0)
 InformationAIModule* InformationAIModule::Init_4107F0(int a4, int player)
 {
-    Init_411450((char*)ADDR(0x64d3bc), 0x3ed, player, a4);
+    Init_411450(g_str_infai_64D3BC, 0x3ed, player, a4);
     vtbl_00 = (void*)0x61d4e8;
     return this;
 }
@@ -454,7 +454,7 @@ AIModule* AIModule::D_411430(int flags)
 MATCH_FUNC(0x411980)
 StrategyAIModule* StrategyAIModule::Init_411980(int a4, int player)
 {
-    Init_411450((char*)ADDR(0x64d46c), 0x3f0, player, a4);
+    Init_411450(g_str_strategy_ai_64D46C, 0x3f0, player, a4);
     vtbl_00 = (void*)0x61d6c8;
     return this;
 }
@@ -475,7 +475,7 @@ void StrategyAIModule::M_4119D0()
 MATCH_FUNC(0x4119E0)
 TacticalAIModule* TacticalAIModule::Init_4119E0(int a4, int player)
 {
-    Init_411450((char*)ADDR(0x64d478), 0x3f1, player, a4);
+    Init_411450(g_str_tacai_64D478, 0x3f1, player, a4);
     vtbl_00 = (void*)0x61d704;
     return this;
 }

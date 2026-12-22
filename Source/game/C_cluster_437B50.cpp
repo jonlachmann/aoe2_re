@@ -72,7 +72,7 @@ extern G437B50 g_665390;
 MATCH_FUNC(0x437B50)
 TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 {
-    sub_4378C0_2(g_669558, (char*)ADDR(0x650ecc));
+    sub_4378C0_2(g_669558, g_str_sessions_created_650ECC);
     g_665378 = comm;
     g_66537c = (IDirectPlay4_437B50*)((V437B50Comm*)comm)->Get_42F0A0();
     g_665390 = ((S437B50Comm*)g_665378)->guid_12dc;
@@ -86,14 +86,14 @@ TSessionList* TSessionList::Init_437B50(TCommunications_Handler* comm)
 MATCH_FUNC(0x437BF0)
 void TSessionList::Log_437BF0()
 {
-    sub_4378C0_2(g_669558, (char*)ADDR(0x650ee0));
+    sub_4378C0_2(g_669558, g_str_sessions_deleted_650EE0);
 }
 
 #pragma intrinsic(memset)
 MATCH_FUNC(0x437C10)
 void TSessionList::Clear_437C10()
 {
-    sub_4378C0_2(g_669558, (char*)ADDR(0x650ef4));
+    sub_4378C0_2(g_669558, g_str_sessions_clear_650EF4);
     count_0 = 0;
     memset(rec, 0, sizeof(rec));
 }
@@ -105,7 +105,7 @@ R437B50* TSessionList::Get_437C60(int i)
     if (i < 0 || i > count_0)
         return 0;
     R437B50* r = &rec[i];
-    sub_4378C0_4(g_669558, (char*)ADDR(0x650f1c), i, (int)r);
+    sub_4378C0_4(g_669558, g_str_sessions_namereq_d_s_650F1C, i, (int)r);
     return r;
 }
 
@@ -135,14 +135,14 @@ G437B50* TSessionList::GetInst_437D00(int i)
     if (i < 0 || i > count_0)
         return 0;
     G437B50* g = &rec[i].inst_218;
-    sub_4378C0_G(g_669558, (char*)ADDR(0x650f38), *g);
+    sub_4378C0_G(g_669558, g_str_sessions_get_guid_guid_data1_650F38, *g);
     return g;
 }
 
 MATCH_FUNC(0x437D60)
 int TSessionList::Inc_437D60()
 {
-    sub_4378C0_3(g_669558, (char*)ADDR(0x650f5c), ++count_0);
+    sub_4378C0_3(g_669558, g_str_count_d_650F5C, ++count_0);
     return count_0;
 }
 
@@ -152,8 +152,8 @@ int TSessionList::Add_437D90(G437B50 inst, G437B50 app, int max, int cur,
                                  int u1, int u2, int u3, int u4)
 {
     char buf[100];
-    sub_4378C0_4(g_669558, (char*)ADDR(0x650f8c), count_0, (int)name);
-    sub_4378C0_4(g_669558, (char*)ADDR(0x650f68), max, cur);
+    sub_4378C0_4(g_669558, g_str_add_session_d_s_650F8C, count_0, (int)name);
+    sub_4378C0_4(g_669558, g_str_players_current_max_d_d_650F68, max, cur);
     rec[count_0].app_208 = app;
     rec[count_0].inst_218 = inst;
     rec[count_0].max_254 = max;
@@ -190,7 +190,7 @@ void TSessionList::Enum_437FD0(int all, int fast)
     sd.dwSize = 0x50;
     sd.guidApplication = g_665380;
     unsigned long timeout = fast ? 500 : 4000;
-    sub_4378C0_2(g_669558, (char*)ADDR(0x650fa8));
+    sub_4378C0_2(g_669558, g_str_sessions_enumerate_available_650FA8);
     unsigned long fl = 1;
     if (!all)
         fl = 0x11;
@@ -204,7 +204,7 @@ int __stdcall Cb_438080(DPSESSIONDESC2_437B50* sd, unsigned long* timeout,
 {
     if (flags & 1)
         return 0;
-    sub_4378C0_3(g_669558, (char*)ADDR(0x650fd0), (int)sd->lpszSessionName);
+    sub_4378C0_3(g_669558, g_str_session_s_650FD0, (int)sd->lpszSessionName);
     ((TSessionList*)ctx)->Add_437D90(sd->guidInstance, sd->guidApplication,
         sd->dwMaxPlayers, sd->dwCurrentPlayers, sd->lpszSessionName,
         sd->lpszPassword, sd->dwUser1, sd->dwUser2, sd->dwUser3, sd->dwUser4);

@@ -1,4 +1,5 @@
 #include "C_vt629AB0.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 
@@ -11,7 +12,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);   // write
 MATCH_FUNC(0x56C410)
 TribeResourceAIModule* TribeResourceAIModule::Init_56C410(int a1, int a2, int count, int a4, int a5, int a6)
 {
-    this->Init_411450((char*)ADDR(0x64d460), 0x3ef, a2, a1);
+    this->Init_411450(g_str_resource_ai_64D460, 0x3ef, a2, a1);
     this->ai_f0 = 0;
     this->count_f4 = count;
     this->vtbl_00 = (void*)0x629ab0;

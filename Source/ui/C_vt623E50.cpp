@@ -1,4 +1,5 @@
 #include "C_vt623E50.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 
@@ -16,7 +17,7 @@ MATCH_FUNC(0x4CD260)
 RGE_Scenario_Header* RGE_Scenario_Header::Init_4CD260(S4CGetBulk* src)
 {
     int n = 0;
-    *(int*)this = (int)ADDR(0x623e50);
+    *(int*)this = (int)g_vt_623E50;
     error_4 = 0;
     version_8 = 2;
     timestamp_c = sub_5FD3A5(0);
@@ -53,7 +54,7 @@ RGE_Scenario_Header* RGE_Scenario_Header::Load_4CD320(int fd)
     version_8 = 0;
     timestamp_c = 0;
     text_10 = 0;
-    *(int*)this = (int)ADDR(0x623e50);
+    *(int*)this = (int)g_vt_623E50;
     sub_4BE920(fd, &skip, 4);
     sub_4BE920(fd, &version_8, 4);
     if (version_8 >= 2)
@@ -78,7 +79,7 @@ MATCH_FUNC(0x4CD3E0)
 void RGE_Scenario_Header::Dtor_4CD3E0()
 {
     char* s = text_10;
-    *(int*)this = (int)ADDR(0x623e50);
+    *(int*)this = (int)g_vt_623E50;
     if (s != 0)
     {
         sub_5F90B0(s);

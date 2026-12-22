@@ -384,7 +384,7 @@ int TRIBE_Panel_Object::M_524300(int a1, int a2, int a3, int a4)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     Hook_4A1CD0();
-    int comm = *(int*)ADDR(0x6645c4);
+    int comm = (int)g_6645c4;
     comm = *(volatile int*)((char*)comm + 0x1d8);
     return 1;
 }

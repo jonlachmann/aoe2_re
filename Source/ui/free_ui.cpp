@@ -424,7 +424,7 @@ int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
         return 0;
     *a3 = 0;
     int want = a4 * 2;
-    if (want > *(int*)ADDR(0x66db70))
+    if (want > g_66DB70)
     {
         if (g_66db6c != 0)
         {
@@ -433,7 +433,7 @@ int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
         }
         if (want < 0x1060)
             want = 0x1060;
-        *(int*)ADDR(0x66db70) = want;
+        g_66DB70 = want;
         g_66db6c = (int)GlobalAlloc(0x40, want);
         if (g_66db6c == 0)
             return 0;

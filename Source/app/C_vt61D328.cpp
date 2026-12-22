@@ -1,4 +1,5 @@
 #include "C_vt61D328.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 
 
 // Scalar deleting destructor wrappers.
@@ -44,10 +45,10 @@ T_40A480::T_40A480(int a1, int a2)
     vtbl_00 = (void*)0x61d328;
     list_f0.next_6c = &list_f0;
     list_f0.prev_70 = &list_f0;
-    strcpy(name_1a8, (char*)ADDR(0x662be0));
-    strcpy(name_2a9, (char*)ADDR(0x64d100));
-    strcpy(name_3aa, (char*)ADDR(0x64d100));
-    strcpy(name_4ab, (char*)ADDR(0x64d100));
+    strcpy(name_1a8, g_str_empty_662BE0);
+    strcpy(name_2a9, g_str_none_64D100);
+    strcpy(name_3aa, g_str_none_64D100);
+    strcpy(name_4ab, g_str_none_64D100);
 }
 #endif
 

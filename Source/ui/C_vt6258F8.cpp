@@ -2680,7 +2680,7 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
     if (!slot_65(this, &reset_btn_d30, 0x2660, 0, 0x2a4, 0x34, 0x64, 0x1a, 0, 0, 0))
         return;
     M_4A6520(reset_btn_d30, 0x7647, -1);
-    if (!slot_74((int)this, (int)&info_text_a14, (int)ADDR(0x662be0), 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
+    if (!slot_74((int)this, (int)&info_text_a14, (int)g_str_empty_662BE0, 0, 0, 0x78, 0x18, 0xb, 0, 0, 1))
         return;
     info_text_a14->SetFrame_4BBBD0(0, bevel_colors_328[5]);
     info_text_a14->SetBevel_10C(1, bevel_colors_328[0], bevel_colors_328[1], bevel_colors_328[2],
@@ -3175,13 +3175,13 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
     if (g_6645c4->Get9AA_4217C0()) {
         for (i = 0; i < g_6645c4->Get9B3_4219F0(); i++) {
             if (g_6645c4->GetId_5BAF90(i) >= 0x32) {
-                sub_4378C0(g_669558, (char*)ADDR(0x654b3c));
+                sub_4378C0(g_669558, g_str_host_reset2_civ_50_654B3C);
                 g_6645c4->SetByte_5BAFA0(
                     i, g_6645c4->GetId_5BAF90(i) - 0x32);
                 ready = 1;
             }
             if (g_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
-                sub_4378C0(g_669558, (char*)ADDR(0x654b24));
+                sub_4378C0(g_669558, g_str_host_reset2_team_50_654B24);
                 g_6645c4->Set_421C30(
                     i, g_6645c4->GetIndexed9C0_421A00(i) - 0x32);
                 ready = 1;
@@ -3221,7 +3221,7 @@ int TRIBE_Screen_MP_Setup::Launch_4F8710()
             ready = 1;
         }
     }
-    g_66EA48.DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+    g_66EA48.DestroyPanel_49F960(g_str_status_screen_64D90C);
     if (g_6645c4->Get9AA_4217C0()) {
         if (g_6645c4->soundManager_90) {
             if (g_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {

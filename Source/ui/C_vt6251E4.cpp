@@ -44,7 +44,7 @@ public:
 #include "ui/C_cluster_49F630.hpp"   // the 0x66EA48 screen manager
 
 #define APP ((T4EFD70App*)g_6645c4)
-#define SCREENS ((TPanelSystem*)ADDR(0x66ea48))
+#define SCREENS (&g_66EA48)
 
 // 0x4EB4B0 — the menu's constructor ("Main Menu"). It is written as the ctor of a
 // separate address-suffixed class over the real base screen (ctor 0x4B9B30,
@@ -1380,9 +1380,9 @@ public:
 MATCH_FUNC(0x4EDC70)
 int TRIBE_Screen_Main_Menu::M_4EDC70()
 {
-    if (*(int*)ADDR(0x740694) != 0)
+    if (g_in_refresh_740694 != 0)
         return 0;
-    *(int*)ADDR(0x740694) = 1;
+    g_in_refresh_740694 = 1;
     if (field_78 != 0)
     {
         TRIBE_Game* g = g_6645c4;
@@ -1407,7 +1407,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
         if (t - clock_base_c08 > 0x1388)
             RefreshSessions_4EDD40();
     }
-    *(int*)ADDR(0x740694) = 0;
+    g_in_refresh_740694 = 0;
     return ((TPicturePanel*)this)->M_4A1160();
 }
 
@@ -2398,7 +2398,7 @@ void TRIBE_Screen_Main_Menu::SetMode_4EFD70(int mode)
         APP->field_1c->M_464FB0(8);
         APP->SetByte_5B4550(8);
         APP->Hook_421E60();
-        new T4E91A0_4E91A0(ADDR(0x662be0), 0, 0, 0);
+        new T4E91A0_4E91A0(g_str_empty_662BE0, 0, 0, 0);
         SCREENS->SetCurrentPanel_49F770("Game Mission Dialog", 0);
         SCREENS->DestroyPanel_49F960("Main Menu");
         goto done;
@@ -2712,16 +2712,16 @@ void TRIBE_Screen_Main_Menu::FillServiceList_4F0D70()
     service_list_9e8->ClearSelection_4BD5E0();
     count = ((T4F0D70Svc*)services_9f8)->Count_437950();
     sel = -1;
-    if ((*(T4F0D70Reg**)ADDR(0x66451c))->ReadString_4BE010(1, (char*)ADDR(0x654668)))
-        strcpy(name, (*(T4F0D70Reg**)ADDR(0x66451c))->ReadString_4BE010(1, (char*)ADDR(0x654668)));
+    if ((*(T4F0D70Reg**)&g_registry_66451C)->ReadString_4BE010(1, g_str_default_age_of_empires_multi_654668))
+        strcpy(name, (*(T4F0D70Reg**)&g_registry_66451C)->ReadString_4BE010(1, g_str_default_age_of_empires_multi_654668));
     else
-        strcpy(name, (char*)ADDR(0x662be0));
+        strcpy(name, g_str_empty_662BE0);
     for (int i = 0; i < count; i++)
     {
         if (((T4F0D70Svc*)services_9f8)->Valid_437A70(i) && ((T4F0D70Svc*)services_9f8)->Name_437970(i))
         {
             ((T4F0D70List*)service_list_9e8)->Add_4BCF90(((T4F0D70Svc*)services_9f8)->Name_437970(i), i, 0);
-            if (((T4F0D70Svc*)services_9f8)->Guid_4379E0(i) == *(G4F0D70*)ADDR(0x62e3b8))
+            if (((T4F0D70Svc*)services_9f8)->Guid_4379E0(i) == *(G4F0D70*)g_DPSPGUID_TCPIP_62E3B8)
             {
                 ((T4F0D70List*)service_list_9e8)->SetText_4BCFE0(0x2594, -2);
                 tcp_service_c18 = i;
@@ -3042,8 +3042,8 @@ struct Alias_4F1440 {
 // (`T6251Guid cur = NET480->field_12dc; if (cur == g_62e3b8)` with the if/else call:
 // right bytes for the compare), but that spills `this` and grows the frame by 4 (166).
 // wave 3 2026-12-21 (blk 97 -> 90): the registry/join-list strings copied into names[]/addrs[] are named
-// call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20).
-enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15, kSymPad4F1440_16, kSymPad4F1440_17, kSymPad4F1440_18, kSymPad4F1440_19 };
+// call results (`rn`, `ra`, `jn`) before the inline strcpy; SymPad 0..40 re-scanned (flat at 20). Structure pass 2: 0..19 flat at 109 / 90, 20+ worse after the TU gained globals.hpp: 16.
+enum { kSymPad4F1440_0, kSymPad4F1440_1, kSymPad4F1440_2, kSymPad4F1440_3, kSymPad4F1440_4, kSymPad4F1440_5, kSymPad4F1440_6, kSymPad4F1440_7, kSymPad4F1440_8, kSymPad4F1440_9, kSymPad4F1440_10, kSymPad4F1440_11, kSymPad4F1440_12, kSymPad4F1440_13, kSymPad4F1440_14, kSymPad4F1440_15 };
 WIP_FUNC(0x4F1440)
 int TRIBE_Screen_Main_Menu::JoinSession_4F1440()
 {

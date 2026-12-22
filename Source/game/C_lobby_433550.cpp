@@ -79,7 +79,7 @@ struct T433550Opts {
         for (i = 0; i < 15; i++)
             f0[i] = 1;
         f_f = 0; f_10 = 0; f_11 = 0;
-        strcpy(name, (char*)ADDR(0x662be0));
+        strcpy(name, g_str_empty_662BE0);
         for (i = 0; i < 16; i++)
             f116[i] = 1;
         f126 = 0; f127 = 2; f128 = 0; f157 = 3; f155 = 1; f156 = 0; f129 = 2;

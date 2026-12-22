@@ -1,4 +1,5 @@
 #include "C_vt6222D4.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "ui/C_cluster_494560.hpp"
 
@@ -36,8 +37,9 @@ RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, int a4, in
     field_ce840 = -1;
     field_ce844 = -1;
     for (int i = 0; i < 0x100; i++)
-        ((int*)ADDR(0x66f64c))[i] = (int)((float)i * *(float*)ADDR(0x6222d0)
-            * *(float*)ADDR(0x6201ec) + *(float*)ADDR(0x61c588));
+        // written 16 * 1.4142: VC6 emits the 1.4142 (0x6222D0) multiply first, as the original (check_calls)
+        g_66f64c[i] = (int)((float)i * g_flt_16_6201EC
+            * g_flt_1_4142_6222D0 + g_flt_0_5_61C588);
     return this;
 }
 

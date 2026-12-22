@@ -2,6 +2,7 @@
 // 3-slot table): slot 0 0x407B80, slot 1 is the deleting dtor 0x4CD5A0 (dtor
 // body 0x4CE010), slots 2-3 0x4237A0/0x4CEDF0.
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt623E5C.hpp"
 #include "matched_mem.h"
 
@@ -443,7 +444,7 @@ void RGE_Scenario::Reset_4CE130()
 MATCH_FUNC(0x4CE010)
 void RGE_Scenario::Dtor_4CE010()
 {
-    vtbl_00 = ADDR(0x623e5c);
+    vtbl_00 = g_vt_623E5C;
     if (sub_04) {
         sub_04->Delete(1);
         sub_04 = 0;

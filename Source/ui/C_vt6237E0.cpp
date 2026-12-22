@@ -1,6 +1,7 @@
 // RGE_RMM_Database_Module — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt6237E0.hpp"
 #include "matched_mem.h"
 
@@ -46,15 +47,15 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
     world_38 = 0;
     map_type_3c = -1;
     player_count_40 = 0;
-    f = sub_5FCE01((char*)ADDR(a4), (char*)ADDR(0x64d2b4));
+    f = sub_5FCE01((char*)ADDR(a4), g_str_r_64D2B4);
     if (f)
     {
-        ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653ab8), &map_count_5718);
+        ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_653AB8, &map_count_5718);
         if (map_count_5718 > 0)
         {
             maps_571c = (S6237E0Map*)sub_5F8FF0(map_count_5718, 0x48);
             for (i = 0; i < map_count_5718; i++)
-                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), i + maps_571c);
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, i + maps_571c);
         }
         else
             maps_571c = 0;
@@ -67,15 +68,15 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
     }
     if (map_count_5718 > 0)
     {
-        f = sub_5FCE01((char*)ADDR(a1), (char*)ADDR(0x64d2b4));
+        f = sub_5FCE01((char*)ADDR(a1), g_str_r_64D2B4);
         if (f)
         {
-            ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &n1);
+            ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &n1);
             for (a4 = 0; a4 < n1; a4++)
             {
-                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &idx);
                 S6237E0MapHdr* h = (S6237E0MapHdr*)&maps_571c[idx].pad_00[4];
-                ((Scan9_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a9c), &h->n_24, &h->f_00, &h->f_04,
+                ((Scan9_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_d_d_d_d_653A9C, &h->n_24, &h->f_00, &h->f_04,
                     &h->f_08, &h->f_0c, &h->b_10, &h->f_14, &h->b_18, &h->pct_1c);
                 if (h->n_24 > 0)
                 {
@@ -83,7 +84,7 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
                     for (int k = 0; k < h->n_24; k++)
                     {
                         S6237E0MapLand* l = h->p_28 + k;
-                        ((Scan12_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a78), &l->f_00, &t28, &l->f_08,
+                        ((Scan12_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_d_d_d_d_d_d_d_653A78, &l->f_00, &t28, &l->f_08,
                             &l->f_0c, &t2c, &t30, &l->f_14, &l->f_18, &t34, &t38,
                             &l->f_20, &l->f_24);
                         h->p_28[k].b_04 = (unsigned char)t28;
@@ -100,22 +101,22 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
             sub_5FCD00(f);
         }
         S6237E0MapTerr** pp = 0;  // first reference here: SIB order (docs/matching.md)
-        f = sub_5FCE01((char*)ADDR(a2), (char*)ADDR(0x64d2b4));
+        f = sub_5FCE01((char*)ADDR(a2), g_str_r_64D2B4);
         if (f)
         {
-            ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &n2);
+            ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &n2);
             for (a4 = 0; a4 < n2; a4++)
             {
-                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &idx);
                 TerrBlk_4C0AE0* b = (TerrBlk_4C0AE0*)&maps_571c[idx].n_30;
-                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), b);
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, b);
                 pp = &b->p;
                 if (b->n > 0)
                 {
                     b->p = (S6237E0MapTerr*)sub_5F8FF0(b->n, 0x18);
                     for (int k = 0; k < b->n; k++)
                     {
-                        ((Scan5_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a68), &(*pp)[k].f_00, &(*pp)[k].f_04,
+                        ((Scan5_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_653A68, &(*pp)[k].f_00, &(*pp)[k].f_04,
                             &(*pp)[k].f_08, &(*pp)[k].f_0c, &(*pp)[k].f_10);
                         (*pp)[k].f_14 = 0x14;
                     }
@@ -125,21 +126,21 @@ RGE_RMM_Database_Module* RGE_RMM_Database_Module::Ctor_4C0AE0(int a1, int a2, in
             }
             sub_5FCD00(f);
         }
-        f = sub_5FCE01((char*)ADDR(a3), (char*)ADDR(0x64d2b4));
+        f = sub_5FCE01((char*)ADDR(a3), g_str_r_64D2B4);
         if (f)
         {
-            ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &n3);
+            ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &n3);
             for (a4 = 0; a4 < n3; a4++)
             {
-                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), &idx);
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, &idx);
                 SpotBlk_4C0AE0* b = (SpotBlk_4C0AE0*)&maps_571c[idx].n_38;
-                ((Scan1_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x64daf4), b);
+                ((Scan1_4C0AE0)sub_5FE1FC)(f, g_str_d_64DAF4, b);
                 if (b->n > 0)
                 {
                     b->p = (S6237E0MapSpot*)sub_5F8FF0(b->n, 0x2c);
                     for (int k = 0; k < b->n; k++)
                     {
-                        ((Scan12_4C0AE0)sub_5FE1FC)(f, (char*)ADDR(0x653a78), &b->p[k].f_00, &b->p[k].f_04,
+                        ((Scan12_4C0AE0)sub_5FE1FC)(f, g_str_d_d_d_d_d_d_d_d_d_d_d_d_653A78, &b->p[k].f_00, &b->p[k].f_04,
                             &t3c, &t40, &b->p[k].f_0c, &b->p[k].f_10, &b->p[k].f_14, &b->p[k].f_18,
                             &b->p[k].f_1c, &b->p[k].f_20, &b->p[k].f_24, &b->p[k].f_28);
                         b->p[k].b_08 = (unsigned char)t3c;

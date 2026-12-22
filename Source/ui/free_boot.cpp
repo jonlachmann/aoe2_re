@@ -5,6 +5,7 @@
 // sub_5FDCD4 and calls the resolved export with the language resouce pair, then
 // releases both modules and returns the export result.
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 typedef int (__cdecl *TExport)(int, char*, char*, int);
@@ -37,11 +38,11 @@ int __cdecl sub_47B620(char* a1)
 
     TLoadLibrary loadlib = g_61c110;
 
-    int module = loadlib((char*)ADDR(0x6530B4));
+    int module = loadlib(g_str_ebueula_dll_6530B4);
     if (module == 0)
         return 0;
 
-    TExport fn = g_61c0d8(module, (char*)ADDR(0x6530AC));
+    TExport fn = g_61c0d8(module, g_str_ebueula_6530AC);
     if (fn == 0)
     {
         FreeLibrary_61C1A0(module);
@@ -62,12 +63,12 @@ int __cdecl sub_47B620(char* a1)
     int r = sub_5FDCD4(block, 0, 0x100);
     if (r == -1)
     {
-        result = fn((int)ADDR(0x653070), lang, 0, 1);
+        result = fn((int)g_str_software_microsoft_microsoft_653070, lang, 0, 1);
     }
     else
     {
         sub_5FDA2B(r);
-        result = fn((int)ADDR(0x653070), lang, block, 1);
+        result = fn((int)g_str_software_microsoft_microsoft_653070, lang, block, 1);
     }
 
     FreeLibrary_61C1A0(module);
@@ -154,26 +155,26 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
     sub_5FCA3B(g_61c3c8());
     buf = (char*)sub_5F8F60(sub_5FCA45() % 0x1000);
 
-    if (!sub_47B620((char*)ADDR(0x64d58c)))
+    if (!sub_47B620(g_str_language_dll_64D58C))
     {
         if (buf != 0)
             Free_5F90B0(buf);
         return 0;
     }
 
-    strcpy(info, (char*)ADDR(0x65305c));  // Age of Empires II
-    strcpy(info + 0x65, (char*)ADDR(0x65304c));  // version
-    sub_5FCE14(info + 0x7a, (char*)ADDR(0x64d2b8), info);  // %s
+    strcpy(info, g_str_age_of_empires_ii_65305C);  // Age of Empires II
+    strcpy(info + 0x65, g_str_00_14_14_0914_65304C);  // version
+    sub_5FCE14(info + 0x7a, g_str_s_64D2B8, info);  // %s
 
-    strcpy(info + 0xf3, (char*)ADDR(0x653040));   // tr_wrld.txt
-    strcpy(info + 0x1f8, (char*)ADDR(0x65302c));  // dataempires2.dat
-    strcpy(info + 0x418, (char*)ADDR(0x652ff4));  // registry root
+    strcpy(info + 0xf3, g_str_tr_wrld_txt_653040);   // tr_wrld.txt
+    strcpy(info + 0x1f8, g_str_data_empires2_dat_65302C);  // dataempires2.dat
+    strcpy(info + 0x418, g_str_software_microsoft_microsoft_652FF4);  // registry root
     strcpy(info + 0x518, lpCmdLine);              // command line
-    strcpy(info + 0x61c, (char*)ADDR(0x652fec));  // AppIcon
-    strcpy(info + 0x645, (char*)ADDR(0x662be0));  // ""
-    strcpy(info + 0x66e, (char*)ADDR(0x652fe4));  // palette
-    strcpy(info + 0x773, (char*)ADDR(0x652fd8));  // mcursors
-    strcpy(info + 0x2fd, (char*)ADDR(0x652fd0));  // AOE2
+    strcpy(info + 0x61c, g_str_appicon_652FEC);  // AppIcon
+    strcpy(info + 0x645, g_str_empty_662BE0);  // ""
+    strcpy(info + 0x66e, g_str_palette_652FE4);  // palette
+    strcpy(info + 0x773, g_str_mcursors_652FD8);  // mcursors
+    strcpy(info + 0x2fd, g_str_aoe2_652FD0);  // AOE2
 
     *(int*)(info + 0x404) = 0;
     *(int*)(info + 0x408) = 1;
@@ -228,22 +229,22 @@ int __stdcall sub_47AE20(int hInstance, int hPrevInstance, char* lpCmdLine, int 
     *(int*)(info + 0x928) = g_621338;
     *(int*)(info + 0x92c) = g_62133c;
 
-    strcpy(info + 0x930, (char*)ADDR(0x652fc8));  // data
-    strcpy(info + 0xf4e, (char*)ADDR(0x652fc0));  // sound
-    strcpy(info + 0x1053, (char*)ADDR(0x652fb0)); // soundterrain
-    strcpy(info + 0x1158, (char*)ADDR(0x652fa0)); // soundcampaign
-    strcpy(info + 0x1362, (char*)ADDR(0x652f90)); // soundstream
-    strcpy(info + 0x125d, (char*)ADDR(0x652f80)); // soundscenario
-    strcpy(info + 0xa35, (char*)ADDR(0x662be0));  // ""
-    strcpy(info + 0xb3a, (char*)ADDR(0x652f74));  // savegame
-    strcpy(info + 0xc3f, (char*)ADDR(0x652f64));  // savegamemulti
-    strcpy(info + 0xd44, (char*)ADDR(0x652f58));  // scenario
-    strcpy(info + 0xe49, (char*)ADDR(0x652f4c));  // campaign
-    strcpy(info + 0x1467, (char*)ADDR(0x652fc8)); // data
-    strcpy(info + 0x156c, (char*)ADDR(0x652f48)); // ai
-    strcpy(info + 0x1671, (char*)ADDR(0x652f40)); // avi
-    strcpy(info + 0x1776, (char*)ADDR(0x652f38)); // taunt
-    strcpy(info + 0x187b, (char*)ADDR(0x652f30)); // random
+    strcpy(info + 0x930, g_str_data_652FC8);  // data
+    strcpy(info + 0xf4e, g_str_sound_652FC0);  // sound
+    strcpy(info + 0x1053, g_str_sound_terrain_652FB0); // soundterrain
+    strcpy(info + 0x1158, g_str_sound_campaign_652FA0); // soundcampaign
+    strcpy(info + 0x1362, g_str_sound_stream_652F90); // soundstream
+    strcpy(info + 0x125d, g_str_sound_scenario_652F80); // soundscenario
+    strcpy(info + 0xa35, g_str_empty_662BE0);  // ""
+    strcpy(info + 0xb3a, g_str_savegame_652F74);  // savegame
+    strcpy(info + 0xc3f, g_str_savegame_multi_652F64);  // savegamemulti
+    strcpy(info + 0xd44, g_str_scenario_652F58);  // scenario
+    strcpy(info + 0xe49, g_str_campaign_652F4C);  // campaign
+    strcpy(info + 0x1467, g_str_data_652FC8); // data
+    strcpy(info + 0x156c, g_str_ai_652F48); // ai
+    strcpy(info + 0x1671, g_str_avi_652F40); // avi
+    strcpy(info + 0x1776, g_str_taunt_652F38); // taunt
+    strcpy(info + 0x187b, g_str_random_652F30); // random
 
     result = 0;
 

@@ -1,4 +1,5 @@
 #include "C_cluster_472AA0.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 MATCH_FUNC(0x472AA0)
@@ -50,17 +51,17 @@ char C_cluster_472AA0::LoadPlayer_472B20(int a1, int a2)
     if (v6 < 1)
         goto fail;
     if (v4 > 0)
-        sub_5FCE14(Buffer, (char*)ADDR(0x652d78), v4, v6);
+        sub_5FCE14(Buffer, g_str_player_d_d_652D78, v4, v6);
     else
-        sub_5FCE14(Buffer, (char*)ADDR(0x652d6c), v6);
+        sub_5FCE14(Buffer, g_str_player_d_652D6C, v6);
     sub_499C40((void**)&playerName_14, Buffer);
     v7 = playerName_14;
     if (v7 == 0)
         goto fail;
     v8 = (char*)a2;
     if (v8 == 0)
-        v8 = (char*)ADDR(0x662be0);
-    sub_5FCE14(FileName, (char*)ADDR(0x652d60), v8, v7);
+        v8 = g_str_empty_662BE0;
+    sub_5FCE14(FileName, g_str_s_s_hki_652D60, v8, v7);
     v9 = sub_4BE760((int)FileName, 0x8000);
     if (v9 > -1)
     {
@@ -122,8 +123,8 @@ char C_cluster_472AA0::Save_472CC0(int unused, char* prefix)
     if (name == 0)
         return 0;
     if (prefix == 0)
-        prefix = (char*)ADDR(0x662be0);
-    sub_5FCE14(path, (char*)ADDR(0x652d60), prefix, name);
+        prefix = g_str_empty_662BE0;
+    sub_5FCE14(path, g_str_s_s_hki_652D60, prefix, name);
     int h = sub_4BE7E0(path, 0x8301, 0x180);
     if (h >= 0) {
         Save_472D40(h);

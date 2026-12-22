@@ -2,6 +2,7 @@
 // 0x411450 plus two build lists whose sentinels are C_vt61D380 nodes
 // (+0xF4 and +0x178).
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt61D384.hpp"
 #include "C_vt61D380.hpp"
 #include "matched_mem.h"
@@ -248,7 +249,7 @@ T_40B6B0::T_40B6B0(int a1, int a2)
     vtbl_00 = (void*)0x61d384;
     list_f4.next_6c = &list_f4;
     list_f4.prev_70 = &list_f4;
-    strcpy(name_1f8, (char*)ADDR(0x662be0));
+    strcpy(name_1f8, g_str_empty_662BE0);
 }
 
 // 0x40B7D0 — load ctor (a1, fd): AI module base 0x411450 and the two empty

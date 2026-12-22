@@ -125,7 +125,7 @@ lines = ["// Generated guest-global storage from the matched objects.",
 seeded = 0
 for n in sorted(names):
     init = ""
-    m = re.search(r"g_(?:pfn_|vt_)?([0-9a-fA-F]{6,8})$", n)
+    m = re.search(r"g_(?:\w+?_)?([0-9a-fA-F]{6,8})$", n)
     if pe and m:
         va = int(m.group(1), 16)
         if va >= 0x400000:
@@ -148,7 +148,7 @@ sync += ["", "extern \"C\" void SyncGuestGlobals()", "{",
          "    if (im == 0) return;"]
 synced = 0
 for n in sorted(names):
-    m = re.search(r"g_(?:pfn_|vt_)?([0-9a-fA-F]{6,8})$", n)
+    m = re.search(r"g_(?:\w+?_)?([0-9a-fA-F]{6,8})$", n)
     if not m: continue
     va = int(m.group(1), 16)
     off = va - 0x400000

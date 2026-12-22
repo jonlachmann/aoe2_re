@@ -1,4 +1,5 @@
 #include "C_vt61D604.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
 
@@ -26,7 +27,7 @@ C_vt61D604* C_vt61D604::Init_4113A0(char* name, int id)
     if (name != 0)
         sub_5FCB40(this->name_08, name, 0x3f);
     else
-        strcpy(this->name_08, (char*)ADDR(0x662be0));
+        strcpy(this->name_08, g_str_empty_662BE0);
     return this;
 }
 
@@ -63,7 +64,7 @@ AIModule* AIModule::Init_411450(char* name, int id, int player, int a4)
     this->field_e8 = 0x32;
     this->field_ec = 0;
     this->vtbl_00 = (void*)0x61d608;
-    strcpy(this->name_50, (char*)ADDR(0x64d074));
+    strcpy(this->name_50, g_str_unknown_64D074);
     this->field_a4 = 0;
     return this;
 }
@@ -76,9 +77,9 @@ MATCH_FUNC(0x4114F0)
 void AIModule::Dtor_4114F0()
 {
     this->vtbl_00 = (void*)0x61d608;
-    if (this->field_9c != 0 && *(void**)ADDR(0x662be8) != 0) {
-        sub_5FCD00(*(void**)ADDR(0x662be8));
-        *(void**)ADDR(0x662be8) = 0;
+    if (this->field_9c != 0 && g_662BE8 != 0) {
+        sub_5FCD00(g_662BE8);
+        g_662BE8 = 0;
     }
     this->field_a0 = 0;
     this->named_04.SetVt_411420();
@@ -91,7 +92,7 @@ void AIModule::SetName_411540(int player, char* name)
     if (name != 0)
         sub_5FCB40(this->name_50, name, 0x3f);
     else
-        strcpy(this->name_50, (char*)ADDR(0x64d074));
+        strcpy(this->name_50, g_str_unknown_64D074);
 }
 
 extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
@@ -108,18 +109,18 @@ void AIModule::SetLog_4115A0(int a1)
 {
     this->field_9c = a1;
     if (a1 != 0) {
-        if (*(void**)ADDR(0x662be8) == 0) {
-            *(void**)ADDR(0x662be8) = sub_5FCE01((char*)ADDR(0x64d428), (char*)ADDR(0x64d438));
+        if (g_662BE8 == 0) {
+            g_662BE8 = sub_5FCE01(g_str_c_aoeai_txt_64D428, g_str_wa_64D438);
             int t;
             sub_5FD3A5(&t);
             char* s = sub_5FD16F(sub_5FD245(&t));
-            ((FnLog411630_3)AIModule::Log_411630)(this, (char*)ADDR(0x64d404), s);
-            ((FnLog411630_2)AIModule::Log_411630)(this, (char*)ADDR(0x662be0));
+            ((FnLog411630_3)AIModule::Log_411630)(this, g_str_common_ai_history_file_start_64D404, s);
+            ((FnLog411630_2)AIModule::Log_411630)(this, g_str_empty_662BE0);
         }
     } else {
-        if (*(void**)ADDR(0x662be8) != 0) {
-            sub_5FCD00(*(void**)ADDR(0x662be8));
-            *(void**)ADDR(0x662be8) = 0;
+        if (g_662BE8 != 0) {
+            sub_5FCD00(g_662BE8);
+            g_662BE8 = 0;
         }
     }
 }

@@ -1,4 +1,5 @@
 #include "game/S438120.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "game/C_global_66451C.hpp"
 #include "matched_mem.h"
 
@@ -99,7 +100,7 @@ char* TCommSpeedControl::Summary_4382F0()
     {
         if (g_664520->IsHumanPlayer_42D610(i))
         {
-            sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), playerFrame_1bc[i]);
+            sub_5FCE14_3(tmp_d64, g_str_d_650FDC, playerFrame_1bc[i]);
             strcat(text_564, tmp_d64);
         }
     }
@@ -107,7 +108,7 @@ char* TCommSpeedControl::Summary_4382F0()
     {
         if (g_664520->IsHumanPlayer_42D610(i))
         {
-            sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), latency_144[i]);
+            sub_5FCE14_3(tmp_d64, g_str_d_650FDC, latency_144[i]);
             strcat(text_564, tmp_d64);
         }
     }
@@ -115,15 +116,15 @@ char* TCommSpeedControl::Summary_4382F0()
     {
         if (g_664520->IsHumanPlayer_42D610(i))
         {
-            sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), playerLatency_1e4[i]);
+            sub_5FCE14_3(tmp_d64, g_str_d_650FDC, playerLatency_1e4[i]);
             strcat(text_564, tmp_d64);
         }
     }
-    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), buf_11c);
+    sub_5FCE14_3(tmp_d64, g_str_d_650FDC, buf_11c);
     strcat(text_564, tmp_d64);
-    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x650fdc), gran_12c);
+    sub_5FCE14_3(tmp_d64, g_str_d_650FDC, gran_12c);
     strcat(text_564, tmp_d64);
-    sub_5FCE14_3(tmp_d64, (char*)ADDR(0x64d2b8), ((C_global_665344*)g_664520)->Stats_4270D0());
+    sub_5FCE14_3(tmp_d64, g_str_s_64D2B8, ((C_global_665344*)g_664520)->Stats_4270D0());
     strcat(text_564, tmp_d64);
     return text_564;
 }
@@ -361,9 +362,9 @@ char* TCommSpeedControl::MeOptimalText_438A00()
     int b = OptimalGran_438C10();
     int prod = a * b;
     int q = 0x3e8 / b;
-    sub_5FCE14_6((char*)ADDR(0x6655a0), (char*)ADDR(0x650ff8),
+    sub_5FCE14_6(g_comm_optimal_text_6655A0, g_str_meoptimal_buf_d_gran_d_targe_650FF8,
                  a, b, q, prod);
-    return (char*)ADDR(0x6655a0);
+    return g_comm_optimal_text_6655A0;
 }
 
 // 0x438A40 — format the per-player timer text into the 0x6654A0 buffer:
@@ -379,9 +380,9 @@ char* TCommSpeedControl::BufText_438A40(int player)
     int elapsed = frameTimer_104->Stats_4BF130(0x32);
     int prod = a * b;
     int rem = bufLeft_124;
-    sub_5FCE14((char*)ADDR(0x6654a0), (char*)ADDR(0x65103c),
+    sub_5FCE14(g_comm_turn_text_6654A0, g_str_buf_d_d_gran_d_ms_turn_d_ms_65103C,
                rem, a, b, prod, elapsed);
-    return (char*)ADDR(0x6654a0);
+    return g_comm_turn_text_6654A0;
 }
 
 // 0x438950 — rebuild the object's leading player summary string: copy the
@@ -391,13 +392,13 @@ char* TCommSpeedControl::BufText_438A40(int player)
 MATCH_FUNC(0x438950)
 TCommSpeedControl* TCommSpeedControl::LatencyText_438950()
 {
-    strcpy((char*)this, (char*)ADDR(0x650fec));
+    strcpy((char*)this, g_str_latency_650FEC);
     int* p = &latency_144[1];
     unsigned int i = 1;
     do {
         if (comm_108->IsHumanPlayer_42D610(i)) {
             char buf[24];
-            sub_5FCE14_4(buf, (char*)ADDR(0x650fe4), i, *p);
+            sub_5FCE14_4(buf, g_str_p_d_d_650FE4, i, *p);
             strcat((char*)this, buf);
         }
         i++;
@@ -413,25 +414,25 @@ TCommSpeedControl* TCommSpeedControl::LatencyText_438950()
 MATCH_FUNC(0x438AA0)
 char* TCommSpeedControl::PlrSpeedText_438AA0()
 {
-    strcpy((char*)ADDR(0x6653a0), (char*)ADDR(0x651090));
+    strcpy(g_plr_speed_text_6653A0, g_str_plrspeed_651090);
     int i = 1;
     int* p = &playerFrame_1bc[1];
     do {
         if (comm_108->IsHumanPlayer_42D610(i)) {
             char buf[24];
             if (*p == 0) {
-                sub_5FCE14_2(buf, (char*)ADDR(0x651080));
+                sub_5FCE14_2(buf, g_str_out_of_range_651080);
             } else {
                 int other = *(int*)((char*)p + 0x28);
                 unsigned int q = 0x3e8 / (unsigned int)*p;
-                sub_5FCE14_5(buf, (char*)ADDR(0x65106c), i, q, other);
+                sub_5FCE14_5(buf, g_str_p_d_fr_d_lat_d_65106C, i, q, other);
             }
-            strcat((char*)ADDR(0x6653a0), buf);
+            strcat(g_plr_speed_text_6653A0, buf);
         }
         i++;
         p++;
     } while (i <= 9);
-    return (char*)ADDR(0x6653a0);
+    return g_plr_speed_text_6653A0;
 }
 
 // 0x438B80 — the largest accepted +0x144 value over players 1..9 divided by
@@ -562,7 +563,7 @@ int TCommSpeedControl::AdjustSpeed_438C50(int* a1, int* a2, int a3)
     }
     if (span == (unsigned int)gran_12c && v1 == (unsigned int)buf_11c)
         return 0;
-    sub_4378C0_8(g_664520->log_160c, 6, (char*)ADDR(0x65109c),
+    sub_4378C0_8(g_664520->log_160c, 6, g_str_otmsec_d_ntmsec_d_delta_d_sb_65109C,
                  pold, pnew, delta2, v1, (int)span);
     *a1 = span;
     *a2 = v1;

@@ -1,6 +1,7 @@
 // Panel system 0x66EA48 (vtable 0x621F64): constructor, list-head allocator,
 // palette cache. Class: ui/C_cluster_49F630.hpp.
 #include "C_cluster_49F630.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 // Global 0x6645C4 object viewed through its +0x20 dispatch slot (index 8).
@@ -127,7 +128,7 @@ int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
     PaletteEntry entries[256];
     if (name != 0) {
         if (sub_5FEE50(name, '.') == 0)
-            sub_5FCE14(path, (char*)ADDR(0x653518), name);
+            sub_5FCE14(path, g_str_s_pal_653518, name);
         else
             strcpy(path, name);
         sub_608887(path);

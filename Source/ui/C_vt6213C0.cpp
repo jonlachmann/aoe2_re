@@ -1949,7 +1949,7 @@ void RGE_Map::LoadTerrainShapes_480360(int* remap)
     char* name = 0;
     for (int i = 31; i >= 0; i--) {
         if (trec[i].h.enabled) {
-            sub_499BC0(&name, trec[i].h.name, (char*)ADDR(0x653158));
+            sub_499BC0(&name, trec[i].h.name, g_str_shp_653158);
             trec[i].h.shape_20 = new TShape(name, trec[i].h.slp_1c);
             if (!trec[i].h.shape_20->valid_14)
                 trec[i].h.enabled = 0;
@@ -1991,23 +1991,23 @@ void RGE_Map::LoadTerrains_480430(char* name, int* remap)
     short val;
     for (int i = 31; i >= 0; i--)
         trec[i].h.enabled = 0;
-    void* f = sub_5FCE01(name, (char*)ADDR(0x64d2b4));
+    void* f = sub_5FCE01(name, g_str_r_64D2B4);
     if (f) {
-        ((M6213Scan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &nTerr_8ea8);
+        ((M6213Scan1)sub_5FE1FC)(f, g_str_d_652E58, &nTerr_8ea8);
         for (short n = nTerr_8ea8 - 1; n >= 0; n--) {
             short sum = 0;
-            if (((M6213Scan23)sub_5FE1FC)(f, (char*)ADDR(0x653160), &idx, s1, s2, &id, &h, &f2c,
+            if (((M6213Scan23)sub_5FE1FC)(f, g_str_d_s_s_d_d_d_d_d_d_d_d_d_d_f_653160, &idx, s1, s2, &id, &h, &f2c,
                                           &u7, &a8, &a9, &a10, &snd, &a12, &a13, &f14, &f15,
                                           &a16, &a17, &a18, &a19, &a20, &a21, &a22, &cnt) != -1
                 && idx < 32 && idx >= 0) {
                 M6213TerrRec* r = &trec[idx];
                 for (int j = 0; j < 19; j++) {
-                    ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &r->elev_graphics_4e[j].a, &r->elev_graphics_4e[j].b);
+                    ((M6213Scan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &r->elev_graphics_4e[j].a, &r->elev_graphics_4e[j].b);
                     r->elev_graphics_4e[j].ofs = sum;
                     sum += r->elev_graphics_4e[j].a * r->elev_graphics_4e[j].b;
                 }
                 for (short k = 0; k < cnt; k++) {
-                    ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &idx, &val);
+                    ((M6213Scan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &idx, &val);
                     r->borders_c6[idx] = val;
                 }
                 r->blend_priority_28 = h;
@@ -2052,7 +2052,7 @@ void RGE_Map::LoadBorderShapes_480750(int* remap)
     char* name = 0;
     for (int i = 15; i >= 0; i--) {
         if (brec[i].h.enabled) {
-            sub_499BC0(&name, brec[i].h.name, (char*)ADDR(0x653158));
+            sub_499BC0(&name, brec[i].h.name, g_str_shp_653158);
             brec[i].h.shape_20 = new TShape(name, brec[i].h.slp_1c);
             if (!brec[i].h.shape_20->valid_14)
                 brec[i].h.enabled = 0;
@@ -2084,12 +2084,12 @@ void RGE_Map::LoadBorders_480820(char* name, int* remap)
     short a14, a15, a16;
     for (int i = 15; i >= 0; i--)
         brec[i].h.enabled = 0;
-    void* f = sub_5FCE01(name, (char*)ADDR(0x64d2b4));
+    void* f = sub_5FCE01(name, g_str_r_64D2B4);
     if (f) {
-        ((M6213Scan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &nBord_8eaa);
+        ((M6213Scan1)sub_5FE1FC)(f, g_str_d_652E58, &nBord_8eaa);
         for (short n = nBord_8eaa - 1; n >= 0; n--) {
             short sum = 0;
-            if (((M6213Scan16)sub_5FE1FC)(f, (char*)ADDR(0x6531b8), &idx, s1, s2, &id, &u5, &a6,
+            if (((M6213Scan16)sub_5FE1FC)(f, g_str_d_s_s_d_d_d_d_d_d_d_d_f_f_d_6531B8, &idx, s1, s2, &id, &u5, &a6,
                                           &a7, &a8, &snd, &a10, &a11, &f12, &f13,
                                           &a14, &a15, &a16) != -1
                 && idx < 16 && idx >= 0) {
@@ -2097,7 +2097,7 @@ void RGE_Map::LoadBorders_480820(char* name, int* remap)
                 for (short j = 0; j < 19; j++) {
                     M6213Frames* fr = r->frames_42[j];
                     for (short k = 0; k < 12; k++) {
-                        ((M6213Scan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &fr->a, &fr->b);
+                        ((M6213Scan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &fr->a, &fr->b);
                         fr->ofs = sum;
                         sum += fr->b * fr->a;
                         fr++;
@@ -2139,12 +2139,12 @@ typedef int (__cdecl* M6213Scan4)(void* f, char* fmt, short* a, short* b, short*
 MATCH_FUNC(0x480AD0)
 void RGE_Map::LoadTerrainObjects_480AD0(char* name)
 {
-    void* f = sub_5FCE01(name, (char*)ADDR(0x64d2b4));
+    void* f = sub_5FCE01(name, g_str_r_64D2B4);
     short n;
     short ter, obj, dens, place;
     if (f) {
-        ((M6213Scan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &n);
-        while (((M6213Scan4)sub_5FE1FC)(f, (char*)ADDR(0x6531f4), &ter, &obj, &dens, &place) != -1) {
+        ((M6213Scan1)sub_5FE1FC)(f, g_str_d_652E58, &n);
+        while (((M6213Scan4)sub_5FE1FC)(f, g_str_d_d_d_d_6531F4, &ter, &obj, &dens, &place) != -1) {
             if (trec[ter].h.enabled && trec[ter].nObj_19c < 30) {
                 n = trec[ter].nObj_19c;
                 trec[ter].objId_106[n] = obj;

@@ -1,6 +1,7 @@
 // C_cluster_498AD0 — bodies moved out of free_ui.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "ui/S498DC0.hpp"
 
@@ -63,20 +64,20 @@ TMusic_System* TMusic_System::Init_498700(char mode, int a2, int a3, int a4, int
     field_3f4 = 0;
     lookup_key_258 = -1;
     name_129 = 0;
-    ((T498700App*)g_6645c4)->field_1d4->ReadString_4BE010(0, (int)ADDR(0x64d83c));
+    ((T498700App*)g_6645c4)->field_1d4->ReadString_4BE010(0, (int)g_str_cdpath_64D83C);
     switch ((unsigned char)mode_104) {
     case 1:
         break;
     case 2:
-        sub_5FCE14(pad_00, (char*)ADDR(0x653314), g_6645c4->installDir_210,
+        sub_5FCE14(pad_00, g_str_s_s_midi_653314, g_6645c4->installDir_210,
                    ((T498700App*)g_6645c4)->field_24 + 0xf4e);
         break;
     case 3:
-        sub_5FCE14(pad_00, (char*)ADDR(0x64d854), g_6645c4->installDir_210,
+        sub_5FCE14(pad_00, g_str_s_s_64D854, g_6645c4->installDir_210,
                    ((T498700App*)g_6645c4)->field_24 + 0x1362);
         break;
     case 4:
-        sub_5FCE14(pad_00, (char*)ADDR(0x64d854), g_6645c4->installDir_210,
+        sub_5FCE14(pad_00, g_str_s_s_64D854, g_6645c4->installDir_210,
                    ((T498700App*)g_6645c4)->field_24 + 0x1362);
         break;
     default:
@@ -138,8 +139,8 @@ int TMusic_System::Open_4988E0()
         {
             int done = 0;
             while (!done) {
-                sub_5FCE14(buf, (char*)ADDR(0x653320), pad_00, track_count_248 + 1);
-                void* f = sub_5FCE01(buf, (char*)ADDR(0x64d2b4));
+                sub_5FCE14(buf, g_str_s_music_d_mid_653320, pad_00, track_count_248 + 1);
+                void* f = sub_5FCE01(buf, g_str_r_64D2B4);
                 if (f == 0)
                     done = 1;
                 else {

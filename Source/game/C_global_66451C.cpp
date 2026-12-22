@@ -1,3 +1,4 @@
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_global_66451C.hpp"
 #include "engine-late/C_vt62C9CC.hpp"
 #include "game/C_cluster_423AC0.hpp"
@@ -6449,7 +6450,7 @@ void TCommunications_Handler::M_4321B0()
         return;
     }
     SaveMultiplayerGameHeader_4322F0(0, 1);
-    ((TChatLog*)g_664524)->AddLine_422A80((char*)ADDR(0x662be0), g_6645c4->GetStringStatic_020(0x2331), -1, 0);
+    ((TChatLog*)g_664524)->AddLine_422A80(g_str_empty_662BE0, g_6645c4->GetStringStatic_020(0x2331), -1, 0);
 }
 
 typedef void (__cdecl *Log5Fn_4322F0)(int h, int lvl, const char* fmt, char* s, int v);
@@ -6577,7 +6578,7 @@ int TCommunications_Handler::FillSaveHeader_432470(S26B0SaveHdr* hdr)
     if (hdr->field_c04)
         strcpy(hdr->text_c08, g_6645c4->Ptr9A9_4217A0());
     else
-        strcpy(hdr->text_c08, (char*)ADDR(0x662be0));
+        strcpy(hdr->text_c08, g_str_empty_662BE0);
     hdr->field_dfc = g_6645c4->Get_5BB140();
     hdr->field_e00 = g_6645c4->Get_5BB150();
     hdr->field_e04 = g_6645c4->IsZero928_421770();
@@ -6826,14 +6827,14 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
             {
             case 8:
 #ifndef MATCHED_NATIVE
-                ((Log3Fn_432D70)sub_4378C0)(log_160c, 1, (char*)ADDR(0x6504f8));
+                ((Log3Fn_432D70)sub_4378C0)(log_160c, 1, g_str_host_migrating_during_pregam_6504F8);
 #endif
                 PostNotify_428460(0x17b2);
                 M_42FBD0(g_665340, 1);
                 break;
             case 4:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630((char*)ADDR(0x6504e8));
+                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
                 if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
@@ -6848,7 +6849,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
             }
             case 5:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630((char*)ADDR(0x6504e8));
+                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
                 if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
@@ -6863,7 +6864,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
             }
             case 6:
             {
-                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630((char*)ADDR(0x6504e8));
+                T4F9890* p = (T4F9890*)g_66EA48.FindPanel_49F630(g_str_mp_setup_screen_6504E8);
                 if (((int*)(S434530*)lobby_15f0)[0x17c / 4] == 1)
                 {
                     if (p)
@@ -6878,7 +6879,7 @@ int TCommunications_Handler::HandleGameMessage_432D70(void* a1, char* msg, int* 
             }
             case 7:
 #ifndef MATCHED_NATIVE
-                ((Log3Fn_432D70)sub_4378C0)(log_160c, 1, (char*)ADDR(0x6504c4));
+                ((Log3Fn_432D70)sub_4378C0)(log_160c, 1, g_str_got_startnotify_message_post_6504C4);
 #endif
                 PostToWindow_428470(0x17d2, m->arg_8);
                 break;

@@ -1,4 +1,5 @@
 #include "C_vt621F6C.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include "C_cluster_49F630.hpp"
 #include "C_cluster_4A3BB0.hpp"
@@ -1057,7 +1058,7 @@ int TEasy_Panel::M_4A3430(char* Str, int FileHandle)
         sub_5F90B0(old);
         this->bg_pic_208 = 0;
     }
-    if (Str != 0 && *Str != 0 && sub_5FF460(Str, (char*)ADDR(0x653520)) != 0)
+    if (Str != 0 && *Str != 0 && sub_5FF460(Str, g_str_none_653520) != 0)
     {
         if (sub_5FEE50(Str, '.') == 0)
             sub_5FCE14(Buffer, "%s.shp", Str);
@@ -1069,7 +1070,7 @@ int TEasy_Panel::M_4A3430(char* Str, int FileHandle)
     else if (FileHandle != -1)
     {
         this->bg_pic_208 =
-            new TShape((char*)ADDR(0x662be0), FileHandle);
+            new TShape(g_str_empty_662BE0, FileHandle);
     }
     if (this->bg_pic_208 != 0 &&
         (this->bg_pic_208)->valid_14 == 0)
@@ -1093,7 +1094,7 @@ int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
         sub_5F90B0(old);
         this->bg_pic_alt_20C = 0;
     }
-    if (Str != 0 && *Str != 0 && sub_5FF460(Str, (char*)ADDR(0x653520)) != 0)
+    if (Str != 0 && *Str != 0 && sub_5FF460(Str, g_str_none_653520) != 0)
     {
         if (sub_5FEE50(Str, '.') == 0)
             sub_5FCE14(Buffer, "%s.shp", Str);
@@ -1105,7 +1106,7 @@ int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
     else if (FileHandle != -1)
     {
         this->bg_pic_alt_20C =
-            new TShape((char*)ADDR(0x662be0), FileHandle);
+            new TShape(g_str_empty_662BE0, FileHandle);
     }
     if (this->bg_pic_alt_20C != 0 &&
         (this->bg_pic_alt_20C)->valid_14 == 0)
@@ -1155,7 +1156,7 @@ int TEasy_Panel::M_4A3760(char* String1, int Delimiter)
     }
     if (Delimiter == -1 &&
         (String1 == 0 || *String1 == 0 ||
-         sub_5FF460(String1, (char*)ADDR(0x653520)) == 0))
+         sub_5FF460(String1, g_str_none_653520) == 0))
         return 1;
     int v = ((TPanelSystem*)0x66ea48)->GetPalette_49FB60(String1, Delimiter, 1);
     this->palette_210 = v;
@@ -1480,8 +1481,8 @@ void* T4A5C10::Other_4A5C10(int a2)
     if (result != 0)
     {
         if (*(int*)(self + 0x78) != 0)
-            return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->ReleaseHandle_49FE90();
-        return (void*)(size_t)((T4A5C10Panels*)ADDR(0x66ea48))->M_49FE60();
+            return (void*)(size_t)((T4A5C10Panels*)&g_66EA48)->ReleaseHandle_49FE90();
+        return (void*)(size_t)((T4A5C10Panels*)&g_66EA48)->M_49FE60();
     }
     return result;
 }
@@ -1510,9 +1511,9 @@ int TEasy_Panel::M_4A6290(char a1, int a2, int a3)
     p = buf;
     if (*((unsigned char*)this + 0x470) == 1) {
         *((unsigned char*)this + 0x470) = 0;
-        (*(RGE_Base_Game**)ADDR(0x6645c4))->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
-        (*(RGE_Base_Game**)ADDR(0x6645c4))->M_41FAA0(0);
-        (*(T4A62901E8**)((char*)*(void**)ADDR(0x6645c4) + 0x1e8))
+        ((RGE_Base_Game*)g_6645c4)->SetCursor_41FA40((int)LoadCursorA(0, (const char*)0x7f00));
+        ((RGE_Base_Game*)g_6645c4)->M_41FAA0(0);
+        (*(T4A62901E8**)((char*)g_6645c4 + 0x1e8))
             ->SetInt_48A850(*(int*)((char*)this + 0x488));
         if (a1 == 1) {
             if (this->HelpAt_DC(&p, &n, a2, a3))
@@ -1539,17 +1540,17 @@ int TEasy_Panel::M_4A6360(T4A6360Panel* a1, int a2, int a3, int a4)
     if (a1) {
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "OKDialog")) {
             if (a2 == 0 || a2 == 1)
-                ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960("OKDialog");
+                g_66EA48.DestroyPanel_49F960("OKDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoDialog")) {
             if (a2 == 0 || a2 == 1)
-                ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960("YesNoDialog");
+                g_66EA48.DestroyPanel_49F960("YesNoDialog");
             return 1;
         }
         if (a1->Get_4A2060() && !strcmp(a1->Get_4A2060(), "YesNoCancelDialog")) {
             if (a2 == 0 || a2 == 1 || a2 == 2)
-                ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960("YesNoCancelDialog");
+                g_66EA48.DestroyPanel_49F960("YesNoCancelDialog");
             return 1;
         }
     }
@@ -1665,7 +1666,7 @@ int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
                     break;
                 s->field_7e0 = s->field_498[i];
                 if (s->field_6c8[i] != -1)
-                    (*(T4A6570App**)ADDR(0x6645c4))->PlaySound_4222C0(s->field_6c8[i], 0, 0);
+                    ((T4A6570App*)g_6645c4)->PlaySound_4222C0(s->field_6c8[i], 0, 0);
                 if (s->field_490 && s->field_5b0[i] != -1) {
                     s->field_490->SetStringId_104(s->field_5b0[i], 0, 0);
                     if (s->field_490->field_6c == 0)
@@ -1677,7 +1678,7 @@ int TEasy_Panel::M_4A6570(int a1, int a2, int a3, int a4)
         if (i == s->field_494 && s->field_7e0) {
             s->field_7e0 = 0;
             if (s->field_490) {
-                s->field_490->SetText_FC((char*)ADDR(0x662be0), 0);
+                s->field_490->SetText_FC(g_str_empty_662BE0, 0);
                 if (s->field_48c == 0)
                     s->field_490->Show_14(0);
             }

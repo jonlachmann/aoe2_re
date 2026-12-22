@@ -5,6 +5,7 @@
 // 0x49C760..0x49E8D0 (formerly on the local S49D460 view). Ctor 0x49AFB0,
 // dtor 0x49B030.
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_cluster_49B030.hpp"
 #include "matched_mem.h"
 #include "sim/C_vt62C1E0.hpp"            // game object g_6645c4
@@ -333,11 +334,11 @@ RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
     memset(bufB_48, 0, sizeof(bufB_48));
     Reset_49B060();
     log_1C0 = 0;
-    if (g_6645c4->M_422180((int)(size_t)ADDR(0x653394)))   // "LOGOBMANAGER"
+    if (g_6645c4->M_422180((int)(size_t)g_str_logobmanager_653394))   // "LOGOBMANAGER"
         g_66E840 = 1;
     else if (!g_66E840)
         return this;
-    log_1C0 = sub_5FCE01((char*)ADDR(0x653380), (char*)ADDR(0x64d5a8));
+    log_1C0 = sub_5FCE01(g_str_c_aoeobmanager_txt_653380, g_str_w_64D5A8);
     return this;
 }
 
@@ -629,7 +630,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
     n->cell_10 = cell;
     n->idx_14 = idx;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653494), n->id_18, u->id_4, cls, cell, idx,
+        sub_5FD58E_fprintf(log_1C0, g_str_uo_id_d_d_t_d_n_d_p_d_world_653494, n->id_18, u->id_4, cls, cell, idx,
                            g_6645c4->world_41C->world_time_10);
     switch (cls) {
     case 5:
@@ -639,14 +640,14 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         n->x1_28 = u->type_8->radius_x_34;
         n->y1_2C = n->x1_28 * n->x1_28;
         if (g_66E840 && log_1C0)
-            sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653454), (double)n->x0_20, (double)n->y0_24,
+            sub_5FD58E_fprintf(log_1C0, g_str_circle_x_f_y_f_r_f_r2_f_worl_653454, (double)n->x0_20, (double)n->y0_24,
                                (double)n->x1_28, (double)n->y1_2C, (double)u->x_38, (double)u->y_3C);
         n->fx0_30 = fx0;
         n->fy0_34 = fy0;
         n->fx1_38 = fx1;
         n->fy1_3C = fy1;
         if (g_66E840 && log_1C0)
-            sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x65342c), (double)fx0, (double)fy0,
+            sub_5FD58E_fprintf(log_1C0, g_str_circle_x1_f_y1_f_x2_f_y2_f_65342C, (double)fx0, (double)fy0,
                                (double)fx1, (double)fy1);
         return 1;
     case 3:
@@ -656,7 +657,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         n->x1_28 = fx1;
         n->y1_2C = fy1;
         if (g_66E840 && log_1C0)
-            sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6533ec), (double)fx0, (double)fy0,
+            sub_5FD58E_fprintf(log_1C0, g_str_square_x1_f_y1_f_x2_f_y2_f_w_6533EC, (double)fx0, (double)fy0,
                                (double)fx1, (double)fy1, (double)u->x_38, (double)u->y_3C);
         return 1;
     case 2:
@@ -666,7 +667,7 @@ char RGE_Object_Manager::Add_49B660(TObUnit* u)
         n->x1_28 = fx1;
         n->y1_2C = fy1;
         if (g_66E840 && log_1C0)
-            sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6533a4), (double)fx0, (double)fy0,
+            sub_5FD58E_fprintf(log_1C0, g_str_solid_square_x1_f_y1_f_x2_f_6533A4, (double)fx0, (double)fy0,
                                (double)fx1, (double)fy1, (double)u->x_38, (double)u->y_3C);
         return 1;
     default:
@@ -681,7 +682,7 @@ char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
 {
     int cls = u->type_8->obstruction_type_a1;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6534e8));   // "ROO "
+        sub_5FD58E_fprintf(log_1C0, g_str_roo_6534E8);   // "ROO "
     if (cls <= 0)
         return 0;
     if (cls <= 2) {
@@ -698,7 +699,7 @@ char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
     if (node == 0)
         return 0;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6534c4), node->id_18, u->id_4, cls,
+        sub_5FD58E_fprintf(log_1C0, g_str_id_d_d_t_d_world_time_d_6534C4, node->id_18, u->id_4, cls,
                            g_6645c4->world_41C->world_time_10);
     Unlink_49C210(node);
     u->node_50 = 0;
@@ -724,20 +725,20 @@ void RGE_Object_Manager::ClearMarks_49BCC0()
 {
     TObNode* p = marked_1F8;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653500));
+        sub_5FD58E_fprintf(log_1C0, g_str_rto_653500);
     while (p) {
         unsigned int id = p->id_18;
         rows_1C[id & 0xFF][(id >> 8) & 0xFF] ^= 0x80;
         TObNode* next = p->next_C;
         if (g_66E840 && log_1C0)
-            sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x6534f0), p->id_18);
+            sub_5FD58E_fprintf(log_1C0, g_str_del_id_d_6534F0, p->id_18);
         Unlink_49C210(p);
         field_20--;
         p = next;
     }
     marked_1F8 = 0;
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x652d84));
+        sub_5FD58E_fprintf(log_1C0, g_str_x_652D84);
 }
 
 // 0x49BD80 — mark one tile: toggle its 0x80 bit and add a 1x1 box node to
@@ -746,7 +747,7 @@ MATCH_FUNC(0x49BD80)
 void RGE_Object_Manager::Mark_49BD80(int x, int y)
 {
     if (g_66E840 && log_1C0)
-        sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653508), x, y);
+        sub_5FD58E_fprintf(log_1C0, g_str_ato_x_d_y_d_653508, x, y);
     rows_1C[y][x] ^= 0x80;
     TObNode* n = (TObNode*)pool_1C4->Alloc_49F410();
     field_20++;

@@ -1,22 +1,23 @@
 // EmotionalAIModule — "Emotional AI" module (0x40D370..0x40D690).
 #include "C_vt61D4A0.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 #include <string.h>
 
 MATCH_FUNC(0x40D370)
 EmotionalAIModule* EmotionalAIModule::Init_40D370(int a1, int a2)
 {
-    this->Init_411450((char*)ADDR(0x64d344), 0x3ec, a2, a1);
+    this->Init_411450(g_str_emotional_ai_64D344, 0x3ec, a2, a1);
     this->player_f0 = 0;
     this->vtbl_00 = (void*)0x61d4a0;
     for (int i = 0; i < 6; i++)
         this->level_f4[i] = 0x31;
-    strcpy(this->name_10c[0], (char*)ADDR(0x64d338));
-    strcpy(this->name_10c[1], (char*)ADDR(0x64d328));
-    strcpy(this->name_10c[2], (char*)ADDR(0x64d31c));
-    strcpy(this->name_10c[3], (char*)ADDR(0x64d310));
-    strcpy(this->name_10c[4], (char*)ADDR(0x64d308));
-    strcpy(this->name_10c[5], (char*)ADDR(0x64d2fc));
+    strcpy(this->name_10c[0], g_str_aggressive_64D338);
+    strcpy(this->name_10c[1], g_str_compassionate_64D328);
+    strcpy(this->name_10c[2], g_str_defensive_64D31C);
+    strcpy(this->name_10c[3], g_str_friendly_64D310);
+    strcpy(this->name_10c[4], g_str_passive_64D308);
+    strcpy(this->name_10c[5], g_str_vengeful_64D2FC);
     return this;
 }
 

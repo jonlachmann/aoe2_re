@@ -1,4 +1,5 @@
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_vt620F40.hpp"
 #include "C_vt620D6C.hpp"
 #include "C_vt621028.hpp"   // type 60 (and type 50 RGE_Master_Combat_Object)
@@ -287,7 +288,7 @@ int RGE_Master_Action_Object::Read_474050(void* f, int a2, int a3, int a4)
 
     Read_4776E0(f, a2, a3, a4);
     type = 40;
-    ((TMasterScan8b)sub_5FE1FC)(f, (char*)ADDR(0x652d88), &search_radius_100, &work_rate_104, &drop_site_108, &drop_site2_10A, &c10c, &a, &b, &c118);
+    ((TMasterScan8b)sub_5FE1FC)(f, g_str_f_f_d_d_d_d_d_d_652D88, &search_radius_100, &work_rate_104, &drop_site_108, &drop_site2_10A, &c10c, &a, &b, &c118);
     task_swap_group_10C = (char)c10c;
     run_pattern_118 = (char)c118;
     attack_sound_110 = a >= 0 ? tbl3[a] : 0;
@@ -436,7 +437,7 @@ int RGE_Master_Animated_Object::Read_474A20(void* f, int a2, int a3, int a4)
 {
     Read_4788C0(f, a2, a3, a4);
     type = 20;
-    ((TMasterScanF1)sub_5FE1FC)(f, (char*)ADDR(0x652da8), &speed);
+    ((TMasterScanF1)sub_5FE1FC)(f, g_str_f_652DA8, &speed);
     return 1;
 }
 
@@ -692,20 +693,20 @@ int RGE_Master_Combat_Object::Read_475450(void* f, int a2, int a3, int a4)
 
     Read_474050(f, a2, a3, a4);
     type_04 = 50;
-    ((TMasterScan18)sub_5FE1FC)(f, (char*)ADDR(0x652db4), &s, &c120, &armor_count_122, &attack_count_128, &terrain_defense_130, &max_range_134,
+    ((TMasterScan18)sub_5FE1FC)(f, g_str_d_d_d_d_d_f_f_f_d_d_d_d_f_f_652DB4, &s, &c120, &armor_count_122, &attack_count_128, &terrain_defense_130, &max_range_134,
                                 &blast_width_138, &reload_time_140, &projectile_144, &accuracy_146, &c148, &c14a, &weapon_offset_x_14c, &weapon_offset_y_150, &weapon_offset_z_154,
                                 &c13c, &min_range_158, &accuracy_dispersion_168);
     if (armor_count_122 > 0) {
         armors_124 = (TMasterAttack*)sub_5F8FF0(armor_count_122, 4);
         for (i = 0; i < armor_count_122; i++)
-            ((TMasterScan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &armors_124[i].cls, &armors_124[i].amount);
+            ((TMasterScan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &armors_124[i].cls, &armors_124[i].amount);
     } else {
         armors_124 = 0;
     }
     if (attack_count_128 > 0) {
         attacks_12c = (TMasterAttack*)sub_5F8FF0(attack_count_128, 4);
         for (i = 0; i < attack_count_128; i++)
-            ((TMasterScan2)sub_5FE1FC)(f, (char*)ADDR(0x652dac), &attacks_12c[i].cls, &attacks_12c[i].amount);
+            ((TMasterScan2)sub_5FE1FC)(f, g_str_d_d_652DAC, &attacks_12c[i].cls, &attacks_12c[i].amount);
     } else {
         attacks_12c = 0;
     }
@@ -1568,7 +1569,7 @@ int RGE_Master_Missile_Object::Read_476E20(void* f, int a2, int a3, int a4)
     Read_475450(f, a2, a3, a4);
     recyclable_b0 = 1;
     type_04 = 60;
-    ((TMasterScan6)sub_5FE1FC)(f, (char*)ADDR(0x652df4), &c16c, &c16d, &c16e, &c16f, &c170, &projectile_arc_174);
+    ((TMasterScan6)sub_5FE1FC)(f, g_str_d_d_d_d_d_f_652DF4, &c16c, &c16d, &c16e, &c16f, &c170, &projectile_arc_174);
     smart_mode_16d = (char)c16d;
     drop_anim_mode_16e = (char)c16e;
     penetration_mode_16f = (char)c16f;
@@ -1800,7 +1801,7 @@ int RGE_Master_Moving_Object::Read_4776E0(void* f, int a2, int a3, int a4)
 
     Read_474A20(f, a2, a3, a4);
     type = 30;
-    ((TMasterScan8)sub_5FE1FC)(f, (char*)ADDR(0x652e0c), &a, &b, &turn_speed_D0, &c, &trail_unit_D6, &d, &trail_spacing_DC, &e);
+    ((TMasterScan8)sub_5FE1FC)(f, g_str_d_d_f_d_d_d_f_d_652E0C, &a, &b, &turn_speed_D0, &c, &trail_unit_D6, &d, &trail_spacing_DC, &e);
     old_size_class_D4 = (char)c;
     old_move_algorithm_E0 = (char)e;
     trail_options_D8 = (char)d;
@@ -2177,22 +2178,22 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, int a2, int a3, int a4)
 
     type = 10;
     id_10 = (short)a4;
-    ((TMasterScan53)sub_5FE1FC)(f, (char*)ADDR(0x652e68), name, &lang_name_0c, &lang_creation_0e, &cls_16,
+    ((TMasterScan53)sub_5FE1FC)(f, g_str_s_d_d_d_d_d_d_d_d_d_f_d_f_f_652E68, name, &lang_name_0c, &lang_creation_0e, &cls_16,
         &s2_0, &s2_1, &s2_2, &s2_3, &b28, &hit_points_2a, &line_of_sight_2c, &b30, &radius_x_34, &radius_y_38, &height_3c,
         &dead_unit_id_50, &b52, &b53, &icon_id_54, &b56, &portrait_58, &b5a, &border_terrain_a_5C, &border_terrain_b_5E, &foundation_a_60, &foundation_b_62,
         &alt_radius_x_64, &alt_radius_y_68, &b6c, &b6d, &b6e, &s3_2, &b70, &resource_capacity_84,
         &multiple_attribute_mode_8c, &resource_decay_88, &b93, &b94, &b95, &b96, &b97, &b98,
         &lang_help_a4, &lang_hotkey_text_a8, &hotkey_ac, &bb1, &bb2, &bb3, &bb4, &bb5, &outline_x_b8, &outline_y_bc, &outline_z_c0);
     for (i = 0; i < 3; i++) {
-        ((TMasterScan3m)sub_5FE1FC)(f, (char*)ADDR(0x652e5c), &resource_type_72[i], &resource_amount_78[i], &t90);
+        ((TMasterScan3m)sub_5FE1FC)(f, g_str_d_f_d_652E5C, &resource_type_72[i], &resource_amount_78[i], &t90);
         resource_mode_90[i] = (char)t90;
     }
-    ((TMasterScan1)sub_5FE1FC)(f, (char*)ADDR(0x652e58), &cnt);
+    ((TMasterScan1)sub_5FE1FC)(f, g_str_d_652E58, &cnt);
     damage_graphic_count_9b = (unsigned char)cnt;
     if (damage_graphic_count_9b > 0) {
         damage_graphics_9c = (S4781E0Entry*)sub_5F8FF0(damage_graphic_count_9b, 8);
         for (i = 0; i < damage_graphic_count_9b; i++) {
-            ((TMasterScan3)sub_5FE1FC)(f, (char*)ADDR(0x652e4c), &e, &e4, &e5);
+            ((TMasterScan3)sub_5FE1FC)(f, g_str_d_d_d_652E4C, &e, &e4, &e5);
             damage_graphics_9c[i].graphic_00 = e >= 0 ? tbl2[e] : 0;
             damage_graphics_9c[i].damage_percent_04 = (char)e4;
             damage_graphics_9c[i].apply_mode_05 = (char)e5;
@@ -2200,7 +2201,7 @@ int RGE_Master_Static_Object::Read_4788C0(void* f, int a2, int a3, int a4)
     } else {
         damage_graphics_9c = 0;
     }
-    ((TMasterScan8s)sub_5FE1FC)(f, (char*)ADDR(0x652e2c), &s3_0, &s3_1, &b99, &b9a, &s3_3,
+    ((TMasterScan8s)sub_5FE1FC)(f, g_str_d_d_d_d_d_d_d_d_652E2C, &s3_0, &s3_1, &b99, &b9a, &s3_3,
         &ba0, &ba1, &ba2);
     selection_sound_40 = s3_0 >= 0 ? tbl3[s3_0] : 0;
     dying_sound_48 = s3_1 >= 0 ? tbl3[s3_1] : 0;

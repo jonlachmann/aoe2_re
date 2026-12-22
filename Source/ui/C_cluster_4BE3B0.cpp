@@ -1,4 +1,5 @@
 #include "C_cluster_4BE3B0.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include <string.h>
 #include "matched_mem.h"
 
@@ -244,10 +245,10 @@ int __cdecl sub_4BE550(int tag, int id, char* name, void** out)
     if (!p)
         return p;
     if (!GetTempPathA(0x104, path))
-        strcpy(path, (char*)ADDR(0x6539a8));
-    if (GetTempFileNameA(path, (char*)ADDR(0x6539a0), 0, name))
+        strcpy(path, g_str_x_6539A8);
+    if (GetTempFileNameA(path, g_str_temp_6539A0, 0, name))
     {
-        *out = sub_5FCE01(name, (char*)ADDR(0x65399c));
+        *out = sub_5FCE01(name, g_str_wb_65399C);
         if (*out && size > 0)
         {
             sub_5FFC19((void*)p, size, 1, *out);
@@ -275,7 +276,7 @@ int __cdecl sub_4BE650(int tag, int id, char* name)
     void* f;
     if (!p)
         return p;
-    f = sub_5FCE01(name, (char*)ADDR(0x65399c));
+    f = sub_5FCE01(name, g_str_wb_65399C);
     if (!f)
         goto release;
     if (id > 0)
@@ -413,7 +414,7 @@ int __cdecl sub_4BE860(int a1)
         {
             int r = sub_440F90(g_73fe24, 0, 0, 1);
             if (r == 2)
-                *(int*)ADDR(0x73fe40) = 1;
+                g_73fe40 = 1;
             sub_4437F0(g_73fe24);
         }
         g_73fe1c = -1;

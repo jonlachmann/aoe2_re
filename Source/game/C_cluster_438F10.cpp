@@ -1,4 +1,5 @@
 #include "C_cluster_438F10.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 
 // 0x438F00 — tail-call forwarder (this still in ecx) to the 0x438F10 teardown.
 extern void sub_438F10();
@@ -82,7 +83,7 @@ extern "C" void __stdcall sub_438FA0(P438FA0* dst, P438FA0* src)
 MATCH_FUNC(0x438FD0)
 void TSavedGameList::M_438FD0(char* dst, R438FD0Data* src)
 {
-    sub_5FCE14_14(dst, (char*)ADDR(0x6510e0), src->field_0,
+    sub_5FCE14_14(dst, g_str_u_u_u_d_d_d_d_d_d_d_d_6510E0, src->field_0,
                   src->field_4, src->field_6, src->field_8, src->field_9,
                   src->field_a, src->field_b, src->field_c, src->field_d,
                   src->field_e, src->field_f, src->field_10);
@@ -410,9 +411,9 @@ int TSavedGameList::FreeSlot_439980(char* out)
     for (i = 0; i < 30; i++)
     {
         if (((TRIBE_Game*)ADDR(g_6645c4))->GetB44_421730())
-            sub_5FCE14(path, (char*)ADDR(0x651114), "c:\\", i);
+            sub_5FCE14(path, g_str_s_tempsave_d_mgs_651114, "c:\\", i);
         else
-            sub_5FCE14(path, (char*)ADDR(0x651114), Dir_439610(), i);
+            sub_5FCE14(path, g_str_s_tempsave_d_mgs_651114, Dir_439610(), i);
         void* h = FindFirstFileA(path, (WIN32_FIND_DATAA_439030*)&fd);
         if (h == (void*)-1)
             break;
@@ -430,9 +431,9 @@ int TSavedGameList::FreeSlot_439980(char* out)
         FindClose(h);
     }
     if (i < 30)
-        sub_5FCE14(out, (char*)ADDR(0x651104), i);
+        sub_5FCE14(out, g_str_tempsave_d_mgs_651104, i);
     else
-        sub_5FCE14(out, (char*)ADDR(0x651104), best);
+        sub_5FCE14(out, g_str_tempsave_d_mgs_651104, best);
     return 1;
 }
 

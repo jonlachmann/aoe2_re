@@ -1,6 +1,7 @@
 // C_cluster_462B50 — bodies moved out of free_gfx.cpp by owner evidence
 // (class map or same-class address neighbours); declarations are local views.
 #include "Function.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "C_cluster_462B50.hpp"
 #include "matched_mem.h"
 
@@ -45,5 +46,5 @@ int C_cluster_462B50::Other_462BA0()
     sub_5FF22D((int)(size_t)FullPath, 260);
     char* dir = (char*)this + 264;
     sub_5FF0E6(FullPath, Drive, dir, Filename, Ext);
-    return ((Sprintf5_462BA0)sub_5FCE14)(dir, (char*)ADDR(0x652a28), dir, Filename, Ext);
+    return ((Sprintf5_462BA0)sub_5FCE14)(dir, g_str_s_s_s_652A28, dir, Filename, Ext);
 }

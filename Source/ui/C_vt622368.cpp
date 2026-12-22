@@ -1,4 +1,5 @@
 #include "C_vt622368.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/S4ACC84.hpp"
 #include "ui/S4ACC84.hpp"
@@ -309,7 +310,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     field_90 = new T4AA600Obj_45D960(this, 100);
     field_94 = new T4AA600Obj_436E30(this);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     diplomacy = (char*)sub_5F8FF0(1, world_8c->player_count_48);
     sub_4BE980(fd, diplomacy, world_8c->player_count_48);
     sub_4BE980(fd, stance_d8, 0x24);
@@ -322,10 +323,10 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     } else
         str_98 = 0;
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &attr_count, 4);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     if (attr_count > 0) {
         int n = world_8c->defs_54[0]->attr_count_20;
         if (n > attr_count)
@@ -338,7 +339,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     } else
         attrs = 0;
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &view_x_168, 4);
     sub_4BE980(fd, &view_y_16c, 4);
     sub_4BE980(fd, &view_170, 2);
@@ -348,11 +349,11 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
     sub_4BE980(fd, &b_a2, 1);
     sub_4BE980(fd, &b_a3, 1);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &tab, 1);
     ((RGE_Player*)this)->SetTab_4ACB40(tab);
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     sub_4BE980(fd, &field_8, 4);
     sub_4BE980(fd, &field_c, 4);
     sub_4BE980(fd, type_count_2d0, 0x5dc);
@@ -393,7 +394,7 @@ C_vt622368_4A9FD0::C_vt622368_4A9FD0(int fd, T4AA600World* world, unsigned char 
         sub_4BE980(fd, &f1028, 1);
     }
     if (g_6611fc >= g_622364)
-        sub_4BE980(fd, ADDR(0x73e33c), 1);
+        sub_4BE980(fd, &g_read_skip_73E33C, 1);
     b20 = 0;
     total_14 = 0;
 }

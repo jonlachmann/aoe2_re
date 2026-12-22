@@ -3,6 +3,7 @@
 // 0x440A90 writes the literal vtable and every body below is called on the
 // same object. Raw vtbl_00 stays an int so the native layout is unchanged.
 #include "C_vt61E948.hpp"
+#include "globals.hpp"   // structure pass 2: named guest data
 #include "matched_mem.h"
 
 extern void __cdecl sub_5F90B0(void* p);
@@ -46,7 +47,7 @@ TDebugLog* TDebugLog::Init_440A90()
     SetDateTime_440C00(zero);
     SetFlush_440CC0(zero);
     Open_440D40((char*)zero, 1);
-    Hook_4378C0_2Arg(this, (int)ADDR(0x65136c));
+    Hook_4378C0_2Arg(this, (int)g_str_logging_65136C);
     LogTime_440C40();
     return this;
 }
@@ -151,10 +152,10 @@ void TDebugLog::LogTime_440C40()
         return;
     char* date;
     if (v3 == 0)
-        date = (char*)ADDR(0x651400);
+        date = g_str_x_651400;
     else
         date = sub_5FD16F(v3);
-    Hook_4378C0_V((int)this, (int)ADDR(0x6513d8), (int)date,
+    Hook_4378C0_V((int)this, (int)g_str_time_s_f_sec_elapsed_6513D8, (int)date,
                   (double)elapsed);
 }
 
@@ -195,7 +196,7 @@ void TDebugLog::Open_440D40(char* a1, int a2)
     if (a1 == 0)
     {
         if (*v4 == 0)
-            strcpy(v4, (char*)ADDR(0x6514a8));
+            strcpy(v4, g_str_aoelog_6514A8);
     }
     else
         strcpy(v4, a1);
@@ -208,28 +209,28 @@ void TDebugLog::Open_440D40(char* a1, int a2)
             {
                 if (i == 1)
                     sub_5FCE14(probe_path, "%s%s%s.txt",
-                               (char*)ADDR(0x651164), v4,
-                               (char*)ADDR(0x66955c));
+                               g_str_c_651164, v4,
+                               g_66955C);
                 else
                     sub_5FCE14(probe_path, "%s%s%s%.2d.txt",
-                               (char*)ADDR(0x651164), v4,
-                               (char*)ADDR(0x66955c), i - 1);
+                               g_str_c_651164, v4,
+                               g_66955C, i - 1);
             }
             else
             {
                 if (i == 1)
                     sub_5FCE14(probe_path, "%s%s.txt", v4,
-                               (char*)ADDR(0x66955c));
+                               g_66955C);
                 else
                     sub_5FCE14(probe_path, "%s%s%.2d.txt", v4,
-                               (char*)ADDR(0x66955c), i - 1);
+                               g_66955C, i - 1);
             }
-            void* p = sub_5FCE01(probe_path, (char*)ADDR(0x651488));
+            void* p = sub_5FCE01(probe_path, g_str_wt_651488);
             file_ce8 = p;
             if (p != 0)
             {
                 opened_1c = 1;
-                sub_4378C0((int)this, (int)ADDR(0x651454),
+                sub_4378C0((int)this, (int)g_str_log_file_s_is_opened_651454,
                            (int)ADDR((char*)this + 0xbe8));
                 LogTime_440C40();
                 return;
@@ -241,12 +242,12 @@ void TDebugLog::Open_440D40(char* a1, int a2)
                 sub_5FCE14(probe_path, "c:\\%s.txt", v4);
             else
                 sub_5FCE14(probe_path, "c:\\%s%.2d.txt", v4, j - 1);
-            void* p = sub_5FCE01(probe_path, (char*)ADDR(0x651488));
+            void* p = sub_5FCE01(probe_path, g_str_wt_651488);
             file_ce8 = p;
             if (p != 0)
             {
                 opened_1c = 1;
-                sub_4378C0((int)this, (int)ADDR(0x651454),
+                sub_4378C0((int)this, (int)g_str_log_file_s_is_opened_651454,
                            (int)ADDR((char*)this + 0xbe8));
                 LogTime_440C40();
                 return;
@@ -268,10 +269,10 @@ void TDebugLog::Close_440F00()
     if (to_file_0c)
     {
         if (probe_path && !logger_2c)
-            Hook_4378C0(this, (int)ADDR(0x6514c4), probe_path);
+            Hook_4378C0(this, (int)g_str_closing_debug_log_file_s_6514C4, probe_path);
         LogTime_440C40();
         if (!logger_2c)
-            Hook_4378C0_2Arg(this, (int)ADDR(0x6514b0));
+            Hook_4378C0_2Arg(this, (int)g_str_log_file_is_closed_6514B0);
         if (file_ce8)
         {
             sub_5FCD00(file_ce8);
