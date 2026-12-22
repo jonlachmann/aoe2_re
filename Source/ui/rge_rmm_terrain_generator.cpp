@@ -131,9 +131,11 @@ mark:
 // radius arg homes. Tried block-scoped bounds, reordered decls, permute x4;
 // wave 5: separate locals for the radius box, `radius + y` (no change).
 // wave 6 2026-12-21: all 127 subsets of {x0,y0,x1,y1,p,i,j} as separate radius-box locals: 36..40.
-WIP_FUNC(0x4CB0E0)
-unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, int a2, int a3, int terr, int a5, int radius,
-    int terr2, int a8, int a9, int lo, int hi, int noObj)
+// 2026-12-22 wave 7: MATCH: the parameters are the callers' by-value S4CB4A0Rec (0x4CB4A0 passes `rec`):
+// VC6 never packs locals into the homes of a by-value struct parameter, which gives the 0x18 frame.
+// rec.data: [2] terr, [4] radius, [5] terr2, [8] lo, [9] hi, [10] noObj.
+MATCH_FUNC(0x4CB0E0)
+unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, S4CB4A0Rec rec)
 {
     int count = 1;
     MapTile4BF6B0* p;
@@ -144,22 +146,22 @@ unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, int a2, int 
     int x1;
     int y1;
     int e = tiles[y][x].elevation;
-    if (e < lo || e > hi)
+    if (e < rec.data[8] || e > rec.data[9])
         return 0;
-    if (radius > 0) {
-        x0 = x - radius;
-        y0 = y - radius;
-        x1 = x + radius;
-        y1 = y + radius;
+    if (rec.data[4] > 0) {
+        x0 = x - rec.data[4];
+        y0 = y - rec.data[4];
+        x1 = x + rec.data[4];
+        y1 = y + rec.data[4];
         if (x0 < 0) x0 = 0;
         if (y0 < 0) y0 = 0;
         if (x1 >= width) x1 = width - 1;
         if (y1 >= height) y1 = height - 1;
         for (p = &tiles[y0][x0], j = y0; j <= y1; j++, p = &tiles[j][x0]) {
             for (i = x0; i <= x1; i++, p++) {
-                if (p->terrain != terr2 && p->terrain != terr)
+                if (p->terrain != rec.data[5] && p->terrain != rec.data[2])
                     return 0;
-                if (noObj && p->occupied)
+                if (rec.data[10] && p->occupied)
                     return 0;
             }
         }
@@ -174,7 +176,7 @@ unsigned char RGE_RMM_Terrain_Generator::Check_4CB0E0(int x, int y, int a2, int 
     if (y1 >= height) y1 = height - 1;
     for (p = &tiles[y0][x0], j = y0; j <= y1; j++, p = &tiles[j][x0]) {
         for (i = x0; i <= x1; i++, p++) {
-            if (p->terrain == terr)
+            if (p->terrain == rec.data[2])
                 count++;
         }
     }
@@ -303,7 +305,7 @@ char RGE_RMM_Terrain_Generator::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
         while (nHeads < rec.data[3]) {
             if (!Pop_4BF790(&head, &x, &y, &c))
                 break;
-            if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0_alias(x, y, rec) > 0) {
+            if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0(x, y, rec) > 0) {
                 int mode = rec.data[7];
                 if (!mode || CB_POOL[y][x] == 0) {
                     UnlinkSquare2_4C4100(x, y, spacing);
@@ -337,7 +339,7 @@ char RGE_RMM_Terrain_Generator::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
         while (placed < avoid_count_1770) {
             if (!Pop_4BF790(&head, &x, &y, &c))
                 break;
-            if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0_alias(x, y, rec) > 0 &&
+            if (tiles[y][x].terrain == rec.data[5] && Check_4CB0E0(x, y, rec) > 0 &&
                 CB_POOL[y][x] < 0x1e) {
                 char id = CB_F1774->M_5EC090(x, y);
                 for (i = 0; i < avoid_count_1770; i++) {
@@ -372,7 +374,7 @@ char RGE_RMM_Terrain_Generator::PlaceTerrain_4CB4A0(S4CB4A0Rec rec)
                 done = 0;
                 if (!rec.data[7] || CB_POOL[y][x] <= rand_5FCA45() * 100 / 32767) {
                     MapTile4BF6B0* tp = &tiles[y][x];
-                    int r = Check_4CB0E0_alias(x, y, rec);
+                    int r = Check_4CB0E0(x, y, rec);
                     if (tp->terrain == rec.data[5] && r > 0) {
                         float score = Scale4_4CB3A0_alias(r, x, y, rec.data[6]);
                         if (rec.data[7])
