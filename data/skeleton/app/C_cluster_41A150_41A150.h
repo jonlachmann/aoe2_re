@@ -6,6 +6,6 @@
 
 class C_cluster_41A150 {
 public:
-    void method_000();  // sub_41A150 [matched] — Source/app/C_cluster_41A150.cpp
+    void method_000();  // sub_41A150 [matched] — Source/app/rge_animated_object.cpp
     void method_001();  // sub_45D0F0 [matched] — Source/app/C_vt61DA40.cpp
 };

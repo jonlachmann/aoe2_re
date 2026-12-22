@@ -20,120 +20,12 @@ public:
     T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6);
     void Init_41A210(int a1, int a2, int a3, int a4, int a5);
 };
-MATCH_FUNC(0x419FA0)
-T_419FA0::T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6)
-    : B419FA0(a1, a2, a3, a4, a5, 0)
-{
-    if (a6)
-        Init_41A210(a1, a2, a3, a4, a5);
-}
 #endif
-
-MATCH_FUNC(0x41A030)
-void RGE_Animated_Object::M_41A030(int a, int b, int c, int d)
-{
-    (void)a; (void)b; (void)c; (void)d;
-}
-
-MATCH_FUNC(0x41A040)
-int __stdcall RGE_Animated_Object::M_41A040(int a1, int a2, int a3, int a4, int* out)
-{
-    (void)a1; (void)a2; (void)a3; (void)a4;
-    *out = 0;
-    return -1;
-}
-
-MATCH_FUNC(0x41A050)
-bool RGE_Animated_Object::M_41A050(int a, int b, int c, int d)
-{
-    (void)a; (void)b; (void)c; (void)d;
-    return false;
-}
-
-MATCH_FUNC(0x41A060)
-int RGE_Animated_Object::Get_41A060(int a, int b, int c, int d)
-{
-    (void)a; (void)b; (void)c; (void)d;
-    return ((int)this->field_08);
-}
-
-MATCH_FUNC(0x41A070)
-int RGE_Animated_Object::M_41A070(int a, int b, int c, int d, int e, int f, int g,
-                         int h, int i)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g;
-    (void)h; (void)i;
-    return 0;
-}
-
-MATCH_FUNC(0x41A080)
-int RGE_Animated_Object::M_41A080(int a, int b, int c, int d, int e, int f, int g,
-                         int h, int i, int j, int k, int l)
-{
-    (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g;
-    (void)h; (void)i; (void)j; (void)k; (void)l;
-    return 0;
-}
-
-MATCH_FUNC(0x41A090)
-float RGE_Animated_Object::Get_41A090(int a, int b, int c)
-{
-    (void)a; (void)b; (void)c;
-    return g_61dd2c;
-}
-
-MATCH_FUNC(0x41A0B0)
-int RGE_Animated_Object::M_41A0B0()
-{
-    return 0x7fffffff;
-}
-
-MATCH_FUNC(0x41A0C0)
-int RGE_Animated_Object::M_41A0C0(int a, int b, int c)
-{
-    (void)a; (void)b; (void)c;
-    return -1;
-}
-
-MATCH_FUNC(0x41A0D0)
-S41A0D0Triple RGE_Animated_Object::M_41A0D0(int a2, int a3)
-{
-    (void)a2;
-    (void)a3;
-    S41A0D0Triple t(0.0f, 0.0f, 0.0f);
-    return t;
-}
-
-MATCH_FUNC(0x41A110)
-S41A0D0Triple RGE_Animated_Object::M_41A110()
-{
-    S41A0D0Triple t(0.0f, 0.0f, 0.0f);
-    return t;
-}
 
 #ifndef MATCHED_NATIVE
 // 0x41A160 — load constructor: base 0x526920(fd, a2, 0), then this class's
 // vtable (0x61DA40); a3 != 0 also runs the 0x41A280 load.
 #include "app/T_41A160.hpp"
-MATCH_FUNC(0x41A160)
-T_41A160::T_41A160(int fd, int a2, int a3)
-    : B41A160(fd, a2, 0)
-{
-    if (a3)
-        Load_41A280(fd, a2);
-}
-#endif
-
-#ifndef MATCHED_NATIVE
-// 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
-// 0x52C190(0).
-MATCH_FUNC(0x41A1D0)
-void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
-{
-    Reinit_526B00(a1, a2, a3, a4, a5);
-    field_a4 = 0;
-    SetSleep_52C190(0);
-}
 #endif
 
 // 0x41A210 — slot +0x2E8 init: base init 0x526E10, object kind 0x14, then
@@ -146,34 +38,9 @@ void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
 #include "sim/C_vt627094.hpp"   // folded: C_vt61DA40_Init
 #undef V41A210_S8
 
-MATCH_FUNC(0x41A210)
-int RGE_Animated_Object::Init_41A210(int a1, int a2, int a3, int a4, int a5)
-{
-#ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
-    Init_526E10(a1, a2, a3, a4, a5);
-    field_4e = 0x14;
-    field_a4 = 0;
-    SetSleep_52C190(0);
-    if (!field_18) {
-        field_18 = (C_vt61DA40_UpdTgt*)((RGE_Static_Object*)this)->NewSprite_238();
-        field_10 = 0;
-        ((RGE_Static_Object*)this)->SetGraphic_52A380(((int)((RGE_Animated_Object*)field_08)->field_18));
-    }
-#endif
-    return 1;
-}
-
 #ifndef MATCHED_NATIVE
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
-MATCH_FUNC(0x41A280)
-int RGE_Animated_Object::Load_41A280(int fd, int a2)
-{
-    Load_526FD0(fd, a2);
-    field_4e = 0x14;
-    sub_4BE980(fd, &field_a4, 4);
-    return 1;
-}
 #endif
 
 // 0x41A2C0 — slot +0x24 update override: base update 0x529640, then the
@@ -208,52 +75,6 @@ public:
     virtual void V_54(); virtual void V_58(); virtual void V_5C(); virtual void V_60();
     virtual void SetState_64(int s);
 };
-
-MATCH_FUNC(0x41A2C0)
-unsigned char RGE_Animated_Object::Update_41A2C0()
-{
-#ifndef MATCHED_NATIVE
-    unsigned char r = Update_529640();
-    switch (state_48) {
-    case 4:
-        if (!field_18->Test_18((int)field_10)) {
-            state_48 = 5;
-            field_a4 = 0;
-        }
-        break;
-    case 3:
-        if (field_08->field_20 == 0)
-            ((C_vt61DA40_Upd*)this)->SetState_64(5);
-        else
-            ((C_vt61DA40_Upd*)this)->SetState_64(4);
-        break;
-    }
-    field_18->Set_08(((C_vt61DA40_UpdOuter*)field_0c)->field_8c->field_a8, field_a4);
-    if (field_08->id_1c) {
-        if ((int)field_10 == field_08->id_18) {
-            if (field_18->Test_28((int)field_10) && rand_5FCA45() > 0x3fff) {
-                ((C_vt61DA40_Upd*)this)->Target_40(field_08->id_1c);
-                return r;
-            }
-        } else if ((int)field_10 == field_08->id_1c) {
-            if (field_18->Test_28((int)field_10) && rand_5FCA45() > 0x3fff)
-                ((C_vt61DA40_Upd*)this)->Target_40(field_08->id_18);
-        }
-    }
-    return r;
-#else
-    return 0;
-#endif
-}
-
-// 0x41A3F0 — vtable +0xCC: forward to the base slot body 0x52B400.
-MATCH_FUNC(0x41A3F0)
-void RGE_Animated_Object::AddWorker_41A3F0(int a, int b, int c)
-{
-#ifndef MATCHED_NATIVE
-    AddWorker_52B400(a, b, c);
-#endif
-}
 
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
 extern void __cdecl sub_5F90B0(void* p);

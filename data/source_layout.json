@@ -1784,7 +1784,9 @@
    "0x41A3E0",
    "0x41A3F0",
    "0x41A410"
-  ]
+  ],
+  "path": "Source/app/rge_animated_object.cpp",
+  "path_name": "inferred: core vt:0x61DA40 RGE_Animated_Object"
  },
  "TU037": {
   "kind": "game",

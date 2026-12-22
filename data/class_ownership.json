@@ -259,9 +259,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 76,
-    "Source/app/C_vt61DA40.cpp": 2,
+    "Source/app/C_vt61CE24.cpp": 74,
     "Source/app/rge_action_object.cpp": 92,
+    "Source/app/rge_animated_object.cpp": 4,
     "Source/sim/C_vt627094.cpp": 27,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 1,
@@ -269,7 +269,7 @@
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/ui/C_pnl_edit.cpp",
@@ -787,10 +787,10 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 12,
-    "Source/app/C_vt61DA40.cpp": 23,
-    "Source/app/free_app.cpp": 2,
+    "Source/app/C_vt61CE24.cpp": 8,
+    "Source/app/C_vt61DA40.cpp": 4,
     "Source/app/rge_action_object.cpp": 88,
+    "Source/app/rge_animated_object.cpp": 25,
     "Source/sim/C_vt627094.cpp": 37,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
@@ -802,7 +802,7 @@
     "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
-    "Source/app/free_app.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
@@ -932,9 +932,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 74,
-    "Source/app/C_vt61DA40.cpp": 2,
+    "Source/app/C_vt61CE24.cpp": 73,
     "Source/app/rge_action_object.cpp": 62,
+    "Source/app/rge_animated_object.cpp": 3,
     "Source/game/C_vt61E328.cpp": 47,
     "Source/sim/C_vt627094.cpp": 24,
     "Source/sim/C_vt627428.cpp": 3,
@@ -942,8 +942,8 @@
     "Source/ui/C_pnl_edit.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/game/C_vt61E328.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -1466,10 +1466,10 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 12,
-    "Source/app/C_vt61DA40.cpp": 21,
-    "Source/app/free_app.cpp": 1,
+    "Source/app/C_vt61CE24.cpp": 8,
+    "Source/app/C_vt61DA40.cpp": 4,
     "Source/app/rge_action_object.cpp": 88,
+    "Source/app/rge_animated_object.cpp": 22,
     "Source/gfx/C_vt6205D0.cpp": 7,
     "Source/sim/C_vt627094.cpp": 36,
     "Source/sim/C_vt627428.cpp": 2,
@@ -1482,7 +1482,7 @@
     "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
-    "Source/app/free_app.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/gfx/C_vt6205D0.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -1769,9 +1769,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 73,
-    "Source/app/C_vt61DA40.cpp": 2,
+    "Source/app/C_vt61CE24.cpp": 72,
     "Source/app/rge_action_object.cpp": 60,
+    "Source/app/rge_animated_object.cpp": 3,
     "Source/game/C_vt61E328.cpp": 42,
     "Source/sim/C_vt627094.cpp": 24,
     "Source/sim/C_vt627428.cpp": 3,
@@ -1780,8 +1780,8 @@
     "Source/ui/rge_missile_object.cpp": 8
    },
    "other_files": [
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/game/C_vt61E328.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -1830,9 +1830,10 @@
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 1,
-    "Source/app/C_vt61CE24.cpp": 78,
-    "Source/app/C_vt61DA40.cpp": 8,
+    "Source/app/C_vt61CE24.cpp": 76,
+    "Source/app/C_vt61DA40.cpp": 1,
     "Source/app/rge_action_object.cpp": 60,
+    "Source/app/rge_animated_object.cpp": 9,
     "Source/sim/C_vt627094.cpp": 31,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 3,
@@ -1844,6 +1845,7 @@
     "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -3486,9 +3488,10 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 11,
-    "Source/app/C_vt61DA40.cpp": 17,
+    "Source/app/C_vt61CE24.cpp": 8,
+    "Source/app/C_vt61DA40.cpp": 3,
     "Source/app/rge_action_object.cpp": 87,
+    "Source/app/rge_animated_object.cpp": 17,
     "Source/sim/C_vt627094.cpp": 45,
     "Source/sim/C_vt627428.cpp": 2,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
@@ -3500,6 +3503,7 @@
     "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
@@ -3522,8 +3526,8 @@
    "primary_file": "Source/sim/C_vt627428.cpp",
    "owner_files": {
     "Source/app/C_vt61CE24.cpp": 65,
-    "Source/app/C_vt61DA40.cpp": 1,
     "Source/app/rge_action_object.cpp": 35,
+    "Source/app/rge_animated_object.cpp": 1,
     "Source/game/C_vt61E328.cpp": 29,
     "Source/sim/C_vt627094.cpp": 11,
     "Source/sim/C_vt627428.cpp": 87,
@@ -3532,8 +3536,8 @@
    },
    "other_files": [
     "Source/app/C_vt61CE24.cpp",
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/game/C_vt61E328.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp",
@@ -3553,9 +3557,9 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/C_vt61CE24.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 72,
-    "Source/app/C_vt61DA40.cpp": 2,
+    "Source/app/C_vt61CE24.cpp": 71,
     "Source/app/rge_action_object.cpp": 43,
+    "Source/app/rge_animated_object.cpp": 3,
     "Source/game/C_vt61E328.cpp": 31,
     "Source/sim/C_vt627094.cpp": 16,
     "Source/sim/C_vt627428.cpp": 57,
@@ -3563,8 +3567,8 @@
     "Source/ui/C_pnl_edit.cpp": 1
    },
    "other_files": [
-    "Source/app/C_vt61DA40.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/game/C_vt61E328.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -3603,9 +3607,10 @@
    "primary_file": "Source/app/rge_action_object.cpp",
    "owner_files": {
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/app/C_vt61CE24.cpp": 11,
-    "Source/app/C_vt61DA40.cpp": 18,
+    "Source/app/C_vt61CE24.cpp": 8,
+    "Source/app/C_vt61DA40.cpp": 4,
     "Source/app/rge_action_object.cpp": 87,
+    "Source/app/rge_animated_object.cpp": 17,
     "Source/app/tu_53CBC0.cpp": 1,
     "Source/sim/C_vt627094.cpp": 43,
     "Source/sim/C_vt627428.cpp": 2,
@@ -3618,6 +3623,7 @@
     "Source/app/C_vt61C62C.cpp",
     "Source/app/C_vt61CE24.cpp",
     "Source/app/C_vt61DA40.cpp",
+    "Source/app/rge_animated_object.cpp",
     "Source/app/tu_53CBC0.cpp",
     "Source/sim/C_vt627094.cpp",
     "Source/sim/C_vt627428.cpp",
@@ -6547,10 +6553,10 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_cluster_41A150.cpp",
+   "primary_file": "Source/app/rge_animated_object.cpp",
    "owner_files": {
-    "Source/app/C_cluster_41A150.cpp": 1,
-    "Source/app/C_vt61DA40.cpp": 1
+    "Source/app/C_vt61DA40.cpp": 1,
+    "Source/app/rge_animated_object.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61DA40.cpp"
@@ -6567,9 +6573,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/app/C_vt61CE24.cpp",
+   "primary_file": "Source/app/rge_animated_object.cpp",
    "owner_files": {
-    "Source/app/C_vt61CE24.cpp": 1,
+    "Source/app/rge_animated_object.cpp": 1,
     "Source/game/C_vt61E328.cpp": 1
    },
    "other_files": [

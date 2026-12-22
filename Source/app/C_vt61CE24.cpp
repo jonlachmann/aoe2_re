@@ -224,25 +224,6 @@ public:
 };
 #endif
 
-MATCH_FUNC(0x41A0A0)
-float RGE_Action_Object::Get_41A0A0(float a, float b, float c, float d)
-{
-    (void)a; (void)b; (void)c; (void)d;
-    return g_61c584;
-}
-
-MATCH_FUNC(0x41A410)
-char RGE_Action_Object::Dec_41A410(RGE_Static_Object* worker)
-{
-    (void)worker;
-    unsigned char result = this->worker_num_4f;
-    if (result > 0) {
-        result = --result;
-        this->worker_num_4f = result;
-    }
-    return (char)result;
-}
-
 // 0x48C330 — vtable +0x300: init (0x492210 reset, base init 0x41A210), then
 // a random facing angle field_B8 for multi-facing graphics, wrapped to [0, 2pi].
 // Matched with Scripts/permute (inlined temporary n; re-read

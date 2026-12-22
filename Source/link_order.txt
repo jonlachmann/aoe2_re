@@ -40,7 +40,7 @@ TU032  4119E0-411A40  low     Source/app/tacticalaimodule.cpp  [inferred: core v
 TU033  411A40-411B70  low     Source/app/taiscripttimers.cpp  [inferred: 6 of 6 functions are TAIScriptTimers]
 TU034  411B70-411D20  low     Source/app/tradeaimodule.cpp  [inferred: core vt:0x61D7C0 TradeAIModule]
 TU035  411D20-419FA0  low     Source/app/C_vt61D890.cpp(99), Source/app/C_vt62A628.cpp(3), Source/app/C_cluster_416ED0.cpp(1), Source/sim/C_cluster_411D20.cpp(1)  [current]
-TU036  419FA0-41A420  low     Source/app/C_vt61DA40.cpp(18), Source/app/C_vt61CE24.cpp(2), Source/app/free_app.cpp(2), Source/app/C_cluster_41A150.cpp(1)  [current]
+TU036  419FA0-41A420  low     Source/app/rge_animated_object.cpp  [inferred: core vt:0x61DA40 RGE_Animated_Object]
 TU037  41A420-41AC60  low     Source/app/C_vt61DDB0.cpp(26)  [current]
 TU038  41AC60-41B020  low     Source/app/rge_active_sprite.cpp  [inferred: core vt:0x61DE70 RGE_Active_Sprite]
 TU039  41B020-41B760  medium  Source/app/rge_active_animated_sprite.cpp  [inferred: core vt:0x61DEB8 RGE_Active_Animated_Sprite]
