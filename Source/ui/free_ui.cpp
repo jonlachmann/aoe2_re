@@ -138,12 +138,6 @@ int __cdecl sub_4A9630(int a1, int a2, int a3, int a4)
 // 0x4A9F20 — round a byte field up to a multiple of four.
 #include "ui/S4A9F20.hpp"
 
-MATCH_FUNC(0x4A9F20)
-int S4A9F20::RoundWidth_4A9F20()
-{
-    return (this->width_14 + 3) & ~3;
-}
-
 #include "ui/S488310.hpp"
 
 MATCH_FUNC(0x488310)
