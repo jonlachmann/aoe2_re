@@ -3085,21 +3085,15 @@ int C_cluster_560BE0::Map_560BE0(int id)
 #pragma function(strcpy)
 // Unit-id upgrade map (id -> successor id, -1 if none). Called on the global
 // instance at 0x741F60.
-// logic-check 2026-12-17: immediates flags are false positives; original
-// +0x7/+0x83/+0xbc/+0xf6/+0x1c0 and ours +0x5f/+0x69/+0x97/+0x1a4/+0x211/
-// +0x21b are switch compare-tree span bounds, not case results; case set and
-// returned ids match.
-// WIP: same cases/bodies/tables, but VC6 builds a different compare tree: the
-// original roots at 0x15 (left = [4..0xB] table, right = 0x1BA then 0xE8 over
-// tables [0x18..0x9B]/[0xEA..0x1A6]/[0x1C0..0x2B6]); ours roots at 0xE8 and
-// merges [4..0x9B] into one table. Source case order doesn't move it; filling
-// table gaps with explicit -1 cases (all 16 per-table combos) didn't either.
-// Original index tables show an explicit -1 case group (own index, default's
-// address): 0x9B; 0xEB/0x14A/0x166; 0x1DA,0x1EC,0x210,0x212-0x216,0x21E,0x222,
-// 0x224,0x229-0x231,0x237,0x239,0x24C,0x2B3,0x2B6 (plus 0x1BA in the tree).
-// Writing that whole group moves the root to 0x21A (worse); not solved.
-// Bucket SWITCH (docs/wip_analysis.md).
-WIP_FUNC(0x560E10)
+// MATCH 2026-12-22 (wave 7, blk 91 -> 0): the original's explicit "no successor" ids, each as its own
+// `case X: return -1;` body (VC6 lowers the compare tree before cross-jumping merges them into the
+// default return, so separate bodies count as separate targets; the ids grouped on one body give
+// another tree). The ids are the -1 index groups of the original's byte tables (0x9B; 0xEB/0x14A/0x166;
+// 0x1DA..0x2B6), 0x1BA (a tree node), and one id in the [4..0xB] dword table that only the tree shape
+// shows: 6 or 5 (either alone gives the original's root 0x15; both, 9, 0xA or none do not). 6 is the
+// Elite Skirmisher, a top-of-line id like the others. Found with a toy switch in a scratch TU
+// (one distinct return per case reproduced the original tree exactly).
+MATCH_FUNC(0x560E10)
 int C_cluster_55FA40::Map_560E10(int id)
 {
     switch (id) {
@@ -3183,8 +3177,66 @@ int C_cluster_55FA40::Map_560E10(int id)
         return 0x222;
     case 0x2b4:
         return 0x2b6;
+    case 0x6:
+        return -1;
     case 0x9b:
+        return -1;
+    case 0xeb:
+        return -1;
+    case 0x14a:
+        return -1;
+    case 0x166:
+        return -1;
     case 0x1ba:
+        return -1;
+    case 0x1da:
+        return -1;
+    case 0x1ec:
+        return -1;
+    case 0x210:
+        return -1;
+    case 0x212:
+        return -1;
+    case 0x213:
+        return -1;
+    case 0x214:
+        return -1;
+    case 0x215:
+        return -1;
+    case 0x216:
+        return -1;
+    case 0x21e:
+        return -1;
+    case 0x222:
+        return -1;
+    case 0x224:
+        return -1;
+    case 0x229:
+        return -1;
+    case 0x22a:
+        return -1;
+    case 0x22b:
+        return -1;
+    case 0x22c:
+        return -1;
+    case 0x22d:
+        return -1;
+    case 0x22e:
+        return -1;
+    case 0x22f:
+        return -1;
+    case 0x230:
+        return -1;
+    case 0x231:
+        return -1;
+    case 0x237:
+        return -1;
+    case 0x239:
+        return -1;
+    case 0x24c:
+        return -1;
+    case 0x2b3:
+        return -1;
     case 0x2b6:
         return -1;
     }
