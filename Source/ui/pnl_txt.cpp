@@ -1278,6 +1278,8 @@ void __cdecl Append_4BAF80(char** out, char* s)
 // WIP: 139 instructions differ (was 156; permute: swapped wood=0/food=0 init, split reassigned wood into wood_s1/wood_s2 in two loops, pre/post ++ i, field ptr fp1; cleaned/inlined fp1). Left: register/scheduling differences.
 // logic-check 2026-12-16: calls 67/65 = codegen: two `sprintf; 0x4BAF80` tails the original keeps inline are cross-jumped in ours (0x4BAF80 25/24, 0x5FCE14 8/7)
 // 2026-12-22 wave 7 (138): retshape's 127 turns a style-switch `break` into `return 0` (logic): rejected.
+// 2026-12-22 wave 9 (138 -> 97): the "i" tag arm second (`else if (mbsicmp(tag, "i") != 0) <unknown tag>; else
+// {..; goto addRun;}`, D8 armswap). Then armswap/ifswap/contwrap again: no further step.
 WIP_FUNC(0x4BAFB0)
 int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
 {
@@ -1548,7 +1550,9 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 cur->next->next = 0;
                 cur = cur->next;
             }
-            else if (mbsicmp_5FF828(tag, "i") == 0)
+            else if (mbsicmp_5FF828(tag, "i") != 0)
+                Append_4BAF80(&out, "<unknown tag>");
+            else
             {
                 switch (style)
                 {
@@ -1559,8 +1563,6 @@ int TInputPanel::ExpandMarkup_4BAFB0(char* src, char* dst, int id, int mode)
                 }
                 goto addRun;
             }
-            else
-                Append_4BAF80(&out, "<unknown tag>");
             inTag = 0;
         }
         else if (inTag == 0)
