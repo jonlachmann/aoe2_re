@@ -4615,7 +4615,9 @@
    "0x465120",
    "0x465140",
    "0x465270"
-  ]
+  ],
+  "path": "Source/gfx/rge_game_info.cpp",
+  "path_name": "inferred: 24 of 25 functions are RGE_Game_Info"
  },
  "TU086": {
   "kind": "game",

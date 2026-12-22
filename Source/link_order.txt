@@ -89,7 +89,7 @@ TU081  45DDB0-462500  low     Source/gfx/draw_area.cpp(44), Source/gfx/C_cluster
 TU082  462500-462C10  low     Source/gfx/C_vt62094C.cpp(7), Source/gfx/C_cluster_462B50.cpp(2)  [current]
 TU083  462C10-463320  low     Source/gfx/tcampaignprogress.cpp  [inferred: 12 of 12 functions are TCampaignProgress]
 TU084  463320-464A30  high    Source/gfx/tplayerprofile.cpp  [inferred: 20 of its 22 functions are TPlayerProfile methods (no name string)]
-TU085  464A30-465490  medium  Source/gfx/T464FD0.cpp(24), Source/app/C_vt61DF78.cpp(1)  [current]
+TU085  464A30-465490  medium  Source/gfx/rge_game_info.cpp  [inferred: 24 of 25 functions are RGE_Game_Info]
 TU086  465490-469570  low     Source/gfx/C_cluster_465B10.cpp(27), Source/gfx/free_gfx.cpp(10), Source/gfx/C_cluster_465940.cpp(8)  [current]
 TU087  469570-469C60  low     Source/gfx/tu_469570.cpp  [placeholder]
 TU088  469C60-46A260  low     Source/gfx/tu_469C60.cpp  [placeholder]

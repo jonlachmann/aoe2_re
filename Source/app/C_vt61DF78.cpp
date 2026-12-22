@@ -86,7 +86,6 @@ extern "C" int Native_SetTimer(int hwnd, int id, int ms, void* proc);
 extern "C" int Native_GlobalMemoryStatus(void* mem);
 int __cdecl sub_41F8B0();        // matched display helper
 
-
 extern int __cdecl sub_465270();
 extern int __cdecl sub_5FCA3B(unsigned int a1);
 extern char g_61c3c8[0x1000];    // timeGetTime
@@ -656,7 +655,6 @@ int RGE_Base_Game::CommNotify_41BC50(int a, int b)
     (void)a; (void)b;
     return 1;
 }
-
 
 class T49F620Result {
 public:
@@ -1290,7 +1288,6 @@ void RGE_Base_Game::SetBit_421BB0(int index, unsigned char v)
     array_9B5[index] = (array_9B5[index] & 0xfe) | v;
 }
 
-
 // sub_421860 (VA 0x421860, 0x11 bytes) - member: low bit of the byte at
 // 0x9b5 + index.
 
@@ -1425,7 +1422,6 @@ void RGE_Base_Game::Hook_421EC0()
 
 #include "app/ProgInfo.hpp"   // folded: S447E00Cfg, E5DF_Cfg, E5DF_KCfg, T459400Cfg, T451A60Cfg, V62CEE8_Cfg, S421FSub, SGOpts, T4ECF80Deep, T4EE340Cfg, T4EF220Cfg, T41C330Cfg, CfgE2D0
 
-
 MATCH_FUNC(0x421F20)
 void RGE_Base_Game::M_421F20()
 {
@@ -1540,8 +1536,6 @@ void RGE_Base_Game::GetBounds_422290(int index, int* out)
 
 MATCH_FUNC(0x422330)
 void RGE_Base_Game::Set_422330(int v) { field_1090 = v; }
-
-
 
 MATCH_FUNC(0x422420)
 void RGE_Base_Game::Mark_422420()
@@ -2388,7 +2382,6 @@ void __cdecl Hook_422980Init(void* p, int a1)
     (void)p; (void)a1;
 }
 
-
 // 0x41DBA0 (slot +0x098) — allocate the 0x12C object and construct it with the
 // window handle at +0x28, store the constructed pointer at 0x664524, and report
 // whether construction succeeded. `new` reproduces the original VC6 EH frame
@@ -3104,7 +3097,6 @@ int RGE_Base_Game::LoadSounds_41E5D0()
 #endif
 }
 
-
 // 0x41EA60 — post-screen init. WIP success contract.
 // 0x4B9B30 constructs the 0x7E4 dialog object and installs vtable 0x622F54; its
 // real body is matched in Source/ui/free_ui.cpp, so the stub ctor below only
@@ -3791,101 +3783,7 @@ extern "C" __declspec(dllimport) void* __stdcall GlobalLock(void* mem);
 extern "C" __declspec(dllimport) int __stdcall GlobalUnlock(void* mem);
 extern "C" __declspec(dllimport) void* __stdcall GlobalFree(void* mem);
 #endif
-MATCH_FUNC(0x465270)
-int sub_465270()
-{
-#ifdef MATCHED_NATIVE
-    return 1;
-#else
-    unsigned char ok;
-    TDPlay465* dp;
-    TFixedFileInfo465* info;
-    TDPlay465* dp2;
-    unsigned long handle;
-    unsigned int len;
-    void* mem;
-    TGuid465 guid;
-    char path[0x100];
-    char text[0x100];
-
-    dp2 = 0;
-    guid = g_642f88;
-    if (DirectPlayCreate(&guid, &dp, 0) != 0)
-        return 0;
-    if (dp != 0)
-    {
-        if (dp->QueryInterface(&g_62e378, (void**)&dp2) != 0)
-            return 0;
-        dp->Release();
-    }
-    ok = 0;
-    len = 0;
-    info = 0;
-    void* mod = GetModuleHandleA(g_str_dplayx_652BB0);
-    if (mod != 0)
-    {
-        GetModuleFileNameA(mod, path, 0x100);
-        unsigned long size = GetFileVersionInfoSizeA(path, &handle);
-        if (size != 0)
-        {
-            mem = GlobalAlloc(2, size);
-            if (mem != 0)
-            {
-                void* data = GlobalLock(mem);
-                if (data != 0)
-                {
-                    GetFileVersionInfoA(path, handle, size, data);
-                    if (VerQueryValueA(data, g_str_x_651100, (void**)&info, &len))
-                    {
-                        unsigned short build = (unsigned short)info->fileVerLS;
-                        unsigned short major = (unsigned short)(info->fileVerMS >> 16);
-                        unsigned short minor = (unsigned short)info->fileVerMS;
-                        unsigned short rel = (unsigned short)(info->fileVerLS >> 16);
-                        sub_5FCE14(text, g_str_dplay_version_found_d_d_d_d_652B3C, major, minor, rel, build);
-                        if (major > 5)
-                            ok = 1;
-                        if (major == 5)
-                        {
-                            if (minor > 0 || rel >= 0x7fe)
-                                ok = 1;
-                            else
-                                ok = 0;
-                        }
-                        else if (major == 4)
-                        {
-                            if (minor > 7)
-                                ok = 1;
-                            if (minor == 7)
-                            {
-                                if (rel > 0 || build > 0xb1)
-                                    ok = 1;
-                                else
-                                    ok = 0;
-                            }
-                            else if (minor == 6)
-                            {
-                                if ((rel == 3 && build >= 0x204) || rel > 3)
-                                    ok = 1;
-                                else
-                                    ok = 0;
-                            }
-                        }
-                        else if (major == 1)
-                        {
-                            if (minor == 2 && rel == 3 && build == 0xc)
-                                ok = 1;
-                        }
-                    }
-                    GlobalUnlock(mem);
-                }
-                GlobalFree(mem);
-            }
-        }
-    }
-    dp2->Release();
-    return ok;
-#endif
-}
+int sub_465270();   // moved to Source/gfx/rge_game_info.cpp
 
 // 0x41BC80 (slot +0x74) — real device/window/menu bring-up. This is the full
 // original control flow: timeGetTime seed, registry resolution/option reads,
@@ -4380,7 +4278,6 @@ int RGE_Base_Game::Idle_420450()
         slot_084();
     return 1;
 }
-
 
 // 0x41F780 — unpack a mouse message: lParam low/high words into pt (values
 // above 60000 wrap to negative), wParam MK_LBUTTON/MK_RBUTTON/MK_CONTROL/
@@ -5587,7 +5484,6 @@ struct S41C800Stats {
     unsigned high_water;         // 0x56c
 };
 
-
 MATCH_FUNC(0x41C800)
 void* RGE_Base_Game::Add_41C800(int index, unsigned value)
 {
@@ -5611,7 +5507,6 @@ struct Entry32_554 {
     int field_14;             // +0x14
     char pad_18[0x20 - 0x18];
 };
-
 
 MATCH_FUNC(0x41C8C0)
 unsigned RGE_Base_Game::M_41C8C0(int index)
