@@ -410,13 +410,13 @@ C_TRIBE_Screen_Options_503350::C_TRIBE_Screen_Options_503350() : B503350("Option
     CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
     CTL503350(info_7f0)->M_4BBA40(2);
     CTL503350(btn_7fc[3])->SetTextId_4AF720(0, 0x2457);
-    btn_7fc[3]->slot_07(0x182, 0x194, 0x168, 0x25);
+    btn_7fc[3]->SetFixedPos_1C(0x182, 0x194, 0x168, 0x25);
     CTL503350(btn_7fc[1])->SetTextId_4AF720(0, 0x4d03);
-    btn_7fc[1]->slot_07(0x182, 0x1ba, 0x168, 0x25);
+    btn_7fc[1]->SetFixedPos_1C(0x182, 0x1ba, 0x168, 0x25);
     CTL503350(btn_7fc[4])->SetTextId_4AF720(0, 0x4d04);
-    btn_7fc[4]->slot_07(0x5f, 0x170, 0x104, 0x25);
+    btn_7fc[4]->SetFixedPos_1C(0x5f, 0x170, 0x104, 0x25);
     CTL503350(btn_7fc[2])->SetTextId_4AF720(0, 0x4d05);
-    btn_7fc[2]->slot_07(0x7f, 0x21e, 0xbf, 0x25);
+    btn_7fc[2]->SetFixedPos_1C(0x7f, 0x21e, 0xbf, 0x25);
     TButtonPanel* back = (TButtonPanel*)btn_7fc[2];
     back->hotkey_2a8 = 0x1b;
     back->hotkeyShift_2ac = 0;
@@ -520,13 +520,13 @@ C_TRIBE_Screen_Options_5038A0::C_TRIBE_Screen_Options_5038A0(int mode) : B503350
     CTL503350(info_7f0)->SetTextColors_4BBA80(field_330, field_334);
     CTL503350(info_7f0)->M_4BBA40(2);
     CTL503350(btn_7fc[3])->SetTextId_4AF720(0, 0x2457);
-    btn_7fc[3]->slot_07(0x182, 0x194, 0x168, 0x25);
+    btn_7fc[3]->SetFixedPos_1C(0x182, 0x194, 0x168, 0x25);
     CTL503350(btn_7fc[1])->SetTextId_4AF720(0, 0x4d03);
-    btn_7fc[1]->slot_07(0x182, 0x1ba, 0x168, 0x25);
+    btn_7fc[1]->SetFixedPos_1C(0x182, 0x1ba, 0x168, 0x25);
     CTL503350(btn_7fc[4])->SetTextId_4AF720(0, 0x4d04);
-    btn_7fc[4]->slot_07(0x5f, 0x170, 0x104, 0x25);
+    btn_7fc[4]->SetFixedPos_1C(0x5f, 0x170, 0x104, 0x25);
     CTL503350(btn_7fc[2])->SetTextId_4AF720(0, 0x4d06);
-    btn_7fc[2]->slot_07(0x6b, 0x21e, 0xe7, 0x25);
+    btn_7fc[2]->SetFixedPos_1C(0x6b, 0x21e, 0xe7, 0x25);
     TButtonPanel* back = (TButtonPanel*)btn_7fc[2];
     back->hotkey_2a8 = 0x1b;
     back->hotkeyShift_2ac = 0;
@@ -634,7 +634,7 @@ int TRIBE_Screen_Options::Tick_503F40()
         caretOn_840 = 0;
         SetRedraw_20(1);
     }
-    return M_4A1160();
+    return Idle_4A1160();
 }
 
 // 0x503FE0 — slot +0x30 (draw): the base draw, then for a visible active
@@ -856,8 +856,8 @@ int TRIBE_Screen_Options::Msg_504870(unsigned msg, unsigned w, int l)
     if (!have_focus_78)
         return 0;
     if (!waitingForKey_7e8)
-        return M_4A1600(msg, w, l);
-    return slot_35(msg, w, l);
+        return ExtraButton_4A1600(msg, w, l);
+    return OwnExtraButton_8C(msg, w, l);
 }
 
 // 0x5048C0 — slot +0x8C: while waiting for a key, mouse buttons 4/5
@@ -889,8 +889,8 @@ int TRIBE_Screen_Options::Msg_504920(unsigned msg, unsigned w, int l)
     if (!have_focus_78)
         return 0;
     if (!waitingForKey_7e8)
-        return M_4A1660(msg, w, l);
-    return slot_33(msg, w, l);
+        return Wheel_4A1660(msg, w, l);
+    return OwnWheel_84(msg, w, l);
 }
 
 // 0x504970 — slot +0x84 (wheel): while waiting for a key, wheel up/down bind

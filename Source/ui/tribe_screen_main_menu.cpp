@@ -1607,7 +1607,7 @@ int TRIBE_Screen_Main_Menu::M_4EDC70()
             RefreshSessions_4EDD40();
     }
     g_in_refresh_740694 = 0;
-    return ((TPicturePanel*)this)->M_4A1160();
+    return ((TPicturePanel*)this)->Idle_4A1160();
 }
 
 #ifndef MATCHED_NATIVE

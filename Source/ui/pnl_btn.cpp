@@ -1214,7 +1214,7 @@ int TButtonPanel::HandleInput_4B0AE0(int a1, int a2, int a3, int a4)
             }
         }
     }
-    return TPanel::M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::HandleMessage_4A0CD0(a1, a2, a3, a4);
 }
 
 MATCH_FUNC(0x4B0BA0)

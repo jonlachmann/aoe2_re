@@ -2377,7 +2377,7 @@ int TRIBE_Screen_Game::Draw_4DB5A0()
         unsigned t0 = timeGetTime();
         TPanel* p = n->panel_0;
         if (all || p == curr_child_3c)
-            p->slot_21();
+            p->Paint_54();
         unsigned dt = timeGetTime() - t0;
         if (p != (TPanel*)view_1064 && p != (TPanel*)map_1068)
             total += dt;
@@ -2406,7 +2406,7 @@ int TRIBE_Screen_Game::Update_4DB730()
     if (f17b8)
         ToggleButton_4E6430();
     Flash_4E6480();
-    return this->M_4A1160();
+    return this->Idle_4A1160();
 #else
     return 0;
 #endif
@@ -2666,7 +2666,7 @@ int TRIBE_Screen_Game::HandleInput_4DC1E0(int hwnd, unsigned msg, unsigned wp, i
             return 1;
         }
     }
-    return TPanel::M_4A0CD0(hwnd, msg, wp, lp);
+    return TPanel::HandleMessage_4A0CD0(hwnd, msg, wp, lp);
 #else
     return 0;
 #endif
@@ -2680,7 +2680,7 @@ int TRIBE_Screen_Game::Mouse_4DC330(char a1, int a2, int a3, int a4, int a5)
     if (a1 == 3)
     {
         this->Key_58(0xfd, 0, 0, a4, a5);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfd, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfd, 0);
         return 1;
     }
     return M_4A3370(a1, a2, a3, a4, a5);
@@ -2700,13 +2700,13 @@ int TRIBE_Screen_Game::Wheel_4DC3D0(int a1, int a2, int a3)
     if ((short)a2 == 0x20)
     {
         this->Key_58(0xfc, 0, 0, 0, 0);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfc, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfc, 0);
         return 1;
     }
     if ((short)a2 == 0x40)
     {
         this->Key_58(0xfb, 0, 0, 0, 0);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfb, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfb, 0);
         return 1;
     }
     return 0;
@@ -2791,15 +2791,15 @@ int TRIBE_Screen_Game::MouseWheel_4DC440(unsigned msg, unsigned wp, int lp)
     if (delta > 0)
     {
         this->OwnKey_BC(0xff, 0, 0, (short)wp & 8, (short)wp & 4);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xff, 0);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xff, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xff, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xff, 0);
         return 1;
     }
     if (delta < 0)
     {
         this->OwnKey_BC(0xfe, 0, 0, (short)wp & 8, (short)wp & 4);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xfe, 0);
-        TPanel::M_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfe, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x100, 0xfe, 0);
+        TPanel::HandleMessage_4A0CD0((int)render_area_20->Wnd_4, 0x101, 0xfe, 0);
         return 1;
     }
     return 0;

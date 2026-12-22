@@ -157,7 +157,7 @@ int TRIBE_Screen_Aftermath::Idle_4D3F00()
 {
     if (!g_game_6645c4->active_200)
         g_game_6645c4->Hook_421EC0();
-    return M_4A1160();
+    return Idle_4A1160();
 }
 
 // 0x4D3F30 — slot +0xC4 (child notify): the continue button returns to the

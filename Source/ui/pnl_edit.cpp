@@ -692,7 +692,7 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
         switch (a2)
         {
         case 7:
-            return TPanel::M_4A0CD0(a1, 7, a3, a4);
+            return TPanel::HandleMessage_4A0CD0(a1, 7, a3, a4);
         case 0x111:
             if (a4 == (int)hwnd_f8 && (unsigned short)(a3 >> 16) == 0x400)
                 g_iat_InvalidateRect_61C278(hwnd_f8, 0, 1);
@@ -708,7 +708,7 @@ int TEditPanel::HandleInput_4B3860(int a1, int a2, unsigned int a3, int a4)
             break;
         }
     }
-    return TPanel::M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::HandleMessage_4A0CD0(a1, a2, a3, a4);
 }
 
 #ifndef MATCHED_NATIVE
@@ -725,7 +725,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         case 0x100:
             if (parent_40 != 0)
             {
-                if (parent_40->M_4A0CD0((int)hwnd, msg, wparam, lparam))
+                if (parent_40->HandleMessage_4A0CD0((int)hwnd, msg, wparam, lparam))
                     return 0;
                 if (wparam == 9)
                 {
@@ -829,7 +829,7 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
         int x = (unsigned short)lparam + x_0c;
         int y = (unsigned short)(lparam >> 16) + y_10;
         TPanel* t = (TPanel*)g_panel_system_66ea48.GetCurrentPanel_49F620();
-        r = t->M_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
+        r = t->HandleMessage_4A0CD0((int)render_area_20->Wnd_4, msg, wparam,
                       (unsigned short)x | ((unsigned long)(unsigned short)y << 16));
     }
     return r;

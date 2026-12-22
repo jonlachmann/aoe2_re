@@ -439,7 +439,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
         {
             if (PP_4E9C20()->IsScenarioDone_465040(i))
             {
-                panel_button_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
                 ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
                 ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame);
                 ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
@@ -448,7 +448,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
             }
             else
             {
-                panel_button_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+                panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
                 ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
                 ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame - 1);
                 ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);
@@ -458,7 +458,7 @@ void TRIBE_Dialog_Game_Mission::BuildButtons_4E9C20()
         }
         else
         {
-            panel_button_828[i]->slot_07(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
+            panel_button_828[i]->SetFixedPos_1C(a_878[i], a_898[i], a_8b8[i], a_8d8[i]);
             ((TRIBE_Panel_Button*)panel_button_828[i])->SetNotifyIds_4AF4B0(0, i + 0x65, 0);
             ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A6830(frame - 1);
             ((TRIBE_Panel_Button*)panel_button_828[i])->M_5A67B0(frame);

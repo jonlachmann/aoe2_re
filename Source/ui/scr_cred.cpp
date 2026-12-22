@@ -261,7 +261,7 @@ int TRIBE_Panel_Credits::Idle_4D6A90()
     }
     if (timerGate_1a8 && parent_40)
         parent_40->Notify_C4(this, 1, 0, 0);
-    return M_4A1160();
+    return Idle_4A1160();
 }
 
 // 0x4D6B20 — slot +0x30 draw: parent background, then every line with its

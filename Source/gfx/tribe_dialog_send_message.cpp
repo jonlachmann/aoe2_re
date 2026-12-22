@@ -553,7 +553,7 @@ void TRIBE_Dialog_Send_Message::Toggle_44EA30()
             if (checkB_864[i])
                 checkB_864[i]->SetActive_14(1);
         }
-        chat_8ac->slot_07(0x26, chat_top_8f4, 0x1f4, chat_h_8f8);
+        chat_8ac->SetFixedPos_1C(0x26, chat_top_8f4, 0x1f4, chat_h_8f8);
         toggle_898->SetTextId_4AF720(0, 0x266f);
         SetRedraw_20(2);
         return;
@@ -568,7 +568,7 @@ void TRIBE_Dialog_Send_Message::Toggle_44EA30()
             if (checkB_864[i])
                 checkB_864[i]->SetActive_14(0);
         }
-        chat_8ac->slot_07(0x26, row_y_8f0, 0x1f4, chat_h_8f8 + chat_top_8f4 - row_y_8f0);
+        chat_8ac->SetFixedPos_1C(0x26, row_y_8f0, 0x1f4, chat_h_8f8 + chat_top_8f4 - row_y_8f0);
         toggle_898->SetTextId_4AF720(0, 0x2670);
         SetRedraw_20(2);
     }

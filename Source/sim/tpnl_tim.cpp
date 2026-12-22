@@ -223,7 +223,7 @@ void TRIBE_Panel_Time::SetPlayer_5AC660(int mode, int index)
         SetActive_14(1);
     SetRedraw_20(1);
     parent_40->SetRedraw_20(1);
-    slot_19();
+    Idle_4C();
 #endif
 }
 
@@ -373,7 +373,7 @@ int TRIBE_Panel_Time::HandleIdle_5ACC70()
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    M_4A1160();
+    Idle_4A1160();
     switch (display_mode_104)
     {
     case 0:

@@ -411,7 +411,7 @@ void TRIBE_Screen_Campaign_Game::M_4E8EA0()
                                                   font[2], (int)bg_pic_208);
             if (panel_button_810[j])
             {
-                panel_button_810[j]->slot_07(a_830[j], a_850[j], a_870[j], a_890[j]);
+                panel_button_810[j]->SetFixedPos_1C(a_830[j], a_850[j], a_870[j], a_890[j]);
                 ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A6830(j * 4 + 1);
                 ((TRIBE_Panel_Button*)panel_button_810[j])->M_5A67B0(j * 4 + 2);
                 ((TRIBE_Panel_Button*)panel_button_810[j])->SetNotifyIds_4AF4B0(0, j + 1, 0);

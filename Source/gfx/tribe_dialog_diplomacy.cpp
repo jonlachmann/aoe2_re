@@ -248,7 +248,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     if (!((TDialogPanel*)s)->Setup_4B0FA0((TDrawArea*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
                                          "dlg_dip", 0xc35e, 1))
         return;
-    s->M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);
+    s->SetFixedPos_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);
     if (!(s->shape_9a4 = new TShape("tradicon.shp", 0xc62c)))
         return;
     if (!(s->shape_9a8 = (T44B330Shape*)new TShape("dlg_plbn.shp", 0xc63a)))

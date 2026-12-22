@@ -3447,11 +3447,11 @@ void TRIBE_Screen_MP_Setup::CreateOptionRows_4FC7D0()
             return;
         M_4A6520(game_type_aec, 0x7641, -1);
         y += 0x1d;
-        info_text_a14->slot_07(0x1fe, y, 0x10f, 0x30);
+        info_text_a14->SetFixedPos_1C(0x1fe, y, 0x10f, 0x30);
         M_4A6520(info_text_a14, 0x7642, -1);
     } else {
         if (g_game_6645c4->Get928_421760()) {
-            info_text_a14->slot_07(0x1fe, y, 0x10f, 0x30);
+            info_text_a14->SetFixedPos_1C(0x1fe, y, 0x10f, 0x30);
             M_4A6520(info_text_a14, 0x7642, -1);
             y += 0x3a;
         }

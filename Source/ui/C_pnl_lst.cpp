@@ -823,7 +823,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
             int brd = list_100->borderWidth_198;
             list_h_124 = list_100->GetLineCount_4BCE40() * (row_h_138 + gap * 2 + 1) + brd * 2;
         }
-        list_100->slot_07(0, 0, list_w_120, list_h_124);
+        list_100->SetFixedPos_1C(0, 0, list_w_120, list_h_124);
         int vis = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50();
         if (list_100->GetLineCount_4BCE40() > vis)
             ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
@@ -863,7 +863,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
                 if (room > 0)
                 {
                     list_h_124 -= room;
-                    list_100->slot_07(0, 0, list_w_120, list_h_124);
+                    list_100->SetFixedPos_1C(0, 0, list_w_120, list_h_124);
                     int gap = list_100->mode_19c;
                     if (gap == 0)
                     {
@@ -878,7 +878,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
                     h = list_h_124 + text_h_114 + 1;
                     if (scrollbar_104->active_6c == 0)
                     {
-                        list_100->slot_07(0, 0, list_w_120, list_h_124);
+                        list_100->SetFixedPos_1C(0, 0, list_w_120, list_h_124);
                         int vis2 = ((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50();
                         if (list_100->GetLineCount_4BCE40() > vis2)
                             ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
@@ -908,7 +908,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
             else
             {
                 list_h_124 -= over;
-                list_100->slot_07(0, 0, list_w_120, list_h_124);
+                list_100->SetFixedPos_1C(0, 0, list_w_120, list_h_124);
                 int gap = list_100->mode_19c;
                 if (gap == 0)
                 {
@@ -923,7 +923,7 @@ void TDropDownPanel::SetDropState_4B1E60(int v)
                 int h2 = list_h_124 + text_h_114 + 1;
                 if (scrollbar_104->active_6c == 0)
                 {
-                    list_100->slot_07(0, 0, list_w_120, list_h_124);
+                    list_100->SetFixedPos_1C(0, 0, list_w_120, list_h_124);
                     if (list_100->GetLineCount_4BCE40() > +((T4B1E60Pnl*)list_100)->GetVisibleLines_4BCE50())
                         ((T4B1E60Pnl*)scrollbar_104)->slot_05(1);
                     ((T4B1E60Pnl*)list_100)->slot_06(8, 0, 1, 1, 0, 0, 0, 0, 0, 0, text_f8,
@@ -1167,7 +1167,7 @@ void TDropDownPanel::SetHighlight_4B2AF0(int v)
         text_f8->slot_68(1);
         text_f8->SetTextColors_4BBA80(field_160, field_164);
         text_f8->M_4BBA40(field_16c);
-        text_f8->slot_07(0, 0, text_w_110 + btn_w_118 + 1, text_h_114);
+        text_f8->SetFixedPos_1C(0, 0, text_w_110 + btn_w_118 + 1, text_h_114);
     }
     else
     {
@@ -1175,7 +1175,7 @@ void TDropDownPanel::SetHighlight_4B2AF0(int v)
         text_f8->slot_68(scheme_14c);
         text_f8->SetTextColors_4BBA80(field_158, field_15c);
         text_f8->M_4BBA40(field_168);
-        text_f8->slot_07(0, 0, text_w_110, text_h_114);
+        text_f8->SetFixedPos_1C(0, 0, text_w_110, text_h_114);
     }
 }
 

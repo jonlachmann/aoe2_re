@@ -285,7 +285,7 @@ int TRIBE_Screen_Campaign_Selection::Idle_4D5A10()
     }
     if (built_834 && !g_game_6645c4->active_200)
         g_game_6645c4->Hook_421EC0();
-    return M_4A1160();
+    return Idle_4A1160();
 }
 
 // 0x4D5A70 — slot +0xC4 child notify: OK starts the campaign, Cancel builds

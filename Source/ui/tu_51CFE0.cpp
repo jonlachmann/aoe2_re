@@ -373,5 +373,5 @@ int C_vt62694C::Msg_51DFC0(unsigned a4, int a5)
 MATCH_FUNC(0x51E050)
 void C_vt62694C::Init_51E050()
 {
-    ((TribePopUpHelp*)this)->M_4A1160();
+    ((TribePopUpHelp*)this)->Idle_4A1160();
 }

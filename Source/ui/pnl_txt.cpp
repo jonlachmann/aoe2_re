@@ -735,7 +735,7 @@ void TInputPanel::SetPosition_4BA410(int a1, int a2, int a3, int a4)
             d10 = this->y_10;
         }
         int base = *(int*)((char*)this + 0x180);
-        scrollbar_148->slot_07(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
+        scrollbar_148->SetFixedPos_1C(*(int*)((char*)this + 0x17c) - base + d0c, d10, base,
                           this->height_18);
     }
     UpdateScroll_4BBD30(1);

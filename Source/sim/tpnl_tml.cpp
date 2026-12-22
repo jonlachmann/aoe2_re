@@ -580,20 +580,20 @@ int TRIBE_Panel_Timeline::Setup_5AD5E0(void* area, void* parent, int a3, int a4,
         sub_5FCE14(buf, " ");
         value_214[6]->SetTextLines_FC(buf, 0);
     }
-    label_1ec[0]->slot_07(31, z15 - 4, w - 16, 16);
-    value_214[0]->slot_07(31, z15 + 8, w - 16, 16);
-    label_1ec[1]->slot_07(w + 31, z15 - 4, w - 16, 16);
-    value_214[1]->slot_07(w + 31, z15 + 8, w - 16, 16);
-    label_1ec[2]->slot_07(w * 2 + 31, z15 - 4, w - 16, 16);
-    value_214[2]->slot_07(w * 2 + 31, z15 + 8, w - 16, 16);
-    label_1ec[3]->slot_07(w * 3 + 31, z15 - 4, w - 16, 16);
-    value_214[3]->slot_07(w * 3 + 31, z15 + 8, w - 16, 16);
-    label_1ec[4]->slot_07(w * 4 + 31, z15 - 4, w - 16, 16);
-    value_214[4]->slot_07(w * 4 + 31, z15 + 8, w - 16, 16);
-    label_1ec[5]->slot_07(w * 5 + 31, z15 - 4, w - 16, 16);
-    value_214[5]->slot_07(w * 5 + 31, z15 + 8, w - 16, 16);
-    label_1ec[6]->slot_07(w * 6 + 31, z15 - 4, w - 16, 16);
-    value_214[6]->slot_07(w * 6 + 31, z15 + 8, w - 16, 16);
+    label_1ec[0]->SetFixedPos_1C(31, z15 - 4, w - 16, 16);
+    value_214[0]->SetFixedPos_1C(31, z15 + 8, w - 16, 16);
+    label_1ec[1]->SetFixedPos_1C(w + 31, z15 - 4, w - 16, 16);
+    value_214[1]->SetFixedPos_1C(w + 31, z15 + 8, w - 16, 16);
+    label_1ec[2]->SetFixedPos_1C(w * 2 + 31, z15 - 4, w - 16, 16);
+    value_214[2]->SetFixedPos_1C(w * 2 + 31, z15 + 8, w - 16, 16);
+    label_1ec[3]->SetFixedPos_1C(w * 3 + 31, z15 - 4, w - 16, 16);
+    value_214[3]->SetFixedPos_1C(w * 3 + 31, z15 + 8, w - 16, 16);
+    label_1ec[4]->SetFixedPos_1C(w * 4 + 31, z15 - 4, w - 16, 16);
+    value_214[4]->SetFixedPos_1C(w * 4 + 31, z15 + 8, w - 16, 16);
+    label_1ec[5]->SetFixedPos_1C(w * 5 + 31, z15 - 4, w - 16, 16);
+    value_214[5]->SetFixedPos_1C(w * 5 + 31, z15 + 8, w - 16, 16);
+    label_1ec[6]->SetFixedPos_1C(w * 6 + 31, z15 - 4, w - 16, 16);
+    value_214[6]->SetFixedPos_1C(w * 6 + 31, z15 + 8, w - 16, 16);
     return 1;
 #else
     return 0;
@@ -2116,8 +2116,8 @@ void TRIBE_Panel_Timeline::PlaceNames_5B0C30()
                 civ_23c[i - 1]->SetTextLines_FC(civ, 0);
                 civ_23c[i - 1]->SetActive_14(1);
                 y += (h - 0x20) / 2;
-                name_25c[i - 1]->slot_07(x, y, 0xaa, 0x10);
-                civ_23c[i - 1]->slot_07(x, y + 0x10, 0xaa, 0x10);
+                name_25c[i - 1]->SetFixedPos_1C(x, y, 0xaa, 0x10);
+                civ_23c[i - 1]->SetFixedPos_1C(x, y + 0x10, 0xaa, 0x10);
             }
         }
     }

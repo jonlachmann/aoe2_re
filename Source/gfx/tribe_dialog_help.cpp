@@ -96,9 +96,9 @@ void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int t
         py = parent->GetHeight_5C05A0() / 2 - h / 2;
     if (py < 0)
         py = 0;
-    slot_07(px, py, 0x154, h);
+    SetFixedPos_1C(px, py, 0x154, h);
     slot_64(field_b4, field_bc);
-    text_908->slot_07(10, 10, 0x14a, font->height_8 * lines);
+    text_908->SetFixedPos_1C(10, 10, 0x14a, font->height_8 * lines);
     if (g_game_6645c4->Get9A9_4217B0() && topic >= 0) {
         char* s = GetString_4A2180(topic);
         if (s && *s)

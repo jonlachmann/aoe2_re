@@ -40,13 +40,13 @@ class T4A2280Node;   // TU-local view in ui/C_vt621F6C.cpp
 class TPanel {
 public:
     virtual void Delete_00();                                          // +0x00 scalar dtor
-    virtual void slot_01();
+    virtual void Setup_04();
     virtual void slot02_4A0750(TRect r);                        // +0x08 set rect (l,t,r,b)
     virtual void SetPosSize_0C(int x, int y, int w, int h);                // +0x0C set position/size
-    virtual void slot_04(unsigned char a1);
+    virtual void SetColor_10(unsigned char a1);
     virtual void SetActive_14(int active);                                // +0x14 set active (0x4A07A0)
     virtual void SetPositioning_18(int z0, int a1, int a2, int z1, int z2, int a3, int a3b, int a4, int a4b, int z3, int z4, int z5, int z6);
-    virtual void slot_07(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
+    virtual void SetFixedPos_1C(int a1, int a2, int a3, int a4);           // +0x1C (0x4A0890)
     virtual int SetRedraw_20(int v);                                      // +0x20 set redraw
     virtual void RedrawOverlaps_24(TPanel* item, TPanel* skip, int arg); // +0x24 (0x4A0920)
     virtual void BeginDraw_28(int a1);                                    // +0x28 pre-draw
@@ -55,41 +55,41 @@ public:
     virtual void DrawBackground_34(int* rect);                       // +0x34
     virtual void DrawOffset_38(int dx, int dy, int* rect);                 // +0x38 draw offset into rect (0x4A0B10)
     virtual void DrawBackground_3C(int* rect);                       // +0x3C
-    virtual void slot_16();
+    virtual void DrawOffsetAlt_40();
     virtual void Present_44();
-    virtual int M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5);  // +0x48 input dispatcher
-    virtual int slot_19();
+    virtual int HandleMessage_4A0CD0(int a2, unsigned a3, unsigned a4, int a5);  // +0x48 input dispatcher
+    virtual int Idle_4C();
     virtual int Resize_50(int w, int h);                               // +0x50 resize (0x4A11F0)
-    virtual void slot_21();
+    virtual void Paint_54();
     virtual int Key_58(unsigned a4, int a5, int alt, int ctrl, int shift); // +0x58 key
     virtual int Char_5C(unsigned a4, int a5);                        // +0x5C char
     virtual int Command_60(unsigned a4, int a5);                        // +0x60 WM_COMMAND
     virtual int User_64(unsigned a4, int a5);                        // +0x64 WM_USER
     virtual int Timer_68(unsigned a4, int a5);                        // +0x68 WM_TIMER
-    virtual int slot_27(int x, int y);                               // +0x6C
+    virtual int Scroll_6C(int x, int y);                               // +0x6C
     virtual int MouseDown_70(char button, int x, int y, int ctrl, int shift); // +0x70 mouse down
     virtual int MouseMove_74(int x, int y, int ctrl, int shift);          // +0x74 mouse move
     virtual int MouseUp_78(int button, int x, int y, int ctrl, int shift); // +0x78 mouse up
     virtual int DblClick_7C(char button, int x, int y, int ctrl, int shift); // +0x7C double click
     virtual int Wheel_80(unsigned msg, unsigned w, int l);            // +0x80 wheel
-    virtual int slot_33(int a1, int a2, int a3);                     // +0x84
-    virtual int slot_34(unsigned msg, unsigned w, int l);            // +0x88
-    virtual int slot_35(unsigned msg, unsigned w, int l);            // +0x8C
-    virtual int slot_36(int x, int y, int ctrl, int shift);          // +0x90
-    virtual int slot_37(int x, int y, int ctrl, int shift);          // +0x94
-    virtual void slot_38(int a, int b, int c, int d);                // +0x98
-    virtual int slot_39(int x, int y, int ctrl, int shift);          // +0x9C
-    virtual int slot_40(int x, int y, int ctrl, int shift);          // +0xA0
+    virtual int OwnWheel_84(int a1, int a2, int a3);                     // +0x84
+    virtual int ExtraButton_88(unsigned msg, unsigned w, int l);            // +0x88
+    virtual int OwnExtraButton_8C(unsigned msg, unsigned w, int l);            // +0x8C
+    virtual int Move_90(int x, int y, int ctrl, int shift);          // +0x90
+    virtual int LeftDown_94(int x, int y, int ctrl, int shift);          // +0x94
+    virtual void LeftHold_98(int a, int b, int c, int d);                // +0x98
+    virtual int LeftDrag_9C(int x, int y, int ctrl, int shift);          // +0x9C
+    virtual int LeftUp_A0(int x, int y, int ctrl, int shift);          // +0xA0
     virtual int LeftDblClick_A4(int x, int y, int ctrl, int shift);          // +0xA4 left double click
-    virtual int slot_42(int x, int y, int ctrl, int shift);          // +0xA8
-    virtual void slot_43(int a, int b, int c, int d);                // +0xAC
-    virtual int slot_44(int x, int y, int ctrl, int shift);          // +0xB0
-    virtual int slot_45(int x, int y, int ctrl, int shift);          // +0xB4
+    virtual int RightDown_A8(int x, int y, int ctrl, int shift);          // +0xA8
+    virtual void RightHold_AC(int a, int b, int c, int d);                // +0xAC
+    virtual int RightDrag_B0(int x, int y, int ctrl, int shift);          // +0xB0
+    virtual int RightUp_B4(int x, int y, int ctrl, int shift);          // +0xB4
     virtual int RightDblClick_B8(int x, int y, int ctrl, int shift);          // +0xB8 right double click
     virtual int OwnKey_BC(unsigned a4, int a5, int alt, int ctrl, int shift); // +0xBC own key handler
     virtual int OwnChar_C0(unsigned a4, int a5);                        // +0xC0 own char handler
     virtual int Notify_C4(TPanel* who, int code, int id1, int id2); // +0xC4 child notify
-    virtual void slot_50();
+    virtual void GetRect_C8();
     virtual int Contains_CC(int x, int y);                               // +0xCC point-in-panel test
     virtual void SetFocus_D0(int on);                                    // +0xD0 focus
     virtual void SetTabLinks_D4(TPanel* prev, TPanel* next);        // +0xD4 tab links
@@ -99,7 +99,7 @@ public:
     virtual int AllOk_E4();                                           // +0xE4 all children ok (0x4A22A0)
     virtual void slot_58();
     virtual void slot_59();
-    virtual void slot_60();
+    virtual void QueryPoint_F0();
 
     int prev_panel_04;                 // +0x04
     int prev_modal_08;                 // +0x08
@@ -172,31 +172,31 @@ public:
     T4A2280Node* Insert_4A0530(T4A2280Node* node, T4A2280Node* at, int after);
     void Unlink_4A05D0(T4A2280Node* node);
     void SetPosSize_4A0630(int a1, int a2, int a3, int a4);
-    void M_4A0780(unsigned char v);
+    void SetColor_4A0780(unsigned char v);
     void SetActive_4A07A0(int v);
     void SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5, int a6, int a7,
                   int a8, int a9, int a10, int a11, int a12, int a13);
-    void M_4A0890(int a1, int a2, int a3, int a4);
+    void SetFixedPos_4A0890(int a1, int a2, int a3, int a4);
     void Hook_4A08C0(int a1);     // slot 8 body (set redraw)
     void RedrawOverlaps_4A0920(TPanel* item, TPanel* skip, int arg);
     void Draw_4A0A50();           // slot 12 (draw) base body
     void DrawRect_4A0AB0(int* a1);
-    void M_4A0B10(int dx, int dy, int* rect); // slot +0x38: draw offset into rect
-    void M_4A0BB0(int* rect);       // draw background with +0xF6 set
-    void M_4A0BE0(int dx, int dy, int* rect); // slot +0x40: 0x4A0B10 with +0xF6 set
-    void M_4A0C60();
+    void DrawOffset_4A0B10(int dx, int dy, int* rect); // slot +0x38: draw offset into rect
+    void DrawBackground_4A0BB0(int* rect);       // draw background with +0xF6 set
+    void DrawOffsetAlt_4A0BE0(int dx, int dy, int* rect); // slot +0x40: 0x4A0B10 with +0xF6 set
+    void EndDraw_4A0C60();
     void Present_4A0C90();              // slot +0x44: present + ValidateRect the +0x24 rect
     int GetWidth_5C07A0();                // tiny COMDAT getter: returns [this+0x14]
     int GetX_47DA00();                // tiny COMDAT getter: returns [this+0x0C] (x)
     int GetY_49F620();                // tiny COMDAT getter: returns [this+0x10] (y)
     int GetHeight_5C05A0();                // tiny COMDAT getter: returns [this+0x18] (height)
     void* GetRenderArea_460650();              // tiny COMDAT getter: returns [this+0x20] (draw area)
-    int M_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
+    int Idle_4A1160();               // hold-repeat tick + child slot-19 scan (body in ui/C_pnl_pic.cpp)
     int Resize_4A11F0(int w, int h);
     int Key_4A1500(unsigned a4, int a5, int alt, int ctrl, int shift); // slot +0x58
     int Char_4A15B0(unsigned a4, int a5); // slot +0x5C (char)
-    int M_4A1600(unsigned msg, unsigned w, int l); // slot +0x88
-    int M_4A1660(unsigned msg, unsigned w, int l); // slot +0x80
+    int ExtraButton_4A1600(unsigned msg, unsigned w, int l); // slot +0x88
+    int Wheel_4A1660(unsigned msg, unsigned w, int l); // slot +0x80
     int MouseDown_4A16C0(int button, int x, int y, int ctrl, int shift);
     int MouseMove_4A1830(int x, int y, int ctrl, int shift);
     int MouseUp_4A19E0(int button, int x, int y, int ctrl, int shift);
@@ -220,7 +220,7 @@ public:
     int AllOk_4A22A0();           // slot +0xE4
     void M_4A22D0();
     void Get_4A22F0(int* out);
-    int M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
+    int QueryPoint_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6, char* a7, int a8); // slot +0xF0
     TPanel* D_4A0250(int flags);   // 0x4A0250 scalar deleting dtor
     void M_4A0530(T4A2280Node* a1, T4A2280Node* a2, int a3);
     void M_4A05D0(T4A2280Node* node);

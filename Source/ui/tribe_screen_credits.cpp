@@ -260,7 +260,7 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
             field_7f8 = 4;
             time_7f4 = 0;
             SetRedraw_20(1);
-            slot_21();
+            Paint_54();
             ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
         }
     } else if (field_7f8 == 4) {
@@ -273,7 +273,7 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
                 field_7ec = 1;
             bg_pic_208 = pics_c00[field_7ec - 1];
             SetRedraw_20(1);
-            slot_21();
+            Paint_54();
             ((TDrawSystem*)render_area_20->DrawSystem_0)->Present_45EF10(0);
             T4D6730Dd* dd = (T4D6730Dd*)render_area_20->DrawSystem_0;
             if (dd->field_3d == 2 || dd->field_3c == 1) {
@@ -294,7 +294,7 @@ int TRIBE_Screen_Credits::Idle_4D64B0()
     if (snd && !snd->IsPlaying_5217F0(music_c24))
         snd->Play_5215F0(music_c24);
     if (!code_c20 && !((TRIBE_Panel_Credits*)credits_7e4)->timerGate_1a8)
-        return M_4A1160();
+        return Idle_4A1160();
     Exit_4D6810();
     return 1;
 }

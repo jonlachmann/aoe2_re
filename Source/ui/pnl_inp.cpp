@@ -324,7 +324,7 @@ int TInputPanel::Tick_4B4850()
             editTime_1b0 = timeGetTime();
         }
     }
-    return M_4A1160();
+    return Idle_4A1160();
 }
 
 // 0x4B48B0 — char input (slot +0x5C): ignore control characters; insert the

@@ -1759,7 +1759,7 @@ int TRIBE_Panel_Object::HandleIdle_5AAD10()
 #ifdef MATCHED_NATIVE
     return 0;
 #else
-    M_4A1160();
+    Idle_4A1160();
     if (!active_6c)
         return 0;
     if (timeGetTime() - f85c < f860)

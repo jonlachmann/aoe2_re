@@ -1401,7 +1401,7 @@ int TEasy_Panel::M_4A35A0(char* Str, int FileHandle)
 MATCH_FUNC(0x4A3710)
 void TEasy_Panel::M_4A3710(int a1, int a2)
 {
-    this->slot_04(*(unsigned char*)&a1);
+    this->SetColor_10(*(unsigned char*)&a1);
     fill_color_468 = a1;
     fill_color_alt_469 = a2;
     edit_color_478 = g_iat_GetStockObject_61C040(4);
@@ -2367,7 +2367,7 @@ int TEasy_Panel::M_4A5A60(int a1, T4A5920Ctl** out, int a3, int x, int y,
 MATCH_FUNC(0x4A5BB0)
 void TEasy_Panel::Place_4A5BB0(TPanel* child, int x, int y, int w, int h)
 {
-    child->slot_07(x * width_14 / design_w_F8, y * height_18 / design_h_FC,
+    child->SetFixedPos_1C(x * width_14 / design_w_F8, y * height_18 / design_h_FC,
                    w * width_14 / design_w_F8, h * height_18 / design_h_FC);
 }
 

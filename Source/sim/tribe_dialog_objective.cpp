@@ -351,5 +351,5 @@ int TRIBE_Dialog_Objective::Input_58F200(int a1, unsigned a2, unsigned a3, int a
         YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
         return 1;
     }
-    return TPanel::M_4A0CD0(a1, a2, a3, a4);
+    return TPanel::HandleMessage_4A0CD0(a1, a2, a3, a4);
 }

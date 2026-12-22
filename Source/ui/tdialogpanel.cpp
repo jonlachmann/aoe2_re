@@ -136,7 +136,7 @@ int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
         error_dc = 1;
         return 0;
     }
-    slot_04(*(unsigned char*)&a5);
+    SetColor_10(*(unsigned char*)&a5);
     ((S4A1E50*)this)->M_4A1E50(1, 0);
     g_panel_system_66ea48.SetFocusPanel_49F850((int)this);
     if (parent_40) {

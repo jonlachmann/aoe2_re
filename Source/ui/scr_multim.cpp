@@ -620,7 +620,7 @@ int TRIBE_Screen_Multimedia::Tick_5019A0()
         custom_screen_b84 = 0;
         return 0;
     }
-    return M_4A1160();
+    return Idle_4A1160();
 }
 
 // 0x501AC0 — slot +0x30 (draw): base draw on a full redraw, then the

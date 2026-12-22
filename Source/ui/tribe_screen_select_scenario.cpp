@@ -340,8 +340,8 @@ int TRIBE_Screen_Select_Scenario::Tick_51C990()
         mp_setup_834 = g_panel_system_66ea48.FindPanel_49F630("MP Setup Screen");
     }
     if (mp_setup_834)
-        mp_setup_834->slot_19();
-    return M_4A1160();
+        mp_setup_834->Idle_4C();
+    return Idle_4A1160();
 }
 
 // 0x51CA30 — slot +0x64: offer the message to the MP setup screen first.

@@ -180,7 +180,7 @@ void TListPanel::SetBevel_4B5A10(int a1, int a2, int a3, int a4, int a5, int a6,
 MATCH_FUNC(0x4B5AB0)
 int TListPanel::Tick_4B5AB0()
 {
-    M_4A1160();
+    Idle_4A1160();
     if (autoScrollUp_1b4 == 0 && autoScrollDown_1b8 == 0)
         return 0;
     unsigned int now = (unsigned int)g_iat_timeGetTime_61C3C8();

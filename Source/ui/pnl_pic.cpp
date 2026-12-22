@@ -577,7 +577,7 @@ void TPicturePanel::Tick_4B8510()
             lastTick_22c = t;
         }
     }
-    M_4A1160();
+    Idle_4A1160();
 }
 
 MATCH_FUNC(0x4B8580)

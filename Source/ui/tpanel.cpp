@@ -882,7 +882,7 @@ int TPanel::Setup_4A0460(int a1, int a2, int a3, int a4, int a5,
         Resize_50(p20->Width, p20->Height);
     else
         Resize_50(0, 0);
-    slot_04(*(unsigned char*)&a7);
+    SetColor_10(*(unsigned char*)&a7);
     T4A2280Node* existing = node_54;
     mouse_captured_68 = 0;
     if (existing == 0)
@@ -1032,7 +1032,7 @@ void TPanel::slot02_4A0750(TRect r)
 }
 
 MATCH_FUNC(0x4A0780)
-void TPanel::M_4A0780(unsigned char v)
+void TPanel::SetColor_4A0780(unsigned char v)
 {
     color_f3 = v;
     if (active_6c)
@@ -1085,7 +1085,7 @@ void TPanel::SetPositioning_4A07E0(int a1, int a2, int a3, int a4, int a5,
 }
 
 MATCH_FUNC(0x4A0890)
-void TPanel::M_4A0890(int a1, int a2, int a3, int a4)
+void TPanel::SetFixedPos_4A0890(int a1, int a2, int a3, int a4)
 {
     SetPositioning_18(0, a1, a2, 0, 0, a3, a3, a4, a4, 0, 0, 0, 0);
 }
@@ -1178,7 +1178,7 @@ void TPanel::DrawRect_4A0AB0(int* a1)
 // +0x0C/+0x10, swap the +0x24 rect for *rect around the draw slot (+0x30),
 // then restore both.
 MATCH_FUNC(0x4A0B10)
-void TPanel::M_4A0B10(int dx, int dy, int* rect)
+void TPanel::DrawOffset_4A0B10(int dx, int dy, int* rect)
 {
     x_0c += dx;
     y_10 += dy;
@@ -1191,7 +1191,7 @@ void TPanel::M_4A0B10(int dx, int dy, int* rect)
 }
 
 MATCH_FUNC(0x4A0BB0)
-void TPanel::M_4A0BB0(int* rect)
+void TPanel::DrawBackground_4A0BB0(int* rect)
 {
     draw_rect2_f6 = 1;
     DrawBackground_34(rect);
@@ -1200,7 +1200,7 @@ void TPanel::M_4A0BB0(int* rect)
 
 // 0x4A0BE0 — slot +0x40: the +0x38 offset draw with +0xF6 set.
 MATCH_FUNC(0x4A0BE0)
-void TPanel::M_4A0BE0(int dx, int dy, int* rect)
+void TPanel::DrawOffsetAlt_4A0BE0(int dx, int dy, int* rect)
 {
     draw_rect2_f6 = 1;
     DrawOffset_38(dx, dy, rect);
@@ -1220,7 +1220,7 @@ void S4A0C10::M_4A0C10(int a1)
 }
 
 MATCH_FUNC(0x4A0C60)
-void TPanel::M_4A0C60()
+void TPanel::EndDraw_4A0C60()
 {
     TDrawArea* sub = render_area_20;
     need_redraw_38 = 0;
@@ -1258,7 +1258,7 @@ void TPanel::Present_4A0C90()
 // message (0x20D) falls through into the keyboard case; failed guards break
 // to the shared trailing `return 0`.
 MATCH_FUNC(0x4A0CD0)
-int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
+int TPanel::HandleMessage_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
 {
     if (active_6c == 0)
         return 0;
@@ -1298,8 +1298,8 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
         case 0x207: return t->MouseDown_70(3, pt[0], pt[1], ctrl, shift);
         case 0x208: return t->MouseUp_78(3, pt[0], pt[1], ctrl, shift);
         case 0x209: return t->DblClick_7C(3, pt[0], pt[1], ctrl, shift);
-        case 0x20b: return t->slot_34(msg, a4, a5);
-        case 0x20c: return t->slot_34(msg, a4, a5);
+        case 0x20b: return t->ExtraButton_88(msg, a4, a5);
+        case 0x20c: return t->ExtraButton_88(msg, a4, a5);
         }
     }
     case 0x100: case 0x102: case 0x104:
@@ -1324,7 +1324,7 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     {
         for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
         {
-            int r = n->panel_0->M_4A0CD0(a2, msg, a4, a5);
+            int r = n->panel_0->HandleMessage_4A0CD0(a2, msg, a4, a5);
             if (r)
                 return r;
         }
@@ -1333,7 +1333,7 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
         case 0x111: return Command_60(a4, a5);
         case 0x113: return Timer_68(a4, a5);
         case 0x114: case 0x115:
-            return slot_27(a4 & 0xffff, a4 >> 16);
+            return Scroll_6C(a4 & 0xffff, a4 >> 16);
         case 0x400: return User_64(a4, a5);
         }
     }
@@ -1347,7 +1347,7 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
 // one-shot state are present, dispatching by the +0xF1 mode, then scan the
 // +0x5C chain for the first object whose slot +0x4C reports success.
 MATCH_FUNC(0x4A1160)
-int TPanel::M_4A1160()
+int TPanel::Idle_4A1160()
 {
     if (active_6c != 0 && mouse_action_f0 == 1)
     {
@@ -1356,14 +1356,14 @@ int TPanel::M_4A1160()
         {
             mouse_action_f0 = 2;
             if (down_button_f1 == 1)
-                slot_38(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
+                LeftHold_98(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
             else
-                slot_43(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
+                RightHold_AC(down_x_c8, down_y_cc, down_ctrl_d0, down_shift_d4);
         }
     }
     for (T4A2280Node* n = last_child_5c; n; n = n->prev_4)
     {
-        int r = n->panel_0->slot_19();
+        int r = n->panel_0->Idle_4C();
         if (r != 0)
             return r;
     }
@@ -1513,7 +1513,7 @@ int TribePopUpHelp::M_4A1440()
         just_drawn_84 = 1;
     }
     for (T4A2280Node* n = first_child_58; n; n = n->next_8)
-        n->panel_0->slot_21();
+        n->panel_0->Paint_54();
     just_drawn_84 = 0;
     return 0;
 }
@@ -1579,21 +1579,21 @@ int TPanel::Char_4A15B0(unsigned a4, int a5)
 // 0x4A1600 — slot +0x88: inactive panels ignore it; offer it to the children
 // (tail back), else to slot +0x8C.
 MATCH_FUNC(0x4A1600)
-int TPanel::M_4A1600(unsigned msg, unsigned w, int l)
+int TPanel::ExtraButton_4A1600(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
     for (T4A2280Node* n = last_child_5c; n; n = n->prev_4) {
-        int r = n->panel_0->slot_34(msg, w, l);
+        int r = n->panel_0->ExtraButton_88(msg, w, l);
         if (r)
             return r;
     }
-    return slot_35(msg, w, l);
+    return OwnExtraButton_8C(msg, w, l);
 }
 
 // 0x4A1660 — slot +0x80: same shape with child slot +0x80 / own +0x84.
 MATCH_FUNC(0x4A1660)
-int TPanel::M_4A1660(unsigned msg, unsigned w, int l)
+int TPanel::Wheel_4A1660(unsigned msg, unsigned w, int l)
 {
     if (!have_focus_78)
         return 0;
@@ -1602,7 +1602,7 @@ int TPanel::M_4A1660(unsigned msg, unsigned w, int l)
         if (r)
             return r;
     }
-    return slot_33(msg, w, l);
+    return OwnWheel_84(msg, w, l);
 }
 
 #pragma function(strcpy)
@@ -1647,9 +1647,9 @@ int TPanel::MouseDown_4A16C0(int button, int x, int y,
     if (!handle_mouse_80)
         return 0;
     if (down_button_f1 == 1)
-        res = slot_37(x, y, ctrl, shift);
+        res = LeftDown_94(x, y, ctrl, shift);
     else if (down_button_f1 == 2)
-        res = slot_42(x, y, ctrl, shift);
+        res = RightDown_A8(x, y, ctrl, shift);
     return res;
 }
 
@@ -1676,7 +1676,7 @@ int TPanel::MouseMove_4A1830(int x, int y, int ctrl, int shift)
         }
         if (!handle_mouse_80)
             return 0;
-        return slot_36(x, y, ctrl, shift);
+        return Move_90(x, y, ctrl, shift);
     }
     if (!handle_mouse_80)
         return 0;
@@ -1692,11 +1692,11 @@ int TPanel::MouseMove_4A1830(int x, int y, int ctrl, int shift)
     }
     mouse_action_f0 = 3;
     if (down_button_f1 == 1)
-        slot_39(x, y, ctrl, shift);
+        LeftDrag_9C(x, y, ctrl, shift);
     else if (down_button_f1 == 2)
-        slot_44(x, y, ctrl, shift);
+        RightDrag_B0(x, y, ctrl, shift);
     else
-        slot_36(x, y, ctrl, shift);
+        Move_90(x, y, ctrl, shift);
     return 1;
 }
 
@@ -1727,9 +1727,9 @@ int TPanel::MouseUp_4A19E0(int button, int x, int y,
         return 0;
     int res;
     if (down_button_f1 == 1)
-        res = slot_40(x, y, ctrl, shift);
+        res = LeftUp_A0(x, y, ctrl, shift);
     else
-        res = slot_45(x, y, ctrl, shift);
+        res = RightUp_B4(x, y, ctrl, shift);
     if (res)
         return 0;
     if ((unsigned char)button == down_button_f1)
@@ -2169,7 +2169,7 @@ void TPanel::Get_4A22F0(int* out)
 // 0x4A2320 — slot +0xF0: point query default: outside (slot +0xCC) gives 0;
 // inside clears *a3/*a4, sets *a6 = -1, empties a7 and returns 1.
 MATCH_FUNC(0x4A2320)
-int TPanel::M_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
+int TPanel::QueryPoint_4A2320(int x, int y, int* a3, int* a4, int a5, int* a6,
                          char* a7, int a8)
 {
     if (!Contains_CC(x, y))

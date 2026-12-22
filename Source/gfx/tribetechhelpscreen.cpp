@@ -980,7 +980,7 @@ C_TribeTechHelpScreen_44F1D0::C_TribeTechHelpScreen_44F1D0(TPanel* parent, TTech
     (*pp)->SetActive_14(0);
     s->fe40 = 0;
     ((S4A1E50*)*pp)->M_4A1E50(1, 0);
-    (*pp)->slot_04((unsigned char)s->color_1cf0[13]);
+    (*pp)->SetColor_10((unsigned char)s->color_1cf0[13]);
     (*pp)->SetColor_45AF40(0, 0xe7e7);
     { TribePopUpHelp* p = *pp; p->fill_bg_f4 = 1; }
     (*pp)->SetStyle_F4(0, s->color_1cf0[17], s->color_1cf0[18], s->color_1cf0[19],
@@ -1678,9 +1678,9 @@ int TribeTechHelpScreen::Idle_451A60()
         fddc = 0;
         SetRedraw_20(1);
     }
-    int r = M_4A1160();
+    int r = Idle_4A1160();
     if (panel_808)
-        panel_808->slot_19();
+        panel_808->Idle_4C();
     return r;
 }
 #endif
@@ -4683,26 +4683,26 @@ done:
 MATCH_FUNC(0x45A1D0)
 void TribeTechHelpScreen::M_45A1D0()
 {
-    ((TPanel*)text_1c78)->slot_07(feac + fee4, fee8 + feb0, fea4, fea8);
-    txt_1cd0->slot_07(febc + fee4, fee8 + fec0, feb4, feb8);
-    ((TPanel*)civs_1cd4)->slot_07(fecc + fee4, fee8 + fed0, fec4, fec8);
+    ((TPanel*)text_1c78)->SetFixedPos_1C(feac + fee4, fee8 + feb0, fea4, fea8);
+    txt_1cd0->SetFixedPos_1C(febc + fee4, fee8 + fec0, feb4, feb8);
+    ((TPanel*)civs_1cd4)->SetFixedPos_1C(fecc + fee4, fee8 + fed0, fec4, fec8);
     for (int i = 0; i < tech_80c->count_0; i++) {
         int* ag = feec;
         TTextPanel* (*t0)[2] = txt_1c80;
         TTextPanel* (*t1)[2] = txt_1ca8;
         int y = (ag[i + 1] - ag[i]) / 2 + ag[i] + fedc;
-        t0[i][0]->slot_07(fed4 + fee4, fee8 + y, 0x96, 0x19);
-        t0[i][1]->slot_07(fed4 + fee4, y + fee8 + 0x11, 0x96, 0x19);
-        t1[i][0]->slot_07(fee4 - fed8 + fdd0, fee8 + y, 0x96, 0x19);
-        t1[i][1]->slot_07(fee4 - fed8 + fdd0, y + fee8 + 0x11, 0x96, 0x19);
+        t0[i][0]->SetFixedPos_1C(fed4 + fee4, fee8 + y, 0x96, 0x19);
+        t0[i][1]->SetFixedPos_1C(fed4 + fee4, y + fee8 + 0x11, 0x96, 0x19);
+        t1[i][0]->SetFixedPos_1C(fee4 - fed8 + fdd0, fee8 + y, 0x96, 0x19);
+        t1[i][1]->SetFixedPos_1C(fee4 - fed8 + fdd0, y + fee8 + 0x11, 0x96, 0x19);
     }
     TribeTechHelpScreen* self = this;
-    txt_1cd8[0]->slot_07(fe7c + self->fee4, self->fee8 + fe80, 0xa0, 0x19);
-    txt_1cd8[1]->slot_07(fe7c + self->fee4, self->fee8 + fe80 + fe84, 0xa0, 0x19);
-    txt_1cd8[2]->slot_07(fe7c + self->fee4, self->fee8 + fe80 + fe84 * 2, 0xa0, 0x19);
-    txt_1cd8[3]->slot_07(fe7c + self->fee4 + fea0, self->fee8 + fe80 + fe9c + fe84 * 3, 0xa0, 0x19);
-    txt_1ce8[0]->slot_07(fe88 + self->fee4, fe8c + self->fee8, fe90, fe94);
-    txt_1ce8[1]->slot_07(fe88 + self->fee4 + fe98, fe8c + self->fee8, fe90, fe94);
+    txt_1cd8[0]->SetFixedPos_1C(fe7c + self->fee4, self->fee8 + fe80, 0xa0, 0x19);
+    txt_1cd8[1]->SetFixedPos_1C(fe7c + self->fee4, self->fee8 + fe80 + fe84, 0xa0, 0x19);
+    txt_1cd8[2]->SetFixedPos_1C(fe7c + self->fee4, self->fee8 + fe80 + fe84 * 2, 0xa0, 0x19);
+    txt_1cd8[3]->SetFixedPos_1C(fe7c + self->fee4 + fea0, self->fee8 + fe80 + fe9c + fe84 * 3, 0xa0, 0x19);
+    txt_1ce8[0]->SetFixedPos_1C(fe88 + self->fee4, fe8c + self->fee8, fe90, fe94);
+    txt_1ce8[1]->SetFixedPos_1C(fe88 + self->fee4 + fe98, fe8c + self->fee8, fe90, fe94);
     text_1c78->SetText_108(text_143c, 0, 0);
 }
 
@@ -4894,7 +4894,7 @@ int* TribePopUpHelp::Compute_45AB10(int a2, int a3, int a4, int* a5, int* a6)
 MATCH_FUNC(0x45AB50)
 void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
 {
-    this->M_4A0890(a1, a2, w, h);
+    this->SetFixedPos_4A0890(a1, a2, w, h);
     field_f8 = 0;
     if (txt_188)
     {
@@ -4906,7 +4906,7 @@ void TribePopUpHelp::SetRect_45AB50(int a1, int a2, int w, int h)
         int y = b + 10;
         if (y > h - b - 10)
             y = 0;
-        txt_188->slot_07(x, y, tw, h - ((b + 10) + (b + 10)));
+        txt_188->SetFixedPos_1C(x, y, tw, h - ((b + 10) + (b + 10)));
     }
 }
 #endif
@@ -4976,11 +4976,11 @@ void TribePopUpHelp::SetIcons_45ABD0(int x, int y, int w, int h, HelpIcons_45ABD
         int th = h - rows * 40 - border_198;
         if (th < ty)
             th = h;
-        txt_188->M_4A0890(tx, ty, tw, th);
+        txt_188->SetFixedPos_4A0890(tx, ty, tw, th);
         return;
     }
     field_fc = 0;
-    this->slot_07(x, y, w, h);
+    this->SetFixedPos_1C(x, y, w, h);
 }
 #endif
 
@@ -5276,5 +5276,5 @@ int TribeTechHelpScreen::Input_45B5A0(int a1, unsigned msg, unsigned a3, int a4)
         YesNoBoxId_4A5E50(0xc1d, "CloseProgramDialog", 0x1c2, 0x64);
         return 1;
     }
-    return TPanel::M_4A0CD0(a1, msg, a3, a4);
+    return TPanel::HandleMessage_4A0CD0(a1, msg, a3, a4);
 }
