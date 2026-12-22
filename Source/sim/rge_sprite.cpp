@@ -720,18 +720,10 @@ char RGE_Sprite::Hit_526470(short x, short y, int frame, int a4)
 
 // 0x526550 — hit test of the record's own shape (lazily loaded): +0x2C mode
 // 1 = pixel test (0x51EC30), 2 = frame box (mirrored for flipped frames).
-// WIP: block layout + frame slots: the original keeps the shared `return 0`
-// block at the very end and merges the two x-range `jg` tails; ours places
-// it after the first box test (and f/box ints in other slots). Tried: case
-// order 2,1,0, one combined condition, breaks to the final return.
-// Wave 5: declaration order of x0..y1/f does not move the frame slots.
-// W7-6: two separate ifs in the mirrored arm put the `return 0` block at the
-// end (33 -> 22 lines). Left: the two x-range `jg` are not cross-jumped (the
-// original's mirrored arm jumps to the other arm's jg) and f sits between
-// x1 and y0 (orig after y1). Splitting the other tests changes nothing.
-// W10: the 0x526350 in-place mirror swap (t = -x0) gives 41; all four tests
-// split into single ifs: 36 (same).
-WIP_FUNC(0x526550)
+// Matched 2026-12-22 (wave 7, parked 8 -> 0): each arm tests the whole box positively and returns 1
+// (`if (x >= x0 && x <= x1 && y >= y0 && y <= y1) return 1;`, mirrored x in the other arm), then breaks
+// to the shared `return 0`: the two arms' y tests become one cross-jumped tail like the original's.
+MATCH_FUNC(0x526550)
 char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
 {
 #ifndef MATCHED_NATIVE
@@ -757,17 +749,13 @@ char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
         if (entry_1c) {
             entry_1c->FrameRect_51EB90(&x0, &y0, &x1, &y1, f);
             if (mir) {
-                if (x < -x1)
-                    break;
-                if (x > -x0)
-                    break;
+                if (x >= -x1 && x <= -x0 && y >= y0 && y <= y1)
+                    return 1;
             } else {
-                if (x < x0 || x > x1)
-                    break;
+                if (x >= x0 && x <= x1 && y >= y0 && y <= y1)
+                    return 1;
             }
-            if (y < y0 || y > y1)
-                break;
-            return 1;
+            break;
         }
         break;
     case 1:
