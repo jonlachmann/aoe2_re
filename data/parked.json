@@ -117,7 +117,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x54B9D0": {
-  "file": "Source/sim/C_vt6291AC.cpp",
+  "file": "Source/sim/tribe_action_trade.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "dupB epilogue placement",

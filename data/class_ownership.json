@@ -114,13 +114,13 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
-    "Source/sim/rge_action_gather.cpp": 7
+    "Source/sim/rge_action_gather.cpp": 7,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
-    "Source/sim/rge_action_gather.cpp"
+    "Source/sim/rge_action_gather.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -290,14 +290,14 @@
     "Source/app/C_vt61C524.cpp": 15,
     "Source/app/C_vt61C62C.cpp": 2,
     "Source/app/rge_action_transport.cpp": 6,
-    "Source/sim/C_vt61C8E4.cpp": 1,
-    "Source/sim/rge_action_gather.cpp": 1
+    "Source/sim/rge_action_gather.cpp": 1,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
     "Source/app/rge_action_transport.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
-    "Source/sim/rge_action_gather.cpp"
+    "Source/sim/rge_action_gather.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3771,13 +3771,13 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 1,
-    "Source/sim/C_vt61C8E4.cpp": 1,
-    "Source/sim/tribe_action_build.cpp": 8
+    "Source/sim/tribe_action_build.cpp": 8,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
-    "Source/sim/tribe_action_build.cpp"
+    "Source/sim/tribe_action_build.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -3923,15 +3923,15 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/tribe_action_build.cpp": 1,
-    "Source/sim/tribe_action_loot.cpp": 8
+    "Source/sim/tribe_action_loot.cpp": 8,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/tribe_action_build.cpp",
-    "Source/sim/tribe_action_loot.cpp"
+    "Source/sim/tribe_action_loot.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4045,17 +4045,17 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
     "Source/sim/tribe_action_deposit.cpp": 6,
-    "Source/sim/tribe_action_pickup.cpp": 1
+    "Source/sim/tribe_action_pickup.cpp": 1,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
     "Source/sim/tribe_action_deposit.cpp",
-    "Source/sim/tribe_action_pickup.cpp"
+    "Source/sim/tribe_action_pickup.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4097,15 +4097,15 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/tribe_action_auto_convert.cpp": 1,
-    "Source/sim/tribe_action_pickup.cpp": 7
+    "Source/sim/tribe_action_pickup.cpp": 7,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/tribe_action_auto_convert.cpp",
-    "Source/sim/tribe_action_pickup.cpp"
+    "Source/sim/tribe_action_pickup.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4123,15 +4123,15 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/rge_action_gather.cpp": 1,
-    "Source/sim/tribe_action_off_map_trade.cpp": 6
+    "Source/sim/tribe_action_off_map_trade.cpp": 6,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/rge_action_gather.cpp",
-    "Source/sim/tribe_action_off_map_trade.cpp"
+    "Source/sim/tribe_action_off_map_trade.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4177,13 +4177,13 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 13,
     "Source/app/C_vt61C62C.cpp": 1,
-    "Source/sim/C_vt61C8E4.cpp": 1,
-    "Source/sim/tribe_action_repair.cpp": 9
+    "Source/sim/tribe_action_repair.cpp": 9,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
-    "Source/sim/tribe_action_repair.cpp"
+    "Source/sim/tribe_action_repair.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4201,15 +4201,15 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/C_vt628FE4.cpp": 8,
-    "Source/sim/tribe_action_auto_convert.cpp": 1
+    "Source/sim/tribe_action_auto_convert.cpp": 1,
+    "Source/sim/tribe_action_trade.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/C_vt628FE4.cpp",
-    "Source/sim/tribe_action_auto_convert.cpp"
+    "Source/sim/tribe_action_auto_convert.cpp",
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4253,13 +4253,11 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
-    "Source/sim/C_vt6291AC.cpp": 8
+    "Source/sim/tribe_action_trade.cpp": 9
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
-    "Source/sim/C_vt6291AC.cpp"
+    "Source/sim/tribe_action_trade.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -4303,15 +4301,15 @@
    "owner_files": {
     "Source/app/C_vt61C524.cpp": 14,
     "Source/app/C_vt61C62C.cpp": 2,
-    "Source/sim/C_vt61C8E4.cpp": 1,
     "Source/sim/tribe_action_build.cpp": 2,
+    "Source/sim/tribe_action_trade.cpp": 1,
     "Source/sim/tribe_action_transform.cpp": 4,
     "Source/ui/C_pnl_btn.cpp": 2
    },
    "other_files": [
     "Source/app/C_vt61C62C.cpp",
-    "Source/sim/C_vt61C8E4.cpp",
     "Source/sim/tribe_action_build.cpp",
+    "Source/sim/tribe_action_trade.cpp",
     "Source/sim/tribe_action_transform.cpp",
     "Source/ui/C_pnl_btn.cpp"
    ],

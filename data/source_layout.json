@@ -12162,7 +12162,9 @@
    "0x54BE10",
    "0x54BE20",
    "0x54BEB0"
-  ]
+  ],
+  "path": "Source/sim/tribe_action_trade.cpp",
+  "path_name": "inferred: core vt:0x6291AC TRIBE_Action_Trade"
  },
  "TU221": {
   "kind": "game",
