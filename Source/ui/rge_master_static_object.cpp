@@ -1266,6 +1266,9 @@ void RGE_Master_Static_Object::SaveAll_479B10(int fd)
 // tx0 in edi / xa,xb in ebp,ebx at entry, we pick ebp/ebx/stack), and the master
 // height in section 4 is x87-resident in orig but spilled in ours.
 // WIP: 214 instructions differ (was 342; permute: decl reorders w/h/ty0/top/y1, inline temp ta, swapped xa/xb/ya/yb stores, comm swaps, paren removes/restores, split reassigned t into t_s1, swapped mry/mh decls; cleaned blank line, dead t_s1 restore, tx0 paren; kept t_s1 init and mh paren for gain). Left: register/scheduling differences.
+// wave 7 2026-12-22 (228 -> 239, call order fix): the original converts x0, x1, y0, y1 (the _ftol calls on
+// [esp+0x74], [0x40], [0x3c], [0x38]); the permuter's tx0/ty0/tx1/ty1 order converted y0 second. Left:
+// this in ebx (ours edi) from the entry on, which rotates every role after it.
 WIP_FUNC(0x47A080)
 char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, float x, float y, int* out_id,
                                        char check_visible, char check_terrain, int unused6,
@@ -1291,8 +1294,8 @@ char RGE_Master_Moving_Object::CheckPlacement_47A080(S47A080Player* player, floa
         return 7;
 
     short tx0 = (short)x0;
-    short ty0 = (short)y0;
     short tx1 = (short)x1;
+    short ty0 = (short)y0;
     short ty1 = (short)y1;
 
     short xa, xb, ya, yb;
