@@ -3676,7 +3676,9 @@ void TRIBE_Screen_Game::SetPlayer_4DF230(int unused, int id)
 // wave 6 2026-12-21: no change (3) from a `int* pp = &player_1214` / `SGSelObj**` slot pointer, an
 // `int sel` copy, inline Own()/Sel() helpers taking o, `if (player_1214) { o = ..; if (..) {..; return;} }`
 // with the else tail after it, `o != 0`, swapped compares and zero-test spellings (swapcmp/zsweep).
-WIP_FUNC(0x4DF6B0)
+// wave 7 2026-12-22 (3 -> MATCH): no `o` local at all: every read is `((SGSelObj*)player_1214)->`
+// (C2 CSEs the member reads; the original's eax load + `mov edi,eax` copy comes from that CSE web).
+MATCH_FUNC(0x4DF6B0)
 void TRIBE_Screen_Game::TrackSelected_4DF6B0()
 {
 #ifndef MATCHED_NATIVE
@@ -3695,11 +3697,12 @@ void TRIBE_Screen_Game::TrackSelected_4DF6B0()
         if (st != 1 && st != 0x12 && st != 0xe && st != 2 && st != 3 && st != 8 &&
             st != 9 && st != 0xa && st != 0x14)
             g_game_6645c4->slot_004(0, 0);
-        SGSelObj* o = (SGSelObj*)player_1214;
-        if (o && o->owner_c == g_game_6645c4->CurrentPlayer_41F840() && o->master_8->type_4 == 0x50 &&
-            o->f1fc && o->f20c != o->f4)
+        if (player_1214 && ((SGSelObj*)player_1214)->owner_c == g_game_6645c4->CurrentPlayer_41F840() &&
+            ((SGSelObj*)player_1214)->master_8->type_4 == 0x50 && ((SGSelObj*)player_1214)->f1fc &&
+            ((SGSelObj*)player_1214)->f20c != ((SGSelObj*)player_1214)->f4)
         {
-            game_1200->cmd_70->Move_5247B0(g_740680, o->f200, o->f204, o->f208);
+            game_1200->cmd_70->Move_5247B0(g_740680, ((SGSelObj*)player_1214)->f200,
+                                           ((SGSelObj*)player_1214)->f204, ((SGSelObj*)player_1214)->f208);
             game_1200->cmd_70->M_5247E0(g_740680, 1);
             M_4E4CE0();
         }
