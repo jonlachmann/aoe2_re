@@ -1048,5 +1048,83 @@
 "name": "field_1A4",
 "new": "deleted_1A4",
 "why": "set by the Delete bodies 0x533FC0 / 0x52F300; Corpse_530770 drops the pile unit only when 0"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "x_38",
+"new": "world_x_38",
+"why": "same offset in the unit hierarchy: RGE_Static_Object world_x_38"
+},
+{
+"cls": "C_vt61E328_434860",
+"name": "x_38",
+"new": "world_x_38",
+"why": "view of RGE_Combat_Object (same field at +0x38): same offset in the unit hierarchy: RGE_Static_Object world_x_38"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "y_3c",
+"new": "world_y_3c",
+"why": "same offset in the unit hierarchy: RGE_Static_Object world_y_3c"
+},
+{
+"cls": "C_vt61E328_434860",
+"name": "y_3c",
+"new": "world_y_3c",
+"why": "view of RGE_Combat_Object (same field at +0x3C): same offset in the unit hierarchy: RGE_Static_Object world_y_3c"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "z_40",
+"new": "world_z_40",
+"why": "same offset in the unit hierarchy: RGE_Static_Object world_z_40"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "state_48",
+"new": "object_state_48",
+"why": "same offset in the unit hierarchy: RGE_Static_Object object_state_48"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_4e",
+"new": "type_4e",
+"why": "same offset in the unit hierarchy: RGE_Static_Object type_4e"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_6c",
+"new": "ai_6c",
+"why": "same offset in the unit hierarchy: RGE_Static_Object ai_6c (unit AI module)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "f_b8",
+"new": "angle_B8",
+"why": "same offset in the unit hierarchy: RGE_Action_Object angle_B8 (facing)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_130",
+"new": "actions_130",
+"why": "same offset in the unit hierarchy: RGE_Action_Object actions_130 (action list)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_138",
+"new": "sprites_138",
+"why": "same offset in the unit hierarchy: TRIBE_Combat_Object sprites_138 (attached sprites)"
+},
+{
+"cls": "C_vt61E328_434860",
+"name": "field_138",
+"new": "sprites_138",
+"why": "view of RGE_Combat_Object (same field at +0x138): same offset in the unit hierarchy: TRIBE_Combat_Object sprites_138 (attached sprites)"
+},
+{
+"cls": "RGE_Combat_Object",
+"name": "field_1c4",
+"new": "inner_1C4",
+"why": "same offset in the unit hierarchy: RGE_Action_Object inner_1C4"
 }
 ]

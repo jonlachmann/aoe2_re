@@ -232,23 +232,23 @@ public:
     char pad_24[0x30 - 0x24];
     float hp_30;                  // +0x30 hit points (0x4355E0)
     char pad_34[0x38 - 0x34];
-    float x_38;                   // +0x38
-    float y_3c;                   // +0x3C
-    float z_40;               // +0x40 z (x87 in 0x48D400/0x529DB0; unit world_z_40)
+    float world_x_38;                   // +0x38
+    float world_y_3c;                   // +0x3C
+    float world_z_40;               // +0x40 z (x87 in 0x48D400/0x529DB0; unit world_z_40)
     char pad_44[0x48 - 0x44];
-    unsigned char state_48;       // +0x48
+    unsigned char object_state_48;       // +0x48
     char pad_49[0x4e - 0x49];
-    unsigned char field_4e;       // +0x4E
+    unsigned char type_4e;       // +0x4E
     char pad_4f[0x6c - 0x4f];
-    class T435AD0Obj6c* field_6c; // +0x6C
+    class T435AD0Obj6c* ai_6c; // +0x6C
     char pad_70_2[0x48];
-    float f_b8;  // +0xB8
+    float angle_B8;  // +0xB8
     char pad_BC[0x60];
     int f_11c;  // +0x11C
     char pad_120[0x10];
-    class T4060A0Queue* field_130; // +0x130
+    class T4060A0Queue* actions_130; // +0x130
     char pad_134[0x138 - 0x134];
-    struct S436D50Spr* field_138[9]; // +0x138 attached sprites
+    struct S436D50Spr* sprites_138[9]; // +0x138 attached sprites
     unsigned int vis_15c;         // +0x15C, visibility bit mask
     unsigned char radius_160;     // +0x160
     unsigned char field_161;      // +0x161
@@ -262,7 +262,7 @@ public:
     char pad_170[0x178 - 0x170];
     int field_178;                // +0x178 credited id for kind-0x3C attackers (0x4355E0)
     char pad_17c[0x1c4 - 0x17c];
-    RGE_Combat_Object* field_1c4;        // +0x1C4
+    RGE_Combat_Object* inner_1C4;        // +0x1C4
 
     void Damage_4355E0(int a1, int a2, float a3, void* a4, RGE_Combat_Object* a5, int a6); // 0x4355E0 (slot +0x78)
     float Armor_4356F0(int n, struct S436B50Ent* atk, float mult, int a4, int a5);    // 0x4356F0

@@ -65,8 +65,8 @@ void C_cluster_436E30::Add_436F10(RGE_Combat_Object* o)
     if (count_8 >= cap_4)
         Grow_436E70(cap_4 + 0x100);
     ents_c[count_8].obj = o;
-    ents_c[count_8].x = (int)o->x_38;
-    ents_c[count_8].y = (int)o->y_3c;
+    ents_c[count_8].x = (int)o->world_x_38;
+    ents_c[count_8].y = (int)o->world_y_3c;
     ents_c[count_8].bits = o->vis_15c;
     int big;
     if (((RGE_Master_Static_Object*)o->master_08)->radius_x_34 >= g_61c598)
@@ -119,7 +119,7 @@ void C_cluster_436E30::Refresh_437030()
             RGE_Combat_Object* o = e->obj;
             g_occ_grid_772278->Update_5DCEF0(o->id_04, o->owner_0c->player_id, e->x, e->y,
                                o->field_161, ((RGE_Master_Static_Object*)o->master_08)->cls_16,
-                               e->bits, bits, o->field_138);
+                               e->bits, bits, o->sprites_138);
             e->bits = bits;
             o->vis_15c = bits;
         }
