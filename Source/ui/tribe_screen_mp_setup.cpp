@@ -1,3 +1,8 @@
+// tribe_screen_mp_setup.cpp: TU174 of the original link order (0x4F4920-0x4FFC10), medium confidence; name: inferred: core vt:0x6258F8 TRIBE_Screen_MP_Setup.
+// Classes: vt:0x6258F8; "MP Setup Screen" (multiplayer chat/game-setup screen)
+// Assembled by Scripts/tu_move.py from Source/ui/C_vt6256F8.cpp, Source/ui/C_vt6258F8.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/ui/C_vt6258F8.cpp
 #include "ui/C_vt6258F8.hpp"
 #include "sim/C_vt62C1E0.hpp"
 #include "matched_mem.h"
@@ -287,6 +292,453 @@ public:
 // Tried scoped T4920Per* p around new expression (37), p only around following calls (37),
 // scoped loop counter ii for T4920Per loop (10, shifted diff from register roles to frame slots).
 static inline int DA_4F4920() { return g_game_6645c4->drawArea_6C; }
+#endif
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td4f6080 {
+public:
+    void Other_4f6080();
+};
+
+// 0x4F6080 — destructor (vtable 0x6258F8): delete the +0xD18 player table,
+// abort the comm transfers (0x431680) and the receiving file (0x430A70),
+// destroy the named screens/dialogs this one may have opened (the scenario
+// screen only when 0x4217C0), delete every child control through 0x4A2120
+// (some slots twice, as in the original), free the +0xB90 button shapes
+// and run the panel_ez screen dtor 0x4B9B50. The view base gives the
+// compiler-emitted vptr store and the EH frame.
+#include "ui/C_cluster_49F630.hpp"     // g_panel_system_66ea48 panel system
+class SdBase4F6080 {
+public:
+    virtual void Vt_00();
+    ~SdBase4F6080();               // 0x4B9B50
+    void Destroy_4A2120(void* slot);
+    char pad_04[0x7f8 - 4];
+};
+class C_vt6258F8_4F6080 : public SdBase4F6080 {
+public:
+    TPanel* title_7f8;        // +0x7F8
+    TPanel* field_7fc;
+    TPanel* field_800;
+    TPanel* field_804;
+    TPanel* field_808;
+    TPanel* field_80c;
+    TPanel* field_810;
+    TPanel* field_814;
+    TPanel* field_818;
+    char pad_81c[0x840 - 0x81c];
+    TPanel* name_label_840[8];
+    TPanel* ai_list_860[8];
+    TPanel* civ_label_880[8];
+    TPanel* field_8a0[8];
+    TPanel* cd_label_8c0[8];
+    TPanel* field_8e0[8];
+    TPanel* color_label_900[8];
+    TPanel* team_label_920[8];
+    TPanel* percent_940[8];
+    TPanel* color_btn_960[8];
+    TPanel* team_btn_980[8];
+    TPanel* player_drop_9a0[8];
+    TPanel* civ_drop_9c0[8];
+    TPanel* field_9e0[8];
+    TPanel* chat_input_a00;   // +0xA00
+    TPanel* field_a04;
+    TPanel* chat_a08;
+    TPanel* field_a0c;
+    TPanel* settings_btn_a10;
+    TPanel* info_text_a14;
+    TPanel* field_a18;
+    TPanel* summary_a1c[20];  // +0xA1C
+    TPanel* field_a6c[20];    // +0xA6C
+    TPanel* other_players_lbl_abc;   // +0xABC
+    TPanel* other_players_ac0;
+    TPanel* field_ac4;
+    TPanel* start_btn_ac8;
+    TPanel* field_acc;
+    TPanel* field_ad0;
+    TPanel* cancel_btn_ad4;
+    TPanel* field_ad8;
+    TPanel* ready_btn_adc;
+    TPanel* close_btn_ae0;
+    TPanel* field_ae4;
+    TPanel* game_type_lbl_ae8;   // +0xAE8 label/drop-down pairs
+    TPanel* game_type_aec;
+    TPanel* map_type_lbl_af0;
+    TPanel* map_type_af4;
+    TPanel* map_size_lbl_af8;
+    TPanel* map_size_afc;
+    TPanel* difficulty_lbl_b00;
+    TPanel* difficulty_b04;
+    TPanel* resources_lbl_b08;
+    TPanel* resources_b0c;
+    TPanel* start_age_lbl_b10;
+    TPanel* start_age_b14;
+    TPanel* population_lbl_b18;
+    TPanel* population_b1c;
+    TPanel* victory_lbl_b20;
+    TPanel* victory_b24;
+    TPanel* score_lbl_b28;
+    TPanel* score_b2c;
+    TPanel* time_lbl_b30;
+    TPanel* time_b34;
+    TPanel* check_b38[5];     // +0xB38 check buttons
+    TPanel* check_lbl_b4c[5]; // +0xB4C their labels
+    TPanel* game_speed_lbl_b60;
+    TPanel* game_speed_b64;
+    TPanel* reveal_map_lbl_b68;
+    TPanel* reveal_map_b6c;
+    TPanel* lock_speed_lbl_b70;
+    TPanel* lock_speed_b74;
+    TPanel* lock_teams_lbl_b78;
+    TPanel* lock_teams_b7c;
+    TPanel* record_lbl_b80;
+    TPanel* record_b84;
+    char pad_b88[0xb90 - 0xb88];
+    TShape* shapes_b90;     // +0xB90 button shapes
+    char pad_b94[0xd18 - 0xb94];
+    T6258Deletable* player_table_d18;   // +0xD18
+    char pad_d1c[0xd28 - 0xd1c];
+    TPanel* ip_btn_d28;       // +0xD28
+    TPanel* tech_tree_btn_d2c;
+    TPanel* reset_btn_d30;
+    virtual void Vt_00();
+    ~C_vt6258F8_4F6080();
+};
+
+// 0x4F6BE0 — log and broadcast countdown message `code` (type 0x37); the
+// final counts (10, 5, 1) and the abort also update the local display.
+struct T4F6BE0Msg {
+    char b_00;
+    char type_01;
+    char pad_02[6];
+    int code_08;
+    int pad_0c;
+};
+
+// 0x4F6C50 — slot +0xC4 (child notify) of the setup screen, shared with the
+// 0x6256F8 screen: the bottom buttons (ready, leave, busy, IP dialog, tech
+// tree), the per-player colour/team/type/civ controls, the chat edit box,
+// the option drop-downs and the dialogs it opened (by panel name).
+#include "ui/C_vt6256F8.hpp"
+#include "ui/C_pnl_edit.hpp"
+#include "ui/C_vt621F6C_views.hpp"
+#include "gfx/T464FD0.hpp"
+#include "app/C_vt61C62C.hpp"
+#include "ui/C_cluster_49F630.hpp"
+// local view kept: the tech tree screen class (ctor 0x44F1D0) is TU-local in gfx/C_TribeTechHelpScreen.cpp
+class T6258TechTree {
+public:
+    T6258TechTree(TRIBE_Screen_MP_Setup* parent, void* player, int civ);   // 0x44F1D0
+    virtual void Destroy_00(int flags);
+    char pad_04[0xdc - 4];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x1d98 - 0xe0];
+};
+// local view kept: the scenario selection screen (ctor 0x51C320) has no header class
+class T6258ScnScreen { public: T6258ScnScreen(); char pad[0x854]; };
+// local view kept: the base slot 0 is declared without its flags argument
+class T6258Dialog { public: virtual void Destroy_00(int flags); };
+
+// 0x4F8000 — slot +0x168 launch check (multiplayer): reset the chat filters,
+// then refuse (message box) unless the host may launch: everyone ready, the
+// scenario/colour/civ rules hold, the teams and human count are valid and the
+// computer players' names fit; on success start the countdown (a != 0) or
+// launch through slot +0x16C.
+// WIP: only block layout differs (+0x5C bytes of the team section): the
+// original puts the team loop's state-2 arm (used[team-1] test) and the 2nd
+// civ check's error block out of line right after the 2nd civ loop (behind a
+// jmp to the teams<2 test); ours keeps the arm inline and emits that error
+// block after the 0x25C3 block. Tried: continue/goto/inverted arm, inline
+// helper for the civ loop, no shared few: label (layout unchanged).
+#include "ui/C_pnl_lst.hpp"
+typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
+
+// 0x4F8D70 — when the colour drop-down offers enough colours, give every
+// human (state 2/4) a random free colour (first free one as fallback).
+extern int __cdecl rand_5FCA45();
+
+// 0x4F8EE0 — show our host names/addresses (0x423670 resolver) in an
+// "IPDialog" message box, or string 0x238D when there are none.
+#include "game/C_cluster_423670.hpp"
+class T4F8EE0Ip : public TLocalAddressList {   // local view kept: real ctor (0x423670) / dtor (0x4237B0) for the new/delete EH state
+public:
+    T4F8EE0Ip(TCommunications_Handler* owner);
+    ~T4F8EE0Ip();
+};
+
+// 0x4F9170 — cancel the setup screen: single player (or a scenario game) goes
+// back to "Select Scenario Screen" / "Main Menu"; outside a lobby launch the
+// session is closed (0x42D020(5)) and the main menu is built; a lobby launch
+// (a1) or a host's first cancel shows the "Main Error Screen" (0x96A) or the
+// "SessionCancelledOKDialog". Returns 1 when the cancel was deferred.
+#ifndef MATCHED_NATIVE
+#include "ui/S4FFDE0.hpp"         // S4FFE00 (screen text forwarder)
+class T4F9170Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
+public:
+    T4F9170Menu();                // 0x4EB4B0
+    char pad_00[0xd2c];
+};
+class T4F9170Err {                // local view kept: real ctor (0x4F2390) for the new-expression EH state
+public:
+    T4F9170Err();                 // 0x4F2390
+    char pad_00[0xdc];
+    int field_dc;                 // +0xDC error flag
+    char pad_e0[0x7f0 - 0xe0];
+};
+#endif
+
+#include "ui/C_pnl_lst.hpp"
+
+// 0x4F9890 — apply a player-setting change received from the host (called by
+// the comm object, 0x432ECC..): 0x17CF colour, 0x17D0 civ, 0x17D1 team of
+// player `player` (1-based) set to `value`; refresh its labels, store it in
+// the game object and re-send it when that player is us. Ignored once the
+// session status (0x42D0D0) is 13 or more. The view's name is the caller's
+// (game/C_global_66451C.cpp).
+#include "ui/T4F9890.hpp"
+
+// 0x4FC370 — unless 0x4F9170 handled it, show message 0x25C9 (a set) or
+// 0x25CA on the current screen.
+#include "ui/C_cluster_49F630.hpp"
+
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
+extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two colour ladders apart)
+#pragma intrinsic(memset)
+
+// 0x4FE070 — multiplayer: show the +0xD30 button unless the host's settings
+// block (comm +0x15F0, 0x434530, same defaults as 0x4FF020) locks any option;
+// M_42D490 false: hide. Get4FE070 loads the source before &s (the original's
+// lea-after-load order).
+struct T4FE070Src {
+    char pad_00[0x178];
+    int field_178;                // +0x178 settings present
+};
+#pragma intrinsic(strcpy)
+static inline void Init4FE070(T4FF020Settings* s)
+{
+    memset(s->civs_00, 1, sizeof(s->civs_00));
+    s->civs_set_0f = 0;
+    s->game_type_10 = 0;
+    s->game_type_set_11 = 0;
+    strcpy(s->name_12, g_662be0);
+    s->map_types_set_126 = 0;
+    memset(s->map_types_116, 1, sizeof(s->map_types_116));
+    s->map_size_127 = 2;
+    s->map_size_set_128 = 0;
+    s->field_157 = 3;
+    s->field_155 = 1;
+    s->field_156 = 0;
+    s->difficulty_129 = 2;
+    s->difficulty_set_12a = 0;
+    s->resources_12b = 0;
+    s->resources_set_12c = 0;
+    s->population_130 = 100;
+    s->population_set_134 = 0;
+    s->game_speed_135 = 1;
+    s->game_speed_set_136 = 0;
+    s->start_age_137 = 0;
+    s->start_age_set_138 = 0;
+    s->victory_139 = 0;
+    s->victory_set_13a = 0;
+    s->victory_value_13c = 0;
+    s->victory_value_set_140 = 0;
+    s->team_together_141 = 0;
+    s->team_together_set_142 = 0;
+    s->lock_teams_143 = 0;
+    s->lock_teams_set_144 = 0;
+    s->record_set_147 = 0;
+    s->record_148 = 0;
+    s->lock_speed_145 = 0;
+    s->lock_speed_set_146 = 0;
+    s->reveal_map_149 = 0;
+    s->reveal_map_set_14a = 0;
+    s->all_techs_14b = 0;
+    s->all_techs_set_14c = 0;
+    s->cheats_14d = 0;
+    s->cheats_set_14e = 0;
+    s->my_civ_14f = 0xe;
+    s->my_civ_set_150 = 0;
+    s->my_color_151 = 1;
+    s->my_color_set_152 = 0;
+    s->my_team_153 = 1;
+    s->my_team_set_154 = 0;
+}
+static inline int Get4FE070(T4FF020Settings* s)
+{
+    S434530* src = g_comm_handler_664520->lobby_15f0;
+    return src->GetSettings_434530(s);
+}
+
+#include "globals.hpp"               // g_662be0
+#include <string.h>
+#pragma intrinsic(memset)
+#pragma intrinsic(strcpy)
+
+#pragma function(memset)
+#pragma intrinsic(strcpy)
+
+// ---- from Source/ui/C_vt6256F8.cpp
+#include "C_vt6256F8.hpp"
+#include "gfx/T464FD0.hpp"   // player-profile list (app +0x1C)
+#include "globals.hpp"
+#include "C_pnl_btn.hpp"
+
+typedef int (__cdecl *Sprintf3Fn_4F6850)(char*, int, int);
+
+class T4F6850Ctl {
+public:
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4();
+    virtual void SetVisible_14(int v);
+    void SetColor_4BBA80(int color, int b);
+};
+// +0xFC is far down the vtable: declare via padding slots.
+class T4F6850Text : public T4F6850Ctl {
+public:
+    virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10();
+    virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15();
+    virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20();
+    virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25();
+    virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30();
+    virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
+    virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40();
+    virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45();
+    virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50();
+    virtual void s51(); virtual void s52(); virtual void s53(); virtual void s54(); virtual void s55();
+    virtual void s56(); virtual void s57(); virtual void s58(); virtual void s59(); virtual void s60();
+    virtual void s61(); virtual void s62();
+    virtual void SetText_fc(char* text, int b);
+    void SetTextColors_4BBA80(int color, int shadow);
+};
+class T6256Label {
+public:
+    char pad_00[0x108];
+    int field_108;                  // +0x108
+    int M_4B2A10(int a1);
+    int SelectByValue_4B2810(int a1);
+    int GetSelectedText_4B2A50();
+    int M_4B28B0(int v);
+    int M_4B2A90();
+};
+#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
+#include "game/S438120.hpp"
+#include "sim/C_cluster_520CE0.hpp"
+class T4F6850Btn { public: void SetDisabled_4AF980(int v); };
+#include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
+
+class Td4f37c0 {
+public:
+    void Other_4f37c0();
+};
+
+// 0x4F37C0 — destructor: release the eight +0xDBC controls (0x4A2120), then
+// the setup-screen base dtor 0x4F6080 (shadow base for the compiler-emitted
+// vptr store and EH frame).
+class SdBase4F37C0 {             // local view kept: real base dtor (0x4F6080) for the EH frame
+public:
+    virtual void Vt_00();
+    ~SdBase4F37C0();
+    char pad_04[0xda4 - 4];
+};
+class C_vt6256F8_4F37C0 : public SdBase4F37C0 {
+public:
+    int f_da4;                    // +0xDA4
+    char pad_da8[0xdbc - 0xda8];
+    void* f_dbc[8];               // +0xDBC
+    virtual void Vt_00();
+    ~C_vt6256F8_4F37C0();
+    void Destroy_4A2120(void* slot);
+};
+
+// 0x4F3460 — constructor: setup-screen base ctor 0x4F4920, then eight hidden
+// "hourglas.slp" pictures down the player column (+0xDBC), blank the eight
+// +0x840 player name texts, and with a game name load it (0x4F3560).
+class SdBase4F3460 {             // local view kept: real base ctor (0x4F4920) / dtor (0x4F6080) for the EH frame
+public:
+    virtual void Vt_00();
+    SdBase4F3460();
+    ~SdBase4F3460();
+    char pad_04[0x840 - 4];
+    T4F6850Text* name_840[8];     // +0x840
+    char pad_860[0xda4 - 0x860];
+};
+class TPic4F3460 : public T4F6850Ctl {   // local view kept: real ctor 0x4B7F20 for the new-expression EH state
+public:
+    TPic4F3460();
+    int M_4B8040(int a1, void* parent, int x, int y, int w, int h, char* file,
+                 int id, int a9, int a10);
+    char pad_04[0x244 - 4];
+};
+class C_vt6256F8_4F3460 : public SdBase4F3460 {
+public:
+    int f_da4;                    // +0xDA4
+    char pad_da8[0xdbc - 0xda8];
+    TPic4F3460* f_dbc[8];         // +0xDBC
+    virtual void Vt_00();
+    C_vt6256F8_4F3460(char* game);
+    void Load_4F3560(char* game);
+};
+extern char g_662be0[];
+
+// 0x4F3560 — load saved game `game` into the +0xDDC header, take over our
+// name, player number and checksum, copy our civ/colour/team into the
+// screen and the game object and the controls, blank the name labels,
+// refresh, then mark every saved human/computer slot's state.
+extern TSavedGameList* g_saved_game_list_66450c;
+
+typedef void (__cdecl *Log4_4F3B70)(int, int, char*, int);
+typedef void (__cdecl *Log5_4F3B70)(int, int, char*, int, int);
+typedef void (__cdecl *LogS_4F3B70)(int, int, char*, int, char*);
+typedef int (__cdecl *Sprintf2_4F3B70)(char*, char*);
+typedef int (__cdecl *Sprintf3_4F3B70)(char*, char*, int);
+typedef int (__cdecl *Sprintf3s_4F3B70)(char*, char*, char*);
+#define REC hdr_ddc.players_5c4[slot]
+
+#undef REC
+
+// 0x4F4420 — slot +0x64 override: COMM_LAUNCH_GAME (0x17AF) starts the saved
+// game (stop the +0xB9C sound, reset the chat, load the comm object's save
+// name); everything else goes to the base handler 0x4F9AE0.
+#include "game/S422D50.hpp"
+typedef void (__cdecl *Log4_4F4420)(int, char*, int, int);
+
+#include "ui/C_cluster_49F630.hpp"
+
+extern "C" void __cdecl sub_5FCA3B(unsigned int seed);   // srand
+class T4F5AB0Prof {
+public:
+    void ApplySetup_465110();
+    void Apply_465140();
+};
+
+// 0x4F6610 — when our civ selection changed (or nothing plays), stop the
+// +0xB9C stream and start the civ's music (stream\\<civ>.mp3).
+// Left: switch and prologue exact; the restart tail's block layout differs. The
+// original keeps the ba0 == -1 block first (snd load via ecx) and the "civ
+// changed" arm jumps back into it; the "same civ" arm loads snd via eax. Tried
+// three PLAY copies, a goto, arm orders, an snd local per arm.
+// W8 (jumps/ralog): the layout follows registers: the original's changed arm
+// loads g into ecx like the -1 block, so its `ba0 = M(); snd = sm` tail
+// cross-jumps into the -1 block; ours gets edx (= the same arm's copy). The
+// original makes one more rr pick first: `mov ecx,[ba0]; cmp ecx,eax` where
+// ours compares memory. It also hoists the IsPlaying arg setup above the je.
+// `M() != ba0` and a goto-fresh form compile the same.
+// WIP: 80 instructions differ (was 82; permute: moved soundManager cache in same-civ arm, parenthesised p expression; cleaned pad/tmp1/parens).
+// WIP: 77 instructions differ (was 80; permute: if_negate_swap nested arms, temp tmp3 soundManager read, parens around field_ba0/snd; cleaned pad, redundant tmp1, parens and brace formatting; tmp3 kept because removing loses gain). Left: register/scheduling differences.
+// logic-check 2026-12-16: imms 5/0xe, calls 12/13 = codegen: 5/0xe are switch index-table bytes after ret; M_4B2A90 3/4: the original's changed arm jumps back into the -1 block's `ba0 = M()`, ours has its own copy
+// blk-near 2026-12-18: 4 tries + cached guided_search (no improvement), best blk 25 (baseline), no drop.
+// Tried reorder -1 arm first flattened (32), invert outer condition preserving nested inner if (32),
+// combined condition shared tail (53), explicit set_music goto label (28); guided_search 25 -> 25.
+// cleaned-types wave 2026-12-20 (blk 25 -> 17): -1 / changed / same arms as one if-else chain, no
+// snd local (the load reads g->soundManager_90 itself): the IsPlaying setup is hoisted above the je
+// and ba0 is compared from a register like the original. Left: the original loads the manager in the
+// -1 block and in the same-civ arm (eax) before the shared LoadEx and the changed arm cross-jumps into
+// the -1 block's `ba0 = M()`; with a per-arm `snd = sm` (flat, 29) the hoist is lost; three LoadEx
+// copies (31), gotos into the -1 block (22..31) tried.
+static inline TSound_Driver* Snd_4F6610() { return g_game_6645c4->soundManager_90; }
+
+#undef REC
+
+#ifndef MATCHED_NATIVE
 // wave 3 2026-12-21 (blk 10 -> 6): the T4920Per loop reads the draw area through an inline accessor
 // (a named local there 40, the y ternary as if/else 44+). Left: only frame slots (this / new-temp
 // 0x1C/0x20 and the spec/num arrays swapped).
@@ -572,11 +1024,6 @@ C_vt6258F8_4F4920::C_vt6258F8_4F4920() : TScreen4F4920("MP Setup Screen")
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
-class Td4f6080 {
-public:
-    void Other_4f6080();
-};
 MATCH_FUNC(0x4F5A90)
 TRIBE_Screen_MP_Setup* TRIBE_Screen_MP_Setup::D_4F5A90(int flags)
 {
@@ -586,110 +1033,191 @@ TRIBE_Screen_MP_Setup* TRIBE_Screen_MP_Setup::D_4F5A90(int flags)
     return this;
 }
 
-// 0x4F6080 — destructor (vtable 0x6258F8): delete the +0xD18 player table,
-// abort the comm transfers (0x431680) and the receiving file (0x430A70),
-// destroy the named screens/dialogs this one may have opened (the scenario
-// screen only when 0x4217C0), delete every child control through 0x4A2120
-// (some slots twice, as in the original), free the +0xB90 button shapes
-// and run the panel_ez screen dtor 0x4B9B50. The view base gives the
-// compiler-emitted vptr store and the EH frame.
-#include "ui/C_cluster_49F630.hpp"     // g_panel_system_66ea48 panel system
-class SdBase4F6080 {
-public:
-    virtual void Vt_00();
-    ~SdBase4F6080();               // 0x4B9B50
-    void Destroy_4A2120(void* slot);
-    char pad_04[0x7f8 - 4];
-};
-class C_vt6258F8_4F6080 : public SdBase4F6080 {
-public:
-    TPanel* title_7f8;        // +0x7F8
-    TPanel* field_7fc;
-    TPanel* field_800;
-    TPanel* field_804;
-    TPanel* field_808;
-    TPanel* field_80c;
-    TPanel* field_810;
-    TPanel* field_814;
-    TPanel* field_818;
-    char pad_81c[0x840 - 0x81c];
-    TPanel* name_label_840[8];
-    TPanel* ai_list_860[8];
-    TPanel* civ_label_880[8];
-    TPanel* field_8a0[8];
-    TPanel* cd_label_8c0[8];
-    TPanel* field_8e0[8];
-    TPanel* color_label_900[8];
-    TPanel* team_label_920[8];
-    TPanel* percent_940[8];
-    TPanel* color_btn_960[8];
-    TPanel* team_btn_980[8];
-    TPanel* player_drop_9a0[8];
-    TPanel* civ_drop_9c0[8];
-    TPanel* field_9e0[8];
-    TPanel* chat_input_a00;   // +0xA00
-    TPanel* field_a04;
-    TPanel* chat_a08;
-    TPanel* field_a0c;
-    TPanel* settings_btn_a10;
-    TPanel* info_text_a14;
-    TPanel* field_a18;
-    TPanel* summary_a1c[20];  // +0xA1C
-    TPanel* field_a6c[20];    // +0xA6C
-    TPanel* other_players_lbl_abc;   // +0xABC
-    TPanel* other_players_ac0;
-    TPanel* field_ac4;
-    TPanel* start_btn_ac8;
-    TPanel* field_acc;
-    TPanel* field_ad0;
-    TPanel* cancel_btn_ad4;
-    TPanel* field_ad8;
-    TPanel* ready_btn_adc;
-    TPanel* close_btn_ae0;
-    TPanel* field_ae4;
-    TPanel* game_type_lbl_ae8;   // +0xAE8 label/drop-down pairs
-    TPanel* game_type_aec;
-    TPanel* map_type_lbl_af0;
-    TPanel* map_type_af4;
-    TPanel* map_size_lbl_af8;
-    TPanel* map_size_afc;
-    TPanel* difficulty_lbl_b00;
-    TPanel* difficulty_b04;
-    TPanel* resources_lbl_b08;
-    TPanel* resources_b0c;
-    TPanel* start_age_lbl_b10;
-    TPanel* start_age_b14;
-    TPanel* population_lbl_b18;
-    TPanel* population_b1c;
-    TPanel* victory_lbl_b20;
-    TPanel* victory_b24;
-    TPanel* score_lbl_b28;
-    TPanel* score_b2c;
-    TPanel* time_lbl_b30;
-    TPanel* time_b34;
-    TPanel* check_b38[5];     // +0xB38 check buttons
-    TPanel* check_lbl_b4c[5]; // +0xB4C their labels
-    TPanel* game_speed_lbl_b60;
-    TPanel* game_speed_b64;
-    TPanel* reveal_map_lbl_b68;
-    TPanel* reveal_map_b6c;
-    TPanel* lock_speed_lbl_b70;
-    TPanel* lock_speed_b74;
-    TPanel* lock_teams_lbl_b78;
-    TPanel* lock_teams_b7c;
-    TPanel* record_lbl_b80;
-    TPanel* record_b84;
-    char pad_b88[0xb90 - 0xb88];
-    TShape* shapes_b90;     // +0xB90 button shapes
-    char pad_b94[0xd18 - 0xb94];
-    T6258Deletable* player_table_d18;   // +0xD18
-    char pad_d1c[0xd28 - 0xd1c];
-    TPanel* ip_btn_d28;       // +0xD28
-    TPanel* tech_tree_btn_d2c;
-    TPanel* reset_btn_d30;
-    virtual void Vt_00();
-    ~C_vt6258F8_4F6080();
-};
+MATCH_FUNC(0x4F5AB0)
+void TRIBE_Screen_MP_Setup_Load::ResetFields_4F5AB0()
+{
+    int i;
+
+    field_7f8 = 0;
+    field_7fc = 0;
+    field_800 = 0;
+    field_808 = 0;
+    field_80c = 0;
+    title_810 = 0;
+    field_814 = 0;
+    field_818 = 0;
+    field_d64 = 0;
+    music_pending_7e4 = 0;
+    notify_who_7e8 = 0;
+    notify_code_7ec = 0;
+    notify_id1_7f0 = 0;
+    notify_id2_7f4 = 0;
+    countdown_end_dac = 0;
+    countdown_secs_db0 = 0;
+    ignore_commands_da8 = 0;
+    sound_b9c = -1;
+    field_ba0 = -1;
+    for (i = 0; i < 8; i++) {
+        latency_time_d68[i] = 0;
+        player_drop_9a0[i] = 0;
+        civ_drop_9c0[i] = 0;
+        array_9e0[i] = 0;
+        percent_940[i] = 0;
+        color_btn_960[i] = 0;
+        team_btn_980[i] = 0;
+        name_label_840[i] = 0;
+        latency_860[i] = 0;
+        civ_label_880[i] = 0;
+        array_8a0[i] = 0;
+        cd_label_8c0[i] = 0;
+        array_8e0[i] = 0;
+        color_label_900[i] = 0;
+        team_label_920[i] = 0;
+    }
+    chat_input_a00 = 0;
+    field_a04 = 0;
+    field_a0c = 0;
+    chat_a08 = 0;
+    field_b90 = 0;
+    settings_btn_a10 = 0;
+    info_text_a14 = 0;
+    field_a18 = 0;
+    for (i = 0; i < 20; i++) {
+        summary_a1c[i] = 0;
+        array_a6c[i] = 0;
+        reset_flags_cc8[i] = 1;
+    }
+    other_players_lbl_abc = 0;
+    other_players_ac0 = 0;
+    field_ac4 = 0;
+    field_ae4 = 0;
+    start_btn_ac8 = 0;
+    field_acc = 0;
+    field_ad0 = 0;
+    cancel_btn_ad4 = 0;
+    field_ad8 = 0;
+    ready_btn_adc = 0;
+    close_btn_ae0 = 0;
+    game_type_lbl_ae8 = 0;
+    game_type_aec = 0;
+    map_type_lbl_af0 = 0;
+    map_type_af4 = 0;
+    map_size_lbl_af8 = 0;
+    map_size_afc = 0;
+    victory_lbl_b20 = 0;
+    victory_b24 = 0;
+    score_lbl_b28 = 0;
+    score_b2c = 0;
+    time_lbl_b30 = 0;
+    time_b34 = 0;
+    difficulty_lbl_b00 = 0;
+    difficulty_b04 = 0;
+    start_age_lbl_b10 = 0;
+    start_age_b14 = 0;
+    resources_lbl_b08 = 0;
+    resources_b0c = 0;
+    population_lbl_b18 = 0;
+    population_b1c = 0;
+    game_speed_lbl_b60 = 0;
+    game_speed_b64 = 0;
+    lock_speed_lbl_b70 = 0;
+    lock_speed_b74 = 0;
+    lock_teams_lbl_b78 = 0;
+    lock_teams_b7c = 0;
+    record_b84 = 0;
+    for (i = 0; i < 5; i++) {
+        array_b38[i] = 0;
+        array_b4c[i] = 0;
+    }
+    game_speed_lbl_b60 = 0;
+    game_speed_b64 = 0;
+    lock_speed_lbl_b70 = 0;
+    lock_speed_b74 = 0;
+    lock_teams_lbl_b78 = 0;
+    lock_teams_b7c = 0;
+    map_type_index_b94 = -2;
+    field_b98 = 0;
+    kick_player_ba4 = 0;
+    my_civ_bac = 0;
+    field_bb0 = -1;
+    my_color_bb4 = 0;
+    my_team_bb8 = 0;
+    field_bbc = 0;
+    name_bc0 = 0;
+    no_scenario_cc0 = g_game_6645c4->IsZero928_421770();
+    selectable_count_d20 = 8;
+    player_count_ba8 = 8;
+    field_cc4 = 0;
+    player_table_d18 = 0;
+    field_d1c = 0;
+    field_d24 = 0;
+    ip_btn_d28 = 0;
+    tech_tree_btn_d2c = 0;
+    reset_btn_d30 = 0;
+    ready_d34 = 0;
+    for (i = 0; i < 8; i++)
+        array_d40[i] = 0;
+    field_d60 = 0;
+    settings_dirty_d88 = 0;
+    g_game_6645c4->Set9D0_421B60(0);
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->Set928_421A60(0);
+        g_game_6645c4->M_421A80(g_662be0);
+        g_game_6645c4->playerProfile_1C->Apply_465140();
+        g_game_6645c4->SetInt_5BAF20(1);
+        g_game_6645c4->SetInt_5BAF40(1);
+        g_game_6645c4->Set9B3_421B90(8);
+        g_game_6645c4->Set9B1_421B70(1);
+        g_game_6645c4->Set9AE_421B40(0);
+        g_game_6645c4->SetByte_5BB180(0);
+        g_game_6645c4->SetByte_5BB170(1);
+        g_game_6645c4->Set9BF_421710(0);
+        g_game_6645c4->SetByte_5BB1D0(0);
+        g_game_6645c4->SetByte_5BB1E0(0);
+        g_game_6645c4->SetByte_5BB1F0(0);
+        g_game_6645c4->SetByte_5BB210(0);
+        g_game_6645c4->Set9AE_421B40(0);
+        sub_5FCA3B(timeGetTime());
+        for (i = 0; i < 8; i++) {
+            default_colors_d38[i] = (unsigned char)(i + 1);
+            g_game_6645c4->SetByte_5BAFA0(i, 0x1e);
+            g_game_6645c4->SetInt_5BAFD0(i, i);
+            g_game_6645c4->SetBit_421BB0(i, 0);
+            g_game_6645c4->M_421BD0(i, g_64d4ac);
+            g_game_6645c4->Set_5BB000(i, default_colors_d38[i]);
+            g_game_6645c4->Set_421C30(i, 1);
+            g_game_6645c4->SetByte2_5BB040(i, 0);
+            g_game_6645c4->SetRecord_5BB080(i, 0);
+        }
+        if (g_comm_handler_664520->IsHost_42D490()) {
+            g_game_6645c4->M_421BD0(0, g_64d4ac);
+            g_game_6645c4->slot_019();
+            settings_dirty_d88 = 0;
+        }
+    } else {
+        sub_5FCA3B(timeGetTime());
+        g_game_6645c4->playerProfile_1C->ApplySetup_465110();
+        g_game_6645c4->Set9D4_421AB0(0);
+        g_game_6645c4->Set9D8_421AC0(0);
+        g_game_6645c4->SetInt_5BAF20(1);
+        g_game_6645c4->SetInt_5BAF40(1);
+        g_game_6645c4->Set9B1_421B70(1);
+        g_game_6645c4->Set9AE_421B40(1);
+        g_game_6645c4->SetByte_5BB180(0);
+        g_game_6645c4->SetByte_5BB170(1);
+        g_game_6645c4->SetByte_5BB1D0(0);
+        g_game_6645c4->SetByte_5BB210(0);
+        for (i = 0; i < 8; i++) {
+            g_game_6645c4->SetBit_421BB0(i, 0);
+            g_game_6645c4->M_421BD0(i, g_64d4ac);
+        }
+        if (g_game_6645c4->Get928_421760())
+            g_game_6645c4->Set_5BAF70(0, 0);
+    }
+}
+
 MATCH_FUNC(0x4F6080)
 C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
 {
@@ -800,6 +1328,140 @@ C_vt6258F8_4F6080::~C_vt6258F8_4F6080()
     delete shapes_b90;
 }
 
+// wave 3 2026-12-21 (blk 17 -> 7): the sound manager read through an inline accessor Snd_4F6610() at
+// all seven sites (single sites 11..27). Left: the -1/changed arm layout (nested goto 32, full arms 12).
+// wave 4 2026-12-21: the per-arm `snd = sm` form (the original loads the manager in the -1 and same-civ
+// arms before the shared LoadEx) with every 2^8 accessor/direct choice over its eight manager reads:
+// 22..32 (the two IsPlaying heads are no longer hoisted above the je).
+WIP_FUNC(0x4F6610)
+int TRIBE_Screen_MP_Setup_Load::PlayCivMusic_4F6610()
+{
+    char buf[0x400];
+    if (!Snd_4F6610())
+        return 0;
+    g_game_6645c4->Hook_421E60();
+    int p = g_comm_handler_664520->GetMe_42D470() - 1;
+    if (p < 0 || p > 7)
+        return 0;
+    if (!civ_drop_9c0[p])
+        return 0;
+    switch (civ_drop_9c0[p]->M_4B2A90()) {
+    case 1: sub_5FCE14(buf, "stream\\british.mp3"); break;
+    case 7: sub_5FCE14(buf, "stream\\byzantin.mp3"); break;
+    case 13: sub_5FCE14(buf, "stream\\celt.mp3"); break;
+    case 6: sub_5FCE14(buf, "stream\\chinese.mp3"); break;
+    case 2: sub_5FCE14(buf, "stream\\french.mp3"); break;
+    case 3: sub_5FCE14(buf, "stream\\goth.mp3"); break;
+    case 5: sub_5FCE14(buf, "stream\\japanese.mp3"); break;
+    case 12: sub_5FCE14(buf, "stream\\mongol.mp3"); break;
+    case 8: sub_5FCE14(buf, "stream\\persian.mp3"); break;
+    case 9: sub_5FCE14(buf, "stream\\saracen.mp3"); break;
+    case 4: sub_5FCE14(buf, "stream\\teuton.mp3"); break;
+    case 10: sub_5FCE14(buf, "stream\\turk.mp3"); break;
+    case 11: sub_5FCE14(buf, "stream\\viking.mp3"); break;
+    case 30: sub_5FCE14(buf, "stream\\random.mp3"); break;
+    default: return 0;
+    }
+    if (field_ba0 == -1) {
+        field_ba0 = civ_drop_9c0[p]->M_4B2A90();
+    } else if (field_ba0 != civ_drop_9c0[p]->M_4B2A90()) {
+        if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c)) {
+            Snd_4F6610()->Stop_521720(sound_b9c);
+            Snd_4F6610()->Release_521470(sound_b9c);
+        }
+        field_ba0 = civ_drop_9c0[p]->M_4B2A90();
+    } else {
+        if (Snd_4F6610()->IsPlaying_5217F0(sound_b9c))
+            return 0;
+    }
+    sound_b9c = Snd_4F6610()->LoadEx_521090((int)buf, 1, 0, 6);
+    Snd_4F6610()->Play_5215F0(sound_b9c);
+    return 0;
+}
+
+MATCH_FUNC(0x4F6850)
+int TRIBE_Screen_MP_Setup_Load::Idle_4F6850()
+{
+#ifndef MATCHED_NATIVE
+    unsigned long now = timeGetTime();
+    if (music_pending_7e4 && g_game_6645c4->soundManager_90) {
+        if (!g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+            V_c4(notify_who_7e8, notify_code_7ec, notify_id1_7f0, notify_id2_7f4);
+            return 1;
+        }
+    } else {
+        if (!g_game_6645c4->field_200)
+            g_game_6645c4->Hook_421EC0();
+        if (g_game_6645c4->Get9AA_4217C0()) {
+            g_comm_handler_664520->M_433350();
+            if (field_d64 == 0) {
+                field_d64 = now;
+            } else if (now - field_d64 > 200) {
+                field_d64 = now;
+                for (int i = 0; i < 8; i++) {
+                    char buf[20];
+                    TCommunications_Handler* g = g_comm_handler_664520;
+                    int lat = g->turnTiming_15f8->Latency_438910(i + 1);
+                    if (lat >= 0 && i != g_comm_handler_664520->GetMe_42D470() - 1) {
+                        if (latency_time_d68[i] == 0)
+                            latency_time_d68[i] = now;
+                        ((Sprintf3Fn_4F6850)sub_5FCE14)(buf, 0x64daf4, lat);
+                        latency_860[i]->SetVisible_14(1);
+                    } else {
+                        latency_time_d68[i] = 0;
+                        buf[0] = 0;
+                        latency_860[i]->SetText_fc(g_662be0, 0);
+                        latency_860[i]->SetVisible_14(0);
+                    }
+                    if ((unsigned int)lat <= 400)
+                        latency_860[i]->SetColor_4BBA80(0xff00, 0);
+                    else if ((unsigned int)lat <= 1000)
+                        latency_860[i]->SetColor_4BBA80(0xffff, 0);
+                    else
+                        latency_860[i]->SetColor_4BBA80(0xff, 0);
+                    if (now - latency_time_d68[i] > 5000)
+                        latency_860[i]->SetText_fc(buf, 0);
+                }
+            }
+            if (field_d60 && g_comm_handler_664520->IsHost_42D490())
+                g_comm_handler_664520->SendSharedData_428C20(0, 1);
+            field_d60 = now;
+            if (countdown_end_dac) {
+                if (!g_comm_handler_664520->AllReady_42F680() && g_comm_handler_664520->IsHost_42D490()) {
+                    StopCountdown_4F6B70(1);
+                } else {
+                    unsigned int secs = 10 - (timeGetTime() - countdown_end_dac) / 1000;
+                    if (secs == 0 || secs > 10) {
+                        countdown_end_dac = 0;
+                        countdown_secs_db0 = 0;
+                        if (g_comm_handler_664520->IsHost_42D490() && !V_168(0)) {
+                            start_btn_ac8->SetDisabled_4AF980(0);
+                            Countdown_4F6BE0(0x29a);
+                        }
+                        return 1;
+                    }
+                    if (secs != countdown_secs_db0) {
+                        countdown_secs_db0 = secs;
+                        if (g_comm_handler_664520->IsHost_42D490()) {
+                            Countdown_4F6BE0(countdown_secs_db0);
+                            return M_4A1160();
+                        }
+                        if (countdown_secs_db0 == 10 || countdown_secs_db0 == 5 || countdown_secs_db0 == 1) {
+                            ShowCountdown_4F9520(countdown_secs_db0);
+                            return M_4A1160();
+                        }
+                    }
+                }
+            }
+        }
+        return M_4A1160();
+    }
+    return 1;
+#else
+    return 1;
+#endif
+}
+
 // 0x4F6B70 — stop a running launch countdown: re-enable the start button,
 // reset via slot 92 and broadcast the abort (a 1: 0x29A, a 2: 0x29B).
 MATCH_FUNC(0x4F6B70)
@@ -817,15 +1479,6 @@ void TRIBE_Screen_MP_Setup::StopCountdown_4F6B70(int a)
     }
 }
 
-// 0x4F6BE0 — log and broadcast countdown message `code` (type 0x37); the
-// final counts (10, 5, 1) and the abort also update the local display.
-struct T4F6BE0Msg {
-    char b_00;
-    char type_01;
-    char pad_02[6];
-    int code_08;
-    int pad_0c;
-};
 MATCH_FUNC(0x4F6BE0)
 void TRIBE_Screen_MP_Setup::Countdown_4F6BE0(int code)
 {
@@ -838,29 +1491,6 @@ void TRIBE_Screen_MP_Setup::Countdown_4F6BE0(int code)
         ShowCountdown_4F9520(code);
 }
 
-// 0x4F6C50 — slot +0xC4 (child notify) of the setup screen, shared with the
-// 0x6256F8 screen: the bottom buttons (ready, leave, busy, IP dialog, tech
-// tree), the per-player colour/team/type/civ controls, the chat edit box,
-// the option drop-downs and the dialogs it opened (by panel name).
-#include "ui/C_vt6256F8.hpp"
-#include "ui/C_pnl_edit.hpp"
-#include "ui/C_vt621F6C_views.hpp"
-#include "gfx/T464FD0.hpp"
-#include "app/C_vt61C62C.hpp"
-#include "ui/C_cluster_49F630.hpp"
-// local view kept: the tech tree screen class (ctor 0x44F1D0) is TU-local in gfx/C_TribeTechHelpScreen.cpp
-class T6258TechTree {
-public:
-    T6258TechTree(TRIBE_Screen_MP_Setup* parent, void* player, int civ);   // 0x44F1D0
-    virtual void Destroy_00(int flags);
-    char pad_04[0xdc - 4];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x1d98 - 0xe0];
-};
-// local view kept: the scenario selection screen (ctor 0x51C320) has no header class
-class T6258ScnScreen { public: T6258ScnScreen(); char pad[0x854]; };
-// local view kept: the base slot 0 is declared without its flags argument
-class T6258Dialog { public: virtual void Destroy_00(int flags); };
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x4F6C50)
 int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2)
@@ -1262,19 +1892,6 @@ int TRIBE_Screen_MP_Setup::Notify_4F6C50(TPanel* who, int code, int id1, int id2
 }
 #endif
 
-// 0x4F8000 — slot +0x168 launch check (multiplayer): reset the chat filters,
-// then refuse (message box) unless the host may launch: everyone ready, the
-// scenario/colour/civ rules hold, the teams and human count are valid and the
-// computer players' names fit; on success start the countdown (a != 0) or
-// launch through slot +0x16C.
-// WIP: only block layout differs (+0x5C bytes of the team section): the
-// original puts the team loop's state-2 arm (used[team-1] test) and the 2nd
-// civ check's error block out of line right after the 2nd civ loop (behind a
-// jmp to the teams<2 test); ours keeps the arm inline and emits that error
-// block after the 0x25C3 block. Tried: continue/goto/inverted arm, inline
-// helper for the civ loop, no shared few: label (layout unchanged).
-#include "ui/C_pnl_lst.hpp"
-typedef int (__cdecl *Sprintf3_4F8000)(char*, char*, int);
 // W11-2: team loop as `switch (state) { case 2/4 }` (either case order): 196, the
 // state-2 arm stays inline (orig puts it after the 2nd civ loop).
 // WIP: blk 67 -> 66 via normalized team arm (st==2 first, else if st==4) and guided on 66 no gain (79 instr differ, was 78; permute: split second loop i into i_s1, negated/swap state arms, swapped teams++/used store; cleaned parens). Left: remaining register/scheduling differences.
@@ -1428,9 +2045,228 @@ int TRIBE_Screen_MP_Setup::LaunchCheck_4F8000(int a)
     return Launch_4F8710();
 }
 
-// 0x4F8D70 — when the colour drop-down offers enough colours, give every
-// human (state 2/4) a random free colour (first free one as fallback).
-extern int __cdecl rand_5FCA45();
+#pragma intrinsic(memset)
+// 0x4F8710 — the launch/settings pass of the setup screen: validate the
+// scenario players, assign random colours, fix up civ/colour ids for the
+// current game mode, rebuild the per-player tables and close the setup
+// overlay; returns 1 when a game was started, 0 when the launch failed.
+// WIP remainder: (1) colors[] init loop — original `xor edx,edx` before the
+// ai rep-stosd then `lea eax,[edx+1]; mov [esp+edx*4+0x1c],eax; mov edx,eax;
+// cmp edx,8; jl` (index form); ours strength-reduces to a pointer
+// (`lea ecx,[esp+0x1c]; inc eax; mov [ecx],eax; add ecx,4`, +1 byte);
+// tried for/while/1-based/unsigned/block-scoped counters. (2) tail block
+// order: original inlines the fail path and `jne success` to a success tail
+// placed after it; ours keeps success inline and the fail epilogue after
+// (je fail), unchanged by `if (!launched)`, goto-success and launch-result
+// arg forms. (3) dup check `cmp eax,ebp` (original) vs `cmp ebp,eax` (ours).
+// wave 5 2026-12-21 (parked, blk 13 -> 4): (1) the colour counter declared before the ai/civs fills
+// (`int c = 0;`, the original's early `xor edx,edx`) and written `int v = c + 1; colors[c] = v; c = v;`
+// gives the index form; (2) `if (!launched) { MessageBox(.., launched, ..); return 0; }` gives the
+// original's fail-inline layout and `push eax`. Left: the loop compares v (`cmp eax,8` before the copy,
+// orig `mov edx,eax; cmp edx,8`; `c++`/`c = colors[c]`/`colors[c] = ++c`: 6..11) and (3): naming the
+// j-side call result (`int a = Get(j); if (Get(i) != a)`) fixes both compares but swaps ready/n
+// (ebp/ebx) in the second half (21..25 over 15 spellings and n positions).
+// wave 6 2026-12-21 (blk 4 -> 2): both dup compares written `Get(i) != Get(j)` / `Get(i) == Get(j)`:
+// C2 still calls Get(j) first (its call tree has the larger reshaping key) but keeps the source
+// operand order in the cmp (`cmp eax,ebp` like the original). Left: the colour loop compares v
+// (`cmp eax,8` before `mov edx,eax`); do-while/for(;;)-break/c++/int-long-unsigned v and c/`c = *&v`/
+// `int* pc` forms: 2..6.
+WIP_FUNC(0x4F8710)
+int TRIBE_Screen_MP_Setup::Launch_4F8710()
+{
+    int ready = 0;
+    char flag;
+    if (g_game_6645c4->Get928_421760() && g_game_6645c4->Get_5BB0F0()) {
+        RandomColors_4F8D70();
+        if (g_game_6645c4->Get9AA_4217C0())
+            ready = 1;
+    }
+    flag = 0;
+    int i;
+    for (i = 0; i < 8; i++) {
+        int state = g_comm_handler_664520->PlayerState_42D580(i + 1);
+        if (state == 2 || state == 4) {
+            if (g_game_6645c4->GetId_5BAF90(i) != 0x1e)
+                flag = 1;
+        }
+    }
+    g_game_6645c4->Clear_5BC460();
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4
+            || g_comm_handler_664520->PlayerState_42D580(i + 1) == 2) {
+            if (g_game_6645c4->GetId_5BAF90(i) == 0x1e) {
+                char dup;
+                int color;
+                for (;;) {
+                    color = rand_5FCA45() % 13 + 1;
+                    if (color > 13)
+                        color = 1;
+                    g_game_6645c4->SetByte_5BAFA0(i, color);
+                    dup = 0;
+                    int j;
+                    for (j = 0; j < i; j++) {
+                        if (flag
+                            && g_game_6645c4->GetIndexed9C0_421A00(i)
+                                   != g_game_6645c4->GetIndexed9C0_421A00(j))
+                            continue;
+                        if (g_game_6645c4->GetId_5BAF90(i)
+                            == g_game_6645c4->GetId_5BAF90(j))
+                            dup = 1;
+                    }
+                    if (!dup)
+                        break;
+                }
+            }
+            g_game_6645c4->SetByte2_5BB040(
+                i, g_game_6645c4->M_5BC3A0(g_game_6645c4->GetId_5BAF90(i)));
+            ready = 1;
+        }
+    }
+    int anyFour = 0;
+    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4) {
+            anyFour = 1;
+            break;
+        }
+    }
+    if (g_game_6645c4->IsZero928_421770() && g_game_6645c4->Get_5BAEA0() == 0x18) {
+        int color = 13;
+        if (anyFour) {
+            int rA = rand_5FCA45() % 100;
+            if (rA < 10)
+                color = 10;
+            else if (rA < 20)
+                color = 11;
+            else if (rA < 30)
+                color = 13;
+            else if (rA < 40)
+                color = 14;
+            else if (rA < 50)
+                color = 0x12;
+            else if (rA < 60)
+                color = 9;
+            else if (rA < 70)
+                color = 0x14;
+            else if (rA < 80)
+                color = 0x16;
+            else if (rA < 90)
+                color = 0x13;
+            else if (rA < 100)
+                color = 0x17;
+        } else {
+            int rB = sub_5FCA45() % 100;
+            if (rB < 9)
+                color = 10;
+            else if (rB < 18)
+                color = 11;
+            else if (rB < 28)
+                color = 13;
+            else if (rB < 37)
+                color = 14;
+            else if (rB < 46)
+                color = 0x12;
+            else if (rB < 55)
+                color = 9;
+            else if (rB < 64)
+                color = 0x14;
+            else if (rB < 73)
+                color = 0x15;
+            else if (rB < 82)
+                color = 0x16;
+            else if (rB < 91)
+                color = 0x13;
+            else if (rB < 100)
+                color = 0x17;
+        }
+        g_game_6645c4->M_5BAEC0(color);
+        ready = 1;
+    }
+    if (g_game_6645c4->Get9A9_4217B0()) {
+        int count = g_game_6645c4->Get9B3_4219F0();
+        if (count < 8) {
+            int p = count + 1;
+            do {
+                g_comm_handler_664520->SetPlayerState_42D5B0(p, 0);
+                p++;
+            } while (p < 9);
+        }
+    }
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
+            if (g_game_6645c4->GetId_5BAF90(i) >= 0x32) {
+                sub_4378C0(g_669558, g_str_host_reset2_civ_50_654B3C);
+                g_game_6645c4->SetByte_5BAFA0(
+                    i, g_game_6645c4->GetId_5BAF90(i) - 0x32);
+                ready = 1;
+            }
+            if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
+                sub_4378C0(g_669558, g_str_host_reset2_team_50_654B24);
+                g_game_6645c4->Set_421C30(
+                    i, g_game_6645c4->GetIndexed9C0_421A00(i) - 0x32);
+                ready = 1;
+            }
+        }
+    }
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        int colors[8];
+        int civs[8];
+        int ai[8];
+        int c = 0;
+        for (i = 0; i < 8; i++)
+            ai[i] = 1;
+        for (i = 0; i < 8; i++)
+            civs[i] = 0x1e;
+        while (c < 8) {
+            int v = c + 1;
+            colors[c] = v;
+            c = v;
+        }
+        int n = 0;
+        for (i = 0; i + 1 < 9; i++) {
+            int state = g_comm_handler_664520->PlayerState_42D580(i + 1);
+            if (state == 2 || state == 4) {
+                colors[n] = g_game_6645c4->Get_5BAFF0(i);
+                civs[n] = g_game_6645c4->GetId_5BAF90(i);
+                ai[n] = g_game_6645c4->GetIndexed9C0_421A00(i);
+                n++;
+            }
+        }
+        if (n > 0) {
+            for (i = 0; i < 8; i++) {
+                g_game_6645c4->Set_5BB000(i, colors[i]);
+                g_game_6645c4->SetByte_5BAFA0(i, civs[i]);
+                g_game_6645c4->Set_421C30(i, ai[i]);
+            }
+            ready = 1;
+        }
+    }
+    g_panel_system_66ea48.DestroyPanel_49F960(g_str_status_screen_64D90C);
+    if (g_game_6645c4->Get9AA_4217C0()) {
+        if (g_game_6645c4->soundManager_90) {
+            if (g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
+                g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
+                g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
+            }
+        }
+        if (ready || settings_dirty_d88) {
+            g_game_6645c4->slot_019();
+            settings_dirty_d88 = 0;
+        }
+        g_comm_handler_664520->StartGameSession_42EE70();
+        g_chat_log_664524->M_422D40(g_664528);
+        g_comm_handler_664520->SetWindow_42E3D0(g_664528);
+    }
+    int launched = g_game_6645c4->StartGame_5B7BC0(0);
+    if (!launched) {
+        MessageBoxId_4A5CE0(0x961, launched, 0x1c2, 0x64, 1);
+        return 0;
+    }
+    if (g_game_6645c4->Get9AA_4217C0())
+        g_comm_handler_664520->ResetSaveChecksum_4266D0();
+    return 1;
+}
+#pragma function(memset)
+
 MATCH_FUNC(0x4F8D70)
 void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
 {
@@ -1482,14 +2318,6 @@ void TRIBE_Screen_MP_Setup::RandomColors_4F8D70()
     }
 }
 
-// 0x4F8EE0 — show our host names/addresses (0x423670 resolver) in an
-// "IPDialog" message box, or string 0x238D when there are none.
-#include "game/C_cluster_423670.hpp"
-class T4F8EE0Ip : public TLocalAddressList {   // local view kept: real ctor (0x423670) / dtor (0x4237B0) for the new/delete EH state
-public:
-    T4F8EE0Ip(TCommunications_Handler* owner);
-    ~T4F8EE0Ip();
-};
 MATCH_FUNC(0x4F8EE0)
 void TRIBE_Screen_MP_Setup::ShowIP_4F8EE0()
 {
@@ -1520,25 +2348,7 @@ void TRIBE_Screen_MP_Setup::ShowIP_4F8EE0()
     delete ip;
 }
 
-// 0x4F9170 — cancel the setup screen: single player (or a scenario game) goes
-// back to "Select Scenario Screen" / "Main Menu"; outside a lobby launch the
-// session is closed (0x42D020(5)) and the main menu is built; a lobby launch
-// (a1) or a host's first cancel shows the "Main Error Screen" (0x96A) or the
-// "SessionCancelledOKDialog". Returns 1 when the cancel was deferred.
 #ifndef MATCHED_NATIVE
-#include "ui/S4FFDE0.hpp"         // S4FFE00 (screen text forwarder)
-class T4F9170Menu {               // local view kept: real ctor (0x4EB4B0) for the new-expression EH state
-public:
-    T4F9170Menu();                // 0x4EB4B0
-    char pad_00[0xd2c];
-};
-class T4F9170Err {                // local view kept: real ctor (0x4F2390) for the new-expression EH state
-public:
-    T4F9170Err();                 // 0x4F2390
-    char pad_00[0xdc];
-    int field_dc;                 // +0xDC error flag
-    char pad_e0[0x7f0 - 0xe0];
-};
 MATCH_FUNC(0x4F9170)
 int TRIBE_Screen_MP_Setup::Cancel_4F9170(int a)
 {
@@ -1596,7 +2406,6 @@ int TRIBE_Screen_MP_Setup::Cancel_4F9170(int a)
 }
 #endif
 
-#include "ui/C_pnl_lst.hpp"
 // 0x4F9480 — append a chat line (dropping the oldest at 100), optionally
 // colour it, and keep the list scrolled to the end if it was there.
 MATCH_FUNC(0x4F9480)
@@ -1685,13 +2494,6 @@ void TRIBE_Screen_MP_Setup::ShowCountdown_4F9520(int secs)
     }
 }
 
-// 0x4F9890 — apply a player-setting change received from the host (called by
-// the comm object, 0x432ECC..): 0x17CF colour, 0x17D0 civ, 0x17D1 team of
-// player `player` (1-based) set to `value`; refresh its labels, store it in
-// the game object and re-send it when that player is us. Ignored once the
-// session status (0x42D0D0) is 13 or more. The view's name is the caller's
-// (game/C_global_66451C.cpp).
-#include "ui/T4F9890.hpp"
 MATCH_FUNC(0x4F9890)
 void T4F9890::M_4F9890(int id, int player, int arg)
 {
@@ -2054,6 +2856,66 @@ int TRIBE_Screen_MP_Setup::UserCommand_4F9AE0(unsigned msg, int arg)
     return 1;
 }
 
+MATCH_FUNC(0x4FA920)
+int TRIBE_Screen_MP_Setup_Load::M_4FA920(int a, int b)
+{
+    (void)a; (void)b;
+    return 1;
+}
+
+MATCH_FUNC(0x4FA930)
+void TRIBE_Screen_MP_Setup_Load::SyncColor_4FA930(int index, int flag)
+{
+    if (flag == 1 && my_color_bb4 != 0)
+        color_btn_960[index]->SelectById_4AF8F0(my_color_bb4);
+    else
+        color_btn_960[index]->SelectById_4AF8F0(g_game_6645c4->Get_5BAFF0(index));
+    int id = color_btn_960[index]->GetState_4AF9F0();
+    char* line1;
+    char* line2;
+    color_btn_960[index]->GetText_4AFA20((short)id, &line1, &line2);
+    int color;
+    int shadow;
+    color_btn_960[index]->GetColors_4AFA60((short)id, &color, &shadow);
+    color_label_900[index]->SetText_fc(line1, 0);
+    color_label_900[index]->SetTextColors_4BBA80(color, shadow);
+}
+
+MATCH_FUNC(0x4FA9E0)
+void TRIBE_Screen_MP_Setup_Load::SyncTeam_4FA9E0(int index, int flag)
+{
+    if (flag == 1 && my_team_bb8 != 0) {
+        team_btn_980[index]->SetState_F4(my_team_bb8 - 1);
+    } else {
+        int v = g_game_6645c4->GetIndexed9C0_421A00(index);
+        if (v >= 0x32)
+            v -= 0x32;
+        team_btn_980[index]->SetState_F4(v - 1);
+    }
+    int id = team_btn_980[index]->GetState_4AF9F0();
+    char* line1;
+    char* line2;
+    team_btn_980[index]->GetText_4AFA20((short)id, &line1, &line2);
+    team_label_920[index]->SetText_fc(line1, 0);
+}
+
+MATCH_FUNC(0x4FAA80)
+void TRIBE_Screen_MP_Setup_Load::SyncCiv_4FAA80(int index, int flag)
+{
+    if (civ_drop_9c0[index]->field_108 != 2) {
+        int r;
+        if (flag == 1 && my_civ_bac != 0)
+            r = civ_drop_9c0[index]->M_4B2A10(my_civ_bac);
+        else {
+            int v = g_game_6645c4->GetId_5BAF90(index);
+            if (v >= 0x32)
+                v -= 0x32;
+            r = civ_drop_9c0[index]->M_4B2A10(v);
+        }
+        civ_drop_9c0[index]->SelectByValue_4B2810(r);
+    }
+    civ_label_880[index]->SetText_fc((char*)civ_drop_9c0[index]->GetSelectedText_4B2A50(), 0);
+}
 
 // 0x4FAB10 — slot +0x15C: refresh the per-player rows (host: resolve
 // duplicate colours first), then hide the unused rows.
@@ -2245,7 +3107,6 @@ void TRIBE_Screen_MP_Setup::RefreshPlayers_4FAB10()
     FillColorButtons_4FC680();
 #endif
 }
-
 
 // 0x4FB4D0 — 0x4F9480 for the name of chat/player slot a.
 MATCH_FUNC(0x4FB4D0)
@@ -2538,9 +3399,6 @@ void TRIBE_Screen_MP_Setup::AskKick_4FC310(int player)
     YesNoBox_4A5EA0(buf, "Kick Dialog", 0x1c2, 0x64);
 }
 
-// 0x4FC370 — unless 0x4F9170 handled it, show message 0x25C9 (a set) or
-// 0x25CA on the current screen.
-#include "ui/C_cluster_49F630.hpp"
 MATCH_FUNC(0x4FC370)
 void TRIBE_Screen_MP_Setup::CancelMessage_4FC370(int a)
 {
@@ -3023,230 +3881,7 @@ void TRIBE_Screen_MP_Setup::FillOptions_4FD4A0()
         record_b84->SetState_F4(g_game_6645c4->Get9D0_421820());
 }
 
-#include "game/C_global_66451C.hpp"   // g_comm_handler_664520
-extern int __cdecl sub_5FCA45();   // 0x5FCA45 rand, second name (keeps the two colour ladders apart)
 #pragma intrinsic(memset)
-
-// 0x4F8710 — the launch/settings pass of the setup screen: validate the
-// scenario players, assign random colours, fix up civ/colour ids for the
-// current game mode, rebuild the per-player tables and close the setup
-// overlay; returns 1 when a game was started, 0 when the launch failed.
-// WIP remainder: (1) colors[] init loop — original `xor edx,edx` before the
-// ai rep-stosd then `lea eax,[edx+1]; mov [esp+edx*4+0x1c],eax; mov edx,eax;
-// cmp edx,8; jl` (index form); ours strength-reduces to a pointer
-// (`lea ecx,[esp+0x1c]; inc eax; mov [ecx],eax; add ecx,4`, +1 byte);
-// tried for/while/1-based/unsigned/block-scoped counters. (2) tail block
-// order: original inlines the fail path and `jne success` to a success tail
-// placed after it; ours keeps success inline and the fail epilogue after
-// (je fail), unchanged by `if (!launched)`, goto-success and launch-result
-// arg forms. (3) dup check `cmp eax,ebp` (original) vs `cmp ebp,eax` (ours).
-// wave 5 2026-12-21 (parked, blk 13 -> 4): (1) the colour counter declared before the ai/civs fills
-// (`int c = 0;`, the original's early `xor edx,edx`) and written `int v = c + 1; colors[c] = v; c = v;`
-// gives the index form; (2) `if (!launched) { MessageBox(.., launched, ..); return 0; }` gives the
-// original's fail-inline layout and `push eax`. Left: the loop compares v (`cmp eax,8` before the copy,
-// orig `mov edx,eax; cmp edx,8`; `c++`/`c = colors[c]`/`colors[c] = ++c`: 6..11) and (3): naming the
-// j-side call result (`int a = Get(j); if (Get(i) != a)`) fixes both compares but swaps ready/n
-// (ebp/ebx) in the second half (21..25 over 15 spellings and n positions).
-// wave 6 2026-12-21 (blk 4 -> 2): both dup compares written `Get(i) != Get(j)` / `Get(i) == Get(j)`:
-// C2 still calls Get(j) first (its call tree has the larger reshaping key) but keeps the source
-// operand order in the cmp (`cmp eax,ebp` like the original). Left: the colour loop compares v
-// (`cmp eax,8` before `mov edx,eax`); do-while/for(;;)-break/c++/int-long-unsigned v and c/`c = *&v`/
-// `int* pc` forms: 2..6.
-WIP_FUNC(0x4F8710)
-int TRIBE_Screen_MP_Setup::Launch_4F8710()
-{
-    int ready = 0;
-    char flag;
-    if (g_game_6645c4->Get928_421760() && g_game_6645c4->Get_5BB0F0()) {
-        RandomColors_4F8D70();
-        if (g_game_6645c4->Get9AA_4217C0())
-            ready = 1;
-    }
-    flag = 0;
-    int i;
-    for (i = 0; i < 8; i++) {
-        int state = g_comm_handler_664520->PlayerState_42D580(i + 1);
-        if (state == 2 || state == 4) {
-            if (g_game_6645c4->GetId_5BAF90(i) != 0x1e)
-                flag = 1;
-        }
-    }
-    g_game_6645c4->Clear_5BC460();
-    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
-        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4
-            || g_comm_handler_664520->PlayerState_42D580(i + 1) == 2) {
-            if (g_game_6645c4->GetId_5BAF90(i) == 0x1e) {
-                char dup;
-                int color;
-                for (;;) {
-                    color = rand_5FCA45() % 13 + 1;
-                    if (color > 13)
-                        color = 1;
-                    g_game_6645c4->SetByte_5BAFA0(i, color);
-                    dup = 0;
-                    int j;
-                    for (j = 0; j < i; j++) {
-                        if (flag
-                            && g_game_6645c4->GetIndexed9C0_421A00(i)
-                                   != g_game_6645c4->GetIndexed9C0_421A00(j))
-                            continue;
-                        if (g_game_6645c4->GetId_5BAF90(i)
-                            == g_game_6645c4->GetId_5BAF90(j))
-                            dup = 1;
-                    }
-                    if (!dup)
-                        break;
-                }
-            }
-            g_game_6645c4->SetByte2_5BB040(
-                i, g_game_6645c4->M_5BC3A0(g_game_6645c4->GetId_5BAF90(i)));
-            ready = 1;
-        }
-    }
-    int anyFour = 0;
-    for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
-        if (g_comm_handler_664520->PlayerState_42D580(i + 1) == 4) {
-            anyFour = 1;
-            break;
-        }
-    }
-    if (g_game_6645c4->IsZero928_421770() && g_game_6645c4->Get_5BAEA0() == 0x18) {
-        int color = 13;
-        if (anyFour) {
-            int rA = rand_5FCA45() % 100;
-            if (rA < 10)
-                color = 10;
-            else if (rA < 20)
-                color = 11;
-            else if (rA < 30)
-                color = 13;
-            else if (rA < 40)
-                color = 14;
-            else if (rA < 50)
-                color = 0x12;
-            else if (rA < 60)
-                color = 9;
-            else if (rA < 70)
-                color = 0x14;
-            else if (rA < 80)
-                color = 0x16;
-            else if (rA < 90)
-                color = 0x13;
-            else if (rA < 100)
-                color = 0x17;
-        } else {
-            int rB = sub_5FCA45() % 100;
-            if (rB < 9)
-                color = 10;
-            else if (rB < 18)
-                color = 11;
-            else if (rB < 28)
-                color = 13;
-            else if (rB < 37)
-                color = 14;
-            else if (rB < 46)
-                color = 0x12;
-            else if (rB < 55)
-                color = 9;
-            else if (rB < 64)
-                color = 0x14;
-            else if (rB < 73)
-                color = 0x15;
-            else if (rB < 82)
-                color = 0x16;
-            else if (rB < 91)
-                color = 0x13;
-            else if (rB < 100)
-                color = 0x17;
-        }
-        g_game_6645c4->M_5BAEC0(color);
-        ready = 1;
-    }
-    if (g_game_6645c4->Get9A9_4217B0()) {
-        int count = g_game_6645c4->Get9B3_4219F0();
-        if (count < 8) {
-            int p = count + 1;
-            do {
-                g_comm_handler_664520->SetPlayerState_42D5B0(p, 0);
-                p++;
-            } while (p < 9);
-        }
-    }
-    if (g_game_6645c4->Get9AA_4217C0()) {
-        for (i = 0; i < g_game_6645c4->Get9B3_4219F0(); i++) {
-            if (g_game_6645c4->GetId_5BAF90(i) >= 0x32) {
-                sub_4378C0(g_669558, g_str_host_reset2_civ_50_654B3C);
-                g_game_6645c4->SetByte_5BAFA0(
-                    i, g_game_6645c4->GetId_5BAF90(i) - 0x32);
-                ready = 1;
-            }
-            if (g_game_6645c4->GetIndexed9C0_421A00(i) >= 0x32) {
-                sub_4378C0(g_669558, g_str_host_reset2_team_50_654B24);
-                g_game_6645c4->Set_421C30(
-                    i, g_game_6645c4->GetIndexed9C0_421A00(i) - 0x32);
-                ready = 1;
-            }
-        }
-    }
-    if (g_game_6645c4->Get9AA_4217C0()) {
-        int colors[8];
-        int civs[8];
-        int ai[8];
-        int c = 0;
-        for (i = 0; i < 8; i++)
-            ai[i] = 1;
-        for (i = 0; i < 8; i++)
-            civs[i] = 0x1e;
-        while (c < 8) {
-            int v = c + 1;
-            colors[c] = v;
-            c = v;
-        }
-        int n = 0;
-        for (i = 0; i + 1 < 9; i++) {
-            int state = g_comm_handler_664520->PlayerState_42D580(i + 1);
-            if (state == 2 || state == 4) {
-                colors[n] = g_game_6645c4->Get_5BAFF0(i);
-                civs[n] = g_game_6645c4->GetId_5BAF90(i);
-                ai[n] = g_game_6645c4->GetIndexed9C0_421A00(i);
-                n++;
-            }
-        }
-        if (n > 0) {
-            for (i = 0; i < 8; i++) {
-                g_game_6645c4->Set_5BB000(i, colors[i]);
-                g_game_6645c4->SetByte_5BAFA0(i, civs[i]);
-                g_game_6645c4->Set_421C30(i, ai[i]);
-            }
-            ready = 1;
-        }
-    }
-    g_panel_system_66ea48.DestroyPanel_49F960(g_str_status_screen_64D90C);
-    if (g_game_6645c4->Get9AA_4217C0()) {
-        if (g_game_6645c4->soundManager_90) {
-            if (g_game_6645c4->soundManager_90->IsPlaying_5217F0(sound_b9c)) {
-                g_game_6645c4->soundManager_90->Stop_521720(sound_b9c);
-                g_game_6645c4->soundManager_90->Release_521470(sound_b9c);
-            }
-        }
-        if (ready || settings_dirty_d88) {
-            g_game_6645c4->slot_019();
-            settings_dirty_d88 = 0;
-        }
-        g_comm_handler_664520->StartGameSession_42EE70();
-        g_chat_log_664524->M_422D40(g_664528);
-        g_comm_handler_664520->SetWindow_42E3D0(g_664528);
-    }
-    int launched = g_game_6645c4->StartGame_5B7BC0(0);
-    if (!launched) {
-        MessageBoxId_4A5CE0(0x961, launched, 0x1c2, 0x64, 1);
-        return 0;
-    }
-    if (g_game_6645c4->Get9AA_4217C0())
-        g_comm_handler_664520->ResetSaveChecksum_4266D0();
-    return 1;
-}
-
 // 0x4FDEA0 — reset the game settings to the defaults (random map, 13
 // map type, 75 population, no victory text, the 8 players to slot 1 / civ
 // 0x1E), refresh the colour buttons for a local game or clear the scenario
@@ -3293,70 +3928,9 @@ void TRIBE_Screen_MP_Setup::ResetSettings_4FDEA0()
     FillOptions_4FD4A0();
     UpdateSummary_4FB500();
 }
+#pragma function(memset)
 
-// 0x4FE070 — multiplayer: show the +0xD30 button unless the host's settings
-// block (comm +0x15F0, 0x434530, same defaults as 0x4FF020) locks any option;
-// M_42D490 false: hide. Get4FE070 loads the source before &s (the original's
-// lea-after-load order).
-struct T4FE070Src {
-    char pad_00[0x178];
-    int field_178;                // +0x178 settings present
-};
-#pragma intrinsic(strcpy)
-static inline void Init4FE070(T4FF020Settings* s)
-{
-    memset(s->civs_00, 1, sizeof(s->civs_00));
-    s->civs_set_0f = 0;
-    s->game_type_10 = 0;
-    s->game_type_set_11 = 0;
-    strcpy(s->name_12, g_662be0);
-    s->map_types_set_126 = 0;
-    memset(s->map_types_116, 1, sizeof(s->map_types_116));
-    s->map_size_127 = 2;
-    s->map_size_set_128 = 0;
-    s->field_157 = 3;
-    s->field_155 = 1;
-    s->field_156 = 0;
-    s->difficulty_129 = 2;
-    s->difficulty_set_12a = 0;
-    s->resources_12b = 0;
-    s->resources_set_12c = 0;
-    s->population_130 = 100;
-    s->population_set_134 = 0;
-    s->game_speed_135 = 1;
-    s->game_speed_set_136 = 0;
-    s->start_age_137 = 0;
-    s->start_age_set_138 = 0;
-    s->victory_139 = 0;
-    s->victory_set_13a = 0;
-    s->victory_value_13c = 0;
-    s->victory_value_set_140 = 0;
-    s->team_together_141 = 0;
-    s->team_together_set_142 = 0;
-    s->lock_teams_143 = 0;
-    s->lock_teams_set_144 = 0;
-    s->record_set_147 = 0;
-    s->record_148 = 0;
-    s->lock_speed_145 = 0;
-    s->lock_speed_set_146 = 0;
-    s->reveal_map_149 = 0;
-    s->reveal_map_set_14a = 0;
-    s->all_techs_14b = 0;
-    s->all_techs_set_14c = 0;
-    s->cheats_14d = 0;
-    s->cheats_set_14e = 0;
-    s->my_civ_14f = 0xe;
-    s->my_civ_set_150 = 0;
-    s->my_color_151 = 1;
-    s->my_color_set_152 = 0;
-    s->my_team_153 = 1;
-    s->my_team_set_154 = 0;
-}
-static inline int Get4FE070(T4FF020Settings* s)
-{
-    S434530* src = g_comm_handler_664520->lobby_15f0;
-    return src->GetSettings_434530(s);
-}
+#pragma intrinsic(memset)
 MATCH_FUNC(0x4FE070)
 void TRIBE_Screen_MP_Setup::UpdateResetButton_4FE070()
 {
@@ -3388,7 +3962,11 @@ ok:
     reset_btn_d30->SetActive_14(0);
 }
 #pragma function(strcpy)
+#pragma function(memset)
+#pragma intrinsic(strcpy)
 
+#pragma intrinsic(memset)
+#pragma function(strcpy)
 // 0x4FE3B0 — show/hide and enable the setup controls for the current
 // multiplayer role (a1 = force read-only).
 MATCH_FUNC(0x4FE3B0)
@@ -3591,7 +4169,11 @@ void TRIBE_Screen_MP_Setup::UpdateControls_4FE3B0(int a1)
     }
     ReadSettings_4FF020();
 }
+#pragma function(memset)
+#pragma intrinsic(strcpy)
 
+#pragma intrinsic(memset)
+#pragma function(strcpy)
 // 0x4FED00 — copy the option drop-downs/check boxes into the game settings
 // (map type, scenario name, map/size/style, ages, resources, population,
 // victory, cheats, path finding, speed, lock teams, ...), then the settings
@@ -3678,12 +4260,10 @@ void TRIBE_Screen_MP_Setup::StoreSettings_4FED00()
     g_game_6645c4->slot_019();
     settings_dirty_d88 = 0;
 }
-
-#include "globals.hpp"               // g_662be0
-#include <string.h>
-#pragma intrinsic(memset)
+#pragma function(memset)
 #pragma intrinsic(strcpy)
 
+#pragma intrinsic(memset)
 // 0x4FF020 - read the game-settings block from the comm object (+0x15F0)
 // and apply each present value to its control. The defaults come from the
 // same inline as 0x4FE070 (Init4FE070): its inlined symbols shift the C2 temp
@@ -3984,3 +4564,4 @@ void TRIBE_Screen_MP_Setup::ReadSettings_4FF020()
         }
     }
 }
+#pragma function(memset)

@@ -9781,7 +9781,9 @@
    "0x4FE3B0",
    "0x4FED00",
    "0x4FF020"
-  ]
+  ],
+  "path": "Source/ui/tribe_screen_mp_setup.cpp",
+  "path_name": "inferred: core vt:0x6258F8 TRIBE_Screen_MP_Setup"
  },
  "TU175": {
   "kind": "game",
