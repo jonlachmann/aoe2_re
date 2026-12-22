@@ -14383,7 +14383,9 @@
    "0x58E990",
    "0x58E9D0",
    "0x58EA20"
-  ]
+  ],
+  "path": "Source/sim/tribe_command.cpp",
+  "path_name": "inferred: core vt:0x62AAE0 TRIBE_Command"
  },
  "TU256": {
   "kind": "game",

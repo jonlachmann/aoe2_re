@@ -260,7 +260,7 @@ TU251  589520-589AE0  low     Source/sim/tribebuildingunitaimodule.cpp  [inferre
 TU252  589AE0-58A130  low     Source/sim/rge_task.cpp  [inferred: 4 of 5 functions are RGE_Task]
 TU253  58A130-58A780  low     Source/sim/rge_task_list.cpp  [inferred: core vt:0x62AA3C RGE_Task_List]
 TU254  58A780-58AA50  low     Source/sim/tu_58A780.cpp  [placeholder]
-TU255  58AA50-58EA60  low     Source/sim/C_vt62AAE0.cpp(68)  [current]
+TU255  58AA50-58EA60  low     Source/sim/tribe_command.cpp  [inferred: core vt:0x62AAE0 TRIBE_Command]
 TU256  58EA60-58F260  low     Source/sim/tribe_dialog_objective.cpp  [inferred: core vt:0x62AC80 TRIBE_Dialog_Objective]
 TU257  58F260-591BC0  high    Source/sim/tu_58F260.cpp  [placeholder: tech/effect records (TB5Tech, a 0x44-byte record table) with no engine name]
 TU258  591BC0-595A90  low     Source/sim/tu_591BC0.cpp  [placeholder]

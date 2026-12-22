@@ -9,6 +9,6 @@ public:
     void method_000();  // sub_43D450 [matched] — Source/game/rge_command.cpp
     void method_001();  // sub_43D4A0 [matched] — Source/game/rge_command.cpp
     void method_002();  // sub_43DAD0 [matched] — Source/game/rge_command.cpp
-    void method_003();  // sub_58DF90 [matched] — Source/sim/C_vt62AAE0.cpp
-    void method_004();  // sub_58DFD0 [matched] — Source/sim/C_vt62AAE0.cpp
+    void method_003();  // sub_58DF90 [matched] — Source/sim/tribe_command.cpp
+    void method_004();  // sub_58DFD0 [matched] — Source/sim/tribe_command.cpp
 };

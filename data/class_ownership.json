@@ -4906,10 +4906,10 @@
    "methods": 8,
    "owned_methods": 8,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62AAE0.cpp",
+   "primary_file": "Source/sim/tribe_command.cpp",
    "owner_files": {
     "Source/game/rge_command.cpp": 3,
-    "Source/sim/C_vt62AAE0.cpp": 5
+    "Source/sim/tribe_command.cpp": 5
    },
    "other_files": [
     "Source/game/rge_command.cpp"
@@ -7220,10 +7220,10 @@
    "primary_file": "Source/game/rge_command.cpp",
    "owner_files": {
     "Source/game/rge_command.cpp": 3,
-    "Source/sim/C_vt62AAE0.cpp": 2
+    "Source/sim/tribe_command.cpp": 2
    },
    "other_files": [
-    "Source/sim/C_vt62AAE0.cpp"
+    "Source/sim/tribe_command.cpp"
    ],
    "staged_files": [],
    "split": true
