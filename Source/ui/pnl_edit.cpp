@@ -837,6 +837,10 @@ int TEditPanel::WndProc_4B3950(void* hwnd, unsigned int msg, int wparam, unsigne
 #endif
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 7 (29 -> 22): the switch `break`s to one `return 1` after it and the refusals `goto reject`
+// (beep, return 0) at the end, as the original's single accept block suggests. Left: VC6 cross-jumps the
+// four in-switch beep/return-0 copies into the reject tail (jumps.sh: L893/L879/L867/L861 -> reject, the
+// '-' arm with its `jne accept`, n=4); return 1 vs break per accept site (12-site greedy): no change.
 WIP_FUNC(0x4B3DB0)
 int TEditPanel::FilterChar_4B3DB0(int ch)
 {
@@ -870,11 +874,11 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
     {
     case 8:
         if (textLen_104 < 2 && ch >= '0' && ch <= '9')
-            return 1;
-        if (textLen_104 != 2 || ch != '0')
             break;
+        if (textLen_104 != 2 || ch != '0')
+            goto reject;
         if (mbscmp_5FF55F(s_10_653700, text_100) == 0)
-            return 1;
+            break;
         MessageBeep(0xffffffff);
         return 0;
     case 1:
@@ -882,22 +886,22 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
     case 3:
         ReadWindowText_4B3220();
         if (ch >= '0' && ch <= '9')
-            return 1;
+            break;
         if (ch == '-')
         {
             if (*text_100 != 0)
-                break;
+                goto reject;
             if (editStyle_12c != 3)
-                return 1;
+                break;
             MessageBeep(0xffffffff);
             return 0;
         }
         if (ch != '.')
-            break;
+            goto reject;
         if (!mbschr_5FF4EC(text_100, ch))
-            break;
+            goto reject;
         if (editStyle_12c == 1)
-            return 1;
+            break;
         MessageBeep(0xffffffff);
         return 0;
     case 4:
@@ -906,33 +910,35 @@ int TEditPanel::FilterChar_4B3DB0(int ch)
         if (ch == '.')
         {
             if (editStyle_12c != 4)
-                break;
+                goto reject;
             if (!mbschr_5FF4EC(text_100, ch))
-                return 1;
+                break;
             MessageBeep(0xffffffff);
             return 0;
         }
         if (ch == '\\' || ch == ':' || ch == '/' || ch == '"' || ch == '*' ||
             ch == '?' || ch == '>' || ch == '<' || ch == '|')
-            break;
-        return 1;
+            goto reject;
+        break;
     case 6:
         ReadWindowText_4B3220();
         if (ch == ':')
         {
             if (textLen_104 != 1)
-                break;
-            return 1;
+                goto reject;
+            break;
         }
         if (ch == '/' || ch == '"' || ch == '*' || ch == '?' || ch == '>' ||
             ch == '<' || ch == '|')
-            break;
-        return 1;
+            goto reject;
+        break;
     case 7:
-        return 1;
+        break;
     default:
-        return 1;
+        break;
     }
+    return 1;
+reject:
     MessageBeep(0xffffffff);
     return 0;
 }
