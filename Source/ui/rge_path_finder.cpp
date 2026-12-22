@@ -344,11 +344,14 @@ bool RGE_Path_Finder::Init_4A8320(int a1, int a2, int a3, int a4)
 }
 
 #ifndef MATCHED_NATIVE
+// 2026-12-22 wave 7 (385 -> 382): the tile-count `cnt` and the FindObj out-count `cnt` as one function-scope
+// local (C7/t/scopex.py greedy over declaration hoists/sinks/block wraps; no other edit helped).
 WIP_FUNC(0x4A83B0)
 unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
                                       int target, float* len, int a9, int a10,
                                       TPtList_4A6E60* path, char a12)
 {
+    int cnt;
     if (!u) {
         if (path)
             path->count_0c = 0;
@@ -608,7 +611,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
                         goto bad;
                     TPathTile_4A83B0* tile = &((TPathMap_4A83B0*)field_0c)->rows_8e8c[oy][ox];
                     int q;
-                    int cnt = tile->count_0d;
+                    cnt = tile->count_0d;
                     RGE_Static_Object* gate;
                     for (q = 0; q < cnt; q++) {
                         gate = tile->units_14[q];
@@ -709,7 +712,7 @@ unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_S
                         jlo = 0;
                     int jhi = ny + 1;
                     for (int jj = jlo; jj <= jhi && jj < field_08 && !hit; jj++) {
-                        int cnt = 0;
+                        cnt = 0;
                         int id = W4A83B0(this)->FindObj_5EA2C0(a9, a10, ii, jj, &cnt, 0);
                         if (cnt > 0 && id == -1)
                             hit = 1;
