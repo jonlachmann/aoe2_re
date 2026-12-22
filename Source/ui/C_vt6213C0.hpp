@@ -45,7 +45,7 @@ public:
     virtual void v2();
     virtual void Draw(int a, int b, int c, int d);  // +0x0C
     int f4;
-    C_vt621200* type;            // +0x08
+    RGE_Master_Static_Object* type;            // +0x08
     RGE_Player* owner;         // +0x0C
     char pad_10[0x26];
     char f36;                   // +0x36

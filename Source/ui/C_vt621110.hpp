@@ -39,8 +39,8 @@ class RGE_Sound;
 // vtable 0x621110 (was C_vt621110)
 class RGE_Master_Moving_Object : public RGE_Master_Animated_Object {
 public:
-    GPTR(C_cluster_525610) walk_graphic_C8;       // +0xC8
-    GPTR(C_cluster_525610) run_graphic_CC;       // +0xCC
+    GPTR(RGE_Sprite) walk_graphic_C8;       // +0xC8
+    GPTR(RGE_Sprite) run_graphic_CC;       // +0xCC
     float turn_speed_D0;               // +0xD0 ('%f' in the text dump)
     char old_size_class_D4;                // +0xD4
     char pad_D5;
@@ -57,7 +57,7 @@ public:
     float max_yaw_stationary_F4;               // +0xF4
 
     int Copy_4774C0(RGE_Master_Moving_Object* src);
-    int Load_477570(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
+    int Load_477570(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     int Read_4776E0(void* f, int a2, int a3, int a4);
     int Load_4777D0(int fd, void** tbl, int a3, int a4);
     void Save_477C60(int fd);     // 0x477C60 (body: Sb477C60::M_477C60, ui/C_vt620C7C.cpp)

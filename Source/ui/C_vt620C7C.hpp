@@ -17,7 +17,7 @@ public:
     short count;            // +0x08
 
     void Dtor_58A150();
-    void Load_58A160(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
+    void Load_58A160(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
 };
 
 // engine: RGE_Master_Action_Object (type 40; fields in DAT order, text format 0x652d88)
@@ -39,7 +39,7 @@ public:
     char pad_119[3];
 
     int Copy_473E40(RGE_Master_Action_Object* src);
-    int Load_473EE0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
+    int Load_473EE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     int Read_474050(void* f, int a2, int a3, int a4);
     int Load_474160(int fd, void** tbl, int a3, int a4);
     RGE_Master_Action_Object* Clone_474390();

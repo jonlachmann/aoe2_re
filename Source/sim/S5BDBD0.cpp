@@ -70,7 +70,7 @@ class T5BD640Obj {
 public:
     char pad_00[0x4];
     int id_4;                                 // +0x04
-    C_vt621200* type_8;                      // +0x08
+    RGE_Master_Static_Object* type_8;                      // +0x08
     void* owner_c;                            // +0x0C
     char pad_10[0x24 - 0x10];
     struct T5BD640Garr { int pad_0; int count_4; }* garr_24;  // +0x24

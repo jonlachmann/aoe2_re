@@ -6,7 +6,8 @@
 #include "ui/C_vt622060.hpp"
 #include "ui/C_pnl_edit.hpp"
 
-class C_vt61FEAC : public TEasy_Panel {
+// vtable 0x61FEAC (was C_vt61FEAC)
+class TRIBE_Dialog_Send_Quick_Message : public TEasy_Panel {
 public:
     char pad_484[0x800 - 0x484];
     TEditPanel* edit_800;         // +0x800 message edit box
@@ -16,5 +17,5 @@ public:
     void Send_44ED50(char* text); // 0x44ED50 (body: C_vt61FD48::Send_44ED50)
     int Notify_44EF90(TPanel* who, int code, int a3, int a4);   // slot +0xC4
     int Mouse_44F170(int a1, int x, int y, int a4, int a5);
-    C_vt61FEAC* D_44EF00(int flags);   // 0x44EF00 scalar deleting dtor (slot 0)
+    TRIBE_Dialog_Send_Quick_Message* D_44EF00(int flags);   // 0x44EF00 scalar deleting dtor (slot 0)
 };

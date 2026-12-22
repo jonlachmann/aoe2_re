@@ -14,7 +14,7 @@ public:
     void* Clone_476A90();
     void* Make_4769B0(void* world, float x, float y, int a5, void* t);
     int Copy_4768E0(RGE_Master_Doppelganger_Object* src);
-    int Load_476900(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
+    int Load_476900(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     int Read_476930(void* f, int a2, int a3, int a4);
     int Load_476970(int fd, void** tbl, int a3, int a4);
     void Dtor_4769A0();

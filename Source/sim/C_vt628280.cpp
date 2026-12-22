@@ -211,7 +211,7 @@ class T53ECA0Tasks {
 public:
     virtual void s00(); virtual void s04(); virtual void s08(); virtual void s0c(); virtual void s10();
     virtual void s14(); virtual void s18(); virtual void s1c(); virtual void s20(); virtual void s24();
-    virtual char Has_28(C_cluster_525610* t);                   // +0x28
+    virtual char Has_28(RGE_Sprite* t);                   // +0x28
 };
 struct T53ECA0Group { T53ECA0Obj** items_00; int count_04; };
 class T53ECA0Obj {
@@ -258,7 +258,7 @@ public:
     int id_04;                    // +0x04
     void* master_08;              // +0x08
     RGE_Player* player_0c;     // +0x0C
-    C_cluster_525610* task_10;         // +0x10
+    RGE_Sprite* task_10;         // +0x10
     int pad_14;
     T53ECA0Tasks* tasks_18;       // +0x18
     int pad_1c;

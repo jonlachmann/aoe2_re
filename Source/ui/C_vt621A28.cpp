@@ -46,7 +46,7 @@ public:
     void Other_48c1f0();
 };
 MATCH_FUNC(0x48C090)
-C_vt621A28* C_vt621A28::D_48C090(int flags)
+RGE_Moving_Object* RGE_Moving_Object::D_48C090(int flags)
 {
     ((Td48c1f0*)this)->Other_48c1f0();
     if (flags & 1)
@@ -116,7 +116,7 @@ static inline float RandFacing_48C240(C_vt621A28_Sprite* s)
 // 2026-12-21 wave 4 (2 -> MATCH): one Sync after a plain if / else-if wrap; VC6 tail-duplicates
 // the Sync+return into each arm itself (the three hand-written copies were one rr pick off).
 MATCH_FUNC(0x48C240)
-void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
+void RGE_Moving_Object::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 {
     Reset_492210();
     Init_41A1D0(a1, a2, a3, a4, a5);
@@ -137,7 +137,7 @@ void C_vt621A28::Init_48C240(int a1, int a2, int a3, int a4, int a5)
 // 0x48CB50 — slot +0x5C: the base 0x41A3E0, then clear the +0xAC/+0xB0/
 // +0xB4/+0xC4/+0xBC movement fields and resync through slot +0x2F4.
 MATCH_FUNC(0x48CB50)
-void C_vt621A28::Set_48CB50(int a1)
+void RGE_Moving_Object::Set_48CB50(int a1)
 {
     Base_41A3E0(a1);
     f_ac = 0;
@@ -151,7 +151,7 @@ void C_vt621A28::Set_48CB50(int a1)
 // 0x48D490 — slot +0x24 update: step the mover by the frame time, take its
 // speed, fire the arrival notification once, then the base update 0x41A2C0.
 MATCH_FUNC(0x48D490)
-unsigned char C_vt621A28::Update_48D490()
+unsigned char RGE_Moving_Object::Update_48D490()
 {
     if (mover_110 != 0) {
         mover_110->Step_4A68C0(this, outer_0c->world_8c->DeltaSec_5EB2F0());
@@ -181,7 +181,7 @@ public:
     virtual void SetSprite_40(void* s);
 };
 MATCH_FUNC(0x48E8F0)
-void C_vt621A28::Change_48E8F0(RGE_Master_Action_Object* m)
+void RGE_Moving_Object::Change_48E8F0(RGE_Master_Action_Object* m)
 {
     void* s;
     if (sprite_10 == ((void*)master_08->walk_graphic_C8))
@@ -199,7 +199,7 @@ done:
 // 0x492210 — reset the movement state: targets/flags cleared, vcall +0x1F4,
 // directions (1,0,0) / (0,0,-1), both paths and the mover freed.
 MATCH_FUNC(0x492210)
-void C_vt621A28::Reset_492210()
+void RGE_Moving_Object::Reset_492210()
 {
     f_cc = f_d0 = -1;
     f_a8 = 0;

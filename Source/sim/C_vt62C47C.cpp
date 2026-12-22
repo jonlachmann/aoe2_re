@@ -21,7 +21,7 @@ public:
     void Other_5c0ba0();
 };
 MATCH_FUNC(0x5C0B80)
-C_vt62C47C* C_vt62C47C::D_5C0B80(int flags)
+TRIBE_Scenario* TRIBE_Scenario::D_5C0B80(int flags)
 {
     ((Td5c0ba0*)this)->Other_5c0ba0();
     if (flags & 1)
@@ -48,7 +48,7 @@ struct T5C21F0Attr { char pad_00[0xc0]; float f_c0; };
 // per-player limit rows, the -99 marker and the tables in file order.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x5C1080)
-void C_vt62C47C::Save_5C1080(int fd)
+void TRIBE_Scenario::Save_5C1080(int fd)
 {
     int marker = -99;
     ApplyLists_5C2100();
@@ -88,7 +88,7 @@ void C_vt62C47C::Save_5C1080(int fd)
 
 // 0x5C1270 — per-player defaults (limits 100/200/200/200/100, ids 1..16).
 MATCH_FUNC(0x5C1270)
-void C_vt62C47C::Init_5C1270()
+void TRIBE_Scenario::Init_5C1270()
 {
     for (int i = 0; i < 16; i++) {
         int* l = limits_19f4[i];
@@ -112,7 +112,7 @@ void C_vt62C47C::Init_5C1270()
 
 // 0x5C12F0 — clear the per-player id tables to -1.
 MATCH_FUNC(0x5C12F0)
-void C_vt62C47C::Clear_5C12F0()
+void TRIBE_Scenario::Clear_5C12F0()
 {
     for (int i = 0; i < 16; i++) {
         f5230[i] = 0;
@@ -129,7 +129,7 @@ void C_vt62C47C::Clear_5C12F0()
 }
 
 MATCH_FUNC(0x5C1360)
-int C_vt62C47C::Set_5C1360(int value)
+int TRIBE_Scenario::Set_5C1360(int value)
 {
     int result = value;
     if (result < 0)
@@ -150,7 +150,7 @@ int S5CGetBulk::Get_5C1390()
 // byte to 1 unless the arg is 4.
 
 MATCH_FUNC(0x5C13A0)
-void C_vt62C47C::M_5C13A0(int v)
+void TRIBE_Scenario::M_5C13A0(int v)
 {
     this->f5224 = v;
     if (v != 4)
@@ -190,7 +190,7 @@ int S5CGetBulk::Get_5C1400()
 
 // 0x5C1440 — reset the 0xB40-entry table at +0x1B8C.
 MATCH_FUNC(0x5C1440)
-void C_vt62C47C::Reset_5C1440()
+void TRIBE_Scenario::Reset_5C1440()
 {
     f1b74 = 1;
     f1b78[0] = 0;
@@ -204,7 +204,7 @@ void C_vt62C47C::Reset_5C1440()
 
 
 MATCH_FUNC(0x5C1480)
-void C_vt62C47C::Init_5C1480()
+void TRIBE_Scenario::Init_5C1480()
 {
     for (int i = 0; i < 0x100; ++i)
         ((int*)this)[(0x488c / 4) + i] = 3;
@@ -212,7 +212,7 @@ void C_vt62C47C::Init_5C1480()
 
 // 0x5C14A0 — set the +0x488C 16x16 relation cell (values 0/1/3 only).
 MATCH_FUNC(0x5C14A0)
-void C_vt62C47C::Set_5C14A0(int a, int b, int v)
+void TRIBE_Scenario::Set_5C14A0(int a, int b, int v)
 {
     if (v == 1 || v == 3 || v == 0) {
         if (a >= 0 && a < 16 && b >= 0 && b < 16)
@@ -222,7 +222,7 @@ void C_vt62C47C::Set_5C14A0(int a, int b, int v)
 // 0x5C14E0 — 16x16 bounded table, row-major.
 
 MATCH_FUNC(0x5C14E0)
-int C_vt62C47C::Get_5C14E0(int a2, int a3)
+int TRIBE_Scenario::Get_5C14E0(int a2, int a3)
 {
     if (a2 < 0 || a2 >= 0x10 || a3 < 0 || a3 >= 0x10)
         return -1;
@@ -231,28 +231,28 @@ int C_vt62C47C::Get_5C14E0(int a2, int a3)
 }
 
 MATCH_FUNC(0x5C1510)
-void C_vt62C47C::Set_5C1510(int index, int value)
+void TRIBE_Scenario::Set_5C1510(int index, int value)
 {
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x19f4 + index * 24) = value;
 }
 
 MATCH_FUNC(0x5C1530)
-void C_vt62C47C::Set_5C1530(int index, int value)
+void TRIBE_Scenario::Set_5C1530(int index, int value)
 {
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x19f8 + index * 24) = value;
 }
 
 MATCH_FUNC(0x5C1550)
-void C_vt62C47C::Set_5C1550(int index, int value)
+void TRIBE_Scenario::Set_5C1550(int index, int value)
 {
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x19fc + index * 24) = value;
 }
 
 MATCH_FUNC(0x5C1570)
-void C_vt62C47C::Set_5C1570(int index, int value)
+void TRIBE_Scenario::Set_5C1570(int index, int value)
 {
     if (index >= 0 && index < 0x10)
         *(int*)((char*)this + 0x1a00 + index * 24) = value;
@@ -261,7 +261,7 @@ void C_vt62C47C::Set_5C1570(int index, int value)
 // 0x5C1590 — set the +0x1B74 flag to 0/1 and mirror it into the +0x0C byte
 // (folded setter 0x54ADD0).
 MATCH_FUNC(0x5C1590)
-void C_vt62C47C::SetFlag_5C1590(int on)
+void TRIBE_Scenario::SetFlag_5C1590(int on)
 {
     if (on) {
         f1b74 = 1;
@@ -305,14 +305,14 @@ void S5CSetBulk::SetInt_5C1600(int v)
 // 0x5C1610 / 0x5C1810 / 0x5C1830 — per-player setters on the +0x4C8C /
 // +0x51D8 / +0x51E4 tables.
 MATCH_FUNC(0x5C1610)
-void C_vt62C47C::Set_5C1610(int index, int v)
+void TRIBE_Scenario::Set_5C1610(int index, int v)
 {
     f4c8c[index] = v;
 }
 
 // 0x5C1630..0x5C18D0 — append / clear / get on the three per-player id lists.
 MATCH_FUNC(0x5C1630)
-int C_vt62C47C::Add_5C1630(int p, int v)
+int TRIBE_Scenario::Add_5C1630(int p, int v)
 {
     if (p >= 0 && p < 16 && f5230[p] < 30) {
         f5270[p][f5230[p]] = v;
@@ -322,7 +322,7 @@ int C_vt62C47C::Add_5C1630(int p, int v)
     return 0;
 }
 MATCH_FUNC(0x5C1680)
-int C_vt62C47C::Add_5C1680(int p, int v)
+int TRIBE_Scenario::Add_5C1680(int p, int v)
 {
     if (p >= 0 && p < 16 && f59f0[p] < 30) {
         f5a30[p][f59f0[p]] = v;
@@ -332,7 +332,7 @@ int C_vt62C47C::Add_5C1680(int p, int v)
     return 0;
 }
 MATCH_FUNC(0x5C16D0)
-int C_vt62C47C::Add_5C16D0(int p, int v)
+int TRIBE_Scenario::Add_5C16D0(int p, int v)
 {
     if (p >= 0 && p < 16 && f61b0[p] < 20) {
         f4cd8[p][f61b0[p]] = v;
@@ -342,7 +342,7 @@ int C_vt62C47C::Add_5C16D0(int p, int v)
     return 0;
 }
 MATCH_FUNC(0x5C1720)
-void C_vt62C47C::Clr_5C1720(int p)
+void TRIBE_Scenario::Clr_5C1720(int p)
 {
     if (p >= 0 && p < 16) {
         for (int i = 0; i < f5230[p]; i++)
@@ -351,7 +351,7 @@ void C_vt62C47C::Clr_5C1720(int p)
     }
 }
 MATCH_FUNC(0x5C1770)
-void C_vt62C47C::Clr_5C1770(int p)
+void TRIBE_Scenario::Clr_5C1770(int p)
 {
     if (p >= 0 && p < 16) {
         for (int i = 0; i < f59f0[p]; i++)
@@ -360,7 +360,7 @@ void C_vt62C47C::Clr_5C1770(int p)
     }
 }
 MATCH_FUNC(0x5C17C0)
-void C_vt62C47C::Clr_5C17C0(int p)
+void TRIBE_Scenario::Clr_5C17C0(int p)
 {
     if (p >= 0 && p < 16) {
         for (int i = 0; i < f61b0[p]; i++)
@@ -369,40 +369,40 @@ void C_vt62C47C::Clr_5C17C0(int p)
     }
 }
 MATCH_FUNC(0x5C1810)
-void C_vt62C47C::Set_5C1810(int index, int v)
+void TRIBE_Scenario::Set_5C1810(int index, int v)
 {
     f51d8[index] = v;
 }
 
 MATCH_FUNC(0x5C1830)
-void C_vt62C47C::Set_5C1830(int index, int v)
+void TRIBE_Scenario::Set_5C1830(int index, int v)
 {
     f51e4[index] = v;
 }
 
 MATCH_FUNC(0x5C1850)
-int C_vt62C47C::Get_5C1850(int p, int i)
+int TRIBE_Scenario::Get_5C1850(int p, int i)
 {
     if (p >= 0 && p < 16 && i < f5230[p])
         return f5270[p][i];
     return -1;
 }
 MATCH_FUNC(0x5C1890)
-int C_vt62C47C::Get_5C1890(int p, int i)
+int TRIBE_Scenario::Get_5C1890(int p, int i)
 {
     if (p >= 0 && p < 16 && i < f59f0[p])
         return f5a30[p][i];
     return -1;
 }
 MATCH_FUNC(0x5C18D0)
-int C_vt62C47C::Get_5C18D0(int p, int i)
+int TRIBE_Scenario::Get_5C18D0(int p, int i)
 {
     if (p >= 0 && p < 16 && i < f61b0[p])
         return f4cd8[p][i];
     return -1;
 }
 MATCH_FUNC(0x5C1910)
-int C_vt62C47C::Get_5C1910(int index)
+int TRIBE_Scenario::Get_5C1910(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
@@ -410,7 +410,7 @@ int C_vt62C47C::Get_5C1910(int index)
 }
 
 MATCH_FUNC(0x5C1930)
-int C_vt62C47C::Get_5C1930(int index)
+int TRIBE_Scenario::Get_5C1930(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
@@ -418,7 +418,7 @@ int C_vt62C47C::Get_5C1930(int index)
 }
 
 MATCH_FUNC(0x5C1950)
-int C_vt62C47C::Get_5C1950(int index)
+int TRIBE_Scenario::Get_5C1950(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
@@ -426,7 +426,7 @@ int C_vt62C47C::Get_5C1950(int index)
 }
 
 MATCH_FUNC(0x5C1970)
-int C_vt62C47C::Get_5C1970(int index)
+int TRIBE_Scenario::Get_5C1970(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
@@ -434,7 +434,7 @@ int C_vt62C47C::Get_5C1970(int index)
 }
 
 MATCH_FUNC(0x5C1990)
-int C_vt62C47C::Get_5C1990(int index)
+int TRIBE_Scenario::Get_5C1990(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
@@ -442,7 +442,7 @@ int C_vt62C47C::Get_5C1990(int index)
 }
 
 MATCH_FUNC(0x5C19B0)
-int C_vt62C47C::Get_5C19B0(int index)
+int TRIBE_Scenario::Get_5C19B0(int index)
 {
     if (index < 0 || index >= 0x10)
         return 0;
@@ -469,19 +469,19 @@ int S5CGetBulk::Get_5C19F0()
 }
 
 MATCH_FUNC(0x5C1A20)
-int C_vt62C47C::Get_5C1A20(int index)
+int TRIBE_Scenario::Get_5C1A20(int index)
 {
     return *(int*)((char*)this + 0x4c8c + index * 4);
 }
 
 MATCH_FUNC(0x5C1A30)
-int C_vt62C47C::Get_5C1A30(int index)
+int TRIBE_Scenario::Get_5C1A30(int index)
 {
     return *(int*)((char*)this + 0x51d8 + index * 4);
 }
 
 MATCH_FUNC(0x5C1A40)
-int C_vt62C47C::Get_5C1A40(int index)
+int TRIBE_Scenario::Get_5C1A40(int index)
 {
     return *(int*)((char*)this + 0x51e4 + index * 4);
 }
@@ -503,7 +503,7 @@ public:
     virtual void SetAttr_74(int i, float v);   // +0x74 (0x4AC250)
 };
 MATCH_FUNC(0x5C1A50)
-void C_vt62C47C::Apply_5C1A50()
+void TRIBE_Scenario::Apply_5C1A50()
 {
     for (int p = 1; p < world_08->player_count_48; p++) {
         ((T5C1A50Player*)((TRIBE_Player**)world_08->players_4c)[p])->SetAttr_74(0, (float)Get_5C1990(p - 1));
@@ -544,7 +544,7 @@ public:
     virtual void* GetObject_00(int id);
 };
 MATCH_FUNC(0x5C1C30)
-void C_vt62C47C::Refresh_5C1C30(int apply)
+void TRIBE_Scenario::Refresh_5C1C30(int apply)
 {
     if (apply)
         Apply_5C1A50();
@@ -642,7 +642,7 @@ void C_vt62C47C::Refresh_5C1C30(int apply)
 // 0x5C20E0 — world object by 1-based id (0 = none).
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x5C20E0)
-void* C_vt62C47C::GetObject_5C20E0(int id)
+void* TRIBE_Scenario::GetObject_5C20E0(int id)
 {
     void* r = 0;
     if (id > 0)
@@ -653,7 +653,7 @@ void* C_vt62C47C::GetObject_5C20E0(int id)
 
 // 0x5C2100 — apply the +0x5270 lists to every player (tech 0x59FAD0, off).
 MATCH_FUNC(0x5C2100)
-void C_vt62C47C::ApplyLists_5C2100()
+void TRIBE_Scenario::ApplyLists_5C2100()
 {
     if (!world_08)
         return;
@@ -670,7 +670,7 @@ void C_vt62C47C::ApplyLists_5C2100()
 // types enabled (+0x5B=1, +0x5A=0; type 0x6D sets attr +0xC0 = 1.0), the
 // tech refresh 0x591290 and the civ-style 0x59FB00 unless game mode 7.
 MATCH_FUNC(0x5C21F0)
-void C_vt62C47C::ApplyPlayerLists_5C21F0(TRIBE_Player* p)
+void TRIBE_Scenario::ApplyPlayerLists_5C21F0(TRIBE_Player* p)
 {
     int flag = 0;
     if (!p)
@@ -751,8 +751,8 @@ public:
 MATCH_FUNC(0x5C0AA0)
 C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(int a1) : T4CD4D0Base(a1)
 {
-    ((C_vt62C47C*)this)->Init_5C1270();
-    ((C_vt62C47C*)this)->Reset_5C1440();
+    ((TRIBE_Scenario*)this)->Init_5C1270();
+    ((TRIBE_Scenario*)this)->Reset_5C1440();
     Init_5C1480();
     f5224 = 0;
     f5228 = 900;
@@ -768,7 +768,7 @@ C_vt62C47C_5C0AA0::C_vt62C47C_5C0AA0(int a1) : T4CD4D0Base(a1)
             l[j] = 0;
         f51e4[i] = -1;
     }
-    ((C_vt62C47C*)this)->Clear_5C12F0();
+    ((TRIBE_Scenario*)this)->Clear_5C12F0();
     f61f0 = -1;
     f61f4 = -1;
 }
@@ -815,9 +815,9 @@ C_vt62C47C_5C0BB0::C_vt62C47C_5C0BB0(int fd, int a2) : T4CD4D0Base(fd, a2)
 {
     int tmp = 0;
     int i;
-    ((C_vt62C47C*)this)->Reset_5C1440();
+    ((TRIBE_Scenario*)this)->Reset_5C1440();
     Init_5C1480();
-    ((C_vt62C47C*)this)->Clear_5C12F0();
+    ((TRIBE_Scenario*)this)->Clear_5C12F0();
     f5224 = 0;
     f5228 = 900;
     f522c = 9000;

@@ -697,7 +697,7 @@ void TribeTacticalAIModule::M_5815E0(int id, int target)
         T629C5CUnit* o = (T629C5CUnit*)W5815E0()->GetObject_5EA420(list_118.AtG(i));
         if (!o || !o->Get_52BDA0())
             continue;
-        C_vt621200* ty = o->master_08;
+        RGE_Master_Static_Object* ty = o->master_08;
         if (ty->cls_16 == 0xd) {
             short c = ty->id_10;
             if (c == 0x23 || c == 0x1a6 || c == 0x224)
@@ -1051,7 +1051,7 @@ public:
     virtual int Attack_1BC(int target, float range, int a, int b, int c, int d); // +0x1BC
     T629C5CAction* Get_52BDA0();
     int id_04;                    // +0x04
-    C_vt621200* type_08;         // +0x08
+    RGE_Master_Static_Object* type_08;         // +0x08
     class RGE_Player* owner_0c; // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -1361,7 +1361,7 @@ public:
     virtual float Range_128();    // +0x128
     float Dist_52B460(void* o);
     int id_04;                    // +0x04
-    C_vt621200* type_08;         // +0x08
+    RGE_Master_Static_Object* type_08;         // +0x08
     char pad_0c[0x24 - 0x0c];
     T5836B0Units* units_24;       // +0x24
     char pad_28[0x30 - 0x28];
@@ -1443,7 +1443,7 @@ public:
     virtual float Range_128();              // +0x128
     float Dist_52B460(T583930Obj* o);
     int id_04;                    // +0x04
-    C_vt621200* type_08;         // +0x08
+    RGE_Master_Static_Object* type_08;         // +0x08
     RGE_Player* owner_0c;        // +0x0C
     char pad_10[0x24 - 0x10];
     T583930Units* units_24;       // +0x24

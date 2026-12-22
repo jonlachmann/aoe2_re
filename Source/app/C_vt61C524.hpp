@@ -81,7 +81,7 @@ class RGE_Action_Object;   // TU-local view in app/C_vt61C524.cpp (target unit)
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
 struct E_409BD0;
 // vtable 0x61C524 (was C_vt61C524)
-class RGE_Action_Move_To : public RGE_Action {
+class RGE_Action_Attack : public RGE_Action {
 public:
     // Overrides of base-action slots (declared virtual in C_vt61D2C0).
     virtual void M_401500(char a1);   // override (slot +0x1C)
@@ -107,7 +107,7 @@ public:
     int M_4015E0();
     int M_402230(int* out);
     void M_402850();
-    RGE_Action_Move_To* D_401150(int flags);   // 0x401150 scalar deleting dtor
+    RGE_Action_Attack* D_401150(int flags);   // 0x401150 scalar deleting dtor
     void Dtor_4013E0();
     void Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to);
     void Save_4013F0(int fd);

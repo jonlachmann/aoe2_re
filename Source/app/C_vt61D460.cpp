@@ -4,7 +4,7 @@
 #define COUNT_61D460 (this->player_f0->world_f0->scen_8c->count_48)
 
 MATCH_FUNC(0x40CA70)
-C_vt61D460* C_vt61D460::Init_40CA70(int a1, int a2)
+DiplomacyAIModule* DiplomacyAIModule::Init_40CA70(int a1, int a2)
 {
     this->Init_411450((char*)0x64d2ec, 0x3eb, a2, a1);
     this->vtbl_00 = (void*)0x61d460;
@@ -20,7 +20,7 @@ C_vt61D460* C_vt61D460::Init_40CA70(int a1, int a2)
 
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x40CAD0)
-C_vt61D460* C_vt61D460::D_40CAD0(int flags)
+DiplomacyAIModule* DiplomacyAIModule::D_40CAD0(int flags)
 {
     Dtor_40CBA0();
     if (flags & 1)
@@ -63,7 +63,7 @@ T_40CAF0::T_40CAF0(int player, int fd) : B40CAF0((char*)0x64d2ec, 0x3eb, player,
 // 0x40CBA0 — destructor body: vtable 0x61D460, drop the player, then the AI
 // module base destructor 0x4114F0.
 MATCH_FUNC(0x40CBA0)
-void C_vt61D460::Dtor_40CBA0()
+void DiplomacyAIModule::Dtor_40CBA0()
 {
     this->vtbl_00 = (void*)0x61d460;
     this->player_f0 = 0;
@@ -73,7 +73,7 @@ void C_vt61D460::Dtor_40CBA0()
 // 0x40CBD0 — for every other player: start (kind 0) or end (kind 2) the
 // relation when the 0x40D2D0 / 0x40D320 tests disagree.
 MATCH_FUNC(0x40CBD0)
-int C_vt61D460::M_40CBD0(int a1)
+int DiplomacyAIModule::M_40CBD0(int a1)
 {
     for (int i = 1; i < COUNT_61D460; i++) {
         if (i == this->player_f0->world_f0->field_9c)
@@ -89,7 +89,7 @@ int C_vt61D460::M_40CBD0(int a1)
 // 0x40CC70 — slot +0x3C: write the ten +0xF4 / +0x11C / +0x144 entries.
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x40CC70)
-int C_vt61D460::Save_40CC70(int fd)
+int DiplomacyAIModule::Save_40CC70(int fd)
 {
     for (int i = 0; i < 10; i++) {
         sub_4BEBD0(fd, &this->field_f4[i], 4);
@@ -100,7 +100,7 @@ int C_vt61D460::Save_40CC70(int fd)
 }
 
 MATCH_FUNC(0x40CCC0)
-int C_vt61D460::Get_40CCC0(int p, int kind)
+int DiplomacyAIModule::Get_40CCC0(int p, int kind)
 {
     if (p > 0 && p < COUNT_61D460)
     {
@@ -130,7 +130,7 @@ int C_vt61D460::Get_40CCC0(int p, int kind)
 
 // 0x40CD50 — 0x40CE70 with v added to the current entry.
 MATCH_FUNC(0x40CD50)
-void C_vt61D460::Add_40CD50(int p, int kind, int d)
+void DiplomacyAIModule::Add_40CD50(int p, int kind, int d)
 {
     if (p > 0 && p < COUNT_61D460)
     {
@@ -177,7 +177,7 @@ void C_vt61D460::Add_40CD50(int p, int kind, int d)
 }
 
 MATCH_FUNC(0x40CE70)
-void C_vt61D460::Set_40CE70(int p, int kind, int v)
+void DiplomacyAIModule::Set_40CE70(int p, int kind, int v)
 {
     if (p > 0 && p < COUNT_61D460)
     {
@@ -222,7 +222,7 @@ void C_vt61D460::Set_40CE70(int p, int kind, int v)
 }
 
 MATCH_FUNC(0x40CF70)
-int C_vt61D460::M_40CF70(int p)
+int DiplomacyAIModule::M_40CF70(int p)
 {
     if (p > 0 && p < COUNT_61D460 && this->field_144[p] == 1)
         return 1;
@@ -232,7 +232,7 @@ int C_vt61D460::M_40CF70(int p)
 // 0x40CFB0 — set the +0x144 per-player flag when the player index is in
 // range (callers pass the module at AI +0x1348). Kept on its raw view.
 MATCH_FUNC(0x40CFB0)
-int C_vt61D460::Set_40CFB0(int index, unsigned char value)
+int DiplomacyAIModule::Set_40CFB0(int index, unsigned char value)
 {
     int result = index;
     if (index > 0 && index < this->player_f0->world_f0->scen_8c->count_48)
@@ -245,14 +245,14 @@ int C_vt61D460::Set_40CFB0(int index, unsigned char value)
 // the dead copy into the pushed ecx slot and alternates the vptr loads edx/eax
 // exactly like the original. A cached `p` local dropped the spill (80 vs 77).
 MATCH_FUNC(0x40CFE0)
-int C_vt61D460::M_40CFE0()
+int DiplomacyAIModule::M_40CFE0()
 {
     return M_40D030(this->player_f0->V_48(0x7c), this->player_f0->V_48(0x80),
                     this->player_f0->V_48(0xbc), this->player_f0->V_48(0xc3));
 }
 
 MATCH_FUNC(0x40D030)
-int C_vt61D460::M_40D030(int a1, int a2, int a3, int a4)
+int DiplomacyAIModule::M_40D030(int a1, int a2, int a3, int a4)
 {
     int bestIdx = -1;
     int bestVal = -1;
@@ -289,7 +289,7 @@ int C_vt61D460::M_40D030(int a1, int a2, int a3, int a4)
 }
 
 MATCH_FUNC(0x40D160)
-int C_vt61D460::M_40D160(int a1, int a2)
+int DiplomacyAIModule::M_40D160(int a1, int a2)
 {
     int bestIdx = -1;
     int bestVal = -1;
@@ -312,7 +312,7 @@ int C_vt61D460::M_40D160(int a1, int a2)
 
 // 0x40D230 — player p (1..count, not this player) has stance 3 in +0xD4.
 MATCH_FUNC(0x40D230)
-int C_vt61D460::M_40D230(int p)
+int DiplomacyAIModule::M_40D230(int p)
 {
     if (p > 0)
     {
@@ -324,7 +324,7 @@ int C_vt61D460::M_40D230(int p)
 }
 
 MATCH_FUNC(0x40D280)
-int C_vt61D460::M_40D280(int p)
+int DiplomacyAIModule::M_40D280(int p)
 {
     if (p > 0)
     {
@@ -336,7 +336,7 @@ int C_vt61D460::M_40D280(int p)
 }
 
 MATCH_FUNC(0x40D2D0)
-int C_vt61D460::M_40D2D0(int p)
+int DiplomacyAIModule::M_40D2D0(int p)
 {
     W61D460* w = this->player_f0->world_f0;
     if (p == w->field_9c)
@@ -350,7 +350,7 @@ int C_vt61D460::M_40D2D0(int p)
 // player's number.
 #include "ui/C_vt622368.hpp"   // folded: V40D320Rec
 MATCH_FUNC(0x40D320)
-int C_vt61D460::M_40D320(int p)
+int DiplomacyAIModule::M_40D320(int p)
 {
     if (p > 0)
     {

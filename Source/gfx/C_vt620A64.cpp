@@ -2,153 +2,153 @@
 #include "C_vt620A64.hpp"
 
 MATCH_FUNC(0x46A900)
-C_vt620A64* C_vt620A64::Ref_46A900()
+RGE_Unit_Group* RGE_Unit_Group::Ref_46A900()
 {
-    return (C_vt620A64*)((char*)this + 4);
+    return (RGE_Unit_Group*)((char*)this + 4);
 }
 
 // 0x46A910 — set the +0x34 and +0x04 positions.
 MATCH_FUNC(0x46A910)
-void C_vt620A64::SetPos_46A910(Vector3 v)
+void RGE_Unit_Group::SetPos_46A910(Vector3 v)
 {
     pos_34 = v;
     *(Vector3*)pos_04 = pos_34;
 }
 
 MATCH_FUNC(0x46A940)
-C_vt620A64* C_vt620A64::Ref_46A940()
+RGE_Unit_Group* RGE_Unit_Group::Ref_46A940()
 {
-    return (C_vt620A64*)((char*)this + 0x10);
+    return (RGE_Unit_Group*)((char*)this + 0x10);
 }
 
 MATCH_FUNC(0x46A950)
-C_vt620A64* C_vt620A64::Ref_46A950()
+RGE_Unit_Group* RGE_Unit_Group::Ref_46A950()
 {
-    return (C_vt620A64*)((char*)this + 0x1c);
+    return (RGE_Unit_Group*)((char*)this + 0x1c);
 }
 
 MATCH_FUNC(0x46A960)
-C_vt620A64* C_vt620A64::Ref_46A960()
+RGE_Unit_Group* RGE_Unit_Group::Ref_46A960()
 {
-    return (C_vt620A64*)((char*)this + 0x28);
+    return (RGE_Unit_Group*)((char*)this + 0x28);
 }
 
 MATCH_FUNC(0x46A970)
-C_vt620A64* C_vt620A64::Ref_46A970()
+RGE_Unit_Group* RGE_Unit_Group::Ref_46A970()
 {
-    return (C_vt620A64*)((char*)this + 0x64);
+    return (RGE_Unit_Group*)((char*)this + 0x64);
 }
 
 MATCH_FUNC(0x46A980)
-void C_vt620A64::Copy_46A980(Vector3* src)
+void RGE_Unit_Group::Copy_46A980(Vector3* src)
 {
     field_64 = *src;
 }
 
 MATCH_FUNC(0x46A9A0)
-float C_vt620A64::Get_46A9A0()
+float RGE_Unit_Group::Get_46A9A0()
 {
     return this->field_64.z;
 }
 
 MATCH_FUNC(0x46A9B0)
-void C_vt620A64::SetInt_46A9B0(int v)
+void RGE_Unit_Group::SetInt_46A9B0(int v)
 {
     *(int*)((char*)this + 0x6c) = v;
 }
 
 MATCH_FUNC(0x46A9C0)
-void C_vt620A64::SetInt_46A9C0(int v)
+void RGE_Unit_Group::SetInt_46A9C0(int v)
 {
     *(int*)&this->path_z_B0 = v;
 }
 
 MATCH_FUNC(0x46A9D0)
-float C_vt620A64::Get_46A9D0()
+float RGE_Unit_Group::Get_46A9D0()
 {
     return this->field_64.y;
 }
 
 MATCH_FUNC(0x46A9E0)
-void C_vt620A64::SetInt_46A9E0(int v)
+void RGE_Unit_Group::SetInt_46A9E0(int v)
 {
     *(int*)((char*)this + 0x68) = v;
 }
 
 MATCH_FUNC(0x46A9F0)
-float C_vt620A64::Get_46A9F0()
+float RGE_Unit_Group::Get_46A9F0()
 {
     return this->field_64.x;
 }
 
 MATCH_FUNC(0x46AA00)
-void C_vt620A64::SetInt_46AA00(int v)
+void RGE_Unit_Group::SetInt_46AA00(int v)
 {
     *(int*)((char*)this + 0x64) = v;
 }
 
 MATCH_FUNC(0x46AA10)
-C_vt620A64* C_vt620A64::Ref_46AA10()
+RGE_Unit_Group* RGE_Unit_Group::Ref_46AA10()
 {
-    return (C_vt620A64*)((char*)this + 0x70);
+    return (RGE_Unit_Group*)((char*)this + 0x70);
 }
 
 MATCH_FUNC(0x46AA20)
-void C_vt620A64::Copy_46AA20(Vector3* src)
+void RGE_Unit_Group::Copy_46AA20(Vector3* src)
 {
     field_70 = *src;
 }
 
 MATCH_FUNC(0x46AA40)
-float C_vt620A64::Get_46AA40()
+float RGE_Unit_Group::Get_46AA40()
 {
     return this->field_70.z;
 }
 
 MATCH_FUNC(0x46AA50)
-void C_vt620A64::SetInt_46AA50(int v)
+void RGE_Unit_Group::SetInt_46AA50(int v)
 {
     *(int*)((char*)this + 0x78) = v;
 }
 
 MATCH_FUNC(0x46AA60)
-float C_vt620A64::Get_46AA60()
+float RGE_Unit_Group::Get_46AA60()
 {
     return this->field_70.y;
 }
 
 MATCH_FUNC(0x46AA70)
-void C_vt620A64::SetInt_46AA70(int v)
+void RGE_Unit_Group::SetInt_46AA70(int v)
 {
     *(int*)((char*)this + 0x74) = v;
 }
 
 MATCH_FUNC(0x46AA80)
-float C_vt620A64::Get_46AA80()
+float RGE_Unit_Group::Get_46AA80()
 {
     return this->field_70.x;
 }
 
 MATCH_FUNC(0x46AA90)
-void C_vt620A64::SetInt_46AA90(int v)
+void RGE_Unit_Group::SetInt_46AA90(int v)
 {
     *(int*)((char*)this + 0x70) = v;
 }
 
 MATCH_FUNC(0x46AAA0)
-float C_vt620A64::Get_46AAA0()
+float RGE_Unit_Group::Get_46AAA0()
 {
     return this->field_94;
 }
 
 MATCH_FUNC(0x46AAB0)
-float C_vt620A64::Get_46AAB0()
+float RGE_Unit_Group::Get_46AAB0()
 {
     return this->field_98;
 }
 
 MATCH_FUNC(0x46AAC0)
-float C_vt620A64::Get_46AAC0()
+float RGE_Unit_Group::Get_46AAC0()
 {
     return this->field_9C;
 }
@@ -156,7 +156,7 @@ float C_vt620A64::Get_46AAC0()
 // 0x46AAD0 — test bit `bit` (0..31) of +0xAC via the 0x620958 mask table.
 extern unsigned int g_620958[32];
 MATCH_FUNC(0x46AAD0)
-int C_vt620A64::Check_46AAD0(int bit)
+int RGE_Unit_Group::Check_46AAD0(int bit)
 {
     if (bit >= 0 && bit < 32 && (mask_AC & g_620958[bit]) > 0)
         return 1;
@@ -167,7 +167,7 @@ int C_vt620A64::Check_46AAD0(int bit)
 // 0x620958 mask table.
 extern unsigned int g_620958[32];
 MATCH_FUNC(0x46AB00)
-void C_vt620A64::SetBit_46AB00(int bit, int on)
+void RGE_Unit_Group::SetBit_46AB00(int bit, int on)
 {
     if (on == 1) {
         if (bit >= 0 && bit < 32)
@@ -179,7 +179,7 @@ void C_vt620A64::SetBit_46AB00(int bit, int on)
 }
 
 MATCH_FUNC(0x46AB60)
-void C_vt620A64::SetInt_46AB60(int v)
+void RGE_Unit_Group::SetInt_46AB60(int v)
 {
     this->mask_AC = v;
 }
@@ -194,7 +194,7 @@ public:
     void Other_46ab90();
 };
 MATCH_FUNC(0x46AB70)
-C_vt620A64* C_vt620A64::D_46AB70(int flags)
+RGE_Unit_Group* RGE_Unit_Group::D_46AB70(int flags)
 {
     ((Td46ab90*)this)->Other_46ab90();
     if (flags & 1)
@@ -281,7 +281,7 @@ static inline int Grp46AB90(RGE_Action_Object* u) { return u->group_id_78; }
 MATCH_FUNC(0x46AB90)
 C_vt620A64_46AB90::~C_vt620A64_46AB90()
 {
-    C_vt620A64* g = (C_vt620A64*)this;
+    RGE_Unit_Group* g = (RGE_Unit_Group*)this;
     RGE_Action_Object* t = 0;
     if (g->target_34C != -1) {
         if (g->field_350 == 1)
@@ -354,7 +354,7 @@ C_vt620A64_46AB90::~C_vt620A64_46AB90()
 
 // 0x46AE40 — set the group's world id (+0xC4); 0x5E5CF0 hands out ids.
 MATCH_FUNC(0x46AE40)
-void C_vt620A64::SetId_46AE40(int v)
+void RGE_Unit_Group::SetId_46AE40(int v)
 {
     id_C4 = v;
 }
@@ -362,7 +362,7 @@ void C_vt620A64::SetId_46AE40(int v)
 // 0x46AE50 — set the group stance; a whole world group (+0xF4 == 1) pushes
 // it to every member's AI (0x4174A0).
 MATCH_FUNC(0x46AE50)
-void C_vt620A64::SetStance_46AE50(int v)
+void RGE_Unit_Group::SetStance_46AE50(int v)
 {
     stance_CC = v;
     if (pending_F4 == 1) {
@@ -382,7 +382,7 @@ struct TUGAI169 {
     unsigned char mode_169;       // +0x169
 };
 MATCH_FUNC(0x46AED0)
-void C_vt620A64::M_46AED0(int a1, int stance)
+void RGE_Unit_Group::M_46AED0(int a1, int stance)
 {
     int n0 = 0;
     int n1 = 0;
@@ -438,7 +438,7 @@ void C_vt620A64::M_46AED0(int a1, int stance)
 // 0x46B080 — majority vote over the members' AI +0x190 stance; adopt it
 // (0x46C910) unless it is 0..2, else reset (0x46C950) and clear the votes.
 MATCH_FUNC(0x46B080)
-void C_vt620A64::Vote_46B080()
+void RGE_Unit_Group::Vote_46B080()
 {
     int counts[9];
     int i;
@@ -472,7 +472,7 @@ void C_vt620A64::Vote_46B080()
 // 0x46B1B0 — replace the +0xE4 id list with a copy of ids[n].
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x46B1B0)
-int C_vt620A64::SetIds_46B1B0(int* ids, int n)
+int RGE_Unit_Group::SetIds_46B1B0(int* ids, int n)
 {
     if (ids_E4) {
         sub_5F90B0(ids_E4);
@@ -490,7 +490,7 @@ int C_vt620A64::SetIds_46B1B0(int* ids, int n)
 
 // 0x46B230 — replace id in the +0xE4 list with -1.
 MATCH_FUNC(0x46B230)
-int C_vt620A64::Drop_46B230(int id)
+int RGE_Unit_Group::Drop_46B230(int id)
 {
     for (int i = 0; i < count_E4; i++) {
         if (ids_E4[i] == id) {
@@ -508,7 +508,7 @@ int C_vt620A64::Drop_46B230(int id)
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_46BF90.hpp"
 #include <math.h>
-extern C_cluster_49B030* g_66db74;
+extern RGE_Object_Manager* g_66db74;
 extern int g_66db5c;
 extern int g_64d4d8;
 extern unsigned char g_65e3c7;
@@ -526,10 +526,10 @@ static inline float Z46B270(const Vector3& v) { return v.z; }
 // (block-scope hoist sweep); the permuter's i_s1/tmp1/tmp2 are still gains (203..229 without).
 // 2026-12-21 wave 6 (196 -> 170): ids_D8 in the Scan_48BAF0 arguments and the recs_DC store's base read
 // through inline accessors (accgreedy, two sites).
-static inline int* Ids46B270(C_vt620A64* p) { return p->ids_D8; }
-static inline TUGRec* Recs46B270(C_vt620A64* p) { return p->recs_DC; }
+static inline int* Ids46B270(RGE_Unit_Group* p) { return p->ids_D8; }
+static inline TUGRec* Recs46B270(RGE_Unit_Group* p) { return p->recs_DC; }
 WIP_FUNC(0x46B270) // 2336 vs 2330 B, ~450 diff lines, all control flow/calls right: register roles differ (orig: ebx=0, ebp=refill then the record offset i*0x30 of both loops with spill [esp+0x20], form slot k on the stack [esp+0x18]; ours: ebp=0, ebx=&dir_10/refill/k/loop-2 offset, loop-1 offset on the stack, constant 1 in edi), frame 0x50 vs 0x54; also the sqrt squares z first with fld st0 in the orig. Tried k/i/j scoping, nested ifs, permute.py (no gain). W9 (436 -> 434): `Z46B270(d)` square gives the orig's fld st(0); note the frame is orig 0x54 vs ours 0x50 (orig has one more slot between 0x20 and 0x28; its loop-1 offset spill shares 0x20 with z)
-int C_vt620A64::Update_46B270()
+int RGE_Unit_Group::Update_46B270()
 {
     int z;
     if (!ids_D8 || count_D0 < 1)
@@ -706,7 +706,7 @@ int C_vt620A64::Update_46B270()
 
 #include "app/S48F970Get.hpp"   // T48F970: the folded 0x48F970 getter
 MATCH_FUNC(0x46BB90)
-int C_vt620A64::M_46BB90()
+int RGE_Unit_Group::M_46BB90()
 {
     return g_6645c4->world_41C->players_4c[player_C8]->Get_48F970();
 }
@@ -716,7 +716,7 @@ int C_vt620A64::M_46BB90()
 // +0x94(0) holds, refresh (0x488900) and raise mask bit 1 of +0xFC once
 // slot +0x94(1) stops holding.
 MATCH_FUNC(0x46BBB0)
-void C_vt620A64::PushPath_46BBB0()
+void RGE_Unit_Group::PushPath_46BBB0()
 {
     if (Check_94(0) == 1)
         path_130.Push_469870((int)this, &pos_34, &vec_40,
@@ -738,7 +738,7 @@ void C_vt620A64::PushPath_46BBB0()
 #ifndef MATCHED_NATIVE
 static inline void AddXZ46BC20(Vector3& p, const float* a) { p.x += a[0]; p.z += a[2]; }
 MATCH_FUNC(0x46BC20)
-void C_vt620A64::DebugDraw_46BC20()
+void RGE_Unit_Group::DebugDraw_46BC20()
 {
     if (g_64d4d8 != -1 && g_64d4d8 != id_C4)
         return;
@@ -766,7 +766,7 @@ void C_vt620A64::DebugDraw_46BC20()
 extern float __cdecl sub_465860(void* u);
 extern int __cdecl sub_465770(void* unit, void* target);
 MATCH_FUNC(0x46BCE0)
-int C_vt620A64::Add_46BCE0(int id, int a2)
+int RGE_Unit_Group::Add_46BCE0(int id, int a2)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
@@ -782,7 +782,7 @@ int C_vt620A64::Add_46BCE0(int id, int a2)
             return 0;
     }
     if (u->group_id_78 != -1) {
-        C_vt620A64* g = (C_vt620A64*)World()->FindEffect_5EB0F0(u->group_id_78);
+        RGE_Unit_Group* g = (RGE_Unit_Group*)World()->FindEffect_5EB0F0(u->group_id_78);
         if (g && g->Remove_46BE70(u->id_04) == 1)
             u->group_id_78 = -1;
     }
@@ -802,7 +802,7 @@ int C_vt620A64::Add_46BCE0(int id, int a2)
 // id / record gap, reset the last record, drop it from its rank group and
 // raise mask bit 1 of +0xFC.
 MATCH_FUNC(0x46BE70)
-int C_vt620A64::Remove_46BE70(int id)
+int RGE_Unit_Group::Remove_46BE70(int id)
 {
     int i = Index_472440(id);
     if (i == -1)
@@ -827,7 +827,7 @@ extern unsigned int g_62096c;
 // rejoin (0x46C4B0), drop them from the rank groups, clear the id / record
 // arrays and raise mask bits 1 and 0x62096C of +0xFC.
 MATCH_FUNC(0x46BF90)
-void C_vt620A64::Disband_46BF90()
+void RGE_Unit_Group::Disband_46BF90()
 {
     for (int i = 0; i < count_D0; i++) {
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
@@ -848,14 +848,14 @@ void C_vt620A64::Disband_46BF90()
 }
 
 MATCH_FUNC(0x46C0C0)
-int C_vt620A64::Has_46C0C0(int id)
+int RGE_Unit_Group::Has_46C0C0(int id)
 {
     return Index_472440(id) != -1;
 }
 
 // 0x46C0E0 — the unit's formation slot has +0x2C == 3.
 MATCH_FUNC(0x46C0E0)
-int C_vt620A64::SlotIs3_46C0E0(int id)
+int RGE_Unit_Group::SlotIs3_46C0E0(int id)
 {
     if (!form_F0)
         return 0;
@@ -871,7 +871,7 @@ int C_vt620A64::SlotIs3_46C0E0(int id)
 // 0x14, 0x16, 0x35.
 #include "ui/C_vt621200.hpp"   // folded: TUGMasterIds, TUGFoot, TUGMasterCls, TUGMasterSize, TUGMasterType
 MATCH_FUNC(0x46C130)
-int C_vt620A64::AllMovable_46C130()
+int RGE_Unit_Group::AllMovable_46C130()
 {
     for (int i = 0; i < count_D0; i++) {
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
@@ -888,7 +888,7 @@ int C_vt620A64::AllMovable_46C130()
 // the target (+0x34C), master +0x10 class `cls` (-1 any), not in `excl`.
 extern int __cdecl sub_465770(void* unit, void* target);
 MATCH_FUNC(0x46C1B0)
-int C_vt620A64::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
+int RGE_Unit_Group::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
 {
     int bestId = -1;
     float best = 3.4028235e38f;
@@ -923,7 +923,7 @@ int C_vt620A64::Pick_46C1B0(Vector3* pos, int rank, int cls, int* excl, int n)
 // 0x46C330 — as 0x46C1B0 (rank vs no target), skipping members whose
 // formation slot in `f` has +0x30 <= `lim`.
 MATCH_FUNC(0x46C330)
-int C_vt620A64::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_465B10* f, int lim)
+int RGE_Unit_Group::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_465B10* f, int lim)
 {
     int bestId = -1;
     float best = 3.4028235e38f;
@@ -960,7 +960,7 @@ int C_vt620A64::Pick_46C330(Vector3* pos, int rank, int* excl, int n, C_cluster_
 
 class T5BF820 { public: int Id_5BF820(); };
 MATCH_FUNC(0x46C4B0)
-int C_vt620A64::CanJoin_46C4B0(int id)
+int RGE_Unit_Group::CanJoin_46C4B0(int id)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
@@ -974,7 +974,7 @@ int C_vt620A64::CanJoin_46C4B0(int id)
 }
 
 MATCH_FUNC(0x46C530)
-int C_vt620A64::RecId_46C530(int id)
+int RGE_Unit_Group::RecId_46C530(int id)
 {
     int i = Index_472440(id);
     if (i == -1)
@@ -983,7 +983,7 @@ int C_vt620A64::RecId_46C530(int id)
 }
 
 MATCH_FUNC(0x46C690)
-int C_vt620A64::RecField8_46C690(int id)
+int RGE_Unit_Group::RecField8_46C690(int id)
 {
     int i = Index_472440(id);
     if (i == -1)
@@ -994,7 +994,7 @@ int C_vt620A64::RecField8_46C690(int id)
 // 0x46C560 — fill member `id`'s record (a3 == -1 resets it); +0x24 takes
 // the unit's 0x23C vector.
 MATCH_FUNC(0x46C560)
-int C_vt620A64::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, float a6)
+int RGE_Unit_Group::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, float a6)
 {
     int i = Index_472440(id);
     if (i == -1)
@@ -1018,7 +1018,7 @@ int C_vt620A64::Place_46C560(int id, int a2, int a3, Vector3 pos, float a5, floa
 
 // 0x46C6C0 — the member's record +0x0C position (garbage when not a member).
 MATCH_FUNC(0x46C6C0)
-Vector3 C_vt620A64::RecPos_46C6C0(int id)
+Vector3 RGE_Unit_Group::RecPos_46C6C0(int id)
 {
     Vector3 v;
     int i = Index_472440(id);
@@ -1030,7 +1030,7 @@ Vector3 C_vt620A64::RecPos_46C6C0(int id)
 // 0x46C730 / 0x46C750 — clear / bump the +0x1C counter of the per-unit
 // 0x30-byte record `i` (+0xDC); -1 is ignored.
 MATCH_FUNC(0x46C730)
-int C_vt620A64::Clear_46C730(int i)
+int RGE_Unit_Group::Clear_46C730(int i)
 {
     int result = i;
     if (i != -1) {
@@ -1041,7 +1041,7 @@ int C_vt620A64::Clear_46C730(int i)
 }
 
 MATCH_FUNC(0x46C750)
-int* C_vt620A64::Count_46C750(int i)
+int* RGE_Unit_Group::Count_46C750(int i)
 {
     int* result = (int*)i;
     if (i != -1) {
@@ -1079,7 +1079,7 @@ static inline int Far_46C770(float d, int st)
 // t->Dist(..); else d = u->Dist(..); if (t) {..} else {..}`, VC6 threads the second test). Left: this and
 // t swap esi/edi; d stays on the x87 stack in the no-target arm (orig: fstp, fld per test).
 WIP_FUNC(0x46C770)
-int C_vt620A64::InRange_46C770(int id, int targetId)
+int RGE_Unit_Group::InRange_46C770(int id, int targetId)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (u) {
@@ -1113,7 +1113,7 @@ int C_vt620A64::InRange_46C770(int id, int targetId)
 
 // 0x46C910 — adopt a stance (1/2 reset via 0x46C950).
 MATCH_FUNC(0x46C910)
-void C_vt620A64::AdoptStance_46C910(int stance)
+void RGE_Unit_Group::AdoptStance_46C910(int stance)
 {
     if (stance == 2 || stance == 1) {
         ClearStance_46C950();
@@ -1125,7 +1125,7 @@ void C_vt620A64::AdoptStance_46C910(int stance)
 }
 
 MATCH_FUNC(0x46C950)
-void C_vt620A64::ClearStance_46C950()
+void RGE_Unit_Group::ClearStance_46C950()
 {
     pending_F4 = 0;
     active_stance_F8 = 0;
@@ -1172,7 +1172,7 @@ extern unsigned int g_620960;
 // 2026-12-21 (wave 4, 34): the sqrt CSE also survives reading d through Vector3* locals in one or two
 // of the three tests (26 combinations, all 34).
 WIP_FUNC(0x46C980)
-void C_vt620A64::M_46C980(int stance)
+void RGE_Unit_Group::M_46C980(int stance)
 {
     int type = 2;
     if (count_D0 <= 0)
@@ -1296,7 +1296,7 @@ void C_vt620A64::M_46C980(int stance)
 
 // 0x46CDF0 — formation type of the current layout (+0xF0), -1 without one.
 MATCH_FUNC(0x46CDF0)
-int C_vt620A64::FormType_46CDF0()
+int RGE_Unit_Group::FormType_46CDF0()
 {
     char* p = (char*)this->form_F0;
     if (p != 0)
@@ -1322,7 +1322,7 @@ static inline void Div46CE10(Vector3& v, float d) { v.x /= d; v.y /= d; v.z /= d
 extern float g_6209e4;   // 1.2f
 static inline void Add46CE10(Vector3& s, const Vector3& v) { float a = v.x; s.x += a; float b = v.y; s.y += b; float c = v.z; s.z += c; }
 MATCH_FUNC(0x46CE10)
-void C_vt620A64::Refresh_46CE10(char force)
+void RGE_Unit_Group::Refresh_46CE10(char force)
 {
     ((TUGVec*)&goal_100)->Zero();
     int n = 0;
@@ -1436,7 +1436,7 @@ void C_vt620A64::Refresh_46CE10(char force)
 // +0x08, re-aim (0x46D500) and flag 0x620980.
 extern unsigned int g_620980;
 MATCH_FUNC(0x46D390)
-void C_vt620A64::GoNearest_46D390()
+void RGE_Unit_Group::GoNearest_46D390()
 {
     int bestId = -1;
     float best = 3.4028235e38f;
@@ -1470,7 +1470,7 @@ void C_vt620A64::GoNearest_46D390()
 // direction is added straight from the returned temporary (inline Add).
 static inline void Add46D500(TUGVec& s, const Vector3& v) { s.x += v.x; s.y += v.y; s.z += v.z; }
 MATCH_FUNC(0x46D500)
-void C_vt620A64::FaceMembers_46D500()
+void RGE_Unit_Group::FaceMembers_46D500()
 {
     TUGVec sum;
     int n = 0;
@@ -1496,7 +1496,7 @@ void C_vt620A64::FaceMembers_46D500()
 // 0x46D640 — head for the member nearest (x/z) to the point k along the
 // heading +0x10 from the group position +0x04 (slot +0x08).
 MATCH_FUNC(0x46D640)
-void C_vt620A64::GoAhead_46D640(float k)
+void RGE_Unit_Group::GoAhead_46D640(float k)
 {
     int bestId = -1;
     float best = 3.4028235e38f;
@@ -1534,7 +1534,7 @@ void C_vt620A64::GoAhead_46D640(float k)
 // that can stand at the centre (unit slot +0x130) just goes there.
 extern int g_66ccd8[];
 MATCH_FUNC(0x46D7B0)
-void C_vt620A64::M_46D7B0(float k)
+void RGE_Unit_Group::M_46D7B0(float k)
 {
     int n = 0;
     TUGVec sum;
@@ -1629,7 +1629,7 @@ void C_vt620A64::M_46D7B0(float k)
 // W8: the default case jumps (`goto done`) past the result test to a `done:` label
 // on the final return; result then lives in the dead z home as in the original.
 MATCH_FUNC(0x46DCE0)
-int C_vt620A64::Order_46DCE0(RGE_Action_Object* t, float x, float z)
+int RGE_Unit_Group::Order_46DCE0(RGE_Action_Object* t, float x, float z)
 {
     int order = -1;
     float flag = 0;
@@ -1735,7 +1735,7 @@ static inline float Z46DEF0(const Vector3& v) { return v.z; }
 // parentheses around it (a no-op node in the x87 scheduler window) keep z*z
 // ahead of x*x.
 MATCH_FUNC(0x46DEF0)
-int C_vt620A64::M_46DEF0(RGE_Action_Object* t, float x, float z, float r, int a5)
+int RGE_Unit_Group::M_46DEF0(RGE_Action_Object* t, float x, float z, float r, int a5)
 {
     field_350 = -1;
     target_34C = -1;
@@ -1808,7 +1808,7 @@ struct TUGWay {
     float z;
 };
 MATCH_FUNC(0x46E1B0)
-int C_vt620A64::AddWaypoint_46E1B0(float x, float z)
+int RGE_Unit_Group::AddWaypoint_46E1B0(float x, float z)
 {
     field_350 = -1;
     target_34C = -1;
@@ -1831,7 +1831,7 @@ int C_vt620A64::AddWaypoint_46E1B0(float x, float z)
 }
 
 MATCH_FUNC(0x46E290)
-int C_vt620A64::Reset_46E290()
+int RGE_Unit_Group::Reset_46E290()
 {
     Reset_471BE0();
     M_472970(-1);
@@ -1862,7 +1862,7 @@ struct TUGRec46E2D0 {
     void Set(const Vector3& v, float r) { pos_08 = v; range_14 = r; }
 };
 MATCH_FUNC(0x46E2D0)
-int C_vt620A64::M_46E2D0(RGE_Action_Object* t, float x, float z)
+int RGE_Unit_Group::M_46E2D0(RGE_Action_Object* t, float x, float z)
 {
     if (t) {
         RGE_Action_Object* u = (RGE_Action_Object*)C_cluster_46E2D0::Resolve_472420((S472420*)t);
@@ -1893,7 +1893,7 @@ int C_vt620A64::M_46E2D0(RGE_Action_Object* t, float x, float z)
                 target_34C = u->id_04;
                 field_350 = res;
                 ((TUGRec46E2D0*)&target_34C)->Set(u->Position_407CB0(), r);
-                C_vt621200* m = u->master_08;
+                RGE_Master_Static_Object* m = u->master_08;
                 target_radius_364 = (float)sqrt(m->radius_x_34 * m->radius_x_34 + m->radius_y_38 * m->radius_y_38);
                 order_33C = 9;
                 { unsigned int* f = &flags_FC; *f &= ~g_620964; }
@@ -1910,7 +1910,7 @@ int C_vt620A64::M_46E2D0(RGE_Action_Object* t, float x, float z)
 // (0x48A010), raise mask 0x62095C, restamp and flip the formation's +0x1C.
 static inline Vector3* ZeroP_46E470(Vector3& p) { p.x = 0; p.y = 0; p.z = 0; return &p; }
 MATCH_FUNC(0x46E470)
-int C_vt620A64::Regroup_46E470()
+int RGE_Unit_Group::Regroup_46E470()
 {
     if (!form_F0 || !pending_F4)
         return 0;
@@ -1941,7 +1941,7 @@ int C_vt620A64::Regroup_46E470()
 // state, clear the +0x130 path, run 0x48A010(a), raise mask bit 1 of +0xFC
 // and restamp the formation.
 MATCH_FUNC(0x46E620)
-int C_vt620A64::DropTarget_46E620(int a)
+int RGE_Unit_Group::DropTarget_46E620(int a)
 {
     if (!form_F0 || !pending_F4)
         return 0;
@@ -1982,7 +1982,7 @@ struct TUGTarget {
     }
 };
 MATCH_FUNC(0x46E6D0)
-int C_vt620A64::Order_46E6D0(int order, RGE_Action_Object* target, float x, float z, float range)
+int RGE_Unit_Group::Order_46E6D0(int order, RGE_Action_Object* target, float x, float z, float range)
 {
     field_350 = -1;
     target_34C = -1;
@@ -2004,7 +2004,7 @@ int C_vt620A64::Order_46E6D0(int order, RGE_Action_Object* target, float x, floa
         o->field_04 = 1;
         o->pos_08 = target->Position_407CB0();
         o->range_14 = range + 2.0f;
-        C_vt621200* m = target->master_08;
+        RGE_Master_Static_Object* m = target->master_08;
         float b = m->radius_y_38;
         float a = m->radius_x_34;
         target_radius_364 = (float)sqrt(a * a + b * b);
@@ -2015,7 +2015,7 @@ int C_vt620A64::Order_46E6D0(int order, RGE_Action_Object* target, float x, floa
 
 // 0x46E810 — the group counts as idle for `mode`.
 MATCH_FUNC(0x46E810)
-int C_vt620A64::IsIdle_46E810(int mode)
+int RGE_Unit_Group::IsIdle_46E810(int mode)
 {
     if ((flags_FC & g_62096c) > 0)
         return 1;
@@ -2038,7 +2038,7 @@ struct TUG4887C0 {
     unsigned flags_20;            // +0x20
 };
 MATCH_FUNC(0x46E890)
-int C_vt620A64::M_46E890()
+int RGE_Unit_Group::M_46E890()
 {
     TUG4887C0* p = CurPath_4887C0();
     if (p && (g_620958[0] & p->flags_20) > 0)
@@ -2086,7 +2086,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 // the original.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x46E8B0)
-void C_vt620A64::Save_46E8B0(int fd)
+void RGE_Unit_Group::Save_46E8B0(int fd)
 {
     ((C_cluster_489C60*)this)->Save_48A110(fd);
     sub_4BEBD0(fd, &id_C4, 4);
@@ -2165,7 +2165,7 @@ void C_vt620A64::Save_46E8B0(int fd)
 }
 
 MATCH_FUNC(0x46ECF0)
-void C_vt620A64::Load_46ECF0(int fd)
+void RGE_Unit_Group::Load_46ECF0(int fd)
 {
     if (g_6611fc >= 9.8f)
         ((C_cluster_489C60*)this)->Load_48A260(fd);
@@ -2340,7 +2340,7 @@ void C_vt620A64::Load_46ECF0(int fd)
 // per-unit record lists, the state bits, goal and the +0x10C..+0x118 fields,
 // (9.68+) the attack range and two dropped words, then the formation path.
 MATCH_FUNC(0x46F530)
-void C_vt620A64::Load_46F530(int fd)
+void RGE_Unit_Group::Load_46F530(int fd)
 {
     int n1;
     int n2;
@@ -2390,7 +2390,7 @@ void C_vt620A64::Load_46F530(int fd)
 }
 
 MATCH_FUNC(0x46F770)
-int C_vt620A64::IsResponder_46F770(int id)
+int RGE_Unit_Group::IsResponder_46F770(int id)
 {
     for (int i = 0; i < responder_count_3A4; i++) {
         if (responders_3A8[i] == id)
@@ -2403,7 +2403,7 @@ int C_vt620A64::IsResponder_46F770(int id)
 // +0x3A8 list: up to three of master 0x2E and three of the 0x149/0x14A/0x11A/
 // 0x22C classes by target type, else the first rank groups (0x46A500).
 MATCH_FUNC(0x46F7B0)
-void C_vt620A64::PickResponders_46F7B0(RGE_Action_Object* target)
+void RGE_Unit_Group::PickResponders_46F7B0(RGE_Action_Object* target)
 {
     responder_count_3A4 = 0;
     if (!target)
@@ -2495,7 +2495,7 @@ void C_vt620A64::PickResponders_46F7B0(RGE_Action_Object* target)
 // casts of u to C_vt627094 for either call, u2 copy, named float, direct world reads, slot/`ids` locals
 // in the InRange block, named Path/OrderTask args (3x3x4 cross product): 11..54.
 WIP_FUNC(0x46FA60)
-void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
+void RGE_Unit_Group::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 {
     if (!pending_F4 || busy || !IsIdle_46E810(0))
         return;
@@ -2521,7 +2521,7 @@ void C_vt620A64::Attack_46FA60(int a1, int busy, int targetId, int a4, int a5)
 // 0x46FB80 — fire every +0x370 node whose time has come (0x2712 re-lays
 // the formation via 0x46E620) and free it.
 MATCH_FUNC(0x46FB80)
-void C_vt620A64::FireEvents_46FB80()
+void RGE_Unit_Group::FireEvents_46FB80()
 {
     if (event_count_394 <= 0)
         return;
@@ -2549,7 +2549,7 @@ void C_vt620A64::FireEvents_46FB80()
 // The ctor re-zeroes the position through an inline Zero() (TUGPos_46FC10,
 // defined above 0x46ECF0), which pins the -1 stores right after the member ctor.
 MATCH_FUNC(0x46FC10)
-int C_vt620A64::AddEvent_46FC10(int type, int a2, int a3, Vector3* pos, unsigned time)
+int RGE_Unit_Group::AddEvent_46FC10(int type, int a2, int a3, Vector3* pos, unsigned time)
 {
     TUGNode* n = (TUGNode*)new TUGNodeNew_46FC10;
     if (n == 0)
@@ -2575,7 +2575,7 @@ extern int g_66d9c8;
 extern int g_66d9cc[];
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x46FCC0)
-void C_vt620A64::Sort_46FCC0(int* ids, int n)
+void RGE_Unit_Group::Sort_46FCC0(int* ids, int n)
 {
     memcpy(g_66cb48, ids, n * 4);
     for (g_66d9c8 = 0; g_66d9c8 < n; g_66d9c8++) {
@@ -2606,7 +2606,7 @@ void C_vt620A64::Sort_46FCC0(int* ids, int n)
 // 0x470D00 — for every live member: unit slots +0xB0 and +0x258, then reset
 // its 0x30-byte record.
 MATCH_FUNC(0x470D00)
-void C_vt620A64::HaltMembers_470D00()
+void RGE_Unit_Group::HaltMembers_470D00()
 {
     for (int i = 0; i < count_D0; i++) {
         RGE_Action_Object* u = World()->GetObject_5EA420(ids_D8[i]);
@@ -2622,7 +2622,7 @@ void C_vt620A64::HaltMembers_470D00()
 // 0x46FDE0 — keep the current formation as the previous one (+0xEC, freeing
 // the old previous) and lay out a new one from the saved list L.
 MATCH_FUNC(0x46FDE0)
-void C_vt620A64::SetFormation_46FDE0(TFormSaved* L)
+void RGE_Unit_Group::SetFormation_46FDE0(TFormSaved* L)
 {
     if (!L)
         return;
@@ -2844,11 +2844,11 @@ struct TUGOrd46FE80 {
     }
 };
 static inline void Assign46FE80(Vector3& d, const Vector3& s) { d = s; }
-static inline TUGOrd46FE80* Ord46FE80(C_vt620A64* g) { return (TUGOrd46FE80*)&g->target_34C; }
-static inline RGE_Static_Object* NB46FE80(C_vt620A64* g) { return (RGE_Static_Object*)g->nearest_B8; }
+static inline TUGOrd46FE80* Ord46FE80(RGE_Unit_Group* g) { return (TUGOrd46FE80*)&g->target_34C; }
+static inline RGE_Static_Object* NB46FE80(RGE_Unit_Group* g) { return (RGE_Static_Object*)g->nearest_B8; }
 static inline float Hyp46FE80(float a, float b) { return (float)sqrt(a * a + b * b); }
 MATCH_FUNC(0x46FE80)
-int C_vt620A64::M_46FE80(int order, RGE_Action_Object* t, float x, float z, float flag)
+int RGE_Unit_Group::M_46FE80(int order, RGE_Action_Object* t, float x, float z, float flag)
 {
     Ord46FE80(this)->Reset();
     M_472970(-1);
@@ -2869,7 +2869,7 @@ int C_vt620A64::M_46FE80(int order, RGE_Action_Object* t, float x, float z, floa
         field_350 = 1;
         Assign46FE80(*(Vector3*)pos_354, t->Position_407CB0());
         range_360 = flag + 2.0f;
-        C_vt621200* m = t->master_08;
+        RGE_Master_Static_Object* m = t->master_08;
         target_radius_364 = Hyp46FE80(m->radius_x_34, m->radius_y_38);
     }
     TPtList_4A6ED0 list(-1);
@@ -2935,7 +2935,7 @@ public:
 // The second distance test squares v.z with `fld; fld st(0); fmulp` ahead of
 // x*x: Z(v)*Z(v) in parentheses (as in 0x46DEF0).
 MATCH_FUNC(0x4701F0)
-void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
+void RGE_Unit_Group::M_4701F0(int id, int i, TFormSlot* s)
 {
     RGE_Action_Object* u = World()->GetObject_5EA420(id);
     if (!u)
@@ -3139,7 +3139,7 @@ void C_vt620A64::M_4701F0(int id, int i, TFormSlot* s)
 // mode 1) when +0xF4 is clear, else reset the target block. The flag updates
 // go through a pointer, which keeps the original's reload/store order.
 MATCH_FUNC(0x470DA0)
-int C_vt620A64::CheckDone_470DA0(int* done)
+int RGE_Unit_Group::CheckDone_470DA0(int* done)
 {
     if (Check_94(1) == 1 && pending_F4 == 0) {
         *done = 1;
@@ -3271,7 +3271,7 @@ extern int g_66d4c0[];
 // loop (252), `< 7.0f` arms swapped (76).
 #pragma intrinsic(memcpy)
 MATCH_FUNC(0x470EA0)
-int C_vt620A64::Step_470EA0(int* done)
+int RGE_Unit_Group::Step_470EA0(int* done)
 {
     if (pending_F4 != 1) {
         RGE_Action_Object* lead = World()->GetObject_5EA420(ids_D8[0]);
@@ -3402,21 +3402,21 @@ int C_vt620A64::Step_470EA0(int* done)
 // full tails per arm (clear first: 43, the clear copy jumps forward into walk's; walk first 47).
 // 2026-12-21 wave 5 (28 -> 20): the FindEffect argument through an inline target_34C accessor (accx
 // sweep; the GetObject site, or both, 34-35).
-static inline int Target4712D0(C_vt620A64* p) { return p->target_34C; }
+static inline int Target4712D0(RGE_Unit_Group* p) { return p->target_34C; }
 WIP_FUNC(0x4712D0)
-int C_vt620A64::AttackStep_4712D0(int* done)
+int RGE_Unit_Group::AttackStep_4712D0(int* done)
 {
     if (pending_F4 == 0)
         return 1;
     RGE_Action_Object* lead = World()->GetObject_5EA420(ids_D8[0]);
     if (!lead)
         return 0;
-    C_vt620A64* e = 0;
+    RGE_Unit_Group* e = 0;
     RGE_Action_Object* t = 0;
     if (field_350 == 1)
         t = World()->GetObject_5EA420(target_34C);
     if (field_350 == 2)
-        e = (C_vt620A64*)World()->FindEffect_5EB0F0(Target4712D0(this));
+        e = (RGE_Unit_Group*)World()->FindEffect_5EB0F0(Target4712D0(this));
     if ((!t && field_350 == 1) || (!e && field_350 == 2)) {
         if (target_count_480 <= 0) {
             Vector3 p = *(Vector3*)pos_354;
@@ -3550,7 +3550,7 @@ int C_vt620A64::AttackStep_4712D0(int* done)
 // target is gone or out of +0x360 range; otherwise order every unit at it
 // (0x2713 = attack-move via slot +0x308, else slot +0xA0), then reset.
 MATCH_FUNC(0x471A90)
-int C_vt620A64::Attack_471A90(int* done)
+int RGE_Unit_Group::Attack_471A90(int* done)
 {
     float best = 3.402823466e+38F;
     RGE_Action_Object* t = World()->GetObject_5EA420(target_34C);
@@ -3582,7 +3582,7 @@ int C_vt620A64::Attack_471A90(int* done)
 
 // 0x471BE0 — slot +0x80, then clear the order/target block.
 MATCH_FUNC(0x471BE0)
-void C_vt620A64::Reset_471BE0()
+void RGE_Unit_Group::Reset_471BE0()
 {
     slot_32();
     order_33C = -1;
@@ -3598,7 +3598,7 @@ void C_vt620A64::Reset_471BE0()
 // 0x471C30 — stop every unit of the +0xEC layout that the +0xF0 layout
 // no longer holds (slots +0x290, +0x2D4).
 MATCH_FUNC(0x471C30)
-void C_vt620A64::StopDropped_471C30()
+void RGE_Unit_Group::StopDropped_471C30()
 {
     if (form_EC != 0 && form_F0 != 0) {
         TFormSlot* s = form_EC->slots_0c;
@@ -3619,7 +3619,7 @@ void C_vt620A64::StopDropped_471C30()
 // 0x471CB0 — path every +0xF0 layout slot's unit to its slot point
 // (0x4A7720); hand good paths to the unit (+0x250) and 0x46C560.
 MATCH_FUNC(0x471CB0)
-void C_vt620A64::Path_471CB0()
+void RGE_Unit_Group::Path_471CB0()
 {
     if (form_F0 != 0) {
         TFormSlot* s = form_F0->slots_0c;
@@ -3651,7 +3651,7 @@ void C_vt620A64::Path_471CB0()
 // 0x471E30 — order n units at the target object; optionally drop them from
 // the group (0x46BE70) and set their AI timer to 2000 ms per speed unit.
 MATCH_FUNC(0x471E30)
-void C_vt620A64::Order_471E30(int* ids, int n, int targetId, int remove)
+void RGE_Unit_Group::Order_471E30(int* ids, int n, int targetId, int remove)
 {
     RGE_Action_Object* t = World()->GetObject_5EA420(targetId);
     if (targetId != -1 && t != 0 && n > 0) {
@@ -3678,7 +3678,7 @@ void C_vt620A64::Order_471E30(int* ids, int n, int targetId, int remove)
 // to its point (0x4A7720) and give the path (+0x254), then order it at the
 // record's target.
 MATCH_FUNC(0x471F60)
-void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
+void RGE_Unit_Group::Order_471F60(TFormSaved* L, int* ids, int n)
 {
     TFormRec* r = L->recs_08;
     if (r != 0 && L->count_00 > 0) {
@@ -3719,7 +3719,7 @@ void C_vt620A64::Order_471F60(TFormSaved* L, int* ids, int n)
 // 0x472170 — move the units of layout f to their slots (mode 1) or at the
 // target (mode 9); slots of type 3 only take the mode-9 target order.
 MATCH_FUNC(0x472170)
-void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n)
+void RGE_Unit_Group::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId, int* ids, int n)
 {
     if (f == 0)
         return;
@@ -3766,7 +3766,7 @@ void C_vt620A64::MoveToSlots_472170(C_cluster_465B10* f, int mode, int targetId,
 // 0x472380 — hand every unit in range of target over to it (0x46BE70 +
 // slot +0xA0). Note: a missing unit does not advance i (original behaviour).
 MATCH_FUNC(0x472380)
-void C_vt620A64::HandOver_472380(RGE_Action_Object* target)
+void RGE_Unit_Group::HandOver_472380(RGE_Action_Object* target)
 {
     if (target != 0) {
         int i = 0;
@@ -3786,7 +3786,7 @@ void C_vt620A64::HandOver_472380(RGE_Action_Object* target)
 
 // 0x472440 — index of member id, -1 when absent.
 MATCH_FUNC(0x472440)
-int C_vt620A64::Index_472440(int id)
+int RGE_Unit_Group::Index_472440(int id)
 {
     for (int i = 0; i < count_D0; i++) {
         if (ids_D8[i] == id)
@@ -3813,7 +3813,7 @@ int C_vt620A64::Index_472440(int id)
 // two TUGVec members (base +0x14, -1 in edx like the ctor loop), and the record copy read
 // through `TUGRec** pr = &recs_DC` (SIB operand order of the copy source).
 MATCH_FUNC(0x472470)
-int C_vt620A64::Grow_472470(int n)
+int RGE_Unit_Group::Grow_472470(int n)
 {
     if (n <= 0 || cap_D4 >= n)
         return 0;
@@ -3873,7 +3873,7 @@ int C_vt620A64::Grow_472470(int n)
 
 // 0x472700 — grow the +0x330 12-byte array to n entries (zeroed).
 MATCH_FUNC(0x472700)
-int C_vt620A64::Grow_472700(int n)
+int RGE_Unit_Group::Grow_472700(int n)
 {
     if (n > 0 && cap_338 < n) {
         Vector3* p = (Vector3*)sub_5F8F60(n * 12);
@@ -3902,7 +3902,7 @@ int C_vt620A64::Grow_472700(int n)
 
 // 0x4727D0 — free every node of the +0x370 list and clear +0x394.
 MATCH_FUNC(0x4727D0)
-void C_vt620A64::ClearList_4727D0()
+void RGE_Unit_Group::ClearList_4727D0()
 {
     TUGNode* n = events_370.next_1c;
     while (n != &events_370) {
@@ -3916,14 +3916,14 @@ void C_vt620A64::ClearList_4727D0()
 // 0x472820 — reseed the +0x36C timer to rand() % 750 (callers reset it once
 // it passes 3000).
 MATCH_FUNC(0x472820)
-void C_vt620A64::RandTimer_472820()
+void RGE_Unit_Group::RandTimer_472820()
 {
     timer_36C = (unsigned int)rand_5FCA45() % 750;
 }
 
 // 0x472840 — +0xB8 = the live member closest to the group centre +0x04.
 MATCH_FUNC(0x472840)
-void C_vt620A64::Nearest_472840()
+void RGE_Unit_Group::Nearest_472840()
 {
     float best = 3.402823466e+38F;
     nearest_B8 = 0;
@@ -3947,7 +3947,7 @@ void C_vt620A64::Nearest_472840()
 #include "ui/C_vt621200.hpp"   // native (the include above is guest-only)
 extern int g_66d4bc;
 MATCH_FUNC(0x472970)
-void C_vt620A64::M_472970(int a)
+void RGE_Unit_Group::M_472970(int a)
 {
     int i;
     g_66d4bc = 0;
@@ -3978,7 +3978,7 @@ void C_vt620A64::M_472970(int a)
 // 0x4885E0 — set the two radii (+0x94/+0x98) and the derived +0x9C
 // (2pi / (2pi * a / b)); 0 when either is zero.
 MATCH_FUNC(0x4885E0)
-int C_vt620A64::SetRadii_4885E0(float a, float b)
+int RGE_Unit_Group::SetRadii_4885E0(float a, float b)
 {
     if (a == 0.0f || b == 0.0f)
         return 0;
@@ -3990,7 +3990,7 @@ int C_vt620A64::SetRadii_4885E0(float a, float b)
 
 // 0x488640 — +0xA0 = v, +0xA4 = 2pi / v (FLT_MAX when v is zero).
 MATCH_FUNC(0x488640)
-void C_vt620A64::SetPeriod_488640(float v)
+void RGE_Unit_Group::SetPeriod_488640(float v)
 {
     period_A0 = v;
     if (v == 0.0f) {
@@ -4002,7 +4002,7 @@ void C_vt620A64::SetPeriod_488640(float v)
 
 // 0x488680 — slot +0x78: 1 while the +0x64 vector has a non-zero length.
 MATCH_FUNC(0x488680)
-int C_vt620A64::Done_488680()
+int RGE_Unit_Group::Done_488680()
 {
     if ((&field_64)->Magnitude() > 0.0f)
         return 1;
@@ -4010,7 +4010,7 @@ int C_vt620A64::Done_488680()
 }
 
 MATCH_FUNC(0x4886C0)
-int C_vt620A64::M_4886C0()
+int RGE_Unit_Group::M_4886C0()
 {
     char* p = (char*)orders_A8;
     if (!p)
@@ -4022,7 +4022,7 @@ int C_vt620A64::M_4886C0()
 }
 
 MATCH_FUNC(0x4886F0)
-void C_vt620A64::M_4886F0()
+void RGE_Unit_Group::M_4886F0()
 {
     Vat_28(0);
     Vat_4c(0);
@@ -4030,7 +4030,7 @@ void C_vt620A64::M_4886F0()
 
 // 0x488710 — slot +0x7C, then reset the head of the +0xA8 order list.
 MATCH_FUNC(0x488710)
-void C_vt620A64::ResetOrder_488710()
+void RGE_Unit_Group::ResetOrder_488710()
 {
     slot_31();
     if (orders_A8)
@@ -4043,7 +4043,7 @@ void C_vt620A64::ResetOrder_488710()
 // The early-out tests read the +0xA8 field, not the local: VC6 then keeps
 // the loop-entry null test and the 2 stays an immediate in the loop.
 MATCH_FUNC(0x488730)
-void C_vt620A64::PopOrders_488730()
+void RGE_Unit_Group::PopOrders_488730()
 {
     if (!orders_A8 || !((TUGOrder*)orders_A8)->next_04)
         return;
@@ -4070,7 +4070,7 @@ void C_vt620A64::PopOrders_488730()
 
 // 0x4887C0 — the current order's path: +0x10, else looked up by id +0x14.
 MATCH_FUNC(0x4887C0)
-TUG4887C0* C_vt620A64::CurPath_4887C0()
+TUG4887C0* RGE_Unit_Group::CurPath_4887C0()
 {
     if (orders_A8) {
         TUGOrderEnt* e = ((TUGOrder*)orders_A8)->Cur_4A6A30();
@@ -4087,7 +4087,7 @@ TUG4887C0* C_vt620A64::CurPath_4887C0()
 // 0x488800 — the current order's path is finished: its step reached the last
 // node (path from +0x10, else looked up by id +0x14 in the world).
 MATCH_FUNC(0x488800)
-int C_vt620A64::PathDone_488800()
+int RGE_Unit_Group::PathDone_488800()
 {
     if (!orders_A8)
         return 0;
@@ -4108,7 +4108,7 @@ int C_vt620A64::PathDone_488800()
 // scaled by the frame time, then copy the 0x30-byte +0x34 block onto +0x04.
 struct TUG30 { int v[12]; };
 MATCH_FUNC(0x488850)
-int C_vt620A64::Tick_488850(int a, int b)
+int RGE_Unit_Group::Tick_488850(int a, int b)
 {
     M_488930(a, b);
     field_64.z = (float)((C_cluster_489C60*)this)->MultiplyAdd_489EE0(field_64.z, field_70.z,
@@ -4122,7 +4122,7 @@ int C_vt620A64::Tick_488850(int a, int b)
 
 // 0x488900 — slot +0x98(0, 0); when slot +0x94(1) reports 1, +0x98(1, 0).
 MATCH_FUNC(0x488900)
-void C_vt620A64::M_488900()
+void RGE_Unit_Group::M_488900()
 {
     Set_98(0, 0);
     if (Check_94(1) == 1)
@@ -4194,7 +4194,7 @@ static inline float Mag488930(const Vector3& v) { double y = v.y; double z = v.z
 // CSE the whole sqrt with dist2; dist via a by-value MagV(POS - At()) inline gives the same frame ($T joins h).
 // 2026-12-21 (333 -> 295): the nearest member's group id read through an inline accessor
 // at all three FindEffect sites (scripted accessor sweep; single sites 301..331).
-static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_id_78; }
+static inline int NearGroup488930(RGE_Unit_Group* t) { return t->nearest_B8->group_id_78; }
 // 2026-12-21 wave 5 (295 -> 287): `nx->field_1c = 2;` before `ORD->next_04 = 0;` (statement swap sweep).
 // 2026-12-21 wave 6 (287 -> 254): `Vector3 h;` declared at function scope (block-scope hoist sweep, 278)
 // and the permuter's `tmp1` copy for d6 dropped (254; the hoisted tmp1 also gave 254): h and d no
@@ -4207,7 +4207,7 @@ static inline int NearGroup488930(C_vt620A64* t) { return t->nearest_B8->group_i
 static inline int PathCount488930(TUGPath_488930* p) { return p->count_0c; }
 static inline TFlags20 PathFlags488930(TUGPath_488930* p) { return p->flags_20; }
 WIP_FUNC(0x488930)
-int C_vt620A64::M_488930(int a, int b)
+int RGE_Unit_Group::M_488930(int a, int b)
 {
     Vector3 h;
     TUGOrder* o = ORD;

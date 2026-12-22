@@ -8,7 +8,7 @@
 
 class TRIBE_Player;
 class TB5View;
-class C_vt629C38;                 // AI unit group (sim/C_vt629C38.hpp)
+class TacticalAIGroup;                 // AI unit group (sim/C_vt629C38.hpp)
 
 // Views of the objects the player methods touch (batch 15).
 struct TB5Proto {                 // master object (unit type)
@@ -281,7 +281,7 @@ public:
     int M_580180(int a1);
     void AddSN_580B30(int a1, int a2, int a3);
     char pad_04[0xf0 - 4];
-    C_vt629C38* group_f0;         // +0xF0 selected AI group
+    TacticalAIGroup* group_f0;         // +0xF0 selected AI group
     char pad_f4[0x564 - 0xf4];
     TB5Rec40E4 rec_564[0x32];   // +0x564
     TB5Rec40E4* FindSN_580920(int id);

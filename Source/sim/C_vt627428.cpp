@@ -487,7 +487,7 @@ public:
     virtual void V00();
     ~B52CF70();               // 0x532EB0
     int field_04;             // +0x04
-    C_vt621200* field_08;    // +0x08
+    RGE_Master_Static_Object* field_08;    // +0x08
     T52CF70Own* field_0c;     // +0x0C
     char pad_10[0x1c - 0x10];
     int field_1c;             // +0x1C
@@ -563,7 +563,7 @@ U_52CF70::~U_52CF70()
     if (field_08->id_10 == 0x165 && !field_0c->world_8c->f29)
         M_531470(0x1b);
     if (!f7c && field_1c && !f1c4) {
-        C_vt621200* m = field_08;
+        RGE_Master_Static_Object* m = field_08;
         int x0 = (int)(f38 - m->radius_x_34);
         int y0 = (int)(f3c - m->radius_y_38);
         int x1 = (int)(m->radius_x_34 + f38 - 0.01f);
@@ -2349,7 +2349,7 @@ gate:
                                        - ((Master627428*)master_08)->f19c * g_61c588);
                     float fb = (float)((float)r2 * ((Master627428*)master_08)->f1a0 * g_61cca0
                                        - (((Master627428*)master_08)->f1a0) * g_61c588);
-                    C_vt621200* g = tg->master_08;
+                    RGE_Master_Static_Object* g = tg->master_08;
                     float f3 = (g->height_3c) * g_61c588 + tg->world_z_40;
                     sub_534C10(tg->world_x_38, tg->world_y_3c, f3, a2, fa, fb, 0, tg);
                     k--;
@@ -2906,10 +2906,10 @@ int TRIBE_Building_Object::Load_533170(int fd, int a2)
         char type;
         sub_4BE980(fd, &type, 1);
         if (type == 0x46)
-            master_08 = (C_vt621200*)new T533170Master70(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
+            master_08 = (RGE_Master_Static_Object*)new T533170Master70(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
                                            ((void*)((RGE_Game_World*)owner_0C->map_8c)->sounds_3c), 1);
         else if (type == 0x50)
-            master_08 = (C_vt621200*)new T533170Master80(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
+            master_08 = (RGE_Master_Static_Object*)new T533170Master80(fd, ((void*)((RGE_Game_World*)owner_0C->map_8c)->sprites_44),
                                            ((void*)((RGE_Game_World*)owner_0C->map_8c)->sounds_3c), 1);
     }
     if (g_6611fc >= 9.26f) {
@@ -3806,10 +3806,10 @@ public:
 class T52F850Sprite {
 public:
     virtual void v00();
-    virtual short GetNext(C_cluster_525610* t);                    // +0x04
+    virtual short GetNext(RGE_Sprite* t);                    // +0x04
     virtual void v08(); virtual void v0c(); virtual void v10();
     virtual void v14(); virtual void v18();
-    virtual void Set(C_cluster_525610* t, short n);                // +0x1C
+    virtual void Set(RGE_Sprite* t, short n);                // +0x1C
 };
 class T533A80Call { public: void SetType_533A80(void* src); };
 #include "types/sim/C_cluster_52F030.h"
@@ -5093,7 +5093,7 @@ AFTER:
 // slot 0 with 1 when it was non-null.
 struct S537C90Owner {
     char pad_00[0x74];
-    C_vt621200** types_74;       // +0x74
+    RGE_Master_Static_Object** types_74;       // +0x74
 };
 class S537C90Vt {
 public:
@@ -5104,7 +5104,7 @@ void TRIBE_Building_Object::M_537C90()
 {
 #ifndef MATCHED_NATIVE
     if (field_195) {
-        C_vt621200* k = master_08;
+        RGE_Master_Static_Object* k = master_08;
         S537C90Owner* o = (S537C90Owner*)owner_0c;
         int i = k->id_10;
         master_08 = o->types_74[i];
@@ -5403,7 +5403,7 @@ MATCH_FUNC(0x52EA20)
 void TRIBE_Building_Object::Reveal_52EA20(void* p, char area, int a3, int a4)
 {
     if (field_251) {
-        C_vt621200* u = master_08;
+        RGE_Master_Static_Object* u = master_08;
         int x = !((int)(u->radius_y_38 + u->radius_x_34) & 1) ? 1 : a4;
         if (g_740960)
             x = 0;
@@ -5419,7 +5419,7 @@ void TRIBE_Building_Object::Unreveal_52EA90(void* p, char area, int a3, int a4)
 {
     int x;
     if (field_251) {
-        C_vt621200* u = master_08;
+        RGE_Master_Static_Object* u = master_08;
         x = !((int)(u->radius_y_38 + u->radius_x_34) & 1) ? 1 : a4;
         if (g_740960)
             x = 0;
@@ -5619,7 +5619,7 @@ struct Map531960 {
 MATCH_FUNC(0x531960)
 void TRIBE_Building_Object::M_531960()
 {
-    C_vt621200* m = master_08;
+    RGE_Master_Static_Object* m = master_08;
     int x0 = (int)(world_x_38 - m->radius_x_34) - 5;
     int y0 = (int)(world_y_3c - m->radius_y_38) - 5;
     float fx = m->radius_x_34;
@@ -5816,9 +5816,9 @@ void TRIBE_Building_Object::SetType_533A80(M533A80* t)
     if (snd && objects_24 && objects_24->count_4 > 0) {
         sprite_list_18->Remove_41A820(snd);
         void* old = master_08;
-        master_08 = (C_vt621200*)t;
+        master_08 = (RGE_Master_Static_Object*)t;
         sprite_list_18->Add_41A760(((M533A80*)master_08)->sound_1b4, 0x5a, 0, 0, 0);
-        master_08 = (C_vt621200*)old;
+        master_08 = (RGE_Master_Static_Object*)old;
     }
     if (master_08->cls_16 == 0x2f && t->class_16 != 0x2f && ai_int_6c)
         unit_ai_6c->SetStance_4174A0(0);
@@ -6130,7 +6130,7 @@ int TRIBE_Building_Object::M_537C50()
     MasterCopy537C50* m = ((MasterCopy537C50*)master_08)->Copy();
     if (!m)
         return 0;
-    master_08 = (C_vt621200*)m;
+    master_08 = (RGE_Master_Static_Object*)m;
     field_195 = 1;
     return 1;
 }

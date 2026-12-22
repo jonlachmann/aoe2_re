@@ -146,7 +146,7 @@ MATCH_FUNC(0x540E70)
 void C_vt628528::Reveal_540E70()
 {
     RGE_Static_Object* u = actor_08;
-    C_vt621200* m = u->master_08;
+    RGE_Master_Static_Object* m = u->master_08;
     short x0 = (short)(int)(u->world_x_38 - 1.0f - m->radius_x_34);
     short y0 = (short)(int)(u->world_y_3c - 1.0f - m->radius_y_38);
     short x1 = (short)(int)(actor_08->world_x_38 + m->radius_x_34 + 1.0f);

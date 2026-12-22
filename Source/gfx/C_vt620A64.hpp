@@ -27,7 +27,8 @@ struct TUGNode {
     TUGNode* prev_20;             // +0x20
 };
 
-class C_vt620A64 {
+// vtable 0x620A64 (was C_vt620A64)
+class RGE_Unit_Group {
 public:
     virtual void slot_00();
     virtual Vector3* Pos_04();            // +0x04 0x46A900: &pos_04
@@ -144,12 +145,12 @@ public:
     int targets_3B8[50];          // +0x3B8 members' target candidates (0x417040, 0x46CE10)
     int target_count_480;         // +0x480
 
-    C_vt620A64* Ref_46A900();
+    RGE_Unit_Group* Ref_46A900();
     void SetPos_46A910(Vector3 v);
-    C_vt620A64* Ref_46A940();
-    C_vt620A64* Ref_46A950();
-    C_vt620A64* Ref_46A960();
-    C_vt620A64* Ref_46A970();
+    RGE_Unit_Group* Ref_46A940();
+    RGE_Unit_Group* Ref_46A950();
+    RGE_Unit_Group* Ref_46A960();
+    RGE_Unit_Group* Ref_46A970();
     void Copy_46A980(Vector3* src);
     float Get_46A9A0();
     void SetInt_46A9B0(int v);
@@ -158,7 +159,7 @@ public:
     void SetInt_46A9E0(int v);
     float Get_46A9F0();
     void SetInt_46AA00(int v);
-    C_vt620A64* Ref_46AA10();
+    RGE_Unit_Group* Ref_46AA10();
     void Copy_46AA20(Vector3* src);
     float Get_46AA40();
     void SetInt_46AA50(int v);
@@ -259,5 +260,5 @@ public:
     void M_4886F0();
     void PopOrders_488730();
     int PathDone_488800();
-    C_vt620A64* D_46AB70(int flags);   // 0x46AB70 scalar deleting dtor
+    RGE_Unit_Group* D_46AB70(int flags);   // 0x46AB70 scalar deleting dtor
 };

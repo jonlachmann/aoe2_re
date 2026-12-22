@@ -31,7 +31,7 @@ public:
 class T542410Unit {
 public:
     char pad_00[8];
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
     char pad_0c[0x44 - 0x0c];
     float carry_44;               // +0x44
     char pad_48[0x4c - 0x48];

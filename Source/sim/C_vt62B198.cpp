@@ -89,7 +89,7 @@ TMasterLoad70_597A40::TMasterLoad70_597A40(int a1, int a2, int a3, int load)
 {
     *(int*)this = 0x62b198;
     if (load)
-        ((TRIBE_Master_Combat_Object*)this)->Load_597CE0(a1, (C_cluster_525610**)a2, (RGE_Sound**)a3);
+        ((TRIBE_Master_Combat_Object*)this)->Load_597CE0(a1, (RGE_Sprite**)a2, (RGE_Sound**)a3);
 }
 #endif
 

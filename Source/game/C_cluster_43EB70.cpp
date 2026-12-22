@@ -160,7 +160,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
         int gid = W43ECC0()->GetObject_5EA420(id)->group_id_78;
         if (gid == -1)
             continue;
-        C_vt620A64* grp = (C_vt620A64*)W43ECC0()->FindEffect_5EB0F0(gid);
+        RGE_Unit_Group* grp = (RGE_Unit_Group*)W43ECC0()->FindEffect_5EB0F0(gid);
         if (!grp)
             continue;
         if (grp->pending_F4 == 1) {
@@ -172,7 +172,7 @@ void T43EB70::Build_43ECC0(int* ids, int n, void* target, float x, float y, int 
                 if (!o)
                     continue;
                 int gid2 = o->group_id_78;
-                C_vt620A64* g = (C_vt620A64*)W43ECC0()->FindEffect_5EB0F0(gid2);
+                RGE_Unit_Group* g = (RGE_Unit_Group*)W43ECC0()->FindEffect_5EB0F0(gid2);
                 if (!g)
                     continue;
                 if (g->id_C4 == grp->id_C4)

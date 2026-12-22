@@ -13,7 +13,8 @@ public:
     void Draw_51EFF0(void* area, int x, int y, int a4, int a5);
 };
 
-class C_vt61F084 : public TEasy_Panel {
+// vtable 0x61F084 (was C_vt61F084)
+class TRIBE_Dialog_Diplomacy : public TEasy_Panel {
 public:
     char pad_484_2[0xC];
     void *f_490;  // +0x490
@@ -67,5 +68,5 @@ public:
     int EnableAttr0_44B210();               // 0x44B210 same for buttons_8f0 (attribute 0)
     int Notify_44A440(TPanel* who, int code, int id1, int id2);   // 0x44A440 slot +0xC4
     void Draw_44B330();
-    C_vt61F084* D_44A240(int flags);   // 0x44A240 scalar deleting dtor (slot 0)
+    TRIBE_Dialog_Diplomacy* D_44A240(int flags);   // 0x44A240 scalar deleting dtor (slot 0)
 };

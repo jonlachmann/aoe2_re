@@ -54,17 +54,17 @@ TMasterCopy80_596130::TMasterCopy80_596130(void* src, int copy) : TMasterCopyBas
 #include "types/sim/TMasterLoad70_597A40.h"
 class TMasterLoadBase70 {
 public:
-    TMasterLoadBase70(int a1, C_cluster_525610** tbl2, RGE_Sound** tbl3) { ((TMasterLoad70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
+    TMasterLoadBase70(int a1, RGE_Sprite** tbl2, RGE_Sound** tbl3) { ((TMasterLoad70_597A40*)this)->Ctor70_597A40(a1, tbl2, tbl3, 0); }
     ~TMasterLoadBase70();
 };
 TMasterLoadBase70::~TMasterLoadBase70() {}
 class TMasterLoad80_5961B0 : public TMasterLoadBase70 {
 public:
-    TMasterLoad80_5961B0(int a1, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
+    TMasterLoad80_5961B0(int a1, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
     char pad_01[0x214];           // guest object size 0x214
 };
 MATCH_FUNC(0x5961B0)
-TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
+TMasterLoad80_5961B0::TMasterLoad80_5961B0(int a1, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TMasterLoadBase70(a1, tbl2, tbl3)
 {
     *(int*)this = 0x62b0a8;
@@ -352,7 +352,7 @@ int TRIBE_Master_Building_Object::Copy_596320(TRIBE_Master_Building_Object* src)
 // data version float g_6611fc; the 9.06..9.26 format carries five unused
 // short pairs. Called by the load ctor 0x5961B0.
 MATCH_FUNC(0x596480)
-int TRIBE_Master_Building_Object::Load_596480(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
+int TRIBE_Master_Building_Object::Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
     short a, b, c;
     int i;

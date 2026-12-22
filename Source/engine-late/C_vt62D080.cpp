@@ -71,7 +71,7 @@ struct E5E2Obj {
     int id_4;                     // +0x04
     E5E2Kind* kind_8;             // +0x08
     E5E2Player* owner_c;          // +0x0C
-    C_cluster_525610* attr_10;          // +0x10
+    RGE_Sprite* attr_10;          // +0x10
     char pad_14[4];
     C_vt61DDB0* attr_18;          // +0x18
     char pad_1c[0x28 - 0x1c];
@@ -219,8 +219,8 @@ int TRIBE_Main_View::EdgeScroll_5DF040()
         && !g_6645c4->Hook_41F660(0)
         && g_6645c4->progInfo_24->scroll_8c0
         && GetForegroundWindow() == this->area_20->hwnd_4
-        && !((C_cluster_49F630*)0x66ea48)->GetFocusPanel_47DA00()
-        && (!((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() || ((C_cluster_49F630*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
+        && !((TPanelSystem*)0x66ea48)->GetFocusPanel_47DA00()
+        && (!((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() || ((TPanelSystem*)0x66ea48)->GetCapturePanel_48F970() == (int)this)
         && !this->f8c8) {
         TRect r;
         tagPOINT_ pt;
@@ -1420,7 +1420,7 @@ public:
     char pad_04[4];
     E5E2Kind* kind_8;             // +0x08
     char pad_0c[4];
-    C_cluster_525610* attr_10;          // +0x10
+    RGE_Sprite* attr_10;          // +0x10
     char pad_14[4];
     T5E10Attr18* attr_18;         // +0x18
     char pad_1c[0x38 - 0x1c];
@@ -1441,7 +1441,7 @@ public:
                                  int a7, int a8, int a9, int a10, int a11, int a12);  // +0x24
     virtual void Prep_28(float* x, float* y, void* table, int flag);                  // +0x28
     char pad_04[0x18 - 4];
-    C_vt621200* type_18;           // +0x18
+    RGE_Master_Static_Object* type_18;           // +0x18
     char pad_1c[0x6c - 0x1c];
     char b6c;                     // +0x6C
 };

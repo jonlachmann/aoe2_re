@@ -623,7 +623,7 @@ void __cdecl sub_54E9D0(int id, int v)
 // 0x54ED50 — AI rule action: when the player owns at least one id, select a
 // unit of type id (or of its 0x5606C0/0x560BE0 upgrade) via 0x59EF50.
 #include "ui/C_vt621200.hpp"   // folded: T54ED50Master, T54EE00Master
-class T54ED50Unit { public: char pad_00[8]; C_vt621200* master_08; };
+class T54ED50Unit { public: char pad_00[8]; RGE_Master_Static_Object* master_08; };
 class T54ED50List { public: char pad_00[4]; T54ED50Unit** items_04; int count_08; };
 MATCH_FUNC(0x54ED50)
 void __cdecl sub_54ED50(int id)
@@ -669,7 +669,7 @@ public:
     virtual void i5(); virtual void i6(); virtual void i7(); virtual void i8();
     virtual char Idle_164();                                  // +0x164
     char pad_04[8 - 4];
-    class C_vt621200* master_08;                           // +0x08
+    class RGE_Master_Static_Object* master_08;                           // +0x08
 };
 MATCH_FUNC(0x54EE00)
 void __cdecl sub_54EE00(int id)

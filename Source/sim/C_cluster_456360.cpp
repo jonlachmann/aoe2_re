@@ -12,12 +12,12 @@
 // the fact table, compare a player/AI value against an operand with op 0..5).
 
 // The player (world players[] and the current player at 0x741F68).
-class C_vt621200;
+class RGE_Master_Static_Object;
 class EJ_Obj84 { public: int Get_4A2060(); };
 class EJ_Player552 {
 public:
     char pad_00[0x74];
-    class C_vt621200** types_74; // +0x74 type-object pointer array
+    class RGE_Master_Static_Object** types_74; // +0x74 type-object pointer array
     char pad_78[0x84 - 0x78];
     EJ_Obj84* obj_84;        // +0x84
     char pad_88[0x9c - 0x88];
@@ -3272,7 +3272,7 @@ char TRIBE_Player::Can_59F980(int id, float f, int b)
 #ifndef MATCHED_NATIVE
     if (CanAfford_59F7F0(id, 0, f, b, 0, 0))
     {
-        C_vt621200* t = (C_vt621200*)masters_74[(short)id];
+        RGE_Master_Static_Object* t = (RGE_Master_Static_Object*)masters_74[(short)id];
         char* c = (char*)t + 0x170;
         int n = 3;
         do

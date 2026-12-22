@@ -5,7 +5,7 @@
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x411B70)
-C_vt61D7C0* C_vt61D7C0::Init_411B70(int a1, int a2)
+TradeAIModule* TradeAIModule::Init_411B70(int a1, int a2)
 {
     this->Init_411450((char*)0x64d480, 0x3f2, a2, a1);
     this->field_f0 = 0;
@@ -14,7 +14,7 @@ C_vt61D7C0* C_vt61D7C0::Init_411B70(int a1, int a2)
 }
 
 MATCH_FUNC(0x411BB0)
-C_vt61D7C0* C_vt61D7C0::D_411BB0(int flags)
+TradeAIModule* TradeAIModule::D_411BB0(int flags)
 {
     Dtor_411C00();
     if (flags & 1)
@@ -25,7 +25,7 @@ C_vt61D7C0* C_vt61D7C0::D_411BB0(int flags)
 // 0x411BD0 — second Trade AI init: player in the first argument, the
 // base's unused fourth argument passed as 0 (second argument unused).
 MATCH_FUNC(0x411BD0)
-C_vt61D7C0* C_vt61D7C0::Init_411BD0(int player, int unused)
+TradeAIModule* TradeAIModule::Init_411BD0(int player, int unused)
 {
     this->Init_411450((char*)0x64d480, 0x3f2, player, 0);
     this->field_f0 = 0;
@@ -36,7 +36,7 @@ C_vt61D7C0* C_vt61D7C0::Init_411BD0(int player, int unused)
 // 0x411C00 — derived teardown: install the Trade AI vtable, clear +0xF0,
 // tail into the base teardown 0x4114F0.
 MATCH_FUNC(0x411C00)
-void C_vt61D7C0::Dtor_411C00()
+void TradeAIModule::Dtor_411C00()
 {
     vtbl_00 = (void*)0x61d7c0;
     field_f0 = 0;
@@ -44,14 +44,14 @@ void C_vt61D7C0::Dtor_411C00()
 }
 
 MATCH_FUNC(0x411C20)
-int C_vt61D7C0::M_411C20(int unused)
+int TradeAIModule::M_411C20(int unused)
 {
     (void)unused;
     return 1;
 }
 
 MATCH_FUNC(0x411C30)
-int __cdecl C_vt61D7C0::Classify_411C30(int id, int kind)
+int __cdecl TradeAIModule::Classify_411C30(int id, int kind)
 {
     switch (kind)
     {

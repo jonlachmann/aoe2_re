@@ -44,7 +44,7 @@ extern int g_664528;
 extern void (__stdcall *g_61C2CC)(int a1);
 
 MATCH_FUNC(0x49F620)
-int C_cluster_49F630::GetCurrentPanel_49F620()
+int TPanelSystem::GetCurrentPanel_49F620()
 {
     return current_10;
 }
@@ -52,7 +52,7 @@ int C_cluster_49F630::GetCurrentPanel_49F620()
 // 0x49F630 — find the registered panel by name and return the node's key
 // pointer as an int, or 0 when the scan misses.
 MATCH_FUNC(0x49F630)
-TPanel* C_cluster_49F630::FindPanel_49F630(const char* name)
+TPanel* TPanelSystem::FindPanel_49F630(const char* name)
 {
     S49FA50Node* n = FindNode_49FA50(name);
     if (n != 0)
@@ -66,7 +66,7 @@ TPanel* C_cluster_49F630::FindPanel_49F630(const char* name)
 // bumping the +0x18 count; then, when the second argument is set, hand the key
 // and third argument to 0x49FB00. Returns 0 only when the allocation fails.
 MATCH_FUNC(0x49F650)
-int C_cluster_49F630::AddPanel_49F650(T49F650Key* key, int a2, int a3)
+int TPanelSystem::AddPanel_49F650(T49F650Key* key, int a2, int a3)
 {
     const char* name = (const char*)key->Get_4A2060();
     if (FindNode_49FA50(name) == 0)
@@ -90,7 +90,7 @@ int C_cluster_49F630::AddPanel_49F650(T49F650Key* key, int a2, int a3)
 // 0x49F6E0 — unlink the node registered under the given name and free it,
 // keeping the panel. 1 when a node was removed.
 MATCH_FUNC(0x49F6E0)
-int C_cluster_49F630::UnlinkPanel_49F6E0(const char* name)
+int TPanelSystem::UnlinkPanel_49F6E0(const char* name)
 {
     if (name == 0)
         return 0;
@@ -107,7 +107,7 @@ int C_cluster_49F630::UnlinkPanel_49F6E0(const char* name)
 // 0x49F730 — clear every slot word that still names the given panel:
 // +0x10 first, then +0x04/+0x08/+0x0C/+0x1C.
 MATCH_FUNC(0x49F730)
-void C_cluster_49F630::ForgetPanel_49F730(int panel)
+void TPanelSystem::ForgetPanel_49F730(int panel)
 {
     if (current_10 == panel)
         current_10 = 0;
@@ -126,7 +126,7 @@ void C_cluster_49F630::ForgetPanel_49F730(int panel)
 #include "ui/T4A1CD0_49F770.hpp"
 
 MATCH_FUNC(0x49F770)
-int C_cluster_49F630::SetCurrentPanel_49F770(const char* name, int a2)
+int TPanelSystem::SetCurrentPanel_49F770(const char* name, int a2)
 {
     S49FA50Node* p = FindNode_49FA50(name);
     if (p)
@@ -145,7 +145,7 @@ int C_cluster_49F630::SetCurrentPanel_49F770(const char* name, int a2)
 // the current one). With a1 the current panel is unregistered and destroyed
 // (0x49F960), else it becomes the capture panel's own capture.
 MATCH_FUNC(0x49F7C0)
-int C_cluster_49F630::ReturnFromPanel_49F7C0(int a1)
+int TPanelSystem::ReturnFromPanel_49F7C0(int a1)
 {
     T49FPanel* cur = (T49FPanel*)current_10;
     if (cur) {
@@ -172,7 +172,7 @@ int C_cluster_49F630::ReturnFromPanel_49F7C0(int a1)
 // (0x5BFB20), drop the old tooltip binding (+0x1C via its help owner's
 // 0x4A1DD0), then bind the new panel's help owner or activate it (+0xD0).
 MATCH_FUNC(0x49F850)
-void C_cluster_49F630::SetFocusPanel_49F850(int panel)
+void TPanelSystem::SetFocusPanel_49F850(int panel)
 {
     T49FPanel* p = (T49FPanel*)panel;
     if (focusPanel_0c && p)
@@ -207,7 +207,7 @@ public:
     void SetInt_5BFB20(int v);
 };
 MATCH_FUNC(0x49F8E0)
-void C_cluster_49F630::RefreshFocus_49F8E0()
+void TPanelSystem::RefreshFocus_49F8E0()
 {
     if (focusPanel_0c != 0 && focusPanel_0c != current_10)
         ((T49F8E0Obj*)current_10)->SetInt_5BFB20(focusPanel_0c);
@@ -217,7 +217,7 @@ void C_cluster_49F630::RefreshFocus_49F8E0()
 // 0x49F910 — focus the +0x0C panel's child (+0x08): activate it (+0xD0)
 // and make it the capture (+0x04), +0x08 and +0x0C panel.
 MATCH_FUNC(0x49F910)
-int C_cluster_49F630::FocusChild_49F910()
+int TPanelSystem::FocusChild_49F910()
 {
     if (focusPanel_0c == 0)
         return 0;
@@ -234,7 +234,7 @@ int C_cluster_49F630::FocusChild_49F910()
 // 0x49F960 — unlink the node registered under the given name, run the panel's
 // deleting destructor and free the node. 1 when a node was removed.
 MATCH_FUNC(0x49F960)
-int C_cluster_49F630::DestroyPanel_49F960(const char* name)
+int TPanelSystem::DestroyPanel_49F960(const char* name)
 {
     if (name == 0)
         return 0;
@@ -324,13 +324,13 @@ void T49FB00Obj::SetIndex_5BE8D0(int index)
 {
     SetIndex_5BE8D0(index);
 }
-void C_cluster_49F630::SetCapturePanel_5BE8D0(int index)
+void TPanelSystem::SetCapturePanel_5BE8D0(int index)
 {
     SetCapturePanel_5BE8D0(index);
 }
 
 MATCH_FUNC(0x49FA50)
-S49FA50Node* C_cluster_49F630::FindNode_49FA50(const char* name)
+S49FA50Node* TPanelSystem::FindNode_49FA50(const char* name)
 {
     if (name == 0)
         return 0;
@@ -350,7 +350,7 @@ S49FA50Node* C_cluster_49F630::FindNode_49FA50(const char* name)
 // 0x49F9C0 — 1 when the key's +0x1C name is present in the +0x14 list, 0 for
 // a null key or a missed lookup.
 MATCH_FUNC(0x49F9C0)
-int C_cluster_49F630::HasPanel_49F9C0(T49F650Key* key)
+int TPanelSystem::HasPanel_49F9C0(T49F650Key* key)
 {
     if (key != 0)
     {
@@ -367,7 +367,7 @@ int C_cluster_49F630::HasPanel_49F9C0(T49F650Key* key)
 extern int g_664528;
 extern void (__stdcall *g_61C2CC)(int a1);
 MATCH_FUNC(0x49FB00)
-void C_cluster_49F630::SwitchPanel_49FB00(int panel, int a2)
+void TPanelSystem::SwitchPanel_49FB00(int panel, int a2)
 {
     T49FB00Obj* obj = (T49FB00Obj*)panel;
     obj->SetIndex_5BE8D0(current_10);
@@ -391,7 +391,7 @@ extern int (__stdcall *g_61C2DC)(void* a1);
 extern void (__stdcall *g_61C2F8)(int a1, int a2, void* a3, int a4);
 
 MATCH_FUNC(0x49FF20)
-void C_cluster_49F630::M_49FF20()
+void TPanelSystem::M_49FF20()
 {
     if (field_acc == 0)
         return;
@@ -412,26 +412,26 @@ void C_cluster_49F630::M_49FF20()
 }
 
 MATCH_FUNC(0x49FFA0)
-int C_cluster_49F630::Get_49FFA0()
+int TPanelSystem::Get_49FFA0()
 {
     return field_ad4;
 }
 
 MATCH_FUNC(0x49FFB0)
-void C_cluster_49F630::Set_49FFB0()
+void TPanelSystem::Set_49FFB0()
 {
     field_ad4 = 1;
 }
 
 MATCH_FUNC(0x49FFC0)
-void C_cluster_49F630::Clear_49FFC0()
+void TPanelSystem::Clear_49FFC0()
 {
     field_ad4 = 0;
 }
 
 // 0x49FFD0 — vtable slot +0x00: broadcast panel slot +0xE0 over the list.
 MATCH_FUNC(0x49FFD0)
-void C_cluster_49F630::Slot00_49FFD0()
+void TPanelSystem::Slot00_49FFD0()
 {
     for (S49FA50Node* n = head_14->next_8; n != 0 && n != head_14; n = n->next_8) {
         if (n->panel_0)
@@ -441,7 +441,7 @@ void C_cluster_49F630::Slot00_49FFD0()
 
 // 0x4A0000 — vtable slot +0x04: 1 unless some panel's slot +0xE4 says 0.
 MATCH_FUNC(0x4A0000)
-int C_cluster_49F630::Slot01_4A0000()
+int TPanelSystem::Slot01_4A0000()
 {
     int r = 1;
     for (S49FA50Node* n = head_14->next_8; n != 0 && n != head_14; n = n->next_8) {
@@ -456,7 +456,7 @@ int C_cluster_49F630::Slot01_4A0000()
 extern "C" __declspec(dllimport) unsigned long __stdcall GetSysColor(int index);
 extern "C" __declspec(dllimport) int __stdcall SetSysColors(int n, const int* elems, const unsigned long* vals);
 MATCH_FUNC(0x4A0040)
-void C_cluster_49F630::M_4A0040()
+void TPanelSystem::M_4A0040()
 {
     if (field_ad8) {
         if (GetSysColor(5) != (unsigned long)field_adc || GetSysColor(8) != (unsigned long)field_ae0) {
@@ -478,7 +478,7 @@ public:
 };
 
 MATCH_FUNC(0x4A00B0)
-void C_cluster_49F630::Mark_4A00B0()
+void TPanelSystem::Mark_4A00B0()
 {
     S49FA50Node* n = head_14->next_8;
     while (n != head_14) {

@@ -29,7 +29,7 @@ struct Ai629AB0 {
 
 // engine: TribeResourceAIModule
 // vtable 0x629AB0 (was C_vt629AB0)
-class TribeResourceAIModule : public C_vt61D608 {
+class TribeResourceAIModule : public AIModule {
 public:
     Ai629AB0* ai_f0;              // +0xF0 owning AI player
     int count_f4;                 // +0xF4 resource count

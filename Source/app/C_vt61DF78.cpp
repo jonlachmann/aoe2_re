@@ -612,7 +612,7 @@ char RGE_Base_Game::SelectProfiles_41CF10(int a1, int a2, int a3)
 MATCH_FUNC(0x41DA70)
 int RGE_Base_Game::SetupPalette_41DA70()
 {
-    C_cluster_49F630* build = (C_cluster_49F630*)0x66ea48;
+    TPanelSystem* build = (TPanelSystem*)0x66ea48;
     int r = build->GetPalette_49FB60((progInfo_24->palette_66e), 0xc544, 1);
     palette_34 = r;
     return r != 0;
@@ -739,9 +739,9 @@ int RGE_Base_Game::OnActivateApp_420BE0(int a1, int a2, int a3, int a4)
             this->pausedByFocus_B38 = 0;
             Hook_41F730(0, 0);
         }
-        if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+        if (((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
         {
-            ((T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620())->Vt_EC();
+            ((T49F620Result*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620())->Vt_EC();
         }
         slot_074();
         return 1;
@@ -1547,7 +1547,7 @@ MATCH_FUNC(0x422420)
 void RGE_Base_Game::Mark_422420()
 {
     redrawPending_420 = 1;
-    ((C_cluster_49F630*)0x66ea48)->Mark_4A00B0();
+    ((TPanelSystem*)0x66ea48)->Mark_4A00B0();
 }
 
 // sub_422440 (VA 0x422440, 0x15 bytes) - member getter: dword at
@@ -2178,7 +2178,7 @@ int RGE_Base_Game::CreateMainWindow_41D6A0()
         SetFocus(hwnd_28);
     }
     g_664528 = (int)hwnd_28;
-    ((C_cluster_49F630*)0x66ea48)->M_49FE60();
+    ((TPanelSystem*)0x66ea48)->M_49FE60();
     return 1;
 #endif
 }
@@ -2234,7 +2234,7 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
             return 0;
         }
     }
-    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FED0();
+    ((TPanelSystem*)ADDR(0x66ea48))->M_49FED0();
     ProgInfo* cfg = this->progInfo_24;
     char m1 = cfg->field_89c ? 2 : 1;
     char m2 = cfg->field_894 ? 2 : 1;
@@ -2273,13 +2273,13 @@ int RGE_Base_Game::SetupDrawSystem_41D7F0()
             cfg->hInstance_410, ((int)this->hwnd_28), palette_34,
             m1, m2, cfg->width_8e4, cfg->height_8e8, f))
         return 0;
-    ((C_cluster_49F630*)ADDR(0x66ea48))->ReleasePalette_49FE00(palette_34);
-    palette_34 = ((C_cluster_49F630*)ADDR(0x66ea48))->GetPalette_49FB60(
+    ((TPanelSystem*)ADDR(0x66ea48))->ReleasePalette_49FE00(palette_34);
+    palette_34 = ((TPanelSystem*)ADDR(0x66ea48))->GetPalette_49FB60(
         (this->progInfo_24->palette_66e), 0xc544, 1);
     *(void**)&this->drawArea_6C = (((T41D7F0Draw *)this->drawSystem_68))->field_0c;
     (((TDrawArea*)this->drawArea_6C))->Fill_460180(0, 0);
     ((S45EA60*)((T41D7F0Draw *)this->drawSystem_68))->Present_45EF10(0);
-    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FF20();
+    ((TPanelSystem*)ADDR(0x66ea48))->M_49FF20();
     return 1;
 #endif
 }
@@ -3151,7 +3151,7 @@ int RGE_Base_Game::SetupBlankScreen_41EA60()
     // bring-up path only needs the allocated dialog and its setup call.
     (void)ADDR(0x66ea48);
 #else
-    ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d694), 0);
+    ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d694), 0);
     Mark_422420();
     g_61C2F4(((int)this->hwnd_28), 0xf, 0, 0);
 #endif
@@ -3290,10 +3290,10 @@ int RGE_Base_Game::OnSize_420D10(int a1, int a2, int a3, int a4)
                     (((S45EDE0 *)this->drawSystem_68))->height_30;
             }
         }
-        if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+        if (((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
         {
             T49F620Result* res =
-                (T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
+                (T49F620Result*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
             ProgInfo* cfg = this->progInfo_24;
             res->Vt_14(cfg->width_8e4, cfg->height_8e8);
         }
@@ -3348,7 +3348,7 @@ int RGE_Base_Game::OnQueryNewPalette_420E40(int hwnd, int a2, int a3, int a4)
         return drawSystem_68->Realize_45EE80((void*)hwnd, a2, a3, a4);
     }
     void* dc = GetDC((void*)hwnd);
-    T420E40Panel* p = (T420E40Panel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
+    T420E40Panel* p = (T420E40Panel*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
     if (p) {
         if (p->Pal_4A3CE0())
             SelectPalette(dc, p->Pal_4A3CE0(), 0);
@@ -3515,7 +3515,7 @@ void RGE_Base_Game::Resize_421FC0(int w, int h)
             SetWindowPos(app->hwnd_28, 0, wr.left, wr.top, wr.right - wr.left - cr.right + w,
                          wr.bottom - wr.top - cr.bottom + h, 0);
     }
-    ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+    ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
 #else
     (void)w; (void)h;
 #endif
@@ -4362,7 +4362,7 @@ int RGE_Base_Game::Idle_420450()
             ((TSound_Driver*)(((void *)this->soundManager_90)))->M_5214E0();
         g_6645c4->Add_41C800(0x10, tick() - t2);
     }
-    T49F620Result* res = (T49F620Result*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
+    T49F620Result* res = (T49F620Result*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
     if (res != 0)
         res->Vt_13();
     if (this->comm_1B0 != 0)
@@ -4617,7 +4617,7 @@ int RGE_Base_Game::OnPaint_4208F0(int a1, int a2, int a3, int a4)
     }
     unsigned long d = timeGetTime() - t3;
     unsigned long t2 = timeGetTime();
-    TSink4208F0* res = (TSink4208F0*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
+    TSink4208F0* res = (TSink4208F0*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
     if (res)
     {
         if (this->redrawPending_420)
@@ -5049,9 +5049,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
     if (*(void**)(o + 0x84) != 0)
         ((C_cluster_498F00*)*(void**)(o + 0x84))->HandleMessage_4998B0(hwnd, msg, wp, lp);
     v17 = 0;
-    if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+    if (((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
     {
-        v17 = ((TMsgSink41*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620())->Vt_18(hwnd, msg, wp, lp);
+        v17 = ((TMsgSink41*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620())->Vt_18(hwnd, msg, wp, lp);
         if (v17 != 0 && msg != 0x200 && msg != 0x113)
             return v17;
     }
@@ -5100,7 +5100,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
         break;
     case 0x13:
         if (*(int*)(o + 0x2c) != 0)
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FED0();
+            ((TPanelSystem*)ADDR(0x66ea48))->M_49FED0();
         break;
     case 0x100:
     case 0x104:
@@ -5131,8 +5131,8 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
         }
         break;
     case 0x105:
-        if (wp == 0x12 && ((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
-            ((TMsgSink41*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620())->Vt_59();
+        if (wp == 0x12 && ((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+            ((TMsgSink41*)((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620())->Vt_59();
         break;
     case 0x1c:
         if (*(int*)(o + 0x2c) != 0)
@@ -5152,7 +5152,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int hwnd, int msg, int wp, int lp)
                         (*(TDraw41FA**)(o + 0x68))->Clear_45EA60();
                         a1->Mark_422420();
                     }
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FF20();
+                    ((TPanelSystem*)ADDR(0x66ea48))->M_49FF20();
                     if (*(int*)(o + 0x1d8) != 1)
                     {
                         if (*(TDraw41FA**)(o + 0x68) != 0)
@@ -5261,9 +5261,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
     if (*(void**)(o + 0x84) != 0)
         ((C_cluster_498F00*)*(void**)(o + 0x84))->HandleMessage_4998B0(hwnd, msg, wp, lp);
 
-    if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+    if (((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
     {
-        int v8 = ((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
+        int v8 = ((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
         v17 = ((TMsgSink41*)v8)->Vt_18(hwnd, msg, wp, lp);
         if (v17 != 0 && msg != 512 && msg != 275)
             return v17;
@@ -5361,9 +5361,9 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
     case 0x105:  // WM_SYSKEYUP/CAPTURE
         if (wp == 18
-            && ((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+            && ((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
         {
-            int v14 = ((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
+            int v14 = ((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620();
             ((TMsgSink41*)v14)->Vt_59();
         }
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
@@ -5430,7 +5430,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
                         ((S45EA60*)(size_t)v15)->Clear_45EA60();
                         a1->Mark_422420();
                     }
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FF20();
+                    ((TPanelSystem*)ADDR(0x66ea48))->M_49FF20();
                     if (*(int*)(o + 0x1d8) != 1)
                     {
                         if (*(int*)(o + 0x68) != 0)
@@ -5461,7 +5461,7 @@ int __stdcall sub_41FAC0(TRIBE_Game* a1, int a2, int a3, int a4, int a5)
         return v17;
     case 19:  // WM_ERASEBKGND? 19
         if (*(int*)(o + 0x2c) != 0)
-            ((C_cluster_49F630*)ADDR(0x66ea48))->M_49FED0();
+            ((TPanelSystem*)ADDR(0x66ea48))->M_49FED0();
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);
     default:
         return DefWindowProcA((void*)(size_t)hwnd, top, wp, lp);

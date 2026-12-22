@@ -57,7 +57,7 @@ public:
     void Other_44ef20();
 };
 MATCH_FUNC(0x44EF00)
-C_vt61FEAC* C_vt61FEAC::D_44EF00(int flags)
+TRIBE_Dialog_Send_Quick_Message* TRIBE_Dialog_Send_Quick_Message::D_44EF00(int flags)
 {
     ((Td44ef20*)this)->Other_44ef20();
     if (flags & 1)
@@ -111,7 +111,7 @@ extern "C" void __cdecl sub_4378C0(void* self, const char* fmt, ...);
 typedef void (__cdecl* Fn44EF90Log)(void* self, const char* fmt, char* s);
 static inline RGE_Game_World* W44EF90() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x44EF90)
-int C_vt61FEAC::Notify_44EF90(TPanel* who, int code, int a3, int a4)
+int TRIBE_Dialog_Send_Quick_Message::Notify_44EF90(TPanel* who, int code, int a3, int a4)
 {
 #define CLOSE44EF90() \
             g_66BDAC = edit_800->GetImeOpenStatus_4B4550(); \
@@ -152,7 +152,7 @@ int C_vt61FEAC::Notify_44EF90(TPanel* who, int code, int a3, int a4)
 // 0x44F170 — mouse handler: a press outside the dialog (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44F170)
-int C_vt61FEAC::Mouse_44F170(int a1, int x, int y, int a4, int a5)
+int TRIBE_Dialog_Send_Quick_Message::Mouse_44F170(int a1, int x, int y, int a4, int a5)
 {
     if (!Contains_CC(x, y)) {
         Notify_C4(edit_800, 1, 0, 0);

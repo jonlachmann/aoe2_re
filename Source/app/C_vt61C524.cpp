@@ -144,7 +144,7 @@ T_4012F0::T_4012F0(RGE_Action_Object* unit, float x, float y, float z, int a5, i
 }
 #endif
 MATCH_FUNC(0x401150)
-RGE_Action_Move_To* RGE_Action_Move_To::D_401150(int flags)
+RGE_Action_Attack* RGE_Action_Attack::D_401150(int flags)
 {
     Dtor_4013E0();
     if (flags & 1)
@@ -256,7 +256,7 @@ T_401170::T_401170(RGE_Action_Object* unit, RGE_Action_Object* target, int a3, i
 #endif
 
 MATCH_FUNC(0x4013E0)
-void RGE_Action_Move_To::Dtor_4013E0()
+void RGE_Action_Attack::Dtor_4013E0()
 {
     *(void**)this = (void*)0x61C524;
     sub_409630();
@@ -268,7 +268,7 @@ extern void __cdecl sub_4BEBD0(int file, void* buf, int len);
 #include "app/C_vt61C62C.hpp"   // folded: Ta4098D0_4013F0
 struct Id72_4013F0 { char pad[0x72]; short id_72; };
 MATCH_FUNC(0x4013F0)
-void RGE_Action_Move_To::Save_4013F0(int fd)
+void RGE_Action_Attack::Save_4013F0(int fd)
 {
     short id;
     Save_4098D0(fd);
@@ -656,7 +656,7 @@ public:
     virtual void u_16c();
     virtual void V_170(int a1, int a2, int a3, int a4, int a5, int a6);
     int id_04;                    // +0x04
-    C_vt621200* master_08;           // +0x08
+    RGE_Master_Static_Object* master_08;           // +0x08
     RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x20 - 0x10];
     int field_20;                 // +0x20
@@ -698,7 +698,7 @@ int C_vt61C71C::Complete_403490()
     U403490* u = ((U403490*)actor_08);
     if (u->master_08->cls_16 == 4)
     {
-        C_vt621200* m = target_10->master_08;
+        RGE_Master_Static_Object* m = target_10->master_08;
         if (m->cls_16 != 0x34 && m->id_10 != 0x52 && u->field_44 > 0.0f &&
             m->type_04 == 0x50)
         {
@@ -892,14 +892,14 @@ bool RGE_Action::M_409A30(int a, int b)
 }
 
 MATCH_FUNC(0x4015E0)
-int RGE_Action_Move_To::M_4015E0()
+int RGE_Action_Attack::M_4015E0()
 {
     SetState_4015F0(1);
     return 1;
 }
 
 MATCH_FUNC(0x402960)
-void RGE_Action_Move_To::SetTarget_402960(RGE_Static_Object* a1)
+void RGE_Action_Attack::SetTarget_402960(RGE_Static_Object* a1)
 {
     if (a1 != this->target_10)
     {
@@ -912,7 +912,7 @@ void RGE_Action_Move_To::SetTarget_402960(RGE_Static_Object* a1)
 // The final state choice is a nested `if (r == 0) { out == 1 ? 6 : 0xd; return; } 6`:
 // its codegen order gives the original's eax/edx vtable loads.
 MATCH_FUNC(0x401500)
-void RGE_Action_Move_To::M_401500(char a1)
+void RGE_Action_Attack::M_401500(char a1)
 {
     int out;
     if (((G61C524*)this->actor_08->AI_52BDA0()) == 0)
@@ -1113,7 +1113,7 @@ public:
 // pickwhatif 2026-12-17: only rr cursor -1 just before the SetState(0xE) vptr (pick 54) matches: one rr pick fewer after the Poll_10 vptr (pure count).
 // WIP 2026-12-17 goto-join study (20 tries, build/study/goto_join_log.txt): best 5 (baseline), no drop. Case-4 target SetState(0xE) copies fix the pick (orig eax) but leave a visible branch/call (9-13); V_170 tail copy merges away yet duplicate SetState stays visible (9); dead-path copy 10; locals 36.
 WIP_FUNC(0x401930)
-char RGE_Action_Move_To::Update_401930()
+char RGE_Action_Attack::Update_401930()
 {
     timer_2C += ACT->owner_0c->world_8c->rate_a8;
     if (target_10 && targetId_18 == -1)
@@ -1364,7 +1364,7 @@ char RGE_Action_Move_To::Update_401930()
 // slot +0x128 <= 0.1): set the target, store its point, state 4.
 #include "ui/C_vt621200.hpp"   // folded: M_402110v, M403740
 MATCH_FUNC(0x402110)
-int RGE_Action_Move_To::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4)
+int RGE_Action_Attack::Retarget_402110(RGE_Action_Object* t, int a2, int a3, int a4)
 {
     if (t != 0)
     {
@@ -1412,7 +1412,7 @@ set:
 // the original (96 inline/goto combinations of the 0xD tails had not found it).
 class G402230 { public: char pad_00[0x41c]; W401930* world_41c; };
 MATCH_FUNC(0x402230)
-int RGE_Action_Move_To::M_402230(int* out)
+int RGE_Action_Attack::M_402230(int* out)
 {
     float dist = 3.4028235e38f;
     float x, x2, range, dx, dy, dz, hx, hy, d;
@@ -1563,7 +1563,7 @@ int RGE_Action_Move_To::M_402230(int* out)
 #endif
 
 MATCH_FUNC(0x402850)
-void RGE_Action_Move_To::M_402850()
+void RGE_Action_Attack::M_402850()
 {
     if (this->target_10 != 0)
     {
@@ -1583,14 +1583,14 @@ struct E_402890 {
     int f34, f38, f3c, f40;       // +0x34..+0x40
 };
 MATCH_FUNC(0x402890)
-void RGE_Action_Move_To::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to)
+void RGE_Action_Attack::Remap_402890(RGE_Master_Combat_Object* m, E_402890* from, E_402890* to)
 {
     if (field_40)
     {
         if (from && to && field_40 == from->f34)
             field_40 = to->f34;
-        else if (field_40 == ((int)(C_cluster_525610*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
-            field_40 = ((int)(C_cluster_525610*)m->walk_graphic_C8);
+        else if (field_40 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->walk_graphic_C8))
+            field_40 = ((int)(RGE_Sprite*)m->walk_graphic_C8);
     }
     if (field_44)
     {
@@ -1598,8 +1598,8 @@ void RGE_Action_Move_To::Remap_402890(RGE_Master_Combat_Object* m, E_402890* fro
             field_44 = to->f38;
         else if (from && to && field_44 == from->f3c)
             field_44 = to->f3c;
-        else if (field_44 == ((int)(C_cluster_525610*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
-            field_44 = ((int)(C_cluster_525610*)m->attack_graphic_11c);
+        else if (field_44 == ((int)(RGE_Sprite*)((RGE_Master_Combat_Object*)actor_08->master_08)->attack_graphic_11c))
+            field_44 = ((int)(RGE_Sprite*)m->attack_graphic_11c);
     }
     if (field_48)
     {
@@ -1607,8 +1607,8 @@ void RGE_Action_Move_To::Remap_402890(RGE_Master_Combat_Object* m, E_402890* fro
             field_48 = to->f38;
         else if (from && to && field_48 == from->f3c)
             field_48 = to->f3c;
-        else if (field_48 == ((int)(C_cluster_525610*)actor_08->master_08->standing_graphic_18))
-            field_48 = ((int)(C_cluster_525610*)m->standing_graphic_18);
+        else if (field_48 == ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18))
+            field_48 = ((int)(RGE_Sprite*)m->standing_graphic_18);
     }
 }
 
@@ -1712,7 +1712,7 @@ int RGE_Action::Load_409660(int fd, int a2)
     sub_4BE980(fd, &this->field_3c, 1);
     this->subActions_34->Load_4057F0(fd);
     sub_4BE980(fd, &idx, 2);
-    this->sprite_38 = (C_cluster_525610*)this->actor_08->Get_529B60(idx);
+    this->sprite_38 = (RGE_Sprite*)this->actor_08->Get_529B60(idx);
     return 1;
 }
 
@@ -1987,7 +1987,7 @@ RGE_Static_Object* RGE_Action::Target2_409E40()
 // +0x5C point), giving up with state 1 when there is nothing to move to;
 // 6 runs the 0x402230 step; 7 and 1/13/14 restart the actor's 0x40 slot.
 MATCH_FUNC(0x4015F0)
-void RGE_Action_Move_To::SetState_4015F0(unsigned char st)
+void RGE_Action_Attack::SetState_4015F0(unsigned char st)
 {
 #ifndef MATCHED_NATIVE
     subActions_34->Clear_4058C0();

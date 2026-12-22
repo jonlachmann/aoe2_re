@@ -8,7 +8,8 @@
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_txt.hpp"
 
-class C_vt61F268 : public TEasy_Panel {
+// vtable 0x61F268 (was C_vt61F268)
+class TRIBE_Dialog_Help : public TEasy_Panel {
 public:
     // panel_ez slots 78..86 and the 0x6225E0 screen-base slots 87/88
     virtual void MakeList_138(); virtual void slot_79(); virtual void MakeScrollBar_140();
@@ -28,5 +29,5 @@ public:
     void Setup_44B500(TPanel* parent, char* back, int text, int topic, int x, int y);
     int Notify_44B860(void* who, int code, int a3, int a4);
     int Mouse_44B920(int a1, int x, int y, int a4, int a5);
-    C_vt61F268* D_44B3E0(int flags);   // 0x44B3E0 scalar deleting dtor (slot 0)
+    TRIBE_Dialog_Help* D_44B3E0(int flags);   // 0x44B3E0 scalar deleting dtor (slot 0)
 };

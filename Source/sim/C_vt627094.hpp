@@ -75,14 +75,14 @@ public:
     virtual short Frame_04(int g);                                               // +0x04 (0x52AE00)
     virtual void s02();
     virtual void Draw(short a, short b, short c, short d, short e, int f, int g); // +0x0c
-    virtual void Draw10(short f, short x, short y, class C_vt61E15C* c, int a1);         // +0x10
-    virtual void Draw14(short f, short x, short y, class C_vt61E15C* c, int a1, int a4); // +0x14
+    virtual void Draw10(short f, short x, short y, class RGE_Color_Table* c, int a1);         // +0x10
+    virtual void Draw14(short f, short x, short y, class RGE_Color_Table* c, int a1, int a4); // +0x14
     virtual void s06();
     virtual void Set_1C(int g, int v);                                           // +0x1c (0x52ADE0)
     virtual void SetFacing(short facing, int x, int y);                          // +0x20
     T627094Sprite(RGE_Static_Object* o); // 0x41A420
     void Clear_41A690();
-    void Load_41A480(int fd, class C_cluster_525610** sprites); // 0x41A480
+    void Load_41A480(int fd, class RGE_Sprite** sprites); // 0x41A480
     void Add_41A760(int g, int a, int b, int c, short d);
     void Remove_41A820(int g);
     char pad_04[0x0c - 4];
@@ -139,7 +139,7 @@ public:
     virtual void SetHp_50(float, unsigned char);                                 // +0x050 627094 52A5A0 627844 5339E0 627428 52EFF0
     virtual void AddHp_54(float, unsigned char);                                 // +0x054 627094 52A680 627844 533A00
     virtual void MulHp_58(float, unsigned char);                                 // +0x058 627094 52A710 627844 533A30
-    virtual void SetType_408010(C_vt621200* a1);                                             // +0x05C 0x52A7A0 (unit 0x408010)
+    virtual void SetType_408010(RGE_Master_Static_Object* a1);                                             // +0x05C 0x52A7A0 (unit 0x408010)
     virtual void Retype_408990(int a1);                                             // +0x060 0x52A8B0 (unit 0x408990)
     virtual void SetState_52AC50(unsigned char s);                             // +0x064 0x52AC50
     virtual void NotifyVis_68();                                                        // +0x068 0x52AA10
@@ -304,14 +304,14 @@ public:
     virtual int M_407C60(int unused);                                          // +0x2E4 0x407C60
 
     int id_04;                 // +0x04
-    C_vt621200* master_08;        // +0x08 master (unit type)
+    RGE_Master_Static_Object* master_08;        // +0x08 master (unit type)
     union {
         RGE_Player* owner_0c;   // +0x0c owning player
         int owner_int_0c;             //       (C_vt61CE24 spelling)
         class Owner531120* owner_0C; //    (C_vt627428 bodies' typed view)
     };
-    C_cluster_525610* sprite_10;      // +0x10 graphic
-    C_cluster_525610* old_sprite_14;      // +0x14 previous graphic
+    RGE_Sprite* sprite_10;      // +0x10 graphic
+    RGE_Sprite* old_sprite_14;      // +0x14 previous graphic
     T627094Sprite* sprite_list_18;      // +0x18
     union {
         T627094Tile* tile_1c;    // +0x1c current map tile
@@ -395,8 +395,8 @@ public:
     void Set_52C130();
     T627094Sprite* NewSprite_527500();
     char Sound_52BDB0(int a, int b);
-    int Init_526E10(C_vt621200* u, RGE_Player* o, float x, float y, float z);
-    void Reinit_526B00(C_vt621200* u, RGE_Player* o, float x, float y, float z); // vtable slot
+    int Init_526E10(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z);
+    void Reinit_526B00(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z); // vtable slot
     void InitCarried_527560();
     void GiveAttrs_5275B0();
     void Draw_5276E0(int area, short x, short y, int d);
@@ -419,7 +419,7 @@ public:
     float Dist_52B480(RGE_Static_Object* o, float x, float y);
     float Dist_52B510(float x, float y, float z);
     void SetFacing_52C200(unsigned char facing);
-    void SetType_52A7A0(C_vt621200* t);  // 0x52A7A0 change type
+    void SetType_52A7A0(RGE_Master_Static_Object* t);  // 0x52A7A0 change type
     int IsMode_52C620(int mode);  // 0x52C620 movement-mode test (unit calls it)
     int Load_526FD0(int fd, RGE_Player* o);
     void Reid_527430();
@@ -438,7 +438,7 @@ public:
     void Unplace_529DB0();              // vtable +0x34 take off the map
     void ChangeOwner_52A460(RGE_Player* o);  // vtable +0x4c
     void SetHp_52A5A0(float v, unsigned char mode);  // vtable +0x50
-    void Retype_52A8B0(C_vt621200* t); // vtable +0x60 switch type keeping the hp fraction
+    void Retype_52A8B0(RGE_Master_Static_Object* t); // vtable +0x60 switch type keeping the hp fraction
     void Attach_52AE50(RGE_Static_Object* o, char force);   // vtable +0xe0
     void AddHp_52A680(float v, unsigned char mode);  // vtable +0x54
     void MulHp_52A710(float v, unsigned char mode);  // vtable +0x58

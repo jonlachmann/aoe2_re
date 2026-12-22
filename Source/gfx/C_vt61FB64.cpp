@@ -66,7 +66,7 @@ public:
     void Other_44d3c0();
 };
 MATCH_FUNC(0x44D3A0)
-C_vt61FB64* C_vt61FB64::D_44D3A0(int flags)
+TRIBE_Dialog_Scenario_Menu* TRIBE_Dialog_Scenario_Menu::D_44D3A0(int flags)
 {
     ((Td44d3c0*)this)->Other_44d3c0();
     if (flags & 1)
@@ -118,7 +118,7 @@ C_vt61FB64_44D3C0::~C_vt61FB64_44D3C0()
 #include <string.h>
 class T44D460Open { public: T44D460Open(); char pad_00[0x800]; };   // 0x51BB40
 MATCH_FUNC(0x44D460)
-int C_vt61FB64::Notify_44D460(TPanel* who, int code, int a3, int a4)
+int TRIBE_Dialog_Scenario_Menu::Notify_44D460(TPanel* who, int code, int a3, int a4)
 {
     TRIBE_Screen_Sed* ed = editor_800;
     if (code == 1) {

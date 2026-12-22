@@ -75,7 +75,7 @@ struct ScoreNode5C30C0 {
 // Player fields the score code reads.
 struct ScorePlayer5C30C0 {
     char pad_00[0x74];
-    C_vt621200** masters_74; // +0x74 unit type table (0x5D15A0)
+    RGE_Master_Static_Object** masters_74; // +0x74 unit type table (0x5D15A0)
     ScoreObjList5C30C0* objects;  // +0x78
     char pad_7c[0x84 - 0x7c];
     RGE_Victory_Conditions* score;      // +0x84

@@ -44,7 +44,7 @@ C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(int a1)
     slots_1068[2] = -1;
     slots_1068[3] = -1;
     slots_1068[4] = -1;
-    ((C_vt623E5C*)this)->Reset_4CE130();
+    ((RGE_Scenario*)this)->Reset_4CE130();
     flag_0c = 1;
     field_19f0 = 0;
     for (int i = 0; i < 16; i++)
@@ -58,7 +58,7 @@ C_vt623E5C_4CD4D0::C_vt623E5C_4CD4D0(int a1)
 
 #include "ui/C_vt623E5C.hpp"
 MATCH_FUNC(0x4CD5A0)
-C_vt623E5C* C_vt623E5C::D_4CD5A0(int flags)
+RGE_Scenario* RGE_Scenario::D_4CD5A0(int flags)
 {
     (this)->Dtor_4CE010();
     if (flags & 1)
@@ -137,7 +137,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
     short len;
     int i;
     owner_08 = owner;
-    ((C_vt623E5C*)this)->Reset_4CE130();
+    ((RGE_Scenario*)this)->Reset_4CE130();
     sub_4BE980(fd, &ver_18ec, 4);
     if (ver_18ec > 1.13f)
         for (i = 0; i < 16; i++)
@@ -392,7 +392,7 @@ C_vt623E5C_4CD5C0::C_vt623E5C_4CD5C0(int fd, int owner)
 extern void* __cdecl sub_5F8F60(int n);
 #pragma intrinsic(memset, strcpy)
 MATCH_FUNC(0x4CE130)
-void C_vt623E5C::Reset_4CE130()
+void RGE_Scenario::Reset_4CE130()
 {
     char str1[0x20];
     char str2[0x20];
@@ -441,7 +441,7 @@ void C_vt623E5C::Reset_4CE130()
 // strings (+0x1054..+0x1064 when set, +0x1050 always), destroy and free the
 // +0x19F0 object, then the six 16-entry string tables.
 MATCH_FUNC(0x4CE010)
-void C_vt623E5C::Dtor_4CE010()
+void RGE_Scenario::Dtor_4CE010()
 {
     vtbl_00 = ADDR(0x623e5c);
     if (sub_04) {
@@ -496,7 +496,7 @@ extern "C" int __cdecl sub_5FDA2B(int fh);
 extern void* __cdecl sub_5F8FF0(unsigned int n, int size);
 #include "sim/C_vt62C1E0.hpp"   // game object g_6645c4
 MATCH_FUNC(0x4CEDF0)
-void C_vt623E5C::Save_4CEDF0(int fd)
+void RGE_Scenario::Save_4CEDF0(int fd)
 {
     int len;
     int i;

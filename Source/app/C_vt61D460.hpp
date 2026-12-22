@@ -46,14 +46,15 @@ public:
     W61D460* world_f0;            // +0xF0
 };
 
-class C_vt61D460 : public C_vt61D608 {
+// vtable 0x61D460 (was C_vt61D460)
+class DiplomacyAIModule : public AIModule {
 public:
     T61D460Player* player_f0;     // +0xF0
     int field_f4[10];             // +0xF4
     int field_11c[10];            // +0x11C
     unsigned char field_144[10];  // +0x144
 
-    C_vt61D460* Init_40CA70(int a1, int a2);
+    DiplomacyAIModule* Init_40CA70(int a1, int a2);
     void Dtor_40CBA0();
     int Save_40CC70(int fd);
     int M_40CFE0();
@@ -69,5 +70,5 @@ public:
     int M_40CBD0(int a1);
     void Add_40CD50(int p, int kind, int d);
     int Set_40CFB0(int index, unsigned char value);   // 0x40CFB0 +0x144[index] for a valid player
-    C_vt61D460* D_40CAD0(int flags);   // 0x40CAD0 scalar deleting dtor (slot 0)
+    DiplomacyAIModule* D_40CAD0(int flags);   // 0x40CAD0 scalar deleting dtor (slot 0)
 };

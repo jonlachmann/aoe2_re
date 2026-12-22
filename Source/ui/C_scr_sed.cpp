@@ -2654,7 +2654,7 @@ void TRIBE_Screen_Sed::M_509F70(int player)
 // diff lines). Tried (sel + tbl), tbl[sel], n * rand(), m assigned in the
 // condition, no m at all, permute.py (6x60, no gain).
 #include "ui/C_vt621200.hpp"   // folded: T50A060Master
-struct T50A060Unit { char pad_00[0x18]; C_vt621200* master_18; };
+struct T50A060Unit { char pad_00[0x18]; RGE_Master_Static_Object* master_18; };
 #ifndef MATCHED_NATIVE
 // WIP: 20 instructions differ (was 35; permute: field pointer masterp = &u->master_18). Left: remaining selection/id-path register diff.
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 20 (baseline), no drop.
@@ -2688,9 +2688,9 @@ void TRIBE_Screen_Sed::M_50A060(short sel)
                 T50A060Unit* u = ((T50A060Unit**)p->masters_74)[id];
                 if (u && u->master_18 && (u->master_18->fly_mode_70 & 4))
                 {
-                    C_vt621200** masterp = &u->master_18;
+                    RGE_Master_Static_Object** masterp = &u->master_18;
                     short n;
-                    C_vt621200* m = (*masterp);
+                    RGE_Master_Static_Object* m = (*masterp);
                     if (u->master_18->foundation_a_60 == 1)
                     {
                         n = (*masterp)->border_terrain_b_5E;
@@ -6539,7 +6539,7 @@ int TRIBE_Screen_Sed::SetCiv_5145C0(int player, int civ)
                     RGE_Static_Object* o = p->objs_78->items_4[i];
                     int id = o->master_08->id_10;
                     int facing;
-                    o->master_08 = (C_vt621200*)p->units_74[id];
+                    o->master_08 = (RGE_Master_Static_Object*)p->units_74[id];
                     facing = o->facet_35;
                     o->SetGraphic_52A380(p->units_74[id]->graphic_18);
                     o->SetFacing_52C200(facing);
@@ -6630,7 +6630,7 @@ int TRIBE_Screen_Sed::SetAge_514730(int player, int age)
                     RGE_Static_Object* o = p->objs_78->items_4[i];
                     int id = o->master_08->id_10;
                     int facing;
-                    o->master_08 = (C_vt621200*)p->units_74[id];
+                    o->master_08 = (RGE_Master_Static_Object*)p->units_74[id];
                     facing = o->facet_35;
                     o->SetGraphic_52A380(p->units_74[id]->graphic_18);
                     o->SetFacing_52C200(facing);

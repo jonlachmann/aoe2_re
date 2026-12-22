@@ -5,7 +5,7 @@
 
 #include "ui/C_vt621200.hpp"
 
-class C_cluster_473C10 : public C_vt621200 {
+class C_cluster_473C10 : public RGE_Master_Static_Object {
 public:
     char body_[200];  // +0x0
     int Copy_597BB0(void *);

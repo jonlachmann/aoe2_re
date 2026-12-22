@@ -264,7 +264,7 @@ void RGE_Map::Dtor_47BC70()
         sub_5F90B0(pairs_8edc);
     if (ext_8ed8)
         sub_5F90B0(ext_8ed8);
-    C_cluster_49B030* ob = *(C_cluster_49B030**)((char*)this + 0x8ee0);
+    RGE_Object_Manager* ob = *(RGE_Object_Manager**)((char*)this + 0x8ee0);
     if (ob) {
         ob->Dtor_49B030();
         sub_5F90B0(ob);

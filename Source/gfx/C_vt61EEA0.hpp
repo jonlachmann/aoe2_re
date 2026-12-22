@@ -9,7 +9,8 @@
 #include "ui/C_pnl_btn.hpp"
 #include "ui/C_pnl_scbr.hpp"
 
-class C_vt61EEA0 : public TEasy_Panel {
+// vtable 0x61EEA0 (was C_vt61EEA0)
+class TRIBE_Dialog_Config : public TEasy_Panel {
 public:
     char pad_484[0x800 - 0x484];
     int field_800;                // +0x800 opened from the main menu
@@ -42,6 +43,6 @@ public:
     int sound_8e8;                // +0x8E8 current sound volume
     int music_8ec;                // +0x8EC current music volume
 
-    C_vt61EEA0* D_448940(int flags);
+    TRIBE_Dialog_Config* D_448940(int flags);
     int Notify_448B70(TPanel* who, int code, int a3, int a4);   // slot +0xC4
 };

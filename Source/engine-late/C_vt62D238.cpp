@@ -553,7 +553,7 @@ public:
 };
 class TWorldSpriteNew {
 public:
-    TWorldSpriteNew(int fd, RGE_Sound** sounds, C_vt61E15C** colors); // 0x525080
+    TWorldSpriteNew(int fd, RGE_Sound** sounds, RGE_Color_Table** colors); // 0x525080
     TWorldSpriteNew(short id);                   // 0x525010
     TWorldSpriteNew(void* f, short id, RGE_Sound** sounds); // 0x525300
     char pad_00[0x78];                        // sizeof == 0x78
@@ -667,11 +667,11 @@ char RGE_Game_World::LoadColorsText_5E3470(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &color_count_78, &n) != -1) {
-            colors_7c = (C_vt61E15C**)calloc_5F8FF0(color_count_78, 4);
+            colors_7c = (RGE_Color_Table**)calloc_5F8FF0(color_count_78, 4);
             for (short i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    colors_7c[id] = (C_vt61E15C*)new TWorldColor(f, id);
+                    colors_7c[id] = (RGE_Color_Table*)new TWorldColor(f, id);
             }
         } else {
             color_count_78 = 0;
@@ -691,16 +691,16 @@ char RGE_Game_World::LoadSpritesText_5E35B0(char* name)
     if (f) {
         short n;
         if (fscanf_5FE1FC(f, "%hd %hd", &sprite_count_40, &n) != -1) {
-            sprites_44 = (C_cluster_525610**)calloc_5F8FF0(sprite_count_40, 4);
+            sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, 4);
             short i;
             for (i = 0; i < n; i++) {
                 short id;
                 if (fscanf_5FE1FC(f, "%hd", &id) != -1)
-                    sprites_44[id] = (C_cluster_525610*)new TWorldSpriteNew(f, id, sounds_3c);
+                    sprites_44[id] = (RGE_Sprite*)new TWorldSpriteNew(f, id, sounds_3c);
             }
             for (short j = 0; j < n; j++)
                 if (sprites_44[j] == 0)
-                    sprites_44[j] = (C_cluster_525610*)new TWorldSpriteNew(j);
+                    sprites_44[j] = (RGE_Sprite*)new TWorldSpriteNew(j);
         } else {
             sprite_count_40 = 0;
             sprites_44 = 0;
@@ -747,8 +747,8 @@ class T58A130 {
 public:
     T58A130();                                // 0x58A130
     virtual void v00();
-    void Load_58A160(int fd, C_cluster_525610** sprites, RGE_Sound** sounds);
-    void LoadText_58A200(void* f, C_cluster_525610** sprites, RGE_Sound** sounds);
+    void Load_58A160(int fd, RGE_Sprite** sprites, RGE_Sound** sounds);
+    void LoadText_58A200(void* f, RGE_Sprite** sprites, RGE_Sound** sounds);
     void Save_58A2B0(int fd);
     char pad_04[0x8];                         // sizeof == 0xC
 };
@@ -940,9 +940,9 @@ void RGE_Game_World::LoadColors_5E3FD0(int fd)
     rge_read_4BE980(fd, &color_count_78, 2);
     if (color_count_78 > 0)
     {
-        colors_7c = (C_vt61E15C**)calloc_5F8FF0(color_count_78, 4);
+        colors_7c = (RGE_Color_Table**)calloc_5F8FF0(color_count_78, 4);
         for (int i = 0; i < color_count_78; i++)
-            colors_7c[i] = (C_vt61E15C*)new TWorldColor(fd);
+            colors_7c[i] = (RGE_Color_Table*)new TWorldColor(fd);
     }
 }
 
@@ -963,12 +963,12 @@ void RGE_Game_World::LoadSprites_5E4110(int fd)
 {
     int i;
     rge_read_4BE980(fd, &sprite_count_40, 2);
-    sprites_44 = (C_cluster_525610**)calloc_5F8FF0(sprite_count_40, 4);
+    sprites_44 = (RGE_Sprite**)calloc_5F8FF0(sprite_count_40, 4);
     rge_read_4BE980(fd, sprites_44, sprite_count_40 * 4);
     for (i = 0; i < sprite_count_40; i++)
     {
         if (sprites_44[i])
-            sprites_44[i] = (C_cluster_525610*)new TWorldSpriteNew(fd, sounds_3c, colors_7c);
+            sprites_44[i] = (RGE_Sprite*)new TWorldSpriteNew(fd, sounds_3c, colors_7c);
     }
     for (i = 0; i < sprite_count_40; i++)
     {
@@ -2515,7 +2515,7 @@ struct T5E7330Link { int field_0; int id_4; };
 struct T5E7330Obj {
     char pad_00[4];
     int id_4;                    // +0x04
-    C_vt621200* master_8;     // +0x08
+    RGE_Master_Static_Object* master_8;     // +0x08
     char pad_0c[4];
     int attr_arg_10;             // +0x10
     char pad_14[4];
@@ -2592,7 +2592,7 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
         num = l->count_8;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
-            C_vt621200* m = o->master_8;
+            RGE_Master_Static_Object* m = o->master_8;
             if (m->type_04 != 0x19 && (m->type_04 != 0x50 || o->placed_1c4 == 0)) {
                 short attr;
                 int none;
@@ -2623,7 +2623,7 @@ void RGE_Game_World::Save_5E7330(int fd, char* name)
         num = l->count_8;
         for (k = 0; k < num; k++) {
             T5E7330Obj* o = items[k];
-            C_vt621200* m = o->master_8;
+            RGE_Master_Static_Object* m = o->master_8;
             if (m->type_04 != 0x19 && (m->type_04 != 0x50 || o->placed_1c4 == 0)) {
                 short attr;
                 int none;
@@ -3908,7 +3908,7 @@ void RGE_Game_World::NextPlayer_5EA1F0(int id)
 struct TWorldTileObj {
     int field_0;
     int id_4;                                 // +0x04
-    C_vt621200* master_8;               // +0x08
+    RGE_Master_Static_Object* master_8;               // +0x08
     RGE_Player* owner_c;                   // +0x0C
 };
 struct TWorldTile {                           // 0x1C bytes
@@ -3925,7 +3925,7 @@ struct TWorldTile {                           // 0x1C bytes
 struct S599Obj {
     char pad_00[4];
     int id_4;
-    C_vt621200* type_8;                         // +0x08
+    RGE_Master_Static_Object* type_8;                         // +0x08
 };
 // WIP (25 diff lines, was 195): tiles indexed as c0[row] / rr[col1][row];
 // only the prologue registers differ: the original keeps col in esi and row1

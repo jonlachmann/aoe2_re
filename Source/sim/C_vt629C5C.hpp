@@ -11,7 +11,7 @@
 #include "app/C_vt61CE24.hpp"
 #include "sim/C_vt629C38.hpp"
 
-typedef C_vt629C38 T629C5CGroup;
+typedef TacticalAIGroup T629C5CGroup;
 
 class C_vt629C5C_Ratio {
 public:

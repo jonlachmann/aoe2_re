@@ -7,7 +7,8 @@
 #include "ui/C_vt622060.hpp"
 
 // panel_ez screen base (0x6225E0): own fields from +0x7E4 (see C_vt6225E0.cpp).
-class C_vt6225E0 : public TEasy_Panel {
+// vtable 0x6225E0 (was C_vt6225E0)
+class TDialogPanel : public TEasy_Panel {
 public:
     char pad_484[0x7e4 - 0x484];
     int field_7e4;                // +0x7E4
@@ -18,7 +19,7 @@ public:
     int field_7f8;                // +0x7F8 (default 11)
     int field_7fc;                // +0x7FC
 
-    C_vt6225E0* D_4B0F80(int flags);   // 0x4B0F80 scalar deleting dtor (slot 0)
+    TDialogPanel* D_4B0F80(int flags);   // 0x4B0F80 scalar deleting dtor (slot 0)
     int Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
                      char* pic, int picId, int a7);    // slot +0x160
     int Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,

@@ -6,7 +6,7 @@
 
 #include "Function.hpp"
 
-class C_cluster_49F630;
+class TPanelSystem;
 
 extern "C" __declspec(dllimport) int __stdcall SendMessageA(void* hwnd, unsigned msg, int wp, int lp);
 class T5BB_Cfg { public: void Receive_433ED0(); };
@@ -53,6 +53,6 @@ class T5B4B10Obj;
 extern T5B4B10Obj* g_75ff3c;
 extern unsigned int g_75ff50;
 #define GAME_5BB ((T5BB_Game*)g_664520)
-#define PANELS_5BB ((C_cluster_49F630*)ADDR(0x66ea48))
+#define PANELS_5BB ((TPanelSystem*)ADDR(0x66ea48))
 #define MENU_5BB ((T5BB_Menu*)comm_1B0)
 #define SCENE_5BB ((T5BB_Scene*)world_41C)

@@ -72,9 +72,9 @@ void C_cluster_524360::Grow_5243D0()
 // `count` seconds ahead (count < 0: the sprite's own duration; flag 4 sprites
 // get a random start offset). Real-time (0x20) entries never expire.
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-static inline float SpritePeriod(C_cluster_525610* s) { return s->field_68; }
+static inline float SpritePeriod(RGE_Sprite* s) { return s->field_68; }
 MATCH_FUNC(0x524420)
-T524Node* C_cluster_524360::Add_524420(C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
+T524Node* C_cluster_524360::Add_524420(RGE_Sprite* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6)
 {
 #ifndef MATCHED_NATIVE
     if (x < 0.0f)
@@ -162,7 +162,7 @@ T524Node* C_cluster_524360::AddId_524690(int id, float x, float y, int a3, int a
 {
 #ifndef MATCHED_NATIVE
     if (world_100 && id < world_100->sprite_count_40 && id >= 0) {
-        C_cluster_525610* s = world_100->sprites_44[id];
+        RGE_Sprite* s = world_100->sprites_44[id];
         if (s)
             return Add_524420(s, x, y, a3, a4, flags, a6);
     }

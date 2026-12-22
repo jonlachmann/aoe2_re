@@ -19,7 +19,8 @@ public:
 
 // AI module base (vtable 0x61D608, "Diplomacy AI" etc. derive from it): the
 // named subobject sits at +0x04; +0x4C player id, +0x50 log name.
-class C_vt61D608 {
+// vtable 0x61D608 (was C_vt61D608)
+class AIModule {
 public:
     void* vtbl_00;                // +0x00
     C_vt61D604 named_04;          // +0x04
@@ -36,11 +37,11 @@ public:
     int field_e8;                 // +0xE8
     int field_ec;                 // +0xEC
 
-    C_vt61D608* Init_411450(char* name, int id, int player, int a4);
+    AIModule* Init_411450(char* name, int id, int player, int a4);
     int M_4111C0(int a1);
     void Dtor_4114F0();
     void SetName_411540(int player, char* name);
     void SetLog_4115A0(int a1);
-    static void __cdecl Log_411630(C_vt61D608* m, char* fmt, ...);
-    C_vt61D608* D_411430(int flags);   // 0x411430 scalar deleting dtor (slot 0)
+    static void __cdecl Log_411630(AIModule* m, char* fmt, ...);
+    AIModule* D_411430(int flags);   // 0x411430 scalar deleting dtor (slot 0)
 };

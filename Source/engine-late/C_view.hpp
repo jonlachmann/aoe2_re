@@ -149,7 +149,7 @@ struct ViewObject {
     char pad_00[4];
     int id_04;                    // +0x04
 
-    C_vt621200* f8;           // +0x08
+    RGE_Master_Static_Object* f8;           // +0x08
     ViewWorld* owner_0c;          // +0x0C owning player
     char pad_10[0x28 - 0x10];
     short f28;                    // +0x28 screen offset x (0x5DA460)

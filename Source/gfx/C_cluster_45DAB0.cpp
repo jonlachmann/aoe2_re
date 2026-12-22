@@ -12,7 +12,7 @@ class TrkObj45DB {
 public:
     int pad_00;
     int id_04;
-    C_vt621200* type_08;
+    RGE_Master_Static_Object* type_08;
     RGE_Player* player_0c;
     char pad_10[0x38 - 0x10];
     float x_38;

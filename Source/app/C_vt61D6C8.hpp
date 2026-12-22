@@ -7,9 +7,10 @@
 #include "Function.hpp"
 #include "app/C_vt61D604.hpp"
 
-class C_vt61D6C8 : public C_vt61D608 {
+// vtable 0x61D6C8 (was C_vt61D6C8)
+class StrategyAIModule : public AIModule {
 public:
-    C_vt61D6C8* Init_411980(int a4, int player);   // 0x411980 ctor
+    StrategyAIModule* Init_411980(int a4, int player);   // 0x411980 ctor
     void M_4119D0();
-    C_vt61D6C8* D_4119B0(int flags);   // 0x4119B0 scalar deleting dtor (slot 0)
+    StrategyAIModule* D_4119B0(int flags);   // 0x4119B0 scalar deleting dtor (slot 0)
 };

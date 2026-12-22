@@ -21,7 +21,7 @@ public:
 #undef V62A7F0
     virtual int Busy_D8();        // +0xD8
     int f04;                      // +0x04
-    C_vt621200* type_08;         // +0x08
+    RGE_Master_Static_Object* type_08;         // +0x08
 };
 
 

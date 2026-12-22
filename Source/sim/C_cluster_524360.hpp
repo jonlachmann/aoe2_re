@@ -21,7 +21,7 @@ struct T524Node {
     float x_1c;                   // +0x1C map position
     float y_20;                   // +0x20
     int field_24;                 // +0x24
-    class C_cluster_525610* sprite_28; // +0x28 sprite record (sounds)
+    class RGE_Sprite* sprite_28; // +0x28 sprite record (sounds)
     T524Owner* owner_2c;          // +0x2C owner (chain at its +0x18)
     T524Node* link_30;            // +0x30 next on the live/free list
     T524Node* prev_34;            // +0x34 previous on the live list
@@ -51,7 +51,7 @@ public:
     C_cluster_524360* Init_524360(RGE_Game_World* w);
     void FreeBlocks_5243A0();
     void Grow_5243D0();           // 0x5243D0 add 100 free nodes
-    T524Node* Add_524420(class C_cluster_525610* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6);
+    T524Node* Add_524420(class RGE_Sprite* sprite, float x, float y, int a3, int a4, unsigned char flags, int a6);
     T524Node* AddId_524690(int id, float x, float y, int a3, int a4, unsigned char flags, int a6);
     void Place_524C10(T524Node* n); // 0x524C10 screen offset / owner chain
     void Remove_5246F0(T524Node* n);

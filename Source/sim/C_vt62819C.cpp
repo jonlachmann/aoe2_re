@@ -629,7 +629,7 @@ int TRIBE_Action_Build::Set_53E700(RGE_Action_Object* t, float x, float y, float
 class T53E790Obj {
 public:
     char pad_00[8];
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
     char pad_0c[0x194 - 0x0c];
     unsigned char b194;           // +0x194
     char pad_195[0x1c4 - 0x195];

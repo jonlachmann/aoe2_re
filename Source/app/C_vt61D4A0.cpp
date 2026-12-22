@@ -4,7 +4,7 @@
 #include <string.h>
 
 MATCH_FUNC(0x40D370)
-C_vt61D4A0* C_vt61D4A0::Init_40D370(int a1, int a2)
+EmotionalAIModule* EmotionalAIModule::Init_40D370(int a1, int a2)
 {
     this->Init_411450((char*)ADDR(0x64d344), 0x3ec, a2, a1);
     this->player_f0 = 0;
@@ -22,7 +22,7 @@ C_vt61D4A0* C_vt61D4A0::Init_40D370(int a1, int a2)
 
 extern void __cdecl sub_5F90B0(void* p);
 MATCH_FUNC(0x40D4B0)
-C_vt61D4A0* C_vt61D4A0::D_40D4B0(int flags)
+EmotionalAIModule* EmotionalAIModule::D_40D4B0(int flags)
 {
     Dtor_40D640();
     if (flags & 1)
@@ -67,7 +67,7 @@ T_40D4D0::T_40D4D0(int player, int fd) : B40D4D0((char*)0x64d344, 0x3ec, player,
 // 0x40D640 — destructor body: vtable 0x61D4A0, drop the player, then the AI
 // module base destructor 0x4114F0.
 MATCH_FUNC(0x40D640)
-void C_vt61D4A0::Dtor_40D640()
+void EmotionalAIModule::Dtor_40D640()
 {
     this->vtbl_00 = (void*)0x61d4a0;
     this->player_f0 = 0;
@@ -77,7 +77,7 @@ void C_vt61D4A0::Dtor_40D640()
 // 0x40D660 — slot +0x3C: write the six emotion levels.
 extern void __cdecl sub_4BEBD0(int fd, void* p, int n);
 MATCH_FUNC(0x40D660)
-int C_vt61D4A0::Save_40D660(int fd)
+int EmotionalAIModule::Save_40D660(int fd)
 {
     for (int i = 0; i < 6; i++)
         sub_4BEBD0(fd, &this->level_f4[i], 4);
@@ -85,7 +85,7 @@ int C_vt61D4A0::Save_40D660(int fd)
 }
 
 MATCH_FUNC(0x40D690)
-void C_vt61D4A0::SetPersonality_40D690(int kind)
+void EmotionalAIModule::SetPersonality_40D690(int kind)
 {
     switch (kind)
     {

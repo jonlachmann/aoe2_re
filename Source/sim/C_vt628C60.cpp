@@ -183,7 +183,7 @@ public:
     virtual void b89(); virtual void b90(); virtual void b91();
     virtual void Sound_170(int a1, int a2, int a3, int a4, int a5, int a6); // +0x170
     int id_04;                    // +0x04
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
     T547470Player* owner_0c;      // +0x0C
     char pad_10[0x48 - 0x10];
     unsigned char state_48;       // +0x48

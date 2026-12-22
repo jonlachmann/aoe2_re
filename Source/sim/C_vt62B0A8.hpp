@@ -40,7 +40,7 @@ public:
     unsigned char f20e[6];           // +0x20e
 
     int Copy_596320(TRIBE_Master_Building_Object* src);
-    int Load_596480(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
+    int Load_596480(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     void Init_596A60();
     int Read_596720(void* f, int a2, int a3, int a4);
     int Load_5968C0(int fd, void** tbl, int a3, int a4);

@@ -12,7 +12,7 @@
 #include "ui/T51E7F0Entry.hpp"
 
 // vtable 0x6203EC (was C_vt6203EC)
-class TRIBE_Dialog_Vote : public C_vt6225E0 {
+class TRIBE_Dialog_Vote : public TDialogPanel {
 public:
     void* child_800;              // +0x800 child slot destroyed by 0x45C8B0
     void* child_804;              // +0x804

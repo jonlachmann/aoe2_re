@@ -30,13 +30,13 @@ T_419FA0::T_419FA0(int a1, int a2, int a3, int a4, int a5, int a6)
 #endif
 
 MATCH_FUNC(0x41A030)
-void C_vt61DA40::M_41A030(int a, int b, int c, int d)
+void RGE_Animated_Object::M_41A030(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
 }
 
 MATCH_FUNC(0x41A040)
-int __stdcall C_vt61DA40::M_41A040(int a1, int a2, int a3, int a4, int* out)
+int __stdcall RGE_Animated_Object::M_41A040(int a1, int a2, int a3, int a4, int* out)
 {
     (void)a1; (void)a2; (void)a3; (void)a4;
     *out = 0;
@@ -44,21 +44,21 @@ int __stdcall C_vt61DA40::M_41A040(int a1, int a2, int a3, int a4, int* out)
 }
 
 MATCH_FUNC(0x41A050)
-bool C_vt61DA40::M_41A050(int a, int b, int c, int d)
+bool RGE_Animated_Object::M_41A050(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return false;
 }
 
 MATCH_FUNC(0x41A060)
-int C_vt61DA40::Get_41A060(int a, int b, int c, int d)
+int RGE_Animated_Object::Get_41A060(int a, int b, int c, int d)
 {
     (void)a; (void)b; (void)c; (void)d;
     return ((int)this->field_08);
 }
 
 MATCH_FUNC(0x41A070)
-int C_vt61DA40::M_41A070(int a, int b, int c, int d, int e, int f, int g,
+int RGE_Animated_Object::M_41A070(int a, int b, int c, int d, int e, int f, int g,
                          int h, int i)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g;
@@ -67,7 +67,7 @@ int C_vt61DA40::M_41A070(int a, int b, int c, int d, int e, int f, int g,
 }
 
 MATCH_FUNC(0x41A080)
-int C_vt61DA40::M_41A080(int a, int b, int c, int d, int e, int f, int g,
+int RGE_Animated_Object::M_41A080(int a, int b, int c, int d, int e, int f, int g,
                          int h, int i, int j, int k, int l)
 {
     (void)a; (void)b; (void)c; (void)d; (void)e; (void)f; (void)g;
@@ -76,27 +76,27 @@ int C_vt61DA40::M_41A080(int a, int b, int c, int d, int e, int f, int g,
 }
 
 MATCH_FUNC(0x41A090)
-float C_vt61DA40::Get_41A090(int a, int b, int c)
+float RGE_Animated_Object::Get_41A090(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
     return g_61dd2c;
 }
 
 MATCH_FUNC(0x41A0B0)
-int C_vt61DA40::M_41A0B0()
+int RGE_Animated_Object::M_41A0B0()
 {
     return 0x7fffffff;
 }
 
 MATCH_FUNC(0x41A0C0)
-int C_vt61DA40::M_41A0C0(int a, int b, int c)
+int RGE_Animated_Object::M_41A0C0(int a, int b, int c)
 {
     (void)a; (void)b; (void)c;
     return -1;
 }
 
 MATCH_FUNC(0x41A0D0)
-S41A0D0Triple C_vt61DA40::M_41A0D0(int a2, int a3)
+S41A0D0Triple RGE_Animated_Object::M_41A0D0(int a2, int a3)
 {
     (void)a2;
     (void)a3;
@@ -105,7 +105,7 @@ S41A0D0Triple C_vt61DA40::M_41A0D0(int a2, int a3)
 }
 
 MATCH_FUNC(0x41A110)
-S41A0D0Triple C_vt61DA40::M_41A110()
+S41A0D0Triple RGE_Animated_Object::M_41A110()
 {
     S41A0D0Triple t(0.0f, 0.0f, 0.0f);
     return t;
@@ -128,7 +128,7 @@ T_41A160::T_41A160(int fd, int a2, int a3)
 // 0x41A1D0 — copy-ctor style init: base 0x526B00(a1..a5), clear +0xA4, then
 // 0x52C190(0).
 MATCH_FUNC(0x41A1D0)
-void C_vt61DA40::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
+void RGE_Animated_Object::Init_41A1D0(int a1, int a2, int a3, int a4, int a5)
 {
     Reinit_526B00(a1, a2, a3, a4, a5);
     field_a4 = 0;
@@ -147,7 +147,7 @@ struct C_vt61DA40_InitUnit { char pad_00[0x18]; int field_18; };
 #undef V41A210_S8
 
 MATCH_FUNC(0x41A210)
-int C_vt61DA40::Init_41A210(int a1, int a2, int a3, int a4, int a5)
+int RGE_Animated_Object::Init_41A210(int a1, int a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE   // calls out; keeps the TU probe-linkable
     Init_526E10(a1, a2, a3, a4, a5);
@@ -167,7 +167,7 @@ int C_vt61DA40::Init_41A210(int a1, int a2, int a3, int a4, int a5)
 // 0x41A280 — load: base 0x526FD0(fd, a2), object kind 0x14, then +0xA4.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x41A280)
-int C_vt61DA40::Load_41A280(int fd, int a2)
+int RGE_Animated_Object::Load_41A280(int fd, int a2)
 {
     Load_526FD0(fd, a2);
     field_4e = 0x14;
@@ -210,7 +210,7 @@ public:
 };
 
 MATCH_FUNC(0x41A2C0)
-unsigned char C_vt61DA40::Update_41A2C0()
+unsigned char RGE_Animated_Object::Update_41A2C0()
 {
 #ifndef MATCHED_NATIVE
     unsigned char r = Update_529640();
@@ -248,7 +248,7 @@ unsigned char C_vt61DA40::Update_41A2C0()
 
 // 0x41A3F0 — vtable +0xCC: forward to the base slot body 0x52B400.
 MATCH_FUNC(0x41A3F0)
-void C_vt61DA40::M_41A3F0(int a, int b, int c)
+void RGE_Animated_Object::M_41A3F0(int a, int b, int c)
 {
 #ifndef MATCHED_NATIVE
     AddWorker_52B400(a, b, c);
@@ -259,7 +259,7 @@ void C_vt61DA40::M_41A3F0(int a, int b, int c)
 extern void __cdecl sub_5F90B0(void* p);
 #include "app/C_cluster_41A150.hpp"
 MATCH_FUNC(0x45D0F0)
-C_vt61DA40* C_vt61DA40::D_45D0F0(int flags)
+RGE_Animated_Object* RGE_Animated_Object::D_45D0F0(int flags)
 {
     ((C_cluster_41A150*)this)->M_41A150();
     if (flags & 1)
@@ -269,13 +269,13 @@ C_vt61DA40* C_vt61DA40::D_45D0F0(int flags)
 #endif
 
 MATCH_FUNC(0x474810)
-float C_vt61DA40::Get_474810()
+float RGE_Animated_Object::Get_474810()
 {
     return g_61dd2c;
 }
 
 MATCH_FUNC(0x52C430)
-S41A0D0Triple C_vt61DA40::Copy_52C430()
+S41A0D0Triple RGE_Animated_Object::Copy_52C430()
 {
     S41A0D0Triple t(field_38, field_40, field_3C);
     return t;
@@ -285,7 +285,7 @@ S41A0D0Triple C_vt61DA40::Copy_52C430()
 // angle to the (1,0,1) diagonal, quantise it to the sprite's facing count
 // (at least 8; mirrored when the cross product points down) and set it.
 MATCH_FUNC(0x52C470)
-void C_vt61DA40::Face_52C470(const V3_52C470& dir, int unused)
+void RGE_Animated_Object::Face_52C470(const V3_52C470& dir, int unused)
 {
 #ifndef MATCHED_NATIVE   // calls out (acos, Cross, SetFacing); keeps the TU probe-linkable
     V3_52C470 v = dir;
@@ -321,13 +321,13 @@ void C_vt61DA40::Face_52C470(const V3_52C470& dir, int unused)
 }
 
 MATCH_FUNC(0x52C610)
-float C_vt61DA40::Get_52C610()
+float RGE_Animated_Object::Get_52C610()
 {
     return *(float*)((char*)field_08 + 0x2c);
 }
 
 MATCH_FUNC(0x547EE0)
-bool C_vt61DA40::M_547EE0()
+bool RGE_Animated_Object::M_547EE0()
 {
     return false;
 }

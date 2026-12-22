@@ -6,5 +6,5 @@
 
 class TMasterLoad70_597A40 : public TMasterLoad50_474D90 {
 public:
-    void Ctor70_597A40(int, class C_cluster_525610**, class RGE_Sound**, int);
+    void Ctor70_597A40(int, class RGE_Sprite**, class RGE_Sound**, int);
 };

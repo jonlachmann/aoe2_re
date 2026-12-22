@@ -60,7 +60,7 @@ int T5502B0List::BindUnit_550380(T5502B0Unit* u, int key)
                 }
             }
             ((T5502B0Stats*)ai_5c0->stats_40e4)->Dropsite_582B90(r);
-            ((C_vt61D328*)this)->Remove_40B3B0((N40B3B0*)n);
+            ((BuildAIModule*)this)->Remove_40B3B0((N40B3B0*)n);
             done = 1;
         } else
             n = n->next_6c;
@@ -87,7 +87,7 @@ int T5502B0List::RemoveNode_550560(int key)
             }
             if (n->Type_48F970() == 0x114)
                 ai_5c0->f4e18 = 0;
-            ((C_vt61D328*)this)->Remove_40B3B0((N40B3B0*)n);
+            ((BuildAIModule*)this)->Remove_40B3B0((N40B3B0*)n);
             done = 1;
         } else
             n = n->next_6c;

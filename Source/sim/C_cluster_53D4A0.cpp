@@ -23,7 +23,7 @@ class T53Unit;
 class T53List;
 #include "engine-late/C_visgrid.hpp"
 class RGE_Game_World;
-class C_vt621200;
+class RGE_Master_Static_Object;
 
 // Object at arg1: a vtable-bearing unit record.
 #define V53(n) virtual void s##n##_();
@@ -50,7 +50,7 @@ public:
     virtual void s44_();                 // +0xB0
 
     int id_4;                     // +0x04
-    C_vt621200* type_8;              // +0x08 type record
+    RGE_Master_Static_Object* type_8;              // +0x08 type record
     TRIBE_Player* owner_c;              // +0x0C player
     char pad_10[0x38 - 0x10];
     float f38;                    // +0x38

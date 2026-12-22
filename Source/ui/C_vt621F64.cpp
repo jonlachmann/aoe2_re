@@ -28,7 +28,7 @@ extern "C" __declspec(dllimport) int __stdcall DeleteObject(void* obj);
 
 // 0x49F4E0 — vtable constructor clearing the four ten-entry record arrays.
 MATCH_FUNC(0x49F4E0)
-C_cluster_49F630* C_cluster_49F630::Init_49F4E0()
+TPanelSystem* TPanelSystem::Init_49F4E0()
 {
     field_ac4 = 1;
     field_ad4 = 1;
@@ -59,7 +59,7 @@ C_cluster_49F630* C_cluster_49F630::Init_49F4E0()
 // list head, release every cached palette. The original clears +0xA98 (slot 0)
 // on every pass, not the slot's own id.
 MATCH_FUNC(0x49F570)
-void C_cluster_49F630::Destroy_49F570()
+void TPanelSystem::Destroy_49F570()
 {
     *(void**)this = &g_vt_621F64f;
     M_4A0040();
@@ -88,7 +88,7 @@ void C_cluster_49F630::Destroy_49F570()
 
 // 0x49F9F0 — allocate the +0x14 pool and the two +0xADC/+0xAE0 node pools.
 MATCH_FUNC(0x49F9F0)
-int C_cluster_49F630::AllocList_49F9F0()
+int TPanelSystem::AllocList_49F9F0()
 {
     head_14 = (S49FA50Node*)sub_5F8FF0(1, 0xc);
     if (!head_14)
@@ -120,7 +120,7 @@ extern void* __cdecl sub_4461F0(char* name, int id, int flag);
 // load of the same palette. part[] is 10 entries: the original frame has the
 // extra 4 bytes. Matches only after other functions in this TU (VC6 file state).
 MATCH_FUNC(0x49FB60)
-int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
+int TPanelSystem::GetPalette_49FB60(char* name, int id, int flag)
 {
     PaletteEntry part[10];
     char path[260];
@@ -181,7 +181,7 @@ int C_cluster_49F630::GetPalette_49FB60(char* name, int id, int flag)
 
 // 0x49FED0 — lazy load of the 0x64 record from the global 0x6645C4 object.
 MATCH_FUNC(0x49FED0)
-void C_cluster_49F630::M_49FED0()
+void TPanelSystem::M_49FED0()
 {
     if (field_acc != 0)
         return;
@@ -194,7 +194,7 @@ void C_cluster_49F630::M_49FED0()
 
 // 0x49FE00 — drop one reference from the indexed +0x20/+0xA70 record pair.
 MATCH_FUNC(0x49FE00)
-void C_cluster_49F630::ReleasePalette_49FE00(int a1)
+void TPanelSystem::ReleasePalette_49FE00(int a1)
 {
     for (int i = 0; i < 10; i++) {
         if (palettes_20[i] == a1) {

@@ -70,7 +70,7 @@ public:
     void Other_4b11a0();
 };
 MATCH_FUNC(0x4B0F80)
-C_vt6225E0* C_vt6225E0::D_4B0F80(int flags)
+TDialogPanel* TDialogPanel::D_4B0F80(int flags)
 {
     ((Td4b11a0*)this)->Other_4b11a0();
     if (flags & 1)
@@ -84,7 +84,7 @@ C_vt6225E0* C_vt6225E0::D_4B0F80(int flags)
 // +0x7E8) and become the system's +0x0C panel. A failed setup flags +0xDC.
 #include "ui/C_vt6258F8.hpp"   // C_vt622744 drop-down
 MATCH_FUNC(0x4B0FA0)
-int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
+int TDialogPanel::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
                              char* pic, int picId, int a7)
 {
     TDropDownPanel* drop = (TDropDownPanel*)g_66EA48.GetFocusPanel_47DA00();
@@ -119,7 +119,7 @@ int C_vt6225E0::Setup_4B0FA0(TDrawArea* area, TPanel* owner, int w, int h,
 // 0x4B10C0 — slot +0x15C: the same centred setup without a picture, then
 // slot +0x10 with a5 before the focus hand-over.
 MATCH_FUNC(0x4B10C0)
-int C_vt6225E0::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
+int TDialogPanel::Setup_4B10C0(TDrawArea* area, TPanel* owner, int w, int h,
                              int a5, int a6)
 {
     owner_7ec = owner;
@@ -164,7 +164,7 @@ C_vt6225E0_4B11A0::~C_vt6225E0_4B11A0()
 // 0x4B1220 — thiscall forwarder to 0x4A5C10.
 #include "ui/C_vt621F6C.hpp"
 MATCH_FUNC(0x4B1220)
-void* C_vt6225E0::M_4B1220(int a2)
+void* TDialogPanel::M_4B1220(int a2)
 {
     return ((T4A5C10*)this)->Other_4A5C10(a2);
 }

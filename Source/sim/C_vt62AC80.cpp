@@ -178,7 +178,7 @@ public:
     void Other_58ee60();
 };
 MATCH_FUNC(0x58EE40)
-C_vt62AC80* C_vt62AC80::D_58EE40(int flags)
+TRIBE_Dialog_Objective* TRIBE_Dialog_Objective::D_58EE40(int flags)
 {
     ((Td58ee60*)this)->Other_58ee60();
     if (flags & 1)
@@ -257,7 +257,7 @@ class T58EF30Hist { public: char* GetStr_4CFA00(int which); };
 // GetStr chains go through an inline world getter (cross-jump point).
 static inline RGE_Game_World* W_58EF30() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x58EF30)
-void C_vt62AC80::M_58EF30(int mode)
+void TRIBE_Dialog_Objective::M_58EF30(int mode)
 {
 #ifndef MATCHED_NATIVE
     if (mode == 1) {
@@ -304,7 +304,7 @@ void C_vt62AC80::M_58EF30(int mode)
 // (dropping "Objective Dialog"), the two mode buttons refill the list
 // (0x58EF30); the rest go to the panel_ez handler 0x4A6360.
 MATCH_FUNC(0x58F080)
-int C_vt62AC80::Action_58F080(TPanel* p, int a2, int a3, int a4)
+int TRIBE_Dialog_Objective::Action_58F080(TPanel* p, int a2, int a3, int a4)
 {
 #ifndef MATCHED_NATIVE
     if (p->Get_4A2060() && !strcmp((char*)p->Get_4A2060(), "CloseProgramDialog")) {
@@ -344,7 +344,7 @@ int C_vt62AC80::Action_58F080(TPanel* p, int a2, int a3, int a4)
 // yes/no box (string 0xC1D, 450x100) once; everything else goes to the
 // panel base dispatcher 0x4A0CD0.
 MATCH_FUNC(0x58F200)
-int C_vt62AC80::Input_58F200(int a1, unsigned a2, unsigned a3, int a4)
+int TRIBE_Dialog_Objective::Input_58F200(int a1, unsigned a2, unsigned a3, int a4)
 {
     if (a2 == 0x10 && f81c != 1) {
         f81c = 1;

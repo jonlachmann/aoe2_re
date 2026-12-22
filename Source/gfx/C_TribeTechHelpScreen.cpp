@@ -4318,7 +4318,7 @@ void TribeTechHelpScreen::M_459E20(int a1)
     if (player_814 != 0) {
         S622368Ent* sel = (S622368Ent*)((RGE_Player*)player_814)->selected_1a4;
         if (sel != 0) {
-            C_vt621200* rec = sel->rec_8;
+            RGE_Master_Static_Object* rec = sel->rec_8;
             int id = rec->id_10;
             if (rec->interface_kind_97 != 2 && rec->interface_kind_97 != 10) {
                 for (i = 0; i < rowCount_800; i++) {

@@ -90,7 +90,7 @@ public:
     virtual void u1ac(); virtual void u1b0(); virtual void u1b4(); virtual void u1b8();
     virtual int CanReach_1bc(int id, int a, int b, int c, int d, int e);   // +0x1BC
     char pad_04[0x8 - 4];
-    class C_vt621200* type_8;    // +0x08
+    class RGE_Master_Static_Object* type_8;    // +0x08
     RGE_Player* info_c;           // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
@@ -139,7 +139,7 @@ struct Attr62A1AC {
 };
 struct T586090Obj {
     char pad_00[8];
-    C_vt621200* type_8;           // +0x08
+    RGE_Master_Static_Object* type_8;           // +0x08
     RGE_Player* info_c;           // +0x0C
 };
 MATCH_FUNC(0x586090)
@@ -155,7 +155,7 @@ int TribeMonkUnitAIModule::Accepts_586090(int id, int force)
         return 0;
     if (!o->info_c->player_id)
         return 0;
-    C_vt621200* t = o->type_8;
+    RGE_Master_Static_Object* t = o->type_8;
     short cls = t->cls_16;
     int c = cls;
     Attr62A1AC* at = ((Attr62A1AC*)unit_04->info_c->attrs);
@@ -219,7 +219,7 @@ extern T586330Row* g_772264[5];
 struct T586330Obj {
     char pad_00[4];
     int id_4;                     // +0x04
-    C_vt621200* type_8;          // +0x08
+    RGE_Master_Static_Object* type_8;          // +0x08
     char pad_0c[0x30 - 0xc];
     float hp_30;                  // +0x30
     char pad_34[0x48 - 0x34];

@@ -12,7 +12,8 @@ class TEditPanel;
 
 // The "PlayerName Dialog" (ctor 0x44CBD0) opened by the main menu: mode 0
 // confirms a profile delete, 1 adds a profile, 2 renames one.
-class C_vt61F900 : public TEasy_Panel {
+// vtable 0x61F900 (was C_vt61F900)
+class TRIBE_Dialog_Player_Name : public TEasy_Panel {
 public:
     char pad_484[0x800 - 0x484];
     int mode_800;                 // +0x800
@@ -26,7 +27,7 @@ public:
     TEditPanel* edit_820;         // +0x820 name edit box
     int return_mode_824;                // +0x824 main-menu mode to return to
 
-    C_vt61F900* D_44CEE0(int flags);
+    TRIBE_Dialog_Player_Name* D_44CEE0(int flags);
     void SetInt_44CFC0(int v);    // 0x44CFC0 delete_index_804 = v
     int Notify_44CFD0(TPanel* who, int code, int a3, int a4);   // slot +0xC4
 };

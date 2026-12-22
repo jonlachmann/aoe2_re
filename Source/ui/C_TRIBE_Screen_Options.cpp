@@ -425,7 +425,7 @@ C_vt61EAD8_446EA0::C_vt61EAD8_446EA0(TPanel* parent) : B446EA0_4B0F30("About Dia
 }
 #endif
 MATCH_FUNC(0x447510)
-C_vt61EAD8* C_vt61EAD8::D_447510(int flags)
+TRIBE_Dialog_About* TRIBE_Dialog_About::D_447510(int flags)
 {
     ((Td447530*)this)->Other_447530();
     if (flags & 1)
@@ -478,7 +478,7 @@ class T447650Credits { public: T447650Credits(); char pad_00[0xc28]; };   // 0x4
 // 0x447650 — slot +0xC4 (button pressed): close back to the game screen, or
 // open the credits screen; anything else goes to the panel_ez handler.
 MATCH_FUNC(0x447650)
-int C_vt61EAD8::Notify_447650(TPanel* who, int code, int a3, int a4)
+int TRIBE_Dialog_About::Notify_447650(TPanel* who, int code, int a3, int a4)
 {
     if (code == 1) {
         if (who == ok_830) {
@@ -822,7 +822,7 @@ C_vt61EEA0_447E00::C_vt61EEA0_447E00(int a1, TPanel* parent)
 }
 #endif
 MATCH_FUNC(0x448940)
-C_vt61EEA0* C_vt61EEA0::D_448940(int flags)
+TRIBE_Dialog_Config* TRIBE_Dialog_Config::D_448940(int flags)
 {
     ((Td448960*)this)->Other_448960();
     if (flags & 1)
@@ -928,7 +928,7 @@ extern int g_6542c0;
 extern unsigned char g_6645d8;
 extern void* g_66451c;
 MATCH_FUNC(0x448B70)
-int C_vt61EEA0::Notify_448B70(TPanel* who, int code, int a3, int a4)
+int TRIBE_Dialog_Config::Notify_448B70(TPanel* who, int code, int a3, int a4)
 {
     if (who) {
         if (who == ok_8cc && code == 1) {
@@ -1227,7 +1227,7 @@ C_vt61F5B8_44BD30::C_vt61F5B8_44BD30(TPanel* parent)
 }
 #endif
 MATCH_FUNC(0x44C150)
-C_vt61F5B8* C_vt61F5B8::D_44C150(int flags)
+TRIBE_Dialog_Menu* TRIBE_Dialog_Menu::D_44C150(int flags)
 {
     ((Td44c170*)this)->Other_44c170();
     if (flags & 1)
@@ -1274,7 +1274,7 @@ class T44C1E0Ach { public: T44C1E0Ach(char* title, int a2); char pad_00[0xc9c]; 
 class T44C1E0Help { public: T44C1E0Help(TPanel* parent); char pad_00[0x83c]; };             // 0x446EA0
 class T44C1E0MpSave { public: T44C1E0MpSave(char* name, int quit); char pad_00[0xa10]; };       // 0x4FFE70
 MATCH_FUNC(0x44C1E0)
-int C_vt61F5B8::Notify_44C1E0(TPanel* who, int code, int id, int id2)
+int TRIBE_Dialog_Menu::Notify_44C1E0(TPanel* who, int code, int id, int id2)
 {
     if (who && code == 1) {
         if (id == 1 || id == 0xd) {
@@ -2183,16 +2183,16 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x20a: case 0x20b: case 0x20c: case 0x20d:
     {
         if (a2 != ((int)render_area_20->Wnd_4)
-            || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
+            || ((TPanelSystem*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
         int pt[2];
         ((TSplit*)this)->Split_4A1C10(a4, a5, pt, &ctrl, &shift);
-        if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() != 0)
-            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970();
-        else if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
-        else if (((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
-            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
+        if (((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970() != 0)
+            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970();
+        else if (((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0() != 0)
+            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0();
+        else if (((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
+            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
         else
             t = this;
         switch (msg)
@@ -2215,12 +2215,12 @@ int TPanel::M_4A0CD0(int a2, unsigned a3, unsigned a4, int a5)
     case 0x100: case 0x102: case 0x104:
     {
         if (a2 != ((int)render_area_20->Wnd_4)
-            || ((C_cluster_49F630*)ADDR(0x66ea48))->Get_49FFA0() == 0)
+            || ((TPanelSystem*)ADDR(0x66ea48))->Get_49FFA0() == 0)
             break;
-        if (((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0() != 0)
-            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->Get_47D9F0();
-        else if (((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
-            t = (TPanel*)((C_cluster_49F630*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
+        if (((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0() != 0)
+            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->Get_47D9F0();
+        else if (((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00() != 0)
+            t = (TPanel*)((TPanelSystem*)ADDR(0x66ea48))->GetFocusPanel_47DA00();
         else
             t = this;
         if (msg != 0x100 && msg != 0x104)
@@ -3543,13 +3543,13 @@ int TPanel::Forward_4A1BE0(TPanel* who, int code, int id1, int id2)
 MATCH_FUNC(0x4A1C70)
 int TPanel::CaptureMouse_4A1C70()
 {
-    if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970()
-        && ((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() != (int)this)
+    if (((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970()
+        && ((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970() != (int)this)
         return 0;
-    if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCapturePanel_48F970() == (int)this)
+    if (((TPanelSystem*)ADDR(0x66ea48))->GetCapturePanel_48F970() == (int)this)
         return 1;
     SetCapture(render_area_20->Wnd_4);
-    ((C_cluster_49F630*)ADDR(0x66ea48))->SetCapturePanel_5BE8D0((int)this);
+    ((TPanelSystem*)ADDR(0x66ea48))->SetCapturePanel_5BE8D0((int)this);
     mouse_captured_68 = 1;
     return 1;
 }

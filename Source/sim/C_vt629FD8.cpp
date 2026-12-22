@@ -45,7 +45,7 @@ C_vt629FD8_584870::C_vt629FD8_584870(int a, int b) : C_cluster_411D20(a, b)
 // 0x5849E0 / 0x584A60 — slots 19 / 20: does this expert handle the object's
 // unit class / the given unit class?
 #include "ui/C_vt621200.hpp"   // folded: T584B90Type, T5849E0Type
-struct T5849E0Obj { char pad_00[8]; C_vt621200* type_8; };
+struct T5849E0Obj { char pad_00[8]; RGE_Master_Static_Object* type_8; };
 MATCH_FUNC(0x5849E0)
 int TribePredatorUnitAIModule::Handles_5849E0(T5849E0Obj* o)
 {
@@ -83,7 +83,7 @@ struct Msg584AC0 { char pad_00[8]; int kind_8; int fc; };
 #include "ui/C_vt622368.hpp"   // folded: P405710, T407650Player, O4093F0, P416D50, T435AD0Owner, TrkGame45DB, DiamMapOwner, Info55FA40, Info569DD0, T582730Owner, T583930Info, Owner5685F0, Own52F480, Own52C930, T6280B4Player, T53D900Owner, T53ECA0Player, P53F200, T540E70Owner, T544AE0Owner, B544FD0, T5464C0Player, P5482B0, T628E24Player, T5485A0Player, T54B9D0Player, T54C3D0Player, T54C060Player, T54C850Player, O54CAB0, T54CC60Player, Info584AC0, Info584F20, TObOwner, POwner_4A7900, M6213Player, T621518Owner, C_vt621A28_Outer, TArrPlayer
 struct Unit584AC0 {
     char pad_00[8];
-    C_vt621200* type_8;           // +0x08
+    RGE_Master_Static_Object* type_8;           // +0x08
     RGE_Player* info_c;           // +0x0C
     float Dist_52B460(void* o);
 };

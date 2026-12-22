@@ -28,7 +28,7 @@ public:
 // Type 20 (vtable 0x620D6C), size 0xC8: the type-10 record plus one float.
 // engine: RGE_Master_Animated_Object (type 20: one float, speed = attribute 5)
 // vtable 0x620D6C (was C_vt620D6C)
-class RGE_Master_Animated_Object : public C_vt621200 {
+class RGE_Master_Animated_Object : public RGE_Master_Static_Object {
 public:
     union {
         float speed;          // +0xc4
@@ -36,7 +36,7 @@ public:
     };
 
     int Copy_4749B0(RGE_Master_Animated_Object* src);
-    int Load_4749E0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3);
+    int Load_4749E0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3);
     int Read_474A20(void* f, int a2, int a3, int a4);
     int Load_474A70(int fd, void** tbl, int a3, int a4);
     RGE_Master_Animated_Object* Clone_474B90();

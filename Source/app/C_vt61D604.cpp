@@ -12,7 +12,7 @@ extern "C" int __cdecl sub_5FD481(void* f);
 
 // 0x4111C0 — log the AI-module diagnostic string and return -1.
 MATCH_FUNC(0x4111C0)
-int C_vt61D608::M_4111C0(int a1)
+int AIModule::M_4111C0(int a1)
 {
     Log_411630(this, (char*)0x64d3d8, a1);
     return -1;
@@ -50,7 +50,7 @@ void C_vt61D604::SetVt_411420()
 }
 
 MATCH_FUNC(0x411450)
-C_vt61D608* C_vt61D608::Init_411450(char* name, int id, int player, int a4)
+AIModule* AIModule::Init_411450(char* name, int id, int player, int a4)
 {
     this->named_04.Init_4113A0(name, id);
     this->field_4c = player;
@@ -73,7 +73,7 @@ C_vt61D608* C_vt61D608::Init_411450(char* name, int id, int player, int a4)
 // +0xA0 and reset the named subobject's vtable (0x411420).
 extern "C" int __cdecl sub_5FCD00(void* f);   // fclose
 MATCH_FUNC(0x4114F0)
-void C_vt61D608::Dtor_4114F0()
+void AIModule::Dtor_4114F0()
 {
     this->vtbl_00 = (void*)0x61d608;
     if (this->field_9c != 0 && *(void**)ADDR(0x662be8) != 0) {
@@ -85,7 +85,7 @@ void C_vt61D608::Dtor_4114F0()
 }
 
 MATCH_FUNC(0x411540)
-void C_vt61D608::SetName_411540(int player, char* name)
+void AIModule::SetName_411540(int player, char* name)
 {
     this->field_4c = player;
     if (name != 0)
@@ -98,13 +98,13 @@ extern "C" void* __cdecl sub_5FCE01(char* path, char* mode);   // fopen
 extern "C" void __cdecl sub_5FD3A5(int* t);                    // time
 extern "C" void* __cdecl sub_5FD245(int* t);                   // localtime
 extern "C" char* __cdecl sub_5FD16F(void* tm);                 // asctime
-typedef void (__cdecl* FnLog411630_3)(C_vt61D608* m, char* fmt, char* a);
-typedef void (__cdecl* FnLog411630_2)(C_vt61D608* m, char* fmt);
+typedef void (__cdecl* FnLog411630_3)(AIModule* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog411630_2)(AIModule* m, char* fmt);
 
 // 0x4115A0 — enable/disable the shared AI log file: open it with the two log
 // path/name strings and log the time string + default name, or close it.
 MATCH_FUNC(0x4115A0)
-void C_vt61D608::SetLog_4115A0(int a1)
+void AIModule::SetLog_4115A0(int a1)
 {
     this->field_9c = a1;
     if (a1 != 0) {
@@ -113,8 +113,8 @@ void C_vt61D608::SetLog_4115A0(int a1)
             int t;
             sub_5FD3A5(&t);
             char* s = sub_5FD16F(sub_5FD245(&t));
-            ((FnLog411630_3)C_vt61D608::Log_411630)(this, (char*)ADDR(0x64d404), s);
-            ((FnLog411630_2)C_vt61D608::Log_411630)(this, (char*)ADDR(0x662be0));
+            ((FnLog411630_3)AIModule::Log_411630)(this, (char*)ADDR(0x64d404), s);
+            ((FnLog411630_2)AIModule::Log_411630)(this, (char*)ADDR(0x662be0));
         }
     } else {
         if (*(void**)ADDR(0x662be8) != 0) {
@@ -125,7 +125,7 @@ void C_vt61D608::SetLog_4115A0(int a1)
 }
 
 MATCH_FUNC(0x411630)
-void __cdecl C_vt61D608::Log_411630(C_vt61D608* m, char* fmt, ...)
+void __cdecl AIModule::Log_411630(AIModule* m, char* fmt, ...)
 {
 #ifndef MATCHED_NATIVE
     char buf[0x400];

@@ -10,7 +10,7 @@
 class T543310Target {
 public:
     char pad_00[8];
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
     char pad_0c[0x38 - 0x0c];
     float x_38, y_3c, z_40;       // +0x38
     char pad_44[4];

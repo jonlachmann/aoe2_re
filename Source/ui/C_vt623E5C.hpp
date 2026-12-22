@@ -20,7 +20,8 @@ public:
     char pad_04[0x24 - 4];        // 0x24 bytes
 };
 
-class C_vt623E5C {
+// vtable 0x623E5C (was C_vt623E5C)
+class RGE_Scenario {
 public:
     void* vtbl_00;
     T623E5CSub* sub_04;           // +0x04
@@ -58,7 +59,7 @@ public:
     int a_19b0[16];               // +0x19B0
     T623E5C19F0* obj_19f0;        // +0x19F0
 
-    C_vt623E5C* D_4CD5A0(int flags);   // 0x4CD5A0 scalar deleting dtor (slot 0)
+    RGE_Scenario* D_4CD5A0(int flags);   // 0x4CD5A0 scalar deleting dtor (slot 0)
     void Dtor_4CE010();                // 0x4CE010 dtor body
     void Reset_4CE130();               // 0x4CE130 reset the sixteen player slots
     float Version_4CEAD0();            // 0x4CEAD0 current version (1.21f)

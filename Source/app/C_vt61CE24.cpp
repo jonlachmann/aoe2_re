@@ -423,14 +423,14 @@ void S40SetBulk::SetInt_40CBC0(int v)
     *(int*)((char*)this + 0xf0) = v;
 }
 MATCH_FUNC(0x4107F0)
-C_vt61D4E8* C_vt61D4E8::Init_4107F0(int a4, int player)
+InformationAIModule* InformationAIModule::Init_4107F0(int a4, int player)
 {
     Init_411450((char*)ADDR(0x64d3bc), 0x3ed, player, a4);
     vtbl_00 = (void*)0x61d4e8;
     return this;
 }
 MATCH_FUNC(0x410820)
-C_vt61D4E8* C_vt61D4E8::D_410820(int flags)
+InformationAIModule* InformationAIModule::D_410820(int flags)
 {
     ((Td410840*)this)->Other_410840();
     if (flags & 1)
@@ -444,7 +444,7 @@ void S410840::M_410840()
     sub_4114F0();
 }
 MATCH_FUNC(0x411430)
-C_vt61D608* C_vt61D608::D_411430(int flags)
+AIModule* AIModule::D_411430(int flags)
 {
     (this)->Dtor_4114F0();
     if (flags & 1)
@@ -452,14 +452,14 @@ C_vt61D608* C_vt61D608::D_411430(int flags)
     return this;
 }
 MATCH_FUNC(0x411980)
-C_vt61D6C8* C_vt61D6C8::Init_411980(int a4, int player)
+StrategyAIModule* StrategyAIModule::Init_411980(int a4, int player)
 {
     Init_411450((char*)ADDR(0x64d46c), 0x3f0, player, a4);
     vtbl_00 = (void*)0x61d6c8;
     return this;
 }
 MATCH_FUNC(0x4119B0)
-C_vt61D6C8* C_vt61D6C8::D_4119B0(int flags)
+StrategyAIModule* StrategyAIModule::D_4119B0(int flags)
 {
     (this)->M_4119D0();
     if (flags & 1)
@@ -467,20 +467,20 @@ C_vt61D6C8* C_vt61D6C8::D_4119B0(int flags)
     return this;
 }
 MATCH_FUNC(0x4119D0)
-void C_vt61D6C8::M_4119D0()
+void StrategyAIModule::M_4119D0()
 {
     *(void**)this = (void*)0x61D6C8;
     sub_4114F0();
 }
 MATCH_FUNC(0x4119E0)
-C_vt61D704* C_vt61D704::Init_4119E0(int a4, int player)
+TacticalAIModule* TacticalAIModule::Init_4119E0(int a4, int player)
 {
     Init_411450((char*)ADDR(0x64d478), 0x3f1, player, a4);
     vtbl_00 = (void*)0x61d704;
     return this;
 }
 MATCH_FUNC(0x411A10)
-C_vt61D704* C_vt61D704::D_411A10(int flags)
+TacticalAIModule* TacticalAIModule::D_411A10(int flags)
 {
     (this)->M_411A30();
     if (flags & 1)
@@ -488,7 +488,7 @@ C_vt61D704* C_vt61D704::D_411A10(int flags)
     return this;
 }
 MATCH_FUNC(0x411A30)
-void C_vt61D704::M_411A30()
+void TacticalAIModule::M_411A30()
 {
     *(void**)this = (void*)0x61D704;
     sub_4114F0();
@@ -519,7 +519,7 @@ void RGE_Action_Object::Relink_407FB0()
 }
 
 MATCH_FUNC(0x408010)
-void RGE_Action_Object::SetType_408010(C_vt621200* a1)
+void RGE_Action_Object::SetType_408010(RGE_Master_Static_Object* a1)
 {
     sub_48CB50((int)a1);
     this->actions_130->Clear_4058C0();
@@ -658,7 +658,7 @@ void RGE_Action_Object::Order_408370(void* a1, float a2, float a3, float a4, int
                     && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                     task = o->maker_f8->Make_04(this, (T408370Master*)master_08, target, a2, a3, a4, a6, 0);
                     if (task && (!first || first->type_06 != task->type_06)) {
-                        SetType_408010((C_vt621200*)o);
+                        SetType_408010((RGE_Master_Static_Object*)o);
                         break;
                     }
                 }
@@ -785,7 +785,7 @@ void* RGE_Action_Object::MakeTask_408AB0(void* a1, float a2, float a3, float a4,
                 && o->b_10c == ((T408370Master*)master_08)->b_10c) {
                 task = o->maker_f8->Make_04(this, (T408370Master*)master_08, a1, a2, a3, a4, -1, 0);
                 if (task) {
-                    SetType_408010((C_vt621200*)o);
+                    SetType_408010((RGE_Master_Static_Object*)o);
                     break;
                 }
             }
@@ -1051,7 +1051,7 @@ int RGE_Action_Object::Init_48C330(int a1, int a2, int a3, int a4, int a5)
     Reset_492210();
     Init_41A210(a1, a2, a3, a4, a5);
     byte_4e = 0x1e;
-    C_cluster_525610* g = sprite_10;
+    RGE_Sprite* g = sprite_10;
     if (g && (g->field_70 & 2) && g->count_60 > 1) {
         angle_B8 = (float)((rand_5FCA45() * sprite_10->count_60 / 0x7fff) * (g_621d30 / sprite_10->count_60));
         if (angle_B8 < g_61C584)
@@ -1395,7 +1395,7 @@ extern float g_61c588;
 MATCH_FUNC(0x48CE80)
 void RGE_Action_Object::SyncFacing_48CE80()
 {
-    C_cluster_525610* g = sprite_10;
+    RGE_Sprite* g = sprite_10;
     int n;
     if (g != 0 && (n = g->count_60) >= 8)
         ;
@@ -2764,7 +2764,7 @@ int RGE_Action_Object::Follow_48F980()
 struct T48F990Obj {               // object found by the obstruction scan
     char pad_00[4];
     int id_04;                    // +0x04
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
 };
 struct T48F990Hit { char pad_00[8]; T48F990Obj* obj_08; };
 class T48F990Quad {
@@ -2774,7 +2774,7 @@ public:
 };
 class T48F990Quads {
 public:
-    T48F990Quad* GetQuadtree_487370(C_vt621200* m);
+    T48F990Quad* GetQuadtree_487370(RGE_Master_Static_Object* m);
 };
 #include "ui/C_vt622368.hpp"   // folded: O4090D0, Ow403250, P403490, S417A40Player, S418930Player, SPlayer98, T4355E0Owner, T435E30Owner, T4866B0Player, T531BF0Owner, T542E00Player, T54B2B0Player, T570150Owner, T586570Player, TCmdObjOwner, TPathOwner_4A83B0, U544EA0Player, Owner529B90, T435AD0Player, T48F990Player, TUGPlayer_488930, TActPlayer, P61C524
 #include "types/gfx/C_cluster_46BE70.h"
@@ -2804,7 +2804,7 @@ int __cdecl sub_4A7720(const Vector3& from, const Vector3& to, float radius, flo
 int __cdecl sub_48BF10(int a1);
 #define P48 ((C_cluster_4A6990*)path_108)
 #define OW48 ((RGE_Game_World*)owner_0c->world_8c)
-#define CLS48(o) (((C_vt621200*)(o)->master_08)->cls_16)
+#define CLS48(o) (((RGE_Master_Static_Object*)(o)->master_08)->cls_16)
 static inline RGE_Game_World* W48() { return g_6645c4->world_41C; }
 static inline Vector3* Last48(T48EAE0Pts* p)
 {

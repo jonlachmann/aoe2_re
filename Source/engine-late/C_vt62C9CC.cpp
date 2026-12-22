@@ -1100,7 +1100,7 @@ extern char g_662be0[];
 class T5CA7E0Obj2A0b { public: T5CA7E0Obj2A0b(); char pad_00[0x10]; };   // 0x499CA0
 struct T5CA7E0Unit { char pad_00[0x38]; float x_38; float y_3c; float z_40; };
 #include "ui/C_vt621200.hpp"   // folded: T5CD1C0Proto, T5CA7E0Proto
-struct T5CA7E0Item { char pad_00[8]; C_vt621200* proto_8; };
+struct T5CA7E0Item { char pad_00[8]; RGE_Master_Static_Object* proto_8; };
 class T5CA7E0List {
 public:
     char pad_00[4];
@@ -1161,7 +1161,7 @@ extern "C" int __cdecl sub_5FEBDF(long h, T5CA7E0Find* fd);              // _fin
 extern "C" int __cdecl sub_5FCC68(char* name);                          // remove
 #define P5CA(i) (((T5CA7E0Player**)players_4c)[i])
 #define S84(i) (P5CA(i)->score_84)
-#define O6C ((C_vt62C47C*)obj_6c)
+#define O6C ((TRIBE_Scenario*)obj_6c)
 #pragma intrinsic(memset)
 // big-WIP wave 2026-12-17: the reported 118 is mostly the original's in-body switch tables (decoded as junk past 0x1F85; ours are stripped): only ~10 real instructions differ (the three spots above). pickwhatif --scan: no single rr shift helps (colour-pass, not phase).
 // blk-near 2026-12-18: 3 tries + cached guided_search (no improvement), best blk 36 (baseline), no drop.

@@ -8,7 +8,7 @@ public:
     void Other_44b470();
 };
 MATCH_FUNC(0x44B3E0)
-C_vt61F268* C_vt61F268::D_44B3E0(int flags)
+TRIBE_Dialog_Help* TRIBE_Dialog_Help::D_44B3E0(int flags)
 {
     ((Td44b470*)this)->Other_44b470();
     if (flags & 1)
@@ -80,7 +80,7 @@ C_vt61F268_44B470::~C_vt61F268_44B470()
 #include <string.h>
 struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
 MATCH_FUNC(0x44B500)
-void C_vt61F268::Setup_44B500(TPanel* parent, char* back, int text, int topic, int x, int y)
+void TRIBE_Dialog_Help::Setup_44B500(TPanel* parent, char* back, int text, int topic, int x, int y)
 {
     TPanel* list[2];
     ok_90c = 0;
@@ -150,7 +150,7 @@ extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* 
 // "Help Dialog"); the help button does the same and opens empires.hlp at
 // the +0x800 topic (HELP_KEY).
 MATCH_FUNC(0x44B860)
-int C_vt61F268::Notify_44B860(void* who, int code, int a3, int a4)
+int TRIBE_Dialog_Help::Notify_44B860(void* who, int code, int a3, int a4)
 {
     int topic = topic_800;
     if (code == 1) {
@@ -174,7 +174,7 @@ int C_vt61F268::Notify_44B860(void* who, int code, int a3, int a4)
 // 0x44B920 — mouse handler: a press outside the dialog (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44B920)
-int C_vt61F268::Mouse_44B920(int a1, int x, int y, int a4, int a5)
+int TRIBE_Dialog_Help::Mouse_44B920(int a1, int x, int y, int a4, int a5)
 {
     if (!Contains_CC(x, y)) {
         Notify_C4(ok_90c, 1, 0, 0);

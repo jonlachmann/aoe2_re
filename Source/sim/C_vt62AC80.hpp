@@ -6,9 +6,10 @@
 #include "Function.hpp"
 #include "ui/C_vt622060.hpp"
 
-class C_vt62AC80 : public TEasy_Panel {
+// vtable 0x62AC80 (was C_vt62AC80)
+class TRIBE_Dialog_Objective : public TEasy_Panel {
 public:
-    C_vt62AC80* D_58EE40(int flags);   // 0x58EE40 scalar deleting dtor (slot 0)
+    TRIBE_Dialog_Objective* D_58EE40(int flags);   // 0x58EE40 scalar deleting dtor (slot 0)
     int Input_58F200(int a1, unsigned a2, unsigned a3, int a4);   // slot +0x48
     int Action_58F080(TPanel* p, int a2, int a3, int a4);    // slot: panel action
     void M_58EF30(int mode);

@@ -18,7 +18,8 @@ public:
     int Get_4AF9F0();
 };
 
-class C_vt61FD48 : public TEasy_Panel {
+// vtable 0x61FD48 (was C_vt61FD48)
+class TRIBE_Dialog_Send_Message : public TEasy_Panel {
 public:
     char pad_484_2[0x37C];
     void *title_800;  // +0x800
@@ -54,5 +55,5 @@ public:
     void Send_44ED50(char* text); // 0x44ED50
     int Notify_44E450(TPanel* who, int code, int a3, int a4);   // slot +0xC4
     int Mouse_44ECF0(int a1, int x, int y, int a4, int a5);
-    C_vt61FD48* D_44E2D0(int flags);   // 0x44E2D0 scalar deleting dtor (slot 0)
+    TRIBE_Dialog_Send_Message* D_44E2D0(int flags);   // 0x44E2D0 scalar deleting dtor (slot 0)
 };

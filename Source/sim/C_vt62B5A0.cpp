@@ -2916,7 +2916,7 @@ extern char g_662be0[];
 struct T5A02F0Obj {
     char pad_00[4];
     int id_04;                    // +0x04
-    C_vt621200* proto_08;       // +0x08
+    RGE_Master_Static_Object* proto_08;       // +0x08
     void* owner_0c;               // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -3012,7 +3012,7 @@ void Cv_5A02F0::MakeAi_5A02F0()
                     for (int k = 0; k < tile->count_0d; k++) {
                         T5A02F0Obj* o = tile->objs_14[k];
                         if (o->id_04 > 0) {
-                            C_vt621200* pr = o->proto_08;
+                            RGE_Master_Static_Object* pr = o->proto_08;
                             if (pr->type_04 != 0x19) {
                                 if (vis != 0xf && (vis != (char)0x80 || !pr->fog_visibility_6d))
                                     continue;
@@ -3113,7 +3113,7 @@ char* TRIBE_Player::Status_5A0640(int line)
             return lines_106c[0];
         }
         char buf[0x100];
-        C_vt629C38** pg = &view_1068->tact_40e4.group_f0;
+        TacticalAIGroup** pg = &view_1068->tact_40e4.group_f0;
         TB5FormGroup* fg = 0;
         TB5Obj* u = ((TB5Obj*)world_8c->GetObject_5EA420((*pg)->NthUnit_570AA0(0)));
         if (u != 0 && u->group_78 != -1)
@@ -3782,7 +3782,7 @@ struct T5A2800Attr {
 
 struct T5A2800Obj {
     char pad_00[8];
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
     T5A2800Player* player_0C;     // +0x0C
     char pad_10[0x30 - 0x10];
     float amount_30;              // +0x30
@@ -3793,7 +3793,7 @@ struct T5A2800Obj {
     char pad_4F[0xA8 - 0x4F];
     T5A2800Attr* attr_A8;         // +0xA8
     char pad_AC[0xB0 - 0xAC];
-    C_vt621200* master_B0;     // +0xB0
+    RGE_Master_Static_Object* master_B0;     // +0xB0
     int owner_B4;                 // +0xB4
     char pad_B8[0x1C4 - 0xB8];
     T5A2800Obj* inner_1C4;        // +0x1C4
@@ -3970,7 +3970,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
         T5A2800Attr* at = obj->attr_A8;
         if (at == 0)
             return 0;
-        C_vt621200* m = obj->master_B0;
+        RGE_Master_Static_Object* m = obj->master_B0;
         if (m == 0)
             return 0;
         cls = m->cls_16;
@@ -3981,7 +3981,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
         extra = m->garrison_capacity_30;
         amount = at->amount_30;
     } else {
-        C_vt621200* m = obj->master_08;
+        RGE_Master_Static_Object* m = obj->master_08;
         owner = obj->player_0C->id_9C;
         maxHp = m->hit_points_2a;
         cls = m->cls_16;
@@ -4041,7 +4041,7 @@ int TRIBE_Player::GetHelp_5A2800(int a1, int a2, int a3, int a4, int a5, int* cu
         if (obj != 0) {
             int fl = self->flags_248;
             if (fl & 0x20) {
-                C_vt621200* m = obj->master_08;
+                RGE_Master_Static_Object* m = obj->master_08;
                 if ((float)m->hit_points_2a > obj->amount_30) {
                     if (m->cls_16 == 2) {
                         *cursor = 3;

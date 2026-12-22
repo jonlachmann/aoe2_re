@@ -69,7 +69,7 @@ void sub_4927C0()
 // [index] (gfx/C_vt620A64.cpp calls it on g_66db74).
 #include "ui/C_cluster_49B030.hpp"
 MATCH_FUNC(0x49F240)
-void C_cluster_49B030::Zero_49F240(int index)
+void RGE_Object_Manager::Zero_49F240(int index)
 {
     count_68[index] = 0;
 }

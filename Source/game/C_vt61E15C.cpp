@@ -145,7 +145,7 @@ extern int __cdecl sub_5FCD00(void* f);                                // fclose
 extern int __cdecl sub_5FE1FC(void* f, const char* fmt, ...);          // fscanf
 typedef int (__cdecl *Fscanf3Fn_423260)(void* f, const char* fmt, int* v);
 MATCH_FUNC(0x423260)
-C_vt61E15C* C_vt61E15C::Init_423260(int fd)
+RGE_Color_Table* RGE_Color_Table::Init_423260(int fd)
 {
     *(int*)this = 0x61e15c;
     rge_read_4BE980(fd, &type_04, 4);
@@ -182,7 +182,7 @@ C_vt61E15C* C_vt61E15C::Init_423260(int fd)
     return this;
 }
 MATCH_FUNC(0x423360)
-C_vt61E15C* C_vt61E15C::D_423360(int flags)
+RGE_Color_Table* RGE_Color_Table::D_423360(int flags)
 {
     Other_4235c0();
     if (flags & 1)
@@ -194,7 +194,7 @@ C_vt61E15C* C_vt61E15C::D_423360(int flags)
 typedef int (__cdecl *Fscanf8Fn_423380)(void* f, const char* fmt, int* a, int* b, int* c,
                                         int* d, int* e, int* g, int* h, int* k);
 MATCH_FUNC(0x423380)
-C_vt61E15C* C_vt61E15C::Init_423380(void* f, int type)
+RGE_Color_Table* RGE_Color_Table::Init_423380(void* f, int type)
 {
     *(int*)this = 0x61e15c;
     type_04 = type;
@@ -210,7 +210,7 @@ C_vt61E15C* C_vt61E15C::Init_423380(void* f, int type)
     return this;
 }
 MATCH_FUNC(0x4233E0)
-C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PaletteEntry* tint,
+RGE_Color_Table* RGE_Color_Table::Init_4233E0(TDrawArea* area, int percent, PaletteEntry* tint,
                                     PaletteEntry* src)
 {
     PaletteEntry target;
@@ -291,7 +291,7 @@ C_vt61E15C* C_vt61E15C::Init_4233E0(TDrawArea* area, int percent, PaletteEntry* 
 // 0x4235C0 — reset the palette-map object: reinstall the 0x61E15C vtable and
 // release the +0x08 table when present.
 MATCH_FUNC(0x4235C0)
-void C_vt61E15C::Other_4235c0()
+void RGE_Color_Table::Other_4235c0()
 {
     void* p = map_08;
     vptr_00 = 0x61e15c;
@@ -305,7 +305,7 @@ void C_vt61E15C::Other_4235c0()
 // 0x4235F0 — write the nine dwords +0x04, +0x0C..+0x28 (rge_write 0x4BEBD0).
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4235F0)
-void C_vt61E15C::Save_4235F0(int fd)
+void RGE_Color_Table::Save_4235F0(int fd)
 {
     sub_4BEBD0(fd, &type_04, 4);
     sub_4BEBD0(fd, &f_0C, 4);

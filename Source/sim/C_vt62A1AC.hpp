@@ -11,7 +11,7 @@ struct S62A1ACNotify { char pad_00[8]; int type_8; };
 struct S62A1ACObj {
     char pad_00[4];
     int id_4;                     // +0x04
-    C_vt621200* type_8;          // +0x08
+    RGE_Master_Static_Object* type_8;          // +0x08
     char pad_0c[0x38 - 0xc];
     float x_38, y_3c;             // +0x38
     char pad_40[0x48 - 0x40];

@@ -42,7 +42,7 @@ struct C_vt621A28_Sprite {
 // Master (type) record at +0x08: moving (+0xC8) / standing (+0xCC) sprites.
 #include "ui/C_vt620C7C.hpp"   // folded: TCmdObjType, Type563200, M403FC0, Kind52C930, T543ED0Master, T628B7CMaster, T548BC0Master, T628FE4Master, T6290C4Master, T54B2B0Master, C_vt621A28_Master
 
-class C_vt621A28;
+class RGE_Moving_Object;
 // Mover at +0x110 (0x18 bytes, ctor 0x4A68A0, step 0x4A68C0; bodies in
 // ui/S4A68A0.cpp). vel.z (+0x08) is the speed the step keeps.
 class C_vt621A28_Mover {
@@ -52,10 +52,11 @@ public:
     int field_10;         // +0x10
     float speed_14;       // +0x14 speed factor (slot +0x294 argument)
     C_vt621A28_Mover* Init_4A68A0();
-    int Step_4A68C0(C_vt621A28* owner, float dt);
+    int Step_4A68C0(RGE_Moving_Object* owner, float dt);
 };
 
-class C_vt621A28 {
+// vtable 0x621A28 (was C_vt621A28)
+class RGE_Moving_Object {
 public:
     virtual void V_000();
     // slot +0x284: virtual void Notify_284(void* p) — declared via helper.
@@ -97,5 +98,5 @@ public:
     void Reset_492210();
     void Change_48E8F0(RGE_Master_Action_Object* m);   // slot: master-type change
     void Base_52A8B0(RGE_Master_Action_Object* m);     // base master-type change
-    C_vt621A28* D_48C090(int flags);   // 0x48C090 scalar deleting dtor
+    RGE_Moving_Object* D_48C090(int flags);   // 0x48C090 scalar deleting dtor
 };

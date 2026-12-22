@@ -188,7 +188,7 @@ public:
 #undef S585060x8
 #undef S585060
     int id_4;                     // +0x04
-    C_vt621200* type_8;          // +0x08
+    RGE_Master_Static_Object* type_8;          // +0x08
     T585060Owner* owner_c;        // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38, y_3c, z_40;       // +0x38
@@ -518,13 +518,13 @@ void RGE_Task::Load_589B70(int fd, void** tab_a, void** tab_b)
     sub_4BE980(fd, &live_11, 1);
     sub_4BE980(fd, &pickForBuild_12, 1);
     sub_4BE980(fd, &id, 2);
-    moveGfx_34 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
+    moveGfx_34 = (id == -1) ? 0 : (RGE_Sprite*)tab_a[id];
     sub_4BE980(fd, &id, 2);
-    procGfx_38 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
+    procGfx_38 = (id == -1) ? 0 : (RGE_Sprite*)tab_a[id];
     sub_4BE980(fd, &id, 2);
-    workGfx_3c = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
+    workGfx_3c = (id == -1) ? 0 : (RGE_Sprite*)tab_a[id];
     sub_4BE980(fd, &id, 2);
-    carryGfx_40 = (id == -1) ? 0 : (C_cluster_525610*)tab_a[id];
+    carryGfx_40 = (id == -1) ? 0 : (RGE_Sprite*)tab_a[id];
     sub_4BE980(fd, &id, 2);
     gatherSnd_44 = (id == -1) ? 0 : (RGE_Sound*)tab_b[id];
     sub_4BE980(fd, &id, 2);
@@ -551,10 +551,10 @@ void RGE_Task::LoadText_589D90(void* f, void** tab_a, void** tab_b)
     kind_10 = (char)b10;
     live_11 = (char)b11;
     pickForBuild_12 = (char)b12;
-    moveGfx_34 = (i0 == -1) ? 0 : (C_cluster_525610*)tab_a[i0];
-    procGfx_38 = (i1 == -1) ? 0 : (C_cluster_525610*)tab_a[i1];
-    workGfx_3c = (i2 == -1) ? 0 : (C_cluster_525610*)tab_a[i2];
-    carryGfx_40 = (i3 == -1) ? 0 : (C_cluster_525610*)tab_a[i3];
+    moveGfx_34 = (i0 == -1) ? 0 : (RGE_Sprite*)tab_a[i0];
+    procGfx_38 = (i1 == -1) ? 0 : (RGE_Sprite*)tab_a[i1];
+    workGfx_3c = (i2 == -1) ? 0 : (RGE_Sprite*)tab_a[i2];
+    carryGfx_40 = (i3 == -1) ? 0 : (RGE_Sprite*)tab_a[i3];
     gatherSnd_44 = (i4 == -1) ? 0 : (RGE_Sound*)tab_b[i4];
     depositSnd_48 = (i5 == -1) ? 0 : (RGE_Sound*)tab_b[i5];
 }

@@ -1171,7 +1171,7 @@ void C_cluster_465B10::SetStamp_468530(int v)
 #include "ui/C_cluster_49B030.hpp"
 #include "ui/C_cluster_494560.hpp"
 extern int g_66db5c;
-extern C_cluster_49B030* g_66db74;
+extern RGE_Object_Manager* g_66db74;
 extern unsigned char g_65e3c5;
 extern unsigned char g_65e3c7;
 extern unsigned char g_65e3c9;

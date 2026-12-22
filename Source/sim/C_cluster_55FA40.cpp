@@ -2008,7 +2008,7 @@ struct Map55F200 {
     Bodies55F200* bodies_8eec;  // +8EEC
 };
 struct Ctx55F200 { char pad_00[0x88]; VisGrid* zmap_88; RGE_Game_World* world_8c; };
-struct Own55F200 { char pad_00[0x74]; C_vt621200** types_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
+struct Own55F200 { char pad_00[0x74]; RGE_Master_Static_Object** types_74; char pad_78[0x8c - 0x78]; RGE_Game_World* world_8c; };
 struct Block55F200 { int Blocked_40C980(float x, float y); };
 struct Player55F200 {
     char pad_00[0xf0];
@@ -2887,7 +2887,7 @@ fail0:
             else
                 st->zone_12c = (unsigned char)((Obj55FA40*)tgt)->Zone_52BEA0();
         } else {
-            st->zone_128 = ((C_vt61D460*)player_100->rules_1348)->M_40CFE0();
+            st->zone_128 = ((DiplomacyAIModule*)player_100->rules_1348)->M_40CFE0();
             if (st->zone_128 < 0) {
                 st->state_10c = 0;
                 return 0;
@@ -3713,7 +3713,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 #include "ui/C_cluster_49B030.hpp"
 #include "app/C_vt61CE24.hpp"
 #include "engine-late/C_vt62D238.hpp"
-extern C_cluster_49B030* g_66db74;
+extern RGE_Object_Manager* g_66db74;
 #define MAP_5633D0 (*(Grid55FA40*)&g_7519F0)
 // WIP: 291 instructions differ (was 352; permute: if->ternary Fill_473500, field ptr fp1=&o->type_8, temp tmp1 id_0, do-while->while(1)+break, split reassigned y into y_s1/y_s1_s1; cleaned tmp1, dead restore, ternary parens and formatting; kept fp1 and y_s1 init for gain). Left: register/scheduling differences.
 // logic-check 2026-12-16: imms 0/4 = codegen: 0x5050505-style values are our switch tables past the body end; -5 is add ecx,-5 vs lea [ecx-5]; -2 is `and ~1; inc` vs `and 2; dec` for the same +-1 step; call targets identical in order
@@ -5763,7 +5763,7 @@ public:
     virtual void v288();
     virtual int Moving_28C();  // +0x28C 0x48F7F0
     int id_4;                     // +0x04
-    C_vt621200* type_8;           // +0x08
+    RGE_Master_Static_Object* type_8;           // +0x08
     RGE_Player* info_c;          // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -5815,15 +5815,15 @@ static inline int Test568DA0(C_vt629C38_Flags* f, int b) { return (f->bits & g_6
 // (unsigned)((int)now - 900000), int now, -900000 + now, unsigned cast of the
 // literal all give add -900000.
 #ifndef MATCHED_NATIVE
-static inline int AcG568DA0_1(C_vt629C38* p) { return p->count_f0; }
-static inline C_vt629C38_Flags AcG568DA0_2(C_vt629C38* p) { return p->flags_1a0; }
+static inline int AcG568DA0_1(TacticalAIGroup* p) { return p->count_f0; }
+static inline C_vt629C38_Flags AcG568DA0_2(TacticalAIGroup* p) { return p->flags_1a0; }
 static inline int AcG568DA0_7(Unit568DA0* p) { return p->id_4; }
 static inline int AcG568DA0_29(C_cluster_55FA40::Track55FA40* p) { return p->f10; }
 static inline Player55FA40* AcG568DA0_30(C_cluster_55FA40* p) { return p->player_100; }
 #endif
 // 2026-12-21 wave 6 (200 -> 150: g->count_f0, g->flags_1a0, o->id_4, t->f10 and one player_100 read through inline accessors at one site each; E5's accgreedy).
 WIP_FUNC(0x568DA0)   // 3599 vs 3611 B, logic complete; from +0x600 (track ring, candidate loop) only frame offsets and `add eax,-900000` (orig `sub eax,900000`; every spelling tried gives add); before that register roles: orig keeps g in esi only up to the static init (reloaded after), the 0x400 counter and j in ebp and no zero/one constant registers, and `this` in ebx across the shore x-loop (hit byte in memory); ours g in ebp, zero const in esi, hit in bl (tried: static as real C++ statics, j/x/y/o scopes, hit types, loop forms, permute 6x40)
-Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, C_vt629C38* g, unsigned int start, int* found,
+Rec55FA40* C_cluster_55FA40::Find_568DA0(int player, TacticalAIGroup* g, unsigned int start, int* found,
                                          int otherZone, int boat, int* ok)
 {
 #ifndef MATCHED_NATIVE

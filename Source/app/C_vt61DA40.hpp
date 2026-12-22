@@ -42,7 +42,8 @@ struct S52C470Spr {
 
 struct C_vt61DA40_UpdOwner;
 class C_vt61DA40_UpdTgt;
-class C_vt61DA40 {
+// vtable 0x61DA40 (was C_vt61DA40)
+class RGE_Animated_Object {
 public:
     void* f_0;  // +0x0 vptr (0x61DA40 family vtable: 265 vcalls through it)
     float f_4;  // +0x4
@@ -82,7 +83,7 @@ public:
     bool M_547EE0();
     void M_41A3F0(int a, int b, int c);
     void AddWorker_52B400(int a, int b, int c);   // 0x52B400, C_vt627094 slot +0xCC
-    C_vt61DA40* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
+    RGE_Animated_Object* D_45D0F0(int flags);   // 0x45D0F0 scalar deleting dtor (slot 0)
     void M_41A3E0(int a1);
     void M_41A3B0(int a1);
     void Reinit_526B00(int a1, int a2, int a3, int a4, int a5);

@@ -757,7 +757,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 struct S574CA0Obj {
     char pad_00[4];
     int id_4;
-    C_vt621200* type_8;
+    RGE_Master_Static_Object* type_8;
     char pad_0c[0x38 - 0x0c];
     float x_38;
     float y_3c;
@@ -2311,7 +2311,7 @@ class T577D20Obj {
 public:
     int vtbl_00;
     int id_4;                     // +0x4
-    C_vt621200* type_8;          // +0x8
+    RGE_Master_Static_Object* type_8;          // +0x8
     int Owner_52BDA0();
 };
 struct T577D20World { char pad_00[0x8c]; RGE_Game_World* objects_8c; };
@@ -2651,7 +2651,7 @@ extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
 // Pass-1 tail shapes (continue/if-ok/switch) unchanged at 98.
 // 2026-12-21 wave 6 (98 -> 96): the task-8 target id named before the Get_410F20 call (argloc sweep).
 static inline void SetSub_5787C0(T629C5CGroup* h, int v) { h->sub_f8 = v; }
-static inline int AcG5787C0_10(C_vt629C38* p) { return p->f_fc; }
+static inline int AcG5787C0_10(TacticalAIGroup* p) { return p->f_fc; }
 static inline C_vt629C5C_Owner* AcG5787C0_31(TribeTacticalAIModule* p) { return p->player_f4; }
 // 2026-12-21 wave 6 (96 -> 78: one g->f_fc and two player_f4 reads through inline accessors; E5's accgreedy).
 WIP_FUNC(0x5787C0)
@@ -2872,7 +2872,7 @@ class T57B7B0Obj {
 public:
     int vtbl_00;
     int id_4;                     // +0x4
-    C_vt621200* type_8;          // +0x8
+    RGE_Master_Static_Object* type_8;          // +0x8
     char pad_0c[0x40 - 0x0c];
     float z_40;                   // +0x40
     float f44;                    // +0x44
@@ -3160,7 +3160,7 @@ public:
     virtual int M_C0(int id, int a);                                     // +0xC0
 };
 #define Own579AF0(o) ((C_vt629C5C_World*)(o)->owner_int_0c)
-#define Type579AF0(o) ((C_vt621200*)(o)->master_08)
+#define Type579AF0(o) ((RGE_Master_Static_Object*)(o)->master_08)
 #define Act579AF0(o) (((T629C5CUnit*)(o))->Get_52BDA0())
 #endif
 MATCH_FUNC(0x579AF0)
@@ -3655,7 +3655,7 @@ struct S57BAC0Obj {
     virtual void V13a(); virtual void V13b();
     virtual S57BAC0Obj* Target_d8();
     int f4;                 // +4
-    C_vt621200* type_8;    // +8
+    RGE_Master_Static_Object* type_8;    // +8
     char pad_0c[0x44 - 0xc];
     float f44;              // +44
     S57BAC0Ord* Order_52BDA0();

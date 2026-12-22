@@ -142,7 +142,7 @@ struct TObHit {                           // 16 bytes
 struct TObUnit {
     char pad_00[4];
     int id_4;                             // +0x04
-    C_vt621200* type_8;                      // +0x08
+    RGE_Master_Static_Object* type_8;                      // +0x08
     RGE_Player* owner_C;                    // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                           // +0x38
@@ -326,7 +326,7 @@ void TObHelper::M_494570()
 // duplicate body/marker is defined here. It is called from M_494570 below.
 
 MATCH_FUNC(0x49AFB0)
-C_cluster_49B030* C_cluster_49B030::Ctor_49AFB0()
+RGE_Object_Manager* RGE_Object_Manager::Ctor_49AFB0()
 {
     filter_1FC = -2;
     memset(bufA_28, 0, sizeof(bufA_28));
@@ -343,7 +343,7 @@ C_cluster_49B030* C_cluster_49B030::Ctor_49AFB0()
 
 // 0x49B030 — destructor: free everything, close the log.
 MATCH_FUNC(0x49B030)
-void C_cluster_49B030::Dtor_49B030()
+void RGE_Object_Manager::Dtor_49B030()
 {
     Free_49B4D0();
     if (g_66E840 && log_1C0)
@@ -353,7 +353,7 @@ void C_cluster_49B030::Dtor_49B030()
 // 0x49B060 — zero all state, (re)allocate the eight scratch buffer pairs and
 // clear the global pick rect.
 MATCH_FUNC(0x49B060)
-void C_cluster_49B030::Reset_49B060()
+void RGE_Object_Manager::Reset_49B060()
 {
     inited_0 = 0;
     world_4 = 0;
@@ -408,7 +408,7 @@ void C_cluster_49B030::Reset_49B060()
 // quadtree levels (cell size 0x1000 halved to fit 2*max(w,h), down to 8) and
 // the xor-to-level table, the helper and four spare nodes.
 MATCH_FUNC(0x49B1D0)
-char C_cluster_49B030::Init_49B1D0(RGE_Game_World* w)
+char RGE_Object_Manager::Init_49B1D0(RGE_Game_World* w)
 {
     world_4 = w;
     width_8 = w->map_34->width;
@@ -483,7 +483,7 @@ char C_cluster_49B030::Init_49B1D0(RGE_Game_World* w)
 // the cells base first, the original [cells + off] SIB order (docs/matching.md,
 // "SIB base/index order").
 MATCH_FUNC(0x49B4D0)
-char C_cluster_49B030::Free_49B4D0()
+char RGE_Object_Manager::Free_49B4D0()
 {
     int i;
     for (i = 0; i < 4; i++)
@@ -525,7 +525,7 @@ char C_cluster_49B030::Free_49B4D0()
 // 0x49B5E0 — refresh the low byte of every tile word from the map terrain's
 // obstruction class (0x653360 table).
 MATCH_FUNC(0x49B5E0)
-char C_cluster_49B030::Terrain_49B5E0()
+char RGE_Object_Manager::Terrain_49B5E0()
 {
     RGE_Map* map = world_4->map_34;
     for (int y = 0; y < height_C; y++) {
@@ -541,9 +541,9 @@ char C_cluster_49B030::Terrain_49B5E0()
 // tiles; class >= 2 (re)files its node in the quadtree cell of its footprint
 // and records the shape (2 solid square, 3 square, 5 circle).
 MATCH_FUNC(0x49B660)
-char C_cluster_49B030::Add_49B660(TObUnit* u)
+char RGE_Object_Manager::Add_49B660(TObUnit* u)
 {
-    C_vt621200* t = u->type_8;
+    RGE_Master_Static_Object* t = u->type_8;
     TObNode* n = u->node_50;
     int cls = t->obstruction_type_a1;
     int kind = t->obstruction_class_a2;
@@ -677,7 +677,7 @@ char C_cluster_49B030::Add_49B660(TObUnit* u)
 // 0x49BBB0 — remove a unit's obstruction: class 1/2 clear its footprint tiles,
 // class >= 2 unlink its quadtree node (logging when enabled).
 MATCH_FUNC(0x49BBB0)
-char C_cluster_49B030::Remove_49BBB0(TObUnit* u)
+char RGE_Object_Manager::Remove_49BBB0(TObUnit* u)
 {
     int cls = u->type_8->obstruction_type_a1;
     if (g_66E840 && log_1C0)
@@ -685,7 +685,7 @@ char C_cluster_49B030::Remove_49BBB0(TObUnit* u)
     if (cls <= 0)
         return 0;
     if (cls <= 2) {
-        C_vt621200* t = u->type_8;
+        RGE_Master_Static_Object* t = u->type_8;
         int y1 = (int)(t->radius_y_38 + u->y_3C) - 1;
         int x1 = (int)(t->radius_x_34 + u->x_38) - 1;
         int y0 = (int)(u->y_3C - t->radius_y_38);
@@ -720,7 +720,7 @@ int __stdcall sub_49BCA0(int a1, char a2)
 // 0x49BCC0 — drop every marked tile node: toggle its tile's 0x80 bit back,
 // unlink it from its cell and free it.
 MATCH_FUNC(0x49BCC0)
-void C_cluster_49B030::ClearMarks_49BCC0()
+void RGE_Object_Manager::ClearMarks_49BCC0()
 {
     TObNode* p = marked_1F8;
     if (g_66E840 && log_1C0)
@@ -743,7 +743,7 @@ void C_cluster_49B030::ClearMarks_49BCC0()
 // 0x49BD80 — mark one tile: toggle its 0x80 bit and add a 1x1 box node to
 // the quadtree and the marked list.
 MATCH_FUNC(0x49BD80)
-void C_cluster_49B030::Mark_49BD80(int x, int y)
+void RGE_Object_Manager::Mark_49BD80(int x, int y)
 {
     if (g_66E840 && log_1C0)
         sub_5FD58E_fprintf(log_1C0, (const char*)ADDR(0x653508), x, y);
@@ -795,7 +795,7 @@ void C_cluster_49B030::Mark_49BD80(int x, int y)
 // 0x49BF00 — mark every tile of the (margin-grown) rect whose word has none
 // of the mask bits (mask & 0x7F | 0x80).
 MATCH_FUNC(0x49BF00)
-char C_cluster_49B030::MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask)
+char RGE_Object_Manager::MarkRect_49BF00(float x0, float y0, float x1, float y1, int mask)
 {
     mask = (mask & 0x7F) | 0x80;
     float minx = x0 < x1 ? x0 : x1;
@@ -830,7 +830,7 @@ char C_cluster_49B030::MarkRect_49BF00(float x0, float y0, float x1, float y1, i
 // 0x49C070 — OR together the obstruction classes of every terrain whose
 // weight is positive.
 MATCH_FUNC(0x49C070)
-int C_cluster_49B030::Mask_49C070(float* w)
+int RGE_Object_Manager::Mask_49C070(float* w)
 {
     int mask = 0;
     for (int i = 0; i < 32; i++)
@@ -842,7 +842,7 @@ int C_cluster_49B030::Mask_49C070(float* w)
 // 0x49C0B0 — stamp (kind & 0x3F | owner << 8 | 0x40) << 8 (+0x8000 for kind
 // 5) over the tile rect, keeping each low byte; notify the callback.
 MATCH_FUNC(0x49C0B0)
-char C_cluster_49B030::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u)
+char RGE_Object_Manager::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int owner, TObUnit* u)
 {
     int v = ((kind & 0x3F) | (owner << 8) | 0x40) << 8;
     if (kind == 5)
@@ -857,7 +857,7 @@ char C_cluster_49B030::Fill_49C0B0(int x0, int y0, int x1, int y1, int kind, int
 
 // 0x49C140 — clear the high bytes of every tile word in the rect; notify.
 MATCH_FUNC(0x49C140)
-char C_cluster_49B030::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
+char RGE_Object_Manager::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
 {
     for (int y = y0; y <= y1; y++)
         for (int x = x0; x <= x1; x++)
@@ -869,7 +869,7 @@ char C_cluster_49B030::Clear_49C140(int x0, int y0, int x1, int y1, TObUnit* u)
 
 // 0x49C1B0 — store the obstruction callback pointer and its context.
 MATCH_FUNC(0x49C1B0)
-void C_cluster_49B030::SetCallback_49C1B0(TObCallback cb, int ctx)
+void RGE_Object_Manager::SetCallback_49C1B0(TObCallback cb, int ctx)
 {
     cb_1F0 = cb;
     cbCtx_1F4 = ctx;
@@ -877,7 +877,7 @@ void C_cluster_49B030::SetCallback_49C1B0(TObCallback cb, int ctx)
 
 // 0x49C1D0 — unlink every node of the unit's +0x54 chain.
 MATCH_FUNC(0x49C1D0)
-char C_cluster_49B030::UnlinkAll_49C1D0(TObUnit* u)
+char RGE_Object_Manager::UnlinkAll_49C1D0(TObUnit* u)
 {
     TObNode* p = u->node_54;
     if (p) {
@@ -896,7 +896,7 @@ char C_cluster_49B030::UnlinkAll_49C1D0(TObUnit* u)
 // 0x49C210 — unlink a node from its cell (swap-with-last), drop the 0xED
 // count, and return it to the pool.
 MATCH_FUNC(0x49C210)
-void C_cluster_49B030::Unlink_49C210(TObNode* p)
+void RGE_Object_Manager::Unlink_49C210(TObNode* p)
 {
     if (p == 0)
         return;
@@ -915,7 +915,7 @@ void C_cluster_49B030::Unlink_49C210(TObNode* p)
 
 // 0x49C270 — set the id skip list (enabled only with a list and count > 0).
 MATCH_FUNC(0x49C270)
-void C_cluster_49B030::SetSkip_49C270(unsigned char on, int* skip, int count)
+void RGE_Object_Manager::SetSkip_49C270(unsigned char on, int* skip, int count)
 {
     if (skip == 0)
         on = 0;
@@ -933,7 +933,7 @@ void C_cluster_49B030::SetSkip_49C270(unsigned char on, int* skip, int count)
 
 // 0x49C2C0 — store the hit-list pointer, its count slot and its capacity.
 MATCH_FUNC(0x49C2C0)
-void C_cluster_49B030::SetHits_49C2C0(TObHit* hits, int* count, int max)
+void RGE_Object_Manager::SetHits_49C2C0(TObHit* hits, int* count, int max)
 {
     hits_1DC = hits;
     hitCount_1E0 = count;
@@ -942,7 +942,7 @@ void C_cluster_49B030::SetHits_49C2C0(TObHit* hits, int* count, int max)
 
 // 0x49C2F0 — store the margin flag byte and the margin value.
 MATCH_FUNC(0x49C2F0)
-void C_cluster_49B030::SetMargin_49C2F0(unsigned char a, float b)
+void RGE_Object_Manager::SetMargin_49C2F0(unsigned char a, float b)
 {
     useMargin_1EA = a;
     margin_1EC = b;
@@ -953,7 +953,7 @@ void C_cluster_49B030::SetMargin_49C2F0(unsigned char a, float b)
 // leaves the map, else walk the containing cell up the levels and then
 // every overlapping cell of the finer levels; 1 at the first hit.
 MATCH_FUNC(0x49C310)
-char C_cluster_49B030::Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids)
+char RGE_Object_Manager::Blocked_49C310(float x0, float y0, float x1, float y1, unsigned int flags, int filter, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     filter_1FC = filter;
@@ -1058,7 +1058,7 @@ char C_cluster_49B030::Blocked_49C310(float x0, float y0, float x1, float y1, un
 // 0x49C760 — any-hit sibling of Collect_49D460: returns 1 at the first
 // selectable item of grid row `row` that overlaps the global pick rect.
 MATCH_FUNC(0x49C760)
-char C_cluster_49B030::Any_49C760(int row, unsigned int a2, int* ids, int nids)
+char RGE_Object_Manager::Any_49C760(int row, unsigned int a2, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     TObCell* cell = &this->cells_90[row];
@@ -1120,7 +1120,7 @@ char C_cluster_49B030::Any_49C760(int row, unsigned int a2, int* ids, int nids)
 // item of grid row `row` whose (margin-grown) box contains the global pick
 // point; no shape test.
 MATCH_FUNC(0x49C960)
-char C_cluster_49B030::AnyPoint_49C960(int row, unsigned int a2, int* ids, int nids)
+char RGE_Object_Manager::AnyPoint_49C960(int row, unsigned int a2, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     TObCell* cell = &this->cells_90[row];
@@ -1179,7 +1179,7 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
 // kind 3, 1x1 box at the integer crossing, id (x|0xFFFCFF00)<<8|y) and
 // append it to out[*n], stopping once *n reaches max.
 MATCH_FUNC(0x49CB40)
-void C_cluster_49B030::Edge_49CB40(float x0, float y0, float x1, float y1, int* n, TObNode** out, int max)
+void RGE_Object_Manager::Edge_49CB40(float x0, float y0, float x1, float y1, int* n, TObNode** out, int max)
 {
     float ox, oy;
     int ix, iy;
@@ -1313,7 +1313,7 @@ void __cdecl Intersect_49CEE0(float x1, float y1, float x2, float y2,
 // level-walk shift pair and the inner loop counters (shared frame slots,
 // ranked ahead of ix0/iy0); prologue order and ObMin follow Blocked_49C310.
 MATCH_FUNC(0x49CF60)
-char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out, int max, int filter, int* ids, int nids)
+char RGE_Object_Manager::Scan_49CF60(float x0, float y0, float x1, float y1, unsigned int flags, int* n, TObNode** out, int max, int filter, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     this->filter_1FC = filter;
@@ -1418,7 +1418,7 @@ char C_cluster_49B030::Scan_49CF60(float x0, float y0, float x1, float y1, unsig
 // Collects the selectable items of grid row `row` whose rect overlaps the
 // global pick rect at 0x66E810..0x66E82C into out[*n] (up to max).
 MATCH_FUNC(0x49D460)
-char C_cluster_49B030::Collect_49D460(int row, int a2, int* n, TObNode** out, int max, int* ids, int nids)
+char RGE_Object_Manager::Collect_49D460(int row, int a2, int* n, TObNode** out, int max, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     if (*n >= max)
@@ -1520,7 +1520,7 @@ S49D460_CCW_BODY
 
 // 0x49D770 — append (node, id, point) to the hit list while there is room.
 MATCH_FUNC(0x49D770)
-char C_cluster_49B030::AddHit_49D770(TObNode* it, TObPoint* p)
+char RGE_Object_Manager::AddHit_49D770(TObNode* it, TObPoint* p)
 {
     int n = *hitCount_1E0;
     if (n >= hitMax_1E4)
@@ -1564,7 +1564,7 @@ inline int SegsCross_49D7E0(S49D460Pt a2, S49D460Pt a1, S49D460Pt b2, S49D460Pt 
 // inline pushes CcwInline over the inline budget (out-of-line Ccw calls, 243); all-inline
 // expression form: 23.
 WIP_FUNC(0x49D7E0)
-char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
+char RGE_Object_Manager::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     S49D460Pt p;
@@ -1598,7 +1598,7 @@ char C_cluster_49B030::Hit_49D7E0(float x1, float y1, float x2, float y2, TObNod
 // min = `a < (double)b`, maxy = `b < (double)a`, and `(v[3]) + margin` keeps
 // the original's fld v / fadd margin order (a no-op node flips the commutative add).
 MATCH_FUNC(0x49DB10)
-char C_cluster_49B030::HitSegment_49DB10(TObNode* it)
+char RGE_Object_Manager::HitSegment_49DB10(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     char hit = 0;
@@ -1655,7 +1655,7 @@ char C_cluster_49B030::HitSegment_49DB10(TObNode* it)
 // 0x49DEC0 — 0x49DB10 that stops at the first crossing edge.
 // Same min/max and `(v[3]) + margin` spellings as 0x49DB10.
 MATCH_FUNC(0x49DEC0)
-char C_cluster_49B030::HitSegmentAny_49DEC0(TObNode* it)
+char RGE_Object_Manager::HitSegmentAny_49DEC0(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     float minx = it->v_20[0] < (double)it->v_20[2] ? (it->v_20[0]) : (it->v_20[2]);
@@ -1708,7 +1708,7 @@ char C_cluster_49B030::HitSegmentAny_49DEC0(TObNode* it)
 // inverted fourth test keeps the shared `hit = 1` tail at the end; the
 // end-point tests are one || (first success jumps past the second).
 MATCH_FUNC(0x49E290)
-char C_cluster_49B030::HitBox_49E290(TObNode* it)
+char RGE_Object_Manager::HitBox_49E290(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     char hit = 0;
@@ -1762,7 +1762,7 @@ char C_cluster_49B030::HitBox_49E290(TObNode* it)
 
 // 0x49E5A0 — 0x49E290 that stops at the first crossing edge.
 MATCH_FUNC(0x49E5A0)
-char C_cluster_49B030::HitBoxAny_49E5A0(TObNode* it)
+char RGE_Object_Manager::HitBoxAny_49E5A0(TObNode* it)
 {
 #ifndef MATCHED_NATIVE
     if (useMargin_1EA) {
@@ -1811,7 +1811,7 @@ char C_cluster_49B030::HitBoxAny_49E5A0(TObNode* it)
 // selectable node of the cell whose (margin-grown) box holds the global pick
 // rect goes into out[*n] (up to max), no shape test.
 MATCH_FUNC(0x49E8D0)
-char C_cluster_49B030::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids)
+char RGE_Object_Manager::CollectPoint_49E8D0(int cell, int a2, int* n, TObNode** out, int max, int* ids, int nids)
 {
 #ifndef MATCHED_NATIVE
     if (*n >= max)
@@ -1885,7 +1885,7 @@ public:
 };
 extern TObDrawList* g_7407b0;
 MATCH_FUNC(0x49EAE0)
-char C_cluster_49B030::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
+char RGE_Object_Manager::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
 {
 #ifndef MATCHED_NATIVE
     RGE_Map* map = world_4->map_34;
@@ -2006,7 +2006,7 @@ char C_cluster_49B030::DrawShape_49EAE0(TObNode* s, int key, int color, int id)
 // line list `list` (+0x28 / +0x48 / +0x68, 1023 max).
 struct TObLine { int x0, y0, x1, y1; };
 MATCH_FUNC(0x49F150)
-void C_cluster_49B030::AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list)
+void RGE_Object_Manager::AddLine_49F150(int x0, int y0, int x1, int y1, int color, int list)
 {
     int n = count_68[list];
     if (n < 0x3ff) {
@@ -2022,7 +2022,7 @@ void C_cluster_49B030::AddLine_49F150(int x0, int y0, int x1, int y1, int color,
 // 0x49F1C0 — project a world-space segment through the map (0x47D410) and
 // queue it on the global obstruction manager's line list.
 #include "ui/C_vt6213C0.hpp"
-extern C_cluster_49B030* g_66db74;
+extern RGE_Object_Manager* g_66db74;
 // WIP: only the second call's y1 load is scheduled before `push 0` (original: after);
 // tried param-home outputs, an inline map getter, a map local, permute.py.
 // W4-03: split/joined sx/sy declarations, int s[4], `false` a5: no change.

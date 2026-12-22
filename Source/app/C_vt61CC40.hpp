@@ -12,7 +12,8 @@ class CC40Obj;
 struct CC40HitList;
 
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CC40_Base
-class C_vt61CC40 : public RGE_Action {
+// vtable 0x61CC40 (was C_vt61CC40)
+class RGE_Action_Missile : public RGE_Action {
 public:
     void M_406670(bool a1);                                    // +0x1C (slot 7)   // slot body (the slot is the base's)
     char Update_406B70();                                      // +0x28 (slot 10)   // slot body (the slot is the base's)
@@ -26,7 +27,7 @@ public:
     unsigned char mode_58;        // +0x58 hit mode (0 target only, 1 area, 2 any)
     char pad_59[3];
     CC40HitList* hits_5c;         // +0x5C objects already hit
-    C_vt61CC40* D_406530(int flags);   // 0x406530 scalar deleting dtor (slot 0)
+    RGE_Action_Missile* D_406530(int flags);   // 0x406530 scalar deleting dtor (slot 0)
     void M_407300(void* a1);
     void GetAim_4066B0(float* x, float* y, float* z);   // 0x4066B0 aim point (stored point + scatter)
 };

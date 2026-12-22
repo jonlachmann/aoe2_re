@@ -305,7 +305,7 @@ public:
     void Other_44e2f0();
 };
 MATCH_FUNC(0x44E2D0)
-C_vt61FD48* C_vt61FD48::D_44E2D0(int flags)
+TRIBE_Dialog_Send_Message* TRIBE_Dialog_Send_Message::D_44E2D0(int flags)
 {
     ((Td44e2f0*)this)->Other_44e2f0();
     if (flags & 1)
@@ -409,7 +409,7 @@ extern char g_662be0[];
 // (scratchpad acc2 sweep; first site alone 2, the others alone 4).
 static inline RGE_Game_World* World44E450() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x44E450)
-int C_vt61FD48::Notify_44E450(TPanel* who, int code, int a3, int a4)
+int TRIBE_Dialog_Send_Message::Notify_44E450(TPanel* who, int code, int a3, int a4)
 {
     char buf[68];
     int i;
@@ -541,7 +541,7 @@ int C_vt61FD48::Notify_44E450(TPanel* who, int code, int a3, int a4)
 // The redraw is written in both arms: VC6 merges the copies, but the extra
 // pick moves the hide loop's scratch rotation to the original's (edx first).
 MATCH_FUNC(0x44EA30)
-void C_vt61FD48::Toggle_44EA30()
+void TRIBE_Dialog_Send_Message::Toggle_44EA30()
 {
     int i;
     if (!no_icons_89c) {
@@ -579,7 +579,7 @@ void C_vt61FD48::Toggle_44EA30()
 // 0x44EB40 — store both check boxes of every used row into the 0x664524
 // player table (0x422D50 / 0x422D90).
 MATCH_FUNC(0x44EB40)
-void C_vt61FD48::Apply_44EB40()
+void TRIBE_Dialog_Send_Message::Apply_44EB40()
 {
     for (int i = 0; i < 8; i++) {
         if (players_8d0[i] && checkA_844[i]) {
@@ -605,7 +605,7 @@ struct T44EBB0Civ {
 // 0x44EBB0 — draw: the panel_ez body, then the civ icon of each row's
 // player at x + 0x50, y + +0x8F0 + row * 0x1E.
 MATCH_FUNC(0x44EBB0)
-void C_vt61FD48::Draw_44EBB0()
+void TRIBE_Dialog_Send_Message::Draw_44EBB0()
 {
     Draw_4A2F40();
     if (!shape_8c8)
@@ -630,7 +630,7 @@ void C_vt61FD48::Draw_44EBB0()
 // oldest of 100 lines, append the player's 0x664524 text and keep the view
 // scrolled to the end when it was there.
 MATCH_FUNC(0x44EC60)
-void C_vt61FD48::AddChat_44EC60(int player)
+void TRIBE_Dialog_Send_Message::AddChat_44EC60(int player)
 {
     if (g_6645c4->Get9A9_4217B0())
         return;
@@ -650,7 +650,7 @@ void C_vt61FD48::AddChat_44EC60(int player)
 // 0x44ECF0 — mouse handler: a press outside the screen (slot +0xCC) acts as
 // the ok button; otherwise the panel_ez handler 0x4A3370.
 MATCH_FUNC(0x44ECF0)
-int C_vt61FD48::Mouse_44ECF0(int a1, int x, int y, int a4, int a5)
+int TRIBE_Dialog_Send_Message::Mouse_44ECF0(int a1, int x, int y, int a4, int a5)
 {
     if (!Contains_CC(x, y)) {
         Notify_C4(edit_8a4, 1, 0, 0);
@@ -671,7 +671,7 @@ public:
     virtual int IsAlly_1C(int player);   // +0x1C (0x4AAEE0)
 };
 MATCH_FUNC(0x44ED50)
-void C_vt61FD48::Send_44ED50(char* text)
+void TRIBE_Dialog_Send_Message::Send_44ED50(char* text)
 {
     unsigned char saved[9];
     int i;

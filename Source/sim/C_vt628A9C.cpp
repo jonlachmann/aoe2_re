@@ -220,7 +220,7 @@ char C_vt628A9C::Update_5464C0()
                 if (s)
                     s->Play_51FF10(1, x, y, -1, -1);
             }
-            actor_08->SetType_408010((C_vt621200*)(((T5464C0Res*)((RGE_Static_Object*)actor_08)->owner_0c->masters_74)->f1f4));
+            actor_08->SetType_408010((RGE_Master_Static_Object*)(((T5464C0Res*)((RGE_Static_Object*)actor_08)->owner_0c->masters_74)->f1f4));
         }
         break;
     case 1:

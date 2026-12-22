@@ -52,7 +52,7 @@ T_40A480::T_40A480(int a1, int a2)
 #endif
 
 MATCH_FUNC(0x40A5C0)
-C_vt61D328* C_vt61D328::D_40A5C0(int flags)
+BuildAIModule* BuildAIModule::D_40A5C0(int flags)
 {
     ((Td40aaa0*)this)->Other_40aaa0();
     if (flags & 1)
@@ -224,7 +224,7 @@ public:
 MATCH_FUNC(0x40AAA0)
 T_40AAA0::~T_40AAA0()
 {
-    ((C_vt61D328*)this)->Clear_40B440();
+    ((BuildAIModule*)this)->Clear_40B440();
 }
 #endif
 
@@ -242,7 +242,7 @@ public:
     int Get_40A390();
 };
 MATCH_FUNC(0x40AB40)
-int C_vt61D328::Save_40AB40(int fd)
+int BuildAIModule::Save_40AB40(int fd)
 {
     char buf[0x104];
     int iv;
@@ -342,13 +342,13 @@ public:
     int GetX_47DA00();
     int Get_47ADA0();
 };
-extern "C" void __cdecl Log_40B060(C_vt61D328* m, char* fmt, ...);   // 0x411630
-typedef void (__cdecl* FnLog3_40B060)(C_vt61D328* m, char* fmt, char* a);
-typedef void (__cdecl* FnLog15_40B060)(C_vt61D328* m, char* fmt, int a1, char* a2, int a3,
+extern "C" void __cdecl Log_40B060(BuildAIModule* m, char* fmt, ...);   // 0x411630
+typedef void (__cdecl* FnLog3_40B060)(BuildAIModule* m, char* fmt, char* a);
+typedef void (__cdecl* FnLog15_40B060)(BuildAIModule* m, char* fmt, int a1, char* a2, int a3,
                                        int a4, int a5, int a6, int a7, int a8, int a9,
                                        int a10, int a11, int a12, int a13);
 MATCH_FUNC(0x40B060)
-void C_vt61D328::Dump_40B060()
+void BuildAIModule::Dump_40B060()
 {
     ((FnLog3_40B060)Log_40B060)(this, (char*)0x64d214, name_1a8);
     for (N40B060* n = (N40B060*)list_f0.field_6c; n != &list_f0 && n; n = (N40B060*)n->field_6c) {
@@ -408,7 +408,7 @@ public:
 };
 extern "C" char* __cdecl sub_5FCB40(char* dst, const char* src, int n);   // strncpy
 MATCH_FUNC(0x40B1A0)
-int C_vt61D328::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6)
+int BuildAIModule::Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6)
 {
     char name[64];
     float w, h;
@@ -470,7 +470,7 @@ public:
 };
 // 0x40B3B0 — unlink node n and delete it (virtual deleting dtor).
 MATCH_FUNC(0x40B3B0)
-void C_vt61D328::Remove_40B3B0(N40B3B0* n)
+void BuildAIModule::Remove_40B3B0(N40B3B0* n)
 {
     if (n) {
         n->prev_70->next_6c = n->next_6c;
@@ -482,7 +482,7 @@ void C_vt61D328::Remove_40B3B0(N40B3B0* n)
 // 0x40B3E0 — nodes with 0x48F970 == a and 0x40A310 == b whose 0x40A330 or
 // 0x40A320 flag is 1.
 MATCH_FUNC(0x40B3E0)
-int C_vt61D328::Count_40B3E0(int a, int b)
+int BuildAIModule::Count_40B3E0(int a, int b)
 {
     int n = 0;
     for (N40B3B0* p = list_f0.field_6c; p != (N40B3B0*)&list_f0 && p; p = p->next_6c)
@@ -494,7 +494,7 @@ int C_vt61D328::Count_40B3E0(int a, int b)
 
 // 0x40B440 — delete every node and reset the sentinel links.
 MATCH_FUNC(0x40B440)
-void C_vt61D328::Clear_40B440()
+void BuildAIModule::Clear_40B440()
 {
     N40B3B0* n = list_f0.field_6c;
     while (n != (N40B3B0*)&list_f0 && n) {
@@ -508,7 +508,7 @@ void C_vt61D328::Clear_40B440()
 
 // 0x40B480 — the node whose 0x47DA00 id equals `id`, else 0.
 MATCH_FUNC(0x40B480)
-N40B3B0* C_vt61D328::Find_40B480(int id)
+N40B3B0* BuildAIModule::Find_40B480(int id)
 {
     for (N40B3B0* n = list_f0.field_6c; n != (N40B3B0*)&list_f0 && n; n = n->next_6c)
         if (n->Id_47DA00() == id)
@@ -531,13 +531,13 @@ void A40B4C0::Free_40B4C0()
 #endif
 
 MATCH_FUNC(0x411590)
-int C_vt61D328::Get_411590()
+int BuildAIModule::Get_411590()
 {
     return this->field_98;
 }
 
 MATCH_FUNC(0x40A390)
-int C_vt61D328::Get_40A390()
+int BuildAIModule::Get_40A390()
 {
     return this->field_9C;
 }

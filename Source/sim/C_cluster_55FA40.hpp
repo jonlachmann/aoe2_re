@@ -515,7 +515,7 @@ public:
     int Nearest_569F40(float x, float y);
     int Pick_56A0A0(class Obj56A0A0* self);
     char Crowded_56A720(int id);
-    Rec55FA40* Find_568DA0(int player, class C_vt629C38* g, unsigned int start, int* found,
+    Rec55FA40* Find_568DA0(int player, class TacticalAIGroup* g, unsigned int start, int* found,
                            int otherZone, int boat, int* ok);
 };
 

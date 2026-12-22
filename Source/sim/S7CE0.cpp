@@ -52,7 +52,7 @@ void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern float g_6611fc;
 
 MATCH_FUNC(0x597CE0)
-int TRIBE_Master_Combat_Object::Load_597CE0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
+int TRIBE_Master_Combat_Object::Load_597CE0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
 {
 #ifdef MATCHED_NATIVE
     return 1;

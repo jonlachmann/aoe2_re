@@ -39,7 +39,7 @@ public:
 #undef V4_4A68C0
 };
 MATCH_FUNC(0x4A68C0)
-int C_vt621A28_Mover::Step_4A68C0(C_vt621A28* unit, float dt)
+int C_vt621A28_Mover::Step_4A68C0(RGE_Moving_Object* unit, float dt)
 {
     S4A68C0Owner* owner = (S4A68C0Owner*)unit;
     if (!owner)

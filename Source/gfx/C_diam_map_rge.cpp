@@ -626,7 +626,7 @@ public:
     virtual void v40();
     virtual char Selected_104();  // +0x104
     int pad_04;
-    C_vt621200* master_08;     // +0x08
+    RGE_Master_Static_Object* master_08;     // +0x08
     RGE_Player* owner_0c;       // +0x0C
     char pad_10[0x1c - 0x10];
     void* tile_1c;                // +0x1C (placed on the map)
@@ -939,7 +939,7 @@ void RGE_Diamond_Map::DrawObject_444F40(DiamMapObj* obj, unsigned char c1, unsig
             color2 = color;
         }
     } else {
-        C_vt621200* ms = obj->master_08;
+        RGE_Master_Static_Object* ms = obj->master_08;
         mode = ms->minimap_mode_96;
         if (mode == 3)
             color = ms->minimap_color_98;

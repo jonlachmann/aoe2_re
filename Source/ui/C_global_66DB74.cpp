@@ -20,7 +20,7 @@ public:
 #include "ui/C_vt621200.hpp"   // folded: S48BType
 struct S48BTab { char pad[0x60]; void** tab; };
 struct S48BOwn { char pad[0x8c]; S48BTab* f8c; };
-struct S48BObj { int pad0; int f4; C_vt621200* type; S48BOwn* owner; };
+struct S48BObj { int pad0; int f4; RGE_Master_Static_Object* type; S48BOwn* owner; };
 #include "ui/C_vt6213C0.hpp"   // folded: S48BMap
 #include "engine-late/C_vt62D238.hpp"   // folded: S48BWorld
 extern C_global_66DB74* g_66db74;

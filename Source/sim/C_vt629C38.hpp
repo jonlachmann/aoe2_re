@@ -17,14 +17,15 @@ public:
     int Test_578230(int bit);
 };
 
-class C_vt629C38 {
+// vtable 0x629C38 (was C_vt629C38)
+class TacticalAIGroup {
 public:
     int vtbl_00;                  // +0x00 0x629C38
     char pad_04[0x10 - 0x04];     // +0x04 embedded object (0x4A6E60)
     int f10;                      // +0x10 (embedded +0x0C; 0x5774F0 clears it)
     char pad_14[0x38 - 0x14];
-    GPTR(C_vt629C38) next_38;     // +0x38
-    GPTR(C_vt629C38) prev_3c;     // +0x3C
+    GPTR(TacticalAIGroup) next_38;     // +0x38
+    GPTR(TacticalAIGroup) prev_3c;     // +0x3C
     int id_40;                    // +0x40
     int f44;                      // +0x44
     int type_48;                  // +0x48
@@ -64,7 +65,7 @@ public:
     int f250;                     // +0x250
     int f254;                     // +0x254
 
-    C_vt629C38();                 // 0x56F9C0
+    TacticalAIGroup();                 // 0x56F9C0
 
     int AddUnit_570790(int id);
     int Remove_570850(int i);
@@ -83,5 +84,5 @@ public:
     int Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player);
     int Get_5716A0(int i);
     int Add_5716C0(int id);
-    C_vt629C38* D_56FAD0(int flags);   // 0x56FAD0 scalar deleting dtor
+    TacticalAIGroup* D_56FAD0(int flags);   // 0x56FAD0 scalar deleting dtor
 };

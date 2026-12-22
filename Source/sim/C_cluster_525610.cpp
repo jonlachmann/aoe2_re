@@ -8,7 +8,7 @@ extern float g_6611fc;                                // data file version
 
 // 0x525010 — default constructor: empty record with sprite id `id`.
 MATCH_FUNC(0x525010)
-C_cluster_525610* C_cluster_525610::Init_525010(short id)
+RGE_Sprite* RGE_Sprite::Init_525010(short id)
 {
     table_18 = 0;
     field_72 = id;
@@ -46,7 +46,7 @@ C_cluster_525610* C_cluster_525610::Init_525010(short id)
 // 0x525080 — load the record from the data file (constructor body; the caller
 // does new(0x78)). The +0x75 byte exists from data version 10.72 on.
 MATCH_FUNC(0x525080)
-C_cluster_525610* C_cluster_525610::Init_525080(int fd, RGE_Sound** sounds, C_vt61E15C** table)
+RGE_Sprite* RGE_Sprite::Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table** table)
 {
     short idx;
     table_18 = table;
@@ -107,7 +107,7 @@ C_cluster_525610* C_cluster_525610::Init_525080(int fd, RGE_Sound** sounds, C_vt
 // with cue sounds, "%hd %hd %hd" facing/frame/sound lines (up to 3 per facing).
 extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, ...);
 MATCH_FUNC(0x525300)
-C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, RGE_Sound** sounds)
+RGE_Sprite* RGE_Sprite::Init_525300(void* f, short id, RGE_Sound** sounds)
 {
     short mir, type, layer, flag2, flag4, sel, flag1, flag8, cnt_sound, sound;
     short pal_idx, ncues;
@@ -180,7 +180,7 @@ C_cluster_525610* C_cluster_525610::Init_525300(void* f, short id, RGE_Sound** s
 // 0x5255B0 — destructor: free the loaded shape, the cue table and the
 // delta list.
 void __cdecl sub_5F90B0(char* p);                        // free
-class TSpriteRec_5255B0 : public C_cluster_525610 {
+class TSpriteRec_5255B0 : public RGE_Sprite {
 public:
     ~TSpriteRec_5255B0();
 };
@@ -206,7 +206,7 @@ TSpriteRec_5255B0::~TSpriteRec_5255B0()
 // 0x525610 — resolve the delta list's sprite indices against the loaded
 // sprite table (-1 = this record), then reset the lazy shape.
 MATCH_FUNC(0x525610)
-void C_cluster_525610::Link_525610(C_cluster_525610** sprites)
+void RGE_Sprite::Link_525610(RGE_Sprite** sprites)
 {
     if (count_36 > 0 && data_38 != 0) {
         for (short i = 0; i < count_36; i++) {
@@ -224,7 +224,7 @@ void C_cluster_525610::Link_525610(C_cluster_525610** sprites)
 // written as their +0x0C ids (-1 none).
 void __cdecl sub_4BEBD0(int fd, void* p, int n);     // write n bytes to fd
 MATCH_FUNC(0x525670)
-void C_cluster_525610::Save_525670(int fd)
+void RGE_Sprite::Save_525670(int fd)
 {
     int idx = -1;
     if (sound_3c)
@@ -271,7 +271,7 @@ void C_cluster_525610::Save_525670(int fd)
 }
 
 MATCH_FUNC(0x525870)
-void C_cluster_525610::Set_525870(int unused)
+void RGE_Sprite::Set_525870(int unused)
 {
     this->entry_1c = 0;
     this->field_14 = 1;
@@ -284,7 +284,7 @@ void C_cluster_525610::Set_525870(int unused)
 #include "ui/C_cluster_51FB60.hpp"
 #include "sim/C_vt627094.hpp"   // folded: T525880Unit
 MATCH_FUNC(0x525880)
-void C_cluster_525610::Sound_525880(short from, short to, short facing, RGE_Static_Object* u, int pan, int vol)
+void RGE_Sprite::Sound_525880(short from, short to, short facing, RGE_Static_Object* u, int pan, int vol)
 {
     if (facing >= count_60)
         facing = 0;
@@ -331,7 +331,7 @@ void C_cluster_525610::Sound_525880(short from, short to, short facing, RGE_Stat
 // 0x525A40 — map a facing (a1) to a frame index (base a2). Mirrored records
 // (+0x74) fold facings outside [count_60/4, field_74] and return 1 (draw flipped).
 MATCH_FUNC(0x525A40)
-bool C_cluster_525610::Frame_525A40(int a1, int a2, int* frame)
+bool RGE_Sprite::Frame_525A40(int a1, int a2, int* frame)
 {
     if (field_74 && count_60 == 2) {
         *frame = a2;
@@ -368,7 +368,7 @@ extern S7407B0* g_7407b0;
 // slot 0xB), set the shared draw globals, pick the colour from table_18 or the
 // caller's palette, then draw via the plain or mirrored shape blitter.
 MATCH_FUNC(0x525B00)
-void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char a7)
+void RGE_Sprite::Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char a7)
 {
 #ifndef MATCHED_NATIVE
     char* name = 0;
@@ -438,7 +438,7 @@ void C_cluster_525610::Draw_525B00(int a1, int a2, int x, int y, C_vt61E15C* pal
 // blk-near 2026-12-18: 2 tries + cached guided_search (no improvement), best blk 13 (baseline), no drop.
 // Tried truthy pointer guard data_38 without != 0 (13), ternary frame reset frame >= count_60 ? 0 : frame (74).
 WIP_FUNC(0x525D20)
-int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, C_vt61E15C* pal, TDrawArea* area, unsigned char a9)
+int RGE_Sprite::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9)
 {
     if (frame >= count_60)
         frame = 0;
@@ -447,7 +447,7 @@ int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int
         for (int i = 0; i < count_36; i++) {
             T525Delta* d = &data_38[i];
             if (d->frame_0c < 0 || d->frame_0c == frame) {
-                C_cluster_525610* c = d->sprite_04;
+                RGE_Sprite* c = d->sprite_04;
                 int sf = c->count_60 * frame / count_60;
                 if (c->field_29 <= 10)
                     c->Draw_525B00(sf, a2, d->x_08 + x0, d->y_0a + y0, pal, area, a9);
@@ -467,14 +467,14 @@ int C_cluster_525610::Draw_525D20(int frame, int a2, int x1, int y1, int x0, int
 // 0x525E50 — draw only the type-0x14 parts (children with +0x29 == 20, or
 // this record). The delta-list path returns the loop count (one shared i).
 MATCH_FUNC(0x525E50)
-char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area)
+char RGE_Sprite::Draw_525E50(int frame, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area)
 {
     int i;
     if (frame >= count_60)
         frame = 0;
     if (count_36 > 0 && data_38 != 0) {
         for (i = 0; i < count_36; i++) {
-            C_cluster_525610* c = data_38[i].sprite_04;
+            RGE_Sprite* c = data_38[i].sprite_04;
             T525Delta* d = &data_38[i];
             if (c->field_29 == 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
                 c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
@@ -495,7 +495,7 @@ char C_cluster_525610::Draw_525E50(int frame, int a2, int x, int y, C_vt61E15C* 
 // an explicit off+=16 induction variable: no change (or worse).
 // W7-6: SymPad scan 0..63: no change (SIB order is not the symbol counter).
 MATCH_FUNC(0x525F50)
-char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char skip)
+char RGE_Sprite::Draw_525F50(int frame, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char skip)
 {
     int i;
     void** pp = (void**)&data_38;
@@ -503,7 +503,7 @@ char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, C_vt61E15C* 
         frame = 0;
     if (count_36 > 0 && data_38 != 0) {
         for (i = 0; i < count_36; i++) {
-            C_cluster_525610* c = ((T525Delta*)*pp)[i].sprite_04;
+            RGE_Sprite* c = ((T525Delta*)*pp)[i].sprite_04;
             T525Delta* d = &((T525Delta*)*pp)[i];
             if (c->field_29 != skip && c->field_29 < 0x14 && (d->frame_0c < 0 || d->frame_0c == frame))
                 c->Draw_525B00(c->count_60 * frame / count_60, a2, d->x_08 + x, d->y_0a + y, pal, area, 0);
@@ -520,7 +520,7 @@ char C_cluster_525610::Draw_525F50(int frame, int a2, int x, int y, C_vt61E15C* 
 // 0x526060 — the frame's box (0x51EB90), lazily loading <name>.shp first
 // (timed into app stat slot 0xB); 0 when the record has no shape.
 MATCH_FUNC(0x526060)
-int C_cluster_525610::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
+int RGE_Sprite::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 {
 #ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
@@ -546,7 +546,7 @@ int C_cluster_525610::Box_526060(int* x0, int* y0, int* x1, int* y1, int frame)
 // box over the delta children (frame rescaled to each child) or over this
 // record itself; 0 when the box stays empty.
 MATCH_FUNC(0x526160)
-int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2)
+int RGE_Sprite::Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2)
 {
 #ifndef MATCHED_NATIVE
     if (entry_1c == 0) {
@@ -596,7 +596,7 @@ int C_cluster_525610::Box_526160(short* minx, short* miny, short* maxx, short* m
 // The mirror swaps x0/x1 in place through a negated temp (`t = -x0`); the
 // l/r locals of earlier attempts gave neg-in-esi instead of neg ecx + copy.
 MATCH_FUNC(0x526350)
-int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy)
+int RGE_Sprite::Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy)
 {
     int frame;
     if (a2 >= count_5e)
@@ -680,7 +680,7 @@ int C_cluster_525610::Bounds_526350(short* minx, short* miny, short* maxx, short
 // 0x526430 — lowest +0x29 type over the delta children (20 if none), or
 // this record's type without a delta list.
 MATCH_FUNC(0x526430)
-unsigned char C_cluster_525610::MinType_526430()
+unsigned char RGE_Sprite::MinType_526430()
 {
     if (count_36 == 0)
         return field_29;
@@ -699,7 +699,7 @@ unsigned char C_cluster_525610::MinType_526430()
 // 0x526470 — hit test (x, y): inside the +0x2E..+0x34 box when one is set,
 // else the delta children (offset, frame rescaled) or this record (0x526550).
 MATCH_FUNC(0x526470)
-char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
+char RGE_Sprite::Hit_526470(short x, short y, int frame, int a4)
 {
     if (field_2e != 0 || field_32 != 0) {
         if (field_30 != 0 || field_34 != 0) {
@@ -709,7 +709,7 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
     }
     if (count_36 > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
-            C_cluster_525610* c = data_38[i].sprite_04;
+            RGE_Sprite* c = data_38[i].sprite_04;
             T525Delta* d = &data_38[i];
             int sf = c->count_60 * frame / count_60;
             if (c->Hit_526550(x - d->x_08, y - d->y_0a, sf, a4))
@@ -734,7 +734,7 @@ char C_cluster_525610::Hit_526470(short x, short y, int frame, int a4)
 // W10: the 0x526350 in-place mirror swap (t = -x0) gives 41; all four tests
 // split into single ifs: 36 (same).
 WIP_FUNC(0x526550)
-char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
+char RGE_Sprite::Hit_526550(short x, short y, int frame, int a4)
 {
 #ifndef MATCHED_NATIVE
     int f;
@@ -793,10 +793,10 @@ char C_cluster_525610::Hit_526550(short x, short y, int frame, int a4)
 // bytes, 0x41AC60, shadow on). The players take (record, a2, a1). The
 // stand-in ctors give the original's EH states; bodies are VC6-only.
 #ifndef MATCHED_NATIVE
-class T526710Anim { public: T526710Anim(C_cluster_525610* g, int a2, int a3); char pad_00[0x2c]; };
-class T526710Static { public: T526710Static(C_cluster_525610* g, int a2, int a3, unsigned char shadow); char pad_00[0x18]; };
+class T526710Anim { public: T526710Anim(RGE_Sprite* g, int a2, int a3); char pad_00[0x2c]; };
+class T526710Static { public: T526710Static(RGE_Sprite* g, int a2, int a3, unsigned char shadow); char pad_00[0x18]; };
 MATCH_FUNC(0x526710)
-void* C_cluster_525610::MakeSprite_526710(int a1, int a2)
+void* RGE_Sprite::MakeSprite_526710(int a1, int a2)
 {
     if (field_70 & 1)
         return new T526710Anim(this, a2, a1);
@@ -807,7 +807,7 @@ void* C_cluster_525610::MakeSprite_526710(int a1, int a2)
 // 0x5267D0 — 1 when any delta child (or, without a delta list, this record)
 // has +0x29 <= 5.
 MATCH_FUNC(0x5267D0)
-int C_cluster_525610::Small_5267D0()
+int RGE_Sprite::Small_5267D0()
 {
     if (count_36 > 0 && data_38 != 0) {
         for (int i = 0; i < count_36; i++) {
@@ -823,7 +823,7 @@ int C_cluster_525610::Small_5267D0()
 // 0x526810 — age the lazily loaded shape: +0x24 accumulates time since
 // first use (+0x20 = last tick); after 180 s unused the shape is freed.
 MATCH_FUNC(0x526810)
-void C_cluster_525610::Age_526810(int now)
+void RGE_Sprite::Age_526810(int now)
 {
     if (field_14 && entry_1c) {
         if (field_24 == 0.0) {

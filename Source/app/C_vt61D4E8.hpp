@@ -7,8 +7,9 @@
 #include "Function.hpp"
 #include "app/C_vt61D604.hpp"
 
-class C_vt61D4E8 : public C_vt61D608 {
+// vtable 0x61D4E8 (was C_vt61D4E8)
+class InformationAIModule : public AIModule {
 public:
-    C_vt61D4E8* Init_4107F0(int a4, int player);   // 0x4107F0 ctor
-    C_vt61D4E8* D_410820(int flags);
+    InformationAIModule* Init_4107F0(int a4, int player);   // 0x4107F0 ctor
+    InformationAIModule* D_410820(int flags);
 };

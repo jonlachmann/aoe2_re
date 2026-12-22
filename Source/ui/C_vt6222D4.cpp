@@ -162,7 +162,7 @@ struct TPathGroup_4A83B0 {
 #include "ui/C_cluster_49B030.hpp"
 #include "app/S48F970Get.hpp"
 #include <math.h>
-extern C_cluster_49B030* g_66db74;
+extern RGE_Object_Manager* g_66db74;
 extern int g_64d4c8;              // search budget percentage (-1 = unlimited)
 extern unsigned int g_6536b0[9];  // directions to skip per arrival direction
 extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cost
@@ -197,7 +197,7 @@ unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static
         || gx < 0 || gy < 0 || gx > field_04 || gy > field_04)
         goto fail;
     {
-    C_vt621200** fp1 = &u->master_08;
+    RGE_Master_Static_Object** fp1 = &u->master_08;
     RGE_Static_Object* tobj = 0;
     if (target != -1)
         tobj = ((RGE_Static_Object*)field_10->GetObject_5EA420(target));

@@ -72,7 +72,7 @@ T_406460::T_406460(int fd, int a2) : BActCC40(fd, a2, 1)
 }
 #endif
 MATCH_FUNC(0x406530)
-C_vt61CC40* C_vt61CC40::D_406530(int flags)
+RGE_Action_Missile* RGE_Action_Missile::D_406530(int flags)
 {
     ((Td406600*)this)->Other_406600();
     if (flags & 1)
@@ -124,7 +124,7 @@ T_406600::~T_406600()
 #endif
 MATCH_FUNC(0x406670)
 // 0x406670 — slot +0x1C: gate on a bool and two -1.0f bit patterns, dispatch slot +0x5C.
-void C_vt61CC40::M_406670(bool a1)
+void RGE_Action_Missile::M_406670(bool a1)
 {
     if (a1)
     {
@@ -173,7 +173,7 @@ struct U4066B0 {
 // The scatter spread*dist is a double local: it stays on the FPU stack through
 // the 0x164/0x210 tests (fidiv in place, one fst at the join).
 MATCH_FUNC(0x4066B0)
-void C_vt61CC40::GetAim_4066B0(float* x, float* y, float* z)
+void RGE_Action_Missile::GetAim_4066B0(float* x, float* y, float* z)
 {
     *x = this->targetX_20;
     *y = this->targetY_24;
@@ -277,7 +277,7 @@ public:
     float z_40;                   // +0x40
 };
 extern float g_61cca4;   // 1/pi
-class C_vt61CC40_406830 : public C_vt61CC40 {
+class C_vt61CC40_406830 : public RGE_Action_Missile {
 public:
     void SetState_406830(unsigned char s);
 };
@@ -493,7 +493,7 @@ struct CC40Node {
 
 extern float g_61cca4;   // 1/pi
 MATCH_FUNC(0x406B70)
-char C_vt61CC40::Update_406B70()
+char RGE_Action_Missile::Update_406B70()
 {
     float dx = 0.0f;
     float dy = 0.0f;
@@ -684,7 +684,7 @@ char C_vt61CC40::Update_406B70()
 }
 #endif
 MATCH_FUNC(0x407300)
-void C_vt61CC40::M_407300(void* a1)
+void RGE_Action_Missile::M_407300(void* a1)
 {
     sub_4098D0(a1);
     sub_4BEBD0((int)a1, &this->field_40, 4);

@@ -28,7 +28,8 @@ struct VictoryCond5C1C30 {
     int f38;                      // +0x38
 };
 
-class C_vt62C47C {
+// vtable 0x62C47C (was C_vt62C47C)
+class TRIBE_Scenario {
 public:
     char pad_0000[8];
     RGE_Game_World* world_08;       // +0x08
@@ -107,5 +108,5 @@ public:
     int Get_5C1A20(int index);
     int Get_5C1A30(int index);
     int Get_5C1A40(int index);
-    C_vt62C47C* D_5C0B80(int flags);   // 0x5C0B80 scalar deleting dtor (slot 0)
+    TRIBE_Scenario* D_5C0B80(int flags);   // 0x5C0B80 scalar deleting dtor (slot 0)
 };

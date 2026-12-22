@@ -30,7 +30,7 @@ extern char g_662be0[];
 class P6203EC {
 public:
     char pad_158[0x158];
-    C_vt61E15C* field_158;         // +0x158 palette record
+    RGE_Color_Table* field_158;         // +0x158 palette record
 };
 
 // 0x45B600 — constructor (parent, player, name, status): screen base
@@ -945,7 +945,7 @@ void TRIBE_Dialog_Vote::DrawRows_45CD80()
         if (idx <= 0)
             continue;
         P6203EC* player = (P6203EC*)world->players_4c[idx];
-        C_vt61E15C* pal = player->field_158;
+        RGE_Color_Table* pal = player->field_158;
         if (pal == 0)
             continue;
         sub_619860(pal->f_0C);

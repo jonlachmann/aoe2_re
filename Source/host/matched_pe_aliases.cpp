@@ -210,13 +210,13 @@ int T463260::Other_463260()
 #include "ui/S47D9F0.hpp"
 #include "ui/C_cluster_47DA00.hpp"
 
-int C_cluster_49F630::GetCapturePanel_48F970()
+int TPanelSystem::GetCapturePanel_48F970()
 { return ((RGE_Action_Object*)this)->RGE_Action_Object::Get_48F970(); }
 
-int C_cluster_49F630::Get_47D9F0()
+int TPanelSystem::Get_47D9F0()
 { return this->Get_47D9F0(); }
 
-int C_cluster_49F630::GetFocusPanel_47DA00()
+int TPanelSystem::GetFocusPanel_47DA00()
 { return this->GetFocusPanel_47DA00(); }
 
 int T4A5C10Panels::M_49FE60()

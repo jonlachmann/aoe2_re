@@ -241,7 +241,7 @@ int C_vt628D40::Value_547F20()
     RGE_Task* t = task_30;
     if (t->resIn_14 != -1 && t->resIn_14 == ((RGE_Static_Object*)actor_08)->attribute_type_held_4c && (int)actor_08->attribute_amount_held_44 > 0 && ((int)t->carryGfx_40))
         return ((int)t->carryGfx_40);
-    return ((int)(C_cluster_525610*)actor_08->master_08->standing_graphic_18);
+    return ((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18);
 }
 
 // 0x547F60 / 0x548060 — vtable +0x30 / +0x34: a drop site of the unit's

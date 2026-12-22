@@ -617,7 +617,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 // on app mode 5 notify the parent panel and reset the app screen.
 // pick.obj is re-read (no cached local) and the list count/array are cached.
 #include "ui/C_vt621200.hpp"   // folded: G66F0Type, G73C0Master, G7AB0Type
-struct G66F0Obj { char pad0[4]; int id_4; C_vt621200* type_8; void* owner_c; };
+struct G66F0Obj { char pad0[4]; int id_4; RGE_Master_Static_Object* type_8; void* owner_c; };
 struct G66F0List { int f0; G66F0Obj** items_4; int count_8; };
 MATCH_FUNC(0x5C66F0)
 int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
@@ -630,7 +630,7 @@ int C_vt62C7CC::Slot41_5C66F0(int x, int y, int ctrl, int shift)
             if (!ctrl && !shift)
                 world_10c->SelectClear_4AD800();
             world_10c->Add_4AD680((G66F0Obj*)pick.obj, 0);
-            C_vt621200* t = ((G66F0Obj*)pick.obj)->type_8;
+            RGE_Master_Static_Object* t = ((G66F0Obj*)pick.obj)->type_8;
             unsigned char cls = t->interface_kind_97;
             short id = t->id_10;
             if (cls != 3)
@@ -965,7 +965,7 @@ public:
     char pad4[0x10 - 4];
     short id_10;                  // +0x10
     char pad12[0x18 - 0x12];
-    C_vt621200* master_18;       // +0x18
+    RGE_Master_Static_Object* master_18;       // +0x18
     char pad1c[0x6c - 0x1c];
     unsigned char f6c;            // +0x6C
 };
@@ -1140,7 +1140,7 @@ int C_vt62C7CC::Click_5C7840(int x, int y)
 struct G7AB0Obj {
     int f0;
     int id_4;               // +0x04
-    C_vt621200* type_8;      // +0x08
+    RGE_Master_Static_Object* type_8;      // +0x08
     char padc[0x38 - 0xc];
     float x_38;             // +0x38
     float y_3c;             // +0x3c

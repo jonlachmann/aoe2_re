@@ -44,7 +44,7 @@ public:
 #include "ui/C_cluster_49F630.hpp"   // the 0x66EA48 screen manager
 
 #define APP ((T4EFD70App*)g_6645c4)
-#define SCREENS ((C_cluster_49F630*)ADDR(0x66ea48))
+#define SCREENS ((TPanelSystem*)ADDR(0x66ea48))
 
 // 0x4EB4B0 — the menu's constructor ("Main Menu"). It is written as the ctor of a
 // separate address-suffixed class over the real base screen (ctor 0x4B9B30,
@@ -1656,7 +1656,7 @@ int C_vt6251E4_4EE340::Action_4EE340(T6251Panel* from, int code, int p1, int p2)
                 {
                     int sel = CTL340(field_988)->M_4BD3E0();
                     if (sel != -1)
-                        ((C_vt61F900*)dlg)->SetInt_44CFC0(CTL340(field_988)->M_4BD5B0(sel));
+                        ((TRIBE_Dialog_Player_Name*)dlg)->SetInt_44CFC0(CTL340(field_988)->M_4BD5B0(sel));
                 }
             }
             return 1;

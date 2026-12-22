@@ -46,7 +46,7 @@ C_vt62C470_5C0950::C_vt62C470_5C0950(T5C0950Src* src) : T4CD260Base(src)
 #endif
 
 MATCH_FUNC(0x5C09B0)
-C_vt62C470* C_vt62C470::D_5C09B0(int flags)
+TRIBE_Scenario_Header* TRIBE_Scenario_Header::D_5C09B0(int flags)
 {
     ((Td5c09d0*)this)->Other_5c09d0();
     if (flags & 1)
@@ -90,9 +90,9 @@ C_vt62C470_5C09E0::C_vt62C470_5C09E0(int fd) : T4CD320Base(fd)
 #endif
 
 MATCH_FUNC(0x5C0A60)
-int C_vt62C470::M_5C0A60()
+int TRIBE_Scenario_Header::M_5C0A60()
 {
-    return ((C_vt623E50*)this)->Size_4CD410() + 8;
+    return ((RGE_Scenario_Header*)this)->Size_4CD410() + 8;
 }
 
 // 0x5C0A70 — save: base 0x4CD430(fd), then +0x14 / +0x18 (0x4BE950).
@@ -100,7 +100,7 @@ int C_vt62C470::M_5C0A60()
 extern void __cdecl sub_4BE950(int fd, void* buf, int n);
 class T4CD430Base { public: void Save_4CD430(int fd); };
 MATCH_FUNC(0x5C0A70)
-void C_vt62C470::Save_5C0A70(int fd)
+void TRIBE_Scenario_Header::Save_5C0A70(int fd)
 {
     ((T4CD430Base*)this)->Save_4CD430(fd);
     sub_4BE950(fd, &f14, 4);

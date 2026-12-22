@@ -239,7 +239,7 @@ extern "C" __declspec(dllimport) unsigned int __stdcall timeGetTime();
 class T5B2D00Unit {
 public:
     char pad_00[8];
-    C_vt621200* master_8;       // +0x08
+    RGE_Master_Static_Object* master_8;       // +0x08
     char pad_0c[0x1ee - 0xc];
     short id_1ee;                  // +0x1EE
 };
@@ -3535,7 +3535,7 @@ CvApp_5B1190::~CvApp_5B1190()
 // list (0x49F960 by name); a1 also drops the game screens and clears +0x149C.
 // Guest-only (guest panel list); native keeps the lifted/stub resolution.
 #ifndef MATCHED_NATIVE
-#define PANELS_5B1560 ((C_cluster_49F630*)ADDR(0x66ea48))
+#define PANELS_5B1560 ((TPanelSystem*)ADDR(0x66ea48))
 MATCH_FUNC(0x5B1560)
 void TRIBE_Game::UnregisterPanels_5B1560(int a1)
 {
@@ -3648,7 +3648,7 @@ int TRIBE_Game::SetupGame_5B17D0()
     if (M_422180((int)(size_t)ADDR(0x64d8e8)))
     {
         new T51D140((int)(size_t)ADDR(0x64d90c), 0x4bf, (int)(size_t)ADDR(0x6547ac), 0xc383, 0);
-        ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d90c), 0);
+        ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x64d90c), 0);
         r = ((T42DBC0*)CV_PTR(0x1b0))->CheckLobbyLaunch_42DBC0();
         if (r == -1)
         {
@@ -3656,8 +3656,8 @@ int TRIBE_Game::SetupGame_5B17D0()
             if (p == 0 || p->field_dc != 0)
                 return 0;
             ((S4FFE00*)p)->SetTextId_4FFE00(0x96a);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+            ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
+            ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
         }
         else if (r != 1)
         {
@@ -3704,7 +3704,7 @@ int TRIBE_Game::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((TPanelSystem*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3715,7 +3715,7 @@ int TRIBE_Game::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((TPanelSystem*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3726,7 +3726,7 @@ int TRIBE_Game::SetupGame_5B17D0()
             {
                 if (!OpenEditor_5B50D0(0))
                     return 0;
-                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((C_cluster_49F630*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
+                C_cluster_4A5CE0* w = (C_cluster_4A5CE0*)((TPanelSystem*)ADDR(0x66ea48))->FindPanel_49F630((const char*)ADDR(0x652338));
                 if (w != 0)
                     w->MessageBoxId_4A5CE0(0x961, 0, 0x1c2, 0x64, 1);
             }
@@ -3864,11 +3864,11 @@ int TRIBE_Game::Idle_5BB2D0()
             int cfg = g_664520 != 0 ? *(int*)(g_664520 + 1404 * 4) : 0;
             if (cfg != 0 && *(int*)(cfg + 380) == 0)
                 Hook_5F8F60(2032);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)*(int*)ADDR(0x6504e8), 0);
-            ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)*(int*)ADDR(0x64d90c));
+            ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)*(int*)ADDR(0x6504e8), 0);
+            ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)*(int*)ADDR(0x64d90c));
             if (*(int*)ADDR(0x664538) != 0)
             {
-                if (((C_cluster_49F630*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
+                if (((TPanelSystem*)ADDR(0x66ea48))->GetCurrentPanel_49F620() != 0)
                 {
                     char* v3 = ((RGE_Base_Game*)(void*)this)->RGE_Base_Game::GetStringStatic_41C900((int)(size_t)this);
                     MessageBox_4A5D40((int)(size_t)v3, (char*)ADDR(0x7df), 0, 400, 190);
@@ -4015,14 +4015,14 @@ int TRIBE_Game::Idle_5BB2D0()
                 if (p != 0 && p->field_dc == 0)
                 {
                     ((S4FFE00*)p)->SetTextId_4FFE00(0x3338);
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
-                    ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+                    ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6547b4), 0);
+                    ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
                 }
             }
             else
             {
-                ((C_cluster_49F630*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6504e8), 0);
-                ((C_cluster_49F630*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
+                ((TPanelSystem*)ADDR(0x66ea48))->SetCurrentPanel_49F770((const char*)ADDR(0x6504e8), 0);
+                ((TPanelSystem*)ADDR(0x66ea48))->DestroyPanel_49F960((const char*)ADDR(0x64d90c));
                 if (g_664538 != 0)
                 {
                     T4A5D40* scr = (T4A5D40*)PANELS_5BB->GetCurrentPanel_49F620();
@@ -4453,7 +4453,7 @@ public:
 };
 class T5B4590Reg { public: char* M_4BE010(int a1, char* name); };   // [this+0x1D4]
 class T5B4590View { public: void Clear_45E8F0(); void SetPalette_45F5C0(int a1); };   // [this+0x68]
-#define PANELS_5B4590 ((C_cluster_49F630*)ADDR(0x66ea48))
+#define PANELS_5B4590 ((TPanelSystem*)ADDR(0x66ea48))
 #define VIEW_5B4590 (((T5B4590View *)this->drawSystem_68))
 
 MATCH_FUNC(0x5B4590)
@@ -4610,7 +4610,7 @@ class T4CFC10 { public: char pad_00[0xc9c]; T4CFC10(int a1); void PlayMusic_4D39
 class T51E060 { public: char pad_00[0x808]; T51E060(char* a1, int a2, int a3); };
 class T4D3C60 { public: char pad_00[0x7f4]; T4D3C60(); };
 class T4E91A0 { public: char pad_00[0x978]; T4E91A0(int a1, int a2, int a3, int a4); };
-#define PANELS_5B4B10 ((C_cluster_49F630*)ADDR(0x66ea48))
+#define PANELS_5B4B10 ((TPanelSystem*)ADDR(0x66ea48))
 
 MATCH_FUNC(0x5B4B10)
 void TRIBE_Game::Hook_5B4B10(int a1)
@@ -4801,8 +4801,8 @@ public:
     T5B50D0List(char* a1, int a2, int a3, int a4);
 };
 class T5B50D0Save : public T5B50D0Screen { public: char pad_e0[0x838 - 0xe0]; T5B50D0Save(); };      // 0x4D53F0
-#define PANELS_5B50D0 ((C_cluster_49F630*)ADDR(0x66ea48))
-#define PANELREM_5B50D0 ((C_cluster_49F630*)ADDR(0x66ea48))
+#define PANELS_5B50D0 ((TPanelSystem*)ADDR(0x66ea48))
+#define PANELREM_5B50D0 ((TPanelSystem*)ADDR(0x66ea48))
 
 MATCH_FUNC(0x5B50D0)
 int TRIBE_Game::OpenEditor_5B50D0(int a1)

@@ -65,7 +65,7 @@ public:
     virtual void U_2E8(); virtual void U_2EC(); virtual void U_2F0(); virtual void U_2F4(); virtual void U_2F8(); virtual void U_2FC();
     virtual void U_300(); virtual int Move_304(int id, float x, float y, float z, float r, int a, int c, int b);
     int id_04;                   // +0x04
-    C_vt621200* master_08;    // +0x08
+    RGE_Master_Static_Object* master_08;    // +0x08
     RGE_Player* owner_0c;     // +0x0c
     char pad_10[0x28];
     float x_38, y_3c, z_40;      // +0x38
@@ -76,9 +76,10 @@ public:
 
 class RGE_Task;   // TU-local view in app/C_vt61CD2C.cpp
 struct M407A00;   // TU-local view in app/C_vt61CD2C.cpp
-class C_cluster_525610;   // engine-late/C_vt62D238.cpp
+class RGE_Sprite;   // engine-late/C_vt62D238.cpp
 #include "app/C_vt61D2C0.hpp"   // folded: C_vt61CD2C_Base
-class C_vt61CD2C : public RGE_Action {
+// vtable 0x61CD2C (was C_vt61CD2C)
+class RGE_Action_Move_To : public RGE_Action {
 public:
     void Arrive_407570(int a);   // slot body (the slot is the base's)
     void SetState_4075D0(int s);   // slot body (the slot is the base's)
@@ -86,7 +87,7 @@ public:
     int M_4079B0();               // body: C_vt61CE24::M_4079B0 (same object)
 
     float range_40;              // +0x40
-    C_vt61CD2C* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
-    C_vt61CD2C* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);
+    RGE_Action_Move_To* D_4073D0(int flags);   // 0x4073D0 scalar deleting dtor (slot 0)
+    RGE_Action_Move_To* Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6);
     void Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to);
 };

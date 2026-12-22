@@ -401,7 +401,7 @@ MATCH_FUNC(0x41B010)
 int T41AAC0::M_41B010()
 {
     if (id_04)
-        return ((C_cluster_525610*)id_04)->Small_5267D0();
+        return ((RGE_Sprite*)id_04)->Small_5267D0();
     return 0;
 }
 #endif

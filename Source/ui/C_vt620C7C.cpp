@@ -276,7 +276,7 @@ extern void __cdecl sub_4BEBD0(int a1, void* a2, int a3);
 MATCH_FUNC(0x474CB0)
 void Sb474CB0::M_474CB0(int a1)
 {
-    ((C_vt621200*)this)->Save_479A30(a1);
+    ((RGE_Master_Static_Object*)this)->Save_479A30(a1);
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
@@ -285,7 +285,7 @@ void Sb474CB0::M_474CB0(int a1)
 MATCH_FUNC(0x474CE0)
 void Sb474CE0::M_474CE0(int a1)
 {
-    ((C_vt621200*)this)->SaveAll_479B10(a1);
+    ((RGE_Master_Static_Object*)this)->SaveAll_479B10(a1);
     sub_4BEBD0(a1, (char*)this + 0xc4, 4);
 }
 
@@ -420,7 +420,7 @@ void Sb477C60::M_477C60(int a1)
 
 #include "ui/C_vt621200.hpp"
 MATCH_FUNC(0x477DD0)
-C_vt621200* C_vt621200::D_477DD0(int flags)
+RGE_Master_Static_Object* RGE_Master_Static_Object::D_477DD0(int flags)
 {
     this->Dtor_4791D0();
     if (flags & 1)

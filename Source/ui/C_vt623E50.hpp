@@ -6,7 +6,8 @@
 
 #include "Function.hpp"
 
-class C_vt623E50 {
+// vtable 0x623E50 (was C_vt623E50)
+class RGE_Scenario_Header {
 public:
     char pad_00[0x4];             // +0x00 vptr (raw guest layout)
     int error_4;                  // +0x04
@@ -14,10 +15,10 @@ public:
     int timestamp_c;                  // +0x0C
     char* text_10;               // +0x10 owned string
 
-    C_vt623E50* Init_4CD260(class S4CGetBulk* src);
-    C_vt623E50* Load_4CD320(int fd);
+    RGE_Scenario_Header* Init_4CD260(class S4CGetBulk* src);
+    RGE_Scenario_Header* Load_4CD320(int fd);
     int Size_4CD410();
     void Dtor_4CD3E0();              // vptr reset + +0x10 release
     void Save_4CD430(void* writer);
-    C_vt623E50* D_4CD300(int flags);   // 0x4CD300 scalar deleting dtor
+    RGE_Scenario_Header* D_4CD300(int flags);   // 0x4CD300 scalar deleting dtor
 };

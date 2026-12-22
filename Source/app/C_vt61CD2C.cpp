@@ -48,7 +48,7 @@ T_407360::T_407360(int fd, int a2) : B407360(fd, a2, 1)
 }
 #endif
 MATCH_FUNC(0x4073D0)
-C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
+RGE_Action_Move_To* RGE_Action_Move_To::D_4073D0(int flags)
 {
     ((C_vt61CD2C_407510*)this)->~C_vt61CD2C_407510();
     if (flags & 1)
@@ -56,7 +56,7 @@ C_vt61CD2C* C_vt61CD2C::D_4073D0(int flags)
     return this;
 }
 MATCH_FUNC(0x4073F0)
-C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6)
+RGE_Action_Move_To* RGE_Action_Move_To::Init_4073F0(int a1, float a2, float a3, float a4, float a5, int a6)
 {
     Init_409600(a1, 1);
     this->targetX_20 = a2;
@@ -65,15 +65,15 @@ C_vt61CD2C* C_vt61CD2C::Init_4073F0(int a1, float a2, float a3, float a4, float 
     this->targetY_24 = a3;
     this->targetZ_28 = a4;
     this->range_40 = a5;
-    this->sprite_38 = (C_cluster_525610*)a6;
+    this->sprite_38 = (RGE_Sprite*)a6;
     if (a6 == 0)
     {
         int p = *(int*)((char*)(*(void **)&this->actor_08) + 8);
         int c = *(int*)((char*)p + 0xc8);
         if (c == 0)
-            this->sprite_38 = *(C_cluster_525610**)((char*)p + 0x18);
+            this->sprite_38 = *(RGE_Sprite**)((char*)p + 0x18);
         else
-            this->sprite_38 = (C_cluster_525610*)c;
+            this->sprite_38 = (RGE_Sprite*)c;
     }
     return this;
 }
@@ -145,7 +145,7 @@ C_vt61CD2C_407510::~C_vt61CD2C_407510()
 // 0x407570 — slot +0x1C: arrived-check; close enough -> state 1, else 13 when
 // the unit cannot move (speed 0), otherwise 3.
 MATCH_FUNC(0x407570)
-void C_vt61CD2C::Arrive_407570(int a)
+void RGE_Action_Move_To::Arrive_407570(int a)
 {
     if (((T407650Unit*)actor_08)->Dist_52B460(((T407650Obj*)target_10)) <= 0.01f)
         SetState_4015F0(1);
@@ -157,7 +157,7 @@ void C_vt61CD2C::Arrive_407570(int a)
 
 // 0x4075D0 — slot +0x5C: set the action state and kick off its side effects.
 MATCH_FUNC(0x4075D0)
-void C_vt61CD2C::SetState_4075D0(int s)
+void RGE_Action_Move_To::SetState_4075D0(int s)
 {
     state_0c = (unsigned char)s;
     switch (state_0c)
@@ -170,7 +170,7 @@ void C_vt61CD2C::SetState_4075D0(int s)
     case 13:
     case 14:
         if (field_3c == 0)
-            ((T407650Unit*)actor_08)->Do_040(((int)(C_cluster_525610*)actor_08->master_08->standing_graphic_18));
+            ((T407650Unit*)actor_08)->Do_040(((int)(RGE_Sprite*)actor_08->master_08->standing_graphic_18));
         break;
     }
 }
@@ -185,7 +185,7 @@ void C_vt61CD2C::SetState_4075D0(int s)
 // the tie goes to ecx; the original needs one more esi preference. Park.
 // Matched with Scripts/permute (temp field184 for field_184; b store after c call).
 MATCH_FUNC(0x407650)
-char C_vt61CD2C::Update_407650()
+char RGE_Action_Move_To::Update_407650()
 {
     if ((((T407650Obj*)target_10) != 0 && ((T407650Obj*)target_10)->state_48 >= 7) ||
         (targetId_18 != -1 && ((T407650Obj*)actor_08->owner_0c->world_8c->GetObject_5EA420(targetId_18)) == 0))
@@ -295,16 +295,16 @@ char C_vt61CD2C::Update_407650()
 // old task entry (+0x34..+0x3C) to the new entry.
 struct M407A00 {
     char pad_00[0x18];
-    C_cluster_525610* f18;            // +0x18 sprites of the master (C_vt61CD2C::sprite_38 candidates)
+    RGE_Sprite* f18;            // +0x18 sprites of the master (C_vt61CD2C::sprite_38 candidates)
     char pad_1c[0xc8 - 0x1c];
-    C_cluster_525610* fc8;            // +0xC8
+    RGE_Sprite* fc8;            // +0xC8
     char pad_cc[0x11c - 0xcc];
-    C_cluster_525610* f11c;           // +0x11C
+    RGE_Sprite* f11c;           // +0x11C
 };
 #include "sim/S589AF0.hpp"   // folded: D403FC0, T6288B8Type, T628FE4Task, T5415A0Type, T53DAC0Type, T541250Type, T548870Type, T542B80Type, T53FB30Type, D61C71C, T54B2B0Type, T402AF0Target, T6280B4Owner, T61C800Target, V406300Obj, T548BC0Type, T542E00Type, T53E1C0Type, T4093F0, T406330Node, O408F90, Id02_4098D0, T4053A0Node, D403250, E407A00, T543ED0Type
 struct U407A00 { char pad_00[8]; M407A00* master_08; };
 MATCH_FUNC(0x407A00)
-void C_vt61CD2C::Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to)
+void RGE_Action_Move_To::Remap_407A00(M407A00* m, RGE_Task* from, RGE_Task* to)
 {
     if (sprite_38)
     {

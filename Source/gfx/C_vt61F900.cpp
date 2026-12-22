@@ -117,7 +117,7 @@ public:
     void Other_44cf00();
 };
 MATCH_FUNC(0x44CEE0)
-C_vt61F900* C_vt61F900::D_44CEE0(int flags)
+TRIBE_Dialog_Player_Name* TRIBE_Dialog_Player_Name::D_44CEE0(int flags)
 {
     ((Td44cf00*)this)->Other_44cf00();
     if (flags & 1)
@@ -190,13 +190,13 @@ C_vt61F900_44CF00::~C_vt61F900_44CF00()
 #include <string.h>
 // 0x44CFC0 — set the profile index to delete (+0x804).
 MATCH_FUNC(0x44CFC0)
-void C_vt61F900::SetInt_44CFC0(int v)
+void TRIBE_Dialog_Player_Name::SetInt_44CFC0(int v)
 {
     delete_index_804 = v;
 }
 
 MATCH_FUNC(0x44CFD0)
-int C_vt61F900::Notify_44CFD0(TPanel* who, int code, int a3, int a4)
+int TRIBE_Dialog_Player_Name::Notify_44CFD0(TPanel* who, int code, int a3, int a4)
 {
     if ((who && code == 1) || code == 0 || code == 1) {
         if (mode_800 == 0) {

@@ -221,7 +221,7 @@ public:
     class RGE_Sound** sounds_3c;            // +0x3C
     short sprite_count_40;                    // +0x40
     short pad_042;
-    class C_cluster_525610** sprites_44;          // +0x44
+    class RGE_Sprite** sprites_44;          // +0x44
     short player_count_48;                    // +0x48
     short pad_04a;
     class RGE_Player** players_4c;         // +0x4C
@@ -239,7 +239,7 @@ public:
     class T5E5CF0Obj74* obj_74;               // +0x74 (0x5E4660: 0x487300)
     short color_count_78;                     // +0x78
     short pad_07a;
-    class C_vt61E15C** colors_7c;             // +0x7C colour tables (game/C_vt61E15C.hpp)
+    class RGE_Color_Table** colors_7c;             // +0x7C colour tables (game/C_vt61E15C.hpp)
     int next_id_80;                             // +0x80 next free id >= 0 (0x5EA470; 0x5E3090)
     int next_neg_id_84;                             // +0x84 next negative id, counts down (0x5EA4D0; 0x5E4660: -2)
     int fixed_id_88;                          // +0x88 id handed out while +0x8C is set

@@ -2724,7 +2724,7 @@ public:
     virtual Point3i Pos_23C(float r, int a, int b, int* ids, int n, char f1, char f2);   // +0x23C
     S417A40Act* Act_52BDA0();
     int id_04;                       // +0x04
-    C_vt621200* master_08;        // +0x08
+    RGE_Master_Static_Object* master_08;        // +0x08
     RGE_Player* owner_0c;         // +0x0c
     char pad_10[0x20];
     float f_30;                      // +0x30
@@ -3238,7 +3238,7 @@ public:
     float Dist_52B510(float x, float y, float z);
     S418930Act* Act_52BDA0();
     int id_04;                       // +0x04
-    C_vt621200* master_08;        // +0x08
+    RGE_Master_Static_Object* master_08;        // +0x08
     RGE_Player* owner_0c;         // +0x0c
     char pad_10[0x28];
     float x_38, y_38, z_40;          // +0x38

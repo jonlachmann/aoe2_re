@@ -10,7 +10,8 @@ struct T6205D0Player;   // gfx/C_vt6205D0.cpp
 struct T6205D0Target;   // gfx/C_vt6205D0.cpp
 class TRIBE_Master_Building_Object;   // gfx/C_vt6205D0.cpp
 
-class C_vt6205D0 {
+// vtable 0x6205D0 (was C_vt6205D0)
+class RGE_Doppelganger_Object {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();

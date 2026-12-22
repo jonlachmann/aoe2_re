@@ -22,7 +22,8 @@ struct A40B4C0 {
 };
 
 // "Build AI" module (id 0x3E9, ctors 0x40A480 / load 0x40A5E0, dtor 0x40AAA0).
-class C_vt61D328 {
+// vtable 0x61D328 (was C_vt61D328)
+class BuildAIModule {
 public:
     char pad_00[0x98];
     int field_98;                 // +0x98
@@ -39,7 +40,7 @@ public:
 
     int Get_411590();
     int Get_40A390();
-    C_vt61D328* D_40A5C0(int flags);   // 0x40A5C0 scalar deleting dtor
+    BuildAIModule* D_40A5C0(int flags);   // 0x40A5C0 scalar deleting dtor
     int Add_40B1A0(T40B1A0Owner* owner, int type, int kind, int a4, int a5, int a6);
     int Save_40AB40(int fd);
     void Dump_40B060();

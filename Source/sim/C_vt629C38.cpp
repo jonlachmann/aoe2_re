@@ -65,7 +65,7 @@ public:
     void Other_56faf0();
 };
 MATCH_FUNC(0x56FAD0)
-C_vt629C38* C_vt629C38::D_56FAD0(int flags)
+TacticalAIGroup* TacticalAIGroup::D_56FAD0(int flags)
 {
     ((Td56faf0*)this)->Other_56faf0();
     if (flags & 1)
@@ -97,7 +97,7 @@ extern void __cdecl sub_4BE980(int fd, void* p, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 #pragma intrinsic(memset)
 MATCH_FUNC(0x56FB00)
-int C_vt629C38::Load_56FB00(int fd)
+int TacticalAIGroup::Load_56FB00(int fd)
 {
     int tmp10;
     char buf[16];
@@ -191,7 +191,7 @@ int C_vt629C38::Load_56FB00(int fd)
 
 // 0x56FF90 — save a group (the current-version layout of 0x56FB00).
 MATCH_FUNC(0x56FF90)
-int C_vt629C38::Save_56FF90(int fd)
+int TacticalAIGroup::Save_56FF90(int fd)
 {
     sub_4BEBD0(fd, &id_40, 4);
     sub_4BEBD0(fd, &f44, 4);
@@ -266,7 +266,7 @@ class T570150U {
 public:
     int vtbl_00;
     int id_4;                     // +0x04
-    C_vt621200* type_8;          // +0x08
+    RGE_Master_Static_Object* type_8;          // +0x08
     RGE_Player* owner_c;        // +0x0C
     char pad_10[0x30 - 0x10];
     float hp_30;                  // +0x30
@@ -288,7 +288,7 @@ static inline void Clr570150(C_vt629C38_Flags* f, int b) { if (b >= 0 && b < 32)
 // g_6645c4 vs the id at every GetObject call.
 static inline RGE_Game_World* W570150() { return g_6645c4->world_41C; }
 MATCH_FUNC(0x570150)
-void C_vt629C38::Update_570150(TribeTacticalAIModule* ai)
+void TacticalAIGroup::Update_570150(TribeTacticalAIModule* ai)
 {
 #ifndef MATCHED_NATIVE
     Vector3 sum;
@@ -373,7 +373,7 @@ void C_vt629C38::Update_570150(TribeTacticalAIModule* ai)
 
 // 0x570710 — group type name (types 100..109).
 MATCH_FUNC(0x570710)
-const char* C_vt629C38::TypeName_570710()
+const char* TacticalAIGroup::TypeName_570710()
 {
     switch (type_48) {
     case 100: return "LandAttack";
@@ -392,7 +392,7 @@ const char* C_vt629C38::TypeName_570710()
 
 // 0x570790 — append a unit id (max 40) and stamp the group's update time.
 MATCH_FUNC(0x570790)
-int C_vt629C38::AddUnit_570790(int id)
+int TacticalAIGroup::AddUnit_570790(int id)
 {
     if (count_f0 >= 40)
         return 0;
@@ -404,7 +404,7 @@ int C_vt629C38::AddUnit_570790(int id)
 
 // 0x5707E0 — remove a unit id, closing the gap.
 MATCH_FUNC(0x5707E0)
-int C_vt629C38::Remove_5707E0(int id)
+int TacticalAIGroup::Remove_5707E0(int id)
 {
     for (int i = 0; i < count_f0; i++) {
         if (units_50[i] == id) {
@@ -421,7 +421,7 @@ int C_vt629C38::Remove_5707E0(int id)
 
 // 0x570850 — remove the unit at index i, closing the gap.
 MATCH_FUNC(0x570850)
-int C_vt629C38::Remove_570850(int i)
+int TacticalAIGroup::Remove_570850(int i)
 {
     if (i < 0 || i >= 40)
         return 0;
@@ -435,7 +435,7 @@ int C_vt629C38::Remove_570850(int i)
 // 0x5708B0 — split off the members whose +0x20 is clear: fewer than three
 // just leave the group, otherwise they move into a new group of this type.
 MATCH_FUNC(0x5708B0)
-int C_vt629C38::Split_5708B0(TribeTacticalAIModule* ai)
+int TacticalAIGroup::Split_5708B0(TribeTacticalAIModule* ai)
 {
     if (!ai)
         return 0;
@@ -459,7 +459,7 @@ int C_vt629C38::Split_5708B0(TribeTacticalAIModule* ai)
         }
         return 1;
     }
-    C_vt629C38* g = ai->NewGroup_57FC20(1);
+    TacticalAIGroup* g = ai->NewGroup_57FC20(1);
     for (i = 0; i < count_f0; i++) {
         u = W570150()->GetObject_5EA420(units_50[i]);
         if (u && !u->inside_obj_20) {
@@ -488,7 +488,7 @@ int C_vt629C38::Split_5708B0(TribeTacticalAIModule* ai)
 
 // 0x570A70 — is the unit id in the group?
 MATCH_FUNC(0x570A70)
-int C_vt629C38::Has_570A70(int id)
+int TacticalAIGroup::Has_570A70(int id)
 {
     for (int i = 0; i < count_f0; i++) {
         if (units_50[i] == id)
@@ -499,7 +499,7 @@ int C_vt629C38::Has_570A70(int id)
 
 // 0x570AA0 — the n-th live (non -1) unit id, or -1.
 MATCH_FUNC(0x570AA0)
-int C_vt629C38::NthUnit_570AA0(int n)
+int TacticalAIGroup::NthUnit_570AA0(int n)
 {
     int i = 0;
     int j = -1;
@@ -514,7 +514,7 @@ int C_vt629C38::NthUnit_570AA0(int n)
 
 // 0x570AF0 — group task name (tasks 0..21; body order puts 21 before 20).
 MATCH_FUNC(0x570AF0)
-const char* C_vt629C38::TaskName_570AF0()
+const char* TacticalAIGroup::TaskName_570AF0()
 {
     switch (sub_f8) {
     case 0: return "NoAction";
@@ -555,7 +555,7 @@ const char* C_vt629C38::TaskName_570AF0()
 static inline T629C5CCmd* Cmd570BF0() { return (T629C5CCmd*)g_6645c4->world_41C->sim_68; }
 #endif
 MATCH_FUNC(0x570BF0)
-int C_vt629C38::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force)
+int TacticalAIGroup::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player, int task, int force)
 {
 #ifndef MATCHED_NATIVE
     T629C5CUnit* u;
@@ -736,7 +736,7 @@ int C_vt629C38::Task_570BF0(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player,
 // 0x571540 — 0 when any member stands farther from the group target than the
 // strategic-number range (sn[23] for type 0x6C, sn[41] otherwise).
 MATCH_FUNC(0x571540)
-int C_vt629C38::Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player)
+int TacticalAIGroup::Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player)
 {
     if (type_48 == 0x68)
         return 1;
@@ -759,11 +759,11 @@ int C_vt629C38::Check_571540(TribeTacticalAIModule* ai, C_vt629C5C_Owner* player
 }
 
 // The centre copy goes through float args (fld/fstp, not dword moves).
-static inline void Target571620(C_vt629C38* g, float x, float y, float z) { g->x_114 = x; g->y_118 = y; g->z_11c = z; }
+static inline void Target571620(TacticalAIGroup* g, float x, float y, float z) { g->x_114 = x; g->y_118 = y; g->z_11c = z; }
 // 0x571620 — reset the task to idle; with a == 1 retarget to the member centre.
 // Store order found with hc_order.py.
 MATCH_FUNC(0x571620)
-void C_vt629C38::Reset_571620(char a)
+void TacticalAIGroup::Reset_571620(char a)
 {
     f_fc = -1;
     f100 = -1;
@@ -780,7 +780,7 @@ void C_vt629C38::Reset_571620(char a)
 
 // 0x5716A0 — entry i of the 20-entry +0x13C table (-1 out of range).
 MATCH_FUNC(0x5716A0)
-int C_vt629C38::Get_5716A0(int i)
+int TacticalAIGroup::Get_5716A0(int i)
 {
     if (i >= 0 && i < 0x14)
         return f13c[i];
@@ -789,7 +789,7 @@ int C_vt629C38::Get_5716A0(int i)
 
 // 0x5716C0 — append into the +0x13C table, bounded by its +0x138 count.
 MATCH_FUNC(0x5716C0)
-int C_vt629C38::Add_5716C0(int id)
+int TacticalAIGroup::Add_5716C0(int id)
 {
     int n = f138;
     if (n < 19) {
@@ -802,7 +802,7 @@ int C_vt629C38::Add_5716C0(int id)
 
 // 0x5716F0 — remove an id from the +0x13C table, closing the gap.
 MATCH_FUNC(0x5716F0)
-void C_vt629C38::Drop_5716F0(int id)
+void TacticalAIGroup::Drop_5716F0(int id)
 {
     for (int i = 0; i < f138; i++) {
         if (f13c[i] == id) {

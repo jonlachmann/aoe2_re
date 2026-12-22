@@ -231,7 +231,7 @@ int C_vt61D1D8::MoveTo_4092E0(void* unit, float x, float y, float z)
 class U4093F0 {
 public:
     char pad_00[8];
-    C_vt621200* master_08;           // +0x08
+    RGE_Master_Static_Object* master_08;           // +0x08
     RGE_Player* owner_0c;            // +0x0C
     char pad_10[0x38 - 0x10];
     float x_38;                   // +0x38
@@ -244,7 +244,7 @@ int C_vt61D1D8::Reached_4093F0()
     if (task_30 && task_30->terrain_0e == -1)
         return 1;
     U4093F0* u = ((U4093F0*)actor_08);
-    C_vt621200* m = u->master_08;
+    RGE_Master_Static_Object* m = u->master_08;
     int x0 = (int)(u->x_38 - m->radius_x_34 - 2.0f);
     int y0 = (int)(u->y_3c - m->radius_y_38 - 2.0f);
     int x1 = (int)(m->radius_x_34 + u->x_38 + 2.0f);

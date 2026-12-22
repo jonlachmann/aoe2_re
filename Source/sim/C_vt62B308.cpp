@@ -1268,7 +1268,7 @@ struct S59B780Obj {
 #undef S59BVT4
     virtual void V70();     // +0x70
     char pad_04[4];
-    C_vt621200* type_8;    // +0x08
+    RGE_Master_Static_Object* type_8;    // +0x08
 };
 struct S59B780Tile {        // 0x1C bytes
     char pad_00[0xd];

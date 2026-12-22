@@ -292,7 +292,7 @@ public:
     virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
     virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
     char pad_04[8 - 4];
-    C_vt621200* type_8;          // +0x08
+    RGE_Master_Static_Object* type_8;          // +0x08
     T58AD40Owner* owner_c;        // +0x0C
     char pad_10[0x48 - 0x10];
     char state_48;                // +0x48
@@ -312,7 +312,7 @@ void TRIBE_Command::Do64_58AD40(T62AAE0Cmd64* c)
     if (o) {
         o->f220 = 0;
         T58AD40Tech* t = o->owner_c->techs_74[c->a];
-        C_vt621200* ty = o->type_8;
+        RGE_Master_Static_Object* ty = o->type_8;
         if (ty->type == 0x50 && o->state_48 == 2 && t && t->on_5a && t->w180 == ty->id_10) {
             short a1, a2, a3;
             o->Order_36C(&a1, &a2, &a3, 0, 0);
@@ -360,7 +360,7 @@ public:
     virtual void v224(); virtual void v225(); virtual void v226(); virtual void v227(); virtual void v228();
     virtual void Order_36C(short* a, short* b, short* c, int d, int e);   // +0x36C
     char pad_04[8 - 4];
-    C_vt621200* type_8;          // +0x08
+    RGE_Master_Static_Object* type_8;          // +0x08
     T58AEC0Owner* owner_c;        // +0x0C
     char pad_10[0x48 - 0x10];
     char state_48;                // +0x48
@@ -1795,7 +1795,7 @@ void TRIBE_Command::Do126_58D4E0(unsigned char* c)
     case 0x134: world_4x->players_4c[0]->VA4(0x129, x, y, o->z_40, 0); break;
     case 0x135: world_4x->players_4c[0]->VA4(0x12a, x, y, o->z_40, 0); break;
     }
-    ((TRIBE_Building_Object*)o)->SetType_408010((C_vt621200*)(o->owner_c->techs_74[0x7d]));
+    ((TRIBE_Building_Object*)o)->SetType_408010((RGE_Master_Static_Object*)(o->owner_c->techs_74[0x7d]));
 }
 
 // 0x58D850 — command 127: the object's owner runs 0x5A38C0

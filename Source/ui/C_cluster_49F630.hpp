@@ -41,7 +41,8 @@ struct S49FA50Node {
     S49FA50Node* next_8;         // +0x08 next node
 };
 
-class C_cluster_49F630 {
+// was C_cluster_49F630
+class TPanelSystem {
 public:
     int field_00;                 // +0x00 vtable 0x621F64 (see above)
     int capturePanel_04;                 // +0x04 mouse-capture panel (0x48F970 get, 0x5BE8D0 set)
@@ -70,7 +71,7 @@ public:
     void Slot00_49FFD0();             // 0x49FFD0 (lifted only)
     int Slot01_4A0000();              // 0x4A0000 (lifted only)
 
-    C_cluster_49F630* Init_49F4E0();  // 0x49F4E0 constructor
+    TPanelSystem* Init_49F4E0();  // 0x49F4E0 constructor
     void Destroy_49F570();            // 0x49F570 destructor (lifted only)
     int GetCurrentPanel_49F620();                 // 0x49F620 returns current_10
     class TPanel* FindPanel_49F630(const char* name);   // 0x49F630 find registered panel by name
@@ -109,4 +110,4 @@ public:
 };
 
 // The one instance (0x66EA48).
-extern C_cluster_49F630 g_66EA48;
+extern TPanelSystem g_66EA48;

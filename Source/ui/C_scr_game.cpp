@@ -3882,7 +3882,7 @@ public:
     VS4(t21) virtual void t22();
     virtual char V_164();
     int f4;
-    C_vt621200* master_8;
+    RGE_Master_Static_Object* master_8;
 };
 struct SGObjList { int f0; SGUnit_4E0A40** objs_4; int count_8; };
 typedef int (__cdecl* Sprintf3_4E0A40)(char* dst, char* fmt, int a);
@@ -4450,7 +4450,7 @@ public:
     VS4(s20) VS4(s21) virtual void s58();
     virtual char V_164();
     int id_4;                     // +0x04
-    C_vt621200* master_8;    // +0x08
+    RGE_Master_Static_Object* master_8;    // +0x08
     char pad_0c[0x20 - 0xc];
     SGUnit_4E7A80* owner_20;      // +0x20
     char pad_24[0x38 - 0x24];
@@ -5122,7 +5122,7 @@ extern unsigned char g_6645D8;
 #include "sim/S5BFCC0.hpp"   // S5C05A0
 #include "ui/S5C07A0.hpp"
 #define PX_(p) ((C_cluster_47DA00*)(p))->GetX_47DA00()
-#define PY_(p) ((C_cluster_49F630*)(p))->GetCurrentPanel_49F620()
+#define PY_(p) ((TPanelSystem*)(p))->GetCurrentPanel_49F620()
 #define PW_(p) ((S5C07A0*)(p))->Get_5C07A0()
 #define PH_(p) ((S5C05A0*)(p))->Get_5C05A0()
 MATCH_FUNC(0x4E1AC0)
@@ -5653,7 +5653,7 @@ void TRIBE_Screen_Game::MenuKey_4E2C00()
 // that is owned by the player (or by a mutually allied type-2 player) and is
 // not of master type 0x3A/0x2A/1, through the world's +0x68 manager.
 class SGPly_4E2CD0;
-struct SGSel_4E2CD0 { void* vptr; int f4; C_vt621200* master_8; SGPly_4E2CD0* owner_c; };
+struct SGSel_4E2CD0 { void* vptr; int f4; RGE_Master_Static_Object* master_8; SGPly_4E2CD0* owner_c; };
 class SGPly_4E2CD0 {
 public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
@@ -6130,7 +6130,7 @@ void TRIBE_Screen_Game::M_4E39D0(int id)
 
 // 0x4E3AB0 — go to the next of the player's objects of type idx (15 unit
 // kinds; town centre 0x6D falls back to 0x1BC): select it, centre the view.
-struct SGObj_4E3AB0 { char pad[8]; C_vt621200* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
+struct SGObj_4E3AB0 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x38 - 0xc]; float x_38; float y_3c; };
 class SGPly_4E3AB0 {
 public:
     SGObj_4E3AB0* NextOfType_59E570(int id, SGObj_4E3AB0* after);
@@ -6221,7 +6221,7 @@ void TRIBE_Screen_Game::M_4E3CD0()
 // selected building (+0x1214, master type 0x50): full queue posts 0xC10;
 // otherwise try n, n-1, ... until affordable (0x59F7F0), posting the "cannot
 // afford" text when n was not; then latch the id and queue (0x58E590).
-struct SGObj_4E3D00 { char pad[8]; C_vt621200* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
+struct SGObj_4E3D00 { char pad[8]; RGE_Master_Static_Object* master_8; char pad_0c[0x1e4 - 0xc]; short queue_1e4; };
 class SGPly_4E3D00 {
 public:
     char CanAfford_59F7F0(int id, short* need, float f, int a, int b, int c);
@@ -6485,7 +6485,7 @@ public:
     virtual void s160();
     virtual char V_164();         // +0x164
     char pad_04[8 - 4];
-    C_vt621200* master_8;      // +0x08
+    RGE_Master_Static_Object* master_8;      // +0x08
 };
 class T4E4510Player {
 public:

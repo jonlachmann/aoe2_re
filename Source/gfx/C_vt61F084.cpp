@@ -88,7 +88,7 @@ WIP_FUNC(0x449290) // 3968 vs 4001 B, ~450 diff lines, all in the per-player loo
 C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     : B449290_4B0F30("Diplomacy Dialog")
 {
-    C_vt61F084* s = (C_vt61F084*)this;
+    TRIBE_Dialog_Diplomacy* s = (TRIBE_Dialog_Diplomacy*)this;
     int i;
     int n;
     int color;
@@ -141,7 +141,7 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
     s->time_9ac = 0;
     s->time_9b4 = 0;
     s->field_a50 = 0;
-    if (!((C_vt6225E0*)s)->Setup_4B0FA0((TDrawArea*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
+    if (!((TDialogPanel*)s)->Setup_4B0FA0((TDrawArea*)parent->GetRenderArea_460650(), parent, 0x31f, 0x211,
                                          "dlg_dip", 0xc35e, 1))
         return;
     s->M_4A0890(parent->GetWidth_5C07A0() / 2 - 0x17a, parent->GetHeight_5C05A0() / 2 - 0xed, 0x31f, 0x211);
@@ -367,7 +367,7 @@ public:
     void Other_44a260();
 };
 MATCH_FUNC(0x44A240)
-C_vt61F084* C_vt61F084::D_44A240(int flags)
+TRIBE_Dialog_Diplomacy* TRIBE_Dialog_Diplomacy::D_44A240(int flags)
 {
     ((Td44a260*)this)->Other_44a260();
     if (flags & 1)
@@ -468,7 +468,7 @@ extern char g_662BE0[];
 // WIP: 64 instructions differ (was 94; permute: split reassigned fee into fee_s1 in loop and expanded time += fee). Left: ebx/ebp roles swapped and remaining scheduling differences.
 // W13: alias who local w (64), nested ifs (64), condition reorder (70); guided baseline no gain.
 WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
-int C_vt61F084::Notify_44A440(TPanel* who, int code, int id1, int id2)
+int TRIBE_Dialog_Diplomacy::Notify_44A440(TPanel* who, int code, int id1, int id2)
 {
     char buf[256];
     int i;
@@ -693,7 +693,7 @@ int C_vt61F084::Notify_44A440(TPanel* who, int code, int id1, int id2)
 // 0x44B0F0 / 0x44B180 / 0x44B210 — 0x44B2A0's twins for the other three
 // button rows (attributes 3, 1, 0 against +0x9B4, +0x9B0, +0x9AC).
 MATCH_FUNC(0x44B0F0)
-int C_vt61F084::EnableAttr3_44B0F0()
+int TRIBE_Dialog_Diplomacy::EnableAttr3_44B0F0()
 {
     int on;
     if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[3] - time_9b4 > 0.0f))
@@ -716,7 +716,7 @@ int C_vt61F084::EnableAttr3_44B0F0()
 }
 
 MATCH_FUNC(0x44B180)
-int C_vt61F084::EnableAttr1_44B180()
+int TRIBE_Dialog_Diplomacy::EnableAttr1_44B180()
 {
     int on;
     if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[1] - time_9b0 > 0.0f))
@@ -739,7 +739,7 @@ int C_vt61F084::EnableAttr1_44B180()
 }
 
 MATCH_FUNC(0x44B210)
-int C_vt61F084::EnableAttr0_44B210()
+int TRIBE_Dialog_Diplomacy::EnableAttr0_44B210()
 {
     int on;
     if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[0] - time_9ac > 0.0f))
@@ -765,7 +765,7 @@ int C_vt61F084::EnableAttr0_44B210()
 // grown past +0x9B8, every button is enabled; otherwise only +0xA4C is.
 // +0xA50 picks the slot_05 argument.
 MATCH_FUNC(0x44B2A0)
-int C_vt61F084::EnableButtons_44B2A0()
+int TRIBE_Dialog_Diplomacy::EnableButtons_44B2A0()
 {
     int on;
     if (g_6645c4->gameMode_1D8 == 5 || !(g_6645c4->CurrentPlayer_41F840()->attrs_a8[2] - time_9b8 > 0.0f))
@@ -790,7 +790,7 @@ int C_vt61F084::EnableButtons_44B2A0()
 // 0x44B330 — draw: the panel_ez body, then one civ icon per player (from
 // player 1) in 0x1E-pixel rows at x + 0x2A, y + 0x88.
 MATCH_FUNC(0x44B330)
-void C_vt61F084::Draw_44B330()
+void TRIBE_Dialog_Diplomacy::Draw_44B330()
 {
     Draw_4A2F40();
     if (!shape_9a8)

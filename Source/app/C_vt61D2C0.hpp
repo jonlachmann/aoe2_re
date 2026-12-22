@@ -11,7 +11,7 @@
 class RGE_Action_Object;
 class RGE_Static_Object;   // sim/C_vt627094.hpp: the static object (any object can be a target)
 class RGE_Task;   // sim/S589AF0.hpp: RGE task, an entry of the actor master's +0xF8 task list
-class C_cluster_525610;   // engine-late/C_vt62D238.cpp: a world sprite (graphic) record
+class RGE_Sprite;   // engine-late/C_vt62D238.cpp: a world sprite (graphic) record
 class RGE_Action_List;
 class RGE_Master_Combat_Object;
 struct O_409BD0;   // TU-local views in app/C_vt61C524.cpp (0x409BD0 owner / task)
@@ -60,7 +60,7 @@ public:
     float timer_2C;               // +0x2C (x87: 0x403250 fld/fst, 0x401930 fadd/fstp; 1.0f store in 0x402F50)
     RGE_Task* task_30;      // +0x30 (actor master +0xF8 list entry; saved as its +0x02 id)
     RGE_Action_List* subActions_34;         // +0x34
-    C_cluster_525610* sprite_38;       // +0x38 (world +0x44 sprite table entry via 0x529B60; saved as its +0x72 id)
+    RGE_Sprite* sprite_38;       // +0x38 (world +0x44 sprite table entry via 0x529B60; saved as its +0x72 id)
     unsigned char field_3c;       // +0x3C
     unsigned char field_3d;       // +0x3D
     char pad_3e[2];

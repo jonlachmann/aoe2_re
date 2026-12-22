@@ -13,13 +13,13 @@ struct T6205D0LosOffsets {        // map +0x8EDC[radius - 1]
     struct { int dx, dy; } cell_08[1];
 };
 struct T6205D0Tile;
-class C_vt6205D0;
+class RGE_Doppelganger_Object;
 #include "ui/C_vt6213C0.hpp"   // folded: T6205D0Map
 struct T6205D0Tile {              // 28 bytes
     char pad_00[0x0d];
     unsigned char obj_count_0d;   // +0x0D
     char pad_0e[0x14 - 0x0e];
-    C_vt6205D0** objs_14;         // +0x14
+    RGE_Doppelganger_Object** objs_14;         // +0x14
     char pad_18[0x1c - 0x18];
 };
 #include "engine-late/C_vt62D238.hpp"   // folded: T6205D0World
@@ -93,7 +93,7 @@ MATCH_FUNC(0x45CEA0)
 C_vt6205D0_Ctor_45CEA0::C_vt6205D0_Ctor_45CEA0(int a1, int a2, float a3, float a4, int a5, int a6, T6205D0Target* t)
     : C_vt6205D0_Base(a1, a2, a3, a4, a5, 0)
 {
-    C_vt6205D0* self = (C_vt6205D0*)this;
+    RGE_Doppelganger_Object* self = (RGE_Doppelganger_Object*)this;
     *(int*)this = 0x6205d0;
     self->target_a8 = 0;
     self->civ_ac = 0;
@@ -166,7 +166,7 @@ MATCH_FUNC(0x45D110)
 C_vt6205D0_Ctor_45D110::C_vt6205D0_Ctor_45D110(int fd, int a2, int a3)
     : C_vt6205D0_LBase(fd, a2, 0)
 {
-    C_vt6205D0* self = (C_vt6205D0*)this;
+    RGE_Doppelganger_Object* self = (RGE_Doppelganger_Object*)this;
     *(int*)this = 0x6205d0;
     self->target_a8 = 0;
     self->civ_ac = 0;
@@ -394,7 +394,7 @@ public:
     virtual void Meet_2F0();      // +0x2F0 (0x45D880)
 };
 MATCH_FUNC(0x45D280)
-void C_vt6205D0::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
+void RGE_Doppelganger_Object::Reinit_45D280(int a1, int a2, float x, float y, int a5, T6205D0Target* t)
 {
     target_a8 = 0;
     civ_ac = 0;
@@ -464,7 +464,7 @@ extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 extern float g_6611fc;
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x45D7A0)
-void C_vt6205D0::Save_45D7A0(int fd)
+void RGE_Doppelganger_Object::Save_45D7A0(int fd)
 {
     int v;
     Save_41A3B0(fd);
@@ -489,7 +489,7 @@ void C_vt6205D0::Save_45D7A0(int fd)
 
 // 0x45D4B0 — init: base init, kind 0x19, bind the visibility cell.
 MATCH_FUNC(0x45D4B0)
-int C_vt6205D0::Init_45D4B0(int a1, int a2, float x, float y, int a5)
+int RGE_Doppelganger_Object::Init_45D4B0(int a1, int a2, float x, float y, int a5)
 {
     Init_41A210(a1, a2, x, y, a5);
     kind_4e = 0x19;
@@ -501,7 +501,7 @@ int C_vt6205D0::Init_45D4B0(int a1, int a2, float x, float y, int a5)
 
 // 0x45D520 — load: base load 0x41A280, kind 0x19, bind the visibility cell.
 MATCH_FUNC(0x45D520)
-int C_vt6205D0::Load_45D520(int a1, int a2)
+int RGE_Doppelganger_Object::Load_45D520(int a1, int a2)
 {
     Load_41A280(a1, a2);
     kind_4e = 0x19;
@@ -516,7 +516,7 @@ int C_vt6205D0::Load_45D520(int a1, int a2)
 // -1 - id) and master index (+0xB0) back into pointers; remove itself when
 // the master is gone.
 MATCH_FUNC(0x45D580)
-void C_vt6205D0::Relink_45D580()
+void RGE_Doppelganger_Object::Relink_45D580()
 {
     Relink_529AF0();
     int id = (int)target_a8;
@@ -551,7 +551,7 @@ void C_vt6205D0::Relink_45D580()
 // Matched by re-reading the LOS table through radius_c6 (no cached offsets
 // pointer: frees a register) and a 1-based loop (`cmp count,1; jl` entry test).
 MATCH_FUNC(0x45D630)
-char C_vt6205D0::Update_45D630()
+char RGE_Doppelganger_Object::Update_45D630()
 {
     char r = Update_41A2C0();
     if (hidden_c7 && state_48 < 3) {
@@ -601,14 +601,14 @@ char C_vt6205D0::Update_45D630()
 // 0x45D880 — meet the other kind-0x19 objects of the same group on our tile:
 // same owner -> remove it; else both learn of each other's owner.
 MATCH_FUNC(0x45D880)
-void C_vt6205D0::Meet_45D880()
+void RGE_Doppelganger_Object::Meet_45D880()
 {
     T6205D0Tile* t = &((T6205D0Tile**)owner_0c->world_8c->map_34->rows)[(int)y_3c][(int)x_38];
     int count = t->obj_count_0d;
     if (count == 0)
         return;
     for (int i = 0; i < count; i++) {
-        C_vt6205D0* o = t->objs_14[i];
+        RGE_Doppelganger_Object* o = t->objs_14[i];
         if (o && o->kind_4e == 0x19 && o->id_04 != id_04 && o->group_c8 == group_c8
             && o->state_48 == 2) {
             if (o->owner_0c->id_9c == owner_0c->id_9c)

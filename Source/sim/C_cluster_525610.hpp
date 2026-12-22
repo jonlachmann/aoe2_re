@@ -6,7 +6,7 @@
 #include "../ui/C_mouseptr.hpp"  // T51E7F0Entry (.shp shape), TDrawArea
 
 class RGE_Sound;          // the 0x10 sound record (ui/C_cluster_51FB60.hpp)
-class C_vt61E15C;                // the 0x38 colour table (game/C_vt61E15C.hpp; +0x0C goes to 0x619860)
+class RGE_Color_Table;                // the 0x38 colour table (game/C_vt61E15C.hpp; +0x0C goes to 0x619860)
 
 // One 0x14-byte entry of the +0x44 table (three sounds + three shorts).
 struct T525Ent {
@@ -14,12 +14,12 @@ struct T525Ent {
     short val[3];                 // +0x0C
 };
 
-class C_cluster_525610;
+class RGE_Sprite;
 // One 16-byte record of the +0x38 delta list (child sprite + offset).
 struct T525Delta {
     short id_00;                  // +0x00 sprite index (-1: self)
     short field_02;               // +0x02
-    C_cluster_525610* sprite_04;  // +0x04
+    RGE_Sprite* sprite_04;  // +0x04
     short x_08;                   // +0x08
     short y_0a;                   // +0x0A
     short frame_0c;               // +0x0C (<0: every frame)
@@ -28,13 +28,14 @@ struct T525Delta {
 
 // The 0x78-byte sprite record: loaded from the data file by 0x525080 (called
 // after new(0x78) from 0x5E418F), drawn by 0x525B00 (lazily loads <name>.shp).
-class C_cluster_525610 {
+// was C_cluster_525610
+class RGE_Sprite {
 public:
     char name_00[0x10];           // +0x00 13-byte name
     int field_10;                 // +0x10 resource id
     unsigned char field_14;       // +0x14 loadable
     char pad_15[3];
-    C_vt61E15C** table_18;        // +0x18 colour tables (the world's +0x7C; field_2a indexes it)
+    RGE_Color_Table** table_18;        // +0x18 colour tables (the world's +0x7C; field_2a indexes it)
     TShape* entry_1c;       // +0x1C shape (lazy)
     int field_20;                 // +0x20
     int field_24;                 // +0x24
@@ -62,18 +63,18 @@ public:
     unsigned char field_74;       // +0x74
     unsigned char field_75;       // +0x75 (data version >= 10.72)
 
-    C_cluster_525610* Init_525010(short id);
-    C_cluster_525610* Init_525080(int fd, RGE_Sound** sounds, C_vt61E15C** table);
-    C_cluster_525610* Init_525300(void* f, short id, RGE_Sound** sounds);
+    RGE_Sprite* Init_525010(short id);
+    RGE_Sprite* Init_525080(int fd, RGE_Sound** sounds, RGE_Color_Table** table);
+    RGE_Sprite* Init_525300(void* f, short id, RGE_Sound** sounds);
     void Save_525670(int fd);
-    void Link_525610(C_cluster_525610** sprites);
+    void Link_525610(RGE_Sprite** sprites);
     void Set_525870(int unused);
     void Sound_525880(short from, short to, short facing, class RGE_Static_Object* u, int pan, int vol);
     bool Frame_525A40(int a1, int a2, int* frame);
-    void Draw_525B00(int a1, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char a7);
-    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, C_vt61E15C* pal, TDrawArea* area, unsigned char a9);
-    char Draw_525E50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area);
-    char Draw_525F50(int frame, int a2, int x, int y, C_vt61E15C* pal, TDrawArea* area, unsigned char skip);
+    void Draw_525B00(int a1, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char a7);
+    int Draw_525D20(int frame, int a2, int x1, int y1, int x0, int y0, RGE_Color_Table* pal, TDrawArea* area, unsigned char a9);
+    char Draw_525E50(int frame, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area);
+    char Draw_525F50(int frame, int a2, int x, int y, RGE_Color_Table* pal, TDrawArea* area, unsigned char skip);
     int Box_526060(int* x0, int* y0, int* x1, int* y1, int frame);
     int Box_526160(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2);
     int Bounds_526350(short* minx, short* miny, short* maxx, short* maxy, int a1, int a2, short ox, short oy);

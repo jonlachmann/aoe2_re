@@ -102,7 +102,7 @@ struct T523B10Type {
     char* name_08;                // +0x08
     short name_id_0c;             // +0x0C
     char pad_0e[0x18 - 0x0e];
-    C_cluster_525610* sprite_18;  // +0x18
+    RGE_Sprite* sprite_18;  // +0x18
     char pad_1c[0x2a - 0x1c];
     short hp_2a;                  // +0x2A
     char pad_2c[0x54 - 0x2c];
@@ -191,7 +191,7 @@ __forceinline void T523B10::DrawBody_inl(int& full)
             full = 0;
             if (type_968->sprite_18->Box_526060(&x0, &y0, &x1, &y1, 0))
                 type_968->sprite_18->Draw_525B00(0, 0, x_0c - x0 + 10, y_10 - y0 + 0x28,
-                                                 (C_vt61E15C*)player_850->pal_158, (TDrawArea*)area_20, 0);
+                                                 (RGE_Color_Table*)player_850->pal_158, (TDrawArea*)area_20, 0);
         }
         area_20->Unlock_45FE10(0);
     }

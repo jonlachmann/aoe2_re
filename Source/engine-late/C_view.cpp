@@ -4074,7 +4074,7 @@ struct ViewSelMove {
     virtual void s30(); virtual void s34();
     virtual double Move_38(float x, float y, int a3);
     char pad_04[0x10 - 4];
-    C_cluster_525610* f10;            // +0x10
+    RGE_Sprite* f10;            // +0x10
     char pad_14[4];
     C_vt61DDB0* f18;            // +0x18
 };

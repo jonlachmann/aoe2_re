@@ -72,7 +72,7 @@ void C_global_751A28::Add_5680B0(int* ids, int n, List55FA40* list, float* pos, 
         cands_18[count_d018].flag_c = 1;
     else
         cands_18[count_d018].flag_c = 0;
-    C_vt621200* t = o->master_08;
+    RGE_Master_Static_Object* t = o->master_08;
     if ((t->cls_16 == 3 || t->cls_16 == 0x31)
         && (t->id_10 == 0x46 || t->id_10 == 0x232 || t->id_10 == 0x248 || t->id_10 == 0x67
             || t->id_10 == 0x32 || t->id_10 == 0xd1 || t->id_10 == 0x44))

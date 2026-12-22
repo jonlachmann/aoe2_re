@@ -22,7 +22,7 @@ int main()
     e->field_168 = -1;
     if (e->M_435810() != 1) { printf("M_435810 expect 1 below 0.0\n"); failures++; }
 
-    C_vt61DA40* d = (C_vt61DA40*)calloc(1, sizeof(C_vt61DA40));
+    RGE_Animated_Object* d = (RGE_Animated_Object*)calloc(1, sizeof(RGE_Animated_Object));
     float m = d->Get_41A090(0, 0, 0);
     if (m != 3.4028234663852886e+38f) { printf("Get_41A090 %f != FLT_MAX\n", m); failures++; }
 

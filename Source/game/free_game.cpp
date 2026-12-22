@@ -237,9 +237,9 @@ extern int g_66d9c8;              // ids sorted by distance (0x46FCC0): count
 extern int g_66d9cc[];            //   ids
 #include "ui/C_vt621200.hpp"   // folded: T43FAC0Master
 static inline RGE_Game_World* W43FAC0() { return g_6645c4->world_41C; }
-static inline float Spacing43FAC0(C_vt620A64* g) { return g->spacing_118; }
+static inline float Spacing43FAC0(RGE_Unit_Group* g) { return g->spacing_118; }
 // Through a local: the copy goes fld/fstp (0x4400F0's step), not mov.
-static inline float SpacingCopy43FAC0(C_vt620A64* g) { float s = g->spacing_118; return s; }
+static inline float SpacingCopy43FAC0(RGE_Unit_Group* g) { float s = g->spacing_118; return s; }
 static inline float Z43FAC0(const Vector3& v) { return v.z; }
 
 // 0x43FAC0 — plan slots around target t for the n units ids of group grp:
@@ -266,7 +266,7 @@ static inline float Z43FAC0(const Vector3& v) { return v.z; }
 // address-taken lo/hi (passed to 0x43E7F0); the original has no such edge.
 // Wrapping lo..end in a block: worse (4).
 WIP_FUNC(0x43FAC0)
-void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, RGE_Action_Object* t, S43F8C0* out,
+void T5E2CF0Obj1E4::Plan_43FAC0(RGE_Unit_Group* grp, int* ids, int n, RGE_Action_Object* t, S43F8C0* out,
                                  T43FAC0Path* path, float range)
 {
     int i;
@@ -277,7 +277,7 @@ void T5E2CF0Obj1E4::Plan_43FAC0(C_vt620A64* grp, int* ids, int n, RGE_Action_Obj
         return;
     float ratio = g_61c584 / (float)n;
     out->Empty_43F9B0();
-    C_vt621200* m = t->master_08;
+    RGE_Master_Static_Object* m = t->master_08;
     float z0 = t->world_y_alias_3c - m->radius_y_38;
     Vector3 lo;
     lo.x = t->world_x_38 - t->master_08->radius_x_34;
@@ -425,7 +425,7 @@ struct V4400F0 {                  // static axis vectors (empty dtors 0x440750/0
     ~V4400F0() {}
 };
 MATCH_FUNC(0x4400F0)
-void T5E2CF0Obj1E4::Plan_4400F0(C_vt620A64* grp, C_vt620A64* tgt, S43F8C0* out,
+void T5E2CF0Obj1E4::Plan_4400F0(RGE_Unit_Group* grp, RGE_Unit_Group* tgt, S43F8C0* out,
                                  T43FAC0Path* path, float range)
 {
     int i;

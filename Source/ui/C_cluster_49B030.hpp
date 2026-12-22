@@ -25,7 +25,8 @@ struct TObLevel {                         // 20 bytes, array at +0x118
     int base_C;
     TObCell* cells_10;
 };
-class C_cluster_49B030 {
+// was C_cluster_49B030
+class RGE_Object_Manager {
 public:
     unsigned char inited_0;               // +0x00
     char pad_01[3];
@@ -71,7 +72,7 @@ public:
     int filter_1FC;                       // +0x1FC
     TObPoolNode* spare_200[4];            // +0x200
 
-    C_cluster_49B030* Ctor_49AFB0();
+    RGE_Object_Manager* Ctor_49AFB0();
     void Dtor_49B030();
     void Reset_49B060();
     char Init_49B1D0(RGE_Game_World* w);

@@ -130,7 +130,7 @@ C_vt629294_54C110::~C_vt629294_54C110()
             T54C060Type* t = ((T54C060Type**)u->owner_0c->masters_74)[id];
             if (t) {
                 b44 = 0;
-                ((RGE_Action_Object*)u)->SetType_408010((C_vt621200*)t);
+                ((RGE_Action_Object*)u)->SetType_408010((RGE_Master_Static_Object*)t);
             }
         }
     }

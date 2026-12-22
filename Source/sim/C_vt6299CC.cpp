@@ -492,7 +492,7 @@ int TribeMainDecisionAIModule::Update_56B130(int arg)
         FIELD(int, 0x527c) = 0;
         ((Log0Fn)sub_411630)(this, "Initial Diplomacy Settings:");
         for (int i = 1; i < player_f0->world_8c->numPlayers_48; i++) {
-            C_vt61D460* dip = (C_vt61D460*)((char*)this + 0x1348);
+            DiplomacyAIModule* dip = (DiplomacyAIModule*)((char*)this + 0x1348);
             ((Log4Fn)sub_411630)(this, "  Player #%d: Dislike=%d, Like=%d, Ambivalence=%d.",
                 i, dip->Get_40CCC0(i, 0), dip->Get_40CCC0(i, 2), dip->Get_40CCC0(i, 1));
         }
@@ -986,7 +986,7 @@ public:
     virtual int V36C(short* a, short* b, short* c, int d, int e);   // +0x36c
 
     int id_4;                     // +0x04
-    class C_vt621200* type_8;    // +0x08
+    class RGE_Master_Static_Object* type_8;    // +0x08
     char pad_0c[0x48 - 0xc];
     unsigned char f48;            // +0x48
     char pad_49[0x220 - 0x49];

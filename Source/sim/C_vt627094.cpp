@@ -40,10 +40,10 @@ extern char g_vt_627094;
 class C_vt627094_526890 {
 public:
     void* vptr;
-    C_vt627094_526890* Init_526890(C_vt621200* u, RGE_Player* o, float x, float y, float z, int init);
+    C_vt627094_526890* Init_526890(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z, int init);
 };
 MATCH_FUNC(0x526890)
-C_vt627094_526890* C_vt627094_526890::Init_526890(C_vt621200* u, RGE_Player* o, float x, float y, float z, int init)
+C_vt627094_526890* C_vt627094_526890::Init_526890(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z, int init)
 {
     RGE_Static_Object* t = (RGE_Static_Object*)this;
     t->sound_id_70 = -1;
@@ -84,12 +84,12 @@ RGE_Static_Object* RGE_Static_Object::D_526900(int flags)
 class T627094bSprite {
 public:
     virtual void s00();
-    virtual short Frame(C_cluster_525610* rec);                     // +0x04
+    virtual short Frame(RGE_Sprite* rec);                     // +0x04
     virtual void s02(); virtual void s03(); virtual void s04(); virtual void s05();
     virtual void s06(); virtual void s07(); virtual void s08(); virtual void s09();
     virtual void s0a();
-    virtual void SetFacing(C_cluster_525610* rec, short facing);    // +0x2c
-    unsigned char Box_41AB80(int* x0, int* y0, int* x1, int* y1, C_cluster_525610* rec, int facing);
+    virtual void SetFacing(RGE_Sprite* rec, short facing);    // +0x2c
+    unsigned char Box_41AB80(int* x0, int* y0, int* x1, int* y1, RGE_Sprite* rec, int facing);
 };
 
 
@@ -204,7 +204,7 @@ C_vt627094_526980::~C_vt627094_526980()
 // 0x526B00 — re-init on an existing object id (vtable slot): bind unit/owner,
 // reset the draw state, place at (x, y, z) and re-attach to the owner.
 MATCH_FUNC(0x526B00)
-void RGE_Static_Object::Reinit_526B00(C_vt621200* u, RGE_Player* o, float x, float y, float z)
+void RGE_Static_Object::Reinit_526B00(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z)
 {
     old_sprite_14 = 0;
     ai_6c = 0;
@@ -241,7 +241,7 @@ void RGE_Static_Object::Reinit_526B00(C_vt621200* u, RGE_Player* o, float x, flo
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
-    SetGraphic_52A380(((int)(C_cluster_525610*)master_08->standing_graphic_18));
+    SetGraphic_52A380(((int)(RGE_Sprite*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
     if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
@@ -305,7 +305,7 @@ void RGE_Static_Object::Destroy_526CA0()
 // 0x526E10 — init: bind unit/owner, reset draw state, take a fresh object id,
 // pick a random starting frame and place at (x, y, z).
 MATCH_FUNC(0x526E10)
-int RGE_Static_Object::Init_526E10(C_vt621200* u, RGE_Player* o, float x, float y, float z)
+int RGE_Static_Object::Init_526E10(RGE_Master_Static_Object* u, RGE_Player* o, float x, float y, float z)
 {
     type_4e = 10;
     owner_0c = o;
@@ -341,7 +341,7 @@ int RGE_Static_Object::Init_526E10(C_vt621200* u, RGE_Player* o, float x, float 
     world_x_38 = x;
     world_y_3c = y;
     world_z_40 = z;
-    SetGraphic_52A380(((int)(C_cluster_525610*)master_08->standing_graphic_18));
+    SetGraphic_52A380(((int)(RGE_Sprite*)master_08->standing_graphic_18));
     old_sprite_14 = 0;
     if (sprite_10 && (sprite_10->field_70 & 4) && sprite_10->count_60 > 0) {
         facet_35 = rand_5FCA45() * sprite_10->count_60 / 32767;
@@ -386,7 +386,7 @@ int RGE_Static_Object::Load_526FD0(int fd, RGE_Player* o)
     sub_4BE980(fd, &player, 1);
     owner_0c = w->players_4c[player];
     sub_4BE980(fd, &id, 2);
-    master_08 = (C_vt621200*)((T627094Gfx**)owner_0c->masters_74)[id];
+    master_08 = (RGE_Master_Static_Object*)((T627094Gfx**)owner_0c->masters_74)[id];
     sub_4BE980(fd, &id, 2);
     if (id >= 0)
         sprite_10 = w->sprites_44[id];
@@ -602,7 +602,7 @@ void RGE_Static_Object::Draw_5276E0(int area, short x, short y, int d)
         if (sprite_list_18)
             sprite_list_18->Draw(facet_35, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, d, area);
         else if (sprite_10)
-            sprite_10->Draw_525D20(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, (C_vt61E15C*)d, (TDrawArea*)area, 0);
+            sprite_10->Draw_525D20(facet_35, 0, screen_x_offset_28 + x, screen_y_offset_2a + y, shadow_x_offset_2c + x, shadow_y_offset_2e + y, (RGE_Color_Table*)d, (TDrawArea*)area, 0);
     }
 done:
     g_7407a8 = -1;
@@ -1215,7 +1215,7 @@ public:
     virtual void s00(); virtual void s01(); virtual void s02(); virtual void s03();
     virtual void s04(); virtual void s05(); virtual void s06(); virtual void s07();
     virtual void s08(); virtual void s09(); virtual void s0a();
-    virtual short SetFacing(C_cluster_525610* rec, short facing);   // +0x2c
+    virtual short SetFacing(RGE_Sprite* rec, short facing);   // +0x2c
 };
 MATCH_FUNC(0x5294D0)
 void RGE_Static_Object::DrawBox_5294D0(int area, short x, short y)
@@ -1366,13 +1366,13 @@ void RGE_Static_Object::UpdateDamage_529870()
                         }
                     }
                     if (oldIdx > -1) {
-                        C_vt621200* w = master_08;
+                        RGE_Master_Static_Object* w = master_08;
                         int g = ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_00;
                         if (g) {
                             switch (((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[oldIdx].field_05) {
                             case 2:
                                 if (newIdx < 0 || ((T627094DamageGfx*)(S4781E0Entry*)w->damage_graphics_9c)[newIdx].field_05 != 2)
-                                    SetGraphic_52A380(((int)(C_cluster_525610*)w->standing_graphic_18));
+                                    SetGraphic_52A380(((int)(RGE_Sprite*)w->standing_graphic_18));
                                 break;
                             case 0:
                             case 1:
@@ -1691,17 +1691,17 @@ MATCH_FUNC(0x52A380)
 void RGE_Static_Object::SetGraphic_52A380(int g)
 {
     if (!g)
-        g = ((int)(C_cluster_525610*)master_08->standing_graphic_18);
+        g = ((int)(RGE_Sprite*)master_08->standing_graphic_18);
     if ((int)sprite_10 != g) {
         old_sprite_14 = sprite_10;
         if (sprite_list_18)
             sprite_list_18->Remove_41A820((int)sprite_10);
         else if (sprite_10 && sprite_10->Small_5267D0())
             Set_52C130();
-        sprite_10 = (C_cluster_525610*)g;
+        sprite_10 = (RGE_Sprite*)g;
         if (sprite_list_18)
             sprite_list_18->Add_41A760(g, 0x3c, 0, 0, facet_35);
-        else if (g && ((C_cluster_525610*)g)->Small_5267D0())
+        else if (g && ((RGE_Sprite*)g)->Small_5267D0())
             Set_52C130();
         facet_35 = 0;
     }
@@ -1725,15 +1725,15 @@ void RGE_Static_Object::SpriteGraphic_52A410(int g, int a)
 // of the type, then report it through vtable +0x170 (event 0x20B).
 #define T52A460_PAD10(p) virtual void p##0(); virtual void p##1(); virtual void p##2(); virtual void p##3(); \
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); virtual void p##8(); virtual void p##9();
-static inline int PickGfx_52A460(int cur, C_vt621200* from, C_vt621200* to)
+static inline int PickGfx_52A460(int cur, RGE_Master_Static_Object* from, RGE_Master_Static_Object* to)
 {
-    if (cur == ((int)(C_cluster_525610*)from->standing_graphic_18))
-        return ((int)(C_cluster_525610*)to->standing_graphic_18);
+    if (cur == ((int)(RGE_Sprite*)from->standing_graphic_18))
+        return ((int)(RGE_Sprite*)to->standing_graphic_18);
     if (cur == ((int)(void*)from->dying_graphic_20))
         return ((int)(void*)to->dying_graphic_20);
     if (cur == ((int)(void*)from->undead_graphic_24))
         return ((int)(void*)to->undead_graphic_24);
-    return ((int)(C_cluster_525610*)to->standing_graphic_18);
+    return ((int)(RGE_Sprite*)to->standing_graphic_18);
 }
 // WIP (2 bytes short): the original loads field_08 into edx and copies it
 // to eax (`mov eax, edx`) for the graphic compares, with field_10 in ecx;
@@ -1763,8 +1763,8 @@ void RGE_Static_Object::ChangeOwner_52A460(RGE_Player* o)
     owner_0c->Removed_4AE880(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
     int r = o->Added_4AE810(this, sleep_flag_49, dopple_flag_4a);
     owner_node_58 = r;
-    C_vt621200** pu = &master_08;
-    C_vt621200* t = (C_vt621200*)((T627094Gfx**)o->masters_74)[master_08->id_10];
+    RGE_Master_Static_Object** pu = &master_08;
+    RGE_Master_Static_Object* t = (RGE_Master_Static_Object*)((T627094Gfx**)o->masters_74)[master_08->id_10];
     int g = PickGfx_52A460((int)sprite_10, *pu, t);
     if (g)
         SetGraphic_52A380(g);
@@ -1843,7 +1843,7 @@ void RGE_Static_Object::MulHp_52A710(float v, unsigned char mode)
 // hit-point fraction, move the owner's per-type counts and the obstruction
 // entries over, switch to the new type's graphic.
 MATCH_FUNC(0x52A7A0)
-void RGE_Static_Object::SetType_52A7A0(C_vt621200* t)
+void RGE_Static_Object::SetType_52A7A0(RGE_Master_Static_Object* t)
 {
     if (object_state_48 > 2)
         return;
@@ -1864,7 +1864,7 @@ void RGE_Static_Object::SetType_52A7A0(C_vt621200* t)
     if (tile_1c)
         Explore_F0(owner_0c, 0, -1, 0);
     g_66db74->Add_49B660(this);
-    SetGraphic_52A380(((int)(C_cluster_525610*)t->standing_graphic_18));
+    SetGraphic_52A380(((int)(RGE_Sprite*)t->standing_graphic_18));
     hp_30 = t->hit_points_2a * frac;
     if (object_state_48 == 2)
         UpdateDamage_28();
@@ -1875,7 +1875,7 @@ void RGE_Static_Object::SetType_52A7A0(C_vt621200* t)
 // of sight, keep the hit-point fraction, carry the standing/walking/dying
 // graphic over (vtable +0x40), and run vtable +0x28 under each type.
 MATCH_FUNC(0x52A8B0)
-void RGE_Static_Object::Retype_52A8B0(C_vt621200* t)
+void RGE_Static_Object::Retype_52A8B0(RGE_Master_Static_Object* t)
 {
     int g = 0;
     if (tile_1c && object_state_48 == 2) {
@@ -1887,8 +1887,8 @@ void RGE_Static_Object::Retype_52A8B0(C_vt621200* t)
     hp_30 = m;
     if (object_state_48 == 2)
         UpdateDamage_28();
-    if ((int)sprite_10 == ((int)(C_cluster_525610*)master_08->standing_graphic_18))
-        g = ((int)(C_cluster_525610*)t->standing_graphic_18);
+    if ((int)sprite_10 == ((int)(RGE_Sprite*)master_08->standing_graphic_18))
+        g = ((int)(RGE_Sprite*)t->standing_graphic_18);
     else if ((int)sprite_10 == ((int)(void*)master_08->dying_graphic_20))
         g = ((int)(void*)t->dying_graphic_20);
     else if ((int)sprite_10 == ((int)(void*)master_08->undead_graphic_24))
@@ -1896,7 +1896,7 @@ void RGE_Static_Object::Retype_52A8B0(C_vt621200* t)
     hp_30 = t->hit_points_2a * frac;
     if (g)
         SetGraphic_52A380(g);
-    C_vt621200* old = master_08;
+    RGE_Master_Static_Object* old = master_08;
     master_08 = t;
     if (object_state_48 == 2)
         UpdateDamage_28();
@@ -2147,7 +2147,7 @@ MATCH_FUNC(0x52AFE0)
 int RGE_Static_Object::Explore_52AFE0(RGE_Player* o, char area, int r, int d)
 {
     if (o) {
-        C_vt621200* u = master_08;
+        RGE_Master_Static_Object* u = master_08;
         if (u->id_10 == 0x70)
             area = 0;
         if (r == -1)
@@ -2188,7 +2188,7 @@ WIP_FUNC(0x52B110)
 void RGE_Static_Object::Unexplore_52B110(RGE_Player* o, char area, int r, int d)
 {
     if (o) {
-        C_vt621200* u = master_08;
+        RGE_Master_Static_Object* u = master_08;
         if (u->id_10 == 0x70)
             area = 0;
         if (r == -1)
@@ -2784,7 +2784,7 @@ int RGE_Static_Object::HasGroup_52C040()
 MATCH_FUNC(0x52C130)
 void RGE_Static_Object::Set_52C130()
 {
-    C_vt621200* u = master_08;
+    RGE_Master_Static_Object* u = master_08;
     ((T627094Map*)owner_0c->world_8c->map_34)->Fill_47C740((int)(world_x_38 - u->radius_x_34) - 1,
         (int)(world_y_3c - u->radius_y_38) - (int)u->height_3c - 1,
         (int)(u->radius_x_34 + world_x_38), (int)(u->radius_y_38 + world_y_3c), 0);

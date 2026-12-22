@@ -6,21 +6,21 @@
 // vtable store, then when copy is set the base copy 477EA0(src) and +4=0xF.
 class TBase62B224 {
 public:
-    TBase62B224(C_vt621200* src) { ((C_vt621200*)this)->Ctor_477DA0(src, 0); }
+    TBase62B224(RGE_Master_Static_Object* src) { ((RGE_Master_Static_Object*)this)->Ctor_477DA0(src, 0); }
     ~TBase62B224();
 };
 TBase62B224::~TBase62B224() {}
 class TLoad62B224_598F10 : public TBase62B224 {
 public:
-    TLoad62B224_598F10(C_vt621200* src, int copy);
+    TLoad62B224_598F10(RGE_Master_Static_Object* src, int copy);
 };
 MATCH_FUNC(0x598F10)
-TLoad62B224_598F10::TLoad62B224_598F10(C_vt621200* src, int copy)
+TLoad62B224_598F10::TLoad62B224_598F10(RGE_Master_Static_Object* src, int copy)
     : TBase62B224(src)
 {
     *(int*)this = 0x62b224;
     if (copy) {
-        ((C_vt621200*)this)->Copy_477EA0(src);
+        ((RGE_Master_Static_Object*)this)->Copy_477EA0(src);
         *((char*)this + 4) = 0xf;
     }
 }
@@ -31,22 +31,22 @@ TLoad62B224_598F10::TLoad62B224_598F10(C_vt621200* src, int copy)
 // +4=0xF.
 class TBase62B224Load {
 public:
-    TBase62B224Load(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3)
-        { ((C_vt621200*)this)->Ctor_477DF0(fd, tbl2, tbl3, 0); }
+    TBase62B224Load(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
+        { ((RGE_Master_Static_Object*)this)->Ctor_477DF0(fd, tbl2, tbl3, 0); }
     ~TBase62B224Load();
 };
 TBase62B224Load::~TBase62B224Load() {}
 class TLoad62B224_598FB0 : public TBase62B224Load {
 public:
-    TLoad62B224_598FB0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load);
+    TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load);
 };
 MATCH_FUNC(0x598FB0)
-TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, C_cluster_525610** tbl2, RGE_Sound** tbl3, int load)
+TLoad62B224_598FB0::TLoad62B224_598FB0(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
     : TBase62B224Load(fd, tbl2, tbl3)
 {
     *(int*)this = 0x62b224;
     if (load) {
-        ((C_vt621200*)this)->Load_4781E0(fd, tbl2, tbl3);
+        ((RGE_Master_Static_Object*)this)->Load_4781E0(fd, tbl2, tbl3);
         *((char*)this + 4) = 0xf;
     }
 }
@@ -66,7 +66,7 @@ C_vt62B224* C_vt62B224::D_598F80(int flags)
 MATCH_FUNC(0x598FA0)
 void C_vt62B224::M_598FA0()
 {
-    ((C_vt621200*)this)->Dtor_4791D0();
+    ((RGE_Master_Static_Object*)this)->Dtor_4791D0();
 }
 
 #ifndef MATCHED_NATIVE
@@ -76,7 +76,7 @@ void C_vt62B224::M_598FA0()
 class TBase62B224Read {
 public:
     TBase62B224Read(void* f, int a2, int a3, int a4)
-        { ((C_vt621200*)this)->Ctor_477E20(f, a2, a3, a4, 0); }
+        { ((RGE_Master_Static_Object*)this)->Ctor_477E20(f, a2, a3, a4, 0); }
     ~TBase62B224Read();
 };
 TBase62B224Read::~TBase62B224Read() {}
@@ -90,7 +90,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
 {
     *(int*)this = 0x62b224;
     if (rd) {
-        ((C_vt621200*)this)->Read_4788C0(f, a2, a3, a4);
+        ((RGE_Master_Static_Object*)this)->Read_4788C0(f, a2, a3, a4);
         *((char*)this + 4) = 0xf;
     }
 }
@@ -101,7 +101,7 @@ TRead62B224_599030::TRead62B224_599030(void* f, int a2, int a3, int a4, int rd)
 class TBase62B224Tbl {
 public:
     TBase62B224Tbl(int fd, void** tbl, int a3, int a4)
-        { ((C_vt621200*)this)->Ctor_477E60(fd, tbl, a3, a4, 0); }
+        { ((RGE_Master_Static_Object*)this)->Ctor_477E60(fd, tbl, a3, a4, 0); }
     ~TBase62B224Tbl();
 };
 TBase62B224Tbl::~TBase62B224Tbl() {}
@@ -115,7 +115,7 @@ TTbl62B224_5990B0::TTbl62B224_5990B0(int fd, void** tbl, int a3, int a4, int ld)
 {
     *(int*)this = 0x62b224;
     if (ld) {
-        ((C_vt621200*)this)->Load_478DD0(fd, tbl, a3, a4);
+        ((RGE_Master_Static_Object*)this)->Load_478DD0(fd, tbl, a3, a4);
         *((char*)this + 4) = 0xf;
     }
 }

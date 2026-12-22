@@ -13,7 +13,7 @@ extern void* __cdecl sub_5F8F80(int size);             // malloc
 // 0x4CD260 — constructor from a source record: +4 = 0, +8 = 2 (version),
 // +0xC = time(0), +0x10 = copy of the source's 0x4CE690 string.
 MATCH_FUNC(0x4CD260)
-C_vt623E50* C_vt623E50::Init_4CD260(S4CGetBulk* src)
+RGE_Scenario_Header* RGE_Scenario_Header::Init_4CD260(S4CGetBulk* src)
 {
     int n = 0;
     *(int*)this = (int)ADDR(0x623e50);
@@ -34,7 +34,7 @@ C_vt623E50* C_vt623E50::Init_4CD260(S4CGetBulk* src)
 }
 
 MATCH_FUNC(0x4CD300)
-C_vt623E50* C_vt623E50::D_4CD300(int flags)
+RGE_Scenario_Header* RGE_Scenario_Header::D_4CD300(int flags)
 {
     Dtor_4CD3E0();
     if (flags & 1)
@@ -45,7 +45,7 @@ C_vt623E50* C_vt623E50::D_4CD300(int flags)
 // 0x4CD320 — load constructor: skip a dword, read +8 (version), +0xC when
 // version >= 2, then the counted +0x10 string (+4 = 1 when its allocation fails).
 MATCH_FUNC(0x4CD320)
-C_vt623E50* C_vt623E50::Load_4CD320(int fd)
+RGE_Scenario_Header* RGE_Scenario_Header::Load_4CD320(int fd)
 {
     int skip;
     int len;
@@ -75,7 +75,7 @@ C_vt623E50* C_vt623E50::Load_4CD320(int fd)
 // 0x4CD3E0 — reset the vptr to 0x623E50 (the class's own vtable) and release
 // the +0x10 owned string, then clear it.
 MATCH_FUNC(0x4CD3E0)
-void C_vt623E50::Dtor_4CD3E0()
+void RGE_Scenario_Header::Dtor_4CD3E0()
 {
     char* s = text_10;
     *(int*)this = (int)ADDR(0x623e50);
@@ -89,7 +89,7 @@ void C_vt623E50::Dtor_4CD3E0()
 // 0x4CD410 — measure the +0x10 string: null yields 0xC, otherwise
 // strlen + 0xC (the tail is the compiler's strlen+1 idiom followed by an add).
 MATCH_FUNC(0x4CD410)
-int C_vt623E50::Size_4CD410()
+int RGE_Scenario_Header::Size_4CD410()
 {
     // Return the +0x10 string's total size: strlen+1 bytes of text plus the
     // 0xC-byte header, or just the header when the pointer is null.
@@ -113,7 +113,7 @@ public:
 
 #pragma intrinsic(strlen)
 MATCH_FUNC(0x4CD430)
-void C_vt623E50::Save_4CD430(void* writer)
+void RGE_Scenario_Header::Save_4CD430(void* writer)
 {
     int n = ((T4CD430Vt*)this)->slot4();
     sub_4BE950(writer, &n, 4);
