@@ -14,7 +14,7 @@ public:
     void method_005();  // sub_4B2C00 [matched] — Source/ui/tscrollbuttonpanel.cpp
     void method_006();  // sub_4B2D50 [matched] — Source/ui/pnl_edit.cpp
     void method_007();  // sub_4B4570 [matched] — Source/ui/pnl_inp.cpp
-    void method_008();  // sub_4B5950 [matched] — Source/gfx/C_cluster_443970.cpp
+    void method_008();  // sub_4B5950 [matched] — Source/ui/pnl_lst.cpp
     void method_009();  // sub_4B6890 [matched] — Source/ui/C_pnl_msg.cpp
     void method_010();  // sub_4B7F20 [matched] — Source/ui/pnl_pic.cpp
     void method_011();  // sub_4B8730 [matched] — Source/ui/pnl_scbr.cpp

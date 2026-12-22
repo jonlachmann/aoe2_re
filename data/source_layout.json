@@ -7818,7 +7818,9 @@
    "0x4B6840",
    "0x4B6860",
    "0x4B6880"
-  ]
+  ],
+  "path": "Source/ui/pnl_lst.cpp",
+  "path_name": "stem"
  },
  "TU134": {
   "kind": "game",
