@@ -6,6 +6,6 @@
 
 class C_cluster_437410 {
 public:
-    void method_000();  // sub_437410 [matched] — Source/game/C_cluster_437410.cpp
-    void method_001();  // sub_437420 [matched] — Source/game/C_cluster_437410.cpp
+    void method_000();  // sub_437410 [matched] — Source/game/tcommandqueue.cpp
+    void method_001();  // sub_437420 [matched] — Source/game/tcommandqueue.cpp
 };

@@ -54,7 +54,7 @@ TU046  425490-433550  low     Source/game/C_global_66451C.cpp(195), Source/game/
 TU047  433550-434740  low     Source/game/tlobbyhandler.cpp  [inferred: 12 of 14 functions are TLobbyHandler]
 TU048  434740-436E30  low     Source/game/C_vt61E328.cpp(51), Source/ui/C_TRIBE_Screen_Options.cpp(1), Source/sim/C_vt627428.cpp(1)  [current]
 TU049  436E30-437100  low     Source/game/tu_436E30.cpp  [placeholder]
-TU050  437100-4378D0  low     Source/game/C_cluster_437740.cpp(13), Source/game/C_cluster_437410.cpp(2), Source/ui/C_pnl_edit.cpp(1)  [current]
+TU050  437100-4378D0  low     Source/game/tcommandqueue.cpp (edge functions left in place: 4378C0 C_pnl_edit.cpp)  [inferred: core nv:0x437740 TCommandQueue]
 TU051  4378D0-438120  low     Source/game/C_cluster_437B50.cpp(12), Source/game/C_cluster_4378D0.cpp(9), Source/ui/C_vt6251E4.cpp(2)  [current]
 TU052  438120-439CB0  low     Source/game/S438120.cpp(26), Source/game/C_cluster_438F10.cpp(18), Source/game/C_cluster_438ED0.cpp(3), Source/game/C_cluster_438A00.cpp(1), Source/game/C_cluster_439840.cpp(1)  [current]
 TU053  439CB0-439F40  low     Source/game/tsyncchecker_439CB0.cpp  [inferred: 4 of 4 functions are TSyncChecker; TU054 holds more of the class]

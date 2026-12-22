@@ -2896,6 +2896,11 @@
    "0x4377C0",
    "0x437880",
    "0x4378C0"
+  ],
+  "path": "Source/game/tcommandqueue.cpp",
+  "path_name": "inferred: core nv:0x437740 TCommandQueue",
+  "path_left": [
+   "0x4378C0"
   ]
  },
  "TU051": {
