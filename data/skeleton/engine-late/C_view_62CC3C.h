@@ -71,7 +71,7 @@ public:
     virtual void slot_058();  // slot +0x0E8: sub_4237A0 [matched] — Source/game/tlocaladdresslist.cpp
     virtual void slot_059();  // slot +0x0EC: sub_4A22D0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_060();  // slot +0x0F0: sub_5DB170 [matched] — Source/engine-late/C_view.cpp
-    virtual void slot_061();  // slot +0x0F4: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_061();  // slot +0x0F4: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_062();  // slot +0x0F8: sub_5D5F30 [matched] — Source/engine-late/C_view.cpp
     virtual void slot_063();  // slot +0x0FC: sub_5DA620 [matched] — Source/engine-late/C_view.cpp
     virtual void slot_064();  // slot +0x100: sub_5DA7F0 [wip] — Source/engine-late/C_view.cpp

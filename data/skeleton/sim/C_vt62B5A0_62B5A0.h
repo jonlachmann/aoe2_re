@@ -89,7 +89,7 @@ public:
     virtual void slot_077();  // slot +0x134: sub_5A5190 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_078();  // slot +0x138: sub_5A51E0 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_079();  // slot +0x13C: sub_407B80 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_080();  // slot +0x140: sub_5E2CC0 [matched] — Source/app/C_vt61DF78.cpp
+    virtual void slot_080();  // slot +0x140: sub_5E2CC0 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_081();  // slot +0x144: sub_5A5230 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_082();  // slot +0x148: sub_5A5270 [matched] — Source/sim/C_vt62B5A0.cpp
     virtual void slot_083();  // slot +0x14C: sub_59F250 [matched] — Source/sim/C_vt62B5A0.cpp

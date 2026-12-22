@@ -45,7 +45,7 @@ public:
     virtual void slot_033();  // slot +0x084: sub_488850 [matched] — Source/ui/tu_488160.cpp
     virtual void slot_034();  // slot +0x088: sub_488900 [matched] — Source/ui/tu_488160.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C50 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_036();  // slot +0x090: sub_5E2CC0 [matched] — Source/app/C_vt61DF78.cpp
+    virtual void slot_036();  // slot +0x090: sub_5E2CC0 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_037();  // slot +0x094: sub_46AAD0 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_038();  // slot +0x098: sub_46AB00 [matched] — Source/gfx/rge_unit_group.cpp
     virtual void slot_039();  // slot +0x09C: sub_46AB60 [matched] — Source/gfx/rge_unit_group.cpp

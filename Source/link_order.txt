@@ -299,5 +299,5 @@ TU290  5DC3F0-5DCC40  low     Source/sim/tu_5DC3F0.cpp (edge functions left in p
 TU291  5DCC40-5DE810  low     Source/engine-late/tu_5DCC40.cpp (edge functions left in place: 5DCC40 C_occgrid.cpp, 5DCD10 C_occgrid.cpp, 5DCDD0 C_occgrid.cpp, 5DCEF0 C_occgrid.cpp, 5DD0B0 C_occgrid.cpp, 5DD260 C_objlists.cpp, 5DD310 C_objlists.cpp, 5DD430 C_objlists.cpp, 5DD490 C_objlists.cpp, 5DD520 C_objlists.cpp, 5DD5F0 C_objlists.cpp, 5DD6E0 C_objlists.cpp, 5DD750 C_objlists.cpp)  [placeholder]
 TU292  5DE810-5DEF00  low     Source/engine-late/tribe_diamond_map.cpp  [inferred: core vt:0x62CEE8 TRIBE_Diamond_Map]
 TU293  5DEF00-5E28B0  low     Source/engine-late/C_vt62D080.cpp(28), Source/engine-late/C_view.cpp(1)  [current]
-TU294  5E28B0-5EB310  low     Source/engine-late/C_vt62D238.cpp(102), Source/engine-late/C_vt62C9CC.cpp(6), Source/app/C_vt61DF78.cpp(1)  [current]
+TU294  5E28B0-5EB310  low     Source/engine-late/rge_game_world.cpp  [inferred: core vt:0x62D238 RGE_Game_World]
 TU295  5EB310-5EC760  low     Source/engine-late/tzonemapdata.cpp  [inferred: 14 of 25 functions are TZoneMapData]

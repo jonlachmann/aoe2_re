@@ -7,5 +7,5 @@
 class C_cluster_5C85D0 {
 public:
     void method_000();  // sub_5C85D0 [matched] — Source/engine-late/tribe_world.cpp
-    void method_001();  // sub_5E28B0 [matched] — Source/engine-late/C_vt62D238.cpp
+    void method_001();  // sub_5E28B0 [matched] — Source/engine-late/rge_game_world.cpp
 };

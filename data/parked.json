@@ -45,7 +45,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x5E7330": {
-  "file": "Source/engine-late/C_vt62D238.cpp",
+  "file": "Source/engine-late/rge_game_world.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note for earlier sessions)",
   "remaining": "type-byte temps colour eax with no preference terms; 4 sessions",

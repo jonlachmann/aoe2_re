@@ -20,10 +20,10 @@ public:
     virtual void slot_008();  // slot +0x020: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_009();  // slot +0x024: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_010();  // slot +0x028: sub_407B80 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_011();  // slot +0x02C: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_011();  // slot +0x02C: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
+    virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_015();  // slot +0x03C: sub_40AB40 [matched] — Source/app/buildaimodule.cpp
     virtual void slot_016();  // slot +0x040: sub_40B060 [matched] — Source/app/buildaimodule.cpp
     virtual void slot_017();  // slot +0x044: sub_40B3E0 [matched] — Source/app/buildaimodule.cpp

@@ -361,14 +361,14 @@
     "Source/app/buildaimodule.cpp": 6,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -406,14 +406,14 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
     "Source/app/tu_40B6B0.cpp": 11,
-    "Source/engine-late/C_vt62D238.cpp": 4,
+    "Source/engine-late/rge_game_world.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -434,14 +434,14 @@
     "Source/app/diplomacyaimodule.cpp": 4,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/diplomacyaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -462,14 +462,14 @@
     "Source/app/emotionalaimodule.cpp": 3,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/emotionalaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -524,14 +524,14 @@
     "Source/app/informationaimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/informationaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -569,7 +569,7 @@
     "Source/app/rge_action_object.cpp": 9,
     "Source/app/tu_40A190.cpp": 1,
     "Source/app/tu_4108D0.cpp": 5,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/game/rge_combat_object.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -577,7 +577,7 @@
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
     "Source/app/tu_4108D0.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -616,14 +616,14 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
     "Source/app/tu_4113A0.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
     "Source/app/tu_4113A0.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -664,14 +664,14 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/strategyaimodule.cpp": 2,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/strategyaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -692,14 +692,14 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tacticalaimodule.cpp": 2,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/tacticalaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -720,14 +720,14 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tradeaimodule.cpp": 3,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -748,13 +748,13 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 53,
-    "Source/engine-late/C_vt62D238.cpp": 1
+    "Source/engine-late/rge_game_world.cpp": 1
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp"
+    "Source/engine-late/rge_game_world.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -875,18 +875,16 @@
    "unowned_methods": 0,
    "primary_file": "Source/app/basegame.cpp",
    "owner_files": {
-    "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/basegame.cpp": 79,
     "Source/app/rge_action_object.cpp": 5,
     "Source/app/unitaimodule.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 3
    },
    "other_files": [
-    "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/unitaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -1570,14 +1568,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/gfx/rge_unit_group.cpp": 34,
     "Source/ui/tu_488160.cpp": 7
    },
    "other_files": [
-    "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/tu_488160.cpp"
    ],
    "staged_files": [],
@@ -1851,14 +1849,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/gfx/rge_unit_group.cpp",
    "owner_files": {
-    "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/gfx/rge_unit_group.cpp": 28,
     "Source/ui/tu_488160.cpp": 12
    },
    "other_files": [
-    "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/tu_488160.cpp"
    ],
    "staged_files": [],
@@ -2050,9 +2048,8 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/rge_player.cpp",
    "owner_files": {
-    "Source/app/C_vt61DF78.cpp": 4,
     "Source/app/rge_action_object.cpp": 12,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 5,
     "Source/game/tlocaladdresslist.cpp": 2,
     "Source/sim/C_vt62B5A0.cpp": 1,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
@@ -2060,9 +2057,8 @@
     "Source/ui/rge_player.cpp": 61
    },
    "other_files": [
-    "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/C_vt62B5A0.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
@@ -4425,7 +4421,7 @@
     "Source/app/buildaimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/sim/tribebuildaimodule.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -4433,7 +4429,7 @@
     "Source/app/aimodule.cpp",
     "Source/app/buildaimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/tribebuildaimodule.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4455,7 +4451,7 @@
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
     "Source/app/tu_40B6B0.cpp": 7,
-    "Source/engine-late/C_vt62D238.cpp": 4,
+    "Source/engine-late/rge_game_world.cpp": 4,
     "Source/sim/tribeconstructionaimodule.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -4463,7 +4459,7 @@
     "Source/app/aimodule.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/tribeconstructionaimodule.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4485,7 +4481,7 @@
     "Source/app/aimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/sim/C_cluster_55FA40.cpp": 2,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -4493,7 +4489,7 @@
     "Source/app/C_vt61CE24.cpp",
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_cluster_55FA40.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4515,7 +4511,7 @@
     "Source/app/rge_action_object.cpp": 5,
     "Source/app/tu_40A190.cpp": 1,
     "Source/app/tu_4108D0.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/sim/tribemaindecisionaimodule.cpp": 13,
     "Source/ui/C_pnl_edit.cpp": 2
    },
@@ -4524,7 +4520,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/app/tu_40A190.cpp",
     "Source/app/tu_4108D0.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
    "staged_files": [],
@@ -4544,14 +4540,14 @@
     "Source/app/aimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 3,
+    "Source/engine-late/rge_game_world.cpp": 3,
     "Source/sim/triberesourceaimodule.cpp": 3,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/triberesourceaimodule.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4589,14 +4585,14 @@
     "Source/app/aimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/sim/tribestrategyaimodule.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 2
    },
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/tribestrategyaimodule.cpp",
     "Source/ui/C_pnl_edit.cpp"
    ],
@@ -4634,7 +4630,7 @@
     "Source/app/aimodule.cpp": 2,
     "Source/app/rge_action_object.cpp": 6,
     "Source/app/tu_40A190.cpp": 1,
-    "Source/engine-late/C_vt62D238.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/sim/tribetacticalaimodule.cpp": 4,
     "Source/sim/tribetacticalaimodule_5795F0.cpp": 2,
     "Source/sim/tribetacticalaimodule_580B60.cpp": 1,
@@ -4643,7 +4639,7 @@
    "other_files": [
     "Source/app/aimodule.cpp",
     "Source/app/tu_40A190.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/tribetacticalaimodule.cpp",
     "Source/sim/tribetacticalaimodule_5795F0.cpp",
     "Source/sim/tribetacticalaimodule_580B60.cpp",
@@ -4667,7 +4663,7 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribepreyunitaimodule.cpp": 2
    },
@@ -4675,7 +4671,7 @@
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribepreyunitaimodule.cpp"
    ],
@@ -4697,7 +4693,7 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 2,
     "Source/sim/C_vt62A8D8.cpp": 1
    },
@@ -4705,7 +4701,7 @@
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt629EF4.cpp",
     "Source/sim/C_vt62A8D8.cpp"
    ],
@@ -4726,14 +4722,14 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribepredatorunitaimodule.cpp": 4
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribepredatorunitaimodule.cpp"
    ],
@@ -4753,14 +4749,14 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 45,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/rge_task.cpp": 1,
     "Source/sim/tribecivilianunitaimodule.cpp": 9
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/rge_task.cpp",
     "Source/sim/tribecivilianunitaimodule.cpp"
@@ -4811,7 +4807,7 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetradeunitaimodule.cpp": 2
    },
@@ -4819,7 +4815,7 @@
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribetradeunitaimodule.cpp"
    ],
@@ -4841,7 +4837,7 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetransportshipunitaimodule.cpp": 2
    },
@@ -4849,7 +4845,7 @@
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribetransportshipunitaimodule.cpp"
    ],
@@ -4870,7 +4866,7 @@
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/unitaimodule.cpp": 48,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribefishingshipunitaimodule.cpp": 3,
     "Source/sim/tribetradeunitaimodule.cpp": 1
@@ -4878,7 +4874,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribefishingshipunitaimodule.cpp",
     "Source/sim/tribetradeunitaimodule.cpp"
@@ -4900,7 +4896,7 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 1,
     "Source/app/unitaimodule.cpp": 48,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt629EF4.cpp": 4,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetowerunitaimodule.cpp": 1
@@ -4908,7 +4904,7 @@
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt629EF4.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribetowerunitaimodule.cpp"
@@ -4932,7 +4928,7 @@
     "Source/app/tradeaimodule.cpp": 1,
     "Source/app/tu_588330.cpp": 3,
     "Source/app/unitaimodule.cpp": 50,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1
    },
    "other_files": [
@@ -4940,7 +4936,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/app/tradeaimodule.cpp",
     "Source/app/tu_588330.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp"
    ],
    "staged_files": [],
@@ -4960,14 +4956,14 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribetowerunitaimodule.cpp": 3
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribetowerunitaimodule.cpp"
    ],
@@ -4988,14 +4984,14 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
     "Source/app/unitaimodule.cpp": 49,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/tribesiegeweaponunitaimodule.cpp": 4
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/tribesiegeweaponunitaimodule.cpp"
    ],
@@ -5016,7 +5012,7 @@
     "Source/app/C_vt61D890.cpp": 1,
     "Source/app/rge_action_object.cpp": 3,
     "Source/app/unitaimodule.cpp": 48,
-    "Source/engine-late/C_vt62D238.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 2,
     "Source/sim/C_vt62A8D8.cpp": 1,
     "Source/sim/rge_task.cpp": 1,
     "Source/sim/tribebuildingunitaimodule.cpp": 1
@@ -5024,7 +5020,7 @@
    "other_files": [
     "Source/app/C_vt61D890.cpp",
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/sim/C_vt62A8D8.cpp",
     "Source/sim/rge_task.cpp",
     "Source/sim/tribebuildingunitaimodule.cpp"
@@ -5311,8 +5307,8 @@
    "primary_file": "Source/sim/C_vt62B5A0.cpp",
    "owner_files": {
     "Source/app/C_vt61D890.cpp": 1,
-    "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/C_vt62B5A0.cpp": 61,
     "Source/sim/tribe_action_off_map_trade.cpp": 1,
@@ -5320,8 +5316,8 @@
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
-    "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
     "Source/ui/rge_player.cpp"
@@ -5341,8 +5337,8 @@
    "primary_file": "Source/sim/C_vt62B5A0.cpp",
    "owner_files": {
     "Source/app/C_vt61D890.cpp": 1,
-    "Source/app/C_vt61DF78.cpp": 1,
     "Source/app/rge_action_object.cpp": 2,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/sim/C_vt62B5A0.cpp": 54,
     "Source/sim/C_vt62B750.cpp": 7,
@@ -5351,8 +5347,8 @@
    },
    "other_files": [
     "Source/app/C_vt61D890.cpp",
-    "Source/app/C_vt61DF78.cpp",
     "Source/app/rge_action_object.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/sim/C_vt62B750.cpp",
     "Source/sim/tribe_action_off_map_trade.cpp",
@@ -5679,15 +5675,13 @@
    "methods": 72,
    "owned_methods": 72,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_vt62D238.cpp",
+   "primary_file": "Source/engine-late/rge_game_world.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62C9CC.cpp": 4,
-    "Source/engine-late/C_vt62D238.cpp": 36,
+    "Source/engine-late/rge_game_world.cpp": 40,
     "Source/engine-late/tribe_world.cpp": 27,
     "Source/engine-late/tribe_world_5CE750.cpp": 5
    },
    "other_files": [
-    "Source/engine-late/C_vt62C9CC.cpp",
     "Source/engine-late/tribe_world.cpp",
     "Source/engine-late/tribe_world_5CE750.cpp"
    ],
@@ -5724,7 +5718,7 @@
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
     "Source/engine-late/C_view.cpp": 16,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 1,
@@ -5733,7 +5727,7 @@
    "other_files": [
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_edit.cpp"
@@ -5785,7 +5779,7 @@
     "Source/app/rge_action_object.cpp": 8,
     "Source/engine-late/C_view.cpp": 10,
     "Source/engine-late/C_vt62D080.cpp": 21,
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/rge_combat_object.cpp": 4,
     "Source/game/tlocaladdresslist.cpp": 1,
     "Source/ui/C_pnl_edit.cpp": 1,
@@ -5795,7 +5789,7 @@
     "Source/app/rge_action_object.cpp",
     "Source/engine-late/C_view.cpp",
     "Source/engine-late/C_vt62D080.cpp",
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/rge_combat_object.cpp",
     "Source/game/tlocaladdresslist.cpp",
     "Source/ui/C_pnl_edit.cpp"
@@ -5812,18 +5806,13 @@
    "methods": 72,
    "owned_methods": 72,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_vt62D238.cpp",
+   "primary_file": "Source/engine-late/rge_game_world.cpp",
    "owner_files": {
-    "Source/app/C_vt61DF78.cpp": 1,
-    "Source/engine-late/C_vt62C9CC.cpp": 4,
-    "Source/engine-late/C_vt62D238.cpp": 67
+    "Source/engine-late/rge_game_world.cpp": 72
    },
-   "other_files": [
-    "Source/app/C_vt61DF78.cpp",
-    "Source/engine-late/C_vt62C9CC.cpp"
-   ],
+   "other_files": [],
    "staged_files": [],
-   "split": true
+   "split": false
   },
   {
    "class": "C_global_772270",
@@ -6007,7 +5996,7 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/C_scr_game.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/game/rge_command.cpp": 1,
     "Source/game/thotkeytable.cpp": 5,
     "Source/game/thotkeytable_539B00.cpp": 4,
@@ -6024,7 +6013,7 @@
     "Source/ui/tribe_screen_campaign_selection.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/C_vt62D238.cpp",
+    "Source/engine-late/rge_game_world.cpp",
     "Source/game/rge_command.cpp",
     "Source/game/thotkeytable.cpp",
     "Source/game/thotkeytable_539B00.cpp",
@@ -11226,11 +11215,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/engine-late/tribe_world.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62D238.cpp": 1,
+    "Source/engine-late/rge_game_world.cpp": 1,
     "Source/engine-late/tribe_world.cpp": 1
    },
    "other_files": [
-    "Source/engine-late/C_vt62D238.cpp"
+    "Source/engine-late/rge_game_world.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -11386,9 +11375,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_vt62D238.cpp",
+   "primary_file": "Source/engine-late/rge_game_world.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62D238.cpp": 2
+    "Source/engine-late/rge_game_world.cpp": 2
    },
    "other_files": [],
    "staged_files": [],
@@ -11403,9 +11392,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/engine-late/C_vt62D238.cpp",
+   "primary_file": "Source/engine-late/rge_game_world.cpp",
    "owner_files": {
-    "Source/engine-late/C_vt62D238.cpp": 2
+    "Source/engine-late/rge_game_world.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

@@ -17003,7 +17003,9 @@
    "0x5EB210",
    "0x5EB290",
    "0x5EB2F0"
-  ]
+  ],
+  "path": "Source/engine-late/rge_game_world.cpp",
+  "path_name": "inferred: core vt:0x62D238 RGE_Game_World"
  },
  "TU295": {
   "kind": "game",

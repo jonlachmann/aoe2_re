@@ -20,13 +20,13 @@ public:
     virtual void slot_008();  // slot +0x020: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_009();  // slot +0x024: sub_407B80 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_010();  // slot +0x028: sub_407B80 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_011();  // slot +0x02C: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
-    virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_011();  // slot +0x02C: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
+    virtual void slot_012();  // slot +0x030: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_013();  // slot +0x034: sub_408650 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_014();  // slot +0x038: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_015();  // slot +0x03C: sub_40BD60 [matched] — Source/app/tu_40B6B0.cpp
     virtual void slot_016();  // slot +0x040: sub_40C240 [matched] — Source/app/tu_40B6B0.cpp
-    virtual void slot_017();  // slot +0x044: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_017();  // slot +0x044: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_018();  // slot +0x048: sub_40C720 [matched] — Source/app/tu_40B6B0.cpp
     virtual void slot_019();  // slot +0x04C: sub_40C7F0 [matched] — Source/app/tu_40B6B0.cpp
     virtual void slot_020();  // slot +0x050: sub_40C770 [matched] — Source/app/tu_40B6B0.cpp

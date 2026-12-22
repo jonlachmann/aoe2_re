@@ -27,7 +27,7 @@ public:
     virtual void slot_017();  // slot +0x044: sub_4153F0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_018();  // slot +0x048: sub_4197C0 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_019();  // slot +0x04C: sub_584F80 [matched] — Source/sim/tribecivilianunitaimodule.cpp
-    virtual void slot_020();  // slot +0x050: sub_5EA410 [matched] — Source/engine-late/C_vt62D238.cpp
+    virtual void slot_020();  // slot +0x050: sub_5EA410 [matched] — Source/engine-late/rge_game_world.cpp
     virtual void slot_021();  // slot +0x054: sub_415760 [matched] — Source/app/unitaimodule.cpp
     virtual void slot_022();  // slot +0x058: sub_584F20 [matched] — Source/sim/tribecivilianunitaimodule.cpp
     virtual void slot_023();  // slot +0x05C: sub_415870 [matched] — Source/app/unitaimodule.cpp
