@@ -58,7 +58,8 @@ class RGE_Static_Object;          // unit view (ui/C_vt6222D4.cpp)
 class TPtList_4A6E60;
 
 class RGE_Game_World;
-class C_vt6222D4 {
+// vtable 0x6222D4 (was C_vt6222D4)
+class RGE_Path_Finder {
 public:
     unsigned char Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
                               int target, float* len, int a9, int a10,
@@ -66,7 +67,7 @@ public:
     bool Trace_4A9710(RGE_Static_Object* u, int x0, int y0, TPtList_4A6E60* path, int a5, int a6);
     void SetVt_4A8310();
     bool Init_4A8320(int a1, int a2, int a3, int a4);
-    C_vt6222D4* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
+    RGE_Path_Finder* Hook_4A8240(int a1, int a2, int a3, int a4, int a5);
     bool Blocked_4A9680(int x, int y, int* ids, int n);
     void CopyIds_4A9A00(TIdSet_4A9A00* set);
 
@@ -97,7 +98,7 @@ public:
     int field_ce840;
     int field_ce844;
     int field_ce848;
-    C_vt6222D4* D_4A82F0(int flags);   // 0x4A82F0 scalar deleting dtor
+    RGE_Path_Finder* D_4A82F0(int flags);   // 0x4A82F0 scalar deleting dtor
 
     // Open-list heap (0x4A83B0): sift entry k down.
     void HeapDown(int k)

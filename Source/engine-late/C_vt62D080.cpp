@@ -73,7 +73,7 @@ struct E5E2Obj {
     E5E2Player* owner_c;          // +0x0C
     RGE_Sprite* attr_10;          // +0x10
     char pad_14[4];
-    C_vt61DDB0* attr_18;          // +0x18
+    RGE_Active_Sprite_List* attr_18;          // +0x18
     char pad_1c[0x28 - 0x1c];
     E5E2Type* type_28;            // +0x28
     char pad_2c[0x36 - 0x2c];

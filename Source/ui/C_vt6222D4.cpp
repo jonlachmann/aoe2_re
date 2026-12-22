@@ -10,7 +10,7 @@
 MATCH_FUNC(0x4A76E0)
 void sub_4A76E0()
 {
-    ((C_vt6222D4*)0x66fa50)->Hook_4A8240(0xff, 0xff, 0, 0, 0);
+    ((RGE_Path_Finder*)0x66fa50)->Hook_4A8240(0xff, 0xff, 0, 0, 0);
 }
 
 // 0x4A8240 — five-argument constructor. It stores a3 at +0xCE848, writes the
@@ -21,7 +21,7 @@ void sub_4A76E0()
 // to the edi pointer compare and spills the counter to the dead a3 slot); a
 // cached `int* dst` local put the counter in a register instead.
 MATCH_FUNC(0x4A8240)
-C_vt6222D4* C_vt6222D4::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
+RGE_Path_Finder* RGE_Path_Finder::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
 {
     field_ce848 = a3;
     vtbl_00 = 0x6222d4;
@@ -44,7 +44,7 @@ C_vt6222D4* C_vt6222D4::Hook_4A8240(int a1, int a2, int a3, int a4, int a5)
 
 
 MATCH_FUNC(0x4A82F0)
-C_vt6222D4* C_vt6222D4::D_4A82F0(int flags)
+RGE_Path_Finder* RGE_Path_Finder::D_4A82F0(int flags)
 {
     SetVt_4A8310();
     if (flags & 1)
@@ -53,7 +53,7 @@ C_vt6222D4* C_vt6222D4::D_4A82F0(int flags)
 }
 
 MATCH_FUNC(0x4A8310)
-void C_vt6222D4::SetVt_4A8310()
+void RGE_Path_Finder::SetVt_4A8310()
 {
     vtbl_00 = 0x6222d4;
 }
@@ -61,7 +61,7 @@ void C_vt6222D4::SetVt_4A8310()
 // 0x4A8320 — initializer: store the passed extent/step pair, derive +4/+8 from
 // the optional subobject (a3), then clear the three regions and set the tail.
 MATCH_FUNC(0x4A8320)
-bool C_vt6222D4::Init_4A8320(int a1, int a2, int a3, int a4)
+bool RGE_Path_Finder::Init_4A8320(int a1, int a2, int a3, int a4)
 {
     field_0c = a3;
     field_10 = (RGE_Game_World*)a4;
@@ -180,9 +180,9 @@ extern "C" int __cdecl sub_4A9630(int x0, int y0, int x1, int y1);   // step cos
 // Then no `m = tobj->master_08` local (tobj->master_08 at its three uses, scripted unname.py): 396 -> 394;
 // dropping the permuter's fp1 slot pointer costs 2 (kept).
 // 2026-12-21 wave 6 (394 -> 385): accgreedy: the FindObj_5EA2C0 world read through an accessor.
-static inline RGE_Game_World* W4A83B0(C_vt6222D4* p) { return p->field_10; }
+static inline RGE_Game_World* W4A83B0(RGE_Path_Finder* p) { return p->field_10; }
 WIP_FUNC(0x4A83B0)
-unsigned char C_vt6222D4::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
+unsigned char RGE_Path_Finder::Find_4A83B0(int sx, int sy, int gx, int gy, RGE_Static_Object* u, float r,
                                       int target, float* len, int a9, int a10,
                                       TPtList_4A6E60* path, char a12)
 {
@@ -633,7 +633,7 @@ struct PathTile_4A9680 {
     char pad_18[4];
 };
 MATCH_FUNC(0x4A9680)
-bool C_vt6222D4::Blocked_4A9680(int x, int y, int* ids, int n)
+bool RGE_Path_Finder::Blocked_4A9680(int x, int y, int* ids, int n)
 {
     PathTile_4A9680* tile = &(*(PathTile_4A9680***)(field_0c + 0x8e8c))[y][x];
     int count = tile->count;
@@ -777,7 +777,7 @@ bool C_vt6222D4_4A9710::Trace_4A9710(Obj_9710* obj, int x0, int y0, TPtList_4A6E
 // Matched with AddUnique split into inline Contains/Grow(n) helpers shaped
 // like T629C5CList's (sim/C_vt629C5C.hpp): the Grow boundary fixes ebx/edi.
 MATCH_FUNC(0x4A9A00)
-void C_vt6222D4::CopyIds_4A9A00(TIdSet_4A9A00* set)
+void RGE_Path_Finder::CopyIds_4A9A00(TIdSet_4A9A00* set)
 {
     set->count_04 = 0;
     if (id_count_ce638 > 0)

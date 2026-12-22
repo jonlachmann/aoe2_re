@@ -9,7 +9,7 @@ public:
     void Init_462500(int a1);
 };
 MATCH_FUNC(0x595A90)
-C_vt62AF98* C_vt62AF98::Init_595A90(int a1)
+TRIBE_Tech* TRIBE_Tech::Init_595A90(int a1)
 {
     ((Tc462500*)this)->Init_462500(a1);
     *(void**)this = &g_vt_62AF98;
@@ -26,7 +26,7 @@ public:
 };
 
 MATCH_FUNC(0x595AB0)
-C_vt62AF98* C_vt62AF98::D_595AB0(int flags)
+TRIBE_Tech* TRIBE_Tech::D_595AB0(int flags)
 {
     M_595AD0();
     if (flags & 1)
@@ -35,15 +35,15 @@ C_vt62AF98* C_vt62AF98::D_595AB0(int flags)
 }
 
 MATCH_FUNC(0x595AD0)
-void C_vt62AF98::M_595AD0()
+void TRIBE_Tech::M_595AD0()
 {
-    ((C_vt62094C*)this)->Dtor_462850();
+    ((RGE_Tech*)this)->Dtor_462850();
 }
 
 // 0x595AE0 — apply every type-0x66 effect (non -1 ftol value) of tech id
 // through the player's tech toggle, then run Apply_4629C0 for that tech.
 MATCH_FUNC(0x595AE0)
-void C_vt62AF98::ApplyTech_595AE0(short id, TRIBE_Player* p)
+void TRIBE_Tech::ApplyTech_595AE0(short id, TRIBE_Player* p)
 {
     if (id >= count_08 || id < 0)
         return;
@@ -68,7 +68,7 @@ void C_vt62AF98::ApplyTech_595AE0(short id, TRIBE_Player* p)
 // tech attribute (0x590D26).
 #include "types/sim/T59C600Tech.h"
 MATCH_FUNC(0x595B60)
-void C_vt62AF98::M_595B60(short id, TRIBE_Player* p)
+void TRIBE_Tech::M_595B60(short id, TRIBE_Player* p)
 {
     T595AE0Tech* t = &techs_04[id];
     for (int i = 0; i < t->effect_count_24; i++)

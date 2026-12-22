@@ -31,7 +31,7 @@ extern char g_66FA50;
 MATCH_FUNC(0x4A7710)
 void __cdecl sub_4A7710()
 {
-    ((C_vt6222D4*)&g_66FA50)->SetVt_4A8310();
+    ((RGE_Path_Finder*)&g_66FA50)->SetVt_4A8310();
 }
 
 #ifndef MATCHED_NATIVE

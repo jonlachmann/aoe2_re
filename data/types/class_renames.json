@@ -185,5 +185,12 @@
  "C_vt623E5C": "RGE_Scenario",
  "C_vt62C47C": "TRIBE_Scenario",
  "C_vt623E50": "RGE_Scenario_Header",
- "C_vt62C470": "TRIBE_Scenario_Header"
+ "C_vt62C470": "TRIBE_Scenario_Header",
+ "C_vt62B450": "TRIBE_Master_Player",
+ "C_vt62094C": "RGE_Tech",
+ "C_vt62AF98": "TRIBE_Tech",
+ "C_vt61DDB0": "RGE_Active_Sprite_List",
+ "C_vt61DE70": "RGE_Active_Sprite",
+ "C_vt61DEB8": "RGE_Active_Animated_Sprite",
+ "C_vt6222D4": "RGE_Path_Finder"
 }

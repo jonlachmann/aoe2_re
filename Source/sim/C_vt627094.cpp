@@ -1510,7 +1510,7 @@ void RGE_Static_Object::Save_529B90(int fd)
     char has = sprite_list_18 != 0;
     sub_4BEBD0(fd, &has, 1);
     if (sprite_list_18)
-        ((C_vt61DDB0*)sprite_list_18)->Save_41A630(fd);
+        ((RGE_Active_Sprite_List*)sprite_list_18)->Save_41A630(fd);
 }
 
 // 0x529DB0 — vtable +0x34: take the object off the map: obstruction and

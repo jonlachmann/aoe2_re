@@ -40,7 +40,8 @@ public:
     char Box_526160(int a1, int a2, int a3, int a4, int a5, int a6);
 };
 
-class C_vt61DEB8 {
+// vtable 0x61DEB8 (was C_vt61DEB8)
+class RGE_Active_Animated_Sprite {
 public:
     char pad_00[4];
     int field_04;                 // +0x04, base pointer stored as int
@@ -60,7 +61,7 @@ public:
     char pad_25[3];
     float speed_28;               // +0x28
 
-    C_vt61DEB8* Ctor_41B020(int gfx, int a2, int a3);
+    RGE_Active_Animated_Sprite* Ctor_41B020(int gfx, int a2, int a3);
     void Init_41B240();
     void Save_41B250(int fd);
     void Update_41B2C0(float dt, float speed);
@@ -74,5 +75,5 @@ public:
     short Get_41B670(short a1);
     char M_41B6A0(int a1, int a2, int a3, int a4, int a5);
     void Move_41B6E0();
-    C_vt61DEB8* D_41B170(int flags);   // 0x41B170 scalar deleting dtor
+    RGE_Active_Animated_Sprite* D_41B170(int flags);   // 0x41B170 scalar deleting dtor
 };

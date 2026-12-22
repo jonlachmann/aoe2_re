@@ -13,7 +13,7 @@
 
 class T5336C0Master;
 class T5336C0Player;
-class C_vt61DDB0;
+class RGE_Active_Sprite_List;
 class T5336C0Check4175B0;
 class T5336C0Check4060A0;
 

@@ -4095,7 +4095,7 @@ unsigned char TRIBE_Combat_Object::Update_5336C0()
             if (!overlayShown_19D) {
                 int id = ((T5336C0Player*)owner_0c)->field_8c->field_44[((T5336C0Master*)master_08)->field_1ac];
                 sprite_list_18->Add_41A760(id, 0x3c, 0, 0, facet_35);
-                ((C_vt61DDB0*)sprite_list_18)->Set_41AC00(id, 2);
+                ((RGE_Active_Sprite_List*)sprite_list_18)->Set_41AC00(id, 2);
                 overlayShown_19D = 1;
             }
         } else if (overlayShown_19D) {

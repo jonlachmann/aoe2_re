@@ -23,7 +23,7 @@ class G41AC60 { public: void Sound_525880(int a1, int a2, int a3, int a4, int a5
 // of mov edi,eax before it). g2 = g / g2 from field_04 before the call: edi.
 // w8: a named frames local, g = field_04 reassigned in the branch: no gain.
 WIP_FUNC(0x41AC60)
-C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
+RGE_Active_Sprite* RGE_Active_Sprite::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow)
 {
     C_vt61DEB8_Gfx* g = (C_vt61DEB8_Gfx*)gfx;
     *(int*)this = 0x61de70;
@@ -48,7 +48,7 @@ C_vt61DE70* C_vt61DE70::Ctor_41AC60(int gfx, int a2, int a3, unsigned char shado
 // table (-1 = none), then the draw offset, frame and owner-only flag.
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 MATCH_FUNC(0x41AD20)
-C_vt61DE70* C_vt61DE70::Load_41AD20(int fd, int* gfx_table)
+RGE_Active_Sprite* RGE_Active_Sprite::Load_41AD20(int fd, int* gfx_table)
 {
     short id;
     *(int*)this = 0x61de70;
@@ -66,7 +66,7 @@ C_vt61DE70* C_vt61DE70::Load_41AD20(int fd, int* gfx_table)
 }
 
 MATCH_FUNC(0x41AD00)
-C_vt61DE70* C_vt61DE70::D_41AD00(int flags)
+RGE_Active_Sprite* RGE_Active_Sprite::D_41AD00(int flags)
 {
     Init_41ADA0();
     if (flags & 1)
@@ -75,14 +75,14 @@ C_vt61DE70* C_vt61DE70::D_41AD00(int flags)
 }
 
 MATCH_FUNC(0x41ADA0)
-void C_vt61DE70::Init_41ADA0()
+void RGE_Active_Sprite::Init_41ADA0()
 {
     *(int*)((char*)this) = 0x61de70;
     this->field_04 = 0;
 }
 
 MATCH_FUNC(0x41ADB0)
-void C_vt61DE70::M_41ADB0(int a, int b)
+void RGE_Active_Sprite::M_41ADB0(int a, int b)
 {
     int* f = (int*)this;
     f[0x0c / 4] = a;
@@ -94,7 +94,7 @@ void C_vt61DE70::M_41ADB0(int a, int b)
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 struct G41ADD0 { char pad_00[0x72]; short id_72; };
 MATCH_FUNC(0x41ADD0)
-void C_vt61DE70::Save_41ADD0(int fd)
+void RGE_Active_Sprite::Save_41ADD0(int fd)
 {
     short id;
     if (field_04)
@@ -110,7 +110,7 @@ void C_vt61DE70::Save_41ADD0(int fd)
 }
 
 MATCH_FUNC(0x41AE50)
-void C_vt61DE70::Draw_41AE50(short facing, int x, int y, int a4, int a5,
+void RGE_Active_Sprite::Draw_41AE50(short facing, int x, int y, int a4, int a5,
                              int a6, int a7, C_vt61DEB8_View* view)
 {
     if (field_16) {
@@ -123,7 +123,7 @@ void C_vt61DE70::Draw_41AE50(short facing, int x, int y, int a4, int a5,
 }
 
 MATCH_FUNC(0x41AED0)
-void C_vt61DE70::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
+void RGE_Active_Sprite::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
 {
     (void)view;
     if (field_04)
@@ -132,27 +132,27 @@ void C_vt61DE70::M_41AED0(short a1, int x, int y, int a4, int a5, int view)
 }
 
 MATCH_FUNC(0x41AF10)
-void C_vt61DE70::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
+void RGE_Active_Sprite::M_41AF10(short a1, int a2, int a3, int a4, int a5, char a6)
 {
     if (field_04)
         field_04->Draw_525F50(a1, (short)field_14, a2, a3, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AF50)
-void C_vt61DE70::Set_41AF50(unsigned short v)
+void RGE_Active_Sprite::Set_41AF50(unsigned short v)
 {
     this->field_14 = v;
 }
 
 MATCH_FUNC(0x41AF60)
-void C_vt61DE70::Shadow_41AF60(short facing, C_vt61DEB8_View* view)
+void RGE_Active_Sprite::Shadow_41AF60(short facing, C_vt61DEB8_View* view)
 {
     if (field_04)
         field_04->Shadow_525880(0, 1, facing, view, 0, 0);
 }
 
 MATCH_FUNC(0x41AF90)
-bool C_vt61DE70::M_41AF90(int unused)
+bool RGE_Active_Sprite::M_41AF90(int unused)
 {
     (void)unused;
     return true;
@@ -160,7 +160,7 @@ bool C_vt61DE70::M_41AF90(int unused)
 
 // 0x41AFA0 — read a short from the drawer's 0x525A40 lookup (0 without one).
 MATCH_FUNC(0x41AFA0)
-unsigned short C_vt61DE70::Get_41AFA0(short a1)
+unsigned short RGE_Active_Sprite::Get_41AFA0(short a1)
 {
     short r = 0;
     if (field_04)
@@ -169,7 +169,7 @@ unsigned short C_vt61DE70::Get_41AFA0(short a1)
 }
 
 MATCH_FUNC(0x41AFD0)
-char C_vt61DE70::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
+char RGE_Active_Sprite::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
 {
     if (!field_04)
         return 0;
@@ -177,7 +177,7 @@ char C_vt61DE70::M_41AFD0(int a1, int a2, int a3, int a4, int a5)
 }
 
 MATCH_FUNC(0x41B5F0)
-unsigned short C_vt61DE70::Get_41B5F0()
+unsigned short RGE_Active_Sprite::Get_41B5F0()
 {
     return this->field_14;
 }

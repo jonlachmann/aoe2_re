@@ -333,7 +333,7 @@ int C_vt623C5C::Key_4CCEF0(unsigned key, int a5, int alt, int ctrl, int shift)
             if (u) {
                 unsigned char level;
                 if (u->sprite_list_18)
-                    level = ((C_vt61DDB0*)u->sprite_list_18)->Min_41ABD0();
+                    level = ((RGE_Active_Sprite_List*)u->sprite_list_18)->Min_41ABD0();
                 else if (u->sprite_10)
                     level = u->sprite_10->MinType_526430();
                 else

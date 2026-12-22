@@ -7,7 +7,8 @@
 #include "Function.hpp"
 
 class C_vt61DEB8_Drawer;
-class C_vt61DE70 {
+// vtable 0x61DE70 (was C_vt61DE70)
+class RGE_Active_Sprite {
 public:
     char pad_00[4];
     C_vt61DEB8_Drawer* field_04;                 // +0x04 graphic / sprite drawer (C_vt61DEB8_Gfx)
@@ -17,8 +18,8 @@ public:
     unsigned short field_14;      // +0x14 current frame
     unsigned char field_16;       // +0x16 owner-only draw flag
 
-    C_vt61DE70* Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow);
-    C_vt61DE70* Load_41AD20(int fd, int* gfx_table);
+    RGE_Active_Sprite* Ctor_41AC60(int gfx, int a2, int a3, unsigned char shadow);
+    RGE_Active_Sprite* Load_41AD20(int fd, int* gfx_table);
     void Init_41ADA0();
     void M_41ADB0(int a, int b);
     void Save_41ADD0(int fd);
@@ -32,5 +33,5 @@ public:
     bool M_41AF90(int unused);
     unsigned short Get_41AFA0(short a1);
     unsigned short Get_41B5F0();
-    C_vt61DE70* D_41AD00(int flags);   // 0x41AD00 scalar deleting dtor
+    RGE_Active_Sprite* D_41AD00(int flags);   // 0x41AD00 scalar deleting dtor
 };

@@ -55,7 +55,7 @@ extern void* __cdecl calloc_5F8FF0(int n, int size);
 // 0x462500 — constructor: read the tech count, then each tech's name, effect
 // count and effects (type, a, b, c, value) from file fd.
 MATCH_FUNC(0x462500)
-C_vt62094C* C_vt62094C::Init_462500(int fd)
+RGE_Tech* RGE_Tech::Init_462500(int fd)
 {
 #ifndef MATCHED_NATIVE
     *(int*)&vtbl = 0x62094c;
@@ -90,7 +90,7 @@ C_vt62094C* C_vt62094C::Init_462500(int fd)
 
 #include "gfx/C_vt62094C.hpp"
 MATCH_FUNC(0x462650)
-C_vt62094C* C_vt62094C::D_462650(int flags)
+RGE_Tech* RGE_Tech::D_462650(int flags)
 {
     (this)->Dtor_462850();
     if (flags & 1)
@@ -111,7 +111,7 @@ extern int __cdecl fscanf_5FE1FC(void* f, const char* fmt, short* a, short* b,
                                  short* c, unsigned char* d, float* e);
 extern void __cdecl sub_499BA0(char* s);
 MATCH_FUNC(0x462670)
-C_vt62094C* C_vt62094C::Init_462670(char* name)
+RGE_Tech* RGE_Tech::Init_462670(char* name)
 {
 #ifndef MATCHED_NATIVE
     *(int*)&vtbl = 0x62094c;
@@ -158,7 +158,7 @@ C_vt62094C* C_vt62094C::Init_462670(char* name)
 // 0x462850 — destructor body: free every tech's effect list, then the tech
 // array.
 MATCH_FUNC(0x462850)
-void C_vt62094C::Dtor_462850()
+void RGE_Tech::Dtor_462850()
 {
 #ifndef MATCHED_NATIVE
     *(int*)&vtbl = 0x62094c;
@@ -179,7 +179,7 @@ void C_vt62094C::Dtor_462850()
 // 0's, as 0x462500 reads it), effect count and effects.
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x4628C0)
-void C_vt62094C::Save_4628C0(int fd)
+void RGE_Tech::Save_4628C0(int fd)
 {
     sub_4BEBD0(fd, &count_08, 4);
     for (int i = 0; i < count_08; i++) {
@@ -200,7 +200,7 @@ void C_vt62094C::Save_4628C0(int fd)
 
 // 0x4629C0 — apply every effect of tech id to player p.
 MATCH_FUNC(0x4629C0)
-void C_vt62094C::Apply_4629C0(short id, T4629C0Player* p)
+void RGE_Tech::Apply_4629C0(short id, T4629C0Player* p)
 {
     if (id >= count_08 || id < 0)
         return;
@@ -243,7 +243,7 @@ void C_vt62094C::Apply_4629C0(short id, T4629C0Player* p)
 
 // 0x462B20 — tech record id, or 0 when out of range.
 MATCH_FUNC(0x462B20)
-T4629C0Tech* C_vt62094C::Get_462B20(short id)
+T4629C0Tech* RGE_Tech::Get_462B20(short id)
 {
     if (id < count_08 && id >= 0)
         return &techs_04[id];

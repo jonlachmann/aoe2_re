@@ -5,7 +5,7 @@
 // 0x59B830 — the other 1-arg vtable-0x62B450 constructor: base init 497DA0,
 // literal vtable store, then +0x29 = 1; returns this.
 MATCH_FUNC(0x59B830)
-C_vt62B450* C_vt62B450::Init_59B830(int a1)
+TRIBE_Master_Player* TRIBE_Master_Player::Init_59B830(int a1)
 {
     ((C_cluster_497DA0*)this)->Init_497DA0(a1);
     *(int*)((char*)this) = 0x62b450;
@@ -17,7 +17,7 @@ C_vt62B450* C_vt62B450::Init_59B830(int a1)
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x59B850)
-C_vt62B450* C_vt62B450::D_59B850(int flags)
+TRIBE_Master_Player* TRIBE_Master_Player::D_59B850(int flags)
 {
     Init_59B890();
     if (flags & 1)
@@ -26,7 +26,7 @@ C_vt62B450* C_vt62B450::D_59B850(int flags)
 }
 
 MATCH_FUNC(0x59B890)
-void C_vt62B450::Init_59B890()
+void TRIBE_Master_Player::Init_59B890()
 {
     *(int*)((char*)this) = 0x62b450;
     ((RGE_Master_Player*)this)->Clear_497F40();
@@ -35,7 +35,7 @@ void C_vt62B450::Init_59B890()
 // 0x59B870 — the 1-arg vtable-0x62B450 constructor: base init 497E90, literal
 // vtable store, then +0x29 = 1; returns this.
 MATCH_FUNC(0x59B870)
-C_vt62B450* C_vt62B450::Init_59B870(int a1)
+TRIBE_Master_Player* TRIBE_Master_Player::Init_59B870(int a1)
 {
     ((C_cluster_497DA0*)this)->Init_497E90(a1);
     *(int*)((char*)this) = 0x62b450;
@@ -47,7 +47,7 @@ C_vt62B450* C_vt62B450::Init_59B870(int a1)
 // class stored at objs_1c[idx]; anything else goes to the base 0x498060.
 // Case order 0x46 before 0x50 gives the original EH state numbers.
 MATCH_FUNC(0x59B8A0)
-void C_vt62B450::Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx)
+void TRIBE_Master_Player::Make_59B8A0(int a1, unsigned char type, int a3, int a4, short idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {
@@ -78,7 +78,7 @@ class TR597AB0 : public TObj59B8A0 { public: TR597AB0(int, int, int, short, int)
 class TR596220 : public TObj59B8A0 { public: TR596220(int, int, int, short, int); char p_[0x214 - 4]; };
 class TR599030 : public TObj59B8A0 { public: TR599030(int, int, int, short, int); char p_[0xc4 - 4]; };
 MATCH_FUNC(0x59BA00)
-void C_vt62B450::Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx)
+void TRIBE_Master_Player::Read_59BA00(int a1, unsigned char type, int a3, int a4, short idx)
 {
 #ifndef MATCHED_NATIVE
     switch (type) {
@@ -107,7 +107,7 @@ public:
     void Ctor_49A160(int a1, int a2);
 };
 MATCH_FUNC(0x59BB70)
-C_vt62B450* C_vt62B450::Init_59BB70(int a1, int a2)
+TRIBE_Master_Player* TRIBE_Master_Player::Init_59BB70(int a1, int a2)
 {
     ((Tc49A160*)this)->Ctor_49A160(a1, a2);
     *(void**)this = &g_vt_62B4E8;

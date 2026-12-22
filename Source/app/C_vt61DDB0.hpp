@@ -64,13 +64,14 @@ public:
 };
 
 class RGE_Static_Object;
-class C_vt61DDB0 {
+// vtable 0x61DDB0 (was C_vt61DDB0)
+class RGE_Active_Sprite_List {
 public:
     char pad_00[4];
     N41AAC0* list_4;              // +0x04
     RGE_Static_Object* field_8;                  // +0x08 owner (T52C130), handed to the draws
 
-    C_vt61DDB0* Init_41A420(int v);   // 0x41A420 ctor
+    RGE_Active_Sprite_List* Init_41A420(int v);   // 0x41A420 ctor
     void Dtor_41A460();
     void Load_41A480(int fd, int a2);
     char Load_41A4E0(int fd, unsigned char flag, int a2);   // slot +0x30
@@ -95,6 +96,6 @@ public:
     unsigned char Min_41ABD0();
     N41AAC0* Set_41AC00(int id, unsigned char value);   // 0x41AC00 node flags_5
     char M_41AC30(int id);
-    C_vt61DDB0* D_41A440(int flags);   // 0x41A440 scalar deleting dtor
+    RGE_Active_Sprite_List* D_41A440(int flags);   // 0x41A440 scalar deleting dtor
     void M_41A740(int a1);
 };

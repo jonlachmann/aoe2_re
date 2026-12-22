@@ -1767,7 +1767,7 @@ public:
 class T59D890Scen { public: int M_5C1A30(int a); void ApplyPlayerLists_5C21F0(TRIBE_Player* p); };
 struct T59D890World {
     char pad_00[0x58];
-    C_vt62AF98* civ_58;           // +0x58
+    TRIBE_Tech* civ_58;           // +0x58
     char pad_5c[0x6c - 0x5c];
     T59D890Scen* scen_6c;         // +0x6C
     char pad_70[0x1f4 - 0x70];

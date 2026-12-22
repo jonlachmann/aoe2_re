@@ -4076,7 +4076,7 @@ struct ViewSelMove {
     char pad_04[0x10 - 4];
     RGE_Sprite* f10;            // +0x10
     char pad_14[4];
-    C_vt61DDB0* f18;            // +0x18
+    RGE_Active_Sprite_List* f18;            // +0x18
 };
 struct ViewWorldScroll {
     char pad_00[0x168];

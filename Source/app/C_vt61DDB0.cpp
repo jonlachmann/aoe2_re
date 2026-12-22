@@ -7,7 +7,7 @@ extern "C" void* __cdecl sub_5F8FF0(unsigned int n, unsigned int size);   // cal
 
 // 0x41A420 — ctor: vtable 0x61DDB0, empty list, owner v (caller 0x527500).
 MATCH_FUNC(0x41A420)
-C_vt61DDB0* C_vt61DDB0::Init_41A420(int v)
+RGE_Active_Sprite_List* RGE_Active_Sprite_List::Init_41A420(int v)
 {
     *(int*)this = 0x61ddb0;
     list_4 = 0;
@@ -19,7 +19,7 @@ C_vt61DDB0* C_vt61DDB0::Init_41A420(int v)
 extern void __cdecl sub_5F90B0(void* p);
 
 MATCH_FUNC(0x41A440)
-C_vt61DDB0* C_vt61DDB0::D_41A440(int flags)
+RGE_Active_Sprite_List* RGE_Active_Sprite_List::D_41A440(int flags)
 {
     Dtor_41A460();
     if (flags & 1)
@@ -27,7 +27,7 @@ C_vt61DDB0* C_vt61DDB0::D_41A440(int flags)
     return this;
 }
 MATCH_FUNC(0x41A460)
-void C_vt61DDB0::Dtor_41A460()
+void RGE_Active_Sprite_List::Dtor_41A460()
 {
     *(int*)this = 0x61ddb0;
     Clear_41A690();
@@ -40,7 +40,7 @@ void C_vt61DDB0::Dtor_41A460()
 extern void __cdecl sub_4BE980(int fd, void* buf, int n);
 extern void __cdecl sub_4BEBD0(int fd, void* buf, int n);
 MATCH_FUNC(0x41A480)
-void C_vt61DDB0::Load_41A480(int fd, int a2)
+void RGE_Active_Sprite_List::Load_41A480(int fd, int a2)
 {
     char flag;
     do
@@ -66,7 +66,7 @@ class S41A4E0Anim { public: S41A4E0Anim(int fd, int a2); char pad_00[0x2c]; };
 extern float g_6611fc;
 #ifndef MATCHED_NATIVE
 MATCH_FUNC(0x41A4E0)
-char C_vt61DDB0::Load_41A4E0(int fd, unsigned char flag, int a2)
+char RGE_Active_Sprite_List::Load_41A4E0(int fd, unsigned char flag, int a2)
 {
     N41AAC0* n;
     switch (flag)
@@ -105,7 +105,7 @@ char C_vt61DDB0::Load_41A4E0(int fd, unsigned char flag, int a2)
 // 0x41A630 — save: each sprite (slot +0x08) with its group/flags/count bytes,
 // then a 0 terminator byte.
 MATCH_FUNC(0x41A630)
-void C_vt61DDB0::Save_41A630(int fd)
+void RGE_Active_Sprite_List::Save_41A630(int fd)
 {
     char end = 0;
     for (N41AAC0* n = list_4; n; n = n->next_8)
@@ -119,7 +119,7 @@ void C_vt61DDB0::Save_41A630(int fd)
 }
 
 MATCH_FUNC(0x41A690)
-void C_vt61DDB0::Clear_41A690()
+void RGE_Active_Sprite_List::Clear_41A690()
 {
     N41AAC0* n = list_4;
     while (n) {
@@ -137,7 +137,7 @@ void C_vt61DDB0::Clear_41A690()
 // 0x41A6F0 — re-add every sprite of the list into a fresh list (0x41A760),
 // keep the old list and return the rebuilt one.
 MATCH_FUNC(0x41A6F0)
-N41AAC0* C_vt61DDB0::Rebuild_41A6F0()
+N41AAC0* RGE_Active_Sprite_List::Rebuild_41A6F0()
 {
     N41AAC0* old = list_4;
     list_4 = 0;
@@ -150,7 +150,7 @@ N41AAC0* C_vt61DDB0::Rebuild_41A6F0()
 }
 
 MATCH_FUNC(0x41A740)
-void C_vt61DDB0::M_41A740(int a1)
+void RGE_Active_Sprite_List::M_41A740(int a1)
 {
     (this)->Clear_41A690();
     (*(int*)&this->list_4) = a1;
@@ -160,7 +160,7 @@ void C_vt61DDB0::M_41A740(int a1)
 // the list ordered by draw group. One cursor p for both walks (head read
 // twice); the insert walk is `while (1) { if (...) break; ... }`, unrotated.
 MATCH_FUNC(0x41A760)
-void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
+void RGE_Active_Sprite_List::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int a5)
 {
     if (g == 0)
         return;
@@ -193,7 +193,7 @@ void C_vt61DDB0::Add_41A760(G41A760* g, unsigned char group, int a3, int a4, int
 // Drop one reference to the sprite with key `id`; the last one unlinks and
 // deletes it.
 MATCH_FUNC(0x41A820)
-void C_vt61DDB0::Remove_41A820(int id)
+void RGE_Active_Sprite_List::Remove_41A820(int id)
 {
     N41AAC0** link = &list_4;
     for (N41AAC0* n = *link; n; n = n->next_8) {
@@ -215,7 +215,7 @@ void C_vt61DDB0::Remove_41A820(int id)
 }
 
 MATCH_FUNC(0x41A890)
-void C_vt61DDB0::Update_41A890(float dt, float speed)
+void RGE_Active_Sprite_List::Update_41A890(float dt, float speed)
 {
     N41AAC0** link = &list_4;
     N41AAC0* n = *link;
@@ -238,7 +238,7 @@ void C_vt61DDB0::Update_41A890(float dt, float speed)
 }
 
 MATCH_FUNC(0x41A910)
-void C_vt61DDB0::Draw_41A910(short facing, short x, short y, short a4, short a5,
+void RGE_Active_Sprite_List::Draw_41A910(short facing, short x, short y, short a4, short a5,
                              int a6, int a7)
 {
     char skip = 0;
@@ -258,21 +258,21 @@ void C_vt61DDB0::Draw_41A910(short facing, short x, short y, short a4, short a5,
 }
 
 MATCH_FUNC(0x41A9A0)
-void C_vt61DDB0::M_41A9A0(int a1, short x, short y, int a4, int a5)
+void RGE_Active_Sprite_List::M_41A9A0(int a1, short x, short y, int a4, int a5)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         n->obj_0->Vt_14(a1, x, y, a4, a5, (int)field_8);
 }
 
 MATCH_FUNC(0x41A9F0)
-void C_vt61DDB0::M_41A9F0(int a1, short x, short y, int a4, int a5, char a6)
+void RGE_Active_Sprite_List::M_41A9F0(int a1, short x, short y, int a4, int a5, char a6)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         n->obj_0->Vt_18(a1, x, y, a4, a5, a6);
 }
 
 MATCH_FUNC(0x41AA30)
-short C_vt61DDB0::Get_41AA30(int id)
+short RGE_Active_Sprite_List::Get_41AA30(int id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -281,7 +281,7 @@ short C_vt61DDB0::Get_41AA30(int id)
 }
 
 MATCH_FUNC(0x41AA60)
-char C_vt61DDB0::Get_41AA60(int id)
+char RGE_Active_Sprite_List::Get_41AA60(int id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -290,7 +290,7 @@ char C_vt61DDB0::Get_41AA60(int id)
 }
 
 MATCH_FUNC(0x41AA90)
-void C_vt61DDB0::Set_41AA90(int id, int v)
+void RGE_Active_Sprite_List::Set_41AA90(int id, int v)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -298,7 +298,7 @@ void C_vt61DDB0::Set_41AA90(int id, int v)
 }
 
 MATCH_FUNC(0x41AAC0)
-void C_vt61DDB0::M_41AAC0(int arg, int unused1, int unused2)
+void RGE_Active_Sprite_List::M_41AAC0(int arg, int unused1, int unused2)
 {
     (void)unused1; (void)unused2;
     for (N41AAC0* n = list_4; n; n = n->next_8)
@@ -306,7 +306,7 @@ void C_vt61DDB0::M_41AAC0(int arg, int unused1, int unused2)
 }
 
 MATCH_FUNC(0x41AAF0)
-char C_vt61DDB0::M_41AAF0(int id, int v)
+char RGE_Active_Sprite_List::M_41AAF0(int id, int v)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -315,7 +315,7 @@ char C_vt61DDB0::M_41AAF0(int id, int v)
 }
 
 MATCH_FUNC(0x41AB20)
-bool C_vt61DDB0::Done_41AB20(int id)
+bool RGE_Active_Sprite_List::Done_41AB20(int id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -324,7 +324,7 @@ bool C_vt61DDB0::Done_41AB20(int id)
 }
 
 MATCH_FUNC(0x41AB50)
-short C_vt61DDB0::Get_41AB50(int id, int v)
+short RGE_Active_Sprite_List::Get_41AB50(int id, int v)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -333,7 +333,7 @@ short C_vt61DDB0::Get_41AB50(int id, int v)
 }
 
 MATCH_FUNC(0x41AB80)
-char C_vt61DDB0::M_41AB80(int a1, int a2, int a3, int a4, int id, int a6)
+char RGE_Active_Sprite_List::M_41AB80(int a1, int a2, int a3, int a4, int id, int a6)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
@@ -343,7 +343,7 @@ char C_vt61DDB0::M_41AB80(int a1, int a2, int a3, int a4, int id, int a6)
 
 // 0x41ABD0 — smallest 0x41B000 value over the sprites (20 when empty).
 MATCH_FUNC(0x41ABD0)
-unsigned char C_vt61DDB0::Min_41ABD0()
+unsigned char RGE_Active_Sprite_List::Min_41ABD0()
 {
     unsigned char m = 0x14;
     for (N41AAC0* n = list_4; n; n = n->next_8)
@@ -358,7 +358,7 @@ unsigned char C_vt61DDB0::Min_41ABD0()
 // 0x41AC00 — set the +0x05 flags byte of the node whose sprite has key id;
 // returns the node (0 when none).
 MATCH_FUNC(0x41AC00)
-N41AAC0* C_vt61DDB0::Set_41AC00(int id, unsigned char value)
+N41AAC0* RGE_Active_Sprite_List::Set_41AC00(int id, unsigned char value)
 {
     N41AAC0* result = list_4;
     while (result) {
@@ -372,7 +372,7 @@ N41AAC0* C_vt61DDB0::Set_41AC00(int id, unsigned char value)
 }
 
 MATCH_FUNC(0x41AC30)
-char C_vt61DDB0::M_41AC30(int id)
+char RGE_Active_Sprite_List::M_41AC30(int id)
 {
     for (N41AAC0* n = list_4; n; n = n->next_8)
         if (n->obj_0->id_04 == id)
