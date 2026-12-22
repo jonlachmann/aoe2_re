@@ -744,6 +744,12 @@ int C_vt62C7CC::Slot45_5C5640(int a, int b, int c, int d)
 #ifndef MATCHED_NATIVE
 // 2026-12-21 (wave 6, 122 -> 96): no `sel` local in case 0x6f: `world_10c->f1a4` read at the test, the
 // type switch and the first Find_130 (greedy unname sweep; the later Finds already read it so).
+// wave 7 2026-12-22 (96 -> 85): case 0x6f's `if (!obj) { Hits_114 scan } else if (building) obj = ..`
+// (the original lays the hit-scan inline and the building redirect out of line, `jne`). Left: the
+// type switch's `case 0xc` shares the default body in the original (one 0x128 block; `case 0xc:
+// default:` gives that but rotates the rr picks from case 0x64 on: 99); case 0x64's Pick-fail path
+// jumps into the shared PlaySound(3) tail (pickdiff: the original makes one more pick there); goto
+// forms of that path: 106..181.
 WIP_FUNC(0x5C56B0)
 int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
 {
@@ -1030,10 +1036,7 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                     obj = Find_130(x, y, &hit, -1, 0, alt1, world_10c->f1a4, 1);
                 if (!obj && alt2)
                     obj = Find_130(x, y, &hit, -1, 0, alt2, World_5C56B0(this)->f1a4, 1);
-                if (obj) {
-                    if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
-                        obj = ((TRIBE_Building_Object*)obj)->field_1c4;
-                } else {
+                if (!obj) {
                     int cnt = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);
                     if (cnt > 0) {
                         int selId = world_10c->f1a4->id_04;
@@ -1050,7 +1053,8 @@ int C_vt62C7CC::M_5C56B0(int code, int x, int y, int c, int d)
                             }
                         }
                     }
-                }
+                } else if (((RGE_Master_Combat_Object*)obj->master_08)->type_04 == 0x50 && ((TRIBE_Building_Object*)obj)->field_1c4)
+                    obj = ((TRIBE_Building_Object*)obj)->field_1c4;
                 if (obj || Pick_5E1A50(0x28, 0, x, y, &pick, 0, 1) == 0x33) {
                     void* objs;
                     int n;
