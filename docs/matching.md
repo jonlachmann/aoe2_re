@@ -3155,3 +3155,45 @@ force over which variable each loop uses or the order of independent increments.
   shared machine made each tpnl_obj WIP take ~1 h per tool set, so 0x5A7950 / 0x417A40 / 0x412530 were only
   partly swept. Statement-order permutations of the found arm in 0x5BEC70 gave the `found = 1` move
   (18) that is NOT the binary's order (noted in the WIP).
+- (agent E: C_scr_game, tu_4834F0, scr_sed, tpanel, tsound_driver, rge_player and small TUs) **A local copy of a
+  pointer member, read through the member at every site (0x4DF6B0 3 -> MATCH, parked 0x41AC60 8 -> MATCH).**
+  Symptom in the original: the value is loaded into eax, tested, and only then copied into a callee-saved
+  register (`mov eax,[esi+0x1214]; test eax,eax; je; mov edi,eax`) inside the taken arm; ours loads it straight
+  into edi. In both bodies the source had a named copy (`SGSelObj* o = (SGSelObj*)player_1214;`, `g = (Gfx*)gfx`
+  with `field_04 = g`); writing every read as `((SGSelObj*)player_1214)->` / `((Gfx*)field_04)->` (no local)
+  gives exactly that copy (C2's CSE web of the member read). In 0x41AC60 the right expression is the member the
+  parameter was stored into, not the parameter (`((Gfx*)gfx)->` for the flag test also matches, `gfx` everywhere
+  does not). Six waves had tried slot pointers, an `int sel` copy, helpers taking o, re-reading field_04 in
+  the branch: the plain un-named form was never in the list because C5's unname.py skips locals with more
+  than 4 uses (o had 7): scratchpad/E7/tools/unname7.py lifts the limit, E7/tools/varsub.py greedily
+  replaces single read sites of a variable by an expression.
+- **Check such a substitution against the original's loads before keeping it.** varsub on 0x4E6C30's `sel`
+  (also a `player_1214` copy) scored 110 -> 83 with three sites read from the member, but the original reads
+  those sites from sel's stack home (`mov eax,[esp+0x1c]`); its five `[esi+0x1214]` loads are exactly the
+  source's five member reads. Rejected (it reads a different location than the binary).
+- **accgreedy's bare-member mode on a big WIP, again (0x4E4CE0 164 -> 79):** one `player_1214` read (the
+  M_52C040 test) through `static inline int Sel_4E4CE0(TRIBE_Screen_Game* p) { return p->player_1214; }` put
+  the #0 constant web back into edi and ebx = 1 for the rest of the function (the old note's "const #0 web
+  takes ebx"). Wave 6's accx5 sweep on this body had found nothing; accgreedy's toggle list (113 sites with
+  MAXC 30) reached it.
+- **loopx on a short scan loop inside a huge body (0x50A8A0 293 -> 239):** `for (i = 0; ; i++) { if (!(i <
+  10)) break; if (who == field_918[i]) return 1; }` (`while (1)`: 297, do-while: 307). The edit moved the
+  symbol counter of the SymPad TU (0x51A2E0 4 -> 6); `Scripts/types/sympad.py Source/ui/scr_sed.cpp 0x51A2E0
+  40` in a mirror found 4 enumerators (runs 3-4, 11, 13, 34) that give 4 back. Run the SymPad scan after any
+  edit in scr_sed.cpp, not only after declaration changes.
+- G's sinkinc.py (same wave) on parked 0x441330 (42 -> 40): the 8-bit flush path's `g_6696f0 -= 8;` moved
+  below `g_66A484 >>= 8;`, the binary's store order (+0x66A488, +0x66A484, +0x6696F0); the natural 16-bit
+  path without the guided-search goto still loses (46).
+- Smaller: 0x484BE0 33 -> 27 (D6 unnamex: x0, x1 and y1 un-named into the loop bounds together; each alone
+  33..36) and 27 -> 25 (`maxd = (float)(maxd + 0.5f);` for `maxd += 0.5f`, E6 compound.py).
+- Rejected: compound's `g_66A484 = (short)(g_66A484 | code << g_6696f0)` (0x441330 42 -> 29, a narrowing),
+  swap2's rec.f10/rec.f14 store swap in 0x4E4CE0 (79 -> 75; the binary stores +0x70 before +0x74), copysub's
+  `(*pp_p)` reads of src->parent in 0x4845F0 (95 -> 87; the original reads p from its stack home). Clean
+  rewrites from the asm of 0x4845F0 (156) and 0x4851C0 (191) scored worse than their permuter forms (95, 175).
+- Sweeps that found nothing more in this pool (E6/D6/B6/A6/G7 tools in E7/tools): tails, loopx, swap2, unname,
+  argloc, namesub2, scopehoist, declmove, compound, elseif, accgreedy (MAXC 30 and 80), unname7, copysub,
+  unnamex, swapcmp, zsweep, loopform, cmpflip, hoistdecl, sinkinc (one hit, above). Hand tries that did not move: 0x51A2E0's
+  exits with the natural Wallace_scn1 chain (14 return/goto/label placements, 15..17: the name-empty return
+  then merges into the shared epilogue), 0x520170's `ch` spellings, 0x4A15B0 (a4/a5 tie at prio 26, a5's live
+  range is created first), 0x4834F0's levelW/levelH re-reads (18 at best), 0x484BE0's `j = size + y0` first
+  def for the original's spilled sum.
