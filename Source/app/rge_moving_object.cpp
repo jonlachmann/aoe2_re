@@ -1039,7 +1039,10 @@ void RGE_Action_Object::SyncFacing_48CE80()
 // to 5 (early `snd = 0`), `snd += newT`: no change.
 // Bucket RA-SPILL (docs/wip_analysis.md). Scripts/permute.py: no exact form.
 // Parked 2026-12-16: 2 diff, int temp of (float)i spills to fn slot [esp+1c] not pz slot [esp+28]; fn/i/px/py/pz decl/assign orders tried (fn before px fixes slot but rotates px/py/pz loads).
-WIP_FUNC(0x48CF00)
+// 2026-12-22 wave 8: MATCH. The trail loop is a plain `for (short k = 0; k < n; k++)` (VC6 makes the
+// `dec ebx` countdown from it; the hand-written `int i = n; do {..} while (--i)` was what kept snd[newT]
+// coalesced into ebp), and with it `fn` declared before px/py/pz puts the (float)n temp in pz's slot.
+MATCH_FUNC(0x48CF00)
 float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
 {
     if (UNIT->trailMode_D8 != 0 && unit_tile_1c != 0 && UNIT->trailGraphic_D6 != -1) {
@@ -1056,20 +1059,19 @@ float RGE_Action_Object::SetLocation_48CF00(float x, float y, float z)
                     float dist = (float)sqrt(dx * dx + dy * dy + dz * dz) + trailRemainder_A8;
                     short n = (short)(dist / UNIT->trailSpacing_DC);
                     if (n > 0) {
+                        float fn = (float)n;
                         float px = world_x_38;
                         float py = world_y_alias_3c;
                         float pz = world_z_40;
-                        int i = n;
-                        float fn = (float)n;
                         dx = dx / fn;
                         dy = dy / fn;
                         dz = dz / fn;
-                        do {
+                        for (short k = 0; k < n; k++) {
                             OWNER->field_8c->field_70->Add_524420(g->field_18, px, py, pz, facet_35, 0, -1);
                             px += dx;
                             py += dy;
                             pz += dz;
-                        } while (--i);
+                        }
                         trailRemainder_A8 = dist - fn * UNIT->trailSpacing_DC;
                     } else {
                         trailRemainder_A8 = dist + trailRemainder_A8;
