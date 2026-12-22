@@ -5,7 +5,7 @@ class's bodies span more than one file; `Staged` means some bodies still
 sit under `Source/simple/` instead of a class-first TU. Owned counts are
 the methods with a known file; unowned slots are still lifted evidence.
 ## Summary
-- 531 classes in the map; 291 have split owner files.
+- 531 classes in the map; 292 have split owner files.
 - 0 classes still have staged simple-file bodies.
 
 ## Split owner files
@@ -276,6 +276,7 @@ the methods with a known file; unowned slots are still lifted evidence.
 | `C_vt6230B0` | ui | 0x6230B0 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/tu_4B9D20.cpp | 62/62 |
 | `C_vt6231A4` | ui | 0x6231A4 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_pnl_scbr.cpp, Source/ui/tu_4B9D20.cpp | 62/62 |
 | `C_vt6234C8` | ui | 0x6234C8 | Source/ui/tpanel.cpp | Source/app/rge_action_object.cpp, Source/gfx/tu_44B980.cpp, Source/sim/tu_5C5330.cpp, Source/ui/C_TRIBE_Screen_Options.cpp, Source/ui/C_vt621F6C.cpp, Source/ui/tdialogpanel.cpp, Source/ui/tribe_dialog_about.cpp, Source/ui/tribe_dialog_object_list.cpp | 94/94 |
+| `C_vt6236D0` | ui | 0x6236D0 | Source/ui/rge_rmm_cliff_generator.cpp | Source/ui/C_vt6236D0.cpp | 3/3 |
 | `C_vt62388C` | ui | 0x62388C | Source/ui/C_vt6236D0.cpp | Source/ui/rge_rmm_land_generator.cpp | 2/2 |
 | `C_vt623A5C` | ui | 0x623A5C | Source/ui/C_vt6236D0.cpp | Source/ui/C_vt623A5C.cpp | 2/2 |
 | `C_vt623AE4` | ui | 0x623AE4 | Source/ui/rge_rmm_standard_module.cpp | Source/ui/rge_rmm_database_module.cpp | 9/9 |

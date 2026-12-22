@@ -8467,7 +8467,9 @@
    "0x4C0630",
    "0x4C0910",
    "0x4C09F0"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_cliff_generator.cpp",
+  "path_name": "inferred: core vt:0x6236D0 RGE_RMM_Cliff_Generator"
  },
  "TU147": {
   "kind": "game",

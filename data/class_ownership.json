@@ -2471,13 +2471,16 @@
    "methods": 3,
    "owned_methods": 3,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6236D0.cpp",
+   "primary_file": "Source/ui/rge_rmm_cliff_generator.cpp",
    "owner_files": {
-    "Source/ui/C_vt6236D0.cpp": 3
+    "Source/ui/C_vt6236D0.cpp": 1,
+    "Source/ui/rge_rmm_cliff_generator.cpp": 2
    },
-   "other_files": [],
+   "other_files": [
+    "Source/ui/C_vt6236D0.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_vt6237E0",
@@ -11363,9 +11366,9 @@
    "methods": 1,
    "owned_methods": 1,
    "unowned_methods": 0,
-   "primary_file": "Source/ui/C_vt6236D0.cpp",
+   "primary_file": "Source/ui/rge_rmm_cliff_generator.cpp",
    "owner_files": {
-    "Source/ui/C_vt6236D0.cpp": 1
+    "Source/ui/rge_rmm_cliff_generator.cpp": 1
    },
    "other_files": [],
    "staged_files": [],

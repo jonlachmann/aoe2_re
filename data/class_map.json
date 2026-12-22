@@ -30884,7 +30884,7 @@
     "address": "0x4C0330",
     "name": "sub_4C0330",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_cliff_generator.cpp"
    }
   ],
   "extra_methods": [
@@ -30892,7 +30892,7 @@
     "address": "0x4C0380",
     "name": "sub_4C0380",
     "state": "wip",
-    "file": "Source/ui/C_vt6236D0.cpp",
+    "file": "Source/ui/rge_rmm_cliff_generator.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -80600,7 +80600,7 @@
     "address": "0x4C09F0",
     "name": "sub_4C09F0",
     "state": "matched",
-    "file": "Source/ui/C_vt6236D0.cpp"
+    "file": "Source/ui/rge_rmm_cliff_generator.cpp"
    }
   ],
   "extra_methods": []
