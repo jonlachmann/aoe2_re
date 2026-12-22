@@ -7,6 +7,6 @@
 class C_cluster_409CB0 {
 public:
     void method_000();  // sub_409CB0 [matched] — Source/app/rge_action.cpp
-    void method_001();  // sub_527AE0 [matched] — Source/sim/C_vt627094.cpp
-    void method_002();  // sub_527B60 [wip] — Source/sim/C_vt627094.cpp
+    void method_001();  // sub_527AE0 [matched] — Source/sim/stat_obj.cpp
+    void method_002();  // sub_527B60 [wip] — Source/sim/stat_obj.cpp
 };

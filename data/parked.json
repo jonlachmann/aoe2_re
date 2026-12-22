@@ -379,7 +379,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52AB60": {
-  "file": "Source/sim/C_vt627094.cpp",
+  "file": "Source/sim/stat_obj.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "lo register caching never reproduced; 3 sessions",
@@ -388,7 +388,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52C240": {
-  "file": "Source/sim/C_vt627094.cpp",
+  "file": "Source/sim/stat_obj.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "VC6 always merges (or misplaces) the fail blocks; 4 sessions",
@@ -874,7 +874,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x52B110": {
-  "file": "Source/sim/C_vt627094.cpp",
+  "file": "Source/sim/stat_obj.cpp",
   "parked": "2026-12-15",
   "attempts": "15",
   "remaining": "pure colour order: vis needs > 26 or o < 24",
@@ -928,7 +928,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x528570": {
-  "file": "Source/sim/C_vt627094.cpp",
+  "file": "Source/sim/stat_obj.cpp",
   "parked": "2026-12-16",
   "attempts": "30",
   "remaining": "close wave 2 2026-12-17: named half = 12 7 -> 6; left: second bar loads sy0/sx0 after the idiv (sched prio 44 vs 148). mostly colour order: forcing area 25 -> 11",
@@ -1009,7 +1009,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x527B60": {
-  "file": "Source/sim/C_vt627094.cpp",
+  "file": "Source/sim/stat_obj.cpp",
   "parked": "2026-12-18",
   "attempts": "blk-near run (local agent) + close-WIP wave (3 agents), 2026-12-18",
   "remaining": "sx0+23 CSE temp (prio 52) holds eax into the hp==max arm, so sy1 can't get it; orig reloads sx1 from its slot",

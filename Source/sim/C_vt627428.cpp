@@ -1699,68 +1699,6 @@ class T436220Call { public: int M_436220(int a1, int a2); };
 // +0x318; other kinds relay the six move args to 0x436370.
 #include "game/C_vt61E328.hpp"
 
-MATCH_FUNC(0x527A10)
-void TRIBE_Building_Object::DrawFrame_527A10(int a1, int a2, int a3)
-{
-    if (g_game_6645c4->field_1DC == 1) {
-        ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
-        return;
-    }
-    switch ((unsigned char)g_game_6645c4->field_70) {
-    case 0:
-        this->DrawBox_20(a1, a2, a3);
-        return;
-    case 1:
-        ((T527A10Base*)this)->DrawFrame3D_528BB0(a1, a2, a3);
-        return;
-    case 2:
-    case 3:
-        ((T527A10Base*)this)->DrawFrameFront_528570(a1, a2, a3);
-        return;
-    }
-}
-
-// 0x527A90 — vtable +0x1C: same game-screen gate family. State 1 or mode 1
-// forwards to 0x5287F0; modes 2/3 forward to 0x5283B0; else ignore.
-// Same switch shape as 0x527A10 (the two 0x5287F0 calls are tail-merged).
-MATCH_FUNC(0x527A90)
-void TRIBE_Building_Object::DrawFrame2_527A90(int a1, int a2, int a3)
-{
-    if (g_game_6645c4->field_1DC == 1) {
-        ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
-        return;
-    }
-    switch ((unsigned char)g_game_6645c4->field_70) {
-    case 1:
-        ((T527A10Base*)this)->DrawFrame3DBack_5287F0(a1, a2, a3);
-        return;
-    case 2:
-    case 3:
-        ((T527A10Base*)this)->DrawFrameBack_5283B0(a1, a2, a3);
-        return;
-    }
-}
-
-MATCH_FUNC(0x52C190)
-void RGE_Static_Object::SetSleep_52C190(unsigned char v)
-{
-    if (sleep_flag_49 == v)
-        return;
-    if (v == 0) {
-        if (goto_sleep_flag_4b) {
-            sleep_flag_49 = 0;
-            goto_sleep_flag_4b = 0;
-            return;
-        }
-        owner_0C->Vt_114(this, sleep_flag_49, dopple_flag_4a, owner_node_58);
-        sleep_flag_49 = 0;
-        owner_node_58 = owner_0C->Vt_110(this, 0, dopple_flag_4a);
-        return;
-    }
-    goto_sleep_flag_4b = 1;
-    sleep_flag_49 = v;
-}
-
 #ifndef MATCHED_NATIVE
 #pragma intrinsic(memset)
 MATCH_FUNC(0x532CD0)

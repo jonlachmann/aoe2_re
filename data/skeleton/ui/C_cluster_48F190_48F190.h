@@ -7,5 +7,5 @@
 class C_cluster_48F190 {
 public:
     void method_000();  // sub_48F190 [matched] — Source/app/rge_moving_object.cpp
-    void method_001();  // sub_52C470 [matched] — Source/app/C_vt61DA40.cpp
+    void method_001();  // sub_52C470 [matched] — Source/sim/stat_obj.cpp
 };

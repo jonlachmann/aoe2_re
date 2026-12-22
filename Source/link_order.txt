@@ -196,7 +196,7 @@ TU188  5200F0-523A40  low     Source/sim/tsound_driver.cpp (edge functions left 
 TU189  523A40-524360  low     Source/sim/tribe_panel_unit_info.cpp  [inferred: core vt:0x626E04 TRIBE_Panel_Unit_Info]
 TU190  524360-525010  low     Source/sim/tu_524360.cpp  [placeholder]
 TU191  525010-526890  low     Source/sim/rge_sprite.cpp  [inferred: core nv:0x525610 RGE_Sprite]
-TU192  526890-52C6B0  low     Source/sim/C_vt627094.cpp(86), Source/app/C_vt61CE24.cpp(10), Source/app/C_vt61DA40.cpp(3), Source/sim/C_vt627428.cpp(3), Source/sim/C_cluster_48F830.cpp(1)  [current]
+TU192  526890-52C6B0  low     Source/sim/stat_obj.cpp (edge functions left in place: 52C6A0 C_vt61CE24.cpp)  [stem]
 TU193  52C6B0-52C930  low     Source/sim/tu_52C6B0.cpp  [placeholder]
 TU194  52C930-532CD0  low     Source/sim/tribe_building_object.cpp  [inferred: core vt:0x627428 TRIBE_Building_Object]
 TU195  532CD0-538660  low     Source/sim/C_vt627428.cpp(79), Source/app/C_vt61CE24.cpp(3)  [current]

@@ -11142,6 +11142,11 @@
    "0x52C610",
    "0x52C620",
    "0x52C6A0"
+  ],
+  "path": "Source/sim/stat_obj.cpp",
+  "path_name": "stem",
+  "path_left": [
+   "0x52C6A0"
   ]
  },
  "TU193": {

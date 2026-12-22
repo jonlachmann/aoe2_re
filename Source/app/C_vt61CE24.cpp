@@ -459,69 +459,6 @@ public:
     char flag_10;
 };
 
-MATCH_FUNC(0x5274A0)
-void* RGE_Action_Object::Make_5274A0()
-{
-    return new T5274A0List(8, 8);
-}
-
-MATCH_FUNC(0x52A440)
-void RGE_Action_Object::M_52A440(int v)
-{
-    if (sprite_list_18 != 0)
-        sprite_list_18->Remove_41A820(v);
-}
-
-MATCH_FUNC(0x52ADE0)
-void RGE_Static_Object::Call_52ADE0(int v)
-{
-    if (sprite_10 != 0 && sprite_list_18 != 0)
-        sprite_list_18->Set_1C((int)sprite_10, v);
-}
-
-MATCH_FUNC(0x52AE00)
-short RGE_Static_Object::M_52AE00()
-{
-    if (sprite_10 != 0 && sprite_list_18 != 0)
-        return sprite_list_18->Frame_04((int)sprite_10);
-    return 0;
-}
-
-MATCH_FUNC(0x52AE20)
-bool RGE_Action_Object::Less_52AE20()
-{
-    if (Value() < master_08->garrison_capacity_30)
-        return true;
-    return false;
-}
-
-MATCH_FUNC(0x52AF30)
-void RGE_Action_Object::M_52AF30()
-{
-    RGE_Static_Object* sub = inside_obj_20;
-    if (sub)
-        sub->Detach_EC(this);
-}
-
-MATCH_FUNC(0x52B330)
-void RGE_Action_Object::Set_52B330(unsigned short a, float b)
-{
-    attribute_type_u_4c = a;
-    attribute_amount_held_44 = b;
-}
-
-MATCH_FUNC(0x52BC80)
-char RGE_Action_Object::Get_52BC80()
-{
-    return field_76;
-}
-
-MATCH_FUNC(0x52BC90)
-void RGE_Action_Object::SetByte_52BC90(unsigned char v)
-{
-    field_76 = v;
-}
-
 MATCH_FUNC(0x52C6A0)
 int RGE_Action_Object::Get_52C6A0()
 {

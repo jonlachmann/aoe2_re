@@ -6,6 +6,6 @@
 
 class C_cluster_52A680 {
 public:
-    void method_000();  // sub_52A680 [matched] — Source/sim/C_vt627094.cpp
+    void method_000();  // sub_52A680 [matched] — Source/sim/stat_obj.cpp
     void method_001();  // sub_533A00 [matched] — Source/sim/C_vt627428.cpp
 };

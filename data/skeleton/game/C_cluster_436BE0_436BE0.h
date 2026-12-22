@@ -7,6 +7,6 @@
 class C_cluster_436BE0 {
 public:
     void method_000();  // sub_436BE0 [matched] — Source/game/rge_combat_object.cpp
-    void method_001();  // sub_52B460 [matched] — Source/sim/C_vt627094.cpp
-    void method_002();  // sub_52B480 [matched] — Source/sim/C_vt627094.cpp
+    void method_001();  // sub_52B460 [matched] — Source/sim/stat_obj.cpp
+    void method_002();  // sub_52B480 [matched] — Source/sim/stat_obj.cpp
 };
