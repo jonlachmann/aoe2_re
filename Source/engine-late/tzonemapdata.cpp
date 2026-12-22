@@ -197,6 +197,8 @@ char TZoneMapData::Get_5EB8B0(unsigned char a, unsigned char b)
 // 2026-12-21 (wave 5, 301 -> 279): the x loop's width read through a slot pointer to map_518
 // (slotcombo.py: subsets of the map_518 reads; the bound is then reloaded through the pointer per
 // row like the original's `mov eax,[esi+0x518]; mov eax,[eax+8]`).
+// 2026-12-22 wave 7 (279): nested dy/dx loops (`for (dy = -1; dy <= 1; dy++) for (dx ..)`) are not unrolled
+// by VC6 (259-261 only because the body is smaller): the original's nine checks are written out.
 WIP_FUNC(0x5EB8F0)
 void TZoneMapData::Compute_5EB8F0()
 {
