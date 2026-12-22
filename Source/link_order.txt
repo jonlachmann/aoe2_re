@@ -72,7 +72,7 @@ TU064  445850-446EA0  low     Source/gfx/free_gfx.cpp(13), Source/game/C_cluster
 TU065  446EA0-4477D0  low     Source/ui/C_TRIBE_Screen_Options.cpp(6)  [current]
 TU066  4477D0-447E00  medium  Source/gfx/tribe_dialog_address_list.cpp  [inferred: core vt:0x61ECBC TRIBE_Dialog_Address_List]
 TU067  447E00-449290  medium  Source/ui/C_TRIBE_Screen_Options.cpp(4)  [current]
-TU068  449290-44B400  medium  Source/gfx/C_vt61F084.cpp(9), Source/gfx/C_vt61F268.cpp(1)  [current]
+TU068  449290-44B400  medium  Source/gfx/tribe_dialog_diplomacy.cpp  [inferred: core vt:0x61F084 TRIBE_Dialog_Diplomacy]
 TU069  44B400-44B980  medium  Source/gfx/tribe_dialog_help.cpp  [inferred: core vt:0x61F268 TRIBE_Dialog_Help]
 TU070  44B980-44BD30  medium  Source/gfx/tu_44B980.cpp  [placeholder]
 TU071  44BD30-44C790  medium  Source/ui/C_TRIBE_Screen_Options.cpp(4)  [current]

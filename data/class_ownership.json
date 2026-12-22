@@ -1119,7 +1119,7 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/gfx/C_vt61F084.cpp": 4,
+    "Source/gfx/tribe_dialog_diplomacy.cpp": 4,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
     "Source/ui/C_pnl_btn.cpp": 1,
@@ -1129,7 +1129,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/gfx/C_vt61F084.cpp",
+    "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_pic.cpp",
@@ -1151,7 +1151,7 @@
    "primary_file": "Source/ui/C_TRIBE_Screen_Options.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 15,
-    "Source/gfx/C_vt61F268.cpp": 1,
+    "Source/gfx/tribe_dialog_diplomacy.cpp": 1,
     "Source/gfx/tribe_dialog_help.cpp": 3,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 58,
     "Source/ui/C_TribePopUpHelp.cpp": 1,
@@ -1162,7 +1162,7 @@
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/gfx/C_vt61F268.cpp",
+    "Source/gfx/tribe_dialog_diplomacy.cpp",
     "Source/gfx/tribe_dialog_help.cpp",
     "Source/ui/C_TribePopUpHelp.cpp",
     "Source/ui/C_pnl_btn.cpp",

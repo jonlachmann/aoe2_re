@@ -3754,7 +3754,9 @@
    "0x44B2A0",
    "0x44B330",
    "0x44B3E0"
-  ]
+  ],
+  "path": "Source/gfx/tribe_dialog_diplomacy.cpp",
+  "path_name": "inferred: core vt:0x61F084 TRIBE_Dialog_Diplomacy"
  },
  "TU069": {
   "kind": "game",

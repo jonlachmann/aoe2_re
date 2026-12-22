@@ -1,3 +1,8 @@
+// tribe_dialog_diplomacy.cpp: TU068 of the original link order (0x449290-0x44B400), medium confidence; name: inferred: core vt:0x61F084 TRIBE_Dialog_Diplomacy.
+// Classes: vt:0x61F084
+// Assembled by Scripts/tu_move.py from Source/gfx/C_vt61F084.cpp, Source/gfx/C_vt61F268.cpp; functions in address order (docs/source_layout.md).
+
+// ---- from Source/gfx/C_vt61F084.cpp
 #include "C_vt61F084.hpp"
 #include "sim/C_vt62C1E0.hpp"          // g_game_6645c4
 #include "engine-late/C_vt62D238.hpp"  // the world
@@ -77,6 +82,145 @@ static inline int Human449290(int i)
         return 1;
     return 0;
 }
+#endif
+
+extern void __cdecl sub_5F90B0(void* p);
+class Td44a260 {
+public:
+    void Other_44a260();
+};
+
+#ifndef MATCHED_NATIVE
+// 0x44A260 — destructor body: delete every child panel (virtual dtor,
+// slot 0) in the original order, the two shapes (dtor 0x51EAE0), then the
+// screen base dtor 0x4B11A0.
+// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
+class TChild44A260 {
+public:
+    virtual ~TChild44A260();
+};
+class TShape44A260 {
+public:
+    ~TShape44A260();              // 0x51EAE0
+};
+class B44A260_4B11A0 {
+public:
+    virtual void vslot_00();
+    ~B44A260_4B11A0();            // 0x4B11A0
+    char pad_04[0x800 - 4];
+};
+class C_vt61F084_44A260 : public B44A260_4B11A0 {
+public:
+    TChild44A260* p_800[11];      // +0x800
+    TChild44A260* a_82c[8];       // +0x82C
+    TChild44A260* b_84c[8];       // +0x84C
+    TChild44A260* c_86c[8];       // +0x86C
+    TChild44A260* d_88c[8];       // +0x88C
+    TChild44A260* p_8ac;          // +0x8AC
+    TChild44A260* e_8b0[8];       // +0x8B0 (buttons_8b0)
+    TChild44A260* f_8d0[8];       // +0x8D0
+    TChild44A260* g_8f0[8];       // +0x8F0
+    TChild44A260* h_910[8];       // +0x910
+    TChild44A260* p_930[0x18];    // +0x930
+    TChild44A260* p_990;          // +0x990
+    TChild44A260* p_994;          // +0x994
+    TChild44A260* p_998;          // +0x998
+    TChild44A260* p_99c;          // +0x99C
+    TChild44A260* p_9a0;          // +0x9A0
+    TShape44A260* shape_9a4;      // +0x9A4
+    TShape44A260* shape_9a8;      // +0x9A8
+    char pad_9ac[0x9bc - 0x9ac];
+    TChild44A260* p_9bc;          // +0x9BC
+    TChild44A260* p_9c0;          // +0x9C0
+    TChild44A260* p_9c4;          // +0x9C4
+    TChild44A260* p_9c8;          // +0x9C8
+    virtual void vslot_00();
+    ~C_vt61F084_44A260();
+};
+#endif
+
+#ifndef MATCHED_NATIVE
+// 0x44A440 — slot +0xC4 child notify (code 1 = pressed). Ok: send the cheat
+// toggle and every changed stance, then the queued tributes (amount and
+// fee), close the dialog. Cancel: close. Clear (+0x9A0): busy. Reset
+// (+0x998): zero the queues and the button labels. A tribute button adds
+// 100 (or what is left after the fee) to that player's queue.
+#include "sim/C_vt62AAE0.hpp"
+#include "ui/C_cluster_49F630.hpp"
+extern int g_6542c0;
+extern char g_662BE0[];
+#endif
+
+// ---- from Source/gfx/C_vt61F268.cpp
+#include "C_vt61F268.hpp"
+#include "ui/C_cluster_49F630.hpp"   // the panel system g_panel_system_66ea48
+#include "sim/C_vt62C1E0.hpp"         // g_game_6645c4
+
+class Td44b470 {
+public:
+    void Other_44b470();
+};
+
+#ifndef MATCHED_NATIVE
+// 0x44B400 — constructor: screen base 0x4B0F30("Help Dialog"), vtable
+// 0x61F268, then the setup 0x44B500(a1..a6).
+class B44B400_4B0F30 {
+public:
+    B44B400_4B0F30(char* name);   // 0x4B0F30
+    ~B44B400_4B0F30();            // 0x4B11A0
+    char pad_00[0x914];
+};
+class C_vt61F268_44B400 : public B44B400_4B0F30 {
+public:
+    C_vt61F268_44B400(int a1, int a2, int a3, int a4, int a5, int a6);
+    void Setup_44B500(int a1, int a2, int a3, int a4, int a5, int a6);
+};
+
+// 0x44B470 — destructor body: delete the four buttons, then the screen
+// base dtor 0x4B11A0.
+class T44B470Child {
+public:
+    virtual ~T44B470Child();
+};
+class B44B470_4B11A0 {
+public:
+    virtual void vslot_00();
+    ~B44B470_4B11A0();            // 0x4B11A0
+    char pad_04[0x904 - 4];
+};
+class C_vt61F268_44B470 : public B44B470_4B11A0 {
+public:
+    T44B470Child* field_904;
+    T44B470Child* field_908;
+    T44B470Child* ok_90c;
+    T44B470Child* help_910;
+    virtual void vslot_00();
+    ~C_vt61F268_44B470();
+};
+#ifndef MATCHED_NATIVE
+C_vt61F268_44B470::~C_vt61F268_44B470();   // moved to Source/gfx/tribe_dialog_help.cpp
+#endif
+
+#endif
+
+// 0x44B500 — setup: copy the return-screen name, keep the topic, build the
+// 340-wide frame (0x4B0FA0 via slot +0x160), the message text (slot +0x128,
+// font record 11) sized to its line count, place the dialog beside (x, y)
+// clamped to the parent, then the optional more-help button (topic string
+// set and 0x4217B0) and the ok button, focus ok and link the tab ring.
+#include "ui/S4AGetBulk.hpp"
+#include <stdlib.h>
+#include <string.h>
+struct T44B500Font { int f0, f4, height_8; };   // 12-byte 0x41F6A0 record
+
+#ifndef MATCHED_NATIVE
+extern "C" __declspec(dllimport) int __stdcall WinHelpA(void* hwnd, const char* file,
+                                                          unsigned int cmd, unsigned long data);
+
+#endif
+
+
+#ifndef MATCHED_NATIVE
 // logic-check 2026-12-17: +0x934 field flag is false positive; original
 // [edx+esi+0x934] indexes stance_930[k+1] (0x938/0x930 are k+2/k), ours uses
 // cached pointers in ebp/ebx/edi for the same slots; 3->1 0x4AF870 call count
@@ -361,11 +505,6 @@ C_vt61F084_449290::C_vt61F084_449290(TPanel* parent)
 }
 #endif
 
-extern void __cdecl sub_5F90B0(void* p);
-class Td44a260 {
-public:
-    void Other_44a260();
-};
 MATCH_FUNC(0x44A240)
 TRIBE_Dialog_Diplomacy* TRIBE_Dialog_Diplomacy::D_44A240(int flags)
 {
@@ -376,52 +515,6 @@ TRIBE_Dialog_Diplomacy* TRIBE_Dialog_Diplomacy::D_44A240(int flags)
 }
 
 #ifndef MATCHED_NATIVE
-// 0x44A260 — destructor body: delete every child panel (virtual dtor,
-// slot 0) in the original order, the two shapes (dtor 0x51EAE0), then the
-// screen base dtor 0x4B11A0.
-// local view kept: an EH dtor needs a real base class with the 0x4B11A0 dtor.
-class TChild44A260 {
-public:
-    virtual ~TChild44A260();
-};
-class TShape44A260 {
-public:
-    ~TShape44A260();              // 0x51EAE0
-};
-class B44A260_4B11A0 {
-public:
-    virtual void vslot_00();
-    ~B44A260_4B11A0();            // 0x4B11A0
-    char pad_04[0x800 - 4];
-};
-class C_vt61F084_44A260 : public B44A260_4B11A0 {
-public:
-    TChild44A260* p_800[11];      // +0x800
-    TChild44A260* a_82c[8];       // +0x82C
-    TChild44A260* b_84c[8];       // +0x84C
-    TChild44A260* c_86c[8];       // +0x86C
-    TChild44A260* d_88c[8];       // +0x88C
-    TChild44A260* p_8ac;          // +0x8AC
-    TChild44A260* e_8b0[8];       // +0x8B0 (buttons_8b0)
-    TChild44A260* f_8d0[8];       // +0x8D0
-    TChild44A260* g_8f0[8];       // +0x8F0
-    TChild44A260* h_910[8];       // +0x910
-    TChild44A260* p_930[0x18];    // +0x930
-    TChild44A260* p_990;          // +0x990
-    TChild44A260* p_994;          // +0x994
-    TChild44A260* p_998;          // +0x998
-    TChild44A260* p_99c;          // +0x99C
-    TChild44A260* p_9a0;          // +0x9A0
-    TShape44A260* shape_9a4;      // +0x9A4
-    TShape44A260* shape_9a8;      // +0x9A8
-    char pad_9ac[0x9bc - 0x9ac];
-    TChild44A260* p_9bc;          // +0x9BC
-    TChild44A260* p_9c0;          // +0x9C0
-    TChild44A260* p_9c4;          // +0x9C4
-    TChild44A260* p_9c8;          // +0x9C8
-    virtual void vslot_00();
-    ~C_vt61F084_44A260();
-};
 MATCH_FUNC(0x44A260)
 C_vt61F084_44A260::~C_vt61F084_44A260()
 {
@@ -456,15 +549,6 @@ C_vt61F084_44A260::~C_vt61F084_44A260()
 #endif
 
 #ifndef MATCHED_NATIVE
-// 0x44A440 — slot +0xC4 child notify (code 1 = pressed). Ok: send the cheat
-// toggle and every changed stance, then the queued tributes (amount and
-// fee), close the dialog. Cancel: close. Clear (+0x9A0): busy. Reset
-// (+0x998): zero the queues and the button labels. A tribute button adds
-// 100 (or what is left after the fee) to that player's queue.
-#include "sim/C_vt62AAE0.hpp"
-#include "ui/C_cluster_49F630.hpp"
-extern int g_6542c0;
-extern char g_662BE0[];
 // WIP: 64 instructions differ (was 94; permute: split reassigned fee into fee_s1 in loop and expanded time += fee). Left: ebx/ebp roles swapped and remaining scheduling differences.
 // W13: alias who local w (64), nested ifs (64), condition reorder (70); guided baseline no gain.
 WIP_FUNC(0x44A440) // 3248 vs 3235 B, 287 diff (was 414): the parenthesised fee argument `(...->attrs_a8[46])` now gives the original fld/fstp [esp] in the four Tribute_14C calls. Left: ebx/ebp roles swapped (orig: who in ebp, no zero register until the reset block's local xor ebx; ours: who in ebx, zero in ebp from entry, cheat spilled). Tried: inline Fee()/Me() (hoists the fee above the object call), int/char cheat, inline reset/close helpers, float 0.0f stores, shared loop counters, permute.py
@@ -804,4 +888,13 @@ void TRIBE_Dialog_Diplomacy::Draw_44B330()
         }
     }
     EndDraw_2C();
+}
+
+MATCH_FUNC(0x44B3E0)
+TRIBE_Dialog_Help* TRIBE_Dialog_Help::D_44B3E0(int flags)
+{
+    ((Td44b470*)this)->Other_44b470();
+    if (flags & 1)
+        sub_5F90B0(this);
+    return this;
 }

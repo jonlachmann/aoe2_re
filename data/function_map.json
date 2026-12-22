@@ -24201,7 +24201,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44A240",
@@ -24217,7 +24217,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44A260",
@@ -24231,7 +24231,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44A440",
@@ -24247,7 +24247,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "wip",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B0F0",
@@ -24261,7 +24261,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B180",
@@ -24275,7 +24275,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B210",
@@ -24289,7 +24289,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B2A0",
@@ -24303,7 +24303,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B330",
@@ -24319,7 +24319,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F084.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B3E0",
@@ -24335,7 +24335,7 @@
   "module": "gfx",
   "region": "gfx",
   "state": "matched",
-  "file": "Source/gfx/C_vt61F268.cpp"
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp"
  },
  {
   "address": "0x44B400",

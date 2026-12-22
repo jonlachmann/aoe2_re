@@ -334,7 +334,7 @@
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x449290": {
-  "file": "Source/gfx/C_vt61F084.cpp",
+  "file": "Source/gfx/tribe_dialog_diplomacy.cpp",
   "parked": "2026-12-15",
   "attempts": "wave 9 (see the WIP note)",
   "remaining": "per-player loop register and CSE shape; permute, index forms",
