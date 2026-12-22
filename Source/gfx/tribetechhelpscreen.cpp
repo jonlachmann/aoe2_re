@@ -3034,6 +3034,7 @@ void TribeTechHelpScreen::InsertNodeB_456410(TTechNodeB* prev, TTechNodeB* node)
 // W11: a guarded do/while and `half == ++i`: no change (58). Recommend park.
 // 2026-12-21 wave 6 (40): prioscan: i forced above n (or n down to 23) gives 4, the pair i=35/a2=130 too;
 // guided_search --prio found no spelling; for 1..n, while, `++i == half`, `i++ < n`: 40..43.
+// wave 7 2026-12-22 (40 -> 38): `last = prev` above the `half <= 0` clamp (greedy declaration move).
 WIP_FUNC(0x456470) // ~69 diff lines: orig pushes ebp/edi before the 0x456360 call and keeps the count in edi first; if/else duplicated so the calls cross-jump like the original (a plain if/else merges into one call)
 // W9 (59 -> 58): a `last = prev` local loads ebp before the loop guard and gives i prev's
 // dead home [esp+0x24] as in the orig. Left: orig colours i's entry piece first (ecx, kept
@@ -3046,9 +3047,9 @@ TTechNodeA* TribeTechHelpScreen::BuildBoxes_456470(int a1, int* a2, TTechNodeA* 
         return 0;
     int n = BoxCount_456360(rec->field_0);
     int half = n - n / 2;
+    TTechNodeA* last = prev;
     if (half <= 0)
         half = 1;
-    TTechNodeA* last = prev;
     for (int i = 0; i < n;) {
         i++;
         if (i == half) {
