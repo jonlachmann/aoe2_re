@@ -2052,3 +2052,82 @@ a compile error or a MATCH loss in a gate). 0x556D50 (TU228) and the /Od object 
   pass 4 can fold into the class headers.
 - File-local order: the 133 renamed files keep their internal order (63 files are not in address order).
 
+
+## Structure pass 4: one type per name, the merges finished, split copies folded (2026-12-22, branch struct4)
+
+### What changed
+
+- **Shared headers for the library surface.** `Source/crt/win32_imports.hpp` declares 156 dllimport
+  prototypes once (handles `void*`, records `void*`, strings `const char*`) and the 48 IAT-slot pointer
+  globals (`g_61CXXX`) that several files read; `Source/crt/crt_callees.hpp` is one prototype per CRT
+  callee (103 addresses, `<crtname>_<ADDR>`: `new_5F8F60`, `free_5F90B0`, `calloc_5F8FF0`, `fopen_5FCE01`,
+  `mktime_5FD839` on `struct TTm`, the WSA / gethostbyname thunks `__stdcall` on `THostent` ...). Kept per
+  file on purpose: the variadic family (sprintf / fprintf / sscanf / fscanf / _open: a fixed-arity spelling
+  changes VC6's pending-pop flush) and six GDI imports whose callers hold the handle as `int`
+  (SelectObject, SelectClipRgn, SetBkMode, SetTextColor, GetNearestPaletteIndex, GetTextMetricsA).
+  `TDrawArea`'s int overloads of Lock/Unlock/GetDC/ReleaseDC are gone (59 debug tags passed as addresses
+  are string literals again); 0x460D40 became a MATCH on the way.
+- **One declaration per global** in `globals.hpp` / the class header, typed as the class:
+  `g_comm_handler_664520` (TCommunications_Handler*), `g_chat_log_664524` (TChatLog*: views S422D50,
+  T4ED280Global folded, methods named), `g_saved_game_list_66450c`, `g_mouse_pointer_66db7c`
+  (TMousePointer*, SelectRow / SelectAltRow methods), `g_registry_66451C` (TRegistry: views folded,
+  ctor/dtor/Read/Write named), `g_77227c`, `g_66d7e8` (Vector3[0x28]; S4654A0's two layouts gone),
+  `g_771f08` (ViewHitOut), `g_64DB20`, `g_6221bc`, `g_61c3c8`, `g_664510/28/44`. Callees: sub_54E420 /
+  580 / 750 and their forwarders `void`, GetPaletteEntries / sub_5F8F60 / sub_5F8FF0 through the shared
+  headers. RGE_Static_Object +0x50 / +0x54 are `TObNode*` (the obstruction node, now one definition);
+  TObUnit is RGE_Static_Object; 0x49BCA0 is `RGE_Object_Manager::Mark_49BCA0`.
+- **Merges**: 19 of the 26 TUs pass 3 left (docs/source_layout.md "Applied (structure pass 4)"), 0x4745D0's
+  unmarked duplicate removed, TU165's copies folded into TRIBE_Screen_Game, Ccw_49D690 written out.
+- **Folds**: tu_prune.py after the merges, then rename.py fold + uncast for the views foldplan.py accepts
+  (T57C830Path, T5461F0Unit, U401000 -> RGE_Static_Object; W567EB0 -> RGE_Game_World; E5DF_KWorld,
+  EJ_Tbl554, T5B9DF0Set, T5CA7E0Sim, T62AAE0XList into their classes), TChatLog / TRegistry /
+  TCommunications_Handler / TMousePointer views by hand.
+- **Address order**: 42 files reassembled in address order with tu_move.py's machinery.
+- SymPads re-tuned: 0x51A2E0 (ui/scr_sed.cpp; 6 -> 14 over the pass, re-tuned at nearly every group),
+  0x501120 (ui/scr_multim.cpp, 29 -> 31), 0x4F1440 (8), new 0x41BC80 (app/basegame.cpp, 21).
+
+### Result
+
+| | before (c51fd9b1) | after (struct4 tip) |
+|---|---|---|
+| match.py | [6797/6797], 246 WIP | [6797/6797], 245 WIP, none worse (0x460D40 WIP -> MATCH; one duplicate MATCH marker of 0x4DF9A0's copy removed) |
+| check_calls | 6794 functions, 0 mismatches | 6794 functions, 0 mismatches |
+| build_matched | 383 TUs, 2426 stubs | 349 TUs, 2344 stubs |
+| TUs placed | 270 / 296 | 289 / 296 |
+| files spanning several TUs | 20 | 13 |
+| files out of address order | 63 | 3 (kept: order matches) |
+| class names defined in >1 file | 508 | 407 |
+| views (collect) / unmapped | 5596 / 2889 | 5536 / 2845 |
+| byte-offset casts / `*(int*)&` | 1100 / 145 | 1098 / 143 |
+| pointer casts outside `#define` | 12100 | 11969 |
+| pointer casts, measure.py token scan | 14294 | 18010 (macro bodies tu_move re-defines around each moved chunk: 2194 -> 6041) |
+| unit views left | 170 | 161 |
+| header disagreements info / low / medium | 1330 / 624 / 150 | 1307 / 621 / 142 |
+| placeholders field_XX / M_ / unnamed slots / pad_ | 660 / 808 / 520 / 691 | 659 / 801 / 521 / 690 |
+| void* params in header decls | 406 | 519 (the Win32 / CRT prototypes now in headers) |
+
+Casts: a handful of `(int)` / `(void*)` casts were added where int-holding code meets the unified Win32
+prototypes (tribe_panel_inven 7x `(int)DC_38`, tpanel, pnl_edit, tpanelsystem, Com_hand, tribe_screen_mp_setup)
+and more were removed with the views; net pointer casts outside macros -131.
+
+### Backed off
+
+- Folds Vt52DA70 (0x52DA70 moves 1 instruction), S57BAC0Obj (0x57FE10 moves 1), U403FC0 (WIP 0x404850 +1).
+- `g_object_manager_66db74` as one `RGE_Object_Manager*` (104 errors): the path helper's ctor views
+  (TObHelper / TObHelper_494320 / _494390 over Path_496480_Sys) and the scan hit array `g_66e380`
+  (S48BHit* / T621518Hit* / THit_488930* / void*) need folding first.
+
+### Left, and what needs a decision
+
+- g_game_6645c4's per-file spellings (g_app_6645c4, g_app5A2800_6645C4, g_O5AAD_6645C4, g_G7E60_6645C4,
+  g_tpnl_tim/inv_6645C4, ... and three differently typed g_game_6645c4 declarations: G403490*,
+  PGame_4A7720*, S4B69C0Game* (this one folded)) with ~250 view casts; other conflicting globals:
+  g_642f88, g_65e3c8, g_665660, g_6670ac, g_66fa50, g_66bda4, g_66c1b0, g_66e380, g_66f630, g_7407b0,
+  g_75fc5c, g_771604, g_772260/74, g_occ_grid_772278, g_player_7409ec (char* vs RGE_Player*),
+  g_world_7409f4, case-variant aliases (g_6645b4 / g_6645B4); sub_4378C0 has 8 prototype spellings
+  (557 uses). These are mechanical but each moves codegen somewhere; next pass.
+- 407 duplicated class names: 194 have no class mapping; of the mapped ones foldplan.py refuses most
+  (slot signatures that differ from the class, ctor/dtor views, views with a base class, members past the
+  class). The biggest pair (sim/C_vt627428.cpp <-> sim/tribe_building_object.cpp) goes with TU192 / TU195.
+- tu_move.py re-defines every active macro around each moved chunk; a dedup of identical macro bodies
+  would shrink merged files (not done: no codegen gain, risk of changing the preprocessor state).

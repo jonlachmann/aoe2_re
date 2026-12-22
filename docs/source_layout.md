@@ -750,3 +750,29 @@ order defines it and the mover writes no prototype for it); and 17 whose files d
   basegame, TU044, TU046 Com_hand, TU048, TU064, TU086, TU123, TU134, TU192 stat_obj, TU195, TU224,
   TU230, TU268, TU285, TU289 view, TU293, TU294. Merging them needs one type per global first (pass 4).
 
+
+## Applied (structure pass 4, 2026-12-22)
+
+**Placed: 289 of 296 TUs** (19 more than pass 3): TU040, TU044, TU046, TU048, TU064, TU086, TU094, TU117,
+TU123, TU127, TU134, TU139, TU224, TU268, TU285, TU289, TU294 as whole TUs; TU101 and TU293 with one
+function each left behind (`path_left`): 0x47FE40 stays in `ui/S47FE40.cpp` and 0x5DF040 in
+`engine-late/C_vt62D080.cpp`, because each is the first function its object compiles (an EH function
+compiled first gets its own epilogue / the operand order of the first-compiled body changes), which is
+evidence that an object starts there. Files spanning several TUs: 20 -> 13. Files whose MATCH/WIP functions
+are out of address order: 63 -> 3 (every other marked file was reassembled in address order by
+`tu_move.move(file, 0, ~0, [file])`).
+
+**Not moved (7):**
+- TU240 + TU247: 0x5876D0 needs an EH function compiled before it; TU241-246 (vtable classes) lie between
+  them, so they are not one object. The likeliest reading: the original object compiled an inline / COMDAT
+  EH function earlier than the first body we write. Left together in `sim/C_vt629EF4.cpp`.
+- TU129 and TU165: TU129's 0x4B28B0 is the first function of `ui/C_scr_game.cpp`; moving it out makes the
+  WIP 0x4D70C0 the first-compiled body and its operand order flips (8 -> 10 diffs; no SymPad at the top or
+  before the function recovers it). TU165's duplicate 0x4E6C10 / 0x4DF990 / 0x4E8560 copies are folded
+  into `TRIBE_Screen_Game`, so TU165 itself would merge once TU129 does.
+- TU192, TU195, TU230: the object-manager global still has per-file types (`RGE_Object_Manager*`, `T49B660*`,
+  `T48D550Map*`, ... and the path helper's ctor views); the merged objects do not compile.
+
+Order kept because it matches: `sim/tribe_action_unpack_attack.cpp` (0x54C040 before the EH ctor 0x54BF70),
+`crt/free_crt_s.cpp` (hand-written CRT stubs whose padding depends on their order), `lib/xaudio/xaudio.cpp`
+(library code with macro-written bodies).

@@ -6,15 +6,15 @@ Kinds: `float-vs-int`/`float-vs-ptr` = x87 float ops (or a %f conversion) on a f
 
 ## Summary
 
-**Authoritative headers**: 2113 disagreements in 46 classes (high/medium). By kind: beyond-sizeof (medium) 119, size-wider (medium) 34, sizeof (medium) 3, ptr-vs-int (low) 493, int-vs-ptr (low) 86, vptr-vs-int (low) 21, size-wider (low) 17, size-narrower (low) 7, in-pad (info) 1084, undeclared (info) 249
+**Authoritative headers**: 2070 disagreements in 46 classes (high/medium). By kind: beyond-sizeof (medium) 104, size-wider (medium) 35, sizeof (medium) 3, ptr-vs-int (low) 490, int-vs-ptr (low) 86, vptr-vs-int (low) 21, size-wider (low) 17, size-narrower (low) 7, in-pad (info) 1081, undeclared (info) 226
 
-**Merged views (layouts.json)**: 5456 disagreements in 90 classes (high/medium). By kind: float-vs-int (high) 24, vptr-vs-float (high) 3, int-vs-float (high) 2, ptr-vs-float (high) 1, beyond-sizeof (medium) 309, size-wider (medium) 25, ptr-vs-int (low) 181, int-vs-ptr (low) 34, vptr-vs-int (low) 32, size-wider (low) 24, size-narrower (low) 11, undeclared (info) 4810
+**Merged views (layouts.json)**: 5409 disagreements in 82 classes (high/medium). By kind: float-vs-int (high) 21, vptr-vs-float (high) 3, ptr-vs-float (high) 1, int-vs-float (high) 1, beyond-sizeof (medium) 282, size-wider (medium) 24, ptr-vs-int (low) 180, int-vs-ptr (low) 34, vptr-vs-int (low) 31, size-wider (low) 24, size-narrower (low) 11, undeclared (info) 4797
 
-Header fields the binary never touches (scalars <= 16 bytes, not pads): 40374 in 112 headers, 157 of them pointers (fine; the gate is the matcher).
+Header fields the binary never touches (scalars <= 16 bytes, not pads): 40380 in 114 headers, 158 of them pointers (fine; the gate is the matcher).
 
 ## Validation: the 41 fields fixed by the 2026-12-18 conflict pass
 
-Expected: the inference types them like the fixed source and raises no high/medium disagreement against the header now. **38/41 agree.**
+Expected: the inference types them like the fixed source and raises no high/medium disagreement against the header now. **36/41 agree.**
 
 | class | off | expected | inferred (conf) | ok | fix |
 |---|---|---|---|---|---|
@@ -31,8 +31,8 @@ Expected: the inference types them like the fixed source and raises no high/medi
 | TCommunications_Handler | 0x10F0 | float | float (0.85) | yes | 1a6b4816 |
 | TCommunications_Handler | 0x10F4 | float | float (0.85) | yes | 1a6b4816 |
 | TRIBE_Screen_Options | 0x834 | byte | u8? (0.18) | yes | 7043d6ef |
-| C_vt61D320 | 0x5C | float | float (0.95) | yes | aa663d2d |
-| C_vt61D320 | 0x60 | float | float (0.95) | yes | aa663d2d |
+| C_vt61D320 | 0x5C | float | u32? (0.3) | **no** | aa663d2d |
+| C_vt61D320 | 0x60 | float | u32? (0.3) | **no** | aa663d2d |
 | C_vt61D320 | 0x64 | float | float (0.95) | yes | aa663d2d |
 | TRIBE_Action_Convert | 0x2C | float | float (0.95) | yes | fccc2178 |
 | TacticalAIGroup | 0x194 | float | float (0.95) | yes | 4e1e5934 |
@@ -112,6 +112,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | TRIBE_Player | 0x8AC | int /4 (0.63) | class_count_8ac `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6CC |
 | medium | TRIBE_Player | 0x974 | int /4 (0.63) | type_count2_974 `short[750]` | lea 3, ld 1, other 1, alu 1 | 0x4AC4E0 0x4AC6E1 |
 | medium | TRIBE_Player | 0xF50 | int /4 (0.63) | class_count2_f50 `short[100]` | lea 3, other 1, alu 1 | 0x4AC4E0 0x4AC6F3 |
+| medium | T59C600Tech | 0x4 | int /4 (0.52) | count_04 `short` | movsx 40, fmt%d 1, st 1 | 0x58F260 0x58F28A |
 
 ## Headers: sizeof
 
@@ -127,8 +128,6 @@ Fields judged "header already right" by the same pass (must not come out high):
 |---|---|---|---|
 | C_cluster_47DA00 | 0x10 | - | 31 |
 | THotkeyTable | 0x2D0 | - | 16 |
-| C_cluster_522D20 | 0x3C | - | 8 |
-| C_cluster_4DF1A0 | 0x1168 | - | 8 |
 | C_cluster_4AD860 | 0x250 | - | 8 |
 | C_cluster_4BD5A0 | 0xFC | - | 6 |
 | TRIBE_Tech | 0xC | 0xC | 5 |
@@ -150,6 +149,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | RGE_Player | 0x102C | 0x102C | 1 |
 | C_cluster_4AC3E0 | 0xAC | - | 1 |
 | TRIBE_Main_View | 0x924 | - | 1 |
+| C_cluster_522D20 | 0x3C | - | 1 |
 | C_cluster_498F00 | 0x274 | - | 1 |
 | C_cluster_5CFC50 | 0xC | 0x38 | 1 |
 | C_cluster_42E2F0 | 0x12EC | - | 1 |
@@ -162,18 +162,18 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | C_vt62B024 | 0x0 | vptr /4 (0.95) | vtbl_0 `int` | vtbl 3 | 0x595E20 0x595E26 |
 | low | RGE_Color_Table | 0x0 | vptr /4 (0.95) | vptr_00 `int` | vtbl 4 | 0x4235C0 0x4235C6 |
 | low | RGE_Path_Finder | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2 | 0x4A8310 0x4A8310 |
-| low | RGE_RMM_Cliff_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C02F0 0x4C0314 |
-| low | RGE_RMM_Connection_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C9980 0x4C99A4 |
-| low | RGE_RMM_Elevation_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C25B0 0x4C25D4 |
-| low | RGE_RMM_Object_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C3B60 0x4C3B7E |
+| low | RGE_RMM_Cliff_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C02F0 0x4C0314 |
+| low | RGE_RMM_Connection_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C9980 0x4C99A4 |
+| low | RGE_RMM_Elevation_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C25B0 0x4C25D4 |
+| low | RGE_RMM_Object_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C3B60 0x4C3B7E |
 | low | RGE_RMM_Script_Module | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4C56B0 0x4C5796 |
-| low | RGE_RMM_Terrain_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4CAE20 0x4CAE44 |
+| low | RGE_RMM_Terrain_Generator | 0x0 | vptr /4 (0.95) | field_00 `int` | vtbl 17, ld 17, vtcall 16, lea 12, st-imm 2, st 2 | 0x4CAE20 0x4CAE44 |
 | low | TDebugLog | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 6 | 0x440B30 0x440B30 |
 | low | TRIBE_Command | 0x0 | vptr /4 (0.95) | vtable_00 `int` | ld 3, vtcall 3, vtbl 3 | 0x58AAA0 0x58AB1E |
 | low | TRIBE_RMM_Script_Module | 0x0 | vptr /4 (0.95) | field_00 `int` | ld 17, vtbl 17, vtcall 16, lea 12, st 2, st-imm 2 | 0x4C56B0 0x4C5796 |
 | low | TRIBE_Victory_Conditions | 0x0 | vptr /4 (0.95) | vtbl_0 `int` | vtbl 5 | 0x5C3090 0x5C30AE |
 | low | TacticalAIGroup | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 2, ld 2, st 1 | 0x56FAF0 0x56FAF0 |
-| low | TribeTacticalAIModule | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x573360 0x57337E |
+| low | TribeTacticalAIModule | 0x0 | vptr /4 (0.95) | vtbl_00 `int` | vtbl 46, lea 3, st 1, ld 1, vtcall 1 | 0x573360 0x57337E |
 | low | BuildAIModule | 0x160 | void* /4 (0.90) | list_f0.field_70 `int` | st-ptr 3, ld 1, deref 1, st 1 | 0x40B440 0x40B46E |
 | low | C_vt61F3CC | 0x44 | void* /4 (0.90) | left_border_44 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A0828 |
 | low | C_vt61F3CC | 0x48 | void* /4 (0.90) | top_border_48 `int` | deref 2, st0 2, st 1, ld 1 | 0x4A07E0 0x4A085A |
@@ -219,16 +219,16 @@ Fields judged "header already right" by the same pass (must not come out high):
 | low | RGE_View | 0x190 | C_cluster_522CD0* /4 (0.90) | clip_span_190 `int` | ld 4, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3B9F |
 | low | RGE_View | 0x194 | C_cluster_522CD0* /4 (0.90) | clip_span_194 `int` | ld 3, ecx 3, st 1, st0 1 | 0x5D3B30 0x5D3BB9 |
 
-(564 more in data/types/inferred.json `disagreements_*`)
+(561 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Headers: typed accesses with no declared field (top 60 by confidence)
 
 | sev | class | off | inferred (conf) | declared | evidence | example (fn, insn) |
 |---|---|---|---|---|---|---|
-| info | BuildAIModule | 0x0 | vptr /4 (0.95) | pad_00 `char[152]` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x40AAA0 0x40AABE |
-| info | C_diam_map | 0x0 | vptr /4 (0.95) | pad_000 `char[12]` | ld 543, vtcall 539, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| info | C_vt61D384 | 0x0 | vptr /4 (0.95) | pad_00 `char[240]` | vtbl 46, lea 3, ld 2, vtcall 2, st 1 | 0x40BCE0 0x40BCFD |
+| info | BuildAIModule | 0x0 | vptr /4 (0.95) | pad_00 `char[152]` | vtbl 46, lea 3, ld 1, vtcall 1, st 1 | 0x40AAA0 0x40AABE |
+| info | C_diam_map | 0x0 | vptr /4 (0.95) | pad_000 `char[12]` | ld 542, vtcall 538, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
+| info | C_vt61D384 | 0x0 | vptr /4 (0.95) | pad_00 `char[240]` | vtbl 46, lea 3, ld 1, vtcall 1, st 1 | 0x40BCE0 0x40BCFD |
 | info | C_vt61D4E4 | 0x0 | vptr /4 (0.95) | - | vtbl 6 | 0x40EAC0 0x40EADF |
 | info | C_vt61D524 | 0x0 | vptr /4 (0.95) | - | vtbl 6 | 0x410890 0x410890 |
 | info | C_vt61E8C0 | 0x0 | vptr /4 (0.95) | pad_0 `char[4308]` | vtbl 6 | 0x43E7B0 0x43E7B0 |
@@ -268,7 +268,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | C_vt62B224 | 0xB8 | float /4 (0.95) | - | st 5, lea 3, ld 1, x87 1 | 0x479350 0x47965A |
 | info | C_vt62B224 | 0xBC | float /4 (0.95) | - | st 5, lea 3, ld 1, x87 1 | 0x479350 0x47966A |
 | info | C_vt62B224 | 0xC0 | float /4 (0.95) | - | st 5, lea 3, x87 1 | 0x479350 0x479679 |
-| info | C_vt62B4E8 | 0x0 | vptr /4 (0.95) | - | vtbl 3, ld 1, vtcall 1 | 0x59BB70 0x59BB84 |
+| info | C_vt62B4E8 | 0x0 | vptr /4 (0.95) | - | vtbl 3 | 0x59BB70 0x59BB84 |
 | info | C_vt62C7CC | 0x13C | float /4 (0.95) | pad_11c `char[492]` | st-imm 2, x87 1, st 1 | 0x5D3B30 0x5D3B81 |
 | info | C_vt62C7CC | 0x140 | float /4 (0.95) | pad_11c `char[492]` | st-imm 2, x87 1, st 1 | 0x5D3B30 0x5D3B87 |
 | info | RGE_Active_Animated_Sprite | 0x0 | vptr /4 (0.95) | pad_00 `char[4]` | vtbl 6 | 0x41B240 0x41B240 |
@@ -287,7 +287,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | info | RGE_Combat_Object | 0xFC | float /4 (0.95) | pad_BC `char[96]` | x87 9, lea 5, st0 3, st 2, ld 1 | 0x48F190 0x48F1D7 |
 | info | RGE_Combat_Object | 0x100 | float /4 (0.95) | pad_BC `char[96]` | x87 9, st0 3, st 2, ld 1 | 0x48F190 0x48F1DC |
 
-(1273 more in data/types/inferred.json `disagreements_*`)
+(1247 more in data/types/inferred.json `disagreements_*`)
 
 
 ## Merged views: high/medium (top 120)
@@ -303,15 +303,12 @@ Fields judged "header already right" by the same pass (must not come out high):
 | high | RGE_Unit_Group | 0x6C | float /4 (0.95) | f_6c `int` | x87 4, st 1, st-arg 1, ld 1, st0 1 | 0x46A980 0x46A994 |
 | high | RGE_Unit_Group | 0x74 | float /4 (0.95) | f_74 `int` | st 1, x87 1, st-arg 1, st0 1 | 0x46AA20 0x46AA2E |
 | high | RGE_Unit_Group | 0x78 | float /4 (0.95) | f_78 `int` | st 1, x87 1, st-arg 1, ld 1, st0 1 | 0x46AA20 0x46AA34 |
-| high | RGE_Unit_Group | 0x100 | float /4 (0.95) | f_100 `int` | lea 5, x87 4, st0 2, ld 1 | 0x46E8B0 0x46EAB3 |
 | high | RGE_Unit_Group | 0x104 | float /4 (0.95) | f_104 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A789 |
 | high | RGE_Unit_Group | 0x108 | float /4 (0.95) | f_108 `int` | x87 4, st0 2, ld 1 | 0x46A700 0x46A78F |
 | high | TRIBE_Building_Object | 0x198 | float /4 (0.95) | f_198 `int` | x87 11, lea 4, st 3, st0 2, st-arg 1 | 0x533A00 0x533A0C |
-| high | TRIBE_Panel_Inven | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 543, vtcall 539, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
-| high | TRIBE_Panel_Inven | 0x100 | float /4 (0.95) | f_100 `int[7]` | x87 1, st0 1, st 1 | 0x5A6F90 0x5A7046 |
+| high | TRIBE_Panel_Inven | 0x0 | vptr /4 (0.95) | f_0 `float` | ld 542, vtcall 538, vtbl 142, lea 11, st0 1, st 1, st-arg 1 | 0x4A0460 0x4A04BB |
 | high | TRIBE_Player | 0x168 | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB59C |
 | high | TRIBE_Player | 0x16C | float /4 (0.95) | stance_D8 `int[92]` | lea 5, x87 4, ld 1, st-arg 1, st0 1 | 0x4AB560 0x4AB5AB |
-| high | RGE_Animated_Object | 0x2C | short /2 (0.85) | f_2c `float` | st 3, ld 2, movsx 2, lea 2 | 0x5276E0 0x527817 |
 | high | TRIBE_Player | 0x174 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7BF |
 | high | TRIBE_Player | 0x178 | float /4 (0.85) | stance_D8 `int[92]` | lea 2, x87 2 | 0x4AC4E0 0x4AC7CE |
 | high | TRIBE_Player | 0x17C | float /4 (0.85) | stance_D8 `int[92]` | x87 4, lea 2, st-arg 1, st0 1 | 0x4AC4E0 0x4AC7E0 |
@@ -323,7 +320,6 @@ Fields judged "header already right" by the same pass (must not come out high):
 | high | RGE_Animated_Object | 0xA8 | void* /4 (0.77) | f_a8 `float` | ld 1, deref 1 | 0x5276E0 0x527776 |
 | high | TRIBE_Panel_Inven | 0x2C | int /4 (0.70) | f_2c `float` | ld 18, st 8, alu 1 | 0x4A0630 0x4A067F |
 | high | C_cluster_4107F0 | 0x0 | vptr /4 (0.57) | id_0 `float` | vtbl 2 | 0x4107F0 0x41080E |
-| high | TCommunications_Handler | 0x34EC | float /4 (0.34) | f_26cc `char[8172]` | x87 1 | 0x432470 0x432872 |
 | medium | TRIBE_Panel_Button | 0x2D4 | void* /4 (0.90) | f_2d4 `unsigned char` | ld 7, deref 6, st 1, st-arg 1 | 0x5A5EF0 0x5A5F58 |
 | medium | C_diam_map | 0x134 | int /4 (0.85) | width_134 `short` | movsx 4, alu 3, ld 2, st-arg 1 | 0x4447D0 0x4447DD |
 | medium | TInputPanel | 0xFC | int /4 (0.85) | f_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4BD030 0x4BD1F6 |
@@ -333,7 +329,6 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | TTextPanel | 0xFC | int /4 (0.85) | lineCount_fc `short` | alu 9, movsx 8, ld 7, st0 1, st 1 | 0x4BD030 0x4BD1F6 |
 | medium | TTextPanel | 0x100 | int /4 (0.85) | topLine_100 `short` | alu 21, ld 11, st 6, movsx 5, st0 1 | 0x4BC260 0x4BC2D6 |
 | medium | TTextPanel | 0x104 | int /4 (0.85) | curLine_104 `short` | ld 23, st 19, alu 11, movsx 6, st0 3, test0 1 | 0x4B9F70 0x4B9FA1 |
-| medium | TribeTacticalAIModule | 0x2D0 | int /4 (0.85) | counts_2d0 `short[1]` | ld 2, fild 1 | 0x579AF0 0x57A3C0 |
 | medium | TRIBE_Master_Combat_Object | 0x198 | short /2 (0.75) | f_198 `char` | st 5, lea 3, ld 2, st-imm 1, fmtshort 1 | 0x5983B0 0x59845D |
 | medium | TRIBE_Tech | 0x8 | int /4 (0.75) | f_8 `unsigned char` | ld 18, lea 5, st0 4, st 3, fmt%d 2 | 0x4628C0 0x4628CE |
 | medium | RGE_Missile_Object | 0xC0 | int /4 (0.70) | f_c0 `unsigned char` | st 4, ld 3, lea 2, alu 1, st0 1, st-imm 1 | 0x5276E0 0x52776A |
@@ -346,7 +341,7 @@ Fields judged "header already right" by the same pass (must not come out high):
 | medium | TRIBE_Game | 0x1254 | int /4 (0.70) | f_1254 `unsigned char` | st 4, ld 2, lea 2, alu 1, other 1 | 0x5B0EC0 0x5B0F7A |
 | medium | C_cluster_483790 | 0x28 | void* /4 (0.63) | dir `unsigned char` | deref 31, ld 10, st 4, st0 1, st-arg 1 | 0x4834F0 0x483517 |
 | medium | TAIRuleEngine | 0x24 | C_global_6619B0* /4 (0.63) | idtabs_24 `int (*)[2]` | ld 4, deref 3, ecx 1 | 0x40E1C0 0x40E1DE |
-| medium | T102CPlayerTech | 0x4 | int /4 (0.52) | count_04 `short` | movsx 40, fmt%d 1, st 1 | 0x58F260 0x58F28A |
+| medium | T59C600Tech | 0x4 | int /4 (0.52) | count_04 `short` | movsx 40, fmt%d 1, st 1 | 0x58F260 0x58F28A |
 | medium | TRIBE_Tech | 0x10 | int /4 (0.52) | f_10 `unsigned char` | ld 8, st 3, lea 2, fmt%d 1 | 0x591C10 0x591C34 |
 | medium | TRIBE_Tech | 0x18 | int /4 (0.52) | f_18 `unsigned char` | ld 8, st 3, lea 2, fmt%d 1 | 0x591C10 0x591C37 |
 
