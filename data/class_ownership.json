@@ -5460,18 +5460,16 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
-    "Source/engine-late/C_vt62CEE8.cpp": 9,
+    "Source/engine-late/tribe_diamond_map.cpp": 10,
     "Source/gfx/diam_map.cpp": 5,
-    "Source/sim/C_diam_map.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 6,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62CEE8.cpp",
+    "Source/engine-late/tribe_diamond_map.cpp",
     "Source/gfx/diam_map.cpp",
-    "Source/sim/C_diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -5583,18 +5581,16 @@
    "primary_file": "Source/ui/tpanel.cpp",
    "owner_files": {
     "Source/app/rge_action_object.cpp": 9,
-    "Source/engine-late/C_vt62CEE8.cpp": 11,
+    "Source/engine-late/tribe_diamond_map.cpp": 12,
     "Source/gfx/diam_map.cpp": 9,
-    "Source/sim/C_diam_map.cpp": 1,
     "Source/sim/tu_5C3170.cpp": 1,
     "Source/ui/C_TRIBE_Screen_Options.cpp": 5,
     "Source/ui/tpanel.cpp": 35
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
-    "Source/engine-late/C_vt62CEE8.cpp",
+    "Source/engine-late/tribe_diamond_map.cpp",
     "Source/gfx/diam_map.cpp",
-    "Source/sim/C_diam_map.cpp",
     "Source/sim/tu_5C3170.cpp",
     "Source/ui/C_TRIBE_Screen_Options.cpp"
    ],
@@ -7332,8 +7328,8 @@
    "primary_file": "Source/ui/tu_4B9D20.cpp",
    "owner_files": {
     "Source/engine-late/C_view.cpp": 1,
-    "Source/engine-late/C_vt62CEE8.cpp": 1,
     "Source/engine-late/C_vt62D080.cpp": 1,
+    "Source/engine-late/tribe_diamond_map.cpp": 1,
     "Source/gfx/diam_map.cpp": 1,
     "Source/gfx/tribetechhelpscreen.cpp": 1,
     "Source/sim/tpnl_btn.cpp": 1,
@@ -7361,8 +7357,8 @@
    },
    "other_files": [
     "Source/engine-late/C_view.cpp",
-    "Source/engine-late/C_vt62CEE8.cpp",
     "Source/engine-late/C_vt62D080.cpp",
+    "Source/engine-late/tribe_diamond_map.cpp",
     "Source/gfx/diam_map.cpp",
     "Source/gfx/tribetechhelpscreen.cpp",
     "Source/sim/tpnl_btn.cpp",

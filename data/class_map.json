@@ -67146,7 +67146,7 @@
     "address": "0x5DE830",
     "name": "sub_5DE830",
     "state": "matched",
-    "file": "Source/sim/C_diam_map.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x4A0460",
@@ -67218,7 +67218,7 @@
     "address": "0x5DED00",
     "name": "sub_5DED00",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -67314,7 +67314,7 @@
     "address": "0x5DE850",
     "name": "sub_5DE850",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x4A1830",
@@ -67368,7 +67368,7 @@
     "address": "0x5DE8A0",
     "name": "sub_5DE8A0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x407C10",
@@ -67380,7 +67380,7 @@
     "address": "0x5DE970",
     "name": "sub_5DE970",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5C4B20",
@@ -67398,7 +67398,7 @@
     "address": "0x5DEB00",
     "name": "sub_5DEB00",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x407C10",
@@ -67410,7 +67410,7 @@
     "address": "0x5DE970",
     "name": "sub_5DE970",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5C4B90",
@@ -67548,19 +67548,19 @@
     "address": "0x5DED30",
     "name": "sub_5DED30",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DEDC0",
     "name": "sub_5DEDC0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DEE60",
     "name": "sub_5DEE60",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    }
   ],
   "extra_methods": []
@@ -69010,7 +69010,7 @@
     "address": "0x5DE830",
     "name": "sub_5DE830",
     "state": "matched",
-    "file": "Source/sim/C_diam_map.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x4A0460",
@@ -69082,7 +69082,7 @@
     "address": "0x5DED00",
     "name": "sub_5DED00",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -69178,7 +69178,7 @@
     "address": "0x5DE850",
     "name": "sub_5DE850",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x4A1830",
@@ -69232,7 +69232,7 @@
     "address": "0x5DE8A0",
     "name": "sub_5DE8A0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x407C10",
@@ -69244,13 +69244,13 @@
     "address": "0x5DE970",
     "name": "sub_5DE970",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DE9E0",
     "name": "sub_5DE9E0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x407C10",
@@ -69262,7 +69262,7 @@
     "address": "0x5DEB00",
     "name": "sub_5DEB00",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x407C10",
@@ -69274,13 +69274,13 @@
     "address": "0x5DE970",
     "name": "sub_5DE970",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DEB80",
     "name": "sub_5DEB80",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x407C10",
@@ -69412,19 +69412,19 @@
     "address": "0x5DED30",
     "name": "sub_5DED30",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DEDC0",
     "name": "sub_5DEDC0",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DEE60",
     "name": "sub_5DEE60",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    }
   ],
   "extra_methods": [
@@ -73766,7 +73766,7 @@
     "address": "0x5DE810",
     "name": "sub_5DE810",
     "state": "matched",
-    "file": "Source/engine-late/C_vt62CEE8.cpp"
+    "file": "Source/engine-late/tribe_diamond_map.cpp"
    },
    {
     "address": "0x5DEF00",

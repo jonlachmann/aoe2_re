@@ -16726,7 +16726,9 @@
    "0x5DED30",
    "0x5DEDC0",
    "0x5DEE60"
-  ]
+  ],
+  "path": "Source/engine-late/tribe_diamond_map.cpp",
+  "path_name": "inferred: core vt:0x62CEE8 TRIBE_Diamond_Map"
  },
  "TU293": {
   "kind": "game",

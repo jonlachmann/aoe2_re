@@ -10,7 +10,7 @@
 
 class C_diam_map__ {
 public:
-    virtual void slot_000();  // slot +0x000: sub_5DE830 [matched] — Source/sim/C_diam_map.cpp
+    virtual void slot_000();  // slot +0x000: sub_5DE830 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_001();  // slot +0x004: sub_4A0460 [matched] — Source/ui/tpanel.cpp
     virtual void slot_002();  // slot +0x008: sub_4A0750 [matched] — Source/ui/tpanel.cpp
     virtual void slot_003();  // slot +0x00C: sub_4A0630 [matched] — Source/ui/tpanel.cpp
@@ -22,7 +22,7 @@ public:
     virtual void slot_009();  // slot +0x024: sub_4A0920 [matched] — Source/ui/tpanel.cpp
     virtual void slot_010();  // slot +0x028: sub_4A0C10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_011();  // slot +0x02C: sub_4A0C60 [matched] — Source/ui/tpanel.cpp
-    virtual void slot_012();  // slot +0x030: sub_5DED00 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_012();  // slot +0x030: sub_5DED00 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_013();  // slot +0x034: sub_4A0AB0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_014();  // slot +0x038: sub_4A0B10 [matched] — Source/ui/tpanel.cpp
     virtual void slot_015();  // slot +0x03C: sub_4A0BB0 [matched] — Source/ui/tpanel.cpp
@@ -38,7 +38,7 @@ public:
     virtual void slot_025();  // slot +0x064: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_026();  // slot +0x068: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
     virtual void slot_027();  // slot +0x06C: sub_4364F0 [matched] — Source/ui/C_TRIBE_Screen_Options.cpp
-    virtual void slot_028();  // slot +0x070: sub_5DE850 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_028();  // slot +0x070: sub_5DE850 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_029();  // slot +0x074: sub_4A1830 [matched] — Source/ui/tpanel.cpp
     virtual void slot_030();  // slot +0x078: sub_4A19E0 [matched] — Source/ui/tpanel.cpp
     virtual void slot_031();  // slot +0x07C: sub_4A1AF0 [matched] — Source/ui/tpanel.cpp
@@ -47,15 +47,15 @@ public:
     virtual void slot_034();  // slot +0x088: sub_4A1600 [matched] — Source/ui/tpanel.cpp
     virtual void slot_035();  // slot +0x08C: sub_407C20 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_036();  // slot +0x090: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_037();  // slot +0x094: sub_5DE8A0 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_037();  // slot +0x094: sub_5DE8A0 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_038();  // slot +0x098: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_039();  // slot +0x09C: sub_5DE970 [matched] — Source/engine-late/C_vt62CEE8.cpp
-    virtual void slot_040();  // slot +0x0A0: sub_5DE9E0 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_039();  // slot +0x09C: sub_5DE970 [matched] — Source/engine-late/tribe_diamond_map.cpp
+    virtual void slot_040();  // slot +0x0A0: sub_5DE9E0 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_041();  // slot +0x0A4: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_042();  // slot +0x0A8: sub_5DEB00 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_042();  // slot +0x0A8: sub_5DEB00 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_043();  // slot +0x0AC: sub_407C10 [matched] — Source/app/rge_action_object.cpp
-    virtual void slot_044();  // slot +0x0B0: sub_5DE970 [matched] — Source/engine-late/C_vt62CEE8.cpp
-    virtual void slot_045();  // slot +0x0B4: sub_5DEB80 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_044();  // slot +0x0B0: sub_5DE970 [matched] — Source/engine-late/tribe_diamond_map.cpp
+    virtual void slot_045();  // slot +0x0B4: sub_5DEB80 [matched] — Source/engine-late/tribe_diamond_map.cpp
     virtual void slot_046();  // slot +0x0B8: sub_407C10 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_047();  // slot +0x0BC: sub_407C40 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_048();  // slot +0x0C0: sub_407C00 [matched] — Source/app/rge_action_object.cpp
@@ -77,8 +77,8 @@ public:
     virtual void slot_064();  // slot +0x100: sub_444F40 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_065();  // slot +0x104: sub_4450E0 [matched] — Source/gfx/diam_map.cpp
     virtual void slot_066();  // slot +0x108: sub_445270 [wip] — Source/gfx/diam_map.cpp
-    virtual void slot_067();  // slot +0x10C: sub_5DED30 [matched] — Source/engine-late/C_vt62CEE8.cpp
-    virtual void slot_068();  // slot +0x110: sub_5DEDC0 [matched] — Source/engine-late/C_vt62CEE8.cpp
-    virtual void slot_069();  // slot +0x114: sub_5DEE60 [matched] — Source/engine-late/C_vt62CEE8.cpp
+    virtual void slot_067();  // slot +0x10C: sub_5DED30 [matched] — Source/engine-late/tribe_diamond_map.cpp
+    virtual void slot_068();  // slot +0x110: sub_5DEDC0 [matched] — Source/engine-late/tribe_diamond_map.cpp
+    virtual void slot_069();  // slot +0x114: sub_5DEE60 [matched] — Source/engine-late/tribe_diamond_map.cpp
     void method_000();  // sub_5C3200 [matched]: same object, connected by this-edge call sites — Source/sim/tu_5C3170.cpp
 };
