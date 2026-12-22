@@ -33,47 +33,6 @@ extern void __cdecl sub_4378C0(int a1, int a2, int a3, ...);
 typedef void (__cdecl *Fn4378C0_3)(int a1, int a2, int a3);
 extern int g_652acc;
 
-#pragma intrinsic(strcpy)
-MATCH_FUNC(0x4647C0)
-RGE_Game_Info* RGE_Game_Info::Init_4647C0(char* name)
-{
-    int version;
-    count_4 = 0;
-    items_8 = 0;
-    count_c = 0;
-    tables_10 = 0;
-    next_id_118 = 0;
-    strcpy(name_14, name);
-    int fd = sub_4BE760(name, 0x8000);
-    if (fd > -1) {
-        sub_4BE980(fd, &version, 4);
-        if (version == g_652acc || version == g_652a64 || version == g_652a5c
-            || version == g_652a54) {
-            ((Fn4378C0_3)sub_4378C0)(g_comm_handler_664520->log_160c, 5, 0x652aa4);
-            sub_4BE980(fd, &next_id_118, 4);
-            sub_4BE980(fd, &index_0, 4);
-            sub_4BE980(fd, &count_4, 4);
-            int i = 0;
-            if (count_4 > 0) {
-                items_8 = (char**)sub_5F8FF0(count_4, 4);
-                for (; i < count_4; i++)
-                    items_8[i] = (char*)new TPlayerProfile(fd, tables_10, count_c, version);
-                sub_4378C0(g_comm_handler_664520->log_160c, 5, 0x652a84, i);
-                sub_4BE860(fd);
-            } else {
-                items_8 = 0;
-                sub_4BE860(fd);
-            }
-            return this;
-        }
-    }
-    index_0 = -1;
-    count_4 = 0;
-    items_8 = 0;
-    return this;
-}
-#pragma function(strcpy)
-
 // ---- RGE_Game_Info (profile list at app +0x1C): 0x464980..0x465070 ----
 // Records are TPlayerProfile (0x140 bytes), campaign files are 0x20c-byte objects
 // built by 0x422460 and released by the folded 0x462F00 body.
@@ -97,37 +56,6 @@ struct Find_464AF0 {
 };
 extern "C" int __cdecl _findfirst(const char* spec, Find_464AF0* fd);
 extern "C" int __cdecl _findnext(int h, Find_464AF0* fd);
-
-// 0x464980 — save the list (when it has a file name) and release the
-// campaign files and the records.
-MATCH_FUNC(0x464980)
-void RGE_Game_Info::Free_464980()
-{
-    if (name_14[0])
-        Save_464A30(name_14);
-    if (tables_10) {
-        for (int i = 0; i < count_c; i++) {
-            TCampaignProgress* p = (TCampaignProgress*)tables_10[i];
-            if (p) {
-                p->Free_462F00();
-                sub_5F90B0(p);
-            }
-        }
-        sub_5F90B0(tables_10);
-        tables_10 = 0;
-    }
-    if (items_8) {
-        for (int i = 0; i < count_4; i++) {
-            TPlayerProfile* p = (TPlayerProfile*)items_8[i];
-            if (p) {
-                p->Free_463D60();
-                sub_5F90B0(p);
-            }
-        }
-        sub_5F90B0(items_8);
-        items_8 = 0;
-    }
-}
 
 // 0x464A30 — write the list file: "1.04" tag, next id, selection, count and
 // every record (0x463DF0).
@@ -220,7 +148,6 @@ char RGE_Game_Info::Add_464CA0(char* name)
 }
 #pragma function(memcpy)
 
-
 MATCH_FUNC(0x464D70)
 char RGE_Game_Info::SetName_464D70(char* a1)
 {
@@ -241,7 +168,6 @@ bool RGE_Game_Info::Set_464D90(int value)
     index_0 = -1;
     return false;
 }
-
 
 MATCH_FUNC(0x464DB0)
 char RGE_Game_Info::SelectCampaign_464DB0(int a1)
@@ -342,7 +268,6 @@ void RGE_Game_Info::M_464FB0(int v)
 // "return this" getter: name_00 is at +0) and profile id (0x464290); both
 // bail out when the index is negative.
 
-
 MATCH_FUNC(0x464FD0)
 char* RGE_Game_Info::Other_464FD0()
 {
@@ -358,7 +283,6 @@ int RGE_Game_Info::ProfileId_464FF0()
         return -1;
     return ((TPlayerProfile*)items_8[index_0])->Get_464290();
 }
-
 
 MATCH_FUNC(0x465010)
 void RGE_Game_Info::CompleteScenario_465010()
@@ -428,7 +352,6 @@ void RGE_Game_Info::ReadSetup2_465120()
         return;
     ((TPlayerProfile*)items_8[index_0])->Other_4646D0();
 }
-
 
 // 0x465140 — apply the current record's game settings (0x464720); with no
 // record, apply a default 0x84-byte settings block through the game object

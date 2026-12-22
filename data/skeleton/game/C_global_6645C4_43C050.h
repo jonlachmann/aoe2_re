@@ -7,10 +7,10 @@
 class C_global_6645C4 {
 public:
     void method_000();  // sub_43C050 [matched] — Source/game/C_vt61E8A0.cpp
-    void method_001();  // sub_4645A0 [matched] — Source/gfx/T463320.cpp
-    void method_002();  // sub_464610 [matched] — Source/gfx/T463320.cpp
-    void method_003();  // sub_4646D0 [matched] — Source/gfx/T463320.cpp
-    void method_004();  // sub_464720 [matched] — Source/gfx/T463320.cpp
+    void method_001();  // sub_4645A0 [matched] — Source/gfx/tplayerprofile.cpp
+    void method_002();  // sub_464610 [matched] — Source/gfx/tplayerprofile.cpp
+    void method_003();  // sub_4646D0 [matched] — Source/gfx/tplayerprofile.cpp
+    void method_004();  // sub_464720 [matched] — Source/gfx/tplayerprofile.cpp
     void method_005();  // sub_472EF0 [matched] — Source/game/C_global_6645C4.cpp
     void method_006();  // sub_4730D0 [matched] — Source/game/C_global_6645C4.cpp
     void method_007();  // sub_473110 [matched] — Source/game/C_global_6645C4.cpp

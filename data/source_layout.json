@@ -4472,7 +4472,9 @@
    "0x464720",
    "0x4647C0",
    "0x464980"
-  ]
+  ],
+  "path": "Source/gfx/tplayerprofile.cpp",
+  "path_name": "inferred: 20 of its 22 functions are TPlayerProfile methods (no name string)"
  },
  "TU085": {
   "kind": "game",
