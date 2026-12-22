@@ -213,7 +213,9 @@ void T6296A0List::Line_550B60(T550B60Obj* o, int x0, int y0, int x1, int y1, int
 
 // 2026-12-21 wave 6 (66 -> 4): the inner bounds test reads f308 through an inline accessor (B5's accx5
 // this-member mode, second of two sites; f30c too: 66). Left: two frame slots swapped ([esp+0x24]/[0x30]).
-WIP_FUNC(0x550C70)
+// 2026-12-22 wave 9 (4 -> MATCH): the type test wraps the rest of the loop body (`if (type matches) {..}`
+// instead of `if (!match) continue;`, B8's cwgreedy): the slot tie of this/obj follows the block walk.
+MATCH_FUNC(0x550C70)
 T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a5)
 {
 #ifndef MATCHED_NATIVE
@@ -244,41 +246,41 @@ T5502B0Node* T6296A0List::M_550C70(T5502B0Node* u, int a2, int a3, int a4, int a
         for (T5502B0Node* n = sentinel_f4.next_6c; n != &sentinel_f4; n = n->next_6c) {
             if (!n)
                 break;
-            if (n->Type_48F970() != u->Type_48F970() && n->Type_48F970() != -1)
-                continue;
-            if (n->X_40A110() != u->X_40A110())
-                continue;
-            if (n->Y_40A120() != u->Y_40A120())
-                continue;
-            if (n->M_40B630() == 1)
-                continue;
-            if (n->M_40A310() == 1)
-                continue;
-            int x0 = (int)(n->X_40A0E0() - n->X_40A110());
-            int y0 = (int)(n->Y_40A0F0() - n->Y_40A120());
-            int x1 = (int)n->X_40A110() + x0;
-            int y1 = (int)n->Y_40A120() + y0;
-            if (x0 < 0 || y0 < 0 || x1 >= W_550C70(this) || y1 >= f30c)
-                continue;
-            for (int x = x0; x < x1; x++) {
-                for (int y = y0; y < y1; y++) {
-                    if (zone && zone->Sound_52BDB0(x, y) != z)
-                        goto next;
-                    if (!obj->CanPlace_134((float)x + 0.5f, (float)y + 0.5f))
-                        goto next;
+            if (n->Type_48F970() == u->Type_48F970() || n->Type_48F970() == -1) {
+                if (n->X_40A110() != u->X_40A110())
+                    continue;
+                if (n->Y_40A120() != u->Y_40A120())
+                    continue;
+                if (n->M_40B630() == 1)
+                    continue;
+                if (n->M_40A310() == 1)
+                    continue;
+                int x0 = (int)(n->X_40A0E0() - n->X_40A110());
+                int y0 = (int)(n->Y_40A0F0() - n->Y_40A120());
+                int x1 = (int)n->X_40A110() + x0;
+                int y1 = (int)n->Y_40A120() + y0;
+                if (x0 < 0 || y0 < 0 || x1 >= W_550C70(this) || y1 >= f30c)
+                    continue;
+                for (int x = x0; x < x1; x++) {
+                    for (int y = y0; y < y1; y++) {
+                        if (zone && zone->Sound_52BDB0(x, y) != z)
+                            goto next;
+                        if (!obj->CanPlace_134((float)x + 0.5f, (float)y + 0.5f))
+                            goto next;
+                    }
                 }
+                {
+                    T550C70Item* c = new T550C70Item(n);
+                    c->next_6c = &tmp;
+                    c->prev_70 = tmp.prev_70;
+                    tmp.prev_70->next_6c = c;
+                    tmp.prev_70 = c;
+                    count++;
+                    if (best == -1 || best > n->M_40B640())
+                        best = n->M_40B640();
+                }
+            next:;
             }
-            {
-                T550C70Item* c = new T550C70Item(n);
-                c->next_6c = &tmp;
-                c->prev_70 = tmp.prev_70;
-                tmp.prev_70->next_6c = c;
-                tmp.prev_70 = c;
-                count++;
-                if (best == -1 || best > n->M_40B640())
-                    best = n->M_40B640();
-            }
-        next:;
         }
         if (best >= 2 || best == -1) {
             T5502B0Node* r = ((T550C70Info*)ai_314->info_1658)->Place_561340(u, a2, -1, 0, 0, -1, -1, -1, -1, a3, a4);
