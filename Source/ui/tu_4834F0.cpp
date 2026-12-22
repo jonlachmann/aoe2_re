@@ -718,6 +718,7 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // wave 7 2026-12-22 (33 -> 27, D6 unnamex): x0, x1 and y1 un-named (the bounds written in the loop
 // tests). Left: the entry registers (this/x in edx/eax vs eax/edx), the original's `size + y0` temp
 // spilled into the level slot before `lea ebx,[ecx-1]`; a `j = size + y0` first def: 33/34.
+// Then `maxd = (float)(maxd + 0.5f)` for `maxd += 0.5f` (E6 compound.py): 27 -> 25 (px/py too: 25).
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
@@ -725,7 +726,7 @@ char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float p
     if ((minXb >> level) > x || (minYb >> level) > y
         || (maxXb >> level) < x || (maxYb >> level) < y)
         return 0;
-    maxd += 0.5f;
+    maxd = (float)(maxd + 0.5f);
     px -= 0.5f;
     py -= 0.5f;
     int size = 1 << level;
