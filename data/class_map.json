@@ -27274,7 +27274,7 @@
     "address": "0x4D6A50",
     "name": "sub_4D6A50",
     "state": "matched",
-    "file": "Source/ui/C_pnl_lst.cpp",
+    "file": "Source/ui/scr_cred.cpp",
     "evidence": "same object, connected by this-edge call sites"
    },
    {
@@ -34593,7 +34593,7 @@
     "address": "0x4D6A20",
     "name": "sub_4D6A20",
     "state": "matched",
-    "file": "Source/ui/C_scr_cred.cpp"
+    "file": "Source/ui/scr_cred.cpp"
    },
    {
     "address": "0x4A0460",
@@ -34665,7 +34665,7 @@
     "address": "0x4D6B20",
     "name": "scr_cred::draw",
     "state": "matched",
-    "file": "Source/ui/C_scr_cred.cpp"
+    "file": "Source/ui/scr_cred.cpp"
    },
    {
     "address": "0x4A0AB0",
@@ -34707,7 +34707,7 @@
     "address": "0x4D6A90",
     "name": "sub_4D6A90",
     "state": "matched",
-    "file": "Source/ui/C_scr_cred.cpp"
+    "file": "Source/ui/scr_cred.cpp"
    },
    {
     "address": "0x4A11F0",
@@ -35033,7 +35033,7 @@
     "address": "0x4D6A40",
     "name": "sub_4D6A40",
     "state": "matched",
-    "file": "Source/ui/C_scr_cred.cpp",
+    "file": "Source/ui/scr_cred.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -73700,7 +73700,7 @@
     "address": "0x4D6930",
     "name": "sub_4D6930",
     "state": "matched",
-    "file": "Source/ui/C_scr_cred.cpp"
+    "file": "Source/ui/scr_cred.cpp"
    },
    {
     "address": "0x5A5C50",

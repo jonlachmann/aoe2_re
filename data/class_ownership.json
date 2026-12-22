@@ -2241,9 +2241,10 @@
     "Source/ui/C_TribePopUpHelp.cpp": 2,
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_inp.cpp": 12,
-    "Source/ui/C_pnl_lst.cpp": 26,
+    "Source/ui/C_pnl_lst.cpp": 25,
     "Source/ui/C_pnl_scbr.cpp": 1,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_vt621F6C.cpp": 2,
+    "Source/ui/scr_cred.cpp": 1
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -2253,7 +2254,8 @@
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -2934,8 +2936,8 @@
     "Source/ui/C_pnl_btn.cpp": 1,
     "Source/ui/C_pnl_inp.cpp": 16,
     "Source/ui/C_pnl_lst.cpp": 2,
-    "Source/ui/C_scr_cred.cpp": 4,
-    "Source/ui/C_vt621F6C.cpp": 2
+    "Source/ui/C_vt621F6C.cpp": 2,
+    "Source/ui/scr_cred.cpp": 4
    },
    "other_files": [
     "Source/app/rge_action_object.cpp",
@@ -2943,8 +2945,8 @@
     "Source/ui/C_pnl_btn.cpp",
     "Source/ui/C_pnl_inp.cpp",
     "Source/ui/C_pnl_lst.cpp",
-    "Source/ui/C_scr_cred.cpp",
-    "Source/ui/C_vt621F6C.cpp"
+    "Source/ui/C_vt621F6C.cpp",
+    "Source/ui/scr_cred.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -7412,9 +7414,9 @@
     "Source/ui/C_pnl_msg.cpp": 1,
     "Source/ui/C_pnl_pic.cpp": 1,
     "Source/ui/C_pnl_scbr.cpp": 1,
-    "Source/ui/C_scr_cred.cpp": 1,
     "Source/ui/C_vt621F6C.cpp": 2,
     "Source/ui/C_vt6230B0.cpp": 1,
+    "Source/ui/scr_cred.cpp": 1,
     "Source/ui/tu_4CC540.cpp": 1
    },
    "other_files": [
@@ -7437,9 +7439,9 @@
     "Source/ui/C_pnl_msg.cpp",
     "Source/ui/C_pnl_pic.cpp",
     "Source/ui/C_pnl_scbr.cpp",
-    "Source/ui/C_scr_cred.cpp",
     "Source/ui/C_vt621F6C.cpp",
     "Source/ui/C_vt6230B0.cpp",
+    "Source/ui/scr_cred.cpp",
     "Source/ui/tu_4CC540.cpp"
    ],
    "staged_files": [],

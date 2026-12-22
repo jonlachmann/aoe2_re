@@ -170,7 +170,6 @@ S488310* S488310::Init_488310(int a, int b, int c)
 
 #include "ui/C_cluster_49F630.hpp"
 
-
 #include "ui/S4ACC84.hpp"
 #include "ui/C_pnl_btn.hpp"
 
@@ -317,10 +316,8 @@ int T49AD80List::Collect_49AEB0(int id, int type, int player, int x0, int y0, in
 // 0x4B27DF is not a function: the catalog entry is the `if (f8) f8->V53(0,0)`
 // tail of the matched 0x4B27C0 (C_pnl_lst.cpp), so it has no entry here.
 
-
 #include "ui/S498DC0.hpp"
 extern "C" __declspec(dllimport) int __stdcall mciSendCommandA(int a1, unsigned int a2, unsigned int a3, int a4);
-
 
 // 0x499BC0 — *dst = a + b in a fresh calloc'd buffer (zero-terminated by
 // the calloc); the old *dst is freed.
@@ -386,7 +383,6 @@ void __stdcall Destroy_4A2120_4A2120(void** slot)
 
 #include "sim/C_vt62C1E0.hpp"   // game object g_game_6645c4
 
-
 // 0x473BF0 — tear down the singleton at 0x66DB6C: when it is present, hand it
 // to the stdcall destructor through the import slot at 0x61C168 and clear the
 // global so a second call is a no-op.
@@ -401,7 +397,6 @@ void sub_473BF0()
         g_66db6c = 0;
     }
 }
-
 
 // 0x473AE0 — LoadStringA-backed string fetch through the shared 0x66DB6C
 // buffer (grown to max(2*len, 0x1060) via GlobalFree/GlobalAlloc), copy into
@@ -470,7 +465,6 @@ int __stdcall sub_473AE0(int a1, int a2, char* a3, int a4)
 #include "sim/C_vt62C1E0.hpp"
 #include "ui/C_pnl_pic.hpp"
 
-
 // 0x4D6D40 / 0x4D6E50 — the incremental form of the timed palette fade
 // 0x422FF0: 0x4D6D40 latches the arguments in globals and snapshots the start
 // palette, 0x4D6E50 blends one frame (returns 1 once it clamped to 100 / 0).
@@ -496,120 +490,4 @@ extern int g_73fe5c;                  // start time
 extern float g_73fe54;                // duration squared
 extern int g_73fe50;                  // percent
 
-MATCH_FUNC(0x4D6D40)
-void __cdecl FadeStart_4D6D40(S4D6D40Area* area, int target, float duration, char fade_in,
-                              PaletteEntry* src, int a5, int a6)
-{
-    int i;
-
-    g_740668 = area;
-    g_740664 = target;
-    g_73fe58 = duration;
-    g_740660 = fade_in;
-    g_73fe4c = a5;
-    g_73fe48 = a6;
-    for (i = 0; i < 256; i++)
-    {
-        g_740260[i].peRed = 0;
-        g_73fe60[i].peRed = 0;
-        g_740260[i].peBlue = 0;
-        g_73fe60[i].peBlue = 0;
-        g_740260[i].peGreen = 0;
-        g_73fe60[i].peGreen = 0;
-        g_740260[i].peFlags = 0;
-        g_73fe60[i].peFlags = 0;
-    }
-    if (src == 0)
-    {
-        area->CopyPalette_461C70(g_740260);
-    }
-    else
-    {
-        for (i = 0; i < 256; i++)
-        {
-            g_740260[i].peRed = src[i].peRed;
-            g_740260[i].peBlue = src[i].peBlue;
-            g_740260[i].peGreen = src[i].peGreen;
-            g_740260[i].peFlags = src[i].peFlags;
-        }
-    }
-    g_73fe5c = timeGetTime();
-    g_73fe54 = g_73fe58 * g_73fe58;
-    g_73fe50 = g_740660 == 1 ? 0 : 100;
-}
-
-MATCH_FUNC(0x4D6E50)
-int __cdecl FadeStep_4D6E50()
-{
-    unsigned char done = 0;
-    float t;
-
-    if (g_740660 == 1)
-    {
-        t = (float)(int)(timeGetTime() - g_73fe5c) * 0.001f;
-        if (g_73fe58 <= 0.0 || t > g_73fe58 || t < 0.0f ||
-            (g_73fe50 = (int)(t * t / g_73fe54 * 100.0f)) >= 100)
-        {
-            g_73fe50 = 100;
-            done = 1;
-        }
-    }
-    else
-    {
-        t = g_73fe58 - (float)(int)(timeGetTime() - g_73fe5c) * 0.001f;
-        if (g_73fe58 <= 0.0 || t > g_73fe58 || t < 0.0f ||
-            (g_73fe50 = (int)(t * t / g_73fe54 * 100.0f)) <= 0)
-        {
-            g_73fe50 = 0;
-            done = 1;
-        }
-    }
-    Blend_422E20(g_740260, g_73fe60, g_740664, g_73fe50, g_73fe4c, g_73fe48);
-    g_740668->SetPalette_461CA0(g_73fe60);
-    return done;
-}
 #endif
-
-// 0x4D6FC0 — the text / shadow colour pair of colour selector `v` (white
-// otherwise).
-MATCH_FUNC(0x4D6FC0)
-extern "C" void __cdecl sub_4D6FC0(int v, int* color, int* shade)
-{
-    switch (v)
-    {
-    case 0:
-        *color = 0xff0000;
-        *shade = 0;
-        return;
-    case 1:
-        *color = 0xff;
-        *shade = 0;
-        return;
-    case 2:
-        *color = 0xff00;
-        *shade = 0;
-        return;
-    case 3:
-        *color = 0xffff;
-        *shade = 0;
-        return;
-    case 4:
-        *color = 0xffff00;
-        *shade = 0;
-        return;
-    case 5:
-        *color = 0xff00ff;
-        *shade = 0;
-        return;
-    case 6:
-        *color = 0xdfdfdf;
-        *shade = 0;
-        return;
-    case 7:
-        *color = 0x182ff;
-        *shade = 0;
-        return;
-    }
-    *color = 0xffffff;
-    *shade = 0;
-}

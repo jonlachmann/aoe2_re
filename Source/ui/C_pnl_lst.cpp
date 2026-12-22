@@ -1002,7 +1002,6 @@ public:
     int field_174;
 };
 
-
 MATCH_FUNC(0x4B27F0)
 void TDropDownPanel::M_4B27F0(int v)
 {
@@ -1638,7 +1637,6 @@ void TListPanel::SetFrame_4BBBD0(int a1, unsigned char a2)
     SetRedraw_20(1);
 }
 
-
 MATCH_FUNC(0x4B6860)
 void TListPanel::SetSeparator_4B6860(int a, unsigned char b)
 {
@@ -2244,19 +2242,6 @@ S4BD7C0* S4BD7C0::Init_4BD7C0(int a, int b, int c)
     field_4 = b;
     field_8 = c;
     return this;
-}
-
-// 0x4D6A50 — text setter: run 0x4BA5C0 with the incoming string and a zero
-// index, then clear the +0x1B0 interval, +0x1AC stamp and +0x1A8 gate in that
-// descending order and return 0x4BA5C0's result. One stack argument (`ret 4`).
-MATCH_FUNC(0x4D6A50)
-int TListPanel::SetTextResetTimer_4D6A50(int a1)
-{
-    int result = SetTextLines_4BA5C0(a1, 0);
-    tickInterval_1b0 = 0;
-    lastTick_1ac = 0;
-    timerGate_1a8 = 0;
-    return result;
 }
 
 // 0x4BCF50 — find the +0xF8 node whose dword key at +8 equals a2. Each miss

@@ -9147,7 +9147,9 @@
    "0x4D6D40",
    "0x4D6E50",
    "0x4D6FC0"
-  ]
+  ],
+  "path": "Source/ui/scr_cred.cpp",
+  "path_name": "stem"
  },
  "TU165": {
   "kind": "game",
