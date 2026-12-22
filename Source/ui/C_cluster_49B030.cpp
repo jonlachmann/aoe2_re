@@ -1373,31 +1373,41 @@ struct S49D460Pt {
 // Sedgewick ccw: +1 counter-clockwise, -1 clockwise, collinear cases by
 // projection. The same body exists as an inline copy (CcwInline) that VC6
 // expanded at the first two sites of Hit_49D7E0.
-#define S49D460_CCW_BODY \
-{ \
-    float dx1 = p1.x - p0.x; \
-    float dy1 = p1.y - p0.y; \
-    float dx2 = p2.x - p0.x; \
-    float dy2 = p2.y - p0.y; \
-    if (dx1 * dy2 > dy1 * dx2) \
-        return 1; \
-    if (dx1 * dy2 < dy1 * dx2) \
-        return -1; \
-    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f) \
-        return -1; \
-    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2) \
-        return 1; \
-    return 0; \
+int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2);
+inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
+{
+    float dx1 = p1.x - p0.x;
+    float dy1 = p1.y - p0.y;
+    float dx2 = p2.x - p0.x;
+    float dy2 = p2.y - p0.y;
+    if (dx1 * dy2 > dy1 * dx2)
+        return 1;
+    if (dx1 * dy2 < dy1 * dx2)
+        return -1;
+    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f)
+        return -1;
+    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2)
+        return 1;
+    return 0;
 }
 
 MATCH_FUNC(0x49D690)
 int Ccw_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
-S49D460_CCW_BODY
-
-inline int CcwInline_49D690(S49D460Pt p0, S49D460Pt p1, S49D460Pt p2)
-S49D460_CCW_BODY
-
-#undef S49D460_CCW_BODY
+{
+    float dx1 = p1.x - p0.x;
+    float dy1 = p1.y - p0.y;
+    float dx2 = p2.x - p0.x;
+    float dy2 = p2.y - p0.y;
+    if (dx1 * dy2 > dy1 * dx2)
+        return 1;
+    if (dx1 * dy2 < dy1 * dx2)
+        return -1;
+    if (dx1 * dx2 < 0.0f || dy1 * dy2 < 0.0f)
+        return -1;
+    if (dx1 * dx1 + dy1 * dy1 < dx2 * dx2 + dy2 * dy2)
+        return 1;
+    return 0;
+}
 
 // 0x49D770 — append (node, id, point) to the hit list while there is room.
 MATCH_FUNC(0x49D770)
