@@ -144,7 +144,7 @@ void sub_45A5E0();  // size 132, calls 2, matched, module gfx
 void sub_45A670();  // size 425, calls 9, matched, module gfx
 void sub_45A820();  // size 744, calls 8, matched, module gfx
 void sub_45AB10();  // size 51, calls 0, matched, module gfx
-void sub_45ABD0();  // size 501, calls 1, wip, module gfx
+void sub_45ABD0();  // size 501, calls 1, matched, module gfx
 void sub_45AE80();  // size 97, calls 0, matched, module gfx
 void sub_45AEF0();  // size 36, calls 0, matched, module gfx
 void sub_45AF20();  // size 32, calls 0, matched, module gfx

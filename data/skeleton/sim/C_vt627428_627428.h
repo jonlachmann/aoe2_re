@@ -236,7 +236,7 @@ public:
     virtual void slot_224();  // slot +0x380: sub_52DB00 [matched] — Source/sim/tribe_building_object.cpp
     virtual void slot_225();  // slot +0x384: sub_52D2E0 [matched] — Source/sim/tribe_building_object.cpp
     void method_000();  // sub_52C190 [matched]: same object, connected by this-edge call sites — Source/sim/stat_obj.cpp
-    void method_001();  // sub_52F320 [wip]: same object, connected by this-edge call sites — Source/sim/tribe_building_object.cpp
+    void method_001();  // sub_52F320 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_building_object.cpp
     void method_002();  // sub_532C60 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_building_object.cpp
     void method_003();  // sub_52CF70 [matched]: same object, connected by this-edge call sites — Source/sim/tribe_building_object.cpp
 };

@@ -22,8 +22,8 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 ## Reconstruction state
 | State | Functions |
 |---|---|
-| matched | 6798 |
-| wip | 236 |
+| matched | 6806 |
+| wip | 228 |
 | verified | 0 |
 | lifted | 487 |
 
@@ -40,7 +40,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x61CB58` | `C_vt61CB58` | 24 | 0 | — | 24 | 0 |
 | `0x61CC40` | `C_vt61CC40` | 24 | 1 | — | 25 | 0 |
 | `0x61CD2C` | `C_vt61CD2C` | 24 | 1 | — | 25 | 0 |
-| `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 198 | 7 |
+| `0x61CE24` | `C_vt61CE24` | 204 | 1 | — | 199 | 6 |
 | `0x61D1D8` | `C_vt61D1D8` | 25 | 0 | — | 25 | 0 |
 | `0x61D2C0` | `C_vt61D2C0` | 24 | 0 | — | 24 | 0 |
 | `0x61D320` | `C_vt61D320` | 1 | 1 | — | 2 | 0 |
@@ -103,7 +103,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x6213C0` | `C_vt6213C0` | 15 | 2 | — | 16 | 1 |
 | `0x621518` | `C_vt621518` | 214 | 0 | — | 208 | 6 |
 | `0x6218FC` | `C_vt6218FC` | 42 | 1 | — | 43 | 0 |
-| `0x621A28` | `C_vt621A28` | 194 | 0 | — | 187 | 7 |
+| `0x621A28` | `C_vt621A28` | 194 | 0 | — | 188 | 6 |
 | `0x621E20` | `C_vt621E20` | 6 | 1 | — | 7 | 0 |
 | `0x621EC8` | `C_vt621EC8` | 1 | 0 | — | 1 | 0 |
 | `0x621ECC` | `C_vt621ECC` | 1 | 0 | — | 1 | 0 |
@@ -169,7 +169,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x626B28` | `C_scr_vc` | 87 | 1 | panel_ez, scr_vc | 86 | 2 |
 | `0x626E04` | `C_tpnl_obj` | 64 | 0 | tpnl_obj | 61 | 3 |
 | `0x627094` | `C_vt627094` | 186 | 0 | — | 184 | 2 |
-| `0x627428` | `C_vt627428` | 226 | 4 | — | 222 | 8 |
+| `0x627428` | `C_vt627428` | 226 | 4 | — | 223 | 7 |
 | `0x627844` | `C_vt627844` | 223 | 0 | — | 215 | 8 |
 | `0x627D48` | `C_vt627D48` | 1 | 1 | — | 2 | 0 |
 | `0x627D4C` | `C_vt627D4C` | 186 | 0 | — | 184 | 2 |
@@ -235,7 +235,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `0x62B750` | `C_vt62B750` | 101 | 1 | — | 101 | 1 |
 | `0x62B970` | `C_tpnl_btn` | 63 | 0 | tpnl_btn, tpnl_inv | 62 | 1 |
 | `0x62BAEC` | `C_tpnl_inv` | 61 | 1 | tpnl_inv | 60 | 2 |
-| `0x62BC64` | `C_tpnl_obj` | 63 | 3 | tpnl_obj | 60 | 6 |
+| `0x62BC64` | `C_tpnl_obj` | 63 | 3 | tpnl_obj | 61 | 5 |
 | `0x62BD70` | `C_tpnl_per` | 61 | 1 | tpnl_per | 60 | 2 |
 | `0x62BEF0` | `C_tpnl_tim` | 61 | 1 | tpnl_tim | 60 | 2 |
 | `0x62C064` | `C_vt62C064` | 62 | 1 | — | 61 | 2 |
@@ -336,7 +336,7 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | `C_cluster_468560` | this-edge component with no rooted object identity | 2 | 1 | 1 |
 | `C_cluster_469D80` | this-edge component with no rooted object identity | 2 | 2 | 0 |
 | `C_cluster_46A700` | this-edge component with no rooted object identity | 2 | 2 | 0 |
-| `C_cluster_46AED0` | this-edge component with no rooted object identity | 4 | 3 | 1 |
+| `C_cluster_46AED0` | this-edge component with no rooted object identity | 4 | 4 | 0 |
 | `C_cluster_46BE70` | this-edge component with no rooted object identity | 7 | 7 | 0 |
 | `C_cluster_46BF90` | this-edge component with no rooted object identity | 14 | 14 | 0 |
 | `C_cluster_46E2D0` | this-edge component with no rooted object identity | 2 | 2 | 0 |
@@ -600,10 +600,10 @@ Regenerate when a vtable or name is recovered. Machine-readable forms:
 | crt | 541 | 55 | 0 | 486 |
 | engine-late | 282 | 275 | 7 | 0 |
 | game | 424 | 415 | 9 | 0 |
-| gfx | 380 | 366 | 14 | 0 |
+| gfx | 380 | 367 | 13 | 0 |
 | runtime-data | 20 | 20 | 0 | 0 |
-| sim | 1211 | 1166 | 45 | 0 |
-| ui | 1160 | 1120 | 40 | 0 |
+| sim | 1211 | 1167 | 44 | 0 |
+| ui | 1160 | 1122 | 38 | 0 |
 | xaudio | 138 | 126 | 12 | 0 |
 
 ## Skeleton tree

@@ -23,7 +23,7 @@ public:
     virtual void slot_011();  // slot +0x02C: sub_407FB0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_012();  // slot +0x030: sub_407FD0 [matched] — Source/app/rge_action_object.cpp
     virtual void slot_013();  // slot +0x034: sub_529DB0 [matched] — Source/sim/stat_obj.cpp
-    virtual void slot_014();  // slot +0x038: sub_48CF00 [wip] — Source/app/rge_moving_object.cpp
+    virtual void slot_014();  // slot +0x038: sub_48CF00 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_015();  // slot +0x03C: sub_48D400 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_016();  // slot +0x040: sub_48CAE0 [matched] — Source/app/rge_moving_object.cpp
     virtual void slot_017();  // slot +0x044: sub_52A410 [matched] — Source/sim/stat_obj.cpp

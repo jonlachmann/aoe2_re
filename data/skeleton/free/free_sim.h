@@ -963,7 +963,7 @@ void sub_5AE4D0();  // size 40, calls 0, matched, module sim
 void sub_5AE500();  // size 23, calls 0, matched, module sim
 void tpnl_tml::draw_border();  // size 453, calls 6, matched, module sim
 void tpnl_tml::draw_axis();  // size 811, calls 8, matched, module sim
-void tpnl_tml::draw_background();  // size 393, calls 4, wip, module sim
+void tpnl_tml::draw_background();  // size 393, calls 4, matched, module sim
 void sub_5AEC30();  // size 277, calls 5, matched, module sim
 void sub_5AED50();  // size 13, calls 0, matched, module sim
 void sub_5AED60();  // size 13, calls 0, matched, module sim

@@ -8,24 +8,6 @@
   "diff": 98,
   "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
  },
- "0x49ADD0": {
-  "file": "Source/ui/tu_49AD80.cpp",
-  "parked": "2026-12-15",
-  "attempts": "~50 turns + wave 7",
-  "remaining": "&data[count] formed before v is loaded (lea eax,[edx+ecx*4])",
-  "tried": "pointer local, int& accessor, data[count++], struct copy, memcpy intrinsic, placement new, St() helpers",
-  "diff": 6,
-  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
- },
- "0x5AEAA0": {
-  "file": "Source/sim/tpnl_tml.cpp",
-  "parked": "2026-12-15",
-  "attempts": "~50 turns (opencode)",
-  "remaining": "close wave 2 2026-12-17: left = (short)rows 20 -> 4; left: VC6 jump-threads the rows=1 else arm past the (short)rows > 0 guard (as 0x4BAFB0). rows=1 else-arm relocated past the body by /O2 value-range; draw temporaries rotate (y/x -> ecx/edx vs eax/ecx)",
-  "tried": "int/short rows, init-else, goto label, for/while, guard variants",
-  "diff": 4,
-  "reopen_when": "a new lever is documented in docs/matching.md (e.g. SIB order, symbol counter, C2 log diagnosis) that addresses the remaining diff"
- },
  "0x45BFD0": {
   "file": "Source/gfx/tribe_dialog_vote.cpp",
   "parked": "2026-12-15",
@@ -203,15 +185,6 @@
   "parked": "2026-12-15",
   "attempts": "wave 8 (see the WIP note)",
   "remaining": "type_04 CSE'd in every spelling; 3 sessions",
-  "tried": "see the W8 line in the note above the WIP_FUNC",
-  "diff": null,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x5CE750": {
-  "file": "Source/engine-late/tribe_world_5CE750.cpp",
-  "parked": "2026-12-15",
-  "attempts": "wave 8 (see the WIP note)",
-  "remaining": "size = 0 arm jump-threaded; 3 sessions",
   "tried": "see the W8 line in the note above the WIP_FUNC",
   "diff": null,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
@@ -835,15 +808,6 @@
   "remaining": "row lands in eax, original edx (w7: named row local, 4 -> 2)",
   "tried": "same as 0x48D580; not retried",
   "diff": 2,
-  "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
- },
- "0x48CF00": {
-  "file": "Source/app/rge_moving_object.cpp",
-  "parked": "2026-12-16",
-  "attempts": "16",
-  "remaining": "2 diff: int temp of (float)i spills to fn slot [1c] not pz slot [28]",
-  "tried": "(float)i fixed add coalescing 4->2; fn/i/px/py/pz declaration and assignment orders tried; fn before px fixes slot but rotates px/py/pz loads",
-  "diff": 5,
   "reopen_when": "a new lever is documented in docs/matching.md that addresses the remaining diff"
  },
  "0x4C9C30": {

@@ -25917,7 +25917,7 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/tribetechhelpscreen.cpp"
  },
  {
@@ -30505,7 +30505,7 @@
   "slot_classes": [],
   "module": "gfx",
   "region": "gfx",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/gfx/rge_unit_group.cpp"
  },
  {
@@ -37495,7 +37495,7 @@
   ],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/app/rge_moving_object.cpp"
  },
  {
@@ -40622,7 +40622,7 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/tu_49AD80.cpp"
  },
  {
@@ -61981,7 +61981,7 @@
   "slot_classes": [],
   "module": "ui",
   "region": "ui",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/ui/tribe_screen_history.cpp"
  },
  {
@@ -70891,7 +70891,7 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/tribe_building_object.cpp"
  },
  {
@@ -92616,7 +92616,7 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/tpnl_obj.cpp"
  },
  {
@@ -93403,7 +93403,7 @@
   "slot_classes": [],
   "module": "sim",
   "region": "sim",
-  "state": "wip",
+  "state": "matched",
   "file": "Source/sim/tpnl_tml.cpp"
  },
  {
