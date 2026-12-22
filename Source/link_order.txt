@@ -156,7 +156,7 @@ TU148  4C25B0-4C3030  low     Source/ui/C_cluster_4BF6B0.cpp(5), Source/ui/C_vt6
 TU149  4C3030-4C3A50  low     Source/ui/rge_rmm_land_generator.cpp  [inferred: core vt:0x62388C RGE_RMM_Land_Generator]
 TU150  4C3A50-4C5540  low     Source/ui/C_vt623920.cpp(10), Source/ui/C_cluster_4BF6B0.cpp(4), Source/ui/C_cluster_4C5170.cpp(3)  [current]
 TU151  4C5540-4C9980  low     Source/ui/C_vt6239A8.cpp(35)  [current]
-TU152  4C9980-4C9FA0  low     Source/ui/C_vt623A5C.cpp(5), Source/ui/C_cluster_4C25F0.cpp(1)  [current]
+TU152  4C9980-4C9FA0  low     Source/ui/rge_rmm_connection_generator.cpp  [inferred: core vt:0x623A5C RGE_RMM_Connection_Generator]
 TU153  4C9FA0-4CAE20  low     Source/ui/rge_rmm_standard_module.cpp  [inferred: core vt:0x623AE4 RGE_RMM_Standard_Module]
 TU154  4CAE20-4CBD40  low     Source/ui/rge_rmm_terrain_generator.cpp  [inferred: core vt:0x623B20 RGE_RMM_Terrain_Generator]
 TU155  4CBD40-4CC540  low     Source/ui/C_vt623BA8.cpp(5), Source/ui/C_vt6239A8.cpp(1)  [current]

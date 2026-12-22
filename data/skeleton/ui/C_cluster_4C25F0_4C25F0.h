@@ -7,5 +7,5 @@
 class C_cluster_4C25F0 {
 public:
     void method_000();  // sub_4C25F0 [matched] — Source/ui/C_vt6236D0.cpp
-    void method_001();  // sub_4C99C0 [matched] — Source/ui/C_cluster_4C25F0.cpp
+    void method_001();  // sub_4C99C0 [matched] — Source/ui/rge_rmm_connection_generator.cpp
 };

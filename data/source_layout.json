@@ -8753,7 +8753,9 @@
    "0x4C9A70",
    "0x4C9AA0",
    "0x4C9C30"
-  ]
+  ],
+  "path": "Source/ui/rge_rmm_connection_generator.cpp",
+  "path_name": "inferred: core vt:0x623A5C RGE_RMM_Connection_Generator"
  },
  "TU153": {
   "kind": "game",

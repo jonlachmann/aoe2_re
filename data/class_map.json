@@ -31168,7 +31168,7 @@
     "address": "0x4C99D0",
     "name": "sub_4C99D0",
     "state": "matched",
-    "file": "Source/ui/C_vt623A5C.cpp"
+    "file": "Source/ui/rge_rmm_connection_generator.cpp"
    }
   ],
   "extra_methods": []
@@ -77348,7 +77348,7 @@
     "address": "0x4C99C0",
     "name": "sub_4C99C0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4C25F0.cpp"
+    "file": "Source/ui/rge_rmm_connection_generator.cpp"
    }
   ],
   "extra_methods": []
