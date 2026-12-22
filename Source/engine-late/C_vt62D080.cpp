@@ -1,6 +1,7 @@
 // TRIBE_Main_View — main game view (vtable 0x62D080). Moved out of
 // free_engine-late.cpp: its edge-scroll body only matches in a TU of its own.
 #include "Function.hpp"
+#include "engine-late/C_view.hpp"   // ViewHitOut, g_771f08
 #include "crt/crt_callees.hpp"
 #include "C_vt62D080.hpp"
 #ifndef MATCHED_NATIVE
@@ -1757,14 +1758,6 @@ move:
 // Shape notes: the hits are copied as 20-byte blocks (the original copies 5
 // dwords per 12-byte entry), score/flag clearing is one plain loop (VC6 makes
 // it two rep stosd), and the like-master scan is a while(1) on the shared `i`.
-struct E5E1Hit {                  // 0x771F08 hit list entry (0x5D9B00)
-    int id;
-    short level;
-    short prio;
-    short s8;
-    short sa;
-};
-extern E5E1Hit g_771f08[64];
 struct E5E1Hit20 { int d[5]; };
 struct E5E1Task { char pad_00[6]; short act_6; };
 struct E5E1Tasks {
@@ -1781,7 +1774,7 @@ E5E2Obj* TRIBE_Main_View::Find_5E1F30(int x, int y, int* out, short act, int sco
     int count;
     int scores[64];
     int flags[64];
-    E5E1Hit recs[64];
+    ViewHitOut recs[64];
     if (out)
         *out = 0;
     int n = Hits_114(x, y, 10, 0x1e, 0xf, 4, 1);

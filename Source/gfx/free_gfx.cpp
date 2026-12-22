@@ -10,14 +10,9 @@ extern int g_66d4b0;
 extern int g_66d4b4;
 extern int g_66d4b8;
 
-// 0x4654A0 — clear 0x28 records of three dwords (stride 12) at 0x66d7e8.
-struct S4654A0 {
-public:
-    int field_00;                 // +0
-    int field_04;                 // +4
-    int field_08;                 // +8
-};
-extern S4654A0 g_66d7e8[0x28];
+// 0x4654A0 — clear the 0x28 vectors at 0x66d7e8 (the formation scratch directions).
+#include "app/C_vt61CE24.hpp"   // Vector3
+#include "globals.hpp"          // g_66d7e8
 
 void sub_4654A0();
 void Init_4654D0();
@@ -33,11 +28,11 @@ MATCH_FUNC(0x4654A0)
 void sub_4654A0()
 {
     int n = 0x28;
-    S4654A0* p = &g_66d7e8[0];
+    Vector3* p = &g_66d7e8[0];
     do {
-        p->field_00 = 0;
-        p->field_04 = 0;
-        p->field_08 = 0;
+        p->x = 0.0f;
+        p->y = 0.0f;
+        p->z = 0.0f;
         ++p;
     } while (--n);
 }

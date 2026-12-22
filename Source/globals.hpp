@@ -352,3 +352,5 @@ class TSavedGameList;
 extern TSavedGameList* g_saved_game_list_66450c;             // 0x66450C saved-game list (game/C_cluster_438F10.hpp)
 class TMousePointer;
 extern TMousePointer* g_mouse_pointer_66db7c;                 // 0x66DB7C mouse pointer (ui/C_mouseptr.hpp)
+class Vector3;
+extern Vector3 g_66d7e8[0x28];                               // 0x66D7E8 formation scratch directions (gfx/C_cluster_465B10.cpp, cleared by 0x4654A0)

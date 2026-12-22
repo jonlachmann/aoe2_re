@@ -117,8 +117,7 @@ public:
 // as a stdcall free function; the main view calls both as thiscall members.
 #include "types/sim/C_cluster_5247B0.h"
 #include "engine-late/C_vt62D238.hpp"   // folded: G68A0Map
-struct G7A00Hit { int id; short level; short prio; short s8; short sa; };
-extern G7A00Hit g_771f08[64];
+#include "engine-late/C_view.hpp"   // ViewHitOut, g_771f08
 
 // 0x5C56B0 — main view command click (callers 0x5C55D0/0x5C5640 pass code 1):
 // in game modes 4..7 (and 0x41F660 clear), by the app screen +0x1DC: issue the

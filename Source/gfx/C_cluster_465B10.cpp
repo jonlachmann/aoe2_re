@@ -303,7 +303,7 @@ int C_cluster_465B10::Line_465BE0(TFormGroup* g, int mode, int a3, int* a4, int 
 // arg via fld/fstp (ours CSEs it into an int temp, +4 frame bytes), and the
 // two 0x468CF0 calls are not tail-merged (800 vs 760 bytes). The goto form
 // gave g in memory / rank in ebp (worse). Real size 760 (size_overrides).
-extern Vector3 g_66d7e8[0x28];
+#include "globals.hpp"
 static inline void VZero(Vector3& v) { v.x = 0.0f; v.y = 0.0f; v.z = 0.0f; }
 // WIP: 15 instructions differ (was 118; permute: ++k/--r pre/post toggle, parenthesised g->spacing_118 expressions). Left: register/scheduling differences.
 // W12: `lo.x -= (g->spacing_118)` (parens, like lo.z) gives fld spacing; fsubr lo.x (17 -> 15). Left:

@@ -385,14 +385,6 @@ static inline unsigned char TMode_5D5210(RGE_Master_Moving_Object* p) { return p
 // the box centre (slot +0x114). Returns 1 when something got selected.
 // The box size is written inline (no w/h locals): a named `h = y1 - y0`
 // coalesced with y1 and moved y1 into edi for the whole function.
-struct ViewHitOut {               // 0x771F08 hit list entry (0x5D9B00)
-    int id;
-    short level;
-    short prio;
-    short s8;
-    short sa;
-};
-extern ViewHitOut g_771f08[64];
 #define VIEW_MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // Outline view of a draw-list node (0x5D8340 / 0x5D8650).

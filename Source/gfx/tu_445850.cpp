@@ -16,14 +16,6 @@ extern int g_66d4b0;
 extern int g_66d4b4;
 extern int g_66d4b8;
 
-// 0x4654A0 — clear 0x28 records of three dwords (stride 12) at 0x66d7e8.
-struct S4654A0 {
-public:
-    int field_00;                 // +0
-    int field_04;                 // +4
-    int field_08;                 // +8
-};
-extern S4654A0 g_66d7e8[0x28];
 
 // 0x4654F0 — dominant 0x190 category (< 9) over `n` units' 0x52BDA0 records;
 // categories 0/1/2 (and an empty list) report 2.

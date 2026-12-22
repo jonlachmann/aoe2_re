@@ -179,6 +179,17 @@ struct ViewObjTable {
 };
 
 // Pick result (20 bytes) written by 0x5E1A50.
+// 0x771F08: the 64-entry hit list the view's pick (0x5D9B00) fills and the main view's
+// command click (0x5C56B0) / object find (0x5E1F30) read.
+struct ViewHitOut {
+    int id;
+    short level;
+    short prio;
+    short s8;
+    short sa;
+};
+extern ViewHitOut g_771f08[64];
+
 struct ViewPick {
     float x;                      // +0x00
     float y;                      // +0x04
