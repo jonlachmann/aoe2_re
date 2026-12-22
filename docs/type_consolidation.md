@@ -2431,3 +2431,113 @@ name with other classes, e.g. field_44.)
   sim/C_tpnl_obj.hpp and sim/C_diam_map.hpp (their unit views' slot declarations), sim/tpnl_obj.cpp,
   sim/tpnl_tml.cpp. N2's views of renamed bodies were left with the old names (SGMgr_4E5E40,
   SGPlayer, TSedPlayer, the panel views of Get_48F970).
+
+
+## Structure pass 6 (N2): globals, panel / screen / comm members and slots named (2026-12-22, branch name2)
+
+Naming pass, interface half (N1 names the simulation classes in parallel). Owned: panels, screens,
+dialogs, drawing / view / shape classes, the app / game / registry classes, comms, sound, and the
+address-only globals. Every group gated with `Scripts/tu_gate.sh` (full match.py with no WIP
+worse, check_calls 0 MATCH mismatches, native compile of the changed TUs and their includers,
+build_matched.sh, structure_report) and committed. Records: data/types/global_renames_pass6.json,
+member_renames_pass6.json, method_renames_pass6.json (old -> new, evidence). Scratch: scratchpad
+N2/ (gcollect.py, gauto.py, gdump.py, gapply.py, grecord.py, gm_*.tsv; mevid.py, phfields.py,
+fctx.py, methev.py, vslotmap.py, owner.py, memberbatch.py, mrecord.py).
+
+### 1. Globals: 765 address-only names -> 96
+
+- `gcollect.py` groups every `g_<hex>` spelling by address with its declarations, section and
+  image bytes; `gdump.py` prints each one's declarations and uses (function, line) for review.
+- From the binary (165): the import-address-table slots are `g_iat_<import>_<addr>` (the PE
+  import directory; `g_iat_DPLAYX_ord2_61C020` / `g_iat_DSOUND_ord1_61C02C` for the two ordinal
+  imports), the .rdata float / double constants `g_flt_<value>_<addr>` / `g_dbl_<value>_<addr>`
+  (pass 2's convention; `g_flt_two_pi_62117c`, `g_flt_flt_max_61dd2c`, `g_flt_sqrt_half_621ddc`).
+- From their use (504): strings, version tags ("1.01".."1.18" compared as dwords), GUIDs decoded
+  from the image (IID_IDirectPlay4A, CLSID_DirectPlay, DPSPGUID_IPX / TCPIP / MODEM, DPAID_INet,
+  IID_IDirectPlayLobby2A / 3A), bit-mask tables, the deflate compressor's cached state
+  (`g_comp_state_66A478`, `g_comp_window_66A48C`, `g_comp_bitbuf_66A484`, ...), the compressed
+  file I/O (`g_io_*_73fe1c..73fe3c`), the obstruction scans (`g_scan_nodes_66e380`,
+  `g_exclude_ids_66dfe4`), the view / draw state (`g_scroll_x_77221c`, `g_draw_list_7407b0`), the
+  comm handler (`g_direct_play_665340`, `g_dp_player_id_665348`), the xaudio MPEG tables
+  (`g_xa_*`), the AI caches, the zero / up vectors. Each spelling keeps its own name (two case
+  variants of one address get two names with the same stem), so no declaration changed type.
+- `g_664538` joined `g_low_memory_664538` (both `int`). Left: 96 names (481 uses) whose use gives
+  no name (flags set and tested in one or two places: g_64d4ac, g_664544, g_6645b0/b4, ...) and
+  `g_62E3B8` (a `TCommGuid` where `g_DPSPGUID_TCPIP_62E3B8` is `char[]`).
+- The declarations stay where they are (TU-local externs and class headers); collecting them in
+  globals.hpp is a unification, not a rename (the types differ per TU for ~30 addresses).
+
+### 2. Members
+
+- Header-comment evidence (163): fields whose header comment names the role (TClipSpan's row
+  lists and clip box, the tech-tree screen's scroll / popup state, TPanelSystem's system colours,
+  the scenario editor's control arrays, RGE_Base_Game's speeds / cursor / window state, ...).
+- Copy / API evidence (`mevid.py`, 26; two in AIModule / a unit-AI view were reverted as N1-owned): stored from a named member, parameter, global or API call
+  (`timeGetTime()` stamps, `GetStockObject()`, `CreateSoundBuffer()`), copied into a named member.
+- Use (10, `fctx.py`): the comm handler's turn-timing ring (`turn_times_4768`,
+  `turn_time_index_47b8`, `turn_start_47bc`, `max_turn_time_47c0`), resend / tx counters, the
+  autosave time, the file-receive flag.
+- View records take their class's names (1270): every placeholder field of a view collect.py maps
+  to an N2 class gets the class member at the same offset (TRIBE_Screen_Sed's ctor view 269,
+  TRIBE_Screen_Game 108, RGE_View 83, the screens, dialogs, panels). This is the step before a
+  fold: the views read like the class now. 17 of this pass's own comment names in views were
+  replaced by the class names on the way.
+
+### 3. Methods and vtable slots
+
+- TPanel: the input dispatcher 0x4A0CD0 (`HandleMessage`) and the mouse down / move / up / hold
+  bodies show which slot gets which button and phase: `Move_90`, `LeftDown_94`, `LeftHold_98`,
+  `LeftDrag_9C`, `LeftUp_A0`, `RightDown_A8` .. `RightUp_B4`, `Scroll_6C` (WM_H/VSCROLL),
+  `ExtraButton_88` / `OwnExtraButton_8C` (mouse messages 0x20B / 0x20C), `OwnWheel_84`; the
+  vtable 0x621F6C gives the base bodies (`Setup_04`, `SetColor_10`, `SetFixedPos_1C`,
+  `Idle_4C`, `Paint_54`, `GetRect_C8`, `QueryPoint_F0`); 32 names, overrides follow.
+- TEasy_Panel (vtable 0x622060): the design-size and factory slots from their bodies
+  (`GetDesignH_F4`, `SetDesignSize_100`, `CreateButton_108`, `CreateShapeButton_10C`,
+  `CreateText_11C`, `CreateTextFromId_114`, `CreateInput_12C`, `CreateEdit_130`, ...); 15.
+- Views with their own vtable (877): slot i of a view collect.py maps to an N2 class takes the
+  class's slot-i name (`vslotmap.py`; 721), and four unmapped panel views whose named slots sit at
+  TPanel's indices take TPanel's names for slots 0..60 (156).
+- Same address, other name (25): `M_<addr>` in a view where the address has one real name
+  elsewhere (bodies are found by the suffix): `Split_4A1C10`, `Setup_4AF2E0`,
+  `PlayerState_42D580`, `IsPaused_42D210`, ...
+- Backed off: TRIBE_Game `M_5BC350` -> `Title_5BC350` (the class also declares `Title_5BC350()`
+  with another signature; merging the two moved 0x556D50, the symbol-counter TU), and
+  TRIBE_Screen_Game `M_4E6C30` (a file-static helper is already `TrainShape_4E6C30`).
+
+### Tool notes
+
+- `rename.py member` does not reach `sizeof(member)` operands in member functions (two files fixed
+  by hand: engine-late/view.cpp, ui/C_scr_game.cpp) or macro bodies that are never expanded (two
+  stale `#define`s in game/Com_hand.cpp fixed by hand); mem-initializers it refuses (17 tech-tree
+  record fields and 6 view fields left).
+- No rename moved codegen except the 5BC350 merge above: renames keep every TU's symbol count,
+  and 0x556D50 / the SymPad TUs only move when a name appears or disappears.
+
+### Numbers
+
+Before = main 09bedbb6, after = name2 tip, same scripts.
+
+| | before | after |
+|---|---|---|
+| match.py | [6806/6806], 236 WIP | [6806/6806], 236 WIP, none worse |
+| check_calls | 6803 functions, 39725 relocations, 0 mismatches | same |
+| `g_<addr>` names / uses | 765 / 7447 | 96 / 481 |
+| placeholder tokens in Source (field_ / f_ / M_ / slot_ / Vt_) | 14113 / 3539 / 5554 / 1997 / 1503 | 10525 / 2273 / 5347 / 1539 / 1102 |
+| structure_report: field_XX / M_ / unnamed slots / pad_ (distinct, headers) | 694 / 819 / 533 / 726 | 617 / 788 / 527 / 726 |
+| per-class sums in headers (survey.py): field / M_ / slots | 1889 / 1000 / 1613 | 1667 / 961 / 1309 |
+| measure.py views / unmapped / pointer casts | 4780 / 2363 / 12697 | 4780 / 2363 / 12697 |
+
+### Left, and what needs a decision
+
+- Folds (step 1): rated with foldplan.py for the clear mappings (AppView / T41ED90Fields ->
+  RGE_Base_Game, C_pnl_btn_4AF0E0 / S4AF400 -> TButtonPanel, C_pnl_txt_4B9F70 -> TTextPanel,
+  T41D7F0Draw -> TDrawSystem, the dialog ctor views, S438C00 -> TChatLog, T425750 / S47C4Screen ->
+  TCommunications_Handler, S4BCE90 / S4BCEA0 -> TListPanel, T4B88A0 -> TScrollBarPanel): all
+  refused (ctor views, views with a base, members the class lacks: AppView's +0x1078 / +0x315 /
+  +0x1064 / +0x1B4.. blocks, signature disagreements). Not folded; the views now carry the class's
+  member and slot names, so a fold is a member-adding job per class.
+- Members: 1667 placeholder fields remain in headers (most are set or cleared in one place only:
+  the comm handler's UnlinkLevel_42C2A0 clears ~40 fields nothing else reads).
+- Methods: 961 M_ in headers; naming them needs reading the bodies class by class.
+- Ownership notes for N1: views in simulation files mapped to RGE_Action_List / the sprite and
+  task lists / the path classes (C_cluster_4A6990, C_cluster_494560) were not renamed here.

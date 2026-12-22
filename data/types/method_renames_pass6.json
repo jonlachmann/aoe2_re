@@ -2746,5 +2746,5699 @@
 "name": "M_580680",
 "new": "EndAttackDelay_580680",
 "why": "view of TribeTacticalAIModule: same slot/body (M_580680)"
+},
+{
+"cls": "TPanel",
+"name": "slot_01",
+"new": "Setup_04",
+"why": "N2: vtable 0x621F6C +0x04 = 0x4A0460 Setup_4A0460 (draw area, parent, insets)"
+},
+{
+"cls": "TPanel",
+"name": "slot_04",
+"new": "SetColor_10",
+"why": "N2: vtable +0x10 = 0x4A0780: stores color_f3 and redraws"
+},
+{
+"cls": "TPanel",
+"name": "slot_07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable +0x1C = 0x4A0890: SetPositioning_18(0, x, y, 0, 0, w, w, h, h, 0..)"
+},
+{
+"cls": "TPanel",
+"name": "slot_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable +0x40 = 0x4A0BE0: the +0x38 offset draw with draw_rect2_f6 set"
+},
+{
+"cls": "TPanel",
+"name": "slot_19",
+"new": "Idle_4C",
+"why": "N2: vtable +0x4C = 0x4A1160: the mouse-hold timer (+0x98 / +0xAC after hold_interval_c0), then the children's +0x4C"
+},
+{
+"cls": "TPanel",
+"name": "slot_21",
+"new": "Paint_54",
+"why": "N2: vtable +0x54 = 0x4A1440: draw when need_redraw_38, then the children's +0x54"
+},
+{
+"cls": "TPanel",
+"name": "slot_27",
+"new": "Scroll_6C",
+"why": "N2: TPanel::HandleMessage_4A0CD0 sends WM_HSCROLL / WM_VSCROLL (0x114 / 0x115) to +0x6C"
+},
+{
+"cls": "TPanel",
+"name": "slot_33",
+"new": "OwnWheel_84",
+"why": "N2: 0x4A1660 (the +0x80 wheel body) falls back to own +0x84"
+},
+{
+"cls": "TPanel",
+"name": "slot_34",
+"new": "ExtraButton_88",
+"why": "N2: HandleMessage_4A0CD0 sends mouse messages 0x20B / 0x20C to +0x88"
+},
+{
+"cls": "TPanel",
+"name": "slot_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: 0x4A1600 (the +0x88 body) falls back to own +0x8C"
+},
+{
+"cls": "TPanel",
+"name": "slot_36",
+"new": "Move_90",
+"why": "N2: MouseMove_4A1830: own +0x90 on a move without a latched button"
+},
+{
+"cls": "TPanel",
+"name": "slot_37",
+"new": "LeftDown_94",
+"why": "N2: MouseDown_4A16C0: +0x94 for button 1"
+},
+{
+"cls": "TPanel",
+"name": "slot_38",
+"new": "LeftHold_98",
+"why": "N2: Idle_4A1160: +0x98 once button 1 is held past hold_interval_c0"
+},
+{
+"cls": "TPanel",
+"name": "slot_39",
+"new": "LeftDrag_9C",
+"why": "N2: MouseMove_4A1830: +0x9C for a button-1 drag"
+},
+{
+"cls": "TPanel",
+"name": "slot_40",
+"new": "LeftUp_A0",
+"why": "N2: MouseUp_4A19E0: +0xA0 for button 1"
+},
+{
+"cls": "TPanel",
+"name": "slot_42",
+"new": "RightDown_A8",
+"why": "N2: MouseDown_4A16C0: +0xA8 for button 2"
+},
+{
+"cls": "TPanel",
+"name": "slot_43",
+"new": "RightHold_AC",
+"why": "N2: Idle_4A1160: +0xAC once button 2 is held past hold_interval_c0"
+},
+{
+"cls": "TPanel",
+"name": "slot_44",
+"new": "RightDrag_B0",
+"why": "N2: MouseMove_4A1830: +0xB0 for a button-2 drag"
+},
+{
+"cls": "TPanel",
+"name": "slot_45",
+"new": "RightUp_B4",
+"why": "N2: MouseUp_4A19E0: +0xB4 for other buttons"
+},
+{
+"cls": "TPanel",
+"name": "slot_50",
+"new": "GetRect_C8",
+"why": "N2: vtable +0xC8 = 0x4A22F0: copies rect_l_90..rect_b_9c out"
+},
+{
+"cls": "TPanel",
+"name": "slot_60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable +0xF0 = 0x4A2320: point query (outside: 0; inside: clears the outputs, returns 1)"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0780",
+"new": "SetColor_4A0780",
+"why": "N2: vtable +0x10 body: stores color_f3, redraws when active"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0890",
+"new": "SetFixedPos_4A0890",
+"why": "N2: vtable +0x1C body: SetPositioning_18 with mode 0"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0B10",
+"new": "DrawOffset_4A0B10",
+"why": "N2: vtable +0x38 body (DrawOffset_38)"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0BB0",
+"new": "DrawBackground_4A0BB0",
+"why": "N2: vtable +0x3C body (DrawBackground_3C)"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0BE0",
+"new": "DrawOffsetAlt_4A0BE0",
+"why": "N2: vtable +0x40 body"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0C60",
+"new": "EndDraw_4A0C60",
+"why": "N2: vtable +0x2C body (EndDraw_2C): drops the clip region and rect"
+},
+{
+"cls": "TPanel",
+"name": "M_4A0CD0",
+"new": "HandleMessage_4A0CD0",
+"why": "N2: vtable +0x48: dispatches window messages to the mouse / key / command / timer slots"
+},
+{
+"cls": "TPanel",
+"name": "M_4A1160",
+"new": "Idle_4A1160",
+"why": "N2: vtable +0x4C body"
+},
+{
+"cls": "TPanel",
+"name": "M_4A1600",
+"new": "ExtraButton_4A1600",
+"why": "N2: vtable +0x88 body"
+},
+{
+"cls": "TPanel",
+"name": "M_4A1660",
+"new": "Wheel_4A1660",
+"why": "N2: vtable +0x80 body (Wheel_80)"
+},
+{
+"cls": "TPanel",
+"name": "M_4A2320",
+"new": "QueryPoint_4A2320",
+"why": "N2: vtable +0xF0 body"
+},
+{
+"cls": "AppView",
+"name": "v0",
+"new": "DeletingDtor_000",
+"why": "N2: vtable slot 0 (+0x0) of RGE_Base_Game is DeletingDtor_000 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v2",
+"new": "WndProc_008",
+"why": "N2: vtable slot 2 (+0x8) of RGE_Base_Game is WndProc_008 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v3",
+"new": "SetGameMode_00C",
+"why": "N2: vtable slot 3 (+0xC) of RGE_Base_Game is SetGameMode_00C (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v5",
+"new": "SelectPlayer_014",
+"why": "N2: vtable slot 5 (+0x14) of RGE_Base_Game is SelectPlayer_014 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v6",
+"new": "GetError_018",
+"why": "N2: vtable slot 6 (+0x18) of RGE_Base_Game is GetError_018 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v7",
+"new": "GetMessage_01C",
+"why": "N2: vtable slot 7 (+0x1C) of RGE_Base_Game is GetMessage_01C (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v8",
+"new": "GetStringStatic_020",
+"why": "N2: vtable slot 8 (+0x20) of RGE_Base_Game is GetStringStatic_020 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v10",
+"new": "GetMessageText_028",
+"why": "N2: vtable slot 10 (+0x28) of RGE_Base_Game is GetMessageText_028 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v14",
+"new": "Load_38",
+"why": "N2: vtable slot 14 (+0x38) of RGE_Base_Game is Load_38 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v15",
+"new": "Load_3C",
+"why": "N2: vtable slot 15 (+0x3C) of RGE_Base_Game is Load_3C (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v16",
+"new": "Notify_40",
+"why": "N2: vtable slot 16 (+0x40) of RGE_Base_Game is Notify_40 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v18",
+"new": "RebuildScreens_048",
+"why": "N2: vtable slot 18 (+0x48) of RGE_Base_Game is RebuildScreens_048 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v20",
+"new": "LoadOptions_050",
+"why": "N2: vtable slot 20 (+0x50) of RGE_Base_Game is LoadOptions_050 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v25",
+"new": "ShutdownMusic_064",
+"why": "N2: vtable slot 25 (+0x64) of RGE_Base_Game is ShutdownMusic_064 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v46",
+"new": "Shutdown_0B8",
+"why": "N2: vtable slot 46 (+0xB8) of RGE_Base_Game is Shutdown_0B8 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v50",
+"new": "slot50_NewWorld",
+"why": "N2: vtable slot 50 (+0xC8) of RGE_Base_Game is slot50_NewWorld (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v52",
+"new": "Idle_0D0",
+"why": "N2: vtable slot 52 (+0xD0) of RGE_Base_Game is Idle_0D0 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v54",
+"new": "OnMouseWheel_0D8",
+"why": "N2: vtable slot 54 (+0xD8) of RGE_Base_Game is OnMouseWheel_0D8 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v55",
+"new": "OnKeyDown_0DC",
+"why": "N2: vtable slot 55 (+0xDC) of RGE_Base_Game is OnKeyDown_0DC (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v56",
+"new": "OnUserMessage_0E0",
+"why": "N2: vtable slot 56 (+0xE0) of RGE_Base_Game is OnUserMessage_0E0 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v57",
+"new": "OnCommand_0E4",
+"why": "N2: vtable slot 57 (+0xE4) of RGE_Base_Game is OnCommand_0E4 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v58",
+"new": "OnMciNotify_0E8",
+"why": "N2: vtable slot 58 (+0xE8) of RGE_Base_Game is OnMciNotify_0E8 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v59",
+"new": "OnPaint_0EC",
+"why": "N2: vtable slot 59 (+0xEC) of RGE_Base_Game is OnPaint_0EC (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v60",
+"new": "OnActivateApp_0F0",
+"why": "N2: vtable slot 60 (+0xF0) of RGE_Base_Game is OnActivateApp_0F0 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v61",
+"new": "OnInitMenu_0F4",
+"why": "N2: vtable slot 61 (+0xF4) of RGE_Base_Game is OnInitMenu_0F4 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v62",
+"new": "OnExitMenuLoop_0F8",
+"why": "N2: vtable slot 62 (+0xF8) of RGE_Base_Game is OnExitMenuLoop_0F8 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v64",
+"new": "OnPaletteChanged_100",
+"why": "N2: vtable slot 64 (+0x100) of RGE_Base_Game is OnPaletteChanged_100 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v65",
+"new": "OnQueryNewPalette_104",
+"why": "N2: vtable slot 65 (+0x104) of RGE_Base_Game is OnQueryNewPalette_104 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v66",
+"new": "OnClose_108",
+"why": "N2: vtable slot 66 (+0x108) of RGE_Base_Game is OnClose_108 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v67",
+"new": "OnDestroy_10C",
+"why": "N2: vtable slot 67 (+0x10C) of RGE_Base_Game is OnDestroy_10C (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v69",
+"new": "HandleMouse_114",
+"why": "N2: vtable slot 69 (+0x114) of RGE_Base_Game is HandleMouse_114 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v70",
+"new": "HandleKey_118",
+"why": "N2: vtable slot 70 (+0x118) of RGE_Base_Game is HandleKey_118 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v71",
+"new": "HandleUserMessage_11C",
+"why": "N2: vtable slot 71 (+0x11C) of RGE_Base_Game is HandleUserMessage_11C (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v72",
+"new": "HandleCommand_120",
+"why": "N2: vtable slot 72 (+0x120) of RGE_Base_Game is HandleCommand_120 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v73",
+"new": "Vat_124",
+"why": "N2: vtable slot 73 (+0x124) of RGE_Base_Game is Vat_124 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v76",
+"new": "Vat_130",
+"why": "N2: vtable slot 76 (+0x130) of RGE_Base_Game is Vat_130 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v77",
+"new": "Vat_134",
+"why": "N2: vtable slot 77 (+0x134) of RGE_Base_Game is Vat_134 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "AppView",
+"name": "v81",
+"new": "FormatTimingStats_144",
+"why": "N2: vtable slot 81 (+0x144) of RGE_Base_Game is FormatTimingStats_144 (collect.py view mapping, Source/app/AppView.hpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s0",
+"new": "DeletingDtor_000",
+"why": "N2: vtable slot 0 (+0x0) of RGE_Base_Game is DeletingDtor_000 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s2",
+"new": "WndProc_008",
+"why": "N2: vtable slot 2 (+0x8) of RGE_Base_Game is WndProc_008 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s3",
+"new": "SetGameMode_00C",
+"why": "N2: vtable slot 3 (+0xC) of RGE_Base_Game is SetGameMode_00C (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s5",
+"new": "SelectPlayer_014",
+"why": "N2: vtable slot 5 (+0x14) of RGE_Base_Game is SelectPlayer_014 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s6",
+"new": "GetError_018",
+"why": "N2: vtable slot 6 (+0x18) of RGE_Base_Game is GetError_018 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s7",
+"new": "GetMessage_01C",
+"why": "N2: vtable slot 7 (+0x1C) of RGE_Base_Game is GetMessage_01C (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s8",
+"new": "GetStringStatic_020",
+"why": "N2: vtable slot 8 (+0x20) of RGE_Base_Game is GetStringStatic_020 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s10",
+"new": "GetMessageText_028",
+"why": "N2: vtable slot 10 (+0x28) of RGE_Base_Game is GetMessageText_028 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s14",
+"new": "Load_38",
+"why": "N2: vtable slot 14 (+0x38) of RGE_Base_Game is Load_38 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s15",
+"new": "Load_3C",
+"why": "N2: vtable slot 15 (+0x3C) of RGE_Base_Game is Load_3C (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s16",
+"new": "Notify_40",
+"why": "N2: vtable slot 16 (+0x40) of RGE_Base_Game is Notify_40 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s18",
+"new": "RebuildScreens_048",
+"why": "N2: vtable slot 18 (+0x48) of RGE_Base_Game is RebuildScreens_048 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s20",
+"new": "LoadOptions_050",
+"why": "N2: vtable slot 20 (+0x50) of RGE_Base_Game is LoadOptions_050 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s25",
+"new": "ShutdownMusic_064",
+"why": "N2: vtable slot 25 (+0x64) of RGE_Base_Game is ShutdownMusic_064 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s46",
+"new": "Shutdown_0B8",
+"why": "N2: vtable slot 46 (+0xB8) of RGE_Base_Game is Shutdown_0B8 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s50",
+"new": "slot50_NewWorld",
+"why": "N2: vtable slot 50 (+0xC8) of RGE_Base_Game is slot50_NewWorld (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s52",
+"new": "Idle_0D0",
+"why": "N2: vtable slot 52 (+0xD0) of RGE_Base_Game is Idle_0D0 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s54",
+"new": "OnMouseWheel_0D8",
+"why": "N2: vtable slot 54 (+0xD8) of RGE_Base_Game is OnMouseWheel_0D8 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s55",
+"new": "OnKeyDown_0DC",
+"why": "N2: vtable slot 55 (+0xDC) of RGE_Base_Game is OnKeyDown_0DC (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s56",
+"new": "OnUserMessage_0E0",
+"why": "N2: vtable slot 56 (+0xE0) of RGE_Base_Game is OnUserMessage_0E0 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s57",
+"new": "OnCommand_0E4",
+"why": "N2: vtable slot 57 (+0xE4) of RGE_Base_Game is OnCommand_0E4 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s58",
+"new": "OnMciNotify_0E8",
+"why": "N2: vtable slot 58 (+0xE8) of RGE_Base_Game is OnMciNotify_0E8 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s59",
+"new": "OnPaint_0EC",
+"why": "N2: vtable slot 59 (+0xEC) of RGE_Base_Game is OnPaint_0EC (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s60",
+"new": "OnActivateApp_0F0",
+"why": "N2: vtable slot 60 (+0xF0) of RGE_Base_Game is OnActivateApp_0F0 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s61",
+"new": "OnInitMenu_0F4",
+"why": "N2: vtable slot 61 (+0xF4) of RGE_Base_Game is OnInitMenu_0F4 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s62",
+"new": "OnExitMenuLoop_0F8",
+"why": "N2: vtable slot 62 (+0xF8) of RGE_Base_Game is OnExitMenuLoop_0F8 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s64",
+"new": "OnPaletteChanged_100",
+"why": "N2: vtable slot 64 (+0x100) of RGE_Base_Game is OnPaletteChanged_100 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s65",
+"new": "OnQueryNewPalette_104",
+"why": "N2: vtable slot 65 (+0x104) of RGE_Base_Game is OnQueryNewPalette_104 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s66",
+"new": "OnClose_108",
+"why": "N2: vtable slot 66 (+0x108) of RGE_Base_Game is OnClose_108 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s67",
+"new": "OnDestroy_10C",
+"why": "N2: vtable slot 67 (+0x10C) of RGE_Base_Game is OnDestroy_10C (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V4206A0",
+"name": "s69",
+"new": "HandleMouse_114",
+"why": "N2: vtable slot 69 (+0x114) of RGE_Base_Game is HandleMouse_114 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s0",
+"new": "DeletingDtor_000",
+"why": "N2: vtable slot 0 (+0x0) of RGE_Base_Game is DeletingDtor_000 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s2",
+"new": "WndProc_008",
+"why": "N2: vtable slot 2 (+0x8) of RGE_Base_Game is WndProc_008 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s3",
+"new": "SetGameMode_00C",
+"why": "N2: vtable slot 3 (+0xC) of RGE_Base_Game is SetGameMode_00C (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s5",
+"new": "SelectPlayer_014",
+"why": "N2: vtable slot 5 (+0x14) of RGE_Base_Game is SelectPlayer_014 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s6",
+"new": "GetError_018",
+"why": "N2: vtable slot 6 (+0x18) of RGE_Base_Game is GetError_018 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s7",
+"new": "GetMessage_01C",
+"why": "N2: vtable slot 7 (+0x1C) of RGE_Base_Game is GetMessage_01C (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s8",
+"new": "GetStringStatic_020",
+"why": "N2: vtable slot 8 (+0x20) of RGE_Base_Game is GetStringStatic_020 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "V41CC10",
+"name": "s10",
+"new": "GetMessageText_028",
+"why": "N2: vtable slot 10 (+0x28) of RGE_Base_Game is GetMessageText_028 (collect.py view mapping, Source/app/basegame.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v0",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v1",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v3",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TPanel is SetPosSize_0C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v4",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v5",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v6",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v7",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TPanel is SetFixedPos_1C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v9",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TPanel is EndDraw_2C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TPanel is DrawBackground_3C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TPanel is Idle_4C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TPanel is Char_5C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TPanel is Scroll_6C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TPanel is DblClick_7C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TPanel is OwnExtraButton_8C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TPanel is LeftDrag_9C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TPanel is LeftUp_A0 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TPanel is LeftDblClick_A4 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TPanel is RightDown_A8 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TPanel is RightHold_AC (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TPanel is RightDrag_B0 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TPanel is RightUp_B4 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TPanel is RightDblClick_B8 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TPanel is OwnKey_BC (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TPanel is OwnChar_C0 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TPanel is Notify_C4 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v50",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TPanel is GetRect_C8 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v51",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TPanel is Contains_CC (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v52",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TPanel is SetFocus_D0 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v53",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TPanel is SetTabLinks_D4 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v55",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TPanel is HelpAt_DC (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v57",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TPanel is AllOk_E4 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TPanel is QueryPoint_F0 (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v63",
+"new": "SetText_FC",
+"why": "N2: vtable slot 63 (+0xFC) of TPanel is SetText_FC (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v67",
+"new": "SetBevel_10C",
+"why": "N2: vtable slot 67 (+0x10C) of TPanel is SetBevel_10C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v71",
+"new": "Text_11C",
+"why": "N2: vtable slot 71 (+0x11C) of TPanel is Text_11C (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "E5DF_Panel",
+"name": "v75",
+"new": "v12c",
+"why": "N2: vtable slot 75 (+0x12C) of TPanel is v12c (collect.py view mapping, Source/engine-late/tribe_main_view.cpp)"
+},
+{
+"cls": "C_view_DtorBase",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of RGE_View is Delete_00 (collect.py view mapping, Source/engine-late/view.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Dialog_Vote is Delete_00 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TRIBE_Dialog_Vote is Setup_04 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TRIBE_Dialog_Vote is SetPosSize_0C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TRIBE_Dialog_Vote is SetColor_10 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TRIBE_Dialog_Vote is SetActive_14 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TRIBE_Dialog_Vote is SetPositioning_18 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TRIBE_Dialog_Vote is SetFixedPos_1C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TRIBE_Dialog_Vote is SetRedraw_20 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TRIBE_Dialog_Vote is RedrawOverlaps_24 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TRIBE_Dialog_Vote is BeginDraw_28 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TRIBE_Dialog_Vote is EndDraw_2C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TRIBE_Dialog_Vote is Draw_30 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TRIBE_Dialog_Vote is DrawBackground_34 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TRIBE_Dialog_Vote is DrawOffset_38 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TRIBE_Dialog_Vote is DrawBackground_3C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TRIBE_Dialog_Vote is DrawOffsetAlt_40 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TRIBE_Dialog_Vote is Present_44 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TRIBE_Dialog_Vote is Idle_4C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TRIBE_Dialog_Vote is Resize_50 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TRIBE_Dialog_Vote is Paint_54 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TRIBE_Dialog_Vote is Key_58 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TRIBE_Dialog_Vote is Char_5C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TRIBE_Dialog_Vote is Command_60 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TRIBE_Dialog_Vote is User_64 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TRIBE_Dialog_Vote is Timer_68 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TRIBE_Dialog_Vote is Scroll_6C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TRIBE_Dialog_Vote is MouseDown_70 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TRIBE_Dialog_Vote is MouseMove_74 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TRIBE_Dialog_Vote is MouseUp_78 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TRIBE_Dialog_Vote is DblClick_7C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TRIBE_Dialog_Vote is Wheel_80 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TRIBE_Dialog_Vote is OwnWheel_84 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TRIBE_Dialog_Vote is ExtraButton_88 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TRIBE_Dialog_Vote is OwnExtraButton_8C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TRIBE_Dialog_Vote is Move_90 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TRIBE_Dialog_Vote is LeftDown_94 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TRIBE_Dialog_Vote is LeftHold_98 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TRIBE_Dialog_Vote is LeftDrag_9C (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TRIBE_Dialog_Vote is LeftUp_A0 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TRIBE_Dialog_Vote is LeftDblClick_A4 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TRIBE_Dialog_Vote is RightDown_A8 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TRIBE_Dialog_Vote is RightHold_AC (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TRIBE_Dialog_Vote is RightDrag_B0 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TRIBE_Dialog_Vote is RightUp_B4 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TRIBE_Dialog_Vote is RightDblClick_B8 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TRIBE_Dialog_Vote is OwnKey_BC (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TRIBE_Dialog_Vote is OwnChar_C0 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TRIBE_Dialog_Vote is Notify_C4 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v50",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TRIBE_Dialog_Vote is GetRect_C8 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v51",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TRIBE_Dialog_Vote is Contains_CC (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v52",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TRIBE_Dialog_Vote is SetFocus_D0 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v53",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TRIBE_Dialog_Vote is SetTabLinks_D4 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v55",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TRIBE_Dialog_Vote is HelpAt_DC (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v57",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TRIBE_Dialog_Vote is AllOk_E4 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "B45C2F0",
+"name": "v60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TRIBE_Dialog_Vote is QueryPoint_F0 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "TScrBase_4511A0",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TribeTechHelpScreen is Delete_00 (collect.py view mapping, Source/gfx/tribetechhelpscreen.cpp)"
+},
+{
+"cls": "C_tpnl_obj_Base",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/sim/C_tpnl_obj_Base.hpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Panel_Button is Delete_00 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TRIBE_Panel_Button is Setup_04 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TRIBE_Panel_Button is SetPosSize_0C (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TRIBE_Panel_Button is SetActive_14 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TRIBE_Panel_Button is SetPositioning_18 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TRIBE_Panel_Button is SetRedraw_20 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TRIBE_Panel_Button is Draw_30 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_btn_parent",
+"name": "slot_13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TRIBE_Panel_Button is DrawBackground_34 (collect.py view mapping, Source/sim/tpnl_btn.cpp)"
+},
+{
+"cls": "C_tpnl_tim_Base",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/sim/tpnl_tim.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_004",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_010",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_014",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_018",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_020",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TPanel is SetRedraw_20 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_024",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_028",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_030",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_034",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_038",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_040",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_044",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_050",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_054",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_058",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_060",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_064",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_068",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_070",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_074",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_078",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_080",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_084",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_088",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_090",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_094",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "T58EF30Txt",
+"name": "t_098",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/sim/tribe_dialog_objective.cpp)"
+},
+{
+"cls": "CvAppBase_41C330",
+"name": "v00",
+"new": "DeletingDtor_000",
+"why": "N2: vtable slot 0 (+0x0) of RGE_Base_Game is DeletingDtor_000 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v004",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v010",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v014",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v018",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v020",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TPanel is SetRedraw_20 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v024",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v028",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v030",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v034",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v038",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v040",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v044",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v050",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v054",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v058",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v060",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v064",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v068",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v070",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v074",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v078",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v080",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v084",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v088",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v090",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v094",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v098",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "T5BB930Setup",
+"name": "v134",
+"new": "Slot77",
+"why": "N2: vtable slot 77 (+0x134) of TPanel is Slot77 (collect.py view mapping, Source/sim/tribe_game.cpp)"
+},
+{
+"cls": "C_tpnl_inv_Base",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/sim/tribe_panel_inven.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v00",
+"new": "DeletingDtor_000",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Game is DeletingDtor_000 (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v02",
+"new": "WndProc_008",
+"why": "N2: vtable slot 2 (+0x8) of TRIBE_Game is WndProc_008 (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v03",
+"new": "SetGameMode_00C",
+"why": "N2: vtable slot 3 (+0xC) of TRIBE_Game is SetGameMode_00C (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v05",
+"new": "SelectPlayer_014",
+"why": "N2: vtable slot 5 (+0x14) of TRIBE_Game is SelectPlayer_014 (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v06",
+"new": "GetError_018",
+"why": "N2: vtable slot 6 (+0x18) of TRIBE_Game is GetError_018 (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v07",
+"new": "GetMessage_01C",
+"why": "N2: vtable slot 7 (+0x1C) of TRIBE_Game is GetMessage_01C (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v08",
+"new": "GetStringStatic_020",
+"why": "N2: vtable slot 8 (+0x20) of TRIBE_Game is GetStringStatic_020 (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T5BD640App",
+"name": "v10",
+"new": "GetMessageText_028",
+"why": "N2: vtable slot 10 (+0x28) of TRIBE_Game is GetMessageText_028 (collect.py view mapping, Source/sim/tu_5BD520.cpp)"
+},
+{
+"cls": "T49F650Key",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/C_cluster_49F630.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TButtonPanel is Delete_00 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_001",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TButtonPanel is Setup_04 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_003",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TButtonPanel is SetPosSize_0C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_004",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TButtonPanel is SetColor_10 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_005",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TButtonPanel is SetActive_14 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_006",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TButtonPanel is SetPositioning_18 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_007",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TButtonPanel is SetFixedPos_1C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_008",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TButtonPanel is SetRedraw_20 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_009",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TButtonPanel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_010",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TButtonPanel is BeginDraw_28 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_011",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TButtonPanel is EndDraw_2C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_012",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TButtonPanel is Draw_30 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_013",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TButtonPanel is DrawBackground_34 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_014",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TButtonPanel is DrawOffset_38 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_015",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TButtonPanel is DrawBackground_3C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_016",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TButtonPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_017",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TButtonPanel is Present_44 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_019",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TButtonPanel is Idle_4C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_020",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TButtonPanel is Resize_50 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_021",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TButtonPanel is Paint_54 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_022",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TButtonPanel is Key_58 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_023",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TButtonPanel is Char_5C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_024",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TButtonPanel is Command_60 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_025",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TButtonPanel is User_64 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_026",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TButtonPanel is Timer_68 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_027",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TButtonPanel is Scroll_6C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_028",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TButtonPanel is MouseDown_70 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_029",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TButtonPanel is MouseMove_74 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_030",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TButtonPanel is MouseUp_78 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_031",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TButtonPanel is DblClick_7C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_032",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TButtonPanel is Wheel_80 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_033",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TButtonPanel is OwnWheel_84 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_034",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TButtonPanel is ExtraButton_88 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_035",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TButtonPanel is OwnExtraButton_8C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_036",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TButtonPanel is Move_90 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_037",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TButtonPanel is LeftDown_94 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_038",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TButtonPanel is LeftHold_98 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_039",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TButtonPanel is LeftDrag_9C (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_040",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TButtonPanel is LeftUp_A0 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_041",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TButtonPanel is LeftDblClick_A4 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_042",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TButtonPanel is RightDown_A8 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_043",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TButtonPanel is RightHold_AC (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_044",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TButtonPanel is RightDrag_B0 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_045",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TButtonPanel is RightUp_B4 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_046",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TButtonPanel is RightDblClick_B8 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_047",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TButtonPanel is OwnKey_BC (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_048",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TButtonPanel is OwnChar_C0 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_049",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TButtonPanel is Notify_C4 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_050",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TButtonPanel is GetRect_C8 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_051",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TButtonPanel is Contains_CC (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_052",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TButtonPanel is SetFocus_D0 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_053",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TButtonPanel is SetTabLinks_D4 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_055",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TButtonPanel is HelpAt_DC (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_057",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TButtonPanel is AllOk_E4 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "S4AF400",
+"name": "slot_060",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TButtonPanel is QueryPoint_F0 (collect.py view mapping, Source/ui/C_cluster_4AF360.hpp)"
+},
+{
+"cls": "T4B1E60Pnl",
+"name": "slot_00",
+"new": "Delete",
+"why": "N2: vtable slot 0 (+0x0) of C_cluster_47DA00 is Delete (collect.py view mapping, Source/ui/C_pnl_lst.cpp)"
+},
+{
+"cls": "T4B1390Scb",
+"name": "slot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of C_cluster_443B00 is Delete_00 (collect.py view mapping, Source/ui/C_pnl_lst.cpp)"
+},
+{
+"cls": "T4B1390Scb",
+"name": "slot_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of C_cluster_443B00 is Setup_04 (collect.py view mapping, Source/ui/C_pnl_lst.cpp)"
+},
+{
+"cls": "T4B1390Scb",
+"name": "slot_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of C_cluster_443B00 is SetPosSize_0C (collect.py view mapping, Source/ui/C_pnl_lst.cpp)"
+},
+{
+"cls": "T4B1390Scb",
+"name": "slot_04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of C_cluster_443B00 is SetColor_10 (collect.py view mapping, Source/ui/C_pnl_lst.cpp)"
+},
+{
+"cls": "T4B1390Scb",
+"name": "slot_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of C_cluster_443B00 is SetActive_14 (collect.py view mapping, Source/ui/C_pnl_lst.cpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TPanel is SetPosSize_0C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TPanel is SetFixedPos_1C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TPanel is SetRedraw_20 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TPanel is EndDraw_2C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TPanel is DrawBackground_3C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TPanel is Idle_4C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TPanel is Char_5C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TPanel is Scroll_6C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TPanel is DblClick_7C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TPanel is OwnExtraButton_8C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TPanel is LeftDrag_9C (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TPanel is LeftUp_A0 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TPanel is LeftDblClick_A4 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TPanel is RightDown_A8 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TPanel is RightHold_AC (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TPanel is RightDrag_B0 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TPanel is RightUp_B4 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TPanel is RightDblClick_B8 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TPanel is OwnKey_BC (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TPanel is OwnChar_C0 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4B60B0Owner",
+"name": "Vt_49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TPanel is Notify_C4 (collect.py view mapping, Source/ui/C_pnl_lst_shared.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TEasy_Panel is Delete_00 (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TEasy_Panel is Setup_04 (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TEasy_Panel is SetPosSize_0C (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TEasy_Panel is SetColor_10 (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TEasy_Panel is SetActive_14 (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TEasy_Panel is SetPositioning_18 (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TEasy_Panel is SetFixedPos_1C (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4A5C10",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TEasy_Panel is SetRedraw_20 (collect.py view mapping, Source/ui/C_vt621F6C.hpp)"
+},
+{
+"cls": "T4EA260_4EA260",
+"name": "slot_000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_History is Delete_00 (collect.py view mapping, Source/ui/C_vt6251E4.hpp)"
+},
+{
+"cls": "T4E91A0_4E91A0",
+"name": "slot_000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Dialog_Game_Mission is Delete_00 (collect.py view mapping, Source/ui/C_vt6251E4.hpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TEasy_Panel is Delete_00 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TEasy_Panel is Setup_04 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TEasy_Panel is SetPosSize_0C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TEasy_Panel is SetColor_10 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TEasy_Panel is SetActive_14 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TEasy_Panel is SetPositioning_18 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TEasy_Panel is SetFixedPos_1C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TEasy_Panel is SetRedraw_20 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TEasy_Panel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TEasy_Panel is BeginDraw_28 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TEasy_Panel is EndDraw_2C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TEasy_Panel is Draw_30 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TEasy_Panel is DrawBackground_34 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TEasy_Panel is DrawOffset_38 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TEasy_Panel is DrawBackground_3C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TEasy_Panel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TEasy_Panel is Present_44 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TEasy_Panel is Idle_4C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TEasy_Panel is Resize_50 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TEasy_Panel is Paint_54 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TEasy_Panel is Key_58 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TEasy_Panel is Char_5C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TEasy_Panel is Command_60 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TEasy_Panel is User_64 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TEasy_Panel is Timer_68 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TEasy_Panel is Scroll_6C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TEasy_Panel is MouseDown_70 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TEasy_Panel is MouseMove_74 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TEasy_Panel is MouseUp_78 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TEasy_Panel is DblClick_7C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TEasy_Panel is Wheel_80 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TEasy_Panel is OwnWheel_84 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TEasy_Panel is ExtraButton_88 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TEasy_Panel is OwnExtraButton_8C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TEasy_Panel is Move_90 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TEasy_Panel is LeftDown_94 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TEasy_Panel is LeftHold_98 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TEasy_Panel is LeftDrag_9C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TEasy_Panel is LeftUp_A0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TEasy_Panel is LeftDblClick_A4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TEasy_Panel is RightDown_A8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TEasy_Panel is RightHold_AC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TEasy_Panel is RightDrag_B0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TEasy_Panel is RightUp_B4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TEasy_Panel is RightDblClick_B8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TEasy_Panel is OwnKey_BC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TEasy_Panel is OwnChar_C0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TEasy_Panel is Notify_C4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TEasy_Panel is GetRect_C8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_51",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TEasy_Panel is Contains_CC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_52",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TEasy_Panel is SetFocus_D0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_53",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TEasy_Panel is SetTabLinks_D4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_55",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TEasy_Panel is HelpAt_DC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_57",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TEasy_Panel is AllOk_E4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TEasy_Panel is QueryPoint_F0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TEasy_Panel is Delete_00 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TEasy_Panel is Setup_04 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TEasy_Panel is SetPosSize_0C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TEasy_Panel is SetColor_10 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TEasy_Panel is SetActive_14 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TEasy_Panel is SetPositioning_18 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TEasy_Panel is SetFixedPos_1C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TEasy_Panel is SetRedraw_20 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TEasy_Panel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TEasy_Panel is BeginDraw_28 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TEasy_Panel is EndDraw_2C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TEasy_Panel is Draw_30 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TEasy_Panel is DrawBackground_34 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TEasy_Panel is DrawOffset_38 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TEasy_Panel is DrawBackground_3C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TEasy_Panel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TEasy_Panel is Present_44 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TEasy_Panel is Idle_4C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TEasy_Panel is Resize_50 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TEasy_Panel is Paint_54 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TEasy_Panel is Key_58 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TEasy_Panel is Char_5C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TEasy_Panel is Command_60 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TEasy_Panel is User_64 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TEasy_Panel is Timer_68 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TEasy_Panel is Scroll_6C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TEasy_Panel is MouseDown_70 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TEasy_Panel is MouseMove_74 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TEasy_Panel is MouseUp_78 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TEasy_Panel is DblClick_7C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TEasy_Panel is Wheel_80 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TEasy_Panel is OwnWheel_84 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TEasy_Panel is ExtraButton_88 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TEasy_Panel is OwnExtraButton_8C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TEasy_Panel is Move_90 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TEasy_Panel is LeftDown_94 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TEasy_Panel is LeftHold_98 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TEasy_Panel is LeftDrag_9C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TEasy_Panel is LeftUp_A0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TEasy_Panel is LeftDblClick_A4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TEasy_Panel is RightDown_A8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TEasy_Panel is RightHold_AC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TEasy_Panel is RightDrag_B0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TEasy_Panel is RightUp_B4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TEasy_Panel is RightDblClick_B8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TEasy_Panel is OwnKey_BC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TEasy_Panel is OwnChar_C0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TEasy_Panel is Notify_C4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TEasy_Panel is GetRect_C8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_51",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TEasy_Panel is Contains_CC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_52",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TEasy_Panel is SetFocus_D0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_53",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TEasy_Panel is SetTabLinks_D4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_55",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TEasy_Panel is HelpAt_DC (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_57",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TEasy_Panel is AllOk_E4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TEasy_Panel is QueryPoint_F0 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_63",
+"new": "Dispatch_fc",
+"why": "N2: vtable slot 63 (+0xFC) of TEasy_Panel is Dispatch_fc (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_77",
+"new": "CreateDropDown_134",
+"why": "N2: vtable slot 77 (+0x134) of TEasy_Panel is CreateDropDown_134 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "C_pnl_msg_Base",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/pnl_msg.cpp)"
+},
+{
+"cls": "B4CFC10",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/scr_ach.cpp)"
+},
+{
+"cls": "B500940",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/scr_multim.cpp)"
+},
+{
+"cls": "T505C60Game",
+"name": "s00",
+"new": "DeletingDtor_000",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Game is DeletingDtor_000 (collect.py view mapping, Source/ui/scr_sed.cpp)"
+},
+{
+"cls": "T505C60Game",
+"name": "s08",
+"new": "WndProc_008",
+"why": "N2: vtable slot 2 (+0x8) of TRIBE_Game is WndProc_008 (collect.py view mapping, Source/ui/scr_sed.cpp)"
+},
+{
+"cls": "B51E060",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/scr_vc.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TPanel is SetPosSize_0C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TPanel is SetFixedPos_1C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TPanel is SetRedraw_20 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TPanel is EndDraw_2C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TPanel is DrawBackground_3C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TPanel is Idle_4C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TPanel is Char_5C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TPanel is Scroll_6C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TPanel is DblClick_7C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TPanel is OwnExtraButton_8C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TPanel is LeftDrag_9C (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TPanel is LeftUp_A0 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TPanel is LeftDblClick_A4 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TPanel is RightDown_A8 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TPanel is RightHold_AC (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TPanel is RightDrag_B0 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TPanel is RightUp_B4 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TPanel is RightDblClick_B8 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TPanel is OwnKey_BC (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TPanel is OwnChar_C0 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TPanel is Notify_C4 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TPanel is GetRect_C8 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_51",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TPanel is Contains_CC (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_52",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TPanel is SetFocus_D0 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_53",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TPanel is SetTabLinks_D4 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_55",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TPanel is HelpAt_DC (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_57",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TPanel is AllOk_E4 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TPanel is QueryPoint_F0 (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "T446EA0Panel",
+"name": "Vt_63",
+"new": "SetText_FC",
+"why": "N2: vtable slot 63 (+0xFC) of TPanel is SetText_FC (collect.py view mapping, Source/ui/tribe_dialog_about.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TPanel is SetPosSize_0C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TPanel is SetFixedPos_1C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TPanel is SetRedraw_20 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s10",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s11",
+"new": "EndDraw_2C",
+"why": "N2: vtable slot 11 (+0x2C) of TPanel is EndDraw_2C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s12",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s13",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s14",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s15",
+"new": "DrawBackground_3C",
+"why": "N2: vtable slot 15 (+0x3C) of TPanel is DrawBackground_3C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s17",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s19",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TPanel is Idle_4C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s20",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s21",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s22",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s23",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TPanel is Char_5C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s24",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s25",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s26",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s27",
+"new": "Scroll_6C",
+"why": "N2: vtable slot 27 (+0x6C) of TPanel is Scroll_6C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s28",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s29",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s30",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s31",
+"new": "DblClick_7C",
+"why": "N2: vtable slot 31 (+0x7C) of TPanel is DblClick_7C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s32",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s33",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s34",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s35",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TPanel is OwnExtraButton_8C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s36",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s37",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s38",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s39",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TPanel is LeftDrag_9C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s40",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TPanel is LeftUp_A0 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s41",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TPanel is LeftDblClick_A4 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s42",
+"new": "RightDown_A8",
+"why": "N2: vtable slot 42 (+0xA8) of TPanel is RightDown_A8 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s43",
+"new": "RightHold_AC",
+"why": "N2: vtable slot 43 (+0xAC) of TPanel is RightHold_AC (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s44",
+"new": "RightDrag_B0",
+"why": "N2: vtable slot 44 (+0xB0) of TPanel is RightDrag_B0 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s45",
+"new": "RightUp_B4",
+"why": "N2: vtable slot 45 (+0xB4) of TPanel is RightUp_B4 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s46",
+"new": "RightDblClick_B8",
+"why": "N2: vtable slot 46 (+0xB8) of TPanel is RightDblClick_B8 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s47",
+"new": "OwnKey_BC",
+"why": "N2: vtable slot 47 (+0xBC) of TPanel is OwnKey_BC (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s48",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TPanel is OwnChar_C0 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s49",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TPanel is Notify_C4 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s50",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TPanel is GetRect_C8 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s51",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TPanel is Contains_CC (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s52",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TPanel is SetFocus_D0 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s53",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TPanel is SetTabLinks_D4 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s55",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TPanel is HelpAt_DC (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s57",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TPanel is AllOk_E4 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s60",
+"new": "QueryPoint_F0",
+"why": "N2: vtable slot 60 (+0xF0) of TPanel is QueryPoint_F0 (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "s63",
+"new": "SetText_FC",
+"why": "N2: vtable slot 63 (+0xFC) of TPanel is SetText_FC (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "P4D3C60",
+"name": "slot_67",
+"new": "SetBevel_10C",
+"why": "N2: vtable slot 67 (+0x10C) of TPanel is SetBevel_10C (collect.py view mapping, Source/ui/tribe_screen_aftermath.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v04",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v10",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v14",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v18",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v20",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TPanel is SetRedraw_20 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v24",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TPanel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v28",
+"new": "BeginDraw_28",
+"why": "N2: vtable slot 10 (+0x28) of TPanel is BeginDraw_28 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v30",
+"new": "Draw_30",
+"why": "N2: vtable slot 12 (+0x30) of TPanel is Draw_30 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v34",
+"new": "DrawBackground_34",
+"why": "N2: vtable slot 13 (+0x34) of TPanel is DrawBackground_34 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v38",
+"new": "DrawOffset_38",
+"why": "N2: vtable slot 14 (+0x38) of TPanel is DrawOffset_38 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v40",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v44",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TPanel is Present_44 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v50",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TPanel is Resize_50 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v54",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TPanel is Paint_54 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v58",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TPanel is Key_58 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v60",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TPanel is Command_60 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v64",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TPanel is User_64 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v68",
+"new": "Timer_68",
+"why": "N2: vtable slot 26 (+0x68) of TPanel is Timer_68 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v70",
+"new": "MouseDown_70",
+"why": "N2: vtable slot 28 (+0x70) of TPanel is MouseDown_70 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v74",
+"new": "MouseMove_74",
+"why": "N2: vtable slot 29 (+0x74) of TPanel is MouseMove_74 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v78",
+"new": "MouseUp_78",
+"why": "N2: vtable slot 30 (+0x78) of TPanel is MouseUp_78 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v80",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TPanel is Wheel_80 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v84",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TPanel is OwnWheel_84 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v88",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TPanel is ExtraButton_88 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v90",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TPanel is Move_90 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v94",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TPanel is LeftDown_94 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "TListPnl4E8620",
+"name": "v98",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TPanel is LeftHold_98 (collect.py view mapping, Source/ui/tribe_screen_campaign_game.cpp)"
+},
+{
+"cls": "B51BB40",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_edit_scenario.cpp)"
+},
+{
+"cls": "T44CBD0_4EE340",
+"name": "slot_000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Main_Menu is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_main_menu.cpp)"
+},
+{
+"cls": "T503350_4EE340",
+"name": "slot_000",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Main_Menu is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_main_menu.cpp)"
+},
+{
+"cls": "TScreen4F4920",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "T4920Ctl",
+"name": "s0",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "T4920Ctl",
+"name": "s1",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "T4920Ctl",
+"name": "s3",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TPanel is SetPosSize_0C (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "T4920Ctl",
+"name": "s4",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "T4920Ctl",
+"name": "slot_05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "T4920Ctl",
+"name": "slot_06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TPanel is SetPositioning_18 (collect.py view mapping, Source/ui/tribe_screen_mp_setup.cpp)"
+},
+{
+"cls": "B503E00",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_options.cpp)"
+},
+{
+"cls": "B503350",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_options.cpp)"
+},
+{
+"cls": "B504EB0",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_save_game.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TListPanel is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TListPanel is Setup_04 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TListPanel is SetPosSize_0C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TListPanel is SetColor_10 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TListPanel is SetActive_14 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s06",
+"new": "SetPositioning_18",
+"why": "N2: vtable slot 6 (+0x18) of TListPanel is SetPositioning_18 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s07",
+"new": "SetFixedPos_1C",
+"why": "N2: vtable slot 7 (+0x1C) of TListPanel is SetFixedPos_1C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s08",
+"new": "SetRedraw_20",
+"why": "N2: vtable slot 8 (+0x20) of TListPanel is SetRedraw_20 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s09",
+"new": "RedrawOverlaps_24",
+"why": "N2: vtable slot 9 (+0x24) of TListPanel is RedrawOverlaps_24 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s10",
+"new": "DrawOffsetAlt_40",
+"why": "N2: vtable slot 16 (+0x40) of TListPanel is DrawOffsetAlt_40 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s11",
+"new": "Present_44",
+"why": "N2: vtable slot 17 (+0x44) of TListPanel is Present_44 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s13",
+"new": "Idle_4C",
+"why": "N2: vtable slot 19 (+0x4C) of TListPanel is Idle_4C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s14",
+"new": "Resize_50",
+"why": "N2: vtable slot 20 (+0x50) of TListPanel is Resize_50 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s15",
+"new": "Paint_54",
+"why": "N2: vtable slot 21 (+0x54) of TListPanel is Paint_54 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s16",
+"new": "Key_58",
+"why": "N2: vtable slot 22 (+0x58) of TListPanel is Key_58 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s17",
+"new": "Char_5C",
+"why": "N2: vtable slot 23 (+0x5C) of TListPanel is Char_5C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s18",
+"new": "Command_60",
+"why": "N2: vtable slot 24 (+0x60) of TListPanel is Command_60 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s19",
+"new": "User_64",
+"why": "N2: vtable slot 25 (+0x64) of TListPanel is User_64 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s20",
+"new": "Wheel_80",
+"why": "N2: vtable slot 32 (+0x80) of TListPanel is Wheel_80 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s21",
+"new": "OwnWheel_84",
+"why": "N2: vtable slot 33 (+0x84) of TListPanel is OwnWheel_84 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s22",
+"new": "ExtraButton_88",
+"why": "N2: vtable slot 34 (+0x88) of TListPanel is ExtraButton_88 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s23",
+"new": "OwnExtraButton_8C",
+"why": "N2: vtable slot 35 (+0x8C) of TListPanel is OwnExtraButton_8C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s24",
+"new": "Move_90",
+"why": "N2: vtable slot 36 (+0x90) of TListPanel is Move_90 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s25",
+"new": "LeftDown_94",
+"why": "N2: vtable slot 37 (+0x94) of TListPanel is LeftDown_94 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s26",
+"new": "LeftHold_98",
+"why": "N2: vtable slot 38 (+0x98) of TListPanel is LeftHold_98 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s27",
+"new": "LeftDrag_9C",
+"why": "N2: vtable slot 39 (+0x9C) of TListPanel is LeftDrag_9C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s28",
+"new": "LeftUp_A0",
+"why": "N2: vtable slot 40 (+0xA0) of TListPanel is LeftUp_A0 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s29",
+"new": "LeftDblClick_A4",
+"why": "N2: vtable slot 41 (+0xA4) of TListPanel is LeftDblClick_A4 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s30",
+"new": "OwnChar_C0",
+"why": "N2: vtable slot 48 (+0xC0) of TListPanel is OwnChar_C0 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s31",
+"new": "Notify_C4",
+"why": "N2: vtable slot 49 (+0xC4) of TListPanel is Notify_C4 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s32",
+"new": "GetRect_C8",
+"why": "N2: vtable slot 50 (+0xC8) of TListPanel is GetRect_C8 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s33",
+"new": "Contains_CC",
+"why": "N2: vtable slot 51 (+0xCC) of TListPanel is Contains_CC (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s34",
+"new": "SetFocus_D0",
+"why": "N2: vtable slot 52 (+0xD0) of TListPanel is SetFocus_D0 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s35",
+"new": "SetTabLinks_D4",
+"why": "N2: vtable slot 53 (+0xD4) of TListPanel is SetTabLinks_D4 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s37",
+"new": "HelpAt_DC",
+"why": "N2: vtable slot 55 (+0xDC) of TListPanel is HelpAt_DC (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320List",
+"name": "s39",
+"new": "AllOk_E4",
+"why": "N2: vtable slot 57 (+0xE4) of TListPanel is AllOk_E4 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320Panel",
+"name": "s00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TPanel is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320Panel",
+"name": "s01",
+"new": "Setup_04",
+"why": "N2: vtable slot 1 (+0x4) of TPanel is Setup_04 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320Panel",
+"name": "s03",
+"new": "SetPosSize_0C",
+"why": "N2: vtable slot 3 (+0xC) of TPanel is SetPosSize_0C (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320Panel",
+"name": "s04",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of TPanel is SetColor_10 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "T51C320Panel",
+"name": "s05",
+"new": "SetActive_14",
+"why": "N2: vtable slot 5 (+0x14) of TPanel is SetActive_14 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "B51C320",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tribe_screen_select_scenario.cpp)"
+},
+{
+"cls": "SdBase4CC540",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tu_4CC540.cpp)"
+},
+{
+"cls": "B51CFE0",
+"name": "vslot_00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of TRIBE_Screen_Options is Delete_00 (collect.py view mapping, Source/ui/tu_51CFE0.cpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: slot 0 (+0x0) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 0 is Delete_00 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: slot 1 (+0x4) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 1 is Setup_04 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: slot 3 (+0xC) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 3 is SetPosSize_0C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: slot 4 (+0x10) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 4 is SetColor_10 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: slot 6 (+0x18) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 6 is SetPositioning_18 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: slot 7 (+0x1C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 7 is SetFixedPos_1C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: slot 8 (+0x20) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 8 is SetRedraw_20 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_09",
+"new": "RedrawOverlaps_24",
+"why": "N2: slot 9 (+0x24) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 9 is RedrawOverlaps_24 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: slot 10 (+0x28) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 10 is BeginDraw_28 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: slot 11 (+0x2C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 11 is EndDraw_2C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_12",
+"new": "Draw_30",
+"why": "N2: slot 12 (+0x30) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 12 is Draw_30 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_13",
+"new": "DrawBackground_34",
+"why": "N2: slot 13 (+0x34) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 13 is DrawBackground_34 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_14",
+"new": "DrawOffset_38",
+"why": "N2: slot 14 (+0x38) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 14 is DrawOffset_38 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_15",
+"new": "DrawBackground_3C",
+"why": "N2: slot 15 (+0x3C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 15 is DrawBackground_3C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: slot 16 (+0x40) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 16 is DrawOffsetAlt_40 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_17",
+"new": "Present_44",
+"why": "N2: slot 17 (+0x44) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 17 is Present_44 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: slot 19 (+0x4C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 19 is Idle_4C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_20",
+"new": "Resize_50",
+"why": "N2: slot 20 (+0x50) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 20 is Resize_50 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: slot 21 (+0x54) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 21 is Paint_54 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_22",
+"new": "Key_58",
+"why": "N2: slot 22 (+0x58) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 22 is Key_58 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_23",
+"new": "Char_5C",
+"why": "N2: slot 23 (+0x5C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 23 is Char_5C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_24",
+"new": "Command_60",
+"why": "N2: slot 24 (+0x60) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 24 is Command_60 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_25",
+"new": "User_64",
+"why": "N2: slot 25 (+0x64) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 25 is User_64 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_26",
+"new": "Timer_68",
+"why": "N2: slot 26 (+0x68) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 26 is Timer_68 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: slot 27 (+0x6C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 27 is Scroll_6C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_28",
+"new": "MouseDown_70",
+"why": "N2: slot 28 (+0x70) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 28 is MouseDown_70 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_29",
+"new": "MouseMove_74",
+"why": "N2: slot 29 (+0x74) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 29 is MouseMove_74 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_30",
+"new": "MouseUp_78",
+"why": "N2: slot 30 (+0x78) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 30 is MouseUp_78 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_31",
+"new": "DblClick_7C",
+"why": "N2: slot 31 (+0x7C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 31 is DblClick_7C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_32",
+"new": "Wheel_80",
+"why": "N2: slot 32 (+0x80) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 32 is Wheel_80 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: slot 33 (+0x84) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 33 is OwnWheel_84 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: slot 34 (+0x88) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 34 is ExtraButton_88 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: slot 35 (+0x8C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 35 is OwnExtraButton_8C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: slot 36 (+0x90) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 36 is Move_90 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: slot 37 (+0x94) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 37 is LeftDown_94 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: slot 38 (+0x98) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 38 is LeftHold_98 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: slot 39 (+0x9C) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 39 is LeftDrag_9C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: slot 40 (+0xA0) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 40 is LeftUp_A0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_41",
+"new": "LeftDblClick_A4",
+"why": "N2: slot 41 (+0xA4) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 41 is LeftDblClick_A4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: slot 42 (+0xA8) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 42 is RightDown_A8 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: slot 43 (+0xAC) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 43 is RightHold_AC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: slot 44 (+0xB0) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 44 is RightDrag_B0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: slot 45 (+0xB4) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 45 is RightUp_B4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_46",
+"new": "RightDblClick_B8",
+"why": "N2: slot 46 (+0xB8) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 46 is RightDblClick_B8 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_47",
+"new": "OwnKey_BC",
+"why": "N2: slot 47 (+0xBC) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 47 is OwnKey_BC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_48",
+"new": "OwnChar_C0",
+"why": "N2: slot 48 (+0xC0) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 48 is OwnChar_C0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_49",
+"new": "Notify_C4",
+"why": "N2: slot 49 (+0xC4) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 49 is Notify_C4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: slot 50 (+0xC8) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 50 is GetRect_C8 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_51",
+"new": "Contains_CC",
+"why": "N2: slot 51 (+0xCC) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 51 is Contains_CC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_52",
+"new": "SetFocus_D0",
+"why": "N2: slot 52 (+0xD0) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 52 is SetFocus_D0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_53",
+"new": "SetTabLinks_D4",
+"why": "N2: slot 53 (+0xD4) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 53 is SetTabLinks_D4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_55",
+"new": "HelpAt_DC",
+"why": "N2: slot 55 (+0xDC) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 55 is HelpAt_DC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_57",
+"new": "AllOk_E4",
+"why": "N2: slot 57 (+0xE4) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 57 is AllOk_E4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Obj",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: slot 60 (+0xF0) of a 62-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 60 is QueryPoint_F0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_00",
+"new": "Delete_00",
+"why": "N2: slot 0 (+0x0) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 0 is Delete_00 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_01",
+"new": "Setup_04",
+"why": "N2: slot 1 (+0x4) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 1 is Setup_04 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_03",
+"new": "SetPosSize_0C",
+"why": "N2: slot 3 (+0xC) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 3 is SetPosSize_0C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_04",
+"new": "SetColor_10",
+"why": "N2: slot 4 (+0x10) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 4 is SetColor_10 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_06",
+"new": "SetPositioning_18",
+"why": "N2: slot 6 (+0x18) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 6 is SetPositioning_18 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_07",
+"new": "SetFixedPos_1C",
+"why": "N2: slot 7 (+0x1C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 7 is SetFixedPos_1C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_08",
+"new": "SetRedraw_20",
+"why": "N2: slot 8 (+0x20) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 8 is SetRedraw_20 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_09",
+"new": "RedrawOverlaps_24",
+"why": "N2: slot 9 (+0x24) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 9 is RedrawOverlaps_24 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: slot 10 (+0x28) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 10 is BeginDraw_28 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: slot 11 (+0x2C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 11 is EndDraw_2C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_12",
+"new": "Draw_30",
+"why": "N2: slot 12 (+0x30) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 12 is Draw_30 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_13",
+"new": "DrawBackground_34",
+"why": "N2: slot 13 (+0x34) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 13 is DrawBackground_34 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_14",
+"new": "DrawOffset_38",
+"why": "N2: slot 14 (+0x38) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 14 is DrawOffset_38 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_15",
+"new": "DrawBackground_3C",
+"why": "N2: slot 15 (+0x3C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 15 is DrawBackground_3C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: slot 16 (+0x40) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 16 is DrawOffsetAlt_40 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_17",
+"new": "Present_44",
+"why": "N2: slot 17 (+0x44) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 17 is Present_44 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: slot 19 (+0x4C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 19 is Idle_4C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_20",
+"new": "Resize_50",
+"why": "N2: slot 20 (+0x50) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 20 is Resize_50 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: slot 21 (+0x54) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 21 is Paint_54 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_22",
+"new": "Key_58",
+"why": "N2: slot 22 (+0x58) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 22 is Key_58 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_23",
+"new": "Char_5C",
+"why": "N2: slot 23 (+0x5C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 23 is Char_5C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_24",
+"new": "Command_60",
+"why": "N2: slot 24 (+0x60) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 24 is Command_60 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_25",
+"new": "User_64",
+"why": "N2: slot 25 (+0x64) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 25 is User_64 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_26",
+"new": "Timer_68",
+"why": "N2: slot 26 (+0x68) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 26 is Timer_68 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: slot 27 (+0x6C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 27 is Scroll_6C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_28",
+"new": "MouseDown_70",
+"why": "N2: slot 28 (+0x70) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 28 is MouseDown_70 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_29",
+"new": "MouseMove_74",
+"why": "N2: slot 29 (+0x74) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 29 is MouseMove_74 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_30",
+"new": "MouseUp_78",
+"why": "N2: slot 30 (+0x78) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 30 is MouseUp_78 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_31",
+"new": "DblClick_7C",
+"why": "N2: slot 31 (+0x7C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 31 is DblClick_7C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_32",
+"new": "Wheel_80",
+"why": "N2: slot 32 (+0x80) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 32 is Wheel_80 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: slot 33 (+0x84) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 33 is OwnWheel_84 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: slot 34 (+0x88) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 34 is ExtraButton_88 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: slot 35 (+0x8C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 35 is OwnExtraButton_8C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: slot 36 (+0x90) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 36 is Move_90 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: slot 37 (+0x94) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 37 is LeftDown_94 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: slot 38 (+0x98) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 38 is LeftHold_98 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: slot 39 (+0x9C) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 39 is LeftDrag_9C (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: slot 40 (+0xA0) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 40 is LeftUp_A0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_41",
+"new": "LeftDblClick_A4",
+"why": "N2: slot 41 (+0xA4) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 41 is LeftDblClick_A4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: slot 42 (+0xA8) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 42 is RightDown_A8 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: slot 43 (+0xAC) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 43 is RightHold_AC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: slot 44 (+0xB0) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 44 is RightDrag_B0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: slot 45 (+0xB4) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 45 is RightUp_B4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_46",
+"new": "RightDblClick_B8",
+"why": "N2: slot 46 (+0xB8) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 46 is RightDblClick_B8 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_47",
+"new": "OwnKey_BC",
+"why": "N2: slot 47 (+0xBC) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 47 is OwnKey_BC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_48",
+"new": "OwnChar_C0",
+"why": "N2: slot 48 (+0xC0) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 48 is OwnChar_C0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_49",
+"new": "Notify_C4",
+"why": "N2: slot 49 (+0xC4) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 49 is Notify_C4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: slot 50 (+0xC8) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 50 is GetRect_C8 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_51",
+"new": "Contains_CC",
+"why": "N2: slot 51 (+0xCC) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 51 is Contains_CC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_52",
+"new": "SetFocus_D0",
+"why": "N2: slot 52 (+0xD0) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 52 is SetFocus_D0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_53",
+"new": "SetTabLinks_D4",
+"why": "N2: slot 53 (+0xD4) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 53 is SetTabLinks_D4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_55",
+"new": "HelpAt_DC",
+"why": "N2: slot 55 (+0xDC) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 55 is HelpAt_DC (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_57",
+"new": "AllOk_E4",
+"why": "N2: slot 57 (+0xE4) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 57 is AllOk_E4 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4ED280Self",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: slot 60 (+0xF0) of a 73-slot panel vtable view (its named slots SetActive_14 sit at TPanel's indices); TPanel slot 60 is QueryPoint_F0 (Source/ui/C_cluster_4ED280.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_1",
+"new": "Setup_04",
+"why": "N2: slot 1 (+0x4) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 1 is Setup_04 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_4",
+"new": "SetColor_10",
+"why": "N2: slot 4 (+0x10) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 4 is SetColor_10 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_7",
+"new": "SetFixedPos_1C",
+"why": "N2: slot 7 (+0x1C) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 7 is SetFixedPos_1C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_9",
+"new": "RedrawOverlaps_24",
+"why": "N2: slot 9 (+0x24) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 9 is RedrawOverlaps_24 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: slot 10 (+0x28) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 10 is BeginDraw_28 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: slot 11 (+0x2C) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 11 is EndDraw_2C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: slot 16 (+0x40) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 16 is DrawOffsetAlt_40 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: slot 19 (+0x4C) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 19 is Idle_4C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: slot 21 (+0x54) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 21 is Paint_54 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: slot 27 (+0x6C) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 27 is Scroll_6C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: slot 33 (+0x84) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 33 is OwnWheel_84 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: slot 34 (+0x88) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 34 is ExtraButton_88 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: slot 35 (+0x8C) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 35 is OwnExtraButton_8C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: slot 36 (+0x90) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 36 is Move_90 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: slot 37 (+0x94) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 37 is LeftDown_94 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: slot 38 (+0x98) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 38 is LeftHold_98 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: slot 39 (+0x9C) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 39 is LeftDrag_9C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: slot 40 (+0xA0) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 40 is LeftUp_A0 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: slot 42 (+0xA8) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 42 is RightDown_A8 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: slot 43 (+0xAC) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 43 is RightHold_AC (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: slot 44 (+0xB0) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 44 is RightDrag_B0 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: slot 45 (+0xB4) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 45 is RightUp_B4 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: slot 50 (+0xC8) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 50 is GetRect_C8 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFDE0",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: slot 60 (+0xF0) of a 64-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 60 is QueryPoint_F0 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_1",
+"new": "Setup_04",
+"why": "N2: slot 1 (+0x4) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 1 is Setup_04 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_4",
+"new": "SetColor_10",
+"why": "N2: slot 4 (+0x10) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 4 is SetColor_10 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_7",
+"new": "SetFixedPos_1C",
+"why": "N2: slot 7 (+0x1C) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 7 is SetFixedPos_1C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_9",
+"new": "RedrawOverlaps_24",
+"why": "N2: slot 9 (+0x24) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 9 is RedrawOverlaps_24 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_10",
+"new": "BeginDraw_28",
+"why": "N2: slot 10 (+0x28) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 10 is BeginDraw_28 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_11",
+"new": "EndDraw_2C",
+"why": "N2: slot 11 (+0x2C) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 11 is EndDraw_2C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_16",
+"new": "DrawOffsetAlt_40",
+"why": "N2: slot 16 (+0x40) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 16 is DrawOffsetAlt_40 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_19",
+"new": "Idle_4C",
+"why": "N2: slot 19 (+0x4C) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 19 is Idle_4C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_21",
+"new": "Paint_54",
+"why": "N2: slot 21 (+0x54) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 21 is Paint_54 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_27",
+"new": "Scroll_6C",
+"why": "N2: slot 27 (+0x6C) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 27 is Scroll_6C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_33",
+"new": "OwnWheel_84",
+"why": "N2: slot 33 (+0x84) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 33 is OwnWheel_84 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_34",
+"new": "ExtraButton_88",
+"why": "N2: slot 34 (+0x88) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 34 is ExtraButton_88 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_35",
+"new": "OwnExtraButton_8C",
+"why": "N2: slot 35 (+0x8C) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 35 is OwnExtraButton_8C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_36",
+"new": "Move_90",
+"why": "N2: slot 36 (+0x90) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 36 is Move_90 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_37",
+"new": "LeftDown_94",
+"why": "N2: slot 37 (+0x94) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 37 is LeftDown_94 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_38",
+"new": "LeftHold_98",
+"why": "N2: slot 38 (+0x98) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 38 is LeftHold_98 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_39",
+"new": "LeftDrag_9C",
+"why": "N2: slot 39 (+0x9C) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 39 is LeftDrag_9C (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_40",
+"new": "LeftUp_A0",
+"why": "N2: slot 40 (+0xA0) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 40 is LeftUp_A0 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_42",
+"new": "RightDown_A8",
+"why": "N2: slot 42 (+0xA8) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 42 is RightDown_A8 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_43",
+"new": "RightHold_AC",
+"why": "N2: slot 43 (+0xAC) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 43 is RightHold_AC (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_44",
+"new": "RightDrag_B0",
+"why": "N2: slot 44 (+0xB0) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 44 is RightDrag_B0 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_45",
+"new": "RightUp_B4",
+"why": "N2: slot 45 (+0xB4) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 45 is RightUp_B4 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_50",
+"new": "GetRect_C8",
+"why": "N2: slot 50 (+0xC8) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 50 is GetRect_C8 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "T4FFE00",
+"name": "Vt_60",
+"new": "QueryPoint_F0",
+"why": "N2: slot 60 (+0xF0) of a 63-slot panel vtable view (its named slots Delete_00,SetPosSize_0C,SetActive_14 sit at TPanel's indices); TPanel slot 60 is QueryPoint_F0 (Source/ui/S4FFDE0.hpp)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_61",
+"new": "GetDesignH_F4",
+"why": "N2: vtable 0x622060 +0xF4 = 0x4474F0 GetDesignH (returns design_h_FC)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_62",
+"new": "GetDesignW_F8",
+"why": "N2: vtable +0xF8 = 0x447500 GetDesignW"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_63",
+"new": "DrawBackground_FC",
+"why": "N2: vtable +0xFC = 0x4A2F90 TEasy_Panel::DrawBackground_4A2F90"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_64",
+"new": "SetDesignSize_100",
+"why": "N2: vtable +0x100 = 0x4A3410 TEasy_Panel::SetDesignSize_4A3410"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_65",
+"new": "CreateButtonFromIds_104",
+"why": "N2: vtable +0x104 = 0x4A3D40: loads the two string ids (0x4A2140), then CreateButton +0x108"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_66",
+"new": "CreateButton_108",
+"why": "N2: vtable +0x108 = 0x4A3DE0 CreateButton_4A3DE0"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_67",
+"new": "CreateShapeButton_10C",
+"why": "N2: vtable +0x10C = 0x4A4010 CreateShapeButton_4A4010"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_68",
+"new": "CreateShapeButton2_110",
+"why": "N2: vtable +0x110 = 0x4A4270 CreateShapeButton_4A4270 (style-2 sibling)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_69",
+"new": "CreateTextFromId_114",
+"why": "N2: vtable +0x114 = 0x4A44D0: loads string id into a buffer, then CreateText +0x11C"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_71",
+"new": "CreateText_11C",
+"why": "N2: vtable +0x11C = 0x4A4600 CreateText_4A4600"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_75",
+"new": "CreateInput_12C",
+"why": "N2: vtable +0x12C = 0x4A4B20: news the 0x1D8-byte input panel (sizeof TInputPanel) and sets it up through 0x4B46C0"
+},
+{
+"cls": "TEasy_Panel",
+"name": "slot_76",
+"new": "CreateEdit_130",
+"why": "N2: vtable +0x130 = 0x4A4CE0 CreateEdit_4A4CE0"
+},
+{
+"cls": "TEasy_Panel",
+"name": "M_4A3D40",
+"new": "CreateButtonFromIds_4A3D40",
+"why": "N2: vtable +0x104 body (string ids to buffers, then +0x108)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "M_4A44D0",
+"new": "CreateTextFromId_4A44D0",
+"why": "N2: vtable +0x114 body (string id to buffer, then +0x11C)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "M_4A4B20",
+"new": "CreateInput_4A4B20",
+"why": "N2: vtable +0x12C body (new 0x1D8-byte input panel, 0x4B46C0 setup)"
+},
+{
+"cls": "B45C2F0",
+"name": "v61",
+"new": "GetDesignH_F4",
+"why": "N2: vtable slot 61 (+0xF4) of TRIBE_Dialog_Vote is GetDesignH_F4 (collect.py view mapping, Source/gfx/tribe_dialog_vote.cpp)"
+},
+{
+"cls": "G4D70Pnl",
+"name": "s00",
+"new": "Delete_00",
+"why": "N2: vtable slot 0 (+0x0) of C_cluster_4AF360 is Delete_00 (collect.py view mapping, Source/ui/C_scr_game.cpp)"
+},
+{
+"cls": "G4D70Pnl",
+"name": "s10",
+"new": "SetColor_10",
+"why": "N2: vtable slot 4 (+0x10) of C_cluster_4AF360 is SetColor_10 (collect.py view mapping, Source/ui/C_scr_game.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_61",
+"new": "GetDesignH_F4",
+"why": "N2: vtable slot 61 (+0xF4) of TEasy_Panel is GetDesignH_F4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A2F40",
+"name": "Vt_62",
+"new": "GetDesignW_F8",
+"why": "N2: vtable slot 62 (+0xF8) of TEasy_Panel is GetDesignW_F8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_61",
+"new": "GetDesignH_F4",
+"why": "N2: vtable slot 61 (+0xF4) of TEasy_Panel is GetDesignH_F4 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_62",
+"new": "GetDesignW_F8",
+"why": "N2: vtable slot 62 (+0xF8) of TEasy_Panel is GetDesignW_F8 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_64",
+"new": "SetDesignSize_100",
+"why": "N2: vtable slot 64 (+0x100) of TEasy_Panel is SetDesignSize_100 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_65",
+"new": "CreateButtonFromIds_104",
+"why": "N2: vtable slot 65 (+0x104) of TEasy_Panel is CreateButtonFromIds_104 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_66",
+"new": "CreateButton_108",
+"why": "N2: vtable slot 66 (+0x108) of TEasy_Panel is CreateButton_108 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_67",
+"new": "CreateShapeButton_10C",
+"why": "N2: vtable slot 67 (+0x10C) of TEasy_Panel is CreateShapeButton_10C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_68",
+"new": "CreateShapeButton2_110",
+"why": "N2: vtable slot 68 (+0x110) of TEasy_Panel is CreateShapeButton2_110 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_69",
+"new": "CreateTextFromId_114",
+"why": "N2: vtable slot 69 (+0x114) of TEasy_Panel is CreateTextFromId_114 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_71",
+"new": "CreateText_11C",
+"why": "N2: vtable slot 71 (+0x11C) of TEasy_Panel is CreateText_11C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_75",
+"new": "CreateInput_12C",
+"why": "N2: vtable slot 75 (+0x12C) of TEasy_Panel is CreateInput_12C (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "S4A55F0",
+"name": "Vt_76",
+"new": "CreateEdit_130",
+"why": "N2: vtable slot 76 (+0x130) of TEasy_Panel is CreateEdit_130 (collect.py view mapping, Source/ui/panel_ez.cpp)"
+},
+{
+"cls": "TEditPanel",
+"name": "M_4A1C10",
+"new": "Split_4A1C10",
+"why": "N2: same address as Split_4A1C10 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "S4AF2E0",
+"name": "M_4A0460",
+"new": "Setup_4A0460",
+"why": "N2: same address as Setup_4A0460 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "SGObj",
+"name": "M_4AD440",
+"new": "Stance_4AD440",
+"why": "N2: same address as Stance_4AD440 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "SGSelObj",
+"name": "M_52C040",
+"new": "HasGroup_52C040",
+"why": "N2: same address as HasGroup_52C040 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "SGPnl",
+"name": "M_4AF9F0",
+"new": "GetState_4AF9F0",
+"why": "N2: same address as GetState_4AF9F0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "C_cluster_4B3220",
+"name": "M_4B32E0",
+"new": "GetText_4B32E0",
+"why": "N2: same address as GetText_4B32E0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "S4CGetBulk",
+"name": "M_4CE380",
+"new": "SetName_4CE380",
+"why": "N2: same address as SetName_4CE380 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T4A3DE0Button",
+"name": "M_4AF2E0",
+"new": "Setup_4AF2E0",
+"why": "N2: same address as Setup_4AF2E0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T4A3DE0Button",
+"name": "M_4B0EA0",
+"new": "Sound_4B0EA0",
+"why": "N2: same address as Sound_4B0EA0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "M_4A66F0",
+"new": "Redraw_4A66F0",
+"why": "N2: same address as Redraw_4A66F0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "TEasy_Panel",
+"name": "M_4A6520",
+"new": "SetHelp_4A6520",
+"why": "N2: same address as SetHelp_4A6520 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "TRIBE_Screen_Credits",
+"name": "M_4B9B90",
+"new": "Draw_4B9B90",
+"why": "N2: same address as Draw_4B9B90 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T6251Panel",
+"name": "M_4BD6A0",
+"new": "GetTextRect_4BD6A0",
+"why": "N2: same address as GetTextRect_4BD6A0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T6251Panel",
+"name": "M_4B0EA0",
+"new": "Sound_4B0EA0",
+"why": "N2: same address as Sound_4B0EA0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T6251Pic",
+"name": "M_4B8040",
+"new": "Setup_4B8040",
+"why": "N2: same address as Setup_4B8040 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "C_cluster_42E2F0",
+"name": "M_42D580",
+"new": "PlayerState_42D580",
+"why": "N2: same address as PlayerState_42D580 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "C_global_669558",
+"name": "M_437C60",
+"new": "Name_437C60",
+"why": "N2: same address as Name_437C60 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "C_global_669558",
+"name": "M_437FD0",
+"new": "Enum_437FD0",
+"why": "N2: same address as Enum_437FD0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "ViewObject",
+"name": "M_52C040",
+"new": "HasGroup_52C040",
+"why": "N2: same address as HasGroup_52C040 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T41EA60Dialog",
+"name": "M_4B9B60",
+"new": "Setup_4B9B60",
+"why": "N2: same address as Setup_4B9B60 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T41D7F0Draw",
+"name": "M_45E2C0",
+"new": "HasMode_45E2C0",
+"why": "N2: same address as HasMode_45E2C0 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T41B0",
+"name": "M_42D210",
+"new": "IsPaused_42D210",
+"why": "N2: same address as IsPaused_42D210 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "T5BB930Comm",
+"name": "M_42D490",
+"new": "IsHost_42D490",
+"why": "N2: same address as IsHost_42D490 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "C_cluster_439840",
+"name": "M_439C90",
+"new": "Load_439C90",
+"why": "N2: same address as Load_439C90 elsewhere (bodies are found by the _ADDR suffix)"
+},
+{
+"cls": "TribeTechHelpScreen",
+"name": "M_4B9B60",
+"new": "Setup_4B9B60",
+"why": "N2: same address as Setup_4B9B60 elsewhere (bodies are found by the _ADDR suffix)"
 }
 ]
