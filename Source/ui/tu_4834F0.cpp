@@ -715,6 +715,9 @@ int C_cluster_483790::MarkCell_484A30(int level, int x, int y, float px, float p
 // split combined bounds check into four early-return ifs (34); guided_search 34 -> 34.
 // 2026-12-21 (34 -> 33, guided_search --prio): x0 defined before size. prioscan: forcing size
 // 100 -> 69 with i 20 -> 42 gives blk 9 (size alone 79: 17); size must lose eax to x.
+// wave 7 2026-12-22 (33 -> 27, D6 unnamex): x0, x1 and y1 un-named (the bounds written in the loop
+// tests). Left: the entry registers (this/x in edx/eax vs eax/edx), the original's `size + y0` temp
+// spilled into the level slot before `lea ebx,[ecx-1]`; a `j = size + y0` first def: 33/34.
 WIP_FUNC(0x484BE0)
 char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float py,
                                       float r, float maxd)
@@ -725,13 +728,10 @@ char C_cluster_483790::InRange_484BE0(int level, int x, int y, float px, float p
     maxd += 0.5f;
     px -= 0.5f;
     py -= 0.5f;
-    int x0 = x << level;
     int size = 1 << level;
     int y0 = y << level;
-    int x1 = size + x0 - 1;
-    int y1 = size + y0 - 1;
-    for (int i = x0; i <= x1; i++) {
-        for (int j = y0; j <= y1; j++) {
+    for (int i = x << level; i <= size + (x << level) - 1; i++) {
+        for (int j = y0; j <= size + y0 - 1; j++) {
             if (levels[0][i][j].a) {
                 float dx = (float)i - px;
                 if (dx < 0.0f) dx = -dx;
