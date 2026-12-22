@@ -19013,13 +19013,13 @@
     "address": "0x476750",
     "name": "sub_476750",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x476B00",
     "name": "sub_476B00",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x474C20",
@@ -19043,13 +19043,13 @@
     "address": "0x476B10",
     "name": "sub_476B10",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x476B20",
     "name": "sub_476B20",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x474AC0",
@@ -19061,7 +19061,7 @@
     "address": "0x476A90",
     "name": "sub_476A90",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x47A080",
@@ -19163,7 +19163,7 @@
     "address": "0x4769B0",
     "name": "sub_4769B0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    }
   ],
   "extra_methods": [
@@ -19171,7 +19171,7 @@
     "address": "0x4769A0",
     "name": "sub_4769A0",
     "state": "matched",
-    "file": "Source/ui/C_vt620C7C.cpp",
+    "file": "Source/ui/rge_master_doppelganger_object.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -74602,13 +74602,13 @@
     "address": "0x4766F0",
     "name": "sub_4766F0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x4768E0",
     "name": "sub_4768E0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x476B30",
@@ -74712,7 +74712,7 @@
     "address": "0x4767E0",
     "name": "sub_4767E0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x476C20",
@@ -74786,7 +74786,7 @@
     "address": "0x476860",
     "name": "sub_476860",
     "state": "matched",
-    "file": "Source/ui/C_cluster_473C10.cpp"
+    "file": "Source/ui/rge_master_doppelganger_object.cpp"
    },
    {
     "address": "0x476CA0",

@@ -5328,7 +5328,9 @@
    "0x476B00",
    "0x476B10",
    "0x476B20"
-  ]
+  ],
+  "path": "Source/ui/rge_master_doppelganger_object.cpp",
+  "path_name": "inferred: core vt:0x620F40 RGE_Master_Doppelganger_Object"
  },
  "TU098": {
   "kind": "game",

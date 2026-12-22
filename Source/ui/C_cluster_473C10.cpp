@@ -1179,86 +1179,6 @@ int RGE_Master_Combat_Object::Damage_476620(RGE_Master_Combat_Object* att)
 }
 
 #ifndef MATCHED_NATIVE
-// 0x4766F0 — type-25 copy ctor (vtable 0x620F40).
-MATCH_FUNC(0x4766F0)
-TMasterCopy25_4766F0::TMasterCopy25_4766F0(void* src, int copy) : TMasterCopyBase20(src)
-{
-    *(int*)this = 0x620f40;
-    if (copy)
-        ((RGE_Master_Doppelganger_Object*)this)->Copy_4768E0((RGE_Master_Doppelganger_Object*)src);
-}
-
-// 0x476770 — type-25 load ctor (vtable 0x620F40).
-MATCH_FUNC(0x476770)
-TMasterLoad25_476770::TMasterLoad25_476770(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3, int load)
-    : TMasterLoadBase20(fd, tbl2, tbl3)
-{
-    *(int*)this = 0x620f40;
-    if (load)
-        ((RGE_Master_Doppelganger_Object*)this)->Load_476900(fd, tbl2, tbl3);
-}
-
-// 0x4767E0 — type-25 text-read ctor (vtable 0x620F40).
-MATCH_FUNC(0x4767E0)
-TMasterRead25_4767E0::TMasterRead25_4767E0(void* f, int a2, int a3, int a4, int rd)
-    : TMasterReadBase20(f, a2, a3, a4)
-{
-    *(int*)this = 0x620f40;
-    if (rd)
-        ((RGE_Master_Doppelganger_Object*)this)->Read_476930(f, a2, a3, a4);
-}
-
-// 0x476860 — type-25 table-load ctor (vtable 0x620F40).
-MATCH_FUNC(0x476860)
-TMasterTbl25_476860::TMasterTbl25_476860(int fd, void** tbl, int a3, int a4, int ld)
-    : TMasterTblBase20(fd, tbl, a3, a4)
-{
-    *(int*)this = 0x620f40;
-    if (ld)
-        ((RGE_Master_Doppelganger_Object*)this)->Load_476970(fd, tbl, a3, a4);
-}
-#endif
-
-// 0x4768E0 — copy the type-25 record (type-20 copy, +0x6d forced to 3).
-MATCH_FUNC(0x4768E0)
-int RGE_Master_Doppelganger_Object::Copy_4768E0(RGE_Master_Doppelganger_Object* src)
-{
-    Copy_4749B0(src);
-    type = 25;
-    fog_visibility_6d = 3;
-    return 1;
-}
-
-// 0x476900 — load the type-25 record (the type-20 load, retyped).
-MATCH_FUNC(0x476900)
-int RGE_Master_Doppelganger_Object::Load_476900(int fd, RGE_Sprite** tbl2, RGE_Sound** tbl3)
-{
-    Load_4749E0(fd, tbl2, tbl3);
-    type = 25;
-    return 1;
-}
-
-// 0x476930 — text-read the type-25 record (type-20 read, +0xb0 set).
-MATCH_FUNC(0x476930)
-int RGE_Master_Doppelganger_Object::Read_476930(void* f, int a2, int a3, int a4)
-{
-    Read_474A20(f, a2, a3, a4);
-    type = 25;
-    recyclable_b0 = 1;
-    return 1;
-}
-
-// 0x476970 — table-load the type-25 record (type-20 load, +0x6d forced to 3).
-MATCH_FUNC(0x476970)
-int RGE_Master_Doppelganger_Object::Load_476970(int fd, void** tbl, int a3, int a4)
-{
-    Load_474A70(fd, tbl, a3, a4);
-    type = 25;
-    fog_visibility_6d = 3;
-    return 1;
-}
-
-#ifndef MATCHED_NATIVE
 // 0x4769B0 / 0x476A90 — type-25 master record factory and clone.
 // The returned pool object is a vtable-0x6205D0 unit; slot +0x2EC (index 187)
 // takes the type record, world, x, y, a5 and the target as stack args.
@@ -1468,27 +1388,6 @@ public:
     char pad_00[0xcc];
 };
 
-// 0x4769B0 — make a type-25 unit: reuse a pool object when fb0 is set via
-// 0x5EA880(type), else new the 0xCC-byte vtable-0x6205D0 unit through 0x45CEA0.
-MATCH_FUNC(0x4769B0)
-void* RGE_Master_Doppelganger_Object::Make_4769B0(void* world, float x, float y, int a5, void* t)
-{
-    if (recyclable_b0) {
-        T4769B0Obj* o = ((T4769B0World*)world)->pool_8c->Find_5EA880(type);
-        if (o) {
-            o->M_2EC(this, world, x, y, a5, t);
-            return o;
-        }
-    }
-    return new T45CEA0Object((int)this, (int)world, x, y, a5, 1, t);
-}
-
-// 0x476A90 — clone: new 0xC8-byte copy via the type-25 copy ctor 0x4766F0.
-MATCH_FUNC(0x476A90)
-void* RGE_Master_Doppelganger_Object::Clone_476A90()
-{
-    return new TMasterCopy25_4766F0(this, 1);
-}
 #endif
 
 // 0x476B30 — type-60 copy ctor (vtable 0x621028).

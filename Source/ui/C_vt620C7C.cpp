@@ -222,7 +222,6 @@ void RGE_Master_Action_Object::PlayMoveSound_474740(int a1)
         move_sound_114->Play_51FF10(1, 0, 0, -1, -1);
 }
 
-
 void Sc4745D0::M_4745D0(int a1)
 {
     ((Ta477C60*)this)->Other_477C60(a1);
@@ -320,48 +319,15 @@ void* RGE_Master_Combat_Object::Make_4759D0(S4778C0Arg* arg, int a2, int a3, int
     return new SNew4759D0(this, arg, a2, a3, a4, 1);
 }
 #include "ui/C_vt620F40.hpp"
-MATCH_FUNC(0x476750)
-RGE_Master_Doppelganger_Object* RGE_Master_Doppelganger_Object::D_476750(int flags)
-{
-    (this)->Dtor_4769A0();
-    if (flags & 1)
-        sub_5F90B0(this);
-    return this;
-}
 
 // 0x4769A0 — install the vtable at 0x620F40 and forward to 0x474AB0.
 extern void sub_474AB0();
-MATCH_FUNC(0x4769A0)
-void RGE_Master_Doppelganger_Object::Dtor_4769A0()
-{
-    *(void**)this = (void*)0x620F40;
-    sub_474AB0();
-}
 
 // 0x476B00 — thiscall forwarder to 0x474C00.
 class T474C00 {
 public:
     void Update_474C00(int a1);
 };
-MATCH_FUNC(0x476B00)
-void RGE_Master_Doppelganger_Object::Update_476B00(int a1)
-{
-    ((T474C00*)this)->Update_474C00(a1);
-}
-
-// 0x476B10 — thiscall forwarder to 0x474CB0.
-MATCH_FUNC(0x476B10)
-void RGE_Master_Doppelganger_Object::Save_476B10(int a1)
-{
-    ((T474CB0*)this)->Other_474CB0(a1);
-}
-
-// 0x476B20 — thiscall forwarder to 0x474CE0.
-MATCH_FUNC(0x476B20)
-void RGE_Master_Doppelganger_Object::SaveAll_476B20(int a1)
-{
-    ((T474CE0*)this)->Other_474CE0(a1);
-}
 
 MATCH_FUNC(0x476B90)
 RGE_Master_Missile_Object* RGE_Master_Missile_Object::D_476B90(int flags)
@@ -506,7 +472,6 @@ int S47GetBulk::Get_47ADA0()
 {
     return *(int*)((char*)this + 0xa8);
 }
-
 
 // 0x477C90 — vtable +0x14: serialize node ids (+0xC8/+0xCC at +0x72, or -1)
 // then the raw +0xD0..+0xF4 state block through cdecl 0x4BEBD0.

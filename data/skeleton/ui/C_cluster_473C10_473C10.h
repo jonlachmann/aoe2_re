@@ -12,8 +12,8 @@ public:
     void method_003();  // sub_4749B0 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_004();  // sub_474D10 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_005();  // sub_474F00 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_006();  // sub_4766F0 [matched] — Source/ui/C_cluster_473C10.cpp
-    void method_007();  // sub_4768E0 [matched] — Source/ui/C_cluster_473C10.cpp
+    void method_006();  // sub_4766F0 [matched] — Source/ui/rge_master_doppelganger_object.cpp
+    void method_007();  // sub_4768E0 [matched] — Source/ui/rge_master_doppelganger_object.cpp
     void method_008();  // sub_476B30 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_009();  // sub_476D20 [matched] — Source/ui/C_cluster_473C10.cpp
     void method_010();  // sub_477240 [matched] — Source/ui/C_cluster_473C10.cpp
