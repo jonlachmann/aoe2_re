@@ -4612,6 +4612,9 @@ static inline float Ext_532030(float r) { float q = r * 0.25f; return q + r; }
 // x0/x3 and y0/y1 separately and shares only x1=x2, y2=y3; every spelling tried CSEs or copy-propagates
 // differently, which also moves slots (orig list: ry y0 rx i x0 x3 y2 y1 x1 x2 .. y3; ours rx y0 ry
 // i y2 x3 x0 ..: x0 needs +2 refs, y2 -1). (2) Ext_532030 operand order (x0 added before rx).
+static inline float AcG532030_15(C_vt627428* p) { return p->world_x_38; }
+static inline float AcG532030_16(C_vt627428* p) { return p->world_y_3c; }
+// 2026-12-21 wave 6 (114 -> 101: three world_x_38/world_y_3c reads through inline accessors; E5's accgreedy).
 WIP_FUNC(0x532030)
 char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
 {
@@ -4624,7 +4627,7 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
     float py = p->f38 + p->f38 + 0.1f;
     float x0, y0, x1, y1, x2, y2, x3, y3;
     x0 = world_x_38 - (rx + px);
-    y0 = world_y_3c + (ry + py);
+    y0 = AcG532030_16(this) + (ry + py);
     float tmp1 = x2 = rx + px + world_x_38;
     x1 = tmp1;
     y1 = world_y_3c + (ry + py);
@@ -4725,8 +4728,8 @@ char C_vt627428::FindSpot_532030(T532C10Proto* p, float* ox, float* oy)
                     return 1;
         }
     } while (tx != -1.0f && ++i <= 2);
-    x0 = world_x_38 - (rx + 0.5f);
-    float tmp4 = x1 = world_x_38 + rx + 0.5f;
+    x0 = AcG532030_15(this) - (rx + 0.5f);
+    float tmp4 = x1 = AcG532030_15(this) + rx + 0.5f;
     x2 = tmp4;
     y0 = world_y_3c + ry + 0.5f;
     y1 = (world_y_3c + ry) + 0.5f;

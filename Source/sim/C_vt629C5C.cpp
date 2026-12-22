@@ -2651,6 +2651,9 @@ extern unsigned int g_629cf8;   // 0x629CF8 group-ready flag mask
 // Pass-1 tail shapes (continue/if-ok/switch) unchanged at 98.
 // 2026-12-21 wave 6 (98 -> 96): the task-8 target id named before the Get_410F20 call (argloc sweep).
 static inline void SetSub_5787C0(T629C5CGroup* h, int v) { h->sub_f8 = v; }
+static inline int AcG5787C0_10(C_vt629C38* p) { return p->f_fc; }
+static inline C_vt629C5C_Owner* AcG5787C0_31(C_vt629C5C* p) { return p->player_f4; }
+// 2026-12-21 wave 6 (96 -> 78: one g->f_fc and two player_f4 reads through inline accessors; E5's accgreedy).
 WIP_FUNC(0x5787C0)
 void C_vt629C5C::Groups_5787C0()
 {
@@ -2697,7 +2700,7 @@ void C_vt629C5C::Groups_5787C0()
                     for (int k = 0; k < 5; k++) {
                         float a = 0;
                         float b = 0;
-                        best = player_f4->sites_1658.Pick_55EB60(0, o, &a, &b, &far_, ids, n);
+                        best = AcG5787C0_31(this)->sites_1658.Pick_55EB60(0, o, &a, &b, &far_, ids, n);
                         C_vt61CE24* t = (C_vt61CE24*)player_f4->Get_410F20(best);
                         if (best != -1 && t) {
                             if (sub_4A7CC0(o, t, o->Position_407CB0(), t->Position_407CB0(), 1.0f, 0, -1, -1, 0, 0, 0) == 1)
@@ -2750,7 +2753,7 @@ void C_vt629C5C::Groups_5787C0()
         }
         if (g->sub_f8 == 6) {
             int found = 0;
-            if (type == 0x6a && player_f4->sites_1658.Nearest_563200(g->NthUnit_570AA0(0)))
+            if (type == 0x6a && AcG5787C0_31(this)->sites_1658.Nearest_563200(g->NthUnit_570AA0(0)))
                 found = 1;
             if (g->type_48 == 0x69) {
                 C_vt61CE24* o = (C_vt61CE24*)player_f4->Get_410F20(g->NthUnit_570AA0(0));
@@ -2811,7 +2814,7 @@ void C_vt629C5C::Groups_5787C0()
             }
         }
         if (g->sub_f8 == 9) {
-            if (!player_f4->Get_410F20(g->f_fc)) {
+            if (!player_f4->Get_410F20(AcG5787C0_10(g))) {
                 g->f44 = 0;
                 g->sub_f8 = 1;
                 g->f_fc = -1;
