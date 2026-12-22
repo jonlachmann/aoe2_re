@@ -61944,13 +61944,13 @@
     "address": "0x5C2370",
     "name": "sub_5C2370",
     "state": "wip",
-    "file": "Source/sim/C_vt62B214.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x5C3070",
     "name": "sub_5C3070",
     "state": "matched",
-    "file": "Source/sim/C_vt62B214.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x58A5E0",
@@ -67062,13 +67062,13 @@
     "address": "0x5C20E0",
     "name": "sub_5C20E0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x5C0B80",
     "name": "sub_5C0B80",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x4378C0",
@@ -67080,7 +67080,7 @@
     "address": "0x5C1080",
     "name": "sub_5C1080",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    }
   ],
   "extra_methods": [
@@ -67088,7 +67088,7 @@
     "address": "0x5C0BA0",
     "name": "sub_5C0BA0",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp",
+    "file": "Source/sim/tribe_scenario.cpp",
     "evidence": "same object, connected by this-edge call sites"
    }
   ]
@@ -77470,19 +77470,19 @@
     "address": "0x5C1410",
     "name": "sub_5C1410",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4CED80.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x5C1A00",
     "name": "sub_5C1A00",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4CED80.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x5C21A0",
     "name": "sub_5C21A0",
     "state": "matched",
-    "file": "Source/ui/C_cluster_4CED80.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    }
   ],
   "extra_methods": []
@@ -78652,7 +78652,7 @@
     "address": "0x5C1590",
     "name": "sub_5C1590",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    }
   ],
   "extra_methods": []
@@ -79922,13 +79922,13 @@
     "address": "0x5C1A50",
     "name": "sub_5C1A50",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    },
    {
     "address": "0x5C1C30",
     "name": "sub_5C1C30",
     "state": "matched",
-    "file": "Source/sim/C_vt62C47C.cpp"
+    "file": "Source/sim/tribe_scenario.cpp"
    }
   ],
   "extra_methods": []

@@ -5055,11 +5055,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/rge_task_list.cpp",
    "owner_files": {
-    "Source/sim/C_vt62B214.cpp": 2,
-    "Source/sim/rge_task_list.cpp": 2
+    "Source/sim/rge_task_list.cpp": 2,
+    "Source/sim/tribe_scenario.cpp": 2
    },
    "other_files": [
-    "Source/sim/C_vt62B214.cpp"
+    "Source/sim/tribe_scenario.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -5413,9 +5413,9 @@
    "methods": 5,
    "owned_methods": 5,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62C47C.cpp",
+   "primary_file": "Source/sim/tribe_scenario.cpp",
    "owner_files": {
-    "Source/sim/C_vt62C47C.cpp": 4,
+    "Source/sim/tribe_scenario.cpp": 4,
     "Source/ui/C_pnl_edit.cpp": 1
    },
    "other_files": [
@@ -9579,11 +9579,14 @@
    "unowned_methods": 0,
    "primary_file": "Source/ui/C_cluster_4CED80.cpp",
    "owner_files": {
-    "Source/ui/C_cluster_4CED80.cpp": 7
+    "Source/sim/tribe_scenario.cpp": 3,
+    "Source/ui/C_cluster_4CED80.cpp": 4
    },
-   "other_files": [],
+   "other_files": [
+    "Source/sim/tribe_scenario.cpp"
+   ],
    "staged_files": [],
-   "split": false
+   "split": true
   },
   {
    "class": "C_cluster_4D48E0",
@@ -10215,11 +10218,11 @@
    "unowned_methods": 0,
    "primary_file": "Source/sim/tribe_action_make_tech.cpp",
    "owner_files": {
-    "Source/sim/C_vt62C47C.cpp": 1,
-    "Source/sim/tribe_action_make_tech.cpp": 1
+    "Source/sim/tribe_action_make_tech.cpp": 1,
+    "Source/sim/tribe_scenario.cpp": 1
    },
    "other_files": [
-    "Source/sim/C_vt62C47C.cpp"
+    "Source/sim/tribe_scenario.cpp"
    ],
    "staged_files": [],
    "split": true
@@ -11021,9 +11024,9 @@
    "methods": 2,
    "owned_methods": 2,
    "unowned_methods": 0,
-   "primary_file": "Source/sim/C_vt62C47C.cpp",
+   "primary_file": "Source/sim/tribe_scenario.cpp",
    "owner_files": {
-    "Source/sim/C_vt62C47C.cpp": 2
+    "Source/sim/tribe_scenario.cpp": 2
    },
    "other_files": [],
    "staged_files": [],

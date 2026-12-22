@@ -21,7 +21,6 @@ int C_cluster_4CED80::Get_4CED80(int index)
     return *(int*)((char*)this + 0x1930 + index * 4);
 }
 
-
 // S4CEDA0: ui/C_cluster_4CED80.hpp
 MATCH_FUNC(0x4CEDA0)
 int S4CEDA0::Get_4CEDA0(int index)
@@ -73,38 +72,4 @@ int C_cluster_4CED80::CountType1_4CF6C0()
             n++;
     }
     return n;
-}
-
-MATCH_FUNC(0x5C1410)
-int C_cluster_4CED80::Set_5C1410(int value)
-{
-    int result = value;
-    if (result < 0)
-        result = 0;
-    else if (result > 0x10)
-        result = 0xf;
-    return this->field_4CD4 = result;
-}
-
-MATCH_FUNC(0x5C1A00)
-int C_cluster_4CED80::Get_5C1A00(int a2)
-{
-    return this->records[180 * this->field_4CD4 + 15 * a2];
-}
-
-// 0x5C21A0 — any of the 16 slots (0x4CEDC0 active) has one of its 12
-// entries set (0x5C1A00 after selecting the slot with 0x5C1410).
-MATCH_FUNC(0x5C21A0)
-int C_cluster_4CED80::AnyActive_5C21A0()
-{
-    for (int i = 0; i < 0x10; i++) {
-        if (Get_4CEDC0(i)) {
-            Set_5C1410(i);
-            for (int j = 0; j < 0xc; j++) {
-                if (Get_5C1A00(j))
-                    return 1;
-            }
-        }
-    }
-    return 0;
 }

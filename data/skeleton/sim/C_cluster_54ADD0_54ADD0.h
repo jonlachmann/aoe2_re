@@ -7,5 +7,5 @@
 class C_cluster_54ADD0 {
 public:
     void method_000();  // sub_54ADD0 [matched] — Source/sim/tribe_action_make_tech.cpp
-    void method_001();  // sub_5C1590 [matched] — Source/sim/C_vt62C47C.cpp
+    void method_001();  // sub_5C1590 [matched] — Source/sim/tribe_scenario.cpp
 };
