@@ -605,6 +605,14 @@ public:
 // and case 8 SetState(1)/(2) chains (2x3x3 cross product): no gain.
 static inline int Active_543ED0(T543ED0Unit* p) { return p->owner_0c->M_48F970(); }
 // 2026-12-21 wave 6 (41 -> 39): one owner Active test through an inline accessor (E5's accgreedy).
+// 2026-12-22 wave 8 (39 -> 5): `else if (!M_48F970()) SetState(2); else SetState(1);` in case 8's chain and in
+// case 11/15 (the else arm first gives the SetState copies the original's rr registers: the chain's
+// SetState(1) merges with the `== 1 && r` one, all SetState(2) copies into the chain's), kind as an if/else
+// assignment (one spill store after the join), case 4's timer `break` and case 12's outer `break` as
+// `return 0` (pair scan). Left: case 8's `!target2_14` SetState(8) is not cross-jumped into case 7's
+// (jumps.sh: the pair is compared, kinds equal, no merge) and case 12's case-3 SetState(3) copy is merged
+// away (the original keeps it and sends the else arm to case 10's copy). A goto into case 7 (decls
+// hoisted) moves the block: 30.
 WIP_FUNC(0x543ED0)
 unsigned char C_vt6288B8_543ED0::Update_543ED0()
 {
@@ -654,10 +662,10 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
         case 5:
             if (state_0c == 11)
                 SetState_5C(3);
-            else if (unit_08->owner_0c->M_48F970())
-                SetState_5C(1);
-            else
+            else if (!unit_08->owner_0c->M_48F970())
                 SetState_5C(2);
+            else
+                SetState_5C(1);
             break;
         case 3:
             if (unit_08->owner_0c->M_48F970() == 1)
@@ -679,7 +687,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                 else
                     SetState_5C(0xb);
             }
-            break;
+            return 0;
         }
         switch (actions_34->State_10()) {
         case 4:
@@ -719,7 +727,7 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                 SetState_5C(3);
             break;
         }
-        break;
+        return 0;
     case 6: {
         T543ED0Unit* t = target_10;
         if (!t) {
@@ -845,9 +853,11 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
             }
             if (type_30->depositSnd_48)
                 type_30->depositSnd_48->Play_51FF10(1, 0, 0, -1, -1);
-            short kind = type_30->resOut_18;
-            if (kind == -1)
+            short kind;
+            if (type_30->resOut_18 == -1)
                 kind = unit_08->task_4c;
+            else
+                kind = type_30->resOut_18;
             unit_08->owner_0c->Give_78(kind, unit_08->work_44, 1);
             T543ED0Unit* u = unit_08;
             T543ED0Player* p = u->owner_0c;
@@ -891,10 +901,10 @@ unsigned char C_vt6288B8_543ED0::Update_543ED0()
                 SetState_5C(1);
             else if (*(int*)&x_20 != 0xbf800000 && *(int*)&y_24 != 0xbf800000)
                 SetState_5C(0xb);
-            else if (unit_08->owner_0c->M_48F970())
-                SetState_5C(1);
-            else
+            else if (!unit_08->owner_0c->M_48F970())
                 SetState_5C(2);
+            else
+                SetState_5C(1);
             break;
         }
         }
